@@ -28,8 +28,8 @@ import { loadYamlFile } from "./helpers/releaseWorkflows";
 // gets a reminder at 14 days and closes at 28 (the captain's pick "A reminder
 // at 14 days, closed at 28").
 
-const project = { owner: "infinitary-labs", repo: "infinitary-apps" };
-const maintainer = { login: "infinitary-maintainer", id: 1001, type: "User" };
+const project = { owner: "tedsimonian", repo: "heygm-apps" };
+const maintainer = { login: "heygm-maintainer", id: 1001, type: "User" };
 const contributor = { login: "octo-contributor", id: 98765432, type: "User" };
 const stranger = { login: "drive-by", id: 55555, type: "User" };
 const bot = { login: "github-actions[bot]", id: 41898282, type: "Bot" };
@@ -51,7 +51,7 @@ const issue = (labels: string[] = [NEEDS_TRIAGE, "bug"]): Item => ({
 const pull = (labels: string[] = [NEEDS_TRIAGE]): Item => ({
   ...issue(labels),
   number: 50,
-  pull_request: { url: "https://api.github.com/repos/infinitary-labs/infinitary-apps/pulls/50" },
+  pull_request: { url: "https://api.github.com/repos/tedsimonian/heygm/pulls/50" },
 });
 
 /** GitHub's issue API for one item, in memory: its labels, state and comments. */
@@ -103,15 +103,15 @@ const commented = (item: Item, by: { login: string; id: number }, body: string) 
   payload: { action: "created", issue: item, comment: { user: by, body }, sender: by },
 });
 const mark = (disposition: string) =>
-  `Thank you for the report.\n\n<!-- infinitary-triage v1 disposition=${disposition} -->`;
+  `Thank you for the report.\n\n<!-- heygm-triage v1 disposition=${disposition} -->`;
 
 describe("the triage mark", () => {
   it("reads only a disposition on the closed list", () => {
     expect(readMark(mark("accepted"))).toBe("accepted");
-    expect(readMark("<!-- infinitary-triage v1 disposition=answered round=3 -->")).toBe("answered");
+    expect(readMark("<!-- heygm-triage v1 disposition=answered round=3 -->")).toBe("answered");
     expect(readMark(mark("merged"))).toBeNull();
     expect(readMark(mark("__proto__"))).toBeNull();
-    expect(readMark("<!-- infinitary-triage v2 disposition=accepted -->")).toBeNull();
+    expect(readMark("<!-- heygm-triage v2 disposition=accepted -->")).toBeNull();
     expect(readMark(undefined)).toBeNull();
   });
 
@@ -351,7 +351,7 @@ function pullWithStatuses(labels: string[], statuses: Status[], own = false) {
     head: {
       sha: "4f1c2d9e8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e",
       repo: {
-        full_name: own ? "infinitary-labs/infinitary-apps" : "octo-contributor/infinitary-apps",
+        full_name: own ? "tedsimonian/heygm" : "octo-contributor/heygm-apps",
       },
     },
   };
@@ -562,7 +562,7 @@ describe("the waiting-on-author timer", () => {
 // form, so its label workflow puts it in triage itself, or the intake round
 // never reads it.
 describe("feedback-labels.yml", () => {
-  const workflow = loadYamlFile(".github/workflows/feedback-labels.yml") as {
+  const workflow = loadYamlFile(".github/upstream-workflows/feedback-labels.yml") as {
     jobs: Record<string, { steps: { with?: { script?: string } }[] }>;
   };
   const script = String(Object.values(workflow.jobs)[0]?.steps[0]?.with?.script);
@@ -586,7 +586,7 @@ describe("feedback-labels.yml", () => {
 
   it("puts an issue /feedback filed in triage beside from-app and its kind", async () => {
     const body =
-      "The card moved after the checks finished.\n\n<!-- infinitary-feedback v1 kind=bug version=0.8.7-alpha.31 -->";
+      "The card moved after the checks finished.\n\n<!-- heygm-feedback v1 kind=bug version=0.8.7-alpha.31 -->";
     expect(await run(body)).toEqual([["from-app", "bug", NEEDS_TRIAGE]]);
     expect(await run("No mark here.")).toEqual([]);
   });
@@ -632,7 +632,7 @@ describe("the issue forms", () => {
       contact_links: { about: string }[];
     };
     expect(config.blank_issues_enabled).toBe(false);
-    const address = /help@getinfinitary\.com/;
+    const address = /help@heygm\.invalid/;
     expect(readFileSync(new URL("../CONTRIBUTING.md", import.meta.url), "utf8")).toMatch(address);
     expect(config.contact_links.map((link) => link.about).join("\n")).toMatch(address);
   });
@@ -645,14 +645,17 @@ describe.each([
   ["waiting-on-author.yml", ["schedule", "workflow_dispatch"], "scripts/waiting-on-author.mjs"],
 ])("%s", (file, events, script) => {
   type Step = { uses?: string; with?: Record<string, unknown>; run?: string };
-  const workflow = loadYamlFile(`.github/workflows/${file}`) as {
+  const workflow = loadYamlFile(`.github/upstream-workflows/${file}`) as {
     on: Record<string, unknown>;
     jobs: Record<
       string,
       { "runs-on"?: string; permissions?: Record<string, string>; steps: Step[] }
     >;
   };
-  const text = readFileSync(new URL(`../.github/workflows/${file}`, import.meta.url), "utf8");
+  const text = readFileSync(
+    new URL(`../.github/upstream-workflows/${file}`, import.meta.url),
+    "utf8",
+  );
   const steps = Object.values(workflow.jobs).flatMap((job) => job.steps);
 
   it("checks out only its scripts from the default branch, on GitHub's machines", () => {

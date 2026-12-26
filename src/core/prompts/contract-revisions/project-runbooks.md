@@ -1,6 +1,6 @@
 # Runbooks from a project's own folder
 
-A repository's `.infinitary/runbooks/` folder now brings runbooks for the project it is in (docs/runbooks.md, "From a project").
+A repository's `.heygm/runbooks/` folder now brings runbooks for the project it is in (docs/runbooks.md, "From a project").
 Each one arrives off, and serves only once the captain's Add it on the host's add card copies the version it showed.
 
 What changed for the first mate:

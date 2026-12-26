@@ -92,7 +92,7 @@ const quiet = () => {};
 
 describe("the empty-patch sweep", () => {
   it("runs every task once, deletes each image it pulled, and keeps one cached before", async () => {
-    const rowsPath = join(scratchDir("infinitary-bench-sweep-"), "rows.jsonl");
+    const rowsPath = join(scratchDir("heygm-bench-sweep-"), "rows.jsonl");
     const { deps, calls } = machine({
       rowsPath,
       script: { a: [graded("a")], b: [graded("b", 0, 42)] },
@@ -119,7 +119,7 @@ describe("the empty-patch sweep", () => {
   });
 
   it("resumes: a task with a row is never run again", async () => {
-    const rowsPath = join(scratchDir("infinitary-bench-sweep-"), "rows.jsonl");
+    const rowsPath = join(scratchDir("heygm-bench-sweep-"), "rows.jsonl");
     const first = machine({ rowsPath, script: { a: [graded("a")] } });
     await sweepEmptyPatches({
       tasks: [task("a")],
@@ -144,7 +144,7 @@ describe("the empty-patch sweep", () => {
   });
 
   it("retries an infrastructure failure once, on the same image, and flags it", async () => {
-    const rowsPath = join(scratchDir("infinitary-bench-sweep-"), "rows.jsonl");
+    const rowsPath = join(scratchDir("heygm-bench-sweep-"), "rows.jsonl");
     const { deps, calls } = machine({
       rowsPath,
       script: {
@@ -180,7 +180,7 @@ describe("the empty-patch sweep", () => {
   });
 
   it("counts a verifier that wrote no reward, or its own -1, as an infrastructure failure", async () => {
-    const rowsPath = join(scratchDir("infinitary-bench-sweep-"), "rows.jsonl");
+    const rowsPath = join(scratchDir("heygm-bench-sweep-"), "rows.jsonl");
     const noReward = { ...graded("n"), reward: -1, scores: null, exitCode: 127 };
     const minusOne = { ...graded("m"), reward: -1, scores: { reward: -1 }, exitCode: 6 };
     const { deps } = machine({
@@ -202,7 +202,7 @@ describe("the empty-patch sweep", () => {
   });
 
   it("stops at the free-disk floor without recording the task", async () => {
-    const rowsPath = join(scratchDir("infinitary-bench-sweep-"), "rows.jsonl");
+    const rowsPath = join(scratchDir("heygm-bench-sweep-"), "rows.jsonl");
     const { deps, calls } = machine({
       rowsPath,
       script: { a: [graded("a")], c: [graded("c")] },
@@ -224,7 +224,7 @@ describe("the empty-patch sweep", () => {
   });
 
   it("keeps pulled images when asked", async () => {
-    const rowsPath = join(scratchDir("infinitary-bench-sweep-"), "rows.jsonl");
+    const rowsPath = join(scratchDir("heygm-bench-sweep-"), "rows.jsonl");
     const { deps, calls } = machine({ rowsPath, script: { a: [graded("a")] } });
     await sweepEmptyPatches({
       tasks: [task("a")],
@@ -238,7 +238,7 @@ describe("the empty-patch sweep", () => {
   });
 
   it("refuses more workers than the task-container limit", async () => {
-    const rowsPath = join(scratchDir("infinitary-bench-sweep-"), "rows.jsonl");
+    const rowsPath = join(scratchDir("heygm-bench-sweep-"), "rows.jsonl");
     const { deps } = machine({ rowsPath, script: {} });
     await expect(
       sweepEmptyPatches({
@@ -338,7 +338,7 @@ describe("pull retries", () => {
 
 describe("the cross-process lock", () => {
   it("runs one holder at a time and removes the lock after, even when the work throws", async () => {
-    const path = join(scratchDir("infinitary-bench-lock-"), "locks", "start");
+    const path = join(scratchDir("heygm-bench-lock-"), "locks", "start");
     const order: string[] = [];
     let release!: () => void;
     const held = new Promise<void>((resolve) => {
@@ -368,7 +368,7 @@ describe("the cross-process lock", () => {
   });
 
   it("takes over a lock whose owner is gone or unreadable", async () => {
-    const dir = scratchDir("infinitary-bench-lock-");
+    const dir = scratchDir("heygm-bench-lock-");
     for (const stale of [String(2 ** 30), "not a pid"]) {
       const path = join(dir, `lock-${stale.length}`);
       writeFileSync(path, stale);

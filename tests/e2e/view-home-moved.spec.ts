@@ -21,7 +21,7 @@ import { type LaunchedApp, launchApp } from "./launch";
  * at its new address, which the view must come back to and keep.
  */
 
-/** Another computer announcing Infinitary: TLS with a key of its own, counting every dial. */
+/** Another computer announcing HeyGM: TLS with a key of its own, counting every dial. */
 async function anotherComputer() {
   const other = createKeyIdentity("Another computer");
   let dialed = 0;
@@ -47,32 +47,32 @@ test("a Mac controlling another finds it at its new address by its announcement,
   const opened: LaunchedApp[] = [];
   const stranger = await anotherComputer();
   const announcements = standInHomeAnnouncements();
-  const proDir = scratchDir("infinitary-home-moved-pro-");
+  const proDir = scratchDir("heygm-home-moved-pro-");
   try {
     const pro = await launchApp({
       userDataDir: proDir,
-      env: { INFINITARY_DEVICE_NAME: "MacBook Pro" },
+      env: { HEYGM_DEVICE_NAME: "MacBook Pro" },
     });
     opened.push(pro);
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
     const air = await launchApp({
-      env: { INFINITARY_DEVICE_NAME: "MacBook Air", INFINITARY_DNS_SD: announcements.program },
+      env: { HEYGM_DEVICE_NAME: "MacBook Air", HEYGM_DNS_SD: announcements.program },
     });
     opened.push(air);
     // Joining starts the window over, so its answer may never return to this page.
     await air.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     const contact = air.page.locator("[data-remote-control]");
     await expect(contact).toHaveAttribute("data-remote-control", "in-reach");
-    const devicesBefore = (await pro.page.evaluate(() => window.infinitary.devices.list())).map(
+    const devicesBefore = (await pro.page.evaluate(() => window.heygm.devices.list())).map(
       (device) => device.id,
     );
     const kept = () => new JoinedHome(join(air.userDataDir, "joined"), () => {}).read()?.grant;
     const keptBefore = kept();
     expect(keptBefore?.at).toBeTruthy();
 
-    await test.step("another computer announcing Infinitary is dialed and refused while the home is away", async () => {
+    await test.step("another computer announcing HeyGM is dialed and refused while the home is away", async () => {
       await pro.close();
       announcements.announce([{ name: "MacBook Pro", at: stranger.at }]);
       await expect(contact).not.toHaveAttribute("data-remote-control", "in-reach");
@@ -88,7 +88,7 @@ test("a Mac controlling another finds it at its new address by its announcement,
       const port = String(await claimedPort());
       const moved = await launchApp({
         userDataDir: proDir,
-        env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_CONNECTION_LOOPBACK_PORT: port },
+        env: { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_CONNECTION_LOOPBACK_PORT: port },
       });
       opened.push(moved);
       const at = `127.0.0.1:${port}`;
@@ -101,7 +101,7 @@ test("a Mac controlling another finds it at its new address by its announcement,
       // The view keeps the address that answered, dialed first next time.
       await expect.poll(() => kept()?.at).toBe(at);
       // The same view, under the same name: the home paired nothing new.
-      const devicesAfter = (await moved.page.evaluate(() => window.infinitary.devices.list())).map(
+      const devicesAfter = (await moved.page.evaluate(() => window.heygm.devices.list())).map(
         (device) => device.id,
       );
       expect(devicesAfter).toEqual(devicesBefore);

@@ -5,7 +5,7 @@ import * as m from "./i18n/messages.generated.ts";
  * Relative age of a feed timestamp, as the activity trail and the
  * collapsed Activity panel print it, in the current language: now / 3m /
  * 2h / 1d in English. Its own module, so the panel library
- * (`@infinitary/ui`) exports it without the feed's authoring.
+ * (`@heygm/ui`) exports it without the feed's authoring.
  */
 export function feedRelativeAge(at: number, now = Date.now()): string {
   const age = relativeAge(at, now);

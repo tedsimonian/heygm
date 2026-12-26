@@ -1,6 +1,6 @@
 # Calls in the card overlay
 
-The card overlay's message box (`docs/card-overlay.md`, "The message box") offers Call as the window's does, so a person calls over a full-screen game without switching to Infinitary.
+The card overlay's message box (`docs/card-overlay.md`, "The message box") offers Call as the window's does, so a person calls over a full-screen game without switching to HeyGM.
 The panel's page holds a call started there,
 its microphone and speaker included (`callFromOverlay`,
 `startOverlayCall`,
@@ -13,7 +13,7 @@ through `pageLeft`,
 `src/main/pageLeft.ts`).
 A call the window holds goes on when the overlay leaves.
 
-Nothing the overlay does opens Infinitary's window or a question of macOS,
+Nothing the overlay does opens HeyGM's window or a question of macOS,
 which would take the keys over the game:
 with no live voice model picked the line under the box says a model is picked in the window,
 and on a Mac whose microphone macOS has not asked about,

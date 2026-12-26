@@ -1697,7 +1697,7 @@ export class Scheduler {
     const source = record.source;
     const repository = source && this.options.repositoryOf?.(source.repoId);
     return source && repository
-      ? { name: repository.name, file: `.infinitary/rules/${source.key}.md`, commit: source.commit }
+      ? { name: repository.name, file: `.heygm/rules/${source.key}.md`, commit: source.commit }
       : undefined;
   }
 

@@ -28,7 +28,7 @@ import { GitHubForge } from "./githubForge";
  * run, read on Oct 20 (actors, repository, links and passing steps
  * dropped; a failed job keeps its failed step).
  */
-const PROJECT = "/repos/infinitary-labs/infinitary";
+const PROJECT = "/repos/tedsimonian/heygm";
 const HEAD = "1be6e0b44b5c0d86955f426824d7f64473456680";
 const RUN_ID = 39510653486;
 const LINUX_CHECKS = 118930546406;
@@ -43,7 +43,7 @@ const run = (attempt: 1 | 2, ended: boolean) => ({
   event: "workflow_dispatch",
   status: ended ? "completed" : "in_progress",
   conclusion: ended ? "failure" : null,
-  html_url: `https://github.com/infinitary-labs/infinitary/actions/runs/${RUN_ID}`,
+  html_url: `https://github.com/tedsimonian/heygm/actions/runs/${RUN_ID}`,
   created_at: "2026-10-20T22:47:43Z",
   run_attempt: attempt,
   run_started_at: attempt === 1 ? "2026-10-20T22:47:43Z" : "2026-10-20T23:44:12Z",
@@ -139,7 +139,7 @@ async function setup(delivery: "direct-pr" | "local-only" = "direct-pr", operati
   });
   const dir = scratchDir("fm-run-diagnosis-");
   const forge = new GitHubForge(
-    { kind: "github", host: "github.com", owner: "infinitary-labs", name: "infinitary", dir },
+    { kind: "github", host: "github.com", owner: "tedsimonian", name: "heygm", dir },
     {
       apiBaseUrl: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
       token: async () => "gho_fixture_owned_by_app",
@@ -151,10 +151,10 @@ async function setup(delivery: "direct-pr" | "local-only" = "direct-pr", operati
   });
   seedProject(db, {
     id: "r1",
-    name: "infinitary",
+    name: "heygm",
     path: dir,
     setupKind: "adopt",
-    origin: "https://github.com/infinitary-labs/infinitary.git",
+    origin: "https://github.com/tedsimonian/heygm.git",
     delivery,
     addedAt: 1,
   });

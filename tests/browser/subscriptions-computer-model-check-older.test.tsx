@@ -5,9 +5,9 @@ import { CLAUDE, checkItem, computer, openComputer, sentTo } from "./computerMod
 
 // The check-other-computers part of the approved plan for checking new
 // models while the fleet works: a computer whose app predates the check
-// shows its rows' item dim, saying to update Infinitary there, and neither
+// shows its rows' item dim, saying to update HeyGM there, and neither
 // the item nor command search sends it a check.
-test("a computer whose app predates the check shows the item dim, saying to update Infinitary there", async () => {
+test("a computer whose app predates the check shows the item dim, saying to update HeyGM there", async () => {
   const bridge = await openComputer(computer(false, [CLAUDE]));
   const item = await checkItem(CLAUDE);
   if (!item) throw new Error("the row offers no Check for new models");

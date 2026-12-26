@@ -88,8 +88,8 @@ describe("reading a saved file in pieces", () => {
   const lines: [saved: string, after: string][] = [
     // Read before the fence existed: the call that fetched it names its result.
     [
-      call("c1", "infinitary-integrations-axi call Google read_message"),
-      call("c1", "infinitary-integrations-axi call Google read_message"),
+      call("c1", "heygm-integrations-axi call Google read_message"),
+      call("c1", "heygm-integrations-axi call Google read_message"),
     ],
     ["", ""],
     [result("c0", `if [[ -f 請求書.pdf ]]; then`), result("c0", `if [[ -f 請求書.pdf ]]; then`)],

@@ -52,7 +52,7 @@ const NOT_LISTED: Record<NotListed, (id: string) => string> = {
   "out-of-reach": () =>
     "the list of shared panels and runbooks could not be read, so nothing from it can be added now. Try again once this computer is online.",
   unreadable: () =>
-    "this version of Infinitary cannot read the list of shared panels and runbooks. An update to Infinitary may.",
+    "this version of HeyGM cannot read the list of shared panels and runbooks. An update to HeyGM may.",
   unlisted: (id) =>
     `nothing is listed under "${id.slice(0, 80)}". Name a listing by its id alone, as the list shows it.`,
   withdrawn: (id) => `"${id}" was withdrawn from the list, so it can no longer be added.`,

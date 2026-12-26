@@ -39,8 +39,8 @@ export const POSTED_PREFIX = "refs/announcements/discord-posted/";
 /** The release jobs' trigger for a live stable (scripts/ci-job-names.mjs); a rehearsal's is "Requested stable rehearsal". */
 export const STABLE_JOB_LEAD = "Requested stable · ";
 export const HIGHLIGHTS_LINE = /^Highlights picked, lead first: (.+)$/m;
-export const WHATS_NEW_URL = "https://docs.getinfinitary.com/whats-new/";
-export const DOWNLOAD_URL = "https://getinfinitary.com/downloads/";
+export const WHATS_NEW_URL = "https://docs.heygm.invalid/whats-new/";
+export const DOWNLOAD_URL = "https://heygm.invalid/downloads/";
 /** How long a release run's announcement waits for the docs site to list the version. */
 export const WHATS_NEW_WAIT_MS = 30 * 60_000;
 const WHATS_NEW_EVERY_MS = 30_000;
@@ -196,15 +196,15 @@ export function renderMessage(
   const lines = highlights.map(
     (entry) => `**${plain(entry.title)}**\n${plain(firstSentence(entry.body ?? ""))}`.trimEnd(),
   );
-  lines.push(`[What's new in ${version}](${whatsNew}) · [Download Infinitary](${DOWNLOAD_URL})`);
+  lines.push(`[What's new in ${version}](${whatsNew}) · [Download HeyGM](${DOWNLOAD_URL})`);
   const lead = highlights[0]?.picture?.dark;
   return {
-    username: "Infinitary",
+    username: "HeyGM",
     avatar_url: rawFile(repository, version, "packaging/build/icon.png"),
     allowed_mentions: { parse: [] },
     embeds: [
       {
-        title: `Infinitary ${version} is out`,
+        title: `HeyGM ${version} is out`,
         url: whatsNew,
         description: lines.join("\n\n"),
         ...(lead ? { image: { url: rawFile(repository, version, `release-notes/pictures/${lead}`) } } : {}),
@@ -673,12 +673,12 @@ async function main(): Promise<void> {
           if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n\`\`\`text\n${report}\`\`\`\n`);
         },
         credentials: () => {
-          const { INFINITARY_X_CLIENT_ID: id, INFINITARY_X_CLIENT_SECRET: secret,
-            INFINITARY_X_REFRESH_TOKEN: refresh, INFINITARY_X_GRANT_WRITER: writer } = process.env;
+          const { HEYGM_X_CLIENT_ID: id, HEYGM_X_CLIENT_SECRET: secret,
+            HEYGM_X_REFRESH_TOKEN: refresh, HEYGM_X_GRANT_WRITER: writer } = process.env;
           return id && secret && refresh && writer ? { id, secret, refresh, writer } : null;
         },
         saveGrant: (writer, refresh) => saveXGrant(repository, writer, refresh),
-      }) } : { webhook: process.env.INFINITARY_DISCORD_RELEASE_WEBHOOK_URL }),
+      }) } : { webhook: process.env.HEYGM_DISCORD_RELEASE_WEBHOOK_URL }),
     },
     {
       fetch: (url, init) => fetch(url, init),

@@ -1,9 +1,9 @@
 ---
 title: Glossaire
-description: Les mots qu’Infinitary emploie dans un sens qui lui est propre, chacun en une phrase ou deux, avec un lien vers la page qui l’explique.
+description: Les mots qu’HeyGM emploie dans un sens qui lui est propre, chacun en une phrase ou deux, avec un lien vers la page qui l’explique.
 ---
 
-Voici les mots qu’Infinitary emploie dans un sens qui lui est propre, classés dans l’ordre alphabétique de l’anglais.
+Voici les mots qu’HeyGM emploie dans un sens qui lui est propre, classés dans l’ordre alphabétique de l’anglais.
 Chacun renvoie à la page qui l’explique en entier.
 
 ## A {#a}
@@ -66,7 +66,7 @@ Voir [Votre première tâche](/fr/your-first-task/#5-merge-it).
 
 ### Recherche de commandes {#command-search}
 
-Un champ de recherche qui trouve n’importe quelle commande d’Infinitary et affiche ses touches.
+Un champ de recherche qui trouve n’importe quelle commande d’HeyGM et affiche ses touches.
 Appuyez sur ⌘K sur un Mac, ou sur Ctrl+K sous Linux et Windows.
 Voir [Clavier](/fr/keyboard/#command-search).
 
@@ -79,12 +79,12 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/#a-computer-that-runs-wor
 ### Ordinateur où vit votre second {#computer-where-your-first-mate-lives}
 
 Le seul ordinateur qui garde votre second, avec ses tâches, ses cartes et sa conversation.
-Vos autres ordinateurs et votre téléphone joignent votre second là, il doit donc rester éveillé avec Infinitary ouvert.
+Vos autres ordinateurs et votre téléphone joignent votre second là, il doit donc rester éveillé avec HeyGM ouvert.
 Voir [Vos autres ordinateurs](/fr/your-other-computers/#the-computer-where-your-first-mate-lives).
 
 ### Contrôle {#controlling}
 
-Ce que fait un autre ordinateur que vous avez ajouté quand Infinitary y est ouvert : il affiche votre second depuis l’ordinateur où il vit.
+Ce que fait un autre ordinateur que vous avez ajouté quand HeyGM y est ouvert : il affiche votre second depuis l’ordinateur où il vit.
 Le haut de sa fenêtre affiche le nom de cet ordinateur après un point ; laissez le pointeur sur le point, ou atteignez-le avec Tab, pour lire « Contrôle de » suivi de ce nom.
 Voir [Vos autres ordinateurs](/fr/your-other-computers/#control-your-first-mate-from-another-computer).
 
@@ -123,7 +123,7 @@ Voir [Ce qui quitte votre ordinateur](/fr/what-leaves-your-computer/#diagnostics
 
 ### Second {#first-mate}
 
-Celui à qui vous parlez dans Infinitary, dessiné au milieu de la fenêtre.
+Celui à qui vous parlez dans HeyGM, dessiné au milieu de la fenêtre.
 Il vous répond, transforme le travail en tâches, démarre un équipier sur chacune et vous apporte des cartes, et il ne modifie jamais vos fichiers lui-même.
 Voir [Le second](/fr/the-first-mate/).
 
@@ -187,7 +187,7 @@ Voir [Cartes et décisions](/fr/cards-and-decisions/#notes-and-decisions).
 
 ### Hors de portée {#out-of-reach}
 
-Se dit d’un ordinateur ou d’un téléphone qu’Infinitary ne peut pas joindre pour l’instant, par exemple parce qu’il est en veille, qu’Infinitary y est fermé ou qu’il est sur un autre réseau.
+Se dit d’un ordinateur ou d’un téléphone qu’HeyGM ne peut pas joindre pour l’instant, par exemple parce qu’il est en veille, qu’HeyGM y est fermé ou qu’il est sur un autre réseau.
 Le travail qui en a besoin attend son retour.
 Voir [Dépannage](/fr/troubleshooting/#another-computer-is-out-of-reach).
 
@@ -223,8 +223,8 @@ Voir [Projets](/fr/projects/).
 
 ### Fichiers du projet {#project-files}
 
-Le dossier `.infinitary` à la racine d’un dépôt, avec des réglages et des automatisations que partagent tous ceux qui y travaillent.
-Infinitary le lit sur la branche par défaut, et une nouvelle automatisation qui en vient attend que vous l’activiez.
+Le dossier `.heygm` à la racine d’un dépôt, avec des réglages et des automatisations que partagent tous ceux qui y travaillent.
+HeyGM le lit sur la branche par défaut, et une nouvelle automatisation qui en vient attend que vous l’activiez.
 Voir [Fichiers du projet](/fr/project-files/).
 
 ### Demande de tirage {#pull-request}
@@ -277,7 +277,7 @@ Voir [Procédures](/fr/runbooks/).
 ### Secret {#secret}
 
 Un mot de passe ou une clé que votre équipage utilise par son nom, seulement une fois que vous autorisez cette utilisation.
-Infinitary n’affiche plus jamais la valeur, et ni votre second ni votre équipage ne la reçoivent.
+HeyGM n’affiche plus jamais la valeur, et ni votre second ni votre équipage ne la reçoivent.
 Voir [Secrets](/fr/secrets/).
 
 ### Sites connectés {#signed-in-sites}

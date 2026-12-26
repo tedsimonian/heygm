@@ -77,7 +77,7 @@
     {
       "name": "preload",
       "path": "src/preload",
-      "about": "window.infinitary, the window's bridge to the app"
+      "about": "window.heygm, the window's bridge to the app"
     },
     {
       "name": "panels",

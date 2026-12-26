@@ -8,7 +8,7 @@ export function customApiCaFixture(dir: string) {
   const run = (args: string[]) =>
     execFileSync("openssl", args, {
       cwd: dir,
-      env: { ...hostEnv(), HOME: dir, INFINITARY_LOCAL_CODESIGN_DIR: join(dir, "signing") },
+      env: { ...hostEnv(), HOME: dir, HEYGM_LOCAL_CODESIGN_DIR: join(dir, "signing") },
       stdio: "pipe",
     });
   // Both CAs share a subject, so the key identifiers are named explicitly:

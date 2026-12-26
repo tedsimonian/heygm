@@ -32,9 +32,9 @@ describe("what a pull request version's build check runs", () => {
       "fix(ios): open the crewmate under a tap, not where a drag before it started",
       [
         "docs/ios.md",
-        "ios/Infinitary/InfinitaryApp/PhoneSceneTouches.swift",
-        "ios/Infinitary/InfinitaryUITests/PhoneJourney+Rest.swift",
-        "ios/Infinitary/InfinitaryUITests/PhoneJourney+TalkDrafts.swift",
+        "ios/HeyGM/HeyGMApp/PhoneSceneTouches.swift",
+        "ios/HeyGM/HeyGMUITests/PhoneJourney+Rest.swift",
+        "ios/HeyGM/HeyGMUITests/PhoneJourney+TalkDrafts.swift",
         "release-notes/changes/phone-tap-after-scroll-opens-tapped-crewmate.json",
       ],
     ],
@@ -58,8 +58,8 @@ describe("what a pull request version's build check runs", () => {
       "ci(android): an Android lane in CI on free Linux runners",
       [
         "android/app/build.gradle.kts",
-        "android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/WordsOnDeviceJourney.kt",
-        "android/app/src/test/kotlin/com/getinfinitary/app/pictures/ScreenPicturesTest.kt",
+        "android/app/src/androidTest/kotlin/com/heygm/app/journeys/WordsOnDeviceJourney.kt",
+        "android/app/src/test/kotlin/com/heygm/app/pictures/ScreenPicturesTest.kt",
         "android/gradle.properties",
         "android/gradle/libs.versions.toml",
       ],
@@ -69,7 +69,7 @@ describe("what a pull request version's build check runs", () => {
   });
 
   it.each([
-    ["the shared font notice alone", ["ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt"]],
+    ["the shared font notice alone", ["ios/HeyGM/HeyGMApp/Fonts/Font-licenses.txt"]],
     [
       "fix(devices): end a dial's late socket quietly once its link was closed",
       [
@@ -96,7 +96,7 @@ describe("what a pull request version's build check runs", () => {
     [
       "chore(ci): let a manual check request run only the Mac jobs",
       [
-        ".github/workflows/verify.yml",
+        ".github/upstream-workflows/verify.yml",
         "docs/forge.md",
         "docs/testing.md",
         "release-notes/changes/verify-mac-only-requests.json",

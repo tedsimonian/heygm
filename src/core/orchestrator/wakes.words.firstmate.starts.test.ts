@@ -587,7 +587,7 @@ const CASES: WordsCases<FirstmateStartWakeKind> = {
         },
       },
       words:
-        "[fm-op] INF-7352 \"Add the provider's subscription sign-in\" runs on a computer with an older Infinitary that cannot say when a step can be done, so card card-crew-c41f0b2e-1's steps tell-reporter, post-forum were taken with no moment and each files at its merge with no other wait. Once each is filed, read its words and the person's standing directions: set update_task side_effect true with moment tag and an optional moment_tag where it should wait for a tag, with moment merge where the merge is enough, or a hold with on_event for an outside event. Ask the captain only where neither says.",
+        "[fm-op] INF-7352 \"Add the provider's subscription sign-in\" runs on a computer with an older HeyGM that cannot say when a step can be done, so card card-crew-c41f0b2e-1's steps tell-reporter, post-forum were taken with no moment and each files at its merge with no other wait. Once each is filed, read its words and the person's standing directions: set update_task side_effect true with moment tag and an optional moment_tag where it should wait for a tag, with moment merge where the merge is enough, or a hold with on_event for an outside event. Ask the captain only where neither says.",
     },
   ],
   "moments-unsaid": [
@@ -603,7 +603,7 @@ const CASES: WordsCases<FirstmateStartWakeKind> = {
         },
       },
       words:
-        '[fm-op] Infinitary now asks every task and step that acts outside the project after work to say when it can happen: the merge, a tag holding that work, or an outside event; leaving it out no longer means the merge for new ones. These were filed before and wait on a merge with no moment named - steps for the captain: INF-7360 "Tell the reporter the fix shipped"; side-effect tasks: INF-7361 "Close the outside issue"; steps kept for a merge or a plan\'s approval, filed when it goes through: INF-7352 post-forum. For each, read its words and the person\'s standing directions, then set its moment with update_task: side_effect true with moment merge, or with moment tag and an optional moment_tag, or a hold with on_event (a kept step once its merge or approval files it). Ask the captain only where neither says.',
+        '[fm-op] HeyGM now asks every task and step that acts outside the project after work to say when it can happen: the merge, a tag holding that work, or an outside event; leaving it out no longer means the merge for new ones. These were filed before and wait on a merge with no moment named - steps for the captain: INF-7360 "Tell the reporter the fix shipped"; side-effect tasks: INF-7361 "Close the outside issue"; steps kept for a merge or a plan\'s approval, filed when it goes through: INF-7352 post-forum. For each, read its words and the person\'s standing directions, then set its moment with update_task: side_effect true with moment merge, or with moment tag and an optional moment_tag, or a hold with on_event (a kept step once its merge or approval files it). Ask the captain only where neither says.',
     },
   ],
   "dead-gate": [
@@ -715,21 +715,21 @@ const CASES: WordsCases<FirstmateStartWakeKind> = {
           task: { id: "b9299a73", key: "INF-14514", title: "Announce the new runner image" },
           projects: [
             {
-              project: "infinitary",
+              project: "heygm",
               merged: [
                 { id: "c1d2e3f4", key: "INF-14501", title: "Pin the runner's base image" },
                 { ...TASK, key: "INF-14502" },
               ],
             },
             {
-              project: "infinitary-infra-2",
+              project: "heygm-infra-2",
               merged: [{ id: "d5e6f7a8", key: "INF-14510", title: "Build the runner image" }],
             },
           ],
         },
       },
       words:
-        '[fm-op] queued side-effect task b9299a73 INF-14514 "Announce the new runner image" stays unstarted: its moment is a tag holding all the work it waits on, and that work merged in more than one project (INF-14501 "Pin the runner\'s base image", INF-14502 "Restructure the wakes file" in infinitary; INF-14510 "Build the runner image" in infinitary-infra-2), while a tag belongs to one project, so no tag will ever hold it all. Read its goal and the person\'s standing directions before asking the captain: when it tells of one project\'s release, remove its waits on the other projects\' work with link_tasks remove so that project\'s tag starts it; when the merges themselves are its moment, set moment merge with update_task, which starts it; otherwise drop it.',
+        '[fm-op] queued side-effect task b9299a73 INF-14514 "Announce the new runner image" stays unstarted: its moment is a tag holding all the work it waits on, and that work merged in more than one project (INF-14501 "Pin the runner\'s base image", INF-14502 "Restructure the wakes file" in heygm; INF-14510 "Build the runner image" in heygm-infra-2), while a tag belongs to one project, so no tag will ever hold it all. Read its goal and the person\'s standing directions before asking the captain: when it tells of one project\'s release, remove its waits on the other projects\' work with link_tasks remove so that project\'s tag starts it; when the merges themselves are its moment, set moment merge with update_task, which starts it; otherwise drop it.',
     },
   ],
   "plan-unfiled": [
@@ -917,7 +917,7 @@ const CASES: WordsCases<FirstmateStartWakeKind> = {
         facts: {
           kind: "computer-left-out",
           task: { ...TASK, key: "INF-2696" },
-          project: { id: "b3483155", name: "infinitary" },
+          project: { id: "b3483155", name: "heygm" },
           computer: { name: "Builder", system: "linux", chip: "x64" },
           reasons: [
             { kind: "system", runs: "linux", heldTo: ["macos"] },
@@ -927,7 +927,7 @@ const CASES: WordsCases<FirstmateStartWakeKind> = {
         },
       },
       words:
-        '[fm-op] Automatic left Builder out of project "infinitary" when it compared computers for task 479823ee INF-2696 "Restructure the wakes file": Builder runs Linux, and neither the project nor the task declares a system, so the task was held to this computer\'s macOS; Builder runs on Intel or AMD (x64), and neither the project nor the task declares a chip, so the task was held to this computer\'s Apple silicon (arm64). The task waits. No room or reading changes this. Ask the captain once whether Builder may run this project\'s tasks: propose app_change project-settings for b3483155 with changes {"placementRequirements":{"systems":["macos","linux"],"chips":["arm64","x64"]}}, without on_words and with this wake as evidence, so the app\'s exact-change card asks them with Apply change as its default. Never apply it on your own judgment. Runs on stays Automatic, a started task stays where it is, and the project\'s next tasks compare Builder equally. You hear this once for this project, computer and reason.',
+        '[fm-op] Automatic left Builder out of project "heygm" when it compared computers for task 479823ee INF-2696 "Restructure the wakes file": Builder runs Linux, and neither the project nor the task declares a system, so the task was held to this computer\'s macOS; Builder runs on Intel or AMD (x64), and neither the project nor the task declares a chip, so the task was held to this computer\'s Apple silicon (arm64). The task waits. No room or reading changes this. Ask the captain once whether Builder may run this project\'s tasks: propose app_change project-settings for b3483155 with changes {"placementRequirements":{"systems":["macos","linux"],"chips":["arm64","x64"]}}, without on_words and with this wake as evidence, so the app\'s exact-change card asks them with Apply change as its default. Never apply it on your own judgment. Runs on stays Automatic, a started task stays where it is, and the project\'s next tasks compare Builder equally. You hear this once for this project, computer and reason.',
     },
     {
       name: "missing programs and no access, taken elsewhere",
@@ -935,14 +935,14 @@ const CASES: WordsCases<FirstmateStartWakeKind> = {
         facts: {
           kind: "computer-left-out",
           task: { ...TASK, key: "INF-2696" },
-          project: { id: "b3483155", name: "infinitary" },
+          project: { id: "b3483155", name: "heygm" },
           computer: { name: "Builder" },
           took: "This Mac",
           reasons: [{ kind: "programs", missing: ["pnpm", "xcodebuild"] }, { kind: "project" }],
         },
       },
       words:
-        '[fm-op] Automatic left Builder out of project "infinitary" when it compared computers for task 479823ee INF-2696 "Restructure the wakes file": Builder does not have pnpm, xcodebuild, which this project\'s tasks require; Builder cannot reach where the project lives. This Mac took the task. No room or reading changes this. Builder takes them once pnpm, xcodebuild is installed there. Builder takes them once it can reach the project, such as by signing in there to where the project lives. You hear this once for this project, computer and reason.',
+        '[fm-op] Automatic left Builder out of project "heygm" when it compared computers for task 479823ee INF-2696 "Restructure the wakes file": Builder does not have pnpm, xcodebuild, which this project\'s tasks require; Builder cannot reach where the project lives. This Mac took the task. No room or reading changes this. Builder takes them once pnpm, xcodebuild is installed there. Builder takes them once it can reach the project, such as by signing in there to where the project lives. You hear this once for this project, computer and reason.',
     },
   ],
 };

@@ -219,8 +219,8 @@ export function serviceUnit(options: {
   env: Readonly<Record<string, string>>;
 }): string {
   return agentUnit({
-    title: 'Infinitary\'s work for this user (docs/helper.md, "In the background").',
-    description: "Infinitary work",
+    title: 'HeyGM\'s work for this user (docs/helper.md, "In the background").',
+    description: "HeyGM work",
     launcher: options.launcher,
     command: ["work", "run", "--background"],
     keepAlive: {
@@ -237,7 +237,7 @@ export function serviceUnit(options: {
  * a run started by hand carries no such mark, and a window following along
  * stops only a run its own agent started (docs/view.md, "Following along").
  */
-export const RUN_AGENT_ENV = "INFINITARY_RUN_AGENT";
+export const RUN_AGENT_ENV = "HEYGM_RUN_AGENT";
 
 /** What an agent or service under `label` sets for its run: `env`, and the mark that names it. */
 export function runAgentEnv(label: string, env: Readonly<Record<string, string>>) {
@@ -268,7 +268,7 @@ export function agentRunExit(code: number, manager: ServiceManager | null): numb
 }
 
 /**
- * The service `infinitary start-at-boot` sets up (docs/run.md, "Starting at
+ * The service `heygm start-at-boot` sets up (docs/run.md, "Starting at
  * boot"), the window's run agent too: `<app> run` started by this user's own
  * systemd at their login, and at boot once the user lingers. A failure starts
  * it again ten seconds later, an update's exit 75 among them, so the new
@@ -281,8 +281,8 @@ export function bootUnit(options: {
   env: Readonly<Record<string, string>>;
 }): string {
   return agentUnit({
-    title: 'Infinitary started at boot for this user (docs/run.md, "Starting at boot").',
-    description: "Infinitary",
+    title: 'HeyGM started at boot for this user (docs/run.md, "Starting at boot").',
+    description: "HeyGM",
     launcher: options.launcher,
     command: ["run", ...(options.settings ? ["--settings", options.settings] : [])],
     keepAlive: { afterFailure: { preventExits: BOOT_UNIT_KEEPS_STOPPED } },
@@ -291,7 +291,7 @@ export function bootUnit(options: {
 }
 
 /**
- * A Mac's start entry for `infinitary start-at-boot` (docs/run.md, "Starting
+ * A Mac's start entry for `heygm start-at-boot` (docs/run.md, "Starting
  * at boot"): a login agent in this user's own `~/Library/LaunchAgents`, which
  * launchd starts in their logged-in session, at boot too once the Mac logs
  * them in automatically. A run there sees the login keychain unlocked by that
@@ -578,7 +578,7 @@ export type MovedInBackground = {
  * Sets up the agent under `label` and starts it. Under the label
  * `installed.json` records already, or with none recorded, that is all, as
  * a join or an update always did. Under another label it is a move, in one
- * step (the Infinitary rename, FI3-1780 step 2): a renamed app's agent, or
+ * step (the HeyGM rename, FI3-1780 step 2): a renamed app's agent, or
  * one coming back to this app, takes the place of the one recorded. The
  * new one is set up and started first, and recorded only once the service
  * manager took it; the old one goes last (`retire`). Their runs never
@@ -785,8 +785,8 @@ export async function stopUnjoinedTask(context: BackgroundContext): Promise<void
 }
 
 /**
- * Work a newer Infinitary saved (docs/helper.md, "Saved by a newer
- * Infinitary"): the run that found it pauses its agent, so the service
+ * Work a newer HeyGM saved (docs/helper.md, "Saved by a newer
+ * HeyGM"): the run that found it pauses its agent, so the service
  * manager does not start this version on it again and again; the agent's
  * file stays, so a newer copy's window or an update loads it again. An
  * update's trial still open here is left to its watcher, which goes back

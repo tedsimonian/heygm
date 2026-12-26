@@ -68,20 +68,20 @@ async function frozenRun(
   freeze: Freeze,
   { graded = false, config = "vitest.config.ts", diskStalled = false } = {},
 ): Promise<Outcome> {
-  const signals = scratchDir("infinitary-frozen-work-");
+  const signals = scratchDir("heygm-frozen-work-");
   const report = join(signals, "report.json");
   // Its own temp folder: a graded run ends with the frozen work's folder still there.
   const env: NodeJS.ProcessEnv = {
     ...process.env,
-    TMPDIR: scratchDir("infinitary-frozen-tmp-"),
-    INFINITARY_FROZEN_WORK_SIGNALS: signals,
-    INFINITARY_FROZEN_WORK_BUDGET: String(budget),
+    TMPDIR: scratchDir("heygm-frozen-tmp-"),
+    HEYGM_FROZEN_WORK_SIGNALS: signals,
+    HEYGM_FROZEN_WORK_BUDGET: String(budget),
   };
-  delete env.INFINITARY_UNIT_TEMP_ROOT_OWNED;
-  if (graded) env.INFINITARY_PERF_BUDGETS = "1";
-  else delete env.INFINITARY_PERF_BUDGETS;
-  if (diskStalled) env.INFINITARY_FROZEN_WORK_DISK_STALLED = "1";
-  else delete env.INFINITARY_FROZEN_WORK_DISK_STALLED;
+  delete env.HEYGM_UNIT_TEMP_ROOT_OWNED;
+  if (graded) env.HEYGM_PERF_BUDGETS = "1";
+  else delete env.HEYGM_PERF_BUDGETS;
+  if (diskStalled) env.HEYGM_FROZEN_WORK_DISK_STALLED = "1";
+  else delete env.HEYGM_FROZEN_WORK_DISK_STALLED;
   const child = spawn(
     process.execPath,
     [
@@ -174,7 +174,7 @@ const slowdown = () => Math.max(1, (loadavg()[0] ?? 0) / availableParallelism())
 
 describe("a wait for a state, on a Mac that freezes the work", () => {
   it("lasts until the state arrives: expect.poll and vi.waitFor", async () => {
-    const dir = scratchDir("infinitary-wait-window-");
+    const dir = scratchDir("heygm-wait-window-");
     const polled = join(dir, "polled");
     const waited = join(dir, "waited");
     const polling = expect.poll(() => existsSync(polled)).toBe(true);

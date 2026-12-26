@@ -83,7 +83,7 @@ async function launch(options: Parameters<typeof launchSecrets>[0] = {}) {
  * drops its own notice to a task that has none, as no real asker does.
  */
 async function launchWithAsker() {
-  const userDataDir = scratchDir("infinitary-secret-give-home-");
+  const userDataDir = scratchDir("heygm-secret-give-home-");
   const worktreeDir = join(userDataDir, "worktrees", TASK.id);
   mkdirSync(worktreeDir, { recursive: true });
   const db = openDatabase(userDataDir);
@@ -172,7 +172,7 @@ async function home({ connected, at }: { connected: boolean; at?: LaunchedApp })
         .toBe(state),
     /** The connection's own row, as the integrations page reads it. */
     row: async () =>
-      (await page.evaluate(() => window.infinitary.integrations.list())).integrations.find(
+      (await page.evaluate(() => window.heygm.integrations.list())).integrations.find(
         (one) => one.name === NAME,
       ),
     /** What the program answers a crewmate's call of the action set to Always allow. */
@@ -334,14 +334,14 @@ test("an approving window on another computer gives it with its own one confirma
     publicKey: pair.publicKey.export({ format: "der", type: "spki" }).toString("base64"),
   };
   const computer = "MacBook Air";
-  const invite = await h.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+  const invite = await h.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
   const there = await launch({
     approver: Buffer.from(JSON.stringify(own)),
-    env: { INFINITARY_DEVICE_NAME: computer },
+    env: { HEYGM_DEVICE_NAME: computer },
   });
   // Joining starts the window over as the home's, so the call is not awaited in it.
   await there.page.evaluate((link) => {
-    void window.infinitary.devices.join(link);
+    void window.heygm.devices.join(link);
   }, invite.link);
   await expect(there.page.locator("[data-remote-control]")).toHaveAttribute(
     "data-remote-control",
@@ -349,9 +349,9 @@ test("an approving window on another computer gives it with its own one confirma
     { timeout: 30_000 },
   );
   await h.page.evaluate(async (name) => {
-    const paired = (await window.infinitary.devices.list()).find((one) => one.name === name);
+    const paired = (await window.heygm.devices.list()).find((one) => one.name === name);
     if (!paired) throw new Error("The home did not list the linked window.");
-    await window.infinitary.secrets.action({ kind: "ask-phone", paired: paired.id });
+    await window.heygm.secrets.action({ kind: "ask-phone", paired: paired.id });
   }, computer);
   await pressKey(
     shownCard(h.page, SECRET_DEVICE_WORDS.enrollTitle(computer)).getByRole("button", {
@@ -362,7 +362,7 @@ test("an approving window on another computer gives it with its own one confirma
   );
   await expect
     .poll(async () =>
-      (await h.page.evaluate(() => window.infinitary.secrets.view())).devices.map(
+      (await h.page.evaluate(() => window.heygm.secrets.view())).devices.map(
         ({ device }) => device,
       ),
     )
@@ -407,8 +407,8 @@ test("a crewmate on a computer that runs work hands the home's connection its ke
   h.serveNotes(SECRET.value);
   const repo = await h.page.evaluate(
     async ({ path, device }) => {
-      const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-      await window.infinitary.devices.runsOn(result.repo.id, device);
+      const result = await window.heygm.repos.setup({ kind: "adopt", path, name: "website" });
+      await window.heygm.devices.runsOn(result.repo.id, device);
       return result.repo.id;
     },
     { path: projectWithOrigin(), device: deviceId },
@@ -431,7 +431,7 @@ test("a crewmate on a computer that runs work hands the home's connection its ke
   await expect
     .poll(
       async () =>
-        (await h.page.evaluate(() => window.infinitary.cards.list())).map((card) => card.title),
+        (await h.page.evaluate(() => window.heygm.cards.list())).map((card) => card.title),
       { timeout: 90_000 },
     )
     .toContain(TITLE);

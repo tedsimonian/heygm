@@ -50,7 +50,7 @@ export const SQL_VIEWS = [
 ] as const satisfies readonly SqlViewName[];
 
 /**
- * The views the first mate and crewmates may query with `infinitary-task-axi
+ * The views the first mate and crewmates may query with `heygm-task-axi
  * sql` (docs/ui-plugins.md, "Agents' queries"): every published view but
  * `v_feed_v1`, which holds the captain's recent messages to the first mate
  * among its activity lines and whose task lines repeat `v_task_events_v1`.

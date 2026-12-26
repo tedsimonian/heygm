@@ -4,7 +4,7 @@ import { z } from "zod";
 import { canonical } from "./custody";
 
 // File-format fields, not resource limits. The key is independent of native custody.
-const MAGIC = Buffer.from("infinitary-secrets-recovery/1\n");
+const MAGIC = Buffer.from("heygm-secrets-recovery/1\n");
 const KEY_BYTES = 32;
 const NONCE_BYTES = 12;
 const TAG_BYTES = 16;

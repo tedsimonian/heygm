@@ -1,7 +1,7 @@
 #!/bin/bash
 # fetch-published-linux-packages.sh <chip: x64|arm64> <out dir> - downloads the
 # newest alpha's Ubuntu and Fedora packages and renders the Arch recipe from
-# the Ubuntu one, so the daily image fill (.github/workflows/check-images.yml)
+# the Ubuntu one, so the daily image fill (.github/upstream-workflows/check-images.yml)
 # downloads the dependencies the packages carry today, as a release's check
 # would. A run that builds its own packages fills from those instead
 # (.github/actions/linux-check-image).
@@ -27,9 +27,9 @@ case "$chip" in
   *) echo "unknown chip $chip" >&2; exit 1 ;;
 esac
 
-get() { curl --fail --silent --show-error --location --retry 5 --retry-all-errors --max-time 600 -A infinitary-image-fill "$@"; }
+get() { curl --fail --silent --show-error --location --retry 5 --retry-all-errors --max-time 600 -A heygm-image-fill "$@"; }
 
-version="$(get "${base}feeds/infinitary-builds.json" | jq -r .channels.alpha.version)"
+version="$(get "${base}feeds/heygm-builds.json" | jq -r .channels.alpha.version)"
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-alpha\.[0-9]+)?$ ]] || { echo "the release source names no alpha version: '$version'" >&2; exit 1; }
 git -C "$root" fetch --quiet --no-tags --depth=1 --filter=blob:none origin "refs/tags/v$version"
 changed="$(git -C "$root" diff --name-only --no-renames FETCH_HEAD HEAD -- \
@@ -40,7 +40,7 @@ if [[ -n "$changed" ]]; then
 fi
 mkdir -p "$out"
 for ending in "$deb" "$rpm"; do
-  get -o "$out/infinitary-$version-linux-$ending" "${base}releases/v$version/infinitary-$version-linux-$ending"
+  get -o "$out/heygm-$version-linux-$ending" "${base}releases/v$version/heygm-$version-linux-$ending"
 done
-node "$root/scripts/linux-recipes.ts" render --version "$version" --deb "$out/infinitary-$version-linux-$deb" --out "$out"
+node "$root/scripts/linux-recipes.ts" render --version "$version" --deb "$out/heygm-$version-linux-$deb" --out "$out"
 echo "fetch-published-linux-packages: $version for $chip"

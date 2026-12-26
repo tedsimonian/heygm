@@ -5,7 +5,7 @@ import { SecretField, type SecretFieldHandle } from "../design";
 
 /**
  * The masked fields of an ask to keep a secret (docs/secrets.md, "Asking to
- * keep a secret"): host chrome between Infinitary's own ask card's body and
+ * keep a secret"): host chrome between HeyGM's own ask card's body and
  * its buttons, one write-only field per secret the Save secret button names
  * (`secretKeepFields`), each under its secret's name with its place and the
  * version it replaces, at the body's measure (INF-5516's plan). The values
@@ -154,7 +154,7 @@ export function readSecretValues(cardId: string): { field: string; value: string
   return readers.get(cardId)?.read();
 }
 
-/** Empties a card's ask fields once Infinitary kept what they held. */
+/** Empties a card's ask fields once HeyGM kept what they held. */
 export function clearSecretValues(cardId: string): void {
   readers.get(cardId)?.clear();
 }

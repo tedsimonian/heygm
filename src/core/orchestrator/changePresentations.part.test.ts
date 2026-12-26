@@ -44,7 +44,7 @@ const PART = [
 ].join("\n");
 
 async function arrange() {
-  const root = scratchDir("infinitary-story-part-");
+  const root = scratchDir("heygm-story-part-");
   const media = join(root, "cards");
   const worktree = join(root, "work");
   const evidence = join(root, "evidence");

@@ -111,7 +111,7 @@ export async function connectClient(
     /**
      * The spellings of channel names its hello says it reads (docs/connection.md,
      * "Two spellings"): this app's own by default; null says none, as a
-     * device from before the Infinitary rename does.
+     * device from before the HeyGM rename does.
      */
     spellings?: readonly string[] | null;
     tamper?: TamperedUpgrade;
@@ -132,7 +132,7 @@ export async function connectClient(
      */
     open?: () => Promise<WebSocket>;
     /**
-     * Pings the home this often, as every Infinitary device does (a Mac's
+     * Pings the home this often, as every HeyGM device does (a Mac's
      * `homeLink.ts`, the phone's `pingEvery`), and cuts nothing for an
      * unanswered one. Absent, it only answers the home's pings.
      */

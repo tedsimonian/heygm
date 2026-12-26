@@ -77,13 +77,13 @@ function tokenCommand(home: string): { command: string; runs: () => number } {
 function boxedCrewmate(
   access: (home: string) => ClaudeAccessSettings | Promise<ClaudeAccessSettings>,
 ) {
-  const home = scratchDir("infinitary-claude-access-home-");
+  const home = scratchDir("heygm-claude-access-home-");
   const client = resolveClaudeExecutable();
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, credential: "settings", ...(client ? { client } : {}) },
   });
   const settings = Promise.resolve(access(home));
-  const env = { PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub };
+  const env = { PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: stub };
   const factory = createClaudeSessionFactory({
     configDir: join(home, ".claude"),
     env: () => env,
@@ -97,7 +97,7 @@ function boxedCrewmate(
     accessSettings: () => settings,
   });
   const spec = crewmateSessionSpec(
-    appPathsFor(scratchDir("infinitary-claude-access-app-")),
+    appPathsFor(scratchDir("heygm-claude-access-app-")),
     {
       ...crewmateToolDelegate(),
       machineId: LOCAL_MACHINE_ID,

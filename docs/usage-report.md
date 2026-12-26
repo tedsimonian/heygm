@@ -1,6 +1,6 @@
 # The usage report
 
-Infinitary reports every provider's usage from its own ledger to the collectors a company or a person points it at, so a team's monitoring shows Infinitary's work instead of $0.
+HeyGM reports every provider's usage from its own ledger to the collectors a company or a person points it at, so a team's monitoring shows HeyGM's work instead of $0.
 Each destination gets one format, and nothing is ever sent in two formats.
 
 | Piece | Where |
@@ -118,14 +118,14 @@ Both are written from the same ledger rows, so every number equals Settings → 
   never the connection's `fm-custom-` id.
   Each also carries `user.email` from the person's own Claude Code login when there is one, as Claude's records do, so a per-person panel counts that person's other work too.
 - **The standard format**, OpenTelemetry's conventions for AI calls at version 1.37.0, pinned on every scope's schema address because those names are still marked in development.
-  All work, Claude's included: `gen_ai.client.token.usage` as a histogram by `gen_ai.token.type`, provider and model, and `infinitary.cost.usage` in estimated US dollars, since the conventions define no cost.
+  All work, Claude's included: `gen_ai.client.token.usage` as a histogram by `gen_ai.token.type`, provider and model, and `heygm.cost.usage` in estimated US dollars, since the conventions define no cost.
   `gen_ai.provider.name` names a custom connection's model by the same provider name as Claude Code's `provider`, never the connection's `fm-custom-` id.
   The conventions name only `input` and `output` token types; cache reads and writes go as `cache_read` and `cache_creation` rather than folding into input, because a provider's input count may or may not include them.
   Traces hold one `invoke_agent` span per first mate or crewmate turn, a `chat {model}` span per ledger row, a child of its turn or a trace of its own for a call outside any turn, such as a reply check, and an `execute_tool {name}` child span per tool run; context shortening and provider retries are not tool runs.
 
-Every metric, event, model call span and turn span is grouped by `infinitary.role` (`firstmate`, `crewmate` or `other`) and the task's saved kind of work (`infinitary.work_kind`); a tool run's span carries the tool's name and call id.
+Every metric, event, model call span and turn span is grouped by `heygm.role` (`firstmate`, `crewmate` or `other`) and the task's saved kind of work (`heygm.work_kind`); a tool run's span carries the tool's name and call id.
 Nothing carries a task title or project name, and only a connection with prompts and replies on carries words.
-`service.name` is `infinitary` unless the destination's own attributes name another.
+`service.name` is `heygm` unless the destination's own attributes name another.
 Metrics are delta sums: each batch says only what it adds.
 
 A session ends a step per model call, so a turn is not one session step: it opens at the session's first words or tool run and ends where its owner settles it, when the first mate is no longer busy or a crewmate's task is no longer running; a crewmate step that failed marks its turn failed, while the first mate's failed steps are not broadcast, so its turn is never marked failed.
@@ -156,18 +156,18 @@ An administrator's managed Claude Code setup (`readManagedReporting`) also gets 
 Each computer reads its own managed setup and sends its own errors and heartbeat there; `createOrgTelemetry` builds it the same way on every computer, from the work mode's `startHelper` and, on the home, `homeOrgTelemetry` (`src/core/usageReport/homeUsageReport.ts`), which also wires the usage ledger and its report into `createServices`.
 A computer that runs work reads only the managed tier (`managedOnly`), needs no Claude Code sign-in, and sends no usage: the home keeps the ledger and sends every task's usage to its own managed setup.
 
-Errors are `infinitary.error` log events in Claude Code's event shape (a body naming the event, `event.name` `error` and `event.timestamp`), where the setup takes logs, batched for five seconds:
+Errors are `heygm.error` log events in Claude Code's event shape (a body naming the event, `event.name` `error` and `event.timestamp`), where the setup takes logs, batched for five seconds:
 - each failed turn of a session this computer's own session factories opened (`turn_failed`), the first mate's and each crewmate's, with `error.kind` from the event's typed facts and the sign-in rules of `authFailure.ts` (`turnFailureKind`); a session another computer runs comes from other factories, so each failure is sent once, by the computer it ran on;
 - each task whose crewmate's session ends failed, from the home, which keeps the task record (`task_failed`), one whose change had merged and so closed as that merge included;
 - each crash of the app's own processes, a window's or a helper's, from Electron's `render-process-gone` and `child-process-gone` (`process_gone`, `followProcessesGone`): an end the app made itself (`killed`, as each task command's utility process ends once it answers) or a clean exit is not a crash; and at the next start a main process that ended without stopping in order, read from the run note (`ended_without_stop`);
 - batches the spool had to drop (`report_dropped`, with `dropped_count`).
 
-Each carries `infinitary.role`, the task's `infinitary.task.id`, its `infinitary.task.key` (on a computer that runs work, from the home's open) and `infinitary.work_kind` where this computer keeps the task's record, the session's harness as `infinitary.harness`, `provider`, `model`, and which computer sent it: `infinitary.computer` (`home` or `work`), the computer's name as `host.name` and the account the app runs under as `user.name`.
+Each carries `heygm.role`, the task's `heygm.task.id`, its `heygm.task.key` (on a computer that runs work, from the home's open) and `heygm.work_kind` where this computer keeps the task's record, the session's harness as `heygm.harness`, `provider`, `model`, and which computer sent it: `heygm.computer` (`home` or `work`), the computer's name as `host.name` and the account the app runs under as `user.name`.
 The error's own words go as `message` only where the setup turns on `OTEL_LOG_TOOL_DETAILS`, as Claude's own client sends a tool's details only then, with keys hidden (`redactObserveText`) and cut at 1,000 characters (`ERROR_MESSAGE_MAX`).
 
 The audit stream's events (`docs/audit-stream.md`) go in the same kept log batches, five seconds after the first, beside the errors.
 
-The heartbeat is a metric where the setup takes metrics, at start and every five minutes (`HEARTBEAT_MS`): the gauge `infinitary.heartbeat`, always 1, with the computer's `infinitary.computer`, `host.name` and `user.name`, so a collector tells which computer went quiet even with no Claude Code sign-in there, the app's version, a digest of this computer's administrator policy (`policyDigest`, `none` with no source; a policy address counts by its serial, state and problem, never when it last answered) and the switches it turns on, and the gauge `infinitary.report.waiting`, the batches kept.
+The heartbeat is a metric where the setup takes metrics, at start and every five minutes (`HEARTBEAT_MS`): the gauge `heygm.heartbeat`, always 1, with the computer's `heygm.computer`, `host.name` and `user.name`, so a collector tells which computer went quiet even with no Claude Code sign-in there, the app's version, a digest of this computer's administrator policy (`policyDigest`, `none` with no source; a policy address counts by its serial, state and problem, never when it last answered) and the switches it turns on, and the gauge `heygm.report.waiting`, the batches kept.
 
 ### Kept until the collector takes it
 
@@ -183,7 +183,7 @@ Each kept batch goes in the protocol the managed setup names for its signal, OTL
 
 ## In a journey
 
-An unpackaged run with `INFINITARY_MANAGED_CLAUDE_SETTINGS_FIXTURE` set reads that file as the managed tier's settings (`standIns.managedClaudeSettings`, `resolvePlacedClaudePolicyFixture`), through the Claude SDK's own settings reader, on the home and on a computer that runs work alike; a packaged app never reads it.
+An unpackaged run with `HEYGM_MANAGED_CLAUDE_SETTINGS_FIXTURE` set reads that file as the managed tier's settings (`standIns.managedClaudeSettings`, `resolvePlacedClaudePolicyFixture`), through the Claude SDK's own settings reader, on the home and on a computer that runs work alike; a packaged app never reads it.
 `tests/e2e/managed-reporting.spec.ts` launches the app with that file naming a local collector that refuses, then takes, what it is sent: Settings → General names its host, Settings → Usage warns while it refuses, and the kept heartbeats arrive once each when it takes them.
 `orgTelemetry.integration.test.ts` holds this section against real local collectors from a home and from a computer that runs work with no Claude Code sign-in, through a restart, and `managedSpool.rules.test.ts` holds the spool's rule over every sequence of up to three steps.
 
@@ -203,4 +203,4 @@ Over gRPC (`grpcCollector`, on the `@grpc/grpc-js` package, which Claude's forwa
 A secure origin is reached with the same certificate files and trusted list as OTLP/HTTP, and an address with no scheme is secure unless the setup's `OTEL_EXPORTER_OTLP_INSECURE` is `true` (`docs/usage.md`, "Certificates").
 An origin named by an IP address sends no TLS server name, since RFC 6066 forbids one and Node.js 25 and later refuse it, and its certificate is still checked against that address (`patches/@grpc__grpc-js@1.14.7.patch`).
 Headers go as lowercase gRPC metadata; one HTTP/2 forbids or gRPC sets itself (such as `connection`, `host`, `te` or `content-type`), or one gRPC metadata cannot carry, is left out with one log line naming it, never its value.
-The calls name `infinitary` as their user agent and follow the proxy settings gRPC reads from the environment (`grpc_proxy`, `https_proxy`, `no_grpc_proxy` and their kin). grpc-js keeps only a failed connection's message, never its code, so a secure origin's failure is called `secure-connection` when that message names a certificate or the TLS handshake, and `unreachable` otherwise.
+The calls name `heygm` as their user agent and follow the proxy settings gRPC reads from the environment (`grpc_proxy`, `https_proxy`, `no_grpc_proxy` and their kin). grpc-js keeps only a failed connection's message, never its code, so a secure origin's failure is called `secure-connection` when that message names a certificate or the TLS handshake, and `unreachable` otherwise.

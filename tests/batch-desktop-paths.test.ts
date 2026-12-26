@@ -4,9 +4,9 @@ import { PASSED, passedRun, workflow } from "./helpers/batchPullFixtures";
 import { runJobNames } from "./helpers/ciJobNames";
 import { workflowValue } from "./helpers/releaseWorkflows";
 
-const androidApp = "android/kit/src/main/kotlin/com/getinfinitary/kit/PhoneSession.kt";
-const sharedFontNotice = "ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt";
-const iphoneProject = "ios/Infinitary/Infinitary.xcodeproj/project.pbxproj";
+const androidApp = "android/kit/src/main/kotlin/com/heygm/kit/PhoneSession.kt";
+const sharedFontNotice = "ios/HeyGM/HeyGMApp/Fonts/Font-licenses.txt";
+const iphoneProject = "ios/HeyGM/HeyGM.xcodeproj/project.pbxproj";
 const ledger = "release-notes/changes/android-session-owner-files.json";
 const desktopInput = "docs/contract.json";
 const docs = "docs/testing.md";

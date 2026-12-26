@@ -6,6 +6,6 @@ import { test } from "@playwright/test";
 // tests/run-evidence-playwright.test.ts creates the release file.
 test("leaves its evidence and holds the run", async () => {
   writeFileSync(test.info().outputPath("evidence.txt"), "held");
-  appendFileSync(process.env.INFINITARY_FIXTURE_LOG as string, "held\n");
-  while (!existsSync(process.env.INFINITARY_FIXTURE_RELEASE as string)) await sleep(50);
+  appendFileSync(process.env.HEYGM_FIXTURE_LOG as string, "held\n");
+  while (!existsSync(process.env.HEYGM_FIXTURE_RELEASE as string)) await sleep(50);
 });

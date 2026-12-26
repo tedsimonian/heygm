@@ -25,8 +25,8 @@ export type {
 export { IntegrationOutcomeUnknown } from "./binding";
 export {
   CREWMATE_INTEGRATIONS_LINE,
+  HEYGM_COMMAND,
   INBOX_COMMAND,
-  INFINITARY_COMMAND,
   INTEGRATIONS_COMMAND,
 } from "./commandWords";
 export { withRan } from "./keptAsks";

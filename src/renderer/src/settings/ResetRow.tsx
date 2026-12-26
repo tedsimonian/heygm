@@ -5,11 +5,11 @@ import { Button } from "../design";
 import { SettingRow } from "./settingRows";
 
 /**
- * Reset Infinitary, in Settings → General (docs/reset.md): the row asks on
+ * Reset HeyGM, in Settings → General (docs/reset.md): the row asks on
  * itself, as Secrets' Forget does, with Keep everything focused so Enter
  * never resets. Then the system's own confirmation (Touch ID, a password,
  * Windows Hello) follows; once given, the app quits, and its next start
- * wipes this computer's Infinitary and opens on the welcome screen.
+ * wipes this computer's HeyGM and opens on the welcome screen.
  *
  * On a computer that controls another's first mate, `home` names that
  * computer: the row resets it first, then this one (docs/reset.md, "From a
@@ -27,7 +27,7 @@ export function ResetRow({ home }: { home?: string } = {}) {
   const returnFocus = useRef(false);
   const confirmButton = useRef<HTMLButtonElement>(null);
   // A pending button is disabled, which drops focus; a reset that comes back
-  // unreached gives it back to Reset Infinitary, still on the question.
+  // unreached gives it back to Reset HeyGM, still on the question.
   const refocus = useRef(false);
 
   useLayoutEffect(() => {
@@ -47,7 +47,7 @@ export function ResetRow({ home }: { home?: string } = {}) {
   const ask = () => {
     setError(null);
     setAsking(true);
-    void window.infinitary.app
+    void window.heygm.app
       .resetScope()
       .then(({ tasks, links }) => {
         setOpenTasks(tasks);
@@ -57,8 +57,8 @@ export function ResetRow({ home }: { home?: string } = {}) {
         setOpenTasks(0);
         setOpenLinks(0);
       });
-    // Kept working files live in Infinitary's own data, so a reset deletes them too.
-    void window.infinitary.retention
+    // Kept working files live in HeyGM's own data, so a reset deletes them too.
+    void window.heygm.retention
       .keptFiles()
       .then(({ bytes, tasks }) => setKeptBytes(tasks > 0 ? bytes : 0))
       .catch(() => setKeptBytes(0));
@@ -69,7 +69,7 @@ export function ResetRow({ home }: { home?: string } = {}) {
   };
   const confirm = () => {
     setResetting(true);
-    void window.infinitary.app.reset().then(
+    void window.heygm.app.reset().then(
       ({ outcome }) => {
         if (outcome === "restarting") return;
         setResetting(false);
@@ -92,7 +92,7 @@ export function ResetRow({ home }: { home?: string } = {}) {
 
   return (
     <SettingRow
-      id="reset-infinitary"
+      id="reset-heygm"
       error={error}
       title={m.settingsGeneralReset()}
       description={

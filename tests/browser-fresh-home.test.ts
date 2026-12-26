@@ -31,13 +31,13 @@ afterEach(() => {
 
 /** A Claude Code on this computer's search path; `ran` exists once anything has run it. */
 function installedClaudeCode(): { ran: string } {
-  const bin = scratchDir("infinitary-installed-claude-");
+  const bin = scratchDir("heygm-installed-claude-");
   const ran = join(bin, "ran");
   const client = join(bin, "claude");
   writeFileSync(client, `#!/bin/sh\n: > "${ran}"\necho "2.1.999 (Claude Code)"\n`);
   chmodSync(client, 0o755);
   vi.stubEnv("PATH", `${bin}${delimiter}${process.env.PATH ?? ""}`);
-  vi.stubEnv("INFINITARY_CLAUDE_CLI", undefined);
+  vi.stubEnv("HEYGM_CLAUDE_CLI", undefined);
   vi.stubEnv("FM3000_CLAUDE_CLI", undefined);
   return { ran };
 }
@@ -66,7 +66,7 @@ test("a seeded home's core finds no Claude Code or Claude login of this computer
   const { ran } = installedClaudeCode();
   const testHome = process.env.HOME;
   const testClaudeDir = defaultClaudeConfigDir();
-  const testClient = process.env.INFINITARY_CLAUDE_CLI;
+  const testClient = process.env.HEYGM_CLAUDE_CLI;
   const seen: { client?: string; claudeDir?: string; homeExisted?: boolean } = {};
 
   const answers = await readHome(() => {
@@ -82,7 +82,7 @@ test("a seeded home's core finds no Claude Code or Claude login of this computer
   expect(existsSync(dirname(seen.claudeDir ?? ""))).toBe(false);
   expect(existsSync(ran)).toBe(false);
   expect(process.env.HOME).toBe(testHome);
-  expect(process.env.INFINITARY_CLAUDE_CLI).toBe(testClient);
+  expect(process.env.HEYGM_CLAUDE_CLI).toBe(testClient);
   expect(defaultClaudeConfigDir()).toBe(testClaudeDir);
 });
 

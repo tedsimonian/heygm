@@ -9,7 +9,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 
 /**
  * The docs site's publish run (docs/docs-site.md, "Publishing"; piece 2 of
- * the docs site's approved plan): it publishes docs.getinfinitary.com only
+ * the docs site's approved plan): it publishes docs.heygm.invalid only
  * from main, only for the authorized operator, one run at a time and never
  * cancelled midway, and only main's newest version. The guard is evaluated
  * as GitHub Actions evaluates it, and the newest-version step runs as a
@@ -34,8 +34,10 @@ type Workflow = {
   jobs: Record<string, Job>;
 };
 type Job = { if: string; name: string; environment: string; "runs-on": string; steps: Step[] };
-const publish = loadYamlFile(".github/workflows/docs-site-publish.yml") as unknown as Workflow;
-const check = loadYamlFile(".github/workflows/docs-site.yml") as unknown as Workflow;
+const publish = loadYamlFile(
+  ".github/upstream-workflows/docs-site-publish.yml",
+) as unknown as Workflow;
+const check = loadYamlFile(".github/upstream-workflows/docs-site.yml") as unknown as Workflow;
 const job = publish.jobs.publish as Job;
 
 const OPERATOR = "kunchenguid";
@@ -66,7 +68,7 @@ describe("who and what starts a publish", () => {
   // publish runs again after a release ("the docs site's checkouts" below
   // holds what it fetches).
   it("follows the release run", () => {
-    const release = loadYamlFile(".github/workflows/release.yml") as { name: string };
+    const release = loadYamlFile(".github/upstream-workflows/release.yml") as { name: string };
     expect(publish.on.workflow_run).toEqual({ workflows: [release.name], types: ["completed"] });
   });
 
@@ -74,11 +76,11 @@ describe("who and what starts a publish", () => {
   // check passed is the change that publishes.
   it("publishes on the files the docs site's check covers", () => {
     const own = (paths: string[] = [], file: string) =>
-      paths.filter((path) => path !== `.github/workflows/${file}`);
+      paths.filter((path) => path !== `.github/upstream-workflows/${file}`);
     expect(own(publish.on.push?.paths, "docs-site-publish.yml")).toEqual(
       own(check.on.pull_request?.paths, "docs-site.yml"),
     );
-    expect(publish.on.push?.paths).toContain(".github/workflows/docs-site-publish.yml");
+    expect(publish.on.push?.paths).toContain(".github/upstream-workflows/docs-site-publish.yml");
   });
 
   it.each([
@@ -99,12 +101,8 @@ describe("who and what starts a publish", () => {
       false,
     ],
     ["anyone else", { ...mainPush, actor: "someone-else" }, false],
-    [
-      "the archived earlier project",
-      { ...mainPush, repository: "infinitary-labs/infinitary" },
-      false,
-    ],
-    ["a copy of the repository", { ...mainPush, repository: "someone-else/infinitary" }, false],
+    ["the archived earlier project", { ...mainPush, repository: "tedsimonian/heygm" }, false],
+    ["a copy of the repository", { ...mainPush, repository: "someone-else/heygm" }, false],
     ["a release run on main that succeeded", releaseEnded("success"), true],
     ["a release run that failed", releaseEnded("failure"), false],
     ["a release run from another branch", releaseEnded("success", "inf/other"), false],
@@ -119,7 +117,7 @@ describe("who and what starts a publish", () => {
 
   it("runs one publish at a time, keeping every waiting run and never cancelling one", () => {
     expect(publish.concurrency).toEqual({
-      group: "docs-getinfinitary-live",
+      group: "docs-heygm-live",
       "cancel-in-progress": false,
       queue: "max",
     });
@@ -159,7 +157,7 @@ describe("a release run publishes only when it was a stable release", () => {
 
   /** The step as a runner runs it, with a stand-in `gh` answering the run's job names. */
   function stable(names: string[]) {
-    const folder = scratchDir("infinitary-docs-release-");
+    const folder = scratchDir("heygm-docs-release-");
     try {
       const bin = join(folder, "bin");
       mkdirSync(bin);
@@ -245,7 +243,7 @@ describe("the docs site's checkouts", () => {
   });
 
   it.each(steps)("the %s fetches main, the release tags and the commit alone", (_, step) => {
-    const folder = scratchDir("infinitary-docs-checkout-");
+    const folder = scratchDir("heygm-docs-checkout-");
     try {
       const work = join(folder, "work");
       const checked = join(folder, "checked");
@@ -329,7 +327,7 @@ describe("only main's newest version publishes", () => {
   };
 
   beforeEach(() => {
-    folder = scratchDir("infinitary-docs-publish-");
+    folder = scratchDir("heygm-docs-publish-");
     origin = join(folder, "origin.git");
     work = join(folder, "work");
     git(folder, "init", "-q", "--bare", "-b", "main", origin);
@@ -414,7 +412,7 @@ describe("only main's newest version publishes", () => {
     commit("fix: an app change", "src/main/index.ts");
     commit(
       "feat: a design system change the site does not read",
-      ".claude/skills/infinitary-design/tokens/motion.css",
+      ".claude/skills/heygm-design/tokens/motion.css",
     );
     expect(run({ COMMIT: older, EVENT: "push" })).toMatchObject({
       status: 0,
@@ -427,14 +425,14 @@ describe("only main's newest version publishes", () => {
   it.each([
     [
       "adds a font beside the fonts the site already reads",
-      ".claude/skills/infinitary-design/assets/fonts/new.woff2",
+      ".claude/skills/heygm-design/assets/fonts/new.woff2",
     ],
     ["changes the archive pins", "release-notes/archive.json"],
     ["changes an archived manifest", "release-notes/releases/0.8.2.json"],
     ["adds a file directly under the site's folder", "docs-site/tsconfig.json"],
     ["edits a file directly under the site's folder", "docs-site/.gitignore"],
   ])("leaves a merge to the newer merge's run when that merge %s", (_, file) => {
-    commit("feat: a font", ".claude/skills/infinitary-design/assets/fonts/first.woff2");
+    commit("feat: a font", ".claude/skills/heygm-design/assets/fonts/first.woff2");
     commit("docs: ignore the build", "docs-site/.gitignore");
     const older = commit("docs: a page", "docs-site/src/content/docs/install.md");
     commit("docs: a later change", file);
@@ -504,7 +502,7 @@ describe("the summary of the version serving before a publish", () => {
 
   /** The step as a runner runs it, with a stand-in `pnpm` answering for wrangler. */
   function summarize(answer: string | null) {
-    const folder = scratchDir("infinitary-docs-record-");
+    const folder = scratchDir("heygm-docs-record-");
     try {
       const bin = join(folder, "bin");
       mkdirSync(bin);
@@ -553,7 +551,7 @@ describe("the summary of the version serving before a publish", () => {
 });
 
 // The site's first publish (INF-4827): the live check asked the runner's
-// resolver about docs.getinfinitary.com 0.1 s after the upload, before its DNS
+// resolver about docs.heygm.invalid 0.1 s after the upload, before its DNS
 // record existed, and every try then failed on the resolver's kept "no such
 // name"; its failure then pointed at restoring an earlier version that a first
 // publish does not have.
@@ -571,7 +569,7 @@ describe("the live check after a publish", () => {
    * script it runs, and for `sleep`.
    */
   function check(env: { EARLIER: string; WAIT: number; LIVE: number }) {
-    const folder = scratchDir("infinitary-docs-live-");
+    const folder = scratchDir("heygm-docs-live-");
     try {
       const bin = join(folder, "bin");
       mkdirSync(bin);
@@ -621,7 +619,7 @@ describe("the live check after a publish", () => {
     expect(missing.status).toBe(1);
     expect(missing.scripts).toEqual(["docs-site/scripts/wait-for-address.mjs"]);
     expect(missing.stdout).toContain(
-      "::error::The wait for docs.getinfinitary.com at its zone's name servers stopped",
+      "::error::The wait for docs.heygm.invalid at its zone's name servers stopped",
     );
   });
 

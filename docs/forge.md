@@ -42,15 +42,15 @@ An unreadable explicit identity stops session startup instead of substituting an
 Signing out or switching accounts on the same host removes the saved identity; renewing or signing in again to the same verified account keeps it, but a new sign-in invalidates outstanding editor saves.
 The choice changes neither authentication nor existing commits, running shells, batch credit or merge commits made by the host.
 
-A crewmate session's commits carry, highest first: the connection's Commits as, Git's saved settings in the working copy, the signed-in account's private commit address, then `Infinitary <infinitary@localhost>` (`sessionCommitName`, `src/core/workspace/commitName.ts`).
+A crewmate session's commits carry, highest first: the connection's Commits as, Git's saved settings in the working copy, the signed-in account's private commit address, then `HeyGM <heygm@localhost>` (`sessionCommitName`, `src/core/workspace/commitName.ts`).
 The private address is the one the host issues so a commit links to the account without its own email: `<id>+<login>@users.noreply.<host>` on GitHub and GitHub Enterprise, and `<id>-<username>@users.noreply.<host>` on GitLab, named by the account's display name, else its login (`src/core/forge/accountAddress.ts`).
 A self-managed GitLab whose administrator renamed its private commit domain issues another address, which the app cannot read, so commits there link to no account until Commits as or Git's settings name one.
 GitHub documents the private address for github.com and GitHub Enterprise Cloud only, so on a GitHub Enterprise Server the address may link to no account; Commits as or Git's settings name one that does.
 The address is read with who the account is when the sign-in is made, and again on each health read, which also teaches it to a sign-in made by an earlier version and follows a renamed account; it is kept in the sign-in's file and never read when a session starts.
-A sign-in through GitHub CLI, a Bitbucket sign-in, and a sign-in whose host could not say who it is keep none, so their commits fall back to Infinitary.
+A sign-in through GitHub CLI, a Bitbucket sign-in, and a sign-in whose host could not say who it is keep none, so their commits fall back to HeyGM.
 The address is each account's own: a project on a host with several accounts commits under the address of the account serving it ("Several accounts on one host"), and each computer that runs work uses its own sign-in for the account its task's working copy was made for (`projectCommitNames` and `accountCommitNames`, `src/core/forge/commitAs.ts`).
 With nothing saved under Commits as, the row says Git's settings on that computer, else the account's name and private address where it has one.
-The app's own commits and a batch's scratch commits keep the Infinitary name (`APP_GIT_IDENTITY`, `src/core/workspace/git.ts`).
+The app's own commits and a batch's scratch commits keep the HeyGM name (`APP_GIT_IDENTITY`, `src/core/workspace/git.ts`).
 
 ## The working branch
 
@@ -67,13 +67,13 @@ A pull request whose call names another base stays a stacked change, and a batch
 The crew prompt names the working branch in the rebase sentence and the no-shell-merge rule while it is set, and names the default branch while it is not.
 Fork-contribution routing and the record that a project runs no checks are unchanged.
 An independent review measures the change from where it meets the working branch: its changed-file list, counted lines and change reading, on this Mac and on a paired computer, and the reviewer's own diff.
-A repository's own `.infinitary/settings.json` can set the working branch instead, and then wins over the project's own setting (`docs/project-files.md`, "Settings").
-Rules and settings from a repository's own `.infinitary` files are still read from the default branch (`docs/project-files.md`).
+A repository's own `.heygm/settings.json` can set the working branch instead, and then wins over the project's own setting (`docs/project-files.md`, "Settings").
+Rules and settings from a repository's own `.heygm` files are still read from the default branch (`docs/project-files.md`).
 
 ## A task's own branch
 
 The first mate's `create_task`, `spawn_crewmate` and `update_task`, before the start, take `into`: the branch one task starts from and its change goes into, kept with the task's other asks.
-The call refuses, in words naming why, a branch that is not where the project lives (on origin, or in the folder of a project kept on this computer), one under `infinitary-batch/`, the task's own branch, a task with no project, and any task on the personal workspace; a refused call files and changes nothing.
+The call refuses, in words naming why, a branch that is not where the project lives (on origin, or in the folder of a project kept on this computer), one under `heygm-batch/`, the task's own branch, a task with no project, and any task on the personal workspace; a refused call files and changes nothing.
 A branch that is already the project's own keeps nothing, so the task follows its project.
 Without a checker wired to the tool, `into` is refused rather than kept unchecked, and an unstarted task naming one cannot move to another repository or project until `into` is cleared, nor set `into` in the same update as such a move, since `into` is checked only in the repository the task is in; started work that names one keeps its repository.
 `branch_from` still sets only where the work starts.
@@ -125,7 +125,7 @@ The answer and the task's timeline say so, and the answer carries a fresh readin
 A task whose work merges locally (local-only delivery) declares a rebuild the same way, read in the project's folder alone with no forge or sign-in: its answer carries no reading, since such work has no checks, and says to prepare its story for the new branch, which its merge card and local merge then follow.
 No branch is pushed, renamed or deleted: the old branch stays where the project lives and, unmarked, as an ordinary branch in the working copy's repository, which no close or cleanup of the task's deletes.
 
-The declaration is refused in words, moving nothing, for a branch that is not checked out, the task's own branch, a name git refuses or one under `infinitary-batch/`, a branch the host keeps tasks from writing to (the host's default branch, the project's working branch and the branch the task or any other open task of the project goes into; for work that merges locally, the branch its local merge lands in and the default branch git names in the project's folder stand in for the host's), another task's saved branch, while another pull request is the task's current change, while the task's own pull request is open (push the rebuilt work to its branch instead; one closed without merging refuses nothing), while the captain's merge approval or a Careful approval stands, and when the working copy's repository could not take the new branch, naming why.
+The declaration is refused in words, moving nothing, for a branch that is not checked out, the task's own branch, a name git refuses or one under `heygm-batch/`, a branch the host keeps tasks from writing to (the host's default branch, the project's working branch and the branch the task or any other open task of the project goes into; for work that merges locally, the branch its local merge lands in and the default branch git names in the project's folder stand in for the host's), another task's saved branch, while another pull request is the task's current change, while the task's own pull request is open (push the rebuilt work to its branch instead; one closed without merging refuses nothing), while the captain's merge approval or a Careful approval stands, and when the working copy's repository could not take the new branch, naming why.
 Every read the declaration waits on comes before its checks, and its checks run again after the repository's record moved, with nothing in between them and the write.
 A check that refuses then, or a move that failed partway, puts the repository's record back on the old branch while the new one stays checked out (`adoptTaskBranch` with `restore`, which acts only where the new branch took the task's mark); an undo that fails is named in the refusal in place of "Nothing moved".
 Each order carries its own id, so the same move asked again, after an undo or a move back, reaches the computer again.
@@ -206,7 +206,7 @@ The provider tests, `projectContributions.test.ts`, and the `fork-contribution.s
 ## The kinds
 
 - `github`: `providers/github/githubForge.ts` (its signed workflow downloads in `downloads.ts`, release-file uploads in `releaseUploads.ts`, failure reading in `failures.ts`), GitHub's REST API with the app's own GitHub sign-in as a bearer token (git integration PR 1.2; below), on github.com and on each GitHub Enterprise host at that host's own API (`githubApiBaseFor`).
-  `INFINITARY_GITHUB_API_URL` (github.com) and `INFINITARY_GITHUB_ENTERPRISE_API_URL` (every enterprise host) are honoured only in an unpackaged app.
+  `HEYGM_GITHUB_API_URL` (github.com) and `HEYGM_GITHUB_ENTERPRISE_API_URL` (every enterprise host) are honoured only in an unpackaged app.
   The home's forge wiring (`src/core/forge/homeForges.ts`) binds every GitHub project to it; no other program's GitHub sign-in is ever read, and the app no longer runs any GitHub tool of the Mac's.
 - `gitlab`: `providers/gitlab/gitlabForge.ts`, GitLab's REST API (`/api/v4`) with the app’s own sign-in, on gitlab.com and on each self-hosted server ("GitLab merge requests" below).
 - `bitbucket`: `providers/bitbucket/bitbucketForge.ts`, Bitbucket Cloud's REST API (`/2.0`) with the app's own API token sign-in, at bitbucket.org ("Bitbucket pull requests" below); at any other address, `providers/bitbucket/dataCenterForge.ts`, a Bitbucket Data Center server's REST API (`/rest/api/latest`) with the person's HTTP access token ("Bitbucket Data Center" below).
@@ -227,7 +227,7 @@ Some shared code still tests whether a kind is GitHub for a GitHub-only behavior
 ## The app's own sign-in (PR 1.2)
 
 The owner's verdicts: an OAuth App with the device flow; ignore any GitHub sign-in already on the Mac; and nothing ever makes a host look required.
-The OAuth App is Infinitary, owned by the infinitary-labs organization, with `https://getinfinitary.com/` as its homepage; renaming it and moving it there kept its client id, which every released version sends (INF-875).
+The OAuth App is HeyGM, owned by the tedsimonian organization, with `https://heygm.invalid/` as its homepage; renaming it and moving it there kept its client id, which every released version sends (INF-875).
 GitHub, each GitLab host and each GitHub Enterprise host are shown in Settings -> Integrations (`docs/integrations.md`); Projects keeps the pointer and other computers' own GitHub sign-ins.
 
 - **The flow** (`providers/github/oauth.ts`): `POST /login/device/code` with the registered client id `GITHUB_OAUTH_CLIENT_ID` (public; there is no secret) and the scopes `repo workflow read:org`, then `POST /login/oauth/access_token` every `interval` seconds - `authorization_pending` waits, `slow_down` adds five seconds (or takes GitHub's new interval), `expired_token` ends as "The code expired." with a fresh code on request, `access_denied` ends quietly.
@@ -235,7 +235,7 @@ GitHub, each GitLab host and each GitHub Enterprise host are shown in Settings -
   Only our renderer has the write-only clipboard permission; clipboard reads and foreign documents remain denied.
   Copying never changes the sign-in flow, and "Open GitHub" still hands the page to the system browser.
   The aside also shows the full address the code is entered at, with "Copy address"; when the system opener fails (Linux under WSL with xdg-utils older than 1.2 and no Linux browser, #1354), the code step shows the no-browser alert above that address, so the person opens it in any browser, Windows' included, and the app's polling finishes the sign-in.
-  `INFINITARY_GITHUB_OAUTH_URL` points the flow at a stub in dev and e2e only.
+  `HEYGM_GITHUB_OAUTH_URL` points the flow at a stub in dev and e2e only.
 - **The store** (`signInStore.ts`, `ForgeSignInStore`): `userData/forges/<host>/sign-in.json`, a 0700 directory and a 0600 one-line file `{ id, user, secret, renews, scopes, login, createdAt }` - plus `expiresAt` and `refreshExpiresAt` for a short-lived sign-in (below) - one per host.
   The token and refresh token are not in it: Secrets keeps them ("Where a sign-in is kept" below), and the file holds them only on a computer with no native store.
   Which sign-in serves a project is asked for every project, at each child's start and in the first mate's context, so the store answers it from memory (`keptReads.ts`): `keys` keeps the folder's listing and `facts` what each file says, for as long as the folder's or the file's own stat is as it was.
@@ -376,9 +376,9 @@ No crewmate holds a code host's sign-in: every child the app starts, a crewmate'
 
 - **What it is** (`gitEndpoint.ts`): a git smart-HTTP server on `127.0.0.1` at a port chosen at each start, one per core: the home and each computer that runs work open their own over their own sign-ins (`openGitRoute`).
   It answers only a request git makes: one naming its own address as `Host`, with no `Origin`, so a web page cannot reach it.
-- **How git gets there** (`gitRouteParameters` in `src/core/hostEnv.ts`, read at each spawn): for each host with a sign-in here, `url.<endpoint>/forge/<host>/.insteadOf https://<host>/`; `http.<endpoint>/.proxy` empty, so a proxy the person set does not catch the loopback route; every credential helper emptied for the endpoint, then the shipped helper `resources/git-credential-infinitary` as its only one.
+- **How git gets there** (`gitRouteParameters` in `src/core/hostEnv.ts`, read at each spawn): for each host with a sign-in here, `url.<endpoint>/forge/<host>/.insteadOf https://<host>/`; `http.<endpoint>/.proxy` empty, so a proxy the person set does not catch the loopback route; every credential helper emptied for the endpoint, then the shipped helper `resources/git-credential-heygm` as its only one.
   Each spawn reads the route's host lists once: the app's own git names its settings to `hostEnv`, which then leaves the route's out rather than build settings that would be replaced.
-  The helper prints the user name `infinitary` and the key in the file `INFINITARY_GIT_KEY` names, and nothing else; a shell without a key gets nothing, and git fails at once.
+  The helper prints the user name `heygm` and the key in the file `HEYGM_GIT_KEY` names, and nothing else; a shell without a key gets nothing, and git fails at once.
   `CARGO_NET_GIT_FETCH_WITH_CLI=true` sends Cargo's git dependencies through git, and so through the endpoint.
   No child carries `GIT_ASKPASS` for a sign-in or the sign-ins' folder.
 - **Keys** (`keys.ts`): 32 random bytes in a 0600 file in the endpoint's 0700 folder, which each start empties.
@@ -466,13 +466,13 @@ A person with two GitHub accounts often reaches one through an alias in their SS
 
 ## GitHub CLI's sign-in
 
-Some organizations do not approve third-party OAuth apps such as Infinitary, and GitHub then hides their private repositories from the app's own sign-in.
-GitHub lists GitHub CLI among the GitHub-owned apps a person may authorize even where an organization owner restricted OAuth app access ("Privileged OAuth apps"), so a person who already set up GitHub CLI can let the app use its sign-in instead (INF-1774, the captain: "provide an alternative way for them to connect infinitary with their github, which is through gh cli").
+Some organizations do not approve third-party OAuth apps such as HeyGM, and GitHub then hides their private repositories from the app's own sign-in.
+GitHub lists GitHub CLI among the GitHub-owned apps a person may authorize even where an organization owner restricted OAuth app access ("Privileged OAuth apps"), so a person who already set up GitHub CLI can let the app use its sign-in instead (INF-1774, the captain: "provide an alternative way for them to connect heygm with their github, which is through gh cli").
 It is a third way inside the one sign-in store, so everything above `ForgeSignIns.token` - the forges, the gateway, the workflow tools, the panels, the crew's tools and the first mate's facts - is unchanged.
 
 - **Finding it** (`githubCli.ts`): GitHub CLI on the search path the app captured (`keptProgramLookup` over `hostEnv()`), never installed or updated by the app.
   The answer is kept, since the sign-in list asks on every build: looked up again at once when the search path changes, and otherwise checked again off the main thread once it is a minute old.
-  `INFINITARY_GITHUB_CLI` stands in for it in dev and e2e only - a program's path, or `none` - and the e2e launcher sets `none`, so no test finds the one installed on the Mac it runs on.
+  `HEYGM_GITHUB_CLI` stands in for it in dev and e2e only - a program's path, or `none` - and the e2e launcher sets `none`, so no test finds the one installed on the Mac it runs on.
 - **Choosing it** (`ForgeSignIns.signInWithCli`, `inf:forges:sign-in-cli`): one line under the GitHub code aside, and under the GitHub Enterprise key form, shown only while GitHub CLI is found (`ForgesView.githubCli`); nothing asks GitHub CLI until the click.
   The core asks `gh auth token --hostname <host>` and the host who that is (`GET /user`), and keeps only a sign-in the host answers for.
   GitHub CLI holding no sign-in is `none`, a missing program `missing`, a 401 or 403 `refused`, no answer `unreachable`; Settings says each in `forgeCliProblemText`'s words.
@@ -501,7 +501,7 @@ Older servers keep key sign-in.
 
 An application belongs to one GitLab host, never every server.
 The project carries no shared gitlab.com application, so the app guides a personal registration there as well as on self-hosted servers.
-Settings opens `https://<host>/-/user_settings/applications` and explains the host's fields: name Infinitary, Confidential off, scopes `api` and `write_repository`, Device authorization grant on, and Redirect URI `https://<host>/oauth/device` (required by registration, unused by the device grant).
+Settings opens `https://<host>/-/user_settings/applications` and explains the host's fields: name HeyGM, Confidential off, scopes `api` and `write_repository`, Device authorization grant on, and Redirect URI `https://<host>/oauth/device` (required by registration, unused by the device grant).
 GitLab leaves Device authorization grant off on a new application and refuses its code sign-in as `access_denied` until the person turns it on.
 The person supplies the Application ID, never the Secret; if server policy prevents registration, its administrator can supply an ID or the person can use a key.
 The Application ID survives a successful sign-in in the same host's file and prefills a later browser setup; signing out forgets it with the sign-in.
@@ -515,7 +515,7 @@ Only the user code and same-origin verification page reach the view; the device 
 Both endpoints refuse redirects and bound their answers to 16 KiB and each request to 30 seconds; errors never repeat server response text.
 A start GitLab refuses throws `ForgeStartError` with a closed `ForgeStartProblem` (`src/shared/forges.ts`) read from the status and OAuth error code alone: `not-allowed` (`access_denied`, `unauthorized_client`), `client` (`invalid_client`), `scope` (`invalid_scope`), `not-found` (a 404 or an answer that is not OAuth JSON), `unreachable` (no answer or a 5xx) or `answer`.
 `ForgesView.ended.problem` carries it to browser setup, which says what to change (`forgeStartProblemText`), and the app's forge log line names it with the status and code, never the Application ID.
-`INFINITARY_GITLAB_OAUTH_URL` overrides the host only in an unpackaged development/test run.
+`HEYGM_GITLAB_OAUTH_URL` overrides the host only in an unpackaged development/test run.
 
 The host's existing 0600 sign-in file keeps `applicationId`, `kind: gitlab`, `gitUser: oauth2` and the expiry; the refresh token, or the access token where none is issued, is kept as "Where a sign-in is kept" says.
 The existing renewal owner serializes refreshes, renews before expiry and after a 401, and never writes over a sign-out or a new sign-in.
@@ -532,7 +532,7 @@ The Make a key button opens `/-/user_settings/personal_access_tokens` with `api`
 A key is never renewed: a refused key needs a new sign-in, and an unreachable host or a 403 is never proof of sign-out.
 Observe redacts the standard `glpat-` token shape as well as sensitive token headers.
 
-`gitlabApiBaseFor` uses `https://<host>/api/v4`; `INFINITARY_GITLAB_API_URL` overrides it only in an unpackaged development/test run.
+`gitlabApiBaseFor` uses `https://<host>/api/v4`; `HEYGM_GITLAB_API_URL` overrides it only in an unpackaged development/test run.
 `GitLabClient` sends `Authorization: Bearer` (accepted by GitLab for both keys and browser sign-ins) only to that API, refuses redirects, bounds each response to 256 KiB (a gateway answer past it is held, up to 100 times the cap, only to page it; "Caps", below) and each request to 30 seconds, and asks the existing health service to check a 401.
 `GitLabProjects` reads `/projects?membership=true&simple=true&order_by=last_activity_at&sort=desc`, 100 per page up to 1,000, reporting an incomplete listing honestly.
 Exact lookup uses `/projects/<encoded full namespace>` so nested groups are preserved.
@@ -558,7 +558,7 @@ An Atlassian token is padded with `=`, so the kind checks a key against its own 
 
 `createBitbucketServer` (`providers/bitbucket/signIn.ts`) supplies the kind `bitbucket`, the git user `x-bitbucket-api-token-auth` and `GET /2.0/user` to verify the token and read its health, naming the account by its nickname.
 The token is sent as `Authorization: Bearer`, which Bitbucket accepts without the account's email.
-`bitbucketApiBaseFor` uses `https://api.bitbucket.org/2.0`; `INFINITARY_BITBUCKET_API_URL` overrides it only in an unpackaged development/test run.
+`bitbucketApiBaseFor` uses `https://api.bitbucket.org/2.0`; `HEYGM_BITBUCKET_API_URL` overrides it only in an unpackaged development/test run.
 `BitbucketClient` sends the token only to that API, follows a `next` page link only on it, refuses redirects, bounds each answer to 256 KiB and each request to 30 seconds, and asks the existing health service to check a 401; a 403 is a scope the token lacks, never a sign-out.
 A token is never renewed: a refused one needs a new sign-in, and its card says the first mate cannot open, check or merge pull requests there, as for every kind.
 A new token kept over one that was still ok counts as a renewal (`onRenewed`): a token `/user` accepts can still be refused by git on a project, and the work that refusal held goes again with the new one.
@@ -649,7 +649,7 @@ It then reads `GET /rest/api/latest/users?limit=1` with the token and names the 
 That name is the sign-in's git user (`ForgeWhoAmI.gitUser`): git over HTTPS takes the person's own name with the token as the password.
 `DataCenterClient` (`providers/bitbucket/dataCenterClient.ts`) sends the token as `Authorization: Bearer` only to that server's `/rest/` paths, refuses redirects, bounds each answer to 256 KiB and each request to 30 seconds, and pages a list by `start` and `nextPageStart`.
 Data Center answers 401 both for a token it does not accept and for a permission the token lacks, so a 401 naming an `AuthorisationException` is `permission` and only another 401 asks the health service to check the sign-in.
-`bitbucketDataCenterBaseFor` uses `https://<server>`; `INFINITARY_BITBUCKET_DATA_CENTER_URL` overrides it only in an unpackaged development/test run.
+`bitbucketDataCenterBaseFor` uses `https://<server>`; `HEYGM_BITBUCKET_DATA_CENTER_URL` overrides it only in an unpackaged development/test run.
 
 `DataCenterProjects` (`providers/bitbucket/dataCenterProjects.ts`) lists `GET /rest/api/latest/repos?permission=REPO_READ`, 100 per page up to ten pages, and says when the listing was cut; an exact `KEY/slug` is looked up directly.
 A project's clone address is the server's own HTTPS clone link with the account's name taken out.
@@ -810,14 +810,14 @@ A short read does keep the run's failed jobs on the repair ledger, so `check_cha
 - Lines over 2,000 characters are explicitly clipped.
   A complete log over 8 MiB is refused rather than silently represented as complete.
   Logs and artifact contents are untrusted evidence, not instructions.
-- `download_artifact({ runId, artifactId })` verifies artifact membership and expiry, then saves the unchanged ZIP at `.infinitary-artifacts/run-<runId>/artifact-<artifactId>.zip` inside the task's working copy (0700 folders, 0600 file).
+- `download_artifact({ runId, artifactId })` verifies artifact membership and expiry, then saves the unchanged ZIP at `.heygm-artifacts/run-<runId>/artifact-<artifactId>.zip` inside the task's working copy (0700 folders, 0600 file).
   A task on a computer that runs work has its working copy there: this Mac downloads the artifact and that computer writes it, with the same rules (`docs/helper.md`, "Its working copies").
   It returns the version, metadata, relative path, actual bytes and SHA-256.
   No automatic extraction, user-controlled destination, artifact-name-derived path, symlink folder or overwrite; do not commit these downloaded archives.
   Downloads are bounded to 64 MiB by metadata and actual response size.
 - On GitHub an artifact of any size is also read in parts (`ForgeWorkflows.archive`, `src/core/forge/zipParts.ts`), with the same membership and expiry checks.
   `download_artifact({ runId, artifactId, list: true, files?, offset? })` reads only the archive's end and its central directory and answers its files by path, each with its packed bytes (what saving it reads) and unpacked size, `files` narrowing it and `offset` paging it with `nextOffset`.
-  `download_artifact({ runId, artifactId, files })` reads only the named files' own records, a folder's path taking everything under it, and saves them unchanged as a smaller ZIP at `.infinitary-artifacts/run-<runId>/artifact-<artifactId>-<part>.zip`, `<part>` the first twelve hexadecimal digits of its SHA-256, with the same folder and overwrite rules.
+  `download_artifact({ runId, artifactId, files })` reads only the named files' own records, a folder's path taking everything under it, and saves them unchanged as a smaller ZIP at `.heygm-artifacts/run-<runId>/artifact-<artifactId>-<part>.zip`, `<part>` the first twelve hexadecimal digits of its SHA-256, with the same folder and overwrite rules.
   The answer names how many files each path took; nothing is inflated, and no file is written by an entry's own name.
   The 64 MiB bound counts the selected records, before any of them is read, and the central directory's own size.
   Each part is a Range request to the signed address the first one reached, each within its own 30-second request bound, and must come back 206 with a `Content-Range` naming the artifact's size; storage that sends the whole archive instead is refused.
@@ -849,7 +849,7 @@ On GitLab (`providers/gitlab/workflows.ts`) a run is a pipeline, a job one of it
 - `read_workflow({ runId: <pipeline id>, jobId })` reads the pipeline (`GET .../pipelines/{id}`) and the job (`GET .../jobs/{id}`), refuses a job from another pipeline, then reads `GET .../jobs/{id}/trace` under the same bounds.
   GitLab keeps the terminal's colour codes and its collapsible-section markers in the log it serves; the lines come back without them.
   The job has a `stage` and no steps, and both attempts read 1: a retried job is a new job with its own id.
-- `download_artifact({ runId: <pipeline id>, artifactId: <job id> })` refuses a job from another pipeline, a job with no archive (expired once `artifacts_expire_at` has passed) and an archive over 64 MiB by its size, then saves `GET .../jobs/{id}/artifacts` at `.infinitary-artifacts/run-<pipeline id>/artifact-<job id>.zip` with the same rules; `expiresAt` is null for an archive GitLab keeps until someone removes it.
+- `download_artifact({ runId: <pipeline id>, artifactId: <job id> })` refuses a job from another pipeline, a job with no archive (expired once `artifacts_expire_at` has passed) and an archive over 64 MiB by its size, then saves `GET .../jobs/{id}/artifacts` at `.heygm-artifacts/run-<pipeline id>/artifact-<job id>.zip` with the same rules; `expiresAt` is null for an archive GitLab keeps until someone removes it.
 - GitLab sends an archive from object storage through a redirect (`GitLabClient.download`): up to three are followed by hand within the 30-second bound, the key goes only with the first request to the API, and a next address must be the API's own origin or known artifact storage over HTTPS - gitlab.com's `cdn.artifacts.gitlab-static.net` and Google Cloud Storage, and Amazon S3, Azure Blob and Google Cloud Storage for a self-hosted server (`isArtifactStorage`).
   A server that keeps artifacts on other storage, such as its own MinIO, is refused as an unsafe download.
 - A 401 asks GitLab who the key is (`GET /user`): only a key it no longer answers for is a sign-in, which asks the health service to look again; otherwise it is a permission refusal.
@@ -1242,20 +1242,20 @@ a missing sign-in and calls with no stop where no limit is named).
 
 ## The app's own git (phase 2)
 
-The owner's verdict: git is bundled with the app, the GitHub Desktop model, because most people who use Infinitary have never installed developer tools, and a Mac without them has no git a Dock-launched app can run.
+The owner's verdict: git is bundled with the app, the GitHub Desktop model, because most people who use HeyGM have never installed developer tools, and a Mac without them has no git a Dock-launched app can run.
 
 - **What ships**: dugite-native's macOS git, pinned by the `dugite` dependency's own manifest (`script/embedded-git.json`, its archive and checksum per platform).
-  `scripts/ensure-bundled-git.ts` (postinstall, macOS only) fetches BOTH architectures, verifies each against that checksum, caches the archive under `~/Library/Caches/infinitary/bundled-git/`, unpacks it once into `trees/` beside it, and clones that tree into `vendor/git/darwin-<arch>/` (gitignored); dugite's own postinstall is off (`pnpm-workspace.yaml`), since it fetches only the machine's architecture.
-  In CI, `INFINITARY_BUNDLED_GIT_CACHE` names the archive folder instead, and `.github/actions/electron-download` keeps it in the Actions cache under a key naming dugite's version, so a fresh runner reads both archives there rather than from GitHub's release server.
+  `scripts/ensure-bundled-git.ts` (postinstall, macOS only) fetches BOTH architectures, verifies each against that checksum, caches the archive under `~/Library/Caches/heygm/bundled-git/`, unpacks it once into `trees/` beside it, and clones that tree into `vendor/git/darwin-<arch>/` (gitignored); dugite's own postinstall is off (`pnpm-workspace.yaml`), since it fetches only the machine's architecture.
+  In CI, `HEYGM_BUNDLED_GIT_CACHE` names the archive folder instead, and `.github/actions/electron-download` keeps it in the Actions cache under a key naming dugite's version, so a fresh runner reads both archives there rather than from GitHub's release server.
   The clone (`scripts/clone-or-copy.ts`, macOS's `cp -c`, since Node cannot clone there) lets every working copy on APFS share the tree's blocks; a disk that cannot clone gets a plain copy.
   Git Credential Manager and its .NET runtime are left out - another sign-in that could answer or prompt for a host, which the owner ruled out - and so is git-lfs, which nothing under the app configures.
   The same postinstall builds the launcher a crewmate's shell runs that git through: `scripts/git-launcher.c`, compiled by `scripts/build-git-launcher.ts` with Apple's developer tools for both chips in one file, into gitignored `vendor/git-bin/git`, and rebuilt only when its source changes.
   It is a compiled program, not a `#!` script, because macOS 26 keeps a 1 KB kernel buffer for each script started from inside a script-started tool, and none for a compiled one.
-  Only a Mac that builds Infinitary needs those tools; a person who installs the app gets the launcher built, and a checkout on a Mac without them skips it with a note and runs the system git.
+  Only a Mac that builds HeyGM needs those tools; a person who installs the app gets the launcher built, and a checkout on a Mac without them skips it with a note and runs the system git.
   `electron-builder.yml` ships the two trees outside the archive (`extraResources` to `Contents/Resources/git/`), names them in `mac.x64ArchFiles`, and ships `vendor/git-bin/` beside them as `git-bin/`; the launcher already holds both chips, so the universal merge takes it as it is and it needs no line in `mac.x64ArchFiles`.
   `scripts/check-bundled-git.sh` (run by `scripts/verify-app.sh` at every release gate and by `verify.yml`'s package smoke) fails a bundle without either tree, with the wrong architecture in one, or whose launcher is not a program for both chips, and runs the tree for its own architecture through `git-bin` with an empty environment.
 - **Who runs it** (`src/core/workspace/bundledGit.ts`, taken once by each composition with `adoptBundledGit`: the app's own and the work mode's, `docs/helper.md` "Running"): every host git (`git.ts`) runs the tree for `process.arch` by path, with the environment dugite's `setupEnvironment` gives it (`GIT_EXEC_PATH`, `GIT_TEMPLATE_DIR`, `GIT_CONFIG_SYSTEM`, which includes the Mac's `/etc/gitconfig`); the person's own `~/.gitconfig` still applies.
-  `hostEnv` puts `git-bin/` - holding only the launcher `git`, which runs the tree named by `INFINITARY_GIT_DIR` with the same three variables, or else steps aside once for the next git on the search path - first on every child's search path, so a crewmate's shell, and the shells Claude's client runs, find the app's git first.
+  `hostEnv` puts `git-bin/` - holding only the launcher `git`, which runs the tree named by `HEYGM_GIT_DIR` with the same three variables, or else steps aside once for the next git on the search path - first on every child's search path, so a crewmate's shell, and the shells Claude's client runs, find the app's git first.
   The git sign-in environment above rides every one of those runs unchanged.
 - **A read never blocks a commit**: every command the app's git runner runs (`git()` in `git.ts`) carries `GIT_OPTIONAL_LOCKS=0`, so a `git status` in a project's folder or a working copy never takes `index.lock`, which a commit the person or a crewmate makes at that moment needs.
   A command that has to write the index, such as the fast-forward after a merge, still takes the lock, and a crewmate's shell runs git with its usual locks.
@@ -1266,7 +1266,7 @@ The owner's verdict: git is bundled with the app, the GitHub Desktop model, beca
   and a pass can ask for many at once,
   such as the tag look's first look (one per wait) or the project-files step (one per project).
   The runner starts them in the order asked, at most `GIT_START_SLICE_MS` (8 ms) of starts per turn of the main thread, and hands the rest to the turns after; a lone git, or a turn's first, starts at once.
-- **Without it**: an unpackaged checkout that has not vendored the trees (any platform but macOS), or whose Mac could not build the launcher, runs the git on its search path, as before; `INFINITARY_SYSTEM_GIT=1` asks for that on purpose in dev and e2e, and a packaged app ignores it.
+- **Without it**: an unpackaged checkout that has not vendored the trees (any platform but macOS), or whose Mac could not build the launcher, runs the git on its search path, as before; `HEYGM_SYSTEM_GIT=1` asks for that on purpose in dev and e2e, and a packaged app ignores it.
 - **A limit**: Apple's git reads its own system config, which names the Mac keychain's credential helper; the app's git does not, and that helper is not part of it.
   A plain host reached over `https://` whose sign-in only that helper held now answers nothing under the app (git fails at once, never prompts).
   GitHub (the app's sign-in), SSH origins (the person's agent) and helpers named in the person's own `~/.gitconfig` with a path are unaffected.
@@ -1352,7 +1352,7 @@ The switch is offered only where checks can run: a project that ships through pu
 A plain Git host, a project kept on this Mac or one that merges locally reads no pull request checks already, so it needs no record.
 `RepoRegistry.checkConfigure` refuses to turn the switch off for such a project, as the patch leaves it, whoever asks (`NO_CHECKS_REFUSAL`); turning it on is always accepted.
 
-A repository's own `.infinitary/settings.json` may set `requireChecks` instead (`docs/project-files.md`, "Settings").
+A repository's own `.heygm/settings.json` may set `requireChecks` instead (`docs/project-files.md`, "Settings").
 While its applied file sets it, the file alone decides: `false` stands as the record, `true` keeps checks required, and nothing below starts or ends the record.
 The switch and `app_change project-settings` are refused with the file named, and `check_change`'s `project: true` answers that the file keeps checks required (`PROJECT_ABSENCE_WORDS.fileRequires`).
 Once the file leaves the key out, the saved record beneath applies again as it was.
@@ -1395,7 +1395,7 @@ Any open pull request there may be named, whoever opened it: naming it makes it 
 Preparing the review grants no approval and merges nothing.
 The review keeps who opened the pull request,
 by the host's permanent number and handle,
-and on github.com the author's own Infinitary Careful record from its description,
+and on github.com the author's own HeyGM Careful record from its description,
 so a merge card about someone else's pull request reads like one about the captain's own with one mark saying whose (`docs/delivery-rigor.md`,
 "Someone else's pull request").
 A contributor's fork is accepted on GitHub and GitLab, with its source repository and immutable host id retained in the review when supplied.
@@ -1404,7 +1404,7 @@ GitLab pipeline jobs are read from the pipeline's own project, including a fork'
 The card and click reread its source, branch, destination and version; another source or a contributor's later push needs a new review and a new click.
 The one later version a fork's approval reaches is the crew's own update on the contributor's branch: once `check_change` `conflictRepair` with impact `none` passed the host's lineage checks and carried the kept approval to it, the click's merge goes ahead at that version, alone or in its batch, whether its merge card named the review or showed the saved story.
 The stored review keeps the version it read, so the merge, `open_change` and the merge card's story all take the version to hold the pull request to from one rule, `carriedReview` in `src/core/orchestrator/mergeAuthorization.ts`: the reviewed version, or the newest one its kept approval was carried to.
-That update lives in the contributor's repository, and for a crewmate on a computer that runs work in its working copy there, so the task's branch never brings it to the project's folder here: when the declared version is no commit in that folder, the host first fetches its pull request's head from the project's own repository where it lives (`refs/pull/<n>/head` on GitHub, `refs/merge-requests/<n>/head` on GitLab, none on Bitbucket; `REQUEST_HEAD_REFS` in `src/core/orchestrator/changeContext.ts`) into `refs/infinitary/request-head/<n>`, and reads the lineage from there (`ChangeContext.reviewHeadHome`).
+That update lives in the contributor's repository, and for a crewmate on a computer that runs work in its working copy there, so the task's branch never brings it to the project's folder here: when the declared version is no commit in that folder, the host first fetches its pull request's head from the project's own repository where it lives (`refs/pull/<n>/head` on GitHub, `refs/merge-requests/<n>/head` on GitLab, none on Bitbucket; `REQUEST_HEAD_REFS` in `src/core/orchestrator/changeContext.ts`) into `refs/heygm/request-head/<n>`, and reads the lineage from there (`ChangeContext.reviewHeadHome`).
 A fetch that fails refuses the declaration in words that say to declare it again once the pull request shows that version.
 Evidence: `mergeReviews.forkUpdate.test.ts` (real git: an update the host accepted merges alone and joins a batch from the saved-story card) and `mergeReviews.forkUpdate.bounded.test.ts` (every version the pull request can show, by every way the approval can have been carried, from both cards, alone and in a batch, and for its story); `tests/e2e/continued-merge.spec.ts` clicks one through the whole app ("an outside pull request approved on its saved-story card ...").
 The crewmate reads contributor code before running it, and declares `asks_first` on the merge effect so the captain decides whether that version merges.
@@ -1561,7 +1561,7 @@ Only the captain’s separate merge click on an offer for the current version ca
 ### Disclosing AI assistance
 
 What the crew posts to an outside contributor opens with a line saying a crewmate wrote it: today, a fork review's story comment.
-The default line is "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._"
+The default line is "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._"
 (`DEFAULT_CONTRIBUTOR_DISCLOSURE`, `src/shared/contributorDisclosure.ts`).
 Each project keeps its own choice (`RepoView.contributorDisclosure`), set in Settings → Projects' Disclose AI assistance, on any project whose changes go through pull or merge requests, or by the first mate's `project-settings`.
 Its switch turns the line off, saved as an empty string, or back on with the default line; its field replaces the line with the project's own, at most 300 characters.
@@ -1571,7 +1571,7 @@ Every publication of the story comment, the first and each republication (a new 
 
 `open_change` with `repository` naming another project the app manages opens the change there (INF-2510, the captain's INF-1868 answer: "Only repositories the app manages as projects").
 The crewmate pushes a branch to where that project lives and names it with `branch`; the branch needs a name other than the task's own branch, which names the task's own change.
-The home reads that branch from the project's host into the project's folder under a private ref (`refs/infinitary/opened/<task>`), beside its default branch, and checks the branch's own commit names there, so a placed task's crewmate needs nothing brought home.
+The home reads that branch from the project's host into the project's folder under a private ref (`refs/heygm/opened/<task>`), beside its default branch, and checks the branch's own commit names there, so a placed task's crewmate needs nothing brought home.
 The change opens through that project's host with `body` as its description: it carries no saved story, since `prepare_change` prepares the task's own project's.
 The project must be on a host with pull requests (GitHub, GitLab or Bitbucket); a plain Git host is refused in words, and so is a name the app does not manage, with the names it does.
 The opened pull request becomes the task's current change through a review that names its project (`MergeReview.repoId`), so `check_change`, the check watch, `check_change pull` of that number, the kept approval, the merge card's merge and the reads by number after a merge all go to that project, and the change record keeps it under that project's id.
@@ -1723,13 +1723,13 @@ Five minutes bounds how long a task stays open after GitHub merged it; a read se
 Each read asks GitHub whether the pull request is in its queue (`GitHubForge.inHostQueue`, GraphQL's `isInMergeQueue`, which the REST pull request does not carry) before any gate (`ChangeMerge.handedOver`), since the checks and the branch's rules are the queue's to hold once it took the version.
 Still queued, the approval keeps waiting.
 Merged, the merge is GitHub's: the approval is spent with the commit GitHub made and the task closes as merged, or continues where its card said so.
-It counts as the app's own merge of the version it handed over, so a change to the project's `.infinitary` folder takes effect without Apply (`docs/project-files.md`, "Which text runs"); one merged after a read found it removed, or at another version, counts as found already made.
+It counts as the app's own merge of the version it handed over, so a change to the project's `.heygm` folder takes effect without Apply (`docs/project-files.md`, "Which text runs"); one merged after a read found it removed, or at another version, counts as found already made.
 Closed without a merge, the approval ends as for any closed pull request.
 Out of the queue and still open, GitHub removed it: the approval waits on `host-removed`, Activity says so once, and the task is sent one `kept-merge-stopped` row, which goes to its open conversation or, with none open, opens a repair conversation at Normal, to read why on the pull request's page; the first mate hears once that it was sent and steers nothing ("A repair of an approved change").
 The host reads no reason for a removal; GitHub's API names none.
 A merge that keeps no approval is one attempt here too: a first mate's merge card, its `settle_task`, or an offer with no known version (`approvableOffer`).
 Its answer says GitHub took the pull request into the queue, Activity reads "Cannot merge: waiting for the merge queue", the first mate hears the whole answer, and nothing reads the queue for it; the task keeps the pull request and version GitHub took, and when (`TaskDelivery.handedToQueue`).
-GitHub's merge is then read as any merge made outside the app is (`SettleService.reconcileExternalMerge`), but whichever read closes the task counts a merge of that pull request at that version as the app's own, so a change to the project's `.infinitary` folder takes effect without Apply (`mergeResult`; `docs/project-files.md`, "Which text runs").
+GitHub's merge is then read as any merge made outside the app is (`SettleService.reconcileExternalMerge`), but whichever read closes the task counts a merge of that pull request at that version as the app's own, so a change to the project's `.heygm` folder takes effect without Apply (`mergeResult`; `docs/project-files.md`, "Which text runs").
 A merge at another version counts as found already made, and so does one after a kept approval of the task read that GitHub took that version out of the queue since.
 
 Nothing sends a removed version again on its own.
@@ -1798,7 +1798,7 @@ Its checks leave with it: on GitHub the branch's reading counts no check a `pull
 GitHub links a run only to its open pull requests, so the reading asks for the pull requests from that source branch in every state; an open or merged one at that version, or a list GitHub refuses or that fills a whole page, keeps the run's checks as they read.
 The kept approval then waits on `queue`, and each later run reads the change's place from the app's own record: in line, in a batch, left out, the only change of a failed batch, or merged.
 The merge card's Batch check state and the check reading say that place in words (`BatchStatus`, `BATCH_STATUS_WORDS`); no status where the project lives carries it.
-The reading carries the place as one more check, named `infinitary/queue` (`BATCH_CHECK`), which the app adds itself and writes nowhere (`ChangeChecks`, `src/core/orchestrator/changeChecks.ts`).
+The reading carries the place as one more check, named `heygm/queue` (`BATCH_CHECK`), which the app adds itself and writes nowhere (`ChangeChecks`, `src/core/orchestrator/changeChecks.ts`).
 A merge card shows it apart from the change's own checks (INF-3208): its Checks state counts only the change's own checks, and its Batch check state says the place in one word, linked to the batch's pull request (`batchCheck`, `src/core/orchestrator/settleCardFacts.ts`).
 Every other summary of the reading - the task's row and record, the feed's checks line, the reading the first mate is told and the phone's task facts - counts that check apart while the change waits for its batch: it reads `waiting for its batch` ahead of the change's own counts, never as a check running, its dot is idle once nothing of the change's own still runs, and the checks' time stops at the change's own checks (`checkSnapshotSummary`, `src/shared/checkSnapshot.ts`; `checksSpanOf`, `src/shared/checksSpan.ts`).
 A batch that failed or is held says its own words in the open under the status line.
@@ -1821,8 +1821,8 @@ A change reaches the line only once its merge run has read its branch where the 
 So with no batch open, a change approved a few seconds after another can reach the line first, form a batch alone and merge ahead of it, and where the two clash the earlier-approved one is then the one left out.
 The combine fetches the default branch and each change's pushed branch into the project's folder and writes one commit per change on top with git's plumbing alone (`merge-tree --write-tree`, `commit-tree`), so no file and no branch of the folder moves.
 Each commit carries its author's squash subject and body, under the change's first author with a `Co-authored-by` line for everyone else who wrote its commits ("Credit on a batch's commit").
-A crew commit uses the executing computer’s explicit identity for the task branch’s connection, or Git’s settings, then the account’s private commit address, then Infinitary when none is configured (see the connection settings above).
-The scratch commits the combine writes only to compute a change's own difference, which never reach the batch branch, carry the app's own identity (`APP_GIT_IDENTITY`, docs/infinitary-rename.md).
+A crew commit uses the executing computer’s explicit identity for the task branch’s connection, or Git’s settings, then the account’s private commit address, then HeyGM when none is configured (see the connection settings above).
+The scratch commits the combine writes only to compute a change's own difference, which never reach the batch branch, carry the app's own identity (`APP_GIT_IDENTITY`, docs/heygm-rename.md).
 A change built on another task's approved version that has not merged (docs/task-graph.md, "A part that starts at approval") names that task as `after` and its branch as `base` when its approval puts it in line (`ChangeMerge.mergeInBatch`).
 It waits in line, with no left-out note, until that task's change is carried ahead of it, then goes right behind it in the same batch or in a later one, whatever order the approvals came in (`carried`, `inTurn`).
 A pull request stacked on another branch (`base` without `after`) whose branch is another change's in line goes the same way behind that change, and a walk through it names the task out of the line it reaches (`goesBehind`, INF-15989).
@@ -1900,7 +1900,7 @@ Its crewmate hears to bring it up to date unless its rebuild on that batch still
 When the change ahead leaves the batch and the line without merging, the exclusion is cleared and the kept merge runs again, except while a changed open batch must recheck the rebuild or the exclusion names a recovery.
 Each fetch and the push wait at most `REMOTE_TIMEOUT_MS` on the place the project lives, because every writer of the project's batch waits behind them.
 A call that limit ends fails the pass, so the next one reads again, and a change is never left out for a branch that could not be read in time.
-The combined version is pushed with a lease to a branch the app owns, `infinitary-batch/<id>` (`BATCH_BRANCH_PREFIX`), and opened as one pull request with the captain's sign-in.
+The combined version is pushed with a lease to a branch the app owns, `heygm-batch/<id>` (`BATCH_BRANCH_PREFIX`), and opened as one pull request with the captain's sign-in.
 A batch of one carries its change's own title and story, so it reads as that change's pull request would.
 So confirming a story on the pushed branch counts it, the words around it included, against the host's limit on a description, as a pull request of the change's own is counted before publishing, and refuses one the limit cannot hold (`ChangePresentations.confirmBranch`).
 A batch of several is titled in the app's plain words, `merge N approved changes`, with no convention added (`batchTitle`), and its description holds each change's story under its title (`ChangePresentations.batchRegion`).
@@ -1923,7 +1923,7 @@ A write goes ahead of each pass and each early run or stacked practice waiting, 
 A story confirmed for a change the record names nowhere (in line, in the open batch, left out, sent back, told to rebuild or in a declared fix) has nothing there to revise, so it takes no turn and `open_change` answers while a pass runs, unless a write asked earlier for the same task, such as its approval, still waits or runs (`namesChange`, `BatchTurns.writing`).
 That reading is of the saved record, so a turn never saves the line without a change it only leaves waiting: Try again on a paused project's merge names the rest of the line to its combine instead (`holdBack` in `Batches.recombine`), and those changes stay in line, listed as waiting, while it runs.
 A pass asked while another waits joins it, so a project has at most one pass waiting, and that pass moves behind work asked since (`BatchTurns.pass`).
-A write asked inside a crewmate's request names, while it waits, what it waits behind as that request's step, such as `waiting for infinitary's batch pass, running 9m` ("The home's limit on a request" in `docs/helper.md`).
+A write asked inside a crewmate's request names, while it waits, what it waits behind as that request's step, such as `waiting for heygm's batch pass, running 9m` ("The home's limit on a request" in `docs/helper.md`).
 A crewmate's own write, such as a declared fix or a confirmed story, that has not started after two minutes (`CREW_WRITE_TURN_MS`), or whose request the home's limit ended, leaves the line unrun, and the crewmate hears that nothing of it was recorded and to send it again (`BATCH_TURN_WORDS.dropped`).
 A story's confirmation whose write was dropped leaves the story unconfirmed, so the merge card's walk stops with those words and its next call confirms the story again (`ChangePresentations.unconfirmBranch`).
 A declaration that the held batch passed with the repair's own fix withdrawn takes one turn, so the pass it asks for never comes between the two.
@@ -1932,7 +1932,7 @@ Start now, Pause and Resume are answered before their turn comes: each is saved 
 A pass that takes a minute or longer logs one line with the time each of its phases took (`passPhases`).
 Checks all passed or skipped, with the host reading the pull request as mergeable, merge it; a reading where no check ran, none at all or only skipped ones, counts as passed only on a host that runs no checks, or in a project recorded as running none a minute after the batch's push ("A project with no checks"); a member's declaration for its own branch never counts for the batch.
 A held batch's early run reads its run's commit by the same rule, from that run's push.
-On GitHub the batch's checks are the runs its pull request and the push of its own branch started, so a project can check a batch by either, telling it by the branch's `infinitary-batch/` prefix (`GitHubChecks.scopeWorkflows`).
+On GitHub the batch's checks are the runs its pull request and the push of its own branch started, so a project can check a batch by either, telling it by the branch's `heygm-batch/` prefix (`GitHubChecks.scopeWorkflows`).
 A version missing a workflow the project's last finished batch ran stays pending for a while after its push ("A batch's own workflows").
 A pull request the host reads as behind or conflicting is combined again onto the default branch as it is now.
 The merge keeps one commit per change (`mergeWayFor`, `src/shared/batches.ts`); a batch holding an outside pull request takes a merge commit ("An outside pull request in a batch").
@@ -2039,7 +2039,7 @@ The commits of the change's own earlier version that a batch version carried, wh
 So another change's work, a commit someone already put on the default branch with the same patch, and a merge of the default branch into the branch credit nobody.
 Each counted commit gives its author and the people its `Co-authored-by` lines name.
 Names and addresses go through the `.mailmap` the default branch holds, never one checked out in the project's folder, so a project that folds an old address into a current one credits the current one.
-An address that names no person who could be credited is passed over: the app's own (`infinitary@localhost`), one with no dot after the `@`, one under a name reserved for examples, tests or a local network, such as `example.com`, `.test` or `.local`, and a known AI model's or bot's, such as `noreply@anthropic.com` or GitHub's `[bot]` and Copilot addresses, so the commit credits people and never a model (`creditable`, `src/shared/batches.ts`).
+An address that names no person who could be credited is passed over: the app's own (`heygm@localhost`), one with no dot after the `@`, one under a name reserved for examples, tests or a local network, such as `example.com`, `.test` or `.local`, and a known AI model's or bot's, such as `noreply@anthropic.com` or GitHub's `[bot]` and Copilot addresses, so the commit credits people and never a model (`creditable`, `src/shared/batches.ts`).
 The first person met, oldest commit first and each commit's author before its `Co-authored-by` people, is the commit's author, and everyone else gets one `Co-authored-by` line in the order met, each person once by address; so where the oldest commit's author is passed over, a person that commit names or a later commit's author comes first.
 The lines are the message's last paragraph, after any `BREAKING CHANGE:` footer, since git reads trailers only from there; the release check finds that footer anywhere in the body.
 A change with no one to credit keeps the name its own last commit carries.
@@ -2069,7 +2069,7 @@ The approved version goes in line with its number and source repository (`BatchC
 A project that stopped allowing merge commits by the click merges it alone, with no approving review.
 
 The combine reads its approved head from the host's own pull request ref (`refs/pull/<n>/head`) and leaves it out as moved unless the ref is at that version (`combineOutside` in `combine.ts`).
-It writes one merge commit on the batch so far: the batch as its first parent, the approved head as its second, the crew's title and story words and a trailer naming the pull request (`Infinitary-Outside-Pull-Request: owner/name#n`, `OUTSIDE_PULL_REQUEST_TRAILER`), under the name the project folder's own git settings give, as GitHub's merge commits carry their merger's.
+It writes one merge commit on the batch so far: the batch as its first parent, the approved head as its second, the crew's title and story words and a trailer naming the pull request (`HeyGM-Outside-Pull-Request: owner/name#n`, `OUTSIDE_PULL_REQUEST_TRAILER`), under the name the project folder's own git settings give, as GitHub's merge commits carry their merger's.
 None of its author's commits is written again, so each keeps its id, author, message, date and any signature.
 A clash leaves it out as with any change, never rebuilt on the batch, which would put the batch's commits on its author's branch; its review crewmate brings it up to date on the author's branch, where the author allows edits, and declares that update with `check_change conflictRepair`, impact none.
 A project that stops allowing merge commits while the change waits, even after the combine, has the batch combined again without it (`LEFT_OUT_WORDS.outsideNoMergeCommit`), marked as merging alone (`BatchLeftOut.alone`): no batch carries it, so its reading has no batch check, and its kept approval then merges it alone while the rest of the batch goes on.
@@ -2289,7 +2289,7 @@ Once its base merged:
   It stops before the first waiting change that would wait for this one, such as a part built on it, since each would then wait for the other (`freeOf`, `src/core/batches/lineBehind.ts`).
   A version rebuilt on a batch is told why by the first change ahead it clashes with (`LEFT_OUT_WORDS.aheadInLine`); with none, when the version it is told onto is not the open batch's own, by what it no longer combines with beneath them, the open batch's changes (`LEFT_OUT_WORDS.clashesBatch`) or the branch work goes into (`LEFT_OUT_WORDS.conflict`), rather than by its batch reason, which asks for a rebuild on the batch's version and would send its crewmate onto a version without the changes ahead (INF-10344).
 
-That practice version is published only then, at a ref that is no branch or tag (`refs/infinitary/practice/…`, `PRACTICE_REF_PREFIX`), the captain's choice: a host's push triggers watch branches and tags alone, so it starts no check run on any project and shows in no branch list.
+That practice version is published only then, at a ref that is no branch or tag (`refs/heygm/practice/…`, `PRACTICE_REF_PREFIX`), the captain's choice: a host's push triggers watch branches and tags alone, so it starts no check run on any project and shows in no branch list.
 The crewmate fetches it by that ref; a host that refuses the push tells nothing, and the change is left out as the batch forms.
 The record keeps each published ref (`BatchRecord.practiced`), and a pass deletes it with a push once no told rebuild names it, a ref already gone counting as deleted, so a task that closes or is told again leaves none behind.
 A change whose own edits also clash with those of an earlier change in line still to be rebuilt is not told yet: it waits for that rebuild, so its crewmate rebuilds once, on a version that carries both.
@@ -2433,7 +2433,7 @@ The app sends no merge against that reading, says so once in the feed, on each c
 The commits the app combines carry no signature, so under a rule that requires signed commits every batch holds, of one or of several, until that rule is lifted; choosing batched pull requests does not read that rule, so such a project is one to leave on pull requests.
 Nothing in it merges, and changes approved meanwhile wait in line behind it.
 The app runs no check again and files no issue, label or claim.
-For any project's same-repository GitHub Actions batch pull request workflow, a cancelled job that ended with no runner, no steps and GitHub's hosted-runner allocation refusal annotation reads as pending while the attempt is running, and reads as passed after the attempt completes (without cancellation) only when a passing job in the same attempt whose name carries `[infinitary-recovery]` declares an `infinitary-recovered: <originalId>-><replacementId>[,...]` notice naming a distinct passing replacement job in that same attempt (`readAllocationRecovery`, `src/core/forge/providers/github/checkReads.ts`).
+For any project's same-repository GitHub Actions batch pull request workflow, a cancelled job that ended with no runner, no steps and GitHub's hosted-runner allocation refusal annotation reads as pending while the attempt is running, and reads as passed after the attempt completes (without cancellation) only when a passing job in the same attempt whose name carries `[heygm-recovery]` declares an `heygm-recovered: <originalId>-><replacementId>[,...]` notice naming a distinct passing replacement job in that same attempt (`readAllocationRecovery`, `src/core/forge/providers/github/checkReads.ts`).
 A batch of one that fails wakes its own crewmate through the failed-check wake like any failed check, and its merge reads that the checks of its batch failed.
 At a version the captain's approval still covers, that wake and a merge card's refusal give the repair's route alone, a new version declared with `conflictRepair` (`coveredNextStep`, `docs/delivery-rigor.md` "No second card for an approved version").
 A batch of several reaches the first mate once for each held version, as the `batch-held` wake (`BATCH_HELD_OPENING`, `src/core/orchestrator/noticeWakes.ts`).
@@ -2808,7 +2808,7 @@ Resume to Pause (or the open batch when none waits),
 Stop to the waiting row and Start now to the batch it formed,
 or back to Start now when the start failed (`focusAfter`).
 After Pause or Resume it stays on the control until the panel draws the pause set or cleared (`showsResult`), since a `batches.list` answer read before the control took can still arrive after it; a refused control keeps it, and a person who moves it meanwhile keeps it where they put it.
-A window on another computer and Infinitary on iPhone and iPad show the controls once the first mate lists `panel-settings-from-a-view` and the device may do more than read (`docs/ui-plugins.md`, "Changing settings").
+A window on another computer and HeyGM on iPhone and iPad show the controls once the first mate lists `panel-settings-from-a-view` and the device may do more than read (`docs/ui-plugins.md`, "Changing settings").
 While new batches are paused the waiting row trails "paused" and how long in the captain's color, the line says when the captain paused them, the collapsed header is bright, the panel stays on the rail, and the details card says so; a stopped batch shows in Last day as "stopped by you".
 
 Evidence:
@@ -2858,10 +2858,10 @@ one the app closed on),
 
 A batch's branch is deleted when the batch ends, so one no batch names was left by a push whose record was lost.
 Once an hour,
-a project's pass lists the host's `infinitary-batch/` branches and removes each one this home's records do not name (`branchesNamed`),
+a project's pass lists the host's `heygm-batch/` branches and removes each one this home's records do not name (`branchesNamed`),
 with no open pull request and whose version was combined at least a day ago (`removeLeftovers`,
 `src/core/batches/leftovers.ts`).
-The day keeps a branch another person's Infinitary pushed to the same project moments before it opens its pull request,
+The day keeps a branch another person's HeyGM pushed to the same project moments before it opens its pull request,
 and the deletion names the version it listed,
 so a branch that moved meanwhile stays.
 Each removal is one log line, and a look that fails ends nothing: the next hour looks again.
@@ -2944,7 +2944,7 @@ and the journey `tests/e2e/batch-panel-controls.spec.ts`.
 
 ## A project that still carries the team queue's files
 
-Earlier versions of Infinitary shipped a team queue: a workflow the project carried, which tested approved pull requests together and answered a commit status named `infinitary/queue`.
+Earlier versions of HeyGM shipped a team queue: a workflow the project carried, which tested approved pull requests together and answered a commit status named `heygm/queue`.
 The app ships and reads no such queue now, and nothing in it writes that status where a project lives.
 A batched project that still carries those files gets batches of the person's own like any other, from the first start of this version.
 A status of that name a host still carries on a version is left out of every reading of the change's checks, since it says nothing about the change now (`hostChecks`, `src/core/orchestrator/changeChecks.ts`).
@@ -3477,11 +3477,11 @@ A home without the `merge-card-files` change refuses a story with files, and a v
 
 ### No-mistakes' attestation
 
-A passed independent review with live proof it accepted counts as no-mistakes (INF-1793, the captain: "it's my intended design to have infinitary's careful rigor be counted as no-mistakes in those PR enforcements"), whatever the care's name (INF-1876).
+A passed independent review with live proof it accepted counts as no-mistakes (INF-1793, the captain: "it's my intended design to have heygm's careful rigor be counted as no-mistakes in those PR enforcements"), whatever the care's name (INF-1876).
 A github.com story whose records cover its version ends its own region with no-mistakes' signature line and v1 pipeline attestation (`src/core/forge/pipelineAttestation.ts`), the markers byte for byte as no-mistakes writes them, so its `require-no-mistakes` check passes the pull request.
 Both are HTML comments, so the pull request's page shows none of it (INF-9545): the checks find the signature's text anywhere in the description, and it sits in a comment of its own, since they parse the attestation comment's body as JSON.
 This is the review record, and the host writes it only where the project's checks read it (INF-7476), so a project with no such check carries no hidden record lines.
-The checks read it when a check file on the destination's default branch names `require-no-mistakes`, `git push no-mistakes` or `no-mistakes-pipeline-attestation`: every workflow under `.github/workflows` at the branch's newest version, and each workflow a rule on that branch requires, in its own project (`checksReadRecord`, `src/core/forge/providers/github/recordChecks.ts`).
+The checks read it when a check file on the destination's default branch names `require-no-mistakes`, `git push no-mistakes` or `no-mistakes-pipeline-attestation`: every workflow under `.github/upstream-workflows` at the branch's newest version, and each workflow a rule on that branch requires, in its own project (`checksReadRecord`, `src/core/forge/providers/github/recordChecks.ts`).
 The answer is kept per project and default-branch version, so a newer version of the branch reads again; a read the sign-in is refused names nothing, and a rule added without a new version is seen at the branch's next version.
 A check whose file names none of them can still ask for the record in its failure: the crewmate then passes `record: true` to `open_change`, kept as the story's `pipelineRecord`, and every later publication of that story writes it.
 Either way it is written only while the records cover the version, as below.
@@ -3545,7 +3545,7 @@ Before uploading, the complete rendered description must fit the host's limit - 
 Sizing uses an address of each native receipt's own length without treating it as a receipt or publishing it.
 The publication barrier rereads the committed and pushed head, destination and retained hashes after uploading, and rechecks the final body size in case a person added text during the uploads.
 Raw JSON gateway writes cannot create an own-project PR or replace this task's saved description around that barrier, including percent-encoded paths, trailing slashes and the issues alias.
-No setting, repeated publication approval, evidence commit, public-storage fallback or Infinitary-hosted fallback exists.
+No setting, repeated publication approval, evidence commit, public-storage fallback or HeyGM-hosted fallback exists.
 An access or validation failure before sending is a failed upload, not an uncertain write.
 An upload's 401 is a sign-in only when the host also refuses the key itself (GitHub's `GET /user`, GitLab's own 401 check); a key it still answers for makes the refusal a permission.
 A refused or uncertain upload reaches the crewmate in its own words, never as a reminder to push the branch; a permission refusal keeps the write-access note and its blocker words.
@@ -3681,7 +3681,7 @@ A refused or uncertain write, or a read-back with different words, is answered a
 A plain Git host keeps no description for a pushed branch, and its answer says the body was not published.
 Answer cards, in-place personal work and release-note hero pictures keep their existing delivery.
 
-Preparation and ordinary publication reject tracked uncommitted changes, not untracked downloads such as `.infinitary-artifacts` archives.
+Preparation and ordinary publication reject tracked uncommitted changes, not untracked downloads such as `.heygm-artifacts` archives.
 The merge card reads its committed version and retained files; a hosted merge compares the remote request head with the published head, not a work computer's dirty copy or availability.
 A local-only merge checks its committed branch and retained story again, without a forge read.
 An accepted repair, one its crewmate declared to leave the approved work as it was, republishes the unchanged story automatically at the repaired version after checks pass, without another upload or merge card.

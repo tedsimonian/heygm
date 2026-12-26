@@ -41,7 +41,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
  */
 function setup() {
   const db = openInMemoryDatabase();
-  const fleetRoot = scratchDir("infinitary-fleet-");
+  const fleetRoot = scratchDir("heygm-fleet-");
   const workspaceDir = join(fleetRoot, PERSONAL_WORKSPACE_NAME);
   mkdirSync(workspaceDir, { recursive: true });
   execFileSync("git", ["-C", workspaceDir, "init", "-q", "-b", "main"]);
@@ -53,11 +53,11 @@ describe("RepoRegistry.setup initial history", () => {
   let registry: RepoRegistry;
 
   beforeEach(() => {
-    vi.stubEnv("HOME", scratchDir("infinitary-git-home-"));
+    vi.stubEnv("HOME", scratchDir("heygm-git-home-"));
     vi.stubEnv("GIT_CONFIG_GLOBAL", "/dev/null");
     vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
     db = openInMemoryDatabase();
-    registry = new RepoRegistry(db, scratchDir("infinitary-fleet-"));
+    registry = new RepoRegistry(db, scratchDir("heygm-fleet-"));
   });
 
   afterEach(() => {
@@ -78,7 +78,7 @@ describe("RepoRegistry.setup initial history", () => {
       "Tools and dashboards for our astronomy club.\nPublic website work stays elsewhere.";
     expect(repo.scope).toBeNull();
     registry.configure(repo.id, { scope });
-    expect(new RepoRegistry(db, scratchDir("infinitary-reloaded-fleet-")).get(repo.id)?.scope).toBe(
+    expect(new RepoRegistry(db, scratchDir("heygm-reloaded-fleet-")).get(repo.id)?.scope).toBe(
       scope,
     );
     registry.configure(repo.id, { autonomy: true });
@@ -91,10 +91,9 @@ describe("RepoRegistry.setup initial history", () => {
   // on by default, that can be turned off or given another line.
   it("keeps a project's line saying a crewmate wrote it: default, own line, off, default again", async () => {
     const { repo } = await registry.setup({ kind: "init", name: "observatory" });
-    const reload = () =>
-      new RepoRegistry(db, scratchDir("infinitary-reloaded-fleet-")).get(repo.id);
+    const reload = () => new RepoRegistry(db, scratchDir("heygm-reloaded-fleet-")).get(repo.id);
     expect(contributorDisclosureLine(reload())).toBe(
-      "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._",
+      "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._",
     );
     registry.configure(repo.id, { contributorDisclosure: "Posted by our club's AI crew." });
     expect(contributorDisclosureLine(reload())).toBe("Posted by our club's AI crew.");
@@ -104,11 +103,11 @@ describe("RepoRegistry.setup initial history", () => {
     expect(contributorDisclosureLine(reload())).toBeUndefined();
     registry.configure(repo.id, { contributorDisclosure: null });
     expect(reload()?.contributorDisclosure).toBeUndefined();
-    expect(contributorDisclosureLine(reload())).toContain("Infinitary crewmate");
+    expect(contributorDisclosureLine(reload())).toContain("HeyGM crewmate");
   });
 
   it("adopts an unborn repo without committing or changing its staged files", async () => {
-    const dir = scratchDir("infinitary-staged-");
+    const dir = scratchDir("heygm-staged-");
     await git(dir, ["init", "-q", "-b", "main"]);
     writeFileSync(join(dir, "partial.txt"), "staged version\n");
     writeFileSync(join(dir, "removed.txt"), "staged but removed from working folder\n");
@@ -132,7 +131,7 @@ describe("RepoRegistry.setup initial history", () => {
     expect(readFileSync(join(dir, "untracked.txt"), "utf8")).toBe("untracked content\n");
 
     // The initial history is usable, but the person's files stay out of a task checkout.
-    const worktree = join(scratchDir("infinitary-checkout-"), "task");
+    const worktree = join(scratchDir("heygm-checkout-"), "task");
     await git(dir, ["worktree", "add", "-b", "task", worktree, "HEAD"]);
     expect(readdirSync(worktree)).toEqual([".git"]);
     await git(dir, ["worktree", "remove", worktree]);
@@ -146,7 +145,7 @@ describe("RepoRegistry.setup initial history", () => {
   });
 
   it("initializes a plain folder without adding its existing files", async () => {
-    const dir = scratchDir("infinitary-plain-");
+    const dir = scratchDir("heygm-plain-");
     writeFileSync(join(dir, "notes.txt"), "existing notes\n");
     const result = await registry.setup({ kind: "adopt", path: dir });
     expect(result).toMatchObject({ initializedGit: true, createdInitialCommit: true });
@@ -157,7 +156,7 @@ describe("RepoRegistry.setup initial history", () => {
   });
 
   it("leaves existing history and pending changes untouched", async () => {
-    const dir = scratchDir("infinitary-history-");
+    const dir = scratchDir("heygm-history-");
     await git(dir, ["init", "-q", "-b", "main"]);
     writeFileSync(join(dir, "notes.txt"), "committed notes\n");
     await git(dir, ["add", "notes.txt"]);
@@ -186,7 +185,7 @@ describe("RepoRegistry.setup initial history", () => {
   ])(
     "answers a subfolder of an added checkout with %s as the project at its top",
     async (_, origin) => {
-      const top = scratchDir("infinitary-checkout-top-");
+      const top = scratchDir("heygm-checkout-top-");
       await git(top, ["init", "-q", "-b", "main"]);
       mkdirSync(join(top, "picked"));
       writeFileSync(join(top, "picked", "inside.txt"), "inside\n");
@@ -217,7 +216,7 @@ describe("RepoRegistry.setup initial history", () => {
   );
 
   it.each(["init", "clone"] as const)("seeds empty history for %s too", async (kind) => {
-    const source = scratchDir("infinitary-empty-remote-");
+    const source = scratchDir("heygm-empty-remote-");
     await git(source, ["init", "--bare", "-q", "-b", "main"]);
     const result = await registry.setup(
       kind === "init" ? { kind, name: "new-project" } : { kind, origin: source },
@@ -295,7 +294,7 @@ describe("RepoRegistry.ensurePersonal", () => {
 describe("RepoRegistry.setRunsOn", () => {
   it("keeps where a project runs, with an origin or none, and refuses the personal workspace", async () => {
     const { registry, workspaceDir } = setup();
-    const elsewhere = scratchDir("infinitary-runs-on-");
+    const elsewhere = scratchDir("heygm-runs-on-");
     const origin = join(elsewhere, "origin.git");
     execFileSync("git", ["init", "-q", "--bare", "-b", "main", origin]);
     const website = join(elsewhere, "website");
@@ -328,7 +327,7 @@ describe("RepoRegistry.setRunsOn", () => {
 describe("RepoRegistry's record of a project's code-host account", () => {
   it("writes the account every project on the host used once a second arrives, and keeps one already chosen", async () => {
     const { registry } = setup();
-    const elsewhere = scratchDir("infinitary-accounts-");
+    const elsewhere = scratchDir("heygm-accounts-");
     const adopt = async (name: string, origin: string) => {
       const dir = join(elsewhere, name);
       execFileSync("git", ["init", "-q", "-b", "main", dir]);
@@ -409,7 +408,7 @@ describe("RepoRegistry while Batched pull requests is off", () => {
   it("refuses newly choosing batched pull requests, but leaves a batched project's other settings changeable", async () => {
     const db = openInMemoryDatabase();
     let offered = false;
-    const registry = new RepoRegistry(db, scratchDir("infinitary-fleet-"), {
+    const registry = new RepoRegistry(db, scratchDir("heygm-fleet-"), {
       batchesOffered: () => offered,
     });
     const { repo } = await registry.setup({ kind: "init", name: "meter" });
@@ -446,7 +445,7 @@ describe("RepoRegistry while Batched pull requests is off", () => {
 // turn it on or off.
 describe("RepoRegistry's record that a project's merges need a review", () => {
   const project = () => {
-    const fleet = scratchDir("infinitary-fleet-");
+    const fleet = scratchDir("heygm-fleet-");
     const db = openInMemoryDatabase();
     seedProject(db, {
       id: "meter",
@@ -456,8 +455,7 @@ describe("RepoRegistry's record that a project's merges need a review", () => {
       delivery: "direct-pr",
     });
     const registry = new RepoRegistry(db, fleet);
-    const reload = () =>
-      new RepoRegistry(db, scratchDir("infinitary-reloaded-fleet-")).get("meter");
+    const reload = () => new RepoRegistry(db, scratchDir("heygm-reloaded-fleet-")).get("meter");
     return { registry, reload };
   };
 
@@ -521,7 +519,7 @@ describe("RepoRegistry reads of a batched project", () => {
   };
 
   it("parses the saved batch record once, and again once another writer changed it", () => {
-    const fleet = scratchDir("infinitary-fleet-");
+    const fleet = scratchDir("heygm-fleet-");
     const db = batched(join(fleet, "meter"));
     const registry = new RepoRegistry(db, fleet);
     const writer = new RepoRegistry(db, fleet);
@@ -537,7 +535,7 @@ describe("RepoRegistry reads of a batched project", () => {
   });
 
   it("asks the runbooks once for a project's reads, again after a runbook changed, and afresh for the list", () => {
-    const fleet = scratchDir("infinitary-fleet-");
+    const fleet = scratchDir("heygm-fleet-");
     const asked = vi.fn(() => true);
     const registry = new RepoRegistry(batched(join(fleet, "meter")), fleet, {
       batchesOffered: asked,
@@ -600,11 +598,11 @@ describe("RepoRegistry on a host on the person's own server", () => {
   it("stamps a project there the host's kind once the app knows it, and never stamps it back", async () => {
     const db = openInMemoryDatabase();
     let known: { host: string; kind: "github" }[] = [];
-    const registry = new RepoRegistry(db, scratchDir("infinitary-fleet-"), {
+    const registry = new RepoRegistry(db, scratchDir("heygm-fleet-"), {
       knownHosts: () => known,
     });
     const adopt = async (name: string, origin: string) => {
-      const dir = join(scratchDir("infinitary-known-host-"), name);
+      const dir = join(scratchDir("heygm-known-host-"), name);
       execFileSync("git", ["init", "-q", "-b", "main", dir]);
       execFileSync("git", ["-C", dir, "remote", "add", "origin", origin]);
       return (await registry.setup({ kind: "adopt", path: dir })).repo;
@@ -637,7 +635,7 @@ describe("RepoRegistry on a host on the person's own server", () => {
  */
 describe("RepoRegistry's reads of a project's name, folder and host alone", () => {
   it("keeps distinct git sign-in candidates current across project writers and rollbacks", () => {
-    const fleet = scratchDir("infinitary-fleet-");
+    const fleet = scratchDir("heygm-fleet-");
     const db = openInMemoryDatabase();
     const reader = new RepoRegistry(db, fleet);
     const writer = new RepoRegistry(db, fleet);
@@ -674,7 +672,7 @@ describe("RepoRegistry's reads of a project's name, folder and host alone", () =
   });
 
   it("answers each project's name, folder and stamped host in the list's order, building no view", () => {
-    const fleet = scratchDir("infinitary-fleet-");
+    const fleet = scratchDir("heygm-fleet-");
     const db = openInMemoryDatabase();
     const offered = vi.fn(() => true);
     const registry = new RepoRegistry(db, fleet, { batchesOffered: offered });
@@ -729,7 +727,7 @@ describe("RepoRegistry on an SSH host alias", () => {
   });
   afterEach(() => installSshHostName(undefined));
   const aliasClone = () => {
-    const dir = join(scratchDir("infinitary-ssh-alias-"), "Hello-World");
+    const dir = join(scratchDir("heygm-ssh-alias-"), "Hello-World");
     execFileSync("git", ["init", "-q", "-b", "main", dir]);
     execFileSync("git", [
       "-C",
@@ -743,7 +741,7 @@ describe("RepoRegistry on an SSH host alias", () => {
   };
 
   it("stamps a project added through the alias the forge it names, keeping the address git uses", async () => {
-    const registry = new RepoRegistry(openInMemoryDatabase(), scratchDir("infinitary-fleet-"), {
+    const registry = new RepoRegistry(openInMemoryDatabase(), scratchDir("heygm-fleet-"), {
       readSshHosts,
     });
     const { repo } = await registry.setup({ kind: "adopt", path: aliasClone() });
@@ -752,7 +750,7 @@ describe("RepoRegistry on an SSH host alias", () => {
   });
 
   it("shows a folder's alias as the forge it names before it is added", async () => {
-    const registry = new RepoRegistry(openInMemoryDatabase(), scratchDir("infinitary-fleet-"), {
+    const registry = new RepoRegistry(openInMemoryDatabase(), scratchDir("heygm-fleet-"), {
       readSshHosts,
     });
     expect(await registry.check({ kind: "adopt", path: aliasClone() })).toMatchObject({
@@ -761,10 +759,10 @@ describe("RepoRegistry on an SSH host alias", () => {
   });
 
   it("moves a batched project's address to the alias, read before its deliveries are judged", async () => {
-    const registry = new RepoRegistry(openInMemoryDatabase(), scratchDir("infinitary-fleet-"), {
+    const registry = new RepoRegistry(openInMemoryDatabase(), scratchDir("heygm-fleet-"), {
       readSshHosts,
     });
-    const dir = join(scratchDir("infinitary-ssh-alias-"), "Hello-World");
+    const dir = join(scratchDir("heygm-ssh-alias-"), "Hello-World");
     execFileSync("git", ["init", "-q", "-b", "main", dir]);
     execFileSync("git", [
       "-C",
@@ -788,7 +786,7 @@ describe("RepoRegistry on an SSH host alias", () => {
 
   it("stamps a project an earlier run stamped a plain Git host once the next start reads the alias", async () => {
     const db = openInMemoryDatabase();
-    const fleet = scratchDir("infinitary-fleet-");
+    const fleet = scratchDir("heygm-fleet-");
     // An earlier run, which read no SSH config, stamped it a plain Git host.
     const { repo } = await new RepoRegistry(db, fleet).setup({ kind: "adopt", path: aliasClone() });
     expect(repo.host).toEqual({ kind: "git", name: "gh-work" });
@@ -816,13 +814,13 @@ describe("RepoRegistry projects folder", () => {
     new RepoRegistry(db, fleetRoot, { settings: new SettingsStore(db), appDataDir: appData });
 
   beforeEach(() => {
-    vi.stubEnv("HOME", scratchDir("infinitary-git-home-"));
+    vi.stubEnv("HOME", scratchDir("heygm-git-home-"));
     vi.stubEnv("GIT_CONFIG_GLOBAL", "/dev/null");
     vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
     db = openInMemoryDatabase();
-    appData = realpathSync(scratchDir("infinitary-app-data-"));
+    appData = realpathSync(scratchDir("heygm-app-data-"));
     fleetRoot = join(appData, "fleet");
-    chosen = realpathSync(scratchDir("infinitary-projects-"));
+    chosen = realpathSync(scratchDir("heygm-projects-"));
   });
 
   afterEach(() => {
@@ -839,7 +837,7 @@ describe("RepoRegistry projects folder", () => {
   });
 
   it("clones and creates new projects in the chosen folder, linked from the fleet root", async () => {
-    const origin = scratchDir("infinitary-origin-");
+    const origin = scratchDir("heygm-origin-");
     await git(origin, ["init", "-q", "-b", "main"]);
     await git(origin, [...APP_GIT_IDENTITY, "commit", "-q", "--allow-empty", "-m", "chore: init"]);
     const registry = registryOn();
@@ -876,7 +874,7 @@ describe("RepoRegistry projects folder", () => {
     writeFileSync(join(chosen, "taken", "mine.txt"), "the person's own\n");
 
     await expect(registry.setup({ kind: "init", name: "taken" })).rejects.toThrow(/already exists/);
-    const origin = scratchDir("infinitary-origin-");
+    const origin = scratchDir("heygm-origin-");
     await git(origin, ["init", "-q", "-b", "main"]);
     const cloned = await registry.setup({ kind: "clone", origin, name: "taken" });
     expect(cloned.repo.path).toBe(join(chosen, "taken-2"));
@@ -921,9 +919,9 @@ describe("RepoRegistry projects folder", () => {
       `No folder exists at ${join(chosen, "missing")}.`,
     );
     expect(() => registry.setProjectsFolder(join(appData, "worktrees"))).toThrow(
-      "inside Infinitary's own data",
+      "inside HeyGM's own data",
     );
-    expect(() => registry.setProjectsFolder(appData)).toThrow("inside Infinitary's own data");
+    expect(() => registry.setProjectsFolder(appData)).toThrow("inside HeyGM's own data");
     const inside = join(project.repo.path, "nested");
     mkdirSync(inside);
     expect(() => registry.setProjectsFolder(inside)).toThrow(
@@ -948,7 +946,7 @@ describe("RepoRegistry projects folder", () => {
 
 /**
  * A task key chosen when a project is added (FI3-1787, step 4 of the
- * Infinitary rename): Settings' Add project and the setup card pass it, the
+ * HeyGM rename): Settings' Add project and the setup card pass it, the
  * project's tasks are numbered with it, and a key that cannot be its is
  * refused in words before anything is cloned, created or linked.
  */
@@ -961,11 +959,11 @@ describe("RepoRegistry chosen task key", () => {
   const keyOf = (repoId: string) => projects.forRepo(repoId)?.key;
 
   beforeEach(() => {
-    vi.stubEnv("HOME", scratchDir("infinitary-git-home-"));
+    vi.stubEnv("HOME", scratchDir("heygm-git-home-"));
     vi.stubEnv("GIT_CONFIG_GLOBAL", "/dev/null");
     vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
     db = openInMemoryDatabase();
-    fleetRoot = scratchDir("infinitary-fleet-");
+    fleetRoot = scratchDir("heygm-fleet-");
     registry = new RepoRegistry(db, fleetRoot);
     projects = new ProjectStore(db);
   });
@@ -976,14 +974,14 @@ describe("RepoRegistry chosen task key", () => {
   });
 
   it("numbers a new project's tasks with the key chosen for it, by every way of adding", async () => {
-    const origin = scratchDir("infinitary-origin-");
+    const origin = scratchDir("heygm-origin-");
     await git(origin, ["init", "-q", "-b", "main"]);
     await git(origin, [...APP_GIT_IDENTITY, "commit", "-q", "--allow-empty", "-m", "chore: init"]);
-    const folder = scratchDir("infinitary-adopt-");
+    const folder = scratchDir("heygm-adopt-");
 
-    const derived = await registry.setup({ kind: "init", name: "infinitary" });
+    const derived = await registry.setup({ kind: "init", name: "heygm" });
     expect(keyOf(derived.repo.id)).toBe("INFI");
-    const created = await registry.setup({ kind: "init", name: "infinitary-app", key: " inf " });
+    const created = await registry.setup({ kind: "init", name: "heygm-app", key: " inf " });
     const cloned = await registry.setup({ kind: "clone", origin, key: "web" });
     const adopted = await registry.setup({ kind: "adopt", path: folder, key: "N0TE" });
     expect([created, cloned, adopted].map(({ repo }) => keyOf(repo.id))).toEqual([
@@ -1005,10 +1003,10 @@ describe("RepoRegistry chosen task key", () => {
   // INF-4220: Settings' Add a repository and the first mate's setup card name the project by its key.
   it("adds a repository to an existing project by its key, by every way of adding", async () => {
     const first = await registry.setup({ kind: "init", name: "harbor-ledger", key: "HBL" });
-    const origin = scratchDir("infinitary-origin-");
+    const origin = scratchDir("heygm-origin-");
     await git(origin, ["init", "-q", "-b", "main"]);
     await git(origin, [...APP_GIT_IDENTITY, "commit", "-q", "--allow-empty", "-m", "chore: init"]);
-    const folder = scratchDir("infinitary-adopt-");
+    const folder = scratchDir("heygm-adopt-");
 
     expect(
       await registry.check({ kind: "init", name: "wallet-api", project: "hbl" }),
@@ -1044,10 +1042,10 @@ describe("RepoRegistry chosen task key", () => {
 
   it("refuses a key a project already has, or one that is no key, before anything is made", async () => {
     const first = await registry.setup({ kind: "init", name: "first", key: "INF" });
-    const origin = scratchDir("infinitary-origin-");
+    const origin = scratchDir("heygm-origin-");
     await git(origin, ["init", "-q", "-b", "main"]);
     await git(origin, [...APP_GIT_IDENTITY, "commit", "-q", "--allow-empty", "-m", "chore: init"]);
-    const folder = scratchDir("infinitary-adopt-");
+    const folder = scratchDir("heygm-adopt-");
     const inUse = "INF is already the task key of first. Choose another.";
 
     await expect(registry.setup({ kind: "init", name: "second", key: "inf" })).rejects.toThrow(
@@ -1095,7 +1093,7 @@ describe("RepoRegistry chosen task key", () => {
  */
 describe("seedProject, the journeys' project seed", () => {
   beforeEach(() => {
-    vi.stubEnv("HOME", scratchDir("infinitary-git-home-"));
+    vi.stubEnv("HOME", scratchDir("heygm-git-home-"));
     vi.stubEnv("GIT_CONFIG_GLOBAL", "/dev/null");
     vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
   });
@@ -1130,11 +1128,11 @@ describe("seedProject, the journeys' project seed", () => {
     ["a hosted project", "https://github.com/o/meterlab.git"],
     ["a project kept on this computer", null],
   ])("saves %s the way the registry adds it", async (_label, origin) => {
-    const dir = scratchDir("infinitary-seeded-");
+    const dir = scratchDir("heygm-seeded-");
     await git(dir, ["init", "-q", "-b", "main"]);
     if (origin) await git(dir, ["remote", "add", "origin", origin]);
     const added = openInMemoryDatabase();
-    const { repo } = await new RepoRegistry(added, scratchDir("infinitary-fleet-")).setup({
+    const { repo } = await new RepoRegistry(added, scratchDir("heygm-fleet-")).setup({
       kind: "adopt",
       path: dir,
       name: "meterlab",

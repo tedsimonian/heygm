@@ -27,7 +27,7 @@ test.afterEach(async () => {
 });
 
 const titles = (page: Page) =>
-  page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.title));
+  page.evaluate(async () => (await window.heygm.cards.list()).map((card) => card.title));
 
 async function approval(page: Page, title: string) {
   await expect.poll(() => titles(page), { timeout: 60_000 }).toContain(title);
@@ -41,7 +41,7 @@ async function approval(page: Page, title: string) {
 // changes there without a card, and a removal there still asks.
 test("a crewmate's task yes on GitHub covers its later adds and changes in that project, and a removal still asks", async () => {
   test.setTimeout(240_000);
-  const userDataDir = scratchDir("infinitary-place-allow-");
+  const userDataDir = scratchDir("heygm-place-allow-");
   seedGitHubSignIn(userDataDir);
   github = await startGitHubStub({ host: "github.com" });
   launched = await launchApp({
@@ -73,7 +73,7 @@ test("a crewmate's task yes on GitHub covers its later adds and changes in that 
   // The exact request waits in its fold until the captain opens it.
   const call = body.locator("[data-inf-ask-whole] [data-inf-call]");
   await expect(call).toBeHidden();
-  const evidenceDir = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidenceDir = process.env.HEYGM_TASK_EVIDENCE_DIR;
   if (evidenceDir) {
     await resizeWindow(app, page, { width: 1280, height: 900 });
     const maximize = card.locator('[data-card-size-toggle="maximize"]');

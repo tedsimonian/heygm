@@ -847,7 +847,7 @@ export function computerContract(
         remotes: [],
       });
       const made = await w.computer.folders.bundle(folder);
-      const landing = scratchDir("infinitary-computer-port-folder-landing-");
+      const landing = scratchDir("heygm-computer-port-folder-landing-");
       const file = join(landing, "bakery.bundle");
       if (!made.copy) throw new Error("the folder's bundle has no copy to read");
       const { copy } = made;

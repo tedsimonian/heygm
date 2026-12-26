@@ -12,7 +12,7 @@ import { isBotCrewReply } from "../outside.mjs";
 import { newestOutsideAct } from "./gate.mjs";
 import { gitHubReader } from "./github.mjs";
 
-export const REQUIRED_STATUSES = ["Contributor License Agreement", "PR raised with Infinitary's Careful review"];
+export const REQUIRED_STATUSES = ["Contributor License Agreement", "PR raised with HeyGM's Careful review"];
 const NEWEST_COMMENTS = 20;
 /** Long words cost the reader allowance and add nothing a digest can carry. */
 const BODY_CHARS = 20_000;

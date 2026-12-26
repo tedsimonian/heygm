@@ -19,7 +19,7 @@ vi.mock("./utilityQos", async (importOriginal) =>
 
 /**
  * Outside reports #1231 and #1776: with a merge card open on a change that
- * adds or edits a file under `.infinitary/`, every start failed with
+ * adds or edits a file under `.heygm/`, every start failed with
  * "Cannot access 'scheduler' before initialization", because restoring the
  * card drew its project-files line (docs/project-files.md, "On a merge
  * card") before the core had made the scheduler that names the rules.
@@ -36,7 +36,7 @@ describe("a merge card on a change to the project's own files, open at a restart
   });
 
   it("starts, and the restored card says what merging does to each rule by its name (#1231, #1776)", async () => {
-    userDataDir = scratchDir("infinitary-core-project-files-card-");
+    userDataDir = scratchDir("heygm-core-project-files-card-");
     process.env.PI_OFFLINE = "1";
     const earlier = await startCore(fakeHost(userDataDir).host);
     core = earlier;
@@ -61,11 +61,11 @@ describe("a merge card on a change to the project's own files, open at a restart
     // The default branch declares the nightly rule, which the app reads in turned off.
     await commit(
       {
-        ".infinitary/rules/nightly.json": JSON.stringify({
+        ".heygm/rules/nightly.json": JSON.stringify({
           name: "Nightly sweep",
           when: { kind: "every", minutes: 1440 },
         }),
-        ".infinitary/rules/nightly.md": "Sweep the docs for broken links.",
+        ".heygm/rules/nightly.md": "Sweep the docs for broken links.",
       },
       "Add the nightly rule",
     );
@@ -78,12 +78,12 @@ describe("a merge card on a change to the project's own files, open at a restart
     await git(repo.path, ["switch", "--quiet", "-c", "inf/triage-rule"]);
     await commit(
       {
-        ".infinitary/rules/triage.json": JSON.stringify({
+        ".heygm/rules/triage.json": JSON.stringify({
           name: "Triage",
           when: { kind: "every", minutes: 60 },
         }),
-        ".infinitary/rules/triage.md": "Label each new issue.",
-        ".infinitary/rules/nightly.md": "Sweep the docs and the site for broken links.",
+        ".heygm/rules/triage.md": "Label each new issue.",
+        ".heygm/rules/nightly.md": "Sweep the docs and the site for broken links.",
       },
       "Add the triage rule",
     );
@@ -119,7 +119,7 @@ describe("a merge card on a change to the project's own files, open at a restart
       return [...(line ?? "").matchAll(/<p [^>]*>([^<]*)<\/p>/g)].map((each) => each[1]);
     };
     const shown = () => earlier.services.supervisor.cards.snapshot();
-    // The app reads what the change does under .infinitary/ from git and draws it on the card.
+    // The app reads what the change does under .heygm/ from git and draws it on the card.
     await waitFor(() => filesLine(shown()).length === 2, 30_000);
     await earlier.dispose();
     core = undefined;
@@ -137,7 +137,7 @@ describe("a merge card on a change to the project's own files, open at a restart
 /**
  * INF-14675's approved plan, parts 1 and 2, and INF-8221's: the card that adds
  * a folder, and the one that moves its repository to another project, say what
- * the folder's own `.infinitary/` files bring. Each card's own tests hold its
+ * the folder's own `.heygm/` files bring. Each card's own tests hold its
  * words over counts they are handed; this holds that the booted core counts a
  * real folder's files for both.
  */
@@ -153,33 +153,33 @@ describe("a folder whose own files bring a rule, a runbook and a panel", () => {
   });
 
   it("is counted on the card that adds it and on the card that moves it to another project", async () => {
-    userDataDir = scratchDir("infinitary-core-project-files-count-");
+    userDataDir = scratchDir("heygm-core-project-files-count-");
     process.env.PI_OFFLINE = "1";
     core = await startCore(fakeHost(userDataDir).host);
     const { repos, projectFiles, projectSetups, projectChanges, supervisor } = core.services;
-    const folder = scratchDir("infinitary-core-tide-tables-");
+    const folder = scratchDir("heygm-core-tide-tables-");
     const files: Record<string, string> = {
       "README.md": "# Tide tables\n",
-      ".infinitary/rules/nightly.json": JSON.stringify({
+      ".heygm/rules/nightly.json": JSON.stringify({
         name: "Nightly sweep",
         when: { kind: "every", minutes: 1440 },
       }),
-      ".infinitary/rules/nightly.md": "Sweep the docs for broken links.",
-      ".infinitary/runbooks/release/runbook.json": JSON.stringify({
+      ".heygm/rules/nightly.md": "Sweep the docs for broken links.",
+      ".heygm/runbooks/release/runbook.json": JSON.stringify({
         id: "release",
         name: "Release",
         description: "How a release of the tide tables goes out.",
         firstmate: "firstmate.md",
         firstmateWhen: "Before planning a release.",
       }),
-      ".infinitary/runbooks/release/firstmate.md": "Plan each release with its notes first.\n",
-      ".infinitary/panels/deploys/manifest.json": JSON.stringify({
+      ".heygm/runbooks/release/firstmate.md": "Plan each release with its notes first.\n",
+      ".heygm/panels/deploys/manifest.json": JSON.stringify({
         title: "Deploys",
         placement: { x: "left", y: "top" },
         size: "content",
         reads: ["tasks"],
       }),
-      ".infinitary/panels/deploys/panel.tsx":
+      ".heygm/panels/deploys/panel.tsx":
         "export default function Panel() {\n  return <p>Deploys</p>;\n}\n",
     };
     for (const [path, text] of Object.entries(files)) {

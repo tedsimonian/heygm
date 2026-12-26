@@ -3,7 +3,7 @@ title: Painéis
 description: Os painéis ficam nos lados esquerdo e direito da janela e mostram suas tarefas, a atividade da sua tripulação e qualquer outra coisa que você peça ao seu imediato para criar.
 ---
 
-Um painel é uma caixa na lateral da janela do Infinitary.
+Um painel é uma caixa na lateral da janela do HeyGM.
 Os painéis ficam em duas barras laterais, uma à esquerda e outra à direita, em volta da sua conversa com seu imediato.
 Uma barra lateral sem nada para mostrar não ocupa espaço.
 
@@ -13,7 +13,7 @@ Um painel recolhido ainda pode dizer, em poucas palavras, o que ele contém, com
 
 ## Os painéis do próprio app {#the-apps-own-panels}
 
-O Infinitary vem com estes painéis.
+O HeyGM vem com estes painéis.
 
 - **Atividade**, embaixo, na barra lateral esquerda.
   Ele mostra o que seu imediato e sua tripulação estão fazendo, uma linha de cada vez.
@@ -79,7 +79,7 @@ Você pode remover um painel que pediu, ou um que adicionou.
 - **Com o teclado.**
   Pressione ⌫ na seta do cabeçalho do painel, ou na linha dele em **Ajustes**, **Painéis**.
 
-O Infinitary pergunta primeiro: **Remover** tira o painel junto com os dados salvos dele, e **Cancelar** o mantém.
+O HeyGM pergunta primeiro: **Remover** tira o painel junto com os dados salvos dele, e **Cancelar** o mantém.
 Enquanto um tripulante está criando o painel, ele fica; remova-o quando o turno dessa tarefa terminar.
 Os painéis do próprio app não podem ser removidos, só ocultados, e um painel que veio com um manual sai quando você desativa esse manual.
 
@@ -97,7 +97,7 @@ Veja [Teclado](/pt-br/keyboard/).
 
 Você pode pedir um painel só seu.
 Diga ao seu imediato o que ele deve mostrar, como “Crie um painel que mostre o tempo em Tóquio”.
-Um tripulante o cria com as próprias peças do app, então ele fica com a mesma cara do resto do Infinitary.
+Um tripulante o cria com as próprias peças do app, então ele fica com a mesma cara do resto do HeyGM.
 
 Talvez alguém já tenha feito: peça ao seu imediato para procurar entre os painéis que as pessoas compartilham.
 O cartão de um deles diz a conta do GitHub do autor e o que o painel lê, e nada é adicionado até você pressionar **Adicionar**.
@@ -119,7 +119,7 @@ Se um painel feito antes não envia assim, peça ao seu imediato que o atualize.
 ## Arquivos que um painel mostra {#files-a-panel-shows}
 
 Um painel que você pediu pode mostrar um PDF, um vídeo, uma imagem ou um som, como um relatório que ele buscou para você.
-Pressione o botão do painel para isso, como **Mostrar**, e o arquivo abre no visualizador do próprio Infinitary, sobre a janela.
+Pressione o botão do painel para isso, como **Mostrar**, e o arquivo abre no visualizador do próprio HeyGM, sobre a janela.
 Passe as páginas e dê zoom em um PDF com as setas e + ou -, reproduza um vídeo com a barra de espaço e pressione Esc para voltar ao painel.
 **Salvar** copia o arquivo para a sua pasta Downloads.
 O painel guarda sua própria cópia de cada arquivo, até 2 GB, e descarta as mais antigas primeiro.
@@ -135,7 +135,7 @@ Um painel nunca lê o texto completo de um cartão nem suas configurações.
 
 ## Painéis dos seus projetos {#panels-from-your-projects}
 
-Um repositório pode trazer painéis próprios, na pasta `.infinitary/panels` dele (veja [Arquivos do projeto](/pt-br/project-files/#panels)).
+Um repositório pode trazer painéis próprios, na pasta `.heygm/panels` dele (veja [Arquivos do projeto](/pt-br/project-files/#panels)).
 Um painel assim chega desativado.
 Abra **Ajustes**, depois **Painéis**, e encontre-o em **Dos seus projetos**, pelo projeto dele.
 Ative a chave dele e escolha **Adicionar** no cartão que diz o que ele lê e faz.
@@ -143,7 +143,7 @@ A partir daí, ele aparece só no próprio projeto, com o nome do projeto no cab
 
 Quando uma versão mais nova pede para ler ou fazer mais, a versão que você adicionou continua aparecendo e um pequeno ponto aparece ao lado do nome dele.
 Pressione o ponto e depois **Permitir** para ver o novo cartão; **Adicionar** mostra a versão mais nova.
-Remover o repositório do Infinitary leva os painéis dele embora junto com os dados salvos.
+Remover o repositório do HeyGM leva os painéis dele embora junto com os dados salvos.
 
 ## Desativar seus painéis {#turn-your-panels-off}
 
@@ -151,7 +151,7 @@ Remover o repositório do Infinitary leva os painéis dele embora junto com os d
 Os painéis do próprio app continuam.
 Ative a chave de novo para trazer seus painéis de volta.
 
-Se o Infinitary fechar duas vezes logo depois de abrir, ele desativa seus painéis sozinho, caso um deles tenha sido a causa.
+Se o HeyGM fechar duas vezes logo depois de abrir, ele desativa seus painéis sozinho, caso um deles tenha sido a causa.
 A chave então avisa isso.
 Ative-os de novo quando estiver pronto.
 
@@ -162,7 +162,7 @@ O ponto aparece quando o trabalho do painel em segundo plano parou ou está paus
 Deixe o ponteiro sobre o ponto, ou chegue até ele com Tab, para ver uma linha sobre ele.
 Pressione o ponto, ou pressione Enter, para abrir os detalhes, e use o botão que estiver lá: **Tentar de novo**, **Atualizar o painel**, **Permitir**, **Perguntar de novo** ou **Perguntar ao imediato**.
 Pressione Esc para fechar os detalhes.
-O app Infinitary no seu iPhone ou iPad mostra o mesmo ponto; toque nele para ler os detalhes.
+O app HeyGM no seu iPhone ou iPad mostra o mesmo ponto; toque nele para ler os detalhes.
 
 Você pode remover um painel seu ou adicionado pela lista sem reativar os painéis, mesmo no modo de segurança.
 Com **Seus painéis** desativado, a lista aparece abaixo do interruptor em **Ajustes → Geral**. Escolha **Remover** ao lado do painel e confirme.

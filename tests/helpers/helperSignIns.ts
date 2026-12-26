@@ -361,10 +361,10 @@ beforeEach(() => {
   vi.stubEnv("PI_OFFLINE", "1");
   // A computer started on its own clock asks the served starter list at
   // once; an unused port, as every journey's, keeps it off the real feed.
-  vi.stubEnv("INFINITARY_STARTERS_URL", "http://127.0.0.1:9/infinitary-starters.json");
+  vi.stubEnv("HEYGM_STARTERS_URL", "http://127.0.0.1:9/heygm-starters.json");
   // GitHub at its own address, which the stand-in answers.
-  vi.stubEnv("INFINITARY_GITHUB_OAUTH_URL", "");
-  vi.stubEnv("INFINITARY_GITHUB_API_URL", "");
+  vi.stubEnv("HEYGM_GITHUB_OAUTH_URL", "");
+  vi.stubEnv("HEYGM_GITHUB_API_URL", "");
 });
 
 afterEach(async () => {
@@ -411,7 +411,7 @@ export async function joined(
     clock?: boolean;
   } = {},
 ) {
-  const homeDir = scratchDir("infinitary-signins-home-");
+  const homeDir = scratchDir("heygm-signins-home-");
   // The home's slot record and pins, which its rail protects, as the app keeps them.
   const settings = new SettingsStore(openInMemoryDatabase());
   const slots = new ModelSlots({
@@ -483,7 +483,7 @@ export async function joined(
   const { link } = pairing.invite({ kind: "work", at: `127.0.0.1:${port}` });
   await connection.settled();
 
-  const dataDir = scratchDir("infinitary-signins-computer-");
+  const dataDir = scratchDir("heygm-signins-computer-");
   const done = await joinHome({
     text: link,
     dataDir,
@@ -496,7 +496,7 @@ export async function joined(
   const allowance = standInAllowance(options.codexModels);
   // The terminal's folder, nested so each account's own folder beside it
   // stays in this scratch folder.
-  const claudeDir = join(scratchDir("infinitary-signins-claude-"), ".claude");
+  const claudeDir = join(scratchDir("heygm-signins-claude-"), ".claude");
   mkdirSync(claudeDir, { mode: 0o700 });
   const keychain = options.savedPasswords?.keychain ?? options.keychain;
   // Claude's client there, as a script: what it printed, what it was pasted,

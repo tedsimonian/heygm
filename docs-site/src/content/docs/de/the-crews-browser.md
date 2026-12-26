@@ -19,7 +19,7 @@ Ist der Arbeitscomputer nicht verbunden, wenn der Heimcomputer die Aufgabenbrows
 
 Der Browser läuft auf dem Computer, auf dem die Aufgabe läuft, und gehört genau zu dieser einen Aufgabe.
 Er startet leer und bei nichts angemeldet und ist von deinem eigenen Browser getrennt, sodass er nie die Anmeldungen, den Verlauf oder die gespeicherten Passwörter deines eigenen Browsers nutzt.
-Ist auf diesem Computer Google Chrome oder Microsoft Edge installiert, läuft der Browser der Aufgabe darin, auf dieselbe Weise getrennt; sonst nutzt er den von Infinitary.
+Ist auf diesem Computer Google Chrome oder Microsoft Edge installiert, läuft der Browser der Aufgabe darin, auf dieselbe Weise getrennt; sonst nutzt er den von HeyGM.
 Google lehnt die Anmeldung in einem Browser ab, der in eine App eingebaut ist; für eine Google-Anmeldung im Browser einer Aufgabe braucht dieser Computer daher Google Chrome, und ohne Chrome sagt das die Zeile unter dem Adressfeld.
 Auf einem Computer, den deine Organisation verwaltet, kann ihr Administrator Chrome oder Edge vorschreiben: Dann startet jeder Browser mit einem frischen Profil unter der Browserrichtlinie der Organisation, und ist keiner nutzbar, öffnet sich der Browser nicht, und das Crewmitglied und der Browser-Tab sagen, warum.
 Sein Fenster bleibt minimiert, und die Bilder, die das Crewmitglied von der Seite macht, holen es nie auf deinen Bildschirm.
@@ -38,7 +38,7 @@ Solange das Crewmitglied steuert, sagt der Browser Nein, wenn eine Seite deine K
 Eine Website, die einen Passkey verlangt, erfährt, dass es keinen gibt, und bietet deshalb einen anderen Weg an, etwa ein Passwort oder einen Code.
 Braucht eine Seite eine Anmeldung, einen Code oder eine Zahlung, fragt das Crewmitglied dich ([weiter unten](#when-a-page-needs-you)).
 
-Der Browser stoppt, wenn das Crewmitglied ihn schließt, wenn du **Browser stoppen** drückst, wenn seine Aufgabe geschlossen wird, nach 30 Minuten ohne Nutzung, solange niemand zusieht, oder wenn Infinitary beendet wird.
+Der Browser stoppt, wenn das Crewmitglied ihn schließt, wenn du **Browser stoppen** drückst, wenn seine Aufgabe geschlossen wird, nach 30 Minuten ohne Nutzung, solange niemand zusieht, oder wenn HeyGM beendet wird.
 Jeder Computer führt so viele Aufgabenbrowser gleichzeitig aus, wie sein Arbeitsspeicher zulässt: einen pro 4 GB, höchstens einen pro Prozessor und nie mehr als 16.
 Ein Computer mit 16 GB führt vier aus, einer mit 8 GB zwei.
 
@@ -90,7 +90,7 @@ Solange du die Steuerung hast:
 - eine Website, die über https nicht antwortet, oder ein Link, der zu einfachem http führt, bietet in der Zeile unter dem Adressfeld **Über http öffnen** an; dein Klick öffnet diese Website über http, bis du die Steuerung zurückgibst, das Feld zeigt dort **Nicht sicher**, und das Crewmitglied öffnet Websites weiterhin nur über https;
 - fragt dich eine Seite, die deine Kamera, dein Mikrofon, die Zwischenablage oder Mitteilungen verlangt, in einer Zeile über der Seite, mit **Einmal erlauben** und **Nicht jetzt**, und „Steuerung zurückgeben“ nimmt zurück, was du erlaubt hast;
 - fragt dich eine Anmeldung, die eine App auf diesem Computer erreichen will, etwa einen Authenticator, in derselben Zeile, mit **Einmal erlauben** und **Nicht jetzt**: Bei einer App, die auf einem Port lauscht, startest du die Anmeldung nach dem Erlauben neu, und beim eigenen Link eines Authenticators, etwa dem von Okta Verify oder Microsoft Authenticator, öffnet „Einmal erlauben“ die App auf diesem Computer, wo sie dich vielleicht um eine Bestätigung bittet; ein Link, der einen Befehl ausführt, den Computer durchsucht oder eine Netzwerkfreigabe öffnet, und jeder App-Link auf einem Computer, der Arbeit für einen anderen ausführt, bekommt nur eine Zeile, dass die Seite eine andere App öffnen wollte; „Steuerung zurückgeben“ nimmt einen erlaubten Port zurück;
-- öffnet eine Seite, die eine Datei verlangt, die eigene Dateiauswahl von Infinitary für dich.
+- öffnet eine Seite, die eine Datei verlangt, die eigene Dateiauswahl von HeyGM für dich.
   Bei einer Seite auf dem Computer deines ersten Offiziers wählst du die Datei auf dem Computer aus, den du gerade benutzt.
 
 Nachdem du die Steuerung zurückgegeben hast, sieht sich das Crewmitglied die Seite neu an.
@@ -199,7 +199,7 @@ Ihre Schaltfläche nennt deinen Teil, etwa „Open browser and pay“, neben ein
 
 Eine Datei, die eine Seite herunterlädt, auch eine, die du herunterlädst, während du die Steuerung hast, wird bei den Nachweisen der Aufgabe gespeichert, und die Aktivität der Aufgabe vermerkt jede einzelne.
 Enthält eine solche Datei einen Schlüssel, etwa einen, den du gerade erstellt hast, während du die Steuerung hattest, bekommt das Crewmitglied eine Kopie mit verborgenem Schlüssel und legt dir die ganze Datei zum Sichern auf eine Karte.
-Das gilt für Textdateien, etwa eine Tabelle mit Schlüsseln oder eine Einstellungsdatei, und für Dateien, die nur Schlüssel enthalten; in ein PDF, ein Archiv oder ein Bild schaut Infinitary nicht hinein.
+Das gilt für Textdateien, etwa eine Tabelle mit Schlüsseln oder eine Einstellungsdatei, und für Dateien, die nur Schlüssel enthalten; in ein PDF, ein Archiv oder ein Bild schaut HeyGM nicht hinein.
 Verlangt eine Seite eine Datei, kann das Crewmitglied ihr nur eine Datei aus der Arbeitskopie der Aufgabe geben.
 Eine Datei, die es nicht hat, musst du geben: Es fragt dich auf einer Karte, die dir den Browser übergibt.
 
@@ -208,5 +208,5 @@ Eine Datei, die es nicht hat, musst du geben: Es fragt dich auf einer Karte, die
 Eine Aufgabe, die auf einem deiner anderen Computer läuft, hat ihren Browser dort.
 Du siehst ihm zu und übernimmst die Steuerung aus jedem Fenster, wie bei einem Browser auf dem Computer, den du gerade nutzt.
 Dieser Computer behält seine eigenen angemeldeten Websites, und die Liste der [privaten Websites](#private-sites) gilt auch dort.
-Eine Seite dort, die eine Datei verlangt, während du die Steuerung hast, wartet auf das Crewmitglied, weil die Dateiauswahl von Infinitary diesen Computer nicht erreicht.
+Eine Seite dort, die eine Datei verlangt, während du die Steuerung hast, wartet auf das Crewmitglied, weil die Dateiauswahl von HeyGM diesen Computer nicht erreicht.
 Siehe [Deine anderen Computer](/de/your-other-computers/).

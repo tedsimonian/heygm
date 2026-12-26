@@ -36,7 +36,7 @@ import { firstmateTools } from "./helpers/firstmateTools";
  * What a sentence means is judged in review and measured by replay, never
  * matched against a word list. This test holds only the part that is a fact
  * of the tree: a served text names no file this repository tracks, no
- * workflow of its own, and no INFINITARY_ setting the app itself never reads.
+ * workflow of its own, and no HEYGM_ setting the app itself never reads.
  */
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -123,7 +123,7 @@ async function servedTexts(): Promise<Served[]> {
   return served;
 }
 
-/** Something written like a path with at least one folder: `tests/a.ts`, `.github/workflows/ci.yml`. */
+/** Something written like a path with at least one folder: `tests/a.ts`, `.github/upstream-workflows/ci.yml`. */
 const PATH_LIKE = /(?<![\w/~.@-])((?:\.?[\w-]+\/)+[\w.-]*\w)/g;
 
 /** A file this repository tracks; a folder's name alone, such as `.claude/skills`, is any project's. */
@@ -147,7 +147,7 @@ function appSources(dir = join(ROOT, "src")): string[] {
 /**
  * Whether the app itself reads a setting: through `settingFrom` (the one
  * reader, `src/shared/envSettings.ts`), off an environment it holds
- * (`process.env.INFINITARY_<NAME>`, `env["INFINITARY_<NAME>"]`), or as the
+ * (`process.env.HEYGM_<NAME>`, `env["HEYGM_<NAME>"]`), or as the
  * key of an environment it builds. A name that appears only in a served
  * sentence, a script or a test is not the app's.
  */
@@ -181,7 +181,7 @@ describe("what the app serves speaks for every project (INF-1553)", () => {
     const leaks: string[] = [];
     for (const { surface, text } of await servedTexts()) {
       for (const match of text.matchAll(WORKFLOW_LIKE)) {
-        if (existsSync(join(ROOT, ".github", "workflows", match[0])))
+        if (existsSync(join(ROOT, ".github", "upstream-workflows", match[0])))
           leaks.push(`${surface}: ${match[0]}`);
       }
     }

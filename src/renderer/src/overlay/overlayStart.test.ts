@@ -19,7 +19,7 @@ afterEach(() => {
 it("shows the first mate working when the overlay opens during its turn", async () => {
   const quiet = () => () => {};
   vi.stubGlobal("window", {
-    infinitary: {
+    heygm: {
       app: { onPresence: quiet, presence: async () => ({ away: false, watched: false }) },
       devices: { onThisMac: quiet, thisMac: async () => ({ role: "home", left: null }) },
       cards: { onCards: quiet, onThread: quiet, list: async () => [] },

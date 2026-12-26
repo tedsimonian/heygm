@@ -158,14 +158,14 @@ test("the person adds Brave Search and Exa with their keys by keyboard, a crewma
   const brave = await standIn([BRAVE_REFUSED], "/res/v1/web/search");
   const exa = await standIn([EXA_LIMITED, EXA_PAGES], "/search");
   const exaFree = await standIn([EXA_FREE_PAGES], "/mcp?tools=web_search_exa");
-  const userDataDir = scratchDir("infinitary-web-search-services-");
+  const userDataDir = scratchDir("heygm-web-search-services-");
   launched = await launchSecrets({
     userDataDir,
     scenarios: [webSearchCrew],
     env: {
-      INFINITARY_BRAVE_SEARCH_URL: brave.url,
-      INFINITARY_EXA_SEARCH_URL: exa.url,
-      INFINITARY_EXA_URL: exaFree.url,
+      HEYGM_BRAVE_SEARCH_URL: brave.url,
+      HEYGM_EXA_SEARCH_URL: exa.url,
+      HEYGM_EXA_URL: exaFree.url,
     },
   });
   const app = launched;

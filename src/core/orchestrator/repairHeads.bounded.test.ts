@@ -73,7 +73,7 @@ function commit(repo: string, file: string, text: string): string {
  * the host accepts with no path named.
  */
 function project() {
-  const repo = scratchDir("infinitary-repair-heads-");
+  const repo = scratchDir("heygm-repair-heads-");
   run(repo, "init", "--initial-branch=main");
   const start = commit(repo, "readme.md", "meter\n");
   const approvedHead = commit(repo, "own.ts", "export const own = 1;\n");

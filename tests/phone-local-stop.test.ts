@@ -15,8 +15,8 @@ describe("local phone repeats", () => {
   it("defaults local gates to fail-fast, keeps CI discovery and honors explicit choices", () => {
     expect(phoneStopsEarly({})).toBe(true);
     expect(phoneStopsEarly({ CI: "true" })).toBe(false);
-    expect(phoneStopsEarly({ INFINITARY_PHONE_STOP_EARLY: "0" })).toBe(false);
-    expect(phoneStopsEarly({ CI: "true", INFINITARY_PHONE_STOP_EARLY: "1" })).toBe(true);
+    expect(phoneStopsEarly({ HEYGM_PHONE_STOP_EARLY: "0" })).toBe(false);
+    expect(phoneStopsEarly({ CI: "true", HEYGM_PHONE_STOP_EARLY: "1" })).toBe(true);
   });
 
   it("aborts the other device, starts no later parts or rounds, and closes before returning the place", async () => {
@@ -77,7 +77,7 @@ describe("local phone repeats", () => {
   it("still runs every part on both devices when full discovery is explicitly requested", async () => {
     const jobs = phoneJobs(["iphone", "ipad"]);
     const started: string[] = [];
-    const stopEarly = phoneStopsEarly({ INFINITARY_PHONE_STOP_EARLY: "0" });
+    const stopEarly = phoneStopsEarly({ HEYGM_PHONE_STOP_EARLY: "0" });
     const results = await runDeviceLanes(
       jobs,
       2,

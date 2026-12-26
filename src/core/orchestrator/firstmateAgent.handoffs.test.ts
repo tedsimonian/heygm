@@ -49,7 +49,7 @@ describe("FirstmateAgent", () => {
       .snapshot()
       .find((card) => card.title === "Connect your MacBook Air") as Card;
     expect(connect.body).toBe(
-      "<p>Your first mate stays on this computer. Your MacBook Air will show it and can run work for it.</p>\n<p>Make a link here, then paste it into Infinitary on your MacBook Air.</p>\n<p>It works once, for ten minutes. Only your click can make it, so I never see it.</p>",
+      "<p>Your first mate stays on this computer. Your MacBook Air will show it and can run work for it.</p>\n<p>Make a link here, then paste it into HeyGM on your MacBook Air.</p>\n<p>It works once, for ten minutes. Only your click can make it, so I never see it.</p>",
     );
     expect(connect.actions.find((action) => action.default)).toMatchObject({
       label: "Make a link",
@@ -167,7 +167,7 @@ describe("FirstmateAgent", () => {
     );
     const command = card("Add your Mac mini by a command");
     expect(command.body).toBe(
-      "<p>Make the command here, then run it once in Terminal on your Mac mini.</p>\n<p>It works once, for ten minutes, or thirty when it downloads Infinitary there. Only your click can make it, so I never see it.</p>",
+      "<p>Make the command here, then run it once in Terminal on your Mac mini.</p>\n<p>It works once, for ten minutes, or thirty when it downloads HeyGM there. Only your click can make it, so I never see it.</p>",
     );
     expect(command.actions.find((action) => action.default)).toMatchObject({
       label: "Make the command",
@@ -384,7 +384,7 @@ describe("FirstmateAgent", () => {
       (await change("device-invite", { how: "address", address: "-oProxyCommand=evil" })).text,
     ).not.toMatch(/offered on/);
     expect((await change("device-update", { deviceId: "mini-1" })).text).toMatch(/offered on/);
-    const update = card("Update Infinitary on Mac mini");
+    const update = card("Update HeyGM on Mac mini");
     expect(update.body).toBe(
       `<p>${remoteLoginWords.updateDownloadOffer()}</p>\n<p>Its running work stops for a moment and goes on after.</p>`,
     );
@@ -394,9 +394,9 @@ describe("FirstmateAgent", () => {
     });
     // Added any other way, it updates over the network while it is in reach.
     expect((await change("device-update", { deviceId: "studio-1" })).text).toMatch(/offered on/);
-    const overNetwork = card("Update Infinitary on Mac Studio");
+    const overNetwork = card("Update HeyGM on Mac Studio");
     expect(overNetwork.body).toBe(
-      "<p>I send this computer's Infinitary to it over your network, and it starts again.</p>\n<p>Its running work stops for a moment and goes on after.</p>",
+      "<p>I send this computer's HeyGM to it over your network, and it starts again.</p>\n<p>Its running work stops for a moment and goes on after.</p>",
     );
     expect(overNetwork.actions.find((action) => action.default)).toMatchObject({
       label: "Update it",
@@ -404,7 +404,7 @@ describe("FirstmateAgent", () => {
     });
     // Its package route is the app's own card's sentence, worded in each reader's language.
     expect((await change("device-update", { deviceId: "box-1" })).text).toMatch(/offered on/);
-    const packageRoute = card("Update Infinitary on Ubuntu box");
+    const packageRoute = card("Update HeyGM on Ubuntu box");
     expect(words(packageRoute)).toEqual([
       m.devicesPackageOnlyCard(),
       "Its running work stops for a moment and goes on after.",
@@ -413,9 +413,9 @@ describe("FirstmateAgent", () => {
       expect(wordSaidMarks(packageRoute.body ?? "")).toContain(m.devicesPackageOnlyCard());
     });
     expect((await change("device-update", { deviceId: "builder-1" })).text).toMatch(/offered on/);
-    const byCommand = card("Update Infinitary on Running as Builder");
+    const byCommand = card("Update HeyGM on Running as Builder");
     expect(byCommand.body).toBe(
-      "<p>Its version of Infinitary is too old to update from here, so it needs a new command.</p>\n<p>Make the command here, then run it once in Terminal as Builder.</p>",
+      "<p>Its version of HeyGM is too old to update from here, so it needs a new command.</p>\n<p>Make the command here, then run it once in Terminal as Builder.</p>",
     );
     expect(byCommand.actions.find((action) => action.default)).toMatchObject({
       label: "Make the command",

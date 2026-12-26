@@ -132,7 +132,7 @@ describe("signed-in sites a computer that runs work keeps", () => {
     const older = setup(async () => ({ ok: true }), { keeps: false });
     expect(await older.browsers.grantSavedSignIn("task", handle, site)).toEqual({
       ok: false,
-      text: "Work computer keeps no sign-ins until Infinitary there is updated.",
+      text: "Work computer keeps no sign-ins until HeyGM there is updated.",
     });
     expect(older.asked).toEqual([]);
   });
@@ -382,7 +382,7 @@ describe('an address typed for a page that computer runs (docs/task-browser.md, 
     const { browsers, asked } = setup(async () => ({ ok: true }));
     expect(await browsers.captainInput("task", open)).toEqual({
       ok: false,
-      text: "Infinitary on the computer this browser runs on needs an update before you can type an address here.",
+      text: "HeyGM on the computer this browser runs on needs an update before you can type an address here.",
     });
     expect(asked).toEqual([]);
   });
@@ -408,7 +408,7 @@ describe('Open over http for a page that computer runs (docs/task-browser.md, "O
     });
     expect(await browsers.captainInput("task", overHttp)).toEqual({
       ok: false,
-      text: "Infinitary on the computer this browser runs on needs an update before it can open a site over http.",
+      text: "HeyGM on the computer this browser runs on needs an update before it can open a site over http.",
     });
     expect(asked).toEqual([]);
   });

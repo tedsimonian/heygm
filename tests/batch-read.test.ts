@@ -18,14 +18,16 @@ import { scratchDir } from "./helpers/scratchDirs";
 type Step = { run: string; env: Record<string, string> };
 const readStep = () => {
   const { steps } = (
-    loadYamlFile(".github/workflows/batch-checks.yml") as { jobs: { batch: { steps: Step[] } } }
+    loadYamlFile(".github/upstream-workflows/batch-checks.yml") as {
+      jobs: { batch: { steps: Step[] } };
+    }
   ).jobs.batch;
   expect(steps).toHaveLength(1);
   return steps[0] as Step;
 };
 
 it("reads the batch's tree and the main version it left with git alone, after main moved on", () => {
-  const dir = scratchDir("infinitary-batch-read-");
+  const dir = scratchDir("heygm-batch-read-");
   const gitEnv = {
     PATH: process.env.PATH,
     HOME: dir,
@@ -42,7 +44,7 @@ it("reads the batch's tree and the main version it left with git alone, after ma
   // Where the project lives: main, a batch branch built on main with one
   // commit for each approved change, and main moving on while the batch is
   // checked. A served folder allows the partial fetch GitHub allows.
-  const repository = "infinitary-labs/infinitary";
+  const repository = "tedsimonian/heygm";
   const project = join(dir, "served", repository);
   mkdirSync(project, { recursive: true });
   git(project, "init", "-q", "-b", "main");
@@ -55,7 +57,7 @@ it("reads the batch's tree and the main version it left with git alone, after ma
   };
   commit("feat(cards): draw the card", "card.ts");
   const left = commit("fix(crew): keep the crewmate's turn", "crew.ts");
-  git(project, "checkout", "-q", "-b", "infinitary-batch/one");
+  git(project, "checkout", "-q", "-b", "heygm-batch/one");
   commit("feat(browser): open the task browser", "browser.ts");
   const head = commit("fix(keyboard): hold the key reminder", "keyboard.ts");
   git(project, "checkout", "-q", "main");

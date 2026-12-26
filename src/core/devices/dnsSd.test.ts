@@ -96,7 +96,7 @@ describe("a held run of dns-sd", () => {
   it("ends dns-sd itself when stopped, and says when dns-sd ends by itself", async () => {
     const program = standInDnsSd([]);
     const ended: boolean[] = [];
-    const held = runDnsSdHeld(program)(["-R", "Mini", "_infinitary._tcp", "local.", "1"], {
+    const held = runDnsSdHeld(program)(["-R", "Mini", "_heygm._tcp", "local.", "1"], {
       line: () => {},
       ended: (finished) => ended.push(finished),
     });
@@ -107,7 +107,7 @@ describe("a held run of dns-sd", () => {
     await expect.poll(() => alive(pid ?? 0)).toBe(false);
 
     const byItself: boolean[] = [];
-    runDnsSdHeld(program)(["-t", "1", "-R", "Mini", "_infinitary._tcp", "local.", "1"], {
+    runDnsSdHeld(program)(["-t", "1", "-R", "Mini", "_heygm._tcp", "local.", "1"], {
       line: () => {},
       ended: (finished) => byItself.push(finished),
     });
@@ -146,7 +146,7 @@ describe("a connection listening for its home", () => {
     await expect.poll(() => runs(program)).toHaveLength(1);
     const [pid = 0] = runs(program);
     try {
-      expect(readFileSync(join(dirname(program), "args"), "utf8")).toContain("-B _infinitary._tcp");
+      expect(readFileSync(join(dirname(program), "args"), "utf8")).toContain("-B _heygm._tcp");
       link.close();
       await expect.poll(() => alive(pid)).toBe(false);
     } finally {

@@ -80,9 +80,9 @@ describe("the release order between the phone and the desktop app", () => {
     conclusion: "success",
   });
   const runs = [
-    run(40500000000, 7, "a".repeat(40), "Infinitary 0.6.0 — check build 6.1"),
-    run(40423353350, 6, "8b6c1af32".padEnd(40, "0"), "Infinitary 0.5.0 — TestFlight"),
-    run(40222788969, 5, "02123128a".padEnd(40, "0"), "Infinitary 0.4.0 — TestFlight"),
+    run(40500000000, 7, "a".repeat(40), "HeyGM 0.6.0 — check build 6.1"),
+    run(40423353350, 6, "8b6c1af32".padEnd(40, "0"), "HeyGM 0.5.0 — TestFlight"),
+    run(40222788969, 5, "02123128a".padEnd(40, "0"), "HeyGM 0.4.0 — TestFlight"),
   ];
 
   it("counts a build on TestFlight once Apple confirmed it, by its own run or a later check", async () => {
@@ -132,7 +132,7 @@ describe("the release order between the phone and the desktop app", () => {
   // for ten minutes or more while Apple prepares the build for outside testers.
   it("counts a build whose availability job passed while its run still adds it to external testing", async () => {
     const running = (id: number, run_number: number, head_sha: string) => ({
-      ...run(id, run_number, head_sha, "Infinitary 0.7.0 — TestFlight"),
+      ...run(id, run_number, head_sha, "HeyGM 0.7.0 — TestFlight"),
       status: "in_progress",
       conclusion: null,
     });
@@ -165,7 +165,7 @@ describe("the release order between the phone and the desktop app", () => {
 
   it("reads every page of runs, so a check of a build whose run is on a later page still counts", async () => {
     // INF-1649 review R6: GitHub answers at most 100 runs a page.
-    const older = run(40000000000, 1, "c".repeat(40), "Infinitary 0.1.0 — TestFlight");
+    const older = run(40000000000, 1, "c".repeat(40), "HeyGM 0.1.0 — TestFlight");
     const pages = [runs, [older]];
     const read: number[] = [];
     const all = await phoneRuns(async (page) => {
@@ -173,7 +173,7 @@ describe("the release order between the phone and the desktop app", () => {
       return { total_count: runs.length + 1, workflow_runs: pages[page - 1] ?? [] };
     });
     expect(read).toEqual([1, 2]);
-    const checkOfOlder = run(40600000000, 8, "d".repeat(40), "Infinitary 0.6.0 — check build 1.2");
+    const checkOfOlder = run(40600000000, 8, "d".repeat(40), "HeyGM 0.6.0 — check build 1.2");
     const builds = await testFlightBuilds([checkOfOlder, ...all], async (one) => [
       {
         name: "availability",
@@ -188,7 +188,7 @@ describe("the release order between the phone and the desktop app", () => {
   // read of an old phone run's jobs, though a build that fit was on TestFlight.
   it("waits out GitHub not answering a read, and fails at once on an answer about what was read", async () => {
     const path =
-      "/repos/infinitary-labs/infinitary/actions/runs/42099484998/jobs?filter=latest&per_page=100";
+      "/repos/tedsimonian/heygm/actions/runs/42099484998/jobs?filter=latest&per_page=100";
     const jobs = {
       total_count: 1,
       jobs: [
@@ -315,15 +315,10 @@ describe("the release order between the phone and the desktop app", () => {
     ) as string;
     // android-release.yml's runs as GitHub lists them, newest first, titled by its run-name.
     const androidRuns = [
-      run(
-        42100000005,
-        5,
-        "c".repeat(40),
-        "Infinitary for Android 0.1.1 — move build 3 to production",
-      ),
-      run(42100000004, 4, "d".repeat(40), "Infinitary for Android 0.1.1 — internal track"),
-      run(42100000003, 3, "e".repeat(40), "Infinitary for Android 0.1.0 — internal track"),
-      run(42100000002, 2, "f".repeat(40), "Infinitary for Android 0.1.0 — build for a hand upload"),
+      run(42100000005, 5, "c".repeat(40), "HeyGM for Android 0.1.1 — move build 3 to production"),
+      run(42100000004, 4, "d".repeat(40), "HeyGM for Android 0.1.1 — internal track"),
+      run(42100000003, 3, "e".repeat(40), "HeyGM for Android 0.1.0 — internal track"),
+      run(42100000002, 2, "f".repeat(40), "HeyGM for Android 0.1.0 — build for a hand upload"),
     ];
     // An upload run shows the internal job and a move run the move job; a hand upload's run shows neither.
     const jobs = (passedIds: number[]) => async (one: { id: number; display_title: string }) => {
@@ -371,7 +366,7 @@ describe("the release order between the phone and the desktop app", () => {
                 42200000000 + number,
                 number,
                 String(number).repeat(40),
-                `Infinitary for Android 0.1.0 — ${kinds[pick >> 1]}`,
+                `HeyGM for Android 0.1.0 — ${kinds[pick >> 1]}`,
               ),
               passed: (pick & 1) === 1,
             };
@@ -493,7 +488,7 @@ describe("the release order between the phone and the desktop app", () => {
       await expect(empty.read()).resolves.toEqual([]);
       expect(empty.asked).toEqual([
         [
-          "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.getinfinitary.app/tracks/production/releases",
+          "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.heygm.app/tracks/production/releases",
           { authorization: "Bearer token" },
         ],
       ]);
@@ -520,13 +515,13 @@ describe("the release order between the phone and the desktop app", () => {
       `${JSON.stringify(
         {
           type: "service_account",
-          project_id: "infinitary",
+          project_id: "heygm",
           private_key_id: "0123456789abcdef0123456789abcdef01234567",
           private_key: generateKeyPairSync("rsa", { modulusLength: 2048 }).privateKey.export({
             type: "pkcs8",
             format: "pem",
           }),
-          client_email: "play-release@infinitary.iam.gserviceaccount.com",
+          client_email: "play-release@heygm.iam.gserviceaccount.com",
           client_id: "100000000000000000000",
           auth_uri: "https://accounts.google.com/o/oauth2/auth",
           token_uri: "https://oauth2.googleapis.com/token",
@@ -550,7 +545,7 @@ describe("the release order between the phone and the desktop app", () => {
     it("hands the phone check what Play lists through an output GitHub keeps, and refuses a dropped one", async () => {
       const listed = [release("18 (0.2.3)", [18], "RELEASE_LIFECYCLE_STATE_IN_REVIEW")];
       const key = playKey();
-      const output = join(scratchDir("infinitary-phone-order-"), "output");
+      const output = join(scratchDir("heygm-phone-order-"), "output");
       await playJob({ ANDROID_PUBLISHER_CREDENTIALS: key, GITHUB_OUTPUT: output }, (async (
         url: string | URL | Request,
       ) =>
@@ -619,7 +614,7 @@ describe("the release order between the phone and the desktop app", () => {
         outputs?: Record<string, string>;
         steps?: { id?: string; run?: string; env?: Record<string, string> }[];
       };
-      const { jobs } = loadYamlFile(".github/workflows/release.yml") as {
+      const { jobs } = loadYamlFile(".github/upstream-workflows/release.yml") as {
         jobs: Record<string, Job>;
       };
       const play = jobs.play as Job;

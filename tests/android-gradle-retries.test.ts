@@ -18,7 +18,7 @@ const RETRIES = "Give a refused download minutes to recover";
 
 /** Each workflow's own copy of the step; a job that repeats it names the same step through a YAML alias. */
 const copies = ["android.yml", "android-release.yml"].map((file) => {
-  const { jobs } = loadYamlFile(`.github/workflows/${file}`) as {
+  const { jobs } = loadYamlFile(`.github/upstream-workflows/${file}`) as {
     jobs: Record<string, { steps?: Step[] }>;
   };
   const step = Object.values(jobs)
@@ -53,7 +53,7 @@ function runStep(step: Step, env: Record<string, string>, gradleHome: string): M
 
 it("writes Gradle's retry settings into the Gradle home setup-gradle names, after what it already held", () => {
   for (const { file, step } of copies) {
-    const home = join(scratchDir("infinitary-gradle-retries-"), "gradle-home");
+    const home = join(scratchDir("heygm-gradle-retries-"), "gradle-home");
     mkdirSync(home);
     writeFileSync(join(home, "gradle.properties"), "org.gradle.daemon=false\n");
     const read = runStep(step, { HOME: join(home, ".."), GRADLE_USER_HOME: home }, home);
@@ -69,7 +69,7 @@ it("writes Gradle's retry settings into the Gradle home setup-gradle names, afte
 
 it("writes them into ~/.gradle when no Gradle home is named", () => {
   for (const { file, step } of copies) {
-    const user = scratchDir("infinitary-gradle-retries-user-");
+    const user = scratchDir("heygm-gradle-retries-user-");
     const read = runStep(step, { HOME: user }, join(user, ".gradle"));
     expect(read.get("systemProp.org.gradle.internal.repository.max.tentatives"), file).toBe(
       String(step.env?.MAX_TENTATIVES),

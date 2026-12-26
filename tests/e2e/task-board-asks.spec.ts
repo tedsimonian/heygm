@@ -167,19 +167,19 @@ function seed(userDataDir: string): { starter: string } {
   db.close();
 
   // The app's own build, as a source starter names it.
-  const starter = scratchDir("infinitary-task-board-asks-starter-");
+  const starter = scratchDir("heygm-task-board-asks-starter-");
   writeStarterSession(starter, { root: dir, commit: running, edited: false, lockDigest: "" });
   return { starter };
 }
 
 test("Show your asks opens Your asks on its first line, and the keys walk, fold and open it", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-task-board-asks-");
+  const userDataDir = scratchDir("heygm-task-board-asks-");
   const { starter } = seed(userDataDir);
   const { app, page, close } = await launchApp({
     userDataDir,
     withMockProvider: true,
-    env: { INFINITARY_DEV_STARTER: starter },
+    env: { HEYGM_DEV_STARTER: starter },
   });
   try {
     await test.step("Show your asks opens the view after Done · 7d with focus on the newest ask's first line", async () => {

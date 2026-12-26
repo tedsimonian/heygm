@@ -11,8 +11,8 @@ import { runWindowsDnsSd } from "./windowsDnsSd";
 /**
  * A device's last way to its home (docs/devices.md, "Finding the home
  * again"): when no address its grant keeps answers with the home's key, it
- * listens for the computers announcing Infinitary on the local network
- * (`_infinitary._tcp`, `./announce.ts`) and answers where each can be
+ * listens for the computers announcing HeyGM on the local network
+ * (`_heygm._tcp`, `./announce.ts`) and answers where each can be
  * reached. It only listens and asks the system's Bonjour: it sends nothing to
  * any address, and it trusts nothing it heard - the announcement carries no
  * key, so the dial checks the home's key at each address as at any other.
@@ -26,7 +26,7 @@ import { runWindowsDnsSd } from "./windowsDnsSd";
 const LOOK_SECONDS = 3;
 
 /**
- * At most this many names announcing Infinitary are looked up, and this many
+ * At most this many names announcing HeyGM are looked up, and this many
  * addresses dialed, in one look: each is a process (`dns-sd -L`, and an nc for
  * each dial on macOS), so a network announcing many names starts no more.
  */
@@ -44,7 +44,7 @@ export function readReachedLine(line: string): string | null {
 }
 
 /**
- * What one line of `avahi-browse --parsable --resolve` says of Infinitary's
+ * What one line of `avahi-browse --parsable --resolve` says of HeyGM's
  * service: the address and port it resolved to, or null for anything else.
  */
 export function readAvahiReached(line: string): string | null {
@@ -132,7 +132,7 @@ export async function announcedWithAvahi(run: DnsSdRun, signal?: AbortSignal): P
 
 /**
  * How this computer listens for its home's announcement: a development run's
- * dns-sd stand-in (`INFINITARY_DNS_SD`, `../standIns.ts`), macOS's own
+ * dns-sd stand-in (`HEYGM_DNS_SD`, `../standIns.ts`), macOS's own
  * dns-sd, Avahi's avahi-browse where a Linux computer has one, or Windows'
  * own network browsing. Undefined where it has none, so the dial has no
  * last way to try.

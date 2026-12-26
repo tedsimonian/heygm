@@ -1,4 +1,4 @@
-module github.com/infinitary-labs/infinitary-apps/tailscale-helper
+module github.com/tedsimonian/heygm/tailscale-helper
 
 go 1.27.4
 

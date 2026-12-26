@@ -31,10 +31,10 @@ describe("the core, driven with no Electron in the process", () => {
   let shell: ReturnType<typeof fakeHost>;
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-core-");
+    userDataDir = scratchDir("heygm-core-");
     // The same isolation e2e uses: no pi.dev catalog fetch, quota off files.
     process.env.PI_OFFLINE = "1";
-    quotaFixture("infinitary-core-quota-", [
+    quotaFixture("heygm-core-quota-", [
       {
         provider: "codex",
         label: "Codex",
@@ -55,7 +55,7 @@ describe("the core, driven with no Electron in the process", () => {
     await core?.services.workspace.deletionsSettled();
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
   });
 
   it("answers the handshake from the host's own build identity", async () => {
@@ -329,7 +329,7 @@ describe("the core, driven with no Electron in the process", () => {
       commit: "1111111111111111111111111111111111111111",
     };
     const open = {
-      branch: "infinitary-batch/3fa9c1d2",
+      branch: "heygm-batch/3fa9c1d2",
       head: member.commit,
       base: "9d1c7e2a4b6f8091a3c5e7d9f1b3a5c7e9d1f3b5",
       number: 31,
@@ -561,8 +561,8 @@ describe("the core, driven with no Electron in the process", () => {
     detachFonts();
     expect(fontLines.slice(0, 3)).toEqual([
       expect.stringMatching(/code ui-monospace/),
-      expect.stringMatching(/Infinitary's own/),
-      expect.stringMatching(/app font Infinitary's own → Avenir Next/),
+      expect.stringMatching(/HeyGM's own/),
+      expect.stringMatching(/app font HeyGM's own → Avenir Next/),
     ]);
     for (const line of fontLines) expect(line).not.toMatch(/undefined/);
     await change.run({

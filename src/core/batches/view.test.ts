@@ -76,7 +76,7 @@ const RECORD: BatchRecord = {
     },
   ],
   open: {
-    branch: "infinitary-batch/7c41",
+    branch: "heygm-batch/7c41",
     base: "0000000000000000000000000000000000000000",
     head: HEAD,
     since: NOW - 3_000_000,
@@ -340,7 +340,7 @@ describe("batches.list", () => {
           taskId: "t-legend",
           head: RECORD.line[0]?.head as string,
           on,
-          branch: "infinitary-batch/7c41",
+          branch: "heygm-batch/7c41",
           members: [{ taskId: "t-parser", head: HEAD }],
           at: NOW - 60_000,
           merged: true,

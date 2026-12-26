@@ -26,7 +26,7 @@ export {
  */
 
 /** Every batch branch the app pushes starts with this, so a person and a rule can name them. */
-export const BATCH_BRANCH_PREFIX = "infinitary-batch/";
+export const BATCH_BRANCH_PREFIX = "heygm-batch/";
 
 /** An approved change, as the line holds it: a pushed branch at the approved version. */
 export const batchChangeSchema = z.object({
@@ -1128,11 +1128,11 @@ export type BatchStatus = {
  * Batch check cell reads it. It is written nowhere the project lives. The
  * value is the name saved readings and paired views already know it by.
  */
-export const BATCH_CHECK = "infinitary/queue";
+export const BATCH_CHECK = "heygm/queue";
 
 /**
  * Whether a check carries the batch check's name: the app's own one, or one
- * with a bracketed suffix that the team queue an earlier Infinitary shipped
+ * with a bracketed suffix that the team queue an earlier HeyGM shipped
  * left on the host. Neither is one of the change's own checks.
  */
 export function isBatchCheckName(name: string): boolean {
@@ -1261,7 +1261,7 @@ export function mergeWayFor(
 
 /**
  * Whether an address can belong to someone who could be credited: not the
- * app's own (`infinitary@localhost`), with a dot after the `@`, not under a
+ * app's own (`heygm@localhost`), with a dot after the `@`, not under a
  * name reserved for examples, tests or a local network (RFC 2606, RFC 6761,
  * RFC 6762), such as the stand-in names a test or an unset git writes, and
  * not a known AI model's or bot's (`MODEL_ADDRESSES`), since the captain

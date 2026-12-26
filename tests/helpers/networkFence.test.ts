@@ -30,7 +30,7 @@ const HOSTS = [
   "opencode.ai",
   "generativelanguage.googleapis.com",
   "pi.dev",
-  "infinitary.app",
+  "heygm.app",
 ];
 
 function inChild(script: string, env: NodeJS.ProcessEnv = fenceEnv({})): unknown {
@@ -137,7 +137,7 @@ describe("the network fence", () => {
   });
 
   it("sends git's reads of a code host to a proxy nothing answers", () => {
-    const run = spawnSync("git", ["ls-remote", "https://github.com/infinitary/none.git"], {
+    const run = spawnSync("git", ["ls-remote", "https://github.com/heygm/none.git"], {
       env: { ...process.env, ...fenceEnv({}), GIT_TERMINAL_PROMPT: "0" },
       encoding: "utf8",
       timeout: 30_000,
@@ -163,7 +163,7 @@ describe("the network fence", () => {
       const page = await browser.newPage();
       await page.goto(`http://aurora.localhost:${port}/`);
       expect(await page.textContent("body")).toBe("aurora");
-      await expect(page.goto("http://infinitary.app/")).rejects.toThrow(
+      await expect(page.goto("http://heygm.app/")).rejects.toThrow(
         /ERR_NAME_NOT_RESOLVED|ERR_PROXY_CONNECTION_FAILED/,
       );
     } finally {

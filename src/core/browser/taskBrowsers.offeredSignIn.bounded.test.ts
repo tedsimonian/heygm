@@ -66,7 +66,7 @@ const cases = Object.entries(CHANGES).flatMap(([change, { kept, run }]) =>
 describe("a saved sign-in click uses the sign-in its button named, or none (#1695)", () => {
   it.each(cases)("bounded check: $change, at $place", async ({ run, url, granted }) => {
     let clock = 1_000;
-    const signIns = new WebSignIns(scratchDir("infinitary-web-sign-ins-"), () => clock);
+    const signIns = new WebSignIns(scratchDir("heygm-web-sign-ins-"), () => clock);
     signIns.record(OFFERED, { automatic: false, via: [SHARED] });
     signIns.record(OTHER, { automatic: false });
     // The offered sign-in is the newer one, until a change keeps another.

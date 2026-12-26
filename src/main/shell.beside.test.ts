@@ -275,8 +275,8 @@ describe("the window beside a command's first mate", () => {
         {
           kind: "secrets-recovery",
           paths: {
-            archive: "/home/kai/Secrets.infinitary-recovery",
-            key: "/media/kai/USB/Secrets.infinitary-recovery-key",
+            archive: "/home/kai/Secrets.heygm-recovery",
+            key: "/media/kai/USB/Secrets.heygm-recovery-key",
           },
         },
       ]);
@@ -361,7 +361,7 @@ describe("the window beside a command's first mate", () => {
       .toEqual(["prompt-2", { kind: "confirmation-window", window: null }]);
   });
 
-  // The captain's answer notifications=window: "This computer's window, while Infinitary is
+  // The captain's answer notifications=window: "This computer's window, while HeyGM is
   // running; the run never posts".
   it("posts the first mate's new card on this computer", async () => {
     const command = commandRun();
@@ -1126,7 +1126,7 @@ describe("the window beside a command's first mate", () => {
   it("joins by a pasted link while no command runs, stopping none started meanwhile", async () => {
     const pro = await otherMac({}, { joinsFromAnotherMac: true });
     const command = commandRun();
-    const workDir = join(scratchDir("infinitary-shell-beside-work-"), "work");
+    const workDir = join(scratchDir("heygm-shell-beside-work-"), "work");
     const at = besideShell(command.doorDir, {
       starts: true,
       records: stopped("signal", 0),

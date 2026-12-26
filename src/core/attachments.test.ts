@@ -28,7 +28,7 @@ import {
 } from "./attachments";
 
 function fresh(): string {
-  const dir = scratchDir("infinitary-att-");
+  const dir = scratchDir("heygm-att-");
   initAttachmentsDir(join(dir, "attachments"));
   return dir;
 }

@@ -105,7 +105,7 @@ function seedBoard(userDataDir: string): void {
 }
 
 const detail = (page: Page, id: string): Promise<TaskDetail> =>
-  page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+  page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
 
 /** The captain's moves on the task's history that name the copy's panel. */
 async function movesFromCopy(page: Page, id: string): Promise<string[]> {
@@ -117,9 +117,9 @@ async function movesFromCopy(page: Page, id: string): Promise<string[]> {
 
 test("the Tasks panel's own folder, added from elsewhere under another id, runs the board's journey", async () => {
   test.setTimeout(240_000);
-  const userDataDir = scratchDir("infinitary-tasks-elsewhere-");
+  const userDataDir = scratchDir("heygm-tasks-elsewhere-");
   seedBoard(userDataDir);
-  const source = join(scratchDir("infinitary-tasks-elsewhere-source-"), COPY);
+  const source = join(scratchDir("heygm-tasks-elsewhere-source-"), COPY);
   cpSync(join(process.cwd(), "src", "panels", "now"), source, { recursive: true });
   const manifest = JSON.parse(readFileSync(join(source, "manifest.json"), "utf8"));
   writeFileSync(
@@ -135,7 +135,7 @@ test("the Tasks panel's own folder, added from elsewhere under another id, runs 
   try {
     await resizeWindow(app, page, { width: 1600, height: 900 });
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.tasks.board())).tasks.length)
+      .poll(async () => (await page.evaluate(() => window.heygm.tasks.board())).tasks.length)
       .toBe(5);
     const panel = page.locator(`[data-side-panel="${COPY}"]`);
 

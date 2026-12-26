@@ -56,14 +56,14 @@ it("reads every save the record names, a page at a time, from the saves alone", 
 
     expect(first.next).not.toBeNull();
     expect(first.saves).toEqual([
-      { repoId: "shop", ref: "refs/infinitary/kept/twice", sha: sha("1") },
+      { repoId: "shop", ref: "refs/heygm/kept/twice", sha: sha("1") },
       { repoId: "shop", ref: `${OLDER_KEPT_REF_PREFIX}older`, sha: sha("2") },
-      { repoId: null, ref: "refs/infinitary/kept/alone", sha: sha("3") },
+      { repoId: null, ref: "refs/heygm/kept/alone", sha: sha("3") },
     ]);
     expect(second).toEqual({
       saves: [
-        { repoId: "shop", ref: "refs/infinitary/kept/twice", sha: sha("4") },
-        { repoId: "shop", ref: "refs/infinitary/away-copy/moved/7", sha: sha("6") },
+        { repoId: "shop", ref: "refs/heygm/kept/twice", sha: sha("4") },
+        { repoId: "shop", ref: "refs/heygm/away-copy/moved/7", sha: sha("6") },
       ],
       next: null,
     });

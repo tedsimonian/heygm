@@ -144,7 +144,7 @@ function mergeCard(): Card {
 
 test("a merge card's pull request link opens on the first press after focus sat in the Tasks panel", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = scratchDir("infinitary-card-gesture-panel-focus-");
+  const userDataDir = scratchDir("heygm-card-gesture-panel-focus-");
   const db = openDatabase(userDataDir);
   try {
     const tasks = new TaskService({ db });

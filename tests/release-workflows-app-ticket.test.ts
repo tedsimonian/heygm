@@ -15,8 +15,8 @@ import { scratchDir } from "./helpers/scratchDirs";
 
 /** The signing job's steps from the app's notarization to its ticket (release.yml). */
 describe("the signed app's notarization beside its checks", () => {
-  const release = loadYamlFile(".github/workflows/release.yml") as Workflow;
-  const verify = loadYamlFile(".github/workflows/verify.yml") as Workflow;
+  const release = loadYamlFile(".github/upstream-workflows/release.yml") as Workflow;
+  const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as Workflow;
   const { jobOf, signingSteps } = signedChannel(release, verify);
 
   // INF-17887's plan: "the signed app's verify, launch, data-folder and
@@ -28,7 +28,7 @@ describe("the signed app's notarization beside its checks", () => {
   // Formal verification, a bounded check: each of the four checks and the
   // submission passing or failing, all 32 ways, and the submission killed.
   it("attaches the app's ticket only once its four checks passed beside Apple's acceptance", () => {
-    const resolve = { version: "0.6.1-alpha.30", ...signingOutputs("9T2J7MNUP9") };
+    const resolve = { version: "0.6.1-alpha.30", ...signingOutputs("TEAMID0001") };
     const env = envOf(jobOf(release, "release"), { needs: { resolve: { outputs: resolve } } });
     const checks = {
       "signed-app": "verify-app.sh",
@@ -52,7 +52,7 @@ describe("the signed app's notarization beside its checks", () => {
         undefined,
       ]);
     const sign = (failing: string[], killed = false) => {
-      const temp = scratchDir("infinitary-notary-");
+      const temp = scratchDir("heygm-notary-");
       const work = join(temp, "source");
       const bin = join(temp, "bin");
       const log = join(temp, "log");

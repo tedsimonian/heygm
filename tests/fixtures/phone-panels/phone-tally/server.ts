@@ -1,4 +1,4 @@
-import type { ServerModule } from "@infinitary/contracts";
+import type { ServerModule } from "@heygm/contracts";
 
 export const actions: NonNullable<ServerModule["actions"]> = {
   /** One press, one more: the tally counts every call that reached the computer. */

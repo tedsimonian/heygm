@@ -20,8 +20,8 @@ const HELD: HeldIdentifier[] = [
   { kind: "repository", value: "torres-labs/harbor-ledger" },
   { kind: "secret name", value: "STRIPE_LIVE_KEY" },
   { kind: "connection name", value: "Clinic Gmail" },
-  // Infinitary's own names and a device's maker's name are never refused.
-  { kind: "project", value: "infinitary" },
+  // HeyGM's own names and a device's maker's name are never refused.
+  { kind: "project", value: "heygm" },
   { kind: "device name", value: "iPad" },
 ];
 
@@ -33,7 +33,7 @@ describe("the feedback guard", () => {
     expect(guardMatches(REPORT, HELD)).toEqual([]);
     expect(
       guardMatches(
-        "My clone of infinitary on a Mac shows the same thing in version 0.8.6, and on my iPad.",
+        "My clone of heygm on a Mac shows the same thing in version 0.8.6, and on my iPad.",
         HELD,
       ),
     ).toEqual([]);

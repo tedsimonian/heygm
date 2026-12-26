@@ -598,7 +598,7 @@ export async function startHomeDevices(options: {
   });
   const flavor = host.app.flavor ?? (packaged ? "release" : "dev");
   // The Firstmate a computer of another system gets from this one
-  // (docs/devices.md, "Infinitary for another system"): this app's own when it
+  // (docs/devices.md, "HeyGM for another system"): this app's own when it
   // suits, else the one published for that system at this version. Only an
   // installed release reads the public tap; a development run reads a
   // stand-in tap a test names, or none, and so keeps link pairing.
@@ -659,7 +659,7 @@ export async function startHomeDevices(options: {
         `Only the command for another user on ${HERE.this} adds one that only runs work.`,
       );
     // A Linux home that cannot send itself still makes it: a Linux computer
-    // with Infinitary installed joins with that copy, and any other says
+    // with HeyGM installed joins with that copy, and any other says
     // this computer has nothing to send it (docs/devices.md, "Joining by a command").
     if (
       request.command === "another-mac" &&
@@ -667,7 +667,7 @@ export async function startHomeDevices(options: {
       !(packaged && host.app.platform !== "darwin")
     )
       throw new Error(
-        `This copy of Infinitary cannot send itself to another ${COMPUTER.one}; only an installed one can.`,
+        `This copy of HeyGM cannot send itself to another ${COMPUTER.one}; only an installed one can.`,
       );
     // A command for another Mac downloads this computer's published version
     // there first, looked up without downloading it here, and its link lasts
@@ -700,7 +700,7 @@ export async function startHomeDevices(options: {
           link: invite.link,
           homeName,
           launcher,
-          // Another user on a Windows PC runs their own Infinitary from PowerShell.
+          // Another user on a Windows PC runs their own HeyGM from PowerShell.
           ...(hostPlatform() === "win32"
             ? { windows: { localAppData: process.env.LOCALAPPDATA ?? "" } }
             : {}),
@@ -841,7 +841,7 @@ export async function startHomeDevices(options: {
   // A phone signed in to this computer over SSH asks the open app for a
   // one-use phone link at its door (docs/devices.md, "A phone that joins by
   // its address"); with no door, the phone says so and nothing joins. This
-  // account's own `infinitary link` asks the same door for a computer's link
+  // account's own `heygm link` asks the same door for a computer's link
   // or a phone's (docs/run.md, "A link by command"). Each is answered once
   // the connection listens for it, as a computer added by its address is.
   let phoneDoor: PhoneDoor | undefined;

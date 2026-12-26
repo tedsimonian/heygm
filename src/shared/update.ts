@@ -49,7 +49,7 @@ export const updateInstallOptionsSchema = z.strictObject({
   /**
    * The person ticked "From now on, install updates with no password" beside
    * Install on this computer's own Version row (`linux-password-free-updates.md`):
-   * the system asks the password once to allow Infinitary's own updater,
+   * the system asks the password once to allow HeyGM's own updater,
    * then this install and every later one runs it with none. Only this
    * computer's own window sends it; a view's install never does.
    */
@@ -84,7 +84,7 @@ export const updateStatusSchema = z.object({
     })
     .optional(),
   /**
-   * A deb or rpm whose package ships Infinitary's own updater
+   * A deb or rpm whose package ships HeyGM's own updater
    * (docs/linux-packages.md, "Updates with no password";
    * `linux-password-free-updates.md`): `on` when this account may run it
    * with no password now, and `line`, the one command that allows it at

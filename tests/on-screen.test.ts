@@ -17,7 +17,7 @@ describe("scripts/on-screen.sh", () => {
    * `park` as its status.
    */
   function onScreen(park: number) {
-    const dir = scratchDir("infinitary-on-screen-");
+    const dir = scratchDir("heygm-on-screen-");
     const bin = join(dir, "bin");
     mkdirSync(bin);
     const log = join(dir, "log");

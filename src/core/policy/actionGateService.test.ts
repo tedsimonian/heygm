@@ -180,7 +180,7 @@ describe("Automatic review", () => {
   // a timeline line, never with the input a consent card could name.
   it("records its verdict on an outside write the one consent check asks about, without the input", async () => {
     const call = {
-      tool: "infinitary-integrations-axi call",
+      tool: "heygm-integrations-axi call",
       input: JSON.stringify({
         name: "Linear",
         action: "create",
@@ -193,7 +193,7 @@ describe("Automatic review", () => {
     expect(blocked.records).toHaveLength(1);
     const record = blocked.records[0]?.record;
     expect(record).toMatchObject({
-      tool: "infinitary-integrations-axi call",
+      tool: "heygm-integrations-axi call",
       run: false,
       step: "reviewer",
       mode: "auto",

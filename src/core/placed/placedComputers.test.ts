@@ -142,7 +142,7 @@ describe("leftovers on a computer that runs work", () => {
     const address = "git@forge.example.test:owner/origin.git";
     // That computer reaches the address through a rule for its whole host;
     // the checkout here through a rule of its own, which names it another way.
-    const config = join(scratchDir("infinitary-placed-rewrite-"), "gitconfig");
+    const config = join(scratchDir("heygm-placed-rewrite-"), "gitconfig");
     writeFileSync(config, `[url "${forge}/"]\n\tinsteadOf = git@forge.example.test:owner/\n`);
     vi.stubEnv("GIT_CONFIG_GLOBAL", config);
     vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");

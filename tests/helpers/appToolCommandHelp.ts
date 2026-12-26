@@ -15,9 +15,9 @@ import { CREWMATE_TOOLS } from "../../src/core/pi/crewmateTaskTools";
 
 /**
  * Shared helpers for measuring and inspecting the bridged app-tool commands
- * (`infinitary-task-axi`, `infinitary-card-axi`, `infinitary-change-axi`,
- * `infinitary-forge-axi`, `infinitary-knowledge-axi`, `infinitary-panel-axi`
- * and an unsafe data reader's `infinitary-app-axi`) in budget tests, served-sentences checks, and
+ * (`heygm-task-axi`, `heygm-card-axi`, `heygm-change-axi`,
+ * `heygm-forge-axi`, `heygm-knowledge-axi`, `heygm-panel-axi`
+ * and an unsafe data reader's `heygm-app-axi`) in budget tests, served-sentences checks, and
  * per-command help-rule tests (INF-9584 part 4, `replay-and-checks`).
  */
 
@@ -59,7 +59,7 @@ const NEVER_CONNECT = async (): Promise<AppToolConnection> => {
 };
 
 /**
- * The commands a crewmate's prompt can name: `infinitary-app-axi` holds an unsafe data reader's
+ * The commands a crewmate's prompt can name: `heygm-app-axi` holds an unsafe data reader's
  * own tools, which no other crewmate is bound (docs/agents-reach.md, "An unsafe data reader").
  */
 export const CREWMATE_COMMANDS = APP_TOOL_COMMANDS.filter((def) => def.command !== APP_AXI_COMMAND);

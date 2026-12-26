@@ -100,7 +100,7 @@ async function waitInATool(
 ): Promise<string> {
   const api = await startStubApi();
   stubs.push(api);
-  const home = scratchDir("infinitary-claude-tool-wait-");
+  const home = scratchDir("heygm-claude-tool-wait-");
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0 },
   });
@@ -109,7 +109,7 @@ async function waitInATool(
   const clock = manualClock();
   const factory = createClaudeSessionFactory({
     configDir: join(home, ".claude"),
-    env: () => ({ PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub, ...env }),
+    env: () => ({ PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: stub, ...env }),
     clock,
   });
   let started!: () => void;

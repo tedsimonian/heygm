@@ -31,7 +31,7 @@ test.afterEach(async () => {
 });
 
 const titles = (page: Page) =>
-  page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.title));
+  page.evaluate(async () => (await window.heygm.cards.list()).map((card) => card.title));
 
 async function approval(page: Page, title: string) {
   await expect.poll(() => titles(page), { timeout: 60_000 }).toContain(title);
@@ -55,7 +55,7 @@ const sent = (call: { method: string; path: string }) => `${call.method} ${call.
 // and each open task's yes by task.
 test("Always allow here on GitHub lets any task change that project, and Remove in Settings makes it ask again", async () => {
   test.setTimeout(300_000);
-  const userDataDir = scratchDir("infinitary-place-always-");
+  const userDataDir = scratchDir("heygm-place-always-");
   seedGitHubSignIn(userDataDir);
   github = await startGitHubStub({ host: "github.com" });
   launched = await launchApp({
@@ -65,7 +65,7 @@ test("Always allow here on GitHub lets any task change that project, and Remove 
     env: github.env,
   });
   const { app, page } = launched;
-  const evidenceDir = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidenceDir = process.env.HEYGM_TASK_EVIDENCE_DIR;
   if (evidenceDir) await resizeWindow(app, page, { width: 1280, height: 900 });
   const changeTitle = INTEGRATION_ASK_WORDS.changeTitle("GitHub");
   const removalTitle = INTEGRATION_ASK_WORDS.removalTitle("GitHub");

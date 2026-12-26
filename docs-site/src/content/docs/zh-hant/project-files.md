@@ -1,17 +1,17 @@
 ---
 title: 專案檔案
-description: 把存放庫的自動化、作業手冊、面板和部分設定放在程式碼旁邊的 .infinitary 資料夾裡，讓參與這個存放庫的每個人共用它們。
+description: 把存放庫的自動化、作業手冊、面板和部分設定放在程式碼旁邊的 .heygm 資料夾裡，讓參與這個存放庫的每個人共用它們。
 ---
 
-存放庫可以把自己的部分設定、自動化、作業手冊和面板放在程式碼旁邊，放在最上層的 `.infinitary` 資料夾裡。
-把這個存放庫加入 Infinitary 的每個人都會共用這些設定、自動化、作業手冊和面板，對它們的變更也像其他變更一樣經過審查和合併。
-Infinitary 只從存放庫的預設分支讀取這個資料夾，所以在其他分支上的修改，或尚未提交的修改，都不會改變任何東西。
+存放庫可以把自己的部分設定、自動化、作業手冊和面板放在程式碼旁邊，放在最上層的 `.heygm` 資料夾裡。
+把這個存放庫加入 HeyGM 的每個人都會共用這些設定、自動化、作業手冊和面板，對它們的變更也像其他變更一樣經過審查和合併。
+HeyGM 只從存放庫的預設分支讀取這個資料夾，所以在其他分支上的修改，或尚未提交的修改，都不會改變任何東西。
 檔案可以描述一項設定、一個自動化、一份作業手冊或一個面板，但永遠不會替你核准任何事：新的自動化、作業手冊或面板會等你開啟它。
 
 ## 資料夾 {#the-folder}
 
 ```
-.infinitary/
+.heygm/
   settings.json
   rules/
     weekly-tidy.json
@@ -31,7 +31,7 @@ Infinitary 只從存放庫的預設分支讀取這個資料夾，所以在其他
 - `runbooks` 裡的每個資料夾是專案的一份作業手冊。
 - `panels` 裡的每個資料夾是專案的一個面板。
 
-Infinitary 不會讀取資料夾裡的其他檔案，並會在專案頁面上列出它在那裡找到的其他檔案。
+HeyGM 不會讀取資料夾裡的其他檔案，並會在專案頁面上列出它在那裡找到的其他檔案。
 每個檔案都是選用的，`runbooks` 和 `panels` 以外的每個檔案最多容納 64 KB 文字。
 
 ## 設定 {#settings}
@@ -41,7 +41,7 @@ Infinitary 不會讀取資料夾裡的其他檔案，並會在專案頁面上列
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-settings.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-settings.schema.json",
   "scope": "The website and its blog.",
   "rigor": "reviewed",
   "requireChecks": true,
@@ -69,7 +69,7 @@ Infinitary 不會讀取資料夾裡的其他檔案，並會在專案頁面上列
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-rule.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-rule.schema.json",
   "name": "Weekly tidy",
   "when": {
     "kind": "weekly",
@@ -101,7 +101,7 @@ Say which ones to drop.
 - `timeZone` 是一個名稱，例如 `"America/New_York"`。
   沒有時區時，每天或每週的自動化會依你的大副所在的電腦的時區執行。
 
-Infinitary 會在 **設定 → 自動化** 中列出每個自動化，並註明它來自的檔案和版本。
+HeyGM 會在 **設定 → 自動化** 中列出每個自動化，並註明它來自的檔案和版本。
 新的自動化以草稿開始，只有你開啟後才會執行，和其他自動化一樣（請看 [開啟它](/zh-hant/automation/#turn-it-on)）。
 **設定** 分頁會顯示它的名稱、時間和提示，但不能編輯它們：請改為修改它的檔案。
 你仍然可以暫停和繼續它。
@@ -120,26 +120,26 @@ Infinitary 會在 **設定 → 自動化** 中列出每個自動化，並註明�
 
 新的作業手冊到來時是關閉的，不會引導任何人。
 在 **設定 → 作業手冊** 的 **來自你的專案** 底下開啟它，再在卡片上選擇 **加入**；卡片會寫出存放庫、版本、它能觸及什麼，以及它會關閉哪些內建作業手冊。
-Infinitary 會保留那個版本的副本，只有這份副本會引導別人：你的大副，以及這個專案中任務的船員。
+HeyGM 會保留那個版本的副本，只有這份副本會引導別人：你的大副，以及這個專案中任務的船員。
 
 ## 面板 {#panels}
 
 `panels` 裡的每個資料夾，例如 `panels/deploys/`，都是這個存放庫所在專案的一個面板。
 它和任何新增的面板一樣，包含一個 `manifest.json` 和一個 `panel.tsx`，但沒有 `name` 或 `version`，因為存放庫就是它的製作者，每次提交就是一個版本。
-面板資料夾不能包含 `server.ts`：來自專案的面板不會在 Infinitary 中執行自己的程式碼，這樣的資料夾會在專案頁面上列出。
+面板資料夾不能包含 `server.ts`：來自專案的面板不會在 HeyGM 中執行自己的程式碼，這樣的資料夾會在專案頁面上列出。
 一個存放庫最多帶入 20 個面板，資料夾名稱是用連字號連接的小寫單字。
 
 新的面板到來時是關閉的，不會在任何地方顯示。
 在 **設定 → 面板** 的 **來自你的專案** 底下開啟它，再在卡片上選擇 **加入**；卡片會寫出存放庫、版本，以及面板讀取什麼、連到哪些服務、是否移動任務、變更哪些設定。
-Infinitary 會保留那個版本的副本，只在這個專案中顯示它，並保留你同意過的內容。
+HeyGM 會保留那個版本的副本，只在這個專案中顯示它，並保留你同意過的內容。
 它如何顯示，請看 [來自你的專案的面板](/zh-hant/panels/#panels-from-your-projects)。
 
 ## 變更何時生效 {#when-a-change-takes-effect}
 
-- Infinitary 合併的變更在進入預設分支後生效，無論是你點選了它的合併卡片，還是依專案設定或指引自動合併。
+- HeyGM 合併的變更在進入預設分支後生效，無論是你點選了它的合併卡片，還是依專案設定或指引自動合併。
   如果它從你的工作分支以一個壓縮提交進入預設分支，則改為等待 **套用**。
   如果專案的託管服務合併了在核准合併之後推送的內容，它也會等待 **套用**。
-- 其他變更都會等待，例如由別人在 Infinitary 之外合併的，或直接推送到預設分支的變更。
+- 其他變更都會等待，例如由別人在 HeyGM 之外合併的，或直接推送到預設分支的變更。
   專案頁面或自動化頁面會顯示 **之前**、**之後** 和 **套用**，並保留你核准過的內容，直到你選擇 **套用**。
 - 當你加入一個資料夾裡已經設定了內容的存放庫時，它的設定會等待 **套用**，它的自動化會以草稿的形式到來，它的作業手冊到來時是關閉的。
 - 作業手冊也遵循同樣的規則：等你處理的變更會在 **設定 → 作業手冊** 的 **來自你的專案** 底下顯示每個變更的檔案，附帶 **之前**、**之後** 和 **套用**，你加入的版本會繼續引導，直到你選擇 **套用**。
@@ -157,7 +157,7 @@ Infinitary 會保留那個版本的副本，只在這個專案中顯示它，並
 
 ## 檔案有問題時 {#when-a-file-has-a-problem}
 
-Infinitary 無法使用的檔案，例如不是有效 JSON 的檔案、指定了未知設定的檔案、缺少配對檔案的自動化檔案、提示為空的檔案，或執行頻率高於每 15 分鐘一次的檔案，會在 **設定 → 專案** 的專案頁面上列出，並附上 Infinitary 讀取的版本。
+HeyGM 無法使用的檔案，例如不是有效 JSON 的檔案、指定了未知設定的檔案、缺少配對檔案的自動化檔案、提示為空的檔案，或執行頻率高於每 15 分鐘一次的檔案，會在 **設定 → 專案** 的專案頁面上列出，並附上 HeyGM 讀取的版本。
 你的大副也會用一則筆記告訴你，每個有問題的版本告訴一次。
 問題只會擋住它自己的檔案：自動化保留上次套用的版本，設定保留它們的版本，資料夾裡的其他內容照常生效。
 
@@ -165,9 +165,9 @@ Infinitary 無法使用的檔案，例如不是有效 JSON 的檔案、指定了
 
 能理解 JSON Schema 的編輯器（例如 Visual Studio Code）會在檔案以 `$schema` 指定其結構描述時檢查檔案，並提示它的欄位：
 
-- `https://docs.getinfinitary.com/schemas/project-settings.schema.json` 用於 `settings.json`
-- `https://docs.getinfinitary.com/schemas/project-rule.schema.json` 用於每個自動化的 `.json` 檔案
-- `https://docs.getinfinitary.com/schemas/project-runbook.schema.json` 用於每份作業手冊的 `runbook.json`
+- `https://docs.heygm.invalid/schemas/project-settings.schema.json` 用於 `settings.json`
+- `https://docs.heygm.invalid/schemas/project-rule.schema.json` 用於每個自動化的 `.json` 檔案
+- `https://docs.heygm.invalid/schemas/project-runbook.schema.json` 用於每份作業手冊的 `runbook.json`
 
 ## 接下來 {#next}
 

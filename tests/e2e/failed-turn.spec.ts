@@ -48,10 +48,7 @@ test.afterAll(async () => {
 
 test("a provider 401 raises the sign-in decision card and a feed line, not silence", async () => {
   const { page } = launched;
-  await page.evaluate(
-    (marker) => window.infinitary.conversation.send(marker),
-    FAIL_AUTH_PROMPT_MARKER,
-  );
+  await page.evaluate((marker) => window.heygm.conversation.send(marker), FAIL_AUTH_PROMPT_MARKER);
 
   // The real auth signal (401 invalid_api_key) routes to the same sign-in
   // decision the pre-flight path raises - one credential problem, one
@@ -59,7 +56,7 @@ test("a provider 401 raises the sign-in decision card and a feed line, not silen
   await expect
     .poll(async () =>
       page.evaluate(async () => {
-        const cards = await window.infinitary.cards.list();
+        const cards = await window.heygm.cards.list();
         return cards.map((card) => card.title);
       }),
     )
@@ -70,7 +67,7 @@ test("a provider 401 raises the sign-in decision card and a feed line, not silen
   await expect
     .poll(async () =>
       page.evaluate(async () => {
-        const feed = await window.infinitary.feed.recent();
+        const feed = await window.heygm.feed.recent();
         return feed.map((line) => line.text);
       }),
     )
@@ -80,20 +77,20 @@ test("a provider 401 raises the sign-in decision card and a feed line, not silen
 test("a non-auth provider failure raises the retryable error card, never the sign-in card", async () => {
   const { page } = launched;
   await page.evaluate(
-    (marker) => window.infinitary.conversation.send(marker),
+    (marker) => window.heygm.conversation.send(marker),
     FAIL_PROVIDER_PROMPT_MARKER,
   );
 
   await expect
     .poll(async () =>
       page.evaluate(async () => {
-        const cards = await window.infinitary.cards.list();
+        const cards = await window.heygm.cards.list();
         return cards.map((card) => card.title);
       }),
     )
     .toContain(FIRSTMATE_FAILURE_TITLE);
 
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.heygm.cards.list());
   const errorCard = cards.find((card) => card.title === FIRSTMATE_FAILURE_TITLE);
   expect(errorCard?.body).toContain(MOCK_PROVIDER_FAILURE);
   // The retry is the host's own effect on the host's own card (cards/tasks/agents P1).

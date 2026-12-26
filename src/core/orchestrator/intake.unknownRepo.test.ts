@@ -12,9 +12,9 @@ function withProjects() {
   const h = setup(fakeCrewmate());
   seedProject(h.db, {
     id: "b3483155",
-    name: "infinitary",
+    name: "heygm",
     key: "INF",
-    path: "/projects/infinitary",
+    path: "/projects/heygm",
   });
   seedProject(h.db, { id: "7c01d2e4", name: "meter", key: "MTR", path: "/projects/meter" });
   const refusal = async (repoId: string) => {
@@ -34,9 +34,9 @@ function withProjects() {
 describe("an unknown repo_id's refusal names the repo_id that passes", () => {
   it("names the project's repo_id when the value is its name, its key or its project id", async () => {
     const { refusal } = withProjects();
-    for (const asked of ["infinitary", "INF", "proj-b3483155"]) {
+    for (const asked of ["heygm", "INF", "proj-b3483155"]) {
       expect(await refusal(asked)).toBe(
-        `Unknown repo_id "${asked}". It names b3483155 (infinitary): pass that repo_id. ${SCRATCH_LINE}`,
+        `Unknown repo_id "${asked}". It names b3483155 (heygm): pass that repo_id. ${SCRATCH_LINE}`,
       );
     }
   });
@@ -44,7 +44,7 @@ describe("an unknown repo_id's refusal names the repo_id that passes", () => {
   it("lists every repo_id that passes when the value names none", async () => {
     const { refusal } = withProjects();
     expect(await refusal("nope")).toBe(
-      `Unknown repo_id "nope". The repo_ids that pass: b3483155 (infinitary), 7c01d2e4 (meter). ${SCRATCH_LINE}`,
+      `Unknown repo_id "nope". The repo_ids that pass: b3483155 (heygm), 7c01d2e4 (meter). ${SCRATCH_LINE}`,
     );
   });
 
@@ -52,12 +52,12 @@ describe("an unknown repo_id's refusal names the repo_id that passes", () => {
     const { h, refusal } = withProjects();
     seedProject(h.db, {
       id: "e91a5f30",
-      name: "infinitary-site",
+      name: "heygm-site",
       project: "proj-b3483155",
-      path: "/projects/infinitary-site",
+      path: "/projects/heygm-site",
     });
     expect(await refusal("INF")).toBe(
-      `Unknown repo_id "INF". It names b3483155 (infinitary), e91a5f30 (infinitary-site): pass one of those repo_ids. ${SCRATCH_LINE}`,
+      `Unknown repo_id "INF". It names b3483155 (heygm), e91a5f30 (heygm-site): pass one of those repo_ids. ${SCRATCH_LINE}`,
     );
   });
 });

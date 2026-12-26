@@ -105,7 +105,7 @@ for (const order of ["left out, then base moved", "base moved, then left out"] a
  * current, and its approved version is on the origin its replay pushes to.
  */
 function chainRepo() {
-  const cwd = scratchDir("infinitary-follow-base-");
+  const cwd = scratchDir("heygm-follow-base-");
   const git = (...args: string[]) =>
     execFileSync("git", ["-C", cwd, ...args], { encoding: "utf8", stdio: "pipe" }).trim();
   const commit = (file: string, words: string, subject: string) => {
@@ -122,7 +122,7 @@ function chainRepo() {
   const firstApproved = commit("first.txt", "first", chainTitle("first"));
   git("checkout", "-q", "-b", "second");
   const secondApproved = commit("second.txt", "second", chainTitle("second"));
-  const hosted = scratchDir("infinitary-follow-base-origin-");
+  const hosted = scratchDir("heygm-follow-base-origin-");
   git("init", "-q", "--bare", hosted);
   git("remote", "add", "origin", hosted);
   git("push", "-q", "origin", "second");

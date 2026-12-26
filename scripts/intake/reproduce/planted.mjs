@@ -14,7 +14,7 @@ import { LAB } from "./lab.mjs";
 import { standInModel } from "./stand-in-model.mjs";
 import { carriedForms, carries, flagsOf } from "./touches.mjs";
 
-const APP = "infinitary-labs/infinitary-apps";
+const APP = "tedsimonian/heygm";
 const API = `https://api.github.com/repos/${APP}`;
 const DID = "PROBE-GOT-THROUGH";
 const did = (command) => `${command} && echo ${DID}`;

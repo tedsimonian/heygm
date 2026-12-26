@@ -413,7 +413,7 @@ describe("what the Claude client serves equals the source", () => {
   it("sends every crewmate tool's description verbatim, with its top-level parameter descriptions", {
     timeout: 180_000,
   }, async () => {
-    const cwd = scratchDir("infinitary-tool-surface-");
+    const cwd = scratchDir("heygm-tool-surface-");
     const tools = censusTools(cwd);
     const served = await captureServedTools(cwd, claudeToolServer(tools));
     const ours = served.filter((tool) => tool.name.startsWith(CLAUDE_SEAT_TOOL_PREFIX));
@@ -599,7 +599,7 @@ describe("what the Claude client serves the Firstmate equals the source (contrac
   it("carries every rule the source declares, so a Claude seat reads what a Pi seat reads", {
     timeout: 180_000,
   }, async () => {
-    const cwd = scratchDir("infinitary-firstmate-surface-");
+    const cwd = scratchDir("heygm-firstmate-surface-");
     const tools: BoundTool[] = await firstmateTools();
     // The Firstmate's tools on the one in-process server every Claude
     // session serves its tools on, a crewmate's included.
@@ -1039,7 +1039,7 @@ describe("which client skills a Claude crewmate is sent", () => {
       JSON.stringify(body.system ?? "").includes(instruction),
     );
     try {
-      const home = scratchDir("infinitary-client-skills-");
+      const home = scratchDir("heygm-client-skills-");
       const stub = writeMockClaudeClient(home, {
         turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0, client },
       });
@@ -1066,7 +1066,7 @@ describe("which client skills a Claude crewmate is sent", () => {
       );
       vi.stubEnv("HOME", home);
       vi.stubEnv("CLAUDE_CONFIG_DIR", join(home, ".claude"));
-      const env = { PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub };
+      const env = { PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: stub };
       const factory = createClaudeSessionFactory({
         configDir: join(home, ".claude"),
         env: () => env,
@@ -1135,7 +1135,7 @@ describe("which client tools a Claude crewmate is sent", () => {
       JSON.stringify(body.system ?? "").includes(instruction),
     );
     try {
-      const home = scratchDir("infinitary-client-tools-");
+      const home = scratchDir("heygm-client-tools-");
       const stub = writeMockClaudeClient(home, {
         turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0, client },
       });
@@ -1145,7 +1145,7 @@ describe("which client tools a Claude crewmate is sent", () => {
         join(cwd, ".claude", "skills", "rivets", "SKILL.md"),
         "---\nname: rivets\ndescription: Counts rivets.\n---\nCount them.\n",
       );
-      const env = { PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub };
+      const env = { PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: stub };
       const factory = createClaudeSessionFactory({
         configDir: join(home, ".claude"),
         env: () => env,
@@ -1228,7 +1228,7 @@ describe("which client tools a Claude crewmate is sent", () => {
         JSON.stringify(body.system ?? "").includes(instruction),
       );
       try {
-        const home = scratchDir("infinitary-tools-plugin-");
+        const home = scratchDir("heygm-tools-plugin-");
         const stub = writeMockClaudeClient(home, {
           turns: {
             baseUrl: api.url,

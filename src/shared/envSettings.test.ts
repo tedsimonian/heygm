@@ -7,14 +7,12 @@ describe("a setting an environment variable names", () => {
     expect(settingFrom({}, "TELEMETRY")).toBeUndefined();
   });
 
-  it("reads Infinitary's name, and Infinitary's name wins when both are set", () => {
-    expect(settingFrom({ INFINITARY_TELEMETRY: "1" }, "TELEMETRY")).toBe("1");
-    expect(settingFrom({ FM3000_TELEMETRY: "0", INFINITARY_TELEMETRY: "1" }, "TELEMETRY")).toBe(
-      "1",
-    );
+  it("reads HeyGM's name, and HeyGM's name wins when both are set", () => {
+    expect(settingFrom({ HEYGM_TELEMETRY: "1" }, "TELEMETRY")).toBe("1");
+    expect(settingFrom({ FM3000_TELEMETRY: "0", HEYGM_TELEMETRY: "1" }, "TELEMETRY")).toBe("1");
   });
 
-  it("keeps a deliberately empty value under Infinitary's name, so it still wins", () => {
-    expect(settingFrom({ FM3000_URL: "http://a", INFINITARY_URL: "" }, "URL")).toBe("");
+  it("keeps a deliberately empty value under HeyGM's name, so it still wins", () => {
+    expect(settingFrom({ FM3000_URL: "http://a", HEYGM_URL: "" }, "URL")).toBe("");
   });
 });

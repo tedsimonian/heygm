@@ -40,7 +40,7 @@ describe("the change's base (ci.yml)", () => {
   const branchCheckout =
     loadCi().jobs["code-checks"]?.steps.find((candidate) => candidate.name === BRANCH_CHECKOUT)
       ?.run ?? "false";
-  const repository = "infinitary-labs/infinitary-apps";
+  const repository = "tedsimonian/heygm";
   // The sign-in git sends for the run's token, "token-of-this-run", as
   // x-access-token:<token> in base64.
   const signIn = "eC1hY2Nlc3MtdG9rZW46dG9rZW4tb2YtdGhpcy1ydW4=";
@@ -84,7 +84,7 @@ describe("the change's base (ci.yml)", () => {
     );
   const batchRun = (
     sha: string,
-    { branch = "infinitary-batch/94722bef", from = repository, jobs = ranJobs } = {},
+    { branch = "heygm-batch/94722bef", from = repository, jobs = ranJobs } = {},
   ) => ({
     run: {
       id: nextRun++,
@@ -155,7 +155,7 @@ describe("the change's base (ci.yml)", () => {
   }
 
   function scratch() {
-    const dir = scratchDir("infinitary-change-base-");
+    const dir = scratchDir("heygm-change-base-");
     const env = {
       PATH: pathWithOwnPython(process.env.PATH),
       HOME: dir,
@@ -322,7 +322,7 @@ describe("the change's base (ci.yml)", () => {
     git("tag", "v0.8.13", first);
     git("tag", "v0.8.14-alpha.113", first);
     git("tag", "phone-v0.26.0", first);
-    git("checkout", "-q", "-b", "infinitary-batch/7");
+    git("checkout", "-q", "-b", "heygm-batch/7");
     const held = commit("change-1.txt");
     git("checkout", "-q", "main");
     git("checkout", "-q", "-b", "inf/someone-else");
@@ -334,7 +334,7 @@ describe("the change's base (ci.yml)", () => {
     const checked = checkout("push");
     expect(checkedGit("for-each-ref", "--format=%(refname) %(objectname)").split("\n")).toEqual([
       `refs/heads/inf/this-change ${head}`,
-      `refs/remotes/origin/infinitary-batch/7 ${held}`,
+      `refs/remotes/origin/heygm-batch/7 ${held}`,
       `refs/remotes/origin/main ${later}`,
       `refs/tags/v0.8.13 ${first}`,
       `refs/tags/v0.8.14-alpha.113 ${first}`,
@@ -350,7 +350,7 @@ describe("the change's base (ci.yml)", () => {
   it("starts a held batch's repair at the batch's version, and keeps it there on a later push", async () => {
     const { git, commit, changeBase } = scratch();
     commit("main.txt");
-    git("checkout", "-q", "-b", "infinitary-batch/7");
+    git("checkout", "-q", "-b", "heygm-batch/7");
     commit("change-1.txt");
     const held = commit("change-2.txt");
     git("checkout", "-q", "main");
@@ -366,9 +366,9 @@ describe("the change's base (ci.yml)", () => {
   it("starts at the newest batch version the branch is built on", async () => {
     const { git, commit, changeBase } = scratch();
     commit("main.txt");
-    git("checkout", "-q", "-b", "infinitary-batch/older");
+    git("checkout", "-q", "-b", "heygm-batch/older");
     commit("change-1.txt");
-    git("checkout", "-q", "-b", "infinitary-batch/newer");
+    git("checkout", "-q", "-b", "heygm-batch/newer");
     const newer = commit("change-2.txt");
     git("checkout", "-q", "-b", "inf/repair-newer");
     commit("repair.txt");
@@ -381,7 +381,7 @@ describe("the change's base (ci.yml)", () => {
   it("starts an ordinary branch where it left main, beside a batch it is not built on", async () => {
     const { git, commit, changeBase } = scratch();
     const left = commit("main.txt");
-    git("checkout", "-q", "-b", "infinitary-batch/7");
+    git("checkout", "-q", "-b", "heygm-batch/7");
     const version = commit("change-1.txt");
     git("checkout", "-q", "main");
     git("checkout", "-q", "-b", "inf/ordinary");
@@ -416,7 +416,7 @@ describe("the change's base (ci.yml)", () => {
   it("starts at an earlier batch version after the batch is combined again onto a newer main", async () => {
     const { git, commit, changeBase } = scratch();
     commit("main.txt");
-    git("checkout", "-q", "-b", "infinitary-batch/94722bef");
+    git("checkout", "-q", "-b", "heygm-batch/94722bef");
     commit("change-1.txt");
     const earlier = commit("change-2.txt");
     git("checkout", "-q", "-b", "inf/repair-earlier");
@@ -425,7 +425,7 @@ describe("the change's base (ci.yml)", () => {
     // changes under new commits, and the earlier version is no branch's.
     git("checkout", "-q", "main");
     const later = commit("main-later.txt");
-    git("checkout", "-q", "-B", "infinitary-batch/94722bef", later);
+    git("checkout", "-q", "-B", "heygm-batch/94722bef", later);
     commit("change-1.txt");
     const current = commit("change-2.txt");
     git("checkout", "-q", "inf/repair-earlier");
@@ -439,9 +439,9 @@ describe("the change's base (ci.yml)", () => {
   it("starts at an earlier batch version after the batch merged with new hashes", async () => {
     const { git, commit, changeBase } = scratch();
     commit("main.txt");
-    git("checkout", "-q", "-b", "infinitary-batch/94722bef");
+    git("checkout", "-q", "-b", "heygm-batch/94722bef");
     const change = commit("change-1.txt");
-    git("push", "-q", "origin", "infinitary-batch/94722bef");
+    git("push", "-q", "origin", "heygm-batch/94722bef");
     git("checkout", "-q", "-b", "inf/repair-merged");
     commit("repair.txt");
     // A rebase merge writes the change again on main, and the app deletes
@@ -449,8 +449,8 @@ describe("the change's base (ci.yml)", () => {
     git("checkout", "-q", "main");
     commit("main-later.txt");
     git("cherry-pick", change);
-    git("branch", "-q", "-D", "infinitary-batch/94722bef");
-    git("push", "-q", "origin", "--delete", "infinitary-batch/94722bef");
+    git("branch", "-q", "-D", "heygm-batch/94722bef");
+    git("push", "-q", "origin", "--delete", "heygm-batch/94722bef");
     git("checkout", "-q", "inf/repair-merged");
     const api = await standIn({ runs: [batchRun(change)] });
     expect(await changeBase(api)).toMatchObject({
@@ -462,13 +462,13 @@ describe("the change's base (ci.yml)", () => {
   it("starts at the version under a batch's regenerated commit", async () => {
     const { git, commit, changeBase } = scratch();
     commit("main.txt");
-    git("checkout", "-q", "-b", "infinitary-batch/94722bef");
+    git("checkout", "-q", "-b", "heygm-batch/94722bef");
     const earlier = commit("change-1.txt");
     git("checkout", "-q", "-b", "inf/repair-regenerated");
     commit("repair.txt");
     // The batch's checks push the regenerated files on top with the run's
     // own token, which starts no run of its own.
-    git("checkout", "-q", "infinitary-batch/94722bef");
+    git("checkout", "-q", "heygm-batch/94722bef");
     commit("regenerated.txt");
     git("checkout", "-q", "inf/repair-regenerated");
     const api = await standIn({ runs: [batchRun(earlier)] });
@@ -489,7 +489,7 @@ describe("the change's base (ci.yml)", () => {
     // request runs the same workflow; neither is a batch version.
     const api = await standIn({
       runs: [
-        batchRun(fork, { from: "contributor/infinitary-apps" }),
+        batchRun(fork, { from: "contributor/heygm-apps" }),
         batchRun(task, { branch: "inf/copy-on-select-setting-10dc" }),
       ],
     });
@@ -527,9 +527,9 @@ describe("the change's base (ci.yml)", () => {
   it("counts no earlier batch version merged in from the side", async () => {
     const { git, commit, changeBase } = scratch();
     const left = commit("main.txt");
-    git("checkout", "-q", "-b", "infinitary-batch/94722bef");
+    git("checkout", "-q", "-b", "heygm-batch/94722bef");
     const earlier = commit("change-1.txt");
-    git("checkout", "-q", "-B", "infinitary-batch/94722bef", left);
+    git("checkout", "-q", "-B", "heygm-batch/94722bef", left);
     commit("change-1-again.txt");
     git("checkout", "-q", "-b", "inf/merged-a-batch", left);
     commit("own.txt");
@@ -553,7 +553,7 @@ describe("the change's base (ci.yml)", () => {
     { git, commit }: ReturnType<typeof scratch>,
     onto: string,
     carried: string[],
-    ref = "refs/infinitary/practice/725b77f7",
+    ref = "refs/heygm/practice/725b77f7",
   ) {
     git("checkout", "-q", "--detach", onto);
     let version = onto;
@@ -588,7 +588,7 @@ describe("the change's base (ci.yml)", () => {
     const repo = scratch();
     const { git, commit, changeBase } = repo;
     commit("main.txt");
-    git("checkout", "-q", "-b", "infinitary-batch/f6cd5837");
+    git("checkout", "-q", "-b", "heygm-batch/f6cd5837");
     const batch = commit("change-in-batch.txt");
     const practice = practiceOn(repo, batch, ["change-ahead.txt"]);
     git("checkout", "-q", "-b", "inf/rebuilt-over-batch", practice);
@@ -625,7 +625,7 @@ describe("the change's base (ci.yml)", () => {
   it("runs every step on a new change started on a held batch's fix, measured from the batch's version", async () => {
     const { git, commit, changeBase } = scratch();
     commit("main.txt");
-    git("checkout", "-q", "-b", "infinitary-batch/7");
+    git("checkout", "-q", "-b", "heygm-batch/7");
     const held = commit("change-1.txt");
     git("checkout", "-q", "-b", "inf/repair-held");
     const fix = commit("repair.txt");
@@ -668,7 +668,7 @@ describe("the change's base (ci.yml)", () => {
   it("keeps a fix in the batch when its own earlier pushes and main's runs name its commits", async () => {
     const { git, commit, changeBase } = scratch();
     commit("main.txt");
-    git("checkout", "-q", "-b", "infinitary-batch/7");
+    git("checkout", "-q", "-b", "heygm-batch/7");
     const held = commit("change-1.txt");
     git("checkout", "-q", "-b", "inf/repair-held");
     const first = commit("repair.txt");
@@ -692,7 +692,7 @@ describe("the change's base (ci.yml)", () => {
   it("runs every step on a branch over a batch version when GitHub's runs cannot be read", async () => {
     const { git, commit, changeBase } = scratch();
     commit("main.txt");
-    git("checkout", "-q", "-b", "infinitary-batch/7");
+    git("checkout", "-q", "-b", "heygm-batch/7");
     const held = commit("change-1.txt");
     git("checkout", "-q", "-b", "inf/repair-unread");
     commit("repair.txt");
@@ -774,7 +774,7 @@ describe("the change's base (ci.yml)", () => {
         copyFileSync(join(root, "scripts", script), join(repo.dir, "work/scripts", script));
       }
       commit("package.json", '{ "type": "module" }\n');
-      git("checkout", "-q", "-b", "infinitary-batch/7");
+      git("checkout", "-q", "-b", "heygm-batch/7");
       const batch = commit(migrations, lines(1800));
       git("checkout", "-q", "-b", other);
       const below = commit(migrations, lines(1802));
@@ -877,11 +877,11 @@ describe("the change's base (ci.yml)", () => {
         },
         "passed on a batch's branch": {
           counts: false,
-          run: (sha) => checked(sha, "success", "success", { branch: "infinitary-batch/7" }),
+          run: (sha) => checked(sha, "success", "success", { branch: "heygm-batch/7" }),
         },
         "passed in a fork": {
           counts: false,
-          run: (sha) => checked(sha, "success", "success", { from: "contributor/infinitary-apps" }),
+          run: (sha) => checked(sha, "success", "success", { from: "contributor/heygm-apps" }),
         },
       };
       const names = Object.keys(states);
@@ -989,7 +989,7 @@ describe("the change's base (ci.yml)", () => {
     const { git, commit, checkedGit } = repo;
     const left = commit("main.txt");
     git("tag", "phone-v0.26.0", left);
-    git("checkout", "-q", "-b", "infinitary-batch/7");
+    git("checkout", "-q", "-b", "heygm-batch/7");
     const held = commit("change-1.txt");
     git("checkout", "-q", "-b", "inf/someone-else", left);
     const stacked = commit("other.txt");
@@ -1002,7 +1002,7 @@ describe("the change's base (ci.yml)", () => {
     git("push", "-q", "--force", "--tags", "origin");
     const phoneCheckout =
       (
-        loadYamlFile(".github/workflows/phone.yml") as {
+        loadYamlFile(".github/upstream-workflows/phone.yml") as {
           jobs: { request: { steps: { name?: string; run?: string }[] } };
         }
       ).jobs.request.steps.find((candidate) => candidate.name === PHONE_CHECKOUT)?.run ?? "false";
@@ -1027,8 +1027,8 @@ describe("the change's base (ci.yml)", () => {
     requestCheckout("");
     expect(checkedGit("for-each-ref", "--format=%(refname) %(objectname)").split("\n")).toEqual([
       `refs/heads/inf/on-practice ${head}`,
-      `refs/infinitary/practice/725b77f7 ${practice}`,
-      `refs/remotes/origin/infinitary-batch/7 ${held}`,
+      `refs/heygm/practice/725b77f7 ${practice}`,
+      `refs/remotes/origin/heygm-batch/7 ${held}`,
       `refs/remotes/origin/main ${later}`,
     ]);
     expect(checkedGit("status", "--porcelain")).toBe("");

@@ -46,7 +46,7 @@ const busy: ResourceObservation = {
 const MIB = 1024 ** 2;
 const stillClock = () => 0;
 const bin = resolve(__dirname, "../../../resources/axi-bin");
-const launcher = join(bin, "infinitary-load-axi");
+const launcher = join(bin, "heygm-load-axi");
 let entry: string;
 const stops: (() => unknown)[] = [];
 beforeAll(async () => {
@@ -64,7 +64,7 @@ const HOLDS =
   "const b=Buffer.alloc(300*1024*1024,7);console.log('holding');setTimeout(()=>{console.log('done',b[0]);process.exit(3)},3000)";
 
 async function setup(readings: boolean) {
-  const dir = scratchDir("infinitary-load-peak-");
+  const dir = scratchDir("heygm-load-peak-");
   const line = new LoadLine({
     stateFile: join(dir, "load.json"),
     now: stillClock,

@@ -15,7 +15,7 @@ Served sentences removed or altered, all a crewmate's:
    "Check every failed test against every change", and "`batch.evidence` says how the accounting came out, in a sentence or two."
    "give `batch.sendBack` and `batch.fix` in the same declaration", and "declare it beside (`batch.fix` with `batch.passed`)".
 2. `emit_card`, `sql`, the names of the seventeen views a card's script may query.
-   Mark: moved to `infinitary-task-axi sql --help`, whose `--query` line names every one but `v_feed_v1`; the description names that one itself and points there for the rest.
+   Mark: moved to `heygm-task-axi sql --help`, whose `--query` line names every one but `v_feed_v1`; the description names that one itself and points there for the rest.
    The refusal of an unknown view still names them all.
 3. `github_write`, "Your project: /repos/{owner}/{repo}/... on GitHub, /projects/<url-encoded group/name>/... on GitLab or /repositories/{workspace}/{repo_slug}/... on Bitbucket (/rest/api/latest/projects/{KEY}/repos/{slug}/... on Bitbucket Data Center)."
    Mark: kept as "Your project's paths are github_read's."

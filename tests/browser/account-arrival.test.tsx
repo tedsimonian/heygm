@@ -127,7 +127,7 @@ function mountGroup(actions: AccountActions, providers: ProviderView[] = PROVIDE
 
 test("a card's Sign in lands on this computer's row: marked, focused, started once, and unmarked when focus leaves", async () => {
   const bridge = fakeBridge({});
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const { actions, signIns } = recorded();
   const { mount, close } = mountGroup(actions);
   try {
@@ -165,7 +165,7 @@ test("a card's Sign in lands on this computer's row: marked, focused, started on
 
 test("a card's Sign in for a new account lands on the Add account foot and starts it there", async () => {
   const bridge = fakeBridge({});
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const { actions, adds, signIns } = recorded();
   const { mount, close } = mountGroup(actions);
   try {
@@ -185,7 +185,7 @@ test("a card's Sign in for a new account lands on the Add account foot and start
 
 test("once the started sign-in's step shows, focus moves to its first control, and a new account's lands on its own chip", async () => {
   const bridge = fakeBridge({});
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const { actions, signIns, adds } = recorded();
   const { mount, draw, close } = mountGroup(actions);
   try {
@@ -213,7 +213,7 @@ test("once the started sign-in's step shows, focus moves to its first control, a
 
 test("focus the landing fell back to while Sign in is pending moves to the step when it shows a round trip later", async () => {
   const bridge = fakeBridge({});
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const { actions, signIns } = recorded();
   const { mount, draw, close } = mountGroup(actions);
   try {
@@ -269,7 +269,7 @@ const BEDROCK_STEP: SignInView = {
 
 test("a landing on a provider with two ways in focuses its own chip while another provider's step is still open", async () => {
   const bridge = fakeBridge({});
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const { actions, adds } = recorded();
   const { mount, draw, close } = mountGroup(actions, listedProviders());
   try {
@@ -293,7 +293,7 @@ test("a landing on a provider with two ways in focuses its own chip while anothe
 
 test("a landing on a provider with one way in moves focus to its own step, not another provider's step above it", async () => {
   const bridge = fakeBridge({});
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const { actions, adds } = recorded();
   const { draw, close } = mountGroup(actions, listedProviders());
   try {

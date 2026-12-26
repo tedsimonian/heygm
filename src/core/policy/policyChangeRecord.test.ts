@@ -22,7 +22,7 @@ const POWERSHELL = "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.e
 const REG_ANSWERS: Record<string, { code: number; stdout: string }> = {
   "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies": {
     code: 0,
-    stdout: ["", "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Infinitary", ""].join("\r\n"),
+    stdout: ["", "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\HeyGM", ""].join("\r\n"),
   },
   "HKEY_CURRENT_USER\\SOFTWARE\\Policies": { code: 0, stdout: "\r\n" },
   [MACHINE]: {
@@ -72,7 +72,7 @@ it("records each change of a Windows key with why, since when and each program's
     standIns: {},
     io: pc.io,
     changes: record,
-    address: { userAgent: "Infinitary", folder: join(data, "policy"), now: () => pc.clock.now },
+    address: { userAgent: "HeyGM", folder: join(data, "policy"), now: () => pc.clock.now },
   });
   // Three reg runs: both hives' Policies listings side by side, then the
   // machine key, 40 ms each, so an answered read ends 80 ms after it starts;
@@ -167,7 +167,7 @@ it("writes no line from an owner that only loads the data folder's files", async
     standIns: {},
     io: pc.io,
     changes: record,
-    userAgent: "Infinitary",
+    userAgent: "HeyGM",
   });
   expect(existsSync(record)).toBe(false);
 });

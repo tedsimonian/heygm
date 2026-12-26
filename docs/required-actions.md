@@ -142,7 +142,7 @@ A step naming both `at_merge` and `moment` tag is refused too.
 Every declared step lists its `prerequisites`, `[]` when none, as a part's `needs` does (`declaredRequiredActionsSchema`), and a change story's steps take the same moment fields.
 The host never reads a step's words to judge its moment, and prefers no kind of release; the strip under the step, on the Mac and on both phones, says when it asks beyond the merge (`stepMomentLines`).
 Only new declarations are asked: a step kept on an offer before this update still files at its merge.
-A computer running an older Infinitary cannot send a moment (`src/shared/contract-changes/step-moment.md`), so its card is taken, its steps file at the merge, and the first mate hears which to set (the `steps-moment-unsaid` wake); once after the update the first mate hears of every open step, side-effect task and kept step still waiting on a merge with none, a plan's kept steps that list work included (the `moments-unsaid` wake).
+A computer running an older HeyGM cannot send a moment (`src/shared/contract-changes/step-moment.md`), so its card is taken, its steps file at the merge, and the first mate hears which to set (the `steps-moment-unsaid` wake); once after the update the first mate hears of every open step, side-effect task and kept step still waiting on a merge with none, a plan's kept steps that list work included (the `moments-unsaid` wake).
 
 ## A step on a website
 
@@ -189,10 +189,10 @@ Run in Terminal shows only in a window in front of a computer the step names (`t
 
 | Where the captain is | What the card offers | Why |
 | --- | --- | --- |
-| Infinitary's window on a named computer, or a view on the first mate's Mac when `this-mac` is named | Run in Terminal, I ran it myself, the command and Copy | The terminal opens where the captain sits. |
+| HeyGM's window on a named computer, or a view on the first mate's Mac when `this-mac` is named | Run in Terminal, I ran it myself, the command and Copy | The terminal opens where the captain sits. |
 | A window on another computer | The command, Copy, I ran it myself, where Run in Terminal opens it, and Run over SSH when the step names the first mate’s computer | An SSH session needs no terminal on either screen. |
 | A phone | The command, Copy, I ran it myself, and where to press | A phone runs no terminal step. |
-| A window from an Infinitary before this change | The command and I ran it myself, with no Run in Terminal, and with Copy only from a version that draws a marked block's Copy | It cannot read the step's `terminal` (`src/shared/contract-changes/terminal-step.md`). |
+| A window from an HeyGM before this change | The command and I ran it myself, with no Run in Terminal, and with Copy only from a version that draws a marked block's Copy | It cannot read the step's `terminal` (`src/shared/contract-changes/terminal-step.md`). |
 | A named computer with no display of the person's own, or no terminal the app can find | Copy and I ran it myself, after a host line says no terminal opened | Nothing can show the command there. |
 
 The press is checked again before the card closes (`TerminalSteps.check`): the step must be the generation the card shows, the window must stand in front of one of its computers (`askedInFrontOf`, the same check the file change service's restart uses), and a computer that runs work must list the change; otherwise the card stays up and says where to press, or to update that computer.

@@ -39,7 +39,7 @@ import { shownCard } from "./stack";
 const TITLE = `count the keel bolts ${CLAUDE_COMMANDS_MARKER} ${CLAUDE_CREW_PROMPT_MARKER}`;
 
 /** The empty setting replaces the hermetic start's `none`, so the app reads the shipped switch. */
-const SHIPPED_SWITCH = { INFINITARY_APP_TOOL_COMMANDS: "" };
+const SHIPPED_SWITCH = { HEYGM_APP_TOOL_COMMANDS: "" };
 
 let launched: LaunchedApp | undefined;
 let mockProvider: MockProviderServer | undefined;
@@ -74,8 +74,8 @@ async function commissionUntilReport(
   const key = () =>
     page.evaluate(
       async (wanted) =>
-        (await window.infinitary.tasks.board()).tasks.find((task) => task.title.includes(wanted))
-          ?.key ?? null,
+        (await window.heygm.tasks.board()).tasks.find((task) => task.title.includes(wanted))?.key ??
+        null,
       marker,
     );
   await expect.poll(key, { timeout: 30_000 }).not.toBeNull();
@@ -114,7 +114,7 @@ test("a Claude crewmate in a release build reports through its shell commands", 
   for (const body of crewmate) {
     expect(requestToolNames(body)).toContain("Bash");
     expect(bridgedTools(body)).toEqual([]);
-    expect(servedInstructions(body)).toContain("infinitary-task-axi report");
+    expect(servedInstructions(body)).toContain("heygm-task-axi report");
   }
 
   // The first mate, here on Pi, is served its command tool in place of its tools.
@@ -130,7 +130,7 @@ test("a Claude crewmate in a release build reports through its shell commands", 
  */
 test("a Claude crewmate with no task channel reports through its command tool", async () => {
   launched = await launchClaudeCrew({
-    env: { ...SHIPPED_SWITCH, INFINITARY_TASK_CHANNEL_REFUSED: "1" },
+    env: { ...SHIPPED_SWITCH, HEYGM_TASK_CHANNEL_REFUSED: "1" },
     scenarios: [claudeCrewCommandTool],
   });
   const { crewmate } = await commissionUntilReport(
@@ -173,6 +173,6 @@ test("a Claude first mate in a release build answers through its commands", asyn
       `${CLAUDE_SEAT_TOOL_PREFIX}${SEAT_COMMAND_TOOL_NAME}`,
       `${CLAUDE_SEAT_TOOL_PREFIX}read_more`,
     ]);
-    expect(servedInstructions(body)).toContain("infinitary-card-axi emit");
+    expect(servedInstructions(body)).toContain("heygm-card-axi emit");
   }
 });

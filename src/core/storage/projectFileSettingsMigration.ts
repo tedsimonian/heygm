@@ -2,7 +2,7 @@ import { addColumn } from "./addColumn";
 import type { AppDatabase } from "./db";
 
 /**
- * The settings a repository's own `.infinitary/settings.json` applied
+ * The settings a repository's own `.heygm/settings.json` applied
  * (docs/project-files.md, "Settings"): one nullable JSON column on the
  * repository's row, holding the commit they came from, when they applied
  * and what the file set. Null on every existing row, which keeps the

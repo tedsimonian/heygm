@@ -101,7 +101,7 @@ function claude(call: string, args: unknown, content: unknown, isError = false) 
   ];
 }
 async function environment() {
-  const dir = scratchDir("infinitary-repetition-");
+  const dir = scratchDir("heygm-repetition-");
   const path = join(dir, "conversation.jsonl");
   writeFileSync(path, "");
   const journal = join(dir, "completions.sqlite");
@@ -428,7 +428,7 @@ describe("incremental completed-operation repetition", () => {
   });
 
   it("first activation is fresh, while later restarts process only the uncheckpointed suffix", async () => {
-    const dir = scratchDir("infinitary-repetition-activation-");
+    const dir = scratchDir("heygm-repetition-activation-");
     const path = join(dir, "source.jsonl");
     const journal = join(dir, "completions.sqlite");
     const content = [{ type: "text", text: readFileSync("CONTRIBUTING.md", "utf8") }];
@@ -613,7 +613,7 @@ describe("incremental completed-operation repetition", () => {
   });
 
   it("session owners emit compact facts while activity continues; a placed copy is never fingerprinted again", async () => {
-    const dir = scratchDir("infinitary-repetition-follow-");
+    const dir = scratchDir("heygm-repetition-follow-");
     const path = join(dir, "source.jsonl");
     writeFileSync(path, "");
     const session = fakeSession({ recordPath: path });
@@ -671,7 +671,7 @@ describe("incremental completed-operation repetition", () => {
 
   // INF-2248: asynchronous transcript discovery must neither overlap scans nor lose the final completion.
   it("drains an in-flight refresh and the final completion before closing its index", async () => {
-    const dir = scratchDir("infinitary-repetition-refresh-");
+    const dir = scratchDir("heygm-repetition-refresh-");
     const path = join(dir, "source.jsonl");
     writeFileSync(path, "");
     const session = fakeSession({ recordPath: path });
@@ -734,7 +734,7 @@ describe("incremental completed-operation repetition", () => {
   // and read, which ran once per streamed piece of a reply. A piece adds no
   // line to the record, so the tool event after the pieces reads the line.
   it("reads the record at each recorded boundary, never once per streamed piece", async () => {
-    const dir = scratchDir("infinitary-repetition-pieces-");
+    const dir = scratchDir("heygm-repetition-pieces-");
     const path = join(dir, "source.jsonl");
     writeFileSync(path, "");
     const session = fakeSession({ recordPath: path });
@@ -838,7 +838,7 @@ describe("incremental completed-operation repetition", () => {
   });
 
   it("task state and notice once-identity survive a real database close and reopen", () => {
-    const dir = scratchDir("infinitary-repetition-home-");
+    const dir = scratchDir("heygm-repetition-home-");
     let db = openDatabase(dir);
     seedTask(new TaskService({ db }), {
       id: "task",

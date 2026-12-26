@@ -44,7 +44,7 @@ const LATER = "Check the footer totals too.";
 let launched: LaunchedApp;
 
 test.beforeEach(async () => {
-  const userDataDir = scratchDir("infinitary-work-hours-end-");
+  const userDataDir = scratchDir("heygm-work-hours-end-");
   const { repoDir } = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   seedProject(db, {
@@ -92,16 +92,16 @@ test("work the app started pauses when this computer's saved hours end, keeps a 
   await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
   await input.press("Enter");
   const key = await taskKey(page, TITLE);
-  const id = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+  const id = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
     (task) => task.key === key,
   )?.id as string;
   const detail = () =>
-    page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id) as Promise<TaskDetail>;
+    page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id) as Promise<TaskDetail>;
   // With no hours it starts here at once.
   await expect.poll(async () => (await detail()).startedAt, { timeout: 90_000 }).not.toBeNull();
 
   await page.evaluate(
-    (hours) => window.infinitary.devices.setHours("this", hours),
+    (hours) => window.heygm.devices.setHours("this", hours),
     closedNow(new Date()),
   );
   const paused = m.placeWorkHoursPaused({ computer: HERE.this });
@@ -126,7 +126,7 @@ test("work the app started pauses when this computer's saved hours end, keeps a 
   ).toHaveLength(1);
 
   // Any time again: the pause ends with no model asked.
-  await page.evaluate(() => window.infinitary.devices.setHours("this", null));
+  await page.evaluate(() => window.heygm.devices.setHours("this", null));
   const resumed = m.placeWorkHoursResumed({ computer: HERE.this });
   await expect.poll(texts, { timeout: 150_000 }).toContainEqual(resumed);
   const events = await texts();

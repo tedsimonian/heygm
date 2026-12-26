@@ -1,7 +1,7 @@
 # Files on another computer
 
-A crewmate reads a file on another of the captain's computers by copying it into its own task's hand-over folder with `infinitary-files-axi` (INF-2468).
-It is a plain file transport between the computers Infinitary already connects, in every direction: from the computer where the first mate lives to a computer that runs work, back, and from one computer that runs work to another through the first.
+A crewmate reads a file on another of the captain's computers by copying it into its own task's hand-over folder with `heygm-files-axi` (INF-2468).
+It is a plain file transport between the computers HeyGM already connects, in every direction: from the computer where the first mate lives to a computer that runs work, back, and from one computer that runs work to another through the first.
 It only reads: nothing writes onto another computer beyond the copy it sets aside in the app's own folder.
 
 The captain chose its reach and its consent on INF-2468.
@@ -12,7 +12,7 @@ A copy needs no click: each one adds one line to its task's record.
 
 ## The command
 
-`infinitary-files-axi` (`src/core/axi/fileCommands.ts`) is a task command (`docs/axi-commands.md`, "The files command").
+`heygm-files-axi` (`src/core/axi/fileCommands.ts`) is a task command (`docs/axi-commands.md`, "The files command").
 
 - The bare command names each computer, with its role, whether it is in reach, and which one this task runs on.
 - `ls <computer>:<folder>` lists one folder, each name with its kind, size and when it changed; closed places show as `protected`.
@@ -111,7 +111,7 @@ It checks the file and each parent against the roots by device and inode too, so
 For a hard link it also checks loose files directly in the closed roots, such as `home.json`.
 A hard link elsewhere to a file deeper in a closed tree has no such parent and is not found by this check.
 Cards and files kept by panels use the same guard (`isProtectedFile`).
-A task that is not running has no hand-over folder and is refused, as is a computer out of reach and one whose Infinitary must be updated first.
+A task that is not running has no hand-over folder and is refused, as is a computer out of reach and one whose HeyGM must be updated first.
 Every refusal says what to do, never an error code, and nothing is set aside for it.
 
 ## Another user on this Mac
@@ -146,10 +146,10 @@ A copy cut off by a lost connection answers that the copy may already be in the 
 - `src/core/files/folderBundle.test.ts`: a real folder bundled and copied - every branch and tag, the changed files as uncommitted changes, ignored files left and the folder's digest unchanged; remotes kept without a sign-in; a folder without git, a detached checkout and a repository with no commit; no bundle ref or git folder of the app's left behind; and a folder inside another repository refused with nothing made.
 - `src/core/files/folderBundle.bounded.test.ts`: a bounded check that every folder shape - on a branch, detached or with no commit, times every set of an edit, a new file, a deleted file and a staged new file, and a folder without git - arrives with the same branches, tags, checkout and files git does not ignore, nothing staged and its ignored file left, and that the folder is not written.
 - `tests/helpers/computerContract.ts`, run on both adapters by `src/core/computers/computerPort.contract.test.ts`: a folder on a computer bundled, read whole at the home and found by name, with nothing written into it.
-- `src/core/workspace/repoRegistry.folderElsewhere.test.ts`: adding a folder on another computer over a link that carries JSON - the copy and the folder there unchanged, an origin kept and a project with that origin answered, and a computer out of reach or on an older Infinitary refused with nothing made.
+- `src/core/workspace/repoRegistry.folderElsewhere.test.ts`: adding a folder on another computer over a link that carries JSON - the copy and the folder there unchanged, an origin kept and a project with that origin answered, and a computer out of reach or on an older HeyGM refused with nothing made.
 - `src/core/files/fileRouter.test.ts`: the home's side over real readers on scratch homes - the computers' rows, a copy from a computer that runs work into a home task's hand-over folder with its record line, the home's database copied for a task elsewhere, every refusal copying nothing, a copy that did not arrive whole delivering nothing, and a computer that runs as another user on this Mac refused a home file only the captain can read and the captain's private folders, while a task on another computer copies the same file.
 - `src/core/devices/pairingRecords.test.ts`, "finds whether a computer listed before that runs on this Mac from where it dials now".
-- `src/core/axi/channel.test.ts`, "the infinitary-files-axi command": the real launcher and command process reaching only the granted task's files, and a copy kept past the shell's limit and read with the next look.
+- `src/core/axi/channel.test.ts`, "the heygm-files-axi command": the real launcher and command process reaching only the granted task's files, and a copy kept past the shell's limit and read with the next look.
 - `src/core/pi/piResources.crewmate.test.ts`: the computers paragraph names the command once the shell has it.
 - `src/core/files/cardFileSave.test.ts`: a card's file kept once at 0600 and reused by a later version, the refusals, a Save of the home's copy whole and checked into Downloads, a save that never writes over a file, a copy on a computer that runs work read only on Save and let go after the last piece, and a changed or missing copy saving nothing.
 - `src/core/placed/placedOutside.test.ts`, "the files command between this Mac and a computer that runs work": over the real connection, a Pi crewmate on that computer, which joins as another user on this Mac, names the computers, lists a folder on this Mac, copies a file and a database in use into its hand-over folder there, each read there as its own user, and is refused a sign-in and a file in the captain's Documents, with each copy one line on the task's record here; and a task here copies a file from that computer piece by piece, with neither computer keeping a copy and that computer's own sign-ins refused; and a card's file a crewmate there keeps reaches this Mac as its reference alone and saves whole into Downloads only on Save.

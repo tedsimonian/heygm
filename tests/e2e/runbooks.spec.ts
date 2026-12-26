@@ -59,7 +59,7 @@ test("runbook switches persist and the first mate uses the same named switch", a
     await expect(
       feedLine(at.page, ACTIONS.runbook.done({ name: workflows.name, enabled: false })),
     ).toBeVisible();
-    const off = await at.page.evaluate(() => window.infinitary.settings.getRunbooks());
+    const off = await at.page.evaluate(() => window.heygm.settings.getRunbooks());
     const startsOff = books
       .filter((book) => book.startsOff)
       .map((book) => book.id)
@@ -81,7 +81,7 @@ test("runbook switches persist and the first mate uses the same named switch", a
     ).toEqual([workflows.id, ...startsOff].sort());
     await at.close();
     at = await launchApp({ withMockProvider: true, userDataDir, homeDir });
-    const persisted = await at.page.evaluate(() => window.infinitary.settings.getRunbooks());
+    const persisted = await at.page.evaluate(() => window.heygm.settings.getRunbooks());
     expect(persisted.find((book) => book.id === workflows.id)?.enabled).toBe(false);
     // Each ask ends on the first mate's answer, never on the character looking idle:
     // after a relaunch the character settles back to idle while the turn still waits
@@ -170,9 +170,9 @@ test("open Runbooks and its folders by keyboard without exposing built-ins for e
       "aria-selected",
       "true",
     );
-    const unreadable = (
-      await at.page.evaluate(() => window.infinitary.settings.getRunbooks())
-    ).find((book) => book.path === unfinished);
+    const unreadable = (await at.page.evaluate(() => window.heygm.settings.getRunbooks())).find(
+      (book) => book.path === unfinished,
+    );
     if (!unreadable?.error)
       throw new Error("The unfinished runbook must explain what needs repair.");
     const broken = settingRow(at.page, `runbook-${unreadable.id}`);

@@ -16,7 +16,7 @@ import { pressKey, runFromSearch } from "./windowKeys";
 
 // Intent: INF-15946's plan, part 1, from the captain's ask for "a setting
 // that makes a secret never ask the user for approval (always allow for any
-// usage from within infinitary)": Always allow on a run inside a task's
+// usage from within heygm)": Always allow on a run inside a task's
 // working copy sets the key to Always allowed, so a later task of the same
 // project, other arguments, another project and an edited script all run with
 // no card and no confirmation. (Before it, INF-7339's plan, piece 5, saved one
@@ -37,7 +37,7 @@ const SH = basename(realpathSync("/bin/sh"));
 const TITLE = SECRET_APPROVAL_CARD_WORDS.titleProgram([secretName([ENTRY], ENTRY.ref)], SH);
 
 test("Always allow in one task sets the key to Always allowed, so any later run of it needs no card", async () => {
-  const userDataDir = scratchDir("infinitary-secret-project-");
+  const userDataDir = scratchDir("heygm-secret-project-");
   const worktrees = join(userDataDir, "worktrees");
   const db = openDatabase(userDataDir);
   const now = Date.now();

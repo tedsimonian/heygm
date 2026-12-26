@@ -7,7 +7,7 @@ import {
   type PhonePagePanel,
   panelPageActions,
   phonePanelChanges,
-} from "../../../../ios/Infinitary/CardRuntime/panelActions";
+} from "../../../../ios/HeyGM/CardRuntime/panelActions";
 
 /**
  * Intent: part 2 of the approved plan for the Batches panel's controls on the

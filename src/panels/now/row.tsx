@@ -1,4 +1,4 @@
-import type { PanelTaskRow } from "@infinitary/contracts";
+import type { PanelTaskRow } from "@heygm/contracts";
 import {
   PanelExpandChevron,
   PinGlyph,
@@ -9,7 +9,7 @@ import {
   taskStatusLabel,
   taskStatusOf,
   useRestLabel,
-} from "@infinitary/ui";
+} from "@heygm/ui";
 import {
   type CSSProperties,
   type FocusEvent,

@@ -141,7 +141,7 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
           taskId: task.id,
           head: git("rev-parse", "main"),
           on: practice,
-          branch: "infinitary/practice/meter-units",
+          branch: "heygm/practice/meter-units",
           practice: true,
           members: [{ taskId: "meter-units", head: practice }],
           at: 1,
@@ -201,7 +201,7 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
       at,
     });
     const excluded = combined(h.repos.get(project.id)!.batch!, result, {
-      branch: "infinitary-batch/meter",
+      branch: "heygm-batch/meter",
       at,
     });
     const told = toldRebuild(excluded, candidate, at + 1);

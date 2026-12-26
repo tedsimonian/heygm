@@ -750,7 +750,7 @@ export async function expectRecordBar(page: Page): Promise<RecordBar | null> {
   await expect
     .poll(
       async () => {
-        const task = await page.evaluate((id) => window.infinitary.tasks.detail(id), id);
+        const task = await page.evaluate((id) => window.heygm.tasks.detail(id), id);
         const bar = recordBarOf(task);
         reading = bar;
         const expected =
@@ -804,8 +804,7 @@ export async function taskKey(page: Page, title: string): Promise<string> {
   const find = () =>
     page.evaluate(
       async (wanted) =>
-        (await window.infinitary.tasks.board()).tasks.find((task) => task.title === wanted)?.key ??
-        null,
+        (await window.heygm.tasks.board()).tasks.find((task) => task.title === wanted)?.key ?? null,
       title,
     );
   await expect.poll(find, { timeout: 30_000 }).not.toBeNull();
@@ -826,7 +825,7 @@ export async function taskKeys(page: Page, titles: readonly string[]): Promise<s
       async () => {
         keys = await page.evaluate(
           async (wanted) => {
-            const { tasks } = await window.infinitary.tasks.board();
+            const { tasks } = await window.heygm.tasks.board();
             return wanted.map((title) => tasks.find((task) => task.title === title)?.key ?? null);
           },
           [...titles],
@@ -890,7 +889,7 @@ export function failureLines(page: Page): Locator {
 /** The row renders the shared lifecycle reading, not a second posture/color rule. */
 export async function expectTaskMark(page: Page, key: string): Promise<void> {
   const task = await page.evaluate(
-    async (key) => (await window.infinitary.tasks.board()).tasks.find((t) => t.key === key),
+    async (key) => (await window.heygm.tasks.board()).tasks.find((t) => t.key === key),
     key,
   );
   if (!task) throw new Error(`Missing task ${key}`);
@@ -910,7 +909,7 @@ export async function expectRecordTaskStatus(page: Page): Promise<void> {
   const pane = recordCard(page);
   const id = await pane.getAttribute("data-task-record");
   if (!id) throw new Error("No shown task record");
-  const task = await page.evaluate((id) => window.infinitary.tasks.detail(id), id);
+  const task = await page.evaluate((id) => window.heygm.tasks.detail(id), id);
   // INF-2362: the record moves owned waits to its attention box, unlike a list row.
   const waited = taskWaitStatus(task, taskStatusOf(task), Date.now());
   // INF-3362: why a start could not begin moves from the mark to the bar, beside Try again.

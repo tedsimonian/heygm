@@ -55,9 +55,9 @@ function fixtureSource(outDir: string): { repo: string; base: string } {
   git("add", "-A");
   git(
     "-c",
-    "user.name=infinitary-bench",
+    "user.name=heygm-bench",
     "-c",
-    "user.email=infinitary-bench@localhost",
+    "user.email=heygm-bench@localhost",
     "-c",
     "commit.gpgsign=false",
     "commit",
@@ -139,7 +139,7 @@ async function main(): Promise<void> {
     pin = { provider: values.pin.slice(0, slash), id: values.pin.slice(slash + 1) };
   }
 
-  const infinitaryCommit = execFileSync("git", ["-C", REPO_ROOT, "rev-parse", "HEAD"], {
+  const heygmCommit = execFileSync("git", ["-C", REPO_ROOT, "rev-parse", "HEAD"], {
     encoding: "utf8",
   }).trim();
   const runner = await openModuleRunner();
@@ -191,7 +191,7 @@ async function main(): Promise<void> {
       repoInstructions,
       verifier,
       provider,
-      infinitaryCommit,
+      heygmCommit,
       toolArm,
       axiProcessEntry,
       ...(values["cap-minutes"] ? { capMs: Number(values["cap-minutes"]) * 60_000 } : {}),

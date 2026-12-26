@@ -100,7 +100,7 @@ const PLACEMENT_TASK = "/* placement task */";
 
 /**
  * A repository's rigor as new tasks take it, written in place of this marker
- * when the views are made: the rigor its own `.infinitary/settings.json`
+ * when the views are made: the rigor its own `.heygm/settings.json`
  * applied over the saved column (docs/project-files.md, "Settings"), or, on
  * a database migrating through the versions before that column, the saved
  * column alone.

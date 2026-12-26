@@ -1,8 +1,8 @@
-# Infinitary on iPhone and iPad
+# HeyGM on iPhone and iPad
 
-The native SwiftUI app lives in `ios/Infinitary/`, supports iPhone and iPad from iOS 18, and reads a Mac through the published connection contract.
-Its name is Infinitary, its bundle identifier is `com.getinfinitary.app`, and its Xcode development team is Infinitary Labs, Inc. (`Y44V95NP6K`).
-Apple moves an app to another team only after an App Store release, so the app left the personal team's `com.getinfinitary.infinitary` for a new identifier and App Store Connect record: a tester installs it from TestFlight as a new app and pairs it again, and the old app's builds expire on their own.
+The native SwiftUI app lives in `ios/HeyGM/`, supports iPhone and iPad from iOS 18, and reads a Mac through the published connection contract.
+Its name is HeyGM, its bundle identifier is `com.heygm.app`, and its Xcode development team is HeyGM contributors (`TEAMID0000`).
+Apple moves an app to another team only after an App Store release, so the app left the personal team's `com.heygm.heygm` for a new identifier and App Store Connect record: a tester installs it from TestFlight as a new app and pairs it again, and the old app's builds expire on their own.
 The phone is a view of the Mac, not a separate first mate or a place that runs work.
 It shows interactive cards on Home, with Tasks and Activity on their own tabs, sends the captain's messages and photos, and lets the captain start, continue, steer and interrupt work on the Mac.
 The version-dispatched TestFlight workflow and the square app icon support internal delivery, and the workflow adds each build to the app's external TestFlight groups; a separate App Store step submits an approved version for Apple's review ("App Store releases"), and background notifications remain separate work.
@@ -10,26 +10,26 @@ The visual rules live in the design skill's `components/devices/PhoneView.prompt
 
 ## Joining and trust
 
-Settings → Devices → **A phone** on the Mac opens a panel in two steps, one locally generated QR code at a time: **Get the app**, a code the phone's camera opens the App Store listing with (`APP_STORE_PAGE` in `src/shared/sitePages.ts`), beside one for Google Play once Infinitary is listed there (`GOOGLE_PLAY_PAGE`), then **Join**, the same one-use computer link's code, Copy link and Stop it.
+Settings → Devices → **A phone** on the Mac opens a panel in two steps, one locally generated QR code at a time: **Get the app**, a code the phone's camera opens the App Store listing with (`APP_STORE_PAGE` in `src/shared/sitePages.ts`), beside one for Google Play once HeyGM is listed there (`GOOGLE_PLAY_PAGE`), then **Join**, the same one-use computer link's code, Copy link and Stop it.
 The panel opens at Get the app, or at Join when the computer's list already holds a phone, whether from + A phone or the first mate's Connect your phone card; Join makes the link, so its ten minutes start there, and going back stops it.
 Every build of the Mac app offers **A phone**, installed and development alike (`docs/devices.md`, "Settings -> Devices").
 The panel explains whether its link prefers a detected private-network address, with local fallbacks, or offers local addresses only.
-Both devices need a permitted private-network route, and the computer must stay awake with Infinitary open; a detected address proves neither reachability nor the service that supplied it.
+Both devices need a permitted private-network route, and the computer must stay awake with HeyGM open; a detected address proves neither reachability nor the service that supplied it.
 MagicDNS discovery and broader VPN or IPv6-only private-address discovery are not included.
-`infinitary link --phone` says where the phone gets Infinitary, the App Store, and Google Play once listed there, with each listing's address.
-A phone can scan that code, paste its link or open an `infinitary://join` link, then confirms the address of the Mac it is joining.
-Scan the code and Paste its link read the text first (`JoinText` in `InfinitaryKit`): any `infinitary:` text goes to the link reader, whose damaged and unsupported words stay its own, so every link it accepted before is still offered.
-Infinitary's own download address (the App Store code Get the app shows, the downloads page, and Google Play once listed) is named instead: a scanned one says it gets the app and that the code to scan is under Join after I have the app, and a pasted one says to copy the link under Join.
-Any other scanned code says it joins no computer, and the scanner shows those words over the camera and keeps looking until an `infinitary:` code; any other pasted text keeps the damaged-link words.
+`heygm link --phone` says where the phone gets HeyGM, the App Store, and Google Play once listed there, with each listing's address.
+A phone can scan that code, paste its link or open an `heygm://join` link, then confirms the address of the Mac it is joining.
+Scan the code and Paste its link read the text first (`JoinText` in `HeyGMKit`): any `heygm:` text goes to the link reader, whose damaged and unsupported words stay its own, so every link it accepted before is still offered.
+HeyGM's own download address (the App Store code Get the app shows, the downloads page, and Google Play once listed) is named instead: a scanned one says it gets the app and that the code to scan is under Join after I have the app, and a pasted one says to copy the link under Join.
+Any other scanned code says it joins no computer, and the scanner shows those words over the camera and keeps looking until an `heygm:` code; any other pasted text keeps the damaged-link words.
 The Android kit's `JoinText` sorts every text the same way: both kits' tests read `Fixtures/JoinTexts.json`, and each checks on seeded variations of the desktop's own link that every text the link reader accepts still reaches it.
-On a computer with no screen at hand, `infinitary link --phone` prints the same code and link in its terminal, from the Infinitary running there (`docs/run.md`, "A link by command").
-Its first screen welcomes the person in the Mac's first-launch words, “Welcome aboard Infinitary”, with the three ways in, Scan the code, Paste its link and Join by its address, as rows in one list and Nearby as one plain line under it.
-Above the three ways in it says the app works with Infinitary on a computer and links the downloads page (`DOWNLOADS_PAGE` in `src/shared/sitePages.ts`); below them it offers **Look around a sample** ("The sample", below).
-Nearby browses `_infinitary._tcp` and opens the scanner; an announcement supplies a possible address, never a key or permission.
+On a computer with no screen at hand, `heygm link --phone` prints the same code and link in its terminal, from the HeyGM running there (`docs/run.md`, "A link by command").
+Its first screen welcomes the person in the Mac's first-launch words, “Welcome aboard HeyGM”, with the three ways in, Scan the code, Paste its link and Join by its address, as rows in one list and Nearby as one plain line under it.
+Above the three ways in it says the app works with HeyGM on a computer and links the downloads page (`DOWNLOADS_PAGE` in `src/shared/sitePages.ts`); below them it offers **Look around a sample** ("The sample", below).
+Nearby browses `_heygm._tcp` and opens the scanner; an announcement supplies a possible address, never a key or permission.
 The computer, a Mac or a Linux home with Avahi, announces while a usable direct computer invitation is open as well as while a phone, or another computer that dials it at an address, is on its list, so first-phone discovery works (`docs/devices.md`, "Announcing to devices").
 Camera and Local Network permissions have separate explanations; a camera refusal offers pasting rather than reading the clipboard automatically.
 
-`InfinitaryKit` owns strict link parsing, the device identity, pinned transport and the view session (`ReadOnlySession`, the foundation’s original type).
+`HeyGMKit` owns strict link parsing, the device identity, pinned transport and the view session (`ReadOnlySession`, the foundation’s original type).
 `PhoneIdentity` creates a P-256 signing key and a self-signed certificate, with Apple's `swift-certificates` package supplying the certificate encoder.
 The private key and certificate live in this app's iOS Keychain with `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly` and synchronization disabled, not in iCloud, a shared group or the Secure Enclave.
 If the key exists without its certificate, the app issues a certificate for that same key rather than rotating or abandoning the identity.
@@ -78,13 +78,13 @@ An invalid pin or invalid address discards only that computer and keeps the othe
 
 ### The sample
 
-The first screen's **Look around a sample** opens a made-up computer, so a person without Infinitary on a computer yet can see what the app does.
-`PhoneSampleHome` in `InfinitaryKit` answers the same connection a joined computer answers, in this process, through a `PhoneSocket` that stands in for the pinned WebSocket; the app's own views draw its cards, tasks and Activity, so the sample shows nothing a joined computer could not.
+The first screen's **Look around a sample** opens a made-up computer, so a person without HeyGM on a computer yet can see what the app does.
+`PhoneSampleHome` in `HeyGMKit` answers the same connection a joined computer answers, in this process, through a `PhoneSocket` that stands in for the pinned WebSocket; the app's own views draw its cards, tasks and Activity, so the sample shows nothing a joined computer could not.
 Its words are the catalog's `phoneSample*` messages in the phone's language, its data is a garden club's three cards and four tasks, and it dials nothing and keeps nothing: no key, no kept computer, no notification ask, no server and nothing in the Home Screen widget, which keeps saying no computer is joined.
 Answering a card takes it off the stack and moves its task to Done; a reply under a card joins its thread; a message to the first mate gets one fixed reply saying it stayed on the phone; a started task's Crewmate tab reads an empty session; any other ask is refused with a line saying the sample cannot do it.
 This phone's side of Settings shows no Notifications row, since the sample sends none.
 A line under the bar says it is a sample with **Leave the sample**, and Your computer shows only the sample with the same control; leaving, or joining a computer, returns to the first screen, and opening it again starts over.
-On an iPad's keyboard Tab or Down rings the first screen's get-Infinitary link, Tab and the arrows move the ring between it, the sample row, and the join error's **Turn on Tailscale in this app** button while it shows, and Return or Space presses the ringed one, through the scene's keyboard owner (`PhoneBrowsingKeys`) as a Settings page's stops do; on Your computer the same keyboard owner takes Return and Space, so either leaves, and on About either opens the privacy policy.
+On an iPad's keyboard Tab or Down rings the first screen's get-HeyGM link, Tab and the arrows move the ring between it, the sample row, and the join error's **Turn on Tailscale in this app** button while it shows, and Return or Space presses the ringed one, through the scene's keyboard owner (`PhoneBrowsingKeys`) as a Settings page's stops do; on Your computer the same keyboard owner takes Return and Space, so either leaves, and on About either opens the privacy policy.
 The `sample` part (`PhoneJourney+Sample.swift`) drives it on the iPhone and the iPad, from the first screen through a message, a card, a task's Crewmate tab, Tasks, Activity, Settings and both ways out, opening and leaving by keys on the iPad.
 Pressing Return on About opens the public privacy policy page, so the part does it only when `phone.yml`'s `site_visit` input asks, for an approved proof run, and then reads Safari's address field and the page's heading; an ordinary run stays off the site.
 
@@ -106,7 +106,7 @@ A change of network that leaves no usable path marks every other computer Not an
 Each look tries every saved address of a computer at once, each through the pinned check with the pairing timeout, so an address that times out or answers with another key does not hide one that answers.
 A computer that removes the phone is forgotten alone: while another is kept, it shows with a line saying the removed one removed this device; otherwise the Removed screen shows as before.
 The homes part (`PhoneJourney+Homes.swift`) joins the test home and a second real home in a process of its own (`tests/helpers/phoneSecondHome.ts`) by its pasted link, checks each computer shows only its own cards and seals under its own key at its own stand-in relay, follows the other computer's mark as its home goes offline and back with no switch, switches by keys, wears the test home's own theme (`own-theme-save`) and keeps it worn and listed through the switches and a relaunch until that home removes it (`own-theme-remove`), keeps both through a relaunch after each home let go of its registration, so each hands its key again and seals a new card under it (`push-cleared`, `homes-card`, `push-sent`), taps a notification from the one not shown and leaves each in turn to the first screen.
-A test cannot change the simulator's own network, so with `INFINITARY_TEST_NETWORK` the part's simulator posts a system notification for the phone's path going and coming back (`phone-path`), which the app reads as its path monitor's (simulator builds only): with Your computer open, the mark goes and comes back with no switch; `PhoneKeptMacsTests` holds the saved list, its order, the whole-record save and the move from one record.
+A test cannot change the simulator's own network, so with `HEYGM_TEST_NETWORK` the part's simulator posts a system notification for the phone's path going and coming back (`phone-path`), which the app reads as its path monitor's (simulator builds only): with Your computer open, the mark goes and comes back with no switch; `PhoneKeptMacsTests` holds the saved list, its order, the whole-record save and the move from one record.
 
 ### Joining by its address
 
@@ -116,8 +116,8 @@ A row names the computer and the host it resolved to; with a Your account field 
 An announcement says where to try, never who to trust: the first sign-in still asks for the fingerprint.
 When iOS has not let the app use the local network the list says to allow Local Network in Settings, and when it cannot look it says an address can still be typed.
 A plain line under the list offers to look at every address on this network; only after the yes in its alert does the phone try each other address of its own private IPv4 network on port 22, at most the 254 around it and a few at a time, and lists each one that answers with an SSH banner.
-The app's `NSBonjourServices` names `_ssh._tcp` beside `_infinitary._tcp`, and its local network sentence says it lists those computers.
-The phone signs in to that computer over SSH with SwiftNIO SSH (`SSHJoin`), runs one fixed command there and joins with the one-use phone link the open Infinitary answers, as with a scanned code; SSH carries only the joining, and every connection after it is the pinned connection above.
+The app's `NSBonjourServices` names `_ssh._tcp` beside `_heygm._tcp`, and its local network sentence says it lists those computers.
+The phone signs in to that computer over SSH with SwiftNIO SSH (`SSHJoin`), runs one fixed command there and joins with the one-use phone link the open HeyGM answers, as with a scanned code; SSH carries only the joining, and every connection after it is the pinned connection above.
 The commands are the home's own text, generated into `PhoneSSHCommand` from `src/shared/phoneLink.ts`, and the home's side is `docs/devices.md`, "A phone that joins by its address".
 The first sign-in to an address shows the computer's SSH fingerprint, as `ssh-keygen -l` prints it, and asks once: **Not this one** sends nothing, and the yes is kept in `TrustedHomes.json` by address and port.
 A different key at that address later stops the join before the phone signs in or sends anything.
@@ -128,7 +128,7 @@ The password is never saved, shown or sent anywhere else; SwiftNIO SSH holds it 
 Beside the password, **Copy this phone's key** copies the public key line, shown in full, for an account that takes no password; **Try again** signs in again once it is added.
 The link is never shown: the phone joins with it at once, trying the typed address first at the link's port, then the link's own addresses, and keeps the typed address among the saved alternatives.
 The join never repeats an uncertain pairing request, as above.
-Each refusal is said in plain words: the computer not reached, Remote Login off (every connection refused), the key refused, a wrong password, Infinitary not open, Infinitary there too old, and the phone too old for the home's answer.
+Each refusal is said in plain words: the computer not reached, Remote Login off (every connection refused), the key refused, a wrong password, HeyGM not open, HeyGM there too old, and the phone too old for the home's answer.
 SwiftNIO SSH has no keyboard-interactive sign-in, so a computer that takes passwords only that way takes the copied key instead.
 
 ## Reading and returning
@@ -297,7 +297,7 @@ No check fails on a time: a runner's speed says nothing about a phone's.
 For a change that may touch these rules, take the timed run on request on the build before it and the build after it, back to back on the same quiet simulator:
 
 ```sh
-node scripts/phone-holds.ts <Infinitary.app> <booted simulator> <output folder outside the project>
+node scripts/phone-holds.ts <HeyGM.app> <booted simulator> <output folder outside the project>
 ```
 
 It joins the Release build to a test home holding 46 open cards,
@@ -576,7 +576,7 @@ A finger held on the body from 0.12 s up acts as a tap there does (INF-1337).
 WebKit hands a touch held that long to its press handling, which can send the page no click, more often on a busy card, so a picture opened no viewer and a choice stayed unpicked.
 The shared bridge clicks what the finger went down on once its touch ends there, and drops the click WebKit may still send, so each press acts once (`FRAME_PRESS_SCRIPT` in `src/shared/plugins/framePressScript.ts`).
 A picture is the exception: the host opens one only inside the press's user activation, and WebKit gives a release none once the press is held about a second.
-There the bridge leaves the press to WebKit, which clicks the picture itself with an activation of its own, because both hosts' frames keep a picture the bridge opens from being dragged, having its words selected or showing the system's menu (`phonePressRule` in `ios/Infinitary/CardRuntime/pressRule.ts`).
+There the bridge leaves the press to WebKit, which clicks the picture itself with an activation of its own, because both hosts' frames keep a picture the bridge opens from being dragged, having its words selected or showing the system's menu (`phonePressRule` in `ios/HeyGM/CardRuntime/pressRule.ts`).
 In Point at, a press on a part picks it on its own release however briefly it is held (INF-6222).
 On a busy phone the app can hand WebKit a quick tap's release late, and WebKit, timing the touch from when it arrived, takes the tap as held, while the page's pointer events carry the touch's own times and call it quick.
 WebKit's held press clicks only on something that takes clicks of its own, never on plain words, so a paragraph pointed at heard no click and opened no note editor.
@@ -621,7 +621,7 @@ The phone containment review is in `docs/live-prototype-security.md`, “Phone c
 
 ### Reporting a model's words
 
-Report lets a person tell Infinitary Labs that a model wrote something offensive or harmful without leaving the app, as app stores ask of an app whose AI writes content (`docs/sharing.md`, "A report of a model's words").
+Report lets a person tell HeyGM contributors that a model wrote something offensive or harmful without leaving the app, as app stores ask of an app whose AI writes content (`docs/sharing.md`, "A report of a model's words").
 Report's flag, labeled Report this card (`card-report` on the face, `thread-report` on the back), stands before the size control on every card the first mate or a crewmate wrote, past cards included, and never on the app's own cards.
 A long press on the first mate's reply on the strip (`last-turn-reply`, `last-turn-older-reply`) offers Report this reply, unless the line is a problem or a withdrawn message; the Conversation sheet has no Report.
 A long press has no key, so on an iPad the View menu lists Report this card and Report this reply with no key of their own (`docs/keyboard.md`).
@@ -657,7 +657,7 @@ The system viewer shows it (Quick Look), whose Share hands it to another app, to
 
 The phone reads and writes the same card drafts as every window (`docs/card-authoring.md`, "Unsent picks follow you"; INF-5445): a pick, the words in a card's field or a queued note on the phone shows on every other screen a moment later, and theirs show here.
 Its hello lists the `card-drafts` change; a computer whose welcome does not list it keeps nothing, and the phone keeps each card's draft to itself in memory, as before.
-`PhoneCardDrafts` holds each card's draft for the session and `PhoneDraftSync` its rules, the Mac's `DraftSync` without its saved revisions (`InfinitaryKit`, `PhoneCardDraftsTests`).
+`PhoneCardDrafts` holds each card's draft for the session and `PhoneDraftSync` its rules, the Mac's `DraftSync` without its saved revisions (`HeyGMKit`, `PhoneCardDraftsTests`).
 
 - The session reads every draft (`inf:cards:drafts`) each time the computer comes into reach and whenever its cards hold a card or an opening it did not hold before, and takes each other screen's change from the `inf:cards:draft` live frame.
   The draft's opening is the card's as the computer's cards last said, so a tap still on its way never drops it; a card that leaves, or opens anew under its id, lets the phone's draft of it go.
@@ -673,12 +673,12 @@ Its hello lists the `card-drafts` change; a computer whose welcome does not list
 
 ### Text size
 
-Infinitary's words on the phone follow the device's Text Size, cards and panels included, with no size of its own (the captain's Approve and build on INF-4713).
+HeyGM's words on the phone follow the device's Text Size, cards and panels included, with no size of its own (the captain's Approve and build on INF-4713).
 Native words do it through Dynamic Type (`PhoneFont`, every style relative to a text style); only the tab strip's icons hold their size.
 A card's or panel's page draws the Mac's stylesheet, whose type sizes are in CSS pixels, one per point here, so the page draws every Mac size times one factor (`PhoneTextSize`): the device's body size over the Mac's card body of 14.
 At iOS's default Text Size a card's body is the phone's own 17 points and its smaller text keeps the Mac's proportion (15.2 for 12.5, 13.4 for 11); at the smallest size it matches the Mac exactly.
 The factor grows to iOS's largest standard size, a body of 23 points, and holds there at the accessibility sizes.
-The page carries it as a phone-only rule after the card or panel stylesheet (`ios/Infinitary/CardRuntime/textSize.ts`), which sets each `--text-*` token to the Mac's value times `--inf-text-scale` and sets them back to the Mac's values inside a drawing (`svg`), so a drawing's labels keep their size and none grows into its neighbour.
+The page carries it as a phone-only rule after the card or panel stylesheet (`ios/HeyGM/CardRuntime/textSize.ts`), which sets each `--text-*` token to the Mac's value times `--inf-text-scale` and sets them back to the Mac's values inside a drawing (`svg`), so a drawing's labels keep their size and none grows into its neighbour.
 Line heights are unitless, so they follow.
 The same rule sets `text-size-adjust: 100%`, since WebKit on iOS otherwise enlarges the words of a wide card on its own: the same card line drew at 19 points in an open Duo's card on its side and 17 in its card like a book (INF-4838).
 Native code hands the factor with the page's mount, and a Text Size change while a card or panel shows reaches its frame as the bridge's `text-scale` message, so it redraws in place, keeping its answers, drafts and reading place.
@@ -731,13 +731,13 @@ This phone holds Notifications, Appearance, Secrets approvals and About.
 The left and right arrows move between the sides, mirrored in a right-to-left language, and put the ring on the side's first row.
 The names, the sheet's own Settings title and Back are the catalog's messages, never words typed into the sheet (`docs/i18n.md`, "On the phone").
 The phone's own sections, Your computer among them (`phoneComputerTitle`), Settings, Done and Back to Settings are the phone's own messages (`PhoneMessages.phoneSettings…`, `phoneCommonSettings`, `phoneCommonDone`); the five pages read from the computer take the computer's own tab names (`PhoneMessages.panelSettings…`).
-About holds Infinitary and the phone's version, then **Privacy policy** (`phoneSettingsPrivacy`), which opens the published policy in the browser (`docs/sharing.md`), then **Infinitary on the App Store** (`phoneSettingsAppStore`), which opens the App Store listing.
+About holds HeyGM and the phone's version, then **Privacy policy** (`phoneSettingsPrivacy`), which opens the published policy in the browser (`docs/sharing.md`), then **HeyGM on the App Store** (`phoneSettingsAppStore`), which opens the App Store listing.
 Return opens the privacy policy with nothing ringed; Tab or the arrows ring one link at a time, and Return opens the ringed one.
 Back's spoken name on a page under a section is `phoneSettingsBackTo`, and from a page under a page it is the shared `shellTopBarBack`.
 On iOS 26 the sheet's top bar draws two matching circles, as Apple's own sheets do: Back is the chevron alone, still speaking where it goes, and the sheet closes with the system's X (`Button(role: .close)`), since each choice saves as it is made; iOS 18 keeps the chevron with the place's name and the word Done.
 Each row has its name, one current-state line and a chevron, with no icon save the computer's glyph on its own row, and opens its page inside the same sheet on iPhone and iPad alike.
 The computer's row says its reach and, while the phone keeps other computers, how many (`phoneSettingsMoreComputers`); Notifications says On or Off, and Secrets approvals On, Off, Confirm on the computer or Set up approvals again.
-The computer's page holds, under its computers, what this phone can do there and that the conversation stays on the computer, then Infinitary on the computer with its update, then Tailscale in this app.
+The computer's page holds, under its computers, what this phone can do there and that the conversation stays on the computer, then HeyGM on the computer with its update, then Tailscale in this app.
 Appearance holds Theme, Text size, Language, Swipe to decide, Group crew animation and, on a device that folds, Split at the fold, each this device's own; Integrations holds Google on the computer it controls (below); Secrets approvals holds the existing Approves secret uses switch while the computer offers it.
 Projects, Intelligence, Runbooks, Usage and Automation are the computer's own pages ("Settings pages in the computer's words", below).
 Back goes one page back, from a page under a section to that section and from a section to the list on that section's side, Command-[ presses Back, Done closes from any page, and Command-Comma opens the list.
@@ -755,8 +755,8 @@ Showing another computer keeps an own pick: it goes back to its base only once n
 A tap applies the pick, and the left and right arrows move it from the group.
 The choice is saved in the app's own defaults under the key it always had, a built-in theme by the computer's id for it, an own theme by its id and an id this build does not know read as Device, never in the connection file, so it survives a relaunch, an update, Leave, Forget, Removed and joining another computer, save an own pick no kept computer lists any longer (above); a reinstall resets it.
 It never reaches the computer, and the computer's Theme never reaches the phone; asking the first mate to switch the theme still switches the computer's.
-Under Theme, Text size is one line naming where the size of Infinitary's words is set: the device's own Text Size, or Text Size in Control Center for Infinitary alone ("Text size", below); it offers no size of its own.
-Under Text size, Language names the language the phone speaks, in that language, and opens Infinitary's page in iOS Settings, where iOS sets it; the line above it says the computer keeps its own language, which the crew writes in (`docs/i18n.md`, "On the phone").
+Under Theme, Text size is one line naming where the size of HeyGM's words is set: the device's own Text Size, or Text Size in Control Center for HeyGM alone ("Text size", below); it offers no size of its own.
+Under Text size, Language names the language the phone speaks, in that language, and opens HeyGM's page in iOS Settings, where iOS sets it; the line above it says the computer keeps its own language, which the crew writes in (`docs/i18n.md`, "On the phone").
 Tab or the down arrow from Theme reaches the row, Return or Space opens it, and the up arrow goes back to Theme.
 Under Language, Swipe to decide is this device's own switch (`PhoneSwipeToDecide`), off by default, saved beside Theme and never sent to the computer ("Cards on the phone"); Tab or the down arrow from Language reaches it, Return or Space flips it, and the up arrow goes back to Language.
 Under Swipe to decide, on a device that has shown a fold running down its window (an iPhone Duo open like a book), Split at the fold is this device's own switch (`PhoneFoldSplit`), saved beside Theme and never sent to the computer.
@@ -764,12 +764,12 @@ It starts on; off, the layout heeds no fold, so the open Duo lays out as an iPad
 Off, the pages below never show either: a Duo open on its side keeps one column with the strip, and a record opens as a sheet, as on an iPad.
 Whether the device has shown such a fold is saved too, so the switch stays while the Duo is closed, and a device that never folds never shows it.
 Tab or the down arrow from Swipe to decide reaches it, Return or Space turns it, and the up arrow goes back to Swipe to decide.
-The join part's Appearance steps drive it by keys on a simulator launched with `INFINITARY_FOLD_SEEN`, which only a simulator build reads beside `INFINITARY_ISOLATED_PHONE_TEST`, to save that a fold was seen.
+The join part's Appearance steps drive it by keys on a simulator launched with `HEYGM_FOLD_SEEN`, which only a simulator build reads beside `HEYGM_ISOLATED_PHONE_TEST`, to save that a fold was seen.
 Under it, on a device that has seen an Apple Pencil, Move the message box for Apple Pencil is this device's own switch (`PhonePencilTop`), saved beside Theme and never sent to the computer or another device, so a phone joined to the same computer keeps its box at the foot.
 It starts on; off, the message box stays at the foot whatever the Pencil does ("Native shell and component ownership").
 Whether the device has seen a Pencil is saved too, so a device that never met one never shows the switch.
 Tab or the down arrow from the row above reaches it, Return or Space turns it, and the up arrow goes back.
-The talk-compose part's iPad steps launch a simulator with `INFINITARY_PENCIL_SEEN`, read only by a simulator build beside `INFINITARY_ISOLATED_PHONE_TEST`, which saves that a Pencil was seen and answers that Pencil input is expected.
+The talk-compose part's iPad steps launch a simulator with `HEYGM_PENCIL_SEEN`, read only by a simulator build beside `HEYGM_ISOLATED_PHONE_TEST`, which saves that a Pencil was seen and answers that Pencil input is expected.
 The launch screen, which iOS draws before the app runs, keeps the device's own appearance.
 While Appearance is open the control holds focus and the left and right arrow keys move the choice, with no command of its own; an unseen shortcut under the sheet never hears an unmodified arrow.
 `PhoneLookTests` holds the saved choice, and the join-read part chooses Dark on a light simulator, sees it drawn dark before and after a relaunch, and chooses Device again by keyboard.
@@ -822,7 +822,7 @@ Typing in the message box itself, the message box rides over the keyboard, growi
 Wherever the window has a fold, open on its side, half folded or like a book, a card's reply or a text box in a panel's own card steps the pager, the message box and its last turn aside, as on every other device (INF-3468, INF-4350), so the card keeps the room above the keyboard.
 While a panel's own field holds the keyboard there, Tasks' search (Shift-Command-F included), the steer box of a record in the panel's place or a text box in one of the captain's panels (`PhoneTypingWebView`), the pages swap: the panel takes the page above the fold, and Home's card and message box wait hidden under the keyboard, draft kept and keys at rest, until it closes (`PhoneLayout.Pages.panelTyping`, `phonePanelField`).
 With a record in the panel's place, Command-Return sends the steer only while its box holds focus, and the message box gives up the key while a panel's field holds focus, so the key never sends the other box's words.
-From iOS 27.1 a foldable puts the bar in a vertical rail beside the content; each tab, each sheet's page through `phoneTitle` and each record page asks for the one-row bar instead (`PhoneOneRowBar`), so Settings, the strip or "Infinitary" and the computer stay in one row above the content.
+From iOS 27.1 a foldable puts the bar in a vertical rail beside the content; each tab, each sheet's page through `phoneTitle` and each record page asks for the one-row bar instead (`PhoneOneRowBar`), so Settings, the strip or "HeyGM" and the computer stay in one row above the content.
 A window narrow and tall keeps the system's bar, since a Duo's closed screen held upright puts the status bar in that row and leaves too little room for Settings, the strip and the computer.
 A rotation moves the sidebar and the stage with its animation, and nothing else enters or leaves the window inside it (INF-1590): views that did at times left one of its animations started and never stopped, and XCTest's wait for the app to settle then never ended.
 So a turn into landscape brings Home in just before its animation starts, laid out at once and unanimated, because Home put back after that animation came back short by a keyboard inset it took while out of the window.
@@ -1115,7 +1115,7 @@ The app can hear of that end only once it is back, so an end before the page has
 A panel that decides for itself whether it shows must run out of sight to say so, so it draws afresh there once per return, then waits like the others.
 
 Each panel is one nonpersistent web process (`PanelWebHost`, `PanelWebView.swift`).
-Its trusted parent page runs only the bundled `PanelHost.generated.js`, built from `ios/Infinitary/CardRuntime/panelHost.ts` by `scripts/generate-phone-cards.ts`, which builds the panel's document with the desktop's own owners (`buildPanelDocument`, `panelFrameCsp`, the panel stylesheet) and frames it in a sandboxed frame at the panel's own host.
+Its trusted parent page runs only the bundled `PanelHost.generated.js`, built from `ios/HeyGM/CardRuntime/panelHost.ts` by `scripts/generate-phone-cards.ts`, which builds the panel's document with the desktop's own owners (`buildPanelDocument`, `panelFrameCsp`, the panel stylesheet) and frames it in a sandboxed frame at the panel's own host.
 `PanelWebView` passes `PhoneWords.language` at mount so the frame opens with the app’s language, text direction and shared controls.
 It answers the panel with the desktop's own frame controller and read executor, presented as the desktop window presents them.
 Native code serves the frame only the panel's own files (`inf:plugins:files`) and the library they were built for (`inf:plugins:library`), pinned in its import map: the library is checked file by file against the pins the computer names, refused whole when one fails, kept on the device one copy per version and checked again when read back.
@@ -1168,7 +1168,7 @@ A panel that reads the board may point at the phone's own things only from the c
 Every panel, whatever it reads, also has the two pointings every desktop panel has, from the captain's own tap in its page or one of its cards: `draft` puts its words, checked by the desktop's rule (`panelDraftSchema`), at the start of Home's message box, unsent, and shows Home, as a card's draft button does; `openSettings` opens the phone's Settings on a section it has, by the desktop's section id, `subscriptions` opening Intelligence (`PhoneSettingsPlace`).
 An item opens an automation's own page in Automation or a project's in Projects; any other item, a kept job's included, is ignored and the section opens, as a desktop section ignores an item it does not know; a section the phone's Settings does not have, such as Secrets, Keyboard or a plugin's, opens nothing and answers false.
 A section opened this way before Settings has read the computer's pages waits for its answer instead of falling back to the list.
-A panel that moves tasks (`moves`) runs `tasks.run` and `tasks.pin` on the phone as on the desktop, from the captain's own tap in its page, read the same way: its page answers them with the desktop's own `panelTasks` (`phonePanelChanges`, `ios/Infinitary/CardRuntime/panelActions.ts`), sends each once as `inf:task:run` or `inf:task:pin`, and names the captain's own or an added panel on the task's record, none for one of the app's own; one asked without the tap writes nothing and answers the desktop's words.
+A panel that moves tasks (`moves`) runs `tasks.run` and `tasks.pin` on the phone as on the desktop, from the captain's own tap in its page, read the same way: its page answers them with the desktop's own `panelTasks` (`phonePanelChanges`, `ios/HeyGM/CardRuntime/panelActions.ts`), sends each once as `inf:task:run` or `inf:task:pin`, and names the captain's own or an added panel on the task's record, none for one of the app's own; one asked without the tap writes nothing and answers the desktop's words.
 A panel granted settings (`actions`) changes the ones that live with the first mate from the phone too, such as the Batches panel's Start now, Pause, Resume, Stop and Try again (`docs/ui-plugins.md`, "Changing settings").
 Native code hands its page only those (`PhonePanel.grantedChanges`, against the generated `PhonePanelRequest.sharedChanges`), and only while the computer's welcome lists `panel-settings-from-a-view` and the phone may do more than read (`ReadOnlySession.panelChangesOn`, read at each welcome and kept through a drop); a window's own look and a setting that stays with the computer are left out, so a panel granted none that live with the first mate gets no `settings` and draws no control, while one granted some of each still has `settings`, and a press of a left-out setting answers the computer's refusal.
 The page answers `settings.change` with the desktop's own check (`pageSettings`, `src/renderer/src/plugins/panelSettingChange.ts`) from the captain's own tap and sends it once as `inf:plugins:settings:change`, which native code passes only when it names this panel and the panel was handed a setting; the computer reads the grant again and the feed names the panel.
@@ -1222,11 +1222,11 @@ A tile opens its card on Home: one on the stage comes forward, one put aside com
 Reading the Conversation sends nothing; with a computer that refuses the read it shows the last turn's two messages and says only those could be read.
 Its component owns messages and photos; the shared shell places it at the foot of Home, or at the top while Apple Pencil is in use on an iPad (the Pencil paragraph under "Native shell").
 A send carries the visible entry’s `visibleCardId`, `pastCardId` or `taskId` through the published conversation request as a hint, never as the message’s topic.
-The native multiline field uses the keyboard’s own dictation; Infinitary adds no speech model, and asks for the microphone only for a call with the first mate.
+The native multiline field uses the keyboard’s own dictation; HeyGM adds no speech model, and asks for the microphone only for a call with the first mate.
 While the box is empty, Send's place holds Call (`call-start`, ⌥⌘C) for a computer whose build offers calls, and during a call the box grows by the call's row, with ⌥⌘C to end it and ⌥⌘U to mute (`docs/live-voice.md`, "From a phone"; `PhoneCallViews.swift`).
 Both keys are UIKit key commands on the window's root view controller that never repeat (`PhoneCallKeys`), as the pager's are, because a SwiftUI shortcut on one of the box's buttons reaches the keyboard only while the box holds focus.
 Both stay registered while the workspace shows and do nothing when there is no call to start, end or mute, because a chord added after the app's commands were last published can stay unknown to the keyboard.
-A call ends as the app leaves the screen, since Infinitary plays no sound in the background.
+A call ends as the app leaves the screen, since HeyGM plays no sound in the background.
 During a call the voice moves through Home's cards and opens a card's record tabs as the person's own chevrons, minus, card turn and tabs do, and lights the button it waits on the person's yes for (`PhoneVoiceMoves.swift`, `PhoneCardFoot.swift`; `docs/live-voice.md`, "From a phone").
 Photos uses the system library picker, converts selected images to orientation-correct JPEG thumbnails up to 2,048 pixels, and bounds each attachment and turn by the published limits.
 Each box opens the system picker itself (`photoLibrary`) and reads a chosen photo with `loadObject(ofClass:)` into a class of its own (`pickedPhotoBytes`), never through SwiftUI's PhotosPicker or the item provider's data and file loads: Photos' item provider watches those loads' progress and can remove its observer before adding it, which ends the app (INF-13217).
@@ -1345,9 +1345,9 @@ Browser pages, Move to a computer, Knowledge used, Why this model and rich trans
 
 A mutation requires both **In reach** and the welcome’s `full` access.
 The phone connects as a view, and its hello says its build's view floor (`viewFloor`, generated from the published contract), so it keeps changing things across majors that kept views, in both directions (`docs/contract.md`, "The version rule").
-Outside that window the line under the message box names the older side (`PhoneUpdate`): "Update Infinitary on this phone to make changes." when the computer is newer, and "Update Infinitary on Studio Mac mini to make changes.", naming the computer, when it is older.
+Outside that window the line under the message box names the older side (`PhoneUpdate`): "Update HeyGM on this phone to make changes." when the computer is newer, and "Update HeyGM on Studio Mac mini to make changes.", naming the computer, when it is older.
 A computer on major 16 or later, or one whose welcome lists `messages-while-reading`, still hears the phone's plain words outside the window (`messagesWhileReading`): the message box stays on, photos stay off, a message goes as one plain string, and the line instead says "Your first mate still hears your messages.
-Buttons come back once Infinitary on Studio Mac mini is updated."
+Buttons come back once HeyGM on Studio Mac mini is updated."
 (or "on this phone").
 Card buttons, replies and task controls stay off.
 Every request has one connection-bound response and a bounded wait; a disconnect, timeout or unreadable mutation response leaves its outcome unconfirmed.
@@ -1371,7 +1371,7 @@ Notifications, the badge, the Mac's own focus and the computer groups are unchan
 ### Updating the computer
 
 The phone sees and starts the computer's own update through the same requests as a Mac that controls it (`docs/view.md`, "Updating the first mate's computer"), where the computer's welcome lists `home-update` or speaks a later major (`homeUpdates`).
-The computer's page in Settings shows Infinitary on the computer under its computers, with where its update stands, Update as the main button and Update later (`PhoneHomeUpdateControls`, `PhoneHomeUpdateViews.swift`).
+The computer's page in Settings shows HeyGM on the computer under its computers, with where its update stands, Update as the main button and Update later (`PhoneHomeUpdateControls`, `PhoneHomeUpdateViews.swift`).
 Where the computer's welcome lists `home-update-check` or speaks a later major (`homeUpdateChecks`), Check for updates sits beside Update and asks the computer to read its release source now (`inf:home-update:check`); a computer too old to answer shows no Check, and the row says where the version came from and that checking from here works once that computer is updated.
 The line under the message box shows the same words while the versions differ, an update moves or the last one failed: "Version 0.7.2-alpha.590 is available.
 Checked 3h ago." with Update Mac mini, then Saving work on Mac mini with how many running tasks it waits for and Update later, Restarting, and Resuming work (`PhoneHomeUpdate`, `PhoneHomeUpdate.swift`).
@@ -1407,7 +1407,7 @@ A replayed push never stands in for the reads sent at the welcome, so those read
 A reply, message or steer the computer refused or never took stops counting toward the later ones in its place, so each still settles on its own entry.
 Nothing is queued or sent again.
 The computer sends a choice's or close's cards to every view before it answers, so a view settles without waiting out the stack's coalescing.
-The intent table (`src/shared/intents.ts`) names each kind's prediction and evidence for every view, and its fixture (`InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneIntents.json`) is replayed by the phone's tests and the shared ones, so a view that takes the table predicts and settles a tap as the phone does.
+The intent table (`src/shared/intents.ts`) names each kind's prediction and evidence for every view, and its fixture (`HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhoneIntents.json`) is replayed by the phone's tests and the shared ones, so a view that takes the table predicts and settles a tap as the phone does.
 A native draft, last turn, task and transcript are never written to the phone’s saved connection file.
 
 A new card or an answered reply raises an in-app notice while the app is open; the Mac’s Notifications switch covers only computers, so the notice does not read it.
@@ -1416,17 +1416,17 @@ It sits under the top bar, over the stage beside the landscape sidebar, and wait
 A reply notice leaves after five seconds unless VoiceOver is running; a new-card notice stays until its card is read or the pill is swiped, and no pill points at the card already on the stage.
 The first snapshot and a reload seed the notice history without announcing old cards; a body-only revision is not new news.
 The end of the app's background time stops the connection and clears the notice.
-While Infinitary is closed, the same moments reach the phone as notifications, below.
+While HeyGM is closed, the same moments reach the phone as notifications, below.
 
 ## Card pushes
 
-The phone shows a notification for each new card and each answered reply while Infinitary is closed there (INF-4774's approved plan, INF-4794).
-The computer seals each one for this phone alone and posts it to Infinitary's relay, which wakes the phone through Apple; the computer's half, the shapes and what the relay receives are `docs/phone-push.md`.
-`PhonePushes` (`InfinitaryKit/Sources/InfinitaryKit/PhonePush.swift`) holds the phone's half, and `PhoneAppDelegate` (`InfinitaryApp/PhonePushApp.swift`) hands it what iOS gives the app.
+The phone shows a notification for each new card and each answered reply while HeyGM is closed there (INF-4774's approved plan, INF-4794).
+The computer seals each one for this phone alone and posts it to HeyGM's relay, which wakes the phone through Apple; the computer's half, the shapes and what the relay receives are `docs/phone-push.md`.
+`PhonePushes` (`HeyGMKit/Sources/HeyGMKit/PhonePush.swift`) holds the phone's half, and `PhoneAppDelegate` (`HeyGMApp/PhonePushApp.swift`) hands it what iOS gives the app.
 
-Once after joining a computer whose welcome lists `phone-push`, the phone asks whether to get a notification for each card, saying the computer sends this device one for each new card and reply, that they are end-to-end encrypted so only this device can read them, and that Infinitary Labs and Apple can tell one arrived but never what it says.
+Once after joining a computer whose welcome lists `phone-push`, the phone asks whether to get a notification for each card, saying the computer sends this device one for each new card and reply, that they are end-to-end encrypted so only this device can read them, and that HeyGM contributors and Apple can tell one arrived but never what it says.
 Turn on goes on to iOS's own question; Not now is kept, so the phone does not ask again, and Settings → This phone → Notifications offers Turn on later.
-That row says whether notifications are on, or off in the device's own Settings with Change in Settings opening Infinitary's page there; a computer without the change is named for an update, as the Google row does.
+That row says whether notifications are on, or off in the device's own Settings with Change in Settings opening HeyGM's page there; a computer without the change is named for an update, as the Google row does.
 
 The phone keeps one record in a push keychain group it shares with its notification part (`PhonePushStore`), apart from the app's own group, so the part reaches no other key the phone keeps, on this device only and readable after the first unlock: a sealing key for each kept computer with its pin and name, its push address and service, the relay's grant and when it last asked for one.
 One push address and grant serve every kept computer, and each computer gets its own sealing key, handed at its welcome, so no computer can open another's pushes (INF-5265).
@@ -1438,37 +1438,37 @@ It asks the relay's `POST /v1/register` only when it holds no unexpired grant fo
 The grant arrives as a background push (`UIBackgroundModes` `remote-notification`), and the phone keeps it and hands it on.
 Its service is read from the build's provisioning profile: a development build names `development`, and a TestFlight or App Store build, which carries none, is `production`.
 
-On each welcome, and each time Infinitary opens, the phone hands its computer `inf:devices:push`: its registration while notifications are on and it holds a grant, or null while they are off in the device's Settings, so its computer forgets the address and sends nothing (the captain's pick on INF-4792's review, "Phone tells its computer to stop sending when notifications are off").
+On each welcome, and each time HeyGM opens, the phone hands its computer `inf:devices:push`: its registration while notifications are on and it holds a grant, or null while they are off in the device's Settings, so its computer forgets the address and sends nothing (the captain's pick on INF-4792's review, "Phone tells its computer to stop sending when notifications are off").
 
-The notification part (`InfinitaryNotifications`, a notification service extension) opens each push with each kept computer's key from the push keychain group in turn, and shows its title and body as the computer wrote them: in bold what the card asks and its project, then the work's name and, on the next line, what it does (`docs/phone-push.md`, "What is sealed").
-It links only `InfinitaryPush`, the small library that opens a push (`PhonePushSeal`), so it stays well inside iOS's memory limit for the part.
+The notification part (`HeyGMNotifications`, a notification service extension) opens each push with each kept computer's key from the push keychain group in turn, and shows its title and body as the computer wrote them: in bold what the card asks and its project, then the work's name and, on the next line, what it does (`docs/phone-push.md`, "What is sealed").
+It links only `HeyGMPush`, the small library that opens a push (`PhonePushSeal`), so it stays well inside iOS's memory limit for the part.
 With more than one computer kept, it names the computer whose key opened the push as the notification's subtitle, and keeps that computer's pin beside the card it names.
 A push it cannot open keeps the relay's own words, "A card is ready", and opens no card.
-While Infinitary is in front and in reach of its computer, a push shows nothing and the in-app notice shows the card instead; away from its computer, where the in-app notice cannot show it, the push shows (`PhonePush.showsInFront`, the captain's pick on INF-4794's review, "Show the notification when open but out of reach"), and so does a push from a kept computer that is not shown.
+While HeyGM is in front and in reach of its computer, a push shows nothing and the in-app notice shows the card instead; away from its computer, where the in-app notice cannot show it, the push shows (`PhonePush.showsInFront`, the captain's pick on INF-4794's review, "Show the notification when open but out of reach"), and so does a push from a kept computer that is not shown.
 Forgetting the last computer the phone keeps tries to stop its notifications (the captain's answer on INF-4794's review, "if i forget a computer, then the phone app should stop showing any push notifications from that home"): the phone gives up its push address, makes a new key and drops its grant, and removes that computer's notifications (`PhonePushes.forgot`).
-A push from that computer then opens to no card, so it shows nothing while Infinitary is in front.
-A forgotten computer may still show notifications while Infinitary is closed, each reading only the relay's "A card is ready" and opening no card (the captain's pick on INF-4794's review, "Say plainly that a forgotten computer may still show these").
+A push from that computer then opens to no card, so it shows nothing while HeyGM is in front.
+A forgotten computer may still show notifications while HeyGM is closed, each reading only the relay's "A card is ready" and opening no card (the captain's pick on INF-4794's review, "Say plainly that a forgotten computer may still show these").
 The relay cannot cancel a grant, which is a signed expiry date, and iOS does not promise a new address when the phone asks again, so the phone leaves the forgotten computer a stop letter (below), which it reads within a day and then sends nothing more; a computer that never reads it, such as one switched off, keeps reaching the phone for up to 30 days whenever iOS hands back the same address.
 When iOS gives a new address, Apple stops delivering to the old one, the relay answers that computer `410` and it forgets the address.
 Hiding these too would take Apple's notification filtering entitlement, which Apple grants only on request.
 The next computer the phone joins after that gets a new grant and key, and a new address when iOS gives one.
 Forgetting or leaving one computer while others stay kept drops only that computer's key and removes only its notifications; the push address and grant stay for the others, so that computer, which keeps the address, reaches the phone only with pushes no kept key opens.
-A tap opens Infinitary on that card on Home, as the notice's tap does, from the stack or from Past once it left the stage, waiting for the computer's cards when Infinitary was closed; a card from a kept computer that is not shown shows that computer first, and a tap waits while a join is under way, the list is unread or the connection is still the one before, opening the card only on its own computer's connection, never on another.
+A tap opens HeyGM on that card on Home, as the notice's tap does, from the stack or from Past once it left the stage, waiting for the computer's cards when HeyGM was closed; a card from a kept computer that is not shown shows that computer first, and a tap waits while a join is under way, the list is unread or the connection is still the one before, opening the card only on its own computer's connection, never on another.
 A notification whose computer is no longer kept, or that names none and has no computer kept then, opens nothing.
 `ReadOnlySession+CardPresentation.swift` owns routing the tap inside the session, choosing the in-app notice, and marking a drawn card as seen.
 Once the cards are read, that computer's notifications for cards no longer on its stage, or whose newest version was seen anywhere (`ReadOnlySession.hasSeen`), are removed, and again whenever a card's seen mark changes while in reach (`PhonePushes.clear`); no other computer's are.
 A notification names the computer it came from; one shown before the phone kept a key per computer names none and belongs to the computer kept then (`PhonePushHeld.untagged`), which forgetting that computer removes; its tap, its clearing and whether it shows in front all take that owner (`PhonePushes.owner`), and one whose owner is unknown or no longer kept opens nothing and shows nothing in front (`PhoneModel.keptOwner`).
 One that opened no card names no computer, so it is removed on reach only while the phone keeps one computer.
 The push record learns the kept computers only once the phone has read them after the first unlock, so a wake before that drops no computer's key.
-The list read is the phone's own: a computer missing from it was forgotten, even if Infinitary stopped before it let go of that computer's key, so its key goes then, and an empty list lets go of the push address as forgetting the last computer does; a computer that removed the phone while it was the last kept lets go of them at once.
+The list read is the phone's own: a computer missing from it was forgotten, even if HeyGM stopped before it let go of that computer's key, so its key goes then, and an empty list lets go of the push address as forgetting the last computer does; a computer that removed the phone while it was the last kept lets go of them at once.
 Each list handed also removes every notification for a card whose computer is not kept, and every one while none is kept, so a removal cut short is finished by the next; who is kept is read once iOS answered, so a pass never removes a notification of a computer joined meanwhile.
 The list is handed on each open, whether a computer is connected or not, and the phone asks iOS for the push address on an open only while it keeps a computer, so an open after the last forget does not take back the address it gave up.
 The push record changes only once the Keychain confirmed the write (`PhonePushStore.save`), so the phone never hands a computer a key the notification part cannot read, nor keeps using a forgotten computer's key; the next list, read on each open and before each welcome's handover, tries a refused write again.
 A push record the Keychain cannot read now, such as before the first unlock, is never taken for none: the phone makes and saves nothing over it, and reads it again next time (`PhonePushStore.read`).
 Forgetting a computer that is not shown leaves the push handover with the one shown.
-A computer whose welcome lists `phone-push-withdraw` hears in the registration that this phone takes withdrawals: once a card it pushed was seen, answered or closed, it sends a silent sealed withdrawal through the relay, and `PhoneAppDelegate` removes the notifications it names while Infinitary is in the background, without opening it (`PhonePushes.withdrawArrived`; `docs/phone-push.md`, "Withdrawals").
+A computer whose welcome lists `phone-push-withdraw` hears in the registration that this phone takes withdrawals: once a card it pushed was seen, answered or closed, it sends a silent sealed withdrawal through the relay, and `PhoneAppDelegate` removes the notifications it names while HeyGM is in the background, without opening it (`PhonePushes.withdrawArrived`; `docs/phone-push.md`, "Withdrawals").
 The phone opens a withdrawal with each kept computer's key in turn, and the key that opens it names the one computer whose notifications it may remove.
-This is best effort: Apple does not promise to deliver a silent push, delivers none to an app the person swiped away, and the computer sends a phone at most one withdrawal every 20 minutes after the first, so a notification may stay until a later withdrawal or until Infinitary opens, which removes the notifications for cards no longer on the stage or already seen.
+This is best effort: Apple does not promise to deliver a silent push, delivers none to an app the person swiped away, and the computer sends a phone at most one withdrawal every 20 minutes after the first, so a notification may stay until a later withdrawal or until HeyGM opens, which removes the notifications for cards no longer on the stage or already seen.
 A withdrawal names which pushes of each card it withdraws, by the name each push carries, which the notification part keeps with the notification and the app reads back (`PhonePushSeal.userInfo`, `PhonePushSeal.shown`), so another push of the same card, such as its author's reply, keeps its notification even when Apple delivers it before the slower withdrawal.
 A simulator refuses a background push, so a TestFlight build on a real phone shows a withdrawal end to end.
 
@@ -1478,24 +1478,24 @@ Once a new grant arrives, and on each open, the phone writes a renew letter with
 Forgetting a computer, the last one included, or reading a list without it writes that computer a stop letter before the phone lets go of its key; the letter is kept in the push record (`PhonePushHeld.stops`) until the relay answers it, and is written again on the next open meanwhile.
 A busy box gets the same newest letter again after a second, three tries at most; a refused grant drops it and asks the relay for a new one, and a relay without letters ends the pass until the next open.
 
-An isolated phone check asks for no pushes, so no system question covers its journeys, unless it sets `INFINITARY_TEST_PUSH`; the push part then names its test home's stand-in relay with `INFINITARY_TEST_PUSH_RELAY` and a push address with `INFINITARY_TEST_PUSH_ADDRESS`, both read only in a simulator build; its letters go to the stand-in's letter request beside it.
+An isolated phone check asks for no pushes, so no system question covers its journeys, unless it sets `HEYGM_TEST_PUSH`; the push part then names its test home's stand-in relay with `HEYGM_TEST_PUSH_RELAY` and a push address with `HEYGM_TEST_PUSH_ADDRESS`, both read only in a simulator build; its letters go to the stand-in's letter request beside it.
 The address stands in for iOS's own, since a simulator on a check's Mac never reaches Apple's push service and gets none; `simctl push` delivers to the app whatever address the relay was told.
-The push part (`PhoneJourney+Push.swift`) asks once, allows iOS's question, waits for the test home to keep the registration, and waits for the app to reach the background, since iOS asks an app still leaving the front whether to show a push and Infinitary stays quiet in front while in reach; the test home's real phone sender seals a new card for the phone and posts it to the stand-in relay (`tests/helpers/phonePushRelay.ts`), which hands it to the simulator with `simctl push`; the notification arrives and its tap brings Infinitary back.
-The part then has the test home let go of the registration and opens Infinitary again: its welcome hands the grant it holds, with no second ask of the relay and no second question.
+The push part (`PhoneJourney+Push.swift`) asks once, allows iOS's question, waits for the test home to keep the registration, and waits for the app to reach the background, since iOS asks an app still leaving the front whether to show a push and HeyGM stays quiet in front while in reach; the test home's real phone sender seals a new card for the phone and posts it to the stand-in relay (`tests/helpers/phonePushRelay.ts`), which hands it to the simulator with `simctl push`; the notification arrives and its tap brings HeyGM back.
+The part then has the test home let go of the registration and opens HeyGM again: its welcome hands the grant it holds, with no second ask of the relay and no second question.
 A simulated push runs no notification part (a known limit of Xcode's simulator), so that notification keeps the relay's words; `PhonePushTests` owns opening the sealed card, its title and line, the card it names and where a tap finds that card, and a TestFlight build on a real phone shows them end to end.
 A simulator refuses a background push, so the stand-in relay answers the phone's ask with its grant instead, and the simulator build takes that answer as the relay's push.
 `PhonePushTests` covers opening each kept computer's sealed pushes and withdrawals under its own key and naming it (two keys in the fixture), a key for each kept computer, clearing, withdrawing and forgetting by computer, notifications from before a key per computer, a list read after a forget cut short, a cleanup cut short, a computer joined while a cleanup waited, no address asked for with no computer kept, a write the Keychain refuses, a record the Keychain cannot read now, forgetting a computer not shown, a refused grant while a key was kept, opening the computer's sealed pushes and withdrawals (`Fixtures/PhonePush.json`, sealed by `sealCardPush` and `sealWithdrawal`), removing only the notifications of the pushes a withdrawal names and keeping another push of the same card, what the notification part keeps on a notification being what the app reads back, saying it takes withdrawals only to a computer that lists them, where a tap finds its card (after In reach, on the stack or in Past), when a push shows in front, forgetting a computer, when the phone asks the relay, the handover on each welcome and open, null while notifications are off, the one ask, and removing notifications for cards that left the stage or were seen.
 
 ## The Home Screen widget
 
-Infinitary's Home Screen widget shows, at a glance, what Home shows: how many tasks wait on the captain and the newest of their cards, and how many crew work now and which (INF-7404's approved plan, piece 1; INF-7417; INF-9261 counts only crew working now).
+HeyGM's Home Screen widget shows, at a glance, what Home shows: how many tasks wait on the captain and the newest of their cards, and how many crew work now and which (INF-7404's approved plan, piece 1; INF-7417; INF-9261 counts only crew working now).
 It comes in the small, medium and large sizes on iPhone and iPad, and draws in the phone's own Theme.
-The widget part (`InfinitaryWidget`, `com.getinfinitary.app.widget`) draws a record the app writes; it holds no connection and changes nothing, so every tap opens the app.
+The widget part (`HeyGMWidget`, `com.heygm.app.widget`) draws a record the app writes; it holds no connection and changes nothing, so every tap opens the app.
 
-The record (`PhoneGlance`, in the small `InfinitaryGlance` library, which `InfinitaryKit` carries; the widget part links `InfinitaryKit` for the phone's words) holds only what Home already shows: the computer shown, by pin and name; when its facts were true; the waiting and working totals of `PhoneProjectFocus.pills`, every project on that computer whatever the phone's project focus, so they match the Filter's All projects; how many cards of the open stack still wait, minimized ones left out and so are answered cards and cards their author ended, which Home keeps until they are put aside, from which the widget counts "+N more" beyond the cards it draws, since a task can wait with more than one card and the first mate's notes wait with no task; up to four of those cards in Home's order, each with its id, task, key, title, what it asks and its project; up to three tasks of crew working now, the ones the working total counts (`PhoneProjectFocus.light`, the Mac's `workingLightOf`), so none idle under Working or resting at its end, the most recently written first; and the app's colors in each base.
+The record (`PhoneGlance`, in the small `HeyGMGlance` library, which `HeyGMKit` carries; the widget part links `HeyGMKit` for the phone's words) holds only what Home already shows: the computer shown, by pin and name; when its facts were true; the waiting and working totals of `PhoneProjectFocus.pills`, every project on that computer whatever the phone's project focus, so they match the Filter's All projects; how many cards of the open stack still wait, minimized ones left out and so are answered cards and cards their author ended, which Home keeps until they are put aside, from which the widget counts "+N more" beyond the cards it draws, since a task can wait with more than one card and the first mate's notes wait with no task; up to four of those cards in Home's order, each with its id, task, key, title, what it asks and its project; up to three tasks of crew working now, the ones the working total counts (`PhoneProjectFocus.light`, the Mac's `workingLightOf`), so none idle under Working or resting at its end, the most recently written first; and the app's colors in each base.
 It stays in a glance keychain group the app shares with the widget part and the notification part alone (`PhoneGlanceStore`), apart from the app's own and the push group, on this device only, never synchronized, and readable after the first unlock.
 It has two slots: `app`, which the app writes, and `push`, written only from the computer's pushes; the widget draws the app's record and takes the push record only when it names the same computer and its facts are newer (`PhoneGlance.shown`).
-Each card push and withdrawal carries the computer's facts as it went (INF-7419, `docs/phone-push.md`, "What the widget is told"): the notification part writes a card push's to the push slot, and the app a withdrawal's as it takes it in the background, each only for the computer the app slot names and when newer than the slot holds of it (`PhoneGlanceStore.keepPushed`), and asks iOS to draw the widget again, so the widget stays current while Infinitary is closed.
+Each card push and withdrawal carries the computer's facts as it went (INF-7419, `docs/phone-push.md`, "What the widget is told"): the notification part writes a card push's to the push slot, and the app a withdrawal's as it takes it in the background, each only for the computer the app slot names and when newer than the slot holds of it (`PhoneGlanceStore.keepPushed`), and asks iOS to draw the widget again, so the widget stays current while HeyGM is closed.
 
 While a joined computer shows and its board is read (never the sample, which writes nothing here), each change of what the record holds writes the app slot and asks iOS to draw the widget again (`PhoneGlanceWriter`, watched by `PhoneGlanceWatch` beside Home, which reads the session's record and not its board), and going to the background writes it once more.
 The app makes its changes to the record one at a time on a background queue,
@@ -1506,14 +1506,14 @@ and a removal is never followed by an older save.
 Leaving the app, letting go of a computer and a withdrawal's facts each keep the app awake until their change is made, since iOS may suspend it right after.
 `PhoneGlanceSavesTests` runs every order of up to four changes, with the queue making none, one or all that wait after each, against the record the same changes made at once would leave.
 Each write is stamped with the last time the computer was heard, never later than the write, so facts kept while the computer is out of reach never read as true just now.
-Leaving or forgetting the computer shown, showing none at launch, and the computer removing the phone write a record that names no computer, and empty the push slot, and the widget then says to open Infinitary and join a computer; a push record kept for a computer the phone let go of no longer matches, so it draws nothing.
+Leaving or forgetting the computer shown, showing none at launch, and the computer removing the phone write a record that names no computer, and empty the push slot, and the widget then says to open HeyGM and join a computer; a push record kept for a computer the phone let go of no longer matches, so it draws nothing.
 Forgetting a kept computer that is not shown empties the push slot when it names that computer; while the app's record still names it, as when the phone switched to a computer whose board is not read yet, it writes a record that names no computer instead (`PhoneGlanceStore.forgot`).
 While the phone switches between kept computers, the widget keeps the last computer's facts until the next one's board is read.
 A working task's tap that arrives before the board is read, on a cold launch or on another kept computer, waits for the board and then opens the record.
 On its own the widget reads the record again about every 30 minutes, and its time follows the app's rule: the time of day, with the month and day in front when it is not today (`PhoneFormats.since`).
 A record of another version, or one the Keychain cannot read now, draws as none.
 
-Each tap opens a link that carries ids only (`PhoneGlanceLink`): `infinitary://open/card/<id>?computer=<pin>` opens that card on Home as a notification's tap does (`PhoneModel.openCard`), `infinitary://open/task/<id>?computer=<pin>` opens that working task's record in Tasks after showing its computer, `infinitary://open/message` opens Home with the message box ready to type, and `infinitary://open/home` opens Home.
+Each tap opens a link that carries ids only (`PhoneGlanceLink`): `heygm://open/card/<id>?computer=<pin>` opens that card on Home as a notification's tap does (`PhoneModel.openCard`), `heygm://open/task/<id>?computer=<pin>` opens that working task's record in Tasks after showing its computer, `heygm://open/message` opens Home with the message box ready to type, and `heygm://open/home` opens Home.
 The small widget is one tap target, its first waiting card or Home; the medium and large widgets link each row, and the large one carries the message box (the captain's pick on INF-7404's preview, `{"v":1,"largeMessageBox":true}`), which only opens Home ready to type.
 With no card waiting, the widget shows the first mate in its settled pose, still, with an ember dot for each working task beside it, up to six.
 Card and task titles show while the phone is unlocked and are marked private, so iOS hides them where it hides private facts (the captain's pick on INF-7404's plan, titles and counts, unlocked only).
@@ -1522,8 +1522,8 @@ The gallery draws a sample card until the phone joins a computer.
 
 ## Shortcuts
 
-Infinitary offers three actions to Shortcuts, Siri and Spotlight as App Shortcuts (INF-7404's approved plan, piece 2; `InfinitaryApp/PhoneShortcuts.swift`): Message your first mate, Check what's waiting and Open a waiting card.
-Their phrases are the plan's: "Message my first mate in Infinitary", "What's waiting in Infinitary" and "Open my Infinitary card", beside "Check what's waiting in Infinitary" and "Open a waiting card in Infinitary".
+HeyGM offers three actions to Shortcuts, Siri and Spotlight as App Shortcuts (INF-7404's approved plan, piece 2; `HeyGMApp/PhoneShortcuts.swift`): Message your first mate, Check what's waiting and Open a waiting card.
+Their phrases are the plan's: "Message my first mate in HeyGM", "What's waiting in HeyGM" and "Open my HeyGM card", beside "Check what's waiting in HeyGM" and "Open a waiting card in HeyGM".
 The app target compiles the widget part's folder for the medium widget's view, its `@main` file excepted, so the snippet draws what the widget draws.
 The snippet draws it with `glanceOpens` off, so its rows hold no `Link` and no `widgetURL`: iOS draws nothing of an action's view that holds either.
 None answers a card, merges or changes work; each declares `requiresLocalDeviceAuthentication`, so iOS asks for Face ID or the passcode before it runs on a locked phone (the captain's pick on INF-7404's plan, unlocked only).
@@ -1535,10 +1535,10 @@ The actions reach the app's one `PhoneModel` as an App Intents dependency the ap
   It never queues or retries.
 - Check what's waiting says how many tasks wait and work on the computer shown, names the waiting cards the record keeps and counts the rest, shows the medium widget's view of those facts, and hands the waiting and working counts and the waiting cards to the shortcut's next action (`WaitingGlanceEntity`).
   It tries the computer for up to 8 seconds (`PhoneShortcut.checkLimit`) until every first read has answered and no catch-up is being read (`ReadOnlySession.readsCurrent`), then writes the widget's record from those fresh facts and answers from them; otherwise it answers from the record, saying the computer is out of reach and the time its facts were true.
-- Open a waiting card opens Infinitary on the first waiting card in the record, or one picked from the record's cards, through the widget's card link (`PhoneGlanceLink.card`); with no card waiting it opens Home and says so.
+- Open a waiting card opens HeyGM on the first waiting card in the record, or one picked from the record's cards, through the widget's card link (`PhoneGlanceLink.card`); with no card waiting it opens Home and says so.
 
-With no computer joined, each action says to open Infinitary and join a computer, as the widget does.
-The actions' fixed words are catalog messages, keyed by message name in the app's own `InfinitaryApp/<tag>.lproj/Localizable.strings`, and their phrases are keyed by the English phrase in `AppShortcuts.strings` (`docs/i18n.md`, "On the phone").
+With no computer joined, each action says to open HeyGM and join a computer, as the widget does.
+The actions' fixed words are catalog messages, keyed by message name in the app's own `HeyGMApp/<tag>.lproj/Localizable.strings`, and their phrases are keyed by the English phrase in `AppShortcuts.strings` (`docs/i18n.md`, "On the phone").
 `PhoneShortcutTests` covers what Check what's waiting says, live and from the record, and what each end of a send says; `PhoneShortcutSendTests` sends through the action's own send to the disposable real-core home and covers a send the computer accepts arriving once, a lost answer saying to check and never sending again, and a send while the computer is out of reach giving up at the limit with nothing arriving afterwards.
 
 ## Google in Settings
@@ -1619,9 +1619,9 @@ Every row and control on these pages is a keyboard stop (`PhoneStopsPage`): the 
 
 ## Installing on a phone
 
-The captain installs Infinitary through TestFlight, not Xcode.
+The captain installs HeyGM through TestFlight, not Xcode.
 Once a build is in internal testing, Apple emails each tester in the app's internal group an invitation.
-On the phone, the tester opens Apple's TestFlight app with the Apple Account in that group, accepts the invitation and installs Infinitary; automatic distribution offers each later build there too.
+On the phone, the tester opens Apple's TestFlight app with the Apple Account in that group, accepts the invitation and installs HeyGM; automatic distribution offers each later build there too.
 The phone and Mac need a network route to one another and a Mac build that accepts `system: "ios"`.
 A Mac that also lists `android-system` in its welcome accepts `system: "android"` the same way, for a phone app that is not this one.
 Open **A phone** in the Mac app's Devices settings, scan or paste its link in the phone app, and confirm that Mac.
@@ -1630,13 +1630,13 @@ Type a message or use keyboard dictation, attach a library photo or paste a copi
 Open a task’s record to start or continue it, and its Crewmate tab to steer or stop its running turn.
 A tester outside the team joins an external group instead, by the captain's email invitation or the group's public link; each build reaches that group once Beta App Review approves it ("External testing" below).
 TestFlight installation, camera scanning and the real Local Network prompt are the captain's checks on a physical phone.
-Someone working on the phone app can still run it on their own iPhone or iPad from `ios/Infinitary/Infinitary.xcodeproj` with the Infinitary scheme and their own development sign-in.
+Someone working on the phone app can still run it on their own iPhone or iPad from `ios/HeyGM/HeyGM.xcodeproj` with the HeyGM scheme and their own development sign-in.
 Release signing runs only in the separately dispatched TestFlight workflow below.
 
 ## Libraries the bundle carries
 
 Built for iOS 18, the app and its extensions can require a Swift library that only newer iOS versions hold, such as `libswiftCompatibilitySpan.dylib`, which the Span types in swift-nio and swift-collections link and which iOS keeps in `/usr/lib/swift` only from iOS 26.
-Xcode copies such a library into `Infinitary.app/Frameworks` and links it as `@rpath/<name>`, so each binary must search that folder: the app's `LD_RUNPATH_SEARCH_PATHS` adds `@executable_path/Frameworks`, and the widget's and notification part's add `@executable_path/../../Frameworks` as well, after the Swift driver's own `/usr/lib/swift`, so iOS 26 and later keep the system's copy.
+Xcode copies such a library into `HeyGM.app/Frameworks` and links it as `@rpath/<name>`, so each binary must search that folder: the app's `LD_RUNPATH_SEARCH_PATHS` adds `@executable_path/Frameworks`, and the widget's and notification part's add `@executable_path/../../Frameworks` as well, after the Swift driver's own `/usr/lib/swift`, so iOS 26 and later keep the system's copy.
 Without it, iOS 18 to 25 end the app at launch with dyld's "Library missing" (outside issue #1308).
 No phone check launches on an iOS before 26, so `scripts/phone-bundle-loads.ts` reads the built bundle instead: every required, not weak, `@rpath/` load of the app and of each extension must resolve through that binary's own runpaths to a file in the bundle, and a runpath outside it does not count.
 Every phone check's build (`scripts/phone-build.ts`, `scripts/test-phone.ts`) and the TestFlight archive (`scripts/release-phone.sh`, before export) run it and fail naming each load that reaches nothing.
@@ -1657,7 +1657,7 @@ The journeys' Debug build needs about 80 KB more for Home's first card than the 
 
 ## TestFlight releases
 
-`.github/workflows/ios-release.yml` is dispatched from merged `main` with a numeric phone `version`, such as `0.1.0`.
+`.github/upstream-workflows/ios-release.yml` is dispatched from merged `main` with a numeric phone `version`, such as `0.1.0`.
 A branch dispatch is refused before Apple is contacted.
 Every job checks out the same full source commit recorded by the dispatch; the phone version is independent of the Mac's version and does not edit a version file or create a desktop release tag.
 The build number is the workflow run number plus the archived run offset, followed by `.1`, such as `42.1`.
@@ -1667,8 +1667,8 @@ GitHub can preserve an earlier resolve job's outputs while advancing another job
 A status-only request remains safe to rerun because it never uploads.
 A fresh dispatch creates another build, not a retry of a prior upload.
 
-The Linux preflight reads App Store Connect with the Infinitary Labs team's `COMPANY_APP_STORE_CONNECT_KEY_ID`, `COMPANY_APP_STORE_CONNECT_ISSUER_ID` and base64-encoded `COMPANY_APP_STORE_CONNECT_API_KEY` secrets.
-It requires exactly the app record named **Infinitary** for `com.getinfinitary.app`, the registered bundle identifier, and an internal TestFlight group with automatic distribution and a configured, non-revoked tester.
+The Linux preflight reads App Store Connect with the HeyGM contributors team's `COMPANY_APP_STORE_CONNECT_KEY_ID`, `COMPANY_APP_STORE_CONNECT_ISSUER_ID` and base64-encoded `COMPANY_APP_STORE_CONNECT_API_KEY` secrets.
+It requires exactly the app record named **HeyGM** for `com.heygm.app`, the registered bundle identifier, and an internal TestFlight group with automatic distribution and a configured, non-revoked tester.
 Apple's identifier filters can return prefix matches; the preflight selects exact identifiers before requiring one match.
 Apple sends the TestFlight invitation only after a build is available, so `NOT_INVITED` and `INVITED` are valid preflight states, not proof of installation ([Apple's internal-testing instructions](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers/)).
 These preflight reads use GET only; they create no app record or tester and change no account permissions.
@@ -1678,18 +1678,18 @@ A configured tester somewhere in the group is not proof that the captain accepte
 
 The captain's one-time Apple setup is:
 
-1. In Apple Developer → Certificates, Identifiers & Profiles → Identifiers, register the explicit identifier `com.getinfinitary.app` for team `Y44V95NP6K` if it does not exist.
-2. In App Store Connect → Apps → + → New App, choose iOS, name **Infinitary**, a primary language, the registered identifier, a stable SKU such as `infinitary-ios` and Full Access.
+1. In Apple Developer → Certificates, Identifiers & Profiles → Identifiers, register the explicit identifier `com.heygm.app` for team `TEAMID0000` if it does not exist.
+2. In App Store Connect → Apps → + → New App, choose iOS, name **HeyGM**, a primary language, the registered identifier, a stable SKU such as `heygm-ios` and Full Access.
    An existing record must have that name and identifier, and the API key must have access to it.
 3. In that app's TestFlight tab, press + beside Internal Testing to create a group, or select one, enable automatic distribution, and add the captain with Invite Testers.
    Accept its TestFlight invitation once the first build is available; that acceptance is not an upload prerequisite.
    A missing eligible tester is managed through App Store Connect → Users and Access, not by this workflow.
-4. On `infinitary-apps`, put a team key authorized for the app and Xcode automatic signing in the `ios-release` environment's three `COMPANY_` secrets, not in repository-wide secrets.
+4. On `heygm-apps`, put a team key authorized for the app and Xcode automatic signing in the `ios-release` environment's three `COMPANY_` secrets, not in repository-wide secrets.
    Configure the environment to allow deployments only from the `main` branch, with no tag rule.
    Apple readiness, upload, availability and external testing read their credentials from that environment.
    The private-key secret contains base64 of the downloaded `.p8` file, never a value pasted into a task or a command argument.
-5. For card pushes, the app identifier needs the Push Notifications capability, and the notification part its own identifier, `com.getinfinitary.app.notifications`.
-   For the Home Screen widget, the widget part needs its own identifier, `com.getinfinitary.app.widget`, and the app, the widget part and the notification part share the keychain group `com.getinfinitary.app.glance`.
+5. For card pushes, the app identifier needs the Push Notifications capability, and the notification part its own identifier, `com.heygm.app.notifications`.
+   For the Home Screen widget, the widget part needs its own identifier, `com.heygm.app.widget`, and the app, the widget part and the notification part share the keychain group `com.heygm.app.glance`.
    Xcode's automatic signing registers these with the team key during the archive when the key may; otherwise register the two part identifiers and turn on Push Notifications for the first in the same Identifiers page.
 
 After preflight, `ios-release.yml` calls the same-source reusable `phone.yml` once, with the resolved `source_commit`, `release: true` and no device.
@@ -1702,7 +1702,7 @@ That unsigned call runs every device's parts without affected-part filtering or 
 The call grants contents-read and actions-write permissions, because GitHub starts no job of a called workflow that asks for more than its caller grants, even one its condition skips: the `request` and Export phone pictures jobs ask for actions-read, and `replace-older-request`, which a call skips, for actions-write; no signing secrets or release environment pass to the guest.
 Every part and every dealt job runs to its end even when another fails; any failed, cancelled or skipped phone check call prevents the host signing job from starting.
 The host signing job then uses the `testflight` kind's queue (`docs/testing.md`, "Each Mac job's kind and size"), otherwise `REAL_MAC_RUNNER`, then `MAC_RUNNER`, falling back only to `mini-mac`.
-Xcode signs the upload with the Infinitary Labs team's certificates, so that job asks for the real Mac, never a virtual one.
+Xcode signs the upload with the HeyGM contributors team's certificates, so that job asks for the real Mac, never a virtual one.
 It waits in its own `ios-testflight` line, apart from phone checks, and retains its 225-minute job allowance.
 Install-time checks use a scratch HOME and an empty local-signing directory, as in `phone.yml`.
 
@@ -1720,7 +1720,7 @@ Apple supplies no certificate creation date, so cleanup never sorts on `createdD
 The release entry point is list-only with no revocation input or environment switch: the first real candidate list appears in the job log and summary for the captain to read.
 Revocation stays off until the captain reviews that list and a separate reviewed code change wires the revocation callback.
 A listing failure leaves the accepted upload receipt intact and never retries upload.
-This changes only Infinitary; other apps on the same Apple team keep their own cleanup.
+This changes only HeyGM; other apps on the same Apple team keep their own cleanup.
 The key is written with mode 0600 inside this invocation's owned mode-0700 temporary folder and supplied to Xcode by file path.
 The uploader receives that exact file through `--p8-file-path`, bypassing its earlier working-directory and HOME search locations rather than relying on the last-searched `API_PRIVATE_KEYS_DIR`.
 Archive, derived data, export and key cleanup run on exit, with an `always()` cleanup for the known invocation path; local verification uses only unsigned simulator runs and unsigned packaging rehearsals.
@@ -1752,7 +1752,7 @@ These two POSTs are the release's only App Store Connect writes, and the writer 
 A refusal names Apple's error codes, such as `ENTITY_UNPROCESSABLE.BETA_CONTRACT_MISSING`, without Apple's prose, says what Apple already took, and is never retried; a lost connection leaves the outcome unknown, and a `check_build` request reads what Apple holds and adds only what is missing.
 The key needs a role that may add builds to external groups and submit them for review.
 The captain's one-time setup for outside testers is in App Store Connect: the app's Test Information (beta description, feedback email, contact and review notes, including the transport-security reason in "Joining and trust"), an external group under External Testing, and its testers or public link.
-Groups, testers and Test Information belong to one App Store Connect record, so the personal team's old record keeps its own: the Infinitary Labs record needs that setup of its own, and its testers are invited to it again.
+Groups, testers and Test Information belong to one App Store Connect record, so the personal team's old record keeps its own: the HeyGM contributors record needs that setup of its own, and its testers are invited to it again.
 
 ### The phone's tag
 
@@ -1770,12 +1770,12 @@ Nothing waits on the job, and no desktop release reads the tag: `scripts/resolve
 The App Store step submits a version of the phone app that Apple already confirmed on TestFlight for Apple's review, and the version goes live as soon as Apple approves it, the first one too (the captain's pick on INF-7401).
 It does not wait for TestFlight's Beta App Review, which Apple runs apart from App Review, but refuses a build that review rejected (the captain's pick on INF-9858).
 The app is free, in the Productivity category with Developer Tools second, on iPhone and iPad only.
-`.github/workflows/app-store.yml` runs the shared review-submission tool, `kunchenguid/app-review-submit`, pinned by commit, for release operations; the project holds its settings, words and pictures in `packaging/app-store/`:
+`.github/upstream-workflows/app-store.yml` runs the shared review-submission tool, `kunchenguid/app-review-submit`, pinned by commit, for release operations; the project holds its settings, words and pictures in `packaging/app-store/`:
 
 - `app-review.config.json`, the tool's settings: the app record, free, the team key, the two categories, the picture sizes, the evidence it checks and the review notes.
   The notes explain the sample, the pairing video on the help site's iPhone and iPad page, the transport-security setting ("Joining and trust"), that the phone's only other server is the notification relay (`docs/phone-push.md`), and that the phone sends nothing to AI providers.
 - `listing/<locale>.md`, the listing in each of the app's languages, by App Store Connect's language codes: name, subtitle, promotional text, keywords, description, the privacy policy, support and marketing pages, and each language's What's New but English's.
-  The name stays Infinitary in every language; the support page is the help site's Get help page and the marketing page the home page, each in its language, and the privacy policy is English only.
+  The name stays HeyGM in every language; the support page is the help site's Get help page and the marketing page the home page, each in its language, and the privacy policy is English only.
   The tool checks each field's length but the subtitle's 30 characters and the keywords' 100 bytes, which `tests/app-store.test.ts` checks.
 - `pictures/`, eight iPhone pictures at 1320 x 2868 and eight iPad pictures on its side at 2752 x 2064, the sizes of the 6.9-inch iPhone and the 13-inch iPad; Apple shows the English pictures for every language.
 - `manifests/<version>.json`, each version's approved listing record: its build, review cycle and release type, English What's New, and the digests of every language's words and every picture.
@@ -1787,10 +1787,10 @@ The words and the screen behind each picture are `STORE_PICTURES` in `scripts/ap
 
 The screens come from the phone check's store test, `PHONE_STORE_TEST` (`PhoneJourney+StorePictures.swift`), which no part runs and the sample part's pass at the store's sizes runs alone.
 It runs in dark appearance, the iPad on its side, against a test home that names itself Mac mini and carries the launch video's made-up work (`tests/helpers/phoneLaunchWorld.ts`): eight launch tasks and the ask behind them, the weekend playtest plan, the returns merge card with its proof and map, the Monday morning sales report, a running club's panel, and a Linux VPS and a Windows PC beside the Mac mini.
-`INFINITARY_CHECKS=local node scripts/app-store-pictures.ts --evidence <folder outside the working copy>` runs it with `scripts/test-phone.ts --store-sizes` on an iPhone 17 Pro Max and an iPad Pro 13-inch (M4) simulator, the store's sizes (`PHONE_STORE_SIZES`), on each device's pinned iOS simulator and with Apple's status bar.
+`HEYGM_CHECKS=local node scripts/app-store-pictures.ts --evidence <folder outside the working copy>` runs it with `scripts/test-phone.ts --store-sizes` on an iPhone 17 Pro Max and an iPad Pro 13-inch (M4) simulator, the store's sizes (`PHONE_STORE_SIZES`), on each device's pinned iOS simulator and with Apple's status bar.
 It draws each picture the settings name around its screen with Playwright's Chromium at the store's exact size, `iphone-hero.png` around the iPhone's `store-hero`, and takes an iPad's screen whose pixels stand upright with its turn named in the file, as an iPad on its side keeps them.
 It turns each picture through ImageIO (`scripts/app-store-opaque.swift`) into the PNG with no alpha channel Apple accepts, with the same colours, refuses a missing screen or one not of the store's size, and a picture with a pixel that is not opaque or of the wrong size, and only once all sixteen passed writes them into `pictures/`.
-`INFINITARY_CHECKS=local` lets a computer whose checks run through CI take them; they change only when the app's look or the launch words change, and the change that moves them commits them.
+`HEYGM_CHECKS=local` lets a computer whose checks run through CI take them; they change only when the app's look or the launch words change, and the change that moves them commits them.
 
 ### A version's listing record
 
@@ -1819,7 +1819,7 @@ Both jobs run in the `ios-release` environment, which only main reaches.
 After checkout, both jobs drop any old monitor variable credential setting from the run's settings copies without changing the approved checkout.
 Each tool checkout uses `APP_REVIEW_SUBMIT_DEPLOY_KEY`, a read-only key of the tool's repository, without keeping checkout credentials.
 Without the key, the workflow stops by name before the checkout can try HTTPS with the built-in token.
-The step that runs the tool with Apple uses the Infinitary Labs team key TestFlight uses.
+The step that runs the tool with Apple uses the HeyGM contributors team key TestFlight uses.
 Before running the tool, `node scripts/app-store.ts contact` reads the four review contact fields from TestFlight into the run's temporary settings copy, as in "The preflight" below.
 A missing contact field stops the Apple step before it runs the tool, but the earlier journal step can still open the record.
 The contact command receives no GitHub token, and the step removes the settings copy on exit.
@@ -1834,7 +1834,7 @@ Every mode but create-version needs fresh evidence, which `node scripts/app-stor
 
 ### The preflight
 
-`.github/workflows/app-store-preflight.yml` proves from main, before a submission needs them, two reads the step can rely on: the shared tool's checkout with a deploy key, and the review contact TestFlight already holds.
+`.github/upstream-workflows/app-store-preflight.yml` proves from main, before a submission needs them, two reads the step can rely on: the shared tool's checkout with a deploy key, and the review contact TestFlight already holds.
 It is dispatched from main with no inputs, and each dispatch asks the captain first, since both of its jobs run in the `ios-release` environment with its secrets.
 It writes nothing to Apple, opens no journal and grants each job only `contents: read`, which `tests/app-store.test.ts` holds:
 
@@ -1846,14 +1846,14 @@ It writes nothing to Apple, opens no journal and grants each job only `contents:
 
 ### The watch
 
-`.github/workflows/app-store-watch.yml` runs every four hours and on request.
-Its first job holds no release secrets and uses only the built-in GitHub token with `issues: read` to read the public submission journals, marked `infinitary-app-store-submission`.
+`.github/upstream-workflows/app-store-watch.yml` runs every four hours and on request.
+Its first job holds no release secrets and uses only the built-in GitHub token with `issues: read` to read the public submission journals, marked `heygm-app-store-submission`.
 It trusts only issues and matching events written by the GitHub Actions bot, and picks the highest version number whose last submission event is `submission_completed`.
 A read error fails the first job instead of arming the watch.
 When there is no eligible version, the job that holds the release secrets skips.
 Otherwise that job checks out the same pinned tool with the same read-only deploy key and passes the selected version as `APP_STORE_REVIEW_VERSION`.
 The tool reads Apple's review of that version with GET requests only.
-When Apple approves or rejects the version, or the review cannot be read, the tool opens one public issue for that version and outcome, titled `Infinitary App Review approved`, `Infinitary App Review rejected` or the like; only the rejection's issue names the version and which items Apple rejected, and none quotes Apple's words, which stay in App Store Connect's App Review messages.
+When Apple approves or rejects the version, or the review cannot be read, the tool opens one public issue for that version and outcome, titled `HeyGM App Review approved`, `HeyGM App Review rejected` or the like; only the rejection's issue names the version and which items Apple rejected, and none quotes Apple's words, which stay in App Store Connect's App Review messages.
 No first mate rule wakes on these issues yet: the rule is set up after this step merges, and until then someone reads the issues.
 
 Once a version was released, a stable desktop release waits for an App Store phone build that keeps changing things on it (`docs/alpha.md`, "The phone goes first"), and each stable's promotion offers the phone version ("Promoting an alpha" there).
@@ -1861,7 +1861,7 @@ Once a version was released, a stable desktop release waits for an App Store pho
 ## Disposable verification
 
 `pnpm test:phone --evidence <absolute-folder-outside-the-project>` runs the foundation's native gate directly on a Mac with the pinned Xcode and its own iOS simulator.
-On a computer in CI mode (`infinitary.checks = ci`, `docs/testing.md` "Where the heavy checks run") it refuses before starting the gate and names `phone.yml` on request instead.
+On a computer in CI mode (`heygm.checks = ci`, `docs/testing.md` "Where the heavy checks run") it refuses before starting the gate and names `phone.yml` on request instead.
 The default uses an iPhone 16; `--device ipad` uses the iPad Pro 11-inch (M4) and `--device duo` the iPhone Duo, and `--ipad` is the same as `--device ipad`.
 `scripts/phone-pin.json` names the one Xcode every Mac's phone check uses and, for each device, its simulator device type and the iOS simulator runtime it runs on, by version and build (INF-1645): the same pin in the phone guests for ordinary checks and unsigned TestFlight checks.
 No one runtime serves every device: Apple's iOS 27.1 simulator runs only the iPhone Duo, and its iOS 27.0 runs every device but the Duo, so the iPhone 16 and the iPad stay on iOS 27.0 and the Duo takes iOS 27.1 (INF-4241 piece 8, the captain's "the iPhone 16 and iPad stay on iOS 27.0"), and a Mac that runs the check holds both runtimes.
@@ -2022,9 +2022,9 @@ and each way a call ends,
 on the iPhone and the iPad),
 `push` (the one ask,
 the grant and registration,
-and a card push that arrives with Infinitary in the background,
+and a card push that arrives with HeyGM in the background,
 keeping the relay's words since a simulated push runs no notification part,
-and whose tap brings Infinitary back,
+and whose tap brings HeyGM back,
 INF-4794),
 `weak-link` (the `PhoneWeakLinkTests` class alone,
 on the Mac),
@@ -2035,7 +2035,7 @@ The weak link checks wait out real slow links, outages and silences, about five 
 They drive no screen, so the part runs on the Mac itself beside the simulated devices, on the real timers (INF-4326): the class is the phone package's own `PhoneWeakLinkTests` test target, which a plain `swift test` of the package skips, and the gate's child for the part (`--mac`) starts its own disposable home and runs that target with `swift test` from the build the package tests made.
 The test phone's identity (`ScratchPhone`, in the package's `PhoneTestIdentity` target, which the package's own tests also use for a phone session) is a throwaway key and certificate made once for the process and read with `kSecImportToMemoryOnly`, so it is kept in memory and never in the Mac's keychain.
 Its key never starts with a zero byte: the Mac's own openssl writes such a key into the bundle a byte short, and the import then drops it while still reporting success.
-Each part's test, with the steps only it takes, is in a file of its own beside `InfinitaryUITests/PhoneJourney.swift`, named for the part (`PhoneJourney+JoinRead.swift` for `join-read`, `PhoneJourney+Rest.swift` for `rest`).
+Each part's test, with the steps only it takes, is in a file of its own beside `HeyGMUITests/PhoneJourney.swift`, named for the part (`PhoneJourney+JoinRead.swift` for `join-read`, `PhoneJourney+Rest.swift` for `rest`).
 `PhoneJourney.swift` keeps the class and the steps two or more parts share.
 INF-2125 (the captain's "Shared fixes, then short parts") split the join, talk and cards parts into these short ones, so a check of only the parts a change reaches can run the closest alone; every check stays, in the part it belongs to.
 A journey that launches the app fresh takes a part of its own, since the rest part's simulator already holds the character journey's join (INF-2095).
@@ -2078,7 +2078,7 @@ A diagnostic whose close passes its deadline is left and the rest of the clean-u
 A simulator whose delete fails or passes its deadline is not tried again at the gate's end: the next gate on that Mac removes it, as below.
 So a screenshot that freezes a simulator, as one did for 3 hours 50 minutes in run 44682920550 when the test program could not start again, fails its check in minutes.
 A run that is killed, by a task stop or a restart, never reaches its own cleanup, so before its checks each gate removes what earlier runs left (`scripts/phone-leftovers.ts`, INF-1596).
-It deletes each simulator named `Infinitary isolated test`, shut down or booted, and each `infinitary-native-` scratch folder in its temporary folder that came into being before the earliest phone check process still running began.
+It deletes each simulator named `HeyGM isolated test`, shut down or booted, and each `heygm-native-` scratch folder in its temporary folder that came into being before the earliest phone check process still running began.
 A gate makes both only after its process starts, so a running check's simulator and folder are never touched, nor a person's own simulator or another prefix's folder; the reading needs no record or age, so leftovers of runs before the sweep go the same way.
 It reads the process list itself, never through the command log the evidence keeps, and a removal that fails is reported while the gate goes on.
 Before its first simulator starts, each gate removes the pinned runtime's folder under `/Library/Developer/CoreSimulator/Caches/dyld/<Mac build>/` when that folder holds no cache (`removeEmptyPhoneSharedCache` in `scripts/phone-simulator.ts`, INF-2445).
@@ -2100,15 +2100,15 @@ In a dealt request, a job's gate may take that build from the check's first job 
 That copy sits beside the built plan and is named for the part's device, the part and its simulator, so two lanes running passes of one part at once never share a copy or a test home (`partPlanPath` in `scripts/phone-test-plan.ts`).
 The simulators of the first lanes start, and wait for their wallpaper prewarm, while that build runs, so the first parts begin as it ends, or as a lane's prewarm finishes when that comes later; a lane past `--simulators`' places starts its own when its places free, and no later lane starts before it (INF-2125).
 The Swift package tests and the build share one folder of fetched package repositories, so the build fetches nothing the package tests already did.
-It is `INFINITARY_PHONE_PACKAGE_CACHE` when set, otherwise inside the gate's scratch folder.
+It is `HEYGM_PHONE_PACKAGE_CACHE` when set, otherwise inside the gate's scratch folder.
 `phone.yml` sets it outside that folder and restores it from the newest save of `main`, matched on both package lockfiles; only a run of `main` with no exact match saves it, since a pull request reads its base branch's saves and never another pull request's.
 The gate resolves the pinned packages in steps of their own before the package tests, the Mac's parts and the build use them: `swift package resolve` into the package build's folder and `xcodebuild -resolvePackageDependencies` into the build's, both over that shared folder (`phoneGateEnvs` in `scripts/phone-build.ts`).
 Run from a task's shell, only those two steps carry the shell's key for the app's git route, so an empty folder fills through the route (`docs/forge.md`, "Crew git through the app"); the package tests, the build, the simulators and every part with its test home run without it, and the gate's own process drops it too.
 Any part failing fails the gate.
 Local runs stop at their first failed part by default, so a failed repeat ends after cleanup and returns its load-line place rather than running the remaining parts (INF-2014).
-With this default or `--stop-early`, which `phone.yml` sets through `INFINITARY_PHONE_STOP_EARLY=1` for a complete branch selection and for any request with edited-part passes (INF-2811), the first failed part ends the parts still running on the other lanes, as an interrupted part does, and starts no other; every started simulator is still deleted, and the gate names the failed, stopped and unstarted parts and writes no `part-times.json`.
-Set `INFINITARY_PHONE_STOP_EARLY=0` for deliberate full-discovery local runs; CI defaults to full discovery, and any other workflow run on request sets `0` explicitly to run every part to its end.
-Every explicit native observation goes through `InfinitaryUITests/PhoneWaits.swift`: element presence and absence, predicate reads and the disposable home's control requests.
+With this default or `--stop-early`, which `phone.yml` sets through `HEYGM_PHONE_STOP_EARLY=1` for a complete branch selection and for any request with edited-part passes (INF-2811), the first failed part ends the parts still running on the other lanes, as an interrupted part does, and starts no other; every started simulator is still deleted, and the gate names the failed, stopped and unstarted parts and writes no `part-times.json`.
+Set `HEYGM_PHONE_STOP_EARLY=0` for deliberate full-discovery local runs; CI defaults to full discovery, and any other workflow run on request sets `0` explicitly to run every part to its end.
+Every explicit native observation goes through `HeyGMUITests/PhoneWaits.swift`: element presence and absence, predicate reads and the disposable home's control requests.
 `PhoneJourney.appearances` observes screenshot pixels before attaching each light/dark pair and before returning from its light restoration (INF-1537).
 These fixtures have broad near-white or near-black surfaces: every screen quadrant's mean sRGB brightness must be on the requested side of the black/white midpoint, so an idle app or a dark card alone cannot stand in for a drawn dark screen.
 It reads them only once a still part of the screen has redrawn and settled (`waitForRedraw`), since XCTest no longer waits out the native transition; after the first matching frame it observes again and attaches that exact screenshot, not a later unchecked capture.
@@ -2226,13 +2226,13 @@ The runner creates and deletes its own simulator, scratch HOME, real-core home, 
 The test home uses the real stores, dispatcher, pairing and TLS connection, with sample cards, feed lines and a task; its control interface listens only on loopback behind a fresh per-run token.
 A task record's background-work wait, in each of the three states the phone's record words differently, is seeded with `POST background-wait-fixture` and a body naming the state: `started` (a known start and no check-back, read `Background work · running since <time>`), `check-back` (a crewmate's check-back owns the wait and the job began earlier, read as its check-back) and `unknown` (running with no known start, read as the bare label); the answer names the task, its key and title, the job's start (absent when unknown) and the wait as the board read gives it (`tests/phone-background-waits.test.ts`).
 It attaches each connection it starts to the core, as the app does, so the core's phone door answers the address part's link only once that connection listens for it.
-The simulator never ends an app's background time, so the journey sets `INFINITARY_TEST_BACKGROUND_TIME` to the seconds after which the app ends it itself, standing in for iOS; a phone always waits for iOS.
-The simulator-only `INFINITARY_ISOLATED_PHONE_TEST` environment value disables real Bonjour browsing and the network sweep, so an offline fixture never causes attempts against a person's discovered Macs; physical discovery remains a captain check.
+The simulator never ends an app's background time, so the journey sets `HEYGM_TEST_BACKGROUND_TIME` to the seconds after which the app ends it itself, standing in for iOS; a phone always waits for iOS.
+The simulator-only `HEYGM_ISOLATED_PHONE_TEST` environment value disables real Bonjour browsing and the network sweep, so an offline fixture never causes attempts against a person's discovered Macs; physical discovery remains a captain check.
 Only with it on a simulator, each web view a card's picture viewer draws in names its number since launch and its page loads as its accessibility value, so the sent-rows part can tell a picture swapped or loaded again from one kept; ordinary simulator use and physical devices carry no value.
-In that mode `INFINITARY_TEST_NEARBY_SSH` (`name|host|port`) names the one stand-in computer Join by its address lists, and `INFINITARY_TEST_SWEEP` (`host:port`, comma-separated) the only addresses its sweep tries.
-`INFINITARY_TEST_SOUND_CLOCK` (`1`) keeps a played clip's time on a clock in place of the sound output, because the phone check's simulators run on machines with no sound device, where starting any sound waits minutes on the system's sound service; the clip is still fetched and read for its kind and length by the system player, which is never prepared for the output, and the cards-media part sets it.
-`INFINITARY_TEST_RETRIED_CARD_LAG` (seconds) holds a retried card body's drawn height that long before its web view takes it, standing in for a loaded computer; every cards part sets it, so the stalled-answer check taps a body that has drawn but not yet grown.
-`INFINITARY_TEST_MENU_TAP_REDRAW` (`1`) has the app redraw its workspace 10 ms into each touch on a menu item, clearing a reply notice when one shows, and count each menu the card pager sets between that redraw and the pick under `menu-tap-probe`; the pick part's `testMenuPickSurvivesAWorkspaceRedraw` sets it (INF-2095, INF-4536).
+In that mode `HEYGM_TEST_NEARBY_SSH` (`name|host|port`) names the one stand-in computer Join by its address lists, and `HEYGM_TEST_SWEEP` (`host:port`, comma-separated) the only addresses its sweep tries.
+`HEYGM_TEST_SOUND_CLOCK` (`1`) keeps a played clip's time on a clock in place of the sound output, because the phone check's simulators run on machines with no sound device, where starting any sound waits minutes on the system's sound service; the clip is still fetched and read for its kind and length by the system player, which is never prepared for the output, and the cards-media part sets it.
+`HEYGM_TEST_RETRIED_CARD_LAG` (seconds) holds a retried card body's drawn height that long before its web view takes it, standing in for a loaded computer; every cards part sets it, so the stalled-answer check taps a body that has drawn but not yet grown.
+`HEYGM_TEST_MENU_TAP_REDRAW` (`1`) has the app redraw its workspace 10 ms into each touch on a menu item, clearing a reply notice when one shows, and count each menu the card pager sets between that redraw and the pick under `menu-tap-probe`; the pick part's `testMenuPickSurvivesAWorkspaceRedraw` sets it (INF-2095, INF-4536).
 It first verifies the independent published-contract client can join and read the sample card.
 The join parts cover a wrong Mac pin, joining, cards and feed (`join-read`); Activity scrolled to its last whole row, out-of-reach state and catch-up after a home restart (`join-activity`); and a short trip to the background that keeps its connection, background/foreground replay after the background time ends, Leave, local Forget and Removed (`join-away`).
 The address part starts the Mac's own `sshd` beside its home (`tests/helpers/sshServer.ts`), run as the test's user with a scratch home folder and every session handed the home's data folder; it checks the home's sshd listed as the stand-in computer, the sweep asked first and reading that sshd's real banner, a tap filling the address and port under the account, Not this one, the fingerprint asked again for a typed address, the key refused, a wrong password's words, then adds the key the phone shows and joins.
@@ -2245,9 +2245,9 @@ They check both immediate script stalls and a stall during answer collection, an
 The Secrets approval journey enrolls the simulator's software approval key from Settings, compares its code with the computer's card, confirms on the computer, allows one brokered read with the simulator's Face ID and denies another; the runner enrolls the simulator's Face ID and gives its match signal while the face stays in view.
 The journey observes the card's refusal beside the optional permission alert and the eventual card closure, so a system confirmation that never starts cannot become a wait for successful approval.
 A refusal fails the journey after checking that the same use still waits and nothing was delivered; Allow is never retried, and the simulator face is taken away before any completion assertion can abort the journey.
-Only with `INFINITARY_ISOLATED_PHONE_TEST=1` on a simulator, an authentication refusal includes the original LocalAuthentication error's domain, code and localized description, so the journey's existing failure reaches the job log without a full artifact download.
+Only with `HEYGM_ISOLATED_PHONE_TEST=1` on a simulator, an authentication refusal includes the original LocalAuthentication error's domain, code and localized description, so the journey's existing failure reaches the job log without a full artifact download.
 Ordinary simulator use and physical devices keep the plain refusal; no arbitrary error metadata, approval reason or signed bytes are added.
-A damaged approval record and the computer stopping approvals are the package tests' and the app-hosted `ApprovalKeyTests`', not the journey's (INF-4241); `INFINITARY_DAMAGED_APPROVAL`, which only a simulator build reads beside `INFINITARY_ISOLATED_PHONE_TEST`, still cuts the kept approval record short in place for a check by hand.
+A damaged approval record and the computer stopping approvals are the package tests' and the app-hosted `ApprovalKeyTests`', not the journey's (INF-4241); `HEYGM_DAMAGED_APPROVAL`, which only a simulator build reads beside `HEYGM_ISOLATED_PHONE_TEST`, still cuts the kept approval record short in place for a check by hand.
 A scripted card attempts network access, parent access, direct native messages, injected scripts and a footer effect; the test home records whether any forbidden request reaches it.
 The runner keeps the card interaction recording separately from the reconnect recording when `--demo` is selected.
 
@@ -2303,7 +2303,7 @@ since a drag on the tab strip would also open a tab;
 the cards-files and panels-files parts drag down the viewer's page at its top;
 the cards-share part drags across Share's margin,
 since a drag down it on the iPad would also scroll Share.
-On the open Duo the fold part's Tab, Return and Escape go through the test home instead ("The Duo's hinge"), and each must come back with backboardd naming Infinitary's process as its keyboard-focus destination before the journey reads what the app did with it.
+On the open Duo the fold part's Tab, Return and Escape go through the test home instead ("The Duo's hinge"), and each must come back with backboardd naming HeyGM's process as its keyboard-focus destination before the journey reads what the app did with it.
 A key-command registration, typed text or a key with no destination does not prove delivery.
 As for crew browsing's unmodified keys, BackBoard publishes no registration to wait for, so the journey reads Show panels' own selection before each press that expects a command and its result on screen after.
 XCTest gives each synthesized tap a virtual touch screen of its own, and on a starved simulator backboardd can fail to read that screen's properties in time.
@@ -2484,7 +2484,7 @@ Desktop jobs from different pull requests have no common job-level concurrency g
 Desktop journeys and native device gates run directly, without a command lease, so real and virtual Mac checks can overlap.
 The `test:phone` package script checks the configured execution mode before running `scripts/test-phone.ts` directly; the gate owns a scratch HOME and disposable simulators.
 A local gate first waits for its place in this computer's load line where its shell has one, and starts at once where it has none (`docs/testing.md`, "A local heavy run's place").
-Before the gate starts any phone work, `scripts/phone-activity.ts` publishes a private, atomic activity record for its supervisor in `IDLE_REBOOT_PHONE_ACTIVITY_DIR`, or the invoking account's real `Library/Caches/infinitary-ci/phone-activity` folder, never the disposable HOME.
+Before the gate starts any phone work, `scripts/phone-activity.ts` publishes a private, atomic activity record for its supervisor in `IDLE_REBOOT_PHONE_ACTIVITY_DIR`, or the invoking account's real `Library/Caches/heygm-ci/phone-activity` folder, never the disposable HOME.
 Each invocation owns one uniquely named JSON file containing only `schemaVersion: 1`, its `pid` and `processStartedAt`, the normalized `LC_ALL=C TZ=UTC /bin/ps -o lstart=` reading for that PID.
 The supervisor stays alive through teardown and removes only its own file after cleanup; this is activity reporting, with no lock, admission wait, heartbeat or age expiry.
 The paired reader is dotfiles-private's `hosts/PHONE_ACTIVITY.md` contract and idle-reboot watchdog; producer and reader must merge together before the lock removals are complete.
@@ -2529,17 +2529,17 @@ Every run and attempt has its own concurrency group, so the places may check ind
 
 ### Tailscale in this app
 
-The computer's page in Settings ends with **Tailscale in this app**, off by default (`PhoneTailscaleSection`, `PhoneTailscaleController` in `InfinitaryKit`).
-Turning it on joins the person's Tailscale network from inside Infinitary using embedded `libtailscale` (`tsnet`, BSD-3-Clause, built by `scripts/build-phone-tailscale.sh` with `-tags ios,ts_omit_logtail` so Tailscale log upload is compiled out).
+The computer's page in Settings ends with **Tailscale in this app**, off by default (`PhoneTailscaleSection`, `PhoneTailscaleController` in `HeyGMKit`).
+Turning it on joins the person's Tailscale network from inside HeyGM using embedded `libtailscale` (`tsnet`, BSD-3-Clause, built by `scripts/build-phone-tailscale.sh` with `-tags ios,ts_omit_logtail` so Tailscale log upload is compiled out).
 A phone kept on another VPN app can then reach its paired computer without installing the Tailscale app and without taking iOS's single VPN slot.
-Sign-in opens Tailscale's own page in an in-app browser sheet (`SFSafariViewController`), never a typed key, and names the device `infinitary-` plus the phone's name (`PhoneTailscaleStore.deviceHostname`).
-Its state lives in `Application Support/InfinitaryTailscale`, excluded from backups (`isExcludedFromBackup = true`) and protected after first unlock (`completeUntilFirstUserAuthentication`).
+Sign-in opens Tailscale's own page in an in-app browser sheet (`SFSafariViewController`), never a typed key, and names the device `heygm-` plus the phone's name (`PhoneTailscaleStore.deviceHostname`).
+Its state lives in `Application Support/HeyGMTailscale`, excluded from backups (`isExcludedFromBackup = true`) and protected after first unlock (`completeUntilFirstUserAuthentication`).
 Tailscale's coordination server still learns device names, addresses, and when devices are online.
 Saved addresses are always dialed directly first; when Tailscale in this app is enabled, the phone asks for its loopback SOCKS5 proxy (`ProxyConfiguration(socksv5Proxy:)`) after a 1.5 s lead (`PhoneTailscaleRoutePolicy.tailscaleLead`) in the same dial round — waiting for a starting device until the round ends — and dials the computer's Tailscale address (`100.64.0.0/10` or `.ts.net`) inside `PinnedTransport`, keeping TLS 1.3, the phone's client key, and the computer's pinned SPKI key unchanged (`PhoneTailscaleRoutePolicy`).
 When a join by link fails before any route answers preflight and the link carries a Tailscale address while Tailscale in this app is not running, the error banner offers **Turn on Tailscale in this app** (reachable from the keyboard on both the first screen and a joined computer's screen) with the same in-app sign-in sheet and retries the unspent link once signed in; dismissing the sign-in sheet without signing in while no computer is joined turns Tailscale back off and forgets the link.
 The next reconnect always tries direct saved addresses first again.
 Joining by link, several kept computers (`Stay on my choice`), and Shortcuts all use this fallback; **Take over** stays direct and never routes through Tailscale.
-The embedded Tailscale device runs while Infinitary is in front or a Shortcut runs, and stops with the connection when background time ends.
+The embedded Tailscale device runs while HeyGM is in front or a Shortcut runs, and stops with the connection when background time ends.
 When connected through the embedded Tailscale device, the reach line reads **Live over Tailscale** (`phoneReachLiveTailscale`).
 An expired key prompts **Sign in again** in the in-app sheet, and a person without an account sees that a free Tailscale account is needed with a link to `https://login.tailscale.com/start`.
 The phone tells the computer it shows whether it is on Tailscale, so that computer's Settings → Devices can mark it (`PhoneTailscaleReporter`; docs/devices.md, "Who is on Tailscale"): whether Tailscale in this app runs, and whether the phone holds an address in `100.64.0.0/10` on a VPN tunnel interface (`utun*`), which only the Tailscale app gives it, since Tailscale in this app runs in user space and adds none.
@@ -2547,32 +2547,32 @@ A cellular or Wi-Fi address in that range is a carrier's carrier-grade NAT, not 
 It sends `inf:devices:phone-tailscale` once at each welcome and again whenever its reading changes, looking every 15 seconds, and only to a computer whose welcome lists `phone-tailscale`; a send that fails is tried again at the next look.
 While Tailscale in this app is turned on and still starting, as it is each time the app comes to the front, it sends nothing, so the computer never reads it as off in that moment.
 It adds nothing to the phone's own screens.
-`InfinitaryKit/Tests/InfinitaryKitTests/PhoneTailscaleReportTests.swift` holds the range and interfaces it reads and when it sends: at a welcome, again only on a change, again after a failed send, not while starting, never to a computer without the change, and no more once that computer is not shown.
+`HeyGMKit/Tests/HeyGMKitTests/PhoneTailscaleReportTests.swift` holds the range and interfaces it reads and when it sends: at a welcome, again only on a change, again after a failed send, not while starting, never to a computer without the change, and no more once that computer is not shown.
 `testTailscaleInApp` (`PhoneJourney+Tailscale.swift`) shows the test home's device list holding the phone on Tailscale in this app after it joins through it.
-Simulator journeys exercise this surface through `PhoneTailscaleStandIn` (`INFINITARY_TEST_TAILSCALE`).
+Simulator journeys exercise this surface through `PhoneTailscaleStandIn` (`HEYGM_TEST_TAILSCALE`).
 
 App Review and export compliance notes:
-- **App Review**: Embedded userspace `libtailscale` (`tsnet`) uses no `NEPacketTunnelProvider` and no VPN entitlement; when turned on, it runs while Infinitary is in front or a Shortcut runs, reaching Tailscale's coordination server, its relays, and the person's own paired computer so the phone can still connect when another VPN app holds iOS's VPN slot.
+- **App Review**: Embedded userspace `libtailscale` (`tsnet`) uses no `NEPacketTunnelProvider` and no VPN entitlement; when turned on, it runs while HeyGM is in front or a Shortcut runs, reaching Tailscale's coordination server, its relays, and the person's own paired computer so the phone can still connect when another VPN app holds iOS's VPN slot.
   `NSAllowsArbitraryLoads` remains required because iOS treats `100.64.0.0/10` as non-local even after `PinnedTransport` verifies the computer's pinned SPKI key over TLS 1.3.
 - **Export compliance**: WireGuard encryption in `libtailscale` and TLS 1.3 in `PinnedTransport` are standard, publicly available open-source encryption used solely for authenticated private device connectivity; `ITSAppUsesNonExemptEncryption` remains `false`, and App Store Connect's first submission with `libtailscale` should confirm standard encryption if prompted.
 
 ## Generated and bundled assets
 
-The phone's `Assets.xcassets/AppIcon.appiconset` contains a flat, opaque 1024-pixel render of the existing design asset `.claude/skills/infinitary-design/assets/app-icon.svg`.
+The phone's `Assets.xcassets/AppIcon.appiconset` contains a flat, opaque 1024-pixel render of the existing design asset `.claude/skills/heygm-design/assets/app-icon.svg`.
 Unlike the desktop package icon, it has no inset or baked-in corner mask; iOS supplies its own shape.
 `scripts/render-phone-icon.mjs` renders that source through a hidden Electron window and writes an RGB PNG with no alpha channel, as Apple requires.
-To regenerate it, create an empty temporary folder outside the project, set `HOME`, `CFFIXED_USER_HOME` and `INFINITARY_ICON_HOME` to that folder, set `INFINITARY_LOCAL_CODESIGN_DIR` to an empty child of it, then run `node_modules/.bin/electron scripts/render-phone-icon.mjs`.
+To regenerate it, create an empty temporary folder outside the project, set `HOME`, `CFFIXED_USER_HOME` and `HEYGM_ICON_HOME` to that folder, set `HEYGM_LOCAL_CODESIGN_DIR` to an empty child of it, then run `node_modules/.bin/electron scripts/render-phone-icon.mjs`.
 The renderer never launches the product or reads its saved data.
 The app bundles BoringSSL as a dependency of `swift-certificates`, which builds the phone's self-signed sign-in certificate using a CryptoKit P-256 key.
 Connections use iOS `URLSession` TLS in `PinnedTransport`; bundled BoringSSL does not provide the app's TLS transport.
 `ITSAppUsesNonExemptEncryption` remains false for this sign-in, TLS 1.3, and standard WireGuard (`libtailscale`) private-connection use; revisit the declaration whenever the cryptography or its uses change.
 The release-tool tests exercise version validation, Apple readiness and processing reads, the workflow's actual conditions, and archive/export/upload through disposable stand-in commands.
 They run in the existing Linux PR cohorts; no secret or signing access is needed.
-Set `INFINITARY_PHONE_RELEASE_EVIDENCE` to a folder outside the project to retain their non-secret command transcripts; the stand-in uploader's success is never proof of a real Apple upload.
+Set `HEYGM_PHONE_RELEASE_EVIDENCE` to a folder outside the project to retain their non-secret command transcripts; the stand-in uploader's success is never proof of a real Apple upload.
 
 `node scripts/generate-phone-theme.ts` copies light/dark values, spacing and radii from the design skill into adaptive native colors and lengths, and writes each built-in color theme's palette as the computer works it out (`workOutTheme`), so the phone keeps no second copy of that math.
 It also writes the void into the `LaunchBackground` color asset that `Info.plist`'s launch screen names, because the system draws that screen before any Swift runs.
 The native TTF fonts cover every normal `unicode-range` the design skill's `tokens/fonts.css` serves for each face: Space Grotesk covers `latin`, `latin-ext` and `vietnamese`, and JetBrains Mono covers `latin`, `latin-ext`, `vietnamese`, `greek`, `cyrillic` and `cyrillic-ext`.
-Because variable WOFF2 subsets cannot be merged directly, regenerate each file in a disposable Python environment with `fonttools` from the matching upstream SIL OFL variable TTF release (`SpaceGrotesk[wght].ttf` version 2.000 and `JetBrainsMono[wght].ttf` version 2.211 in `google/fonts`): run `fonttools subset <upstream.ttf> --output-file=ios/Infinitary/InfinitaryApp/Fonts/<Target>.ttf --unicodes=<union of normal unicode-ranges from tokens/fonts.css> --name-IDs='*' --name-legacy --name-languages='*' --layout-features='*' --glyph-names --hinting --legacy-kern --symbol-cmap --notdef-outline --no-recalc-timestamp` so family and PostScript names (`SpaceGrotesk-Light`, `JetBrainsMono-Regular`), metrics, tabular digits (`tnum`) and the `wght` axis stay intact; `tests/phone-fonts.test.ts` holds both files to `tokens/fonts.css`.
-The app includes their SIL Open Font License notice (`InfinitaryApp/Fonts/Font-licenses.txt`) and the Apple packages' license and notice files.
+Because variable WOFF2 subsets cannot be merged directly, regenerate each file in a disposable Python environment with `fonttools` from the matching upstream SIL OFL variable TTF release (`SpaceGrotesk[wght].ttf` version 2.000 and `JetBrainsMono[wght].ttf` version 2.211 in `google/fonts`): run `fonttools subset <upstream.ttf> --output-file=ios/HeyGM/HeyGMApp/Fonts/<Target>.ttf --unicodes=<union of normal unicode-ranges from tokens/fonts.css> --name-IDs='*' --name-legacy --name-languages='*' --layout-features='*' --glyph-names --hinting --legacy-kern --symbol-cmap --notdef-outline --no-recalc-timestamp` so family and PostScript names (`SpaceGrotesk-Light`, `JetBrainsMono-Regular`), metrics, tabular digits (`tnum`) and the `wght` axis stay intact; `tests/phone-fonts.test.ts` holds both files to `tokens/fonts.css`.
+The app includes their SIL Open Font License notice (`HeyGMApp/Fonts/Font-licenses.txt`) and the Apple packages' license and notice files.
 Swift package versions and revisions are pinned in the package and Xcode workspace lockfiles.

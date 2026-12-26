@@ -146,7 +146,7 @@ describe("a started task's move", () => {
         {
           id: OLD,
           name: "Office iMac",
-          unavailable: "Infinitary on Office iMac cannot take a started task yet. Update it first.",
+          unavailable: "HeyGM on Office iMac cannot take a started task yet. Update it first.",
         },
         {
           id: AWAY,
@@ -214,7 +214,7 @@ describe("a started task's move", () => {
 
   it("refuses to move a task with nothing of its own to carry, in each task's own words", async () => {
     const h = await withComputers();
-    const personal = h.repos.ensurePersonal(scratchDir("infinitary-personal-"));
+    const personal = h.repos.ensurePersonal(scratchDir("heygm-personal-"));
     const queued = started(h, "queued", { status: "queued" });
     const dropped = started(h, "dropped", { status: "cancelled" });
     // A conversation but no branch: nothing of its own to carry.
@@ -275,7 +275,7 @@ describe("a started task's move", () => {
     });
     expect(await h.supervisor.moves.moveOptions("on-old")).toEqual({
       ok: false,
-      text: "Infinitary on Office iMac cannot move a started task yet. Update it first.",
+      text: "HeyGM on Office iMac cannot move a started task yet. Update it first.",
     });
     // Out of reach and holding none of its commits here, nothing could continue elsewhere
     // (docs/helper.md, "Moving a task off a computer that is out of reach").

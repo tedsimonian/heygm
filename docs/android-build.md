@@ -2,7 +2,7 @@
 
 The Android app lives in `android/`, a Gradle project of two modules.
 `android/kit` is a plain Kotlin module that builds and tests on any JVM without Android: the phone's wire contract, its words and the facts it reads.
-`android/app` is the Jetpack Compose app, package `com.getinfinitary.app`: whatever needs Android, such as resources, colors, Compose and the web views' assets.
+`android/app` is the Jetpack Compose app, package `com.heygm.app`: whatever needs Android, such as resources, colors, Compose and the web views' assets.
 
 ## Versions
 
@@ -23,7 +23,7 @@ All three use `PhoneScreenFixture` for their Compose rule and stand-in session.
 
 ## Tailscale
 
-The app links a Go library, `libinfinitary_tailscale.so`, that wraps Tailscale's `tsnet` at the version the desktop's `tailscale-helper` pins (`android/tailscale`; `docs/android.md`, "Tailscale in this app").
+The app links a Go library, `libheygm_tailscale.so`, that wraps Tailscale's `tsnet` at the version the desktop's `tailscale-helper` pins (`android/tailscale`; `docs/android.md`, "Tailscale in this app").
 `scripts/build-android-tailscale.sh` builds it for arm64-v8a, armeabi-v7a and x86_64 with the Go release `android/tailscale/go.mod` names and NDK 28.2.13676358, linked for 16 KB pages, which Play requires of apps targeting Android 15 and later.
 Gradle's `tailscaleLibrary` task runs the script into `android/tailscale/build/jniLibs`, which the app packs; the script keeps a folder built from the same sources, so only a change to them needs Go and the NDK:
 
@@ -44,7 +44,7 @@ Each generator's `--check`, which `pnpm check` runs, refuses an Android file out
   It also writes the app's `PhoneCardWords.generated.kt`.
 - `scripts/generate-messages.ts` writes each catalog language's `strings.xml`, `res/xml/locales_config.xml`, the kit's `PhoneMessages.generated.kt` and its fills table ("Words").
 - `scripts/generate-phone-theme.ts` writes the app's `PhoneTheme.generated.kt` and `PhoneGlanceColors.generated.kt`, the kit's `PhoneColorThemes.generated.kt`, and `launch_background` in `res/values/colors.xml` and `res/values-night/colors.xml`, which Android draws before any Kotlin runs.
-  The app's theme, `Theme.Infinitary` in `res/values/themes.xml`, gives it to the launch window and, from Android 12, to the splash screen behind the icon, in the phone's own appearance, with bar icons that read on it (`launch_light_bars`); `LaunchWindowTest` reads the theme from the installed package in each appearance.
+  The app's theme, `Theme.HeyGM` in `res/values/themes.xml`, gives it to the launch window and, from Android 12, to the splash screen behind the icon, in the phone's own appearance, with bar icons that read on it (`launch_light_bars`); `LaunchWindowTest` reads the theme from the installed package in each appearance.
 - `scripts/generate-phone-cards.ts` writes the card and panel hosts into `android/app/src/main/assets/cards/` with the card fonts.
 - `scripts/generate-phone-settings.ts` writes the Settings words bundle, `assets/SettingsWords.generated.js`.
 - `scripts/generate-phone-scene.ts` and `scripts/generate-phone-conversation.ts` write the scene's data into the app's assets and the shared fixtures into the kit's and the app's test resources.
@@ -68,7 +68,7 @@ Every message reaches Android as a string resource, compiled and checked by Andr
   a count,
   words all in Arabic,
   and what holds only a number or a time stay bare.
-  An Arabic message whose own first letter is not Arabic, such as one that opens with Infinitary's name, is led by a right-to-left mark (U+200F), so it reads right to left among written words too.
+  An Arabic message whose own first letter is not Arabic, such as one that opens with HeyGM's name, is led by a right-to-left mark (U+200F), so it reads right to left among written words too.
   Words that leave the phone, such as a quoted note, carry no such marks.
 - Words that a person,
   the first mate or the crew wrote,
@@ -91,7 +91,7 @@ Every message reaches Android as a string resource, compiled and checked by Andr
   The name is kept out of translation, so the pseudo-locales never rewrite it.
 
 The kit cannot see the app's resources, so it reads words through `PhoneWords.source`, which the app sets to `ResourceWords`; `PhoneMessageFills.generated.tsv` gives each message's fills and count in the order the format numbers them, kept out of Kotlin because a table of every message passes the JVM's limit on one method's size.
-`android/app/src/test/kotlin/com/getinfinitary/app/PhoneMessagesTest.kt` words every message in every language from the compiled resources and holds it to the catalog, reads every message bracketed under `en-XA`, and words every saved fact of the desktop's fixture as the desktop does.
+`android/app/src/test/kotlin/com/heygm/app/PhoneMessagesTest.kt` words every message in every language from the compiled resources and holds it to the catalog, reads every message bracketed under `en-XA`, and words every saved fact of the desktop's fixture as the desktop does.
 The kit reads the table by its whole resource name, since the release build's R8 moves `PhoneWords` to another package and leaves the table where it is.
 
 ## The release build check
@@ -119,14 +119,14 @@ A release runs it again on the signed bundle the bundle job keeps, in a job with
 ## Frame timing
 
 `android/benchmark` holds the app's Macrobenchmark journeys and the generator of its Baseline Profile.
-Each journey joins a disposable test home, so it needs a computer: `node scripts/phone-test-home.ts <output-json-outside-the-project>` starts one (`docs/ios.md`, "Disposable verification"), its control address answers `link` with an `infinitary://join` link, and `adb reverse` gives the emulator that link's port and the control address's port at 127.0.0.1.
+Each journey joins a disposable test home, so it needs a computer: `node scripts/phone-test-home.ts <output-json-outside-the-project>` starts one (`docs/ios.md`, "Disposable verification"), its control address answers `link` with an `heygm://join` link, and `adb reverse` gives the emulator that link's port and the control address's port at 127.0.0.1.
 The journeys read both as instrumentation arguments, `joinLink` and `control`, and skip themselves without them.
 A link joins once and `revised-scroll-card` raises its cards once, so each Gradle run takes a fresh test home and a fresh link.
-It also starts with the app uninstalled (`adb uninstall com.getinfinitary.app`): an app still joined to an earlier test home opens that home out of reach without asking to join, so the first join of a run fails unless the app asks:
+It also starts with the app uninstalled (`adb uninstall com.heygm.app`): an app still joined to an earlier test home opens that home out of reach without asking to join, so the first join of a run fails unless the app asks:
 
 ```sh
 ./gradlew :benchmark:connectedBenchmarkReleaseAndroidTest \
-  -Pandroid.testInstrumentationRunnerArguments.joinLink='infinitary://join?...' \
+  -Pandroid.testInstrumentationRunnerArguments.joinLink='heygm://join?...' \
   -Pandroid.testInstrumentationRunnerArguments.control=http://127.0.0.1:<port>
 ```
 

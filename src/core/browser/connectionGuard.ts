@@ -527,7 +527,7 @@ export async function startConnectionGuard(
 
 /**
  * The names an unpackaged run's task browsers resolve, when it names them
- * (`INFINITARY_TASK_BROWSER_HOSTS`, a JSON map of names to addresses): an
+ * (`HEYGM_TASK_BROWSER_HOSTS`, a JSON map of names to addresses): an
  * end-to-end run's stand-in for the resolver, so no page reaches a real
  * network and a name can lead wherever the run needs. The guard still
  * checks every answer, so it can only narrow what a page reaches. A

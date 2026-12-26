@@ -10,7 +10,7 @@ import { pressKey } from "./windowKeys";
  * instruction can be a direction scoped to it (INF-1054).
  */
 export async function addedProjects(page: Page) {
-  return (await page.evaluate(() => window.infinitary.repos.list())).filter(
+  return (await page.evaluate(() => window.heygm.repos.list())).filter(
     (repo) => repo.kind !== "personal",
   );
 }
@@ -80,9 +80,7 @@ export async function showSetupCard(page: Page, name: string): Promise<void> {
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).some(
-          (card) => card.title === title,
-        ),
+        (await page.evaluate(() => window.heygm.cards.list())).some((card) => card.title === title),
       { timeout: 30_000 },
     )
     .toBe(true);
@@ -122,6 +120,6 @@ export function taskWorktrees(repoDir: string): string[] {
 
 /** The branch a task's record names, the one its start made: empty before it starts. */
 export async function taskBranch(page: Page, taskId: string): Promise<string> {
-  const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+  const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), taskId);
   return detail?.repo?.branch ?? "";
 }

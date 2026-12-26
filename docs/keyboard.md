@@ -232,9 +232,9 @@ The app's own Tasks panel is an ordinary panel folder (`docs/ui-plugins.md`, "Th
 | `panel:now/board-asks`, Show your asks | the board, its Your asks view shown with focus on its first line | none: chosen by name (messages, requests and asked find it too) |
 | `panel:now/board-dropped`, Show dropped tasks | the board, its Dropped · 7d list shown with focus on its rows | none: chosen by name |
 | `panel:now/board-move`, Move the selected task | the board, the selected tile's ⋯ menu open with focus on its first entry | none: chosen by name |
-| `panel:now/collapse-parts`, Collapse all parts | asks the panel to collapse every task with parts listed under it (`.claude/skills/infinitary-design/components/now/NowPanel.prompt.md`, "Parts"); focus on a hidden part goes to its task's row | none: chosen by name (fold, subtasks, children and hide find it too) |
+| `panel:now/collapse-parts`, Collapse all parts | asks the panel to collapse every task with parts listed under it (`.claude/skills/heygm-design/components/now/NowPanel.prompt.md`, "Parts"); focus on a hidden part goes to its task's row | none: chosen by name (fold, subtasks, children and hide find it too) |
 | `panel:now/expand-parts`, Expand all parts | asks the panel to expand every collapsed task | none: chosen by name (unfold, subtasks, children and show find it too) |
-| `panel:now/tag-filter`, Filter tasks by tag | asks the panel to open its search with focus on the tag row (`.claude/skills/infinitary-design/components/now/NowPanel.prompt.md`, "Tags"); while no tag row shows it refuses, saying why | none: chosen by name (tags and label find it too) |
+| `panel:now/tag-filter`, Filter tasks by tag | asks the panel to open its search with focus on the tag row (`.claude/skills/heygm-design/components/now/NowPanel.prompt.md`, "Tags"); while no tag row shows it refuses, saying why | none: chosen by name (tags and label find it too) |
 | `panel:now/group`, Group tasks | presses the header's Group tasks: its menu opens with focus on the current choice, By status, By tag or By priority | none: chosen by name (sort, tags and order find it too) |
 | `panel:now/board-tags`, Show tasks by tag | the board, its By tag view shown with focus on its rows; while no tags apply it refuses, saying why | none: chosen by name (tags and label find it too) |
 
@@ -280,14 +280,14 @@ because right Alt types accented letters on many keyboards there.
 
 A scope says where a command works, and the listener that hears a key says where it was pressed (`KeyContext`):
 
-- `window`: anywhere in the focused Infinitary window, card and panel frames included.
+- `window`: anywhere in the focused HeyGM window, card and panel frames included.
   `followWindowCommands` hears these keys in the main process through `before-input-event`, before the page or any frame: Chromium hands the window a key typed into any of its frames, a sandboxed card's or a panel's served at a host of its own, before that frame sees it.
   A window command's key is the window's, held or not: `followWindowCommands` cancels it, so neither the page, a frame nor the menu sees it, and the command runs once.
   A held key runs the command again only when it repeats; otherwise the repeats are cancelled and run nothing.
 - `message-field`: in the main message or a card's reply; `ComposerField` hears these, told by its host which field it is (`messageField`).
 - `main-message`: in the main message only.
 
-App-wide means the focused Infinitary window and nothing else: the app watches no keys while another app is active.
+App-wide means the focused HeyGM window and nothing else: the app watches no keys while another app is active.
 Its system-wide shortcuts are the card overlay's,
 on a Mac and on Windows,
 registered with the system only while a person has turned it on in Settings → Keyboard (`docs/card-overlay.md`),
@@ -422,7 +422,7 @@ The main process's own commands, the size keys, are never refused by the page.
   It refuses where this window is the first mate's own, or the first mate there does not answer its update from here.
 - `whats-new.show`, Show what's new, goes home and asks the core's What's new door for the newest release note that listed changes: an open note comes to the front of the stack, a closed one comes back read-only (`showReleaseNote`, `docs/release-notes.md` "Reading a note again").
   It works from Settings too, and refuses until a note was shown ("No release notes yet").
-  The Help menu's What’s New in Infinitary tells the page the same command.
+  The Help menu's What’s New in HeyGM tells the page the same command.
 - `feedback.start`, Send feedback, goes home and starts `/feedback ` in the main message box with the caret after it, for the person's words (`docs/feedback.md`).
   It refuses, as Go to the main message does, while the box is held.
   The Help menu's Send Feedback… tells the page the same command.
@@ -442,7 +442,6 @@ The main process's own commands, the size keys, are never refused by the page.
 - `settings.integrations`, Open Integrations, opens Settings at its Integrations tab with focus on its first row's chevron, or on its first chip while nothing is connected; it works from Settings too (`docs/integrations.md`).
 - `secrets.move`, Move secrets from another tool, goes home and starts the ask to move secrets from another tool in the message box, for the person to name the tool, as Settings → Secrets' Move from another tool does (`docs/secrets.md`, "Bringing secrets from another tool").
   It is offered only where Secrets is, and refuses while the message box takes no words or, on a window that controls another computer, while that computer needs an update for Secrets.
-- `projects.move-from-firstmate`, Migrate a kunchenguid/firstmate setup (no default key), opens the folder picker on the first mate's own computer and goes home with the migration ask and chosen folder path drafted in the message box without sending (or drafts the words alone in a view), as Settings → Projects' Migrate a kunchenguid/firstmate setup button does (`startFirstmateMove`, `docs/from-firstmate.md`).
   It refuses while the message box takes no words.
 - Open Keyboard settings, Open Usage, Open Automation and Open Integrations put focus there once the tab draws it, which a window that paints late does many frames after the command (`openSettingsAt`).
   Focus a person has moved into the tab by then stays where they put it (INF-963).
@@ -645,7 +644,7 @@ The task record's body is a page of its own, which the window's label cannot rea
   its "@handle's pull request" chip,
   its label naming the author and host and that none of the captain's sign-ins there opened it (`docs/delivery-rigor.md`,
   "Someone else's pull request").
-- A card's button that opens a place in Settings: the place, such as Settings › Integrations › Infinitary command (`src/renderer/src/settings/placeWords.ts`).
+- A card's button that opens a place in Settings: the place, such as Settings › Integrations › HeyGM command (`src/renderer/src/settings/placeWords.ts`).
 - A panel's status mark, named by its most urgent line; Enter or Space opens its details, and Esc closes them with focus back on the mark (`docs/personal-panels.md`, "The status mark").
 
 A dot inside a control, or one whose words are already written beside it, stays out of the Tab order: an Activity line's kind dot is such a dot, because the line's own words say what its color does, so it shows nothing on rest.
@@ -789,7 +788,7 @@ every step goes round past either end,
 since the phone's choices hold no keyboard focus to rest on,
 and ⌘J and ⇧⌘J from a keyboard give the body focus so its bridge's keys answer the question.
 The Android app draws the same stepper (`CardAnswers.kt`, `docs/android.md` "Home"), with Ctrl+J and Ctrl+Shift+J, or the Meta key in their place, from a hardware keyboard.
-The phone asks through its card page's `question` (`ios/Infinitary/CardRuntime/cardHost.ts`), and the card's one scroller brings the question's box into view, as it does a body's own Enter or Shift+Enter.
+The phone asks through its card page's `question` (`ios/HeyGM/CardRuntime/cardHost.ts`), and the card's one scroller brings the question's box into view, as it does a body's own Enter or Shift+Enter.
 A question's radio and checkbox options are not typing ("Keys used when not typing"), so a digit there would reach a person's own bare digit key; the bridge takes the digit first when it names one of the question's options, and the body's key is then its own, while a digit past the last option still reaches the person's key.
 
 ## Finding in the shown card
@@ -899,7 +898,7 @@ Select a new result or change the query to continue.
 
 With any words typed, the same search lists matching Settings rows under **Settings**, after the open cards (`settingSearchRows.ts`).
 They are the rows the shared list names (`src/shared/settingsPlaces.ts`), in Settings' own order, each with its title and its section on a second line.
-Each word can match the title, the section's name or the other words the list gives a row whose title lacks them, such as inbox for Infinitary command; in another language the English title, section and words find it too.
+Each word can match the title, the section's name or the other words the list gives a row whose title lacks them, such as inbox for HeyGM command; in another language the English title, section and words find it too.
 A row this window does not draw is not listed:
 Show in dock off a Mac,
 Window wash where the window cannot be the system's material,
@@ -910,7 +909,7 @@ Pause when you’re away where presence is not watched,
 Show in dock on a computer that controls another,
 and Start at login and Your panels on a view of a first mate without `home-settings` (`drawnOn`),
 nor a row of a section the window does not show or that waits for an update on the first mate's computer.
-A row Settings draws only while something it reads holds, such as Delete Infinitary Inbox notes once the inbox is on, the update channel where a choice is offered, or the cards overlay where this computer supports it, is never listed, since no window knows that before Settings draws.
+A row Settings draws only while something it reads holds, such as Delete HeyGM Inbox notes once the inbox is on, the update channel where a choice is offered, or the cards overlay where this computer supports it, is never listed, since no window knows that before Settings draws.
 Enter or a click closes search and opens Settings at that row as a card's Settings button does: in view, its control ringed and the row marked (`settingsPlaceState`, `docs/card-authoring.md`, "Actions and effects"); turning the control stays the person's own press.
 **Find a setting** opens the same dialog as **Search settings**, with every listed row and nothing else before you type, as Go to a card opens it on cards alone; it has no default key.
 While it is open its keys reach nothing underneath, and the window's other commands refuse ("Command search is open").
@@ -987,7 +986,7 @@ It also holds tmux's prefix (`prefix`) once a person changed it from ⌃B, kept 
 A saved `version: 1` value, from before presets, reads as Legacy with its changes; nothing saved reads as a new profile's preset.
 An updated profile's first launch saves an empty `version: 1` value when it has none (the last migration in `src/core/storage/migrations.ts`, which a new profile's fresh database skips), so it reads as Legacy too.
 Saving a command's preset keys is no change at all.
-An id this version does not know is kept as saved, listed under the commands as "Not in this version of Infinitary", runs nothing, and survives Reset all, so a downgrade and an upgrade lose nothing.
+An id this version does not know is kept as saved, listed under the commands as "Not in this version of HeyGM", runs nothing, and survives Reset all, so a downgrade and an upgrade lose nothing.
 A saved value that cannot be read is Legacy's keys, said so above the list, and stays as it was until the next change saves over it.
 
 The keys belong to the Mac whose keyboard pressed them.
@@ -1044,15 +1043,15 @@ The first mate reads it too, through its `keyboard.keys` read (`src/core/pi/appR
 
 A desktop with no menu bar (Linux) has no app menu: `src/main/app.ts` sets none, so no window carries Electron's default menu or its keys, and what the menu holds is reached elsewhere - Settings by its gear and Ctrl+,, Keyboard settings, Reset all keys and What's new in Settings and command search, and Quit and closing the window by Ctrl+Q and Ctrl+W ("Keys on each system").
 On a Mac, `installAppMenu` builds Electron's menu again at every install: the View menu's zoom items run the size commands, and after About the app menu has Check for Updates…, then Settings…, Keyboard Settings… and Reset All Keys…, in the platform's title case.
-Electron words the app menu's title, About, Hide and Quit with `app.name`, the package's lowercase name, so every Mac process that may show a menu, the window or a run macOS brings forward, first puts the bundle's name there (`nameAppMenu`): About Infinitary, Hide Infinitary and Quit Infinitary, or Infinitary Dev for a development build.
+Electron words the app menu's title, About, Hide and Quit with `app.name`, the package's lowercase name, so every Mac process that may show a menu, the window or a run macOS brings forward, first puts the bundle's name there (`nameAppMenu`): About HeyGM, Hide HeyGM and Quit HeyGM, or HeyGM Dev for a development build.
 Check for Updates… runs `updates.check` and is greyed out on a copy that cannot check, one whose installation the app could not confirm (`checksUpdates`, read once from `inf:update:status`).
 On a window that controls another computer, it runs the same command, which checks the first mate's computer.
-Electron's own menu has no Help menu, so the app adds one (`role: "help"`, where the Mac puts its menu search) holding What’s New in Infinitary, which runs `whats-new.show`, and Send Feedback…, which runs `feedback.start`; What’s New is greyed out until a release note was shown, and the menu is built again when the core pushes the first one (`inf:release-notes`).
+Electron's own menu has no Help menu, so the app adds one (`role: "help"`, where the Mac puts its menu search) holding What’s New in HeyGM, which runs `whats-new.show`, and Send Feedback…, which runs `feedback.start`; What’s New is greyed out until a release note was shown, and the menu is built again when the core pushes the first one (`inf:release-notes`).
 Each shows its command's first single key from the installed map; the window takes a command's key before the menu does, so an accelerator only shows it.
 Keyboard Settings…, Reset All Keys… and What’s New stay whatever keys a person removes; Reset All Keys… asks first, naming the chosen preset (`resetAllKeysAfterAsking`).
 Quit, close the window and the editing items keep the platform's own.
 The release omits Reload, Force Reload and Toggle Developer Tools, and its main windows disable developer tools.
-This follows `packagedFlavor`, not `app.isPackaged` alone: unpackaged development runs and packages stamped `infinitaryBuildFlavor: "dev"` (or the older `fm3000BuildFlavor`) keep all three items and developer tools.
+This follows `packagedFlavor`, not `app.isPackaged` alone: unpackaged development runs and packages stamped `heygmBuildFlavor: "dev"` (or the older `fm3000BuildFlavor`) keep all three items and developer tools.
 In every build, `followRendererRecovery` reloads a crashed main page (crash, out-of-memory or abnormal exit) at most once per minute, measured with a monotonic clock.
 A second crash within that minute stays stopped rather than looping; deliberate exits and failed launches do not trigger recovery.
 Recovery restarts the page and loses unsent reply drafts, but keeps a card's picks, the core and saved state running.
@@ -1073,7 +1072,6 @@ A hint shows a command's first key as its system draws it (`keyHint`, `chordLabe
 Command search shows it on every row, and every control that does what a command does names that command's current key, so a person learns the key from the control.
 An icon button or a tab shows it after its words in the label the app draws on rest, and names every key in `aria-keyshortcuts` (`commandKeys`, `useCommandKeys`): the Settings gear (`settings.open`), the card pager's arrows (`cards.previous`, `cards.next`), the card corner's Maximize or Restore card (`cards.maximize`) and Put aside (`cards.minimize`, or `cards.minimize-all` while ⌥ is held), the reply row's Point at (`cards.point-at`), the thread's Collapse thread and the folded docks' Show panels (`cards.thread`; the thread's latest line names the key in `aria-keyshortcuts` alone), the revert icon beside the newest message (`message.take-back`), the project pill (`project-focus.open`) and its Show all projects (`project-focus.clear`), the top line's first mate switcher (`first-mates.open`, as its title and `aria-keyshortcuts`), the Update button (`updates.show`), the ambient sound button (`ambient.toggle`), a task card's tabs (`cards.show-info`, `cards.show-timeline`, `cards.show-cards`, `cards.show-files`, `cards.show-activity`, `cards.show-crewmate`, and `cards.show-browser` on the first page's tab), Settings' tabs (`settings.keyboard`, `settings.panels`, `settings.runbooks`, `settings.usage`, `settings.automation`, `settings.integrations`, which draw a label only once their command has a key), and a panel's header buttons (`panel:<panel>/<command>`), the Tasks panel's Search tasks (⇧⌘F) and Open task board (⌘B) among them, and the Automation panel's Open Automation (`settings.automation`, which the panel declares no command for).
 The first mate's reply line above the message box, and a card round's name there, names Open the conversation's key (`firstmate.reply`) after its words when they are cut short, else after the command's own words.
-A text button shows the key inside itself after its words, the label moved left to make most of the room and the button six pixels wider (`Button`'s `keys`): a card's footer choices (`cards.choice-1` to `cards.choice-4`), an answer's Done (`cards.done`), the record's Move to a computer (`task.move-computer`) and Close as done (`task.close-done`), Take or Return control (`browser.control`), Update later and Check for updates (`updates.later`, `updates.check`), Open your runbooks folder (`runbooks.open-folder`), Settings → Projects' Migrate a kunchenguid/firstmate setup (`projects.move-from-firstmate`), Settings → Secrets' Move from another tool (`secrets.move`), Settings → Automation's Pause all (`automation.pause-all`), Subscriptions' Refresh (`allowance.recheck`) and the crew ring's Previous and Next computers (`computers.previous`, `computers.next`); Usage's Tokens and Dollars choice draws it after its pills (`usage.unit`, `GroupedPills`' `keys`).
 The empty reply field shows Go to the card's reply at its far end until it has focus or words.
 A panel's own page shows its commands' keys from `PanelProps.keys` the same ways: the task board's empty Find shows Find on task board's key at its far end until it has focus or words, its Backlog, Done · 7d and Dropped show Show the backlog's, Show done tasks' and Show dropped tasks' inside them after their counts, and a tile's ⋯ names Move the selected task's in its label (`RowMenu`'s `keys`).
 Each names the key in `aria-keyshortcuts` and hides the drawn key from the accessible name.
@@ -1165,7 +1163,7 @@ Keyboard settings automatically records a bare key with this place, and shows "W
 A saved key held with ⌘, ⌃ or ⌥, or a function key, has Only when not typing in its row's ⋯ menu, outside the recorder so the menu's own keys reach it normally.
 A key without Command or Control may bind a close-risk command, including card answer 1–4, Done and Decline.
 When recording a key without Command or Control for one of these commands, Keyboard settings shows the non-blocking warning "One press of this key can answer or close a card.
-This can also happen while typing inside a card if Infinitary does not recognize its text field." while keeping the normal verdict and valid save controls available.
+This can also happen while typing inside a card if HeyGM does not recognize its text field." while keeping the normal verdict and valid save controls available.
 The warning adds no confirmation when the command runs, and previously saved function keys remain active without blocking unrelated key changes.
 Command+1 through Command+4 remain the default answer keys.
 Space, Enter, Tab, Escape and the arrows keep their existing jobs.

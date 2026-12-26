@@ -73,11 +73,11 @@ test.afterEach(async () => {
       test.info().outputPath("diagnostic-state.json"),
       JSON.stringify(
         await launched.page.evaluate(async () => ({
-          board: await window.infinitary.tasks.board(),
-          slots: await window.infinitary.models.slots(),
-          accounts: await window.infinitary.accounts.list(),
-          custom: await window.infinitary.accounts.custom.list(),
-          events: await window.infinitary.feed.recent(),
+          board: await window.heygm.tasks.board(),
+          slots: await window.heygm.models.slots(),
+          accounts: await window.heygm.accounts.list(),
+          custom: await window.heygm.accounts.custom.list(),
+          events: await window.heygm.feed.recent(),
         })),
         null,
         2,
@@ -158,7 +158,7 @@ test("first setup reads a named loopback site's models, takes its /v1 address in
       "GET /v1/models",
       "POST /v1/chat/completions",
     ]);
-    const connections = await page.evaluate(() => window.infinitary.accounts.custom.list());
+    const connections = await page.evaluate(() => window.heygm.accounts.custom.list());
     expect(connections).toHaveLength(1);
     expect(connections[0]).toMatchObject({
       baseUrl: `http://${hostname}:${port}/v1`,
@@ -277,7 +277,7 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
     ]);
     await f.savePaused.click();
     await expect(f.form).toHaveCount(0);
-    const accountsBefore = await page.evaluate(() => window.infinitary.accounts.list());
+    const accountsBefore = await page.evaluate(() => window.heygm.accounts.list());
     expect(accountsBefore).toHaveLength(1);
     const account = accountsBefore[0];
     if (!account) throw new Error("Missing paused account");
@@ -340,18 +340,18 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
       `${new URL(api.baseUrl).pathname}/models`,
     ]);
     expect(
-      (await page.evaluate(() => window.infinitary.accounts.custom.list()))[0]?.models[0],
+      (await page.evaluate(() => window.heygm.accounts.custom.list()))[0]?.models[0],
     ).toMatchObject({
       checked: true,
       name: "Operator",
       providerName: "baseten",
       cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
     });
-    expect((await page.evaluate(() => window.infinitary.app.firstRun())).gateOpen).toBe(true);
-    expect(await page.evaluate(() => window.infinitary.settings.getFirstmateModel())).toBeNull();
+    expect((await page.evaluate(() => window.heygm.app.firstRun())).gateOpen).toBe(true);
+    expect(await page.evaluate(() => window.heygm.settings.getFirstmateModel())).toBeNull();
     await block.firstmate("operator-model").check();
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.app.firstRun())).gateOpen)
+      .poll(async () => (await page.evaluate(() => window.heygm.app.firstRun())).gateOpen)
       .toBe(false);
     await expect(page.locator('[data-setting="firstmate-model"] select')).toHaveValue(
       `${account.providerId}/operator-model`,
@@ -373,15 +373,14 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.cards.list())).some(
+          (await page.evaluate(() => window.heygm.cards.list())).some(
             (card) => card.title === MOCK_ANSWER_TITLE,
           ),
         { timeout: 30000 },
       )
       .toBe(true);
     expect(
-      (await page.evaluate(() => window.infinitary.accounts.custom.list()))[0]?.models[0]
-        ?.readsPictures,
+      (await page.evaluate(() => window.heygm.accounts.custom.list()))[0]?.models[0]?.readsPictures,
     ).toBe(true);
     expect(
       api.requests.some(({ body }) => JSON.stringify(body).includes(PASTE_PICTURE_PNG_BASE64)),
@@ -399,10 +398,10 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
     await expect
       .poll(
         async () => {
-          const board = await page.evaluate(() => window.infinitary.tasks.board());
+          const board = await page.evaluate(() => window.heygm.tasks.board());
           const task = board.tasks.find((entry) => entry.title === "custom API evidence task");
           if (!task) return null;
-          return (await page.evaluate((id) => window.infinitary.tasks.detail(id), task.id)).outcome;
+          return (await page.evaluate((id) => window.heygm.tasks.detail(id), task.id)).outcome;
         },
         { timeout: 30000 },
       )
@@ -435,7 +434,7 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
         }),
       )
       .toBe(true);
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.heygm.tasks.board());
     const task = board.tasks.find((entry) => entry.title === "custom API evidence task");
     expect(task?.model).toBe(`${account.providerId}/operator-model`);
     if (!task) throw new Error("The custom crew task is missing");
@@ -487,7 +486,7 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
         expect(request.body).not.toHaveProperty(field);
       if (protocol === "openai-responses") expect(request.body.store).toBe(false);
     }
-    const saved = await page.evaluate(() => window.infinitary.accounts.custom.list());
+    const saved = await page.evaluate(() => window.heygm.accounts.custom.list());
     writeFileSync(
       test.info().outputPath(`${protocol}-wire.json`),
       JSON.stringify(api.requests, null, 2),
@@ -496,10 +495,10 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
       test.info().outputPath(`${protocol}-state.json`),
       JSON.stringify(
         {
-          accounts: await page.evaluate(() => window.infinitary.accounts.list()),
+          accounts: await page.evaluate(() => window.heygm.accounts.list()),
           custom: saved,
           task,
-          firstRun: await page.evaluate(() => window.infinitary.app.firstRun()),
+          firstRun: await page.evaluate(() => window.heygm.app.firstRun()),
         },
         null,
         2,
@@ -623,7 +622,7 @@ test("the server's model list supplies model names and limits nobody typed", asy
   await expect(f.choose).toBeVisible();
   await f.choose.getByRole("button", { name: "Choose later" }).click();
   await expect(f.form).toHaveCount(0);
-  const saved = await page.evaluate(() => window.infinitary.accounts.custom.list());
+  const saved = await page.evaluate(() => window.heygm.accounts.custom.list());
   expect(saved.map((view) => view.models)).toEqual([
     [
       expect.objectContaining({ id: "unlisted-limits", context: 64000, output: 8000 }),
@@ -708,7 +707,7 @@ test("a connection from the connection file is approved with this computer's own
   expect(api.requests.length).toBeGreaterThan(0);
   expect(api.requests.every((request) => request.scheme === "Bearer")).toBe(true);
   expect(api.requests.every((request) => request.org === "synthetic-org")).toBe(true);
-  const [saved] = await page.evaluate(() => window.infinitary.accounts.custom.list());
+  const [saved] = await page.evaluate(() => window.heygm.accounts.custom.list());
   expect(saved).toMatchObject({
     label: "Team gateway",
     file: { name: "team-gateway", state: "current" },
@@ -800,7 +799,7 @@ test("a size the connection file leaves out is typed on this computer when it ap
   await f.key.fill("synthetic-file-key");
   await page.screenshot({ path: test.info().outputPath("custom-file-typed-size.png") });
   expect(await saveCustomApi(page)).toBe("saved");
-  const [saved] = await page.evaluate(() => window.infinitary.accounts.custom.list());
+  const [saved] = await page.evaluate(() => window.heygm.accounts.custom.list());
   expect(saved).toMatchObject({
     file: { name: "local-server", state: "current" },
     models: [{ id: "operator-model", context: 65536, output: 4096, checked: true }],
@@ -901,9 +900,9 @@ test("a name DNS answers with a reserved address is refused naming the answers, 
   await expect(f.sendsTo).toContainText(CUSTOM_EXCEPTION_WORDS.line);
   expect(await saveCustomApi(page)).toBe("saved");
   expect(api.requests[0]?.path).toBe(`${new URL(api.baseUrl).pathname}/models`);
-  const saved = await page.evaluate(() => window.infinitary.accounts.custom.list());
+  const saved = await page.evaluate(() => window.heygm.accounts.custom.list());
   expect(saved).toMatchObject([{ baseUrl: address, mode: "public", addressException: true }]);
-  const accounts = await page.evaluate(() => window.infinitary.accounts.list());
+  const accounts = await page.evaluate(() => window.heygm.accounts.list());
   const account = accounts[0];
   if (!account) throw new Error("Missing account");
   const block = customApiBlock(page, account.id);
@@ -1113,17 +1112,17 @@ for (const mode of [
       await f.form.getByLabel(/I approve these certificates/).check();
     }
     expect(await saveCustomApi(page)).toBe("saved");
-    const accounts = await page.evaluate(() => window.infinitary.accounts.list());
+    const accounts = await page.evaluate(() => window.heygm.accounts.list());
     const account = accounts[0];
     if (!account) throw new Error("Missing account");
     const block = customApiBlock(page, account.id);
     if (plainHttp) await expect(block.unencrypted).toBeVisible();
     await page.screenshot({ path: test.info().outputPath(`custom-${mode}-selected.png`) });
     await placeOnBoard(page, "operator-model", "medium");
-    expect((await page.evaluate(() => window.infinitary.app.firstRun())).gateOpen).toBe(true);
+    expect((await page.evaluate(() => window.heygm.app.firstRun())).gateOpen).toBe(true);
     await block.firstmate("operator-model").check();
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.app.firstRun())).gateOpen)
+      .poll(async () => (await page.evaluate(() => window.heygm.app.firstRun())).gateOpen)
       .toBe(false);
     await page.keyboard.press("Escape");
     const prompt = promptInput(page);
@@ -1138,7 +1137,7 @@ for (const mode of [
     await prompt.press("Enter");
     await expect
       .poll(async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).some(
+        (await page.evaluate(() => window.heygm.cards.list())).some(
           (card) => card.title === MOCK_ANSWER_TITLE,
         ),
       )
@@ -1149,10 +1148,10 @@ for (const mode of [
     await expect
       .poll(
         async () => {
-          const board = await page.evaluate(() => window.infinitary.tasks.board());
+          const board = await page.evaluate(() => window.heygm.tasks.board());
           const task = board.tasks.find((entry) => entry.title === "HTTPS evidence task");
           return task
-            ? (await page.evaluate((id) => window.infinitary.tasks.detail(id), task.id)).outcome
+            ? (await page.evaluate((id) => window.heygm.tasks.detail(id), task.id)).outcome
             : null;
         },
         { timeout: 30000 },
@@ -1163,7 +1162,7 @@ for (const mode of [
       expect(api.requests.length).toBeGreaterThan(0);
       // The secret header never comes back to the window.
       expect(
-        JSON.stringify(await page.evaluate(() => window.infinitary.accounts.custom.list())),
+        JSON.stringify(await page.evaluate(() => window.heygm.accounts.custom.list())),
       ).not.toContain(headerCredential);
     }
     for (const request of api.requests) {
@@ -1189,7 +1188,7 @@ for (const mode of [
               : "normally trusted HTTPS peer connector fixture; original TLS options asserted",
           baseUrl,
           wire: api.requests,
-          state: await page.evaluate(() => window.infinitary.accounts.custom.list()),
+          state: await page.evaluate(() => window.heygm.accounts.custom.list()),
         },
         null,
         2,

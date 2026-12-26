@@ -39,7 +39,7 @@ export type SourceAnswerSeams = {
 };
 
 /**
- * Answers `/infinitary-source` (docs/devices.md, "Matching the home's
+ * Answers `/heygm-source` (docs/devices.md, "Matching the home's
  * build"): the committed tree of the commit this home runs from source, as
  * one gzipped tar, to a computer that runs work already on the list, proven
  * by its key in TLS as `/firstmate` admits it.

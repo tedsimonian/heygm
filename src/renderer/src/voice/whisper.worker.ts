@@ -38,7 +38,7 @@ onnxWasm.wasmPaths = { wasm: asyncifyWasmUrl, mjs: asyncifyMjsUrl };
 
 /**
  * The weights live under `app-model://` only after a real download.
- * `INFINITARY_VOICE_MODEL_READY` makes the UI ready without those files, and
+ * `HEYGM_VOICE_MODEL_READY` makes the UI ready without those files, and
  * `pipeline()` asks for a WebGPU device before it notices they are missing.
  * Under a parallel Electron suite that device request has crashed the
  * renderer (phase1-shell, right-alt release, "Target crashed"). A 404 here

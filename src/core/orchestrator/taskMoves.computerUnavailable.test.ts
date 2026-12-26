@@ -144,7 +144,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     );
     // The Mac mini is back and its copy was kept: its crewmate is told once.
     const [copy] = record().shape?.away_copies ?? [];
-    const kept = { sha: "a".repeat(40), ref: `refs/infinitary/away-copy/${h.taskId}/1`, at: 1 };
+    const kept = { sha: "a".repeat(40), ref: `refs/heygm/away-copy/${h.taskId}/1`, at: 1 };
     h.tasks.placement.setAwayCopies(h.taskId, [{ ...(copy as AwayCopy), kept }]);
     h.supervisor.moves.tellAwayCopies(h.taskId);
     h.supervisor.moves.tellAwayCopies(h.taskId);
@@ -225,7 +225,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     h.reach.mini = false;
     const cwd = join(h.paths.worktreesDir, h.taskId);
     await git(h.repo.path, ["worktree", "add", "--quiet", cwd, h.branch]);
-    // Infinitary stopped while the work moved here.
+    // HeyGM stopped while the work moved here.
     h.tasks.placement.setComputerMove(h.taskId, {
       from: MINI,
       to: RUNS_ON_THIS_MAC,

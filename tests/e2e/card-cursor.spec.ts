@@ -23,7 +23,7 @@ const COMMENT = "Keep this cadence";
 
 test("card cursor moves, selects and annotates words, then answers two questions by keys", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-card-cursor-");
+  const userDataDir = scratchDir("heygm-card-cursor-");
   const db = openDatabase(userDataDir);
   try {
     new CardStore(db).upsert({

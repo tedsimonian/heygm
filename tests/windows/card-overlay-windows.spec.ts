@@ -56,7 +56,7 @@ import { removalEntries, screenshot, uninstallerOf } from "./windowsMachine";
  * through user32, so the check sees what a person at this PC would.
  */
 
-const evidence = process.env.INFINITARY_INSTALLED_EVIDENCE;
+const evidence = process.env.HEYGM_INSTALLED_EVIDENCE;
 const KEY = chordLabel(CARD_OVERLAY_DEFAULT_KEY, "ctrl");
 const MUTE_KEY = chordLabel(CALL_MUTE_DEFAULT_KEY, "ctrl");
 const WINDOWS = SYSTEM_WORDS.windows;
@@ -145,15 +145,15 @@ test("on Windows the card overlay's key opens the waiting card over a borderless
   test.setTimeout(20 * 60_000);
   const [entry] = removalEntries();
   if (!entry) throw new Error("The app is not installed");
-  const executable = join(dirname(uninstallerOf(entry)), "Infinitary.exe");
-  process.env.INFINITARY_INSTALLED_APP = executable;
+  const executable = join(dirname(uninstallerOf(entry)), "HeyGM.exe");
+  process.env.HEYGM_INSTALLED_APP = executable;
 
   const app = await launchInstalled({ scenarios: [overlayCards] });
   let game: StandInGame | undefined;
   const appPid = app.process.pid ?? 0;
   try {
     const { page } = app;
-    expect((await page.evaluate(() => window.infinitary.app.healthcheck())).platform).toBe("win32");
+    expect((await page.evaluate(() => window.heygm.app.healthcheck())).platform).toBe("win32");
     // The app starts listening for devices as it launches, and Windows would ask about it then.
     expectNoFirewallQuestion(15);
     const row = page.locator('[data-setting="keyboard-card-overlay"]');
@@ -203,16 +203,16 @@ test("on Windows the card overlay's key opens the waiting card over a borderless
       if (file) await row.screenshot({ path: file });
       if (evidence) {
         // The release note's picture pair: the row as a Windows copy draws it, in both themes.
-        const saved = await page.evaluate(() => window.infinitary.settings.getAppearance());
+        const saved = await page.evaluate(() => window.heygm.settings.getAppearance());
         await heroShotShowing(
           page,
           { region: row, name: "card-overlay-windows", dir: evidence },
           async (theme) => {
             const next = theme ?? saved.theme;
-            await page.evaluate(
-              (appearance) => window.infinitary.settings.setAppearance(appearance),
-              { ...saved, theme: next },
-            );
+            await page.evaluate((appearance) => window.heygm.settings.setAppearance(appearance), {
+              ...saved,
+              theme: next,
+            });
             await expect.poll(() => page.evaluate(() => document.body.dataset.theme)).toBe(next);
           },
         );
@@ -255,8 +255,8 @@ test("on Windows the card overlay's key opens the waiting card over a borderless
         );
         // The row's own ask to the main process, since no press can carry a held key to it.
         const asked = await page.evaluate(async () => {
-          const { on, key } = await window.infinitary.cardOverlay.settings();
-          return window.infinitary.cardOverlay.set({
+          const { on, key } = await window.heygm.cardOverlay.settings();
+          return window.heygm.cardOverlay.set({
             on,
             key,
             muteKey: { key: "k", ctrl: true, shift: true },
@@ -317,7 +317,7 @@ test("on Windows the card overlay's key opens the waiting card over a borderless
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.cards.list())).some(
+            (await page.evaluate(() => window.heygm.cards.list())).some(
               (card) => card.title === OVERLAY_CARD_TITLE,
             ),
           { timeout: 120_000 },
@@ -429,7 +429,7 @@ test("on Windows the card overlay's key opens the waiting card over a borderless
     });
 
     await test.step("Call in the panel with no live voice model says to pick one in the window, and opens no window", async () => {
-      // INF-15581's approved plan: nothing the overlay does brings Infinitary's window over the game.
+      // INF-15581's approved plan: nothing the overlay does brings HeyGM's window over the game.
       const panel = shownPanel as DeskWindow;
       const overlay = await overlayPage(app);
       const call = overlay.locator("[data-call-start]");

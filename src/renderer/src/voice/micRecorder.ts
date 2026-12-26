@@ -84,7 +84,7 @@ export class MicRecorder {
       source.connect(analyser);
       this.analyser = analyser;
 
-      const node = new AudioWorkletNode(ctx, "infinitary-capture", {
+      const node = new AudioWorkletNode(ctx, "heygm-capture", {
         numberOfInputs: 1,
         numberOfOutputs: 1,
         channelCount: 1,

@@ -157,7 +157,7 @@ describe("reviewed contributor changes", () => {
     },
   );
   // The captain's words: "when we reply to outside contributors, we should
-  // always disclose this is made by an infinitary crewmate". A merge that
+  // always disclose this is made by an heygm crewmate". A merge that
   // finds the pull request past its published story republishes the comment,
   // and that rebuilt comment still opens with the project's line.
   it.each(["ordinary", "numbered"] as const)(
@@ -192,14 +192,12 @@ describe("reviewed contributor changes", () => {
   it("a project's own saved line replaces the default in the posted review comment", async () => {
     const own = "_Reviewed with help from an AI crewmate._";
     const { comment } = await publishedForkStory(own);
-    expect(comment()).toContain(`<!-- infinitary-story:ab12cd34:start -->\n\n${own}\n\n# `);
+    expect(comment()).toContain(`<!-- heygm-story:ab12cd34:start -->\n\n${own}\n\n# `);
     expect(comment()).not.toContain(DEFAULT_CONTRIBUTOR_DISCLOSURE);
   });
   it("a project with the disclosure turned off posts its review comment with no line", async () => {
     const { comment } = await publishedForkStory("");
-    expect(comment()).toContain(
-      "<!-- infinitary-story:ab12cd34:start -->\n\n# fix: correct the typo",
-    );
+    expect(comment()).toContain("<!-- heygm-story:ab12cd34:start -->\n\n# fix: correct the typo");
     expect(comment()).not.toContain(DEFAULT_CONTRIBUTOR_DISCLOSURE);
   });
   // Accepted naming boundary: fork merge paths add no conventional-title wording rule.

@@ -1,6 +1,6 @@
 ---
 title: Proyectos
-description: Cómo agregar un proyecto a Infinitary, reunir varios repositorios en uno, darle etiquetas, centrar la ventana en uno, elegir cómo se fusionan sus cambios y quitarlo.
+description: Cómo agregar un proyecto a HeyGM, reunir varios repositorios en uno, darle etiquetas, centrar la ventana en uno, elegir cómo se fusionan sus cambios y quitarlo.
 ---
 
 Un proyecto es aquello en lo que trabaja tu tripulación: un repositorio, o varios que van juntos, como una app y su servicio.
@@ -23,15 +23,14 @@ Puedes agregar un proyecto de dos formas.
 
 1. **Carpeta en esta computadora** agrega una carpeta que ya tienes en la computadora donde vive tu primer oficial.
    En una computadora que controla a tu primer oficial, la opción nombra la computadora de tu primer oficial, como **Carpeta en Mac mini**, y toma la ruta de la carpeta allí.
-   Si la carpeta todavía no usa git, Infinitary inicia git ahí con una primera confirmación vacía.
-   Por cada otra computadora que hace trabajo para tu primer oficial, la fila también tiene un botón como **Carpeta en Studio Mac**: escribe la ruta de la carpeta allí, e Infinitary copia la carpeta en tu carpeta de proyectos con cada rama, cada etiqueta y cada cambio aún sin confirmar.
+   Si la carpeta todavía no usa git, HeyGM inicia git ahí con una primera confirmación vacía.
+   Por cada otra computadora que hace trabajo para tu primer oficial, la fila también tiene un botón como **Carpeta en Studio Mac**: escribe la ruta de la carpeta allí, e HeyGM copia la carpeta en tu carpeta de proyectos con cada rama, cada etiqueta y cada cambio aún sin confirmar.
    Los archivos que git ignora, como `.env`, se quedan atrás, y la carpeta en esa computadora queda como está y no recibe nada del trabajo de tu tripulación; en una ventana en esa computadora, **Carpeta en esta computadora** hace la misma copia desde su selector de carpetas.
    En una carpeta que no usa git, sus archivos llegan como primer commit de la copia, y solo se quedan atrás los archivos que nombra su `.gitignore`.
 2. **Repositorio de GitHub**, **Repositorio de GitLab** o **Repositorio de Bitbucket** clona un proyecto desde donde se aloja.
    Elígelo en **Tus repositorios de GitHub**, usa **Buscar un repositorio** para buscar, o pega su enlace.
    Con muchos repositorios, puede que algunos no se hayan revisado, y la lista lo dice; pega un enlace para agregar uno que falte.
 3. **Proyecto nuevo** empieza un proyecto vacío con el nombre que escribas.
-4. **Migrar una configuración de kunchenguid/firstmate** abre el selector de carpetas en la computadora de tu primer oficial y redacta el pedido de migración con la ruta de esa carpeta en el cuadro de mensaje sin enviarlo (o redacta solo las palabras desde otra computadora); consulta [Migrar desde kunchenguid/firstmate](/es/from-firstmate/).
 
 Un proyecto clonado o nuevo va a tu carpeta de proyectos.
 La línea **Los proyectos nuevos van en** muestra esa carpeta, y **Elegir carpeta** la cambia.
@@ -39,7 +38,7 @@ Los proyectos que ya agregaste nunca se mueven cuando la cambias.
 
 **Clave de tareas** es opcional.
 Escribe hasta cuatro letras o dígitos, y las tareas del siguiente proyecto se numeran con ella.
-Déjala vacía, e Infinitary crea una clave a partir del nombre del proyecto.
+Déjala vacía, e HeyGM crea una clave a partir del nombre del proyecto.
 
 Para un proyecto alojado en otro sitio, pídeselo a tu primer oficial.
 
@@ -47,7 +46,7 @@ Si hay cuentas limitadas a proyectos seleccionados, **Añadir proyecto** las mue
 
 ## Tu inicio de sesión de GitHub, GitLab o Bitbucket {#your-github-gitlab-or-bitbucket-sign-in}
 
-Para clonar un proyecto y ofrecer sus cambios, Infinitary usa tu inicio de sesión de GitHub, GitLab o Bitbucket.
+Para clonar un proyecto y ofrecer sus cambios, HeyGM usa tu inicio de sesión de GitHub, GitLab o Bitbucket.
 
 Si no has iniciado sesión cuando presionas **Repositorio de GitHub**, **Repositorio de GitLab** o **Repositorio de Bitbucket**, la fila muestra **Iniciar sesión en GitHub**, **Iniciar sesión en GitLab** o **Iniciar sesión en Bitbucket** en lugar de tus proyectos.
 Ese botón abre **Configuración → Integraciones**, donde viven tus inicios de sesión; consulta [Integraciones](/es/integrations/).
@@ -126,13 +125,13 @@ Un proyecto puede seguir a su carpeta a un lugar nuevo en la computadora donde v
 3. Presiona **Guardar detalles**.
 
 Sus tareas abiertas vienen con ella, con sus commits y los cambios que aún no tienen commit, y un tripulante que está en pleno trabajo sigue adelante.
-Escribe la carpeta que moviste, no otra copia del proyecto: si la carpeta no contiene el trabajo de una tarea empezada, Infinitary nombra esa tarea y no cambia nada.
+Escribe la carpeta que moviste, no otra copia del proyecto: si la carpeta no contiene el trabajo de una tarea empezada, HeyGM nombra esa tarea y no cambia nada.
 
 ## Etiquetas {#tags}
 
 Cada proyecto tiene su propia lista de etiquetas, como error, función o idea.
 Una etiqueta tiene un nombre y una descripción que dice qué tareas entran.
-Las etiquetas te ayudan a encontrar y agrupar tareas, y nada más en Infinitary depende de una etiqueta.
+Las etiquetas te ayudan a encontrar y agrupar tareas, y nada más en HeyGM depende de una etiqueta.
 
 La página de un proyecto enumera sus etiquetas en **Etiquetas**, cada una con el número de tareas que la llevan.
 
@@ -177,7 +176,7 @@ Cierra el resumen y la luz vuelve.
 Cada clave de tarea en la cabecera de una tarjeta, sus palabras, su título y su hilo, en la página de una tarea, en el panel Actividad y en Ajustes tiene una parte de proyecto, como `WEB` en `WEB-12`: señálala para ver los recuentos y repositorios de ese proyecto.
 
 Presiona la **×** junto a la píldora (**Mostrar todos los proyectos**), o elige **Todos los proyectos** en la fila, para volver a ver todo.
-Infinitary recuerda tu centro cuando lo reinicias.
+HeyGM recuerda tu centro cuando lo reinicias.
 
 En tu iPhone o iPad, toca **Filtro** a la derecha de la barra superior para centrar el teléfono en un proyecto.
 El teléfono guarda su propio enfoque para cada computadora, aparte del de tu computadora.
@@ -207,12 +206,12 @@ Un proyecto que solo se aloja en la computadora donde vive tu primer oficial ofr
 
 Cuando un cambio está listo, su tripulante te trae una tarjeta de fusión.
 El botón de la tarjeta dice lo que hace, como **Fusionar la solicitud de incorporación de cambios**, **Fusionar la rama** o **Fusionar en el próximo lote**.
-Si las comprobaciones todavía están en curso, el botón dice **Fusionar cuando se superen las comprobaciones**, e Infinitary fusiona cuando se superen.
+Si las comprobaciones todavía están en curso, el botón dice **Fusionar cuando se superen las comprobaciones**, e HeyGM fusiona cuando se superen.
 
 En un proyecto con solicitudes de incorporación de cambios por lotes, el panel **Lotes** te deja llevar sus lotes a mano, y tu primer oficial hace lo mismo cuando se lo pides.
 **Empezar ahora** empieza el lote en espera antes de que termine la espera entre lotes.
 **Pausar** retiene los lotes nuevos, incluso pasada esa espera y tras un reinicio, hasta que pulses **Reanudar**.
-Estos botones funcionan igual en la ventana de Infinitary en otra computadora que controla a tu primer oficial.
+Estos botones funcionan igual en la ventana de HeyGM en otra computadora que controla a tu primer oficial.
 **Detener** cierra el lote que se está comprobando después de preguntarte: sus cambios vuelven al principio de la fila, conservan su aprobación y esperan en pausa hasta que los empieces.
 Sus comprobaciones que siguen en marcha donde vive el proyecto se cancelan, salvo en Bitbucket Data Center, cuyas comprobaciones ejecuta otro servicio.
 **Volver a intentar** aparece al frente en un lote retenido cuando un ajuste bloquea la fusión, no hay ninguna reparación trabajando en él o nada lo está moviendo (su reparación se detuvo, no hay comprobaciones en curso y no viene ninguna corrección); vuelve a combinar el lote y ejecuta de nuevo todas las comprobaciones.
@@ -220,7 +219,7 @@ Cuando nada está moviendo un lote retenido, tu primer oficial se entera una vez
 Un lote espera las comprobaciones que ejecuta su propia solicitud de incorporación de cambios, aunque la rama de cada cambio no haya ejecutado ninguna.
 Cuando un lote espera dos horas sin que empiece ninguna comprobación, tu primer oficial se entera una vez y ofrece una salida, como desactivar **Exigir comprobaciones en las solicitudes de incorporación de cambios** en un proyecto cuyas solicitudes no ejecutan comprobaciones.
 Cuando las comprobaciones de un lote se superan, el panel **Lotes** dice **fusionando** en lugar de **comprobando**.
-Si la fusión falla donde vive el proyecto, por ejemplo durante una caída allí, Infinitary lo intenta de nuevo en cada revisión, y los detalles del lote dicen cuántos intentos fallaron y la última respuesta que recibió.
+Si la fusión falla donde vive el proyecto, por ejemplo durante una caída allí, HeyGM lo intenta de nuevo en cada revisión, y los detalles del lote dicen cuántos intentos fallaron y la última respuesta que recibió.
 Cuando un lote cuyas comprobaciones se superaron sigue sin fusionarse media hora después, tu primer oficial se entera una vez y te indica la salida que corresponde, como esperar, detener el lote y empezarlo de nuevo, o fusionarlo tú mismo donde vive el proyecto.
 Mientras una reparación está en marcha o una corrección espera tu aprobación, el panel **Lotes** muestra solo el estado (con **Revisar la corrección** o **Abrir su tarjeta** cuando una tarjeta te espera), y las acciones manuales quedan en **Configuración → Proyectos** bajo **Intervenir tú mismo**.
 El panel dice qué está pasando, como **reparando 14 min** o **te necesita 14 min**, quién tiene el siguiente paso y la última línea del informe de la reparación, y muestra su barra de comprobaciones solo mientras se ejecutan comprobaciones.
@@ -263,14 +262,14 @@ La descripción de una solicitud de incorporación de cambios contiene la histor
 En GitHub, un cambio **Cuidadoso** la termina con un registro de revisión, oculto en la página, solo cuando las comprobaciones del proyecto leen uno.
 
 **Indicar la ayuda de IA** está activado en un proyecto cuyos cambios pasan por solicitudes de incorporación de cambios.
-Cuando un tripulante revisa la solicitud de incorporación de cambios de otra persona, el comentario que publica empieza con una línea que dice que lo escribió un tripulante de Infinitary.
+Cuando un tripulante revisa la solicitud de incorporación de cambios de otra persona, el comentario que publica empieza con una línea que dice que lo escribió un tripulante de HeyGM.
 Cambia la línea y pulsa **Guardar**, o desactiva el interruptor para no incluirla.
 
 ## Ajustes desde los archivos de un proyecto {#settings-from-a-projects-files}
 
-Un repositorio puede fijar su propio **Alcance**, **Cuidado**, **Exigir comprobaciones en las solicitudes de incorporación de cambios** y **Rama de trabajo** en `.infinitary/settings.json` de su rama predeterminada, para que todos los que trabajan en él los compartan.
+Un repositorio puede fijar su propio **Alcance**, **Cuidado**, **Exigir comprobaciones en las solicitudes de incorporación de cambios** y **Rama de trabajo** en `.heygm/settings.json` de su rama predeterminada, para que todos los que trabajan en él los compartan.
 Un ajuste que el archivo nombra aparece en la página del proyecto con el archivo y la versión de la que viene, y solo cambia en el archivo.
-Un cambio que no fusionó Infinitary espera a **Aplicar** en la página del proyecto.
+Un cambio que no fusionó HeyGM espera a **Aplicar** en la página del proyecto.
 Consulta [Archivos del proyecto](/es/project-files/) para ver cada ajuste, un ejemplo y lo que se queda en Configuración.
 
 ## Las cuentas de un proyecto {#the-accounts-a-project-uses}
@@ -288,7 +287,7 @@ Si ninguna cuenta puede ejecutar el proyecto, su trabajo espera hasta que alguna
 Quitarlo saca el proyecto de la lista.
 Su carpeta y sus tareas terminadas se quedan.
 Si lo vuelves a agregar, se usa la carpeta que dejó en tu carpeta de proyectos en lugar de clonar una segunda copia, y el proyecto empieza de nuevo con la configuración predeterminada.
-Si el proyecto todavía tiene tareas, Infinitary las nombra, y primero las terminas o las abandonas.
+Si el proyecto todavía tiene tareas, HeyGM las nombra, y primero las terminas o las abandonas.
 
 En un proyecto de varios repositorios, **Quitar** saca el repositorio cuya pestaña está elegida, y el proyecto conserva los demás.
 

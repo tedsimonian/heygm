@@ -134,7 +134,7 @@ type Case = { renewing: boolean; tokenFirst: boolean };
 /** One case: a sign-in the home keeps in Secrets, sealed for leaving with the `cut`-th step cut off. */
 async function sealCutAt({ renewing, tokenFirst }: Case, cut: number | undefined) {
   const host = github(renewing);
-  const root = join(scratchDir("infinitary-forges-leaving-"), "forges");
+  const root = join(scratchDir("heygm-forges-leaving-"), "forges");
   mkdirSync(join(root, HOST), { recursive: true, mode: 0o700 });
   writeFileSync(
     join(root, HOST, "sign-in.json"),

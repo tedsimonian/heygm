@@ -63,7 +63,7 @@ export async function harness(
     gitAddress?: (address: string) => Promise<string>;
   } = {},
 ): Promise<InstallerHarness> {
-  const root = realpathSync(scratchDir("infinitary-plugin-install-"));
+  const root = realpathSync(scratchDir("heygm-plugin-install-"));
   const paths = appPathsFor(join(root, "user-data"));
   const db: Database.Database = freshDatabase();
   const store = new PersonalStore(db);
@@ -221,7 +221,7 @@ export function installSources(entries: string[]): ManagedPolicy {
   return policyOf([
     {
       kind: "file",
-      location: "/Library/Infinitary/policy.json",
+      location: "/Library/HeyGM/policy.json",
       state: "read",
       values: { allowedInstallSources: entries },
       unknownKeys: [],

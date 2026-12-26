@@ -91,9 +91,9 @@ async function telemetryOn(computer: "home" | "work", settings: string) {
 }
 
 const AUDIT_NAMES = new Set([
-  "infinitary.browser.page",
-  "infinitary.browser.download",
-  "infinitary.integration.call",
+  "heygm.browser.page",
+  "heygm.browser.download",
+  "heygm.integration.call",
 ]);
 const auditsIn = (arrived: readonly Arrived[]) =>
   records(arrived).filter((r) => AUDIT_NAMES.has(String(r.name)));
@@ -165,13 +165,13 @@ describe("the crew's browser on the audit stream", () => {
     expect(rows).toHaveLength(7);
     expect(rows).toEqual(
       expect.arrayContaining([
-        ["infinitary.browser.page", "http://localhost:5173/statements", "opened"],
-        ["infinitary.browser.page", "https://bank.example.com/statements?month=10", "opened"],
-        ["infinitary.browser.page", "http://169.254.169.254/latest/meta-data/", "refused"],
-        ["infinitary.browser.page", "file:///etc/passwd", "refused"],
-        ["infinitary.browser.download", signed, "start"],
-        ["infinitary.browser.download", signed, "end"],
-        ["infinitary.browser.page", "https://bank.example.com/statements?month=11", "opened"],
+        ["heygm.browser.page", "http://localhost:5173/statements", "opened"],
+        ["heygm.browser.page", "https://bank.example.com/statements?month=10", "opened"],
+        ["heygm.browser.page", "http://169.254.169.254/latest/meta-data/", "refused"],
+        ["heygm.browser.page", "file:///etc/passwd", "refused"],
+        ["heygm.browser.download", signed, "start"],
+        ["heygm.browser.download", signed, "end"],
+        ["heygm.browser.page", "https://bank.example.com/statements?month=11", "opened"],
       ]),
     );
     const ended = arrived.find((r) => r["download.phase"] === "end");
@@ -182,11 +182,11 @@ describe("the crew's browser on the audit stream", () => {
       "file.size": String(STATEMENT.length),
       "file.hash.sha256": sha256Of(statement),
       "download.outcome": "completed",
-      "infinitary.task.id": "t1",
-      "infinitary.task.key": "ACME-12",
-      "infinitary.role": "crewmate",
-      "infinitary.harness": "claude",
-      "infinitary.computer": "home",
+      "heygm.task.id": "t1",
+      "heygm.task.key": "ACME-12",
+      "heygm.role": "crewmate",
+      "heygm.harness": "claude",
+      "heygm.computer": "home",
       "host.name": "design-mac",
       "user.name": "ada",
     });
@@ -209,9 +209,9 @@ describe("the crew's browser on the audit stream", () => {
 
     const arrived = await audits(telemetry, org.arrived, 3);
     expect(arrived.map((r) => [r.name, r["url.domain"], r["file.name"]])).toEqual([
-      ["infinitary.browser.page", "localhost", undefined],
-      ["infinitary.browser.download", "bank.example.com", undefined],
-      ["infinitary.browser.download", "bank.example.com", undefined],
+      ["heygm.browser.page", "localhost", undefined],
+      ["heygm.browser.download", "bank.example.com", undefined],
+      ["heygm.browser.download", "bank.example.com", undefined],
     ]);
     for (const record of arrived) expect(record).not.toHaveProperty("url.full");
     const sent = JSON.stringify(org.arrived);
@@ -365,7 +365,7 @@ describe("integration calls on the audit stream", () => {
         "integration.connection": "Notes",
         "integration.effect": "changes",
         "integration.caller": "task",
-        "infinitary.task.key": "ACME-12",
+        "heygm.task.key": "ACME-12",
       });
       const sent = JSON.stringify(org.arrived);
       expect(sent).not.toContain("sk-live-4f9a8b7c");
@@ -461,11 +461,11 @@ describe("a computer that runs work", () => {
 
     const [there] = await audits(work, own.arrived, 1);
     expect(there).toMatchObject({
-      name: "infinitary.browser.page",
+      name: "heygm.browser.page",
       "url.domain": "localhost",
-      "infinitary.task.id": "t1",
-      "infinitary.task.key": "ACME-12",
-      "infinitary.computer": "work",
+      "heygm.task.id": "t1",
+      "heygm.task.key": "ACME-12",
+      "heygm.computer": "work",
       "host.name": "build-pc-7",
       "user.name": "runner",
     });
@@ -474,14 +474,14 @@ describe("a computer that runs work", () => {
 
     const [crossed] = await audits(homeTelemetry, homeCollector.arrived, 1);
     expect(crossed).toMatchObject({
-      name: "infinitary.browser.page",
+      name: "heygm.browser.page",
       "url.full": "http://localhost:5173/build",
-      "infinitary.task.key": "ACME-12",
-      "infinitary.harness": "claude",
-      "infinitary.computer": "work",
+      "heygm.task.key": "ACME-12",
+      "heygm.harness": "claude",
+      "heygm.computer": "work",
       "host.name": "build-pc-7",
       "user.name": "runner",
-      "infinitary.audit.id": there?.["infinitary.audit.id"],
+      "heygm.audit.id": there?.["heygm.audit.id"],
     });
   });
 
@@ -498,13 +498,13 @@ describe("a computer that runs work", () => {
     await computer.browsers.forTask("t2").navigate({ url: "http://localhost:5173/" });
 
     const [there] = await audits(work, own.arrived, 1);
-    expect(there).toMatchObject({ "infinitary.task.id": "t2" });
-    expect(there).not.toHaveProperty("infinitary.task.key");
+    expect(there).toMatchObject({ "heygm.task.id": "t2" });
+    expect(there).not.toHaveProperty("heygm.task.key");
     const [crossed] = await audits(homeTelemetry, homeCollector.arrived, 1);
     expect(crossed).toMatchObject({
-      "infinitary.task.id": "t2",
-      "infinitary.task.key": "ACME-20",
-      "infinitary.audit.id": there?.["infinitary.audit.id"],
+      "heygm.task.id": "t2",
+      "heygm.task.key": "ACME-20",
+      "heygm.audit.id": there?.["heygm.audit.id"],
     });
   });
 
@@ -520,7 +520,7 @@ describe("a computer that runs work", () => {
     await both.homeTelemetry.flush();
     await both.work.flush();
     expect(auditsIn(shared.arrived)).toEqual([
-      expect.objectContaining({ "infinitary.task.key": "ACME-12", "host.name": "build-pc-7" }),
+      expect.objectContaining({ "heygm.task.key": "ACME-12", "host.name": "build-pc-7" }),
     ]);
 
     const own = await collector();

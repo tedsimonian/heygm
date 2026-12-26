@@ -165,7 +165,7 @@ describe("forming a batch", () => {
     const home = await batchOfTwo();
     expect([...home.host.pulls.keys()]).toEqual([31]);
     const pull = home.host.pulls.get(31) as StandInPull;
-    expect(pull.branch).toBe("infinitary-batch/3fa9c1d2");
+    expect(pull.branch).toBe("heygm-batch/3fa9c1d2");
     expect(pull.title).toBe("merge 2 approved changes");
     expect(home.host.carried.get(pull.head)?.map((commit) => commit.title)).toEqual([
       PARSER.title,
@@ -585,11 +585,11 @@ describe("merging a batch of several", () => {
       state: "merged",
       receipt: { sha: home.host.main[1]?.sha, number: 31 },
     });
-    expect(home.host.branches.has("infinitary-batch/3fa9c1d2")).toBe(false);
+    expect(home.host.branches.has("heygm-batch/3fa9c1d2")).toBe(false);
     expect(home.heard.settled).toEqual([["t-parser", "t-export"]]);
     expect(home.heard.notes).toContainEqual(BATCH_WORDS.merged("meter", "#31", 2));
 
-    expect(home.open()).toMatchObject({ number: 32, branch: "infinitary-batch/8be04a67" });
+    expect(home.open()).toMatchObject({ number: 32, branch: "heygm-batch/8be04a67" });
     expect(home.members()).toEqual(["t-legend"]);
     expect(home.open().base).toBe(home.host.branches.get("main"));
   });
@@ -744,15 +744,12 @@ describe("merging a batch of several", () => {
     moved.approve(PARSER);
     await moved.pass();
     const before = moved.open().head;
-    moved.host.branches.set(
-      "infinitary-batch/3fa9c1d2",
-      "c0ffee0123456789abcdef0123456789abcdef01",
-    );
+    moved.host.branches.set("heygm-batch/3fa9c1d2", "c0ffee0123456789abcdef0123456789abcdef01");
     moved.host.carried.set("c0ffee0123456789abcdef0123456789abcdef01", []);
     await moved.pass();
     expect(moved.open().head).not.toBe(before);
     expect(moved.heard.pushes.at(-1)).toMatchObject({
-      branch: "infinitary-batch/3fa9c1d2",
+      branch: "heygm-batch/3fa9c1d2",
       head: moved.open().head,
     });
   });
@@ -769,7 +766,7 @@ describe("merging a batch of several", () => {
     expect(home.open().head).not.toBe(first);
     // The batch branch the app owns moves from the version it last pushed, to the same pull request.
     expect(home.heard.pushes.at(-1)).toEqual({
-      branch: "infinitary-batch/3fa9c1d2",
+      branch: "heygm-batch/3fa9c1d2",
       head: home.open().head,
       expected: first,
     });
@@ -1050,7 +1047,7 @@ describe("an approval withdrawn", () => {
     await home.pass();
     expect(home.record().open).toBeUndefined();
     expect((home.host.pulls.get(31) as StandInPull).state).toBe("closed");
-    expect(home.host.branches.has("infinitary-batch/3fa9c1d2")).toBe(false);
+    expect(home.host.branches.has("heygm-batch/3fa9c1d2")).toBe(false);
     expect(home.host.merges).toEqual([]);
     // The Batches panel's Last day keeps the batch as closed.
     expect(home.record().finished).toMatchObject([{ number: 31, outcome: "closed" }]);
@@ -1129,7 +1126,7 @@ describe("a story revised at the approved version", () => {
     ]);
     // The new version went over the one the app pushed, to the same branch.
     expect(home.heard.pushes.at(-1)).toMatchObject({
-      branch: "infinitary-batch/3fa9c1d2",
+      branch: "heygm-batch/3fa9c1d2",
       expected: version,
     });
     expect(pull.body).toContain(`- ${RETITLED.title}\n- ${EXPORT.title}`);
@@ -1145,7 +1142,7 @@ describe("a story revised at the approved version", () => {
     expect([...home.host.pulls.keys()]).toEqual([31]);
     const pull = home.host.pulls.get(31) as StandInPull;
     expect(pull).toMatchObject({ state: "open", title: RETITLED.title });
-    expect(home.host.branches.get("infinitary-batch/3fa9c1d2")).toBe(pull.head);
+    expect(home.host.branches.get("heygm-batch/3fa9c1d2")).toBe(pull.head);
     // It merges under the revised words.
     home.host.report([passed("unit-tests")]);
     home.host.ready("clean");
@@ -1248,7 +1245,7 @@ describe("after a restart", () => {
       state: "merged",
       receipt: { sha: home.host.main[1]?.sha },
     });
-    expect(home.host.branches.has("infinitary-batch/3fa9c1d2")).toBe(false);
+    expect(home.host.branches.has("heygm-batch/3fa9c1d2")).toBe(false);
     expect(home.heard.settled).toEqual([["t-parser", "t-export"]]);
     expect(home.host.merges).toEqual([]);
   });
@@ -1259,8 +1256,8 @@ describe("after a restart", () => {
     await home.pass();
     (home.host.pulls.get(31) as StandInPull).state = "closed";
     await home.restart();
-    expect(home.host.branches.has("infinitary-batch/3fa9c1d2")).toBe(false);
-    expect(home.open()).toMatchObject({ number: 32, branch: "infinitary-batch/8be04a67" });
+    expect(home.host.branches.has("heygm-batch/3fa9c1d2")).toBe(false);
+    expect(home.open()).toMatchObject({ number: 32, branch: "heygm-batch/8be04a67" });
     expect(home.members()).toEqual(["t-parser", "t-export", "t-legend"]);
   });
 
@@ -1278,7 +1275,7 @@ describe("after a restart", () => {
       { number: 31, state: "closed" },
       { number: 32, state: "open" },
     ]);
-    expect(home.open()).toMatchObject({ number: 32, branch: "infinitary-batch/8be04a67" });
+    expect(home.open()).toMatchObject({ number: 32, branch: "heygm-batch/8be04a67" });
   });
 
   it("keeps a held batch held without telling the first mate again", async () => {

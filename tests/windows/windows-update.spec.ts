@@ -76,7 +76,7 @@ import {
 } from "./windowsMachine";
 
 /**
- * Infinitary on Windows updates itself (docs/windows.md, "The update
+ * HeyGM on Windows updates itself (docs/windows.md, "The update
  * check"; INF-4243's piece 7, as INF-5230's plan re-scoped it). windows.yml
  * built two unsigned test versions of one channel from this commit, whose
  * release source is this machine's own feed, and installed the older one
@@ -93,9 +93,9 @@ import {
  * and Task Scheduler entry and carrying the turn on.
  */
 
-const channel = process.env.INFINITARY_UPDATE_CHANNEL as UpdateChannel | undefined;
-const installers = process.env.INFINITARY_UPDATE_INSTALLERS ?? "";
-const evidence = process.env.INFINITARY_INSTALLED_EVIDENCE;
+const channel = process.env.HEYGM_UPDATE_CHANNEL as UpdateChannel | undefined;
+const installers = process.env.HEYGM_UPDATE_INSTALLERS ?? "";
+const evidence = process.env.HEYGM_INSTALLED_EVIDENCE;
 const keep = (name: string, text: string) => {
   if (!evidence) return;
   mkdirSync(evidence, { recursive: true });
@@ -108,7 +108,7 @@ test.skip(!channel, "windows.yml's update check names the channel it checks");
 function installedVersion(): string | null {
   return ps<string | null>(`
     $entry = Get-ChildItem 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall' -ErrorAction SilentlyContinue |
-      ForEach-Object { Get-ItemProperty $_.PSPath } | Where-Object { $_.DisplayName -like 'Infinitary*' } | Select-Object -First 1
+      ForEach-Object { Get-ItemProperty $_.PSPath } | Where-Object { $_.DisplayName -like 'HeyGM*' } | Select-Object -First 1
     if ($entry) { [string]$entry.DisplayVersion } else { $null }`);
 }
 
@@ -117,15 +117,15 @@ const within = async (done: () => boolean) => {
 };
 
 /** The version the window's first mate says this copy is, with its update. */
-const updateStatus = (page: Page) => page.evaluate(() => window.infinitary.update.status());
+const updateStatus = (page: Page) => page.evaluate(() => window.heygm.update.status());
 
-test("Infinitary on Windows updates itself from its channel, refusing a wrong checksum and a broken download", async () => {
+test("HeyGM on Windows updates itself from its channel, refusing a wrong checksum and a broken download", async () => {
   test.setTimeout(50 * 60_000);
   if (!channel) return;
   const [older, newer] = UPDATE_VERSIONS[channel];
   const appData = process.env.APPDATA as string;
   const localAppData = process.env.LOCALAPPDATA as string;
-  const dataDir = join(appData, "infinitary");
+  const dataDir = join(appData, "heygm");
   const gitRoot = join(localAppData, "Programs", "Git");
   const label = runLabelOf("release");
   let executable = "";
@@ -147,8 +147,8 @@ test("Infinitary on Windows updates itself from its channel, refusing a wrong ch
       expect(entries.map((entry) => entry.hive)).toEqual(["HKCU"]);
       const [entry] = entries;
       if (!entry) throw new Error("no removal entry");
-      executable = join(dirname(uninstallerOf(entry)), "Infinitary.exe");
-      process.env.INFINITARY_INSTALLED_APP = executable;
+      executable = join(dirname(uninstallerOf(entry)), "HeyGM.exe");
+      process.env.HEYGM_INSTALLED_APP = executable;
       expect(installedVersion()).toBe(older);
       await expect.poll(() => topAppProcesses().length, { timeout: 60_000 }).toBeGreaterThan(0);
     });
@@ -191,7 +191,7 @@ test("Infinitary on Windows updates itself from its channel, refusing a wrong ch
     });
 
     await test.step("this person's feed of the newer version, trusted for them alone", async () => {
-      const work = scratchDir("infinitary-update-feed-");
+      const work = scratchDir("heygm-update-feed-");
       const passphrase = randomUUID();
       const made = await makeFeedCertificate(
         join(work, "feed.pfx"),
@@ -257,8 +257,8 @@ test("Infinitary on Windows updates itself from its channel, refusing a wrong ch
       expect((await updateStatus(page)).currentVersion).toBe(older);
       signInBefore = readFileSync(signIn, "utf8");
       // A setting away from its default, which the new copy must keep.
-      const was = await page.evaluate(() => window.infinitary.settings.getNotifications());
-      await page.evaluate((enabled) => window.infinitary.settings.setNotifications(enabled), !was);
+      const was = await page.evaluate(() => window.heygm.settings.getNotifications());
+      await page.evaluate((enabled) => window.heygm.settings.setNotifications(enabled), !was);
       notifications.before = !was;
       // A task, asked of the first mate as a person asks.
       const title = `${UPDATE_RESUME_MARKER} on ${channel}`;
@@ -274,7 +274,7 @@ test("Infinitary on Windows updates itself from its channel, refusing a wrong ch
 
     const page = () => (launched as InstalledApp).page;
     const offered = async () => {
-      const status = await page().evaluate(() => window.infinitary.update.check());
+      const status = await page().evaluate(() => window.heygm.update.check());
       keep("status-offered.json", JSON.stringify(status, null, 2));
       expect(status).toMatchObject({
         currentVersion: older,
@@ -342,16 +342,16 @@ test("Infinitary on Windows updates itself from its channel, refusing a wrong ch
         await row.screenshot({ path: join(evidence, "update-offered.png") });
         // The release note's picture pair: the row as a Windows copy now
         // draws it, in both themes, the saved theme back after.
-        const saved = await page().evaluate(() => window.infinitary.settings.getAppearance());
+        const saved = await page().evaluate(() => window.heygm.settings.getAppearance());
         await heroShotShowing(
           page(),
           { region: row, name: "windows-updates-itself", dir: evidence },
           async (theme) => {
             const next = theme ?? saved.theme;
-            await page().evaluate(
-              (appearance) => window.infinitary.settings.setAppearance(appearance),
-              { ...saved, theme: next },
-            );
+            await page().evaluate((appearance) => window.heygm.settings.setAppearance(appearance), {
+              ...saved,
+              theme: next,
+            });
             await expect.poll(() => page().evaluate(() => document.body.dataset.theme)).toBe(next);
           },
         );
@@ -501,7 +501,7 @@ test("Infinitary on Windows updates itself from its channel, refusing a wrong ch
           Name: string;
           CommandLine: string | null;
         }>(
-          "Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(Infinitary|powershell|taskkill|Un_A|Un_B)' -or $_.Name -match 'setup' } | Select-Object ProcessId, ParentProcessId, Name, CommandLine",
+          "Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(HeyGM|powershell|taskkill|Un_A|Un_B)' -or $_.Name -match 'setup' } | Select-Object ProcessId, ParentProcessId, Name, CommandLine",
         )) {
           const was = seen.get(p.ProcessId);
           if (was) was.last = now;
@@ -600,21 +600,17 @@ test("Infinitary on Windows updates itself from its channel, refusing a wrong ch
       // kept it so; in the stable job nobody chose, and the hand-over wrote the version it installed.
       if (chooses) expect(savedMarker).toEqual({ schemaVersion: 1, channel });
       else expect(savedMarker).toMatchObject({ channel, version: newer });
-      expect(await after.evaluate(() => window.infinitary.settings.getNotifications())).toBe(
+      expect(await after.evaluate(() => window.heygm.settings.getNotifications())).toBe(
         notifications.before,
       );
       expect(readFileSync(signIn, "utf8")).toBe(signInBefore);
-      const board = await after.evaluate(() => window.infinitary.tasks.board());
+      const board = await after.evaluate(() => window.heygm.tasks.board());
       const id = board.tasks.find((task) => task.key === key)?.id ?? "";
       expect(id).not.toBe("");
       // The turn the update stopped finished in the new copy.
       const outcome = async () =>
-        (
-          (await after.evaluate(
-            (task) => window.infinitary.tasks.detail(task),
-            id,
-          )) as TaskDetail | null
-        )?.outcome ?? "";
+        ((await after.evaluate((task) => window.heygm.tasks.detail(task), id)) as TaskDetail | null)
+          ?.outcome ?? "";
       await expect.poll(outcome, { timeout: 60_000 }).toContain(MOCK_UPDATE_RESUME_REPORT);
       const task = runTask(label);
       keep("run-task-after.json", JSON.stringify(task, null, 2));
@@ -673,7 +669,7 @@ test("the Windows hand-over keeps a copy still saving, reopens a copy on its own
   test.setTimeout(15 * 60_000);
   const [entry] = removalEntries();
   if (!entry) throw new Error("no removal entry");
-  const executable = join(dirname(uninstallerOf(entry)), "Infinitary.exe");
+  const executable = join(dirname(uninstallerOf(entry)), "HeyGM.exe");
   const root = scratchDir("inf-windows-hand-over-");
   const profile = join(root, "a person's other folder");
   const sibling = join(root, "a sibling folder");
@@ -883,7 +879,7 @@ test("the Windows hand-over keeps a copy still saving, reopens a copy on its own
     };
 
     await test.step("a copy that starts but never shows a window is said in a message, and its download page opens next", async () => {
-      const copy = standIn("a copy that never shows a window", "Infinitary.exe", {
+      const copy = standIn("a copy that never shows a window", "HeyGM.exe", {
         stay: true,
         app: true,
       });
@@ -899,7 +895,7 @@ test("the Windows hand-over keeps a copy still saving, reopens a copy on its own
     await test.step("a finished update of the person's own folder whose installer opens no window is said in a message, and its download page opens next", async () => {
       // The person's own folder, so the hand-over leaves the restart to the
       // installer: one that exits 0 and opens nothing leaves no new window.
-      const copy = standIn("a copy the installer does not open", "Infinitary.exe", { app: true });
+      const copy = standIn("a copy the installer does not open", "HeyGM.exe", { app: true });
       rmSync(opened, { force: true });
       rmSync(join(dirname(finishes.file), "ran.txt"), { force: true });
       rmSync(resultFile, { force: true });
@@ -927,7 +923,7 @@ test("the Windows hand-over keeps a copy still saving, reopens a copy on its own
     });
 
     await test.step("a copy without its app is said in a message, in French with its typographic apostrophes, without being started, and its download page opens next", async () => {
-      const copy = standIn("a copy without its app", "Infinitary.exe");
+      const copy = standIn("a copy without its app", "HeyGM.exe");
       // French words hold typographic apostrophes, which PowerShell reads as
       // quotes: the message showing at all shows the script still parsed.
       expect(inLanguage("fr", () => WINDOWS_HAND_OVER_WORDS.noCopy(page))).toContain("’");

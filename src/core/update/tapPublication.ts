@@ -14,7 +14,7 @@ import {
   channelVersionProblem,
   downloadUrlProblem,
   FIRSTMATE_TAP,
-  INFINITARY_TAP,
+  HEYGM_TAP,
   parseUpdateTargets,
   TAP,
   type TapNames,
@@ -35,19 +35,19 @@ import {
  * in one tap commit after the download was fetched back and verified.
  */
 
-export { BUILDS_FILE, FIRSTMATE_TAP, INFINITARY_TAP, TAP, UPDATE_TARGETS_FILE };
+export { BUILDS_FILE, FIRSTMATE_TAP, HEYGM_TAP, TAP, UPDATE_TARGETS_FILE };
 
 export const BUNDLE_ID = APP_IDENTITIES[OWN_IDENTITY].bundleId;
 
 export const APP_BUNDLE = `${APP_IDENTITIES[OWN_IDENTITY].app.release}.app`;
 
 /**
- * Infinitary's website, every cask's homepage on both taps - and every Linux
+ * HeyGM's website, every cask's homepage on both taps - and every Linux
  * package's (`docs/linux-packages.md`), whose templates the release contract
  * holds to this - never a repository: the captain's site address
  * (FI3-1780's question 4, INF-12). Homebrew's style wants the slash.
  */
-export const HOMEPAGE = "https://getinfinitary.com/";
+export const HOMEPAGE = "https://heygm.invalid/";
 
 const CASK_NAMES: Record<UpdateChannel, string> = {
   stable: APP_IDENTITIES[OWN_IDENTITY].app.release,
@@ -109,7 +109,7 @@ export function markerContent(channel: UpdateChannel, tap: TapNames = TAP): stri
  * channel this is and how to switch without losing saved work. The tap
  * carries a stable cask only once it names a stable target (`stableTarget`);
  * until then the alpha paragraph names no stable cask to switch to - on
- * Infinitary's own tap, from its first alpha to its first stable.
+ * HeyGM's own tap, from its first alpha to its first stable.
  */
 export function channelCaveats(
   channel: UpdateChannel,
@@ -191,7 +191,7 @@ function heredocLine(line: string): string {
 }
 
 /**
- * One channel's cask. Both casks install the same `Infinitary.app` and
+ * One channel's cask. Both casks install the same `HeyGM.app` and
  * conflict with each other; Homebrew quits the running app before it
  * replaces or removes it; and after every install or upgrade the declared
  * install step (or legacy postflight on older Homebrew) writes this channel's
@@ -202,7 +202,7 @@ function heredocLine(line: string): string {
  * the stable cask only when the tap names a stable target (`stableTarget`).
  *
  * On Firstmate 3000's tap (`FIRSTMATE_TAP`) the same cask, under its old
- * token, installs Infinitary for the people who installed Firstmate 3000:
+ * token, installs HeyGM for the people who installed Firstmate 3000:
  * Homebrew quits and removes the older app by the bundle its installed cask
  * names, and the marker says the installation came through the old cask.
  */
@@ -737,12 +737,12 @@ export const LAST_UNPROTECTED_STABLE = "0.1.24";
  * the alpha channel always has a stable to return to that refuses work it
  * cannot open. A rehearsal reports this and carries on.
  *
- * Infinitary's own tap starts with no targets file, after Firstmate 3000's
- * stables on the older tap (the Infinitary rename). `archivedStable`, the
+ * HeyGM's own tap starts with no targets file, after Firstmate 3000's
+ * stables on the older tap (the HeyGM rename). `archivedStable`, the
  * newest stable the record of past releases names
  * (`release-notes/archive.json`), stands in for its stable there: every
  * stable the tap will carry numbers above it, so when it is a protected
- * stable a live alpha may publish before Infinitary's first stable. Until
+ * stable a live alpha may publish before HeyGM's first stable. Until
  * then the alpha cask names no stable channel to switch to (`channelCaveats`).
  */
 export function alphaActivationProblem(

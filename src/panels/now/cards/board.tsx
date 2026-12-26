@@ -8,7 +8,7 @@ import type {
   PanelTaskMove,
   PanelTaskRow,
   StoreValue,
-} from "@infinitary/contracts";
+} from "@heygm/contracts";
 import {
   Button,
   DROP_WORDS,
@@ -27,7 +27,7 @@ import {
   waitChainWords,
   waitRecordedTime,
   waitStopsOf,
-} from "@infinitary/ui";
+} from "@heygm/ui";
 import {
   type CSSProperties,
   type FocusEvent,

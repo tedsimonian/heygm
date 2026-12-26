@@ -79,7 +79,7 @@ export type ConnectEnded = "ended" | "silent" | "superseded" | "moved" | { refus
 const FORWARD_WAIT_MS = 30_000;
 const PROBE_TIMEOUT_MS = 10_000;
 /** The prefix of the folder its socket lives in, so a person can tell what made it. */
-export const SOCKET_FOLDER_PREFIX = "infinitary-r-";
+export const SOCKET_FOLDER_PREFIX = "heygm-r-";
 
 export async function connectFromHome(options: ConnectOptions): Promise<ConnectEnded> {
   const say = (message: ControllerSays) => {

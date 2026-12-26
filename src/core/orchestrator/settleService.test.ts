@@ -35,7 +35,7 @@ describe("a kept merge carries a passed review across a pure update", () => {
   async function reviewedUpdate() {
     const db = freshDatabase();
     const tasks = new TaskService({ db, strict: true });
-    const repos = new RepoRegistry(db, join(scratchDir("infinitary-settle-review-"), "fleet"));
+    const repos = new RepoRegistry(db, join(scratchDir("heygm-settle-review-"), "fleet"));
     const { repo } = await repos.setup({ kind: "init", name: "reviewed-update" });
     repos.configure(repo.id, {
       origin: "https://github.com/x/y.git",
@@ -366,7 +366,7 @@ describe("a local story at the final dispatch boundary", () => {
   ] as const)("a replacement prepared %s that changes the %s", async (when, change) => {
     const db = freshDatabase();
     const tasks = new TaskService({ db, strict: true });
-    const repos = new RepoRegistry(db, join(scratchDir("infinitary-story-boundary-"), "fleet"));
+    const repos = new RepoRegistry(db, join(scratchDir("heygm-story-boundary-"), "fleet"));
     const { repo } = await repos.setup({ kind: "init", name: "meter" });
     const run = (...args: string[]) =>
       execFileSync("git", ["-C", repo.path, "-c", "user.name=T", "-c", "user.email=t@l", ...args])

@@ -12,7 +12,7 @@ import { TaskService } from "../tasks/taskService";
 import { httpSecretBroker } from "./httpBroker";
 import { startSecrets } from "./wiring";
 
-// Intent: INF-12938. After Infinitary restarts, a "Let <device> approve
+// Intent: INF-12938. After HeyGM restarts, a "Let <device> approve
 // Secrets uses?" card from the earlier run is taken down or works again: a
 // Confirm and allow pressed on it never closes as chosen while nothing is
 // saved. Its passes lived only in the earlier run's memory, and so did a use
@@ -152,7 +152,7 @@ describe("Secrets cards across a restart", () => {
     expect(ask).toBeDefined();
     const askBefore = JSON.stringify(h.stack.get(ask ?? "")?.actions);
 
-    // Infinitary quits and starts again on the same data and custody; the stack is restored.
+    // HeyGM quits and starts again on the same data and custody; the stack is restored.
     const after = h.start();
     await after.secrets.resumeAsks();
 

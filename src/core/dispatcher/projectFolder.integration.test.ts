@@ -41,9 +41,9 @@ describe("a project whose folder moved, told where it is", () => {
   const events: FmEvent[] = [];
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-project-folder-");
+    userDataDir = scratchDir("heygm-project-folder-");
     process.env.PI_OFFLINE = "1";
-    quotaFixture("infinitary-project-folder-quota-");
+    quotaFixture("heygm-project-folder-quota-");
     core = await startCore(fakeHost(userDataDir).host);
     core.events.subscribe((channel, event) => {
       if (channel === "inf:event") events.push(event as FmEvent);
@@ -56,14 +56,14 @@ describe("a project whose folder moved, told where it is", () => {
     await core?.services.workspace.deletionsSettled();
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
   });
 
   /** What Activity draws of the events since they were last cleared. */
   const linesSaid = () => events.map((event) => feedLineFrom(event)).filter((line) => !!line);
 
   async function project(name: string) {
-    const holder = scratchDir(`infinitary-moving-${name}-`);
+    const holder = scratchDir(`heygm-moving-${name}-`);
     mkdirSync(join(holder, name));
     writeFileSync(join(holder, name, "reading.txt"), "one\n");
     await git(join(holder, name), ["init", "-q", "-b", "main"]);
@@ -163,7 +163,7 @@ describe("a project whose folder moved, told where it is", () => {
     const gone = await p.start("gamma002");
     rmSync(gone.cwd, { recursive: true });
     // The other computer keeps its copy at a path that also names something on this one.
-    const elsewhere = scratchDir("infinitary-moving-elsewhere-");
+    const elsewhere = scratchDir("heygm-moving-elsewhere-");
     p.add("gamma003", {
       status: "idle",
       repoDir: p.repo.path,
@@ -253,7 +253,7 @@ describe("a project whose folder moved, told where it is", () => {
     expect(await closing.retireWorkspace("iota0001", { noteKept: false })).toBe("removed");
     const saved = (await git(moved, ["for-each-ref", "--format=%(refname)"]))
       .split("\n")
-      .filter((ref) => ref.startsWith("refs/infinitary") && ref.includes("iota0001"));
+      .filter((ref) => ref.startsWith("refs/heygm") && ref.includes("iota0001"));
     expect(saved).toHaveLength(1);
     expect(await git(moved, ["show", `${saved[0]}:reading.txt`])).toBe("two");
   });

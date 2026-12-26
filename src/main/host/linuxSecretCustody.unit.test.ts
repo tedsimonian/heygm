@@ -12,7 +12,7 @@ import {
 // explicit request may unlock. This fake models Secret Service's locked paths,
 // separate GetSecret and Unlock calls, and an item locking between those calls.
 // It is not native-service or human-confirmation proof.
-const STORE = "infinitary-probe";
+const STORE = "heygm-probe";
 const COLLECTION = "/org/freedesktop/secrets/collection/login";
 const ROOT = Buffer.alloc(32, 5);
 
@@ -221,7 +221,7 @@ function fixture() {
 }
 
 describe("noninteractive Linux custody", () => {
-  // Intent: Reset Infinitary clears its Secrets items, or Secrets would open
+  // Intent: Reset HeyGM clears its Secrets items, or Secrets would open
   // as tampered beside the fresh folder (docs/reset.md, "Outside the folder").
   it("removes only its own store's slot, and leaves a locked item for the person", async () => {
     const f = fixture();
@@ -238,18 +238,18 @@ describe("noninteractive Linux custody", () => {
 
   it("removes only the app's own window key, and leaves a locked one", async () => {
     const f = fixture();
-    f.add("root", ROOT, "safe-storage:infinitary");
+    f.add("root", ROOT, "safe-storage:heygm");
     f.add("root", ROOT, "safe-storage:another-app");
-    f.add("root", ROOT, "other-schema:infinitary");
-    expect(await f.api.removeSafeStorage("infinitary")).toBe("removed");
+    f.add("root", ROOT, "other-schema:heygm");
+    expect(await f.api.removeSafeStorage("heygm")).toBe("removed");
     expect([...f.items.values()].map((item) => item.store)).toEqual([
       "safe-storage:another-app",
-      "other-schema:infinitary",
+      "other-schema:heygm",
     ]);
-    expect(await f.api.removeSafeStorage("infinitary")).toBe("absent");
-    f.add("root", ROOT, "safe-storage:infinitary");
+    expect(await f.api.removeSafeStorage("heygm")).toBe("absent");
+    f.add("root", ROOT, "safe-storage:heygm");
     f.lock();
-    expect(await f.api.removeSafeStorage("infinitary")).toEqual({ kind: "error", locked: true });
+    expect(await f.api.removeSafeStorage("heygm")).toEqual({ kind: "error", locked: true });
     expect(f.service.unlock).not.toHaveBeenCalled();
   });
 
@@ -259,15 +259,15 @@ describe("noninteractive Linux custody", () => {
   // unlock, and removes the key once the keyring is unlocked elsewhere.
   it("reads the window key in a keyring loaded locked as locked, and removes it once unlocked elsewhere", async () => {
     const f = fixture();
-    f.add("root", ROOT, "safe-storage:infinitary");
+    f.add("root", ROOT, "safe-storage:heygm");
     f.restartLocked();
-    expect(await f.api.removeSafeStorage("infinitary")).toEqual({ kind: "error", locked: true });
-    expect([...f.items.values()].map((item) => item.store)).toEqual(["safe-storage:infinitary"]);
+    expect(await f.api.removeSafeStorage("heygm")).toEqual({ kind: "error", locked: true });
+    expect([...f.items.values()].map((item) => item.store)).toEqual(["safe-storage:heygm"]);
     expect(f.service.unlock).not.toHaveBeenCalled();
     f.unlockElsewhere();
-    expect(await f.api.removeSafeStorage("infinitary")).toBe("removed");
+    expect(await f.api.removeSafeStorage("heygm")).toBe("removed");
     expect(f.items.size).toBe(0);
-    expect(await f.api.removeSafeStorage("infinitary")).toBe("absent");
+    expect(await f.api.removeSafeStorage("heygm")).toBe("absent");
   });
 
   it("reports a locked item without reading its value, unlocking or creating anything", async () => {
@@ -390,7 +390,7 @@ describe("noninteractive Linux custody", () => {
 
   it("does not treat another flavor's items as this store or create a missing collection", async () => {
     const f = fixture();
-    f.add("root", ROOT, "infinitary-dev-probe");
+    f.add("root", ROOT, "heygm-dev-probe");
     f.noCollection();
     expect(await f.custody.read("root")).toEqual({ kind: "absent" });
     expect(await f.custody.write("root", ROOT)).toBe("unavailable");

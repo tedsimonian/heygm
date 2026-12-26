@@ -25,7 +25,7 @@ const INSTALLED = "0.8.9-alpha.42";
 function debBuild(version: string) {
   const release = buildUpdateTarget({
     version,
-    assetName: `Infinitary-${version}-universal.zip`,
+    assetName: `HeyGM-${version}-universal.zip`,
     sha256: "5".repeat(64),
     sourceCommit: "7".repeat(40),
   });
@@ -38,7 +38,7 @@ function debBuild(version: string) {
       linux: {
         [chip]: {
           deb: {
-            url: buildDownloadUrl(version, `infinitary-${version}-linux-amd64.deb`),
+            url: buildDownloadUrl(version, `heygm-${version}-linux-amd64.deb`),
             sha256: "b".repeat(64),
           },
         },
@@ -48,7 +48,7 @@ function debBuild(version: string) {
 }
 
 /**
- * Stand-in `sudo` and `pkexec` in one folder (INFINITARY_UPDATE_ROOT_COMMANDS):
+ * Stand-in `sudo` and `pkexec` in one folder (HEYGM_UPDATE_ROOT_COMMANDS):
  * `pkexec … on` writes the rule as the package's command does, `sudo -n … off`
  * removes it, `sudo -n -k <updater> check` answers whether it stands, and
  * the updater installs the version it is given. Every call is logged.
@@ -64,7 +64,7 @@ function rootCommands() {
     script(`case "$*" in
   "-n -k ${ROOT_UPDATER} check") [ -e '${rule}' ] ;;
   "-n ${ALLOW_UPDATES} off") rm -f '${rule}' ;;
-  "-n ${ROOT_UPDATER} "*) [ -e '${rule}' ] && echo "infinitary:installed=$4" ;;
+  "-n ${ROOT_UPDATER} "*) [ -e '${rule}' ] && echo "heygm:installed=$4" ;;
   *) exit 1 ;;
 esac`),
     { mode: 0o755 },
@@ -100,19 +100,19 @@ test("a deb copy's updates with no password: the yes, Turn off, and a far window
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   const root = rootCommands();
   const env = {
-    INFINITARY_SIMULATE_UPDATE: "0",
-    INFINITARY_UPDATE_TARGETS_URL: `${base}/targets`,
-    INFINITARY_UPDATE_RELEASES_URL: `${base}/releases`,
-    INFINITARY_UPDATE_BUILDS_URL: `${base}/builds`,
-    INFINITARY_UPDATE_CURRENT_VERSION: INSTALLED,
-    INFINITARY_UPDATE_LINUX_PACKAGE: "deb",
-    INFINITARY_UPDATE_ROOT_COMMANDS: root.dir,
+    HEYGM_SIMULATE_UPDATE: "0",
+    HEYGM_UPDATE_TARGETS_URL: `${base}/targets`,
+    HEYGM_UPDATE_RELEASES_URL: `${base}/releases`,
+    HEYGM_UPDATE_BUILDS_URL: `${base}/builds`,
+    HEYGM_UPDATE_CURRENT_VERSION: INSTALLED,
+    HEYGM_UPDATE_LINUX_PACKAGE: "deb",
+    HEYGM_UPDATE_ROOT_COMMANDS: root.dir,
   };
   const opened: LaunchedApp[] = [];
   try {
     const home = await launchApp({
       userDataDir: scratchDir("fm-password-free-home-"),
-      env: { ...env, INFINITARY_DEVICE_NAME: "Ubuntu server" },
+      env: { ...env, HEYGM_DEVICE_NAME: "Ubuntu server" },
     });
     opened.push(home);
     await resizeWindow(home.app, home.page, { width: 1280, height: 800 });
@@ -135,14 +135,12 @@ test("a deb copy's updates with no password: the yes, Turn off, and a far window
       dir: test.info().outputPath("evidence"),
     });
 
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
-    const view = await launchApp({ env: { INFINITARY_DEVICE_NAME: "Windows laptop" } });
+    const invite = await home.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
+    const view = await launchApp({ env: { HEYGM_DEVICE_NAME: "Windows laptop" } });
     opened.push(view);
     await resizeWindow(view.app, view.page, { width: 1280, height: 800 });
     await view.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     await expect(view.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",

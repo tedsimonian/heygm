@@ -4,7 +4,7 @@ import { buildFrameDocument } from "@shared/plugins/frameDocument";
 import type { WriteAsk } from "@shared/writeAsk";
 import { expect, test } from "vitest";
 import { commands } from "vitest/browser";
-import { phoneTextRule } from "../../ios/Infinitary/CardRuntime/textSize";
+import { phoneTextRule } from "../../ios/HeyGM/CardRuntime/textSize";
 import { cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
 
 /**

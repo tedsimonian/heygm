@@ -119,7 +119,7 @@ export function homeSetAsideWords(
   client: Omit<ClaudeClient, "cleansHere" | "firstMateHere">,
   task: (taskId: string) => Pick<TaskRecord, "deviceId"> | undefined,
 ): SetAsideOutside {
-  const log = (line: string) => console.warn(`[infinitary] ${line}`);
+  const log = (line: string) => console.warn(`[heygm] ${line}`);
   void removeSetAsideSignIns(homeData);
   const computers = () =>
     devices

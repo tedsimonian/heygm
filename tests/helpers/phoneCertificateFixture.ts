@@ -15,7 +15,7 @@ export function phoneCertificateFixture(): Record<string, X509Certificate> {
         ...hostEnv(),
         HOME: root,
         CFFIXED_USER_HOME: root,
-        INFINITARY_LOCAL_CODESIGN_DIR: join(root, "signing"),
+        HEYGM_LOCAL_CODESIGN_DIR: join(root, "signing"),
       },
       stdio: "pipe",
     });

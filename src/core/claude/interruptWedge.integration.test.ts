@@ -104,12 +104,12 @@ function handClock() {
 
 /** A throwaway HOME with the boxed client, Claude's factory over it, and the work computer's order handler. */
 function workComputer() {
-  const home = scratchDir("infinitary-interrupt-wedge-home-");
+  const home = scratchDir("heygm-interrupt-wedge-home-");
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0 },
   });
   mkdirSync(join(home, "worktree"), { recursive: true });
-  const env = { PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub };
+  const env = { PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: stub };
   const hand = handClock();
   const logs: string[] = [];
   const factory = createClaudeSessionFactory({
@@ -126,7 +126,7 @@ function workComputer() {
   const homeEvents: PlacedEventRecord["event"][] = [];
   let through = 0;
   const host = new SessionHost({
-    tasks: new PlacedTasks(scratchDir("infinitary-interrupt-wedge-work-")),
+    tasks: new PlacedTasks(scratchDir("heygm-interrupt-wedge-work-")),
     // The home: takes each event once, in order; every other ask is done.
     ask: async (channel, args) => {
       if (channel === "inf:work:events") {

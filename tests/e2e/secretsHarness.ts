@@ -158,7 +158,7 @@ export async function secretsEntry(
     slot,
     bytes.toString("base64"),
   ]);
-  const dir = scratchDir("infinitary-secrets-entry-");
+  const dir = scratchDir("heygm-secrets-entry-");
   const root = process.cwd();
   const require = createRequire(import.meta.url);
   const fromVite = createRequire(require.resolve("vite"));
@@ -181,7 +181,7 @@ export async function secretsEntry(
         // into this process reads this computer's own window, never the
         // paired window whose request it interrupted (docs/e2e-contracts.md,
         // "A probe in the main process").
-        globalThis[Symbol.for('infinitary.probeContext')] = AsyncLocalStorage.snapshot();
+        globalThis[Symbol.for('heygm.probeContext')] = AsyncLocalStorage.snapshot();
         installMainProcessErrorHandlers();
         app.setAppPath(${JSON.stringify(root)});
         const fixture = { custody: disposableCustody(), confirmation: true, canConfirm: true, confirmations: 0, core: null, httpBroker: httpSecretBroker,

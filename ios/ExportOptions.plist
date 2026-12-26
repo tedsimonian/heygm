@@ -4,7 +4,7 @@
 <key>destination</key><string>export</string>
 <key>method</key><string>app-store-connect</string>
 <key>signingStyle</key><string>automatic</string>
-<key>teamID</key><string>Y44V95NP6K</string>
+<key>teamID</key><string>TEAMID0000</string>
 <key>manageAppVersionAndBuildNumber</key><false/>
 <key>stripSwiftSymbols</key><true/>
 <key>uploadSymbols</key><true/>

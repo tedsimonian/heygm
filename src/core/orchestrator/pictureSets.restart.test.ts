@@ -134,7 +134,7 @@ describe("a quit while a steer's other pictures cross to a computer that is away
   // The spec check's order: quit with the computer in reach, launch while it is away, it comes
   // back, the captain sends another line, and only then does the computer catch up.
   it("holds the lane until it is back and its copies arrive, then reads the steer whole before the later line", async () => {
-    const mini = scratchDir("infinitary-mini-handover-");
+    const mini = scratchDir("heygm-mini-handover-");
     const toMini = async (_machine: string, _task: string, file: string, from: string) => {
       copyFileSync(from, join(mini, file));
       return join(mini, file);

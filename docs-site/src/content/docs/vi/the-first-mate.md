@@ -3,7 +3,7 @@ title: Thuyền phó
 description: Thuyền phó của bạn là ai, làm gì và không làm gì, cách trò chuyện với thuyền phó, và cách chọn mô hình thuyền phó dùng để trả lời.
 ---
 
-Thuyền phó của bạn là người bạn trò chuyện cùng trong Infinitary.
+Thuyền phó của bạn là người bạn trò chuyện cùng trong HeyGM.
 Thuyền phó được vẽ ở giữa cửa sổ, và điều hành thủy thủ đoàn của bạn.
 
 ## Thuyền phó của bạn làm gì {#what-your-first-mate-does}
@@ -74,7 +74,7 @@ Nhấn hoặc giữ phím đọc chính tả để nói.
 Gợi ý trong ô tin nhắn nêu tên phím đó: “nhập chữ, hoặc nhấn giữ phím ⌥ phải để nói”.
 Trên Linux và Windows, phím đó là Ctrl phải.
 Những gì bạn nói được chuyển thành chữ ngay trên máy tính của bạn, và bạn có thể sửa trước khi gửi.
-Bạn có thể nói lâu bao nhiêu tùy ý: khoảng mỗi hai phút, những lời đã nói được đưa vào tin nhắn trong khi Infinitary vẫn tiếp tục nghe. Sau 20 phút, nó ngừng nghe, giữ lại mọi lời và báo điều đó dưới ô tin nhắn; lần nhấn phím bạn định dùng để dừng sẽ không bắt đầu gì mới.
+Bạn có thể nói lâu bao nhiêu tùy ý: khoảng mỗi hai phút, những lời đã nói được đưa vào tin nhắn trong khi HeyGM vẫn tiếp tục nghe. Sau 20 phút, nó ngừng nghe, giữ lại mọi lời và báo điều đó dưới ô tin nhắn; lần nhấn phím bạn định dùng để dừng sẽ không bắt đầu gì mới.
 Để đổi phím, hoặc tắt đọc chính tả, hãy dùng **Đọc chính tả** trong [Cài đặt → Chung](/vi/settings/#general).
 
 ### Gọi thuyền phó của bạn {#call-your-first-mate}
@@ -98,7 +98,7 @@ Khi gọi từ máy tính, bạn có thể yêu cầu xem thẻ dưới dạng d
 Điều này hoạt động với mọi mô hình giọng nói trực tiếp trừ GPT-Live, vốn chỉ nói chuyện.
 
 Trước tiên, hãy chọn một mô hình giọng nói trực tiếp trong Cài đặt → **Trí tuệ** → **Giọng nói trực tiếp**.
-Danh sách gồm mọi nhà cung cấp mà Infinitary có thể giữ cuộc gọi qua đó, dù bạn đã đăng nhập vào nhà cung cấp đó hay chưa:
+Danh sách gồm mọi nhà cung cấp mà HeyGM có thể giữ cuộc gọi qua đó, dù bạn đã đăng nhập vào nhà cung cấp đó hay chưa:
 
 - **Grok**: Grok Voice, với gói đăng ký Grok. Khóa API Grok không bao gồm nó.
 - **Google**: các mô hình trực tiếp của Gemini, với khóa Gemini bạn thêm tại đó. Khóa này được giữ riêng với khóa Gemini cho Quyết định.
@@ -136,7 +136,7 @@ Trong lúc gọi:
 Nhấn **Kết thúc cuộc gọi**, hoặc nhấn ⌥⌘C lần nữa, để gác máy; Esc không bao giờ kết thúc cuộc gọi.
 Nếu cuộc gọi bị ngắt hoặc không thể bắt đầu, một dòng dưới ô tin nhắn sẽ cho biết lý do, kèm một nút cho bước tiếp theo.
 Nhấn **Bỏ qua** để ẩn dòng đó.
-Khi bật **Hiện thẻ phía trên ứng dụng khác** trong Cài đặt → Bàn phím, bạn cũng có thể gọi từ ô tin nhắn dưới các thẻ, kể cả trên một trò chơi toàn màn hình. Cuộc gọi đó kết thúc khi các thẻ biến mất. Cuộc gọi từ cửa sổ Infinitary vẫn tiếp tục, và một nhãn nhỏ ở đầu màn hình hiện nó khi một ứng dụng khác ở phía trước. Trong cuộc gọi, ⌃⇧M (Ctrl+Shift+M trên Windows) tắt và bật tiếng từ mọi ứng dụng.
+Khi bật **Hiện thẻ phía trên ứng dụng khác** trong Cài đặt → Bàn phím, bạn cũng có thể gọi từ ô tin nhắn dưới các thẻ, kể cả trên một trò chơi toàn màn hình. Cuộc gọi đó kết thúc khi các thẻ biến mất. Cuộc gọi từ cửa sổ HeyGM vẫn tiếp tục, và một nhãn nhỏ ở đầu màn hình hiện nó khi một ứng dụng khác ở phía trước. Trong cuộc gọi, ⌃⇧M (Ctrl+Shift+M trên Windows) tắt và bật tiếng từ mọi ứng dụng.
 Ứng dụng iPhone, iPad và Android gọi thuyền phó của bạn theo cùng cách đó, qua máy tính của bạn ([iPhone và iPad](/vi/iphone-and-ipad/#talk-to-your-first-mate)).
 Những gì một cuộc gọi gửi đi, và gửi cho ai, có trong [Những gì rời khỏi máy tính của bạn](/vi/what-leaves-your-computer/#calls-with-your-first-mate).
 
@@ -173,7 +173,7 @@ Việc mở và đọc cuộc trò chuyện không báo gì cho thuyền phó c�
 
 Thuyền phó của bạn trả lời qua một trong các gói đăng ký của bạn.
 Để chọn mô hình, hãy mở Cài đặt → Trí tuệ và dùng **Mô hình của thuyền phó**.
-**Tự động (từ các gói đăng ký)** để Infinitary chọn từ những gì các gói đăng ký của bạn cung cấp.
+**Tự động (từ các gói đăng ký)** để HeyGM chọn từ những gì các gói đăng ký của bạn cung cấp.
 Thay đổi có hiệu lực vào lần tới thuyền phó của bạn rảnh.
 Chuyển giữa hai mô hình của gói đăng ký Claude, hoặc giữa hai gói đăng ký khác của bạn như Codex và GitHub Copilot, vẫn giữ cuộc trò chuyện.
 Chuyển giữa gói đăng ký Claude và một gói đăng ký khác sẽ bắt đầu một cuộc trò chuyện mới tại đó: thuyền phó nhận một bản tóm tắt ngắn về vài lượt gần nhất, và Hoạt động cho biết nó bắt đầu một cuộc trò chuyện mới.
@@ -191,7 +191,7 @@ Thuyền phó của bạn ở trên một máy tính.
 Điện thoại và các máy tính khác của bạn liên lạc với thuyền phó tại đó.
 Hãy thiết lập thuyền phó trên một máy tính luôn bật nhiều nhất có thể.
 
-Khi máy tính đó đang ngủ hoặc Infinitary đang đóng tại đó, thuyền phó của bạn không thể trả lời.
-Để mở Infinitary khi bạn đăng nhập, hãy bật **Khởi chạy khi đăng nhập** trong Cài đặt → Chung.
+Khi máy tính đó đang ngủ hoặc HeyGM đang đóng tại đó, thuyền phó của bạn không thể trả lời.
+Để mở HeyGM khi bạn đăng nhập, hãy bật **Khởi chạy khi đăng nhập** trong Cài đặt → Chung.
 
 Để liên lạc với thuyền phó từ nơi khác, xem [Các máy tính khác của bạn](/vi/your-other-computers/) và [iPhone và iPad](/vi/iphone-and-ipad/).

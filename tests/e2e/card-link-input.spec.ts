@@ -10,7 +10,7 @@ import { cardReply, showCard, shownEntry, stageAtRest } from "./stack";
 import { runFromSearch } from "./windowKeys";
 
 // INF-14427's plan, part share-input: the captain's "author should be able to view other people's inputs in their
-// infinitary app". A shared card counts the votes and notes from its link in its corner, beside each option and
+// heygm app". A shared card counts the votes and notes from its link in its corner, beside each option and
 // button with nothing picked; From the link lists every note as text, with Use in my reply and Remove; new input
 // raises no card; it all stays after the link ends. The viewer is the page's own protocol over the stand-in; a real
 // browser's vote and note are tests/share-page/author-input.spec.ts.
@@ -59,12 +59,12 @@ const view = (page: Page) => page.locator(`[data-link-input-panel="${CARD_ID}"]`
 test("a shared card shows what came in from its link, and From the link lists it as text", async () => {
   test.setTimeout(4 * 60_000);
   const service = await shareService();
-  const userDataDir = scratchDir("infinitary-card-link-input-");
+  const userDataDir = scratchDir("heygm-card-link-input-");
   seedCard(userDataDir);
   const { app, page, close } = await launchApp({
     userDataDir,
     withMockProvider: true,
-    env: { INFINITARY_SHARE_SERVICE_URL: service.address },
+    env: { HEYGM_SHARE_SERVICE_URL: service.address },
   });
   try {
     let url = "";

@@ -32,7 +32,7 @@ import { SecretRequests } from "./requests";
 
 // Intent: INF-4718's plan, piece 4, approved by the captain: "a way for users
 // who have secrets stored in automic vault to easily migrate secrets into
-// infinitary... we need to handle secrets safely not leaking it in plain text
+// heygm... we need to handle secrets safely not leaking it in plain text
 // into unintended places". The tool is on a computer that runs work: the
 // bring runs there, and the values cross once to the home over the
 // authenticated work route. The home's bring owner and that computer's

@@ -48,7 +48,7 @@ export type ModelCheckClient = (typeof MODEL_CHECK_CLIENTS)[number];
  * - `newModels`: each model of the account's provider that carries the
  *   Models board's "new" mark once the read is in the lists, with the levels
  *   it takes; empty when none does, and absent from an older home;
- * - `catalogAt`: when the model catalog Infinitary runs from was published,
+ * - `catalogAt`: when the model catalog HeyGM runs from was published,
  *   since a model it does not define cannot run, however the account offers it;
  * - `cannotRun`: models a Codex account's own list offers that this
  *   catalog does not define, present only when that list was read;

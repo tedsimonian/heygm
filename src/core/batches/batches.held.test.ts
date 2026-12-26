@@ -1409,13 +1409,13 @@ describe("a held batch", () => {
   // Loading a legacy repos.batch_json row through RepoRegistry maps scattered
   // held-batch fields into repairSet at the store boundary and strips legacy keys on save.
   it("normalizes a legacy batch_json row into repairSet when loaded through RepoRegistry", () => {
-    const dir = scratchDir("infinitary-legacy-batch-");
+    const dir = scratchDir("heygm-legacy-batch-");
     const db = openDatabase(dir);
     try {
       const legacy = {
         line: [{ ...FIX, fix: true }],
         open: {
-          branch: "infinitary-batch/legacy",
+          branch: "heygm-batch/legacy",
           base: "0".repeat(40),
           head: "9".repeat(40),
           since: 1_000,

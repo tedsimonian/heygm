@@ -20,7 +20,7 @@ type Step = {
 };
 type Job = { steps?: Step[]; with?: Record<string, unknown> };
 const jobs = (file: string) =>
-  (loadYamlFile(`.github/workflows/${file}`) as { jobs: Record<string, Job> }).jobs;
+  (loadYamlFile(`.github/upstream-workflows/${file}`) as { jobs: Record<string, Job> }).jobs;
 
 const verify = jobs("verify.yml");
 const lane = verify.lane?.steps ?? [];

@@ -4,7 +4,7 @@
   "composerFilesBudget": "Zpráva pojme soubory celkem do {max} MB.",
   "composerFolderNotProject": "Tuto složku se nepodařilo přidat jako projekt.",
   "composerFolderProject": "Tato složka už je jedním z vašich projektů.",
-  "composerHintFeedback": "{command}: sdělit tvůrci aplikace Infinitary problém nebo nápad",
+  "composerHintFeedback": "{command}: sdělit tvůrci aplikace HeyGM problém nebo nápad",
   "composerHintReplaces": "nahradí ·",
   "composerHintSendsAsNew": "odešle jako novou",
   "composerLines": {
@@ -22,7 +22,7 @@
   "composerReplacesLast": "Nahradí vaši poslední zprávu",
   "composerTextNotSent": "Dosud neodeslaný text",
   "composerTextTooBig": "Text je příliš velký, a proto nebyl přidán. Vložený text může mít nejvýše {max} MB.",
-  "composerTooLargeForHome": "Tato zpráva je příliš dlouhá na to, aby šla na druhý počítač odeslat najednou. Přiložte méně obrázků nebo kratší soubory, nebo tam aplikaci Infinitary aktualizujte.",
+  "composerTooLargeForHome": "Tato zpráva je příliš dlouhá na to, aby šla na druhý počítač odeslat najednou. Přiložte méně obrázků nebo kratší soubory, nebo tam aplikaci HeyGM aktualizujte.",
   "composerTooLongShorten": "Příliš dlouhé na odeslání. Nejdřív text zkraťte.",
-  "composerWordsOnly": "Dokud se aplikace Infinitary neaktualizuje, lze posílat jen text. Pro odeslání odeberte obrázky a soubory."
+  "composerWordsOnly": "Dokud se aplikace HeyGM neaktualizuje, lze posílat jen text. Pro odeslání odeberte obrázky a soubory."
 }

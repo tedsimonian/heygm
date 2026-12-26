@@ -29,7 +29,7 @@ import { pressKey, pressWindowKey, typeInto } from "./windowKeys";
  * A task's own branch (docs/forge.md, "A task's own branch"): the first
  * mate's create_task, spawn_crewmate and update_task keep `into` naming a
  * branch where the project lives, refuse a missing one, one under
- * infinitary-batch/ and the task's own branch with nothing filed or changed,
+ * heygm-batch/ and the task's own branch with nothing filed or changed,
  * and the task's details name the branch while it is not the project's own.
  * The project lives in a bare repository on this disk holding main, staging,
  * hotfix and a batch branch; its working branch is staging. Requires desktop
@@ -43,7 +43,7 @@ test.afterEach(async () => {
 });
 
 function projectWithBranches(): string {
-  const root = scratchDir("infinitary-e2e-task-own-branch-");
+  const root = scratchDir("heygm-e2e-task-own-branch-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -52,7 +52,7 @@ function projectWithBranches(): string {
   writeFileSync(join(meter, "README.md"), "# meter\n");
   git(meter, ["add", "-A"]);
   git(meter, ["-c", "user.name=E2E", "-c", "user.email=e2e@localhost", "commit", "-qm", "start"]);
-  for (const branch of ["main", "staging", "hotfix", "infinitary-batch/x"])
+  for (const branch of ["main", "staging", "hotfix", "heygm-batch/x"])
     git(meter, ["push", "--quiet", "origin", `HEAD:refs/heads/${branch}`]);
   return meter;
 }
@@ -110,16 +110,16 @@ test("the first mate keeps a task's own branch, refuses one it cannot use, and t
   apps.push(app);
   const { page } = app;
   const repo = await page.evaluate(async (path) => {
-    const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "meter" });
-    await window.infinitary.devices.runsOn(result.repo.id, null);
-    return window.infinitary.repos.configure(result.repo.id, { workingBranch: "staging" });
+    const result = await window.heygm.repos.setup({ kind: "adopt", path, name: "meter" });
+    await window.heygm.devices.runsOn(result.repo.id, null);
+    return window.heygm.repos.configure(result.repo.id, { workingBranch: "staging" });
   }, projectWithBranches());
   const titles = async () =>
-    (await page.evaluate(() => window.infinitary.tasks.board())).tasks.map((task) => task.title);
+    (await page.evaluate(() => window.heygm.tasks.board())).tasks.map((task) => task.title);
 
   const refusals = await ask(app, "File the meter fixes on their branches.", [
     filing("Fix the meter on release", repo.id, "release"),
-    filing("Fix the meter on the batch", repo.id, "infinitary-batch/x"),
+    filing("Fix the meter on the batch", repo.id, "heygm-batch/x"),
     {
       name: "spawn_crewmate",
       args: {
@@ -155,7 +155,7 @@ test("the first mate keeps a task's own branch, refuses one it cannot use, and t
   const follows = planned(followsFiled);
   const same = planned(sameFiled);
   expect(sameFiled).toContain("staging is already meter's branch");
-  const detail = (id: string) => page.evaluate((task) => window.infinitary.tasks.detail(task), id);
+  const detail = (id: string) => page.evaluate((task) => window.heygm.tasks.detail(task), id);
   expect((await detail(hotfix.id)).repo?.into).toBe("hotfix");
   expect((await detail(follows.id)).repo?.into).toBeUndefined();
   expect((await detail(same.id)).repo?.into).toBeUndefined();
@@ -196,7 +196,7 @@ function mergeCard(taskId: string, title: string): Card {
 }
 
 test("a merge card's fact strip names the branch its change goes into", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-task-own-branch-strip-");
+  const userDataDir = scratchDir("heygm-e2e-task-own-branch-strip-");
   const { repoDir } = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   const cards = [

@@ -53,7 +53,7 @@ let userDataDir: string;
 test.describe.configure({ mode: "serial" });
 
 test.beforeAll(async () => {
-  userDataDir = scratchDir("infinitary-carried-write-");
+  userDataDir = scratchDir("heygm-carried-write-");
   const repo = seedRepo(userDataDir);
   github = await startGitHubStub();
   seedGitHubSignIn(userDataDir);
@@ -94,8 +94,8 @@ async function taskOf(page: Page, marker: string): Promise<string> {
   let id: string | undefined;
   await expect
     .poll(async () => {
-      id = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
-        (item: TaskView) => item.title.includes(marker),
+      id = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find((item: TaskView) =>
+        item.title.includes(marker),
       )?.id;
       return id;
     })

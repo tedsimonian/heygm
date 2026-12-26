@@ -473,7 +473,7 @@ describe("unified sign-in channels", () => {
     try {
       await expect(
         older.signIns.start("mini", "github-copilot", "oauth", undefined, "acme.ghe.com"),
-      ).rejects.toThrow("Update Infinitary on Mac mini to sign in with GitHub Enterprise there.");
+      ).rejects.toThrow("Update HeyGM on Mac mini to sign in with GitHub Enterprise there.");
       expect(older.asked).toHaveLength(0);
 
       const started = await newer.signIns.start(
@@ -556,9 +556,7 @@ describe("unified sign-in channels", () => {
 
       await expect(
         olderHandlers["inf:accounts:sign-in"]("acct-mini-1", { another: true, deviceId: "mini" }),
-      ).rejects.toThrow(
-        "Update Infinitary on Mac mini to sign in with another Google account there.",
-      );
+      ).rejects.toThrow("Update HeyGM on Mac mini to sign in with another Google account there.");
       expect(older.asked).toHaveLength(0);
 
       const again = await newerHandlers["inf:accounts:sign-in"]("acct-mini-1", {
@@ -610,7 +608,7 @@ describe("unified sign-in channels", () => {
   });
 
   // Outside report #508: a computer that was only briefly out of reach was told to update
-  // Infinitary, since the home reports no version for a computer with no connection up.
+  // HeyGM, since the home reports no version for a computer with no connection up.
   it("says an out-of-reach computer is out of reach for custom API and account actions, not to update it", async () => {
     const offline = makeDeviceSignIns([], false, false);
     const { services, homeCalls } = makeServices(offline.signIns);
@@ -647,7 +645,7 @@ describe("unified sign-in channels", () => {
           enabled: false,
         }),
       ).rejects.toThrow(sentence);
-      await expect(signIns.allowNewProject("mini", "acct-mini-1", "infinitary")).rejects.toThrow(
+      await expect(signIns.allowNewProject("mini", "acct-mini-1", "heygm")).rejects.toThrow(
         "Mac mini is out of reach.",
       );
       expect(offline.asked).toHaveLength(0);

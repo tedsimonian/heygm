@@ -2,7 +2,7 @@ import type { Scenario } from "../mockProvider";
 
 /**
  * A Pi crewmate that reports through its shell (docs/axi-commands.md, "The switch"): a
- * commission whose title carries this phrase calls `infinitary-task-axi report` in Pi's own
+ * commission whose title carries this phrase calls `heygm-task-axi report` in Pi's own
  * `bash` tool, then ends its turn once the call's answer comes back.
  */
 export const PI_COMMANDS_MARKER = "through its Pi shell commands";
@@ -19,7 +19,7 @@ export const piCrewCommands: Scenario =
         {
           name: "bash",
           args: {
-            command: `infinitary-task-axi report --text '${PI_COMMAND_SUMMARY}' --summary '${PI_COMMAND_SUMMARY}'`,
+            command: `heygm-task-axi report --text '${PI_COMMAND_SUMMARY}' --summary '${PI_COMMAND_SUMMARY}'`,
           },
         },
       ],

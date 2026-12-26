@@ -54,27 +54,27 @@ test.afterEach(async () => {
 async function joinWithWorkRefused(scenarios?: Scenario[]) {
   const pro = await launchApp({
     ...(scenarios ? { withMockProvider: true, scenarios } : {}),
-    env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" },
+    env: { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" },
   });
   opened.push(pro);
-  const airHome = scratchDir("infinitary-e2e-work-setup-home-");
+  const airHome = scratchDir("heygm-e2e-work-setup-home-");
   standIn = serviceManagerStandIn(airHome);
-  // The system refuses the first start, as macOS does while Login Items keeps Infinitary out.
+  // The system refuses the first start, as macOS does while Login Items keeps HeyGM out.
   standIn.refuseStarts(1);
   const air = await launchApp({
     homeDir: airHome,
     env: {
       ...standIn.env,
-      INFINITARY_DEVICE_NAME: "MacBook Air",
-      INFINITARY_HELPER_DATA_DIR: join(scratchDir("infinitary-e2e-work-setup-work-"), "work"),
+      HEYGM_DEVICE_NAME: "MacBook Air",
+      HEYGM_HELPER_DATA_DIR: join(scratchDir("heygm-e2e-work-setup-work-"), "work"),
     },
   });
   opened.push(air);
 
-  const { link } = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+  const { link } = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
   await air.page.evaluate((text) => {
     // The window starts over as the other Mac's, so the answer may never come back.
-    void window.infinitary.devices.join(text);
+    void window.heygm.devices.join(text);
   }, link);
   await expect(air.page.locator("[data-remote-control]")).toHaveAttribute(
     "data-remote-control",
@@ -109,7 +109,7 @@ test("a Mac whose background was refused says why on both computers, and Try aga
     .poll(async () =>
       pro.page.evaluate(
         async (id) =>
-          (await window.infinitary.devices.list()).find((device) => device.id === id)?.inReach,
+          (await window.heygm.devices.list()).find((device) => device.id === id)?.inReach,
         deviceId,
       ),
     )
@@ -180,7 +180,7 @@ test("setup names the work wait, and sign-in choices return after Fix it in Inte
     "Escape",
   );
   await expect(body.locator('[data-setup-row="github"]')).toBeVisible();
-  const report = (await page.evaluate(() => window.infinitary.devices.signIns())).find(
+  const report = (await page.evaluate(() => window.heygm.devices.signIns())).find(
     (device) => device.deviceId === deviceId,
   );
   const github = deviceSetupActions({

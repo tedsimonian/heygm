@@ -1,4 +1,4 @@
-import { focusWithRing } from "@infinitary/ui";
+import { focusWithRing } from "@heygm/ui";
 import * as m from "./messages.generated";
 
 /**

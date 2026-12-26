@@ -57,20 +57,20 @@ test("the captain asks Firstmate to add a Mac at its address: Devices reaches it
   // home of its own, and the Firstmate this Mac sends, a stand-in that joins
   // at the wire as another user.
   const sshd = await startSshServer();
-  const record = join(scratchDir("infinitary-e2e-remote-record-"), "started");
-  const them = scratchDir("infinitary-e2e-remote-user-");
+  const record = join(scratchDir("heygm-e2e-remote-record-"), "started");
+  const them = scratchDir("heygm-e2e-remote-user-");
   const ssh = sshd.ssh({
     remote: {
       HOME: them,
-      INFINITARY_HELPER_DATA_DIR: join(them, "work"),
-      INFINITARY_DEVICE_NAME: "Mac mini",
+      HEYGM_HELPER_DATA_DIR: join(them, "work"),
+      HEYGM_DEVICE_NAME: "Mac mini",
     },
   });
   const app = await launchApp({
     withMockProvider: true,
     env: {
-      INFINITARY_SSH: ssh.program,
-      INFINITARY_APP_BUNDLE: standInFirstmate(record, BUILDER.uid),
+      HEYGM_SSH: ssh.program,
+      HEYGM_APP_BUNDLE: standInFirstmate(record, BUILDER.uid),
     },
   });
   try {
@@ -90,9 +90,9 @@ test("the captain asks Firstmate to add a Mac at its address: Devices reaches it
     await expectOnlyCheckWords(check, sshd.address);
     await check.getByRole("button", { name: `This is the ${COMPUTER.one}`, exact: true }).click();
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.devices.list())).length)
+      .poll(async () => (await page.evaluate(() => window.heygm.devices.list())).length)
       .toBe(1);
-    const [device] = await page.evaluate(() => window.infinitary.devices.list());
+    const [device] = await page.evaluate(() => window.heygm.devices.list());
     expect(device).toMatchObject({ kind: "work", user: "sam", remoteLogin: sshd.address });
     if (!device) throw new Error("Nothing joined.");
     await expect(await selectDevice(page, device.id)).toContainText(
@@ -139,7 +139,7 @@ test("the captain asks Firstmate to add a Mac at its address: Devices reaches it
     await page.evaluate((said) => {
       const seen = window as Window & { __addressRefusals?: number };
       seen.__addressRefusals = 0;
-      window.infinitary.events.on((event) => {
+      window.heygm.events.on((event) => {
         if (event.type === "device_setup" && event.doing === "add" && event.text === said) {
           seen.__addressRefusals = (seen.__addressRefusals ?? 0) + 1;
         }
@@ -159,7 +159,7 @@ test("the captain asks Firstmate to add a Mac at its address: Devices reaches it
     await expect(question.locator("[data-device-address-refusal]")).toHaveCount(2);
     await pressKey(cancel, "Enter");
     await expect(question).toHaveCount(0);
-    expect(await page.evaluate(() => window.infinitary.devices.list())).toHaveLength(1);
+    expect(await page.evaluate(() => window.heygm.devices.list())).toHaveLength(1);
 
     await page.keyboard.press("Escape");
     // Try again said the same two lines again. Nothing else was added, and no key was used.
@@ -179,8 +179,8 @@ test("the captain asks Firstmate to add a Mac at its address: Devices reaches it
     expect(curl).not.toEqual([]);
     expect(curl.filter((started) => started.includes(code))).toEqual([]);
     const readable = JSON.stringify([
-      await page.evaluate(() => window.infinitary.cards.list()),
-      await page.evaluate(() => window.infinitary.tasks.board()),
+      await page.evaluate(() => window.heygm.cards.list()),
+      await page.evaluate(() => window.heygm.tasks.board()),
     ]);
     expect(readable).not.toContain(PAIRING_LINK_PREFIX);
     expect(readable).not.toContain(code);
@@ -199,8 +199,8 @@ test("a Mac whose user runs another Firstmate's work: Add it asks once, Cancel c
   test.skip(!SSH_SERVER_AVAILABLE, "needs the Mac's own SSH server and client");
   // That user there runs work for another Firstmate already: its grant names that one's key.
   const sshd = await startSshServer();
-  const record = join(scratchDir("infinitary-e2e-remote-record-"), "started");
-  const them = scratchDir("infinitary-e2e-remote-user-");
+  const record = join(scratchDir("heygm-e2e-remote-record-"), "started");
+  const them = scratchDir("heygm-e2e-remote-user-");
   const work = join(them, "work");
   mkdirSync(work, { recursive: true });
   writeFileSync(
@@ -208,13 +208,13 @@ test("a Mac whose user runs another Firstmate's work: Add it asks once, Cancel c
     `${JSON.stringify({ version: 1, grant: { homeKey: "O".repeat(43), deviceId: "old-mini" } })}\n`,
   );
   const ssh = sshd.ssh({
-    remote: { HOME: them, INFINITARY_HELPER_DATA_DIR: work, INFINITARY_DEVICE_NAME: "Mac mini" },
+    remote: { HOME: them, HEYGM_HELPER_DATA_DIR: work, HEYGM_DEVICE_NAME: "Mac mini" },
   });
   const app = await launchApp({
     withMockProvider: true,
     env: {
-      INFINITARY_SSH: ssh.program,
-      INFINITARY_APP_BUNDLE: standInFirstmate(record, BUILDER.uid),
+      HEYGM_SSH: ssh.program,
+      HEYGM_APP_BUNDLE: standInFirstmate(record, BUILDER.uid),
     },
   });
   const started = () => (existsSync(record) ? readFileSync(record, "utf8") : "");
@@ -241,7 +241,7 @@ test("a Mac whose user runs another Firstmate's work: Add it asks once, Cancel c
     await page.keyboard.press("Enter");
     await expect(question).toHaveCount(0);
     expect(started()).toBe("");
-    expect(await page.evaluate(() => window.infinitary.devices.list())).toEqual([]);
+    expect(await page.evaluate(() => window.heygm.devices.list())).toEqual([]);
 
     await addByAddress();
     await expect(question).toBeVisible();
@@ -251,9 +251,9 @@ test("a Mac whose user runs another Firstmate's work: Add it asks once, Cancel c
     ).toBeFocused();
     await page.keyboard.press("Enter");
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.devices.list())).length)
+      .poll(async () => (await page.evaluate(() => window.heygm.devices.list())).length)
       .toBe(1);
-    const [device] = await page.evaluate(() => window.infinitary.devices.list());
+    const [device] = await page.evaluate(() => window.heygm.devices.list());
     expect(device).toMatchObject({ kind: "work", remoteLogin: sshd.address });
     await expect(question).toHaveCount(0);
     expect(started()).toContain(STAND_IN_RECORD.leave);
@@ -283,14 +283,14 @@ test("the first reach shows the check line and sends nothing until this is the M
   process.env.PI_OFFLINE = "1";
   const sshd = await startSshServer();
   sshd.knownHosts("unknown");
-  const record = join(scratchDir("infinitary-e2e-remote-record-"), "started");
-  const them = scratchDir("infinitary-e2e-remote-user-");
+  const record = join(scratchDir("heygm-e2e-remote-record-"), "started");
+  const them = scratchDir("heygm-e2e-remote-user-");
   const ssh = sshd.ssh({
     remote: {
       HOME: them,
       CFFIXED_USER_HOME: them,
-      INFINITARY_HELPER_DATA_DIR: join(them, "work"),
-      INFINITARY_DEVICE_NAME: "Mac mini",
+      HEYGM_HELPER_DATA_DIR: join(them, "work"),
+      HEYGM_DEVICE_NAME: "Mac mini",
       ELECTRON_RENDERER_URL: "",
       PI_OFFLINE: "1",
     },
@@ -301,7 +301,7 @@ test("the first reach shows the check line and sends nothing until this is the M
   });
   const app = await launchApp({
     withMockProvider: true,
-    env: { INFINITARY_SSH: ssh.program, INFINITARY_APP_BUNDLE: bundle },
+    env: { HEYGM_SSH: ssh.program, HEYGM_APP_BUNDLE: bundle },
   });
   try {
     const { page } = app;
@@ -328,13 +328,13 @@ test("the first reach shows the check line and sends nothing until this is the M
     await expect(question.getByLabel(`The other ${COMPUTER.one}'s address`)).toHaveValue(
       sshd.address,
     );
-    expect(await page.evaluate(() => window.infinitary.devices.list())).toHaveLength(0);
+    expect(await page.evaluate(() => window.heygm.devices.list())).toHaveLength(0);
     expect(existsSync(record)).toBe(false);
     await page.keyboard.press("Enter");
     await expect(check).toBeVisible();
     await pressKey(yes, "Enter");
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.devices.list())).length)
+      .poll(async () => (await page.evaluate(() => window.heygm.devices.list())).length)
       .toBe(1);
     await expect(check).toHaveCount(0);
     expect(readFileSync(record, "utf8")).toContain(STAND_IN_RECORD.link);
@@ -349,13 +349,13 @@ test("adding a Mac by its address says how far the copy has gone: preparing it, 
   test.setTimeout(120_000);
   process.env.PI_OFFLINE = "1";
   const sshd = await startSshServer();
-  const record = join(scratchDir("infinitary-e2e-remote-record-"), "started");
-  const them = scratchDir("infinitary-e2e-remote-user-");
+  const record = join(scratchDir("heygm-e2e-remote-record-"), "started");
+  const them = scratchDir("heygm-e2e-remote-user-");
   const ssh = sshd.ssh({
     remote: {
       HOME: them,
-      INFINITARY_HELPER_DATA_DIR: join(them, "work"),
-      INFINITARY_DEVICE_NAME: "Mac mini",
+      HEYGM_HELPER_DATA_DIR: join(them, "work"),
+      HEYGM_DEVICE_NAME: "Mac mini",
     },
   });
   const bundle = standInFirstmate(record, BUILDER.uid);
@@ -364,7 +364,7 @@ test("adding a Mac by its address says how far the copy has gone: preparing it, 
   addStandInPayload(bundle, randomBytes(payload));
   const app = await launchApp({
     withMockProvider: true,
-    env: { INFINITARY_SSH: ssh.program, INFINITARY_APP_BUNDLE: bundle },
+    env: { HEYGM_SSH: ssh.program, HEYGM_APP_BUNDLE: bundle },
   });
   try {
     const { page } = app;
@@ -372,7 +372,7 @@ test("adding a Mac by its address says how far the copy has gone: preparing it, 
     await page.evaluate(() => {
       const seen = window as Window & { __setup?: unknown[] };
       seen.__setup = [];
-      window.infinitary.events.on((event) => {
+      window.heygm.events.on((event) => {
         if (event.type === "device_setup" && event.doing === "add") seen.__setup?.push(event);
       });
     });
@@ -419,14 +419,14 @@ test("+ A computer’s address form lists Macs nearby but this one, and adds one
   process.env.PI_OFFLINE = "1";
   const sshd = await startSshServer();
   sshd.knownHosts("unknown");
-  const record = join(scratchDir("infinitary-e2e-remote-record-"), "started");
-  const them = scratchDir("infinitary-e2e-remote-user-");
+  const record = join(scratchDir("heygm-e2e-remote-record-"), "started");
+  const them = scratchDir("heygm-e2e-remote-user-");
   const ssh = sshd.ssh({
     remote: {
       HOME: them,
       CFFIXED_USER_HOME: them,
-      INFINITARY_HELPER_DATA_DIR: join(them, "work"),
-      INFINITARY_DEVICE_NAME: "Mac mini",
+      HEYGM_HELPER_DATA_DIR: join(them, "work"),
+      HEYGM_DEVICE_NAME: "Mac mini",
       ELECTRON_RENDERER_URL: "",
       PI_OFFLINE: "1",
     },
@@ -441,7 +441,7 @@ test("+ A computer’s address form lists Macs nearby but this one, and adds one
   ]);
   const app = await launchApp({
     withMockProvider: true,
-    env: { INFINITARY_SSH: ssh.program, INFINITARY_APP_BUNDLE: bundle, INFINITARY_DNS_SD: dnsSd },
+    env: { HEYGM_SSH: ssh.program, HEYGM_APP_BUNDLE: bundle, HEYGM_DNS_SD: dnsSd },
   });
   try {
     const { page } = app;
@@ -490,7 +490,7 @@ test("+ A computer’s address form lists Macs nearby but this one, and adds one
       "Enter",
     );
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.devices.list())).length)
+      .poll(async () => (await page.evaluate(() => window.heygm.devices.list())).length)
       .toBe(1);
     // Pairing lists the Mac before the add reply. Until setup ends, opening
     // the form adopts that add and its success closes the form (docs/devices.md).
@@ -514,7 +514,7 @@ test("+ A computer’s address form lists Macs nearby but this one, and adds one
 test("+ A computer’s address form says when macOS has not allowed the local network, and still takes a typed address", async () => {
   const app = await launchApp({
     withMockProvider: true,
-    env: { INFINITARY_DNS_SD: standInDnsSd([], { denied: true }) },
+    env: { HEYGM_DNS_SD: standInDnsSd([], { denied: true }) },
   });
   try {
     const { page } = app;
@@ -540,8 +540,8 @@ test("a Mac that did not let your SSH key in asks for that user's password once,
   // Invented for this test: no person's password, and never kept anywhere.
   const PASSWORD = "invented-e2e-pw-71d3";
   const WRONG = "not-the-e2e-pw-0a9c";
-  const record = join(scratchDir("infinitary-e2e-remote-record-"), "started");
-  const them = scratchDir("infinitary-e2e-remote-user-");
+  const record = join(scratchDir("heygm-e2e-remote-record-"), "started");
+  const them = scratchDir("heygm-e2e-remote-user-");
   const sshd = await startSshServer({ passwords: true, home: them });
   sshd.knownHosts("unknown");
   const ssh = sshd.ssh({
@@ -549,15 +549,15 @@ test("a Mac that did not let your SSH key in asks for that user's password once,
     password: PASSWORD,
     remote: {
       HOME: them,
-      INFINITARY_HELPER_DATA_DIR: join(them, "work"),
-      INFINITARY_DEVICE_NAME: "Mac mini",
+      HEYGM_HELPER_DATA_DIR: join(them, "work"),
+      HEYGM_DEVICE_NAME: "Mac mini",
     },
   });
   const app = await launchApp({
     withMockProvider: true,
     env: {
-      INFINITARY_SSH: ssh.program,
-      INFINITARY_APP_BUNDLE: standInFirstmate(record, BUILDER.uid),
+      HEYGM_SSH: ssh.program,
+      HEYGM_APP_BUNDLE: standInFirstmate(record, BUILDER.uid),
     },
   });
   try {
@@ -605,10 +605,10 @@ test("a Mac that did not let your SSH key in asks for that user's password once,
     await pressKey(addIt, "Enter");
 
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.devices.list())).length)
+      .poll(async () => (await page.evaluate(() => window.heygm.devices.list())).length)
       .toBe(1);
     await expect(asked).toHaveCount(0);
-    const [device] = await page.evaluate(() => window.infinitary.devices.list());
+    const [device] = await page.evaluate(() => window.heygm.devices.list());
     expect(device).toMatchObject({ kind: "work", remoteLogin: sshd.address });
     expect(readFileSync(join(them, ".ssh", "authorized_keys"), "utf8")).toMatch(
       new RegExp(`^ssh-ed25519 \\S+ ${OWN_KEY_COMMENT}\n$`),
@@ -619,8 +619,8 @@ test("a Mac that did not let your SSH key in asks for that user's password once,
 
     // Neither password is in the feed, a card, a task, a saved file, or any ssh's arguments.
     const readable = JSON.stringify([
-      await page.evaluate(() => window.infinitary.cards.list()),
-      await page.evaluate(() => window.infinitary.tasks.board()),
+      await page.evaluate(() => window.heygm.cards.list()),
+      await page.evaluate(() => window.heygm.tasks.board()),
     ]);
     for (const typed of [PASSWORD, WRONG]) {
       await expect(feedLine(page, typed)).toHaveCount(0);

@@ -25,5 +25,5 @@ The host keeps only typed facts: the stop's owner, the blocks links and whether 
 The first mate's fixed context does not grow; the crewmate's grows by the one `stop.owner` field description.
 
 Served sentences removed or altered (`node scripts/served-sentences.ts`), against the base this change builds on: none in the first mate's or a crewmate's fixed instructions.
-It adds two crewmate sentences, the same `stop.owner` description on the report tool and on `infinitary-task-axi report`.
+It adds two crewmate sentences, the same `stop.owner` description on the report tool and on `heygm-task-axi report`.
 The wake words above are served only when their wake fires, so that listing does not read them; their old and new forms sit in the wake word tests.

@@ -95,7 +95,7 @@ async function watchCut(run: RecordedJob[], from: string, refused: string[] = []
   };
   await watch({
     github,
-    context: { repo: { owner: "infinitary-labs", repo: "infinitary-apps" }, runId: 44899938191 },
+    context: { repo: { owner: "tedsimonian", repo: "heygm-apps" }, runId: 44899938191 },
     core: {
       setOutput: (name: string, value: string) => {
         outputs[name] = value;
@@ -257,16 +257,17 @@ type Job = {
     env?: Record<string, string>;
   }[];
 };
-const release = (loadYamlFile(".github/workflows/release.yml") as { jobs: Record<string, Job> })
-  .jobs;
+const release = (
+  loadYamlFile(".github/upstream-workflows/release.yml") as { jobs: Record<string, Job> }
+).jobs;
 // A run from main, as every cut is: the signed installer's build runs only
 // for the release workflow on main.
 const github_ = {
   event_name: "workflow_dispatch",
-  repository: "infinitary-labs/infinitary-apps",
+  repository: "tedsimonian/heygm",
   ref: "refs/heads/main",
   sha: "a".repeat(40),
-  workflow_ref: "infinitary-labs/infinitary-apps/.github/workflows/release.yml@refs/heads/main",
+  workflow_ref: "tedsimonian/heygm/.github/upstream-workflows/release.yml@refs/heads/main",
   run_id: "44899938191",
   run_attempt: "2",
 };
@@ -467,9 +468,9 @@ describe("release.yml stops the cut at its first failed job", () => {
       notice: () => {},
       warning: () => {},
     };
-    const temp = scratchDir("infinitary-cut-watch-");
+    const temp = scratchDir("heygm-cut-watch-");
     const context = {
-      repo: { owner: "infinitary-labs", repo: "infinitary-apps" },
+      repo: { owner: "tedsimonian", repo: "heygm-apps" },
       runId: 44899938191,
       sha: github_.sha,
     };
@@ -482,8 +483,8 @@ describe("release.yml stops the cut at its first failed job", () => {
     );
     expect(asked).toEqual([
       {
-        owner: "infinitary-labs",
-        repo: "infinitary-apps",
+        owner: "tedsimonian",
+        repo: "heygm-apps",
         path: "scripts/batch-stop.mjs",
         ref: github_.sha,
         mediaType: { format: "raw" },

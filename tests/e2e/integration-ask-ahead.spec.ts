@@ -32,7 +32,7 @@ test.afterEach(async () => {
 });
 
 const titles = (page: Page) =>
-  page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.title));
+  page.evaluate(async () => (await window.heygm.cards.list()).map((card) => card.title));
 
 async function approval(page: Page, title: string) {
   await expect.poll(() => titles(page), { timeout: 60_000 }).toContain(title);
@@ -45,7 +45,7 @@ async function approval(page: Page, title: string) {
 // with no card, and a call inside the unticked row raises an ordinary ask.
 test("a crewmate asks ahead with three rows on one card, and the captain's yes on two runs their calls with no card while the third still asks", async () => {
   test.setTimeout(240_000);
-  const userDataDir = scratchDir("infinitary-ask-ahead-");
+  const userDataDir = scratchDir("heygm-ask-ahead-");
   seedGitHubSignIn(userDataDir);
   github = await startGitHubStub({ host: "github.com" });
   launched = await launchApp({
@@ -81,7 +81,7 @@ test("a crewmate asks ahead with three rows on one card, and the captain's yes o
   expect(github.requests().filter((line) => !line.startsWith("GET "))).toEqual([]);
   await expect(card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.once })).toHaveCount(0);
 
-  const evidenceDir = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidenceDir = process.env.HEYGM_TASK_EVIDENCE_DIR;
   if (evidenceDir) {
     await resizeWindow(app, page, { width: 1280, height: 900 });
     const maximize = card.locator('[data-card-size-toggle="maximize"]');

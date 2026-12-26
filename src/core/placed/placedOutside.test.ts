@@ -109,7 +109,7 @@ function onlyFixtureTools(): void {
   // task commands. hostEnv also appends installer directories, so replacing
   // process.env.PATH alone does not isolate it. Keep git for working copies;
   // withTaskShell still adds the real command path when the task is granted it.
-  const bin = scratchDir("infinitary-placed-host-bin-");
+  const bin = scratchDir("heygm-placed-host-bin-");
   symlinkSync("/usr/bin/git", join(bin, "git"));
   const inheritedHostEnv = hostEnvironment.hostEnv;
   const environment = vi.spyOn(hostEnvironment, "hostEnv").mockImplementation((extra) => ({
@@ -122,7 +122,7 @@ function onlyFixtureTools(): void {
 }
 
 // INF-795: "A crewmate on a computer that runs work gets
-// infinitary-integrations-axi, whose list, show and call are forwarded to the
+// heygm-integrations-axi, whose list, show and call are forwarded to the
 // home ... so no sign-in leaves the home." The command runs in the
 // crewmate's shell there through the real launcher, command process and
 // task channel, and each call crosses the real connection to this Mac's
@@ -289,9 +289,9 @@ describe("the integrations command on a computer that runs work", () => {
   it("starts no integrations work on an older major and supplies the command after updating", async () => {
     // An installed command must not supply a missing command on the older
     // computer, even on CI runners that have no task commands of their own.
-    const installed = scratchDir("infinitary-installed-task-command-");
+    const installed = scratchDir("heygm-installed-task-command-");
     writeFileSync(
-      join(installed, "infinitary-integrations-axi"),
+      join(installed, "heygm-integrations-axi"),
       "#!/bin/sh\nprintf 'runner-installed command reached\\n'\nexit 0\n",
       { mode: 0o700 },
     );
@@ -342,7 +342,7 @@ describe("a kept job on a computer that runs work", () => {
     entry = await bundleAxiProcess();
   }, 60_000);
 
-  const KEEP = `infinitary-stops-axi keep --label "nightly photo backup" --check 'true' 'echo removed'`;
+  const KEEP = `heygm-stops-axi keep --label "nightly photo backup" --check 'true' 'echo removed'`;
 
   it("keeps the job there past a merged close, and records it here by that computer", async () => {
     const at = await world(undefined, { jobs: true, taskChannel: entry, leftovers: true });
@@ -352,7 +352,7 @@ describe("a kept job on a computer that runs work", () => {
     const home = at.home();
     model([
       { tools: [shellCommand(KEEP)] },
-      { tools: [shellCommand("infinitary-stops-axi")] },
+      { tools: [shellCommand("heygm-stops-axi")] },
       { text: "The backup keeps running." },
     ]);
     const requests = api.requests.length;
@@ -409,7 +409,7 @@ describe("a kept job on a computer that runs work", () => {
 });
 
 // INF-2468, the captain: "isn't this fundamentally about a file transport
-// protocol between infinitary connected machines?", then "Any file that
+// protocol between heygm connected machines?", then "Any file that
 // computer's user can read, except the app's own sign-ins and keys" with "No
 // click. Each copy adds one line to that task's record."
 describe("the files command between this Mac and a computer that runs work", () => {
@@ -423,7 +423,7 @@ describe("the files command between this Mac and a computer that runs work", () 
    * Mac's files command over a scratch home folder.
    */
   async function withFiles() {
-    const homeFolder = realpathSync(scratchDir("infinitary-files-home-folder-"));
+    const homeFolder = realpathSync(scratchDir("heygm-files-home-folder-"));
     mkdirSync(join(homeFolder, "Documents"));
     mkdirSync(join(homeFolder, "Projects"));
     const at = await world(undefined, {
@@ -514,7 +514,7 @@ describe("the files command between this Mac and a computer that runs work", () 
 
   it("copies a file from the computer that runs work for a task on this Mac, piece by piece over the connection", async () => {
     const { at, home } = await withFiles();
-    const folder = realpathSync(scratchDir("infinitary-files-there-"));
+    const folder = realpathSync(scratchDir("heygm-files-there-"));
     const footage = randomBytes(9 * 1024 * 1024 + 17);
     writeFileSync(join(folder, "footage.mov"), footage);
     seedTask(home.tasks, { id: "t-here", title: "Edit the footage", status: "running" });
@@ -585,10 +585,10 @@ describe("the files command between this Mac and a computer that runs work", () 
     expect(setAside()).toEqual([]);
     const reads = new CardFileReads({
       card: (id) => home.cards().find((one) => one.id === id),
-      localDir: () => scratchDir("infinitary-card-files-none-here-"),
+      localDir: () => scratchDir("heygm-card-files-none-here-"),
       router: home.files,
     });
-    const downloads = scratchDir("infinitary-card-files-downloads-");
+    const downloads = scratchDir("heygm-card-files-downloads-");
     const saved = await saveIntoDownloads({
       folder: downloads,
       read: (offset) => reads.piece(card.id, file.id, offset),
@@ -618,7 +618,7 @@ describe("the Secrets command on a computer that runs work", () => {
   it("lists and shows this Mac's secrets from the crewmate's shell there, while a use, its value and custody stay here", async () => {
     const value = "invented-staging-database-password";
     const custody = disposableCustody();
-    const dir = scratchDir("infinitary-placed-secrets-");
+    const dir = scratchDir("heygm-placed-secrets-");
     const raised: string[] = [];
     let confirms = 0;
     const settings = new SecretsSettings({
@@ -748,7 +748,7 @@ describe("asking to keep a secret from a computer that runs work", () => {
 
   beforeEach(onlyFixtureTools);
 
-  const ASK = `infinitary-secrets-axi ask --name 'Stripe test key' --place 'Test' --reason 'Charge the test card in the checkout tests' --id checkout`;
+  const ASK = `heygm-secrets-axi ask --name 'Stripe test key' --place 'Test' --reason 'Charge the test card in the checkout tests' --id checkout`;
 
   /** This Mac's Secrets, a computer joined to it that lists `changes`, and a crewmate there that asks once. */
   async function askThere(changes?: readonly string[]) {
@@ -757,7 +757,7 @@ describe("asking to keep a secret from a computer that runs work", () => {
     const settings = new SecretsSettings({
       open: (initialize) =>
         ProtectedSecrets.open({
-          dir: scratchDir("infinitary-placed-secret-asks-"),
+          dir: scratchDir("heygm-placed-secret-asks-"),
           custody: disposableCustody(),
           initialize,
           environment: () => ({}),
@@ -855,7 +855,7 @@ describe("asking to keep a secret from a computer that runs work", () => {
 
 // INF-4718's plan, piece 4, approved by the captain: "a way for users who
 // have secrets stored in automic vault to easily migrate secrets into
-// infinitary... we need to handle secrets safely not leaking it in plain text
+// heygm... we need to handle secrets safely not leaking it in plain text
 // into unintended places". The plan: "a tool on a computer that runs work:
 // bring runs there and values cross once to the home over the authenticated
 // work route, with a named contract change." The bring runs in the
@@ -878,7 +878,7 @@ describe("bringing secrets from a tool on a computer that runs work", () => {
     const raised: Omit<Card, "author" | "priority" | "status" | "createdAt">[] = [];
     const heard: { task: string; ended: SecretBringEnded }[] = [];
     const owner = await ProtectedSecrets.open({
-      dir: scratchDir("infinitary-placed-secret-brings-"),
+      dir: scratchDir("heygm-placed-secret-brings-"),
       custody: disposableCustody(),
       initialize: true,
       environment: () => ({}),
@@ -909,7 +909,7 @@ describe("bringing secrets from a tool on a computer that runs work", () => {
       taskTitle: () => "Move the deploy key",
     });
     const computers = new Set<string>();
-    const tools = realpathSync(scratchDir("infinitary-placed-bring-tool-"));
+    const tools = realpathSync(scratchDir("heygm-placed-bring-tool-"));
     const av = join(tools, "av");
     writeFileSync(av, `#!/bin/sh\nprintf 'DEPLOY_TOKEN=${VALUE}\\0'\n`);
     chmodSync(av, 0o755);
@@ -944,7 +944,7 @@ describe("bringing secrets from a tool on a computer that runs work", () => {
       {
         tools: [
           shellCommand(
-            `infinitary-secrets-axi bring --from '${from}' --reason 'Move the deploy key' --id deploy`,
+            `heygm-secrets-axi bring --from '${from}' --reason 'Move the deploy key' --id deploy`,
           ),
         ],
       },

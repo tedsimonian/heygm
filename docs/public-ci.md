@@ -1,11 +1,11 @@
 # Public CI and release access
 
-`infinitary-apps` is the new home for development, pull requests, batches and releases after cutover.
+`heygm-apps` is the new home for development, pull requests, batches and releases after cutover.
 The existing private repository keeps running until that switch.
 
 ## Pull requests and runners
 
-`infinitary-apps` is public and open to pull requests from everyone: pull request creation is set to all, and forking is on.
+`heygm-apps` is public and open to pull requests from everyone: pull request creation is set to all, and forking is on.
 Set fork run approval to require approval for all external contributors, and read it back ("Outside contributors").
 Read back effective access, including team and organization grants, rather than using the displayed account role alone.
 The swept batch accepts only pull requests whose head repository is the current repository, from its reserved branch prefix into the default base branch.
@@ -163,7 +163,7 @@ GitHub sorts each new outside issue and pull request with no model, and a mainta
   A failed run of `ci`, `contributors` or `docs-site` also adds the label through the failed-check note, unless every failed check also fails on `main`, and a passing rerun of that version, or the crew's update of it whose every check passes, takes the note's label off again, even after such a reply ("The failed-check note").
 - **The triage mark.**
   `triage-mark.yml` reads each new comment (`scripts/triage-mark.mjs`).
-  A comment from an account that can write to the project, judged by GitHub's collaborator permission API and never by the comment's author relation, may end with `<!-- infinitary-triage v1 disposition=NAME -->`.
+  A comment from an account that can write to the project, judged by GitHub's collaborator permission API and never by the comment's author relation, may end with `<!-- heygm-triage v1 disposition=NAME -->`.
   Each disposition takes `needs triage` off:
 
   | Disposition | Labels | Closes |
@@ -218,7 +218,7 @@ GitHub sorts each new outside issue and pull request with no model, and a mainta
   Every job runs on GitHub's hosted Ubuntu with no cache, and a run starts at most 25 batches of 20, and a day 60 (`tests/intake-shadow-workflow.test.ts`).
 - **Bugs reproduced on GitHub.**
   A public repository of its own,
-  `infinitary-labs/reproduce-lab`,
+  `tedsimonian/reproduce-lab`,
   runs the bugs labeled `needs reproduce` with an agent that has a shell,
   so it holds nothing of this repository:
   its token cannot write here,
@@ -265,18 +265,18 @@ It checks out only its script, `scripts/intake-labels.mjs` and `CLA.md` from the
 
 ### The Careful review check
 
-An outside pull request is raised with Infinitary at the Careful rigor level: an independent review and live validation that the review accepted, of its newest version (`CONTRIBUTING.md`, "Infinitary's Careful review").
-Infinitary then writes a record at the end of the pull request's story, hidden from its page in HTML comments: no-mistakes' signature line and its v1 attestation, with `producer` set to `infinitary` and a `live_validation` object (`src/core/forge/pipelineAttestation.ts`).
-Infinitary writes that record only for a project whose default branch's check files name it, so `careful-review-check.yml` names `no-mistakes-pipeline-attestation` in its opening comment (`docs/forge.md`, "No-mistakes' attestation").
-`careful-review-check.yml` sets the commit status "PR raised with Infinitary's Careful review" on each pull request's newest commit (`scripts/careful-review-check.mjs`):
+An outside pull request is raised with HeyGM at the Careful rigor level: an independent review and live validation that the review accepted, of its newest version (`CONTRIBUTING.md`, "HeyGM's Careful review").
+HeyGM then writes a record at the end of the pull request's story, hidden from its page in HTML comments: no-mistakes' signature line and its v1 attestation, with `producer` set to `heygm` and a `live_validation` object (`src/core/forge/pipelineAttestation.ts`).
+HeyGM writes that record only for a project whose default branch's check files name it, so `careful-review-check.yml` names `no-mistakes-pipeline-attestation` in its opening comment (`docs/forge.md`, "No-mistakes' attestation").
+`careful-review-check.yml` sets the commit status "PR raised with HeyGM's Careful review" on each pull request's newest commit (`scripts/careful-review-check.mjs`):
 
 - a pull request from one of the project's own branches, a task's or a batch's, passes at once;
-- an outside one passes when its description carries the signature line and its first record parses, has `producer` `infinitary` with a `live_validation` verdict and counts, names the pull request's newest version, and marks review, test and document completed;
-- it also passes a record naming an earlier version when the maintainer's crew brought that version up to date to the newest one: comments from accounts that can write, judged by GitHub's collaborator permission, carry crew-update marks leading from the record's version to the newest (`<!-- infinitary-crew-update v1 from=<version> to=<version> -->`, "Carrying it to the merge" in `docs/outside-intake.md`); commit authorship is never read, since a contributor can write any name on a commit;
-- otherwise it fails and keeps one comment, edited in place, saying why and how to raise the pull request with Infinitary; once a later version passes, the comment says so.
+- an outside one passes when its description carries the signature line and its first record parses, has `producer` `heygm` with a `live_validation` verdict and counts, names the pull request's newest version, and marks review, test and document completed;
+- it also passes a record naming an earlier version when the maintainer's crew brought that version up to date to the newest one: comments from accounts that can write, judged by GitHub's collaborator permission, carry crew-update marks leading from the record's version to the newest (`<!-- heygm-crew-update v1 from=<version> to=<version> -->`, "Carrying it to the merge" in `docs/outside-intake.md`); commit authorship is never read, since a contributor can write any name on a commit;
+- otherwise it fails and keeps one comment, edited in place, saying why and how to raise the pull request with HeyGM; once a later version passes, the comment says so.
 
 The status names the live validation's verdict and counts on a pass and the reason on a failure.
-A record written by no-mistakes alone fails, since only Infinitary's Careful record counts here.
+A record written by no-mistakes alone fails, since only HeyGM's Careful record counts here.
 The check reads the description and newest version live from GitHub's API, never from the event, because a rerun replays its first event's payload.
 
 The record is words in the description, and the author can type it by hand, so the check tells contributors what the project expects and never proves that a review happened.
@@ -402,8 +402,8 @@ Place credentials in the environment of their consumers, not in repository- or o
 | `ios-release` | App Store Connect values used for TestFlight readiness, upload, availability and external testing |
 | `docs-site` | Docs site publishing credentials |
 | `intake-agents` | The Claude plan token, `CLAUDE_CODE_OAUTH_TOKEN`, of GitHub's side of intake (`docs/outside-intake.md`, "On GitHub") and the registry's review ("The registry") |
-| `reproduce`, in `infinitary-labs/reproduce-lab` | The same Claude plan's token, `CLAUDE_CODE_OAUTH_TOKEN`, for the agent that reproduces bugs; only `main` there reaches it |
-| `planted`, in `infinitary-labs/reproduce-lab` | A made-up `CLAUDE_CODE_OAUTH_TOKEN`, `PLANTED_TOKEN` in `scripts/intake/reproduce/agent.mjs`, which no account has |
+| `reproduce`, in `tedsimonian/reproduce-lab` | The same Claude plan's token, `CLAUDE_CODE_OAUTH_TOKEN`, for the agent that reproduces bugs; only `main` there reaches it |
+| `planted`, in `tedsimonian/reproduce-lab` | A made-up `CLAUDE_CODE_OAUTH_TOKEN`, `PLANTED_TOKEN` in `scripts/intake/reproduce/agent.mjs`, which no account has |
 | `release-announcement` | The Discord webhook and the X OAuth client ID and secret, rotating refresh token and repository-scoped Environments write token (`docs/alpha.md`, "Announcing a stable") |
 
 The signed installer workflow (`mac-installer.yml`) declares no credentials, and `release.yml` and `verify.yml` call it with `secrets: inherit`: a called workflow reads its job environment's credentials only when its caller hands its secrets on.

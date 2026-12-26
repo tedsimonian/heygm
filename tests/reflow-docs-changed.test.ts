@@ -14,7 +14,7 @@ const long =
 // INF-17330: a changed line over 200 characters is asked to break; "It never asks for lines the change did not touch,
 // and a merge batch is not checked."
 it("asks only for what a change touched, and nothing of a merge batch", () => {
-  const root = scratchDir("infinitary-long-lines-");
+  const root = scratchDir("heygm-long-lines-");
   const git = (...args: string[]) =>
     execFileSync("git", ["-c", "user.name=Test", "-c", "user.email=test@localhost", ...args], {
       cwd: root,
@@ -28,7 +28,7 @@ it("asks only for what a change touched, and nothing of a merge batch", () => {
   git("init", "-q", "-b", "main");
   write("docs/forge.md", `# Forge\n\n${long}\n\nAn old line.\n`);
   write("primitives/README.md", "# Primitives\n");
-  write(".claude/skills/infinitary-design/readme.md", "# Design\n");
+  write(".claude/skills/heygm-design/readme.md", "# Design\n");
   git("add", "-A");
   git("commit", "-q", "-m", "docs: say what the batch runs");
   const base = git("rev-parse", "HEAD");
@@ -47,13 +47,13 @@ it("asks only for what a change touched, and nothing of a merge batch", () => {
     });
   expect(run({}).stderr).toContain("docs/forge/new.md: line 3 is over 200 characters");
   expect(run({}).status).toBe(1);
-  expect(run({ GITHUB_HEAD_REF: "infinitary-batch/06100716" }).status).toBe(0);
+  expect(run({ GITHUB_HEAD_REF: "heygm-batch/06100716" }).status).toBe(0);
 });
 
 // INF-17330: "It never asks for lines the change did not touch". A branch rebuilt on a merge batch's version holds the
 // batch's other changes, and a local --write there broke their lines too, a clash with each of them.
 it("leaves the lines of the batch a branch is built on", () => {
-  const root = scratchDir("infinitary-long-lines-");
+  const root = scratchDir("heygm-long-lines-");
   const git = (...args: string[]) =>
     execFileSync("git", ["-c", "user.name=Test", "-c", "user.email=test@localhost", ...args], {
       cwd: root,
@@ -78,14 +78,14 @@ it("leaves the lines of the batch a branch is built on", () => {
   write("docs/helper.md", "# Helper\n\nA move waits for the turn.\n");
   write("docs/helper/README.md", "# Helper notes\n");
   write("primitives/README.md", "# Primitives\n");
-  write(".claude/skills/infinitary-design/readme.md", "# Design\n");
+  write(".claude/skills/heygm-design/readme.md", "# Design\n");
   commit("docs(move): say what a move waits for");
 
   git("checkout", "-q", "-b", "change");
   const theirs = `# Helper\n\nA move waits for the turn.\n${long}\n`;
   write("docs/helper.md", theirs);
   commit("docs(batches): say what the batch runs");
-  git("update-ref", "refs/remotes/origin/infinitary-batch/06100716", "HEAD");
+  git("update-ref", "refs/remotes/origin/heygm-batch/06100716", "HEAD");
   write("docs/helper/own.md", `# Own\n\n${long}\n`);
   commit("docs(move): add a note");
 

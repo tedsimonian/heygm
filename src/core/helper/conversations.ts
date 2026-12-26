@@ -257,7 +257,7 @@ export type ComputerBrowserParts = Pick<
 export async function startConversations(options: {
   source?: import("../selfSource/resolve").SelfSourceReader;
   dataDir: string;
-  /** Infinitary's own command folders here, which a protected run may never name. */
+  /** HeyGM's own command folders here, which a protected run may never name. */
   commandFolders?: string[];
   /**
    * The run's own task folders' writer, whose open tasks the resource sample

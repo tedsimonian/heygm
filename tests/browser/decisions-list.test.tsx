@@ -73,7 +73,7 @@ function draw(view: DecisionsView, props: { error?: string | null; saving?: bool
 
 beforeEach(() => {
   bridge = fakeBridge(freshHome());
-  Object.defineProperty(window, "infinitary", { value: bridge.api, configurable: true });
+  Object.defineProperty(window, "heygm", { value: bridge.api, configurable: true });
   mount = document.createElement("div");
   document.body.append(mount);
   root = createRoot(mount);

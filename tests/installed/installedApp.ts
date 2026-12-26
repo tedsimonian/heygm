@@ -29,10 +29,10 @@ export type InstalledApp = {
 
 /** The installed executable this run checks, named by the package check. */
 export function installedExecutable(): string {
-  const executable = process.env.INFINITARY_INSTALLED_APP?.trim();
+  const executable = process.env.HEYGM_INSTALLED_APP?.trim();
   if (!executable) {
     throw new Error(
-      "INFINITARY_INSTALLED_APP names the installed package's executable (docs/linux-packages.md, docs/windows.md).",
+      "HEYGM_INSTALLED_APP names the installed package's executable (docs/linux-packages.md, docs/windows.md).",
     );
   }
   return executable;
@@ -74,7 +74,7 @@ async function appWindow(browser: Browser): Promise<Page> {
       async () => {
         for (const page of browser.contexts().flatMap((context) => context.pages())) {
           const bridged = await page
-            .evaluate(() => typeof window.infinitary?.app?.healthcheck === "function")
+            .evaluate(() => typeof window.heygm?.app?.healthcheck === "function")
             .catch(() => false);
           if (bridged) {
             found = page;
@@ -102,7 +102,7 @@ function homeEnv(homeDir: string): Record<string, string> {
   }
   return {
     HOME: homeDir,
-    TMPDIR: scratchDir("infinitary-installed-tmp-"),
+    TMPDIR: scratchDir("heygm-installed-tmp-"),
     XDG_CONFIG_HOME: join(homeDir, ".config"),
     XDG_CACHE_HOME: join(homeDir, ".cache"),
     XDG_DATA_HOME: join(homeDir, ".local", "share"),
@@ -126,8 +126,8 @@ export async function launchInstalled(
   } = {},
 ): Promise<InstalledApp> {
   const own = options.ownDataDir;
-  const userDataDir = own ?? scratchDir("infinitary-installed-data-");
-  const homeDir = own ? "" : scratchDir("infinitary-installed-home-");
+  const userDataDir = own ?? scratchDir("heygm-installed-data-");
+  const homeDir = own ? "" : scratchDir("heygm-installed-home-");
   const mockProvider =
     options.reuseMockProvider ?? (await startMockProvider({ scenarios: options.scenarios }));
   if (own) rmSync(join(own, "DevToolsActivePort"), { force: true });
@@ -168,7 +168,7 @@ export async function launchInstalled(
       clearTimeout(killed);
     }
     if (!options.reuseMockProvider) await mockProvider.close();
-    const evidence = process.env.INFINITARY_INSTALLED_EVIDENCE;
+    const evidence = process.env.HEYGM_INSTALLED_EVIDENCE;
     if (evidence) {
       mkdirSync(evidence, { recursive: true });
       writeFileSync(join(evidence, "app-output.txt"), log.join(""));

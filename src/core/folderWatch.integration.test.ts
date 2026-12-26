@@ -26,7 +26,7 @@ afterEach(() => {
 /** The built program under a path of this test's own, so only it answers to that path. */
 function ownProgram(): string {
   buildFolderWatchHelper();
-  const own = join(scratchDir("infinitary-folder-watch-program-"), FOLDER_WATCH_HELPER);
+  const own = join(scratchDir("heygm-folder-watch-program-"), FOLDER_WATCH_HELPER);
   copyFileSync(
     loadBinProgram({ packaged: false, resourcesDir: "", appDir: repoRoot }, FOLDER_WATCH_HELPER),
     own,
@@ -60,7 +60,7 @@ async function writtenAndHeard(file: string, heard: () => boolean): Promise<void
 
 describe.skipIf(process.platform !== "darwin")("a Mac's folder watches", () => {
   it("name what changed inside each folder, with what its folders hold only when asked", async () => {
-    const dir = scratchDir("infinitary-folder-watch-");
+    const dir = scratchDir("heygm-folder-watch-");
     mkdirSync(join(dir, "in/temp"), { recursive: true });
     const program = new FolderWatchProgram(ownProgram());
     const deep = new Set<string | null>();
@@ -84,7 +84,7 @@ describe.skipIf(process.platform !== "darwin")("a Mac's folder watches", () => {
   });
 
   it("go on after their program is ended, told that any name may have changed meanwhile", async () => {
-    const dir = realpathSync(scratchDir("infinitary-folder-watch-"));
+    const dir = realpathSync(scratchDir("heygm-folder-watch-"));
     const own = ownProgram();
     const program = new FolderWatchProgram(own, 10);
     const heard: (string | null)[] = [];
@@ -99,7 +99,7 @@ describe.skipIf(process.platform !== "darwin")("a Mac's folder watches", () => {
   });
 
   it("leave no program running once the last of them closes", async () => {
-    const dir = scratchDir("infinitary-folder-watch-");
+    const dir = scratchDir("heygm-folder-watch-");
     const own = ownProgram();
     const program = new FolderWatchProgram(own);
     const watchers = [program.watch(dir, {}, () => {}), program.watch(dir, {}, () => {})];
@@ -113,7 +113,7 @@ describe.skipIf(process.platform !== "darwin")("a Mac's folder watches", () => {
 // docs/run.md: a force stop reaches a run whose main thread is stuck, at the change itself.
 describe.skipIf(process.platform !== "darwin")("a stuck run's reading of force stops", () => {
   it("hears its stop through a program of its own, with no clock to help it", async () => {
-    const dataDir = scratchDir("infinitary-folder-watch-");
+    const dataDir = scratchDir("heygm-folder-watch-");
     const dir = join(dataDir, RUN_FORCE_DIR);
     mkdirSync(dir);
     const startedAt = "2026-12-25T18:45:29.019Z";

@@ -403,7 +403,7 @@ export const talkChannels = {
     response: repoViewSchema,
   },
   // The captain's Apply of a repository's waiting change to its own
-  // `.infinitary/settings.json`, at the commit Settings showed
+  // `.heygm/settings.json`, at the commit Settings showed
   // (docs/project-files.md, "Settings"); refused once the change moved.
   "inf:repos:apply-file-settings": {
     effect: "change",

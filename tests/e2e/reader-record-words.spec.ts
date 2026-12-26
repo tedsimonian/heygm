@@ -40,7 +40,7 @@ async function findRecord(page: Page, task: { key: string; id: string; title: st
  */
 // biome-ignore lint/correctness/noEmptyPattern: Playwright needs the fixture slot for testInfo; Electron owns the window.
 test("a reader's saved words show on its record without their reader-data marks", async ({}, testInfo) => {
-  const userDataDir = scratchDir("infinitary-reader-record-");
+  const userDataDir = scratchDir("heygm-reader-record-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const { reader, followup } = seedReaderRecord(tasks);
@@ -48,8 +48,7 @@ test("a reader's saved words show on its record without their reader-data marks"
   expect(tasks.get(followup.id)?.goal).toMatch(READER_MARKS);
   expect(tasks.get(reader.id)?.outcome).toMatch(READER_MARKS);
   db.close();
-  const evidence =
-    testInfo.repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+  const evidence = testInfo.repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
   const picture = (name: string) => (evidence ? join(evidence, name) : testInfo.outputPath(name));
   const app = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -88,8 +87,8 @@ test("a reader's saved words show on its record without their reader-data marks"
     // The board and both records, as the window and the phones read them, carry no marks.
     const served = await page.evaluate(
       async (ids) => ({
-        board: await window.infinitary.tasks.board(),
-        details: await Promise.all(ids.map((id) => window.infinitary.tasks.detail(id))),
+        board: await window.heygm.tasks.board(),
+        details: await Promise.all(ids.map((id) => window.heygm.tasks.detail(id))),
       }),
       [reader.id, followup.id],
     );

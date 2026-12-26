@@ -26,7 +26,7 @@ import { shellWord } from "./joinCommand";
  * an already authenticated session (`../terminalStep/sshStep.ts`).
  */
 
-/** The ssh the home starts: the system's own, or a development run's stand-in (`INFINITARY_SSH`). */
+/** The ssh the home starts: the system's own, or a development run's stand-in (`HEYGM_SSH`). */
 export type SshProgram = {
   program: string;
   args: readonly string[];
@@ -268,7 +268,7 @@ export const SSH_MASTER_OPTIONS: readonly string[] = [
 ];
 
 /** Where the app's control sockets go: a folder of its own under `/tmp`, so the path fits. */
-export const CONTROL_FOLDER_PREFIX = "infinitary-c-";
+export const CONTROL_FOLDER_PREFIX = "heygm-c-";
 /** The longest socket path macOS keeps, without its closing zero. */
 const SOCKET_PATH_LIMIT = 103;
 /** What SSH adds to a control socket's path while it makes it: a dot and 16 random letters. */

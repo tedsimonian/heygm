@@ -14,8 +14,8 @@ A clock comes from the machine's own time. Nothing to fetch, nothing to
 persist, no server half at all.
 
 ```tsx
-import type { PanelProps } from "@infinitary/contracts";
-import { MicroLabel } from "@infinitary/ui";
+import type { PanelProps } from "@heygm/contracts";
+import { MicroLabel } from "@heygm/ui";
 import { useEffect, useState } from "react";
 
 const clock = new Intl.DateTimeFormat("en-GB", {

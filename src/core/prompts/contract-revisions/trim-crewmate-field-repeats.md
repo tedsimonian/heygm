@@ -1,6 +1,6 @@
 # Trim crewmate field words a neighbouring text already says
 
-A crewmate's largest reading (the Claude runtime, a pull request at the Careful level) stood 60 tokens over its budget, 33,852 against 33,792, once the card rules rewrite, the put-off by reply and the note naming `infinitary-task-axi sql` joined it.
+A crewmate's largest reading (the Claude runtime, a pull request at the Careful level) stood 60 tokens over its budget, 33,852 against 33,792, once the card rules rewrite, the put-off by reply and the note naming `heygm-task-axi sql` joined it.
 The budget test read that case at 34,492, since it also counted `sql`'s schema as a typed tool, which no crewmate session holds: a session on tools leaves it out (`servedAsTools`) and names the command in a shell note (`commandOnlyNote`).
 The test now counts what the session is served, the note included and the schema left out; both budgets and both lines are unchanged.
 This trim takes 113 tokens out, so that reading comes to 33,739 and keeps 53 tokens of room.
@@ -37,19 +37,19 @@ Served sentences removed or altered, comparing what a session is served on both 
 8. tool check_change · captainGuidance · evidence
    - Before: Why the captain's words do or do not change the work
    - Mark: dropped as a repeat; `captainGuidance` itself says "evidence says why." after what each impact means.
-9. command infinitary-task-axi report · stop.why
+9. command heygm-task-axi report · stop.why
    - Mark: the command's help serves the field's words, so its mark is 3.
-10. command infinitary-task-axi followup · --test-failure
+10. command heygm-task-axi followup · --test-failure
     - Mark: as 9; its mark is 1.
-11. command infinitary-task-axi followup · --test-path
+11. command heygm-task-axi followup · --test-path
     - Mark: as 9; its mark is 2.
-12. command infinitary-card-axi reply · --settles
+12. command heygm-card-axi reply · --settles
     - Mark: as 9; its mark is 4.
-13. command infinitary-card-axi reply · --puts-off
+13. command heygm-card-axi reply · --puts-off
     - Mark: as 9; its mark is 5.
-14. command infinitary-change-axi check · conflictRepair.evidence
+14. command heygm-change-axi check · conflictRepair.evidence
     - Mark: as 9; its mark is 6.
-15. command infinitary-change-axi check · conflictRepair.validation
+15. command heygm-change-axi check · conflictRepair.validation
     - Mark: as 9; its mark is 7.
-16. command infinitary-change-axi check · captainGuidance.evidence
+16. command heygm-change-axi check · captainGuidance.evidence
     - Mark: as 9; its mark is 8.

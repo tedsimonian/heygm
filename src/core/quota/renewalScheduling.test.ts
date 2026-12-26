@@ -23,7 +23,7 @@ const databases: ReturnType<typeof openInMemoryDatabase>[] = [];
 function fixture(renewing = true) {
   let renew = renewing;
   const clock = { now: Date.parse("2026-12-03T16:47:00-08:00") };
-  const dir = scratchDir("infinitary-session-renewal-");
+  const dir = scratchDir("heygm-session-renewal-");
   const file = join(dir, ".credentials.json");
   let written = 100;
   const save = (accessToken: string) => {
@@ -120,7 +120,7 @@ function fixture(renewing = true) {
 }
 
 function evidence(scenario: string, events: string[], reading?: unknown) {
-  if (process.env.INFINITARY_CLAUDE_RENEWAL_EVIDENCE === "1")
+  if (process.env.HEYGM_CLAUDE_RENEWAL_EVIDENCE === "1")
     console.log(JSON.stringify({ scenario, events, reading }));
 }
 

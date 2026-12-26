@@ -69,7 +69,7 @@ export async function sshStep(
   try {
     if (!key || step.platform === "win32" || !singlePassword(secret))
       return { result: "changed", exit: null };
-    dir = await mkdtemp(join(tmpdir(), "infinitary-step-"));
+    dir = await mkdtemp(join(tmpdir(), "heygm-step-"));
     const file = join(dir, "known_hosts");
     await writeFile(file, `${knownHostsLine(address, key)}\n`, { mode: 0o600 });
     const id = randomUUID();

@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import orders from "../../ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/ReadOrder.json";
+import orders from "../../ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/ReadOrder.json";
 import { ReadDrain, readOrder } from "./readOrder";
 
 // docs/view.md: a foldable delta saves a read, not one separately owed by a push.

@@ -111,7 +111,7 @@ function connect(): Home {
   resetShell();
   const home = new Home();
   vi.stubGlobal("window", {
-    infinitary: {
+    heygm: {
       cards: {
         thread: () => home.request(() => {}),
         reply: (_card: string, text: string) => home.request(() => home.accept("captain", text)),

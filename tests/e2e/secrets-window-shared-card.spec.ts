@@ -25,7 +25,7 @@ import { pressKey } from "./windowKeys";
  * a series of secret uses asked for the system password once per use): an
  * approving Mac's window answers a shared Secrets card of seven crew uses
  * with one press, one confirmation there and one signed list
- * (`infinitary-secrets-decision/2`), and the home runs every ticked row and
+ * (`heygm-secrets-decision/2`), and the home runs every ticked row and
  * refuses the unticked one without asking anything itself (docs/secrets.md,
  * "Uses that wait together" and "Remote decisions").
  * Data: two apps on `launchSecrets`' disposable custody with counting
@@ -61,7 +61,7 @@ test("an approving Mac's window allows a shared card's ticked rows with one pres
     privateKey: pair.privateKey.export({ format: "der", type: "pkcs8" }).toString("base64"),
     publicKey: pair.publicKey.export({ format: "der", type: "spki" }).toString("base64"),
   };
-  const pro = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: PRO } });
+  const pro = await launchSecrets({ env: { HEYGM_DEVICE_NAME: PRO } });
   let air: LaunchedApp | undefined;
   try {
     const confirmations = (app: LaunchedApp["app"]) =>
@@ -81,28 +81,28 @@ test("an approving Mac's window allows a shared card's ticked rows with one pres
       LABEL,
     );
 
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
     air = await launchSecrets({
       approver: Buffer.from(JSON.stringify(own)),
-      env: { INFINITARY_DEVICE_NAME: AIR },
+      env: { HEYGM_DEVICE_NAME: AIR },
     });
     const win = air;
     await win.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     await expect(win.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
       "in-reach",
       { timeout: 30_000 },
     );
-    const paired = (await pro.page.evaluate(() => window.infinitary.devices.list())).find(
+    const paired = (await pro.page.evaluate(() => window.heygm.devices.list())).find(
       ({ name }) => name === AIR,
     );
     if (!paired) throw new Error("The home did not list the linked window");
 
     await test.step("the window's key is enrolled on the home", async () => {
       await pro.page.evaluate(
-        (id) => window.infinitary.secrets.action({ kind: "ask-phone", paired: id }),
+        (id) => window.heygm.secrets.action({ kind: "ask-phone", paired: id }),
         paired.id,
       );
       await pressKey(
@@ -114,7 +114,7 @@ test("an approving Mac's window allows a shared card's ticked rows with one pres
       );
       await expect
         .poll(async () =>
-          (await pro.page.evaluate(() => window.infinitary.secrets.view())).devices.map(
+          (await pro.page.evaluate(() => window.heygm.secrets.view())).devices.map(
             ({ device }) => device,
           ),
         )

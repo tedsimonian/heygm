@@ -326,7 +326,7 @@ describe.skipIf(!windows)("the Windows reading of programs", () => {
   it("refuses the crew a program its Git Bash shell left running after the shell ended", async () => {
     const bash = windowsBash();
     expect(bash).toBeDefined();
-    const dir = scratchDir("infinitary-windows-crew-");
+    const dir = scratchDir("heygm-windows-crew-");
     const server = await listen();
     const program = join(dir, "left.js");
     writeFileSync(program, `${connect(server.port)}setInterval(()=>{},1000);`);
@@ -367,7 +367,7 @@ describe.skipIf(!windows)("the Windows reading of programs", () => {
     // its Windows number and the app makes it lead a job before the command runs.
     const bash = windowsBash();
     expect(bash).toBeDefined();
-    const dir = scratchDir("infinitary-windows-claude-");
+    const dir = scratchDir("heygm-windows-claude-");
     const shells = new ShellGroups();
     const channel = await AxiChannel.open({
       spawner: forkChildProcess(await bundleAxiProcess()),
@@ -382,7 +382,7 @@ describe.skipIf(!windows)("the Windows reading of programs", () => {
     const grant = channel.grant("task", {});
     const env = withCrewShell(hostEnv(grant.env), { path: [AXI_BIN] });
     const prefix = env.CLAUDE_CODE_SHELL_PREFIX ?? "";
-    expect(prefix).toMatch(/infinitary-crew-shell$/);
+    expect(prefix).toMatch(/heygm-crew-shell$/);
     const node = process.execPath.replace(/\\/g, "/");
     const command = `"${node}" "${program.replace(/\\/g, "/")}" > /dev/null 2>&1 & echo started`;
     const child = spawn(bash ?? "bash", ["-c", `'${prefix}' '${command}'`], {
@@ -418,7 +418,7 @@ describe.skipIf(!windows)("the Windows reading of programs", () => {
   });
 
   it("keeps a Pi shell's programs hidden, and stopping its command ends every program it started", async () => {
-    const dir = scratchDir("infinitary-windows-stop-");
+    const dir = scratchDir("heygm-windows-stop-");
     writeProbe(dir);
     const jobs = new JobManager({ onExit: () => {} });
     const node = process.execPath.replace(/\\/g, "/");
@@ -447,7 +447,7 @@ describe.skipIf(!windows)("the Windows reading of programs", () => {
   });
 
   it("keeps a program a Pi shell left running after the app that started it exits, until a stop ends it", async () => {
-    const dir = scratchDir("infinitary-windows-outlive-");
+    const dir = scratchDir("heygm-windows-outlive-");
     writeProbe(dir);
     const app = await bundleStandInApp(dir);
     const node = process.execPath.replace(/\\/g, "/");
@@ -495,7 +495,7 @@ describe.skipIf(!windows)("the Windows reading of programs", () => {
   });
 
   it("finds and ends a program working in a closed task's folder", async () => {
-    const dir = scratchDir("infinitary-windows-holder-");
+    const dir = scratchDir("heygm-windows-holder-");
     const { child, first } = start(`console.log(process.pid);${HOLD}`, dir);
     const pid = Number(await first);
     expect(pid).toBe(child.pid);
@@ -557,7 +557,7 @@ describe.skipIf(!windows)("a heavy run on Windows through its command", () => {
     async ({ file, text, command }) => {
       const bash = windowsBash();
       expect(bash).toBeDefined();
-      const dir = scratchDir("infinitary-windows-load-");
+      const dir = scratchDir("heygm-windows-load-");
       const line = new LoadLine({ stateFile: join(dir, "load.json") });
       line.observe(reading, null);
       // The app reads resources again every few seconds, and the line refuses a
@@ -572,7 +572,7 @@ describe.skipIf(!windows)("a heavy run on Windows through its command", () => {
       });
       const shell = channel.grant("heavy", { load: line.forTask("heavy") });
       // Git Bash names a program by its last `/` part, as a crewmate's PATH gives it.
-      const launcher = resolve(__dirname, "../../../resources/axi-bin/infinitary-load-axi").replace(
+      const launcher = resolve(__dirname, "../../../resources/axi-bin/heygm-load-axi").replace(
         /\\/g,
         "/",
       );
@@ -653,7 +653,7 @@ describe.skipIf(!windows)("a heavy run on Windows through its command", () => {
     async ({ file, text, command }) => {
       const bash = windowsBash();
       expect(bash).toBeDefined();
-      const dir = scratchDir("infinitary-windows-launch-");
+      const dir = scratchDir("heygm-windows-launch-");
       const stateFile = join(dir, "load.json");
       const line = new LoadLine({ stateFile });
       line.observe(reading, null);
@@ -666,7 +666,7 @@ describe.skipIf(!windows)("a heavy run on Windows through its command", () => {
         keysDir: join(dir, "keys"),
       });
       const shell = channel.grant("heavy", { load: line.forTask("heavy") });
-      const launcher = join(AXI_BIN, "infinitary-load-axi").replace(/\\/g, "/");
+      const launcher = join(AXI_BIN, "heygm-load-axi").replace(/\\/g, "/");
       const program = join(dir, file).replace(/\\/g, "/");
       writeFileSync(program, text);
       const child = spawn(
@@ -770,7 +770,7 @@ describe.skipIf(!windows)("a heavy run on Windows through its command", () => {
   it("takes a waiting run out of the line once the command that asked was stopped", async () => {
     const bash = windowsBash();
     expect(bash).toBeDefined();
-    const dir = scratchDir("infinitary-windows-wait-");
+    const dir = scratchDir("heygm-windows-wait-");
     const stateFile = join(dir, "load.json");
     const line = new LoadLine({ stateFile });
     // Memory under pressure: the line admits nothing, so the run waits.
@@ -786,7 +786,7 @@ describe.skipIf(!windows)("a heavy run on Windows through its command", () => {
       keysDir: join(dir, "keys"),
     });
     const shell = channel.grant("heavy", { load: line.forTask("heavy") });
-    const launcher = join(AXI_BIN, "infinitary-load-axi").replace(/\\/g, "/");
+    const launcher = join(AXI_BIN, "heygm-load-axi").replace(/\\/g, "/");
     const program = join(dir, "payload.js").replace(/\\/g, "/");
     const ran = join(dir, "ran");
     writeFileSync(program, `require('node:fs').writeFileSync(${JSON.stringify(ran)}, '')`);
@@ -859,11 +859,11 @@ describe.skipIf(!windows)("a heavy run on Windows through its command", () => {
 });
 
 describe.skipIf(!windows)("Windows PowerShell task command launchers (INF-9314 part 2)", () => {
-  it("runs every crew command by name, preserves quotes and JSON, refuses infinitary-axi at the door, and claims the shell job for heavy runs", async () => {
+  it("runs every crew command by name, preserves quotes and JSON, refuses heygm-axi at the door, and claims the shell job for heavy runs", async () => {
     const bash = windowsBash();
     expect(bash).toBeDefined();
     const shells = [{ name: "Windows PowerShell 5.1", exe: "powershell.exe" }];
-    const pwsh = process.env.INFINITARY_WINDOWS_PWSH7 || "pwsh.exe";
+    const pwsh = process.env.HEYGM_WINDOWS_PWSH7 || "pwsh.exe";
     const probe = spawnSync(
       pwsh,
       ["-NoProfile", "-NonInteractive", "-Command", "$PSVersionTable.PSVersion.Major"],
@@ -871,8 +871,8 @@ describe.skipIf(!windows)("Windows PowerShell task command launchers (INF-9314 p
     );
     if (probe.status === 0 && Number(probe.stdout.trim()) >= 7) {
       shells.push({ name: `PowerShell ${probe.stdout.trim()}`, exe: pwsh });
-    } else if (process.env.INFINITARY_WINDOWS_PWSH7) {
-      throw new Error(`INFINITARY_WINDOWS_PWSH7 (${pwsh}) failed to run`);
+    } else if (process.env.HEYGM_WINDOWS_PWSH7) {
+      throw new Error(`HEYGM_WINDOWS_PWSH7 (${pwsh}) failed to run`);
     }
     const report = await verifyPowerShellTaskCommands({
       axiBinDir: AXI_BIN,

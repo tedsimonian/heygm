@@ -25,13 +25,13 @@ const SIZE = { width: 1280, height: 860 };
 
 /** What the app told the asking crewmate, each steer whole, as its task's record keeps it. */
 async function steersHeard(page: Page): Promise<string[]> {
-  const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), TASK.id);
+  const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), TASK.id);
   return detail.events.filter((event) => event.kind === "steered").map((event) => event.text);
 }
 
 /** An open card's id or title, as the core lists it. */
 async function listedCard(page: Page, match: { id?: string; title?: string }) {
-  const card = (await page.evaluate(() => window.infinitary.cards.list())).find(
+  const card = (await page.evaluate(() => window.heygm.cards.list())).find(
     (one) => one.id === match.id || one.title === match.title,
   );
   if (!card) throw new Error("No such open card.");
@@ -40,7 +40,7 @@ async function listedCard(page: Page, match: { id?: string; title?: string }) {
 
 /** A picture for the change's evidence folder, on the first of repeated runs only. */
 async function picture(region: Locator, name: string) {
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   if (evidence && test.info().repeatEachIndex === 0)
     await regionShot(region, join(evidence, `${name}.png`));
 }
@@ -139,7 +139,7 @@ test("the asker hears a reply on its secret card, and Chat opens the thread ther
 
     const pair = shownEntry(page);
     await picture(pair, "secret-card-thread-after");
-    if (process.env.INFINITARY_TASK_EVIDENCE_DIR && test.info().repeatEachIndex === 0)
+    if (process.env.HEYGM_TASK_EVIDENCE_DIR && test.info().repeatEachIndex === 0)
       await heroShot(app, page, { region: pair, name: "app-card-asker-replies" });
 
     // Words left in the thread's field at Don't save ride the outcome to the asker.

@@ -23,7 +23,7 @@ export type TypedWordsDiagnostic = { file: string; line: number; column: number;
  *   product also types: a run of three or more words found in a string,
  *   template or JSX text under src/;
  * - a contract or protocol version typed as a number (`protocolVersion`,
- *   `INFINITARY_CONTRACT_VERSION`), which moves with the contract's own constants;
+ *   `HEYGM_CONTRACT_VERSION`), which moves with the contract's own constants;
  * - in a spec, any literal that copies a stand-in's words: the text of a
  *   string constant of three or more words that a mock, scenario, stub or
  *   helper under tests/e2e/ exports (`standInWords`), typed again where the

@@ -227,7 +227,7 @@ export function usePanelLetGo(panel: string, outOfSight: boolean, resting: boole
     const page = ended.get(panel);
     const stopReads = watchReads(appReadExecutor(), page?.reads ?? [], timer.wake);
     const stopStore = page?.store
-      ? watchStore(window.infinitary.plugins.db.onChange, page.store, timer.wake)
+      ? watchStore(window.heygm.plugins.db.onChange, page.store, timer.wake)
       : undefined;
     return () => {
       stopReads();

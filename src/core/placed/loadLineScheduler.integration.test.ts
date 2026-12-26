@@ -53,7 +53,7 @@ function run(
   ended: Promise<number | null>;
 } {
   const child = spawn(
-    join(bin, "infinitary-load-axi"),
+    join(bin, "heygm-load-axi"),
     ["run", "--processors", "8", "--memory-mib", "16384", "--", ...argv],
     { cwd: dir, env: hostEnv({ ...shell.env }), stdio: ["pipe", "pipe", "pipe"] },
   );
@@ -81,7 +81,7 @@ function run(
  */
 describe("the native load command with the scheduler off", () => {
   it("starts a second run beside a busy one at once, ends it with its peak line, and cancels a third", async () => {
-    const dir = scratchDir("infinitary-load-scheduler-off-");
+    const dir = scratchDir("heygm-load-scheduler-off-");
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
       now: () => 0,

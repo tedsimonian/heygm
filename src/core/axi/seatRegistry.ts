@@ -19,8 +19,8 @@ import {
  * tool: it reads on in the command tool's own answer.
  */
 
-export const CREW_AXI_COMMAND = "infinitary-crew-axi";
-export const PROJECT_AXI_COMMAND = "infinitary-project-axi";
+export const CREW_AXI_COMMAND = "heygm-crew-axi";
+export const PROJECT_AXI_COMMAND = "heygm-project-axi";
 
 /**
  * A verb's tool, alone or with the optional fields its call template shows

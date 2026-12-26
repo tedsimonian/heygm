@@ -40,7 +40,7 @@ function byHand(dir: string, ...args: string[]): string {
 
 /** A project cloned from its host with a `main` and a `gone` branch, and the host's folder. */
 function clonedProject(): { host: string; project: string } {
-  const root = realpathSync(scratchDir("infinitary-fetch-locks-"));
+  const root = realpathSync(scratchDir("heygm-fetch-locks-"));
   const [host, project] = [join(root, "host"), join(root, "project")];
   byHand(root, "init", "--quiet", "--initial-branch=main", host);
   byHand(host, "commit", "--quiet", "--allow-empty", "-m", "first");

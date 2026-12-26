@@ -28,7 +28,7 @@ import {
 const SYSTEM_PATH = "/usr/bin:/bin:/usr/sbin:/sbin";
 
 function scratch(): string {
-  return scratchDir("infinitary-hostenv-");
+  return scratchDir("heygm-hostenv-");
 }
 
 function runAsChild(command: string): Promise<string> {
@@ -44,12 +44,12 @@ describe("withTaskShell (a session's own shell over the host's)", () => {
   it("adds its variables and puts its folders first on the search path, once each", () => {
     const env = withTaskShell(
       { PATH: "/app/axi-bin:/usr/bin:/bin", HOME: "/Users/sam" },
-      { env: { INFINITARY_AXI_KEY: "/channel/t1.key" }, path: ["/app/axi-bin"] },
+      { env: { HEYGM_AXI_KEY: "/channel/t1.key" }, path: ["/app/axi-bin"] },
     );
     expect(env).toEqual({
       PATH: "/app/axi-bin:/usr/bin:/bin",
       HOME: "/Users/sam",
-      INFINITARY_AXI_KEY: "/channel/t1.key",
+      HEYGM_AXI_KEY: "/channel/t1.key",
     });
     expect(withTaskShell({ PATH: "/usr/bin" }, undefined)).toEqual({ PATH: "/usr/bin" });
   });
@@ -100,16 +100,14 @@ describe("mergeSearchPath (one search path for every child)", () => {
 
 describe("parseMarkedPath", () => {
   it("reads only between the marks, whatever the startup files printed around them", () => {
-    const mark = "__INFINITARY_LOGIN_PATH__";
+    const mark = "__HEYGM_LOGIN_PATH__";
     const output = `\u001b]0;zsh\u0007Welcome back!\n${mark}/a/bin:/b/bin${mark}\nbye\n`;
     expect(parseMarkedPath(output)).toEqual(["/a/bin", "/b/bin"]);
   });
 
   it("is nothing without both marks or without an absolute entry", () => {
     expect(parseMarkedPath("/usr/bin:/bin")).toBeUndefined();
-    expect(
-      parseMarkedPath("__INFINITARY_LOGIN_PATH__relative__INFINITARY_LOGIN_PATH__"),
-    ).toBeUndefined();
+    expect(parseMarkedPath("__HEYGM_LOGIN_PATH__relative__HEYGM_LOGIN_PATH__")).toBeUndefined();
   });
 });
 
@@ -314,9 +312,9 @@ PATH='${bin}':"$PATH"`,
   // INF-5635's approved plan, piece 2: only the app pnpm dev's starter started
   // asks that starter to update the copy; an app a crewmate's test starts never does.
   it("does not hand a child the starter folder of the app pnpm dev started", () => {
-    const names = ["INFINITARY_DEV_STARTER", "FM3000_DEV_STARTER"];
+    const names = ["HEYGM_DEV_STARTER", "FM3000_DEV_STARTER"];
     const saved = names.map((name) => process.env[name]);
-    for (const name of names) process.env[name] = "/tmp/infinitary-dev-starter";
+    for (const name of names) process.env[name] = "/tmp/heygm-dev-starter";
     try {
       const env = hostEnv();
       for (const name of names) expect(env[name]).toBeUndefined();

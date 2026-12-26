@@ -78,14 +78,14 @@ type Ref = (typeof REFS)[number];
 type Save = { commit: Commit; ref: Ref };
 
 const SIDES = ["a", "b"] as const;
-const refOf = (side: string) => `refs/infinitary/kept/${side}`;
+const refOf = (side: string) => `refs/heygm/kept/${side}`;
 
 let template: string;
 let other: string;
 const shas = new Map<string, string>();
 
 beforeAll(async () => {
-  template = scratchDir("infinitary-saved-refs-");
+  template = scratchDir("heygm-saved-refs-");
   const run = (...args: string[]) => git(template, args);
   await run("init", "--quiet", "--initial-branch=main");
   await run("config", "user.name", "Test");
@@ -165,7 +165,7 @@ const line = (text: string) => Buffer.from(`${text}\n`).toString("base64");
 /** Lays the saves' refs in a copy of the template, launches the repair's git part and reads every pointer after. */
 async function launch(repo: string, saves: readonly Save[]) {
   const gitDir = join(repo, ".git");
-  rmSync(join(gitDir, "refs", "infinitary"), { recursive: true, force: true });
+  rmSync(join(gitDir, "refs", "heygm"), { recursive: true, force: true });
   rmSync(join(gitDir, "packed-refs"), { force: true });
   const write = (ref: string, text: string) => {
     mkdirSync(dirname(join(gitDir, ref)), { recursive: true });
@@ -217,7 +217,7 @@ async function broken(cases: readonly (readonly Save[])[]) {
   const wrong: unknown[] = [];
   await Promise.all(
     Array.from({ length: 4 }, async () => {
-      const repo = join(scratchDir("infinitary-saved-refs-"), "project");
+      const repo = join(scratchDir("heygm-saved-refs-"), "project");
       cpSync(template, repo, { recursive: true });
       for (let saves = left.pop(); saves; saves = left.pop()) {
         const { made, expected, after, wanted } = await launch(repo, saves);
@@ -256,7 +256,7 @@ describe("saved work named again", () => {
   });
 
   it("leaves a project git can still copy whole, with saves it cannot use beside good ones", async () => {
-    const repo = join(scratchDir("infinitary-saved-refs-"), "project");
+    const repo = join(scratchDir("heygm-saved-refs-"), "project");
     cpSync(template, repo, { recursive: true });
     const named = new Map(
       COMMITS.flatMap((commit, index) =>
@@ -278,7 +278,7 @@ describe("saved work named again", () => {
 
   // Git 2.43, which Ubuntu 24.04 has, replaces such a link where a newer git refuses.
   it("asks git for no ref at a name that holds a link to a missing branch", async () => {
-    const repo = join(scratchDir("infinitary-saved-refs-"), "project");
+    const repo = join(scratchDir("heygm-saved-refs-"), "project");
     cpSync(template, repo, { recursive: true });
     const link = join(repo, ".git", refOf("a"));
     mkdirSync(dirname(link), { recursive: true });
@@ -297,7 +297,7 @@ describe("saved work named again", () => {
   });
 
   it("hands git no name from the record but a saved-work ref's", async () => {
-    const repo = join(scratchDir("infinitary-saved-refs-"), "project");
+    const repo = join(scratchDir("heygm-saved-refs-"), "project");
     cpSync(template, repo, { recursive: true });
     const sha = shaOf("a", "whole");
     const before = pointers(repo);
@@ -306,8 +306,8 @@ describe("saved work named again", () => {
       page: async () => ({
         saves: [
           { repoId: "p", ref: "refs/heads/made", sha },
-          { repoId: "p", ref: "refs/infinitary/kept/../../heads/made", sha },
-          { repoId: "p", ref: `refs/infinitary/kept/a ${sha}\ncreate refs/heads/made`, sha },
+          { repoId: "p", ref: "refs/heygm/kept/../../heads/made", sha },
+          { repoId: "p", ref: `refs/heygm/kept/a ${sha}\ncreate refs/heads/made`, sha },
           { repoId: "p", ref: refOf("a"), sha: `${sha}\ncreate refs/heads/made ${sha}` },
           { repoId: "p", ref: refOf("a"), sha: "HEAD" },
           { repoId: "p", ref: refOf("b"), sha },
@@ -332,7 +332,7 @@ const PROGRAMS = execFileSync("git", ["--exec-path"], { encoding: "utf8" }).trim
  * of it, itself the first, until `go` is in the folder `RACE` names.
  */
 function stoppableGit(): string {
-  const dir = scratchDir("infinitary-saved-refs-git-");
+  const dir = scratchDir("heygm-saved-refs-git-");
   for (const name of readdirSync(PROGRAMS))
     if (name !== "git") symlinkSync(join(PROGRAMS, name), join(dir, name));
   const script = `#!/bin/sh
@@ -350,7 +350,7 @@ exec "${join(PROGRAMS, "git")}" "$@"
 
 /** A project whose cleanup is due, holding a save no ref has named for longer than git keeps one. */
 async function dueForCleanup(): Promise<{ project: string; save: string }> {
-  const project = scratchDir("infinitary-saved-refs-due-");
+  const project = scratchDir("heygm-saved-refs-due-");
   const run = (...args: string[]) => git(project, ["-c", "maintenance.auto=false", ...args]);
   await run("init", "--quiet", "--initial-branch=main");
   for (const [name, value] of [
@@ -388,9 +388,9 @@ describe("saved work named again beside git's cleanup", () => {
     const ref = refOf("a");
     const steps: string[] = [];
     for (let stopAt = 1, stopped = true; stopped; stopAt += 1) {
-      const project = join(scratchDir("infinitary-saved-refs-"), "project");
+      const project = join(scratchDir("heygm-saved-refs-"), "project");
       cpSync(due.project, project, { recursive: true, preserveTimestamps: true });
-      const race = scratchDir("infinitary-saved-refs-race-");
+      const race = scratchDir("heygm-saved-refs-race-");
       const cleanup = spawn(
         join(programs, "git"),
         ["-C", project, "-c", "gc.autoDetach=false", "maintenance", "run", "--auto", "--quiet"],
@@ -432,7 +432,7 @@ describe("saved work named again beside git's cleanup", () => {
   it.each(["gc.pid", "objects/maintenance.lock"])(
     "passes over a project from the moment %s is there, and not once it is a day old",
     async (lock) => {
-      const repo = join(scratchDir("infinitary-saved-refs-"), "project");
+      const repo = join(scratchDir("heygm-saved-refs-"), "project");
       cpSync(template, repo, { recursive: true });
       const named = new Map([[refOf("a"), shaOf("a", "whole")]]);
       const path = join(repo, ".git", lock);
@@ -440,7 +440,7 @@ describe("saved work named again beside git's cleanup", () => {
       await expect(makeMissingRefs(repo, named)).rejects.toThrow("git is cleaning up there");
       whileChecked.delete(repo);
       await expect(makeMissingRefs(repo, named)).rejects.toThrow("git is cleaning up there");
-      expect(await git(repo, ["for-each-ref", "refs/infinitary"])).toBe("");
+      expect(await git(repo, ["for-each-ref", "refs/heygm"])).toBe("");
       const dayAgo = new Date(Date.now() - DAY);
       utimesSync(path, dayAgo, dayAgo);
       expect(await makeMissingRefs(repo, named)).toEqual({ made: 1, left: 0 });

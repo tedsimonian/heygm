@@ -123,10 +123,10 @@ describe("a task whose builder rebuilt its work on a new branch", () => {
       });
       // The repository's own record of the task's branch, as a task's start writes it:
       // its mark and its own remote (`createTaskWorktree`, `inheritWorktreeRemotes`).
-      folder.git("config", `branch.${OLD}.infinitaryTask`, ID);
-      folder.git("remote", "add", `infinitary-${OLD}`, ORIGIN);
-      folder.git("config", `branch.${OLD}.remote`, `infinitary-${OLD}`);
-      folder.git("config", `branch.${OLD}.pushRemote`, `infinitary-${OLD}`);
+      folder.git("config", `branch.${OLD}.heygmTask`, ID);
+      folder.git("remote", "add", `heygm-${OLD}`, ORIGIN);
+      folder.git("config", `branch.${OLD}.remote`, `heygm-${OLD}`);
+      folder.git("config", `branch.${OLD}.pushRemote`, `heygm-${OLD}`);
 
       // Before the declaration the reading is of the old branch, and says the working copy
       // has another branch checked out.
@@ -156,13 +156,13 @@ describe("a task whose builder rebuilt its work on a new branch", () => {
       expect(folder.git("rev-parse", OLD)).toBe(folder.oldTip);
       // The repository's record moved too: the new branch is the task's and pushes through
       // the task's remote, and the old one is an ordinary branch no cleanup of the task's takes.
-      expect(folder.git("config", "--get", `branch.${NEW}.infinitaryTask`)).toBe(ID);
-      expect(folder.git("config", "--get", `branch.${NEW}.pushRemote`)).toBe(`infinitary-${NEW}`);
-      expect(folder.git("remote", "get-url", `infinitary-${NEW}`)).toBe(ORIGIN);
-      expect(folder.git("config", "--get-regexp", "^branch\\..*\\.infinitarytask$")).toBe(
-        `branch.${NEW}.infinitarytask ${ID}`,
+      expect(folder.git("config", "--get", `branch.${NEW}.heygmTask`)).toBe(ID);
+      expect(folder.git("config", "--get", `branch.${NEW}.pushRemote`)).toBe(`heygm-${NEW}`);
+      expect(folder.git("remote", "get-url", `heygm-${NEW}`)).toBe(ORIGIN);
+      expect(folder.git("config", "--get-regexp", "^branch\\..*\\.heygmtask$")).toBe(
+        `branch.${NEW}.heygmtask ${ID}`,
       );
-      expect(folder.git("remote")).not.toContain(`infinitary-${OLD}`);
+      expect(folder.git("remote")).not.toContain(`heygm-${OLD}`);
       expect(at.forge.calls.filter((call) => /^(openChange|close|putIn)/.test(call))).toEqual([]);
     } finally {
       folder.dispose();
@@ -368,19 +368,19 @@ describe("a task whose builder rebuilt its work on a new branch", () => {
     // the mark and the task's remote go back to it while the rebuilt branch stays checked out.
     const markedCopy = () => {
       const folder = rebuiltFolder();
-      folder.git("config", `branch.${OLD}.infinitaryTask`, ID);
-      folder.git("remote", "add", `infinitary-${OLD}`, ORIGIN);
-      folder.git("config", `branch.${OLD}.remote`, `infinitary-${OLD}`);
-      folder.git("config", `branch.${OLD}.pushRemote`, `infinitary-${OLD}`);
+      folder.git("config", `branch.${OLD}.heygmTask`, ID);
+      folder.git("remote", "add", `heygm-${OLD}`, ORIGIN);
+      folder.git("config", `branch.${OLD}.remote`, `heygm-${OLD}`);
+      folder.git("config", `branch.${OLD}.pushRemote`, `heygm-${OLD}`);
       return folder;
     };
     const markedOld = (folder: ReturnType<typeof rebuiltFolder>) => {
-      expect(folder.git("config", "--get-regexp", "^branch\\..*\\.infinitarytask$")).toBe(
-        `branch.${OLD}.infinitarytask ${ID}`,
+      expect(folder.git("config", "--get-regexp", "^branch\\..*\\.heygmtask$")).toBe(
+        `branch.${OLD}.heygmtask ${ID}`,
       );
-      expect(folder.git("config", "--get", `branch.${OLD}.pushRemote`)).toBe(`infinitary-${OLD}`);
-      expect(folder.git("remote", "get-url", `infinitary-${OLD}`)).toBe(ORIGIN);
-      expect(folder.git("remote")).not.toContain(`infinitary-${NEW}`);
+      expect(folder.git("config", "--get", `branch.${OLD}.pushRemote`)).toBe(`heygm-${OLD}`);
+      expect(folder.git("remote", "get-url", `heygm-${OLD}`)).toBe(ORIGIN);
+      expect(folder.git("remote")).not.toContain(`heygm-${NEW}`);
       expect(folder.git("branch", "--show-current")).toBe(NEW);
     };
 

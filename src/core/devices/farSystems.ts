@@ -22,7 +22,7 @@ import { UBUNTU_KEPT_LINES, UBUNTU_PROBE_LINES } from "./ubuntuPackage";
  * after it (`$1`, `$2`, ...), so nothing a name or an address holds can change
  * what runs.
  *
- * A computer's work may be in either spelling's data folder of the Infinitary
+ * A computer's work may be in either spelling's data folder of the HeyGM
  * rename (docs/helper.md, "Under the other name"): the look and the copy kept
  * there are found in each folder in turn, newest spelling first, and never in
  * one that moved, which keeps only the move's recovery copy.
@@ -45,16 +45,16 @@ export type FarSystem = {
   uname: string;
   /** The chips Firstmate runs on there, by what `uname -m` answers. */
   chips: Readonly<Record<string, DeviceChip>>;
-  /** The kind of published build it takes (`infinitary-builds.json`). */
+  /** The kind of published build it takes (`heygm-builds.json`). */
   published: "zip" | "appimage";
   /** Sets `A`, the folder that holds this user's data folders. */
   appData: string;
   /** Sets `N`, its own name. */
   name: string;
   /**
-   * Prints `infinitary:needs=<need>` for each tool or library its work needs
-   * that it lacks, `infinitary:installer=<program>` for what installs them
-   * there, and `infinitary:sandbox=off` where the copy it gets could not keep
+   * Prints `heygm:needs=<need>` for each tool or library its work needs
+   * that it lacks, `heygm:installer=<program>` for what installs them
+   * there, and `heygm:sandbox=off` where the copy it gets could not keep
    * Chromium's sandbox on.
    */
   needs: readonly string[];
@@ -65,7 +65,7 @@ export type FarSystem = {
   /**
    * The bootstrap a setup's own session runs there: a private folder under
    * `/tmp` for the join's socket and a temporary folder for the copy, each
-   * said as an `infinitary:` line; then one line, the join's message, on its
+   * said as an `heygm:` line; then one line, the join's message, on its
    * input; then the copy started as `work join --fetched <app> --from-home`
    * with that line on its input. Exit 3: no folder; 4: the copy did not
    * arrive whole; 5: the home let go first.
@@ -111,14 +111,14 @@ export function onHomeMacWord(device: Pick<DeviceView, "onThisMac">): "true" | "
 export const REMOTE_PATH = /^\/[A-Za-z0-9._/-]{1,1000}$/;
 
 /**
- * A development stand-in's value under either of its names, Infinitary's
+ * A development stand-in's value under either of its names, HeyGM's
  * winning when it is set, as `@shared/envSettings` reads them.
  */
 function standIn(name: string): string {
-  return `\${INFINITARY_${name}-$FM3000_${name}}`;
+  return `\${HEYGM_${name}-$FM3000_${name}}`;
 }
 
-/** Whether a development stand-in names the work folder (`INFINITARY_HELPER_DATA_DIR`, or the older `FM3000_HELPER_DATA_DIR`). */
+/** Whether a development stand-in names the work folder (`HEYGM_HELPER_DATA_DIR`, or the older `FM3000_HELPER_DATA_DIR`). */
 const DEV_FOLDER = `[ "$2" = dev ] && [ -n "${standIn("HELPER_DATA_DIR")}" ]`;
 
 /**
@@ -154,7 +154,7 @@ function checksum(sum: string): string[] {
 }
 
 const MAC_BOOTSTRAP_FOLDERS = [
-  'R="$(mktemp -d /tmp/infinitary-r-XXXXXX)" || exit 3',
+  'R="$(mktemp -d /tmp/heygm-r-XXXXXX)" || exit 3',
   'T="$(mktemp -d -t firstmate)" || { rm -rf "$R"; exit 3; }',
 ];
 
@@ -164,8 +164,8 @@ const LINUX_STAGE = ['C="${XDG_CACHE_HOME:-$HOME/.cache}"', 'mkdir -p "$C" 2>/de
 const BOOTSTRAP_TAIL = [
   'trap \'rm -rf "$R" "$T"\' EXIT',
   "trap 'exit 5' HUP INT TERM",
-  "printf 'infinitary:socket=%s\\n' \"$R/s\"",
-  "printf 'infinitary:stage=%s\\n' \"$T\"",
+  "printf 'heygm:socket=%s\\n' \"$R/s\"",
+  "printf 'heygm:stage=%s\\n' \"$T\"",
   "IFS= read -r L || exit 5",
 ];
 
@@ -179,7 +179,7 @@ const BOOTSTRAP_TAIL = [
 export const SANDBOX_PROBE = "unshare -Ur true >/dev/null 2>&1";
 
 /** The name a Linux copy is kept under there, whatever the release called its file. */
-export const LINUX_APP_FILE = "infinitary.AppImage";
+export const LINUX_APP_FILE = "heygm.AppImage";
 
 /**
  * The libraries the published AppImage needs from a Linux system to start
@@ -224,7 +224,7 @@ export const APPIMAGE_LIBRARIES: Readonly<Record<string, readonly string[]>> = {
 const TAB = "\t";
 
 /**
- * Prints `infinitary:needs=<need>` once for each need in `APPIMAGE_LIBRARIES`
+ * Prints `heygm:needs=<need>` once for each need in `APPIMAGE_LIBRARIES`
  * with a library the dynamic linker's own list lacks for this computer's chip
  * (`x86-64` on x64, `AArch64` on arm64). A list that cannot be read, or holds
  * no matching C library, as on NixOS, says nothing.
@@ -240,38 +240,38 @@ const LIBRARY_NEEDS = [
     .flatMap(([need, libraries]) => libraries.map((library) => `${need}=${library}`))
     .join(" ")}; do`,
   `      case "$L" in *"${TAB}\${n#*=} (libc6,$E"*) continue ;; esac`,
-  `      case " $P " in *" \${n%%=*} "*) ;; *) P="$P \${n%%=*}"; printf 'infinitary:needs=%s\\n' "\${n%%=*}" ;; esac`,
+  `      case " $P " in *" \${n%%=*} "*) ;; *) P="$P \${n%%=*}"; printf 'heygm:needs=%s\\n' "\${n%%=*}" ;; esac`,
   "    done",
   "    ;;",
   "esac",
 ];
 
 /**
- * Prints the program that installs software there, `infinitary:installer=`
+ * Prints the program that installs software there, `heygm:installer=`
  * apt, dnf, pacman or zypper, which names the packages a refusal asks for;
- * with apt, and only once a library is missing (`P`), `infinitary:t64=yes`
+ * with apt, and only once a library is missing (`P`), `heygm:t64=yes`
  * where its libraries take Debian's 64-bit time names, as Ubuntu 24.04 and
  * Debian 13 do. Asking apt can take seconds where it keeps no cache.
  */
 const INSTALLER = [
   "if command -v apt-get >/dev/null 2>&1; then",
-  "  printf 'infinitary:installer=apt\\n'",
-  "  if [ -n \"$P\" ] && apt-cache show libasound2t64 >/dev/null 2>&1; then printf 'infinitary:t64=yes\\n'; fi",
-  "elif command -v dnf >/dev/null 2>&1; then printf 'infinitary:installer=dnf\\n'",
-  "elif command -v pacman >/dev/null 2>&1; then printf 'infinitary:installer=pacman\\n'",
-  "elif command -v zypper >/dev/null 2>&1; then printf 'infinitary:installer=zypper\\n'",
+  "  printf 'heygm:installer=apt\\n'",
+  "  if [ -n \"$P\" ] && apt-cache show libasound2t64 >/dev/null 2>&1; then printf 'heygm:t64=yes\\n'; fi",
+  "elif command -v dnf >/dev/null 2>&1; then printf 'heygm:installer=dnf\\n'",
+  "elif command -v pacman >/dev/null 2>&1; then printf 'heygm:installer=pacman\\n'",
+  "elif command -v zypper >/dev/null 2>&1; then printf 'heygm:installer=zypper\\n'",
   "fi",
 ];
 
 /**
  * What a Linux computer lacks for the AppImage and its work, as
- * `infinitary:needs=` lines, with the program that installs them there: the
+ * `heygm:needs=` lines, with the program that installs them there: the
  * look's, and the command's before it asks (`joinCommand`).
  */
 export const LINUX_TOOL_NEEDS: readonly string[] = [
-  "command -v git >/dev/null 2>&1 || printf 'infinitary:needs=git\\n'",
-  "command -v Xvfb >/dev/null 2>&1 || printf 'infinitary:needs=xvfb\\n'",
-  "command -v fusermount >/dev/null 2>&1 || printf 'infinitary:needs=fuse\\n'",
+  "command -v git >/dev/null 2>&1 || printf 'heygm:needs=git\\n'",
+  "command -v Xvfb >/dev/null 2>&1 || printf 'heygm:needs=xvfb\\n'",
+  "command -v fusermount >/dev/null 2>&1 || printf 'heygm:needs=fuse\\n'",
   ...LIBRARY_NEEDS,
   ...INSTALLER,
 ];
@@ -363,17 +363,17 @@ export const LINUX: FarSystem = {
     ...LINUX_TOOL_NEEDS,
     // The AppImage's own launcher turns Chromium's sandbox off where this
     // user cannot make a user namespace; it asks with the launcher's probe.
-    `${SANDBOX_PROBE} || printf 'infinitary:sandbox=off\\n'`,
+    `${SANDBOX_PROBE} || printf 'heygm:sandbox=off\\n'`,
   ],
   // Whether systemd runs there, which starting a first mate at boot needs (docs/run.md, "Starting at boot").
   probe: [
     ...UBUNTU_PROBE_LINES,
-    "if [ -d /run/systemd/system ]; then printf 'infinitary:systemd=yes\\n'; fi",
+    "if [ -d /run/systemd/system ]; then printf 'heygm:systemd=yes\\n'; fi",
   ],
   // Ubuntu 24.04 and 26.04 run from the package; every other Linux keeps the AppImage.
   kept: UBUNTU_KEPT_LINES,
   setup: [
-    'R="$(mktemp -d /tmp/infinitary-r-XXXXXX)" || exit 3',
+    'R="$(mktemp -d /tmp/heygm-r-XXXXXX)" || exit 3',
     ...LINUX_STAGE,
     'T="$(mktemp -d "$C/firstmate-XXXXXX")" || { rm -rf "$R"; exit 3; }',
     ...BOOTSTRAP_TAIL,
@@ -443,7 +443,7 @@ function bySystem(
 }
 
 /**
- * The look, as `infinitary:<what>=<value>` lines among whatever that
+ * The look, as `heygm:<what>=<value>` lines among whatever that
  * computer's own shell prints: its system and chip, then on a system with an
  * adapter what its work lacks, its user, that user's number, its own name,
  * what it reads at `$3` - the token this computer left there, which only this
@@ -457,8 +457,8 @@ function bySystem(
  */
 export const LOOK = [
   'O="$(uname -s 2>/dev/null)"',
-  "printf 'infinitary:os=%s\\n' \"$O\"",
-  "printf 'infinitary:arch=%s\\n' \"$(uname -m 2>/dev/null)\"",
+  "printf 'heygm:os=%s\\n' \"$O\"",
+  "printf 'heygm:arch=%s\\n' \"$(uname -m 2>/dev/null)\"",
   'case "$O" in',
   ...FAR_SYSTEMS.flatMap((far) => [
     `  ${far.uname})`,
@@ -467,28 +467,28 @@ export const LOOK = [
   ]),
   "  *) exit 0 ;;",
   "esac",
-  "printf 'infinitary:user=%s\\n' \"$(id -un)\"",
-  "printf 'infinitary:uid=%s\\n' \"$(id -u)\"",
+  "printf 'heygm:user=%s\\n' \"$(id -un)\"",
+  "printf 'heygm:uid=%s\\n' \"$(id -u)\"",
   DEV_NAME,
-  "printf 'infinitary:name=%s\\n' \"$N\"",
-  'if [ -n "$3" ] && [ -f "$3" ] && IFS= read -r H < "$3"; then printf \'infinitary:here=%s\\n\' "$H"; fi',
+  "printf 'heygm:name=%s\\n' \"$N\"",
+  'if [ -n "$3" ] && [ -f "$3" ] && IFS= read -r H < "$3"; then printf \'heygm:here=%s\\n\' "$H"; fi',
   'D=""',
   ...eachWorkFolder(['[ ! -f "$D/home.json" ] || WS=1']),
   'if [ -n "$WS" ]; then',
-  "  printf 'infinitary:joined=yes\\n'",
-  String.raw`  sed -n 's/.*"homeKey"[[:space:]]*:[[:space:]]*"\([A-Za-z0-9_-]*\)".*/infinitary:home=\1/p' "$D/home.json" 2>/dev/null`,
-  String.raw`  sed -n 's/.*"deviceId"[[:space:]]*:[[:space:]]*"\([A-Za-z0-9_-]*\)".*/infinitary:device=\1/p' "$D/home.json" 2>/dev/null`,
-  String.raw`  if grep -Eq '"app"[[:space:]]*:[[:space:]]*"[^"]*\.AppImage"' "$D/installed.json" 2>/dev/null; then printf 'infinitary:keptappimage=yes\n'; fi`,
+  "  printf 'heygm:joined=yes\\n'",
+  String.raw`  sed -n 's/.*"homeKey"[[:space:]]*:[[:space:]]*"\([A-Za-z0-9_-]*\)".*/heygm:home=\1/p' "$D/home.json" 2>/dev/null`,
+  String.raw`  sed -n 's/.*"deviceId"[[:space:]]*:[[:space:]]*"\([A-Za-z0-9_-]*\)".*/heygm:device=\1/p' "$D/home.json" 2>/dev/null`,
+  String.raw`  if grep -Eq '"app"[[:space:]]*:[[:space:]]*"[^"]*\.AppImage"' "$D/installed.json" 2>/dev/null; then printf 'heygm:keptappimage=yes\n'; fi`,
   "else",
-  "  printf 'infinitary:joined=no\\n'",
+  "  printf 'heygm:joined=no\\n'",
   "fi",
   // Its window joined a Firstmate as a Mac while its work kept no grant:
   // that grant's home and id, so the add finds that same entry.
   'if [ -z "$WS" ]; then',
   ...eachWorkFolder(['JH="${D%/*}/joined/home.json"', '[ ! -f "$JH" ] || WS=1']),
   `  if [ -n "$WS" ] && grep -q '"kind"[[:space:]]*:[[:space:]]*"mac"' "$JH" 2>/dev/null; then`,
-  String.raw`    sed -n 's/.*"homeKey"[[:space:]]*:[[:space:]]*"\([A-Za-z0-9_-]*\)".*/infinitary:windowhome=\1/p' "$JH" 2>/dev/null`,
-  String.raw`    sed -n 's/.*"deviceId"[[:space:]]*:[[:space:]]*"\([A-Za-z0-9_-]*\)".*/infinitary:windowdevice=\1/p' "$JH" 2>/dev/null`,
+  String.raw`    sed -n 's/.*"homeKey"[[:space:]]*:[[:space:]]*"\([A-Za-z0-9_-]*\)".*/heygm:windowhome=\1/p' "$JH" 2>/dev/null`,
+  String.raw`    sed -n 's/.*"deviceId"[[:space:]]*:[[:space:]]*"\([A-Za-z0-9_-]*\)".*/heygm:windowdevice=\1/p' "$JH" 2>/dev/null`,
   "  fi",
   "fi",
 ].join("\n");

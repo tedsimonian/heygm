@@ -24,16 +24,16 @@ import { TaskService } from "./taskService";
 
 export const TEMP_DIR_NAME = "temp";
 /** Beside `temp/`, not inside it. A regular file; a link is not ownership. */
-export const TEMP_MARKER_NAME = ".infinitary-temp";
-export const TEMP_OWNERSHIP_TOKEN = "infinitary-temp-v1\n";
+export const TEMP_MARKER_NAME = ".heygm-temp";
+export const TEMP_OWNERSHIP_TOKEN = "heygm-temp-v1\n";
 /**
- * The marker Firstmate 3000 wrote before the Infinitary rename, with its own
+ * The marker Firstmate 3000 wrote before the HeyGM rename, with its own
  * token: still ownership, so a folder it provisioned is removed at the close.
  */
 export const OLDER_TEMP_MARKER_NAME = ".fm3000-temp";
 const OLDER_TEMP_OWNERSHIP_TOKEN = "fm3000-temp-v1\n";
 
-/** Each marker name with the token that makes it ownership, Infinitary's first. */
+/** Each marker name with the token that makes it ownership, HeyGM's first. */
 const MARKERS = [
   [TEMP_MARKER_NAME, TEMP_OWNERSHIP_TOKEN],
   [OLDER_TEMP_MARKER_NAME, OLDER_TEMP_OWNERSHIP_TOKEN],

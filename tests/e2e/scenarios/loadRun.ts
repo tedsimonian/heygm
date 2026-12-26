@@ -28,7 +28,7 @@ export const loadRun: Scenario =
  * waits (docs/heavy-runs.md, "When the scheduler is off").
  */
 export async function homeSchedulerOn(page: Page): Promise<void> {
-  const answer = await page.evaluate(() => window.infinitary.devices.setScheduler(null, true));
+  const answer = await page.evaluate(() => window.heygm.devices.setScheduler(null, true));
   if (!answer.ok)
     throw new Error(`The home's scheduler did not turn on: ${JSON.stringify(answer)}`);
 }

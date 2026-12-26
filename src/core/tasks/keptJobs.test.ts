@@ -24,7 +24,7 @@ const JOB = {
   label: "nightly photo backup",
   check: "systemctl --user is-active photo-backup.timer",
   remove: "systemctl --user disable --now photo-backup.timer",
-  folder: "/home/someone/.config/infinitary/kept/task-7-s2",
+  folder: "/home/someone/.config/heygm/kept/task-7-s2",
   account: "someone",
 };
 
@@ -41,7 +41,7 @@ describe("kept jobs", () => {
   });
 
   it("records each kept job once, readable only by the user, by computer and folder", () => {
-    const tasksDir = join(scratchDir("infinitary-kept-jobs-"), "crewmates");
+    const tasksDir = join(scratchDir("heygm-kept-jobs-"), "crewmates");
     const record = keptJobsAt(tasksDir, () => 1_700_000_000_000);
     expect(record.list()).toEqual([]);
     expect(record.record([JOB], { computer: null, task: "task-7", key: "INF-7" })).toHaveLength(1);

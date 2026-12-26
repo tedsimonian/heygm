@@ -97,11 +97,11 @@ async function pointAt(page: Page, section: string, item: string): Promise<Locat
   return body.locator("[data-pointer-said]");
 }
 
-/** The crewmate's card of outside request #385, which asked its author for the Infinitary command's switch. */
+/** The crewmate's card of outside request #385, which asked its author for the HeyGM command's switch. */
 const INBOX_ASK = {
-  title: "Turn on the Infinitary Inbox",
+  title: "Turn on the HeyGM Inbox",
   label: "Open Settings",
-  place: "Settings › Integrations › Infinitary command",
+  place: "Settings › Integrations › HeyGM command",
 };
 
 function seedInboxAsk(userDataDir: string): void {
@@ -143,7 +143,7 @@ test("the Inbox and Secrets cards and a panel's call open their own place in Set
     const { page } = launched;
     const inbox = () => settingsSection(page, "integrations").locator('[data-setting="inbox"]');
 
-    await test.step("#385: a crewmate's card names the Infinitary command's place, then lands on its switch, marked and still off", async () => {
+    await test.step("#385: a crewmate's card names the HeyGM command's place, then lands on its switch, marked and still off", async () => {
       const card = shownCard(page, INBOX_ASK.title);
       const open = card.getByRole("button", { name: INBOX_ASK.label, exact: true });
       await focusOn(open);
@@ -157,7 +157,7 @@ test("the Inbox and Secrets cards and a panel's call open their own place in Set
       await leaveSettings(page);
     });
 
-    await test.step("INF-5348: the Inbox card focuses the Infinitary command's switch, with no key form or sign-in", async () => {
+    await test.step("INF-5348: the Inbox card focuses the HeyGM command's switch, with no key form or sign-in", async () => {
       await ask(page, "integration-add", { kind: "inbox" });
       const offer = offeredCard(
         "integration-add",
@@ -193,7 +193,7 @@ test("the Inbox and Secrets cards and a panel's call open their own place in Set
         ).not.toHaveAttribute("open", "");
     };
 
-    await test.step("show-settings lands on the Infinitary command's switch by its row", async () => {
+    await test.step("show-settings lands on the HeyGM command's switch by its row", async () => {
       await ask(page, "show-settings", { section: "integrations", item: "inbox" });
       await expect(inbox().getByRole("switch", { name: INBOX_WORDS.toggle })).toBeFocused();
       await expect(inbox()).toHaveAttribute("data-setting-landed", "on");
@@ -316,7 +316,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
       );
       // A reader of its own sees what the app wrote, since a `KeptJobs` answers from memory once read.
       await expect.poll(() => new KeptJobs(keptFile).list()).toEqual([]);
-      const lines = (await page.evaluate(() => window.infinitary.feed.recent())).filter((line) =>
+      const lines = (await page.evaluate(() => window.heygm.feed.recent())).filter((line) =>
         line.text.includes('Forgot the kept job "Weekly photo sync"'),
       );
       expect(lines).toHaveLength(1);
@@ -324,7 +324,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
     });
 
     const { repo } = await page.evaluate(() =>
-      window.infinitary.repos.setup({ kind: "init", name: "harbour", key: "HAR" }),
+      window.heygm.repos.setup({ kind: "init", name: "harbour", key: "HAR" }),
     );
 
     await test.step("a panel's point.openSettings opens a project by key, a computer by id, and a section with an unknown item as it is", async () => {
@@ -412,7 +412,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
       } finally {
         await client.close();
       }
-      const current = await page.evaluate(() => window.infinitary.devices.standby.list());
+      const current = await page.evaluate(() => window.heygm.devices.standby.list());
       const offer = offeredCard("keep-home", {}, current);
       await ask(page, "keep-home", {});
       const card = await handoverCard(page, offer);
@@ -420,9 +420,9 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
       const question = settingsSection(page, "devices").locator("[data-keep-home]");
       await expect(question).toBeVisible();
       // Keeping one stays the captain's own button: both still answer.
-      expect(
-        (await page.evaluate(() => window.infinitary.devices.standby.list())).twoHomes,
-      ).toEqual(current.twoHomes);
+      expect((await page.evaluate(() => window.heygm.devices.standby.list())).twoHomes).toEqual(
+        current.twoHomes,
+      );
       await leaveSettings(page);
     });
   } finally {

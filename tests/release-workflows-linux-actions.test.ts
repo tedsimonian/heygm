@@ -25,7 +25,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 // anything published. Each job now takes every local action from the
 // workflow's own commit and runs it against the release's source.
 
-const { jobs } = loadYamlFile(".github/workflows/linux-packages.yml") as {
+const { jobs } = loadYamlFile(".github/upstream-workflows/linux-packages.yml") as {
   jobs: Record<string, Job>;
 };
 // The jobs that check anything out; mark-the-change-proved only writes a

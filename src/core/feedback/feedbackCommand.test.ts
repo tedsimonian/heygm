@@ -48,7 +48,7 @@ function host(signedIn: boolean) {
     [];
   const searched: string[] = [];
   const fake: FeedbackHost = {
-    repository: "infinitary-labs/infinitary-apps",
+    repository: "tedsimonian/heygm",
     diagnostics: (taskKey) =>
       taskKey === undefined
         ? { ...FACTS, task: undefined }
@@ -83,24 +83,20 @@ describe("the feedback command's draft", () => {
     expect(kept).toHaveLength(1);
     expect(kept[0]).toMatchObject({
       taskId: "task-1",
-      path: "/repos/infinitary-labs/infinitary-apps/issues",
+      path: "/repos/tedsimonian/heygm/issues",
       feedback: { kind: "bug", title: "Reply box loses focus while checks run" },
     });
     const sent = JSON.parse(kept[0]?.body ?? "{}") as { title: string; body: string };
     expect(sent.title).toBe("Reply box loses focus while checks run");
     expect(sent.body.startsWith(WORDS)).toBe(true);
-    expect(sent.body).toContain(
-      "- App (this computer): Infinitary 0.8.6-alpha.23 · alpha · app · en",
-    );
+    expect(sent.body).toContain("- App (this computer): HeyGM 0.8.6-alpha.23 · alpha · app · en");
     expect(sent.body).toContain("- Model connections: anthropic, openai-codex");
     expect(sent.body).toContain("- Project hosts: github ×2, this computer");
     expect(sent.body).toContain("- System (this computer): macOS 26.1 · arm64");
     expect(sent.body).toContain("- Task: work · active · careful · queue-pr");
     expect(sent.body).toContain("- Checks: red · failure, pending, success ×2");
     expect(
-      sent.body
-        .trimEnd()
-        .endsWith("<!-- infinitary-feedback v1 kind=bug version=0.8.6-alpha.23 -->"),
+      sent.body.trimEnd().endsWith("<!-- heygm-feedback v1 kind=bug version=0.8.6-alpha.23 -->"),
     ).toBe(true);
   });
 
@@ -112,7 +108,7 @@ describe("the feedback command's draft", () => {
       body: WORDS,
       commentOn: 412,
     });
-    expect(kept[0]?.path).toBe("/repos/infinitary-labs/infinitary-apps/issues/412/comments");
+    expect(kept[0]?.path).toBe("/repos/tedsimonian/heygm/issues/412/comments");
     expect(Object.keys(JSON.parse(kept[0]?.body ?? "{}"))).toEqual(["body"]);
     expect(kept[0]?.feedback.commentOn).toBe(412);
   });
@@ -125,9 +121,7 @@ describe("the feedback command's draft", () => {
     expect(refused.text).toContain('- sign-in: "mtorres-dev"');
     expect(searched).toEqual([]);
     await command.similar({ words: "reply box loses focus" });
-    expect(searched).toEqual([
-      "repo:infinitary-labs/infinitary-apps is:issue reply box loses focus",
-    ]);
+    expect(searched).toEqual(["repo:tedsimonian/heygm is:issue reply box loses focus"]);
   });
 
   it("refuses words holding a personal detail and keeps nothing", async () => {
@@ -156,9 +150,7 @@ describe("the feedback command's draft", () => {
     const link = String(answer.data?.link);
     expect(link.length).toBeLessThanOrEqual(FEEDBACK_LINK_MAX);
     const url = new URL(link);
-    expect(url.origin + url.pathname).toBe(
-      "https://github.com/infinitary-labs/infinitary-apps/issues/new",
-    );
+    expect(url.origin + url.pathname).toBe("https://github.com/tedsimonian/heygm/issues/new");
     expect(url.searchParams.get("title")).toBe("Let me pin a card");
     expect(url.searchParams.get("template")).toBe(FEEDBACK_FORM.file);
     const body = url.searchParams.get(FEEDBACK_FORM.field) ?? "";
@@ -185,7 +177,7 @@ describe("the feedback command's draft", () => {
     expect(link.length).toBeLessThanOrEqual(FEEDBACK_LINK_MAX);
     const body = new URL(link).searchParams.get(FEEDBACK_FORM.field) ?? "";
     expect(body).toContain("The rest was too long for a link");
-    expect(body).toContain("<!-- infinitary-feedback v1 kind=bug");
+    expect(body).toContain("<!-- heygm-feedback v1 kind=bug");
   });
 
   it("refuses words longer than GitHub takes for an issue and keeps nothing", async () => {

@@ -12,7 +12,7 @@ import { join } from "node:path";
  * A local stand-in for a Bitbucket Data Center server's REST API
  * (`/rest/...`), over real HTTP so the app runs its real token sign-in,
  * project listing, pull requests and merge against it. The app finds it
- * through `INFINITARY_BITBUCKET_DATA_CENTER_URL`, which only an unpackaged
+ * through `HEYGM_BITBUCKET_DATA_CENTER_URL`, which only an unpackaged
  * app reads; no real server is ever asked.
  *
  * It answers the way Bitbucket Data Center 8.19's published REST API does
@@ -477,7 +477,7 @@ export async function startDataCenterStub() {
   const port = (server.address() as AddressInfo).port;
   const base = `http://127.0.0.1:${port}`;
   return {
-    env: { INFINITARY_BITBUCKET_DATA_CENTER_URL: base },
+    env: { HEYGM_BITBUCKET_DATA_CENTER_URL: base },
     /** Every request, `METHOD /path` (query dropped). */
     requests: () => [...requests],
     /** Every merge the server made, in order; a refused one is only a request. */

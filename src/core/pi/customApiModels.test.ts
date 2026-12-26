@@ -92,10 +92,7 @@ async function standInCatalog(asked: { path: string; authorization?: string }[])
 it("lists a model only pi.dev's catalog holds, fetched with no key for the connection's protocol", async () => {
   const asked: { path: string; authorization?: string }[] = [];
   const catalogBaseUrl = await standInCatalog(asked);
-  const modelsStorePath = join(
-    scratchDir("infinitary-custom-catalog-"),
-    "custom-catalog-store.json",
-  );
+  const modelsStorePath = join(scratchDir("heygm-custom-catalog-"), "custom-catalog-store.json");
 
   // The release's own catalog does not hold the stand-in.
   expect(customCapabilityProfiles().map((profile) => profile.id)).not.toContain(

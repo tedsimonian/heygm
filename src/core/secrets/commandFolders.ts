@@ -1,7 +1,7 @@
 import { join } from "node:path";
 
 /**
- * Infinitary's own command folders - `axi-bin`, the task commands and their
+ * HeyGM's own command folders - `axi-bin`, the task commands and their
  * launcher, and `load-bin`, the load line's programs - in an installed app or
  * a checkout. A protected run may never name a file inside one
  * (docs/secrets.md, "The crew's pre-check"): those commands reach their task

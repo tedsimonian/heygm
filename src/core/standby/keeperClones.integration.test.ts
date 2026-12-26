@@ -24,7 +24,7 @@ describe.runIf(process.platform === "darwin")("a full copy on a Mac's own disk",
   const sha256 = sha256Of(bytes);
 
   it("puts a file in place, and a change of a whole file, sharing the bytes that crossed", async () => {
-    const workDir = scratchDir("infinitary-standby-clones-");
+    const workDir = scratchDir("heygm-standby-clones-");
     const keeper = new StandbyKeeper({ workDir, log: () => {} });
     const at = join(workDir, STANDBY_DIR);
     const file = { path: "tasks/a", size: bytes.length, sha256 };
@@ -54,7 +54,7 @@ describe.runIf(process.platform === "darwin")("a full copy on a Mac's own disk",
   });
 
   it("stages a larger file at the home as a clone of the record's own", async () => {
-    const dir = scratchDir("infinitary-standby-staged-");
+    const dir = scratchDir("heygm-standby-staged-");
     const abs = join(dir, "recording.mp4");
     const large = Buffer.alloc(9 * 1024 * 1024, "a recording");
     writeFileSync(abs, large);

@@ -46,7 +46,7 @@ export function HooksRow() {
   useEffect(() => {
     let live = true;
     const read = () =>
-      void window.infinitary.settings
+      void window.heygm.settings
         .getHooks()
         .then((next) => {
           if (live) setView(next);
@@ -64,13 +64,13 @@ export function HooksRow() {
   const change = useCallback((asked: HooksChange) => {
     setSaving(true);
     setError(null);
-    void window.infinitary.settings
+    void window.heygm.settings
       .changeHooks(asked)
       .then(setView)
       .catch((caught: unknown) => {
         setError(caught instanceof Error ? caught.message : String(caught));
         // The list as it stands now, so a refusal over a changed hook shows the change.
-        void window.infinitary.settings
+        void window.heygm.settings
           .getHooks()
           .then(setView)
           .catch(() => {});
@@ -276,7 +276,7 @@ function HookFileLine({ id, file }: { id: string; file: FoundHook["files"][numbe
       return;
     }
     setRead("reading");
-    void window.infinitary.settings
+    void window.heygm.settings
       .readHookFile(id, file.sha256)
       .then(setRead)
       .catch(() => setRead(null));

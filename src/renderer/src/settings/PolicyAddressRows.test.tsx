@@ -12,7 +12,7 @@ import { PolicyAddressRows } from "./OrganizationSection";
  * while it is unreadable, why and that every setting above stays off.
  */
 
-const ADDRESS = "https://policy.example.test/infinitary.json";
+const ADDRESS = "https://policy.example.test/heygm.json";
 const ANSWERED = "2026-12-09T17:05:00.000Z";
 
 function address(more: Partial<PolicyAddressSource>): PolicyAddressSource {
@@ -68,7 +68,7 @@ describe("the policy address row", () => {
         answeredAt: null,
       }),
     );
-    expect(text).toContain("Infinitary has no signed copy of it yet.");
+    expect(text).toContain("HeyGM has no signed copy of it yet.");
     expect(text).toContain("Not answered yet.");
     expect(text).not.toContain("Serial");
   });

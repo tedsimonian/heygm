@@ -1,4 +1,4 @@
-// The read-only preflight before each publish of docs.getinfinitary.com
+// The read-only preflight before each publish of docs.heygm.invalid
 // (docs/docs-site.md, "Publishing"). It changes nothing:
 //
 //   pnpm --dir docs-site preflight
@@ -9,11 +9,11 @@
 // CLOUDFLARE_DOCS_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
 //
 // It stops the publish when
-// - the getinfinitary.com zone is missing or belongs to another account,
+// - the heygm.invalid zone is missing or belongs to another account,
 // - the zone's Always Use HTTPS setting is off, so plain http would serve the
 //   site's static files instead of moving to https,
-// - docs.getinfinitary.com is attached to a Worker other than infinitary-docs,
-// - or a DNS record for docs.getinfinitary.com answers while no Worker of ours
+// - docs.heygm.invalid is attached to a Worker other than heygm-docs,
+// - or a DNS record for docs.heygm.invalid answers while no Worker of ours
 //   owns the address, so a record someone else made is never taken over.
 //
 // Its output names the zone, the Worker on the address and the kinds of DNS
@@ -22,9 +22,9 @@
 import { Resolver } from "node:dns/promises";
 import { pathToFileURL } from "node:url";
 
-export const ZONE = "getinfinitary.com";
-export const HOSTNAME = "docs.getinfinitary.com";
-export const WORKER = "infinitary-docs";
+export const ZONE = "heygm.invalid";
+export const HOSTNAME = "docs.heygm.invalid";
+export const WORKER = "heygm-docs";
 const API = "https://api.cloudflare.com/client/v4";
 
 export class PreflightError extends Error {}

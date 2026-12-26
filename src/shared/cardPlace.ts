@@ -49,7 +49,7 @@ export type CardPlace = z.infer<typeof cardPlaceSchema>;
 /** A card the stack draws. */
 export const ON_STACK: CardPlace = { place: "on_stack" };
 
-/** The place names, as `infinitary-axi card list --place` takes them. */
+/** The place names, as `heygm-axi card list --place` takes them. */
 export const CARD_PLACE_NAMES = ["on_stack", "inside", "aside", "waiting", "ended"] as const;
 export type CardPlaceName = (typeof CARD_PLACE_NAMES)[number];
 
@@ -127,7 +127,7 @@ function ownWords(place: OwnCardPlace, key: (taskId: string) => string): string 
 
 /**
  * The one wording of a place, led by its name, for the first mate, the crew
- * and `infinitary-axi`; `key` names a task by its key.
+ * and `heygm-axi`; `key` names a task by its key.
  */
 export function cardPlaceWords(place: CardPlace, key: (taskId: string) => string): string {
   // i18n-exempt: served to the first mate, the crew and the command, as their reads are; never drawn in a view

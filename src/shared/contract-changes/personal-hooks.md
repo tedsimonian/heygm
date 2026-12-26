@@ -1,4 +1,4 @@
-A home's personal set may carry the kept copies of the files the person's turned-on hooks name, under `.infinitary-hooks/<sha256>/<name>`, and the home sends that part only to a computer that lists this change.
+A home's personal set may carry the kept copies of the files the person's turned-on hooks name, under `.heygm-hooks/<sha256>/<name>`, and the home sends that part only to a computer that lists this change.
 A crewmate's open spec and each `inf:session:prompt` may carry `hooks`: the person's turned-on hooks for that task as they stand now, each with its moment, matcher, time limit, command parts and the fingerprints of the copies it names (docs/hooks.md).
 Such a computer runs those hooks itself before and after each of the crewmate's calls, on every model, from the copies in the set it keeps, and a hook whose copy it does not keep stops the call.
 A call a hook stopped or held still asks the home's action gate (`action-gate.md`), with `action.hook` naming the hook and its answer, and the computer holds that stop whatever the home answers; an after-call hook that failed a result is sent as `answer: "fail-result"` for the record.

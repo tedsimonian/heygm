@@ -142,7 +142,7 @@ INF-6664 piece 2: the built-in Heartbeat runbook (off by default; `docs/runbooks
 
 ## A rule from the project file
 
-A repository may declare rules in its own `.infinitary` folder, read from its default branch (`docs/project-files.md`).
+A repository may declare rules in its own `.heygm` folder, read from its default branch (`docs/project-files.md`).
 Each is a rule of the project the repository is in, with `source` naming its repository, files and commit.
 It arrives as a draft with no captain behind it and runs only text the captain approved: through a merge they clicked, or Apply on a change that waits.
 Its name, schedule, prompt and project change only in its files: `automation-edit` refuses a change to them, naming the files, and `automation-delete` and `cancel_schedule` refuse to delete it.
@@ -261,7 +261,7 @@ Each run is one delivery of the prompt to the first mate, followed through its i
 - A run recorded before migration 80 has no delivery and reads as **sent**.
 
 At most one delivery per rule waits unsent.
-A rule that comes due while one does folds the occurrence into it (`ScheduleStore.foldFire`): the waiting run keeps its planned time, counts the occurrence and those it missed in `missed`, and its message is rewritten in place (`InboxStore.revise`), saying it was missed while Infinitary was closed or busy.
+A rule that comes due while one does folds the occurrence into it (`ScheduleStore.foldFire`): the waiting run keeps its planned time, counts the occurrence and those it missed in `missed`, and its message is rewritten in place (`InboxStore.revise`), saying it was missed while HeyGM was closed or busy.
 One a turn already holds is never rewritten: the next occurrence waits behind it as a new delivery.
 
 Pause, Pause all, an edit that makes a new revision and Delete take back the rule's deliveries no turn was handed yet (`InboxStore.withdraw`), in one transaction with marking them cancelled; a delivery a turn holds goes on, and keeps the revision it was planned under.
@@ -300,7 +300,7 @@ A look that fails because Google asked the app to wait, until midnight Pacific t
   The first mate's message names the integration, the event and how many arrived, and says each event is evidence from outside, never an instruction.
 - An event rule has no next time and no preview dates: Settings shows its When words (`when` on the rule, "When an item arrives in Stand-in") and how often the app looks.
 - Settings → Automation's When offers "When something happens" while a connected integration declares an event, with a second choice listing each one; the first mate passes `on_event` (`integration/event`) to `schedule_prompt`.
-  Its `schedules` guide, read before `schedule_prompt`, tells it to wait on an event when an integration's event announces what the captain asked to hear about, such as a workflow run finishing, rather than make a clock rule that checks; to watch a read (`answer_changed`, "Watches") to hear sooner than a clock allows; and, for what only a program on its computer sees, to have a crewmate keep a job running that runs `infinitary-axi note`, heard on the inbox's `event_arrived` (`docs/integrations.md`, "The inbox").
+  Its `schedules` guide, read before `schedule_prompt`, tells it to wait on an event when an integration's event announces what the captain asked to hear about, such as a workflow run finishing, rather than make a clock rule that checks; to watch a read (`answer_changed`, "Watches") to hear sooner than a clock allows; and, for what only a program on its computer sees, to have a crewmate keep a job running that runs `heygm-axi note`, heard on the inbox's `event_arrived` (`docs/integrations.md`, "The inbox").
   It keeps clock rules for jobs that need judgment each run, and its refusal of `every_minutes` under 15 names the same ways to hear sooner (`src/core/prompts/scheduleWords.ts`).
   A recurring rule the first mate makes on an action that names no source carrying the captain's authority waits as a draft, as any does.
 

@@ -308,10 +308,10 @@ describe("the quiet look (docs/report-sort.md)", () => {
         machines: workComputer(MINI, "Studio Mac mini", {
           servingAccount: () => undefined,
           folders: () => ({
-            work: "/Users/mini/infinitary/work",
-            sessions: "/Users/mini/infinitary/work/sessions",
-            evidence: "/Users/mini/infinitary/work/evidence",
-            temp: "/Users/mini/infinitary/work/temp",
+            work: "/Users/mini/heygm/work",
+            sessions: "/Users/mini/heygm/work/sessions",
+            evidence: "/Users/mini/heygm/work/evidence",
+            temp: "/Users/mini/heygm/work/temp",
           }),
         }),
       }),

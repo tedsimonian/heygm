@@ -27,7 +27,7 @@ const [refusal] = JSON.parse(
 const sha = "37ad9a6f69619804faa1a641f5c318e00bf93ae8";
 
 it("reads a hosted refusal when GitHub reports an abandoned dependency (INF-8061, fix 3)", () => {
-  const workflow = loadYamlFile(".github/workflows/batch-checks.yml") as {
+  const workflow = loadYamlFile(".github/upstream-workflows/batch-checks.yml") as {
     jobs: Record<string, { if: string }>;
   };
   const read = workflow.jobs["read-mac-retry"];
@@ -41,7 +41,7 @@ it("reads a hosted refusal when GitHub reports an abandoned dependency (INF-8061
 // Batch run 46905184066 read two lanes GitHub never placed, yet its retry
 // never started: GitHub read the retry's condition as success() && ...
 it("starts the retry after a refusal, though the sweep before its reading did not pass", () => {
-  const workflow = loadYamlFile(".github/workflows/batch-checks.yml") as {
+  const workflow = loadYamlFile(".github/upstream-workflows/batch-checks.yml") as {
     jobs: Record<string, { if: string }>;
   };
   const retry = workflow.jobs["mac-retry"];
@@ -66,8 +66,8 @@ it("clears only a verified hosted-runner allocation cancellation for any project
     workflow_id: 437395015,
     run_number: 1,
     event: "pull_request",
-    path: ".github/workflows/ci.yml",
-    head_branch: "infinitary-batch/423da1bf",
+    path: ".github/upstream-workflows/ci.yml",
+    head_branch: "heygm-batch/423da1bf",
     head_repository: { full_name: repository },
     pull_requests: [{ number: 91 }],
     status: "completed",
@@ -89,7 +89,7 @@ it("clears only a verified hosted-runner allocation cancellation for any project
   const proof = {
     ...completed,
     id: 142921852529,
-    name: "Allocation recovery [infinitary-recovery]",
+    name: "Allocation recovery [heygm-recovery]",
   };
   const unrelated = {
     ...completed,
@@ -103,7 +103,7 @@ it("clears only a verified hosted-runner allocation cancellation for any project
     changed: { [K in keyof typeof run]?: (typeof run)[K] } = {},
     rows = jobs,
     originalMessages = refusal.messages,
-    proofMessages = [`infinitary-recovered: ${original.id}->${retry.id}`],
+    proofMessages = [`heygm-recovered: ${original.id}->${retry.id}`],
     attemptComplete = true,
   ) {
     const routes = new Map<string, unknown>([
@@ -176,8 +176,8 @@ it("clears only a verified hosted-runner allocation cancellation for any project
     const proofMessages = absent.has("proofAnnotation")
       ? []
       : absent.has("distinctReplacement")
-        ? [`infinitary-recovered: ${original.id}->${proof.id}`]
-        : [`infinitary-recovered: ${original.id}->${retry.id}`];
+        ? [`heygm-recovered: ${original.id}->${proof.id}`]
+        : [`heygm-recovered: ${original.id}->${retry.id}`];
     const result = await read(
       {
         run_attempt: absent.has("attempt") ? run.run_attempt + 1 : run.run_attempt,
@@ -196,7 +196,7 @@ it("clears only a verified hosted-runner allocation cancellation for any project
 });
 
 it("records this repository's batch Mac recovery in the generic format and reads it back (INF-8104, INF-9410)", async () => {
-  const repository = "infinitary-labs/infinitary-apps";
+  const repository = "tedsimonian/heygm";
   const root = `/repos/${repository}`;
   const batch = "Merge batch · Batch checks / Merge batch · ";
   const lane = "Native tests, replay and package (Mac)";
@@ -207,8 +207,8 @@ it("records this repository's batch Mac recovery in the generic format and reads
     workflow_id: 437395015,
     run_number: 1,
     event: "pull_request",
-    path: ".github/workflows/batch-pull-request.yml",
-    head_branch: "infinitary-batch/423da1bf",
+    path: ".github/upstream-workflows/batch-pull-request.yml",
+    head_branch: "heygm-batch/423da1bf",
     head_repository: { full_name: repository },
     pull_requests: [{ number: 91 }],
     status: "completed",
@@ -234,7 +234,7 @@ it("records this repository's batch Mac recovery in the generic format and reads
   const proof = {
     ...completed,
     id: 142921852529,
-    name: `${batch}Hosted Mac allocation recovered [${original.id}] [infinitary-recovery]`,
+    name: `${batch}Hosted Mac allocation recovered [${original.id}] [heygm-recovery]`,
   };
   const jobs = [original, retry, verdict, proof];
 
@@ -245,14 +245,14 @@ it("records this repository's batch Mac recovery in the generic format and reads
       paginate: async () => jobs,
       rest: { actions: { listJobsForWorkflowRunAttempt: () => undefined } },
     },
-    context: { repo: { owner: "infinitary-labs", repo: "infinitary-apps" }, runId: run.id },
+    context: { repo: { owner: "tedsimonian", repo: "heygm-apps" }, runId: run.id },
     core: { notice: (message: string) => notices.push(message) },
     attempt: run.run_attempt,
     replaced: [original.id],
   });
-  expect(notices).toEqual([`infinitary-recovered: ${original.id}->${retry.id}`]);
+  expect(notices).toEqual([`heygm-recovered: ${original.id}->${retry.id}`]);
 
-  // Repo alpha-proof reader recognizes the proof job with the [infinitary-recovery] suffix.
+  // Repo alpha-proof reader recognizes the proof job with the [heygm-recovery] suffix.
   expect(batchMacReplacements(jobs, run.run_attempt)).toEqual(new Set([original.id]));
 
   // Missing passing retry fails recordMacRecovery instead of emitting a false recovery.
@@ -262,7 +262,7 @@ it("records this repository's batch Mac recovery in the generic format and reads
         paginate: async () => [original, { ...retry, conclusion: "failure" }, verdict, proof],
         rest: { actions: { listJobsForWorkflowRunAttempt: () => undefined } },
       },
-      context: { repo: { owner: "infinitary-labs", repo: "infinitary-apps" }, runId: run.id },
+      context: { repo: { owner: "tedsimonian", repo: "heygm-apps" }, runId: run.id },
       core: { notice: () => undefined },
       attempt: run.run_attempt,
       replaced: [original.id],

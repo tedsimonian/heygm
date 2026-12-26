@@ -29,14 +29,14 @@ function setup() {
     id: "owner",
     title: "Fix the phone failure",
     status: "running",
-    repoId: "infinitary",
+    repoId: "heygm",
   });
   const waiters = ["pr-290", "pr-292"].map((id, index) => {
     const task = seedTask(tasks, {
       id,
       title: `Waiting pull request ${index + 1}`,
       status: "running",
-      repoId: "infinitary",
+      repoId: "heygm",
     });
     seedDelivery(tasks, task.id, {
       headSha: HEAD,
@@ -246,7 +246,7 @@ describe("a main failure's wake (INF-833 Fix 4)", () => {
       answer({ kind: "read", sha: MAIN, items: [{ name: CHECK, state: "success" }] });
       await poll();
       expect(steers).toHaveLength(waiters.length);
-      expect(reads.every((repo) => repo === "infinitary")).toBe(true);
+      expect(reads.every((repo) => repo === "heygm")).toBe(true);
       seedDelivery(tasks, waiters[1]!.id, { ci: "green", headSha: LATER });
       answer({ kind: "read", sha: LATER, items: [{ name: CHECK, state: "success" }] });
       await poll();
@@ -263,11 +263,11 @@ describe("a main failure's wake (INF-833 Fix 4)", () => {
       answer({ kind: "failed" });
       await poll(at);
       await poll(at + CHECK_WATCH_SLOW_MS - 1);
-      expect(reads).toEqual(["infinitary"]);
+      expect(reads).toEqual(["heygm"]);
       answer({ kind: "unsupported" });
       await poll(at + CHECK_WATCH_SLOW_MS);
       await poll(at + CHECK_WATCH_SLOW_MS + 60_000);
-      expect(reads).toEqual(["infinitary", "infinitary"]);
+      expect(reads).toEqual(["heygm", "heygm"]);
       expect(steers).toEqual([]);
     } finally {
       db.close();

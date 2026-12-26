@@ -80,7 +80,7 @@ function tree(dir: string): Record<string, string> {
 
 describe("the worktree patch", () => {
   it("carries commits, staged, unstaged, deleted, binary and untracked files, and nothing ignored", () => {
-    const { repo, app, base } = baseAndApp(scratchDir("infinitary-bench-patch-"));
+    const { repo, app, base } = baseAndApp(scratchDir("heygm-bench-patch-"));
     writeFileSync(join(repo, "edit.txt"), "one\ntwo\n");
     git(repo, "commit", "--quiet", "-am", "committed edit");
     writeFileSync(join(repo, "staged.txt"), "staged\n");
@@ -108,12 +108,12 @@ describe("the worktree patch", () => {
   });
 
   it("is empty for a pristine worktree, so the verifier grades the base", () => {
-    const { repo, base } = baseAndApp(scratchDir("infinitary-bench-patch-"));
+    const { repo, base } = baseAndApp(scratchDir("heygm-bench-patch-"));
     expect(worktreePatch(repo, base).length).toBe(0);
   });
 
   it("works from a linked worktree, whose index lives outside it", () => {
-    const root = scratchDir("infinitary-bench-patch-");
+    const root = scratchDir("heygm-bench-patch-");
     const { repo, app, base } = baseAndApp(root);
     const linked = join(root, "linked");
     git(repo, "worktree", "add", "--quiet", "-b", "crew", linked);
@@ -123,7 +123,7 @@ describe("the worktree patch", () => {
   });
 
   it("from a committed ref matches what the ref holds", () => {
-    const { repo, app, base } = baseAndApp(scratchDir("infinitary-bench-patch-"));
+    const { repo, app, base } = baseAndApp(scratchDir("heygm-bench-patch-"));
     git(repo, "checkout", "--quiet", "-b", "kept");
     writeFileSync(join(repo, "edit.txt"), "kept\n");
     git(repo, "commit", "--quiet", "-am", "kept work");
@@ -154,7 +154,7 @@ memory_mb = 8192
 
 describe("the task index", () => {
   it("reads every task.toml into typed tasks, sorted by id, skipping folders without one", () => {
-    const tasks = scratchDir("infinitary-bench-pool-");
+    const tasks = scratchDir("heygm-bench-pool-");
     for (const id of ["zeta-task", "alpha-task"]) {
       mkdirSync(join(tasks, id));
       writeFileSync(join(tasks, id, "task.toml"), TOML(id));
@@ -176,12 +176,12 @@ describe("the task index", () => {
   });
 
   it("refuses a task.toml that names another task or lacks a field", () => {
-    const misnamed = scratchDir("infinitary-bench-pool-");
+    const misnamed = scratchDir("heygm-bench-pool-");
     mkdirSync(join(misnamed, "folder"));
     writeFileSync(join(misnamed, "folder", "task.toml"), TOML("other"));
     expect(() => readTasks(misnamed)).toThrow("folder/task.toml names task other");
 
-    const partial = scratchDir("infinitary-bench-pool-");
+    const partial = scratchDir("heygm-bench-pool-");
     mkdirSync(join(partial, "t"));
     writeFileSync(join(partial, "t", "task.toml"), TOML("t").replace(/docker_image = .*\n/, ""));
     expect(() => readTasks(partial)).toThrow("t/task.toml has no environment.docker_image");
@@ -190,7 +190,7 @@ describe("the task index", () => {
 
 describe("the bridge's container name", () => {
   it("is one per task and worktree, whatever path spells the worktree", () => {
-    const root = scratchDir("infinitary-bench-bridge-");
+    const root = scratchDir("heygm-bench-bridge-");
     mkdirSync(join(root, "wt"));
     symlinkSync(join(root, "wt"), join(root, "alias"));
     const task = { id: "t" } as Parameters<typeof bridgeContainerName>[0];

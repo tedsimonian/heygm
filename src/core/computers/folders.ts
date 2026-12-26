@@ -66,7 +66,7 @@ export type FolderComputer = { id: string; name: string; folders: ComputerFolder
 /**
  * The computer that runs work with `id`, for reading and bundling one of its
  * folders now; refused in words that say what passes when it is not on the
- * list, out of reach, or on an Infinitary too old to bundle a folder.
+ * list, out of reach, or on an HeyGM too old to bundle a folder.
  */
 export type FolderComputers = (id: string) => FolderComputer;
 
@@ -90,7 +90,7 @@ export function folderComputersOf(
       );
     if (!computer.supports(FOLDER_BUNDLE_CHANGE))
       throw new Error(
-        `Infinitary on ${listed.name} must be updated before a folder there can be added as a project.`,
+        `HeyGM on ${listed.name} must be updated before a folder there can be added as a project.`,
       );
     return { id, name: listed.name, folders: computer.folders };
   };

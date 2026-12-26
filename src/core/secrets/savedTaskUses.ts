@@ -23,7 +23,7 @@ const taskUseSchema = z.strictObject({
 });
 const savedSchema = z.strictObject({
   record: z.strictObject({
-    format: z.literal("infinitary-task-uses/1"),
+    format: z.literal("heygm-task-uses/1"),
     allowances: z.array(taskUseSchema),
   }),
   mac: z.string(),
@@ -33,7 +33,7 @@ const HEAD = "task-uses-head";
 const NONE = digestOf([]);
 
 function recordOf(allowances: readonly TaskUse[]): string {
-  return canonical({ format: "infinitary-task-uses/1", allowances });
+  return canonical({ format: "heygm-task-uses/1", allowances });
 }
 function digestOf(allowances: readonly TaskUse[]): string {
   return sha256(recordOf(allowances));

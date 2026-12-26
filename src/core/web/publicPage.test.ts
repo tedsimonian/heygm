@@ -52,9 +52,7 @@ async function standIns(
   await new Promise<void>((resolve) => server?.listen(0, "127.0.0.1", resolve));
   const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   return webReadNetwork(false, {
-    INFINITARY_WEB_READ_HOSTS: JSON.stringify(
-      Object.fromEntries(names.map((name) => [name, origin])),
-    ),
+    HEYGM_WEB_READ_HOSTS: JSON.stringify(Object.fromEntries(names.map((name) => [name, origin]))),
   });
 }
 
@@ -231,7 +229,7 @@ describe("readPublicPage", () => {
 
   it("never reads stand-in names in a packaged app", () => {
     const network = webReadNetwork(true, {
-      INFINITARY_WEB_READ_HOSTS: '{"a.example.org":"http://127.0.0.1:1"}',
+      HEYGM_WEB_READ_HOSTS: '{"a.example.org":"http://127.0.0.1:1"}',
     });
     expect(network.standIn).toBeUndefined();
   });

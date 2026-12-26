@@ -65,9 +65,7 @@ export function CustomReaderField({
           className="fm-custom-link"
           data-custom-reader-format=""
           onClick={() =>
-            void window.infinitary.app
-              .openExternal(readerFormatPage(currentLanguage()))
-              .catch(() => {})
+            void window.heygm.app.openExternal(readerFormatPage(currentLanguage())).catch(() => {})
           }
         >
           {m.settingsReaderFormat()}

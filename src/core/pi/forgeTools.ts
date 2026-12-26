@@ -586,7 +586,7 @@ export function downloadArtifactToolFor(mode?: AppToolWordsMode) {
     label: "Download workflow artifact",
     description: [
       `Download CI artifacts: GitHub lists at ${appTool("github_read", mode)} GET /repos/{owner}/{repo}/actions/runs/{runId}/artifacts; GitLab uses a job archive (runId=pipeline, artifactId=job).`,
-      "Saves ZIP (<=64 MiB) at .infinitary-artifacts/run-<runId>/artifact-<artifactId>.zip without overwriting.",
+      "Saves ZIP (<=64 MiB) at .heygm-artifacts/run-<runId>/artifact-<artifactId>.zip without overwriting.",
       "On GitHub, list true lists files (filtered by files, paged by offset); files alone saves paths/folders as artifact-<artifactId>-<part>.zip (<=64 MiB packed).",
       "On GitHub, file alone verifies and unpacks one exact member into evidence (even >64 MiB; never combine with list/files/offset).",
       `Bitbucket has no artifact download; read the log with ${appTool("read_workflow", mode)}.`,

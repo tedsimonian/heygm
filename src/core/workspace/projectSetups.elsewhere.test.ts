@@ -80,7 +80,7 @@ describe("a proposed folder on another computer", () => {
   };
 
   it("names the computer by id in the setup, keeps the path as that computer reads it, and offers no clone", async () => {
-    const { setups, checked, cards } = proposer(scratchDir("infinitary-setup-home-"));
+    const { setups, checked, cards } = proposer(scratchDir("heygm-setup-home-"));
     await setups.propose({ kind: "adopt", path: "~/code/bakery", computer: "mac mini" });
 
     expect(checked).toEqual([{ kind: "adopt", path: "~/code/bakery", computer: MINI.id }]);
@@ -104,7 +104,7 @@ describe("a proposed folder on another computer", () => {
   });
 
   it("reads a computer naming the home as a folder on the home", async () => {
-    const home = scratchDir("infinitary-setup-home-");
+    const home = scratchDir("heygm-setup-home-");
     mkdirSync(join(home, "bakery"));
     const { setups, checked } = proposer(home);
     await setups.propose({ kind: "adopt", path: "~/bakery", computer: "Studio" });
@@ -112,7 +112,7 @@ describe("a proposed folder on another computer", () => {
   });
 
   it("refuses a folder not on the home with the folders of a similar name on each computer and the call that brings one", async () => {
-    const home = scratchDir("infinitary-setup-home-");
+    const home = scratchDir("heygm-setup-home-");
     const { setups, checked, asked } = proposer(home);
     const refusal = await setups.propose({ kind: "adopt", path: "~/code/bakery" }).then(
       () => "",
@@ -128,7 +128,7 @@ describe("a proposed folder on another computer", () => {
   });
 
   it("says a folder without git arrives as one first commit and keeps only what its .gitignore names", async () => {
-    const { setups, cards } = proposer(scratchDir("infinitary-setup-home-"), { git: false });
+    const { setups, cards } = proposer(scratchDir("heygm-setup-home-"), { git: false });
     await setups.propose({ kind: "adopt", path: "~/notes", computer: "Mac mini" });
     const body = cards[0]?.body ?? "";
     expect(body).toContain("its files as the copy's first commit");
@@ -137,7 +137,7 @@ describe("a proposed folder on another computer", () => {
   });
 
   it("says an origin that is a folder on that computer is kept as another remote and the project starts with Local merge", async () => {
-    const { setups, cards } = proposer(scratchDir("infinitary-setup-home-"), {
+    const { setups, cards } = proposer(scratchDir("heygm-setup-home-"), {
       folderOrigin: { name: "origin-on-mac-mini", url: "/Users/sam/backups/bakery.git" },
     });
     await setups.propose({ kind: "adopt", path: "~/code/bakery", computer: "Mac mini" });
@@ -149,7 +149,7 @@ describe("a proposed folder on another computer", () => {
   it("still refuses a folder not on the home when a computer's search never answers, naming no folders there", async () => {
     vi.useFakeTimers();
     try {
-      const home = scratchDir("infinitary-setup-home-");
+      const home = scratchDir("heygm-setup-home-");
       const { setups, asked } = proposer(home, { find: () => new Promise<string[]>(() => {}) });
       const refused = setups.propose({ kind: "adopt", path: "~/code/bakery" }).then(
         () => "",
@@ -169,7 +169,7 @@ describe("a proposed folder on another computer", () => {
   });
 
   it("puts a folder on another computer on a batch card beside a home folder, its setup naming the computer", async () => {
-    const home = scratchDir("infinitary-setup-home-");
+    const home = scratchDir("heygm-setup-home-");
     mkdirSync(join(home, "site"));
     const { setups, checked, cards } = proposer(home);
     await setups.propose({
@@ -198,7 +198,7 @@ describe("a proposed folder on another computer", () => {
   });
 
   it("refuses a computer no computer that runs work is named", async () => {
-    const { setups } = proposer(scratchDir("infinitary-setup-home-"));
+    const { setups } = proposer(scratchDir("heygm-setup-home-"));
     await expect(
       setups.propose({ kind: "adopt", path: "~/code/bakery", computer: "Laptop" }),
     ).rejects.toThrow("No computer that runs work has that deviceId.");
@@ -207,6 +207,6 @@ describe("a proposed folder on another computer", () => {
 
 /**
  * INF-14675's approved plan, part 1: the setup card for a folder whose own
- * `.infinitary/runbooks/` brings runbooks says how many, and that they arrive
+ * `.heygm/runbooks/` brings runbooks says how many, and that they arrive
  * off; a folder bringing none, or one git cannot read, gets no such line.
  */

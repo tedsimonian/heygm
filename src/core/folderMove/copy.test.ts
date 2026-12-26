@@ -32,7 +32,7 @@ describe.runIf(process.platform === "darwin")("a Mac's copy of the data folder",
     const actual = await vi.importActual<typeof import("node:fs")>("node:fs");
     const base = realpathSync(scratchDir("fm-copy-clones-"));
     const root = join(base, "firstmate-3000");
-    const staged = join(base, "infinitary.moving-1");
+    const staged = join(base, "heygm.moving-1");
     dataFolder(root);
     mkdirSync(staged);
     expect(statfsSync(staged).type).toBe(actual.statfsSync(staged).type + 1);

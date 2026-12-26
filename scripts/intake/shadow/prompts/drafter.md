@@ -23,7 +23,7 @@ For an issue the digest reads as a bug, say in `high` whether it is high priorit
 
 Each reply follows "What a round answers" below: the crewmate line first, alone on the first line and exactly as
 
-_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._
+_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._
 
 with underscores for the italics, then thanks, what was found, what happens next and who acts, and the triage mark last. A bug's first reply and the first reply to an idea whose case is a number carry no mark (`noMark: true`). `disposition` repeats the NAME in the reply's own mark, and is null only when `noMark` is true. Never promise a date, a merge or a release. Mention no one but the item's author. Link only to this project's GitHub pages and docs site.
 

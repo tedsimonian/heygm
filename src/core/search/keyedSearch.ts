@@ -189,7 +189,7 @@ export const KEYED_SERVICES: Record<SearchService, KeyedService> = {
 
 /**
  * Where a service is asked. An unpackaged run may name a stand-in on this
- * computer (`INFINITARY_BRAVE_SEARCH_URL`, `INFINITARY_EXA_SEARCH_URL`), an
+ * computer (`HEYGM_BRAVE_SEARCH_URL`, `HEYGM_EXA_SEARCH_URL`), an
  * http address on 127.0.0.1 or localhost, so a test's search and its key
  * reach no real network; a packaged app never reads either.
  */

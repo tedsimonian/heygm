@@ -18,7 +18,7 @@ import { formatChangeDue, keepRecordBeforeSourceRun, SOURCE_RUN_COPY_DIR } from 
 
 /** A data folder the installed app left: its record with one task in it. */
 function installedFolder(): string {
-  const dir = scratchDir("infinitary-source-copy-");
+  const dir = scratchDir("heygm-source-copy-");
   const db = openDatabase(dir);
   seedTask(new TaskService({ db, strict: true }), {
     id: "kept-task",
@@ -80,7 +80,7 @@ describe("the copy a run from source keeps before it opens the person's record",
   // The review of piece 1 (F1): an empty first copy must not stand in for the
   // first real record a folder gets later.
   it("keeps nothing for a folder with no record yet, and keeps the first record it gets", () => {
-    const dir = scratchDir("infinitary-source-copy-empty-");
+    const dir = scratchDir("heygm-source-copy-empty-");
     expect(keepRecordBeforeSourceRun(dir, copyFileSync)).toBeNull();
     expect(readdirSync(dir)).toEqual([]);
     const db = openDatabase(dir);
@@ -97,7 +97,7 @@ describe("the copy a run from source keeps before it opens the person's record",
   // The captain's answer on the review of piece 1 (F2, before-format-change):
   // copy again before a newer version changes how the data is saved.
   it("keeps a fresh copy, replacing the older one, before a build that would migrate the record", () => {
-    const dir = scratchDir("infinitary-source-copy-older-");
+    const dir = scratchDir("heygm-source-copy-older-");
     // A record an installed build one migration behind this one left.
     openDatabase(dir, DATABASE_VERSION - 1).close();
     expect(formatChangeDue(dir)).toBe(true);

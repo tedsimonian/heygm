@@ -20,8 +20,8 @@ describe("the Mac's own SSH key", () => {
     expect(readOwnKey(keyWithComment("firstmate-3000"))).not.toBeNull();
   });
 
-  it("reads a key that names itself Infinitary, too", () => {
-    expect(readOwnKey(keyWithComment("infinitary"))).not.toBeNull();
+  it("reads a key that names itself HeyGM, too", () => {
+    expect(readOwnKey(keyWithComment("heygm"))).not.toBeNull();
   });
 
   it("refuses a key that names itself anything else", () => {

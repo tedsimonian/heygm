@@ -18,7 +18,7 @@ import { focusOn, pressKey } from "./windowKeys";
  * The hermetic desktop launcher owns the only shared resource, its windowless Electron process.
  */
 test("a queued task names its prerequisite and time on every task surface", async () => {
-  const userDataDir = scratchDir("infinitary-queue-wait-");
+  const userDataDir = scratchDir("heygm-queue-wait-");
   const db = openDatabase(userDataDir);
   // A wait's time names its day only when that day is not today, and the app reads today from a
   // minute clock (useMinute) that can trail this test's by up to a minute, so around midnight the
@@ -47,7 +47,7 @@ test("a queued task names its prerequisite and time on every task surface", asyn
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   const { page } = launched;
   try {
-    const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), build.id);
+    const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), build.id);
     const line = detail.queueWait?.line;
     expect(line).toContain(plan.key);
     expect(detail.queueWait?.since).toBeGreaterThanOrEqual(build.createdAt);
@@ -58,7 +58,7 @@ test("a queued task names its prerequisite and time on every task surface", asyn
     const backlog = nowFrame(page).locator('[data-now-group-header="backlog"]');
     await focusOn(backlog);
     await pressKey(backlog, "Enter");
-    const planDetail = await page.evaluate((id) => window.infinitary.tasks.detail(id), plan.id);
+    const planDetail = await page.evaluate((id) => window.heygm.tasks.detail(id), plan.id);
     const go = planDetail.queueWait?.line;
     expect(go).toBeTruthy();
     // Captain's card review: Backlog stays compact; only Queued adds the wait line.

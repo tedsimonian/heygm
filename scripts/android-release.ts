@@ -21,7 +21,7 @@ import { pathToFileURL } from "node:url";
 
 import { releaseVersion, tagRelease } from "./phone-release.ts";
 
-export const ANDROID_PACKAGE = "com.getinfinitary.app";
+export const ANDROID_PACKAGE = "com.heygm.app";
 type Environment = Record<string, string | undefined>;
 
 /** What a request asks: a new build to the internal track, one built for a first upload by hand, or a move. */

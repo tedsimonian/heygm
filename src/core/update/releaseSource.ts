@@ -1,5 +1,5 @@
 import configuration from "../../../packaging/release-source.json" with { type: "json" };
-import { INFINITARY_TAP, type TapNames } from "./updateChannels";
+import { HEYGM_TAP, type TapNames } from "./updateChannels";
 
 /** Build-owned destination, never a runtime environment override in a distributed app. */
 export function releaseSourceFor(repository: string, downloadBase: string, releasePage: string) {
@@ -39,7 +39,7 @@ export const releaseSource = releaseSourceFor(
 
 /** The existing target/build schemas at the selected host, without cask publication. */
 export const PUBLIC_RELEASE_NAMES: TapNames = {
-  ...INFINITARY_TAP,
+  ...HEYGM_TAP,
   repo: releaseSource.repository,
   downloadBase: releaseSource.downloadBase,
   releasePage: releaseSource.releasesUrl,

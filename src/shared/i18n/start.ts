@@ -8,7 +8,7 @@ import { CATALOG_LANGUAGES } from "./messages.generated.ts";
  * fact"): the catalog language that best matches the computer's own
  * languages, most preferred first, or English when none does. A run that is
  * not the packaged app may name it instead, a pseudo-language included
- * (`INFINITARY_LANGUAGE`, `languageOverride`).
+ * (`HEYGM_LANGUAGE`, `languageOverride`).
  */
 export function computerLanguage(preferred: readonly string[], override?: string): string {
   const named = CATALOG_LANGUAGES.find((tag) => tag === override);
@@ -87,7 +87,7 @@ export async function startLanguage(
 }
 
 /**
- * The language a development or test run names in `INFINITARY_LANGUAGE`,
+ * The language a development or test run names in `HEYGM_LANGUAGE`,
  * such as `en-XA` to find words that skipped the catalog; the packaged app
  * ignores it and follows the computer.
  */
@@ -95,5 +95,5 @@ export function languageOverride(
   env: Readonly<Record<string, string | undefined>>,
   packaged: boolean,
 ): string | undefined {
-  return packaged ? undefined : env.INFINITARY_LANGUAGE || undefined;
+  return packaged ? undefined : env.HEYGM_LANGUAGE || undefined;
 }

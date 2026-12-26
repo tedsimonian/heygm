@@ -17,8 +17,8 @@ describe("the phone files every part owns", () => {
     // The files of b01ec18371 (keep a press on the Settings side switch through a redraw), which ran every part.
     const paths = [
       "docs/ios.md",
-      "ios/Infinitary/InfinitaryApp/PhoneSettingsParts.swift",
-      "ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift",
+      "ios/HeyGM/HeyGMApp/PhoneSettingsParts.swift",
+      "ios/HeyGM/HeyGMApp/PhoneSettingsSheet.swift",
       "release-notes/changes/iphone-settings-side-switch-keeps-a-tap.json",
     ];
     expect(chosen(paths).sort()).toEqual([
@@ -44,13 +44,11 @@ describe("the phone files every part owns", () => {
   });
 
   it("runs only the smoke part for the Home Screen widget, which no part draws", () => {
-    expect(chosen(["ios/Infinitary/InfinitaryWidget/InfinitaryWidget.swift"])).toEqual([
-      "join-read",
-    ]);
+    expect(chosen(["ios/HeyGM/HeyGMWidget/HeyGMWidget.swift"])).toEqual(["join-read"]);
   });
 
   it("runs the permission prompts' words on the smoke part and the Shortcuts' rest part", () => {
-    expect(chosen(["ios/Infinitary/InfinitaryApp/ja.lproj/InfoPlist.strings"])).toEqual([
+    expect(chosen(["ios/HeyGM/HeyGMApp/ja.lproj/InfoPlist.strings"])).toEqual([
       "join-read",
       "rest",
     ]);
@@ -67,7 +65,7 @@ describe("the parts a journey names a file's identifiers in", () => {
 
   it("are named when the table leaves one out", () => {
     // Every part's journey starts at launchFresh, which waits for the join screen's paste-link button.
-    const path = "ios/Infinitary/InfinitaryApp/InfinitaryApp.swift";
+    const path = "ios/HeyGM/HeyGMApp/HeyGMApp.swift";
     const [gap] = ownerGaps(new Map([[path, production.get(path) ?? ""]]), strings, () => []);
     expect(gap?.path).toBe(path);
     expect(gap?.identifiers).toContain("paste-link");

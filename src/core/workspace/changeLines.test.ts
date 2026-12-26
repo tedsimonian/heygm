@@ -11,14 +11,14 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 it("counts only the net edits above the batch version the offered change rebuilt on (INF-8062 finding 3)", async () => {
-  const workspace = new WorkspaceService(appPathsFor(scratchDir("infinitary-change-lines-")));
+  const workspace = new WorkspaceService(appPathsFor(scratchDir("heygm-change-lines-")));
   const repo = await workspace.ensureDefaultRepo();
   const commit = async (title: string) => {
     await git(repo, ["add", "--all"]);
     await git(repo, ["commit", "-m", title]);
     return git(repo, ["rev-parse", "HEAD"]);
   };
-  await git(repo, ["switch", "-c", "infinitary-batch/exports"]);
+  await git(repo, ["switch", "-c", "heygm-batch/exports"]);
   writeFileSync(join(repo, "dates.csv"), "month,total\nNovember,47\n");
   const earlierBatch = await commit("feat(export): add month totals");
   writeFileSync(join(repo, "export.yml"), "format: csv\ndecimal: point\n");
@@ -29,7 +29,7 @@ it("counts only the net edits above the batch version the offered change rebuilt
   writeFileSync(join(repo, "export.yml"), "format: csv\ndecimal: comma\n");
   const offered = await commit("fix(export): use comma decimals");
 
-  await git(repo, ["switch", "infinitary-batch/exports"]);
+  await git(repo, ["switch", "heygm-batch/exports"]);
   writeFileSync(join(repo, "legend.csv"), "month,label\nNovember,Nov\nDecember,Dec\n");
   const laterBatch = await commit("feat(export): add a month legend");
 
@@ -49,7 +49,7 @@ it("counts only the net edits above the batch version the offered change rebuilt
 });
 
 it("counts lines in files .gitattributes marks generated apart from the written ones (INF-10718 finding 5)", async () => {
-  const workspace = new WorkspaceService(appPathsFor(scratchDir("infinitary-change-lines-")));
+  const workspace = new WorkspaceService(appPathsFor(scratchDir("heygm-change-lines-")));
   const repo = await workspace.ensureDefaultRepo();
   const commit = async (title: string) => {
     await git(repo, ["add", "--all"]);

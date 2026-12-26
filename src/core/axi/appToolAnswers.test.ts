@@ -142,7 +142,7 @@ describe("appToolAnswers AXI output shaping", () => {
     const rawText = renderTaskOverview({ rows: [row], total: 1 });
 
     const { decoded } = renderAndDecode(
-      "infinitary-task-axi",
+      "heygm-task-axi",
       "tasks",
       "tasks",
       { key: "INF-9584" },
@@ -199,7 +199,7 @@ describe("appToolAnswers AXI output shaping", () => {
     });
     const rawText = renderTaskOverview({ rows: [row], total: 1 });
     const { decoded } = renderAndDecode(
-      "infinitary-task-axi",
+      "heygm-task-axi",
       "tasks",
       "tasks",
       { key: "INF-9901" },
@@ -220,8 +220,8 @@ describe("appToolAnswers AXI output shaping", () => {
     });
     const rawText = renderTaskOverview({ rows: [row], total: 1 });
     const rendered = renderAppToolReply(
-      "infinitary-task-axi",
-      "infinitary-task-axi",
+      "heygm-task-axi",
+      "heygm-task-axi",
       { kind: "earlier", command: "tasks", answer: { text: rawText } },
       [],
     );
@@ -246,7 +246,7 @@ describe("appToolAnswers AXI output shaping", () => {
     ];
     const rawList = `${renderTasksList({ rows: listRows, total: 12 })}\nMore: read with next "cur-2" for the next page.`;
 
-    const { decoded } = renderAndDecode("infinitary-task-axi", "tasks", "tasks", {}, rawList);
+    const { decoded } = renderAndDecode("heygm-task-axi", "tasks", "tasks", {}, rawList);
     expect(decoded.shown).toBe(4);
     expect(decoded.total).toBe(12);
     expect(decoded.next).toBe("cur-2");
@@ -262,7 +262,7 @@ describe("appToolAnswers AXI output shaping", () => {
     expect((decoded.help as string[]).some((line) => line.includes("--next cur-2"))).toBe(true);
 
     const empty = renderAndDecode(
-      "infinitary-task-axi",
+      "heygm-task-axi",
       "tasks",
       "tasks",
       {},
@@ -282,7 +282,7 @@ describe("appToolAnswers AXI output shaping", () => {
       matching_markers: [{ marker: "item:2080" }, { marker: "item:2065", from: "INF-5" }],
     });
     const { decoded } = renderAndDecode(
-      "infinitary-task-axi",
+      "heygm-task-axi",
       "tasks",
       "tasks",
       { marker_prefix: "item:" },
@@ -306,7 +306,7 @@ describe("appToolAnswers AXI output shaping", () => {
     });
     const jsonField = renderTasksFieldPage(row, "reports", 1);
     const { decoded: fieldDecoded } = renderAndDecode(
-      "infinitary-task-axi",
+      "heygm-task-axi",
       "tasks",
       "tasks",
       { key: "INF-1", field: "reports" },
@@ -317,7 +317,7 @@ describe("appToolAnswers AXI output shaping", () => {
     expect(fieldDecoded.value).toEqual(row.reports);
 
     const emptyProjects = renderAndDecode(
-      "infinitary-task-axi",
+      "heygm-task-axi",
       "tasks",
       "tasks",
       { projects: true },
@@ -342,7 +342,7 @@ describe("appToolAnswers AXI output shaping", () => {
     ].join("\n");
 
     const { decoded } = renderAndDecode(
-      "infinitary-forge-axi",
+      "heygm-forge-axi",
       "workflow",
       "read_workflow",
       { runId: 46965 },
@@ -376,7 +376,7 @@ describe("appToolAnswers AXI output shaping", () => {
       "The app watches this run.",
     ].join("\n");
     const emptyDecoded = renderAndDecode(
-      "infinitary-forge-axi",
+      "heygm-forge-axi",
       "workflow",
       "read_workflow",
       { runId: 9 },
@@ -400,7 +400,7 @@ describe("appToolAnswers AXI output shaping", () => {
           id: 47563,
           name: "batch",
           headSha: "b53b4e9d73c7d4f8d6dbd1ff08d0fb66fa42e2c1",
-          branch: "infinitary-batch/3badcc90",
+          branch: "heygm-batch/3badcc90",
           attempt: 1,
           status: "in_progress",
           conclusion: null,
@@ -428,7 +428,7 @@ describe("appToolAnswers AXI output shaping", () => {
     );
 
     const { output, decoded } = renderAndDecode(
-      "infinitary-forge-axi",
+      "heygm-forge-axi",
       "workflow",
       "read_workflow",
       { runId: 47563, jobId: 145809 },
@@ -466,7 +466,7 @@ describe("appToolAnswers AXI output shaping", () => {
     const path = "/tasks/6f9a45eb/evidence/workflow-47563-job-145809-0a1b2c3d4e5f.txt";
     const shaped = (answer: object) =>
       renderAndDecode(
-        "infinitary-forge-axi",
+        "heygm-forge-axi",
         "workflow",
         "read_workflow",
         { runId: 47563, jobId: 145809 },
@@ -538,7 +538,7 @@ describe("appToolAnswers AXI output shaping", () => {
     ].join("\n");
 
     const { output, decoded } = renderAndDecode(
-      "infinitary-change-axi",
+      "heygm-change-axi",
       "check",
       "check_change",
       {},
@@ -561,9 +561,7 @@ describe("appToolAnswers AXI output shaping", () => {
     ]);
     expect(decoded.note).toBe("The app is watching these checks.");
     expect(
-      (decoded.help as string[]).some((l) =>
-        l.includes("infinitary-forge-axi workflow --run-id 46964"),
-      ),
+      (decoded.help as string[]).some((l) => l.includes("heygm-forge-axi workflow --run-id 46964")),
     ).toBe(true);
 
     const emptyCheck = [
@@ -585,7 +583,7 @@ describe("appToolAnswers AXI output shaping", () => {
       "No check has started at this version.",
     ].join("\n");
     const emptyDecoded = renderAndDecode(
-      "infinitary-change-axi",
+      "heygm-change-axi",
       "check",
       "check_change",
       {},
@@ -631,7 +629,7 @@ describe("appToolAnswers AXI output shaping", () => {
         main: null,
       })}`,
     ].join("\n");
-    const { decoded } = renderAndDecode("infinitary-change-axi", "check", "check_change", {}, raw);
+    const { decoded } = renderAndDecode("heygm-change-axi", "check", "check_change", {}, raw);
     expect(decoded.checks).toEqual([
       { name: "test", state: "pending", run: 51206868333, queued: true, queuedAt: 1798503560000 },
       { name: "lint", state: "success", run: 51206868333 },
@@ -652,7 +650,7 @@ describe("appToolAnswers AXI output shaping", () => {
       STUB_FORGE_API,
     );
     const read404 = renderAndDecode(
-      "infinitary-forge-axi",
+      "heygm-forge-axi",
       "read",
       "github_read",
       { path: "/repos/o/private" },
@@ -679,7 +677,7 @@ describe("appToolAnswers AXI output shaping", () => {
       ["nonexistent.field"],
     );
     const readUnmatched = renderAndDecode(
-      "infinitary-forge-axi",
+      "heygm-forge-axi",
       "read",
       "github_read",
       { path: "/repos/o/r/issues", fields: ["nonexistent.field"] },
@@ -703,7 +701,7 @@ describe("appToolAnswers AXI output shaping", () => {
       STUB_FORGE_API,
     );
     const readEmpty = renderAndDecode(
-      "infinitary-forge-axi",
+      "heygm-forge-axi",
       "read",
       "github_read",
       { path: "/repos/o/r/issues" },
@@ -728,7 +726,7 @@ describe("appToolAnswers AXI output shaping", () => {
     const noWakeText =
       "No run number came back and no new run was found yet, so nothing is watched. Find the run with github_read and call read_workflow.";
     const writeDecoded = renderAndDecode(
-      "infinitary-forge-axi",
+      "heygm-forge-axi",
       "write",
       "github_write",
       { method: "POST", path: "/repos/o/r/actions/workflows/ci.yml/dispatches" },
@@ -753,7 +751,7 @@ describe("appToolAnswers AXI output shaping", () => {
       "312 800 dir/b.log",
     ].join("\n");
     const artDecoded = renderAndDecode(
-      "infinitary-forge-axi",
+      "heygm-forge-axi",
       "artifact",
       "download_artifact",
       { runId: 12, artifactId: 55, list: true },
@@ -766,7 +764,7 @@ describe("appToolAnswers AXI output shaping", () => {
     ]);
 
     const emptyKnowledge = renderAndDecode(
-      "infinitary-knowledge-axi",
+      "heygm-knowledge-axi",
       "search",
       "knowledge",
       { action: "search", query: "nope" },
@@ -776,7 +774,7 @@ describe("appToolAnswers AXI output shaping", () => {
     expect(emptyKnowledge.entries).toBe("0 matching entries");
 
     const plainProgress = renderAndDecode(
-      "infinitary-task-axi",
+      "heygm-task-axi",
       "progress",
       "note_progress",
       { text: "Done" },
@@ -799,7 +797,7 @@ describe("appToolAnswers AXI output shaping", () => {
     );
     const rawProgress = `Noted on your task's timeline; your ${planLine}. If an item has moved, send the whole list with your next note.`;
     const planDecoded = renderAndDecode(
-      "infinitary-task-axi",
+      "heygm-task-axi",
       "progress",
       "note_progress",
       { text: "Step 2" },
@@ -827,7 +825,7 @@ describe("appToolAnswers AXI output shaping", () => {
         "crewmate",
       );
       const { output } = renderAndDecode(
-        "infinitary-task-axi",
+        "heygm-task-axi",
         "sql",
         "sql",
         { query: "SELECT project_key, title, closed_at FROM v_tasks_v1" },
@@ -892,7 +890,7 @@ describe("appToolAnswers AXI output shaping", () => {
           return { kind: "answer", answer: { text: out.text } };
         },
       });
-      const cli = appToolAxi("infinitary-task-axi", [spec], "0.0.0-test", connect);
+      const cli = appToolAxi("heygm-task-axi", [spec], "0.0.0-test", connect);
 
       const overview = await runCli(cli, ["tasks", "--key", record.key]);
       expect(overview.exitCode).toBe(0);

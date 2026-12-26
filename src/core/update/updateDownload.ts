@@ -48,7 +48,7 @@ export async function downloadChecked(
   let response: Response;
   try {
     response = await fetchImpl(download.url, {
-      headers: { "User-Agent": "infinitary" },
+      headers: { "User-Agent": "heygm" },
       redirect: "follow",
       ...(options.signal ? { signal: options.signal } : {}),
     });

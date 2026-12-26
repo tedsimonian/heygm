@@ -661,7 +661,7 @@ function cardFrameSpec(
         admitted,
         whenFocused: (then, otherwise) => whenFrameHeld(() => frameRef.current, then, otherwise),
         focusedOn: () => describeFocus(document.activeElement),
-        open: (address) => window.infinitary.app.openExternal(address),
+        open: (address) => window.heygm.app.openExternal(address),
         onRefused: props.onRefusedLink,
         onOpened: props.onOpenedLink,
       }),
@@ -1201,7 +1201,7 @@ function ScriptedCardBody(props: SrcdocProps) {
     setState({ phase: "pending" });
     setDrawn(false);
     setHeldDrawn(false);
-    void window.infinitary.plugins
+    void window.heygm.plugins
       .mountFrame({
         kind: "card",
         // A longer title is shortened to what the mount takes (INF-3887).
@@ -1225,7 +1225,7 @@ function ScriptedCardBody(props: SrcdocProps) {
           mountIdRef.current = mount.mountId;
           setState({ phase: "mounted", mount });
         } else {
-          void window.infinitary.plugins.unmountFrame(mount.mountId).catch(() => {});
+          void window.heygm.plugins.unmountFrame(mount.mountId).catch(() => {});
         }
       })
       .catch(() => {
@@ -1236,7 +1236,7 @@ function ScriptedCardBody(props: SrcdocProps) {
     return () => {
       current = false;
       if (mountIdRef.current === mountId) mountIdRef.current = null;
-      if (mountId) void window.infinitary.plugins.unmountFrame(mountId).catch(() => {});
+      if (mountId) void window.heygm.plugins.unmountFrame(mountId).catch(() => {});
     };
   }, [title, template, attempt, fontsDrawn, shared]);
 
@@ -1254,7 +1254,7 @@ function ScriptedCardBody(props: SrcdocProps) {
         // its dedicated process. The served document goes with it.
         const mountId = mountIdRef.current;
         mountIdRef.current = null;
-        if (mountId) void window.infinitary.plugins.unmountFrame(mountId).catch(() => {});
+        if (mountId) void window.heygm.plugins.unmountFrame(mountId).catch(() => {});
         failed("stopped");
       },
       (held) => {

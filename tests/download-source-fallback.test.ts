@@ -16,12 +16,12 @@ const sha256 = createHash("sha256")
   .digest("hex");
 const target = buildUpdateTarget({
   version,
-  assetName: `Infinitary-${version}-universal.zip`,
+  assetName: `HeyGM-${version}-universal.zip`,
   sha256,
   sourceCommit: "affbc83e0b6ed93d40ca01e6d287823df02e7d39",
 });
 const download = {
-  url: buildDownloadUrl(version, `infinitary-${version}-linux-amd64.deb`),
+  url: buildDownloadUrl(version, `heygm-${version}-linux-amd64.deb`),
   sha256,
 };
 const builds = {
@@ -71,7 +71,7 @@ describe("pre-storage download fallback", () => {
     const f = fixture();
     const published = new PublishedBuilds({
       version,
-      dir: join(scratchDir("infinitary-source-fallback-"), "builds"),
+      dir: join(scratchDir("heygm-source-fallback-"), "builds"),
       fetchImpl: f.fetchImpl,
     });
     expect(await published.downloadFor({ system: "linux", chip: "x64", kind: "deb" })).toEqual(
@@ -84,7 +84,7 @@ describe("pre-storage download fallback", () => {
     const f = fixture();
     const published = new PublishedBuilds({
       version,
-      dir: join(scratchDir("infinitary-source-explicit-"), "builds"),
+      dir: join(scratchDir("heygm-source-explicit-"), "builds"),
       fetchImpl: f.fetchImpl,
       buildsUrl: publicBuildsUrl,
     });

@@ -128,7 +128,7 @@ export const crewMemoryEventSchema = z.object({
 export type CrewMemoryEvent = z.infer<typeof crewMemoryEventSchema>;
 /**
  * A Mac's app stopped a program it had started for opening a device the person allowed
- * for Infinitary alone (`docs/macos-privacy.md`, `load-capture-stops.md`).
+ * for HeyGM alone (`docs/macos-privacy.md`, `load-capture-stops.md`).
  */
 export const captureStopSchema = z.object({
   /** Unique to this stop on the computer that made it, across its restarts. */

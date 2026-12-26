@@ -89,7 +89,7 @@ for (const part of appOnlyParts) {
       write: false,
       minify: true,
       target: "es2022",
-      lib: { entry: fileURLToPath(new URL(part.entry, import.meta.url)), name: "InfinitaryPart", formats: ["iife"] },
+      lib: { entry: fileURLToPath(new URL(part.entry, import.meta.url)), name: "HeyGMPart", formats: ["iife"] },
     },
   });
   const chunk = Array.isArray(result) ? result[0]?.output[0] : undefined;

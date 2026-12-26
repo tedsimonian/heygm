@@ -27,7 +27,7 @@ test("no picture shows what was typed, or a key, on a page the captain handed ba
 }, info) => {
   void browserName;
   test.setTimeout(180_000);
-  const dir = scratchDir("infinitary-drawn-typed-");
+  const dir = scratchDir("heygm-drawn-typed-");
   const require = createRequire(import.meta.url);
   const fromVite = createRequire(require.resolve("vite"));
   const { build } = fromVite("esbuild") as { build: (options: unknown) => Promise<unknown> };

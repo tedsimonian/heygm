@@ -105,11 +105,11 @@ async function startChain(prefix: string, paused: boolean) {
   try {
     const { page } = launched;
     const cardTitles = async () =>
-      (await page.evaluate(() => window.infinitary.cards.list())).map((card) => card.title);
+      (await page.evaluate(() => window.heygm.cards.list())).map((card) => card.title);
     const idOf = async (part: ChainPart) => {
       const title = chainTask("meterlab", part);
       return (
-        (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+        (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
           (task) => task.title === title,
         )?.id ?? ""
       );
@@ -266,7 +266,7 @@ async function onChain(prefix: string, section: (chain: Chain) => Promise<void>,
 test("a chained part follows the newer approved version of the part under it", async () => {
   test.setTimeout(8 * 60_000);
   await onChain(
-    "infinitary-follow-base-",
+    "heygm-follow-base-",
     async (chain) => {
       const {
         github,
@@ -301,7 +301,7 @@ test("a chained part follows the newer approved version of the part under it", a
       git("add", "dial.txt");
       git("commit", "-m", "chore: add the dial");
       git("push", "--quiet", "origin", "main");
-      await page.evaluate(([id, words]) => window.infinitary.task.steer(id, words), [
+      await page.evaluate(([id, words]) => window.heygm.task.steer(id, words), [
         first,
         `${BRING_FIRST_UP_TO_DATE}, ${CHANGE_FIRST_WORK}`,
       ] as const);
@@ -368,7 +368,7 @@ test("a chained part follows the newer approved version of the part under it", a
 test("three approved parts merge without rewriting the child on a pure parent rebase", async () => {
   test.setTimeout(8 * 60_000);
   await onChain(
-    "infinitary-approved-stack-",
+    "heygm-approved-stack-",
     async (chain) => {
       const {
         page,
@@ -402,7 +402,7 @@ test("three approved parts merge without rewriting the child on a pure parent re
       git("add", "dial.txt");
       git("commit", "-m", "chore: add the dial");
       git("push", "--quiet", "origin", "main");
-      await page.evaluate(([id, text]) => window.infinitary.task.steer(id, text), [
+      await page.evaluate(([id, text]) => window.heygm.task.steer(id, text), [
         first,
         BRING_FIRST_UP_TO_DATE,
       ] as const);
@@ -454,7 +454,7 @@ test("three approved parts merge without rewriting the child on a pure parent re
  */
 test("a chained part is told once when the part under it closes without merging", async () => {
   test.setTimeout(6 * 60_000);
-  await onChain("infinitary-follow-base-closed-", async (chain) => {
+  await onChain("heygm-follow-base-closed-", async (chain) => {
     const { page, cardTitles, saved, builtOn, approvedAt, approve, heard, first, second } = chain;
     await approve("first");
     const firstApproved = approvedAt(first) ?? "";

@@ -1,11 +1,11 @@
 ---
 title: Compartir una tarjeta como enlace
-description: Envía una tarjeta a quien quieras como una página web que puede leer, en la que puede votar y dejar notas, ve en Infinitary lo que dijeron y termina el enlace cuando acabes.
+description: Envía una tarjeta a quien quieras como una página web que puede leer, en la que puede votar y dejar notas, ve en HeyGM lo que dijeron y termina el enlace cuando acabes.
 ---
 
 Puedes compartir una tarjeta como enlace.
-Quien tenga el enlace ve la tarjeta en una página web, dibujada como la dibuja Infinitary, en una computadora o un teléfono.
-Puede votar sus opciones y botones y dejar notas sobre sus palabras e imágenes, en vivo con todos los demás que tienen el enlace, y tú ves lo que dijeron en la tarjeta en Infinitary.
+Quien tenga el enlace ve la tarjeta en una página web, dibujada como la dibuja HeyGM, en una computadora o un teléfono.
+Puede votar sus opciones y botones y dejar notas sobre sus palabras e imágenes, en vivo con todos los demás que tienen el enlace, y tú ves lo que dijeron en la tarjeta en HeyGM.
 No hay cuentas ni permisos: el enlace es el acceso.
 
 Compartir funciona en las versiones alfa y estables a partir de 0.8.20.
@@ -30,7 +30,7 @@ Algunas cosas nunca salen: el hilo de la tarjeta, sus versiones anteriores, la t
 Los archivos adjuntos se quedan en tu computadora, y la página solo muestra su nombre; una grabación o un sonido aparece como su imagen fija.
 Una tarjeta que ejecuta scripts propios solo muestra una página de aviso en la web, y el panel lo dice antes de que crees el enlace.
 
-Las tarjetas que inician sesión, pagan, abren un secreto o piden tu consentimiento no se pueden compartir, ni tampoco las tarjetas que plantea el propio Infinitary.
+Las tarjetas que inician sesión, pagan, abren un secreto o piden tu consentimiento no se pueden compartir, ni tampoco las tarjetas que plantea el propio HeyGM.
 
 ## Después de compartir {#after-you-share}
 
@@ -42,7 +42,7 @@ En un teléfono, **Crear enlace** abre el menú para compartir del propio teléf
 - **Mostrar lo que decida**: cuando respondes la tarjeta, la votación se cierra y la página solo dice que decidiste. Activa esto para mostrar también lo que elegiste. Una vez mostrado, sigue visible.
 
 Configuración → **General** lista cada enlace abierto en **Enlaces de tarjetas**, debajo de **Compartir**, donde puedes copiar o terminar cada uno.
-**Restablecer Infinitary** termina primero cada enlace abierto, y **Eliminar los datos de las tareas** termina los enlaces de las tarjetas que quita.
+**Restablecer HeyGM** termina primero cada enlace abierto, y **Eliminar los datos de las tareas** termina los enlaces de las tarjetas que quita.
 
 ## Lo que puede hacer quien tiene el enlace {#what-people-with-the-link-can-do}
 
@@ -58,7 +58,7 @@ Cualquiera con el enlace puede denunciarlo, y las denuncias desde tres redes pau
 
 Una tarjeta compartida muestra cuántos votos y notas tiene su enlace, justo antes de su menú **⋯**.
 Presiónalo para abrir **Desde el enlace**: cada voto con los nombres de quienes votaron, y cada nota con su lugar en la tarjeta y sus respuestas.
-**Usar en mi respuesta** cita una nota en tu respuesta, y **Quitar** borra una nota y sus respuestas de la página y de Infinitary.
+**Usar en mi respuesta** cita una nota en tu respuesta, y **Quitar** borra una nota y sus respuestas de la página y de HeyGM.
 Los votos y notas nuevos cambian los recuentos y no te envían ninguna notificación.
 Lo que escriben los demás solo llega a tus ventanas y teléfonos, nunca a tu primer oficial ni a tu tripulación.
 
@@ -74,4 +74,4 @@ Los navegadores nunca envían esa parte, así que el servicio para compartir sol
 La primera vez que un navegador abre un enlace, su página lo indica, y el servicio para compartir cuenta un espectador, sin dirección y sin nada que identifique el enlace ni el navegador.
 Consulta [Lo que sale de tu computadora](/es/what-leaves-your-computer/#a-card-you-share-as-a-link).
 
-Una organización puede desactivar la función de compartir con `disableCardSharing`; consulta [Administrar Infinitary en tu organización](/es/manage-in-your-organization/).
+Una organización puede desactivar la función de compartir con `disableCardSharing`; consulta [Administrar HeyGM en tu organización](/es/manage-in-your-organization/).

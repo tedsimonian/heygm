@@ -20,7 +20,7 @@ let readsSystem = true;
 /**
  * Called once before any window opens. An isolated run reads no presence, so
  * every journey sees cards marked seen as on a computer that cannot tell;
- * `INFINITARY_PRESENCE=system` reads this computer's own there anyway.
+ * `HEYGM_PRESENCE=system` reads this computer's own there anyway.
  */
 export function choosePresenceReading(isolated: boolean): void {
   readsSystem = !isolated || settingFrom(process.env, "PRESENCE") === "system";

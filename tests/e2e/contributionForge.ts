@@ -110,7 +110,7 @@ export async function startContributionForge() {
     setExistingFork: () => {
       created = true;
     },
-    env: { ...base.env, INFINITARY_GITHUB_API_URL: url },
+    env: { ...base.env, HEYGM_GITHUB_API_URL: url },
     openedNumber: () => openedNumber,
     close: async () => {
       await new Promise<void>((resolve, reject) =>

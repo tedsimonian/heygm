@@ -26,7 +26,7 @@ import {
 import { factsStrip, riskChart, shownCard } from "./stack";
 
 /**
- * INF-1219, the captain's words: "this card UI in infinitary needs an UX
+ * INF-1219, the captain's words: "this card UI in heygm needs an UX
  * improvement - it misses the radar chart, and also it's not clear that this
  * was a change merged by itself". INF-2533 moved when the note shows: a
  * task that merges on its own keeps its story note off the stack until the
@@ -100,7 +100,7 @@ async function send(text: string): Promise<void> {
 
 test("a merge card the app merges on its own shows once, after the merge, with its radar, facts and merged line (INF-2744)", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = scratchDir("infinitary-self-merge-note-");
+  const userDataDir = scratchDir("heygm-self-merge-note-");
   const bare = seedMeterlab(userDataDir);
   seedGitHubSignIn(userDataDir);
   github = await startGitHubStub();
@@ -113,7 +113,7 @@ test("a merge card the app merges on its own shows once, after the merge, with i
   });
   const { page } = launched;
   await resizeWindow(launched.app, page, { width: 1280, height: 1000 });
-  const pictures = process.env.INFINITARY_SELF_MERGE_PICTURES;
+  const pictures = process.env.HEYGM_SELF_MERGE_PICTURES;
   const title = `meterlab ${SELF_MERGE_NOTE_PROMPT_MARKER}`;
   const note = shownCard(page, MOCK_SELF_MERGE_CHANGE_TITLE);
   const frame = cardBody(page, MOCK_SELF_MERGE_CHANGE_TITLE);
@@ -124,7 +124,7 @@ test("a merge card the app merges on its own shows once, after the merge, with i
     await expect
       .poll(
         async () => {
-          const board = await page.evaluate(() => window.infinitary.tasks.board());
+          const board = await page.evaluate(() => window.heygm.tasks.board());
           taskId = board.tasks.find((entry) => entry.title === title)?.id ?? "";
           return github.merges().length;
         },
@@ -132,7 +132,7 @@ test("a merge card the app merges on its own shows once, after the merge, with i
       )
       .toBe(1);
     // The task's record keeps the card's ratings, as it keeps any merge card's.
-    const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+    const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), taskId);
     expect(detail?.delivery?.risk?.declared).toEqual(MOCK_RISK);
   });
 
@@ -142,7 +142,7 @@ test("a merge card the app merges on its own shows once, after the merge, with i
     // No first mate turn merged it, so the line carries no closing sentence.
     await expect(line).not.toContainText(MOCK_CLOSING_SENTENCES["merge-pr"]);
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).find(
+      (await page.evaluate(() => window.heygm.cards.list())).find(
         (card) => card.title === MOCK_SELF_MERGE_CHANGE_TITLE,
       )?.actions,
     ).toEqual([]);
@@ -165,10 +165,10 @@ test("a merge card the app merges on its own shows once, after the merge, with i
     await expect(facts.change.locator("a")).toHaveAttribute("href", /\/pull\/\d+$/);
     // One note: no closing note of the first mate's beside it.
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).map((card) => card.title),
+      (await page.evaluate(() => window.heygm.cards.list())).map((card) => card.title),
     ).toEqual([MOCK_SELF_MERGE_CHANGE_TITLE]);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), taskId))
       .toMatchObject({ status: "done", closedReason: "merged" });
     if (pictures) await regionShot(note, join(pictures, "self-merge-note-merged.png"));
     // The release note's picture: the merged note with its radar and facts.

@@ -33,11 +33,11 @@ test("a crewmate's search that macOS asks about shows the task waiting on macOS,
   const app = await launchApp({
     ...fixture,
     withMockProvider: true,
-    env: { ...fixture.env, INFINITARY_PRIVACY_LOG: log.program },
+    env: { ...fixture.env, HEYGM_PRIVACY_LOG: log.program },
   });
   try {
     const { page } = app;
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.heygm.tasks.board());
     const task = board.tasks.find((row) => row.id === "privacy-crew-0");
     if (!task) throw new Error("The seeded crewmate's task is missing");
     await expandDock(page, "now");
@@ -54,10 +54,7 @@ test("a crewmate's search that macOS asks about shows the task waiting on macOS,
       // The summary the pointer rests on follows the task's record.
       const summary = rowSummary(page).locator("[data-crew-summary]");
       await expect(taskFact(summary, "now")).toHaveText(PRIVACY_WORDS.answered.refused);
-      const detail = await page.evaluate(
-        (id) => window.infinitary.tasks.detail(id),
-        "privacy-crew-0",
-      );
+      const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), "privacy-crew-0");
       const lines = detail.events.map((event: { text: string }) => event.text);
       expect(lines).toEqual(
         expect.arrayContaining([PRIVACY_WORDS.waiting, PRIVACY_WORDS.answered.refused]),
@@ -86,7 +83,7 @@ test("a crewmate's program that opens the microphone is stopped and named on its
   const app = await launchApp({
     ...fixture,
     withMockProvider: true,
-    env: { ...fixture.env, INFINITARY_PRIVACY_LOG: log.program },
+    env: { ...fixture.env, HEYGM_PRIVACY_LOG: log.program },
   });
   try {
     const { page } = app;
@@ -95,12 +92,12 @@ test("a crewmate's program that opens the microphone is stopped and named on its
     await expect
       .poll(async () => {
         const detail = await page.evaluate(
-          (id) => window.infinitary.tasks.detail(id),
+          (id) => window.heygm.tasks.detail(id),
           "recorder-crew-0",
         );
         return detail.events.map((event: { text: string }) => event.text);
       })
-      .toContain("Infinitary stopped recorder: it tried to use the microphone");
+      .toContain("HeyGM stopped recorder: it tried to use the microphone");
   } finally {
     await app.close();
   }

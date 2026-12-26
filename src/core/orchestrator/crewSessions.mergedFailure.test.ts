@@ -34,7 +34,7 @@ fakeCrewTimersEachTest();
 // The Claude Agent SDK's words when its client will not start although the
 // binary file is there, as #574 reported them.
 const LAUNCH_FAILURE =
-  "Claude Code native binary at /Applications/Infinitary.app/Contents/Resources/claude exists but failed to launch. This usually means the binary does not match this system's libc — e.g. spawning a musl-linked binary on a glibc Linux host fails because the musl dynamic loader (/lib/ld-musl-*) is missing. Specify a matching binary with options.pathToClaudeCodeExecutable.";
+  "Claude Code native binary at /Applications/HeyGM.app/Contents/Resources/claude exists but failed to launch. This usually means the binary does not match this system's libc — e.g. spawning a musl-linked binary on a glibc Linux host fails because the musl dynamic loader (/lib/ld-musl-*) is missing. Specify a matching binary with options.pathToClaudeCodeExecutable.";
 
 type World = ReturnType<typeof setup>;
 

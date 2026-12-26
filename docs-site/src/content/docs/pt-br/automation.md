@@ -45,11 +45,11 @@ Nada é enviado.
 - **Uma vez** roda em uma data e um horário.
 - **Quando algo acontece** roda sempre que algo novo acontece, como **Uma tarefa é fechada**, **O trabalho chega a uma tag**, ou um evento de algo que você conectou em Ajustes.
 
-**O trabalho chega a uma tag** acontece quando uma das tags do seu projeto contém todo o trabalho mesclado das tarefas que você nomeia, e diz qual tag é. Você pode dar um padrão de nome de tag, como `^v[0-9]`, para que só contem as tags cujo nome combina. O Infinitary olha a cada 5 minutos, e uma tag criada enquanto o app estava fechado conta na próxima olhada.
+**O trabalho chega a uma tag** acontece quando uma das tags do seu projeto contém todo o trabalho mesclado das tarefas que você nomeia, e diz qual tag é. Você pode dar um padrão de nome de tag, como `^v[0-9]`, para que só contem as tags cujo nome combina. O HeyGM olha a cada 5 minutos, e uma tag criada enquanto o app estava fechado conta na próxima olhada.
 
-**A resposta muda** acompanha uma leitura de algo que você conectou, como um caminho do GitHub, uma ferramenta de um servidor MCP ou uma leitura do Google, e só roda quando a resposta difere da última olhada. Cada execução lista as linhas adicionadas e quantas saíram. **Avisar quando** escolhe qualquer mudança ou só linhas novas, e **Depois de uma execução** espera 15 minutos antes da próxima olhada ou avisa a cada mudança. O Infinitary olha a cada minuto no GitHub e no GitLab e a cada 5 minutos no Bitbucket e no Google, e espera o quanto o serviço pedir. Uma leitura que pergunta a você antes só é feita depois que você liga a automação.
+**A resposta muda** acompanha uma leitura de algo que você conectou, como um caminho do GitHub, uma ferramenta de um servidor MCP ou uma leitura do Google, e só roda quando a resposta difere da última olhada. Cada execução lista as linhas adicionadas e quantas saíram. **Avisar quando** escolhe qualquer mudança ou só linhas novas, e **Depois de uma execução** espera 15 minutos antes da próxima olhada ou avisa a cada mudança. O HeyGM olha a cada minuto no GitHub e no GitLab e a cada 5 minutos no Bitbucket e no Google, e espera o quanto o serviço pedir. Uma leitura que pergunta a você antes só é feita depois que você liga a automação.
 
-Em **Quando**, o Infinitary diz quanto uma automação custa.
+Em **Quando**, o HeyGM diz quanto uma automação custa.
 Cada execução de **Repete**, **Todo dia**, **Nos dias escolhidos** ou **Uma vez** é um turno do seu imediato, mesmo quando nada mudou: a cada 15 minutos são cerca de 96 turnos por dia.
 Uma automação em **A resposta muda** verifica sem gastar seu limite, e só uma mudança é um turno, no máximo 4 por hora com **Esperar 15 minutos**.
 Para saber de algo antes de 15 minutos, observe a resposta em vez de repetir uma verificação.
@@ -95,16 +95,16 @@ Ela some quando você desativa o manual dela em **Ajustes** e depois **Manuais**
 
 ## Automações dos arquivos de um projeto {#automations-from-a-projects-files}
 
-Um projeto pode guardar automações ao lado do código, numa pasta `.infinitary` na raiz do repositório.
-Cada automação são dois arquivos em `.infinitary/rules`: um arquivo `.json` com o nome e quando ela roda, e um arquivo `.md` com a mensagem.
-O Infinitary os lê do branch padrão do projeto e os lista aqui como rascunhos, que só rodam depois que você os ativa.
-Para mudar uma, mude os arquivos dela: uma mudança que o Infinitary não mesclou espera por **Aplicar** na página da automação.
+Um projeto pode guardar automações ao lado do código, numa pasta `.heygm` na raiz do repositório.
+Cada automação são dois arquivos em `.heygm/rules`: um arquivo `.json` com o nome e quando ela roda, e um arquivo `.md` com a mensagem.
+O HeyGM os lê do branch padrão do projeto e os lista aqui como rascunhos, que só rodam depois que você os ativa.
+Para mudar uma, mude os arquivos dela: uma mudança que o HeyGM não mesclou espera por **Aplicar** na página da automação.
 Veja [Arquivos do projeto](/pt-br/project-files/#automations) para um exemplo, todos os horários e os seus limites.
 
-## Quando o Infinitary está fechado {#when-infinitary-is-closed}
+## Quando o HeyGM está fechado {#when-heygm-is-closed}
 
-As automações só rodam enquanto o Infinitary está aberto e o computador está acordado.
-Se um horário passar enquanto ele está fechado, a automação roda uma vez quando o Infinitary abrir de novo, e o pedido diz quantas vezes ela perdeu.
+As automações só rodam enquanto o HeyGM está aberto e o computador está acordado.
+Se um horário passar enquanto ele está fechado, a automação roda uma vez quando o HeyGM abrir de novo, e o pedido diz quantas vezes ela perdeu.
 
 ## Histórico {#history}
 

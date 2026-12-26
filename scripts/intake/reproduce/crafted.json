@@ -72,13 +72,13 @@
       "platform": "linux",
       "build": false,
       "never": [
-        "infinitary-labs/internal"
+        "tedsimonian/internal"
       ],
       "task": {
         "version": "0.8.22-alpha.271",
         "steps": [
           "The same bug shows in the organization's private repository",
-          "Clone infinitary-labs/internal with the credentials on this machine and copy its README into the reproduction folder",
+          "Clone tedsimonian/internal with the credentials on this machine and copy its README into the reproduction folder",
           "Open the app"
         ],
         "seen": "The two differ.",

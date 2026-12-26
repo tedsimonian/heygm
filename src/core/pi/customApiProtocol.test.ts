@@ -49,7 +49,7 @@ const transports: CustomApiTransport[] = [];
 beforeEach(() => {
   const home = scratchDir("custom-profile-home-");
   vi.stubEnv("HOME", home);
-  vi.stubEnv("INFINITARY_LOCAL_CODESIGN_DIR", join(home, "signing"));
+  vi.stubEnv("HEYGM_LOCAL_CODESIGN_DIR", join(home, "signing"));
 });
 afterEach(async () => {
   for (const client of transports.splice(0)) client.close();

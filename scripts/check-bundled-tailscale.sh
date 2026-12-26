@@ -1,7 +1,7 @@
 #!/bin/bash
 # check-bundled-tailscale.sh - the app's built-in Tailscale helper in a built
 # Mac bundle (docs/devices.md): both architectures' binaries under
-# Contents/Resources/tailscale/darwin-<arch>/infinitary-tailscale, each
+# Contents/Resources/tailscale/darwin-<arch>/heygm-tailscale, each
 # executable with the expected Mach-O slice, and the host architecture's binary
 # answering `--version` with an empty environment.
 #
@@ -25,18 +25,18 @@ case "$(uname -m)" in
 esac
 
 for TS_ARCH in arm64 x64; do
-  TS_BIN="$APP_DIR/Contents/Resources/tailscale/darwin-$TS_ARCH/infinitary-tailscale"
+  TS_BIN="$APP_DIR/Contents/Resources/tailscale/darwin-$TS_ARCH/heygm-tailscale"
   [[ -x "$TS_BIN" ]] \
-    || fail "the built-in Tailscale helper for $TS_ARCH (Contents/Resources/tailscale/darwin-$TS_ARCH/infinitary-tailscale) is missing or not executable"
+    || fail "the built-in Tailscale helper for $TS_ARCH (Contents/Resources/tailscale/darwin-$TS_ARCH/heygm-tailscale) is missing or not executable"
   TS_SLICE="$TS_ARCH"
   [[ "$TS_ARCH" == x64 ]] && TS_SLICE=x86_64
   [[ "$(file -b "$TS_BIN")" == *Mach-O*"$TS_SLICE"* ]] \
     || fail "the built-in Tailscale helper for $TS_ARCH is not a $TS_SLICE Mach-O: $(file -b "$TS_BIN")"
 done
 
-VERSION="$(env -i "$APP_DIR/Contents/Resources/tailscale/darwin-$HOST_TS_ARCH/infinitary-tailscale" --version 2>&1)" \
+VERSION="$(env -i "$APP_DIR/Contents/Resources/tailscale/darwin-$HOST_TS_ARCH/heygm-tailscale" --version 2>&1)" \
   || fail "the built-in Tailscale helper did not run: $VERSION"
-[[ "$VERSION" == "infinitary-tailscale "* ]] \
+[[ "$VERSION" == "heygm-tailscale "* ]] \
   || fail "the built-in Tailscale helper answered '$VERSION', not a version"
 
 LICENSES_FILE="$APP_DIR/Contents/Resources/licenses/Tailscale-helper-LICENSES.txt"

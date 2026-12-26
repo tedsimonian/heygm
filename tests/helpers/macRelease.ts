@@ -20,7 +20,7 @@ import { scratchDir } from "./scratchDirs";
  * `HTTPS_PROXY` and `CURL_CA_BUNDLE` set for curl alone.
  */
 export async function macRelease(bundle: string, version = "0.13.0", paceMs = 0) {
-  const dir = scratchDir("infinitary-release-");
+  const dir = scratchDir("heygm-release-");
   const cert = join(dir, "cert.pem");
   const key = join(dir, "key.pem");
   execFileSync(
@@ -67,7 +67,7 @@ if (fs.readFileSync(${JSON.stringify(signature)}, 'utf8') === 'hold') {
   execFileSync("/usr/bin/ditto", ["-c", "-k", "--keepParent", bundle, zip]);
   const bytes = readFileSync(zip);
   const sha256 = createHash("sha256").update(bytes).digest("hex");
-  const asset = `Infinitary-${version}-universal.zip`;
+  const asset = `HeyGM-${version}-universal.zip`;
   const publicUrl = buildDownloadUrl(version, asset);
   const tag = publicTagFor(version);
   if (!tag) throw new Error("The fixture version is not publishable.");

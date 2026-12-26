@@ -104,7 +104,7 @@ test.beforeAll(async () => {
   launched = await launchApp({
     withMockProvider: true,
     scenarios: [taskBrowserJourneys],
-    env: { INFINITARY_TASK_BROWSER_HOSTS: JSON.stringify({ [PLAIN_NAME]: ["127.0.0.1"] }) },
+    env: { HEYGM_TASK_BROWSER_HOSTS: JSON.stringify({ [PLAIN_NAME]: ["127.0.0.1"] }) },
   });
 });
 
@@ -163,7 +163,7 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
   // One journey across two crewmate turns and the captain's own sign-in.
   test.setTimeout(180_000);
   const { page, app } = launched;
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   const shoot = async (target: Locator, name: string): Promise<void> => {
     if (evidence) await target.screenshot({ path: join(evidence, name) });
   };
@@ -191,13 +191,11 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
     const title = `${TASK_BROWSER_HANDOFF_MARKER}${accountUrl}`;
     const detail = async (): Promise<TaskDetail | null> =>
       page.evaluate(async (wanted) => {
-        const row = (await window.infinitary.tasks.board()).tasks.find(
-          (task) => task.title === wanted,
-        );
-        return row ? window.infinitary.tasks.detail(row.id) : null;
+        const row = (await window.heygm.tasks.board()).tasks.find((task) => task.title === wanted);
+        return row ? window.heygm.tasks.detail(row.id) : null;
       }, title);
     const savedCard = async () =>
-      (await page.evaluate(() => window.infinitary.cards.list())).find(
+      (await page.evaluate(() => window.heygm.cards.list())).find(
         (card) => card.title === MOCK_HANDOFF_CARD_TITLE,
       );
     /** The crewmate's own model calls: none may go out while the captain holds its browser. */
@@ -554,7 +552,7 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
 test("a picture left in the docked request's field goes to the crewmate as a reply before Return control", async () => {
   test.setTimeout(180_000);
   const { page } = launched;
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   const account = createServer((request, response) => {
     if (request.url === "/ready") {
       response.writeHead(200, { "content-type": "text/plain" });
@@ -579,10 +577,10 @@ test("a picture left in the docked request's field goes to the crewmate as a rep
       .poll(
         async () => {
           taskId = await page.evaluate(async (wanted) => {
-            const row = (await window.infinitary.tasks.board()).tasks.find(
+            const row = (await window.heygm.tasks.board()).tasks.find(
               (task) => task.title === wanted,
             );
-            const detail = row ? await window.infinitary.tasks.detail(row.id) : null;
+            const detail = row ? await window.heygm.tasks.detail(row.id) : null;
             const browser = detail?.browser;
             return browser?.state === "open" && browser.control === "waiting"
               ? (row?.id ?? "")
@@ -594,7 +592,7 @@ test("a picture left in the docked request's field goes to the crewmate as a rep
       )
       .not.toBe("");
     const requestOf = async () =>
-      (await page.evaluate(() => window.infinitary.cards.list())).find(
+      (await page.evaluate(() => window.heygm.cards.list())).find(
         (card) =>
           card.taskId === taskId &&
           card.title === MOCK_HANDOFF_CARD_TITLE &&
@@ -621,7 +619,7 @@ test("a picture left in the docked request's field goes to the crewmate as a rep
       .click();
     await expect
       .poll(async () =>
-        (await page.evaluate((id) => window.infinitary.cards.thread(id), request.id)).messages.some(
+        (await page.evaluate((id) => window.heygm.cards.thread(id), request.id)).messages.some(
           (message) => message.who === "captain" && message.text.startsWith(WORDS),
         ),
       )
@@ -678,10 +676,8 @@ test("the captain takes a task's browser while its crewmate's command runs, and 
   const title = `${TASK_BROWSER_TAKE_MARKER}${accountUrl} open`;
   const detail = async (): Promise<TaskDetail> =>
     page.evaluate(async (wanted) => {
-      const row = (await window.infinitary.tasks.board()).tasks.find(
-        (task) => task.title === wanted,
-      );
-      return (row ? await window.infinitary.tasks.detail(row.id) : null) as TaskDetail;
+      const row = (await window.heygm.tasks.board()).tasks.find((task) => task.title === wanted);
+      return (row ? await window.heygm.tasks.detail(row.id) : null) as TaskDetail;
     }, title);
   const crewmateCalls = () =>
     (launched.mockProvider?.requestBodies() ?? []).filter((body) => isTaskRequest(body, title));
@@ -874,7 +870,7 @@ test("a sign-in that returns to a program on this computer reaches it on the fir
   // One journey across two crewmate turns and the captain's own sign-in.
   test.setTimeout(180_000);
   const { page, app } = launched;
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   const shoot = async (target: Locator, name: string): Promise<void> => {
     if (evidence) await target.screenshot({ path: join(evidence, name) });
   };
@@ -921,10 +917,8 @@ test("a sign-in that returns to a program on this computer reaches it on the fir
   const title = `${TASK_BROWSER_LOCAL_RETURN_MARKER}${accountUrl}`;
   const detail = async (): Promise<TaskDetail> =>
     page.evaluate(async (wanted) => {
-      const row = (await window.infinitary.tasks.board()).tasks.find(
-        (task) => task.title === wanted,
-      );
-      return (row ? await window.infinitary.tasks.detail(row.id) : null) as TaskDetail;
+      const row = (await window.heygm.tasks.board()).tasks.find((task) => task.title === wanted);
+      return (row ? await window.heygm.tasks.detail(row.id) : null) as TaskDetail;
     }, title);
   try {
     await resizeWindow(app, page, { width: 1280, height: 900 });
@@ -1015,10 +1009,8 @@ test("the captain types an address by keys while holding a task's browser, and i
   const title = `${TASK_BROWSER_TAKE_MARKER}${accountUrl} open`;
   const detail = async (): Promise<TaskDetail> =>
     page.evaluate(async (wanted) => {
-      const row = (await window.infinitary.tasks.board()).tasks.find(
-        (task) => task.title === wanted,
-      );
-      return (row ? await window.infinitary.tasks.detail(row.id) : null) as TaskDetail;
+      const row = (await window.heygm.tasks.board()).tasks.find((task) => task.title === wanted);
+      return (row ? await window.heygm.tasks.detail(row.id) : null) as TaskDetail;
     }, title);
   const crewmateCalls = () =>
     (launched.mockProvider?.requestBodies() ?? []).filter((body) => isTaskRequest(body, title));
@@ -1133,10 +1125,8 @@ test("Open over http lets a held page move to a plain-http site, never to a priv
   const title = `${TASK_BROWSER_TAKE_MARKER}${mailUrl} open`;
   const detail = async (): Promise<TaskDetail> =>
     page.evaluate(async (wanted) => {
-      const row = (await window.infinitary.tasks.board()).tasks.find(
-        (task) => task.title === wanted,
-      );
-      return (row ? await window.infinitary.tasks.detail(row.id) : null) as TaskDetail;
+      const row = (await window.heygm.tasks.board()).tasks.find((task) => task.title === wanted);
+      return (row ? await window.heygm.tasks.detail(row.id) : null) as TaskDetail;
     }, title);
   try {
     await stopTaskBrowsers(page);

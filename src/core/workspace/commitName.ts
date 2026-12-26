@@ -46,7 +46,7 @@ async function savedCommitName(cwd: string, signal?: AbortSignal): Promise<Commi
 }
 
 /**
- * Git's saved name in `cwd`, else Infinitary's, with neither a connection's
+ * Git's saved name in `cwd`, else HeyGM's, with neither a connection's
  * Commits as nor an account's address: a folder repair's commits and a
  * batch's own merge commit.
  */
@@ -67,7 +67,7 @@ export const NO_HOST_NAMES: HostCommitNames = { commitsAs: null, account: null }
  * The name a crewmate session commits under (`docs/forge.md`, "Commit
  * identity on a connection"), highest first: the task's host connection's
  * Commits as, Git's saved settings, the account's private commit address,
- * then Infinitary. Git's settings outrank the address because a person who
+ * then HeyGM. Git's settings outrank the address because a person who
  * saved a name there chose it, and the address only stands in for no choice.
  */
 export async function sessionCommitName(

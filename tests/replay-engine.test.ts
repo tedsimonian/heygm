@@ -457,8 +457,8 @@ describe("a Claude-served session replays like its Pi twin (W1 S11)", () => {
   }
 
   it("yields the same recorded turns from either seat's record", () => {
-    const pi = readFirstmateRecording([piTwin(scratchDir("infinitary-pi-twin-"))]);
-    const claude = readFirstmateRecording([claudeTwin(scratchDir("infinitary-claude-twin-"))]);
+    const pi = readFirstmateRecording([piTwin(scratchDir("heygm-pi-twin-"))]);
+    const claude = readFirstmateRecording([claudeTwin(scratchDir("heygm-claude-twin-"))]);
     expect(claude).toEqual(pi);
     // And they are the session: two captain turns (the steer is its own),
     // one drain, each tool answered.
@@ -473,11 +473,8 @@ describe("a Claude-served session replays like its Pi twin (W1 S11)", () => {
 
   it("trims both the same way to a replay window", () => {
     const window = { from: Date.parse(time(1, 0)), to: null };
-    const pi = readFirstmateRecording([piTwin(scratchDir("infinitary-pi-twin-"))], window);
-    const claude = readFirstmateRecording(
-      [claudeTwin(scratchDir("infinitary-claude-twin-"))],
-      window,
-    );
+    const pi = readFirstmateRecording([piTwin(scratchDir("heygm-pi-twin-"))], window);
+    const claude = readFirstmateRecording([claudeTwin(scratchDir("heygm-claude-twin-"))], window);
     expect(claude).toEqual(pi);
     expect(pi.captain).toEqual([]);
     expect(pi.op).toHaveLength(1);
@@ -485,8 +482,8 @@ describe("a Claude-served session replays like its Pi twin (W1 S11)", () => {
 });
 
 describe("a Claude-served crewmate replays like its Pi twin (the session contract's step 6)", () => {
-  const pi = () => piCrewTwin(crewSessionsDir(scratchDir("infinitary-pi-crew-"), "pi"));
-  const claude = () => claudeCrewTwin(crewSessionsDir(scratchDir("infinitary-claude-crew-"), "cl"));
+  const pi = () => piCrewTwin(crewSessionsDir(scratchDir("heygm-pi-crew-"), "pi"));
+  const claude = () => claudeCrewTwin(crewSessionsDir(scratchDir("heygm-claude-crew-"), "cl"));
 
   it("yields the same recorded work from either backend's record", () => {
     const fromPi = readCrewRecording("crewmate", [pi()]);

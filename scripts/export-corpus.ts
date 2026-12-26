@@ -16,7 +16,7 @@
  * It moves transcripts, which is exactly what Observe's hard gate exists to
  * contain, so it reuses that gate's development half verbatim
  * (`isDevObserveEnabled`, `src/core/observe/gate.ts`):
- * `app.isPackaged === false` OR `INFINITARY_DEV_OBSERVE=1`, and nothing else.
+ * `app.isPackaged === false` OR `HEYGM_DEV_OBSERVE=1`, and nothing else.
  * Never a setting, never a default-on packaged path. When the gate is shut
  * the export reads nothing and writes nothing.
  *
@@ -943,7 +943,7 @@ function writeJsonl(path: string, records: readonly unknown[]): { sha256: string
 
 /**
  * The whole command. The gate is checked FIRST, before a single file is read:
- * a packaged build without `INFINITARY_DEV_OBSERVE=1` must not so much as open a
+ * a packaged build without `HEYGM_DEV_OBSERVE=1` must not so much as open a
  * transcript.
  */
 export function exportCorpus(options: CorpusExportOptions): CorpusExportResult {
@@ -1129,7 +1129,7 @@ function sha256Of(content: string | Buffer): string {
  * The script's half of Observe's gate. There is no Electron `app` here, so
  * packaged-ness is read off where this file actually sits: a packaged build
  * ships filtered git-tracked source as `Contents/Resources/self-source/` (and its
- * code inside `app.asar`), while a checkout does not. `INFINITARY_PACKAGED=1`
+ * code inside `app.asar`), while a checkout does not. `HEYGM_PACKAGED=1`
  * can only ever tighten the answer - nothing may declare itself unpackaged.
  */
 export function detectPackaged(input: {
@@ -1204,12 +1204,12 @@ export function parseArgs(argv: string[]): CliArgs {
   };
 }
 
-const USAGE = `Package the Infinitary capture into an eval/training corpus (PoC-2 C4).
+const USAGE = `Package the HeyGM capture into an eval/training corpus (PoC-2 C4).
 
   pnpm export:corpus --out <dir>      (or: node scripts/export-corpus.ts --out <dir>)
 
   --user-data <dir>     app userData dir (default: the platform userData path,
-                        or INFINITARY_USER_DATA_DIR); an exported copy works too
+                        or HEYGM_USER_DATA_DIR); an exported copy works too
   --sessions <dir>      transcripts dir (default: <user-data>/firstmate/sessions)
   --claude-sessions <dir>
                         Claude-served transcripts (default: <user-data>/firstmate/claude)
@@ -1227,7 +1227,7 @@ const USAGE = `Package the Infinitary capture into an eval/training corpus (PoC-
   --help, -h
 
 Local development only: this command needs an unpackaged build, or an explicit
-INFINITARY_DEV_OBSERVE=1 (docs/dev-observe.md, "Hard gate"). It reads what the app
+HEYGM_DEV_OBSERVE=1 (docs/dev-observe.md, "Hard gate"). It reads what the app
 already wrote and writes local files; nothing leaves the box.
 The supervision-turn reader is for pre-S7c exports only: the app no longer writes
 supervision transcripts. Current whose-turn outcomes still appear in supervision.jsonl;

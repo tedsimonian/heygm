@@ -3,7 +3,7 @@ title: Le second
 description: Qui est votre second, ce qu’il fait et ne fait pas, comment lui parler et comment choisir le modèle avec lequel il répond.
 ---
 
-Votre second est celui à qui vous parlez dans Infinitary.
+Votre second est celui à qui vous parlez dans HeyGM.
 Il est dessiné au milieu de la fenêtre, et il dirige votre équipage.
 
 ## Ce que fait votre second {#what-your-first-mate-does}
@@ -74,7 +74,7 @@ Appuyez sur la touche de dictée, ou maintenez-la, pour parler.
 L’indication dans la zone de message la nomme : « tapez, ou appuyez/maintenez ⌥ droite pour parler ».
 Sous Linux et Windows, la touche est Ctrl droite.
 Ce que vous dites est transformé en texte sur votre ordinateur, et vous pouvez le modifier avant de l’envoyer.
-Vous pouvez parler aussi longtemps qu'il le faut : toutes les deux minutes environ, les mots déjà dits entrent dans le message pendant qu'Infinitary continue d'écouter. Après 20 minutes, il arrête d'écouter, garde chaque mot et l'indique sous la zone du message ; l'appui que vous vouliez pour arrêter ne relance rien.
+Vous pouvez parler aussi longtemps qu'il le faut : toutes les deux minutes environ, les mots déjà dits entrent dans le message pendant qu'HeyGM continue d'écouter. Après 20 minutes, il arrête d'écouter, garde chaque mot et l'indique sous la zone du message ; l'appui que vous vouliez pour arrêter ne relance rien.
 Pour changer la touche, ou désactiver la dictée, utilisez **Dictée** dans [Réglages → Général](/fr/settings/#general).
 
 ### Appeler votre second {#call-your-first-mate}
@@ -98,7 +98,7 @@ Lors d’un appel depuis votre ordinateur, demandez à voir vos cartes en liste 
 Cela marche avec tous les modèles de voix en direct sauf GPT-Live, qui ne fait que parler.
 
 Choisissez d’abord un modèle de voix en direct dans Réglages → **Intelligence** → **Voix en direct**.
-On y trouve chaque fournisseur par lequel Infinitary peut tenir un appel, que vous vous y soyez déjà connecté ou non :
+On y trouve chaque fournisseur par lequel HeyGM peut tenir un appel, que vous vous y soyez déjà connecté ou non :
 
 - **Grok** : Grok Voice, avec un abonnement Grok. Une clé API Grok ne l’inclut pas.
 - **Google** : les modèles en direct de Gemini, avec une clé Gemini que vous y ajoutez. Elle reste distincte de la clé Gemini des Décisions.
@@ -136,7 +136,7 @@ Pendant l’appel :
 Pour raccrocher, appuyez sur **Raccrocher** ou de nouveau sur ⌥⌘C ; Échap ne termine jamais un appel.
 Si un appel est coupé ou ne peut pas démarrer, une ligne sous la zone de message dit pourquoi, avec un bouton pour la suite.
 Appuyez sur **Ignorer** pour retirer la ligne.
-Avec **Afficher les cartes par-dessus les autres apps** activé dans Réglages → Clavier, vous pouvez aussi appeler depuis le champ de message sous les cartes, même par-dessus un jeu en plein écran. Cet appel se termine quand les cartes disparaissent. Un appel lancé depuis la fenêtre d’Infinitary continue, et une petite pastille en haut de l’écran l’affiche tant qu’une autre app est au premier plan. Pendant un appel, ⌃⇧M (Ctrl+Maj+M sous Windows) coupe et rétablit le micro depuis n’importe quelle app.
+Avec **Afficher les cartes par-dessus les autres apps** activé dans Réglages → Clavier, vous pouvez aussi appeler depuis le champ de message sous les cartes, même par-dessus un jeu en plein écran. Cet appel se termine quand les cartes disparaissent. Un appel lancé depuis la fenêtre d’HeyGM continue, et une petite pastille en haut de l’écran l’affiche tant qu’une autre app est au premier plan. Pendant un appel, ⌃⇧M (Ctrl+Maj+M sous Windows) coupe et rétablit le micro depuis n’importe quelle app.
 Les apps iPhone, iPad et Android appellent votre second de la même façon, en passant par votre ordinateur ([iPhone et iPad](/fr/iphone-and-ipad/#talk-to-your-first-mate)).
 Ce qu’un appel envoie, et à qui, se trouve dans [Ce qui quitte votre ordinateur](/fr/what-leaves-your-computer/#calls-with-your-first-mate).
 
@@ -173,7 +173,7 @@ L’ouvrir et la lire ne dit rien à votre second.
 
 Votre second répond grâce à l’un de vos abonnements.
 Pour choisir le modèle, ouvrez Réglages → Intelligence et utilisez **Modèle du second**.
-**Auto (selon les abonnements)** laisse Infinitary choisir parmi ce que proposent vos abonnements.
+**Auto (selon les abonnements)** laisse HeyGM choisir parmi ce que proposent vos abonnements.
 Un changement s’applique la prochaine fois que votre second est inactif.
 Passer d’un modèle à un autre de votre abonnement Claude, ou entre deux de vos autres abonnements comme Codex et GitHub Copilot, garde sa conversation.
 Passer de votre abonnement Claude à un autre commence une nouvelle conversation : votre second reçoit un court résumé de ses derniers tours, et Activité indique qu’il commence une nouvelle conversation.
@@ -191,7 +191,7 @@ Votre second vit sur un seul ordinateur.
 Votre téléphone et vos autres ordinateurs le joignent là.
 Configurez-le sur un ordinateur qui reste allumé le plus possible.
 
-Quand cet ordinateur est en veille ou qu’Infinitary y est fermé, votre second ne peut pas répondre.
-Pour ouvrir Infinitary quand vous vous connectez, activez **Ouvrir à la connexion** dans Réglages → Général.
+Quand cet ordinateur est en veille ou qu’HeyGM y est fermé, votre second ne peut pas répondre.
+Pour ouvrir HeyGM quand vous vous connectez, activez **Ouvrir à la connexion** dans Réglages → Général.
 
 Pour joindre votre second depuis ailleurs, voir [Vos autres ordinateurs](/fr/your-other-computers/) et [iPhone et iPad](/fr/iphone-and-ipad/).

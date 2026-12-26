@@ -48,7 +48,7 @@ describe(".github/actions/linux-check-image", () => {
   let folder: string;
 
   beforeEach(() => {
-    folder = scratchDir("infinitary-linux-check-image-action-");
+    folder = scratchDir("heygm-linux-check-image-action-");
   });
 
   afterEach(() => {
@@ -165,7 +165,7 @@ describe(".github/actions/linux-check-image", () => {
     runLoad(check, asked, false);
     expect(calls(check)).toEqual([
       `load -i ${asked.file}`,
-      "tag infinitary-check-image/ubuntu-26.04-ubuntu:filled ubuntu:26.04",
+      "tag heygm-check-image/ubuntu-26.04-ubuntu:filled ubuntu:26.04",
     ]);
     expect(existsSync(join(check.workspace, ".actions-cache"))).toBe(false);
   });

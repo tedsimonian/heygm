@@ -412,7 +412,7 @@ describe("when a beat goes out", () => {
       at: f.clock.now,
     };
     const batch: BatchRecord = { line: [change], receipts: [], leftOut: [] };
-    f.projects.push({ id: "infinitary", name: "infinitary", batch });
+    f.projects.push({ id: "heygm", name: "heygm", batch });
     // In line, before any batch formed after it: no beat.
     expect(f.run(first - MINUTE)).toEqual([]);
     batch.formed = first;

@@ -27,8 +27,8 @@ packages="$(cd "${3:?}" && pwd)"
 out="${4:?}"
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 tooling="$(cd "${TOOLING:-$here/../../..}" && pwd)"
-box="infinitary-fill-$system"
-tag="infinitary-check-image/${image//[^A-Za-z0-9._-]/-}-$system:filled"
+box="heygm-fill-$system"
+tag="heygm-check-image/${image//[^A-Za-z0-9._-]/-}-$system:filled"
 
 cleanup() { docker rm -f "$box" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
@@ -70,10 +70,10 @@ case "$system" in
     # The state apt reads in the check: the lists, the packages and the mirror
     # list in one folder, which the image's own clean-up must not empty.
     in_box "
-      folder=/var/cache/infinitary-apt
+      folder=/var/cache/heygm-apt
       mkdir -p \$folder/archives/partial \$folder/lists/partial
       rm -f /etc/apt/apt.conf.d/docker-clean
-      printf 'Dir::Cache::Archives \"%s/archives/\";\nDir::State::Lists \"%s/lists/\";\n' \$folder \$folder > /etc/apt/apt.conf.d/90-infinitary-check
+      printf 'Dir::Cache::Archives \"%s/archives/\";\nDir::State::Lists \"%s/lists/\";\n' \$folder \$folder > /etc/apt/apt.conf.d/90-heygm-check
       sources=/etc/apt/sources.list.d/ubuntu.sources
       # Ubuntu Ports, which the mirrors do not carry, keeps its own sources.
       if [[ -n \"\${UBUNTU_MIRRORS:-}\" && -f \$sources ]] && ! grep -q '^URIs:.*/ubuntu-ports' \$sources; then

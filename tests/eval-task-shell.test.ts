@@ -6,11 +6,11 @@ import { type RunningAppStandIn, runningAppStandIn } from "./helpers/runningAppS
 import { scratchDir } from "./helpers/scratchDirs";
 
 // INF-15567: an evaluation's cases must never show cards to the captain or close their parent task.
-// Rule: while a live evaluation runs, no task command and no `infinitary-axi` a program it starts
+// Rule: while a live evaluation runs, no task command and no `heygm-axi` a program it starts
 // runs reaches the running app, whichever names the shell that started the run carries its task
 // channel under and wherever that shell's door to the app is found. Bounded check: every
-// combination of the launcher's channel names (each of address and key under none, the Infinitary
-// name, Firstmate 3000's or both) and the four ways its door is found (`INFINITARY_DATA`, the old
+// combination of the launcher's channel names (each of address and key under none, the HeyGM
+// name, Firstmate 3000's or both) and the four ways its door is found (`HEYGM_DATA`, the old
 // inbox folder, both, or neither and the home folder's), run through the real launcher.
 describe("the shell a live evaluation starts from", { timeout: 30_000 }, () => {
   let app: RunningAppStandIn | undefined;
@@ -31,7 +31,7 @@ describe("the shell a live evaluation starts from", { timeout: 30_000 }, () => {
     const home = join(root, "home");
     app = await runningAppStandIn(root, [
       data,
-      join(home, "Library", "Application Support", "infinitary"),
+      join(home, "Library", "Application Support", "heygm"),
     ]);
     const named = (value: string, newName: string, oldName: string) => ({
       none: {},
@@ -39,12 +39,12 @@ describe("the shell a live evaluation starts from", { timeout: 30_000 }, () => {
       old: { [oldName]: value },
       both: { [newName]: value, [oldName]: value },
     });
-    const addresses = named(app.channel.address, "INFINITARY_AXI_ADDRESS", "FM3000_AXI_ADDRESS");
-    const keys = named(app.channel.keyFile, "INFINITARY_AXI_KEY", "FM3000_AXI_KEY");
+    const addresses = named(app.channel.address, "HEYGM_AXI_ADDRESS", "FM3000_AXI_ADDRESS");
+    const keys = named(app.channel.keyFile, "HEYGM_AXI_KEY", "FM3000_AXI_KEY");
     const doors = {
-      data: { INFINITARY_DATA: data },
-      inbox: { INFINITARY_INBOX: join(data, "integrations", "inbox") },
-      both: { INFINITARY_DATA: data, INFINITARY_INBOX: join(data, "integrations", "inbox") },
+      data: { HEYGM_DATA: data },
+      inbox: { HEYGM_INBOX: join(data, "integrations", "inbox") },
+      both: { HEYGM_DATA: data, HEYGM_INBOX: join(data, "integrations", "inbox") },
       home: {},
     };
     let cases = 0;
@@ -54,7 +54,7 @@ describe("the shell a live evaluation starts from", { timeout: 30_000 }, () => {
           const started: NodeJS.ProcessEnv = {
             PATH: `${AXI_BIN}${delimiter}/usr/bin${delimiter}/bin`,
             HOME: home,
-            INFINITARY_AXI_VERSION: "running-app",
+            HEYGM_AXI_VERSION: "running-app",
             ...address,
             ...keyed,
             ...found,
@@ -62,7 +62,7 @@ describe("the shell a live evaluation starts from", { timeout: 30_000 }, () => {
           const env = { ...started };
           const back = leaveTaskShell(join(root, "out"), env);
           const printed = await run(
-            "infinitary-task-axi progress --text 'Reading'; infinitary-axi tasks",
+            "heygm-task-axi progress --text 'Reading'; heygm-axi tasks",
             env,
           );
           back();
@@ -71,7 +71,7 @@ describe("the shell a live evaluation starts from", { timeout: 30_000 }, () => {
           expect([way, printed]).toEqual([
             way,
             expect.stringMatching(
-              /this shell has no channel to an Infinitary task[\s\S]*Infinitary is not open/,
+              /this shell has no channel to an HeyGM task[\s\S]*HeyGM is not open/,
             ),
           ]);
           expect([way, env]).toEqual([way, started]);

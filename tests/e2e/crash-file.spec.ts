@@ -9,7 +9,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { MAC_ONLY_TAG } from "./tags";
 
 /**
- * The crash file (INF-17473's ask: "when Infinitary's background process
+ * The crash file (INF-17473's ask: "when HeyGM's background process
  * crashes, keep a crash file only on that computer that names the channel of
  * the answer being made"; docs/crash-file.md). The app itself runs out of
  * memory, on its main thread while it answers a paired window, and on a
@@ -51,9 +51,7 @@ test("the main thread running out of memory while it answers leaves a file namin
   test.setTimeout(180_000);
   const app = await launchApp({ args: [SMALL_HEAP] });
   try {
-    const { link } = await app.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const { link } = await app.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
     const air = await connectClient(
       await claimLink(link, {
         kind: "mac",
@@ -141,7 +139,7 @@ test("a worker thread running out of memory leaves a file with the main heap's f
   }
 });
 
-// "Keep a crash file ... when Infinitary's background process crashes", so none of another
+// "Keep a crash file ... when HeyGM's background process crashes", so none of another
 // program's: on a Mac a program the app starts inherits its crash handler.
 test("a program the app started that crashes leaves no file, and the app runs on", {
   tag: MAC_ONLY_TAG,

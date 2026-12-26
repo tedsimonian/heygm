@@ -24,7 +24,7 @@ afterEach(async () => {
 /** The first stall of a recorder that has had time to start its threads, and what it says of the ready time. */
 async function stallOf(hold: () => void) {
   armWatchdog();
-  const path = join(scratchDir("infinitary-freeze-ready-"), "freezes.jsonl");
+  const path = join(scratchDir("heygm-freeze-ready-"), "freezes.jsonl");
   let held = false;
   let tell: (line: FreezeLine) => void = () => {};
   const recorded = new Promise<FreezeLine>((resolve) => {

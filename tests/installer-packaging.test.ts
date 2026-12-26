@@ -35,7 +35,7 @@ it.each(["build-installer-fixtures.sh", "build-mac-dmg.sh"])(
       '#!/bin/bash\nprintf "%s\\n" "$@" > "$PACKAGER_ARGS"\nexit 73\n',
       { mode: 0o755 },
     );
-    const app = join(root, "Infinitary.app");
+    const app = join(root, "HeyGM.app");
     mkdirSync(join(app, "Contents"), { recursive: true });
     const versions = JSON.parse(readFileSync(join(fixtures, "versions.json"), "utf8"));
     const env = {

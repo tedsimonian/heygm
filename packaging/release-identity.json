@@ -1,6 +1,6 @@
 {
-  "teamId": "Y44V95NP6K",
-  "signer": "Infinitary Labs, Inc.",
-  "acceptedTeamIds": ["9T2J7MNUP9", "Y44V95NP6K"],
-  "bundleId": "com.getinfinitary.infinitary"
+  "teamId": "TEAMID0000",
+  "signer": "HeyGM contributors",
+  "acceptedTeamIds": ["TEAMID0001", "TEAMID0000"],
+  "bundleId": "com.heygm.heygm"
 }

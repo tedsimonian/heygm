@@ -102,7 +102,7 @@ describe("a /feedback message reaches the first mate from every message box", ()
 
   beforeAll(async () => {
     process.env.PI_OFFLINE = "1";
-    userDataDir = scratchDir("infinitary-core-feedback-");
+    userDataDir = scratchDir("heygm-core-feedback-");
     mock = await startMockProvider({
       scenarios: [answersInCutWords, startsWorkLate, answersWithANote],
     });

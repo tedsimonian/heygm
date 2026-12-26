@@ -150,11 +150,11 @@ function doorKey(data: string): string {
 
 describe("the phone's link command", () => {
   it.each(SHELLS)("answers a one-use phone link that pairing made, under %s", async (shell) => {
-    const home = scratchDir("infinitary-phone-door-home-");
+    const home = scratchDir("heygm-phone-door-home-");
     const data = join(home, "data");
     const { pairing } = await openHome(data);
     const said = answer(
-      await run(shell, PHONE_LINK_COMMAND, { HOME: home, INFINITARY_USER_DATA_DIR: data }),
+      await run(shell, PHONE_LINK_COMMAND, { HOME: home, HEYGM_USER_DATA_DIR: data }),
     );
     expect(said.slice(0, 2)).toEqual(["1", "link"]);
     const link = parsePairingLink(said[2] ?? "");
@@ -162,7 +162,7 @@ describe("the phone's link command", () => {
     expect(link.key).toBe(pairing.identity().pin);
     // A second ask is a second link: each is good for one use.
     const again = answer(
-      await run(shell, PHONE_LINK_COMMAND, { HOME: home, INFINITARY_USER_DATA_DIR: data }),
+      await run(shell, PHONE_LINK_COMMAND, { HOME: home, HEYGM_USER_DATA_DIR: data }),
     );
     expect(parsePairingLink(again[2] ?? "").code).not.toBe(link.code);
   });
@@ -170,14 +170,14 @@ describe("the phone's link command", () => {
   // INF-1390: the phone tries its link the moment the command answers, once on each address, and
   // says the computer is out of reach when refused; on a loaded home the connection listened after.
   it("answers the phone's link only once the connection listens for it", async () => {
-    const home = scratchDir("infinitary-phone-door-home-");
+    const home = scratchDir("heygm-phone-door-home-");
     const data = join(home, "data");
     const order: string[] = [];
     const connection = heldConnection(order);
     const { pairing } = await openHome(data, connection.listening);
     const command = run("/bin/sh", PHONE_LINK_COMMAND, {
       HOME: home,
-      INFINITARY_USER_DATA_DIR: data,
+      HEYGM_USER_DATA_DIR: data,
     }).then((stdout) => {
       order.push("the phone has its link");
       return stdout;
@@ -192,10 +192,10 @@ describe("the phone's link command", () => {
 
   it("finds the door in a Mac's and a Linux computer's own data folder", async () => {
     for (const folder of [
-      join("Library", "Application Support", "infinitary"),
-      join(".config", "infinitary"),
+      join("Library", "Application Support", "heygm"),
+      join(".config", "heygm"),
     ]) {
-      const home = scratchDir("infinitary-phone-door-home-");
+      const home = scratchDir("heygm-phone-door-home-");
       await openHome(join(home, folder));
       const said = answer(await run("/bin/sh", PHONE_LINK_COMMAND, { HOME: home }));
       expect(said.slice(0, 2), folder).toEqual(["1", "link"]);
@@ -203,7 +203,7 @@ describe("the phone's link command", () => {
   });
 
   it("keeps the door's key and address to its owner, and empties the folder on close", async () => {
-    const data = scratchDir("infinitary-phone-door-data-");
+    const data = scratchDir("heygm-phone-door-data-");
     const { door } = await openHome(data);
     const folder = join(data, PHONE_DOOR_FOLDER);
     expect(statSync(folder).mode & 0o777).toBe(0o700);
@@ -215,7 +215,7 @@ describe("the phone's link command", () => {
   });
 
   it("refuses a request without the key, with another key, or from a web page", async () => {
-    const data = scratchDir("infinitary-phone-door-data-");
+    const data = scratchDir("heygm-phone-door-data-");
     const { door } = await openHome(data);
     const key = doorKey(data);
     expect(await post(door.address, {})).toBe(401);
@@ -226,21 +226,19 @@ describe("the phone's link command", () => {
     expect(await post(door.address, { [PHONE_DOOR_KEY_HEADER]: key })).toBe(200);
   });
 
-  it("says Infinitary is not open when no app holds the account's data folder", async () => {
-    const home = scratchDir("infinitary-phone-door-home-");
+  it("says HeyGM is not open when no app holds the account's data folder", async () => {
+    const home = scratchDir("heygm-phone-door-home-");
     const data = join(home, "data");
     mkdirSync(data, { recursive: true });
     // A lock a crashed app left names a process that is gone.
     symlinkSync("a-mac-2147483646", join(data, "SingletonLock"));
     expect(
-      answer(
-        await run("/bin/sh", PHONE_LINK_COMMAND, { HOME: home, INFINITARY_USER_DATA_DIR: data }),
-      ),
+      answer(await run("/bin/sh", PHONE_LINK_COMMAND, { HOME: home, HEYGM_USER_DATA_DIR: data })),
     ).toEqual(["1", "none", "not-open"]);
   });
 
-  it("says Infinitary is not open when its door stays from an app that stopped", async () => {
-    const home = scratchDir("infinitary-phone-door-home-");
+  it("says HeyGM is not open when its door stays from an app that stopped", async () => {
+    const home = scratchDir("heygm-phone-door-home-");
     const data = join(home, "data");
     const { door } = await openHome(data);
     const files = Object.values(PHONE_DOOR_FILES).map((file) => {
@@ -251,15 +249,13 @@ describe("the phone's link command", () => {
     mkdirSync(join(data, PHONE_DOOR_FOLDER), { recursive: true });
     for (const [path, text] of files) writeFileSync(path, text, { mode: 0o600 });
     expect(
-      answer(
-        await run("/bin/sh", PHONE_LINK_COMMAND, { HOME: home, INFINITARY_USER_DATA_DIR: data }),
-      ),
+      answer(await run("/bin/sh", PHONE_LINK_COMMAND, { HOME: home, HEYGM_USER_DATA_DIR: data })),
     ).toEqual(["1", "none", "not-open"]);
   });
 
-  it("says an open Infinitary with no door is too old", async () => {
-    const home = scratchDir("infinitary-phone-door-home-");
-    const data = join(home, "Library", "Application Support", "infinitary");
+  it("says an open HeyGM with no door is too old", async () => {
+    const home = scratchDir("heygm-phone-door-home-");
+    const data = join(home, "Library", "Application Support", "heygm");
     mkdirSync(data, { recursive: true });
     // Chromium's single-instance lock names the running app's host and process.
     symlinkSync(`a-mac-${process.pid}`, join(data, "SingletonLock"));
@@ -271,7 +267,7 @@ describe("the phone's link command", () => {
   });
 
   it("says pairing made no link when the door answers without one", async () => {
-    const home = scratchDir("infinitary-phone-door-home-");
+    const home = scratchDir("heygm-phone-door-home-");
     const data = join(home, "data");
     doors.push(
       await PhoneDoor.open({
@@ -283,9 +279,7 @@ describe("the phone's link command", () => {
       }),
     );
     expect(
-      answer(
-        await run("/bin/sh", PHONE_LINK_COMMAND, { HOME: home, INFINITARY_USER_DATA_DIR: data }),
-      ),
+      answer(await run("/bin/sh", PHONE_LINK_COMMAND, { HOME: home, HEYGM_USER_DATA_DIR: data })),
     ).toEqual(["1", "none", "refused"]);
   });
 });
@@ -293,19 +287,19 @@ describe("the phone's link command", () => {
 /**
  * INF-1827's accepted plan, "Join by its address" at a computer's first
  * launch: the one fixed command that computer runs over SSH, as each login
- * shell runs the line its ssh sends, asking the open Infinitary's door for a
- * computer link, the request `infinitary link` makes.
+ * shell runs the line its ssh sends, asking the open HeyGM's door for a
+ * computer link, the request `heygm link` makes.
  */
 describe("the computer link command", () => {
   /** The command line as the joining computer's ssh sends it: each word quoted for any login shell. */
   const LINE = COMPUTER_LINK_COMMAND.map(shellWord).join(" ");
 
   it.each(SHELLS)("answers a one-use computer link that pairing made, under %s", async (shell) => {
-    const home = scratchDir("infinitary-computer-door-home-");
+    const home = scratchDir("heygm-computer-door-home-");
     const data = join(home, "data");
     const { pairing } = await openHome(data);
     const said = readComputerLinkAnswer(
-      await run(shell, LINE, { HOME: home, INFINITARY_USER_DATA_DIR: data }),
+      await run(shell, LINE, { HOME: home, HEYGM_USER_DATA_DIR: data }),
     );
     if (!("link" in said)) throw new Error(`No link: ${JSON.stringify(said)}`);
     const link = parsePairingLink(said.link);
@@ -313,17 +307,17 @@ describe("the computer link command", () => {
     expect(link.key).toBe(pairing.identity().pin);
     // Each ask is a link of its own, good for one use.
     const again = readComputerLinkAnswer(
-      await run(shell, LINE, { HOME: home, INFINITARY_USER_DATA_DIR: data }),
+      await run(shell, LINE, { HOME: home, HEYGM_USER_DATA_DIR: data }),
     );
     expect("link" in again && parsePairingLink(again.link).code).not.toBe(link.code);
   });
 
-  it("says Infinitary is not open, too old, or controlling another computer when no door answers", async () => {
-    const home = scratchDir("infinitary-computer-door-home-");
+  it("says HeyGM is not open, too old, or controlling another computer when no door answers", async () => {
+    const home = scratchDir("heygm-computer-door-home-");
     expect(readComputerLinkAnswer(await run("/bin/sh", LINE, { HOME: home }))).toEqual({
       none: "not-open",
     });
-    const data = join(home, "Library", "Application Support", "infinitary");
+    const data = join(home, "Library", "Application Support", "heygm");
     mkdirSync(data, { recursive: true });
     // Chromium's single-instance lock names the running app's host and process.
     symlinkSync(`a-mac-${process.pid}`, join(data, "SingletonLock"));
@@ -339,8 +333,8 @@ describe("the computer link command", () => {
   });
 
   it("says a door with no computer link is too old, and one that made none refused", async () => {
-    // An Infinitary from before `infinitary link` answers its phone door only, and 404 elsewhere.
-    const home = scratchDir("infinitary-computer-door-home-");
+    // An HeyGM from before `heygm link` answers its phone door only, and 404 elsewhere.
+    const home = scratchDir("heygm-computer-door-home-");
     const data = join(home, "data");
     const older = createServer((_request, response) => response.writeHead(404).end());
     await new Promise<void>((resolve) => older.listen(0, "127.0.0.1", resolve));
@@ -358,14 +352,14 @@ describe("the computer link command", () => {
     try {
       expect(
         readComputerLinkAnswer(
-          await run("/bin/sh", LINE, { HOME: home, INFINITARY_USER_DATA_DIR: data }),
+          await run("/bin/sh", LINE, { HOME: home, HEYGM_USER_DATA_DIR: data }),
         ),
       ).toEqual({ none: "too-old" });
     } finally {
       older.close();
     }
 
-    const refusing = join(scratchDir("infinitary-computer-door-home-"), "data");
+    const refusing = join(scratchDir("heygm-computer-door-home-"), "data");
     doors.push(
       await PhoneDoor.open({
         dir: join(refusing, PHONE_DOOR_FOLDER),
@@ -377,20 +371,20 @@ describe("the computer link command", () => {
     );
     expect(
       readComputerLinkAnswer(
-        await run("/bin/sh", LINE, { HOME: home, INFINITARY_USER_DATA_DIR: refusing }),
+        await run("/bin/sh", LINE, { HOME: home, HEYGM_USER_DATA_DIR: refusing }),
       ),
     ).toEqual({ none: "refused" });
   });
 });
 
 /**
- * INF-1228's approved plan, piece 3: "`infinitary link` prints a link for
+ * INF-1228's approved plan, piece 3: "`heygm link` prints a link for
  * another computer or a code for a phone". The command asks this door, with
  * its key, for either kind of link (docs/run.md, "A link by command").
  */
-describe("the door's answer to infinitary link", () => {
+describe("the door's answer to heygm link", () => {
   it("answers a computer's link and a phone's, as pairing made them, with when each expires", async () => {
-    const data = scratchDir("infinitary-link-door-data-");
+    const data = scratchDir("heygm-link-door-data-");
     const pairing = new DevicePairing({ dir: join(data, "devices"), interfaces: () => ({}) });
     const asked: boolean[] = [];
     const door = await PhoneDoor.open({
@@ -423,7 +417,7 @@ describe("the door's answer to infinitary link", () => {
 
   // INF-1390: the computer or phone the link is for may use it at once, as the phone's own does.
   it("answers a link only once the connection listens for it", async () => {
-    const data = scratchDir("infinitary-link-door-data-");
+    const data = scratchDir("heygm-link-door-data-");
     const order: string[] = [];
     const connection = heldConnection(order);
     const { door } = await openHome(data, connection.listening);
@@ -444,7 +438,7 @@ describe("the door's answer to infinitary link", () => {
   });
 
   it("refuses the command's request without the key, from a web page, or for another kind", async () => {
-    const data = scratchDir("infinitary-link-door-data-");
+    const data = scratchDir("heygm-link-door-data-");
     const { door } = await openHome(data);
     const key = doorKey(data);
     const path = `${LINK_COMMAND_PATH}?for=computer`;
@@ -463,7 +457,7 @@ describe("the door's answer to infinitary link", () => {
   });
 
   it("says why pairing made no link, in pairing's own words", async () => {
-    const data = scratchDir("infinitary-link-door-data-");
+    const data = scratchDir("heygm-link-door-data-");
     doors.push(
       await PhoneDoor.open({
         dir: join(data, PHONE_DOOR_FOLDER),
@@ -486,10 +480,10 @@ describe("the door's answer to infinitary link", () => {
 
 describe("the phone's key command", () => {
   const keyLine =
-    "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBPhone infinitary-phone";
+    "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBPhone heygm-phone";
 
   it.each(SHELLS)("lets the phone's key in once, under %s", async (shell) => {
-    const home = scratchDir("infinitary-phone-key-home-");
+    const home = scratchDir("heygm-phone-key-home-");
     mkdirSync(join(home, ".ssh"));
     // An account's own key, with no newline after it.
     writeFileSync(join(home, ".ssh", "authorized_keys"), "ssh-ed25519 AAAAC3Own own");
@@ -502,7 +496,7 @@ describe("the phone's key command", () => {
   });
 
   it("makes the folder and the file when the account has neither", async () => {
-    const home = scratchDir("infinitary-phone-key-home-");
+    const home = scratchDir("heygm-phone-key-home-");
     expect(
       (await run("/bin/sh", `${PHONE_PLACE_KEY_COMMAND} '${keyLine}'`, { HOME: home })).trim(),
     ).toBe(PHONE_KEY_PLACED);

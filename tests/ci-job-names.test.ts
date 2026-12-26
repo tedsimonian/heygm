@@ -262,12 +262,12 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
               {
                 number: 1,
                 parts: "words",
-                classes: "com.getinfinitary.app.journeys.WordsOnDeviceJourney",
+                classes: "com.heygm.app.journeys.WordsOnDeviceJourney",
               },
               {
                 number: 2,
                 parts: "join-read",
-                classes: "com.getinfinitary.app.journeys.JoinAndReadJourney",
+                classes: "com.heygm.app.journeys.JoinAndReadJourney",
               },
             ]),
           },
@@ -331,7 +331,7 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
               {
                 number: 1,
                 parts: "words",
-                classes: "com.getinfinitary.app.journeys.WordsOnDeviceJourney",
+                classes: "com.heygm.app.journeys.WordsOnDeviceJourney",
               },
             ]),
           },
@@ -529,9 +529,9 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     scenario: {
       github: {
         event_name: "pull_request",
-        repository: "infinitary-labs/infinitary",
+        repository: "tedsimonian/heygm",
         sha: "a".repeat(40),
-        event: { pull_request: { head: { repo: { full_name: "someone/infinitary" } } } },
+        event: { pull_request: { head: { repo: { full_name: "someone/heygm" } } } },
       },
       needs: {
         paths: {
@@ -594,12 +594,12 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     scenario: {
       github: {
         event_name: "workflow_run",
-        repository: "infinitary-labs/infinitary-apps",
+        repository: "tedsimonian/heygm",
         event: {
           workflow_run: {
-            path: ".github/workflows/contributors.yml",
+            path: ".github/upstream-workflows/contributors.yml",
             event: "pull_request",
-            head_repository: { full_name: "contributor/infinitary-apps" },
+            head_repository: { full_name: "contributor/heygm-apps" },
           },
         },
       },
@@ -615,11 +615,11 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     scenario: {
       github: {
         event_name: "workflow_run",
-        repository: "infinitary-labs/infinitary-apps",
+        repository: "tedsimonian/heygm",
         event: {
           workflow_run: {
             event: "pull_request",
-            head_repository: { full_name: "octo-contributor/infinitary-apps" },
+            head_repository: { full_name: "octo-contributor/heygm-apps" },
           },
         },
       },
@@ -639,13 +639,13 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     scenario: {
       github: {
         event_name: "workflow_run",
-        repository: "infinitary-labs/infinitary-apps",
+        repository: "tedsimonian/heygm",
         event: {
           workflow_run: {
             conclusion: "failure",
             event: "pull_request",
-            head_branch: "infinitary-batch/423da1bf",
-            head_repository: { full_name: "infinitary-labs/infinitary-apps" },
+            head_branch: "heygm-batch/423da1bf",
+            head_repository: { full_name: "tedsimonian/heygm" },
           },
         },
       },
@@ -844,7 +844,7 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
       github: {
         event_name: "issues",
         event: {
-          issue: { body: "Words\n\n<!-- infinitary-feedback v1 kind=bug version=1.0.0 -->" },
+          issue: { body: "Words\n\n<!-- heygm-feedback v1 kind=bug version=1.0.0 -->" },
         },
       },
     },
@@ -858,12 +858,12 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     scenario: {
       github: {
         event_name: "pull_request",
-        head_ref: "infinitary-batch/rehearsal",
+        head_ref: "heygm-batch/rehearsal",
         base_ref: "main",
-        repository: "infinitary-labs/infinitary-apps",
+        repository: "tedsimonian/heygm",
         event: {
           pull_request: {
-            head: { sha: "a".repeat(40), repo: { full_name: "infinitary-labs/infinitary-apps" } },
+            head: { sha: "a".repeat(40), repo: { full_name: "tedsimonian/heygm" } },
           },
           repository: { default_branch: "main" },
         },
@@ -881,7 +881,7 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
 
 describe("CI job names (INF-2410 scheme A, trigger first)", () => {
   const workflows = readdirSync(
-    fileURLToPath(new URL("../.github/workflows/", import.meta.url)),
+    fileURLToPath(new URL("../.github/upstream-workflows/", import.meta.url)),
   ).filter((file) => file.endsWith(".yml"));
   type Workflow = {
     on: Record<string, { inputs?: Record<string, { required?: boolean; default?: unknown }> }>;
@@ -895,7 +895,7 @@ describe("CI job names (INF-2410 scheme A, trigger first)", () => {
       }
     >;
   };
-  const workflow = (file: string) => loadYamlFile(`.github/workflows/${file}`) as Workflow;
+  const workflow = (file: string) => loadYamlFile(`.github/upstream-workflows/${file}`) as Workflow;
 
   it("covers every workflow", () => {
     const called = new Set([
@@ -930,7 +930,7 @@ describe("CI job names (INF-2410 scheme A, trigger first)", () => {
       }
       for (const [id, job] of Object.entries(jobs)) {
         if (!job.uses) continue;
-        const child = job.uses.replace(/^\.\/\.github\/workflows\//, "");
+        const child = job.uses.replace(/^\.\/\.github\/upstream-workflows\//, "");
         expect(workflow(child).on.workflow_call?.inputs?.trigger, `${file}:${id}`).toBeDefined();
         expect(job.with?.trigger, `${file}:${id}`).toEqual(expect.any(String));
       }
@@ -1036,15 +1036,15 @@ describe("CI job names (INF-2410 scheme A, trigger first)", () => {
     const run = {
       id: 1,
       run_attempt: 1,
-      path: ".github/workflows/main.yml",
+      path: ".github/upstream-workflows/main.yml",
       event: "push",
       head_branch: "main",
       head_sha: source,
       status: "completed",
       conclusion: "success",
-      head_repository: { full_name: "infinitary-labs/infinitary-apps" },
-      repository: { full_name: "infinitary-labs/infinitary-apps" },
-      html_url: "https://github.com/infinitary-labs/infinitary-apps/actions/runs/1",
+      head_repository: { full_name: "tedsimonian/heygm" },
+      repository: { full_name: "tedsimonian/heygm" },
+      html_url: "https://github.com/tedsimonian/heygm/actions/runs/1",
     };
     const jobs = names.map((name) => ({
       name,
@@ -1054,14 +1054,14 @@ describe("CI job names (INF-2410 scheme A, trigger first)", () => {
       status: "completed",
       conclusion: "success",
     }));
-    expect(verifyMainEvidence(run, jobs, "infinitary-labs/infinitary-apps", source)).toMatchObject({
+    expect(verifyMainEvidence(run, jobs, "tedsimonian/heygm", source)).toMatchObject({
       runId: 1,
       journeys: false,
     });
     // A missing Mac lane is still an incomplete check, and so is any one of its
     // nineteen jobs: two native, seven parallel and ten desktop groups.
     const short = jobs.filter((job) => !job.name.includes("(Mac"));
-    expect(() => verifyMainEvidence(run, short, "infinitary-labs/infinitary-apps", source)).toThrow(
+    expect(() => verifyMainEvidence(run, short, "tedsimonian/heygm", source)).toThrow(
       "every full-check owner",
     );
     const macJobs = jobs.filter((job) => job.name.includes("(Mac"));
@@ -1072,7 +1072,7 @@ describe("CI job names (INF-2410 scheme A, trigger first)", () => {
           verifyMainEvidence(
             run,
             jobs.filter((job) => job !== missing),
-            "infinitary-labs/infinitary-apps",
+            "tedsimonian/heygm",
             source,
           ),
         missing.name,
@@ -1085,17 +1085,15 @@ describe("CI job names (INF-2410 scheme A, trigger first)", () => {
     expect(linux).toHaveLength(10);
     for (const name of linux) {
       const without = jobs.filter((job) => job.name !== name);
-      expect(
-        () => verifyMainEvidence(run, without, "infinitary-labs/infinitary-apps", source),
-        name,
-      ).toThrow("every full-check owner");
+      expect(() => verifyMainEvidence(run, without, "tedsimonian/heygm", source), name).toThrow(
+        "every full-check owner",
+      );
       const skipped = jobs.map((job) =>
         job.name === name ? { ...job, conclusion: "skipped" } : job,
       );
-      expect(
-        () => verifyMainEvidence(run, skipped, "infinitary-labs/infinitary-apps", source),
-        name,
-      ).toThrow("every full-check owner");
+      expect(() => verifyMainEvidence(run, skipped, "tedsimonian/heygm", source), name).toThrow(
+        "every full-check owner",
+      );
     }
     // A run from before the split, its Linux checks in one job, still proves them.
     const before = [
@@ -1105,9 +1103,7 @@ describe("CI job names (INF-2410 scheme A, trigger first)", () => {
         name: "Main push · Desktop checks / Main push · Code, build and all test groups (Linux)",
       },
     ];
-    expect(
-      verifyMainEvidence(run, before, "infinitary-labs/infinitary-apps", source),
-    ).toMatchObject({
+    expect(verifyMainEvidence(run, before, "tedsimonian/heygm", source)).toMatchObject({
       runId: 1,
     });
   });

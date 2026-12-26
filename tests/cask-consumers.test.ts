@@ -31,7 +31,7 @@ import {
   buildUpdateTarget,
   CASK_TOKENS,
   FIRSTMATE_TAP,
-  INFINITARY_TAP,
+  HEYGM_TAP,
   resolveUpdateChannel,
   resolveUpdateTap,
   targetsUrlOf,
@@ -72,7 +72,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 
 const root = join(__dirname, "..");
 const STAND_IN_BUNDLE_ID = `${BUNDLE_ID}.cask-consumer-check`;
-const TAP = "infinitary-labs/tap";
+const TAP = "tedsimonian/tap";
 const COMMIT = "c".repeat(40);
 
 function installedHomebrew(): string | null {
@@ -86,13 +86,13 @@ function installedHomebrew(): string | null {
   }
 }
 
-const homebrew = process.env.INFINITARY_CASK_HOMEBREW_REPOSITORY ?? installedHomebrew();
+const homebrew = process.env.HEYGM_CASK_HOMEBREW_REPOSITORY ?? installedHomebrew();
 
 type Run = { status: number | null; stdout: string; stderr: string };
 
 /** The scratch world: an isolated Homebrew, its tap, and the stand-in artifacts. */
 function scratchWorld(installed: string, version: string) {
-  const dir = realpathSync(scratchDir("infinitary-cask-consumers-"));
+  const dir = realpathSync(scratchDir("heygm-cask-consumers-"));
   const prefix = join(dir, "homebrew");
   const home = join(dir, "home");
   const applications = join(dir, "Applications");
@@ -185,7 +185,7 @@ function scratchWorld(installed: string, version: string) {
   // The stand-in app: the real bundle's name and shape, the stand-in's id,
   // numeric bundle versions, and its logical version where the test reads it.
   const artifactsByVersion = new Map<string, { zip: string; sha256: string }>();
-  const standIn = (version: string, name = "Infinitary", bundleId = STAND_IN_BUNDLE_ID) => {
+  const standIn = (version: string, name = "HeyGM", bundleId = STAND_IN_BUNDLE_ID) => {
     const known = artifactsByVersion.get(`${name} ${version}`);
     if (known) return known;
     const app = join(artifacts, name, version, `${name}.app`);
@@ -258,7 +258,7 @@ function scratchWorld(installed: string, version: string) {
       join(root, "scripts", "tap-publication.ts"),
       "advance",
       ...["--tap", tap, "--channel", channel, "--version", version],
-      ...["--asset", `Infinitary-${version}-universal.zip`],
+      ...["--asset", `HeyGM-${version}-universal.zip`],
       ...["--sha256", sha256, "--source-commit", COMMIT],
     ]);
     return commitWritten(result, `${channel} ${version}`);
@@ -303,8 +303,8 @@ function scratchWorld(installed: string, version: string) {
   };
 
   const appSupport = join(home, "Library", "Application Support");
-  const dataRoot = join(appSupport, "infinitary");
-  const installedVersion = (app = "Infinitary") =>
+  const dataRoot = join(appSupport, "heygm");
+  const installedVersion = (app = "HeyGM") =>
     readFileSync(
       join(applications, `${app}.app`, "Contents", "Resources", "logical-version"),
       "utf8",
@@ -338,7 +338,7 @@ function scratchWorld(installed: string, version: string) {
     const tapped = brewOk("--repository", TAP).trim();
     // INF-643's revised requirement: actual cask installation chooses the Homebrew reader,
     // not merely a matching marker in shared saved data. Native effects must remain untouched.
-    const installation = readMacInstallation(join(applications, "Infinitary.app"));
+    const installation = readMacInstallation(join(applications, "HeyGM.app"));
     expect(installation.kind).toBe("homebrew");
     const native = { installation, check: vi.fn(), download: vi.fn(), install: vi.fn() };
     const checker = createInstalledUpdateChecker({
@@ -385,7 +385,7 @@ function scratchWorld(installed: string, version: string) {
 }
 
 describe.skipIf(!homebrew)("the casks under a real Homebrew, in scratch state", () => {
-  const versions = (process.env.INFINITARY_CASK_HOMEBREW_VERSIONS ?? "current").split(",");
+  const versions = (process.env.HEYGM_CASK_HOMEBREW_VERSIONS ?? "current").split(",");
 
   // INF-643 run 40168241408: a cask upgrade with the API disabled needs core
   // metadata. Release run 47006533527: cloning the core tap's whole history
@@ -471,9 +471,9 @@ describe.skipIf(!homebrew)("the casks under a real Homebrew, in scratch state", 
   it.each(versions)(
     "Homebrew %s executes the offered upgrade for an installation without tap trust",
     (version) => {
-      for (const tap of [INFINITARY_TAP, FIRSTMATE_TAP]) {
+      for (const tap of [HEYGM_TAP, FIRSTMATE_TAP]) {
         for (const channel of ["stable", "alpha"] as const) {
-          const installedBrew = process.env.INFINITARY_CASK_PRETRUST_VERSION ?? version;
+          const installedBrew = process.env.HEYGM_CASK_PRETRUST_VERSION ?? version;
           const world = scratchWorld(homebrew as string, installedBrew);
           // An older Homebrew upgrades an existing vendored Ruby to its exact
           // archive before considering PATH. Move our copied Ruby outside that
@@ -495,7 +495,7 @@ describe.skipIf(!homebrew)("the casks under a real Homebrew, in scratch state", 
             const target = buildUpdateTarget(
               {
                 version: appVersion,
-                assetName: `Infinitary-${appVersion}-universal.zip`,
+                assetName: `HeyGM-${appVersion}-universal.zip`,
                 sha256: world.standIn(appVersion).sha256,
                 sourceCommit: COMMIT,
               },
@@ -617,11 +617,11 @@ describe.skipIf(!homebrew)("the casks under a real Homebrew, in scratch state", 
       const notice = readFileSync(join(root, "packaging/alpha-notice.txt"), "utf8");
       const artifactVersion = "0.1.25";
       const artifact = world.standIn(artifactVersion);
-      for (const tap of [INFINITARY_TAP, FIRSTMATE_TAP]) {
+      for (const tap of [HEYGM_TAP, FIRSTMATE_TAP]) {
         const target = buildUpdateTarget(
           {
             version: artifactVersion,
-            assetName: `Infinitary-${artifactVersion}-universal.zip`,
+            assetName: `HeyGM-${artifactVersion}-universal.zip`,
             sha256: artifact.sha256,
             sourceCommit: COMMIT,
           },
@@ -647,7 +647,7 @@ describe.skipIf(!homebrew)("the casks under a real Homebrew, in scratch state", 
           const staged = join(world.prefix, "Caskroom", token, artifactVersion);
           mkdirSync(staged, { recursive: true });
           checked("/usr/bin/ditto", ["-x", "-k", artifact.zip, staged]);
-          const app = join(staged, "Infinitary.app");
+          const app = join(staged, "HeyGM.app");
           const resource = join(app, MAC_INSTALLATION_RESOURCE);
           // Safari-format download quarantine on both the bundle and the file whose receipt changes.
           // Read it back before the hooks so the assertion compares actual filesystem values.
@@ -865,17 +865,17 @@ hooks.sort_by { |artifact| phases.index(artifact.class.dsl_key) }.each(&:install
       expect(world.marker()).toEqual({ schemaVersion: 1, channel: "stable" });
       expect(world.savedWork()).toEqual(seeded);
       // INF-643: copying the direct artifact over a Homebrew copy must not inherit its ownership.
-      expect(readMacInstallation(join(world.applications, "Infinitary.app")).kind).toBe("homebrew");
+      expect(readMacInstallation(join(world.applications, "HeyGM.app")).kind).toBe("homebrew");
       const direct = join(world.dir, "direct-installer");
       const extract = world.run("ditto", ["-x", "-k", world.standIn("0.1.28").zip, direct]);
       expect(extract.status, extract.stderr).toBe(0);
       // The copy operation used by the signed disk-image verifier, including a pre-existing bundle.
       const copy = world.run("ditto", [
-        join(direct, "Infinitary.app"),
-        join(world.applications, "Infinitary.app"),
+        join(direct, "HeyGM.app"),
+        join(world.applications, "HeyGM.app"),
       ]);
       expect(copy.status, copy.stderr).toBe(0);
-      expect(readMacInstallation(join(world.applications, "Infinitary.app"))).toEqual({
+      expect(readMacInstallation(join(world.applications, "HeyGM.app"))).toEqual({
         kind: "direct",
       });
       expect(world.savedWork()).toEqual(seeded);
@@ -962,10 +962,10 @@ hooks.sort_by { |artifact| phases.index(artifact.class.dsl_key) }.each(&:install
   // Homebrew upgrade loads the installed cask's own file, quits and removes
   // Firstmate 3000.app, then installs whatever app the new version names"):
   // someone on Firstmate 3000's alpha cask runs the command they always ran
-  // and lands on Infinitary, its marker in Infinitary's folder saying so, and
-  // Infinitary's own reader keeps naming that command.
+  // and lands on HeyGM, its marker in HeyGM's folder saying so, and
+  // HeyGM's own reader keeps naming that command.
   it.each(versions)(
-    "Homebrew %s moves a Firstmate 3000 alpha installation to Infinitary through its usual command",
+    "Homebrew %s moves a Firstmate 3000 alpha installation to HeyGM through its usual command",
     async (version) => {
       const world = scratchWorld(homebrew as string, version);
       const { brewOk } = world;
@@ -995,8 +995,8 @@ hooks.sort_by { |artifact| phases.index(artifact.class.dsl_key) }.each(&:install
         "Firstmate 3000 is in private alpha.",
         FIRSTMATE_TAP,
       )
-        .replaceAll("Infinitary.app", "Firstmate 3000.app")
-        .replaceAll("Application Support/infinitary/", "Application Support/firstmate-3000/")
+        .replaceAll("HeyGM.app", "Firstmate 3000.app")
+        .replaceAll("Application Support/heygm/", "Application Support/firstmate-3000/")
         .replaceAll(',\\"cameThroughOldCask\\":true', "")
         .replaceAll(',"cameThroughOldCask":true', "")
         .replace(`uninstall quit: "${BUNDLE_ID}"`, `uninstall quit: "${older.bundleId}"`);
@@ -1033,10 +1033,10 @@ hooks.sort_by { |artifact| phases.index(artifact.class.dsl_key) }.each(&:install
           join(root, "scripts", "tap-publication.ts"),
           "advance",
           ...["--tap", oldTap, "--names", "firstmate", "--channel", "alpha", "--version", next],
-          ...["--asset", `Infinitary-${next}-universal.zip`],
+          ...["--asset", `HeyGM-${next}-universal.zip`],
           ...["--sha256", world.standIn(next).sha256, "--source-commit", COMMIT],
         ]),
-        `switch to infinitary ${next}`,
+        `switch to heygm ${next}`,
         oldTap,
       );
       expect(switched.status, switched.stderr).toBe(0);
@@ -1052,7 +1052,7 @@ hooks.sort_by { |artifact| phases.index(artifact.class.dsl_key) }.each(&:install
         channel: "alpha",
         cameThroughOldCask: true,
       });
-      // Firstmate 3000's saved work waits, untouched, for Infinitary's first launch to move it.
+      // Firstmate 3000's saved work waits, untouched, for HeyGM's first launch to move it.
       expect(world.savedWork(oldRoot)).toEqual(seeded);
 
       const tapped = brewOk("--repository", OLD).trim();

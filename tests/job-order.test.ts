@@ -32,7 +32,7 @@ const SEED = 17868;
 const CASES = 1000;
 
 describe.each(STAND_INS)("the stand-in of $source", ({ source }) => {
-  const text = read(`.github/workflows/${source}`);
+  const text = read(`.github/upstream-workflows/${source}`);
   const real = yaml.load(text).jobs;
   const stand = yaml.load(standIn(source, text)).jobs;
   const ids = Object.keys(real).filter((id) => id !== "stop");
@@ -129,7 +129,9 @@ describe("the stand-ins' steps", () => {
   // included, so they take no action or secret, and no job's steps hold a permission.
   it("hold no action, secret, environment or permission", () => {
     const files = [
-      ...STAND_INS.map(({ source }) => standIn(source, read(`.github/workflows/${source}`))),
+      ...STAND_INS.map(({ source }) =>
+        standIn(source, read(`.github/upstream-workflows/${source}`)),
+      ),
       calledStandIn(),
     ];
     for (const file of files) {

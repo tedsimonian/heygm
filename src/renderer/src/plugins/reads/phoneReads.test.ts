@@ -10,7 +10,7 @@ import {
   type PhoneAsk,
   phonePanelStore,
   phoneReads,
-} from "../../../../../ios/Infinitary/CardRuntime/phoneReads";
+} from "../../../../../ios/HeyGM/CardRuntime/phoneReads";
 import { FrameController } from "../frames/frameController";
 
 /**

@@ -24,8 +24,8 @@ describe("someone else's pull request on a merge card", () => {
     id: "rev-1787",
     kind: "github" as const,
     host: "github.com",
-    owner: "infinitary-labs",
-    name: "infinitary",
+    owner: "tedsimonian",
+    name: "heygm",
     number: 1787,
     headSha: HEAD,
     base: "main",
@@ -86,10 +86,10 @@ describe("someone else's pull request on a merge card", () => {
     // The words on rest say "Review bestanden" too, so the open words are read from the state alone.
     expect(review(german)?.[3]?.replace(/<[^>]*>/g, "")).toBe("Review bestanden");
     expect(german).toContain(
-      `title="Der Infinitary-Nachweis von @octo-crew bei ${HEAD.slice(0, 7)} sagt: Review bestanden, Live-Prüfung go, 6 von 7 live.`,
+      `title="Der HeyGM-Nachweis von @octo-crew bei ${HEAD.slice(0, 7)} sagt: Review bestanden, Live-Prüfung go, 6 von 7 live.`,
     );
     expect(german).toContain(
-      'title="Aus dem Infinitary-Nachweis von @octo-crew; deine Crew hat diese Sorgfalt nicht gesetzt."',
+      'title="Aus dem HeyGM-Nachweis von @octo-crew; deine Crew hat diese Sorgfalt nicht gesetzt."',
     );
   });
 

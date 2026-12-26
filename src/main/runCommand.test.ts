@@ -42,7 +42,7 @@ import { startedByAgent, takeRunAgentMark } from "./runEnvironment";
 import { readRunStatus } from "./runStatus";
 
 /**
- * Infinitary started by a command (docs/run.md; INF-1228's approved plan,
+ * HeyGM started by a command (docs/run.md; INF-1228's approved plan,
  * piece 1), and the window opened beside it, which joins it as a view
  * (INF-1352's plan, piece 6, the captain's answer window_joins=join).
  */
@@ -53,19 +53,15 @@ afterEach(() => {
 
 describe("starting the app by a command", () => {
   it("reads the words after run, packaged or not, and leaves the work mode's run to it", () => {
+    expect(runCommand(["/Applications/HeyGM.app/Contents/MacOS/HeyGM", "run"], false)).toEqual([]);
     expect(
-      runCommand(["/Applications/Infinitary.app/Contents/MacOS/Infinitary", "run"], false),
-    ).toEqual([]);
-    expect(
-      runCommand(["/opt/infinitary/infinitary", "--no-sandbox", "run", "--settings", "x"], false),
+      runCommand(["/opt/heygm/heygm", "--no-sandbox", "run", "--settings", "x"], false),
     ).toEqual(["--settings", "x"]);
     expect(runCommand(["/repo/node_modules/electron/Electron", "/repo", "run"], true)).toEqual([]);
     expect(
-      runCommand(["/Applications/Infinitary.app/Contents/MacOS/Infinitary", "work", "run"], false),
+      runCommand(["/Applications/HeyGM.app/Contents/MacOS/HeyGM", "work", "run"], false),
     ).toBeNull();
-    expect(
-      runCommand(["/Applications/Infinitary.app/Contents/MacOS/Infinitary"], false),
-    ).toBeNull();
+    expect(runCommand(["/Applications/HeyGM.app/Contents/MacOS/HeyGM"], false)).toBeNull();
     // The entry of an unpackaged run is never read as the word.
     expect(runCommand(["/electron", "run"], true)).toBeNull();
   });
@@ -75,8 +71,8 @@ describe("the words after run", () => {
   // INF-1228's approved plan, piece 4: "`--settings <file>` names a file of settings".
   it("takes nothing, or --settings and one file; any other words get the usage", () => {
     expect(runOptions([])).toEqual({});
-    expect(runOptions(["--settings", "/Users/fm/infinitary.json"])).toEqual({
-      settings: "/Users/fm/infinitary.json",
+    expect(runOptions(["--settings", "/Users/fm/heygm.json"])).toEqual({
+      settings: "/Users/fm/heygm.json",
     });
     expect(runOptions(["--settings"])).toBeNull();
     expect(runOptions(["--settings", ""])).toBeNull();
@@ -88,12 +84,12 @@ describe("the words after run", () => {
   // The review of INF-5409: Windows' Task Scheduler sets no variable, so this app's own task names
   // its agent with a word, which a run reads as the mark the variable carries elsewhere.
   it("takes --agent and its label, which this app's own task writes after its settings", () => {
-    expect(runOptions(["--agent", "com.infinitary.app.run"])).toEqual({
-      agent: "com.infinitary.app.run",
+    expect(runOptions(["--agent", "com.heygm.app.run"])).toEqual({
+      agent: "com.heygm.app.run",
     });
-    expect(runOptions(["--settings", "a.json", "--agent", "com.infinitary.app.run"])).toEqual({
+    expect(runOptions(["--settings", "a.json", "--agent", "com.heygm.app.run"])).toEqual({
       settings: "a.json",
-      agent: "com.infinitary.app.run",
+      agent: "com.heygm.app.run",
     });
     expect(runOptions(["--agent"])).toBeNull();
     expect(runOptions(["--agent", "a", "--agent", "b"])).toBeNull();
@@ -105,7 +101,7 @@ describe("the words after run", () => {
     const ask = vi.fn();
     expect(askLoginShellEarly([], ask)).toBe(true);
     expect(ask).toHaveBeenCalledTimes(1);
-    expect(askLoginShellEarly(["--settings", "/Users/fm/infinitary.json"], ask)).toBe(false);
+    expect(askLoginShellEarly(["--settings", "/Users/fm/heygm.json"], ask)).toBe(false);
     expect(askLoginShellEarly(["now"], ask)).toBe(false);
     expect(ask).toHaveBeenCalledTimes(1);
   });
@@ -113,7 +109,7 @@ describe("the words after run", () => {
 
 describe("a window opened beside a run", () => {
   it("knows a command runs the folder while its process holds Chromium's lock", () => {
-    const dataDir = scratchDir("infinitary-run-marker-");
+    const dataDir = scratchDir("heygm-run-marker-");
     const leave = markRunning(dataDir, 4242, new Date("2026-10-25T17:00:00Z"));
     symlinkSync(`${hostname()}-4242`, join(dataDir, "SingletonLock"));
     expect(runningByCommand(dataDir, (pid) => pid === 4242)).toBe(true);
@@ -124,7 +120,7 @@ describe("a window opened beside a run", () => {
   // INF-1352's plan, piece 7: "Quit closes only the window, and Settings → General offers
   // Stop", which signals the command as a terminal's stop does.
   it("stops the command that runs the folder, and signals nothing when none does", () => {
-    const dataDir = scratchDir("infinitary-run-marker-");
+    const dataDir = scratchDir("heygm-run-marker-");
     const signalled: number[] = [];
     const targets: unknown[] = [];
     const signal = (pid: number, only?: unknown) => {
@@ -145,9 +141,9 @@ describe("a window opened beside a run", () => {
   // The review of INF-4930: a window reopened while a grant waits in the work folder keeps its
   // starter, and follows along stopping the command, only beside the command its own agent started.
   it("keeps its starter beside a grant only while the command running is its own agent's", () => {
-    const label = "com.infinitary.app.run";
+    const label = "com.heygm.app.run";
     const runs = (agent: boolean) => {
-      const dataDir = scratchDir("infinitary-run-marker-");
+      const dataDir = scratchDir("heygm-run-marker-");
       markRunning(dataDir, 4242, new Date("2026-10-25T17:00:00Z"), undefined, agent);
       symlinkSync(`${hostname()}-4242`, join(dataDir, "SingletonLock"));
       return dataDir;
@@ -160,7 +156,7 @@ describe("a window opened beside a run", () => {
     const byHand = startedByAgent({ mark: undefined, label });
     expect([byAgent, byHand]).toEqual([true, false]);
     expect(startedByAgent({ mark: undefined, word: label, label })).toBe(true);
-    expect(startedByAgent({ mark: "com.infinitary.app.dev.run", label })).toBe(false);
+    expect(startedByAgent({ mark: "com.heygm.app.dev.run", label })).toBe(false);
     // The review of INF-5409: the run takes the mark as it starts, so a run started from inside
     // it - a crewmate's shell, with the environment every program it starts inherits - is not its
     // agent's.
@@ -180,14 +176,14 @@ describe("a window opened beside a run", () => {
         true,
       ),
     ).toBe(false);
-    expect(keepsStarterBesideGrant(holding(scratchDir("infinitary-run-none-")), true)).toBe(false);
+    expect(keepsStarterBesideGrant(holding(scratchDir("heygm-run-none-")), true)).toBe(false);
     // The review of INF-5409: the window opens beside a command and keeps its starter from one
     // reading, so a note that changes after it, either way, never splits the two.
     const owned = runs(byAgent);
     const before = holding(owned);
     writeFileSync(join(owned, RUN_MARKER), "not a note");
     expect([before.running, keepsStarterBesideGrant(before, true)]).toEqual([true, true]);
-    const empty = scratchDir("infinitary-run-none-");
+    const empty = scratchDir("heygm-run-none-");
     const none = holding(empty);
     markRunning(empty, 4242, new Date("2026-10-25T17:00:00Z"), undefined, false);
     symlinkSync(`${hostname()}-4242`, join(empty, "SingletonLock"));
@@ -197,7 +193,7 @@ describe("a window opened beside a run", () => {
     // the folder, is told by the birth its note keeps (stood in by a reading that says which birth
     // holds the number now): no command holds the folder, and none is the agent's. A note from an
     // earlier run keeps no birth and is read by its number alone, as before.
-    const stale = scratchDir("infinitary-run-stale-");
+    const stale = scratchDir("heygm-run-stale-");
     markRunning(stale, 4242, new Date("2026-10-25T17:00:00Z"), undefined, true, "win:1");
     symlinkSync(`${hostname()}-4242`, join(stale, "SingletonLock"));
     const reused = (pid: number, birth?: string) => pid === 4242 && (!birth || birth === "win:2");
@@ -207,7 +203,7 @@ describe("a window opened beside a run", () => {
       owned: { pid: 4242, startedAt: "2026-10-25T17:00:00.000Z" },
       known: true,
     });
-    const earlier = scratchDir("infinitary-run-earlier-");
+    const earlier = scratchDir("heygm-run-earlier-");
     markRunning(earlier, 4242, new Date("2026-10-25T17:00:00Z"), undefined, true);
     symlinkSync(`${hostname()}-4242`, join(earlier, "SingletonLock"));
     expect(commandHolding(earlier, reused).running).toBe(true);
@@ -221,7 +217,7 @@ describe("a window opened beside a run", () => {
   // stop of it. The run whose birth matches is owned and stopped; an earlier note with no birth is
   // read by its number alone.
   it("reads a stale Windows run in the open window by its birth, as unknown beside another holder", () => {
-    const stale = scratchDir("infinitary-run-stale-window-");
+    const stale = scratchDir("heygm-run-stale-window-");
     markRunning(stale, 4242, new Date("2026-10-25T17:00:00Z"), undefined, true, "win:1");
     writeFileSync(join(stale, "SingletonLock"), "held, naming no holder");
     expect(lockHolder(stale, "darwin")).toBeUndefined();
@@ -239,7 +235,7 @@ describe("a window opened beside a run", () => {
     expect(ownedRunOf(readRunStatus(stale, same))).toEqual(owned);
     expect(stopRunningCommand(stale, same, (pid) => void signalled.push(pid), owned)).toBe(true);
     expect(signalled).toEqual([4242]);
-    const earlier = scratchDir("infinitary-run-earlier-window-");
+    const earlier = scratchDir("heygm-run-earlier-window-");
     markRunning(earlier, 4242, new Date("2026-10-25T17:00:00Z"), undefined, true);
     writeFileSync(join(earlier, "SingletonLock"), "held, naming no holder");
     expect(ownedRunOf(readRunStatus(earlier, reused))).toEqual(owned);
@@ -266,7 +262,7 @@ describe("a window opened beside a run", () => {
   // grant waiting, and waits for who holds the lock to show itself: a window's answer, or the note's
   // run once its birth reads as the agent's own, which it then starts again beside as its owner.
   it("waits to learn who holds the lock while a noted run's birth cannot be read", async () => {
-    const stale = scratchDir("infinitary-run-unread-start-");
+    const stale = scratchDir("heygm-run-unread-start-");
     markRunning(stale, 4242, new Date("2026-10-25T17:00:00Z"), undefined, true, "win:1");
     writeFileSync(join(stale, "SingletonLock"), "held, naming no holder");
     const unread = (pid: number, birth?: string) => (pid !== 4242 ? false : birth ? null : true);
@@ -629,7 +625,7 @@ describe("a window opened beside a run", () => {
       });
       return { kind, asks, reads, order };
     };
-    const exe = "/Applications/Infinitary.app/Contents/MacOS/Infinitary";
+    const exe = "/Applications/HeyGM.app/Contents/MacOS/HeyGM";
     const mac = (words: string[]): ProgramWords => ({ words, exact: false });
     const linux = (words: string[]): ProgramWords => ({ words, exact: true });
     // A window, one from before windows answered included: taken for one at once, asked nothing.
@@ -720,7 +716,7 @@ describe("a window opened beside a run", () => {
   });
 
   it("reads a program's words after its own path, however many spaces it holds", async () => {
-    const exe = "/Users/a b/Applications/Infinitary.app/Contents/MacOS/Infinitary";
+    const exe = "/Users/a b/Applications/HeyGM.app/Contents/MacOS/HeyGM";
     expect(wordsAfterProgram(`${exe} run --json`, exe)).toEqual([exe, "run", "--json"]);
     expect(wordsAfterProgram(exe, exe)).toEqual([exe]);
     expect(wordsAfterProgram(`${exe}Helper run`, exe)).toBeNull();
@@ -760,7 +756,7 @@ describe("a window opened beside a run", () => {
       const own = await programWords(process.pid, "linux", process.execPath);
       expect(own?.exact).toBe(true);
       expect(own?.words.length).toBeGreaterThan(0);
-      expect(await programWords(process.pid, "linux", "/opt/infinitary/infinitary")).toBeNull();
+      expect(await programWords(process.pid, "linux", "/opt/heygm/heygm")).toBeNull();
     },
   );
 
@@ -939,10 +935,8 @@ describe("a window opened beside a run", () => {
 
     // The pipe's name follows the folder, whatever its letters' case.
     it("names the pipe after the folder, whatever its letters' case", () => {
-      expect(commandPipe("C:\\Users\\a\\Infinitary")).toBe(commandPipe("c:\\users\\A\\infinitary"));
-      expect(commandPipe("C:\\Users\\a\\Infinitary")).not.toBe(
-        commandPipe("C:\\Users\\b\\Infinitary"),
-      );
+      expect(commandPipe("C:\\Users\\a\\HeyGM")).toBe(commandPipe("c:\\users\\A\\heygm"));
+      expect(commandPipe("C:\\Users\\a\\HeyGM")).not.toBe(commandPipe("C:\\Users\\b\\HeyGM"));
     });
   });
 
@@ -954,7 +948,7 @@ describe("a window opened beside a run", () => {
   // Outside issue #1168: a window there but hidden comes forward shown, as the top bar's icon shows
   // it, while a test run's window, kept hidden (e2e runs are windowless), stays hidden.
   it("hands a refused launch to the window that holds the lock, which comes forward and answers", async () => {
-    const dataDir = scratchDir("infinitary-window-handoff-");
+    const dataDir = scratchDir("heygm-window-handoff-");
     type Win = { minimized: boolean; visible: boolean; restored: number; focused: number };
     const windowProgram = (open: Win[], reopen: (() => void) | null, keptHidden = false) => {
       const asked = new Set<string>();
@@ -1120,7 +1114,7 @@ describe("a window opened beside a run", () => {
   // launch is gone as it quits; one whose launch is still there stays for that launch to read,
   // even where the window quits just after it answered.
   it("keeps a window's answer for a launch still there and takes away one whose launch is gone", () => {
-    const dataDir = scratchDir("infinitary-window-answers-");
+    const dataDir = scratchDir("heygm-window-answers-");
     const written = new Map<string, number | null>();
     const live = new Set([101, 202]);
     const alive = (pid: number) => live.has(pid);
@@ -1150,7 +1144,7 @@ describe("a window opened beside a run", () => {
   // ended first never says so.
   it("notes that a force stop can end the run only while it can", () => {
     const note = (dataDir: string) => JSON.parse(readFileSync(join(dataDir, RUN_MARKER), "utf8"));
-    const dataDir = scratchDir("infinitary-run-recovers-");
+    const dataDir = scratchDir("heygm-run-recovers-");
     let ready: (can: boolean, pipes?: { wake: Seen; life: Seen }) => void = () => {};
     type Seen = { ino: number; dev: number };
     markRunning(dataDir, 4242, new Date("2026-10-25T17:00:00Z"), undefined, true, null, (set) => {
@@ -1167,7 +1161,7 @@ describe("a window opened beside a run", () => {
     expect(note(dataDir).recovers).toBeUndefined();
     expect(note(dataDir).pipes).toBeUndefined();
 
-    const ended = scratchDir("infinitary-run-recovers-");
+    const ended = scratchDir("heygm-run-recovers-");
     let late: (can: boolean) => void = () => {};
     const finish = markRunning(ended, 4242, new Date(), undefined, true, null, (set) => {
       late = set;
@@ -1181,7 +1175,7 @@ describe("a window opened beside a run", () => {
   // owns, the one its own agent started as that run's note says, by its process and start; never
   // a run started by hand, whatever process number it has.
   it("owns only the run its agent started, and stops only that run", () => {
-    const dataDir = scratchDir("infinitary-run-marker-");
+    const dataDir = scratchDir("heygm-run-marker-");
     const running = new Set([4242]);
     const alive = (pid: number) => running.has(pid);
     const holds = (pid: number) => {
@@ -1234,7 +1228,7 @@ describe("a window opened beside a run", () => {
   // process and start, on every computer, and no signal goes to its process number, which another
   // program may have taken by the time it arrives; only that run reads the ask as its own.
   it("asks a stop for one run through its folder, by its process and start, sending no signal", () => {
-    const dataDir = scratchDir("infinitary-run-marker-");
+    const dataDir = scratchDir("heygm-run-marker-");
     const alive = (pid: number): boolean => pid === 4242;
     markRunning(dataDir, 4242, new Date("2026-10-25T17:00:00Z"), undefined, true);
     symlinkSync(`${hostname()}-4242`, join(dataDir, "SingletonLock"));
@@ -1253,7 +1247,7 @@ describe("a window opened beside a run", () => {
   });
 
   it("reads a note a crashed run left as nothing running", () => {
-    const dataDir = scratchDir("infinitary-run-marker-");
+    const dataDir = scratchDir("heygm-run-marker-");
     markRunning(dataDir, 4242, new Date("2026-10-25T17:00:00Z"));
     // Its process is gone.
     expect(runningByCommand(dataDir, () => false)).toBe(false);
@@ -1269,12 +1263,12 @@ describe("a window opened beside a run", () => {
 // Chromium's lock there, a file held open for writing rather than a link naming its process.
 describe("Chromium's lock on Windows", () => {
   it("reads the folder free with no lock file or one no program holds, and held when it cannot be written", () => {
-    const dataDir = scratchDir("infinitary-windows-lock-");
+    const dataDir = scratchDir("heygm-windows-lock-");
     expect(lockHolder(dataDir, "win32")).toBeNull();
     writeFileSync(join(dataDir, "lockfile"), "");
     expect(lockHolder(dataDir, "win32")).toBeNull();
     // A file this test may not write stands in for one Chromium holds.
-    const held = scratchDir("infinitary-windows-lock-");
+    const held = scratchDir("heygm-windows-lock-");
     writeFileSync(join(held, "lockfile"), "", { mode: 0o444 });
     expect(lockHolder(held, "win32")).toBeUndefined();
   });
@@ -1282,13 +1276,13 @@ describe("Chromium's lock on Windows", () => {
 
 describe("following the installed app", () => {
   it("sees the program's file replaced, as an update replaces the app", () => {
-    const dir = scratchDir("infinitary-run-program-");
-    const program = join(dir, "Infinitary");
+    const dir = scratchDir("heygm-run-program-");
+    const program = join(dir, "HeyGM");
     writeFileSync(program, "this version\n");
     const before = programIdentity(program);
     expect(programIdentity(program)).toBe(before);
-    writeFileSync(join(dir, "Infinitary.new"), "the new version\n");
-    renameSync(join(dir, "Infinitary.new"), program);
+    writeFileSync(join(dir, "HeyGM.new"), "the new version\n");
+    renameSync(join(dir, "HeyGM.new"), program);
     expect(programIdentity(program)).not.toBe(before);
     expect(programIdentity(join(dir, "gone"))).toBeNull();
   });
@@ -1298,7 +1292,7 @@ describe("following the installed app", () => {
     const readings = ["a", null, "a", "b"];
     const updated = vi.fn();
     followInstalledProgram({
-      path: "/Applications/Infinitary.app/Contents/MacOS/Infinitary",
+      path: "/Applications/HeyGM.app/Contents/MacOS/HeyGM",
       every: 60_000,
       identity: () => (readings.length > 1 ? (readings.shift() ?? null) : (readings[0] ?? null)),
       updated,

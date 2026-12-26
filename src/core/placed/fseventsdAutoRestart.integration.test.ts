@@ -49,7 +49,7 @@ let standIns: Record<"pgrep" | "ps" | "top" | "sample" | "signal" | "date", stri
  */
 function tools() {
   if (standIns) return standIns;
-  const root = scratchDir("infinitary-fseventsd-tools-");
+  const root = scratchDir("heygm-fseventsd-tools-");
   const program = (name: string, body: string) => {
     const path = join(root, name);
     writeFileSync(path, `#!/bin/sh\n${body}\n`, { mode: 0o700 });
@@ -81,7 +81,7 @@ function tools() {
 
 /** Runs the job's real script with disposable tools that replay `c`; nothing is stopped. */
 function runJob(c: Case, beforeRun?: (log: string) => void) {
-  const root = scratchDir("infinitary-fseventsd-job-");
+  const root = scratchDir("heygm-fseventsd-job-");
   const file = (name: string, text: string) => writeFileSync(join(root, name), text);
   file("pids", `${c.pids}\n`);
   file("rows", `${c.rows[0]}\n`);
@@ -160,7 +160,7 @@ describe.skipIf(process.platform === "win32")("the automatic restart job", () =>
   });
 
   it("refuses to write through a link in place of its log", () => {
-    const target = join(scratchDir("infinitary-fseventsd-link-"), "target");
+    const target = join(scratchDir("heygm-fseventsd-link-"), "target");
     writeFileSync(target, "kept\n");
     const run = runJob(healthy, (log) => symlinkSync(target, log));
     expect(run.signals).toBe("");
@@ -256,7 +256,7 @@ describe("the automatic restart's log as the app reads it", () => {
   it.skipIf(process.platform !== "darwin")(
     "reads a job the account itself could have written as off",
     async () => {
-      const root = scratchDir("infinitary-fseventsd-reader-");
+      const root = scratchDir("heygm-fseventsd-reader-");
       const paths = {
         helper: join(root, "job"),
         script: join(root, "job.sh"),
@@ -275,7 +275,7 @@ describe("the automatic restart's log as the app reads it", () => {
   );
 });
 
-// The captain's answer on the Login Items question: the job runs a signed Infinitary program, and
+// The captain's answer on the Login Items question: the job runs a signed HeyGM program, and
 // the goal's "takes no input": it runs only the script its root-owned definition names, with no
 // environment value of whoever started it.
 describe.skipIf(process.platform !== "darwin")("the automatic restart's program", () => {
@@ -290,7 +290,7 @@ describe.skipIf(process.platform !== "darwin")("the automatic restart's program"
   })();
 
   function run(args: string[]) {
-    const root = scratchDir("infinitary-fseventsd-helper-");
+    const root = scratchDir("heygm-fseventsd-helper-");
     const script = join(root, "job.sh");
     const seen = join(root, "seen");
     writeFileSync(script, `printf '%s|%s|%s' "$PATH" "\${JOB_SECRET-unset}" "$#" > ${seen}\n`);

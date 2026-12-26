@@ -35,7 +35,7 @@ import { starterFor } from "./starters";
  */
 
 /** The `$USER` the app runs as: the Keychain holds no Claude login under it. */
-export const NO_CLAUDE_LOGIN_USER = "infinitary-e2e-no-claude-login";
+export const NO_CLAUDE_LOGIN_USER = "heygm-e2e-no-claude-login";
 
 export const CLAUDE_SEAT_ACCOUNT = "acct_claude_seat";
 export const CODEX_SEAT_ACCOUNT = "acct_codex_seat";
@@ -137,7 +137,7 @@ function seedAccounts(userDataDir: string, withCodex: boolean, other?: OtherClau
  * when it is there, has room too - so it is the move a paused seat offers.
  */
 function writeQuotaFixture(now: number, codexPercent: number, other?: OtherClaudeSeat): string {
-  const dir = scratchDir("infinitary-quota-fixture-");
+  const dir = scratchDir("heygm-quota-fixture-");
   const HOUR = 3600 * 1000;
   const row = (provider: string, label: string, accountId: string, percent: number) => ({
     provider,
@@ -209,7 +209,7 @@ export type ClaudeSeatLaunch = Pick<
  */
 export async function launchClaudeSeat(options: ClaudeSeatLaunch): Promise<LaunchedApp> {
   const relaunch = options.userDataDir !== undefined;
-  const userDataDir = options.userDataDir ?? scratchDir("infinitary-e2e-");
+  const userDataDir = options.userDataDir ?? scratchDir("heygm-e2e-");
   if (!relaunch) seedAccounts(userDataDir, options.withCodex === true, options.otherClaude);
   const launched = await launchSignedInClaude(
     CLAUDE_SEAT_ACCOUNT,
@@ -244,7 +244,7 @@ export async function launchClaudeSeat(options: ClaudeSeatLaunch): Promise<Launc
       },
       env: {
         USER: NO_CLAUDE_LOGIN_USER,
-        INFINITARY_QUOTA_FIXTURE_DIR: writeQuotaFixture(
+        HEYGM_QUOTA_FIXTURE_DIR: writeQuotaFixture(
           Date.now(),
           options.codexPercent ?? 60,
           options.otherClaude,
@@ -257,7 +257,7 @@ export async function launchClaudeSeat(options: ClaudeSeatLaunch): Promise<Launc
   if (relaunch) return launched;
   // The captain's pick: nothing moves to Claude on its own.
   await launched.page.evaluate(
-    (model) => window.infinitary.settings.setFirstmateModel(model),
+    (model) => window.heygm.settings.setFirstmateModel(model),
     CLAUDE_SEAT_MODEL,
   );
   return launched;

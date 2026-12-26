@@ -58,7 +58,7 @@ export async function seedRowMoves(
     startPolicy: "on-request",
   });
   const missing = (on: string) =>
-    `Mac Studio cannot get ${done.key}'s work: its starting ref refs/infinitary/kept/525d77ca is missing on ${on}.`;
+    `Mac Studio cannot get ${done.key}'s work: its starting ref refs/heygm/kept/525d77ca is missing on ${on}.`;
   tasks.starts.returnStart(failed.id, { kind: "failed", reason: missing(HERE.this) });
   const read = (await board()).tasks;
   const startReason = read.find((task) => task.id === row.id)?.moves?.["start-task"]?.text;

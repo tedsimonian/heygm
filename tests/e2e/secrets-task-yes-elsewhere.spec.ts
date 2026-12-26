@@ -79,7 +79,7 @@ test("Allow for this task on a computer that runs work covers the task's later r
   const { app: launched, deviceId } = await homeAndComputer([taskYesElsewhere(f.cwd, ENTRY.ref)]);
   const { app, page, userDataDir } = launched;
   const evidence =
-    test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+    test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
   await resizeWindow(app, page, { width: 1280, height: 860 });
   // Trusted fixture entry only; the crewmate's command, the card and the runs stay real.
   const put = await app.evaluate(
@@ -94,8 +94,8 @@ test("Allow for this task on a computer that runs work covers the task's later r
   expect(put).toMatchObject({ saved: ENTRY.ref });
   const { repo } = await page.evaluate(
     async ({ path, device }) => {
-      const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-      await window.infinitary.devices.runsOn(result.repo.id, device);
+      const result = await window.heygm.repos.setup({ kind: "adopt", path, name: "website" });
+      await window.heygm.devices.runsOn(result.repo.id, device);
       return result;
     },
     { path: projectWithOrigin(), device: deviceId },

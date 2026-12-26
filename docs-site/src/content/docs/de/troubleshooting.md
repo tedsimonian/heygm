@@ -1,14 +1,14 @@
 ---
 title: Fehlerbehebung
-description: Häufige Probleme in Infinitary, die Worte, die die App für jedes zeigt, und was du tun kannst.
+description: Häufige Probleme in HeyGM, die Worte, die die App für jedes zeigt, und was du tun kannst.
 ---
 
-Jedes Problem unten beginnt mit den Worten, die Infinitary dir zeigt.
+Jedes Problem unten beginnt mit den Worten, die HeyGM dir zeigt.
 
-## Infinitary antwortet nicht {#infinitary-is-not-answering}
+## HeyGM antwortet nicht {#heygm-is-not-answering}
 
 Warte, solange der Schritt wechselt. Nach 30 Sekunden beim selben Schritt oder insgesamt 3 Minuten kannst du einen Neustart versuchen. Hilft das nicht, wähle „Hier starten“.
-Wenn das Fenster nach dem Start eine abgelehnte lokale Verbindung meldet, prüfe, ob deine Sicherheitssoftware lokale Verbindungen für Infinitary zulässt.
+Wenn das Fenster nach dem Start eine abgelehnte lokale Verbindung meldet, prüfe, ob deine Sicherheitssoftware lokale Verbindungen für HeyGM zulässt.
 
 „Details kopieren“ enthält bis zu 50 Zeilen aus run.log. „Problem melden“ öffnet einen Entwurf, den du mit einem GitHub-Konto prüfen und absenden kannst.
 Prüfe kopierte Protokolle vor dem Teilen auf private Angaben. Der öffentliche GitHub-Entwurf enthält kein Protokoll.
@@ -75,21 +75,21 @@ Bei einer Aufgabe, die selbst zusammenführt, oder wenn eine deiner dauerhaften 
 ## Ein anderer Computer ist außer Reichweite {#another-computer-is-out-of-reach}
 
 Ein Fenster auf einem anderen Computer sagt „Änderungen sind aus“, bis der andere Computer „wieder da ist. Er schläft vielleicht oder ist in einem anderen Netzwerk.“
-Oder: „Infinitary ist geschlossen auf“ diesem Computer.
+Oder: „HeyGM ist geschlossen auf“ diesem Computer.
 
-1. Weck den Computer auf, auf dem dein erster Offizier lebt, und öffne dort Infinitary.
+1. Weck den Computer auf, auf dem dein erster Offizier lebt, und öffne dort HeyGM.
 2. Bring beide Computer ins selbe Netzwerk oder ins selbe private Netzwerk.
 3. Drück in Einstellungen → **Geräte** auf seiner Zeile **Erneut versuchen**.
 
 Wenn ein Computer, den du über seine Adresse hinzugefügt hast, eine neue Adresse hat, öffne sein Menü, die drei Punkte in seiner Zeile, und wähl **Adresse ändern**.
-Auf einem Mac kann macOS Infinitary vom lokalen Netzwerk fernhalten, bis jemand an diesem Mac es erlaubt.
+Auf einem Mac kann macOS HeyGM vom lokalen Netzwerk fernhalten, bis jemand an diesem Mac es erlaubt.
 Seine Zeile bietet dann stattdessen **Über seine Adresse hinzufügen** an.
 Siehe [Deine anderen Computer](/de/your-other-computers/).
 
 ## Ein Computer steht zweimal in der Liste {#a-computer-is-listed-twice}
 
 Einstellungen → **Geräte** zeigt denselben Namen zweimal: eine Zeile in Reichweite und eine außer Reichweite, auf der noch Aufgaben liegen.
-Das passiert, wenn sich ein Computer, der Arbeit ausführt, erneut verbindet, nachdem seine gespeicherte Arbeit gelöscht oder Infinitary dort neu installiert wurde.
+Das passiert, wenn sich ein Computer, der Arbeit ausführt, erneut verbindet, nachdem seine gespeicherte Arbeit gelöscht oder HeyGM dort neu installiert wurde.
 Die Zeile in Reichweite sagt „Ein früherer Eintrag mit diesem Namen und Benutzer ist außer Reichweite“.
 
 1. Drück in der Zeile in Reichweite **Seine Aufgaben hier weiterführen**.
@@ -104,48 +104,48 @@ Siehe [Was deine gespeicherte Arbeit löscht](/de/update-and-remove/#what-delete
 ## Das Fenster antwortet nicht mehr {#the-window-stops-answering}
 
 Warte zuerst einen Moment.
-Wenn es hängen bleibt, beende Infinitary und öffne es erneut.
+Wenn es hängen bleibt, beende HeyGM und öffne es erneut.
 Nachrichten, die dein erster Offizier oder ein Crewmitglied noch nicht erledigt hatte, werden beim Öffnen wieder aufgenommen.
 
-## Infinitary konnte nicht starten {#infinitary-could-not-start}
+## HeyGM konnte nicht starten {#heygm-could-not-start}
 
-Nach zwei Starts, die endeten, bevor Infinitary fertig gestartet war, zeigt es einen Bildschirm mit dem Titel „Infinitary konnte nicht starten“.
+Nach zwei Starts, die endeten, bevor HeyGM fertig gestartet war, zeigt es einen Bildschirm mit dem Titel „HeyGM konnte nicht starten“.
 Der Bildschirm sagt: „Es wurde zweimal beendet, bevor es fertig gestartet war. Deine gespeicherte Arbeit wurde nicht verändert.“
 
-- **Erneut versuchen** startet Infinitary noch einmal.
-- **Infinitary zurücksetzen** fängt wie frisch installiert neu an.
+- **Erneut versuchen** startet HeyGM noch einmal.
+- **HeyGM zurücksetzen** fängt wie frisch installiert neu an.
   Es fragt zuerst, mit **Alles behalten** zum Zurückgehen, und dein Computer bestätigt dann, dass du es bist.
-  Es löscht alles, was Infinitary auf dem Computer aufbewahrt, den du gerade nutzt, während Projekte in deinen eigenen Ordnern jede Datei und jeden Commit behalten.
-- **Beenden** schließt den Bildschirm, der beim nächsten Start von Infinitary wieder erscheint.
+  Es löscht alles, was HeyGM auf dem Computer aufbewahrt, den du gerade nutzt, während Projekte in deinen eigenen Ordnern jede Datei und jeden Commit behalten.
+- **Beenden** schließt den Bildschirm, der beim nächsten Start von HeyGM wieder erscheint.
 
-Auch die Bildschirme, die Infinitary zeigt, wenn es deine gespeicherte Arbeit nicht öffnen kann, bieten **Infinitary zurücksetzen** an.
-Siehe [Infinitary zurücksetzen](/de/update-and-remove/#reset-infinitary) dazu, was ein Zurücksetzen löscht.
+Auch die Bildschirme, die HeyGM zeigt, wenn es deine gespeicherte Arbeit nicht öffnen kann, bieten **HeyGM zurücksetzen** an.
+Siehe [HeyGM zurücksetzen](/de/update-and-remove/#reset-heygm) dazu, was ein Zurücksetzen löscht.
 
 ### Aus einem Terminal zurücksetzen {#reset-from-a-terminal}
 
-Wenn sich gar kein Fenster öffnet, beende Infinitary und führ das in einem Terminal aus:
+Wenn sich gar kein Fenster öffnet, beende HeyGM und führ das in einem Terminal aus:
 
 ```sh
-infinitary reset
+heygm reset
 ```
 
-Auf einem Mac tippst du `/Applications/Infinitary.app/Contents/MacOS/Infinitary` statt `infinitary`, und bei einem AppImage den Pfad der Datei.
-Dein Computer bestätigt, dass du es bist, und der Befehl antwortet: „Infinitary ist zurückgesetzt. Beim nächsten Mal öffnet es sich mit dem Willkommensbildschirm.“
-Solange Infinitary auf dem Computer geöffnet ist oder wenn du nicht bestätigst, sagt der Befehl, dass nichts zurückgesetzt wurde.
+Auf einem Mac tippst du `/Applications/HeyGM.app/Contents/MacOS/HeyGM` statt `heygm`, und bei einem AppImage den Pfad der Datei.
+Dein Computer bestätigt, dass du es bist, und der Befehl antwortet: „HeyGM ist zurückgesetzt. Beim nächsten Mal öffnet es sich mit dem Willkommensbildschirm.“
+Solange HeyGM auf dem Computer geöffnet ist oder wenn du nicht bestätigst, sagt der Befehl, dass nichts zurückgesetzt wurde.
 
 ## macOS fragt nach Daten anderer Apps {#macos-asks-about-other-apps-data}
 
-macOS fragt vielleicht: „Infinitary möchte auf Daten anderer Apps zugreifen.“
+macOS fragt vielleicht: „HeyGM möchte auf Daten anderer Apps zugreifen.“
 Das passiert, wenn die Suche eines Crewmitglieds Dateien erreicht, die eine andere App verwaltet.
-Die Arbeit von Infinitary braucht sie selten, deshalb ist **Nicht erlauben** meist in Ordnung.
+Die Arbeit von HeyGM braucht sie selten, deshalb ist **Nicht erlauben** meist in Ordnung.
 Das Protokoll der Aufgabe sagt „Wartet auf macOS“, bis du antwortest, und die Suche geht dann weiter.
 
 ## Claude Code fehlt {#claude-code-is-missing}
 
 Um ein Claude-Abo zu nutzen, installiere zuerst Claude Code auf diesem Computer.
-Ohne es sagt Infinitary: „Claude Code ist auf diesem Computer nicht installiert. Installiere es, um Claude hier zu nutzen.“
+Ohne es sagt HeyGM: „Claude Code ist auf diesem Computer nicht installiert. Installiere es, um Claude hier zu nutzen.“
 Wenn deines zu alt ist, nennt es die nötige Version und sagt, du sollst `claude update` ausführen.
-Auf einem anderen Computer meldet sich Claude Code dort selbst an: Melde dich dort einmal bei ihm an, und Infinitary nutzt diese Anmeldung.
+Auf einem anderen Computer meldet sich Claude Code dort selbst an: Melde dich dort einmal bei ihm an, und HeyGM nutzt diese Anmeldung.
 
 ## Immer noch festgefahren {#still-stuck}
 

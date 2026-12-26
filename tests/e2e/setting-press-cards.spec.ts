@@ -41,14 +41,14 @@ async function ask(page: Page, action: ActionName, value: unknown, title: string
 const press = (card: ReturnType<typeof shownCard>, name: string) =>
   pressKey(card.getByRole("button", { name, exact: true }), "Enter");
 const feed = async (page: Page) =>
-  (await page.evaluate(() => window.infinitary.feed.recent())).map((line) => line.text);
+  (await page.evaluate(() => window.heygm.feed.recent())).map((line) => line.text);
 
 test("the scheduler's card says a run waits, and the press turns it off and starts the run", async () => {
   test.setTimeout(120_000);
   const run = await launchApp({
     scenarios: [loadRun],
     withMockProvider: true,
-    env: { INFINITARY_DEVICE_NAME: "MacBook Pro" },
+    env: { HEYGM_DEVICE_NAME: "MacBook Pro" },
   });
   let work: string | undefined;
   try {
@@ -64,10 +64,10 @@ test("the scheduler's card says a run waits, and the press turns it off and star
     const key = await taskKey(page, LOAD_RUN_MARKER);
     const home = async () =>
       (
-        await page.evaluate(() => window.infinitary.plugins.read("computers.resources", {}))
+        await page.evaluate(() => window.heygm.plugins.read("computers.resources", {}))
       ).computers.find((computer) => computer.computerId === null)?.load;
     await expect.poll(async () => (await home())?.runs[0]?.state).toBe("waiting");
-    const { tasks } = await page.evaluate(() => window.infinitary.tasks.board());
+    const { tasks } = await page.evaluate(() => window.heygm.tasks.board());
     const task = tasks.find((each) => each.key === key);
     work = readSavedData(
       run.userDataDir,
@@ -106,17 +106,14 @@ test("a computer's switch and its copy change on the press, from this window, an
   try {
     run = await launchApp({
       withMockProvider: true,
-      env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" },
+      env: { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" },
     });
     const { page } = run;
     const addComputer = async (kind: "work" | "mac", name: string) => {
-      const link = await page.evaluate(
-        (as) => window.infinitary.devices.invite({ kind: as }),
-        kind,
-      );
+      const link = await page.evaluate((as) => window.heygm.devices.invite({ kind: as }), kind);
       const joined = await joinHome({
         text: link.link,
-        dataDir: scratchDir("infinitary-setting-press-joined-"),
+        dataDir: scratchDir("heygm-setting-press-joined-"),
         io: { say: () => {}, ask: async () => "yes" },
         device: { name, user: BUILDER },
         timeoutMs: 5_000,
@@ -127,11 +124,9 @@ test("a computer's switch and its copy change on the press, from this window, an
     const { deviceId } = await addComputer("work", "Mac mini");
     const device = "Mac mini";
     const mini = async () =>
-      (await page.evaluate(() => window.infinitary.devices.list())).find(
-        (each) => each.id === deviceId,
-      );
+      (await page.evaluate(() => window.heygm.devices.list())).find((each) => each.id === deviceId);
     const copies = async () =>
-      (await page.evaluate(() => window.infinitary.devices.standby.list())).standbys.map(
+      (await page.evaluate(() => window.heygm.devices.standby.list())).standbys.map(
         (copy) => copy.deviceId,
       );
 
@@ -160,7 +155,7 @@ test("a computer's switch and its copy change on the press, from this window, an
 
     await test.step("another computer's window and a phone press it, and an older window is told where to", async () => {
       const grant = await addComputer("mac", "MacBook Air");
-      const link = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+      const link = await page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
       const phoneGrant = await claimLink(link.link, {
         kind: "mac",
         name: "Test iPhone",

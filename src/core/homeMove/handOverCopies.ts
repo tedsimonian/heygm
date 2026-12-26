@@ -35,7 +35,7 @@ async function readCopy(copy: string): Promise<Reading> {
   const branch = await git(copy, ["symbolic-ref", "--quiet", "--short", "HEAD"]).catch(() => "");
   const gitDir = await git(copy, ["rev-parse", "--absolute-git-dir"]);
   const index = join(gitDir, "index");
-  const scratch = join(gitDir, `infinitary-hand-over-index-${process.pid}`);
+  const scratch = join(gitDir, `heygm-hand-over-index-${process.pid}`);
   try {
     if (existsSync(index)) copyFileSync(index, scratch);
     const env = { GIT_INDEX_FILE: scratch };
@@ -123,8 +123,8 @@ async function carryObjects(
     }
   }
   // git leaves the temporary refs' folder behind once they go, so it is noted as a folder made.
-  journal.folder(join(gitDir, "refs", "infinitary-hand-over"));
-  const temporary = `refs/infinitary-hand-over/${task}`;
+  journal.folder(join(gitDir, "refs", "heygm-hand-over"));
+  const temporary = `refs/heygm-hand-over/${task}`;
   for (const [name, object] of [
     ["head", reading.head],
     ["index", reading.indexTree],
@@ -150,7 +150,7 @@ async function carrySettings(
   journal: HandOverJournal,
 ): Promise<void> {
   if (!branch) return;
-  const sections = [`branch.${branch}`, `remote.infinitary-${branch}`];
+  const sections = [`branch.${branch}`, `remote.heygm-${branch}`];
   const lines: [string, string][] = [];
   for (const section of sections) {
     const pattern = `^${section.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}\\.`;

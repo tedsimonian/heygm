@@ -15,7 +15,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // branch, so main's commits newer than this folder's last fetch are never
 // counted as the change's own.
 it("reads a version built on a newer main than the folder last fetched as the same change", async () => {
-  const workspace = new WorkspaceService(appPathsFor(scratchDir("infinitary-change-reading-")));
+  const workspace = new WorkspaceService(appPathsFor(scratchDir("heygm-change-reading-")));
   const origin = scratchDir("change-reading-origin-");
   await git(origin, ["init", "-q", "--bare", "-b", "main"]);
   const writer = scratchDir("change-reading-writer-");

@@ -303,7 +303,7 @@ export const POLICY_STABLE = "policy-stable";
  * An update's refusal on a computer whose own policy asks its person for a
  * yes before another device drives it (docs/managed-policy.md, "A yes on this
  * computer"): `waiting` while that person has not answered, `refused` after
- * their Not now, and `no-run` while no Infinitary runs there to ask them. A
+ * their Not now, and `no-run` while no HeyGM runs there to ask them. A
  * home from before reads each as any other failed update.
  */
 export const LOCAL_YES_WAITING = "local-yes-waiting";
@@ -450,7 +450,7 @@ export const packageUpdateAddressQuestionSchema = z.strictObject({
    */
   line: z.string().min(1).max(2048).optional(),
   /**
-   * `line` is a guess at Infinitary's Ubuntu package, for a computer whose
+   * `line` is a guess at HeyGM's Ubuntu package, for a computer whose
    * hello names no package kind (`DeviceView.packageLineUbuntu`). Sent
    * beside `line` alone, so the two are always shown together.
    */
@@ -497,7 +497,7 @@ export type RemoteLoginDoing = z.infer<typeof remoteLoginDoingSchema>;
  * key before any sign-in, at the port the person's SSH settings resolve
  * (`answered` when something took the connection there and sent no key,
  * false when nothing did, absent when this computer cannot tell); signing in
- * after the key was read; or sending Infinitary after the sign-in.
+ * after the key was read; or sending HeyGM after the sign-in.
  */
 export type RemoteLoginReach =
   | { step: "key"; port: number; answered?: boolean }
@@ -959,7 +959,7 @@ export const remoteLoginSaid = {
       computer,
     }),
   /**
-   * What stopped an add or update before Infinitary started there: two
+   * What stopped an add or update before HeyGM started there: two
    * minutes with nothing moving (`inactive`), or its time limit (`timeout`),
    * never what SSH answered once it was stopped.
    */

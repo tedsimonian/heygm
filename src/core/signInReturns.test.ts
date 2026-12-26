@@ -29,9 +29,9 @@ async function waitingSignIn(returns: SignInReturns) {
   const setup = googleSetup({
     packaged: false,
     env: {
-      INFINITARY_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
-      INFINITARY_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
-      INFINITARY_GOOGLE_URL: google.base,
+      HEYGM_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
+      HEYGM_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
+      HEYGM_GOOGLE_URL: google.base,
     },
   });
   if (!setup.client) throw new Error("a run that names a client has one");

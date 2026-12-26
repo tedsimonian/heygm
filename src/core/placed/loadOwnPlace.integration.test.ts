@@ -15,8 +15,8 @@ import { LoadLine } from "./loadLine";
 vi.setConfig({ testTimeout: 35_000 });
 
 // INF-11058 fix 4, the captain's pick "wrapping never delays a command placing itself":
-// a project lists in its .infinitary/settings.json the commands that take their own place
-// in the line, and infinitary-load-axi run starts a listed command at once, with no hold.
+// a project lists in its .heygm/settings.json the commands that take their own place
+// in the line, and heygm-load-axi run starts a listed command at once, with no hold.
 // Fixture: the real native wrapper, task channel, command process and line, in a working
 // copy whose settings file lists one of its scripts as a project lists its own checks; the
 // recorded ordinary-use Mac reading (loadLine.integration.test.ts) for capacity.
@@ -38,7 +38,7 @@ const busy: ResourceObservation = {
 };
 const stillClock = () => 0;
 const bin = resolve(__dirname, "../../../resources/axi-bin");
-const launcher = join(bin, "infinitary-load-axi");
+const launcher = join(bin, "heygm-load-axi");
 let entry: string;
 const stops: (() => unknown)[] = [];
 beforeAll(async () => {
@@ -49,16 +49,16 @@ afterEach(async () => {
 });
 
 /** A script that says which hold it runs under, then ends with its own status. */
-const PLACES_ITSELF = 'printf "placing with hold %s\\n" "$INFINITARY_LOAD_HOLD"\nexit 5\n';
+const PLACES_ITSELF = 'printf "placing with hold %s\\n" "$HEYGM_LOAD_HOLD"\nexit 5\n';
 
 async function setup(settings: object | undefined) {
-  const dir = scratchDir("infinitary-load-own-place-");
+  const dir = scratchDir("heygm-load-own-place-");
   mkdirSync(join(dir, ".git"));
   mkdirSync(join(dir, "scripts"));
   writeFileSync(join(dir, "scripts", "check.sh"), PLACES_ITSELF);
   if (settings) {
-    mkdirSync(join(dir, ".infinitary"));
-    writeFileSync(join(dir, ".infinitary", "settings.json"), JSON.stringify(settings));
+    mkdirSync(join(dir, ".heygm"));
+    writeFileSync(join(dir, ".heygm", "settings.json"), JSON.stringify(settings));
   }
   const line = new LoadLine({
     stateFile: join(dir, "load.json"),

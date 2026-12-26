@@ -105,7 +105,7 @@ describe("the code checks' watch", () => {
     };
     await watch({
       github,
-      context: { repo: { owner: "infinitary-labs", repo: "infinitary" }, runId: 43188445742 },
+      context: { repo: { owner: "tedsimonian", repo: "heygm" }, runId: 43188445742 },
       core: {
         setOutput: (name: string, value: string) => {
           outputs[name] = value;
@@ -213,7 +213,7 @@ async function watchRun(run: BatchJob[], from: string) {
   };
   await watch({
     github,
-    context: { repo: { owner: "infinitary-labs", repo: "infinitary" }, runId: 1 },
+    context: { repo: { owner: "tedsimonian", repo: "heygm" }, runId: 1 },
     core: {
       setOutput: (name: string, value: string) => {
         outputs[name] = value;
@@ -429,7 +429,7 @@ type Job = {
   steps?: { name?: string; uses?: string; run?: string; with?: Record<string, string> }[];
 };
 const jobsOf = (file: string) =>
-  (loadYamlFile(`.github/workflows/${file}`) as { jobs: Record<string, Job> }).jobs;
+  (loadYamlFile(`.github/upstream-workflows/${file}`) as { jobs: Record<string, Job> }).jobs;
 const github = { run_id: "43188445742", run_attempt: "1" };
 const lead = `batch-stop-${github.run_id}-${github.run_attempt}-`;
 
@@ -487,11 +487,11 @@ describe("batch-checks.yml stops at a failed code check", () => {
 
   it("stops every sweep and Windows job on failed code checks, and only Mac and Windows jobs on a failed confirm", () => {
     const sweep = jobs.sweep!;
-    expect(sweep.uses).toBe("./.github/workflows/verify.yml");
+    expect(sweep.uses).toBe("./.github/upstream-workflows/verify.yml");
     const verify = jobsOf("verify.yml");
     const sweepInputs = { trigger: "Merge batch", ...sweep.with } as Record<string, unknown>;
     const journeys = verify["linux-e2e"]!;
-    expect(journeys.uses).toBe("./.github/workflows/source-journeys.yml");
+    expect(journeys.uses).toBe("./.github/upstream-workflows/source-journeys.yml");
     const macLaneGroups = groups(verify.lane!, sweepInputs).filter(
       (group) => group !== `${lead}verify-lane-linux-checks`,
     );
@@ -518,7 +518,7 @@ describe("batch-checks.yml stops at a failed code check", () => {
     ];
     const sweepGroups = [...groups(verify.lane!, sweepInputs), ...linuxGroups];
     // The Windows check, when the batch reaches it, stops with the sweep.
-    expect(jobs.windows!.uses).toBe("./.github/workflows/windows.yml");
+    expect(jobs.windows!.uses).toBe("./.github/upstream-workflows/windows.yml");
     const windows = jobsOf("windows.yml");
     // The check is a job for each journey, each in a group of its own.
     const windowsGroups = [
@@ -692,7 +692,7 @@ describe("batch-checks.yml stops at a failed code check", () => {
         },
         paginate: async () => watchedAt(run1790, "2026-11-19T05:40:00Z"),
       },
-      { repo: { owner: "infinitary-labs", repo: "infinitary-apps" }, runId: 1 },
+      { repo: { owner: "tedsimonian", repo: "heygm-apps" }, runId: 1 },
       {
         setOutput: (name: string, value: string) => {
           steps[name] = value;

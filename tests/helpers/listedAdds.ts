@@ -40,7 +40,7 @@ export function itemFiles(
 
 /** An author's repository on disk, each `commit` replacing one item's whole folder. */
 export function authorDesk() {
-  const dir = scratchDir("infinitary-listed-desk-");
+  const dir = scratchDir("heygm-listed-desk-");
   const git = (...args: string[]) =>
     execFileSync(
       "git",
@@ -118,7 +118,7 @@ export async function listedHarness(dir: string, options: { policy?: () => Manag
       return { ...got, identity: address };
     },
     listings: new ListingIndex({
-      file: join(scratchDir("infinitary-listings-"), "listings.json"),
+      file: join(scratchDir("heygm-listings-"), "listings.json"),
       now: () => state.now,
       fetchImpl: async () => {
         if (state.index === null) throw new TypeError("fetch failed");

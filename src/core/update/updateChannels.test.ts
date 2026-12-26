@@ -5,7 +5,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   buildUpdateTarget,
   FIRSTMATE_TAP,
-  INFINITARY_TAP,
+  HEYGM_TAP,
   parseUpdateTargets,
   readUpdateChannelMarker,
   resolveUpdateChannel,
@@ -17,7 +17,7 @@ import {
 function target(version: string, sha = "a"): UpdateTarget {
   return buildUpdateTarget({
     version,
-    assetName: `Infinitary-${version}-universal.zip`,
+    assetName: `HeyGM-${version}-universal.zip`,
     sha256: sha.repeat(64),
     sourceCommit: "c".repeat(40),
   });
@@ -62,15 +62,15 @@ describe("the installed subscription", () => {
   // INF-1913: an explicit tap/cask lets Homebrew trust an older installation's
   // selected cask, without trusting the rest of either public tap.
   it("names each channel's own tap and cask in its upgrade command", () => {
-    for (const tap of [INFINITARY_TAP, FIRSTMATE_TAP]) {
+    for (const tap of [HEYGM_TAP, FIRSTMATE_TAP]) {
       for (const channel of ["stable", "alpha"] as const) {
         expect(upgradeCommandFor(channel, tap)).toBe(
           `brew update && brew upgrade --cask ${tap.tap}/${tap.caskTokens[channel]}`,
         );
       }
     }
-    expect(upgradeCommandFor("stable")).toBe(upgradeCommandFor("stable", INFINITARY_TAP));
-    expect(upgradeCommandFor("alpha")).toBe(upgradeCommandFor("alpha", INFINITARY_TAP));
+    expect(upgradeCommandFor("stable")).toBe(upgradeCommandFor("stable", HEYGM_TAP));
+    expect(upgradeCommandFor("alpha")).toBe(upgradeCommandFor("alpha", HEYGM_TAP));
   });
 });
 
@@ -80,9 +80,9 @@ describe("the published update targets", () => {
     expect(parseUpdateTargets(alphaArtifact)).toEqual(alphaArtifact);
     expect(target("0.1.26-alpha.43")).toMatchObject({
       releaseUrl:
-        "https://github.com/infinitary-labs/homebrew-tap/releases/tag/infinitary-alpha-v0.1.26-alpha.43",
+        "https://github.com/tedsimonian/homebrew-tap/releases/tag/heygm-alpha-v0.1.26-alpha.43",
       downloadUrl:
-        "https://github.com/infinitary-labs/homebrew-tap/releases/download/infinitary-alpha-v0.1.26-alpha.43/Infinitary-0.1.26-alpha.43-universal.zip",
+        "https://github.com/tedsimonian/homebrew-tap/releases/download/heygm-alpha-v0.1.26-alpha.43/HeyGM-0.1.26-alpha.43-universal.zip",
     });
     const handedOn = {
       schemaVersion: 1,
@@ -115,14 +115,14 @@ describe("the published update targets", () => {
           stable: {
             ...stable,
             downloadUrl:
-              "https://github.com/infinitary-labs/infinitary/releases/download/v0.1.25/Infinitary-0.1.25-universal.zip",
+              "https://github.com/tedsimonian/heygm/releases/download/v0.1.25/HeyGM-0.1.25-universal.zip",
           },
         },
       },
       {
         schemaVersion: 1,
         targets: {
-          stable: { ...stable, releaseUrl: "https://example.com/infinitary-v0.1.25" },
+          stable: { ...stable, releaseUrl: "https://example.com/heygm-v0.1.25" },
         },
       },
       {
@@ -144,7 +144,7 @@ describe("the published update targets", () => {
           alpha: {
             ...stable,
             releaseUrl:
-              "https://github.com/infinitary-labs/homebrew-tap/releases/tag/infinitary-alpha-v0.1.25",
+              "https://github.com/tedsimonian/homebrew-tap/releases/tag/heygm-alpha-v0.1.25",
           },
         },
       },

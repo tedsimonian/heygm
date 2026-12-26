@@ -22,9 +22,9 @@ function input(overrides: Partial<UserDataInput> = {}): UserDataInput {
   };
 }
 
-const releasePackageJson = () => JSON.stringify({ name: "infinitary", version: "0.1.1" });
+const releasePackageJson = () => JSON.stringify({ name: "heygm", version: "0.1.1" });
 const devBundlePackageJson = () =>
-  JSON.stringify({ name: "infinitary", version: "0.1.1", infinitaryBuildFlavor: "dev" });
+  JSON.stringify({ name: "heygm", version: "0.1.1", heygmBuildFlavor: "dev" });
 
 describe("chooseUserDataDir", () => {
   // The captain's ask on INF-5635's plan: pnpm dev opens the person's own saved data.
@@ -32,14 +32,14 @@ describe("chooseUserDataDir", () => {
     expect(chooseUserDataDir(input())).toEqual({
       kind: "flavor",
       flavor: "release",
-      dir: `${appData}/infinitary`,
+      dir: `${appData}/heygm`,
     });
   });
 
   it("opens the dev folder in the local dev bundle", () => {
     expect(
       chooseUserDataDir(input({ packaged: true, readAppPackageJson: devBundlePackageJson })),
-    ).toEqual({ kind: "flavor", flavor: "dev", dir: `${appData}/infinitary-dev` });
+    ).toEqual({ kind: "flavor", flavor: "dev", dir: `${appData}/heygm-dev` });
     // Stamped under Firstmate 3000's older key, it is still the dev bundle.
     const older = () =>
       JSON.stringify({ name: "firstmate-3000", version: "0.1.1", fm3000BuildFlavor: "dev" });
@@ -48,10 +48,10 @@ describe("chooseUserDataDir", () => {
     });
   });
 
-  it("opens the release's own folder, Infinitary's", () => {
+  it("opens the release's own folder, HeyGM's", () => {
     expect(
       chooseUserDataDir(input({ packaged: true, readAppPackageJson: releasePackageJson })),
-    ).toEqual({ kind: "flavor", flavor: "release", dir: `${appData}/infinitary` });
+    ).toEqual({ kind: "flavor", flavor: "release", dir: `${appData}/heygm` });
   });
 
   it("reads an unreadable or foreign package.json as the release", () => {
@@ -60,19 +60,19 @@ describe("chooseUserDataDir", () => {
         throw new Error("ENOENT");
       },
       () => "not json",
-      () => JSON.stringify({ infinitaryBuildFlavor: "something-else" }),
+      () => JSON.stringify({ heygmBuildFlavor: "something-else" }),
     ]) {
       expect(chooseUserDataDir(input({ packaged: true, readAppPackageJson }))).toMatchObject({
         flavor: "release",
-        dir: `${appData}/infinitary`,
+        dir: `${appData}/heygm`,
       });
     }
   });
 
-  it("lets INFINITARY_USER_DATA_DIR win on an unpackaged run", () => {
+  it("lets HEYGM_USER_DATA_DIR win on an unpackaged run", () => {
     expect(
       chooseUserDataDir(
-        input({ env: { INFINITARY_USER_DATA_DIR: " /tmp/e2e " }, hasUserDataDirSwitch: true }),
+        input({ env: { HEYGM_USER_DATA_DIR: " /tmp/e2e " }, hasUserDataDirSwitch: true }),
       ),
     ).toEqual({ kind: "isolated", dir: "/tmp/e2e" });
   });
@@ -111,9 +111,7 @@ describe("chooseUserDataDir", () => {
   });
 
   it("never lets a packaged build stand in another spelling's folders", () => {
-    expect(folderSpellingFor({ packaged: true, env: { INFINITARY_FOLDER_SPELLING: "fm" } })).toBe(
-      "inf",
-    );
+    expect(folderSpellingFor({ packaged: true, env: { HEYGM_FOLDER_SPELLING: "fm" } })).toBe("inf");
     expect(folderSpellingFor({ packaged: false, env: { FM3000_FOLDER_SPELLING: "x" } })).toBe(
       "inf",
     );
@@ -160,8 +158,8 @@ describe("sourceRunIsolated", () => {
 
   it("reads a named data folder, work folder, switch or test folder as isolated", () => {
     for (const env of [
-      { INFINITARY_USER_DATA_DIR: "/tmp/scratch" },
-      { INFINITARY_HELPER_DATA_DIR: "/tmp/work" },
+      { HEYGM_USER_DATA_DIR: "/tmp/scratch" },
+      { HEYGM_HELPER_DATA_DIR: "/tmp/work" },
     ])
       expect(sourceRunIsolated({ env, hasUserDataDirSwitch: false })).toBe(true);
     expect(sourceRunIsolated({ env: {}, hasUserDataDirSwitch: true })).toBe(true);
@@ -172,7 +170,7 @@ describe("sourceRunIsolated", () => {
 
   it("reads a blank setting as not set", () => {
     expect(
-      sourceRunIsolated({ env: { INFINITARY_USER_DATA_DIR: "  " }, hasUserDataDirSwitch: false }),
+      sourceRunIsolated({ env: { HEYGM_USER_DATA_DIR: "  " }, hasUserDataDirSwitch: false }),
     ).toBe(false);
   });
 });

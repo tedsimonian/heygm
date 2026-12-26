@@ -16,7 +16,7 @@ const asking = new Set<Notification>();
  * question waits. Answers null where none can be drawn: a run a test
  * isolated, a computer with no notifications, or a Linux desktop without
  * `notify-send`. A development or test run may stand it in
- * (`INFINITARY_NOTIFICATIONS_STAND_IN=1`).
+ * (`HEYGM_NOTIFICATIONS_STAND_IN=1`).
  */
 export function askNotification(options: {
   isolated: boolean;
@@ -65,7 +65,7 @@ function askOnLinux(asked: AskedNotification): { close: () => void } | null {
   const child = execFile(
     "notify-send",
     [
-      "--app-name=Infinitary",
+      "--app-name=HeyGM",
       "--wait",
       ...asked.actions.map((text, index) => `--action=${names[index]}=${text}`),
       asked.title,

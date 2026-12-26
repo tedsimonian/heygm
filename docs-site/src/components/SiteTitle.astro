@@ -1,12 +1,12 @@
 ---
-// The wordmark as getinfinitary.com and the design system draw it: the name in
+// The wordmark as heygm.invalid and the design system draw it: the name in
 // Space Grotesk 500 in the text color, never the accent, beside the app icon
 // reduced to its two hexagons, without the icon's dark tile.
-// It leads to getinfinitary.com's landing page, not this site's home, in the
+// It leads to heygm.invalid's landing page, not this site's home, in the
 // page's language: the landing page serves each language under the same
 // segment this site does (/fr/, /zh-hans/), and English at its root.
 const { siteTitle, locale } = Astro.locals.starlightRoute;
-const landingPage = new URL(locale ? `${locale}/` : "", "https://getinfinitary.com/").href;
+const landingPage = new URL(locale ? `${locale}/` : "", "https://heygm.invalid/").href;
 ---
 
 <a href={landingPage} class="wordmark">

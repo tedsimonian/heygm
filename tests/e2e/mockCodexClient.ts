@@ -5,7 +5,7 @@ import { join } from "node:path";
  * @journey-area src/core/codex/
  *
  * A stand-in for the Codex CLI the person installed (docs/codex-client.md),
- * for e2e: a script the app finds through `INFINITARY_CODEX_CLI`, which
+ * for e2e: a script the app finds through `HEYGM_CODEX_CLI`, which
  * answers `--version` and runs a stand-in app-server on standard input and
  * output, in the shapes Codex CLI 0.155.1's own protocol bindings name. A
  * real one would spend a saved reset of a real account.
@@ -29,7 +29,7 @@ export type MockCodexOptions = {
 };
 
 export type MockCodex = {
-  /** The script, for `INFINITARY_CODEX_CLI`. */
+  /** The script, for `HEYGM_CODEX_CLI`. */
   path: string;
   /** Every request the stand-in heard, across its processes, in order. */
   requests: () => { method: string; params?: Record<string, unknown> }[];
@@ -74,7 +74,7 @@ lines.on("line", (line) => {
   const signedIn = existsSync(authFile);
   switch (message.method) {
     case "initialize":
-      return answer(id, { userAgent: "infinitary/" + settings.version, codexHome: home });
+      return answer(id, { userAgent: "heygm/" + settings.version, codexHome: home });
     case "initialized":
       return;
     case "account/read":

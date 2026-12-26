@@ -5,7 +5,7 @@ import { ElementType, parseDocument } from "htmlparser2";
  * The "How to get it" part of an ask to keep a secret (docs/secrets.md,
  * "Asking to keep a secret"; INF-5516's plan with the captain's write-in):
  * an HTML fragment the asker designs, such as numbered steps, a table of
- * scopes or a folded section, drawn on Infinitary's own card. The asker
+ * scopes or a folded section, drawn on HeyGM's own card. The asker
  * chooses its shape; the host only checks closed facts about it and draws
  * it again from its parsed elements, never the asker's own string:
  *

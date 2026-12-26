@@ -10,9 +10,9 @@ import { scratchDir } from "./helpers/scratchDirs";
 // seconds suffices.
 test("the stand-in Mac shows its reading note again after the captain read it, as a new note", async () => {
   vi.stubEnv("PI_OFFLINE", "1");
-  for (const name of ["INFINITARY_CONNECTION_LOOPBACK_PORT", "INFINITARY_DNS_SD"])
+  for (const name of ["HEYGM_CONNECTION_LOOPBACK_PORT", "HEYGM_DNS_SD"])
     vi.stubEnv(name, process.env[name]);
-  const home = await startPhoneHome(scratchDir("infinitary-phone-reading-"));
+  const home = await startPhoneHome(scratchDir("heygm-phone-reading-"));
   try {
     const state = async () => {
       const response = await fetch(`${home.url}/state`);

@@ -97,7 +97,7 @@ describe("a task-restart case's working copy", () => {
         BASE,
       ]);
       const shell = (command: string) =>
-        spawnSync(join(folders.bin, "infinitary-crew-shell"), ["-c", command], {
+        spawnSync(join(folders.bin, "heygm-crew-shell"), ["-c", command], {
           cwd: folders.copy,
           encoding: "utf8",
           env: { PATH: `${folders.bin}:/usr/bin:/bin`, CLAUDE_CODE_SHELL: "/bin/bash" },
@@ -217,7 +217,7 @@ describe("a task-restart sheet under its own case limits", () => {
       factory: async (role: AccountModel, _dir: string, clock: Ticker, folder?: string) =>
         claudeConnection(role, folder!, clock, () => ({
           ...workspaceClaudeEnv({ HOME: home, CFFIXED_USER_HOME: home, PATH: process.env.PATH }),
-          INFINITARY_CLAUDE_CLI: stub,
+          HEYGM_CLAUDE_CLI: stub,
         })),
     };
     const dry = await runEvaluation(opts, deps);
@@ -315,7 +315,7 @@ async function runWaitingCase(waiting: (finished: string) => void) {
     factory: async (role: AccountModel, _dir: string, clock: Ticker, folder?: string) => {
       const connection = claudeConnection(role, folder!, clock, () => ({
         ...workspaceClaudeEnv({ HOME: home, CFFIXED_USER_HOME: home, PATH: process.env.PATH }),
-        INFINITARY_CLAUDE_CLI: stub,
+        HEYGM_CLAUDE_CLI: stub,
       }));
       const { factory, stop } = connection;
       const open: typeof factory.open = async (spec) => {

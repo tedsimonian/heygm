@@ -24,7 +24,7 @@ type Census = {
   planning: boolean;
 };
 
-const CENSUS = Symbol.for("infinitary.statementCensus");
+const CENSUS = Symbol.for("heygm.statementCensus");
 const holder = globalThis as unknown as { [CENSUS]?: Census };
 const census: Census = holder[CENSUS] ?? {
   file: new Map(),
@@ -187,7 +187,7 @@ afterAll(() => {
   } finally {
     census.planning = false;
   }
-  const dump = process.env.INFINITARY_STATEMENT_CENSUS;
+  const dump = process.env.HEYGM_STATEMENT_CENSUS;
   if (dump) {
     const name = `${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}.json`;
     writeFileSync(join(dump, name), JSON.stringify(planned));

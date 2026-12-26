@@ -158,7 +158,7 @@ describe("a person's hooks on the boxed Claude client", () => {
 
 /** A script at an absolute path, as an administrator installs one, that counts its runs. */
 function counter(): { command: string; runs: () => number } {
-  const dir = scratchDir("infinitary-organization-hook-");
+  const dir = scratchDir("heygm-organization-hook-");
   const log = join(dir, "runs.log");
   const command = join(dir, "count.sh");
   writeFileSync(command, `#!/bin/sh\ncat >/dev/null\necho run >> '${log}'\nexit 0\n`);
@@ -187,7 +187,7 @@ const tier = (command: string) => ({
 describe("an organization's hook on the boxed Claude client", () => {
   /** The SDK's client running `settings` as its own, after the session's own settings. */
   function clientRunning(settings: object): string {
-    const path = join(scratchDir("infinitary-claude-hooks-client-"), "claude");
+    const path = join(scratchDir("heygm-claude-hooks-client-"), "claude");
     writeFileSync(
       path,
       `#!/bin/sh\nexec '${sdkBundledClaudeClient()}' "$@" --settings '${JSON.stringify(settings)}'\n`,
@@ -223,13 +223,13 @@ describe("an organization's hook on the boxed Claude client", () => {
  * The same, with the client's real managed tier: the file Claude Code reads
  * on Linux, `/etc/claude-code/managed-settings.json`, which only
  * `claude-managed-tier.yml` on a throwaway hosted runner makes writable and
- * names in `INFINITARY_CLAUDE_MANAGED_TIER_FILE`. The client reads it for itself and
+ * names in `HEYGM_CLAUDE_MANAGED_TIER_FILE`. The client reads it for itself and
  * the app's own settings reader reads it as the computer's, so this checks
  * the premise the skip rests on: the client runs its tier's hooks in a
  * crewmate's session, so an organization's hook it holds runs once, and its
  * stop holds there.
  */
-const TIER_FILE = process.env.INFINITARY_CLAUDE_MANAGED_TIER_FILE;
+const TIER_FILE = process.env.HEYGM_CLAUDE_MANAGED_TIER_FILE;
 describe.runIf(TIER_FILE)("an organization's hook in the client's real managed tier", () => {
   // The tier's folder belongs to root, so the run may rewrite the file but never remove it.
   afterEach(() => writeFileSync(TIER_FILE ?? "", "{}"));
@@ -247,7 +247,7 @@ describe.runIf(TIER_FILE)("an organization's hook in the client's real managed t
   });
 
   it("stops a crewmate's command when the tier's hook denies it", async () => {
-    const deny = join(scratchDir("infinitary-tier-deny-"), "deny.sh");
+    const deny = join(scratchDir("heygm-tier-deny-"), "deny.sh");
     writeFileSync(
       deny,
       `#!/bin/sh\ncat >/dev/null\necho "the tier keeps the hull sealed" >&2\nexit 2\n`,

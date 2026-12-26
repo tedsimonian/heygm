@@ -178,7 +178,7 @@ Served sentences removed or altered (`node scripts/served-sentences.ts`): first 
    - Before: Every clock run is a turn of yours even when nothing changed, so keep clocks for jobs that need judgment each run.
    - Mark: moved, word for word; the schedules guide says it, and the GUIDES line says "schedules - before schedule_prompt".
 46. tool schedule_prompt
-   - Before: To hear sooner: on_event for an event an integration announces; on_event <integration>/answer_changed to watch a read, which the app makes every minute, waking you only when its answer changes; for what only a program on this computer sees, a crewmate's kept job running infinitary-axi note, heard on inbox/event_arrived.
+   - Before: To hear sooner: on_event for an event an integration announces; on_event <integration>/answer_changed to watch a read, which the app makes every minute, waking you only when its answer changes; for what only a program on this computer sees, a crewmate's kept job running heygm-axi note, heard on inbox/event_arrived.
    - Mark: moved, word for word; the schedules guide says it. The refusal of an interval under 15 minutes still says it too, from the same constant (`SCHEDULE_SOONER`).
 47. tool schedule_prompt
    - Before: A started task's wait on a time is update_task hold, not a schedule.

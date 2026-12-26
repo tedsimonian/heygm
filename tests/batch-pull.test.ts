@@ -19,7 +19,7 @@ import { workflowString, workflowValue } from "./helpers/releaseWorkflows";
 
 // INF-3759's approved plan, pieces 2 and 3 (the captain: "Approve and build",
 // "all seven answers as proposed"): a pull request whose branch starts with
-// infinitary-batch/ and comes from this repository itself runs the swept
+// heygm-batch/ and comes from this repository itself runs the swept
 // batch and ends in the job that names the tree, and main's sort and the
 // alpha's proof accept that run, reusing it only when the batch changed no
 // file its own check is made of (docs/testing.md, "A batch pull request").
@@ -31,15 +31,15 @@ describe("batch-pull-request.yml", () => {
     workflowValue(String(file.jobs.checks?.if), { github });
 
   it("starts the swept batch only for a batch branch of this repository itself", () => {
-    expect(BATCH_PULL_RUN).toBe(".github/workflows/batch-pull-request.yml");
+    expect(BATCH_PULL_RUN).toBe(".github/upstream-workflows/batch-pull-request.yml");
     expect(rehearsal.branch.startsWith(BATCH_BRANCH)).toBe(true);
     expect(Object.keys(file.on)).toEqual(["pull_request"]);
     expect(starts(pullRequest(rehearsal.branch))).toBe(true);
     // A fork's branch of that name never reaches this project's own Mac.
-    expect(starts(pullRequest(rehearsal.branch, "someone/infinitary"))).toBe(false);
+    expect(starts(pullRequest(rehearsal.branch, "someone/heygm"))).toBe(false);
     // Every other pull request starts the file and skips its one job.
     expect(starts(pullRequest("fm/task-573def9c"))).toBe(false);
-    expect(starts(pullRequest("batch/infinitary-batch/x"))).toBe(false);
+    expect(starts(pullRequest("batch/heygm-batch/x"))).toBe(false);
     // A batch is checked against main, which its last job names.
     expect(starts(pullRequest(rehearsal.branch, REPOSITORY, "release"))).toBe(false);
     expect(
@@ -68,9 +68,9 @@ describe("batch-pull-request.yml", () => {
     // contributors"), as release-workflows-pr-checks.test.ts holds.
     for (const pull of [
       pullRequest(rehearsal.branch),
-      pullRequest(rehearsal.branch, "someone/infinitary"),
+      pullRequest(rehearsal.branch, "someone/heygm"),
       pullRequest("fm/task-573def9c"),
-      pullRequest("batch/infinitary-batch/x"),
+      pullRequest("batch/heygm-batch/x"),
       pullRequest(rehearsal.branch, REPOSITORY, "release"),
     ])
       expect(
@@ -98,7 +98,7 @@ describe("batch-pull-request.yml", () => {
 
   it("checks the pull request's own version, which a later push replaces", () => {
     const checks = file.jobs.checks!;
-    expect(checks.uses).toBe("./.github/workflows/batch-checks.yml");
+    expect(checks.uses).toBe("./.github/upstream-workflows/batch-checks.yml");
     const github = pullRequest(rehearsal.branch);
     expect(workflowString(String(checks.with?.head), { github })).toBe(rehearsal.head);
     const { concurrency } = file as unknown as {

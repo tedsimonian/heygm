@@ -1,14 +1,14 @@
 ---
 title: CI가 한 번에 적은 실행만 받을 때
-description: 프로젝트 자체의 CI 파일에서 프로젝트의 검사 실행을 실행기가 감당할 수 있는 만큼으로 제한하는 방법과, 그 대기열에서 기다리는 실행을 Infinitary가 어떻게 읽는지 알아봐요.
+description: 프로젝트 자체의 CI 파일에서 프로젝트의 검사 실행을 실행기가 감당할 수 있는 만큼으로 제한하는 방법과, 그 대기열에서 기다리는 실행을 HeyGM가 어떻게 읽는지 알아봐요.
 ---
 
 선원이 분기를 푸시할 때마다, 그리고 승인한 변경의 일괄 끌어오기 요청마다 프로젝트의 검사 실행이 시작돼요.
 CI의 실행기가 적으면 이런 실행이 쌓여서 서로를 느리게 만들 수 있어요.
-Infinitary는 자체 제한을 두지 않아요. 제한은 프로젝트의 CI 파일에 있고, CI가 사람을 포함한 모두에게 적용해요.
+HeyGM는 자체 제한을 두지 않아요. 제한은 프로젝트의 CI 파일에 있고, CI가 사람을 포함한 모두에게 적용해요.
 이 페이지에서는 GitHub Actions, GitLab CI, Bitbucket Pipelines용 줄을 알려 드려요.
 
-## Infinitary가 기다리는 실행을 읽는 방식 {#how-infinitary-reads-a-waiting-run}
+## HeyGM가 기다리는 실행을 읽는 방식 {#how-heygm-reads-a-waiting-run}
 
 다른 실행이 끝날 때까지 CI가 붙잡아 둔 실행은 실행 중이 아니라 CI 대기열에서 대기 중으로 읽혀요.
 작업의 검사 줄, 병합 카드의 검사, 일괄 끌어오기 요청 패널, 선원들이 읽는 내용 모두 "CI 대기열에서 40분째 대기 중"처럼 기다린 시간과 함께 그렇게 알려 줘요.
@@ -25,7 +25,7 @@ Infinitary는 자체 제한을 두지 않아요. 제한은 프로젝트의 CI �
 검사를 실행하는 워크플로에 `concurrency` 블록을 추가하세요.
 첫 번째 그룹은 같은 분기의 대체된 버전을 멈춰요. 선원이 다시 푸시하면 이전 버전의 실행이 취소돼요.
 job에 두는 두 번째 그룹은 무거운 실행을 한 번에 하나씩만 보내고 나머지는 순서대로 기다리게 해요.
-일괄 끌어오기 요청은 이름이 `infinitary-batch/`로 시작하는 분기를 쓰므로, 일괄 끌어오기 요청은 따로 자기 자리를 얻고 작업의 실행 뒤에서 기다리지 않아요.
+일괄 끌어오기 요청은 이름이 `heygm-batch/`로 시작하는 분기를 쓰므로, 일괄 끌어오기 요청은 따로 자기 자리를 얻고 작업의 실행 뒤에서 기다리지 않아요.
 
 ```yaml
 concurrency:
@@ -36,7 +36,7 @@ jobs:
   test:
     concurrency:
       # one heavy run at a time; the batch in its own place
-      group: heavy-${{ startsWith(github.head_ref || github.ref_name, 'infinitary-batch/') && 'batch' || 'other' }}
+      group: heavy-${{ startsWith(github.head_ref || github.ref_name, 'heygm-batch/') && 'batch' || 'other' }}
       queue: max
 ```
 
@@ -49,7 +49,7 @@ jobs:
 ### 공유 그룹에서는 queue: max 유지하기 {#keep-queue-max-on-a-shared-group}
 
 `queue: max`가 없으면 GitHub는 한 그룹에 기다리는 실행을 하나만 둬요. 새로 기다리기 시작한 실행이 이전 실행을 취소해요.
-Infinitary는 취소된 검사를 실패로 읽으므로, 이렇게 취소된 일괄 끌어오기 요청의 실행은 다시 실행될 때까지 그 일괄 끌어오기 요청을 보류해요.
+HeyGM는 취소된 검사를 실패로 읽으므로, 이렇게 취소된 일괄 끌어오기 요청의 실행은 다시 실행될 때까지 그 일괄 끌어오기 요청을 보류해요.
 
 ## GitLab CI {#gitlab-ci}
 
@@ -62,7 +62,7 @@ workflow:
   auto_cancel:
     on_new_commit: interruptible
   rules:
-    - if: $CI_COMMIT_BRANCH =~ /^infinitary-batch\//
+    - if: $CI_COMMIT_BRANCH =~ /^heygm-batch\//
       variables:
         RUN_PLACE: batch
     - when: always
@@ -81,7 +81,7 @@ test:
 ## Bitbucket Pipelines {#bitbucket-pipelines}
 
 step에 `concurrency-group`을 두면 저장소 전체에서 그룹의 step이 한 번에 하나만 실행되고 나머지는 기다려요.
-`infinitary-batch/` 분기의 step에는 따로 그룹을 주세요.
+`heygm-batch/` 분기의 step에는 따로 그룹을 주세요.
 
 ```yaml
 pipelines:
@@ -92,7 +92,7 @@ pipelines:
         script:
           - ./run-tests
   branches:
-    "infinitary-batch/**":
+    "heygm-batch/**":
       - step:
           name: Test
           concurrency-group: heavy-batch

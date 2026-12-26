@@ -12,7 +12,7 @@
   "refuseEveryProjectIsShown": "Zobrazují se všechny projekty",
   "refuseFirstMateCannotControl": "Tento počítač ho nemůže ovládat",
   "refuseFirstMateShownNow": "Už je zobrazený",
-  "refuseInfinitaryCouldNotConfirmHowThisCopy": "Nepodařilo se ověřit, jak byla tato kopie aplikace Infinitary nainstalována",
+  "refuseHeyGMCouldNotConfirmHowThisCopy": "Nepodařilo se ověřit, jak byla tato kopie aplikace HeyGM nainstalována",
   "refuseNoCallIsOn": "Neprobíhá žádný hovor",
   "refuseNoCardInThisProjectIsPutAside": {
     "plural": "count",

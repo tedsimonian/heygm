@@ -67,7 +67,7 @@ const git = (...args: string[]) =>
 
 let userDataDir: string;
 test.beforeEach(async ({ directedMerge }) => {
-  userDataDir = scratchDir("infinitary-autonomy-");
+  userDataDir = scratchDir("heygm-autonomy-");
   repoDir = seedRepo(userDataDir).repoDir;
   github = await startGitHubStub();
   github.servePull(CHANGE);
@@ -128,9 +128,9 @@ test.afterEach(async () => {
  */
 async function checkedHead(title: string): Promise<string> {
   const detail = async () => {
-    const board = await launched.page.evaluate(() => window.infinitary.tasks.board());
+    const board = await launched.page.evaluate(() => window.heygm.tasks.board());
     const row = board.tasks.find((task) => task.title === title);
-    return row ? launched.page.evaluate((id) => window.infinitary.tasks.detail(id), row.id) : null;
+    return row ? launched.page.evaluate((id) => window.heygm.tasks.detail(id), row.id) : null;
   };
   await expect
     .poll(async () => (await detail())?.delivery?.headSha, { timeout: 15_000 })
@@ -178,7 +178,7 @@ test("the host holds a Firstmate merge where autonomy is off, and the captain's 
   await expect
     .poll(
       async () => {
-        const board = await page.evaluate(() => window.infinitary.tasks.board());
+        const board = await page.evaluate(() => window.heygm.tasks.board());
         return board.tasks.find((task) => task.title === HELD_TITLE)?.status;
       },
       { timeout: 15_000 },
@@ -194,7 +194,7 @@ test("the host holds a Firstmate merge where autonomy is off, and the captain's 
   await expect.poll(() => github.merges(), { timeout: 30_000 }).toEqual(squashAt(head));
   await expect
     .poll(async () => {
-      const board = await page.evaluate(() => window.infinitary.tasks.board());
+      const board = await page.evaluate(() => window.heygm.tasks.board());
       return board.tasks.find((task) => task.title === HELD_TITLE)?.status;
     })
     .toBe("done");
@@ -202,9 +202,9 @@ test("the host holds a Firstmate merge where autonomy is off, and the captain's 
 
 async function taskDetail(title: string) {
   const page = launched.page;
-  const board = await page.evaluate(() => window.infinitary.tasks.board());
+  const board = await page.evaluate(() => window.heygm.tasks.board());
   const task = board.tasks.find((row) => row.title === title);
-  return task ? page.evaluate((id) => window.infinitary.tasks.detail(id), task.id) : null;
+  return task ? page.evaluate((id) => window.heygm.tasks.detail(id), task.id) : null;
 }
 
 // INF-2744: with autonomy on, the app merges from the crewmate's merge card
@@ -231,7 +231,7 @@ test("a task the captain said to merge on green merges from its own merge card, 
   await expect(frame.locator(`[${MERGE_LINE_MARK}]`)).toContainText(mergedWords("", true).trim());
   await expect(card.getByRole("button", { name: MERGE_WORDS["merge-pr"] })).toHaveCount(0);
   expect(
-    (await page.evaluate(() => window.infinitary.cards.list())).find(
+    (await page.evaluate(() => window.heygm.cards.list())).find(
       (entry) => entry.title === cardTitle,
     )?.actions,
   ).toEqual([]);
@@ -280,9 +280,9 @@ test("a pull request the captain merged on GitHub himself closes its task as mer
   await expect
     .poll(
       async () => {
-        const board = await page.evaluate(() => window.infinitary.tasks.board());
+        const board = await page.evaluate(() => window.heygm.tasks.board());
         const task = board.tasks.find((row) => row.title === HELD_TITLE);
-        return task ? page.evaluate((id) => window.infinitary.tasks.detail(id), task.id) : null;
+        return task ? page.evaluate((id) => window.heygm.tasks.detail(id), task.id) : null;
       },
       { timeout: 15_000 },
     )

@@ -37,7 +37,7 @@ export const LANE = [
   "vitest.config.ts",
   "package.json",
   "pnpm-lock.yaml",
-  ".github/workflows/ci.yml",
+  ".github/upstream-workflows/ci.yml",
   "tests/helpers/vitestGlobalSetup.ts",
   "tests/helpers/scratchDirs.ts",
   "tests/helpers/scratchDirCleanup.ts",
@@ -115,7 +115,7 @@ export const PROBES = [
       "tests/release-publication.test.ts",
     ],
     paths: [
-      ".github/workflows/release.yml",
+      ".github/upstream-workflows/release.yml",
       "packaging/",
       "scripts/publish-release-asset.sh",
       "scripts/publish-tap.sh",

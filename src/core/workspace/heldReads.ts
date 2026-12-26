@@ -122,9 +122,9 @@ export function heldFoldersWords(
     // i18n-exempt: a tool answer served to the first mate, not shown to a person
     `Reading ${named} did not finish within ${seconds} seconds.`,
     // i18n-exempt: a tool answer served to the first mate, not shown to a person
-    "macOS is most likely asking on this Mac's own screen whether Infinitary may open it, and the read waits until someone answers there.",
+    "macOS is most likely asking on this Mac's own screen whether HeyGM may open it, and the read waits until someone answers there.",
     // i18n-exempt: a tool answer served to the first mate, not shown to a person
-    "Someone at this Mac, or on Screen Sharing to it, can answer; giving Infinitary Full Disk Access in System Settings, Privacy & Security answers it for every folder.",
+    "Someone at this Mac, or on Screen Sharing to it, can answer; giving HeyGM Full Disk Access in System Settings, Privacy & Security answers it for every folder.",
     // i18n-exempt: a tool answer served to the first mate, not shown to a person
     "Ask again once it is answered.",
   ].join(" ");

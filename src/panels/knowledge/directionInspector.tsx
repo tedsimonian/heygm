@@ -1,5 +1,5 @@
-import type { PanelKnowledgeDirectionRead } from "@infinitary/contracts";
-import { Button, focusWithRing } from "@infinitary/ui";
+import type { PanelKnowledgeDirectionRead } from "@heygm/contracts";
+import { Button, focusWithRing } from "@heygm/ui";
 import { AskButton, Block, Words } from "./inspector";
 import { Pager } from "./lists";
 import * as m from "./messages.generated";

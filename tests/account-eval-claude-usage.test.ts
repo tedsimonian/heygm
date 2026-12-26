@@ -156,9 +156,9 @@ describe("Claude evaluation usage artifacts", () => {
         );
         if (missing) expect(saved.usageTotals).toEqual(unknown);
       }
-      if (process.env.INFINITARY_EVAL_PROOF_DIR) {
+      if (process.env.HEYGM_EVAL_PROOF_DIR) {
         const proof = join(
-          process.env.INFINITARY_EVAL_PROOF_DIR,
+          process.env.HEYGM_EVAL_PROOF_DIR,
           missing ? "unknown-usage" : "cached-usage",
         );
         mkdirSync(proof, { recursive: true });
@@ -257,8 +257,8 @@ describe("Claude evaluation usage artifacts", () => {
     expect(record.usageTotals).toEqual(unknown);
     const usage = JSON.parse(readFileSync(join(opts.out, "usage.json"), "utf8"));
     expect(usage).toMatchObject({ stop: "tool refusal or failure", usageTotals: unknown });
-    if (process.env.INFINITARY_EVAL_PROOF_DIR) {
-      const proof = join(process.env.INFINITARY_EVAL_PROOF_DIR, "cut-usage");
+    if (process.env.HEYGM_EVAL_PROOF_DIR) {
+      const proof = join(process.env.HEYGM_EVAL_PROOF_DIR, "cut-usage");
       mkdirSync(proof, { recursive: true });
       cpSync(opts.out, proof, { recursive: true });
       writeFileSync(join(proof, "mock-api-usage.json"), JSON.stringify(ledger, null, 2));

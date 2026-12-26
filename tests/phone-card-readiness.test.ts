@@ -10,9 +10,9 @@ import { scratchDir } from "./helpers/scratchDirs";
 // suffices.
 test("the stand-in Mac's held card reaches the phone's stage each time the home releases it", async () => {
   vi.stubEnv("PI_OFFLINE", "1");
-  for (const name of ["INFINITARY_CONNECTION_LOOPBACK_PORT", "INFINITARY_DNS_SD"])
+  for (const name of ["HEYGM_CONNECTION_LOOPBACK_PORT", "HEYGM_DNS_SD"])
     vi.stubEnv(name, process.env[name]);
-  const home = await startPhoneHome(scratchDir("infinitary-phone-readiness-"));
+  const home = await startPhoneHome(scratchDir("heygm-phone-readiness-"));
   const post = async (command: string) => {
     const response = await fetch(`${home.url}/${command}`, { method: "POST" });
     const body = await response.json();

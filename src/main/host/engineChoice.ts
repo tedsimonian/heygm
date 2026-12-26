@@ -7,7 +7,7 @@ import {
 } from "@core/host";
 
 /** Internal launch override: ordinary journeys pin built-in; Chrome trials pin Chrome. */
-export const ENGINE_SWITCH = "INFINITARY_TASK_BROWSER_ENGINE";
+export const ENGINE_SWITCH = "HEYGM_TASK_BROWSER_ENGINE";
 
 export function installedEngineOrder(env: NodeJS.ProcessEnv): readonly InstalledBrowser[] {
   switch (env[ENGINE_SWITCH]) {

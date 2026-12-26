@@ -11,8 +11,8 @@ import { scratchDir } from "./helpers/scratchDirs";
 // INF-1066: the captain requested a stack at this actual PR-run UIKit timeout,
 // with the photo-selection/tap order unchanged. This is the retained iPad reading.
 const fault =
-  "2026-10-24 16:41:17.302 F  Infinitary[7496:f94e] [com.apple.UIKit:KeyboardTaskQueue] -[UIKeyboardTaskQueue _lockWhenReadyForMainThread] Keyboard queue task timeout detected";
-const pid = Number(/Infinitary\[(\d+):/.exec(fault)?.[1]);
+  "2026-10-24 16:41:17.302 F  HeyGM[7496:f94e] [com.apple.UIKit:KeyboardTaskQueue] -[UIKeyboardTaskQueue _lockWhenReadyForMainThread] Keyboard queue task timeout detected";
+const pid = Number(/HeyGM\[(\d+):/.exec(fault)?.[1]);
 
 function fixture(
   currentPid = pid,
@@ -87,7 +87,7 @@ describe("the requested fault-time stack capture", () => {
   it("does not treat an ordinary text-input reading as a reproduced timeout", async () => {
     const f = fixture();
     f.reader.receive(
-      "2026-10-24 16:41:16.145 Df Infinitary[7496:f94e] [com.apple.UIKit:KeyboardSceneDelegate] _reloadInputViewsForKeyWindowSceneResponder: 1 force: 0, fromBecomeFirstResponder: 1 (automaticKeyboard: 1, reloadIdentifier: AF19F76C-B83D-4B2B-9530-8EDCD2F883CD)",
+      "2026-10-24 16:41:16.145 Df HeyGM[7496:f94e] [com.apple.UIKit:KeyboardSceneDelegate] _reloadInputViewsForKeyWindowSceneResponder: 1 force: 0, fromBecomeFirstResponder: 1 (automaticKeyboard: 1, reloadIdentifier: AF19F76C-B83D-4B2B-9530-8EDCD2F883CD)",
     );
     await f.reader.close();
     expect(f.readPid).not.toHaveBeenCalled();
@@ -121,7 +121,7 @@ const stuckApp: PhoneProcess = {
   pid: 7221,
   parent: 4479,
   started: "Tue Nov 17 20:04:48 2026",
-  executable: `/Users/admin/Library/Developer/CoreSimulator/Devices/${simulator}/data/Containers/Bundle/Application/2E172892-50EA-4F86-BBD3-FA34E6AC43A6/Infinitary.app/Infinitary`,
+  executable: `/Users/admin/Library/Developer/CoreSimulator/Devices/${simulator}/data/Containers/Bundle/Application/2E172892-50EA-4F86-BBD3-FA34E6AC43A6/HeyGM.app/HeyGM`,
 };
 const peers: PhoneProcess[] = [
   {
@@ -202,7 +202,7 @@ describe("the stack capture when the app never goes idle", () => {
     expect(f.children).toHaveBeenCalledTimes(1);
     expect(f.sample.mock.calls.map(([pid, destination]) => [pid, destination])).toEqual(
       [
-        [7221, "Infinitary"],
+        [7221, "HeyGM"],
         [4482, "SpringBoard"],
         [4503, "backboardd"],
         [5609, "InputUI"],
@@ -255,7 +255,7 @@ describe("the stack capture when the app never goes idle", () => {
     expect(f.status()).toContain(
       "Sample failed for SpringBoard PID 4482: Error: sample exited before capture",
     );
-    expect(f.status()).toContain("Sample ended for Infinitary PID 7221.");
+    expect(f.status()).toContain("Sample ended for HeyGM PID 7221.");
   });
 
   // INF-6750: the merge card part's app froze for minutes right after its three cards were replaced (run 45597233424).
@@ -263,17 +263,14 @@ describe("the stack capture when the app never goes idle", () => {
   // timeout a minute later, and no stack was kept.
   it("samples the app once when an XCTest query finds its main thread busy", async () => {
     const busy =
-      '2026-11-25 10:53:48.925 E  Infinitary[10471:10acf] [com.apple.dt.xctest:Default] XCTAS Error: Error Domain=com.apple.dt.xctest.automation-support.error Code=6 "Unable to perform work on main run loop, process main thread busy for 30.0s" UserInfo={NSLocalizedDescription=Unable to perform work on main run loop, process main thread busy for 30.0s}';
+      '2026-11-25 10:53:48.925 E  HeyGM[10471:10acf] [com.apple.dt.xctest:Default] XCTAS Error: Error Domain=com.apple.dt.xctest.automation-support.error Code=6 "Unable to perform work on main run loop, process main thread busy for 30.0s" UserInfo={NSLocalizedDescription=Unable to perform work on main run loop, process main thread busy for 30.0s}';
     const f = idleFixture([stuckApp, ...peers]);
     f.reader.receive(busy);
     f.reader.receive(busy);
     await f.reader.close();
     expect(f.children).toHaveBeenCalledTimes(1);
-    expect(f.sample.mock.calls[0]).toEqual([
-      7221,
-      join(f.evidence, "idle-timeout-Infinitary-7221.log"),
-    ]);
-    expect(f.status()).toContain("Observed: 2026-11-25 10:53:48.925 E  Infinitary[10471:10acf]");
+    expect(f.sample.mock.calls[0]).toEqual([7221, join(f.evidence, "idle-timeout-HeyGM-7221.log")]);
+    expect(f.status()).toContain("Observed: 2026-11-25 10:53:48.925 E  HeyGM[10471:10acf]");
     expect(f.status()).toContain("Capture completed.");
   });
 
@@ -304,7 +301,7 @@ describe("the stack capture when the app never goes idle", () => {
         owned(
           12551,
           "10:20:59",
-          `/Users/admin/Library/Developer/CoreSimulator/Devices/${device}/data/Containers/Bundle/Application/33C7DCF6-B068-4528-B84A-C47CA111052B/Infinitary.app/Infinitary`,
+          `/Users/admin/Library/Developer/CoreSimulator/Devices/${device}/data/Containers/Bundle/Application/33C7DCF6-B068-4528-B84A-C47CA111052B/HeyGM.app/HeyGM`,
         ),
         owned(1937, "10:07:01", `${root}/System/Library/CoreServices/SpringBoard.app/SpringBoard`),
         owned(1985, "10:07:01", `${root}/usr/libexec/backboardd`),
@@ -336,12 +333,12 @@ describe("the stack capture when the app never goes idle", () => {
       },
     );
     f.reader.receive(
-      '2026-12-10 10:21:59.048 E  Infinitary[12551:178fe] [com.apple.dt.xctest:Default] XCTAS Error: Error Domain=com.apple.dt.xctest.automation-support.error Code=6 "Unable to perform work on main run loop, process main thread busy for 30.0s" UserInfo={NSLocalizedDescription=Unable to perform work on main run loop, process main thread busy for 30.0s}',
+      '2026-12-10 10:21:59.048 E  HeyGM[12551:178fe] [com.apple.dt.xctest:Default] XCTAS Error: Error Domain=com.apple.dt.xctest.automation-support.error Code=6 "Unable to perform work on main run loop, process main thread busy for 30.0s" UserInfo={NSLocalizedDescription=Unable to perform work on main run loop, process main thread busy for 30.0s}',
     );
     await f.reader.close();
     expect(f.sample.mock.calls.map(([pid, destination]) => [pid, destination])).toEqual(
       [
-        [12551, "Infinitary"],
+        [12551, "HeyGM"],
         [1937, "SpringBoard"],
         [1985, "backboardd"],
         [2788, "InputUI"],
@@ -357,7 +354,7 @@ describe("the stack capture when the app never goes idle", () => {
 
   it("does not treat an ordinary wait for the app to idle as the app never going idle", async () => {
     const f = idleFixture([stuckApp, ...peers]);
-    f.reader.receive("    t =     3.27s         Wait for com.getinfinitary.infinitary to idle");
+    f.reader.receive("    t =     3.27s         Wait for com.heygm.heygm to idle");
     await f.reader.close();
     expect(f.children).not.toHaveBeenCalled();
     expect(f.sample).not.toHaveBeenCalled();

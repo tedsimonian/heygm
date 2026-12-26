@@ -43,7 +43,7 @@ describe(".github/actions/demo-encoder", () => {
   let folder: string;
 
   beforeEach(() => {
-    folder = scratchDir("infinitary-demo-encoder-action-");
+    folder = scratchDir("heygm-demo-encoder-action-");
   });
 
   afterEach(() => {

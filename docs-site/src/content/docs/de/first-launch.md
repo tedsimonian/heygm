@@ -1,15 +1,15 @@
 ---
 title: Der erste Start
-description: Was Infinitary beim ersten Öffnen zeigt, wie du wählst, wo dein erster Offizier lebt, wie du ein Abo verbindest und wie du dein erstes Projekt hinzufügst.
+description: Was HeyGM beim ersten Öffnen zeigt, wie du wählst, wo dein erster Offizier lebt, wie du ein Abo verbindest und wie du dein erstes Projekt hinzufügst.
 ---
 
 Prüf vor dem Start, [was du brauchst](/de/install/).
-Diese Seite führt durch das erste Öffnen von Infinitary und zeigt, was sich danach ändert.
+Diese Seite führt durch das erste Öffnen von HeyGM und zeigt, was sich danach ändert.
 
 ## Was das Fenster zeigt {#what-the-window-shows}
 
-Wenn du Infinitary zum ersten Mal öffnest, begrüßt dich dein erster Offizier in der Mitte des Fensters.
-Darunter steht **Willkommen an Bord von Infinitary, Kapitän**, mit einer Zeile von deinem ersten Offizier:
+Wenn du HeyGM zum ersten Mal öffnest, begrüßt dich dein erster Offizier in der Mitte des Fensters.
+Darunter steht **Willkommen an Bord von HeyGM, Kapitän**, mit einer Zeile von deinem ersten Offizier:
 
 > Ich bin dein erster Offizier.
 > Ich helfe dir, den Rest der Crew zu führen.
@@ -71,7 +71,7 @@ Für jeden Anbieter, den dein erster Offizier nutzen kann, erscheint eine Schalt
 3. Warte, solange das Fenster sagt, dass es verbindet.
    Sobald das Abo antworten kann, blendet der Willkommensbildschirm aus und das Nachrichtenfeld öffnet sich.
 
-Wenn du Claude nutzt, verwendet Infinitary das Claude Code, das du auf dem Computer installiert hast, auf dem dein erster Offizier lebt.
+Wenn du Claude nutzt, verwendet HeyGM das Claude Code, das du auf dem Computer installiert hast, auf dem dein erster Offizier lebt.
 Ohne es sagt die Schaltfläche von Claude, dass du zuerst Claude Code installieren sollst.
 
 Wenn ein Abo verbunden ist, aber trotzdem nicht antworten kann, steht im Fenster **Richte deinen ersten Offizier auf diesem Computer ein**, das Fenster öffnet sich bei „Dieser Computer“ und sagt, was noch fehlt.
@@ -86,21 +86,21 @@ Das Fenster zeigt **Richte mich auf einem anderen Computer ein**.
    Computer im selben Netzwerk stehen unter **In diesem Netzwerk**, du kannst also einen auswählen.
 2. Drück **Weiter**.
 
-Infinitary richtet deinen ersten Offizier dann dort ein, Schritt für Schritt, unter „Dein erster Offizier wird auf … eingerichtet“ mit dem Namen jenes Computers:
+HeyGM richtet deinen ersten Offizier dann dort ein, Schritt für Schritt, unter „Dein erster Offizier wird auf … eingerichtet“ mit dem Namen jenes Computers:
 
 1. **Seinen SSH-Schlüssel lesen**: Es zeigt die Schlüsselzeile des Computers und bittet dich, sie zu bestätigen, bevor es sich anmeldet.
 2. **Mit deinem SSH-Schlüssel anmelden**: Nimmt der Computer deinen Schlüssel nicht an, fragt es einmal nach dem Passwort dieses Kontos.
 3. **Sein System prüfen**.
-4. **Infinitary senden**.
+4. **HeyGM senden**.
 5. **Deinen ersten Offizier dort starten**, damit er nach jedem Neustart wieder startet.
 6. **Von hier aus verbinden**.
 7. **Ein Abo dafür verbinden**.
 
 Jeder abgeschlossene Schritt sagt, was er gefunden hat.
 Hält ein Schritt an, sagt er, was ihn angehalten hat und was du versuchen kannst, mit **Erneut fragen**, **Mit Befehlen einrichten** und **Zurück**.
-Läuft Infinitary dort schon, bietet es **Stattdessen verbinden** an.
-Meldet dich ein Linux-Computer als root an, bietet Infinitary dort ein gewöhnliches Konto namens `infinitary` für deinen ersten Offizier an, da Infinitary nicht als root läuft.
-**Abbrechen** stoppt beim nächsten Schritt; ist dein erster Offizier dort noch nicht gestartet, wird die Kopie von Infinitary gelöscht, die es geschickt hat.
+Läuft HeyGM dort schon, bietet es **Stattdessen verbinden** an.
+Meldet dich ein Linux-Computer als root an, bietet HeyGM dort ein gewöhnliches Konto namens `heygm` für deinen ersten Offizier an, da HeyGM nicht als root läuft.
+**Abbrechen** stoppt beim nächsten Schritt; ist dein erster Offizier dort noch nicht gestartet, wird die Kopie von HeyGM gelöscht, die es geschickt hat.
 
 Sobald es verbunden ist, zeigt dieses Fenster den ersten Offizier auf jenem Computer.
 Dort steht **Verbinde ein Abo, um anzufangen**: Wähl einen Anbieter und melde dich von hier aus an, wie unter [Ein Abo verbinden](#connect-a-subscription).
@@ -109,23 +109,23 @@ Dort steht **Verbinde ein Abo, um anzufangen**: Wähl einen Anbieter und melde d
 
 **Mit Befehlen einrichten** zeigt dieselbe Einrichtung als Befehle, die du auf dem anderen Computer ausführst:
 
-1. Installiere dort Infinitary.
+1. Installiere dort HeyGM.
 2. Starte deinen ersten Offizier dort:
 
    ```sh
-   infinitary start-at-boot
+   heygm start-at-boot
    ```
 
 3. Erstelle dort einen Link für den Computer, den du gerade nutzt:
 
    ```sh
-   infinitary link
+   heygm link
    ```
 
 4. Füge den ausgegebenen Link hier ein: Drück **Link einfügen**.
 
 Jeder Befehl hat sein eigenes **Kopieren**.
-Auf einem Mac tippst du `/Applications/Infinitary.app/Contents/MacOS/Infinitary` statt `infinitary`.
+Auf einem Mac tippst du `/Applications/HeyGM.app/Contents/MacOS/HeyGM` statt `heygm`.
 Siehe [Ein Computer ohne Bildschirm](/de/a-computer-with-no-screen/) für einen Server, den du nur über SSH erreichst.
 
 ## Wenn dein erster Offizier schon auf einem anderen Computer lebt {#if-your-first-mate-already-lives-on-another-computer}
@@ -138,13 +138,13 @@ Eine Gruppe mit der Überschrift „Dein erster Offizier ist auf einem anderen C
   Sobald jener Computer diesen hinzufügt, öffnet dieses Fenster deinen ersten Offizier von selbst, solange darin noch nichts eingerichtet wurde, etwa eine Anmeldung oder ein Projekt.
 - **Link einfügen**: Füge einen Link ein, der auf dem Computer erstellt wurde, auf dem dein erster Offizier lebt, in Einstellungen → Geräte oder indem du deinen ersten Offizier darum bittest, und drück dann **Weiter**.
 - **Über die Adresse beitreten**: Tipp die Adresse ein, mit der du dich per SSH an jenem Computer anmeldest.
-  Ist Infinitary dort nicht geöffnet, richtet **Von hier aus einrichten** stattdessen deinen ersten Offizier dort ein, wie unter [Auf einem anderen Computer einrichten](#set-it-up-on-another-computer).
+  Ist HeyGM dort nicht geöffnet, richtet **Von hier aus einrichten** stattdessen deinen ersten Offizier dort ein, wie unter [Auf einem anderen Computer einrichten](#set-it-up-on-another-computer).
 
-Infinitary fragt einmal, ob du deinen ersten Offizier von dort aus steuern willst; drück **Von hier aus steuern**.
+HeyGM fragt einmal, ob du deinen ersten Offizier von dort aus steuern willst; drück **Von hier aus steuern**.
 
 Ein Fenster, in dem du schon etwas eingerichtet hast, behält seinen eigenen ersten Offizier: Steuere dann mit **Link einfügen** oder **Über die Adresse beitreten** stattdessen jenen ersten Offizier von hier aus.
-War Infinitary geschlossen, als jener Computer diesen hinzugefügt hat, öffnet es beim nächsten Start deinen ersten Offizier, egal was darin eingerichtet wurde.
-Ein Fenster neben einem Infinitary, das du selbst im Terminal gestartet hast, behält dessen ersten Offizier und bietet keinen der beiden Wege an; beende zuerst jenes Infinitary, um sie zu nutzen.
+War HeyGM geschlossen, als jener Computer diesen hinzugefügt hat, öffnet es beim nächsten Start deinen ersten Offizier, egal was darin eingerichtet wurde.
+Ein Fenster neben einem HeyGM, das du selbst im Terminal gestartet hast, behält dessen ersten Offizier und bietet keinen der beiden Wege an; beende zuerst jenes HeyGM, um sie zu nutzen.
 Ein Windows-PC zeigt nur **Link einfügen** und **Über die Adresse beitreten**.
 Siehe [Deine anderen Computer](/de/your-other-computers/).
 
@@ -160,8 +160,8 @@ Siehe [Was deinen Computer verlässt](/de/what-leaves-your-computer/).
 
 Sobald dein erster Offizier antworten kann, fragt die leere Bühne unter deinem ersten Offizier **Woran sollen wir zuerst arbeiten?**, mit **Sag es mir im Nachrichtenfeld.** darunter.
 
-<img class="picture-dark" src="/pictures/first-launch-welcome-dark.webp" alt="Die leere Bühne nach der Anmeldung: der erste Offizier über „Woran sollen wir zuerst arbeiten?“, „Sag es mir im Nachrichtenfeld.“, „Oder starte mit einem hiervon:“, den vier Einstiegen und der ruhigeren Zeile „Meine Projekte übernehmen“ für kunchenguid/firstmate über dem Nachrichtenfeld." width="930" height="523" />
-<img class="picture-light" src="/pictures/first-launch-welcome-light.webp" alt="Die leere Bühne nach der Anmeldung: der erste Offizier über „Woran sollen wir zuerst arbeiten?“, „Sag es mir im Nachrichtenfeld.“, „Oder starte mit einem hiervon:“, den vier Einstiegen und der ruhigeren Zeile „Meine Projekte übernehmen“ für kunchenguid/firstmate über dem Nachrichtenfeld." width="930" height="523" />
+<img class="picture-dark" src="/pictures/first-launch-welcome-dark.webp" alt="The empty stage after sign-in, with four starters above the message box." width="930" height="523" />
+<img class="picture-light" src="/pictures/first-launch-welcome-light.webp" alt="The empty stage after sign-in, with four starters above the message box." width="930" height="523" />
 
 Unter **Oder starte mit einem hiervon:** stehen vier Einstiege:
 
@@ -173,7 +173,6 @@ Unter **Oder starte mit einem hiervon:** stehen vier Einstiege:
 Vervollständige den Satz und sende ihn ab.
 Ein Einstieg sendet von sich aus nichts.
 Auf einem Computer, der einen ersten Offizier auf einem anderen Computer steuert, oder auf iPhone und iPad setzt **In einem Ordner auf meinem Computer arbeiten** stattdessen „Arbeite im Ordner “ ins Nachrichtenfeld, da die Ordnerauswahl die Ordner des falschen Computers zeigen würde.
-Unter den vier Einstiegen gibt es eine ruhigere Option für alle, die von `kunchenguid/firstmate` kommen: **Meine Projekte übernehmen** öffnet die Ordnerauswahl deines Computers und entwirft die Umzugsbitte mit dem Pfad dieses Ordners im Nachrichtenfeld (oder entwirft von einem anderen Computer oder deinem Telefon nur den Text); siehe [Von kunchenguid/firstmate umziehen](/de/from-firstmate/).
 
 Die Begrüßung verschwindet, sobald du deine erste Nachricht absendest, sodass die erste Karte die Antwort auf deine eigene Bitte ist.
 
@@ -208,15 +207,15 @@ Siehe [Projekte](/de/projects/) für die dortigen Optionen.
 
 ## Spätere Starts {#later-launches}
 
-Wenn ein Abo antworten kann, öffnet sich Infinitary direkt beim Nachrichtenfeld.
+Wenn ein Abo antworten kann, öffnet sich HeyGM direkt beim Nachrichtenfeld.
 Deine Karten, Aufgaben und deine Crew sind dort, wo du sie gelassen hast.
 
-Nach einem Update von Infinitary nennt eine Karte die neue Version und was sich geändert hat.
+Nach einem Update von HeyGM nennt eine Karte die neue Version und was sich geändert hat.
 Du kannst sie später in den [Einstellungen → Allgemein](/de/settings/#general) unter „Version“ noch einmal lesen.
-Auf einem Mac öffnet sie auch **Neu in Infinitary** im Hilfe-Menü.
+Auf einem Mac öffnet sie auch **Neu in HeyGM** im Hilfe-Menü.
 
 Wenn dein letztes Abo nicht mehr funktioniert, zum Beispiel weil du dich abgemeldet hast, kommt der Willkommensbildschirm zurück, bis wieder eines antworten kann.
 Wenn das Kontingent deines Tarifs aufgebraucht ist, zeigt dein erster Offizier stattdessen eine Karte, die das sagt, und hebt deine Nachrichten auf, bis er wieder antworten kann.
 Siehe [Abos und Kontingent](/de/subscriptions-and-quota/).
 
-Damit sich Infinitary öffnet, wenn du dich an deinem Computer anmeldest, schalte in Einstellungen → Allgemein **Bei Anmeldung starten** ein.
+Damit sich HeyGM öffnet, wenn du dich an deinem Computer anmeldest, schalte in Einstellungen → Allgemein **Bei Anmeldung starten** ein.

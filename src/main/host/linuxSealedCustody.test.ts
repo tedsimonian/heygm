@@ -32,7 +32,7 @@ const slots: CustodySlot[] = [
 // A move seals each slot and reads it back.
 const moveSteps = slots.length * 2;
 const password = "disposable-login-password";
-const name = "Infinitary Secrets";
+const name = "HeyGM Secrets";
 const value = "calendar-staging-token";
 
 // The chip stays outside the process in production. Opaque handles here let a
@@ -158,7 +158,7 @@ describe("a selected Linux credential", () => {
   // Approved migration order: both store names, every slot's seal and
   // readback boundary, then publication and retirement across a locked boot.
   it("keeps the original root until the whole verified store can reopen on its own", async () => {
-    for (const store of [name, "Infinitary Standby Secrets"]) {
+    for (const store of [name, "HeyGM Standby Secrets"]) {
       for (let interrupt = 1; interrupt <= moveSteps + 1; interrupt++) {
         const { ring, start, service, home } = fixture();
         const original = randomBytes(32);
@@ -199,7 +199,7 @@ describe("a selected Linux credential", () => {
             kind: "value",
             bytes: original,
           });
-          const parent = join(home, ".local", "share", "infinitary-credentials");
+          const parent = join(home, ".local", "share", "heygm-credentials");
           const [folder] = await readdir(parent);
           if (!folder) throw new Error("No selected custody");
           const active = join(parent, folder, "active");
@@ -244,7 +244,7 @@ describe("a selected Linux credential", () => {
     expect(reopened.owner.authority.alwaysAllowed).toEqual(["calendar"]);
     const { root, generation } = JSON.parse(envelope.toString("utf8"));
     expect(JSON.parse(ring.slots.get("root")?.toString("utf8") ?? "null")).toEqual({
-      format: "infinitary-secrets-copy/1",
+      format: "heygm-secrets-copy/1",
       root,
       generation,
     });
@@ -438,7 +438,7 @@ describe("a selected Linux credential", () => {
       if (root.kind !== "value") throw new Error("Missing replacement root");
       const { generation, root: expected } = JSON.parse(root.bytes.toString());
       expect(JSON.parse(ring.slots.get("root")?.toString() ?? "null")).toEqual({
-        format: "infinitary-secrets-copy/1",
+        format: "heygm-secrets-copy/1",
         root: expected,
         generation,
       });
@@ -538,7 +538,7 @@ describe("a selected Linux credential", () => {
   it("renews only the requested standby keys, and never overwrites a subsequent renewal", async () => {
     const { ring, start, blobs } = fixture();
     ring.lacks = "no-store";
-    const standby = () => start(false, undefined, "Infinitary Standby Secrets");
+    const standby = () => start(false, undefined, "HeyGM Standby Secrets");
     const custody = standby();
     const first = await keepStandbyLock(custody);
     const oldHalf = await keepHalf(custody);
@@ -612,10 +612,10 @@ describe("a selected Linux credential", () => {
       home,
       ".local",
       "share",
-      "infinitary-credentials",
-      "infinitary-secrets",
+      "heygm-credentials",
+      "heygm-secrets",
       "active",
-      "infinitary-secrets-root",
+      "heygm-secrets-root",
     );
     const replacement = randomUUID();
     await writeFile(path, replacement);

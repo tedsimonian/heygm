@@ -415,7 +415,7 @@ async function main(): Promise<number> {
     const { tierFor } = await runner.import<typeof import("../src/core/routing/policy.ts")>(
       "/src/core/routing/policy.ts",
     );
-    const home = join(REPO_ROOT, "node_modules", ".cache", "infinitary-kind-scorer");
+    const home = join(REPO_ROOT, "node_modules", ".cache", "heygm-kind-scorer");
     mkdirSync(home, { recursive: true });
     // Claude binds to its client, not a Pi runtime. Loading the unused Pi
     // SDK and probing its catalog/auth stores dominated the cold scorer's

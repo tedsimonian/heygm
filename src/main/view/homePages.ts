@@ -153,7 +153,7 @@ export class HomePages {
  * mate's computer: what happened, and the way through Settings.
  */
 function returnLostPage(why: string): string {
-  const words = `${why} If Infinitary is still waiting, copy this page's address and paste it in Settings, Integrations.`;
+  const words = `${why} If HeyGM is still waiting, copy this page's address and paste it in Settings, Integrations.`;
   const escaped = words.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-  return `<!doctype html><meta charset="utf-8"><title>Infinitary</title><body style="font:15px system-ui;margin:3em">${escaped}</body>`;
+  return `<!doctype html><meta charset="utf-8"><title>HeyGM</title><body style="font:15px system-ui;margin:3em">${escaped}</body>`;
 }

@@ -81,7 +81,7 @@ async function renewalUnderWay(dataDir: string) {
   const route = new HomeRoute(dataDir);
   const generation = route.begin();
   route.publish(generation, {
-    socket: "/tmp/infinitary-r-test/s",
+    socket: "/tmp/heygm-r-test/s",
     homeKey: createKeyIdentity("The home").pin,
     deviceId: "studio",
   });
@@ -112,7 +112,7 @@ async function renewalUnderWay(dataDir: string) {
 }
 
 async function project(): Promise<string> {
-  const root = scratchDir("infinitary-cleanup-project-");
+  const root = scratchDir("heygm-cleanup-project-");
   const origin = join(root, "origin.git");
   await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
   const seed = join(root, "seed");
@@ -141,12 +141,12 @@ async function commitAll(dir: string, message: string): Promise<void> {
 
 /** A computer's data folder holding what Firstmate set up there, with its agent and a fetched app. */
 async function computer() {
-  const dataDir = scratchDir("infinitary-cleanup-");
+  const dataDir = scratchDir("heygm-cleanup-");
   const asked: string[][] = [];
   const background: BackgroundContext = {
     flavor: "dev",
     dataDir,
-    homeDir: scratchDir("infinitary-cleanup-home-"),
+    homeDir: scratchDir("heygm-cleanup-home-"),
     uid: 502,
     launchctl: async (args) => {
       asked.push([...args]);
@@ -186,19 +186,19 @@ describe("removing what Firstmate set up on a computer that runs work", () => {
   // INF-12171's plan, part 2 ("Give the Windows work its own copy, as on a
   // Mac"): removing the PC from its first mate takes its own copies away.
   it("takes away every copy a Windows PC's work kept, and leaves another work folder's", async () => {
-    const dataDir = join(scratchDir("infinitary-cleanup-windows-"), "work");
+    const dataDir = join(scratchDir("heygm-cleanup-windows-"), "work");
     mkdirSync(dataDir, { recursive: true });
     const copies: WindowsCopies = {
-      localAppData: scratchDir("infinitary-cleanup-local-"),
+      localAppData: scratchDir("heygm-cleanup-local-"),
       tar: zipTar(),
       powerShell: null,
       access: accessLists(),
     };
     const earlier = await unpackWindowsCopy(copies, "release", dataDir, windowsZip("0.1.20"));
     const running = await unpackWindowsCopy(copies, "release", dataDir, windowsZip("0.1.29"));
-    const otherDataDir = join(scratchDir("infinitary-cleanup-other-"), "work");
+    const otherDataDir = join(scratchDir("heygm-cleanup-other-"), "work");
     const other = await unpackWindowsCopy(copies, "release", otherDataDir, windowsZip("0.1.29"));
-    const service = { label: "Infinitary work", file: join(dataDir, "work-task.xml") };
+    const service = { label: "HeyGM work", file: join(dataDir, "work-task.xml") };
     writeFileSync(service.file, "<Task/>\n");
     writeInstalled(dataDir, { service, app: running });
     const asked: string[][] = [];
@@ -212,7 +212,7 @@ describe("removing what Firstmate set up on a computer that runs work", () => {
     const background: BackgroundContext = {
       flavor: "release",
       dataDir,
-      homeDir: scratchDir("infinitary-cleanup-windows-home-"),
+      homeDir: scratchDir("heygm-cleanup-windows-home-"),
       uid: 1000,
       schtasks,
       account: "PC\\builder",
@@ -455,7 +455,7 @@ describe("removing what Firstmate set up on a computer that runs work", () => {
         signOutClaude: claude.signOutClaude,
       }),
     ).toEqual({ kept: [], claude: "signed-out" });
-    expect(claude.seen.logouts).toEqual([".claude-infinitary-claude"]);
+    expect(claude.seen.logouts).toEqual([".claude-heygm-claude"]);
     expect(claude.signedIn()).toBe(false);
     expect(existsSync(join(at.dataDir, LEFT_CLAUDE_ACCOUNTS))).toBe(false);
     expect(existsSync(service?.file ?? "")).toBe(false);
@@ -543,7 +543,7 @@ describe("removing what Firstmate set up on a computer that runs work", () => {
         signOutClaude: claude.signOutClaude,
       }),
     ).toEqual({ kept: [], claude: "signed-out" });
-    expect(claude.seen.logouts).toEqual([".claude-infinitary-claude"]);
+    expect(claude.seen.logouts).toEqual([".claude-heygm-claude"]);
     expect(claude.signedIn()).toBe(false);
     expect(existsSync(left)).toBe(false);
     expect(existsSync(service?.file ?? "")).toBe(false);

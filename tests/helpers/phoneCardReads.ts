@@ -7,7 +7,7 @@ export const PHONE_LIVE_CARD_TITLE = "Tasks on the record, live";
 export const PHONE_BESIDE_CARD_TITLE = "Tasks on the record, beside";
 
 /**
- * INF-5531 piece 2's phone part (ios/Infinitary/InfinitaryUITests/PhoneJourney+CardsReads.swift): the computer's side.
+ * INF-5531 piece 2's phone part (ios/HeyGM/HeyGMUITests/PhoneJourney+CardsReads.swift): the computer's side.
  * A crewmate's open card declares the board and the record's tasks view, and its own script reads the record's task
  * count through the `sql` read, the board through `tasks.board`, and tries a read and a view it did not declare, each
  * line its script fills read on the phone as text. Data: the test home's real core and its record; a task added here

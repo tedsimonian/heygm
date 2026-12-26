@@ -129,7 +129,7 @@ describe("the first mate's commands", () => {
     const note = seatCommandsNote(await firstmateTools());
     const line = note.split("\n").find((candidate) => candidate.startsWith("- use_integration: `"));
     expect(line?.slice(0, line.indexOf("` - ") + 1)).toBe(
-      '- use_integration: `infinitary-app-axi use-integration --name "<name>" --action "<action>"`',
+      '- use_integration: `heygm-app-axi use-integration --name "<name>" --action "<action>"`',
     );
   });
 
@@ -269,10 +269,10 @@ describe("the first mate's commands", () => {
     // The guessed names stay refused, running nothing: no verb takes a second name for a field.
     const { ran, run } = await recording();
     for (const [guessed, flag] of [
-      ["infinitary-task-axi update --task INF-12 --repo-id r1", "--repo-id"],
-      ["infinitary-project-axi search --project meterlab --pattern litres", "--pattern"],
+      ["heygm-task-axi update --task INF-12 --repo-id r1", "--repo-id"],
+      ["heygm-project-axi search --project meterlab --pattern litres", "--pattern"],
       [
-        `infinitary-crew-axi spawn --title "Review the meter fix" --goal "Review it." --review-of INF-12`,
+        `heygm-crew-axi spawn --title "Review the meter fix" --goal "Review it." --review-of INF-12`,
         "--review-of",
       ],
     ] as const)
@@ -354,20 +354,18 @@ describe("the first mate's commands", () => {
     const helps = new Map<string, string>();
     for (const { words } of VERBS)
       helps.set(words, (await run(`${words} --help --full`)).text.replaceAll("\\n", "\n"));
-    expect(helps.get("infinitary-crew-axi spawn")).toMatch(
-      /--short-title".*at most 3 words and 24/,
-    );
-    expect(helps.get("infinitary-crew-axi spawn")).toMatch(/^runs_on_ask: Before start, for task/m);
-    expect(helps.get("infinitary-task-axi update")).toMatch(
+    expect(helps.get("heygm-crew-axi spawn")).toMatch(/--short-title".*at most 3 words and 24/);
+    expect(helps.get("heygm-crew-axi spawn")).toMatch(/^runs_on_ask: Before start, for task/m);
+    expect(helps.get("heygm-task-axi update")).toMatch(
       /--short-title".*A new title without one drops the old.*at most 3 words and 24/,
     );
-    expect(helps.get("infinitary-task-axi create")).toMatch(
+    expect(helps.get("heygm-task-axi create")).toMatch(
       /--internal-step".*True when the captain did not ask for this work/,
     );
     const pointers = [...helps].flatMap(([words, help]) =>
       help
         .split("\n")
-        .filter((line) => /\bAs infinitary-/.test(line) && !line.includes("That field: "))
+        .filter((line) => /\bAs heygm-/.test(line) && !line.includes("That field: "))
         .map((line) => `${words}: ${line}`),
     );
     expect(pointers).toEqual([]);
@@ -544,7 +542,7 @@ describe("the first mate's commands", () => {
 
   it("read a field written in --input as its flag spells it as that field", async () => {
     const { ran, run } = await recording();
-    await run(`infinitary-crew-axi spawn --input ${bashQuote(JSON.stringify(WRITTEN))}`);
+    await run(`heygm-crew-axi spawn --input ${bashQuote(JSON.stringify(WRITTEN))}`);
     expect(ran).toEqual([
       {
         tool: "spawn_crewmate",
@@ -564,13 +562,13 @@ describe("the first mate's commands", () => {
     const { ran, run } = await recording();
     const unknown = { ...WRITTEN, "captains-words": "Teach me how the rook moves in chess." };
     await expect(
-      run(`infinitary-crew-axi spawn --input ${bashQuote(JSON.stringify(unknown))}`),
+      run(`heygm-crew-axi spawn --input ${bashQuote(JSON.stringify(unknown))}`),
     ).rejects.toThrow(
       /--input names "captains-words", which is no field of spawn\n.*\n--user-words string/s,
     );
     const twice = { ...WRITTEN, short_title: "Rook lesson" };
     await expect(
-      run(`infinitary-crew-axi spawn --input ${bashQuote(JSON.stringify(twice))}`),
+      run(`heygm-crew-axi spawn --input ${bashQuote(JSON.stringify(twice))}`),
     ).rejects.toThrow('--input gives short_title twice, as "short-title" and "short_title"');
     expect(ran).toEqual([]);
   });
@@ -581,11 +579,11 @@ describe("the first mate's commands", () => {
   it("take an --input naming no field of use-integration as the action's input", async () => {
     const { ran, run } = await recording();
     const read = { path: "/repos/o/r/actions/runs/1/jobs", fields: ["jobs[].name"] };
-    const head = 'infinitary-app-axi use-integration --name "github" --action "read"';
+    const head = 'heygm-app-axi use-integration --name "github" --action "read"';
     await run(`${head} --input ${bashQuote(JSON.stringify(read))}`);
     await run(`${head} --input-json ${bashQuote(JSON.stringify(read))}`);
     const whole = { name: "github", action: "read", input: read };
-    await run(`infinitary-app-axi use-integration --input ${bashQuote(JSON.stringify(whole))}`);
+    await run(`heygm-app-axi use-integration --input ${bashQuote(JSON.stringify(whole))}`);
     const call = {
       tool: "use_integration",
       params: { name: "github", action: "read", input: read },
@@ -610,7 +608,7 @@ describe("the first mate's commands", () => {
     const { ran, run } = await recording();
     const misplaced = { ...WRITTEN, runs_on_ask: "this-mac" };
     const refusal = await run(
-      `infinitary-crew-axi spawn --input ${bashQuote(JSON.stringify(misplaced))}`,
+      `heygm-crew-axi spawn --input ${bashQuote(JSON.stringify(misplaced))}`,
     ).catch((error: Error) => error.message);
     expect(refusal).toContain(
       '--input names "runs_on_ask" at its top, but spawn takes it inside shape, as shape.runs_on_ask',
@@ -632,7 +630,7 @@ describe("the first mate's commands", () => {
       shape: { unsafe_data_reader: true },
     };
     const refusal = await run(
-      `infinitary-task-axi create --input ${bashQuote(JSON.stringify(call))}`,
+      `heygm-task-axi create --input ${bashQuote(JSON.stringify(call))}`,
     ).catch((error: Error) => error.message);
     expect(refusal).toContain(
       '--input names "shape", which is no field of create: create takes its fields at the top of the call, as unsafe_data_reader\nGive each beside the call\'s other fields, or as its flag: --unsafe-data-reader',
@@ -648,7 +646,7 @@ describe("a line with a quote that never closes", () => {
   it("runs nothing, names where the quote opened and the apostrophe, and the forms that pass", async () => {
     const { ran, run } = await recording();
     const line =
-      "infinitary-crew-axi steer --task-id INF-12 --message 'The captain's alpha is out, so start the fix'";
+      "heygm-crew-axi steer --task-id INF-12 --message 'The captain's alpha is out, so start the fix'";
     const refusal = await run(line).catch((error: Error) => error.message);
     expect(refusal).toBe(
       [
@@ -663,9 +661,9 @@ describe("a line with a quote that never closes", () => {
   it("runs the line once its text is in either form the refusal names", async () => {
     const { ran, run } = await recording();
     const message = "The captain's alpha is out, so start the fix";
-    await run(`infinitary-crew-axi steer --task-id INF-12 --message "${message}"`);
+    await run(`heygm-crew-axi steer --task-id INF-12 --message "${message}"`);
     await run(
-      `infinitary-crew-axi steer --task-id INF-12 --message "$(cat <<'EOF'\n${message}\nEOF\n)"`,
+      `heygm-crew-axi steer --task-id INF-12 --message "$(cat <<'EOF'\n${message}\nEOF\n)"`,
     );
     expect(ran).toEqual([
       { tool: "steer_crewmate", params: { task_id: "INF-12", message } },
@@ -678,7 +676,7 @@ describe("a line with a quote that never closes", () => {
   it("names the apostrophe when the quote left open is a double quote after it", async () => {
     const { ran, run } = await recording();
     const call = { task_id: "INF-12", message: "The captain's alpha is out, so start the fix" };
-    const refusal = await run(`infinitary-crew-axi steer --input '${JSON.stringify(call)}'`).catch(
+    const refusal = await run(`heygm-crew-axi steer --input '${JSON.stringify(call)}'`).catch(
       (error: Error) => error.message,
     );
     expect(refusal).toMatch(
@@ -690,7 +688,7 @@ describe("a line with a quote that never closes", () => {
 
   it("names where a double quote opened, with no apostrophe to point at", async () => {
     const { run } = await recording();
-    const refusal = await run('infinitary-card-axi close --card-id "c1').catch(
+    const refusal = await run('heygm-card-axi close --card-id "c1').catch(
       (error: Error) => error.message,
     );
     expect(refusal).toMatch(
@@ -702,7 +700,7 @@ describe("a line with a quote that never closes", () => {
   it("blames no apostrophe that sits inside double-quoted text", async () => {
     const { run } = await recording();
     const refusal = await run(
-      `infinitary-crew-axi steer --task-id INF-12 --message "The captain's alpha" --why 'open`,
+      `heygm-crew-axi steer --task-id INF-12 --message "The captain's alpha" --why 'open`,
     ).catch((error: Error) => error.message);
     expect(refusal).toMatch(/^This line has an unterminated quote, so nothing ran: the ' at /);
     expect(refusal).not.toContain("apostrophe");
@@ -710,24 +708,24 @@ describe("a line with a quote that never closes", () => {
 });
 
 describe("a line", () => {
-  const file = join(scratchDir("infinitary-seat-file-"), "call.json");
+  const file = join(scratchDir("heygm-seat-file-"), "call.json");
   writeFileSync(file, JSON.stringify({ card_id: "from-a-file" }));
   /** A command of each kind, and whether a shell would see it succeed; none is one no line may hold. */
   const KINDS: Record<string, { text: string; ran?: string; ok?: boolean }> = {
-    call: { text: "infinitary-card-axi close --card-id c1", ran: "close_card", ok: true },
-    refused: { text: "infinitary-crew-axi log", ran: "supervision_log", ok: false },
-    help: { text: "infinitary-card-axi close --help", ok: true },
-    unknownFlag: { text: "infinitary-card-axi close --card-id c1 --now" },
-    missingField: { text: "infinitary-card-axi close" },
-    unknownVerb: { text: "infinitary-card-axi open --card-id c1" },
+    call: { text: "heygm-card-axi close --card-id c1", ran: "close_card", ok: true },
+    refused: { text: "heygm-crew-axi log", ran: "supervision_log", ok: false },
+    help: { text: "heygm-card-axi close --help", ok: true },
+    unknownFlag: { text: "heygm-card-axi close --card-id c1 --now" },
+    missingField: { text: "heygm-card-axi close" },
+    unknownVerb: { text: "heygm-card-axi open --card-id c1" },
     program: { text: "ls" },
-    unknownField: { text: `infinitary-card-axi close --input '{"card_id":"c1","now":true}'` },
-    inputFile: { text: `infinitary-card-axi close --input ${bashQuote(`@${file}`)}` },
-    inputPath: { text: `infinitary-card-axi close --input ${bashQuote(file)}` },
-    flagFile: { text: `infinitary-card-axi close --card-id-file ${bashQuote(file)}` },
-    pipe: { text: "infinitary-card-axi close --card-id c1 | cat" },
-    redirect: { text: "infinitary-card-axi close --card-id c1 > out" },
-    expansion: { text: 'infinitary-card-axi close --card-id "$HOME"' },
+    unknownField: { text: `heygm-card-axi close --input '{"card_id":"c1","now":true}'` },
+    inputFile: { text: `heygm-card-axi close --input ${bashQuote(`@${file}`)}` },
+    inputPath: { text: `heygm-card-axi close --input ${bashQuote(file)}` },
+    flagFile: { text: `heygm-card-axi close --card-id-file ${bashQuote(file)}` },
+    pipe: { text: "heygm-card-axi close --card-id c1 | cat" },
+    redirect: { text: "heygm-card-axi close --card-id c1 > out" },
+    expansion: { text: 'heygm-card-axi close --card-id "$HOME"' },
   };
 
   it("of up to three commands runs as a shell would, or runs nothing when any part is not one", async () => {
@@ -792,13 +790,12 @@ describe("a line", () => {
         },
       }),
     );
-    const line =
-      "infinitary-card-axi close --card-id c1; infinitary-crew-axi log && infinitary-crew-axi log";
+    const line = "heygm-card-axi close --card-id c1; heygm-crew-axi log && heygm-crew-axi log";
     const { text } = await seatCommandTool(tools).run({ command: line });
     expect(ran).toEqual(["close_card"]);
     expect(text).toContain("Still running.");
     expect(text).toContain(
-      "Not run, since this line has taken long enough: infinitary-crew-axi log, infinitary-crew-axi log.",
+      "Not run, since this line has taken long enough: heygm-crew-axi log, heygm-crew-axi log.",
     );
   });
 
@@ -816,7 +813,7 @@ describe("a line", () => {
           },
         }),
       );
-      const log = "infinitary-crew-axi log";
+      const log = "heygm-crew-axi log";
       await seatCommandTool(tools).run({ command: [log, log, log].join("; ") });
       expect(ran).toHaveLength(2);
     } finally {

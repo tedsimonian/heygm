@@ -69,7 +69,7 @@ const RELEASE_NOTE = cardSchema.parse({
   title: "Release 0.29 is out",
   body: "<p>The phone apps caught up to 0.29.</p>",
   author: "firstmate",
-  meta: "Infinitary",
+  meta: "HeyGM",
   priority: 1,
   status: "ready",
   createdAt: 2000,
@@ -1075,7 +1075,7 @@ describe("the cards list a call's voice picks from", () => {
 
 /**
  * INF-15545, part voice-picks-buttons of INF-15533's approved plan: the card
- * note gains what `infinitary-axi card show` prints and the card's picks, and
+ * note gains what `heygm-axi card show` prints and the card's picks, and
  * the voice answers the card in front of the window holding the call, marked
  * as the voice's; a phone's call, which runs no moves, answers no card.
  */

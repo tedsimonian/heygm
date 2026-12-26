@@ -19,11 +19,11 @@ vi.setConfig({ testTimeout: 10_000 });
 // boundaries. No signing, real keys, personal keychain or external request.
 const require = createRequire(import.meta.url);
 const yaml = createRequire(require.resolve("electron-builder/package.json"))("js-yaml");
-const workflow = yaml.load(readFileSync(".github/workflows/ios-release.yml", "utf8"));
+const workflow = yaml.load(readFileSync(".github/upstream-workflows/ios-release.yml", "utf8"));
 const execute = promisify(execFile);
 
 async function runRelease(failure = "", overrides: Partial<Record<string, string>> = {}) {
-  const root = scratchDir("infinitary-phone-release-");
+  const root = scratchDir("heygm-phone-release-");
   const bin = join(root, "bin");
   const home = join(root, "home");
   const temp = join(root, "temp");
@@ -51,21 +51,18 @@ async function runRelease(failure = "", overrides: Partial<Record<string, string
     { mode: 0o755 },
   );
   // Exercise the original project's numbering even after the source configuration moves.
-  const repository = "infinitary-labs/infinitary";
+  const repository = "tedsimonian/heygm";
   const releaseSource = JSON.parse(readFileSync("packaging/release-source.json", "utf8"));
   writeFileSync(
     join(root, "packaging/release-source.json"),
     JSON.stringify({ ...releaseSource, repository }),
   );
   copyFileSync("ios/ExportOptions.plist", join(root, "ios/ExportOptions.plist"));
-  copyFileSync("ios/Infinitary/Info.plist", join(root, "ios/Info.plist"));
+  copyFileSync("ios/HeyGM/Info.plist", join(root, "ios/Info.plist"));
   // The app's own build settings, which Xcode reads where the release command passes none.
-  copyFileSync(
-    "ios/Infinitary/Infinitary.xcodeproj/project.pbxproj",
-    join(root, "ios/project.pbxproj"),
-  );
-  copyFileSync("ios/Infinitary/NotificationsInfo.plist", join(root, "ios/NotificationsInfo.plist"));
-  copyFileSync("ios/Infinitary/WidgetInfo.plist", join(root, "ios/WidgetInfo.plist"));
+  copyFileSync("ios/HeyGM/HeyGM.xcodeproj/project.pbxproj", join(root, "ios/project.pbxproj"));
+  copyFileSync("ios/HeyGM/NotificationsInfo.plist", join(root, "ios/NotificationsInfo.plist"));
+  copyFileSync("ios/HeyGM/WidgetInfo.plist", join(root, "ios/WidgetInfo.plist"));
   // INF-227 F4: these scratch files model the uploader's earlier search locations.
   const staleKey = "A stale key fixture that this release must neither use nor remove";
   const otherKeyFiles = [
@@ -87,7 +84,7 @@ const setting = name => args.find(arg => arg.startsWith(name + '='))?.slice(name
   fs.readFileSync('ios/project.pbxproj', 'utf8').match(new RegExp(name + ' = ([^;]+);'))?.[1];
 // Outside issue #1308: the archive's load commands are the Release iPhone build's own, read with otool -l.
 if (tool === 'otool') {
-  const part = {Infinitary: 'app', InfinitaryWidget: 'widget', InfinitaryNotifications: 'notifications'}[path.basename(args.at(-1))];
+  const part = {HeyGM: 'app', HeyGMWidget: 'widget', HeyGMNotifications: 'notifications'}[path.basename(args.at(-1))];
   process.stdout.write(fs.readFileSync(path.join(${JSON.stringify(resolve("tests/fixtures/phone-bundle-loads"))}, 'fixed-' + part + '.txt'), 'utf8'));
   process.exit(0);
 }
@@ -109,15 +106,15 @@ if (tool === 'security' || tool === 'codesign') process.exit(97);
 if (tool === 'xcodebuild' && args[0] === '-version') { console.log('Xcode 26.4'); process.exit(0); }
 if (args[0] === 'archive') {
   if (fail === 'archive') process.exit(7);
-  if (process.env.PHONE_TEST_SIGNER) console.log('/usr/bin/codesign --force --sign ' + process.env.PHONE_TEST_SIGNER + ' /archive/Infinitary.app');
+  if (process.env.PHONE_TEST_SIGNER) console.log('/usr/bin/codesign --force --sign ' + process.env.PHONE_TEST_SIGNER + ' /archive/HeyGM.app');
   // The project's actual metadata is the fixture. Only compiler-added fields
   // and supplied build settings are filled in, so an omitted iPad key fails too.
   let info = fs.readFileSync('ios/Info.plist', 'utf8');
   for (const name of ['PRODUCT_BUNDLE_IDENTIFIER', 'MARKETING_VERSION', 'CURRENT_PROJECT_VERSION']) {
     info = info.replaceAll('$(' + name + ')', setting(name));
   }
-  info = info.replaceAll('$(PRODUCT_NAME)', 'Infinitary').replaceAll('$(EXECUTABLE_NAME)', 'Infinitary');
-  if (fail === 'identity') info = info.replace('<key>CFBundleDisplayName</key><string>Infinitary</string>', '<key>CFBundleDisplayName</key><string>Wrong name</string>');
+  info = info.replaceAll('$(PRODUCT_NAME)', 'HeyGM').replaceAll('$(EXECUTABLE_NAME)', 'HeyGM');
+  if (fail === 'identity') info = info.replace('<key>CFBundleDisplayName</key><string>HeyGM</string>', '<key>CFBundleDisplayName</key><string>Wrong name</string>');
   if (fail === 'ipad-missing') {
     const start = info.indexOf('<key>UISupportedInterfaceOrientations~ipad</key>');
     if (start >= 0) info = info.slice(0, start) + info.slice(info.indexOf('</array>', start) + '</array>'.length);
@@ -125,15 +122,15 @@ if (args[0] === 'archive') {
   if (fail === 'ipad-incomplete') info = info.replace('<string>UIInterfaceOrientationPortraitUpsideDown</string>', '');
   const compiled = '<key>DTPlatformName</key><string>iphoneos</string><key>CFBundleIcons</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconName</key><string>AppIcon</string></dict></dict>';
   info = info.replace('</dict></plist>', compiled + '</dict></plist>');
-  const folder = path.join(get('-archivePath'), 'Products/Applications/Infinitary.app');
+  const folder = path.join(get('-archivePath'), 'Products/Applications/HeyGM.app');
   fs.mkdirSync(path.join(folder, 'Frameworks'), {recursive: true});
   fs.writeFileSync(path.join(folder, 'Info.plist'), info);
-  fs.writeFileSync(path.join(folder, 'Infinitary'), 'stand-in executable');
+  fs.writeFileSync(path.join(folder, 'HeyGM'), 'stand-in executable');
   // The Swift library copy Xcode puts in the bundle, which the app and its widget require through their runpaths.
   if (fail !== 'unbundled-library') fs.writeFileSync(path.join(folder, 'Frameworks/libswiftCompatibilitySpan.dylib'), 'stand-in library');
   // Each embedded part, from its own metadata and its target's own identifier in the project.
   const project = fs.readFileSync('ios/project.pbxproj', 'utf8');
-  for (const [plist, appex, failure] of [['NotificationsInfo.plist', 'InfinitaryNotifications', 'part-version'], ['WidgetInfo.plist', 'InfinitaryWidget', 'widget-version']]) {
+  for (const [plist, appex, failure] of [['NotificationsInfo.plist', 'HeyGMNotifications', 'part-version'], ['WidgetInfo.plist', 'HeyGMWidget', 'widget-version']]) {
     const partSettings = project.split('\\n').find(line => line.includes('INFOPLIST_FILE = ' + plist + ';'));
     let part = fs.readFileSync('ios/' + plist, 'utf8')
       .replaceAll('$(PRODUCT_BUNDLE_IDENTIFIER)', partSettings.match(/PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);/)[1]);
@@ -146,7 +143,7 @@ if (args[0] === 'archive') {
 } else if (args[0] === '-exportArchive') {
   if (fail === 'export') process.exit(8);
   const target = get('-exportPath'); fs.mkdirSync(target);
-  if (fail !== 'no-ipa') fs.writeFileSync(path.join(target, 'Infinitary.ipa'), 'stand-in exported archive');
+  if (fail !== 'no-ipa') fs.writeFileSync(path.join(target, 'HeyGM.ipa'), 'stand-in exported archive');
   if (fail === 'two-ipas') fs.writeFileSync(path.join(target, 'Other.ipa'), 'another archive');
 } else if (tool === 'xcrun' && args[0] === 'altool') {
   if (!entry.usesPreparedKey || !fs.existsSync(get('--file'))) process.exit(91);
@@ -162,7 +159,7 @@ if (args[0] === 'archive') {
     ...hostEnv(),
     HOME: home,
     CFFIXED_USER_HOME: home,
-    INFINITARY_LOCAL_CODESIGN_DIR: join(home, "unused"),
+    HEYGM_LOCAL_CODESIGN_DIR: join(home, "unused"),
     PATH: pathWithOwnPython(`${bin}:${dirname(process.execPath)}:${hostEnv().PATH}`),
     RUNNER_TEMP: temp,
     GITHUB_ENV: join(root, "github-env"),
@@ -217,7 +214,7 @@ globalThis.fetch = async (url, init) => {
   expect(output).not.toContain(privatePem);
   expect(output).not.toContain(env.APP_STORE_CONNECT_API_KEY);
   const files = readdirSync(temp);
-  expect(files.filter((name) => name.startsWith("infinitary-ios-release."))).toEqual([]);
+  expect(files.filter((name) => name.startsWith("heygm-ios-release."))).toEqual([]);
   let trace: {
     tool: string;
     args: string[];
@@ -246,7 +243,7 @@ globalThis.fetch = async (url, init) => {
       return "";
     }
   })();
-  const evidence = process.env.INFINITARY_PHONE_RELEASE_EVIDENCE;
+  const evidence = process.env.HEYGM_PHONE_RELEASE_EVIDENCE;
   if (evidence) {
     const folder = resolve(evidence);
     if (folder === resolve(".") || folder.startsWith(`${resolve(".")}/`)) {
@@ -303,7 +300,7 @@ describe("the TestFlight release command", () => {
       version: "0.1.0",
       build_number: "42.1",
       upload: "accepted",
-      app: "Infinitary",
+      app: "HeyGM",
     });
     const archiveCall = result.trace.find(
       (entry) => entry.tool === "xcodebuild" && entry.args[0] === "archive",
@@ -311,9 +308,7 @@ describe("the TestFlight release command", () => {
     expect(archiveCall?.args.some((arg: string) => arg.includes("-ltailscale_ios -lresolv"))).toBe(
       true,
     );
-    expect(archiveCall?.args.some((arg: string) => arg.includes("INFINITARY_LIBTAILSCALE"))).toBe(
-      true,
-    );
+    expect(archiveCall?.args.some((arg: string) => arg.includes("HEYGM_LIBTAILSCALE"))).toBe(true);
   });
   it("lists the eligible certificate after upload through the real cleanup entry point without a delete", async () => {
     const certificates = phoneCertificateFixture();
@@ -402,7 +397,7 @@ describe("the TestFlight release command", () => {
     ]);
     expect(result.receipt).toBeUndefined();
     expect(result.output).toContain(
-      "PlugIns/InfinitaryWidget.appex/InfinitaryWidget requires @rpath/libswiftCompatibilitySpan.dylib, but its runpaths " +
+      "PlugIns/HeyGMWidget.appex/HeyGMWidget requires @rpath/libswiftCompatibilitySpan.dylib, but its runpaths " +
         "(/usr/lib/swift, @executable_path/Frameworks, @executable_path/../../Frameworks) reach no file in the bundle",
     );
   });

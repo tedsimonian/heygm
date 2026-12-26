@@ -9,7 +9,7 @@ import { type OutputReportReads, OutputReports } from "./outputReport";
 import { SharingService } from "./sharingService";
 
 /**
- * The captain's choice on INF-14415 ("Privately to Infinitary Labs, typed
+ * The captain's choice on INF-14415 ("Privately to HeyGM contributors, typed
  * facts only, no words"; docs/sharing.md, "A report of a model's words"), as
  * one sentence: whatever the Diagnostics switch, the notice, other events,
  * a phone's events and the order they come in, pressing Send puts exactly one

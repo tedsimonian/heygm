@@ -170,7 +170,7 @@ function topPageOf(details: { initiatorOrigin?: string; frame?: Electron.WebFram
 function ordinaryUserAgent(userAgent: string): string {
   return userAgent
     .split(" ")
-    .filter((part) => !/^(Electron|firstmate|infinitary)/i.test(part))
+    .filter((part) => !/^(Electron|firstmate|heygm)/i.test(part))
     .join(" ");
 }
 
@@ -1105,7 +1105,7 @@ function freshChrome(
     const engine = chromeEngine(browser, {
       kept: true,
       profileDir: join(freshProfiles(), `${browser}-${id}`),
-      downloadsDir: join(app.getPath("temp"), `infinitary-task-downloads-${process.pid}-${id}`),
+      downloadsDir: join(app.getPath("temp"), `heygm-task-downloads-${process.pid}-${id}`),
       fresh: { stopped: () => forget(engine) },
     });
     return engine.open(input);
@@ -1187,7 +1187,7 @@ function chromeEngine(
       options.downloadsDir ??
       join(
         app.getPath("temp"),
-        `infinitary-task-downloads-${process.pid}-${browser}${options.kept ? "-kept" : ""}`,
+        `heygm-task-downloads-${process.pid}-${browser}${options.kept ? "-kept" : ""}`,
       ),
     policy: () => installedBrowserPolicy(browser),
     env: () => hostEnv(),
@@ -1218,4 +1218,4 @@ function chromeEngine(
 }
 
 /** Where a source build keeps its Chrome engines for its journeys: `globalThis[Symbol.for(...)]`. */
-export const CHROME_ENGINES = Symbol.for("infinitary.taskBrowser.chromeEngines");
+export const CHROME_ENGINES = Symbol.for("heygm.taskBrowser.chromeEngines");

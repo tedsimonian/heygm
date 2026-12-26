@@ -1,4 +1,4 @@
-import type { StoreValue } from "@infinitary/contracts";
+import type { StoreValue } from "@heygm/contracts";
 import { PANEL_GROUPS, type PanelGroup, type TagFilter } from "./rows";
 
 /**

@@ -15,10 +15,10 @@ const LANGUAGES = ["en", "ar", "de", "es", "fr", "ja", "ko", "pt-BR", "zh-Hans",
 describe("the reader sheet's docs link", () => {
   it("names the page in the person's language", () => {
     expect(readerFormatPage("en")).toBe(
-      "https://docs.getinfinitary.com/subscriptions-and-quota/#claude-code-access-through-a-hub",
+      "https://docs.heygm.invalid/subscriptions-and-quota/#claude-code-access-through-a-hub",
     );
     expect(readerFormatPage("zh-Hans")).toBe(
-      "https://docs.getinfinitary.com/zh-hans/subscriptions-and-quota/#claude-code-access-through-a-hub",
+      "https://docs.heygm.invalid/zh-hans/subscriptions-and-quota/#claude-code-access-through-a-hub",
     );
   });
 

@@ -57,13 +57,10 @@ it("gates managed home startup and checks the relay and dial signal guards", asy
   const dns = standInDnsSd([{ name: "Studio Mac", at: "studio.local" }]);
   writeTailscaleEnabledFile(userDataDir, true);
   vi.stubEnv("PI_OFFLINE", "1");
-  vi.stubEnv("INFINITARY_CONNECTION_LOOPBACK_PORT", String(port));
-  vi.stubEnv("INFINITARY_DNS_SD", dns);
-  vi.stubEnv("INFINITARY_SSH", process.execPath);
-  vi.stubEnv(
-    "INFINITARY_TAILSCALE_BIN",
-    writeTailscaleStandIn(userDataDir, { pidFile: tailscalePid }),
-  );
+  vi.stubEnv("HEYGM_CONNECTION_LOOPBACK_PORT", String(port));
+  vi.stubEnv("HEYGM_DNS_SD", dns);
+  vi.stubEnv("HEYGM_SSH", process.execPath);
+  vi.stubEnv("HEYGM_TAILSCALE_BIN", writeTailscaleStandIn(userDataDir, { pidFile: tailscalePid }));
   const sshStart = vi.spyOn(SshConnections.prototype, "start");
   const dial = vi.fn(async () => {
     throw new Error("Unexpected home dial");

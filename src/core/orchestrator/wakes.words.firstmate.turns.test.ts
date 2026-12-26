@@ -22,7 +22,7 @@ const CASES: WordsCases<FirstmateTurnWakeKind> = {
           kind: "possible-repetition",
           task: TASK,
           notice: {
-            identity: "github_read:/repos/infinitary-labs/infinitary/pulls/1061",
+            identity: "github_read:/repos/tedsimonian/heygm/pulls/1061",
             toolName: "github_read",
             count: 3,
             outcome: "worked",

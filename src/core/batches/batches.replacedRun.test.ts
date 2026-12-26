@@ -14,7 +14,7 @@ import { stub } from "../../../tests/helpers/githubForgeStub";
 // and branch renamed; the project and its host are `batchesHarness.ts`.
 
 const HEAD = "059ac8d708b4405a4924ff73718bddd899ed779a";
-const BRANCH = "infinitary-batch/2b974298";
+const BRANCH = "heygm-batch/2b974298";
 const OLDER = {
   id: 51582991550,
   name: "careful-review-check",

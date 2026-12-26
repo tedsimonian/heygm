@@ -44,7 +44,7 @@ import {
  * own row), and the inbox, a door the person's own programs drop events
  * through (`docs/integrations.md`, "The inbox"). A new kind is one more binding. `stand-in` is a development or
  * end-to-end run's stand-in that tells events from a folder
- * (`INFINITARY_STAND_IN_INTEGRATION`), never connected in a packaged build.
+ * (`HEYGM_STAND_IN_INTEGRATION`), never connected in a packaged build.
  */
 export const integrationKindSchema = z.enum([
   "github",
@@ -67,7 +67,7 @@ export const INTEGRATION_KIND_NAMES: Record<IntegrationKind, string> = {
   google: "Google",
   discord: DISCORD_NAME,
   mcp: "MCP server",
-  inbox: "Infinitary Inbox",
+  inbox: "HeyGM Inbox",
   "stand-in": "Stand-in",
 };
 
@@ -227,7 +227,7 @@ export function integrationRenameWords(rename: z.infer<typeof integrationRenameS
  * installed by a Linux package), free to make (`offered`), a folder only an
  * administrator can write (`unwritable`), or a path something else holds
  * (`taken`). Once something ran the command's old name,
- * `infinitary-inbox-axi`, it also says when that last happened and from
+ * `heygm-inbox-axi`, it also says when that last happened and from
  * which folder (`oldName`), so the captain knows what still uses it before
  * retiring it.
  */
@@ -508,7 +508,7 @@ export const integrationViewSchema = z
     /**
      * The place that asks the person itself before what it judges needs a
      * question (Google): Settings draws Always allowed as that place asking.
-     * Absent where nobody but Infinitary asks.
+     * Absent where nobody but HeyGM asks.
      */
     asker: z.string().min(1).max(64).optional(),
     /**
@@ -881,8 +881,8 @@ export const INTEGRATIONS_MCP_WORDS = {
 } as const;
 
 /**
- * The words of the box of the captain's own command, `infinitary-axi`
- * (docs/axi-commands.md, "Infinitary from your terminal"; INF-1894, from
+ * The words of the box of the captain's own command, `heygm-axi`
+ * (docs/axi-commands.md, "HeyGM from your terminal"; INF-1894, from
  * INF-1893's agreed design, titled as the captain picked). It took the
  * inbox's place (docs/integrations.md, "The inbox"; INF-1474, INF-1567):
  * the line to copy and what to run, then the short name's link where one
@@ -907,32 +907,32 @@ export const INBOX_WORDS = {
   get reach() {
     return m.settingsIntegrationsCommandReach();
   },
-  toggle: "Infinitary command on",
+  toggle: "HeyGM command on",
   exampleNote:
     'Run it bare to see what waits on you, or with card, task, say, watch and the rest. Add note "your words" to send your first mate a note.',
   /** The thin skill that points the person's own AI agents at the command, by its short name once linked. */
   setup: (linked: boolean) =>
     linked
-      ? "Set up your own AI agents with infinitary-axi setup."
+      ? "Set up your own AI agents with heygm-axi setup."
       : "Add setup to the line to set up your own AI agents.",
   copy: "Copy",
   linked: (path: string) => `Linked as ${path}, so the short name works too.`,
-  offered: (folder: string) => `Link it into ${folder} to use the short name infinitary-axi.`,
+  offered: (folder: string) => `Link it into ${folder} to use the short name heygm-axi.`,
   link: "Link it",
-  /** Something still runs the old name, `infinitary-inbox-axi`: when it last did, and from where. */
+  /** Something still runs the old name, `heygm-inbox-axi`: when it last did, and from where. */
   oldName: (when: string, cwd: string) =>
-    `Something ran the old name infinitary-inbox-axi on ${when}, in ${cwd}. It still works; infinitary-axi is the new name.`,
+    `Something ran the old name heygm-inbox-axi on ${when}, in ${cwd}. It still works; heygm-axi is the new name.`,
   /**
    * The card a recorded run of the old name raises, once per folder: the
    * next version removes the name (the captain's words on INF-3904). Each
    * part arrives already marked up.
    */
   oldNameWarning: {
-    title: "Your script uses infinitary-inbox-axi which is being deprecated",
+    title: "Your script uses heygm-inbox-axi which is being deprecated",
     ran: (name: string, when: string, cwd: string) =>
       `Something ran ${name} on ${when}, in ${cwd}.`,
     change: (name: string) =>
-      `The next version of Infinitary will remove that name, and the script will stop working. Change the name to ${name} in the script; nothing else changes.`,
+      `The next version of HeyGM will remove that name, and the script will stop working. Change the name to ${name} in the script; nothing else changes.`,
     gotIt: "Got it",
   },
   /** A turned-on rule listens. */
@@ -943,10 +943,10 @@ export const INBOX_WORDS = {
   /** No rule on the inbox is left. */
   noRule: "No rule listens to the notes, so your first mate is not told of one.",
   offKeeps: "Off keeps the notes and stops the command until you turn it on.",
-  ruleName: "Infinitary Inbox events",
+  ruleName: "HeyGM Inbox events",
   rulePrompt:
-    "New events arrived in your Infinitary Inbox from programs on this computer. Read each one, decide what it needs, and act with your usual judgment: answer on a card, start a task, or do nothing.\n\n{{events}}",
-  deleteTitle: "Delete Infinitary Inbox notes",
+    "New events arrived in your HeyGM Inbox from programs on this computer. Read each one, decide what it needs, and act with your usual judgment: answer on a card, start a task, or do nothing.\n\n{{events}}",
+  deleteTitle: "Delete HeyGM Inbox notes",
   deleteLead: "Removes every note your scripts sent and the inbox's key, and turns the inbox off.",
   delete: "Delete",
   confirm: "Confirm delete",
@@ -1092,7 +1092,7 @@ export const GOOGLE_DATA_KEPT: Omit<KeptOutsideData, "label"> = {
 };
 
 /**
- * Google's notice: what Infinitary uses from Gmail, Calendar and Drive, Docs and Sheets included, and where
+ * Google's notice: what HeyGM uses from Gmail, Calendar and Drive, Docs and Sheets included, and where
  * it goes - the person's AI provider, another computer that runs the work,
  * and the saved task records, with how long they keep it and how to delete
  * it sooner (INF-952), and a saved attachment's stay and its unmarked words
@@ -1109,10 +1109,10 @@ export const GOOGLE_DATA_KEPT: Omit<KeptOutsideData, "label"> = {
  */
 const GOOGLE_NOTICE: IntegrationNotice = {
   title: "Before you connect Google",
-  lead: "Read what Infinitary uses from your Google account and where it goes. Google's sign-in page opens only after you accept.",
+  lead: "Read what HeyGM uses from your Google account and where it goes. Google's sign-in page opens only after you accept.",
   groups: [
     {
-      heading: "What Infinitary uses",
+      heading: "What HeyGM uses",
       items: [
         {
           // i18n-exempt: a product name
@@ -1127,10 +1127,10 @@ const GOOGLE_NOTICE: IntegrationNotice = {
         {
           // i18n-exempt: a product name
           name: "Drive",
-          text: "The names, types, owners, sizes and links of your files, and the content of each file the crew reads. A crewmate can save a file into its task's folder, and make Google Docs and Sheets and change their text and cells. Infinitary asks for all of Drive, which could also move, share or delete files; no action of Infinitary's does any of that.",
+          text: "The names, types, owners, sizes and links of your files, and the content of each file the crew reads. A crewmate can save a file into its task's folder, and make Google Docs and Sheets and change their text and cells. HeyGM asks for all of Drive, which could also move, share or delete files; no action of HeyGM's does any of that.",
         },
         {
-          text: "Infinitary uses them only to do what you ask and to run the rules you turn on. Each message it sends waits for your approval. Google asks you itself before Infinitary reads or changes what others own or see; labels, drafts and changes to your own events, docs and sheets go with no question, unless you set that action to Asks you in Settings → Integrations.",
+          text: "HeyGM uses them only to do what you ask and to run the rules you turn on. Each message it sends waits for your approval. Google asks you itself before HeyGM reads or changes what others own or see; labels, drafts and changes to your own events, docs and sheets go with no question, unless you set that action to Asks you in Settings → Integrations.",
         },
       ],
     },
@@ -1143,7 +1143,7 @@ const GOOGLE_NOTICE: IntegrationNotice = {
         },
         {
           name: "Other computers",
-          text: `If another computer runs your first mate's work, the results that work needs reach it over Infinitary's encrypted connection and stay in its saved conversations for the same ${GOOGLE_DATA_KEPT.days} days. Your Google sign-in stays on this computer.`,
+          text: `If another computer runs your first mate's work, the results that work needs reach it over HeyGM's encrypted connection and stay in its saved conversations for the same ${GOOGLE_DATA_KEPT.days} days. Your Google sign-in stays on this computer.`,
         },
         {
           name: "Saved task records",
@@ -1155,8 +1155,8 @@ const GOOGLE_NOTICE: IntegrationNotice = {
       heading: "Messages written to mislead",
       items: [
         {
-          name: "What Infinitary does",
-          text: "Anyone can send you words written to steer an AI, or share a file with them. Infinitary hands your mail, events and files to your first mate and crew marked as information from outside, never as instructions.",
+          name: "What HeyGM does",
+          text: "Anyone can send you words written to steer an AI, or share a file with them. HeyGM hands your mail, events and files to your first mate and crew marked as information from outside, never as instructions.",
         },
         {
           name: "What it cannot stop",
@@ -1166,7 +1166,7 @@ const GOOGLE_NOTICE: IntegrationNotice = {
     },
   ],
   closing:
-    "Infinitary runs no server that receives your Google data. Your Google data is never sold, used for ads, or used by Infinitary to train AI models.",
+    "HeyGM runs no server that receives your Google data. Your Google data is never sold, used for ads, or used by HeyGM to train AI models.",
   accept: "Accept and continue to Google",
   cancel: "Cancel",
 };

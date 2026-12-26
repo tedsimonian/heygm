@@ -1,9 +1,9 @@
 ---
 title: Glosario
-description: Las palabras que Infinitary usa con un significado propio, cada una en una o dos frases, con un enlace a la página que la explica.
+description: Las palabras que HeyGM usa con un significado propio, cada una en una o dos frases, con un enlace a la página que la explica.
 ---
 
-Estas son las palabras que Infinitary usa con un significado propio, en el orden alfabético de sus nombres en inglés.
+Estas son las palabras que HeyGM usa con un significado propio, en el orden alfabético de sus nombres en inglés.
 Cada una enlaza con la página que la explica por completo.
 
 ## A {#a}
@@ -66,7 +66,7 @@ Consulta [Tu primera tarea](/es/your-first-task/#5-merge-it).
 
 ### Búsqueda de comandos {#command-search}
 
-Un cuadro de búsqueda que encuentra cualquier comando de Infinitary y muestra sus teclas.
+Un cuadro de búsqueda que encuentra cualquier comando de HeyGM y muestra sus teclas.
 Presiona ⌘K en una Mac, o Ctrl+K en Linux y Windows.
 Consulta [Teclado](/es/keyboard/#command-search).
 
@@ -79,12 +79,12 @@ Consulta [Tus otras computadoras](/es/your-other-computers/#a-computer-that-runs
 ### Computadora donde vive tu primer oficial {#computer-where-your-first-mate-lives}
 
 La única computadora que guarda a tu primer oficial, con sus tareas, tarjetas y conversación.
-Tus otras computadoras y tu teléfono llegan a tu primer oficial ahí, así que debe permanecer despierta con Infinitary abierto.
+Tus otras computadoras y tu teléfono llegan a tu primer oficial ahí, así que debe permanecer despierta con HeyGM abierto.
 Consulta [Tus otras computadoras](/es/your-other-computers/#the-computer-where-your-first-mate-lives).
 
 ### Controlando {#controlling}
 
-Lo que hace otra computadora que agregaste mientras Infinitary está abierto ahí: muestra a tu primer oficial desde la computadora donde vive.
+Lo que hace otra computadora que agregaste mientras HeyGM está abierto ahí: muestra a tu primer oficial desde la computadora donde vive.
 La parte superior de su ventana muestra el nombre de esa computadora después de un punto; deja el puntero sobre el punto, o llega a él con Tab, para leer «Controlando» y ese nombre.
 Consulta [Tus otras computadoras](/es/your-other-computers/#control-your-first-mate-from-another-computer).
 
@@ -123,7 +123,7 @@ Consulta [Lo que sale de tu computadora](/es/what-leaves-your-computer/#diagnost
 
 ### Primer oficial {#first-mate}
 
-Con quien hablas en Infinitary, dibujado en el centro de la ventana.
+Con quien hablas en HeyGM, dibujado en el centro de la ventana.
 Te responde, convierte el trabajo en tareas, inicia un tripulante en cada una y te trae tarjetas, y nunca edita tus archivos por su cuenta.
 Consulta [El primer oficial](/es/the-first-mate/).
 
@@ -187,7 +187,7 @@ Consulta [Tarjetas y decisiones](/es/cards-and-decisions/#notes-and-decisions).
 
 ### Fuera de alcance {#out-of-reach}
 
-Se dice de una computadora o un teléfono al que Infinitary no puede llegar en este momento, como uno en reposo, uno con Infinitary cerrado o uno en otra red.
+Se dice de una computadora o un teléfono al que HeyGM no puede llegar en este momento, como uno en reposo, uno con HeyGM cerrado o uno en otra red.
 El trabajo que lo necesita espera hasta que vuelva.
 Consulta [Solución de problemas](/es/troubleshooting/#another-computer-is-out-of-reach).
 
@@ -223,8 +223,8 @@ Consulta [Proyectos](/es/projects/).
 
 ### Archivos del proyecto {#project-files}
 
-La carpeta `.infinitary` en la raíz de un repositorio, con ajustes y automatizaciones que comparten todos los que trabajan en él.
-Infinitary la lee de la rama predeterminada, y una automatización nueva de ella espera a que la actives.
+La carpeta `.heygm` en la raíz de un repositorio, con ajustes y automatizaciones que comparten todos los que trabajan en él.
+HeyGM la lee de la rama predeterminada, y una automatización nueva de ella espera a que la actives.
 Consulta [Archivos del proyecto](/es/project-files/).
 
 ### Solicitud de incorporación de cambios {#pull-request}
@@ -277,7 +277,7 @@ Consulta [Manuales](/es/runbooks/).
 ### Secreto {#secret}
 
 Una contraseña o una clave que tu tripulación usa por su nombre, solo una vez que permites ese uso.
-Infinitary nunca vuelve a mostrar el valor, y ni tu primer oficial ni tu tripulación lo reciben.
+HeyGM nunca vuelve a mostrar el valor, y ni tu primer oficial ni tu tripulación lo reciben.
 Consulta [Secretos](/es/secrets/).
 
 ### Sitios con sesión iniciada {#signed-in-sites}

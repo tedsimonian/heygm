@@ -30,7 +30,7 @@ export type BedrockResolver = (hostname: string) => Promise<readonly string[]>;
 export type BedrockAddress = CustomApiDestination;
 
 /** Node's error code for an answer outside the approved network kind. */
-export const BEDROCK_DESTINATION_REFUSED = "ERR_INFINITARY_BEDROCK_DESTINATION";
+export const BEDROCK_DESTINATION_REFUSED = "ERR_HEYGM_BEDROCK_DESTINATION";
 
 export const lookupAll: BedrockResolver = async (hostname) =>
   (await dnsLookup(hostname, { all: true, verbatim: true })).map((answer) => answer.address);

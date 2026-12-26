@@ -38,7 +38,7 @@ test("an enrolled Mac copies to its own clipboard and the first mate names it in
   const testInfo = test.info();
   test.skip(hostPlatform() !== "darwin", "a paired Mac is the approving window");
   test.setTimeout(120_000);
-  const home = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: "MacBook Pro" } });
+  const home = await launchSecrets({ env: { HEYGM_DEVICE_NAME: "MacBook Pro" } });
   try {
     await home.app.evaluate(
       async (_electron, { label, value }) => {
@@ -53,13 +53,11 @@ test("an enrolled Mac copies to its own clipboard and the first mate names it in
       },
       { label: LABEL, value: VALUE },
     );
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
-    const mac = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: MAC } });
+    const invite = await home.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
+    const mac = await launchSecrets({ env: { HEYGM_DEVICE_NAME: MAC } });
     try {
       await mac.page.evaluate((link) => {
-        void window.infinitary.devices.join(link);
+        void window.heygm.devices.join(link);
       }, invite.link);
       await expect(mac.page.locator("[data-remote-control]")).toHaveAttribute(
         "data-remote-control",
@@ -71,12 +69,12 @@ test("an enrolled Mac copies to its own clipboard and the first mate names it in
       await pressKey(row.locator("summary"), "Enter");
       const copy = row.getByRole("button", { name: SECRET_COPY_WORDS.copy, exact: true });
       await expect(copy).toHaveAttribute("aria-disabled", "true");
-      const paired = (await home.page.evaluate(() => window.infinitary.devices.list())).find(
+      const paired = (await home.page.evaluate(() => window.heygm.devices.list())).find(
         ({ name }) => name === MAC,
       );
       if (!paired) throw new Error("The approving Mac did not pair");
       await home.page.evaluate(
-        (id) => window.infinitary.secrets.action({ kind: "ask-phone", paired: id }),
+        (id) => window.heygm.secrets.action({ kind: "ask-phone", paired: id }),
         paired.id,
       );
       await pressKey(
@@ -103,9 +101,7 @@ test("an enrolled Mac copies to its own clipboard and the first mate names it in
           () => (globalThis as SecretsJourneyGlobal).secretsJourney.clipboard.writes,
         ),
       ).toBe(0);
-      expect((await home.page.evaluate(() => window.infinitary.secrets.view())).history).toEqual(
-        [],
-      );
+      expect((await home.page.evaluate(() => window.heygm.secrets.view())).history).toEqual([]);
 
       await mac.app.evaluate(() => {
         (globalThis as SecretsJourneyGlobal).secretsJourney.confirmation = true;
@@ -127,7 +123,7 @@ test("an enrolled Mac copies to its own clipboard and the first mate names it in
       expect(
         await mac.page.evaluate((value) => document.body.textContent?.includes(value), VALUE),
       ).toBe(false);
-      const [record] = (await home.page.evaluate(() => window.infinitary.secrets.view())).history;
+      const [record] = (await home.page.evaluate(() => window.heygm.secrets.view())).history;
       if (!record) throw new Error("The home did not record the authorization");
       await expect(row.locator("summary")).toContainText(
         m.settingsSecretsCopyAuthorizedDate({
@@ -174,7 +170,7 @@ test("an enrolled Mac copies to its own clipboard and the first mate names it in
       const added = "Staging signing token";
       await home.page.evaluate(
         ({ label, value }) =>
-          window.infinitary.secrets.entry({
+          window.heygm.secrets.entry({
             label,
             value,
             expectedVersion: 0,

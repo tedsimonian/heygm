@@ -29,7 +29,7 @@ const FIXTURE = phonePushLettersFixture();
 function phonePushLettersFixture() {
   const path = fileURLToPath(
     new URL(
-      "../../ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhonePushLetters.json",
+      "../../ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhonePushLetters.json",
       import.meta.url,
     ),
   );
@@ -75,7 +75,7 @@ function relayStandIn() {
   return { boxes, reads, state, fetch: fetchStandIn };
 }
 
-function setup(dir = scratchDir("infinitary-phone-letters-")) {
+function setup(dir = scratchDir("heygm-phone-letters-")) {
   mkdirSync(dir, { recursive: true });
   const clock = { now: 1_795_000_000_000 };
   const problems: string[] = [];
@@ -291,7 +291,7 @@ describe("PhoneLetters", () => {
   });
 
   it("reads no box and never writes over a letter file it cannot read", async () => {
-    const dir = scratchDir("infinitary-phone-letters-");
+    const dir = scratchDir("heygm-phone-letters-");
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, "push-letters.json"), "{ not json");
     const { records, relay, letters, problems } = setup(dir);

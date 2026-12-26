@@ -7,7 +7,7 @@ import { forkChildProcess } from "../../src/core/sql/forkChildProcess";
  * message by running it, and says each line its guard has for Activity. One
  * given a program for Task Scheduler's is started again only by asking that.
  */
-const START_LABEL = "Infinitary guard's test";
+const START_LABEL = "HeyGM guard's test";
 const [, , guardEntry = "", dataDir = "", speed = "1", run = "", schtasks] = process.argv;
 const guard = startServerGuard({
   host: { spawner: forkChildProcess(guardEntry), speed: Number(speed) },

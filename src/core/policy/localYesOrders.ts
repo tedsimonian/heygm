@@ -12,7 +12,7 @@ import { type LocalYes, LocalYesRefusal } from "./localYes";
  * Which of a home's orders wait for a yes at a computer that runs work
  * (docs/managed-policy.md, "A yes on this computer"), and as what: opening a
  * conversation and giving it words, every file order but letting a copy go,
- * and each way of replacing Infinitary there. Every other order runs as it
+ * and each way of replacing HeyGM there. Every other order runs as it
  * did: what it does stays on this computer or only reads its state.
  */
 export const LOCAL_YES_ORDERS: Readonly<Record<string, LocalYesKind>> = {

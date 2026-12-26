@@ -3,13 +3,13 @@ import { KEY_TEXT_PATTERN } from "./devices";
 
 /**
  * Card pushes to a phone (docs/phone-push.md): the shapes a paired phone,
- * its computer and Infinitary's relay agree on. The computer seals each card
+ * its computer and HeyGM's relay agree on. The computer seals each card
  * for one phone under that phone's own key; the relay forwards bytes it
  * cannot read.
  */
 
-/** Where a computer posts every card push: Infinitary's relay (docs/architecture.md §1). */
-export const PHONE_PUSH_RELAY = "https://push.getinfinitary.com/v1/push";
+/** Where a computer posts every card push: HeyGM's relay (docs/architecture.md §1). */
+export const PHONE_PUSH_RELAY = "https://push.heygm.invalid/v1/push";
 
 /**
  * Where a computer posts a withdrawal, beside `PHONE_PUSH_RELAY` on the same
@@ -220,8 +220,8 @@ export function phoneLetterReadRelay(pushRelay: string): string {
  * and its sealing key with, from that computer's sealing key, with no salt.
  * The box names where the letter waits; the relay sees it, never the key.
  */
-export const LETTER_BOX_INFO = "infinitary-push letter box v1";
-export const LETTER_SEAL_INFO = "infinitary-push letter seal v1";
+export const LETTER_BOX_INFO = "heygm-push letter box v1";
+export const LETTER_SEAL_INFO = "heygm-push letter seal v1";
 
 /**
  * What one letter says once a computer opens it: renew, with the phone's

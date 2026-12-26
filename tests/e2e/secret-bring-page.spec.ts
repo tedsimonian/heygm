@@ -102,11 +102,11 @@ async function signedInConsole(launched: LaunchedApp, id: string, html = CONSOLE
   const control = (press: "take" | "return") =>
     page.evaluate(
       async ([taskId, press]) => {
-        const { browser } = (await window.infinitary.tasks.detail(taskId)) ?? {};
+        const { browser } = (await window.heygm.tasks.detail(taskId)) ?? {};
         if (!browser?.session || !browser.generation)
           throw new Error("The task has no open browser.");
         const { session, generation } = browser;
-        const answer = await window.infinitary.browser[press](taskId, { session, generation });
+        const answer = await window.heygm.browser[press](taskId, { session, generation });
         if (!answer.ok) throw new Error(answer.text);
       },
       [id, press] as const,
@@ -199,7 +199,7 @@ test("the captain's press moves the key a page shows into Secrets, and a typed f
       expect(await f.bring(other, `not-a-key-${other.replace(":", "-")}`)).toMatchObject({
         bring: { state: "unavailable" },
       });
-    const cards = await page.evaluate(() => window.infinitary.cards.list());
+    const cards = await page.evaluate(() => window.heygm.cards.list());
     expect(cards.filter((card) => card.taskId === "bring-page-kept")).toEqual([]);
     expect(await f.bring(ref ?? "", "app-key")).toMatchObject({ bring: { state: "waiting" } });
 

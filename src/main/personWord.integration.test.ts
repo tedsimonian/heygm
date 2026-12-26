@@ -201,7 +201,7 @@ describe("a refused launch's copy that shows a word", () => {
   it("settles as unshown when the copy cannot be started or its profile made", async () => {
     expect(
       await askPersonWord("dock", {
-        launcher: { execPath: join(scratchDir("person-word-none-"), "infinitary"), args: [] },
+        launcher: { execPath: join(scratchDir("person-word-none-"), "heygm"), args: [] },
         dataDir: dataFolder(),
       }),
     ).toBe("unshown");

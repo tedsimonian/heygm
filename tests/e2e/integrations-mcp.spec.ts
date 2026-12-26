@@ -85,7 +85,7 @@ import { pressKey, runFromSearch, typeInto, untilFocused } from "./windowKeys";
  *   2026-07-28 protocol era, run as a program on this computer over stdio,
  *   reading a notes file in this test's folder.
  * - Completion signal: the task's report carries the notes the server
- *   listed, and `window.infinitary.integrations.list()` holds the row; the
+ *   listed, and `window.heygm.integrations.list()` holds the row; the
  *   first mate's `write-answered` wake reaches its scripted model; the third
  *   task's report carries the server's answer to its second call; the
  *   fourth's report carries the one message naming all three outcomes.
@@ -104,8 +104,7 @@ async function approval(page: Page, title: string) {
     .poll(
       () =>
         page.evaluate(
-          async (wanted) =>
-            (await window.infinitary.cards.list()).some((card) => card.title === wanted),
+          async (wanted) => (await window.heygm.cards.list()).some((card) => card.title === wanted),
           title,
         ),
       { timeout: 60_000 },
@@ -129,10 +128,10 @@ test.afterEach(async () => {
 });
 
 test("an MCP server added from Settings by keys alone shows its own tools, and a crewmate reads through it", async () => {
-  const { notes, runs } = notesServer("infinitary-mcp-notes-");
+  const { notes, runs } = notesServer("heygm-mcp-notes-");
   launched = await launchApp({ withMockProvider: true, scenarios: [mcpNotes] });
   const { app, page } = launched;
-  const view = () => page.evaluate(() => window.infinitary.integrations.list());
+  const view = () => page.evaluate(() => window.heygm.integrations.list());
   const approvalFor = (title: string) => approval(page, title);
 
   await test.step("the chip's form adds the server and opens its row on its tools", async () => {
@@ -156,7 +155,7 @@ test("an MCP server added from Settings by keys alone shows its own tools, and a
     );
     await expect(name).toHaveAttribute("aria-invalid", "true");
     await expect(connect).toBeDisabled();
-    const evidenceDir = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+    const evidenceDir = process.env.HEYGM_TASK_EVIDENCE_DIR;
     if (evidenceDir) await regionShot(form, join(evidenceDir, "form-long-name-after.png"));
     await name.fill(MCP_NOTES_NAME);
     await runsField.fill(`${runs} ${"r".repeat(MCP_RUNS_MAX)}`);
@@ -233,7 +232,7 @@ test("an MCP server added from Settings by keys alone shows its own tools, and a
     // INF-1110: the Settings addition names the server in its completed record
     // and in the Activity the captain returns to, not the integration list.
     const addition = ACTIONS["integration-add-mcp"].done({ name: MCP_NOTES_NAME });
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.heygm.tasks.board());
     expect(
       board.tasks.filter((task) => task.kind === "operation" && task.title === addition),
     ).toMatchObject([{ status: "done", outcomeSummary: addition }]);
@@ -248,7 +247,7 @@ test("an MCP server added from Settings by keys alone shows its own tools, and a
     const approvalTitle = integrationApprovalTitle(NOTES_LIST_TITLE, MCP_NOTES_NAME);
     const approval = await approvalFor(approvalTitle);
     await expect(cardBody(page, approvalTitle).locator("body")).toContainText(MCP_NOTES_REASON);
-    const evidenceDir = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+    const evidenceDir = process.env.HEYGM_TASK_EVIDENCE_DIR;
     if (evidenceDir) {
       await resizeWindow(app, page, { width: 1280, height: 700 });
       await pressKey(approval.locator('[data-card-size-toggle="maximize"]'), "Enter");
@@ -264,10 +263,8 @@ test("an MCP server added from Settings by keys alone shows its own tools, and a
 
     const outcome = async (): Promise<string> =>
       page.evaluate(async (wanted) => {
-        const row = (await window.infinitary.tasks.board()).tasks.find(
-          (task) => task.title === wanted,
-        );
-        return row ? ((await window.infinitary.tasks.detail(row.id))?.outcome ?? "") : "";
+        const row = (await window.heygm.tasks.board()).tasks.find((task) => task.title === wanted);
+        return row ? ((await window.heygm.tasks.detail(row.id))?.outcome ?? "") : "";
       }, title);
     await expect.poll(outcome, { timeout: 60_000 }).toContain(MCP_NOTES_REPORT_PREFIX);
     const report = await outcome();
@@ -289,11 +286,11 @@ test("an MCP server added from Settings by keys alone shows its own tools, and a
     );
     await expect
       .poll(async () => {
-        const rows = await page.evaluate(() => window.infinitary.tasks.board());
+        const rows = await page.evaluate(() => window.heygm.tasks.board());
         const row = rows.tasks.find((task) => task.title === MCP_NOTES_CHANGE_MARKER);
         return row
           ? await page.evaluate(
-              async (id) => (await window.infinitary.tasks.detail(id))?.outcome,
+              async (id) => (await window.heygm.tasks.detail(id))?.outcome,
               row.id,
             )
           : "";
@@ -303,7 +300,7 @@ test("an MCP server added from Settings by keys alone shows its own tools, and a
     await input.fill(`${SPAWN_PROMPT_MARKER} ${MCP_NOTES_CHANGE_MARKER} again`);
     await input.press("Enter");
     outward = await approvalFor(outwardTitle);
-    const keptCard = (await page.evaluate(() => window.infinitary.cards.list())).find(
+    const keptCard = (await page.evaluate(() => window.heygm.cards.list())).find(
       (card) => card.title === outwardTitle,
     );
     expect(keptCard?.actions.find((action) => action.default)?.label).toBe(
@@ -341,22 +338,22 @@ test("an MCP server added from Settings by keys alone shows its own tools, and a
         join(evidenceDir, "settings-after.png"),
       );
 
-    const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+    const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
     if (evidence) writeFileSync(join(evidence, "integrations-mcp-report.txt"), `${report}\n`);
   });
 });
 
 test("the first mate's own change on an MCP server waits for the app's card, then runs once", async () => {
-  const { notes, runs } = notesServer("infinitary-mcp-firstmate-");
+  const { notes, runs } = notesServer("heygm-mcp-firstmate-");
   const firstmateSeen: McpNotesFirstmateSeen = { wakes: [] };
   launched = await launchApp({
     withMockProvider: true,
     scenarios: [mcpNotesFirstmate(firstmateSeen)],
   });
   const { page } = launched;
-  const view = () => page.evaluate(() => window.infinitary.integrations.list());
+  const view = () => page.evaluate(() => window.heygm.integrations.list());
   // The first journey adds the server by keys; this one adds it the same way Settings does.
-  await page.evaluate((server) => window.infinitary.integrations.addMcp(server), {
+  await page.evaluate((server) => window.heygm.integrations.addMcp(server), {
     name: MCP_NOTES_NAME,
     runs,
   });
@@ -371,7 +368,7 @@ test("the first mate's own change on an MCP server waits for the app's card, the
   const title = integrationApprovalTitle(NOTES_ADD_TOOL, MCP_NOTES_NAME);
   const card = await approval(page, title);
   await expect(cardBody(page, title).locator("body")).toContainText(MCP_NOTES_FIRSTMATE_REASON);
-  const held = (await page.evaluate(() => window.infinitary.cards.list())).find(
+  const held = (await page.evaluate(() => window.heygm.cards.list())).find(
     (shown) => shown.title === title,
   );
   expect(held?.taskId).toBeUndefined();
@@ -402,11 +399,11 @@ test("the first mate's own change on an MCP server waits for the app's card, the
 // above; the completion signal is both reminders in the notes file and the
 // task's report carrying the server's answer to the second call.
 test("a crewmate's change allowed for the rest of its task runs its next call without another card", async () => {
-  const { notes, runs } = notesServer("infinitary-mcp-task-allow-");
+  const { notes, runs } = notesServer("heygm-mcp-task-allow-");
   launched = await launchApp({ withMockProvider: true, scenarios: [mcpNotesTwice] });
   const { app, page } = launched;
-  const view = () => page.evaluate(() => window.infinitary.integrations.list());
-  await page.evaluate((server) => window.infinitary.integrations.addMcp(server), {
+  const view = () => page.evaluate(() => window.heygm.integrations.list());
+  await page.evaluate((server) => window.heygm.integrations.addMcp(server), {
     name: MCP_NOTES_NAME,
     runs,
   });
@@ -424,7 +421,7 @@ test("a crewmate's change allowed for the rest of its task runs its next call wi
       .filter({ hasText: new RegExp(`^${INTEGRATION_APPROVAL_WORDS.task}$`) })
       .locator("xpath=following-sibling::dd[1]"),
   ).toHaveText(INTEGRATION_ASK_WORDS.taskWhole);
-  const held = (await page.evaluate(() => window.infinitary.cards.list())).find(
+  const held = (await page.evaluate(() => window.heygm.cards.list())).find(
     (shown) => shown.title === title,
   );
   expect(held?.actions.map((action) => action.label)).toEqual([
@@ -436,7 +433,7 @@ test("a crewmate's change allowed for the rest of its task runs its next call wi
   expect(held?.actions.find((action) => action.default)?.label).toBe(
     INTEGRATION_APPROVAL_WORDS.once,
   );
-  const evidenceDir = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidenceDir = process.env.HEYGM_TASK_EVIDENCE_DIR;
   if (evidenceDir) {
     await resizeWindow(app, page, { width: 1280, height: 760 });
     const maximize = card.locator('[data-card-size-toggle="maximize"]');
@@ -454,18 +451,14 @@ test("a crewmate's change allowed for the rest of its task runs its next call wi
     .toEqual([...SAMPLE_NOTES, MCP_NOTES_REMINDER, MCP_NOTES_SECOND_REMINDER]);
   const outcome = async (): Promise<string> =>
     page.evaluate(async (wanted) => {
-      const row = (await window.infinitary.tasks.board()).tasks.find(
-        (task) => task.title === wanted,
-      );
-      return row ? ((await window.infinitary.tasks.detail(row.id))?.outcome ?? "") : "";
+      const row = (await window.heygm.tasks.board()).tasks.find((task) => task.title === wanted);
+      return row ? ((await window.heygm.tasks.detail(row.id))?.outcome ?? "") : "";
     }, MCP_NOTES_TWICE_MARKER);
   await expect.poll(outcome, { timeout: 60_000 }).toContain(MCP_NOTES_REPORT_PREFIX);
   // The stand-in's own answer to the second call, which raised no card.
   expect(await outcome()).toContain(addedNote(SAMPLE_NOTES.length + 2));
   expect(
-    (await page.evaluate(() => window.infinitary.cards.list())).filter(
-      (shown) => shown.title === title,
-    ),
+    (await page.evaluate(() => window.heygm.cards.list())).filter((shown) => shown.title === title),
   ).toEqual([]);
   // The choice kept nothing in Settings: the action still asks.
   expect((await view()).integrations[0]?.actions.find((a) => a.name === NOTES_ADD_TOOL)?.rule).toBe(
@@ -480,10 +473,10 @@ test("a crewmate's change allowed for the rest of its task runs its next call wi
 // data as above; the completion signal is the notes file holding the two
 // reminders and the task's report carrying that one message.
 test("a crewmate's asks to one connection fold into one card, and a row unticked by keys is refused", async () => {
-  const { notes, runs } = notesServer("infinitary-mcp-fold-");
+  const { notes, runs } = notesServer("heygm-mcp-fold-");
   launched = await launchApp({ withMockProvider: true, scenarios: [mcpNotesThree] });
   const { app, page } = launched;
-  await page.evaluate((server) => window.infinitary.integrations.addMcp(server), {
+  await page.evaluate((server) => window.heygm.integrations.addMcp(server), {
     name: MCP_NOTES_NAME,
     runs,
   });
@@ -502,11 +495,11 @@ test("a crewmate's asks to one connection fold into one card, and a row unticked
     await expect(rows.nth(index)).toContainText(note.reason);
   }
   expect(
-    (await page.evaluate(() => window.infinitary.cards.list())).filter((shown) =>
+    (await page.evaluate(() => window.heygm.cards.list())).filter((shown) =>
       shown.id.startsWith("integration-ask-"),
     ),
   ).toHaveLength(1);
-  const held = (await page.evaluate(() => window.infinitary.cards.list())).find(
+  const held = (await page.evaluate(() => window.heygm.cards.list())).find(
     (shown) => shown.title === title,
   );
   expect(held?.actions.find((action) => action.default)?.label).toBe(
@@ -515,7 +508,7 @@ test("a crewmate's asks to one connection fold into one card, and a row unticked
   const [first, left, third] = MCP_NOTES_THREE;
   await pressKey(rows.filter({ hasText: left.text }).getByRole("checkbox"), " ");
   await expect(rows.filter({ hasText: left.text }).getByRole("checkbox")).not.toBeChecked();
-  const evidenceDir = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidenceDir = process.env.HEYGM_TASK_EVIDENCE_DIR;
   if (evidenceDir) {
     await resizeWindow(app, page, { width: 1280, height: 1240 });
     const maximize = card.locator('[data-card-size-toggle="maximize"]');
@@ -541,10 +534,8 @@ test("a crewmate's asks to one connection fold into one card, and a row unticked
     .toEqual([...SAMPLE_NOTES, first.text, third.text]);
   const outcome = async (): Promise<string> =>
     page.evaluate(async (wanted) => {
-      const row = (await window.infinitary.tasks.board()).tasks.find(
-        (task) => task.title === wanted,
-      );
-      return row ? ((await window.infinitary.tasks.detail(row.id))?.outcome ?? "") : "";
+      const row = (await window.heygm.tasks.board()).tasks.find((task) => task.title === wanted);
+      return row ? ((await window.heygm.tasks.detail(row.id))?.outcome ?? "") : "";
     }, MCP_NOTES_THREE_MARKER);
   await expect.poll(outcome, { timeout: 60_000 }).toContain(MCP_NOTES_REPORT_PREFIX);
   const report = await outcome();
@@ -553,7 +544,7 @@ test("a crewmate's asks to one connection fold into one card, and a row unticked
   expect(report).toContain(addedNote(SAMPLE_NOTES.length + 2));
   if (evidenceDir) writeFileSync(join(evidenceDir, "fold-report.txt"), `${report}\n`);
   expect(
-    (await page.evaluate(() => window.infinitary.cards.list())).filter((shown) =>
+    (await page.evaluate(() => window.heygm.cards.list())).filter((shown) =>
       shown.id.startsWith("integration-ask-"),
     ),
   ).toEqual([]);
@@ -580,7 +571,7 @@ test("a crewmate's asks to one connection fold into one card, and a row unticked
  *   servers are this test's own.
  */
 test("an MCP server that asks for a sign-in signs in from Settings by keys", async () => {
-  const userDataDir = scratchDir("infinitary-mcp-sign-in-");
+  const userDataDir = scratchDir("heygm-mcp-sign-in-");
   const stand = await serveSignInNotes("modern");
   try {
     launched = await launchSecrets({ userDataDir });
@@ -646,7 +637,7 @@ test("an MCP server that asks for a sign-in signs in from Settings by keys", asy
       ).toHaveText(INTEGRATION_RULE_WORDS.ask);
       expect(stand.clients.size).toBe(1);
       expect(stand.lasting.size).toBe(1);
-      const view = await page.evaluate(() => window.infinitary.integrations.list());
+      const view = await page.evaluate(() => window.heygm.integrations.list());
       expect(view.integrations.map((entry) => [entry.id, entry.signIn, entry.health])).toEqual([
         ["mcp-notes", true, "ok"],
       ]);
@@ -689,7 +680,7 @@ test("an MCP server that asks for a sign-in signs in from Settings by keys", asy
  * - Shared resources: the fixed return port, for the sign-in's few seconds.
  */
 test("an MCP server that needs an app of your own signs in with its ID and secret by keys", async () => {
-  const userDataDir = scratchDir("infinitary-mcp-own-app-");
+  const userDataDir = scratchDir("heygm-mcp-own-app-");
   const appId = "1234567890.0987654321";
   const appSecret = "own-app-secret-5f1c9e";
   const stand = await serveSignInNotes("modern", {
@@ -779,7 +770,7 @@ test("an MCP server that needs an app of your own signs in with its ID and secre
       expect([...stand.clients.keys()]).toEqual([appId]);
       expect(stand.lasting.size).toBe(1);
       expect(stand.tokenHosts).toEqual([tokenHost]);
-      const view = await page.evaluate(() => window.infinitary.integrations.list());
+      const view = await page.evaluate(() => window.heygm.integrations.list());
       expect(view.integrations.map((entry) => [entry.id, entry.signIn, entry.health])).toEqual([
         ["mcp-notes", true, "ok"],
       ]);
@@ -809,7 +800,7 @@ test("an MCP server that needs an app of your own signs in with its ID and secre
  *   in no file or view; the first mate's card for a second workspace opens
  *   the setup by that name, with no page opened and no sign-in waiting.
  * - Data: the stand-in Slack (`tests/helpers/slackStandIn.ts`), reached in
- *   Slack's address's place through `INFINITARY_SLACK_URL`, behind a
+ *   Slack's address's place through `HEYGM_SLACK_URL`, behind a
  *   sign-in that knows one app returning to the fixed address.
  * - Completion signal: the row's effects, and the stand-in's record of that
  *   one app and one lasting key.
@@ -818,14 +809,14 @@ test("an MCP server that needs an app of your own signs in with its ID and secre
  * - Shared resources: the fixed return port, for the sign-in's few seconds.
  */
 test("Slack connects through the team's own app from its setup by keys, and the first mate's card opens the setup", async () => {
-  const userDataDir = scratchDir("infinitary-slack-");
+  const userDataDir = scratchDir("heygm-slack-");
   const appId = "30783181203.12823211213939";
   const appSecret = "slack-app-secret-7d41c0";
   const slack = await serveSlack({ id: appId, redirect: mcpOwnAppReturn(), secret: appSecret });
   try {
     launched = await launchSecrets({
       userDataDir,
-      env: { INFINITARY_SLACK_URL: slack.notes.url },
+      env: { HEYGM_SLACK_URL: slack.notes.url },
     });
     const { app, page } = launched;
     await app.evaluate(({ shell }) => {
@@ -903,7 +894,7 @@ test("Slack connects through the team's own app from its setup by keys, and the 
       await expect(row).toContainText(INTEGRATIONS_MCP_WORDS.connected, { timeout: 30_000 });
       expect([...slack.clients.keys()]).toEqual([appId]);
       expect(slack.lasting.size).toBe(1);
-      const view = await page.evaluate(() => window.infinitary.integrations.list());
+      const view = await page.evaluate(() => window.heygm.integrations.list());
       const slackRow = view.integrations.find((entry) => entry.id === "mcp-slack");
       expect(slackRow?.runs).toBe(SLACK_MCP_ADDRESS);
       const effect = (name: string) =>
@@ -922,7 +913,7 @@ test("Slack connects through the team's own app from its setup by keys, and the 
 
     await test.step("the first mate's card for a second workspace opens the setup by its name, with nothing started", async () => {
       const value = { kind: "mcp", name: "Slack Harbour", runs: SLACK_MCP_ADDRESS };
-      const current = await page.evaluate(() => window.infinitary.integrations.list());
+      const current = await page.evaluate(() => window.heygm.integrations.list());
       const offer = offeredCard("integration-add", value, current);
       await leaveSettings(page);
       await askFirstmate(

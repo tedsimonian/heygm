@@ -31,7 +31,7 @@ export function TaskResourceUse({ taskId }: { taskId: string }) {
       const requested = ++generation;
       // The Use cell's own read: while it is all that asks and no crew work
       // goes on, the home refreshes every four seconds (`task-use-readings.md`).
-      void window.infinitary.devices
+      void window.heygm.devices
         .resourcesForUse()
         .then((value) => {
           if (live && generation === requested) setView(value);

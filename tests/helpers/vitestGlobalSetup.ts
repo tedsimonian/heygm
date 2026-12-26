@@ -20,7 +20,7 @@ import { holdRunnerGitSettings } from "./runnerGitSettings";
 import { leaveRunnerSession } from "./runnerSession";
 import { closeRunTempRoot, leakReport, openRunTempRoot } from "./runTempRoot";
 
-const OWNED = "INFINITARY_UNIT_TEMP_ROOT_OWNED";
+const OWNED = "HEYGM_UNIT_TEMP_ROOT_OWNED";
 
 /**
  * The browser layer's Chromium profile and artifacts (vitest.config.ts,
@@ -44,7 +44,7 @@ export default async function setup(project: TestProject): Promise<() => Promise
   // root and the rest share it.
   if (process.env[OWNED]) return async () => undefined;
   const paths = project.vitest.state.pathsSet;
-  const previousHold = process.env.INFINITARY_LOAD_HOLD;
+  const previousHold = process.env.HEYGM_LOAD_HOLD;
   const previousPassed = process.env[PASSED_HOLD_ENV];
   let runPlace: HeavyRunPlace = { close() {} };
   const holdWorkers = (workers: number) => {
@@ -129,8 +129,8 @@ export default async function setup(project: TestProject): Promise<() => Promise
       process.exitCode = 1;
       throw error;
     } finally {
-      if (previousHold === undefined) delete process.env.INFINITARY_LOAD_HOLD;
-      else process.env.INFINITARY_LOAD_HOLD = previousHold;
+      if (previousHold === undefined) delete process.env.HEYGM_LOAD_HOLD;
+      else process.env.HEYGM_LOAD_HOLD = previousHold;
       if (previousPassed === undefined) delete process.env[PASSED_HOLD_ENV];
       else process.env[PASSED_HOLD_ENV] = previousPassed;
       runPlace.close();

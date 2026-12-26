@@ -68,11 +68,11 @@ let exports: string;
 beforeAll(() => {
   dir = scratchDir("custom-ca-home-");
   vi.stubEnv("HOME", dir);
-  vi.stubEnv("INFINITARY_LOCAL_CODESIGN_DIR", join(dir, "signing"));
+  vi.stubEnv("HEYGM_LOCAL_CODESIGN_DIR", join(dir, "signing"));
   ({ ca, otherCa, leaf, leafKey, expired, badSignature } = customApiCaFixture(dir));
   exports = join(dir, "exports");
   execFileSync("bash", [MAKE_CERTS, exports], {
-    env: { ...hostEnv(), HOME: dir, INFINITARY_LOCAL_CODESIGN_DIR: join(dir, "signing") },
+    env: { ...hostEnv(), HOME: dir, HEYGM_LOCAL_CODESIGN_DIR: join(dir, "signing") },
     stdio: "pipe",
   });
 }, 15_000);

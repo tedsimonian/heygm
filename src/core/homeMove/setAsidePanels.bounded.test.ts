@@ -89,12 +89,12 @@ function leaveRecord(aside: string): void {
 /** Made once and copied into each case: making a database takes over a second. */
 let record: string;
 beforeAll(() => {
-  record = scratchDir("infinitary-set-aside-record-");
+  record = scratchDir("heygm-set-aside-record-");
   leaveRecord(record);
 });
 
 function computer(place = "move-1") {
-  const root = scratchDir("infinitary-set-aside-panels-");
+  const root = scratchDir("heygm-set-aside-panels-");
   const homeData = join(root, "userData");
   const aside = join(homeData, "moved-away", place);
   cpSync(record, aside, { recursive: true });
@@ -152,7 +152,7 @@ const databaseFiles = (aside: string) =>
  * folder's time and would bring the next pass back to it whatever it noted.
  */
 function left(aside: string): string[] {
-  const copy = scratchDir("infinitary-set-aside-read-");
+  const copy = scratchDir("heygm-set-aside-read-");
   for (const name of databaseFiles(aside)) copyFileSync(join(aside, name), join(copy, name));
   const db = new Database(join(copy, "firstmate.db"), { readonly: true });
   try {

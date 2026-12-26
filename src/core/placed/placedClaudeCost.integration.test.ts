@@ -61,7 +61,7 @@ afterEach(async () => {
 
 it("holds a placed Claude crewmate at the next model boundary without losing its running tool", async () => {
   const model = { provider: CLAUDE_MODEL_PROVIDER, id: "claude-haiku-4-5" };
-  const home = scratchDir("infinitary-placed-cost-client-");
+  const home = scratchDir("heygm-placed-cost-client-");
   const api = await startStubApi();
   const executable = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0 },
@@ -70,7 +70,7 @@ it("holds a placed Claude crewmate at the next model boundary without losing its
   vi.stubEnv("HOME", home);
   vi.stubEnv("CFFIXED_USER_HOME", home);
   vi.stubEnv("CLAUDE_CONFIG_DIR", join(home, ".claude"));
-  vi.stubEnv("INFINITARY_CLAUDE_CLI", executable);
+  vi.stubEnv("HEYGM_CLAUDE_CLI", executable);
   for (const key of Object.keys(process.env))
     if (
       key.startsWith("OTEL_") ||

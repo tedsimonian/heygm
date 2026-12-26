@@ -10,7 +10,7 @@ import { SHARED_NAME_MAX } from "./share/sharedCard";
  */
 
 /**
- * The free allowance, as the share service's limits table holds it (the infinitary-infra repository's
+ * The free allowance, as the share service's limits table holds it (the heygm-infra repository's
  * `infra/share/limits.mjs`): open links at once and the most days one lasts, and the smaller allowance a first mate has
  * for the week after its first link. The service has no read for it, so the app keeps this copy: it shows it, and
  * Create link refuses on its own count of open links before asking the service, which refuses past its own limits too.

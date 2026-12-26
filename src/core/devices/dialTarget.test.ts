@@ -68,7 +68,7 @@ async function home() {
   }) as CoreDispatch;
   const port = await claimedPort();
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-target-home-"), "devices"),
+    dir: join(scratchDir("heygm-target-home-"), "devices"),
     onProblem: () => {},
     interfaces: () => ({}),
     port,

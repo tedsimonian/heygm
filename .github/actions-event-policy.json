@@ -4,10 +4,10 @@
   "conditions": {
     "workflow_path": {
       "include": [
-        ".github/workflows/careful-review-check.yml",
-        ".github/workflows/check-file-flag.yml",
-        ".github/workflows/contributor-agreement.yml",
-        ".github/workflows/registry.yml"
+        ".github/upstream-workflows/careful-review-check.yml",
+        ".github/upstream-workflows/check-file-flag.yml",
+        ".github/upstream-workflows/contributor-agreement.yml",
+        ".github/upstream-workflows/registry.yml"
       ],
       "exclude": []
     }

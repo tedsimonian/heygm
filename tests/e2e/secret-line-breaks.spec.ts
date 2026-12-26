@@ -33,7 +33,7 @@ const privateKey = () =>
 
 /**
  * Gives `task` the task channel, runs a recipient that writes the variable it
- * gets to a file, approves the run once on Infinitary's own card and answers
+ * gets to a file, approves the run once on HeyGM's own card and answers
  * the bytes the recipient received. `reveal` brings the card forward where
  * another view covers it.
  */
@@ -163,7 +163,7 @@ test("a multi-line value pasted in Settings reaches the command with its line br
     await expect(field).toBeFocused();
     await pasteInto(field, value);
     await masked(field, value);
-    const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+    const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
     if (evidence && test.info().repeatEachIndex === 0)
       await regionShot(
         section.getByRole("form", { name: SECRETS_WORDS.add }),
@@ -193,7 +193,7 @@ test("a multi-line value pasted in Settings reaches the command with its line br
 
 // Intent: the captain's ask (INF-4830), on the other surface where a value is
 // entered: a crewmate's ask to keep a secret, answered in the masked field
-// Infinitary draws on its own card. The pasted value keeps every line break on
+// HeyGM draws on its own card. The pasted value keeps every line break on
 // its way to an approved command.
 // Data: a freshly made, invented PEM private key and an invented token; the
 // real app, renderer, IPC, task command, sealed files and a /bin/sh recipient
@@ -239,7 +239,7 @@ test("a multi-line value pasted in an ask's field reaches the command with its l
     await pressKey(keyField, "Enter");
     await expect(tokenField).toBeFocused();
     await typeInto(tokenField, "invented-registry-token-4830");
-    const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+    const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
     if (evidence && test.info().repeatEachIndex === 0) {
       await regionShot(card, join(evidence, "ask-multiline-pasted.png"));
       await focusOn(tokenField);

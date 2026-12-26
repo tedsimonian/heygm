@@ -7,7 +7,7 @@
 //
 // Each report folder is a `vitest-reads` folder the unit groups kept
 // (tests/helpers/readRecorder.ts): one JSON report per test file.
-// .github/workflows/test-times.yml rebuilds the ledger once a day from the
+// .github/upstream-workflows/test-times.yml rebuilds the ledger once a day from the
 // newest passed merge batch, beside the measured test times.
 
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";

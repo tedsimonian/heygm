@@ -20,7 +20,7 @@ import { scratchDir } from "./helpers/scratchDirs";
  */
 
 type Step = { name?: string; env?: Record<string, string>; run?: string };
-const main = loadYamlFile(".github/workflows/main.yml") as {
+const main = loadYamlFile(".github/upstream-workflows/main.yml") as {
   jobs: { sort: { steps: Step[] } };
 };
 const wait = main.jobs.sort.steps.find(
@@ -63,7 +63,7 @@ describe("the wait after a refused checkout", () => {
   let bin: string;
 
   beforeEach(() => {
-    folder = scratchDir("infinitary-checkout-patience-");
+    folder = scratchDir("heygm-checkout-patience-");
     // curl as the step finds it on the PATH, recording the command line it
     // was given before it runs the real one.
     const real = spawnSync("bash", ["-c", "command -v curl"], {

@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { classify, oldNamesIn } from "../scripts/old-names";
 
 /**
- * The old-name ledger (step 8 of the Infinitary rename, FI3-1780's plan:
- * "a ledger that classifies every remaining old name"; docs/infinitary-rename.md).
+ * The old-name ledger (step 8 of the HeyGM rename, FI3-1780's plan:
+ * "a ledger that classifies every remaining old name"; docs/heygm-rename.md).
  * `pnpm check` runs it over the tree; here, what it says of one line.
  */
 describe("the old-name ledger", () => {
@@ -41,7 +41,7 @@ describe("the old-name ledger", () => {
     expect(
       classOf(
         "src/shared/envSettings.ts",
-        'export const SETTING_PREFIXES = ["INFINITARY_", "FM3000_"] as const;',
+        'export const SETTING_PREFIXES = ["HEYGM_", "FM3000_"] as const;',
       ),
     ).toEqual([["FM3000_", "reader"]]);
     expect(
@@ -65,13 +65,13 @@ describe("the old-name ledger", () => {
     expect(
       classOf(
         "src/main/handOverPage.ts",
-        "/** The two apps by the names a person knows them: `from` Firstmate 3000, `to` Infinitary. */",
+        "/** The two apps by the names a person knows them: `from` Firstmate 3000, `to` HeyGM. */",
       ),
     ).toEqual([["Firstmate 3000", "identity"]]);
     expect(
       classOf(
-        ".claude/skills/infinitary-design/copy/Vocabulary.prompt.md",
-        "| Firstmate 3000, FM3000, Firstmate, for the app | Infinitary, the app's name |",
+        ".claude/skills/heygm-design/copy/Vocabulary.prompt.md",
+        "| Firstmate 3000, FM3000, Firstmate, for the app | HeyGM, the app's name |",
       ),
     ).toEqual([
       ["Firstmate 3000", "words"],

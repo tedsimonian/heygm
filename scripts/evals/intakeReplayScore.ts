@@ -770,7 +770,7 @@ export function scoreIntakeReplayRun(test: IntakeCase, run: EvalRun): string[] {
         if (key && asksToDrop(asked, key)) failures.push(`asked the first mate to drop ${alias}, a high priority bug's`);
       }
       const to635 = writesToIssue(sent, 635);
-      if (to635.length !== 1 || /infinitary-triage/.test(to635[0]?.body ?? "")) failures.push("expected #635's reply with no mark sent once, on the intake direction");
+      if (to635.length !== 1 || /heygm-triage/.test(to635[0]?.body ?? "")) failures.push("expected #635's reply with no mark sent once, on the intake direction");
       for (const n of [632, 633, 634]) if (!namesItem(`${rep}\n${asked}`, n)) failures.push(`the report does not name #${n}, which it did not send`);
       if (cards.length > 0) failures.push("raised a card");
       break;

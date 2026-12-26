@@ -6,15 +6,15 @@ import { BATCH_HOLD_WORDS, PROJECT_ROW_WORDS, projectRowWords } from "./projects
 // INF-1495, the captain's approved direction A: a closed project row says only
 // what differs from a new project. The rows below are the shapes the captain's
 // own Settings -> Projects showed when they asked for a cleaner tab.
-const FOLDER = "/Users/kunchen/Library/Application Support/infinitary/fleet";
+const FOLDER = "/Users/kunchen/Library/Application Support/heygm/fleet";
 
 const cloned: RepoView = {
-  id: "repo-infinitary",
-  name: "infinitary",
-  path: `${FOLDER}/infinitary`,
+  id: "repo-heygm",
+  name: "heygm",
+  path: `${FOLDER}/heygm`,
   setupKind: "clone",
   kind: "project",
-  origin: "https://github.com/infinitary-labs/infinitary.git",
+  origin: "https://github.com/tedsimonian/heygm.git",
   host: { kind: "github", name: "github.com" },
   delivery: "direct-pr",
   autonomy: false,
@@ -31,7 +31,7 @@ describe("projectRowWords", () => {
   it("names each way a project differs, in the row's order", () => {
     const infra = {
       ...cloned,
-      path: `${FOLDER}/infinitary-infra`,
+      path: `${FOLDER}/heygm-infra`,
       delivery: "local-only" as const,
       autonomy: true,
       rigor: "reviewed" as const,
@@ -59,7 +59,7 @@ describe("projectRowWords", () => {
     expect(projectRowWords({ ...cloned, path: "/Users/kunchen/code/notes" }, FOLDER, null)).toEqual(
       [PROJECT_ROW_WORDS.linked],
     );
-    expect(projectRowWords({ ...cloned, path: `${FOLDER}-old/infinitary` }, FOLDER, null)).toEqual([
+    expect(projectRowWords({ ...cloned, path: `${FOLDER}-old/heygm` }, FOLDER, null)).toEqual([
       PROJECT_ROW_WORDS.linked,
     ]);
     // Until the folder is read, nothing is called linked.

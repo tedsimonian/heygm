@@ -101,7 +101,7 @@ export async function replayOnce(
     description: tool.description,
     parameters: tool.inputSchema as BoundTool["parameters"],
     run: async (params: unknown) => {
-      const recorded = recordedAnswer(fork, `mcp__infinitary__${tool.name}`, params);
+      const recorded = recordedAnswer(fork, `mcp__heygm__${tool.name}`, params);
       if (!recorded) throw new Error(STOP);
       if (recorded.is_error) throw new Error(resultText(recorded));
       return { text: resultText(recorded) };
@@ -133,7 +133,7 @@ export async function replayOnce(
       settingSources: [],
       strictMcpConfig: true,
       systemPrompt: fork.system,
-      mcpServers: { infinitary: claudeToolServer(tools) } as never,
+      mcpServers: { heygm: claudeToolServer(tools) } as never,
       model: input.model,
       ...(fork.effort ? { effort: fork.effort as never } : {}),
       maxTurns: MAX_TURNS,

@@ -13,7 +13,7 @@ import { guardMatches } from "./guard";
 function deps(): FeedbackHostDeps {
   const none = () => [];
   return {
-    repository: "infinitary-labs/infinitary-apps",
+    repository: "tedsimonian/heygm",
     app: { version: "0.8.6", channel: () => "alpha", install: () => "app", language: () => "en" },
     system: { name: "macOS", version: "26.1", chip: "arm64" },
     computerNames: () => ["Maria’s MacBook Pro", "Marias-MacBook-Pro.local"],

@@ -32,19 +32,19 @@ export function startOverlayStore(): Promise<void> {
   set({ initialized: true });
   // A card counts as seen only while someone is at this computer, as in the window (../cards/useSeenReport.ts).
   followPresence();
-  window.infinitary.devices.onThisMac((thisMac) => get().applyThisMac(thisMac));
-  void window.infinitary.devices
+  window.heygm.devices.onThisMac((thisMac) => get().applyThisMac(thisMac));
+  void window.heygm.devices
     .thisMac()
     .then((thisMac) => {
       if (!get().thisMac) get().applyThisMac(thisMac);
     })
     .catch(() => {});
-  window.infinitary.cards.onCards((cards) => get().applyCards(cards));
+  window.heygm.cards.onCards((cards) => get().applyCards(cards));
   // The project focus holds other projects' cards back here as in the window (docs/project-focus.md).
   projectFocus.subscribe(() => get().applyHold());
-  window.infinitary.cards.onThread((thread) => get().applyThread(thread.cardId, thread.messages));
+  window.heygm.cards.onThread((thread) => get().applyThread(thread.cardId, thread.messages));
   drafts = startCardDrafts(get, set, subscribe);
-  window.infinitary.events.on((event) => {
+  window.heygm.events.on((event) => {
     if (ROUND_EVENTS.has(event.type)) get().applyEvent(event);
   });
   // The box takes nothing while the first-launch gate is up, as the window's does (`mainInputHeld`).
@@ -69,7 +69,7 @@ export function settleOverlayDrafts(): Promise<void> {
   const back =
     lent === null
       ? Promise.resolve()
-      : window.infinitary.cardOverlay
+      : window.heygm.cardOverlay
           .handBack({ ask: lent, draft: mainDraftOf(useShellStore.getState()) })
           .then(() => {});
   return Promise.all([drafts?.settle() ?? Promise.resolve(), back]).then(() => {});

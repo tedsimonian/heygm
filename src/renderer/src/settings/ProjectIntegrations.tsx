@@ -30,15 +30,13 @@ export function ProjectIntegrations({ projectId }: { projectId: string }) {
   const [integrations, setIntegrations] = useState<readonly IntegrationView[]>([]);
   useEffect(() => {
     let live = true;
-    void window.infinitary.integrations.list().then(
+    void window.heygm.integrations.list().then(
       (view) => {
         if (live) setIntegrations(view.integrations);
       },
       () => {},
     );
-    const off = window.infinitary.integrations.onChange((view) =>
-      setIntegrations(view.integrations),
-    );
+    const off = window.heygm.integrations.onChange((view) => setIntegrations(view.integrations));
     return () => {
       live = false;
       off();

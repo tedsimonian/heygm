@@ -6,7 +6,7 @@ import { LinuxHold } from "./linuxAwakeHold";
 
 /** What a Linux computer's list of holds shows, which reads no catalog. */
 // i18n-exempt: the system's own list of holds
-const HOLD_WORDS = { app: "Infinitary", reason: "Your crew is working on this computer" };
+const HOLD_WORDS = { app: "HeyGM", reason: "Your crew is working on this computer" };
 
 type Electron = Pick<typeof import("electron"), "powerSaveBlocker" | "powerMonitor">;
 
@@ -25,7 +25,7 @@ type Electron = Pick<typeof import("electron"), "powerSaveBlocker" | "powerMonit
  * On Linux it is the desktop's own block on idle sleep, or `systemd-inhibit`
  * where no desktop offers one (`LinuxHold`).
  *
- * `INFINITARY_STAND_IN_POWER` (`plugged` or `battery`) stands in for the
+ * `HEYGM_STAND_IN_POWER` (`plugged` or `battery`) stands in for the
  * power source in a run that is not the packaged app, so a journey on a
  * plugged-in runner reads battery.
  */

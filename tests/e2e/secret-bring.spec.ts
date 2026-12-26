@@ -24,9 +24,9 @@ const REASON = "Move the staging keys out of Automic Vault";
 
 // Intent: INF-4718's plan, piece 1, approved by the captain: "a way for users
 // who have secrets stored in automic vault to easily migrate secrets into
-// infinitary... we need to handle secrets safely not leaking it in plain text
+// heygm... we need to handle secrets safely not leaking it in plain text
 // into unintended places". A crewmate asks to bring two secrets from a tool's
-// command; Infinitary's own card shows the exact command and one tick box
+// command; HeyGM's own card shows the exact command and one tick box
 // each, a name Secrets already keeps arriving unticked; the captain brings
 // the other by keys alone.
 // Data: a stand-in tool that prints invented values as `/usr/bin/env -0`

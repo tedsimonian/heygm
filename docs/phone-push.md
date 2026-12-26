@@ -1,12 +1,12 @@
 # Card pushes to a phone
 
-How a paired iPhone or iPad hears a card while Infinitary is closed there: the computer seals each card for that phone alone and posts it to Infinitary's relay, which wakes the phone through Apple's push service.
+How a paired iPhone or iPad hears a card while HeyGM is closed there: the computer seals each card for that phone alone and posts it to HeyGM's relay, which wakes the phone through Apple's push service.
 An Android phone is woken the same way through Google's Firebase Cloud Messaging (FCM) ("An Android phone" below).
-Only Apple's push service wakes a closed iPhone app, and Apple takes a push for Infinitary only from whoever holds Infinitary's push key, which never ships inside the desktop app.
+Only Apple's push service wakes a closed iPhone app, and Apple takes a push for HeyGM only from whoever holds HeyGM's push key, which never ships inside the desktop app.
 So the relay holds the key and forwards bytes it cannot read; only the phone's own key opens them.
 This page is the computer's half and the shapes the phone and the relay build on (`src/shared/phonePush.ts`); the phone's half is `docs/ios.md`, "Card pushes".
 
-When the administrator sets `disableRemoteAccess`, the computer closes the phone door and refuses `infinitary link`.
+When the administrator sets `disableRemoteAccess`, the computer closes the phone door and refuses `heygm link`.
 It stops sending phone pushes and relay letters; a paired iPhone or iPad sees the computer as out of reach.
 An `allowRemoteAccess` list without `phones` stops the pushes and letters and refuses a phone's link and connection, while the phone door stays for a computer's link as long as another network kind is allowed (`docs/managed-policy.md`, "Remote access by kind").
 
@@ -35,7 +35,7 @@ The refused grant is remembered only while the computer runs; after a restart it
 The token and grant take the relay's own shapes, so the computer refuses a registration the relay would refuse.
 
 A phone withdraws by handing null: the computer forgets its push address, grant and key, answers `{ "kept": false }`, and sends it nothing more until it hands a registration again.
-The phone does this whenever notifications for Infinitary are off in its own Settings, checked each time Infinitary opens there, so a phone that turned them off stops its computer sending at its next open rather than only hiding what arrives.
+The phone does this whenever notifications for HeyGM are off in its own Settings, checked each time HeyGM opens there, so a phone that turned them off stops its computer sending at its next open rather than only hiding what arrives.
 It hands null on each welcome from its computer while they are off, as it hands its registration on each welcome while they are on, so a phone that opens away from its computer's network still stops it sending as soon as it next connects.
 
 The dispatcher answers it only for the paired phone that asks, named by its connection (`answerPhoneAsk`, `src/core/phoneAsks.ts`): the computer's own window, the local door and a paired Mac are refused.
@@ -60,7 +60,7 @@ A `pushes.json` or `push-fcm.json` that cannot be read is never written over, an
 
 A second `CardNotifier` (`src/core/notifications.ts`) sits beside the Mac's own on the same `inf:cards` broadcast seam (`cardNotifiers`, `src/core/phonePush.ts`), so a phone hears exactly the moments the Mac's notifications show: a new card on the stage, or a card whose author answered the captain's reply.
 A body revision, an ended card and the cards found at start are not news.
-Nor is a note Infinitary writes from its own copy: the startup note and the first crewmate's note (`Card.appNote`, #656).
+Nor is a note HeyGM writes from its own copy: the startup note and the first crewmate's note (`Card.appNote`, #656).
 Such a note asks nothing of the person, so neither notifier shows its arrival.
 The first mate's answer to a reply under it is news as under any card.
 The phone apps need no change for this: their alerts come from these pushes, and their in-app notice shows only inside the open app.
@@ -86,7 +86,7 @@ The phone apps need no change for this: their alerts come from these pushes, and
 - It does not read whether this computer can show notifications itself, so a computer with no window, or one on Linux or Windows, still sends.
 - It sends to every phone that handed a registration; with none it does nothing.
 
-The phone shows nothing for a push while Infinitary is open, in front and in reach of its computer, and its in-app notice shows the card instead; away from its computer the push shows, and a computer the phone forgot may still show notifications while Infinitary is closed, reading only "A card is ready" (`docs/ios.md`, "Card pushes").
+The phone shows nothing for a push while HeyGM is open, in front and in reach of its computer, and its in-app notice shows the card instead; away from its computer the push shows, and a computer the phone forgot may still show notifications while HeyGM is closed, reading only "A card is ready" (`docs/ios.md`, "Card pushes").
 
 ## What is sealed
 
@@ -107,7 +107,7 @@ A card the first mate's computer wrote itself (`author: "host"`) names that comp
 
 ## What the relay receives
 
-The computer posts `{ "token", "environment", "grant", "sealed", "service" }` as JSON to `PHONE_PUSH_RELAY` (`https://push.getinfinitary.com/v1/push`), with redirects refused and ten seconds to answer (`PhonePushes`, `src/core/phonePush.ts`).
+The computer posts `{ "token", "environment", "grant", "sealed", "service" }` as JSON to `PHONE_PUSH_RELAY` (`https://push.heygm.invalid/v1/push`), with redirects refused and ten seconds to answer (`PhonePushes`, `src/core/phonePush.ts`).
 `service` is the registration's, `apns` for one that names none; the relay reads a request without it as Apple's, so a relay from before Android phones takes an iPhone's push as before.
 The relay reads no card's words and no key: it checks the grant names that push address and environment and has not expired, and sends the sealed text to Apple as an alert the phone opens.
 The relay's own contract is its project's push relay page; the answers mean:
@@ -129,7 +129,7 @@ Nothing is tried again and a card skipped while waiting is not sent later, since
 
 ## Withdrawals
 
-A notification for a card the captain has since seen, answered or closed is withdrawn from a phone that takes withdrawals (INF-5209's plan, piece 3), so the phone removes it while Infinitary is in the background there.
+A notification for a card the captain has since seen, answered or closed is withdrawn from a phone that takes withdrawals (INF-5209's plan, piece 3), so the phone removes it while HeyGM is in the background there.
 `PhonePushes` remembers which cards it pushed to each such phone, in memory only for this run, and reads each cards broadcast beside the notifiers (`PhonePushes.observe`).
 A pushed card is withdrawn once its newest version was seen anywhere (`currentUpdateSeen`), or once it left the stage: gone, ended, or waiting on its author's answer to the captain's reply.
 The record does not say which window or device saw a card, so a card seen on the phone itself or in a view of another Mac is withdrawn too.
@@ -147,30 +147,30 @@ A phone that keeps several computers hears each one's withdrawals, sealed under 
 Which phones set the flag is kept in `push-withdrawals.json`, apart from `pushes.json`; a write of it that fails is one log line and never stops the registration or removal it rides on; a phone that stops taking withdrawals stops at once and the file is written again with the next change or hand-over, while one that starts takes them only once the file is saved; the file names the stamp of the registration that asked, each registration's stamp later than any handed or saved before even when the clock repeats or goes back, so a flag whose later registration came without it is not taken up after a restart.
 
 The sealed text is the JSON `{ "v": 1, "kind": "withdraw", "cards": [{ "cardId", "pushes": [...] }, ...], "glance" }` (`phonePushWithdrawalSchema`), sealed as a card push is (`sealWithdrawal`).
-The computer posts `{ "token", "environment", "grant", "sealed", "service" }` to the relay's withdraw request beside `PHONE_PUSH_RELAY` (`https://push.getinfinitary.com/v1/withdraw`, `phoneWithdrawRelay`), which checks the grant as for a card push and sends Apple a background push with `content-available` and the sealed text, at the lowest priority and with expiration 0, so Apple never stores it for an offline phone in place of a card push it holds.
+The computer posts `{ "token", "environment", "grant", "sealed", "service" }` to the relay's withdraw request beside `PHONE_PUSH_RELAY` (`https://push.heygm.invalid/v1/withdraw`, `phoneWithdrawRelay`), which checks the grant as for a card push and sends Apple a background push with `content-available` and the sealed text, at the lowest priority and with expiration 0, so Apple never stores it for an offline phone in place of a card push it holds.
 The relay's answers mean what they mean for a card push: a 410 or a 403 forgets the registration, a 429 holds that phone's withdrawals and card pushes a minute and a 503 every phone's, and any other answer is one log line.
 A relay without the withdraw request answers 404, which is one log line; card pushes go on as before.
 
 The phone's `PhoneAppDelegate` takes the silent push, opens it with the key it holds (`PhonePush.withdrawal`) and removes the delivered notifications whose card and push the withdrawal names (`PhonePushSeal.shown`, `PhonePushes.withdrawArrived`); the notification part never sees it, since it shows nothing.
 Apple does not promise to deliver a silent push, and delivers none to an app the person swiped away, so removal is best effort; the phone also removes notifications for cards no longer on the stage or already seen once it reaches its computer (`docs/ios.md`, "Card pushes").
 
-[Infinitary’s privacy policy](https://getinfinitary.com/privacy) describes what the relay receives; `docs/sharing.md` explains the app’s controls.
+[HeyGM’s privacy policy](https://heygm.invalid/privacy) describes what the relay receives; `docs/sharing.md` explains the app’s controls.
 
-A development or end-to-end run may post to a stand-in instead with `INFINITARY_PUSH_RELAY_URL` (`src/core/standIns.ts`); a packaged app reads no stand-in.
+A development or end-to-end run may post to a stand-in instead with `HEYGM_PUSH_RELAY_URL` (`src/core/standIns.ts`); a packaged app reads no stand-in.
 
 ## Letters
 
 A phone keeps several computers but reaches one at a time, so a computer it does not reach cannot hear a renewed grant or a new push address from it, nor that the phone forgot it (INF-5275's plan, piece 2).
 The phone leaves each computer it keeps a sealed letter at the relay instead, and each computer reads its own box (`PhoneLetters`, `src/core/phoneLetters.ts`).
-A box and a letter's seal both come from the sealing key the phone handed that computer, by HKDF-SHA256 with no salt: the box is the 32 bytes for `infinitary-push letter box v1` in base64url (`letterBox`), and the seal is AES-256-GCM, as a card push is sealed, under the 32 bytes for `infinitary-push letter seal v1` (`sealLetter`, `openLetter`).
+A box and a letter's seal both come from the sealing key the phone handed that computer, by HKDF-SHA256 with no salt: the box is the 32 bytes for `heygm-push letter box v1` in base64url (`letterBox`), and the seal is AES-256-GCM, as a card push is sealed, under the 32 bytes for `heygm-push letter seal v1` (`sealLetter`, `openLetter`).
 So only that computer and the phone can name the box or open its letter; the relay sees neither the key nor whose box it is.
 
 The sealed text is `{ "v": 1, "kind": "renew", "service", "token", "environment", "grant", "at" }` or `{ "v": 1, "kind": "stop", "at" }` (`phonePushLetterSchema`), where `at` is when the phone wrote it, in milliseconds, each letter later than the one before, and `service` is optional, a renew letter without it being Apple's, as in a registration.
 The phone writes a renew letter to every computer it keeps once a new grant arrives, and when it opens to each computer whose last letter it wrote under an older grant.
 It writes a stop letter to a computer it forgets, the last one included, before it lets go of that computer's key, and keeps it until the relay answers it.
-The phone posts `{ "token", "environment", "grant", "box", "sealed" }`, with `service` from an Android phone, to the relay's letter request beside `PHONE_PUSH_RELAY` (`https://push.getinfinitary.com/v1/letter`), which keeps the newest letter in each box; the phone's half is `docs/ios.md`, "Card pushes".
+The phone posts `{ "token", "environment", "grant", "box", "sealed" }`, with `service` from an Android phone, to the relay's letter request beside `PHONE_PUSH_RELAY` (`https://push.heygm.invalid/v1/letter`), which keeps the newest letter in each box; the phone's half is `docs/ios.md`, "Card pushes".
 
-The computer posts `{ "box" }` to the relay's read request (`https://push.getinfinitary.com/v1/letter/read`, `phoneLetterReadRelay`) for each phone it keeps a registration or a kept key for, at most once a day (`LETTER_READ_EVERY_MS`), at start and from an hourly pass, neither of which runs while the home is paused for a move, and once more right after the relay refuses that phone's grant with a 410 or a 403.
+The computer posts `{ "box" }` to the relay's read request (`https://push.heygm.invalid/v1/letter/read`, `phoneLetterReadRelay`) for each phone it keeps a registration or a kept key for, at most once a day (`LETTER_READ_EVERY_MS`), at start and from an hourly pass, neither of which runs while the home is paused for a move, and once more right after the relay refuses that phone's grant with a 410 or a 403.
 The relay answers 200 with `{ "sealed" }`, or 204 for an empty box; a relay without letters answers 404, which means the same.
 Any other answer is one log line, and the box is read again at the next hourly pass.
 A letter that does not open with that phone's key, or names nothing the computer knows, is one log line and changes nothing.
@@ -200,7 +200,7 @@ What differs:
 
 ## What the widget is told
 
-Each card push and each withdrawal also carries what the phone's Home Screen widget shows of this computer (`glance`, `phonePushGlanceSchema`; INF-7404's approved plan, piece 3), so the widget stays current while Infinitary is closed on the phone (`docs/ios.md`, "The Home Screen widget").
+Each card push and each withdrawal also carries what the phone's Home Screen widget shows of this computer (`glance`, `phonePushGlanceSchema`; INF-7404's approved plan, piece 3), so the widget stays current while HeyGM is closed on the phone (`docs/ios.md`, "The Home Screen widget").
 It holds the same facts the phone's app writes to the widget's record from the same board and cards (`glanceOf`, `src/core/phoneGlance.ts`, beside `PhoneGlance.of`): `at`, when they were true in milliseconds by the computer's clock; the waiting and working totals; how many cards are open on the stage, minimized, ended and author-awaited ones left out; up to four of those cards in the broadcast's order, each with its id, task, key, title, what it asks and its project; and up to three tasks of crew working now, the ones the working total counts (`workingLightOf`), so none idle under Working or resting at its end, the most recently written first.
 A row's title is cut at 100 characters (`GLANCE_TITLE_CUT`).
 The facts are read from the board and the newest cards broadcast as each push or withdrawal goes, never kept from an earlier one.
@@ -237,8 +237,8 @@ An older phone ignores the field, and an older computer sends none, so its phone
 - `src/main/attendance.test.ts`: on a set clock, nobody is there once five minutes pass untouched or at once on a lock, someone again at the next touch, nobody after an act on the phone unless touched in the ten seconds before, and only the window in front counts where the computer cannot tell or the program posts no notification.
 - `src/main/shell.localWindow.test.ts`: the window's program running the first mate itself tells it directly whether someone is at this computer, and nobody after the phone acted.
 - `src/main/shell.beside.test.ts` and `src/main/view/viewBackend.test.ts`: the window beside a command's first mate and a view on another Mac say when they are in front and whether someone is there, at each change and again at each welcome, and hear when the captain acted on a phone; a view never asks a first mate that does not list the request.
-- `InfinitaryKit/Tests/InfinitaryKitTests/PhonePushTests.swift`: the phone opens what `sealCardPush` and `sealWithdrawal` sealed for it (`Fixtures/PhonePush.json`) and nothing sealed for another key, opens two computers' pushes and withdrawals each under its own key and names the computer, a withdrawal removes only the notifications it names and only its own computer's, the registration says it takes withdrawals only to a computer that lists `phone-push-withdraw`, hands a computer only its own key, clears and forgets one computer's notifications alone and keeps the address while another stays, a card push's and a withdrawal's glance read as the app's own record of the same board, named for the computer whose key opened it, and an older computer's push or a record from before a key per computer gives none, a tap finds its card after In reach, on the stack or in Past, a push shows in front only away from its computer, forgetting a computer gives up the address, makes a new key and removes its notifications, asks the relay only when no grant lasts for its address and service, hands its registration on every welcome and open, asks again after `kept: false`, and hands null while notifications are off.
+- `HeyGMKit/Tests/HeyGMKitTests/PhonePushTests.swift`: the phone opens what `sealCardPush` and `sealWithdrawal` sealed for it (`Fixtures/PhonePush.json`) and nothing sealed for another key, opens two computers' pushes and withdrawals each under its own key and names the computer, a withdrawal removes only the notifications it names and only its own computer's, the registration says it takes withdrawals only to a computer that lists `phone-push-withdraw`, hands a computer only its own key, clears and forgets one computer's notifications alone and keeps the address while another stays, a card push's and a withdrawal's glance read as the app's own record of the same board, named for the computer whose key opened it, and an older computer's push or a record from before a key per computer gives none, a tap finds its card after In reach, on the stack or in Past, a push shows in front only away from its computer, forgetting a computer gives up the address, makes a new key and removes its notifications, asks the relay only when no grant lasts for its address and service, hands its registration on every welcome and open, asks again after `kept: false`, and hands null while notifications are off.
   Its letters: the phone's seal opens in the box the computer names (`Fixtures/PhonePushLetters.json`); after a new grant each kept computer gets one renew letter in its own box, and an open writes only to a computer whose last letter predates the grant; none goes while notifications are off or with a minute or less left on the grant; forgetting a computer, the last one included, leaves it a stop letter kept until the relay answers; a busy box gets the same newest letter again a second later, three tries at most; and a refused letter asks for a new grant while a relay without letters ends the pass.
-- `android/kit/src/test/kotlin/com/getinfinitary/kit/PhonePushesTest.kt`: the Android app opens the computer's sealed card, reply, second computer's push and withdrawal (`Fixtures/PhonePush.json`) with the key that sealed each and names its computer, leaves a push under another key unopened, cancels only the alerts of the pushes a withdrawal names from its own computer, hands an FCM registration only to a computer that lists `phone-push-fcm` and null once alerts are off, asks the relay for a grant for a new token and leaves a renew letter, leaves a forgotten computer a stop letter and gives up the token with the last, reads a card push's and a withdrawal's glance as the app's own record of the same board, named for the computer whose key opened it, and none from an older computer's push, opens the letters in `Fixtures/PhonePushLetters.json`, and after FCM dropped its messages cancels the alerts of cards seen or gone and posts one for each due card that shows none.
+- `android/kit/src/test/kotlin/com/heygm/kit/PhonePushesTest.kt`: the Android app opens the computer's sealed card, reply, second computer's push and withdrawal (`Fixtures/PhonePush.json`) with the key that sealed each and names its computer, leaves a push under another key unopened, cancels only the alerts of the pushes a withdrawal names from its own computer, hands an FCM registration only to a computer that lists `phone-push-fcm` and null once alerts are off, asks the relay for a grant for a new token and leaves a renew letter, leaves a forgotten computer a stop letter and gives up the token with the last, reads a card push's and a withdrawal's glance as the app's own record of the same board, named for the computer whose key opened it, and none from an older computer's push, opens the letters in `Fixtures/PhonePushLetters.json`, and after FCM dropped its messages cancels the alerts of cards seen or gone and posts one for each due card that shows none.
 - The Android check's push part (`PushJourney`): over the real core with the stand-in relay, the app asks once, hands its registration naming `fcm` and leaves its letter, reads its kept record back through the Keystore, Settings says alerts are on, a card push while Home shows that computer posts nothing, the card push the relay recorded for FCM shows the card's own words in an alert, a withdrawal after a view sees a second card cancels only that card's alert, the first alert's tap opens its card, and a relaunch hands the held grant again with no second ask.
-- The phone check's push part (`PhoneJourney+Push.swift`): over the real core with a stand-in relay that pushes to the simulator, the phone's grant and registration reach the computer, the phone leaves the computer a letter in its own box, and a new card's push arrives once Infinitary is in the background and its tap brings Infinitary back; a simulated push runs no notification part, so the notification keeps the relay's words, and opening the card it names and where a tap finds it are `PhonePushTests`'s.
+- The phone check's push part (`PhoneJourney+Push.swift`): over the real core with a stand-in relay that pushes to the simulator, the phone's grant and registration reach the computer, the phone leaves the computer a letter in its own box, and a new card's push arrives once HeyGM is in the background and its tap brings HeyGM back; a simulated push runs no notification part, so the notification keeps the relay's words, and opening the card it names and where a tap finds it are `PhonePushTests`'s.

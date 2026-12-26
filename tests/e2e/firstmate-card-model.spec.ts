@@ -36,12 +36,10 @@ test("the first mate's decision shows its model and applied effort on the home a
     const homeCard = shownCard(home.page, FM_SIGN_OFF_CARD_TITLE);
     await expect(homeCard.locator("[data-model-chip]")).toHaveText(label);
     await regionShot(homeCard, test.info().outputPath("evidence", "home-card.png"));
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
-    guest = await launchApp({ env: { INFINITARY_DEVICE_NAME: "Studio" } });
+    const invite = await home.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
+    guest = await launchApp({ env: { HEYGM_DEVICE_NAME: "Studio" } });
     await guest.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     await expect(guest.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
@@ -54,14 +52,13 @@ test("the first mate's decision shows its model and applied effort on the home a
     expect(await author.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
     await regionShot(pairedCard, test.info().outputPath("evidence", "paired-card.png"));
     const id = await guest.page.evaluate(
-      async (title) =>
-        (await window.infinitary.cards.list()).find((card) => card.title === title)?.id,
+      async (title) => (await window.heygm.cards.list()).find((card) => card.title === title)?.id,
       FM_SIGN_OFF_CARD_TITLE,
     );
     if (!id) throw new Error("The paired stage did not identify its card");
     await pairedCard.getByRole("button", { name: "That's what I meant", exact: true }).click();
     await expectNoCard(guest.page, FM_SIGN_OFF_CARD_TITLE);
-    await guest.page.evaluate((cardId) => window.infinitary.cards.showPast(cardId), id);
+    await guest.page.evaluate((cardId) => window.heygm.cards.showPast(cardId), id);
     const past = guest.page.locator("[data-response-card]").filter({
       has: guest.page.locator(`[data-past-card="${id}"]`),
     });

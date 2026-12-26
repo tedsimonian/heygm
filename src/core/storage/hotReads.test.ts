@@ -280,7 +280,7 @@ it("finds the approved versions under a change in one pass over the project's ve
   const db = freshDatabase();
   try {
     const tasks = new TaskService({ db, strict: true });
-    seedProject(db, { id: "meter", name: "meter", path: scratchDir("infinitary-approved-under-") });
+    seedProject(db, { id: "meter", name: "meter", path: scratchDir("heygm-approved-under-") });
     const approved = "4f2a9c1d".repeat(5);
     for (const id of ["exports", "totals"])
       seedTask(tasks, {
@@ -289,7 +289,7 @@ it("finds the approved versions under a change in one pass over the project's ve
         status: "idle",
         repoId: "meter",
         branch: `inf/${id}`,
-        worktreeDir: scratchDir(`infinitary-approved-${id}-`),
+        worktreeDir: scratchDir(`heygm-approved-${id}-`),
       });
     seedDelivery(tasks, "exports", {
       headSha: approved,
@@ -316,7 +316,7 @@ it("finds the project's approved versions through its live tasks and its last cl
     seedProject(db, {
       id: "meter",
       name: "meter",
-      path: scratchDir("infinitary-approved-beside-"),
+      path: scratchDir("heygm-approved-beside-"),
     });
     const versions = {
       invoices: "1b7e4d20".repeat(5),
@@ -330,7 +330,7 @@ it("finds the project's approved versions through its live tasks and its last cl
         status: "idle",
         repoId: "meter",
         branch: `inf/${id}`,
-        worktreeDir: scratchDir(`infinitary-approved-${id}-`),
+        worktreeDir: scratchDir(`heygm-approved-${id}-`),
         createdAt,
       });
       seedDelivery(tasks, id, {

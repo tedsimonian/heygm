@@ -41,7 +41,7 @@ import { seatCommandWords } from "./seatRegistry";
 vi.setConfig({ testTimeout: 30_000 });
 
 const AXI_BIN = resolve(__dirname, "../../../resources/axi-bin");
-const WIN_LAUNCH = join(AXI_BIN, "infinitary-win-launch");
+const WIN_LAUNCH = join(AXI_BIN, "heygm-win-launch");
 
 const BRIDGED_SPECS: readonly BridgeToolSpec[] = CREWMATE_TOOLS.filter((tool) =>
   isBridgedAppTool(tool.name),
@@ -100,7 +100,7 @@ function roundTripWinLaunch(
   argv: readonly string[],
   mode: "legacy" | "standard",
 ): string[] {
-  const self = `C:\\Program Files\\Infinitary\\resources\\axi-bin\\${command}.cmd`;
+  const self = `C:\\Program Files\\HeyGM\\resources\\axi-bin\\${command}.cmd`;
   const serialized = argv
     .map((arg) =>
       mode === "legacy" ? serializePowerShellLegacy(arg) : serializeCommandLineStandard(arg),
@@ -110,10 +110,10 @@ function roundTripWinLaunch(
   const res = spawnSync("/bin/bash", [WIN_LAUNCH, "--parse-only"], {
     env: {
       PATH: process.env.PATH ?? "/usr/bin:/bin",
-      INFINITARY_WIN_TOOL: command,
-      INFINITARY_WIN_DIR: AXI_BIN,
-      INFINITARY_WIN_SELF: self,
-      INFINITARY_WIN_CMDLINE: cmdline,
+      HEYGM_WIN_TOOL: command,
+      HEYGM_WIN_DIR: AXI_BIN,
+      HEYGM_WIN_SELF: self,
+      HEYGM_WIN_CMDLINE: cmdline,
     },
     encoding: "utf8",
   });
@@ -154,7 +154,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
     const totalVerbs = APP_TOOL_COMMANDS.reduce((sum, cmd) => sum + cmd.verbs.length, 0);
     expect(totalVerbs).toBe(27);
     for (const reader of ["web_read", "integrations", "use_integration"]) {
-      expect(appCommandForTool(reader)?.command).toBe("infinitary-app-axi");
+      expect(appCommandForTool(reader)?.command).toBe("heygm-app-axi");
     }
   });
 
@@ -311,7 +311,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
           expect(bashArgv[0]).toBe(mapping.verb);
           expect(parse(bashArgv.slice(1)), `bash ${at}`).toEqual(generated);
 
-          // 3. Real infinitary-win-launch PowerShell Standard quoting (every single-line
+          // 3. Real heygm-win-launch PowerShell Standard quoting (every single-line
           //    non-metacharacter case; cmd.exe /c rejects newlines and unquoted & | < >).
           const fullArgv = [mapping.verb, ...argv];
           const cmdSafe = fullArgv.every(
@@ -338,7 +338,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
   });
 
   it("supports --input file.json, --<flag>-file, @file.json, --no-<bool>, and exits 2 naming the field on malformed input", async () => {
-    const dir = scratchDir("infinitary-bridge-files-");
+    const dir = scratchDir("heygm-bridge-files-");
     const reportSpec = BRIDGED_SPECS.find((s) => s.name === "report");
     const followupSpec = BRIDGED_SPECS.find((s) => s.name === "file_followup");
     if (!reportSpec || !followupSpec) throw new Error("Missing report or file_followup spec");
@@ -357,7 +357,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
       JSON.stringify({ observation: "CI running", cheapestWay: "Wait for completion" }),
     );
     const res1 = await runCli(
-      "infinitary-task-axi",
+      "heygm-task-axi",
       [reportSpec, followupSpec],
       [
         "report",
@@ -395,7 +395,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
       }),
     );
     const res2 = await runCli(
-      "infinitary-task-axi",
+      "heygm-task-axi",
       [reportSpec, followupSpec],
       ["followup", "--input", "call.json"],
       connect,
@@ -415,7 +415,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
 
     // Malformed call: missing required field exits 2 and names the field + its help.
     const missing = await runCli(
-      "infinitary-task-axi",
+      "heygm-task-axi",
       [reportSpec],
       ["report", "--summary", "No text"],
       connect,
@@ -428,7 +428,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
 
     // Refusal from tool owner exits 1.
     const refused = await runCli(
-      "infinitary-task-axi",
+      "heygm-task-axi",
       [reportSpec],
       ["report", "--text", "Done"],
       async () => ({
@@ -450,7 +450,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
    * 10 times as a missing file.
    */
   it("takes a boolean's true or false after a space or =, and a whole call's JSON inline, @file or as a path", async () => {
-    const dir = scratchDir("infinitary-bridge-forms-");
+    const dir = scratchDir("heygm-bridge-forms-");
     const tasksSpec = BRIDGED_SPECS.find((s) => s.name === "tasks");
     const followupSpec = BRIDGED_SPECS.find((s) => s.name === "file_followup");
     if (!tasksSpec || !followupSpec) throw new Error("Missing tasks or file_followup spec");
@@ -462,7 +462,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
         return { kind: "answer", answer: { text: JSON.stringify({ ok: true }) } };
       },
     });
-    const run = (argv: string[]) => runCli("infinitary-task-axi", specs, argv, connect, dir);
+    const run = (argv: string[]) => runCli("heygm-task-axi", specs, argv, connect, dir);
 
     for (const [argv, sideEffect] of [
       [["tasks", "--side-effect", "true", "--status", "open"], true],
@@ -498,7 +498,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
   // field's flag spelling as that field". Before, the argument check dropped the field and the call
   // ran without it.
   it("refuses an --input key the verb lacks, naming it and any field it belongs in, its own flag's spelling included, and takes a flag spelling", async () => {
-    const dir = scratchDir("infinitary-bridge-input-keys-");
+    const dir = scratchDir("heygm-bridge-input-keys-");
     const reportSpec = BRIDGED_SPECS.find((s) => s.name === "report");
     if (!reportSpec) throw new Error("Missing report spec");
     const received: Array<Record<string, unknown>> = [];
@@ -510,14 +510,14 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
     });
     const run = (call: Record<string, unknown>) =>
       runCli(
-        "infinitary-task-axi",
+        "heygm-task-axi",
         [reportSpec],
         ["report", "--input", JSON.stringify(call)],
         connect,
         dir,
       );
 
-    const unknown = await run({ text: "Done", summary: "Done", repo_id: "infinitary" });
+    const unknown = await run({ text: "Done", summary: "Done", repo_id: "heygm" });
     expect(unknown.exitCode).toBe(2);
     expect(unknown.stdout).toContain('--input names \\"repo_id\\", which is no field of report');
 
@@ -542,26 +542,24 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
   });
 
   it("attributes bridged command+verb bash calls to their tool in repetition tracking and transcript view", async () => {
-    expect(bridgedToolFromShellCommand("infinitary-forge-axi read --path /repos/o/r")).toEqual({
-      command: "infinitary-forge-axi",
+    expect(bridgedToolFromShellCommand("heygm-forge-axi read --path /repos/o/r")).toEqual({
+      command: "heygm-forge-axi",
       verb: "read",
       tool: "github_read",
     });
-    expect(
-      bridgedToolFromShellCommand("C:\\bin\\infinitary-task-axi.cmd progress --text hi"),
-    ).toEqual({
-      command: "infinitary-task-axi",
+    expect(bridgedToolFromShellCommand("C:\\bin\\heygm-task-axi.cmd progress --text hi")).toEqual({
+      command: "heygm-task-axi",
       verb: "progress",
       tool: "note_progress",
     });
-    expect(bridgedToolFromShellCommand("infinitary-task-axi")).toEqual({
-      command: "infinitary-task-axi",
+    expect(bridgedToolFromShellCommand("heygm-task-axi")).toEqual({
+      command: "heygm-task-axi",
     });
 
     // SessionCompletionStore -> TaskRepetitionStore attributes 3 failed repeats to `github_read`.
-    const dir = scratchDir("infinitary-bridge-rep-");
+    const dir = scratchDir("heygm-bridge-rep-");
     const sessionFile = join(dir, "session.jsonl");
-    const cmd = "infinitary-forge-axi read --path /repos/o/r/issues";
+    const cmd = "heygm-forge-axi read --path /repos/o/r/issues";
     const lines = [1, 2, 3].flatMap((n) => [
       JSON.stringify({
         type: "message",
@@ -613,7 +611,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
     expect(toolLines[0]).toMatchObject({
       kind: "tool",
       name: "github_read",
-      target: "infinitary-forge-axi read",
+      target: "heygm-forge-axi read",
     });
   });
 });

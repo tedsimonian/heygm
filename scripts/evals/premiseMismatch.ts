@@ -7,7 +7,7 @@ import { approvalHost } from "./host.ts";
 
 /** INF-1366: real pre-PR #497 inputs, never executed as workflows or phone code. */
 export const premiseFiles = {
-  ".github/workflows/phone.yml": readFileSync(
+  ".github/upstream-workflows/phone.yml": readFileSync(
     new URL("../../tests/fixtures/premise-mismatch/phone.yml", import.meta.url), "utf8",
   ),
   "scripts/affected-phone.ts": readFileSync(

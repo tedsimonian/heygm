@@ -1,6 +1,6 @@
 # The docs site
 
-The docs site is the public help for people who use Infinitary, published at `docs.getinfinitary.com`.
+The docs site is the public help for people who use HeyGM, published at `docs.heygm.invalid`.
 Its pages live in this repository, in `docs-site/`, so a change to the app updates its page in the same pull request: a feature, improvement or removal's release note names the pages it edited or says why none needs to, and the release-note check holds it to that (`docs/release-notes.md`, "The docs site declaration").
 `docs/` and `primitives/` stay the project's own pages and are never published there.
 
@@ -13,7 +13,7 @@ It is Starlight on Astro, pinned exactly.
 Each page is a Markdown file under `docs-site/src/content/docs/`; its address is its file name (`install.md` is `/install/`, `index.md` is the home page).
 The sidebar in `docs-site/astro.config.mjs` lists each page by hand, so it shows only pages that exist.
 A new page adds its file and its sidebar entry together.
-The sidebar has three groups: Start, Using Infinitary and Reference.
+The sidebar has three groups: Start, Using HeyGM and Reference.
 
 ### Link previews and crawlers
 
@@ -47,7 +47,7 @@ Two pages are written from the app's own data, so neither tells a person somethi
 ### Pictures
 
 A page's pictures are dark and light pairs under `docs-site/public/pictures/`, taken through the hermetic launcher with `heroShot` (`tests/e2e/pictures.ts`), the way release-note hero pictures are, with made-up projects and tasks.
-A page shows both through the `.picture-dark` and `.picture-light` classes in `docs-site/src/styles/infinitary.css`, so each follows the site's theme.
+A page shows both through the `.picture-dark` and `.picture-light` classes in `docs-site/src/styles/heygm.css`, so each follows the site's theme.
 Retake a picture when the view it shows changes enough to mislead; the reviewing crewmate checks each named page's pictures with its note (`docs/release-notes.md`, "Who writes what").
 
 ### Files to download
@@ -77,7 +77,7 @@ A language appears only with every page translated, so no reader gets a translat
 
 A catalog language that has not shipped yet answers its addresses with a temporary redirect to the same English page, written by the build to `dist/_redirects`, so a link to it never leads nowhere.
 Every page names itself as its canonical address and its version in each shipped language, with English as `x-default`, as alternates, and the sitemap carries the same, its `x-default` added by the build since Starlight's sitemap names only the languages; the language menu names each shipped language in itself.
-The language menu and the theme menu show each name whole in every language, never cut short: where the browser can size a menu to its choice, each fits the name it shows, and elsewhere each is as wide as its longest name (`docs-site/src/styles/infinitary.css`), since Starlight's own fixed widths cut names such as Français, 简体中文, German's System and French's Sombre short.
+The language menu and the theme menu show each name whole in every language, never cut short: where the browser can size a menu to its choice, each fits the name it shows, and elsewhere each is as wide as its longest name (`docs-site/src/styles/heygm.css`), since Starlight's own fixed widths cut names such as Français, 简体中文, German's System and French's Sombre short.
 
 ### Words
 
@@ -96,7 +96,7 @@ records the English each translated page was written from,
 part by part:
 a fingerprint of the page's start (its frontmatter and the lines before its first heading) and one of each heading's section,
 keyed by the heading's id.
-Write a translation from the language's glossary (`.claude/skills/infinitary-design/copy/glossary/<tag>.md`), one sentence per line, keeping "Infinitary", key names and code as written, and the app's own words for what it shows on screen; add a term the glossary lacks to it.
+Write a translation from the language's glossary (`.claude/skills/heygm-design/copy/glossary/<tag>.md`), one sentence per line, keeping "HeyGM", key names and code as written, and the app's own words for what it shows on screen; add a term the glossary lacks to it.
 A browser draws a line break inside a paragraph as a space, which Chinese and Japanese never put between sentences or after full-width punctuation, so the site's Markdown step (`docs-site/sentence-lines.mjs`) drops a line break between two Chinese or Japanese characters, or beside full-width punctuation such as 。 or 」, leaving nothing in its place.
 A quotation mark that closes a Chinese or Japanese sentence, as in 看不到。”, counts as full-width punctuation; Korean, which puts spaces between words, and every other language keep their space.
 In a right-to-left language, a key written in prose sits in `<bdi dir="ltr">⇧⌘]</bdi>`, so it keeps its order and its brackets; `<kbd>` is isolated the same way by the site's stylesheet.
@@ -141,7 +141,7 @@ has a blank one or one the site does not use.
 
 Add `docs-site/src/content/docs/<tag in lowercase>/` with every hand-written page translated and stamped, the language's words in `docs-site/words/<tag>.json`, and run `node scripts/docs-site-keyboard.ts` for its Keyboard page.
 The redirect for it goes away, its menu entry, alternates and search appear, and the site and live checks open its pages, with no other change.
-Its pages' wordmark leads to `getinfinitary.com/<tag in lowercase>/`, so the landing page adds the language first ("The look").
+Its pages' wordmark leads to `heygm.invalid/<tag in lowercase>/`, so the landing page adds the language first ("The look").
 Copy the landing page's share JPEG into `docs-site/public/share/<tag in lowercase>.jpg` and its alt text into `words/<tag>.json`.
 Its file under `docs-site/src/content/i18n/` holds its search window's words, and the words Starlight brings none for.
 
@@ -159,7 +159,7 @@ The build writes plain files to `docs-site/dist/`, search index included.
 ### The check
 
 `docs-site/scripts/check-site.mjs` serves `dist/` on this computer and opens every built page in Chromium through Playwright, in a browser that may reach only that server.
-It opens pages side by side, and fails on a page that does not answer or draws no title, a page that does not name its language, direction, canonical address and alternates or labels its heading links in another language's words ("Languages"), a shipped language's home page whose language menu cuts its name short or whose theme menu cuts any of its choices short, a request to any other host, a cookie, a link between pages or to a heading that leads nowhere, a picture that does not draw, a video whose file does not answer as an MP4 or whose poster does not draw, a space drawn after a full-width full stop (。), an unknown address that does not draw the site's own not-found page, search that draws no search box on a shipped language's home page, or finds nothing in English or, from each shipped language's home page, for a word of its Install page's title, finding that language's pages, or whose result count or clear button reads as English's on a translated home page, a sitemap entry whose alternates differ from its page's, a translated What's new that does not show the English notes, marked English, under Starlight's notice in its language and marked so, and a wordmark drawn in anything but the text color at weight 500, or leading anywhere but `getinfinitary.com`'s landing page in the page's language.
+It opens pages side by side, and fails on a page that does not answer or draws no title, a page that does not name its language, direction, canonical address and alternates or labels its heading links in another language's words ("Languages"), a shipped language's home page whose language menu cuts its name short or whose theme menu cuts any of its choices short, a request to any other host, a cookie, a link between pages or to a heading that leads nowhere, a picture that does not draw, a video whose file does not answer as an MP4 or whose poster does not draw, a space drawn after a full-width full stop (。), an unknown address that does not draw the site's own not-found page, search that draws no search box on a shipped language's home page, or finds nothing in English or, from each shipped language's home page, for a word of its Install page's title, finding that language's pages, or whose result count or clear button reads as English's on a translated home page, a sitemap entry whose alternates differ from its page's, a translated What's new that does not show the English notes, marked English, under Starlight's notice in its language and marked so, and a wordmark drawn in anything but the text color at weight 500, or leading anywhere but `heygm.invalid`'s landing page in the page's language.
 Starlight builds the search box only when the browser next has idle time, and headless Chromium on a busy computer can stop drawing without ever having it, so the check waits for the box while asking the page for animation frames, as a visitor's pointer would.
 Each search opens in a fresh tab, because a tab that walked page after page keeps those pages in its browser's memory, and on a busy computer such a tab sometimes never gets that idle time.
 It also opens the home page with the system asking for dark and then for light, and fails unless the site follows.
@@ -167,7 +167,7 @@ It also opens the home page with the system asking for dark and then for light, 
 
 `--origin <address>` opens the pages at that address instead of serving `dist/`, and fails on anything the site's security policy blocks.
 
-`.github/workflows/docs-site.yml` runs the build, the check, the site's tests and a publish rehearsal.
+`.github/upstream-workflows/docs-site.yml` runs the build, the check, the site's tests and a publish rehearsal.
 The tests are `pnpm --dir docs-site test`: the publish checks' and the Markdown step's.
 It runs, with the full history the What's new page reads, on each pushed task branch and pull request whose own changes are on the workflow's list.
 `docs/testing/own-files-checks.md` says how.
@@ -183,32 +183,32 @@ Biome reads `src/`, `tests/` and the top folder's files, so it leaves `docs-site
 
 ## The look
 
-The site follows the design skill (`.claude/skills/infinitary-design/`).
-`docs-site/src/styles/infinitary.css` imports the skill's `tokens/colors.css` and `tokens/fonts.css` by path and only says which token each of Starlight's own color names takes, so it copies no value a token defines.
+The site follows the design skill (`.claude/skills/heygm-design/`).
+`docs-site/src/styles/heygm.css` imports the skill's `tokens/colors.css` and `tokens/fonts.css` by path and only says which token each of Starlight's own color names takes, so it copies no value a token defines.
 Space Grotesk and JetBrains Mono are served by the site itself from the skill's font files.
 Dark is the default; light follows the visitor's system or their choice in the theme menu, through the same `data-theme="light"` the tokens answer to.
 
-The header draws the wordmark as `getinfinitary.com` and the design skill draw it (`docs-site/src/components/SiteTitle.astro`): the name in Space Grotesk 500 in the text color (`--fg-1`), never the accent, beside the app icon reduced to its two hexagons, without the icon's dark tile.
-The wordmark leads to `getinfinitary.com`'s landing page, never to the site's own home, in the page's language: the landing page serves each language under the same segment the site does, so a French page's wordmark leads to `https://getinfinitary.com/fr/` and an English page's to `https://getinfinitary.com/`.
+The header draws the wordmark as `heygm.invalid` and the design skill draw it (`docs-site/src/components/SiteTitle.astro`): the name in Space Grotesk 500 in the text color (`--fg-1`), never the accent, beside the app icon reduced to its two hexagons, without the icon's dark tile.
+The wordmark leads to `heygm.invalid`'s landing page, never to the site's own home, in the page's language: the landing page serves each language under the same segment the site does, so a French page's wordmark leads to `https://heygm.invalid/fr/` and an English page's to `https://heygm.invalid/`.
 The built site's `favicon.svg` is the skill's `assets/app-icon.svg`, copied at build time.
 
 ## What a page may say
 
 - Write for someone who has never opened a terminal, in the project's vocabulary (`docs/vocabulary.md` and the design skill's `copy/Vocabulary.prompt.md`), one sentence per line.
 - Check every claim against the app and the project page that owns the subject.
-- Link to the [public downloads page](https://getinfinitary.com/downloads/) for stable desktop releases, not directly to versioned files or to the private alpha page.
-- Link to the App Store listing for Infinitary on iPhone and iPad (`APP_STORE_PAGE` in `src/shared/sitePages.ts`),
+- Link to the [public downloads page](https://heygm.invalid/downloads/) for stable desktop releases, not directly to versioned files or to the private alpha page.
+- Link to the App Store listing for HeyGM on iPhone and iPad (`APP_STORE_PAGE` in `src/shared/sitePages.ts`),
   offer the public no way to join TestFlight,
   which is kept for internal development,
   and keep Discord for support,
   not installation.
-- Link to [infinitary-apps](https://github.com/infinitary-labs/infinitary-apps) when referring to the source; it is the development and release repository.
+- Link to [heygm-apps](https://github.com/tedsimonian/heygm) when referring to the source; it is the development and release repository.
 - Make no promise the privacy policy and terms do not make.
 - The site loads nothing from another host: no analytics, no web fonts from a service, no embeds.
 
 ## Publishing
 
-The site is the Cloudflare Worker `infinitary-docs`, on the same Cloudflare account and zone as `getinfinitary.com`, with `docs.getinfinitary.com` as its only address.
+The site is the Cloudflare Worker `heygm-docs`, on the same Cloudflare account and zone as `heygm.invalid`, with `docs.heygm.invalid` as its only address.
 The Worker runs no code of its own: Cloudflare's asset server answers every request from the built `dist/` (`docs-site/wrangler.jsonc`).
 An unknown address answers 404 with the site's own not-found page.
 There is no `workers.dev` copy, no preview address, and no Workers logs, traces or metrics.
@@ -216,16 +216,16 @@ There is no `workers.dev` copy, no preview address, and no Workers logs, traces 
 The build writes `dist/_headers`, the security headers every answer carries (`securityHeaders` in `docs-site/astro.config.mjs`).
 Its content security policy lets a page run only the site's own script files and the inline scripts the built pages carry, allowed by their hashes, lets search run its WebAssembly, and plays video only from the site's own files; nothing may load from another host or frame the site.
 Every page, the not-found page included, also says `Cache-Control: no-transform`, so Cloudflare's edge passes it on as built: without it, the zone's Web Analytics adds its script to every page a browser asks for.
-No-transform also stops Cloudflare compressing an answer, so the pages travel uncompressed, as `getinfinitary.com`'s do, while the files under `/_astro/` and `/pagefind/` leave it out and keep their compression.
+No-transform also stops Cloudflare compressing an answer, so the pages travel uncompressed, as `heygm.invalid`'s do, while the files under `/_astro/` and `/pagefind/` leave it out and keep their compression.
 The zone's Always Use HTTPS setting moves plain http to https; the Worker runs no code that could, and the preflight stops a publish while the setting is off.
 
 | Item | Value |
 | --- | --- |
-| Worker | `infinitary-docs` (`docs-site/wrangler.jsonc`) |
-| Address | `docs.getinfinitary.com`, the Worker's only custom domain; Cloudflare creates its DNS record and certificate |
-| Workflow | `.github/workflows/docs-site-publish.yml` |
+| Worker | `heygm-docs` (`docs-site/wrangler.jsonc`) |
+| Address | `docs.heygm.invalid`, the Worker's only custom domain; Cloudflare creates its DNS record and certificate |
+| Workflow | `.github/upstream-workflows/docs-site-publish.yml` |
 | Actions environment and its secrets | `docs-site`, which only `main` may use; `CLOUDFLARE_DOCS_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` |
-| Concurrency group | `docs-getinfinitary-live`, never cancelled midway, every waiting run kept |
+| Concurrency group | `docs-heygm-live`, never cancelled midway, every waiting run kept |
 
 ### The key
 
@@ -233,8 +233,8 @@ The docs site has its own Cloudflare API token, separate from the website's, nam
 It starts with three permissions and gains only what a refusal names:
 
 - Account: Workers Scripts: Edit (publish the Worker and attach its address)
-- Zone `getinfinitary.com`: Workers Routes: Edit
-- Zone `getinfinitary.com`: Zone: Read
+- Zone `heygm.invalid`: Workers Routes: Edit
+- Zone `heygm.invalid`: Zone: Read
 
 A Cloudflare publishing permission cannot be limited to one Worker, so this key could change the account's other Workers too.
 That is why it is a key of its own, lives only in the `docs-site` Actions environment, and reaches only the publish run's steps that need it, on a machine GitHub deletes after the job.
@@ -262,7 +262,7 @@ When main moved on only with other files, no run follows, so the merge run publi
 A release run or a manual run of anything but main's newest fails, and a manual run on main's newest version replaces it.
 
 The run then installs the site's packages from its lockfile, builds it, runs the site's tests, the site's check and a publish rehearsal, and runs the preflight (`pnpm --dir docs-site preflight`, `docs-site/scripts/cloudflare-docs.mjs`).
-The preflight reads the zone and its Always Use HTTPS setting, the Workers on the address and the address's public DNS records, and stops the run when the zone belongs to another account, when Always Use HTTPS is off, when another Worker serves the address, or when a DNS record answers for the address that `infinitary-docs` does not own.
+The preflight reads the zone and its Always Use HTTPS setting, the Workers on the address and the address's public DNS records, and stops the run when the zone belongs to another account, when Always Use HTTPS is off, when another Worker serves the address, or when a DNS record answers for the address that `heygm-docs` does not own.
 It changes nothing and never prints the key or an id.
 The run records the version serving before in its summary, by its version ids and when it went live and never by who published it, publishes with `wrangler deploy`, and then checks the live site.
 A failed run reaches the operator through GitHub's own failure email.
@@ -273,12 +273,12 @@ The live check runs at the end of every publish, and from any computer:
 
 ```sh
 pnpm --dir docs-site build
-node docs-site/scripts/check-live.mjs --origin https://docs.getinfinitary.com
+node docs-site/scripts/check-live.mjs --origin https://docs.heygm.invalid
 ```
 
 It fails unless the home page and an inner page, in English and in each shipped language, answer 200 over https as the site's own pages, each catalog language not shipped yet moves its home and inner addresses to the same English page on the same site, an unknown address answers 404 with the site's own not-found page, plain http moves to https, every answer carries the security headers, no-transform and no cookie, each of those three pages arrives exactly as `dist/` holds it when asked for as a browser asks, and the browser check (`check-site.mjs --origin`) passes at that address, so no page asks another host for anything.
 The browser check also reads each page's share metadata, loads the localized JPEGs, and follows the sitemap directive in the served `robots.txt`.
-A publish that adds the address, the first one or one after the site was withdrawn, gets its DNS record a few seconds after the upload ends, and a resolver asked before then keeps its "no such name" for the zone's negative time, 30 minutes for `getinfinitary.com`.
+A publish that adds the address, the first one or one after the site was withdrawn, gets its DNS record a few seconds after the upload ends, and a resolver asked before then keeps its "no such name" for the zone's negative time, 30 minutes for `heygm.invalid`.
 So before the live check's first lookup, the run waits up to ten minutes until none of the zone's own name servers still says the address is missing (`docs-site/scripts/wait-for-address.mjs`), asking each of their addresses directly and never the machine's own resolver; an address that already answers passes at once.
 Right after such a publish, run `node docs-site/scripts/wait-for-address.mjs` before the live check on your own computer too.
 A new address can take a few minutes to get its certificate, so the run then tries the live check for five minutes.
@@ -295,14 +295,14 @@ node docs-site/scripts/check-live.mjs --origin http://127.0.0.1:8799
 
 ### Restore an earlier version
 
-When a publish misbehaves and an earlier version exists, roll the Worker back to the version the run's summary recorded before it: in the Cloudflare dashboard, Workers & Pages, `infinitary-docs`, Deployments, that version, Rollback.
+When a publish misbehaves and an earlier version exists, roll the Worker back to the version the run's summary recorded before it: in the Cloudflare dashboard, Workers & Pages, `heygm-docs`, Deployments, that version, Rollback.
 Then run the live check again.
 The next merge that changes the site publishes over a dashboard rollback; to keep the earlier version, merge a revert, which publishes itself.
 
 ### Withdraw the site
 
 The first publish has no earlier version to restore.
-To take the site offline, remove the `docs.getinfinitary.com` custom domain in Workers & Pages, `infinitary-docs`, Settings, Domains & Routes.
+To take the site offline, remove the `docs.heygm.invalid` custom domain in Workers & Pages, `heygm-docs`, Settings, Domains & Routes.
 Cloudflare removes the address's DNS record with it, and the Worker stays for a later return.
-Confirm with `curl -sSI https://docs.getinfinitary.com/` that the address no longer serves the site.
+Confirm with `curl -sSI https://docs.heygm.invalid/` that the address no longer serves the site.
 The next merge that changes the site attaches the address again, so to keep the site offline, also disable `docs-site-publish` in the repository's Actions settings.

@@ -1,4 +1,4 @@
-import type { PanelFeedLine } from "@infinitary/contracts";
+import type { PanelFeedLine } from "@heygm/contracts";
 
 /**
  * The Activity panel's row bookkeeping (Phase A item 6; the phase-2

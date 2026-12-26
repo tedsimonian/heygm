@@ -44,7 +44,7 @@ export function installerAppEnvironment(
   const launch = {
     HOME: home,
     CFFIXED_USER_HOME: home,
-    INFINITARY_LOCAL_CODESIGN_DIR: join(home, "local-codesign"),
+    HEYGM_LOCAL_CODESIGN_DIR: join(home, "local-codesign"),
     PATH: "/usr/bin:/bin:/usr/sbin:/sbin",
     NODE_USE_SYSTEM_CA: "1",
     PI_OFFLINE: "1",

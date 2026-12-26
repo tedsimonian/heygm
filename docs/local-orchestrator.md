@@ -14,12 +14,12 @@ Two ways make the same choice:
 - **Two environment variables**, for a headless run:
 
 ```
-INFINITARY_LOCAL_ORCHESTRATOR_URL=http://localhost:11434/v1 \
-INFINITARY_LOCAL_ORCHESTRATOR_MODEL=qwen3:8b \
+HEYGM_LOCAL_ORCHESTRATOR_URL=http://localhost:11434/v1 \
+HEYGM_LOCAL_ORCHESTRATOR_MODEL=qwen3:8b \
 pnpm dev
 ```
 
-`INFINITARY_LOCAL_ORCHESTRATOR_KEY` names a bearer for an endpoint that wants one; Ollama ignores it and the default placeholder `local` is sent.
+`HEYGM_LOCAL_ORCHESTRATOR_KEY` names a bearer for an endpoint that wants one; Ollama ignores it and the default placeholder `local` is sent.
 The row speaks when it is on (a bad row seats nothing and the section says why, rather than falling back to the environment); otherwise the environment does.
 The section shows an environment-named seat as "set by the environment for this run".
 
@@ -108,7 +108,7 @@ The section's words are the dev checkout's, outside the plain-language vocabular
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
 - The dev-only local-model orchestrator (roadmap 1.7, captain decisions 2026-09-21; `docs/local-orchestrator.md` is the one home): an UNPACKAGED checkout runs the first mate - only the first mate - on a named OpenAI-compatible endpoint (Ollama or its equivalent), so a local model can be felt in the orchestrator's chair before any collected label is evaluated.
-  Two ways make the same choice: Settings → General → "Local model (dev checkout)" (a switch, the endpoint, the model - the row persists across launches of the checkout and speaks when it is on) and the `INFINITARY_LOCAL_ORCHESTRATOR_URL` / `_MODEL` variables for a headless run.
+  Two ways make the same choice: Settings → General → "Local model (dev checkout)" (a switch, the endpoint, the model - the row persists across launches of the checkout and speaks when it is on) and the `HEYGM_LOCAL_ORCHESTRATOR_URL` / `_MODEL` variables for a headless run.
   `resolveLocalOrchestrator` (`src/core/orchestrator/localOrchestrator.ts`) is the gate and the BUILD is the switch: a packaged app answers nothing whatever the environment or the row says, with deliberately no `=1` override, `LocalOrchestratorService` (the seat's one runtime owner, behind `inf:settings:local-orchestrator:get|set`, `PROTOCOL_VERSION` 1.17.0) reads no row and refuses every write on it, and the section renders only while `view().available` is true - `core.boot.test.ts` boots the core packaged with the environment set and the write asked to prove all three.
   The seat is its own `ModelRuntime` over a models.json the core writes under `userData/dev/local-orchestrator/` (the e2e mock provider's custom-provider shape, through the one runtime factory), never the person's models.json; it reaches the agent as `FirstmateAgentOptions.localOrchestrator` at boot and `FirstmateAgent.setLocalOrchestrator` after a write - `resolveModel` returns it outright, the session binds to its runtime, the admission ladder and the account pin stand down, and a change binds at an idle boundary the way an explicit pin applies, never mid-turn - while the persisted `firstmate-model` pin is untouched, so turning it off restores what was there.
   Crewmates never see the model (outside `availableModels`, the slots and the quota catalog); the first-run gate closes on it and follows a write; every seat change is one feed line.

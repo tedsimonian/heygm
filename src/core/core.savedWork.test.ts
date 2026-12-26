@@ -40,7 +40,7 @@ afterEach(async () => {
   await catalogRefreshesSettled();
   rmSync(userDataDir, { recursive: true, force: true });
   rmSync(quotaDir, { recursive: true, force: true });
-  delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+  delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
 });
 
 const refs = async (repo: string): Promise<Record<string, string>> =>
@@ -74,7 +74,7 @@ async function projectWith(dir: string, saves: readonly string[]): Promise<Map<s
 
 /** The project as a move of the first mate that carried only branches and tags left it on the new computer. */
 async function movedTo(to: string, from: string): Promise<void> {
-  const bundle = join(scratchDir("infinitary-saved-work-move-"), "project.bundle");
+  const bundle = join(scratchDir("heygm-saved-work-move-"), "project.bundle");
   await git(from, ["bundle", "create", bundle, "--all"]);
   await git(from, ["clone", "--quiet", bundle, to]);
   await git(to, [
@@ -92,10 +92,10 @@ async function movedTo(to: string, from: string): Promise<void> {
 // carried only branches and tags, a task could not start from a closed task's
 // work, though its commit was there. A launch makes those refs again.
 it("makes the saved-work refs a move left behind again at launch, and never moves one that is there", async () => {
-  const before = scratchDir("infinitary-saved-work-before-");
-  const here = scratchDir("infinitary-saved-work-here-");
-  userDataDir = scratchDir("infinitary-saved-work-");
-  quotaDir = quotaFixture("infinitary-saved-work-quota-");
+  const before = scratchDir("heygm-saved-work-before-");
+  const here = scratchDir("heygm-saved-work-here-");
+  userDataDir = scratchDir("heygm-saved-work-");
+  quotaDir = quotaFixture("heygm-saved-work-quota-");
   process.env.PI_OFFLINE = "1";
   const older = `${OLDER_KEPT_REF_PREFIX}older`;
   const away = awayCopyRefFor("twice", 7);
@@ -202,9 +202,9 @@ const cleaningUp = async (repo: string): Promise<string[]> =>
 // files of its own, git cleans up after each, and a cleanup deletes what no ref
 // named for two weeks. The launch starts none until the saves are named again.
 it("names a moved project's old saves before any cleanup its launch would start", async () => {
-  const root = scratchDir("infinitary-saved-work-due-");
-  userDataDir = scratchDir("infinitary-saved-work-");
-  quotaDir = quotaFixture("infinitary-saved-work-quota-");
+  const root = scratchDir("heygm-saved-work-due-");
+  userDataDir = scratchDir("heygm-saved-work-");
+  quotaDir = quotaFixture("heygm-saved-work-quota-");
   process.env.PI_OFFLINE = "1";
   const before = join(root, "before");
   const shop = join(root, "shop");

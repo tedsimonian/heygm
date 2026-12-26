@@ -258,7 +258,7 @@ export function standInGit(
       forge.batchHead = input.head;
     },
     landed: async (input) => new Map(input.members.map((member) => [member.taskId, member.commit])),
-    branchName: () => "infinitary-batch/3fa9c1d2",
+    branchName: () => "heygm-batch/3fa9c1d2",
     // Its real git is leftovers.test.ts.
     leftovers: async () => [],
   };

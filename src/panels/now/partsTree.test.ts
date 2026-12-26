@@ -1,4 +1,4 @@
-import type { PanelTaskBoard, PanelTaskRow } from "@infinitary/contracts";
+import type { PanelTaskBoard, PanelTaskRow } from "@heygm/contracts";
 import { describe, expect, it } from "vitest";
 import { partsBarOf, partsCountOf } from "./rows";
 

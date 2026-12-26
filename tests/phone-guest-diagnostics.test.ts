@@ -26,7 +26,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 const simulator = "B0AD50AE-A822-4B59-85B6-04B82BAF532A";
 const launcher = 5901;
 const lookupPid = 7414;
-const savedLogDirectory = `/private/var/folders/p7/f_99nxmj7s16qrxbl0cbpz4r0000gn/T/infinitary-native-ZCG3xx/home/Library/Logs/CoreSimulator/${simulator}`;
+const savedLogDirectory = `/private/var/folders/p7/f_99nxmj7s16qrxbl0cbpz4r0000gn/T/heygm-native-ZCG3xx/home/Library/Logs/CoreSimulator/${simulator}`;
 // The guest observer runs beside a cards part, sampling as long as its test may run (INF-5387's plan, piece 1).
 const execution = phoneExecutionArguments(
   false,
@@ -232,7 +232,7 @@ describe("the approved launcher file log", () => {
       home: "PXlSO9",
     },
   ])("selects $device's actual log outside the listing's logPath", ({ uuid, pid, inode, home }) => {
-    const directory = `/private/var/folders/p7/f_99nxmj7s16qrxbl0cbpz4r0000gn/T/infinitary-native-${home}/home/Library/Logs/CoreSimulator/${uuid}`;
+    const directory = `/private/var/folders/p7/f_99nxmj7s16qrxbl0cbpz4r0000gn/T/heygm-native-${home}/home/Library/Logs/CoreSimulator/${uuid}`;
     const path = `/private/var/tmp/com.apple.CoreSimulator.SimDevice.${uuid}/launchd.log`;
     const listing = `p${pid}\nf7\naw\ntREG\nD0x100000f\ni${inode}\nn${path}\n`;
     expect(phoneLauncherLogSource(pid, directory, listing)).toEqual({

@@ -12,7 +12,7 @@
   "refuseEveryProjectIsShown": "Wszystkie projekty są pokazane",
   "refuseFirstMateCannotControl": "Ten komputer nie może nim sterować",
   "refuseFirstMateShownNow": "Jest teraz pokazany",
-  "refuseInfinitaryCouldNotConfirmHowThisCopy": "Infinitary nie może potwierdzić, jak zainstalowano tę kopię",
+  "refuseHeyGMCouldNotConfirmHowThisCopy": "HeyGM nie może potwierdzić, jak zainstalowano tę kopię",
   "refuseNoCallIsOn": "Nie trwa żadne połączenie",
   "refuseNoCardInThisProjectIsPutAside": {
     "plural": "count",

@@ -27,14 +27,14 @@ export const BEFORE_CALLS = [
 export async function startPhoneCall(userData: string) {
   seedGrokVoicePicked(userData);
   const voice = new VoiceStandIn();
-  process.env.INFINITARY_LIVE_VOICE_GROK_URL = await voice.start();
+  process.env.HEYGM_LIVE_VOICE_GROK_URL = await voice.start();
   // Each request gets controls of its own, so the voice's newest go-to is kept here for a later one to read its result.
   const goTo = { press: "" };
   return {
     command: (core: Core, command: string, body: () => Promise<string>) =>
       phoneCallControls(core, voice, goTo)(command, body),
     stop: () => {
-      delete process.env.INFINITARY_LIVE_VOICE_GROK_URL;
+      delete process.env.HEYGM_LIVE_VOICE_GROK_URL;
       return voice.stop();
     },
   };

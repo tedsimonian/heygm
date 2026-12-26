@@ -1,7 +1,7 @@
 # The tasks query's limit names its cap and default
 
 INF-15111, filed from INF-15099 after INF-14533's reading of a second alpha day of crewmate commands.
-Three `infinitary-task-axi tasks` lines that day were refused for `--limit`: Claude sent 200,000 twice and Pi sent 1,200, and a task list takes at most 100 rows.
+Three `heygm-task-axi tasks` lines that day were refused for `--limit`: Claude sent 200,000 twice and Pi sent 1,200, and a task list takes at most 100 rows.
 The template read `[--limit <limit>]`, and the field had no description, so nothing before the refusal named the cap.
 
 ## What the first mate and a crewmate now read
@@ -21,4 +21,4 @@ On commands, the tasks template grows by 40 characters, about 10 tokens, and the
 ## Marked served sentences
 
 From `node scripts/served-sentences.ts`: no served sentence removed or altered.
-Added: limit's description on the tasks tool, for both seats, and on `infinitary-task-axi tasks --limit` for a crewmate.
+Added: limit's description on the tasks tool, for both seats, and on `heygm-task-axi tasks --limit` for a crewmate.

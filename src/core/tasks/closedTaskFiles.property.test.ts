@@ -41,7 +41,7 @@ async function runCase(
   seed: number,
 ): Promise<{ passes: number; cleared: number; held: number; released: number }> {
   const pick = random(seed);
-  const paths = appPathsFor(scratchDir("infinitary-closed-rule-"));
+  const paths = appPathsFor(scratchDir("heygm-closed-rule-"));
   let now = 1000 * DAY;
   const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => now, strict: true });
   const workspace = new WorkspaceService(paths, {

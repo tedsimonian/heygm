@@ -39,7 +39,7 @@ describe("the heavy-run job bound approved in INF-7916 part 2", () => {
     try {
       const readJob = (taskId: string) => loads.oldestLineJob(taskId, computer, hostClock());
       // The shell job that declared the run wraps it and started first, as a crewmate's
-      // `infinitary-load-axi run` does.
+      // `heygm-load-axi run` does.
       let wrapperStart: number | undefined;
       const { taskId, at, ops, crewmate, sorts, idleSince } = await stopped({
         hasRunningJobs: (id) => loads.hasTask(id, computer.id),
@@ -50,7 +50,7 @@ describe("the heavy-run job bound approved in INF-7916 part 2", () => {
             ? undefined
             : {
                 jobId: "job-3",
-                command: "infinitary-load-axi run --processors 4 --memory-mib 8192 -- pnpm test",
+                command: "heygm-load-axi run --processors 4 --memory-mib 8192 -- pnpm test",
                 startedAt: wrapperStart,
               },
       });
@@ -121,7 +121,7 @@ describe("the heavy-run job bound approved in INF-7916 part 2", () => {
       expect(wakeLines()).toEqual([
         `[fm-op] Task ${taskId} "Job": heavy run on Work computer is running after 2h in its line. It no longer counts as the task moving, so the idle ladder now watches the task. Nothing stopped the run.`,
       ]);
-      const evidence = process.env.INFINITARY_LINE_WAIT_EVIDENCE;
+      const evidence = process.env.HEYGM_LINE_WAIT_EVIDENCE;
       if (evidence) {
         writeFileSync(
           join(evidence, "line-job-bound.json"),

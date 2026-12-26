@@ -38,7 +38,7 @@ const BRANCH = "fm/task-meter";
 
 /** A project with one commit, and a task's working copy on its branch with work of every kind. */
 async function startedWork() {
-  const root = scratchDir("infinitary-work-move-");
+  const root = scratchDir("heygm-work-move-");
   const project = join(root, "project");
   mkdirSync(project);
   await git(project, ["init", "--quiet", "--initial-branch=main"]);

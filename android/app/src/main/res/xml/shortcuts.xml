@@ -10,9 +10,9 @@
         android:shortcutShortLabel="@string/phoneShortcutMessageTitle"
         android:shortcutLongLabel="@string/phoneShortcutMessageTitle">
         <intent
-            android:action="com.getinfinitary.app.shortcut.MESSAGE"
-            android:targetPackage="com.getinfinitary.app"
-            android:targetClass="com.getinfinitary.app.ShortcutActivity" />
+            android:action="com.heygm.app.shortcut.MESSAGE"
+            android:targetPackage="com.heygm.app"
+            android:targetClass="com.heygm.app.ShortcutActivity" />
     </shortcut>
     <shortcut
         android:shortcutId="check"
@@ -21,9 +21,9 @@
         android:shortcutShortLabel="@string/phoneShortcutCheckTitle"
         android:shortcutLongLabel="@string/phoneShortcutCheckTitle">
         <intent
-            android:action="com.getinfinitary.app.shortcut.CHECK"
-            android:targetPackage="com.getinfinitary.app"
-            android:targetClass="com.getinfinitary.app.ShortcutActivity" />
+            android:action="com.heygm.app.shortcut.CHECK"
+            android:targetPackage="com.heygm.app"
+            android:targetClass="com.heygm.app.ShortcutActivity" />
     </shortcut>
     <shortcut
         android:shortcutId="open"
@@ -32,8 +32,8 @@
         android:shortcutShortLabel="@string/phoneShortcutOpenTitle"
         android:shortcutLongLabel="@string/phoneShortcutOpenTitle">
         <intent
-            android:action="com.getinfinitary.app.shortcut.OPEN"
-            android:targetPackage="com.getinfinitary.app"
-            android:targetClass="com.getinfinitary.app.ShortcutActivity" />
+            android:action="com.heygm.app.shortcut.OPEN"
+            android:targetPackage="com.heygm.app"
+            android:targetClass="com.heygm.app.ShortcutActivity" />
     </shortcut>
 </shortcuts>

@@ -1,4 +1,4 @@
-import type { PanelProject, PanelTaskBoard, PanelTaskRow } from "@infinitary/contracts";
+import type { PanelProject, PanelTaskBoard, PanelTaskRow } from "@heygm/contracts";
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
@@ -22,8 +22,8 @@ vi.mock("../../src/panels/now/panel.css", () => ({ default: "" }));
 const project: PanelProject = {
   id: "p1",
   key: "INF",
-  name: "infinitary",
-  repo: { name: "infinitary" },
+  name: "heygm",
+  repo: { name: "heygm" },
   archived: false,
   counts: { needsYou: 0, waitingOnYou: 0, open: 1, active: 1, doneRecent: 0 },
 } as PanelProject;

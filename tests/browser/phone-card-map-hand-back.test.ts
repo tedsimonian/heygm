@@ -33,7 +33,7 @@ test("a place handed back before the card's body is ready still takes the card's
       },
     },
   };
-  await import("../../ios/Infinitary/CardRuntime/cardHost");
+  await import("../../ios/HeyGM/CardRuntime/cardHost");
   void window.phoneCard.mount({
     body: `<p>The map of the project, at its top.</p>${fillMapPart(part, JSON.stringify(MAP_DATA))}`,
     theme: "dark",

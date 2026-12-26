@@ -81,7 +81,7 @@ export function boxedClaudeFactory(root: string, port: number) {
         HOME: home,
         CFFIXED_USER_HOME: home,
         PATH: process.env.PATH,
-        INFINITARY_CLAUDE_CLI: stub,
+        HEYGM_CLAUDE_CLI: stub,
       }),
     );
   };

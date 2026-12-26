@@ -26,7 +26,7 @@ const server = createServer({ cert: readFileSync(certificate), key: readFileSync
     if (channel) {
       const version = state[channel];
       if (!version) { response.writeHead(404).end(); return; }
-      const name = `Infinitary-${version}-universal.zip`;
+      const name = `HeyGM-${version}-universal.zip`;
       const file = state.mode === "signature" ? "invalid-signature.zip" : name;
       const digest = digests[file];
       if (!digest) throw new Error("A feed names no real fixture");
@@ -36,7 +36,7 @@ const server = createServer({ cert: readFileSync(certificate), key: readFileSync
       return;
     }
     const name = path.split("/").at(-1);
-    const version = /^Infinitary-(.+)-universal\.zip$/.exec(name ?? "")?.[1];
+    const version = /^HeyGM-(.+)-universal\.zip$/.exec(name ?? "")?.[1];
     if (!version || path !== `/releases/v${version}/${name}` || !digests[name]) {
       response.writeHead(404).end(); return;
     }

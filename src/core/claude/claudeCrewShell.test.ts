@@ -5,7 +5,7 @@ import { withCrewShell } from "./claudeCrewShell";
 // person's search path, never in /bin, /usr/bin, /usr/local/bin or
 // /opt/homebrew/bin, so a Claude crewmate with no SHELL got no crew shell.
 const shell = { path: ["/app/axi-bin"] };
-const prefix = "/app/axi-bin/infinitary-crew-shell";
+const prefix = "/app/axi-bin/heygm-crew-shell";
 
 describe("withCrewShell on a computer with no shell in the system's folders", () => {
   it("names NixOS's system-profile bash when SHELL is unset", () => {

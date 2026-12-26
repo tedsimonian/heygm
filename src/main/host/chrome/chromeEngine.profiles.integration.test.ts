@@ -295,8 +295,8 @@ describe.skipIf(!chrome)("the disk cache of a profile under the app data folder"
         XDG_CONFIG_HOME: join(home, ".config"),
         XDG_CACHE_HOME: join(home, ".cache"),
       }),
-      data: join(home, ...(mac ? ["Library", "Application Support"] : [".config"]), "infinitary"),
-      caches: join(home, ...(mac ? ["Library", "Caches"] : [".cache"]), "infinitary"),
+      data: join(home, ...(mac ? ["Library", "Application Support"] : [".config"]), "heygm"),
+      caches: join(home, ...(mac ? ["Library", "Caches"] : [".cache"]), "heygm"),
     };
   }
 

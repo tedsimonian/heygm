@@ -78,7 +78,7 @@ export function claudeActionGate(input: ClaudeActionGateInput): {
   const action = (tool: string, toolInput: unknown, held: boolean): GateAction =>
     gateAction("claude", tool, toolInput, claudePass(input.cwd, tool, toolInput), {
       ...(held ? { held: true as const } : {}),
-      // The client's own reviewer decides each call in auto mode, so Infinitary's is not asked as
+      // The client's own reviewer decides each call in auto mode, so HeyGM's is not asked as
       // well, except for the app's own tools while the app's allow rule lets them run unreviewed:
       // a crewmate's command tool carries lines its shell's would have had reviewed.
       ...(input.clientMode() === "auto" &&

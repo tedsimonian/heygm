@@ -3,7 +3,7 @@
   "bedrockAddressMoved": "Adres {host} wskazuje teraz inne miejsce niż w chwili, gdy został przez ciebie zatwierdzony. Zaloguj się ponownie do Amazon Bedrock, aby go zatwierdzić.",
   "bedrockAddressNotFound": "Nie znaleziono adresu {host}.",
   "bedrockAddressPlainHttp": "Zwykły http jest tylko dla adresu na tym komputerze: użyj adresu https swojej organizacji.",
-  "bedrockAddressRefused": "Adres {host} wskazuje miejsce, z którym Infinitary się nie łączy.",
+  "bedrockAddressRefused": "Adres {host} wskazuje miejsce, z którym HeyGM się nie łączy.",
   "bedrockSecureConnectionFailed": "Nie udało się zabezpieczyć połączenia z adresem {host}. Sprawdź, czy ten komputer ufa jego certyfikatowi.",
   "bedrockSignInAddress": "Wpisz adres Amazon Bedrock swojej organizacji.",
   "bedrockSignInApproveLocal": "Żądania będą trafiać pod adres {host}, na tym komputerze.",

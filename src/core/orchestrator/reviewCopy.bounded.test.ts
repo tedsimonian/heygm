@@ -107,7 +107,7 @@ function expected(c: Case): UnmergedWork {
 
 /** A project where it lives, with one commit on `main`, and the home's clone of it. */
 async function project() {
-  const root = scratchDir("infinitary-review-copy-rule-");
+  const root = scratchDir("heygm-review-copy-rule-");
   const origin = join(root, "origin.git");
   await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
   const seed = join(root, "seed");
@@ -257,7 +257,7 @@ describe("a close and discard hold only on the work a task made past the version
         await inLanes(group, async (lane, index) => {
           const { home } = await project();
           const workspace = new WorkspaceService(
-            appPathsFor(scratchDir("infinitary-review-copy-rule-home-")),
+            appPathsFor(scratchDir("heygm-review-copy-rule-home-")),
             { pool: false },
           );
           const made = new Map<string, TaskWorkspace>();
@@ -287,7 +287,7 @@ describe("a close and discard hold only on the work a task made past the version
       it.concurrent("holds on a computer that runs work", async () => {
         await inLanes(onThere, async (lane, index) => {
           const { origin } = await project();
-          const dataDir = scratchDir("infinitary-review-copy-rule-there-");
+          const dataDir = scratchDir("heygm-review-copy-rule-there-");
           const copies = new WorkingCopies(dataDir, { pool: false });
           const older = CONTRACT_CHANGES.names.filter((name) => name !== "working-copy-unpushed");
           const records = new Map<string, TaskRecord>();

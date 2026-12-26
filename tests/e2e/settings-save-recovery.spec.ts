@@ -59,8 +59,8 @@ for (const theme of ["dark"] as const) {
       // Show in dock is the Mac's: Settings offers it only beside a Dock.
       if (THIS_DESKTOP.dock) await expect(dock.getByRole("switch")).toBeChecked();
       const before = await page.evaluate(async () => ({
-        notifications: await window.infinitary.settings.getNotifications(),
-        presence: await window.infinitary.presence.get(),
+        notifications: await window.heygm.settings.getNotifications(),
+        presence: await window.heygm.presence.get(),
       }));
 
       await refuseNext(app, "inf:settings:notifications:set", false, REFUSAL, true);
@@ -69,7 +69,7 @@ for (const theme of ["dark"] as const) {
       await releaseSave(app);
       await assertRefusal(notify.getByRole("alert"), REFUSAL);
       await expect(notify.getByRole("switch")).toBeChecked();
-      expect(await page.evaluate(() => window.infinitary.settings.getNotifications())).toBe(
+      expect(await page.evaluate(() => window.heygm.settings.getNotifications())).toBe(
         before.notifications,
       );
       await page.screenshot({ path: test.info().outputPath(`notifications-${theme}.png`) });
@@ -85,7 +85,7 @@ for (const theme of ["dark"] as const) {
       await notify.getByRole("switch").click();
       await expect(notify.getByRole("switch")).not.toBeChecked();
       await expect(notify.getByRole("alert")).toHaveCount(0);
-      expect(await page.evaluate(() => window.infinitary.settings.getNotifications())).toBe(false);
+      expect(await page.evaluate(() => window.heygm.settings.getNotifications())).toBe(false);
 
       await refuseNext(app, "inf:presence:set");
       await login.getByRole("switch").click();
@@ -104,7 +104,7 @@ for (const theme of ["dark"] as const) {
         await dock.getByRole("switch").click();
         await assertRefusal(dock.getByRole("alert"), REFUSAL);
         await expect(dock.getByRole("switch")).not.toBeChecked();
-        expect(await page.evaluate(() => window.infinitary.presence.get())).toEqual({
+        expect(await page.evaluate(() => window.heygm.presence.get())).toEqual({
           startAtLogin: true,
           showInDock: false,
         });
@@ -126,8 +126,8 @@ for (const theme of ["dark"] as const) {
         recoveryFailure,
         presenceFailure,
         after: await page.evaluate(async () => ({
-          notifications: await window.infinitary.settings.getNotifications(),
-          presence: await window.infinitary.presence.get(),
+          notifications: await window.heygm.settings.getNotifications(),
+          presence: await window.heygm.presence.get(),
         })),
         unhandled,
       });
@@ -141,8 +141,8 @@ for (const theme of ["dark"] as const) {
 function seedIntelligence() {
   const starterMap = STARTER_SLOTS["openai-codex"];
   if (!starterMap) throw new Error("The Codex starter map is missing");
-  const userDataDir = scratchDir("infinitary-settings-saves-");
-  const fixtureDir = scratchDir("infinitary-save-quota-");
+  const userDataDir = scratchDir("heygm-settings-saves-");
+  const fixtureDir = scratchDir("heygm-save-quota-");
   const accountId = "acct_save_feedback";
 
   seedAccountStore(userDataDir, "openai-codex", accountId, { recursive: true });
@@ -209,7 +209,7 @@ for (const theme of ["dark"] as const) {
     const { userDataDir, fixtureDir } = seedIntelligence();
     const launched = await launchApp({
       userDataDir,
-      env: { INFINITARY_QUOTA_FIXTURE_DIR: fixtureDir },
+      env: { HEYGM_QUOTA_FIXTURE_DIR: fixtureDir },
     });
     try {
       const { app, page } = launched;
@@ -221,9 +221,9 @@ for (const theme of ["dark"] as const) {
       const models = modelsSection(page);
       await expect(models).toBeVisible();
       const before = await page.evaluate(async () => ({
-        routing: await window.infinitary.settings.getRouting(),
-        slots: await window.infinitary.models.slots(),
-        decisions: await window.infinitary.models.decisions(),
+        routing: await window.heygm.settings.getRouting(),
+        slots: await window.heygm.models.slots(),
+        decisions: await window.heygm.models.decisions(),
       }));
       const selected = before.slots.models.find((model) => model.slots.includes("low"));
       if (!selected) throw new Error("The starter pool has no low-slot model");
@@ -242,14 +242,13 @@ for (const theme of ["dark"] as const) {
       await assertRefusal(routing, REFUSAL);
       await expect(alwaysUse).not.toBeChecked();
       await page.screenshot({ path: test.info().outputPath(`routing-${theme}.png`) });
-      expect((await page.evaluate(() => window.infinitary.settings.getRouting())).pins).toEqual(
+      expect((await page.evaluate(() => window.heygm.settings.getRouting())).pins).toEqual(
         before.routing.pins,
       );
       await alwaysUse.click();
       await expect
         .poll(
-          async () =>
-            (await page.evaluate(() => window.infinitary.settings.getRouting())).pins.length,
+          async () => (await page.evaluate(() => window.heygm.settings.getRouting())).pins.length,
         )
         .toBe(before.routing.pins.length + 1);
       await expect(routing).toHaveCount(0);
@@ -260,7 +259,7 @@ for (const theme of ["dark"] as const) {
       await assertRefusal(slotFeedback, REFUSAL);
       await expect(high.locator(`[data-model-row="${key}"]`)).toHaveCount(0);
       expect(
-        (await page.evaluate(() => window.infinitary.models.slots())).models.find(
+        (await page.evaluate(() => window.heygm.models.slots())).models.find(
           (model) => offeringKey(model) === key,
         )?.slots,
       ).toEqual(selected.slots);
@@ -304,14 +303,14 @@ for (const theme of ["dark"] as const) {
       await refuseNext(app, "inf:settings:decisions:set");
       await chooseSpecific();
       await assertRefusal(decisionFeedback, REFUSAL);
-      expect((await page.evaluate(() => window.infinitary.models.decisions())).settings).toEqual(
+      expect((await page.evaluate(() => window.heygm.models.decisions())).settings).toEqual(
         before.decisions.settings,
       );
       await chooseSpecific();
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.models.decisions())).settings.answerer,
+            (await page.evaluate(() => window.heygm.models.decisions())).settings.answerer,
         )
         .toEqual({ kind: "adapted", offering: key });
       await expect(decisionFeedback).toHaveCount(0);
@@ -331,7 +330,7 @@ for (const theme of ["dark"] as const) {
       await turnOn();
       const keyProblem = page.getByRole("dialog").locator("[data-decision-key-problem]");
       await assertRefusal(keyProblem, REFUSAL);
-      let view = await page.evaluate(() => window.infinitary.models.decisions());
+      let view = await page.evaluate(() => window.heygm.models.decisions());
       expect(view.settings.answerer).toEqual({ kind: "adapted", offering: key });
       expect(view.natives.find((row) => row.id === native.id)?.keyStored).toBe(false);
       await expect(keyField).toBeVisible();
@@ -342,14 +341,14 @@ for (const theme of ["dark"] as const) {
       await expect(keyField).toHaveCount(0);
       await assertRefusal(decisionFeedback, REFUSAL);
       await expect(decisions.locator('[data-settings-error="decisions"]')).toBeVisible();
-      view = await page.evaluate(() => window.infinitary.models.decisions());
+      view = await page.evaluate(() => window.heygm.models.decisions());
       expect(view.settings.answerer).toEqual({ kind: "adapted", offering: key });
       expect(view.natives.find((row) => row.id === native.id)?.keyStored).toBe(true);
       await decisions.locator(`[data-decision-choice="native-${native.id}"]`).click();
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.models.decisions())).settings.answerer,
+            (await page.evaluate(() => window.heygm.models.decisions())).settings.answerer,
         )
         .toEqual({ kind: "native", id: native.id });
       await expect(decisionFeedback).toHaveCount(0);
@@ -360,7 +359,7 @@ for (const theme of ["dark"] as const) {
         .click();
       await page.getByRole("menuitem", { name: `Remove ${native.name}`, exact: true }).click();
       await assertRefusal(decisionFeedback, REFUSAL);
-      view = await page.evaluate(() => window.infinitary.models.decisions());
+      view = await page.evaluate(() => window.heygm.models.decisions());
       expect(view.natives.find((row) => row.id === native.id)?.keyStored).toBe(true);
       await decisions
         .getByRole("button", { name: m.settingsDecisionsKeyActions({ vendor: native.vendor }) })
@@ -369,23 +368,21 @@ for (const theme of ["dark"] as const) {
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.models.decisions())).natives.find(
+            (await page.evaluate(() => window.heygm.models.decisions())).natives.find(
               (row) => row.id === native.id,
             )?.keyStored,
         )
         .toBe(false);
       await expect(decisionFeedback).toHaveCount(0);
       const after = await page.evaluate(async () => ({
-        routing: await window.infinitary.settings.getRouting(),
-        slots: await window.infinitary.models.slots(),
-        decisions: await window.infinitary.models.decisions(),
+        routing: await window.heygm.settings.getRouting(),
+        slots: await window.heygm.models.slots(),
+        decisions: await window.heygm.models.decisions(),
       }));
       await page.keyboard.press("Escape");
       await page.getByRole("button", { name: "Settings", exact: true }).click();
       await page.getByRole("tab", { name: "Intelligence" }).click();
-      expect(await page.evaluate(() => window.infinitary.settings.getRouting())).toEqual(
-        after.routing,
-      );
+      expect(await page.evaluate(() => window.heygm.settings.getRouting())).toEqual(after.routing);
       await openModelsBoard(page);
       await expect(row).toBeVisible();
       saveEvidence(`intelligence-${theme}`, { before, after, unhandled });
@@ -398,7 +395,7 @@ for (const theme of ["dark"] as const) {
 
 /** Every look choice a person can make, as the core saved it. */
 function savedLook(page: Page) {
-  return page.evaluate(() => window.infinitary.settings.getAppearance());
+  return page.evaluate(() => window.heygm.settings.getAppearance());
 }
 
 test("appearance refusals show the saved look again and say why beside the choice", {

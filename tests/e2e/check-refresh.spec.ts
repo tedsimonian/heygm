@@ -70,7 +70,7 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
     const unreadable = kind === "unreadable";
     const refusal = STALE_CHECKS_REFUSAL;
     test.setTimeout(300_000);
-    const userDataDir = scratchDir("infinitary-check-refresh-");
+    const userDataDir = scratchDir("heygm-check-refresh-");
     const repo = seedRepo(userDataDir);
     const github = await startGitHubStub();
     github.servePull({ number: 58, title: "fix: correct the meter", headSha: "stale-head-1" });
@@ -112,7 +112,7 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
       await expect
         .poll(
           async () => {
-            const board = await app.page.evaluate(() => window.infinitary.tasks.board());
+            const board = await app.page.evaluate(() => window.heygm.tasks.board());
             taskId = board.tasks.find((t) => t.title === title)?.id ?? "";
             return taskId;
           },
@@ -122,7 +122,7 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
       await expect
         .poll(
           async () =>
-            (await app.page.evaluate(() => window.infinitary.cards.list())).map((c) => c.title),
+            (await app.page.evaluate(() => window.heygm.cards.list())).map((c) => c.title),
           { timeout: 30000 },
         )
         .toContain(STALE_CHECKS_CARD);
@@ -206,9 +206,9 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
           empty ? CHECKS_NOT_REPORTED_WORDS : CHECK_WORDS.red,
         );
       }
-      const cards = await app.page.evaluate(() => window.infinitary.cards.list());
+      const cards = await app.page.evaluate(() => window.heygm.cards.list());
       const card = cards.find((c) => c.title === STALE_CHECKS_CARD);
-      if (process.env.INFINITARY_CAPTURE_CHECK_HERO === "1" && kind === "failed") {
+      if (process.env.HEYGM_CAPTURE_CHECK_HERO === "1" && kind === "failed") {
         // The release picture shows every merge control, without the hover summary covering them.
         await heroShot(app.app, app.page, {
           name: "crew-check-judgments",

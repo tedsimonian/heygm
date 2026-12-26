@@ -18,16 +18,16 @@ import type { DeviceChip } from "@shared/devices";
 import type { SystemPackageKind } from "@shared/workUpdate";
 import { BUILDS_FILE, BUILDS_URL, parseBuilds } from "../update/releaseBuilds";
 import { PUBLIC_RELEASE_NAMES, publicBuildsUrl } from "../update/releaseSource";
-import { buildDownloadUrl, INFINITARY_TAP, publicTagFor, TAP_REPO } from "../update/updateChannels";
+import { buildDownloadUrl, HEYGM_TAP, publicTagFor, TAP_REPO } from "../update/updateChannels";
 import { LINUX_APP_FILE } from "./farSystems";
 
 /**
  * The Firstmate published for another system, at this computer's own
- * version (docs/devices.md, "Infinitary for another system"): a Mac's
+ * version (docs/devices.md, "HeyGM for another system"): a Mac's
  * universal zip, a Windows x64 app zip, or Linux's AppImage or Ubuntu
  * package on x64 or arm64, from this version's release on the public tap.
  * Its SHA-256 is the one the tap's builds file names for this
- * version (`infinitary-builds.json`), written after the release fetched
+ * version (`heygm-builds.json`), written after the release fetched
  * every file back and checked it; a version the file no longer names is
  * checked against the `.sha256` its release publishes beside the file. The
  * bytes are kept only once they match, in this computer's own folder, and
@@ -83,29 +83,28 @@ export type PublishedBuildsOptions = {
 
 const SHA256 = /^[0-9a-f]{64}$/;
 const MAX_BYTES = 2 * 1024 * 1024 * 1024;
-const HEADERS = { "User-Agent": "infinitary" };
+const HEADERS = { "User-Agent": "heygm" };
 
 const LINUX_ASSET_NAMES: Record<
   "x64" | "arm64",
   Record<"appimage" | "deb", (version: string) => string>
 > = {
   x64: {
-    appimage: (version) => `infinitary-${version}-linux-x86_64.AppImage`,
-    deb: (version) => `infinitary-${version}-linux-amd64.deb`,
+    appimage: (version) => `heygm-${version}-linux-x86_64.AppImage`,
+    deb: (version) => `heygm-${version}-linux-amd64.deb`,
   },
   arm64: {
-    appimage: (version) => `infinitary-${version}-linux-arm64.AppImage`,
-    deb: (version) => `infinitary-${version}-linux-arm64.deb`,
+    appimage: (version) => `heygm-${version}-linux-arm64.AppImage`,
+    deb: (version) => `heygm-${version}-linux-arm64.deb`,
   },
 };
 
 /** The name each kind's file has on a release (`electron-builder.yml`, `electron-builder.linux.yml`, `electron-builder.win.yml`). */
 export function publishedAssetName(version: string, want: PublishedWant): string | null {
-  if (want.kind === "zip" && want.system === "macos") return `Infinitary-${version}-universal.zip`;
+  if (want.kind === "zip" && want.system === "macos") return `HeyGM-${version}-universal.zip`;
   if (want.kind === "zip" && want.system === "windows" && want.chip === "x64")
-    return `Infinitary-${version}-windows-x64.zip`;
-  if (want.kind === "exe" && want.chip === "x64")
-    return `Infinitary-${version}-windows-x64-setup.exe`;
+    return `HeyGM-${version}-windows-x64.zip`;
+  if (want.kind === "exe" && want.chip === "x64") return `HeyGM-${version}-windows-x64-setup.exe`;
   if (
     want.system === "linux" &&
     (want.chip === "x64" || want.chip === "arm64") &&
@@ -119,9 +118,9 @@ export function publishedAssetName(version: string, want: PublishedWant): string
 /** The name it is kept under here, the same at every version. */
 function keptName(want: PublishedWant): string {
   if (want.kind === "appimage") return LINUX_APP_FILE;
-  if (want.kind === "deb") return "infinitary.deb";
-  if (want.kind === "exe") return "Infinitary-setup.exe";
-  return "Infinitary.zip";
+  if (want.kind === "deb") return "heygm.deb";
+  if (want.kind === "exe") return "HeyGM-setup.exe";
+  return "HeyGM.zip";
 }
 
 export class PublishedBuilds {
@@ -153,10 +152,7 @@ export class PublishedBuilds {
     const { version } = this.options;
     const asset = publishedAssetName(version, want);
     if (!asset || !publicTagFor(version))
-      throw new PublishedBuildError(
-        "none",
-        `No Infinitary ${version} is published for that system.`,
-      );
+      throw new PublishedBuildError("none", `No HeyGM ${version} is published for that system.`);
     const folder = join(this.options.dir, version, `${want.system}-${want.chip}`);
     const path = join(folder, keptName(want));
     const recorded = `${path}.sha256`;
@@ -170,10 +166,7 @@ export class PublishedBuilds {
       throw error;
     }
     if (!published)
-      throw new PublishedBuildError(
-        "none",
-        `No Infinitary ${version} is published for that system.`,
-      );
+      throw new PublishedBuildError("none", `No HeyGM ${version} is published for that system.`);
     if (readRecorded(recorded) === published.sha256 && (await sha256Of(path)) === published.sha256)
       return { path, sha256: published.sha256 };
     mkdirSync(folder, { recursive: true, mode: 0o700 });
@@ -200,7 +193,7 @@ export class PublishedBuilds {
     // Old release links remain valid; an exact historical version may still live on the tap.
     const sources = [
       { url: this.options.buildsUrl ?? publicBuildsUrl, names: PUBLIC_RELEASE_NAMES },
-      { url: this.options.buildsUrl ?? BUILDS_URL, names: INFINITARY_TAP },
+      { url: this.options.buildsUrl ?? BUILDS_URL, names: HEYGM_TAP },
     ];
     for (const source of sources) {
       const allowUnreachable = !this.options.buildsUrl && source.url === publicBuildsUrl;
@@ -353,8 +346,8 @@ const RELEASES_PREFIX = `https://github.com/${TAP_REPO}/releases/download/`;
 
 /**
  * A development run's stand-in for the public tap (docs/devices.md,
- * "Infinitary for another system"): the builds file and each release's files
- * read from `dir`, laid out as its builds file (`infinitary-builds.json`) and
+ * "HeyGM for another system"): the builds file and each release's files
+ * read from `dir`, laid out as its builds file (`heygm-builds.json`) and
  * `<tag>/<file>`, so a test exercises every check with no network. A packaged
  * app never reads one.
  */

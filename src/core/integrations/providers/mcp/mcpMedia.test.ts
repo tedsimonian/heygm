@@ -21,7 +21,7 @@ import { MCP_READ_RESOURCE, mcpIntegration } from "./mcpIntegration";
 
 /**
  * Outside request #1957: "A connected MCP tool returns an image content
- * block. Infinitary replaces it with the text `[image image/png, not
+ * block. HeyGM replaces it with the text `[image image/png, not
  * shown]`... Expected: the picture reaches the model, or is saved as a file
  * the agent can open." A crewmate's call saves each picture, sound and blob
  * into its hand-over folder and reads its name, type, size and path; a

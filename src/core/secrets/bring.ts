@@ -33,7 +33,7 @@ import { newReference } from "./settings";
  * crewmate names a source - a program to run, a file to read, or a key its
  * own browser's page shows and hides from it ("Bringing a key a website
  * shows") - how its output holds secrets, and the names it wants, never a
- * value. Infinitary
+ * value. HeyGM
  * raises its own card; on the captain's press it runs or reads the source
  * itself, reads the output through a pipe into buffers inside this
  * process, seals each ticked value with `putSecret`, fills every buffer
@@ -394,7 +394,7 @@ type KeysThere = {
   takenBy?: string;
 };
 
-/** The command a task's shell reaches for brings (`infinitary-secrets-axi bring`). */
+/** The command a task's shell reaches for brings (`heygm-secrets-axi bring`). */
 export type SecretBringCommand = {
   bring: (input: SecretBringRequest, cwd?: string) => Promise<SecretBringStarted>;
   /** Answered at once here, or asked of the home from a computer that runs work. */

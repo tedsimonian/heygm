@@ -67,7 +67,7 @@ export function install(
                       buildUpdateTarget(
                         {
                           version,
-                          assetName: `Infinitary-${version}-universal.zip`,
+                          assetName: `HeyGM-${version}-universal.zip`,
                           sha256: "a".repeat(64),
                           sourceCommit: "b".repeat(40),
                         },

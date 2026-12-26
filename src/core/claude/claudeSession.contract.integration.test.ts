@@ -80,7 +80,7 @@ describeSessionContract({
   backend: "claude",
   shell: "Bash",
   world: async () => {
-    const home = scratchDir("infinitary-claude-contract-home-");
+    const home = scratchDir("heygm-claude-contract-home-");
     const stub = writeMockClaudeClient(home, {
       turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0 },
     });
@@ -89,7 +89,7 @@ describeSessionContract({
     const claudeDir = join(home, "firstmate", "claude");
     // The boxed client keeps its config (and would keep its transcripts) in HOME/.claude.
     const configDir = join(home, ".claude");
-    const env = { PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub };
+    const env = { PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: stub };
     const first = api.requests.length;
     // One store per record dir, as production keeps: the seat's, and a crewmate's.
     const records = new Map<string, SessionRecordStore>();

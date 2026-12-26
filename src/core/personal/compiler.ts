@@ -26,9 +26,9 @@ import type TypeScript from "typescript";
  *
  * The allowlist (design section 6, layer 3):
  * - a panel may import `react`, `react/jsx-runtime`, `react/jsx-dev-runtime`,
- *   `@infinitary/ui`, and local files inside its own directory;
+ *   `@heygm/ui`, and local files inside its own directory;
  * - a server module may import `node:*` built-ins and local files;
- * - either may import `@infinitary/contracts` for TYPES only (the transpile
+ * - either may import `@heygm/contracts` for TYPES only (the transpile
  *   elides a type-only import; one that survives was a value use);
  * - nothing else: no npm package, no host path, no file that leaves the
  *   extension directory (through `..` or a symlink), no dynamic `import()`.
@@ -37,7 +37,7 @@ import type TypeScript from "typescript";
  * the ones he added and the app's own alike), so host modules are rewritten
  * to the lib the shell serves at `app-frame://lib/<key>.mjs`, each of which
  * default-exports a namespace; a named import becomes a destructuring of
- * it, so the `@infinitary/ui` surface is whatever `src/renderer/src/design/`
+ * it, so the `@heygm/ui` surface is whatever `src/renderer/src/design/`
  * exports, with no list to maintain. Local imports keep their relative
  * shape with an `.mjs` extension.
  *
@@ -127,7 +127,7 @@ function transpileOptions(): TypeScript.CompilerOptions {
     esModuleInterop: true,
     sourceMap: false,
     // Elide an import used only as a type: that is what makes a type-only
-    // `@infinitary/contracts` import legal and invisible.
+    // `@heygm/contracts` import legal and invisible.
     verbatimModuleSyntax: false,
   };
 }
@@ -316,7 +316,7 @@ async function rewriteImports(input: RewriteInput): Promise<{ output: string; lo
   };
   const allowed =
     input.kind === "panel"
-      ? `react, @infinitary/ui, and files inside ${input.extensionId}/`
+      ? `react, @heygm/ui, and files inside ${input.extensionId}/`
       : `node:* built-ins and files inside ${input.extensionId}/`;
 
   const sites: ImportSite[] = [];
@@ -368,7 +368,7 @@ async function rewriteImports(input: RewriteInput): Promise<{ output: string; lo
       });
       continue;
     }
-    // Another spelling's name for a host module is the same module (`@infinitary/ui`).
+    // Another spelling's name for a host module is the same module (`@heygm/ui`).
     const named = ownHostModule(specifier);
     if (named === PERSONAL_CONTRACTS_MODULE) {
       refuse(`${where} imports "${specifier}" as a value; it is type-only (use \`import type\`)`);

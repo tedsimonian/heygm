@@ -63,7 +63,7 @@ let root: Root;
 const render = (view: LiveVoiceView) => {
   bridge = fakeBridge(freshHome());
   bridge.answer("inf:settings:live-voice", view);
-  Object.defineProperty(window, "infinitary", { value: bridge.api, configurable: true });
+  Object.defineProperty(window, "heygm", { value: bridge.api, configurable: true });
   useShellStore.setState({ callsShown: true, accountArrival: null });
   flushSync(() => root.render(<LiveVoiceGroup />));
 };

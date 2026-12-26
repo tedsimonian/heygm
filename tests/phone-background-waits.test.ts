@@ -7,9 +7,9 @@ let home: Awaited<ReturnType<typeof startPhoneHome>>;
 // A cold home boots the database and personal workspace; the test's five seconds are for the wait fixture reads.
 beforeAll(async () => {
   vi.stubEnv("PI_OFFLINE", "1");
-  for (const name of ["INFINITARY_CONNECTION_LOOPBACK_PORT", "INFINITARY_DNS_SD"])
+  for (const name of ["HEYGM_CONNECTION_LOOPBACK_PORT", "HEYGM_DNS_SD"])
     vi.stubEnv(name, process.env[name]);
-  home = await startPhoneHome(scratchDir("infinitary-phone-background-waits-"));
+  home = await startPhoneHome(scratchDir("heygm-phone-background-waits-"));
 }, 60_000);
 
 afterAll(async () => {

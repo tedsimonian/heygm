@@ -44,11 +44,11 @@ const { values } = parseArgs({ options: {
   demo: { type: "boolean", default: false },
   // CI needs no encoder: keep simctl's H.264 capture for conversion on the evidence reader's Mac.
   "raw-demo": { type: "boolean", default: process.env.PHONE_RECORDING === "1" },
-  waits: { type: "boolean", default: process.env.INFINITARY_PHONE_WAITS_ONLY === "1" },
+  waits: { type: "boolean", default: process.env.HEYGM_PHONE_WAITS_ONLY === "1" },
   // INF-4241: every test of the phone check's own tools, which the rest part skips (PHONE_TOOL_TESTS).
-  tools: { type: "boolean", default: process.env.INFINITARY_PHONE_TOOLS_ONLY === "1" },
-  starve: { type: "boolean", default: process.env.INFINITARY_STARVE_CHECK === "1" },
-  "guest-observer": { type: "boolean", default: process.env.INFINITARY_PHONE_GUEST_OBSERVER === "1" },
+  tools: { type: "boolean", default: process.env.HEYGM_PHONE_TOOLS_ONLY === "1" },
+  starve: { type: "boolean", default: process.env.HEYGM_STARVE_CHECK === "1" },
+  "guest-observer": { type: "boolean", default: process.env.HEYGM_PHONE_GUEST_OBSERVER === "1" },
   // INF-662 piece 1: check and build once, then the iPhone and the iPad side by side.
   both: { type: "boolean", default: false },
   // INF-4241 piece 8: the devices to check from the one build, any of PHONE_DEVICES; --ipad and --both name the iPad
@@ -189,14 +189,14 @@ mkdirSync(home);
 process.env.HOME = home;
 process.env.CFFIXED_USER_HOME = home;
 process.env.PI_OFFLINE = "1";
-process.env.INFINITARY_LOCAL_CODESIGN_DIR = join(home, "signing-unused");
+process.env.HEYGM_LOCAL_CODESIGN_DIR = join(home, "signing-unused");
 // The homes and helpers it starts read an administrator policy only from a
 // folder no source is in, never this Mac's own (docs/managed-policy.md).
-process.env.INFINITARY_MANAGED_POLICY_DIR = join(root, "no-managed-policy");
+process.env.HEYGM_MANAGED_POLICY_DIR = join(root, "no-managed-policy");
 // GitHub's API at a closed local port: the core reads it at start, so a sign-in a part writes (the cards-merge
 // part's someone-else's card) reads as unavailable on each health tick and never reaches GitHub with an invented
 // token, whose refusal would raise a sign-in card on the phone's deck mid-step.
-process.env.INFINITARY_GITHUB_API_URL = "http://127.0.0.1:9";
+process.env.HEYGM_GITHUB_API_URL = "http://127.0.0.1:9";
 startPhoneLoadClock();
 const runner = await openModuleRunner();
 const core = await runner.import<typeof import("../src/core/hostEnv")>(join(REPO_ROOT, "src/core/hostEnv.ts"));
@@ -261,9 +261,9 @@ const phoneBundle = PHONE_APP;
 // The UI test runner Xcode installs beside the app, which a part's `xcodebuild` reinstalls.
 const runnerBundle = `${phoneBundle}.uitests.xctrunner`;
 // The processes behind a failed part's photo and card steps: the app, its card pages and Photos.
-const SIMULATOR_LOG = 'process == "Infinitary" OR process BEGINSWITH "com.apple.WebKit" OR process CONTAINS[c] "photo"'
+const SIMULATOR_LOG = 'process == "HeyGM" OR process BEGINSWITH "com.apple.WebKit" OR process CONTAINS[c] "photo"'
   + ' OR process == "assetsd" OR process == "mediaanalysisd"'
-  + ' OR (process == "runningboardd" AND (eventMessage CONTAINS "WebKit" OR eventMessage CONTAINS "Infinitary"))';
+  + ' OR (process == "runningboardd" AND (eventMessage CONTAINS "WebKit" OR eventMessage CONTAINS "HeyGM"))';
 // INF-819: the simulator's own system, keyboard and accessibility processes, which answer XCUITest's
 // "Check for interrupting elements"; on a few iPhone talk parts they stopped answering after a keyboard switch.
 // INF-1645: iOS 27.0's backboardd repeats one IOSurface line about 1.2 thousand times a second (346 MB in
@@ -397,7 +397,7 @@ const recording = {
   // as the system's (PhoneModel's `standInNetwork`); a test cannot change the simulator's own network.
   phonePath: async (usable: boolean) => {
     if (!simulator) throw new Error("No owned simulator exists");
-    const name = `com.getinfinitary.infinitary.test.path-${usable ? "back" : "lost"}`;
+    const name = `com.heygm.heygm.test.path-${usable ? "back" : "lost"}`;
     await run("xcrun", ["simctl", "spawn", simulator, "notifyutil", "-p", name]);
   },
   appearance: async (theme: "dark" | "light"): Promise<PhoneDisplayReport> => ({ appearance: await (await changeAppearance(theme, phoneDisplayDeadline())).confirmed }),
@@ -486,7 +486,7 @@ let fixture: Awaited<ReturnType<typeof import("../tests/helpers/phoneHome").star
 // INF-2125 piece 3: the Swift packages' fetched repositories, which the package tests and Xcode share. CI keeps
 // them outside the gate's scratch folder, restored from the nightly check of main; otherwise they stay in it.
 // A part on the Mac reads the cache beside the gate's package build.
-const packageCache = process.env.INFINITARY_PHONE_PACKAGE_CACHE || join(values.mac ? dirname(values["swift-build"]!) : root, "swift-packages");
+const packageCache = process.env.HEYGM_PHONE_PACKAGE_CACHE || join(values.mac ? dirname(values["swift-build"]!) : root, "swift-packages");
 // INF-1438 (the captain's "Start each simulated device once per phone check, not once per part"): the gate
 // owns one simulator per lane, from create to delete, and runs the lane's parts on it one after the other, each as
 // its own gate with its own test home and a clean app; INF-4241 piece 3 gives a device several lanes on a Mac
@@ -645,7 +645,7 @@ const everyPartOn = async (starting: Map<string, Promise<Lane>>, xcode: string) 
   const plans = readdirSync(products).filter((name) => name.endsWith(".xctestrun"));
   const [plan] = plans;
   if (!plan || plans.length !== 1) throw new Error(`The build made ${plans.length} test plans, not one`);
-  await checkPhoneBundleLoads(join(products, "Debug-iphonesimulator", "Infinitary.app"));
+  await checkPhoneBundleLoads(join(products, "Debug-iphonesimulator", "HeyGM.app"));
   // A run of several devices keeps a folder per device, as piece 1 did; each part writes its own folder in it, and a
   // later pass of it a folder beside it named for its round (INF-2582).
   const folder = ({ device, part, round }: PhoneJob) => {
@@ -771,7 +771,7 @@ const planFor = async (built: string, url: string, owned: string) => {
   const plan = partPlanPath(built, devices[0]!, values.part![0]!, owned);
   copyFileSync(built, plan);
   for (const [key, value] of partPlanEdits(JSON.parse(await run("plutil", ["-convert", "json", "-o", "-", built])),
-    { home: url, budgets: GRADES_BUDGETS, siteVisit: process.env.INFINITARY_PHONE_SITE_VISIT === "1" }))
+    { home: url, budgets: GRADES_BUDGETS, siteVisit: process.env.HEYGM_PHONE_SITE_VISIT === "1" }))
     await run("plutil", ["-replace", key, "-string", value, plan]);
   return plan;
 };
@@ -920,7 +920,7 @@ const macPart = async () => {
   const { startPhoneHome } = await runner.import<typeof import("../tests/helpers/phoneHome")>(join(REPO_ROOT, "tests/helpers/phoneHome.ts"));
   fixture = await startPhoneHome(root);
   const part = values.part![0]!;
-  const output = await run("swift", ["test", "--package-path", "ios/Infinitary/InfinitaryKit", "--scratch-path", values["swift-build"]!,
+  const output = await run("swift", ["test", "--package-path", "ios/HeyGM/HeyGMKit", "--scratch-path", values["swift-build"]!,
     "--cache-path", packageCache, ...macTestFilter(part, values.test)], false, (line) => {
     if (/^Test Case .* (started|passed|failed|skipped)|error: /.test(line)) console.log(line);
   }, undefined, { PHONE_TEST_HOME: fixture.url }, phonePartBudget(part, recordedTimes) + PHONE_COMMAND_BUDGET_MS);
@@ -943,7 +943,7 @@ try {
   if (packageTests) {
     const testing = Date.now();
     await resolveSwiftPackages();
-    const output = await run("swift", ["test", "--package-path", "ios/Infinitary/InfinitaryKit", "--scratch-path", join(root, "swift-build"),
+    const output = await run("swift", ["test", "--package-path", "ios/HeyGM/HeyGMKit", "--scratch-path", join(root, "swift-build"),
       "--cache-path", packageCache, ...packageTestFilter(packageTests)]);
     console.log(`Ran ${packageTests.join(", ")} in ${((Date.now() - testing) / 60_000).toFixed(1)} minutes`);
     if (!packageTestsStarted(packageTests, output)) throw new Error(`swift test started none of ${packageTests.join(", ")}: its filter found no such suite`);
@@ -956,7 +956,7 @@ try {
     failures = await runEveryCheck([
       async () => {
         await resolveSwiftPackages();
-        await run("swift", ["test", "--package-path", "ios/Infinitary/InfinitaryKit", "--scratch-path", join(root, "swift-build"),
+        await run("swift", ["test", "--package-path", "ios/HeyGM/HeyGMKit", "--scratch-path", join(root, "swift-build"),
           "--cache-path", packageCache]);
       },
     ], () => interrupted);

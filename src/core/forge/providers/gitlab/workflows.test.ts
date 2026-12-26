@@ -310,7 +310,7 @@ describe("GitLab pipeline evidence through crewmate tools and the key made there
     expect(receipt).toMatchObject({
       run: { id: 10, headSha: HEAD },
       artifact: { id: 20, name: "measurements.zip", sizeBytes: ZIP.length, expired: false },
-      path: ".infinitary-artifacts/run-10/artifact-20.zip",
+      path: ".heygm-artifacts/run-10/artifact-20.zip",
       bytes: ZIP.length,
       sha256: createHash("sha256").update(ZIP).digest("hex"),
       extracted: false,

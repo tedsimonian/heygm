@@ -13,7 +13,7 @@ import { pnpmCommand } from "./pnpmCommand";
 
 /** A bin folder holding these programs, as an installer lays it out. */
 function binFolder(programs: string[]): string {
-  const dir = join(scratchDir("infinitary-pnpm-command-"), "bin");
+  const dir = join(scratchDir("heygm-pnpm-command-"), "bin");
   mkdirSync(dir, { recursive: true });
   for (const name of programs) {
     writeFileSync(join(dir, name), "#!/bin/sh\n");

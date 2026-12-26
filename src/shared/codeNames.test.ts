@@ -22,8 +22,8 @@ import {
 import { WORK_UPDATE_ORDER } from "./workUpdate";
 
 /**
- * Code names in both spellings (the Infinitary rename, FI3-1780 steps 2 and
- * 8): this build writes Infinitary's and reads Firstmate 3000's too.
+ * Code names in both spellings (the HeyGM rename, FI3-1780 steps 2 and
+ * 8): this build writes HeyGM's and reads Firstmate 3000's too.
  */
 describe("code names in two spellings", () => {
   it("reads a channel in either spelling as this build's, and writes it in the one asked", () => {
@@ -65,29 +65,29 @@ describe("code names in two spellings", () => {
   });
 
   it("names a panel's host module as this build does", () => {
-    expect(ownHostModule("@firstmate/ui")).toBe("@infinitary/ui");
-    expect(ownHostModule("@firstmate/contracts")).toBe("@infinitary/contracts");
-    expect(ownHostModule("@infinitary/ui")).toBe("@infinitary/ui");
+    expect(ownHostModule("@firstmate/ui")).toBe("@heygm/ui");
+    expect(ownHostModule("@firstmate/contracts")).toBe("@heygm/contracts");
+    expect(ownHostModule("@heygm/ui")).toBe("@heygm/ui");
     expect(ownHostModule("react")).toBe("react");
   });
 
   it("names each app's background work by its bundle id, and its own label first", () => {
     expect(workLabelOf("fm", "release")).toBe("com.kunchenguid.firstmate3000.work");
     expect(workLabelOf("fm", "dev")).toBe("com.kunchenguid.firstmate3000.dev.work");
-    expect(workLabelOf("inf", "release")).toBe("com.getinfinitary.infinitary.work");
-    expect(workLabelOf("inf", "dev")).toBe("com.getinfinitary.infinitary.dev.work");
-    // This build is Infinitary (the rename's step 10): its own label first.
+    expect(workLabelOf("inf", "release")).toBe("com.heygm.heygm.work");
+    expect(workLabelOf("inf", "dev")).toBe("com.heygm.heygm.dev.work");
+    // This build is HeyGM (the rename's step 10): its own label first.
     expect(workLabels("release")).toEqual([
-      "com.getinfinitary.infinitary.work",
+      "com.heygm.heygm.work",
       "com.kunchenguid.firstmate3000.work",
     ]);
-    expect(spellingOfMacApp("Infinitary.app", "release")).toBe("inf");
+    expect(spellingOfMacApp("HeyGM.app", "release")).toBe("inf");
     expect(spellingOfMacApp("Firstmate 3000 Dev.app", "dev")).toBe("fm");
-    expect(spellingOfMacApp("Infinitary.app", "dev")).toBeUndefined();
+    expect(spellingOfMacApp("HeyGM.app", "dev")).toBeUndefined();
     expect(spellingOfMacApp("Other.app", "release")).toBeUndefined();
   });
 
-  // The rename's step 10: this build is Infinitary, so it opens Infinitary's
+  // The rename's step 10: this build is HeyGM, so it opens HeyGM's
   // folders, which the folder module also writes out for plain-Node scripts.
   it("opens its own identity's folders", () => {
     expect(OWN_IDENTITY).toBe("inf");

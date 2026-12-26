@@ -29,7 +29,7 @@ An integration keeps a key it signs in with, and each key an MCP server's Runs l
 - Kinds: [`../src/core/integrations/providers/`](../src/core/integrations/providers/) (`github.ts`, `mcp/`, `google/`, and the unpackaged-only `standIn.ts`).
 - Wire shape Settings draws and the first mate reads: [`../src/shared/integrations.ts`](../src/shared/integrations.ts); a kept ask is `IntegrationAsk` in [`../src/shared/writeAsk.ts`](../src/shared/writeAsk.ts).
 - First mate: the `integrations` and `use_integration` tools ([`../src/core/pi/integrationTools.ts`](../src/core/pi/integrationTools.ts)), and `app_change` in the area `integrations`.
-- Crewmate: the `infinitary-integrations-axi` command on its task channel, reached through `IntegrationsService.forTask`, with one instruction line (`CREWMATE_INTEGRATIONS_LINE`, [`../src/core/integrations/commandWords.ts`](../src/core/integrations/commandWords.ts)).
+- Crewmate: the `heygm-integrations-axi` command on its task channel, reached through `IntegrationsService.forTask`, with one instruction line (`CREWMATE_INTEGRATIONS_LINE`, [`../src/core/integrations/commandWords.ts`](../src/core/integrations/commandWords.ts)).
 - Panel: `context.integrations` in its background code and `props.integrations` in its drawing, reached through `IntegrationsService.forPanel` over what its manifest names under `integrations` ([`../docs/integrations.md`](../docs/integrations.md), "How a panel reaches them").
 - Captain: Settings -> Integrations ([`../src/renderer/src/settings/IntegrationsTab.tsx`](../src/renderer/src/settings/IntegrationsTab.tsx)).
 

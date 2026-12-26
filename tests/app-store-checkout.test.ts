@@ -21,7 +21,7 @@ type Workflow = {
     }
   >;
 };
-const workflow = loadYamlFile(".github/workflows/app-store.yml") as Workflow;
+const workflow = loadYamlFile(".github/upstream-workflows/app-store.yml") as Workflow;
 const settingsPath = "packaging/app-store/app-review.config.json";
 const settings = JSON.parse(readFileSync(settingsPath, "utf8"));
 const legacySettings = {
@@ -199,7 +199,7 @@ fi
 
 // INF-8006: production uses only SSH, so an absent deploy key must stop before checkout can try HTTPS.
 describe("the production App Store tool checkout", () => {
-  const watch = loadYamlFile(".github/workflows/app-store-watch.yml") as Workflow;
+  const watch = loadYamlFile(".github/upstream-workflows/app-store-watch.yml") as Workflow;
   it.each([
     ["prepare", workflow.jobs.prepare],
     ["apple", workflow.jobs.apple],
@@ -236,7 +236,8 @@ describe("the production App Store tool checkout", () => {
 // This runs them on a real git checkout laid out as actions/checkout leaves it.
 describe("the App Store preflight's tool checkout", () => {
   const steps =
-    (loadYamlFile(".github/workflows/app-store-preflight.yml") as Workflow).jobs.tool?.steps ?? [];
+    (loadYamlFile(".github/upstream-workflows/app-store-preflight.yml") as Workflow).jobs.tool
+      ?.steps ?? [];
   const present = steps.find(
     (each) => each.name === "Check the release environment holds the deploy key",
   );

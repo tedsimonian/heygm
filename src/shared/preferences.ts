@@ -301,7 +301,7 @@ export const appearanceSchema = z.strictObject({
   language: languageChoiceSchema.optional(),
   /**
    * The fonts the app, what the crew writes and code are written in
-   * (docs/fonts.md); missing means Infinitary's own. The core keeps them in a
+   * (docs/fonts.md); missing means HeyGM's own. The core keeps them in a
    * row of their own, as it does the language, so an older build never meets
    * them.
    */

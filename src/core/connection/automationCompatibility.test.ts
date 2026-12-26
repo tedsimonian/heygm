@@ -116,8 +116,8 @@ const fileRule: AutomationRule = {
   source: {
     repoId: "repo-harbour",
     repository: "harbour",
-    json: ".infinitary/rules/file-intake.json",
-    md: ".infinitary/rules/file-intake.md",
+    json: ".heygm/rules/file-intake.json",
+    md: ".heygm/rules/file-intake.md",
     commit: "a".repeat(40),
   },
 };
@@ -125,7 +125,7 @@ const faults = [
   {
     repoId: "repo-harbour",
     commit: "a".repeat(40),
-    faults: [{ kind: "unknown-file", path: ".infinitary/notes.txt" }],
+    faults: [{ kind: "unknown-file", path: ".heygm/notes.txt" }],
   },
 ];
 

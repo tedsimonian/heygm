@@ -24,7 +24,7 @@ const DAY = 24 * 60 * 60 * 1000;
 const KEPT = [...APP_KEPT_PARTS].sort();
 
 function setup() {
-  const paths = appPathsFor(scratchDir("infinitary-closed-files-"));
+  const paths = appPathsFor(scratchDir("heygm-closed-files-"));
   let now = 100 * DAY;
   const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => now, strict: true });
   const workspace = new WorkspaceService(paths, {
@@ -530,7 +530,7 @@ describe("a closed task's leftover files", () => {
 
   it("removes a link as a link, never what it points at, and leaves a task folder that is a link", async () => {
     const { paths, tasks, workspace, files, pass, closed } = setup();
-    const outside = scratchDir("infinitary-closed-files-outside-");
+    const outside = scratchDir("heygm-closed-files-outside-");
     writeFileSync(join(outside, "precious.txt"), "keep me");
     closed("linked");
     symlinkSync(outside, join(paths.crewmatesDir, "linked", "evidence", "out"));
@@ -550,7 +550,7 @@ describe("a closed task's leftover files", () => {
   // and on the computer that ran it, 19.5 GB on one reporter's home.
   it("takes every closed task's staged skills at the pass, earlier versions' too, whatever is kept", async () => {
     const { paths, tasks, workspace, files, pass, closed } = setup();
-    const skill = scratchDir("infinitary-closed-files-skill-");
+    const skill = scratchDir("heygm-closed-files-skill-");
     writeFileSync(join(skill, "SKILL.md"), "the project's own skill");
     /** One session's staged skills, linked as a session stages them, and an earlier version's shared folder. */
     const stage = (id: string) => {

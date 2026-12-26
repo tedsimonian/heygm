@@ -72,7 +72,7 @@ export type ElectronHostOptions = {
   prepareUpdateRestart?: () => Promise<void>;
   /**
    * What starts this program again once its own update replaced it, in
-   * place of quitting and reopening it: Infinitary started by a command
+   * place of quitting and reopening it: HeyGM started by a command
    * ends for its starter to start the new copy (docs/run.md, "After an update").
    */
   relaunch?: (execPath?: string) => void;
@@ -180,7 +180,7 @@ export function startAtLoginFor(autostartName: string): {
 /**
  * Removes another app's Linux autostart entry by its name: after the
  * one-time move, Firstmate 3000's entry would start the program that now is
- * Infinitary a second time at login (src/main/handOver.ts).
+ * HeyGM a second time at login (src/main/handOver.ts).
  */
 export function forgetAutostart(name: string): void {
   if (hostDesktop().autostartEntry) writeAutostart(autostartEntry(name), false);

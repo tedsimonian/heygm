@@ -57,21 +57,21 @@ describe("the Update channel row under a policy that locks it", () => {
       ...base,
       channel: "alpha",
       channelChoice: true,
-      channelLock: { sources: [PROFILE], cask: "infinitary@alpha" },
+      channelLock: { sources: [PROFILE], cask: "heygm@alpha" },
     });
     expect(text(html)).toBe(
-      `Update channel ${m.settingsPolicyUpdateChannelAlpha()} ${m.settingsPolicyLockedFrom({ sources: m.settingsPolicySourceProfile() })} ${m.settingsUpdateChannelCask({ cask: "infinitary@alpha" })} Alpha`,
+      `Update channel ${m.settingsPolicyUpdateChannelAlpha()} ${m.settingsPolicyLockedFrom({ sources: m.settingsPolicySourceProfile() })} ${m.settingsUpdateChannelCask({ cask: "heygm@alpha" })} Alpha`,
     );
   });
 
   it("shows a recipe copy the command that updates it", () => {
     const html = row({
       ...base,
-      upgradeCommand: "yay -S infinitary-bin",
+      upgradeCommand: "yay -S heygm-bin",
       channelLock: { sources: [PROFILE] },
     });
     expect(text(html)).toBe(
-      `Update channel ${m.settingsPolicyUpdateChannelStable()} ${m.settingsPolicyLockedFrom({ sources: m.settingsPolicySourceProfile() })} ${m.settingsUpdateChannelCommand()} yay -S infinitary-bin Stable`,
+      `Update channel ${m.settingsPolicyUpdateChannelStable()} ${m.settingsPolicyLockedFrom({ sources: m.settingsPolicySourceProfile() })} ${m.settingsUpdateChannelCommand()} yay -S heygm-bin Stable`,
     );
   });
 

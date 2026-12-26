@@ -19,7 +19,7 @@ export function phoneSshControls(root: string, userData: string) {
           ssh ??= await startSshServer({
             passwords: true,
             home: sshHome,
-            env: { HOME: sshHome, INFINITARY_USER_DATA_DIR: userData },
+            env: { HOME: sshHome, HEYGM_USER_DATA_DIR: userData },
           });
           return { address: ssh.address, port: ssh.port };
         }
@@ -30,7 +30,7 @@ export function phoneSshControls(root: string, userData: string) {
             line += chunk.toString();
             if (line.length > 1024) throw new Error("A key line is too large");
           }
-          if (!/^ecdsa-sha2-nistp256 [A-Za-z0-9+/=]+ infinitary-phone$/.test(line.trim()))
+          if (!/^ecdsa-sha2-nistp256 [A-Za-z0-9+/=]+ heygm-phone$/.test(line.trim()))
             throw new Error("The phone showed no key line");
           appendFileSync(join(root, "ssh-home", ".ssh", "authorized_keys"), `${line.trim()}\n`, {
             mode: 0o600,

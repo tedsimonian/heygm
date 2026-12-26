@@ -64,10 +64,10 @@ async function joinedPackage(
   vi.spyOn(platform, "hostPlatform").mockReturnValue("linux");
   vi.spyOn(platform, "thisDeviceSystem").mockReturnValue({ system: "linux", chip: "x64" });
   const eligibility = vi.spyOn(packageCopy, "canKeepPackageCopy").mockResolvedValue(eligible);
-  const linuxAppImage = join(scratchDir("infinitary-image-source-"), "infinitary.AppImage");
+  const linuxAppImage = join(scratchDir("heygm-image-source-"), "heygm.AppImage");
   writeFileSync(linuxAppImage, build, { mode: 0o700 });
   const at = await world({ linuxAppImage, nudge, fromAnotherMac: true, ...workSave });
-  const sys = scratchDir("infinitary-systemd-");
+  const sys = scratchDir("heygm-systemd-");
   const request = join(sys, "systemd-request");
   const commands = join(sys, "systemctl-log");
   const systemctl = join(sys, "systemctl");
@@ -81,7 +81,7 @@ async function joinedPackage(
   const armedFrom = join(sys, "armed-from.service");
   writeFileSync(
     systemdRun,
-    `#!/bin/sh\nshift 3\nprintf '%s' "\${1#--unit=}" > '${transientUnit}'\nshift 2\nprintf '%s' "$3" > '${request}'\ncp '${join(sys, "infinitary-work.service")}' '${armedFrom}'\n`,
+    `#!/bin/sh\nshift 3\nprintf '%s' "\${1#--unit=}" > '${transientUnit}'\nshift 2\nprintf '%s' "$3" > '${request}'\ncp '${join(sys, "heygm-work.service")}' '${armedFrom}'\n`,
     { mode: 0o700 },
   );
   let onReload = () => Promise.resolve();
@@ -103,8 +103,8 @@ async function joinedPackage(
       { program: systemctl },
     ),
   };
-  const service = { label: "infinitary-work.service", file: join(sys, "infinitary-work.service") };
-  const executable = join(sys, "infinitary");
+  const service = { label: "heygm-work.service", file: join(sys, "heygm-work.service") };
+  const executable = join(sys, "heygm");
   writeFileSync(executable, "#!/bin/sh\nprintf '0.1.20\\n'\n", { mode: 0o700 });
   rewriteInBackground(context, service, { launcher: { executable, args: [] }, app: null, env: {} });
   const unit = readFileSync(service.file, "utf8");
@@ -153,7 +153,7 @@ it("automatically fetches the Mac's AppImage before stopping the package and rep
     true,
   );
   expect(await run.ended).toBe("updated");
-  const kept = join(at.dataDir, "app", "infinitary.AppImage");
+  const kept = join(at.dataDir, "app", "heygm.AppImage");
   expect(readInstalled(at.dataDir)).toEqual({ service, app: kept });
   expect(readFileSync(kept, "utf8")).toBe(build);
   expect(readFileSync(armedFrom, "utf8")).toBe(unit);
@@ -175,7 +175,7 @@ it("puts back the package unit and record when the trial expires without contact
   const update = at.computers.update(at.deviceId);
   void update.catch(() => {});
   expect(await run.ended).toBe("updated");
-  const kept = join(at.dataDir, "app", "infinitary.AppImage");
+  const kept = join(at.dataDir, "app", "heygm.AppImage");
   expect(existsSync(join(packageRoutePath(at.dataDir), "unit"))).toBe(true);
   execFileSync("/bin/sh", ["-c", readFileSync(request, "utf8")], { env: hostEnv() });
   expect(existsSync(kept)).toBe(false);
@@ -184,7 +184,7 @@ it("puts back the package unit and record when the trial expires without contact
   expect(readFileSync(join(at.dataDir, "installed.json"), "utf8")).toBe(record);
   expect(readFileSync(commands, "utf8").trim().split("\n")).toEqual([
     "--user daemon-reload",
-    "--user restart infinitary-work.service",
+    "--user restart heygm-work.service",
   ]);
   old();
   await expect.poll(() => at.view()?.otherVersion?.app).toBe(oldVersion);
@@ -208,7 +208,7 @@ it("leaves the original package selected when the watcher cannot arm", async () 
   await expect(at.computers.update(at.deviceId)).rejects.toThrow();
   expect(readFileSync(service.file, "utf8")).toBe(unit);
   expect(readFileSync(join(at.dataDir, "installed.json"), "utf8")).toBe(record);
-  expect(existsSync(join(at.dataDir, "app", "infinitary.AppImage"))).toBe(false);
+  expect(existsSync(join(at.dataDir, "app", "heygm.AppImage"))).toBe(false);
   expect(existsSync(trialPathOf(at.dataDir))).toBe(false);
 });
 
@@ -217,7 +217,7 @@ it("cannot let a first-copy watcher claim a later trial, and removes an outstand
   const update = at.computers.update(at.deviceId);
   void update.catch(() => {});
   expect(await run.ended).toBe("updated");
-  const kept = join(at.dataDir, "app", "infinitary.AppImage");
+  const kept = join(at.dataDir, "app", "heygm.AppImage");
   const oldWatcher = readFileSync(request, "utf8");
   expect(endTrial(at.dataDir)).toBe(true);
   const previous = previousOf(kept);
@@ -237,18 +237,16 @@ it("cannot let a first-copy watcher claim a later trial, and removes an outstand
 });
 
 it("restores a saved unit without renaming it across mounts", () => {
-  const work = scratchDir("infinitary-work-mount-");
-  const config = scratchDir("infinitary-config-mount-");
-  const unit = join(config, "infinitary-work.service");
-  writeFileSync(unit, "[Service]\nExecStart=/opt/infinitary/infinitary work run\n");
+  const work = scratchDir("heygm-work-mount-");
+  const config = scratchDir("heygm-config-mount-");
+  const unit = join(config, "heygm-work.service");
+  writeFileSync(unit, "[Service]\nExecStart=/opt/heygm/heygm work run\n");
   const previous = setAsidePath(work);
   const pairs = setAside(previous, [{ path: unit }]);
-  writeFileSync(unit, "[Service]\nExecStart=/home/sam/app/infinitary.AppImage work run\n");
+  writeFileSync(unit, "[Service]\nExecStart=/home/sam/app/heygm.AppImage work run\n");
   mounts.paths = { work, config };
   putBack(pairs, previous);
-  expect(readFileSync(unit, "utf8")).toBe(
-    "[Service]\nExecStart=/opt/infinitary/infinitary work run\n",
-  );
+  expect(readFileSync(unit, "utf8")).toBe("[Service]\nExecStart=/opt/heygm/heygm work run\n");
   expect(existsSync(previous)).toBe(false);
 });
 
@@ -256,7 +254,7 @@ it("recovers an interrupted unarmed first copy when the package restarts and let
   const { at, run, old, service, unit, record } = await joinedPackage(true, false);
   await run.stop();
   await run.ended;
-  const kept = join(at.dataDir, "app", "infinitary.AppImage");
+  const kept = join(at.dataDir, "app", "heygm.AppImage");
   const previous = setAsidePath(at.dataDir);
   setAside(previous, [{ path: service.file }, { path: join(at.dataDir, "installed.json") }]);
   writeFileSync(kept, build, { mode: 0o700 });
@@ -284,7 +282,7 @@ it("keeps the expired watcher from restoring while the installer is reloading th
   const update = at.computers.update(at.deviceId);
   void update.catch(() => {});
   await reloading.promise;
-  const observed = join(scratchDir("infinitary-watcher-wait-"), "waiting");
+  const observed = join(scratchDir("heygm-watcher-wait-"), "waiting");
   const env = hostEnv();
   const watcher = new Promise<void>((resolve, reject) => {
     execFile(
@@ -306,7 +304,7 @@ it("keeps the expired watcher from restoring while the installer is reloading th
       watcher.then(() => "restored"),
     ]);
     expect(state).toBe("waiting");
-    expect(readFileSync(service.file, "utf8")).toContain("infinitary.AppImage");
+    expect(readFileSync(service.file, "utf8")).toContain("heygm.AppImage");
   } finally {
     reload.resolve();
     await watcher;
@@ -324,7 +322,7 @@ it.each(["before", "after"] as const)(
     const update = at.computers.update(at.deviceId);
     void update.catch(() => {});
     expect(await run.ended).toBe("updated");
-    const kept = join(at.dataDir, "app", "infinitary.AppImage");
+    const kept = join(at.dataDir, "app", "heygm.AppImage");
     const watched = readFileSync(transientUnit, "utf8");
     const trialUnit = readFileSync(service.file, "utf8");
     const [launcher, ...args] = execStart(trialUnit);
@@ -350,7 +348,7 @@ it.each(["before", "after"] as const)(
       ...(phase === "after" ? [`--user --quiet is-active ${watched}`] : []),
       `--user --quiet is-active ${watched}`,
       "--user daemon-reload",
-      "--user --no-block restart infinitary-work.service",
+      "--user --no-block restart heygm-work.service",
     ]);
     const [program, ...packageArgs] = execStart(readFileSync(service.file, "utf8"));
     expect(
@@ -368,7 +366,7 @@ it.each(["before", "after"] as const)(
  * Ubuntu's restriction does once it is on again.
  */
 function launch(unitFile: string, sandbox: boolean) {
-  const bin = scratchDir("infinitary-unshare-");
+  const bin = scratchDir("heygm-unshare-");
   writeFileSync(join(bin, "unshare"), `#!/bin/sh\nexit ${sandbox ? 0 : 1}\n`, { mode: 0o700 });
   const env = hostEnv();
   const [program, ...args] = execStart(readFileSync(unitFile, "utf8"));
@@ -392,7 +390,7 @@ async function keptAndReached(packageProgram?: string, before?: (world: Kept) =>
   const update = at.computers.update(at.deviceId);
   void update.catch(() => {});
   expect(await run.ended).toBe("updated");
-  const world = { ...joined, kept: join(at.dataDir, "app", "infinitary.AppImage") };
+  const world = { ...joined, kept: join(at.dataDir, "app", "heygm.AppImage") };
   before?.(world);
   const copy = at.start(
     {
@@ -429,7 +427,7 @@ it("goes back to the package once the kept copy loses its sandbox, and keeps no 
   expect(existsSync(keptCopyRefusedPath(at.dataDir))).toBe(true);
   expect(readFileSync(commands, "utf8").trim().split("\n")).toEqual([
     "--user daemon-reload",
-    "--user --no-block restart infinitary-work.service",
+    "--user --no-block restart heygm-work.service",
   ]);
   const [program, ...packageArgs] = execStart(readFileSync(service.file, "utf8"));
   expect(program).toBe(executable);
@@ -474,7 +472,7 @@ it("gives a copy an earlier version kept the way back to its package once it rea
         args: [
           "-c",
           `${guard} ${SANDBOX_PROBE} || exit 1; exec "$@"`,
-          "infinitary",
+          "heygm",
           ...words.slice(0, 4),
           kept,
         ],
@@ -484,7 +482,7 @@ it("gives a copy an earlier version kept the way back to its package once it rea
     });
     rmSync(packageRoutePath(at.dataDir), { recursive: true, force: true });
   };
-  const program = join(scratchDir("infinitary-package-program-"), "infinitary");
+  const program = join(scratchDir("heygm-package-program-"), "heygm");
   writeFileSync(program, "#!/bin/sh\nprintf 'package\\n'\n", { mode: 0o700 });
   let before = "";
   const { at, kept, copy, service, record } = await keptAndReached(program, (world) => {

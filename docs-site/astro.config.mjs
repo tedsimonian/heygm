@@ -1,4 +1,4 @@
-// The docs site for docs.getinfinitary.com (docs/docs-site.md).
+// The docs site for docs.heygm.invalid (docs/docs-site.md).
 // It builds to plain files in dist/ and asks no other host for anything.
 import { createHash } from "node:crypto";
 import { copyFile, readdir, readFile, writeFile } from "node:fs/promises";
@@ -17,11 +17,11 @@ import {
 import { sentenceLines } from "./sentence-lines.mjs";
 
 // The app's own icon, read from the design system rather than copied into this folder.
-const APP_ICON = new URL("../.claude/skills/infinitary-design/assets/app-icon.svg", import.meta.url);
+const APP_ICON = new URL("../.claude/skills/heygm-design/assets/app-icon.svg", import.meta.url);
 
 function appIcon() {
   return {
-    name: "infinitary-app-icon",
+    name: "heygm-app-icon",
     hooks: {
       "astro:build:done": async ({ dir }) => {
         await copyFile(APP_ICON, new URL("favicon.svg", dir));
@@ -55,7 +55,7 @@ async function htmlFiles(dir) {
  */
 function securityHeaders() {
   return {
-    name: "infinitary-security-headers",
+    name: "heygm-security-headers",
     hooks: {
       "astro:build:done": async ({ dir }) => {
         const hashes = new Set();
@@ -114,7 +114,7 @@ function securityHeaders() {
  */
 function languageRedirects() {
   return {
-    name: "infinitary-language-redirects",
+    name: "heygm-language-redirects",
     hooks: {
       "astro:build:done": async ({ dir }) => {
         await writeFile(new URL("_redirects", dir), `${catalogRedirects().join("\n")}\n`);
@@ -131,7 +131,7 @@ function languageRedirects() {
  */
 function sitemapDefault() {
   const after = {
-    name: "infinitary-sitemap-default",
+    name: "heygm-sitemap-default",
     hooks: {
       "astro:build:done": async ({ dir }) => {
         const english = `hreflang="${SOURCE_LANGUAGE}" href="`;
@@ -150,7 +150,7 @@ function sitemapDefault() {
     },
   };
   return {
-    name: "infinitary-sitemap-default-setup",
+    name: "heygm-sitemap-default-setup",
     hooks: { "astro:config:setup": ({ updateConfig }) => updateConfig({ integrations: [after] }) },
   };
 }
@@ -162,7 +162,7 @@ function sitemapDefault() {
  */
 function headingIds() {
   return {
-    name: "infinitary-heading-ids",
+    name: "heygm-heading-ids",
     hooks: {
       "astro:config:setup": ({ config }) => {
         config.markdown.processor.options.features.headingAttributes = true;
@@ -178,7 +178,7 @@ function headingIds() {
  */
 function joinedSentenceLines() {
   return {
-    name: "infinitary-sentence-lines",
+    name: "heygm-sentence-lines",
     hooks: {
       "astro:config:setup": ({ config }) => {
         config.markdown.processor.options.mdastPlugins.push(sentenceLines);
@@ -193,21 +193,21 @@ export default defineConfig({
   site: SITE_ORIGIN,
   integrations: [
     starlight({
-      title: "Infinitary",
+      title: "HeyGM",
       // English at the root, each shipped language under its tag in lowercase.
       defaultLocale: "root",
       locales: starlightLocales(),
-      description: "How to use Infinitary, your own AI studio.",
+      description: "How to use HeyGM, your own AI studio.",
       favicon: "/favicon.svg",
-      customCss: ["./src/styles/infinitary.css"],
+      customCss: ["./src/styles/heygm.css"],
       components: {
         Head: "./src/components/Head.astro",
         SiteTitle: "./src/components/SiteTitle.astro",
         FallbackContentNotice: "./src/components/FallbackContentNotice.astro",
       },
       social: [
-        { icon: "discord", label: "Discord", href: "https://discord.gg/Wsy2NpnZDu" },
-        { icon: "x.com", label: "X", href: "https://x.com/getinfinitary" },
+        { icon: "discord", label: "Discord", href: "https://heygm.invalid/community" },
+        { icon: "x.com", label: "X", href: "https://heygm.invalid/news" },
       ],
       // The sidebar lists only pages that exist.
       sidebar: [
@@ -228,7 +228,6 @@ export default defineConfig({
             { slug: "knowledge" },
             { slug: "runbooks" },
             { slug: "secrets" },
-            { slug: "from-firstmate" },
             { slug: "tasks-and-crewmates" },
             { slug: "the-crews-browser" },
             { slug: "cards-and-decisions" },

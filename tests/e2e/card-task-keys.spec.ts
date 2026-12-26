@@ -177,7 +177,7 @@ async function onTop(page: Page, target: Locator): Promise<boolean> {
 
 test("a task key in a card body opens its task's summary on a rest and the task on a click", async () => {
   expect(BOARD_RECENT_MS).toBeLessThan(8 * DAY);
-  const userDataDir = scratchDir("infinitary-card-task-keys-");
+  const userDataDir = scratchDir("heygm-card-task-keys-");
   const seeded = seed(userDataDir);
   const launched = await launchApp({ userDataDir });
   try {
@@ -440,7 +440,7 @@ test("a task key in a card body opens its task's summary on a rest and the task 
  * body's frame and the key the card's own head draws.
  */
 test("a task key and its Tasks row light each other, and every other key of that task", async () => {
-  const userDataDir = scratchDir("infinitary-card-task-keys-lit-");
+  const userDataDir = scratchDir("heygm-card-task-keys-lit-");
   const seeded = seed(userDataDir);
   const launched = await launchApp({ userDataDir, gpuBenchmarking: true });
   try {
@@ -496,7 +496,7 @@ test("a task key and its Tasks row light each other, and every other key of that
 });
 
 test("sliding into a task key from beside the card opens its summary", async () => {
-  const userDataDir = scratchDir("infinitary-card-task-keys-slide-");
+  const userDataDir = scratchDir("heygm-card-task-keys-slide-");
   const seeded = seed(userDataDir);
   const launched = await launchApp({ userDataDir, gpuBenchmarking: true });
   try {
@@ -612,7 +612,7 @@ function seedNamedWork(userDataDir: string) {
 }
 
 test("a task's record links every other task's key it shows, and its own links only its project part", async () => {
-  const userDataDir = scratchDir("infinitary-record-task-keys-");
+  const userDataDir = scratchDir("heygm-record-task-keys-");
   const work = seedNamedWork(userDataDir);
   const launched = await launchApp({ userDataDir, gpuBenchmarking: true });
   try {
@@ -690,7 +690,7 @@ test("a task's record links every other task's key it shows, and its own links o
 });
 
 test("a task key in a thread line or a card's title opens its summary on a rest and its task on a click", async () => {
-  const userDataDir = scratchDir("infinitary-thread-task-keys-");
+  const userDataDir = scratchDir("heygm-thread-task-keys-");
   const work = seedNamedWork(userDataDir);
   const launched = await launchApp({ userDataDir, gpuBenchmarking: true });
   try {
@@ -746,7 +746,7 @@ test("the key in a card's head opens its task's record, and Hide returns to the 
   // how we give the user a way to go to the task from there", built as the
   // task's key leading the head, and "let's make sure the task key is added
   // to all decision cards about a task".
-  const userDataDir = scratchDir("infinitary-card-head-key-");
+  const userDataDir = scratchDir("heygm-card-head-key-");
   const work = seedNamedWork(userDataDir);
   const launched = await launchApp({ userDataDir, gpuBenchmarking: true });
   try {
@@ -869,7 +869,7 @@ test("the key in a card's head opens its task's record, and Hide returns to the 
 });
 
 test("a task key in Activity opens its summary beside the panel, by pointer and by keys", async () => {
-  const userDataDir = scratchDir("infinitary-activity-task-keys-");
+  const userDataDir = scratchDir("heygm-activity-task-keys-");
   const work = seedNamedWork(userDataDir);
   const launched = await launchApp({ userDataDir, gpuBenchmarking: true });
   try {
@@ -943,13 +943,13 @@ test("a task key in Activity opens its summary beside the panel, by pointer and 
 
 /**
  * INF-702, the captain's words: "every time i slide my mouse across the left
- * edge and leave the infinitary window, it always seems to trigger a random
+ * edge and leave the heygm window, it always seems to trigger a random
  * task's hover preview to show up". Activity is on the left rail in a frame
  * of its own, and the exit macOS hands the window never reaches that frame,
  * so the key the pointer left from must not keep its summary open.
  */
 test("leaving the window across its left edge from a task key in Activity closes its summary", async () => {
-  const userDataDir = scratchDir("infinitary-activity-key-leave-");
+  const userDataDir = scratchDir("heygm-activity-key-leave-");
   const work = seedNamedWork(userDataDir);
   const launched = await launchApp({ userDataDir, gpuBenchmarking: true });
   try {
@@ -972,7 +972,7 @@ test("leaving the window across its left edge from a task key in Activity closes
 });
 
 test("a task key in Settings › Usage opens its summary there, and a click opens the task on the main view", async () => {
-  const userDataDir = scratchDir("infinitary-usage-task-keys-");
+  const userDataDir = scratchDir("heygm-usage-task-keys-");
   seedUsageLedger(userDataDir);
   const launched = await launchApp({ userDataDir, gpuBenchmarking: true });
   try {
@@ -1056,7 +1056,7 @@ function seedChoices(userDataDir: string): {
 }
 
 test("a task key in a choice's label opens its task and leaves the choice as it was", async () => {
-  const userDataDir = scratchDir("infinitary-choice-task-keys-");
+  const userDataDir = scratchDir("heygm-choice-task-keys-");
   const { ids, keys } = seedChoices(userDataDir);
   const [ledgerKey, formatKey] = keys;
   const launched = await launchApp({ userDataDir });
@@ -1171,7 +1171,7 @@ test("a first mate card's head names its tasks' projects, each opening its summa
   // #311, part first-mate-card-project of the approved plan, with the
   // captain's answers "Only from the tasks its buttons act on or it names"
   // and "Open the task's record, as a click on the whole key does now".
-  const userDataDir = scratchDir("infinitary-card-head-projects-");
+  const userDataDir = scratchDir("heygm-card-head-projects-");
   const work = seedFirstmateCard(userDataDir);
   const launched = await launchApp({ userDataDir, gpuBenchmarking: true });
   try {

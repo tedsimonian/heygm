@@ -17,10 +17,10 @@ import {
 // policyRefreshMinutes (15 to 1440, 60 when left out); a source naming them
 // in any other form is unreadable, as any known key of the wrong kind is.
 
-const ADDRESS = "https://policy.example.test/infinitary.json";
+const ADDRESS = "https://policy.example.test/heygm.json";
 
 async function readFolder(files: Record<string, unknown>) {
-  const folder = scratchDir("infinitary-policy-address-config-");
+  const folder = scratchDir("heygm-policy-address-config-");
   for (const [name, value] of Object.entries(files))
     writeFileSync(join(folder, name), JSON.stringify(value));
   return readLocalPolicy({ folders: [folder] }, systemPolicyIo());
@@ -29,7 +29,7 @@ async function readFolder(files: Record<string, unknown>) {
 describe("a policy address named on the computer", () => {
   it("names the address with its keys and the hour's refresh when left out", async () => {
     const key = signingKey();
-    const folder = scratchDir("infinitary-policy-address-config-");
+    const folder = scratchDir("heygm-policy-address-config-");
     namePolicyAddress(folder, `${ADDRESS}#ignored`, [key.publicKey], { disableBrowser: true });
     const { sources, addresses } = await readLocalPolicy({ folders: [folder] }, systemPolicyIo());
     expect(sources).toHaveLength(1);
@@ -90,7 +90,7 @@ describe("a policy address named on the computer", () => {
 
   it("reads one address two sources name with only the keys both pin, as often as either asks", async () => {
     const [shared, onlyFile, onlyDropIn] = [signingKey(), signingKey(), signingKey()];
-    const folder = scratchDir("infinitary-policy-address-config-");
+    const folder = scratchDir("heygm-policy-address-config-");
     namePolicyAddress(folder, ADDRESS, [shared.publicKey, onlyFile.publicKey], {
       policyRefreshMinutes: 120,
     });
@@ -118,7 +118,7 @@ describe("a policy address named on the computer", () => {
 
   it("reads them from the Windows policy key as a string, a multi-string and a number", () => {
     const key = signingKey().publicKey;
-    const location = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Infinitary";
+    const location = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\HeyGM";
     const object = registryObject(
       [
         location,
@@ -134,10 +134,10 @@ describe("a policy address named on the computer", () => {
 
   // The Windows template's "Read the policy from an address" set to
   // Disabled reads no address and leaves the other policies applying, as
-  // its words in Infinitary.adml say: Group Policy deletes the address and
+  // its words in HeyGM.adml say: Group Policy deletes the address and
   // the minutes and empties the keys' list subkey, which it leaves in place.
   it("reads the Windows key the template's Disabled leaves as naming no address", () => {
-    const location = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Infinitary";
+    const location = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\HeyGM";
     const answer = [
       "",
       location,

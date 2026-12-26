@@ -30,7 +30,7 @@ const SHELLS = ["/bin/sh", "/bin/dash"].filter((shell) => existsSync(shell));
 const KEYS = ["ssh-ed25519 AAAAone root@laptop", "ssh-ed25519 AAAAtwo root@phone"];
 
 function computer(accountHome: string) {
-  const dir = scratchDir("infinitary-make-account-");
+  const dir = scratchDir("heygm-make-account-");
   const bin = join(dir, "bin");
   const root = join(dir, "root");
   mkdirSync(bin);
@@ -67,23 +67,23 @@ function makeAccount(shell: string, at: ReturnType<typeof computer>) {
 const calls = (at: ReturnType<typeof computer>) =>
   existsSync(at.calls) ? readFileSync(at.calls, "utf8") : "";
 
-describe.each(SHELLS)("making the infinitary account under %s", (shell) => {
+describe.each(SHELLS)("making the heygm account under %s", (shell) => {
   it("stops before writing any key when the account has no home folder", async () => {
     const at = computer("");
     const made = await makeAccount(shell, at);
     expect(made.code).toBe(7);
-    expect(made.stdout).not.toContain("infinitary:account=");
+    expect(made.stdout).not.toContain("heygm:account=");
     expect(calls(at)).not.toContain("su ");
   });
 
   it("adds root's keys as the account, once each, and keeps those already there", async () => {
-    const home = join(scratchDir("infinitary-account-home-"), "infinitary");
+    const home = join(scratchDir("heygm-account-home-"), "heygm");
     mkdirSync(join(home, ".ssh"), { recursive: true });
     writeFileSync(join(home, ".ssh", "authorized_keys"), `${KEYS[0]}\nssh-ed25519 AAAAown\n`);
     const at = computer(home);
     expect(await makeAccount(shell, at)).toEqual({
       code: 0,
-      stdout: "infinitary:account=infinitary\n",
+      stdout: "heygm:account=heygm\n",
     });
     expect(await makeAccount(shell, at)).toMatchObject({ code: 0 });
     expect(calls(at)).toContain(`su -s /bin/sh ${HOME_ACCOUNT} -c `);
@@ -106,7 +106,7 @@ const TOOLS = ["awk", "grep", "head", "cat"];
  * the port from the local network gets.
  */
 function farFirewall(shell: string, box: NixosMachine): Promise<string | null> {
-  const dir = scratchDir("infinitary-nixos-firewall-");
+  const dir = scratchDir("heygm-nixos-firewall-");
   const bin = join(dir, "bin");
   mkdirSync(bin);
   for (const tool of TOOLS)

@@ -2,7 +2,7 @@ import { z } from "zod";
 import * as m from "./i18n/messages.generated.ts";
 
 /**
- * An Infinitary app open on another computer follows the home's version
+ * An HeyGM app open on another computer follows the home's version
  * (docs/view.md, "Following the home's version"; `app-follows-home`): at each
  * connection it reads the version the home runs and, while it is older, gets
  * that exact version through its own updater and starts it again while nobody

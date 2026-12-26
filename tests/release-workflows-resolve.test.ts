@@ -33,13 +33,13 @@ const KEY_EXPRESSION = /^\$\{\{ secrets(\.[A-Z0-9_]+|\[[^\]]+\]) \}\}$/;
 /** The release's identity, its keys and how a release is resolved and numbered (release.yml). */
 
 describe("signed release workflow", () => {
-  const workflow = read(".github/workflows/release.yml");
+  const workflow = read(".github/upstream-workflows/release.yml");
 
   // The signing job validates the restored keychain against the identity and
   // signs the disk image with it, so a release signs only with the identity
   // its source's team holds, as the resolve job's signing step names it.
   it("enforces the pinned identity", () => {
-    const parsed = loadYamlFile(".github/workflows/release.yml") as {
+    const parsed = loadYamlFile(".github/upstream-workflows/release.yml") as {
       env: Record<string, string>;
       jobs: {
         resolve: { outputs: Record<string, string> };
@@ -93,7 +93,7 @@ describe("signed release workflow", () => {
       "PLAY_SERVICE_ACCOUNT_JSON",
     ];
     const secrets = Object.fromEntries(names.map((name) => [name, `fixture-${name}`]));
-    const parsed = loadYamlFile(".github/workflows/release.yml") as {
+    const parsed = loadYamlFile(".github/upstream-workflows/release.yml") as {
       jobs: Record<string, { steps?: { id?: string; env?: Record<string, string> }[] }>;
     };
     const expressions = Object.values(parsed.jobs)
@@ -118,7 +118,7 @@ describe("signed release workflow", () => {
   // no reusable workflow this one calls is handed any, except the signed
   // installer check, which inherits only so its own environment's keys reach it.
   it("pins which machine holds which key", () => {
-    const parsed = loadYamlFile(".github/workflows/release.yml") as {
+    const parsed = loadYamlFile(".github/upstream-workflows/release.yml") as {
       jobs: Record<
         string,
         {
@@ -255,9 +255,9 @@ describe("signed release workflow", () => {
   });
 
   it("takes the umami config from repository variables, not secrets", () => {
-    expect(workflow).toContain("vars.INFINITARY_UMAMI_HOST");
-    expect(workflow).toContain("vars.INFINITARY_UMAMI_WEBSITE_ID");
-    expect(workflow).not.toContain("secrets.INFINITARY_UMAMI");
+    expect(workflow).toContain("vars.HEYGM_UMAMI_HOST");
+    expect(workflow).toContain("vars.HEYGM_UMAMI_WEBSITE_ID");
+    expect(workflow).not.toContain("secrets.HEYGM_UMAMI");
   });
 });
 
@@ -274,7 +274,9 @@ const CASK_SHA256 = "ab".repeat(32);
 describe("resolving a release", () => {
   const script = join(root, "scripts", "resolve-release.sh");
   const gitEnv = { ...process.env, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" };
-  const release = loadYamlFile(".github/workflows/release.yml") as { env: Record<string, string> };
+  const release = loadYamlFile(".github/upstream-workflows/release.yml") as {
+    env: Record<string, string>;
+  };
   const git = (cwd: string, ...args: string[]) =>
     execFileSync(
       "git",
@@ -289,7 +291,7 @@ describe("resolving a release", () => {
    * checkout has it.
    */
   function fixture() {
-    const clone = join(scratchDir("infinitary-release-resolve-"), "clone");
+    const clone = join(scratchDir("heygm-release-resolve-"), "clone");
     mkdirSync(clone);
     git(clone, "init", "-q", "-b", "main");
     const commit = (subject: string, files: Record<string, string> = {}) => {
@@ -326,7 +328,7 @@ describe("resolving a release", () => {
         downloadBase: "https://future-downloads.example/",
       }),
     });
-    const workflow = loadYamlFile(".github/workflows/release.yml") as {
+    const workflow = loadYamlFile(".github/upstream-workflows/release.yml") as {
       jobs: { resolve: { steps: { id?: string; run?: string }[] } };
     };
     const body = workflow.jobs.resolve.steps.find((step) => step.id === "destination")?.run;
@@ -352,7 +354,7 @@ describe("resolving a release", () => {
       env: {
         ...gitEnv,
         SOURCE_COMMIT: source,
-        GITHUB_REPOSITORY: "infinitary-labs/not-the-release-source",
+        GITHUB_REPOSITORY: "tedsimonian/not-the-release-source",
         GITHUB_OUTPUT: output,
       },
     });
@@ -380,7 +382,7 @@ describe("resolving a release", () => {
       bundleId: company.bundleId,
     });
 
-    const clone = join(scratchDir("infinitary-release-signing-"), "clone");
+    const clone = join(scratchDir("heygm-release-signing-"), "clone");
     mkdirSync(clone);
     git(clone, "init", "-q", "-b", "main");
     const commit = (subject: string, identity: string, tag?: string) => {
@@ -401,7 +403,7 @@ describe("resolving a release", () => {
     symlinkSync(join(root, "scripts"), join(clone, "scripts"));
     writeFileSync(join(clone, ".git/info/exclude"), "scripts\n");
 
-    const workflow = loadYamlFile(".github/workflows/release.yml") as {
+    const workflow = loadYamlFile(".github/upstream-workflows/release.yml") as {
       jobs: { resolve: { steps: { id?: string; run?: string; env?: Record<string, string> }[] } };
     };
     const step = workflow.jobs.resolve.steps.find((candidate) => candidate.id === "signing");
@@ -414,7 +416,7 @@ describe("resolving a release", () => {
           String(workflowValue(value, { steps: { resolve: { outputs } } })),
         ]),
       );
-      const output = join(scratchDir("infinitary-release-signing-output-"), "output");
+      const output = join(scratchDir("heygm-release-signing-output-"), "output");
       writeFileSync(output, "");
       const result = spawnSync("bash", ["-c", step.run ?? ""], {
         cwd: clone,
@@ -467,7 +469,7 @@ describe("resolving a release", () => {
   });
 
   function resolve(clone: string, env: Record<string, string>) {
-    const output = join(scratchDir("infinitary-release-resolve-output-"), "output");
+    const output = join(scratchDir("heygm-release-resolve-output-"), "output");
     writeFileSync(output, "");
     const result = spawnSync("bash", [script], {
       cwd: clone,
@@ -503,12 +505,12 @@ describe("resolving a release", () => {
   const publicNames = (version: string, commit: string) => {
     const target = buildUpdateTarget({
       version,
-      assetName: `Infinitary-${version}-universal.zip`,
+      assetName: `HeyGM-${version}-universal.zip`,
       sha256: CASK_SHA256,
       sourceCommit: commit,
     });
     return {
-      zip_name: `Infinitary-${version}-universal.zip`,
+      zip_name: `HeyGM-${version}-universal.zip`,
       release_url: target.releaseUrl,
       download_url: target.downloadUrl,
       public_tag: target.releaseUrl.slice(target.releaseUrl.lastIndexOf("/") + 1),
@@ -521,11 +523,7 @@ describe("resolving a release", () => {
    */
   const oldNames = (version: string) => ({
     old_public_tag: publicTagFor(version, FIRSTMATE_TAP),
-    old_download_url: buildDownloadUrl(
-      version,
-      `Infinitary-${version}-universal.zip`,
-      FIRSTMATE_TAP,
-    ),
+    old_download_url: buildDownloadUrl(version, `HeyGM-${version}-universal.zip`, FIRSTMATE_TAP),
   });
 
   const refusedWith = (result: ReturnType<typeof resolve>, reason: RegExp) => {
@@ -595,7 +593,7 @@ describe("resolving a release", () => {
       promoted_from: "",
       highlights: "",
     });
-    expect(alpha.outputs.public_tag).toBe("infinitary-alpha-v0.1.26-alpha.312");
+    expect(alpha.outputs.public_tag).toBe("heygm-alpha-v0.1.26-alpha.312");
     expect(isAlphaVersion(alpha.outputs.version as string)).toBe(true);
     // Later runs sort later: alpha.10 is newer than alpha.9.
     const ninth = resolve(clone, { CANDIDATE: head, RUN_NUMBER: "9" });
@@ -605,7 +603,7 @@ describe("resolving a release", () => {
     ).toBeGreaterThan(0);
     // Only bare stable tags number a release.
     git(clone, "tag", "v9.9.9-beta.1");
-    git(clone, "tag", "infinitary-v9.0.0");
+    git(clone, "tag", "heygm-v9.0.0");
     expect(resolve(clone, { CANDIDATE: head }).outputs.version).toBe("0.1.26-alpha.7");
     // A newer stable moves the line; a breaking change since it takes the next minor.
     git(clone, "tag", "v0.1.26", head);
@@ -669,7 +667,7 @@ describe("resolving a release", () => {
       git(clone, "update-ref", "refs/remotes/origin/main", merge);
       return merge;
     };
-    const TRAILER = "\n\nInfinitary-Outside-Pull-Request: someone/infinitary#42";
+    const TRAILER = "\n\nHeyGM-Outside-Pull-Request: someone/heygm#42";
 
     const fixed = outside("fix(cards): sort cards by their project", TRAILER);
     expect(resolve(clone, { CANDIDATE: fixed }).outputs.version).toBe("0.1.26-alpha.7");
@@ -714,7 +712,7 @@ describe("resolving a release", () => {
     expect(alpha.outputs.old_public_tag).toBe("firstmate-3000-alpha-v0.1.26-alpha.7");
     expect(resolve(clone, { CHANNEL: "stable", DRY_RUN: "true" }).outputs.old_cask).toBe("false");
     // The repository's own switch file lists alpha (step 13, INF-35) and
-    // stable (step 14, INF-36): both of Firstmate 3000's casks move to Infinitary.
+    // stable (step 14, INF-36): both of Firstmate 3000's casks move to HeyGM.
     expect(
       JSON.parse(readFileSync(join(root, "packaging", "old-cask-switch.json"), "utf8")),
     ).toEqual({ schemaVersion: 1, channels: ["alpha", "stable"] });
@@ -742,7 +740,7 @@ describe("resolving a release", () => {
         promoted_from: alpha,
         highlights: "lead-change,second-change,third-change",
       });
-      expect(promoted.outputs.public_tag).toBe("infinitary-v0.1.26");
+      expect(promoted.outputs.public_tag).toBe("heygm-v0.1.26");
       // The release tags that same commit; promoting it again retries the
       // same promotion, and any other alpha of that version is refused.
       git(clone, "tag", "v0.1.26", commit);
@@ -797,13 +795,13 @@ describe("resolving a release", () => {
   });
 
   /**
-   * Step 7 of the Infinitary rename (FI3-1780's plan): a repository that
+   * Step 7 of the HeyGM rename (FI3-1780's plan): a repository that
    * starts again from one parentless commit has no tag to number from, so it
    * numbers from the record of past releases, above every version either
    * channel published, until it tags a stable of its own.
    */
   it("numbers a fresh history above every version its record of past releases names", () => {
-    const clone = join(scratchDir("infinitary-release-resolve-"), "clone");
+    const clone = join(scratchDir("heygm-release-resolve-"), "clone");
     mkdirSync(clone);
     git(clone, "init", "-q", "-b", "main");
     const commit = (subject: string, files: Record<string, string> = {}) => {
@@ -872,7 +870,7 @@ describe("resolving a release", () => {
 
   it("opens no pull request: no release proposal workflow, its configuration or its branch script remains", () => {
     for (const retired of [
-      ".github/workflows/release-please.yml",
+      ".github/upstream-workflows/release-please.yml",
       "release-please-config.json",
       ".release-please-manifest.json",
       "scripts/promote-alpha.sh",
@@ -886,12 +884,12 @@ describe("resolving a release", () => {
       "mac-update.yml",
       "verify.yml",
     ]) {
-      const workflow = loadYamlFile(`.github/workflows/${name}`) as {
+      const workflow = loadYamlFile(`.github/upstream-workflows/${name}`) as {
         on: Record<string, unknown>;
         permissions?: Record<string, string>;
       };
       expect(workflow.permissions?.["pull-requests"], name).toBeUndefined();
-      expect(read(`.github/workflows/${name}`), name).not.toMatch(
+      expect(read(`.github/upstream-workflows/${name}`), name).not.toMatch(
         /gh pr create|create-pull-request/,
       );
     }

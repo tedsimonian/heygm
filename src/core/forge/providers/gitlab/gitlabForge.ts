@@ -149,8 +149,8 @@ const MAX_MERGE_COMMIT_READS = 6;
  * batch checks they ran, and its scripts.
  */
 const TEAM_QUEUE_FILES: Record<string, readonly string[]> = {
-  ".gitlab": ["infinitary-queue.yml", "infinitary-batch.yml", "infinitary-batch-checks.yml"],
-  ".gitlab/infinitary": ["compose.sh", "rules.mjs", "message.mjs", "gitlab.mjs", "gitlab-cli.mjs"],
+  ".gitlab": ["heygm-queue.yml", "heygm-batch.yml", "heygm-batch-checks.yml"],
+  ".gitlab/heygm": ["compose.sh", "rules.mjs", "message.mjs", "gitlab.mjs", "gitlab-cli.mjs"],
 };
 
 /** A pipeline's statuses past cancelling: finished, or already being cancelled. */

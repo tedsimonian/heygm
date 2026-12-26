@@ -122,10 +122,10 @@ describe("the last finished check of the waiting line", () => {
       changes: [member],
       at: AT,
     });
-    run(at.home, "push", "--quiet", "origin", `${batch.head}:refs/heads/infinitary-batch/31`);
+    run(at.home, "push", "--quiet", "origin", `${batch.head}:refs/heads/heygm-batch/31`);
     const home = practiceAt(at, {
       ...combined({ line: [], receipts: [], leftOut: [] }, batch, {
-        branch: "infinitary-batch/31",
+        branch: "heygm-batch/31",
         at: AT,
       }),
       line: [title(at)],
@@ -209,10 +209,10 @@ describe("the last finished check of the waiting line", () => {
       changes: [member],
       at: AT,
     });
-    run(at.home, "push", "--quiet", "origin", `${batch.head}:refs/heads/infinitary-batch/31`);
+    run(at.home, "push", "--quiet", "origin", `${batch.head}:refs/heads/heygm-batch/31`);
     const home = practiceAt(at, {
       ...combined({ line: [], receipts: [], leftOut: [] }, batch, {
-        branch: "infinitary-batch/31",
+        branch: "heygm-batch/31",
         at: AT,
       }),
       line: [outside],

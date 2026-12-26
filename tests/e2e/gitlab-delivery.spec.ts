@@ -119,7 +119,7 @@ async function send(page: Page, text: string) {
 
 for (const host of HOSTS) {
   test(`a crewmate cannot merge or move the default branch through raw writes on ${host}`, async () => {
-    const userDataDir = scratchDir("infinitary-gitlab-guard-");
+    const userDataDir = scratchDir("heygm-gitlab-guard-");
     const { bare } = seedNotesProject(userDataDir, host);
     git("-C", bare, "branch", "topic", "main");
     seedGitLabSignIn(userDataDir, host);
@@ -138,7 +138,7 @@ for (const host of HOSTS) {
         .poll(
           async () => {
             const task = (
-              await launched.page.evaluate(() => window.infinitary.tasks.board())
+              await launched.page.evaluate(() => window.heygm.tasks.board())
             ).tasks.find((row) => row.title === title);
             id = task?.id ?? "";
             return task?.activity;
@@ -147,7 +147,7 @@ for (const host of HOSTS) {
         )
         .toBe("idle");
       const detail = await launched.page.evaluate(
-        (taskId) => window.infinitary.tasks.detail(taskId),
+        (taskId) => window.heygm.tasks.detail(taskId),
         id,
       );
       const outcome = detail?.outcome ?? "";
@@ -169,9 +169,9 @@ for (const host of HOSTS) {
       expect(gitlab.merges()).toEqual([]);
       const transcript = `${outcome}\n\nRequests:\n${gitlab.requests().join("\n")}`;
       await test.info().attach("merge-api-guard", { body: transcript, contentType: "text/plain" });
-      if (process.env.INFINITARY_TASK_EVIDENCE_DIR)
+      if (process.env.HEYGM_TASK_EVIDENCE_DIR)
         writeFileSync(
-          join(process.env.INFINITARY_TASK_EVIDENCE_DIR, `${host}-merge-api-guard.txt`),
+          join(process.env.HEYGM_TASK_EVIDENCE_DIR, `${host}-merge-api-guard.txt`),
           transcript,
         );
     } finally {
@@ -181,7 +181,7 @@ for (const host of HOSTS) {
   });
 
   test(`a crewmate opens a merge request on ${host}, its pipeline reads as the checks, and the captain's click squash-merges that version`, async () => {
-    const userDataDir = scratchDir("infinitary-gitlab-delivery-");
+    const userDataDir = scratchDir("heygm-gitlab-delivery-");
     const { bare } = seedNotesProject(userDataDir, host);
     seedGitLabSignIn(userDataDir, host);
     const gitlab = await startGitLabStub(host);
@@ -192,7 +192,7 @@ for (const host of HOSTS) {
       userDataDir,
       env: gitlab.env,
     });
-    const pictures = process.env.INFINITARY_GITLAB_PICTURES;
+    const pictures = process.env.HEYGM_GITLAB_PICTURES;
     try {
       const { page } = launched;
       await resizeWindow(launched.app, page, { width: 1280, height: 800 });
@@ -206,7 +206,7 @@ for (const host of HOSTS) {
       const cardTitle = MOCK_GITHUB_CHANGE_CARD_TITLE;
       const card = shownCard(page, cardTitle);
       await expect(card).toBeVisible({ timeout: 45_000 });
-      const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+      const task = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
         (row) => row.title === title,
       );
       if (!task) throw new Error("The crewmate's task is missing");
@@ -235,9 +235,7 @@ for (const host of HOSTS) {
       await expect(cardBody(page, cardTitle).locator('[data-inf-fact="crew-verdict"]')).toHaveCount(
         0,
       );
-      expect(
-        await page.evaluate((id) => window.infinitary.tasks.detail(id), task.id),
-      ).toMatchObject({
+      expect(await page.evaluate((id) => window.heygm.tasks.detail(id), task.id)).toMatchObject({
         delivery: { changeLabel: "!1", prNumber: 1, prUrl: webUrl, ci: "green", headSha: sentUp },
       });
       if (pictures) {
@@ -274,7 +272,7 @@ for (const host of HOSTS) {
         },
       ]);
       await expect
-        .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), task.id))
+        .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), task.id))
         .toMatchObject({ status: "done", closedReason: "merged" });
     } finally {
       await launched.close();
@@ -296,7 +294,7 @@ for (const host of HOSTS) {
   test(`a crewmate on ${host} reads a failed job's log, saves its artifacts archive, and writes only to its own project`, async ({
     browserName: _browserName,
   }, testInfo) => {
-    const userDataDir = scratchDir("infinitary-gitlab-evidence-");
+    const userDataDir = scratchDir("heygm-gitlab-evidence-");
     const { bare } = seedNotesProject(userDataDir, host);
     seedGitLabSignIn(userDataDir, host);
     const gitlab = await startGitLabStub(host);
@@ -331,7 +329,7 @@ for (const host of HOSTS) {
       await expect
         .poll(
           async () => {
-            const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+            const task = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
               (row) => row.title === title,
             );
             id = task?.id ?? "";
@@ -341,8 +339,7 @@ for (const host of HOSTS) {
         )
         .toBe("idle");
       const outcome =
-        (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id))?.outcome ??
-        "";
+        (await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id))?.outcome ?? "";
       // The version's pipeline, the failed job's own words, and the archive's contents.
       expect(outcome).toContain(main);
       expect(outcome).toContain("Missing measurement input");
@@ -367,7 +364,7 @@ for (const host of HOSTS) {
             cwd: string;
           },
       );
-      const archive = join(row.cwd, ".infinitary-artifacts/run-101/artifact-101001.zip");
+      const archive = join(row.cwd, ".heygm-artifacts/run-101/artifact-101001.zip");
       expect(readFileSync(archive)).toEqual(readFileSync("tests/fixtures/forge/measurement.zip"));
       expect(statSync(archive).mode & 0o777).toBe(0o600);
       const project = `/api/v4/projects/${encodeURIComponent(GITLAB_STUB_PROJECT)}`;
@@ -391,7 +388,7 @@ for (const host of HOSTS) {
         body: `${outcome}\n\nRequests:\n${gitlab.requests().join("\n")}`,
         contentType: "text/plain",
       });
-      const evidence = process.env.INFINITARY_GITLAB_PICTURES;
+      const evidence = process.env.HEYGM_GITLAB_PICTURES;
       if (evidence) {
         writeFileSync(
           join(evidence, `${host}-crewmate-evidence.txt`),
@@ -515,7 +512,7 @@ const REFUSALS: {
 for (const host of ["gitlab.com"] as const) {
   for (const refusal of REFUSALS) {
     test(`a merge on ${host} with ${refusal.change} merges nothing and leaves the task open`, async () => {
-      const userDataDir = scratchDir("infinitary-gitlab-refused-");
+      const userDataDir = scratchDir("heygm-gitlab-refused-");
       const taskId = "notestask";
       const repoDir = join(userDataDir, "repo");
       const worktreeDir = join(userDataDir, "worktree");
@@ -611,7 +608,7 @@ for (const host of ["gitlab.com"] as const) {
         await page.getByRole("button", { name: MERGE_WORDS["merge-pr"], exact: true }).click();
         const key = await taskKey(page, "Sync the notes");
         await expect(noteLines(page, key)).toHaveCount(1);
-        const detail = () => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+        const detail = () => page.evaluate((id) => window.heygm.tasks.detail(id), taskId);
         await expect
           .poll(async () => refusal.stoppedBy(stopOf(await detail()), fact), { timeout: 20_000 })
           .toBe(true);

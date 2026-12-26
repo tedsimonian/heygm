@@ -134,7 +134,7 @@ function caseOf(random: () => number) {
     failed: random() < 0.3,
     attributes: {
       "gen_ai.operation.name": "invoke_agent",
-      "infinitary.role": "crewmate",
+      "heygm.role": "crewmate",
       ...(words[0] ? wordsAttributes(words[0].words) : {}),
     },
   };
@@ -151,7 +151,7 @@ function caseOf(random: () => number) {
   };
   const spans = [...rows.map(callSpan), ...(random() < 0.7 ? [turn, tool] : [])];
   const resource: Record<string, string> =
-    random() < 0.5 ? {} : { department: pick(TEXTS), "service.name": "infinitary" };
+    random() < 0.5 ? {} : { department: pick(TEXTS), "service.name": "heygm" };
   const person: Record<string, string> = random() < 0.5 ? {} : { "user.email": "dev@example.com" };
   return { rows, spans, words, resource, person, since: start, withClaude: random() < 0.5 };
 }
@@ -201,7 +201,7 @@ describe("the report's bodies as OTLP protobuf", () => {
    */
   it("encodes the errors and the heartbeat a managed collector gets, gauges included", () => {
     const computer: OrgComputer = { kind: "work", name: "build-mac-2", account: "ci" };
-    const resource = { department: "platform", "service.name": "infinitary" };
+    const resource = { department: "platform", "service.name": "heygm" };
     const person = { "user.email": "dev@example.com" };
     const bodies = [
       orgErrorBodies(

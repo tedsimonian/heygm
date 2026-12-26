@@ -23,7 +23,7 @@ import {
  * its own key, and its git still fetches and pushes a branch of its own to
  * the host, which receives the app's sign-in. A push to `main` is refused
  * before the host. A local `git http-backend` stands in for github.com
- * (`INFINITARY_GIT_UPSTREAM_URL`) and the sign-in is made up.
+ * (`HEYGM_GIT_UPSTREAM_URL`) and the sign-in is made up.
  */
 
 const git = (cwd: string, ...args: string[]) =>
@@ -46,7 +46,7 @@ test.afterEach(async () => {
 
 test("a crewmate's git reaches GitHub through the app, holding only its own key", async () => {
   test.setTimeout(120_000);
-  const root = scratchDir("infinitary-crew-git-host-");
+  const root = scratchDir("heygm-crew-git-host-");
   const bare = join(root, "octo", "journey.git");
   const seed = join(root, "seed");
   execFileSync("git", ["init", "-q", "--initial-branch=main", seed], { env: cleanGitEnv() });
@@ -71,15 +71,15 @@ test("a crewmate's git reaches GitHub through the app, holding only its own key"
   });
   host.setRoot(root);
   const github = await startGitHubStub();
-  const userDataDir = scratchDir("infinitary-crew-git-");
+  const userDataDir = scratchDir("heygm-crew-git-");
   seedGitHubSignIn(userDataDir);
-  const out = join(scratchDir("infinitary-crew-git-out-"), "readings.txt");
+  const out = join(scratchDir("heygm-crew-git-out-"), "readings.txt");
 
   const app = await launchApp({
     withMockProvider: true,
     scenarios: [crewGitRoute(out)],
     userDataDir,
-    env: { ...github.env, INFINITARY_GIT_UPSTREAM_URL: host.origin },
+    env: { ...github.env, HEYGM_GIT_UPSTREAM_URL: host.origin },
   });
   try {
     const input = promptInput(app.page);
@@ -100,8 +100,8 @@ test("a crewmate's git reaches GitHub through the app, holding only its own key"
   expect(readings).not.toContain(GITHUB_STUB_KEY);
   const env = section(readings, "env");
   expect(env).not.toMatch(/^GIT_ASKPASS=/m);
-  expect(env).not.toMatch(/^INFINITARY_GIT_SIGNIN_DIR=/m);
-  expect(env).toMatch(/^INFINITARY_GIT_KEY=/m);
+  expect(env).not.toMatch(/^HEYGM_GIT_SIGNIN_DIR=/m);
+  expect(env).toMatch(/^HEYGM_GIT_KEY=/m);
   const taskKeyText = section(readings, "key").trim();
   expect(taskKeyText).toMatch(/^[0-9a-f]{64}$/);
   // Git sends github.com to the endpoint, and fills only the task's key there.

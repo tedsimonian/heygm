@@ -133,7 +133,7 @@ describe("a conversation held on a computer that runs work", () => {
   it.each(["capable welcome", "upgrade before delivery"])(
     "recovers the failed order before welcome (%s)",
     async (connection) => {
-      const tasks = new PlacedTasks(scratchDir("infinitary-placed-interrupted-failure-"));
+      const tasks = new PlacedTasks(scratchDir("heygm-placed-interrupted-failure-"));
       const failure = {
         type: "turn_failed" as const,
         taskId: TASK,
@@ -219,7 +219,7 @@ describe("a conversation held on a computer that runs work", () => {
   // the run that started next from the same folder has gone on.
   it("keeps the saved turn of the run that started next when a stopped run's events answer arrives late (INF-151)", async () => {
     const home = standInHome();
-    const dir = scratchDir("infinitary-placed-late-answer-");
+    const dir = scratchDir("heygm-placed-late-answer-");
     const spec: PlacedSpec = {
       binding: { backend: "pi", provider: PROVIDER },
       model: { provider: PROVIDER, id: MODEL },
@@ -299,7 +299,7 @@ describe("a conversation held on a computer that runs work", () => {
   // conversation's events it refused once are sent at no later welcome or start.
   it("sends a closed conversation's refused events at no later welcome or start (INF-2080)", async () => {
     const home = standInHome();
-    const dir = scratchDir("infinitary-placed-closed-refused-");
+    const dir = scratchDir("heygm-placed-closed-refused-");
     const spec: PlacedSpec = {
       binding: { backend: "pi", provider: PROVIDER },
       model: { provider: PROVIDER, id: MODEL },
@@ -382,7 +382,7 @@ describe("a conversation held on a computer that runs work", () => {
   // pass, so the next welcome sends them again.
   it("sends an open conversation's refused events again at the next welcome (INF-2080)", async () => {
     const home = standInHome();
-    const dir = scratchDir("infinitary-placed-open-refused-");
+    const dir = scratchDir("heygm-placed-open-refused-");
     const spec: PlacedSpec = {
       binding: { backend: "pi", provider: PROVIDER },
       model: { provider: PROVIDER, id: MODEL },
@@ -455,7 +455,7 @@ describe("a conversation held on a computer that runs work", () => {
         let root = at.dataDir;
         if (ending === "crash" || ending === "older-crash") {
           // The bytes already on disk before graceful shutdown model a process lost mid-call.
-          root = scratchDir("infinitary-continuation-crash-");
+          root = scratchDir("heygm-continuation-crash-");
           cpSync(join(at.dataDir, "tasks"), join(root, "tasks"), { recursive: true });
         }
         if (ending === "closed")

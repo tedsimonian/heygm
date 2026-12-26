@@ -1022,7 +1022,7 @@ export function buildFirstmateTools(
           });
         })
       : []),
-    // Asking to keep or give a secret: Infinitary's own card is what the turn did.
+    // Asking to keep or give a secret: HeyGM's own card is what the turn did.
     ...(host.options.secretAsks
       ? createSecretTools(host.options.secretAsks, (id, tool) =>
           host.noteDelivery({
@@ -1204,7 +1204,7 @@ export function buildFirstmateTools(
         )
       : []),
     ...(commands ? createProjectReadTools(projectFolders(host.options.repos)) : []),
-    // Served only as a command (`infinitary-task-axi sql`), so a seat on tools never holds it.
+    // Served only as a command (`heygm-task-axi sql`), so a seat on tools never holds it.
     ...(commands && host.options.agentSql ? [createFirstmateSqlTool(host.options.agentSql)] : []),
   ];
   // The one retry only shows an answer, and nothing more is done for a

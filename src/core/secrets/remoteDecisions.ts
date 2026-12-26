@@ -188,7 +188,7 @@ export class SecretRemoteDecisions {
 
   /**
    * One device's signed Allow for a shared card's ticked rows
-   * (`infinitary-secrets-decision/2`; docs/secrets.md, "Uses that wait
+   * (`heygm-secrets-decision/2`; docs/secrets.md, "Uses that wait
    * together"). The press must be on the card's current drawing: its pass is
    * still one the card offers, so no row joined after the person saw it.
    * Signed as Allow for this task, the pass must be that answer's, so the

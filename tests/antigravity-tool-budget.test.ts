@@ -133,19 +133,15 @@ describe("Antigravity's tool budget", () => {
 
   it("reads which of the app's tools the program says it cut, by bare or prefixed name", () => {
     const own = new Set(["emit_card", "card", "report"]);
+    expect(agyNotEnabled("tool emit_card is not enabled for server heygm", own, "heygm")).toBe(
+      "emit_card",
+    );
     expect(
-      agyNotEnabled("tool emit_card is not enabled for server infinitary", own, "infinitary"),
+      agyNotEnabled("tool mcp_heygm_emit_card is not enabled for server heygm", own, "heygm"),
     ).toBe("emit_card");
-    expect(
-      agyNotEnabled(
-        "tool mcp_infinitary_emit_card is not enabled for server infinitary",
-        own,
-        "infinitary",
-      ),
-    ).toBe("emit_card");
-    expect(agyNotEnabled("tool search is not enabled for server docs", own, "infinitary")).toBe(
+    expect(agyNotEnabled("tool search is not enabled for server docs", own, "heygm")).toBe(
       undefined,
     );
-    expect(agyNotEnabled("The card was shown.", own, "infinitary")).toBe(undefined);
+    expect(agyNotEnabled("The card was shown.", own, "heygm")).toBe(undefined);
   });
 });

@@ -81,8 +81,8 @@ A task lane has nowhere else to go, exactly as the first mate's lane has none.
   A task moved to another provider gets its lane back whole: its waiting rows are due at once with their attempts given back (`movedProvider`, `docs/task-record.md` "Moving a started task to another provider").
   Three of those still escalate loudly and stop.
   A refusal's row is due one `INBOX_GRACE_MS` after its attempt began; `pending` reads `next_attempt_at` instead of a fixed grace.
-  A development or end-to-end run may shorten that grace with `INFINITARY_INBOX_GRACE_MS`, so a journey that quits mid-turn sees its redelivery without waiting 90 s; a packaged build always uses `INBOX_GRACE_MS`.
-  The sweep that delivers it runs on the app's tick, which such a run shortens too (`INFINITARY_TICK_PERIOD_MS`, `docs/architecture.md` "One clock").
+  A development or end-to-end run may shorten that grace with `HEYGM_INBOX_GRACE_MS`, so a journey that quits mid-turn sees its redelivery without waiting 90 s; a packaged build always uses `INBOX_GRACE_MS`.
+  The sweep that delivers it runs on the app's tick, which such a run shortens too (`HEYGM_TICK_PERIOD_MS`, `docs/architecture.md` "One clock").
 - Wakes to the first mate, per outage: one at its first failure, one if it is still failing fifteen minutes in (the captain: "'30 minute still down' is too late. can we make it 15?"), and one when an attempt succeeds after two or more failures.
   A failure to reach the provider at all is told once for its computer instead ("A computer that cannot reach the provider" below).
   The still-down wake is once per outage even across a restart (its once-identity, "The wake envelope" below).
@@ -653,7 +653,7 @@ The inbox row is the envelope `{v, origin, ref, facts, ways?, text?}`: `origin` 
   queued tag-moment side-effect work whose waits merged in more than one project (`tag-projects`,
   once per set of merges,
   the same section),
-  a merge card from a computer running an older Infinitary whose steps name no moment (`steps-moment-unsaid`,
+  a merge card from a computer running an older HeyGM whose steps name no moment (`steps-moment-unsaid`,
   once per card and steps),
   the open steps,
   side-effect tasks and kept steps filed before the update that asks for moments and still waiting on a merge with none (`moments-unsaid`,
@@ -680,7 +680,7 @@ The inbox row is the envelope `{v, origin, ref, facts, ways?, text?}`: `origin` 
   once per project,
   computer and reasons,
   with no task);
-  a main thread freeze the freeze recorder saw while the captain's projects hold Infinitary's own source (`freeze-recorded`,
+  a main thread freeze the freeze recorder saw while the captain's projects hold HeyGM's own source (`freeze-recorded`,
   once per installed version,
   sent when the app first starts on the next one,
   `docs/freeze-recorder.md`);

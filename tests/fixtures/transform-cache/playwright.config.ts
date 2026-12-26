@@ -5,7 +5,7 @@ import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: import.meta.dirname,
   testMatch: "compiled.pw.ts",
-  outputDir: process.env.INFINITARY_FIXTURE_OUTPUT,
+  outputDir: process.env.HEYGM_FIXTURE_OUTPUT,
   workers: 1,
   retries: 0,
   reporter: "line",

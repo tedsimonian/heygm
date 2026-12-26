@@ -20,4 +20,4 @@ The three new sentences are protected entries under "what reaches the captain" i
 Served sentences altered (`node scripts/served-sentences.ts`):
 
 1. tool emit_card · required_actions: "Check available access and tools first, and whether the criterion already holds: declare no step already done; keep crew work with the crew and ask for consent, not manual work, when consent is all you lack." now ends at "declare no step already done." Mark: moved. "keep crew work with the crew" now reads "Crew work goes in the story's afterMerge, website work a task's browser can do included", and "ask for consent, not manual work, when consent is all you lack" now ends the new sentence "Declare only the captain's own part, such as a device in hand, a payment or a click only they can make, and ask for consent, not manual work, when consent is all you lack."
-2. command infinitary-card-axi emit · --required-actions: the same sentence, served from the same description. Mark: moved, as 1.
+2. command heygm-card-axi emit · --required-actions: the same sentence, served from the same description. Mark: moved, as 1.

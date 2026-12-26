@@ -16,7 +16,7 @@ import { pressKey, runFromSearch } from "./windowKeys";
  * multiple times yet this secret still kept asking me for the same thing" and
  * their choice "Keep the yes through restarts, saved on disk until the task
  * closes": one press of Allow for this task covers the task's next run after
- * Infinitary quits and starts again, Settings still offers End access for it,
+ * HeyGM quits and starts again, Settings still offers End access for it,
  * and once ended it stays ended through the next start, even with the older
  * saved file put back (docs/secrets.md, "Allow for this task").
  * Data: one invented secret, one task, a shell script that notes each run, and

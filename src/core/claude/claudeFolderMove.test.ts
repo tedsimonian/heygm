@@ -35,9 +35,9 @@ function transcriptAt(folder: string, id: string): string {
 }
 
 function moveBox() {
-  const home = scratchDir("infinitary-claude-folder-move-");
+  const home = scratchDir("heygm-claude-folder-move-");
   const terminal = join(home, ".claude");
-  const own = join(home, ".claude-infinitary-acct");
+  const own = join(home, ".claude-heygm-acct");
   mkdirSync(terminal, { recursive: true });
   mkdirSync(own, { recursive: true });
   // The account's folder record: the Terminal's until its sign-in, its own after.

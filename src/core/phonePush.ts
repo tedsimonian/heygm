@@ -29,7 +29,7 @@ import type { SomeoneHere } from "./someoneHere";
  * The phone sender (docs/phone-push.md): beside the Mac's own notifications,
  * a second `CardNotifier` hands it the same card-worthy moments, and it seals
  * each one for every paired phone that asked for pushes and posts it to
- * Infinitary's relay, which wakes the phone through Apple. Only the phone's
+ * HeyGM's relay, which wakes the phone through Apple. Only the phone's
  * own key opens what it posts: the relay reads a grant, a push address and
  * sealed bytes, never a card's words. To a phone that takes withdrawals it
  * also posts which of the cards it pushed were since seen or left the
@@ -51,7 +51,7 @@ export type PhonePushesOptions = {
    * registration, so the refused card goes once more.
    */
   refused?: (deviceId: string) => Promise<boolean>;
-  /** Where to post: Infinitary's relay, or a development run's stand-in. */
+  /** Where to post: HeyGM's relay, or a development run's stand-in. */
   relay: string;
   /**
    * What the phone's Home Screen widget shows of this computer now, read as

@@ -1,5 +1,5 @@
 {
-  "repository": "infinitary-labs/infinitary-apps",
-  "downloadBase": "https://downloads.getinfinitary.com/",
-  "releasePage": "https://getinfinitary.com/alpha-downloads/"
+  "repository": "tedsimonian/heygm",
+  "downloadBase": "https://downloads.heygm.invalid/",
+  "releasePage": "https://heygm.invalid/alpha-downloads/"
 }

@@ -510,7 +510,7 @@ describe("miss deriver - fixture firstmate.db", () => {
   let byTask: Map<string, CandidateMiss>;
 
   beforeEach(() => {
-    dir = scratchDir("infinitary-c2-");
+    dir = scratchDir("heygm-c2-");
     dbPath = buildFixture(dir);
     candidates = deriveMissCandidates({ dbPath, windowMs: WINDOW }).candidates;
     byTask = new Map(candidates.map((row) => [row.task_id, row]));
@@ -692,12 +692,12 @@ describe("miss deriver - CLI", () => {
   });
 
   it("defaults to the installed release's userData on this machine", () => {
-    const previous = process.env.INFINITARY_USER_DATA_DIR;
-    process.env.INFINITARY_USER_DATA_DIR = "/tmp/override";
+    const previous = process.env.HEYGM_USER_DATA_DIR;
+    process.env.HEYGM_USER_DATA_DIR = "/tmp/override";
     expect(defaultUserDataDir()).toBe("/tmp/override");
-    delete process.env.INFINITARY_USER_DATA_DIR;
+    delete process.env.HEYGM_USER_DATA_DIR;
     // The folder the release app really opens (src/shared/userDataFolders.ts),
-    // or, before the one-time move, Firstmate 3000's (the Infinitary rename's
+    // or, before the one-time move, Firstmate 3000's (the HeyGM rename's
     // step 10), read under a scratch home rather than this computer's.
     withScratchHome((appData) => {
       expect(defaultUserDataDir()).toBe(join(appData, RELEASE_USER_DATA_FOLDER));
@@ -706,17 +706,17 @@ describe("miss deriver - CLI", () => {
       mkdirSync(join(appData, RELEASE_USER_DATA_FOLDER));
       expect(defaultUserDataDir()).toBe(join(appData, RELEASE_USER_DATA_FOLDER));
     });
-    if (previous !== undefined) process.env.INFINITARY_USER_DATA_DIR = previous;
+    if (previous !== undefined) process.env.HEYGM_USER_DATA_DIR = previous;
   });
 
   it("fails loudly when the database is missing", () => {
-    const empty = scratchDir("infinitary-c2-empty-");
+    const empty = scratchDir("heygm-c2-empty-");
     expect(main(["--user-data", empty])).toBe(1);
     rmSync(empty, { recursive: true, force: true });
   });
 
   it("honours a shorter window so a 25h deterioration drops out", () => {
-    const dir = scratchDir("infinitary-c2-window-");
+    const dir = scratchDir("heygm-c2-window-");
     const dbPath = buildFixture(dir);
     const day = deriveMissCandidates({ dbPath, windowMs: WINDOW });
     const hour = deriveMissCandidates({ dbPath, windowMs: HOUR });
@@ -776,7 +776,7 @@ describe("miss deriver - a ledger row's typed wake facts (P6)", () => {
   let dir = "";
 
   beforeEach(() => {
-    dir = scratchDir("infinitary-c2-facts-");
+    dir = scratchDir("heygm-c2-facts-");
   });
 
   afterEach(() => {

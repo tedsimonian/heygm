@@ -359,7 +359,7 @@ describe("the first mate's update_task start_plan", () => {
 
 /**
  * An approved plan's chain (INF-7341's approved plan, part 1: "this should be
- * baked into the infinitary app logic, not written as direction"; docs/task-graph.md,
+ * baked into the heygm app logic, not written as direction"; docs/task-graph.md,
  * "An approved plan's chain"). The plan card declares its parts and what each
  * needs; one start_plan call files every part, step and link in one write.
  * The parts are the Gemini sign-in plan's, paraphrased from a real one.

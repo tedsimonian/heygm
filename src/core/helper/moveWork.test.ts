@@ -21,10 +21,10 @@ import { moveWork } from "./moveWork";
 import { helperPlace } from "./place";
 
 /**
- * The work's own part in the one-time move of the Infinitary rename
- * (docs/helper.md, "Under the other name"): Infinitary's run finds its work
+ * The work's own part in the one-time move of the HeyGM rename
+ * (docs/helper.md, "Under the other name"): HeyGM's run finds its work
  * in Firstmate 3000's folder, moves that folder into its own with the move
- * engine, and hands its background to Infinitary's label in the new folder.
+ * engine, and hands its background to HeyGM's label in the new folder.
  * The engine copies with Node's own copy (a Linux computer's), so nothing
  * is spawned; launchctl is a stand-in that writes down what it was asked.
  */
@@ -40,10 +40,10 @@ function computer(
     separateOverSsh?: boolean;
   } = {},
 ) {
-  const appData = scratchDir("infinitary-move-work-");
-  const homeDir = scratchDir("infinitary-move-work-home-");
+  const appData = scratchDir("heygm-move-work-");
+  const homeDir = scratchDir("heygm-move-work-home-");
   const older = join(appData, "firstmate-3000");
-  const own = join(appData, "infinitary");
+  const own = join(appData, "heygm");
   const work = join(older, "work");
   mkdirSync(join(work, "tasks", "t1"), { recursive: true });
   mkdirSync(join(work, "app"), { recursive: true });
@@ -68,7 +68,7 @@ function computer(
     writeFileSync(join(work, "home.json"), '{"grant":"the home it joined"}\n', { mode: 0o600 });
   writeFileSync(join(work, "tasks", "t1", "conversation.json"), "a conversation\n");
   // The copy the run starts from: an AppImage keeps one name whichever app it is.
-  const app = join(work, "app", "infinitary.AppImage");
+  const app = join(work, "app", "heygm.AppImage");
   writeFileSync(app, "#!/bin/sh\n", { mode: 0o700 });
   // What live writers keep beside the work, which the move leaves behind.
   writeFileSync(join(work, "service.log"), "said by the run\n");
@@ -118,11 +118,11 @@ function computer(
     moveWork({
       place,
       background,
-      launcher: { executable: "/opt/infinitary/infinitary", args: [] },
+      launcher: { executable: "/opt/heygm/heygm", args: [] },
       env: {},
       deps: {
         platform: "linux",
-        claudeConfigDir: scratchDir("infinitary-move-work-claude-"),
+        claudeConfigDir: scratchDir("heygm-move-work-claude-"),
         hostname: "builder-mac",
       },
       log: (line) => notes.push(line),
@@ -130,8 +130,8 @@ function computer(
   return { older, own, work, app, place, asked, agentFile, notes, run };
 }
 
-describe("Infinitary's run that finds its work in Firstmate 3000's folder", () => {
-  it("moves the folder into its own, then hands its background to Infinitary's label there", async () => {
+describe("HeyGM's run that finds its work in Firstmate 3000's folder", () => {
+  it("moves the folder into its own, then hands its background to HeyGM's label there", async () => {
     const at = computer();
     expect(at.place.dataDir).toBe(at.work);
     expect(await at.run()).toEqual({ kind: "handed-over" });
@@ -148,8 +148,8 @@ describe("Infinitary's run that finds its work in Firstmate 3000's folder", () =
       expect(existsSync(join(at.work, left))).toBe(true);
     }
 
-    // Infinitary's agent starts the copy in the new folder while its grant is there.
-    const app = join(work, "app", "infinitary.AppImage");
+    // HeyGM's agent starts the copy in the new folder while its grant is there.
+    const app = join(work, "app", "heygm.AppImage");
     const file = at.agentFile(OWN_LABEL);
     expect(readInstalled(work)).toEqual({ service: { label: OWN_LABEL, file }, app });
     const plist = readFileSync(file, "utf8");
@@ -177,11 +177,11 @@ describe("Infinitary's run that finds its work in Firstmate 3000's folder", () =
     );
   });
 
-  it("goes on from the new folder when the service manager refuses Infinitary's agent, and points the old one there for its next load", async () => {
+  it("goes on from the new folder when the service manager refuses HeyGM's agent, and points the old one there for its next load", async () => {
     const at = computer({ refuses: OWN_LABEL });
     expect(await at.run()).toEqual({ kind: "here", dataDir: join(at.own, "work") });
     const work = join(at.own, "work");
-    const app = join(work, "app", "infinitary.AppImage");
+    const app = join(work, "app", "heygm.AppImage");
     const file = at.agentFile(OLDER_LABEL);
     expect(readInstalled(work)).toEqual({ service: { label: OLDER_LABEL, file }, app });
     const plist = readFileSync(file, "utf8");
@@ -247,7 +247,7 @@ describe("Infinitary's run that finds its work in Firstmate 3000's folder", () =
     expect(at.asked).toEqual([]);
   });
 
-  it("leaves the work where it is when its agent is under Infinitary's label already", async () => {
+  it("leaves the work where it is when its agent is under HeyGM's label already", async () => {
     const at = computer({ agent: "own" });
     expect(await at.run()).toEqual({ kind: "stayed", dataDir: at.work });
     expect(existsSync(at.own)).toBe(false);

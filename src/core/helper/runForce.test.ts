@@ -1228,12 +1228,12 @@ describe.skipIf(!POSIX)("a force stop the window's Restart asks", () => {
     const dir = join(dataDir, RUN_FORCE_DIR);
     let gone = false;
     return {
-      label: "com.infinitary.app.dev.run",
+      label: "com.heygm.app.dev.run",
       dataDir,
       homeDir: scratchDir("run-force-home-"),
       uid: 502,
       unitsDir: "/nowhere",
-      launcher: { executable: "/Applications/Infinitary.app/Contents/MacOS/Infinitary", args: [] },
+      launcher: { executable: "/Applications/HeyGM.app/Contents/MacOS/HeyGM", args: [] },
       env: {},
       processes: {
         alive: () => {
@@ -1294,7 +1294,7 @@ describe.skipIf(!POSIX)("a force stop the window's Restart asks", () => {
       expect(await restartRunAgent(restartContext(dataDir, asked), run)).toBe("restarted");
       expect(asked).toEqual([
         ["end", String(run.pid)],
-        ["kickstart", "gui/502/com.infinitary.app.dev.run"],
+        ["kickstart", "gui/502/com.heygm.app.dev.run"],
       ]);
       expect(left(dataDir)).toEqual([]);
     } finally {

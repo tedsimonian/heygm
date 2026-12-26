@@ -8,9 +8,9 @@ import { scratchDir } from "./helpers/scratchDirs";
 // This integration owns only that projection; native tests own drawing and interaction.
 test("a disposable home publishes the scene facts without device-management data", async () => {
   vi.stubEnv("PI_OFFLINE", "1");
-  for (const name of ["INFINITARY_CONNECTION_LOOPBACK_PORT", "INFINITARY_DNS_SD"])
+  for (const name of ["HEYGM_CONNECTION_LOOPBACK_PORT", "HEYGM_DNS_SD"])
     vi.stubEnv(name, process.env[name]);
-  const home = await startPhoneHome(scratchDir("infinitary-phone-scene-"));
+  const home = await startPhoneHome(scratchDir("heygm-phone-scene-"));
   try {
     const response = await fetch(`${home.url}/scene-fixture`, { method: "POST" });
     const scene = await response.json();
@@ -59,9 +59,9 @@ test("a disposable home publishes the scene facts without device-management data
 // Disposable TLS home, real delivery/task owners, no provider or external forge. The board is the completion signal.
 test("the phone scene receives each pending batch posture and the shared status words", async () => {
   vi.stubEnv("PI_OFFLINE", "1");
-  for (const name of ["INFINITARY_CONNECTION_LOOPBACK_PORT", "INFINITARY_DNS_SD"])
+  for (const name of ["HEYGM_CONNECTION_LOOPBACK_PORT", "HEYGM_DNS_SD"])
     vi.stubEnv(name, process.env[name]);
-  const home = await startPhoneHome(scratchDir("infinitary-phone-batch-"));
+  const home = await startPhoneHome(scratchDir("heygm-phone-batch-"));
   try {
     for (const batch of ["waiting", "in-batch", "paused"]) {
       const response = await fetch(`${home.url}/scene-batch-${batch}`, { method: "POST" });

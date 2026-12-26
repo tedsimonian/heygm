@@ -22,7 +22,7 @@ export type DeviceAbility = z.infer<typeof deviceAbilitySchema>;
  * lacks (no switch waits on another):
  *
  * - `phone`: a phone only controls, so it never takes work.
- * - `another-user`: another user on the first mate's computer; Infinitary
+ * - `another-user`: another user on the first mate's computer; HeyGM
  *   opened as that user is its own, so it never controls.
  * - `own-first-mate`: it runs a first mate of its own, or takes work for
  *   another, so it joined to control this one only; the join does not say

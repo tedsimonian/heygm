@@ -98,7 +98,7 @@ describe("the first mate's side of a reset", () => {
     expect(steps).toContain("remove integration github");
   });
 
-  // INF-14427's plan: Reset Infinitary ends every open card link first, and its question says how many.
+  // INF-14427's plan: Reset HeyGM ends every open card link first, and its question says how many.
   it("ends the open card links before anything else, while their owner keys are kept, and counts them for the question", async () => {
     const { steps, deps: d } = deps();
     const cardLinks = {

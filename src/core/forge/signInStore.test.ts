@@ -45,7 +45,7 @@ const OCTO: ForgeSignInRecord = {
 const SETTLED_MS = 50;
 
 function signedIn() {
-  const root = join(scratchDir("infinitary-forges-"), "forges");
+  const root = join(scratchDir("heygm-forges-"), "forges");
   new ForgeSignInStore(root).write(HOST, OCTO);
   return {
     root,
@@ -192,7 +192,7 @@ describe("a changed sign-in shows on the next ask", () => {
 });
 
 it("lists a folder made after the first ask", () => {
-  const root = join(scratchDir("infinitary-forges-"), "forges");
+  const root = join(scratchDir("heygm-forges-"), "forges");
   const store = new ForgeSignInStore(root);
   expect(store.keys()).toEqual([]);
   mkdirSync(join(root, HOST), { recursive: true });

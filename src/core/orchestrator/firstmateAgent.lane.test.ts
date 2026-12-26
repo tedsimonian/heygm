@@ -226,7 +226,7 @@ describe("FirstmateAgent", () => {
           kind: "project-setup",
           outcome: "failed",
           name: "private",
-          reason: "GitHub needs your sign-in before Infinitary can clone octo/private.",
+          reason: "GitHub needs your sign-in before HeyGM can clone octo/private.",
         },
       },
       "agent",
@@ -662,7 +662,7 @@ describe("FirstmateAgent", () => {
   });
 
   it("raises the auth decision card when no model is available", async () => {
-    const paths = appPathsFor(scratchDir("infinitary-agent-"));
+    const paths = appPathsFor(scratchDir("heygm-agent-"));
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
     const repos = new RepoRegistry(db, paths.fleetDir);
@@ -859,7 +859,7 @@ describe("FirstmateAgent", () => {
       ]);
       await tool("schedule_prompt").run({ prompt: "a reminder I chose", every_minutes: 45 });
       expect(store.list()[1]?.captainRequested).toBe(false);
-      const evidenceDir = process.env.INFINITARY_ACTION_EVIDENCE_DIR;
+      const evidenceDir = process.env.HEYGM_ACTION_EVIDENCE_DIR;
       if (evidenceDir)
         writeFileSync(
           join(evidenceDir, `schedule-authority-${captainRequested ?? "legacy"}.json`),

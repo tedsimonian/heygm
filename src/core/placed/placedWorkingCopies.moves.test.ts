@@ -138,8 +138,8 @@ describe("a task that moves between computers that run work", () => {
   it("carries the branches a task created through each computer's git endpoint home and there again", async () => {
     const endpoint = (name: string) =>
       GitEndpoint.open({
-        keysDir: join(scratchDir(`infinitary-${name}-endpoint-`), "keys"),
-        createdFile: join(scratchDir(`infinitary-${name}-endpoint-`), "created.json"),
+        keysDir: join(scratchDir(`heygm-${name}-endpoint-`), "keys"),
+        createdFile: join(scratchDir(`heygm-${name}-endpoint-`), "created.json"),
         hosts: () => [],
         signInFor: async () => undefined,
         ownedBranches: () => [],

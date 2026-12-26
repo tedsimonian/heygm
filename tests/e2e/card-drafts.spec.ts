@@ -44,11 +44,11 @@ const CARD_ID = "survey-start";
 const TITLE = "Choose where the survey starts";
 const START = "Start the survey";
 const WORDS = "After the morning tide";
-const PRO_ENV = { INFINITARY_DEVICE_NAME: "MacBook Pro" };
-const AIR_ENV = { INFINITARY_DEVICE_NAME: "MacBook Air" };
+const PRO_ENV = { HEYGM_DEVICE_NAME: "MacBook Pro" };
+const AIR_ENV = { HEYGM_DEVICE_NAME: "MacBook Air" };
 
 const shownIds = (page: Page) =>
-  page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.id));
+  page.evaluate(async () => (await window.heygm.cards.list()).map((card) => card.id));
 
 function seedHome(dir: string) {
   const db = openDatabase(dir);
@@ -77,7 +77,7 @@ const tide = (page: Page) =>
 test("a card's unsent picks and words follow the captain between windows and across restarts", async () => {
   // Five launches: the first mate's computer twice and the Mac that controls it three times.
   test.setTimeout(240_000);
-  const homeDir = scratchDir("infinitary-card-drafts-");
+  const homeDir = scratchDir("heygm-card-drafts-");
   seedHome(homeDir);
   const provider = await startMockProvider();
   let pro = await launchApp({ userDataDir: homeDir, reuseMockProvider: provider, env: PRO_ENV });

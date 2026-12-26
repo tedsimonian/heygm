@@ -16,11 +16,11 @@ const BODY = [
   "",
   "<details><summary>Diagnostics from the app</summary>",
   "",
-  "- App (this computer): Infinitary 0.8.6-alpha.23 · alpha · app · en",
+  "- App (this computer): HeyGM 0.8.6-alpha.23 · alpha · app · en",
   "",
   "</details>",
   "",
-  "<!-- infinitary-feedback v1 kind=bug version=0.8.6-alpha.23 -->",
+  "<!-- heygm-feedback v1 kind=bug version=0.8.6-alpha.23 -->",
 ].join("\n");
 
 function ask(feedback: ForgeWriteAsk["feedback"], path: string, body: object): ForgeWriteAsk {
@@ -43,7 +43,7 @@ describe("a feedback write's strip", () => {
     const strip = writeAskStrip(
       ask(
         { kind: "bug", title: "Reply box loses focus while checks run", login: "octo-reader" },
-        "/repos/infinitary-labs/infinitary-apps/issues",
+        "/repos/tedsimonian/heygm/issues",
         { title: "Reply box loses focus while checks run", body: BODY },
       ),
     );
@@ -55,10 +55,8 @@ describe("a feedback write's strip", () => {
       "<pre data-inf-call-body>The reply box lost focus after the first word while the checks ran.\n\n&lt;details&gt;",
     );
     expect(strip).not.toContain('\\"body\\"');
-    expect(strip).toContain(
-      "&lt;!-- infinitary-feedback v1 kind=bug version=0.8.6-alpha.23 --&gt;",
-    );
-    expect(strip).toContain("POST /repos/infinitary-labs/infinitary-apps/issues");
+    expect(strip).toContain("&lt;!-- heygm-feedback v1 kind=bug version=0.8.6-alpha.23 --&gt;");
+    expect(strip).toContain("POST /repos/tedsimonian/heygm/issues");
     expect(strip).toContain("It goes under your GitHub account octo-reader.");
   });
 
@@ -66,7 +64,7 @@ describe("a feedback write's strip", () => {
     const strip = writeAskStrip(
       ask(
         { kind: "idea", title: "Pin a card", commentOn: 412 },
-        "/repos/infinitary-labs/infinitary-apps/issues/412/comments",
+        "/repos/tedsimonian/heygm/issues/412/comments",
         { body: BODY },
       ),
     );

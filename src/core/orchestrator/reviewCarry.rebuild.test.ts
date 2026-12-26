@@ -393,7 +393,7 @@ describe("a placed task's pass across a rebuild (INF-8988)", () => {
           taskId: TASK,
           head: sameLines,
           on: neighbor,
-          branch: "infinitary/batch",
+          branch: "heygm/batch",
           members: [{ taskId: "other", head: "o3" }],
           at: 3,
           earlier: [
@@ -464,7 +464,7 @@ describe("the bases a task's readings measure from", () => {
           taskId: TASK,
           head: "c3",
           on: "b3",
-          branch: "infinitary/batch",
+          branch: "heygm/batch",
           members: [{ taskId: "other", head: "o1" }],
           at: 3,
           earlier: [
@@ -476,13 +476,13 @@ describe("the bases a task's readings measure from", () => {
           taskId: "other",
           head: "o1",
           on: "x9",
-          branch: "infinitary/batch",
+          branch: "heygm/batch",
           members: [],
           at: 2,
         },
       ],
       open: {
-        branch: "infinitary/batch",
+        branch: "heygm/batch",
         head: "ob",
         base: "m0",
         members: [{ taskId: "other", head: "o1" }],

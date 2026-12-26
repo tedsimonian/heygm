@@ -1,0 +1,14 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import Status from './Status.astro';
+
+const { status } = Astro.locals.starlightRoute.entry.data;
+const notes = {
+	works: 'You can use this now.',
+	testing: 'A first piece runs in our own tests. It is not in the app yet.',
+	planned: 'This page describes the design. It is not in the app yet.',
+};
+---
+
+<Default />
+{status && <p class="status-line"><Status is={status} /> {notes[status]}</p>}

@@ -16,7 +16,7 @@ import { unreadLook } from "./viewHello";
 // push and Update's question, for a view with the change and one without.
 
 const LINE =
-  "curl -fsSL https://example.invalid/infinitary.deb -o /tmp/i.deb && sudo apt install /tmp/i.deb";
+  "curl -fsSL https://example.invalid/heygm.deb -o /tmp/i.deb && sudo apt install /tmp/i.deb";
 const DEVICE_FIELDS = { packageOrder: true, packageLine: LINE, packageLineUbuntu: true } as const;
 const QUESTION_FIELDS = { line: LINE, lineUbuntu: true } as const;
 const WORKER = {

@@ -1,5 +1,5 @@
 /**
- * Settings a repository's own `.infinitary/settings.json` sets, read from
+ * Settings a repository's own `.heygm/settings.json` sets, read from
  * real git by the real reader into the real registry (INF-8221's approved
  * plan, its project-file-settings part; docs/project-files.md, "Settings").
  * The plan's rules, each checked over seeded sequences of commits, reads,
@@ -34,7 +34,7 @@ import type { CaptainMerge } from "./captainMerges";
 import { ProjectFileRules } from "./projectFileRules";
 import { projectFolderChanges } from "./readFolder";
 
-const SETTINGS = ".infinitary/settings.json";
+const SETTINGS = ".heygm/settings.json";
 const cleanups: (() => void)[] = [];
 afterEach(() => {
   for (const cleanup of cleanups.splice(0)) cleanup();
@@ -53,7 +53,7 @@ function git(dir: string, ...args: string[]): string {
  * clicked in it; `format` makes it in that object format instead of git's default.
  */
 function repository(id: string, format?: "sha256") {
-  const dir = scratchDir(`infinitary-file-settings-${id}-`);
+  const dir = scratchDir(`heygm-file-settings-${id}-`);
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
   git(dir, "init", "--initial-branch=main", ...(format ? [`--object-format=${format}`] : []));
   git(dir, "commit", "--allow-empty", "-m", "init");
@@ -109,7 +109,7 @@ type Repository = ReturnType<typeof repository>;
 function world(repos: Repository[]) {
   const db = freshDatabase();
   cleanups.push(() => db.close());
-  const registry = new RepoRegistry(db, scratchDir("infinitary-fleet-"));
+  const registry = new RepoRegistry(db, scratchDir("heygm-fleet-"));
   const [first, ...rest] = repos as [Repository, ...Repository[]];
   seedProject(db, { id: first.id, name: first.id, path: first.dir, rigor: "quick", key: "HAR" });
   const projectId = registry.projectOf(first.id)?.id as string;
@@ -186,10 +186,10 @@ describe("settings from a repository's own files", () => {
     repo.captainSquash({ scope: "The harbour tide tables.", rigor: "reviewed" });
     await read(repo);
     expect(() => registry.configure(repo.id, { rigor: "standard" })).toThrow(
-      ".infinitary/settings.json sets rigor for harbour",
+      ".heygm/settings.json sets rigor for harbour",
     );
     expect(() => registry.configure(repo.id, { scope: "Something else." })).toThrow(
-      ".infinitary/settings.json sets scope for harbour",
+      ".heygm/settings.json sets scope for harbour",
     );
     expect(view(repo).fileSettings).toMatchObject({
       commit: repo.head(),
@@ -228,8 +228,8 @@ describe("settings from a repository's own files", () => {
     await read(repo);
     const cleared = repo.head().slice(0, 7);
     expect(lines).toEqual([
-      `Project harbour · now uses the settings in its .infinitary/settings.json at ${set}.`,
-      `Project harbour · its .infinitary/settings.json at ${cleared} sets nothing now, so the project's own saved settings apply again.`,
+      `Project harbour · now uses the settings in its .heygm/settings.json at ${set}.`,
+      `Project harbour · its .heygm/settings.json at ${cleared} sets nothing now, so the project's own saved settings apply again.`,
     ]);
   });
 
@@ -319,7 +319,7 @@ describe("settings from a repository's own files", () => {
     repo.push({ rigor: "reviewed" });
     await read(repo);
     expect(lines).toEqual([
-      `Project harbour · its .infinitary/settings.json changed at ${changed} in a change you did not merge. Apply it in Settings → Projects.`,
+      `Project harbour · its .heygm/settings.json changed at ${changed} in a change you did not merge. Apply it in Settings → Projects.`,
     ]);
     expect(view(repo).fileSettings?.pending?.commit).toBe(repo.head());
     await reader.applySettings(repo.id, repo.head());
@@ -392,10 +392,10 @@ describe("settings from a repository's own files", () => {
       saved: { workingBranch: "release" },
     });
     expect(() => registry.configure(repo.id, { workingBranch: "main" })).toThrow(
-      ".infinitary/settings.json sets workingBranch for harbour",
+      ".heygm/settings.json sets workingBranch for harbour",
     );
     expect(() => registry.configure(repo.id, { workingBranch: null })).toThrow(
-      ".infinitary/settings.json sets workingBranch for harbour",
+      ".heygm/settings.json sets workingBranch for harbour",
     );
     // A form that sends the file's own value unchanged passes and leaves the app's beneath it.
     registry.configure(repo.id, { workingBranch: "staging", rigor: "standard" });

@@ -38,12 +38,12 @@ function home(): {
   vault: string;
   env: NodeJS.ProcessEnv;
 } {
-  const root = scratchDir("infinitary-claude-adopt-");
+  const root = scratchDir("heygm-claude-adopt-");
   const terminal = join(root, ".claude");
   mkdirSync(terminal, { mode: 0o700 });
-  const dir = join(root, ".claude-infinitary-adopt");
+  const dir = join(root, ".claude-heygm-adopt");
   mkdirSync(dir, { mode: 0o700 });
-  const vault = scratchDir("infinitary-claude-adopt-vault-");
+  const vault = scratchDir("heygm-claude-adopt-vault-");
   writeFileSync(join(vault, "claude-folder.json"), JSON.stringify({ version: 1, configDir: dir }));
   return { home: root, terminal, dir, vault, env: { ...ENV, HOME: root } };
 }

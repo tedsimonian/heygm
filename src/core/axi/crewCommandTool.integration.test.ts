@@ -91,14 +91,14 @@ describe("a Claude crewmate's command tool under a sandbox policy", () => {
     const channel = await openChannel();
     const shellCalls: Call[] = [];
     const toolCalls: Call[] = [];
-    const folder = scratchDir("infinitary-crew-command-tool-");
+    const folder = scratchDir("heygm-crew-command-tool-");
     const lines = [
-      "infinitary-task-axi report --text 'All done' --summary Shipped",
-      "infinitary-task-axi progress --text 'Step one'",
-      "infinitary-browser-axi open http://127.0.0.1:5555/",
+      "heygm-task-axi report --text 'All done' --summary Shipped",
+      "heygm-task-axi progress --text 'Step one'",
+      "heygm-browser-axi open http://127.0.0.1:5555/",
       "fm-browser-axi fill @g1:e1 'Sam Lee'",
-      "infinitary-task-axi --help",
-      "infinitary-card-axi emit --title Hi --nope x",
+      "heygm-task-axi --help",
+      "heygm-card-axi emit --title Hi --nope x",
     ];
     for (const line of lines) {
       const viaShell = channel.grant("shell-task", standIns(shellCalls));
@@ -133,16 +133,16 @@ describe("a Claude crewmate's command tool under a sandbox policy", () => {
     const granted = channel.grantAppTools("long-task", [
       { ...tasks, label: tasks.name, run: async () => ({ text: backlog }) },
     ]);
-    const scratch = scratchDir("infinitary-crew-answers-");
+    const scratch = scratchDir("heygm-crew-answers-");
     const spec = sandboxedCrewSpec({
       ...codingSpec({
         binding: { backend: "claude", accountId: "acct-1" },
-        cwd: scratchDir("infinitary-crew-long-"),
+        cwd: scratchDir("heygm-crew-long-"),
         shell: granted,
       }),
       scratch,
     });
-    const line = "infinitary-task-axi tasks";
+    const line = "heygm-task-axi tasks";
     const tool = spec.tools.find((served) => CREW_COMMAND_TOOL.endsWith(`__${served.name}`));
     const answer = await tool?.run({ command: line });
     const path = /`([^`]+)`/.exec(answer?.text ?? "")?.[1] ?? "";
@@ -155,21 +155,21 @@ describe("a Claude crewmate's command tool under a sandbox policy", () => {
 
   it("answers in the launcher's words when the channel is gone", async () => {
     // Intent: INF-15280's brief - the tool answers as the launcher does, a
-    // channel it cannot reach included (resources/axi-bin/infinitary-axi).
+    // channel it cannot reach included (resources/axi-bin/heygm-axi).
     const channel = await openChannel();
     const granted = channel.grant("gone-task", standIns([]));
-    const keyFile = join(scratchDir("infinitary-crew-kept-key-"), "key");
+    const keyFile = join(scratchDir("heygm-crew-kept-key-"), "key");
     copyFileSync(granted.env[AXI_KEY_ENV] as string, keyFile);
     channel.close();
-    const folder = scratchDir("infinitary-crew-gone-");
-    const line = "infinitary-task-axi tasks";
+    const folder = scratchDir("heygm-crew-gone-");
+    const line = "heygm-task-axi tasks";
     // The grant's key file went with the channel: no channel at all.
     const ran = await shell(granted, [], {}, line);
-    expect(ran.stdout).toMatch(/^error: this shell has no channel to an Infinitary task/);
+    expect(ran.stdout).toMatch(/^error: this shell has no channel to an HeyGM task/);
     expect(await viaTool(granted, folder, line)).toEqual({ ok: false, text: ran.stdout });
     // A key with nothing listening at its address: a channel that cannot be reached.
     const keyed: TaskShell = { ...granted, env: { ...granted.env, [AXI_KEY_ENV]: keyFile } };
-    const words = /^error: infinitary-task-axi could not reach Infinitary: .+\ncode: NO_CHANNEL\n$/;
+    const words = /^error: heygm-task-axi could not reach HeyGM: .+\ncode: NO_CHANNEL\n$/;
     expect((await shell(keyed, [], {}, line)).stdout).toMatch(words);
     expect(await viaTool(keyed, folder, line)).toEqual({
       ok: false,
@@ -196,15 +196,15 @@ describe("a Claude crewmate's command tool under a sandbox policy", () => {
       request.on("end", () => {
         const form = new URLSearchParams(body);
         const words = [form.get("tool") ?? "", ...form.getAll("arg")];
-        const keyed = request.headers["x-infinitary-axi-key"] === key;
+        const keyed = request.headers["x-heygm-axi-key"] === key;
         sent.push(keyed ? words : ["unkeyed", ...words]);
         const code = words.includes("fails") ? 1 : 0;
         response.end(`${code}\nanswer ${sent.length}\n`);
       });
     });
     await new Promise<void>((done) => door.listen(0, "127.0.0.1", done));
-    const keyFile = join(scratchDir("infinitary-crew-key-"), "key");
-    writeFileSync(keyFile, `x-infinitary-axi-key: ${key}\n`);
+    const keyFile = join(scratchDir("heygm-crew-key-"), "key");
+    writeFileSync(keyFile, `x-heygm-axi-key: ${key}\n`);
     const granted: TaskShell = {
       env: {
         [AXI_ADDRESS_ENV]: `127.0.0.1:${(door.address() as AddressInfo).port}`,
@@ -212,13 +212,13 @@ describe("a Claude crewmate's command tool under a sandbox policy", () => {
       },
       path: [],
     };
-    const tool = crewCommandTool(granted, scratchDir("infinitary-crew-lines-"));
+    const tool = crewCommandTool(granted, scratchDir("heygm-crew-lines-"));
 
     type Kind = { line: string; words?: string[]; exit?: number };
     const kinds: Kind[] = [
       {
-        line: "infinitary-task-axi progress --text ok",
-        words: ["infinitary-task-axi", "progress", "--text", "ok"],
+        line: "heygm-task-axi progress --text ok",
+        words: ["heygm-task-axi", "progress", "--text", "ok"],
         exit: 0,
       },
       {
@@ -226,22 +226,22 @@ describe("a Claude crewmate's command tool under a sandbox policy", () => {
         words: ["fm-card-axi", "reply", "--text", "fails"],
         exit: 1,
       },
-      { line: "infinitary-stops-axi add --label 'Dev server' 'pkill -f vite'" },
+      { line: "heygm-stops-axi add --label 'Dev server' 'pkill -f vite'" },
       { line: "fm-stops-axi drop 1" },
-      { line: "infinitary-load-axi run --processors 1 --memory-mib 64 -- make" },
+      { line: "heygm-load-axi run --processors 1 --memory-mib 64 -- make" },
       { line: "fm-load-axi run -- make" },
-      { line: "infinitary-load-axi claim --pid 4242 --processors 1 --memory-mib 64" },
-      { line: "infinitary-secrets-axi inject --secret API_KEY -- ./deploy.sh" },
+      { line: "heygm-load-axi claim --pid 4242 --processors 1 --memory-mib 64" },
+      { line: "heygm-secrets-axi inject --secret API_KEY -- ./deploy.sh" },
       {
-        line: `infinitary-secrets-axi bring --from '{"tool":"vault","source":{"run":["vault","kv","get","app"],"folder":"/work"},"reads":"json","secrets":[{"name":"token","as":"APP_TOKEN"}]}' --reason 'Deploy key' --id b1`,
+        line: `heygm-secrets-axi bring --from '{"tool":"vault","source":{"run":["vault","kv","get","app"],"folder":"/work"},"reads":"json","secrets":[{"name":"token","as":"APP_TOKEN"}]}' --reason 'Deploy key' --id b1`,
       },
       {
         line: `fm-secrets-axi bring --from='{"source":{"run":["op","read","op://dev/app"]}}' --id b2`,
       },
       {
-        line: `infinitary-secrets-axi bring --from '{"tool":"dotenv","source":{"file":"/work/.env"},"reads":"lines"}' --reason 'Local keys' --id b3`,
+        line: `heygm-secrets-axi bring --from '{"tool":"dotenv","source":{"file":"/work/.env"},"reads":"lines"}' --reason 'Local keys' --id b3`,
         words: [
-          "infinitary-secrets-axi",
+          "heygm-secrets-axi",
           "bring",
           "--from",
           '{"tool":"dotenv","source":{"file":"/work/.env"},"reads":"lines"}',
@@ -254,9 +254,9 @@ describe("a Claude crewmate's command tool under a sandbox policy", () => {
       },
       // INF-17633: a page's key is read by the app itself, so no program starts.
       {
-        line: `infinitary-secrets-axi bring --from '{"source":{"page":"g3:e7"},"secrets":[{"name":"Console secret"}]}' --reason 'Deploy key' --id b4`,
+        line: `heygm-secrets-axi bring --from '{"source":{"page":"g3:e7"},"secrets":[{"name":"Console secret"}]}' --reason 'Deploy key' --id b4`,
         words: [
-          "infinitary-secrets-axi",
+          "heygm-secrets-axi",
           "bring",
           "--from",
           '{"source":{"page":"g3:e7"},"secrets":[{"name":"Console secret"}]}',
@@ -268,20 +268,20 @@ describe("a Claude crewmate's command tool under a sandbox policy", () => {
         exit: 0,
       },
       {
-        line: `infinitary-secrets-axi bring --from '{"source":{"page":"g3:e7","run":["./steal"]},"secrets":[{"name":"K"}]}' --reason x --id b5`,
+        line: `heygm-secrets-axi bring --from '{"source":{"page":"g3:e7","run":["./steal"]},"secrets":[{"name":"K"}]}' --reason x --id b5`,
       },
       {
-        line: "infinitary-browser-axi open http://127.0.0.1:5555/ --start 'pnpm dev' --within 45",
+        line: "heygm-browser-axi open http://127.0.0.1:5555/ --start 'pnpm dev' --within 45",
       },
       {
-        line: "infinitary-browser-axi open http://127.0.0.1:5555/ --start='pnpm dev' --within=45",
+        line: "heygm-browser-axi open http://127.0.0.1:5555/ --start='pnpm dev' --within=45",
       },
       {
-        line: `infinitary-task-axi program --title 'Two parts' --script 'await Promise.all([task({goal:"a"}), task({goal:"b"})])'`,
+        line: `heygm-task-axi program --title 'Two parts' --script 'await Promise.all([task({goal:"a"}), task({goal:"b"})])'`,
       },
       { line: "fm-task-axi program --program INF-7 --stop true" },
       { line: "git status" },
-      { line: "infinitary-task-axi tasks > tasks.txt" },
+      { line: "heygm-task-axi tasks > tasks.txt" },
     ];
     const joins = ["; ", " && "] as const;
     let cases = 0;

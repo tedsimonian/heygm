@@ -468,7 +468,7 @@ describe("GitHub reads", () => {
   it("sends only GET, to GitHub's API alone", async () => {
     const calls: { url: string; method: string }[] = [];
     const gh = gitHubReader({
-      repository: "infinitary-labs/infinitary-apps",
+      repository: "tedsimonian/heygm",
       token: "",
       fetchImpl: (async (url: string, init: { method: string }) => {
         calls.push({ url, method: init.method });
@@ -479,7 +479,7 @@ describe("GitHub reads", () => {
     await expect(gh.read("https://example.com/steal")).rejects.toThrow(/outside GitHub's API/);
     expect(calls).toEqual([
       {
-        url: "https://api.github.com/repos/infinitary-labs/infinitary-apps/issues/12",
+        url: "https://api.github.com/repos/tedsimonian/heygm/issues/12",
         method: "GET",
       },
     ]);
@@ -491,7 +491,7 @@ describe("GitHub reads", () => {
  * and network code. Run 51594637424 ended on Node's bare "fetch failed".
  */
 describe("Rule: a read is sent at most three times, again only after a network failure or a 5xx, and its error never holds the token", () => {
-  const PATH = "/repos/infinitary-labs/infinitary-apps/issues/12";
+  const PATH = "/repos/tedsimonian/heygm/issues/12";
   const thrown = (cause: Error) => () => {
     throw new TypeError("fetch failed", { cause });
   };
@@ -556,7 +556,7 @@ describe("Rule: a read is sent at most three times, again only after a network f
     for (const order of orders) {
       let sent = 0;
       const gh = gitHubReader({
-        repository: "infinitary-labs/infinitary-apps",
+        repository: "tedsimonian/heygm",
         token: FAKE_TOKENS.github,
         // A fourth request finds no answer here, and the count below refuses it.
         fetchImpl: (async () => ANSWERS[order[sent++]!]!.answer()) as unknown as typeof fetch,
@@ -677,7 +677,7 @@ describe("the act a digest answers", () => {
       return new Response(JSON.stringify(body), { status: 200 });
     };
     const gh = gitHubReader({
-      repository: "infinitary-labs/infinitary-apps",
+      repository: "tedsimonian/heygm",
       token: "",
       fetchImpl: fetchImpl as typeof fetch,
     });
@@ -824,7 +824,7 @@ describe("Rule: an agent's answer holding a token shape is refused before it is 
   });
 });
 
-const answeredBody = `${CREWMATE}\n\nThank you, @octo-reporter, for the question. The task list can be filtered by project from its filter menu, as [the docs](https://docs.getinfinitary.com/tasks/) describe.\n\n<!-- infinitary-triage v1 disposition=answered -->`;
+const answeredBody = `${CREWMATE}\n\nThank you, @octo-reporter, for the question. The task list can be filtered by project from its filter menu, as [the docs](https://docs.heygm.invalid/tasks/) describe.\n\n<!-- heygm-triage v1 disposition=answered -->`;
 const plainDraft = () => ({
   number: 412,
   kind: "issue",
@@ -1512,25 +1512,25 @@ describe("the issues the judge reads", () => {
 describe("the comparison with the local rounds", () => {
   const comments = [
     {
-      issue_url: "https://api.github.com/repos/infinitary-labs/infinitary-apps/issues/412",
+      issue_url: "https://api.github.com/repos/tedsimonian/heygm/issues/412",
       user: { login: "maintainer-1" },
       created_at: "2026-12-19T15:30:00Z",
       body: answeredBody,
     },
     {
-      issue_url: "https://api.github.com/repos/infinitary-labs/infinitary-apps/issues/412",
+      issue_url: "https://api.github.com/repos/tedsimonian/heygm/issues/412",
       user: { login: "octo-reporter" },
       created_at: "2026-12-19T15:40:00Z",
       body: `${CREWMATE}\n\ncopied line`,
     },
     {
-      issue_url: "https://api.github.com/repos/infinitary-labs/infinitary-apps/issues/415",
+      issue_url: "https://api.github.com/repos/tedsimonian/heygm/issues/415",
       user: { login: "maintainer-1" },
       created_at: "2026-12-19T15:31:00Z",
       body: `${CREWMATE}\n\nThank you for the report.`,
     },
     {
-      issue_url: "https://api.github.com/repos/infinitary-labs/infinitary-apps/issues/416",
+      issue_url: "https://api.github.com/repos/tedsimonian/heygm/issues/416",
       user: { login: "maintainer-1" },
       created_at: "2026-12-19T15:32:00Z",
       body: "Thanks, I will look at this myself.",

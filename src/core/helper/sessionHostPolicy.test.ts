@@ -81,11 +81,11 @@ describe("a computer's own policy on what its crewmates read", () => {
   });
 
   it("reads neither the home's kept set nor its own home folder under its own disablePersonalResources", async () => {
-    const own = scratchDir("infinitary-policy-computer-");
+    const own = scratchDir("heygm-policy-computer-");
     put(join(own, "AGENTS.md"), "The computer's own rule.\n");
     plantSkill(join(own, ".agents", "skills"), "computer-rivets");
     vi.stubEnv("HOME", own);
-    const home = scratchDir("infinitary-policy-home-");
+    const home = scratchDir("heygm-policy-home-");
     put(join(home, "AGENTS.md"), "The home's rule.\n");
     plantSkill(join(home, ".agents", "skills"), "home-rivets");
 
@@ -138,7 +138,7 @@ describe("a computer's own policy on what its crewmates read", () => {
   });
 
   it("lists no working-copy skill under its own disableRepositorySkills, or the home's, and still loads AGENTS.md", async () => {
-    vi.stubEnv("HOME", scratchDir("infinitary-policy-computer-"));
+    vi.stubEnv("HOME", scratchDir("heygm-policy-computer-"));
     let policy: EffectivePolicy = NO_POLICY;
     const at = await placed({ policy: () => policy });
     await open(at);
@@ -180,7 +180,7 @@ describe("a computer's own policy on a session's approval and runbooks", () => {
   const REVIEW = { environment: [], allow: [], soft_deny: [], hard_deny: ["Never push to main"] };
 
   it("opens a Claude crewmate under its own Automatic review when the home sends no approval, and keeps a stricter mode the home sent", async () => {
-    vi.stubEnv("HOME", scratchDir("infinitary-policy-computer-"));
+    vi.stubEnv("HOME", scratchDir("heygm-policy-computer-"));
     const claude = await scriptedClaudeWorld();
     let policy: EffectivePolicy = {
       ...NO_POLICY,
@@ -208,7 +208,7 @@ describe("a computer's own policy on a session's approval and runbooks", () => {
   });
 
   it("refuses a crewmate on another model, at its open and at each prompt, while its own policy keeps the crew outside Full access", async () => {
-    vi.stubEnv("HOME", scratchDir("infinitary-policy-computer-"));
+    vi.stubEnv("HOME", scratchDir("heygm-policy-computer-"));
     let policy: EffectivePolicy = { ...NO_POLICY, allowedApprovalModes: ["auto", "ask"] };
     const at = await placed({ policy: () => policy });
     const asked = api.requests.length;
@@ -229,7 +229,7 @@ describe("a computer's own policy on a session's approval and runbooks", () => {
 
   // INF-10838: a home with the action gate decides each call of a crewmate on any model.
   it("opens a crewmate on another model under its own stricter policy when the home decides its calls through the action gate", async () => {
-    vi.stubEnv("HOME", scratchDir("infinitary-policy-computer-"));
+    vi.stubEnv("HOME", scratchDir("heygm-policy-computer-"));
     const policy: EffectivePolicy = { ...NO_POLICY, allowedApprovalModes: ["ask"] };
     const at = await placed({ homeChanges: ["action-gate"], policy: () => policy });
     await open(at);
@@ -242,7 +242,7 @@ describe("a computer's own policy on a session's approval and runbooks", () => {
   });
 
   it("refuses a runbook the home served that its own policy keeps off, and opens with it once the lock is gone", async () => {
-    vi.stubEnv("HOME", scratchDir("infinitary-policy-computer-"));
+    vi.stubEnv("HOME", scratchDir("heygm-policy-computer-"));
     let policy: EffectivePolicy = { ...NO_POLICY, runbooks: { "team-deploys": false } };
     const at = await placed({ homeChanges: ["session-policy"], policy: () => policy });
     const runbooks = [
@@ -273,7 +273,7 @@ describe("a computer's own policy on a session's approval and runbooks", () => {
   });
 
   it("refuses the person's own runbook under its own disablePersonalResources", async () => {
-    vi.stubEnv("HOME", scratchDir("infinitary-policy-computer-"));
+    vi.stubEnv("HOME", scratchDir("heygm-policy-computer-"));
     const at = await placed({
       homeChanges: ["session-policy"],
       policy: () => ({ ...NO_POLICY, disablePersonalResources: true }),
@@ -286,7 +286,7 @@ describe("a computer's own policy on a session's approval and runbooks", () => {
   });
 
   it("refuses a home that names no runbooks while its own policy locks one off", async () => {
-    vi.stubEnv("HOME", scratchDir("infinitary-policy-computer-"));
+    vi.stubEnv("HOME", scratchDir("heygm-policy-computer-"));
     const at = await placed({
       policy: () => ({ ...NO_POLICY, runbooks: { "team-deploys": false } }),
     });

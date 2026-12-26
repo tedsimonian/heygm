@@ -57,7 +57,7 @@ export function probeViolations(probe: BaselineProbe): string[] {
     violations.push("node globals reachable from the page (nodeIntegration or sandbox off)");
   }
   if (!probe.bridgePresent) {
-    violations.push("window.infinitary bridge missing (preload or contextIsolation broken)");
+    violations.push("window.heygm bridge missing (preload or contextIsolation broken)");
   }
   return violations;
 }
@@ -74,7 +74,7 @@ export async function assertSecurityBaseline(win: BrowserWindow, isDev: boolean)
   const probe = (await win.webContents.executeJavaScript(
     `({
       nodeGlobalsAbsent: typeof process === "undefined" && typeof require === "undefined",
-      bridgePresent: typeof window.infinitary === "object" && window.infinitary !== null,
+      bridgePresent: typeof window.heygm === "object" && window.heygm !== null,
     })`,
   )) as BaselineProbe;
   const violations = probeViolations(probe);

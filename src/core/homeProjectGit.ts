@@ -32,8 +32,8 @@ export function openHomeProjectGit(app: HostAppInfo, paths: AppPaths, forgeSignI
   return openGitRoute({
     dir: paths.gitEndpointDir,
     helper: app.packaged
-      ? join(app.resourcesDir, "git-credential-infinitary")
-      : join(app.appDir, "resources", "git-credential-infinitary"),
+      ? join(app.resourcesDir, "git-credential-heygm")
+      : join(app.appDir, "resources", "git-credential-heygm"),
     signIns: forgeSignIns,
     packaged: app.packaged,
     resetHosts: () => forgeSignIns.gitHosts(),

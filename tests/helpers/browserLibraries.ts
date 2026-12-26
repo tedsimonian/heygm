@@ -131,7 +131,7 @@ export function missingFromSavedBundle(cacheDir: string, include: readonly strin
  */
 export function browserLibraries(): Plugin {
   return {
-    name: "infinitary:browser-libraries",
+    name: "heygm:browser-libraries",
     enforce: "post",
     async config(config) {
       const entries = config.optimizeDeps?.entries;

@@ -37,10 +37,10 @@ for (const fromHome of [false, true])
       "the home routes this approval to a window that reports macOS",
     );
     test.setTimeout(120_000);
-    const pro = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: "MacBook Pro" } });
+    const pro = await launchSecrets({ env: { HEYGM_DEVICE_NAME: "MacBook Pro" } });
     let air: LaunchedApp | undefined;
     try {
-      const homeView = () => pro.page.evaluate(() => window.infinitary.secrets.view());
+      const homeView = () => pro.page.evaluate(() => window.heygm.secrets.view());
       for (const label of [CALENDAR, UNTOUCHED]) {
         const keep = await pro.app.evaluate(async (_electron, label) => {
           const ref = label === "Planning calendar" ? "planning-calendar" : "release-calendar";
@@ -103,20 +103,18 @@ for (const fromHome of [false, true])
       }
       const savedBefore = (await homeView()).alwaysAllowed;
 
-      const invite = await pro.page.evaluate(() =>
-        window.infinitary.devices.invite({ kind: "mac" }),
-      );
-      air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
+      const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
+      air = await launchSecrets({ env: { HEYGM_DEVICE_NAME: AIR } });
       const page = air.page;
       await page.evaluate((link) => {
-        void window.infinitary.devices.join(link);
+        void window.heygm.devices.join(link);
       }, invite.link);
       await expect(page.locator("[data-remote-control]")).toHaveAttribute(
         "data-remote-control",
         "in-reach",
         { timeout: 30_000 },
       );
-      const paired = (await pro.page.evaluate(() => window.infinitary.devices.list())).find(
+      const paired = (await pro.page.evaluate(() => window.heygm.devices.list())).find(
         ({ name }) => name === AIR,
       );
       if (!paired) throw new Error("The home did not list the linked window");
@@ -138,7 +136,7 @@ for (const fromHome of [false, true])
       await expect(remove).toBeDisabled();
 
       await pro.page.evaluate(
-        (id) => window.infinitary.secrets.action({ kind: "ask-phone", paired: id }),
+        (id) => window.heygm.secrets.action({ kind: "ask-phone", paired: id }),
         paired.id,
       );
       const enroll = shownCard(pro.page, SECRET_DEVICE_WORDS.enrollTitle(AIR));

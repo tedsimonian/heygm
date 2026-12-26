@@ -1,0 +1,12 @@
+{
+  "name": "HeyGM",
+  "slug": "heygm",
+  "constant": "HEYGM",
+  "domain": "heygm.invalid",
+  "githubOwner": "tedsimonian",
+  "githubRepo": "heygm",
+  "maker": "HeyGM contributors",
+  "appleTeamId": "TEAMID0000",
+  "appleTeamIdOlder": "TEAMID0001",
+  "appStoreId": "0000000000"
+}

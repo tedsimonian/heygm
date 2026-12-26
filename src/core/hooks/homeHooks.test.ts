@@ -347,7 +347,7 @@ describe("a person's hook", () => {
     await hooks.change({ kind: "enabled", enabled: true });
     expect(hooks.runsFor(null)).toHaveLength(1);
     expect(hooks.setFiles().map((file) => file.path)).toEqual([
-      `.infinitary-hooks/${saved.approved[0]?.files[0]?.sha256}/guard.sh`,
+      `.heygm-hooks/${saved.approved[0]?.files[0]?.sha256}/guard.sh`,
     ]);
   });
 

@@ -112,7 +112,7 @@ async function pick({ page }: LaunchedApp, group: Locator, name: string, provide
  */
 async function keepFirstmateOnStandIn(page: Page): Promise<void> {
   await page.evaluate(() =>
-    window.infinitary.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
+    window.heygm.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
   );
 }
 
@@ -141,12 +141,12 @@ const spokenMessages = (userDataDir: string) =>
 test("a Grok subscription's Grok Voice is picked by keyboard after its test call, and ⌥⌘C holds a call with it", async () => {
   standIn = new VoiceStandIn();
   const url = await standIn.start();
-  const userDataDir = scratchDir("infinitary-live-voice-call-");
+  const userDataDir = scratchDir("heygm-live-voice-call-");
   seedAccountRegistry(userDataDir, [seedGrokSubscription(userDataDir)]);
   launched = await launchApp({
     userDataDir,
     withMockProvider: true,
-    env: { INFINITARY_LIVE_VOICE_GROK_URL: url },
+    env: { HEYGM_LIVE_VOICE_GROK_URL: url },
   });
   const app = launched;
   const { page } = app;
@@ -239,7 +239,7 @@ test("a Grok subscription's Grok Voice is picked by keyboard after its test call
 test("an OpenAI connection's voices are listed, and GPT-Live is picked by keyboard after its test call", async () => {
   standIn = new VoiceStandIn();
   await standIn.start();
-  const userDataDir = scratchDir("infinitary-live-voice-openai-");
+  const userDataDir = scratchDir("heygm-live-voice-openai-");
   // Its one text model is unchecked, and the Models part shows only with a
   // model to use, which the Grok sign-in brings.
   const grok = seedGrokSubscription(userDataDir);
@@ -258,7 +258,7 @@ test("an OpenAI connection's voices are listed, and GPT-Live is picked by keyboa
   launched = await launchApp({
     userDataDir,
     withMockProvider: true,
-    env: { INFINITARY_LIVE_VOICE_OPENAI_URL: standIn.openAi },
+    env: { HEYGM_LIVE_VOICE_OPENAI_URL: standIn.openAi },
   });
   const group = await openIntelligence(launched);
   await expect(choiceOf(group, "GPT-Live 1.2", "OpenAI")).toBeVisible();
@@ -275,7 +275,7 @@ test("an OpenAI connection's voices are listed, and GPT-Live is picked by keyboa
 // choices don't show up until the user signs in to the right providers. but
 // the selection UX doesn't even tell them what providers we can work with".
 test("Live voice lists every provider with no voice to pick, and a sign-in turned on with Settings open lists its voice", async () => {
-  const userDataDir = scratchDir("infinitary-live-voice-catalog-");
+  const userDataDir = scratchDir("heygm-live-voice-catalog-");
   // A Codex subscription, paused so the Models board stays empty, is the sign-in people
   // took for OpenAI's voices.
   seedAccountStore(userDataDir, CODEX_PROVIDER_ID, "acct-codex");
@@ -447,7 +447,7 @@ test("a whole call by keys: its words, mute, the card in front, the top bar and 
   standIn = new VoiceStandIn();
   const voice = standIn;
   const url = await voice.start();
-  const userDataDir = scratchDir("infinitary-call-look-");
+  const userDataDir = scratchDir("heygm-call-look-");
   seedAccountRegistry(userDataDir, [seedGrokSubscription(userDataDir)]);
   const db = openDatabase(userDataDir);
   try {
@@ -466,7 +466,7 @@ test("a whole call by keys: its words, mute, the card in front, the top bar and 
     userDataDir,
     withMockProvider: true,
     scenarios: [callAnswer],
-    env: { INFINITARY_LIVE_VOICE_GROK_URL: url },
+    env: { HEYGM_LIVE_VOICE_GROK_URL: url },
   });
   const { app, page, mockProvider } = launched;
   await keepFirstmateOnStandIn(page);
@@ -695,7 +695,7 @@ test("a call's turn is one round from its first sound to its answer, a request f
   standIn = new VoiceStandIn();
   const voice = standIn;
   const url = await voice.start();
-  const userDataDir = scratchDir("infinitary-call-finished-");
+  const userDataDir = scratchDir("heygm-call-finished-");
   seedAccountRegistry(userDataDir, [seedGrokSubscription(userDataDir)]);
   const db = openDatabase(userDataDir);
   try {
@@ -711,7 +711,7 @@ test("a call's turn is one round from its first sound to its answer, a request f
     userDataDir,
     withMockProvider: true,
     scenarios: [callFinished],
-    env: { INFINITARY_LIVE_VOICE_GROK_URL: url },
+    env: { HEYGM_LIVE_VOICE_GROK_URL: url },
   });
   const { app, page, mockProvider } = launched;
   await keepFirstmateOnStandIn(page);
@@ -830,7 +830,7 @@ test("a call ends when its window reloads or its page is killed, and the next Ca
   standIn = new VoiceStandIn();
   const voice = standIn;
   const url = await voice.start();
-  const userDataDir = scratchDir("infinitary-call-window-gone-");
+  const userDataDir = scratchDir("heygm-call-window-gone-");
   seedAccountRegistry(userDataDir, [seedGrokSubscription(userDataDir)]);
   const db = openDatabase(userDataDir);
   try {
@@ -845,7 +845,7 @@ test("a call ends when its window reloads or its page is killed, and the next Ca
   launched = await launchApp({
     userDataDir,
     withMockProvider: true,
-    env: { INFINITARY_LIVE_VOICE_GROK_URL: url },
+    env: { HEYGM_LIVE_VOICE_GROK_URL: url },
   });
   const { app, page } = launched;
   await keepFirstmateOnStandIn(page);
@@ -889,7 +889,7 @@ test("a call ends when its window reloads or its page is killed, and the next Ca
  */
 for (const version of ["0.1.30", "0.1.31-alpha.4"])
   test(`an installed ${version} offers calls`, async () => {
-    const userDataDir = scratchDir("infinitary-call-gate-");
+    const userDataDir = scratchDir("heygm-call-gate-");
     // Settings draws its Models card for a pin kept from before every choice was automatic, with no
     // sign-in: an installed build would ask a seeded one's real provider for its allowance.
     const db = openDatabase(userDataDir);
@@ -906,7 +906,7 @@ for (const version of ["0.1.30", "0.1.31-alpha.4"])
     const search = commandSearch(page);
     const liveVoice = page.locator('[data-slot-group="live-voice"]');
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.voice.callShown()))
+      .poll(() => page.evaluate(() => window.heygm.voice.callShown()))
       .toEqual({ shown: true });
     await expect(promptInput(page)).toBeVisible();
 
@@ -916,7 +916,7 @@ for (const version of ["0.1.30", "0.1.31-alpha.4"])
       await expect(liveVoice).toBeVisible();
       // Asked directly, past every surface, the call gets as far as the picked model. Its answer
       // also comes after the answer to any call the key started.
-      expect(await page.evaluate(() => window.infinitary.voice.callStart({}))).toEqual({
+      expect(await page.evaluate(() => window.heygm.voice.callStart({}))).toEqual({
         started: false,
         reason: "no-model",
       });

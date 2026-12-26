@@ -14,8 +14,8 @@ function follow(): void {
   if (following) return;
   following = true;
   try {
-    window.infinitary.cardLinks.onChange((view) => useCardLinksStore.setState({ view }));
-    void window.infinitary.cardLinks.get().then(
+    window.heygm.cardLinks.onChange((view) => useCardLinksStore.setState({ view }));
+    void window.heygm.cardLinks.get().then(
       (view) => useCardLinksStore.setState({ view }),
       () => {
         following = false;

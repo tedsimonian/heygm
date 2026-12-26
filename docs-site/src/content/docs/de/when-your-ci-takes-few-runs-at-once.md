@@ -1,14 +1,14 @@
 ---
 title: Wenn deine CI nur wenige Läufe zugleich schafft
-description: Begrenze die Überprüfungsläufe eines Projekts in seinen eigenen CI-Dateien auf das, was seine Runner schaffen, und so liest Infinitary einen Lauf, der in dieser Warteschlange wartet.
+description: Begrenze die Überprüfungsläufe eines Projekts in seinen eigenen CI-Dateien auf das, was seine Runner schaffen, und so liest HeyGM einen Lauf, der in dieser Warteschlange wartet.
 ---
 
 Jedes Crewmitglied, das einen Branch pusht, und jedes Bündel von Änderungen, die du genehmigt hast, startet einen Lauf der Überprüfungen deines Projekts.
 Hat deine CI nur wenige Runner, können sich diese Läufe stauen und sich gegenseitig bremsen.
-Infinitary setzt keine eigene Grenze: Die Grenze steht in den CI-Dateien deines Projekts, wo deine CI sie für alle durchsetzt, Menschen eingeschlossen.
+HeyGM setzt keine eigene Grenze: Die Grenze steht in den CI-Dateien deines Projekts, wo deine CI sie für alle durchsetzt, Menschen eingeschlossen.
 Diese Seite gibt dir die Zeilen für GitHub Actions, GitLab CI und Bitbucket Pipelines.
 
-## Wie Infinitary einen wartenden Lauf liest {#how-infinitary-reads-a-waiting-run}
+## Wie HeyGM einen wartenden Lauf liest {#how-heygm-reads-a-waiting-run}
 
 Ein Lauf, den deine CI zurückhält, bis ein anderer Lauf fertig ist, gilt als wartend in der Warteschlange seiner CI, nicht als laufend.
 Die Zeile der Überprüfungen in der Aufgabe, die Überprüfungen auf der Karte zum Zusammenführen, das Panel Bündel und das, was die Crew liest, sagen das alle, zusammen mit der Wartezeit, etwa „wartet seit 40 Min. in der Warteschlange seiner CI“.
@@ -24,7 +24,7 @@ Bündel bleiben unverändert: Sie bilden sich, laufen und werden zusammengeführ
 Füge dem Workflow, der deine Überprüfungen ausführt, einen `concurrency`-Block hinzu.
 Die erste Gruppe stoppt eine ersetzte Version desselben Branches: Pusht ein Crewmitglied erneut, wird der Lauf auf der älteren Version abgebrochen.
 Die zweite Gruppe, am Job, lässt jeweils einen schweren Lauf durch und lässt die anderen der Reihe nach warten.
-Bündel verwenden Branches, deren Namen mit `infinitary-batch/` beginnen, also bekommt ein Bündel einen eigenen Platz und wartet nie hinter dem Lauf einer Aufgabe.
+Bündel verwenden Branches, deren Namen mit `heygm-batch/` beginnen, also bekommt ein Bündel einen eigenen Platz und wartet nie hinter dem Lauf einer Aufgabe.
 
 ```yaml
 concurrency:
@@ -35,7 +35,7 @@ jobs:
   test:
     concurrency:
       # one heavy run at a time; the batch in its own place
-      group: heavy-${{ startsWith(github.head_ref || github.ref_name, 'infinitary-batch/') && 'batch' || 'other' }}
+      group: heavy-${{ startsWith(github.head_ref || github.ref_name, 'heygm-batch/') && 'batch' || 'other' }}
       queue: max
 ```
 
@@ -48,7 +48,7 @@ Diese Zeilen liefen genau so auf einem Test-Repository: Läufe in einer Gruppe w
 ### queue: max auf einer geteilten Gruppe behalten {#keep-queue-max-on-a-shared-group}
 
 Ohne `queue: max` lässt GitHub in einer Gruppe nur einen Lauf warten: Ein neuerer wartender Lauf bricht den älteren ab.
-Infinitary liest eine abgebrochene Überprüfung als fehlgeschlagen, also hält ein so abgebrochener Lauf eines Bündels dieses Bündel an, bis er erneut ausgeführt wird.
+HeyGM liest eine abgebrochene Überprüfung als fehlgeschlagen, also hält ein so abgebrochener Lauf eines Bündels dieses Bündel an, bis er erneut ausgeführt wird.
 
 ## GitLab CI {#gitlab-ci}
 
@@ -61,7 +61,7 @@ workflow:
   auto_cancel:
     on_new_commit: interruptible
   rules:
-    - if: $CI_COMMIT_BRANCH =~ /^infinitary-batch\//
+    - if: $CI_COMMIT_BRANCH =~ /^heygm-batch\//
       variables:
         RUN_PLACE: batch
     - when: always
@@ -80,7 +80,7 @@ Diese Zeilen folgen der Dokumentation von GitLab und liefen noch nicht auf einem
 ## Bitbucket Pipelines {#bitbucket-pipelines}
 
 Eine `concurrency-group` an einem Step lässt im ganzen Repository jeweils einen Step der Gruppe laufen, und die anderen warten.
-Gib den Steps auf `infinitary-batch/`-Branches eine eigene Gruppe.
+Gib den Steps auf `heygm-batch/`-Branches eine eigene Gruppe.
 
 ```yaml
 pipelines:
@@ -91,7 +91,7 @@ pipelines:
         script:
           - ./run-tests
   branches:
-    "infinitary-batch/**":
+    "heygm-batch/**":
       - step:
           name: Test
           concurrency-group: heavy-batch

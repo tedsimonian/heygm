@@ -29,7 +29,7 @@ runs:
       working-directory: Application Support/firstmate
       run: pnpm install --frozen-lockfile
       env:
-        NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
+        NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.HEYGM_NODE_HEADERS }}
     # A browser test file draws the window in the headless Chromium that
     # verify.yml's Browser tests job installs (docs/testing.md, "The browser
     # layer"). Without it Vitest stops before the file's first test, and the

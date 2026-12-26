@@ -22,7 +22,7 @@ import { ownerAlive } from "../helpers/runTempRoot.ts";
 export const RUNS_DIR = join("test-results", "runs");
 
 /** Carries the runner's run name to its workers, which load the config again. */
-const RUN_ENV = "INFINITARY_E2E_RUN";
+const RUN_ENV = "HEYGM_E2E_RUN";
 
 /** Finished runs kept beside the live ones; older ones are removed. */
 export const KEPT_RUNS = 10;

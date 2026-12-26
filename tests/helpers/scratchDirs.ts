@@ -19,11 +19,11 @@ import { recordScratchFolder } from "./runScratchFolders.ts";
 type Registry = { dirs: Set<string> };
 
 /** Set by the e2e global setup (tests/e2e/globalSetup.ts) to the run's root. */
-export const E2E_RUN_ROOT = "INFINITARY_E2E_RUN_ROOT";
+export const E2E_RUN_ROOT = "HEYGM_E2E_RUN_ROOT";
 
 // One registry per process, however many times a runner re-imports this
 // module, so exactly one exit handler is ever installed.
-const KEY = Symbol.for("infinitary.tests.scratchDirs");
+const KEY = Symbol.for("heygm.tests.scratchDirs");
 const holder = globalThis as { [KEY]?: Registry };
 const registry: Registry = holder[KEY] ?? install();
 

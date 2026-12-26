@@ -19,10 +19,10 @@ function usageLogs(row: number): unknown {
   return {
     resourceLogs: [
       {
-        resource: { attributes: [{ key: "service.name", value: { stringValue: "infinitary" } }] },
+        resource: { attributes: [{ key: "service.name", value: { stringValue: "heygm" } }] },
         scopeLogs: [
           {
-            scope: { name: "infinitary.usage-report", version: "1" },
+            scope: { name: "heygm.usage-report", version: "1" },
             logRecords: [
               {
                 timeUnixNano: `${1_796_770_000_000 + row}000000`,

@@ -47,8 +47,8 @@ function setup(profile: "fresh" | "legacy" = "legacy") {
   let cards = makeCards();
   let githubSignedIn = false;
   // This build's pictures beside its catalog, and where the host keeps its copies.
-  const picturesDir = scratchDir("infinitary-release-notes-pictures-");
-  const keptDir = join(scratchDir("infinitary-release-notes-kept-"), "release-notes", "cards");
+  const picturesDir = scratchDir("heygm-release-notes-pictures-");
+  const keptDir = join(scratchDir("heygm-release-notes-kept-"), "release-notes", "cards");
   let load: (version: string) => CatalogLoad = (version) => ({
     kind: "ok",
     catalog: catalogFor(version),
@@ -565,7 +565,7 @@ describe("hero pictures", () => {
 
 describe("the bundled catalog", () => {
   const write = (value: unknown) => {
-    const dir = scratchDir("infinitary-release-notes-");
+    const dir = scratchDir("heygm-release-notes-");
     mkdirSync(dir, { recursive: true });
     writeFileSync(
       join(dir, "release-notes.json"),
@@ -578,9 +578,7 @@ describe("the bundled catalog", () => {
     const dir = write(catalogFor("0.1.27"));
     expect(loadCatalog(dir, "0.1.27").kind).toBe("ok");
     expect(loadCatalog(dir, "0.1.28-alpha.10").kind).toBe("unavailable");
-    expect(loadCatalog(scratchDir("infinitary-release-notes-none-"), "0.1.27").kind).toBe(
-      "unavailable",
-    );
+    expect(loadCatalog(scratchDir("heygm-release-notes-none-"), "0.1.27").kind).toBe("unavailable");
     expect(
       loadCatalog(
         write({ schema: 1, unavailable: "A development build carries no release catalog." }),

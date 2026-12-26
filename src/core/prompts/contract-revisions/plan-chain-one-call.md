@@ -1,6 +1,6 @@
 # An approved plan's chain is filed in one call
 
-INF-7341's plan, part 1, which the captain approved with the words "this should be baked into the infinitary app logic, not written as direction".
+INF-7341's plan, part 1, which the captain approved with the words "this should be baked into the heygm app logic, not written as direction".
 Before it, the first mate filed an approved plan's pieces one create_task at a time and linked each step by hand, so a missed link or a wait on the wrong moment rested on the model following a sentence.
 
 What the first mate is now told:

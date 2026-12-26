@@ -57,7 +57,7 @@ describe("asTaskProgram", () => {
     const run = spawnSync(command.file, command.args, { encoding: "utf8" });
     expect(run.stdout).toBe(`two words|it's "quoted"|$HOME|*||`);
     expect(run.status).toBe(3);
-    const missing = asTaskProgram("infinitary-no-such-program", []);
+    const missing = asTaskProgram("heygm-no-such-program", []);
     expect(spawnSync(missing.file, missing.args, { stdio: "ignore" }).status).toBe(127);
   });
 
@@ -94,7 +94,7 @@ describe("asTaskProgram", () => {
       resetCrewGroups({
         kind: "on",
         crewFolder:
-          "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/infinitary.slice/infinitary-crew.slice",
+          "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/heygm.slice/heygm-crew.slice",
         systemdRun,
         runtimeDir: "/run/user/1000",
         oomPolicy: true,

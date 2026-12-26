@@ -64,16 +64,16 @@ describe("a phone's usage events reach Diagnostics through its computer", () => 
     });
     await new Promise<void>((resolve) => umami.listen(0, "127.0.0.1", resolve));
     const { port } = umami.address() as import("node:net").AddressInfo;
-    userDataDir = scratchDir("infinitary-core-phone-diagnostics-");
+    userDataDir = scratchDir("heygm-core-phone-diagnostics-");
     process.env.PI_OFFLINE = "1";
     // The runtime override a release build reads for its ids, read once at boot.
-    process.env.INFINITARY_UMAMI_HOST = `http://127.0.0.1:${port}`;
-    process.env.INFINITARY_UMAMI_WEBSITE_ID = "site-1";
+    process.env.HEYGM_UMAMI_HOST = `http://127.0.0.1:${port}`;
+    process.env.HEYGM_UMAMI_WEBSITE_ID = "site-1";
     try {
       core = await startCore(fakeHost(userDataDir).host);
     } finally {
-      delete process.env.INFINITARY_UMAMI_HOST;
-      delete process.env.INFINITARY_UMAMI_WEBSITE_ID;
+      delete process.env.HEYGM_UMAMI_HOST;
+      delete process.env.HEYGM_UMAMI_WEBSITE_ID;
     }
     ({ connection, at } = await serveConnection(core));
   }, 60_000);
@@ -104,7 +104,7 @@ describe("a phone's usage events reach Diagnostics through its computer", () => 
     expect(launch?.payload).toMatchObject({
       website: "site-1",
       hostname: "ios",
-      title: "Infinitary",
+      title: "HeyGM",
       name: "ios_launch",
       data: { device: "iphone", version: "0.1.0" },
     });
@@ -132,7 +132,7 @@ describe("a phone's usage events reach Diagnostics through its computer", () => 
 });
 
 // INF-4774's plan, approved by the captain: a paired phone gets the cards the
-// Mac's own notifications show, sealed under its own key through Infinitary's
+// Mac's own notifications show, sealed under its own key through HeyGM's
 // relay, quiet while this computer's window is in front, and nothing once the
 // phone is removed or leaves. The
 // relay is a stand-in on loopback; the phone opens what it was posted as
@@ -142,7 +142,7 @@ const LETTERS = JSON.parse(
   readFileSync(
     fileURLToPath(
       new URL(
-        "../../ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhonePushLetters.json",
+        "../../ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhonePushLetters.json",
         import.meta.url,
       ),
     ),
@@ -193,10 +193,10 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     });
     await new Promise<void>((resolve) => relay.listen(0, "127.0.0.1", resolve));
     const { port } = relay.address() as import("node:net").AddressInfo;
-    userDataDir = scratchDir("infinitary-core-phone-push-");
+    userDataDir = scratchDir("heygm-core-phone-push-");
     process.env.PI_OFFLINE = "1";
     relayUrl = `http://127.0.0.1:${port}/v1/push`;
-    process.env.INFINITARY_PUSH_RELAY_URL = relayUrl;
+    process.env.HEYGM_PUSH_RELAY_URL = relayUrl;
     const shell = fakeHost(userDataDir).host;
     try {
       // This computer cannot show notifications itself, as one with no
@@ -213,7 +213,7 @@ describe("a phone's cards reach it sealed through the push relay", () => {
         },
       });
     } finally {
-      delete process.env.INFINITARY_PUSH_RELAY_URL;
+      delete process.env.HEYGM_PUSH_RELAY_URL;
     }
     ({ connection, at } = await serveConnection(core));
   }, 60_000);
@@ -725,7 +725,7 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     await phone.close();
 
     // Copy the paired home's devices folder into a second data folder and boot a new core there.
-    const copiedDir = scratchDir("infinitary-core-phone-push-copy-");
+    const copiedDir = scratchDir("heygm-core-phone-push-copy-");
     cpSync(join(userDataDir, "devices"), join(copiedDir, "devices"), { recursive: true });
     const beforePosts = posted.length;
     const beforeReads = letterReads.length;
@@ -743,7 +743,7 @@ describe("a phone's cards reach it sealed through the push relay", () => {
       }
     };
     const copyShell = fakeHost(copiedDir).host;
-    process.env.INFINITARY_PUSH_RELAY_URL = relayUrl;
+    process.env.HEYGM_PUSH_RELAY_URL = relayUrl;
     let copiedCore: Core | undefined;
     let copiedConnection:
       | (ReturnType<typeof serveConnection> extends Promise<infer T> ? T : never)
@@ -754,7 +754,7 @@ describe("a phone's cards reach it sealed through the push relay", () => {
         notifications: { ...copyShell.notifications, supported: () => false, focused: () => false },
       });
     } finally {
-      delete process.env.INFINITARY_PUSH_RELAY_URL;
+      delete process.env.HEYGM_PUSH_RELAY_URL;
     }
     try {
       copiedConnection = await serveConnection(copiedCore);
@@ -941,9 +941,9 @@ describe("an Android phone's cards reach it sealed through the relay's FCM path"
 
   beforeAll(async () => {
     relay = await startPhonePushRelay();
-    userDataDir = scratchDir("infinitary-core-phone-push-fcm-");
+    userDataDir = scratchDir("heygm-core-phone-push-fcm-");
     process.env.PI_OFFLINE = "1";
-    process.env.INFINITARY_PUSH_RELAY_URL = relay.url;
+    process.env.HEYGM_PUSH_RELAY_URL = relay.url;
     const shell = fakeHost(userDataDir).host;
     try {
       core = await startCore({
@@ -951,7 +951,7 @@ describe("an Android phone's cards reach it sealed through the relay's FCM path"
         notifications: { ...shell.notifications, supported: () => false, focused: () => false },
       });
     } finally {
-      delete process.env.INFINITARY_PUSH_RELAY_URL;
+      delete process.env.HEYGM_PUSH_RELAY_URL;
     }
     ({ connection, at } = await serveConnection(core));
   }, 60_000);
@@ -1091,7 +1091,7 @@ describe("an Android phone's cards reach it sealed through the relay's FCM path"
 // What's new note, and turning every notification off was the only way to
 // stop it. The note goes up while the app starts, before any window is in
 // front, so both the computer's notifier and a paired phone's saw it as a
-// new card. The arrival of a note Infinitary writes from its own copy makes
+// new card. The arrival of a note HeyGM writes from its own copy makes
 // no notification on any surface, while a card arriving after it still does.
 
 /** The version `fakeHost` runs, and the one the profile last opened. */
@@ -1160,9 +1160,9 @@ function openedPush(key: string, raw: string) {
   return phonePushCardSchema.parse(JSON.parse(text));
 }
 
-describe("Infinitary's own notes on an update launch (#656)", () => {
+describe("HeyGM's own notes on an update launch (#656)", () => {
   const owned: { dirs: string[]; relay?: import("node:http").Server; core?: Core } = { dirs: [] };
-  const env = ["PI_OFFLINE", "INFINITARY_PUSH_RELAY_URL", "INFINITARY_RELEASE_NOTES_DIR"] as const;
+  const env = ["PI_OFFLINE", "HEYGM_PUSH_RELAY_URL", "HEYGM_RELEASE_NOTES_DIR"] as const;
   const saved = Object.fromEntries(env.map((name) => [name, process.env[name]]));
 
   afterEach(async () => {
@@ -1193,12 +1193,12 @@ describe("Infinitary's own notes on an update launch (#656)", () => {
     const relay = owned.relay;
     await new Promise<void>((resolve) => relay.listen(0, "127.0.0.1", resolve));
     const { port } = relay.address() as import("node:net").AddressInfo;
-    const userDataDir = scratchDir("infinitary-core-app-notes-");
-    const notesDir = scratchDir("infinitary-core-app-notes-catalog-");
+    const userDataDir = scratchDir("heygm-core-app-notes-");
+    const notesDir = scratchDir("heygm-core-app-notes-catalog-");
     owned.dirs.push(userDataDir, notesDir);
     writeFileSync(join(notesDir, "release-notes.json"), JSON.stringify(CATALOG));
     process.env.PI_OFFLINE = "1";
-    process.env.INFINITARY_PUSH_RELAY_URL = `http://127.0.0.1:${port}/v1/push`;
+    process.env.HEYGM_PUSH_RELAY_URL = `http://127.0.0.1:${port}/v1/push`;
     const pushes = {
       token: randomBytes(32).toString("hex"),
       environment: "development" as const,
@@ -1230,7 +1230,7 @@ describe("Infinitary's own notes on an update launch (#656)", () => {
     // The update: this launch runs 9.9.9 and carries its notes; Notifications
     // is on and no window is in front, as when the app starts.
     lastOpened(userDataDir);
-    process.env.INFINITARY_RELEASE_NOTES_DIR = notesDir;
+    process.env.HEYGM_RELEASE_NOTES_DIR = notesDir;
     const shell = fakeHost(userDataDir);
     const core = await startCore(shell.host);
     owned.core = core;

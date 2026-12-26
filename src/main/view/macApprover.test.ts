@@ -381,7 +381,7 @@ describe("a Mac that approves Secrets uses for another computer", () => {
   // secret uses asked for the system password once per use): one press in a
   // Mac window signs every row of a shared card it read ticked in one list,
   // under one Touch ID, and the home refuses the row it read unticked; a home
-  // whose build lists no `infinitary-secrets-decision/2` (an older one) gets
+  // whose build lists no `heygm-secrets-decision/2` (an older one) gets
   // one row per press, oldest ticked row first, as before.
   const sharedCard = async (w: ReturnType<typeof world>, round = 1) => {
     const cwd = realpathSync(scratchDir("mac-approver-rows-"));
@@ -862,7 +862,7 @@ function windowsHello() {
 }
 
 const PC = "Studio PC";
-const NAME = "Infinitary Secret Approvals";
+const NAME = "HeyGM Secret Approvals";
 /** The PC's window, reaching the home as the view's link does, with signed removals listed. */
 const pcApprover = (w: ReturnType<typeof world>, hello: WindowsHelloApi) => {
   const custody = disposableCustody();

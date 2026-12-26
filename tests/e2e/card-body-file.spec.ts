@@ -48,9 +48,9 @@ test("a crewmate emits a file snapshot and shows an edit only on its next explic
     // The first card comes after the first mate's turn, the crewmate's start
     // and its first turn: the 30 s other journeys give a crewmate's card.
     await expect(frame.locator("body")).toContainText(ORIGINAL_ANSWER, { timeout: 30_000 });
-    if (process.env.INFINITARY_TASK_EVIDENCE_DIR) {
+    if (process.env.HEYGM_TASK_EVIDENCE_DIR) {
       await page.screenshot({
-        path: join(process.env.INFINITARY_TASK_EVIDENCE_DIR, "file-card-before.png"),
+        path: join(process.env.HEYGM_TASK_EVIDENCE_DIR, "file-card-before.png"),
       });
     }
     const tasks = await readdir(join(userDataDir, "crewmates"));
@@ -82,12 +82,12 @@ test("a crewmate emits a file snapshot and shows an edit only on its next explic
     await expect(marks.bars).toHaveCount(2);
     expect(await readFile(path as string, "utf8")).toBe(FILE_CARD_REVISED);
     // Optional local evidence sink; never write task artifacts in the project.
-    if (process.env.INFINITARY_TASK_EVIDENCE_DIR) {
+    if (process.env.HEYGM_TASK_EVIDENCE_DIR) {
       await page.screenshot({
-        path: join(process.env.INFINITARY_TASK_EVIDENCE_DIR, "file-card-after.png"),
+        path: join(process.env.HEYGM_TASK_EVIDENCE_DIR, "file-card-after.png"),
       });
       await writeFile(
-        join(process.env.INFINITARY_TASK_EVIDENCE_DIR, "file-card-journey.txt"),
+        join(process.env.HEYGM_TASK_EVIDENCE_DIR, "file-card-journey.txt"),
         `Initial explicit emission: ${FILE_CARD_INITIAL}\nFile edited without emission: original snapshot remained visible.\nExplicit revision, same id: ${FILE_CARD_REVISED}\nOne card remained on stage.\n`,
       );
     }

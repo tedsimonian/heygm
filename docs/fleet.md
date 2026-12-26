@@ -60,7 +60,7 @@ A window on that computer itself shows its own folder picker in that pill's plac
 
 1. `look` reads the folder with git's read-only commands: its name, whether it is a git repository's top, its branch and its remotes, each address with any sign-in taken out.
    A folder with the origin of a project already on the list is answered as that project.
-2. `bundle` makes a git bundle there of every branch and tag and, as one commit on `refs/infinitary/folder-worktree`, the files git does not ignore that differ from the checkout: edited, staged, untracked and deleted ones.
+2. `bundle` makes a git bundle there of every branch and tag and, as one commit on `refs/heygm/folder-worktree`, the files git does not ignore that differ from the checkout: edited, staged, untracked and deleted ones.
    The bundle is made in a git folder of the app's own outside the folder, so nothing is written into it, its `.git` included (`bundleFolder`, `src/core/files/folderBundle.ts`).
    A folder without git becomes one commit on `main`, its `.gitignore` files followed.
    Ignored files, such as `.env`, stay there.
@@ -70,7 +70,7 @@ A window on that computer itself shows its own folder picker in that pill's plac
    A remote that is a folder path on that computer, absolute, relative or `file://`, names nothing at the home, so it is added as `<name>-on-<computer>` instead (`remotesForCopy`): such an origin never becomes the project's origin, the project starts with Local merge, and the setup card says so (`projectsSetupFolderOrigin`).
 5. The copy is then added as `adopt` adds a folder: under the projects folder's name for it, with Local merge when it has no origin.
 
-A computer out of reach, on a version without `folder-bundle`, or that refuses the folder answers in words that say what passes: add it once that computer is back in reach, update Infinitary there, or the reason the folder cannot be used, such as a folder that holds the app's own sign-ins or keys.
+A computer out of reach, on a version without `folder-bundle`, or that refuses the folder answers in words that say what passes: add it once that computer is back in reach, update HeyGM there, or the reason the folder cannot be used, such as a folder that holds the app's own sign-ins or keys.
 A step that fails removes the new folder.
 
 ## Adding a repository to a project
@@ -84,7 +84,7 @@ it ends the heading's line of a project of one and follows the last tab of a pro
 and its form opens in the page's one panel.
 A repository already added moves to another project with `project-move`, below.
 Delivery, autonomy, rigor, scope and Runs on stay with each repository, and the project's directions reach every repository in it.
-A repository's own `.infinitary/settings.json` may set its scope, standing rigor and Require pull request checks, over the app's saved values and for that repository alone (`docs/project-files.md`, "Settings").
+A repository's own `.heygm/settings.json` may set its scope, standing rigor and Require pull request checks, over the app's saved values and for that repository alone (`docs/project-files.md`, "Settings").
 A project of several has a name of its own,
 which the Name field in its page's Whole project tab and the first mate's `project-name` action change through `inf:projects:rename` (`RepoRegistry.renameProject`),
 with one feed line and operation;
@@ -125,7 +125,7 @@ The setup card names the folder and says it is linked where it is, with no fresh
 
 ## Choosing a task key
 
-A project's key prefixes every task key it mints, such as `INF` in `INF-12`, and it is chosen once, when the project is added (FI3-1787, step 4 of the Infinitary rename).
+A project's key prefixes every task key it mints, such as `INF` in `INF-12`, and it is chosen once, when the project is added (FI3-1787, step 4 of the HeyGM rename).
 Settings' Add project,
 one button that opens its choices in place,
 has an optional Task key field that the next folder,
@@ -217,7 +217,7 @@ Each repository's page in Settings → Projects has a Decision cards row under A
 It says who answers a crewmate's decision card in that repository: Ask me (`ask`), Recommend defaults (`recommend`) or Decide automatically (`choose`) (`src/shared/decisionCards.ts`).
 Every repository reads Ask me until a person picks another value: the `repos.decision_cards` column is null on every existing row, and an unknown or missing value reads `ask`.
 The personal workspace has no row and always asks; so does a task with no repository, which covers lessons, since they run in the personal workspace.
-Only Settings and `app_change` project-settings on the captain's exact words or an Apply on its change card write the value; a repository's `.infinitary/settings.json` never sets it (`docs/project-files.md`).
+Only Settings and `app_change` project-settings on the captain's exact words or an Apply on its change card write the value; a repository's `.heygm/settings.json` never sets it (`docs/project-files.md`).
 
 A task can override its repository with its own value, kept in `shape.policies.decisionCards` and set by `update_task decision_cards` on the captain's words; `project` clears it.
 It is not a merge policy: it moves no policy revision and applies to an answer task as well as work (`decisionCardsFor`).

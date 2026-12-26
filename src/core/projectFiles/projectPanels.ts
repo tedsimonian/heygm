@@ -24,7 +24,7 @@ import type { ProjectRunbookCards } from "./projectRunbooks";
 import { runbookTreeAt, runbookTreeChanges, writeRunbookTree } from "./runbookFolders";
 
 /**
- * Panels from a repository's own `.infinitary/panels/` folder
+ * Panels from a repository's own `.heygm/panels/` folder
  * (docs/project-files.md, "Panels"; INF-14675's approved plan, part 2). The
  * one writer of their saved switches, grants and kept copies, under
  * `<userData>/project-panels/`.

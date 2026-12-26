@@ -10,7 +10,7 @@ import { SECRET_REQUEST_LIFETIME_MS } from "./requests";
 
 // Intent: INF-15946's plan, part 1, from the captain's ask for "a setting that
 // makes a secret never ask the user for approval (always allow for any usage
-// from within infinitary). this is often useful for non-critical api keys
+// from within heygm). this is often useful for non-critical api keys
 // that's well protected by usage caps etc on the provider side". Each kept
 // secret is at Asks you or Always allowed; Always allowed is turned on in
 // Settings or with Add secret under fresh confirmation, outranks an Ask,

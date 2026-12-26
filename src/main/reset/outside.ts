@@ -16,7 +16,7 @@ import { dirname, join } from "node:path";
 import { promisify } from "node:util";
 import { SKILL_TEXT } from "@core/axi/skillText";
 import { hostEnv } from "@core/hostEnv";
-import { INFINITARY_COMMAND } from "@core/integrations/commandWords";
+import { HEYGM_COMMAND } from "@core/integrations/commandWords";
 import { removeAll } from "@core/removeWhole";
 import type { CustodySlot, SecretCustody } from "@core/secrets/custody";
 import { appIdOf, runLabelOf, workLabels } from "@shared/codeNames";
@@ -195,8 +195,8 @@ export function ownCommand(app: {
   resourcesDir: string;
 }): string {
   return app.packaged
-    ? join(app.resourcesDir, "axi-bin", INFINITARY_COMMAND)
-    : join(app.appDir, "resources", "axi-bin", INFINITARY_COMMAND);
+    ? join(app.resourcesDir, "axi-bin", HEYGM_COMMAND)
+    : join(app.appDir, "resources", "axi-bin", HEYGM_COMMAND);
 }
 
 /** Where Settings' one-click link to the command goes (`Inbox.link`). */
@@ -219,7 +219,7 @@ export function clearCommandLink(input: {
   linkDir?: string;
 }): boolean {
   let cleared = true;
-  const link = join(input.linkDir ?? COMMAND_LINK_DIR, INFINITARY_COMMAND);
+  const link = join(input.linkDir ?? COMMAND_LINK_DIR, HEYGM_COMMAND);
   try {
     if (lstatSync(link).isSymbolicLink() && readlinkSync(link) === input.command) rmSync(link);
   } catch (error) {
@@ -227,7 +227,7 @@ export function clearCommandLink(input: {
   }
   if (anotherFlavorBeside(input.flavor, input.dataDir)) return cleared;
   // i18n-exempt: Claude's own folder names
-  const skillDir = join(input.homeDir, ".claude", "skills", INFINITARY_COMMAND);
+  const skillDir = join(input.homeDir, ".claude", "skills", HEYGM_COMMAND);
   const skill = join(skillDir, "SKILL.md");
   try {
     if (readFileSync(skill, "utf8") === SKILL_TEXT) {

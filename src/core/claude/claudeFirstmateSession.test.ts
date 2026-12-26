@@ -101,7 +101,7 @@ function seat(
     otherFolders?: string[];
   } = {},
 ): Seat {
-  const dir = scratchDir("infinitary-claude-seat-");
+  const dir = scratchDir("heygm-claude-seat-");
   const claudeDir = join(dir, "firstmate", "claude");
   const store = new SessionRecordStore(claudeDir);
   stores.push(store);
@@ -137,7 +137,7 @@ function seat(
       env: () => ({
         PATH: "/usr/bin",
         HOME: dir,
-        INFINITARY_CLAUDE_CLI: "/nonexistent/claude",
+        HEYGM_CLAUDE_CLI: "/nonexistent/claude",
         ...options.env,
       }),
       checkClient: async () =>
@@ -198,7 +198,7 @@ const say = {
     parent_tool_use_id: null,
   }),
   messageStart: { type: "stream_event", event: { type: "message_start" } },
-  toolUse: (id: string, name = "mcp__infinitary__crew_status") => ({
+  toolUse: (id: string, name = "mcp__heygm__crew_status") => ({
     type: "assistant",
     parent_tool_use_id: null,
     message: { content: [{ type: "tool_use", id, name, input: {} }] },
@@ -291,7 +291,7 @@ describe("the Claude seat's options (the contract test)", () => {
     const options = s.harness().options;
     // The account's own login folder, nothing ambient, plus the idle signal.
     expect(options.env?.CLAUDE_CONFIG_DIR).toBe(s.configDir);
-    expect(options.env?.CLAUDE_CODE_ENTRYPOINT).toBe("infinitary");
+    expect(options.env?.CLAUDE_CODE_ENTRYPOINT).toBe("heygm");
     expect(options.env?.ANTHROPIC_API_KEY).toBeUndefined();
     expect(options.env?.CLAUDE_CODE_OAUTH_TOKEN).toBeUndefined();
     expect(options.env?.ANTHROPIC_BASE_URL).toBeUndefined();
@@ -597,7 +597,7 @@ describe("the Claude seat's attachment", () => {
   });
 
   it("resumes a conversation that last ran on another Claude account, carrying its transcript here", async () => {
-    const other = scratchDir("infinitary-claude-other-account-");
+    const other = scratchDir("heygm-claude-other-account-");
     const s = seat({ onInput: answering(), otherFolders: [other] });
     const id = "11111111-2222-4333-8444-555555555555";
     clientWrites({ configDir: other }, id, [
@@ -627,8 +627,8 @@ describe("the Claude seat's attachment", () => {
   // Each folder a conversation left keeps a frozen copy, so the copy written
   // last is the conversation; resuming any other loses every turn since.
   it("carries the copy written last, wherever it is, over frozen copies of the folders it left", async () => {
-    const terminal = scratchDir("infinitary-claude-terminal-");
-    const first = scratchDir("infinitary-claude-first-account-");
+    const terminal = scratchDir("heygm-claude-terminal-");
+    const first = scratchDir("heygm-claude-first-account-");
     const s = seat({ onInput: answering(), otherFolders: [terminal, first] });
     const id = "11111111-2222-4333-8444-666666666666";
     const at = (folder: string) =>

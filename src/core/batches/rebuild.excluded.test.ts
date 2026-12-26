@@ -54,7 +54,7 @@ async function excluded(
 ) {
   const at = host();
   prepare?.(at);
-  const branch = "infinitary-batch/meter";
+  const branch = "heygm-batch/meter";
   const approved = (candidate: BatchChange) => ({ ...candidate, approval: candidate.taskId });
   const parent = approved(change(at, PARSER));
   const blocked = approved(

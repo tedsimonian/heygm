@@ -5,7 +5,7 @@ import type { AuthorCarefulRecord } from "@shared/mergeReview";
 /**
  * no-mistakes' signature line and v1 pipeline attestation on a Careful task's
  * github.com pull request (INF-1793, the captain's plan: "it's my intended design
- * to have infinitary's careful rigor be counted as no-mistakes in those PR
+ * to have heygm's careful rigor be counted as no-mistakes in those PR
  * enforcements"). The markers are no-mistakes' own, byte for byte, from its
  * `internal/pipeline/steps/prsummary.go`; its `require-no-mistakes` check reads
  * only `head_sha` and each step's `step` and `status`, so `producer` is ignored there.
@@ -30,7 +30,7 @@ export function pipelineAttestationSection(
   const attestation = {
     head_sha: head,
     steps: ["review", "test", "document"].map((step) => ({ step, status: "completed" })),
-    producer: "infinitary",
+    producer: "heygm",
     ...(validation?.verdict
       ? {
           live_validation: {
@@ -58,13 +58,13 @@ const isCount = (value: unknown): value is number =>
   typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
 
 /**
- * The Infinitary Careful record in someone else's pull request description,
+ * The HeyGM Careful record in someone else's pull request description,
  * read the way the project check `scripts/careful-review-check.mjs` reads it:
  * the signature, then the first record, which must parse, name `producer`
- * infinitary, a 40-character head and its live validation's verdict and
+ * heygm, a 40-character head and its live validation's verdict and
  * counts, and mark review, test and document completed, a later entry for a
  * step replacing an earlier one. Only those typed fields are kept, and the
- * verdict only when it is one Infinitary writes, since it is the author's text.
+ * verdict only when it is one HeyGM writes, since it is the author's text.
  * Undefined for any other description, another tool's record included.
  */
 export function readPipelineAttestation(description: string): AuthorCarefulRecord | undefined {
@@ -87,8 +87,7 @@ export function readPipelineAttestation(description: string): AuthorCarefulRecor
     producer,
     live_validation: live,
   } = record as Record<string, unknown>;
-  if (producer !== "infinitary" || typeof head !== "string" || !FULL_COMMIT.test(head))
-    return undefined;
+  if (producer !== "heygm" || typeof head !== "string" || !FULL_COMMIT.test(head)) return undefined;
   if (!Array.isArray(steps) || !live || typeof live !== "object") return undefined;
   const statuses = new Map<string, unknown>();
   for (const item of steps) {

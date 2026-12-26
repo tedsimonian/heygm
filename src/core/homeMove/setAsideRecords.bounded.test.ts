@@ -116,7 +116,7 @@ function databaseTexts(dir: string): Record<string, string> {
 
 /** One computer with a first mate's record and a task's folder set aside at `place`, and the Claude client's files for both. */
 function computer(place: string) {
-  const root = scratchDir("infinitary-set-aside-record-");
+  const root = scratchDir("heygm-set-aside-record-");
   const homeData = join(root, "userData");
   const terminal = join(root, ".claude");
   const aside = join(homeData, "moved-away", place);
@@ -135,7 +135,7 @@ function computer(place: string) {
   const firstmateClient = {
     "the client's transcript": put(`${client(terminal, SESSION)}.jsonl`, LINES),
     "the client's transcript in an account's folder": put(
-      `${client(join(root, ".claude-infinitary-ada"), SESSION)}.jsonl`,
+      `${client(join(root, ".claude-heygm-ada"), SESSION)}.jsonl`,
       LINES,
     ),
     "an output the client saved": put(

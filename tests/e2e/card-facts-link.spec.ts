@@ -59,7 +59,7 @@ function mergeCard(): Card {
 }
 
 test("a press on the fact strip's pull request link opens it though the strip refreshes under it", async () => {
-  const userDataDir = scratchDir("infinitary-card-facts-link-");
+  const userDataDir = scratchDir("heygm-card-facts-link-");
   // Checks that ran for 14 minutes, read 93 s ago (INF-587).
   const delivery = {
     mode: "direct-pr" as const,
@@ -197,7 +197,7 @@ test("a press on the fact strip's pull request link opens it though the strip re
       );
     // The host's refresh: the card list with the strip's checks read a
     // minute later, pushed while the button is down.
-    const cards = await page.evaluate(() => window.infinitary.cards.list());
+    const cards = await page.evaluate(() => window.heygm.cards.list());
     const refreshed = cards.map((card) =>
       card.id === "card-meter-fix"
         ? {

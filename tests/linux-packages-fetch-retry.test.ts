@@ -19,8 +19,8 @@ type Step = {
 };
 type Workflow = { jobs: Record<string, { steps?: Step[] }> };
 
-const linuxPackages = loadYamlFile(".github/workflows/linux-packages.yml") as Workflow;
-const release = loadYamlFile(".github/workflows/release.yml") as Workflow;
+const linuxPackages = loadYamlFile(".github/upstream-workflows/linux-packages.yml") as Workflow;
+const release = loadYamlFile(".github/upstream-workflows/release.yml") as Workflow;
 
 const FETCHERS = [
   {

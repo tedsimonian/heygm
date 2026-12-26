@@ -29,9 +29,9 @@ async function run(dataDir: string, args: string[], held: Partial<CliContext> = 
       move: null,
       retired: false,
     },
-    launcher: { executable: "/usr/bin/infinitary", args: [] },
+    launcher: { executable: "/usr/bin/heygm", args: [] },
     serviceManager: null,
-    homeDir: scratchDir("infinitary-cli-yes-user-"),
+    homeDir: scratchDir("heygm-cli-yes-user-"),
     backgroundEnv: {},
     env: {},
     stdin: new PassThrough(),
@@ -46,14 +46,14 @@ async function run(dataDir: string, args: string[], held: Partial<CliContext> = 
  * Review INF-4743 of INF-4260's piece 10: a Windows PC's work runs as a
  * Task Scheduler task that starts `work run` every minute whatever its
  * folder holds, where launchd and systemd start it only while a home is
- * joined. After a removal whose `schtasks /Delete` failed, Infinitary
+ * joined. After a removal whose `schtasks /Delete` failed, HeyGM
  * started every minute for as long as the person was signed in. A run that
  * finds no home joined takes its task away. schtasks is a stand-in that
  * writes down what it was asked: no test registers a task.
  */
 describe("the work's run on a Windows PC with no home joined", () => {
   it("takes its own Task Scheduler task away and ends", async () => {
-    const dataDir = join(scratchDir("infinitary-cli-work-"), "work");
+    const dataDir = join(scratchDir("heygm-cli-work-"), "work");
     mkdirSync(dataDir, { recursive: true, mode: 0o700 });
     const asked: string[][] = [];
     const out = new PassThrough();
@@ -68,7 +68,7 @@ describe("the work's run on a Windows PC with no home joined", () => {
         move: null,
         retired: false,
       },
-      launcher: { executable: "C:\\Programs\\Infinitary\\Infinitary.exe", args: [] },
+      launcher: { executable: "C:\\Programs\\HeyGM\\HeyGM.exe", args: [] },
       serviceManager: {
         account: "DESKTOP-7Q2\\ada",
         schtasks: async (args) => {
@@ -76,7 +76,7 @@ describe("the work's run on a Windows PC with no home joined", () => {
           return { ok: true, output: "SUCCESS" };
         },
       },
-      homeDir: scratchDir("infinitary-cli-work-user-"),
+      homeDir: scratchDir("heygm-cli-work-user-"),
       backgroundEnv: {},
       env: {},
       stdin: new PassThrough(),
@@ -96,7 +96,7 @@ describe("the work's run on a Windows PC with no home joined", () => {
  */
 describe("a run that finishes a removal", () => {
   it("lets go of its own folder before it deletes any of it, and deletes all of it", async () => {
-    const dataDir = join(scratchDir("infinitary-cli-removed-"), "work");
+    const dataDir = join(scratchDir("heygm-cli-removed-"), "work");
     const crashFiles = join(dataDir, "chromium", "Crashpad");
     mkdirSync(crashFiles, { recursive: true, mode: 0o700 });
     mkdirSync(join(dataDir, "accounts"));
@@ -125,7 +125,7 @@ describe("a run that finishes a removal", () => {
  */
 describe("answering the yes at this computer from a terminal", () => {
   async function computer(crew: boolean) {
-    const dataDir = join(scratchDir("infinitary-cli-yes-"), "work");
+    const dataDir = join(scratchDir("heygm-cli-yes-"), "work");
     mkdirSync(dataDir, { recursive: true, mode: 0o700 });
     const yes = createLocalYes({
       folder: dataDir,
@@ -177,7 +177,7 @@ describe("answering the yes at this computer from a terminal", () => {
     yes.gate({ deviceId: "home-key", device: "Office Mac", kind: "session" });
     yes.gate(update);
 
-    const asks = "Office Mac asks for a yes here: Update Infinitary here from 0.8.18 to 0.8.19.";
+    const asks = "Office Mac asks for a yes here: Update HeyGM here from 0.8.18 to 0.8.19.";
     const plain = await run(dataDir, ["allow"]);
     expect(plain.code).toBe(0);
     expect(plain.text.split("\n")).toEqual([
@@ -196,7 +196,7 @@ describe("answering the yes at this computer from a terminal", () => {
 
     expect(await run(dataDir, ["allow", "--update", "Office Mac"])).toEqual({
       code: 0,
-      text: "Allowed Office Mac to update Infinitary here from 0.8.18 to 0.8.19, this once.\n",
+      text: "Allowed Office Mac to update HeyGM here from 0.8.18 to 0.8.19, this once.\n",
     });
     expect(yes.gate(update)).toEqual({ allowed: true });
     expect(yes.gate(update)).toMatchObject({ allowed: false });
@@ -213,7 +213,7 @@ describe("answering the yes at this computer from a terminal", () => {
   });
 
   it("says so when no work runs here", async () => {
-    const dataDir = join(scratchDir("infinitary-cli-yes-"), "work");
+    const dataDir = join(scratchDir("heygm-cli-yes-"), "work");
     mkdirSync(dataDir, { recursive: true, mode: 0o700 });
     expect(await run(dataDir, ["allow"])).toEqual({
       code: 1,

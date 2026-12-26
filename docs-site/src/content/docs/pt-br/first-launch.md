@@ -1,15 +1,15 @@
 ---
 title: Primeira abertura
-description: O que o Infinitary mostra na primeira vez que você o abre, como escolher onde seu imediato mora, como conectar uma assinatura e como adicionar seu primeiro projeto.
+description: O que o HeyGM mostra na primeira vez que você o abre, como escolher onde seu imediato mora, como conectar uma assinatura e como adicionar seu primeiro projeto.
 ---
 
 Antes de começar, confira [do que você precisa](/pt-br/install/).
-Esta página mostra a primeira vez que você abre o Infinitary e o que muda depois disso.
+Esta página mostra a primeira vez que você abre o HeyGM e o que muda depois disso.
 
 ## O que a janela mostra {#what-the-window-shows}
 
-Na primeira vez que você abre o Infinitary, seu imediato recebe você no meio da janela.
-Abaixo dele aparece **Bem-vindo a bordo do Infinitary, capitão**, com uma fala do seu imediato:
+Na primeira vez que você abre o HeyGM, seu imediato recebe você no meio da janela.
+Abaixo dele aparece **Bem-vindo a bordo do HeyGM, capitão**, com uma fala do seu imediato:
 
 > Sou seu imediato.
 > Vou ajudar você a comandar o resto da tripulação.
@@ -71,7 +71,7 @@ Aparece um botão para cada provedor que seu imediato pode usar: Codex, Grok, Cl
 3. Aguarde enquanto a janela diz que está conectando.
    Quando a assinatura consegue responder, a tela de boas-vindas desaparece e a caixa de mensagem se abre.
 
-Se você usa o Claude, o Infinitary usa o Claude Code que você instalou no computador onde seu imediato mora.
+Se você usa o Claude, o HeyGM usa o Claude Code que você instalou no computador onde seu imediato mora.
 Sem ele, o botão do Claude diz para instalar o Claude Code primeiro.
 
 Se uma assinatura estiver conectada mas ainda não conseguir responder, a janela mostra **Configure seu imediato neste computador**, abre em Este computador e diz o que ainda falta.
@@ -86,21 +86,21 @@ A janela mostra **Me configure em outro computador**.
    Os computadores da mesma rede aparecem em **Nesta rede**, para você escolher um.
 2. Pressione **Continuar**.
 
-Então o Infinitary configura seu imediato lá, um passo de cada vez, abaixo de “Configurando seu imediato em” seguido do nome daquele computador:
+Então o HeyGM configura seu imediato lá, um passo de cada vez, abaixo de “Configurando seu imediato em” seguido do nome daquele computador:
 
 1. **Ler a chave SSH dele**: mostra a linha da chave do computador e pede que você a confirme antes de fazer login.
 2. **Entrar com sua chave SSH**: se o computador não aceitar sua chave, pede uma vez a senha daquela conta.
 3. **Verificar o sistema dele**.
-4. **Enviar o Infinitary**.
+4. **Enviar o HeyGM**.
 5. **Iniciar seu imediato lá**, para que ele inicie de novo depois de cada reinicialização.
 6. **Conectar daqui**.
 7. **Conectar uma assinatura para ele**.
 
 Cada passo concluído diz o que encontrou.
 Se um passo parar, ele diz o que o fez parar e o que tentar, com **Pedir de novo**, **Configurar com comandos** e **Voltar**.
-Se o Infinitary já roda lá, ele oferece **Conectar a ele**.
-Quando um computador Linux faz você entrar como root, o Infinitary oferece uma conta comum chamada `infinitary` para o seu imediato, já que ele não roda como root.
-**Cancelar** para no próximo passo; se seu imediato ainda não tiver iniciado lá, a cópia do Infinitary que foi enviada é apagada.
+Se o HeyGM já roda lá, ele oferece **Conectar a ele**.
+Quando um computador Linux faz você entrar como root, o HeyGM oferece uma conta comum chamada `heygm` para o seu imediato, já que ele não roda como root.
+**Cancelar** para no próximo passo; se seu imediato ainda não tiver iniciado lá, a cópia do HeyGM que foi enviada é apagada.
 
 Assim que ele se conecta, esta janela mostra o imediato daquele computador.
 Ela diz **Conecte uma assinatura para começar**: escolha um provedor e faça login daqui, como em [Conectar uma assinatura](#connect-a-subscription).
@@ -109,23 +109,23 @@ Ela diz **Conecte uma assinatura para começar**: escolha um provedor e faça lo
 
 **Configurar com comandos** mostra a mesma configuração como comandos para rodar no outro computador:
 
-1. Instale o Infinitary lá.
+1. Instale o HeyGM lá.
 2. Inicie seu imediato lá:
 
    ```sh
-   infinitary start-at-boot
+   heygm start-at-boot
    ```
 
 3. Crie lá um link para o computador que você está usando:
 
    ```sh
-   infinitary link
+   heygm link
    ```
 
 4. Cole aqui o link que aparecer: pressione **Colar o link dele**.
 
 Cada comando tem seu próprio **Copiar**.
-Em um Mac, digite `/Applications/Infinitary.app/Contents/MacOS/Infinitary` no lugar de `infinitary`.
+Em um Mac, digite `/Applications/HeyGM.app/Contents/MacOS/HeyGM` no lugar de `heygm`.
 Veja [Um computador sem tela](/pt-br/a-computer-with-no-screen/) para um servidor que você só alcança por SSH.
 
 ## Se seu imediato já mora em outro computador {#if-your-first-mate-already-lives-on-another-computer}
@@ -138,13 +138,13 @@ Um grupo diz “Seu imediato está em outro computador” e oferece estes jeitos
   Assim que aquele computador adicionar este, esta janela abre seu imediato sozinha, desde que nada tenha sido configurado nela ainda, como um login ou um projeto.
 - **Colar o link dele**: cole um link criado no computador onde seu imediato mora, em Ajustes → Dispositivos ou pedindo ao seu imediato, e depois pressione **Continuar**.
 - **Entrar pelo endereço**: digite o endereço que você usa para fazer login naquele computador por SSH.
-  Se o Infinitary não estiver aberto lá, **Configurar daqui** configura seu imediato nele, como em [Configurar em outro computador](#set-it-up-on-another-computer).
+  Se o HeyGM não estiver aberto lá, **Configurar daqui** configura seu imediato nele, como em [Configurar em outro computador](#set-it-up-on-another-computer).
 
-O Infinitary pergunta uma vez se você quer controlar seu imediato de lá; pressione **Controlar daqui**.
+O HeyGM pergunta uma vez se você quer controlar seu imediato de lá; pressione **Controlar daqui**.
 
 Uma janela em que você já configurou algo mantém o próprio imediato: use **Colar o link dele** ou **Entrar pelo endereço** para controlar daqui aquele imediato.
-Se o Infinitary estava fechado quando aquele computador adicionou este, ele abre seu imediato na próxima vez que iniciar, seja o que for que tenha sido configurado nele.
-Uma janela ao lado de um Infinitary que você mesmo iniciou pelo Terminal mantém o imediato dele e não oferece nenhum dos dois jeitos; encerre esse Infinitary primeiro para usá-los.
+Se o HeyGM estava fechado quando aquele computador adicionou este, ele abre seu imediato na próxima vez que iniciar, seja o que for que tenha sido configurado nele.
+Uma janela ao lado de um HeyGM que você mesmo iniciou pelo Terminal mantém o imediato dele e não oferece nenhum dos dois jeitos; encerre esse HeyGM primeiro para usá-los.
 Um PC com Windows mostra só **Colar o link dele** e **Entrar pelo endereço**.
 Veja [Seus outros computadores](/pt-br/your-other-computers/).
 
@@ -160,8 +160,8 @@ Veja [O que sai do seu computador](/pt-br/what-leaves-your-computer/).
 
 Assim que seu imediato consegue responder, o palco vazio pergunta **No que vamos trabalhar primeiro?** abaixo do imediato, com **Me diga na caixa de mensagem.** logo abaixo.
 
-<img class="picture-dark" src="/pictures/first-launch-welcome-dark.webp" alt="O palco vazio após entrar: o imediato acima de No que vamos trabalhar primeiro?, Me diga na caixa de mensagem., Ou comece por um destes:, quatro pontos de partida e a linha mais discreta Trazer meus projetos para kunchenguid/firstmate acima da caixa de mensagem." width="930" height="523" />
-<img class="picture-light" src="/pictures/first-launch-welcome-light.webp" alt="O palco vazio após entrar: o imediato acima de No que vamos trabalhar primeiro?, Me diga na caixa de mensagem., Ou comece por um destes:, quatro pontos de partida e a linha mais discreta Trazer meus projetos para kunchenguid/firstmate acima da caixa de mensagem." width="930" height="523" />
+<img class="picture-dark" src="/pictures/first-launch-welcome-dark.webp" alt="The empty stage after sign-in, with four starters above the message box." width="930" height="523" />
+<img class="picture-light" src="/pictures/first-launch-welcome-light.webp" alt="The empty stage after sign-in, with four starters above the message box." width="930" height="523" />
 
 Abaixo de **Ou comece por um destes:** há quatro pontos de partida:
 
@@ -173,7 +173,6 @@ Abaixo de **Ou comece por um destes:** há quatro pontos de partida:
 Complete a frase e envie.
 O ponto de partida não envia nada sozinho.
 Em um computador que controla um imediato em outro computador, ou no iPhone e iPad, **Trabalhar em uma pasta do meu computador** coloca “Trabalhe na pasta ” na caixa de mensagem em vez disso, já que o seletor de pastas mostraria as pastas do computador errado.
-Abaixo dos quatro pontos de partida há uma opção mais discreta para quem vem do `kunchenguid/firstmate`: **Trazer meus projetos** abre o seletor de pastas do seu computador e prepara o pedido de migração com o caminho dessa pasta na caixa de mensagem (ou prepara só o texto a partir de outro computador ou do seu telefone); veja [Migrar do kunchenguid/firstmate](/pt-br/from-firstmate/).
 
 A saudação sai assim que você envia sua primeira mensagem, então o primeiro cartão que você vê é a resposta ao seu próprio pedido.
 
@@ -208,15 +207,15 @@ Veja [Projetos](/pt-br/projects/) para as escolhas que aparecem lá.
 
 ## Aberturas seguintes {#later-launches}
 
-Quando uma assinatura consegue responder, o Infinitary abre direto na caixa de mensagem.
+Quando uma assinatura consegue responder, o HeyGM abre direto na caixa de mensagem.
 Seus cartões, tarefas e tripulação estão onde você os deixou.
 
-Depois que o Infinitary se atualiza, um cartão mostra a nova versão e o que mudou.
+Depois que o HeyGM se atualiza, um cartão mostra a nova versão e o que mudou.
 Você pode lê-lo de novo depois em [Ajustes → Geral](/pt-br/settings/#general), em Versão.
-No Mac, a opção **Novidades do Infinitary** do menu Ajuda também o abre.
+No Mac, a opção **Novidades do HeyGM** do menu Ajuda também o abre.
 
 Se sua última assinatura parar de funcionar, por exemplo porque você saiu da conta, a tela de boas-vindas volta até que uma consiga responder de novo.
 Se a franquia do seu plano acabar, seu imediato mostra um cartão avisando isso, e guarda suas mensagens até conseguir responder.
 Veja [Assinaturas e franquia](/pt-br/subscriptions-and-quota/).
 
-Para abrir o Infinitary quando você faz login no computador, ative **Abrir ao fazer login** em Ajustes → Geral.
+Para abrir o HeyGM quando você faz login no computador, ative **Abrir ao fazer login** em Ajustes → Geral.

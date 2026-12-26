@@ -13,7 +13,7 @@ import { checkWhileWaiting, REQUEST_CHECKS_IDLE_MS } from "./requestChecks";
 // shows its own, which pairing reads. No session is resumed, so every
 // connection shows both keys again.
 // The local door asks for no client key: its folder's key admits, and
-// macOS's curl (LibreSSL 3.3.6), which infinitary-axi dials it with, ends
+// macOS's curl (LibreSSL 3.3.6), which heygm-axi dials it with, ends
 // the handshake with a decode error when OpenSSL 4 (Node 26) asks for one.
 const tlsWith = (identity: { key: string; cert: string }, asksClientKey: boolean) => ({
   key: identity.key,

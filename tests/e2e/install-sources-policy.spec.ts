@@ -70,7 +70,7 @@ function writePolicy(folder: string, entries: string[]): void {
 }
 
 async function policyEntries(page: Page): Promise<string[]> {
-  const policy = await page.evaluate(() => window.infinitary.policy.get());
+  const policy = await page.evaluate(() => window.heygm.policy.get());
   return policy.sources.flatMap((source) => source.values.allowedInstallSources ?? []);
 }
 
@@ -108,7 +108,7 @@ test("adds runbooks and panels only from places the organization's policy allows
   const at = await launchApp({
     withMockProvider: true,
     scenarios: [installRunbook, installPanel],
-    env: { INFINITARY_MANAGED_POLICY_DIR: policyDir },
+    env: { HEYGM_MANAGED_POLICY_DIR: policyDir },
   });
   const { page, userDataDir } = at;
   const plugins = join(userDataDir, "plugins");

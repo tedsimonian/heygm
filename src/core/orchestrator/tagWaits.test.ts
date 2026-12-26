@@ -42,7 +42,7 @@ vi.mock("../workspace/projectTags", async (importOriginal) => {
 
 /** A second project, pad, with real git and no origin, where `id` merged as its own commit. */
 function padMerge(h: ReturnType<typeof shop>, id: string, title: string): void {
-  const pad = scratchDir("infinitary-tag-pad-");
+  const pad = scratchDir("heygm-tag-pad-");
   git(pad, "init", "--quiet", "--initial-branch=main");
   git(pad, "commit", "--allow-empty", "-m", title);
   git(pad, "tag", "v1.0.0");
@@ -228,7 +228,7 @@ describe("a tag wait (INF-7716 Part 1)", () => {
   // Plan: "a folder with no origin reads its own tags".
   it("reads a project folder's own tags when it has no origin", async () => {
     const h = setup(fakeCrewmate(), { realWorkspace: true });
-    const folder = scratchDir("infinitary-tag-local-");
+    const folder = scratchDir("heygm-tag-local-");
     git(folder, "init", "--quiet", "--initial-branch=main");
     git(folder, "commit", "--allow-empty", "-m", "init");
     seedProject(h.db, { id: "notes", name: "notes", path: folder, delivery: "direct-pr" });
@@ -247,7 +247,7 @@ describe("a tag wait (INF-7716 Part 1)", () => {
     expect(await reader.holding([sort], "^v[0-9]")).toBeUndefined();
     git(folder, "tag", "v1.0.0");
     // A tag belongs to one project, so work merged in two never reaches one, though each has a v1.0.0.
-    const pad = scratchDir("infinitary-tag-pad-");
+    const pad = scratchDir("heygm-tag-pad-");
     git(pad, "init", "--quiet", "--initial-branch=main");
     git(pad, "commit", "--allow-empty", "-m", "Open the pad");
     git(pad, "tag", "v1.0.0");
@@ -368,7 +368,7 @@ describe("a tag-moment side-effect task (INF-7716 Part 1)", () => {
     // INF-7716 Part 3: the reply cites "the first tag holding all of the work", so the brief names the tag found.
     await vi.waitFor(() =>
       expect(h.crewmate.promptCalls.join("\n")).toContain(
-        "Its moment is a tag: Infinitary started this task once the tag v0.8.15-alpha.1, one of the project's tags whose name matches the regular expression ^v[0-9], held every merged wait",
+        "Its moment is a tag: HeyGM started this task once the tag v0.8.15-alpha.1, one of the project's tags whose name matches the regular expression ^v[0-9], held every merged wait",
       ),
     );
   });

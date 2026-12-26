@@ -27,7 +27,7 @@ type command struct {
 
 func main() {
 	if len(os.Args) > 1 && os.Args[1] == "--version" {
-		fmt.Println("infinitary-tailscale 1.106.4")
+		fmt.Println("heygm-tailscale 1.106.4")
 		return
 	}
 

@@ -16,7 +16,7 @@ it("leaves addsByAddress out of where devices find a home for a view without the
     windowsFirewall: {
       name: "windows" as const,
       port: 47013,
-      program: "C:\\Program Files\\Infinitary\\Infinitary.exe",
+      program: "C:\\Program Files\\HeyGM\\HeyGM.exe",
       profiles: ["public" as const],
       blockRule: false,
       blockAll: true,

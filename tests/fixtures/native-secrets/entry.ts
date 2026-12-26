@@ -54,7 +54,7 @@ if (
   throw new Error("The fixture refused an unowned runtime folder.");
 process.chdir(root); // Relative control.sock stays within Darwin's Unix socket path limit.
 app.setPath("appData", join(home, "Library/Application Support"));
-app.setPath("userData", join(home, "Library/Application Support/infinitary"));
+app.setPath("userData", join(home, "Library/Application Support/heygm"));
 installMainProcessErrorHandlers();
 const mainDir = fileURLToPath(new URL(".", import.meta.url));
 const record = (facts: object) =>
@@ -100,8 +100,8 @@ const unlocker = createProcessKeychain({
       env: hostEnv({ HOME: home, CFFIXED_USER_HOME: home, PI_OFFLINE: "1" }),
     }),
 });
-const archive = join(home, "recovery/archive.infinitary-recovery");
-const recoveryKey = join(home, "recovery-key/key.infinitary-recovery-key");
+const archive = join(home, "recovery/archive.heygm-recovery");
+const recoveryKey = join(home, "recovery-key/key.heygm-recovery-key");
 let window: BrowserWindow | undefined;
 app.on("browser-window-created", (_event, win) => {
   if (window) return;

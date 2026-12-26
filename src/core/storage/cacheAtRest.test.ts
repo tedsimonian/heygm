@@ -15,7 +15,7 @@ let stop: () => void;
 
 beforeEach(() => {
   vi.useFakeTimers();
-  db = openDatabase(scratchDir("infinitary-cache-rest-"));
+  db = openDatabase(scratchDir("heygm-cache-rest-"));
   tasks = new TaskService({ db, now: () => Date.now() });
   gaveBack = [];
   stop = giveCacheBackAtRest(db, { giveBack: shrinkAndCount });
@@ -96,5 +96,5 @@ it("stops looking once the record is closed", () => {
   db.close();
   vi.advanceTimersByTime(CACHE_REST_CHECK_MS * (CACHE_REST_QUIET_CHECKS + 1));
   expect(gaveBack).toEqual([]);
-  db = openDatabase(scratchDir("infinitary-cache-rest-"));
+  db = openDatabase(scratchDir("heygm-cache-rest-"));
 });

@@ -31,13 +31,13 @@ export function bridgeContainerName(task: BenchTask, worktree: string): string {
 // Reset, clean (keeping ignored files) and apply, all inside the container.
 const APPLY = [
   "set -e",
-  "cat > /tmp/infinitary-bench.patch",
+  "cat > /tmp/heygm-bench.patch",
   "cd /app",
   'g() { git -c safe.directory=/app "$@"; }',
   'g reset --quiet --hard "$1"',
   "g clean --force -d --quiet",
-  "if [ -s /tmp/infinitary-bench.patch ]; then",
-  `  g apply --whitespace=nowarn /tmp/infinitary-bench.patch || { echo "[bench bridge] the worktree's patch does not apply to the task image" >&2; exit ${PATCH_REFUSED}; }`,
+  "if [ -s /tmp/heygm-bench.patch ]; then",
+  `  g apply --whitespace=nowarn /tmp/heygm-bench.patch || { echo "[bench bridge] the worktree's patch does not apply to the task image" >&2; exit ${PATCH_REFUSED}; }`,
   "fi",
 ].join("\n");
 

@@ -145,7 +145,7 @@ describe("the app wiring's own answers, through the booted core", () => {
 
   beforeAll(async () => {
     process.env.PI_OFFLINE = "1";
-    userDataDir = scratchDir("infinitary-core-wiring-");
+    userDataDir = scratchDir("heygm-core-wiring-");
     // What the last run left: a job its quit stopped, and one still running
     // when it ended without its quit; a task that owns the second; and
     // usage recorded on models of three kinds of provider.
@@ -168,7 +168,7 @@ describe("the app wiring's own answers, through the booted core", () => {
         at: Date.now(),
       });
     db.close();
-    quotaDir = quotaFixture("infinitary-core-wiring-quota-", [
+    quotaDir = quotaFixture("heygm-core-wiring-quota-", [
       {
         provider: "codex",
         label: "Codex",
@@ -193,8 +193,8 @@ describe("the app wiring's own answers, through the booted core", () => {
       },
     ]);
     forge = await forgeStandIn();
-    process.env.INFINITARY_GITHUB_API_URL = `${forge.url}/github`;
-    process.env.INFINITARY_GITLAB_API_URL = `${forge.url}/gitlab`;
+    process.env.HEYGM_GITHUB_API_URL = `${forge.url}/github`;
+    process.env.HEYGM_GITLAB_API_URL = `${forge.url}/gitlab`;
     mock = await startMockProvider();
     mkdirSync(join(userDataDir, "auth"), { recursive: true, mode: 0o700 });
     writeFileSync(join(userDataDir, "auth", "models.json"), mockModelsJson(mock.port));
@@ -209,9 +209,9 @@ describe("the app wiring's own answers, through the booted core", () => {
     await catalogRefreshesSettled();
     await mock?.close();
     await new Promise((resolve) => forge?.server.close(resolve));
-    delete process.env.INFINITARY_GITHUB_API_URL;
-    delete process.env.INFINITARY_GITLAB_API_URL;
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_GITHUB_API_URL;
+    delete process.env.HEYGM_GITLAB_API_URL;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
     rmSync(userDataDir, { recursive: true, force: true });
     rmSync(quotaDir, { recursive: true, force: true });
   }, 30_000);
@@ -495,8 +495,8 @@ describe("the core's stop", () => {
   // the ticker's interval, so that refresh is the one timed pass a write can still start.
   it("runs no timed pass for a task written after the core stopped", async () => {
     process.env.PI_OFFLINE = "1";
-    const userDataDir = scratchDir("infinitary-core-stop-");
-    const quotaDir = quotaFixture("infinitary-core-stop-quota-");
+    const userDataDir = scratchDir("heygm-core-stop-");
+    const quotaDir = quotaFixture("heygm-core-stop-quota-");
     const db = openDatabase(userDataDir);
     seedTask(new TaskService({ db }), {
       id: "closed-task",
@@ -524,7 +524,7 @@ describe("the core's stop", () => {
       await stopped.services.workspace.poolSettled();
       await stopped.services.workspace.deletionsSettled();
       await catalogRefreshesSettled();
-      delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+      delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
       rmSync(userDataDir, { recursive: true, force: true });
       rmSync(quotaDir, { recursive: true, force: true });
     }
@@ -534,8 +534,8 @@ describe("the core's stop", () => {
   // is stopped, so the core's stop ends it with the rest of the home.
   it("stops the home's crew memory watch", async () => {
     vi.stubEnv("PI_OFFLINE", "1");
-    const userDataDir = scratchDir("infinitary-core-crew-watch-");
-    const quotaDir = quotaFixture("infinitary-core-crew-watch-quota-");
+    const userDataDir = scratchDir("heygm-core-crew-watch-");
+    const quotaDir = quotaFixture("heygm-core-crew-watch-quota-");
     const watches = await followCrewWatches();
     const core = await startCore(fakeHost(userDataDir).host);
     try {
@@ -547,7 +547,7 @@ describe("the core's stop", () => {
       await core.services.workspace.poolSettled();
       await core.services.workspace.deletionsSettled();
       await catalogRefreshesSettled();
-      delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+      delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
       vi.unstubAllEnvs();
       rmSync(userDataDir, { recursive: true, force: true });
       rmSync(quotaDir, { recursive: true, force: true });
@@ -561,7 +561,7 @@ describe("stopping a copy outside the row", () => {
   // first mate's or a panel's copy-stop does, holds the same rule (docs/devices.md, "What a
   // computer can do").
   it("keeps the copy of a computer whose copy is its last switch on, and says to remove it instead", async () => {
-    const userData = scratchDir("infinitary-core-copy-last-");
+    const userData = scratchDir("heygm-core-copy-last-");
     const seeded = new DevicePairing({
       dir: join(userData, "devices"),
       onProblem: () => {},

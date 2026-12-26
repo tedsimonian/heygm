@@ -21,7 +21,7 @@ function channel() {
     grantAppTools: (_task, tools, appHome) => {
       granted.push(tools.map((tool) => tool.name));
       homes.push(appHome);
-      return { env: { INFINITARY_AXI_KEY: "/channel/key" }, path: ["/app/axi-bin"] };
+      return { env: { HEYGM_AXI_KEY: "/channel/key" }, path: ["/app/axi-bin"] };
     },
     close: () => {},
   };
@@ -55,7 +55,7 @@ describe("a conversation on a computer that runs work", () => {
   });
 
   // Intent: INF-16650's plan, part 1 (`agent-sql`): every crewmate but an unsafe data reader holds
-  // `infinitary-task-axi sql`, and only as a command, so a crewmate there on tools holds it in its
+  // `heygm-task-axi sql`, and only as a command, so a crewmate there on tools holds it in its
   // shell and never as a typed tool.
   it("holds the record query in its shell alone when the home asks for tools", async () => {
     const { commands, granted } = channel();
@@ -68,7 +68,7 @@ describe("a conversation on a computer that runs work", () => {
   });
 
   // Intent: INF-15680's goal: under a Claude Code policy whose sandbox lets no command out, a
-  // crewmate's command tool there, with no task channel, is refused infinitary-task-axi program
+  // crewmate's command tool there, with no task channel, is refused heygm-task-axi program
   // as the channel's command tool refuses it, and never asks the home to start one.
   it("refuses a program through its command tool under a sandbox policy, asking the home nothing", async () => {
     const at = await placed({ homeChanges: CONTRACT_CHANGES.names });
@@ -77,7 +77,7 @@ describe("a conversation on a computer that runs work", () => {
     await at.open();
     const opened = at.opened[0];
     if (!opened) throw new Error("no conversation opened");
-    const line = `infinitary-task-axi program --title 'Two parts' --script 'await task({goal:"a"})'`;
+    const line = `heygm-task-axi program --title 'Two parts' --script 'await task({goal:"a"})'`;
     const answer = async (tools: readonly BoundTool[]) => {
       const tool = tools.find((each) => each.name === "app_command");
       if (!tool) throw new Error("no command tool");
@@ -90,7 +90,7 @@ describe("a conversation on a computer that runs work", () => {
     const startsAsked = () =>
       at.home.asked.filter(({ channel }) => channel === "inf:work:start-program").length;
     expect(await answer(sandboxedCrewSpec(opened).tools)).toContain(
-      "so infinitary-task-axi program takes nothing here",
+      "so heygm-task-axi program takes nothing here",
     );
     expect(startsAsked()).toBe(0);
     expect(await answer(opened.tools)).toContain("inf:work:start-program done");
@@ -145,8 +145,7 @@ describe("a bare task command on a computer that runs work", () => {
       await at.open();
       const tool = at.opened[0]?.tools?.find((each) => each.name === "app_command");
       if (!tool) throw new Error("no command tool");
-      return (await tool.run({ command: "infinitary-task-axi" }, new AbortController().signal))
-        .text;
+      return (await tool.run({ command: "heygm-task-axi" }, new AbortController().signal)).text;
     };
     expect(await bare(false)).toContain("Fix the footer");
     expect(await bare(true)).not.toContain("Fix the footer");
@@ -164,8 +163,8 @@ describe("a bare task command on a computer that runs work", () => {
     const tool = at.opened[0]?.tools?.find((each) => each.name === "app_command");
     if (!tool) throw new Error("no command tool");
     for (const command of [
-      "infinitary-task-axi conversation --since 7",
-      "infinitary-task-axi tasks --since 7",
+      "heygm-task-axi conversation --since 7",
+      "heygm-task-axi tasks --since 7",
     ]) {
       const answer = await tool.run({ command }, new AbortController().signal).then(
         (done) => done.text,

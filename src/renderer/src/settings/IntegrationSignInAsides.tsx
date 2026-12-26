@@ -93,7 +93,7 @@ export function ReturnPaste({ mac, id, name }: { mac: ViewMac; id: string; name:
     if (!typed.trim()) return;
     setSending(true);
     setRefusal(null);
-    window.infinitary.integrations
+    window.heygm.integrations
       .signInReturn(id, typed.trim())
       .then(({ status }) => {
         if (status !== 200) setRefusal(RETURN_PASTE_WORDS.refused);

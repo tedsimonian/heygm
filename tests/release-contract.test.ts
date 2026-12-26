@@ -151,8 +151,8 @@ describe("electron-builder configuration", () => {
   const parsed = loadYamlFile("electron-builder.yml");
 
   it("carries the D-15 naming", () => {
-    expect(parsed.appId).toBe("com.getinfinitary.infinitary");
-    expect(parsed.productName).toBe("Infinitary");
+    expect(parsed.appId).toBe("com.heygm.heygm");
+    expect(parsed.productName).toBe("HeyGM");
   });
 
   it("targets macOS universal only (D-1)", () => {
@@ -502,35 +502,35 @@ describe("electron-builder configuration", () => {
   });
 
   it("ships the task commands' launcher outside the archive, executable, with each command an identical copy of it", () => {
-    // A crewmate's shell runs infinitary-browser-axi by path; a file inside app.asar cannot be run.
+    // A crewmate's shell runs heygm-browser-axi by path; a file inside app.asar cannot be run.
     const entries = (parsed.extraResources as Array<{ from?: unknown; to?: unknown }>).map(
       (entry) => ({ from: entry.from, to: entry.to }),
     );
     expect(entries).toContainEqual({ from: "resources/axi-bin", to: "axi-bin" });
     // Copies, not links: a Windows checkout writes a link as a text file, and
     // the build's copy of the source cannot make one there (INF-1238).
-    const launcher = readFileSync(join(root, "resources/axi-bin/infinitary-axi"));
+    const launcher = readFileSync(join(root, "resources/axi-bin/heygm-axi"));
     for (const name of [
       // INF-1894's command, which the person runs from any shell of theirs.
-      "infinitary-axi",
-      "infinitary-browser-axi",
-      "infinitary-integrations-axi",
+      "heygm-axi",
+      "heygm-browser-axi",
+      "heygm-integrations-axi",
       // INF-2468's files command, which reads a file on another of the captain's computers.
-      "infinitary-files-axi",
+      "heygm-files-axi",
       // INF-6172's feedback command, which drafts a /feedback report for the captain's click.
-      "infinitary-feedback-axi",
-      // INF-1214's inbox command, now infinitary-axi's old name for one release (INF-1894).
-      "infinitary-inbox-axi",
-      "infinitary-secrets-axi",
+      "heygm-feedback-axi",
+      // INF-1214's inbox command, now heygm-axi's old name for one release (INF-1894).
+      "heygm-inbox-axi",
+      "heygm-secrets-axi",
       // INF-3447 piece 1's stops command, which registers how to stop what a task leaves running.
-      "infinitary-stops-axi",
+      "heygm-stops-axi",
       // INF-9584 part 1's six bridged crewmate app-tool commands.
-      "infinitary-task-axi",
-      "infinitary-card-axi",
-      "infinitary-change-axi",
-      "infinitary-forge-axi",
-      "infinitary-knowledge-axi",
-      "infinitary-panel-axi",
+      "heygm-task-axi",
+      "heygm-card-axi",
+      "heygm-change-axi",
+      "heygm-forge-axi",
+      "heygm-knowledge-axi",
+      "heygm-panel-axi",
       // Firstmate 3000's name for the command stays, for a crewmate told it before the rename.
       "fm-browser-axi",
     ]) {
@@ -540,32 +540,32 @@ describe("electron-builder configuration", () => {
       expect(readFileSync(path).equals(launcher), name).toBe(true);
     }
     // INF-9314 part 2: Windows PowerShell launchers beside every crew task command,
-    // never beside the captain's own infinitary-axi or infinitary-inbox-axi.
-    const winLaunch = join(root, "resources/axi-bin/infinitary-win-launch");
-    expect(lstatSync(winLaunch).isFile(), "infinitary-win-launch").toBe(true);
-    expect(statSync(winLaunch).mode & 0o111, "infinitary-win-launch").toBe(0o111);
-    const cmdLauncher = readFileSync(join(root, "resources/axi-bin/infinitary-load-axi.cmd"));
+    // never beside the captain's own heygm-axi or heygm-inbox-axi.
+    const winLaunch = join(root, "resources/axi-bin/heygm-win-launch");
+    expect(lstatSync(winLaunch).isFile(), "heygm-win-launch").toBe(true);
+    expect(statSync(winLaunch).mode & 0o111, "heygm-win-launch").toBe(0o111);
+    const cmdLauncher = readFileSync(join(root, "resources/axi-bin/heygm-load-axi.cmd"));
     for (const name of [
-      "infinitary-browser-axi",
-      "infinitary-card-axi",
-      "infinitary-change-axi",
-      "infinitary-feedback-axi",
-      "infinitary-files-axi",
-      "infinitary-forge-axi",
-      "infinitary-integrations-axi",
-      "infinitary-knowledge-axi",
-      "infinitary-load-axi",
-      "infinitary-panel-axi",
-      "infinitary-secrets-axi",
-      "infinitary-stops-axi",
-      "infinitary-task-axi",
+      "heygm-browser-axi",
+      "heygm-card-axi",
+      "heygm-change-axi",
+      "heygm-feedback-axi",
+      "heygm-files-axi",
+      "heygm-forge-axi",
+      "heygm-integrations-axi",
+      "heygm-knowledge-axi",
+      "heygm-load-axi",
+      "heygm-panel-axi",
+      "heygm-secrets-axi",
+      "heygm-stops-axi",
+      "heygm-task-axi",
     ]) {
       const cmdPath = join(root, "resources/axi-bin", `${name}.cmd`);
       expect(lstatSync(cmdPath).isFile(), `${name}.cmd`).toBe(true);
       expect(readFileSync(cmdPath).equals(cmdLauncher), `${name}.cmd`).toBe(true);
     }
-    expect(existsSync(join(root, "resources/axi-bin/infinitary-axi.cmd"))).toBe(false);
-    expect(existsSync(join(root, "resources/axi-bin/infinitary-inbox-axi.cmd"))).toBe(false);
+    expect(existsSync(join(root, "resources/axi-bin/heygm-axi.cmd"))).toBe(false);
+    expect(existsSync(join(root, "resources/axi-bin/heygm-inbox-axi.cmd"))).toBe(false);
   });
 
   it("ships the app's own git helper outside the archive, executable", () => {
@@ -574,10 +574,10 @@ describe("electron-builder configuration", () => {
       (entry) => ({ from: entry.from, to: entry.to }),
     );
     expect(entries).toContainEqual({
-      from: "resources/git-credential-infinitary",
-      to: "git-credential-infinitary",
+      from: "resources/git-credential-heygm",
+      to: "git-credential-heygm",
     });
-    expect(statSync(join(root, "resources/git-credential-infinitary")).mode & 0o111).toBe(0o111);
+    expect(statSync(join(root, "resources/git-credential-heygm")).mode & 0o111).toBe(0o111);
   });
 });
 
@@ -587,9 +587,9 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
 
   it("keeps the distinct local app identity so it cannot collide with the cask app", () => {
     expect(dev.extends).toBe("./electron-builder.yml");
-    expect(dev.appId).toBe("com.getinfinitary.infinitary.dev");
-    expect(dev.productName).toBe("Infinitary Dev");
-    expect((mac.extendInfo as Record<string, unknown>).CFBundleDisplayName).toBe("Infinitary Dev");
+    expect(dev.appId).toBe("com.heygm.heygm.dev");
+    expect(dev.productName).toBe("HeyGM Dev");
+    expect((mac.extendInfo as Record<string, unknown>).CFBundleDisplayName).toBe("HeyGM Dev");
   });
 
   /**
@@ -622,7 +622,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
   it("asks for the microphone in our own words, naming dictation and calls, in the release and the local app", () => {
     const release = loadYamlFile("electron-builder.yml").mac as Record<string, unknown>;
     expect((release.extendInfo as Record<string, unknown>).NSMicrophoneUsageDescription).toBe(
-      "Infinitary hears you only while you dictate or are on a call with your first mate. Dictation turns what you say into text on this computer, and a call sends it to the live voice model you picked. Infinitary never keeps the sound.",
+      "HeyGM hears you only while you dictate or are on a call with your first mate. Dictation turns what you say into text on this computer, and a call sends it to the live voice model you picked. HeyGM never keeps the sound.",
     );
     expect(dev.extends).toBe("./electron-builder.yml");
     expect(mac.extendInfo as Record<string, unknown>).not.toHaveProperty(
@@ -639,7 +639,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     const release = loadYamlFile("electron-builder.yml").mac as Record<string, unknown>;
     const info = release.extendInfo as Record<string, unknown>;
     expect(info.NSLocalNetworkUsageDescription).toBe(
-      "Infinitary lists the computers on your network that have Remote Login on, so you can add one, reaches the computers you added, and lets your phone find this Mac.",
+      "HeyGM lists the computers on your network that have Remote Login on, so you can add one, reaches the computers you added, and lets your phone find this Mac.",
     );
     expect(info).not.toHaveProperty("NSBonjourServices");
     expect(mac.extendInfo as Record<string, unknown>).not.toHaveProperty(
@@ -651,13 +651,13 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
    * macOS shows this sentence when a crewmate's search reaches another
    * app's data (INF-1217: the captain chose "Build A: fewer searches,
    * explain and record"; docs/macos-privacy.md). Without it macOS shows
-   * only its own words, which never say why Infinitary asks.
+   * only its own words, which never say why HeyGM asks.
    */
   it("says in our own words why a search reaches other apps' data, in the release and the local app", () => {
     const release = loadYamlFile("electron-builder.yml").mac as Record<string, unknown>;
     const info = release.extendInfo as Record<string, unknown>;
     expect(info.NSAppDataUsageDescription).toBe(
-      "A crewmate's search reached files that another app keeps. Infinitary's work rarely needs them, so Don't Allow is usually fine.",
+      "A crewmate's search reached files that another app keeps. HeyGM's work rarely needs them, so Don't Allow is usually fine.",
     );
     expect(mac.extendInfo as Record<string, unknown>).not.toHaveProperty(
       "NSAppDataUsageDescription",
@@ -738,10 +738,10 @@ function plantAppGit(contents: string): void {
 
 // Synthetic single-arch Mach-O stubs + license file for the bundled Tailscale helper.
 function plantAppTailscale(contents: string): void {
-  const srcFile = join(scratchDir("infinitary-ts-stub-"), "stub.c");
+  const srcFile = join(scratchDir("heygm-ts-stub-"), "stub.c");
   writeFileSync(
     srcFile,
-    '#include <stdio.h>\nint main(void) { puts("infinitary-tailscale 1.106.4"); return 0; }\n',
+    '#include <stdio.h>\nint main(void) { puts("heygm-tailscale 1.106.4"); return 0; }\n',
   );
   for (const [arch, clangArch] of [
     ["arm64", "arm64"],
@@ -749,7 +749,7 @@ function plantAppTailscale(contents: string): void {
   ] as const) {
     const dir = join(contents, "Resources", "tailscale", `darwin-${arch}`);
     mkdirSync(dir, { recursive: true });
-    const out = join(dir, "infinitary-tailscale");
+    const out = join(dir, "heygm-tailscale");
     execFileSync("clang", ["-arch", clangArch, "-O2", "-o", out, srcFile]);
     chmodSync(out, 0o755);
   }
@@ -782,14 +782,14 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
       `${unpacked}/better-sqlite3/prebuilds/darwin-arm64/better_sqlite3.node`,
       "Contents/Resources/git/darwin-x64/libexec/git-core/git",
       "Contents/Resources/git/darwin-arm64/bin/git",
-      "Contents/Resources/tailscale/darwin-x64/infinitary-tailscale",
-      "Contents/Resources/tailscale/darwin-arm64/infinitary-tailscale",
+      "Contents/Resources/tailscale/darwin-x64/heygm-tailscale",
+      "Contents/Resources/tailscale/darwin-arm64/heygm-tailscale",
     ];
     const mustBeUniversal = [
-      "Contents/MacOS/Infinitary",
-      "Contents/MacOS/Infinitary Background",
+      "Contents/MacOS/HeyGM",
+      "Contents/MacOS/HeyGM Background",
       "Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
-      "Contents/Frameworks/Infinitary Helper.app/Contents/MacOS/Infinitary Helper",
+      "Contents/Frameworks/HeyGM Helper.app/Contents/MacOS/HeyGM Helper",
       `${unpacked}/better-sqlite3/build/Release/better_sqlite3.node`,
       // F14: no Claude client ships, so none may pass as single-arch.
       `${unpacked}/@anthropic-ai/claude-agent-sdk-darwin-arm64/claude`,
@@ -811,7 +811,7 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
    * koffi's two single-arch addons exactly where electron-builder unpacks them.
    */
   function fixtureApp(): string {
-    const app = join(scratchDir("infinitary-verify-app-"), "Infinitary.app");
+    const app = join(scratchDir("heygm-verify-app-"), "HeyGM.app");
     const contents = join(app, "Contents");
     mkdirSync(join(contents, "MacOS"), { recursive: true });
     mkdirSync(join(contents, "Resources"), { recursive: true });
@@ -820,23 +820,23 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
       `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleIdentifier</key><string>com.getinfinitary.infinitary</string>
-<key>CFBundleExecutable</key><string>Infinitary</string>
+<key>CFBundleIdentifier</key><string>com.heygm.heygm</string>
+<key>CFBundleExecutable</key><string>HeyGM</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>1.2.3</string>
 </dict></plist>
 `,
     );
     writeFileSync(join(contents, "Resources", "app.asar"), "");
-    const askpass = join(contents, "Resources", "git-credential-infinitary");
-    writeFileSync(askpass, readFileSync(join(root, "resources", "git-credential-infinitary")));
+    const askpass = join(contents, "Resources", "git-credential-heygm");
+    writeFileSync(askpass, readFileSync(join(root, "resources", "git-credential-heygm")));
     chmodSync(askpass, 0o755);
     plantAppGit(contents);
     plantAppTailscale(contents);
     buildFseventsdRestartHelper();
     buildFolderWatchHelper();
     mkdirSync(join(contents, "Resources", "load-bin"));
-    for (const name of ["infinitary-fseventsd-restart", "infinitary-folder-watch"]) {
+    for (const name of ["heygm-fseventsd-restart", "heygm-folder-watch"]) {
       const helper = join(contents, "Resources", "load-bin", name);
       writeFileSync(helper, readFileSync(join(root, "vendor", "load-bin", name)));
       chmodSync(helper, 0o755);
@@ -852,10 +852,10 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
       writeFileSync(addon, readFileSync(join(source, "koffi.node")));
       addons.push(addon);
     }
-    const main = join(contents, "MacOS", "Infinitary");
+    const main = join(contents, "MacOS", "HeyGM");
     execFileSync("lipo", ["-create", ...addons, "-output", main]);
     chmodSync(main, 0o755);
-    const background = join(contents, "MacOS", "Infinitary Background");
+    const background = join(contents, "MacOS", "HeyGM Background");
     writeFileSync(background, readFileSync(main));
     chmodSync(background, 0o755);
     return app;
@@ -892,11 +892,11 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
     // docs/run.md, "Opened while it runs": without it a busy run catches
     // the clicks that should open the window.
     const app = fixtureApp();
-    rmSync(join(app, "Contents/MacOS/Infinitary Background"));
+    rmSync(join(app, "Contents/MacOS/HeyGM Background"));
     const result = verifyApp(app);
     expect(result.status).toBe(1);
     expect(result.stderr).toContain(
-      "the background file (Contents/MacOS/Infinitary Background) is missing or not executable",
+      "the background file (Contents/MacOS/HeyGM Background) is missing or not executable",
     );
   });
 
@@ -906,11 +906,11 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
       // docs/fseventsd.md, "Automatic restart": the opt-in job runs this program, and Login Items
       // names the job after its release signature.
       const app = fixtureApp();
-      rmSync(join(app, "Contents/Resources/load-bin/infinitary-fseventsd-restart"));
+      rmSync(join(app, "Contents/Resources/load-bin/heygm-fseventsd-restart"));
       const result = verifyApp(app);
       expect(result.status).toBe(1);
       expect(result.stderr).toContain(
-        "the automatic fseventsd restart program (Contents/Resources/load-bin/infinitary-fseventsd-restart) is missing or not executable",
+        "the automatic fseventsd restart program (Contents/Resources/load-bin/heygm-fseventsd-restart) is missing or not executable",
       );
     },
   );
@@ -919,17 +919,17 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
     // docs/fseventsd.md, "The app's own folder watches": without it the app watches by itself,
     // which froze it for 58 seconds when the file change service restarted (INF-18705).
     const app = fixtureApp();
-    rmSync(join(app, "Contents/Resources/load-bin/infinitary-folder-watch"));
+    rmSync(join(app, "Contents/Resources/load-bin/heygm-folder-watch"));
     const result = verifyApp(app);
     expect(result.status).toBe(1);
     expect(result.stderr).toContain(
-      "the folder watch program (Contents/Resources/load-bin/infinitary-folder-watch) is missing or not executable",
+      "the folder watch program (Contents/Resources/load-bin/heygm-folder-watch) is missing or not executable",
     );
   });
 
   it.skipIf(!darwin)("fails a background file built for one chip only", () => {
     const app = fixtureApp();
-    const background = join(app, "Contents/MacOS/Infinitary Background");
+    const background = join(app, "Contents/MacOS/HeyGM Background");
     writeFileSync(
       background,
       readFileSync(
@@ -942,7 +942,7 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
     const result = verifyApp(app);
     expect(result.status).toBe(1);
     expect(result.stderr).toMatch(
-      /^verify-app: single-arch Mach-O outside mac\.x64ArchFiles: .*\/Contents\/MacOS\/Infinitary Background \(/m,
+      /^verify-app: single-arch Mach-O outside mac\.x64ArchFiles: .*\/Contents\/MacOS\/HeyGM Background \(/m,
     );
   });
 
@@ -985,7 +985,7 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
       // script-started tool runs, so the launcher ships compiled.
       const app = fixtureApp();
       const launcher = join(app, "Contents/Resources/git-bin/git");
-      writeFileSync(launcher, '#!/bin/sh\nexec "$INFINITARY_GIT_DIR/bin/git" "$@"\n');
+      writeFileSync(launcher, '#!/bin/sh\nexec "$HEYGM_GIT_DIR/bin/git" "$@"\n');
       chmodSync(launcher, 0o755);
       const result = verifyApp(app);
       expect(result.status).toBe(1);
@@ -1022,7 +1022,7 @@ describe("verify-app and the git helper", () => {
   it.skipIf(process.platform !== "darwin")(
     "fails a bundle whose git helper is missing or not executable",
     () => {
-      const app = join(scratchDir("infinitary-verify-askpass-"), "Infinitary.app");
+      const app = join(scratchDir("heygm-verify-askpass-"), "HeyGM.app");
       const contents = join(app, "Contents");
       mkdirSync(join(contents, "MacOS"), { recursive: true });
       mkdirSync(join(contents, "Resources"), { recursive: true });
@@ -1031,28 +1031,28 @@ describe("verify-app and the git helper", () => {
         `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleIdentifier</key><string>com.getinfinitary.infinitary</string>
-<key>CFBundleExecutable</key><string>Infinitary</string>
+<key>CFBundleIdentifier</key><string>com.heygm.heygm</string>
+<key>CFBundleExecutable</key><string>HeyGM</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>1.2.3</string>
 </dict></plist>
 `,
       );
       writeFileSync(join(contents, "Resources", "app.asar"), "");
-      for (const file of ["Infinitary", "Infinitary Background"]) {
+      for (const file of ["HeyGM", "HeyGM Background"]) {
         const executable = join(contents, "MacOS", file);
         writeFileSync(executable, "#!/bin/sh\n");
         chmodSync(executable, 0o755);
       }
-      const askpass = join(contents, "Resources", "git-credential-infinitary");
-      writeFileSync(askpass, readFileSync(join(root, "resources", "git-credential-infinitary")));
+      const askpass = join(contents, "Resources", "git-credential-heygm");
+      writeFileSync(askpass, readFileSync(join(root, "resources", "git-credential-heygm")));
       chmodSync(askpass, 0o644);
       const result = spawnSync(join(root, "scripts", "verify-app.sh"), [app], {
         encoding: "utf8",
       });
       expect(result.status).toBe(1);
       expect(result.stderr).toContain(
-        "the git helper (Contents/Resources/git-credential-infinitary) is missing or not executable",
+        "the git helper (Contents/Resources/git-credential-heygm) is missing or not executable",
       );
     },
   );
@@ -1076,7 +1076,7 @@ describe("the signed channel workflow", () => {
     "refuses a bundle whose version fields are not the release's numeric core, before launching it",
     () => {
       const standIn = (short: string, build: string) => {
-        const app = join(scratchDir("infinitary-launch-gate-"), "Infinitary.app");
+        const app = join(scratchDir("heygm-launch-gate-"), "HeyGM.app");
         mkdirSync(join(app, "Contents", "MacOS"), { recursive: true });
         const entries = { CFBundleShortVersionString: short, CFBundleVersion: build };
         writeFileSync(
@@ -1122,9 +1122,9 @@ describe("the signed channel workflow", () => {
       // The stand-in is Electron's own process tree with the app's quit
       // shape and a child that outlives it (tests/fixtures/launch-gate-app).
       const { app, version } = launchGateApp();
-      const profiles = scratchDir("infinitary-launch-gate-profiles-");
-      const home = scratchDir("infinitary-launch-gate-home-");
-      const witness = scratchDir("infinitary-launch-gate-witness-");
+      const profiles = scratchDir("heygm-launch-gate-profiles-");
+      const home = scratchDir("heygm-launch-gate-home-");
+      const witness = scratchDir("heygm-launch-gate-witness-");
       const gate = await runGate(join(root, "scripts", "check-app-launch.sh"), [app, version], {
         ...process.env,
         TMPDIR: profiles,
@@ -1152,8 +1152,8 @@ describe("the signed channel workflow", () => {
       // stand-in starts one in a session of its own that names the home only
       // in its environment, as the core starts the login shell.
       const { app } = launchGateApp();
-      const homes = scratchDir("infinitary-data-folder-homes-");
-      const witness = scratchDir("infinitary-data-folder-witness-");
+      const homes = scratchDir("heygm-data-folder-homes-");
+      const witness = scratchDir("heygm-data-folder-witness-");
       const check = await runGate(
         join(root, "scripts", "check-user-data-dir.sh"),
         [app, "launch-gate-app"],
@@ -1167,7 +1167,7 @@ describe("the signed channel workflow", () => {
       const running = stopLeftovers(witness);
       expect(readdirSync(witness).sort()).toEqual(["app.pid", "child.pid", "detached.pid"]);
       expect(check.status, check.stderr).toBe(0);
-      expect(check.stdout).toContain("Infinitary.app opens <appData>/launch-gate-app");
+      expect(check.stdout).toContain("HeyGM.app opens <appData>/launch-gate-app");
       expect(running).toEqual([]);
       expect(readdirSync(homes)).toEqual([]);
     },
@@ -1182,7 +1182,7 @@ describe("the signed channel workflow", () => {
 function launchGateApp(): { app: string; version: string } {
   const fixture = join(root, "tests", "fixtures", "launch-gate-app");
   const version: string = JSON.parse(readFileSync(join(fixture, "package.json"), "utf8")).version;
-  const app = join(scratchDir("infinitary-launch-gate-"), "Infinitary.app");
+  const app = join(scratchDir("heygm-launch-gate-"), "HeyGM.app");
   cpSync(join(dirname(electronBinary()), "..", ".."), app, {
     recursive: true,
     verbatimSymlinks: true,
@@ -1261,17 +1261,17 @@ describe("homebrew cask", () => {
       VERSION: "1.2.3",
       SHA256: CASK_SHA256,
       DOWNLOAD_URL:
-        "https://github.com/infinitary-labs/homebrew-tap/releases/download/infinitary-v1.2.3/Infinitary-1.2.3-universal.zip",
+        "https://github.com/tedsimonian/homebrew-tap/releases/download/heygm-v1.2.3/HeyGM-1.2.3-universal.zip",
     }),
   }).toString();
 
   it("carries the D-15 naming and the release artifact", () => {
-    expect(cask).toContain('cask "infinitary" do');
+    expect(cask).toContain('cask "heygm" do');
     expect(cask).toContain('version "1.2.3"');
-    expect(cask).toContain('app "Infinitary.app"');
-    expect(cask).toContain('uninstall quit: "com.getinfinitary.infinitary"');
+    expect(cask).toContain('app "HeyGM.app"');
+    expect(cask).toContain('uninstall quit: "com.heygm.heygm"');
     expect(cask).toContain("depends_on macos:");
-    expect(cask).toContain('conflicts_with cask: "infinitary@alpha"');
+    expect(cask).toContain('conflicts_with cask: "heygm@alpha"');
   });
 
   it("quits and zaps the bundle electron-builder builds", () => {
@@ -1282,9 +1282,9 @@ describe("homebrew cask", () => {
     // Electron's userData is the package.json name, not the productName
     // (src/shared/userDataFolders.ts); the dev flavor's folder is not the
     // cask's to remove.
-    expect(cask).toContain('"~/Library/Application Support/infinitary"');
-    expect(cask).not.toContain("infinitary-dev");
-    expect(cask).toContain('"~/Library/Preferences/com.getinfinitary.infinitary.plist"');
+    expect(cask).toContain('"~/Library/Application Support/heygm"');
+    expect(cask).not.toContain("heygm-dev");
+    expect(cask).toContain('"~/Library/Preferences/com.heygm.heygm.plist"');
   });
 });
 
@@ -1293,7 +1293,7 @@ describe("the alpha (roadmap 1.2)", () => {
   // artifact is a release on the public tap itself, under the app-prefixed
   // tag, where Homebrew fetches it without a credential (docs/alpha.md).
   const PUBLIC_URL =
-    "https://github.com/infinitary-labs/homebrew-tap/releases/download/infinitary-v1.2.3/Infinitary-1.2.3-universal.zip";
+    "https://github.com/tedsimonian/homebrew-tap/releases/download/heygm-v1.2.3/HeyGM-1.2.3-universal.zip";
   const notice = read("packaging/alpha-notice.txt").trim();
 
   function generate(downloadUrl: string, channel?: string, version = "1.2.3"): string {
@@ -1308,7 +1308,7 @@ describe("the alpha (roadmap 1.2)", () => {
     }).toString();
   }
   const ALPHA_URL =
-    "https://github.com/infinitary-labs/homebrew-tap/releases/download/infinitary-alpha-v1.2.4-alpha.7/Infinitary-1.2.4-alpha.7-universal.zip";
+    "https://github.com/tedsimonian/homebrew-tap/releases/download/heygm-alpha-v1.2.4-alpha.7/HeyGM-1.2.4-alpha.7-universal.zip";
   // The workflow's interface writes each channel's cask once; the
   // generator's rules run in-process through the producer the wrapper calls
   // (each wrapper run starts Node and Vite, about a second on hosted Linux).
@@ -1319,39 +1319,39 @@ describe("the alpha (roadmap 1.2)", () => {
 
   it("refuses a download URL on either product repository, a foreign host, or another release on the tap", () => {
     for (const url of [
-      "https://github.com/infinitary-labs/infinitary-apps/releases/download/v1.2.3/Infinitary-1.2.3-universal.zip",
-      "https://github.com/infinitary-labs/infinitary/releases/download/v1.2.3/Infinitary-1.2.3-universal.zip",
-      "https://example.com/Infinitary-1.2.3-universal.zip",
-      "https://example.com/infinitary-labs/homebrew-tap/releases/download/infinitary-v1.2.3/Infinitary-1.2.3-universal.zip",
-      "https://github.com/infinitary-labs/homebrew-tap/archive/infinitary-v1.2.3.zip",
-      "https://github.com/infinitary-labs/homebrew-tap/releases/download/v1.2.3/Infinitary-1.2.3-universal.zip",
-      "https://github.com/infinitary-labs/homebrew-tap/releases/download/other-tool-v1.2.3/Infinitary-1.2.3-universal.zip",
-      "https://github.com/infinitary-labs/homebrew-tap/releases/download/infinitary-v1.2.2/Infinitary-1.2.3-universal.zip",
+      "https://github.com/tedsimonian/heygm/releases/download/v1.2.3/HeyGM-1.2.3-universal.zip",
+      "https://github.com/tedsimonian/heygm/releases/download/v1.2.3/HeyGM-1.2.3-universal.zip",
+      "https://example.com/HeyGM-1.2.3-universal.zip",
+      "https://example.com/tedsimonian/homebrew-tap/releases/download/heygm-v1.2.3/HeyGM-1.2.3-universal.zip",
+      "https://github.com/tedsimonian/homebrew-tap/archive/heygm-v1.2.3.zip",
+      "https://github.com/tedsimonian/homebrew-tap/releases/download/v1.2.3/HeyGM-1.2.3-universal.zip",
+      "https://github.com/tedsimonian/homebrew-tap/releases/download/other-tool-v1.2.3/HeyGM-1.2.3-universal.zip",
+      "https://github.com/tedsimonian/homebrew-tap/releases/download/heygm-v1.2.2/HeyGM-1.2.3-universal.zip",
       // The retired separate releases repository.
-      "https://github.com/infinitary-labs/infinitary-releases/releases/download/v1.2.3/Infinitary-1.2.3-universal.zip",
+      "https://github.com/tedsimonian/heygm-releases/releases/download/v1.2.3/HeyGM-1.2.3-universal.zip",
     ]) {
       expect(() => render(url), url).toThrow(/public release asset/);
     }
     expect(() =>
       generate(
-        "https://github.com/infinitary-labs/infinitary/releases/download/v1.2.3/Infinitary-1.2.3-universal.zip",
+        "https://github.com/tedsimonian/heygm/releases/download/v1.2.3/HeyGM-1.2.3-universal.zip",
       ),
     ).toThrow(/public release asset/);
     expect(stableCask).toContain(
-      'url "https://github.com/infinitary-labs/homebrew-tap/releases/download/infinitary-v#{version}/Infinitary-#{version}-universal.zip"',
+      'url "https://github.com/tedsimonian/homebrew-tap/releases/download/heygm-v#{version}/HeyGM-#{version}-universal.zip"',
     );
   });
 
   it("writes the alpha cask on request, and refuses what neither channel carries", () => {
-    expect(alphaCask).toContain('cask "infinitary@alpha" do');
-    expect(alphaCask).toContain('conflicts_with cask: "infinitary"');
+    expect(alphaCask).toContain('cask "heygm@alpha" do');
+    expect(alphaCask).toContain('conflicts_with cask: "heygm"');
     expect(alphaCask).toContain(String.raw`"{\"schemaVersion\":1,\"channel\":\"alpha\"}\n",`);
     // The alpha cask may carry the stable artifact handed to it.
-    expect(render(PUBLIC_URL, "alpha")).toContain('cask "infinitary@alpha" do');
+    expect(render(PUBLIC_URL, "alpha")).toContain('cask "heygm@alpha" do');
     // Stable never carries an alpha version; an alpha version lives only under its own tag.
     expect(() => render(ALPHA_URL, "stable", "1.2.4-alpha.7")).toThrow(/not a stable version/);
     expect(() =>
-      render(ALPHA_URL.replaceAll("infinitary-alpha-v", "infinitary-v"), "alpha", "1.2.4-alpha.7"),
+      render(ALPHA_URL.replaceAll("heygm-alpha-v", "heygm-v"), "alpha", "1.2.4-alpha.7"),
     ).toThrow(/public release asset/);
     // What only the wrapper reads: the channel and checksum from the environment.
     expect(() => generate(PUBLIC_URL, "beta")).toThrow(/not stable or alpha/);
@@ -1364,15 +1364,15 @@ describe("the alpha (roadmap 1.2)", () => {
   });
 
   // The captain's site address (FI3-1780's question 4, INF-12): every cask,
-  // on Infinitary's tap and Firstmate 3000's, links to Infinitary's website,
+  // on HeyGM's tap and Firstmate 3000's, links to HeyGM's website,
   // never a repository.
-  it("points the cask's homepage at Infinitary's website, never a repository", () => {
+  it("points the cask's homepage at HeyGM's website, never a repository", () => {
     const oldCask = renderCask(
       "stable",
       {
         version: "1.2.3",
         sha256: CASK_SHA256,
-        downloadUrl: `https://github.com/${FIRSTMATE_TAP.repo}/releases/download/${FIRSTMATE_TAP.stableTagPrefix}1.2.3/Infinitary-1.2.3-universal.zip`,
+        downloadUrl: `https://github.com/${FIRSTMATE_TAP.repo}/releases/download/${FIRSTMATE_TAP.stableTagPrefix}1.2.3/HeyGM-1.2.3-universal.zip`,
       },
       notice,
       FIRSTMATE_TAP,
@@ -1380,7 +1380,7 @@ describe("the alpha (roadmap 1.2)", () => {
     for (const cask of [stableCask, alphaCask, oldCask]) {
       expect(/^ {2}homepage "([^"]*)"$/m.exec(cask)?.[1]).toBe(HOMEPAGE);
     }
-    expect(HOMEPAGE).toMatch(/^https:\/\/getinfinitary\.com\/$/);
+    expect(HOMEPAGE).toMatch(/^https:\/\/heygm\.invalid\/$/);
   });
 
   it("carries the one-paragraph alpha notice as the cask's caveats, before the channel paragraph", () => {
@@ -1393,16 +1393,16 @@ describe("the alpha (roadmap 1.2)", () => {
       // Approved company-operator wording: people reading either cask see
       // the company, not its founder, and the product's feedback channel.
       const disclosure = (first ?? "").replace(/\s+/g, " ").trim();
-      expect(disclosure).toContain("so Infinitary Labs, Inc. can see");
+      expect(disclosure).toContain("so HeyGM contributors can see");
       expect(disclosure).toMatch(
         /Feedback is welcome on Discord: https:\/\/discord\.gg\/Wsy2NpnZDu$/,
       );
     }
-    expect(notice).toMatch(/^Infinitary is in alpha: a pre-release build/);
+    expect(notice).toMatch(/^HeyGM is in alpha: a pre-release build/);
     expect(notice).toContain(
-      "The public home for Infinitary’s source code and releases is https://github.com/infinitary-labs/infinitary-apps.",
+      "The public home for HeyGM’s source code and releases is https://github.com/tedsimonian/heygm.",
     );
-    expect(notice).toContain("https://getinfinitary.com/privacy");
+    expect(notice).toContain("https://heygm.invalid/privacy");
     expect(notice).toContain("no warranty");
     // Diagnostics is disclosed - the events, the install ID and its reset -
     // with its opt-out (docs/sharing.md).
@@ -1496,12 +1496,12 @@ describe("the alpha (roadmap 1.2)", () => {
   it.skipIf(homebrew === null)(
     "passes Homebrew's own style cops (the real consumer's read of both casks)",
     () => {
-      const work = realpathSync(scratchDir("infinitary-cask-"));
+      const work = realpathSync(scratchDir("heygm-cask-"));
       // Homebrew reads a file as a cask by its place under Casks/, as in the tap.
       const dir = join(work, "Casks");
       mkdirSync(dir);
-      const stable = join(dir, "infinitary.rb");
-      const alpha = join(dir, "infinitary@alpha.rb");
+      const stable = join(dir, "heygm.rb");
+      const alpha = join(dir, "heygm@alpha.rb");
       writeFileSync(stable, stableCask);
       writeFileSync(alpha, alphaCask);
       const { brew, env } = scratchHomebrew(homebrew as string, work);
@@ -1525,7 +1525,7 @@ describe("update indicator alignment", () => {
     ] as const) {
       const target = buildUpdateTarget({
         version,
-        assetName: `Infinitary-${version}-universal.zip`,
+        assetName: `HeyGM-${version}-universal.zip`,
         sha256: CASK_SHA256,
         sourceCommit: "c".repeat(40),
       });

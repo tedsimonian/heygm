@@ -13,7 +13,7 @@ export function skipsDesktopSweep(paths: readonly string[] | undefined): boolean
     paths.some(phonePath) &&
     paths.every(
       (path) =>
-        (phonePath(path) && path !== "ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt") ||
+        (phonePath(path) && path !== "ios/HeyGM/HeyGMApp/Fonts/Font-licenses.txt") ||
         path.startsWith("release-notes/changes/"),
     )
   );

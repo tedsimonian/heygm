@@ -422,7 +422,7 @@ export function creditsOfferCardId(accountId: string, deviceId?: string): string
 /**
  * A spent account's saved resets on its run-out card (docs/quota.md, "Saved
  * resets"): how many would refill its allowance now, and a link to the
- * provider's usage page, where the captain can use one without Infinitary;
+ * provider's usage page, where the captain can use one without HeyGM;
  * the card's Use a saved reset uses one through Codex (docs/codex-client.md),
  * and these words carry its label's fact, with any other button's in `labels`
  * (one mark holds a card's labels). Empty for a provider with no such page.
@@ -1044,7 +1044,7 @@ export function antigravityAgySignInCardId(computer: string | null): string {
  * The one card a computer whose saved Antigravity setup moved onto one
  * account on agy's own sign-in gets (docs/antigravity-client.md, "One
  * account on agy's own sign-in"): which account it kept, that the sign-ins
- * Infinitary saved are deleted, that the others are removed when there were
+ * HeyGM saved are deleted, that the others are removed when there were
  * any, and where to sign agy in again.
  */
 export function antigravityAgySignInCard(input: {

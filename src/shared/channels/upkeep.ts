@@ -276,7 +276,7 @@ export const upkeepChannels = {
     response: presenceSettingsSchema,
   },
   /**
-   * What Reset Infinitary's question counts before the person answers it
+   * What Reset HeyGM's question counts before the person answers it
    * (docs/reset.md), asked by this computer's window or by a computer that
    * controls this first mate, whose own row resets both.
    */
@@ -301,7 +301,7 @@ export const upkeepChannels = {
     response: okSchema,
   },
   /**
-   * Reset Infinitary from a computer that controls this first mate, once the
+   * Reset HeyGM from a computer that controls this first mate, once the
    * person there confirmed it with that computer's own system confirmation
    * (docs/reset.md, "From a computer that controls the first mate"). Only
    * that computer's window program asks it, over the connection; the home

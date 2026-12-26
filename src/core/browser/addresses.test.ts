@@ -199,7 +199,7 @@ describe("public addresses", () => {
       [(0xfd20n << 112n) | (0x00cen << 96n) | 0x0254n, 128],
     ];
 
-    const cases = Number(process.env.INFINITARY_FV_CASES ?? 2000);
+    const cases = Number(process.env.HEYGM_FV_CASES ?? 2000);
     for (let i = 0; i < cases; i += 1) {
       const bucket = i % 4;
       let address: string;

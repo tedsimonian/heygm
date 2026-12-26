@@ -105,7 +105,7 @@ const PALETTES: Readonly<Record<WrappedColors, Palette>> = {
 };
 
 /** The domain every picture names in its corner; a web address, never translated. */
-const SITE = "getinfinitary.com";
+const SITE = "heygm.invalid";
 
 type TextStyle = {
   size: number;
@@ -229,7 +229,7 @@ class Painter {
     this.places.push({ place, number, x, y, w, h });
   }
 
-  /** Infinitary's mark: a hexagon of six points around a smaller turned one. */
+  /** HeyGM's mark: a hexagon of six points around a smaller turned one. */
   mark(cx: number, cy: number, r: number, color = this.p.accent) {
     const corners = (radius: number, turn: number) =>
       Array.from({ length: 6 }, (_, i) => {

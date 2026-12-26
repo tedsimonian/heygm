@@ -99,9 +99,9 @@ describe("the knowledge pair", () => {
       expect(line).not.toContain(findingId);
       expect(line).not.toContain("Alpha-to-stable");
     }
-    if (process.env.INFINITARY_KNOWLEDGE_EVIDENCE) {
+    if (process.env.HEYGM_KNOWLEDGE_EVIDENCE) {
       writeFileSync(
-        join(process.env.INFINITARY_KNOWLEDGE_EVIDENCE, "tool-measurement.json"),
+        join(process.env.HEYGM_KNOWLEDGE_EVIDENCE, "tool-measurement.json"),
         JSON.stringify(
           {
             fixture: "Synthetic audit-shaped entries, not the captain's collection",

@@ -20,7 +20,7 @@ describe("a unit test's git under a person's global signing", () => {
   it("commits and tags a seed repository without signing", () => {
     const home = signingOnHome();
     const env = home.env();
-    const repo = join(scratchDir("infinitary-signing-seed-"), "repo");
+    const repo = join(scratchDir("heygm-signing-seed-"), "repo");
     expect(git(env, "init", "--quiet", "--initial-branch=main", repo).status).toBe(0);
 
     const commit = git(env, "-C", repo, "commit", "--allow-empty", "-m", "init");
@@ -42,7 +42,7 @@ describe("a unit test's git under a person's global signing", () => {
     const home = signingOnHome();
     const env = home.env();
     delete env.GIT_CONFIG_COUNT;
-    const repo = join(scratchDir("infinitary-signing-seed-"), "repo");
+    const repo = join(scratchDir("heygm-signing-seed-"), "repo");
     expect(git(env, "init", "--quiet", "--initial-branch=main", repo).status).toBe(0);
 
     const commit = git(env, "-C", repo, "commit", "--allow-empty", "-m", "init");
@@ -81,7 +81,7 @@ describe("holdRunnerGitSettings", () => {
       GIT_CONFIG_VALUE_0: "true",
     });
     holdRunnerGitSettings(env);
-    const repo = join(scratchDir("infinitary-signing-seed-"), "repo");
+    const repo = join(scratchDir("heygm-signing-seed-"), "repo");
     expect(git(env, "init", "--quiet", "--initial-branch=main", repo).status).toBe(0);
     expect(git(env, "-C", repo, "commit", "--allow-empty", "-m", "init").status).toBe(0);
     expect(home.signerCalls()).toEqual([]);

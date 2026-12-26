@@ -39,7 +39,7 @@ export function useHomeMove(
   const [leave, setLeave] = useState<MoveLeave>(KEEP_BOTH);
   const [progress, setProgress] = useState<HomeMoveProgress | null>(null);
   useEffect(() => {
-    const homeMove = window.infinitary?.devices?.homeMove;
+    const homeMove = window.heygm?.devices?.homeMove;
     if (!homeMove || !enabled) {
       setProgress(null);
       setAsking(null);
@@ -111,7 +111,7 @@ export function LookForSpace({
   if (!gap.offer || !line) return null;
   const press = () => {
     setAsking(true);
-    void window.infinitary.devices.homeMove
+    void window.heygm.devices.homeMove
       .lookForSpace(deviceId, line)
       .then(setAnswer)
       .catch(() => setAnswer({ ok: false, text: m.settingsDevicesMoveCouldNot({ device: label }) }))
@@ -211,7 +211,7 @@ export function HomeMoveQuestion({
     let current = true;
     setReady(null);
     setCheckedAddress(null);
-    window.infinitary.devices.homeMove
+    window.heygm.devices.homeMove
       .ready(device.id, leave)
       .then((answer) => {
         if (current) setReady(answer);
@@ -236,7 +236,7 @@ export function HomeMoveQuestion({
         setReadyRead((read) => read + 1);
       }
     };
-    void window.infinitary.devices.homeMove
+    void window.heygm.devices.homeMove
       .start(
         device.id,
         leave,
@@ -250,7 +250,7 @@ export function HomeMoveQuestion({
       .finally(() => setStarting(false));
   };
   const cancel = () => {
-    void window.infinitary.devices.homeMove
+    void window.heygm.devices.homeMove
       .cancel()
       .then((answer) => {
         if (!answer.ok) setProblem(answer.text);
@@ -259,7 +259,7 @@ export function HomeMoveQuestion({
   };
   const startHere = () => {
     setProblem(null);
-    void window.infinitary.devices.homeMove
+    void window.heygm.devices.homeMove
       .startHere()
       .then((answer) => {
         if (!answer.ok) setProblem(answer.text);

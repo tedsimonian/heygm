@@ -78,7 +78,7 @@ export function builtAppDir(cwd = process.cwd()): string {
 export function packagedEntry(appDir = builtAppDir(), devFlavor = false, version?: string): string {
   let metadataDir = appDir;
   if (devFlavor) {
-    metadataDir = scratchDir("infinitary-dev-package-");
+    metadataDir = scratchDir("heygm-dev-package-");
     for (const name of readdirSync(appDir)) {
       if (name !== "package.json") symlinkSync(join(appDir, name), join(metadataDir, name));
     }
@@ -86,15 +86,15 @@ export function packagedEntry(appDir = builtAppDir(), devFlavor = false, version
       join(metadataDir, "package.json"),
       JSON.stringify({
         ...JSON.parse(readFileSync(join(appDir, "package.json"), "utf8")),
-        infinitaryBuildFlavor: "dev",
+        heygmBuildFlavor: "dev",
       }),
     );
   }
   // A released build carries its self-source resources. Model that bundle,
   // rather than reading Electron's own empty Resources folder.
-  const resourcesDir = scratchDir("infinitary-packaged-resources-");
+  const resourcesDir = scratchDir("heygm-packaged-resources-");
   symlinkSync(appDir, join(resourcesDir, "self-source"), "dir");
-  const entry = join(scratchDir("infinitary-packaged-entry-"), "entry.mjs");
+  const entry = join(scratchDir("heygm-packaged-entry-"), "entry.mjs");
   writeFileSync(
     entry,
     `
@@ -143,7 +143,7 @@ export function packagedEntry(appDir = builtAppDir(), devFlavor = false, version
  * installed app does.
  */
 export function shippedChromiumEntry(appDir = builtAppDir()): string {
-  const entry = join(scratchDir("infinitary-shipped-chromium-entry-"), "entry.mjs");
+  const entry = join(scratchDir("heygm-shipped-chromium-entry-"), "entry.mjs");
   writeFileSync(
     entry,
     `
@@ -166,7 +166,7 @@ export function shippedChromiumEntry(appDir = builtAppDir()): string {
  * reread, a placement sweep (docs/architecture.md, "One clock"). A spec
  * spreads it into `env`; a packaged launch ignores it.
  */
-export const SHORT_TICK = { INFINITARY_TICK_PERIOD_MS: "2000" };
+export const SHORT_TICK = { HEYGM_TICK_PERIOD_MS: "2000" };
 
 export type LaunchOptions = {
   /** A test-only main entry injecting host capabilities; the real built renderer and isolation stay unchanged. */
@@ -273,7 +273,7 @@ export type LaunchOptions = {
    * Let a Claude session run real turns: the default stub hands a turn
    * session to the SDK's own client, talking to the mock provider
    * (`tests/e2e/mockClaudeClient.ts`, turn mode). Needs a mock provider;
-   * ignored when the spec names its own INFINITARY_CLAUDE_CLI. An object names
+   * ignored when the spec names its own HEYGM_CLAUDE_CLI. An object names
    * how the boxed client signs in and how often it retries.
    */
   claudeTurns?: boolean | Omit<MockClaudeTurns, "baseUrl" | "proxy">;
@@ -523,11 +523,11 @@ export function hermeticEnv(input: {
     ...(withoutAwsEnvironment(withoutRunnerSession(process.env)) as Record<string, string>),
     // Never inherit a leftover Vite dev server: e2e must load the bundle.
     ELECTRON_RENDERER_URL: "",
-    INFINITARY_USER_DATA_DIR: userDataDir,
+    HEYGM_USER_DATA_DIR: userDataDir,
     HOME: homeDir,
     // Chromium's own Linux temporary files belong to this app, not the
     // run root, including when a process aborts during startup.
-    TMPDIR: scratchDir("infinitary-app-tmp-"),
+    TMPDIR: scratchDir("heygm-app-tmp-"),
     CFFIXED_USER_HOME: homeDir,
     // Linux desktop libraries follow XDG rather than HOME when these are
     // inherited. Keep every app's caches and configuration private too.
@@ -544,26 +544,26 @@ export function hermeticEnv(input: {
     ...closedRunEnv({ dir: userDataDir }),
     // A journey's call waits on the window and the first mate, so a quiet
     // close at the real 30 s could land between its steps; an hour never does.
-    INFINITARY_LIVE_VOICE_QUIET_MS: "3600000",
+    HEYGM_LIVE_VOICE_QUIET_MS: "3600000",
     // Only an explicit Chrome trial may use an installed browser.
-    INFINITARY_TASK_BROWSER_ENGINE:
-      process.env.INFINITARY_TASK_BROWSER_ENGINE === "chrome" ? "chrome" : "built-in",
+    HEYGM_TASK_BROWSER_ENGINE:
+      process.env.HEYGM_TASK_BROWSER_ENGINE === "chrome" ? "chrome" : "built-in",
     // Every runtime's crewmates and first mate are served the app's tools, not
     // commands, unless the spec names another setting (docs/axi-commands.md,
     // "The switch"): a journey runs at a release version, where Claude crewmates
     // are served commands, and the stand-in models script tool calls. A spec
     // that reads the shipped switch names an empty setting.
-    INFINITARY_APP_TOOL_COMMANDS: "none",
+    HEYGM_APP_TOOL_COMMANDS: "none",
     // The computer's size is the common 16 GB, eight-processor one's, never
     // the runner's own (src/core/browser/browserLimit.ts): it runs four task
     // browsers, where a small runner would run one or two. A spec names
     // another size in `env`.
-    INFINITARY_COMPUTER_SIZE: "16gb/8",
+    HEYGM_COMPUTER_SIZE: "16gb/8",
     // The app speaks English unless the spec names another language, so a
     // runner whose own computer asks for another one still reads the words
     // the journeys expect (docs/i18n.md, "The language choice").
-    INFINITARY_LANGUAGE: "en",
-    INFINITARY_CONNECTION_LOOPBACK_PORT: loopbackPort,
+    HEYGM_LANGUAGE: "en",
+    HEYGM_CONNECTION_LOOPBACK_PORT: loopbackPort,
   };
 }
 
@@ -580,13 +580,13 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
   // Throwaway dirs survive `close()`: a relaunch test reads the same
   // userData after the first app has quit. scratchDir removes them when this
   // Playwright worker exits, inside the run's private TMPDIR either way.
-  const userDataDir = options.userDataDir ?? scratchDir("infinitary-e2e-");
+  const userDataDir = options.userDataDir ?? scratchDir("heygm-e2e-");
   // An emulated installed build reads the real release feed, as a Linux copy
   // on any computer since its host composition reads Linux: a fresh folder
   // would count every packaged launch as one more Linux copy marking a new
   // month (docs/sharing.md, "The update check's active mark").
   if (options.packaged) markActiveToday(userDataDir);
-  const homeDir = options.homeDir ?? scratchDir("infinitary-home-");
+  const homeDir = options.homeDir ?? scratchDir("heygm-home-");
   options.prepareHome?.(homeDir);
 
   let mockProvider: MockProviderServer | undefined = options.reuseMockProvider;
@@ -608,7 +608,7 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
   }
   // A spec may name its own loopback port in `env`, which wins below.
   const loopbackPort =
-    options.env?.INFINITARY_CONNECTION_LOOPBACK_PORT ?? String(await connectionPort(userDataDir));
+    options.env?.HEYGM_CONNECTION_LOOPBACK_PORT ?? String(await connectionPort(userDataDir));
   const screen = options.ownScreen
     ? await startOwnScreen().catch(async (error: unknown) => {
         if (ownsMockProvider) await mockProvider?.close();
@@ -626,7 +626,7 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
     chromiumSandbox: true,
     // Playwright removes its own artifacts dir only when the app closes
     // cleanly; a scratch one goes even when closeApp has to kill the app.
-    artifactsDir: scratchDir("infinitary-pw-artifacts-"),
+    artifactsDir: scratchDir("heygm-pw-artifacts-"),
     ...(options.recordVideo ? { recordVideo: options.recordVideo } : {}),
     // Fake media devices: hold-to-talk opens a synthetic mic, so the app
     // never asks for the real one. macOS still asks for the runner's
@@ -643,7 +643,7 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
       // That is the first-launch failure on verify run 35928921757: the
       // process died after "Debugger attached" and before "DevTools
       // listening", with no SingletonLock line of its own (it was the
-      // victim). The path matches INFINITARY_USER_DATA_DIR, which still wins
+      // victim). The path matches HEYGM_USER_DATA_DIR, which still wins
       // `chooseUserDataDir` and keeps the window hidden.
       `--user-data-dir=${userDataDir}`,
       "--use-fake-device-for-media-stream",
@@ -670,13 +670,13 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
     ],
     env: {
       ...hermeticEnv({ userDataDir, homeDir, loopbackPort }),
-      INFINITARY_VOICE_MODEL_READY: options.voiceModelReady === false ? "0" : "1",
+      HEYGM_VOICE_MODEL_READY: options.voiceModelReady === false ? "0" : "1",
       // macOS's microphone answer is the spec's, never this Mac's own
       // (src/main/voice/micAccess.ts); a spec names another in `env`.
-      INFINITARY_MIC_ACCESS: "granted",
+      HEYGM_MIC_ACCESS: "granted",
       // So is whether this computer has a graphics card for speech
       // (src/main/voice/graphicsCard.ts): the hosted Linux runner has none.
-      INFINITARY_GRAPHICS_CARD: "present",
+      HEYGM_GRAPHICS_CARD: "present",
       // And what its speech library can do there (docs/architecture.md
       // section 8, "Where speech runs"): the stand-in voice helper lists
       // WebGPU, as the library's builds for Apple silicon and Linux x64 do.
@@ -685,7 +685,7 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
       ...(options.useAppVoiceHelper
         ? {}
         : {
-            INFINITARY_VOICE_HELPER_ENTRY: writeVoiceHelperStandIn(
+            HEYGM_VOICE_HELPER_ENTRY: writeVoiceHelperStandIn(
               options.voiceTranscript ?? "",
               options.voiceHelperStuckOnce,
             ),
@@ -693,9 +693,9 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
       // The Claude transport runs the client the MACHINE has installed (F14),
       // and a developer's real one must never be spawned by a test. Every
       // run gets the stub unless the spec names its own path.
-      ...(options.env?.INFINITARY_CLAUDE_CLI === undefined
+      ...(options.env?.HEYGM_CLAUDE_CLI === undefined
         ? {
-            INFINITARY_CLAUDE_CLI: writeMockClaudeClient(
+            HEYGM_CLAUDE_CLI: writeMockClaudeClient(
               options.claudeTurns ? homeDir : defaultClaudeStubDir(userDataDir),
               options.claudeTurns && mockProvider
                 ? {
@@ -711,8 +711,8 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
       // Codex's CLI is the one the person installed too (docs/codex-client.md),
       // and a developer's real one would spend a saved reset: every run names
       // a path with nothing there unless the spec names its own stand-in.
-      ...(options.env?.INFINITARY_CODEX_CLI === undefined
-        ? { INFINITARY_CODEX_CLI: join(userDataDir, "no-codex-cli") }
+      ...(options.env?.HEYGM_CODEX_CLI === undefined
+        ? { HEYGM_CODEX_CLI: join(userDataDir, "no-codex-cli") }
         : {}),
       ...screen?.env,
       ...options.env,
@@ -779,7 +779,7 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
         if (ownsMockProvider) {
           await mockProvider?.close();
         }
-        if (process.env.INFINITARY_TEST_PROFILE === "1") {
+        if (process.env.HEYGM_TEST_PROFILE === "1") {
           console.log(
             "[e2e-profile]",
             JSON.stringify({

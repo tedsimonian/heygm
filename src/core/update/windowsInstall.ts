@@ -228,7 +228,7 @@ export function windowsHandOverScript(values: {
     "function Recover {",
     "  try {",
     "    Add-Type -AssemblyName System.Windows.Forms",
-    `    [void][System.Windows.Forms.MessageBox]::Show(${literal(WINDOWS_HAND_OVER_WORDS.noCopy(values.page))}, 'Infinitary')`,
+    `    [void][System.Windows.Forms.MessageBox]::Show(${literal(WINDOWS_HAND_OVER_WORDS.noCopy(values.page))}, 'HeyGM')`,
     "  } catch {}",
     "  Start-Process $page",
     "}",
@@ -282,7 +282,7 @@ export function windowsHandOverScript(values: {
 // i18n-exempt: a PowerShell script Windows runs, never shown to a person
 export const RUN_INSTALLER_SCRIPT = [
   "$ErrorActionPreference = 'Stop'",
-  "$encoded = $env:INFINITARY_UPDATE_HAND_OVER",
+  "$encoded = $env:HEYGM_UPDATE_HAND_OVER",
   "$shell = Join-Path $PSHOME 'powershell.exe'",
   "$hidden = New-CimInstance -ClassName Win32_ProcessStartup -ClientOnly -Property @{ ShowWindow = [uint16]0 }",
   '$started = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = "`"$shell`" -NoProfile -NonInteractive -WindowStyle Hidden -EncodedCommand $encoded"; ProcessStartupInformation = $hidden }',
@@ -388,7 +388,7 @@ export function createWindowsInstaller(
           {
             env: {
               ...windowsPowerShellEnv(env),
-              INFINITARY_UPDATE_HAND_OVER: Buffer.from(
+              HEYGM_UPDATE_HAND_OVER: Buffer.from(
                 windowsHandOverScript({
                   pid: options.pid ?? process.pid,
                   installer: file,

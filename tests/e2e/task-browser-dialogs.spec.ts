@@ -97,8 +97,8 @@ test("a page's dialog shows the captain holding the page, who answers it by keys
   const title = `${TASK_BROWSER_TAKE_MARKER}${url} open`;
   const detail = async (): Promise<TaskDetail> =>
     page.evaluate(async (wanted) => {
-      const row = (await window.infinitary.tasks.board()).tasks.find((t) => t.title === wanted);
-      return (row ? await window.infinitary.tasks.detail(row.id) : null) as TaskDetail;
+      const row = (await window.heygm.tasks.board()).tasks.find((t) => t.title === wanted);
+      return (row ? await window.heygm.tasks.detail(row.id) : null) as TaskDetail;
     }, title);
   // Playwright's own connection to every window of the app, the built-in
   // engine's hidden page among them, answers Cancel to a dialog no listener

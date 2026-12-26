@@ -44,7 +44,7 @@ test("a refused pick's line names the model its test call tried, not the earlier
   const bridge = fakeBridge(freshHome());
   bridge.answer("inf:settings:live-voice", KEPT);
   bridge.answer("inf:settings:live-voice:set", REFUSED);
-  Object.defineProperty(window, "infinitary", { value: bridge.api, configurable: true });
+  Object.defineProperty(window, "heygm", { value: bridge.api, configurable: true });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);
@@ -75,7 +75,7 @@ test("Settings opened again names the model the home says the refused test call 
     ...REFUSED,
     tried: { source: TRANSCRIBE.source, model: TRANSCRIBE.model },
   });
-  Object.defineProperty(window, "infinitary", { value: bridge.api, configurable: true });
+  Object.defineProperty(window, "heygm", { value: bridge.api, configurable: true });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);

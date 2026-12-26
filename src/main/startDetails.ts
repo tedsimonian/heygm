@@ -24,11 +24,11 @@ export function startDetails(
       ? `${start.elapsed} s without a reply`
       : `${start.elapsed} s · ${start.onStep} s on step`;
   // i18n-exempt: diagnostic record for a support report, not window copy
-  const facts = `Infinitary ${version}\n${system} (${chip})\n${start.phase}${start.step ? `: ${start.step}` : ""}\n${timing}\nRestarts: ${start.restarts}`;
+  const facts = `HeyGM ${version}\n${system} (${chip})\n${start.phase}${start.step ? `: ${start.step}` : ""}\n${timing}\nRestarts: ${start.restarts}`;
   const params = new URLSearchParams({
     template: "bug.yml",
     // i18n-exempt: the public issue title uses the same English step identifier as the log
-    title: `Infinitary startup: ${start.step ?? start.phase}`,
+    title: `HeyGM startup: ${start.step ?? start.phase}`,
     "what-happened": facts,
     version,
     system: `${system} (${chip})`,

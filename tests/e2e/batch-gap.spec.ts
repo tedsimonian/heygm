@@ -28,7 +28,7 @@ import { focusOn, pressKey } from "./windowKeys";
  */
 test("a batched project's batch gap is set by keys in Settings → Projects and saved on the project", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-batch-gap-");
+  const userDataDir = scratchDir("heygm-batch-gap-");
   const { repoDir } = seedRepo(userDataDir);
   const github = await startGitHubStub();
   seedGitHubSignIn(userDataDir);

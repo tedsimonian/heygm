@@ -78,7 +78,7 @@ export async function announceOnX(
 ): Promise<Outcome> {
   const claim = `refs/announcements/x/v${version}`;
   const posted = `refs/announcements/x-posted/v${version}`;
-  const replay = `Check @getinfinitary first; only if the post is absent, run gh workflow run release-announce.yml --ref main -f channel=x -f mode=replay -f version=${version}.`;
+  const replay = `Check @heygm first; only if the post is absent, run gh workflow run release-announce.yml --ref main -f channel=x -f mode=replay -f version=${version}.`;
   const already = (): Outcome => ({ exit: 0, result: "already_announced", version, message: `${version} was already announced on X.` });
   const ambiguous = (why: string): Outcome => ({ exit: 1, result: "ambiguous", version, message: `${why}. The claim stays; nothing retries automatically. ${replay}` });
 

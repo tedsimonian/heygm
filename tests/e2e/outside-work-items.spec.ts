@@ -146,7 +146,7 @@ async function rowTitled(page: Page, title: string): Promise<string> {
   await expect
     .poll(
       async () => {
-        const board = await page.evaluate(() => window.infinitary.tasks.board());
+        const board = await page.evaluate(() => window.heygm.tasks.board());
         id = board.tasks.find((row) => row.title === title)?.id ?? "";
         return id;
       },
@@ -170,7 +170,7 @@ const briefText = (request: string) => JSON.stringify(JSON.parse(request || "{}"
 
 test("an issue on GitHub hears how its fix ended: a reply and a close on one click, after the merge and release", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = arrange("infinitary-outside-issue-");
+  const userDataDir = arrange("heygm-outside-issue-");
   github = await startGitHubStub();
   github.setProjects([
     { fullName: "octo/meterlab", private: true, updatedAt: "2026-09-22T10:00:00Z" },
@@ -185,7 +185,7 @@ test("an issue on GitHub hears how its fix ended: a reply and a close on one cli
 
   await send(page, OUTSIDE_ISSUE_ASK);
   const id = await rowTitled(page, OUTSIDE_ISSUE_TITLE);
-  const detail = () => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+  const detail = () => page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
   // The first mate's one call filed a reader: it only answers in words.
   expect((await detail())?.deliverable).toBe("answer");
 
@@ -194,9 +194,7 @@ test("an issue on GitHub hears how its fix ended: a reply and a close on one cli
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).some(
-          (one) => one.title === title,
-        ),
+        (await page.evaluate(() => window.heygm.cards.list())).some((one) => one.title === title),
       { timeout: 60_000 },
     )
     .toBe(true);
@@ -221,7 +219,7 @@ test("an issue on GitHub hears how its fix ended: a reply and a close on one cli
   expect(github.commentsOn(STUB_OPEN_ISSUE)).toEqual([]);
   expect(github.openIssueState()).toBe("open");
 
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   if (evidence) {
     await resizeWindow(app, page, { width: 1100, height: 860 });
     await page.screenshot({ path: join(evidence, "outside-issue-card.png") });
@@ -257,9 +255,9 @@ test("an issue on GitHub hears how its fix ended: a reply and a close on one cli
 
 test("a ticket in the captain's tracker hears how its fix ended through that integration's own card", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = arrange("infinitary-outside-ticket-");
+  const userDataDir = arrange("heygm-outside-ticket-");
   github = await startGitHubStub();
-  const notes = join(scratchDir("infinitary-outside-notes-"), "notes.json");
+  const notes = join(scratchDir("heygm-outside-notes-"), "notes.json");
   writeFileSync(notes, JSON.stringify({ notes: SAMPLE_NOTES }));
   launched = await launchApp({
     withMockProvider: true,
@@ -268,14 +266,14 @@ test("a ticket in the captain's tracker hears how its fix ended through that int
     env: github.env,
   });
   const { app, page } = launched;
-  await page.evaluate((server) => window.infinitary.integrations.addMcp(server), {
+  await page.evaluate((server) => window.heygm.integrations.addMcp(server), {
     name: "Notes",
     runs: `'${process.execPath}' '${NOTES_STAND_IN}' stdio modern '${notes}'`,
   });
 
   await send(page, OUTSIDE_TICKET_ASK);
   const id = await rowTitled(page, OUTSIDE_TICKET_TITLE);
-  const detail = () => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+  const detail = () => page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
   // Filed read-only as the guide says, and with no reader mark: only the captain's people write the ticket.
   expect(
     readSavedData(userDataDir, (db) => new TaskStore(db).get(id)?.shape?.unsafe_data_reader),
@@ -285,9 +283,7 @@ test("a ticket in the captain's tracker hears how its fix ended through that int
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).some(
-          (one) => one.title === title,
-        ),
+        (await page.evaluate(() => window.heygm.cards.list())).some((one) => one.title === title),
       { timeout: 60_000 },
     )
     .toBe(true);
@@ -299,7 +295,7 @@ test("a ticket in the captain's tracker hears how its fix ended through that int
   expect(brief).toContain(CREW_LINE);
   expect(JSON.parse(readFileSync(notes, "utf8")).notes).not.toContain(OUTSIDE_TICKET_NOTE);
 
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   if (evidence) {
     await resizeWindow(app, page, { width: 1100, height: 860 });
     await page.screenshot({ path: join(evidence, "outside-ticket-card.png") });

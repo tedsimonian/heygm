@@ -78,7 +78,7 @@ function recordings(
   sessions: { dir: string[]; lines: Line[] }[],
   tables: Record<string, unknown[]>,
 ): string {
-  const root = scratchDir("infinitary-replay-recording-");
+  const root = scratchDir("heygm-replay-recording-");
   for (const [n, session] of sessions.entries()) {
     const dir = join(root, ...session.dir);
     mkdirSync(dir, { recursive: true });

@@ -42,7 +42,7 @@ export function startsByTask(pid: number, schtasks: string, label: string): Star
     withdraw,
     ready: async () => {
       await withdraw();
-      asked = join(tmpdir(), `infinitary-start-again-${randomUUID()}`);
+      asked = join(tmpdir(), `heygm-start-again-${randomUUID()}`);
       try {
         await writeFile(asked, "");
       } catch {

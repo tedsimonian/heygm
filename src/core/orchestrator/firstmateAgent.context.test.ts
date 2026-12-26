@@ -276,7 +276,7 @@ describe("a crew row's job while its heavy run waits in its line", () => {
     // Outside issue #516 (INF-11765): the row said "running" beside its own
     // line_wait. The job is the shell job running the waiting wrapper, as the
     // home's job registry names it; the line job is ComputerLoads.oldestLineJob's.
-    const INSTALL = "infinitary-load-axi run --processors 4 --memory-mib 12288 -- pnpm install";
+    const INSTALL = "heygm-load-axi run --processors 4 --memory-mib 12288 -- pnpm install";
     const started = Date.now();
     let state: "waiting" | "running" = "waiting";
     const fixture = setup({
@@ -400,7 +400,7 @@ describe("INF-1117: scope snapshots follow changes and context lifetime", () => 
     });
     repos.unregister(other.repo.id);
     expect((await next()).project_scopes).toEqual(snapshot("not set"));
-    const personalPath = scratchDir("infinitary-scope-personal-");
+    const personalPath = scratchDir("heygm-scope-personal-");
     repos.ensurePersonal(personalPath);
     expect((await next()).project_scopes).toBeUndefined();
     const repoRows = decodeContext(session.prompts.at(-1) as string).repos as unknown as {
@@ -1034,7 +1034,7 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
         jobs.has(id)
           ? {
               jobId: `job-${id}`,
-              command: "infinitary-load-axi run -- pnpm test",
+              command: "heygm-load-axi run -- pnpm test",
               startedAt: joined,
             }
           : undefined,

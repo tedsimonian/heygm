@@ -88,7 +88,7 @@ async function expectBakeryCopy(copy: string): Promise<void> {
 
 test("a folder on a computer that runs work is copied into the home's projects folder with its branches, tags and changes, and the folder there stays as it is", async () => {
   const me = user();
-  const userData = scratchDir("infinitary-run-work-folder-home-");
+  const userData = scratchDir("heygm-run-work-folder-home-");
   const port = await claimedPort();
   const pairing = new DevicePairing({
     dir: join(userData, "devices"),
@@ -103,7 +103,7 @@ test("a folder on a computer that runs work is copied into the home's projects f
     now: Date.now,
     binding: { backend: "claude", accountId: "claude" },
     profiles: { pi: PI_CONTROL_PROFILE, claude: CLAUDE_CONTROL_PROFILE },
-    files: { home: scratchDir("infinitary-run-work-folder-home-folder-"), name: "Studio" },
+    files: { home: scratchDir("heygm-run-work-folder-home-folder-"), name: "Studio" },
   });
   homes.push(home);
   await home.listen();
@@ -189,10 +189,10 @@ test("Settings' Add project offers Folder on each computer that runs work, check
   const app = await launchApp({ withMockProvider: true });
   apps.push(app);
   const { page } = app;
-  const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
   // The work folder sits in its app data folder, as a real computer keeps it:
   // the files command closes that whole folder.
-  const dataDir = join(scratchDir("infinitary-run-work-folder-computer-"), "work");
+  const dataDir = join(scratchDir("heygm-run-work-folder-computer-"), "work");
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -212,7 +212,7 @@ test("Settings' Add project offers Folder on each computer that runs work, check
     .toBe("in-reach");
   const { deviceId } = joined.grant;
   // Named by an absolute path, since this helper's own home folder is this process's.
-  const bakery = join(scratchDir("infinitary-run-work-folder-there-"), "bakery");
+  const bakery = join(scratchDir("heygm-run-work-folder-there-"), "bakery");
   await bakeryAt(bakery);
   const before = folderDigest(bakery);
 
@@ -231,9 +231,7 @@ test("Settings' Add project offers Folder on each computer that runs work, check
     await add.getByRole("button", { name: "Add folder", exact: true }).click();
     await expect(add.getByRole("status")).toContainText("bagels");
     expect(
-      (await page.evaluate(() => window.infinitary.repos.list())).some(
-        (repo) => repo.name === "bagels",
-      ),
+      (await page.evaluate(() => window.heygm.repos.list())).some((repo) => repo.name === "bagels"),
     ).toBe(false);
     await regionShot(add, test.info().outputPath("add-project-folder-refused.png"));
   });
@@ -247,7 +245,7 @@ test("Settings' Add project offers Folder on each computer that runs work, check
       m.settingsAddProjectAddedCopy({ name: "bakery", computer: THERE_LABEL }),
     );
     await regionShot(notice, test.info().outputPath("add-project-folder-added.png"));
-    const repo = (await page.evaluate(() => window.infinitary.repos.list())).find(
+    const repo = (await page.evaluate(() => window.heygm.repos.list())).find(
       (one) => one.name === "bakery",
     );
     expect(repo).toMatchObject({ setupKind: "adopt", origin: null });

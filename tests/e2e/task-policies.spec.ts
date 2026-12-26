@@ -38,8 +38,8 @@ import { shownCard } from "./stack";
 import { pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
 function evidence(name: string) {
-  return process.env.INFINITARY_POLICY_EVIDENCE_DIR
-    ? join(process.env.INFINITARY_POLICY_EVIDENCE_DIR, name)
+  return process.env.HEYGM_POLICY_EVIDENCE_DIR
+    ? join(process.env.HEYGM_POLICY_EVIDENCE_DIR, name)
     : test.info().outputPath(name);
 }
 
@@ -115,7 +115,7 @@ test("keyboard requests change queued policies, show their sources and Activity,
   try {
     await resizeWindow(app.app, app.page, { width: 1440, height: 1000 });
     await openRecord(app, task.key, true);
-    const detail = () => app.page.evaluate((id) => window.infinitary.tasks.detail(id), task.id);
+    const detail = () => app.page.evaluate((id) => window.heygm.tasks.detail(id), task.id);
     await expect(recordFact(app.page, "merging")).toContainText(POLICY_MERGING_WORDS.off);
     const changed = await edit(
       app,
@@ -144,7 +144,7 @@ test("keyboard requests change queued policies, show their sources and Activity,
       .toBe(true);
     await recordCard(app.page).screenshot({ path: evidence("record-after.png") });
     await pressKey(recordTab(app.page, "info"), "Enter");
-    if (process.env.INFINITARY_POLICY_HERO === "1")
+    if (process.env.HEYGM_POLICY_HERO === "1")
       await heroShot(app.app, app.page, {
         region: recordFrame(app.page).locator('[data-record-section="details"]'),
         name: "live-task-policies",
@@ -244,11 +244,11 @@ for (const checks of ["success", "failure"] as const)
         timeout: 30_000,
       });
       const key = await taskKey(app.page, title);
-      const row = (await app.page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+      const row = (await app.page.evaluate(() => window.heygm.tasks.board())).tasks.find(
         (task) => task.key === key,
       );
       if (!row) throw new Error("Ready task missing");
-      const detail = () => app.page.evaluate((id) => window.infinitary.tasks.detail(id), row.id);
+      const detail = () => app.page.evaluate((id) => window.heygm.tasks.detail(id), row.id);
       github.setChecks([{ name: "linux-checks", status: "completed", conclusion: checks }]);
       const result = await edit(
         app,

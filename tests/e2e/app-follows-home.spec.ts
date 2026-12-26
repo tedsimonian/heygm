@@ -19,8 +19,8 @@ import { runFromSearch, someoneAtWindow } from "./windowKeys";
  * update flow in the devices view" stays, which starts the update at once
  * and the restart once words typed there are no longer unsent ("start the
  * update now; restart after the draft is resolved"). Data: two throwaway data folders;
- * the app's older version stood in (`INFINITARY_UPDATE_CURRENT_VERSION`) and
- * its update stood in (`INFINITARY_MAC_UPDATE_STAND_IN`,
+ * the app's older version stood in (`HEYGM_UPDATE_CURRENT_VERSION`) and
+ * its update stood in (`HEYGM_MAC_UPDATE_STAND_IN`,
  * src/main/host/macUpdateStandIn.ts), so nothing is downloaded or replaced
  * and its install never answers, as a release quitting to start again would
  * not. The first mate's computer runs this build's version. A window here
@@ -41,13 +41,13 @@ const OLDER = "0.0.1";
  */
 function viewEnv(installs: string | null, failedDownloads = 0): Record<string, string> {
   return {
-    INFINITARY_DEVICE_NAME: VIEW,
-    INFINITARY_UPDATE_CURRENT_VERSION: OLDER,
+    HEYGM_DEVICE_NAME: VIEW,
+    HEYGM_UPDATE_CURRENT_VERSION: OLDER,
     ...(installs
       ? {
-          INFINITARY_MAC_UPDATE_STAND_IN: OLDER,
-          INFINITARY_MAC_UPDATE_STAND_IN_INSTALLS: installs,
-          INFINITARY_MAC_UPDATE_STAND_IN_FAILS: String(failedDownloads),
+          HEYGM_MAC_UPDATE_STAND_IN: OLDER,
+          HEYGM_MAC_UPDATE_STAND_IN_INSTALLS: installs,
+          HEYGM_MAC_UPDATE_STAND_IN_FAILS: String(failedDownloads),
         }
       : {}),
   };
@@ -60,14 +60,14 @@ async function viewJoining(
   failedDownloads = 0,
   env = viewEnv(installs, failedDownloads),
 ): Promise<LaunchedApp> {
-  const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+  const invite = await home.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
   const view = await launchApp({
-    userDataDir: scratchDir("infinitary-app-follows-view-"),
+    userDataDir: scratchDir("heygm-app-follows-view-"),
     env,
   });
   // Joining starts the window over, so its answer may never return to this page.
   await view.page.evaluate((link) => {
-    void window.infinitary.devices.join(link);
+    void window.heygm.devices.join(link);
   }, invite.link);
   await expect(view.page.locator("[data-remote-control]")).toHaveAttribute(
     "data-remote-control",
@@ -79,8 +79,7 @@ async function viewJoining(
 /** The home's Settings -> Devices row of the computer the app is open on. */
 async function viewRow(home: LaunchedApp): Promise<Locator> {
   const id = await home.page.evaluate(
-    async (name) =>
-      (await window.infinitary.devices.list()).find((device) => device.name === name)?.id,
+    async (name) => (await window.heygm.devices.list()).find((device) => device.name === name)?.id,
     VIEW,
   );
   expect(id).toBeTruthy();
@@ -126,27 +125,27 @@ async function wordsLeft(page: Page): Promise<void> {
 }
 
 const evidence = () =>
-  test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+  test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
 
 test("an app on another computer gets the first mate's computer's version by itself while nobody uses it, and Update app on its row starts it again once its words are no longer unsent", async () => {
   test.setTimeout(300_000);
   const opened: LaunchedApp[] = [];
   const provider = await startMockProvider();
   try {
-    const homeDir = scratchDir("infinitary-app-follows-home-");
+    const homeDir = scratchDir("heygm-app-follows-home-");
     // A first mate signed in, so the words typed there can be cleared.
     const homeAgain = () =>
       launchApp({
         userDataDir: homeDir,
         reuseMockProvider: provider,
-        env: { INFINITARY_DEVICE_NAME: HOME },
+        env: { HEYGM_DEVICE_NAME: HOME },
       });
     let home = await homeAgain();
     opened.push(home);
     const version = await home.page.evaluate(
-      async () => (await window.infinitary.update.status()).currentVersion,
+      async () => (await window.heygm.update.status()).currentVersion,
     );
-    const installs = join(scratchDir("infinitary-app-follows-installs-"), "installs");
+    const installs = join(scratchDir("heygm-app-follows-installs-"), "installs");
     let view = await viewJoining(home, installs);
     opened.push(view);
 
@@ -173,7 +172,7 @@ test("an app on another computer gets the first mate's computer's version by its
     // follows it, at the same step, marked as the window that asked.
     await expect
       .poll(async () =>
-        (await view.page.evaluate(() => window.infinitary.update.home.status())).followers?.find(
+        (await view.page.evaluate(() => window.heygm.update.home.status())).followers?.find(
           (follower) => follower.asker,
         ),
       )
@@ -230,27 +229,25 @@ test("an app on another computer whose download stopped tries again by itself an
   const opened: LaunchedApp[] = [];
   try {
     const home = await launchApp({
-      userDataDir: scratchDir("infinitary-app-follows-again-"),
-      env: { INFINITARY_DEVICE_NAME: HOME },
+      userDataDir: scratchDir("heygm-app-follows-again-"),
+      env: { HEYGM_DEVICE_NAME: HOME },
     });
     opened.push(home);
     const version = await home.page.evaluate(
-      async () => (await window.infinitary.update.status()).currentVersion,
+      async () => (await window.heygm.update.status()).currentVersion,
     );
-    const installs = join(scratchDir("infinitary-app-follows-again-installs-"), "installs");
+    const installs = join(scratchDir("heygm-app-follows-again-installs-"), "installs");
     const view = await viewJoining(home, installs, 1);
     opened.push(view);
 
     const card = m.devicesAppCardTitle({ device: VIEW });
     const titles = () =>
-      home.page.evaluate(async () =>
-        (await window.infinitary.cards.list()).map((shown) => shown.title),
-      );
+      home.page.evaluate(async () => (await window.heygm.cards.list()).map((shown) => shown.title));
     const row = await viewRow(home);
     // Its first download stops partway: the app's own updater says so, while its row still
     // says it gets the version by itself and no card asks for it.
     await expect
-      .poll(async () => (await view.page.evaluate(() => window.infinitary.update.status())).phase, {
+      .poll(async () => (await view.page.evaluate(() => window.heygm.update.status())).phase, {
         timeout: 60_000,
       })
       .toBe("error");
@@ -276,12 +273,12 @@ test("a computer's row in General moves from getting the version to the same ver
   const opened: LaunchedApp[] = [];
   try {
     const home = await launchApp({
-      userDataDir: scratchDir("infinitary-app-follows-rows-"),
+      userDataDir: scratchDir("heygm-app-follows-rows-"),
       withMockProvider: true,
-      env: { INFINITARY_DEVICE_NAME: HOME },
+      env: { HEYGM_DEVICE_NAME: HOME },
     });
     opened.push(home);
-    const other = await viewJoining(home, null, 0, { INFINITARY_DEVICE_NAME: OTHER_VIEW });
+    const other = await viewJoining(home, null, 0, { HEYGM_DEVICE_NAME: OTHER_VIEW });
     opened.push(other);
     const watching = [
       { name: "home", page: home.page },
@@ -303,7 +300,7 @@ test("a computer's row in General moves from getting the version to the same ver
     };
 
     // Its first download stops partway, so it is still getting the version while words are typed.
-    const installs = join(scratchDir("infinitary-app-follows-rows-installs-"), "installs");
+    const installs = join(scratchDir("heygm-app-follows-rows-installs-"), "installs");
     const view = await viewJoining(home, installs, 1);
     opened.push(view);
     await rowsSay("getting");
@@ -314,7 +311,7 @@ test("a computer's row in General moves from getting the version to the same ver
     // The stand-in replaces nothing, so the app is started again on the home's version here.
     const viewDir = view.userDataDir;
     await view.close();
-    opened.push(await launchApp({ userDataDir: viewDir, env: { INFINITARY_DEVICE_NAME: VIEW } }));
+    opened.push(await launchApp({ userDataDir: viewDir, env: { HEYGM_DEVICE_NAME: VIEW } }));
     await rowsSay("same");
   } finally {
     for (const app of opened.reverse()) await app.close().catch(() => {});
@@ -326,12 +323,12 @@ test("an app on another computer that cannot update by itself says why on its ro
   const opened: LaunchedApp[] = [];
   try {
     const home = await launchApp({
-      userDataDir: scratchDir("infinitary-app-follows-cannot-"),
-      env: { INFINITARY_DEVICE_NAME: HOME },
+      userDataDir: scratchDir("heygm-app-follows-cannot-"),
+      env: { HEYGM_DEVICE_NAME: HOME },
     });
     opened.push(home);
     const version = await home.page.evaluate(
-      async () => (await window.infinitary.update.status()).currentVersion,
+      async () => (await window.heygm.update.status()).currentVersion,
     );
     const view = await viewJoining(home, null);
     opened.push(view);

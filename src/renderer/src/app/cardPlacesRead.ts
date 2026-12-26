@@ -14,7 +14,7 @@ export function useCardPlaces(active: boolean, cards: readonly Card[]): CardPlac
   useEffect(() => {
     if (!active) return;
     let current = true;
-    window.infinitary.cards.places().then(
+    window.heygm.cards.places().then(
       (read) => {
         if (current) setPlaced(read);
       },

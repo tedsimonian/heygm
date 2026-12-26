@@ -37,7 +37,7 @@ async function environment(data: string) {
     homeDir: scratchDir("status-command-home-"),
     loopbackPort: String(await claimedPort()),
   });
-  return { ...env, INFINITARY_CLAUDE_CLI: writeMockClaudeClient(defaultClaudeStubDir(data)) };
+  return { ...env, HEYGM_CLAUDE_CLI: writeMockClaudeClient(defaultClaudeStubDir(data)) };
 }
 
 function command(env: Record<string, string>, args: string[]) {
@@ -77,7 +77,7 @@ const evidence: string[] = [];
 async function status(env: Record<string, string>, label: string) {
   const read = command(env, ["status", "--json"]);
   expect(await read.exited, read.error()).toBe(0);
-  evidence.push(`${label}\n$ infinitary status --json\n${read.out()}`);
+  evidence.push(`${label}\n$ heygm status --json\n${read.out()}`);
   return JSON.parse(read.out()) as RunStatus;
 }
 
@@ -107,7 +107,7 @@ test("status observes a live command, its clean stop and its forced stop without
   const text = command(env, ["status"]);
   expect(await text.exited, text.error()).toBe(0);
   expect(text.out()).toContain(STATUS_WORDS.running);
-  evidence.push(`$ infinitary status\n${text.out()}`);
+  evidence.push(`$ heygm status\n${text.out()}`);
   // A refused second run must not overwrite the live run's evidence.
   const second = command(env, ["run"]);
   expect(await second.exited).toBe(1);
@@ -128,18 +128,18 @@ test("status observes a live command, its clean stop and its forced stop without
     running: false,
     lastStop: { reason: "unrecorded", stoppedAt: null, exitCode: null },
   });
-  const path = process.env.INFINITARY_STATUS_EVIDENCE;
+  const path = process.env.HEYGM_STATUS_EVIDENCE;
   if (path) writeFileSync(path, evidence.join("\n"));
 });
 
 test("status keeps the update reason and startup refusal, and refuses bad arguments or an unreadable record", async () => {
   const data = scratchDir("status-command-data-");
-  const program = join(scratchDir("status-command-program-"), "Infinitary");
+  const program = join(scratchDir("status-command-program-"), "HeyGM");
   writeFileSync(program, "old program");
   const env = {
     ...(await environment(data)),
-    INFINITARY_RUN_PROGRAM: program,
-    INFINITARY_RUN_PROGRAM_EVERY_MS: "200",
+    HEYGM_RUN_PROGRAM: program,
+    HEYGM_RUN_PROGRAM_EVERY_MS: "200",
   };
   const running = command(env, ["run"]);
   await running.started;
@@ -170,6 +170,6 @@ test("status keeps the update reason and startup refusal, and refuses bad argume
     running: null,
     problems: [STATUS_WORDS.unreadable],
   });
-  const path = process.env.INFINITARY_STATUS_EVIDENCE;
+  const path = process.env.HEYGM_STATUS_EVIDENCE;
   if (path) writeFileSync(`${path}.refusals`, evidence.join("\n"));
 });

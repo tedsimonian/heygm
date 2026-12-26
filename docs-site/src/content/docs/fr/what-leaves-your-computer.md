@@ -1,9 +1,9 @@
 ---
 title: Ce qui quitte votre ordinateur
-description: Ce qu’envoie Infinitary, où cela va, et le seul interrupteur qui nous envoie quoi que ce soit.
+description: Ce qu’envoie HeyGM, où cela va, et le seul interrupteur qui nous envoie quoi que ce soit.
 ---
 
-Infinitary s’exécute sur votre ordinateur, avec les abonnements que vous avez déjà.
+HeyGM s’exécute sur votre ordinateur, avec les abonnements que vous avez déjà.
 Il n’a besoin d’aucun compte chez nous, et votre travail ne passe pas par nous.
 Cette page liste ce qu’envoie l’app, et où.
 
@@ -11,7 +11,7 @@ Cette page liste ce qu’envoie l’app, et où.
 
 Votre second et votre équipage réfléchissent avec les abonnements d’IA auxquels vous vous êtes connecté.
 Vos messages, et ce qu’un équipier lit de votre projet pour faire sa tâche, vont à ce fournisseur par votre abonnement.
-Avec Claude, Infinitary utilise le Claude Code que vous avez installé, connecté à votre propre compte.
+Avec Claude, HeyGM utilise le Claude Code que vous avez installé, connecté à votre propre compte.
 Avec un fournisseur personnalisé, cela va à l’adresse que vous avez saisie.
 Avec Amazon Bedrock envoyé via l’adresse de votre organisation, cela va à cette adresse au lieu d’AWS.
 
@@ -45,7 +45,7 @@ Quand un équipier prépare une copie de travail ou fait sa tâche, il peut réc
 
 Les ordinateurs et téléphones que vous ajoutez communiquent avec l’ordinateur où vit votre second.
 Réglages → **Appareils** indique comment ils le trouvent.
-**Par Internet** indique « Jamais. Infinitary n’ouvre pas cet ordinateur à Internet. »
+**Par Internet** indique « Jamais. HeyGM n’ouvre pas cet ordinateur à Internet. »
 
 Une connexion que vous saisissez pour un autre ordinateur va une fois à cet ordinateur.
 L’ordinateur où vit votre second n’en garde aucune copie.
@@ -60,7 +60,7 @@ Les votes et les notes laissés sur la page sont scellés de la même façon, et
 Voir [Partager une carte sous forme de lien](/fr/share-a-card/).
 
 Le menu **⋯** d’une carte peut aussi demander à notre service de partage s’il accepte des liens de cartes, sans rien transporter de la carte.
-Il ne le demande jamais tant que la règle `disableCardSharing` d’un administrateur est active ; voir [Gérer Infinitary dans votre organisation](/fr/manage-in-your-organization/).
+Il ne le demande jamais tant que la règle `disableCardSharing` d’un administrateur est active ; voir [Gérer HeyGM dans votre organisation](/fr/manage-in-your-organization/).
 
 ## Les intégrations que vous connectez {#integrations-you-connect}
 
@@ -70,12 +70,12 @@ Voir [Intégrations](/fr/integrations/).
 
 ## Les modèles de décision que vous activez {#decision-models-you-turn-on}
 
-Dans Réglages → **Intelligence** → **Décisions**, un modèle que vous activez vous-même peut répondre aux questions de décision d’Infinitary, comme Jev de TypeSafe ou Gemini Decision 1 de Google.
+Dans Réglages → **Intelligence** → **Décisions**, un modèle que vous activez vous-même peut répondre aux questions de décision d’HeyGM, comme Jev de TypeSafe ou Gemini Decision 1 de Google.
 Chacun est désactivé tant que vous n’avez pas collé votre propre clé et accepté son écran d’approbation.
 Une question peut inclure les détails des tâches, vos réponses, la conversation autour et du code.
 Elle part de votre ordinateur vers le service du fabricant avec votre clé : Jev vers TypeSafe, et Gemini Decision 1 vers l’API Gemini de Google, à `generativelanguage.googleapis.com`.
 La clé reste sur votre ordinateur, dans [Secrets](/fr/secrets/), et ni votre second ni votre équipage ne la reçoit.
-Infinitary l’envoie seulement au service de ce modèle, avec chaque question, sans vous demander : activer le modèle avec votre clé valait consentement.
+HeyGM l’envoie seulement au service de ce modèle, avec chaque question, sans vous demander : activer le modèle avec votre clé valait consentement.
 Avec une clé Google AI Studio de l’offre gratuite, Google peut utiliser ce qui est envoyé pour améliorer ses produits, et des personnes peuvent le lire.
 Les conditions de Google pour une clé payante sont différentes.
 Si le modèle ne peut pas répondre, vos propres modèles répondent à sa place.
@@ -83,21 +83,21 @@ Désactivez-le ou retirez-le au même endroit.
 
 ## Les rapports d’utilisation de votre entreprise {#your-companys-usage-reporting}
 
-Si votre fichier de réglages Claude Code ou votre shell configure des rapports d’utilisation pour votre entreprise, comme le décrit le guide de Claude Code, Infinitary envoie au même endroit l’utilisation de tout le travail fait ici.
+Si votre fichier de réglages Claude Code ou votre shell configure des rapports d’utilisation pour votre entreprise, comme le décrit le guide de Claude Code, HeyGM envoie au même endroit l’utilisation de tout le travail fait ici.
 Le travail de Claude part sous la forme des relevés que Claude Code lui-même y enverrait.
 Le travail de tout autre modèle part sous les mêmes noms, avec son modèle, son fournisseur, son niveau de raisonnement, ses tokens, son coût estimé, le fait que votre second ou un membre d’équipage l’a fait, le type de travail, le `session.id` et le `prompt.id` qui regroupent les requêtes d’un tour et l’adresse e-mail de votre connexion Claude Code, jamais vos mots, les titres des tâches ni les noms des projets.
 Pour le modèle d’une API personnalisée, le fournisseur est celui saisi dans **Nom du fournisseur** sous **Nom et prix**, sinon `anthropic` ou `openai`, selon le protocole d’API.
 Réglages → **Utilisation** indique où il va.
 Si cet endroit continue de refuser l’utilisation de votre équipage, ou s’il est impossible de le joindre, cette ligne le dit à la place.
-Une configuration que l’administrateur de votre entreprise gère pour tout l’ordinateur atteint Claude Code directement, comme avant, et Infinitary y envoie aussi le travail de tout autre modèle, de la même façon.
+Une configuration que l’administrateur de votre entreprise gère pour tout l’ordinateur atteint Claude Code directement, comme avant, et HeyGM y envoie aussi le travail de tout autre modèle, de la même façon.
 C’est vrai quelle que soit la façon dont la configuration envoie son utilisation : par HTTP, en JSON ou en protobuf, ou par gRPC.
-Infinitary envoie aussi à cette configuration chaque étape échouée du travail de votre second et de votre équipage, chaque tâche qui se termine en échec et chaque arrêt inattendu d’une partie de l’app, avec la tâche, le modèle, le type d’échec, ainsi que le nom et le compte de l’ordinateur.
+HeyGM envoie aussi à cette configuration chaque étape échouée du travail de votre second et de votre équipage, chaque tâche qui se termine en échec et chaque arrêt inattendu d’une partie de l’app, avec la tâche, le modèle, le type d’échec, ainsi que le nom et le compte de l’ordinateur.
 Les mots de l’erreur eux-mêmes ne partent que si cette configuration envoie le détail des outils, clés masquées.
 Il envoie aussi à cette configuration chaque page que le navigateur de votre équipage ouvre ou se voit refuser, chaque fichier qu’il télécharge avec sa taille et son empreinte SHA-256, et chaque appel d’intégration avec ce qui l’a autorisé, jamais pendant que vous avez vous-même la main sur le navigateur.
 L’adresse complète d’une page, le nom d’un fichier téléchargé et le détail d’un appel ne partent que si cette configuration envoie le détail des outils, clés masquées ; sinon, seuls le site et les noms partent.
 Il envoie aussi chaque commande shell que votre second ou votre équipage demande, avec la façon dont elle s’est terminée, comme Claude Code envoie les siennes ; la commande complète et le dossier où elle a tourné ne partent que si cette configuration envoie le détail des outils, clés masquées, et sinon seul le nom du programme part.
 Toutes les quelques minutes, il envoie aussi que l’app tourne, avec le nom et le compte de l’ordinateur, sa version et ce que la politique de votre organisation désactive.
-Si cet endroit est injoignable, Infinitary garde sur l’ordinateur ce qu’il enverrait jusqu’à 7 jours, et Réglages → **Utilisation** le précise.
+Si cet endroit est injoignable, HeyGM garde sur l’ordinateur ce qu’il enverrait jusqu’à 7 jours, et Réglages → **Utilisation** le précise.
 Réglages → **Général** nomme cet endroit sous **Défini par votre organisation**, et chacun de vos autres ordinateurs envoie ses propres erreurs à la configuration gérée sur lui.
 
 ## Vos propres rapports d’utilisation {#your-own-usage-reporting}
@@ -106,7 +106,7 @@ Une connexion de rapports que vous ajoutez dans Réglages → **Intelligence** e
 Elle envoie les mêmes enregistrements : durées, modèles, jetons et coût estimé, si le travail vient de votre second ou d’un membre d’équipage et le type de travail, jamais les titres de tâches ou les noms de projets.
 Quand **Quel outil la lit** vaut **Un outil qui lit les rapports de Claude Code lui-même**, chaque requête porte aussi son niveau de raisonnement ainsi que le `session.id` et le `prompt.id` qui regroupent les requêtes d’un tour.
 Chaque enregistrement porte aussi l’adresse e-mail de votre connexion à Claude Code, si l’ordinateur où vit votre second en a une, pour que l’outil compte votre travail par personne.
-Vos mots ne partent que si vous activez **Envoyer aussi les prompts et les réponses** : les prompts que reçoit votre équipage, ses réponses et ce qu’il donne à ses outils, les clés et mots de passe qu’Infinitary reconnaît étant d’abord masqués.
+Vos mots ne partent que si vous activez **Envoyer aussi les prompts et les réponses** : les prompts que reçoit votre équipage, ses réponses et ce qu’il donne à ses outils, les clés et mots de passe qu’HeyGM reconnaît étant d’abord masqués.
 La configuration de rapports d’une entreprise ne reçoit jamais vos mots.
 Elle envoie toutes les dix minutes, et une dernière fois quand vous quittez.
 Elle envoie en OTLP/HTTP, ou en OTLP/gRPC si vous le choisissez sous **Protocole**.
@@ -117,25 +117,25 @@ Sur un ordinateur que gère votre organisation, son administrateur peut désacti
 ## L'adresse de stratégie de votre organisation {#your-organizations-policy-address}
 
 Sur un ordinateur que gère votre organisation, son administrateur peut servir la stratégie depuis une adresse à lui.
-Infinitary demande alors la stratégie à cette adresse au démarrage, puis aussi souvent que l'administrateur l'a fixé, toutes les heures sauf choix contraire.
+HeyGM demande alors la stratégie à cette adresse au démarrage, puis aussi souvent que l'administrateur l'a fixé, toutes les heures sauf choix contraire.
 La requête contient la version de l'app et rien sur vous, l’ordinateur ou votre travail.
-Infinitary n'applique qu'une stratégie signée par une clé que l'administrateur a fixée sur cet ordinateur-là, et garde la dernière appliquée pour qu'elle reste en vigueur tant que l'adresse est injoignable.
+HeyGM n'applique qu'une stratégie signée par une clé que l'administrateur a fixée sur cet ordinateur-là, et garde la dernière appliquée pour qu'elle reste en vigueur tant que l'adresse est injoignable.
 Réglages → **Général** indique l'adresse sous **Défini par votre organisation**, avec l'heure de sa dernière réponse.
-Les administrateurs la mettent en place comme le décrit [Gérer Infinitary dans votre organisation](/fr/manage-in-your-organization/#serve-the-policy-from-your-own-address).
+Les administrateurs la mettent en place comme le décrit [Gérer HeyGM dans votre organisation](/fr/manage-in-your-organization/#serve-the-policy-from-your-own-address).
 
 ## Les recherches de mises à jour {#update-checks}
 
-Infinitary recherche une version plus récente toutes les quelques heures, à l’endroit où ses versions sont publiées.
+HeyGM recherche une version plus récente toutes les quelques heures, à l’endroit où ses versions sont publiées.
 Cette recherche n’envoie aucun de vos contenus et aucun identifiant.
-La première recherche de chaque jour, et la première de chaque mois, indique aussi qu’elle est la première, pour qu’Infinitary Labs puisse compter combien d’ordinateurs utilisent Infinitary.
+La première recherche de chaque jour, et la première de chaque mois, indique aussi qu’elle est la première, pour qu’HeyGM contributors puisse compter combien d’ordinateurs utilisent HeyGM.
 Cela se produit quel que soit l’interrupteur **Diagnostics**, et une copie installée avec Homebrew ne l’envoie pas.
 Une nouvelle version n’est téléchargée que lorsque vous choisissez de mettre à jour.
 Vous pouvez aussi appuyer vous-même sur **Rechercher les mises à jour**.
-Voir [Mettre à jour et supprimer Infinitary](/fr/update-and-remove/).
+Voir [Mettre à jour et supprimer HeyGM](/fr/update-and-remove/).
 
 ## Les panneaux et procédures partagés {#shared-panels-and-runbooks}
 
-Infinitary lit une fois par jour la liste publique des panneaux et procédures que les gens partagent, un seul fichier sur GitHub, et la relit quand vous demandez d’en ajouter un.
+HeyGM lit une fois par jour la liste publique des panneaux et procédures que les gens partagent, un seul fichier sur GitHub, et la relit quand vous demandez d’en ajouter un.
 La requête est la même depuis chaque ordinateur : elle ne contient ni compte, ni identifiant, ni décompte, et rien sur vous ou votre travail.
 GitHub voit l’adresse internet d’où elle vient, comme n’importe quel site web.
 Quand vous demandez d’ajouter un élément de la liste, ses fichiers viennent du dépôt public de son auteur sur GitHub.
@@ -155,9 +155,9 @@ GPT-Live, qui ne fait que parler, ne reçoit pas la liste de vos cartes ouvertes
 Choisir un modèle passe aussi un court appel de test, qui envoie des mots fixes, pas votre voix.
 Rien ne part tant que vous n’avez pas accepté l’écran d’approbation de ce fournisseur dans Réglages → **Intelligence** → **Voix en direct**.
 Un appel depuis votre téléphone ou votre tablette envoie votre voix à votre ordinateur par la même connexion que le reste de son travail ([Vos autres ordinateurs et votre téléphone](#your-other-computers-and-your-phone)), et votre ordinateur la transmet ensuite.
-Infinitary garde sur votre ordinateur, sous forme de texte, les mots entendus et dits, et ne garde jamais le son.
+HeyGM garde sur votre ordinateur, sous forme de texte, les mots entendus et dits, et ne garde jamais le son.
 Dans les versions alpha, il garde aussi pendant une semaine une note des 20 premières secondes de chaque appel, pour comprendre pourquoi un appel commence coupé : le volume de chaque dixième de seconde et le moment où chaque côté a parlé, avec le nombre de mots, mais jamais les mots ni le son.
-Une clé Gemini reste sur votre ordinateur, dans [Secrets](/fr/secrets/), et Infinitary ne l’envoie qu’à Google, pour lister ses modèles en direct et ouvrir chaque appel.
+Une clé Gemini reste sur votre ordinateur, dans [Secrets](/fr/secrets/), et HeyGM ne l’envoie qu’à Google, pour lister ses modèles en direct et ouvrir chaque appel.
 
 ## Diagnostics, le seul interrupteur qui nous envoie quelque chose {#diagnostics-the-one-switch-that-sends-to-us}
 
@@ -190,19 +190,19 @@ Sur un ordinateur que gère votre organisation, son administrateur peut désacti
 ## Les avis que vous envoyez {#feedback-you-send}
 
 Un avis n’est pas l’un des interrupteurs de **Partage** : vous l’écrivez, le lisez et l’envoyez vous-même.
-Quand vous tapez `/feedback`, un équipier rédige un ticket pour le projet public d’Infinitary sur GitHub.
+Quand vous tapez `/feedback`, un équipier rédige un ticket pour le projet public d’HeyGM sur GitHub.
 Votre clic sur **Envoyer l’avis** le publie, publiquement, sous votre propre compte GitHub.
 
 - Le ticket contient les mots de l’équipier et quelques faits sur l’app et vos ordinateurs, comme les versions, les systèmes et les types de fournisseur.
 - Il laisse de côté vos noms, vos dossiers, vos projets et vos connexions.
-  Infinitary refuse un brouillon qui en contient un qu’il connaît, une adresse e-mail ou une clé.
+  HeyGM refuse un brouillon qui en contient un qu’il connaît, une adresse e-mail ou une clé.
 - Avant votre clic, une seule chose part vers GitHub : une recherche de tickets similaires, dont les mots passent le même contrôle.
 
 Voir [Obtenir de l’aide](/fr/get-help/#send-feedback-from-the-app).
 
 ## Un signalement que vous envoyez depuis votre téléphone {#a-report-you-send-from-your-phone}
 
-Sur un iPhone, un iPad ou un téléphone Android, **Signaler** indique à Infinitary Labs qu’un modèle a écrit quelque chose d’offensant ou de nuisible.
+Sur un iPhone, un iPad ou un téléphone Android, **Signaler** indique à HeyGM contributors qu’un modèle a écrit quelque chose d’offensant ou de nuisible.
 Il se trouve dans la barre du haut d’une carte, et dans le menu qu’ouvre un appui long sur une réponse de votre second.
 Avant que vous appuyiez sur **Envoyer le signalement**, le panneau énumère exactement ce qui part :
 
@@ -221,5 +221,5 @@ Pour en dire plus, tapez `/feedback`.
 
 Les valeurs que vous gardez dans Réglages → **Secrets** restent sur l’ordinateur où vit votre second.
 Une valeur que vous saisissez dans **Secrets** sur un autre de vos ordinateurs part une fois vers cet ordinateur, chiffrée sur votre propre connexion avec lui, et l’ordinateur où vous l’avez saisie n’en garde aucune copie.
-Chaque valeur va directement dans Secrets : Infinitary ne l’affiche plus jamais, et ni le second ni l’équipage ne la reçoivent.
+Chaque valeur va directement dans Secrets : HeyGM ne l’affiche plus jamais, et ni le second ni l’équipage ne la reçoivent.
 Voir [Secrets](/fr/secrets/).

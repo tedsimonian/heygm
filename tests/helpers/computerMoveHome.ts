@@ -113,7 +113,7 @@ export function computerMoveHome() {
       }),
     );
     const boot = boots[0] as FakeCrewmate;
-    const root = scratchDir("infinitary-move-there-");
+    const root = scratchDir("heygm-move-there-");
     const thereOf = (machine: string) => join(root, machine);
     const there = thereOf(MINI);
     const opened: SessionSpec[] = [];
@@ -273,7 +273,7 @@ export function computerMoveHome() {
     writeFileSync(join(repo.path, "meter.ts"), "export const unit = 'kWh';\n");
     await git(repo.path, ["add", "meter.ts"]);
     await git(repo.path, [...author, "commit", "--quiet", "-m", "chore: start"]);
-    const remote = join(scratchDir("infinitary-move-origin-"), "origin.git");
+    const remote = join(scratchDir("heygm-move-origin-"), "origin.git");
     await git(dirname(remote), ["init", "--bare", "--initial-branch=main", remote]);
     h0.repos.configure(repo.id, { origin: remote, delivery: "direct-pr" });
     const h = {

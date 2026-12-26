@@ -60,7 +60,7 @@ const BODY = `
   </script>`;
 
 test("the send key in a card's question sends a reply, and only the person's own press does", async () => {
-  const userDataDir = scratchDir("infinitary-card-question-send-");
+  const userDataDir = scratchDir("heygm-card-question-send-");
   const db = openDatabase(userDataDir);
   try {
     const store = new CardStore(db);
@@ -154,7 +154,7 @@ test("the send key in a card's question sends a reply, and only the person's own
         (frame) =>
           Promise.all(
             [true, false].map((mac) =>
-              window.infinitary.keyboard.send(
+              window.heygm.keyboard.send(
                 {
                   key: "Enter",
                   code: "Enter",

@@ -30,14 +30,14 @@ test("a task record shows its real background process share and clears it after 
     await input.fill(`${SPAWN_PROMPT_MARKER} ${RESOURCE_USE_MARKER}`);
     await input.press("Enter");
     const key = await taskKey(page, RESOURCE_USE_MARKER);
-    const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+    const task = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
       (task) => task.key === key,
     );
     if (!task) throw new Error("Missing resource-use task");
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+          (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
             (row) => row.id === task.id,
           )?.workPosture,
       )
@@ -56,7 +56,7 @@ test("a task record shows its real background process share and clears it after 
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+          (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
             (row) => row.id === task.id,
           )?.activity,
       )
@@ -67,7 +67,7 @@ test("a task record shows its real background process share and clears it after 
     await expect
       .poll(async () => {
         const view = await page.evaluate(() =>
-          window.infinitary.plugins.read("computers.resources", {}),
+          window.heygm.plugins.read("computers.resources", {}),
         );
         for (const computer of view.computers) {
           const reading = computer.reading;

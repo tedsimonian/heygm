@@ -19,7 +19,7 @@ If the work computer is disconnected when the home turns task browsing off, it k
 
 The browser runs on the computer where the task runs, and belongs to that one task.
 It starts empty and signed out of everything, kept apart from your own browser, so it never uses your own browser's sign-ins, history or saved passwords.
-When Google Chrome or Microsoft Edge is installed on that computer, the task's browser runs in it, kept apart the same way; otherwise it uses Infinitary's own.
+When Google Chrome or Microsoft Edge is installed on that computer, the task's browser runs in it, kept apart the same way; otherwise it uses HeyGM's own.
 Google refuses sign-in in a browser built into an app, so a Google sign-in in a task's browser needs Google Chrome on that computer; without it, the line under the address field says so.
 On a computer your organization manages, its administrator can require Chrome or Edge: then each browser starts with a fresh profile under the organization's browser policy, and with neither usable the browser does not open, and the crewmate and the Browser tab say why.
 Its window stays minimized, and the crewmate's pictures of the page never bring it onto your screen.
@@ -38,7 +38,7 @@ While the crewmate drives, the browser says no to a page that asks for your came
 A site that asks for a passkey is told there is none, so it offers another way, such as a password or a code.
 When a page needs a sign-in, a code or a payment, the crewmate asks you ([below](#when-a-page-needs-you)).
 
-The browser stops when the crewmate closes it, when you press **Stop browser**, when its task closes, after 30 minutes unused while nobody watches, or when Infinitary quits.
+The browser stops when the crewmate closes it, when you press **Stop browser**, when its task closes, after 30 minutes unused while nobody watches, or when HeyGM quits.
 Each computer runs as many task browsers at once as its memory allows: one for every 4 GB, at most one per processor, and never more than 16.
 A 16 GB computer runs four and an 8 GB one runs two.
 
@@ -90,7 +90,7 @@ While you have control:
 - a website that does not answer over https, or a link that leads to plain http, offers **Open over http** in the line under the address field; your click opens that site over http until you return control, the field says **Not secure** while you are there, and the crewmate still opens websites over https only;
 - a page that asks for your camera, microphone, clipboard or notifications asks you in a line above the page, with **Allow once** and **Not now**, and Return control takes back what you allowed;
 - a sign-in that tries to reach an app on that computer, such as an authenticator, asks you in the same line, with **Allow once** and **Not now**: for an app that listens on a port, start the sign-in again after you allow it, and for an authenticator's own link, such as Okta Verify's or Microsoft Authenticator's, Allow once opens the app on that computer, where it may ask you to confirm; a link that runs a command, searches the computer or opens a network share, and any app link on a computer that runs work for another, only gets a line saying the page tried to open another app; Return control takes back a port you allowed;
-- a page that asks for a file opens Infinitary's own file picker for you.
+- a page that asks for a file opens HeyGM's own file picker for you.
   For a page on your first mate’s computer, choose the file on the computer you’re using.
 
 After you hand it back, the crewmate takes a fresh look at the page.
@@ -199,7 +199,7 @@ Its button names your part, such as "Open browser and pay", beside one such as "
 
 A file a page downloads, including one you download while you have control, is saved with the task's evidence, and the task's Activity notes each one.
 If such a file holds a key, such as one you just made while you had control, the crewmate gets a copy with the key hidden, and puts the whole file on a card for you to save.
-This covers text files, such as a table of keys or a settings file, and files that hold only keys; Infinitary does not look inside a PDF, an archive or a picture.
+This covers text files, such as a table of keys or a settings file, and files that hold only keys; HeyGM does not look inside a PDF, an archive or a picture.
 When a page asks for a file, the crewmate can give it only a file from the task's working copy.
 A file it does not have is yours to give: it asks you on a card that hands you the browser.
 
@@ -208,5 +208,5 @@ A file it does not have is yours to give: it asks you on a card that hands you t
 A task that runs on another of your computers has its browser there.
 You watch it and take control from any window, as you would a browser on the computer you are using.
 That computer keeps its own signed-in sites, and the [private sites](#private-sites) list applies there too.
-A page there that asks for a file while you have control waits for the crewmate, since Infinitary's file picker cannot reach that computer.
+A page there that asks for a file while you have control waits for the crewmate, since HeyGM's file picker cannot reach that computer.
 See [Your other computers](/your-other-computers/).

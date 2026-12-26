@@ -3,7 +3,7 @@
 INF-17632, part of the captain's ask that the app never leaves them a mechanical step, such as pasting a key from one of its pages into another.
 The first mate gains the tool `give_secret`: it names a kept secret by reference, a connection that runs a program, the variable that program reads and a reason, and never a value.
 With `runs` it names a connection to add with the same press, since a program that needs its key cannot start without it.
-It answers at once: waiting while Infinitary's own card asks, or refused with words that say what passes.
+It answers at once: waiting while HeyGM's own card asks, or refused with words that say what passes.
 When the give ends, the first mate hears once, through the wake `secrets-give-ended`, whether the connection holds the secret, the captain did not allow it, or nothing changed.
 `cancel` withdraws a waiting give by its id.
 

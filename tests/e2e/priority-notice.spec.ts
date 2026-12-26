@@ -35,7 +35,7 @@ let launched: LaunchedApp;
 let userDataDir: string;
 
 test.beforeAll(async () => {
-  userDataDir = scratchDir("infinitary-priority-notice-");
+  userDataDir = scratchDir("heygm-priority-notice-");
   launched = await launchApp({ withMockProvider: true, scenarios: [priorityNotice], userDataDir });
 });
 
@@ -68,7 +68,7 @@ const notices = () =>
     );
 
 async function taskNow(id?: string): Promise<TaskView | undefined> {
-  const { tasks } = await launched.page.evaluate(() => window.infinitary.tasks.board());
+  const { tasks } = await launched.page.evaluate(() => window.heygm.tasks.board());
   return tasks.find((task) => (id ? task.id === id : task.title === PRIORITY_NOTICE_TITLE));
 }
 

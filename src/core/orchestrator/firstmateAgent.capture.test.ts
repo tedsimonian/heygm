@@ -229,8 +229,8 @@ describe("FirstmateAgent capture", () => {
       ...crewCard(
         "card-sitting-result-public-place",
         "sitting",
-        "Private benchmark sitting: Infinitary is first only on hello tokens",
-        "<p>Infinitary is first only on hello tokens.</p>",
+        "Private benchmark sitting: HeyGM is first only on hello tokens",
+        "<p>HeyGM is first only on hello tokens.</p>",
       ),
       actions: [
         { id: "later", label: "Decide later", variant: "secondary", declines: true },
@@ -894,7 +894,7 @@ describe("FirstmateAgent capture", () => {
     // The real steer runs: its message joins the task only as the steer's row is written.
     const steer = vi.spyOn(supervisor.steer, "steerCrewmate");
     // INF-1389 friction 3 also carries complete text files before ask capture attaches the spawn.
-    initOverflowDir(scratchDir("infinitary-firstmate-files-"));
+    initOverflowDir(scratchDir("heygm-firstmate-files-"));
     const messageFiles: MessageFile[] = [];
     const text = withPastedFiles(
       "fix this dialog, and tell pagination",

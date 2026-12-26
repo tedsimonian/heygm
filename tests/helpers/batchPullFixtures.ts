@@ -8,11 +8,11 @@ import { loadYamlFile } from "./releaseWorkflows";
 
 // The readings are the rehearsal batch pull request's own: its number, its
 // branch, its version and tree, the main version it left main at and its run.
-export const REPOSITORY = "infinitary-labs/infinitary";
-export const repo = { owner: "infinitary-labs", repo: "infinitary" };
+export const REPOSITORY = "tedsimonian/heygm";
+export const repo = { owner: "tedsimonian", repo: "heygm" };
 export const rehearsal = {
   number: 1547,
-  branch: "infinitary-batch/rehearsal",
+  branch: "heygm-batch/rehearsal",
   head: "12838aded2b76867210c8e5b58cbdc45c69794c8",
   tree: "51fe1f7d6b371abdc587474670e53ee77a356b1c",
   base: "b011e1b54cbf6f2c59bf2fd7d73fe4033ddf4d93",
@@ -36,7 +36,7 @@ export type Job = {
   }[];
 };
 export const workflow = (file: string) =>
-  loadYamlFile(`.github/workflows/${file}`) as {
+  loadYamlFile(`.github/upstream-workflows/${file}`) as {
     on: Record<string, { inputs?: Record<string, unknown>; branches?: string[] } | null>;
     jobs: Record<string, Job>;
   };

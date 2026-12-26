@@ -16,7 +16,7 @@ export function useLocalYes(): {
   const [home, setHome] = useState<LocalYesState | null>(null);
   const [work, setWork] = useState<LocalYesWorkState | null>(null);
   useEffect(() => {
-    const api = window.infinitary.localYes;
+    const api = window.heygm.localYes;
     let live = true;
     void api
       .get()

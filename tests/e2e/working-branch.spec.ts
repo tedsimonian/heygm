@@ -18,7 +18,7 @@ import { pressKey } from "./windowKeys";
  */
 test("a project's working branch is saved by keys and a space is refused", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-working-branch-");
+  const userDataDir = scratchDir("heygm-working-branch-");
   const { repoDir } = seedRepo(userDataDir);
   // A save is refused for a branch missing where the project lives, so staging exists there.
   execFileSync("git", ["-C", repoDir, "branch", "staging"], { stdio: "pipe" });
@@ -71,7 +71,7 @@ test("a project's working branch is saved by keys and a space is refused", async
         .getByText(title, { exact: true })
         .locator("xpath=ancestor::div[contains(@style,'border-top')][1]");
     const save = row.getByRole("button", { name: "Save" }).first();
-    if (test.info().repeatEachIndex === 0 && process.env.INFINITARY_TASK_EVIDENCE_DIR) {
+    if (test.info().repeatEachIndex === 0 && process.env.HEYGM_TASK_EVIDENCE_DIR) {
       await heroShot(app, page, {
         region: policyRow("Working branch"),
         anchors: [

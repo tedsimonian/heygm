@@ -38,7 +38,7 @@ function runFixture(
 ) {
   const childEnv = hostEnv({ ...env, TMPDIR: sharedTmp });
   // This suite's own run owns its root; the fixture run must open its own.
-  delete childEnv.INFINITARY_UNIT_TEMP_ROOT_OWNED;
+  delete childEnv.HEYGM_UNIT_TEMP_ROOT_OWNED;
   const result = spawnSync(
     program,
     [
@@ -100,7 +100,7 @@ function stopFixturePids(file: string): void {
 
 describe("the run's private temp root", () => {
   it("passes a run whose scratch directories were all removed, and leaves the shared temp dir as it found it", () => {
-    const shared = scratchDir("infinitary-shared-tmp-");
+    const shared = scratchDir("heygm-shared-tmp-");
 
     const run = runFixture(shared);
 
@@ -110,14 +110,14 @@ describe("the run's private temp root", () => {
   }, 120_000);
 
   it("fails a run that left a directory behind, naming it, and still removes it", () => {
-    const shared = scratchDir("infinitary-shared-tmp-");
+    const shared = scratchDir("heygm-shared-tmp-");
 
-    const run = runFixture(shared, { INFINITARY_FIXTURE_LEAK: "infinitary-fixture-stray-" });
+    const run = runFixture(shared, { HEYGM_FIXTURE_LEAK: "heygm-fixture-stray-" });
 
     expect(run.status).toBe(1);
     expect(run.output).toContain("The unit run left 1 temp entry behind.");
-    expect(run.output).toMatch(/ {2}infinitary-fixture-stray-\w{6}\n/);
-    expect(run.output).not.toContain("infinitary-fixture-scratch-");
+    expect(run.output).toMatch(/ {2}heygm-fixture-stray-\w{6}\n/);
+    expect(run.output).not.toContain("heygm-fixture-scratch-");
     expect(readdirSync(shared)).toEqual([]);
   }, 120_000);
 
@@ -126,12 +126,12 @@ describe("the run's private temp root", () => {
   it.each(["file", "cwd", "kill", "socket", "multiple"])(
     "ends a %s leftover, fails by pid and name, and removes the run root",
     (mode) => {
-      const shared = scratchDir("infinitary-program-run-");
+      const shared = scratchDir("heygm-program-run-");
       const pidFile = join(shared, "leftover.pid");
       try {
         const run = runFixture(shared, {
-          INFINITARY_FIXTURE_PROGRAM: mode,
-          INFINITARY_FIXTURE_PID: pidFile,
+          HEYGM_FIXTURE_PROGRAM: mode,
+          HEYGM_FIXTURE_PID: pidFile,
         });
         const pids = fixturePids(pidFile);
         expect(pids).toHaveLength(mode === "multiple" ? 2 : 1);
@@ -155,16 +155,16 @@ describe("the run's private temp root", () => {
   it.each(["clean", "multiple"])(
     "applies end-and-fail to a %s Playwright run too",
     (mode) => {
-      const shared = scratchDir("infinitary-journey-run-");
+      const shared = scratchDir("heygm-journey-run-");
       const pidFile = join(shared, "journey.pid");
       try {
         const run = runFixture(
           shared,
           {
-            INFINITARY_FIXTURE_PROGRAM: mode === "clean" ? "" : mode,
-            INFINITARY_FIXTURE_PID: pidFile,
-            INFINITARY_FIXTURE_OUTPUT: join(shared, "output"),
-            INFINITARY_E2E_MIC_PREFLIGHT: "0",
+            HEYGM_FIXTURE_PROGRAM: mode === "clean" ? "" : mode,
+            HEYGM_FIXTURE_PID: pidFile,
+            HEYGM_FIXTURE_OUTPUT: join(shared, "output"),
+            HEYGM_E2E_MIC_PREFLIGHT: "0",
           },
           join(__dirname, "fixtures", "temp-leak", "playwright.config.ts"),
           "playwright",
@@ -179,7 +179,7 @@ describe("the run's private temp root", () => {
             expect(() => process.kill(pid, 0)).toThrow();
           }
         }
-        expect(existsSync(join(shared, "infinitary-runs"))).toBe(false);
+        expect(existsSync(join(shared, "heygm-runs"))).toBe(false);
       } finally {
         stopFixturePids(pidFile);
       }
@@ -190,14 +190,14 @@ describe("the run's private temp root", () => {
   it.each(["clean", "multiple"])(
     "closes Vitest's own Chromium without hiding a %s daemon case",
     (mode) => {
-      const shared = scratchDir("infinitary-browser-run-");
+      const shared = scratchDir("heygm-browser-run-");
       const pidFile = join(shared, "unowned.pid");
       try {
         const run = runFixture(
           shared,
           {
-            INFINITARY_FIXTURE_PROGRAM: mode === "clean" ? "" : mode,
-            INFINITARY_FIXTURE_PID: pidFile,
+            HEYGM_FIXTURE_PROGRAM: mode === "clean" ? "" : mode,
+            HEYGM_FIXTURE_PID: pidFile,
           },
           browserConfig,
         );
@@ -211,7 +211,7 @@ describe("the run's private temp root", () => {
             expect(() => process.kill(pid, 0)).toThrow();
           }
         }
-        expect(existsSync(join(shared, "infinitary-runs"))).toBe(false);
+        expect(existsSync(join(shared, "heygm-runs"))).toBe(false);
       } finally {
         stopFixturePids(pidFile);
       }
@@ -225,10 +225,10 @@ describe("the run's private temp root", () => {
   it.runIf(process.platform === "linux")(
     "keeps Chromium's shared memory in its own folder, so a file a Chromium process leaves fails no run",
     () => {
-      const shared = scratchDir("infinitary-chromium-run-");
+      const shared = scratchDir("heygm-chromium-run-");
       const record = join(shared, "shared-memory.txt");
 
-      const run = runFixture(shared, { INFINITARY_FIXTURE_CHROMIUM: record }, browserConfig);
+      const run = runFixture(shared, { HEYGM_FIXTURE_CHROMIUM: record }, browserConfig);
 
       const files = readFileSync(record, "utf8").split("\n").filter(Boolean);
       expect(files.length).toBeGreaterThan(0);
@@ -243,32 +243,32 @@ describe("the run's private temp root", () => {
   );
 
   it("still fails a browser run that left a directory behind, naming only it", () => {
-    const shared = scratchDir("infinitary-browser-leak-");
+    const shared = scratchDir("heygm-browser-leak-");
     const chromium: Record<string, string> =
       process.platform === "linux"
-        ? { INFINITARY_FIXTURE_CHROMIUM: join(shared, "shared-memory.txt") }
+        ? { HEYGM_FIXTURE_CHROMIUM: join(shared, "shared-memory.txt") }
         : {};
 
     const run = runFixture(
       shared,
-      { ...chromium, INFINITARY_FIXTURE_LEAK: "infinitary-fixture-stray-" },
+      { ...chromium, HEYGM_FIXTURE_LEAK: "heygm-fixture-stray-" },
       browserConfig,
     );
 
     expect(run.status).toBe(1);
     expect(run.output).toContain("The unit run left 1 temp entry behind.");
-    expect(run.output).toMatch(/ {2}infinitary-fixture-stray-\w{6}\n/);
+    expect(run.output).toMatch(/ {2}heygm-fixture-stray-\w{6}\n/);
     expect(run.output).not.toContain(".org.chromium.Chromium.");
-    expect(existsSync(join(shared, "infinitary-runs"))).toBe(false);
+    expect(existsSync(join(shared, "heygm-runs"))).toBe(false);
   }, 120_000);
 
   it("leaves a non-provider program in a browser profile folder to that folder's owner", () => {
-    const shared = scratchDir("infinitary-browser-owner-");
+    const shared = scratchDir("heygm-browser-owner-");
     const pidFile = join(shared, "browser.pid");
     try {
       const run = runFixture(shared, {
-        INFINITARY_FIXTURE_PROGRAM: "browser",
-        INFINITARY_FIXTURE_PID: pidFile,
+        HEYGM_FIXTURE_PROGRAM: "browser",
+        HEYGM_FIXTURE_PID: pidFile,
       });
       expect(run.status, run.output).toBe(0);
       const [pid] = fixturePids(pidFile);
@@ -280,7 +280,7 @@ describe("the run's private temp root", () => {
   }, 120_000);
 
   it("keeps production descendant protection but lets a finished runner find its own child", async () => {
-    const folder = scratchDir("infinitary-run-child-");
+    const folder = scratchDir("heygm-run-child-");
     const child = await startHolder(folder);
     try {
       expect(await findFolderHolders([folder])).toEqual({ status: "checked", holders: [] });
@@ -296,10 +296,10 @@ describe("the run's private temp root", () => {
   }, 120_000);
 
   it("ends an abandoned run's holder before sweeping, but leaves a live run's holder alone", async () => {
-    const shared = scratchDir("infinitary-abandoned-program-");
+    const shared = scratchDir("heygm-abandoned-program-");
     const exited = spawnSync(process.execPath, ["-e", ""]);
-    const abandoned = join(shared, "infinitary-runs", `unit-${exited.pid}-KILLED`);
-    const live = join(shared, "infinitary-runs", `unit-${process.pid}-LIVE00`);
+    const abandoned = join(shared, "heygm-runs", `unit-${exited.pid}-KILLED`);
+    const live = join(shared, "heygm-runs", `unit-${process.pid}-LIVE00`);
     mkdirSync(abandoned, { recursive: true });
     mkdirSync(live, { recursive: true });
     const leftover = await startHolder(abandoned);
@@ -354,7 +354,7 @@ describe("the run's private temp root", () => {
   it.skipIf(process.platform === "win32")(
     "keeps the launcher's worker watcher out of a folder the test launched from",
     async () => {
-      const checkout = scratchDir("infinitary-watcher-checkout-");
+      const checkout = scratchDir("heygm-watcher-checkout-");
       const here = process.cwd();
       process.chdir(checkout);
       try {
@@ -379,22 +379,22 @@ describe("the run's private temp root", () => {
   it.runIf(process.platform === "darwin")(
     "passes a run that could not read its root's holders, keeping the root until the next run ends them",
     () => {
-      const shared = scratchDir("infinitary-unread-holders-");
+      const shared = scratchDir("heygm-unread-holders-");
       const pidFile = join(shared, "unread.pid");
       try {
         const unread = runFixture(
           shared,
-          { INFINITARY_FIXTURE_PROGRAM: "cwd", INFINITARY_FIXTURE_PID: pidFile },
+          { HEYGM_FIXTURE_PROGRAM: "cwd", HEYGM_FIXTURE_PID: pidFile },
           config,
           "vitest",
           NODE_WITHOUT_LSOF,
         );
         const [pid] = fixturePids(pidFile);
-        const [kept = ""] = readdirSync(join(shared, "infinitary-runs"));
+        const [kept = ""] = readdirSync(join(shared, "heygm-runs"));
 
         expect(unread.status, unread.output).toBe(0);
         expect(unread.output).toContain(
-          `Could not check programs holding ${join(shared, "infinitary-runs", kept)}; kept it for the next run.`,
+          `Could not check programs holding ${join(shared, "heygm-runs", kept)}; kept it for the next run.`,
         );
         expect(process.kill(Number(pid), 0)).toBe(true);
 
@@ -411,13 +411,13 @@ describe("the run's private temp root", () => {
   );
 
   it("sweeps a root a killed run left, and never one whose run is still going", () => {
-    const shared = scratchDir("infinitary-shared-tmp-");
+    const shared = scratchDir("heygm-shared-tmp-");
     const exited = spawnSync(process.execPath, ["-e", ""]);
-    const killedUnit = join(shared, "infinitary-runs", `unit-${exited.pid}-KILLED`);
-    const killedE2e = join(shared, "infinitary-runs", `e2e-${exited.pid}-KILLED`);
-    const live = join(shared, "infinitary-runs", `e2e-${process.pid}-LIVE00`);
-    mkdirSync(join(killedUnit, "infinitary-crew-abcdef"), { recursive: true });
-    mkdirSync(join(killedE2e, "infinitary-home-abcdef"), { recursive: true });
+    const killedUnit = join(shared, "heygm-runs", `unit-${exited.pid}-KILLED`);
+    const killedE2e = join(shared, "heygm-runs", `e2e-${exited.pid}-KILLED`);
+    const live = join(shared, "heygm-runs", `e2e-${process.pid}-LIVE00`);
+    mkdirSync(join(killedUnit, "heygm-crew-abcdef"), { recursive: true });
+    mkdirSync(join(killedE2e, "heygm-home-abcdef"), { recursive: true });
     mkdirSync(live, { recursive: true });
 
     const run = runFixture(shared);
@@ -425,14 +425,14 @@ describe("the run's private temp root", () => {
     expect(run.status).toBe(0);
     expect(existsSync(killedUnit)).toBe(false);
     expect(existsSync(killedE2e)).toBe(false);
-    expect(readdirSync(join(shared, "infinitary-runs"))).toEqual([`e2e-${process.pid}-LIVE00`]);
+    expect(readdirSync(join(shared, "heygm-runs"))).toEqual([`e2e-${process.pid}-LIVE00`]);
   }, 120_000);
 });
 
 describe("shared-code process-state guard", () => {
   const sharedConfig = join(__dirname, "fixtures", "shared-code", "vitest.config.ts");
   it("reuses the module cache across two files without leaking process state", () => {
-    const run = runFixture(scratchDir("infinitary-shared-code-"), {}, sharedConfig);
+    const run = runFixture(scratchDir("heygm-shared-code-"), {}, sharedConfig);
     expect(run.status).toBe(0);
     expect(run.output).toContain("2 passed");
   }, 120_000);
@@ -441,13 +441,13 @@ describe("shared-code process-state guard", () => {
     "refuses a %s leak instead of silently restoring it",
     (leak) => {
       const run = runFixture(
-        scratchDir("infinitary-shared-code-"),
-        { INFINITARY_FIXTURE_STATE_LEAK: leak },
+        scratchDir("heygm-shared-code-"),
+        { HEYGM_FIXTURE_STATE_LEAK: leak },
         sharedConfig,
       );
       expect(run.status).toBe(1);
       expect(run.output).toContain("AssertionError");
-      if (leak !== "clock") expect(run.output).toContain("INFINITARY_LEAK_SENTINEL");
+      if (leak !== "clock") expect(run.output).toContain("HEYGM_LEAK_SENTINEL");
     },
     120_000,
   );
@@ -457,8 +457,8 @@ describe("shared-code process-state guard", () => {
   // statement census named a compiled line; the guard fails the file that loads it.
   it("refuses a file that replaces the worker's stack formatter", () => {
     const run = runFixture(
-      scratchDir("infinitary-shared-code-"),
-      { INFINITARY_FIXTURE_STATE_LEAK: "stack" },
+      scratchDir("heygm-shared-code-"),
+      { HEYGM_FIXTURE_STATE_LEAK: "stack" },
       sharedConfig,
     );
     expect(run.status).toBe(1);
@@ -471,8 +471,8 @@ describe("shared-code process-state guard", () => {
   // fails the file that leaves the spies.
   it("refuses a file that leaves Vitest spies on node:fs's own objects", () => {
     const run = runFixture(
-      scratchDir("infinitary-shared-code-"),
-      { INFINITARY_FIXTURE_STATE_LEAK: "fs-spy" },
+      scratchDir("heygm-shared-code-"),
+      { HEYGM_FIXTURE_STATE_LEAK: "fs-spy" },
       sharedConfig,
     );
     expect(run.status).toBe(1);
@@ -484,8 +484,8 @@ describe("shared-code process-state guard", () => {
   // (INF-9787, fix 8): the guard still refuses the write there, as it does on CI.
   it("refuses the Claude SDK's directory write when the shell already holds it", () => {
     const run = runFixture(
-      scratchDir("infinitary-shared-code-"),
-      { INFINITARY_FIXTURE_STATE_LEAK: "sdk-cwd", NoDefaultCurrentDirectoryInExePath: "1" },
+      scratchDir("heygm-shared-code-"),
+      { HEYGM_FIXTURE_STATE_LEAK: "sdk-cwd", NoDefaultCurrentDirectoryInExePath: "1" },
       sharedConfig,
     );
     expect(run.status).toBe(1);

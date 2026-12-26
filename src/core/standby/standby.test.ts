@@ -108,7 +108,7 @@ vi.mock("node:fs", async (load) => {
 
 /** Until the test ends, every watch the stream starts names nothing, so a change reaches it only through `rescan` or `flush`. */
 function unwatched(): void {
-  watching.silent = scratchDir("infinitary-standby-unwatched-");
+  watching.silent = scratchDir("heygm-standby-unwatched-");
 }
 
 type Home = {
@@ -127,7 +127,7 @@ afterEach(() => {
 });
 
 function home(): Home {
-  const userData = scratchDir("infinitary-standby-home-");
+  const userData = scratchDir("heygm-standby-home-");
   const db = openDatabase(userData);
   mkdirSync(join(userData, "knowledge"), { recursive: true });
   const knowledge = new Database(join(userData, "knowledge", "knowledge.db"));
@@ -172,7 +172,7 @@ type Computer = {
 };
 
 function computer(id: string, addresses?: () => string[]): Computer {
-  const workDir = scratchDir(`infinitary-standby-${id}-`);
+  const workDir = scratchDir(`heygm-standby-${id}-`);
   return {
     id,
     workDir,
@@ -204,7 +204,7 @@ function stream(
   let views: StandbyView[] = [];
   let gone = false;
   const underWay = new Set<Promise<unknown>>();
-  const stagingDir = join(scratchDir("infinitary-standby-staging-"), "standby-stream");
+  const stagingDir = join(scratchDir("heygm-standby-staging-"), "standby-stream");
   const s = new StandbyStream({
     userData: at.userData,
     claudeDir: null,
@@ -1052,7 +1052,7 @@ describe("a full copy of a database larger than one read holds", () => {
       if (channel === STANDBY_LACKS_ORDER) saving = false;
       if (channel !== STANDBY_APPLY_ORDER || asFullCopy) return;
       // The copy as its full copy left it, before the first change after it.
-      const read = join(scratchDir("infinitary-standby-full-read-"), "knowledge.db");
+      const read = join(scratchDir("heygm-standby-full-read-"), "knowledge.db");
       copyFileSync(join(copyOf(one), "knowledge", "knowledge.db"), read);
       const db = new Database(read, { readonly: true });
       try {
@@ -1223,7 +1223,7 @@ describe("taking over from a copy", () => {
     let firstMateHere = false;
     const arrived: { move: string; homeNumber: number; manifestSha256: string }[] = [];
     const started: number[] = [];
-    const filesDir = scratchDir("infinitary-standby-take-over-");
+    const filesDir = scratchDir("heygm-standby-take-over-");
     const here = new TakeOverHere({
       workDir: one.workDir,
       own: async () => ({ deviceId: "one", name: "Mac mini" }),
@@ -1261,7 +1261,7 @@ describe("taking over from a copy", () => {
       "refused for the first mate here",
     );
     expect(readTakeOverAnswer(one.workDir)?.text).toBe(
-      "A first mate of its own already runs on this computer, so nothing is taken over. Quit Infinitary here first, then take over again.",
+      "A first mate of its own already runs on this computer, so nothing is taken over. Quit HeyGM here first, then take over again.",
     );
     expect(arrived).toEqual([]);
 
@@ -1300,7 +1300,7 @@ describe("taking over from a copy", () => {
   it("a project the takeover clones again pushes where it pushed on the old home, the contribution push the app set included", async () => {
     const old = oldHome();
     // Where the project lives, which the takeover clones it again from.
-    const lives = join(scratchDir("infinitary-standby-lives-"), "website.git");
+    const lives = join(scratchDir("heygm-standby-lives-"), "website.git");
     sh(old.project, "clone", "-q", "--bare", old.project, lives);
     sh(old.project, "remote", "set-url", "origin", lives);
     // As choosing to send changes upstream from the person's fork leaves the folder (`chooseOnce`).
@@ -1378,7 +1378,7 @@ describe("taking over from a copy", () => {
 
     let homeAnswers = true;
     const arrived: string[] = [];
-    const filesDir = scratchDir("infinitary-standby-phone-");
+    const filesDir = scratchDir("heygm-standby-phone-");
     const here = new TakeOverHere({
       workDir: one.workDir,
       own: async () => ({ deviceId: "one", name: "Mac mini" }),
@@ -1491,7 +1491,7 @@ describe("taking over from a copy", () => {
       log: () => {},
     });
     opened.push({ close: () => twoPeers.stop() });
-    const filesDir = scratchDir("infinitary-standby-take-over-");
+    const filesDir = scratchDir("heygm-standby-take-over-");
     const here = new TakeOverHere({
       workDir: one.workDir,
       own: async () => ({ deviceId: "one", name: "Mac mini" }),
@@ -1546,7 +1546,7 @@ describe("taking over from a copy", () => {
 
   it("a takeover a restart cut short is settled or undone at start and answered, so the next ask is taken up", async () => {
     const one = computer("one");
-    const filesDir = scratchDir("infinitary-standby-cut-short-");
+    const filesDir = scratchDir("heygm-standby-cut-short-");
     const started: { addresses: string[]; homeNumber: number }[] = [];
     const recovered: string[] = [];
     let recovers: { addresses: string[]; homeNumber: number } | null = null;

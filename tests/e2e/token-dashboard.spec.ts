@@ -36,7 +36,7 @@ let launched: LaunchedApp;
 let quit = false;
 
 test.beforeAll(async () => {
-  const userDataDir = scratchDir("infinitary-e2e-tokens-");
+  const userDataDir = scratchDir("heygm-e2e-tokens-");
   seedPersonalWorkspace(
     userDataDir,
     join(process.cwd(), "tests", "fixtures", "personal-skills", "token-watch"),
@@ -47,7 +47,7 @@ test.beforeAll(async () => {
     .poll(
       () =>
         launched.page.evaluate(() =>
-          window.infinitary.plugins.personal
+          window.heygm.plugins.personal
             .list()
             .then((snapshot) =>
               snapshot.extensions.map((extension) => [
@@ -82,7 +82,7 @@ function panelPage(page: Page) {
 /** The Firstmate's newest usage row, read the way the panel reads it. */
 async function newestFirstmateUsage(page: Page): Promise<{ at: number; total: number }> {
   return page.evaluate(async () => {
-    const answer = await window.infinitary.plugins.read(
+    const answer = await window.heygm.plugins.read(
       "sql",
       {
         sql: "SELECT MAX(at) AS at, SUM(input) + SUM(output) AS total FROM v_usage_v1 WHERE key = 'FIRSTMATE'",
@@ -148,7 +148,7 @@ test("a read reaches only the views it was granted, and never a table", async ()
   const { page } = launched;
   const answers = await page.evaluate(async () => {
     const ask = (sql: string, views: string[]) =>
-      window.infinitary.plugins.read("sql", { sql }, { sql: views as never });
+      window.heygm.plugins.read("sql", { sql }, { sql: views as never });
     return {
       ungranted: await ask("SELECT key FROM v_usage_v1", []),
       table: await ask("SELECT body FROM cards", ["v_usage_v1"]),
@@ -171,13 +171,13 @@ test("a runaway statement is stopped at the cap, the next query is answered, and
   expect(queryProcessesOf(userDataDir).length).toBeGreaterThan(0);
 
   const stopped = await page.evaluate(
-    (sql) => window.infinitary.plugins.read("sql", { sql }, { sql: [] }),
+    (sql) => window.heygm.plugins.read("sql", { sql }, { sql: [] }),
     RUNAWAY,
   );
   expect(stopped).toMatchObject({ refused: "sql_timeout" });
 
   const next = await page.evaluate(() =>
-    window.infinitary.plugins.read(
+    window.heygm.plugins.read(
       "sql",
       { sql: "SELECT COUNT(*) AS n FROM v_usage_v1 WHERE key = 'FIRSTMATE'" },
       { sql: ["v_usage_v1"] },
@@ -189,10 +189,7 @@ test("a runaway statement is stopped at the cap, the next query is answered, and
   // A second runaway while a panel is subscribed: the panel's own query is
   // answered by the fresh process that follows.
   expect(
-    await page.evaluate(
-      (sql) => window.infinitary.plugins.read("sql", { sql }, { sql: [] }),
-      RUNAWAY,
-    ),
+    await page.evaluate((sql) => window.heygm.plugins.read("sql", { sql }, { sql: [] }), RUNAWAY),
   ).toMatchObject({ refused: "sql_timeout" });
   await expect(panelPage(page).getByText("Firstmate", { exact: true })).toBeVisible();
 

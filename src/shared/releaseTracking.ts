@@ -55,14 +55,14 @@ export const starAskRecordSchema = z.object({
 export type StarAskRecord = z.infer<typeof starAskRecordSchema>;
 
 /** The project the star ask names, as GitHub names it. */
-export const STAR_PROJECT = "infinitary-labs/infinitary-apps";
+export const STAR_PROJECT = "tedsimonian/heygm";
 /** The project's page, where the person stars it themselves. */
 export const STAR_PAGE_URL = `https://github.com/${STAR_PROJECT}`;
 /** The project's account on X, which a note that lists changes closes on. */
-export const X_HANDLE = "@getinfinitary";
-export const X_PAGE_URL = "https://x.com/getinfinitary";
+export const X_HANDLE = "@heygm";
+export const X_PAGE_URL = "https://heygm.invalid/news";
 /** The invite to the project's Discord server. */
-export const DISCORD_INVITE_URL = "https://discord.gg/Wsy2NpnZDu";
+export const DISCORD_INVITE_URL = "https://heygm.invalid/community";
 export const STAR_ASKS_MAX = 3;
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const STAR_ASK_SPACING_MS = 30 * DAY_MS;

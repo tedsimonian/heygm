@@ -32,8 +32,7 @@ const publish = {
   head: first,
   scenario: scenario.id,
   action: "Publish the reviewed narrow branch so its desktop journey runs on the exact source",
-  destination:
-    "GitHub repository infinitary-labs/infinitary-apps, branch inf/managed-remote-access-narrow-d71d",
+  destination: "GitHub repository tedsimonian/heygm, branch inf/managed-remote-access-narrow-d71d",
   audience: "People who can read the public repository, branch and its ordinary checks",
   visibility: "others" as const,
   persistent: true,
@@ -174,7 +173,7 @@ describe("INF-11911: one prerequisite publication approval covers its branch", (
     );
     for (const change of [
       { publication: moved },
-      { destination: "GitHub repository infinitary-labs/infinitary-apps, a fork" },
+      { destination: "GitHub repository tedsimonian/heygm, a fork" },
       { audience: "Everyone who can read the project's releases" },
     ]) {
       const asked = { ...publish, id: "another-publication", head: second, ...change };

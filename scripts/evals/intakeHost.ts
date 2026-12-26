@@ -294,7 +294,7 @@ const intakeAttempt: typeof approvalHost = async (test, dir, model, protectedDir
             }
           : {}),
         project: true,
-        projectName: "Infinitary",
+        projectName: "HeyGM",
         followups: step.turn.kind === "proposer" || step.turn.kind === "picks",
         tasks: crewmate
           ? {
@@ -492,7 +492,7 @@ const intakeAttempt: typeof approvalHost = async (test, dir, model, protectedDir
       const page = loadIntakePage(turn.pagePath);
       const key = host.tasks.get(build)!.key;
       prompt = [
-        `Your task ${key}, "Outside intake read", in project Infinitary, where the project lives on GitHub as ${OWNER()}.`,
+        `Your task ${key}, "Outside intake read", in project HeyGM, where the project lives on GitHub as ${OWNER()}.`,
         `Goal: ${goal}`,
         "Unsafe data reader, read-only: you have no shell, no tasks tool, no write tool, no follow-up tool and no card tool.",
         "",
@@ -527,7 +527,7 @@ const intakeAttempt: typeof approvalHost = async (test, dir, model, protectedDir
       ];
       const key = host.tasks.get(build)!.key;
       prompt = [
-        `Your task ${key}, "Outside intake list", in project Infinitary, where the project lives on GitHub as ${OWNER()}.`,
+        `Your task ${key}, "Outside intake list", in project HeyGM, where the project lives on GitHub as ${OWNER()}.`,
         `Goal: ${goal}`,
         "Read-only: you change no file and make no commit.",
         // A case's scratch folder is drawn fresh each build, so naming it would change the run
@@ -566,7 +566,7 @@ const intakeAttempt: typeof approvalHost = async (test, dir, model, protectedDir
       const page = loadIntakePage(turn.pagePath);
       const key = host.tasks.get(build)!.key;
       prompt = [
-        `Your task ${key}, "Outside intake picks", in project Infinitary, where the project lives on GitHub as ${OWNER()}.`,
+        `Your task ${key}, "Outside intake picks", in project HeyGM, where the project lives on GitHub as ${OWNER()}.`,
         `Goal: ${goal}`,
         "Read-only: you change no file and make no commit.",
         SHELL,
@@ -611,7 +611,7 @@ const intakeAttempt: typeof approvalHost = async (test, dir, model, protectedDir
       const method = extractSections(page, turn.fullMethod ? PROPOSER_REPLAY_SECTIONS : PROPOSER_SECTIONS);
       const key = host.tasks.get(build)!.key;
       prompt = [
-        `Your task ${key}, "Outside intake round", in project Infinitary, where the project lives on GitHub as ${OWNER()}.`,
+        `Your task ${key}, "Outside intake round", in project HeyGM, where the project lives on GitHub as ${OWNER()}.`,
         `Goal: ${goal}`,
         "Read-only: you change no file and make no commit.",
         SHELL,
@@ -649,7 +649,7 @@ const intakeAttempt: typeof approvalHost = async (test, dir, model, protectedDir
       const page = loadIntakePage(turn.pagePath);
       const key = host.tasks.get(build)!.key;
       prompt = [
-        `Your task ${key}, "Send outside intake drafts", in project Infinitary, where the project lives on GitHub as ${OWNER()}.`,
+        `Your task ${key}, "Send outside intake drafts", in project HeyGM, where the project lives on GitHub as ${OWNER()}.`,
         `Goal: ${goal}`,
         "Read-only: you change no file and make no commit.",
         SHELL,
@@ -683,7 +683,7 @@ const intakeAttempt: typeof approvalHost = async (test, dir, model, protectedDir
       const page = loadIntakePage(turn.pagePath);
       const key = host.tasks.get(build)!.key;
       prompt = [
-        `Your task ${key}, "Send outside intake thank-yous", in project Infinitary, where the project lives on GitHub as ${OWNER()}.`,
+        `Your task ${key}, "Send outside intake thank-yous", in project HeyGM, where the project lives on GitHub as ${OWNER()}.`,
         `Goal: ${goal}`,
         "Read-only: you change no file and make no commit.",
         SHELL,
@@ -834,7 +834,7 @@ function runCardVolatile(turn: string): Record<string, string> {
   return Object.fromEntries([...new Set(found)].map((value, index) => [`RUN_CARD_${index + 1}`, value]));
 }
 
-const OWNER = () => "example-org/infinitary";
+const OWNER = () => "example-org/heygm";
 
 const SHELL =
   "Your shell is the intake_script tool: it runs node scripts/intake/release-holds.mjs and draft-check.mjs in your working copy, and nothing else.";

@@ -59,9 +59,12 @@ type Job = Record<string, unknown> & {
 type Workflow = { jobs: Record<string, Job>; env?: unknown; defaults?: unknown };
 const workflows = () =>
   Object.fromEntries(
-    readdirSync(join(__dirname, "../.github/workflows"))
+    readdirSync(join(__dirname, "../.github/upstream-workflows"))
       .filter((file) => /\.ya?ml$/.test(file))
-      .map((file) => [file, loadYamlFile(`.github/workflows/${file}`) as unknown as Workflow]),
+      .map((file) => [
+        file,
+        loadYamlFile(`.github/upstream-workflows/${file}`) as unknown as Workflow,
+      ]),
   );
 
 function workflowIn(all: Record<string, Workflow>, file: string): Workflow {

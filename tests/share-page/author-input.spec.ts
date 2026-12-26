@@ -8,7 +8,7 @@ import { envelope, open, option, share } from "./helpers";
 import { SHARE_TEST } from "./server";
 
 /**
- * The captain's "author should be able to view other people's inputs in their infinitary app" (INF-14427, part
+ * The captain's "author should be able to view other people's inputs in their heygm app" (INF-14427, part
  * share-input): a vote and a note made on the page in a real browser reach the app's reader within two seconds, the
  * note's words exactly as typed. The reader is the app's own, over its owner connection and owner read.
  */

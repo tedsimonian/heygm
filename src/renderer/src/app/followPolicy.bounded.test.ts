@@ -10,7 +10,7 @@ const policyNo = (change: number): ManagedPolicy => ({
   sources: [
     {
       kind: "file",
-      location: `/Library/Application Support/Infinitary/managed-policy.d/${change}.json`,
+      location: `/Library/Application Support/HeyGM/managed-policy.d/${change}.json`,
       state: "read",
       values: { disableBrowser: true },
       unknownKeys: [],
@@ -54,7 +54,7 @@ function fakeHome() {
   type Out = { change: number; answer: (policy: ManagedPolicy) => void; fail: () => void };
   const out: Out[] = [];
   vi.stubGlobal("window", {
-    infinitary: {
+    heygm: {
       policy: {
         get: () =>
           new Promise<ManagedPolicy>((answer, fail) =>

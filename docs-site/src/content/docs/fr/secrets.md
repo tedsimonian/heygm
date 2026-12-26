@@ -21,7 +21,7 @@ Quand votre second vit sur un Mac, la ligne sous la liste y indique « Conserv�
 Sur un ordinateur qui le contrôle, la ligne nomme plutôt ce Mac-là, comme « Conservés sur Mac mini, là où vit votre second. Votre équipage les utilise sans jamais les voir. »
 Sous Linux et Windows, elle indique que votre équipage ne les utilise qu’avec votre approbation, mais que tout programme que vous exécutez peut y accéder tant que le stockage de secrets de votre système est déverrouillé.
 
-Sous Linux sans écran ou après un démarrage avec le trousseau verrouillé, Infinitary utilise si possible le TPM de l’ordinateur dès que vous déverrouillez le trousseau.
+Sous Linux sans écran ou après un démarrage avec le trousseau verrouillé, HeyGM utilise si possible le TPM de l’ordinateur dès que vous déverrouillez le trousseau.
 Sans stockage des secrets, un ordinateur qui utilise le TPM ne conserve aucune copie dans le trousseau.
 Le TPM ouvre les secrets au démarrage.
 Les programmes lancés sous votre compte peuvent alors les lire.
@@ -55,15 +55,15 @@ Oublier le retire de l’ordinateur où vit votre second, mais ne désactive pas
 ### Quand un équipier en a besoin d’un que vous n’avez pas gardé {#when-a-crewmate-needs-one-you-have-not-kept}
 
 Un équipier qui a besoin d’un secret que vous n’avez pas gardé le demande par son nom, jamais par sa valeur.
-Infinitary affiche alors sa propre carte, comme « Ajouter Déploiement du site web à Secrets ? », avec la raison de l’équipier dans ses propres mots.
+HeyGM affiche alors sa propre carte, comme « Ajouter Déploiement du site web à Secrets ? », avec la raison de l’équipier dans ses propres mots.
 Quand vous devez créer ou trouver le secret vous-même, la carte affiche aussi **Comment l’obtenir** : les étapes, noms ou endroits que l’équipier a indiqués pour ce cas, et une ligne qui dit qui les a écrits.
 Vérifiez chaque adresse qu’elle affiche avant de vous y connecter.
 
-Tapez ou collez chaque valeur dans le champ masqué qu’Infinitary dessine sur la carte, puis choisissez **Enregistrer le secret**.
+Tapez ou collez chaque valeur dans le champ masqué qu’HeyGM dessine sur la carte, puis choisissez **Enregistrer le secret**.
 **Ne pas enregistrer** n’enregistre rien.
 L’équipier reçoit le nom du secret, jamais sa valeur, et chaque utilisation vous demande toujours.
 
-Ne tapez un secret que dans un champ dessiné par Infinitary, jamais dans le champ de réponse d’une carte ni dans votre zone de message.
+Ne tapez un secret que dans un champ dessiné par HeyGM, jamais dans le champ de réponse d’une carte ni dans votre zone de message.
 
 ## Copier une valeur {#copy-a-value}
 
@@ -76,7 +76,7 @@ Sur un Mac et sous Windows, elle ne part pas vers vos autres appareils.
 Sous Linux, un outil d’historique du presse-papiers peut tout de même la garder, et la ligne le dit.
 
 La ligne indique alors « Copiée. Elle quitte le presse-papiers à » suivi de l’heure, 90 secondes après la copie.
-Infinitary l’efface du presse-papiers à ce moment-là, ou quand vous choisissez **Effacer maintenant**, ou quand vous quittez Infinitary.
+HeyGM l’efface du presse-papiers à ce moment-là, ou quand vous choisissez **Effacer maintenant**, ou quand vous quittez HeyGM.
 Si vous avez copié autre chose entre-temps, il ne touche pas à votre presse-papiers.
 
 Sur l’ordinateur du second, la ligne du secret et l’[historique d’utilisation](#use-history-and-backups) indiquent **Copiée par vous**. Sur un Mac ou un PC Windows lié, la ligne indique quand vous avez autorisé la copie et l’historique nomme l’ordinateur qui l’a autorisée, sans confirmer que la valeur est arrivée dans son presse-papiers.
@@ -87,24 +87,24 @@ Demandez-lui-en une, et il vous apporte une carte, comme « Ouvrir Déploiement
 
 ## Autoriser une utilisation {#allow-a-use}
 
-Quand un équipier veut utiliser un secret, Infinitary affiche une carte, comme « Donner la clé App Store Connect à python3 ? », avec la tâche qui l’a demandé au-dessus du titre.
+Quand un équipier veut utiliser un secret, HeyGM affiche une carte, comme « Donner la clé App Store Connect à python3 ? », avec la tâche qui l’a demandé au-dessus du titre.
 La carte indique exactement ce qui le recevrait :
 
 - **Secret** : chaque secret, et le nom sous lequel le programme le reçoit.
 - **Exécute** : la commande exacte.
 - **Raison de l’équipier** : la raison de l’équipier, dans ses propres mots.
 
-**Tout ce qui a été vérifié** liste ce qu’Infinitary a vérifié sur le programme, et ce qu’il n’a pas pu vérifier.
+**Tout ce qui a été vérifié** liste ce qu’HeyGM a vérifié sur le programme, et ce qu’il n’a pas pu vérifier.
 Choisissez ensuite :
 
 - **Seulement cette fois** donne le secret à cette exécution seulement.
 - **Autoriser pour cette tâche** le donne à cette exécution, et permet à n’importe quel programme de cette tâche d’utiliser de nouveau les mêmes secrets jusqu’à la fin de la tâche, avec n’importe quels arguments ou script.
-  Cela dure même si Infinitary redémarre, jusqu’à ce que la tâche se ferme, que vous remplaciez le secret ou que vous appuyiez sur **Mettre fin à l’accès** sur la ligne du secret dans Réglages → Secrets.
+  Cela dure même si HeyGM redémarre, jusqu’à ce que la tâche se ferme, que vous remplaciez le secret ou que vous appuyiez sur **Mettre fin à l’accès** sur la ligne du secret dans Réglages → Secrets.
   Ce choix n’est proposé que pour la tâche d’un équipier, et jamais pour un secret réglé pour demander à chaque fois.
   Vous pouvez aussi le choisir sur un téléphone, un Mac ou un PC Windows qui approuve l’utilisation des secrets, pour qu’une série d’exécutions d’une tâche ne vous demande qu’une fois.
   Quand le programme s’exécute sur un autre ordinateur qui exécute du travail, il ne couvre que les exécutions de cette tâche sur cet ordinateur, et la ligne à côté du bouton nomme l’ordinateur.
 - **Toujours autoriser** le donne à cette exécution et règle chaque secret de la carte sur [Toujours autorisée](#always-allowed) : n’importe quel programme, n’importe quelle tâche, n’importe lequel de vos ordinateurs, jusqu’à ce que vous le désactiviez dans les Réglages.
-  Ce choix n’est proposé que dans Infinitary sur l’ordinateur où vit votre second.
+  Ce choix n’est proposé que dans HeyGM sur l’ordinateur où vit votre second.
 - **Pas maintenant** refuse, et la prochaine exécution demande de nouveau.
 
 Une ligne au-dessus des boutons indique jusqu’où va chacun.
@@ -116,9 +116,9 @@ Quand la raison de l’équipier nomme un test, comme essayer un appel vocal, au
 Autoriser n’approuve jamais rien d’autre, comme déployer ou envoyer quelque chose.
 L’équipier apprend quand son programme démarre, pour continuer son travail, puis si l’exécution s’est terminée, jamais ce qu’elle a affiché.
 Une demande vous attend tant que sa tâche est ouverte, vous pouvez donc y répondre des heures plus tard.
-Si quelque chose qu’elle utiliserait a changé entre-temps, comme le programme ou le secret, Infinitary n’exécute rien et l’équipier demande de nouveau.
+Si quelque chose qu’elle utiliserait a changé entre-temps, comme le programme ou le secret, HeyGM n’exécute rien et l’équipier demande de nouveau.
 Un équipier qui redemande le même programme avec les mêmes secrets met à jour son exécution en attente au lieu d’en ajouter une.
-Si Infinitary se ferme pendant qu’une demande attend ou que son programme tourne, l’équipier apprend comment elle s’est terminée à la prochaine ouverture d’Infinitary.
+Si HeyGM se ferme pendant qu’une demande attend ou que son programme tourne, l’équipier apprend comment elle s’est terminée à la prochaine ouverture d’HeyGM.
 
 Pendant qu’une demande attend, Réglages → Secrets l’affiche en haut, avec **Examiner la demande** pour ouvrir sa carte.
 
@@ -130,14 +130,14 @@ Une seule confirmation autorise chaque exécution cochée, chacune exactement co
 **Autoriser pour chaque tâche** et **Toujours autoriser** n’apparaissent que si chaque exécution de la carte pouvait les avoir.
 **Toujours autoriser** règle sur Toujours autorisée chaque secret que nomment les exécutions cochées.
 Une exécution qui demande pendant que la carte est affichée la rejoint, et un clic sur la carte telle qu’elle était avant ne fait rien : relisez-la, puis choisissez.
-Une demande qu’Infinitary fait pour lui-même, et non pour un équipier, garde sa propre carte.
+Une demande qu’HeyGM fait pour lui-même, et non pour un équipier, garde sa propre carte.
 Un téléphone, un Mac ou un PC Windows qui approuve pour l’ordinateur où vit votre second autorise toutes les exécutions cochées en un clic et une confirmation sur cet appareil, comme Face ID, Touch ID ou Windows Hello, pour cette fois ou pour chaque tâche.
-Un appareil dont Infinitary est plus ancien autorise une exécution cochée par clic.
+Un appareil dont HeyGM est plus ancien autorise une exécution cochée par clic.
 
 ### Quand une connexion en a besoin {#when-a-connection-needs-one}
 
 Un serveur MCP qui exécute un programme peut avoir besoin d’une clé que vous gardez déjà dans Secrets.
-Demandez à votre second de la lui donner : Infinitary affiche une carte qui nomme le secret, la connexion, son programme et la variable dans laquelle la clé arrive.
+Demandez à votre second de la lui donner : HeyGM affiche une carte qui nomme le secret, la connexion, son programme et la variable dans laquelle la clé arrive.
 **Autoriser** vous demande de confirmer une fois, puis la connexion reçoit la clé à chaque démarrage sans autre question.
 Ce que vous y aviez réglé sur Toujours autoriser reste, et vous pouvez ajouter un nouveau serveur d’une même pression.
 Si le programme ne démarre pas avec la clé, rien ne change.
@@ -146,7 +146,7 @@ La connexion garde sa propre copie : **Remplacer** la met aussi à jour là-bas,
 ## Décisions enregistrées {#saved-decisions}
 
 Ouvrez **Accès, historique et récupération** sous la liste des secrets, puis **Décisions enregistrées**.
-Chaque décision que vous avez enregistrée avec **Toujours autoriser** dans une version antérieure d’Infinitary est listée en une phrase, et ne couvre toujours que cette exécution exacte.
+Chaque décision que vous avez enregistrée avec **Toujours autoriser** dans une version antérieure d’HeyGM est listée en une phrase, et ne couvre toujours que cette exécution exacte.
 **Toujours autoriser** n’en enregistre plus de nouvelles : il règle les secrets sur [Toujours autorisée](#always-allowed).
 Ici, vous pouvez en **Retirer** une : votre ordinateur vous demande de confirmer, et l’équipage vous redemande avant sa prochaine utilisation.
 
@@ -167,14 +167,14 @@ Toujours autorisée est votre accord pour que l’équipage utilise ce secret et
 **Historique d’utilisation** marque chaque utilisation de ce type « Autorisé par votre réglage ».
 **Copier la valeur** demande toujours de confirmer à chaque fois.
 Remplacer le secret garde le réglage, et l’oublier le supprime.
-Votre organisation peut désactiver Toujours autorisée ; chaque secret demande alors de nouveau, et le réglage revient quand la politique est levée ([Gérer Infinitary dans votre organisation](/fr/manage-in-your-organization/)).
+Votre organisation peut désactiver Toujours autorisée ; chaque secret demande alors de nouveau, et le réglage revient quand la politique est levée ([Gérer HeyGM dans votre organisation](/fr/manage-in-your-organization/)).
 
 ## Approuver depuis votre téléphone {#approve-from-your-phone}
 
 Vous pouvez autoriser une utilisation depuis votre iPhone ou votre iPad quand vous êtes loin de votre ordinateur.
 
 1. Dans Réglages → **Appareils**, activez **Approuve l’utilisation des secrets** sur la ligne de votre téléphone.
-2. Ouvrez Infinitary sur le téléphone, qui affiche alors son code.
+2. Ouvrez HeyGM sur le téléphone, qui affiche alors son code.
 3. Choisissez **Comparer les codes**, et vérifiez que le code de la carte sur votre ordinateur correspond à celui des Réglages du téléphone → **Ce téléphone** → **Approbations des secrets**.
 4. Choisissez **Confirmer et autoriser** sur votre ordinateur, qui vous demande de confirmer.
 
@@ -196,17 +196,17 @@ Si vous gardez des secrets dans un autre outil, comme Automic Vault, un fichier 
 3. L’équipier affiche une carte, comme « Importer 3 secrets depuis Automic Vault ? », qui nomme la commande qu’il exécute ou le fichier qu’il lit, et pourquoi.
 4. Cochez chaque secret à garder, puis choisissez **Importer dans Secrets**, ou **Ne pas importer**.
 
-Infinitary exécute la commande ou lit le fichier lui-même, et ne garde que ce que vous cochez.
+HeyGM exécute la commande ou lit le fichier lui-même, et ne garde que ce que vous cochez.
 Pour un fichier comme un fichier .env, **Le lire** liste d’abord les noms qu’il contient.
 L’équipier reçoit des noms, jamais une valeur, et la copie dans l’autre outil reste telle quelle.
-Vous pouvez les choisir dans la fenêtre d’Infinitary sur l’ordinateur où vit votre second, ou sur la carte de votre iPhone ou iPad.
+Vous pouvez les choisir dans la fenêtre d’HeyGM sur l’ordinateur où vit votre second, ou sur la carte de votre iPhone ou iPad.
 Quand la commande a besoin d’une clé que Secrets conserve, comme la clé de déverrouillage de votre coffre, **Importer dans Secrets** vous demande de confirmer là où vous le choisissez, comme une autorisation : un téléphone, un Mac ou un PC Windows doit d’abord avoir **Approuve l’utilisation des secrets** activé.
 
 Si l’outil se trouve sur un autre de vos ordinateurs qui exécutent du travail, nommez cet ordinateur dans votre demande, et un équipier qui y travaille importe les secrets depuis celui-ci.
 La carte s’affiche toujours sur l’ordinateur où vit votre second, avec une ligne **Sur l’ordinateur** qui nomme l’ordinateur où la commande s’exécute.
 Quand vous choisissez **Importer dans Secrets**, cet ordinateur exécute la commande et n’envoie que les secrets que vous avez cochés, une seule fois, par la connexion entre vos ordinateurs.
 **Le lire** envoie une fois chaque valeur que contient le fichier, pour que la carte puisse lister leurs noms, et Secrets ne garde toujours que ce que vous cochez.
-Quand cette commande a besoin d’une clé que Secrets conserve, vous confirmez de la même façon, et Infinitary envoie la clé à cet ordinateur pour cette seule exécution.
+Quand cette commande a besoin d’une clé que Secrets conserve, vous confirmez de la même façon, et HeyGM envoie la clé à cet ordinateur pour cette seule exécution.
 
 ## Importer une clé depuis un site web {#move-a-key-from-a-website}
 
@@ -216,18 +216,18 @@ Il peut afficher une carte qui importe la clé dans Secrets, et vous ne copiez r
 1. Lisez la carte : elle nomme le site, la page, les mots à côté de la clé, le nom sous lequel la garder, et pourquoi.
 2. Choisissez **Importer dans Secrets**, ou **Ne pas importer**.
 
-Quand vous choisissez, Infinitary relit la clé sur la page, et ne garde rien si la page a changé.
+Quand vous choisissez, HeyGM relit la clé sur la page, et ne garde rien si la page a changé.
 L’équipier reçoit le nom de la clé, jamais la clé.
 Un texte saisi dans une page, comme un numéro de carte, un code ou un mot de passe, n’est jamais importé ainsi.
 Quand un site ne donne sa clé que par son propre bouton Copier ou dans une zone de texte, l’équipier vous demande sur une carte de la coller dans Secrets.
 
 ## Les clés de vos intégrations {#keys-for-your-integrations}
 
-Quand vous vous connectez à Google, GitHub, GitLab, Bitbucket ou à un serveur MCP, ou ajoutez un serveur MCP avec des clés, dans Réglages → **Intégrations**, Infinitary garde ces clés dans Secrets.
+Quand vous vous connectez à Google, GitHub, GitLab, Bitbucket ou à un serveur MCP, ou ajoutez un serveur MCP avec des clés, dans Réglages → **Intégrations**, HeyGM garde ces clés dans Secrets.
 Il garde aussi le secret du client Google que vous y configurez.
 Secrets les liste avec **Gérer dans Intégrations** à la place de Remplacer et Oublier.
 La clé d’un serveur propose aussi **Copier la valeur** ; l’entrée d’une connexion ne le propose pas.
-Infinitary les utilise sans demander, car vous connecter, ou ajouter le serveur avec ses clés, valait votre accord.
+HeyGM les utilise sans demander, car vous connecter, ou ajouter le serveur avec ses clés, valait votre accord.
 Votre équipage ne peut ni les voir ni demander à les utiliser.
 Déconnectez-vous, ou retirez le serveur, dans Intégrations pour les oublier.
 Voir [Intégrations](/fr/integrations/).
@@ -235,7 +235,7 @@ Voir [Intégrations](/fr/integrations/).
 ## Historique d’utilisation et sauvegardes {#use-history-and-backups}
 
 **Historique d’utilisation** liste chaque utilisation : quels secrets, la raison, le programme, comment elle a été autorisée et comment elle s’est terminée, jamais une valeur.
-Quand l’exécution d’un membre d’équipage échoue pour une raison qu’Infinitary sait reconnaître, comme un fichier dont elle a besoin et que sa copie a laissé de côté, la ligne indique aussi cette raison, jamais la sortie de l’exécution.
+Quand l’exécution d’un membre d’équipage échoue pour une raison qu’HeyGM sait reconnaître, comme un fichier dont elle a besoin et que sa copie a laissé de côté, la ligne indique aussi cette raison, jamais la sortie de l’exécution.
 Les utilisations que l’app fait d’elle-même avec une clé ou une connexion que vous lui avez donnée, comme **Recherche web** ou un modèle de décision, affichent les dix plus récentes une par une et comptent les plus anciennes sur une ligne par jour, avec leur issue.
 Il reste jusqu’à ce que vous le supprimiez, avec **Exporter l’historique** et **Supprimer l’historique**.
 
@@ -251,7 +251,7 @@ Là, Secrets garde toujours les connexions d’**Intégrations**, mais aucune no
 Un avis en haut de la section Secrets le dit, et comment changer cela, par exemple en installant le paquet .deb, .rpm ou Arch.
 Sur un ordinateur Linux avec le paquet .deb, .rpm ou Arch qui n’a pas de bureau sur son propre écran, ou auquel vous accédez par un bureau à distance ou SSH, l’avis indique plutôt de configurer un appareil qui approuve l’utilisation des secrets, comme décrit ci-dessous.
 Sur un tel PC Windows, l’avis indique de définir un mot de passe dans Paramètres Windows, sous Comptes → Options de connexion, où vous pouvez aussi configurer Windows Hello.
-Après chaque démarrage d’Infinitary, il apparaît dès que vous cliquez sur OK dans Sécurité Windows sans saisir de mot de passe.
+Après chaque démarrage d’HeyGM, il apparaît dès que vous cliquez sur OK dans Sécurité Windows sans saisir de mot de passe.
 **Ajouter un secret** et **Importer d’un autre outil** sont désactivés, tout comme **Approuve l’utilisation des secrets** dans Réglages → **Appareils** sur cet ordinateur, **Retirer** dans **Décisions enregistrées** et **Arrêter les approbations**.
 Une utilisation couverte par une décision enregistrée, ou dont tous les secrets sont sur Toujours autorisée, s’exécute toujours.
 Si un téléphone, un Mac ou un PC Windows approuve déjà l’utilisation des secrets, la section le nomme, tout comme chaque utilisation en attente : autorisez chaque utilisation depuis celui-ci, une fois ou pour sa tâche, et **Ajouter un secret** et **Importer d’un autre outil** restent activés.
@@ -276,17 +276,17 @@ Avec KWallet ou KeePassXC, déverrouillez le stockage sur l’ordinateur Linux l
 La carte disparaît de toutes les fenêtres dès que Secrets s’ouvre.
 
 Si le TPM change ou est effacé, choisissez **Récupérer les secrets** sur la carte ou dans Réglages → Secrets, puis saisissez votre mot de passe GNOME Keyring.
-Infinitary verrouille le trousseau pour vérifier votre mot de passe.
+HeyGM verrouille le trousseau pour vérifier votre mot de passe.
 En cas d’erreur, il reste verrouillé.
 La récupération conserve les valeurs mais réinitialise les autorisations enregistrées, « Toujours autorisée » et les appareils d’approbation.
-Si vous avez oublié le mot de passe, utilisez KWallet ou KeePassXC ou n’avez pas de copie exploitable, restaurez une sauvegarde ou choisissez **Recommencer** dans Réglages → Secrets. L’ordinateur doit confirmer votre identité. Recommencer efface les valeurs. Si votre ordinateur utilise un trousseau, Infinitary y enregistre une nouvelle copie de récupération. Si celui-ci est verrouillé, Infinitary enregistre la copie à la prochaine lecture des secrets avec le trousseau déverrouillé.
+Si vous avez oublié le mot de passe, utilisez KWallet ou KeePassXC ou n’avez pas de copie exploitable, restaurez une sauvegarde ou choisissez **Recommencer** dans Réglages → Secrets. L’ordinateur doit confirmer votre identité. Recommencer efface les valeurs. Si votre ordinateur utilise un trousseau, HeyGM y enregistre une nouvelle copie de récupération. Si celui-ci est verrouillé, HeyGM enregistre la copie à la prochaine lecture des secrets avec le trousseau déverrouillé.
 
 Si le TPM ouvre les secrets mais que le trousseau empêche leur remplacement, choisissez **Déverrouiller**, puis réessayez. Après une panne du TPM sur un ordinateur qui exécute du travail, reconnectez-vous sur cet ordinateur à votre hébergeur de code.
 
 Si le stockage de secrets de votre ordinateur est verrouillé, Secrets affiche **Stockage verrouillé**, avec **Déverrouiller ou revérifier**.
 Les demandes attendent jusqu’à son ouverture.
 
-Si Secrets n’a pas pu confirmer qu’un enregistrement a été gardé, il s’arrête jusqu’à ce que vous redémarriez Infinitary : les Réglages vous demandent de redémarrer et ne proposent pas **Déverrouiller ou revérifier**, car déverrouiller ne le rétablit pas.
+Si Secrets n’a pas pu confirmer qu’un enregistrement a été gardé, il s’arrête jusqu’à ce que vous redémarriez HeyGM : les Réglages vous demandent de redémarrer et ne proposent pas **Déverrouiller ou revérifier**, car déverrouiller ne le rétablit pas.
 Après le redémarrage, Secrets garde l’enregistrement seulement si votre stockage de secrets l’a accepté.
 
 Sous Linux, si le stockage des secrets n'a pas encore de trousseau, Secrets affiche **Aucun trousseau**, avec **Configurer le trousseau** : votre système demande, sur l'ordinateur Linux lui-même, le mot de passe du nouveau trousseau ; choisissez votre mot de passe de session pour que le trousseau s'ouvre à chaque connexion.
@@ -298,7 +298,7 @@ Si ce stockage est GNOME Keyring, ouvrez **Réglages**, puis **Secrets** sur l'o
 Le mot de passe va une seule fois à l'ordinateur sans écran et n'est conservé nulle part.
 Avec un autre stockage des secrets, Secrets indique que seul l'écran de cet ordinateur l'ouvre.
 
-Si Infinitary ne peut plus lire ce qu’il a gardé, Secrets affiche **Récupération nécessaire** et n’autorise aucune utilisation.
+Si HeyGM ne peut plus lire ce qu’il a gardé, Secrets affiche **Récupération nécessaire** et n’autorise aucune utilisation.
 **Options de récupération** ouvre **Sauvegarde et restauration**, pour restaurer depuis une sauvegarde.
 **Tout recommencer** efface vos secrets stockés, vos décisions enregistrées, vos approbations des appareils et vos accès temporaires, et ne peut pas être annulé.
 Vous pouvez confirmer **Restaurer depuis une sauvegarde** ou **Tout recommencer** sur un Mac ou un PC Windows configuré pour approuver si votre second peut encore vérifier son approbation. Sans cet enregistrement, vous devez confirmer sur l’ordinateur de votre second.

@@ -4,7 +4,7 @@ import { hostEnv } from "../hostEnv";
 /**
  * macOS's own Bonjour tool, as Macs nearby run it (docs/devices.md, "Macs
  * nearby"): `/usr/bin/dns-sd`, or a development run's stand-in
- * (`INFINITARY_DNS_SD`), so a test never listens on the Mac's own network. It
+ * (`HEYGM_DNS_SD`), so a test never listens on the Mac's own network. It
  * only listens and asks mDNSResponder; it sends nothing to any address.
  */
 export const SYSTEM_DNS_SD = "/usr/bin/dns-sd";

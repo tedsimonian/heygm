@@ -10,7 +10,7 @@ import { loadYamlFile } from "./helpers/releaseWorkflows";
 // anyone approves a run of its checks (docs/public-ci.md, "Outside
 // contributors").
 
-const project = { owner: "infinitary-labs", repo: "infinitary-apps" };
+const project = { owner: "tedsimonian", repo: "heygm-apps" };
 const bot = { login: "github-actions[bot]", type: "Bot" };
 
 /** A changed-file list in the shape GitHub's list of a pull request's files returns. */
@@ -27,7 +27,7 @@ const listed = (lines: string) =>
 // jobs"), and of one that edits no check file ("fix(composer): write a plain
 // letter key in lower case in the message hint").
 const editsChecks = listed(`
-M\t.github/workflows/ci.yml
+M\t.github/upstream-workflows/ci.yml
 M\tAGENTS.md
 M\tdocs/public-ci.md
 M\tdocs/testing.md
@@ -52,7 +52,7 @@ M\tsrc/renderer/src/app/dictation.test.ts`);
 describe("the check files", () => {
   it("names a change's check files and nothing else", () => {
     expect(checkFilesIn(editsChecks)).toEqual([
-      ".github/workflows/ci.yml",
+      ".github/upstream-workflows/ci.yml",
       "scripts/check-changed.ts",
       "scripts/checks-mode.ts",
       "scripts/pr-paths.ts",
@@ -137,9 +137,9 @@ function pullRequest({ own = false, labels = [] as string[] } = {}) {
     user: { login: "octo-contributor", id: 98765432, type: "User" },
     labels: labels.map((name) => ({ name })),
     head: {
-      ref: own ? "infinitary-batch/3f81080a" : "fix-typo",
+      ref: own ? "heygm-batch/3f81080a" : "fix-typo",
       repo: {
-        full_name: own ? "infinitary-labs/infinitary-apps" : "octo-contributor/infinitary-apps",
+        full_name: own ? "tedsimonian/heygm" : "octo-contributor/heygm-apps",
       },
     },
   };
@@ -306,7 +306,7 @@ describe("the check-file flag", () => {
 // runs the pull request's own code (docs/public-ci.md, "Outside contributors").
 describe("check-file-flag.yml", () => {
   type Step = { uses?: string; with?: Record<string, unknown>; run?: string };
-  const workflow = loadYamlFile(".github/workflows/check-file-flag.yml") as {
+  const workflow = loadYamlFile(".github/upstream-workflows/check-file-flag.yml") as {
     on: Record<string, unknown>;
     jobs: Record<
       string,
@@ -314,7 +314,7 @@ describe("check-file-flag.yml", () => {
     >;
   };
   const text = readFileSync(
-    new URL("../.github/workflows/check-file-flag.yml", import.meta.url),
+    new URL("../.github/upstream-workflows/check-file-flag.yml", import.meta.url),
     "utf8",
   );
   const steps = Object.values(workflow.jobs).flatMap((job) => job.steps);

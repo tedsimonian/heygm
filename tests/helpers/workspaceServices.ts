@@ -11,7 +11,7 @@ import { WorkspaceService } from "../../src/core/workspace/workspaceService";
 import { scratchDir } from "./scratchDirs";
 
 export function emptyService() {
-  const userData = scratchDir("infinitary-ws-");
+  const userData = scratchDir("heygm-ws-");
   const paths = appPathsFor(userData);
   return { paths, workspace: new WorkspaceService(paths) };
 }

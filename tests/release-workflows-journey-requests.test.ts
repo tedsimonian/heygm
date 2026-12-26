@@ -32,7 +32,7 @@ vi.setConfig({ testTimeout: 10_000 });
 
 describe("local packaging identity (electron-builder.dev.yml)", () => {
   it("runs the named journeys only on request, never on a pull request, their Mac part on GitHub's Mac unless it needs the project's", () => {
-    const journeys = loadYamlFile(".github/workflows/journeys.yml") as {
+    const journeys = loadYamlFile(".github/upstream-workflows/journeys.yml") as {
       on: Record<string, unknown>;
       jobs: Record<string, { "runs-on": string; steps: Step[]; with?: Record<string, string> }>;
     };
@@ -43,29 +43,32 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     // and a task branch's own check, which runs the journeys its chooser lists
     // beside its other jobs (docs/testing.md, "What a task branch requests").
     expect(Object.keys(journeys.on)).toEqual(["workflow_dispatch", "workflow_call"]);
-    const callers = readdirSync(join(root, ".github/workflows"))
+    const callers = readdirSync(join(root, ".github/upstream-workflows"))
       .filter((file) => file.endsWith(".yml"))
       .flatMap((file) =>
         Object.entries(
-          (loadYamlFile(`.github/workflows/${file}`) as { jobs: Record<string, { uses?: string }> })
-            .jobs,
+          (
+            loadYamlFile(`.github/upstream-workflows/${file}`) as {
+              jobs: Record<string, { uses?: string }>;
+            }
+          ).jobs,
         )
-          .filter(([, each]) => each.uses === "./.github/workflows/journeys.yml")
+          .filter(([, each]) => each.uses === "./.github/upstream-workflows/journeys.yml")
           .map(([id]) => `${file}:${id}`),
       );
     expect(callers).toEqual(["ci.yml:journeys", "contributors.yml:journeys"]);
-    const contributors = loadYamlFile(".github/workflows/contributors.yml") as {
+    const contributors = loadYamlFile(".github/upstream-workflows/contributors.yml") as {
       jobs: Record<string, { if?: string }>;
     };
     const outside = (headRepo: string) =>
       workflowValue(contributors.jobs.paths?.if ?? "", {
         github: {
-          repository: "infinitary-labs/infinitary",
+          repository: "tedsimonian/heygm",
           event: { pull_request: { head: { repo: { full_name: headRepo } } } },
         },
       });
-    expect(outside("infinitary-labs/infinitary")).toBe(false);
-    expect(outside("someone/infinitary")).toBe(true);
+    expect(outside("tedsimonian/heygm")).toBe(false);
+    expect(outside("someone/heygm")).toBe(true);
     const job = journeys.jobs["affected-journeys"];
     // INF-2259: queued Linux proof keeps the chooser's exact source, not a
     // mutable branch that may advance before the job receives a runner.
@@ -131,7 +134,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
    */
   it("runs on the Mac only the tests that need a Mac, except in an alpha or when asked for all", () => {
     type Job = { if?: string; steps: Step[] };
-    const journeys = loadYamlFile(".github/workflows/journeys.yml") as {
+    const journeys = loadYamlFile(".github/upstream-workflows/journeys.yml") as {
       on: { workflow_dispatch: { inputs: Record<string, { default?: unknown }> } };
       jobs: Record<string, Job>;
     };
@@ -186,7 +189,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     ]);
     for (const command of commands) expect(command).toContain(`--files "$FILES" $ONCE --alone-out`);
 
-    const verify = loadYamlFile(".github/workflows/verify.yml") as {
+    const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as {
       on: Record<
         "workflow_call" | "workflow_dispatch",
         { inputs: Record<string, { default?: unknown }> }
@@ -196,7 +199,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     // An alpha calls verify with no say; a request runs only the tagged tests unless it asks.
     expect(verify.on.workflow_call.inputs.all_journeys?.default).toBe(true);
     expect(verify.on.workflow_dispatch.inputs.all_journeys?.default).toBe(false);
-    const release = loadYamlFile(".github/workflows/release.yml") as {
+    const release = loadYamlFile(".github/upstream-workflows/release.yml") as {
       jobs: { verify: { with?: Record<string, unknown> } };
     };
     expect(release.jobs.verify.with ?? {}).not.toHaveProperty("all_journeys");
@@ -205,7 +208,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     expect(e2e?.run).toBe(VERIFY_E2E_RUN);
     // The tag reaches every lane, the desktop teardown included (playwright.config.ts).
     const verifyOnly = (all_journeys: boolean) =>
-      workflowString(e2e?.env?.INFINITARY_E2E_TAG ?? "", { inputs: { all_journeys } });
+      workflowString(e2e?.env?.HEYGM_E2E_TAG ?? "", { inputs: { all_journeys } });
     expect(verifyOnly(false)).toBe(MAC_ONLY_TAG);
     expect(verifyOnly(true)).toBe("");
     // Only a run of every journey supplies the chooser's journey times, one
@@ -230,7 +233,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
    * engine.
    */
   it("opens the Mac journeys' task browsers in Chrome only when a request names it", () => {
-    const journeys = loadYamlFile(".github/workflows/journeys.yml") as {
+    const journeys = loadYamlFile(".github/upstream-workflows/journeys.yml") as {
       on: { workflow_dispatch: { inputs: Record<string, { default?: unknown }> } };
       jobs: Record<string, { steps: Step[] }>;
     };
@@ -243,7 +246,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       ["chrome"],
     );
     expect(mac?.run).toContain(
-      '[ "$INFINITARY_TASK_BROWSER_ENGINE" = chrome ] && [ ! -x "/Applications/Google Chrome.app',
+      '[ "$HEYGM_TASK_BROWSER_ENGINE" = chrome ] && [ ! -x "/Applications/Google Chrome.app',
     );
   });
 
@@ -253,7 +256,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
    * Linux journey job refuses one, whether its journeys passed or failed.
    */
   it("refuses a test that skipped on Linux without the Mac tag in every Linux journey job", () => {
-    const source = loadYamlFile(".github/workflows/source-journeys.yml") as {
+    const source = loadYamlFile(".github/upstream-workflows/source-journeys.yml") as {
       jobs: { "source-desktop": { steps: Step[] } };
     };
     const steps = source.jobs["source-desktop"].steps;
@@ -287,7 +290,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
    * Neither runs on a pull request it did not already, or on a schedule.
    */
   it("runs named journeys and the replay gate alone on request", () => {
-    const journeys = loadYamlFile(".github/workflows/journeys.yml") as {
+    const journeys = loadYamlFile(".github/upstream-workflows/journeys.yml") as {
       on: { workflow_dispatch: { inputs: Record<string, { required?: boolean }> } };
       jobs: Record<string, { if?: string; steps?: Step[] }>;
     };
@@ -299,7 +302,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       chooserInputs(journeys.jobs["choose-journeys"], { inputs: { files: "window-wash" } }).files,
     ).toBe("window-wash");
 
-    const replay = loadYamlFile(".github/workflows/replay.yml") as {
+    const replay = loadYamlFile(".github/upstream-workflows/replay.yml") as {
       on: Record<string, unknown>;
       jobs: Record<string, { "runs-on": string; steps: Step[] }>;
     };
@@ -319,7 +322,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
    * INF-3635), which never replaces one on main; no job adds a group of its own.
    */
   it("gives no journey job a group to cancel another request's in", () => {
-    const journeys = loadYamlFile(".github/workflows/journeys.yml") as {
+    const journeys = loadYamlFile(".github/upstream-workflows/journeys.yml") as {
       jobs: Record<string, { concurrency?: unknown }>;
     };
     for (const [id, job] of Object.entries(journeys.jobs))
@@ -460,7 +463,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
 
       // The same run as a split check keeps it: each journey job's result, by
       // the name verify.yml gives it, with both downloaded.
-      const verify = loadYamlFile(".github/workflows/verify.yml") as {
+      const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as {
         jobs: { lane: { steps: Step[] } };
       };
       const keep = verify.jobs.lane.steps.find((step) => step.name === "Keep the e2e result");
@@ -557,7 +560,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
    * or not fetched, then the real choice.
    */
   it("chooses and places a request the same way when a Linux timing archive cannot be fetched", async () => {
-    const journeys = loadYamlFile(".github/workflows/journeys.yml") as {
+    const journeys = loadYamlFile(".github/upstream-workflows/journeys.yml") as {
       jobs: Record<string, { steps: Step[] }>;
     };
     const steps = chooserSteps();
@@ -742,7 +745,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     vars: Record<string, string>,
     jobLists?: Record<number, unknown[] | Error>,
   ) => {
-    const journeys = loadYamlFile(".github/workflows/journeys.yml") as {
+    const journeys = loadYamlFile(".github/upstream-workflows/journeys.yml") as {
       jobs: Record<string, { steps: Step[] }>;
     };
     const steps = chooserSteps();
@@ -787,7 +790,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
         parameters: Record<string, unknown>,
       ) => method(parameters),
     };
-    const context = { repo: { owner: "infinitary-labs", repo: "infinitary-apps" } };
+    const context = { repo: { owner: "tedsimonian", repo: "heygm-apps" } };
     const warnings: string[] = [];
     const summary = { addRaw: () => summary, write: async () => undefined };
 
@@ -925,7 +928,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
    * fails, as a connection lost partway does.
    */
   const chooseWithFetches = async (fetches: Array<"whole" | "lost">) => {
-    const journeys = loadYamlFile(".github/workflows/journeys.yml") as {
+    const journeys = loadYamlFile(".github/upstream-workflows/journeys.yml") as {
       jobs: Record<string, { steps: Step[] }>;
     };
     const files = ["tests/e2e/record-controls.spec.ts", "tests/e2e/action-gate.spec.ts"];

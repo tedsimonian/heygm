@@ -123,7 +123,7 @@ it("keeps the batch code's work within the line's growth, with a crewmate's writ
 });
 
 async function sample(large: boolean, closed: number) {
-  const paths = appPathsFor(scratchDir("infinitary-scale-check-"));
+  const paths = appPathsFor(scratchDir("heygm-scale-check-"));
   const db = freshDatabase();
   const now = () => Date.now();
   const repos = new RepoRegistry(db, paths.fleetDir);
@@ -674,7 +674,7 @@ const REQUIRED_ACTION = {
   target: "the work computer",
   title: "Install the new version on the work computer",
   consequence: "Until then the work computer runs the old version.",
-  instructions: ["Open Infinitary on the work computer.", "Choose Update now."],
+  instructions: ["Open HeyGM on the work computer.", "Choose Update now."],
   criterion: "The work computer reports the new version.",
   prerequisites: [],
   completion: { kind: "manual" as const, label: "I installed it" },

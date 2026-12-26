@@ -27,7 +27,7 @@ test.afterEach(async () => {
  * app's own GitHub sign-in.
  */
 test("an unsafe data reader with no project runs in an empty folder of its own and reads no project", async () => {
-  const userDataDir = scratchDir("infinitary-reader-alone-");
+  const userDataDir = scratchDir("heygm-reader-alone-");
   seedGitHubSignIn(userDataDir);
   github = await startGitHubStub();
   launched = await launchApp({
@@ -42,18 +42,18 @@ test("an unsafe data reader with no project runs in an empty folder of its own a
   await input.fill(`${SPAWN_PROMPT_MARKER} ${UNSAFE_DATA_READER_ALONE_MARKER}`);
   await input.press("Enter");
   const reader = async () =>
-    (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find((one) =>
+    (await page.evaluate(() => window.heygm.tasks.board())).tasks.find((one) =>
       one.title.includes(UNSAFE_DATA_READER_ALONE_MARKER),
     );
   const report = async () => {
     const row = await reader();
     if (!row) return "";
-    const detail = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), row.id);
+    const detail = await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), row.id);
     return detail?.outcome ?? "";
   };
   await expect.poll(report, { timeout: 45_000 }).toContain("Nothing was read");
   const reported = await report();
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   if (evidence) writeFileSync(join(evidence, "unsafe-data-reader-alone-report.txt"), reported);
   // The record shows the person its words alone; the app keeps them between
   // reader-data marks for every agent that reads them.

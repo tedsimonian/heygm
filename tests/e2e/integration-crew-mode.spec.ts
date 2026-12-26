@@ -53,7 +53,7 @@ const [READ, WRITE] = GITHUB_MODE_CALLS;
 const CHANGE_TITLE = INTEGRATION_ASK_WORDS.changeTitle("GitHub");
 
 const titles = (page: Page) =>
-  page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.title));
+  page.evaluate(async () => (await window.heygm.cards.list()).map((card) => card.title));
 
 /** Launch with the GitHub sign-in, set the crew's mode, and Always allow both GitHub actions. */
 async function start(
@@ -61,7 +61,7 @@ async function start(
   env: Record<string, string> = {},
   marker: string = GITHUB_MODE_MARKER,
 ) {
-  const userDataDir = scratchDir("infinitary-crew-mode-");
+  const userDataDir = scratchDir("heygm-crew-mode-");
   seedGitHubSignIn(userDataDir);
   github = await startGitHubStub({ host: "github.com" });
   launched = await launchApp({
@@ -71,17 +71,17 @@ async function start(
     env: { ...github.env, ...env },
   });
   const { page } = launched;
-  if (env.INFINITARY_JEV_URL) await answerDecisionsWithJev(page);
-  await page.evaluate((picked) => window.infinitary.settings.setCrewActions(picked), mode);
+  if (env.HEYGM_JEV_URL) await answerDecisionsWithJev(page);
+  await page.evaluate((picked) => window.heygm.settings.setCrewActions(picked), mode);
   const rules = await page.evaluate(async () => {
-    const row = (await window.infinitary.integrations.list()).integrations.find(
+    const row = (await window.heygm.integrations.list()).integrations.find(
       (one) => one.name === "GitHub",
     );
-    await window.infinitary.integrations.rule(row?.id ?? "", "read", true, row?.runsRevision);
-    const after = (await window.infinitary.integrations.list()).integrations.find(
+    await window.heygm.integrations.rule(row?.id ?? "", "read", true, row?.runsRevision);
+    const after = (await window.heygm.integrations.list()).integrations.find(
       (one) => one.id === row?.id,
     );
-    const view = await window.infinitary.integrations.rule(
+    const view = await window.heygm.integrations.rule(
       row?.id ?? "",
       "write",
       true,
@@ -128,7 +128,7 @@ test("under Ask first a crewmate's GitHub read runs, and its change asks once th
   await expect(
     card.getByRole("button", { name: INTEGRATION_ASK_WORDS.alwaysHere, exact: true }),
   ).toHaveCount(0);
-  const evidenceDir = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidenceDir = process.env.HEYGM_TASK_EVIDENCE_DIR;
   if (evidenceDir) {
     await resizeWindow(app, page, { width: 1280, height: 900 });
     const maximize = card.locator('[data-card-size-toggle="maximize"]');
@@ -152,7 +152,7 @@ test("under Ask first a crewmate's GitHub read runs, and its change asks once th
 test("under Automatic review the reviewer reads a crewmate's GitHub change, not its read, and its block asks the captain", async () => {
   test.setTimeout(240_000);
   jev = await startJevStandIn((id) => (id === "review" ? "block-data" : undefined));
-  const { page } = await start("auto", { INFINITARY_JEV_URL: jev.url });
+  const { page } = await start("auto", { HEYGM_JEV_URL: jev.url });
   const card = await approval(page);
 
   expect(github?.requests()).toContain(`GET ${READ.path}`);
@@ -202,10 +202,10 @@ test("under Ask first a crewmate's github_write asks once on the same card thoug
     .poll(
       () =>
         page.evaluate(async (marker) => {
-          const row = (await window.infinitary.tasks.board()).tasks.find((task) =>
+          const row = (await window.heygm.tasks.board()).tasks.find((task) =>
             task.title.includes(marker),
           );
-          return row ? ((await window.infinitary.tasks.detail(row.id))?.outcome ?? "") : "";
+          return row ? ((await window.heygm.tasks.detail(row.id))?.outcome ?? "") : "";
         }, GITHUB_TOOL_MODE_MARKER),
       { timeout: 45_000 },
     )
@@ -215,7 +215,7 @@ test("under Ask first a crewmate's github_write asks once on the same card thoug
 test("under Automatic review the reviewer reads a crewmate's github_write once, and its block asks the captain", async () => {
   test.setTimeout(240_000);
   jev = await startJevStandIn((id) => (id === "review" ? "block-data" : undefined));
-  const { page } = await start("auto", { INFINITARY_JEV_URL: jev.url }, GITHUB_TOOL_MODE_MARKER);
+  const { page } = await start("auto", { HEYGM_JEV_URL: jev.url }, GITHUB_TOOL_MODE_MARKER);
   const card = await approval(page);
 
   expect(github?.requests()).not.toContain(`POST ${WRITE.path}`);

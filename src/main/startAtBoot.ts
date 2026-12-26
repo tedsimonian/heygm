@@ -36,7 +36,7 @@ import { readRunSettings } from "./runSettings";
 import { commandWords } from "./workCommand";
 
 /**
- * `infinitary start-at-boot` (docs/run.md, "Starting at boot"; INF-1228's
+ * `heygm start-at-boot` (docs/run.md, "Starting at boot"; INF-1228's
  * approved plan, piece 7, the captain's answer boot=both: "start-at-boot
  * writes what the account may and prints the one administrator line"). On
  * Linux it sets up `<app> run` as this user's own systemd service and has
@@ -50,33 +50,33 @@ import { commandWords } from "./workCommand";
  * started before anyone logs in never can (the captain's choice on INF-1659,
  * replacing INF-1362's administrator line). On Windows it registers a task
  * in this user's own Task Scheduler that starts it whenever they sign in
- * (INF-4243's plan, piece 5; @core/helper/windowsTask). `infinitary help
+ * (INF-4243's plan, piece 5; @core/helper/windowsTask). `heygm help
  * run` prints the other ways to start the command.
  */
 
 export const BOOT_WORDS = {
   usage: [
-    "Usage: infinitary start-at-boot [--settings <file>] | --off",
-    "Starts Infinitary with no window whenever this computer starts, as this user.",
-    "With --settings, that run reads the file (infinitary help run). --off undoes it.",
+    "Usage: heygm start-at-boot [--settings <file>] | --off",
+    "Starts HeyGM with no window whenever this computer starts, as this user.",
+    "With --settings, that run reads the file (heygm help run). --off undoes it.",
   ],
   set: (user: string, lingers: boolean) =>
     lingers
-      ? [`Infinitary now starts whenever ${HERE.this} starts, as ${user}, before anyone logs in.`]
+      ? [`HeyGM now starts whenever ${HERE.this} starts, as ${user}, before anyone logs in.`]
       : [
-          `Infinitary now starts whenever ${user} logs in.`,
+          `HeyGM now starts whenever ${user} logs in.`,
           `To start it whenever ${HERE.this} starts, before anyone logs in, an administrator runs this once:`,
           `sudo loginctl enable-linger ${user}`,
         ],
   startedNow: "It is starting now.",
   openNow: [
-    "Infinitary is open here now, so it starts the next time instead.",
-    "To start it sooner, quit Infinitary, then run this again.",
+    "HeyGM is open here now, so it starts the next time instead.",
+    "To start it sooner, quit HeyGM, then run this again.",
   ],
   log: (label: string) => `What it says: journalctl --user -u ${label}`,
   macLog: (file: string) => `What it says: ${file}`,
-  off: (user: string) => [`Infinitary no longer starts at boot as ${user}.`],
-  wasOff: (user: string) => [`Infinitary was not set to start at boot as ${user}.`],
+  off: (user: string) => [`HeyGM no longer starts at boot as ${user}.`],
+  wasOff: (user: string) => [`HeyGM was not set to start at boot as ${user}.`],
   /** Linux's --off: the service and its link are gone, and systemd would not stop the run going now. */
   linuxStopRefused: (user: string, reason: string) => [
     m.bootOffStopRefusedLinux({ user, reason }),
@@ -89,55 +89,55 @@ export const BOOT_WORDS = {
   ],
   /** No systemctl to ask, or systemd does not run here: nothing can start the service. */
   noSystemd: [
-    `${HERE.This} has no systemd for this user, so Infinitary cannot start at boot here.`,
-    "infinitary help run lists other ways to start it.",
+    `${HERE.This} has no systemd for this user, so HeyGM cannot start at boot here.`,
+    "heygm help run lists other ways to start it.",
   ],
   /** Whether systemd runs here could not be read, so nothing was set up. */
   systemdUnknown: (user: string) => [
-    `Infinitary could not check whether systemd runs on ${HERE.this}, so it set nothing up.`,
-    `Run this again where ${user} is logged in, such as over SSH, or see infinitary help run for other ways to start it.`,
+    `HeyGM could not check whether systemd runs on ${HERE.this}, so it set nothing up.`,
+    `Run this again where ${user} is logged in, such as over SSH, or see heygm help run for other ways to start it.`,
   ],
   macSet: (user: string) => [
-    `Infinitary now starts whenever ${user} logs in.`,
+    `HeyGM now starts whenever ${user} logs in.`,
     `It stops when ${user} logs out, and nothing runs while ${HERE.this} waits at its login window.`,
     `To start it whenever ${HERE.this} starts, turn on automatic log in for ${user} in System Settings > Users & Groups.`,
     `macOS offers automatic log in only with FileVault off; with FileVault on, the password typed when ${HERE.this} starts logs ${user} in.`,
   ],
   /** A Mac's login agent, not started now: no one is logged in, or launchd did not start it. */
   macNextLogIn: (user: string) => `It starts the next time ${user} logs in.`,
-  /** The login agent an earlier `infinitary help run` showed how to save by hand, which starts it too. */
+  /** The login agent an earlier `heygm help run` showed how to save by hand, which starts it too. */
   macHandAgent: (file: string) =>
-    `A login agent saved by hand, ${file}, also starts Infinitary; remove that file so only this one does.`,
+    `A login agent saved by hand, ${file}, also starts HeyGM; remove that file so only this one does.`,
   /** That agent, left after --off, which still starts it. */
   macHandAgentOff: (file: string) =>
-    `A login agent saved by hand, ${file}, still starts Infinitary; remove that file to stop it.`,
+    `A login agent saved by hand, ${file}, still starts HeyGM; remove that file to stop it.`,
   /** The system job an administrator put in place earlier, which still starts first, and the one line that takes it away. */
   macEarlier: (line: string) => [
-    "An administrator set Infinitary up earlier to start before anyone logs in. That run cannot use the Keychain, and it keeps this one from starting.",
+    "An administrator set HeyGM up earlier to start before anyone logs in. That run cannot use the Keychain, and it keeps this one from starting.",
     "To take it away, an administrator runs this once:",
     line,
   ],
   /** The system job an administrator put in place earlier, and the one line that takes it away. */
   macOff: (user: string, line: string) => [
-    `To stop Infinitary starting at boot as ${user}, an administrator runs this once:`,
+    `To stop HeyGM starting at boot as ${user}, an administrator runs this once:`,
     line,
   ],
-  couldNot: (reason: string) => [`Infinitary could not set up its start at boot: ${reason}`],
+  couldNot: (reason: string) => [`HeyGM could not set up its start at boot: ${reason}`],
   windowsSet: (user: string) => [
-    `Infinitary now starts whenever ${user} signs in to Windows.`,
+    `HeyGM now starts whenever ${user} signs in to Windows.`,
     `It stops when ${user} signs out, and nothing runs while ${HERE.this} waits at its sign-in screen.`,
-    `If it stops on its own, it starts again the next time ${user} signs in, or when Infinitary's window opens.`,
+    `If it stops on its own, it starts again the next time ${user} signs in, or when HeyGM's window opens.`,
   ],
   /** Windows' task, not started now: Task Scheduler refused to start it. */
   windowsNextSignIn: (user: string) => `It starts the next time ${user} signs in.`,
   /** Windows' task, taken away while a run it started may still be going. */
   windowsOff: (user: string) => [
-    `Infinitary no longer starts when ${user} signs in.`,
+    `HeyGM no longer starts when ${user} signs in.`,
     "A run going now keeps going until it is stopped.",
   ],
   noTaskScheduler: [
-    `${HERE.This} has no Task Scheduler for this user, so Infinitary cannot start at sign-in here.`,
-    "infinitary help run lists other ways to start it.",
+    `${HERE.This} has no Task Scheduler for this user, so HeyGM cannot start at sign-in here.`,
+    "heygm help run lists other ways to start it.",
   ],
 } as const;
 
@@ -175,7 +175,7 @@ export type BootContext = {
   label: string;
   /** How this app starts itself (`appLauncher`). */
   launcher: Launcher;
-  /** The data folder `run` opens, whose lock says whether Infinitary is open now. */
+  /** The data folder `run` opens, whose lock says whether HeyGM is open now. */
   dataDir: string;
   /** What the service carries of this process's environment: a development run's stand-ins alone. */
   env: Readonly<Record<string, string>>;
@@ -200,12 +200,12 @@ export type BootResult = { code: number; out: string; error: string };
 export const MAC_DAEMONS_DIR = "/Library/LaunchDaemons";
 
 /**
- * The login agent an earlier `infinitary help run` showed how to save by
+ * The login agent an earlier `heygm help run` showed how to save by
  * hand, under the name it gave: it starts the same run, so the command says
  * when it is there and leaves the person's own file alone.
  */
 export function macHandAgentFile(homeDir: string): string {
-  return join(homeDir, "Library", "LaunchAgents", "infinitary.run.plist");
+  return join(homeDir, "Library", "LaunchAgents", "heygm.run.plist");
 }
 
 /**
@@ -300,7 +300,7 @@ export async function runStartAtBoot(asked: BootAsked, context: BootContext): Pr
   const on = lingers || (await lingerOn(context));
   const lines: string[] = [...BOOT_WORDS.set(context.user, on)];
   // Its user's systemd reads the file again. A run of this service restarts
-  // with the new file; any other Infinitary open here keeps the folder, so
+  // with the new file; any other HeyGM open here keeps the folder, so
   // the service waits for the next start rather than failing beside it.
   if (await systemd.reload()) {
     const holder = lockHolder(context.dataDir);
@@ -342,7 +342,7 @@ function settingsOf(asked: BootAsked, context: BootContext): string | undefined 
  * and one an administrator put in place gets the one line that takes it away,
  * since it starts first and holds the data folder where the keychain stays
  * locked. It starts the agent now when this user is logged in, unless another
- * Infinitary holds the data folder, as on Linux.
+ * HeyGM holds the data folder, as on Linux.
  */
 async function macStartAtBoot(asked: BootAsked, context: BootContext): Promise<BootResult> {
   const name = `${context.label}.plist`;
@@ -419,7 +419,7 @@ async function macStartAtBoot(asked: BootAsked, context: BootContext): Promise<B
 /**
  * Starts the login agent now when this user is logged in, so launchd reads
  * the new file: a run of the agent itself starts again with it. Any other
- * Infinitary open here keeps the folder, so the agent waits for the next log
+ * HeyGM open here keeps the folder, so the agent waits for the next log
  * in rather than failing beside it. launchd knows this user's session only
  * while they are logged in, so asking for it tells whether there is one.
  */
@@ -446,8 +446,8 @@ async function macStartNow(context: BootContext, agent: string, domain: string):
  * It is the task the window's own starter registers too, so the window's
  * Start at login reads it as on. Task Scheduler never starts the run again
  * after it ends, so the next sign-in or the window starts it. It starts the
- * task now unless an Infinitary holds the data folder already, as on a Mac
- * and Linux; that Infinitary may be the task's own run, which Task
+ * task now unless an HeyGM holds the data folder already, as on a Mac
+ * and Linux; that HeyGM may be the task's own run, which Task
  * Scheduler can end only with no clean stop, so the new task waits for the
  * next start.
  */
@@ -535,9 +535,9 @@ export function helpCommand(argv: readonly string[], defaultApp: boolean): strin
 }
 
 /**
- * `infinitary help` and `infinitary help run`: the commands, and two ways to
+ * `heygm help` and `heygm help run`: the commands, and two ways to
  * start `run`: by hand, and through start-at-boot (INF-1228's plan, piece 7:
- * "infinitary help run prints examples for other setups"). Whatever starts
+ * "heygm help run prints examples for other setups"). Whatever starts
  * the command owns when, as whom and how often it starts (docs/run.md, "Who
  * owns what"), so these are examples, each starting the same command.
  */
@@ -577,8 +577,8 @@ export function helpWords(
       ],
     };
   const usage = [
-    "Usage: infinitary <command>",
-    "  run              Starts Infinitary here with no window, until it is stopped.",
+    "Usage: heygm <command>",
+    "  run              Starts HeyGM here with no window, until it is stopped.",
     "  status           Says whether it runs, and why it last stopped.",
     "  link             Prints a link for another computer, or a code for a phone.",
     // i18n-exempt: the terminal command stays the same in every language

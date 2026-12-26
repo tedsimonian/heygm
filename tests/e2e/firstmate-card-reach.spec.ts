@@ -58,7 +58,7 @@ async function liveLines(page: Page) {
 }
 
 async function board(page: Page) {
-  return (await page.evaluate(() => window.infinitary.tasks.board())).tasks;
+  return (await page.evaluate(() => window.heygm.tasks.board())).tasks;
 }
 
 async function send(page: Page, words: string): Promise<void> {

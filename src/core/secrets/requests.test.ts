@@ -241,7 +241,7 @@ describe("Secrets operation authority (disposable adapters only)", () => {
     expect(f.execute).not.toHaveBeenCalled();
   });
 
-  it.each(["PATH", "NODE_OPTIONS", "DYLD_INSERT_LIBRARIES", "INFINITARY_AXI_KEY"])(
+  it.each(["PATH", "NODE_OPTIONS", "DYLD_INSERT_LIBRARIES", "HEYGM_AXI_KEY"])(
     "refuses the %s control mapping before preparing",
     async (name) => {
       const f = fixture();

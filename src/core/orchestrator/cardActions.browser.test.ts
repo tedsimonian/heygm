@@ -343,7 +343,7 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     const answer = await h.emitCard.run({
       ...REQUEST,
       id: card.id,
-      body: "<p>Choose Organization and use the company name from the infinitary-business project.</p>",
+      body: "<p>Choose Organization and use the company name from the heygm-business project.</p>",
     });
     expect(answer.text).toContain("reads this card beside its page");
     expect(h.browsers.requestHelp).toHaveBeenCalledTimes(1);
@@ -442,7 +442,7 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     ).toEqual(["captain"]);
     expect(h.events).toContainEqual({
       type: "firstmate_note",
-      text: `The card's browser for "Help me book a flight to Lisbon" had stopped when Infinitary quit, so its crewmate is told to open the site again and ask you anew.`,
+      text: `The card's browser for "Help me book a flight to Lisbon" had stopped when HeyGM quit, so its crewmate is told to open the site again and ask you anew.`,
       taskId: expect.any(String),
     });
   });
@@ -947,7 +947,7 @@ describe("a task's own browser (docs/task-browser.md)", () => {
     // It reaches that browser through its shell's command, on whichever
     // backend runs it: the task's channel, and the one prompt line.
     expect(h.sessionSpecs.at(-1)?.shell).toEqual({
-      env: { INFINITARY_AXI_KEY: `/channel/${taskId}.key` },
+      env: { HEYGM_AXI_KEY: `/channel/${taskId}.key` },
       path: ["/app/axi-bin"],
     });
     expect(h.sessionSpecs.at(-1)?.instructions.base).toContain(CREWMATE_BROWSER_LINE);
@@ -1094,7 +1094,7 @@ describe("a task's own browser (docs/task-browser.md)", () => {
       const fact = { current: undefined as TaskBrowserFact | undefined };
       const { emitCard, saved } = await crewmateWithBrowser(fact);
       await expect(emitCard.run({ ...DECISION, browser_button: "Try it" })).rejects.toThrow(
-        "Card refused: this task has no browser for browser_button to open. Open one with `infinitary-browser-axi open <url>` first, or emit the card without browser_button.",
+        "Card refused: this task has no browser for browser_button to open. Open one with `heygm-browser-axi open <url>` first, or emit the card without browser_button.",
       );
       fact.current = {
         ...OPEN,

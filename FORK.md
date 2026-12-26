@@ -1,0 +1,30 @@
+# About this fork
+
+HeyGM started from [Infinitary](https://github.com/infinitary-labs/infinitary-apps) by Infinitary Labs, Inc., commit `0fca0ae523b9c3c5bac1df47e4ee6b62dbe1adcc` (2026-12-26), under the MIT License.
+Infinitary Labs does not make, support or endorse this project.
+The Infinitary name and logo belong to Infinitary Labs. They appear here only to say where the code came from.
+
+## What changed
+
+- **Name.** Every use of the original name became HeyGM, except in the license files, the old changelog, the old release notes and `rebrand/`.
+- **Web addresses.** The original addresses became addresses that end in `.invalid`, which can never open. So this app cannot call the original developer's servers by mistake.
+- **Import from the First Mate terminal tool.** Removed.
+- **Community links and translated readmes.** Removed, because they led to the original project's pages.
+- **Contributor agreement.** Removed, because it was an agreement with Infinitary Labs.
+- **Automatic GitHub jobs.** The original jobs moved from `.github/workflows/` to `.github/upstream-workflows/`, where GitHub does not run them. They need the original project's own machines and keys. Move one back when we want it.
+- **Docs website.** `website/` is new and belongs to HeyGM. `docs-site/` is the original one and is not published.
+- **Game craft.** Added a runbook with 19 game skills from gamedev-craft.
+
+## Not changed yet
+
+- The app icon and logo, and the pictures in `docs-site/` and `resources/readme/`, are still the original ones. They must be replaced before any public download.
+- The words "first mate", "crewmate" and "captain".
+- Short code names such as `inf:` and `fm:`, and task numbers such as `INF-1` in comments.
+
+## How to rename it
+
+```sh
+node rebrand/rename.mjs --from rebrand/brand.json --to rebrand/<new>.json --dry-run
+```
+
+Copy `rebrand/brand.json` to the new file, change its values, then run the command again without `--dry-run`.

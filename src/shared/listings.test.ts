@@ -12,7 +12,7 @@ const LISTING = {
   name: "Tokyo clock",
   description: "The time in Tokyo beside your tasks.",
   author: "octocat",
-  repository: "https://github.com/octocat/infinitary-panels",
+  repository: "https://github.com/octocat/heygm-panels",
   repositoryId: 1296269,
   folder: "panels/tokyo-clock",
   license: "MIT",

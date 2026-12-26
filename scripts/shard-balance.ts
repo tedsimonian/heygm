@@ -8,7 +8,7 @@
 //
 // The times are tests/helpers/shardTimings.json, written by
 // scripts/shard-timings.ts from a vitest JSON report and rebuilt once a day
-// from the newest passed merge batch (.github/workflows/test-times.yml). The
+// from the newest passed merge batch (.github/upstream-workflows/test-times.yml). The
 // branch check's reader step splits a wide change's tests into parts the same
 // way (scripts/unit-repeats.ts, reachParts), weighing its integration,
 // browser and probe files by tests/helpers/reachTimings.json as well.

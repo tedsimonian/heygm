@@ -117,12 +117,12 @@ export function useForgeHostSignIn() {
 
   useEffect(() => {
     let live = true;
-    void window.infinitary.forges.list().then((next) => {
+    void window.heygm.forges.list().then((next) => {
       if (!live) return;
       setView(next);
       setLoaded(true);
     });
-    const off = window.infinitary.forges.onChange(setView);
+    const off = window.heygm.forges.onChange(setView);
     return () => {
       live = false;
       off();
@@ -132,7 +132,7 @@ export function useForgeHostSignIn() {
   const signIn = useCallback((host: string) => {
     setKeyForm(null);
     setStarting(host);
-    void window.infinitary.forges
+    void window.heygm.forges
       .signIn(host)
       .catch(() => undefined)
       .finally(() => setStarting((current) => (current === host ? null : current)));
@@ -140,7 +140,7 @@ export function useForgeHostSignIn() {
 
   // Opening server setup (browser registration or a key) ends a code on screen.
   const openKeyForm = useCallback((form: KeyForm) => {
-    void window.infinitary.forges.cancel();
+    void window.heygm.forges.cancel();
     setKeyForm(form);
   }, []);
 
@@ -209,7 +209,7 @@ export function useForgeHostSignIn() {
         onDone={() => setKeyForm(null)}
         onKey={(host) => setKeyForm({ ...keyForm, host, method: "key" })}
         onCancel={() => {
-          void window.infinitary.forges.cancel();
+          void window.heygm.forges.cancel();
           setKeyForm(null);
         }}
       />
@@ -379,7 +379,7 @@ export function KeyAside({
       const input = { kind: form.server.kind, address, key };
       const result = await (computer
         ? computer.signIn(input)
-        : window.infinitary.forges.signInWithKey(input));
+        : window.heygm.forges.signInWithKey(input));
       setKey("");
       if (result.ok) onDone();
       else setProblem(forgeKeyProblemText(result.problem, result.host, form.server));
@@ -425,7 +425,7 @@ export function KeyAside({
           size="sm"
           disabled={!host}
           onClick={() =>
-            host && void window.infinitary.app.openExternal(forgeKeyPage(form.server.kind, host))
+            host && void window.heygm.app.openExternal(forgeKeyPage(form.server.kind, host))
           }
         >
           {m.settingsForgeMakeKey({
@@ -523,7 +523,7 @@ export function ForgeSignInStep({
       providerName={name(host)}
       page={name(host)}
       onAnswer={() => {}}
-      onCancel={() => void window.infinitary.forges.cancel()}
+      onCancel={() => void window.heygm.forges.cancel()}
       onNewCode={() => onRetry(host)}
       onRetry={() => onRetry(host)}
     >

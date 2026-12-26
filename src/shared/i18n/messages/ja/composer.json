@@ -4,7 +4,7 @@
   "composerFilesBudget": "1 件のメッセージに付けられるファイルは合計 {max} MB までです。",
   "composerFolderNotProject": "そのフォルダをプロジェクトとして追加できませんでした。",
   "composerFolderProject": "そのフォルダはすでにプロジェクトに入っています。",
-  "composerHintFeedback": "{command}：Infinitary の開発者に問題やアイデアを伝えます",
+  "composerHintFeedback": "{command}：HeyGM の開発者に問題やアイデアを伝えます",
   "composerHintReplaces": "置き換え ·",
   "composerHintSendsAsNew": "新しく送信",
   "composerLines": {
@@ -19,7 +19,7 @@
   "composerReplacesLast": "最後のメッセージを置き換えます",
   "composerTextNotSent": "まだ送信していないテキスト",
   "composerTextTooBig": "このテキストは大きすぎるため、追加されませんでした。貼り付けるテキストは {max} MB までです。",
-  "composerTooLargeForHome": "このメッセージは長すぎて、別のコンピューターに一度に送れません。添える画像を減らすかファイルを短くするか、そちらの Infinitary を更新してください。",
+  "composerTooLargeForHome": "このメッセージは長すぎて、別のコンピューターに一度に送れません。添える画像を減らすかファイルを短くするか、そちらの HeyGM を更新してください。",
   "composerTooLongShorten": "長すぎて送信できません。先に短くしてください。",
-  "composerWordsOnly": "Infinitary が更新されるまで、送れるのは文字だけです。送るには画像とファイルを取り除いてください。"
+  "composerWordsOnly": "HeyGM が更新されるまで、送れるのは文字だけです。送るには画像とファイルを取り除いてください。"
 }

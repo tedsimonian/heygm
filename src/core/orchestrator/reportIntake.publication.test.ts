@@ -44,7 +44,7 @@ async function approvedOnNarrowBranch() {
   seedProject(h.db, {
     id: "meter",
     name: "meter",
-    path: scratchDir("infinitary-meter-"),
+    path: scratchDir("heygm-meter-"),
     origin: "https://github.com/octo/meter.git",
     delivery: "queue-pr",
   });

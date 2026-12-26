@@ -190,7 +190,7 @@ async function rowTitled(page: Page, title: string): Promise<{ id: string; key: 
   await expect
     .poll(
       async () => {
-        const board = await page.evaluate(() => window.infinitary.tasks.board());
+        const board = await page.evaluate(() => window.heygm.tasks.board());
         const found = board.tasks.find((one) => one.title === title);
         row = { id: found?.id ?? "", key: found?.key ?? "" };
         return row.id;
@@ -221,7 +221,7 @@ async function approvalCard(page: Page) {
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).some(
+        (await page.evaluate(() => window.heygm.cards.list())).some(
           (one) => one.title === APPROVAL_TITLE,
         ),
       { timeout: 60_000 },
@@ -234,12 +234,12 @@ async function approvalCard(page: Page) {
 /** The captain's ask in their own words: a project direction lets plain replies go (INF-6987, A1). */
 test("a side-effect task's reply that names a heard direction goes to GitHub once, with no card, and its Activity quotes the direction", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = arrange("infinitary-kept-write-yes-", "heard");
+  const userDataDir = arrange("heygm-kept-write-yes-", "heard");
   const { page } = await launch(userDataDir);
 
   await send(page, SEND_ON_DIRECTION.ask);
   const row = await rowTitled(page, SEND_ON_DIRECTION.title);
-  const detail = () => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), row.id);
+  const detail = () => page.evaluate((taskId) => window.heygm.tasks.detail(taskId), row.id);
   await expect
     .poll(() => github?.commentsOn(STUB_OPEN_ISSUE), { timeout: 60_000 })
     .toEqual([KEPT_REPLY]);
@@ -249,7 +249,7 @@ test("a side-effect task's reply that names a heard direction goes to GitHub onc
       `${KEPT_REPLY_OUTCOME}Sent once on d:${INTAKE_DIRECTION.id}, which still stands, with no card`,
     );
   expect(github?.requests().filter((entry) => entry === REPLY_CALL)).toEqual([REPLY_CALL]);
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.heygm.cards.list());
   expect(cards.map((card) => card.title)).not.toContain(KEPT_REPLY_CARD_TITLE);
   expect(keptAsks(userDataDir, row.id)).toMatchObject([
     {
@@ -279,7 +279,7 @@ test("a side-effect task's reply that names a heard direction goes to GitHub onc
   await pressKey(report.locator(":scope > summary"), "Enter");
   await expect(report.locator("[data-record-folded]").filter({ hasText: line })).toBeVisible();
 
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   if (evidence) {
     await page.screenshot({ path: join(evidence, "kept-write-sent-on-direction.png") });
     writeFileSync(
@@ -292,12 +292,12 @@ test("a side-effect task's reply that names a heard direction goes to GitHub onc
 /** The soft hold's other way: the captain's click on the ask's card (INF-6987, A1). */
 test("a side-effect task's reply that names no yes waits on the app's approval card for the captain's click, which sends it once", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = arrange("infinitary-kept-write-click-");
+  const userDataDir = arrange("heygm-kept-write-click-");
   const { page } = await launch(userDataDir);
 
   await send(page, SEND_ON_CLICK.ask);
   const row = await rowTitled(page, SEND_ON_CLICK.title);
-  const detail = () => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), row.id);
+  const detail = () => page.evaluate((taskId) => window.heygm.tasks.detail(taskId), row.id);
   const card = await approvalCard(page);
   await expect(cardBody(page, APPROVAL_TITLE).locator("body")).toContainText(KEPT_REPLY_REASON);
   expect(github?.requests()).not.toContain(REPLY_CALL);
@@ -309,10 +309,10 @@ test("a side-effect task's reply that names no yes waits on the app's approval c
     path: KEPT_REPLY_WRITE.path,
   });
   expect(kept?.sentAt).toBeUndefined();
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.heygm.cards.list());
   expect(cards.map((one) => one.title)).not.toContain(KEPT_REPLY_CARD_TITLE);
 
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   if (evidence) await page.screenshot({ path: join(evidence, "kept-write-card.png") });
   await pressKey(
     card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.once, exact: true }),
@@ -336,13 +336,13 @@ test("a side-effect task's reply that names no yes waits on the app's approval c
  * once, and its block asks the captain.
  */
 async function sendUnderMode(mode: ApprovalMode, env: Record<string, string> = {}) {
-  const userDataDir = arrange(`infinitary-kept-write-${mode}-`, "heard");
+  const userDataDir = arrange(`heygm-kept-write-${mode}-`, "heard");
   const { page } = await launch(userDataDir, env);
-  if (env.INFINITARY_JEV_URL) await answerDecisionsWithJev(page);
-  await page.evaluate((picked) => window.infinitary.settings.setCrewActions(picked), mode);
+  if (env.HEYGM_JEV_URL) await answerDecisionsWithJev(page);
+  await page.evaluate((picked) => window.heygm.settings.setCrewActions(picked), mode);
   await send(page, SEND_ON_DIRECTION.ask);
   const row = await rowTitled(page, SEND_ON_DIRECTION.title);
-  const detail = () => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), row.id);
+  const detail = () => page.evaluate((taskId) => window.heygm.tasks.detail(taskId), row.id);
   return { page, detail };
 }
 
@@ -371,7 +371,7 @@ test("under Ask first a side-effect task's reply that names a heard direction as
 test("under Automatic review the reviewer reads a side-effect task's reply that names a heard direction once, and its block asks on the app's approval card", async () => {
   test.setTimeout(4 * 60_000);
   jev = await startJevStandIn((id) => (id === "review" ? "block-data" : undefined));
-  const { page, detail } = await sendUnderMode("auto", { INFINITARY_JEV_URL: jev.url });
+  const { page, detail } = await sendUnderMode("auto", { HEYGM_JEV_URL: jev.url });
   const card = await approvalCard(page);
   await expect
     .poll(async () => (await detail())?.outcome ?? "", { timeout: 45_000 })
@@ -398,31 +398,31 @@ test("under Automatic review the reviewer reads a side-effect task's reply that 
 /** An unheard direction is no yes (INF-6987, A1 tests; piece P: a direction saved on the first mate's own judgment). */
 test("a side-effect task's reply that names a direction never heard from the captain is refused, with nothing kept or sent", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = arrange("infinitary-kept-write-unheard-", "unheard");
+  const userDataDir = arrange("heygm-kept-write-unheard-", "unheard");
   const { page } = await launch(userDataDir);
 
   await send(page, SEND_ON_UNHEARD.ask);
   const row = await rowTitled(page, SEND_ON_UNHEARD.title);
-  const detail = () => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), row.id);
+  const detail = () => page.evaluate((taskId) => window.heygm.tasks.detail(taskId), row.id);
   await expect
     .poll(async () => (await detail())?.outcome ?? "", { timeout: 60_000 })
     .toContain(`${KEPT_REPLY_OUTCOME}${notStandingWords(SEND_ON_UNHEARD.allowance)}`);
   expect(github?.requests()).not.toContain(REPLY_CALL);
   expect(github?.commentsOn(STUB_OPEN_ISSUE)).toEqual([]);
   expect(keptAsks(userDataDir, row.id)).toEqual([]);
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.heygm.cards.list());
   expect(cards.map((card) => card.title)).not.toContain(KEPT_REPLY_CARD_TITLE);
 });
 
 /** The captain's pick on INF-6987's reader question: route A, a reader's writes keep the click. */
 test("an unsafe data reader's reply that names a heard direction waits on the reader's approval card and sends nothing", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = arrange("infinitary-kept-write-reader-", "heard");
+  const userDataDir = arrange("heygm-kept-write-reader-", "heard");
   const { page } = await launch(userDataDir);
 
   await send(page, SEND_AS_READER.ask);
   const row = await rowTitled(page, SEND_AS_READER.title);
-  const detail = () => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), row.id);
+  const detail = () => page.evaluate((taskId) => window.heygm.tasks.detail(taskId), row.id);
   await expect
     .poll(async () => (await detail())?.outcome ?? "", { timeout: 60_000 })
     .toContain(passedNothingWords(SEND_AS_READER.allowance));
@@ -430,9 +430,7 @@ test("an unsafe data reader's reply that names a heard direction waits on the re
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).some(
-          (one) => one.title === title,
-        ),
+        (await page.evaluate(() => window.heygm.cards.list())).some((one) => one.title === title),
       { timeout: 45_000 },
     )
     .toBe(true);
@@ -447,18 +445,18 @@ test("an unsafe data reader's reply that names a heard direction waits on the re
   expect(kept).not.toHaveProperty("yes");
   expect(kept?.sentAt).toBeUndefined();
 
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   if (evidence) await page.screenshot({ path: join(evidence, "kept-write-reader-card.png") });
 });
 
 /** INF-7712's approved plan, part 3: the yes on a reply's card could have been made standing. */
 test("after the captain's click sends one reply, the next reply's approval card's Yes, and make it standing sends it once, keeps the card's words as meterlab's heard direction, and the reply after goes with no card", async () => {
   test.setTimeout(5 * 60_000);
-  const userDataDir = arrange("infinitary-kept-write-standing-");
+  const userDataDir = arrange("heygm-kept-write-standing-");
   const { page } = await launch(userDataDir);
   const direction = async () => {
     const read = await page.evaluate(
-      (id) => window.infinitary.plugins.read("knowledge.direction", { id }),
+      (id) => window.heygm.plugins.read("knowledge.direction", { id }),
       STANDING_DIRECTION.id,
     );
     return read.state === "ready" ? read.direction : undefined;
@@ -483,7 +481,7 @@ test("after the captain's click sends one reply, the next reply's approval card'
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).some(
+        (await page.evaluate(() => window.heygm.cards.list())).some(
           (one) => one.title === APPROVAL_TITLE,
         ),
       { timeout: 20_000 },
@@ -510,10 +508,10 @@ test("after the captain's click sends one reply, the next reply's approval card'
   ).toBe(true);
   expect(github?.commentsOn(STUB_OPEN_ISSUE)).toEqual([KEPT_REPLY]);
 
-  const cardId = (await page.evaluate(() => window.infinitary.cards.list())).find(
+  const cardId = (await page.evaluate(() => window.heygm.cards.list())).find(
     (one) => one.title === APPROVAL_TITLE,
   )?.id;
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   if (evidence) await page.screenshot({ path: join(evidence, "kept-write-standing-card.png") });
   await pressKey(page.getByRole("button", { name: cardStandingYes(), exact: true }), "Enter");
   await expect
@@ -552,7 +550,7 @@ test("after the captain's click sends one reply, the next reply's approval card'
     .toMatchObject([
       { yes: `d:${STANDING_DIRECTION.id}`, outcome: { kind: "answered", status: 201 } },
     ]);
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.heygm.cards.list());
   expect(cards.filter((one) => one.title === APPROVAL_TITLE)).toEqual([]);
   expect(github?.requests().filter((entry) => entry === REPLY_CALL)).toEqual([
     REPLY_CALL,
@@ -576,7 +574,7 @@ test("after the captain's click sends one reply, the next reply's approval card'
  */
 test("a write to another repository asks on the app's approval card, and after Allow for this task the next writes there go with no card through either tool, listed in Settings", async () => {
   test.setTimeout(4 * 60_000);
-  const userDataDir = arrange("infinitary-kept-write-one-card-", "heard");
+  const userDataDir = arrange("heygm-kept-write-one-card-", "heard");
   const { app, page } = await launch(userDataDir);
   const issues = () =>
     github?.requests().filter((entry) => entry === "POST /repos/octo/website/issues") ?? [];
@@ -588,7 +586,7 @@ test("a write to another repository asks on the app's approval card, and after A
   await expect(facts).toContainText("octo/website");
   await expect(facts).toContainText(ELSEWHERE_REASON);
   expect(issues()).toEqual([]);
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   if (evidence) {
     await regionShot(card, join(evidence, "one-card-other-repository.png"));
     await heroShot(app, page, { region: card, name: "github-write-one-card" });
@@ -603,12 +601,11 @@ test("a write to another repository asks on the app's approval card, and after A
   await expect
     .poll(
       async () =>
-        (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), row.id))
-          ?.outcome ?? "",
+        (await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), row.id))?.outcome ?? "",
       { timeout: 45_000 },
     )
     .toContain(ELSEWHERE_OUTCOME);
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.heygm.cards.list());
   expect(cards.filter((one) => one.title === APPROVAL_TITLE)).toEqual([]);
   expect(keptAsks(userDataDir, row.id).filter((ask) => ask.kind === "integration")).toHaveLength(1);
   expect(issues()).toHaveLength(3);

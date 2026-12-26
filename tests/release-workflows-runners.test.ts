@@ -47,18 +47,20 @@ vi.setConfig({ testTimeout: 10_000 });
  */
 describe("the jobs that ask for the real Mac", () => {
   type Job = { "runs-on"?: string };
-  const workflows = readdirSync(join(root, ".github/workflows")).filter((name) =>
+  const workflows = readdirSync(join(root, ".github/upstream-workflows")).filter((name) =>
     name.endsWith(".yml"),
   );
   const runsOn = (file: string, id: string) => {
-    const jobs = (loadYamlFile(`.github/workflows/${file}`) as { jobs: Record<string, Job> }).jobs;
+    const jobs = (
+      loadYamlFile(`.github/upstream-workflows/${file}`) as { jobs: Record<string, Job> }
+    ).jobs;
     return jobs[id]?.["runs-on"] ?? "";
   };
 
   it("is exactly the release's signing job and the TestFlight upload", () => {
     const asking = workflows.flatMap((file) =>
       Object.entries(
-        (loadYamlFile(`.github/workflows/${file}`) as { jobs: Record<string, Job> }).jobs,
+        (loadYamlFile(`.github/upstream-workflows/${file}`) as { jobs: Record<string, Job> }).jobs,
       ).flatMap(([id, job]) =>
         (job["runs-on"] ?? "").includes("REAL_MAC_RUNNER") ? [`${file}:${id}`] : [],
       ),
@@ -95,15 +97,18 @@ describe("the jobs that ask for the real Mac", () => {
  */
 describe("a release's own queues", () => {
   type Job = { "runs-on"?: string; uses?: string; with?: Record<string, string> };
-  const release = (loadYamlFile(".github/workflows/release.yml") as { jobs: Record<string, Job> })
-    .jobs;
+  const release = (
+    loadYamlFile(".github/upstream-workflows/release.yml") as { jobs: Record<string, Job> }
+  ).jobs;
   const testflight = (
-    loadYamlFile(".github/workflows/ios-release.yml") as { jobs: Record<string, Job> }
+    loadYamlFile(".github/upstream-workflows/ios-release.yml") as { jobs: Record<string, Job> }
   ).jobs.testflight;
-  const verifyLane = (loadYamlFile(".github/workflows/verify.yml") as { jobs: Record<string, Job> })
-    .jobs.lane;
-  const update = (loadYamlFile(".github/workflows/mac-update.yml") as { jobs: Record<string, Job> })
-    .jobs.update;
+  const verifyLane = (
+    loadYamlFile(".github/upstream-workflows/verify.yml") as { jobs: Record<string, Job> }
+  ).jobs.lane;
+  const update = (
+    loadYamlFile(".github/upstream-workflows/mac-update.yml") as { jobs: Record<string, Job> }
+  ).jobs.update;
   const releaseKinds = {
     release_split: "mini-mac-release-any",
     release_sign: "mini-mac-release-real",
@@ -224,7 +229,7 @@ describe("each Mac job's kind", () => {
     steps?: { id?: string; run?: string; env?: Record<string, string> }[];
   };
   const jobs = (file: string) =>
-    (loadYamlFile(`.github/workflows/${file}`) as { jobs: Record<string, Job> }).jobs;
+    (loadYamlFile(`.github/upstream-workflows/${file}`) as { jobs: Record<string, Job> }).jobs;
   const queues = {
     check: "q-check",
     split: "q-split",
@@ -361,7 +366,7 @@ describe("each Mac job's kind", () => {
     named: Record<string, string>,
     retry?: string,
   ): { lanes: string[]; placed: Record<string, unknown> } => {
-    const caller = loadYamlFile(`.github/workflows/${file}`) as {
+    const caller = loadYamlFile(`.github/upstream-workflows/${file}`) as {
       jobs: Record<string, { with: Record<string, string> }>;
     };
     const verify = jobs("verify.yml").lane!;
@@ -510,7 +515,7 @@ describe("each Mac job's kind", () => {
   it("leaves no Mac job without a kind", () => {
     const labels = new Set(Object.values(queues));
     const macJobs: string[] = [];
-    for (const file of readdirSync(join(root, ".github/workflows"))) {
+    for (const file of readdirSync(join(root, ".github/upstream-workflows"))) {
       if (!file.endsWith(".yml")) continue;
       for (const [id, job] of Object.entries(jobs(file))) {
         if (!job["runs-on"]) continue;
@@ -905,7 +910,7 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
       "ci.yml:job-order",
       ...["release-job-order", "batch-job-order", "job-order-called"].flatMap((name) => {
         const file = `${name}.generated.yml`;
-        const { jobs } = loadYamlFile(`.github/workflows/${file}`) as {
+        const { jobs } = loadYamlFile(`.github/upstream-workflows/${file}`) as {
           jobs: Record<string, { "runs-on"?: string }>;
         };
         return Object.keys(jobs)
@@ -919,10 +924,12 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
   const evaluate = (value: string, contexts: Record<string, unknown>) =>
     value.includes("${{") ? workflowValue(value, contexts) : value;
   const linux: string[] = [];
-  for (const file of readdirSync(join(root, ".github/workflows")).filter((name) =>
+  for (const file of readdirSync(join(root, ".github/upstream-workflows")).filter((name) =>
     name.endsWith(".yml"),
   )) {
-    const { jobs } = loadYamlFile(`.github/workflows/${file}`) as { jobs: Record<string, Job> };
+    const { jobs } = loadYamlFile(`.github/upstream-workflows/${file}`) as {
+      jobs: Record<string, Job>;
+    };
     for (const [id, job] of Object.entries(jobs)) {
       if (!job["runs-on"]) continue;
       const matrix = job.strategy?.matrix ?? {};
@@ -1029,8 +1036,9 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
  */
 it("keeps a journey request's Linux part whose far computer is this one on LINUX_RUNNER's places", () => {
   type Job = { with?: Record<string, unknown> };
-  const overflow = (loadYamlFile(".github/workflows/journeys.yml") as { jobs: Record<string, Job> })
-    .jobs["linux-overflow"];
+  const overflow = (
+    loadYamlFile(".github/upstream-workflows/journeys.yml") as { jobs: Record<string, Job> }
+  ).jobs["linux-overflow"];
   const vars = {
     LINUX_RUNNER: "shell-pc-linux",
     LINUX_QUEUES: JSON.stringify({ journeys: "fleet-linux-pr" }),
@@ -1163,10 +1171,10 @@ describe("a release's hosted machines", () => {
     on: Record<string, { inputs?: Record<string, unknown> } | null>;
     jobs: Record<string, Job>;
   };
-  const workflows = readdirSync(join(root, ".github/workflows")).filter((name) =>
+  const workflows = readdirSync(join(root, ".github/upstream-workflows")).filter((name) =>
     name.endsWith(".yml"),
   );
-  const workflow = (file: string) => loadYamlFile(`.github/workflows/${file}`) as Workflow;
+  const workflow = (file: string) => loadYamlFile(`.github/upstream-workflows/${file}`) as Workflow;
   const release = workflow("release.yml").jobs;
   const main = workflow("main.yml").jobs;
   const verify = workflow("verify.yml").jobs;
@@ -1395,7 +1403,7 @@ describe("a release's hosted machines", () => {
 describe("windows.yml's runners", () => {
   type Job = { "runs-on"?: string; with?: Record<string, string> };
   const jobsOf = (file: string) =>
-    (loadYamlFile(`.github/workflows/${file}`) as { jobs: Record<string, Job> }).jobs;
+    (loadYamlFile(`.github/upstream-workflows/${file}`) as { jobs: Record<string, Job> }).jobs;
   const jobs = jobsOf("windows.yml");
   const runner = (
     id: string,
@@ -1473,7 +1481,7 @@ describe("windows.yml's runners", () => {
   });
 
   it("offers a Windows request the four priorities, normal unless it names one, and a call none", () => {
-    const { on } = loadYamlFile(".github/workflows/windows.yml") as {
+    const { on } = loadYamlFile(".github/upstream-workflows/windows.yml") as {
       on: Record<"workflow_dispatch" | "workflow_call", { inputs: Record<string, unknown> }>;
     };
     expect(on.workflow_dispatch.inputs.priority).toMatchObject({

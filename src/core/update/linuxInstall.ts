@@ -163,7 +163,7 @@ export type LinuxInstallPlan = {
   /** The file an AppImage installation replaces. */
   appImage?: string;
   /**
-   * A deb or rpm: allow Infinitary's own updater first, the person's
+   * A deb or rpm: allow HeyGM's own updater first, the person's
    * password asked once, so this install and every later one asks none
    * (`RootUpdater.allow`).
    */
@@ -254,7 +254,7 @@ export function createLinuxInstaller(
           "-c",
           // Under pkexec, after the system asked for the person's password.
           rootInstallScript({ work: false }),
-          "infinitary-update",
+          "heygm-update",
           file,
           plan.download.sha256,
           plan.package,

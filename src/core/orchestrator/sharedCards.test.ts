@@ -654,7 +654,7 @@ describe("shared cards", () => {
     const fileOf = (taskId: string, name: string, text: string) => {
       const sha256 = createHash("sha256").update(text).digest("hex");
       const id = `${taskId}-${sha256.slice(0, 32)}`;
-      const cards = `/Users/someone/Library/Application Support/infinitary/crewmates/${taskId}/cards`;
+      const cards = `/Users/someone/Library/Application Support/heygm/crewmates/${taskId}/cards`;
       return { id, name, bytes: Buffer.byteLength(text), sha256, path: `${cards}/${id}.file` };
     };
     const own = {

@@ -140,7 +140,7 @@ describe("a task that runs on a computer that runs work", () => {
     const project = await gitProject();
     const at = await world(() => project.forge(Buffer.alloc(0)), { jobs: true });
     const { repo } = await adoptHere(at.home().repos, project.home);
-    const signals = scratchDir("infinitary-purged-output-");
+    const signals = scratchDir("heygm-purged-output-");
     const lines = "seq -f 'Row %g of the hull has 48 rivets.' 1 5000";
     const lingering = [
       "trap '' TERM",
@@ -481,7 +481,7 @@ describe("a task that runs on a computer that runs work", () => {
   });
 
   // INF-284: after its update moves Firstmate 3000's folder into
-  // Infinitary's, a conversation held there must go on in the new folder,
+  // HeyGM's, a conversation held there must go on in the new folder,
   // never in the older one the move keeps as its recovery copy.
   // Protocol 9 requires the home and work computer to update together.
   it("goes on from the migrated record after both computers update (INF-416 L)", async () => {

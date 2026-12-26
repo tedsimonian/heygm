@@ -214,7 +214,7 @@ export function stubCallStage(): void {
     },
   });
   const page = Object.assign(new EventTarget(), {
-    infinitary: {
+    heygm: {
       keyboard: { onTaken: () => () => {} },
       voice: {
         onCall: (listener: (live: CallLive) => void) => {

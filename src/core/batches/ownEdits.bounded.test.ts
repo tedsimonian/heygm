@@ -98,7 +98,7 @@ class Versions {
 
   /** The repository's folder, and each version's commit by its mark. */
   written(): { dir: string; head: (mark: number) => string } {
-    const dir = join(scratchDir("infinitary-own-edits-"), "repo");
+    const dir = join(scratchDir("heygm-own-edits-"), "repo");
     execFileSync("git", ["init", "--quiet", dir]);
     execFileSync("git", ["-C", dir, "fast-import", "--quiet"], {
       input: `${this.out.join("\n")}\n`,

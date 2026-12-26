@@ -19,7 +19,7 @@ export type SettingsPlace = {
   /**
    * Other words command search finds the row by, comma separated in the
    * window's language, where its title lacks the words a person would type
-   * for it (docs/keyboard.md, "Command search"): inbox for Infinitary command.
+   * for it (docs/keyboard.md, "Command search"): inbox for HeyGM command.
    */
   words?: () => string;
   /**
@@ -143,7 +143,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   },
   {
     section: "general",
-    item: "reset-infinitary",
+    item: "reset-heygm",
     title: m.settingsGeneralReset,
     words: m.settingsPlaceWordsReset,
     drawnOn: "resets",
@@ -303,14 +303,14 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   { section: "subscriptions", item: "usage-connection", title: m.settingsUsageConnectionTitle },
   { section: "subscriptions", item: "summary-point", title: m.settingsSummaryPointTitle },
   { section: "runbooks", item: "runbooks-folder", title: m.settingsRunbooksFolder },
-  // The Infinitary command's box, which Settings titles so and the served words call the inbox.
+  // The HeyGM command's box, which Settings titles so and the served words call the inbox.
   {
     section: "integrations",
     item: "inbox",
     title: () => INBOX_WORDS.title,
     words: m.settingsPlaceWordsInbox,
   },
-  // Drawn only once the Infinitary command has been turned on.
+  // Drawn only once the HeyGM command has been turned on.
   {
     section: "integrations",
     item: "delete-inbox-notes",

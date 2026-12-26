@@ -37,7 +37,7 @@ test("a site's rule survives restart, signs future tasks in by itself, and Ask m
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/`;
   const site = new URL(url).host;
-  const userDataDir = scratchDir("infinitary-trusted-site-");
+  const userDataDir = scratchDir("heygm-trusted-site-");
   // The captain signed in to the club in the kept profile once, under Ask me each time.
   new WebSignIns(join(userDataDir, "web-sign-ins")).record(site, { automatic: false });
   let launched = await launchSecrets({ userDataDir, scenarios: [savedSiteVisit] });
@@ -96,10 +96,10 @@ test("a site's rule survives restart, signs future tasks in by itself, and Ask m
       await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${SAVED_SITE_VISIT}${address}`);
       await promptInput(page).press("Enter");
       const detail = async () => {
-        const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+        const task = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
           (task) => task.title === title,
         );
-        return task ? page.evaluate((id) => window.infinitary.tasks.detail(id), task.id) : null;
+        return task ? page.evaluate((id) => window.heygm.tasks.detail(id), task.id) : null;
       };
       await expect
         .poll(async () => (await detail())?.outcome, { timeout: 60_000 })
@@ -113,7 +113,7 @@ test("a site's rule survives restart, signs future tasks in by itself, and Ask m
     expect(first.outcome).toContain("Signed in as Sam");
     expect(first.browser).toMatchObject({ saved: [site], kept: true });
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).filter(
+      (await page.evaluate(() => window.heygm.cards.list())).filter(
         (card) => card.taskId === first.id,
       ),
     ).toEqual([]);
@@ -169,12 +169,11 @@ test("a site's rule survives restart, signs future tasks in by itself, and Ask m
       .not.toContain("member");
     await expect
       .poll(
-        async () =>
-          (await page.evaluate((id) => window.infinitary.tasks.detail(id), first.id)).browser,
+        async () => (await page.evaluate((id) => window.heygm.tasks.detail(id), first.id)).browser,
       )
       .not.toMatchObject({ saved: [site] });
-    await page.evaluate((id) => window.infinitary.browser.stop(id), first.id);
-    expect((await page.evaluate(() => window.infinitary.browser.signIns())).signIns).toEqual([]);
+    await page.evaluate((id) => window.heygm.browser.stop(id), first.id);
+    expect((await page.evaluate(() => window.heygm.browser.signIns())).signIns).toEqual([]);
   } finally {
     await launched.close();
     await closeSite(server);

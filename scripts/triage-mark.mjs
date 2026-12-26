@@ -1,7 +1,7 @@
 /**
  * The triage mark (docs/public-ci.md, "Intake"). A maintainer's reply on an
  * issue or pull request may end with a hidden mark,
- * `<!-- infinitary-triage v1 disposition=<one of DISPOSITIONS> -->`, and this
+ * `<!-- heygm-triage v1 disposition=<one of DISPOSITIONS> -->`, and this
  * applies that disposition: it sets its labels, takes "needs triage" off and
  * closes the item with GitHub's reason where the disposition closes it.
  *
@@ -32,7 +32,7 @@ import {
   WAITING,
 } from "./intake-labels.mjs";
 
-const MARK = /<!-- infinitary-triage v1 disposition=([a-z-]+)(?: [^>]*)?-->/;
+const MARK = /<!-- heygm-triage v1 disposition=([a-z-]+)(?: [^>]*)?-->/;
 const WRITERS = new Set(["admin", "write"]);
 
 /**

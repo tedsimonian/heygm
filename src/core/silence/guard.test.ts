@@ -36,7 +36,7 @@ async function guarded(
     ports?: (server: Server) => Partial<GuardPorts>;
   } = {},
 ) {
-  const dataDir = options.dataDir ?? scratchDir("infinitary-silence-");
+  const dataDir = options.dataDir ?? scratchDir("heygm-silence-");
   const restarts = () =>
     JSON.parse(readFileSync(join(dataDir, SILENCE_RECORD_FILE), "utf8")).restarts as number[];
   const server: Server = {
@@ -192,7 +192,7 @@ it("neither wakes nor ends a server whose processor time was never seen to move 
 it("restarts nothing beside a record it cannot read, and leaves a newer version's as it is", async () => {
   const newer = JSON.stringify({ version: 2, restarts: "another shape" });
   for (const text of ["{ cut off", newer]) {
-    const dataDir = scratchDir("infinitary-silence-");
+    const dataDir = scratchDir("heygm-silence-");
     const path = join(dataDir, SILENCE_RECORD_FILE);
     writeFileSync(path, text);
     const { server } = await guarded({ dataDir });

@@ -52,7 +52,7 @@ import { pressKey, runFromSearch } from "./windowKeys";
  * open Settings", for a first mate started by a command (docs/run.md,
  * "Control from another computer"), and INF-1352's plan, pieces 1 and 2, the
  * captain's answer one_rule=every-view: the same from a first mate with its
- * window. Promised result: from another computer's Infinitary, a card's Open
+ * window. Promised result: from another computer's HeyGM, a card's Open
  * settings button opens Settings there; its Projects, Intelligence, Usage,
  * Automation and Integrations open by keys; a projects folder typed there is
  * checked and saved where the first mate lives; a Google sign-in started there
@@ -244,7 +244,7 @@ async function googleSignInFromHere(
     const paste = tab.locator("[data-integration-return-paste]");
     if (way === "caught") {
       await expect
-        .poll(() => page.evaluate(() => window.infinitary.devices.thisMac()))
+        .poll(() => page.evaluate(() => window.heygm.devices.thisMac()))
         .toMatchObject({ role: "view", signInReturn: { caught: true } });
       // 127.0.0.1 on this computer is VIEW_RETURN_HOST in the journey's two-computer play.
       back.hostname = VIEW_RETURN_HOST;
@@ -285,11 +285,11 @@ test("another computer controls a first mate started by a command: its Settings,
   });
   const env = {
     ...base,
-    INFINITARY_CLAUDE_CLI: writeMockClaudeClient(defaultClaudeStubDir(data)),
-    INFINITARY_DEVICE_NAME: RUN_NAME,
-    INFINITARY_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
-    INFINITARY_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
-    INFINITARY_GOOGLE_URL: google.base,
+    HEYGM_CLAUDE_CLI: writeMockClaudeClient(defaultClaudeStubDir(data)),
+    HEYGM_DEVICE_NAME: RUN_NAME,
+    HEYGM_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
+    HEYGM_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
+    HEYGM_GOOGLE_URL: google.base,
   };
   // The Google sign-in keeps its key in Secrets (docs/integrations.md, "Keys"):
   // the run carries disposable Secrets, as `launchSecrets` gives a window.
@@ -301,8 +301,8 @@ test("another computer controls a first mate started by a command: its Settings,
 
   view = await launchApp({
     env: {
-      INFINITARY_DEVICE_NAME: VIEW_NAME,
-      ...(RETURN_WAY === "caught" ? { INFINITARY_SIGN_IN_RETURN_HOST: VIEW_RETURN_HOST } : {}),
+      HEYGM_DEVICE_NAME: VIEW_NAME,
+      ...(RETURN_WAY === "caught" ? { HEYGM_SIGN_IN_RETURN_HOST: VIEW_RETURN_HOST } : {}),
     },
   });
   const { app, page } = view;
@@ -384,18 +384,16 @@ test("another computer controls a first mate with its window: a card's Settings 
     userDataDir: data,
     withMockProvider: false,
     env: {
-      INFINITARY_DEVICE_NAME: RUN_NAME,
-      INFINITARY_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
-      INFINITARY_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
-      INFINITARY_GOOGLE_URL: google.base,
+      HEYGM_DEVICE_NAME: RUN_NAME,
+      HEYGM_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
+      HEYGM_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
+      HEYGM_GOOGLE_URL: google.base,
     },
   });
   try {
     const openedThere = await recordOpened(home.app);
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
-    view = await launchApp({ env: { INFINITARY_DEVICE_NAME: VIEW_NAME } });
+    const invite = await home.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
+    view = await launchApp({ env: { HEYGM_DEVICE_NAME: VIEW_NAME } });
     const opened = await recordOpened(view.app);
     await joinWith(view.page, invite.link);
 
@@ -453,7 +451,7 @@ test("another computer controls a first mate with its window: a card's Settings 
         .toBe("in-reach");
       // It is the first mate's computer, listed there and here.
       expect(
-        (await home.page.evaluate(() => window.infinitary.devices.list())).map(({ id }) => id),
+        (await home.page.evaluate(() => window.heygm.devices.list())).map(({ id }) => id),
       ).toContain(deviceId);
       const row = await selectDevice(page, deviceId);
       await expect(row).toBeVisible();
@@ -463,7 +461,7 @@ test("another computer controls a first mate with its window: a card's Settings 
       expect(await started.run.ended).toBe("removed");
       await expect(row).toHaveCount(0);
       expect(
-        (await home.page.evaluate(() => window.infinitary.devices.list())).map(({ id }) => id),
+        (await home.page.evaluate(() => window.heygm.devices.list())).map(({ id }) => id),
       ).not.toContain(deviceId);
     });
   } finally {

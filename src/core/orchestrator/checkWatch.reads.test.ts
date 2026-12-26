@@ -70,7 +70,7 @@ function world(
   const start = Date.UTC(2026, 11, 23, 17, 0, 0);
   let clock = start;
   const now = () => clock;
-  const home = scratchDir("infinitary-check-watch-reads-");
+  const home = scratchDir("heygm-check-watch-reads-");
   const settings = new SettingsStore(db);
   const repos = new RepoRegistry(db, join(home, "fleet"), { settings });
   // As the app wires it (`services.ts`): a projection over task reads holds the project rows too.

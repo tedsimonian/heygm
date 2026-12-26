@@ -1,5 +1,5 @@
 /**
- * Runbooks a repository's own `.infinitary/runbooks/` folder brings, read
+ * Runbooks a repository's own `.heygm/runbooks/` folder brings, read
  * from real git by the real reader into the real `Runbooks` serving
  * (INF-14675's approved plan, part 1; docs/project-files.md, "Runbooks").
  * The plan's rules, each checked over seeded or bounded cases:
@@ -60,7 +60,7 @@ function git(dir: string, ...args: string[]): string {
 
 /** A repository on main with one empty commit, and the merges the captain clicked in it. */
 function repository(id: string) {
-  const dir = scratchDir(`infinitary-project-runbooks-${id}-`);
+  const dir = scratchDir(`heygm-project-runbooks-${id}-`);
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
   git(dir, "init", "--initial-branch=main");
   git(dir, "commit", "--allow-empty", "-m", "init");
@@ -115,7 +115,7 @@ function runbookFiles(
   words: { crew: string; guide?: string },
   manifest: Record<string, unknown> = {},
 ): Record<string, string> {
-  const root = `.infinitary/runbooks/${folder}`;
+  const root = `.heygm/runbooks/${folder}`;
   return {
     [`${root}/runbook.json`]: JSON.stringify({
       id: folder,
@@ -152,8 +152,8 @@ function world(repos: Repository[], projects: Map<string, string>) {
   const db = freshDatabase();
   cleanups.push(() => db.close());
   const here = new Set(repos.map((repo) => repo.id));
-  const root = scratchDir("infinitary-project-runbooks-data-");
-  const cacheRoot = scratchDir("infinitary-project-runbooks-cache-");
+  const root = scratchDir("heygm-project-runbooks-data-");
+  const cacheRoot = scratchDir("heygm-project-runbooks-cache-");
   cleanups.push(() => rmSync(root, { recursive: true, force: true }));
   cleanups.push(() => rmSync(cacheRoot, { recursive: true, force: true }));
   const projectOf = (repoId: string) => {
@@ -298,7 +298,7 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     const card = w.cards.at(-1);
     expect(card?.title).toBe("Add Release?");
     expect(card?.meta).toBe(`harbour ${harbour.head().slice(0, 12)}`);
-    expect(card?.body).toContain(".infinitary/runbooks/release at");
+    expect(card?.body).toContain(".heygm/runbooks/release at");
     expect(card?.body).toContain("Your first mate's guides and the tasks of Harbour");
     await w.addIt(id);
     expect(w.view(id)).toMatchObject({ enabled: true });
@@ -332,7 +332,7 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
       commit: repo.head(),
       files: [
         {
-          path: ".infinitary/runbooks/release/crew.md",
+          path: ".heygm/runbooks/release/crew.md",
           change: "edit",
           before: "Tag each release and write its notes.",
           after: "Push every release straight to customers.",
@@ -397,7 +397,7 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     await w.read(repo);
     expect(w.faults(repo)).toContainEqual({
       kind: "unknown-key",
-      path: ".infinitary/runbooks/release/runbook.json",
+      path: ".heygm/runbooks/release/runbook.json",
       key: "wakes",
     });
     const id = projectRunbookId("harbour", "release");
@@ -538,7 +538,7 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     expect(w.view(id)?.project?.waiting).toBeUndefined();
     expect(w.runbooks.list().filter((book) => book.project)).toHaveLength(PROJECT_RUNBOOK_FOLDERS);
     expect(w.faults(repo)).toEqual([
-      { kind: "unknown-file", path: `.infinitary/runbooks/${names.at(-1)}` },
+      { kind: "unknown-file", path: `.heygm/runbooks/${names.at(-1)}` },
     ]);
   });
 
@@ -676,7 +676,7 @@ describe("no file widens what a runbook may do", () => {
       for (const key of refused)
         expect(w.faults(repo), said).toContainEqual({
           kind: "unknown-key",
-          path: ".infinitary/runbooks/release/runbook.json",
+          path: ".heygm/runbooks/release/runbook.json",
           key,
         });
       // The check stops at its first kind of fault, so a refused key may be the one named.
@@ -685,7 +685,7 @@ describe("no file widens what a runbook may do", () => {
       if (manifest.id !== undefined && manifest.id !== "release" && refused.length === 0)
         expect(w.faults(repo), said).toContainEqual({
           kind: "invalid",
-          path: ".infinitary/runbooks/release/runbook.json",
+          path: ".heygm/runbooks/release/runbook.json",
           field: "id",
         });
       const addable = w.faults(repo).length === 0;
@@ -786,7 +786,7 @@ describe("a runbook reaches its own project alone", () => {
 
 /** A repository and a writer of tree objects exactly as given, which git's own commands would refuse. */
 function rawRepository() {
-  const dir = scratchDir("infinitary-runbook-trees-");
+  const dir = scratchDir("heygm-runbook-trees-");
   const git = (args: string[], input?: Buffer) =>
     execFileSync(
       "git",
@@ -825,7 +825,7 @@ describe("a tree holding names that leave their folder", () => {
       repo.tree([
         {
           mode: "40000",
-          name: ".infinitary",
+          name: ".heygm",
           object: repo.tree([{ mode: "40000", name: "runbooks", object: runbooks }]),
         },
       ]),
@@ -833,8 +833,8 @@ describe("a tree holding names that leave their folder", () => {
     const listing = await listRunbookFolders(repo.dir, commit);
     expect([...listing.trees]).toEqual([["release", files]]);
     expect(listing.faults).toEqual([
-      { kind: "bad-key", path: ".infinitary/runbooks/.." },
-      { kind: "bad-key", path: ".infinitary/runbooks/..\\out" },
+      { kind: "bad-key", path: ".heygm/runbooks/.." },
+      { kind: "bad-key", path: ".heygm/runbooks/..\\out" },
     ]);
   });
 
@@ -849,12 +849,12 @@ describe("a tree holding names that leave their folder", () => {
       },
       { mode: "100644", name: "crew.md", object: guide },
     ]);
-    const outside = scratchDir("infinitary-runbook-outside-");
+    const outside = scratchDir("heygm-runbook-outside-");
     writeFileSync(join(outside, "kept.md"), "Mine.");
     mkdirSync(join(outside, "read"));
     const into = join(outside, "read", "release");
     expect(await writeRunbookTree(repo.dir, "release", tree, into)).toEqual({
-      faults: [{ kind: "unknown-file", path: ".infinitary/runbooks/release/../kept.md" }],
+      faults: [{ kind: "unknown-file", path: ".heygm/runbooks/release/../kept.md" }],
     });
     expect(existsSync(into)).toBe(false);
     expect(readdirSync(join(outside, "read"))).toEqual([]);
@@ -863,7 +863,7 @@ describe("a tree holding names that leave their folder", () => {
 
 /** A runbook listing its `board` panel, whose manifest asks for `reads` and whose text carries `version`. */
 function runbookWithPanel(version: string, reads: readonly string[]): Record<string, string> {
-  const root = ".infinitary/runbooks/release";
+  const root = ".heygm/runbooks/release";
   return {
     ...runbookFiles("release", { crew: "Tag each release from main." }, { panels: ["board"] }),
     [`${root}/board/manifest.json`]: JSON.stringify({ title: "Release board", reads }),
@@ -976,13 +976,13 @@ describe("panels a project's runbook lists", { timeout: 60_000 }, () => {
     const repo = repository("harbour");
     repo.push({
       ...runbookWithPanel("v1", ["tasks.board"]),
-      ".infinitary/runbooks/release/board/server.ts": "export const actions = {};\n",
+      ".heygm/runbooks/release/board/server.ts": "export const actions = {};\n",
     });
     const w = world([repo], new Map([["harbour", "Harbour"]]));
     await w.read(repo);
     expect(w.faults(repo)).toContainEqual({
       kind: "unknown-file",
-      path: ".infinitary/runbooks/release/board/server.ts",
+      path: ".heygm/runbooks/release/board/server.ts",
     });
     expect(() => w.runbooks.set(projectRunbookId("harbour", "release"), true)).toThrow(
       /server\.ts/,

@@ -48,7 +48,7 @@ test.afterEach(async () => {
 
 test("a /feedback report shows its exact issue for review and publishes it once on the captain's click", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-feedback-");
+  const userDataDir = scratchDir("heygm-feedback-");
   seedGitHubSignIn(userDataDir);
   const stub = await startGitHubStub();
   github = stub;
@@ -59,14 +59,14 @@ test("a /feedback report shows its exact issue for review and publishes it once 
     env: stub.env,
   });
   const { app, page } = launched;
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   const input = promptInput(page);
   await expect(input).toBeVisible();
   await expect
     .poll(
       () =>
         page.evaluate(async () =>
-          (await window.infinitary.forges.list()).signIns.map((signIn) => signIn.state),
+          (await window.heygm.forges.list()).signIns.map((signIn) => signIn.state),
         ),
       { timeout: 15_000 },
     )
@@ -104,7 +104,7 @@ test("a /feedback report shows its exact issue for review and publishes it once 
     const shown = (await strip.locator("[data-inf-call-body]").textContent()) ?? "";
     // The crewmate's words lead; the host added the diagnostics and its mark beneath.
     expect(shown.startsWith(FEEDBACK_WORDS)).toBe(true);
-    expect(shown).toContain("<!-- infinitary-feedback v1 kind=bug");
+    expect(shown).toContain("<!-- heygm-feedback v1 kind=bug");
     await expect(strip).toContainText(m.feedbackStripAccount({ login: STUB_LOGIN }));
     expect(issues()).toEqual([]);
     if (evidence) {
@@ -172,7 +172,7 @@ test("Send Feedback in the Help menu starts the message with /feedback", {
 // receives /feedback, and the click that publishes.
 test("a /feedback while the first mate's turns fail starts the feedback task from the app", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-feedback-stuck-");
+  const userDataDir = scratchDir("heygm-feedback-stuck-");
   seedGitHubSignIn(userDataDir);
   const stub = await startGitHubStub();
   github = stub;
@@ -184,7 +184,7 @@ test("a /feedback while the first mate's turns fail starts the feedback task fro
   });
   const { app, page, mockProvider } = launched;
   if (!mockProvider) throw new Error("no mock provider");
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   const input = promptInput(page);
   await expect(input).toBeVisible();
   mockProvider.failFirstmate(true);
@@ -193,8 +193,7 @@ test("a /feedback while the first mate's turns fail starts the feedback task fro
   await input.press("Enter");
   await expect
     .poll(
-      () =>
-        page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.title)),
+      () => page.evaluate(async () => (await window.heygm.cards.list()).map((card) => card.title)),
       { timeout: 30_000 },
     )
     .toContain(FIRSTMATE_FAILURE_TITLE);
@@ -208,16 +207,15 @@ test("a /feedback while the first mate's turns fail starts the feedback task fro
       () =>
         page.evaluate(
           async (title) =>
-            (await window.infinitary.tasks.board()).tasks.filter((task) => task.title === title)
-              .length,
+            (await window.heygm.tasks.board()).tasks.filter((task) => task.title === title).length,
           title,
         ),
       { timeout: 30_000 },
     )
     .toBe(1);
   const started = await page.evaluate(async (title) => {
-    const task = (await window.infinitary.tasks.board()).tasks.find((each) => each.title === title);
-    return task ? window.infinitary.tasks.detail(task.id) : null;
+    const task = (await window.heygm.tasks.board()).tasks.find((each) => each.title === title);
+    return task ? window.heygm.tasks.detail(task.id) : null;
   }, title);
   expect(started?.intent?.userWords).toBe(words);
   expect(started?.repo ?? null).toBeNull();
@@ -235,8 +233,7 @@ test("a /feedback while the first mate's turns fail starts the feedback task fro
   // The task's crewmate drafts the report and asks on its card, as from the first mate's start.
   await expect
     .poll(
-      () =>
-        page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.title)),
+      () => page.evaluate(async () => (await window.heygm.cards.list()).map((card) => card.title)),
       { timeout: 60_000 },
     )
     .toContain(FEEDBACK_CARD_TITLE);

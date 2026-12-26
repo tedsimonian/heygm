@@ -112,7 +112,7 @@ export {
  * digits, `_`, `-` and `/`. A branch git takes with other characters, such
  * as `release/1.2`, crosses under a stand-in ref the sender makes.
  */
-export const SOURCE_REF_FROM = /^refs\/(heads|infinitary\/kept|fm3000\/kept)\/[A-Za-z0-9_/-]+$/;
+export const SOURCE_REF_FROM = /^refs\/(heads|heygm\/kept|fm3000\/kept)\/[A-Za-z0-9_/-]+$/;
 
 /** The most events one `inf:work:events` request carries. */
 export const PLACED_EVENTS_MAX_PER_REQUEST = 512;
@@ -346,14 +346,14 @@ export const placedSpecSchema = z.object({
   hooks: z.array(hookRunSchema).max(HOOKS_MAX).optional(),
   /**
    * The task has its own browser on that computer (docs/task-browser.md,
-   * "On another computer"): its crewmate's shell is given `infinitary-browser-axi`
+   * "On another computer"): its crewmate's shell is given `heygm-browser-axi`
    * and its `emit_card` the browser's door and handoff. The home sends it
    * only to a computer whose roster says it keeps task browsers.
    */
   browser: z.boolean().optional(),
   /**
    * The task's crewmate reaches the home's integrations through
-   * `infinitary-integrations-axi` in its shell there, each list, show and
+   * `heygm-integrations-axi` in its shell there, each list, show and
    * call asked of the home (`inf:work:integrations`,
    * `inf:work:use-integration`; docs/integrations.md, "On a computer that
    * runs work"). The home sends it only to a computer on the current work
@@ -362,7 +362,7 @@ export const placedSpecSchema = z.object({
   integrations: z.boolean().optional(),
   /**
    * The task's crewmate reads files on the captain's other computers through
-   * `infinitary-files-axi` in its shell there, each list and copy asked of
+   * `heygm-files-axi` in its shell there, each list and copy asked of
    * the home (`inf:work:files`, `inf:work:copy-file`; docs/files.md). The
    * home sends it only to a computer on the current work major with a task
    * channel.
@@ -370,7 +370,7 @@ export const placedSpecSchema = z.object({
   files: z.boolean().optional(),
   /** The home grants this computer's load command (docs/heavy-runs.md). */
   load: z.boolean().optional(),
-  stops: z.boolean().optional(), // infinitary-stops-axi there (docs/leftover-programs.md)
+  stops: z.boolean().optional(), // heygm-stops-axi there (docs/leftover-programs.md)
   /**
    * Its crewmate may keep a job the captain asked for past the close
    * (`kept-jobs.md`; docs/leftover-programs.md, "A job the captain asked to
@@ -382,7 +382,7 @@ export const placedSpecSchema = z.object({
   keeps: z.boolean().optional(),
   /**
    * The task's crewmate lists the captain's secrets through
-   * `infinitary-secrets-axi` in its shell there, each list asked of the home
+   * `heygm-secrets-axi` in its shell there, each list asked of the home
    * (`inf:work:secrets`; docs/secrets.md, "Current command seam"): metadata
    * only, with no use, receipt or value. The home sends it only to a
    * computer on the current work major with a task channel.
@@ -522,7 +522,7 @@ export type PlacedEventsAnswer = z.infer<typeof placedEventsAnswerSchema>;
 
 /**
  * One answer of the home's integrations, as a crewmate's
- * `infinitary-integrations-axi` prints it (docs/integrations.md, "On a
+ * `heygm-integrations-axi` prints it (docs/integrations.md, "On a
  * computer that runs work"): structured rows, a call's words, or a
  * refusal's. It is what the home's integrations said, never a sign-in.
  */
@@ -1071,7 +1071,7 @@ export const workOrders = {
           .regex(/^[A-Za-z0-9_-]+\.bundle$/)
           .max(200),
         from: z.string().regex(SOURCE_REF_FROM),
-        to: z.string().regex(/^refs\/(infinitary|fm3000)\/sources\/[A-Za-z0-9_-]+$/),
+        to: z.string().regex(/^refs\/(heygm|fm3000)\/sources\/[A-Za-z0-9_-]+$/),
         sha: z.string().regex(/^[0-9a-f]{40,64}$/),
         size: z.number().int().positive(),
         sha256: z.string().regex(/^[0-9a-f]{64}$/),

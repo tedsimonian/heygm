@@ -15,7 +15,7 @@ test("on a Mac the app's own process watches no folder", { tag: MAC_ONLY_TAG }, 
   const { app, page, close } = await launchApp();
   try {
     // The personal workspace is watched by the time it lists what it holds.
-    await page.evaluate(() => window.infinitary.plugins.personal.list());
+    await page.evaluate(() => window.heygm.plugins.personal.list());
     const read = () =>
       readInMain(() =>
         app.evaluate(() => {
@@ -46,8 +46,7 @@ test("on a Mac the app's own process watches no folder", { tag: MAC_ONLY_TAG }, 
               .split("\n")
               .filter(
                 (line) =>
-                  Number.parseInt(line, 10) === process.pid &&
-                  line.endsWith("/infinitary-folder-watch"),
+                  Number.parseInt(line, 10) === process.pid && line.endsWith("/heygm-folder-watch"),
               ),
           ),
         ),

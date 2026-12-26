@@ -28,7 +28,7 @@ async function served(first: unknown) {
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   closing.push(() => server.close());
-  const file = join(scratchDir("infinitary-listing-index-"), "cache", "listings.json");
+  const file = join(scratchDir("heygm-listing-index-"), "cache", "listings.json");
   const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/registry/index.json`;
   const open = () => new ListingIndex({ file, url, now: () => at.now });
   return { asked, at, file, open };
@@ -59,7 +59,7 @@ describe("the public list", () => {
         "accept-language": "*",
         connection: "keep-alive",
         "sec-fetch-mode": "cors",
-        "user-agent": "infinitary",
+        "user-agent": "heygm",
       });
     }
   });

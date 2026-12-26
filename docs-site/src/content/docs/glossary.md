@@ -1,9 +1,9 @@
 ---
 title: Glossary
-description: The words Infinitary uses with a meaning of its own, each in a sentence or two, with a link to the page that explains it.
+description: The words HeyGM uses with a meaning of its own, each in a sentence or two, with a link to the page that explains it.
 ---
 
-These are the words Infinitary uses with a meaning of its own, in alphabetical order.
+These are the words HeyGM uses with a meaning of its own, in alphabetical order.
 Each one links to the page that explains it in full.
 
 ## A
@@ -66,7 +66,7 @@ See [Your first task](/your-first-task/#5-merge-it).
 
 ### Command search
 
-A search box that finds any command in Infinitary and shows its keys.
+A search box that finds any command in HeyGM and shows its keys.
 Press ⌘K on a Mac, or Ctrl+K on Linux and Windows.
 See [Keyboard](/keyboard/#command-search).
 
@@ -79,12 +79,12 @@ See [Your other computers](/your-other-computers/#a-computer-that-runs-work).
 ### Computer where your first mate lives
 
 The one computer that keeps your first mate, with its tasks, cards and conversation.
-Your other computers and your phone reach your first mate there, so it needs to stay awake with Infinitary open.
+Your other computers and your phone reach your first mate there, so it needs to stay awake with HeyGM open.
 See [Your other computers](/your-other-computers/#the-computer-where-your-first-mate-lives).
 
 ### Controlling
 
-What another computer you added does while Infinitary is open there: it shows your first mate from the computer where it lives.
+What another computer you added does while HeyGM is open there: it shows your first mate from the computer where it lives.
 The top of its window shows that computer's name after a dot; rest on the dot, or reach it with Tab, to read "Controlling" and that name.
 See [Your other computers](/your-other-computers/#control-your-first-mate-from-another-computer).
 
@@ -123,7 +123,7 @@ See [What leaves your computer](/what-leaves-your-computer/#diagnostics-the-one-
 
 ### First mate
 
-The one you talk to in Infinitary, drawn in the middle of the window.
+The one you talk to in HeyGM, drawn in the middle of the window.
 It answers you, turns work into tasks, starts a crewmate on each and brings you cards, and it never edits your files itself.
 See [The first mate](/the-first-mate/).
 
@@ -187,7 +187,7 @@ See [Cards and decisions](/cards-and-decisions/#notes-and-decisions).
 
 ### Out of reach
 
-Said of a computer or phone that Infinitary cannot reach right now, such as one asleep, one with Infinitary closed, or one on another network.
+Said of a computer or phone that HeyGM cannot reach right now, such as one asleep, one with HeyGM closed, or one on another network.
 Work that needs it waits until it is back.
 See [Troubleshooting](/troubleshooting/#another-computer-is-out-of-reach).
 
@@ -223,8 +223,8 @@ See [Projects](/projects/).
 
 ### Project files
 
-The `.infinitary` folder at the top of a repository, with settings and automations everyone who works on it shares.
-Infinitary reads it from the default branch, and a new automation from it waits for you to turn it on.
+The `.heygm` folder at the top of a repository, with settings and automations everyone who works on it shares.
+HeyGM reads it from the default branch, and a new automation from it waits for you to turn it on.
 See [Project files](/project-files/).
 
 ### Pull request
@@ -277,7 +277,7 @@ See [Runbooks](/runbooks/).
 ### Secret
 
 A password or key your crew uses by its name, only once you allow that use.
-Infinitary never shows the value again, and neither your first mate nor your crew gets it.
+HeyGM never shows the value again, and neither your first mate nor your crew gets it.
 See [Secrets](/secrets/).
 
 ### Signed-in sites

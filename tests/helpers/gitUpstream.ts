@@ -5,7 +5,7 @@ import { hostEnv } from "../../src/core/hostEnv";
 
 /**
  * A host standing in for every host the app's git endpoint reaches
- * (`INFINITARY_GIT_UPSTREAM_URL`, read off a packaged app only;
+ * (`HEYGM_GIT_UPSTREAM_URL`, read off a packaged app only;
  * docs/forge.md, "Crew git through the app"). It asks every request to
  * sign in, as GitHub asks of a private repository, and keeps each answer
  * as `user:secret`, as git's Basic header carries it.
@@ -36,8 +36,8 @@ export async function startSignInRecorder(): Promise<{
  */
 export async function signInsGitSends(url: string): Promise<string[]> {
   const recorder = await startSignInRecorder();
-  const before = process.env.INFINITARY_GIT_UPSTREAM_URL;
-  process.env.INFINITARY_GIT_UPSTREAM_URL = recorder.origin;
+  const before = process.env.HEYGM_GIT_UPSTREAM_URL;
+  process.env.HEYGM_GIT_UPSTREAM_URL = recorder.origin;
   try {
     await new Promise<void>((resolve) => {
       const child = execFile("git", ["ls-remote", url], { env: hostEnv(), timeout: 20_000 }, () =>
@@ -46,8 +46,8 @@ export async function signInsGitSends(url: string): Promise<string[]> {
       child.stdin?.end();
     });
   } finally {
-    if (before === undefined) delete process.env.INFINITARY_GIT_UPSTREAM_URL;
-    else process.env.INFINITARY_GIT_UPSTREAM_URL = before;
+    if (before === undefined) delete process.env.HEYGM_GIT_UPSTREAM_URL;
+    else process.env.HEYGM_GIT_UPSTREAM_URL = before;
     await recorder.close();
   }
   return recorder.seen;

@@ -24,10 +24,10 @@ describe("what the first mate and panels read of Settings, driven through the co
   let core: Core;
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-core-");
+    userDataDir = scratchDir("heygm-core-");
     // The same isolation e2e uses: no pi.dev catalog fetch, quota off files.
     process.env.PI_OFFLINE = "1";
-    quotaFixture("infinitary-core-quota-", [
+    quotaFixture("heygm-core-quota-", [
       {
         provider: "codex",
         label: "Codex",
@@ -47,7 +47,7 @@ describe("what the first mate and panels read of Settings, driven through the co
     await core?.services.workspace.deletionsSettled();
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
   });
 
   // INF-5326's approved piece 4: a panel reads the settings the action
@@ -399,7 +399,7 @@ describe("what the first mate and panels read of Settings, driven through the co
   // The device reads answer what Settings -> Devices asks, from a first mate
   // that can move and keep copies: a disposable core of its own.
   it("answers the first mate's device reads with what Settings -> Devices reads", async () => {
-    const movable = await startCore(fakeHost(scratchDir("infinitary-core-move-")).host, {
+    const movable = await startCore(fakeHost(scratchDir("heygm-core-move-")).host, {
       onHomeMoved: () => {},
     });
     try {

@@ -1,0 +1,23 @@
+---
+title: Where our advice comes from
+description: The sources behind the design, and what we took from each.
+---
+
+We don't want you to trust us just because we say so. Here are the main sources we used and what we learned from them.
+
+| Source | Who they are | What we took from it |
+| --- | --- | --- |
+| [Building effective agents](https://www.anthropic.com/research/building-effective-agents) | Anthropic, who make the Claude AI | Start simple. Let one AI lead and others help. Let a second AI judge the work |
+| [gamedev-craft](https://github.com/ndragun92/gamedev-craft) | Nemanja Dragun, a library of game making skills | How to go from an idea to a polished demo |
+| [infinitary-apps](https://github.com/infinitary-labs/infinitary-apps) | Infinitary Labs, the app we build on | One lead helper, with many helpers working side by side |
+| [Steamworks documentation](https://partner.steamgames.com/doc/home) | Valve, who run Steam | Steps, fees and waiting times for Steam |
+| [itch.io creator docs](https://itch.io/docs/creators/getting-started) | itch.io | Steps, fees and payouts for itch.io |
+| [Epic Games Store docs](https://dev.epicgames.com/docs/epic-games-store) | Epic Games | Steps and rules for Epic |
+
+## How we mark what we are not sure about
+
+- **"Our estimate"** or **"our guess"** means we picked a starting number and have not tested it.
+- **"As far as we know"** means we looked and found no official page that says so.
+- Pages about stores and engine fees say the date we checked them.
+
+Found a mistake? Please [tell us](../help-out/).

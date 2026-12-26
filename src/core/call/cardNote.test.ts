@@ -10,7 +10,7 @@ import { cardNote } from "./cardNote";
  * word, and the note to say in plain words that the card goes on.
  *
  * INF-15545: the voice answers the card in front as the captain's hand would,
- * so the note names what `infinitary-axi card show` prints - the version, each
+ * so the note names what `heygm-axi card show` prints - the version, each
  * button's id and words, and each question's name, kind, options, required
  * and recommended marks - and what the card's draft holds now.
  */

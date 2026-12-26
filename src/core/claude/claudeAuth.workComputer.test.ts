@@ -101,7 +101,7 @@ describe("ClaudeAuthBackend on a computer that runs work: a code pasted back", (
       type: "oauth",
       bridge: relay,
     });
-  const folderOf = (store: string) => join(dirname(store), ".claude-infinitary-p");
+  const folderOf = (store: string) => join(dirname(store), ".claude-heygm-p");
 
   /**
    * The row's Sign in on `acct_p`, already in its own folder beside `store`,
@@ -416,7 +416,7 @@ describe("ClaudeAuthBackend on a computer that runs work: signing out the termin
     const store = accountDir("made-moved");
     terminalLogin(store, "account-a");
     const ref = madeEarlier();
-    const folder = join(dirname(store), ".claude-infinitary-c");
+    const folder = join(dirname(store), ".claude-heygm-c");
     mkdirSync(folder, { mode: 0o700 });
     writeFileSync(join(folder, "credential"), "this-accounts-own-login");
     writeFileSync(join(ref.dir, FOLDER_RECORD), JSON.stringify({ version: 1, configDir: folder }));

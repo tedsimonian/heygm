@@ -21,7 +21,7 @@ type Job = {
   env?: Record<string, string>;
   steps: { id?: string; run?: string; env?: Record<string, string> }[];
 };
-const { jobs } = loadYamlFile(".github/workflows/intake-shadow.yml") as {
+const { jobs } = loadYamlFile(".github/upstream-workflows/intake-shadow.yml") as {
   jobs: Record<string, Job>;
 };
 
@@ -136,7 +136,7 @@ describe("an intake shadow run started again", { timeout: 20_000 }, () => {
   "/actions/runs/${RUN}/jobs": { jobs: ${JSON.stringify(recorded)} },
 };
 globalThis.fetch = async (url) =>
-  Response.json(answers[new URL(url).pathname.replace("/repos/infinitary-labs/infinitary-apps", "")]);
+  Response.json(answers[new URL(url).pathname.replace("/repos/tedsimonian/heygm", "")]);
 Date.now = () => Date.parse("2026-12-24T09:35:50Z");\n`,
     );
     const { steps } = jobs.list!;
@@ -152,7 +152,7 @@ Date.now = () => Date.parse("2026-12-24T09:35:50Z");\n`,
           NODE_OPTIONS: `--import=${pathToFileURL(github)}`,
           RUNNER_TEMP: temp,
           GITHUB_OUTPUT: join(temp, "output"),
-          GITHUB_REPOSITORY: "infinitary-labs/infinitary-apps",
+          GITHUB_REPOSITORY: "tedsimonian/heygm",
           GITHUB_RUN_ID: String(RUN),
           GITHUB_RUN_ATTEMPT: "3",
           ...Object.fromEntries(env),

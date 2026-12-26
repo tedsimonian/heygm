@@ -1,15 +1,15 @@
 ---
 title: Primer inicio
-description: Lo que Infinitary muestra la primera vez que lo abres, cómo elegir dónde vive tu primer oficial, cómo conectar una suscripción y cómo agregar tu primer proyecto.
+description: Lo que HeyGM muestra la primera vez que lo abres, cómo elegir dónde vive tu primer oficial, cómo conectar una suscripción y cómo agregar tu primer proyecto.
 ---
 
 Antes de empezar, revisa [lo que necesitas](/es/install/).
-Esta página recorre la primera vez que abres Infinitary y lo que cambia después.
+Esta página recorre la primera vez que abres HeyGM y lo que cambia después.
 
 ## Lo que muestra la ventana {#what-the-window-shows}
 
-La primera vez que abres Infinitary, tu primer oficial te saluda en el centro de la ventana.
-Debajo dice **Te damos la bienvenida a bordo de Infinitary, capitán**, con una frase de tu primer oficial:
+La primera vez que abres HeyGM, tu primer oficial te saluda en el centro de la ventana.
+Debajo dice **Te damos la bienvenida a bordo de HeyGM, capitán**, con una frase de tu primer oficial:
 
 > Soy tu primer oficial.
 > Te ayudaré a dirigir al resto de la tripulación.
@@ -71,7 +71,7 @@ Aparece un botón para cada proveedor que tu primer oficial puede usar: Codex, G
 3. Espera mientras la ventana dice que se está conectando.
    Cuando la suscripción puede responder, la pantalla de bienvenida se desvanece y se abre el cuadro de mensaje.
 
-Si usas Claude, Infinitary usa el Claude Code que instalaste en la computadora donde vive tu primer oficial.
+Si usas Claude, HeyGM usa el Claude Code que instalaste en la computadora donde vive tu primer oficial.
 Sin él, el botón de Claude dice que primero instales Claude Code.
 
 Si una suscripción está conectada pero aún no puede responder, la ventana dice **Configura tu primer oficial en esta computadora**, se abre en Esta computadora y explica lo que todavía falta.
@@ -86,21 +86,21 @@ La ventana muestra **Configúrame en otra computadora**.
    Las computadoras de la misma red aparecen en **En esta red**, para que puedas elegir una.
 2. Presiona **Continuar**.
 
-Luego Infinitary configura ahí a tu primer oficial, paso a paso, bajo «Configurando tu primer oficial en» y el nombre de esa computadora:
+Luego HeyGM configura ahí a tu primer oficial, paso a paso, bajo «Configurando tu primer oficial en» y el nombre de esa computadora:
 
 1. **Leer su clave SSH**: muestra la línea de la clave de la computadora y te pide que la confirmes antes de iniciar sesión.
 2. **Iniciar sesión con tu clave SSH**: si la computadora no acepta tu clave, pide una vez la contraseña de esa cuenta.
 3. **Revisar su sistema**.
-4. **Enviar Infinitary**.
+4. **Enviar HeyGM**.
 5. **Iniciar tu primer oficial allí**, para que vuelva a iniciarse después de cada reinicio.
 6. **Conectar desde aquí**.
 7. **Conectar una suscripción para él**.
 
 Cada paso terminado dice lo que encontró.
 Si un paso se detiene, dice qué lo detuvo y qué probar, con **Volver a pedirlo**, **Configurarlo con comandos** y **Atrás**.
-Si Infinitary ya funciona ahí, ofrece **Conectarte a ella**.
-Si una computadora Linux te inicia sesión como root, Infinitary ofrece una cuenta normal llamada `infinitary` para tu primer oficial, ya que Infinitary no se ejecuta como root.
-**Cancelar** se detiene en el paso siguiente; si tu primer oficial todavía no se ha iniciado ahí, se elimina la copia de Infinitary que envió.
+Si HeyGM ya funciona ahí, ofrece **Conectarte a ella**.
+Si una computadora Linux te inicia sesión como root, HeyGM ofrece una cuenta normal llamada `heygm` para tu primer oficial, ya que HeyGM no se ejecuta como root.
+**Cancelar** se detiene en el paso siguiente; si tu primer oficial todavía no se ha iniciado ahí, se elimina la copia de HeyGM que envió.
 
 Una vez que se conecta, esta ventana muestra el primer oficial de esa computadora.
 Dice **Conecta una suscripción para empezar**: elige un proveedor e inicia sesión desde aquí, como en [Conectar una suscripción](#connect-a-subscription).
@@ -109,23 +109,23 @@ Dice **Conecta una suscripción para empezar**: elige un proveedor e inicia sesi
 
 **Configurarlo con comandos** muestra la misma configuración como comandos para ejecutar en la otra computadora:
 
-1. Instala Infinitary allí.
+1. Instala HeyGM allí.
 2. Inicia tu primer oficial allí:
 
    ```sh
-   infinitary start-at-boot
+   heygm start-at-boot
    ```
 
 3. Crea allí un enlace para la computadora que estás usando:
 
    ```sh
-   infinitary link
+   heygm link
    ```
 
 4. Pega aquí el enlace que muestra: presiona **Pegar su enlace**.
 
 Cada comando tiene su propio **Copiar**.
-En una Mac, escribe `/Applications/Infinitary.app/Contents/MacOS/Infinitary` en lugar de `infinitary`.
+En una Mac, escribe `/Applications/HeyGM.app/Contents/MacOS/HeyGM` en lugar de `heygm`.
 Consulta [Una computadora sin pantalla](/es/a-computer-with-no-screen/) para un servidor al que solo llegas por SSH.
 
 ## Si tu primer oficial ya vive en otra computadora {#if-your-first-mate-already-lives-on-another-computer}
@@ -138,13 +138,13 @@ Un grupo dice «Tu primer oficial está en otra computadora» y ofrece estas for
   Cuando esa computadora agrega esta, esta ventana abre a tu primer oficial por sí sola, siempre que todavía no se haya configurado nada en ella, como un inicio de sesión o un proyecto.
 - **Pegar su enlace**: pega un enlace creado en la computadora donde vive tu primer oficial, en Configuración → Dispositivos o pidiéndoselo a tu primer oficial, y luego presiona **Continuar**.
 - **Unirse por su dirección**: escribe la dirección con la que inicias sesión en esa computadora por SSH.
-  Si Infinitary no está abierto ahí, **Configurarlo desde aquí** configura en su lugar a tu primer oficial en ella, como en [Configurarlo en otra computadora](#set-it-up-on-another-computer).
+  Si HeyGM no está abierto ahí, **Configurarlo desde aquí** configura en su lugar a tu primer oficial en ella, como en [Configurarlo en otra computadora](#set-it-up-on-another-computer).
 
-Infinitary pregunta una vez si quieres controlar a tu primer oficial desde ahí; presiona **Controlarlo desde aquí**.
+HeyGM pregunta una vez si quieres controlar a tu primer oficial desde ahí; presiona **Controlarlo desde aquí**.
 
 Una ventana en la que ya configuraste algo conserva su propio primer oficial: en ese caso, usa **Pegar su enlace** o **Unirse por su dirección** para controlar ese primer oficial desde aquí.
-Si Infinitary estaba cerrado cuando esa computadora agregó esta, abre a tu primer oficial la próxima vez que se inicie, sin importar lo que se haya configurado en él.
-Una ventana junto a un Infinitary que iniciaste tú mismo desde Terminal conserva el primer oficial de ese Infinitary y no ofrece ninguna de las dos formas; detén primero ese Infinitary para usarlas.
+Si HeyGM estaba cerrado cuando esa computadora agregó esta, abre a tu primer oficial la próxima vez que se inicie, sin importar lo que se haya configurado en él.
+Una ventana junto a un HeyGM que iniciaste tú mismo desde Terminal conserva el primer oficial de ese HeyGM y no ofrece ninguna de las dos formas; detén primero ese HeyGM para usarlas.
 Una PC con Windows muestra solo **Pegar su enlace** y **Unirse por su dirección**.
 Consulta [Tus otras computadoras](/es/your-other-computers/).
 
@@ -160,8 +160,8 @@ Consulta [Lo que sale de tu computadora](/es/what-leaves-your-computer/).
 
 Cuando tu primer oficial puede responder, el escenario vacío pregunta **¿En qué trabajamos primero?** debajo de tu primer oficial, con **Dímelo en el cuadro de mensaje.** debajo.
 
-<img class="picture-dark" src="/pictures/first-launch-welcome-dark.webp" alt="El escenario vacío después de iniciar sesión: el primer oficial sobre ¿En qué trabajamos primero?, Dímelo en el cuadro de mensaje., O empieza con una de estas:, cuatro sugerencias y la línea más discreta Traer mis proyectos para kunchenguid/firstmate sobre el cuadro de mensaje." width="930" height="523" />
-<img class="picture-light" src="/pictures/first-launch-welcome-light.webp" alt="El escenario vacío después de iniciar sesión: el primer oficial sobre ¿En qué trabajamos primero?, Dímelo en el cuadro de mensaje., O empieza con una de estas:, cuatro sugerencias y la línea más discreta Traer mis proyectos para kunchenguid/firstmate sobre el cuadro de mensaje." width="930" height="523" />
+<img class="picture-dark" src="/pictures/first-launch-welcome-dark.webp" alt="The empty stage after sign-in, with four starters above the message box." width="930" height="523" />
+<img class="picture-light" src="/pictures/first-launch-welcome-light.webp" alt="The empty stage after sign-in, with four starters above the message box." width="930" height="523" />
 
 Debajo de **O empieza con una de estas:** hay cuatro sugerencias:
 
@@ -173,7 +173,6 @@ Debajo de **O empieza con una de estas:** hay cuatro sugerencias:
 Termina la frase y envíala.
 La sugerencia no envía nada por sí sola.
 En una computadora que controla un primer oficial en otra computadora, o en iPhone y iPad, **Trabajar en una carpeta de mi computadora** pone en cambio «Trabaja en la carpeta » en el cuadro de mensaje, ya que el selector de carpetas mostraría las carpetas de la computadora equivocada.
-Debajo de las cuatro sugerencias hay una opción más discreta para quienes vienen de `kunchenguid/firstmate`: **Traer mis proyectos** abre el selector de carpetas de tu computadora y redacta el pedido de migración con la ruta de esa carpeta en el cuadro de mensaje (o redacta solo las palabras desde otra computadora o tu teléfono); consulta [Migrar desde kunchenguid/firstmate](/es/from-firstmate/).
 
 El saludo desaparece en cuanto envías tu primer mensaje, así que la primera tarjeta que ves es la respuesta a tu propia petición.
 
@@ -208,15 +207,15 @@ Consulta [Proyectos](/es/projects/) para ver las opciones que hay ahí.
 
 ## Inicios posteriores {#later-launches}
 
-Cuando una suscripción puede responder, Infinitary se abre directamente en el cuadro de mensaje.
+Cuando una suscripción puede responder, HeyGM se abre directamente en el cuadro de mensaje.
 Tus tarjetas, tareas y tripulación están donde las dejaste.
 
-Después de que Infinitary se actualiza, una tarjeta nombra la nueva versión y lo que cambió.
+Después de que HeyGM se actualiza, una tarjeta nombra la nueva versión y lo que cambió.
 Puedes volver a leerla más adelante desde [Configuración → General](/es/settings/#general), en Versión.
-En una Mac, **Novedades de Infinitary** en el menú Ayuda también la abre.
+En una Mac, **Novedades de HeyGM** en el menú Ayuda también la abre.
 
 Si tu última suscripción deja de funcionar, por ejemplo porque cerraste sesión, la pantalla de bienvenida vuelve hasta que una pueda responder de nuevo.
 Si se agota la asignación de tu plan, tu primer oficial muestra en cambio una tarjeta que lo dice, y guarda tus mensajes hasta que pueda responder.
 Consulta [Suscripciones y asignación](/es/subscriptions-and-quota/).
 
-Para abrir Infinitary cuando inicias sesión en tu computadora, activa **Abrir al iniciar sesión** en Configuración → General.
+Para abrir HeyGM cuando inicias sesión en tu computadora, activa **Abrir al iniciar sesión** en Configuración → General.

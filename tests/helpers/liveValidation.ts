@@ -90,7 +90,7 @@ export const internalUpload = (head: string) => ({
   scenario: internalUploadScenario.id,
   action:
     "Dispatch android-release.yml once on main for Android 0.2.0, move none, empty build and hand_upload false.",
-  destination: "Infinitary public GitHub Actions and Google Play internal testing",
+  destination: "HeyGM public GitHub Actions and Google Play internal testing",
   audience: "Repository artifact readers, Google Play and existing authorized internal testers",
   visibility: "others" as const,
   persistent: true,
@@ -125,7 +125,7 @@ export function internalUploadAsked(head: string, at = 1): LiveValidation {
  */
 export const environmentScopeScenario: ValidationScenario = {
   id: "environment-scope",
-  source: "Anything that needs my decision still needs to be done in Infinitary.",
+  source: "Anything that needs my decision still needs to be done in HeyGM.",
   importance: "required",
   action: "Create the intake-agents environment and read back its main-only branch policy.",
   expected: "The environment exists and admits only main.",

@@ -116,7 +116,7 @@ async function run(
   piece: number,
   cuts: readonly { cut: number; failing?: number }[],
 ) {
-  const dir = scratchDir("infinitary-journal-reads-");
+  const dir = scratchDir("heygm-journal-reads-");
   const journal = join(dir, "completions.sqlite");
   const name = (index: number) => join(dir, `transcript-${index}.jsonl`);
   const failingAt = new Map(cuts.map(({ failing }, index) => [name(index), failing]));

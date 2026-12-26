@@ -85,7 +85,7 @@ it("fails after its last try when every download arrives corrupt", async () => {
 // The daily fill (check-images.yml) and a request's sdk job install the packages once and keep them in the Actions cache;
 // no journeys job downloads them from Google (INF-16590, the captain's package_checks pick).
 it("restores the emulator action's packages from the cache before the action runs, whenever it runs", () => {
-  const { jobs } = loadYamlFile(".github/workflows/android.yml") as {
+  const { jobs } = loadYamlFile(".github/upstream-workflows/android.yml") as {
     jobs: { journeys: { needs: string[]; steps: Step[] }; sdk: { steps: Step[] } };
   };
   const steps = jobs.journeys.steps;
@@ -137,7 +137,7 @@ it("caches every folder the emulator packages install, and installs them with th
 });
 
 it("installs the same packages before the release launch check's emulator starts", () => {
-  const { jobs } = loadYamlFile(".github/workflows/android-release-launch.yml") as {
+  const { jobs } = loadYamlFile(".github/upstream-workflows/android-release-launch.yml") as {
     jobs: { launch: { steps: Step[] } };
   };
   const steps = jobs.launch.steps;

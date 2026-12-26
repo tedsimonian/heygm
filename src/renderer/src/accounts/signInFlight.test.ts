@@ -13,7 +13,7 @@ const cancel = vi.fn(async () => ({ ok: true as const }));
 
 beforeAll(() => {
   vi.stubGlobal("window", {
-    infinitary: {
+    heygm: {
       auth: {
         onNotice: (listener: (notice: AuthNotice) => void) => {
           noticeListeners.push(listener);

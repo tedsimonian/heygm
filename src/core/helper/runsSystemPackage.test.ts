@@ -8,10 +8,10 @@ import { runsSystemPackage } from "./update";
  * read from what joining recorded there (`readInstalled`).
  */
 
-const DATA_DIR = "/home/sam/.local/share/infinitary/work";
+const DATA_DIR = "/home/sam/.local/share/heygm/work";
 const SYSTEMD_UNIT = {
-  label: "infinitary-work.service",
-  file: "/home/sam/.config/systemd/user/infinitary-work.service",
+  label: "heygm-work.service",
+  file: "/home/sam/.config/systemd/user/heygm-work.service",
 };
 
 afterEach(() => {
@@ -34,7 +34,7 @@ describe("a computer's own copy, as its hello says", () => {
     expect(
       runsSystemPackage(
         { dataDir: DATA_DIR, background: null },
-        { service: SYSTEMD_UNIT, app: "/home/sam/.local/share/infinitary/Infinitary.AppImage" },
+        { service: SYSTEMD_UNIT, app: "/home/sam/.local/share/heygm/HeyGM.AppImage" },
       ),
     ).toBe(false);
   });
@@ -43,7 +43,7 @@ describe("a computer's own copy, as its hello says", () => {
     vi.spyOn(platform, "hostPlatform").mockReturnValue("darwin");
     expect(
       runsSystemPackage(
-        { dataDir: "/Users/sam/Library/Application Support/Infinitary/work", background: null },
+        { dataDir: "/Users/sam/Library/Application Support/HeyGM/work", background: null },
         { service: null, app: null },
       ),
     ).toBe(false);

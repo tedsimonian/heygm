@@ -661,7 +661,7 @@ describe("a task's own Runs on", () => {
     const home = at.home();
     const { repo } = await adoptHere(home.repos, project.home);
     const { repo: notes } = await home.repos.setup({ kind: "init", name: "notes" });
-    const personal = home.repos.ensurePersonal(scratchDir("infinitary-placed-personal-"));
+    const personal = home.repos.ensurePersonal(scratchDir("heygm-placed-personal-"));
     const refusal = (id: string, ask: string | null = at.deviceId) =>
       home.supervisor.placement.runsOnRefusal(id, ask)?.replace(recordOf(home, id).key, "KEY");
 

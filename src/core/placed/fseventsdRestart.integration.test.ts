@@ -20,7 +20,7 @@ const listSteps =
 const savesList = `printf '%s\\n' "$*" >> "$TRACE"; printf '%s\\n' '${clientList}'`;
 
 function operation(sample: string, after = "75G", nativeResult = false, log = savesList) {
-  const root = scratchDir("infinitary-fseventsd-command-");
+  const root = scratchDir("heygm-fseventsd-command-");
   const program = (name: string, script: string) => {
     const path = join(root, name);
     writeFileSync(path, `#!/bin/sh\n${script}\n`, { mode: 0o700 });

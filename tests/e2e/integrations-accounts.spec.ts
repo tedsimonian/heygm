@@ -51,7 +51,7 @@ test.afterEach(async () => {
 });
 
 test("Settings keeps offering Notion once it is connected, and a second asks for its name first", async () => {
-  const userDataDir = savedMcpHome("infinitary-accounts-notion-", [
+  const userDataDir = savedMcpHome("heygm-accounts-notion-", [
     savedMcpServer("mcp-notion", "Notion", NOTION_ADDRESS),
   ]);
   launched = await launchApp({ userDataDir });
@@ -75,11 +75,11 @@ test("Settings keeps offering Notion once it is connected, and a second asks for
 });
 
 test("the first mate's call by Slack's own name runs nothing while two workspaces are connected, and one by a connection's name asks on its card", async () => {
-  const userDataDir = savedMcpHome("infinitary-accounts-slack-", [
+  const userDataDir = savedMcpHome("heygm-accounts-slack-", [
     savedMcpServer("mcp-slack", "Slack", SLACK_MCP_ADDRESS),
     savedMcpServer("mcp-slack-harbour", "Slack Harbour", SLACK_MCP_ADDRESS),
   ]);
-  const notes = join(scratchDir("infinitary-accounts-notes-"), "notes.json");
+  const notes = join(scratchDir("heygm-accounts-notes-"), "notes.json");
   writeFileSync(notes, JSON.stringify({ notes: SAMPLE_NOTES }));
   // The program and its arguments as a person writes them, quoted where a folder has a space.
   const runs = `'${process.execPath}' '${STAND_IN}' stdio modern '${notes}'`;
@@ -91,7 +91,7 @@ test("the first mate's call by Slack's own name runs nothing while two workspace
   });
   const { page } = launched;
   for (const name of ["Notes", ACCOUNTS_NOTES_NAME])
-    await page.evaluate((server) => window.infinitary.integrations.addMcp(server), { name, runs });
+    await page.evaluate((server) => window.heygm.integrations.addMcp(server), { name, runs });
 
   const input = promptInput(page);
   await input.click();
@@ -111,8 +111,7 @@ test("the first mate's call by Slack's own name runs nothing while two workspace
     .poll(
       () =>
         page.evaluate(
-          async (wanted) =>
-            (await window.infinitary.cards.list()).some((card) => card.title === wanted),
+          async (wanted) => (await window.heygm.cards.list()).some((card) => card.title === wanted),
           title,
         ),
       { timeout: 60_000 },

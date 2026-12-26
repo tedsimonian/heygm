@@ -725,7 +725,7 @@ describe("CrewSupervisor", () => {
       tasks.updateFields(
         "captain-action",
         {
-          goal: "Prepare Infinitary for the App Store; ask the captain before signing or submission.",
+          goal: "Prepare HeyGM for the App Store; ask the captain before signing or submission.",
         },
         "host",
       );
@@ -785,8 +785,8 @@ describe("CrewSupervisor", () => {
         expect(tasks.get("captain-action")?.gate).toBeNull();
         const crew = specs.find((spec) => spec.taskId === "captain-action")!;
         const answer = await bindTool(EMIT_CARD_TOOL, crew).run({
-          title: "Infinitary needs your signing decision",
-          body: "<p>Infinitary needs your signing decision.</p><p>The approved plan reserves signing and submission for you; nothing has been signed or submitted.</p>",
+          title: "HeyGM needs your signing decision",
+          body: "<p>HeyGM needs your signing decision.</p><p>The approved plan reserves signing and submission for you; nothing has been signed or submitted.</p>",
           asking: true,
           actions: [
             { id: "review", label: "Review signing", default: true },
@@ -1734,7 +1734,7 @@ describe("CrewSupervisor: the card thread", () => {
   });
 
   it("names a dropped text file in the thread and the steer, beside its preview and pointer", async () => {
-    initOverflowDir(scratchDir("infinitary-overflow-"));
+    initOverflowDir(scratchDir("heygm-overflow-"));
     const crewmate = fakeCrewmate();
     const harness = setup(crewmate);
     const { card } = await withCard(harness);

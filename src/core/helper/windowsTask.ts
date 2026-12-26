@@ -12,7 +12,7 @@ import type { Launchctl, Launcher } from "./serviceLifecycle";
  * The command's start entry on Windows (docs/run.md, "On Windows"; INF-4243's
  * plan, piece 5): a task in this user's own Task Scheduler that runs
  * `<app> run` as them, in their signed-in session, and whose sign-in trigger
- * is on while Start at login is. `infinitary start-at-boot` and the window's
+ * is on while Start at login is. `heygm start-at-boot` and the window's
  * starter write the same task under the run's label (`runLabelOf`), as a
  * Mac's login agent and a Linux unit are one entry for both.
  *
@@ -130,7 +130,7 @@ export function runTaskXml(options: {
       ...(options.settings ? ["--settings", options.settings] : []),
       ...(options.agent ? ["--agent", options.agent] : []),
     ],
-    description: "Starts Infinitary with no window (docs/run.md).",
+    description: "Starts HeyGM with no window (docs/run.md).",
     again: false,
   });
 }
@@ -158,7 +158,7 @@ export function workTaskXml(options: { launcher: Launcher; account: string }): s
     account: options.account,
     atLogin: true,
     words: ["work", "run", "--background"],
-    description: "Runs Infinitary's work for its home (docs/helper.md).",
+    description: "Runs HeyGM's work for its home (docs/helper.md).",
     again: true,
   });
 }
@@ -386,11 +386,11 @@ export async function removeRunTask(
       );
   if (record === "there")
     throw new Error(
-      `Task Scheduler did not take Infinitary's task away, so it is still registered: ${out.output}`,
+      `Task Scheduler did not take HeyGM's task away, so it is still registered: ${out.output}`,
     );
   if (record === "unknown")
     throw new Error(
-      `Task Scheduler did not take Infinitary's task away, and could not say whether it is still registered: ${out.output}`,
+      `Task Scheduler did not take HeyGM's task away, and could not say whether it is still registered: ${out.output}`,
     );
   rmSync(options.file, { force: true });
   return was;
@@ -418,7 +418,7 @@ export function powerShellTaskLookup(
         encodedCommand(TASK_LOOKUP_SCRIPT),
       ],
       {
-        env: { ...windowsPowerShellEnv(hostEnv(), powershell), INFINITARY_TASK_LABEL: label },
+        env: { ...windowsPowerShellEnv(hostEnv(), powershell), HEYGM_TASK_LABEL: label },
         timeout: 15_000,
         windowsHide: true,
       },
@@ -446,7 +446,7 @@ try {
   exit 0
 }
 try {
-  [void]$root.GetTask($env:INFINITARY_TASK_LABEL)
+  [void]$root.GetTask($env:HEYGM_TASK_LABEL)
   'there'
 } catch {
   $e = $_.Exception

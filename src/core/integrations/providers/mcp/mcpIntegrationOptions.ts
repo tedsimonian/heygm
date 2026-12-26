@@ -35,13 +35,13 @@ export type McpIntegrationOptions = {
   ownAppPort?: number;
   /**
    * Where a server saved at Slack's address is reached instead: a stand-in
-   * Slack an unpackaged run names (`INFINITARY_SLACK_URL`). A packaged run
+   * Slack an unpackaged run names (`HEYGM_SLACK_URL`). A packaged run
    * names none and reaches Slack.
    */
   slackReach?: string;
   /**
    * Where a server saved at X's address is reached instead: a stand-in X an
-   * unpackaged run names (`INFINITARY_X_URL`). A packaged run names none and
+   * unpackaged run names (`HEYGM_X_URL`). A packaged run names none and
    * reaches X.
    */
   xReach?: string;

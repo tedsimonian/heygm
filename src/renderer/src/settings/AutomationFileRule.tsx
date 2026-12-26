@@ -58,7 +58,7 @@ export function FileRulePending({
     setBusy(true);
     setError(null);
     try {
-      onApplied(await window.infinitary.automation.apply(rule.id, pending.commit));
+      onApplied(await window.heygm.automation.apply(rule.id, pending.commit));
     } catch (caught) {
       setError(messageOf(caught));
     } finally {

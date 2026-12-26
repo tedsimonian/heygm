@@ -167,7 +167,7 @@ export function ReviewModelSplit({
     setOpen(true);
     setRead(null);
     const ask = ++asked.current;
-    const reviewModels = window.infinitary.cards.reviewModels;
+    const reviewModels = window.heygm.cards.reviewModels;
     if (!reviewModels) return;
     reviewModels(cardId, action.id)
       .then((answer) => {

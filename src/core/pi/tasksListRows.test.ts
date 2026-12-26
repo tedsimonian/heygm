@@ -17,15 +17,15 @@ const ANTIGRAVITY_KEPT_CHARACTERS = 9_800;
 function setup() {
   const db = openInMemoryDatabase();
   seedProject(db, {
-    id: "infinitary",
-    name: "infinitary",
-    path: "/fleet/infinitary",
+    id: "heygm",
+    name: "heygm",
+    path: "/fleet/heygm",
     delivery: "queue-pr",
     addedAt: 1,
   });
   const tasks = new TaskService({
     db,
-    repos: { get: (id) => (id === "infinitary" ? { delivery: "queue-pr" as const } : undefined) },
+    repos: { get: (id) => (id === "heygm" ? { delivery: "queue-pr" as const } : undefined) },
     now: () => 1_000,
   });
   // Shaped as the record holds an issue's build and its waiting task.
@@ -33,17 +33,17 @@ function setup() {
     const build = tasks.create({
       id: `build-${issue}`,
       title: `Build the fix for issue #${issue}`,
-      goal: `Fix what https://github.com/infinitary-labs/infinitary-apps/issues/${issue} reports.`,
+      goal: `Fix what https://github.com/tedsimonian/heygm/issues/${issue} reports.`,
       prompt: "p",
-      repoId: "infinitary",
+      repoId: "heygm",
       startPolicy: "on-request",
     });
     return tasks.create({
       id: `reply-${issue}`,
       title: `Reply and close issue #${issue} when shipped`,
-      goal: `Reply to and close https://github.com/infinitary-labs/infinitary-apps/issues/${issue} as docs/outside-intake.md, "When the work ends", says once its fix ships in a tagged release.`,
+      goal: `Reply to and close https://github.com/tedsimonian/heygm/issues/${issue} as docs/outside-intake.md, "When the work ends", says once its fix ships in a tagged release.`,
       prompt: "p",
-      repoId: "infinitary",
+      repoId: "heygm",
       startPolicy: "on-request",
       blockedBy: [build.id],
       shape: {
@@ -54,7 +54,7 @@ function setup() {
       },
     });
   };
-  const tool = createTasksQueryTool((input) => queryTasks(tasks, input, () => "infinitary"));
+  const tool = createTasksQueryTool((input) => queryTasks(tasks, input, () => "heygm"));
   return { db, tasks, waiting, tool };
 }
 
@@ -69,7 +69,7 @@ describe("the tasks tool's list of waiting tasks (INF-9156)", () => {
         title: "Outside intake round",
         goal: 'Draft replies; an issue with a waiting task is answered as docs/outside-intake.md, "When the work ends", says.',
         prompt: "p",
-        repoId: "infinitary",
+        repoId: "heygm",
       });
       const keys = (text: string) => [...text.matchAll(/"key": "([^"]+)"/g)].map((m) => m[1]);
       const only = (await tool.run({ status: "open", side_effect: true })).text;

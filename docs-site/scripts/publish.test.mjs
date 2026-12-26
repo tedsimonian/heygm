@@ -19,14 +19,14 @@ const ACCOUNT = "0f1e2d3c4b5a69788796a5b4c3d2e1f0";
 // GET /accounts/{account}/workers/domains), ids replaced.
 const zone = {
   id: "9a8b7c6d5e4f30211203f4e5d6c7b8a9",
-  name: "getinfinitary.com",
+  name: "heygm.invalid",
   status: "active",
-  account: { id: ACCOUNT, name: "Infinitary" },
+  account: { id: ACCOUNT, name: "HeyGM" },
 };
 const docsDomain = (service) => ({
   id: "e7a1c0d4b3f2e1d0c9b8a7f6e5d4c3b2",
   zone_id: zone.id,
-  zone_name: "getinfinitary.com",
+  zone_name: "heygm.invalid",
   hostname: HOSTNAME,
   service,
   environment: "production",
@@ -50,16 +50,16 @@ describe("the preflight", () => {
   });
 
   it("stops when a DNS record someone else made already answers for the address", () => {
-    const state = { zones: [zone], alwaysUseHttps: "on", domains: [], records: { CNAME: ["infinitary-labs.github.io"] } };
+    const state = { zones: [zone], alwaysUseHttps: "on", domains: [], records: { CNAME: ["tedsimonian.github.io"] } };
     assert.deepEqual(decide(state, { accountId: ACCOUNT }).conflicts, [
       `${HOSTNAME} already answers DNS (CNAME) and ${WORKER} does not own it`,
     ]);
   });
 
   it("stops when another Worker serves the address", () => {
-    const state = { zones: [zone], alwaysUseHttps: "on", domains: [docsDomain("infinitary-site")], records: workerAnswers };
+    const state = { zones: [zone], alwaysUseHttps: "on", domains: [docsDomain("heygm-site")], records: workerAnswers };
     assert.deepEqual(decide(state, { accountId: ACCOUNT }).conflicts, [
-      `${HOSTNAME} is attached to the Worker infinitary-site, not ${WORKER}`,
+      `${HOSTNAME} is attached to the Worker heygm-site, not ${WORKER}`,
       `${HOSTNAME} already answers DNS (A, AAAA) and ${WORKER} does not own it`,
     ]);
   });
@@ -67,10 +67,10 @@ describe("the preflight", () => {
   it("stops when the zone belongs to another account or is out of the key's reach", () => {
     const other = { ...zone, account: { id: "1".repeat(32), name: "Someone else" } };
     assert.deepEqual(decide({ zones: [other], domains: [], records: {} }, { accountId: ACCOUNT }).conflicts, [
-      "getinfinitary.com belongs to an account other than CLOUDFLARE_ACCOUNT_ID",
+      "heygm.invalid belongs to an account other than CLOUDFLARE_ACCOUNT_ID",
     ]);
     assert.deepEqual(decide({ zones: [], domains: [], records: {} }, { accountId: ACCOUNT }).conflicts, [
-      "the key reaches 0 zones named getinfinitary.com, not one",
+      "the key reaches 0 zones named heygm.invalid, not one",
     ]);
   });
 
@@ -78,7 +78,7 @@ describe("the preflight", () => {
   // zone's own setting; the Worker runs no code that could do it.
   it("stops when the zone leaves plain http unredirected", () => {
     assert.deepEqual(decide({ zones: [zone], alwaysUseHttps: "off", domains: [], records: {} }, { accountId: ACCOUNT }).conflicts, [
-      "getinfinitary.com's Always Use HTTPS is off, so plain http would not move to https",
+      "heygm.invalid's Always Use HTTPS is off, so plain http would not move to https",
     ]);
   });
 
@@ -113,7 +113,7 @@ describe("the preflight", () => {
     };
     const get = createClient({ token, accountId: ACCOUNT, fetchImpl });
     const refusal = await readState(get, { accountId: ACCOUNT, resolver: { resolve4: async () => [] } }).catch((e) => e);
-    assert.match(refusal.message, /HTTP 403\. The key lacks the permission for GET \/zones\?name=getinfinitary\.com/);
+    assert.match(refusal.message, /HTTP 403\. The key lacks the permission for GET \/zones\?name=heygm\.invalid/);
     assert.equal(asked[0].init.headers.Authorization, `Bearer ${token}`);
     assert.ok(!asked[0].url.includes(token));
 
@@ -141,7 +141,7 @@ describe("the preflight", () => {
 // the address 0.1 s after the upload, before its DNS record existed, and the
 // resolver kept that "no such name" for the zone's negative time of 30
 // minutes, so every try failed while the site already served. The name
-// servers and answers are getinfinitary.com's own, as dig read them.
+// servers and answers are heygm.invalid's own, as dig read them.
 describe("the wait for a new address", () => {
   const NAME_SERVERS = {
     "amy.ns.cloudflare.com": ["173.245.58.101", "172.64.32.101", "108.162.192.101"],
@@ -197,16 +197,16 @@ describe("the wait for a new address", () => {
     assert.ok(stopped instanceof WaitError);
     assert.equal(
       stopped.message,
-      `${HOSTNAME} still has no address at getinfinitary.com's name servers after 600 s: 0 of 6 answer, 6 say no such name.`,
+      `${HOSTNAME} still has no address at heygm.invalid's name servers after 600 s: 0 of 6 answer, 6 say no such name.`,
     );
   });
 });
 
 // Answers recorded from Cloudflare's own local runtime serving this Worker and
-// the built site (fixtures/served.json); plain http is getinfinitary.com's
+// the built site (fixtures/served.json); plain http is heygm.invalid's
 // own answer, its address moved to the docs host.
 const served = JSON.parse(await readFile(new URL("fixtures/served.json", import.meta.url), "utf8"));
-const ORIGIN = "https://docs.getinfinitary.com";
+const ORIGIN = "https://docs.heygm.invalid";
 
 const built = { home: served["/"].body, inner: served["/install/"].body, notFound: served["/no-such-page/"].body };
 
@@ -293,7 +293,7 @@ describe("the live checks", () => {
 // no workers.dev copy, preview addresses, logs or metrics, read as the
 // publish tool itself reads the config.
 describe("the Worker's config", () => {
-  it("publishes infinitary-docs only at docs.getinfinitary.com, with nothing else switched on", async () => {
+  it("publishes heygm-docs only at docs.heygm.invalid, with nothing else switched on", async () => {
     const { unstable_readConfig } = await import("wrangler");
     const config = unstable_readConfig({ config: fileURLToPath(new URL("../wrangler.jsonc", import.meta.url)) });
     assert.equal(config.name, WORKER);

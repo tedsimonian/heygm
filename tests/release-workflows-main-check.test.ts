@@ -27,14 +27,14 @@ vi.setConfig({ testTimeout: 10_000 });
 describe("local packaging identity (electron-builder.dev.yml)", () => {
   // INF-2267: keep these smoke-workflow assertions separate from the native bundle checks.
   it("checks the dev bundle's git the way the release gate does", () => {
-    expect(read(".github/workflows/verify.yml")).toContain(
-      'scripts/check-bundled-git.sh "dist/mac-universal/Infinitary Dev.app"',
+    expect(read(".github/upstream-workflows/verify.yml")).toContain(
+      'scripts/check-bundled-git.sh "dist/mac-universal/HeyGM Dev.app"',
     );
   });
 
   it("checks the dev bundle's separate data folder in the package smoke", () => {
-    expect(read(".github/workflows/verify.yml")).toContain(
-      'scripts/check-user-data-dir.sh "dist/mac-universal/Infinitary Dev.app" infinitary-dev',
+    expect(read(".github/upstream-workflows/verify.yml")).toContain(
+      'scripts/check-user-data-dir.sh "dist/mac-universal/HeyGM Dev.app" heygm-dev',
     );
   });
 
@@ -45,12 +45,14 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
    * how it went.
    */
   it("starts the built app to run work, on the dev bundle and on the signed app", () => {
-    expect(read(".github/workflows/verify.yml")).toContain(
-      'scripts/check-helper.sh "dist/mac-universal/Infinitary Dev.app"',
+    expect(read(".github/upstream-workflows/verify.yml")).toContain(
+      'scripts/check-helper.sh "dist/mac-universal/HeyGM Dev.app"',
     );
     // Each workflow's summary names the stage by its step id.
-    expect(read(".github/workflows/verify.yml")).toContain(`helper=\${{ steps.helper.outcome }}`);
-    const release = read(".github/workflows/release.yml");
+    expect(read(".github/upstream-workflows/verify.yml")).toContain(
+      `helper=\${{ steps.helper.outcome }}`,
+    );
+    const release = read(".github/upstream-workflows/release.yml");
     expect(release).toContain('scripts/check-helper.sh "dist/mac-universal/$APP_NAME"');
     expect(release).toContain(`work-mode=\${{ steps.work-mode.outcome }}`);
   });
@@ -62,7 +64,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
    * this overlay exists for.
    */
   it("makes the macOS package smoke really sign, then check what it signed", () => {
-    const verify = read(".github/workflows/verify.yml");
+    const verify = read(".github/upstream-workflows/verify.yml");
     expect(verify).toContain("--config electron-builder.dev.yml");
     expect(verify).toContain('CSC_FOR_PULL_REQUEST: "true"');
     expect(verify).toContain("pnpm codesign:verify");
@@ -77,10 +79,10 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
    * is the one workflow that starts the full check on a push, tested below.
    */
   it("keeps the full macOS work out of PR CI and off any schedule", () => {
-    const ci = read(".github/workflows/ci.yml");
+    const ci = read(".github/upstream-workflows/ci.yml");
     expect(ci).not.toMatch(/macos|MAC_RUNNER|test:e2e|electron-builder/);
 
-    const verify = read(".github/workflows/verify.yml");
+    const verify = read(".github/upstream-workflows/verify.yml");
     expect(verify).toContain("workflow_call:");
     expect(verify).toContain("workflow_dispatch:");
     expect(verify).not.toMatch(/^\s*(schedule|pull_request|push):/m);
@@ -108,7 +110,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       "runs-on"?: string;
       steps?: Step[];
     };
-    const main = loadYamlFile(".github/workflows/main.yml") as {
+    const main = loadYamlFile(".github/upstream-workflows/main.yml") as {
       on: Record<string, { branches?: string[] } | null>;
       concurrency: { group: string; "cancel-in-progress": boolean };
       jobs: Record<string, Call>;
@@ -142,9 +144,9 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     // INF-2441: the startup fixtures run once per main check, never on a push of their own.
     // INF-2465: the alpha wait comes first, and every check waits for it.
     expect(calls.sort()).toEqual([
-      "./.github/workflows/alpha-wait.yml",
-      "./.github/workflows/linux-startup.yml",
-      "./.github/workflows/verify.yml",
+      "./.github/upstream-workflows/alpha-wait.yml",
+      "./.github/upstream-workflows/linux-startup.yml",
+      "./.github/upstream-workflows/verify.yml",
     ]);
     const verify = Object.values(main.jobs).find((job) => job.uses?.endsWith("verify.yml"));
     // The pushed version, with the checks part and only the tagged journeys on the Mac.
@@ -159,12 +161,12 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     // The phone release calls the phone check at its resolved source and runs
     // every part on every device before a TestFlight upload (INF-2582 direction A,
     // the captain's "A: wait once and trim the soak").
-    const phone = loadYamlFile(".github/workflows/phone.yml") as {
+    const phone = loadYamlFile(".github/upstream-workflows/phone.yml") as {
       on: Record<string, unknown>;
       jobs: Record<string, { if?: string; steps: Step[] }>;
     };
     expect(Object.keys(phone.on)).toContain("workflow_call");
-    const phoneRelease = loadYamlFile(".github/workflows/ios-release.yml") as {
+    const phoneRelease = loadYamlFile(".github/upstream-workflows/ios-release.yml") as {
       jobs: Record<
         string,
         {
@@ -224,7 +226,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     expect(JSON.parse(workflowString(gate?.env?.PHONE_PLAN ?? "", chosen))).toEqual(
       released.matrix.passes,
     );
-    expect(workflowString(gate?.env?.INFINITARY_PHONE_STOP_EARLY ?? "", chosen)).toBe("0");
+    expect(workflowString(gate?.env?.HEYGM_PHONE_STOP_EARLY ?? "", chosen)).toBe("0");
   });
 
   /**
@@ -262,7 +264,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
 
     // The stop's own script: a summary naming the pull request, then it
     // cancels its own run and never lets the job succeed.
-    const main = loadYamlFile(".github/workflows/main.yml") as {
+    const main = loadYamlFile(".github/upstream-workflows/main.yml") as {
       jobs: Record<string, { steps: Step[] }>;
     };
     const step = main.jobs.outside?.steps[0];
@@ -331,7 +333,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       "aff06d7cca82",
       false,
       [
-        "ios/Infinitary/InfinitaryTests/PhoneShellTests.swift",
+        "ios/HeyGM/HeyGMTests/PhoneShellTests.swift",
         "release-notes/changes/phone-tab-strip-frames-test.json",
       ],
     ],
@@ -350,14 +352,14 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     [
       "the docs site with its workflow",
       true,
-      [".github/workflows/docs-site.yml", "docs-site/package.json"],
+      [".github/upstream-workflows/docs-site.yml", "docs-site/package.json"],
     ],
     [
       "7f11512f6b38",
       false,
       [
         "docs/ios.md",
-        "ios/Infinitary/InfinitaryApp/PhoneWorkspace.swift",
+        "ios/HeyGM/HeyGMApp/PhoneWorkspace.swift",
         "release-notes/changes/ipad-rotation-settles.json",
       ],
     ],
@@ -393,11 +395,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
         "tests/e2e/main-thread-freeze.spec.ts",
       ],
     ],
-    [
-      "the shared font notice alone",
-      true,
-      ["ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt"],
-    ],
+    ["the shared font notice alone", true, ["ios/HeyGM/HeyGMApp/Fonts/Font-licenses.txt"]],
     // The generated contract follows the code, so it is not a doc.
     [
       "a9895d006, its contract and doc files alone",
@@ -405,7 +403,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       ["docs/contract.json", "docs/inbox.md", "release-notes/changes/crew-responses.json"],
     ],
   ] as const)("main's check for merge %s runs: %s", (_merge, runs, files) => {
-    const main = loadYamlFile(".github/workflows/main.yml") as {
+    const main = loadYamlFile(".github/upstream-workflows/main.yml") as {
       on: { push: { paths: string[] } };
     };
     const selected = (file: string) =>
@@ -428,7 +426,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
 // green mark and the alpha read a confirmed group as passed.
 describe("main's confirm of a failed Linux test group", () => {
   type GroupStep = Step & { shell?: string; "continue-on-error"?: boolean | string };
-  const verify = loadYamlFile(".github/workflows/verify.yml") as {
+  const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as {
     jobs: Record<string, { steps: GroupStep[] }>;
   };
   const steps = verify.jobs["linux-tests"]?.steps ?? [];
@@ -437,7 +435,7 @@ describe("main's confirm of a failed Linux test group", () => {
   const confirm = steps.find((step) => step.name === "Confirm the failed test files, three rounds");
   const callWith = (file: string, job: string) =>
     ((
-      loadYamlFile(`.github/workflows/${file}`) as {
+      loadYamlFile(`.github/upstream-workflows/${file}`) as {
         jobs: Record<string, { with?: Record<string, unknown> }>;
       }
     ).jobs[job]?.with ?? {}) as Record<string, unknown>;
@@ -528,7 +526,7 @@ describe("main's confirm of a failed Linux test group", () => {
 // so a full check such as main check #108's says why it ran.
 describe("main's sort saying why", () => {
   it("writes its reason to the run's summary and a notice", async () => {
-    const main = loadYamlFile(".github/workflows/main.yml") as {
+    const main = loadYamlFile(".github/upstream-workflows/main.yml") as {
       jobs: Record<string, { steps: Step[] }>;
     };
     const sort = main.jobs.sort?.steps.find((step) => step.id === "sort");
@@ -585,7 +583,7 @@ describe("main's sort saying why", () => {
 // wait out GitHub errors for up to 10 minutes": main run 117's sort read
 // "Server Error" once and ran the full check, and its alpha every journey.
 describe("main's sort waiting out GitHub not answering", () => {
-  const main = loadYamlFile(".github/workflows/main.yml") as {
+  const main = loadYamlFile(".github/upstream-workflows/main.yml") as {
     jobs: Record<string, { steps: Step[] }>;
   };
   const script = String(main.jobs.sort?.steps.find((step) => step.id === "sort")?.with?.script);
@@ -594,7 +592,7 @@ describe("main's sort waiting out GitHub not answering", () => {
       status: 502,
       request: {
         method: "GET",
-        url: "https://api.github.com/repos/infinitary-labs/infinitary-apps/commits/d20501875f7fe1b4f3439e20e1453fae4cd3a74c/pulls",
+        url: "https://api.github.com/repos/tedsimonian/heygm/commits/d20501875f7fe1b4f3439e20e1453fae4cd3a74c/pulls",
       },
     });
   // A task's own pull request merged straight to main: no batch, so the
@@ -603,8 +601,8 @@ describe("main's sort waiting out GitHub not answering", () => {
     {
       number: 512,
       merge_commit_sha: "d20501875f7fe1b4f3439e20e1453fae4cd3a74c",
-      head: { ref: "inf/fix-footer", repo: { full_name: "infinitary-labs/infinitary-apps" } },
-      base: { ref: "main", repo: { full_name: "infinitary-labs/infinitary-apps" } },
+      head: { ref: "inf/fix-footer", repo: { full_name: "tedsimonian/heygm" } },
+      base: { ref: "main", repo: { full_name: "tedsimonian/heygm" } },
     },
   ];
 
@@ -644,7 +642,7 @@ describe("main's sort waiting out GitHub not answering", () => {
     const context = {
       eventName: "push",
       sha: "d20501875f7fe1b4f3439e20e1453fae4cd3a74c",
-      repo: { owner: "infinitary-labs", repo: "infinitary-apps" },
+      repo: { owner: "tedsimonian", repo: "heygm-apps" },
     };
     const run = githubScript(script, ["require", "github", "context", "core", "process"])(
       createRequire(import.meta.url),
@@ -678,7 +676,7 @@ describe("main's sort waiting out GitHub not answering", () => {
     // Asked at 0s and every 30s through 600s.
     expect(sorted.asked).toBe(21);
     expect(sorted.notices).toEqual([
-      "The push could not be sorted, so the full check runs: GitHub still gave HTTP 502 for GET https://api.github.com/repos/infinitary-labs/infinitary-apps/commits/d20501875f7fe1b4f3439e20e1453fae4cd3a74c/pulls after 600s of waiting; it is not answering.",
+      "The push could not be sorted, so the full check runs: GitHub still gave HTTP 502 for GET https://api.github.com/repos/tedsimonian/heygm/commits/d20501875f7fe1b4f3439e20e1453fae4cd3a74c/pulls after 600s of waiting; it is not answering.",
     ]);
     expect(sorted.outputs.kind).toBe("full");
   });
@@ -702,10 +700,10 @@ describe("main's check of a push a batch partly covered", () => {
     };
     main: { sha: string };
   };
-  const main = loadYamlFile(".github/workflows/main.yml") as {
+  const main = loadYamlFile(".github/upstream-workflows/main.yml") as {
     jobs: Record<string, { steps: Step[] }>;
   };
-  const repository = { full_name: "infinitary-labs/infinitary-apps" };
+  const repository = { full_name: "tedsimonian/heygm" };
 
   /** The sort step as github-script runs it on main check 130's push, reading GitHub's recorded answers. */
   async function sortPush() {
@@ -760,7 +758,7 @@ describe("main's check of a push a batch partly covered", () => {
     const context = {
       eventName: "push",
       sha: batch.main.sha,
-      repo: { owner: "infinitary-labs", repo: "infinitary-apps" },
+      repo: { owner: "tedsimonian", repo: "heygm-apps" },
     };
     await githubScript(script, ["require", "github", "context", "core", "process"])(
       createRequire(import.meta.url),
@@ -821,7 +819,7 @@ describe("main's check of a push a batch partly covered", () => {
       "Main push · Desktop checks / Main push · Browser tests (Linux)",
       "Main push · Start the alpha cut",
     ]);
-    const verify = loadYamlFile(".github/workflows/main.yml") as {
+    const verify = loadYamlFile(".github/upstream-workflows/main.yml") as {
       jobs: Record<string, { with?: Record<string, unknown> }>;
     };
     expect(workflowValue(String(verify.jobs.verify?.with?.confirm_in_group), {})).toBe(true);

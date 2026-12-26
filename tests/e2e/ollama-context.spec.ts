@@ -51,8 +51,8 @@ test("selecting a base Ollama model creates a hidden alias and serves a visible 
   const app = await launchApp({
     modelsJson: mockProviderOverrideModelsJson,
     env: {
-      INFINITARY_LOCAL_ORCHESTRATOR_URL: url,
-      INFINITARY_LOCAL_ORCHESTRATOR_MODEL: "fixture",
+      HEYGM_LOCAL_ORCHESTRATOR_URL: url,
+      HEYGM_LOCAL_ORCHESTRATOR_MODEL: "fixture",
     },
   });
   try {
@@ -125,8 +125,8 @@ test("Retry replays the ask, and a successful operation ends on its answer card"
   const app = await launchApp({
     modelsJson: mockProviderOverrideModelsJson,
     env: {
-      INFINITARY_LOCAL_ORCHESTRATOR_URL: `http://127.0.0.1:${model.port}/v1`,
-      INFINITARY_LOCAL_ORCHESTRATOR_MODEL: "fixture",
+      HEYGM_LOCAL_ORCHESTRATOR_URL: `http://127.0.0.1:${model.port}/v1`,
+      HEYGM_LOCAL_ORCHESTRATOR_MODEL: "fixture",
     },
   });
   try {
@@ -198,8 +198,8 @@ for (const mode of [
     const app = await launchApp({
       modelsJson: mockProviderOverrideModelsJson,
       env: {
-        INFINITARY_LOCAL_ORCHESTRATOR_URL: `http://127.0.0.1:${model.port}/v1`,
-        INFINITARY_LOCAL_ORCHESTRATOR_MODEL: "fixture",
+        HEYGM_LOCAL_ORCHESTRATOR_URL: `http://127.0.0.1:${model.port}/v1`,
+        HEYGM_LOCAL_ORCHESTRATOR_MODEL: "fixture",
       },
     });
     try {

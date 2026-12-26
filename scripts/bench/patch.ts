@@ -20,7 +20,7 @@ import { git } from "./pool.ts";
  */
 export function worktreePatch(worktree: string, base: string): Buffer {
   const cwd = resolve(worktree);
-  const scratch = mkdtempSync(join(tmpdir(), "infinitary-bench-index-"));
+  const scratch = mkdtempSync(join(tmpdir(), "heygm-bench-index-"));
   try {
     const index = join(scratch, "index");
     const own = resolve(cwd, git(cwd, ["rev-parse", "--git-path", "index"]).trim());

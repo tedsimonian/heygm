@@ -9,14 +9,14 @@ import {
   type FreezeLine,
   freezeIncidentSchema,
   freezeWake,
-  infinitaryProject,
+  heygmProject,
 } from "./freezeRecorder";
 import { FreezeTally, type VersionSummary } from "./freezeTally";
 import { isFreezeRecorderEnabled } from "./watchdog";
 
 // INF-2066: the captain's answer on INF-2061's first mate question, "activate
 // it only in alpha builds, and offer a fix task only if the canonical
-// infinitary github repo is a project in the project list".
+// heygm github repo is a project in the project list".
 
 /** INF-2059's freeze as the recorder names it (INF-2061's lab reading). */
 const OPEN_MESSAGES: FreezeLine = {
@@ -50,7 +50,7 @@ describe("whether a build runs the freeze recorder", () => {
       isFreezeRecorderEnabled({
         packaged: false,
         version: "0.1.30",
-        env: { INFINITARY_FREEZE_RECORDER: "1" },
+        env: { HEYGM_FREEZE_RECORDER: "1" },
       }),
     ).toBe(true);
   });
@@ -58,39 +58,39 @@ describe("whether a build runs the freeze recorder", () => {
 
 describe("the project a freeze's fix goes to", () => {
   it("defaults to the release build's active source", () => {
-    const own = project("infinitary", `https://github.com/${releaseConfig.repository}`);
-    expect(infinitaryProject([project("meter", "https://github.com/acme/meter"), own])).toBe(own);
+    const own = project("heygm", `https://github.com/${releaseConfig.repository}`);
+    expect(heygmProject([project("meter", "https://github.com/acme/meter"), own])).toBe(own);
   });
 
   it.each([
-    ["infinitary", "infinitary-apps"],
-    ["infinitary-apps", "infinitary"],
+    ["heygm", "heygm-apps"],
+    ["heygm-apps", "heygm"],
   ])("matches %s over %s when it is the active release source", (active, inactive) => {
-    const other = project("other", `https://github.com/infinitary-labs/${inactive}`);
-    const own = project("inf", `git@github.com:Infinitary-Labs/${active}.git`);
-    const repository = `infinitary-labs/${active}`;
-    expect(infinitaryProject([other, own], repository)).toBe(own);
-    expect(infinitaryProject([other], repository)).toBeUndefined();
+    const other = project("other", `https://github.com/tedsimonian/${inactive}`);
+    const own = project("inf", `git@github.com:HeyGM-Labs/${active}.git`);
+    const repository = `tedsimonian/${active}`;
+    expect(heygmProject([other, own], repository)).toBe(own);
+    expect(heygmProject([other], repository)).toBeUndefined();
   });
 
   it("is none when no project lives there, such as a fork or a project kept on this Mac", () => {
     expect(
-      infinitaryProject([
-        project("fork", "https://github.com/someone/infinitary"),
+      heygmProject([
+        project("fork", "https://github.com/someone/heygm"),
         project("local", null),
-        project("tap", "https://github.com/infinitary-labs/homebrew-tap"),
+        project("tap", "https://github.com/tedsimonian/homebrew-tap"),
       ]),
     ).toBeUndefined();
   });
 });
 
 describe("the first mate's wake about a version's freezes", () => {
-  const own = { id: "infinitary", name: "infinitary" };
+  const own = { id: "heygm", name: "heygm" };
   const VERSION = "0.6.2-alpha.44";
 
   /** A version's summary from the tally, as the next version's first start takes it (INF-3044). */
   async function summaryOf(lines: FreezeIncident[], version = VERSION): Promise<VersionSummary> {
-    const path = join(scratchDir("infinitary-freeze-wake-"), "freeze-tally.json");
+    const path = join(scratchDir("heygm-freeze-wake-"), "freeze-tally.json");
     const old = new FreezeTally(path, version);
     old.startRun();
     old.ran(10 * 60_000);
@@ -119,7 +119,7 @@ describe("the first mate's wake about a version's freezes", () => {
     );
     expect(text).toContain("2. 2 stalls, 240 ms in all, 220 ms processor time, longest 120 ms");
     expect(text).toContain("The longest stopped it for 1020 ms at 2026-10-31T07:12:04.512Z");
-    expect(text).toContain('project "infinitary" (repo_id infinitary)');
+    expect(text).toContain('project "heygm" (repo_id heygm)');
     expect(text).toContain("offer that fix task on a decision card");
     expect(text).not.toContain("marked waited");
   });

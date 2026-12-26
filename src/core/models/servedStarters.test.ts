@@ -179,7 +179,7 @@ describe("the served starter list", () => {
 });
 
 // Intent: INF-12506's finding 1, which the captain chose to build: "the Codex
-// client version Infinitary asks as comes with the served starter list
+// client version HeyGM asks as comes with the served starter list
 // (shipped value as fallback, never lower)", so a new Codex model reaches
 // every install without a release.
 describe("the served Codex client version", () => {

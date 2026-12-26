@@ -13,4 +13,4 @@ No other sentence changes; the line grows by about 25 tokens.
 
 The one altered served sentence, marked:
 
-- Kept, meaning unchanged and widened: "… google for Gmail, Calendar, Drive, Docs and Sheets, inbox for the Infinitary command, … at Slack's or X's setup, or at the MCP form filled in. The sign-in is always theirs." now reads "… google for Gmail, Calendar, Drive, Docs and Sheets, discord for a bot of the captain's own, inbox for the Infinitary command, … at Slack's, X's or Discord's setup, or at the MCP form filled in. The sign-in and a bot's token are always theirs."
+- Kept, meaning unchanged and widened: "… google for Gmail, Calendar, Drive, Docs and Sheets, inbox for the HeyGM command, … at Slack's or X's setup, or at the MCP form filled in. The sign-in is always theirs." now reads "… google for Gmail, Calendar, Drive, Docs and Sheets, discord for a bot of the captain's own, inbox for the HeyGM command, … at Slack's, X's or Discord's setup, or at the MCP form filled in. The sign-in and a bot's token are always theirs."

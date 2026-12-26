@@ -23,7 +23,7 @@ import { isDesktopPath } from "./desktop-build.ts";
  */
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const WORKFLOW = ".github/workflows/windows.yml";
+const WORKFLOW = ".github/upstream-workflows/windows.yml";
 
 export type Kind = "update" | "installer";
 

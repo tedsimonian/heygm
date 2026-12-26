@@ -49,9 +49,9 @@ export function firstRunHintOnThisComputer(key: DictationKey = DICTATION_KEY): R
  */
 export async function voiceSettled(page: Page): Promise<void> {
   await page.evaluate(async () => {
-    await window.infinitary.settings.getDictation();
-    await window.infinitary.voice.status();
-    const { where } = await window.infinitary.voice.recognizer();
+    await window.heygm.settings.getDictation();
+    await window.heygm.voice.status();
+    const { where } = await window.heygm.voice.recognizer();
     const gpu = (navigator as Navigator & { gpu?: { requestAdapter?: () => Promise<unknown> } })
       .gpu;
     if (where === "window") await gpu?.requestAdapter?.();

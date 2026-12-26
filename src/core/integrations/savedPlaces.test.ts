@@ -91,7 +91,7 @@ describe("yeses saved with forge place facts read as before", () => {
   });
 
   it("reads a place-approvals.json written before the change, and keeps a new place in the same shape", () => {
-    const dir = scratchDir("infinitary-saved-places-");
+    const dir = scratchDir("heygm-saved-places-");
     const saved = {
       [SAVED_CHANGES.connection]: {
         write: [

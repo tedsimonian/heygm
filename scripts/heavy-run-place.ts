@@ -313,11 +313,11 @@ const SELF_PLACING_COMMAND: Record<Exclude<HeavyRunKind, "phone" | "journeys">, 
 };
 
 /**
- * Set beside INFINITARY_LOAD_HOLD when a self-placing run passes its hold on to
+ * Set beside HEYGM_LOAD_HOLD when a self-placing run passes its hold on to
  * its own child commands, so a child riding it knows its parent already took
  * the place and only an outside wrapper's hold draws the wrapped line.
  */
-export const PASSED_HOLD_ENV = "INFINITARY_HEAVY_RUN_PASSED_HOLD";
+export const PASSED_HOLD_ENV = "HEYGM_HEAVY_RUN_PASSED_HOLD";
 
 /**
  * Set on the program a self-placing run starts as its own hold's payload: the
@@ -325,11 +325,11 @@ export const PASSED_HOLD_ENV = "INFINITARY_HEAVY_RUN_PASSED_HOLD";
  * knows the hold around it is its own and runs its work there, where the line
  * measures it, instead of beside a hold that keeps only a place-keeping program.
  */
-export const OWN_HOLD_ENV = "INFINITARY_HEAVY_RUN_OWN_HOLD";
+export const OWN_HOLD_ENV = "HEYGM_HEAVY_RUN_OWN_HOLD";
 
 /** True in the program a self-placing run started as its own hold's payload, which already said what it found before it waited. */
 export function ownHoldPayload(env: NodeJS.ProcessEnv = process.env): boolean {
-  return Boolean(env[OWN_HOLD_ENV] && env.INFINITARY_LOAD_HOLD && env[PASSED_HOLD_ENV] !== env.INFINITARY_LOAD_HOLD);
+  return Boolean(env[OWN_HOLD_ENV] && env.HEYGM_LOAD_HOLD && env[PASSED_HOLD_ENV] !== env.HEYGM_LOAD_HOLD);
 }
 
 /** This script started again with the same Node options and arguments: the payload of its own hold. */
@@ -339,7 +339,7 @@ export function thisRun(): string[] {
 
 /** The environment a self-placing run gives its child commands to ride its hold. */
 export function passHold(hold: string): NodeJS.ProcessEnv {
-  return { INFINITARY_LOAD_HOLD: hold, [PASSED_HOLD_ENV]: hold };
+  return { HEYGM_LOAD_HOLD: hold, [PASSED_HOLD_ENV]: hold };
 }
 
 export const heavyRunWords = {
@@ -399,9 +399,9 @@ function lineAnswers(command: string, env: NodeJS.ProcessEnv): Promise<boolean> 
     const child = spawn(command, [], {
       env: {
         ...env,
-        INFINITARY_SHELL_CAP_MS: "",
+        HEYGM_SHELL_CAP_MS: "",
         FM3000_SHELL_CAP_MS: "", // the older name still reads as this limit
-        INFINITARY_SHELL_ID: "",
+        HEYGM_SHELL_ID: "",
       },
       stdio: "ignore",
     });
@@ -422,7 +422,7 @@ function takeLine(
   // Inside a run the caller already declared, the hold stays in that run's
   // group, where the app checks the outer declaration covers this one and a
   // cancel of that run stops the whole group.
-  const detached = !env.INFINITARY_LOAD_HOLD;
+  const detached = !env.HEYGM_LOAD_HOLD;
   const child = spawn(
     "/bin/sh",
     ["-c", SUPERVISE, "sh", command, "run", "--processors", `${processors}`, "--memory-mib", `${memoryMib}`, "--", "/bin/sh", HOLD, ...(detached ? [`${process.pid}`] : [])],
@@ -504,7 +504,7 @@ function ownHoldNeeds(kind: HeavyRunKind, env: NodeJS.ProcessEnv): HeavyRunNeeds
 /** Whether a run in this shell would ask the line for a place of its own: no borrowed place, CI, hold around
  * it or own hold, and the load command on its path. The line may still not answer (`takeHeavyRunPlace`). */
 export function mayAskLine(env: NodeJS.ProcessEnv = process.env): boolean {
-  return !env.BORROWED_PLACE && !env.CI && !env.INFINITARY_LOAD_HOLD && !env[OWN_HOLD_ENV] && onPath(env) !== undefined;
+  return !env.BORROWED_PLACE && !env.CI && !env.HEYGM_LOAD_HOLD && !env[OWN_HOLD_ENV] && onPath(env) !== undefined;
 }
 
 /** Waits for a place for a local heavy run and holds it until close() or this
@@ -540,18 +540,18 @@ export async function takeHeavyRunPlace(
     // asks for its own place rather than take this hold for its own.
     delete env[OWN_HOLD_ENV];
     log(heavyRunWords.admitted(kind, own));
-    return { close() {}, hold: env.INFINITARY_LOAD_HOLD, needs: own };
+    return { close() {}, hold: env.HEYGM_LOAD_HOLD, needs: own };
   }
   // Local repo check/test runs ride an already-held load place without asking again,
   // including child processes spawned under a sidecar hold from an outer repo script.
   // Phone and journey gates still verify against the line when nested.
-  if (env.INFINITARY_LOAD_HOLD && kind !== "phone" && kind !== "journeys") {
+  if (env.HEYGM_LOAD_HOLD && kind !== "phone" && kind !== "journeys") {
     log(
-      env[PASSED_HOLD_ENV] === env.INFINITARY_LOAD_HOLD
-        ? heavyRunWords.held(env.INFINITARY_LOAD_HOLD)
+      env[PASSED_HOLD_ENV] === env.HEYGM_LOAD_HOLD
+        ? heavyRunWords.held(env.HEYGM_LOAD_HOLD)
         : heavyRunWords.wrapped(kind, options.needs),
     );
-    return { close() {}, hold: env.INFINITARY_LOAD_HOLD };
+    return { close() {}, hold: env.HEYGM_LOAD_HOLD };
   }
   const command = onPath(env);
   if (command && (await lineAnswers(command, env))) {

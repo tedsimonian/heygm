@@ -7,6 +7,6 @@ import { startUnitLoadClock } from "../../helpers/budgets";
 // throughout, from before its first test, so its counter grows with the
 // worker's own time; every other run's stands still. Listed before
 // waitWindow.ts, in order, so the clock waitWindow.ts finds started is this one.
-const stalled = process.env.INFINITARY_FROZEN_WORK_DISK_STALLED === "1";
+const stalled = process.env.HEYGM_FROZEN_WORK_DISK_STALLED === "1";
 
 startUnitLoadClock(stalled ? () => performance.now() * 1000 : () => 0);

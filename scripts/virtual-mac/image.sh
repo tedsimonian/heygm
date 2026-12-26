@@ -7,7 +7,7 @@
 # (provision.sh does the inside). The placement service clones it for each
 # job and brings its own GitHub runner, so the image holds none.
 #
-# usage: scripts/virtual-mac/image.sh [name]       (default: infinitary-lane)
+# usage: scripts/virtual-mac/image.sh [name]       (default: heygm-lane)
 #
 # TART names tart (default: tart on PATH); tart keeps the image under its own
 # TART_HOME (default ~/.tart). The base is Cirrus Labs' image of the Xcode
@@ -23,11 +23,11 @@
 # the base every time, so a fix lands here and in no image by hand.
 set -euo pipefail
 
-NAME="${1:-infinitary-lane}"
+NAME="${1:-heygm-lane}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 # shellcheck source=scripts/virtual-mac/borrow.sh
 source "$ROOT/scripts/virtual-mac/borrow.sh"
-borrow_virtual_mac "Infinitary image" "$@"
+borrow_virtual_mac "HeyGM image" "$@"
 PIN="$ROOT/scripts/phone-pin.json"
 PIN_XCODE="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["xcode"])' "$PIN")"
 # Every device's iOS simulator build, each once, separated by spaces.

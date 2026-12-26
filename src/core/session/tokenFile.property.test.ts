@@ -15,7 +15,7 @@ const SYSTEMS = [
   { rules: win32, roots: ["C:\\", "d:\\", "\\\\nas\\share\\", "C:\\Users\\pat\\"] },
   { rules: posix, roots: ["/", "/Users/pat/", "/home/pat/"] },
 ] as const;
-const FOLDERS = ["AppData", "Application Support", "infinitary-dev", "工作", "a.b", "sessions"];
+const FOLDERS = ["AppData", "Application Support", "heygm-dev", "工作", "a.b", "sessions"];
 const NAME_PARTS = ["2026-12-12T16-00-00-000Z", "_", "0b5c", "é", " ", ".", "jsonl", "C"];
 
 /** A small seeded generator (mulberry32), so every run tries the same cases. */

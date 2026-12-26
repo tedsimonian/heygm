@@ -35,9 +35,9 @@ describe("check:quick's phone generators", () => {
   });
 
   it("generates a file again when its output was edited by hand", () => {
-    expect(
-      phoneGenerators(["ios/Infinitary/InfinitaryApp/SettingsWords.generated.js"], modules),
-    ).toContain("generate-phone-settings");
+    expect(phoneGenerators(["ios/HeyGM/HeyGMApp/SettingsWords.generated.js"], modules)).toContain(
+      "generate-phone-settings",
+    );
   });
 });
 

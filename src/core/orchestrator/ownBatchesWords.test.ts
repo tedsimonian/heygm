@@ -146,7 +146,7 @@ describe("the captain's words to a crewmate whose change is in its batch, wired 
     ]);
     await declare(at, approvals, mark, "none");
     await at.pass();
-    expect(merges(at)).toEqual([`putIn infinitary-batch/3fa9c1d2 ${version} rebase`]);
+    expect(merges(at)).toEqual([`putIn heygm-batch/3fa9c1d2 ${version} rebase`]);
     expect(at.record().receipts.map((receipt) => receipt.taskId)).toEqual([PARSER.id, EXPORT.id]);
   });
 

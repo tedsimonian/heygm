@@ -21,8 +21,8 @@ const HOMEBREW_AND_NVM = [
   "/sbin",
 ];
 
-function settingsFile(text: string, name = "infinitary.json"): { dir: string; file: string } {
-  const dir = scratchDir("infinitary-run-settings-");
+function settingsFile(text: string, name = "heygm.json"): { dir: string; file: string } {
+  const dir = scratchDir("heygm-run-settings-");
   const file = join(dir, name);
   writeFileSync(file, text);
   return { dir, file };
@@ -40,7 +40,7 @@ describe("a run's settings file", () => {
 
   it("finds a file named from where the command ran, and names it in full", () => {
     const { dir, file } = settingsFile(JSON.stringify({ path: ["/home/fm/.local/bin"] }));
-    expect(readRunSettings("infinitary.json", dir)).toMatchObject({ ok: true, file });
+    expect(readRunSettings("heygm.json", dir)).toMatchObject({ ok: true, file });
     expect(readRunSettings("missing.json", dir)).toEqual({
       ok: false,
       file: join(dir, "missing.json"),
@@ -66,7 +66,7 @@ describe("a run's settings file", () => {
     expect(reasons).toEqual({
       "not JSON": expect.stringMatching(/^it is not JSON \(.+\)$/),
       "a list": 'it must hold one object, such as { "path": ["/usr/bin", "/bin"] }',
-      "a misspelled setting": 'it holds a setting Infinitary does not know, "paths"',
+      "a misspelled setting": 'it holds a setting HeyGM does not know, "paths"',
       "no path": 'it names no "path"',
       "one string": '"path" must be a list of folders',
       "a folder from home":
@@ -77,9 +77,9 @@ describe("a run's settings file", () => {
   });
 
   it("says a folder is not a file", () => {
-    const dir = scratchDir("infinitary-run-settings-");
-    mkdirSync(join(dir, "infinitary.json"));
-    expect(readRunSettings(join(dir, "infinitary.json"))).toMatchObject({
+    const dir = scratchDir("heygm-run-settings-");
+    mkdirSync(join(dir, "heygm.json"));
+    expect(readRunSettings(join(dir, "heygm.json"))).toMatchObject({
       ok: false,
       reason: "it is a folder, not a file",
     });

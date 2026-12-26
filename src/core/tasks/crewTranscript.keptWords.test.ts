@@ -49,7 +49,7 @@ const said = (session: string, seconds: number, text: string): Line => ({
 });
 const typedLine = (words: string): TypedWake => ({ facts: { kind: "crewmate-tab-line", words } });
 
-const root = scratchDir("infinitary-kept-words-");
+const root = scratchDir("heygm-kept-words-");
 const db = freshDatabase();
 afterAll(() => db.close());
 let clock = T0;

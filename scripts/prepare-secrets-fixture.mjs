@@ -19,8 +19,8 @@ const original = yaml.load(readFileSync(join(root, "electron-builder.yml"), "utf
 const entitlements = resolve(root, original.mac.entitlements);
 const config = {
   ...original,
-  appId: "com.getinfinitary.infinitary.secrets-check",
-  productName: "Infinitary Secrets Check",
+  appId: "com.heygm.heygm.secrets-check",
+  productName: "HeyGM Secrets Check",
   directories: { ...original.directories, output: join(output, "unsigned"), buildResources: resolve(root, original.directories.buildResources) },
   npmRebuild: false,
   forceCodeSigning: false,
@@ -50,7 +50,7 @@ await build({ entryPoints: [join(root, "tests/fixtures/native-secrets/entry.ts")
   build.onLoad({ filter: /.*/, namespace: "frame-pins" }, () => ({ contents: `export const FRAME_LIB_PINS=Object.freeze(${JSON.stringify(pins)})`, loader: "js" }));
   build.onResolve({ filter: /\?asset$/ }, args => ({ path: resolve(args.resolveDir, args.path.slice(0, -6)), namespace: "native-asset" }));
   build.onLoad({ filter: /.*/, namespace: "native-asset" }, args => ({ contents: `import {fileURLToPath} from 'node:url'; export default fileURLToPath(new URL(${JSON.stringify("./secrets-fixture-assets/native/" + args.path.split("/").at(-1))},import.meta.url));`, loader: "js" }));
-} }], define: { __FM_CONTRACT_REVISIONS__: JSON.stringify(files("src/core/prompts/contract-revisions")), __INF_CONTRACT_CHANGES__: JSON.stringify(files("src/shared/contract-changes")), __INF_SECRET_FIXTURE_ROOT__: JSON.stringify(fixture), __INF_SECRET_FIXTURE_EVIDENCE__: JSON.stringify(evidence), "process.env.INFINITARY_BUILD_UMAMI_HOST": '""', "process.env.INFINITARY_BUILD_UMAMI_WEBSITE_ID": '""' } });
+} }], define: { __FM_CONTRACT_REVISIONS__: JSON.stringify(files("src/core/prompts/contract-revisions")), __INF_CONTRACT_CHANGES__: JSON.stringify(files("src/shared/contract-changes")), __INF_SECRET_FIXTURE_ROOT__: JSON.stringify(fixture), __INF_SECRET_FIXTURE_EVIDENCE__: JSON.stringify(evidence), "process.env.HEYGM_BUILD_UMAMI_HOST": '""', "process.env.HEYGM_BUILD_UMAMI_WEBSITE_ID": '""' } });
 // The fixture's explicit unlock uses the current private child lifecycle, with a
 // compiled-in disposable store. It never searches the person's saved passwords.
 await build({ entryPoints: [join(root, "tests/fixtures/native-secrets/unlockMain.ts")], bundle: true, packages: "external", platform: "node", format: "esm", target: "node24", tsconfig: join(root, "tsconfig.node.json"), outfile: join(generated, "secrets-unlock.mjs"), define: { __INF_SECRET_FIXTURE_ROOT__: JSON.stringify(fixture) } });

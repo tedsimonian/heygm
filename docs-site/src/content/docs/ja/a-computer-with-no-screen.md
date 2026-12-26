@@ -1,22 +1,22 @@
 ---
 title: 画面のないコンピューター
-description: 誰も前に座らない Linux サーバーなどのコンピューターでコマンドから Infinitary を起動して一等航海士をそこに置き、Mac、Linux コンピューター、Windows PC から操作します。
+description: 誰も前に座らない Linux サーバーなどのコンピューターでコマンドから HeyGM を起動して一等航海士をそこに置き、Mac、Linux コンピューター、Windows PC から操作します。
 ---
 
 一等航海士は、レンタルしている Linux サーバーや自宅に置いた Linux サーバーなど、誰も前に座らないコンピューターにいることもできます。
-そこでは、Infinitary はコマンドで起動され、ウインドウなしで動きます。
+そこでは、HeyGM はコマンドで起動され、ウインドウなしで動きます。
 一等航海士は、Mac、Linux コンピューター、Windows PC などの別のコンピューターから操作します。
 
 画面のないコンピューターで 4 つの手順を行い、そのあともう一方のコンピューターで 2 つの手順を行います。
 
-1. そこに Infinitary をインストールします。
+1. そこに HeyGM をインストールします。
 2. コマンドで起動します。
 3. もう一方のコンピューターからの接続を許可します。
 4. リンクを作ります。
-5. もう一方のコンピューターの Infinitary にリンクを貼り付けます。
+5. もう一方のコンピューターの HeyGM にリンクを貼り付けます。
 6. もう一方のコンピューターからサブスクリプションを接続します。
 
-このセットアップは、Infinitary に任せることもできます。
+このセットアップは、HeyGM に任せることもできます。
 もう一方のコンピューターでの初回起動時に **別のコンピューター** を選び、画面のないコンピューターに SSH で接続するときのアドレス（例：`you@vps`）を入力します。
 [別のコンピューターで準備する](/ja/first-launch/#set-it-up-on-another-computer)を参照してください。
 このページでは、同じセットアップをコマンドを使って手作業で行います。
@@ -24,46 +24,46 @@ description: 誰も前に座らない Linux サーバーなどのコンピュー
 ## 必要なもの {#what-you-need}
 
 - **x64 または ARM64 プロセッサーと systemd を備えた Linux コンピューター**（Ubuntu や Fedora など）。
-  Ubuntu 24.04 または 26.04 と Fedora では、Infinitary がそこで必要とするほかのものはすべてパッケージに含まれています。
+  Ubuntu 24.04 または 26.04 と Fedora では、HeyGM がそこで必要とするほかのものはすべてパッケージに含まれています。
 - **そのコンピューターの、root ではない通常のアカウント。**
   以下の各手順では、SSH でそのアカウントにログインします。
 - **両方のコンピューターがつながっているネットワーク。**
-  Infinitary はコンピューターをインターネットに公開しないため、同じローカルネットワークにない場合は、Tailscale などの同じプライベートネットワークに両方のコンピューターを入れてください。
-- **まだ設定していない、もう一方のコンピューターの Infinitary。**
+  HeyGM はコンピューターをインターネットに公開しないため、同じローカルネットワークにない場合は、Tailscale などの同じプライベートネットワークに両方のコンピューターを入れてください。
+- **まだ設定していない、もう一方のコンピューターの HeyGM。**
   一等航海士には、その初回起動時に参加します。
   そこですでに一等航海士を設定している場合は、[もう一方のコンピューターにすでに一等航海士がいる場合](#if-your-other-computer-already-has-a-first-mate)を参照してください。
 - **AI のサブスクリプション。**
   最後に、もう一方のコンピューターからサインインします。
   別のコンピューターの「設定」→「インテリジェンス」から Claude Code をインストールできます。
 
-## 1. Infinitary をインストールする {#1-install-infinitary}
+## 1. HeyGM をインストールする {#1-install-heygm}
 
-[ダウンロードページ](https://getinfinitary.com/downloads/#linux)で、そのコンピューターのシステム用パッケージのリンクをコピーします。
+[ダウンロードページ](https://heygm.invalid/downloads/#linux)で、そのコンピューターのシステム用パッケージのリンクをコピーします。
 次に、画面のないコンピューターでそれをダウンロードしてインストールします。
 Ubuntu の場合：
 
 ```sh
 curl -LO <the link you copied>
-sudo apt install ./infinitary-*.deb
+sudo apt install ./heygm-*.deb
 ```
 
-Fedora では、同じように `sudo dnf install ./infinitary-*.rpm` で .rpm をインストールします。
-パッケージは、Infinitary がそこで動くのに必要な git と Xvfb もインストールします。
+Fedora では、同じように `sudo dnf install ./heygm-*.rpm` で .rpm をインストールします。
+パッケージは、HeyGM がそこで動くのに必要な git と Xvfb もインストールします。
 
 そのほかの x64 または ARM64 の Linux システムでは、AppImage をダウンロードし、`chmod +x` で実行を許可します。
 git、Xvfb、FUSE 2 がインストールされている必要があり、GTK 3 など、デスクトップにはあってもサーバーには入っていないことが多いライブラリも必要です。
-このページで `infinitary` と書かれているところでは、代わりに AppImage ファイルのパスを入力します。
+このページで `heygm` と書かれているところでは、代わりに AppImage ファイルのパスを入力します。
 
 ## 2. 起動する {#2-start-it}
 
 一等航海士を動かすアカウントで、次を実行します。
 
 ```sh
-infinitary start-at-boot
+heygm start-at-boot
 ```
 
-Infinitary はウインドウなしですぐに起動し、そのアカウントがログインするたびにも起動します。
-Infinitary が書き出す内容をどこで読めるかは、コマンドが表示します。
+HeyGM はウインドウなしですぐに起動し、そのアカウントがログインするたびにも起動します。
+HeyGM が書き出す内容をどこで読めるかは、コマンドが表示します。
 
 ログアウトしたあとも動かし続け、コンピューターの起動時にも起動するように、管理者が 1 回だけ実行する行をコマンドが表示することもあります。
 
@@ -74,14 +74,14 @@ sudo loginctl enable-linger <your account>
 接続後もログイン前の起動に許可が必要な場合は、**設定 → デバイス** にもこのコマンドが表示されます。
 **SSH で実行** を選ぶと、自分の SSH 鍵を使ってウインドウから実行できます。
 
-Infinitary が動いているかどうかは、`infinitary status` で確認できます。
+HeyGM が動いているかどうかは、`heygm status` で確認できます。
 
-Infinitary が Xvfb が必要だと表示した場合は、システムのソフトウェアで Xvfb をインストールしてから、もう一度コマンドを実行します。
-このユーザーには systemd がないと表示された場合は、`infinitary help run` にほかの起動方法が一覧表示されます。
+HeyGM が Xvfb が必要だと表示した場合は、システムのソフトウェアで Xvfb をインストールしてから、もう一度コマンドを実行します。
+このユーザーには systemd がないと表示された場合は、`heygm help run` にほかの起動方法が一覧表示されます。
 
 ## 3. もう一方のコンピューターからの接続を許可する {#3-let-your-other-computer-in}
 
-もう一方のコンピューターは、ポート 47623 で Infinitary に接続します。
+もう一方のコンピューターは、ポート 47623 で HeyGM に接続します。
 そのコンピューターでファイアウォールがオンになっている場合は、このポートを 1 回だけ許可します。
 Ubuntu のように ufw を使う場合：
 
@@ -98,27 +98,27 @@ sudo firewall-cmd --permanent --add-port=47623/tcp && sudo firewall-cmd --reload
 ## 4. リンクを作る {#4-make-a-link}
 
 ```sh
-infinitary link
+heygm link
 ```
 
-リンクが、「Paste this link into Infinitary on your other computer, at its first launch.」という言葉と一緒に表示されます。
+リンクが、「Paste this link into HeyGM on your other computer, at its first launch.」という言葉と一緒に表示されます。
 リンクは 1 回だけ、10 分間使えます。
 新しいリンクが必要なときは、もう一度コマンドを実行します。
 
 ## 5. もう一方のコンピューターから参加する {#5-join-from-your-other-computer}
 
-1. もう一方のコンピューターで、Infinitary を初めて開きます。
+1. もう一方のコンピューターで、HeyGM を初めて開きます。
    一等航海士が、どこに住めばよいかを尋ねます。
 2. **すでに動いているもの** を選びます。
 3. **リンクを貼り付ける** を選び、リンクを貼り付けて **続ける** を押します。
-4. Infinitary が、そこから一等航海士を操作するかどうかを 1 回だけ尋ねます。
+4. HeyGM が、そこから一等航海士を操作するかどうかを 1 回だけ尋ねます。
    **ここから操作する** を押します。
 
 これで、もう一方のコンピューターに一等航海士が表示されます。
 カード、タスク、会話は、画面のないコンピューターに残ります。
 
 リンクの代わりに、同じく **すでに動いているもの** の下にある **アドレスで参加** を選び、そのコンピューターに SSH でログインするときのアドレス（例：`you@vps`）を入力することもできます。
-すると Infinitary が、そこで動いている Infinitary に自分でリンクを求めます。
+すると HeyGM が、そこで動いている HeyGM に自分でリンクを求めます。
 Windows PC はパスワードを尋ねないため、Windows PC から参加する場合は、そのコンピューターがあなたの SSH キーを受け入れるようになっている必要があります。
 
 ## 6. サブスクリプションを接続する {#6-connect-a-subscription}
@@ -145,26 +145,26 @@ Windows PC はパスワードを尋ねないため、Windows PC から参加す�
 ## アップデートする {#update-it}
 
 手順 1 と同じ方法で新しいパッケージをインストールします。
-そこで動いている Infinitary が新しいバージョンに気づき、停止してから、新しいバージョンで自動的に起動し直します。
+そこで動いている HeyGM が新しいバージョンに気づき、停止してから、新しいバージョンで自動的に起動し直します。
 
 Ubuntu または Fedora のパッケージのパスワードなしでのアップデートを許可するには、一等航海士のコンピュータのアップデート行でコマンドの横の **SSH で実行** を選びます。
 アカウント、アドレス、コマンドを確認し、管理者パスワードを入力して **コマンドを実行** を選びます。
 そのコンピュータで次のコマンドを一度実行する方法もあります：
 
 ```sh
-sudo /opt/infinitary/resources/updater/infinitary-allow-updates on
+sudo /opt/heygm/resources/updater/heygm-allow-updates on
 ```
 
-`infinitary help run` にも同じ行が表示されます。
+`heygm help run` にも同じ行が表示されます。
 そのあとは、そのコンピューターの **更新** を押すと、そこでは何も求められずに新しいバージョンがインストールされ、追加したコンピューターは自動でアップデートされます。
 
 ## 停止する {#stop-it}
 
 ```sh
-infinitary start-at-boot --off
+heygm start-at-boot --off
 ```
 
-これで、そこで動いている Infinitary が停止し、再び起動しなくなります。
+これで、そこで動いている HeyGM が停止し、再び起動しなくなります。
 一等航海士の保存済みの作業は、そのコンピューターに残ります。
 
 ## うまくいかないとき {#when-something-goes-wrong}
@@ -175,13 +175,13 @@ GNOME Keyring なら、別のコンピューターからでもカードにキー
 KWallet または KeePassXC の場合は、Linux コンピューター本体で保管場所のロックを解除してください。
 シークレットが開くと、すべてのウィンドウからカードが消えます。
 
-- **`infinitary link` で「Infinitary is not running here, as this user.」と表示される。**
+- **`heygm link` で「HeyGM is not running here, as this user.」と表示される。**
   手順 2 のとおりに同じアカウントで起動してから、もう一度リンクを作ります。
-- **「Infinitary here controls your first mate on another computer.」と表示される。**
+- **「HeyGM here controls your first mate on another computer.」と表示される。**
   そのコンピューターはすでに別の一等航海士に参加しています。代わりに、その一等航海士がいるコンピューターでリンクを作ります。
 - **もう一方のコンピューターから、リンクのアドレスに接続できない。**
   手順 3 のとおりに、両方のコンピューターが同じプライベートネットワークにあること、ポート 47623 が許可されていることを確認します。
-- **Infinitary が停止したが、理由がわからない。**
-  `infinitary status` で前回停止した理由がわかります。それ以外のことは、`infinitary start-at-boot` が示したログでわかります。
+- **HeyGM が停止したが、理由がわからない。**
+  `heygm status` で前回停止した理由がわかります。それ以外のことは、`heygm start-at-boot` が示したログでわかります。
 
 [ほかのコンピューター](/ja/your-other-computers/)、[トラブルシューティング](/ja/troubleshooting/)も参照してください。

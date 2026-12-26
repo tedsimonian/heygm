@@ -130,7 +130,7 @@ describe("a closed task's leftover programs", () => {
     const taskFolder = join(paths.crewmatesDir, taskId);
     const temp = join(taskFolder, TEMP_DIR_NAME);
     mkdirSync(temp, { recursive: true });
-    const elsewhere = scratchDir("infinitary-leftover-elsewhere-");
+    const elsewhere = scratchDir("heygm-leftover-elsewhere-");
     const pids: number[] = [];
     try {
       // A program that holds a log in the temporary folder and works there.
@@ -180,7 +180,7 @@ describe("a closed task's leftover programs", () => {
    * running before the task started, are never this task's leftovers.
    */
   it("leaves a program another open task owns and one that predates the task", async () => {
-    const root = scratchDir("infinitary-leftover-guards-");
+    const root = scratchDir("heygm-leftover-guards-");
     const crewmatesDir = join(root, "crewmates");
     const temp = join(crewmatesDir, "task-closed", TEMP_DIR_NAME);
     mkdirSync(temp, { recursive: true });
@@ -235,7 +235,7 @@ describe("a closed task's leftover programs", () => {
    * home sent and the tasks still open there.
    */
   it("leaves the same programs on a computer that runs work", async () => {
-    const root = scratchDir("infinitary-leftover-placed-");
+    const root = scratchDir("heygm-leftover-placed-");
     const tasks = new PlacedTasks(join(root, "work"), join(root, "worktrees"));
     const closed = tasks.ensure("task-closed");
     tasks.ensure("task-open");
@@ -265,7 +265,7 @@ describe("a closed task's leftover programs", () => {
    * a computer that runs work.
    */
   it("ends what holds a carried-on task's folders and hands its stops on", async () => {
-    const root = scratchDir("infinitary-leftover-carried-");
+    const root = scratchDir("heygm-leftover-carried-");
     const pids: number[] = [];
     const STOP = { label: "scratch machine", command: "tart stop inf-scratch" };
     try {
@@ -355,7 +355,7 @@ describe("a closed task's leftover programs", () => {
    * swept there, not here.
    */
   it("runs stops handed to a successor that then ran on another computer", async () => {
-    const root = scratchDir("infinitary-leftover-moved-");
+    const root = scratchDir("heygm-leftover-moved-");
     const crewmatesDir = join(root, "crewmates");
     const marker = join(root, "machine-stopped");
     const records = new Map<string, TaskRecord>([
@@ -471,11 +471,11 @@ describe("what a close leaves, and a look clearing it", () => {
    * the stop and the program, checking the program's start time first.
    */
   it("keeps a failed stop and a survivor, lists them, and clears them through the app", async () => {
-    const root = scratchDir("infinitary-left-behind-");
+    const root = scratchDir("heygm-left-behind-");
     const tasks = new PlacedTasks(join(root, "work"), join(root, "worktrees"));
     const folders = tasks.ensure("task-closed");
     tasks.writeState("task-closed", { ...tasks.state("task-closed"), closed: true });
-    const elsewhere = scratchDir("infinitary-left-behind-elsewhere-");
+    const elsewhere = scratchDir("heygm-left-behind-elsewhere-");
     const pids: number[] = [];
     try {
       // A machine its stop ends only once the machine is ready: at the close it is not, so the stop fails.
@@ -593,7 +593,7 @@ describe("a job the captain asked to keep", () => {
    * folder ends; the home records the job and the line names it.
    */
   it("keeps the program in its kept folder past a merged close, and ends the other", async () => {
-    const root = scratchDir("infinitary-kept-merged-");
+    const root = scratchDir("heygm-kept-merged-");
     const crewmatesDir = join(root, "crewmates");
     const taskFolder = join(crewmatesDir, "task-merged");
     const temp = join(taskFolder, TEMP_DIR_NAME);
@@ -688,7 +688,7 @@ describe("a job the captain asked to keep", () => {
    * the close (the review of INF-4387).
    */
   it("removes a kept job at a discard, after the stops, and keeps a failed remove", async () => {
-    const root = scratchDir("infinitary-kept-discarded-");
+    const root = scratchDir("heygm-kept-discarded-");
     const crewmatesDir = join(root, "crewmates");
     const taskFolder = join(crewmatesDir, "task-discarded");
     mkdirSync(join(taskFolder, TEMP_DIR_NAME), { recursive: true });
@@ -791,7 +791,7 @@ describe("a job the captain asked to keep", () => {
    * crewmate's shell recorded the keep from.
    */
   it("runs a relative remove in the kept folder at a discard, as Kept running's Remove does", async () => {
-    const root = realpathSync(scratchDir("infinitary-kept-folder-"));
+    const root = realpathSync(scratchDir("heygm-kept-folder-"));
     const where = join(root, "where.log");
     const copies: string[] = [];
     /** A nightly backup kept from a shell in the task's working copy, which holds a file of the same name. */
@@ -885,7 +885,7 @@ describe("a job the captain asked to keep", () => {
    * recorded before the stop names this computer's jobs under its new entry.
    */
   it("answers every begun sweep settled only once the job it kept is recorded", async () => {
-    const root = scratchDir("infinitary-kept-settled-");
+    const root = scratchDir("heygm-kept-settled-");
     const crewmatesDir = join(root, "crewmates");
     taskStopsCommand(join(crewmatesDir, "task-merged"), Date.now).keep({
       label: "nightly photo backup",

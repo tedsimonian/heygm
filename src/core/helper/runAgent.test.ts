@@ -52,10 +52,10 @@ import {
  */
 
 const LAUNCHER = {
-  executable: "/Applications/Infinitary.app/Contents/MacOS/Infinitary",
+  executable: "/Applications/HeyGM.app/Contents/MacOS/HeyGM",
   args: [],
 };
-const LABEL = "com.infinitary.app.dev.run";
+const LABEL = "com.heygm.app.dev.run";
 
 /** How the service manager answers a stop: refused while it still holds the job, or the job already gone. */
 type StopAnswer = "refused" | "gone" | "unreadable" | "restarting";
@@ -195,17 +195,17 @@ function mac(
   answers: { bootstrap?: boolean; session?: boolean; stop?: StopAnswer; job?: number } = {},
 ) {
   const asked: string[][] = [];
-  const dataDir = scratchDir("infinitary-run-agent-data-");
+  const dataDir = scratchDir("heygm-run-agent-data-");
   const programs = programTable(asked, () => dataDir);
   const context: RunAgentContext = {
     processes: programs.processes,
     label: LABEL,
     dataDir,
-    homeDir: scratchDir("infinitary-run-agent-home-"),
+    homeDir: scratchDir("heygm-run-agent-home-"),
     uid: 502,
     unitsDir: "/nowhere",
     launcher: LAUNCHER,
-    env: { INFINITARY_USER_DATA_DIR: "/tmp/a & b" },
+    env: { HEYGM_USER_DATA_DIR: "/tmp/a & b" },
     launchctl: async (args) => {
       asked.push([...args]);
       if (args[0] === "bootstrap" && answers.bootstrap === false)
@@ -234,17 +234,17 @@ function mac(
 
 function linux(answers: { session?: boolean; stop?: StopAnswer; job?: number } = {}) {
   const asked: string[][] = [];
-  const unitsDir = join(scratchDir("infinitary-run-agent-config-"), "systemd", "user");
-  const dataDir = scratchDir("infinitary-run-agent-data-");
+  const unitsDir = join(scratchDir("heygm-run-agent-config-"), "systemd", "user");
+  const dataDir = scratchDir("heygm-run-agent-data-");
   const programs = programTable(asked, () => dataDir);
   const context: RunAgentContext = {
     processes: programs.processes,
     label: LABEL,
     dataDir,
-    homeDir: scratchDir("infinitary-run-agent-home-"),
+    homeDir: scratchDir("heygm-run-agent-home-"),
     uid: 1000,
     unitsDir,
-    launcher: { executable: "/usr/bin/infinitary", args: [] },
+    launcher: { executable: "/usr/bin/heygm", args: [] },
     env: {},
     configHome: "/nowhere",
     runtime: () => "systemd",
@@ -320,7 +320,7 @@ describe("the command the window starts, on a Mac", () => {
     const settings = "/Users/kai/run & co.json";
     const log = "/Users/kai/Library/Logs/run <1>.log";
     const moved = {
-      executable: "/Users/kai/Old Infinitary.app/Contents/MacOS/Infinitary",
+      executable: "/Users/kai/Old HeyGM.app/Contents/MacOS/HeyGM",
       args: [],
     };
     mkdirSync(dirname(file), { recursive: true });
@@ -630,7 +630,7 @@ describe("the command the window starts, on Linux", () => {
       ["--user", "restart", LABEL],
     ]);
     const text = readFileSync(unit, "utf8");
-    expect(text).toContain(`ExecStart="/usr/bin/infinitary" "--ozone-platform=x11" "run"`);
+    expect(text).toContain(`ExecStart="/usr/bin/heygm" "--ozone-platform=x11" "run"`);
     expect(text).toContain("Restart=on-failure");
     expect(runAgentAtLogin(context)).toBe(false);
     setRunAgentAtLogin(context, true);
@@ -647,7 +647,7 @@ describe("the command the window starts, on Linux", () => {
     const { context, unit } = linux();
     const settings = "/home/kai/run 100%.json";
     mkdirSync(dirname(unit), { recursive: true });
-    const moved = { executable: "/home/kai/Infinitary-1.2.AppImage", args: [] };
+    const moved = { executable: "/home/kai/HeyGM-1.2.AppImage", args: [] };
     writeFileSync(unit, bootUnit({ launcher: moved, settings, env: {} }));
     await startRunAgent(context);
     const current = bootUnit({
@@ -663,7 +663,7 @@ describe("the command the window starts, on Linux", () => {
   it("writes the unit again when its settings are another run's", async () => {
     const { context, unit } = linux();
     mkdirSync(dirname(unit), { recursive: true });
-    const other = { INFINITARY_USER_DATA_DIR: "/tmp/another-run" };
+    const other = { HEYGM_USER_DATA_DIR: "/tmp/another-run" };
     writeFileSync(unit, bootUnit({ launcher: context.launcher, env: other }));
     await startRunAgent(context);
     expect(readFileSync(unit, "utf8")).toBe(
@@ -671,7 +671,7 @@ describe("the command the window starts, on Linux", () => {
     );
   });
 
-  // A user's report on Infinitary 0.8.0 under niri, reproduced on a real niri session by INF-4321:
+  // A user's report on HeyGM 0.8.0 under niri, reproduced on a real niri session by INF-4321:
   // niri puts XDG_SESSION_TYPE=wayland into the user's systemd, Electron picks Wayland from it,
   // finds no display and ends, and systemd starts it again every ten seconds. Chromium chooses
   // before the app's code runs, so the unit's command names X11, the run's own display, and the
@@ -682,15 +682,15 @@ describe("the command the window starts, on Linux", () => {
     writeFileSync(
       unit,
       [
-        '# Infinitary started at boot for this user (docs/run.md, "Starting at boot").',
+        '# HeyGM started at boot for this user (docs/run.md, "Starting at boot").',
         "[Unit]",
-        "Description=Infinitary",
+        "Description=HeyGM",
         "StartLimitIntervalSec=0",
         "",
         "[Service]",
         "Type=simple",
         "UnsetEnvironment=WAYLAND_DISPLAY",
-        'ExecStart="/usr/bin/infinitary" "run"',
+        'ExecStart="/usr/bin/heygm" "run"',
         "Restart=on-failure",
         "RestartSec=10",
         "RestartPreventExitStatus=78",
@@ -707,7 +707,7 @@ describe("the command the window starts, on Linux", () => {
     expect(text).toBe(
       bootUnit({ launcher: context.launcher, env: runAgentEnv(context.label, context.env) }),
     );
-    expect(execStart(text)).toEqual(["/usr/bin/infinitary", "--ozone-platform=x11", "run"]);
+    expect(execStart(text)).toEqual(["/usr/bin/heygm", "--ozone-platform=x11", "run"]);
   });
 
   // The captain's answer on the review of the window-first launch: a window checks the service
@@ -822,15 +822,15 @@ describe("the command the window starts, on Linux", () => {
 
 function windows(answers: { create?: boolean; remove?: boolean } = {}) {
   const asked: string[][] = [];
-  const dataDir = scratchDir("infinitary-run-agent-data-");
+  const dataDir = scratchDir("heygm-run-agent-data-");
   const programs = programTable(asked, () => dataDir);
   const context: RunAgentContext = {
     label: LABEL,
     dataDir,
-    homeDir: scratchDir("infinitary-run-agent-home-"),
+    homeDir: scratchDir("heygm-run-agent-home-"),
     uid: -1,
     unitsDir: "/nowhere",
-    launcher: { executable: "C:\\Program Files\\Infinitary\\Infinitary.exe", args: [] },
+    launcher: { executable: "C:\\Program Files\\HeyGM\\HeyGM.exe", args: [] },
     env: {},
     account: "DESKTOP-7Q2\\ada",
     processes: programs.processes,
@@ -964,7 +964,7 @@ describe("the command the window starts, on Windows", () => {
     const { context } = windows();
     const file = runTaskFile(context.dataDir);
     const settings = "C:\\Users\\Ada Lovelace\\run settings.json";
-    const moved = { executable: "D:\\Old\\Infinitary.exe", args: [] };
+    const moved = { executable: "D:\\Old\\HeyGM.exe", args: [] };
     const xml = runTaskXml({ launcher: moved, account: "ada", atLogin: true, settings });
     await registerRunTask(async () => ({ ok: true, output: "" }), { label: LABEL, file, xml });
     await startRunAgent(context);

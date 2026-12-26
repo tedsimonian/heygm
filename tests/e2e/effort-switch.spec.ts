@@ -43,7 +43,7 @@ test.afterEach(async () => {
 });
 
 function project(): string {
-  const root = scratchDir("infinitary-e2e-effort-");
+  const root = scratchDir("heygm-e2e-effort-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -59,7 +59,7 @@ function project(): string {
 /** One xAI key and one reasoning model, so the session serves the effort it was asked for. */
 async function launch(): Promise<LaunchedApp> {
   process.env.PI_OFFLINE = "1";
-  const dir = scratchDir("infinitary-e2e-effort-home-");
+  const dir = scratchDir("heygm-e2e-effort-home-");
   seedAccountStore(dir, "xai", "acct_crew");
   seedAccountAuth(dir, "xai", "acct_crew", { xai: { type: "api_key", key: "disposable-key" } });
   seedAccountRegistry(dir, [
@@ -94,7 +94,7 @@ async function launch(): Promise<LaunchedApp> {
       };
       return JSON.stringify(config);
     },
-    env: { INFINITARY_QUOTA_FIXTURE_DIR: quota },
+    env: { HEYGM_QUOTA_FIXTURE_DIR: quota },
   });
 }
 
@@ -120,14 +120,12 @@ async function ask(launched: LaunchedApp, words: string, calls: ScriptedCall[]):
 const view = (page: Page, id: string): Promise<TaskView | undefined> =>
   page.evaluate(
     (taskId) =>
-      window.infinitary.tasks
-        .board()
-        .then((board) => board.tasks.find((task) => task.id === taskId)),
+      window.heygm.tasks.board().then((board) => board.tasks.find((task) => task.id === taskId)),
     id,
   );
 
 const servedLevel = (page: Page, id: string) =>
-  page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id).then((d) => d.reasoning);
+  page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id).then((d) => d.reasoning);
 
 /** A task whose crewmate's first step is held open, so its turn is mid-way. */
 async function heldTask(launched: LaunchedApp) {
@@ -135,8 +133,8 @@ async function heldTask(launched: LaunchedApp) {
   const mock = launched.mockProvider;
   if (!mock) throw new Error("The stand-in provider did not start.");
   const { repo } = await page.evaluate(async (path) => {
-    const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-    await window.infinitary.devices.runsOn(result.repo.id, null);
+    const result = await window.heygm.repos.setup({ kind: "adopt", path, name: "website" });
+    await window.heygm.devices.runsOn(result.repo.id, null);
     return result;
   }, project());
   const words = `Fix the header in website ${HELD_MOVE_TURN_MARKER}.`;
@@ -153,7 +151,7 @@ async function heldTask(launched: LaunchedApp) {
     },
   ]);
   await expect.poll(() => mock.heldRequests(), { timeout: 60_000 }).toBe(1);
-  const { tasks } = await page.evaluate(() => window.infinitary.tasks.board());
+  const { tasks } = await page.evaluate(() => window.heygm.tasks.board());
   const task = tasks.find((each) => each.title === "Fix the header");
   if (!task) throw new Error('No task "Fix the header" was started');
   return { mock, task };
@@ -166,7 +164,7 @@ async function heldTask(launched: LaunchedApp) {
 async function pictureFooter(launched: LaunchedApp, name: string): Promise<void> {
   const { page } = launched;
   const evidence =
-    test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+    test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
   if (!evidence) return;
   const footer = recordCard(page).locator("[data-record-footer]");
   for (const theme of ["dark", "light"] as const) {

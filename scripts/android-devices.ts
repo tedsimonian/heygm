@@ -114,7 +114,7 @@ export function holdsFloor(level: string, floor: SceneFloor): boolean {
 export const SYSTEM_IMAGE = "system-images;android-36;google_apis;x86_64";
 
 export function avdName(shape: AndroidShape): string {
-  return `infinitary-${shape}`;
+  return `heygm-${shape}`;
 }
 
 /** The AVD settings a shape changes in the `config.ini` avdmanager writes. A profile shape keeps its screen and hinge. */

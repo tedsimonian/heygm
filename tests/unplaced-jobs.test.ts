@@ -67,7 +67,7 @@ const alpha107 = JSON.parse(
   readFileSync(new URL("./fixtures/unplaced-jobs/alpha-run-107.json", import.meta.url), "utf8"),
 ) as Fixture;
 
-const project = { owner: "infinitary-labs", repo: "infinitary-apps" };
+const project = { owner: "tedsimonian", repo: "heygm-apps" };
 const UNPLACED_91 = 139100151348;
 
 /** The same run at a later attempt that ended the same way, as GitHub copies its jobs into it. */
@@ -172,7 +172,7 @@ type WorkflowJob = {
   permissions: Record<string, string>;
   steps: Step[];
 };
-const workflow = loadYamlFile(".github/workflows/unplaced-jobs.yml") as {
+const workflow = loadYamlFile(".github/upstream-workflows/unplaced-jobs.yml") as {
   on: { workflow_run: { workflows: string[]; types: string[] } } & Record<string, unknown>;
   concurrency: { group: string; "cancel-in-progress": boolean };
   jobs: Record<string, WorkflowJob>;
@@ -220,7 +220,7 @@ describe("a batch run's jobs GitHub never placed on a runner", () => {
     expect(api.pullsAsked).toEqual([
       {
         ...project,
-        head: "infinitary-labs:infinitary-batch/423da1bf",
+        head: "tedsimonian:heygm-batch/423da1bf",
         state: "open",
         per_page: 100,
       },
@@ -298,9 +298,9 @@ describe("a batch run's jobs GitHub never placed on a runner", () => {
 
   it("reads no job of a run that is not a batch pull request's own", async () => {
     for (const run of [
-      { ...batch91.run, head_repository: { full_name: "octo-contributor/infinitary-apps" } },
+      { ...batch91.run, head_repository: { full_name: "octo-contributor/heygm-apps" } },
       { ...batch91.run, head_branch: "inf/some-change" },
-      { ...batch91.run, path: ".github/workflows/main.yml", event: "push" },
+      { ...batch91.run, path: ".github/upstream-workflows/main.yml", event: "push" },
     ]) {
       const api = gitHub({ ...batch91, run });
       const verdict = await judge({ github: api.github, ...project, run, attempt: 1 });
@@ -534,10 +534,10 @@ const serverError = ({
 };
 
 type ScriptJob = { steps: Step[] };
-const batchChecks = loadYamlFile(".github/workflows/batch-checks.yml") as {
+const batchChecks = loadYamlFile(".github/upstream-workflows/batch-checks.yml") as {
   jobs: Record<string, ScriptJob>;
 };
-const release = loadYamlFile(".github/workflows/release.yml") as {
+const release = loadYamlFile(".github/upstream-workflows/release.yml") as {
   jobs: Record<string, ScriptJob>;
 };
 
@@ -636,7 +636,7 @@ describe("each reading of the Mac lanes GitHub never placed waits out GitHub not
     expect(step.jobReads).toBe(2);
     expect(step.lines).toHaveLength(1);
     expect(step.lines[0]).toContain(
-      "GitHub gave HTTP 502 for GET https://api.github.com/repos/infinitary-labs/infinitary-apps/actions/runs/45583608556/attempts/1/jobs?per_page=100",
+      "GitHub gave HTTP 502 for GET https://api.github.com/repos/tedsimonian/heygm/actions/runs/45583608556/attempts/1/jobs?per_page=100",
     );
     expect(step.outputs).toEqual({ lanes: ["parallel-4"], replaced: [UNPLACED_91] });
   });
@@ -664,7 +664,7 @@ describe("each reading of the Mac lanes GitHub never placed waits out GitHub not
     expect(step.jobReads).toBe(2);
     expect(step.lines).toHaveLength(1);
     expect(step.lines[0]).toContain("GitHub gave HTTP 502");
-    expect(step.notices).toEqual([`infinitary-recovered: ${UNPLACED_91}->139104411209`]);
+    expect(step.notices).toEqual([`heygm-recovered: ${UNPLACED_91}->139104411209`]);
   });
 
   it("plans alpha run 107's retry after a server error on the cut's reading of its jobs", async () => {
@@ -675,7 +675,7 @@ describe("each reading of the Mac lanes GitHub never placed waits out GitHub not
     expect(step.jobReads).toBe(2);
     expect(step.lines).toHaveLength(1);
     expect(step.lines[0]).toContain(
-      "GitHub gave HTTP 502 for GET https://api.github.com/repos/infinitary-labs/infinitary-apps/actions/runs/46892538067/attempts/1/jobs?per_page=100",
+      "GitHub gave HTTP 502 for GET https://api.github.com/repos/tedsimonian/heygm/actions/runs/46892538067/attempts/1/jobs?per_page=100",
     );
     expect(step.outputs).toEqual({ lanes: ["parallel-2"], replaced: [143502618323] });
   });
@@ -683,7 +683,7 @@ describe("each reading of the Mac lanes GitHub never placed waits out GitHub not
 
 describe("unplaced-jobs.yml", () => {
   const text = readFileSync(
-    new URL("../.github/workflows/unplaced-jobs.yml", import.meta.url),
+    new URL("../.github/upstream-workflows/unplaced-jobs.yml", import.meta.url),
     "utf8",
   );
 
@@ -692,7 +692,7 @@ describe("unplaced-jobs.yml", () => {
     expect(workflow.on.workflow_run).toEqual({ workflows: ["batch"], types: ["completed"] });
     // workflow_run matches a workflow by its name: line, not its file.
     expect(
-      (loadYamlFile(".github/workflows/batch-pull-request.yml") as { name: string }).name,
+      (loadYamlFile(".github/upstream-workflows/batch-pull-request.yml") as { name: string }).name,
     ).toBe("batch");
     expect(workflow.concurrency["cancel-in-progress"]).toBe(false);
   });
@@ -701,13 +701,13 @@ describe("unplaced-jobs.yml", () => {
     const ended = (run: Record<string, unknown>) => ({
       github: {
         event_name: "workflow_run",
-        repository: "infinitary-labs/infinitary-apps",
+        repository: "tedsimonian/heygm",
         event: {
           workflow_run: {
             conclusion: "failure",
             event: "pull_request",
-            head_branch: "infinitary-batch/423da1bf",
-            head_repository: { full_name: "infinitary-labs/infinitary-apps" },
+            head_branch: "heygm-batch/423da1bf",
+            head_repository: { full_name: "tedsimonian/heygm" },
             ...run,
           },
         },
@@ -719,7 +719,7 @@ describe("unplaced-jobs.yml", () => {
     expect(
       workflowValue(
         job.if,
-        ended({ head_repository: { full_name: "octo-contributor/infinitary-apps" } }),
+        ended({ head_repository: { full_name: "octo-contributor/heygm-apps" } }),
       ),
     ).toBe(false);
     expect(workflowValue(job.if, ended({ head_branch: "inf/some-change" }))).toBe(false);

@@ -107,7 +107,7 @@ async function home(
 ) {
   const port = await claimedPort();
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-ssh-home-"), "devices"),
+    dir: join(scratchDir("heygm-ssh-home-"), "devices"),
     onProblem: () => {},
     interfaces: () => ({}),
     port,
@@ -124,7 +124,7 @@ async function home(
   connections.push(connection);
   const work = new WorkDevices();
   work.attach(connection);
-  const record = join(scratchDir("infinitary-ssh-record-"), "started");
+  const record = join(scratchDir("heygm-ssh-record-"), "started");
   const said: DeviceConnectionEvent[] = [];
   const lines: string[] = [];
   const controlBase = socketScratchDir("fm-c-");
@@ -206,11 +206,11 @@ async function home(
 }
 
 function otherUser() {
-  const home = scratchDir("infinitary-ssh-user-");
+  const home = scratchDir("heygm-ssh-user-");
   const work = join(home, "work");
   return {
     work,
-    env: { HOME: home, INFINITARY_HELPER_DATA_DIR: work, INFINITARY_DEVICE_NAME: "Mac mini" },
+    env: { HOME: home, HEYGM_HELPER_DATA_DIR: work, HEYGM_DEVICE_NAME: "Mac mini" },
   };
 }
 

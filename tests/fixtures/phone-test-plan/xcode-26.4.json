@@ -1,14 +1,14 @@
 {
   "__xctestrun_metadata__": {
     "ContainerInfo": {
-      "ContainerName": "Infinitary",
-      "SchemeName": "Infinitary"
+      "ContainerName": "HeyGM",
+      "SchemeName": "HeyGM"
     },
     "FormatVersion": 1
   },
-  "InfinitaryUITests": {
-    "BlueprintName": "InfinitaryUITests",
-    "TestHostBundleIdentifier": "com.getinfinitary.infinitary.uitests.xctrunner",
+  "HeyGMUITests": {
+    "BlueprintName": "HeyGMUITests",
+    "TestHostBundleIdentifier": "com.heygm.heygm.uitests.xctrunner",
     "IsUITestBundle": true,
     "EnvironmentVariables": {
       "TERM": "dumb",
@@ -19,14 +19,14 @@
       "PHONE_TEST_HOME": "",
       "SQLITE_ENABLE_THREAD_ASSERTIONS": "1",
       "OS_ACTIVITY_DT_MODE": "YES",
-      "INFINITARY_ISOLATED_PHONE_TEST": "1",
+      "HEYGM_ISOLATED_PHONE_TEST": "1",
       "PERFC_SUPPRESS_SYSTEM_REPORTS": "1",
       "PERFC_RESET_INSERT_LIBRARIES": "1"
     },
     "TestingEnvironmentVariables": {
       "DYLD_LIBRARY_PATH": "__TESTROOT__/Debug-iphonesimulator:__PLATFORMS__/iPhoneSimulator.platform/Developer/usr/lib",
       "DYLD_FRAMEWORK_PATH": "__TESTROOT__/Debug-iphonesimulator:__TESTROOT__/Debug-iphonesimulator/PackageFrameworks:__PLATFORMS__/iPhoneSimulator.platform/Developer/Library/Frameworks",
-      "XCODE_SCHEME_NAME": "Infinitary",
+      "XCODE_SCHEME_NAME": "HeyGM",
       "DYLD_INSERT_LIBRARIES": "/usr/lib/libRPAC.dylib",
       "__XPC_DYLD_LIBRARY_PATH": "__TESTROOT__/Debug-iphonesimulator",
       "__XCODE_BUILT_PRODUCTS_DIR_PATHS": "__TESTROOT__/Debug-iphonesimulator",
@@ -34,9 +34,9 @@
       "PERFC_SUPPRESS_SYSTEM_REPORTS": "1"
     }
   },
-  "InfinitaryTests": {
-    "BlueprintName": "InfinitaryTests",
-    "TestHostBundleIdentifier": "com.getinfinitary.infinitary",
+  "HeyGMTests": {
+    "BlueprintName": "HeyGMTests",
+    "TestHostBundleIdentifier": "com.heygm.heygm",
     "IsAppHostedTestBundle": true,
     "EnvironmentVariables": {
       "TERM": "dumb",
@@ -47,14 +47,14 @@
       "PHONE_TEST_HOME": "",
       "SQLITE_ENABLE_THREAD_ASSERTIONS": "1",
       "OS_ACTIVITY_DT_MODE": "YES",
-      "INFINITARY_ISOLATED_PHONE_TEST": "1",
+      "HEYGM_ISOLATED_PHONE_TEST": "1",
       "PERFC_SUPPRESS_SYSTEM_REPORTS": "1",
       "PERFC_RESET_INSERT_LIBRARIES": "1"
     },
     "TestingEnvironmentVariables": {
       "DYLD_LIBRARY_PATH": "__TESTROOT__/Debug-iphonesimulator:__PLATFORMS__/iPhoneSimulator.platform/Developer/usr/lib",
       "DYLD_FRAMEWORK_PATH": "__TESTROOT__/Debug-iphonesimulator:__TESTROOT__/Debug-iphonesimulator/PackageFrameworks:__PLATFORMS__/iPhoneSimulator.platform/Developer/Library/Frameworks",
-      "XCODE_SCHEME_NAME": "Infinitary",
+      "XCODE_SCHEME_NAME": "HeyGM",
       "DYLD_INSERT_LIBRARIES": "__TESTHOST__/Frameworks/libXCTestBundleInject.dylib:/usr/lib/libRPAC.dylib",
       "__XPC_DYLD_LIBRARY_PATH": "__TESTROOT__/Debug-iphonesimulator",
       "__XCODE_BUILT_PRODUCTS_DIR_PATHS": "__TESTROOT__/Debug-iphonesimulator",

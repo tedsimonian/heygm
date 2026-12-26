@@ -21,7 +21,7 @@ const HELD: ManagedPolicy = {
   sources: [
     {
       kind: "file",
-      location: "/Library/Application Support/Infinitary/managed-policy.json",
+      location: "/Library/Application Support/HeyGM/managed-policy.json",
       state: "read",
       values: { disablePersonalResources: true },
       unknownKeys: [],

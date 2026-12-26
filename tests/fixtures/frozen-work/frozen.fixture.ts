@@ -8,12 +8,12 @@ import { afterEach, expect, it, vi } from "vitest";
 // wait writes `waiting`, and lets it go once `done` appears, then reads each
 // test's result from vitest's own report. Neither wait names a window, so each
 // lasts its test's budget, and the test's own limit is that budget.
-const signals = process.env.INFINITARY_FROZEN_WORK_SIGNALS ?? "";
-const budget = Number(process.env.INFINITARY_FROZEN_WORK_BUDGET);
+const signals = process.env.HEYGM_FROZEN_WORK_SIGNALS ?? "";
+const budget = Number(process.env.HEYGM_FROZEN_WORK_BUDGET);
 
 /** The worker's load clock, which `tests/helpers/waitWindow.ts` starts on an ordinary run. */
 const loadClock = (globalThis as { [key: symbol]: { now(): number } | undefined })[
-  Symbol.for("infinitary.unitLoadClock")
+  Symbol.for("heygm.unitLoadClock")
 ];
 
 /** Whether `file` is there, saying so from inside the wait, once its window is set. */

@@ -4,8 +4,8 @@ description: Faça sua tripulação ler as novas issues e solicitações de pull
 ---
 
 Uma rodada de recepção é uma tarefa que lê o que outras pessoas escreveram no seu projeto, como novas issues e solicitações de pull, e rascunha o que fazer com cada uma.
-Você a monta com peças que o Infinitary já tem: uma automação, um tripulante que só lê e uma diretriz nas suas próprias palavras.
-Ela funciona com qualquer projeto que o Infinitary alcança onde ele fica, no GitHub, GitLab ou Bitbucket.
+Você a monta com peças que o HeyGM já tem: uma automação, um tripulante que só lê e uma diretriz nas suas próprias palavras.
+Ela funciona com qualquer projeto que o HeyGM alcança onde ele fica, no GitHub, GitLab ou Bitbucket.
 
 ## Iniciar uma rodada em um horário {#start-a-round-on-a-schedule}
 
@@ -32,9 +32,9 @@ Uma resposta pode sair sem cartão quando você disse, nas suas próprias palavr
    Por exemplo: “As tarefas de envio da rodada de recepção podem publicar respostas que sigam claramente o nosso método de recepção, e nada mais; tudo o que for estranho ou ambíguo espera o meu clique.”
 2. No seu método, peça ao seu imediato que inicie uma tarefa própria para cada resposta rascunhada, que a publique e não leia nenhum texto dos desconhecidos.
 3. Quando uma resposta é claramente uma que a sua diretriz cobre, o tripulante dessa tarefa a publica uma vez, sem cartão, citando a sua diretriz.
-   Uma resposta que ele ache estranha, ou que a sua diretriz não cubra, espera o seu clique no cartão de aprovação do Infinitary.
+   Uma resposta que ele ache estranha, ou que a sua diretriz não cubra, espera o seu clique no cartão de aprovação do HeyGM.
 
-O Infinitary só verifica se a sua diretriz ainda vale: as palavras atuais dela foram ouvidas de você, e ela não foi desativada.
+O HeyGM só verifica se a sua diretriz ainda vale: as palavras atuais dela foram ouvidas de você, e ela não foi desativada.
 Se uma resposta é uma que as suas palavras permitem, quem julga é o seu tripulante.
 Um sim que você já deu em um cartão para o mesmo trabalho deixa uma resposta sair do mesmo jeito.
 Se você já aprovou o mesmo tipo de resposta antes, o cartão de aprovação dela também pode oferecer **Sim, e tornar permanente**.
@@ -47,7 +47,7 @@ Quando o tripulante que lê propõe trabalho em uma issue, como reproduzir um bu
 Para responder uma vez por todas as rodadas, escolha **Começar agora** ou **Guardar para depois** nessa linha e marque **De agora em diante**, que nomeia a automação.
 A linha de uma ideia também oferece **Receber uma solicitação de pull**: nada é registrado, e o tripulante pede, em um cartão próprio, para responder agradecendo a quem a escreveu e dizendo como o projeto recebe uma solicitação de pull.
 Quando a linha do leitor no cartão da automação tem só ofertas para começar trabalho, deixe a resposta dela em **Registrar como escolhido** e escolha **Enviar minhas escolhas**.
-Enquanto a automação estiver ligada, o Infinitary registra esse trabalho sem cartão, até 8 por rodada.
+Enquanto a automação estiver ligada, o HeyGM registra esse trabalho sem cartão, até 8 por rodada.
 Para mudar ou apagar essa resposta, peça ao seu imediato.
 
 ## O que ainda espera por você {#what-still-waits-for-you}

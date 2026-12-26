@@ -13,7 +13,7 @@ export function readCardsAgain(
 ): Promise<void> {
   const stackAtRead = get().cards;
   return round
-    .ask("inf:cards:list", [], () => window.infinitary.cards.list())
+    .ask("inf:cards:list", [], () => window.heygm.cards.list())
     .then((cards) => {
       if (get().cards === stackAtRead) get().applyCards(cards);
       settled?.();

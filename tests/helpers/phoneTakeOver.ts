@@ -51,7 +51,7 @@ export function phoneTakeOverControls(home: PhoneTakeOverHome) {
     await home.online();
   };
   const startStandby = async () => {
-    const workDir = scratchDir("infinitary-phone-standby-");
+    const workDir = scratchDir("heygm-phone-standby-");
     const own = createKeyIdentity("Firstmate device");
     const deviceId = randomUUID();
     const name = "Test Mac Studio";

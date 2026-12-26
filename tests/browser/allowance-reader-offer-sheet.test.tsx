@@ -53,7 +53,7 @@ const NOT_MEASURED: QuotaSnapshotView = {
 };
 
 /** A reader a crewmate kept in its kept folder, as its card names it. */
-const COMMAND = '/bin/sh "$HOME/Library/Application Support/infinitary/kept/hub-reader.sh"';
+const COMMAND = '/bin/sh "$HOME/Library/Application Support/heygm/kept/hub-reader.sh"';
 
 const CARD: Card = {
   id: "card-hub-reader",

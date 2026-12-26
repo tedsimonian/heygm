@@ -16,7 +16,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 
 const lists = new Map(
   OWN_FILES_CHECKS.map((check) => {
-    const workflow = loadYamlFile(`.github/workflows/${check}.yml`) as {
+    const workflow = loadYamlFile(`.github/upstream-workflows/${check}.yml`) as {
       on: { pull_request: { paths: string[] } };
     };
     return [check, workflow.on.pull_request.paths];
@@ -41,7 +41,7 @@ function repository() {
   git("config", "user.email", "test@example.com");
   git("config", "user.name", "Test");
   for (const check of OWN_FILES_CHECKS) {
-    const file = `.github/workflows/${check}.yml`;
+    const file = `.github/upstream-workflows/${check}.yml`;
     write(file, readFileSync(file, "utf8"));
   }
   commit("README.md");
@@ -58,13 +58,13 @@ function repository() {
 const TOUCHED = {
   "linux-secrets": "src/core/secrets/store/vault.ts",
   "share-page": "tests/share-page/cards/decision.html",
-  "docs-site": ".claude/skills/infinitary-design/assets/fonts/mono.woff2",
+  "docs-site": ".claude/skills/heygm-design/assets/fonts/mono.woff2",
 };
 
 describe("which checks a pushed branch starts", () => {
   it("reads each list as the workflow's own YAML does", () => {
     for (const [check, paths] of lists) {
-      const text = readFileSync(`.github/workflows/${check}.yml`, "utf8");
+      const text = readFileSync(`.github/upstream-workflows/${check}.yml`, "utf8");
       expect(pullRequestPaths(text), check).toEqual(paths);
     }
   });
@@ -116,7 +116,7 @@ describe("which checks a pushed branch starts", () => {
       entry.endsWith("/**") ? entry.replace("/**", "-beside/file.ts") : `${entry}x`,
     );
     const isList = (path: string) =>
-      OWN_FILES_CHECKS.some((check) => path === `.github/workflows/${check}.yml`);
+      OWN_FILES_CHECKS.some((check) => path === `.github/upstream-workflows/${check}.yml`);
     git("checkout", "-q", "main");
     commit(...on.filter((path) => !isList(path)), "elsewhere.txt");
     const main = git("rev-parse", "HEAD");
@@ -182,7 +182,7 @@ describe("ci.yml's calls of the path-listed checks", () => {
     });
 
   it.each(OWN_FILES_CHECKS)("calls %s on a push unless its list was missed", (check) => {
-    expect(calls[check]?.uses).toBe(`./.github/workflows/${check}.yml`);
+    expect(calls[check]?.uses).toBe(`./.github/upstream-workflows/${check}.yml`);
     expect(calls[check]?.needs).toBe("journeys-list");
     expect(runs(check, "true")).toBe(true);
     // journeys-list failed before reading the list, so nothing is known.

@@ -1,6 +1,6 @@
 /**
  * The list step's in-flight check (docs/outside-intake.md, "The list"): in-flight.mjs reads the
- * task record answers the list step saved with `infinitary-task-axi tasks ... > file` and names
+ * task record answers the list step saved with `heygm-task-axi tasks ... > file` and names
  * the items live drafts and asks follow-ups, picks tasks and send tasks already hold.
  * The intent is INF-13758: INF-13753's list grepped those answers for `key:` lines, found no
  * in-flight task though 94 were live, and relisted 662 items. Every answer below has the shape
@@ -22,7 +22,7 @@ const answers = (files: Record<string, string>) =>
 const NONE = [
   "matching: 0",
   "tasks: 0 matching tasks",
-  "help[1]: Run `infinitary-task-axi tasks --status live` to list open and active tasks",
+  "help[1]: Run `heygm-task-axi tasks --status live` to list open and active tasks",
 ].join("\n");
 
 /** Every row has the same fields, so the command prints them as a table with no `key:` line. */
@@ -34,7 +34,7 @@ const DRAFTS_TABLE = [
   "tasks[2]{key,status,title,waiting}:",
   '  INF-13648,open,Outside intake drafts to send,"Waits for your Start · since Dec 14, 8:57 PM"',
   '  INF-13513,open,Outside intake drafts to send,"Waiting for INF-12470 · since Dec 14, 1:45 PM"',
-  "help[1]: Run `infinitary-task-axi tasks --key <KEY>` for a task's overview",
+  "help[1]: Run `heygm-task-axi tasks --key <KEY>` for a task's overview",
 ].join("\n");
 
 /**
@@ -63,7 +63,7 @@ const ASKS_ROWS = [
   "  - key: INF-12159",
   "    status: dropped",
   "    title: Outside intake asks",
-  "help[1]: Run `infinitary-task-axi tasks --key <KEY>` for a task's overview",
+  "help[1]: Run `heygm-task-axi tasks --key <KEY>` for a task's overview",
 ].join("\n");
 
 /** An idle task is live but not open: `--status open` left INF-12293 out. */
@@ -72,7 +72,7 @@ const PICKS_TABLE = [
   "total: 1",
   "tasks[1]{key,status,title,waiting}:",
   "  INF-12293,idle,Outside intake picks,waiting on you",
-  "help[1]: Run `infinitary-task-axi tasks --key <KEY>` for a task's overview",
+  "help[1]: Run `heygm-task-axi tasks --key <KEY>` for a task's overview",
 ].join("\n");
 
 const SEND_TABLE = [
@@ -80,7 +80,7 @@ const SEND_TABLE = [
   "total: 1",
   "tasks[1]{key,status,title,waiting}:",
   "  INF-12470,idle,Send outside intake drafts,waiting on you",
-  "help[1]: Run `infinitary-task-axi tasks --key <KEY>` for a task's overview",
+  "help[1]: Run `heygm-task-axi tasks --key <KEY>` for a task's overview",
 ].join("\n");
 
 const goal = (key: string, text: string) =>
@@ -90,7 +90,7 @@ const goal = (key: string, text: string) =>
     "offset: 1",
     `length: ${text.length}`,
     `value: ${JSON.stringify(text)}`,
-    `help[1]: Run \`infinitary-task-axi tasks --key ${key}\` for the task overview`,
+    `help[1]: Run \`heygm-task-axi tasks --key ${key}\` for the task overview`,
   ].join("\n");
 
 const LISTS = {
@@ -106,21 +106,20 @@ describe("in-flight.mjs, the items live intake tasks already hold", () => {
       {
         file: "tasks-drafts-1",
         command:
-          'infinitary-task-axi tasks --status live --text "Outside intake drafts to send" --limit 100',
+          'heygm-task-axi tasks --status live --text "Outside intake drafts to send" --limit 100',
       },
       {
         file: "tasks-asks-1",
-        command: 'infinitary-task-axi tasks --status live --text "Outside intake asks" --limit 100',
+        command: 'heygm-task-axi tasks --status live --text "Outside intake asks" --limit 100',
       },
       {
         file: "tasks-picks-1",
-        command:
-          'infinitary-task-axi tasks --status live --text "Outside intake picks" --limit 100',
+        command: 'heygm-task-axi tasks --status live --text "Outside intake picks" --limit 100',
       },
       {
         file: "tasks-send-1",
         command:
-          'infinitary-task-axi tasks --status live --text "Send outside intake drafts" --limit 100',
+          'heygm-task-axi tasks --status live --text "Send outside intake drafts" --limit 100',
       },
     ]);
   });
@@ -128,9 +127,9 @@ describe("in-flight.mjs, the items live intake tasks already hold", () => {
   it("finds follow-ups printed as a table, and only live tasks with an intake title (INF-13753)", () => {
     const before = inFlightFrom(answers(LISTS));
     expect(before.reads.map((read) => read.command)).toEqual([
-      "infinitary-task-axi tasks --key INF-13648 --field goal",
-      "infinitary-task-axi tasks --key INF-13513 --field goal",
-      "infinitary-task-axi tasks --key INF-13649 --field goal",
+      "heygm-task-axi tasks --key INF-13648 --field goal",
+      "heygm-task-axi tasks --key INF-13513 --field goal",
+      "heygm-task-axi tasks --key INF-13649 --field goal",
     ]);
     const after = inFlightFrom(
       answers({
@@ -211,7 +210,7 @@ describe("in-flight.mjs, the items live intake tasks already hold", () => {
       "total: 1",
       "tasks[1]{key,status,title}:",
       '  INF-15816,running,"Send outside intake drafts, batch 23"',
-      "help[1]: Run `infinitary-task-axi tasks --key <KEY>` for a task's overview",
+      "help[1]: Run `heygm-task-axi tasks --key <KEY>` for a task's overview",
     ].join("\n");
     const result = inFlightFrom(
       answers({
@@ -283,7 +282,7 @@ describe("in-flight.mjs, the items live intake tasks already hold", () => {
     const first = DRAFTS_TABLE.replace("total: 2", `total: 4\nnext: ${token}`);
     expect(inFlightFrom(answers({ ...LISTS, "tasks-drafts-1": first })).reads[0]).toEqual({
       file: "tasks-drafts-2",
-      command: `infinitary-task-axi tasks --next ${token} --limit 100`,
+      command: `heygm-task-axi tasks --next ${token} --limit 100`,
     });
     const stale = answers({
       ...LISTS,
@@ -313,7 +312,7 @@ describe("in-flight.mjs, the items live intake tasks already hold", () => {
     expect(inFlightFrom(answers(lists), { newsSince }).reads).toEqual([
       {
         file: "tasks-news-1",
-        command: `infinitary-task-axi tasks --status closed --text "Outside request (#" --since ${newsSince} --limit 100`,
+        command: `heygm-task-axi tasks --status closed --text "Outside request (#" --since ${newsSince} --limit 100`,
       },
     ]);
     const listed = { ...lists, "tasks-news-1": news };

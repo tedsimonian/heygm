@@ -139,7 +139,7 @@ function story(section: Parameters<typeof filledSections>[0][number]): ChangePre
     destination: {
       host: "github.com",
       projectId: 1,
-      fullName: "infinitary-labs/meterlab",
+      fullName: "tedsimonian/meterlab",
       visibility: "public",
     },
     why: ["A saved meter reading came back without its unit."],

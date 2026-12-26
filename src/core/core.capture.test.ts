@@ -58,8 +58,8 @@ describe("capture: every captain ask lands in a task", () => {
 
   beforeAll(async () => {
     process.env.PI_OFFLINE = "1";
-    userDataDir = scratchDir("infinitary-capture-");
-    adoptDir = scratchDir("infinitary-capture-repo-");
+    userDataDir = scratchDir("heygm-capture-");
+    adoptDir = scratchDir("heygm-capture-repo-");
     mock = await startMockProvider({ scenarios: [workspaceInference, projectSetup] });
     // The same seam the e2e suite uses: the app-scoped models.json points Pi
     // at the mock, so the Firstmate and its crewmate run real sessions.

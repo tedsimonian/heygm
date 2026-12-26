@@ -11,7 +11,7 @@ import { useShellStore } from "./store";
  */
 export async function bringForwardHeld(cardId: string): Promise<boolean> {
   try {
-    await window.infinitary.cards.show(cardId);
+    await window.heygm.cards.show(cardId);
   } catch {
     return false;
   }

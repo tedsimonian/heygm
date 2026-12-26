@@ -44,7 +44,7 @@ describe("changed outline lines", () => {
     expect(answer.length).toBeLessThan(WINDOW_CHARS + 1000);
     expect(answer).toContain("changed lines not shown");
     expect(changed.next).toEqual([
-      "`infinitary-browser-axi snapshot` reads the current page; `infinitary-browser-axi snapshot --from <line>` reads from a current line above.",
+      "`heygm-browser-axi snapshot` reads the current page; `heygm-browser-axi snapshot --from <line>` reads from a current line above.",
     ]);
   });
 });

@@ -59,7 +59,7 @@ function accountsFixture(accounts: string[]) {
   const kept: IntegrationAsk[] = [];
   const service = new IntegrationsService({
     bindings: [binding],
-    store: new IntegrationSettingsStore(scratchDir("infinitary-accounts-")),
+    store: new IntegrationSettingsStore(scratchDir("heygm-accounts-")),
     asks: {
       keep: (_taskId, ask) => {
         kept.push(ask);
@@ -186,7 +186,7 @@ describe("which kinds Settings still offers", () => {
     ];
     const service = new IntegrationsService({
       bindings,
-      store: new IntegrationSettingsStore(scratchDir("infinitary-addable-")),
+      store: new IntegrationSettingsStore(scratchDir("heygm-addable-")),
     });
     expect(service.view().addable.map((kind) => kind.kind)).toEqual(["mcp"]);
   });
@@ -194,7 +194,7 @@ describe("which kinds Settings still offers", () => {
 
 describe("two MCP connections to one address", () => {
   it("are two accounts of one service, each reached by its own name", async () => {
-    const root = scratchDir("infinitary-mcp-accounts-");
+    const root = scratchDir("heygm-mcp-accounts-");
     const http = await serveNotesHttp("modern");
     const home = serviceIn(root);
     opened.push({ service: home.service, http, close: home.close });
@@ -290,7 +290,7 @@ describe("the lookup rule over every case up to its bound", () => {
     ];
     return new IntegrationsService({
       bindings,
-      store: new IntegrationSettingsStore(scratchDir("infinitary-lookup-bound-")),
+      store: new IntegrationSettingsStore(scratchDir("heygm-lookup-bound-")),
     });
   }
   const key = (words: string) => words.trim().toLowerCase();
@@ -368,7 +368,7 @@ describe("the lookup rule over every case up to its bound", () => {
 describe("a panel grant on a service that gains a second connection", () => {
   const SLACK_SEND: IntegrationActionSpec = { ...SEND, effect: "reads" };
   function slackHome(workspaces: string[]) {
-    const root = scratchDir("infinitary-panel-pins-");
+    const root = scratchDir("heygm-panel-pins-");
     const binding: IntegrationBinding = {
       kind: "mcp",
       connections: () =>

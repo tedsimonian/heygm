@@ -114,7 +114,7 @@ describe("testCounts in other languages", () => {
 `;
     expect(
       testCounts(
-        "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhonePushTests.swift",
+        "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/PhonePushTests.swift",
         "struct PhonePushTests {}\n",
         swift,
       ),

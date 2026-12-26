@@ -1,14 +1,14 @@
 ---
 title: 疑難排解
-description: Infinitary 的常見問題、程式為每個問題顯示的字詞，以及該怎麼做。
+description: HeyGM 的常見問題、程式為每個問題顯示的字詞，以及該怎麼做。
 ---
 
-以下每個問題，都從 Infinitary 顯示給你的字詞開始。
+以下每個問題，都從 HeyGM 顯示給你的字詞開始。
 
-## Infinitary 沒有回應 {#infinitary-is-not-answering}
+## HeyGM 沒有回應 {#heygm-is-not-answering}
 
 如果步驟仍在變化，請繼續等待。在同一步停留 30 秒或總計達到 3 分鐘後，可以嘗試重新啟動。若仍無效，請嘗試在此視窗中啟動。
-如果視窗顯示啟動完成後本機連線遭拒，請檢查安全軟體是否允許 Infinitary 在這台電腦上進行本機連線。
+如果視窗顯示啟動完成後本機連線遭拒，請檢查安全軟體是否允許 HeyGM 在這台電腦上進行本機連線。
 
 「複製詳細資料」會複製 run.log 中最多 50 行內容。「回報此問題」會開啟草稿，供你檢查後使用 GitHub 帳號提交。
 分享前請檢查複製的記錄是否有私人資訊。GitHub 公開回報草稿不含記錄。
@@ -75,21 +75,21 @@ description: Infinitary 的常見問題、程式為每個問題顯示的字詞�
 ## 另一台電腦連絡不上 {#another-computer-is-out-of-reach}
 
 另一台電腦上的視窗會顯示「在」那台電腦「回來之前無法進行變更。它可能正在睡眠，或在另一個網路上。」
-或者：「Infinitary 已在」那台電腦「上關閉」。
+或者：「HeyGM 已在」那台電腦「上關閉」。
 
-1. 喚醒大副所在的電腦，並在那裡打開 Infinitary。
+1. 喚醒大副所在的電腦，並在那裡打開 HeyGM。
 2. 讓兩台電腦連上同一個網路，或同一個私人網路。
 3. 在設定 → **裝置** 裡，按它那一列的 **再試一次**。
 
 如果你用位址加入的電腦換了新位址，請打開它的選單（在它那一列的三個點裡），選擇 **更改位址**。
-在 Mac 上，macOS 可能會擋住 Infinitary 使用區域網路，直到有人在那台 Mac 上允許它。
+在 Mac 上，macOS 可能會擋住 HeyGM 使用區域網路，直到有人在那台 Mac 上允許它。
 這時它那一列會改為提供 **用位址加入**。
 請看 [你的其他電腦](/zh-hant/your-other-computers/)。
 
 ## 同一台電腦列出了兩次 {#a-computer-is-listed-twice}
 
 設定 → **裝置** 把同一個名稱顯示了兩次：一列連絡得上，另一列連絡不上，而且上面還有任務。
-當一台執行工作的電腦在它保存的工作被刪除之後，或在那裡重新安裝 Infinitary 之後再次加入，就會發生這種情況。
+當一台執行工作的電腦在它保存的工作被刪除之後，或在那裡重新安裝 HeyGM 之後再次加入，就會發生這種情況。
 連絡得上的那一列會寫著「同名同使用者的一個較早項目連絡不上」。
 
 1. 在連絡得上的那一列，按 **在這裡繼續它的任務**。
@@ -104,48 +104,48 @@ description: Infinitary 的常見問題、程式為每個問題顯示的字詞�
 ## 視窗沒有回應 {#the-window-stops-answering}
 
 先等一下。
-如果還是卡住，就結束 Infinitary 再重新打開。
+如果還是卡住，就結束 HeyGM 再重新打開。
 大副或船員還沒處理完的訊息，會在它打開時重新接手。
 
-## Infinitary 無法啟動 {#infinitary-could-not-start}
+## HeyGM 無法啟動 {#heygm-could-not-start}
 
-如果 Infinitary 有兩次在完成啟動前就停止了，它會顯示一個標題為「Infinitary 無法啟動」的畫面。
+如果 HeyGM 有兩次在完成啟動前就停止了，它會顯示一個標題為「HeyGM 無法啟動」的畫面。
 畫面上寫著：「它在完成啟動前停止了兩次。你儲存的工作沒有被變更。」
 
-- **再試一次** 會再啟動一次 Infinitary。
-- **重設 Infinitary** 會像剛安裝時一樣重新開始。
+- **再試一次** 會再啟動一次 HeyGM。
+- **重設 HeyGM** 會像剛安裝時一樣重新開始。
   它會先問你，按 **全部保留** 可以返回，接著你的電腦會確認是你本人。
-  它會刪除 Infinitary 在你正在使用的電腦上保存的一切，而你自己資料夾中的專案會保留所有檔案和提交。
-- **結束** 會關閉這個畫面，下次啟動 Infinitary 時它會再次出現。
+  它會刪除 HeyGM 在你正在使用的電腦上保存的一切，而你自己資料夾中的專案會保留所有檔案和提交。
+- **結束** 會關閉這個畫面，下次啟動 HeyGM 時它會再次出現。
 
-Infinitary 在無法開啟你保存的工作時顯示的畫面，也提供 **重設 Infinitary**。
-重設會刪除什麼，請看 [重設 Infinitary](/zh-hant/update-and-remove/#reset-infinitary)。
+HeyGM 在無法開啟你保存的工作時顯示的畫面，也提供 **重設 HeyGM**。
+重設會刪除什麼，請看 [重設 HeyGM](/zh-hant/update-and-remove/#reset-heygm)。
 
 ### 從終端機重設 {#reset-from-a-terminal}
 
-如果完全沒有視窗打開，請結束 Infinitary，並在終端機裡執行：
+如果完全沒有視窗打開，請結束 HeyGM，並在終端機裡執行：
 
 ```sh
-infinitary reset
+heygm reset
 ```
 
-在 Mac 上，請輸入 `/Applications/Infinitary.app/Contents/MacOS/Infinitary` 來取代 `infinitary`；如果是 AppImage，請輸入該檔案的路徑。
-你的電腦確認是你本人後，指令會回答：「Infinitary 已重設。下次開啟時會顯示歡迎畫面。」
-如果 Infinitary 正在那台電腦上開著，或你沒有確認，指令會說明沒有重設任何內容。
+在 Mac 上，請輸入 `/Applications/HeyGM.app/Contents/MacOS/HeyGM` 來取代 `heygm`；如果是 AppImage，請輸入該檔案的路徑。
+你的電腦確認是你本人後，指令會回答：「HeyGM 已重設。下次開啟時會顯示歡迎畫面。」
+如果 HeyGM 正在那台電腦上開著，或你沒有確認，指令會說明沒有重設任何內容。
 
 ## macOS 詢問其他 App 的資料 {#macos-asks-about-other-apps-data}
 
-macOS 可能會詢問「"Infinitary" 想要取用其他 App 的資料。」
+macOS 可能會詢問「"HeyGM" 想要取用其他 App 的資料。」
 這是因為船員的搜尋碰到了另一個 App 保存的檔案。
-Infinitary 的工作很少需要它們，所以按 **不允許** 通常沒問題。
+HeyGM 的工作很少需要它們，所以按 **不允許** 通常沒問題。
 在你回答之前，任務的紀錄會顯示它「正在等待 macOS」，之後搜尋就會繼續。
 
 ## 找不到 Claude Code {#claude-code-is-missing}
 
 要使用 Claude 訂閱方案，請先在那台電腦上安裝 Claude Code。
-沒有它的話，Infinitary 會顯示「這台電腦沒有安裝 Claude Code。安裝後才能在這裡使用 Claude。」
+沒有它的話，HeyGM 會顯示「這台電腦沒有安裝 Claude Code。安裝後才能在這裡使用 Claude。」
 如果你的版本太舊，它會說出需要的版本，並告訴你執行 `claude update`。
-在另一台電腦上，Claude Code 會自己在那裡登入：在那裡登入一次，Infinitary 就會使用那份登入。
+在另一台電腦上，Claude Code 會自己在那裡登入：在那裡登入一次，HeyGM 就會使用那份登入。
 
 ## 還是卡住了 {#still-stuck}
 

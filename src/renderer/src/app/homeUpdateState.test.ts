@@ -21,7 +21,7 @@ const ANSWERED_SINCE: HomeUpdate = {
 
 const home = { status: vi.fn(async () => KNOWN), check: vi.fn(async () => KNOWN) };
 beforeEach(() => {
-  vi.stubGlobal("window", { infinitary: { update: { home } } });
+  vi.stubGlobal("window", { heygm: { update: { home } } });
   useHomeUpdateState.setState({ update: KNOWN, checkFailed: false, checking: false });
 });
 afterEach(() => {

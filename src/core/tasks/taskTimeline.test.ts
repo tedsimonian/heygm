@@ -77,7 +77,7 @@ function setup(clock: "ticks" | "still" = "ticks") {
     broadcastCards: () => {},
     broadcastThread: () => {},
   });
-  const root = scratchDir("infinitary-task-timeline-");
+  const root = scratchDir("heygm-task-timeline-");
   const sessionsOf = (taskId: string) => join(root, taskId, "sessions");
   const actions = new CrewActions({
     recordDirOf: sessionsOf,

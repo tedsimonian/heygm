@@ -1,11 +1,11 @@
 ---
-title: Manage Infinitary in your organization
+title: Manage HeyGM in your organization
 description: For administrators. Turn off the crew's browser, remote access, Diagnostics and a person's own usage reporting, limit the sites the crew's browser opens and the accounts it signs in to, ask for a yes before another device drives a computer, limit how much the crew does on its own and run your own hooks before each crew action, limit the MCP servers it reaches, the skills it reads and where its runbooks and panels come from, on the computers you manage, with a Mac profile, Windows Group Policy or a policy file, and send usage, errors and an audit log to your own collector.
 ---
 
-This page is for the administrator of computers that run Infinitary.
-A policy you set turns parts of Infinitary off on a computer you manage, and neither the person using it nor the projects it works in can turn them back on.
-Infinitary needs no account and no server of ours for this: each computer reads the policy from places only an administrator can write.
+This page is for the administrator of computers that run HeyGM.
+A policy you set turns parts of HeyGM off on a computer you manage, and neither the person using it nor the projects it works in can turn them back on.
+HeyGM needs no account and no server of ours for this: each computer reads the policy from places only an administrator can write.
 
 ## What you can turn off
 
@@ -15,7 +15,7 @@ Each setting is a switch: `true` turns its part off, and `false`, or leaving it 
 | --- | --- |
 | `disableBrowser` | The crew's browser. No task opens a web page in a browser of its own, and a task has no **Browser** tab. A browser already open closes. |
 | `disableRemoteAccess` | Every connection from or to another device. Phones, tablets and other computers cannot pair or connect, and built-in Tailscale, connections over SSH, copies of the first mate kept on another computer, and phone notifications stop. Only the managed computer's own window and command line reach its first mate. |
-| `disableDiagnostics` | Diagnostics. Infinitary keeps and sends no Diagnostics from the managed computer or the phones paired with it, and forgets its install ID and the events waiting to be sent. |
+| `disableDiagnostics` | Diagnostics. HeyGM keeps and sends no Diagnostics from the managed computer or the phones paired with it, and forgets its install ID and the events waiting to be sent. |
 | `disableCardSharing` | Sharing cards as links. No card offers **Share**, and open links stay listed in Settings to copy or end. |
 | `disableUsageConnection` | The person's own usage reporting. No reporting connection can be added or edited in Settings, and one already saved sends nothing, while **Remove** is still offered. A company reporting setup in Claude Code's managed settings is not this connection and keeps reporting. |
 | `disableSecretsWithoutAsking` | **Always allowed** for kept secrets. Settings → **Secrets** shows the choice off, a secret's card offers no **Always allow**, and every secret set to Always allowed asks before each use again. The setting stays saved, and applies again when the policy is lifted. |
@@ -25,7 +25,7 @@ When a task runs on another of the person's computers, it follows the strictest 
 Diagnostics, the usage reporting connection and shared cards send only from the computer where the first mate lives, so `disableDiagnostics`, `disableUsageConnection` and `disableCardSharing` apply there.
 Secrets decides every use on that computer too, so `disableSecretsWithoutAsking` applies there.
 
-A version of Infinitary that does not know a key lists it in Settings and turns nothing off for it.
+A version of HeyGM that does not know a key lists it in Settings and turns nothing off for it.
 
 ## Allow only some kinds of remote connection
 
@@ -53,19 +53,19 @@ On Windows, setting that policy to **Disabled**, or enabling it with no line, li
 ## Ask the person before another device drives a computer
 
 One more switch, `requireLocalApproval`, keeps remote access on but asks first.
-On a computer whose own policy sets it to `true`, no other device drives Infinitary there until the person at that computer says yes:
+On a computer whose own policy sets it to `true`, no other device drives HeyGM there until the person at that computer says yes:
 
-- the first mate on another computer opening a crew conversation there, giving one words, copying a file from it, or updating Infinitary there;
+- the first mate on another computer opening a crew conversation there, giving one words, copying a file from it, or updating HeyGM there;
 - a window on another computer, or a phone or tablet, controlling the first mate that lives there.
 
-The person answers in Infinitary's window on that computer, in a system notification with **Allow** and **Not now**, or, on a computer with no screen, with `work allow` and `work end` in a terminal.
-To allow a window or phone to control a first mate with no screen, run `infinitary allow` in a terminal on the first mate’s computer.
+The person answers in HeyGM's window on that computer, in a system notification with **Allow** and **Not now**, or, on a computer with no screen, with `work allow` and `work end` in a terminal.
+To allow a window or phone to control a first mate with no screen, run `heygm allow` in a terminal on the first mate’s computer.
 A program the crew started cannot answer.
 A yes names the device that asked and lasts 8 hours, unless the person ends it sooner in Settings or with `work end`.
 An update asks every time, naming the version there and the version it would become.
 In a terminal, `work allow --update` lets that one update run.
 While a computer waits, the other device's task reads **Waiting for a yes on** that computer.
-After **Not now**, a task Infinitary placed on its own goes to another computer, and a task you put on that computer waits in your backlog until you start it.
+After **Not now**, a task HeyGM placed on its own goes to another computer, and a task you put on that computer waits in your backlog until you start it.
 
 ## Approval modes and automatic review
 
@@ -137,14 +137,14 @@ They run before each person's own hooks, at every action they cover, on every mo
 ```
 
 Each event holds groups of hooks, and each group's `matcher` names the actions it covers on every model, such as `Bash` for shell commands or `Edit|Write` for edits and new files.
-Every crewmate calls Infinitary's own tools, such as its reports and cards, as shell commands like `infinitary-task-axi report`, so a `Bash` hook sees those calls too; a guard that refuses commands it does not know must let them through, or the crew cannot report.
-Infinitary runs `command` hooks at `PreToolUse`, before an action, and at `PostToolUse`, after it; Settings lists a hook of any other event or type as not run.
+Every crewmate calls HeyGM's own tools, such as its reports and cards, as shell commands like `heygm-task-axi report`, so a `Bash` hook sees those calls too; a guard that refuses commands it does not know must let them through, or the crew cannot report.
+HeyGM runs `command` hooks at `PreToolUse`, before an action, and at `PostToolUse`, after it; Settings lists a hook of any other event or type as not run.
 A hook answers as it does in Claude Code: before an action, exit code 2 or `deny` stops it, and `ask` holds it for the person's yes; after an action, exit code 2 or `block` fails its result.
 A hook that cannot start, or runs past its `timeout` in seconds (60 when left out), stops the action, or fails its result after it.
 
 Install each program a hook runs at an absolute path, in a folder only administrators can write, since whoever can change the program decides what the hook does.
-A hook Infinitary cannot run as written stops every action it covers, so a mistake never lets an action through: a program or script named without its absolute path, a file from the project's folder, a `matcher` that is not a regular expression, or a `timeout` that is not between 1 and 600 seconds.
-Infinitary does not read Claude Code's `if` filter, so a hook with one runs at every action its `matcher` covers.
+A hook HeyGM cannot run as written stops every action it covers, so a mistake never lets an action through: a program or script named without its absolute path, a file from the project's folder, a `matcher` that is not a regular expression, or a `timeout` that is not between 1 and 600 seconds.
+HeyGM does not read Claude Code's `if` filter, so a hook with one runs at every action its `matcher` covers.
 
 The hooks of every place are joined, each hook running once however many places name it.
 A place that cannot be read adds no hook and turns `allowManagedHooksOnly` on.
@@ -182,11 +182,11 @@ While `allowedMcpServers` is set, a command that sets `PATH` or a variable that 
 A server the list leaves out cannot be added, and one added earlier stops and shows **Blocked by your organization**, keeping its keys and sign-in, until the person removes it or you allow it.
 Google's row shows **Blocked by your organization** when the list allows none of Google's services, and its sign-in is kept; while the list allows some of them, the crew's actions on the others are refused.
 On Windows, write each entry as its JSON text on a line of its own, such as `{"serverUrl":"https://mcp.notion.com/*"}`.
-Infinitary reads only these keys: `allowedMcpServers` and `deniedMcpServers` in Claude Code's managed settings limit Claude Code, not Infinitary.
+HeyGM reads only these keys: `allowedMcpServers` and `deniedMcpServers` in Claude Code's managed settings limit Claude Code, not HeyGM.
 Each sample carries both lists: in the Mac profile, delete the two lines of the comment around them, where each entry is a `<dict>` in an `<array>`; on Windows, enable **Allow only some MCP servers** and **Block some MCP tools**; with files, add `mcp-servers.json` to `managed-policy.d`.
 Replace the sample's entries with your own, since until you do the list allows only the servers it names.
 
-### The addresses of Infinitary's own MCP connections
+### The addresses of HeyGM's own MCP connections
 
 Slack, Google's services and the Notion, Linear and Atlassian picks in Settings connect at these addresses, so a list allows each one only when an entry matches its address:
 
@@ -211,8 +211,8 @@ A Google sign-in without Drive reaches only Gmail and Calendar, and its row stay
 Every other way to write an address on that computer is refused before anything connects: `[::1]`, another `127.` address, `0.0.0.0`, another name for that computer, an address with no port, and a port below 1024.
 A server added earlier at such an address stays listed with **Remove** but does not start, and one already running stops, until the person removes it or the key goes.
 A sign-in page on that computer that a server names is held to the same rule.
-A server Infinitary starts as a program is not reached at an address, so this key leaves it alone; `allowedMcpServers` limits it.
-Infinitary's own listeners on that computer, such as the one a sign-in comes back to, are not MCP servers and stay as they are.
+A server HeyGM starts as a program is not reached at an address, so this key leaves it alone; `allowedMcpServers` limits it.
+HeyGM's own listeners on that computer, such as the one a sign-in comes back to, are not MCP servers and stay as they are.
 
 ## Turn off skills and the person's own resources
 
@@ -222,7 +222,7 @@ Three more switches decide what a crewmate reads besides its task and its projec
 | --- | --- |
 | `disablePersonalResources` | The person's own global instructions and skills, and their own runbooks, copies of built-in runbooks included. A built-in runbook that a copy replaced serves again in its place, and copying a built-in is refused. |
 | `disableClaudePluginSkills` | Skills from the Claude Code plugins the person turned on. |
-| `disableRepositorySkills` | Skills from a project's own folders, on every model. The project's `AGENTS.md`, or its `CLAUDE.md` where it has none, still loads, and so do the runbooks Infinitary serves. |
+| `disableRepositorySkills` | Skills from a project's own folders, on every model. The project's `AGENTS.md`, or its `CLAUDE.md` where it has none, still loads, and so do the runbooks HeyGM serves. |
 
 A crew conversation reads these keys when it opens, so a change applies from a task's next start, and a conversation already open keeps what it read.
 A task follows them on every computer it runs on, and a computer that runs work under `disablePersonalResources` reads none of the person's resources, neither the copy sent from the first mate's computer nor its own.
@@ -320,7 +320,7 @@ Each entry is one line of text:
 
 An empty list allows no place, and a place that cannot be read allows none either.
 When several places set the list, a source must match an entry in every one.
-Infinitary checks the source before it fetches anything, and again when the person presses **Add it**.
+HeyGM checks the source before it fetches anything, and again when the person presses **Add it**.
 A runbook or panel added earlier from a place the list leaves out stops working, and Settings shows it as **Blocked by your organization** with **Remove**.
 Built-in runbooks keep working, and so do the runbooks and panels the person makes.
 Each sample carries the list: in the Mac profile, delete the two lines of the comment around it; on Windows, enable **Allow runbooks and panels only from some places** and put one entry on each line; with files, add `install-sources.json` to `managed-policy.d`.
@@ -332,36 +332,36 @@ It allows only **Automatic review** and **Ask first**, and gives one example rul
 Delete a key, or set a switch to `false`, to leave that part on, and replace the example rules with your own.
 Each also carries examples of your organization's hooks, an MCP server list and a list of places to add runbooks and panels from, set apart from the rest until you write your own ([Run your organization's hooks](#run-your-organizations-hooks), [Allow only some MCP servers](#allow-only-some-mcp-servers), [Allow runbooks and panels only from places you choose](#allow-runbooks-and-panels-only-from-places-you-choose)).
 
-- [Mac configuration profile](/policy/infinitary.mobileconfig) (`infinitary.mobileconfig`)
-- [Windows administrative template](/policy/Infinitary.admx) (`Infinitary.admx`) and [its English language file](/policy/en-US/Infinitary.adml) (`en-US/Infinitary.adml`)
+- [Mac configuration profile](/policy/heygm.mobileconfig) (`heygm.mobileconfig`)
+- [Windows administrative template](/policy/HeyGM.admx) (`HeyGM.admx`) and [its English language file](/policy/en-US/HeyGM.adml) (`en-US/HeyGM.adml`)
 - [Policy file](/policy/managed-policy.json) (`managed-policy.json`), and for its `managed-policy.d` folder a [hooks file](/policy/managed-policy.d/hooks.json), a [policy address file](/policy/managed-policy.d/policy-address.json), a [remote access list file](/policy/managed-policy.d/remote-access.json) that allows phones and work on other computers, an [MCP server list file](/policy/managed-policy.d/mcp-servers.json) and an [install sources file](/policy/managed-policy.d/install-sources.json)
 
 ## Where the policy lives
 
-Infinitary reads every place below that holds a policy, on every start and again within 30 seconds of a change, with no restart.
-Nothing in the person's home folder or in Infinitary's own data is ever read as a policy.
+HeyGM reads every place below that holds a policy, on every start and again within 30 seconds of a change, with no restart.
+Nothing in the person's home folder or in HeyGM's own data is ever read as a policy.
 
 | Computer | Place | Who writes it |
 | --- | --- | --- |
-| Mac | A configuration profile with a settings payload for `com.getinfinitary.infinitary`, which macOS keeps in `/Library/Managed Preferences` | Your device management service, or an administrator who installs the profile |
-| Windows | `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Infinitary` and `HKEY_CURRENT_USER\SOFTWARE\Policies\Infinitary` | Group Policy, or any management tool that imports administrative templates or sets registry values |
-| Mac | `managed-policy.json` in `/Library/Application Support/Infinitary` | An administrator |
-| Windows | `managed-policy.json` in `C:\ProgramData\Infinitary` | An administrator |
-| Linux | `managed-policy.json` in `/etc/infinitary` | An administrator |
+| Mac | A configuration profile with a settings payload for `com.heygm.heygm`, which macOS keeps in `/Library/Managed Preferences` | Your device management service, or an administrator who installs the profile |
+| Windows | `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\HeyGM` and `HKEY_CURRENT_USER\SOFTWARE\Policies\HeyGM` | Group Policy, or any management tool that imports administrative templates or sets registry values |
+| Mac | `managed-policy.json` in `/Library/Application Support/HeyGM` | An administrator |
+| Windows | `managed-policy.json` in `C:\ProgramData\HeyGM` | An administrator |
+| Linux | `managed-policy.json` in `/etc/heygm` | An administrator |
 
 Beside `managed-policy.json`, every `.json` file in a `managed-policy.d` folder is read too, so you can add a policy in pieces.
 
 ### On a Mac
 
-Upload `infinitary.mobileconfig` to your device management service as a custom profile, and assign it to the Macs you manage.
-The profile's settings payload has the type `com.getinfinitary.infinitary`, and its keys are the ones above: each switch `<true/>` or `<false/>`, `allowedApprovalModes` an `<array>` of `<string>` modes, `autoReview` a `<dict>` whose keys are the list names, each an `<array>` of `<string>` rules, and `hooks` a `<dict>` whose keys are the events, each an `<array>` of `<dict>` groups.
+Upload `heygm.mobileconfig` to your device management service as a custom profile, and assign it to the Macs you manage.
+The profile's settings payload has the type `com.heygm.heygm`, and its keys are the ones above: each switch `<true/>` or `<false/>`, `allowedApprovalModes` an `<array>` of `<string>` modes, `autoReview` a `<dict>` whose keys are the list names, each an `<array>` of `<string>` rules, and `hooks` a `<dict>` whose keys are the events, each an `<array>` of `<dict>` groups.
 To try it on one Mac, open the file, then approve it in System Settings → **General** → **Device Management** with an administrator's password.
 A profile installed for one account applies to that account only.
 
 ### On Windows
 
-Copy `Infinitary.admx` into `C:\Windows\PolicyDefinitions` and `Infinitary.adml` into `C:\Windows\PolicyDefinitions\en-US`, or into your domain's central store.
-The policies then appear under **Administrative Templates** → **Infinitary**, under both Computer Configuration and User Configuration.
+Copy `HeyGM.admx` into `C:\Windows\PolicyDefinitions` and `HeyGM.adml` into `C:\Windows\PolicyDefinitions\en-US`, or into your domain's central store.
+The policies then appear under **Administrative Templates** → **HeyGM**, under both Computer Configuration and User Configuration.
 **Enabled** writes the value `1`, which turns its part off, and **Disabled** writes `0`, which turns nothing off.
 **Limit the crew's approval modes** takes the allowed modes one a line, **Automatic review rules** takes each list's rules one a line, and **Run your organization's hooks** takes the hooks as JSON text on one line, as its explanation shows.
 Without the templates, set each switch yourself as a `REG_DWORD` of `1` under either policy key, `allowedApprovalModes` as a `REG_MULTI_SZ` of modes, `autoReview` as a subkey holding one `REG_MULTI_SZ` of rules for each list, named for the list, and `hooks` as a `REG_SZ` holding the hooks' JSON text.
@@ -371,13 +371,13 @@ Without the templates, set each switch yourself as a `REG_DWORD` of `1` under ei
 Put `managed-policy.json` in the folder for the computer's system, such as on Linux:
 
 ```sh
-sudo mkdir -p /etc/infinitary
-sudo install -m 644 managed-policy.json /etc/infinitary/managed-policy.json
+sudo mkdir -p /etc/heygm
+sudo install -m 644 managed-policy.json /etc/heygm/managed-policy.json
 ```
 
 The file is a JSON object of the keys above: each switch `true` or `false`, `allowedApprovalModes` an array of modes, `autoReview` an object of the four lists, each an array of rules, and `hooks` an object of events, as Claude Code's settings write it.
 Keep the folder and its files writable by administrators only, because anyone who can delete a policy file can lift it.
-On Windows, create `C:\ProgramData\Infinitary` yourself and give standard users read access only, since any account may otherwise create that folder and own what is in it.
+On Windows, create `C:\ProgramData\HeyGM` yourself and give standard users read access only, since any account may otherwise create that folder and own what is in it.
 
 ## The strictest value wins
 
@@ -386,7 +386,7 @@ A place that sets a key to `false` never turns back on what another place turned
 For `allowedApprovalModes`, a mode stays allowed only when every place that sets the key lists it, `autoReview` joins the rules of every place, and `hooks` joins the hooks of every place.
 
 On a Mac, a key that both a profile for the whole computer and a profile for one account set is the one exception.
-macOS keeps the computer's value alone for that account, even a looser one, and joins no lists, so Infinitary never sees the account's value.
+macOS keeps the computer's value alone for that account, even a looser one, and joins no lists, so HeyGM never sees the account's value.
 Put the stricter value in the computer's profile; a key only the account's profile sets still applies to that account.
 
 A place that holds a policy but cannot be read whole, such as a file that is not valid JSON or a value of the wrong type, counts as turning every part off and allows only **Ask first**.
@@ -432,7 +432,7 @@ Pin a second key to move to a new one without a gap.
 
 ### How each computer reads it
 
-Each computer reads the address when Infinitary starts, then every `policyRefreshMinutes`, with nothing in the request that names the computer or the person.
+Each computer reads the address when HeyGM starts, then every `policyRefreshMinutes`, with nothing in the request that names the computer or the person.
 It connects directly, without a proxy, and does not follow a redirect.
 It applies a copy only when a pinned key verifies its signature, its serial is not lower than the last one applied and it has not expired, and it keeps the last good copy, which still applies while the address cannot be reached, until its `expires`.
 Before the first good copy, and when an answer is badly signed, older or expired, the address counts as unreadable, which turns every part off.
@@ -447,8 +447,8 @@ A place that cannot be read, and keys or values this version does not know, each
 The row of a place that cannot be read also says why, such as no answer within 10 seconds or a key whose value has the wrong type, and since when.
 When a profile or registry key gives no answer within 10 seconds after it was read once, its last reading still applies for up to 60 seconds, and a row says since when it has not answered and until when that reading applies; after that it counts as a place that cannot be read.
 
-<img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="Settings, General, with Set by your organization between Reset Infinitary and Sharing: Task browsers and Connections from other devices both read Off, from the configuration profile." width="984" height="492" />
-<img class="picture-light" src="/pictures/organization-policy-light.webp" alt="Settings, General, with Set by your organization between Reset Infinitary and Sharing: Task browsers and Connections from other devices both read Off, from the configuration profile." width="984" height="492" />
+<img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="Settings, General, with Set by your organization between Reset HeyGM and Sharing: Task browsers and Connections from other devices both read Off, from the configuration profile." width="984" height="492" />
+<img class="picture-light" src="/pictures/organization-policy-light.webp" alt="Settings, General, with Set by your organization between Reset HeyGM and Sharing: Task browsers and Connections from other devices both read Off, from the configuration profile." width="984" height="492" />
 
 - With the crew's browser off, a task has no **Browser** tab, and a crewmate that asks for a browser is told your organization turned it off.
   Website sign-ins kept from before stay listed in Settings, with **Remove** still offered.
@@ -482,13 +482,13 @@ See [Settings](/settings/#general) for the rest of General, and [What leaves you
 - The iPhone and iPad app reads no policy of its own: it shows a computer whose remote access is off as out of reach, without naming the policy.
 - With remote access off, the computer still reaches the AI providers you use and the hosts where projects live, and still checks for updates.
 - With `disableRepositorySkills` on, a project's `AGENTS.md` or `CLAUDE.md` still reaches every crewmate whole, and a crewmate's shell can still read any file in the project, a skill's file included.
-- `allowedMcpServers` and `deniedMcpTools` limit MCP connections only: GitHub, GitLab, GitHub Enterprise, Bitbucket and the Infinitary command are not MCP connections and stay as they are.
+- `allowedMcpServers` and `deniedMcpTools` limit MCP connections only: GitHub, GitLab, GitHub Enterprise, Bitbucket and the HeyGM command are not MCP connections and stay as they are.
 - A crewmate's shell can run any program its approval mode lets it, an MCP client or a server's own program included, and no MCP key sees it; `allowedApprovalModes`, `autoReview` and `hooks` limit what the shell runs.
 - Claude crewmates never load a project's `.mcp.json`, the person's claude.ai connectors or their Claude Code plugins' MCP servers, whatever the policy says.
 
 ## Send usage, errors and an audit log to your collector
 
-Infinitary sends your organization's OpenTelemetry collector what you need to run it on many computers: every AI provider's usage, errors, a heartbeat, and an audit log of what the crew did outside the person's projects.
+HeyGM sends your organization's OpenTelemetry collector what you need to run it on many computers: every AI provider's usage, errors, a heartbeat, and an audit log of what the crew did outside the person's projects.
 It has no setting of its own for this: it reads the reporting setup in Claude Code's managed settings, the file an administrator already uses to collect Claude Code's own reports.
 It reads that file itself, so a computer where no one uses or signs in to Claude Code reports too.
 Nothing in the person's own settings overrides it, and they cannot remove it in the app.
@@ -507,7 +507,7 @@ Put the file where Claude Code reads its managed settings on each system:
 | Windows | `C:\Program Files\ClaudeCode\managed-settings.json` |
 | Linux | `/etc/claude-code/managed-settings.json` |
 
-Infinitary reads the same settings when your device management service delivers them another way that Claude Code reads, such as a Mac profile for `com.anthropic.claudecode` or the Windows registry.
+HeyGM reads the same settings when your device management service delivers them another way that Claude Code reads, such as a Mac profile for `com.anthropic.claudecode` or the Windows registry.
 Download a sample to start from:
 
 - [Managed settings for a Mac or Linux](/policy/claude-code/managed-settings.json) (`claude-code/managed-settings.json`)
@@ -540,24 +540,24 @@ Download a sample to start from:
 | `otelHeadersHelper` | A command that prints the headers your collector asks for, such as a token. |
 
 Claude Code's own client reads the same file and sends its own reports, so every provider's work arrives under the same names.
-A managed settings file that uses `policyHelper` sends nothing from Infinitary, since what that helper decides is never known to it.
+A managed settings file that uses `policyHelper` sends nothing from HeyGM, since what that helper decides is never known to it.
 
 ### Keep the collector's token out of the file
 
 The managed settings file must be readable by every account that uses the computer, so a token written in it, such as in `OTEL_EXPORTER_OTLP_HEADERS`, can be read by every local account.
 Use `otelHeadersHelper` instead: a command that prints a JSON object of headers, such as `{"Authorization": "Bearer …"}`.
-Infinitary runs it as Claude Code does, when it first sends and again every 29 minutes, so it can hand out a short-lived token.
+HeyGM runs it as Claude Code does, when it first sends and again every 29 minutes, so it can hand out a short-lived token.
 Have the command get its token from a place only the right accounts can read, such as your device management service or the computer's own certificate, rather than from a file every account can read.
 Claude Code uses the command's headers only over `http/protobuf` and `http/json`, so keep the samples' protocol if you use one.
 
 ### What arrives
 
-Every record carries `infinitary.computer` (`home` for the computer where the first mate lives, `work` for one that runs its tasks), the computer's name as `host.name`, the account Infinitary runs under as `user.name`, and the person's Claude Code sign-in email as `user.email` where there is one.
+Every record carries `heygm.computer` (`home` for the computer where the first mate lives, `work` for one that runs its tasks), the computer's name as `host.name`, the account HeyGM runs under as `user.name`, and the person's Claude Code sign-in email as `user.email` where there is one.
 
 - **Usage**: the metrics `claude_code.cost.usage` and `claude_code.token.usage` and a `claude_code.api_request` log record for each AI call, each with its `provider`, as Claude Code names its own.
-- **Errors**: an `infinitary.error` log record for each failed step of the first mate or a crewmate, each task that ends failed, and each crash of Infinitary's own processes, with `error.source`, `error.kind`, the role, the provider and the model.
+- **Errors**: an `heygm.error` log record for each failed step of the first mate or a crewmate, each task that ends failed, and each crash of HeyGM's own processes, with `error.source`, `error.kind`, the role, the provider and the model.
   With `OTEL_LOG_TOOL_DETAILS` on, it adds the error's `message`, with keys hidden and cut at 1,000 characters.
-- **Heartbeat**: the metric `infinitary.heartbeat` every 5 minutes, and `infinitary.report.waiting` ("Notice a computer that stops reporting" below).
+- **Heartbeat**: the metric `heygm.heartbeat` every 5 minutes, and `heygm.report.waiting` ("Notice a computer that stops reporting" below).
 - **Audit events**: log records named below.
 
 ### The audit events
@@ -567,30 +567,30 @@ Each also carries:
 
 | Field | Holds |
 | --- | --- |
-| `infinitary.audit.id` | One id per event, the same on every collector it reaches, so a repeat can be dropped. |
-| `infinitary.task.id`, `infinitary.task.key` | The task it belongs to. |
-| `infinitary.role` | `firstmate` or `crewmate`. |
-| `infinitary.harness` | `pi`, `claude` or `antigravity`. |
+| `heygm.audit.id` | One id per event, the same on every collector it reaches, so a repeat can be dropped. |
+| `heygm.task.id`, `heygm.task.key` | The task it belongs to. |
+| `heygm.role` | `firstmate` or `crewmate`. |
+| `heygm.harness` | `pi`, `claude` or `antigravity`. |
 
 The events and their own fields, and what `OTEL_LOG_TOOL_DETAILS` adds to each:
 
-- `infinitary.browser.page`: each page the crew's browser opened or was refused.
+- `heygm.browser.page`: each page the crew's browser opened or was refused.
   It carries the site as `url.domain`, `browser.outcome` (`opened` or `refused`) and, for a refusal, why as `browser.refusal`.
   The switch adds the whole address as `url.full`.
-- `infinitary.browser.download`: each download, once at its start and once at its end (`download.phase`).
+- `heygm.browser.download`: each download, once at its start and once at its end (`download.phase`).
   It carries `url.domain`, `file.size`, `download.outcome` (`completed`, `cancelled`, `interrupted` or `not-saved`) and, at the end of one that completed, the file's SHA-256 as `file.hash.sha256`.
   The switch adds `url.full` and the file's name as `file.name`.
-- `infinitary.integration.call`: each integration call.
+- `heygm.integration.call`: each integration call.
   It carries `integration.kind`, `integration.connection`, `integration.action`, `integration.effect` (`reads`, `changes` or `sends`), `integration.caller`, the yes that let it run as `integration.approval`, and `integration.outcome` (`ran`, `refused`, `unknown` or `asked`).
   The switch adds the call's input as `integration.input`, cut at 2,000 characters.
 - `claude_code.tool_result` with `tool_name` `Bash`: each shell command the first mate or a crewmate asked for, as Claude Code sends its own.
-  It carries `tool_use_id`, `success`, `duration_ms`, `tool_parameters` with the program's name as `bash_command`, and the exit code as `infinitary.shell.exit_code` where it is known.
-  The switch adds the whole command and its description to `tool_parameters` as `full_command` and `description`, the same as `tool_input`, and the folder relative to the project as `infinitary.shell.folder`; the command is cut at 2,000 characters.
-- `infinitary.shell.job_end`: a command that kept running in the background, when it exits.
-  It carries `tool_use_id`, `infinitary.shell.job_id`, `infinitary.shell.exit_code`, `success` and `duration_ms`.
+  It carries `tool_use_id`, `success`, `duration_ms`, `tool_parameters` with the program's name as `bash_command`, and the exit code as `heygm.shell.exit_code` where it is known.
+  The switch adds the whole command and its description to `tool_parameters` as `full_command` and `description`, the same as `tool_input`, and the folder relative to the project as `heygm.shell.folder`; the command is cut at 2,000 characters.
+- `heygm.shell.job_end`: a command that kept running in the background, when it exits.
+  It carries `tool_use_id`, `heygm.shell.job_id`, `heygm.shell.exit_code`, `success` and `duration_ms`.
 
-Keys, tokens and passwords Infinitary recognizes are hidden before anything is cut, and an address's user name and password are dropped.
-A session on Claude sends no `claude_code.tool_result` of Infinitary's: Claude Code's own client sends one for each of its commands, by the same `OTEL_LOG_TOOL_DETAILS`.
+Keys, tokens and passwords HeyGM recognizes are hidden before anything is cut, and an address's user name and password are dropped.
+A session on Claude sends no `claude_code.tool_result` of HeyGM's: Claude Code's own client sends one for each of its commands, by the same `OTEL_LOG_TOOL_DETAILS`.
 
 ### Forward audit events to your SIEM
 
@@ -604,11 +604,11 @@ processors:
     logs:
       log_record:
         - >-
-          not (body == "infinitary.browser.page"
-          or body == "infinitary.browser.download"
-          or body == "infinitary.integration.call"
+          not (body == "heygm.browser.page"
+          or body == "heygm.browser.download"
+          or body == "heygm.integration.call"
           or body == "claude_code.tool_result"
-          or body == "infinitary.shell.job_end")
+          or body == "heygm.shell.job_end")
 
 service:
   pipelines:
@@ -624,11 +624,11 @@ Replace the example's addresses with your own, and set `SIEM_TOKEN` where the co
 
 ### Notice a computer that stops reporting
 
-Each computer sends `infinitary.heartbeat` when Infinitary starts and every 5 minutes after, with `host.name`, `user.name`, the version as `infinitary.version`, a digest of the policy it reads as `infinitary.policy.digest` and the parts the policy turns off as `infinitary.policy.on`.
+Each computer sends `heygm.heartbeat` when HeyGM starts and every 5 minutes after, with `host.name`, `user.name`, the version as `heygm.version`, a digest of the policy it reads as `heygm.policy.digest` and the parts the policy turns off as `heygm.policy.on`.
 Alert on a computer whose heartbeat stops for longer than you expect a computer to be asleep or off, and on a digest that differs from the rest of its group, which shows a policy someone changed or removed.
 
-When your collector cannot be reached, Infinitary keeps what it would send on the computer for up to 7 days or 100 MB, sends it once the collector answers, and then sends an `infinitary.error` with `error.kind` `report_dropped` counting anything it had to drop.
-`infinitary.report.waiting` counts the batches waiting, so a gap followed by a burst means an outage, not a computer that went quiet.
+When your collector cannot be reached, HeyGM keeps what it would send on the computer for up to 7 days or 100 MB, sends it once the collector answers, and then sends an `heygm.error` with `error.kind` `report_dropped` counting anything it had to drop.
+`heygm.report.waiting` counts the batches waiting, so a gap followed by a burst means an outage, not a computer that went quiet.
 After a minute of failed sends, Settings → **Usage** tells the person that reports are not reaching your collector.
 
 ### What the audit log leaves out
@@ -642,10 +642,10 @@ After a minute of failed sends, Settings → **Usage** tells the person that rep
 - The exit of a background command stopped when its task ends.
 - Uses of Secrets and merges: Secrets keeps its own history of uses.
 
-## Infinitary is its own harness
+## HeyGM is its own harness
 
-Infinitary is the harness its first mate and crew run in.
-It runs models through other programs - Pi inside Infinitary, and the Claude Code and Antigravity programs the person installed - but it does not hand the crew to each program's own policy.
+HeyGM is the harness its first mate and crew run in.
+It runs models through other programs - Pi inside HeyGM, and the Claude Code and Antigravity programs the person installed - but it does not hand the crew to each program's own policy.
 You set the crew's rules in one place, the policy on this page, and the same rules hold whichever model or provider a task runs on.
 
 ### Carry over a Claude Code or Codex policy
@@ -653,74 +653,74 @@ You set the crew's rules in one place, the policy on this page, and the same rul
 Each control below stands for the Claude Code or Codex setting beside it, so an existing policy can be written again here.
 
 - **Where you set the rules**
-  - Infinitary: this page's policy, as a Mac configuration profile, Windows Group Policy, a policy file or a policy address.
+  - HeyGM: this page's policy, as a Mac configuration profile, Windows Group Policy, a policy file or a policy address.
   - Claude Code: managed settings, as `managed-settings.json`, a device management profile, the Windows registry or server-managed settings.
   - Codex: `requirements.toml` and managed configuration.
 - **How places combine**
-  - Infinitary: the strictest value of every place wins, and a place that cannot be read counts as the strictest.
+  - HeyGM: the strictest value of every place wins, and a place that cannot be read counts as the strictest.
   - Claude Code: the managed tier ranks above every other settings tier.
   - Codex: requirements limit what configuration may choose.
 - **Which approval modes are allowed**
-  - Infinitary: `allowedApprovalModes`.
+  - HeyGM: `allowedApprovalModes`.
   - Claude Code: `permissions.disableBypassPermissionsMode` and `permissions.disableAutoMode`.
   - Codex: `allowed_approval_policies` and `allowed_approvals_reviewers`.
 - **When the crew asks a person**
-  - Infinitary: **Crew actions**, one of **Full access**, **Automatic review** and **Ask first**, a card for anything sensitive or costly, and a person's click for every merge.
+  - HeyGM: **Crew actions**, one of **Full access**, **Automatic review** and **Ask first**, a card for anything sensitive or costly, and a person's click for every merge.
   - Claude Code: permission modes (`defaultMode`) and `ask` rules.
   - Codex: `approval_policy`.
 - **The automatic reviewer's rules**
-  - Infinitary: `autoReview`.
+  - HeyGM: `autoReview`.
   - Claude Code: `autoMode`, with the same four lists.
   - Codex: Auto-review's `guardian_policy_config`.
 - **Each action a crewmate takes**
-  - Infinitary: one check before every action on every model, where reads and edits inside the crewmate's own copy run and the approval mode decides the rest.
+  - HeyGM: one check before every action on every model, where reads and edits inside the crewmate's own copy run and the approval mode decides the rest.
   - Claude Code: `PreToolUse` hooks and permission rules (`permissions.allow`, `ask` and `deny`).
   - Codex: the approval policy and the sandbox.
 - **Hooks that check each action**
-  - Infinitary: `hooks`, in Claude Code's shape, and `allowManagedHooksOnly`, on every model.
+  - HeyGM: `hooks`, in Claude Code's shape, and `allowManagedHooksOnly`, on every model.
   - Claude Code: `hooks` and `allowManagedHooksOnly` in managed settings.
   - Codex: no equivalent.
 - **What the crew may touch**
-  - Infinitary: each crewmate works in its own copy of the project, and Infinitary has no sandbox of its own.
+  - HeyGM: each crewmate works in its own copy of the project, and HeyGM has no sandbox of its own.
   - Claude Code: `sandbox` and permission rules.
   - Codex: `allowed_permission_profiles` or `allowed_sandbox_modes`.
 - **Which outside tools are reached**
-  - Infinitary: integrations, each action allowed always, for one task, once, or asked each time.
+  - HeyGM: integrations, each action allowed always, for one task, once, or asked each time.
   - Claude Code: `allowedMcpServers` and `deniedMcpServers`.
   - Codex: `mcp_servers`.
 - **The crew's browser and connections from other devices**
-  - Infinitary: `disableBrowser` and `disableRemoteAccess`.
+  - HeyGM: `disableBrowser` and `disableRemoteAccess`.
   - Claude Code and Codex: no equivalent.
 - **Which model runs**
-  - Infinitary: the accounts the person connects, and the models Infinitary picks among them.
+  - HeyGM: the accounts the person connects, and the models HeyGM picks among them.
   - Claude Code: `model` and `availableModels`.
   - Codex: `model`.
 - **Usage records for your company**
-  - Infinitary: a Claude Code reporting setup in managed settings keeps reporting, and `disableUsageConnection` turns off the person's own.
+  - HeyGM: a Claude Code reporting setup in managed settings keeps reporting, and `disableUsageConnection` turns off the person's own.
   - Claude Code: `env` reporting keys and `otelHeadersHelper`.
   - Codex: `otel`.
 
-Codex's requirements are not read: a Codex model runs inside Infinitary, through Pi, where this page's policy is the only one.
+Codex's requirements are not read: a Codex model runs inside HeyGM, through Pi, where this page's policy is the only one.
 Write an existing Codex policy again here; until you do, a Codex model follows only this page's policy.
 
 ### What Claude Code and Antigravity still enforce
 
-Two of the programs Infinitary runs models through are whole programs with a company policy of their own, which they enforce inside every session whatever Infinitary asks.
+Two of the programs HeyGM runs models through are whole programs with a company policy of their own, which they enforce inside every session whatever HeyGM asks.
 A model on either answers to two policies, this page's and its program's; a model through Pi answers to this page's alone.
 
 - **Claude Code** reads its managed settings in every session: its `deny` and `ask` rules, its hooks, its sandbox, its MCP server lists, its auto mode's `autoMode` rules and the permission modes it accepts.
-  Infinitary asks it only for a mode those settings allow: permission bypass when allowed, otherwise auto mode, otherwise ask-first mode, where every action but a read or an edit inside the crewmate's own copy waits for the person's yes on a card.
+  HeyGM asks it only for a mode those settings allow: permission bypass when allowed, otherwise auto mode, otherwise ask-first mode, where every action but a read or an edit inside the crewmate's own copy waits for the person's yes on a card.
   Server-managed settings can reach Claude Code only after it starts: when they turn permission bypass off, a crewmate's Claude Code moves to the mode they allow and the crewmate keeps working.
   An action Claude Code holds for a person runs only after the person's yes on a card.
-  When your Claude Code policy forces auto mode, Claude's own reviewer decides each action, with your `autoReview` rules passed to it as its `autoMode` setting, and Infinitary's reviewer is not asked as well, so two reviews never stack.
+  When your Claude Code policy forces auto mode, Claude's own reviewer decides each action, with your `autoReview` rules passed to it as its `autoMode` setting, and HeyGM's reviewer is not asked as well, so two reviews never stack.
   Settings → **General** names a Claude Code policy that turns permission bypass off, and says which mode Claude crewmates work in.
-  When its sandbox lets no command out (`allowUnsandboxedCommands` set to `false`), a crewmate's commands cannot reach Infinitary, so a Claude crewmate runs Infinitary's own commands through Infinitary's tool `mcp__infinitary__app_command` instead, and every other command stays in the sandbox.
-  Infinitary carries out those commands in its own process, outside the sandbox, as it does for every crewmate, so the sandbox's network and file rules do not bind them: the crew's browser opens pages within [its own limits](#limit-what-the-crews-browser-opens), integrations reach their services, and Infinitary reads the files a command names, such as a card's body.
-  Infinitary refuses there each command that would have it start a program outside the sandbox.
-  A hook sees those calls under that tool's name, and Infinitary checks each one as it checks an action on any other model, since Claude's reviewer leaves Infinitary's own tools to Infinitary.
-  When your policy also accepts only its own permission rules (`allowManagedPermissionRulesOnly`), Claude's reviewer decides those calls too, and Infinitary's reviewer is not asked.
+  When its sandbox lets no command out (`allowUnsandboxedCommands` set to `false`), a crewmate's commands cannot reach HeyGM, so a Claude crewmate runs HeyGM's own commands through HeyGM's tool `mcp__heygm__app_command` instead, and every other command stays in the sandbox.
+  HeyGM carries out those commands in its own process, outside the sandbox, as it does for every crewmate, so the sandbox's network and file rules do not bind them: the crew's browser opens pages within [its own limits](#limit-what-the-crews-browser-opens), integrations reach their services, and HeyGM reads the files a command names, such as a card's body.
+  HeyGM refuses there each command that would have it start a program outside the sandbox.
+  A hook sees those calls under that tool's name, and HeyGM checks each one as it checks an action on any other model, since Claude's reviewer leaves HeyGM's own tools to HeyGM.
+  When your policy also accepts only its own permission rules (`allowManagedPermissionRulesOnly`), Claude's reviewer decides those calls too, and HeyGM's reviewer is not asked.
 - **Antigravity** runs its own agent loop under the person's Google account and Google's terms.
-  It asks Infinitary before every action, and Infinitary answers each through the same check as every other model, with its own reviewer under **Automatic review**.
+  It asks HeyGM before every action, and HeyGM answers each through the same check as every other model, with its own reviewer under **Automatic review**.
   An action Antigravity refuses on its own stays refused.
 
-Infinitary never loosens either program's policy: it passes no setting that weakens it, and never runs a refused action another way.
+HeyGM never loosens either program's policy: it passes no setting that weakens it, and never runs a refused action another way.

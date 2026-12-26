@@ -1,17 +1,17 @@
 ---
 title: Tệp của dự án
-description: Giữ các tự động hóa, quy trình, bảng và một số cài đặt của một kho lưu trữ ngay bên cạnh mã của nó, trong thư mục .infinitary, để mọi người làm việc trên đó cùng dùng chung.
+description: Giữ các tự động hóa, quy trình, bảng và một số cài đặt của một kho lưu trữ ngay bên cạnh mã của nó, trong thư mục .heygm, để mọi người làm việc trên đó cùng dùng chung.
 ---
 
-Một kho lưu trữ có thể giữ một số cài đặt của riêng nó, các tự động hóa, các quy trình và các bảng của nó bên cạnh mã, trong thư mục `.infinitary` ở cấp trên cùng.
-Mọi người thêm kho lưu trữ đó vào Infinitary sẽ dùng chung các cài đặt, tự động hóa, quy trình và bảng này, và một thay đổi đối với chúng được xem xét và gộp như mọi thay đổi khác.
-Infinitary chỉ đọc thư mục này từ nhánh mặc định của kho lưu trữ, nên một chỉnh sửa trên nhánh khác, hoặc một chỉnh sửa chưa được commit, không thay đổi gì.
+Một kho lưu trữ có thể giữ một số cài đặt của riêng nó, các tự động hóa, các quy trình và các bảng của nó bên cạnh mã, trong thư mục `.heygm` ở cấp trên cùng.
+Mọi người thêm kho lưu trữ đó vào HeyGM sẽ dùng chung các cài đặt, tự động hóa, quy trình và bảng này, và một thay đổi đối với chúng được xem xét và gộp như mọi thay đổi khác.
+HeyGM chỉ đọc thư mục này từ nhánh mặc định của kho lưu trữ, nên một chỉnh sửa trên nhánh khác, hoặc một chỉnh sửa chưa được commit, không thay đổi gì.
 Một tệp có thể mô tả một cài đặt, một tự động hóa, một quy trình hoặc một bảng, nhưng không bao giờ duyệt điều gì thay bạn: một tự động hóa, quy trình hoặc bảng mới chờ bạn bật nó.
 
 ## Thư mục {#the-folder}
 
 ```
-.infinitary/
+.heygm/
   settings.json
   rules/
     weekly-tidy.json
@@ -31,7 +31,7 @@ Một tệp có thể mô tả một cài đặt, một tự động hóa, một
 - Mỗi thư mục trong `runbooks` là một quy trình của dự án.
 - Mỗi thư mục trong `panels` là một bảng của dự án.
 
-Infinitary không đọc tệp nào khác trong thư mục, và nêu tên mọi tệp khác mà nó tìm thấy ở đó trên trang của dự án.
+HeyGM không đọc tệp nào khác trong thư mục, và nêu tên mọi tệp khác mà nó tìm thấy ở đó trên trang của dự án.
 Tệp nào cũng không bắt buộc, và mỗi tệp nằm ngoài `runbooks` và `panels` chứa tối đa 64 KB văn bản.
 
 ## Cài đặt {#settings}
@@ -41,7 +41,7 @@ Mỗi cài đặt đều không bắt buộc:
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-settings.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-settings.schema.json",
   "scope": "The website and its blog.",
   "rigor": "reviewed",
   "requireChecks": true,
@@ -69,7 +69,7 @@ Mỗi tự động hóa là hai tệp cùng tên, là khóa của nó: các từ
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-rule.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-rule.schema.json",
   "name": "Weekly tidy",
   "when": {
     "kind": "weekly",
@@ -101,7 +101,7 @@ Say which ones to drop.
 - `timeZone` là một tên như `"America/New_York"`.
   Nếu không có, một tự động hóa hằng ngày hoặc hằng tuần chạy theo múi giờ của máy tính nơi thuyền phó của bạn hoạt động.
 
-Infinitary liệt kê mỗi tự động hóa trong **Cài đặt → Tự động hóa** cùng với tệp và phiên bản mà nó lấy từ đó.
+HeyGM liệt kê mỗi tự động hóa trong **Cài đặt → Tự động hóa** cùng với tệp và phiên bản mà nó lấy từ đó.
 Một tự động hóa mới bắt đầu dưới dạng bản nháp và chỉ chạy khi bạn bật nó, như mọi tự động hóa khác (xem [Bật tự động hóa](/vi/automation/#turn-it-on)).
 **Thiết lập** hiện tên, thời điểm và yêu cầu của nó nhưng không chỉnh sửa chúng: hãy thay đổi các tệp của nó.
 Bạn vẫn có thể tạm dừng và tiếp tục nó.
@@ -120,26 +120,26 @@ Các bảng mà nó nêu tên hiển thị trong dự án này khi quy trình đ
 
 Một quy trình mới đến ở trạng thái tắt và không hướng dẫn ai.
 Hãy bật nó trong **Cài đặt → Quy trình**, dưới **Từ các dự án của bạn**, rồi chọn **Thêm** trên thẻ nêu tên kho lưu trữ, phiên bản, những gì nó chạm tới và bất kỳ quy trình tích hợp sẵn nào nó tắt.
-Infinitary giữ một bản sao của phiên bản đó, và chỉ bản sao này hướng dẫn: thuyền phó của bạn, và thủy thủ đoàn của các tác vụ trong dự án này.
+HeyGM giữ một bản sao của phiên bản đó, và chỉ bản sao này hướng dẫn: thuyền phó của bạn, và thủy thủ đoàn của các tác vụ trong dự án này.
 
 ## Bảng {#panels}
 
 Mỗi thư mục trong `panels`, chẳng hạn `panels/deploys/`, là một bảng cho dự án chứa kho lưu trữ đó.
 Nó chứa một tệp `manifest.json` và một tệp `panel.tsx`, như mọi bảng đã thêm, nhưng không có `name` hoặc `version`, vì kho lưu trữ là bên tạo ra nó và mỗi commit là một phiên bản.
-Một thư mục bảng không được chứa `server.ts`: một bảng từ dự án không chạy mã riêng nào trong Infinitary, và thư mục đó được nêu tên trên trang của dự án.
+Một thư mục bảng không được chứa `server.ts`: một bảng từ dự án không chạy mã riêng nào trong HeyGM, và thư mục đó được nêu tên trên trang của dự án.
 Một kho lưu trữ mang đến tối đa 20 bảng, và tên của một thư mục là các từ viết thường nối với nhau bằng dấu gạch nối.
 
 Một bảng mới đến ở trạng thái tắt và không hiển thị ở đâu cả.
 Hãy bật nó trong **Cài đặt → Bảng**, dưới **Từ các dự án của bạn**, rồi chọn **Thêm** trên thẻ nêu tên kho lưu trữ, phiên bản, và những gì bảng đọc, những dịch vụ nó liên lạc tới, liệu nó có di chuyển tác vụ không và những cài đặt nào nó thay đổi.
-Infinitary giữ một bản sao của phiên bản đó, chỉ hiển thị nó trong dự án này, và giữ những gì bạn đã đồng ý.
+HeyGM giữ một bản sao của phiên bản đó, chỉ hiển thị nó trong dự án này, và giữ những gì bạn đã đồng ý.
 Xem [Bảng từ các dự án của bạn](/vi/panels/#panels-from-your-projects) để biết nó hiển thị thế nào.
 
 ## Khi nào một thay đổi có hiệu lực {#when-a-change-takes-effect}
 
-- Một thay đổi do Infinitary gộp có hiệu lực khi nó đã ở trên nhánh mặc định, dù bạn nhấp vào thẻ gộp của nó hay nó tự được gộp theo cài đặt của dự án hoặc một chỉ dẫn cho phép.
+- Một thay đổi do HeyGM gộp có hiệu lực khi nó đã ở trên nhánh mặc định, dù bạn nhấp vào thẻ gộp của nó hay nó tự được gộp theo cài đặt của dự án hoặc một chỉ dẫn cho phép.
   Nếu nó đến nhánh mặc định từ nhánh làm việc của bạn trong một commit gộp duy nhất, nó sẽ chờ **Áp dụng**.
   Nó cũng chờ **Áp dụng** nếu máy chủ dự án gộp một lần đẩy được thực hiện sau khi việc gộp đã được duyệt.
-- Mọi thay đổi khác đều phải chờ, chẳng hạn một thay đổi do người khác gộp bên ngoài Infinitary, hoặc được đẩy thẳng lên nhánh mặc định.
+- Mọi thay đổi khác đều phải chờ, chẳng hạn một thay đổi do người khác gộp bên ngoài HeyGM, hoặc được đẩy thẳng lên nhánh mặc định.
   Trang của dự án, hoặc trang của tự động hóa, hiện **Trước**, **Sau** và **Áp dụng**, và giữ những gì bạn đã duyệt cho đến khi bạn chọn **Áp dụng**.
 - Khi bạn thêm một kho lưu trữ mà thư mục của nó đã đặt sẵn điều gì đó, các cài đặt của nó chờ **Áp dụng**, các tự động hóa của nó đến dưới dạng bản nháp và các quy trình của nó đến ở trạng thái tắt.
 - Một quy trình cũng theo cùng quy tắc này: một thay đổi đang chờ bạn hiện từng tệp đã thay đổi dưới **Từ các dự án của bạn** trong **Cài đặt → Quy trình**, với **Trước**, **Sau** và **Áp dụng**, và phiên bản bạn đã thêm tiếp tục hướng dẫn cho đến khi bạn chọn **Áp dụng**.
@@ -157,7 +157,7 @@ Một tệp nêu một trong những thứ này sẽ không được dùng, và 
 
 ## Khi một tệp có vấn đề {#when-a-file-has-a-problem}
 
-Một tệp Infinitary không dùng được, chẳng hạn một tệp không phải JSON hợp lệ, nêu một cài đặt mà Infinitary không biết, có một tệp tự động hóa thiếu tệp đi cùng, có yêu cầu trống hoặc chạy thường xuyên hơn 15 phút một lần, sẽ được nêu tên trên trang của dự án trong **Cài đặt → Dự án**, cùng với phiên bản mà Infinitary đã đọc.
+Một tệp HeyGM không dùng được, chẳng hạn một tệp không phải JSON hợp lệ, nêu một cài đặt mà HeyGM không biết, có một tệp tự động hóa thiếu tệp đi cùng, có yêu cầu trống hoặc chạy thường xuyên hơn 15 phút một lần, sẽ được nêu tên trên trang của dự án trong **Cài đặt → Dự án**, cùng với phiên bản mà HeyGM đã đọc.
 Thuyền phó của bạn cũng báo cho bạn trong một ghi chú, một lần cho mỗi phiên bản có vấn đề.
 Một vấn đề chỉ giữ lại tệp của chính nó: một tự động hóa giữ phiên bản đã áp dụng gần nhất, các cài đặt giữ phiên bản của chúng, và mọi thứ khác trong thư mục vẫn được áp dụng.
 
@@ -165,9 +165,9 @@ Một vấn đề chỉ giữ lại tệp của chính nó: một tự động h
 
 Một trình soạn thảo hiểu JSON Schema, chẳng hạn Visual Studio Code, sẽ kiểm tra một tệp và gợi ý các trường của nó khi tệp nêu lược đồ của nó trong `$schema`:
 
-- `https://docs.getinfinitary.com/schemas/project-settings.schema.json` cho `settings.json`
-- `https://docs.getinfinitary.com/schemas/project-rule.schema.json` cho tệp `.json` của mỗi tự động hóa
-- `https://docs.getinfinitary.com/schemas/project-runbook.schema.json` cho `runbook.json` của mỗi quy trình
+- `https://docs.heygm.invalid/schemas/project-settings.schema.json` cho `settings.json`
+- `https://docs.heygm.invalid/schemas/project-rule.schema.json` cho tệp `.json` của mỗi tự động hóa
+- `https://docs.heygm.invalid/schemas/project-runbook.schema.json` cho `runbook.json` của mỗi quy trình
 
 ## Tiếp theo {#next}
 

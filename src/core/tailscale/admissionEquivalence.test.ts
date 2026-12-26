@@ -299,7 +299,7 @@ describe("built-in Tailscale admission equivalence (bounded check)", () => {
         ],
       }),
     });
-    pairing.offerTailscale(() => ["100.64.0.10:47623", "infinitary-home.tail1234.ts.net:47623"]);
+    pairing.offerTailscale(() => ["100.64.0.10:47623", "heygm-home.tail1234.ts.net:47623"]);
     const farewells = new ResetFarewells({
       dataDir: join(dir, "home"),
       said: () => {},

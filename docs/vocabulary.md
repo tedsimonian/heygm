@@ -1,9 +1,9 @@
 # The vocabulary (plain-language pass)
 
 The code side of the plain-language pass.
-The design skill’s [Vocabulary](../.claude/skills/infinitary-design/copy/Vocabulary.prompt.md) owns the rule and its say / never-say table.
+The design skill’s [Vocabulary](../.claude/skills/heygm-design/copy/Vocabulary.prompt.md) owns the rule and its say / never-say table.
 Its computer naming row covers local screens, other screens, shared copy and the docs site.
-The [glossaries](../.claude/skills/infinitary-design/copy/glossary/README.md) carry the same distinction for translations.
+The [glossaries](../.claude/skills/heygm-design/copy/glossary/README.md) carry the same distinction for translations.
 
 ## Notes
 

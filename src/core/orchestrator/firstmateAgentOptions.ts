@@ -161,7 +161,7 @@ export type FirstmateAgentOptions = {
    * says how much is saved, never a saved word; absent, its tools and context are exactly as before.
    */
   knowledge?: KnowledgeService;
-  /** The agents' read-only query over the record's views, served as `infinitary-task-axi sql` where the seat serves commands. */
+  /** The agents' read-only query over the record's views, served as `heygm-task-axi sql` where the seat serves commands. */
   agentSql?: import("../sql/agentSql").AgentSql;
   /** The cron-prompt scheduler (R3); absent = no scheduling tools. */
   scheduler?: import("./scheduler").Scheduler;

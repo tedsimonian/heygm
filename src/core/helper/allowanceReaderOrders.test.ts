@@ -28,7 +28,7 @@ afterEach(async () => {
 });
 
 async function world() {
-  const { vault, accounts } = await ownStore("infinitary-allowance-reader-orders-");
+  const { vault, accounts } = await ownStore("heygm-allowance-reader-orders-");
   let signIns: DeviceSignIns | undefined;
   const host = new SignInHost({
     accounts: {

@@ -31,15 +31,15 @@ import { createClaudeSessionFactory } from "./session";
  * the default login, the crewmates' model, a crewmate's own prompt and
  * tools with callbacks that only answer - against Anthropic.
  *
- * OPT-IN ONLY (`INFINITARY_CLAUDE_REATTACH_LIVE=1`), never in CI: it spends
+ * OPT-IN ONLY (`HEYGM_CLAUDE_REATTACH_LIVE=1`), never in CI: it spends
  * about a dozen turns of the person's plan and waits past the one-minute
- * let-go. It never starts a sign-in. `INFINITARY_CLAUDE_REATTACH_OUT` names
+ * let-go. It never starts a sign-in. `HEYGM_CLAUDE_REATTACH_OUT` names
  * a file for the readings. The hermetic twin is
  * `claudeIdleReattach.integration.test.ts`.
  */
 
-const LIVE = process.env.INFINITARY_CLAUDE_REATTACH_LIVE === "1";
-const OUT = process.env.INFINITARY_CLAUDE_REATTACH_OUT;
+const LIVE = process.env.HEYGM_CLAUDE_REATTACH_LIVE === "1";
+const OUT = process.env.HEYGM_CLAUDE_REATTACH_OUT;
 /** Past the app's let-go and its next 15 s look, well inside the client's one-hour cache marks. */
 const WAIT_MS = 2 * 60 * 1000;
 const MODEL = "claude-opus-5-5";
@@ -134,7 +134,7 @@ function cached({ usage, requests }: { usage: Usage; requests: number }): string
 
 describe.runIf(LIVE)("a crewmate's Claude client let go while it waits, on this login", () => {
   it("reattaches with its conversation, cache, files, folder and background work intact", async () => {
-    const home = scratchDir("infinitary-claude-reattach-live-");
+    const home = scratchDir("heygm-claude-reattach-live-");
     const folder = join(home, "worktree");
     mkdirSync(folder, { recursive: true });
     const cwd = realpathSync(folder);
@@ -155,7 +155,7 @@ describe.runIf(LIVE)("a crewmate's Claude client let go while it waits, on this 
     });
     const crewmate = (folder: string) =>
       crewmateSessionSpec(
-        appPathsFor(scratchDir("infinitary-claude-reattach-live-app-")),
+        appPathsFor(scratchDir("heygm-claude-reattach-live-app-")),
         {
           ...crewmateToolDelegate(),
           machineId: LOCAL_MACHINE_ID,

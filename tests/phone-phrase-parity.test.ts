@@ -11,9 +11,9 @@ import {
 } from "../scripts/generate-messages.ts";
 import exceptions from "./fixtures/phone-phrase-exceptions.json" with { type: "json" };
 
-const ios = "ios/Infinitary";
+const ios = "ios/HeyGM";
 const android = ["android/app/src/main", "android/kit/src/main"];
-const kotlinMessages = `${android[1]}/kotlin/com/getinfinitary/kit/PhoneMessages.generated.kt`;
+const kotlinMessages = `${android[1]}/kotlin/com/heygm/kit/PhoneMessages.generated.kt`;
 
 function* sourceFiles(root: string): Generator<string> {
   for (const entry of readdirSync(root, { withFileTypes: true })) {
@@ -70,12 +70,9 @@ function source(path: string): string {
 it("accounts for every generated phrase used on just one phone", () => {
   const iphone = nativeUsage(
     readFileSync(PHONE_MESSAGES_PATH, "utf8"),
-    [
-      "InfinitaryApp",
-      "InfinitaryKit/Sources",
-      "InfinitaryNotifications",
-      "InfinitaryWidget",
-    ].flatMap((root) => [...sourceFiles(`${ios}/${root}`)]),
+    ["HeyGMApp", "HeyGMKit/Sources", "HeyGMNotifications", "HeyGMWidget"].flatMap((root) => [
+      ...sourceFiles(`${ios}/${root}`),
+    ]),
     "swift",
   );
   const google = nativeUsage(

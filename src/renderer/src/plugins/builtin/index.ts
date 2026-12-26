@@ -173,11 +173,11 @@ export const builtinBindings: PluginBindings = {
       onAView: true,
       onAnOlderFirstMate: true,
       enabled: async () =>
-        (await window.infinitary.devices
+        (await window.heygm.devices
           .thisMac()
           .then((thisMac) => thisMac.role === "view")
           .catch(() => false)) ||
-        window.infinitary.devices
+        window.heygm.devices
           .shown()
           .then((result) => result.shown)
           .catch(() => false),
@@ -188,7 +188,7 @@ export const builtinBindings: PluginBindings = {
       frame: observeTemplate,
       // Main already gates the IPC; a failure to ask reads as "off".
       enabled: () =>
-        window.infinitary.observe
+        window.heygm.observe
           .enabled()
           .then((result) => result.enabled)
           .catch(() => false),
@@ -273,7 +273,7 @@ function gateHolder(host: PluginHost, gate: AppPanelGate, title: string) {
           unregister = registerGate(host, gate);
           for (const folder of folders) railRefusals.clear("app", folder.id);
         } catch (error) {
-          console.warn(`[infinitary] the ${title} panel was not mounted: ${String(error)}`);
+          console.warn(`[heygm] the ${title} panel was not mounted: ${String(error)}`);
           for (const folder of folders) {
             railRefusals.refuse("app", folder.id, refusalWords(error));
           }
@@ -321,11 +321,11 @@ export function startGatedPanels(host: PluginHost): () => void {
     return reads.run("knowledge", async () => {
       if (stopped) return;
       await round
-        .ask("inf:knowledge:enabled", [], () => window.infinitary.knowledge.enabled())
+        .ask("inf:knowledge:enabled", [], () => window.heygm.knowledge.enabled())
         .then(({ enabled, held }) => {
           if (stopped) return;
           if (enabled && !off) {
-            off = window.infinitary.events.on((event) => {
+            off = window.heygm.events.on((event) => {
               if (
                 event.type === "knowledge_changed" ||
                 event.type === "memory_noted" ||
@@ -392,7 +392,7 @@ export function startGatedPanels(host: PluginHost): () => void {
   );
   const askRunbooks = (round = new ReadRound()) => {
     return round
-      .ask("inf:settings:runbooks:get", [], () => window.infinitary.settings.getRunbooks())
+      .ask("inf:settings:runbooks:get", [], () => window.heygm.settings.getRunbooks())
       .then((runbooks) => {
         if (stopped) return;
         const gates = runbookGatesOf(runbooks);
@@ -401,7 +401,7 @@ export function startGatedPanels(host: PluginHost): () => void {
       .catch(() => {});
   };
   askRunbooks();
-  const offRunbooks = window.infinitary.events.on((event) => {
+  const offRunbooks = window.heygm.events.on((event) => {
     if (event.type === "runbooks_changed") askRunbooks();
   });
 

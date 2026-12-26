@@ -80,14 +80,14 @@ import { createTask, RUN_STOP_FILE } from "./windowsTask";
  * (docs/helper.md, "A copy that does not start"): the agent's file and the
  * record are put back should the copy not reach the home in time.
  *
- * A home on the other side of the Infinitary rename sends that app, under
- * its own name (FI3-1780 step 2): `Infinitary.app` to a computer that keeps
+ * A home on the other side of the HeyGM rename sends that app, under
+ * its own name (FI3-1780 step 2): `HeyGM.app` to a computer that keeps
  * `Firstmate 3000.app`, or back. It is kept beside the one here, and the
  * background moves to it, under that app's own label, before the run ends;
  * the old copy and agent go once the run let the folder go (`afterRun`),
  * kept aside on trial while the new agent runs, and put back with the old
  * agent should the new copy not reach the home in time.
- * An app that keeps its work in another folder - Infinitary's - takes the
+ * An app that keeps its work in another folder - HeyGM's - takes the
  * work there first: once the run let the folder go, the whole data folder
  * moves into that app's own with the one-time move (src/core/folderMove/),
  * and only then does the background move to the copy, in the new folder.
@@ -447,7 +447,7 @@ export async function downloadHere(options: DownloadHereOptions): Promise<Downlo
       options.onProgress({ ...count, state: "downloading" });
     });
     if (code !== 0) {
-      options.log?.(`could not download Infinitary here (${code ?? "stopped"})`);
+      options.log?.(`could not download HeyGM here (${code ?? "stopped"})`);
       return { fallback: code === 7 ? "mismatch" : "failed", ...last };
     }
     const bundle = readdirSync(into).find((entry) => entry.endsWith(".app"));
@@ -484,7 +484,7 @@ function runDownload(
   const { url, sha256 } = options.download;
   const idle = String(options.idleSeconds ?? DOWNLOAD_IDLE_SECONDS);
   return new Promise((resolve) => {
-    const child = spawn("/bin/sh", ["-c", script, "infinitary", into, sha256, url, idle], {
+    const child = spawn("/bin/sh", ["-c", script, "heygm", into, sha256, url, idle], {
       env: hostEnv(),
       stdio: ["ignore", "pipe", "ignore"],
     });
@@ -572,7 +572,7 @@ async function keepRenamed(
     rmSync(kept, { recursive: true, force: true });
     rmSync(previous, { recursive: true, force: true });
     throw new Error(
-      `Infinitary could not start in the background from the home's copy, so nothing changed: ${(error as Error).message}`,
+      `HeyGM could not start in the background from the home's copy, so nothing changed: ${(error as Error).message}`,
     );
   }
   const before = installed.service;
@@ -700,7 +700,7 @@ function windowsKeeps(
 /** The home's version for this PC, as the update order gets it: its published zip, relayed by the home. */
 async function updateWindows(keep: WindowsKeep, options: UpdateHereOptions): Promise<UpdatedHere> {
   if (!readsFetchAppSystem(options.homeProtocol ?? ""))
-    throw new Error("The home cannot send Infinitary for Windows, so nothing changed.");
+    throw new Error("The home cannot send HeyGM for Windows, so nothing changed.");
   const into = mkdtempSync(join(keep.dataDir, "update-"));
   try {
     const zip = await getFirstmate(
@@ -715,7 +715,7 @@ async function updateWindows(keep: WindowsKeep, options: UpdateHereOptions): Pro
       true,
     );
     if (!zip.endsWith(".zip"))
-      throw new Error("The home sent another app than Infinitary for Windows, so nothing changed.");
+      throw new Error("The home sent another app than HeyGM for Windows, so nothing changed.");
     return { restarts: true, afterRun: await keepWindows(keep, zip, options) };
   } finally {
     rmSync(into, { recursive: true, force: true });
@@ -734,7 +734,7 @@ async function downloadWindows(
   options: DownloadHereOptions,
 ): Promise<DownloadedHere> {
   const into = mkdtempSync(join(keep.dataDir, "update-"));
-  const zip = join(into, "Infinitary.zip");
+  const zip = join(into, "HeyGM.zip");
   let last: DownloadCount = { received: 0 };
   const idle = new AbortController();
   const idleMs = (options.idleSeconds ?? DOWNLOAD_IDLE_SECONDS) * 1000;
@@ -752,7 +752,7 @@ async function downloadWindows(
       });
     } catch (error) {
       // i18n-exempt: a line in this computer's own log, read in English like its others
-      options.log?.(`could not download Infinitary here: ${String(error)}`);
+      options.log?.(`could not download HeyGM here: ${String(error)}`);
       return {
         fallback: error instanceof UpdateChecksumProblem ? "mismatch" : "failed",
         ...last,
@@ -887,7 +887,7 @@ async function getFirstmate(
   keepZip = false,
 ): Promise<string> {
   const notWhole = () =>
-    new Error(`Infinitary did not arrive whole from the ${COMPUTER.one} that sent it.`);
+    new Error(`HeyGM did not arrive whole from the ${COMPUTER.one} that sent it.`);
   let form = "tar" as "tar" | "zip" | "appimage";
   let tar: ChildProcess | null = null;
   let unpacked: Promise<number | null> = Promise.resolve(0);

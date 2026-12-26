@@ -90,7 +90,7 @@ describe("VoiceModelService", () => {
   // Outside issue #1498: the bar counted finished files, so it read 71% once
   // the five small files were in, before the 1.27 GB encoder had sent a byte.
   it("bar follows the bytes received across the missing files, for every set of them (#1498)", async () => {
-    const root = scratchDir("infinitary-voice-bytes-");
+    const root = scratchDir("heygm-voice-bytes-");
     const servings: Serving[] = [];
     for (const contentLength of [false, true])
       for (const chunks of [[Number.MAX_SAFE_INTEGER], [1, 7, 1_000, 4_096]])
@@ -157,7 +157,7 @@ describe("VoiceModelService", () => {
   it("sends one progress event per 0.1% of the run's bytes and one per file's end (#1498)", async () => {
     const chunks = [64];
     const events: VoiceDownloadProgress[] = [];
-    const service = new VoiceModelService(scratchDir("infinitary-voice-step-"), {
+    const service = new VoiceModelService(scratchDir("heygm-voice-step-"), {
       fileBytes: SMALL_BYTES,
       fetchImpl: servedBy({ chunks, contentLength: true, extra: 0 }, () => {}),
     });
@@ -172,7 +172,7 @@ describe("VoiceModelService", () => {
   });
 
   it("downloads exactly the pinned manifest from the pinned revision", async () => {
-    const dir = scratchDir("infinitary-voice-");
+    const dir = scratchDir("heygm-voice-");
     const { fetchImpl, urls } = fakeFetch();
     const service = new VoiceModelService(dir, { fetchImpl });
     expect(await service.modelReady()).toBe(false);
@@ -189,7 +189,7 @@ describe("VoiceModelService", () => {
   });
 
   it("never leaves a partial file behind on failure", async () => {
-    const dir = scratchDir("infinitary-voice-");
+    const dir = scratchDir("heygm-voice-");
     let calls = 0;
     const service = new VoiceModelService(dir, {
       fetchImpl: async () => {
@@ -205,7 +205,7 @@ describe("VoiceModelService", () => {
   });
 
   it("resolves protocol paths inside the models dir only", async () => {
-    const dir = scratchDir("infinitary-voice-");
+    const dir = scratchDir("heygm-voice-");
     const service = new VoiceModelService(dir, fakeFetch());
     expect(service.resolveModelFile("/whisper-large-v3-turbo/config.json")).toBe(
       join(dir, "whisper-large-v3-turbo/config.json"),
@@ -215,7 +215,7 @@ describe("VoiceModelService", () => {
   });
 
   it("writes only manifest files - no audio ever lands on disk (D-13)", async () => {
-    const dir = scratchDir("infinitary-voice-");
+    const dir = scratchDir("heygm-voice-");
     const service = new VoiceModelService(dir, fakeFetch());
     await service.ensureModel();
     const entries = (await readdir(dir, { recursive: true })) as string[];
@@ -233,7 +233,7 @@ describe("VoiceModelService", () => {
   });
 
   it("single-flights concurrent downloads", async () => {
-    const dir = scratchDir("infinitary-voice-");
+    const dir = scratchDir("heygm-voice-");
     const fetchImpl = vi.fn(async () => new Response(new Uint8Array(4).fill(1), { status: 200 }));
     const service = new VoiceModelService(dir, { fetchImpl });
     await Promise.all([service.ensureModel(), service.ensureModel()]);

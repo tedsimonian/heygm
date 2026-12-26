@@ -84,13 +84,13 @@ describe("systemd credential selection", () => {
       const service = await probeCredentials(host);
       if (typeof service === "string") throw new Error(service);
       const token = Buffer.from("staging-token");
-      const blob = await service.encrypt("infinitary-secrets-root", token);
-      expect(await service.decrypt("infinitary-secrets-root", blob)).toEqual(token);
+      const blob = await service.encrypt("heygm-secrets-root", token);
+      expect(await service.decrypt("heygm-secrets-root", blob)).toEqual(token);
       expect(calls.at(-2)).toEqual([
         "encrypt",
         "--with-key=tpm2",
         "--tpm2-pcrs=",
-        "--name=infinitary-secrets-root",
+        "--name=heygm-secrets-root",
         "-",
         "-",
       ]);
@@ -108,10 +108,10 @@ describe("systemd credential selection", () => {
       for (const id of [hostOnly, unscoped, device]) {
         facts.token = id;
         await expect(
-          service.encrypt("infinitary-secrets-root", Buffer.from("staging-token")),
+          service.encrypt("heygm-secrets-root", Buffer.from("staging-token")),
         ).rejects.toThrow();
         await expect(
-          service.decrypt("infinitary-secrets-root", Buffer.from(id, "hex").toString("base64")),
+          service.decrypt("heygm-secrets-root", Buffer.from(id, "hex").toString("base64")),
         ).rejects.toThrow();
         expect(await probeCredentials(host)).toBe("unsupported");
       }
@@ -120,11 +120,11 @@ describe("systemd credential selection", () => {
     facts.explicit = scoped;
     const service = await probeCredentials(host);
     if (typeof service === "string") throw new Error(service);
-    await service.encrypt("infinitary-secrets-root", Buffer.from("staging-token"));
+    await service.encrypt("heygm-secrets-root", Buffer.from("staging-token"));
     expect(frames.at(-1)).toMatchObject({
       scope: "user",
       withKey: "host_tpm2",
-      name: "infinitary-secrets-root",
+      name: "heygm-secrets-root",
     });
   });
 });

@@ -17,14 +17,14 @@ import { QUEUE_SETUP_WITHDRAWN, queueSetupCardId, TeamQueueLeft } from "./teamQu
 
 const METER = "repo-meter";
 const FILES = [
-  ".github/workflows/infinitary-queue.yml",
-  ".github/workflows/infinitary-batch-checks.yml",
-  ".github/infinitary/rules.mjs",
+  ".github/workflows/heygm-queue.yml",
+  ".github/workflows/heygm-batch-checks.yml",
+  ".github/heygm/rules.mjs",
 ];
 
 function home() {
   const db = freshDatabase();
-  const repos = new RepoRegistry(db, join(scratchDir("infinitary-team-queue-left-"), "fleet"));
+  const repos = new RepoRegistry(db, join(scratchDir("heygm-team-queue-left-"), "fleet"));
   seedProject(db, {
     id: METER,
     name: "meter",
@@ -87,14 +87,14 @@ describe("a project that still carries the team queue's files", () => {
       origin: "https://gitlab.com/acme/chart.git",
       delivery: "direct-pr",
     });
-    at.hosts.set("repo-chart", { files: [".gitlab/infinitary-queue.yml"] });
+    at.hosts.set("repo-chart", { files: [".gitlab/heygm-queue.yml"] });
     const look = at.start();
     await look.lookAll();
     expect(at.heard.told).toEqual([
       {
         kind: "team-queue-left",
         project: { id: "repo-chart", name: "chart" },
-        files: [".gitlab/infinitary-queue.yml"],
+        files: [".gitlab/heygm-queue.yml"],
       },
     ]);
     await look.lookAll();

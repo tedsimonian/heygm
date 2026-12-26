@@ -80,9 +80,9 @@ const choose = (page: Page, name: string) =>
  */
 test("a lesson plays in one card, keeps its records and welcomes the learner back", async () => {
   test.setTimeout(300_000);
-  const userDataDir = scratchDir("infinitary-lessons-");
+  const userDataDir = scratchDir("heygm-lessons-");
   const workspace = join(userDataDir, "fleet", "personal");
-  const evidence = process.env.INFINITARY_LESSON_EVIDENCE;
+  const evidence = process.env.HEYGM_LESSON_EVIDENCE;
   if (evidence) mkdirSync(evidence, { recursive: true });
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
@@ -180,7 +180,7 @@ test("a lesson plays in one card, keeps its records and welcomes the learner bac
         }
         if (evidence && index === 3)
           await regionShot(shownEntry(page), join(evidence, "round-midway.png"));
-        if (process.env.INFINITARY_LESSON_HERO === "1" && index === 3)
+        if (process.env.HEYGM_LESSON_HERO === "1" && index === 3)
           await heroShot(launched.app, page, {
             name: "lessons-in-one-card",
             region: shownEntry(page),
@@ -254,7 +254,7 @@ test("a lesson plays in one card, keeps its records and welcomes the learner bac
       const { page } = launched;
       await showCard(page, LESSON_WELCOME_TITLE);
       const titles = await page.evaluate(async () =>
-        (await window.infinitary.cards.list()).map((card) => card.title).sort(),
+        (await window.heygm.cards.list()).map((card) => card.title).sort(),
       );
       expect(titles).toEqual([LESSON_WELCOME_TITLE, OTHER].sort());
       const chess = tasksOf(userDataDir).find((task) => task.title === LESSON_CHESS_TITLE);

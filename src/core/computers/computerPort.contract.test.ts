@@ -164,7 +164,7 @@ async function homeWorld(prefix: string) {
   const db = openInMemoryDatabase();
   const settings = new SettingsStore(db);
   const told = { modelsChanged: 0, forgeCancels: 0 };
-  const policyFolder = scratchDir("infinitary-computer-port-policy-");
+  const policyFolder = scratchDir("heygm-computer-port-policy-");
   const policy = await createManagedPolicy({ standIns: { policyDir: policyFolder } });
   const reading: { latest: QuotaSnapshotView | null; refused: LimitRefusal[] } = {
     latest: null,
@@ -292,7 +292,7 @@ computerContract("the home's own", async () => {
     policyRead,
     meter,
     close,
-  } = await homeWorld("infinitary-computer-port-home-");
+  } = await homeWorld("heygm-computer-port-home-");
   return {
     world: {
       computer,
@@ -314,7 +314,7 @@ computerContract("the home's own", async () => {
 describe("the home's own computer, signing out", () => {
   // A removed flagship un-pins, so the first mate re-derives its account (homeComputer.ts, removeHere).
   it("clears the first mate's account when that account is removed, and says the models changed", async () => {
-    const home = await homeWorld("infinitary-computer-port-home-out-");
+    const home = await homeWorld("heygm-computer-port-home-out-");
     try {
       home.settings.setFirstmateAccount(home.accounts.claude);
       await home.computer.signIns.set({ kind: "remove", accountId: home.accounts.claude });
@@ -326,7 +326,7 @@ describe("the home's own computer, signing out", () => {
   });
 
   it("keeps the first mate's account when another account is removed", async () => {
-    const home = await homeWorld("infinitary-computer-port-home-other-");
+    const home = await homeWorld("heygm-computer-port-home-other-");
     try {
       home.settings.setFirstmateAccount(home.accounts.claude);
       await home.computer.signIns.set({ kind: "remove", accountId: home.accounts.second });
@@ -404,7 +404,7 @@ async function remoteWorld(prefix: string) {
   const there = signIns;
   // That computer's own policy owner, saying what it reads to the home's
   // record of it as the helper does over inf:work:policy.
-  const policyFolder = scratchDir("infinitary-computer-port-policy-there-");
+  const policyFolder = scratchDir("heygm-computer-port-policy-there-");
   const ownPolicy = await createManagedPolicy({ standIns: { policyDir: policyFolder } });
   const policies = new SaidPolicies();
   const policyReport = reportPolicy(ownPolicy, {
@@ -469,14 +469,14 @@ async function remoteWorld(prefix: string) {
 }
 
 computerContract("a computer that runs work's", async () => {
-  const { world, accounts } = await remoteWorld("infinitary-computer-port-there-");
+  const { world, accounts } = await remoteWorld("heygm-computer-port-there-");
   return { world, accounts };
 });
 
 describe("ComputerPort.forSignIn", () => {
   it("resolves a running sign-in flow to its own computer and never falls back to the home", async () => {
-    const home = await homeWorld("infinitary-computer-port-forsignin-home-");
-    const remote = await remoteWorld("infinitary-computer-port-forsignin-there-");
+    const home = await homeWorld("heygm-computer-port-forsignin-home-");
+    const remote = await remoteWorld("heygm-computer-port-forsignin-there-");
     try {
       const port = new ComputerPort(
         home.computer,

@@ -93,18 +93,18 @@ const fileStore = async (configDir: string): Promise<ClaudeStoreRead> => {
  * goes beside it, lands inside the scratch directory and is removed with it.
  */
 function terminalFolder(): string {
-  const dir = join(scratchDir("infinitary-claude-default-"), ".claude");
+  const dir = join(scratchDir("heygm-claude-default-"), ".claude");
   mkdirSync(dir, { mode: 0o700 });
   return dir;
 }
 
 /** Where a vault account's own folder goes, from its id (`acct_<rest>`). */
 function ownFolderOf(store: string, accountId: string): string {
-  return join(dirname(store), `.claude-infinitary-${accountId.slice("acct_".length)}`);
+  return join(dirname(store), `.claude-heygm-${accountId.slice("acct_".length)}`);
 }
 
 function vault(access: () => Promise<ClaudeAccessRead> = async () => ({})) {
-  const paths = appPathsFor(scratchDir("infinitary-claude-vault-"));
+  const paths = appPathsFor(scratchDir("heygm-claude-vault-"));
   const store = terminalFolder();
   return {
     paths,
@@ -194,7 +194,7 @@ describe("Claude accounts in the vault", () => {
   });
 
   it("refuses the same Claude login twice, and removes the folder it signed in to", async () => {
-    const paths = appPathsFor(scratchDir("infinitary-claude-vault-"));
+    const paths = appPathsFor(scratchDir("heygm-claude-vault-"));
     const store = terminalFolder();
     const subject = AccountVault.create(paths, {
       pi: new PiAccountBackend(),
@@ -221,9 +221,7 @@ describe("Claude accounts in the vault", () => {
     expect(subject.list(CLAUDE_PROVIDER_ID).map((row) => row.id)).toEqual([first.id]);
     const firstFolder = ownFolderOf(store, first.id);
     expect(readFileSync(join(firstFolder, "credential"), "utf8")).toBe("opaque");
-    const folders = readdirSync(dirname(store)).filter((name) =>
-      name.startsWith(".claude-infinitary-"),
-    );
+    const folders = readdirSync(dirname(store)).filter((name) => name.startsWith(".claude-heygm-"));
     expect(folders.map((name) => join(dirname(store), name))).toEqual([firstFolder]);
   });
 
@@ -232,7 +230,7 @@ describe("Claude accounts in the vault", () => {
     const account = await subject.add(CLAUDE_PROVIDER_ID, "oauth", bridge());
 
     // A default-login account has no in-process Pi runtime to hand out, and
-    // never resolves a credential for the HTTP sensor: Infinitary holds nothing.
+    // never resolves a credential for the HTTP sensor: HeyGM holds nothing.
     expect(() => subject.runtimeFor(account.id)).toThrow(/does not run on Pi/);
     await expect(subject.resolveForQuota(account.id)).resolves.toBeUndefined();
   });
@@ -252,7 +250,7 @@ describe("Claude accounts in the vault", () => {
   });
 
   it("leaves nothing behind when a sign-in fails", async () => {
-    const paths = appPathsFor(scratchDir("infinitary-claude-vault-"));
+    const paths = appPathsFor(scratchDir("heygm-claude-vault-"));
     const store = terminalFolder();
     const failing = AccountVault.create(paths, {
       pi: new PiAccountBackend(),
@@ -336,9 +334,9 @@ describe("an existing Claude account when Claude Code's settings set up access",
  * shows only after Anthropic refused the saved sign-in, so it runs Claude's
  * own login in that folder whether or not its store reads now (INF-2319).
  */
-describe("signing in over a login Infinitary cannot read, on a computer that runs work", () => {
+describe("signing in over a login HeyGM cannot read, on a computer that runs work", () => {
   function unreadableVault(options: { clientSignedIn?: boolean } = {}) {
-    const paths = appPathsFor(scratchDir("infinitary-claude-vault-"));
+    const paths = appPathsFor(scratchDir("heygm-claude-vault-"));
     const store = terminalFolder();
     const calls: string[][] = [];
     const keychain: HostKeychain & { presence: HostKeychainOutcome } = {
@@ -422,7 +420,7 @@ describe("signing in over a login Infinitary cannot read, on a computer that run
 describe("status reads from the current store", () => {
   it("INF-2320: polling and explicit status refresh read the store without a refreshing client", async () => {
     let calls = 0;
-    const paths = appPathsFor(scratchDir("infinitary-claude-vault-"));
+    const paths = appPathsFor(scratchDir("heygm-claude-vault-"));
     const store = terminalFolder();
     const counting = AccountVault.create(paths, {
       pi: new PiAccountBackend(),

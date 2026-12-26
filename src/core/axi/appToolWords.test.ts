@@ -60,9 +60,9 @@ describe("appToolWords (INF-9584 part 3)", () => {
     });
 
     expect(seen).toEqual({
-      outer: "infinitary-change-axi check",
+      outer: "heygm-change-axi check",
       inner: "check_change",
-      afterInner: "infinitary-change-axi check",
+      afterInner: "heygm-change-axi check",
     });
     expect(appTool("check_change")).toBe("check_change");
   });
@@ -71,10 +71,10 @@ describe("appToolWords (INF-9584 part 3)", () => {
     const sample = "Call {{tool:prepare_change}}, then {{tool:open_change}} and {{tool:report}}.";
     expect(renderAppToolMentions(sample)).toBe("Call prepare_change, then open_change and report.");
     expect(renderAppToolMentions(sample, "commands")).toBe(
-      "Call infinitary-change-axi prepare, then infinitary-change-axi open and infinitary-task-axi report.",
+      "Call heygm-change-axi prepare, then heygm-change-axi open and heygm-task-axi report.",
     );
     expect(withAppToolWords("commands", () => renderAppToolMentions(sample))).toBe(
-      "Call infinitary-change-axi prepare, then infinitary-change-axi open and infinitary-task-axi report.",
+      "Call heygm-change-axi prepare, then heygm-change-axi open and heygm-task-axi report.",
     );
     expect(renderAppToolMentions("Plain text without placeholders")).toBe(
       "Plain text without placeholders",
@@ -96,7 +96,7 @@ describe("a kept brief", () => {
     expect(kept).toBe("Show it with {{tool:emit_card}}; then {{tool:report}}.");
     expect(renderKeptAppToolMentions(kept, "tools")).toBe("Show it with emit_card; then report.");
     expect(withAppToolWords("commands", () => renderKeptAppToolMentions(kept))).toBe(
-      "Show it with infinitary-card-axi emit; then infinitary-task-axi report.",
+      "Show it with heygm-card-axi emit; then heygm-task-axi report.",
     );
   });
 
@@ -112,24 +112,23 @@ describe("fixed text in the first mate's commands", () => {
   it("names a tool by its command where the wording can only mean the tool, once", () => {
     const REWORDED = {
       "Use crew_status, or the tasks query, which reads the backlog.":
-        "Use infinitary-crew-axi status, or infinitary-task-axi tasks, which reads the backlog.",
-      "Read saved plans with tasks by key.":
-        "Read saved plans with infinitary-task-axi tasks by key.",
-      "Search it with the knowledge tool.": "Search it with infinitary-knowledge-axi search.",
+        "Use heygm-crew-axi status, or heygm-task-axi tasks, which reads the backlog.",
+      "Read saved plans with tasks by key.": "Read saved plans with heygm-task-axi tasks by key.",
+      "Search it with the knowledge tool.": "Search it with heygm-knowledge-axi search.",
       "The integrations tool lists each one's events.":
-        "infinitary-app-axi integrations lists each one's events.",
+        "heygm-app-axi integrations lists each one's events.",
       "Linear is already connected; integrations lists it.":
-        "Linear is already connected; infinitary-app-axi integrations lists it.",
+        "Linear is already connected; heygm-app-axi integrations lists it.",
       "on_event (integration/event; event_filter from integrations).":
-        "on_event (integration/event; event_filter from infinitary-app-axi integrations).",
+        "on_event (integration/event; event_filter from heygm-app-axi integrations).",
       "Read its key from the task board or tasks.":
-        "Read its key from the task board or infinitary-task-axi tasks.",
+        "Read its key from the task board or heygm-task-axi tasks.",
       "Read the result through tasks/crew_status.":
-        "Read the result through infinitary-task-axi tasks/infinitary-crew-axi status.",
-      "Use personalize to remove a panel.": "Use infinitary-app-axi personalize to remove a panel.",
+        "Read the result through heygm-task-axi tasks/heygm-crew-axi status.",
+      "Use personalize to remove a panel.": "Use heygm-app-axi personalize to remove a panel.",
       "Keys come from app_state read models.offered, provider-qualified.":
-        "Keys come from infinitary-app-axi state --read models.offered, provider-qualified.",
-      'Read it with app_state read firstmate.guide, args {"name": "<guide>"}, and follow it.': `Read it with infinitary-app-axi state --read firstmate.guide --args '{"name": "<guide>"}', and follow it.`,
+        "Keys come from heygm-app-axi state --read models.offered, provider-qualified.",
+      'Read it with app_state read firstmate.guide, args {"name": "<guide>"}, and follow it.': `Read it with heygm-app-axi state --read firstmate.guide --args '{"name": "<guide>"}', and follow it.`,
     };
     for (const [tools, commands] of Object.entries(REWORDED)) {
       expect(inSeatCommands(tools)).toBe(commands);

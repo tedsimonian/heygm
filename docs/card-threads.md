@@ -236,7 +236,7 @@ a line in `open_card_lines` always carries a `state`:
 the place's name while the card waits on the captain,
 and otherwise who it waits on (`docs/orchestrator-contract.md`,
 "A fold serves a compact context").
-`infinitary-axi card list` lists every open card with a `place` column, each automation card followed by its rows, and ended cards marked; `--place` lists one place.
+`heygm-axi card list` lists every open card with a `place` column, each automation card followed by its rows, and ended cards marked; `--place` lists one place.
 `card show` prints the place, and answers for a row's id as for any open card.
 Both read `inf:cards:places`, which carries every card's place and the rows the views' stack leaves out.
 
@@ -249,9 +249,9 @@ The reads change nothing: the stack, the phone's stack and the holds themselves 
 
 Every surface moves a card with the same three moves, through the two requests the window's minus and its show already send, so none has a second path (INF-15559):
 
-- Put aside: `inf:cards:minimize` with `true`, from the window's minus, a phone, the call's voice, the first mate's `card-aside` and `infinitary-axi card aside <id>`.
-- Bring back: `inf:cards:minimize` with `false`, from the window's bring-back of every card and `infinitary-axi card forward --all`, once for each card whose place is `aside`.
-- Bring forward: `inf:cards:show`, from a phone, the call's voice for a card held for its close-out, the first mate's `show-card` and `infinitary-axi card forward <id>`, which brings the card to the front of the stack, from aside too; the window's own command search and the voice's go-to on a card the window draws, a row's automation card included, bring it forward in the window, a card put aside through the minus's request.
+- Put aside: `inf:cards:minimize` with `true`, from the window's minus, a phone, the call's voice, the first mate's `card-aside` and `heygm-axi card aside <id>`.
+- Bring back: `inf:cards:minimize` with `false`, from the window's bring-back of every card and `heygm-axi card forward --all`, once for each card whose place is `aside`.
+- Bring forward: `inf:cards:show`, from a phone, the call's voice for a card held for its close-out, the first mate's `show-card` and `heygm-axi card forward <id>`, which brings the card to the front of the stack, from aside too; the window's own command search and the voice's go-to on a card the window draws, a row's automation card included, bring it forward in the window, a card put aside through the minus's request.
 
 The card service owns each move (`CardService.setMinimized` and `showOpenCard`); the requests keep their answers, so phones and older windows are unchanged.
 A move naming a row of an automation card moves that card, since the views draw the row only inside it, and leaves the row's own saved card as it was.
@@ -264,7 +264,7 @@ The first mate reads the moves beside its open cards (`open_cards_note`), whose 
 The first mate puts a card aside only when the captain asks, an `asked` line whose words say never on its own judgment (the captain's answer on INF-15559's plan); the host cannot read whether the captain asked, so the line's words and the first mate's judgment hold that (`primitives/app-actions.md`, "Authority").
 It brings every card back by bringing forward each card its `show-card` read lists as `aside`.
 The first mate's move writes one Activity line; the captain's own minus and show write none.
-`infinitary-axi` prints the card it moved, a row's automation card, or `nothing`, the place in words, and for a waiting card how it arrives once its wait ends.
+`heygm-axi` prints the card it moved, a row's automation card, or `nothing`, the place in words, and for a waiting card how it arrives once its wait ends.
 
 ## A merge card behind its change
 
@@ -328,7 +328,7 @@ The press writes one host line in the card's thread, Critique started, with any 
 `critiqueHolds` in `critiqueHold.ts` reads the hold from the planner's record alone, so after a restart a running critique still holds the card, and the restart, which ends every turn, is the close-out a finished one waits for: it holds while the critique runs, and after a clear or findings verdict until the planner's close-out; a critique that did not run, findings that cannot reach the planner, a planner that closed and the background-job bound (`JOB_BOUND_MS`, two hours) from the press each end it.
 `CardService.recheckHeld` returns the card on the record change that ends the hold and on every tick, once, unread; its `card_raised` event carries `returned`, so Decide automatically never takes it.
 The task names the card while it is away (`TaskView.awayCardId`), so opening it early brings it forward through `inf:cards:show` or the task's `show-card` move, which release the hold (`CardRelease.shown`), and the card shows its running line.
-On the desktop that is the task's row (`openTask`), its record's Show the card and Cards row, the crewmate view's card line, command search (listed as Away for its critique) and the call's voice; on both phones, the task's row (`PhoneBoard.opening`), its record's Show the card and Cards row, and any tap that opens on Home the card its task names as away (`PhoneCard.comesForward`), while another card held for its close-out stays held; and the first mate's `show-card` or `infinitary-axi card forward`.
+On the desktop that is the task's row (`openTask`), its record's Show the card and Cards row, the crewmate view's card line, command search (listed as Away for its critique) and the call's voice; on both phones, the task's row (`PhoneBoard.opening`), its record's Show the card and Cards row, and any tap that opens on Home the card its task names as away (`PhoneCard.comesForward`), while another card held for its close-out stays held; and the first mate's `show-card` or `heygm-axi card forward`.
 Every return to the stage, early or not, ends the send-away for good (`endCritiqueAway`): a later close-out never takes the card off again, and the task view and idle ladder read it as back.
 
 ## The waiting line
@@ -675,7 +675,7 @@ It is branch 0, above the open-card branch, deliberately - the captain has spoke
 
 ## The shell
 
-The design skill owns every visual rule (`.claude/skills/infinitary-design/components/cards/CardThread.prompt.md`); `src/renderer/src/cards/CardThread.tsx` implements it and `threadGeometry.ts` holds the ladder's arithmetic.
+The design skill owns every visual rule (`.claude/skills/heygm-design/components/cards/CardThread.prompt.md`); `src/renderer/src/cards/CardThread.tsx` implements it and `threadGeometry.ts` holds the ladder's arithmetic.
 
 While a card has no thread open beside it, its one field, reading "anything to add?", sits above the button row under one hairline, and Chat sits at the right edge of that row (INF-924; `docs/card-authoring.md`, "The card's one field").
 A card marked as taking no reply - the welcome - has no field and no Chat at all; every other card has both ("Who answers a card", above).

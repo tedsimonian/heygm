@@ -86,7 +86,6 @@ import { AdminStep, terminalSource } from "../../devices/AdminStep";
 import { useConnectionNoticeCovers } from "../../devices/RemoteControl";
 import { changesOff, changesOffWords, doneThereWords, isView } from "../../devices/viewWords";
 import type { CardKindContribution } from "../../plugins/contributions";
-import { startFirstmateMove } from "../../settings/firstmateMove";
 import { settingsPlaceWords } from "../../settings/placeWords";
 import type { CardMount } from "../cardActions";
 import { mainMessageRefusal } from "../composer";
@@ -226,7 +225,7 @@ export function StackedCard({
   const refusedLink = refusedState?.cardId === card.id ? refusedState.href : null;
   const noteRefusedLink = (href: string) => setRefusedState({ cardId: card.id, href });
   const clearRefusedLink = () => setRefusedState(null);
-  // Infinitary's own ask to keep a secret draws its masked fields here (docs/secrets.md).
+  // HeyGM's own ask to keep a secret draws its masked fields here (docs/secrets.md).
   const secretAsk = useMemo(() => secretKeepFields(card), [card]);
   // Its bring card draws one tick box per secret the source named (docs/secrets.md).
   const secretBring = useMemo(() => secretBringRows(card), [card]);
@@ -429,7 +428,7 @@ export function StackedCard({
   const admin = active && !bare && isView(thisMac) && thisMac.adminSteps;
   const terminal = admin && terminalSource(card);
   // Review carefully on someone else's pull request whose author's own
-  // Infinitary record already covers this version asks first (INF-16705),
+  // HeyGM record already covers this version asks first (INF-16705),
   // the same way Discard does: its press shows the question in the footer.
   const [carefulOffer, askCareful] = useState<string | null>(null);
   const confirmsCareful = (action: CardAction) =>
@@ -1056,15 +1055,13 @@ export function StackedCard({
             onPicture={onPicture}
             onSound={(clip) => playCardSound(card.id, clip)}
             // A starter's words go to the main message box without sending;
-            // the welcome's folder and kunchenguid/firstmate starters open
+            // the welcome's folder starter opens
             // the system's folder picker instead on the first mate's own computer.
             onDraft={(text, starter) => {
               const route = welcomeStarter(card.body, starter);
               const shell = useShellStore.getState();
               if (mainMessageRefusal(shell) !== null) return;
               if (route === "folder" && !isView(shell.thisMac)) void addPickedFolder(card.id);
-              else if (route === "firstmate" && !isView(shell.thisMac))
-                void draftPickedFirstmateFolder(card.id);
               else shell.beginDraft(text);
             }}
             // The send key from a question sends Chat's reply, where Chat is drawn
@@ -1114,22 +1111,6 @@ async function addPickedFolder(cardId: string): Promise<void> {
 }
 
 /**
- * A saved welcome card's kunchenguid/firstmate starter (docs/first-launch.md,
- * "The stage greeting"): picks the folder and drafts the migration ask in the
- * message box without sending; a refusal takes the card's error line, and a
- * cancel changes nothing.
- */
-async function draftPickedFirstmateFolder(cardId: string): Promise<void> {
-  useShellStore.setState((s) => ({ cardActionErrors: withoutKey(s.cardActionErrors, cardId) }));
-  const outcome = await startFirstmateMove({ goHome: false });
-  if (outcome.kind === "refused") {
-    useShellStore.setState((s) => ({
-      cardActionErrors: { ...s.cardActionErrors, [cardId]: outcome.text },
-    }));
-  }
-}
-
-/**
  * Why the card's press was refused, in the strip above the action row: it
  * stays in view however far the body is scrolled, where the top of the body
  * may not be (#1135).
@@ -1169,7 +1150,7 @@ function AnswerDone({ done }: { done: NonNullable<Card["answerDone"]> }) {
         note={done.restWords}
         onClick={() => {
           setBusy(true);
-          void window.infinitary.task
+          void window.heygm.task
             .run(done.taskId, "answer-done")
             .then((result) => {
               if (!result.ok) setError(result.text);

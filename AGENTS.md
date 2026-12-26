@@ -4,9 +4,9 @@ Keep principles, rules no check enforces, and pointers here; feature behavior li
 
 ## What this project is
 
-Infinitary is an Electron desktop app with iPhone, iPad and Android companions: a first mate and crew run on the person’s own computer and model subscriptions.
-No Infinitary account is needed, and the person’s work never passes through us readable (`docs/phone-push.md`, `docs/sharing.md`).
-Vision and interaction: `.claude/skills/infinitary-design/readme.md`.
+HeyGM is an Electron desktop app with iPhone, iPad and Android companions: a first mate and crew run on the person’s own computer and model subscriptions.
+No HeyGM account is needed, and the person’s work never passes through us readable (`docs/phone-push.md`, `docs/sharing.md`).
+Vision and interaction: `.claude/skills/heygm-design/readme.md`.
 
 ## Principles (captain; the record is `docs/principles.md`)
 
@@ -22,7 +22,7 @@ Vision and interaction: `.claude/skills/infinitary-design/readme.md`.
 - **A test runs on the Mac only when it needs a Mac.**
 - **Integrations reach every surface the same way** (`docs/integrations.md`).
 - **Cover every setup or name the reason for excluding it; write rules about what every computer keeps once** (`docs/principles.md`, `docs/helper.md`, "A new feature").
-- **Assume nobody visits the first mate's computer**: give the captain full control from another computer's Infinitary window (`docs/principles.md`, 2026-12-20).
+- **Assume nobody visits the first mate's computer**: give the captain full control from another computer's HeyGM window (`docs/principles.md`, 2026-12-20).
 - **Only a click updates the home first; other computers and apps only catch up** (`docs/principles.md`).
 - **The captain decides and grants permission; the fleet does the work, every mechanical step included** (`docs/principles.md`, `docs/required-actions.md`).
 
@@ -43,7 +43,7 @@ Vision and interaction: `.claude/skills/infinitary-design/readme.md`.
 
 ## Every change
 
-1. Use `infinitary-design` tokens and extend the skill before inventing rules.
+1. Use `heygm-design` tokens and extend the skill before inventing rules.
 2. Put every user-facing word in the catalog in all languages, following the vocabulary (`docs/i18n.md`, "Translating"). Text served to a model stays English.
 3. Add a release note for visible work or a reasoned exclusion for internal work in `release-notes/changes/`; follow the docs-site coverage rules (`docs/release-notes.md`, "The ledger").
 4. Use the generator, never hand-edit generated files (`docs/testing.md`).

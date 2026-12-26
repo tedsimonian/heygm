@@ -101,7 +101,7 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
 
   const build = useCallback(
     (next: ShareChoices | null) => {
-      void window.infinitary.cardLinks.preview(cardId, next, look()).then(
+      void window.heygm.cardLinks.preview(cardId, next, look()).then(
         (answer) => {
           if (!answer.ok) {
             setRefusal(answer.refusal);
@@ -145,7 +145,7 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
     setBusy("create");
     setRefusal(null);
     try {
-      const made = await window.infinitary.cardLinks.create(cardId, choices, look(preview?.digest));
+      const made = await window.heygm.cardLinks.create(cardId, choices, look(preview?.digest));
       if (made.ok) {
         setLink(made.link);
         setDirty(false);
@@ -162,11 +162,7 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
     setBusy("update");
     setRefusal(null);
     try {
-      const sent = await window.infinitary.cardLinks.update(
-        link.id,
-        choices,
-        look(preview?.digest),
-      );
+      const sent = await window.heygm.cardLinks.update(link.id, choices, look(preview?.digest));
       if (sent.ok) {
         setLink(sent.link);
         setDirty(false);
@@ -186,7 +182,7 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
     setBusy("end");
     setRefusal(null);
     try {
-      const ended = await window.infinitary.cardLinks.end(link.id);
+      const ended = await window.heygm.cardLinks.end(link.id);
       if (ended.ok) setLink(null);
       else setRefusal(ended.refusal);
     } catch {
@@ -200,7 +196,7 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
     if (!link) return;
     setBusy("decision");
     try {
-      const shown = await window.infinitary.cardLinks.showDecision(link.id, on);
+      const shown = await window.heygm.cardLinks.showDecision(link.id, on);
       if (shown.ok) setLink(shown.link);
       else setRefusal(shown.refusal);
     } catch {

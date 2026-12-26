@@ -24,7 +24,7 @@ const THERE = "work-computer";
 const MODEL = { provider: "openai-codex", id: "gpt-5.5" };
 
 function factoryThere() {
-  const paths = appPathsFor("/nowhere/infinitary-placed-opens");
+  const paths = appPathsFor("/nowhere/heygm-placed-opens");
   const devices = new WorkDevices();
   const asked: string[] = [];
   devices.attach({
@@ -89,7 +89,7 @@ describe("a computer's factory", () => {
 // says that computer needs an update; Codex there keeps its speed.
 describe("crew speed on a computer from before Grok's", () => {
   async function openAt(model: { provider: string; id: string }) {
-    const paths = appPathsFor("/nowhere/infinitary-placed-opens");
+    const paths = appPathsFor("/nowhere/heygm-placed-opens");
     const notes: { model: { provider: string; id: string }; reason?: string; sent: string }[] = [];
     const spec = {
       ...crewmateSessionSpec(

@@ -76,7 +76,7 @@ function setup(options: { personal?: PersonalSnapshot; captainTurn?: boolean } =
   });
   const events: FmEvent[] = [];
   const removed: string[] = [];
-  const workspace = scratchDir("infinitary-personalize-");
+  const workspace = scratchDir("heygm-personalize-");
   dirs.push(workspace);
   let personal = options.personal ?? { extensions: [] };
   const tool = piToolOf(

@@ -10,7 +10,7 @@ vi.mock("./utilityQos", async (importOriginal) =>
 );
 
 test("INF-8793: only opted-in limited accounts gain access to the newly created project", async () => {
-  const home = scratchDir("infinitary-project-account-choices-");
+  const home = scratchDir("heygm-project-account-choices-");
   seedAccountRoot(home);
   const identities = [
     ["acct_studio", "Studio"],
@@ -32,7 +32,7 @@ test("INF-8793: only opted-in limited accounts gain access to the newly created 
   );
   vi.stubEnv("HOME", home);
   vi.stubEnv("CFFIXED_USER_HOME", home);
-  vi.stubEnv("INFINITARY_CLAUDE_CLI", "/nonexistent-test-claude");
+  vi.stubEnv("HEYGM_CLAUDE_CLI", "/nonexistent-test-claude");
   vi.stubEnv("PI_OFFLINE", "1");
   const core = await startCore(fakeHost(home).host);
   try {

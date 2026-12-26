@@ -220,7 +220,7 @@ export function DeviceAbilities({
     if (!device) return;
     setProblem(null);
     setPending(ability);
-    void window.infinitary.devices
+    void window.heygm.devices
       .setAbility(device.id, ability, on)
       .then((answer) => {
         if (answer.ok) return;

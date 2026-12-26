@@ -17,7 +17,7 @@
 # shellcheck disable=SC2086 # each list of process numbers splits on purpose
 runner=${1:-}
 if [ -z "$runner" ]; then
-  printf '%s\n' "$INFINITARY_LOAD_HOLD"
+  printf '%s\n' "$HEYGM_LOAD_HOLD"
   exec cat >/dev/null
 fi
 
@@ -92,7 +92,7 @@ stop() {
 
 trap 'exit 0' HUP
 trap stop INT TERM
-printf '%s\n' "$INFINITARY_LOAD_HOLD"
+printf '%s\n' "$HEYGM_LOAD_HOLD"
 # A shell reports a foreground program a signal ended on its error output,
 # which the runner logs as the line's words.
 exec 2>/dev/null

@@ -125,7 +125,7 @@ Record the version, selection reasons, files or parts, required platforms or dev
   `src/core/homeMove/outgoingRecord.ts` and `src/core/homeMove/outgoingRun.ts` select the resume and pack tests that drive interrupted copies and the record's packs through move wiring and `OutgoingHomeMove`, beyond two hops.
   What the Chrome engine and its connection guard import, `src/main/host/pageProtocol.ts`, `src/core/browser/addresses.ts`, `src/core/browser/destinations.ts` and `src/shared/envSettings.ts`, selects the engine's three probe files, which start both through `tests/helpers/chromeEngineSite.ts`, three hops away.
   An inventory test declares additional indirect files in an `inventoryFiles` literal array of project-relative file paths in its own test file, as `src/shared/actions.test.ts` does for its settings request schemas.
-  A generated file's freshness test that reads a source no path constant names declares that source the same way, as `src/core/personal/infinitaryEnv.test.ts` does for `src/shared/personal/knowledgeContracts.ts`, which the contracts file it reads re-exports.
+  A generated file's freshness test that reads a source no path constant names declares that source the same way, as `src/core/personal/heygmEnv.test.ts` does for `src/shared/personal/knowledgeContracts.ts`, which the contracts file it reads re-exports.
   A test that pins a file's output it reaches only through another module declares that file the same way: `src/shared/publishedContract.test.ts` declares `docs/contract.json`, and `src/core/orchestrator/crewFacts.test.ts` the modules whose feed and timeline lines it pins (INF-3545).
   The existing literal-path reader selects it whenever a named file changes, including deletion; no new parser, transitive traversal or CI job is needed.
   Name only files the inventory actually checks that direct imports, capped two-hop reach or the explicit links do not already cover, and add a real-file selector regression with unrelated nonselection.
@@ -153,11 +153,11 @@ Full local journey suites remain prohibited.
 ## The read ledger
 
 The unit test chooser (`scripts/unit-reach.ts`) selects tests by what each one read, not by rows written for each reader (INF-16544, part reach-from-reads).
-`tests/helpers/readRecorder.ts` wraps the `node:fs` readers, listers and stat calls when a run names a folder in `INFINITARY_READ_LEDGER_DIR`, which only `verify.yml`'s Linux Unit tests groups do, and each test file writes one report there when it ends.
+`tests/helpers/readRecorder.ts` wraps the `node:fs` readers, listers and stat calls when a run names a folder in `HEYGM_READ_LEDGER_DIR`, which only `verify.yml`'s Linux Unit tests groups do, and each test file writes one report there when it ends.
 `scripts/read-ledger.ts` turns the reports into `tests/helpers/readLedger.json`: the project files each test file read, the folders it listed, the files a module read while it loaded, and every test file the project then had.
 A read made while a module loads is credited to it and the modules loading it, not to a helper it calls (`docs/testing/called-helpers.md`); the chooser walks such a module like a changed file.
 A read made by the chooser itself is credited to nobody, so a test that runs the chooser is not selected by every change.
-`.github/workflows/test-times.yml` rebuilds the ledger once a day from the newest passed merge batch, beside the measured test times, and keeps it as the `test-times` artifact when it drifts, which the same rule commits.
+`.github/upstream-workflows/test-times.yml` rebuilds the ledger once a day from the newest passed merge batch, beside the measured test times, and keeps it as the `test-times` artifact when it drifts, which the same rule commits.
 A changed file selects every test that read it; a test file the ledger does not name, which is an added one, selects the tests that list every test file; a new file in a folder selects the tests that listed that folder.
 An owner split out of a module that is its only importer reaches what that module reaches, up to three importers up, so a split needs no row.
 The ledger can be a day old: a read a test gained since is chosen by imports and the rows above until the next rebuild.
@@ -254,7 +254,7 @@ There is no recorded fixture: a core change that moves an answer reaches the bro
 A story that needs a home already holding something - tasks, cards, asked messages - reads a seeded home, `seededHome(input)` (`tests/browser/freshHome.ts`).
 The `seededHome` browser command boots a real core the same way, after the test's own seed module, `tests/helpers/browserHomes/<the test file's name>.ts`, has written the folder through the core's own stores, as a journey seeded its userData before the launch.
 The seed's default export takes the folder and the test's `input`, so the words and numbers the test reads back have one owner, the test; its `asked` lists the reads with arguments the story's screen sends, such as a card's thread.
-Its `policy`, when it exports one, is an organization's policy the boot reads: the keys of a `managed-policy.json` in a throwaway policy folder the boot names in `INFINITARY_MANAGED_POLICY_DIR`, as a journey's launch names one, so the screen draws against the core's own reading of that policy.
+Its `policy`, when it exports one, is an organization's policy the boot reads: the keys of a `managed-policy.json` in a throwaway policy folder the boot names in `HEYGM_MANAGED_POLICY_DIR`, as a journey's launch names one, so the screen draws against the core's own reading of that policy.
 `subscribed(home)` is the same home with a subscription connected, so the first-run welcome gives way to the main message box.
 A card that shows pictures its crewmate wrote is stored through `storeCardWithPictures` (`tests/helpers/browserCardPictures.ts`): the seed writes real files into a working copy and the core verifies them and keeps its own copies, as it does for a crewmate's card.
 
@@ -264,7 +264,7 @@ The file's `afterAll` uses a separate frame and bridge so the sweep does not cha
 The sweep checks visible words and placeholders for the long pseudo-language's brackets, except author and person text, and checks overflow in all three languages.
 `docs/i18n.md`, "The checks", describes the ledger for existing findings, and the findings a new seeded home's first screen may list there.
 
-The window defines `window.infinitary` once per page, so a file opens one window and holds one test; a journey's tests that each launched the app become one test with named sections, in order.
+The window defines `window.heygm` once per page, so a file opens one window and holds one test; a journey's tests that each launched the app become one test with named sections, in order.
 A test sizes the page as the journey sized the window: `openSize()` (`tests/browser/window.ts`) is the app's default window, and `page.viewport` any other, such as the smallest.
 Reading a screen goes through the shared readers beside the tests: the card stack's shown card, its body's and its settle facts' frames, and the answers the core gives its close (`stack.ts`), the main message box and a pasted picture (`prompt.ts`), the stage's characters and crew (`crew.ts`), and boxes compared with each other (`layout.ts`).
 A card body with no script draws in its own frame, as in the app, and so do a settle card's facts; a frame the shell serves over its own scheme - a scripted card body, a panel, the task record, Now, the task browser - mounts and stays empty in a page.
@@ -334,7 +334,7 @@ An optional query index goes in `createQueryIndexes` in `src/core/storage/queryI
 A read that needs a partial index names it with `INDEXED BY`: with no statistics, SQLite prefers an index that matches more equality terms, and the roster's restart read did so and tested every note of a running task before INF-2341.
 This check plans that read as a search, and the scale check below counts only the one row it returns, so the read's own test asserts its plan (`src/core/tasks/taskRead.test.ts`).
 The check sees only the statements the tests prepare, and it reads no time: a walk of a small table and a slow file read are outside it.
-`INFINITARY_STATEMENT_CENSUS=<folder>` writes each test file's planned statements there as JSON, for a review of every walk at once.
+`HEYGM_STATEMENT_CENSUS=<folder>` writes each test file's planned statements there as JSON, for a review of every walk at once.
 
 ## The scale check
 
@@ -361,7 +361,7 @@ A check's reason reaches GitHub's summary of the check, not only its log (INF-43
 Inside GitHub Actions (`GITHUB_ACTIONS=true`) every check prints its refusal in GitHub's error format, which the summary shows as an annotation beside the file it names:
 
 - Playwright adds its `github` reporter beside the console and JSON reporters (`playwright.config.ts`).
-- Vitest adds its `github-actions` reporter itself only when a run names no reporters, so a run that writes the timing file (`INFINITARY_TEST_TIMING_FILE`, `vitest.config.ts`) and the pull request check's run of the tests that read a change (`reachArgs` in `scripts/unit-repeats.ts`) name it again beside the default and JSON reporters.
+- Vitest adds its `github-actions` reporter itself only when a run names no reporters, so a run that writes the timing file (`HEYGM_TEST_TIMING_FILE`, `vitest.config.ts`) and the pull request check's run of the tests that read a change (`reachArgs` in `scripts/unit-repeats.ts`) name it again beside the default and JSON reporters.
 - The size check, the message catalogs' check, every generator's `--check` and the release-notes command print each refusal through `scripts/github-errors.ts`, naming the file a refusal leads with or the generated file out of step and the command that refreshes it; outside GitHub Actions they print the same plain lines as before.
 - A merge batch stopped at failed code checks fails one job that names the failed step, one stopped at a confirm that failed again fails one job that names the confirm and its test files, and its stops pass ("The swept batch").
 
@@ -465,14 +465,14 @@ Their keyboard and pointer checks use the launcher's per-page focus, not the ope
 `tests/e2e-lanes.test.ts` pins these reviewed assignments and the files named here that stay in desktop.
 A full run never stops at its first failure: it reports every failure, later tests still run, and desktop still runs after a failure in the parallel lanes; `tests/e2e-lanes.test.ts` runs the real lanes over fixture specs to hold this.
 
-`INFINITARY_TEST_PROFILE=1` prints per-phase e2e launch timings (`tests/e2e/launch.ts`).
+`HEYGM_TEST_PROFILE=1` prints per-phase e2e launch timings (`tests/e2e/launch.ts`).
 
 ## Journey waits and check limits
 
 A journey's waits run on the load clock and end by their wall cap, 20 times their budget and at most 10 minutes or their own budget where that is longer; a graded run keeps the wall clock (`docs/e2e-contracts.md`, "Waits run on the load clock").
 A unit test's limits and waits run on the same clock and cap, and each `ci.yml` test step ends at 30 minutes (`docs/test-cohorts.md`, "Budgets").
 Above every wait sit the whole check's limits (INF-1083, the captain's check limits).
-A pull request's journeys and journeys on request end their run at 75 minutes (Playwright's `globalTimeout`, which `playwright.config.ts` reads from the workflow's `INFINITARY_E2E_RUN_MINUTES`) and their command at 90 (the step's `timeout-minutes`), on the Mac and on the Linux overflow alike.
+A pull request's journeys and journeys on request end their run at 75 minutes (Playwright's `globalTimeout`, which `playwright.config.ts` reads from the workflow's `HEYGM_E2E_RUN_MINUTES`) and their command at 90 (the step's `timeout-minutes`), on the Mac and on the Linux overflow alike.
 Each journey job of the full Mac check in `verify.yml` ends its run at 150 minutes and its command at 180.
 The Mac command's 90 minutes include the build and run; it does not wait for a command lease.
 
@@ -568,7 +568,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   Log the events the behavior promises in one ordered list on the page, count what a paint built (`rail-panels.spec.ts`), wait on the event that follows the one you need, or drive a unit test's timers on a fake clock (`jobManager.test.ts`, `piAccountBackend.test.ts`).
   A fake clock that also advances with real time (`shouldAdvanceTime`) can fire a timer before the test does, so a step that fires the next timer while real work runs holds the clock still with `vi.setTimerTickMode("manual")` (`sessionHostDeadlines.test.ts`, INF-435).
   A journey stops the page's virtual clock with `pausePageClock` (`tests/e2e/pageClock.ts`), never with `page.clock.pauseAt` a moment ahead of the runner's own clock: the page's clock keeps running until the command arrives, so a busy renderer reached late finds that moment already past.
-  A journey that waits on one of the app's own passes - a redelivery after a restart, a check's reread, a placement sweep - spreads `SHORT_TICK` (`tests/e2e/launch.ts`) into its launch `env` rather than waiting out the app's one-minute tick: it names a two-second period in `INFINITARY_TICK_PERIOD_MS` (`docs/architecture.md`, "One clock"), which a packaged build ignores.
+  A journey that waits on one of the app's own passes - a redelivery after a restart, a check's reread, a placement sweep - spreads `SHORT_TICK` (`tests/e2e/launch.ts`) into its launch `env` rather than waiting out the app's one-minute tick: it names a two-second period in `HEYGM_TICK_PERIOD_MS` (`docs/architecture.md`, "One clock"), which a packaged build ignores.
   A test that waits for another process to reach a step waits on a mark it made, through `reachMark` (`tests/helpers/reachMark.ts`), never on a folder's watch.
   On macOS a folder's watch is FSEvents, which held or dropped a new file's event while other unit rounds churned the disk, so `remoteLoginUpdate.test.ts` ran out its budget with the mark already there (INF-2578); `churnDisk` (`tests/helpers/diskChurn.ts`) makes that churn in the test that owns the wait.
   A process that waits for the test, such as a stand-in tool command, does the same the other way round: it watches a mark the test made empty, reads it once its watch is in place, and ends once the test appends to it (`processResources.integration.test.ts`, `placedClaudeCost.integration.test.ts`).
@@ -601,7 +601,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   `tests/stop-child-tree.test.ts` drives real shell, app and keeper trees, including a detached keeper, children whose shell already exited, a keeper in its own session whose app already exited, and a program only a later reading lists.
   It also kills a real app that ignores the end request while the reading keeps listing it past the kill window.
   The run-root regression's real browser, and the fresh home test's (`tests/browser-fresh-home.test.ts`), require `pnpm exec playwright install --only-shell chromium` before local rounds; the integration and native-unit CI lanes install it through the shared browser action.
-  Each global setup also drops the variables of the session that started the run (`tests/helpers/runnerSession.ts`: `CLAUDECODE`, `AI_AGENT`, `CLAUDE_*`, `ANTHROPIC_*`, the commit name's `GIT_AUTHOR_*` and `GIT_COMMITTER_*`, and the app's git half, `GIT_CONFIG_PARAMETERS`, `GIT_TERMINAL_PROMPT`, `CARGO_NET_GIT_FETCH_WITH_CLI` and `INFINITARY_GIT_KEY`, with an older app's `GIT_ASKPASS` and `INFINITARY_GIT_SIGNIN_DIR`), so a run from a Claude crewmate starts its workers, apps and boxed Claude clients the way CI does; a test that wants one names it in the environment it builds.
+  Each global setup also drops the variables of the session that started the run (`tests/helpers/runnerSession.ts`: `CLAUDECODE`, `AI_AGENT`, `CLAUDE_*`, `ANTHROPIC_*`, the commit name's `GIT_AUTHOR_*` and `GIT_COMMITTER_*`, and the app's git half, `GIT_CONFIG_PARAMETERS`, `GIT_TERMINAL_PROMPT`, `CARGO_NET_GIT_FETCH_WITH_CLI` and `HEYGM_GIT_KEY`, with an older app's `GIT_ASKPASS` and `HEYGM_GIT_SIGNIN_DIR`), so a run from a Claude crewmate starts its workers, apps and boxed Claude clients the way CI does; a test that wants one names it in the environment it builds.
   The git half matters because the app keeps an inherited `GIT_CONFIG_PARAMETERS` ahead of its own credential-helper resets (`src/core/hostEnv.ts`): a run from a crewmate's shell whose computer empties the helpers for gitlab.com and bitbucket.org would otherwise fail the forge sign-in tests that read which hosts are not yet reset, and its route and key would send a test's git through the real app's git endpoint.
   Each global setup then turns commit and tag signing off for the whole run through git's environment config (`tests/helpers/runnerGitSettings.ts`: `commit.gpgsign` and `tag.gpgsign` as `GIT_CONFIG_KEY_<n>` after any the runner was started with), since a test's git keeps the person's HOME and their global signing would otherwise reach every seed commit, failing it with exit 128 or asking their signing program once per seed (#1990).
   Only those keys change, so a seed keeps the person's other global settings; a test that sets its own `GIT_CONFIG_COUNT` replaces them for its own git, and a new setting every test's git must hold over the person's joins `RUNNER_GIT_SETTINGS`.
@@ -629,7 +629,7 @@ A retry would not do it: electron-builder already retries a server error three t
 
 - **Every install** runs `.github/actions/electron-download` before `pnpm install`.
   It restores Electron's downloaded binary under a key naming the Electron version `package.json` pins, and points Electron's own installer at it through `electron_config_cache`.
-  On macOS it also restores the app's own git archives for both chips (`scripts/ensure-bundled-git.ts`, dugite-native's archives) under a key naming the `dugite` version, through `INFINITARY_BUNDLED_GIT_CACHE` (`docs/forge.md`, "The app's own git").
+  On macOS it also restores the app's own git archives for both chips (`scripts/ensure-bundled-git.ts`, dugite-native's archives) under a key naming the `dugite` version, through `HEYGM_BUNDLED_GIT_CACHE` (`docs/forge.md`, "The app's own git").
   The script checks each restored archive against dugite's checksum and downloads again only one that differs.
   The action's `zips` input names the Electron zips a job reads beyond its install's own, which join the cache key: the Mac check's lane names both Mac zips for its universal package.
   Both folders sit in `.release-server-downloads/` at the top of the job's workspace, which git ignores, and the action names them to the cache by that relative path, so every runner saves and reads the same entries.
@@ -774,8 +774,8 @@ Three checks hold the tag to what a test needs:
 2. The `e2e-mac-tag` lint in `pnpm check` (`tests/lint/e2eMacTag.ts`) refuses an untagged test that reads a Mac fact, and a tagged test that reads none.
    A test reads a Mac fact when its own code, or a `test.skip` or hook of the describe or file around it, names `THIS_DESKTOP` or `HAS_APP_MENU` (`tests/e2e/desktop.ts`) or the platform name "darwin".
    A step only Linux runs, such as a comparison with "linux", needs no Mac, and a helper the test calls is not followed.
-3. `tests/release-workflows-journey-requests.test.ts` holds the Mac steps of `journeys.yml` (`--grep @mac-only`) and `verify.yml` (`INFINITARY_E2E_TAG=@mac-only`) to the tag, and the untagged-skip step to every Linux journey job.
-   `verify.yml` names the tag in `INFINITARY_E2E_TAG`, which `playwright.config.ts` makes every lane's filter: the command line's `--grep` filters only the lanes a run names, so the `desktop` lane, the others' teardown, would still run every test it holds.
+3. `tests/release-workflows-journey-requests.test.ts` holds the Mac steps of `journeys.yml` (`--grep @mac-only`) and `verify.yml` (`HEYGM_E2E_TAG=@mac-only`) to the tag, and the untagged-skip step to every Linux journey job.
+   `verify.yml` names the tag in `HEYGM_E2E_TAG`, which `playwright.config.ts` makes every lane's filter: the command line's `--grep` filters only the lanes a run names, so the `desktop` lane, the others' teardown, would still run every test it holds.
    `tests/e2e-lanes.test.ts` runs the real lanes over fixture specs to hold this, with `desktop` still running after the parallel lanes.
 
 `tests/e2e-mac-tag.test.ts` drives the first two on this repository's own journeys and a Linux run's real result.
@@ -850,7 +850,7 @@ when hosted Linux cannot prove it,
 three on the Mac,
 and selected native journeys use the admitted Mac route.
 The setting below governs local command refusal, not a second assignment of every check to one place; without it, commands allow local diagnostics where the project rules permit them.
-A computer opts into CI mode with one git setting, `git config --global infinitary.checks ci` (INF-800, the captain's approval: "Only the heavy checks: journeys, the phone check and the replay gate").
+A computer opts into CI mode with one git setting, `git config --global heygm.checks ci` (INF-800, the captain's approval: "Only the heavy checks: journeys, the phone check and the replay gate").
 INF-2074's ci-gate fix adds the typecheck and the lint; the local rounds of an edited file hosted Linux cannot prove stay outside this setting.
 In CI mode these checks refuse to start outside CI and name their route on request instead (`scripts/checks-mode.ts`).
 A committed journey copied under another name, or a journey's edits run before they are committed, is still that journey: its proof goes through its route at the exact version, never a local run of a copy.
@@ -875,7 +875,7 @@ An edited unit file's rounds are the same in both modes ("This project's rulings
 Pictures and demos for a card stay local too: they are evidence, not checks.
 A throwaway picture or demo script is never committed, so the journey guard lets it run; an existing spec cannot take pictures in CI mode.
 Inside CI (`CI` is set) the heavy checks always run, because the Mac mini's runners run as the same user and read the same git settings.
-`INFINITARY_CHECKS=local` or `INFINITARY_CHECKS=ci` overrides the git setting for one run in a terminal; the app's crewmates do not see a shell profile's variables, which is why the setting is a git setting.
+`HEYGM_CHECKS=local` or `HEYGM_CHECKS=ci` overrides the git setting for one run in a terminal; the app's crewmates do not see a shell profile's variables, which is why the setting is a git setting.
 A value other than `ci` or `local` refuses rather than guess.
 `tests/checks-mode.test.ts` runs each command with a scratch home's git settings.
 
@@ -974,29 +974,29 @@ A rebase alone does not make a check light, carry journey proof or waive test re
 
 A local `pnpm test:phone` gate, every local `playwright test` run (repeats included), `pnpm typecheck` (`scripts/typecheck.ts`, `TYPECHECK_NEEDS`), `pnpm build` (`scripts/build.ts`, `BUILD_NEEDS`, after its `prebuild` steps), `pnpm check:changed`, `pnpm test:repeats` (`scripts/unit-repeats.ts --run`), and local `vitest run` take a place before their heavy work (`scripts/heavy-run-place.ts`): the phone gate before it builds, a journey run in the e2e global setup before any test starts, `check:changed` after choosing its scope, `unit-repeats --run` once before its rounds, `pnpm test` (`scripts/vitest-run.ts`) before Vitest starts, sized from the test files its arguments name (any directory, name filter or no filter sizes it at most), and a direct `vitest run` in `tests/helpers/vitestGlobalSetup.ts` before workers start (watch mode is unchanged).
 `check:changed`, `test:repeats`, `typecheck`, `build`, `pnpm test` and a direct `vitest run` ask the line with their own work as the hold's program: the script starts itself again, or `pnpm test` starts Vitest, inside the held process group, and the first process waits for it and exits with its status (`rerun` in `scripts/heavy-run-place.ts`).
-The line then measures the run's real memory there, and the wrapper's last line names its real peak; the program knows the hold is its own by `INFINITARY_HEAVY_RUN_OWN_HOLD`, which it reads once, and says nothing it already said before it waited.
+The line then measures the run's real memory there, and the wrapper's last line names its real peak; the program knows the hold is its own by `HEYGM_HEAVY_RUN_OWN_HOLD`, which it reads once, and says nothing it already said before it waited.
 While such a run waits, its process is a bare Node waiting on the line under the same process number (`waitLean`, through `process.execve`), so it holds none of the memory its sizing took: INF-16298 measured a waiting `unit-repeats --run` at 1357 MiB with its test selection and 99 MiB as the waiter, and a waiting direct `vitest run` at 2854 MiB with its runner and esbuild service and 99 MiB as the waiter.
 `test:repeats` parses every test file to choose its tests, about 15 seconds and 0.7 to 1.4 GiB before the line has given it a place, so at most two runs of one repository choose at once on a computer and the others wait their turn first, each holding about 110 MiB (`scripts/choosing-turn.ts`, INF-17336).
 A turn ends as the run becomes that bare waiter, and with a run that ends or is killed, so when an app restart makes every waiting run start again they come back to the line two at a time.
 Turns go to whichever run asks next, not in the line's order; the line itself puts a run it knew before the restart back in its place.
 On Windows, which has no `process.execve`, the run still waits in the process that sized it, and takes no turn, since it would keep the turn for as long as it waits.
 The phone gate and a journey run still hold their place with a group that keeps only a place-keeping program beside the run's work, which the line cannot measure.
-Repo rule: `.infinitary/settings.json` lists these self-placing commands as `ownPlaceCommands`, in the forms this page names them, so `infinitary-load-axi run` starts a listed one at once with no hold of its own, and the command asks the line for its own size (`docs/heavy-runs.md`, "A listed command"): run it bare or wrapped.
+Repo rule: `.heygm/settings.json` lists these self-placing commands as `ownPlaceCommands`, in the forms this page names them, so `heygm-load-axi run` starts a listed one at once with no hold of its own, and the command asks the line for its own size (`docs/heavy-runs.md`, "A listed command"): run it bare or wrapped.
 A command that comes to take its own place joins that list in the same change; `tests/own-place-commands.test.ts` holds the list to the commands `scripts/heavy-run-place.ts` names.
 Run a self-placing command in a form the list does not name, such as `node scripts/check-changed.ts`, bare: wrapped, it rides the outer declaration, which is usually larger than its own, and waits longer for it (INF-9787 fix 2).
 The rule above to reserve for a chained or selecting command applies to a command that takes no place of its own.
 Inside CI the job already holds its runner's place and asks for none.
 With `BORROWED_PLACE` set, the run says it rides that borrowed place and does not ask the load line; the virtual Mac's measured load is not declared again.
 A phone part the gate starts rides the gate's place.
-With `INFINITARY_LOAD_HOLD` set, `check:changed`, `unit-repeats --run`, `typecheck`, `build` and local `vitest run` ride that hold without asking the line again, and pass any hold they take on to their child commands.
-A hold one of them passed on is marked with `INFINITARY_HEAVY_RUN_PASSED_HOLD`; riding any other hold, such as an `infinitary-load-axi run` wrapper's, the run prints one line saying it takes its own place, naming the processors and memory it would ask, and to run it directly.
+With `HEYGM_LOAD_HOLD` set, `check:changed`, `unit-repeats --run`, `typecheck`, `build` and local `vitest run` ride that hold without asking the line again, and pass any hold they take on to their child commands.
+A hold one of them passed on is marked with `HEYGM_HEAVY_RUN_PASSED_HOLD`; riding any other hold, such as an `heygm-load-axi run` wrapper's, the run prints one line saying it takes its own place, naming the processors and memory it would ask, and to run it directly.
 
-Where the shell has this computer's load line, the run declares its needs there through `infinitary-load-axi run` and holds them until it ends (`docs/heavy-runs.md`).
+Where the shell has this computer's load line, the run declares its needs there through `heygm-load-axi run` and holds them until it ends (`docs/heavy-runs.md`).
 Repo rule: on a computer whose System resource scheduler is off, a self-placing check's place starts at once, so it waits for nothing (`docs/heavy-runs.md`, "When the scheduler is off").
 The supervisor preserves the gate's input pipe on a separate descriptor before starting background children, including under dash; closing that pipe hangs up the place's group, which ends an admitted hold or a still-waiting group.
 Where a run keeps its place beside its work (the phone gate, a journey run), the work stays in the gate's process and the programs it starts, outside that group, so the program that keeps the place (`scripts/heavy-run-hold.sh`) takes the gate's process number.
 Where the run's work is the hold's own program (`rerun`, above), the place's group is the work: a cancel stops it whole, and the gate's end hangs it up.
-When `infinitary-load-axi cancel` stops the place, that program pauses the gate and every program under it, sends them a termination signal, kills any still running about two seconds later, and ends only once they have, so the line lets the place go only after the work has stopped (INF-11464).
+When `heygm-load-axi cancel` stops the place, that program pauses the gate and every program under it, sends them a termination signal, kills any still running about two seconds later, and ends only once they have, so the line lets the place go only after the work has stopped (INF-11464).
 A hangup, as the gate's own end sends, ends it alone.
 A hold inside a run its caller already declared stays in that run's group, which a cancel stops whole.
 A phone gate still declares 4 processors and 8192 MiB, sized from DOP-113's measured runs on the Mac mini, which include the simulators launchd starts outside the run's process group (INF-1664); it has not been remeasured.
@@ -1042,20 +1042,20 @@ Local repo checks ask for at most 4 processors (INF-9271 part 1, the captain's `
   The run prints the line's facts while it waits and says when it is admitted.
   A run that ends or dies gives its hold back.
   A run stopped while it still waits leaves the line: a small supervisor outside the run's process group ends the waiting command once the run's end closes its input.
-  Inside a run its caller already declared, phone and journey gates ride that hold and the line refuses them when the outer run declared less; `check:changed`, `unit-repeats --run`, and local `vitest run` ride `INFINITARY_LOAD_HOLD` directly without asking again.
+  Inside a run its caller already declared, phone and journey gates ride that hold and the line refuses them when the outer run declared less; `check:changed`, `unit-repeats --run`, and local `vitest run` ride `HEYGM_LOAD_HOLD` directly without asking again.
   A hold one of those three passed on belongs to its own gate's process group, never the caller's, so the line refuses a phone or journey gate under it; a unit test that starts a Playwright run through the e2e global setup gives that run a shell with no line (`tests/helpers/noLoadLine.ts`), and it starts at once, as in CI (`tests/run-temp-root.test.ts`, `tests/run-evidence-playwright.test.ts`).
 
 Where the shell has no line, the run says so and starts at once, asking nothing else (INF-2137, the captain's "completely remove fm-placer and any fallback logic now").
 The shell has no line when the command is not on its PATH, the shell has no task channel, or the app gives the task no line, as an app older than the line does.
 
-`tests/heavy-run-place.test.ts` drives a journey run, `check:changed` scopes (`none`, `typecheck`, `full`), a local `vitest run`, a self-placing run whose work is its hold's program, a self-placing run and a direct `vitest run` holding none of their sizing's memory while they wait, `pnpm test` holding no Vitest while it waits, a run killed while it holds its place, a self-placed run cancelled through `infinitary-load-axi cancel` and one that lets its place go itself, nested runs riding a hold, a wrapped `check:changed` saying it takes its own place, and each way a shell has no line starting at once, through the real task channel and line (`tests/helpers/heavyRunLine.ts`, `tests/helpers/noLoadLine.ts`).
+`tests/heavy-run-place.test.ts` drives a journey run, `check:changed` scopes (`none`, `typecheck`, `full`), a local `vitest run`, a self-placing run whose work is its hold's program, a self-placing run and a direct `vitest run` holding none of their sizing's memory while they wait, `pnpm test` holding no Vitest while it waits, a run killed while it holds its place, a self-placed run cancelled through `heygm-load-axi cancel` and one that lets its place go itself, nested runs riding a hold, a wrapped `check:changed` saying it takes its own place, and each way a shell has no line starting at once, through the real task channel and line (`tests/helpers/heavyRunLine.ts`, `tests/helpers/noLoadLine.ts`).
 `tests/choosing-turn.test.ts` runs every order of asks and ends up to a small bound, kills programs that hold a turn, and starts the real `test:repeats` script against that line while both turns are taken.
 `tests/heavy-run-place-phone.test.ts` drives the phone gate the same way; the gate needs a Mac, so that file is on the Mac lane's list ("Tests that need a Mac").
 
 ## A main repair's priority label
 
 Our own runners queue a main repair's checks ahead of other work when its pull request carries the `fixes-main` label.
-The label is a project rule for infinitary-labs/infinitary-apps only, not app behavior and not a setting (INF-1423, direction A).
+The label is a project rule for tedsimonian/heygm only, not app behavior and not a setting (INF-1423, direction A).
 A crewmate that repairs a failing main follows these steps:
 
 1. It records the evidence that main fails, then confirms its own open pull request targets main from the same repository and its exact task branch.
@@ -1194,14 +1194,14 @@ Beside the wait, its `sort` job reads each push against the swept batch ("The sw
 This project merges in batches of the person's own (`docs/forge.md`, "Batches of your own"), so each change passes its batch's checks together with every change approved beside it, and an alpha can reuse a desktop sweep that ran (INF-2430's plan, piece 3; INF-2952's plan, piece 3; INF-3759's plan, piece 3).
 A change is a task's pushed branch with no pull request of its own, and each push of that branch runs the change's own check ("A pushed branch").
 The captain's merge click on its merge card puts the approved version in line.
-The app at the captain's home combines the line into one branch, `infinitary-batch/<id>`, one commit per change, and opens it as one pull request with the captain's sign-in ("A batch pull request").
+The app at the captain's home combines the line into one branch, `heygm-batch/<id>`, one commit per change, and opens it as one pull request with the captain's sign-in ("A batch pull request").
 Once every check of that pull request passed, the app merges it with the same sign-in by a rebase merge, so `main` gains one commit per change, the one the app wrote with its credit (`docs/forge.md`, "Credit on a batch's commit"); a batch holding an outside pull request merges with a merge commit, which keeps its author's commits unchanged (`docs/forge.md`, "An outside pull request in a batch").
 That merge is a push to `main` like any other, so it starts `main.yml`, and `prompt-budget.yml` and `republish-casks.yml` where their paths select it.
 An outside contributor's pull request merged since the previous batch is on `main` already, so the batch's version holds it and the batch's checks and alpha carry it ("Main's desktop release check").
 The line and its batch are the home's own record, so a batch waits while the app there is closed.
 How the app forms, combines, holds and merges a batch is `docs/forge.md`'s.
 
-What this project adds is the batch's checks, `.github/workflows/batch-checks.yml`, which `batch-pull-request.yml` calls on the batch pull request's version.
+What this project adds is the batch's checks, `.github/upstream-workflows/batch-checks.yml`, which `batch-pull-request.yml` calls on the batch pull request's version.
 Its first job, `Merge batch · Regenerate the phone files`, runs the phone's generators on the batch's version (`scripts/batch-regenerate.ts`, the captain's pick in a daily velocity review: "Have each batch regenerate the phone's generated files itself, as its own commit, before its checks run"), since each change regenerated them from its own base and two changes together can leave one out of step.
 It runs the message compiler first, `node scripts/generate-messages.ts --phone`, which writes both phones' message files from the combined catalog and the desktop's compiled messages the other generators read, and lays out no catalog or glossary, since those are each change's own and not marked generated: a change built on an older compiler carries only the message files that compiler wrote, such as the iPhone's without the Android app's.
 It runs the app parts list's generator next, `scripts/generate-runbook-parts.ts`, since the phone's card bundle carries the app's parts (INF-6259's weekly audit, the captain's pick: "it would also rebuild the app parts list").
@@ -1343,7 +1343,7 @@ Once the cause is found it fixes forward by default, sending a change back only 
 The batch's run holds what the repair reads: its failed jobs, the test files the test groups' confirms and the `failures` job read from their logs, and whether each confirm passed or failed on them.
 A file the repair's computer cannot run, such as a journey where journeys run only through CI, is judged from its log and the changes' diffs, or run through `journeys.yml` with `files` on a branch the repair pushes at the batch's version.
 The repair requests no full run of its own: no `verify.yml` with `full_system`, `linux_only` or `mac_only`, and no `source-journeys.yml` with `suite: full`, since the batch's rebuild with the fix runs that full set anyway; a failed file it needs to run again goes through `journeys.yml` with `files` alone.
-The batch's version is its branch's, `infinitary-batch/<id>`, which any clone fetches: one commit per change on the `main` version its last job names.
+The batch's version is its branch's, `heygm-batch/<id>`, which any clone fetches: one commit per change on the `main` version its last job names.
 A fix built on that version runs its branch's own check,
 which finds that version,
 runs the release notes check and `pnpm check` from it and skips every other step ("A pushed branch"),
@@ -1365,11 +1365,11 @@ Once the desktop sweep ends, the batch retries only the native and parallel Mac 
 Failed code checks or a failed group confirm prevent a retry; the later confirm waits for the retry.
 A cancellation without the allocation annotation never qualifies.
 The reading, `Read hosted Mac allocation cancellations`, and the recovery proof below wait out a server error or a lost connection on each GitHub read as the `failures` job does (`scripts/github-patience.mjs`), since either one's own failed check holds the batch, even one whose Mac lanes were all placed.
-After a passing retry and a successful batch verdict, a separate proof job whose name carries `[infinitary-recovery]` pairs each replaced check ID with its passing same-attempt retry job ID (`recordMacRecovery` in `scripts/batch-mac-retry.mjs`) and emits an `infinitary-recovered: <originalId>-><replacementId>[,...]` notice.
+After a passing retry and a successful batch verdict, a separate proof job whose name carries `[heygm-recovery]` pairs each replaced check ID with its passing same-attempt retry job ID (`recordMacRecovery` in `scripts/batch-mac-retry.mjs`) and emits an `heygm-recovered: <originalId>-><replacementId>[,...]` notice.
 A failed or missing retry still blocks.
 GitHub keeps the cancelled check and can still label the overall workflow failed even when the retry passed.
-Infinitary waits for the verdict instead of holding on an unplaced hosted-runner cancellation in the active batch attempt.
-After that attempt ends, it clears only the exact verified cancellation named by a passing `[infinitary-recovery]` job's notice and backed by its own distinct passing replacement job in that same attempt (`docs/forge.md`, "A held batch").
+HeyGM waits for the verdict instead of holding on an unplaced hosted-runner cancellation in the active batch attempt.
+After that attempt ends, it clears only the exact verified cancellation named by a passing `[heygm-recovery]` job's notice and backed by its own distinct passing replacement job in that same attempt (`docs/forge.md`, "A held batch").
 Every unrelated failure still blocks.
 An alpha cut, a rehearsal's too, makes the same retry in `release.yml` (`planCutMacRetry` in `scripts/batch-mac-retry.mjs`) once its desktop checks end, its reading waiting out GitHub not answering the same way.
 Since the cut confirms no failed test (`docs/alpha.md`, "Failed alpha checks"), it retries only when no job of the cut failed and every desktop check that neither passed nor skipped is a hosted Mac lane GitHub never placed.
@@ -1411,8 +1411,8 @@ It holds only Actions and check reads, uses no secret beyond its own token, and 
 
 ## A batch pull request
 
-A batch is one pull request (INF-3759's plan, pieces 2 and 3): a branch of this repository whose name starts with `infinitary-batch/` holds the approved changes, one commit each, and its pull request against `main` runs the swept batch on its own version.
-`batch-pull-request.yml` starts on every pull request, since a pull request has no filter on the name of its branch, and its one job, `Merge batch · Batch checks`, runs only when the branch starts with `infinitary-batch/`, comes from this repository itself and targets `main`.
+A batch is one pull request (INF-3759's plan, pieces 2 and 3): a branch of this repository whose name starts with `heygm-batch/` holds the approved changes, one commit each, and its pull request against `main` runs the swept batch on its own version.
+`batch-pull-request.yml` starts on every pull request, since a pull request has no filter on the name of its branch, and its one job, `Merge batch · Batch checks`, runs only when the branch starts with `heygm-batch/`, comes from this repository itself and targets `main`.
 A fork's branch of that name starts nothing, so code from a fork never reaches this project's own Mac; every other pull request shows the job skipped.
 `ci.yml`'s job skips itself on exactly those pull requests, since each change of the batch ran it on its own pushed branch, and the push of a batch's branch starts no run ("A pushed branch").
 So a batch's checks are `batch-pull-request.yml`'s run alone.
@@ -1604,7 +1604,7 @@ The optional `base` input defaults to `origin/main`.
 The `request` job's copy of the project holds the requested commit, `main`'s whole history, the batch branches, the practice versions and a named base besides `main`, by its branch name or full commit id, and no other branch or tag, since no step reads them; it fetches them once with plain git and the run's token, which it keeps in no saved setting.
 It holds branches only as their `origin/` copies, so a base named by its branch, such as `main`, is read from `origin/main`; a base that names no commit or branch there is refused in the `request` job with the reason, before a phone Mac is taken, since comparing with it would count every part on every device (INF-6223, `readableBase`).
 The chooser reads the change from the branch's merge point with `origin/main` when the given base is older than it, since an older base would count main's own changes since then as the branch's edits (INF-3379, `requestBase`); a base at or past the merge point, such as a stacked branch's, stands, and the summary and `phone-placement` artifact name the base read and any ignored one.
-A branch rebuilt on an open batch's version, as a held batch's repair is, or on a practice version the batch line told it to rebuild on, is read instead from the newest version of a batch branch, `infinitary-batch/<id>`, or practice version, `refs/infinitary/practice/<id>`, that it holds and that holds its merge point with the base, as its own check finds a batch branch's current version ("A pushed branch"; `batchBase`), and so is its `last_pass` version; the summary and `phone-placement` (`batch`, and `sinceBatch` for the `last_pass` version) name that version.
+A branch rebuilt on an open batch's version, as a held batch's repair is, or on a practice version the batch line told it to rebuild on, is read instead from the newest version of a batch branch, `heygm-batch/<id>`, or practice version, `refs/heygm/practice/<id>`, that it holds and that holds its merge point with the base, as its own check finds a batch branch's current version ("A pushed branch"; `batchBase`), and so is its `last_pass` version; the summary and `phone-placement` (`batch`, and `sinceBatch` for the `last_pass` version) name that version.
 A version built on no batch branch's current version is read from an earlier batch version on its own first-parent line, one the app has since combined again, regenerated or merged with new hashes, as the branch check finds one: the `request` job reads GitHub's record of the batch workflow's runs with the branch check's own reader (`.github/actions/change-base/earlier-versions.py`, `recordedBatchVersions`), which trusts the same runs, ends within the same 20 seconds and logs the same count or `Batch versions unread` warning (INF-7643).
 A `last_pass` version is usually built on such a version, since rebuilding the branch on a batch's newer version is what moved it; a record that cannot be read leaves that version's base as the chooser reads it without a batch, as above.
 The batch's other changes are then not phone-checked again beside it: each ran its own phone check, and the batch runs none ("The swept batch"; the captain's fix 3 in a daily velocity review: "When a crewmate rebuilds a branch on top of an open batch, its phone check compares with the batch's version, as its branch check already does").
@@ -1645,7 +1645,7 @@ iPad waits for the release check",
 shapes the gate of an affected request in four ways.
 A part the change only reaches runs on the iPhone (the chooser's `iphone_parts`); a part whose test code changed, or every part of a change the chooser could not read, runs on each device its row names.
 A change that edits the phone app's screens,
-a hand-written Swift file under `ios/Infinitary/InfinitaryApp/` (`appScreenEdits` in `scripts/affected-phone.ts`),
+a hand-written Swift file under `ios/HeyGM/HeyGMApp/` (`appScreenEdits` in `scripts/affected-phone.ts`),
 also runs each nearby part once on the iPad and the Duo its row names (`nearbyParts`);
 this replaces INF-4241's rule that any screen edit runs every part those devices' rows name,
 and a core part only a shared file reaches stays on the iPhone;
@@ -1689,7 +1689,7 @@ Its `checks` job runs `./gradlew :kit:build :app:assembleDebug :app:testDebugUni
 It then runs `node scripts/android-alignment.ts` on the debug APK, which refuses a native library that would not load on a phone with 16 KB pages (`docs/android-build.md`, "Tailscale").
 Wherever it runs journeys, its `release-launch` job calls `android-release-launch.yml`, which builds `:app:bundleRelease` unsigned, installs it on an API 36 emulator as Play would split it, walks the sample's first steps and holds that the app keeps running (`docs/android-build.md`, "The release launch check").
 Every job that builds the app first takes the Tailscale library from `.github/actions/android-tailscale`, which restores main's build of the same sources or builds it with Go and the NDK.
-The pictures are Roborazzi's, each screen in `PICTURED_SCREENS` drawn in light, dark, Arabic, 200% font, a compact phone, a wide tablet and a book-style foldable's inner screen (`android/app/src/test/kotlin/com/getinfinitary/app/pictures/`), and the job keeps them as `android-pictures`, the before and after pictures an Android change's story takes ("Capturing pictures of a change").
+The pictures are Roborazzi's, each screen in `PICTURED_SCREENS` drawn in light, dark, Arabic, 200% font, a compact phone, a wide tablet and a book-style foldable's inner screen (`android/app/src/test/kotlin/com/heygm/app/pictures/`), and the job keeps them as `android-pictures`, the before and after pictures an Android change's story takes ("Capturing pictures of a change").
 Its `journeys` jobs run the emulator journeys, instrumented test classes under `android/app/src/androidTest/`, each one a part in `ANDROID_PARTS` (`scripts/android-test-plan.ts`), on an API 36 x86_64 emulator that runs at full speed through the hosted image's KVM.
 `scripts/android-journeys.ts` first builds once with `:app:fetchJourneyInputs` and the app's two APKs, installs the instrumented test APK and pushes a copy of it for the loopback bridge.
 It runs each class on the emulator itself, detached from the adb link, so an adb drop leaves the class running (`scripts/android-instrument.ts`): the app is installed fresh, a script started in a session of its own runs `am instrument -r` into a file, and the runner asks each second whether it is done, waiting through a drop for the emulator to come back within three minutes, then writes the class's JUnit report from the raw output, which it keeps beside the report as `instrument.txt`.
@@ -1766,14 +1766,14 @@ The Settings words bundle, `assets/SettingsWords.generated.js`, which `scripts/g
 ## The installed browser policy check on request
 
 `installed-browser-policy.yml` runs `src/main/host/chrome/installedBrowserPolicy.integration.test.ts` on GitHub's hosted `ubuntu-24.04` under a virtual screen (`docs/task-browser.md`, "Under the organization's policy").
-The test writes a real Chrome policy file in `/etc/opt/chrome/policies/managed` with `sudo`, which changes the computer for every Chrome on it, so it acts only where `RUNNER_ENVIRONMENT` is `github-hosted` and the workflow sets `INFINITARY_INSTALLED_BROWSER_POLICY=1`, and the workflow never runs on `LINUX_RUNNER`.
+The test writes a real Chrome policy file in `/etc/opt/chrome/policies/managed` with `sudo`, which changes the computer for every Chrome on it, so it acts only where `RUNNER_ENVIRONMENT` is `github-hosted` and the workflow sets `HEYGM_INSTALLED_BROWSER_POLICY=1`, and the workflow never runs on `LINUX_RUNNER`.
 No pull request starts it: a task whose change edits `src/main/host/chrome/` or the workflow requests it once at its final version with `POST /repos/{owner}/{repo}/actions/workflows/installed-browser-policy.yml/dispatches` and `{"ref":"<branch>","return_run_details":true}` ("What a task branch requests").
 It checks the forced extension's start before the first page, `URLBlocklist`, `DownloadRestrictions`, `RemoteDebuggingAllowed` set to `false`, and a forced extension that cannot install.
 
 ## The Claude managed tier check on request
 
 `claude-managed-tier.yml` runs `src/core/claude/claudeHooks.integration.test.ts` on GitHub's hosted `ubuntu-24.04` against the bundled Claude client's real managed tier (`docs/hooks.md`, "An organization's hooks").
-The run makes `/etc/claude-code/managed-settings.json` writable with `sudo` and names it in `INFINITARY_CLAUDE_MANAGED_TIER_FILE`; the folder stays root's, so the test rewrites the file and never removes it, and the workflow never runs on `LINUX_RUNNER`.
+The run makes `/etc/claude-code/managed-settings.json` writable with `sudo` and names it in `HEYGM_CLAUDE_MANAGED_TIER_FILE`; the folder stays root's, so the test rewrites the file and never removes it, and the workflow never runs on `LINUX_RUNNER`.
 Everywhere else the variable is unset and the real-tier cases skip.
 No pull request starts it: a task whose change edits `src/core/claude/claudeOrganizationHooks.ts`, the managed tier's reading in `src/core/claude/claudePermissionMode.ts`, the `@anthropic-ai/claude-agent-sdk` version or the workflow requests it once at its final version with `POST /repos/{owner}/{repo}/actions/workflows/claude-managed-tier.yml/dispatches` and `{"ref":"<branch>","return_run_details":true}` ("What a task branch requests").
 It checks that the client runs its tier's hooks in a crewmate's session, so a hook the tier and the organization's policy both hold runs once, and that the tier's deny stops the crewmate's command.
@@ -1822,7 +1822,7 @@ with that version's scripts and the working copy's install,
 so a language `main` gained after the branch left it refuses the branch's missing words or out-of-step pages here rather than holding its batch (INF-10199's velocity review,
 the captain's pick "check language words and pages against main's current version").
 A version that already holds `main`, as a pull request's merge commit does, runs nothing more there, and a branch that does not merge without conflicts is left to `pnpm check`, with a notice; both steps share the merge, `scripts/merged-onto-main.sh`.
-A branch built on a batch's version, as a held batch's repair is ("A held batch's repair"), starts instead at the newest version of a batch branch, `infinitary-batch/<id>`, that the branch holds and that holds the commit it left `main` at (INF-5379's plan, piece 2).
+A branch built on a batch's version, as a held batch's repair is ("A held batch's repair"), starts instead at the newest version of a batch branch, `heygm-batch/<id>`, that the branch holds and that holds the commit it left `main` at (INF-5379's plan, piece 2).
 The step then names that version as its `batch` output and in a notice,
 `Checked in the batch`,
 and every later step skips except the code checks' setup,
@@ -1843,10 +1843,10 @@ the critical path in the `critical-path` job,
 and the phone contract flag in the `notes` job.
 A branch built on an earlier version of a batch, one the app has since combined again, regenerated or merged with new hashes, starts at that version too and skips the same way, so it is never measured with its batch-mates' changes (INF-7820's audit, addition 5).
 GitHub's record names those versions: every version pushed to a batch branch starts a `batch-pull-request.yml` run on it, and the step reads that workflow's pull request runs since the day before the branch left `main` (`earlier-versions.py` beside the action).
-It counts only a commit on the branch's own first-parent line, never one merged in from the side, named by a run from a branch of this repository whose name starts with `infinitary-batch/`, never a fork's, whose `Merge batch · Batch checks` job started the called batch workflow, so its jobs are listed under that job's name; a run whose job skipped because its pull request targets another branch, or that was cancelled before those jobs were listed, is no batch version.
+It counts only a commit on the branch's own first-parent line, never one merged in from the side, named by a run from a branch of this repository whose name starts with `heygm-batch/`, never a fork's, whose `Merge batch · Batch checks` job started the called batch workflow, so its jobs are listed under that job's name; a run whose job skipped because its pull request targets another branch, or that was cancelled before those jobs were listed, is no batch version.
 The search ends within 20 seconds however slowly GitHub answers, since every job of the check waits on it, and when it reads the runs the step's log says how many it read and how many named a commit of the branch.
 A branch rebuilt on a practice version, as the batch line tells a change that clashes with another waiting change (`docs/forge.md`, "A change rebuilt while it waits"), starts at that version and skips the same way, so it is never measured with the changes the practice version carries, which the batch checks beside it.
-No checkout of the branch check fetches a practice version's ref, `refs/infinitary/practice/<id>`, so the step lists those refs on the remote with the run's token, which the checkout keeps none of, and takes them as it takes batch branches: the newest version the branch holds that holds the commit it left `main` at, with the notice naming it as a practice version.
+No checkout of the branch check fetches a practice version's ref, `refs/heygm/practice/<id>`, so the step lists those refs on the remote with the run's token, which the checkout keeps none of, and takes them as it takes batch branches: the newest version the branch holds that holds the commit it left `main` at, with the notice naming it as a practice version.
 A list refused three times, ten and then twenty seconds apart, fails the step with a `Practice versions unread` error, so the check is run again rather than measuring a branch on a practice version from `main` with every change it carries (fix 7 of a daily velocity review).
 The app deletes a practice ref once no told rebuild names it, so a check that starts after that measures the branch from where it left `main`.
 The skip is meant only for a held batch's fix and a change told to rebuild on that version, which add only their own commits over it; a new change started on another change's approved version, such as a held batch's fix, carries that change's commits too, and nothing checks it in the batch before its own approval (INF-11264).
@@ -1869,7 +1869,7 @@ Each push of a task's branch starts `ci.yml`: one named `inf/...`, as the built-
 So a task's change is checked with no pull request of its own, which is how a change reaches a batch (INF-3759's plan, piece 3; "The swept batch").
 A branch under another name is checked by its pull request, or by a request by hand, as a diagnostic branch is (below).
 A task branch that still has a pull request runs the job for each, the push and the pull request.
-A push of `main` or of a batch's own branch, `infinitary-batch/<id>`, starts nothing here, and the job skips itself on a batch pull request, whose changes each ran it already ("A batch pull request").
+A push of `main` or of a batch's own branch, `heygm-batch/<id>`, starts nothing here, and the job skips itself on a batch pull request, whose changes each ran it already ("A batch pull request").
 `tests/batch-pull.test.ts` holds which pushes and pull requests run it.
 
 ### A diagnostic branch
@@ -1909,13 +1909,13 @@ This project's own pull requests start `contributors.yml` and skip every job.
 
 ### The weekly audit of the pull request check
 
-An Automation rule (`docs/automation.md`) asks the first mate every week to start a task in the Infinitary project that repeats INF-2915's audit, at the captain's request, and since INF-4500 audits the failures that got past the pull request check too.
+An Automation rule (`docs/automation.md`) asks the first mate every week to start a task in HeyGM contributors that repeats INF-2915's audit, at the captain's request, and since INF-4500 audits the failures that got past the pull request check too.
 The first mate saves the rule as a draft, and the captain turns it on in Settings → Automation:
 
 - Name: Weekly pull request check audit.
 - Schedule: every Monday at 5:00 AM, America/Los_Angeles.
-- Project: Infinitary.
-- Prompt: "Start a task in Infinitary that runs the weekly audit of the pull request check in docs/testing.md ("The weekly audit of the pull request check") for the week up to {{scheduled time}}.
+- Project: HeyGM.
+- Prompt: "Start a task in HeyGM that runs the weekly audit of the pull request check in docs/testing.md ("The weekly audit of the pull request check") for the week up to {{scheduled time}}.
   It answers on a card and changes no code."
 
 The audit is an answer: its crewmate ships nothing, and its card is the deliverable.
@@ -1973,7 +1973,7 @@ So a journey the change only reaches some other way, by a word, a helper most jo
 | The Claude managed tier check | its change edits `src/core/claude/claudeOrganizationHooks.ts`, the managed tier's reading in `src/core/claude/claudePermissionMode.ts`, the Claude SDK's version or the check's own workflow ("The Claude managed tier check on request") | `claude-managed-tier.yml` on the task's branch |
 | The replay gate | its change touches a replay trigger (`docs/replay-harness.md`, "The gate") | `replay.yml` |
 | The Linux package check | its change edits how the Linux packages are made or checked (`docs/testing/linux-package-status.md`) | `linux-packages.yml`, which no pull request starts (INF-2834) |
-| The AppImage restart check | its change edits the AppImage restart (`src/main/appImageRestart.ts` or `.github/workflows/appimage-relaunch.yml`) | `appimage-relaunch.yml` on the task's branch, which no pull request starts; it needs FUSE, so it stays on GitHub's hosted Ubuntu |
+| The AppImage restart check | its change edits the AppImage restart (`src/main/appImageRestart.ts` or `.github/upstream-workflows/appimage-relaunch.yml`) | `appimage-relaunch.yml` on the task's branch, which no pull request starts; it needs FUSE, so it stays on GitHub's hosted Ubuntu |
 | Full verification | never, outside a named exception ("When to request full verification") | `verify.yml` with `full_system`, or `mac_only` for its Mac jobs alone, task and reason |
 
 The journeys the chooser lists are not requested after the branch check: its `journeys` job calls `journeys.yml` as soon as the short `journeys-list` job has read the list (without waiting for the rest of `code-checks`), beside the branch check's other jobs, with the listed files, `platforms=both` and `mac_once` when the change edits one of them (INF-11058's velocity review of Dec 9, the captain's pick "Repo rule: run a change's listed journeys beside its branch check"; INF-12050's velocity review of Dec 11, "Repo rule: start a change's journeys once its list is known"); if `code-checks` fails, `cancel-journeys` enters `journeys`'s concurrency group with `cancel-in-progress` to cancel it.
@@ -2122,7 +2122,7 @@ The chooser uses the runner's repeat base to budget the first round of every cho
 Parallel estimates spread each round over the workers separately, since every round finishes before the next one starts.
 The file stays in one part; the chooser does not change which journeys run or count the separate run-alone pass.
 Where its parts run on GitHub's hosted Ubuntu (a hosted call, or no `LINUX_RUNNER` and no `journeys` queue in `LINUX_QUEUES`), they are cut by measured hosted time instead (INF-8593's fix 3, the captain's pick).
-The chooser's `hosted-timing-run` step reads the batch workflow's plain run list for the newest passing run from one of this project's own `infinitary-batch/` branches that kept a `journey-timing-Linux-source-*` report, writes the jobs of each of its attempts, and downloads those reports; a batch that ran the desktop sweep has a reading for every journey on hosted Ubuntu.
+The chooser's `hosted-timing-run` step reads the batch workflow's plain run list for the newest passing run from one of this project's own `heygm-batch/` branches that kept a `journey-timing-Linux-source-*` report, writes the jobs of each of its attempts, and downloads those reports; a batch that ran the desktop sweep has a reading for every journey on hosted Ubuntu.
 `hostedPlacement` in `scripts/journey-budget.ts` reads them as the calibrated estimate below does, then cuts each lane into the fewest parts of at most six minutes, evened out, a parallel part's time being its files spread over the observed workers, so the serial lane splits as the parallel one does.
 When a chosen journey runs longer than six minutes, its time is the limit instead, since its part already sets when the request ends; an unread journey takes its lane's middle reading, and a part under two minutes joins its lane's lightest while that stays within the limit.
 A request starts at most `HOSTED_PARTS`, 20 parts; past it each lane takes parts by its share of the measured time.
@@ -2177,7 +2177,7 @@ Twenty-one failing sites in five days were certain breaks after an intentional p
    A screen file is one under `src/renderer/`, under `src/panels/`, the app's own panels, or under a built-in runbook's panel folder `resources/runbooks/*/panel/`, such as Batches; the window mounts both kinds of panel in frames and no journey imports them (`SCREEN_FOLDERS`; INF-16956: a fix to the board's tiles in `src/panels/now/cards/board.tsx` listed none of the four journeys reading `data-board-wait`; INF-16958: a fix to a Batches panel press in `resources/runbooks/batches/panel/panel.tsx` listed none of the three reading `data-batches-stop`).
    The parser uses the smallest enclosing JSX subtree plus ancestor container hooks, or the enclosing top-level declaration for non-JSX edits, following local declaration consumers.
    Import edits, unowned setup, absent hunks and deleted owners retain conservative coverage;
-7. a spec, or a helper most journeys do not import, that calls a `window.infinitary` method, or names a read, whose message between the window and the core the change edits (`scripts/window-messages.ts`);
+7. a spec, or a helper most journeys do not import, that calls a `window.heygm` method, or names a read, whose message between the window and the core the change edits (`scripts/window-messages.ts`);
 8. a targeted fallback row matches a changed path, even without a changed hook, symbol or sentence; a row marked `request` names journeys a task branch's request runs too;
 9. a commit of the change names the journey in a `Journeys:` trailer;
 10. a spec, or a helper most journeys do not import, that reads words a string of `src/` or a built-in runbook's panel folder serves, when the change alters what it reads.
@@ -2198,12 +2198,12 @@ Twenty-one failing sites in five days were certain breaks after an intentional p
 14. a spec one import further than rule 12: it directly imports a product module, other than a hub, that imports a changed product module, or it reaches a helper that imports one, other than a helper more than half the journeys or more than 40 journeys reach.
     An edited module more than 40 journeys reach this way selects none of them by this rule, as a hub does under rule 12 (INF-6259's weekly audit, the captain's choice "Wider journey selection");
 
-A journey calls the window's interface directly, such as `window.infinitary.retention.scope()`, so a changed answer breaks it with no hook, sentence or symbol of its own changing.
+A journey calls the window's interface directly, such as `window.heygm.retention.scope()`, so a changed answer breaks it with no hook, sentence or symbol of its own changing.
 `knowledge-gate.spec.ts` compares that answer whole, so a new field in it breaks the journey (INF-1136).
 Rule 7 reads a message as a channel of the contract, `invokeContract` or `pushContract` in `src/shared/ipc.ts`, with the groups of channels they spread in from their own modules (`...talkChannels`, `src/shared/channels/`) or from beside them in `src/shared/ipc.ts` (`...healthcheckChannels`).
 The channel changes when the code of its entry changes, or the code of a declaration of the entry's own module that the entry uses, directly or through another declaration there.
-A method of the preload's `window.infinitary` object changes with its channel or with its own code in `src/preload/api.ts` or `src/preload/index.ts`, and a read of `readCatalog` in `src/shared/reads.ts` with its channel, its own entry or a declaration of that module it uses.
-The journey names the method by its whole path, as `window.infinitary.retention.scope` or `window.firstmate.retention.scope`, or holds the read's name as its own quoted string.
+A method of the preload's `window.heygm` object changes with its channel or with its own code in `src/preload/api.ts` or `src/preload/index.ts`, and a read of `readCatalog` in `src/shared/reads.ts` with its channel, its own entry or a declaration of that module it uses.
+The journey names the method by its whole path, as `window.heygm.retention.scope` or `window.firstmate.retention.scope`, or holds the read's name as its own quoted string.
 A comment or a line break is not code, so an edited comment on a channel chooses nothing.
 A schema the contract imports from another module is not followed: the task and card schemas there change with most changes, and most journeys call a method that carries them.
 A change that reaches a journey through such a schema names it in a `Journeys:` trailer.
@@ -2294,7 +2294,7 @@ Its `base` input, the comparison that decides which named files the change edits
 It is a computer's route for journeys in CI mode ("Where the heavy checks run"), such as a journey a change is still being written against.
 Its optional `mac_runner` input selects an isolated Mac runner for that request, as `verify.yml` does, without changing shared runner variables.
 Ordinary journeys pin the built-in task browser even with an installed browser present.
-Its `browser_engine` input set to `chrome` runs the Mac journeys with task browsers in Google Chrome (`INFINITARY_TASK_BROWSER_ENGINE`, `docs/task-browser.md` "Installed browser engines"), and the Mac job installs Google's stable Chrome where it is missing and stops before the journeys if Chrome still is not there; pair it with `platforms=mac` and `mac_all`, since the Linux jobs keep the built-in engine.
+Its `browser_engine` input set to `chrome` runs the Mac journeys with task browsers in Google Chrome (`HEYGM_TASK_BROWSER_ENGINE`, `docs/task-browser.md` "Installed browser engines"), and the Mac job installs Google's stable Chrome where it is missing and stops before the journeys if Chrome still is not there; pair it with `platforms=mac` and `mac_all`, since the Linux jobs keep the built-in engine.
 A newer request on the same task branch naming the same journeys with the same inputs cancels the older run, so a request may name any number of journeys; a request naming other journeys runs beside it, and a request on `main` or a rerun is never replaced, so another task's request on `main` never cancels it (INF-941, INF-3380, INF-3635; "What a task branch requests").
 A finished request is decided by a newer request at the same version, whatever it read: one that failed for a wrong input, such as a comparison the checkout lacks, is retried by a corrected request, and the merge reads that one in its place (`docs/forge.md`, "Check facts and crew judgment").
 A retry at the same version therefore names every journey the failed request named, never fewer.
@@ -2310,7 +2310,7 @@ Cancelled, it lets the tree go and gives it five seconds to end before killing w
 Its own experiment limit is 15 minutes (`--timeout`, required, in seconds), and its run, pause and stall arguments reproduce another chosen load; compare unchanged and changed code with the same arguments.
 The limit is an alarm, as `timeout` keeps its own: a `SIGALRM` sent to the controller ends the experiment as the limit does, with status 124 and the same cleanup.
 `tests/starve-check.test.ts` holds it over real detached process trees, and sends its deadline case's alarm only once the whole tree is stopped, so a slow start on a loaded runner cannot end the experiment first.
-The `perf` input sets `INFINITARY_PERF_BUDGETS=1` for the Mac command, for a quiet graded run.
+The `perf` input sets `HEYGM_PERF_BUDGETS=1` for the Mac command, for a quiet graded run.
 Neither input changes where the files are placed or the Linux overflow jobs.
 
 ## A journey's own scenarios
@@ -2371,7 +2371,7 @@ Compare `git status` in the real working copies before and after the run, not ju
 
 A lab copy of a real data folder leaves out `devices/push*.json` (`devices/pushes.json`, `devices/push-fcm.json`, `devices/push-withdrawals.json` and `devices/push-letters.json`), which hold a paired phone's push address, relay grant and sealing key (`docs/phone-push.md`).
 Without them, a lab start that raises a card cannot push it to the person's real phone as if it came from their live computer.
-`hermeticEnv` (`tests/e2e/launch.ts`) also sets `INFINITARY_PUSH_RELAY_URL` to `http://127.0.0.1:9/v1/push` (port 9, discard), so every hermetic launch blocks the real push relay unless a spec names its own stand-in in `env`; a lab script that launches the app outside `hermeticEnv` sets `INFINITARY_PUSH_RELAY_URL` to a dead local address as well.
+`hermeticEnv` (`tests/e2e/launch.ts`) also sets `HEYGM_PUSH_RELAY_URL` to `http://127.0.0.1:9/v1/push` (port 9, discard), so every hermetic launch blocks the real push relay unless a spec names its own stand-in in `env`; a lab script that launches the app outside `hermeticEnv` sets `HEYGM_PUSH_RELAY_URL` to a dead local address as well.
 
 ## Each test owns its prerequisites
 
@@ -2430,14 +2430,14 @@ What a journey asserts, each fact from its one place:
 
 | An e2e spec asserts | Through | Never | Because that lives in |
 | --- | --- | --- | --- |
-| the journey's result (a task exists, is blocked by its review, a card was filed or closed, the host moved, the setting took) | `window.infinitary.tasks.detail`/`board`, `cards.list`, the task record | the pager text, the feed's wording, a whole state compared for equality (exactly no tasks, the full event list), a halfway state nobody waits on | the typed IPC surface (pinned by `phase0-guardrails.spec.ts`) |
+| the journey's result (a task exists, is blocked by its review, a card was filed or closed, the host moved, the setting took) | `window.heygm.tasks.detail`/`board`, `cards.list`, the task record | the pager text, the feed's wording, a whole state compared for equality (exactly no tasks, the full event list), a halfway state nobody waits on | the typed IPC surface (pinned by `phase0-guardrails.spec.ts`) |
 | the controls and content the journey uses or lands on | `data-*` hooks and roles through the helper layer: `reportLine(page, key)` on `[data-feed-event][data-feed-key]`, `nowRow(page, key)`, `recordFact(page, fact)`, `promptInput(page)`, `getByRole("button", …)` | re-typed copy, a page-wide `getByText`, CSS classes, a bare-tag `querySelector("input")`, nth positions, an inventory of what else is on the screen (every tab, chip or row) | `feed.test.ts`, `taskFeed.test.ts`, the vocabulary tests, the replay gate |
 | words only when imported from their single source | `RIGOR_WORDS.quick`, `reportSummary(MOCK_REPORT)`, a catalog message such as `m.shellPromptVoice`, the mock's own titles | a string typed into the spec that the product also types | `src/shared/vocabulary.ts`, `src/shared/feed.ts`, `src/shared/i18n/messages/en/` |
 | layout only as the loss it would cause: at the smallest window the control can still be used and the content reached, and a frame stops resizing | doing the thing at `minimumWindowSize` (`BrowserWindow.getMinimumSize()`); where no action shows the loss, measured boxes compared with each other through `tests/e2e/layout.ts` (`within`, `overflows`, `expectClearOf`) | pixel equality, a hard-coded rect, a two-decimal ratio, geometry re-computed in the test; spacing, alignment, colour, a drawing, an animation's timing | `cardGeometry.test.ts`, `threadGeometry.test.ts`, `record.frame.test.ts`; polish is judged by eye and by the pictures a crewmate attaches |
 | ids only from the product's tables | `STARTER_SLOTS` (`src/shared/modelSlots.ts`), `CLAUDE_MODELS` | a model id such as "claude-sonnet-5-5" typed into a spec or a helper | the catalog specs (`model-lists`, `decision-models`, `phase5-model-catalog`), whose subject is the catalog |
 | timing as order or work | as the timing rule above | wall-clock windows | captain's B1 |
 
-- **The helper layer** is `tests/e2e/rails.ts` (the rails' frames, the now rows, and a task's feed lines by event and key: `reportLine`, `startedLine`, `putInLine`, `statusLine`, `taskLine`, with `taskKey` to find the key and `feedLineOf` for a task-less line in `feedLineFrom`'s own words; `recordFact(page, fact)` selects a task-record detail value by the stable `RecordFact` identity in `src/shared/recordFacts.ts`, painted as `data-record-fact` independently of its displayed label; `recordDrawings(page, taskId)`, every drawing of a task's record on the stage, shown, or held while the next card gets ready or drops away, which a journey that hides a record waits to be gone, the sign its Hide has finished; `expectRecordBody(page)`, the record body once its frame has drawn, which a journey that presses the record's controls waits for inside the open, because the host reveals the record before that frame draws and the frame then grows the card), `tests/e2e/stack.ts` (the card stack; `shownCard(page, title)`, the shown card by the region its title names, never by the title's words, which the last turn's reply may repeat; `expectNoCard(page, title)`, no open card of that title in the core's stack or on the stage; `cardMeta(page, title)`, the shown card's meta line over `data-card-meta`; `pager(page, count)` and `pagerAt(page, position, count)` over `data-card-pager`, never the pager's words; `cardSurface(page)`, the shown card's own box, never the stage's fixed-height `[data-card-layer]` envelope around it; a settle card's `factsStrip` over `data-fact`; and `dragCardTo(page, width)`, the captain's edge drag, which holds the edge beside the card's chrome and travels over it, never over the sandboxed body frame), `tests/e2e/prompt.ts` (the task prompt), `tests/e2e/projects.ts` (`projectRow(page, id)` over `data-project` in Settings → Projects; policy outcomes come from `window.infinitary.repos.list()`), `tests/e2e/crew.ts` (`crewPlaneCounts` over `data-plane-counts` on the visible orbit, read once its first frame has painted; `pointAtCrewmate(page, wanted)`, which waits until the planes have settled in (`data-plane-blend`) and that crewmate is listed, then points at its name when it is a part seated at its constellation node (`data-constellation-crew`) or sweeps the pointer along the orbit `data-plane-crew` names it on, since a start the record already names can reach the orbit a moment later and a part takes its seat only once the planes have settled; `waitForFirstmateIdle(page)`, the character has drawn, or behind a card has stepped and given back its canvas (0 wide), and the first mate's turn has ended), `tests/e2e/lastTurn.ts` (`yourBubble(page)` and `mateBubble(page)` over `data-last-turn-bubble` in the pair that stays, the first mate's `data-state`, and `bubbleWords` for a bubble's whole words; `askFirstmate(page, text)`, which sends a message and waits for the first mate's answer to it as an order of typed events, `user_turn`, then `firstmate_reply`, then its busy signal down, never a glimpse of the character's working state, which a quick turn can pass through between two polls; docs/composer.md "The last turn"), `tests/e2e/starters.ts` (`starterFor(provider, slot)` over `STARTER_SLOTS`), `tests/e2e/taskTimeline.ts` (`SPAWNED_TASK_START`, the event kinds a spawned task's start leaves on its timeline, which a journey extends with its own turn's), `tests/e2e/taskBrowser.ts` (a task's browser: `browserView(page, taskId)` over `data-task-browser`, `canvasReading` for the pictures the view drew, `pageFillsView` for a page laid out at its view's room and drawn there, `pageSays` and `clickOnPage` on the task's hidden page itself, `windowCount`, `filesHolding` for what no file may keep, `stopTaskBrowsers` to make room under the cap of four that `INFINITARY_COMPUTER_SIZE` stands in, and `closeSite` to close a test site with every connection a browser's session still holds open to it) and `tests/e2e/layout.ts` (layout as invariants: `within(inner, outer)` names the edges that escape, `intersects`, `expectClearOf(page, surface, ...controls)` for a surface inside the window and clear of the controls still needed, `overflows(el)`, `tokenPx(scope, name)` for a token as the window resolves it, `pseudoBox` for where a `::before`/`::after` really paints, `settled(page, read)` for boxes once a move has finished, two reads agreeing across a painted frame of the page, `atRest(target)` for a box read once no motion plays on it or on a box it sits in (a card grows into place as it arrives, its controls already working, and an opened section's content slides into place), and `minimumWindowSize`/`resizeWindow` for the window's own minimum).
+- **The helper layer** is `tests/e2e/rails.ts` (the rails' frames, the now rows, and a task's feed lines by event and key: `reportLine`, `startedLine`, `putInLine`, `statusLine`, `taskLine`, with `taskKey` to find the key and `feedLineOf` for a task-less line in `feedLineFrom`'s own words; `recordFact(page, fact)` selects a task-record detail value by the stable `RecordFact` identity in `src/shared/recordFacts.ts`, painted as `data-record-fact` independently of its displayed label; `recordDrawings(page, taskId)`, every drawing of a task's record on the stage, shown, or held while the next card gets ready or drops away, which a journey that hides a record waits to be gone, the sign its Hide has finished; `expectRecordBody(page)`, the record body once its frame has drawn, which a journey that presses the record's controls waits for inside the open, because the host reveals the record before that frame draws and the frame then grows the card), `tests/e2e/stack.ts` (the card stack; `shownCard(page, title)`, the shown card by the region its title names, never by the title's words, which the last turn's reply may repeat; `expectNoCard(page, title)`, no open card of that title in the core's stack or on the stage; `cardMeta(page, title)`, the shown card's meta line over `data-card-meta`; `pager(page, count)` and `pagerAt(page, position, count)` over `data-card-pager`, never the pager's words; `cardSurface(page)`, the shown card's own box, never the stage's fixed-height `[data-card-layer]` envelope around it; a settle card's `factsStrip` over `data-fact`; and `dragCardTo(page, width)`, the captain's edge drag, which holds the edge beside the card's chrome and travels over it, never over the sandboxed body frame), `tests/e2e/prompt.ts` (the task prompt), `tests/e2e/projects.ts` (`projectRow(page, id)` over `data-project` in Settings → Projects; policy outcomes come from `window.heygm.repos.list()`), `tests/e2e/crew.ts` (`crewPlaneCounts` over `data-plane-counts` on the visible orbit, read once its first frame has painted; `pointAtCrewmate(page, wanted)`, which waits until the planes have settled in (`data-plane-blend`) and that crewmate is listed, then points at its name when it is a part seated at its constellation node (`data-constellation-crew`) or sweeps the pointer along the orbit `data-plane-crew` names it on, since a start the record already names can reach the orbit a moment later and a part takes its seat only once the planes have settled; `waitForFirstmateIdle(page)`, the character has drawn, or behind a card has stepped and given back its canvas (0 wide), and the first mate's turn has ended), `tests/e2e/lastTurn.ts` (`yourBubble(page)` and `mateBubble(page)` over `data-last-turn-bubble` in the pair that stays, the first mate's `data-state`, and `bubbleWords` for a bubble's whole words; `askFirstmate(page, text)`, which sends a message and waits for the first mate's answer to it as an order of typed events, `user_turn`, then `firstmate_reply`, then its busy signal down, never a glimpse of the character's working state, which a quick turn can pass through between two polls; docs/composer.md "The last turn"), `tests/e2e/starters.ts` (`starterFor(provider, slot)` over `STARTER_SLOTS`), `tests/e2e/taskTimeline.ts` (`SPAWNED_TASK_START`, the event kinds a spawned task's start leaves on its timeline, which a journey extends with its own turn's), `tests/e2e/taskBrowser.ts` (a task's browser: `browserView(page, taskId)` over `data-task-browser`, `canvasReading` for the pictures the view drew, `pageFillsView` for a page laid out at its view's room and drawn there, `pageSays` and `clickOnPage` on the task's hidden page itself, `windowCount`, `filesHolding` for what no file may keep, `stopTaskBrowsers` to make room under the cap of four that `HEYGM_COMPUTER_SIZE` stands in, and `closeSite` to close a test site with every connection a browser's session still holds open to it) and `tests/e2e/layout.ts` (layout as invariants: `within(inner, outer)` names the edges that escape, `intersects`, `expectClearOf(page, surface, ...controls)` for a surface inside the window and clear of the controls still needed, `overflows(el)`, `tokenPx(scope, name)` for a token as the window resolves it, `pseudoBox` for where a `::before`/`::after` really paints, `settled(page, read)` for boxes once a move has finished, two reads agreeing across a painted frame of the page, `atRest(target)` for a box read once no motion plays on it or on a box it sits in (a card grows into place as it arrives, its controls already working, and an opened section's content slides into place), and `minimumWindowSize`/`resizeWindow` for the window's own minimum).
   A fact that more than one spec reads gets one helper there, over a `data-*` hook the renderer paints where the fact lives; a fact without a hook gets one, never a copy of its words.
   A product change that moves such a fact is then one helper edit in the same PR, and the end-to-end tests that cover a surface are that helper's callers.
 - **Independent oracles.**
@@ -2449,7 +2449,7 @@ What a journey asserts, each fact from its one place:
   `pure` and `unit` tests own every printed word, every sentence served to a model and every computed number (`feed.test.ts`, `taskFeed.test.ts`, `cardGeometry`, `threadGeometry`, `record.frame.test.ts`, `rigor.test.ts`); `integration` owns the boxes around the SDK, the CLI and git; e2e owns journeys and boundaries, without the literals.
   A boundary check keeps its build-level assertions, because there the build is the promise: what a card's frame may do, what leaves the Mac, the pinned API.
   A screenshot is evidence a crewmate attaches, never an assertion; no pixel snapshot is added.
-  The goldens stay the two that exist: the replay baseline, and the pinned `window.infinitary` API and first mate tool set.
+  The goldens stay the two that exist: the replay baseline, and the pinned `window.heygm` API and first mate tool set.
 - **The gate is unchanged.**
   E2E stays release-only (`verify.yml`, above) with zero retries; the live Claude catalog alarm and the benchmark tooling tests keep blocking the release.
   The contract exists so that an intentional change breaks one helper its author sees, not a spec the release finds.
@@ -2468,7 +2468,7 @@ What a journey asserts, each fact from its one place:
   All twelve are errors.
   Biome's rule engine builds a rule's regular expression again at every node it tests, so a rule names a method or matcher as a plain string (`"toBe"`), and puts an `includes "text"` check ahead of each regular expression, with text every match must contain (INF-2138).
   `tests/e2e-contract-lint.test.ts` holds a fixture line on each side of those checks, so a check that skips a real finding fails it.
-  The four the table names were each raised once a semantic review had moved its callers onto the helper layer (`e2e-model-id-literal` and `e2e-feed-line-prose` in I6 of scout `fm3000-e2e-rigidity-s2`): a looked-up class became a `data-*` hook or the owning module's exported constant, a model id became `starterFor` or a row read from `window.infinitary.models`.
+  The four the table names were each raised once a semantic review had moved its callers onto the helper layer (`e2e-model-id-literal` and `e2e-feed-line-prose` in I6 of scout `fm3000-e2e-rigidity-s2`): a looked-up class became a `data-*` hook or the owning module's exported constant, a model id became `starterFor` or a row read from `window.heygm.models`.
   The catalog specs keep their ids and the geometry contract tests their measured boxes.
   An imported product size or a token-derived number is still a copied layout expectation, not a journey's result.
   The layout rule leaves inline Set counts and decoded image dimensions alone; a non-layout arithmetic use that it flags keeps an adjacent reason (PNG decoding and the encoded demo attachment limits).
@@ -2570,7 +2570,7 @@ const files = await demo.finish({ dir: testInfo.outputPath("demo"), name: "rows-
 6. A demo that cannot be made either way throws `DemoEncoderUnavailable` naming both reasons rather than leave one the card would refuse; it is reported with still pictures, never relabelled or claimed.
 7. Copy the three files into the task's evidence folder with names that carry the view and the state (`rows-before.mp4`, `rows-after.mp4`); like pictures, they stay out of the working copy, the commit and the PR.
 
-The encoder is one pinned FFmpeg build (`tests/e2e/demoEncoder.ts`: ffmpeg-static `b6.1.1`, with libx264 for the MP4 and its own GIF encoder for the fallback; FFmpeg 6 on a Mac and the release's static FFmpeg 7 on Linux, both x64 and the arm64 Linux guests that journeys also run on, each checked for the version its pin names), fetched on first use into `~/Library/Caches/infinitary-dev/` (`$XDG_CACHE_HOME` or `~/.cache` elsewhere) and checked against the release's published SHA-256 before it runs.
+The encoder is one pinned FFmpeg build (`tests/e2e/demoEncoder.ts`: ffmpeg-static `b6.1.1`, with libx264 for the MP4 and its own GIF encoder for the fallback; FFmpeg 6 on a Mac and the release's static FFmpeg 7 on Linux, both x64 and the arm64 Linux guests that journeys also run on, each checked for the version its pin names), fetched on first use into `~/Library/Caches/heygm-dev/` (`$XDG_CACHE_HOME` or `~/.cache` elsewhere) and checked against the release's published SHA-256 before it runs.
 The download tries the release's own address first and, when that fails, GitHub's API address for the same asset, which its pin names by id; the digest check holds either way.
 In CI every job that prepares the window recorder restores that folder from the Actions cache first (`.github/actions/demo-encoder`, keyed on the pin and the platform, under one path on every runner: "One cache path on every runner"), so a fresh runner reaches GitHub's release server only on a pin's first download, never in the middle of each recording journey; a machine that already keeps the build skips the restore.
 A miss fetches the build in that same step, before any journey runs, and saves it to the cache at once, so one fetch fills the key whether or not the job's journeys pass; a fetch that fails there leaves the demo journeys to fetch it on first use, as on a developer's machine.
@@ -2629,7 +2629,7 @@ The recipe:
 `verify.yml` with `installer_only=true` runs `mac-installer.yml` with its build, which checks its own copies, on the `build` kind's queue and a reused-copies check on the `light` kind's queue, or the placement service's `mini-mac-virtual` virtual-only label where those have none, using the selected ref and existing release credentials without publishing anything.
 Its scratch signing home, real notarized binaries, native replacements, saved-work checks and failure cases are described in `docs/alpha.md`, "Isolated signed verification".
 The legacy private project keeps its requested pre-merge check.
-After cutover to `infinitary-apps`, the first alpha and alphas that change installer inputs (`docs/alpha.md`, "The update check", names them) must pass the full check after merge and before publication, in addition to the update check from the previous alpha (`docs/alpha.md`, "The update check").
+After cutover to `heygm-apps`, the first alpha and alphas that change installer inputs (`docs/alpha.md`, "The update check", names them) must pass the full check after merge and before publication, in addition to the update check from the previous alpha (`docs/alpha.md`, "The update check").
 The local `mac-updates.spec.ts` journey owns channel selection, update consent, progress, restart recovery and keyboard access, with native effects replaced; it does not prove signed installation.
 The affected-journey selector retains that journey for changes to the core Mac controller or shared renderer update store, including changes with no new words or hooks.
 
@@ -2671,7 +2671,7 @@ A local split `start` refuses where borrowing is available, because returning fr
 
 A virtual Mac runs the journeys like the Mac mini does only when its image holds two things the app and macOS look for there.
 `scripts/virtual-mac/image.sh [name]` builds that image with tart (`brew install cirruslabs/cli/tart`, or name it with `TART`), under tart's own `TART_HOME`, `~/.tart` by default.
-It clones Cirrus Labs' `macos-tahoe-xcode` image of the Xcode `scripts/phone-pin.json` names with 6 CPUs and 16 GB by default (the granted size under a borrow) as `infinitary-lane`, and `provision.sh` adds Node 24, the `packageManager` pnpm, a warm pnpm store and the two things below inside it.
+It clones Cirrus Labs' `macos-tahoe-xcode` image of the Xcode `scripts/phone-pin.json` names with 6 CPUs and 16 GB by default (the granted size under a borrow) as `heygm-lane`, and `provision.sh` adds Node 24, the `packageManager` pnpm, a warm pnpm store and the two things below inside it.
 Each part checks itself as the image is built, and the image is renamed into place only once all of them pass, so a fix lands in the script and never in an image by hand.
 `scripts/virtual-mac/run.sh <files>` runs journeys in a fresh clone of the image the way `journeys.yml` runs them on the Mac, on the working copy's committed version, keeps the run's log and `test-results/runs/` in `test-results/virtual-mac/`, and deletes the clone.
 `scripts/virtual-mac/phone.sh` retains its legacy lifecycle for existing callers and cleanup; no current workflow calls it, and it is not the route for phone proof.
@@ -2806,8 +2806,8 @@ With no grant, macOS raises a prompt nobody answers and `getUserMedia` never set
 The image grants `kTCCServiceMicrophone` to that agent: sign the agent ad hoc (`codesign -f -s -`), because a Homebrew build is only linker-signed and a row for it fails its code requirement, then add a row carrying its cdhash requirement.
 The running agent keeps its old signature until it restarts, so the grant holds from the image's next start, which is every clone's first.
 `micProbe.cjs` opens the microphone from a file page, because a `data:` page is not a secure context and has no `navigator.mediaDevices`.
-`tests/e2e/globalSetup.ts` checks this before any test starts (`tests/e2e/micPreflight.ts`): in a virtual Mac, or with `INFINITARY_E2E_MIC_PREFLIGHT=1`, it opens the fake microphone once and fails the run with the fix when it does not open.
-`INFINITARY_E2E_MIC_PREFLIGHT=0` turns the check off for a run whose specs open no microphone, as `tests/run-evidence-playwright.test.ts`'s fixture runs do, so a slow virtual Mac does not boot Electron for it before their first spec.
+`tests/e2e/globalSetup.ts` checks this before any test starts (`tests/e2e/micPreflight.ts`): in a virtual Mac, or with `HEYGM_E2E_MIC_PREFLIGHT=1`, it opens the fake microphone once and fails the run with the fix when it does not open.
+`HEYGM_E2E_MIC_PREFLIGHT=0` turns the check off for a run whose specs open no microphone, as `tests/run-evidence-playwright.test.ts`'s fixture runs do, so a slow virtual Mac does not boot Electron for it before their first spec.
 
 ### Drawing in software
 
@@ -2818,7 +2818,7 @@ The app then draws nothing, `requestAnimationFrame` stops, and a screenshot wait
 Other apps in the same guest keep drawing, because each GPU process waits on its own signal.
 Software drawing has no such wait.
 The Mac mini draws on its real graphics card and keeps that path covered.
-A perf run's paint budgets (`INFINITARY_PERF_BUDGETS=1`, `tests/e2e/perf.ts`) graded in a virtual Mac measure software drawing instead.
+A perf run's paint budgets (`HEYGM_PERF_BUDGETS=1`, `tests/e2e/perf.ts`) graded in a virtual Mac measure software drawing instead.
 
 ### The Claude Code the app finds first
 
@@ -2829,9 +2829,9 @@ The version is the one the Mac that builds the image finds first, or `CLAUDE_COD
 
 ## Voice start and release budgets
 
-`tests/e2e/voice-freeze.check.spec.ts` is a macOS real-model check, skipped unless `INFINITARY_VOICE_MODEL_DIR` names the installed Whisper model directory.
+`tests/e2e/voice-freeze.check.spec.ts` is a macOS real-model check, skipped unless `HEYGM_VOICE_MODEL_DIR` names the installed Whisper model directory.
 It clones that directory into hermetic userData and uses the fake microphone; no real microphone or sign-in is used.
-Run `pnpm build`, then `INFINITARY_VOICE_MODEL_DIR="<model directory>" INFINITARY_PERF_BUDGETS=1 pnpm exec playwright test tests/e2e/voice-freeze.check.spec.ts` on a quiet host.
+Run `pnpm build`, then `HEYGM_VOICE_MODEL_DIR="<model directory>" HEYGM_PERF_BUDGETS=1 pnpm exec playwright test tests/e2e/voice-freeze.check.spec.ts` on a quiet host.
 It grades seven budgets.
 Two keep the window thread and the main process free: first-use main-process busy time under 300 ms, and release-key handling under 16 ms at sixfold renderer throttling.
 Five keep the model out of the window and the process that draws it: no WebGPU work on the GPU process's main thread after release, no task there of 16 ms or more after release or during first use, and no more than 500 MB of renderer or GPU-process footprint growth.
@@ -2840,13 +2840,13 @@ Every run also prints the voice helper's own footprint while its model is loaded
 Budgets are soft (`tests/e2e/perf.ts`), so one run reports every miss.
 Release-key handling is one sample of a React re-render at sixfold throttling and is noisy on a loaded host; judge it over several runs.
 The Chromium traces include actual key dispatch markers and are kept with the run; missing markers fail instead of making a whole trace look like post-release work.
-Set `INFINITARY_VOICE_HOLD_MS=60000` to check release after a minute of real capture, where the synchronous clip work used to grow with length.
+Set `HEYGM_VOICE_HOLD_MS=60000` to check release after a minute of real capture, where the synchronous clip work used to grow with length.
 
 ## The latency check
 
 `tests/e2e/latency.check.spec.ts` is INF-2078's latency measure, the one INF-1359 and INF-1361 run on their cards: the actual app on a record the captain's size (`tests/e2e/captainSizedRecord.ts`) with the freeze recorder on, six stand-in crewmates each writing a progress line a second (`tests/e2e/scenarios/writingCrew.ts`), while the captain types a question one key at a time and then scrolls the Tasks list with its landed work open.
-It is a perf check (`PERF_TAG`) that skips unless `INFINITARY_PERF_BUDGETS=1` on a Mac, so it runs on request: `journeys.yml` with `files` naming it and `perf` on, or `verify.yml` with `perf` on.
-Locally, run `pnpm build`, then `INFINITARY_PERF_BUDGETS=1 pnpm exec playwright test tests/e2e/latency.check.spec.ts --no-deps` on a quiet Mac.
+It is a perf check (`PERF_TAG`) that skips unless `HEYGM_PERF_BUDGETS=1` on a Mac, so it runs on request: `journeys.yml` with `files` naming it and `perf` on, or `verify.yml` with `perf` on.
+Locally, run `pnpm build`, then `HEYGM_PERF_BUDGETS=1 pnpm exec playwright test tests/e2e/latency.check.spec.ts --no-deps` on a quiet Mac.
 It grades the plan's bar, each a soft hold (`graded` in `tests/e2e/perf.ts`), so one run reports every miss:
 
 - no main thread stall of 50 ms or more while typing or scrolling, read from the freeze recorder's record (`docs/freeze-recorder.md`);
@@ -2864,7 +2864,7 @@ The app ticks at its own period, so a minute pass may or may not fall in a stret
 
 `pnpm bench:board` measures what a person feels and what a message costs on this Mac, and prints it as JSON on standard output; it grades nothing.
 Run `pnpm build` first and run it on a quiet Mac: it takes about twelve minutes, and shows the app's window and a grey cover over the whole screen for two of them.
-`INFINITARY_BOARD_PARTS` picks the parts to run, from `launch`, `words`, `claude`, `pi` and `threads` (all five when unset).
+`HEYGM_BOARD_PARTS` picks the parts to run, from `launch`, `words`, `claude`, `pi` and `threads` (all five when unset).
 It launches the built app through `tests/e2e/launch.ts` in a throwaway data folder and HOME, with the stand-in model and the stand-in service manager (`tests/e2e/serviceManagerStandIn.ts`), never a real sign-in.
 Its launch and at-rest parts start the app through a small entry that first removes the switches Playwright adds to keep a hidden window painting, so a covered window may slow down as a person's does.
 Its in-front and behind-a-card readings keep the focus emulation Playwright sets on the window's page, so the message box holds the keys and its cursor blinks as in a person's frontmost window, even on a locked Mac.
@@ -2882,9 +2882,9 @@ It reads five things:
 - **At rest.**
   Each process of the window and its run, by its part (the program, or Chromium's process type), over 60 seconds after 15 seconds left alone: its memory footprint at the end (the number Activity Monitor shows as Memory), its processor use and its interrupt wakeups a second, read from the kernel's own record of each process (`proc_pid_rusage`); `top`'s idle wakeups read 0 for every Electron process.
   Once with the window shown and in front, once in front with a card up over the first mate and the crew (`behindCard`), and once with another program's window covering it, or minimized when the cover leaves the page visible (`how` says which); `pageHidden` says whether the page read itself as hidden then.
-  `INFINITARY_BOARD_COVER=minimize` minimizes the window instead of covering it, for a minimized reading on a Mac whose cover hides the page.
+  `HEYGM_BOARD_COVER=minimize` minimizes the window instead of covering it, for a minimized reading on a Mac whose cover hides the page.
   A Mac whose screen is locked or asleep reports no window as hidden, even a minimized one, so its covered reading is the window at rest unhidden: compare covered readings only where `pageHidden` is true.
-  An isolated launch reads no presence, so the figures draw there even on a locked screen; with `INFINITARY_PRESENCE=system` set, the app reads this Mac's own, and on a locked screen every reading is the app with nobody present (`docs/renderer.md`, "When the figures can be seen"); since nothing draws there, its launches wait for the first mate's state name instead of its first drawn frame.
+  An isolated launch reads no presence, so the figures draw there even on a locked screen; with `HEYGM_PRESENCE=system` set, the app reads this Mac's own, and on a locked screen every reading is the app with nobody present (`docs/renderer.md`, "When the figures can be seen"); since nothing draws there, its launches wait for the first mate's state name instead of its first drawn frame.
   An isolated launch draws its window opaque, so the translucent material a person's window has is not in the reading.
 - **First word.**
   Five short questions typed into the message box (`scripts/board/firstWord.ts`), each answered by the stand-in in one request whose first words it sends at once and whose rest it holds back for a second and a half: the time from Enter to that request reaching the stand-in, from the request to the first words drawn on the reply line, and from Enter to those words, all on the wall clock.
@@ -2892,7 +2892,7 @@ It reads five things:
 - **Requests.**
   Every model request a typed `hi` causes, and every one a read-only question about two named files in a seeded project causes, from its Enter until no request has arrived for three seconds and the first mate is idle (for the question, until the first mate's turn that answers it ends, so a later wake of the first mate is not counted): who asked, the model, the number of tools and the characters of its system text, its tools and its messages.
   Once with the first mate on Claude through its own client, and once on the stand-in's provider through Pi, each with the first mate's commands on, as an alpha build serves them (`docs/axi-commands.md`, "The switch").
-  The stand-in answers the question the way the first mate does with its commands on (`scripts/board/readQuestion.ts`): one line reads both files through `infinitary-project-axi read`, the next shows the answer on its own card, and its closing words end the turn, three first mate requests and no crewmate, so a change to how the app answers such a question changes that script in the same change.
+  The stand-in answers the question the way the first mate does with its commands on (`scripts/board/readQuestion.ts`): one line reads both files through `heygm-project-axi read`, the next shows the answer on its own card, and its closing words end the turn, three first mate requests and no crewmate, so a change to how the app answers such a question changes that script in the same change.
   It answers the hello the same way (`scripts/board/hello.ts`): one answer holding the first mate's words and a greeting's emote mark.
   The boxed Claude client runs with its switch for non-essential traffic on, which also skips the client's own session-title request, so that request never shows here.
 - **Long tasks** (`scripts/board/threads.ts`).

@@ -82,9 +82,9 @@ const presentPerson: FreshAuthentication = {
 /** The app's own environment, carrying what a recipient must never inherit. */
 const environment = () =>
   hostEnv({
-    INFINITARY_AXI_CHANNEL: "/Users/captain/Library/Application Support/infinitary/axi/task.key",
+    HEYGM_AXI_CHANNEL: "/Users/captain/Library/Application Support/heygm/axi/task.key",
     // Set where hostEnv finds the app's git tree; named here so every computer reads one.
-    INFINITARY_GIT_DIR: "/Applications/Infinitary.app/Contents/Resources/git",
+    HEYGM_GIT_DIR: "/Applications/HeyGM.app/Contents/Resources/git",
     AWS_SECRET_ACCESS_KEY: "inherited-invented-aws-key",
   });
 
@@ -328,9 +328,9 @@ describe("protected Secrets owner", () => {
     expect(names).toContain("PATH");
     // Of the app's own variables only its git folder reaches the run, so the
     // app's git works there (INF-7917's plan, part 1); never the task channel.
-    expect(
-      names.filter((name) => name.startsWith("INFINITARY_") || name.startsWith("GIT_")),
-    ).toEqual(["INFINITARY_GIT_DIR"]);
+    expect(names.filter((name) => name.startsWith("HEYGM_") || name.startsWith("GIT_"))).toEqual([
+      "HEYGM_GIT_DIR",
+    ]);
     expect(names).not.toContain("AWS_SECRET_ACCESS_KEY");
 
     expect(readdirSync(join(dir, "runs"))).toEqual([]);
@@ -667,13 +667,13 @@ describe("protected Secrets owner", () => {
   });
 
   // Intent: INF-7917's approved plan, part 1: check and inject refuse
-  // Infinitary's own task commands, such as the load wrapper, with the typed
+  // HeyGM's own task commands, such as the load wrapper, with the typed
   // problem `task-command`, and inject raises no card for one.
-  it("refuses a run naming Infinitary's own task commands, in check and inject alike", async () => {
+  it("refuses a run naming HeyGM's own task commands, in check and inject alike", async () => {
     const cwd = project();
     const axiBin = join(realpathSync(scratchDir("secrets-app-")), "axi-bin");
     mkdirSync(axiBin);
-    const wrapper = join(axiBin, "infinitary-load-axi");
+    const wrapper = join(axiBin, "heygm-load-axi");
     writeFileSync(wrapper, '#!/bin/sh\nexec "$@"\n');
     chmodSync(wrapper, 0o755);
     const { backend, requests } = await owner({ commandFolders: () => [axiBin] });
@@ -709,7 +709,7 @@ describe("protected Secrets owner", () => {
 });
 
 // Intent: INF-7917's approved plan, part 2 - a failed run's receipt and Use
-// history carry a reason from a closed list that Infinitary works out from
+// history carry a reason from a closed list that HeyGM works out from
 // strings it made itself, never the run's output (docs/secrets.md, "Why a run
 // failed"). Each script below is the shape a lab run met: #1516's script that
 // runs a file beside it and its wrapper passed as a file argument, the npm
@@ -796,7 +796,7 @@ describe("a failed run's reason", () => {
   });
 
   it("names a task command the run called, which has no channel inside it", async () => {
-    const launcher = resolve("resources/axi-bin/infinitary-task-axi");
+    const launcher = resolve("resources/axi-bin/heygm-task-axi");
     const { status } = await failedRun(
       { "report.sh": `#!/bin/sh\n${prints}\n"${launcher}" report --text done\n` },
       ["scripts/report.sh"],
@@ -847,7 +847,7 @@ describe("a failed run's reason", () => {
     expect(status).toMatchObject({ state: "completed", failure: { reason: "missing-beside" } });
   });
 
-  it("gives no reason when nothing Infinitary made is named", async () => {
+  it("gives no reason when nothing HeyGM made is named", async () => {
     const { status } = await failedRun(
       { "fails.sh": `#!/bin/sh\n${prints}\necho "no such file: /tmp/elsewhere" >&2\nexit 3\n` },
       ["scripts/fails.sh"],

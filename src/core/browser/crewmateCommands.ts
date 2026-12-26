@@ -65,7 +65,7 @@ const CAPTURE_REASON_SHOWN = 120;
 
 /** The bring that moves a hidden key into Secrets (docs/secrets.md, "Bringing a key a website shows"). */
 // i18n-exempt: served to a crewmate model, not shown to a person
-const BRING_PAGE_KEY = `infinitary-secrets-axi bring --from '{"source":{"page":"<the ref on its line>"},"secrets":[{"name":"<name to keep>"}]}' --reason '<why>' --id <bring>`;
+const BRING_PAGE_KEY = `heygm-secrets-axi bring --from '{"source":{"page":"<the ref on its line>"},"secrets":[{"name":"<name to keep>"}]}' --reason '<why>' --id <bring>`;
 
 const REF_IN_OUTLINE = new RegExp(` \\[${REF_PATTERN}\\]`);
 
@@ -453,7 +453,7 @@ function loadLead(browser: Browser, outcome: HostLoadOutcome, done: string, href
   switch (outcome.code) {
     case "ERR_CONNECTION_REFUSED":
       // i18n-exempt: a command answer served to the crewmate, not shown to a person
-      return `Nothing answered at ${href}. Start the project's server first (in the background), then run ${browserCommand("open <url>")} again, or run ${browserCommand("open <url> --start '<command>' --within <seconds>")} so Infinitary starts it now and again whenever the captain opens the page and nothing answers.`;
+      return `Nothing answered at ${href}. Start the project's server first (in the background), then run ${browserCommand("open <url>")} again, or run ${browserCommand("open <url> --start '<command>' --within <seconds>")} so HeyGM starts it now and again whenever the captain opens the page and nothing answers.`;
     case "ERR_TUNNEL_CONNECTION_FAILED":
     case "ERR_PROXY_CONNECTION_FAILED":
       return (

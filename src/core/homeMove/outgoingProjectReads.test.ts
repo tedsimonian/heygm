@@ -21,7 +21,7 @@ describe("the remotes a move carries", () => {
   // A move that read `git remote get-url` carried the rewritten https address,
   // so the new home asked to change a project saved with its SSH address.
   it("carries each remote's saved address, not the one an insteadOf rule rewrites it to", async () => {
-    const repo = join(scratchDir("infinitary-move-remotes-"), "infra");
+    const repo = join(scratchDir("heygm-move-remotes-"), "infra");
     execFileSync("git", ["init", "--initial-branch=main", repo], { stdio: "pipe" });
     run(repo, "config", "url.https://github.com/.insteadOf", "git@github.com:");
     run(repo, "remote", "add", "origin", "git@github.com:o/infra.git");
@@ -33,10 +33,10 @@ describe("the remotes a move carries", () => {
     ]);
   });
 
-  // Bug: git lists remotes sorted and every task remote, `infinitary-<branch>`, sorts before
+  // Bug: git lists remotes sorted and every task remote, `heygm-<branch>`, sorts before
   // origin, so a project with 32 live task remotes moved with no origin at all.
   it("carries origin and the project's own remotes when its task remotes alone fill the limit", async () => {
-    const repo = join(scratchDir("infinitary-move-remotes-"), "infra");
+    const repo = join(scratchDir("heygm-move-remotes-"), "infra");
     execFileSync("git", ["init", "--initial-branch=main", repo], { stdio: "pipe" });
     run(repo, "remote", "add", "origin", "git@github.com:o/infra.git");
     run(repo, "remote", "add", "upstream", "git@github.com:acme/infra.git");
@@ -117,7 +117,7 @@ const SEED = 0x16265;
 const CASES = 40;
 /** Cases under way at once: each waits on git, one process at a time. */
 const AT_ONCE = 4;
-const REMOTE_NAMES = ["origin", "upstream", "fork", "infinitary-inf/fix-footer-a1b2"] as const;
+const REMOTE_NAMES = ["origin", "upstream", "fork", "heygm-inf/fix-footer-a1b2"] as const;
 /** Push addresses as people save them, and the characters git's config quoting must keep. */
 const ADDRESSES = [
   (repo: string) => `https://example.com/sam/${repo}.git`,
@@ -159,8 +159,8 @@ function pushesOf(repo: string): Record<string, string[]> {
     }
   };
   const kept: Record<string, string[]> = {
-    "infinitary.contributionPush": read("infinitary.contributionPush"),
-    "infinitary.contributionPushPrevious": read("infinitary.contributionPushPrevious"),
+    "heygm.contributionPush": read("heygm.contributionPush"),
+    "heygm.contributionPushPrevious": read("heygm.contributionPushPrevious"),
   };
   for (const name of run(repo, "remote").split("\n").filter(Boolean))
     kept[`remote.${name}.pushurl`] = read(`remote.${name}.pushurl`);
@@ -170,7 +170,7 @@ function pushesOf(repo: string): Record<string, string[]> {
 describe("the push addresses a move or a takeover carries", () => {
   it(`land in the new clone's config as the old folder kept them, after a move and after a takeover, over ${CASES} seeded folders`, async () => {
     const next = seededRandom(SEED);
-    const root = scratchDir("infinitary-move-pushes-");
+    const root = scratchDir("heygm-move-pushes-");
     const cases = Array.from({ length: CASES }, (_, index) => {
       const remotes = REMOTE_NAMES.filter(() => next() < 0.6);
       return {

@@ -421,10 +421,10 @@ export class RemoteLogin {
   }
 
   /**
-   * Asks the Infinitary open on the computer at `text` for a one-use link
+   * Asks the HeyGM open on the computer at `text` for a one-use link
    * for this computer (docs/view.md, "Joining by its address"), as this
    * app's first launch joins it: the key line first, then a sign-in with the
-   * captain's own SSH, or the password asked once to let Infinitary's own key
+   * captain's own SSH, or the password asked once to let HeyGM's own key
    * in, then the one fixed command (`COMPUTER_LINK_COMMAND`). Nothing is
    * written to the feed, and nothing is installed or started there. The link
    * comes back only to the program that asked, never a page: the main
@@ -612,7 +612,7 @@ export class RemoteLogin {
             const idleTimeoutMs = this.options.idleTimeoutMs ?? IDLE_TIMEOUT_MS;
             let ran: Awaited<ReturnType<typeof runSsh>> | undefined;
             let starting = false;
-            // Infinitary began to go there: its download answered, or SSH read
+            // HeyGM began to go there: its download answered, or SSH read
             // more of the copy than a pipe holds, which it does only once signed in.
             let sending = false;
             const sayStarting = () =>
@@ -634,7 +634,7 @@ export class RemoteLogin {
                   "/bin/sh",
                   "-c",
                   MAC_DOWNLOAD_UPDATE,
-                  "infinitary",
+                  "heygm",
                   ...this.expected(deviceId),
                   onHomeMacWord(device),
                   download.sha256,
@@ -981,7 +981,7 @@ export class RemoteLogin {
           ...(trusted ? { options: trusted } : {}),
           command: ["/bin/sh", "-c", at.package ? PACKAGE_SETUP : at.far.setup, "firstmate"],
           onLine: (line) => {
-            const match = /^infinitary:(socket|stage)=(.*)$/.exec(line.trim());
+            const match = /^heygm:(socket|stage)=(.*)$/.exec(line.trim());
             if (!match?.[1] || heard.has(match[1]) || !REMOTE_PATH.test(match[2] ?? "")) return;
             heard.set(match[1], match[2] ?? "");
             if (heard.has("socket") && (at.package || heard.has("stage"))) staged();
@@ -1054,7 +1054,7 @@ export class RemoteLogin {
               at.deviceId ? { deviceId: at.deviceId } : {},
             );
             const got = await master.session(
-              ["/bin/sh", "-c", MAC_DOWNLOAD, "infinitary", stage, download.sha256, download.url],
+              ["/bin/sh", "-c", MAC_DOWNLOAD, "heygm", stage, download.sha256, download.url],
               undefined,
               backstopMs,
               {
@@ -1310,7 +1310,7 @@ export class RemoteLogin {
     const said = new Map<string, string>();
     const needs: string[] = [];
     for (const line of ran.stdout.split("\n")) {
-      const match = /^infinitary:([a-z0-9]+)=(.*)$/.exec(line.trim());
+      const match = /^heygm:([a-z0-9]+)=(.*)$/.exec(line.trim());
       // A library says its need once for each of its libraries there is none of.
       if (match?.[1] === "needs") {
         const need = match[2] ?? "";

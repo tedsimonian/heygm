@@ -123,7 +123,7 @@ export class MergeReviews {
     if (!forge.pull) {
       return "Merge review refused: where this project lives has no pull requests to read.";
     }
-    // Someone else's Infinitary Careful record is read only where the app
+    // Someone else's HeyGM Careful record is read only where the app
     // writes one, a github.com pull request's description (INF-1793).
     const recorded = forge.kind === "github" && origin.host === GITHUB_COM;
     const read = await this.openPull(
@@ -1072,7 +1072,7 @@ export class MergeReviews {
 }
 
 /**
- * What check_change's answer says of the Infinitary Careful record the pull
+ * What check_change's answer says of the HeyGM Careful record the pull
  * request's description carried: the version it names and its live
  * validation, or that it carried none. The record is its author's word,
  * shown only on a merge card about someone else's pull request.
@@ -1080,7 +1080,7 @@ export class MergeReviews {
 function authorRecordWords(record: AuthorCarefulRecord | undefined, head: string): string {
   if (!record)
     // i18n-exempt: served to the crewmate as check_change's answer
-    return "Its description carries no Infinitary Careful record.";
+    return "Its description carries no HeyGM Careful record.";
   const live = record.liveValidation;
   // i18n-exempt: served to the crewmate as check_change's answer
   const counts = live
@@ -1088,7 +1088,7 @@ function authorRecordWords(record: AuthorCarefulRecord | undefined, head: string
     : "";
   return record.head === head
     ? // i18n-exempt: served to the crewmate as check_change's answer
-      `Its description carries its author's Infinitary Careful record for this version${counts}. A merge card shows it, as the author's word, only when someone else opened the pull request; it is no review of yours, sets no care and passes no hold.`
+      `Its description carries its author's HeyGM Careful record for this version${counts}. A merge card shows it, as the author's word, only when someone else opened the pull request; it is no review of yours, sets no care and passes no hold.`
     : // i18n-exempt: served to the crewmate as check_change's answer
-      `Its description carries its author's Infinitary Careful record for an earlier version, ${record.head}${counts}. A merge card shows it as passed at an earlier version only when someone else opened the pull request; it is no review of yours, sets no care and passes no hold.`;
+      `Its description carries its author's HeyGM Careful record for an earlier version, ${record.head}${counts}. A merge card shows it as passed at an earlier version only when someone else opened the pull request; it is no review of yours, sets no care and passes no hold.`;
 }

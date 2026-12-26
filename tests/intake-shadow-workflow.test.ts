@@ -44,7 +44,7 @@ type Job = {
   strategy?: { "max-parallel"?: number; matrix?: unknown };
   steps: Step[];
 };
-const FILE = ".github/workflows/intake-shadow.yml";
+const FILE = ".github/upstream-workflows/intake-shadow.yml";
 const workflow = loadYamlFile(FILE) as {
   on: Record<string, unknown>;
   permissions: Record<string, string>;
@@ -52,8 +52,8 @@ const workflow = loadYamlFile(FILE) as {
   jobs: Record<string, Job>;
 };
 const jobs = Object.entries(workflow.jobs);
-const handoff = loadYamlFile(".github/workflows/intake-handoff.yml") as typeof workflow;
-const lab = loadYamlFile(".github/workflows/intake-lab.yml") as typeof workflow;
+const handoff = loadYamlFile(".github/upstream-workflows/intake-handoff.yml") as typeof workflow;
+const lab = loadYamlFile(".github/upstream-workflows/intake-lab.yml") as typeof workflow;
 const allJobs = [...jobs, ...Object.entries(handoff.jobs), ...Object.entries(lab.jobs)];
 const TOKEN = "secrets.CLAUDE_CODE_OAUTH_TOKEN";
 const AGENT_JOBS = ["read", "draft", "check", "judge"];

@@ -41,7 +41,7 @@ export function readShareLink(
  * the page changes later - and what the app draws around the body: its title, its buttons, the name the author typed.
  */
 export const sharedCardSchema = z.strictObject({
-  format: z.literal("infinitary-shared-card"),
+  format: z.literal("heygm-shared-card"),
   version: z.literal(1),
   title: z.string().min(1).max(300),
   /** The name the author typed for themselves, if any; never checked by anyone. */

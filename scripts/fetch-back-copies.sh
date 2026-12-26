@@ -2,7 +2,7 @@
 # fetch-back-copies.sh - the release publication job's fetch-back: every copy
 # on every named place is fetched back and checked against the upload job's
 # list, with the app's own gates run again on what came back, before any cask
-# or feed moves (.github/workflows/release.yml, docs/alpha.md "The signed
+# or feed moves (.github/upstream-workflows/release.yml, docs/alpha.md "The signed
 # channel workflow").
 #
 # usage: fetch-back-copies.sh <place>...

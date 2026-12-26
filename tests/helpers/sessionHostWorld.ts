@@ -315,7 +315,7 @@ export async function placed(
     personal?: boolean;
     /** Claude's factory on the scripted client, for a conversation the home binds to Claude. */
     claude?: ContractWorld;
-    /** Its work starts in Firstmate 3000's folder, before its first update to Infinitary (`moveComputer`). */
+    /** Its work starts in Firstmate 3000's folder, before its first update to HeyGM (`moveComputer`). */
     inOlderFolder?: boolean;
     retryMs?: readonly number[];
     /** How long the computer's stop waits for what it holds to let go (`HELPER_LET_GO_MS`). */
@@ -348,7 +348,7 @@ export async function placed(
 ) {
   const home = standInHome();
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-placed-home-"), "devices"),
+    dir: join(scratchDir("heygm-placed-home-"), "devices"),
     onProblem: () => {},
     interfaces: () => ({}),
     ownUid: 501,
@@ -369,8 +369,8 @@ export async function placed(
   let connection = listen();
   const { link } = pairing.invite({ kind: "work", at: `127.0.0.1:${port}` });
   await connection.settled();
-  const appData = options.inOlderFolder ? scratchDir("infinitary-placed-app-data-") : undefined;
-  let dataDir = appData ? olderWorkFolder(appData) : scratchDir("infinitary-placed-");
+  const appData = options.inOlderFolder ? scratchDir("heygm-placed-app-data-") : undefined;
+  let dataDir = appData ? olderWorkFolder(appData) : scratchDir("heygm-placed-");
   if (appData) mkdirSync(dataDir, { recursive: true, mode: 0o700 });
   const joined = await joinHome({
     text: link,
@@ -514,7 +514,7 @@ export async function placed(
   return {
     home,
     deviceId,
-    /** The computer's work folder now: Infinitary's once `moveComputer` moved it. */
+    /** The computer's work folder now: HeyGM's once `moveComputer` moved it. */
     get dataDir() {
       return dataDir;
     },
@@ -571,7 +571,7 @@ export async function placed(
       run = start();
       await inReach();
     },
-    /** Its first update to Infinitary: its work stops, the one-time move runs, and its work starts from the new folder. */
+    /** Its first update to HeyGM: its work stops, the one-time move runs, and its work starts from the new folder. */
     moveComputer: async () => {
       if (!appData) throw new Error("This computer's work is in no older folder.");
       await run.stop();

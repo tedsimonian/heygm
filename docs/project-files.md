@@ -1,6 +1,6 @@
 # Project files
 
-A repository can keep automation rules, runbooks, panels and some of its own settings beside its code, in a `.infinitary` folder at its root.
+A repository can keep automation rules, runbooks, panels and some of its own settings beside its code, in a `.heygm` folder at its root.
 The app reads that folder as committed on the repository's default branch, turns each rule in it into an automation of the project the repository is in, and lays the settings over the repository's own.
 A rule runs, and a setting applies, only as the captain approved it: by merging the change that wrote it, or by an Apply in Settings.
 While a working branch is set, a merged change applies once it reaches the default branch, and waits for Apply if it gets there in one squashed commit.
@@ -9,7 +9,7 @@ Everything the app grants stays in the app; a file can declare a rule but never 
 ## The folder
 
 ```
-.infinitary/
+.heygm/
   settings.json         the repository's scope, rigor, requireChecks, workingBranch and ownPlaceCommands
   rules/
     outside-intake.json  the rule's name and when it runs
@@ -30,7 +30,7 @@ The JSON file takes `name` and `when`, and an optional `$schema`:
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-rule.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-rule.schema.json",
   "name": "Outside intake",
   "when": { "kind": "daily", "times": ["09:00"], "timeZone": "America/New_York" }
 }
@@ -42,7 +42,7 @@ The repeating floor is the app's: a rule may not run more often than every 15 mi
 Each file holds at most 64 KB of UTF-8 text.
 
 The schema the app parses these files with lives in `src/shared/projectFiles.ts`.
-Its JSON Schemas for editors are rendered from it into `docs-site/public/schemas/` (`node scripts/generate-project-file-schemas.ts`, checked by `pnpm check`), so the docs site publishes them at `https://docs.getinfinitary.com/schemas/project-rule.schema.json` and `project-settings.schema.json`.
+Its JSON Schemas for editors are rendered from it into `docs-site/public/schemas/` (`node scripts/generate-project-file-schemas.ts`, checked by `pnpm check`), so the docs site publishes them at `https://docs.heygm.invalid/schemas/project-rule.schema.json` and `project-settings.schema.json`.
 
 ## Settings
 
@@ -50,7 +50,7 @@ Its JSON Schemas for editors are rendered from it into `docs-site/public/schemas
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-settings.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-settings.schema.json",
   "scope": "The harbour tide tables and their website.",
   "rigor": "reviewed",
   "requireChecks": true,
@@ -66,7 +66,7 @@ Its JSON Schemas for editors are rendered from it into `docs-site/public/schemas
   The file itself is still read from the default branch, and the name is not checked against where the project lives until work starts from it, which a missing branch refuses.
 
 It may also list `ownPlaceCommands`: the commands that take their own place in a computer's load line, each the program and its leading arguments.
-The list is no setting the app lays over its own, so Settings shows nothing for it and no Apply waits on it: only `infinitary-load-axi run` reads it, from the working copy it runs in, and starts a listed command at once, with no hold (`docs/heavy-runs.md`, "A listed command").
+The list is no setting the app lays over its own, so Settings shows nothing for it and no Apply waits on it: only `heygm-load-axi run` reads it, from the working copy it runs in, and starts a listed command at once, with no hold (`docs/heavy-runs.md`, "A listed command").
 An app from before the list reads a file naming it as faulty and keeps the settings it last applied.
 
 The settings stay with their repository, as in the app: in a project of two repositories, one file sets only its own.
@@ -154,7 +154,7 @@ The first mate hears once per default-branch commit that holds faults (the `proj
 
 ## Runbooks
 
-Each folder under `.infinitary/runbooks/` is one runbook for the project the repository is in, read whole from the default branch by `src/core/projectFiles/runbookFolders.ts`.
+Each folder under `.heygm/runbooks/` is one runbook for the project the repository is in, read whole from the default branch by `src/core/projectFiles/runbookFolders.ts`.
 Its `runbook.json` takes the bundle's manifest (docs/runbooks.md) with its `id` equal to the folder's name; its author is the repository and its version the commit.
 It may not declare `wakes`, `offers`, `startsOff`, `projects` or `naming`: each is refused by name, as a fault.
 `replaces` may name only a built-in runbook, which it turns off for its own project's tasks while it is on.
@@ -162,7 +162,7 @@ A manifest naming `panels` lists folders inside the runbook's own folder, each c
 A folder holds at most 400 files and 8 MB, of plain files only; its 64 KB cap per file does not apply.
 A repository brings at most 20 runbooks (`PROJECT_RUNBOOK_FOLDERS`), those already added first and then by name, since each is written to the data folder before anyone adds it; every folder past that is a fault.
 A folder's name is lowercase words joined by hyphens, and a folder or file whose name leaves the folder it is in is a fault and is never written.
-The editor's schema is published at `https://docs.getinfinitary.com/schemas/project-runbook.schema.json`.
+The editor's schema is published at `https://docs.heygm.invalid/schemas/project-runbook.schema.json`.
 
 A runbook arrives off and serves nothing.
 Turning it on in Settings → Runbooks, or the first mate's `app_change runbook`, puts up the host's add card, which names the repository and commit (From), what it reaches (Reaches) and any built-in it turns off for the project (Turns off).
@@ -184,7 +184,7 @@ An administrator's `disableRepositorySkills`, the home's or the task's computer'
 
 ## Panels
 
-Each folder under `.infinitary/panels/` is one panel for the project the repository is in, read whole from the default branch by `ProjectPanels` (`src/core/projectFiles/projectPanels.ts`), the one writer of `<userData>/project-panels/`.
+Each folder under `.heygm/panels/` is one panel for the project the repository is in, read whole from the default branch by `ProjectPanels` (`src/core/projectFiles/projectPanels.ts`), the one writer of `<userData>/project-panels/`.
 It is checked as an added panel is (docs/ui-plugins.md), from its own `manifest.json` and code, and needs no `name` or `version`: its author is the repository and its version the commit.
 A tree holding `server.ts` is refused by name, since a panel from a project's folder may not run code of its own in the app, and so is any other refusal the panel check names; each shows as a fault of the folder.
 A folder's name is lowercase words joined by hyphens, at most 39 characters, and a repository brings at most 20 panel folders, those already added first and then by name, with the same per-folder caps as a runbook's.
@@ -230,7 +230,7 @@ A waiting change to `settings.json` shows on the repository's page with each set
 The phone's project page reads a file-set rigor as fixed, with the same line.
 
 Settings → Automation lists file rules with the others.
-A file rule's Setup names its file and commit ("From `<repository>/.infinitary/rules/<key>.md` at `<commit>`"), reads its name, times and prompt without editing them, and says to change the files on the default branch.
+A file rule's Setup names its file and commit ("From `<repository>/.heygm/rules/<key>.md` at `<commit>`"), reads its name, times and prompt without editing them, and says to change the files on the default branch.
 Its History names, under each run's details, the file and commit that run took its text from.
 `automation-edit` and Save refuse a change to a file rule's name, schedule, prompt or project, naming its files, and `automation-delete` and `cancel_schedule` refuse to delete it; pausing and resuming work as for any rule.
 A computer or phone on a build from before file rules does not see them, and its save of one is refused (`src/core/connection/automationCompatibility.ts`).
@@ -239,7 +239,7 @@ The phone's rule page shows the source line, the waiting change and Apply.
 
 ## On a merge card
 
-The merge card's host strip says what merging does to the repository's rules, one sentence each, from the paths the change touches under `.infinitary/`, such as "Merging changes the Outside intake rule's prompt."
+The merge card's host strip says what merging does to the repository's rules, one sentence each, from the paths the change touches under `.heygm/`, such as "Merging changes the Outside intake rule's prompt."
 A change to `settings.json` says what it does to each setting, such as "Merging sets this repository's rigor to Careful.", "Merging sets this repository's working branch to staging." or "Merging returns this repository's scope to the one saved in the app.", and names only the file when either version is faulty.
 A change to a runbook's folder says what it does to that runbook: "Merging adds the Release runbook to Harbour; it arrives off.", "Merging changes the Release runbook's first-mate guide." or "Merging removes the Release runbook."
 A change to a panel's folder says the same of that panel: "Merging adds the Deploys panel to Harbour; it arrives off.", "Merging changes the Deploys panel; a version that asks to read or do more waits for your Allow." or "Merging removes the Deploys panel."

@@ -58,17 +58,17 @@ describe("the App Store listing", () => {
 
   // Apple's limits for each field; the shared tool checks all of them but the subtitle's.
   it.each(listings)("keeps the %s listing within Apple's limits", (_, text) => {
-    expect(section(text, "App name")).toBe("Infinitary");
+    expect(section(text, "App name")).toBe("HeyGM");
     expect([...(section(text, "Subtitle") ?? "")].length).toBeLessThanOrEqual(30);
     expect([...(section(text, "Promotional text") ?? "")].length).toBeLessThanOrEqual(170);
     // Apple counts the keywords in bytes: Japanese and Arabic letters take three and two.
     expect(Buffer.byteLength(section(text, "Keywords") ?? "")).toBeLessThanOrEqual(100);
     expect([...(section(text, "Description") ?? "")].length).toBeLessThanOrEqual(4000);
-    expect(text).toMatch(/^Privacy Policy URL: `https:\/\/getinfinitary\.com\/privacy\/`$/m);
+    expect(text).toMatch(/^Privacy Policy URL: `https:\/\/heygm\.invalid\/privacy\/`$/m);
     expect(text).toMatch(
-      /^Support URL: `https:\/\/docs\.getinfinitary\.com\/(?:[a-z-]+\/)?get-help\/`$/m,
+      /^Support URL: `https:\/\/docs\.heygm\.invalid\/(?:[a-z-]+\/)?get-help\/`$/m,
     );
-    expect(text).toMatch(/^Marketing URL: `https:\/\/getinfinitary\.com\/(?:[a-z-]+\/)?`$/m);
+    expect(text).toMatch(/^Marketing URL: `https:\/\/heygm\.invalid\/(?:[a-z-]+\/)?`$/m);
   });
 
   // The approved plan for the launch-style pictures: the listing speaks the landing page's words, its hero line as the
@@ -93,15 +93,13 @@ describe("the App Store listing", () => {
 
   it("names every page a listing links, each once", () => {
     const pages = listingPages(config);
-    expect(pages).toContain("https://getinfinitary.com/privacy/");
-    expect(pages).toContain("https://docs.getinfinitary.com/ja/get-help/");
-    expect(pages).toContain("https://getinfinitary.com/ar/");
+    expect(pages).toContain("https://heygm.invalid/privacy/");
+    expect(pages).toContain("https://docs.heygm.invalid/ja/get-help/");
+    expect(pages).toContain("https://heygm.invalid/ar/");
     for (const locale of linksEnglishPages) {
       const text = listings.find(([each]) => each === locale)?.[1] ?? "";
-      expect(text, locale).toMatch(
-        /^Support URL: `https:\/\/docs\.getinfinitary\.com\/get-help\/`$/m,
-      );
-      expect(text, locale).toMatch(/^Marketing URL: `https:\/\/getinfinitary\.com\/`$/m);
+      expect(text, locale).toMatch(/^Support URL: `https:\/\/docs\.heygm\.invalid\/get-help\/`$/m);
+      expect(text, locale).toMatch(/^Marketing URL: `https:\/\/heygm\.invalid\/`$/m);
     }
     // One privacy policy for all, the English pair, and each other language its own support and marketing page.
     expect(pages).toHaveLength(1 + 2 * (listings.length - linksEnglishPages.length));
@@ -193,12 +191,12 @@ describe("the App Store settings", () => {
 });
 
 describe("the App Store evidence", () => {
-  const repository = "infinitary-labs/infinitary-apps";
+  const repository = "tedsimonian/heygm";
   // Run 46183227321, the TestFlight run of 0.24.0, and its first attempt's jobs as GitHub lists them.
   const release = {
     id: 46183227321,
     run_number: 23,
-    display_title: "Infinitary 0.24.0 — TestFlight",
+    display_title: "HeyGM 0.24.0 — TestFlight",
     head_sha: "47b2261d94d66d0f502d27d6295bd7ff020e0c1b",
     status: "completed",
     conclusion: "success",
@@ -206,7 +204,7 @@ describe("the App Store evidence", () => {
   const status = {
     id: 46190000001,
     run_number: 24,
-    display_title: "Infinitary 0.24.0 — check build 123.1",
+    display_title: "HeyGM 0.24.0 — check build 123.1",
     head_sha: release.head_sha,
     status: "completed",
     conclusion: "success",
@@ -241,7 +239,7 @@ describe("the App Store evidence", () => {
   }));
   // How scripts/test-phone.ts ends each pass in a dealt job's log.
   const approved =
-    '2026-11-28T20:44:31.1234567Z Infinitary 0.24.0 (123.1): Added to the external group "Outside testers". Review state: approved by Beta App Review.\n';
+    '2026-11-28T20:44:31.1234567Z HeyGM 0.24.0 (123.1): Added to the external group "Outside testers". Review state: approved by Beta App Review.\n';
   const logs: Record<number, string> = {
     141097538440:
       "2026-11-28T20:03:11.1234567Z iphone sample: began at 2026-11-28T19:58:40.000Z\n2026-11-28T20:03:11.2345678Z iphone sample: ended with 0 after 4.5 minutes\n",
@@ -474,10 +472,10 @@ describe("the App Store evidence", () => {
   // The captain's pick on INF-9858: App Review takes a build TestFlight's Beta App Review has not passed yet.
   it("passes a build still waiting for Beta App Review or kept from outside testers", async () => {
     for (const line of [
-      'Infinitary 0.24.0 (123.1): Added to the external group "Outside testers". Submitted it for Beta App Review. Review state: waiting for Beta App Review.',
-      "Infinitary 0.24.0 (123.1): Infinitary has no external TestFlight group, so this build went to internal testers only.",
+      'HeyGM 0.24.0 (123.1): Added to the external group "Outside testers". Submitted it for Beta App Review. Review state: waiting for Beta App Review.',
+      "HeyGM 0.24.0 (123.1): HeyGM has no external TestFlight group, so this build went to internal testers only.",
       // A group's name is the person's words, quoted in the middle; only the line's end is Apple's.
-      `Infinitary 0.24.0 (123.1): Added to the external group "Beta App Review rejected this build; Apple's notes are on the build's TestFlight page.". Review state: in Beta App Review.`,
+      `HeyGM 0.24.0 (123.1): Added to the external group "Beta App Review rejected this build; Apple's notes are on the build's TestFlight page.". Review state: in Beta App Review.`,
     ]) {
       expect(
         await phoneCheckLayer(
@@ -534,11 +532,11 @@ describe("the App Store evidence", () => {
       text: async () => "",
     });
     expect(
-      await pagesLayer(answering, ["https://getinfinitary.com/", "https://getinfinitary.com/ko/"]),
+      await pagesLayer(answering, ["https://heygm.invalid/", "https://heygm.invalid/ko/"]),
     ).toEqual({
       id: "listing-pages",
       status: "fail",
-      detail: "These listing pages did not answer: https://getinfinitary.com/ko/ (404)",
+      detail: "These listing pages did not answer: https://heygm.invalid/ko/ (404)",
     });
   });
 
@@ -561,7 +559,7 @@ describe("the App Store evidence", () => {
     }));
     const now = new Date("2026-11-30T20:00:00.123Z");
     expect(evidenceDocument(config, "1.0.0", layers, now)).toEqual({
-      gate: "infinitary-app-store-evidence",
+      gate: "heygm-app-store-evidence",
       schemaVersion: 1,
       verdict: "pass",
       config: { reviewCycle: "1.0.0" },
@@ -596,7 +594,7 @@ describe("the App Store pictures", () => {
       "store-rigor | No diffs to review. | The crew presents risks, proof and architecture. | ",
       "store-vendor | No vendor lock-in. | Your computers. Your AI subscriptions. | ",
       "store-automation |  | Automate repetitive work. | Give your chores to your first mate and watch it get done.",
-      "store-panels |  | Make it personal. | Custom widgets that turn Infinitary into exactly what you need.",
+      "store-panels |  | Make it personal. | Custom widgets that turn HeyGM into exactly what you need.",
       "store-close |  | Free and open source. | macOS, Linux, Windows and mobile.",
     ];
     expect(pictures).toEqual(
@@ -654,9 +652,9 @@ describe("the App Store workflows", () => {
     if (!job) throw new Error(`No job ${id}`);
     return job;
   };
-  const step = loadYamlFile(".github/workflows/app-store.yml") as Workflow;
-  const watch = loadYamlFile(".github/workflows/app-store-watch.yml") as Workflow;
-  const preflight = loadYamlFile(".github/workflows/app-store-preflight.yml") as Workflow;
+  const step = loadYamlFile(".github/upstream-workflows/app-store.yml") as Workflow;
+  const watch = loadYamlFile(".github/upstream-workflows/app-store-watch.yml") as Workflow;
+  const preflight = loadYamlFile(".github/upstream-workflows/app-store-preflight.yml") as Workflow;
   // A missing condition runs on success.
   const holds = (expression: string | undefined, contexts: Record<string, unknown>) =>
     workflowValue(expression ?? "true", contexts) === true;
@@ -671,7 +669,7 @@ describe("the App Store workflows", () => {
     "COMPANY_APP_STORE_CONNECT_ISSUER_ID",
     "COMPANY_APP_STORE_CONNECT_API_KEY",
   ];
-  const main = { repository: "infinitary-labs/infinitary-apps", ref: "refs/heads/main" };
+  const main = { repository: "tedsimonian/heygm", ref: "refs/heads/main" };
   const watchInputs = (version?: string) => ({
     github: main,
     needs: { "submitted-version": { outputs: version === undefined ? {} : { version } } },
@@ -736,7 +734,7 @@ describe("the App Store workflows", () => {
       expect(
         holds(job.if, {
           ...watchInputs("1.0.0"),
-          github: { ...main, repository: "someone/infinitary-apps" },
+          github: { ...main, repository: "someone/heygm-apps" },
         }),
         name,
       ).toBe(false);
@@ -846,7 +844,7 @@ describe("the App Store workflows", () => {
     const issue = (number: number, user = bot) => ({
       number,
       user,
-      body: `Durable nonsecret recovery record for one captain-approved Infinitary App Review submission.\n\n<!-- ${marker}:v1:${number.toString(16).padStart(64, "0")}:record -->`,
+      body: `Durable nonsecret recovery record for one captain-approved HeyGM App Review submission.\n\n<!-- ${marker}:v1:${number.toString(16).padStart(64, "0")}:record -->`,
     });
     const event = (number: number, id: number, version: string, kind: string, user = bot) => ({
       id,

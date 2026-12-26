@@ -12,7 +12,7 @@ import { scratchDir } from "./scratchDirs";
  * and administrator policy a worker read for real) or in a unit run.
  */
 
-const where = { dir: scratchDir("infinitary-closed-run-") };
+const where = { dir: scratchDir("heygm-closed-run-") };
 
 describe("the closed stand-ins", () => {
   const read = readStandIns(false, closedRunEnv(where, {}));
@@ -44,48 +44,48 @@ describe("the closed stand-ins", () => {
 
 describe("one owner for every run", () => {
   it("closes an environment and gives it back as it was", () => {
-    const env: NodeJS.ProcessEnv = { INFINITARY_STARTERS_URL: "http://127.0.0.1:41000/own.json" };
+    const env: NodeJS.ProcessEnv = { HEYGM_STARTERS_URL: "http://127.0.0.1:41000/own.json" };
     const reopen = closeRun(where, env);
 
-    expect(env.INFINITARY_STARTERS_URL).toBe("http://127.0.0.1:41000/own.json");
-    expect(env.INFINITARY_MANAGED_POLICY_DIR).toBe(`${where.dir}/no-managed-policy`);
-    expect(env.INFINITARY_PUSH_RELAY_URL).toBe(`${CLOSED_ORIGIN}/v1/push`);
+    expect(env.HEYGM_STARTERS_URL).toBe("http://127.0.0.1:41000/own.json");
+    expect(env.HEYGM_MANAGED_POLICY_DIR).toBe(`${where.dir}/no-managed-policy`);
+    expect(env.HEYGM_PUSH_RELAY_URL).toBe(`${CLOSED_ORIGIN}/v1/push`);
 
     reopen();
 
-    expect(env).toEqual({ INFINITARY_STARTERS_URL: "http://127.0.0.1:41000/own.json" });
+    expect(env).toEqual({ HEYGM_STARTERS_URL: "http://127.0.0.1:41000/own.json" });
   });
 
   it("launches an app in the settings the owner closes", () => {
-    const dir = scratchDir("infinitary-closed-run-launch-");
+    const dir = scratchDir("heygm-closed-run-launch-");
     const launched = hermeticEnv({ userDataDir: dir, homeDir: dir, loopbackPort: "40123" });
     const owned = closedRunEnv({ dir }, {});
 
     const differing = Object.keys(owned).filter(
-      (name) => name !== "INFINITARY_DNS_SD" && launched[name] !== owned[name],
+      (name) => name !== "HEYGM_DNS_SD" && launched[name] !== owned[name],
     );
     expect(differing).toEqual([]);
   });
 
   // The Tailscale journeys launch with a data folder the app makes itself.
   it("launches an app whose data folder does not exist yet", () => {
-    const dir = join(scratchDir("infinitary-closed-run-unmade-"), "pro");
+    const dir = join(scratchDir("heygm-closed-run-unmade-"), "pro");
     const launched = hermeticEnv({ userDataDir: dir, homeDir: dir, loopbackPort: "40123" });
 
     expect(existsSync(dir)).toBe(false);
-    expect(existsSync(launched.INFINITARY_DNS_SD ?? "")).toBe(true);
+    expect(existsSync(launched.HEYGM_DNS_SD ?? "")).toBe(true);
   });
 
   describe("a journey worker", () => {
     // The runner's setup calls `closeRun({ dir })` with its own environment and adds
     // nothing; a live-lane switch keeps this test from fencing the unit process itself.
     it("reads no real starters list, no administrator's policy and no crew slice", () => {
-      const env: NodeJS.ProcessEnv = { INFINITARY_CLAUDE_SEAT_LIVE: "1" };
+      const env: NodeJS.ProcessEnv = { HEYGM_CLAUDE_SEAT_LIVE: "1" };
       const reopen = closeRun(where, env);
       try {
         const { startersUrl, policyDir, isolatedResources } = readStandIns(false, env);
 
-        expect(startersUrl).toBe(`${CLOSED_ORIGIN}/infinitary-starters.json`);
+        expect(startersUrl).toBe(`${CLOSED_ORIGIN}/heygm-starters.json`);
         expect(policyDir).toMatch(/no-managed-policy$/);
         expect(isolatedResources).toBe(true);
       } finally {

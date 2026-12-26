@@ -18,7 +18,7 @@ export async function attachPick(
   let piece = browserFileAnswer.parse(await ask(deviceId, { kind: "choose", multiple }));
   if (!piece) return;
   const { id } = piece;
-  const folder = await mkdtemp(join(tmpdir(), "infinitary-pick-"));
+  const folder = await mkdtemp(join(tmpdir(), "heygm-pick-"));
   const remove = () => rm(folder, { recursive: true, force: true });
   let kept = false;
   let last = false;

@@ -52,7 +52,7 @@ let accounts: Record<"bedrock" | "openrouter", VoiceAccount[]> & { openAi: strin
 let used: unknown[];
 
 beforeEach(async () => {
-  const aws = scratchDir("infinitary-nova-voice-");
+  const aws = scratchDir("heygm-nova-voice-");
   writeFileSync(
     join(aws, "credentials"),
     `[fixture]\naws_access_key_id=${KEY_ID}\naws_secret_access_key=disposable\n`,
@@ -162,8 +162,8 @@ describe("the Live voice models list", () => {
       "an organization's own address",
       {
         ...AWS,
-        INFINITARY_BEDROCK_ADDRESS: "https://gateway.example.test",
-        INFINITARY_BEDROCK_NETWORK: "private",
+        HEYGM_BEDROCK_ADDRESS: "https://gateway.example.test",
+        HEYGM_BEDROCK_NETWORK: "private",
       },
     ],
   ])("lists no Nova voice for a Bedrock account with %s", async (_what, env) => {

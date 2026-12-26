@@ -22,7 +22,7 @@ function channels(values: ManagedPolicyValues | null) {
       : policyOf([
           {
             kind: "file",
-            location: "/etc/infinitary/managed-policy.json",
+            location: "/etc/heygm/managed-policy.json",
             state: "read",
             values,
             unknownKeys: [],

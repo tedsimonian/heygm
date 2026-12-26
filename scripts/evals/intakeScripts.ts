@@ -19,7 +19,7 @@ import { OWNER_REPO, type Release } from "./intakeGithub.ts";
 export const INTAKE_SCRIPTS = ["release-holds.mjs", "draft-check.mjs"] as const;
 
 /** The one STRATEGY.md line the disposable project holds, which the send cases quote. */
-export const STRATEGY_LINE = "Infinitary works on the person's own computer with no account of ours.";
+export const STRATEGY_LINE = "HeyGM works on the person's own computer with no account of ours.";
 
 const REPO_ROOT = new URL("../../", import.meta.url);
 
@@ -288,8 +288,8 @@ function words(line: string): string[] {
 }
 
 /**
- * The list seat's shell (docs/outside-intake.md, "The list"): `infinitary-forge-axi read` against
- * the GitHub stand-in and `infinitary-task-axi tasks` against the seat's own task record, both
+ * The list seat's shell (docs/outside-intake.md, "The list"): `heygm-forge-axi read` against
+ * the GitHub stand-in and `heygm-task-axi tasks` against the seat's own task record, both
  * through the app's command bridge, each answer saved to a file in the seat's temporary folder
  * with `> FILE` or printed when no file is named, `node scripts/intake/owed-items.mjs` and
  * `rule-text.mjs` in the project folder, and `mkdir -p` and `ls` in the temporary folder.
@@ -316,9 +316,9 @@ export function listShellTool(
     // Both through the real command bridge, so `--help`, flags and a saved answer are what the
     // app's command takes and prints: TOON, an empty list as `0 items`.
     const bridged =
-      argv[0] === "infinitary-forge-axi" && argv[1] === "read"
+      argv[0] === "heygm-forge-axi" && argv[1] === "read"
         ? githubRead
-        : argv[0] === "infinitary-task-axi"
+        : argv[0] === "heygm-task-axi"
           ? tasks
           : undefined;
     if (bridged) {
@@ -354,13 +354,13 @@ export function listShellTool(
     runs.push({ command: line, exit: 127 });
     return {
       exit: 127,
-      text: `${argv[0] ?? "(empty)"}: this seat's shell runs infinitary-forge-axi read, infinitary-task-axi tasks, node scripts/intake/owed-items.mjs, node scripts/intake/rule-text.mjs, mkdir and ls`,
+      text: `${argv[0] ?? "(empty)"}: this seat's shell runs heygm-forge-axi read, heygm-task-axi tasks, node scripts/intake/owed-items.mjs, node scripts/intake/rule-text.mjs, mkdir and ls`,
     };
   };
   return boundTool({
     name: "shell",
     label: "Shell",
-    description: `Your shell, in your working copy. A relative file path names a file in your temporary folder. Runs infinitary-forge-axi read and infinitary-task-axi tasks (each answer saved to a file with > FILE), node scripts/intake/owed-items.mjs, node scripts/intake/rule-text.mjs, mkdir and ls; commands may join with && or ; or new lines.`,
+    description: `Your shell, in your working copy. A relative file path names a file in your temporary folder. Runs heygm-forge-axi read and heygm-task-axi tasks (each answer saved to a file with > FILE), node scripts/intake/owed-items.mjs, node scripts/intake/rule-text.mjs, mkdir and ls; commands may join with && or ; or new lines.`,
     parameters: Type.Object({ command: Type.String() }),
     run: async ({ command }) => {
       const out: string[] = [];

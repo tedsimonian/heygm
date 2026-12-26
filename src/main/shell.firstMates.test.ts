@@ -285,7 +285,7 @@ describe("several first mates on one computer", () => {
         : claim(body, on);
     };
     // This computer could run work: the background that would start it, and the work folder.
-    const dataDir = join(scratchDir("infinitary-shell-work-"), "work");
+    const dataDir = join(scratchDir("heygm-shell-work-"), "work");
     // The run the background starts takes the work folder, as a real one does.
     const background = vi.fn(async () => {
       lockFolder(dataDir);
@@ -409,7 +409,7 @@ describe("several first mates on one computer", () => {
       for (const order of orders) {
         // What each kept first mate heard of the window's front, by its device's id on that first mate.
         const heardFront = new Map<string, boolean>();
-        const dir = join(scratchDir("infinitary-shell-front-"), "joined");
+        const dir = join(scratchDir("heygm-shell-front-"), "joined");
         const list = new FirstMates(dir);
         // With none of its own, MacBook Pro is the top entry, as a first launch's join left it.
         if (!own) list.joinAsTop(grants.pro, 1, "MacBook Pro");
@@ -502,7 +502,7 @@ describe("several first mates on one computer", () => {
       window: true,
       user: { name: "sam", uid: 501 },
     });
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("heygm-shell-"), "joined");
     new JoinedHome(joinedDir).join(held, Date.now());
     const air = shell(joinedDir);
     await air.shell.start();
@@ -541,7 +541,7 @@ describe("several first mates on one computer", () => {
       window: true,
       user: { name: "sam", uid: 501 },
     });
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("heygm-shell-"), "joined");
     new JoinedHome(joinedDir).join(held, Date.now());
     const workDir = keptCopy();
     const air = shell(
@@ -605,7 +605,7 @@ describe("several first mates on one computer", () => {
       window: true,
       user: { name: "sam", uid: 501 },
     });
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("heygm-shell-"), "joined");
     new JoinedHome(joinedDir).join(held, Date.now());
     const workDir = keptCopy();
     const work = new JoinedHome(workDir);
@@ -806,9 +806,9 @@ describe("several first mates on one computer", () => {
       window: true,
       user: sam,
     });
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("heygm-shell-"), "joined");
     new JoinedHome(joinedDir).join(held, Date.now());
-    const dataDir = join(scratchDir("infinitary-shell-work-"), "work");
+    const dataDir = join(scratchDir("heygm-shell-work-"), "work");
     const works = await claimLink(await pro.link("mac"), {
       kind: "mac",
       name: "MacBook Air",

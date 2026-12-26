@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The one list of Mach-O files a universal Infinitary.app may carry as a
+// The one list of Mach-O files a universal HeyGM.app may carry as a
 // single architecture: electron-builder.yml's `mac.x64ArchFiles`. The
 // universal merge (@electron/universal) takes every Mach-O that is identical
 // in both slices as-is, and aborts unless that pattern names it, so a file

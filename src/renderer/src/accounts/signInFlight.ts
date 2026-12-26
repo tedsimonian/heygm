@@ -21,8 +21,8 @@ export function dismissAccountUseQuestion(id: string): void {
 
 export async function addWithAccountUseQuestion(add: () => Promise<AccountView>) {
   const [existing, devices] = await Promise.all([
-    window.infinitary.accounts.list().catch(() => []),
-    window.infinitary.devices.signIns().catch(() => []),
+    window.heygm.accounts.list().catch(() => []),
+    window.heygm.devices.signIns().catch(() => []),
   ]);
   const added = await add();
   if (
@@ -66,22 +66,22 @@ function emit(): void {
 
 function ensure(): void {
   if (listening) return;
-  if (typeof window === "undefined" || !window.infinitary?.auth) return;
+  if (typeof window === "undefined" || !window.heygm?.auth) return;
   listening = true;
-  window.infinitary.auth.onNotice((incoming) => {
+  window.heygm.auth.onNotice((incoming) => {
     lastNotices.set(incoming.providerId, incoming);
     waitingForStep.delete(incoming.providerId);
     if (flights.size === 0) return;
     notice = incoming;
     emit();
   });
-  window.infinitary.devices.onSignIn(({ askUseOn, step, deviceId }) => {
+  window.heygm.devices.onSignIn(({ askUseOn, step, deviceId }) => {
     if (!askUseOn || step.kind !== "ended" || step.outcome !== "signed-in" || !step.accountId)
       return;
     accountUseQuestions.add(`${step.accountId}@${deviceId}`);
     emit();
   });
-  window.infinitary.auth.onPrompt((incoming) => {
+  window.heygm.auth.onPrompt((incoming) => {
     waitingForStep.delete(incoming.providerId);
     if (flights.size === 0) return;
     prompt = incoming;
@@ -161,7 +161,7 @@ export function runAccountAdd<T>(providerId: string, work: () => Promise<T>): Pr
   const limit = setTimeout(() => {
     if (!waitingForStep.delete(providerId)) return;
     end(new SignInNoAnswer(providerId));
-    void window.infinitary.auth.cancel().catch(() => {});
+    void window.heygm.auth.cancel().catch(() => {});
   }, FIRST_STEP_MS);
   emit();
   start();

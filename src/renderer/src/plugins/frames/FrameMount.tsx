@@ -203,7 +203,7 @@ export function useFrameController(
             asks &&
             document.activeElement === frame &&
             specRef.current.onQuestionSend !== undefined;
-          void window.infinitary.keyboard
+          void window.heygm.keyboard
             .send(press, frame.name, asked)
             .then(({ sent }) => {
               if (sent && frameRef.current === frame) specRef.current.onQuestionSend?.();
@@ -283,15 +283,15 @@ export function useFrameController(
       theme,
       {
         executor: appReadExecutor(),
-        fetch: (call) => window.infinitary.plugins.fetch(call),
+        fetch: (call) => window.heygm.plugins.fetch(call),
         // A window viewing another computer that reads everything again
         // missed the store's changes meanwhile (docs/view.md, "A gap").
-        store: { ...window.infinitary.plugins.db, onResync },
-        data: async (name) => (await window.infinitary.cards.data(name)).data,
+        store: { ...window.heygm.plugins.db, onResync },
+        data: async (name) => (await window.heygm.cards.data(name)).data,
         bytes: cardBinaryBytes,
         paused: () => frameWatchPaused(frameRef.current),
         page: windowPage,
-        askMain: () => window.infinitary.plugins.mainAlive(),
+        askMain: () => window.heygm.plugins.mainAlive(),
       },
       port,
     );
@@ -491,7 +491,7 @@ export function FrameMount({
           style: `${frameStylesheet()}\n${fontFrameStyle()}\n${themeFrameStyle(theme)}`,
           template: template as FrameTemplate,
         };
-    void window.infinitary.plugins
+    void window.heygm.plugins
       .mountFrame(request)
       .then((result) => {
         if ("refused" in result) {
@@ -502,7 +502,7 @@ export function FrameMount({
           return;
         }
         if (!active) {
-          void window.infinitary.plugins.unmountFrame(result.mountId).catch(() => {});
+          void window.heygm.plugins.unmountFrame(result.mountId).catch(() => {});
           return;
         }
         mounted = result;
@@ -519,7 +519,7 @@ export function FrameMount({
       });
     return () => {
       active = false;
-      if (mounted) void window.infinitary.plugins.unmountFrame(mounted.mountId).catch(() => {});
+      if (mounted) void window.heygm.plugins.unmountFrame(mounted.mountId).catch(() => {});
     };
   }, [title, template, panelSource, layout, attempt, fontsDrawn]);
 
@@ -558,7 +558,7 @@ export function FrameMount({
               // reaps its dedicated process, and the served document goes too.
               const wedgedMount = mountRef.current;
               if (wedgedMount) {
-                void window.infinitary.plugins.unmountFrame(wedgedMount.mountId).catch(() => {});
+                void window.heygm.plugins.unmountFrame(wedgedMount.mountId).catch(() => {});
               }
               if (!reloadedRef.current) {
                 reloadedRef.current = true;

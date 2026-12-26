@@ -106,7 +106,7 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
   test.setTimeout(300_000);
   const TOKEN = "ya29.invented-moved-calendar";
   const SECRET = { ref: "planning-calendar", label: "Planning calendar", environment: "Personal" };
-  const proDir = scratchDir("infinitary-home-move-secrets-pro-");
+  const proDir = scratchDir("heygm-home-move-secrets-pro-");
   const approvalKey = () => {
     const pair = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
     const key = pair.publicKey.export({ format: "der", type: "spki" }).toString("base64");
@@ -136,7 +136,7 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
     env: {
       ...MACBOOK,
       ...stub.env,
-      INFINITARY_CONNECTION_LOOPBACK_PORT: String(await claimedPort()),
+      HEYGM_CONNECTION_LOOPBACK_PORT: String(await claimedPort()),
     },
   });
   apps.push(pro);
@@ -255,10 +255,10 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
   );
   await expect(enrollment).toHaveCount(0);
 
-  const miniRoot = scratchDir("infinitary-home-move-secrets-mini-");
+  const miniRoot = scratchDir("heygm-home-move-secrets-mini-");
   const dataDir = join(miniRoot, "work");
   const miniPort = await claimedPort();
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -294,8 +294,8 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
         userDataDir: dirname(dataDir),
         standbyLock: lock.slots,
         env: {
-          INFINITARY_DEVICE_NAME: "Mac mini",
-          INFINITARY_CONNECTION_LOOPBACK_PORT: String(miniPort),
+          HEYGM_DEVICE_NAME: "Mac mini",
+          HEYGM_CONNECTION_LOOPBACK_PORT: String(miniPort),
         },
       });
       void mini.then((app) => apps.push(app));
@@ -324,7 +324,7 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
     await expect(now).toBeEnabled();
     await pro.page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await regionShot(ready, test.info().outputPath("home-move-secrets-ready.png"));
-    if (test.info().repeatEachIndex === 0 && process.env.INFINITARY_TASK_EVIDENCE_DIR)
+    if (test.info().repeatEachIndex === 0 && process.env.HEYGM_TASK_EVIDENCE_DIR)
       await heroShot(pro.app, pro.page, {
         region: ready,
         anchors: [row],
@@ -500,7 +500,7 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
       ),
     ).toEqual([
       { device: phone.device, label: phone.label, generation: 1 },
-      { device: own.device, label: MACBOOK.INFINITARY_DEVICE_NAME, generation: 1 },
+      { device: own.device, label: MACBOOK.HEYGM_DEVICE_NAME, generation: 1 },
     ]);
     await runFromSearch(app, page, "settings.secrets");
     await secretsArea(page, "phone");
@@ -508,10 +508,10 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
       'details[data-secrets-area="phone"]',
     );
     await expect(approving).toContainText(phone.label);
-    await expect(approving).toContainText(MACBOOK.INFINITARY_DEVICE_NAME);
+    await expect(approving).toContainText(MACBOOK.HEYGM_DEVICE_NAME);
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await regionShot(approving, test.info().outputPath("home-move-approving-devices.png"));
-    if (test.info().repeatEachIndex === 0 && process.env.INFINITARY_TASK_EVIDENCE_DIR)
+    if (test.info().repeatEachIndex === 0 && process.env.HEYGM_TASK_EVIDENCE_DIR)
       await heroShot(app, page, { region: approving, name: "approvals-carry-in-a-move" });
     /** A device's signed Allow on one waiting use, as a phone sends it. */
     const allow = async (request: string, device: string, privateKey: KeyObject) => {

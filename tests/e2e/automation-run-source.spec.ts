@@ -48,7 +48,7 @@ const REFUSED = inBody(
 
 test("a rule's run read beside the captain's parked words keeps its round when the start names the run", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = scratchDir("infinitary-automation-run-source-");
+  const userDataDir = scratchDir("heygm-automation-run-source-");
   const db = openDatabase(userDataDir);
   // TaskService performs boot recovery in its constructor: build it only before launch.
   const tasks = new TaskService({ db });
@@ -113,7 +113,7 @@ test("a rule's run read beside the captain's parked words keeps its round when t
       `crewmate briefed as the rule's: ${bodies().some((body) => body.includes(SERVES_RULE))}`,
     ].join("\n");
     writeFileSync(test.info().outputPath("run-source.txt"), kept);
-    const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+    const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
     if (evidence) writeFileSync(join(evidence, "run-source.txt"), kept);
   } finally {
     await app.close();

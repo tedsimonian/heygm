@@ -85,8 +85,8 @@ type Planted = {
 
 async function runCase(seed: number) {
   const pick = random(seed);
-  const paths = appPathsFor(scratchDir("infinitary-kept-there-home-"));
-  const dataDir = scratchDir("infinitary-kept-there-computer-");
+  const paths = appPathsFor(scratchDir("heygm-kept-there-home-"));
+  const dataDir = scratchDir("heygm-kept-there-computer-");
   const there = new PlacedTasks(dataDir);
   let now = 1000 * DAY;
   let length = KEPT_FILES_LENGTHS[pick(KEPT_FILES_LENGTHS.length)] as KeptFilesLength;

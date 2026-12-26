@@ -7,8 +7,8 @@ const facts = (version: string): SelfSourceFacts => ({
   version,
   commit: null,
   mutable: false,
-  root: "/Applications/Infinitary.app/Contents/Resources/self-source",
-  index: "/Applications/Infinitary.app/Contents/Resources/self-source/self-map.json",
+  root: "/Applications/HeyGM.app/Contents/Resources/self-source",
+  index: "/Applications/HeyGM.app/Contents/Resources/self-source/self-map.json",
   availability: "available",
 });
 

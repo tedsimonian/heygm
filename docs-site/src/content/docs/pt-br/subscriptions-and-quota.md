@@ -31,7 +31,7 @@ Para mudá-lo depois, abra o menu da conta e escolha **Renomear**.
 Uma conta do Claude é diferente.
 Cada uma entra pelo próprio login do Claude Code no seu navegador, em uma pasta do Claude Code só dela na sua pasta pessoal, ao lado da pasta do Claude Code, então você pode adicionar mais de uma.
 A linha dela mostra quem está com login feito e o plano, e ela não tem **Renomear**.
-A linha também diz qual login ela usa: um só para o Infinitary ou o login do Claude do seu terminal.
+A linha também diz qual login ela usa: um só para o HeyGM ou o login do Claude do seu terminal.
 Os limites de uma assinatura pressupõem o uso comum por uma pessoa.
 Cada uma precisa ser sua própria assinatura do Claude, e a mesma conta do Claude não pode ser adicionada duas vezes.
 Uma conta do Claude adicionada antes disso continua usando o login do Claude do seu Terminal até entrar de novo; um cartão pede esse login, e o login do seu Terminal continua como está.
@@ -44,7 +44,7 @@ Se nenhuma conta que o projeto pode usar tiver cota, o trabalho espera a redefin
 Quando seu imediato oferece num cartão mover o trabalho do Claude em espera para outra conta, o cartão conta as tarefas paradas até a redefinição separadas das ociosas, que mudam com o mesmo clique.
 
 Ao desconectar uma conta do Claude, cada tarefa iniciada mantém a conversa se o projeto puder usar outra conta do Claude com cota disponível nesse computador.
-Se a desconexão interromper um turno, o Infinitary tentará de novo automaticamente na outra conta.
+Se a desconexão interromper um turno, o HeyGM tentará de novo automaticamente na outra conta.
 
 ## Mais de uma assinatura do Claude {#more-than-one-claude-subscription}
 
@@ -71,27 +71,27 @@ Os termos da Anthropic não permitem compartilhar um login, e os limites dos pla
 ## Seu plano do Google AI pelo Antigravity {#your-google-ai-plan-through-antigravity}
 
 O Antigravity roda só os seus tripulantes, nunca o seu imediato.
-O Infinitary executa o Antigravity CLI como o Google o distribui e entrega a cada tripulante uma tarefa inteira, o uso que os termos do Google e [a resposta do Google no rastreador de problemas do Antigravity CLI](https://github.com/google-antigravity/antigravity-cli/issues/2065) permitem.
+O HeyGM executa o Antigravity CLI como o Google o distribui e entrega a cada tripulante uma tarefa inteira, o uso que os termos do Google e [a resposta do Google no rastreador de problemas do Antigravity CLI](https://github.com/google-antigravity/antigravity-cli/issues/2065) permitem.
 O chip dele fica com as assinaturas marcadas **só tripulação**, e o seu imediato roda em outra assinatura.
-Se o seu imediato estava num modelo do Antigravity, o Infinitary o passa, na próxima vez que ele iniciar, para a escolha automática entre suas outras assinaturas, e um cartão nomeia o novo modelo; sem outra assinatura conectada, a primeira tela pede que você conecte uma.
+Se o seu imediato estava num modelo do Antigravity, o HeyGM o passa, na próxima vez que ele iniciar, para a escolha automática entre suas outras assinaturas, e um cartão nomeia o novo modelo; sem outra assinatura conectada, a primeira tela pede que você conecte uma.
 
 Se o Antigravity CLI (`agy`) do Google estiver instalado no seu computador, **Adicionar conta** também oferece **Antigravity**, para que seus tripulantes trabalhem com os modelos do seu plano do Google AI, incluindo os modelos Claude.
-O Infinitary executa o Antigravity CLI, que o Google instala separado do app e do IDE Antigravity.
+O HeyGM executa o Antigravity CLI, que o Google instala separado do app e do IDE Antigravity.
 Sem ele, o chip **Antigravity** fica esmaecido com **instale o Antigravity CLI primeiro**, e o link **Instalar o Antigravity CLI** ao lado abre [a página de instalação do Google](https://antigravity.google/docs/getting-started/?tab=cli).
 Em um Mac com o app ou o IDE Antigravity, mas sem o Antigravity CLI, o chip diz isso quando você para o ponteiro sobre ele.
 
 Um computador de trabalho emparelhado também pode usar sua própria instalação do Antigravity e seu próprio login do Google.
 Atualize os dois computadores e escolha **Antigravity** nas opções para adicionar uma conta desse computador.
-Antes de você entrar, o Infinitary mostra o que dizem os termos do Google: eles permitem que outro app execute o Antigravity sem alterações, só os seus tripulantes rodam nele, e se o Google decidir que um uso viola os termos, pode suspender seu acesso ao Antigravity, e você pode recorrer.
+Antes de você entrar, o HeyGM mostra o que dizem os termos do Google: eles permitem que outro app execute o Antigravity sem alterações, só os seus tripulantes rodam nele, e se o Google decidir que um uso viola os termos, pode suspender seu acesso ao Antigravity, e você pode recorrer.
 Quando o trabalho de um tripulante volta com a recusa de um provedor, como essa suspensão, seu imediato move a tarefa para outro provedor e segura essa conta, então nenhum trabalho novo da tripulação começa ali e o que já está nela espera; um cartão cita as palavras do provedor, e **Retomar o trabalho da tripulação lá** nele encerra a retenção. A conta em que o próprio imediato roda nunca é retida assim.
-O Infinitary usa a conta do Google em que o Antigravity CLI fez login em cada computador e não salva nenhum login próprio, então nunca vê sua senha nem seus tokens.
+O HeyGM usa a conta do Google em que o Antigravity CLI fez login em cada computador e não salva nenhum login próprio, então nunca vê sua senha nem seus tokens.
 Se o Antigravity CLI ainda não estiver com login, **Fazer login com o Google** inicia o próprio login dele: abra o link do Google e cole o código nas Configurações, no computador principal se for um computador de trabalho.
 Cada computador conecta uma conta do Antigravity, que precisa ser o seu próprio plano do Google AI, e a linha dela mostra o nível do seu plano e o nome que você der, nunca o seu endereço do Google.
-Para usar outra conta do Google, faça login no Antigravity CLI com essa conta no computador; o Infinitary acompanha.
+Para usar outra conta do Google, faça login no Antigravity CLI com essa conta no computador; o HeyGM acompanha.
 Pare antes qualquer trabalho do Antigravity nesse computador, porque um Antigravity CLI em execução pode gravar a conta anterior de volta.
-Se você tinha conectado mais de uma conta do Antigravity em um computador, o Infinitary mantém a ativa, remove as outras, apaga os logins do Antigravity que tinha salvado e um cartão avisa.
-O Infinitary pergunta ao Antigravity quais modelos o seu plano oferece logo depois que você faz login, quando inicia, a cada poucas horas e quando você abre **Inteligência** nas Configurações, sem enviar mensagem, então um modelo que o Google adiciona ao seu plano aparece sozinho.
-Os modelos Orchestrator do Antigravity ficam de fora, porque as próprias configurações do Antigravity escolhem o planejador, o executor e os níveis de raciocínio deles, e o Infinitary não consegue escolhê-los nem mostrá-los.
+Se você tinha conectado mais de uma conta do Antigravity em um computador, o HeyGM mantém a ativa, remove as outras, apaga os logins do Antigravity que tinha salvado e um cartão avisa.
+O HeyGM pergunta ao Antigravity quais modelos o seu plano oferece logo depois que você faz login, quando inicia, a cada poucas horas e quando você abre **Inteligência** nas Configurações, sem enviar mensagem, então um modelo que o Google adiciona ao seu plano aparece sozinho.
+Os modelos Orchestrator do Antigravity ficam de fora, porque as próprias configurações do Antigravity escolhem o planejador, o executor e os níveis de raciocínio deles, e o HeyGM não consegue escolhê-los nem mostrá-los.
 Os modelos do Claude que o seu plano oferece começam em **Sem uso** em **Modelos**, então sua tripulação só gasta a franquia do Claude do seu plano depois que você mesmo posiciona um deles em um nível.
 No quadro **Modelos**, o menu de raciocínio de cada modelo do Antigravity lista os níveis que o Antigravity oferece para esse modelo, incluindo **Muito alto** e **Máximo**, e um modelo que não oferece nenhum mostra **Padrão do modelo**.
 A cota é lida a cada cinco minutos enquanto sua tripulação trabalha nela, e quando você abre **Inteligência** ou toca em **Atualizar**.
@@ -111,16 +111,16 @@ Deixe o ponteiro sobre um medidor para ver quando ele renova.
 - O número fica âmbar abaixo da metade e vermelho abaixo de um quinto.
 - Ao lado dos medidores, uma palavra resume a conta: **no ritmo**, **esgota em** um certo tempo, ou **esgotada**.
 - **há 3 h** quer dizer que a última leitura está desatualizada, então os números dela ficam esmaecidos.
-  Uma leitura do Claude continua desatualizada enquanto o Claude recusa o login salvo ou pede ao Infinitary que espere, porque o Infinitary para de lê-la nesse período.
+  Uma leitura do Claude continua desatualizada enquanto o Claude recusa o login salvo ou pede ao HeyGM que espere, porque o HeyGM para de lê-la nesse período.
   Ela é lida de novo quando o login muda ou algum trabalho roda nessa conta, depois da espera do Claude, ou quando você toca em **Atualizar**.
-  Enquanto o Claude recusa o login, o Infinitary também pede ao Claude Code que o renove a cada 30 minutos, e lê de novo assim que ele é renovado.
+  Enquanto o Claude recusa o login, o HeyGM também pede ao Claude Code que o renove a cada 30 minutos, e lê de novo assim que ele é renovado.
 - Um traço quer dizer que aquela franquia não foi lida.
 - Uma conta do Codex que tem [redefinições salvas](#saved-codex-resets) diz quantas, abaixo dos medidores dela.
 
 **Atualizar**, no topo da lista, lê todas as franquias de novo.
-O Infinitary não lê a franquia do OpenRouter nem de uma API personalizada sem leitor de franquia, e a linha avisa isso.
+O HeyGM não lê a franquia do OpenRouter nem de uma API personalizada sem leitor de franquia, e a linha avisa isso.
 O Amazon Bedrock é cobrado pelo uso na sua conta da AWS.
-OpenRouter, Amazon Bedrock e cada API personalizada sem leitor de limite mostram quanto gastaram neste mês do calendário, conforme o Infinitary estima a partir do trabalho que registrou em qualquer um dos seus computadores.
+OpenRouter, Amazon Bedrock e cada API personalizada sem leitor de limite mostram quanto gastaram neste mês do calendário, conforme o HeyGM estima a partir do trabalho que registrou em qualquer um dos seus computadores.
 A linha conta as respostas que não tinham preço ou não informaram tokens, e nunca as trata como gratuitas.
 Quando um modelo de uma API personalizada não tem preço, a linha o nomeia, e **Adicionar preços** abre **Nome e preço** desse modelo em **Editar**.
 A estimativa é uma referência, não uma fatura: vale a fatura do seu provedor.
@@ -131,9 +131,9 @@ Quando as configurações do Claude Code da sua empresa dão acesso pelo própri
 Escolha **Leitor de franquia** no menu da linha, ou busque **Definir um leitor de franquia**, e digite um comando que pergunte ao seu hub quanto resta.
 **Verificar agora** executa o comando uma vez e mostra o que ele leu.
 **Salvar** mostra primeiro o comando inteiro, e só **Executar e salvar** o define.
-Depois, o Infinitary o executa a cada cinco minutos e quando você aperta **Atualizar**, a partir da sua pasta pessoal no computador que guarda a conta, e o interrompe depois de um minuto.
+Depois, o HeyGM o executa a cada cinco minutos e quando você aperta **Atualizar**, a partir da sua pasta pessoal no computador que guarda a conta, e o interrompe depois de um minuto.
 A linha mostra o que ele leu, a idade da leitura e uma etiqueta **Leitor**.
-Quando o hub recusa trabalho, o Infinitary executa o leitor na hora, e uma franquia que ele lê em 0% pausa a conta até essa franquia ser renovada.
+Quando o hub recusa trabalho, o HeyGM executa o leitor na hora, e uma franquia que ele lê em 0% pausa a conta até essa franquia ser renovada.
 
 O comando imprime uma leitura em JSON:
 
@@ -147,8 +147,8 @@ Quando o comando falha ou imprime outra coisa, a linha mantém a última leitura
 
 ## Amazon Bedrock pela sua organização {#amazon-bedrock-through-your-organization}
 
-Quando você adiciona o Amazon Bedrock, o Infinitary pergunta para onde as solicitações devem ir: **Direto para a AWS** ou **O endereço da minha organização**.
-Digite o endereço da sua organização, e o Infinitary mostra o host e a rede em que ele está: o computador onde seu imediato mora, a rede da sua organização ou a internet pública.
+Quando você adiciona o Amazon Bedrock, o HeyGM pergunta para onde as solicitações devem ir: **Direto para a AWS** ou **O endereço da minha organização**.
+Digite o endereço da sua organização, e o HeyGM mostra o host e a rede em que ele está: o computador onde seu imediato mora, a rede da sua organização ou a internet pública.
 Pressione **Enviar solicitações para lá** para aprová-lo.
 As solicitações então vão só para esse endereço, só enquanto o nome dele ainda apontar para essa rede, e só quando o seu computador confia no certificado dele.
 As solicitações do Amazon Bedrock, incluindo as enviadas direto para a AWS, não passam mais por um proxy definido no ambiente do seu computador.
@@ -167,7 +167,7 @@ As configurações vêm primeiro, cada uma com um interruptor que mostra se est�
 - **Usar em** define quais projetos podem usar esta conta: **Todos os projetos**, o padrão, ou **Projetos escolhidos**, que você marca numa lista que se abre embaixo da linha.
   Uma conta limitada mostra quantos são, por exemplo **2 projetos**.
   Busque pelo nome ou pela chave de um projeto, ou use **Escolher todos os mostrados**.
-- **Desconectar** remove a conta do Infinitary.
+- **Desconectar** remove a conta do HeyGM.
 
 O trabalho de um projeto usa só contas em **Todos os projetos** ou que o incluem, no computador onde seu imediato mora e nos seus outros computadores.
 O trabalho que não é de nenhum projeto, como a conversa do seu imediato, usa só contas em **Todos os projetos**, e seu imediato fica na conta que você escolhe para ele.
@@ -179,18 +179,18 @@ Uma etiqueta **imediato** marca essa conta.
 ## Modelos novos {#new-models}
 
 Quando um provedor começa a oferecer um modelo novo a uma das suas contas, ele aparece em **Sem uso** em **Modelos**, e uma linha no seu feed avisa.
-O Infinitary verifica os modelos de cada conta ao iniciar, mais ou menos a cada quatro horas, logo depois que o seu plano muda e quando você abre **Inteligência**.
+O HeyGM verifica os modelos de cada conta ao iniciar, mais ou menos a cada quatro horas, logo depois que o seu plano muda e quando você abre **Inteligência**.
 Uma verificação não envia nenhum prompt, então não gasta nada da sua franquia.
 Conexões do Amazon Bedrock e de API personalizada não são verificadas assim.
 Para verificar uma conta na hora, abra o menu **⋯** dela e escolha **Verificar novos modelos**.
 Isso não usa a franquia, e a linha mostra **Verificado agora mesmo** ou por que a verificação não pôde ser feita.
 A verificação acontece mesmo enquanto seu imediato ou sua tripulação trabalham nessa conta; ela só espera enquanto o login da conta está sendo atualizado, e depois verifica de novo sozinha.
-Em uma conta do Codex ou do Grok, a linha também dá a data da lista de modelos que o Infinitary pode usar.
-Em uma conta do Codex, ela diz a versão do Codex com que o Infinitary perguntou, qualquer modelo que sua conta oferece e que o Infinitary ainda não pode usar, e qualquer um que nunca funciona com uma conta do ChatGPT, como o GPT-5.5.
+Em uma conta do Codex ou do Grok, a linha também dá a data da lista de modelos que o HeyGM pode usar.
+Em uma conta do Codex, ela diz a versão do Codex com que o HeyGM perguntou, qualquer modelo que sua conta oferece e que o HeyGM ainda não pode usar, e qualquer um que nunca funciona com uma conta do ChatGPT, como o GPT-5.5.
 Em uma conta do Claude, ela diz a versão do Claude Code que respondeu.
 Em qualquer conta, ela nomeia cada modelo novo no quadro de modelos e onde ele está, ou diz que não há modelos novos.
 Uma conta conectada em outro computador seu que executa trabalho oferece a mesma opção sob o nome desse computador, e a verificação acontece nesse computador.
-Se o Infinitary desse computador for mais antigo, a opção diz para você atualizar o Infinitary lá primeiro.
+Se o HeyGM desse computador for mais antigo, a opção diz para você atualizar o HeyGM lá primeiro.
 
 ## Velocidade da tripulação {#crew-speed}
 
@@ -217,11 +217,11 @@ Depois do prazo, a tarefa continua em **Máximo**.
 O cuidado Rápido executa em **Máximo** uma escolha de Persistent feita em **Modelos**, enquanto uma tarefa para a qual você nomeou Persistent a mantém.
 Os resumos de conversa, seu imediato e Decisões continuam no nível que usam hoje.
 Quando a OpenAI recusa Persistent, ou a lista da sua conta deixa de oferecê-lo, a tarefa usa **Máximo** no mesmo modelo e conta e explica o motivo na Atividade dela.
-Uma versão anterior do Infinitary, ou outro computador que ainda não foi atualizado, executa a escolha como **Máximo**.
+Uma versão anterior do HeyGM, ou outro computador que ainda não foi atualizado, executa a escolha como **Máximo**.
 
 ## Modelos de decisão {#decision-models}
 
-Em Ajustes → **Inteligência** → **Decisões** você escolhe o modelo que responde às perguntas de decisão do Infinitary, como que tipo de trabalho uma tarefa é.
+Em Ajustes → **Inteligência** → **Decisões** você escolhe o modelo que responde às perguntas de decisão do HeyGM, como que tipo de trabalho uma tarefa é.
 Ali cada opção aparece à vista: **Automático**, seu modelo posicionado mais barato; **Um modelo específico** dos seus modelos posicionados; **Jev** da TypeSafe e **Gemini Decision 1** do Google, cada um com sua própria chave; e os modelos de decisão do **OpenRouter** e do **OpenCode Go**, com quantos cada um oferece.
 Uma opção que você ainda não pode usar diz do que precisa, como uma chave ou um login, e o botão dela começa esse passo.
 Quando a opção que você salvou ainda não pode responder, a linha no topo do grupo diz isso e qual modelo responde até lá.
@@ -248,7 +248,7 @@ Se a verificação não encontrar mudança, o cartão também oferece tentar seu
 Alguns provedores podem continuar respondendo com créditos que você configura com eles.
 Em uma conta do Claude ou do Codex, o menu tem **Continuar com créditos**.
 Sua tripulação então só gasta créditos depois de usar todas as franquias incluídas.
-O Infinitary nunca compra créditos nem define o limite deles; quem faz isso é o próprio site do provedor.
+O HeyGM nunca compra créditos nem define o limite deles; quem faz isso é o próprio site do provedor.
 
 ### Redefinições salvas do Codex {#saved-codex-resets}
 
@@ -258,14 +258,14 @@ A linha da conta diz quantas ela tem e onde usar uma, como “1 redefinição sa
 
 Enquanto uma puder ser usada agora, o menu da conta tem **Usar uma redefinição salva**.
 O cartão que diz que uma franquia se esgotou também avisa isso, com o mesmo botão e um link para a página de uso em chatgpt.com.
-O Infinitary então faz o Codex do seu computador usar a redefinição que vence primeiro.
+O HeyGM então faz o Codex do seu computador usar a redefinição que vence primeiro.
 Isso precisa do Codex 0.143 ou mais recente, e na primeira vez o Codex pede que você faça login nessa conta do ChatGPT.
 Uma redefinição usada não pode ser recuperada.
 A Atividade diz o que aconteceu e quantas restam.
 
-O Infinitary também pode usá-las sem um clique seu.
+O HeyGM também pode usá-las sem um clique seu.
 Ative **Usar redefinições salvas por conta própria** no menu da conta, ou nesse cartão; isso fica desativado até você ativar.
-O Infinitary então só usa uma quando há trabalho esperando e nenhuma conta tem franquia, e só quando esperar a franquia renovar levaria muito tempo.
+O HeyGM então só usa uma quando há trabalho esperando e nenhuma conta tem franquia, e só quando esperar a franquia renovar levaria muito tempo.
 As contas que ainda têm franquia sempre vêm primeiro.
 A Atividade avisa cada vez que ele usa uma.
 
@@ -282,7 +282,7 @@ Seu imediato também pede em um cartão, que mostra o computador quando a conta 
 Se a sua organização tem o próprio servidor de IA, escolha **API personalizada** em **Adicionar conta**.
 Dê a ela um nome, o endereço do servidor, uma chave se ele precisar e os modelos a usar.
 **Buscar no servidor** lista os modelos do servidor: digite em **Filtrar modelos** para estreitar a lista, pressione um modelo para adicioná-lo ou pressione de novo para retirá-lo, ou pressione **Adicionar N exibidos** para adicionar cada modelo de chat que a lista mostra.
-Cada modelo adicionado da lista recebe os tamanhos de contexto e de saída que o servidor informa. Quando a lista de modelos dele não informa nenhum, como a de um servidor LiteLLM, o Infinitary também lê uma vez as informações de modelos do LiteLLM para obter os tamanhos; um tamanho que você digita sempre prevalece.
+Cada modelo adicionado da lista recebe os tamanhos de contexto e de saída que o servidor informa. Quando a lista de modelos dele não informa nenhum, como a de um servidor LiteLLM, o HeyGM também lê uma vez as informações de modelos do LiteLLM para obter os tamanhos; um tamanho que você digita sempre prevalece.
 Quando o servidor não informa nenhum tamanho, um modelo cujo perfil de raciocínio os informa no catálogo oferece **Usar estes tamanhos**, que preenche os dois para você mudar; os limites do seu servidor podem ser menores que os do catálogo.
 **Salvar** verifica cada modelo antes que sua tripulação possa usá-lo.
 Depois, você escolhe no quadro **Modelos** se sua tripulação usa esses modelos.
@@ -291,7 +291,7 @@ Depois, você escolhe no quadro **Modelos** se sua tripulação usa esses modelo
 
 Se o servidor da sua organização usa um certificado da própria autoridade certificadora, **Salvar** avisa que não foi possível verificar o certificado do servidor e mostra **Certificados da organização**.
 Escolha ali o arquivo do certificado de CA da sua organização: um arquivo `.pem`, `.crt` ou `.cer`, inclusive na forma binária que o Windows exporta.
-O Infinitary lista cada certificado de CA do arquivo e nomeia cada certificado que deixa de fora: o certificado próprio de um servidor, um expirado ou uma segunda cópia.
+O HeyGM lista cada certificado de CA do arquivo e nomeia cada certificado que deixa de fora: o certificado próprio de um servidor, um expirado ou uma segunda cópia.
 Marque **Aprovo estes certificados só para esta conexão privada** e toque em **Salvar**: só os certificados de CA da lista são salvos, e só esta conexão confia neles.
 Se o arquivo for recusado, a linha abaixo do campo diz por quê, como uma chave privada no arquivo ou um pacote PKCS #7.
 
@@ -302,7 +302,7 @@ Salvar mantém uma configuração após observar uma mudança no raciocínio e v
 Quando encontra uma configuração, a linha mostra **Segue seu nível de raciocínio** ou **Raciocínio ativo em todos os níveis** se o servidor tiver apenas uma chave.
 Se a lista de modelos do seu servidor indicar os níveis de raciocínio de um modelo, a linha dele mostra **O servidor lista** e esses níveis, e Salvar testa exatamente esses, incluindo **Muito alto** e **Máximo**, com duas solicitações curtas cada. Depois, o modelo oferece só os níveis listados que o servidor aceitou; um nível recusado aparece na linha após **Não oferecido: o servidor recusou**.
 Se nenhuma resposta mostrar a configuração mudando o raciocínio do modelo, como num servidor que o oculta, o modelo ainda oferece os níveis listados que o servidor aceitou, e a linha dele mostra **Nível enviado · raciocínio não exibido**.
-Escolha **Padrão do modelo · nada é enviado** para pular a detecção. Nesse caso, ou se nada for encontrado, o Infinitary não envia configuração de raciocínio.
+Escolha **Padrão do modelo · nada é enviado** para pular a detecção. Nesse caso, ou se nada for encontrado, o HeyGM não envia configuração de raciocínio.
 O quadro **Modelos** mostra então o raciocínio dele como **Padrão do modelo**: o modelo raciocina, ou não, conforme o servidor decide.
 Se **Salvar** vir o modelo raciocinar mesmo assim, a linha dele mostra **Raciocina por conta própria**.
 Se o seu servidor recusar as configurações que o **Perfil de raciocínio** de um modelo envia, mas responder sem elas, **Salvar** avisa isso abaixo do raciocínio desse modelo e mantém o perfil que você escolheu.
@@ -318,9 +318,9 @@ No Responses, **Curta** e **Longa** precisam de um perfil que use cache ali, emb
 Quando uma API personalizada se conecta com **Conectar com → Comando de token**, ela também pode ter um **Leitor de franquia**: um comando que pergunta ao servidor quanto resta da franquia e mostra isso no mesmo JSON que [um leitor do acesso ao Claude Code](#claude-code-access-through-a-hub).
 O campo fica abaixo do comando de token, e **Ver o formato JSON** abre esse JSON.
 **Salvar** mostra o leitor inteiro ao lado do comando de token e aprova os dois; mudar só o leitor não verifica nenhum modelo de novo.
-O Infinitary passa a executá-lo a cada cinco minutos, e a conexão mostra o que ele leu, a idade dessa leitura e uma etiqueta **Leitor**.
+O HeyGM passa a executá-lo a cada cinco minutos, e a conexão mostra o que ele leu, a idade dessa leitura e uma etiqueta **Leitor**.
 Sua tripulação então pesa os modelos dessa conexão pela franquia que resta, como faz com uma assinatura.
-Quando o servidor recusa trabalho por excesso de solicitações, o Infinitary executa o leitor na hora, e uma franquia lida em 0% pausa a conexão até que essa franquia seja renovada.
+Quando o servidor recusa trabalho por excesso de solicitações, o HeyGM executa o leitor na hora, e uma franquia lida em 0% pausa a conexão até que essa franquia seja renovada.
 Sem leitor, a franquia da conexão continua desconhecida.
 
 ### Um orçamento de gastos {#a-spending-budget}
@@ -328,7 +328,7 @@ Sem leitor, a franquia da conexão continua desconhecida.
 O OpenRouter, o Amazon Bedrock e uma API personalizada sem leitor de franquia podem ter um orçamento de gastos no lugar dela: um valor em dólares americanos por dia, semana ou mês.
 Defina-o no menu da conta com **Orçamento de gastos**, pelo botão **Orçamento** ou por **Editar** de uma API personalizada, ou com **Definir um orçamento de gastos** na busca de comandos.
 Um dia começa à meia-noite, uma semana na segunda-feira e um mês no dia 1º, no horário do computador onde seu imediato mora.
-O Infinitary conta o que a conta gastou nesse período pelo preço de cada modelo, em qualquer um dos seus computadores, e sua tripulação pesa a conta como pesa a franquia de uma assinatura.
+O HeyGM conta o que a conta gastou nesse período pelo preço de cada modelo, em qualquer um dos seus computadores, e sua tripulação pesa a conta como pesa a franquia de uma assinatura.
 Enquanto o gasto está abaixo de um ritmo uniforme até o fim do período, a tripulação usa mais a conta; quando passa à frente, a tripulação usa outras contas primeiro.
 Quando o orçamento acaba, a conta fica pausada até começar o próximo dia, semana ou mês.
 Com duas ou mais contas do OpenRouter ou do Amazon Bedrock, dê um orçamento a cada uma: até que todas tenham um, todas são avaliadas como sem orçamento.
@@ -339,14 +339,14 @@ O **Why this model** e o cartão de franquia esgotada citam o orçamento.
 
 ### Conexões de um arquivo {#connections-from-a-file}
 
-Se você já guarda suas conexões em um arquivo no formato `models.json` do Pi, o Infinitary pode lê-las dele.
+Se você já guarda suas conexões em um arquivo no formato `models.json` do Pi, o HeyGM pode lê-las dele.
 Na linha **Arquivo de conexões**, em **Assinaturas de IA**, pressione **Escolher arquivo** e selecione o arquivo.
-O Infinitary só lê o arquivo: nunca o altera e nunca usa uma chave escrita nele.
+O HeyGM só lê o arquivo: nunca o altera e nunca usa uma chave escrita nele.
 
 Cada conexão que o arquivo define aparece marcada com **Do seu arquivo** e **Ainda não aprovada**.
 Pressione **Aprovar**, digite a chave que o computador onde seu imediato mora usa e qualquer tamanho de modelo que o arquivo omita, e depois **Salvar**, que verifica cada modelo.
 
-Depois disso, o Infinitary acompanha o arquivo.
+Depois disso, o HeyGM acompanha o arquivo.
 Um nome ou preço novo vale na hora, e um limite alterado faz esse modelo ser verificado de novo.
 Um endereço, protocolo ou cabeçalho alterado pausa a conexão até você pressionar **Aprovar de novo**.
 Uma conexão que sai do arquivo é pausada, nunca excluída.
@@ -405,10 +405,10 @@ Tab chega a cada botão, e Espaço liga ou desliga.
 
 Abaixo da lista, **Adicionar serviço de pesquisa** oferece **Brave Search** e **Exa com sua chave**, para um serviço de pesquisa que você paga com sua própria chave de API.
 Escolha um, cole a chave de API e escolha **Adicionar**; o campo nunca mostra a chave, e Esc cancela.
-O Infinitary guarda a chave em [Segredos](/pt-br/secrets/) e a envia só para esse serviço, com cada pesquisa.
+O HeyGM guarda a chave em [Segredos](/pt-br/secrets/) e a envia só para esse serviço, com cada pesquisa.
 O serviço aparece então na lista depois dos seus planos e antes da Exa Free, com seu próprio botão.
 Se o serviço recusar sua chave, a linha dele avisa: remova o serviço e adicione-o de novo com uma chave que funcione.
-Para remover um serviço, escolha **Remover** na linha dele e depois **Remover serviço**; o Infinitary esquece a chave.
+Para remover um serviço, escolha **Remover** na linha dele e depois **Remover serviço**; o HeyGM esquece a chave.
 
 ## Geração de imagens {#image-generation}
 

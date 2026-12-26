@@ -1,17 +1,17 @@
 ---
 title: Project files
-description: Keep a repository's automations, runbooks, panels and some of its settings beside its code, in a .infinitary folder, so everyone who works on it shares them.
+description: Keep a repository's automations, runbooks, panels and some of its settings beside its code, in a .heygm folder, so everyone who works on it shares them.
 ---
 
-A repository can keep some of its own settings, its automations, its runbooks and its panels beside its code, in a `.infinitary` folder at its top.
-Everyone who adds the repository to Infinitary then shares its settings, automations, runbooks and panels, and a change to them is reviewed and merged like any other change.
-Infinitary reads the folder only from the repository's default branch, so an edit on another branch, or one not yet committed, changes nothing.
+A repository can keep some of its own settings, its automations, its runbooks and its panels beside its code, in a `.heygm` folder at its top.
+Everyone who adds the repository to HeyGM then shares its settings, automations, runbooks and panels, and a change to them is reviewed and merged like any other change.
+HeyGM reads the folder only from the repository's default branch, so an edit on another branch, or one not yet committed, changes nothing.
 A file can describe a setting, an automation, a runbook or a panel, but never approve anything for you: a new automation, runbook or panel waits for you to turn it on.
 
 ## The folder
 
 ```
-.infinitary/
+.heygm/
   settings.json
   rules/
     weekly-tidy.json
@@ -31,7 +31,7 @@ A file can describe a setting, an automation, a runbook or a panel, but never ap
 - Each folder in `runbooks` is one runbook for the project.
 - Each folder in `panels` is one panel for the project.
 
-Infinitary reads no other file in the folder, and names any other file it finds there on the project's page.
+HeyGM reads no other file in the folder, and names any other file it finds there on the project's page.
 Every file is optional, and each file outside `runbooks` and `panels` holds at most 64 KB of text.
 
 ## Settings
@@ -41,7 +41,7 @@ Each one is optional:
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-settings.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-settings.schema.json",
   "scope": "The website and its blog.",
   "rigor": "reviewed",
   "requireChecks": true,
@@ -69,7 +69,7 @@ Each automation is two files with the same name, its key: lowercase letters and 
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-rule.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-rule.schema.json",
   "name": "Weekly tidy",
   "when": {
     "kind": "weekly",
@@ -101,7 +101,7 @@ Say which ones to drop.
 - `timeZone` is a name such as `"America/New_York"`.
   Without one, a daily or weekly automation runs in the time zone of the computer where your first mate lives.
 
-Infinitary lists each automation in **Settings → Automation** with the file and the version it came from.
+HeyGM lists each automation in **Settings → Automation** with the file and the version it came from.
 A new one starts as a draft and runs only once you turn it on, as for any automation (see [Turn it on](/automation/#turn-it-on)).
 **Setup** shows its name, times and prompt but does not edit them: change its files instead.
 You can still pause and resume it.
@@ -120,26 +120,26 @@ Panels it names show in this project while the runbook is on, and its card names
 
 A new runbook arrives off and guides nobody.
 Turn it on in **Settings → Runbooks**, under **From your projects**, and choose **Add it** on the card that names the repository, the version, what it reaches and any built-in it turns off.
-Infinitary keeps a copy of that version, and only the copy guides anyone: your first mate, and the crew of this project's tasks.
+HeyGM keeps a copy of that version, and only the copy guides anyone: your first mate, and the crew of this project's tasks.
 
 ## Panels
 
 Each folder in `panels`, such as `panels/deploys/`, is a panel for the project the repository is in.
 It holds a `manifest.json` and a `panel.tsx`, as any added panel does, with no `name` or `version`, since the repository is its maker and each commit a version.
-A panel folder may not hold a `server.ts`: a panel from a project runs no code of its own in Infinitary, and the folder is named on the project's page.
+A panel folder may not hold a `server.ts`: a panel from a project runs no code of its own in HeyGM, and the folder is named on the project's page.
 A repository brings at most 20 panels, and a folder's name is lowercase words joined by hyphens.
 
 A new panel arrives off and shows nowhere.
 Turn it on in **Settings → Panels**, under **From your projects**, and choose **Add it** on the card that names the repository, the version, and what the panel reads, which services it reaches, whether it moves tasks and which settings it changes.
-Infinitary keeps a copy of that version, shows it only in this project, and keeps what you agreed to.
+HeyGM keeps a copy of that version, shows it only in this project, and keeps what you agreed to.
 See [Panels from your projects](/panels/#panels-from-your-projects) for how it shows.
 
 ## When a change takes effect
 
-- A change Infinitary merged takes effect once it is on the default branch, whether you clicked its merge card or it merged on its own, as your project's settings or a direction allow.
+- A change HeyGM merged takes effect once it is on the default branch, whether you clicked its merge card or it merged on its own, as your project's settings or a direction allow.
   If it reaches the default branch from your working branch in one squashed commit, it waits for **Apply** instead.
   It also waits for **Apply** if the project's host merged a push made after the merge was approved.
-- Any other change waits, such as one merged by someone else outside Infinitary, or pushed straight to the default branch.
+- Any other change waits, such as one merged by someone else outside HeyGM, or pushed straight to the default branch.
   The project's page, or the automation's page, shows **Before**, **After** and **Apply**, and keeps what you approved until you choose **Apply**.
 - When you add a repository whose folder already sets something, its settings wait for **Apply**, its automations arrive as drafts and its runbooks arrive off.
 - A runbook follows the same rule: a change waiting for you shows each changed file under **From your projects** in **Settings → Runbooks**, with **Before**, **After** and **Apply**, and the version you added keeps guiding until you choose **Apply**.
@@ -157,7 +157,7 @@ A file that names one of these is not used, and the project's page names the set
 
 ## When a file has a problem
 
-A file Infinitary cannot use, such as one that is not valid JSON, names a setting it does not know, has an automation file without its partner, has an empty prompt or runs more often than every 15 minutes, is named on the project's page in **Settings → Projects**, with the version Infinitary read.
+A file HeyGM cannot use, such as one that is not valid JSON, names a setting it does not know, has an automation file without its partner, has an empty prompt or runs more often than every 15 minutes, is named on the project's page in **Settings → Projects**, with the version HeyGM read.
 Your first mate also tells you on a note, once for each version with a problem.
 A problem holds back only its own file: an automation keeps its last applied version, the settings keep theirs, and everything else in the folder still applies.
 
@@ -165,9 +165,9 @@ A problem holds back only its own file: an automation keeps its last applied ver
 
 An editor that understands JSON Schema, such as Visual Studio Code, checks a file and suggests its fields when the file names its schema in `$schema`:
 
-- `https://docs.getinfinitary.com/schemas/project-settings.schema.json` for `settings.json`
-- `https://docs.getinfinitary.com/schemas/project-rule.schema.json` for each automation's `.json` file
-- `https://docs.getinfinitary.com/schemas/project-runbook.schema.json` for each runbook's `runbook.json`
+- `https://docs.heygm.invalid/schemas/project-settings.schema.json` for `settings.json`
+- `https://docs.heygm.invalid/schemas/project-rule.schema.json` for each automation's `.json` file
+- `https://docs.heygm.invalid/schemas/project-runbook.schema.json` for each runbook's `runbook.json`
 
 ## Next
 

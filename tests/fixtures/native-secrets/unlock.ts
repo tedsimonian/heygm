@@ -4,7 +4,7 @@ import { absentKeychain, type HostKeychain } from "../../../src/core/host";
 import type { DarwinKeychainApi } from "../../../src/main/host/darwinKeychain";
 
 export const FIXTURE_SERVICE = "INF-1109 signed Secrets fixture";
-export const FIXTURE_PURPOSE = "infinitary-native-secrets-fixture";
+export const FIXTURE_PURPOSE = "heygm-native-secrets-fixture";
 
 /** The packaged proof may unlock only its compiled-in disposable store, never a searched item. */
 export function fixtureUnlockReader(

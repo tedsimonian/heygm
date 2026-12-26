@@ -218,8 +218,8 @@ const copyInto =
  * with two pasted text files whose copies stop after `arrived`; then the app quits.
  */
 async function quitWhileNotesCross(arrived: number) {
-  initOverflowDir(scratchDir("infinitary-reply-notes-"));
-  const mini = scratchDir("infinitary-mini-handover-");
+  initOverflowDir(scratchDir("heygm-reply-notes-"));
+  const mini = scratchDir("heygm-mini-handover-");
   const first = copiesUntil(arrived, copyInto(mini));
   const crewmate = fakeCrewmate();
   const h = setup(crewmate, { machines: studio(mini, first.copy) });

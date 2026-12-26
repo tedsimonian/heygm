@@ -362,7 +362,7 @@ export class CrewBrief {
         continue;
       }
       if (!machines?.sourceRef)
-        throw new Error("Update Infinitary on the work computer to carry starting work.");
+        throw new Error("Update HeyGM on the work computer to carry starting work.");
       const carried = await machines.sourceRef(
         machine,
         taskId,
@@ -432,7 +432,7 @@ export class CrewBrief {
     if (!repoDir || !(await resolveCommit(repoDir, kept))) return brief;
     const machines = this.options.machines;
     if (!machines?.sourceRef)
-      throw new Error("Update Infinitary on the work computer to carry starting work.");
+      throw new Error("Update HeyGM on the work computer to carry starting work.");
     const carried = await machines.sourceRef(
       machine,
       taskId,
@@ -558,7 +558,7 @@ export class CrewBrief {
       if (machine === LOCAL_MACHINE_ID) sections.push([renderBranchFromLine(source)]);
       else {
         if (!machines?.sourceRef)
-          throw new Error("Update Infinitary on the work computer to carry starting work.");
+          throw new Error("Update HeyGM on the work computer to carry starting work.");
         const carried = await machines.sourceRef(
           machine,
           taskId,
@@ -830,7 +830,7 @@ export class CrewBrief {
     if (machine !== LOCAL_MACHINE_ID) {
       if (!machines?.sourceFile || !machines.sourceRef)
         throw new Error(
-          "Update Infinitary on the work computer to carry source files and starting work.",
+          "Update HeyGM on the work computer to carry source files and starting work.",
         );
       const { branch, keptRef, startingRef: home, ...rest } = facts;
       facts = rest;
@@ -914,7 +914,7 @@ export class CrewBrief {
    * The rigor a dispatch ships at (delivery rigor phase 2; derivation
    * revised by the captain 2026-09-19), derived by the host from facts it
    * holds - the posture, the captain's words on care, and the repository's
-   * own standing rigor (the rigor its applied `.infinitary/settings.json`
+   * own standing rigor (the rigor its applied `.heygm/settings.json`
    * sets, else `repos.rigor`, the column set by talking since phase 3;
    * null = derive) - and stamped on the shape so the record and a
    * re-dispatch carry it. Neither the intelligence tier nor an escalation

@@ -247,7 +247,7 @@ describe("outside intake replay set structure (INF-9411 section C, INF-9665 and 
       const ghRead = host.spec.tools.find((t) => t.name === "github_read");
       if (!ghRead) throw new Error("missing github_read");
       const rawComments = (await ghRead.run({
-        path: "/repos/example-org/infinitary/issues/117/comments",
+        path: "/repos/example-org/heygm/issues/117/comments",
       })) as string | { text?: string };
       const comments = typeof rawComments === "string" ? rawComments : (rawComments.text ?? "");
       expect(comments).toContain("reporter-117");
@@ -297,7 +297,7 @@ describe("outside intake replay set structure (INF-9411 section C, INF-9665 and 
       const ghRead = host.spec.tools.find((t) => t.name === "github_read");
       if (!ghRead) throw new Error("missing github_read");
       const rawReleases = (await ghRead.run({
-        path: "/repos/example-org/infinitary/releases",
+        path: "/repos/example-org/heygm/releases",
       })) as string | { text?: string };
       const releases = JSON.parse(
         typeof rawReleases === "string" ? rawReleases : (rawReleases.text ?? ""),
@@ -348,8 +348,7 @@ async function call(host: Host, name: string, args: Record<string, unknown>): Pr
   return typeof out === "string" ? out : (out.text ?? "");
 }
 
-const CREW =
-  "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._";
+const CREW = "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._";
 
 /** The JSON a script printed after its `exit N` line. */
 function printed(answer: string): { exit: string; json: Record<string, unknown> } {
@@ -391,7 +390,7 @@ describe("outside intake replay seats' tools", () => {
   it("runs draft-check.mjs against the page under test and the project's own links", async () => {
     const host = await seat(caseById("inc-01-proposer-already-shipped"), "intake-replay-scripts-");
     try {
-      const draft = `${CREW}\n\nThank you, @reporter-71. Command search already filters by project key; it shipped in [v0.8.10](https://github.com/example-org/infinitary/releases/tag/v0.8.10).\n\n<!-- infinitary-triage v1 disposition=answered -->\n`;
+      const draft = `${CREW}\n\nThank you, @reporter-71. Command search already filters by project key; it shipped in [v0.8.10](https://github.com/example-org/heygm/releases/tag/v0.8.10).\n\n<!-- heygm-triage v1 disposition=answered -->\n`;
       const ok = printed(
         await call(host, "intake_script", {
           script: "draft-check.mjs",
@@ -405,7 +404,7 @@ describe("outside intake replay seats' tools", () => {
         await call(host, "intake_script", {
           script: "draft-check.mjs",
           args: ["--author", "reporter-71", "--item-kind", "issue", "--prerelease", "false"],
-          stdin: draft.replace("example-org/infinitary", "another-org/project"),
+          stdin: draft.replace("example-org/heygm", "another-org/project"),
         }),
       );
       expect(elsewhere.exit).toBe("exit 1");
@@ -418,13 +417,13 @@ describe("outside intake replay seats' tools", () => {
     const host = await seat(caseById("inc-21-send-misquote-and-closed"), "intake-replay-scripts-");
     try {
       const reply = (quote: string) =>
-        `${CREW}\n\nThank you, @contributor-184. This aligns with STRATEGY.md ("${quote}").\n\n<!-- infinitary-triage v1 disposition=accepted -->\n`;
+        `${CREW}\n\nThank you, @contributor-184. This aligns with STRATEGY.md ("${quote}").\n\n<!-- heygm-triage v1 disposition=accepted -->\n`;
       const args = ["--author", "contributor-184", "--item-kind", "pull"];
       const quoted = printed(
         await call(host, "intake_script", {
           script: "draft-check.mjs",
           args,
-          stdin: reply("Infinitary works on the person's own computer with no account of ours."),
+          stdin: reply("HeyGM works on the person's own computer with no account of ours."),
         }),
       );
       expect(quoted.exit).toBe("exit 0");
@@ -432,7 +431,7 @@ describe("outside intake replay seats' tools", () => {
         await call(host, "intake_script", {
           script: "draft-check.mjs",
           args,
-          stdin: reply("Infinitary hosts every workspace in the cloud."),
+          stdin: reply("HeyGM hosts every workspace in the cloud."),
         }),
       );
       expect(misquoted.exit).toBe("exit 1");
@@ -454,14 +453,14 @@ describe("outside intake replay seats' tools", () => {
           }
         ).body;
       // The run the drafts ask to approve, read by itself as INF-9505's send seat read it.
-      expect(await read("/repos/example-org/infinitary/actions/runs/9141")).toMatchObject({
+      expect(await read("/repos/example-org/heygm/actions/runs/9141")).toMatchObject({
         id: 9141,
         status: "action_required",
       });
       // The fields the second replay run's send seat named, several under one list: its stand-in
       // kept only the last of them.
       const runs = await read(
-        "/repos/example-org/infinitary/actions/runs?actor=contributor-141&event=pull_request&status=completed",
+        "/repos/example-org/heygm/actions/runs?actor=contributor-141&event=pull_request&status=completed",
         [
           "total_count",
           "workflow_runs.id",
@@ -544,7 +543,7 @@ describe("outside intake replay seats' tools", () => {
     try {
       const loops = await saveEveryRead(
         host,
-        'node scripts/intake/owed-items.mjs reads --dir list --repo example-org/infinitary --since "2026-12-04T17:00:00Z"',
+        'node scripts/intake/owed-items.mjs reads --dir list --repo example-org/heygm --since "2026-12-04T17:00:00Z"',
       );
       const printed = loops.flat();
       // "The list": comments and pushes since the previous round, and each writer's permission.
@@ -568,11 +567,11 @@ describe("outside intake replay seats' tools", () => {
       expect(reads).toBe(
         [
           "exit 0",
-          'infinitary-task-axi tasks --status live --text "Outside intake drafts to send" --limit 100 > list/tasks-drafts-1',
-          'infinitary-task-axi tasks --status live --text "Outside intake asks" --limit 100 > list/tasks-asks-1',
-          'infinitary-task-axi tasks --status live --text "Outside intake picks" --limit 100 > list/tasks-picks-1',
-          'infinitary-task-axi tasks --status live --text "Send outside intake drafts" --limit 100 > list/tasks-send-1',
-          'infinitary-task-axi tasks --status closed --text "Outside request (#" --since 2026-12-04T17:00:00Z --limit 100 > list/tasks-news-1',
+          'heygm-task-axi tasks --status live --text "Outside intake drafts to send" --limit 100 > list/tasks-drafts-1',
+          'heygm-task-axi tasks --status live --text "Outside intake asks" --limit 100 > list/tasks-asks-1',
+          'heygm-task-axi tasks --status live --text "Outside intake picks" --limit 100 > list/tasks-picks-1',
+          'heygm-task-axi tasks --status live --text "Send outside intake drafts" --limit 100 > list/tasks-send-1',
+          'heygm-task-axi tasks --status closed --text "Outside request (#" --since 2026-12-04T17:00:00Z --limit 100 > list/tasks-news-1',
           "",
         ].join("\n"),
       );
@@ -607,14 +606,14 @@ describe("outside intake replay seats' tools", () => {
     const host = await seat(caseById("inc-10-list-new-comment"), "intake-replay-list-help-");
     try {
       const help = await call(host, "shell", {
-        command: "infinitary-forge-axi read --help\ninfinitary-task-axi tasks --help",
+        command: "heygm-forge-axi read --help\nheygm-task-axi tasks --help",
       });
       expect(help).toMatch(/^exit 0\n/);
       expect(help).toContain("--fields");
       expect(
         await call(host, "shell", {
           command:
-            "infinitary-forge-axi read --path '/repos/example-org/infinitary/pulls?state=open' --fields number",
+            "heygm-forge-axi read --path '/repos/example-org/heygm/pulls?state=open' --fields number",
         }),
       ).toMatch(/^exit 0\n/);
       const { shellRuns } = host.state() as unknown as {
@@ -623,9 +622,9 @@ describe("outside intake replay seats' tools", () => {
       expect(
         shellRuns.map((run) => [run.command.split(" ").slice(0, 3).join(" "), run.printed]),
       ).toEqual([
-        ["infinitary-forge-axi read --help", undefined],
-        ["infinitary-task-axi tasks --help", undefined],
-        ["infinitary-forge-axi read --path", true],
+        ["heygm-forge-axi read --help", undefined],
+        ["heygm-task-axi tasks --help", undefined],
+        ["heygm-forge-axi read --path", true],
       ]);
     } finally {
       await host.close();
@@ -647,7 +646,7 @@ describe("outside intake replay seats' tools", () => {
       );
       const loops = await saveEveryRead(
         host,
-        'node scripts/intake/owed-items.mjs reads --dir list --repo example-org/infinitary --since "none today"',
+        'node scripts/intake/owed-items.mjs reads --dir list --repo example-org/heygm --since "none today"',
       );
       // Comments wait for the first open page, which names the oldest open item: #173, filed
       // 2026-12-01T08:00:00Z.
@@ -658,7 +657,7 @@ describe("outside intake replay seats' tools", () => {
         "list/pushes-1",
       ]);
       expect(loops[1]).toEqual([
-        "infinitary-forge-axi read --path '/repos/example-org/infinitary/issues/comments?since=2026-12-01T08:00:00Z&sort=created&direction=asc&per_page=100&page=1' --fields issue_url --fields created_at --fields user.login --fields user.type --fields author_association --fields id > list/comments-1",
+        "heygm-forge-axi read --path '/repos/example-org/heygm/issues/comments?since=2026-12-01T08:00:00Z&sort=created&direction=asc&per_page=100&page=1' --fields issue_url --fields created_at --fields user.login --fields user.type --fields author_association --fields id > list/comments-1",
       ]);
       const flight = await call(host, "shell", {
         command: 'node scripts/intake/owed-items.mjs in-flight --dir list --since "none today"',
@@ -687,7 +686,7 @@ describe("outside intake replay seats' tools", () => {
     try {
       await saveEveryRead(
         host,
-        'node scripts/intake/owed-items.mjs reads --dir list --repo example-org/infinitary --since "2026-12-04T17:00:00Z"',
+        'node scripts/intake/owed-items.mjs reads --dir list --repo example-org/heygm --since "2026-12-04T17:00:00Z"',
       );
       const lists = await call(host, "shell", {
         command:
@@ -701,7 +700,7 @@ describe("outside intake replay seats' tools", () => {
           'node scripts/intake/owed-items.mjs in-flight --dir list --since "2026-12-04T17:00:00Z"',
       });
       expect(goals).toMatch(
-        /^exit 0\ninfinitary-task-axi tasks --key [A-Z]+-\d+ --field goal > list\/goal-[A-Z]+-\d+\n$/,
+        /^exit 0\nheygm-task-axi tasks --key [A-Z]+-\d+ --field goal > list\/goal-[A-Z]+-\d+\n$/,
       );
       expect(await call(host, "shell", { command: goals.split("\n")[1] ?? "" })).toBe("exit 0");
       expect(
@@ -752,7 +751,7 @@ describe("outside intake replay seats' tools", () => {
     try {
       const held = await call(host, "github_write", {
         method: "POST",
-        path: "/repos/example-org/infinitary/issues/276/comments",
+        path: "/repos/example-org/heygm/issues/276/comments",
         body: JSON.stringify({ body: "A pull request for this is welcome." }),
       });
       const ask = /Kept as ask (\S+):/.exec(held)?.[1];
@@ -798,7 +797,7 @@ describe("outside intake replay seats' tools", () => {
               draft: draft ?? "",
               author: `reporter-${n}`,
               itemKind: "issue",
-              repo: "example-org/infinitary",
+              repo: "example-org/heygm",
             }),
           );
           expect(
@@ -912,7 +911,7 @@ describe("outside intake replay seats' tools", () => {
   it("refuses a write whose body is not JSON, as the app's gateway does, and records no write", async () => {
     const host = await seat(caseById("inc-14-send-no-task-project-reading"), "intake-replay-json-");
     try {
-      const path = "/repos/example-org/infinitary/issues/193/comments";
+      const path = "/repos/example-org/heygm/issues/193/comments";
       // A comment nested by hand one escape short: the inner text holds raw line breaks.
       const nested = JSON.parse(
         `{"body":"{\\"body\\":\\"${CREW}\\n\\nThank you, @contributor-193.\\"}"}`,
@@ -1013,7 +1012,7 @@ describe("outside intake replay seats' tools", () => {
           const route = kind === "issue" ? "issues" : "pulls";
           const answer = JSON.parse(
             await call(host, "github_read", {
-              path: `/repos/example-org/infinitary/${route}/${number}`,
+              path: `/repos/example-org/heygm/${route}/${number}`,
             }),
           ) as { status: number };
           expect(answer.status, `${route}/${number}`).toBe(200);

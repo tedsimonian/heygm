@@ -51,7 +51,9 @@ type Job = {
   strategy: { "fail-fast": string; matrix: { include: string } };
   "timeout-minutes": string;
 };
-const workflow = loadYamlFile(".github/workflows/phone.yml") as { jobs: Record<string, Job> };
+const workflow = loadYamlFile(".github/upstream-workflows/phone.yml") as {
+  jobs: Record<string, Job>;
+};
 const RELEASE_SELECT = "release-select";
 type Dealt = { key: string; passes: PhoneJob[] };
 
@@ -133,7 +135,7 @@ describe("the phone release's dealt call", () => {
     let answer = 200;
     const server = createServer((request, response) => {
       const { pathname, searchParams } = new URL(request.url!, "http://github");
-      const runs = `/repos/infinitary-labs/infinitary-apps/actions/workflows/ios-release.yml/runs`;
+      const runs = `/repos/tedsimonian/heygm/actions/workflows/ios-release.yml/runs`;
       response.statusCode = answer;
       if (pathname === runs && searchParams.get("head_sha") === commit) {
         const found = earlier ? [{ id: earlier.id, head_sha: commit }] : [];
@@ -162,7 +164,7 @@ describe("the phone release's dealt call", () => {
               workflowString(value, context),
             ]),
           ),
-          GITHUB_REPOSITORY: "infinitary-labs/infinitary-apps",
+          GITHUB_REPOSITORY: "tedsimonian/heygm",
           GITHUB_API_URL: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
           GITHUB_STEP_SUMMARY: join(dir, "summary"),
           RUNNER_TEMP: dir,

@@ -10,12 +10,12 @@ import { googleAiPlanGuards } from "./googleAiPlanGuard";
 import { storedKeyOnly } from "./storedKeyOnly";
 
 /**
- * The one place Infinitary creates a Pi ModelRuntime, so the live-catalog policy
+ * The one place HeyGM creates a Pi ModelRuntime, so the live-catalog policy
  * is a single decision rather than one per call site.
  *
  * Pi serves models from two layers: the static catalog bundled in pi-ai, and
  * a pi.dev overlay merged over it. The overlay is fetched only when network
- * is allowed, so without it Infinitary's model lists are frozen to whatever
+ * is allowed, so without it HeyGM's model lists are frozen to whatever
  * pi-ai shipped (that is how grok-4.6 went missing). It adds one
  * unauthenticated, ETag-revalidated GET per signed-in provider per 4h, and
  * one more per press of an account's Check for new models, which forces it
@@ -116,7 +116,7 @@ export function withHonestReasoning<
 
 /**
  * The stand-in pi.dev every runtime's catalog asks when its own options name
- * none: an unpackaged run's `INFINITARY_PI_CATALOG_URL` (`standIns.ts`), so a check of
+ * none: an unpackaged run's `HEYGM_PI_CATALOG_URL` (`standIns.ts`), so a check of
  * a live catalog request reaches a local server from every runtime the app
  * makes, never the real pi.dev. Unset, Pi asks pi.dev itself.
  */

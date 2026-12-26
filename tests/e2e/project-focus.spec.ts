@@ -64,7 +64,7 @@ import { pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
  */
 
 const PROJECTS = [
-  { repoId: "repo-inf", name: "infinitary", key: "INF" },
+  { repoId: "repo-inf", name: "heygm", key: "INF" },
   { repoId: "repo-web", name: "website", key: "WEB" },
   { repoId: "repo-lab", name: "quota-lab", key: "LAB" },
 ] as const;
@@ -77,7 +77,7 @@ const WORK = [
   { id: "lab-1", title: "Read the quota ledger again", repoId: "repo-lab" },
 ] as const;
 
-/** The tasks that wait on the captain: one in infinitary, one in quota-lab. */
+/** The tasks that wait on the captain: one in heygm, one in quota-lab. */
 const WAITS_ON = ["inf-1", "lab-1"] as const;
 
 /**
@@ -171,7 +171,7 @@ function seed(
             target: "the Mac mini",
             title: "Install the new version on the Mac mini",
             consequence: "Until then the Mac mini keeps the old version.",
-            instructions: ["Open Infinitary on the Mac mini."],
+            instructions: ["Open HeyGM on the Mac mini."],
             criterion: "The Mac mini reports the new version.",
             prerequisites: [],
             completion: { kind: "manual", label: "I installed it" },
@@ -247,12 +247,12 @@ const option = (page: Page, key: string): Locator =>
 
 test("the top bar's pill focuses the window on one project by keys, keeps it across a restart, and lets it go", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-project-focus-");
+  const userDataDir = scratchDir("heygm-project-focus-");
   seed(userDataDir);
   let launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
     let { app, page } = launched;
-    const board = () => page.evaluate(() => window.infinitary.tasks.board());
+    const board = () => page.evaluate(() => window.heygm.tasks.board());
     await expect.poll(async () => (await board()).tasks.length).toBe(WORK.length + WAITS_ON.length);
     const projectOf = new Map((await board()).projects.map((project) => [project.id, project.key]));
     const keysOf = async (key: string | null) =>
@@ -296,7 +296,7 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
       await expect(option(page, "INF")).toBeFocused();
       await page.keyboard.press("Enter");
       await expect(row(page)).toHaveCount(0);
-      await expect(pill(page)).toContainText("infinitary");
+      await expect(pill(page)).toContainText("heygm");
       await expect(pill(page)).toHaveAttribute("data-pf-focused", "");
       await expect.poll(() => listedKeys(page)).toEqual(infKeys);
       await expect(page.locator("[data-project-focus-elsewhere]")).toHaveText(elsewhereWords(1));
@@ -309,7 +309,7 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
       await launched.close();
       launched = await launchApp({ userDataDir, withMockProvider: true });
       ({ app, page } = launched);
-      await expect(pill(page)).toContainText("infinitary");
+      await expect(pill(page)).toContainText("heygm");
       await expandDock(page, "now");
       await expect.poll(() => listedKeys(page)).toEqual(infKeys);
     });
@@ -317,7 +317,7 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
     await test.step("a message from the main box names the focused project as the filter", async () => {
       expect(await filterLineFor(launched, "Fix the login bug")).toEqual(
         expect.stringMatching(
-          /^INF "infinitary" - the project filter at the top of the captain's window\./,
+          /^INF "heygm" - the project filter at the top of the captain's window\./,
         ),
       );
     });
@@ -342,29 +342,29 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
 
 test("under focus the stack holds other projects' cards back and Activity hides their lines, and letting focus go brings both back", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-project-focus-hold-");
+  const userDataDir = scratchDir("heygm-project-focus-hold-");
   seed(userDataDir);
   seedCards(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
     const { app, page } = launched;
     const openCards = () =>
-      page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.id));
+      page.evaluate(async () => (await window.heygm.cards.list()).map((card) => card.id));
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.tasks.board())).tasks.length)
+      .poll(async () => (await page.evaluate(() => window.heygm.tasks.board())).tasks.length)
       .toBe(WORK.length + WAITS_ON.length);
     await expect(pager(page, CARDS.length)).toBeVisible();
     await expandDock(page, "activity");
     await expect.poll(() => feedProjects(page)).toEqual(["INF", "LAB", "WEB"]);
 
-    await test.step("focusing on infinitary holds the other projects' cards back and hides their lines", async () => {
+    await test.step("focusing on heygm holds the other projects' cards back and hides their lines", async () => {
       await pressWindowKey(app, "p", ["meta", "shift"]);
       await expect(option(page, "all")).toBeFocused();
       await page.keyboard.press("ArrowRight");
       await expect(option(page, "INF")).toBeFocused();
       await page.keyboard.press("Enter");
       await expect(row(page)).toHaveCount(0);
-      // infinitary's card and the first mate's own stay; nothing was closed.
+      // heygm's card and the first mate's own stay; nothing was closed.
       await expect(pager(page, 2)).toBeVisible();
       await showCard(page, CARDS[0].title);
       await showCard(page, CARDS[3].title);
@@ -374,7 +374,7 @@ test("under focus the stack holds other projects' cards back and Activity hides 
 
     await test.step("a reply under the first mate's card carries the focused project as the filter", async () => {
       await showCard(page, CARDS[3].title);
-      const words = "Only the infinitary ones";
+      const words = "Only the heygm ones";
       expect(
         await filterLineFor(launched, words, async () => {
           await cardReply(page).field.fill(words);
@@ -382,7 +382,7 @@ test("under focus the stack holds other projects' cards back and Activity hides 
         }),
       ).toEqual(
         expect.stringMatching(
-          /^INF "infinitary" - the project filter at the top of the captain's window\./,
+          /^INF "heygm" - the project filter at the top of the captain's window\./,
         ),
       );
     });
@@ -391,11 +391,11 @@ test("under focus the stack holds other projects' cards back and Activity hides 
       const words = `${FEEDBACK_WORD} The retry probe stalls`;
       expect(
         await filterLineFor(launched, words, () =>
-          page.evaluate((text) => window.infinitary.task.steer("inf-2", text), words),
+          page.evaluate((text) => window.heygm.task.steer("inf-2", text), words),
         ),
       ).toEqual(
         expect.stringMatching(
-          /^INF "infinitary" - the project filter at the top of the captain's window\./,
+          /^INF "heygm" - the project filter at the top of the captain's window\./,
         ),
       );
     });
@@ -403,15 +403,15 @@ test("under focus the stack holds other projects' cards back and Activity hides 
     await test.step("a message from a paired phone says the phone's own focus, whatever the window picked", async () => {
       // INF-2820 piece 2, the captain's answer "messages: focus": a phone focused on a project names it; at All
       // projects it covers every project (INF-6860: "Every project: say it came from the phone, which shows them all").
-      const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+      const { link } = await page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
       const phone = await connectClient(
         await claimLink(link, { kind: "mac", name: "A phone", system: "ios" }),
       );
       try {
-        const infId = (await page.evaluate(() => window.infinitary.tasks.board())).projects.find(
+        const infId = (await page.evaluate(() => window.heygm.tasks.board())).projects.find(
           (project) => project.key === "INF",
         )?.id;
-        if (!infId) throw new Error("The board lists the infinitary project");
+        if (!infId) throw new Error("The board lists the heygm project");
         const focused = "What waits on me today? focused";
         expect(
           await filterLineFor(launched, focused, () =>
@@ -419,7 +419,7 @@ test("under focus the stack holds other projects' cards back and Activity hides 
           ),
         ).toEqual(
           expect.stringMatching(
-            /^INF "infinitary" - the project filter on the captain's phone, which they wrote from\./,
+            /^INF "heygm" - the project filter on the captain's phone, which they wrote from\./,
           ),
         );
         const all = "What waits on me today? all";
@@ -475,14 +475,14 @@ test("under focus the Conversation card and the strip keep to the focused projec
   // history, pending decisions, answered cards ... Selecting All projects
   // should restore the global view."
   test.setTimeout(240_000);
-  const userDataDir = scratchDir("infinitary-project-focus-conversation-");
+  const userDataDir = scratchDir("heygm-project-focus-conversation-");
   seed(userDataDir);
   seedCards(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
     const { app, page } = launched;
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.tasks.board())).tasks.length)
+      .poll(async () => (await page.evaluate(() => window.heygm.tasks.board())).tasks.length)
       .toBe(WORK.length + WAITS_ON.length);
     await expect(pager(page, CARDS.length)).toBeVisible();
     const [infCard, webCard, labCard, mateCard] = CARDS;
@@ -526,13 +526,13 @@ test("under focus the Conversation card and the strip keep to the focused projec
       await expect.poll(() => stripCards(page)).toEqual([labCard.id]);
     });
 
-    await test.step("focused on infinitary, the conversation and its Cards view hold only infinitary's cards and those about no task", async () => {
+    await test.step("focused on heygm, the conversation and its Cards view hold only heygm's cards and those about no task", async () => {
       await pressWindowKey(app, "p", ["meta", "shift"]);
       await expect(option(page, "all")).toBeFocused();
       await page.keyboard.press("ArrowRight");
       await expect(option(page, "INF")).toBeFocused();
       await page.keyboard.press("Enter");
-      await expect(pill(page)).toContainText("infinitary");
+      await expect(pill(page)).toContainText("heygm");
       // Each check stands alone, so one run says every surface that still shows another project.
       const soft = expect.configure({ soft: true });
       await openConversation();
@@ -571,12 +571,12 @@ test("with one project and an idle workspace the top bar shows no pill, and a wo
   // pill; the captain chose "while it has a task the Tasks panel lists, as
   // Scratch does".
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-project-focus-one-");
+  const userDataDir = scratchDir("heygm-project-focus-one-");
   seed(userDataDir, [PROJECTS[0]]);
   let launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
     let { app, page } = launched;
-    const board = () => page.evaluate(() => window.infinitary.tasks.board());
+    const board = () => page.evaluate(() => window.heygm.tasks.board());
     await expect.poll(async () => (await board()).tasks.length).toBe(3);
     // The app registered its own workspace, and the board says which it is.
     const workspace = (await board()).projects.find((p) => p.repo?.kind === "personal");
@@ -613,7 +613,7 @@ test("with one project and an idle workspace the top bar shows no pill, and a wo
 });
 
 /**
- * In infinitary: a crewmate waiting on its checks, one with nothing
+ * In heygm: a crewmate waiting on its checks, one with nothing
  * continuing, and one whose decision waits on the captain.
  */
 function seedSplit(userDataDir: string): void {
@@ -678,7 +678,7 @@ test("the pill and the collapsed Tasks summary count crew working now apart from
   // crewmate; the checks wait, banked cyan, and the crewmate with nothing
   // continuing count idle; the decision counts waiting on you.
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-project-focus-split-");
+  const userDataDir = scratchDir("heygm-project-focus-split-");
   seedSplit(userDataDir);
   const launched = await launchApp({
     userDataDir,
@@ -695,7 +695,7 @@ test("the pill and the collapsed Tasks summary count crew working now apart from
     await input.fill(`${SPAWN_PROMPT_MARKER} ${words}`);
     await pressKey(input, "Enter");
     const job = async () =>
-      (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find((task) =>
+      (await page.evaluate(() => window.heygm.tasks.board())).tasks.find((task) =>
         task.title.includes(WORK_POSTURE_MARKER),
       );
     await expect
@@ -766,7 +766,7 @@ test("the pill and the collapsed Tasks summary count crew working now apart from
 });
 
 /**
- * INF-12223, the captain's ask: "can panels in infinitary be associated with
+ * INF-12223, the captain's ask: "can panels in heygm be associated with
  * some projects, so when i use the project filter control at the top, only
  * related panels would show?" Settings → Panels sets Tasks to one project
  * with the projects picker, by keys; a focus on another project takes Tasks
@@ -776,7 +776,7 @@ test("the pill and the collapsed Tasks summary count crew working now apart from
  */
 test("a panel set to one project leaves its rail under a focus on another, says so in Settings, and comes back in place", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-panel-projects-");
+  const userDataDir = scratchDir("heygm-panel-projects-");
   seed(userDataDir);
   let launched = await launchApp({ userDataDir, withMockProvider: true });
   const tasksRow = (page: Page) => page.locator('[data-panels-settings] [data-panels-row="now"]');
@@ -790,7 +790,7 @@ test("a panel set to one project leaves its rail under a focus on another, says 
   };
   try {
     let { app, page } = launched;
-    const board = () => page.evaluate(() => window.infinitary.tasks.board());
+    const board = () => page.evaluate(() => window.heygm.tasks.board());
     await expect.poll(async () => (await board()).tasks.length).toBe(WORK.length + WAITS_ON.length);
     const webId = (await board()).projects.find((project) => project.key === "WEB")?.id;
     await expect(tasksPanel(page)).toBeVisible();
@@ -819,17 +819,16 @@ test("a panel set to one project leaves its rail under a focus on another, says 
       );
       await expect
         .poll(
-          async () =>
-            (await page.evaluate(() => window.infinitary.settings.getLayout())).panelProjects,
+          async () => (await page.evaluate(() => window.heygm.settings.getLayout())).panelProjects,
         )
         .toEqual({ now: [webId] });
       await page.keyboard.press("Escape");
       await expect(page.locator("[data-panels-settings]")).toHaveCount(0);
     });
 
-    await test.step("a focus on infinitary takes Tasks off its rail, still mounted, and its row says why", async () => {
+    await test.step("a focus on heygm takes Tasks off its rail, still mounted, and its row says why", async () => {
       await pick(page, "INF");
-      await expect(pill(page)).toContainText("infinitary");
+      await expect(pill(page)).toContainText("heygm");
       await expect(tasksPanel(page)).toHaveAttribute("data-side-panel-off-rail", "");
       await expect(tasksPanel(page)).toBeHidden();
       // A hidden page runs no animation frame, so it may never mark itself
@@ -838,7 +837,7 @@ test("a panel set to one project leaves its rail under a focus on another, says 
       await expect(page.locator('[data-side-panel="activity"]')).toBeVisible();
       await runFromSearch(app, page, "settings.panels");
       await expect(tasksRow(page)).toHaveAttribute("data-panels-state", "off-in-focus");
-      await expect(tasksRow(page)).toContainText(m.settingsPanelsOffIn({ project: "infinitary" }));
+      await expect(tasksRow(page)).toContainText(m.settingsPanelsOffIn({ project: "heygm" }));
       await page.keyboard.press("Escape");
       await expect(page.locator("[data-panels-settings]")).toHaveCount(0);
     });
@@ -861,7 +860,7 @@ test("a panel set to one project leaves its rail under a focus on another, says 
       await launched.close();
       launched = await launchApp({ userDataDir, withMockProvider: true });
       ({ app, page } = launched);
-      await expect(pill(page)).toContainText("infinitary");
+      await expect(pill(page)).toContainText("heygm");
       await expect(page.locator('[data-side-panel="activity"]')).toBeVisible();
       await expect(tasksPanel(page)).toHaveAttribute("data-side-panel-off-rail", "");
       await expect(tasksPanel(page)).toBeHidden();

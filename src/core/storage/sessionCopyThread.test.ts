@@ -83,7 +83,7 @@ const L3 = line({
         type: "tool_use",
         id: "toolu_02Calendar",
         name: "Bash",
-        input: { command: "infinitary-integrations-axi call google calendar_add" },
+        input: { command: "heygm-integrations-axi call google calendar_add" },
       },
     ],
   },
@@ -195,7 +195,7 @@ const read = (file: string) => (fs.existsSync(file) ? fs.readFileSync(file) : Bu
 describe("a copy pass, wherever the client's writes fall", () => {
   for (const [name, start] of Object.entries(STARTS)) {
     it(`leaves the copy a prefix of the client's file that the next pass completes: ${name}`, () => {
-      const dir = scratchDir("infinitary-copy-pass-");
+      const dir = scratchDir("heygm-copy-pass-");
       const quiet = prepared(dir, "quiet", start);
       const counted = steppedFs(new Map(), quiet, []);
       sessionCopierCore(counted).pass(quiet.source, quiet.target);
@@ -253,7 +253,7 @@ describe("passes handed to the copy thread", () => {
   const SEAT = "5b6c7d8e-9f0a-4b1c-9d2e-f5a6b7c8d9e0";
 
   it("runs the seat's waiting pass behind one crewmate's pass at most, and every crewmate's after it", async () => {
-    const dir = scratchDir("infinitary-copy-thread-");
+    const dir = scratchDir("heygm-copy-thread-");
     const crew = CREW.map(({ task, session }) => ({
       source: join(dir, "client", "projects", `-worktrees-${task}`, `${session}.jsonl`),
       target: join(dir, "crewmates", task, "sessions", `${session}.jsonl`),

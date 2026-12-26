@@ -186,7 +186,7 @@ async function placedTask(
   }));
   const sourceRef = vi.fn(
     async (_machine: string, task: string, _repo: string | null, source: string) =>
-      `refs/infinitary/sources/${task}-${source}`,
+      `refs/heygm/sources/${task}-${source}`,
   );
   const bringBranchHome = vi.fn(async (): Promise<string | undefined> => undefined);
   const machines = {
@@ -291,7 +291,7 @@ async function placedTask(
   // An origin makes the scratch project one a computer that runs work can take; no network call follows.
   execFileSync(
     "git",
-    ["-C", path, "remote", "add", "origin", "https://github.com/infinitary-labs/example.git"],
+    ["-C", path, "remote", "add", "origin", "https://github.com/tedsimonian/example.git"],
     { stdio: "ignore" },
   );
   const repo = (await h.repos.setup({ kind: "adopt", path, name: "example" })).repo;
@@ -497,7 +497,7 @@ describe("a task that branches from work kept here", () => {
     });
     h.tasks.close(old.id, { status: "dropped", reason: "discarded", actor: "captain" });
     h.tasks.placement.markWorkspaceRemoved(old.id);
-    const ref = `refs/infinitary/kept/${old.id}`;
+    const ref = `refs/heygm/kept/${old.id}`;
     h.tasks.note(old.id, "working copy removed; its work is saved", {
       news: false,
       data: { saved: { ref } },
@@ -512,7 +512,7 @@ describe("a task that branches from work kept here", () => {
     await tick();
     expect(h.sourceRef).toHaveBeenCalledExactlyOnceWith(MACHINE, fresh.id, h.repo.id, old.id, ref);
     const brief = h.crew.promptCalls[0];
-    expect(brief).toContain(`git reset --hard refs/infinitary/sources/${fresh.id}-${old.id}`);
+    expect(brief).toContain(`git reset --hard refs/heygm/sources/${fresh.id}-${old.id}`);
     expect(brief).toContain("never reset: stop and report");
   });
 
@@ -530,7 +530,7 @@ describe("a task that branches from work kept here", () => {
       source.id,
       "fm/task-source",
     );
-    const carried = `refs/infinitary/sources/${h.taskId}-${source.id}`;
+    const carried = `refs/heygm/sources/${h.taskId}-${source.id}`;
     expect(h.crew.promptCalls[0]).toContain(`git reset --hard ${carried}`);
   });
 

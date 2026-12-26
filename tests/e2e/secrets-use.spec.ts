@@ -69,7 +69,7 @@ test("a paired phone's switch in Devices enrolls its key only through the code c
         environment: "Personal",
       });
     });
-    const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const { link } = await page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
     const grant = await claimLink(link, { ...PAIRED_FROM_HERE, name: PHONE.label });
     phone = await connectClient(grant, { system: { system: "ios", chip: "arm64" } });
     const asked = async () =>
@@ -321,7 +321,7 @@ check_token
     await expect(reason).toContainText(secretFailureWords({ reason: "missing-beside" }));
     await expect(row).toContainText(SECRET_STATE_WORDS.completed);
     await expect(history).not.toContainText(printed);
-    const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+    const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
     if (evidence && test.info().repeatEachIndex === 0) {
       await regionShot(row, join(evidence, "use-history-failed-run-after.png"));
       await heroShot(app, page, {

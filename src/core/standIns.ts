@@ -95,7 +95,7 @@ export type StandIns = {
   user?: string;
   /** The loopback port of the throwaway SSH server every one of this computer's addresses answers with. */
   ownSshPort?: number;
-  /** The tap a computer of another system gets its Infinitary from. */
+  /** The tap a computer of another system gets its HeyGM from. */
   publishedTap?: string;
   /** The program that stands in for the captain's own SSH. */
   ssh?: string;
@@ -121,7 +121,7 @@ export type StandIns = {
   /** OpenCode Go's decision address (docs/decision-models.md). */
   openCodeGoDecisionsBaseUrl?: string;
   releaseNotesDir?: string;
-  /** Where card pushes to a phone are posted instead of Infinitary's relay (docs/phone-push.md). */
+  /** Where card pushes to a phone are posted instead of HeyGM's relay (docs/phone-push.md). */
   pushRelayUrl?: string;
   /** The share service and page a test serves, for cards shared as links (docs/card-links.md). */
   shareServiceUrl?: string;

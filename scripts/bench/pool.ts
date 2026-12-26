@@ -4,7 +4,7 @@
  * task images on Apple container.
  *
  * Benchmark tooling, never product code: nothing here is imported by `src/`
- * and nothing ships in the app. The pool lives in `INFINITARY_BENCH_DIR`
+ * and nothing ships in the app. The pool lives in `HEYGM_BENCH_DIR`
  * (default `<repo>/.bench`, git-ignored).
  */
 

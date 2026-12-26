@@ -59,7 +59,7 @@ async function stacked() {
   const repoId = seedProject(h.db, {
     id: "repo-meter",
     name: "meter",
-    path: scratchDir("infinitary-meter-"),
+    path: scratchDir("heygm-meter-"),
     origin: "https://github.com/acme/meter.git",
     delivery: "queue-pr",
   }).id;

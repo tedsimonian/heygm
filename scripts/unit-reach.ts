@@ -415,7 +415,7 @@ type TestFacts = {
   specifiers: string[];
   /** Every string the test writes out, and every `join` or `resolve` over string pieces alone. */
   literals: string[];
-  /** The leading text of each template that starts with a folder, such as `.github/workflows/`. */
+  /** The leading text of each template that starts with a folder, such as `.github/upstream-workflows/`. */
   folders: string[];
   /** Specifiers a quick text match finds, which the importer count reads. */
   named: string[];

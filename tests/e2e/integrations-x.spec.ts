@@ -55,7 +55,7 @@ test.afterEach(async () => {
  *   nothing of it; removing the row leaves the note that opens X's
  *   connected apps.
  * - Data: the stand-in X (`tests/helpers/xStandIn.ts`), reached in X's
- *   address's place through `INFINITARY_X_URL`, behind a sign-in that knows
+ *   address's place through `HEYGM_X_URL`, behind a sign-in that knows
  *   one Native App returning to the fixed address, its token address on
  *   another host.
  * - Completion signal: the row's account, actions and credits line, the
@@ -67,7 +67,7 @@ test.afterEach(async () => {
  * - Shared resources: the fixed return port, for the sign-in's few seconds.
  */
 test("X connects through the person's own app from its setup by keys, and its row tells credits and removal", async () => {
-  const userDataDir = scratchDir("infinitary-x-");
+  const userDataDir = scratchDir("heygm-x-");
   const clientId = "TjBxV2Y3ZkRrM2pMaHNKcWVYcGo6MTpjaQ";
   const x = await serveX({ id: clientId, redirect: mcpOwnAppReturn() });
   try {
@@ -75,7 +75,7 @@ test("X connects through the person's own app from its setup by keys, and its ro
       userDataDir,
       withMockProvider: true,
       scenarios: [xSearch],
-      env: { INFINITARY_X_URL: x.notes.url },
+      env: { HEYGM_X_URL: x.notes.url },
     });
     const { app, page } = launched;
     await app.evaluate(({ shell }) => {
@@ -147,7 +147,7 @@ test("X connects through the person's own app from its setup by keys, and its ro
       expect([...x.clients.keys()]).toEqual([clientId]);
       expect(x.lasting.size).toBe(1);
       expect(x.tokenHosts).toEqual([new URL(x.tokenAddress).host]);
-      const view = await page.evaluate(() => window.infinitary.integrations.list());
+      const view = await page.evaluate(() => window.heygm.integrations.list());
       const xRow = view.integrations.find((entry) => entry.id === "mcp-x");
       expect(xRow?.runs).toBe(X_MCP_ADDRESS);
       expect(xRow?.account).toBe("@standin_person");
@@ -165,16 +165,14 @@ test("X connects through the person's own app from its setup by keys, and its ro
     });
 
     await test.step("a search while X's credits are spent puts the credits line on the row", async () => {
-      await page.evaluate(() =>
-        window.infinitary.integrations.rule("mcp-x", "search_posts_all", true),
-      );
+      await page.evaluate(() => window.heygm.integrations.rule("mcp-x", "search_posts_all", true));
       x.notes.creditsGone = "tool";
       await leaveSettings(page);
       await askFirstmate(page, X_SEARCH_MARKER);
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.integrations.list())).integrations.find(
+            (await page.evaluate(() => window.heygm.integrations.list())).integrations.find(
               (entry) => entry.id === "mcp-x",
             )?.outOfCredits,
           { timeout: 60_000 },
@@ -224,7 +222,7 @@ test("X connects through the person's own app from its setup by keys, and its ro
 
     await test.step("the first mate's card for a second account opens the setup by its name, the kept app offered and nothing started", async () => {
       const value = { kind: "mcp", name: "X work", runs: X_MCP_ADDRESS };
-      const current = await page.evaluate(() => window.infinitary.integrations.list());
+      const current = await page.evaluate(() => window.heygm.integrations.list());
       const offer = offeredCard("integration-add", value, current);
       await leaveSettings(page);
       await askFirstmate(

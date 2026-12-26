@@ -29,7 +29,7 @@ describe.runIf(process.platform === "darwin")("a file a program has open as it i
    * once it was shared, each with that file.
    */
   async function shareWhile(before: (file: string) => void, after: (file: string) => void) {
-    const root = realpathSync(scratchDir("infinitary-sharing-"));
+    const root = realpathSync(scratchDir("heygm-sharing-"));
     const [clean, copy, scratch] = ["clean", "copy", "scratch"].map((name) => join(root, name)) as [
       string,
       string,
@@ -149,7 +149,7 @@ describe.runIf(process.platform === "darwin")("a file a program has open as it i
 // any disk, as a slow disk makes it take a while for every file.
 describe.runIf(process.platform === "darwin")("the metadata copy before a trade", () => {
   it("leaves the main thread free while it runs", async () => {
-    const root = realpathSync(scratchDir("infinitary-sharing-"));
+    const root = realpathSync(scratchDir("heygm-sharing-"));
     const [from, to] = [join(root, "from.bin"), join(root, "to.bin")];
     writeFileSync(from, BYTES);
     writeFileSync(to, BYTES);

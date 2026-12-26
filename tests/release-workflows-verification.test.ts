@@ -61,8 +61,8 @@ const MAC_UNIT_RUN =
   'set -o pipefail\nmac_tests="$(node scripts/mac-unit-tests.ts --live-catalog "$LIVE_CATALOG")"\npnpm test $mac_tests 2>&1 | tee "$RUNNER_TEMP/lane-tests.log"\n';
 
 describe("the signed channel workflow", () => {
-  const release = loadYamlFile(".github/workflows/release.yml") as Workflow;
-  const verify = loadYamlFile(".github/workflows/verify.yml") as Workflow;
+  const release = loadYamlFile(".github/upstream-workflows/release.yml") as Workflow;
+  const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as Workflow;
   const { jobOf, signingSteps, steps, step, lane, lanes } = signedChannel(release, verify);
 
   // INF-621: prove the full Mac job on a disposable runner without moving
@@ -98,9 +98,9 @@ describe("the signed channel workflow", () => {
   // swept batch's sweep is this full check, whose browser test group
   // installs the browser layer's Chromium and then runs every browser file.
   it("runs every browser file in the swept batch's check", () => {
-    const batch = loadYamlFile(".github/workflows/batch-checks.yml") as Workflow;
+    const batch = loadYamlFile(".github/upstream-workflows/batch-checks.yml") as Workflow;
     const sweep = jobOf(batch, "sweep");
-    expect(sweep.uses).toBe("./.github/workflows/verify.yml");
+    expect(sweep.uses).toBe("./.github/upstream-workflows/verify.yml");
     const groups = verifyLinuxTests((sweep.with ?? {}) as Record<string, unknown>);
     const steps = groups.find(({ name }) => name.includes("Browser tests"))?.steps ?? [];
     const chromium = steps.findIndex(({ uses }) =>
@@ -130,7 +130,7 @@ describe("the signed channel workflow", () => {
       "linux-tests-confirm",
     ]);
     expect(verify.jobs["linux-e2e"]).toMatchObject({
-      uses: "./.github/workflows/source-journeys.yml",
+      uses: "./.github/upstream-workflows/source-journeys.yml",
       with: { ref: "${{ inputs.ref || github.ref }}", suite: "full" },
     });
     // INF-2779 (the captain's three Mac jobs): native tests and the package,
@@ -152,14 +152,14 @@ describe("the signed channel workflow", () => {
       (entry) => entry.name === "Require main for destination releases and rehearsals",
     );
     expect(guard?.run).toBeTruthy();
-    for (const repository of ["infinitary-labs/infinitary", "infinitary-labs/infinitary-apps"]) {
+    for (const repository of ["tedsimonian/heygm", "tedsimonian/heygm"]) {
       for (const ref of ["refs/heads/main", "refs/heads/inf/rehearsal"]) {
         const allowed = workflowString(guard?.env?.ALLOWED ?? "", { github: { repository, ref } });
         const result = spawnSync("bash", ["-c", guard?.run ?? ""], {
           env: { ALLOWED: allowed },
           encoding: "utf8",
         });
-        const permitted = repository === "infinitary-labs/infinitary" || ref === "refs/heads/main";
+        const permitted = repository === "tedsimonian/heygm" || ref === "refs/heads/main";
         expect(result.status).toBe(permitted ? 0 : 1);
         if (!permitted)
           expect(result.stderr).toContain("Request this desktop release or rehearsal from main");
@@ -278,7 +278,7 @@ describe("the signed channel workflow", () => {
         resolve: {
           outputs: {
             verify_required: "true",
-            main_run: "https://github.com/infinitary-labs/infinitary/actions/runs/41657804530",
+            main_run: "https://github.com/tedsimonian/heygm/actions/runs/41657804530",
             main_journeys: "false",
           },
         },
@@ -288,12 +288,12 @@ describe("the signed channel workflow", () => {
       "linux-e2e, parallel and desktop (every journey)",
     );
     expect(workflowValue(summary.OMITTED ?? "", reused)).toBe(
-      "linux-checks and mac; inherited from rolling main https://github.com/infinitary-labs/infinitary/actions/runs/41657804530, not repeated here",
+      "linux-checks and mac; inherited from rolling main https://github.com/tedsimonian/heygm/actions/runs/41657804530, not repeated here",
     );
     // The captain on INF-2508: "Keep every journey in the batch, and let an
     // alpha reuse them". An alpha from a swept batch that ran every journey
     // runs no lane, and names the batch run it inherited them from.
-    const batchRun = "https://github.com/infinitary-labs/infinitary/actions/runs/41600000001";
+    const batchRun = "https://github.com/tedsimonian/heygm/actions/runs/41600000001";
     const swept = {
       needs: {
         resolve: {
@@ -332,8 +332,7 @@ describe("the signed channel workflow", () => {
       workflowValue(jobOf(verify, "linux-e2e").if ?? "", { inputs });
     const only = (inputs: Record<string, unknown>) =>
       workflowValue(
-        (lane.steps ?? []).find((candidate) => candidate.id === "e2e")?.env?.INFINITARY_E2E_TAG ??
-          "",
+        (lane.steps ?? []).find((candidate) => candidate.id === "e2e")?.env?.HEYGM_E2E_TAG ?? "",
         { inputs },
       );
     // A call's inputs, with verify.yml's own defaults for those it leaves out.
@@ -352,7 +351,7 @@ describe("the signed channel workflow", () => {
     expect(linuxJourneys(called({}))).toBe(true);
 
     // main.yml's call: no Linux journey, and on the Mac only the tagged tests beside every check.
-    const main = loadYamlFile(".github/workflows/main.yml") as Workflow;
+    const main = loadYamlFile(".github/upstream-workflows/main.yml") as Workflow;
     const mainCall =
       Object.values(main.jobs).find((job) => job.uses?.endsWith("verify.yml"))?.with ?? {};
     // A push main's sort sent to its full check names no lanes.
@@ -554,11 +553,14 @@ describe("the signed channel workflow", () => {
         steps: { install: { outcome: "success" } },
       });
     // Every call of verify.yml in the project's workflows, with what it passes.
-    const calls = readdirSync(join(root, ".github/workflows"))
+    const calls = readdirSync(join(root, ".github/upstream-workflows"))
       .filter((name) => name.endsWith(".yml"))
       .flatMap((name) =>
-        Object.entries(loadYamlFile(`.github/workflows/${name}`).jobs ?? {})
-          .filter(([, job]) => (job as { uses?: string }).uses === "./.github/workflows/verify.yml")
+        Object.entries(loadYamlFile(`.github/upstream-workflows/${name}`).jobs ?? {})
+          .filter(
+            ([, job]) =>
+              (job as { uses?: string }).uses === "./.github/upstream-workflows/verify.yml",
+          )
           .map(([id, job]) => ({
             call: `${name} ${id}`,
             inputs: ((job as { with?: Record<string, unknown> }).with ?? {}) as Record<
@@ -608,7 +610,7 @@ describe("the signed channel workflow", () => {
         outputs: { verify_required: "true", main_run, main_journeys: main_run ? "true" : "false" },
       },
     });
-    const batchRun = "https://github.com/infinitary-labs/infinitary/actions/runs/41600000001";
+    const batchRun = "https://github.com/tedsimonian/heygm/actions/runs/41600000001";
     const passed = { result: "success" };
     // An alpha skips the stable-only Play job above the phone check, so
     // success() is false for every job after it: the job names its own needs'
@@ -664,7 +666,7 @@ describe("the signed channel workflow", () => {
     // The batch's step itself: a failed probe leaves a warning and a summary
     // line and the step passes; a passed probe leaves neither.
     const step = (pnpmStatus: number) => {
-      const dir = scratchDir("infinitary-live-catalog-step-");
+      const dir = scratchDir("heygm-live-catalog-step-");
       writeFileSync(join(dir, "pnpm"), `#!/bin/sh\necho "pnpm $*"\nexit ${pnpmStatus}\n`, {
         mode: 0o755,
       });
@@ -992,7 +994,7 @@ describe("the signed channel workflow", () => {
       const batchRun = {
         id: 41600000001,
         run_attempt: 1,
-        path: ".github/workflows/batch.yml",
+        path: ".github/upstream-workflows/batch.yml",
         head_branch: "main",
         status: "completed",
         conclusion: "success",
@@ -1015,7 +1017,7 @@ describe("the signed channel workflow", () => {
       const mainRun = {
         id: 41657804530,
         run_attempt: 1,
-        path: ".github/workflows/main.yml",
+        path: ".github/upstream-workflows/main.yml",
         event: "push",
         head_branch: "main",
         head_sha: source,
@@ -1170,9 +1172,9 @@ describe("the signed channel workflow", () => {
 // ten groups now (INF-10880), so none of the run's six stands for one of
 // them: the alpha runs the whole serial lane.
 describe("an alpha from a push a batch partly covered", () => {
-  const release = loadYamlFile(".github/workflows/release.yml") as Workflow;
-  const verify = loadYamlFile(".github/workflows/verify.yml") as Workflow;
-  const journeys = loadYamlFile(".github/workflows/source-journeys.yml") as Workflow;
+  const release = loadYamlFile(".github/upstream-workflows/release.yml") as Workflow;
+  const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as Workflow;
+  const journeys = loadYamlFile(".github/upstream-workflows/source-journeys.yml") as Workflow;
   const { jobOf } = signedChannel(release, verify);
   const requested = (lanes: string[]) =>
     Object.fromEntries(
@@ -1186,8 +1188,8 @@ describe("an alpha from a push a batch partly covered", () => {
     jobs: (MainJob & { id: number })[];
     main: { sha: string; run_id: number };
   };
-  const repository = "infinitary-labs/infinitary-apps";
-  const repo = { owner: "infinitary-labs", repo: "infinitary-apps" };
+  const repository = "tedsimonian/heygm";
+  const repo = { owner: "tedsimonian", repo: "heygm-apps" };
   const source = recorded.main.sha;
   const mainUrl = `https://github.com/${repository}/actions/runs/${recorded.main.run_id}`;
   const pass = { result: "success" };
@@ -1222,7 +1224,7 @@ describe("an alpha from a push a batch partly covered", () => {
     const run = {
       id: recorded.main.run_id,
       run_attempt: 1,
-      path: ".github/workflows/main.yml",
+      path: ".github/upstream-workflows/main.yml",
       event: "push",
       head_branch: "main",
       head_sha: source,

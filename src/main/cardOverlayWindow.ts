@@ -75,7 +75,7 @@ export type CardOverlayWindowOptions = {
   absent: CardOverlayAbsence | null;
   isDev: boolean;
   devTools: boolean;
-  /** One line per open, for a timing check (`INFINITARY_OVERLAY_MARKS`). */
+  /** One line per open, for a timing check (`HEYGM_OVERLAY_MARKS`). */
   mark?: (line: string) => void;
 };
 
@@ -159,18 +159,18 @@ export function startCardOverlay(options: CardOverlayWindowOptions): CardOverlay
     // there the panel takes clicks only inside the boxes the page draws (`shape`).
     if (windows) win.setShape(overlayShape([], 1, win.getBounds()));
     else win.setIgnoreMouseEvents(true, { forward: true });
-    // A press on the card can make Infinitary the active app although the panel is nonactivating
+    // A press on the card can make HeyGM the active app although the panel is nonactivating
     // (seen on macOS 26), and the game then has no keys once the panel goes.
     let pressed = false;
     win.webContents.on("before-mouse-event", (_event, mouse) => {
       if (mouse.type === "mouseDown") pressed = true;
     });
-    // The app in front at the press, the game: hiding Infinitary instead would activate whichever
+    // The app in front at the press, the game: hiding HeyGM instead would activate whichever
     // app the system orders next, which after a Command-Tab is not the game.
     let behind: ReturnType<typeof frontApp> = Promise.resolve(null);
     // On Windows the window in front at the press, which the panel always takes the front from.
     let behindWindow: FrontWindow | null = null;
-    // A panel that lost the keys first went because the person moved to another app, Infinitary's
+    // A panel that lost the keys first went because the person moved to another app, HeyGM's
     // own window included, which keeps them. Each way out passes here once while the panel shows.
     const handBack = () => {
       if (win.isVisible() && win.isFocused()) {

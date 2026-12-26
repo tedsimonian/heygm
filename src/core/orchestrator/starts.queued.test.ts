@@ -1373,7 +1373,7 @@ describe("the task graph (R1)", () => {
     tasks.placement.markWorkspaceRemoved(old.id);
     tasks.note(old.id, "working copy removed; its work is saved", {
       news: false,
-      data: { saved: { ref: "refs/infinitary/kept/dropped-chart" } },
+      data: { saved: { ref: "refs/heygm/kept/dropped-chart" } },
     });
     const waiter = tasks.create({
       id: "waiter-chart",
@@ -1429,7 +1429,7 @@ describe("the task graph (R1)", () => {
     expect(tasks.graph.blockers(waiter.id).map((row) => row.id)).toEqual([fresh?.id]);
     expect(tasks.graph.blockers(closed.id).map((row) => row.id)).toEqual([old.id]);
     expect(crewmate.promptCalls[0]).toContain(`starts dropped work ${old.key}`);
-    expect(crewmate.promptCalls[0]).toContain("refs/infinitary/kept/dropped-chart");
+    expect(crewmate.promptCalls[0]).toContain("refs/heygm/kept/dropped-chart");
     expect(crewmate.promptCalls[0]).toContain("already on your branch");
     expect(crewmate.promptCalls[0]).not.toContain("not preloaded");
     expect(sessions.open).toHaveBeenCalledTimes(1);

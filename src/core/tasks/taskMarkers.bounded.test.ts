@@ -82,7 +82,7 @@ function byOrigin(a: { from?: string }, b: { from?: string }): number {
 
 function build() {
   const db = freshDatabase();
-  seedProject(db, { id: "infinitary", name: "Infinitary", path: "/fleet/infinitary", key: "INF" });
+  seedProject(db, { id: "heygm", name: "HeyGM", path: "/fleet/heygm", key: "INF" });
   const tasks = new TaskService({ db, strict: true });
   for (let g = 0; g < RECORDS; g++) {
     const r = record(g);
@@ -97,7 +97,7 @@ function build() {
       seedTask(tasks, {
         id: idOf(g, i),
         title: `Task ${g}.${i}`,
-        repoId: "infinitary",
+        repoId: "heygm",
         status: "queued",
         ...(named ? { shape: { kind: "implement", escalate_from: named } } : {}),
       });

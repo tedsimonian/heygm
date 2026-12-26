@@ -220,7 +220,7 @@ describe("the app as a view of another Mac", () => {
 
   it("starts as a view after joining, with no core, and Leave brings its own Firstmate back in place", async () => {
     const pro = await otherMac();
-    const dir = join(scratchDir("infinitary-shell-"), "joined");
+    const dir = join(scratchDir("heygm-shell-"), "joined");
     new JoinedHome(dir).join(
       await claimLink(await pro.link(), { kind: "view", name: "MacBook Air" }),
       Date.UTC(2026, 9, 3, 14, 6),
@@ -250,13 +250,13 @@ describe("the app as a view of another Mac", () => {
     const joins = vi.spyOn(restClock, "every");
     onTestFinished(() => joins.mockRestore());
     const pro = await otherMac();
-    const dir = join(scratchDir("infinitary-shell-"), "joined");
+    const dir = join(scratchDir("heygm-shell-"), "joined");
     new JoinedHome(dir).join(
       await claimLink(await pro.link(), { kind: "view", name: "MacBook Air" }),
       Date.UTC(2026, 9, 3, 14, 6),
     );
     // This computer's built-in Tailscale, off, over a stand-in of its helper.
-    const tailscaleDir = scratchDir("infinitary-shell-tailscale-");
+    const tailscaleDir = scratchDir("heygm-shell-tailscale-");
     const dialTailscale = createClientTailscaleDialer({
       userDataDir: tailscaleDir,
       binaryPath: writeTailscaleStandIn(tailscaleDir),
@@ -304,7 +304,7 @@ describe("the app as a view of another Mac", () => {
 
   it("returns to its own first launch, saying so, when the other Mac removes it", async () => {
     const pro = await otherMac();
-    const dir = join(scratchDir("infinitary-shell-"), "joined");
+    const dir = join(scratchDir("heygm-shell-"), "joined");
     const grant = await claimLink(await pro.link(), { kind: "view", name: "MacBook Air" });
     new JoinedHome(dir).join(grant, Date.now());
     const air = shell(dir);
@@ -321,7 +321,7 @@ describe("the app as a view of another Mac", () => {
   it("steps down for a takeover it hears as its first mate starts only once it holds it: the record goes aside and the first mate stops", async () => {
     const pro = await otherMac();
     const grant = await claimLink(await pro.link(), { kind: "view", name: "MacBook Air" });
-    const userData = scratchDir("infinitary-shell-home-");
+    const userData = scratchDir("heygm-shell-home-");
     writeFileSync(join(userData, "firstmate.db"), "the record");
     const air = shell();
     (air.own.core.paths as { userData?: string }).userData = userData;
@@ -735,7 +735,7 @@ describe("a quit while this computer's own first mate starts", () => {
 });
 
 describe("a Mac that controls another and runs its work", () => {
-  const workDir = () => join(scratchDir("infinitary-shell-work-"), "work");
+  const workDir = () => join(scratchDir("heygm-shell-work-"), "work");
   const sam = { name: "sam", uid: 501 };
 
   it("joins with a link for a Mac: controls it, and its work keeps the same grant and starts in the background", async () => {
@@ -834,13 +834,13 @@ describe("a Mac that controls another and runs its work", () => {
   });
 
   // INF-5468's plan, piece 2: a home from before the newer-work reason hears what it can read.
-  it("names work a newer Infinitary saved, and tells a home from before that reason only that its work is not reached", async () => {
+  it("names work a newer HeyGM saved, and tells a home from before that reason only that its work is not reached", async () => {
     const pro = await otherMac(
       { changes: CONTRACT_CHANGES.names.filter((name) => name !== "work-setup-newer-work") },
       { joinsFromAnotherMac: true },
     );
     const dataDir = workDir();
-    // The work folder holds a grant a newer Infinitary saved, on a record version this one does not know.
+    // The work folder holds a grant a newer HeyGM saved, on a record version this one does not know.
     mkdirSync(dataDir, { recursive: true });
     writeFileSync(join(dataDir, "home.json"), `${JSON.stringify({ version: 2 })}\n`);
     const background = vi.fn(async () => "running" as const);
@@ -864,7 +864,7 @@ describe("a Mac that controls another and runs its work", () => {
       name: "MacBook Air",
       user: sam,
     });
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("heygm-shell-"), "joined");
     new JoinedHome(joinedDir).join(grant, Date.UTC(2026, 9, 3, 14, 6));
     const background = vi.fn(async () => {
       lockFolder(dataDir);
@@ -889,7 +889,7 @@ describe("a Mac that controls another and runs its work", () => {
       name: "MacBook Air",
       user: sam,
     });
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("heygm-shell-"), "joined");
     new JoinedHome(joinedDir).join(grant, Date.UTC(2026, 9, 3, 14, 6));
     // Removed while its app was closed: its work cleaned its folder up, and
     // the window hears it the next time it dials.
@@ -911,7 +911,7 @@ describe("a Mac that controls another and runs its work", () => {
       user: sam,
     });
     new JoinedHome(dataDir).join(grant, Date.UTC(2026, 9, 3, 14, 6));
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("heygm-shell-"), "joined");
     const mini = shell(joinedDir, { dataDir });
     await mini.shell.start();
     // It opens straight as the home's view: no first mate of its own starts here.
@@ -943,7 +943,7 @@ describe("a Mac that controls another and runs its work", () => {
       window: true,
       user: sam,
     });
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("heygm-shell-"), "joined");
     new JoinedHome(joinedDir).join(held, Date.now());
     const dataDir = workDir();
     const works = await claimLink(await pro.link("mac"), {
@@ -1033,7 +1033,7 @@ describe("a Mac that controls another and runs its work", () => {
   it("does not follow along once something was done here, after a restart too", async () => {
     const pro = await otherMac({}, { joinsFromAnotherMac: true });
     const dataDir = workDir();
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("heygm-shell-"), "joined");
     const mini = shell(joinedDir, { dataDir });
     // The person saved a sign-in or a project here, though the first launch is still up: its core
     // answers the gate open with no turn yet, and without `untouched`.
@@ -1084,7 +1084,7 @@ describe("a Mac that controls another and runs its work", () => {
         user: sam,
       });
       new JoinedHome(dataDir).join(grant, Date.now());
-      const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+      const joinedDir = join(scratchDir("heygm-shell-"), "joined");
       mkdirSync(joinedDir, { recursive: true });
       // A note that cannot be read keeps nothing by itself.
       if (note === "broken") writeFileSync(join(joinedDir, "kept-own.json"), "{broken");
@@ -1120,7 +1120,7 @@ describe("a Mac that controls another and runs its work", () => {
     });
     const work = new JoinedHome(dataDir);
     work.join(grant, Date.now());
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("heygm-shell-"), "joined");
     mkdirSync(joinedDir, { recursive: true });
     new JoinedHome(joinedDir).keepOwn(grant.deviceId);
     const mini = shell(joinedDir, { dataDir });
@@ -1150,7 +1150,7 @@ describe("a Mac that controls another and runs its work", () => {
     });
     const work = new JoinedHome(dataDir);
     work.join(grant, Date.now());
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("heygm-shell-"), "joined");
     mkdirSync(joinedDir, { recursive: true });
     new JoinedHome(joinedDir).keepOwn(grant.deviceId);
     const list = new FirstMates(joinedDir);

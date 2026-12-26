@@ -71,8 +71,8 @@ function setup(afterMerge?: ChangePresentation["afterMerge"]) {
     path: "/fleet/dotfiles",
     key: "DOP",
   });
-  seedProject(db, { id: "infinitary", name: "Infinitary", path: "/fleet/infinitary", key: "INF" });
-  const app = tasks.projects.forRepo("infinitary") as ProjectRecord;
+  seedProject(db, { id: "heygm", name: "HeyGM", path: "/fleet/heygm", key: "INF" });
+  const app = tasks.projects.forRepo("heygm") as ProjectRecord;
   const origin = seedTask(tasks, {
     id: "dop29900",
     title: "Place the split Mac jobs",
@@ -84,7 +84,7 @@ function setup(afterMerge?: ChangePresentation["afterMerge"]) {
   const split = seedTask(tasks, {
     id: "inf27790",
     title: "Split the Mac check into three jobs",
-    repoId: "infinitary",
+    repoId: "heygm",
     status: "idle",
   });
   declare(tasks, origin, afterMerge);
@@ -361,7 +361,7 @@ describe("after-merge steps at the merge", () => {
     tasks.close(origin.id, { status: "done", reason: "merged", actor: "host" });
 
     const [filed] = continueTasks(tasks);
-    expect(filed).toMatchObject({ projectId: app.id, repoId: "infinitary", status: "open" });
+    expect(filed).toMatchObject({ projectId: app.id, repoId: "heygm", status: "open" });
     expect(filed?.key).toMatch(/^INF-/);
     expect(tasks.graph.listReady().map((row) => row.id)).not.toContain(filed?.id);
 
@@ -373,27 +373,27 @@ describe("after-merge steps at the merge", () => {
   // repositories names the one it works in, so nothing is guessed.
   it("files a step in the repository it names when its project holds several, and refuses one that names none", () => {
     const step = { ...DOP299_STEP[0], project: "INF" } as AfterMergeStep;
-    const { db, tasks, origin, app } = setup([{ ...step, repository: "infinitary-infra" }]);
+    const { db, tasks, origin, app } = setup([{ ...step, repository: "heygm-infra" }]);
     seedProject(db, {
-      id: "infinitary-infra",
-      name: "infinitary-infra",
-      path: "/fleet/infinitary-infra",
+      id: "heygm-infra",
+      name: "heygm-infra",
+      path: "/fleet/heygm-infra",
       project: app.id,
     });
     const refusal = (one: AfterMergeStep) => tasks.delivery.afterMergeRefusal(origin.id, [one]);
     expect(refusal(step)).toBe(
-      "afterMerge step 1 is filed in Infinitary, which holds several repositories (Infinitary, infinitary-infra): name the one it works in with repository.",
+      "afterMerge step 1 is filed in HeyGM, which holds several repositories (HeyGM, heygm-infra): name the one it works in with repository.",
     );
     expect(refusal({ ...step, repository: "website" })).toBe(
-      'afterMerge step 1 names no repository "website" in Infinitary; its repositories are Infinitary, infinitary-infra.',
+      'afterMerge step 1 names no repository "website" in HeyGM; its repositories are HeyGM, heygm-infra.',
     );
-    expect(refusal({ ...step, repository: "infinitary-infra" })).toBeUndefined();
+    expect(refusal({ ...step, repository: "heygm-infra" })).toBeUndefined();
     // In the origin's own project, the origin's repository, as before.
     expect(refusal(DOP299_STEP[0] as AfterMergeStep)).toBeUndefined();
 
     tasks.close(origin.id, { status: "done", reason: "merged", actor: "host" });
     const [filed] = continueTasks(tasks);
-    expect(filed).toMatchObject({ projectId: app.id, repoId: "infinitary-infra" });
+    expect(filed).toMatchObject({ projectId: app.id, repoId: "heygm-infra" });
     expect(filed?.key).toMatch(/^INF-/);
   });
 
@@ -636,11 +636,11 @@ describe("after-merge steps that hold the rest's waiters", () => {
     now?: () => number,
   ) {
     const tasks = new TaskService({ db: freshDatabase(), strict: true, ...(now ? { now } : {}) });
-    tasks.projects.ensureForRepo({ id: "infinitary", name: "Infinitary" }, "INF");
+    tasks.projects.ensureForRepo({ id: "heygm", name: "HeyGM" }, "INF");
     const slice = seedTask(tasks, {
       id: "inf11090",
       title: "Add the secrets settings and secret manager",
-      repoId: "infinitary",
+      repoId: "heygm",
       status: "idle",
       branch: "fm/task-inf11090",
     });
@@ -648,14 +648,14 @@ describe("after-merge steps that hold the rest's waiters", () => {
     const move = seedTask(tasks, {
       id: "inf07850",
       title: "Move integration secrets into the secret manager",
-      repoId: "infinitary",
+      repoId: "heygm",
       status: "idle",
     });
     // Waits for the settings alone, and should start at this merge.
     const cleanup = seedTask(tasks, {
       id: "inf16430",
       title: "Show the secrets settings in Settings",
-      repoId: "infinitary",
+      repoId: "heygm",
       status: "queued",
       startPolicy: "when-ready",
     });
@@ -708,7 +708,7 @@ describe("after-merge steps that hold the rest's waiters", () => {
     const storage = seedTask(tasks, {
       id: "inf16590",
       title: "Turn protected storage on",
-      repoId: "infinitary",
+      repoId: "heygm",
       status: "queued",
       startPolicy: "on-request",
     });
@@ -757,7 +757,7 @@ describe("after-merge steps that hold the rest's waiters", () => {
     const reporter = seedTask(tasks, {
       id: "inf07830",
       title: "Plan the secret manager",
-      repoId: "infinitary",
+      repoId: "heygm",
       status: "idle",
     });
     tasks.capture.openAsk({ id: "plan-ask", text: "Plan where integration secrets live." });
@@ -765,7 +765,7 @@ describe("after-merge steps that hold the rest's waiters", () => {
     const storage = seedTask(tasks, {
       id: "inf16590",
       title: "Turn protected storage on",
-      repoId: "infinitary",
+      repoId: "heygm",
       status: "queued",
       startPolicy: "on-request",
     });
@@ -799,14 +799,14 @@ describe("after-merge steps that hold the rest's waiters", () => {
     const storage = seedTask(tasks, {
       id: "inf16590",
       title: "Turn protected storage on",
-      repoId: "infinitary",
+      repoId: "heygm",
       status: "queued",
       startPolicy: "on-request",
     });
     const keychain = seedTask(tasks, {
       id: "inf17060",
       title: "Let the app reach the protected storage",
-      repoId: "infinitary",
+      repoId: "heygm",
       status: "idle",
     });
     tasks.capture.openAsk({
@@ -841,7 +841,7 @@ describe("after-merge steps that hold the rest's waiters", () => {
     const unrelated = seedTask(tasks, {
       id: "inf34330",
       title: "Sign the company build",
-      repoId: "infinitary",
+      repoId: "heygm",
       status: "queued",
       startPolicy: "on-request",
     });

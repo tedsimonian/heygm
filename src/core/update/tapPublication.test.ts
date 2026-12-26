@@ -31,7 +31,7 @@ import {
 } from "./updateChannels";
 
 const NOTICE =
-  "Infinitary is in private alpha: a pre-release build for a small group of early users, provided as is. Feedback is welcome.";
+  "HeyGM is in private alpha: a pre-release build for a small group of early users, provided as is. Feedback is welcome.";
 const SHA_A = "a".repeat(64);
 const SHA_B = "b".repeat(64);
 const COMMIT = "c".repeat(40);
@@ -45,7 +45,7 @@ function publication(
   return {
     channel,
     version,
-    assetName: `Infinitary-${version}-universal.zip`,
+    assetName: `HeyGM-${version}-universal.zip`,
     sha256: SHA_A,
     sourceCommit: COMMIT,
     ...overrides,
@@ -53,7 +53,7 @@ function publication(
 }
 
 function download(tag: string, version: string): string {
-  return `https://github.com/infinitary-labs/homebrew-tap/releases/download/${tag}/Infinitary-${version}-universal.zip`;
+  return `https://github.com/tedsimonian/homebrew-tap/releases/download/${tag}/HeyGM-${version}-universal.zip`;
 }
 
 /** What Homebrew reads from a rendered cask: the stanzas the tests care about. */
@@ -81,7 +81,7 @@ function readCask(cask: string) {
 describe("the channel casks", () => {
   const stable = renderCask(
     "stable",
-    { version: "0.1.25", sha256: SHA_A, downloadUrl: download("infinitary-v0.1.25", "0.1.25") },
+    { version: "0.1.25", sha256: SHA_A, downloadUrl: download("heygm-v0.1.25", "0.1.25") },
     NOTICE,
   );
   const alpha = renderCask(
@@ -89,47 +89,47 @@ describe("the channel casks", () => {
     {
       version: "0.1.26-alpha.43",
       sha256: SHA_B,
-      downloadUrl: download("infinitary-alpha-v0.1.26-alpha.43", "0.1.26-alpha.43"),
+      downloadUrl: download("heygm-alpha-v0.1.26-alpha.43", "0.1.26-alpha.43"),
     },
     NOTICE,
   );
 
   it("names each channel's cask and makes the two conflict", () => {
     expect(readCask(stable)).toMatchObject({
-      token: "infinitary",
+      token: "heygm",
       version: "0.1.25",
       sha256: SHA_A,
-      url: download("infinitary-v0.1.25", "0.1.25"),
-      conflicts: "infinitary@alpha",
+      url: download("heygm-v0.1.25", "0.1.25"),
+      conflicts: "heygm@alpha",
     });
     expect(readCask(alpha)).toMatchObject({
-      token: "infinitary@alpha",
+      token: "heygm@alpha",
       version: "0.1.26-alpha.43",
       sha256: SHA_B,
-      url: download("infinitary-alpha-v0.1.26-alpha.43", "0.1.26-alpha.43"),
-      conflicts: "infinitary",
+      url: download("heygm-alpha-v0.1.26-alpha.43", "0.1.26-alpha.43"),
+      conflicts: "heygm",
     });
     // Homebrew's audit wants the version interpolated into the URL.
     expect(stable).toContain(
-      'url "https://github.com/infinitary-labs/homebrew-tap/releases/download/infinitary-v#{version}/Infinitary-#{version}-universal.zip"',
+      'url "https://github.com/tedsimonian/homebrew-tap/releases/download/heygm-v#{version}/HeyGM-#{version}-universal.zip"',
     );
-    expect(caskPathFor("stable")).toBe("Casks/infinitary.rb");
-    expect(caskPathFor("alpha")).toBe("Casks/infinitary@alpha.rb");
+    expect(caskPathFor("stable")).toBe("Casks/heygm.rb");
+    expect(caskPathFor("alpha")).toBe("Casks/heygm@alpha.rb");
   });
 
   it("installs the same app, quits it before replacing it, and zaps only on request", () => {
     for (const cask of [stable, alpha]) {
-      expect(cask).toContain('app "Infinitary.app"');
+      expect(cask).toContain('app "HeyGM.app"');
       expect(readCask(cask).quit).toBe(BUNDLE_ID);
-      expect(cask).toContain('"~/Library/Application Support/infinitary",');
-      expect(cask).not.toContain("infinitary-dev");
+      expect(cask).toContain('"~/Library/Application Support/heygm",');
+      expect(cask).not.toContain("heygm-dev");
       // INF-643 captain-approved replacement: the real Homebrew consumer test executes
       // both hooks and verifies that the ownership receipt leaves quarantine and app bytes intact.
     }
   });
 
   it("writes its own channel's marker into the release data root after every install", () => {
-    expect(MARKER_HOME_PATH).toBe("Library/Application Support/infinitary/update-channel.json");
+    expect(MARKER_HOME_PATH).toBe("Library/Application Support/heygm/update-channel.json");
     expect(readCask(stable)).toMatchObject({
       markerPath: MARKER_HOME_PATH,
       marker: { schemaVersion: 1, channel: "stable" },
@@ -150,14 +150,14 @@ describe("the channel casks", () => {
       {
         version: "0.1.25",
         sha256: SHA_A,
-        downloadUrl: download("infinitary-v0.1.25", "0.1.25"),
+        downloadUrl: download("heygm-v0.1.25", "0.1.25"),
       },
       NOTICE,
     );
     expect(readCask(handed)).toMatchObject({
-      token: "infinitary@alpha",
+      token: "heygm@alpha",
       version: "0.1.25",
-      url: download("infinitary-v0.1.25", "0.1.25"),
+      url: download("heygm-v0.1.25", "0.1.25"),
       marker: { schemaVersion: 1, channel: "alpha" },
     });
   });
@@ -175,12 +175,8 @@ describe("the channel casks", () => {
         "--zap",
       );
     }
-    expect(readCask(alpha).caveats).toContain(
-      "  brew install --cask infinitary-labs/tap/infinitary",
-    );
-    expect(readCask(stable).caveats).toContain(
-      "  brew install --cask infinitary-labs/tap/infinitary@alpha",
-    );
+    expect(readCask(alpha).caveats).toContain("  brew install --cask tedsimonian/tap/heygm");
+    expect(readCask(stable).caveats).toContain("  brew install --cask tedsimonian/tap/heygm@alpha");
   });
 
   it("refuses a version the channel does not carry, a malformed checksum and any other download", () => {
@@ -188,7 +184,7 @@ describe("the channel casks", () => {
       (channel: "stable" | "alpha", version: string, downloadUrl: string, sha256 = SHA_A) =>
       () =>
         renderCask(channel, { version, sha256, downloadUrl }, NOTICE);
-    const alphaUrl = download("infinitary-alpha-v0.1.26-alpha.43", "0.1.26-alpha.43");
+    const alphaUrl = download("heygm-alpha-v0.1.26-alpha.43", "0.1.26-alpha.43");
     expect(refused("stable", "0.1.26-alpha.43", alphaUrl)).toThrow(/not a stable version/);
     // Neither channel carries anything but X.Y.Z or X.Y.Z-alpha.N.
     for (const version of [
@@ -200,41 +196,37 @@ describe("the channel casks", () => {
       "0.1.25+b1",
     ]) {
       for (const channel of ["stable", "alpha"] as const) {
-        expect(refused(channel, version, download(`infinitary-v${version}`, version))).toThrow(
+        expect(refused(channel, version, download(`heygm-v${version}`, version))).toThrow(
           TapPublicationRefusal,
         );
       }
     }
     for (const sha256 of ["abc123", SHA_A.toUpperCase(), `${SHA_A}0`, "g".repeat(64)]) {
-      expect(refused("stable", "0.1.25", download("infinitary-v0.1.25", "0.1.25"), sha256)).toThrow(
+      expect(refused("stable", "0.1.25", download("heygm-v0.1.25", "0.1.25"), sha256)).toThrow(
         /sha256/,
       );
     }
     for (const url of [
       // The private product repository.
-      "https://github.com/infinitary-labs/infinitary/releases/download/v0.1.25/Infinitary-0.1.25-universal.zip",
+      "https://github.com/tedsimonian/heygm/releases/download/v0.1.25/HeyGM-0.1.25-universal.zip",
       // A foreign host, even with the tap's path.
-      "https://example.com/infinitary-labs/homebrew-tap/releases/download/infinitary-v0.1.25/Infinitary-0.1.25-universal.zip",
-      "http://github.com/infinitary-labs/homebrew-tap/releases/download/infinitary-v0.1.25/Infinitary-0.1.25-universal.zip",
+      "https://example.com/tedsimonian/homebrew-tap/releases/download/heygm-v0.1.25/HeyGM-0.1.25-universal.zip",
+      "http://github.com/tedsimonian/homebrew-tap/releases/download/heygm-v0.1.25/HeyGM-0.1.25-universal.zip",
       // The tap, but not this app's release of this version.
-      "https://github.com/infinitary-labs/homebrew-tap/archive/infinitary-v0.1.25.zip",
+      "https://github.com/tedsimonian/homebrew-tap/archive/heygm-v0.1.25.zip",
       download("v0.1.25", "0.1.25"),
       download("other-tool-v0.1.25", "0.1.25"),
-      download("infinitary-v0.1.24", "0.1.25"),
-      download("infinitary-alpha-v0.1.25", "0.1.25"),
+      download("heygm-v0.1.24", "0.1.25"),
+      download("heygm-alpha-v0.1.25", "0.1.25"),
       // Not a zip asset, or a path that leaves the release.
-      "https://github.com/infinitary-labs/homebrew-tap/releases/download/infinitary-v0.1.25/Infinitary-0.1.25-universal.dmg",
-      "https://github.com/infinitary-labs/homebrew-tap/releases/download/infinitary-v0.1.25/../other/x.zip",
+      "https://github.com/tedsimonian/homebrew-tap/releases/download/heygm-v0.1.25/HeyGM-0.1.25-universal.dmg",
+      "https://github.com/tedsimonian/homebrew-tap/releases/download/heygm-v0.1.25/../other/x.zip",
     ]) {
       expect(refused("stable", "0.1.25", url), url).toThrow(/public release asset/);
       expect(refused("alpha", "0.1.25", url), url).toThrow(/public release asset/);
     }
     expect(
-      refused(
-        "alpha",
-        "0.1.26-alpha.43",
-        download("infinitary-v0.1.26-alpha.43", "0.1.26-alpha.43"),
-      ),
+      refused("alpha", "0.1.26-alpha.43", download("heygm-v0.1.26-alpha.43", "0.1.26-alpha.43")),
     ).toThrow(/public release asset/);
   });
 });
@@ -260,7 +252,7 @@ describe("the update targets writer", () => {
     expect(targets.targets.stable).toEqual(first.targets.stable);
     expect(targets.targets.alpha?.version).toBe("0.1.26-alpha.43");
     expect(targets.targets.alpha?.releaseUrl).toBe(
-      "https://github.com/infinitary-labs/homebrew-tap/releases/tag/infinitary-alpha-v0.1.26-alpha.43",
+      "https://github.com/tedsimonian/homebrew-tap/releases/tag/heygm-alpha-v0.1.26-alpha.43",
     );
     expect(notes).toEqual(["alpha moves to 0.1.26-alpha.43", "stable stays at 0.1.25"]);
   });
@@ -314,7 +306,7 @@ describe("the update targets writer", () => {
     for (const conflicting of [
       publication("stable", "0.1.25", { sha256: SHA_B }),
       publication("stable", "0.1.25", { sourceCommit: OTHER_COMMIT }),
-      publication("stable", "0.1.25", { assetName: "Infinitary-universal.zip" }),
+      publication("stable", "0.1.25", { assetName: "HeyGM-universal.zip" }),
     ]) {
       expect(() => advance(first, conflicting)).toThrow(/a published version's bytes never change/);
     }
@@ -367,7 +359,7 @@ describe("the update targets writer", () => {
       },
     ]) {
       expect(() => advanceUpdateTargets(current, publication("stable", "0.1.26"))).toThrow(
-        /infinitary-updates.json is invalid/,
+        /heygm-updates.json is invalid/,
       );
     }
   });
@@ -424,11 +416,11 @@ describe("the tap files of one publication", () => {
   it("writes the targets file and the cask of every channel that moved, carrying exactly its target", () => {
     const first = tapFilesFor(undefined, publication("stable", "0.1.25"), NOTICE);
     expect(Object.keys(first.files).sort()).toEqual([
-      "Casks/infinitary.rb",
-      "Casks/infinitary@alpha.rb",
-      "infinitary-updates.json",
+      "Casks/heygm.rb",
+      "Casks/heygm@alpha.rb",
+      "heygm-updates.json",
     ]);
-    const targets = parseUpdateTargets(JSON.parse(first.files["infinitary-updates.json"] ?? ""));
+    const targets = parseUpdateTargets(JSON.parse(first.files["heygm-updates.json"] ?? ""));
     expect(targets).toEqual(first.targets);
     for (const channel of ["stable", "alpha"] as const) {
       const cask = readCask(first.files[caskPathFor(channel)] ?? "");
@@ -442,20 +434,15 @@ describe("the tap files of one publication", () => {
     }
 
     const alpha = tapFilesFor(first.targets, publication("alpha", "0.1.26-alpha.43"), NOTICE);
-    expect(Object.keys(alpha.files).sort()).toEqual([
-      "Casks/infinitary@alpha.rb",
-      "infinitary-updates.json",
-    ]);
-    expect(readCask(alpha.files["Casks/infinitary@alpha.rb"] ?? "").version).toBe(
-      "0.1.26-alpha.43",
-    );
+    expect(Object.keys(alpha.files).sort()).toEqual(["Casks/heygm@alpha.rb", "heygm-updates.json"]);
+    expect(readCask(alpha.files["Casks/heygm@alpha.rb"] ?? "").version).toBe("0.1.26-alpha.43");
 
     expect(
       tapFilesFor(alpha.targets, publication("alpha", "0.1.26-alpha.43"), NOTICE).files,
     ).toEqual({});
   });
 
-  // INF-42: Infinitary's tap carries no stable cask from its first alpha
+  // INF-42: HeyGM's tap carries no stable cask from its first alpha
   // (rename step 12) until its first stable (step 14), so until then no
   // caveat may tell a person to uninstall the alpha for a stable cask.
   it("names in every cask's caveats only a cask the tap carries, and the other channel once it does", () => {
@@ -510,7 +497,7 @@ describe("the transition from the single stable cask", () => {
       {
         version: "0.1.24",
         sha256: SHA_A,
-        downloadUrl: download("infinitary-v0.1.24", "0.1.24"),
+        downloadUrl: download("heygm-v0.1.24", "0.1.24"),
       },
       NOTICE,
     );
@@ -577,10 +564,7 @@ describe("republishing the casks", () => {
       "stable cask republished at 0.1.25",
       "alpha cask republished at 0.1.26-alpha.43",
     ]);
-    expect(Object.keys(result.files).sort()).toEqual([
-      "Casks/infinitary.rb",
-      "Casks/infinitary@alpha.rb",
-    ]);
+    expect(Object.keys(result.files).sort()).toEqual(["Casks/heygm.rb", "Casks/heygm@alpha.rb"]);
     for (const channel of ["stable", "alpha"] as const) {
       const target = parseUpdateTargets(current)?.targets[channel];
       const cask = result.files[caskPathFor(channel)] ?? "";
@@ -626,13 +610,13 @@ describe("republishing the casks", () => {
 
   it("carries a reviewed notice to both casks at their targets", () => {
     const current = tapAfter(publication("stable", "0.1.25"));
-    const notice = "Infinitary is in private alpha. A changed notice reaches both casks.";
+    const notice = "HeyGM is in private alpha. A changed notice reaches both casks.";
     const result = republishCasks(current, casksFor(current), notice);
     expect(result.changed).toEqual(["stable", "alpha"]);
     for (const channel of ["stable", "alpha"] as const) {
       const cask = readCask(result.files[caskPathFor(channel)] ?? "");
       expect(cask.caveats.slice(0, 2)).toEqual([
-        "Infinitary is in private alpha. A changed notice reaches both casks.",
+        "HeyGM is in private alpha. A changed notice reaches both casks.",
         "",
       ]);
       expect(cask.version).toBe("0.1.25");
@@ -653,29 +637,29 @@ describe("republishing the casks", () => {
         {
           version: "0.1.24",
           sha256: SHA_A,
-          downloadUrl: download("infinitary-v0.1.24", "0.1.24"),
+          downloadUrl: download("heygm-v0.1.24", "0.1.24"),
         },
         NOTICE,
       ),
-      /the infinitary cask installs 0\.1\.24 from .*, not stable's target 0\.1\.25; republishing never changes what a cask installs/,
+      /the heygm cask installs 0\.1\.24 from .*, not stable's target 0\.1\.25; republishing never changes what a cask installs/,
     );
     refused(
       stable.replace(SHA_A, SHA_B),
       new RegExp(`installs 0\\.1\\.25 from .* \\(${SHA_B}\\), not stable's target`),
     );
     refused(
-      stable.replace("/releases/download/infinitary-v", "/releases/download/other-tool-v"),
+      stable.replace("/releases/download/heygm-v", "/releases/download/other-tool-v"),
       /installs 0\.1\.25 from .*other-tool-v0\.1\.25.*, not stable's target 0\.1\.25/,
     );
-    refused('cask "infinitary" do\nend\n', /installs something unreadable, not stable's target/);
+    refused('cask "heygm" do\nend\n', /installs something unreadable, not stable's target/);
 
     // A target with no cask, or a cask with no target, is not a tap it knows.
     expect(() => republishCasks(current, { alpha: casks.alpha ?? "" }, NOTICE)).toThrow(
-      /names a stable target but carries no infinitary cask/,
+      /names a stable target but carries no heygm cask/,
     );
     const alphaOnly = tapAfter(publication("alpha", "0.1.25-alpha.3"));
     expect(() => republishCasks(alphaOnly, { ...casksFor(alphaOnly), stable }, NOTICE)).toThrow(
-      /carries the infinitary cask but names no stable target/,
+      /carries the heygm cask but names no stable target/,
     );
     expect(republishCasks(alphaOnly, casksFor(alphaOnly), NOTICE).notes).toEqual([
       "stable has no target and no cask",
@@ -683,7 +667,7 @@ describe("republishing the casks", () => {
     ]);
 
     expect(() => republishCasks(undefined, casks, NOTICE)).toThrow(
-      /the tap has no infinitary-updates.json; only a publication writes the first one/,
+      /the tap has no heygm-updates.json; only a publication writes the first one/,
     );
     expect(() =>
       republishCasks({ schemaVersion: 1, targets: { beta: {} } }, casks, NOTICE),
@@ -703,7 +687,7 @@ describe("activating the alpha channel", () => {
   it("refuses a live alpha until a protected stable is stable's target", () => {
     expect(LAST_UNPROTECTED_STABLE).toBe("0.1.24");
     expect(alphaActivationProblem(undefined)).toMatch(
-      /no infinitary-updates.json yet; a protected stable \(newer than 0.1.24\) has to be published first/,
+      /no heygm-updates.json yet; a protected stable \(newer than 0.1.24\) has to be published first/,
     );
     expect(alphaActivationProblem(targetsAfter(publication("alpha", "0.1.25-alpha.3")))).toMatch(
       /names no stable target/,
@@ -720,10 +704,10 @@ describe("activating the alpha channel", () => {
     ).toBeNull();
   });
 
-  // Infinitary's own tap starts empty after Firstmate 3000's stables (the
-  // Infinitary rename, FI3-1780 steps 7 and 12): the record of past releases
+  // HeyGM's own tap starts empty after Firstmate 3000's stables (the
+  // HeyGM rename, FI3-1780 steps 7 and 12): the record of past releases
   // names the protected stable every stable the tap will carry numbers above.
-  it("lets Infinitary's first alpha publish when the archived stable is protected", () => {
+  it("lets HeyGM's first alpha publish when the archived stable is protected", () => {
     expect(alphaActivationProblem(undefined, { archivedStable: "0.4.1" })).toBeNull();
     expect(
       alphaActivationProblem(targetsAfter(publication("alpha", "0.4.2-alpha.1")), {
@@ -731,18 +715,18 @@ describe("activating the alpha channel", () => {
       }),
     ).toBeNull();
     expect(alphaActivationProblem(undefined, { archivedStable: "0.1.24" })).toMatch(
-      /no infinitary-updates.json yet/,
+      /no heygm-updates.json yet/,
     );
   });
 });
 
 // The old-cask switch (FI3-1780 step 10, FI3-1729): Firstmate 3000's casks,
-// under their own tokens on their own tap, install Infinitary for the people
-// who installed Firstmate 3000, and their marker says so, so Infinitary's
+// under their own tokens on their own tap, install HeyGM for the people
+// who installed Firstmate 3000, and their marker says so, so HeyGM's
 // update notice keeps naming the command those people use.
 describe("Firstmate 3000's casks after the old-cask switch", () => {
   const oldDownload = (tag: string, version: string) =>
-    `https://github.com/kunchenguid/homebrew-tap/releases/download/${tag}/Infinitary-${version}-universal.zip`;
+    `https://github.com/kunchenguid/homebrew-tap/releases/download/${tag}/HeyGM-${version}-universal.zip`;
   const switched = renderCask(
     "alpha",
     {
@@ -754,7 +738,7 @@ describe("Firstmate 3000's casks after the old-cask switch", () => {
     FIRSTMATE_TAP,
   );
 
-  it("installs Infinitary under the old token and says it came through the old cask", () => {
+  it("installs HeyGM under the old token and says it came through the old cask", () => {
     expect(readCask(switched)).toMatchObject({
       token: "firstmate-3000@alpha",
       version: "0.4.2-alpha.3",
@@ -763,21 +747,21 @@ describe("Firstmate 3000's casks after the old-cask switch", () => {
       markerPath: MARKER_HOME_PATH,
       marker: { schemaVersion: 1, channel: "alpha", cameThroughOldCask: true },
     });
-    expect(switched).toContain('app "Infinitary.app"');
+    expect(switched).toContain('app "HeyGM.app"');
     expect(caskPathFor("alpha", FIRSTMATE_TAP)).toBe("Casks/firstmate-3000@alpha.rb");
     expect(readCask(switched).caveats).toContain(
       "  brew install --cask kunchenguid/tap/firstmate-3000",
     );
   });
 
-  it("refuses a download from Infinitary's own tap under the old cask", () => {
+  it("refuses a download from HeyGM's own tap under the old cask", () => {
     expect(() =>
       renderCask(
         "alpha",
         {
           version: "0.4.2-alpha.3",
           sha256: SHA_A,
-          downloadUrl: download("infinitary-alpha-v0.4.2-alpha.3", "0.4.2-alpha.3"),
+          downloadUrl: download("heygm-alpha-v0.4.2-alpha.3", "0.4.2-alpha.3"),
         },
         NOTICE,
         FIRSTMATE_TAP,
@@ -819,20 +803,20 @@ describe("Firstmate 3000's casks after the old-cask switch", () => {
       sha256: SHA_A,
       sourceCommit: COMMIT,
     });
-    // Infinitary's own reader refuses that file: it names the old tap's releases.
+    // HeyGM's own reader refuses that file: it names the old tap's releases.
     expect(
       parseUpdateTargets(JSON.parse(result.files["firstmate-3000-updates.json"] ?? "")),
     ).toBeNull();
   });
 
-  // INF-9050 part arm64-publish: infinitary-builds.json carries linux -> arm64
+  // INF-9050 part arm64-publish: heygm-builds.json carries linux -> arm64
   // beside linux -> x64 and enforces channel-neutral byte agreement on both chips.
-  it("writes linux x64 and arm64 builds into infinitary-builds.json and enforces arm64 channel agreement", () => {
+  it("writes linux x64 and arm64 builds into heygm-builds.json and enforces arm64 channel agreement", () => {
     const version = "0.8.15";
-    const x64Deb = { asset: `infinitary-${version}-linux-amd64.deb`, sha256: SHA_A };
-    const arm64Deb = { asset: `infinitary-${version}-linux-arm64.deb`, sha256: SHA_B };
-    const arm64Rpm = { asset: `infinitary-${version}-linux-aarch64.rpm`, sha256: SHA_B };
-    const arm64AppImage = { asset: `infinitary-${version}-linux-arm64.AppImage`, sha256: SHA_B };
+    const x64Deb = { asset: `heygm-${version}-linux-amd64.deb`, sha256: SHA_A };
+    const arm64Deb = { asset: `heygm-${version}-linux-arm64.deb`, sha256: SHA_B };
+    const arm64Rpm = { asset: `heygm-${version}-linux-aarch64.rpm`, sha256: SHA_B };
+    const arm64AppImage = { asset: `heygm-${version}-linux-arm64.AppImage`, sha256: SHA_B };
     const linuxChannel = {
       x64: { deb: x64Deb },
       arm64: { deb: arm64Deb, rpm: arm64Rpm, appimage: arm64AppImage },

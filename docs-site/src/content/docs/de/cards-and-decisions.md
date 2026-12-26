@@ -111,7 +111,7 @@ Eine Antwort unter einer Karte, die erscheint, während dein erster Offizier aus
 - Schreib hinein und drück auf eine Möglichkeit, um deine Worte mit dieser Wahl zu senden.
 
 Eine Antwort geht an den, der die Karte geschrieben hat.
-Auf einer Karte, die Infinitary selbst zeigt, geht eine Antwort an das Crewmitglied, das sie angefragt hat, sonst an deinen ersten Offizier.
+Auf einer Karte, die HeyGM selbst zeigt, geht eine Antwort an das Crewmitglied, das sie angefragt hat, sonst an deinen ersten Offizier.
 Die erste Antwort öffnet neben der Karte einen Verlauf, und der Verfasser antwortet dort.
 Das Feld und die Knöpfe der Karte wandern an den Fuß des Verlaufs, und **Chat** bleibt der letzte, nach der Hauptwahl.
 Ändert der Verfasser die Karte als Antwort, wird die Karte an Ort und Stelle überarbeitet, und der Verlauf sagt das.
@@ -142,7 +142,7 @@ Um zu sagen, um welchen Teil einer Karte es dir geht, zeig darauf.
 
 Du kannst auch Worte in der Karte markieren und darunter **Anmerken** drücken.
 Daneben steht **Kopieren**, das die markierten Worte vollständig kopiert, wie ⌘C (Ctrl+C unter Linux und Windows).
-Ein Rechtsklick auf markierte Worte im Hauptfenster von Infinitary öffnet ein Menü mit **Kopieren**, in einem Textfeld auch mit **Ausschneiden**, **Einsetzen** und **Alles auswählen**.
+Ein Rechtsklick auf markierte Worte im Hauptfenster von HeyGM öffnet ein Menü mit **Kopieren**, in einem Textfeld auch mit **Ausschneiden**, **Einsetzen** und **Alles auswählen**.
 Eine Webseite im Browser-Tab einer Aufgabe, ein geöffnetes Bild und der Wissensgraph behalten ihren eigenen Rechtsklick.
 
 Du kannst auch einen Cursor durch die Worte einer Karte bewegen und mit der Tastatur markieren oder antworten, wie im Normal- und visuellen Modus von Vim.
@@ -281,7 +281,7 @@ Eine Datei in der Änderung stammt aus der angebotenen Version, und die Zeile sa
 **Der Pull Request eines anderen.**
 Eine Merge-Karte zu einem Pull Request, den jemand anderes geöffnet hat, nennt in ihrer obersten Zeile, wessen er ist, etwa **Pull Request von @octo-crew**.
 Alles andere sieht aus wie bei deinen eigenen.
-Hat die Person ihn mit Infinitarys sorgfältigem Review eingereicht, zeigt die Review-Zeile ihren Eintrag, den die App aus der Beschreibung des Pull Requests liest und nicht bestätigen kann; das eigene Review deiner Crew geht immer vor.
+Hat die Person ihn mit HeyGMs sorgfältigem Review eingereicht, zeigt die Review-Zeile ihren Eintrag, den die App aus der Beschreibung des Pull Requests liest und nicht bestätigen kann; das eigene Review deiner Crew geht immer vor.
 Deckt ihr Eintrag die angebotene Version schon ab, fragt **Sorgfältig prüfen** noch einmal nach, bevor ein weiteres Review beginnt.
 
 **Die Schaltflächen.**
@@ -341,7 +341,7 @@ Wenn du einen Schritt verschiebst, bis etwas passiert, etwa ein Release, hält d
 **Ablehnen** heißt, dass du es nicht tust: Die Karte schließt sich, der Schritt wird verworfen, und dein erster Offizier erfährt dein Nein mit allem, was du geschrieben hast.
 
 Ein Schritt, der Administratorrechte braucht, etwa das Neuerstellen des Systems eines Macs, zeigt seinen genauen Befehl vollständig, mit **Kopieren**.
-Im Infinitary-Fenster auf einem Computer, den der Schritt nennt, öffnet **Im Terminal ausführen** den Befehl dort in deinem eigenen Terminal.
+Im HeyGM-Fenster auf einem Computer, den der Schritt nennt, öffnet **Im Terminal ausführen** den Befehl dort in deinem eigenen Terminal.
 Dein Terminal zeigt den Befehl noch einmal und führt ihn erst aus, wenn du Return drückst; das Fenster zu schließen führt nichts aus.
 Wie er endete, kommt mit dem Ende seiner Ausgabe in den Verlauf der Karte zurück, und ein Schritt, der mit dem Erfolg seines Befehls erledigt ist, wird von selbst erledigt.
 Nennt der Schritt den Mac oder Linux-Computer deines ersten Offiziers, kannst du auch in einem Fenster auf einem anderen Computer **Über SSH ausführen** wählen.

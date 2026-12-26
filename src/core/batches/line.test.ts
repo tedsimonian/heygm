@@ -89,7 +89,7 @@ function openBatch(): BatchRecord {
   const pushed = combined(
     line,
     combineOf([member(PARSER, PARSER_COMMIT), member(EXPORT, EXPORT_COMMIT)]),
-    { branch: "infinitary-batch/7c41", at: 5_000 },
+    { branch: "heygm-batch/7c41", at: 5_000 },
   );
   return {
     ...pushed,
@@ -157,7 +157,7 @@ describe("the batch gap", () => {
         member(LEGEND, LEGEND_COMMIT),
         member({ ...PARSER, head: EXPORT_COMMIT }, PARSER_COMMIT),
       ]),
-      { branch: "infinitary-batch/9a02", at: 5_000 + GAP_MS },
+      { branch: "heygm-batch/9a02", at: 5_000 + GAP_MS },
     );
     expect(next.open?.members.map((entry) => entry.taskId)).toEqual(["t-legend", "t-parser"]);
     expect(next.formed).toBe(5_000 + GAP_MS);
@@ -185,7 +185,7 @@ describe("the batch gap", () => {
         member(EXPORT, EXPORT_COMMIT),
         member(LEGEND, LEGEND_COMMIT),
       ]),
-      { branch: "infinitary-batch/7c41", at: 7_500 },
+      { branch: "heygm-batch/7c41", at: 7_500 },
     );
     expect(again.open?.members).toHaveLength(3);
     expect(again.formed).toBe(5_000);
@@ -197,7 +197,7 @@ describe("a combine's result on the record", () => {
     const record = openBatch();
     expect(record.line).toEqual([]);
     expect(record.open).toMatchObject({
-      branch: "infinitary-batch/7c41",
+      branch: "heygm-batch/7c41",
       head: EXPORT_COMMIT,
       base: BASE,
       members: [
@@ -214,7 +214,7 @@ describe("a combine's result on the record", () => {
     const record = combined(
       line,
       combineOf([member(PARSER, PARSER_COMMIT)], [{ change: EXPORT, reason }]),
-      { branch: "infinitary-batch/7c41", at: 5_000 },
+      { branch: "heygm-batch/7c41", at: 5_000 },
     );
     expect(record.open?.members.map((entry) => entry.taskId)).toEqual(["t-parser"]);
     expect(record.line).toEqual([]);
@@ -237,7 +237,7 @@ describe("a combine's result on the record", () => {
     const record = combined(
       line,
       combineOf([member(PARSER, PARSER_COMMIT)], [{ change: EXPORT, reason, ahead: "t-parser" }]),
-      { branch: "infinitary-batch/7c41", at: 5_000 },
+      { branch: "heygm-batch/7c41", at: 5_000 },
     );
     const place = standing(record, EXPORT.taskId, EXPORT.head);
     expect(place).toEqual({ state: "left-out", reason, ahead: "t-parser" });
@@ -253,7 +253,7 @@ describe("a combine's result on the record", () => {
       line,
       combineOf([], [{ change: PARSER, reason: "it changes nothing" }]),
       {
-        branch: "infinitary-batch/7c41",
+        branch: "heygm-batch/7c41",
         at: 5_000,
       },
     );
@@ -265,7 +265,7 @@ describe("a combine's result on the record", () => {
     const again = combined(
       openBatch(),
       combineOf([member(PARSER, LEGEND_COMMIT), member(EXPORT, PARSER_COMMIT)]),
-      { branch: "infinitary-batch/7c41", at: 9_000 },
+      { branch: "heygm-batch/7c41", at: 9_000 },
     );
     expect(again.open).toMatchObject({ number: 31, since: 5_000, head: PARSER_COMMIT });
     expect(again.open?.hold).toBeUndefined();
@@ -294,7 +294,7 @@ describe("a held batch", () => {
     const again = combined(
       release(first),
       combineOf([member(PARSER, PARSER_COMMIT), member(EXPORT, LEGEND_COMMIT)]),
-      { branch: "infinitary-batch/7c41", at: 7_000 },
+      { branch: "heygm-batch/7c41", at: 7_000 },
     );
     expect(again.repairSet?.held).toEqual([EXPORT_COMMIT]);
     const second = hold(again, { ...failed, head: LEGEND_COMMIT }).record;
@@ -380,7 +380,7 @@ describe("a held batch", () => {
         member(EXPORT, EXPORT_COMMIT),
         member(fix, LEGEND_COMMIT),
       ]),
-      { branch: "infinitary-batch/7c41", at: 8_000 },
+      { branch: "heygm-batch/7c41", at: 8_000 },
     );
     expect(fixed.open?.hold).toBeUndefined();
     expect(fixed.line.map((change) => change.taskId)).toEqual(["t-legend"]);
@@ -436,7 +436,7 @@ describe("a held batch", () => {
     const fix = carried(record, "fixes").at(-1);
     expect(fix).toEqual(approved);
     const pushed = combined(record, combineOf([member(fix ?? approved, LEGEND_COMMIT)]), {
-      branch: "infinitary-batch/7c41",
+      branch: "heygm-batch/7c41",
       at: 7_000,
     });
     expect(pushed.repairSet?.fixes.find((f) => f.taskId === "t-repair")?.base).toBe(PARSER_COMMIT);
@@ -500,7 +500,7 @@ describe("a held batch's repair", () => {
     const again = combined(
       release(held),
       combineOf([member(PARSER, PARSER_COMMIT), member(EXPORT, LEGEND_COMMIT)]),
-      { branch: "infinitary-batch/7c41", at: 7_000 },
+      { branch: "heygm-batch/7c41", at: 7_000 },
     );
     expect(again.open?.repair).toBe("t-repair");
   });
@@ -746,7 +746,7 @@ describe("a change built on another change's approved version", () => {
     const joined = combined(
       enqueue(enqueue(enqueue(EMPTY_BATCH_RECORD, PARSER), PANEL), EXPORT),
       { ...combineOf([member(PARSER, PARSER_COMMIT)]), leftOut: [left], waiting: [PANEL] },
-      { branch: "infinitary-batch/7c41", at: 6_000 },
+      { branch: "heygm-batch/7c41", at: 6_000 },
     );
     expect(joined.open?.members.map((entry) => entry.taskId)).toEqual(["t-parser"]);
     expect(joined.line).toEqual([PANEL]);
@@ -761,7 +761,7 @@ describe("a change built on another change's approved version", () => {
         member(EXPORT, EXPORT_COMMIT),
         member(PANEL, LEGEND_COMMIT),
       ]),
-      { branch: "infinitary-batch/7c41", at: 6_000 },
+      { branch: "heygm-batch/7c41", at: 6_000 },
     );
     const after = withdraw(joined, EXPORT.taskId);
     expect(after.open?.members.map((entry) => entry.taskId)).toEqual(["t-parser"]);
@@ -822,7 +822,7 @@ describe("a change stacked on the branch of another change in line", () => {
     const open = combined(
       enqueue(EMPTY_BATCH_RECORD, ENOTEMPTY),
       combineOf([member(ENOTEMPTY, PARSER_COMMIT)]),
-      { branch: "infinitary-batch/2071", at: ENOTEMPTY.at + 60_000 },
+      { branch: "heygm-batch/2071", at: ENOTEMPTY.at + 60_000 },
     );
     const waiting = enqueue(open, PURGED);
     expect(carried(waiting, "line").map((change) => change.taskId)).toEqual([
@@ -839,7 +839,7 @@ describe("a change stacked on the branch of another change in line", () => {
         member(ENOTEMPTY, PARSER_COMMIT),
         member(PURGED, EXPORT_COMMIT),
       ]),
-      { branch: "infinitary-batch/2071", at: ENOTEMPTY.at + 60_000 },
+      { branch: "heygm-batch/2071", at: ENOTEMPTY.at + 60_000 },
     );
     const after = withdraw(joined, ENOTEMPTY.taskId);
     expect(after.open?.members.map((entry) => entry.taskId)).toEqual([BETWEEN.taskId]);
@@ -900,7 +900,7 @@ describe("a change rebuilt on an open batch", () => {
       taskId: LEGEND.taskId,
       head: LEGEND.head,
       on: BATCH_HEAD,
-      branch: "infinitary-batch/7c41",
+      branch: "heygm-batch/7c41",
       members: [
         { taskId: PARSER.taskId, head: PARSER.head },
         { taskId: EXPORT.taskId, head: EXPORT.head },
@@ -914,7 +914,7 @@ describe("a change rebuilt on an open batch", () => {
       state: "left-out",
       reason,
       ahead: "t-parser",
-      rebuild: { head: BATCH_HEAD, branch: "infinitary-batch/7c41" },
+      rebuild: { head: BATCH_HEAD, branch: "heygm-batch/7c41" },
     });
     expect(batchStatus(place as NonNullable<typeof place>).kind).toBe("paused");
     expect(toldRebuild(first.record, LEGEND, 7_000).fresh).toBe(false);
@@ -1158,7 +1158,7 @@ describe("a change rebuilt on an open batch", () => {
     expect(done.rebuilds?.[0]?.merged).toBe(true);
     expect(standing(done, LEGEND.taskId, LEGEND.head)).toMatchObject({
       state: "left-out",
-      rebuild: { head: BATCH_HEAD, branch: "infinitary-batch/7c41" },
+      rebuild: { head: BATCH_HEAD, branch: "heygm-batch/7c41" },
     });
     // Its clash with the change ahead ended with that merge, with nothing more to say.
     expect(clashesEnded(done, "conflict").ended).toEqual([
@@ -1170,7 +1170,7 @@ describe("a change rebuilt on an open batch", () => {
     expect(standing(waiting, LEGEND.taskId, LEGEND.head)).toEqual({
       state: "left-out",
       reason: LEFT_OUT_WORDS.batchMerged(BATCH_HEAD),
-      rebuild: { head: BATCH_HEAD, branch: "infinitary-batch/7c41" },
+      rebuild: { head: BATCH_HEAD, branch: "heygm-batch/7c41" },
     });
     expect(carried({ ...waiting, line: [REBUILT] }).map((entry) => entry.head)).toEqual([
       REBUILT.head,
@@ -1198,7 +1198,7 @@ describe("a change rebuilt while it waits", () => {
   // read as built on that version.
   const reason = LEFT_OUT_WORDS.aheadInLine(PARSER.title);
   const PRACTICE = "8".repeat(40);
-  const BRANCH = "refs/infinitary/practice/1a2b3c4d";
+  const BRANCH = "refs/heygm/practice/1a2b3c4d";
   const members = [
     { taskId: PARSER.taskId, head: PARSER.head },
     { taskId: EXPORT.taskId, head: EXPORT.head },
@@ -1220,7 +1220,7 @@ describe("a change rebuilt while it waits", () => {
         carriedNow.map((change, index) => member(change, commits[index] as string)),
         [{ change: LEGEND, reason, ahead: PARSER.taskId, clash: true }],
       ),
-      { branch: "infinitary-batch/7c41", at: 7_000 },
+      { branch: "heygm-batch/7c41", at: 7_000 },
     );
   };
 
@@ -1246,7 +1246,7 @@ describe("a change rebuilt while it waits", () => {
     expect(rebuildTold(fewer, LEGEND)).toBe(false);
     expect(toldRebuild(fewer, LEGEND, 8_000)).toMatchObject({
       fresh: true,
-      told: { on: PARSER_COMMIT, branch: "infinitary-batch/7c41" },
+      told: { on: PARSER_COMMIT, branch: "heygm-batch/7c41" },
     });
     expect(
       standing(
@@ -1309,7 +1309,7 @@ describe("a change rebuilt while it waits", () => {
     const batch = formed({ ...toMain, leftOut: [] }, [PARSER]);
     expect(rebuildTold(batch, LEGEND)).toBe(true);
     expect(toldRebuild(batch, LEGEND, 7_000)).toEqual({ record: batch, fresh: false });
-    const earlier = { head: "8".repeat(40), branch: "infinitary-batch/3e5d" };
+    const earlier = { head: "8".repeat(40), branch: "heygm-batch/3e5d" };
     const left = {
       ...batch,
       leftOut: [
@@ -1342,7 +1342,7 @@ describe("a change rebuilt while it waits", () => {
     const again = toldPractice(
       first,
       LEGEND,
-      { on: NEWER, branch: "refs/infinitary/practice/5e6f7a8b", members: members.slice(0, 1) },
+      { on: NEWER, branch: "refs/heygm/practice/5e6f7a8b", members: members.slice(0, 1) },
       7_000,
     ).record;
     expect(builtOnBatch(again, LEGEND.taskId, PRACTICE)).toEqual({ head: PRACTICE, members });
@@ -1542,7 +1542,7 @@ describe("a batch that ended", () => {
   it("keeps the times it was held when its repair combines it again", () => {
     const held = hold(openBatch(), failed).record;
     const again = combined(held, combineOf([member(PARSER, PARSER_COMMIT)]), {
-      branch: "infinitary-batch/3fa9c1d2",
+      branch: "heygm-batch/3fa9c1d2",
       at: 7_000,
     });
     expect(merged(again, new Map(), 9_000).finished).toMatchObject([{ number: 31, holds: 1 }]);
@@ -1565,7 +1565,7 @@ describe("a batch that ended", () => {
     // The next batch to end a day later carries only itself.
     const later = 9_000 + FINISHED_BATCH_KEPT_MS;
     const second = combined(enqueue(first, LEGEND), combineOf([member(LEGEND, LEGEND_COMMIT)]), {
-      branch: "infinitary-batch/8d52",
+      branch: "heygm-batch/8d52",
       at: later - 1_000,
     });
     const numbered: BatchRecord = {

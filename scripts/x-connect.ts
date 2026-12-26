@@ -83,8 +83,8 @@ export async function connectX(client: XClient, deps: {
 }
 
 async function main(): Promise<void> {
-  const { INFINITARY_X_CLIENT_ID: id, INFINITARY_X_CLIENT_SECRET: secret, INFINITARY_X_GRANT_WRITER: writer } = process.env;
-  if (!id || !secret || !writer) throw new Error("Provide INFINITARY_X_CLIENT_ID, INFINITARY_X_CLIENT_SECRET and INFINITARY_X_GRANT_WRITER in the helper's environment.");
+  const { HEYGM_X_CLIENT_ID: id, HEYGM_X_CLIENT_SECRET: secret, HEYGM_X_GRANT_WRITER: writer } = process.env;
+  if (!id || !secret || !writer) throw new Error("Provide HEYGM_X_CLIENT_ID, HEYGM_X_CLIENT_SECRET and HEYGM_X_GRANT_WRITER in the helper's environment.");
   const source = JSON.parse(readFileSync(new URL("../packaging/release-source.json", import.meta.url), "utf8")) as { repository: string };
   await connectX({ id, secret }, {
     http: fetch,

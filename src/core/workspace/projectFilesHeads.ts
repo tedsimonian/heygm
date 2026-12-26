@@ -125,7 +125,7 @@ type Kept = {
 };
 
 /**
- * The commit a project's own `.infinitary` files are read at
+ * The commit a project's own `.heygm` files are read at
  * (`WorkspaceService.projectFilesHead`). A full read takes five to eight
  * gits, and the project-files look asks it of every project each minute; on
  * Linux each git start holds the main thread 10 to 30 ms, and a crewmate

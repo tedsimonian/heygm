@@ -91,7 +91,7 @@ describe("a connection's kept key as the app starts", () => {
   let github: Server | undefined;
   const env = {
     PI_OFFLINE: process.env.PI_OFFLINE,
-    INFINITARY_GITHUB_API_URL: process.env.INFINITARY_GITHUB_API_URL,
+    HEYGM_GITHUB_API_URL: process.env.HEYGM_GITHUB_API_URL,
   };
 
   const boot = async (custody: DisposableCustody) => {
@@ -130,7 +130,7 @@ describe("a connection's kept key as the app starts", () => {
     github = undefined;
     rmSync(userDataDir, { recursive: true, force: true });
     rmSync(quotaDir, { recursive: true, force: true });
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
     for (const [name, value] of Object.entries(env))
       if (value === undefined) delete process.env[name];
       else process.env[name] = value;
@@ -140,8 +140,8 @@ describe("a connection's kept key as the app starts", () => {
 
   it("hands an MCP server its kept key for a panel's first read after a restart", async () => {
     const KEY = "nk_live_4Fq9sT2vXw8LmC3pRb7Y";
-    userDataDir = scratchDir("infinitary-core-secrets-start-");
-    quotaDir = quotaFixture("infinitary-core-secrets-start-quota-");
+    userDataDir = scratchDir("heygm-core-secrets-start-");
+    quotaDir = quotaFixture("heygm-core-secrets-start-quota-");
     const custody = disposableCustody();
     const file = join(userDataDir, "notes.json");
     publishNotes(file, { notes: [...SAMPLE_NOTES], key: KEY });
@@ -177,9 +177,9 @@ describe("a connection's kept key as the app starts", () => {
       response.end(JSON.stringify(body.json));
     });
     await new Promise<void>((resolve) => github?.listen(0, "127.0.0.1", resolve));
-    process.env.INFINITARY_GITHUB_API_URL = `http://127.0.0.1:${(github.address() as AddressInfo).port}`;
-    userDataDir = scratchDir("infinitary-core-secrets-start-");
-    quotaDir = quotaFixture("infinitary-core-secrets-start-quota-");
+    process.env.HEYGM_GITHUB_API_URL = `http://127.0.0.1:${(github.address() as AddressInfo).port}`;
+    userDataDir = scratchDir("heygm-core-secrets-start-");
+    quotaDir = quotaFixture("heygm-core-secrets-start-quota-");
     const custody = disposableCustody();
 
     // A sign-in an earlier version kept in its file moves into Secrets at the first start.

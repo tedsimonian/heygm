@@ -420,7 +420,7 @@ describe("fleet hygiene (interaction P0, WI-7)", () => {
         return {
           outcome: "removed",
           kept: {
-            ref: `refs/infinitary/kept/${ws.taskId}`,
+            ref: `refs/heygm/kept/${ws.taskId}`,
             sha: "abc",
             dirty: true,
             unlandedCommits: 2,
@@ -438,7 +438,7 @@ describe("fleet hygiene (interaction P0, WI-7)", () => {
     expect(saved).toMatchObject({
       feed: false,
       text: "working copy removed - its 2 commits not in yet and uncommitted edits saved first",
-      data: { saved: { ref: `refs/infinitary/kept/${taskId}` } },
+      data: { saved: { ref: `refs/heygm/kept/${taskId}` } },
     });
   });
 

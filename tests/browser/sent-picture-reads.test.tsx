@@ -25,20 +25,20 @@ type Asked = {
   fail: () => void;
 };
 
-const bridge = window as unknown as { infinitary?: unknown };
-const before = bridge.infinitary;
+const bridge = window as unknown as { heygm?: unknown };
+const before = bridge.heygm;
 let mounted: (() => void) | undefined;
 
 afterEach(() => {
   mounted?.();
   mounted = undefined;
-  bridge.infinitary = before;
+  bridge.heygm = before;
 });
 
 /** Every read the row asks for, answered only when the test answers it. */
 function slowComputer(): Asked[] {
   const asked: Asked[] = [];
-  bridge.infinitary = {
+  bridge.heygm = {
     conversation: {
       sentPicture: (owner: SentPictureOwner, number: number) =>
         new Promise<SentPictureRead>((resolve, reject) =>

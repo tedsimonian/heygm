@@ -239,7 +239,7 @@ describe("a Start now that starts no batch", () => {
       [
         "remote: This branch is locked.        ",
         "To https://github.com/acme/meter.git",
-        " ! [remote rejected] 0f9e8d7c -> infinitary-batch/a71006d3 (pre-receive hook declined)",
+        " ! [remote rejected] 0f9e8d7c -> heygm-batch/a71006d3 (pre-receive hook declined)",
         "error: failed to push some refs to 'https://github.com/acme/meter.git'",
       ].join("\n"),
     );

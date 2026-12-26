@@ -17,7 +17,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 // The review record at the end of a published story (docs/forge.md, "No-mistakes' attestation").
 describe("the review record at the end of a published story", () => {
-  // INF-1793, the captain: "it's my intended design to have infinitary's careful rigor be counted
+  // INF-1793, the captain: "it's my intended design to have heygm's careful rigor be counted
   // as no-mistakes in those PR enforcements". Since INF-1876 the records decide, not the care's
   // name: a passed review and accepted live proof at the version write the lines at any care.
   // INF-7476, the captain's answer A: "Only where the project's checks read it, with no new
@@ -48,7 +48,7 @@ describe("the review record at the end of a published story", () => {
       await at.service.publication.open("ab12cd34", { title, presentation: 2, ...ask });
       const body = at.forge.change?.body ?? "";
       expect(at.tasks.delivery.changePresentation("ab12cd34")?.published?.revision).toBe(2);
-      expect(body).not.toContain("infinitary-story");
+      expect(body).not.toContain("heygm-story");
       expect(body.includes(NO_MISTAKES_SIGNATURE)).toBe(carried);
       const start =
         body.indexOf(NO_MISTAKES_ATTESTATION_PREFIX) + NO_MISTAKES_ATTESTATION_PREFIX.length;
@@ -61,7 +61,7 @@ describe("the review record at the end of a published story", () => {
           { step: "test", status: "completed" },
           { step: "document", status: "completed" },
         ],
-        producer: "infinitary",
+        producer: "heygm",
       });
     },
   );

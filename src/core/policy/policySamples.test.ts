@@ -160,8 +160,8 @@ const childrenNamed = (element: XmlElement, name: string) =>
   element.children.filter((child) => child.name === name);
 const childNamed = (element: XmlElement, name: string) => childrenNamed(element, name)[0];
 
-const ADMX = xmlTree(readFileSync(join(SAMPLES, "Infinitary.admx"), "utf8"));
-const ADML_TEXT = readFileSync(join(SAMPLES, "en-US", "Infinitary.adml"), "utf8");
+const ADMX = xmlTree(readFileSync(join(SAMPLES, "HeyGM.admx"), "utf8"));
+const ADML_TEXT = readFileSync(join(SAMPLES, "en-US", "HeyGM.adml"), "utf8");
 const ADML = xmlTree(ADML_TEXT);
 const POLICIES = childrenNamed(childNamed(ADMX, "policies") as XmlElement, "policy");
 
@@ -252,7 +252,7 @@ function disabledWrites(policy: XmlElement): RegistryWrite[] {
   ];
 }
 
-/** `reg query <hive>\SOFTWARE\Policies\Infinitary /s`'s answer for these writes, as Windows prints it. */
+/** `reg query <hive>\SOFTWARE\Policies\HeyGM /s`'s answer for these writes, as Windows prints it. */
 function regAnswer(hive: string, writes: RegistryWrite[]): string {
   const byKey = new Map<string, RegistryWrite[]>();
   for (const write of writes) byKey.set(write.key, [...(byKey.get(write.key) ?? []), write]);
@@ -324,7 +324,7 @@ describe("the Windows policy templates", () => {
       );
       const writes = policies.flatMap((policy) => enabledWrites(policy, TYPED));
       for (const { key } of writes)
-        expect(key.toLowerCase()).toMatch(/^software\\policies\\infinitary(\\|$)/);
+        expect(key.toLowerCase()).toMatch(/^software\\policies\\heygm(\\|$)/);
       const location = `${hive}\\${POLICY_REGISTRY_KEY}`;
       const source = sourceOf(kind, location, registryObject(regAnswer(hive, writes), location));
       expect(source).toEqual({

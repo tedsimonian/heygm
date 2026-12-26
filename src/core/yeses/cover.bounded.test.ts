@@ -338,7 +338,7 @@ describe("one check over the kept typed yeses", () => {
    * here, and Allow for this task as the captain's click keeps it.
    */
   function kept() {
-    const store = new IntegrationSettingsStore(scratchDir("infinitary-cover-yeses-"));
+    const store = new IntegrationSettingsStore(scratchDir("heygm-cover-yeses-"));
     // Each task keeps its own yeses, as the task's delivery facts do.
     const allowances = new Map<string, IntegrationAllowance[]>();
     const asks: IntegrationAskStore = {
@@ -453,7 +453,7 @@ describe("one check over the kept typed yeses", () => {
       for (const sameAction of BOOLS)
         for (const sameDescription of BOOLS)
           for (const path of paths) {
-            const store = new IntegrationSettingsStore(scratchDir("infinitary-cover-rule-"));
+            const store = new IntegrationSettingsStore(scratchDir("heygm-cover-rule-"));
             const yeses = new IntegrationYeses(store, undefined, () => 1_765_000_000_000);
             // Always allow on the whole action keeps its signature, as `IntegrationsService.setRule` does.
             store.writeApprovals({
@@ -535,7 +535,7 @@ describe("one check over the kept typed yeses", () => {
 describe("an Off action and every typed yes", () => {
   /** The integrations service over the GitHub binding, its writes recorded instead of sent. */
   function service() {
-    const store = new IntegrationSettingsStore(scratchDir("infinitary-cover-off-"));
+    const store = new IntegrationSettingsStore(scratchDir("heygm-cover-off-"));
     const writes: string[] = [];
     const ran = async (who: string, input: { method?: string; path: string }) => {
       writes.push(`${who} ${input.method ?? "GET"} ${input.path}`);
@@ -705,7 +705,7 @@ describe("a group press and its standing rule", () => {
 
   /** The real service over one MCP server whose tool list the case changes. */
   function tracker(kinds: readonly Kind[]) {
-    const store = new IntegrationSettingsStore(scratchDir("infinitary-cover-group-"));
+    const store = new IntegrationSettingsStore(scratchDir("heygm-cover-group-"));
     const actions = kinds.map((kind, i) => tool(kind, `${kind}_${i}`));
     const binding: IntegrationBinding = {
       kind: "mcp",

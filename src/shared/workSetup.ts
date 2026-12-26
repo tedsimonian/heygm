@@ -16,12 +16,12 @@ import { z } from "zod";
  * - `app-place`: the app runs from a place that does not last, a disk image
  *   or a copy macOS moved aside, which the background cannot start;
  * - `background-off`: the system refused the background item, as macOS does
- *   while its Login Items setting keeps Infinitary out of the background;
+ *   while its Login Items setting keeps HeyGM out of the background;
  * - `no-background`: this computer has no way to start work in the
  *   background that the app can use;
- * - `newer-work`: a newer Infinitary saved this user's work here, which the
+ * - `newer-work`: a newer HeyGM saved this user's work here, which the
  *   app there cannot read and leaves as it is (docs/helper.md, "Saved by a
- *   newer Infinitary");
+ *   newer HeyGM");
  * - `local-network`: the work runs, and its home finds it dials on the local
  *   network, where macOS holds a background program's dial until someone at
  *   that Mac allows it (docs/devices.md, "Held on the local network");

@@ -1,4 +1,4 @@
-import type { PanelAutomationRule, PanelKeptJob, PanelProps } from "@infinitary/contracts";
+import type { PanelAutomationRule, PanelKeptJob, PanelProps } from "@heygm/contracts";
 import {
   AUTOMATION_STATE_TONES,
   AUTOMATION_STATE_WORDS,
@@ -7,7 +7,7 @@ import {
   automationRuleTitle,
   focusWithRing,
   Row,
-} from "@infinitary/ui";
+} from "@heygm/ui";
 import { type KeyboardEvent as ReactKeyboardEvent, useEffect, useRef, useState } from "react";
 import * as m from "./messages.generated";
 import styles from "./panel.css";

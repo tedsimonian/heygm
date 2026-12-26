@@ -36,7 +36,7 @@ const releaseEnv = {
 const app = {
   type: "apps",
   id: "1234567890",
-  attributes: { name: "Infinitary", bundleId: PHONE.bundle },
+  attributes: { name: "HeyGM", bundleId: PHONE.bundle },
 };
 const bundle = { type: "bundleIds", id: "AB123CDE45", attributes: { identifier: PHONE.bundle } };
 const group = {
@@ -96,7 +96,7 @@ function buildPage(
 
 describe("the accepted flat phone icon", () => {
   it("packages a 1024px RGB image with no alpha channel, rather than the padded desktop icon", () => {
-    const folder = "ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon.appiconset";
+    const folder = "ios/HeyGM/HeyGMApp/Assets.xcassets/AppIcon.appiconset";
     const catalog = JSON.parse(readFileSync(`${folder}/Contents.json`, "utf8"));
     const icon = readFileSync(`${folder}/${catalog.images[0].filename}`);
     expect(icon.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
@@ -185,9 +185,9 @@ describe("versioned phone delivery", () => {
 });
 
 describe("Apple readiness and receipt readings", () => {
-  it("requires the exact Infinitary record and a populated, automatic internal group", async () => {
+  it("requires the exact HeyGM record and a populated, automatic internal group", async () => {
     expect(await checkReady(readiness())).toEqual({ app: app.id, readyGroups: 1 });
-    await expect(findPhoneApp(readiness({ apps: [] }))).rejects.toThrow("Create the Infinitary");
+    await expect(findPhoneApp(readiness({ apps: [] }))).rejects.toThrow("Create the HeyGM");
     await expect(
       findPhoneApp(
         readiness({ apps: [{ ...app, attributes: { ...app.attributes, name: "Other app" } }] }),
@@ -211,7 +211,7 @@ describe("Apple readiness and receipt readings", () => {
     const otherApp = {
       ...app,
       id: "1234567891",
-      attributes: { name: "Infinitary Development", bundleId: `${PHONE.bundle}.dev` },
+      attributes: { name: "HeyGM Development", bundleId: `${PHONE.bundle}.dev` },
     };
     const otherBundle = {
       ...bundle,
@@ -221,13 +221,11 @@ describe("Apple readiness and receipt readings", () => {
     expect(
       await checkReady(readiness({ apps: [otherApp, app], bundleIds: [otherBundle, bundle] })),
     ).toEqual({ app: app.id, readyGroups: 1 });
-    await expect(findPhoneApp(readiness({ apps: [otherApp] }))).rejects.toThrow(
-      "Create the Infinitary",
-    );
+    await expect(findPhoneApp(readiness({ apps: [otherApp] }))).rejects.toThrow("Create the HeyGM");
     await expect(checkReady(readiness({ bundleIds: [otherBundle] }))).rejects.toThrow("Register");
     await expect(
       findPhoneApp(readiness({ apps: [app, { ...app, id: otherApp.id }] })),
-    ).rejects.toThrow("Create the Infinitary");
+    ).rejects.toThrow("Create the HeyGM");
     await expect(
       checkReady(readiness({ bundleIds: [bundle, { ...bundle, id: otherBundle.id }] })),
     ).rejects.toThrow("Register");
@@ -475,7 +473,7 @@ describe("external TestFlight testing", () => {
   it("writes nothing when the app has no external group", async () => {
     const apple = externalApple(["NOT_APPLICABLE"], undefined, [group]);
     expect(await share(apple)).toEqual([
-      "Infinitary has no external TestFlight group, so this build went to internal testers only.",
+      "HeyGM has no external TestFlight group, so this build went to internal testers only.",
     ]);
     expect(apple.writes).toEqual([]);
   });
@@ -574,7 +572,7 @@ describe("external TestFlight testing", () => {
 // Workflow expressions are exercised with the same reader as the release contracts.
 const require = createRequire(import.meta.url);
 const yaml = createRequire(require.resolve("electron-builder/package.json"))("js-yaml");
-const workflow = yaml.load(readFileSync(".github/workflows/ios-release.yml", "utf8"));
+const workflow = yaml.load(readFileSync(".github/upstream-workflows/ios-release.yml", "utf8"));
 function eligible(
   expression: string | undefined,
   contexts: Record<string, unknown>,
@@ -664,7 +662,7 @@ describe("the dispatched workflow's gate", () => {
     expect(workflow.jobs.resolve.environment).toBeUndefined();
     expect(workflow.jobs.preflight.environment).toBe("ios-release");
     expect(workflow.jobs.preflight.needs).toBe("resolve");
-    expect(call.uses).toBe("./.github/workflows/phone.yml");
+    expect(call.uses).toBe("./.github/upstream-workflows/phone.yml");
     expect(call.secrets).toBeUndefined();
     expect(call.environment).toBeUndefined();
     expect(call.permissions).toEqual({ contents: "read", actions: "write" });
@@ -729,7 +727,7 @@ describe("the dispatched workflow's gate", () => {
       eligible(gate.if, { ...contexts, steps: { scope: { outputs: { gate: "true" } } } }),
     ).toBe(true);
     expect(workflowString(gate.env.PHONE_PLAN, contexts)).toBe("");
-    expect(workflowString(gate.env.INFINITARY_PHONE_STOP_EARLY, contexts)).toBe("0");
+    expect(workflowString(gate.env.HEYGM_PHONE_STOP_EARLY, contexts)).toBe("0");
     expect(
       workflowValue(workflow.jobs.testflight["runs-on"], {
         vars: { MAC_QUEUES: '{"testflight":"mini-mac-testflight","phone":"mini-mac-phone"}' },
@@ -837,7 +835,7 @@ describe("the TestFlight tag", () => {
     expect(calls).toEqual([
       {
         method: "POST",
-        url: "https://api.github.com/repos/infinitary-labs/infinitary-apps/git/refs",
+        url: "https://api.github.com/repos/tedsimonian/heygm/git/refs",
         body: { ref: "refs/tags/phone-v0.24.0", sha: tagSource },
       },
     ]);
@@ -867,14 +865,11 @@ describe("the TestFlight tag", () => {
     expect(passed).toContain(`phone-v0.28.0 stays at ${firstBuildSource}`);
     expect(passed).toContain(rebuildSource);
     expect(later.calls.map(({ method, url }) => [method, url])).toEqual([
-      ["POST", "https://api.github.com/repos/infinitary-labs/infinitary-apps/git/refs"],
+      ["POST", "https://api.github.com/repos/tedsimonian/heygm/git/refs"],
+      ["GET", "https://api.github.com/repos/tedsimonian/heygm/git/ref/tags/phone-v0.28.0"],
       [
         "GET",
-        "https://api.github.com/repos/infinitary-labs/infinitary-apps/git/ref/tags/phone-v0.28.0",
-      ],
-      [
-        "GET",
-        `https://api.github.com/repos/infinitary-labs/infinitary-apps/compare/${firstBuildSource}...${rebuildSource}?per_page=1`,
+        `https://api.github.com/repos/tedsimonian/heygm/compare/${firstBuildSource}...${rebuildSource}?per_page=1`,
       ],
     ]);
     // Two builds of one version whose tag jobs finish out of order: the later source holds the earlier.
@@ -983,7 +978,7 @@ describe("the TestFlight tag", () => {
           ).toEqual([
             {
               method: "POST",
-              url: "https://api.github.com/repos/infinitary-labs/infinitary-apps/git/refs",
+              url: "https://api.github.com/repos/tedsimonian/heygm/git/refs",
               body: { ref: "refs/tags/phone-v0.28.0", sha: rebuildSource },
             },
           ]);
@@ -1017,7 +1012,7 @@ const annotatedTag = "4ec4435df758668055cc904ef64c275bc8d1089b";
 const tagEnv = {
   PHONE_VERSION: "0.24.0",
   SOURCE_COMMIT: tagSource,
-  GITHUB_REPOSITORY: "infinitary-labs/infinitary-apps",
+  GITHUB_REPOSITORY: "tedsimonian/heygm",
   GITHUB_TOKEN: "test-token",
 };
 // Each answer is GitHub's status and body, or "lost" for a connection that drops, which fetch throws for.

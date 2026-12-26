@@ -33,7 +33,7 @@ async function handOver(root: string, folders: ReturnType<typeof taskFolders>): 
 
 describe("handing a task's folders over to the first mate", () => {
   it("moves the service's staged skill link as a link, the first mate's copy going aside", async () => {
-    const root = scratchDir("infinitary-hand-over-links-");
+    const root = scratchDir("heygm-hand-over-links-");
     const skill = join(root, "work", "worktrees", "t1", ".claude", "skills", "design");
     writeFiles(skill, ["SKILL.md", "assets/fonts/latin.woff2"]);
     const before = snapshot(skill);
@@ -75,7 +75,7 @@ describe("handing a task's folders over to the first mate", () => {
   for (const workKind of KINDS)
     for (const homeKind of KINDS)
       it(`moves nothing outside the task folders: service ${workKind}, first mate ${homeKind}`, async () => {
-        const root = scratchDir("infinitary-hand-over-bounded-");
+        const root = scratchDir("heygm-hand-over-bounded-");
         const outsides = [outside(join(root, "work-side")), outside(join(root, "home-side"))];
         const before = outsides.map((dir) => snapshot(dir));
         const folders = taskFolders(root);
@@ -97,7 +97,7 @@ describe("handing a task's folders over to the first mate", () => {
   it.runIf(process.platform !== "win32" && process.getuid?.() !== 0)(
     "passes on a task folder that does not read, so the hand-over takes itself back",
     async () => {
-      const root = scratchDir("infinitary-hand-over-unread-");
+      const root = scratchDir("heygm-hand-over-unread-");
       const folders = taskFolders(root);
       const locked = join(folders.work, "sessions", "locked");
       writeFiles(locked, ["notes.md"]);

@@ -1,14 +1,14 @@
 ---
 title: Quando seu CI aceita poucas execuções ao mesmo tempo
-description: Limite as execuções das verificações de um projeto ao que os executores dele aguentam, nos próprios arquivos de CI dele, e veja como o Infinitary lê uma execução que espera nessa fila.
+description: Limite as execuções das verificações de um projeto ao que os executores dele aguentam, nos próprios arquivos de CI dele, e veja como o HeyGM lê uma execução que espera nessa fila.
 ---
 
 Cada tripulante que faz push de um branch, e cada lote de mudanças que você aprovou, inicia uma execução das verificações do seu projeto.
 Quando seu CI tem poucos executores, essas execuções podem se acumular e atrasar umas às outras.
-O Infinitary não mantém um limite próprio: o limite fica nos arquivos de CI do seu projeto, onde seu CI o aplica a todos, pessoas incluídas.
+O HeyGM não mantém um limite próprio: o limite fica nos arquivos de CI do seu projeto, onde seu CI o aplica a todos, pessoas incluídas.
 Esta página traz as linhas para GitHub Actions, GitLab CI e Bitbucket Pipelines.
 
-## Como o Infinitary lê uma execução em espera {#how-infinitary-reads-a-waiting-run}
+## Como o HeyGM lê uma execução em espera {#how-heygm-reads-a-waiting-run}
 
 Uma execução que seu CI segura até outra terminar aparece como aguardando na fila do seu CI, não como em execução.
 A linha de verificações da tarefa, as Verificações do cartão de mesclagem, o painel Lotes e o que a tripulação lê dizem isso, com quanto tempo ela já esperou, como “aguardando na fila do seu CI há 40 min”.
@@ -24,7 +24,7 @@ Os lotes não mudam: eles se formam, rodam e são mesclados como antes, e a exec
 Adicione um bloco `concurrency` ao workflow que executa suas verificações.
 O primeiro grupo para uma versão substituída do mesmo branch: quando um tripulante faz push de novo, a execução da versão mais antiga é cancelada.
 O segundo grupo, no job, deixa passar uma execução pesada por vez e mantém as outras esperando em ordem.
-Os lotes usam branches cujos nomes começam com `infinitary-batch/`, então um lote ganha um lugar próprio e nunca espera atrás da execução de uma tarefa.
+Os lotes usam branches cujos nomes começam com `heygm-batch/`, então um lote ganha um lugar próprio e nunca espera atrás da execução de uma tarefa.
 
 ```yaml
 concurrency:
@@ -35,7 +35,7 @@ jobs:
   test:
     concurrency:
       # one heavy run at a time; the batch in its own place
-      group: heavy-${{ startsWith(github.head_ref || github.ref_name, 'infinitary-batch/') && 'batch' || 'other' }}
+      group: heavy-${{ startsWith(github.head_ref || github.ref_name, 'heygm-batch/') && 'batch' || 'other' }}
       queue: max
 ```
 
@@ -48,7 +48,7 @@ Estas linhas foram executadas como estão em um repositório de teste: as execu�
 ### Mantenha queue: max em um grupo compartilhado {#keep-queue-max-on-a-shared-group}
 
 Sem `queue: max`, o GitHub mantém só uma execução esperando em um grupo: uma execução em espera mais recente cancela a mais antiga.
-O Infinitary lê uma verificação cancelada como falha, então a execução de um lote cancelada desse jeito retém esse lote até ser executada de novo.
+O HeyGM lê uma verificação cancelada como falha, então a execução de um lote cancelada desse jeito retém esse lote até ser executada de novo.
 
 ## GitLab CI {#gitlab-ci}
 
@@ -61,7 +61,7 @@ workflow:
   auto_cancel:
     on_new_commit: interruptible
   rules:
-    - if: $CI_COMMIT_BRANCH =~ /^infinitary-batch\//
+    - if: $CI_COMMIT_BRANCH =~ /^heygm-batch\//
       variables:
         RUN_PLACE: batch
     - when: always
@@ -80,7 +80,7 @@ Estas linhas seguem a documentação do GitLab e não foram executadas em um pro
 ## Bitbucket Pipelines {#bitbucket-pipelines}
 
 Um `concurrency-group` em um step deixa um step do grupo rodar por vez em todo o repositório, e os outros esperam.
-Dê aos steps dos branches `infinitary-batch/` um grupo próprio.
+Dê aos steps dos branches `heygm-batch/` um grupo próprio.
 
 ```yaml
 pipelines:
@@ -91,7 +91,7 @@ pipelines:
         script:
           - ./run-tests
   branches:
-    "infinitary-batch/**":
+    "heygm-batch/**":
       - step:
           name: Test
           concurrency-group: heavy-batch

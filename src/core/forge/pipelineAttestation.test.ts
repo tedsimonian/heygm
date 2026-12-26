@@ -7,7 +7,7 @@ import {
 } from "./pipelineAttestation";
 
 // INF-9545, the captain: "we should remove this visible text from PRs raised by
-// infinitary. just the hidden attestation ... is sufficient already".
+// heygm. just the hidden attestation ... is sufficient already".
 describe("the review record a pull request carries", () => {
   it("shows nothing on the page, yet keeps the signature and attestation the checks read", () => {
     const section = pipelineAttestationSection("bed13ef93a8a685b38c9fff6000ecd4a2806f07f", {
@@ -29,7 +29,7 @@ describe("the review record a pull request carries", () => {
 });
 
 // Intent: INF-16705's approved plan, part 1: on someone else's pull request
-// the merge card reads the author's own Infinitary Careful record from its
+// the merge card reads the author's own HeyGM Careful record from its
 // description, the one the author's app wrote, and nothing else.
 describe("reading the author's Careful record from their pull request", () => {
   const HEAD = "038f9d4c1b7e2a5f6d8e9c0b1a2f3e4d5c6b7a89";
@@ -61,7 +61,7 @@ describe("reading the author's Careful record from their pull request", () => {
 
   it("reads nothing from a description without the record, or another tool's record", () => {
     expect(readPipelineAttestation(story)).toBeUndefined();
-    const otherTool = written().replace('"producer":"infinitary"', '"producer":"no-mistakes"');
+    const otherTool = written().replace('"producer":"heygm"', '"producer":"no-mistakes"');
     expect(otherTool).not.toBe(written());
     expect(readPipelineAttestation(otherTool)).toBeUndefined();
     // The record without the signature line the project check also needs.
@@ -85,11 +85,11 @@ describe("reading the author's Careful record from their pull request", () => {
     expect(readPipelineAttestation(later)).toBeUndefined();
     expect(readPipelineAttestation(written().replace(HEAD, HEAD.slice(0, 7)))).toBeUndefined();
     expect(readPipelineAttestation(written({ verdict: "go", live: 8, total: 7 }))).toBeUndefined();
-    const broken = written().replace('"producer":"infinitary"', '"producer":"infinitary",');
+    const broken = written().replace('"producer":"heygm"', '"producer":"heygm",');
     expect(readPipelineAttestation(broken)).toBeUndefined();
   });
 
-  it("reads only a verdict Infinitary writes, never the author's own words", () => {
+  it("reads only a verdict HeyGM writes, never the author's own words", () => {
     for (const verdict of ["go", "no-go", "inconclusive", "no-surface"])
       expect(
         readPipelineAttestation(written({ verdict, live: 0, total: 0 }))?.liveValidation?.verdict,

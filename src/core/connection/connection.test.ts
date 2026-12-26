@@ -294,7 +294,7 @@ describe("the home's connection", () => {
     // An impostor with a key of its own, holding a port as another macOS
     // user could while the home is not listening.
     const impostor = new DevicePairing({
-      dir: join(scratchDir("infinitary-impostor-"), "devices"),
+      dir: join(scratchDir("heygm-impostor-"), "devices"),
     });
     const heard: Buffer[] = [];
     const ended: Promise<void>[] = [];

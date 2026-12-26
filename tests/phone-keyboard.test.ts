@@ -88,7 +88,7 @@ describe("the native chord's backboard registration witness (INF-355)", () => {
       dispatched = true;
     });
     reader.receive({
-      processImagePath: "/Applications/Infinitary.app/Infinitary",
+      processImagePath: "/Applications/HeyGM.app/HeyGM",
       eventMessage:
         "flushing changes: {\n    contentsMask: 0x8; keyCommandsRegistrations: [environment: keyboardFocus; token: 0x187EFC0B; keyCommands: 33];\n}",
     });
@@ -297,13 +297,10 @@ describe("the native chord's backboard registration witness (INF-355)", () => {
   it("reads the app PID rather than its test runner from the owned simulator's service list", () => {
     // Actual service rows from the before-wait full iPhone journey.
     const services =
-      "23175\t0\tUIKitApplication:com.getinfinitary.infinitary.uitests.xctrunner[6212][rb-legacy]\n11487\t0\tUIKitApplication:com.getinfinitary.infinitary[98ff][rb-legacy]";
-    expect(phoneApplicationPid(services, "com.getinfinitary.infinitary")).toBe(11487);
+      "23175\t0\tUIKitApplication:com.heygm.heygm.uitests.xctrunner[6212][rb-legacy]\n11487\t0\tUIKitApplication:com.heygm.heygm[98ff][rb-legacy]";
+    expect(phoneApplicationPid(services, "com.heygm.heygm")).toBe(11487);
     expect(() =>
-      phoneApplicationPid(
-        services.slice(0, services.indexOf("\n")),
-        "com.getinfinitary.infinitary",
-      ),
+      phoneApplicationPid(services.slice(0, services.indexOf("\n")), "com.heygm.heygm"),
     ).toThrow("got 0");
   });
 });
@@ -784,7 +781,7 @@ const springBoard =
 const bridge =
   "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/Platforms/iphoneos/usr/libexec/CoreSimulatorBridge";
 const phoneApp =
-  "/Users/example/Library/Developer/CoreSimulator/Devices/5D169FC6-C093-46B6-A7D6-B5B9043FD9C3/data/Containers/Bundle/Application/132FC910-FF03-4A0B-9A29-3FD38EB989E2/Infinitary.app/Infinitary";
+  "/Users/example/Library/Developer/CoreSimulator/Devices/5D169FC6-C093-46B6-A7D6-B5B9043FD9C3/data/Containers/Bundle/Application/132FC910-FF03-4A0B-9A29-3FD38EB989E2/HeyGM.app/HeyGM";
 const iphoneLargestSaved = {
   processImagePath: bridge,
   timestamp: "2026-10-28 23:58:42.292000+0000",
@@ -1160,7 +1157,7 @@ function logChild(records: object[] | "hangs" | "stream") {
 }
 
 describe("a display witness the live log dropped (INF-1799)", () => {
-  const clockKey = Symbol.for("infinitary.loadClock");
+  const clockKey = Symbol.for("heygm.loadClock");
   afterEach(() => {
     delete (globalThis as { [clockKey]?: unknown })[clockKey];
   });
@@ -1244,7 +1241,7 @@ const joinLinkTapBegan = Date.parse("2026-10-30T23:13:59.839Z");
 const joinLinkAsked = Date.parse("2026-10-30T23:14:06.750Z");
 
 describe("a tap's outcome on a host too starved to read its witness (INF-2076)", () => {
-  const clockKey = Symbol.for("infinitary.loadClock");
+  const clockKey = Symbol.for("heygm.loadClock");
   afterEach(() => {
     delete (globalThis as { [clockKey]?: unknown })[clockKey];
   });
@@ -1290,7 +1287,7 @@ describe("a tap's outcome on a host too starved to read its witness (INF-2076)",
 // (INF-1786); a split of PhoneJourney may move it into any of the journey's files, and it stays the one value.
 describe("the journey's display request budget", () => {
   it("is the budget PhoneJourney gives its display requests", () => {
-    const journey = "ios/Infinitary/InfinitaryUITests";
+    const journey = "ios/HeyGM/HeyGMUITests";
     const budgets = readdirSync(journey)
       .filter((file) => file.endsWith(".swift"))
       .flatMap((file) => [

@@ -16,7 +16,7 @@
       "x-content-type-options": "nosniff",
       "x-frame-options": "DENY"
     },
-    "body": "<title>What Infinitary is | Infinitary</title>"
+    "body": "<title>What HeyGM is | HeyGM</title>"
   },
   "/install/": {
     "status": 200,
@@ -35,7 +35,7 @@
       "x-content-type-options": "nosniff",
       "x-frame-options": "DENY"
     },
-    "body": "<title>Install | Infinitary</title>"
+    "body": "<title>Install | HeyGM</title>"
   },
   "/no-such-page/": {
     "status": 404,
@@ -54,7 +54,7 @@
       "x-content-type-options": "nosniff",
       "x-frame-options": "DENY"
     },
-    "body": "<title>404 | Infinitary</title>"
+    "body": "<title>404 | HeyGM</title>"
   },
   "plain-http": {
     "status": 301,
@@ -65,7 +65,7 @@
       "content-security-policy": "default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'",
       "cross-origin-opener-policy": "same-origin",
       "cross-origin-resource-policy": "same-origin",
-      "location": "https://getinfinitary.com/privacy/?ref=check",
+      "location": "https://heygm.invalid/privacy/?ref=check",
       "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
       "referrer-policy": "strict-origin-when-cross-origin",
       "server-timing": "cfEdge;dur=113,cfOrigin;dur=0,cfWorker;dur=1",

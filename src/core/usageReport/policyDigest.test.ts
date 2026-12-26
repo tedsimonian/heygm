@@ -17,7 +17,7 @@ import { policyDigest } from "./orgTelemetry";
 
 const ADDRESS_FILE: PolicySource = {
   kind: "file",
-  location: "/Library/Application Support/Infinitary/policy.json",
+  location: "/Library/Application Support/HeyGM/policy.json",
   state: "read",
   values: {},
   unknownKeys: ["policyAddress", "policyKeys"],
@@ -27,7 +27,7 @@ const ADDRESS_FILE: PolicySource = {
 function address(serial: number, answeredAt: string): PolicyAddressSource {
   return {
     kind: "address",
-    location: "https://policy.example.test/infinitary.json",
+    location: "https://policy.example.test/heygm.json",
     state: "read",
     values: { disableBrowser: true },
     unknownKeys: [],

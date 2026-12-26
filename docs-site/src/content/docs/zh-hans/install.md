@@ -1,32 +1,32 @@
 ---
 title: 安装
-description: 下载适用于 Mac、Linux 或 Windows 的 Infinitary 稳定版，或在 App Store 获取 iPhone 和 iPad 版。
+description: 下载适用于 Mac、Linux 或 Windows 的 HeyGM 稳定版，或在 App Store 获取 iPhone 和 iPad 版。
 ---
 
-下载适用于 [Mac](https://getinfinitary.com/downloads/#macos)、[Linux](https://getinfinitary.com/downloads/#linux) 或 [Windows](https://getinfinitary.com/downloads/#windows) 的 Infinitary 稳定版。
+下载适用于 [Mac](https://heygm.invalid/downloads/#macos)、[Linux](https://heygm.invalid/downloads/#linux) 或 [Windows](https://heygm.invalid/downloads/#windows) 的 HeyGM 稳定版。
 如果你想验证下载的文件，请把它的 SHA-256 校验和与下载页面上该文件旁显示的校验和进行比对。
 
 ## 在 Mac 上 {#on-a-mac}
 
 为 Apple 芯片或 Intel 芯片的 Mac 下载 **Disk image (.dmg)**。
-打开它，把 Infinitary 拖到“**应用程序**”。
-如果你选择的是 **ZIP**，请打开它，并把解压出来的 Infinitary 应用移到“**应用程序**”。
+打开它，把 HeyGM 拖到“**应用程序**”。
+如果你选择的是 **ZIP**，请打开它，并把解压出来的 HeyGM 应用移到“**应用程序**”。
 
 ## 在 Linux 上 {#on-linux}
 
 Ubuntu 或 Debian 请选择 **.deb** 安装包，Fedora 或 openSUSE 请选择 **.rpm** 安装包，然后用系统的软件安装器打开它。
-openSUSE 在安装没有签名的软件包前会先询问，所以在 openSUSE 上请在终端里运行 `sudo zypper install --allow-unsigned-rpm ./infinitary-*.rpm` 来安装 .rpm。
+openSUSE 在安装没有签名的软件包前会先询问，所以在 openSUSE 上请在终端里运行 `sudo zypper install --allow-unsigned-rpm ./heygm-*.rpm` 来安装 .rpm。
 Arch 或 Omarchy 请使用 Arch 软件包配方；NixOS 请使用 Nix 配方。
 在其他 x64 或 ARM64 Linux 系统上，请下载 **AppImage**，在它的文件属性中允许它作为程序运行，然后打开它。
 AppImage 无法让你的电脑确认是你本人，所以在那里只能从批准机密使用的手机、Mac 或 Windows PC 允许船员使用机密；.deb、.rpm 和 Arch 软件包会在电脑本身上确认你本人。
 
-在装有 systemd 的 Linux 上，Infinitary 让船员们的程序在自己的分组中运行，处理器优先级低于你的桌面，并受一个内存上限约束，为应用和桌面留出空间。
+在装有 systemd 的 Linux 上，HeyGM 让船员们的程序在自己的分组中运行，处理器优先级低于你的桌面，并受一个内存上限约束，为应用和桌面留出空间。
 程序达到这个上限时，电脑会让它们变慢，只有这样仍不够时才停止其中一个；该程序所属的船员会收到通知，并决定怎么做。
-没有 systemd 时（例如在容器中），没有这个上限；内存耗尽时，电脑会先于 Infinitary 停止船员的某个程序。
+没有 systemd 时（例如在容器中），没有这个上限；内存耗尽时，电脑会先于 HeyGM 停止船员的某个程序。
 
 ## 在 Windows 上 {#on-windows}
 
-Windows 版 Infinitary 是实验版。
+Windows 版 HeyGM 是实验版。
 下载适用于搭载 Intel 或 AMD 64 位处理器的 Windows 11 电脑的 **安装程序 (.exe)**。
 这个安装程序还没有用 Microsoft 验证的证书签名，所以 Windows 不认识它的发布者，会在安装前警告两次：
 
@@ -37,15 +37,15 @@ Windows 版 Infinitary 是实验版。
 如果智能应用控制已打开，Windows 会阻止这个版本，并且不提供运行它的方法。
 请保持智能应用控制打开，等待签名版本。
 
-安装程序只为你一人安装 Infinitary，把它加到开始菜单并打开它。
-如果你的电脑没有 Git for Windows，Infinitary 会在首次启动时提议安装它，因为你的船员需要它。
+安装程序只为你一人安装 HeyGM，把它加到开始菜单并打开它。
+如果你的电脑没有 Git for Windows，HeyGM 会在首次启动时提议安装它，因为你的船员需要它。
 
-Infinitary 让船员们的命令受一个内存上限约束，为应用和桌面留出空间。
+HeyGM 让船员们的命令受一个内存上限约束，为应用和桌面留出空间。
 命令在这个上限之外再申请内存时，Windows 会拒绝，命令可能因内存不足的错误而失败，而不是占满你电脑的内存；该命令所属的船员会收到通知，并决定怎么做。
 
 ## 在 iPhone 和 iPad 上 {#on-iphone-and-ipad}
 
-在 [App Store](https://apps.apple.com/app/infinitary/id6838484382) 获取 iPhone 和 iPad 版 Infinitary。
+在 [App Store](https://apps.apple.com/app/heygm/id0000000000) 获取 iPhone 和 iPad 版 HeyGM。
 如何连接你的电脑，请参阅 [iPhone 和 iPad](/zh-hans/iphone-and-ipad/)。
 
 ## 你需要什么 {#what-you-need}
@@ -56,11 +56,11 @@ Infinitary 让船员们的命令受一个内存上限约束，为应用和桌面
   你的大副至少需要一个能够作答的订阅：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、使用 API 密钥的 OpenRouter，或使用你的 AWS 登录的 Amazon Bedrock。
 - **使用 Claude 需要 Claude Code。**
   如果你使用 Claude 订阅，请先在那台电脑上安装 Claude Code。
-  Infinitary 会使用你安装的 Claude Code。
+  HeyGM 会使用你安装的 Claude Code。
 
 ## 首次启动 {#your-first-launch}
 
-1. 打开 Infinitary。
+1. 打开 HeyGM。
    你的大副会欢迎你，并问它应该住在哪里。
 2. 选择 **这台电脑**，让大副留在你正在使用的电脑上。
    随后会为每个服务商显示一个按钮。
@@ -73,5 +73,5 @@ Infinitary 让船员们的命令受一个内存上限约束，为应用和桌面
 如果你的大副已经在另一台电脑上运行，请选择 **一台已在运行的电脑**，从你正在使用的电脑上控制它。
 每个选项的说明请参阅[首次启动](/zh-hans/first-launch/)。
 
-以后要更新或移除 Infinitary，请参阅[更新和移除 Infinitary](/zh-hans/update-and-remove/)。
+以后要更新或移除 HeyGM，请参阅[更新和移除 HeyGM](/zh-hans/update-and-remove/)。
 如果遇到问题，请参阅[获取帮助](/zh-hans/get-help/)。

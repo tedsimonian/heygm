@@ -109,7 +109,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
   ) => {
     const stages = summarize?.env?.STAGES ?? "";
     const git = { ...process.env, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" };
-    const workspace = scratchDir("infinitary-verify-summary-");
+    const workspace = scratchDir("heygm-verify-summary-");
     const identity = ["-c", "user.name=verify", "-c", "user.email=verify@localhost"];
     execFileSync("git", ["init", "-q", workspace], { env: git });
     execFileSync(
@@ -175,7 +175,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     const json = reporters.find(([name]) => name === "json")?.[1] as { outputFile?: string };
     expect(json?.outputFile ?? "").not.toBe("");
 
-    const verify = loadYamlFile(".github/workflows/verify.yml") as {
+    const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as {
       jobs: {
         lane: { steps: Step[] };
         installer: { uses: string; secrets?: unknown };
@@ -249,9 +249,9 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     // its secrets on, so its job reads its own environment's credentials
     // (docs/public-ci.md, "Release environments").
     expect(JSON.stringify(verify)).not.toContain("secrets.");
-    expect(verify.jobs.installer.uses).toBe("./.github/workflows/mac-installer.yml");
+    expect(verify.jobs.installer.uses).toBe("./.github/upstream-workflows/mac-installer.yml");
     expect(verify.jobs.installer.secrets).toBe("inherit");
-    const release = loadYamlFile(".github/workflows/release.yml") as {
+    const release = loadYamlFile(".github/upstream-workflows/release.yml") as {
       jobs: { verify: Record<string, unknown> };
     };
     expect(release.jobs.verify.secrets).toBeUndefined();
@@ -403,7 +403,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
    * each stage runs in exactly one of them, so none is lost or run twice.
    */
   it("runs each stage when its own inputs passed, whatever else failed, and still ends red", () => {
-    const verify = loadYamlFile(".github/workflows/verify.yml") as {
+    const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as {
       jobs: { lane: { steps: Step[] } };
     };
     const steps = verify.jobs.lane.steps;
@@ -514,13 +514,13 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
    */
   it("keeps the journeys off development signing and the full check's signing proof apart from them", () => {
     const signs = (step: Step) => /\bpnpm codesign:local\b/.test(step.run ?? "");
-    const journeys = loadYamlFile(".github/workflows/journeys.yml") as {
+    const journeys = loadYamlFile(".github/upstream-workflows/journeys.yml") as {
       jobs: Record<string, { steps?: Step[] }>;
     };
     for (const [name, job] of Object.entries(journeys.jobs))
       expect((job.steps ?? []).filter(signs), `journeys.yml ${name}`).toEqual([]);
 
-    const verify = loadYamlFile(".github/workflows/verify.yml") as {
+    const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as {
       jobs: { lane: { steps: Step[] } };
     };
     const steps = verify.jobs.lane.steps;
@@ -555,11 +555,11 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
    * full check's Mac lanes runs it.
    */
   it("runs each later Mac-only test of an edited file alone with the journeys' proof, not in the full check", () => {
-    const verify = loadYamlFile(".github/workflows/verify.yml") as {
+    const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as {
       jobs: { lane: { steps: Step[] } };
     };
     expect(verify.jobs.lane.steps.some((step) => step.run?.includes("e2e-alone"))).toBe(false);
-    const journeys = loadYamlFile(".github/workflows/journeys.yml") as {
+    const journeys = loadYamlFile(".github/upstream-workflows/journeys.yml") as {
       jobs: Record<string, { steps: Step[] }>;
     };
     const steps = journeys.jobs["affected-journeys"]?.steps ?? [];
@@ -601,8 +601,8 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     const assertion = action.runs.steps.find((step) => step.run?.includes("caffeinate"));
     expect(assertion?.shell).toBe("bash");
     // One definition. Neither workflow copies the command.
-    expect(read(".github/workflows/verify.yml")).not.toContain("caffeinate");
-    expect(read(".github/workflows/release.yml")).not.toContain("caffeinate");
+    expect(read(".github/upstream-workflows/verify.yml")).not.toContain("caffeinate");
+    expect(read(".github/upstream-workflows/release.yml")).not.toContain("caffeinate");
 
     type Step = {
       name?: string;
@@ -610,7 +610,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       run?: string;
       with?: Record<string, string>;
     };
-    const verify = loadYamlFile(".github/workflows/verify.yml") as {
+    const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as {
       jobs: {
         lane: {
           defaults: { run: { "working-directory": string } };
@@ -638,7 +638,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       mac.steps.findIndex((step) => step.run?.includes("pnpm test")),
     );
 
-    const release = loadYamlFile(".github/workflows/release.yml") as {
+    const release = loadYamlFile(".github/upstream-workflows/release.yml") as {
       jobs: { release: { steps: Step[] } };
     };
     const signing = firstTry(release.jobs.release.steps);
@@ -658,7 +658,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     // background; the shell then waits for that job, so the stand-in has
     // written its arguments by the time the shell exits - an order, not a
     // guess at how long a loaded runner takes to start it.
-    const workspace = scratchDir("infinitary-runner-awake-");
+    const workspace = scratchDir("heygm-runner-awake-");
     const bin = join(workspace, "bin");
     const args = join(workspace, "assertion-args");
     mkdirSync(bin);

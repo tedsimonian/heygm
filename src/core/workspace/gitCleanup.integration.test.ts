@@ -61,7 +61,7 @@ let trace = "";
 let fetches = 0;
 
 beforeEach(() => {
-  trace = join(scratchDir("infinitary-git-trace-"), "trace.json");
+  trace = join(scratchDir("heygm-git-trace-"), "trace.json");
   vi.stubEnv("GIT_TRACE2_EVENT", trace);
 });
 
@@ -102,7 +102,7 @@ function byHand(dir: string, ...args: string[]): string {
  * it has old history to drop, while the one before it fails at every cleanup.
  */
 function projectDueForCleanup(): string {
-  const root = realpathSync(scratchDir("infinitary-cleanup-"));
+  const root = realpathSync(scratchDir("heygm-cleanup-"));
   const [origin, project] = [join(root, "origin"), join(root, "project")];
   byHand(root, "init", "--quiet", "--initial-branch=main", origin);
   byHand(origin, "commit", "--quiet", "--allow-empty", "-m", "first");
@@ -290,7 +290,7 @@ it("removes an empty lock a stopped git left days ago, so the cleanup drops old 
 // INF-17710: a project with more unnamed loose objects than git's limit was
 // cleaned up again at every fetch, each time to no effect, for hours.
 it("does not clean up again at the next fetch when only objects nothing names are left loose", async () => {
-  const root = realpathSync(scratchDir("infinitary-cleanup-"));
+  const root = realpathSync(scratchDir("heygm-cleanup-"));
   const [origin, project] = [join(root, "origin"), join(root, "project")];
   byHand(root, "init", "--quiet", "--initial-branch=main", origin);
   byHand(origin, "commit", "--quiet", "--allow-empty", "-m", "first");

@@ -191,7 +191,7 @@ function SecretsPage() {
     () => () => {
       const open = openQuestion.current;
       if (open)
-        void window.infinitary.secrets
+        void window.heygm.secrets
           .action({ kind: "answer", pass: open.keep.pass })
           .catch(() => undefined);
     },
@@ -229,7 +229,7 @@ function SecretsPage() {
   // Every read clears the unavailable line a failed read left, so a page that recovers says so.
   const refresh = useCallback(async (round = new ReadRound()) => {
     try {
-      const next = await round.ask("inf:secrets:view", [], () => window.infinitary.secrets.view());
+      const next = await round.ask("inf:secrets:view", [], () => window.heygm.secrets.view());
       if (!live.current) return;
       setView(next);
       setReadError(null);
@@ -242,7 +242,7 @@ function SecretsPage() {
   useEffect(() => {
     live.current = true;
     void refresh();
-    const off = window.infinitary.secrets.onChange(() => void refresh());
+    const off = window.heygm.secrets.onChange(() => void refresh());
     return () => {
       live.current = false;
       off();
@@ -268,7 +268,7 @@ function SecretsPage() {
     setPairedCopyMessage(null);
     setBusy(true);
     try {
-      const next = await window.infinitary.secrets.action(input);
+      const next = await window.heygm.secrets.action(input);
       // A home refresh knows the authorization, not the paired clipboard's outcome.
       if (there !== null && view?.pairedCopyHere && input.kind === "copy")
         setPairedCopyMessage(next.message);
@@ -534,7 +534,7 @@ function SecretsPage() {
               onSend={(password) => act({ kind: "unlock", password })}
             />
           ) : view.restart ? (
-            // Only Infinitary's next start reconciles the write that stopped Secrets, so no Unlock is offered.
+            // Only HeyGM's next start reconciles the write that stopped Secrets, so no Unlock is offered.
             <div className="fm-secrets-notice" data-secrets-restart="">
               <p>{secretsRestartWords(there)}</p>
               {/* Unlock sent from an older window answers with these same words. */}
@@ -1369,7 +1369,7 @@ function SecureEntry({
     setBusy(true);
     setError(null);
     try {
-      const next = await window.infinitary.secrets.entry(input);
+      const next = await window.heygm.secrets.entry(input);
       const saved = next.entries.find((row) => row.ref === next.saved?.ref);
       if (
         saved?.version === input.expectedVersion + 1 &&
@@ -1524,7 +1524,7 @@ function History({ asking, refresh }: { asking: Asking; refresh: () => Promise<v
           <Button
             variant="secondary"
             onClick={() => {
-              void window.infinitary.secrets
+              void window.heygm.secrets
                 .exportHistory()
                 .then((result) =>
                   setMessage(

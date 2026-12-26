@@ -236,7 +236,7 @@ export type KnowledgeFindings = z.infer<typeof knowledgeFindingsSchema>;
  * first mate, their reply or click on a card, a line they typed in a task's
  * Crewmate tab, their standing reply on a task, or their own change in the
  * window. A revision without one was saved on the first mate's judgment, or
- * before Infinitary kept these marks, and is no yes.
+ * before HeyGM kept these marks, and is no yes.
  */
 export const knowledgeDirectionHeardSchema = z.strictObject({
   from: z.enum(["turn", "card", "crewmate-tab", "standing", "window"]),

@@ -38,7 +38,7 @@ describe("budgeted pull-request journey workflow (INF-658)", () => {
       with?: Record<string, string>;
     }[];
   };
-  const source = loadYamlFile(".github/workflows/source-journeys.yml") as {
+  const source = loadYamlFile(".github/upstream-workflows/source-journeys.yml") as {
     jobs: Record<string, Job>;
   };
   const job = source.jobs["source-desktop"];
@@ -86,7 +86,7 @@ describe("budgeted pull-request journey workflow (INF-658)", () => {
   it.each(["parallel", "desktop"])(
     "runs the %s affected and full files through their lane",
     (lane) => {
-      const dir = scratchDir("infinitary-journey-placement-");
+      const dir = scratchDir("heygm-journey-placement-");
       const bin = join(dir, "bin");
       mkdirSync(bin);
       const commands: Record<string, string> = {
@@ -156,7 +156,7 @@ describe("budgeted pull-request journey workflow (INF-658)", () => {
   it.each([1, 2, 3, 4].map((shard) => ({ suite: "alone", shard })))(
     "runs fresh-state share $shard in $suite and keeps its distinct result",
     ({ suite, shard }) => {
-      const dir = scratchDir("infinitary-journey-alone-");
+      const dir = scratchDir("heygm-journey-alone-");
       const bin = join(dir, "bin");
       mkdirSync(bin);
       const commands: Record<string, string> = {
@@ -258,7 +258,7 @@ it.each(
     JSON.parse(readFileSync(join(root, PHONE_PART_TIMES), "utf8")),
   ).map((job) => ({ key: job.key, passes: job.passes })),
 )("runs exactly the passes of dealt $key", ({ key, passes }) => {
-  const phone = loadYamlFile(".github/workflows/phone.yml") as {
+  const phone = loadYamlFile(".github/upstream-workflows/phone.yml") as {
     jobs: Record<string, { steps: { id?: string; run?: string; env?: Record<string, string> }[] }>;
   };
   const gate = phone.jobs["native-phone"]!.steps.find((step) => step.id === "both")!;
@@ -287,11 +287,11 @@ it.each(
 // INF-16773's fix 2 (the captain's "a change to the words fixture runs the Swift word test alone, with no app build or
 // simulator part"): the chooser's job of no passes runs test-phone's package tests alone, with no plan.
 it("runs only the named package suites for the chooser's package test job", () => {
-  const phone = loadYamlFile(".github/workflows/phone.yml") as {
+  const phone = loadYamlFile(".github/upstream-workflows/phone.yml") as {
     jobs: Record<string, { steps: { id?: string; run?: string; env?: Record<string, string> }[] }>;
   };
   const gate = phone.jobs["native-phone"]!.steps.find((step) => step.id === "both")!;
-  const matrix = packageTestJob(["InfinitaryKitTests/PhoneWordsTests"]);
+  const matrix = packageTestJob(["HeyGMKitTests/PhoneWordsTests"]);
   const env = (name: string) =>
     workflowString(gate.env![name]!, { matrix, runner: { temp: "/runner/temp" } });
   const call = recordedWorkflowCall(gate.run!, {
@@ -305,7 +305,7 @@ it("runs only the named package suites for the chooser's package test job", () =
     "node",
     "scripts/test-phone.ts",
     "--package-test",
-    "InfinitaryKitTests/PhoneWordsTests",
+    "HeyGMKitTests/PhoneWordsTests",
     "--evidence",
   ]);
   expect(call.at(-1)).toMatch(/\/phone$/);
@@ -318,7 +318,7 @@ it.each([
   { device: "duo", args: ["--device", "duo"] },
   { device: "iphone", args: ["--device", "iphone"] },
 ])("runs every part on the $device alone for a device call", ({ device, args }) => {
-  const phone = loadYamlFile(".github/workflows/phone.yml") as {
+  const phone = loadYamlFile(".github/upstream-workflows/phone.yml") as {
     jobs: Record<string, { steps: { id?: string; run?: string }[] }>;
   };
   const command = phone.jobs["native-phone"]!.steps.find((step) => step.id === "both")!.run!;
@@ -340,7 +340,7 @@ it.each([
 // INF-4241 piece 8: the phone release's call names no device, so one gate runs every device from one build and keeps
 // each device's evidence in that device's own folder inside the one evidence folder.
 it("runs every part on every device in one gate for the job of every device", () => {
-  const phone = loadYamlFile(".github/workflows/phone.yml") as {
+  const phone = loadYamlFile(".github/upstream-workflows/phone.yml") as {
     jobs: Record<string, { steps: { id?: string; run?: string }[] }>;
   };
   const command = phone.jobs["native-phone"]!.steps.find((step) => step.id === "both")!.run!;
@@ -360,11 +360,11 @@ it("runs every part on every device in one gate for the job of every device", ()
 });
 
 it("refuses an unknown phone device before the gate starts", () => {
-  const phone = loadYamlFile(".github/workflows/phone.yml") as {
+  const phone = loadYamlFile(".github/upstream-workflows/phone.yml") as {
     jobs: Record<string, { steps: { id?: string; run?: string }[] }>;
   };
   const command = phone.jobs["native-phone"]!.steps.find((step) => step.id === "both")!.run!;
-  const folder = scratchDir("infinitary-phone-device-");
+  const folder = scratchDir("heygm-phone-device-");
   const bin = join(folder, "bin");
   mkdirSync(bin);
   const started = join(folder, "started");
@@ -407,14 +407,14 @@ describe("explicit manual verification scope (INF-2374)", () => {
     on: Record<string, { inputs: Record<string, { options?: string[]; default?: unknown }> }>;
     jobs: Record<string, Job>;
   };
-  const verify = loadYamlFile(".github/workflows/verify.yml") as Workflow;
-  const source = loadYamlFile(".github/workflows/source-journeys.yml") as Workflow;
+  const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as Workflow;
+  const source = loadYamlFile(".github/upstream-workflows/source-journeys.yml") as Workflow;
   const head = execFileSync("git", ["rev-parse", "HEAD"], {
     env: hostEnv(),
     encoding: "utf8",
   }).trim();
   function runRequest(step: Step, context: Record<string, unknown>) {
-    const dir = scratchDir("infinitary-request-scope-");
+    const dir = scratchDir("heygm-request-scope-");
     const summary = join(dir, "summary");
     const result = spawnSync("bash", ["--noprofile", "--norc", "-e", "-c", step.run ?? ""], {
       cwd: root,
@@ -440,7 +440,7 @@ describe("explicit manual verification scope (INF-2374)", () => {
     event_name: "workflow_dispatch",
     workflow: "verify",
     sha: head,
-    repository: "infinitary-labs/infinitary-apps",
+    repository: "tedsimonian/heygm",
     ref: "refs/heads/main",
   };
   // A request's inputs, with verify.yml's own defaults for those it leaves out.
@@ -517,7 +517,7 @@ describe("explicit manual verification scope (INF-2374)", () => {
     }
     const legacy = {
       ...github,
-      repository: "infinitary-labs/infinitary",
+      repository: "tedsimonian/heygm",
       ref: "refs/heads/inf/rehearsal",
     };
     expect(
@@ -527,10 +527,10 @@ describe("explicit manual verification scope (INF-2374)", () => {
 
   it("leaves main and release reusable callers outside the manual opt-in", () => {
     for (const workflow of ["main", "release"]) {
-      const caller = loadYamlFile(`.github/workflows/${workflow}.yml`) as Workflow;
+      const caller = loadYamlFile(`.github/upstream-workflows/${workflow}.yml`) as Workflow;
       expect(
         Object.values(caller.jobs).some(
-          (job) => (job as { uses?: string }).uses === "./.github/workflows/verify.yml",
+          (job) => (job as { uses?: string }).uses === "./.github/upstream-workflows/verify.yml",
         ),
       ).toBe(true);
       for (const event_name of ["push", "workflow_dispatch"]) {
@@ -546,7 +546,7 @@ describe("explicit manual verification scope (INF-2374)", () => {
   });
 
   it("propagates a failed Linux journey command instead of reporting success", () => {
-    const dir = scratchDir("infinitary-full-linux-failure-");
+    const dir = scratchDir("heygm-full-linux-failure-");
     const bin = join(dir, "bin");
     mkdirSync(bin);
     // The virtual display's child fails as a real failed journey would.
@@ -718,7 +718,7 @@ describe("explicit manual verification scope (INF-2374)", () => {
     expect(lanes(linuxOnly)).toEqual(["linux-checks"]);
     expect(runs("startup", dispatched(valid))).toBe(false);
     expect(runs("startup", { part: "all", confirm: true, all_journeys: true })).toBe(false);
-    const batch = loadYamlFile(".github/workflows/batch-checks.yml") as {
+    const batch = loadYamlFile(".github/upstream-workflows/batch-checks.yml") as {
       jobs: Record<string, { uses?: string }>;
     };
     expect(verify.jobs.startup?.uses).toBe(batch.jobs.startup?.uses);
@@ -749,7 +749,7 @@ describe("explicit manual verification scope (INF-2374)", () => {
 describe("the phone check request guard (INF-2576)", () => {
   type Step = { name?: string; run?: string; env?: Record<string, string> };
   type Job = { needs?: string | string[]; "runs-on"?: string; steps?: Step[] };
-  const phone = loadYamlFile(".github/workflows/phone.yml") as {
+  const phone = loadYamlFile(".github/upstream-workflows/phone.yml") as {
     on: { workflow_dispatch: { inputs: Record<string, unknown> } };
     jobs: Record<string, Job>;
   };
@@ -758,7 +758,7 @@ describe("the phone check request guard (INF-2576)", () => {
   );
   const branch = { event_name: "workflow_dispatch", ref: "refs/heads/fm/task-7ccc549e" };
   function runGuard(github: Record<string, string>, inputs: Record<string, unknown>) {
-    const dir = scratchDir("infinitary-phone-request-");
+    const dir = scratchDir("heygm-phone-request-");
     const summary = join(dir, "summary");
     const result = spawnSync("bash", ["--noprofile", "--norc", "-e", "-c", step?.run ?? ""], {
       cwd: root,

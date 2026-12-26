@@ -778,7 +778,7 @@ select.fm-runs-on {
   margin-top: 2px;
 }
 
-/* Restart Infinitary sits under the facts, before the strips, left in the row. */
+/* Restart HeyGM sits under the facts, before the strips, left in the row. */
 .fm-devices-row-acts {
   display: flex;
   margin-top: var(--space-3);

@@ -39,7 +39,7 @@ beforeEach(() => {
   minimize = vi.fn(async () => ({ ok: true }));
   show = vi.fn(async () => ({}));
   vi.stubGlobal("window", {
-    infinitary: {
+    heygm: {
       cards: {
         minimize,
         show,
@@ -255,7 +255,7 @@ describe("moves the window's own keys run", () => {
     const write = vi.fn(async (look: object) => look);
     beforeEach(() => {
       write.mockClear();
-      vi.stubGlobal("window", { infinitary: { settings: { setAppearance: write } } });
+      vi.stubGlobal("window", { heygm: { settings: { setAppearance: write } } });
       useShellStore.setState({ cards: [WELCOME, FIX, RELEASE], readyCardId: WELCOME.id });
     });
 

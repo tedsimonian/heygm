@@ -170,7 +170,7 @@ export async function scriptedClaudeWorld(
     clientDir: string;
   }
 > {
-  const root = scratchDir("infinitary-claude-scripted-contract-");
+  const root = scratchDir("heygm-claude-scripted-contract-");
   const configDir = join(root, "claude-config");
   const homeDir = join(root, "home");
   const claudeDir = join(root, "claude");
@@ -218,7 +218,7 @@ export async function scriptedClaudeWorld(
       if (server?.type !== "sdk") return undefined;
       const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
       await server.instance.connect(serverTransport);
-      const mcp = new Client({ name: "infinitary-contract", version: "0" });
+      const mcp = new Client({ name: "heygm-contract", version: "0" });
       await mcp.connect(clientTransport);
       return mcp;
     })();

@@ -170,7 +170,7 @@ describe("Bitbucket projects", () => {
   });
 
   it("uses Bitbucket's API and ignores a development override in a packaged build", () => {
-    const env = { INFINITARY_BITBUCKET_API_URL: "http://localhost:4321/2.0/" };
+    const env = { HEYGM_BITBUCKET_API_URL: "http://localhost:4321/2.0/" };
     expect(bitbucketApiBaseFor(HOST, { packaged: true, env })).toBe(API);
     expect(bitbucketApiBaseFor(HOST, { packaged: false, env })).toBe("http://localhost:4321/2.0");
   });

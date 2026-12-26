@@ -4,7 +4,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 
 /**
  * A stand-in for the voice helper and its 1.6 GB model (src/main/voice/voiceHelperEntry.ts),
- * which every launch forks as its voice helper (INFINITARY_VOICE_HELPER_ENTRY,
+ * which every launch forks as its voice helper (HEYGM_VOICE_HELPER_ENTRY,
  * a development run only) unless a check asks for the app's own
  * (`useAppVoiceHelper`). It speaks the helper's messages
  * (@shared/voiceRecognizer). Every recording still travels from the window
@@ -20,7 +20,7 @@ import { scratchDir } from "../helpers/scratchDirs";
  * marks that it happened, so a later helper answers.
  */
 export function writeVoiceHelperStandIn(text: string, stuckOnce?: string): string {
-  const entry = join(scratchDir("infinitary-voice-helper-"), "voiceHelperStandIn.mjs");
+  const entry = join(scratchDir("heygm-voice-helper-"), "voiceHelperStandIn.mjs");
   writeFileSync(
     entry,
     `import { appendFileSync, existsSync, writeFileSync } from "node:fs";

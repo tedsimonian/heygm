@@ -14,7 +14,7 @@ const require = createRequire(import.meta.url);
 const yaml = createRequire(require.resolve("electron-builder/package.json"))("js-yaml");
 type Kind = "desktop" | "phone" | "package" | "placed-phone" | "virtual-phone" | "release-phone";
 function fixture() {
-  const root = scratchDir("infinitary-mac-check-");
+  const root = scratchDir("heygm-mac-check-");
   const home = join(root, "home");
   const bin = join(root, "bin");
   mkdirSync(home);
@@ -50,15 +50,16 @@ exec ${JSON.stringify(process.execPath)} ${JSON.stringify(join(root, "workload")
     // INF-2202: release checks now call the combined unsigned gate, not host steps.
     const release = kind === "release-phone";
     const phoneWorkflow = release
-      ? yaml.load(readFileSync(".github/workflows/ios-release.yml", "utf8")).jobs.phone.uses
-      : ".github/workflows/phone.yml";
+      ? yaml.load(readFileSync(".github/upstream-workflows/ios-release.yml", "utf8")).jobs.phone
+          .uses
+      : ".github/upstream-workflows/phone.yml";
     const command =
       kind === "package"
         ? JSON.parse(readFileSync("package.json", "utf8")).scripts["test:phone"]
         : yaml
             .load(
               readFileSync(
-                kind === "desktop" ? ".github/workflows/journeys.yml" : phoneWorkflow,
+                kind === "desktop" ? ".github/upstream-workflows/journeys.yml" : phoneWorkflow,
                 "utf8",
               ),
             )
@@ -71,10 +72,10 @@ exec ${JSON.stringify(process.execPath)} ${JSON.stringify(join(root, "workload")
         ...hostEnv(),
         HOME: home,
         CFFIXED_USER_HOME: home,
-        INFINITARY_LOCAL_CODESIGN_DIR: join(home, "unused-signing"),
+        HEYGM_LOCAL_CODESIGN_DIR: join(home, "unused-signing"),
         PATH: `${bin}:${hostEnv().PATH}`,
         RUNNER_TEMP: root,
-        INFINITARY_CHECKS: "local",
+        HEYGM_CHECKS: "local",
         FILES: "tests/e2e/activity-runs.spec.ts",
         CHECK_NAME: name,
         CHECK_FAIL: fail ? "yes" : "",

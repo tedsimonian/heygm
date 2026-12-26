@@ -59,8 +59,8 @@ async function twoCommitsAhead(autonomy: boolean) {
   const worktree = h.tasks.get(taskId)?.worktreeDir;
   if (!worktree) throw new Error("The task started with no working copy.");
   const from = git(project.dir, "rev-parse", "main");
-  mkdirSync(join(worktree, ".infinitary"));
-  writeFileSync(join(worktree, ".infinitary/settings.json"), '{ "rigor": "reviewed" }\n');
+  mkdirSync(join(worktree, ".heygm"));
+  writeFileSync(join(worktree, ".heygm/settings.json"), '{ "rigor": "reviewed" }\n');
   git(worktree, "add", "-A");
   git(worktree, "commit", "-q", "-m", "chore: make the project's tasks careful");
   writeFileSync(join(worktree, "tides.md"), "High tide at noon.\n");

@@ -42,10 +42,10 @@ test("set up from the first mate's computer is reached with Tab and opens this c
 async function setUpJourney(sshPort: number): Promise<void> {
   const app = await launchApp({
     env: {
-      INFINITARY_STAND_IN_ADDRESSES: `${LOCAL},${PRIVATE}`,
-      INFINITARY_STAND_IN_NETWORK_NAME: "sams-mac-mini.local",
-      INFINITARY_STAND_IN_USER: USER,
-      INFINITARY_STAND_IN_OWN_SSH_PORT: String(sshPort),
+      HEYGM_STAND_IN_ADDRESSES: `${LOCAL},${PRIVATE}`,
+      HEYGM_STAND_IN_NETWORK_NAME: "sams-mac-mini.local",
+      HEYGM_STAND_IN_USER: USER,
+      HEYGM_STAND_IN_OWN_SSH_PORT: String(sshPort),
     },
   });
   try {

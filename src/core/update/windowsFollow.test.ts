@@ -16,7 +16,7 @@ import { createInstalledUpdateChecker, WINDOWS_COPY_LOOK_MS } from "./updateChec
 // installer running beside a copy is the Windows update check's
 // (tests/windows/windows-work-copy.spec.ts); this is the follow's own choice.
 
-const BUILDS = "https://builds.example.invalid/infinitary-builds.json";
+const BUILDS = "https://builds.example.invalid/heygm-builds.json";
 const HOME_VERSION = "0.8.19-alpha.3";
 const INSTALLER = "the home's version's Windows installer";
 const sha256Of = (text: string) => createHash("sha256").update(text).digest("hex");
@@ -24,11 +24,11 @@ const sha256Of = (text: string) => createHash("sha256").update(text).digest("hex
 function windowsWindow(keepsOwnCopy: () => boolean) {
   const userDataDir = join(scratchDir("inf-windows-follow-"), "data");
   mkdirSync(userDataDir);
-  const name = `Infinitary-${HOME_VERSION}-windows-x64-setup.exe`;
+  const name = `HeyGM-${HOME_VERSION}-windows-x64-setup.exe`;
   const url = buildDownloadUrl(HOME_VERSION, name);
   const release = buildUpdateTarget({
     version: HOME_VERSION,
-    assetName: `Infinitary-${HOME_VERSION}-universal.zip`,
+    assetName: `HeyGM-${HOME_VERSION}-universal.zip`,
     sha256: "a".repeat(64),
     sourceCommit: "c".repeat(40),
   });
@@ -55,7 +55,7 @@ function windowsWindow(keepsOwnCopy: () => boolean) {
   const updates = createInstalledUpdateChecker({
     app: { version: "0.8.18", packaged: false, userDataDir, platform: "win32" },
     openExternal: () => {},
-    env: { INFINITARY_UPDATE_WINDOWS_INSTALLER: "1", INFINITARY_UPDATE_BUILDS_URL: BUILDS },
+    env: { HEYGM_UPDATE_WINDOWS_INSTALLER: "1", HEYGM_UPDATE_BUILDS_URL: BUILDS },
     fetchImpl,
     followWindows: { end, keepsOwnCopy, workDataDir: userDataDir },
   });
@@ -68,12 +68,12 @@ function windowsWindow(keepsOwnCopy: () => boolean) {
  */
 function workOnTrial(workDataDir: string, before: string, copies: string) {
   mkdirSync(join(workDataDir, "app"), { recursive: true });
-  const service = { label: "Infinitary work", file: join(workDataDir, "work-task.xml") };
+  const service = { label: "HeyGM work", file: join(workDataDir, "work-task.xml") };
   writeFileSync(service.file, `<Command>${before}</Command>\n`);
   writeInstalled(workDataDir, { service, app: before });
   const previous = setAsidePath(workDataDir);
   setAside(previous, [{ path: service.file }, { path: join(workDataDir, "installed.json") }]);
-  const copy = join(copies, "a1b2c3-0.8.19-alpha.3", "Infinitary.exe");
+  const copy = join(copies, "a1b2c3-0.8.19-alpha.3", "HeyGM.exe");
   writeInstalled(workDataDir, { service, app: copy });
   beginTrial(workDataDir, copy, previous);
 }
@@ -151,8 +151,8 @@ describe("a Windows window that also runs a home's work follows the home's versi
       const f = windowsWindow(() => true);
       workOnTrial(
         f.workDataDir,
-        join(scratchDir("programs-"), "Infinitary", "Infinitary.exe"),
-        scratchDir("infinitary-work-"),
+        join(scratchDir("programs-"), "HeyGM", "HeyGM.exe"),
+        scratchDir("heygm-work-"),
       );
       expect(await f.updates.follow?.(HOME_VERSION)).toEqual({ ok: false, reason: "installation" });
       const ready = vi.fn();
@@ -170,8 +170,8 @@ describe("a Windows window that also runs a home's work follows the home's versi
 
   it("follows while a later copy is on trial, whose way back is the copy before", async () => {
     const f = windowsWindow(() => true);
-    const copies = scratchDir("infinitary-work-");
-    workOnTrial(f.workDataDir, join(copies, "a1b2c3-0.8.18", "Infinitary.exe"), copies);
+    const copies = scratchDir("heygm-work-");
+    workOnTrial(f.workDataDir, join(copies, "a1b2c3-0.8.18", "HeyGM.exe"), copies);
     expect(await f.updates.follow?.(HOME_VERSION)).toEqual({ ok: true });
   });
 });

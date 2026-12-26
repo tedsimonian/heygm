@@ -76,7 +76,7 @@ describe("the first mate's own record, cards and places on a computer that contr
     // its own Activity line, names the first mate's computer and keeps the work computer's name.
     expect(record.startNotice).toEqual({
       reason:
-        "Mac Studio cannot get INF-10918's work: its starting ref refs/infinitary/kept/525d77ca is missing on MacBook Pro.",
+        "Mac Studio cannot get INF-10918's work: its starting ref refs/heygm/kept/525d77ca is missing on MacBook Pro.",
     });
 
     // The readings the record's Activity draws in place of its lines: its own note names it,
@@ -115,7 +115,7 @@ describe("the first mate's own record, cards and places on a computer that contr
     const cards = ownCards();
     const [update, pause, soundings] = there("inf:cards:list", cards) as Card[];
     expect(update?.body).toContain("MacBook Pro has alpha 0.7.1-alpha.557.");
-    expect(update?.body).toContain("Update it sends MacBook Pro's Infinitary to it");
+    expect(update?.body).toContain("Update it sends MacBook Pro's HeyGM to it");
     expect(update?.body).not.toMatch(/this computer/i);
     const mark = update?.changes?.marks[0] ?? -1;
     expect(update?.body.slice(mark)).toMatch(/^<p>Update it sends MacBook Pro/);

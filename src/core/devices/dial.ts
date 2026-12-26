@@ -104,7 +104,7 @@ export type DialOptions = {
   signal?: AbortSignal;
   /**
    * A connection's last way to its home (`dialHome`): the addresses heard
-   * announcing Infinitary on the local network right now (`./findHome.ts`),
+   * announcing HeyGM on the local network right now (`./findHome.ts`),
    * looked for only once every address the grant keeps did not answer with
    * the home's key. Each is checked against that key like any other. It is
    * handed this dial's `signal`, so a dial that stops ends the look and every
@@ -462,7 +462,7 @@ export function pinnedAny(
  * Where a connection reaches its home (docs/devices.md, "Finding the home
  * again"): the address that answered last, then every address the grant
  * keeps at once, then, when none answered with the home's key, every address
- * announcing Infinitary on the local network at once (`find`), each time
+ * announcing HeyGM on the local network at once (`find`), each time
  * beside the address that answered last. A
  * grant that reaches its home only through the home's SSH, or a dial that
  * names its target, goes only there, as before.
@@ -752,7 +752,7 @@ function pairedAs(device: PairingDevice, kind: DeviceKind, again: boolean): bool
  * `POST FETCH_APP_PATH` with no code, on TLS pinned to the home's key and
  * showing the device's own, which is what proves it. With `want`, its own
  * system and chip, the home answers the Firstmate for them (docs/devices.md,
- * "Infinitary for another system"). The answer goes into `sink`, or the one
+ * "HeyGM for another system"). The answer goes into `sink`, or the one
  * `sink` opens for the answer's `Content-Type` (`FETCH_APP_TYPES`), which it
  * ends; resolves once all of it came, and rejects with the home's refusal
  * (`PairRefusedError`) or an answer cut short, leaving `sink` open. A sink
@@ -826,7 +826,7 @@ export async function fetchFromHome(
                   ? new PairRefusedError(refusal.data.refused, refusal.data.reason)
                   : new PairRefusedError(
                       "other",
-                      `${HOME.The} would not send Infinitary (${response.statusCode ?? 0}).`,
+                      `${HOME.The} would not send HeyGM (${response.statusCode ?? 0}).`,
                     ),
               );
             });
@@ -838,7 +838,7 @@ export async function fetchFromHome(
             if (response.complete) resolve();
             else
               reject(
-                new Error(`Infinitary did not arrive whole from the ${COMPUTER.one} that sent it.`),
+                new Error(`HeyGM did not arrive whole from the ${COMPUTER.one} that sent it.`),
               );
           });
           const into =
@@ -856,11 +856,11 @@ export async function fetchFromHome(
         },
       );
       quietFor(asked, options, () =>
-        asked.destroy(new Error(`${HOME.The} stopped sending Infinitary.`)),
+        asked.destroy(new Error(`${HOME.The} stopped sending HeyGM.`)),
       );
       asked.once("error", reject);
       // A run that stops lets the copy go at once, leaving the sink open.
-      const stop = () => asked.destroy(new Error("Infinitary stopped here before all of it came."));
+      const stop = () => asked.destroy(new Error("HeyGM stopped here before all of it came."));
       stopping.stop = stop;
       if (options.signal?.aborted) stop();
       else options.signal?.addEventListener("abort", stop, { once: true });

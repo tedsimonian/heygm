@@ -13,7 +13,7 @@ import { checkCodexCli, parseCodexVersion } from "./codexCli";
  */
 
 function onPath() {
-  const dir = scratchDir("infinitary-codex-cli-");
+  const dir = scratchDir("heygm-codex-cli-");
   const file = join(dir, "codex");
   writeFileSync(file, "#!/bin/sh\necho codex-cli 0.155.1\n");
   chmodSync(file, 0o755);
@@ -52,7 +52,7 @@ describe("the Codex CLI check", () => {
     });
   });
 
-  it("takes INFINITARY_CODEX_CLI outright, and a missing one is no Codex rather than the one on the path", async () => {
+  it("takes HEYGM_CODEX_CLI outright, and a missing one is no Codex rather than the one on the path", async () => {
     const { file, env } = onPath();
     const reach = {
       platform: "darwin",
@@ -60,10 +60,10 @@ describe("the Codex CLI check", () => {
       lookup: async () => file,
     };
     await expect(
-      checkCodexCli({ ...reach, env: { ...env, INFINITARY_CODEX_CLI: join(env.HOME, "nothing") } }),
+      checkCodexCli({ ...reach, env: { ...env, HEYGM_CODEX_CLI: join(env.HOME, "nothing") } }),
     ).resolves.toEqual({ state: "missing" });
     await expect(
-      checkCodexCli({ ...reach, env: { PATH: "", INFINITARY_CODEX_CLI: file } }),
+      checkCodexCli({ ...reach, env: { PATH: "", HEYGM_CODEX_CLI: file } }),
     ).resolves.toMatchObject({ state: "ready", executable: file });
   });
 });

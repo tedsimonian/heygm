@@ -105,7 +105,7 @@ export function stampVersion(app: string, version: string): void {
   const versioned = new Map([["Contents/Info.plist", true]]);
   for (const helper of ["", " (GPU)", " (Plugin)", " (Renderer)"])
     versioned.set(
-      `Contents/Frameworks/Infinitary Helper${helper}.app/Contents/Info.plist`,
+      `Contents/Frameworks/HeyGM Helper${helper}.app/Contents/Info.plist`,
       false,
     );
   // The universal merge names the archive's digest in every Info.plist in the
@@ -129,7 +129,7 @@ export function stampVersion(app: string, version: string): void {
 
 /** Where a version's app is kept: a folder of its own under `root`, as electron-builder lays out its output. */
 export const copyPath = (root: string, version: string) =>
-  join(root, version, "mac-universal/Infinitary.app");
+  join(root, version, "mac-universal/HeyGM.app");
 
 /**
  * electron-builder's signing options for its own app, for a copy of that app.

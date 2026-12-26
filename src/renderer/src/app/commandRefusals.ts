@@ -559,7 +559,7 @@ const REFUSALS: Readonly<
       ? null
       : facts.updateAway
         ? m.devicesRemoteOutOfReach({ name: facts.updateAway })
-        : m.refuseInfinitaryCouldNotConfirmHowThisCopy(),
+        : m.refuseHeyGMCouldNotConfirmHowThisCopy(),
   // From anywhere, Settings included: only where the first mate's computer answers its update from here.
   "updates.home": (s) =>
     isView(s.thisMac) && s.thisMac.homeUpdates ? null : m.refuseNoUpdateIsAvailable(),
@@ -608,8 +608,6 @@ const REFUSALS: Readonly<
       : null) ??
     secretsMoveRefusal(s) ??
     mainMessageRefusal(s),
-  // Only while the message box takes words.
-  "projects.move-from-firstmate": mainMessageRefusal,
   "automation.pause-all": () => null,
   // This window's own music, wherever the first mate lives.
   "ambient.toggle": () => null,

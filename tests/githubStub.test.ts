@@ -569,7 +569,7 @@ describe("a saved story's title through the real GitHub forge and the stand-in",
 
   async function arrange() {
     const { github, forge } = await forgeOver({ [STORY_BRANCH]: HEAD });
-    const root = scratchDir("infinitary-github-story-title-");
+    const root = scratchDir("heygm-github-story-title-");
     const media = join(root, "cards");
     const worktree = join(root, "work");
     mkdirSync(media);
@@ -670,7 +670,7 @@ describe("a saved story's title through the real GitHub forge and the stand-in",
       });
       const opened = await at.publish(at.draft, () => true);
       const received = at.github.requestText(opened.number ?? 0)?.description ?? "";
-      expect(received).not.toContain("infinitary-story");
+      expect(received).not.toContain("heygm-story");
       expect(readRecord(received, HEAD)).toEqual(
         named ? { ok: true, live: expect.anything() } : { ok: false, problem: "no record" },
       );

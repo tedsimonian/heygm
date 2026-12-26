@@ -20,7 +20,7 @@ import { gateHomeOrder } from "./localYesOrders";
  * The rule (INF-10846's approved plan; docs/managed-policy.md, "A yes on
  * this computer"): on a computer whose own policy sets
  * `requireLocalApproval`, no order from its home that opens a crew
- * conversation or gives one words, reaches a file, or replaces Infinitary
+ * conversation or gives one words, reaches a file, or replaces HeyGM
  * there runs until the person at that computer said yes to that home; an
  * update runs only on a yes to that very update, naming its two versions,
  * and that yes is spent by it; while the policy does not ask, and for every
@@ -105,7 +105,7 @@ function reach(state: YesState, required: boolean): LocalYes {
   let now = Date.UTC(2026, 11, 10, 9);
   let asking = true;
   const yes = createLocalYes({
-    folder: scratchDir("infinitary-local-yes-bounded-"),
+    folder: scratchDir("heygm-local-yes-bounded-"),
     required: () => asking,
     computer: () => "Build Mac",
     now: () => now,

@@ -7,7 +7,7 @@ import { RootKeys, sha256 } from "./custody";
 /**
  * Intent: part 1 of INF-15946's approved plan (secret-always-allowed), from
  * the captain's ask for "a setting that makes a secret never ask the user for
- * approval (always allow for any usage from within infinitary)". The rule,
+ * approval (always allow for any usage from within heygm)". The rule,
  * checked over every case up to its bound on the real saved record:
  *
  * A use runs with no card only when every key it names is Always allowed or

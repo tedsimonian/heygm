@@ -27,10 +27,10 @@ const ANSWER_BODY =
   "<p><code>src/meter.ts</code> exports <code>LITRES_PER_PULSE</code> (0.5) and <code>litres(pulses)</code>.</p>";
 
 const READ_LINE = Object.keys(READ_FILES)
-  .map((path) => `infinitary-project-axi read --project ${READ_PROJECT_NAME} --path ${path}`)
+  .map((path) => `heygm-project-axi read --project ${READ_PROJECT_NAME} --path ${path}`)
   .join("; ");
 const ANSWER_LINE = [
-  `infinitary-card-axi emit --title '${ANSWER_TITLE}' --answering --body "$(cat <<'EOF'`,
+  `heygm-card-axi emit --title '${ANSWER_TITLE}' --answering --body "$(cat <<'EOF'`,
   ANSWER_BODY,
   "EOF",
   ')"',

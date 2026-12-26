@@ -17,7 +17,7 @@ const KEPT_FOLDER = 'K="$HOME/Applications"';
 /**
  * Takes the copy on its input into a private folder beside where it is
  * kept, checked with the far system's own unpack (`$1` its SHA-256), then
- * moves it into place and says where as `infinitary:kept=<path>`. A copy
+ * moves it into place and says where as `heygm:kept=<path>`. A copy
  * kept there before is replaced; the account's data is never touched.
  * Exit 3: no folder; 4: the copy did not arrive whole. Null for a form the
  * system does not take.
@@ -41,7 +41,7 @@ export function homeReceive(far: FarSystem, form: CopyForm): string | null {
     'S="$1"',
     KEPT_FOLDER,
     'mkdir -p "$K" || exit 3',
-    'T="$(mktemp -d "$K/.infinitary-XXXXXX")" || exit 3',
+    'T="$(mktemp -d "$K/.heygm-XXXXXX")" || exit 3',
     "trap 'rm -rf \"$T\"' EXIT",
     "trap 'exit 5' HUP INT TERM",
     'set -- "$T" "$S"',
@@ -50,19 +50,19 @@ export function homeReceive(far: FarSystem, form: CopyForm): string | null {
     unpack,
     ") || exit 4",
     ...place,
-    "printf 'infinitary:kept=%s\\n' \"$N\"",
+    "printf 'heygm:kept=%s\\n' \"$N\"",
   ].join("\n");
 }
 
 /**
- * Prints `infinitary:private=yes` when this computer has an IPv4 address on
+ * Prints `heygm:private=yes` when this computer has an IPv4 address on
  * a local or private network (as `dialNetwork` reads one: 10/8, 172.16/12,
  * 192.168/16, or Tailscale's 100.64/10), which a computer joining it dials.
  */
 // i18n-exempt: a shell script run on the other computer, never shown
 const PRIVATE_ADDRESS = [
   'A="$(ip -o -4 addr show 2>/dev/null || ifconfig 2>/dev/null)"',
-  "if printf '%s\\n' \"$A\" | grep -Eq 'inet (10\\.|192\\.168\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.|100\\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\\.)'; then printf 'infinitary:private=yes\\n'; fi",
+  "if printf '%s\\n' \"$A\" | grep -Eq 'inet (10\\.|192\\.168\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.|100\\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\\.)'; then printf 'heygm:private=yes\\n'; fi",
 ];
 
 /** The line that opens NixOS's own nftables table, as an extended regular expression. */
@@ -87,7 +87,7 @@ const IPTABLES_TAKE =
 const NFTABLES_TAKE = `!d && /${NIXOS_TABLE}/ { t = 1 } t { if ($0 ~ /^[[:space:]]*tcp dport [{] [0-9, -]+ [}] accept[[:space:]]*$/) { s = $0; sub(/^[^{]*[{]/, "", s); sub(/[}].*$/, "", s); m = split(s, a, ","); for (i = 1; i <= m; i++) { k = split(a[i], r, "-"); if (p + 0 >= r[1] + 0 && p + 0 <= r[k] + 0) f = 1 } } d += gsub(/[{]/, "{") - gsub(/[}]/, "}"); if (d <= 0) t = 0 } END { exit !f }`;
 
 /**
- * Prints `infinitary:firewall=<name>` for the Linux firewall that may keep
+ * Prints `heygm:firewall=<name>` for the Linux firewall that may keep
  * this computer's other computers out, read as `firewallKeepsOut` reads it
  * there (src/core/devices/firewall.ts): ufw on, firewalld running without
  * the port open outside Fedora Workstation's zone, or NixOS's own with no
@@ -98,17 +98,17 @@ const NFTABLES_TAKE = `!d && /${NIXOS_TABLE}/ { t = 1 } t { if ($0 ~ /^[[:space:
 // i18n-exempt: a shell script run on the other computer, never shown
 export const FIREWALL = [
   "if grep -Eqi '^[[:space:]]*ENABLED[[:space:]]*=[[:space:]]*yes[[:space:]]*$' /etc/ufw/ufw.conf 2>/dev/null; then",
-  "  printf 'infinitary:firewall=ufw\\n'",
+  "  printf 'heygm:firewall=ufw\\n'",
   "elif command -v systemctl >/dev/null 2>&1; then",
   "  if command -v firewall-cmd >/dev/null 2>&1 && systemctl is-active --quiet firewalld.service; then",
-  `    if ! firewall-cmd --query-port=${CONNECTION_PORT}/tcp >/dev/null 2>&1 && [ "$(firewall-cmd --get-default-zone 2>/dev/null)" != FedoraWorkstation ]; then printf 'infinitary:firewall=firewalld\\n'; fi`,
+  `    if ! firewall-cmd --query-port=${CONNECTION_PORT}/tcp >/dev/null 2>&1 && [ "$(firewall-cmd --get-default-zone 2>/dev/null)" != FedoraWorkstation ]; then printf 'heygm:firewall=firewalld\\n'; fi`,
   "  elif [ -e /etc/NIXOS ] && systemctl is-active --quiet firewall.service; then",
   `    F="$(U=firewall.service; ${UNIT_STARTS} | head -n 1)"`,
-  `    if [ -z "$F" ] || ! awk -v p=${CONNECTION_PORT} '${IPTABLES_TAKE}' "$F" 2>/dev/null; then printf 'infinitary:firewall=nixos\\n'; fi`,
+  `    if [ -z "$F" ] || ! awk -v p=${CONNECTION_PORT} '${IPTABLES_TAKE}' "$F" 2>/dev/null; then printf 'heygm:firewall=nixos\\n'; fi`,
   "  elif [ -e /etc/NIXOS ] && systemctl is-active --quiet nftables.service; then",
   '    R=""',
   `    for F in $(U=nftables.service; ${UNIT_STARTS}); do [ -n "$R" ] || ! grep -Eq '${NIXOS_TABLE}' "$F" 2>/dev/null || R="$F"; done`,
-  `    if [ -n "$R" ] && ! awk -v p=${CONNECTION_PORT} '${NFTABLES_TAKE}' "$R"; then printf 'infinitary:firewall=nixos\\n'; fi`,
+  `    if [ -n "$R" ] && ! awk -v p=${CONNECTION_PORT} '${NFTABLES_TAKE}' "$R"; then printf 'heygm:firewall=nixos\\n'; fi`,
   "  fi",
   "fi",
 ];
@@ -118,7 +118,7 @@ export const FIREWALL = [
  * Ubuntu package's program): first what the welcome screen says of that
  * computer - a private address, its firewall, and on a Mac whether this
  * account is logged in, since its agent starts only in a logged-in session
- * - then `start-at-boot`, its exit as `infinitary:boot=<code>`, then on
+ * - then `start-at-boot`, its exit as `heygm:boot=<code>`, then on
  * Linux whether this account lingers. Exit 4: no program there.
  */
 // i18n-exempt: a shell script run on the other computer, never shown
@@ -132,15 +132,15 @@ export const HOME_START = [
   '[ -x "$X" ] || exit 4',
   ...PRIVATE_ADDRESS,
   'if [ "$O" = Darwin ]; then',
-  "  launchctl print \"gui/$(id -u)\" >/dev/null 2>&1 || printf 'infinitary:login=no\\n'",
+  "  launchctl print \"gui/$(id -u)\" >/dev/null 2>&1 || printf 'heygm:login=no\\n'",
   "else",
   ...FIREWALL.map((line) => `  ${line}`),
   "fi",
   '"$X" start-at-boot </dev/null >/dev/null 2>&1',
-  "printf 'infinitary:boot=%s\\n' \"$?\"",
+  "printf 'heygm:boot=%s\\n' \"$?\"",
   'if [ "$O" != Darwin ]; then',
   '  L="$(loginctl show-user "$(id -un)" -p Linger --value 2>/dev/null)"',
-  "  [ \"$L\" = yes ] || printf 'infinitary:linger=off\\n'",
+  "  [ \"$L\" = yes ] || printf 'heygm:linger=off\\n'",
   "fi",
 ].join("\n");
 
@@ -160,7 +160,7 @@ const ADD_KEYS = [
 ].join("\n");
 
 /** The account a root sign-in makes there for the first mate. */
-export const HOME_ACCOUNT = "infinitary";
+export const HOME_ACCOUNT = "heygm";
 
 /**
  * What root runs once the person agreed to make an account there: an
@@ -168,7 +168,7 @@ export const HOME_ACCOUNT = "infinitary";
  * lets in added to its own, owned by it alone, and linger on so its first
  * mate runs before anyone logs in. An account of that name already there
  * is kept, and only the keys it lacks are added. Says
- * `infinitary:account=<name>` once it can sign in. Exit 6: no keys to carry;
+ * `heygm:account=<name>` once it can sign in. Exit 6: no keys to carry;
  * exit 7: the account has no home folder.
  *
  * The keys are written as that account (`su`), never as root: an existing
@@ -187,7 +187,7 @@ export const MAKE_ACCOUNT = [
   '{ [ -n "$H" ] && [ "$H" != / ] && [ -d "$H" ]; } || exit 7',
   `su -s /bin/sh "$U" -c '${ADD_KEYS}' firstmate "$H" < "$HOME/.ssh/authorized_keys"`,
   'loginctl enable-linger "$U" 2>/dev/null || true',
-  "printf 'infinitary:account=%s\\n' \"$U\"",
+  "printf 'heygm:account=%s\\n' \"$U\"",
 ].join("\n");
 
 /** What `HOME_START` said of that computer. */
@@ -206,7 +206,7 @@ export type HomeStarted = {
 export function readHomeStarted(stdout: string): HomeStarted {
   const said = new Map<string, string>();
   for (const line of stdout.split("\n")) {
-    const match = /^infinitary:([a-z]+)=(.*)$/.exec(line.trim());
+    const match = /^heygm:([a-z]+)=(.*)$/.exec(line.trim());
     if (match?.[1] && !said.has(match[1])) said.set(match[1], match[2] ?? "");
   }
   const boot = said.get("boot");

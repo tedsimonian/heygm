@@ -12,13 +12,13 @@ const [, , argument, name] = process.argv;
 if (!argument || !name) throw new Error("Pass the control file and the computer's name");
 const output = resolve(argument);
 mkdirSync(dirname(output), { recursive: true });
-const root = scratchDir("infinitary-phone-second-home-");
+const root = scratchDir("heygm-phone-second-home-");
 const home = join(root, "home");
 mkdirSync(home);
 process.env.HOME = home;
 process.env.CFFIXED_USER_HOME = home;
 process.env.PI_OFFLINE = "1";
-process.env.INFINITARY_LOCAL_CODESIGN_DIR = join(home, "signing-unused");
+process.env.HEYGM_LOCAL_CODESIGN_DIR = join(home, "signing-unused");
 const runner = await openModuleRunner();
 const { startPhoneHome } = await runner.import<typeof import("./phoneHome")>(
   join(REPO_ROOT, "tests/helpers/phoneHome.ts"),

@@ -11,7 +11,7 @@ import { failureOf, NO_CHANNEL_CODE, NO_CHANNEL_LEADS } from "./useFailure";
  * file argument copies, the launcher's lines, words that look like reason
  * names, paths elsewhere and a private marker:
  *
- * Whatever a failed run writes, the reason Infinitary works out is either
+ * Whatever a failed run writes, the reason HeyGM works out is either
  * none or one value of the closed list, and holds no text the run wrote.
  */
 const SEED = 7917;
@@ -25,13 +25,13 @@ function random(seed: number) {
   };
 }
 
-const RUN = "/private/var/folders/xy/T/infinitary-secret-run-5d1c";
+const RUN = "/private/var/folders/xy/T/heygm-secret-run-5d1c";
 const SLOTS = [join(RUN, "inputs", "program"), join(RUN, "inputs", "interpreter")];
 const INPUT = join(RUN, "inputs", "1", "wrapper.sh");
 const COPIES = SLOTS.map((slot) => join(slot, "run.sh"));
 const MARKER = "private-output-7f3a";
 
-/** Lines of the shapes a failed run prints, some naming Infinitary's own strings. */
+/** Lines of the shapes a failed run prints, some naming HeyGM's own strings. */
 function line(next: (n: number) => number): string {
   const slot = SLOTS[next(SLOTS.length)] ?? RUN;
   const name = [`${MARKER}.js`, "lib.sh", `tool ${MARKER}`, "../../../etc/passwd", ""][next(5)];

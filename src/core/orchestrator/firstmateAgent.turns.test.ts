@@ -344,7 +344,7 @@ describe("FirstmateAgent", () => {
   });
 
   // Intent: INF-7554, piece 1 of the approved plan. Asked to restart
-  // Infinitary on a computer its own computer reached over SSH, the first
+  // HeyGM on a computer its own computer reached over SSH, the first
   // mate said it could not; while a computer carries the SSH fact, the
   // context's computers rule tells it to plan such a step as a task instead.
   it("serves the SSH reach rule only while a computer carries its SSH address (INF-7554)", async () => {
@@ -634,7 +634,7 @@ describe("FirstmateAgent", () => {
     // The real sign-in service over a real store; only the host's answer
     // to "who is this?" is scripted.
     let answer: ForgeWhoAmI = { state: "ok", login: "octo" };
-    const store = new ForgeSignInStore(scratchDir("infinitary-lives-signins-"));
+    const store = new ForgeSignInStore(scratchDir("heygm-lives-signins-"));
     const signIns = new ForgeSignIns({
       store,
       providers: [
@@ -658,7 +658,7 @@ describe("FirstmateAgent", () => {
       },
     });
     const folder = (name: string, origin: string) => {
-      const dir = scratchDir(`infinitary-lives-${name}-`);
+      const dir = scratchDir(`heygm-lives-${name}-`);
       execFileSync("git", ["init", "--initial-branch=main", dir], { stdio: "pipe" });
       execFileSync("git", ["-C", dir, "remote", "add", "origin", origin], { stdio: "pipe" });
       return dir;
@@ -721,7 +721,7 @@ describe("FirstmateAgent", () => {
       nameOf: (id: string) => (id === "mini" ? "Kun's Mac mini" : id),
     } as unknown as CrewMachines;
     const adopt = async (repos: RepoRegistry, name: string) => {
-      const dir = scratchDir(`infinitary-places-${name}-`);
+      const dir = scratchDir(`heygm-places-${name}-`);
       execFileSync("git", ["init", "--initial-branch=main", dir], { stdio: "pipe" });
       execFileSync(
         "git",

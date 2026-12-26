@@ -32,7 +32,7 @@ import { MAC_ONLY_TAG } from "./tags";
 /**
  * The command a home gives for a computer that runs its work
  * (src/core/devices/joinCommand.ts, docs/helper.md), typed into Terminal:
- * for another user on this Mac, for another Mac that gets Infinitary from the
+ * for another user on this Mac, for another Mac that gets HeyGM from the
  * home or downloads the published version, and on Linux with no screen,
  * where the window says to use that command instead.
  */
@@ -101,7 +101,7 @@ test("the command for another Mac gets Firstmate from the home, and the copy it 
   test.skip(process.platform !== "darwin", "the command for another Mac gets a Mac's app");
   // The home sends a bundle whose program starts the built app, as an
   // installed Firstmate's own program is the app itself.
-  const bundle = join(scratchDir("infinitary-run-work-bundle-"), "Firstmate 3000.app");
+  const bundle = join(scratchDir("heygm-run-work-bundle-"), "Firstmate 3000.app");
   mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
   const program = join(bundle, "Contents", "MacOS", "Firstmate 3000");
   writeFileSync(
@@ -123,7 +123,7 @@ test("the command for another Mac gets Firstmate from the home, and the copy it 
   expect(await ran.exited).toBe(0);
   expect(ran.lines()).toEqual([
     ...macAsk("MacBook Pro", ME.name),
-    "Type yes to agree: Getting Infinitary from MacBook Pro… done.",
+    "Type yes to agree: Getting HeyGM from MacBook Pro… done.",
     ...helperWords.joined(THIS_MAC, "MacBook Pro", ME.name, "running"),
   ]);
   expect(at.pairing.list()).toEqual([
@@ -146,7 +146,7 @@ function noScreen(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
 }
 
 /**
- * INF-1181's accepted plan: on Linux with no display, Infinitary's window
+ * INF-1181's accepted plan: on Linux with no display, HeyGM's window
  * says in two plain lines to use Run a command there, and exits 1 without
  * Chromium's crash. Data: the built app started as its window, with the
  * display unset. Completion: the process exits. Linux only: a Mac always
@@ -157,7 +157,7 @@ test("on Linux with no screen, the window says to use Run a command there and ex
   const me = user();
   const child = spawn(electronPath as unknown as string, [builtAppDir()], {
     env: noScreen(me.env),
-    cwd: scratchDir("infinitary-run-work-cwd-"),
+    cwd: scratchDir("heygm-run-work-cwd-"),
     detached: process.platform !== "win32",
   });
   children.push(trackChildTree(child));
@@ -173,14 +173,14 @@ test("on Linux with no screen, the window says to use Run a command there and ex
 /**
  * INF-1181's accepted plan and the captain's "linger" pick. Promise: on
  * Linux with no display, the command from Run a command there joins with
- * the Infinitary installed there - nothing downloaded or got from the home -
+ * the HeyGM installed there - nothing downloaded or got from the home -
  * which asks its own yes and runs in the background, and the command's last
  * lines name the one sudo line that keeps the work on after logout where
  * systemd does not let this user. Data: the built app as the installed
  * program, the display unset, a home with nothing to send. Completion: the
  * command exits. Linux only: the command joins this way only there.
  */
-test("on Linux with no screen, the command joins with the Infinitary installed there and names the line that keeps it on after logout", async () => {
+test("on Linux with no screen, the command joins with the HeyGM installed there and names the line that keeps it on after logout", async () => {
   test.skip(process.platform !== "linux", "the command joins with an installed copy on Linux");
   const at = await home(ME.uid + 1);
   const me = user();
@@ -190,7 +190,7 @@ test("on Linux with no screen, the command joins with the Infinitary installed t
     `#!/bin/sh\nexec ${shellWord(electronPath as unknown as string)} ${shellWord(builtAppDir())} "$@"\n`,
     { mode: 0o755 },
   );
-  const record = scratchDir("infinitary-run-work-linux-record-");
+  const record = scratchDir("heygm-run-work-linux-record-");
   const command = joinCommand({
     for: "another-mac",
     link: await at.link(),
@@ -232,7 +232,7 @@ test("the command for another Mac downloads the published version, and the copy 
   test.skip(process.platform !== "darwin", "the command downloads a Mac's app");
   const program = (bundle: string) => join(bundle, "Contents", "MacOS", "Firstmate 3000");
   const app = (marker: string) => {
-    const bundle = join(scratchDir("infinitary-run-work-bundle-"), "Firstmate 3000.app");
+    const bundle = join(scratchDir("heygm-run-work-bundle-"), "Firstmate 3000.app");
     mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
     mkdirSync(join(bundle, "Contents", "Resources"), { recursive: true });
     writeFileSync(
@@ -267,7 +267,7 @@ test("the command for another Mac downloads the published version, and the copy 
     const shown = ran.lines().map((line) => line.split("\r").at(-1)?.replace("\x1b[K", "") ?? "");
     expect(shown).toEqual([
       ...macAsk("MacBook Pro", ME.name),
-      expect.stringMatching(/^Downloading Infinitary… \S+ [KMG]?B of \S+ [KMG]?B, done\.$/),
+      expect.stringMatching(/^Downloading HeyGM… \S+ [KMG]?B of \S+ [KMG]?B, done\.$/),
       ...helperWords.joined(THIS_MAC, "MacBook Pro", ME.name, "running"),
     ]);
     expect(at.pairing.list()).toEqual([

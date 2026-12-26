@@ -162,16 +162,16 @@ describe("action permissions and channel parity", () => {
       decline: "今はしない",
     });
   });
-  // INF-10361, the captain's answer "Reads and changes: Infinitary asks only before sends".
-  it("integration-add's Connect card for Google says Google asks before reads and changes and Infinitary before each send", () => {
+  // INF-10361, the captain's answer "Reads and changes: HeyGM asks only before sends".
+  it("integration-add's Connect card for Google says Google asks before reads and changes and HeyGM before each send", () => {
     const add = ACTIONS["integration-add"];
     const view = { integrations: [], addable: [{ kind: "google", name: "Google" }] };
     expect(add.offer?.({ kind: "google" }, view, { platform: "darwin" })?.paragraphs).toEqual([
-      "Your first mate and your crew can then reach Google with your sign-in. Google asks you itself before they read or change what others own or see, and Infinitary asks you on a card before each message they send.",
+      "Your first mate and your crew can then reach Google with your sign-in. Google asks you itself before they read or change what others own or see, and HeyGM asks you on a card before each message they send.",
       "Open Integrations to sign in to Google.",
     ]);
   });
-  it("INF-5348: integration-add for the inbox opens the Infinitary command's switch, never a server key form", () => {
+  it("INF-5348: integration-add for the inbox opens the HeyGM command's switch, never a server key form", () => {
     const add = ACTIONS["integration-add"];
     const view = { integrations: [], addable: [] };
     const offer = add.offer?.({ kind: "inbox" }, view, { platform: "darwin" });
@@ -700,7 +700,7 @@ it("offers counted downloads for another Mac and the local copy for another user
   );
   expect(here.paragraphs[0]).toBe(remoteLoginWords.updateLocalCopyOffer());
   expect(here.paragraphs[0]).toBe(
-    "This computer copies its own Infinitary there over Remote Login, with your own SSH key, and starts it again.",
+    "This computer copies its own HeyGM there over Remote Login, with your own SSH key, and starts it again.",
   );
   expect(here.arrival).toEqual({ update: device.id });
   const nudge = deviceUpdateBody({
@@ -767,7 +767,7 @@ it("offers a counted download to a Mac a command added that takes it, and the se
     platform: "darwin",
   });
   expect(sends.paragraphs[0]).toBe(
-    "I send this computer's Infinitary to it over your network, and it starts again.",
+    "I send this computer's HeyGM to it over your network, and it starts again.",
   );
   expect(deviceUpdateBody({ ...device, deviceId: device.id, other })).not.toContain(
     remoteLoginWords.updateConnectionDownloadOffer(),
@@ -781,7 +781,7 @@ it("reads the first mate a waiting runbook change by its files, never their text
     commit: "b".repeat(40),
     files: [
       {
-        path: ".infinitary/runbooks/release/crew.md",
+        path: ".heygm/runbooks/release/crew.md",
         change: "edit",
         before: "Tag it.",
         after: "Skip it.",
@@ -804,7 +804,7 @@ it("reads the first mate a waiting runbook change by its files, never their text
   });
   for (const action of ["runbook", "runbook-copy"] as const) {
     const read = JSON.stringify(ACTIONS[action].readValue([book]));
-    expect(read).toContain(".infinitary/runbooks/release/crew.md");
+    expect(read).toContain(".heygm/runbooks/release/crew.md");
     expect(read).not.toMatch(/Tag it|Skip it/);
   }
 });

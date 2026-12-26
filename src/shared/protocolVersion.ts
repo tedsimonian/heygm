@@ -33,7 +33,7 @@ export const PROTOCOL_MAJORS_BEHIND = 0;
 
 /**
  * The view floor (docs/contract.md, "The version rule"; INF-1649): the oldest
- * major a view - a phone, or a computer with Infinitary open that controls
+ * major a view - a phone, or a computer with HeyGM open that controls
  * this home - may still change things from. A view updates on its own
  * schedule, a phone through TestFlight or App Review, so a home keeps
  * answering every request of a view from the floor up to its own major.

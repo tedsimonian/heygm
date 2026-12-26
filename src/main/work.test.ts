@@ -16,7 +16,7 @@ const electronApp = vi.hoisted(() => {
     disableHardwareAcceleration: vi.fn(),
     commandLine: { appendSwitch: vi.fn(), getSwitchValue: vi.fn(() => "x11") },
     setPath: vi.fn(),
-    getAppPath: vi.fn(() => "/Applications/Infinitary.app/Contents/Resources/app.asar"),
+    getAppPath: vi.fn(() => "/Applications/HeyGM.app/Contents/Resources/app.asar"),
     getVersion: vi.fn(() => "0.0.0"),
     // Never ready, so the stay-awake hold the work mode builds reads no power
     // and holds nothing in these tests.
@@ -122,14 +122,14 @@ afterEach(() => {
 it.each([
   {
     runs: "the installed app",
-    execPath: "/Applications/Infinitary.app/Contents/MacOS/Infinitary",
-    bundle: "/Applications/Infinitary.app",
+    execPath: "/Applications/HeyGM.app/Contents/MacOS/HeyGM",
+    bundle: "/Applications/HeyGM.app",
   },
   {
     runs: "the copy its home keeps in the work folder",
     execPath:
-      "/Users/person/Library/Application Support/infinitary/work/app/Infinitary.app/Contents/MacOS/Infinitary",
-    bundle: "/Users/person/Library/Application Support/infinitary/work/app/Infinitary.app",
+      "/Users/person/Library/Application Support/heygm/work/app/HeyGM.app/Contents/MacOS/HeyGM",
+    bundle: "/Users/person/Library/Application Support/heygm/work/app/HeyGM.app",
   },
 ])(
   "a click that reaches the work on a Mac, running $runs, opens the app's window beside it",
@@ -156,7 +156,7 @@ it.each([
 );
 
 /**
- * A Ubuntu computer's work service stopped at each start saying "Infinitary
+ * A Ubuntu computer's work service stopped at each start saying "HeyGM
  * needs Xvfb", though its package had installed Xvfb, which would not start
  * there (INF-8200, from INF-8182's WSLg computer). Where Xvfb would not
  * start, the words now say so and give Xvfb's own reason; where there is no
@@ -172,7 +172,7 @@ it.each([
       said: "Failed to activate virtual core keyboard: 2",
     } as const,
     says: [
-      "Xvfb is installed on this computer, but it would not start, and Infinitary needs it to run with no screen.",
+      "Xvfb is installed on this computer, but it would not start, and HeyGM needs it to run with no screen.",
       "Xvfb said: Failed to activate virtual core keyboard: 2",
       "Fix what keeps Xvfb from starting, then run this again.",
     ],
@@ -180,7 +180,7 @@ it.each([
   {
     start: { kind: "no-xvfb" } as const,
     says: [
-      "Infinitary needs Xvfb to run work on a computer with no screen.",
+      "HeyGM needs Xvfb to run work on a computer with no screen.",
       "Install Xvfb with your system's software, then run this again.",
     ],
   },

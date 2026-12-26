@@ -37,7 +37,7 @@ const topLine = (page: Page) => page.locator("[data-remote-control]");
 
 test("a Mac joined twice keeps one row, and a Mac on the list twice folds into the row that runs its work while its window stays", async () => {
   test.setTimeout(240_000);
-  const proData = scratchDir("infinitary-one-row-pro-");
+  const proData = scratchDir("heygm-one-row-pro-");
   const { repoDir } = seedRepo(proData);
   const db = openDatabase(proData);
   seedProject(db, {
@@ -55,14 +55,14 @@ test("a Mac joined twice keeps one row, and a Mac on the list twice folds into t
   // The Mac where Firstmate lives takes every app that joins it for another Mac.
   const pro = await launchApp({
     userDataDir: proData,
-    env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" },
+    env: { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" },
   });
   const rows = async (): Promise<DeviceView[]> =>
-    (await pro.page.evaluate(() => window.infinitary.devices.list())).filter(
+    (await pro.page.evaluate(() => window.heygm.devices.list())).filter(
       (device) => device.name === AIR,
     );
   const invite = async () =>
-    (await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }))).link;
+    (await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }))).link;
   const runs: HelperRun[] = [];
   const runWork = (dataDir: string) => {
     const started = startHelper({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
@@ -75,7 +75,7 @@ test("a Mac joined twice keeps one row, and a Mac on the list twice folds into t
     let windowId = "";
     let workDir = "";
     await test.step("a Mac whose window joined, joined again by its command, stays the same row", async () => {
-      air = await launchApp({ env: { INFINITARY_DEVICE_NAME: AIR } });
+      air = await launchApp({ env: { HEYGM_DEVICE_NAME: AIR } });
       const { page } = air;
       await chooseWhereFirstMateLives(page, "running");
       await page.locator("[data-join-chip]").click();
@@ -111,7 +111,7 @@ test("a Mac joined twice keeps one row, and a Mac on the list twice folds into t
       // Its work kept a row of its own: a join with a fresh link into another
       // folder, which then becomes this Mac's work folder.
       await Promise.all(runs.splice(0).map((run) => run.stop()));
-      const elsewhere = join(scratchDir("infinitary-one-row-work-"), "work");
+      const elsewhere = join(scratchDir("heygm-one-row-work-"), "work");
       const joined = await joinHome({
         text: await invite(),
         dataDir: elsewhere,
@@ -133,17 +133,17 @@ test("a Mac joined twice keeps one row, and a Mac on the list twice folds into t
         .poll(async () => (await rows()).map((row) => row.id).sort())
         .toEqual([windowId, workId].sort());
       await pro.page.evaluate(
-        ([repoId, deviceId]) => window.infinitary.devices.runsOn(repoId, deviceId),
+        ([repoId, deviceId]) => window.heygm.devices.runsOn(repoId, deviceId),
         ["repo-ledger", windowId] as const,
       );
 
-      air = await launchApp({ userDataDir: airData, env: { INFINITARY_DEVICE_NAME: AIR } });
+      air = await launchApp({ userDataDir: airData, env: { HEYGM_DEVICE_NAME: AIR } });
       const { page } = air;
       await expect.poll(rows).toEqual([expect.objectContaining({ id: workId, inReach: true })]);
       await expect
         .poll(
           async () =>
-            (await pro.page.evaluate(() => window.infinitary.repos.list())).find(
+            (await pro.page.evaluate(() => window.heygm.repos.list())).find(
               (repo) => repo.id === "repo-ledger",
             )?.runsOn,
         )
@@ -155,7 +155,7 @@ test("a Mac joined twice keeps one row, and a Mac on the list twice folds into t
           async () =>
             (
               await pro.page.evaluate(async () =>
-                (await window.infinitary.feed.recent()).map((line) => line.text),
+                (await window.heygm.feed.recent()).map((line) => line.text),
               )
             ).filter((text) => text === deviceFoldedLine(kept)).length,
         )
@@ -171,7 +171,7 @@ test("a Mac joined twice keeps one row, and a Mac on the list twice folds into t
       await expect(note).toHaveText(m.settingsControllingCarriedOn({ name: "MacBook Pro" }));
       // The note's picture, for the change's own evidence when a run names a folder for it.
       const evidence =
-        test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+        test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
       if (evidence) {
         await regionShot(note, join(evidence, "carried-on-note.png"));
         await heroShot(air.app, page, {

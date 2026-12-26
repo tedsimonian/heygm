@@ -40,7 +40,7 @@ import { oneAntigravityRow, settleAntigravityAccounts } from "./oneAccount";
  * its answer "Wipe them and remove the extra rows":
  *
  * (a) While Antigravity keeps one account, no agy run carries an account's
- *     own sign-in folder, a link into Infinitary's folders, or the
+ *     own sign-in folder, a link into HeyGM's folders, or the
  *     file-token switch.
  * (b) Each computer lists and runs at most one Antigravity account, and
  *     every other provider's accounts list as before.
@@ -75,11 +75,11 @@ function seedFolder(accountDir: string, folder: Folder): void {
   }
 }
 
-describe("rule (a): no agy run carries Infinitary's own sign-in", () => {
+describe("rule (a): no agy run carries HeyGM's own sign-in", () => {
   it("binds every saved setup to agy's own sign-in (3 folder states)", () => {
     const backend = new AntigravityAuthBackend({});
     for (const folder of FOLDERS) {
-      const dir = scratchDir("infinitary-agy-one-");
+      const dir = scratchDir("heygm-agy-one-");
       seedFolder(dir, folder);
       expect(
         backend.binding({ providerId: ANTIGRAVITY_PROVIDER_ID, accountId: "a", dir }),
@@ -107,7 +107,7 @@ describe("rule (a): no agy run carries Infinitary's own sign-in", () => {
     ])) {
       cases += 1;
       const label = `${platform}/${agyFile}/${leftover}`;
-      const home = scratchDir("infinitary-agy-home-");
+      const home = scratchDir("heygm-agy-home-");
       const env = platform === "win32" ? { USERPROFILE: home } : { HOME: home };
       const kept: readonly string[] = KEPT[agyFile as keyof typeof KEPT];
       const own = (name: (typeof NAMES)[number]) =>
@@ -117,10 +117,10 @@ describe("rule (a): no agy run carries Infinitary's own sign-in", () => {
         writeFileSync(join(home, ".gemini", "antigravity-cli", name), `agy's own ${name}`);
       }
       // An account folder from the several-account path, which no run may reach.
-      const accountDir = scratchDir("infinitary-agy-account-");
+      const accountDir = scratchDir("heygm-agy-account-");
       seedFolder(accountDir, "token");
       const accountToken = antigravityTokenFile(antigravityGeminiDir(accountDir));
-      const runDir = join(scratchDir("infinitary-agy-run-"), ".gemini");
+      const runDir = join(scratchDir("heygm-agy-run-"), ".gemini");
       const runCli = join(runDir, "antigravity-cli");
       if (leftover !== "fresh") mkdirSync(runDir, { recursive: true });
       if (leftover === "token-file" || leftover === "token-link" || leftover === "empty")
@@ -182,7 +182,7 @@ type Seeded = { id: string; folder: Folder; enabled: boolean; createdAt: number 
 
 /** A data folder with a Claude account and these Antigravity accounts, as a version with several saved them. */
 function savedSetup(accounts: readonly Seeded[], pin: string | undefined) {
-  const accountsDir = join(scratchDir("infinitary-agy-move-"), "accounts");
+  const accountsDir = join(scratchDir("heygm-agy-move-"), "accounts");
   mkdirSync(accountsDir, { recursive: true });
   const claudeFile = join(accountsDir, CLAUDE_PROVIDER_ID, "acct_claude", ".credentials.json");
   mkdirSync(join(claudeFile, ".."), { recursive: true });
@@ -316,7 +316,7 @@ function row(id: string, providerId: string, extra: Partial<AccountView> = {}): 
 
 describe("rule (b): at most one Antigravity account per computer", () => {
   it("refuses a second Antigravity account and no other provider's (5 providers x 0-3 accounts)", () => {
-    const vault = AccountVault.create({ accountsDir: scratchDir("infinitary-agy-refuse-") });
+    const vault = AccountVault.create({ accountsDir: scratchDir("heygm-agy-refuse-") });
     const refuse = (
       vault as unknown as {
         machineLogins: { refuseSecond: (providerId: string, connected: number) => void };

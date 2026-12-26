@@ -76,10 +76,10 @@ async function startTap(): Promise<Tap> {
   return {
     reply,
     env: {
-      INFINITARY_SIMULATE_UPDATE: "0",
-      INFINITARY_UPDATE_TARGETS_URL: `${base}/targets`,
-      INFINITARY_UPDATE_RELEASES_URL: `${base}/releases`,
-      INFINITARY_UPDATE_BUILDS_URL: `${base}/builds`,
+      HEYGM_SIMULATE_UPDATE: "0",
+      HEYGM_UPDATE_TARGETS_URL: `${base}/targets`,
+      HEYGM_UPDATE_RELEASES_URL: `${base}/releases`,
+      HEYGM_UPDATE_BUILDS_URL: `${base}/builds`,
     },
     close: () => new Promise<void>((resolve) => server.close(() => resolve())),
   };
@@ -88,7 +88,7 @@ async function startTap(): Promise<Tap> {
 function target(version: string): UpdateTarget {
   return buildUpdateTarget({
     version,
-    assetName: `Infinitary-${version}-universal.zip`,
+    assetName: `HeyGM-${version}-universal.zip`,
     sha256: "5".repeat(64),
     sourceCommit: "7".repeat(40),
   });
@@ -122,7 +122,7 @@ async function launchInstalled(
     homeDir,
     env: {
       ...tap.env,
-      INFINITARY_UPDATE_CURRENT_VERSION: version,
+      HEYGM_UPDATE_CURRENT_VERSION: version,
       CFFIXED_USER_HOME: homeDir,
       ...env,
     },
@@ -143,7 +143,7 @@ function recordOpenedPages(launched: LaunchedApp): Promise<void> {
 }
 
 function updateStatus(page: Page): Promise<UpdateStatus> {
-  return page.evaluate(() => window.infinitary.update.status());
+  return page.evaluate(() => window.heygm.update.status());
 }
 
 /**
@@ -225,28 +225,28 @@ test("a Mac controlling a newer Firstmate on another Mac says it cannot catch up
     withMockProvider: true,
     env: {
       ...tap.env,
-      INFINITARY_DEVICE_NAME: "MacBook Pro",
-      INFINITARY_CONTRACT_VERSION: `${newerMajor}.0.0`,
+      HEYGM_DEVICE_NAME: "MacBook Pro",
+      HEYGM_CONTRACT_VERSION: `${newerMajor}.0.0`,
       // A major that broke views moves the floor to itself (docs/contract.md).
-      INFINITARY_VIEW_FLOOR: `${newerMajor}`,
+      HEYGM_VIEW_FLOOR: `${newerMajor}`,
       // A major folds the names before it in, so its home lists none of them.
-      INFINITARY_CONTRACT_CHANGES_WITHOUT: "home-update,home-update-check,app-follows-home",
+      HEYGM_CONTRACT_CHANGES_WITHOUT: "home-update,home-update-check,app-follows-home",
     },
   });
   let air: LaunchedApp | undefined;
   try {
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
     air = await launchApp({
       env: {
         ...tap.env,
-        INFINITARY_DEVICE_NAME: "MacBook Air",
-        INFINITARY_UPDATE_CURRENT_VERSION: "0.0.1",
+        HEYGM_DEVICE_NAME: "MacBook Air",
+        HEYGM_UPDATE_CURRENT_VERSION: "0.0.1",
       },
     });
     await recordOpenedPages(air);
     // Joining starts the window over, so its answer may never return to this page.
     await air.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     // It reads, and names this Mac as the one to update before buttons come back; a home on a
     // newer major still hears this Mac's plain words (INF-4012 piece 2, docs/contract.md).
@@ -268,9 +268,7 @@ test("a Mac controlling a newer Firstmate on another Mac says it cannot catch up
     await promptInput(air.page).fill(words);
     await air.page.keyboard.press("Enter");
     await expect
-      .poll(
-        async () => (await pro.page.evaluate(() => window.infinitary.conversation.lastTurn()))?.you,
-      )
+      .poll(async () => (await pro.page.evaluate(() => window.heygm.conversation.lastTurn()))?.you)
       .toBe(words);
     await expect(promptInput(air.page)).toHaveValue("");
     await air.page.getByRole("button", { name: m.shellUpdateAvailable({ version }) }).click();
@@ -349,7 +347,7 @@ function debBuild(version: string) {
       linux: {
         [chip]: {
           deb: {
-            url: buildDownloadUrl(version, `infinitary-${version}-linux-amd64.deb`),
+            url: buildDownloadUrl(version, `heygm-${version}-linux-amd64.deb`),
             sha256: "b".repeat(64),
           },
         },
@@ -373,7 +371,7 @@ test("a deb copy on an old alpha chooses Stable in Settings and is offered the s
   };
   const userDataDir = scratchDir("fm-update-deb-");
   const { app, page } = await launchInstalled(userDataDir, "0.8.9-alpha.42", {
-    INFINITARY_UPDATE_LINUX_PACKAGE: "deb",
+    HEYGM_UPDATE_LINUX_PACKAGE: "deb",
   });
   await resizeWindow(app, page, { width: 1280, height: 800 });
   await runFromSearch(app, page, "updates.check");
@@ -412,14 +410,14 @@ test("a deb copy on an old alpha chooses Stable in Settings and is offered the s
   }
   // The choice is saved: the copy started again follows Stable.
   const again = await launchInstalled(userDataDir, "0.8.9-alpha.42", {
-    INFINITARY_UPDATE_LINUX_PACKAGE: "deb",
+    HEYGM_UPDATE_LINUX_PACKAGE: "deb",
   });
   await expect
     .poll(() => updateStatus(again.page))
     .toMatchObject({ channel: "stable", latestVersion: "0.8.13" });
 });
 
-// INF-8407: the reported PC was a window controlling Infinitary on another computer, and could
+// INF-8407: the reported PC was a window controlling HeyGM on another computer, and could
 // not choose Stable there. INF-14651's plan, which the captain approved: every computer follows
 // the first mate's computer, so that window's Update channel row sets that computer's channel.
 test("a window controlling another computer chooses that computer's channel", async () => {
@@ -434,27 +432,25 @@ test("a window controlling another computer chooses that computer's channel", as
   };
   const installed = {
     ...tap.env,
-    INFINITARY_UPDATE_CURRENT_VERSION: "0.8.9-alpha.42",
-    INFINITARY_UPDATE_LINUX_PACKAGE: "deb",
+    HEYGM_UPDATE_CURRENT_VERSION: "0.8.9-alpha.42",
+    HEYGM_UPDATE_LINUX_PACKAGE: "deb",
   };
   const homeData = scratchDir("fm-update-view-home-");
   const home = await launchApp({
     userDataDir: homeData,
-    env: { ...installed, INFINITARY_DEVICE_NAME: "Home computer" },
+    env: { ...installed, HEYGM_DEVICE_NAME: "Home computer" },
   });
   let view: LaunchedApp | undefined;
   try {
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
     const viewData = scratchDir("fm-update-view-");
     view = await launchApp({
       userDataDir: viewData,
-      env: { ...installed, INFINITARY_DEVICE_NAME: "Linux PC" },
+      env: { ...installed, HEYGM_DEVICE_NAME: "Linux PC" },
     });
     // Joining starts the window over, so its answer may never return to this page.
     await view.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     await expect(view.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",

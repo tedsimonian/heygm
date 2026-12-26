@@ -149,8 +149,8 @@ function panelNote(result: string): ScriptedCall {
 
 function mockPanelSource(rows: "regular" | "small"): string {
   return [
-    'import type { PanelFeedLine, PanelProps } from "@infinitary/contracts";',
-    'import { MicroLabel, Row } from "@infinitary/ui";',
+    'import type { PanelFeedLine, PanelProps } from "@heygm/contracts";',
+    'import { MicroLabel, Row } from "@heygm/ui";',
     'import { useEffect, useState } from "react";',
     "",
     'const clock = new Intl.DateTimeFormat("en-GB", {',

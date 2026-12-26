@@ -49,7 +49,7 @@ test("the HTTP approval stays where it is when the line saying where Save sends 
         answers.push(resolve);
       }),
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);

@@ -30,7 +30,7 @@ const DEFAULT_INTERVAL_MS = 4 * 60 * 60 * 1000;
 export type SourceGit = (args: string[], options?: { remote?: boolean }) => Promise<string>;
 
 export type SourceUpdateOptions = {
-  /** The starter's folder (`INFINITARY_DEV_STARTER`). */
+  /** The starter's folder (`HEYGM_DEV_STARTER`). */
   starterDir: string;
   /** What the starter wrote before this start. */
   session: StarterSession;

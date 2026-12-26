@@ -81,7 +81,7 @@ const commit = (work: string) =>
   ]);
 
 async function setup(options: Partial<RestingTaskFilesOptions>) {
-  const root = realpathSync(scratchDir("infinitary-resting-"));
+  const root = realpathSync(scratchDir("heygm-resting-"));
   const work = join(root, "worktrees", "task-1");
   const temp = join(root, "crewmates", "task-1", "temp");
   mkdirSync(temp, { recursive: true });
@@ -207,7 +207,7 @@ describe("when a task's files may be freed", () => {
 
   /** A computer with these tasks, each with a cache in its temporary folder, and which still have theirs. */
   async function several(ids: string[], options: Partial<RestingTaskFilesOptions>) {
-    const root = realpathSync(scratchDir("infinitary-resting-several-"));
+    const root = realpathSync(scratchDir("heygm-resting-several-"));
     const temp = (id: string) => join(root, "crewmates", id, "temp");
     for (const id of ids) cache(join(temp(id), "swift-build"));
     const { files } = await setup({
@@ -259,11 +259,11 @@ describe("when a task's files may be freed", () => {
 
 describe("which tasks a computer lists for the pass", () => {
   it("lists the home's open tasks with only the copies the app made, and when each last worked", () => {
-    const paths = appPathsFor(scratchDir("infinitary-resting-home-"));
+    const paths = appPathsFor(scratchDir("heygm-resting-home-"));
     let now = NOW;
     const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => now, strict: true });
     const work = join(paths.worktreesDir, "copy");
-    const own = scratchDir("infinitary-resting-own-folder-");
+    const own = scratchDir("heygm-resting-own-folder-");
     seedTask(tasks, { id: "copy", title: "copy", status: "idle", worktreeDir: work });
     seedTask(tasks, { id: "in-place", title: "in place", status: "idle", worktreeDir: own });
     seedTask(tasks, { id: "closed", title: "closed", status: "cancelled" });
@@ -290,7 +290,7 @@ describe("which tasks a computer lists for the pass", () => {
   });
 
   it("knows when a task here for another computer's home last worked", async () => {
-    const root = scratchDir("infinitary-resting-placed-");
+    const root = scratchDir("heygm-resting-placed-");
     const tasks = new PlacedTasks(join(root, "work"), join(root, "worktrees"));
     expect(await tasks.lastWorked("placed-1")).toBeNull();
     tasks.writeState("placed-1", { turn: 1, seq: 0, kept: 0, closed: false });
@@ -315,7 +315,7 @@ describe.runIf(process.platform === "darwin")("a resting task's files on a Mac",
   });
 
   it("shares unchanged files with the clean checkout again and leaves edits as they are", async () => {
-    const root = realpathSync(scratchDir("infinitary-resting-mac-"));
+    const root = realpathSync(scratchDir("heygm-resting-mac-"));
     const repo = join(root, "project");
     const names = ["model.bin", "voice.bin", "edited.bin"];
     mkdirSync(join(repo, "assets"), { recursive: true });
@@ -383,7 +383,7 @@ describe.runIf(process.platform === "darwin")("a resting task's files on a Mac",
   it("puts back at the app's next start what could not go back before it quit", async () => {
     const { work, temp, files } = await setup({ working: () => true });
     const bytes = Buffer.alloc(32 * KIB, 1);
-    const clean = realpathSync(scratchDir("infinitary-resting-clean-"));
+    const clean = realpathSync(scratchDir("heygm-resting-clean-"));
     for (const dir of [clean, work])
       for (const name of ["one", "two"]) {
         mkdirSync(join(dir, name));

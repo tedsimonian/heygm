@@ -66,7 +66,7 @@ describe("merging a batch's merge request on GitLab", () => {
   const batch = {
     number: 12,
     url: `https://${HOST}/acme/meter/-/merge_requests/12`,
-    branch: "infinitary-batch/3fa9c1d2",
+    branch: "heygm-batch/3fa9c1d2",
     headSha: head,
     title: "chore: merge 2 approved changes",
     squashMessage: "- fix(parser): read dates with a time zone\n- feat(export): add a CSV export",
@@ -227,19 +227,19 @@ describe("clearing up after a batch on GitLab", () => {
         ? Response.json({ message: "404 Branch Not Found" }, { status: 404 })
         : new Response(null, { status: 204 }),
     );
-    await forge.deleteBranch("infinitary-batch/3fa9c1d2");
+    await forge.deleteBranch("heygm-batch/3fa9c1d2");
     expect(calls.map((call) => [call.method, call.path])).toEqual([
-      ["DELETE", `${API}/repository/branches/${encodeURIComponent("infinitary-batch/3fa9c1d2")}`],
+      ["DELETE", `${API}/repository/branches/${encodeURIComponent("heygm-batch/3fa9c1d2")}`],
     ]);
     gone = true;
-    await expect(forge.deleteBranch("infinitary-batch/3fa9c1d2")).resolves.toBeUndefined();
+    await expect(forge.deleteBranch("heygm-batch/3fa9c1d2")).resolves.toBeUndefined();
   });
 
   it("says so when GitLab refuses to delete the branch", async () => {
     const { forge } = forgeAnswering(() =>
       Response.json({ message: "403 Forbidden" }, { status: 403 }),
     );
-    await expect(forge.deleteBranch("infinitary-batch/3fa9c1d2")).rejects.toMatchObject({
+    await expect(forge.deleteBranch("heygm-batch/3fa9c1d2")).rejects.toMatchObject({
       failure: "permission",
     });
   });
@@ -324,7 +324,7 @@ describe("the notes that carry a batch's stories on GitLab", () => {
 // pipelines at the stopped batch's version, its own branch's and its merge request's, as its
 // checks count them; a finished pipeline, or another branch's, is left alone.
 describe("cancelling a stopped batch's GitLab pipelines", () => {
-  const BRANCH = "infinitary-batch/c71d5e90";
+  const BRANCH = "heygm-batch/c71d5e90";
   const HEAD = "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0";
   const MERGED_RESULT = "0f9e8d7c6b5a49382716f5e4d3c2b1a009182736";
   const BASE = "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678";

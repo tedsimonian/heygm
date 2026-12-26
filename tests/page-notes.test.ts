@@ -9,7 +9,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 // INF-17172, the captain's pick to split the shared files most changes clash
 // on: "a change adds its own small file instead of a line" in these pages.
 it("refuses a page that grows once its folder is there, and takes a correction, a removal and a new note", () => {
-  const root = scratchDir("infinitary-page-notes-");
+  const root = scratchDir("heygm-page-notes-");
   const git = (...args: string[]) =>
     execFileSync("git", ["-c", "user.name=Test", "-c", "user.email=test@localhost", ...args], {
       cwd: root,
@@ -66,7 +66,7 @@ it("has a notes folder for every page that may not grow", () => {
 // INF-17330: a long line "is broken at its punctuation into lines that render exactly as before", which is no new fact,
 // and the crossing table scripts/move-crossing.ts draws in docs/helper.md has no file of its own to go to.
 it("counts neither a broken line nor a drawn table row as growth", () => {
-  const root = scratchDir("infinitary-page-notes-");
+  const root = scratchDir("heygm-page-notes-");
   const git = (...args: string[]) =>
     execFileSync("git", ["-c", "user.name=Test", "-c", "user.email=test@localhost", ...args], {
       cwd: root,

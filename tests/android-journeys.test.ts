@@ -12,19 +12,17 @@ const report = (name: string) =>
 describe("a failed journey's words in the log", () => {
   it("prints the assertion message and the frames naming the journey's line, as the report holds them", () => {
     expect(
-      failureLines("com.getinfinitary.app.journeys.ShortcutsJourney", [report("shortcuts-title")]),
+      failureLines("com.heygm.app.journeys.ShortcutsJourney", [report("shortcuts-title")]),
     ).toEqual([
-      "com.getinfinitary.app.journeys.ShortcutsJourney.startEachShortcut failed:",
+      "com.heygm.app.journeys.ShortcutsJourney.startEachShortcut failed:",
       "  org.junit.ComparisonFailure: The placed card shortcut keeps no title expected:<[Open a waiting card]> but was:<[A card from this computer, number 1]>",
       "  \tat org.junit.Assert.assertEquals(Assert.java:117)",
-      "  \tat com.getinfinitary.app.journeys.ShortcutsJourney.startEachShortcut(ShortcutsJourney.kt:167)",
+      "  \tat com.heygm.app.journeys.ShortcutsJourney.startEachShortcut(ShortcutsJourney.kt:167)",
     ]);
   });
 
   it("keeps a journey's whole screen dump", () => {
-    const lines = failureLines("com.getinfinitary.app.journeys.FoldJourney", [
-      report("fold-screen-dump"),
-    ]);
+    const lines = failureLines("com.heygm.app.journeys.FoldJourney", [report("fold-screen-dump")]);
     // The failure's text is 67 lines: the message, 64 lines of the screen's parts and two frames.
     expect(lines).toHaveLength(1 + 67);
     expect(lines[1]).toBe(
@@ -34,16 +32,16 @@ describe("a failed journey's words in the log", () => {
       "  card-title | Choose the harbour entrance |  | TextView | [191,357][816,414]",
     );
     expect(lines.at(-1)).toBe(
-      "  \tat com.getinfinitary.app.journeys.FoldJourney.theLayoutFollowsTheFold(FoldJourney.kt:89)",
+      "  \tat com.heygm.app.journeys.FoldJourney.theLayoutFollowsTheFold(FoldJourney.kt:89)",
     );
   });
 
   it("cuts a message that carries a device log and says how many lines it left out", () => {
-    const lines = failureLines("com.getinfinitary.app.journeys.PanelsTabJourney", [
+    const lines = failureLines("com.heygm.app.journeys.PanelsTabJourney", [
       report("panels-log-export"),
     ]);
     const kept = lines.slice(1, -1).map((line) => line.slice(2));
-    expect(lines[0]).toBe("com.getinfinitary.app.journeys.PanelsTabJourney.panelsTab failed:");
+    expect(lines[0]).toBe("com.heygm.app.journeys.PanelsTabJourney.panelsTab failed:");
     expect(kept[0]).toBe("java.lang.AssertionError: DIAG EXPORT, every step passed");
     expect(kept.join("\n").length).toBeLessThanOrEqual(12_000);
     // The failure's text is 628 lines, 65,536 characters.
@@ -55,8 +53,8 @@ describe("a failed journey's words in the log", () => {
 
   it("reads only the failed class's tests from a report another class left", () => {
     expect(
-      failureLines("com.getinfinitary.app.journeys.PanelsTabJourney", [report("shortcuts-title")]),
-    ).toEqual(["com.getinfinitary.app.journeys.PanelsTabJourney: no JUnit result names it"]);
+      failureLines("com.heygm.app.journeys.PanelsTabJourney", [report("shortcuts-title")]),
+    ).toEqual(["com.heygm.app.journeys.PanelsTabJourney: no JUnit result names it"]);
   });
 });
 
@@ -65,7 +63,7 @@ describe("a failed journey's words in the log", () => {
 // adb link drop in CardsShareJourney of run 50662855615 left none). A test run that ended before every test reported is
 // how that drop showed in the class's own report.
 describe("a journey whose test run ended early", () => {
-  const cardsShare = "com.getinfinitary.app.journeys.CardsShareJourney";
+  const cardsShare = "com.heygm.app.journeys.CardsShareJourney";
 
   it("reads the plugin's testRunFailed test in the report of the class whose link dropped", () => {
     expect(runUnfinished(cardsShare, [report("cards-share-adb-drop")])).toBe(true);
@@ -73,15 +71,13 @@ describe("a journey whose test run ended early", () => {
 
   it("reads a run whose every test reported, its failure included, as finished", () => {
     expect(
-      runUnfinished("com.getinfinitary.app.journeys.ShortcutsJourney", [report("shortcuts-title")]),
+      runUnfinished("com.heygm.app.journeys.ShortcutsJourney", [report("shortcuts-title")]),
     ).toBe(false);
   });
 
   it("leaves a testRunFailed in a report another class left to that class", () => {
     expect(
-      runUnfinished("com.getinfinitary.app.journeys.CardsPlaceJourney", [
-        report("cards-share-adb-drop"),
-      ]),
+      runUnfinished("com.heygm.app.journeys.CardsPlaceJourney", [report("cards-share-adb-drop")]),
     ).toBe(false);
   });
 });
@@ -90,7 +86,7 @@ describe("a journey whose test run ended early", () => {
 // `adb track-devices`' raw output from a hosted runner whose adb link was dropped on purpose mid-CardsShareJourney, and the
 // times are when the runner read each list there (tests/fixtures/android-journeys/README.md).
 describe("the adb link while a journey runs", () => {
-  const cardsShare = "com.getinfinitary.app.journeys.CardsShareJourney";
+  const cardsShare = "com.heygm.app.journeys.CardsShareJourney";
   const capture = readFileSync(
     new URL("./fixtures/android-journeys/track-devices-drop.txt", import.meta.url),
   );
@@ -136,14 +132,14 @@ describe("the adb link while a journey runs", () => {
 
   it("puts the drop and where its record is kept in the log's lines", () => {
     expect(linkLines(cardsShare, { lists: read }, true, "CardsShareJourney")).toEqual([
-      "com.getinfinitary.app.journeys.CardsShareJourney: the adb link to emulator-5554 dropped at 2026-12-20T20:04:07.767Z (offline) and came back 1249 ms later; the device's log and the adb server's log are kept under CardsShareJourney in the job's adb link records",
+      "com.heygm.app.journeys.CardsShareJourney: the adb link to emulator-5554 dropped at 2026-12-20T20:04:07.767Z (offline) and came back 1249 ms later; the device's log and the adb server's log are kept under CardsShareJourney in the job's adb link records",
     ]);
   });
 
   it("names a run that ended early while the link held, and nothing for a run that finished", () => {
     const held = read.slice(0, 1);
     expect(linkLines(cardsShare, { lists: held }, true, "CardsShareJourney")).toEqual([
-      "com.getinfinitary.app.journeys.CardsShareJourney: its test run ended before every test reported, while adb listed the device online throughout; the device's log and the adb server's log are kept under CardsShareJourney in the job's adb link records",
+      "com.heygm.app.journeys.CardsShareJourney: its test run ended before every test reported, while adb listed the device online throughout; the device's log and the adb server's log are kept under CardsShareJourney in the job's adb link records",
     ]);
     expect(linkDrop(held)).toBeUndefined();
     expect(linkLines(cardsShare, { lists: held }, false, "CardsShareJourney")).toEqual([]);

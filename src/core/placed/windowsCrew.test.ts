@@ -63,7 +63,7 @@ function lab() {
       crewTasks: () => new Map(state.tasks),
       members: () => state.members,
     },
-    name: "Local\\Infinitary-crew-lab",
+    name: "Local\\HeyGM-crew-lab",
     saved: {
       read: () => state.file,
       write: (tasks) => {

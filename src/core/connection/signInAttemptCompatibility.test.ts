@@ -16,7 +16,7 @@ it("leaves a waiting sign-in's attempt out for a view without the change", async
     signingIn: {
       name: "Acme EU",
       attempt: "3f1c9a52-7d4e-4b8a-9e0f-2a6b5c8d1e47",
-      page: "https://eu.auth.acme.example/authorize?client_id=infinitary",
+      page: "https://eu.auth.acme.example/authorize?client_id=heygm",
     },
   };
   const at = await home({

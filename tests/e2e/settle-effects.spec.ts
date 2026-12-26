@@ -190,7 +190,7 @@ const PASSING: { checks: string; runs?: Parameters<GitHubStub["setChecks"]>[0] }
 
 for (const passing of PASSING) {
   test(`a settle merge effect on a direct-pr task whose checks ${passing.checks} merges the PR on GitHub, never landing locally`, async () => {
-    const userDataDir = scratchDir("infinitary-settle-pr-");
+    const userDataDir = scratchDir("heygm-settle-pr-");
     const taskId = "prtask";
     const repo = seedRepo(userDataDir, taskId);
     const github = await startGitHubStub();
@@ -252,7 +252,7 @@ for (const passing of PASSING) {
       ]);
       expect(repo.mainLog()).not.toContain("the crewmate's work");
       await expect
-        .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+        .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), taskId))
         .toMatchObject({ status: "done", closedReason: "merged" });
     } finally {
       await launched.close();
@@ -272,7 +272,7 @@ for (const passing of PASSING) {
  * again, as it does on its timed look, which a journey never waits out.
  */
 test("a merge click on a branch with GitHub's merge queue hands the pull request to that queue, and the task closes once GitHub merges it", async () => {
-  const userDataDir = scratchDir("infinitary-settle-host-queue-");
+  const userDataDir = scratchDir("heygm-settle-host-queue-");
   const taskId = "queuedtask";
   const repo = seedRepo(userDataDir, taskId);
   const github = await startGitHubStub();
@@ -333,7 +333,7 @@ test("a merge click on a branch with GitHub's merge queue hands the pull request
   db.close();
 
   const detail = (page: LaunchedApp["page"]) =>
-    page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+    page.evaluate((id) => window.heygm.tasks.detail(id), taskId);
   let launched = await launchApp({ userDataDir, env: github.env });
   let key = "";
   try {
@@ -354,7 +354,7 @@ test("a merge click on a branch with GitHub's merge queue hands the pull request
       expect(github.merges()).toEqual([]);
       await expect(putInLine(page, key)).toHaveCount(0);
       expect(await detail(page)).toMatchObject({ status: "active", closedReason: null });
-      expect(await page.evaluate(() => window.infinitary.cards.list())).toEqual([]);
+      expect(await page.evaluate(() => window.heygm.cards.list())).toEqual([]);
       expect(repo.mainLog()).not.toContain("the crewmate's work");
     });
 
@@ -375,7 +375,7 @@ test("a merge click on a branch with GitHub's merge queue hands the pull request
       const request = `PUT /repos/o/r/pulls/${CHANGE.number}/merge-async`;
       expect(github.mergeRequests()).toEqual([request, request]);
       expect(github.merges()).toEqual([]);
-      expect(await page.evaluate(() => window.infinitary.cards.list())).toEqual([]);
+      expect(await page.evaluate(() => window.heygm.cards.list())).toEqual([]);
     });
   } finally {
     await launched.close();
@@ -493,7 +493,7 @@ const REFUSAL_LEADS = new RegExp(
 
 for (const refusal of REFUSALS) {
   test(`a settle merge on a change with ${refusal.change} puts nothing in and leaves the task open`, async () => {
-    const userDataDir = scratchDir("infinitary-settle-refused-");
+    const userDataDir = scratchDir("heygm-settle-refused-");
     const taskId = "refusedtask";
     const repo = seedRepo(userDataDir, taskId);
     const github = await startGitHubStub();
@@ -537,7 +537,7 @@ for (const refusal of REFUSALS) {
       const key = await taskKey(page, "Ship the PR");
       await expect(noteLines(page, key)).toHaveCount(1);
       // The record says why it stopped, in terms of what this change got wrong.
-      const detail = () => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+      const detail = () => page.evaluate((id) => window.heygm.tasks.detail(id), taskId);
       await expect
         .poll(async () => refusal.stoppedBy(stopOf(await detail()), fact), { timeout: 20_000 })
         .toBe(true);
@@ -558,7 +558,7 @@ for (const refusal of REFUSALS) {
 }
 
 test("the same settle merge effect on a local-only task lands the branch into the checkout", async () => {
-  const userDataDir = scratchDir("infinitary-settle-land-");
+  const userDataDir = scratchDir("heygm-settle-land-");
   const taskId = "localtask";
   const repo = seedRepo(userDataDir, taskId);
   const github = await startGitHubStub();
@@ -592,7 +592,7 @@ test("the same settle merge effect on a local-only task lands the branch into th
     expect(github.merges()).toEqual([]);
     expect(github.requests().filter((request) => request.includes("/repos/"))).toEqual([]);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), taskId))
       .toMatchObject({ status: "done", closedReason: "landed" });
   } finally {
     await launched.close();
@@ -601,7 +601,7 @@ test("the same settle merge effect on a local-only task lands the branch into th
 });
 
 test("closing a settle card is the keep: nothing lands, nothing goes, the crewmate stays idle", async () => {
-  const userDataDir = scratchDir("infinitary-settle-keep-");
+  const userDataDir = scratchDir("heygm-settle-keep-");
   const taskId = "keeptask";
   const repo = seedRepo(userDataDir, taskId);
   const db = openDatabase(userDataDir);
@@ -627,14 +627,14 @@ test("closing a settle card is the keep: nothing lands, nothing goes, the crewma
     await cardLeave(page).click();
     await expect(shownCard(page, READY_CARD_TITLE)).toBeHidden();
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).find(
+      (await page.evaluate(() => window.heygm.cards.list())).find(
         (card) => card.title === READY_CARD_TITLE,
       )?.minimized,
     ).toBe(true);
     expect(repo.mainLog()).not.toContain("the crewmate's work");
     expect(existsSync(join(repo.worktreeDir, "feature.txt"))).toBe(true);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), taskId))
       .toMatchObject({ status: "active", closedReason: null });
   } finally {
     await launched.close();
@@ -696,7 +696,7 @@ const CREW_BACKENDS: {
 
 for (const backend of CREW_BACKENDS) {
   test(`one merge click survives GitHub's conflict refusal and merges the brought-up-to-date change once, on ${backend.crew}`, async () => {
-    const userDataDir = scratchDir("infinitary-kept-merge-");
+    const userDataDir = scratchDir("heygm-kept-merge-");
     const { repoDir } = seedHostedRepo(userDataDir);
     const git = (...args: string[]) =>
       execFileSync("git", ["-C", repoDir, ...args], { stdio: "pipe" })
@@ -732,12 +732,12 @@ for (const backend of CREW_BACKENDS) {
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.cards.list())).map((card) => card.title),
+            (await page.evaluate(() => window.heygm.cards.list())).map((card) => card.title),
           { timeout: 45_000 },
         )
         .toContain(KEPT_MERGE_CARD);
       taskId =
-        (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+        (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
           (task) => task.title === title,
         )?.id ?? "";
       const approved = record()?.delivery?.headSha ?? "";
@@ -797,7 +797,7 @@ for (const backend of CREW_BACKENDS) {
       });
       // The one card the task ever showed is the one clicked: no second ask.
       expect(cards.forTask(taskId).map((card) => card.title)).toEqual([KEPT_MERGE_CARD]);
-      expect(await page.evaluate(() => window.infinitary.cards.list())).toEqual([]);
+      expect(await page.evaluate(() => window.heygm.cards.list())).toEqual([]);
       await expect(putInLine(page, await taskKey(page, title))).toBeVisible({ timeout: 20_000 });
       // The crewmate ran on the backend this case names: its turns went
       // through Claude's own client exactly when it is the Claude case.
@@ -835,7 +835,7 @@ for (const backend of CREW_BACKENDS) {
 
 for (const backend of CREW_BACKENDS) {
   test(`the captain's guidance holds his kept merge until its crewmate declares its impact, on ${backend.crew}`, async () => {
-    const userDataDir = scratchDir("infinitary-guided-merge-");
+    const userDataDir = scratchDir("heygm-guided-merge-");
     const { repoDir } = seedHostedRepo(userDataDir);
     const git = (...args: string[]) =>
       execFileSync("git", ["-C", repoDir, ...args], { stdio: "pipe" })
@@ -876,12 +876,12 @@ for (const backend of CREW_BACKENDS) {
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.cards.list())).map((card) => card.title),
+            (await page.evaluate(() => window.heygm.cards.list())).map((card) => card.title),
           { timeout: 45_000 },
         )
         .toContain(GUIDED_MERGE_CARD);
       taskId =
-        (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+        (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
           (task) => task.title === title,
         )?.id ?? "";
       const approved = record()?.delivery?.headSha ?? "";
@@ -925,7 +925,7 @@ for (const backend of CREW_BACKENDS) {
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.cards.list())).map((card) => card.title),
+            (await page.evaluate(() => window.heygm.cards.list())).map((card) => card.title),
           { timeout: 45_000 },
         )
         .toContain(GUIDED_MERGE_QUESTION);

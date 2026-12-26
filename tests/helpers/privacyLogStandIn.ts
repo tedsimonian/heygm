@@ -29,7 +29,7 @@ function line(kind: string): string {
 }
 
 /**
- * A stand-in for macOS's log reader (`INFINITARY_PRIVACY_LOG`,
+ * A stand-in for macOS's log reader (`HEYGM_PRIVACY_LOG`,
  * docs/macos-privacy.md), so a journey never reads this Mac's own privacy
  * log. It prints nothing until `ask(dir)`: then it moves into `dir`, as a
  * crewmate's command works in its working copy, and prints the request's
@@ -43,7 +43,7 @@ export function standInPrivacyLog(): {
   ask: (dir: string) => Promise<void>;
   answer: (value: "allowed" | "refused") => Promise<void>;
 } {
-  const dir = scratchDir("infinitary-privacy-log-");
+  const dir = scratchDir("heygm-privacy-log-");
   const program = join(dir, "log");
   const asked = join(dir, "ask");
   const answered = join(dir, "answer");
@@ -86,7 +86,7 @@ export function standInRecorderLog(): {
   record: (dir: string) => Promise<void>;
   ended: () => string | undefined;
 } {
-  const dir = scratchDir("infinitary-recorder-log-");
+  const dir = scratchDir("heygm-recorder-log-");
   const program = join(dir, "log");
   const asked = join(dir, "ask");
   const status = join(dir, "status");

@@ -22,7 +22,7 @@ import { cutText, cutTextEnd } from "@shared/textCut";
  */
 export const MESSAGE_EXCERPT_LIMIT = 10_000;
 
-const FALLBACK_DIR_NAME = "infinitary-overflow";
+const FALLBACK_DIR_NAME = "heygm-overflow";
 
 let overflowDir: string | undefined;
 

@@ -77,7 +77,7 @@ export function checkLineText(outcome: ModelCheckOutcome, providerName: string):
  * What a checked read found, one line each: the main line names the Codex or
  * Claude Code version the list was asked as; then each model the Models
  * board marks new and where it sits, or that none is; then the catalog's
- * date, any model the account offers that Infinitary cannot run yet, and
+ * date, any model the account offers that HeyGM cannot run yet, and
  * any it offers that never runs with a ChatGPT account.
  */
 export function checkedLines(list: ModelCheckList | undefined): {
@@ -139,7 +139,7 @@ export function offersModelCheck(account: Pick<AccountView, "providerId" | "enab
 
 /**
  * What a computer that runs work's row offers: nothing when its account
- * offers no check; the item dim, saying to update Infinitary there, while
+ * offers no check; the item dim, saying to update HeyGM there, while
  * that computer is in reach and cannot take the check; else the check. A
  * computer out of reach still offers it, whatever its version, and its check
  * answers failed.
@@ -171,7 +171,7 @@ export async function checkModels(
   setLine(key, { state: "running" });
   let done: ModelCheckLine;
   try {
-    const { outcome, list } = await window.infinitary.models.check(accountId, deviceId);
+    const { outcome, list } = await window.heygm.models.check(accountId, deviceId);
     done =
       outcome === "checked"
         ? { state: "done", outcome, ...checkedLines(list) }

@@ -16,7 +16,7 @@ let tasks: TaskService;
 let clock = OLD;
 
 beforeEach(() => {
-  db = openDatabase(scratchDir("infinitary-start-reads-"));
+  db = openDatabase(scratchDir("heygm-start-reads-"));
   tasks = new TaskService({ db, strict: true, now: () => clock });
 });
 

@@ -608,7 +608,7 @@ export type * from "./knowledgeContracts";
  */
 export type PanelSettingValues = {
   theme: { theme: "dark" | "light" };
-  /** Each place's chosen font family; a place left out uses Infinitary's own. */
+  /** Each place's chosen font family; a place left out uses HeyGM's own. */
   font: { fonts: { app?: string; reading?: string; code?: string } };
   "window-wash": { strength: number };
   "window-size": { size: number };

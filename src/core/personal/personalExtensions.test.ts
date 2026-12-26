@@ -216,7 +216,7 @@ describe("PersonalExtensions", () => {
       expect(bad?.error).toEqual({
         stage: "panel",
         message:
-          'bad/panel.tsx imports "lodash", which a panel cannot use (react, @infinitary/ui, and files inside bad/)',
+          'bad/panel.tsx imports "lodash", which a panel cannot use (react, @heygm/ui, and files inside bad/)',
       });
       expect(service.errors()).toEqual([{ id: "bad", error: bad?.error }]);
       h.write("bad/panel.tsx", PANEL);
@@ -373,7 +373,7 @@ describe("PersonalExtensions", () => {
     const logs: string[] = [];
     const asks: unknown[] = [];
     const older = [
-      'import type { ServerContext } from "@infinitary/contracts";',
+      'import type { ServerContext } from "@heygm/contracts";',
       "export const actions = {",
       "  count: (_input: unknown, context: ServerContext) => {",
       '    const n = (context.db.get("n") as unknown as number | undefined) ?? 0;',
@@ -418,7 +418,7 @@ describe("PersonalExtensions", () => {
       h.write(
         "counter/server.ts",
         [
-          'import type { ServerContext } from "@infinitary/contracts";',
+          'import type { ServerContext } from "@heygm/contracts";',
           "export const actions = {",
           "  count: async (_input: unknown, context: ServerContext) => {",
           '    const n = ((await context.db.get("n")) as number | undefined) ?? 0;',

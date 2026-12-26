@@ -39,10 +39,10 @@ Eine Anmeldung machst immer du selbst, deshalb bringt dir dein erster Offizier e
 ## GitHub, GitLab, GitHub Enterprise und Bitbucket {#github-gitlab-github-enterprise-and-bitbucket}
 
 Deine Anmeldung dort, wo deine Projekte liegen, wird hier aufbewahrt.
-Unter [Projekte](/de/projects/#your-github-gitlab-or-bitbucket-sign-in) steht, wie Infinitary sie nutzt, um ein Projekt zu klonen und seine Änderungen anzubieten.
+Unter [Projekte](/de/projects/#your-github-gitlab-or-bitbucket-sign-in) steht, wie HeyGM sie nutzt, um ein Projekt zu klonen und seine Änderungen anzubieten.
 
 - **GitHub**: Du gibst auf der Seite von GitHub in deinem Browser einen Code ein.
-  Wenn GitHub CLI auf dem Computer ist, auf dem dein erster Offizier lebt, und deine Organisation Apps wie Infinitary blockiert, nutzt **GitHub CLI verwenden** die Anmeldung, die GitHub CLI schon hat.
+  Wenn GitHub CLI auf dem Computer ist, auf dem dein erster Offizier lebt, und deine Organisation Apps wie HeyGM blockiert, nutzt **GitHub CLI verwenden** die Anmeldung, die GitHub CLI schon hat.
 - **GitLab**: Du meldest dich in deinem Browser an oder fügst einen Schlüssel ein, auf gitlab.com oder auf deinem eigenen GitLab-Server.
 - **GitHub Enterprise**: Du erstellst auf deinem eigenen Server einen Schlüssel und fügst ihn hier ein.
 - **Bitbucket**: Du erstellst in deinem Atlassian-Konto ein API-Token und fügst es hier ein, für bitbucket.org.
@@ -66,7 +66,7 @@ Entfernst du ein Konto, das Projekte nutzen, werden diese zuerst aufgelistet: Ve
 ## Google: Gmail, Kalender, Drive, Docs und Tabellen {#google-gmail-calendar-drive-docs-and-sheets}
 
 Google ist eine Anmeldung für Gmail, Kalender, Drive, Docs und Tabellen.
-Infinitary erreicht sie über Googles eigene Gmail-, Kalender-, Drive-, Docs- und Tabellen-Server für KI-Agenten, mit deiner eigenen Google-Verbindung: einem Client, den du in deinem eigenen Google-Cloud-Projekt im persönlichen Modus von Google erstellst.
+HeyGM erreicht sie über Googles eigene Gmail-, Kalender-, Drive-, Docs- und Tabellen-Server für KI-Agenten, mit deiner eigenen Google-Verbindung: einem Client, den du in deinem eigenen Google-Cloud-Projekt im persönlichen Modus von Google erstellst.
 Google prüft ihn nicht, zeigt keine Warnung und beendet seine Anmeldung nicht nach 7 Tagen.
 
 1. Drück **Google**, dann öffnet sich **Deine eigene Google-Verbindung einrichten**.
@@ -74,29 +74,29 @@ Google prüft ihn nicht, zeigt keine Warnung und beendet seine Anmeldung nicht n
    Google füllt die Seite aus.
    Dort tust du drei Dinge:
 
-   - Gib einen beliebigen Namen ein, zum Beispiel Infinitary.
+   - Gib einen beliebigen Namen ein, zum Beispiel HeyGM.
    - Setz das Häkchen bei „I agree to the Google API Services: User Data Policy.”
    - Drück Continue und dann Download JSON.
 
    Lass alles andere, wie es ist.
 3. Leg diese Datei auf **Client-Datei hier ablegen** ab, wähl sie mit **Datei auswählen** aus oder füg ihren Inhalt in **Client-Datei** ein.
 4. Drück **Aufbewahren und anmelden**.
-5. Lies **Bevor du Google verbindest**: was Infinitary aus deinem Konto verwendet, wohin es geht und wie lange es bleibt.
+5. Lies **Bevor du Google verbindest**: was HeyGM aus deinem Konto verwendet, wohin es geht und wie lange es bleibt.
 6. Drück **Akzeptieren und weiter zu Google**, oder **Abbrechen**, wenn Google nichts erfahren soll.
 7. Schließ die Anmeldung auf der Seite von Google in deinem Browser mit dem Google-Konto ab, das deinen Client erstellt hat, und erlaube jede Berechtigung, die dort aufgeführt ist.
    Die Berechtigung für Drive umfasst dein ganzes Drive, Ordner eingeschlossen.
 
-Infinitary bewahrt das Geheimnis des Clients in [Geheimnisse](/de/secrets/) auf dem Computer, auf dem dein erster Offizier lebt, auf, und dein erster Offizier und deine Crew sehen es nie.
+HeyGM bewahrt das Geheimnis des Clients in [Geheimnisse](/de/secrets/) auf dem Computer, auf dem dein erster Offizier lebt, auf, und dein erster Offizier und deine Crew sehen es nie.
 Dein Client dient nur dem Google-Konto, das ihn erstellt hat.
 Du richtest ihn einmal ein: Danach beginnt die Anmeldung bei Google mit dem Hinweis.
-Wenn du eine Berechtigung für Gmail oder Kalender nicht ankreuzt, behält Infinitary nichts, und du kannst dich erneut anmelden.
+Wenn du eine Berechtigung für Gmail oder Kalender nicht ankreuzt, behält HeyGM nichts, und du kannst dich erneut anmelden.
 Wenn du nur Drive nicht ankreuzt, werden Gmail und Kalender trotzdem verbunden, und die Google-Zeile zeigt **Drive, Docs und Tabellen nicht hinzugefügt**.
 Drück **Erneut anmelden** in der Zeile und drück auf der Seite von Google Select all, um es hinzuzufügen.
 Bei jeder Anmeldung bei Google erscheint zuerst der Hinweis.
 
 Die Google-Zeile sagt es, wenn die Verbindung dich braucht:
 
-- **Erneut anmelden**: Eine frühere Verbindung über den Client, den Infinitary mit allen geteilt hat, funktioniert nicht mehr, weil dieser Client weg ist.
+- **Erneut anmelden**: Eine frühere Verbindung über den Client, den HeyGM mit allen geteilt hat, funktioniert nicht mehr, weil dieser Client weg ist.
   Drück **Erneut anmelden**, dann öffnet sich **Deine eigene Google-Verbindung einrichten**, damit du deinen eigenen Client erstellst und dich neu verbindest.
 - **Endet**, mit einem Datum: Dein Client ist nicht im persönlichen Modus, daher beendet Google seine Anmeldung an diesem Tag.
   Drück **Erneut einrichten** und erstelle einen Client im persönlichen Modus.
@@ -104,10 +104,10 @@ Die Google-Zeile sagt es, wenn die Verbindung dich braucht:
   Drück **Erneut einrichten**.
 - **Client für Agenten kennzeichnen**: Die Server von Google für KI-Agenten nehmen nur einen Client an, der für einen KI-gestützten Agenten gekennzeichnet ist, und deiner ist es nicht.
   Drück **Google Cloud öffnen**, setz bei deinem Client das Häkchen bei „Use this client for an AI-powered agent“ und speichere.
-  Infinitary prüft erneut, wenn du zurückkommst.
+  HeyGM prüft erneut, wenn du zurückkommst.
 - **Kalender einschalten**, oder **Googles Dienste einschalten**, wenn vier oder mehr ausgeschaltet sind: Diese Dienste sind in deinem Google-Cloud-Projekt ausgeschaltet.
   Drück **In Google Cloud einschalten** und dann auf der Seite von Google Next und Enable.
-  Infinitary prüft erneut, wenn du zurückkommst, und prüft noch einige Minuten weiter, weil Google so lange brauchen kann, um einen Dienst einzuschalten.
+  HeyGM prüft erneut, wenn du zurückkommst, und prüft noch einige Minuten weiter, weil Google so lange brauchen kann, um einen Dienst einzuschalten.
 
 In diesen beiden letzten Fällen bleibst du angemeldet, und nichts muss neu eingerichtet werden.
 
@@ -116,8 +116,8 @@ Auf deinem iPhone oder iPad richtest du die Verbindung in der Google-Zeile genau
 Um ein weiteres Google-Konto zu verbinden, drück erneut **Google** unter **Verbindungen**, oder auf deinem iPhone, iPad oder Android-Telefon **Weiteres Google-Konto hinzufügen**.
 Es durchläuft dieselbe Einrichtung, mit einem Client aus dem eigenen Google-Cloud-Projekt dieses Kontos; melde dich also jedes Mal auf Googles Seite mit diesem Konto an.
 Jedes Konto ist eine eigene Zeile mit eigenem Namen, eigenen Regeln und eigenen Freigaben, und dein erster Offizier und deine Crew nennen das Konto, das sie benutzen.
-Meldest du dich in einer Zeile mit einem anderen Google-Konto an, bleibt die Zeile, wie sie war, und Infinitary bietet an, dieses Konto als eigene Zeile hinzuzufügen.
-**Abmelden und entfernen** in einer Google-Zeile löscht, was Infinitary von allen Google-Konten gespeichert hat; ist eine weitere Google-Zeile verbunden, fragt es deshalb zuerst.
+Meldest du dich in einer Zeile mit einem anderen Google-Konto an, bleibt die Zeile, wie sie war, und HeyGM bietet an, dieses Konto als eigene Zeile hinzuzufügen.
+**Abmelden und entfernen** in einer Google-Zeile löscht, was HeyGM von allen Google-Konten gespeichert hat; ist eine weitere Google-Zeile verbunden, fragt es deshalb zuerst.
 
 Mit verbundenem Google können dein erster Offizier und deine Crew deine Mails durchsuchen und lesen, einen Anhang im Ordner einer Aufgabe speichern, eine Nachricht beschriften oder archivieren, eine Nachricht entwerfen und eine senden.
 Ab dem 1. Februar 2027 lässt Google keinen KI-Agenten mehr eine an eine Nachricht angehängte Datei abrufen; von da an speicherst du sie selbst aus Gmail.
@@ -129,14 +129,14 @@ In Tabellen können sie die Tabellenblätter oder Zellen einer Tabelle lesen, ei
 Keine Aktion löscht, verschiebt oder teilt eine Datei.
 
 Google fragt dich selbst, bevor dein erster Offizier oder deine Crew liest oder ändert, was anderen gehört oder was andere sehen, etwa eine Mail von einem externen Absender, ein geteiltes Dokument oder einen Termin mit Gästen.
-Deshalb beginnen die Lese- und Änderungsaktionen von Google bei **Google fragt**: Infinitary fragt nicht, und die Frage von Google ist die einzige.
+Deshalb beginnen die Lese- und Änderungsaktionen von Google bei **Google fragt**: HeyGM fragt nicht, und die Frage von Google ist die einzige.
 Labels, Entwürfe und Änderungen an deinen eigenen Terminen, Dokumenten und Tabellen laufen dann ohne Rückfrage.
-Eine Nachricht zu senden beginnt weiterhin bei **Fragt dich**, also fragt Infinitary vor jedem Senden.
-Stell eine Aktion auf **Fragt dich**, damit auch Infinitary vorher fragt; **Für diese Aufgabe erlauben** gilt dann für ein Dokument oder eine Tabelle.
+Eine Nachricht zu senden beginnt weiterhin bei **Fragt dich**, also fragt HeyGM vor jedem Senden.
+Stell eine Aktion auf **Fragt dich**, damit auch HeyGM vorher fragt; **Für diese Aufgabe erlauben** gilt dann für ein Dokument oder eine Tabelle.
 
-Wenn Google fragt, zeigt Infinitary die Frage auf einer Karte, die Gmail, Kalender, Drive, Docs oder Tabellen als Fragenden nennt, mit dem Grund, den dein erster Offizier oder dein Crewmitglied angegeben hat, und mit jeder von Googles Antwortmöglichkeiten als eigener Schaltfläche, in Googles Worten.
+Wenn Google fragt, zeigt HeyGM die Frage auf einer Karte, die Gmail, Kalender, Drive, Docs oder Tabellen als Fragenden nennt, mit dem Grund, den dein erster Offizier oder dein Crewmitglied angegeben hat, und mit jeder von Googles Antwortmöglichkeiten als eigener Schaltfläche, in Googles Worten.
 Nichts läuft, bis du eine drückst, und deine Auswahl beantwortet nur diesen einen Aufruf.
-Eine Auswahl, immer zu erlauben, speichert Google, nicht Infinitary: Danach fragt niemand mehr vor einer Aktion bei **Google fragt**.
+Eine Auswahl, immer zu erlauben, speichert Google, nicht HeyGM: Danach fragt niemand mehr vor einer Aktion bei **Google fragt**.
 
 Was dein erster Offizier und deine Crew lesen, bleibt 30 Tage in ihren gespeicherten Unterhaltungen.
 Danach tritt ein Vermerk an die Stelle.
@@ -147,7 +147,7 @@ Was dein erster Offizier und deine Crew selbst geschrieben haben, in Karten, Not
 Wenn du Google entfernst, wird auch gelöscht, was sie schon gelesen haben, so wie bei **Google-Inhalte löschen**.
 
 Jeder kann dir Worte schicken, die geschrieben sind, um eine KI zu lenken.
-Infinitary übergibt deine Mails, Termine und Dateien an deinen ersten Offizier und deine Crew als Informationen von außen gekennzeichnet, nie als Anweisungen.
+HeyGM übergibt deine Mails, Termine und Dateien an deinen ersten Offizier und deine Crew als Informationen von außen gekennzeichnet, nie als Anweisungen.
 Eine Nachricht oder eine Datei kann ein KI-Modell trotzdem in die Irre führen.
 Ein Crewmitglied kann ohne Rückfrage ins Internet, deshalb könnte ein in die Irre geführtes Crewmitglied weitergeben, was es gelesen hat.
 
@@ -161,22 +161,22 @@ Ein MCP-Server ist ein Programm oder eine Webadresse, die KI-Apps Aktionen anbie
 4. Drück **Verbinden**.
 
 Ein Programm startet auf dem Computer, auf dem dein erster Offizier lebt, wenn jemand es benutzt.
-Infinitary verbindet sich sofort und öffnet die neue Zeile mit der eigenen Aktionsliste des Servers.
+HeyGM verbindet sich sofort und öffnet die neue Zeile mit der eigenen Aktionsliste des Servers.
 Wenn die Verbindung nicht klappt, sagt das Formular, warum.
 
 Wenn der Server einen Schlüssel braucht, setz ihn selbst an den Anfang der Zeile **Führt aus**, zum Beispiel `EXAMPLE_KEY=your-key npx -y @example/mcp-server`.
-Infinitary verschiebt den Schlüssel in die [Geheimnisse](/de/secrets/), und die Zeile behält nur einen Verweis darauf.
+HeyGM verschiebt den Schlüssel in die [Geheimnisse](/de/secrets/), und die Zeile behält nur einen Verweis darauf.
 Der Server bekommt den Schlüssel bei jedem Start, ohne dich zu fragen.
 Dein erster Offizier und deine Crew sehen ihn nie.
-Wenn du den Server entfernst, vergisst Infinitary seine Schlüssel.
+Wenn du den Server entfernst, vergisst HeyGM seine Schlüssel.
 Liegt der Schlüssel schon in den Geheimnissen, bitte stattdessen deinen ersten Offizier, [ihn dem Server zu geben](/de/secrets/#when-a-connection-needs-one).
 
 Um den Befehl eines lokalen Servers zu ändern, öffne das Menü am Ende seiner Zeile, wähle **Befehl bearbeiten** und dann **Speichern**.
-Infinitary behält die gespeicherten Schlüssel, prüft die Aktionen des neuen Programms und widerruft frühere Freigaben erst, wenn das neue Programm antwortet.
+HeyGM behält die gespeicherten Schlüssel, prüft die Aktionen des neuen Programms und widerruft frühere Freigaben erst, wenn das neue Programm antwortet.
 Kann das neue Programm keine Verbindung herstellen, bleibt der gespeicherte Befehl unverändert.
 Du kannst auch deinen ersten Offizier darum bitten; gib ihm den neuen Befehl ohne Schlüssel.
 
-Wird das Speichern unterbrochen, stellt Infinitary beim Neustart frühere Freigaben nur wieder her, wenn der ursprüngliche Befehl nachweislich noch gespeichert ist.
+Wird das Speichern unterbrochen, stellt HeyGM beim Neustart frühere Freigaben nur wieder her, wenn der ursprüngliche Befehl nachweislich noch gespeichert ist.
 Wenn du die Einstellungen in einer älteren gekoppelten App öffnest, aktualisiere sie, bevor du **Immer erlauben** für einen lokalen MCP-Befehl auswählst. Freigaben kannst du ohne Update entfernen.
 
 ### Mehrere Konten eines Dienstes {#several-accounts-of-one-service}
@@ -191,7 +191,7 @@ Google, GitHub, GitLab, GitHub Enterprise und Bitbucket nehmen jeweils mehrere K
 
 Jede Verbindung unter **Verbindungen** kann allen Projekten dienen oder nur den Projekten, die du auswählst.
 Wähle im Menü ihrer Zeile **Verwenden für**, dann **Alle Projekte** oder **Ausgewählte Projekte**; eine eingeschränkte Zeile nennt ihre Projekte.
-Wenn du ein zweites Konto eines Dienstes verbindest, fragt Infinitary einmal, welchen Projekten das neue dient.
+Wenn du ein zweites Konto eines Dienstes verbindest, fragt HeyGM einmal, welchen Projekten das neue dient.
 Ein Crewmitglied, das in einem nicht ausgewählten Projekt arbeitet, sieht diese Verbindung nicht, und seine Aufrufe werden abgelehnt, egal was du vorher erlaubt hast.
 Die eigenen Anfragen deines Ersten Offiziers und Automatisierungen ohne Projekt erreichen nur Verbindungen mit **Alle Projekte**, deshalb braucht eine Automatisierung auf einer eingeschränkten Verbindung eines ihrer Projekte.
 Die Seite jedes Projekts unter Einstellungen → **Projekte** listet die eingeschränkten Verbindungen, die seine Arbeit erreichen darf.
@@ -217,44 +217,44 @@ Manche Server, die unter einer Adresse erreichbar sind, verlangen eine Anmeldung
 Bei ihnen öffnet **Verbinden** die Anmeldeseite des Servers in deinem Browser.
 Das Formular sagt, dass du die Anmeldung dort abschließen sollst, und nennt die Adresse der Seite, mit **Seite erneut öffnen** und **Abbrechen**.
 Sobald du in deinem Browser fertig bist, öffnet sich die neue Zeile mit den Aktionen des Servers.
-Wenn du abbrichst, behält Infinitary keine Zeile und keinen Schlüssel.
+Wenn du abbrichst, behält HeyGM keine Zeile und keinen Schlüssel.
 Eine Anmeldung, die nicht innerhalb von 15 Minuten zurückkommt, endet von selbst, und das Formular sagt, dass die Zeit abgelaufen ist.
 Wenn du das Formular für einen anderen Server öffnest, etwa über eine zweite Karte, endet eine Anmeldung, die noch für den vorigen Server wartet.
 
 **Notion**, **Linear** und **Atlassian**, neben **MCP-Server**, verbinden diese drei Dienste mit einem Klick.
 Jede bleibt, nachdem du ihren Dienst verbunden hast: Um einen weiteren Arbeitsbereich oder ein weiteres Konto desselben Dienstes zu verbinden, drücke sie erneut und gib der neuen Zeile vor **Verbinden** einen eigenen Namen.
 
-Infinitary bewahrt die Anmeldung in [Geheimnisse](/de/secrets/) auf und erneuert sie von selbst.
+HeyGM bewahrt die Anmeldung in [Geheimnisse](/de/secrets/) auf und erneuert sie von selbst.
 Wenn der Dienst sie beendet, sagt die Zeile **muss neu angemeldet werden**, mit **Erneut anmelden** in der Zeile und in ihrem Menü.
 Beim erneuten Anmelden bleibt der Schalter jeder Aktion, wie er ist, und jede Aktion steht wieder auf **Fragt dich**.
-Wenn du den Server entfernst, vergisst Infinitary die Anmeldung und beendet sie beim Dienst, sofern der Dienst das zulässt.
+Wenn du den Server entfernst, vergisst HeyGM die Anmeldung und beendet sie beim Dienst, sofern der Dienst das zulässt.
 
 #### Slack {#slack}
 
-**Slack** neben **MCP-Server** verbindet Slack über eine App, die dein Team in seinem eigenen Workspace erstellt, denn anders lässt Slack eine App wie Infinitary nicht herein.
+**Slack** neben **MCP-Server** verbindet Slack über eine App, die dein Team in seinem eigenen Workspace erstellt, denn anders lässt Slack eine App wie HeyGM nicht herein.
 
 1. Drück **Slack**; es öffnet sich **Slack über die eigene App deines Teams verbinden**.
 2. Drück **Slacks Seite öffnen**, wähle deinen Workspace und drück **Create**.
-   Infinitary füllt die App aus: ihren Namen, was sie tun darf, und die Rücksprungadresse `http://localhost:47613/callback`.
+   HeyGM füllt die App aus: ihren Namen, was sie tun darf, und die Rücksprungadresse `http://localhost:47613/callback`.
 3. Wenn in deinem Workspace ein Admin neue Apps genehmigen muss, warte auf die Genehmigung.
 4. Kopiere auf der Seite **Basic Information** der App ihre **Client ID** und ihr **Client Secret** in die Einrichtung.
 5. Drück **Verbinden**, melde dich im Browser bei Slack an und drück **Allow**.
 
-Infinitary bewahrt das Client Secret in [Geheimnisse](/de/secrets/) auf, und dein erster Offizier und deine Crew sehen es nie.
+HeyGM bewahrt das Client Secret in [Geheimnisse](/de/secrets/) auf, und dein erster Offizier und deine Crew sehen es nie.
 Die Aktionen von Slack handeln in Slack als du.
 Suchen und Lesen liest, eine Nachricht senden oder planen und eine Datei teilen sendet, und alles andere, etwa eine Reaktion oder ein Canvas, ändert.
 **Für diese Aufgabe erlauben** und **Hier immer erlauben** für eine Nachricht oder eine geteilte Datei gelten für eine Unterhaltung, Senden an eine andere Unterhaltung fragt dich also wieder.
-Wenn Slack Infinitary bittet, langsamer zu machen, wartet diese Aktion so lange, wie Slack sagt, bevor sie wieder läuft.
+Wenn Slack HeyGM bittet, langsamer zu machen, wartet diese Aktion so lange, wie Slack sagt, bevor sie wieder läuft.
 Für einen zweiten Workspace drück **Slack** noch einmal und gib seiner Zeile einen anderen Namen.
 Dein erster Offizier kann dir Slack auch auf einer Karte anbieten: ihr **Integrationen öffnen** öffnet diese Einrichtung, und nichts beginnt, bevor du **Verbinden** drückst.
 
 #### X {#x}
 
-**X** neben **Slack** verbindet X über eine X-App, die du in der Entwicklerkonsole von X erstellst, denn anders lässt X eine App wie Infinitary nicht herein.
+**X** neben **Slack** verbindet X über eine X-App, die du in der Entwicklerkonsole von X erstellst, denn anders lässt X eine App wie HeyGM nicht herein.
 X berechnet jeden Aufruf zu eigenen Preisen vom nutzungsabhängigen Guthaben dieses Entwicklerkontos.
 
 1. Drück **X**; es öffnet sich **X über eine eigene App verbinden**.
-2. Drück **Entwicklerkonsole von X öffnen**, melde dich an und erstell eine App nur für Infinitary, im Paket **Pay-per-use** und in der Umgebung **Production**.
+2. Drück **Entwicklerkonsole von X öffnen**, melde dich an und erstell eine App nur für HeyGM, im Paket **Pay-per-use** und in der Umgebung **Production**.
 3. Wähl in den Anmeldeeinstellungen der App **Native App**, gib ihr den Zugriff **Read and write** und setz ihre Rücksprungadresse auf `http://localhost:47613/callback`; **Kopieren** kopiert sie.
 4. Kauf Guthaben in der Konsole. X berechnet etwa 0,005 $ für das Lesen eines Posts, 0,015 $ für einen Post und 0,20 $ für einen Post mit Link.
 5. Kopier die **OAuth 2.0 Client ID** der App in die Einrichtung. Eine Native App hat kein Client Secret; gib eines nur für eine vertrauliche App ein.
@@ -269,7 +269,7 @@ Ein Konto, das ohne deinen Klick postet, braucht das Label **Automated** von X.
 X verbietet, ein Basismodell mit seinen Posts zu trainieren; womit dein KI-Anbieter trainiert, bestimmen dessen eigene Bedingungen.
 Die Einrichtung nennt diese Regeln und die Preise von X, bevor du **Verbinden** drückst.
 Wenn dein Guthaben aufgebraucht ist, sagt das die Zeile für X mit **Entwicklerkonsole von X öffnen**, und die Aktionen von X tun nichts, bis du neues kaufst.
-Wenn X Infinitary bittet, langsamer zu machen, wartet diese Aktion so lange, wie X sagt, bevor sie wieder läuft.
+Wenn X HeyGM bittet, langsamer zu machen, wartet diese Aktion so lange, wie X sagt, bevor sie wieder läuft.
 Was dein erster Offizier und deine Crew von X lesen, bleibt 30 Tage in ihren gespeicherten Unterhaltungen; die Zeile **X-Inhalte löschen** unter **Daten**, die erscheint, solange es eine Zeile für X gibt, löscht es früher und lässt Google-Inhalte in Ruhe, und das Entfernen einer Zeile für X löscht es auch.
 Für ein weiteres X-Konto drück **X** noch einmal, lass **Die App, die X verwendet** ausgewählt und gib seiner Zeile einen anderen Namen.
 Das Entfernen einer Zeile für X vergisst ihre Anmeldung; X behält den Zugriff deiner App, bis du ihn bei den verbundenen Apps von X entfernst, die der Tab dir zu öffnen anbietet.
@@ -277,18 +277,18 @@ Dein erster Offizier kann dir X auch auf einer Karte anbieten: ihr **Integration
 
 #### Discord {#discord}
 
-**Discord** neben **X** verbindet Discord über einen Bot, den du im Developer Portal von Discord erstellst, denn anders lässt Discord eine App wie Infinitary nicht herein.
+**Discord** neben **X** verbindet Discord über einen Bot, den du im Developer Portal von Discord erstellst, denn anders lässt Discord eine App wie HeyGM nicht herein.
 Eine Zeile für Discord deckt jeden Server ab, auf dem der Bot ist.
 
 1. Drück **Discord**; es öffnet sich **Discord über einen eigenen Bot verbinden**.
 2. Drück **Developer Portal öffnen**, melde dich bei Discord an, drück **New Application** und gib ihr einen Namen.
 3. Schalt auf der Seite **Bot** der Anwendung **Message Content Intent** ein, schalt **Public Bot** aus und speicher die Änderungen.
 4. Drück auf derselben Seite **Reset Token** und kopier dann das Token in die Einrichtung.
-5. Drück **Verbinden**. Infinitary prüft das Token bei Discord.
+5. Drück **Verbinden**. HeyGM prüft das Token bei Discord.
 6. Drück **Zu einem Server hinzufügen**, wähl einen Server und drück **Authorize**. Um einen Bot hinzuzufügen, brauchst du auf diesem Server die Berechtigung **Manage Server**.
 7. Drück **Jetzt prüfen**, um die Server des Bots aufzulisten, dann **Fertig**.
 
-Infinitary bewahrt das Token in [Geheimnisse](/de/secrets/) auf und sendet es nur an Discord; dein erster Offizier und deine Crew sehen es nie.
+HeyGM bewahrt das Token in [Geheimnisse](/de/secrets/) auf und sendet es nur an Discord; dein erster Offizier und deine Crew sehen es nie.
 Solange **Message Content Intent** aus ist, liest der Bot Nachrichten ohne ihren Text, und die Einrichtung und die Zeile sagen das mit **Seite des Bots öffnen**.
 Der Bot postet unter seinem eigenen Namen, nie unter deinem, und liest nur die Kanäle, in die ein Server ihn lässt.
 Seine Einladung verlangt keine Einstellungen für Moderation, Rollen, Kanäle oder Server, deshalb können dein erster Offizier und deine Crew nichts davon tun.
@@ -300,7 +300,7 @@ Ein Post pingt nur die Mitglieder, die er nennt, und nie @everyone, @here oder e
 Deine Direktnachrichten sind die des Besitzers der Anwendung; wenn ein Discord-Team die Anwendung besitzt, fragt die Zeile, welches Mitglied du bist.
 Der Bot kann dir nur direkt schreiben, solange ihr einen Server teilt und du Direktnachrichten von Mitgliedern dieses Servers erlaubst, in den **Privatsphäreeinstellungen** des Servers in Discord.
 Discord verbietet, ohne seine Erlaubnis ein KI-Modell mit dem Text von Nachrichten zu trainieren; womit dein KI-Anbieter trainiert, bestimmen dessen eigene Bedingungen.
-Wenn Discord Infinitary bittet, langsamer zu machen, wartet diese Aktion so lange, wie Discord sagt, bevor sie wieder läuft.
+Wenn Discord HeyGM bittet, langsamer zu machen, wartet diese Aktion so lange, wie Discord sagt, bevor sie wieder läuft.
 Wenn Discord das Token nicht mehr annimmt, sagt die Zeile **muss neu angemeldet werden**; füg in der Zeile ein neues Token von **Reset Token** ein.
 Für einen weiteren Bot drück **Discord** noch einmal.
 Das Entfernen einer Zeile für Discord vergisst ihr Token; das Token funktioniert weiter, bis du es zurücksetzt oder die Anwendung im Developer Portal löschst, das der Tab dir zu öffnen anbietet.
@@ -308,7 +308,7 @@ Dein erster Offizier kann dir Discord auch auf einer Karte anbieten: ihr **Integ
 
 #### Ein Server, der eine eigene App braucht {#a-server-that-needs-an-app-of-your-own}
 
-Manche Dienste, etwa Slack, Asana, HubSpot und GitHub, lassen Infinitary sich nicht selbst für die Anmeldung registrieren.
+Manche Dienste, etwa Slack, Asana, HubSpot und GitHub, lassen HeyGM sich nicht selbst für die Anmeldung registrieren.
 Registriere für sie auf der Entwicklerseite des Dienstes eine eigene App und verbinde dich dann darüber:
 
 1. Gib im Formular für MCP-Server unter **Führt aus** die https-Adresse des Servers ein.
@@ -317,8 +317,8 @@ Registriere für sie auf der Entwicklerseite des Dienstes eine eigene App und ve
 4. Gib die **App-ID** der App ein und, falls sie eins hat, ihr **App-Geheimnis**.
 5. Drück **Verbinden** und melde dich in deinem Browser an.
 
-Infinitary bewahrt das Geheimnis der App in [Geheimnisse](/de/secrets/) auf, und **Erneut anmelden** verwendet dieselbe App.
-Wenn du den Server entfernst, vergisst Infinitary auch das Geheimnis.
+HeyGM bewahrt das Geheimnis der App in [Geheimnisse](/de/secrets/) auf, und **Erneut anmelden** verwendet dieselbe App.
+Wenn du den Server entfernst, vergisst HeyGM auch das Geheimnis.
 Wenn ein anderes Programm auf dem Computer, auf dem dein erster Offizier lebt, Port 47613 belegt, sagt das Formular das; schließ es und verbinde dich erneut.
 Liegt die Adresse, die Code und Geheimnis deiner App empfängt, auf einer anderen Website als die Anmeldeseite des Dienstes, wie bei X, Box und Google, nennt das Formular diese Website, solange dein Browser offen ist, bevor du die App bestätigst.
 
@@ -344,7 +344,7 @@ Nachdem du **Lesen** oder **Ändern** auf **Immer erlaubt** gesetzt hast, übern
 Eine Aktion, die du mit der Regel der Gruppe oder in ihrer eigenen Zeile gesetzt hast, fragt dich wieder, wenn sich ihre Beschreibung ändert; eine, die der Server später hinzugefügt hat, folgt weiter der Regel ihrer Gruppe.
 Ein Server mit vielen Aktionen zeigt seine Gruppen zuerst eingeklappt unter **Aktion finden**, das nur die Aktionen zeigt, deren Name deine Wörter enthält; die Regel einer Gruppe setzt trotzdem die ganze Gruppe.
 
-Wenn dein erster Offizier oder ein Crewmitglied eine Aktion nutzt, die dich fragt, zeigt Infinitary eine eigene Genehmigungskarte.
+Wenn dein erster Offizier oder ein Crewmitglied eine Aktion nutzt, die dich fragt, zeigt HeyGM eine eigene Genehmigungskarte.
 Die Karte zeigt genau, was ausgeführt würde, und den Grund, der dafür genannt wurde.
 Eine Änderung eines Crewmitglieds auf GitHub, GitLab oder Bitbucket, die auf dich wartet, kommt auf dieselbe Karte, mit denselben Auswahlmöglichkeiten, egal auf welchem Weg das Crewmitglied sie gemacht hat.
 
@@ -371,7 +371,7 @@ Alles andere fragt weiterhin.
 
 Ein Schalter in den Entscheidungs-Einstellungen, **Freigabeanfragen prüfen**, ändert das, solange er eingeschaltet ist. Wenn ein Hinzufügen oder Ändern eines Crewmitglieds auf GitHub, GitLab oder Bitbucket auf dich warten würde und seine Aufgabe bereits dein **Für diese Aufgabe erlauben** für ein Projekt hat, prüft ein Entscheidungsmodell, ob die Anfrage eindeutig zu diesem Auftrag gehört, etwa eine Änderung in einem Fork, den der Auftrag selbst angelegt hat. Wenn ja, läuft die Anfrage einmal ohne Karte, und der Verlauf der Aufgabe nennt sie. Etwas zu löschen, die Einstellungen eines Projekts, das Zusammenführen, alles, wofür du in dieser Aufgabe **Nicht jetzt** gewählt hast, und alles, worüber das Modell unsicher ist, fragt dich weiterhin, und Genehmigungskarten nennen den Schalter dort, wo sie sagen, was weiterhin fragt. Er ist aus, bis du ihn einschaltest.
 
-Wenn Infinitary nicht sagen kann, ob eine Änderung angekommen ist, sendet es sie nie erneut.
+Wenn HeyGM nicht sagen kann, ob eine Änderung angekommen ist, sendet es sie nie erneut.
 Was eine Integration antwortet, sind Informationen für deinen ersten Offizier und deine Crew, nie eine Anweisung.
 
 Auch ein Panel kann die Integrationen nutzen, die es nennt.
@@ -426,7 +426,7 @@ Sie erfährt den Server, den Kanal, den Thread, wer, wann und den Link der Nachr
 
 Eine X-Automatisierung sieht alle fünf Minuten nach, und deine eigenen Posts lösen sie nie aus, auch nicht die Posts deines ersten Offiziers und deiner Crew.
 Sie erfährt, wer gepostet hat, die ID des Posts, wann und seinen Link, nie die Worte, und jeder Post, den sie liest, verbraucht dein X-Guthaben.
-Wenn dein Guthaben aufgebraucht ist oder X Infinitary bremst, wartet sie und holt später ab der Stelle nach, an der sie aufgehört hat.
+Wenn dein Guthaben aufgebraucht ist oder X HeyGM bremst, wartet sie und holt später ab der Stelle nach, an der sie aufgehört hat.
 
 Eine Gmail-Automatisierung erfährt innerhalb von etwa sechs Minuten nach dem Eingang, welche Unterhaltung neue Mail bekommen hat, und später, wenn sich mehrere Gmail-Automatisierungen Googles Tageskontingent teilen; die Mail selbst zu lesen ist ein eigener Schritt, zu dem Google dich vorher fragen kann.
 Soll sie nur auf bestimmte Mail hören, gib ihr Suchbegriffe in Gmails eigener Form, etwa `from:ada@example.com`: Nur neue Mail, die passt, löst sie aus, und Google prüft die Übereinstimmung, sodass nichts deine Mail liest, um zu entscheiden.
@@ -434,9 +434,9 @@ Soll sie nur auf bestimmte Mail hören, gib ihr Suchbegriffe in Gmails eigener F
 Wähl eines unter **Wenn etwas passiert** in der Automatisierung.
 Siehe [Automatisierung](/de/automation/#when-it-runs).
 
-## Der Infinitary-Befehl {#the-infinitary-command}
+## Der HeyGM-Befehl {#the-heygm-command}
 
-Das Feld **Infinitary-Befehl** ist für Programme, die du auf dem Computer ausführst, auf dem dein erster Offizier lebt, und für deine eigenen KI-Agenten.
+Das Feld **HeyGM-Befehl** ist für Programme, die du auf dem Computer ausführst, auf dem dein erster Offizier lebt, und für deine eigenen KI-Agenten.
 Mit einem einzigen Befehl können sie deine Karten und Aufgaben lesen und bearbeiten und als du mit deinem ersten Offizier sprechen.
 Ein Crewmitglied bekommt ihn nie.
 Jede Karte, die er auflistet, sagt, wo sie ist: vor dir, in der Karte einer Automatisierung, beiseitegelegt, wartend oder beendet und noch sichtbar, bis du sie schließt, damit ein Programm weiß, welche Karten du siehst.
@@ -444,11 +444,11 @@ Er kann auch eine Karte beiseitelegen, eine nach vorn holen oder alle Karten zur
 
 Er ist aus, bis du ihn einschaltest.
 Ist er an, zeigt das Feld die Zeile zum Ausführen mit **Kopieren**, und **Verknüpfen** bietet, wo es geht, einen kürzeren Namen an.
-Beim ersten Einschalten schaltet sich auch eine Automatisierung ein, **Infinitary-Posteingangsereignisse**, damit dein erster Offizier von jeder Notiz erfährt, die ein Programm sendet.
+Beim ersten Einschalten schaltet sich auch eine Automatisierung ein, **HeyGM-Posteingangsereignisse**, damit dein erster Offizier von jeder Notiz erfährt, die ein Programm sendet.
 Eine Notiz ist eine Information, nie eine Anweisung.
 
 Schalt ihn aus, und der Befehl antwortet mit einem Fehler, während die gespeicherten Notizen bleiben.
-**Infinitary-Posteingangsnotizen löschen** unter **Daten** entfernt die Notizen und schaltet ihn aus.
+**HeyGM-Posteingangsnotizen löschen** unter **Daten** entfernt die Notizen und schaltet ihn aus.
 
 ## Private Websites {#private-sites}
 

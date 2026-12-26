@@ -39,14 +39,14 @@ describe("the window on the first mate's own computer", () => {
   ) {
     const own = ownCore();
     const pushes: { channel: string; payload: unknown }[] = [];
-    const doorDir = join(scratchDir("infinitary-shell-door-"), "local-door");
+    const doorDir = join(scratchDir("heygm-shell-door-"), "local-door");
     const pairing = new DevicePairing({
-      dir: join(scratchDir("infinitary-shell-door-"), "devices"),
+      dir: join(scratchDir("heygm-shell-door-"), "devices"),
       onProblem: () => {},
     });
     let connection: HomeConnection | null = null;
     const made = new Shell({
-      joined: new JoinedHome(join(scratchDir("infinitary-shell-door-"), "joined"), () => {}),
+      joined: new JoinedHome(join(scratchDir("heygm-shell-door-"), "joined"), () => {}),
       startCore: async () => own.core,
       startConnection: (core) => {
         connection = startConnection({

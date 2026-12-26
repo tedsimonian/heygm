@@ -67,8 +67,8 @@ test("existing work at the SSH destination of a home move", async () => {
     leftRunner: HelperRun | undefined;
   // The seeded GitHub sign-in is a stand-in key: the work service, which runs in this
   // process, and the new home read GitHub at a closed port, so no read leaves this computer.
-  const githubApi = process.env.INFINITARY_GITHUB_API_URL;
-  process.env.INFINITARY_GITHUB_API_URL = CLOSED_GITHUB_API;
+  const githubApi = process.env.HEYGM_GITHUB_API_URL;
+  process.env.HEYGM_GITHUB_API_URL = CLOSED_GITHUB_API;
   try {
     const { link } = paired.invite(
       { kind: "mac", at: `127.0.0.1:${oldPort}` },
@@ -126,9 +126,9 @@ test("existing work at the SSH destination of a home move", async () => {
       userDataDir: oldDir,
       env: {
         ...MACBOOK,
-        INFINITARY_SSH: "/usr/bin/false",
-        INFINITARY_CONNECTION_LOOPBACK_PORT: String(oldPort),
-        INFINITARY_GITHUB_API_URL: CLOSED_GITHUB_API,
+        HEYGM_SSH: "/usr/bin/false",
+        HEYGM_CONNECTION_LOOPBACK_PORT: String(oldPort),
+        HEYGM_GITHUB_API_URL: CLOSED_GITHUB_API,
       },
     });
     const route = new HomeRoute(dataDir);
@@ -153,9 +153,9 @@ test("existing work at the SSH destination of a home move", async () => {
           newer = launchSecrets({
             userDataDir: newDir,
             env: {
-              INFINITARY_DEVICE_NAME: name,
-              INFINITARY_CONNECTION_LOOPBACK_PORT: String(newPort),
-              INFINITARY_GITHUB_API_URL: CLOSED_GITHUB_API,
+              HEYGM_DEVICE_NAME: name,
+              HEYGM_CONNECTION_LOOPBACK_PORT: String(newPort),
+              HEYGM_GITHUB_API_URL: CLOSED_GITHUB_API,
             },
           });
           return true;
@@ -168,7 +168,7 @@ test("existing work at the SSH destination of a home move", async () => {
     await expect
       .poll(() => runner?.state().contact, { timeout: FIRST_CONTACT_TIMEOUT_MS })
       .toBe("in-reach");
-    const before = await old.page.evaluate((id) => window.infinitary.tasks.detail(id), task);
+    const before = await old.page.evaluate((id) => window.heygm.tasks.detail(id), task);
     expect(before).toMatchObject({ status: "active" });
     await resizeWindow(old.app, old.page, { width: 1200, height: 800 });
     await openDevices(old.page);
@@ -199,7 +199,7 @@ test("existing work at the SSH destination of a home move", async () => {
     // One computer: the service's device is gone from the list, and its task runs here.
     expect(
       await home.page.evaluate(
-        async (id) => (await window.infinitary.devices.list()).find((device) => device.id === id),
+        async (id) => (await window.heygm.devices.list()).find((device) => device.id === id),
         grant.deviceId,
       ),
     ).toBeUndefined();
@@ -220,9 +220,7 @@ test("existing work at the SSH destination of a home move", async () => {
     );
     // The service's subscription is the first mate's own, under the same id.
     expect(
-      (await home.page.evaluate(() => window.infinitary.accounts.list())).map(
-        (account) => account.id,
-      ),
+      (await home.page.evaluate(() => window.heygm.accounts.list())).map((account) => account.id),
     ).toContain(CODEX_ACCOUNT);
     // So is its GitHub sign-in, and the service keeps none of its own.
     const forge = new ForgeSignInStore(join(newDir, "forges")).read("github.com");
@@ -269,7 +267,7 @@ test("existing work at the SSH destination of a home move", async () => {
     const map = home.page.locator("[data-device-topology]");
     await expect(map.locator('[data-device-select="this-mac"]')).toBeVisible();
     await expect(map.locator(`[data-device-select="${grant.deviceId}"]`)).toHaveCount(0);
-    await expect(map.getByText(MACBOOK.INFINITARY_DEVICE_NAME, { exact: true })).toBeVisible();
+    await expect(map.getByText(MACBOOK.HEYGM_DEVICE_NAME, { exact: true })).toBeVisible();
     await regionShot(map, test.info().outputPath("map.png"));
   } finally {
     await leftRunner?.stop();
@@ -280,7 +278,7 @@ test("existing work at the SSH destination of a home move", async () => {
     await conn.close().catch(() => {});
     paired.dispose();
     endCommands();
-    if (githubApi === undefined) delete process.env.INFINITARY_GITHUB_API_URL;
-    else process.env.INFINITARY_GITHUB_API_URL = githubApi;
+    if (githubApi === undefined) delete process.env.HEYGM_GITHUB_API_URL;
+    else process.env.HEYGM_GITHUB_API_URL = githubApi;
   }
 });

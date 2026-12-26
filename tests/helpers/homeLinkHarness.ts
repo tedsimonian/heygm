@@ -107,7 +107,7 @@ export async function stopHomeLinks(): Promise<void> {
 /**
  * A home on a free loopback port that can stop and start listening again,
  * keeping its pairing; `speaks` stands in the spelling of channel names it
- * writes, as a home that moved to Infinitary writes its own, and `changes`
+ * writes, as a home that moved to HeyGM writes its own, and `changes`
  * the contract changes its welcome lists.
  *
  * Its pairing has no network of its own and names the port it listens on,
@@ -128,7 +128,7 @@ export async function home(
 ) {
   const core = standInCore();
   const left: DeviceView[] = [];
-  const dir = join(scratchDir("infinitary-home-link-"), "devices");
+  const dir = join(scratchDir("heygm-home-link-"), "devices");
   const port = await claimedPort();
   const pairing = new DevicePairing({
     dir,
@@ -201,7 +201,7 @@ export function follow(
     retryMs?: number[];
     pingMs?: number;
     onInvoke?: (channel: string, args: unknown) => Promise<unknown>;
-    /** The spelling of channel names it writes, as a device that moved to Infinitary writes its own. */
+    /** The spelling of channel names it writes, as a device that moved to HeyGM writes its own. */
     speaks?: Spelling;
     /** The contract version its hello advertises, independent of named additions. */
     protocolVersion?: string;

@@ -64,7 +64,7 @@ afterEach(() => {
 
 /** Approved change D: real repositories prove the upstream base and fork-only branch push. */
 async function fixture(imported = true, host = "github.com") {
-  const root = scratchDir("infinitary-contribution-route-");
+  const root = scratchDir("heygm-contribution-route-");
   const gitConfig = join(root, "gitconfig");
   writeFileSync(gitConfig, "");
   vi.stubEnv("GIT_CONFIG_GLOBAL", gitConfig);
@@ -666,7 +666,7 @@ describe("approved once-per-project contribution consent", () => {
     ).toBe("");
     expect(await git(world.folder, ["config", "--get", "core.bare"])).toBe("false");
     expect(
-      await git(world.folder, ["config", "--get", "infinitary.contributionPush"]).catch(() => ""),
+      await git(world.folder, ["config", "--get", "heygm.contributionPush"]).catch(() => ""),
     ).toBe("");
   });
 

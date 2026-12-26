@@ -29,20 +29,20 @@ for (const older of [true, false]) {
       const pro = await launchApp({
         withMockProvider: true,
         env: {
-          INFINITARY_DEVICE_NAME: "MacBook Pro",
-          INFINITARY_JOINS_FROM_ANOTHER_MAC: "1",
-          ...(older ? { INFINITARY_CONTRACT_CHANGES_WITHOUT: "move-from-a-view" } : {}),
+          HEYGM_DEVICE_NAME: "MacBook Pro",
+          HEYGM_JOINS_FROM_ANOTHER_MAC: "1",
+          ...(older ? { HEYGM_CONTRACT_CHANGES_WITHOUT: "move-from-a-view" } : {}),
         },
       });
       let air: LaunchedApp | undefined;
       let work: ConnectionClient | undefined;
       try {
         const workLink = await pro.page.evaluate(() =>
-          window.infinitary.devices.invite({ kind: "work" }),
+          window.heygm.devices.invite({ kind: "work" }),
         );
         const joined = await joinHome({
           text: workLink.link,
-          dataDir: join(scratchDir("infinitary-home-only-work-"), "work"),
+          dataDir: join(scratchDir("heygm-home-only-work-"), "work"),
           io: { say: () => {}, ask: async () => "yes" },
           device: { name: "Mac mini", user: BUILDER },
           timeoutMs: 5_000,
@@ -54,7 +54,7 @@ for (const older of [true, false]) {
           appVersion: JSON.parse(readFileSync(join(builtAppDir(), "package.json"), "utf8")).version,
         });
         const value = { deviceId: joined.grant.deviceId };
-        const listed = () => pro.page.evaluate(() => window.infinitary.devices.list());
+        const listed = () => pro.page.evaluate(() => window.heygm.devices.list());
         await expect
           .poll(
             async () => (await listed()).find((device) => device.id === value.deviceId)?.inReach,
@@ -67,21 +67,19 @@ for (const older of [true, false]) {
           APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action: "home-move", value }),
         );
         await handoverCard(pro.page, offer);
-        const invite = await pro.page.evaluate(() =>
-          window.infinitary.devices.invite({ kind: "mac" }),
-        );
-        air = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Air" } });
+        const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
+        air = await launchApp({ env: { HEYGM_DEVICE_NAME: "MacBook Air" } });
         const { page } = air;
         // Joining starts the window over as the other Mac's, so the call is not awaited in it.
         await page.evaluate((link) => {
-          void window.infinitary.devices.join(link);
+          void window.heygm.devices.join(link);
         }, invite.link);
         await expect(page.locator("[data-remote-control]")).toHaveAttribute(
           "data-remote-control",
           "in-reach",
         );
         const cardIn = async (app: LaunchedApp) =>
-          ((await app.page.evaluate(() => window.infinitary.cards.list())) as Card[]).find(
+          ((await app.page.evaluate(() => window.heygm.cards.list())) as Card[]).find(
             (card) => card.title === offer.title,
           );
 
@@ -94,7 +92,7 @@ for (const older of [true, false]) {
               "false",
             );
           expect(
-            (await pro.page.evaluate(() => window.infinitary.devices.standby.list())).standbys,
+            (await pro.page.evaluate(() => window.heygm.devices.standby.list())).standbys,
           ).toEqual([]);
           return;
         }
@@ -114,12 +112,10 @@ for (const older of [true, false]) {
           const open = shown?.actions.find((action) => action.default);
           // A current window knows the new control even when the welcome omits it.
           // Send the click over a second window's connection with the older hello.
-          const link = await pro.page.evaluate(() =>
-            window.infinitary.devices.invite({ kind: "mac" }),
-          );
+          const link = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
           const previous = await joinHome({
             text: link.link,
-            dataDir: scratchDir("infinitary-older-controller-"),
+            dataDir: scratchDir("heygm-older-controller-"),
             io: { say: () => {}, ask: async () => "yes" },
             device: { name: "Mac Studio", user: BUILDER },
             timeoutMs: 5_000,

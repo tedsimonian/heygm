@@ -57,7 +57,7 @@ export const SETTLE_FACTS_OPEN = '<div class="inf-facts" data-facts>';
 export function splitSettleFacts(
   body: string,
 ): { body: string; facts: string; at: number } | undefined {
-  // A home on the other side of the Infinitary rename writes its own spelling.
+  // A home on the other side of the HeyGM rename writes its own spelling.
   const at = Math.max(
     ...SPELLINGS.map((spelling) => body.lastIndexOf(`<div class="${spelling}-facts" data-facts>`)),
   );

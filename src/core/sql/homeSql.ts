@@ -19,7 +19,7 @@ export function startHomeSql(options: {
   const sql = new SqlService({
     spawner: sqlProcess,
     databasePath,
-    log: (message) => console.warn(`[infinitary] sql: ${message}`),
+    log: (message) => console.warn(`[heygm] sql: ${message}`),
   });
   const agentSqlService = newAgentSqlService(sqlProcess, databasePath);
   const agentSql = new AgentSql({

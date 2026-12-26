@@ -34,8 +34,10 @@ describe("the placement the branch check hands journeys.yml", () => {
     outputs?: Record<string, string>;
     steps?: Step[];
   };
-  const journeys = loadYamlFile(".github/workflows/journeys.yml") as { jobs: Record<string, Job> };
-  const ci = loadYamlFile(".github/workflows/ci.yml") as {
+  const journeys = loadYamlFile(".github/upstream-workflows/journeys.yml") as {
+    jobs: Record<string, Job>;
+  };
+  const ci = loadYamlFile(".github/upstream-workflows/ci.yml") as {
     jobs: Record<string, Job & { with?: Record<string, string> }>;
   };
   const list = ci.jobs["journeys-list"];

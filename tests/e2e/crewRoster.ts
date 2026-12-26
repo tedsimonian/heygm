@@ -75,8 +75,8 @@ export type CrewRosterOptions = {
 export async function crewRoster(count: number, options: CrewRosterOptions = {}) {
   const { idPrefix = "label-crew" } = options;
   const title = options.title ?? ((index: number) => `Label example ${index + 1}`);
-  const userDataDir = scratchDir("infinitary-crew-labels-");
-  const catalogDir = scratchDir("infinitary-label-catalog-");
+  const userDataDir = scratchDir("heygm-crew-labels-");
+  const catalogDir = scratchDir("heygm-label-catalog-");
   const authPath = join(catalogDir, "auth.json");
   writeFileSync(authPath, "{}", { mode: 0o600 });
   const previous = process.env.PI_OFFLINE;
@@ -147,7 +147,7 @@ export async function crewRoster(count: number, options: CrewRosterOptions = {})
     {},
     { mode: 0o600 },
   );
-  const quotaDir = scratchDir("infinitary-label-quota-");
+  const quotaDir = scratchDir("heygm-label-quota-");
   const generatedAt = new Date().toISOString();
   writeFileSync(join(quotaDir, "snapshot.json"), JSON.stringify({ generatedAt, providers: [] }));
   writeFileSync(join(quotaDir, "models.json"), JSON.stringify({ generatedAt, models }));
@@ -234,5 +234,5 @@ export async function crewRoster(count: number, options: CrewRosterOptions = {})
     if (note) tasks.noteProgress(`${idPrefix}-${i}`, note, "crewmate", options.plan?.(i));
   }
   db.close();
-  return { userDataDir, models, openings, env: { INFINITARY_QUOTA_FIXTURE_DIR: quotaDir } };
+  return { userDataDir, models, openings, env: { HEYGM_QUOTA_FIXTURE_DIR: quotaDir } };
 }

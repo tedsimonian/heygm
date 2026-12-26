@@ -15,7 +15,7 @@ export const CARD_NOTE_CHARS = 1_200;
 
 /**
  * A card's version as the voice reads and names it back on a press, the
- * form `infinitary-axi card show` prints: the offer and the opening it was
+ * form `heygm-axi card show` prints: the offer and the opening it was
  * read at, so the home presses only the card version the voice was told.
  */
 export function cardVersionOf(card: Pick<Card, "offerId" | "lifecycleId">): string | undefined {

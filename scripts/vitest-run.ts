@@ -92,7 +92,7 @@ export const FOCUSED_FILES = 8;
  * takes no place and holds it to one worker. Read once there, so a run one of
  * its tests starts takes its own place.
  */
-export const FOCUSED_RUN_ENV = "INFINITARY_FOCUSED_RUN";
+export const FOCUSED_RUN_ENV = "HEYGM_FOCUSED_RUN";
 
 /**
  * Whether a `--focused` run starts beside the line, and the words for it. The

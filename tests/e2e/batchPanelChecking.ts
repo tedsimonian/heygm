@@ -55,7 +55,7 @@ export async function launchChecking({
   /** The batch's unit tests have waited 40 minutes in its CI's queue and not started. */
   queued?: boolean;
 } = {}) {
-  const userDataDir = scratchDir("infinitary-batch-controls-");
+  const userDataDir = scratchDir("heygm-batch-controls-");
   const { repoDir, branchHead } = seedRepo(userDataDir);
   const git = (...args: string[]) =>
     execFileSync("git", ["-C", repoDir, ...args], { stdio: "pipe" });

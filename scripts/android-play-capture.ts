@@ -18,7 +18,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { type AdbLink, adbAsync, adbLink, BACK_MS, throughDrop, watchLink } from "./android-adb-link.ts";
 import { LISTING_LANGUAGES } from "./android-release.ts";
 
-const PACKAGE = "com.getinfinitary.app";
+const PACKAGE = "com.heygm.app";
 const RUNNER = `${PACKAGE}.test/androidx.test.runner.AndroidJUnitRunner`;
 /** Where `PlayListingCapture` leaves a language's pictures, under the app's own data folder. */
 const PICTURES = "files/play-listing";
@@ -134,7 +134,7 @@ async function capture(link: AdbLink, scratch: string, output: string, shape: st
     await throughDrop(link, ["shell", `pm clear ${PACKAGE}`]);
     await throughDrop(link, ["shell", `cmd locale set-app-locales ${PACKAGE} --user 0 --locales ${language}`]);
     const result = await instrumentDetached(link, scratch, {
-      class: "com.getinfinitary.app.store.PlayListingCapture",
+      class: "com.heygm.app.store.PlayListingCapture",
       listingShape: shape,
       catalogLanguage: catalog,
       captureDisplay: display,

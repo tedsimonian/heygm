@@ -24,4 +24,4 @@ export function keysReadyGate(): KeysReady {
 /** What a call or a look says when the app ended before its keys were reachable. */
 // i18n-exempt: words served to the crew and to panels, which stay English
 export const KEYS_NOT_READY_WORDS =
-  "Infinitary stopped before its Secrets and sign-ins were ready, so nothing ran. Try again once it has started.";
+  "HeyGM stopped before its Secrets and sign-ins were ready, so nothing ran. Try again once it has started.";

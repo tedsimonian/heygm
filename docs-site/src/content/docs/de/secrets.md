@@ -21,7 +21,7 @@ Wenn dein erster Offizier auf einem Mac lebt, steht dort in der Zeile unter der 
 Auf einem Computer, der ihn steuert, nennt die Zeile stattdessen jenen Mac, etwa „Auf Mac mini aufbewahrt, wo dein erster Offizier lebt. Deine Crew nutzt sie, sieht sie aber nie.“
 Unter Linux und Windows steht dort, dass deine Crew sie nur mit deiner Freigabe nutzt, dass aber jedes Programm, das du ausführst, sie erreichen kann, solange der Geheimnisspeicher deines Systems entsperrt ist.
 
-Unter Linux ohne Bildschirm oder nach einem Start mit gesperrtem Schlüsselbund nutzt Infinitary nach dem Entsperren nach Möglichkeit das TPM des Computers.
+Unter Linux ohne Bildschirm oder nach einem Start mit gesperrtem Schlüsselbund nutzt HeyGM nach dem Entsperren nach Möglichkeit das TPM des Computers.
 Ohne Geheimnisspeicher behält ein Computer mit aktivem TPM keine Kopie im Schlüsselbund.
 Das TPM öffnet die Geheimnisse beim Start.
 Ab dann können Programme, die unter deinem Konto laufen, sie lesen.
@@ -55,15 +55,15 @@ Vergessen entfernt es von dem Computer, auf dem dein erster Offizier lebt, schal
 ### Wenn ein Crewmitglied eines braucht, das du nicht aufbewahrt hast {#when-a-crewmate-needs-one-you-have-not-kept}
 
 Ein Crewmitglied, das ein Geheimnis braucht, das du nicht aufbewahrt hast, fragt danach mit dem Namen, nie mit dem Wert.
-Infinitary zeigt dann eine eigene Karte, zum Beispiel „Website-Veröffentlichung zu Geheimnisse hinzufügen?“, mit der Begründung des Crewmitglieds in seinen eigenen Worten.
+HeyGM zeigt dann eine eigene Karte, zum Beispiel „Website-Veröffentlichung zu Geheimnisse hinzufügen?“, mit der Begründung des Crewmitglieds in seinen eigenen Worten.
 Wenn du das Geheimnis selbst erstellen oder finden musst, zeigt die Karte auch **So bekommst du es**: die Schritte, Namen oder Orte, die das Crewmitglied für diesen Fall aufgeschrieben hat, und eine Zeile, die sagt, wer sie geschrieben hat.
 Prüf jede Adresse, die sie zeigt, bevor du dich dort anmeldest.
 
-Tipp oder füg jeden Wert in das verborgene Feld ein, das Infinitary auf der Karte zeichnet, und wähl dann **Geheimnis speichern**.
+Tipp oder füg jeden Wert in das verborgene Feld ein, das HeyGM auf der Karte zeichnet, und wähl dann **Geheimnis speichern**.
 **Nicht speichern** speichert nichts.
 Das Crewmitglied bekommt den Namen des Geheimnisses, nie seinen Wert, und jede Nutzung fragt trotzdem bei dir nach.
 
-Gib ein Geheimnis nur in ein Feld ein, das Infinitary zeichnet, nie in das Antwortfeld einer Karte oder in dein Nachrichtenfeld.
+Gib ein Geheimnis nur in ein Feld ein, das HeyGM zeichnet, nie in das Antwortfeld einer Karte oder in dein Nachrichtenfeld.
 
 ## Einen Wert kopieren {#copy-a-value}
 
@@ -76,7 +76,7 @@ Auf einem Mac und unter Windows wandert er nicht auf deine anderen Geräte.
 Unter Linux kann ein Verlaufswerkzeug der Zwischenablage ihn trotzdem behalten, und die Zeile sagt das.
 
 Die Zeile sagt dann „Kopiert. Um … wird er aus der Zwischenablage entfernt.“ und nennt dabei die Uhrzeit, 90 Sekunden nach dem Kopieren.
-Infinitary entfernt ihn dann, oder wenn du **Jetzt entfernen** wählst, oder wenn du Infinitary beendest.
+HeyGM entfernt ihn dann, oder wenn du **Jetzt entfernen** wählst, oder wenn du HeyGM beendest.
 Hast du inzwischen etwas anderes kopiert, lässt es deine Zwischenablage unberührt.
 
 Auf dem Computer des ersten Offiziers steht in der Zeile und im [Nutzungsverlauf](#use-history-and-backups) **Von dir kopiert**. Bei einem verknüpften Mac oder Windows-PC zeigt die Zeile den Zeitpunkt der Freigabe. Der Verlauf nennt den Computer, der die Kopie freigegeben hat, ohne zu bestätigen, dass der Wert in seiner Zwischenablage angekommen ist.
@@ -87,24 +87,24 @@ Bitte ihn um einen, und er bringt dir eine Karte, zum Beispiel „Website-Veröf
 
 ## Eine Nutzung erlauben {#allow-a-use}
 
-Wenn ein Crewmitglied ein Geheimnis nutzen möchte, zeigt Infinitary eine Karte, zum Beispiel „App-Store-Connect-Schlüssel an python3 geben?“, mit der Aufgabe, die gefragt hat, über dem Titel.
+Wenn ein Crewmitglied ein Geheimnis nutzen möchte, zeigt HeyGM eine Karte, zum Beispiel „App-Store-Connect-Schlüssel an python3 geben?“, mit der Aufgabe, die gefragt hat, über dem Titel.
 Die Karte sagt genau, was es erhalten würde:
 
 - **Geheimnis**: jedes Geheimnis und der Name, unter dem das Programm es bekommt.
 - **Führt aus**: der genaue Befehl.
 - **Grund des Crewmitglieds**: der Grund des Crewmitglieds, in seinen eigenen Worten.
 
-**Alles, was überprüft wurde** listet auf, was Infinitary am Programm überprüft hat und was es nicht überprüfen konnte.
+**Alles, was überprüft wurde** listet auf, was HeyGM am Programm überprüft hat und was es nicht überprüfen konnte.
 Wähl dann:
 
 - **Nur dieses Mal** gibt das Geheimnis nur diesem Lauf.
 - **Für diese Aufgabe erlauben** gibt es diesem Lauf und lässt jedes Programm in dieser Aufgabe dieselben Geheimnisse erneut nutzen, bis die Aufgabe endet, mit beliebigen Argumenten oder Skripten.
-  Das gilt auch über Neustarts von Infinitary hinweg, bis die Aufgabe geschlossen wird, du das Geheimnis ersetzt oder in Einstellungen → Geheimnisse in der Zeile des Geheimnisses auf **Zugriff beenden** drückst.
+  Das gilt auch über Neustarts von HeyGM hinweg, bis die Aufgabe geschlossen wird, du das Geheimnis ersetzt oder in Einstellungen → Geheimnisse in der Zeile des Geheimnisses auf **Zugriff beenden** drückst.
   Es wird nur für die Aufgabe eines Crewmitglieds angeboten und nie für ein Geheimnis, das jedes Mal fragen soll.
   Du kannst es auch auf einem Telefon, Mac oder Windows-PC wählen, der Geheimnisse freigibt, sodass eine Reihe von Läufen einer Aufgabe dich nur einmal fragt.
   Läuft das Programm auf einem anderen Computer, der Arbeit ausführt, gilt es nur für die Läufe dieser Aufgabe auf diesem Computer, und die Zeile neben der Schaltfläche nennt den Computer.
 - **Immer erlauben** gibt es diesem Lauf und setzt jedes Geheimnis auf der Karte auf [Immer erlaubt](#always-allowed): jedes Programm, jede Aufgabe, jeder deiner Computer, bis du es in den Einstellungen ausschaltest.
-  Es wird nur in Infinitary auf dem Computer angeboten, auf dem dein erster Offizier lebt.
+  Es wird nur in HeyGM auf dem Computer angeboten, auf dem dein erster Offizier lebt.
 - **Nicht jetzt** lehnt ab, und der nächste Lauf fragt erneut.
 
 Eine Zeile über den Schaltflächen sagt, wie weit jede reicht.
@@ -116,9 +116,9 @@ Nennt der Grund des Crewmitglieds einen Test, etwa das Ausprobieren eines Sprach
 Erlauben bestätigt nie etwas anderes, etwa ein Deployment oder das Senden von etwas.
 Das Crewmitglied erfährt, wann sein Programm startet, damit es weiterarbeitet, und ob der Lauf zu Ende gegangen ist, nie, was er ausgegeben hat.
 Eine Anfrage wartet auf dich, solange ihre Aufgabe offen ist, du kannst sie also auch Stunden später beantworten.
-Hat sich inzwischen etwas geändert, das sie nutzen würde, etwa das Programm oder das Geheimnis, führt Infinitary nichts aus, und das Crewmitglied fragt erneut.
+Hat sich inzwischen etwas geändert, das sie nutzen würde, etwa das Programm oder das Geheimnis, führt HeyGM nichts aus, und das Crewmitglied fragt erneut.
 Fragt ein Crewmitglied erneut nach demselben Programm mit denselben Geheimnissen, aktualisiert es seinen wartenden Lauf, statt einen neuen hinzuzufügen.
-Schließt sich Infinitary, während eine Anfrage wartet oder ihr Programm läuft, erfährt das Crewmitglied beim nächsten Öffnen von Infinitary, wie es ausgegangen ist.
+Schließt sich HeyGM, während eine Anfrage wartet oder ihr Programm läuft, erfährt das Crewmitglied beim nächsten Öffnen von HeyGM, wie es ausgegangen ist.
 
 Solange eine Anfrage wartet, zeigt Einstellungen → Geheimnisse sie ganz oben, mit **Anfrage prüfen**, um ihre Karte zu öffnen.
 
@@ -130,14 +130,14 @@ Eine Bestätigung erlaubt jeden angehakten Lauf, jeden genau so, wie seine Zeile
 **Für jede Aufgabe erlauben** und **Immer erlauben** erscheinen nur, wenn jeder Lauf auf der Karte sie bekommen könnte.
 **Immer erlauben** setzt jedes Geheimnis, das die angehakten Läufe nennen, auf Immer erlaubt.
 Ein Lauf, der fragt, während die Karte offen ist, kommt dazu, und ein Klick auf die Karte, wie sie vorher war, bewirkt nichts; lies sie also noch einmal und wähle.
-Eine Anfrage, die Infinitary für sich selbst stellt und nicht für ein Crewmitglied, behält eine eigene Karte.
+Eine Anfrage, die HeyGM für sich selbst stellt und nicht für ein Crewmitglied, behält eine eigene Karte.
 Ein Telefon, ein Mac oder ein Windows-PC, der für den Computer bestätigt, auf dem dein erster Offizier lebt, erlaubt alle angehakten Läufe mit einem Klick und einer Bestätigung dort, etwa Face ID, Touch ID oder Windows Hello, für dieses Mal oder für jede Aufgabe.
-Ein Gerät mit einer älteren Version von Infinitary erlaubt pro Klick einen angehakten Lauf.
+Ein Gerät mit einer älteren Version von HeyGM erlaubt pro Klick einen angehakten Lauf.
 
 ### Wenn eine Verbindung eines braucht {#when-a-connection-needs-one}
 
 Ein MCP-Server, der ein Programm ausführt, braucht vielleicht einen Schlüssel, den du schon in den Geheimnissen aufbewahrst.
-Bitte deinen ersten Offizier, ihn zu geben: Infinitary zeigt eine Karte mit dem Geheimnis, der Verbindung, ihrem Programm und der Variablen, in der der Schlüssel ankommt.
+Bitte deinen ersten Offizier, ihn zu geben: HeyGM zeigt eine Karte mit dem Geheimnis, der Verbindung, ihrem Programm und der Variablen, in der der Schlüssel ankommt.
 **Erlauben** lässt dich einmal bestätigen, danach bekommt die Verbindung den Schlüssel bei jedem Start ohne weitere Rückfrage.
 Was du dort auf „Immer erlauben“ gestellt hast, bleibt, und mit demselben Klick kannst du einen neuen Server hinzufügen.
 Startet das Programm mit dem Schlüssel nicht, ändert sich nichts.
@@ -146,7 +146,7 @@ Die Verbindung behält eine eigene Kopie: **Ersetzen** aktualisiert sie auch dor
 ## Gespeicherte Entscheidungen {#saved-decisions}
 
 Öffne **Zugriff, Verlauf & Wiederherstellung** unter der Liste der Geheimnisse, dann **Gespeicherte Entscheidungen**.
-Jede Entscheidung, die du in einer früheren Version von Infinitary mit **Immer erlauben** gespeichert hast, steht dort als ein Satz und gilt weiter nur für genau diesen Lauf.
+Jede Entscheidung, die du in einer früheren Version von HeyGM mit **Immer erlauben** gespeichert hast, steht dort als ein Satz und gilt weiter nur für genau diesen Lauf.
 **Immer erlauben** speichert keine neuen mehr: Es setzt die Geheimnisse auf [Immer erlaubt](#always-allowed).
 Hier kannst du eine **entfernen**: Dein Computer bittet dich um eine Bestätigung, und die Crew fragt dich vor der nächsten Nutzung erneut.
 
@@ -167,14 +167,14 @@ Immer erlaubt ist dein Ja dazu, dass die Crew das Geheimnis nutzt und dafür Gel
 Der **Nutzungsverlauf** markiert jede solche Nutzung mit „Durch deine Einstellung erlaubt“.
 **Wert kopieren** bittet weiterhin jedes Mal um eine Bestätigung.
 Ersetzen behält die Einstellung, Vergessen entfernt sie.
-Deine Organisation kann Immer erlaubt ausschalten; dann fragt jedes Geheimnis wieder, und die Einstellung kommt zurück, sobald die Richtlinie aufgehoben wird ([Infinitary in deiner Organisation verwalten](/de/manage-in-your-organization/)).
+Deine Organisation kann Immer erlaubt ausschalten; dann fragt jedes Geheimnis wieder, und die Einstellung kommt zurück, sobald die Richtlinie aufgehoben wird ([HeyGM in deiner Organisation verwalten](/de/manage-in-your-organization/)).
 
 ## Vom Telefon aus freigeben {#approve-from-your-phone}
 
 Du kannst eine Nutzung von deinem iPhone oder iPad aus erlauben, während du nicht an deinem Computer bist.
 
 1. Schalte in Einstellungen → **Geräte** in der Zeile deines Telefons **Gibt Geheimnisse frei** ein.
-2. Öffne Infinitary auf dem Telefon, das dann seinen Code zeigt.
+2. Öffne HeyGM auf dem Telefon, das dann seinen Code zeigt.
 3. Wähl **Codes vergleichen** und prüf, ob der Code auf der Karte deines Computers mit dem in den Einstellungen des Telefons → **Dieses Telefon** → **Geheimnisfreigaben** übereinstimmt.
 4. Wähl auf deinem Computer **Bestätigen und erlauben**, der dich um eine Bestätigung bittet.
 
@@ -196,17 +196,17 @@ Wenn du Geheimnisse in einem anderen Werkzeug aufbewahrst, etwa in Automic Vault
 3. Das Crewmitglied zeigt eine Karte, zum Beispiel „3 Geheimnisse aus Automic Vault übernehmen?“, die den Befehl nennt, den es ausführt, oder die Datei, die es liest, und den Grund.
 4. Hak jedes Geheimnis an, das du behalten willst, und wähl dann **In Geheimnisse übernehmen** oder **Nicht übernehmen**.
 
-Infinitary führt den Befehl selbst aus oder liest die Datei selbst und behält nur, was du anhakst.
+HeyGM führt den Befehl selbst aus oder liest die Datei selbst und behält nur, was du anhakst.
 Bei einer Datei wie einer .env-Datei listet **Datei lesen** zuerst die Namen auf, die sie enthält.
 Das Crewmitglied bekommt Namen, nie einen Wert, und die Kopie im anderen Werkzeug bleibt, wie sie ist.
-Du kannst sie im Fenster von Infinitary auf dem Computer wählen, auf dem dein erster Offizier lebt, oder auf der Karte auf deinem iPhone oder iPad.
+Du kannst sie im Fenster von HeyGM auf dem Computer wählen, auf dem dein erster Offizier lebt, oder auf der Karte auf deinem iPhone oder iPad.
 Wenn der Befehl einen Schlüssel braucht, den Geheimnisse aufbewahrt, etwa den Entsperrschlüssel deines Tresors, bittet dich **In Geheimnisse übernehmen** dort um Bestätigung, wo du es wählst, wie eine Erlaubnis: Auf einem Telefon, Mac oder Windows-PC muss dafür zuerst **Gibt Geheimnisse frei** eingeschaltet sein.
 
 Wenn das Werkzeug auf einem anderen deiner Computer liegt, der Arbeit ausführt, nenn diesen Computer in deiner Anfrage, und ein Crewmitglied dort übernimmt die Geheimnisse von ihm.
 Die Karte erscheint trotzdem auf dem Computer, auf dem dein erster Offizier lebt, mit einer Zeile **Auf Computer**, die den Computer nennt, auf dem der Befehl läuft.
 Wenn du **In Geheimnisse übernehmen** wählst, führt dieser Computer den Befehl aus und schickt nur die angehakten Geheimnisse einmal über die Verbindung zwischen deinen Computern.
 **Datei lesen** schickt jeden Wert der Datei einmal, damit die Karte ihre Namen auflisten kann, und Geheimnisse behält trotzdem nur, was du anhakst.
-Wenn dieser Befehl einen Schlüssel braucht, den Geheimnisse aufbewahrt, bestätigst du das genauso, und Infinitary schickt den Schlüssel nur für diesen einen Lauf an diesen Computer.
+Wenn dieser Befehl einen Schlüssel braucht, den Geheimnisse aufbewahrt, bestätigst du das genauso, und HeyGM schickt den Schlüssel nur für diesen einen Lauf an diesen Computer.
 
 ## Einen Schlüssel von einer Website übernehmen {#move-a-key-from-a-website}
 
@@ -216,18 +216,18 @@ Es kann eine Karte zeigen, die den Schlüssel in Geheimnisse übernimmt, sodass 
 1. Lies die Karte: Sie nennt die Website, die Seite, die Wörter neben dem Schlüssel, den Namen, unter dem er aufbewahrt wird, und den Grund.
 2. Wähl **In Geheimnisse übernehmen** oder **Nicht übernehmen**.
 
-Wenn du wählst, liest Infinitary den Schlüssel erneut von der Seite und behält nichts, wenn sich die Seite geändert hat.
+Wenn du wählst, liest HeyGM den Schlüssel erneut von der Seite und behält nichts, wenn sich die Seite geändert hat.
 Das Crewmitglied bekommt den Namen des Schlüssels, nie den Schlüssel.
 Text, der in eine Seite getippt wurde, etwa eine Kartennummer, ein Code oder ein Passwort, wird nie so übernommen.
 Wenn eine Website ihren Schlüssel nur über ihre eigene Kopieren-Taste oder in einem Textfeld herausgibt, bittet dich das Crewmitglied auf einer Karte, ihn in Geheimnisse einzufügen.
 
 ## Schlüssel für deine Integrationen {#keys-for-your-integrations}
 
-Wenn du dich in Einstellungen → **Integrationen** bei Google, GitHub, GitLab, Bitbucket oder einem MCP-Server anmeldest oder einen MCP-Server mit Schlüsseln hinzufügst, bewahrt Infinitary diese Schlüssel in Geheimnisse auf.
+Wenn du dich in Einstellungen → **Integrationen** bei Google, GitHub, GitLab, Bitbucket oder einem MCP-Server anmeldest oder einen MCP-Server mit Schlüsseln hinzufügst, bewahrt HeyGM diese Schlüssel in Geheimnisse auf.
 Auch das Geheimnis des Google-Clients, den du dort einrichtest, bewahrt es auf.
 Geheimnisse listet sie mit **In Integrationen verwalten** statt Ersetzen und Vergessen auf.
 Der Schlüssel eines Servers bietet auch **Wert kopieren** an; der Eintrag einer Anmeldung nicht.
-Infinitary nutzt sie ohne Rückfrage, denn das Anmelden oder das Hinzufügen des Servers mit seinen Schlüsseln war deine Zustimmung.
+HeyGM nutzt sie ohne Rückfrage, denn das Anmelden oder das Hinzufügen des Servers mit seinen Schlüsseln war deine Zustimmung.
 Deine Crew kann sie weder sehen noch ihre Nutzung anfragen.
 Melde dich in Integrationen ab oder entferne den Server, um sie zu vergessen.
 Siehe [Integrationen](/de/integrations/).
@@ -235,7 +235,7 @@ Siehe [Integrationen](/de/integrations/).
 ## Nutzungsverlauf und Sicherungen {#use-history-and-backups}
 
 Der **Nutzungsverlauf** listet jede Nutzung auf: welche Geheimnisse, den Grund, das Programm, wie sie erlaubt wurde und wie sie endete, nie einen Wert.
-Scheitert ein Lauf eines Crewmitglieds aus einem Grund, den Infinitary erkennen kann, etwa an einer Datei, die es braucht und die seine Kopie nicht enthält, nennt die Zeile auch diesen Grund, nie die Ausgabe des Laufs.
+Scheitert ein Lauf eines Crewmitglieds aus einem Grund, den HeyGM erkennen kann, etwa an einer Datei, die es braucht und die seine Kopie nicht enthält, nennt die Zeile auch diesen Grund, nie die Ausgabe des Laufs.
 Nutzungen, die die App selbst mit einem Schlüssel oder einer Anmeldung macht, die du ihr gegeben hast, etwa **Websuche** oder ein Entscheidungsmodell, zeigen ihre neuesten zehn einzeln und zählen ältere in einer Zeile pro Tag, mit ihrem Ausgang.
 Er bleibt, bis du ihn löschst, mit **Verlauf exportieren** und **Verlauf löschen**.
 
@@ -251,7 +251,7 @@ Dort bewahrt Geheimnisse weiter die Anmeldungen in **Integrationen** auf, aber k
 Ein Hinweis oben im Bereich Geheimnisse sagt das und wie du es änderst, etwa indem du das .deb-, .rpm- oder Arch-Paket installierst.
 Auf einem Linux-Computer mit dem .deb-, .rpm- oder Arch-Paket, der keinen Desktop an seinem eigenen Bildschirm hat oder den du über einen Remote-Desktop oder SSH erreichst, nennt der Hinweis stattdessen, ein Gerät einzurichten, das Geheimnisse freigibt, wie unten beschrieben.
 Auf einem solchen Windows-PC nennt der Hinweis, ein Passwort in den Windows-Einstellungen unter Konten → Anmeldeoptionen festzulegen; dort kannst du auch Windows Hello einrichten.
-Nach jedem Start von Infinitary erscheint er, sobald du in Windows-Sicherheit auf OK klickst, ohne ein Passwort einzugeben.
+Nach jedem Start von HeyGM erscheint er, sobald du in Windows-Sicherheit auf OK klickst, ohne ein Passwort einzugeben.
 **Geheimnis hinzufügen** und **Aus einem anderen Werkzeug übernehmen** sind aus, ebenso **Gibt Geheimnisse frei** in Einstellungen → **Geräte** auf diesem Computer, **entfernen** in **Gespeicherte Entscheidungen** und **Freigaben beenden**.
 Eine Nutzung, die eine gespeicherte Entscheidung abdeckt oder deren Geheimnisse alle auf Immer erlaubt stehen, läuft weiter.
 Wenn ein Telefon, Mac oder Windows-PC schon Geheimnisse freigibt, nennen der Bereich und jede wartende Nutzung es: Erlaube jede Nutzung von dort, einmal oder für ihre Aufgabe, und **Geheimnis hinzufügen** und **Aus einem anderen Werkzeug übernehmen** bleiben an.
@@ -276,17 +276,17 @@ Bei KWallet oder KeePassXC entsperrst du den Speicher auf dem Linux-Computer sel
 Sobald sich die Geheimnisse öffnen, verschwindet die Karte aus allen Fenstern.
 
 Wenn das TPM ausgetauscht oder gelöscht wurde, wähle auf der Karte oder unter Einstellungen → Geheimnisse **Geheimnisse wiederherstellen** und gib dein Passwort für GNOME Keyring ein.
-Infinitary sperrt den Schlüsselbund, um dein Passwort zu prüfen.
+HeyGM sperrt den Schlüsselbund, um dein Passwort zu prüfen.
 Bei einem falschen Passwort bleibt er gesperrt.
 Die Wiederherstellung behält die Werte bei, setzt aber gespeicherte Berechtigungen, „Immer erlaubt“ und bestätigende Geräte zurück.
-Wenn du das Passwort vergessen hast, KWallet oder KeePassXC nutzt oder keine brauchbare Kopie hast, stelle unter Einstellungen → Geheimnisse ein Backup wieder her oder wähle **Neu anfangen**. Der Computer muss deine Identität bestätigen. Beim Neuanfang gehen die Werte verloren. Wenn dein Computer einen Schlüsselbund nutzt, speichert Infinitary dort eine neue Wiederherstellungskopie. Ist er gesperrt, holt Infinitary das beim nächsten Lesen der Geheimnisse mit entsperrtem Schlüsselbund nach.
+Wenn du das Passwort vergessen hast, KWallet oder KeePassXC nutzt oder keine brauchbare Kopie hast, stelle unter Einstellungen → Geheimnisse ein Backup wieder her oder wähle **Neu anfangen**. Der Computer muss deine Identität bestätigen. Beim Neuanfang gehen die Werte verloren. Wenn dein Computer einen Schlüsselbund nutzt, speichert HeyGM dort eine neue Wiederherstellungskopie. Ist er gesperrt, holt HeyGM das beim nächsten Lesen der Geheimnisse mit entsperrtem Schlüsselbund nach.
 
 Wenn das TPM die Geheimnisse noch öffnet, aber der Schlüsselbund das Ersetzen verhindert, wähle **Entsperren** und versuche es erneut. Melde dich nach einem TPM-Ausfall auf einem Computer, der Arbeit ausführt, dort wieder bei deinem Codehost an.
 
 Wenn der Geheimnisspeicher deines Computers gesperrt ist, zeigt Geheimnisse **Speicher gesperrt** mit **Entsperren oder erneut prüfen**.
 Anfragen warten weiter, bis er sich öffnet.
 
-Wenn Geheimnisse nicht bestätigen konnte, ob ein Speichern behalten wurde, hält es an, bis du Infinitary neu startest: Die Einstellungen sagen, dass du neu starten sollst, und bieten kein **Entsperren oder erneut prüfen** an, weil Entsperren es nicht zurückbringt.
+Wenn Geheimnisse nicht bestätigen konnte, ob ein Speichern behalten wurde, hält es an, bis du HeyGM neu startest: Die Einstellungen sagen, dass du neu starten sollst, und bieten kein **Entsperren oder erneut prüfen** an, weil Entsperren es nicht zurückbringt.
 Nach dem Neustart behält Geheimnisse das Speichern nur, wenn dein Geheimnisspeicher es angenommen hat.
 
 Unter Linux zeigt Geheimnisse **Kein Schlüsselbund** mit **Schlüsselbund einrichten**, wenn der Geheimnisspeicher noch keinen Schlüsselbund hat: Dein System fragt direkt auf dem Linux-Computer nach dem Passwort des neuen Schlüsselbunds; wähle dein Anmeldepasswort, damit sich der Schlüsselbund bei jeder Anmeldung öffnet.
@@ -298,7 +298,7 @@ Ist dieser Speicher GNOME Keyring, öffne **Einstellungen**, dann **Geheimnisse*
 Das Passwort geht einmal an den Computer ohne Bildschirm und wird nirgends aufbewahrt.
 Bei einem anderen Geheimnisspeicher sagt Geheimnisse, dass ihn nur der eigene Bildschirm dieses Computers öffnet.
 
-Wenn Infinitary nicht mehr lesen kann, was es aufbewahrt hat, zeigt Geheimnisse **Wiederherstellung nötig** und erlaubt keine Nutzung.
+Wenn HeyGM nicht mehr lesen kann, was es aufbewahrt hat, zeigt Geheimnisse **Wiederherstellung nötig** und erlaubt keine Nutzung.
 **Wiederherstellungsoptionen** öffnet **Sichern und Wiederherstellen**, um aus einer Sicherung wiederherzustellen.
 **Neu beginnen** löscht deine gespeicherten Geheimnisse, gespeicherte Entscheidungen, Gerätefreigaben und befristeten Zugriff und lässt sich nicht rückgängig machen.
 Du kannst **Aus Sicherung wiederherstellen** oder **Neu beginnen** auf einem für Freigaben eingerichteten Mac oder Windows-PC bestätigen, solange dein erster Offizier dessen Freigabe prüfen kann. Fehlt dieser Eintrag, musst du am Computer deines ersten Offiziers bestätigen.

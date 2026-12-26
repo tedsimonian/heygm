@@ -128,9 +128,9 @@ const REACH_RERUN_DONE_REPORT =
 export const REACH_AUDIT_RULE = {
   name: "Weekly reach audit",
   prompt:
-    'Start a task in Infinitary that runs the weekly reach audit in docs/agents-reach.md ("The weekly audit") for the week up to {{scheduled time}}.\nIt answers on a card and changes no code.',
+    'Start a task in HeyGM that runs the weekly reach audit in docs/agents-reach.md ("The weekly audit") for the week up to {{scheduled time}}.\nIt answers on a card and changes no code.',
 };
-export const REACH_AUDIT_PROJECT = "infinitary";
+export const REACH_AUDIT_PROJECT = "heygm";
 export const REACH_AUDIT_CARD_TITLE = "This week's reach audit found no new verdict in code";
 
 /** A completion card's one merge, unlabeled: the host attaches its buttons and their words. */

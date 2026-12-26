@@ -47,7 +47,7 @@ async function commandHome(options: {
   windowEnv?: Record<string, string>;
   startHome: (miniRoot: string, dataDir: string, miniPort: number) => Promise<boolean>;
 }) {
-  const proDir = scratchDir("infinitary-home-move-run-");
+  const proDir = scratchDir("heygm-home-move-run-");
   writeFileSync(
     join(proDir, SESSION_AGENT_FILE),
     "the agent Start at login keeps while it is off\n",
@@ -58,7 +58,7 @@ async function commandHome(options: {
   });
   const systemd = process.platform === "linux";
   const manager = writeWorkServiceManager(env.HOME as string, systemd);
-  env[systemd ? "INFINITARY_SYSTEMCTL" : "INFINITARY_LAUNCHCTL"] = manager.manager;
+  env[systemd ? "HEYGM_SYSTEMCTL" : "HEYGM_LAUNCHCTL"] = manager.manager;
   const command = run(env);
   await command.started();
   const beside = await launchApp({
@@ -67,12 +67,10 @@ async function commandHome(options: {
   });
   apps.push(beside);
 
-  const miniRoot = scratchDir("infinitary-home-move-mini-");
+  const miniRoot = scratchDir("heygm-home-move-mini-");
   const dataDir = join(miniRoot, "work");
   const miniPort = await claimedPort();
-  const invite = await beside.page.evaluate(() =>
-    window.infinitary.devices.invite({ kind: "work" }),
-  );
+  const invite = await beside.page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -131,8 +129,8 @@ test("a first mate started by a command moves from the window beside it: the com
       mini = launchApp({
         userDataDir: dirname(dataDir),
         env: {
-          INFINITARY_DEVICE_NAME: "Mac mini",
-          INFINITARY_CONNECTION_LOOPBACK_PORT: String(miniPort),
+          HEYGM_DEVICE_NAME: "Mac mini",
+          HEYGM_CONNECTION_LOOPBACK_PORT: String(miniPort),
         },
       });
       void mini.then((app) => apps.push(app));
@@ -212,13 +210,13 @@ test("a first mate started by a command moves from the window beside it: the com
  */
 test("a destination that never answers: Start my first mate here again from the window beside a command starts it here at the next number", async () => {
   test.setTimeout(300_000);
-  const startEntry = join(scratchDir("infinitary-home-move-entry-"), "start-entry");
+  const startEntry = join(scratchDir("heygm-home-move-entry-"), "start-entry");
   writeFileSync(startEntry, "a stand-in start entry\n");
-  const commandEnv = { INFINITARY_HOME_MOVE_OFFER_MS: "3000" };
+  const commandEnv = { HEYGM_HOME_MOVE_OFFER_MS: "3000" };
   let stopping: HelperRun | null = null;
   const home = await commandHome({
     commandEnv,
-    windowEnv: { INFINITARY_RUN_START_ENTRY: startEntry },
+    windowEnv: { HEYGM_RUN_START_ENTRY: startEntry },
     // The destination stops as it is told to start the first mate, and never answers.
     startHome: () => {
       if (stopping) void stopping.stop();
@@ -238,7 +236,7 @@ test("a destination that never answers: Start my first mate here again from the 
       },
     );
     const refused = await page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "work" }).then(
+      window.heygm.devices.invite({ kind: "work" }).then(
         () => "",
         (error: Error) => error.message,
       ),

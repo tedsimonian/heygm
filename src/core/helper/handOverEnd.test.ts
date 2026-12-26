@@ -34,7 +34,7 @@ afterEach(() => {
 
 describe("a run that handed its work over", () => {
   it("ends at once with its old home out of reach, and with it in reach once the home lets go", () => {
-    const workDir = scratchDir("infinitary-hand-over-end-");
+    const workDir = scratchDir("heygm-hand-over-end-");
     const away = ending(workDir);
     new HandOverEnd({ workDir, inReach: () => false, end: away.end }).finished();
     expect(away.ends).toEqual([null]);
@@ -51,7 +51,7 @@ describe("a run that handed its work over", () => {
 
   it("ends after its linger with the old home still holding on", () => {
     vi.useFakeTimers();
-    const workDir = scratchDir("infinitary-hand-over-end-");
+    const workDir = scratchDir("heygm-hand-over-end-");
     const run = ending(workDir);
     new HandOverEnd({ workDir, inReach: () => true, end: run.end, lingerMs: 600_000 }).finished();
     vi.advanceTimersByTime(599_999);
@@ -61,7 +61,7 @@ describe("a run that handed its work over", () => {
   });
 
   it("in a takeover's arrive, ends only once the takeover's answer is written", async () => {
-    const workDir = scratchDir("infinitary-hand-over-end-");
+    const workDir = scratchDir("heygm-hand-over-end-");
     const run = ending(workDir);
     const end = new HandOverEnd({ workDir, inReach: () => false, end: run.end });
     writeTakeOverAsk(workDir, { version: 1, id: ASK, at: 1 });
@@ -83,7 +83,7 @@ describe("a run that handed its work over", () => {
   });
 
   it("after a restart that cut a takeover short past its arrival, ends once the takeover answers again", async () => {
-    const workDir = scratchDir("infinitary-hand-over-end-");
+    const workDir = scratchDir("heygm-hand-over-end-");
     const run = ending(workDir);
     const end = new HandOverEnd({ workDir, inReach: () => false, end: run.end });
     writeTakeOverAsk(workDir, { version: 1, id: ASK, at: 1 });

@@ -79,7 +79,7 @@ export function GoogleClientSetup({
     setKeeping(true);
     setProblem("");
     try {
-      const view = await window.infinitary.integrations.keepClient("google", file, target);
+      const view = await window.heygm.integrations.keepClient("google", file, target);
       onKept(view);
     } catch (caught) {
       setProblem(messageOf(caught));
@@ -126,7 +126,7 @@ export function GoogleClientSetup({
                 variant="secondary"
                 size="sm"
                 data-integration-setup-page=""
-                onClick={() => void window.infinitary.app.openExternal(GOOGLE_CLIENT_SETUP_PAGE)}
+                onClick={() => void window.heygm.app.openExternal(GOOGLE_CLIENT_SETUP_PAGE)}
               >
                 {m.integrationsGoogleSetupOpenPage()}
               </Button>

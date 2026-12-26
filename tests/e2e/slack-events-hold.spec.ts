@@ -35,7 +35,7 @@ import {
  *   standing, and the first reply someone else writes ends it, the rule
  *   completing with that reply's summary and none of its words.
  * - Data: the stand-in Slack (`tests/helpers/slackStandIn.ts`) reached in
- *   Slack's place through `INFINITARY_SLACK_URL`, connected from Settings'
+ *   Slack's place through `HEYGM_SLACK_URL`, connected from Settings'
  *   Slack setup with a made-up app; a thread the person started, and
  *   replies posted into the stand-in's workspace as Slack would list them.
  * - Completion signal: the hold's rule's saved place (its first look), then
@@ -59,13 +59,13 @@ test.afterEach(async () => {
 });
 
 test("a task held until someone replies in a Slack thread starts again on someone else's reply, not the person's own", async () => {
-  const userDataDir = scratchDir("infinitary-slack-hold-");
+  const userDataDir = scratchDir("heygm-slack-hold-");
   const db = openDatabase(userDataDir);
   seedTask(new TaskService({ db, strict: true }), {
     id: "launch",
     title: "Answer the launch questions",
     status: "idle",
-    worktreeDir: scratchDir("infinitary-slack-hold-work-"),
+    worktreeDir: scratchDir("heygm-slack-hold-work-"),
   });
   db.close();
   const slack = await serveSlack({ id: APP_ID, redirect: mcpOwnAppReturn(), secret: APP_SECRET });
@@ -84,7 +84,7 @@ test("a task held until someone replies in a Slack thread starts again on someon
   try {
     launched = await launchSecrets({
       userDataDir,
-      env: { INFINITARY_SLACK_URL: slack.notes.url, ...SHORT_TICK },
+      env: { HEYGM_SLACK_URL: slack.notes.url, ...SHORT_TICK },
     });
     const { app, page } = launched;
     const mockProvider = launched.mockProvider;

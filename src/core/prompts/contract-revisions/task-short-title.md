@@ -20,7 +20,7 @@ Homes: `create_task`'s `short_title` parameter for the first mate, which `spawn_
 
 Altered served sentences (`node scripts/served-sentences.ts`):
 
-1. Crewmate, tool `emit_card` `parts`, and its command `infinitary-card-axi emit --parts`: "each {id (kebab-case), title (at most 64 characters), goal" now reads "each {id (kebab-case), title (at most 64 characters), short_title (its name in at most 3 words and 24 characters, in the title's language), goal". Mark: kept (says all it did, and adds the short title).
+1. Crewmate, tool `emit_card` `parts`, and its command `heygm-card-axi emit --parts`: "each {id (kebab-case), title (at most 64 characters), goal" now reads "each {id (kebab-case), title (at most 64 characters), short_title (its name in at most 3 words and 24 characters, in the title's language), goal". Mark: kept (says all it did, and adds the short title).
 2. First mate, the start-plan guide: "title?, goal?" now reads "title? with short_title? (a new title without one drops the old), goal?". Mark: kept (says all it did, and adds the short title).
 
 Cost: the first mate's fixed context grows by about 70 tokens across three tool parameters, and a crewmate's by about 90 across two tool parameters and the parts sentence; both stay within their budgets (`tests/firstmate-fixed-context.test.ts`, `tests/crewmate-fixed-context.test.ts`).

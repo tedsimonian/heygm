@@ -209,7 +209,7 @@ export function ProviderChips({
     let live = true;
     setMissing([]);
     if (canInstall)
-      void window.infinitary.auth
+      void window.heygm.auth
         .missingClients?.(deviceId)
         .then((answer) => {
           if (live) setMissing(answer);
@@ -223,8 +223,8 @@ export function ProviderChips({
     setInstalling(client);
     setFailed(undefined);
     try {
-      if (!(await window.infinitary.auth.installClient(client, deviceId))) setFailed(client);
-      setMissing(await window.infinitary.auth.missingClients(deviceId));
+      if (!(await window.heygm.auth.installClient(client, deviceId))) setFailed(client);
+      setMissing(await window.heygm.auth.missingClients(deviceId));
       clientSetup?.onInstalled?.();
     } catch {
       setFailed(client);
@@ -386,7 +386,7 @@ export function ProviderChips({
           data-connect-install={provider.id}
           onClick={(event) => {
             event.preventDefault();
-            void window.infinitary.app.openExternal(install.url).catch(() => {});
+            void window.heygm.app.openExternal(install.url).catch(() => {});
           }}
         >
           {install.label}
@@ -579,7 +579,7 @@ function SignInWarningStep({
             className="fm-sign-in-warning-link"
             onClick={(event) => {
               event.preventDefault();
-              void window.infinitary.app.openExternal(link.url).catch(() => {});
+              void window.heygm.app.openExternal(link.url).catch(() => {});
             }}
           >
             {link.label}

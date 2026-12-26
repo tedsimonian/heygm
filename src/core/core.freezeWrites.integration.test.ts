@@ -21,9 +21,9 @@ vi.mock("./utilityQos", async (importOriginal) =>
  * presentation pass's republished rows nor a change of what a row shows.
  */
 it("notes on a stall's line the task writes committed in it, and no republished row", async () => {
-  const dir = scratchDir("infinitary-core-freeze-writes-");
+  const dir = scratchDir("heygm-core-freeze-writes-");
   process.env.PI_OFFLINE = "1";
-  vi.stubEnv("INFINITARY_FREEZE_RECORDER", "1");
+  vi.stubEnv("HEYGM_FREEZE_RECORDER", "1");
   // As the app's entry does: a watchdog not armed first can miss the call path
   // of a stall that comes while it still connects.
   armWatchdog();

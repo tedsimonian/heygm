@@ -73,7 +73,7 @@ function serializedBoard(board: PushPayload<"inf:tasks">): string {
 
 /**
  * The one window API (docs/architecture.md section 4) over an IPC. The
- * preload freezes it and exposes it as `window.infinitary`.
+ * preload freezes it and exposes it as `window.heygm`.
  */
 export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
   async function invoke<C extends InvokeChannel>(
@@ -777,7 +777,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
             : invoke("inf:models:slots:reset", providerId),
         ),
       // Decision models hang off the frozen `settings` namespace rather than
-      // a new top-level key (S7b): the window.infinitary key set is pinned.
+      // a new top-level key (S7b): the window.heygm key set is pinned.
       decisions: () => invoke("inf:settings:decisions"),
       setDecisions: (decisions) =>
         readableRequest("inf:settings:decisions:set", () =>

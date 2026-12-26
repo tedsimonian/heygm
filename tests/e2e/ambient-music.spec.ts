@@ -488,7 +488,7 @@ test("ambient music pauses while the screen is locked and plays again at the unl
   // An isolated run reads no presence unless asked (src/main/presence.ts).
   const { app, page, close, userDataDir } = await launchApp({
     withMockProvider: true,
-    env: { INFINITARY_PRESENCE: "system" },
+    env: { HEYGM_PRESENCE: "system" },
   });
   try {
     // A lock already on this computer's own screen, read at start, would keep the run away.
@@ -515,7 +515,7 @@ test("ambient music pauses while the screen is locked and plays again at the unl
     await expect(away).toHaveAttribute("aria-checked", "false");
     await lockScreen(app, true);
     // Every push the lock sent this window has arrived once the fence resolves.
-    await page.evaluate(() => window.infinitary.app.fence());
+    await page.evaluate(() => window.heygm.app.fence());
     expect(await player(page)).toBe("playing");
     expect(await playingStyle(page)).toBe(DEFAULT_AMBIENT_STYLE);
     await lockScreen(app, false);
@@ -533,7 +533,7 @@ test("ambient music plays again at a touch or an unlock after a screen wake the 
   test.skip(process.platform !== "darwin", "only a Mac tells the app its screens slept this way");
   const { app, page, close } = await launchApp({
     withMockProvider: true,
-    env: { INFINITARY_PRESENCE: "system" },
+    env: { HEYGM_PRESENCE: "system" },
   });
   try {
     // A lock already on this computer's own screen, read at start, would keep the run away.

@@ -5,8 +5,8 @@ import { fetchWithin } from "../../api";
 
 /**
  * The app's own GitHub sign-in (git integration PR 1.2, `docs/forge.md`):
- * GitHub's OAuth device flow for the Infinitary OAuth App, which the
- * infinitary-labs organization owns. The device flow needs no client
+ * GitHub's OAuth device flow for the HeyGM OAuth App, which the
+ * tedsimonian organization owns. The device flow needs no client
  * secret, so the only thing the app carries is the client id, which GitHub
  * treats as public.
  *
@@ -24,15 +24,15 @@ import { fetchWithin } from "../../api";
  * client secret for a device-flow sign-in. A refresh token works once;
  * using it retires the access token it was issued with.
  *
- * `INFINITARY_GITHUB_OAUTH_URL` points the flow at a local stub in dev and e2e
+ * `HEYGM_GITHUB_OAUTH_URL` points the flow at a local stub in dev and e2e
  * only, gated exactly like the API override (`githubApiBaseUrl`), so a
  * packaged app can only ever sign in at github.com.
  */
 
 /**
- * The Infinitary OAuth App's client id: a public identifier. Every released
+ * The HeyGM OAuth App's client id: a public identifier. Every released
  * version sends it, so it never changes - renaming the app and moving it to
- * infinitary-labs kept it (INF-875).
+ * tedsimonian kept it (INF-875).
  */
 export const GITHUB_OAUTH_CLIENT_ID = "Ov23li7sdJT3pjNDf3E7";
 

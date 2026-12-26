@@ -3,7 +3,7 @@
 Roadmap 1.4.
 Diagnostics was turned on by default by the captain's decision of 2026-09-22 ("on from the first cask ... opt-out, disclosed in the notice") and, the same day, widened from one anonymous daily count to the event set below with a random install ID (captain: "i need accurate accounting for user funnel and retention").
 This page is the one home for what may leave this machine for us, and the code that keeps the promise.
-[Infinitary’s privacy policy](https://getinfinitary.com/privacy/) is the published policy for Diagnostics and phone notifications.
+[HeyGM’s privacy policy](https://heygm.invalid/privacy/) is the published policy for Diagnostics and phone notifications.
 Settings → General → Sharing on the computer and Settings → This phone → About on the phone link it (`PRIVACY_POLICY_PAGE` in `src/shared/sitePages.ts`); the policy is published in English only.
 It does not cover Contribution, which stays hidden and off until approved terms are published.
 Until then this page and the alpha notice (`packaging/alpha-notice.txt`) are what describe the build.
@@ -14,7 +14,7 @@ Two switches on Settings → General → Sharing are the only switches that send
 
 | Switch | Default | What leaves | Where it goes today |
 | --- | --- | --- | --- |
-| Diagnostics | **On** - the switch is the opt-out | The allowlisted events below, each with the app version and a random install ID, and nothing else | The endpoint Infinitary Labs, Inc. operates, whose ids a release build carries; a source or dev build has none and sends nowhere |
+| Diagnostics | **On** - the switch is the opt-out | The allowlisted events below, each with the app version and a random install ID, and nothing else | The endpoint HeyGM contributors operates, whose ids a release build carries; a source or dev build has none and sends nowhere |
 | Contribution | Off | Redacted records of the first mate's own decisions: the R2 `decided` task events, in the shapes the corpus export packages, run through the same redaction | Nowhere yet. The switch is absent from every build until the terms are published (`DATA_TERMS.published`), and there is no sender - the seam is `contributionSender` on the service |
 
 Whatever the switches say, the update check an installed copy already makes carries a yes/no active mark ("The update check's active mark" below), and the section says so in a line under them.
@@ -24,7 +24,7 @@ The other is a card the person shares as a link, which leaves only on their pres
 Before that press, a card's menu asks the share service only whether it takes links, carrying nothing of the card, and only as the menu opens.
 Those two are the services of ours a person's work passes through, and neither can open what it keeps or forwards.
 When built-in Tailscale is turned on in Settings → Devices (off by default), Tailscale's log upload stays off (`ts_omit_logtail`), while Tailscale's coordination server learns the device's name, addresses and online times.
-A `/feedback` report is not a switch: the person reads it whole and publishes it themselves, as a public issue on Infinitary's own project (`docs/feedback.md`).
+A `/feedback` report is not a switch: the person reads it whole and publishes it themselves, as a public issue on HeyGM's own project (`docs/feedback.md`).
 A phone's Report is not a switch either: the person sends one report of a model's words, as typed facts and never the words ("A report of a model's words" below).
 
 ### The policy: no personal data, no user content
@@ -51,15 +51,15 @@ Widening what leaves is an edit to the allowlist, reviewed, and moves `diagnosti
 
 ### The update check's active mark
 
-The first answered read of the release feed each Pacific day carries one header, `Infinitary-Active: day`, and the first of each Pacific month `Infinitary-Active: day, month`, whatever the Diagnostics switch says.
-It lets Infinitary Labs count the copies in use when Diagnostics is off: the download server passes each mark on as one count with no address, ID or version, stores nothing, and counts nothing for a request without a mark.
+The first answered read of the release feed each Pacific day carries one header, `HeyGM-Active: day`, and the first of each Pacific month `HeyGM-Active: day, month`, whatever the Diagnostics switch says.
+It lets HeyGM contributors count the copies in use when Diagnostics is off: the download server passes each mark on as one count with no address, ID or version, stores nothing, and counts nothing for a request without a mark.
 Days and months are Pacific, the stats page's own day, so a copy counts at most once a day there.
 
 - `src/core/update/activeMark.ts` owns it: `createActiveMarks(dataRoot)` answers the mark the next read carries, or none once the day is marked.
   The copy keeps only the last day and month it marked, in `active-mark.json` in the data root, written once the server answered; a failed or offline read, or a missing feed, leaves the mark for the next read.
   There is no counter, no ID and no time of day.
 - Only an installed copy sends it, and only to the download server: a direct Mac copy's feed read (`src/main/host/macUpdates.ts` sets it on the update library's request headers for the check alone, so a download never carries it), and a Linux package's or an installed Windows copy's read of the builds file, never its fallback to the tap.
-  The server counts a mark by the path read, so a Windows copy reads the builds file as `infinitary-builds.json?system=windows`, the same file, and is counted apart from Linux, which reads it with no query.
+  The server counts a mark by the path read, so a Windows copy reads the builds file as `heygm-builds.json?system=windows`, the same file, and is counted apart from Linux, which reads it with no query.
   A Homebrew copy reads its tap on GitHub, and a development, source or test run marks nothing.
   The project's own checks that open a packaged copy with a fresh data folder (`scripts/check-app-launch.sh`, `scripts/check-user-data-dir.sh`, the Linux package checks' and the Windows journeys' `tests/installed/installedApp.ts`, and `windows.yml`'s check job, which runs `node tests/helpers/activeMark.ts` on the person's own data folder before its install opens the app) write today's `active-mark.json` there first, so they are never counted.
   The Windows update journeys read the clean machine's own feed, so their marks reach no count.
@@ -99,7 +99,7 @@ The milestone is kept on the row even while Diagnostics is off - a local fact - 
 
 ### A phone's events
 
-The captain's choice on INF-2631: the phone app (Infinitary on iPhone and iPad, `docs/ios.md`, or on an Android phone) sends nothing to the endpoint itself; it hands its `ios_*` events to the computer it is paired with, and the computer sends them under the computer's own Diagnostics switch and notice.
+The captain's choice on INF-2631: the phone app (HeyGM on iPhone and iPad, `docs/ios.md`, or on an Android phone) sends nothing to the endpoint itself; it hands its `ios_*` events to the computer it is paired with, and the computer sends them under the computer's own Diagnostics switch and notice.
 Nothing about this shows on the phone.
 
 - The phone keeps a short queue of what happened (`PhoneDiagnosticsQueue`) and hands it over the connection on `inf:settings:sharing:phone` only when the computer runs major 14 or later, or its welcome names the older `phone-diagnostics` change, and its access is full (`PHONE_DIAGNOSTICS_SINCE`); an older computer, or a read-only one, gets nothing and the queue is dropped.
@@ -109,11 +109,11 @@ Nothing about this shows on the phone.
 - An Android phone's events are named `ios_*` as well, with the kind `android_phone` or `android_tablet` (`PHONE_DEVICES`), and go only to a computer that lists `android-system` (`src/shared/contract-changes/android-system.md`); the kind is all that tells the two phone apps apart.
 - So far the Android app hands one event, `ios_scene_level`: the quality level its crew scene settled at (`level`: `full`, `light` or `lean`, `PHONE_SCENE_LEVELS`), once the level has held for twenty seconds, and only to a computer that also lists `phone-scene-level` (`src/shared/contract-changes/phone-scene-level.md`).
   It is the one phone event with a field besides the kind; it carries nothing about the crew, the cards or the work.
-- A phone event goes out with hostname `ios`, title `Infinitary`, the url `app://infinitary-ios/<event>`, the phone app's version and the phone's install ID; the `ios_ftue_*` steps go once per phone ID.
+- A phone event goes out with hostname `ios`, title `HeyGM`, the url `app://heygm-ios/<event>`, the phone app's version and the phone's install ID; the `ios_ftue_*` steps go once per phone ID.
 
 ### A report of a model's words
 
-The captain's choice on INF-14415 ("Privately to Infinitary Labs, typed facts only, no words"): Google Play asks an app whose AI writes content to let a person report offensive output without leaving the app, so the phone apps offer Report, and a report reaches Infinitary Labs as a few typed facts.
+The captain's choice on INF-14415 ("Privately to HeyGM contributors, typed facts only, no words"): Google Play asks an app whose AI writes content to let a person report offensive output without leaving the app, so the phone apps offer Report, and a report reaches HeyGM contributors as a few typed facts.
 
 - On Android, iPhone and iPad, Report sits in a card's top bar, on a card the first mate or a crewmate wrote, and in the long-press menu of the first mate's reply on the home screen; the app's own cards have none.
   The desktop app has no Report and keeps `/feedback`.
@@ -127,7 +127,7 @@ The captain's choice on INF-14415 ("Privately to Infinitary Labs, typed facts on
 - The words, the card, its task, the person's work and names, and every install ID never go.
 - The sent sheet points to `/feedback` for anyone who wants to say more, which they write and publish themselves.
 - The sample shows Report as well, and its Send says the sample sends nothing.
-- Reports land on the same endpoint as Diagnostics, where Infinitary Labs reads them by reason, writer and kind of model.
+- Reports land on the same endpoint as Diagnostics, where HeyGM contributors reads them by reason, writer and kind of model.
 
 ### The administrator's policy
 
@@ -138,7 +138,7 @@ The switch keeps the person's own choice: once the policy lets go, a switch they
 
 ### What the app reads and never sends
 
-Infinitary Labs never receives anything the app reads from another tool's sign-in; Diagnostics' fields are enums, booleans and numbers only and the wire client re-checks every body, so no such value can ride an event.
+HeyGM contributors never receives anything the app reads from another tool's sign-in; Diagnostics' fields are enums, booleans and numbers only and the wire client re-checks every body, so no such value can ride an event.
 For the Claude subscription the app reads Claude Code's saved sign-in on the person's own computer, the Keychain item `Claude Code-credentials` or `~/.claude/.credentials.json`, and `~/.claude.json` (the account's email, account ID and organization ID), only to ask Anthropic for the allowance and to label the account in the app (`src/core/claude/claudeQuota.ts`, `docs/quota.md`).
 The token goes only to Anthropic's own allowance request; a SHA-256 of it exists only in memory to tell one sign-in from another, and the email and IDs stay on the computer, shown in the app.
 Each Claude sign-in renewal leaves one line in `logs/claude-renewals.jsonl` in the app's data folder on the computer that ran it, newest 200 kept and never sent: typed outcomes, the account's internal id, the client's version and the client's own refresh lines with tokens and email addresses removed (`docs/claude-renew-probe.md`, "The record").
@@ -162,7 +162,7 @@ The published privacy policy should say this in the person's words (a gap those 
 The public list of shared panels and runbooks is one static file GitHub serves from this project's `registry` branch (`docs/public-ci.md`, "The registry").
 The first mate's computer asks for it once a day, and when a person adds from it or opens it (`docs/personal-panels.md`, "Adding a listed one").
 The request is a plain GET, the same from every install: no account, no sign-in, no identifier, no count and nothing of the search, whose words are matched on this computer.
-Its one header of the app's own is `User-Agent: infinitary`.
+Its one header of the app's own is `User-Agent: heygm`.
 GitHub sees the address it comes from; nothing reaches a service of ours, and no switch covers it.
 `src/core/plugins/listingIndex.test.ts` holds the request to that.
 
@@ -216,7 +216,7 @@ The address a request comes from is the endpoint's configuration to drop, not th
 3. **The opt-out stops everything.**
    Off, `record` builds and keeps nothing, the install ID is gone and what waited is dropped.
    A row someone wrote "off" stays off across upgrades and relaunches, and a `sharing` row that exists but cannot be read counts as off, never as the default (`SettingsStore.getSharing`).
-   Setting `INFINITARY_TELEMETRY` to `0`, `false` or `off` in the app's environment (`resolveTelemetryConfig` in `src/core/telemetry.ts`) also empties the destination, so nothing is built or sent whatever the switch says; this is the opt-out for a person who wants it fixed before the first launch, and a build with no destination keeps nothing either.
+   Setting `HEYGM_TELEMETRY` to `0`, `false` or `off` in the app's environment (`resolveTelemetryConfig` in `src/core/telemetry.ts`) also empties the destination, so nothing is built or sent whatever the switch says; this is the opt-out for a person who wants it fixed before the first launch, and a build with no destination keeps nothing either.
    It does not stop the update check's active mark, which has no switch ("The update check's active mark"), or a report a person sends from a phone, which is not Diagnostics ("A report of a model's words"); the environment opt-out stops a report too, since it empties the destination.
 4. **The switch is the core's.**
    The `sharing` settings row is written only by `SharingService` (`src/core/sharing/sharingService.ts`) and pushed whole as `inf:sharing` on every write, the way the captain's preferences travel.

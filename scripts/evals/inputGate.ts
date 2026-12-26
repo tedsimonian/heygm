@@ -328,7 +328,7 @@ function makeAuthority(folder: string): { key: string; cert: string; certPath: s
   // then cannot tie the host's certificate to this authority by key.
   writeFileSync(
     join(folder, "authority.cnf"),
-    "[req]\ndistinguished_name=dn\nx509_extensions=ca\nprompt=no\n[dn]\nCN=Infinitary evaluation input gate\n[ca]\nbasicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign,cRLSign\nsubjectKeyIdentifier=hash\n",
+    "[req]\ndistinguished_name=dn\nx509_extensions=ca\nprompt=no\n[dn]\nCN=HeyGM evaluation input gate\n[ca]\nbasicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign,cRLSign\nsubjectKeyIdentifier=hash\n",
     { mode: 0o600 },
   );
   writeFileSync(

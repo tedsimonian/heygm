@@ -41,7 +41,7 @@ function records(plan = recordedPlan, size = 3463146283) {
     run: {
       id: plan.runId,
       head_sha: plan.sourceHead,
-      path: ".github/workflows/verify.yml",
+      path: ".github/upstream-workflows/verify.yml",
       status: "completed",
       conclusion: "failure",
       run_attempt: 1,
@@ -83,7 +83,7 @@ it("finds the signed build by its trigger-first name", () => {
   const build = runJobNames("verify.yml", {
     github: {
       event_name: "workflow_dispatch",
-      repository: "infinitary-labs/infinitary-apps",
+      repository: "tedsimonian/heygm",
       ref: "refs/heads/main",
       sha: recordedPlan.sourceHead,
     },
@@ -144,7 +144,7 @@ function alphaRecords() {
     run: {
       id: alphaPlan.runId,
       head_sha: alphaPlan.sourceHead,
-      path: ".github/workflows/release.yml",
+      path: ".github/upstream-workflows/release.yml",
       status: "completed",
       conclusion: "failure",
       run_attempt: 1,
@@ -185,7 +185,7 @@ it("accepts the copies a failed alpha's publication gate kept", () => {
   const named = runJobNames("release.yml", {
     github: {
       event_name: "workflow_dispatch",
-      repository: "infinitary-labs/infinitary-apps",
+      repository: "tedsimonian/heygm",
       ref: "refs/heads/main",
       sha: alphaPlan.sourceHead,
     },
@@ -217,8 +217,8 @@ it("accepts the copies a failed alpha's publication gate kept", () => {
 // that builds nothing.
 it("accepts only one build of the run's own workflow, under every trigger", () => {
   const { run, artifact, build } = alphaRecords();
-  const verify = ".github/workflows/verify.yml";
-  const release = ".github/workflows/release.yml";
+  const verify = ".github/upstream-workflows/verify.yml";
+  const release = ".github/upstream-workflows/release.yml";
   expect([...SIGNED_BUILD_JOBS.keys()].sort()).toEqual([release, verify]);
   for (const trigger of TRIGGERS) {
     const jobs = [
@@ -243,7 +243,7 @@ it("accepts only one build of the run's own workflow, under every trigger", () =
     jobs.forEach((first, at) => {
       for (const second of jobs.slice(at)) sets.push([first, second]);
     });
-    for (const path of [verify, release, ".github/workflows/main.yml"])
+    for (const path of [verify, release, ".github/upstream-workflows/main.yml"])
       for (const set of sets) {
         const listed = set.map((job, index) => ({
           ...build,
@@ -349,14 +349,14 @@ files = {}
 for version in versions.values():
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w") as app:
-        app.writestr("Infinitary.app/Contents/Resources/self-map.json", json.dumps({"commit": "0" * 40 if mode == "wrong-source" else source}))
-        app.writestr("Infinitary.app/Contents/Resources/fixture", pathlib.Path(content).read_bytes())
-    files["Infinitary-" + version + "-universal.zip"] = buffer.getvalue()
+        app.writestr("HeyGM.app/Contents/Resources/self-map.json", json.dumps({"commit": "0" * 40 if mode == "wrong-source" else source}))
+        app.writestr("HeyGM.app/Contents/Resources/fixture", pathlib.Path(content).read_bytes())
+    files["HeyGM-" + version + "-universal.zip"] = buffer.getvalue()
 for version in [versions["alphaBefore"], versions["promotedStable"]]:
-    files["Infinitary-" + version + "-mac-universal.dmg"] = pathlib.Path(content).read_bytes()
+    files["HeyGM-" + version + "-mac-universal.dmg"] = pathlib.Path(content).read_bytes()
 digests = {name: {"size": len(data), "sha256": hashlib.sha256(data).hexdigest(), "sha512": __import__("base64").b64encode(hashlib.sha512(data).digest()).decode()} for name, data in files.items()}
 if mode == "changed-file":
-    files["Infinitary-" + versions["alphaBefore"] + "-universal.zip"] += b"changed bytes"
+    files["HeyGM-" + versions["alphaBefore"] + "-universal.zip"] += b"changed bytes"
 files["digests.json"] = json.dumps(digests).encode()
 files["versions.json"] = json.dumps(versions).encode()
 with zipfile.ZipFile(output, "w", allowZip64=True) as outer:
@@ -409,7 +409,7 @@ async function exercise(mode: string) {
     root: f.root,
     folder,
     evidence,
-    repository: "infinitary-labs/infinitary",
+    repository: "tedsimonian/heygm",
     api: "https://api.github.com",
     token: "fixture-read-token",
     env: env(),

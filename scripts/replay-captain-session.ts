@@ -14,7 +14,7 @@
  *
  * It reads transcripts, so it sits behind Observe's gate exactly like the
  * corpus export (`isDevObserveEnabled` over `detectPackaged`): unpackaged, or
- * an explicit INFINITARY_DEV_OBSERVE=1. Offline: nothing reaches a provider or
+ * an explicit HEYGM_DEV_OBSERVE=1. Offline: nothing reaches a provider or
  * the network, and nothing is written into the recording.
  *
  * Run it (Node 24 strips the types; the engine loads through Vite):
@@ -461,14 +461,14 @@ export function parseArgs(argv: string[]): CliArgs {
   return { source, fixtures, baseline, writeBaseline, commands, exportFixture: exportTo, out, help };
 }
 
-const USAGE = `Replay recorded Infinitary captain sessions against the current code and score them
+const USAGE = `Replay recorded HeyGM captain sessions against the current code and score them
 (interaction P3, WI-19; docs/replay-harness.md).
 
   pnpm replay:captain [options]      (or: node scripts/replay-captain-session.ts)
   pnpm replay:gate                   (the CI gate over tests/fixtures/replay)
 
   --user-data <dir>       a userData dir or an exported copy (default: the platform
-                          userData path, or INFINITARY_USER_DATA_DIR)
+                          userData path, or HEYGM_USER_DATA_DIR)
   --sessions <dir>        Firstmate transcripts (default: <user-data>/firstmate/sessions)
   --claude-sessions <dir> Claude-served Firstmate transcripts (default: <user-data>/firstmate/claude)
   --crewmates <dir>       crewmate sessions root (default: <user-data>/crewmates)
@@ -491,7 +491,7 @@ const USAGE = `Replay recorded Infinitary captain sessions against the current c
   --help, -h
 
 Local development only: it reads transcripts, so it needs an unpackaged build or
-an explicit INFINITARY_DEV_OBSERVE=1 (docs/dev-observe.md, "Hard gate"). Offline: no
+an explicit HEYGM_DEV_OBSERVE=1 (docs/dev-observe.md, "Hard gate"). Offline: no
 provider, no network, and nothing is written into the recording.`;
 
 export type RunDeps = {

@@ -3,10 +3,10 @@ import { shellWord } from "./shellWord";
 
 export { RELEASE_REQUIREMENT };
 
-export const UPDATE_STARTING = "infinitary:starting-update";
-export const DOWNLOAD_FETCHED = "infinitary:downloaded";
+export const UPDATE_STARTING = "heygm:starting-update";
+export const DOWNLOAD_FETCHED = "heygm:downloaded";
 export const VERIFY_MAC_APP = `/usr/bin/codesign --verify --deep --strict -R ${shellWord("=" + RELEASE_REQUIREMENT)} "$B" || exit 7`;
-export const DOWNLOAD_READY = "infinitary:ready-to-update";
+export const DOWNLOAD_READY = "heygm:ready-to-update";
 export const DOWNLOAD_INSTALL = "install";
 /** Two minutes with no byte moving stops a download (docs/devices.md, "Downloading over the connection"). */
 export const DOWNLOAD_IDLE_SECONDS = 120;
@@ -24,7 +24,7 @@ export const DOWNLOAD_IDLE_SECONDS = 120;
  * stdout carries byte observations, not shell output interpreted as words.
  */
 export const MAC_DOWNLOAD = [
-  'W="$(mktemp -d "$1/.infinitary-fetch-XXXXXX")" || exit 6',
+  'W="$(mktemp -d "$1/.heygm-fetch-XXXXXX")" || exit 6',
   'P=""',
   'cleanup() { if [ -n "$P" ]; then kill "$P" 2>/dev/null; wait "$P" 2>/dev/null; fi; rm -rf "$W"; }',
   "trap cleanup EXIT",
@@ -32,7 +32,7 @@ export const MAC_DOWNLOAD = [
   'F="$W/app.zip"; L=0; Q=0',
   '/usr/bin/curl -q -fsSL --no-buffer --max-filesize 2147483648 --proto "=https" --proto-redir "=https" --connect-timeout 15 -D "$W/headers" -o "$F" "$3" & P=$!',
   // Reset on each response: never use a redirect's Content-Length.
-  `count() { N="$(stat -f %z "$F" 2>/dev/null)"; N="\${N:-0}"; [ "$N" -le 2147483648 ] || exit 6; Z="$(awk '/^HTTP/ {n=0} tolower($1)=="content-length:" {gsub("\\r", "", $2); n=$2} END {print n+0}' "$W/headers" 2>/dev/null)"; printf "infinitary:download=%s %s\\n" "$N" "\${Z:-0}" || exit 6; }`,
+  `count() { N="$(stat -f %z "$F" 2>/dev/null)"; N="\${N:-0}"; [ "$N" -le 2147483648 ] || exit 6; Z="$(awk '/^HTTP/ {n=0} tolower($1)=="content-length:" {gsub("\\r", "", $2); n=$2} END {print n+0}' "$W/headers" 2>/dev/null)"; printf "heygm:download=%s %s\\n" "$N" "\${Z:-0}" || exit 6; }`,
   // Seconds with nothing moving, counted once a second; a heartbeat never resets them.
   `while kill -0 "$P" 2>/dev/null; do count; if [ "$N" -gt "$L" ]; then L=$N; Q=0; else Q=$((Q + 1)); fi; if [ -n "$4" ] && [ "$Q" -ge "$4" ]; then exit 6; fi; if [ -n "$5" ] && [ "$(date +%s)" -ge $(( $5 - \${Z:-0} / \${6:-2147483647} )) ]; then exit 6; fi; sleep 1; done`,
   'wait "$P"; E=$?; P=""',
@@ -60,7 +60,7 @@ export const MAC_DOWNLOAD_UPDATE = [
   'T="$(mktemp -d -t firstmate)" || exit 3',
   "trap 'rm -rf \"$T\"' EXIT",
   "trap 'exit 6' HUP INT TERM PIPE",
-  `/bin/sh -c ${shellWord(MAC_DOWNLOAD)} infinitary "$T" "$4" "$5" || exit $?`,
+  `/bin/sh -c ${shellWord(MAC_DOWNLOAD)} heygm "$T" "$4" "$5" || exit $?`,
   'B=""; for b in "$T"/*.app; do B="$b"; break; done',
   '[ -d "$B" ] || exit 8',
   `printf "${DOWNLOAD_READY}\\n"`,
@@ -70,7 +70,7 @@ export const MAC_DOWNLOAD_UPDATE = [
 ].join("\n");
 
 export function readDownloadCount(line: string): { received: number; total?: number } | null {
-  const match = /^infinitary:download=(\d+) (\d+)$/.exec(line);
+  const match = /^heygm:download=(\d+) (\d+)$/.exec(line);
   if (!match) return null;
   const received = Number(match[1]);
   const total = Number(match[2]);

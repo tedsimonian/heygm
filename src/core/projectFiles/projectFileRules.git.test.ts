@@ -45,7 +45,7 @@ function git(dir: string, ...args: string[]): string {
  * clicked in it; `format` makes it in that object format instead of git's default.
  */
 function repository(id: string, format?: "sha256") {
-  const dir = scratchDir(`infinitary-project-files-${id}-`);
+  const dir = scratchDir(`heygm-project-files-${id}-`);
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
   git(dir, "init", "--initial-branch=main", ...(format ? [`--object-format=${format}`] : []));
   git(dir, "commit", "--allow-empty", "-m", "init");
@@ -97,11 +97,11 @@ type Repository = ReturnType<typeof repository>;
 
 function ruleFiles(key: string, rule: { name: string; minutes: number; prompt: string }) {
   return {
-    [`.infinitary/rules/${key}.json`]: JSON.stringify({
+    [`.heygm/rules/${key}.json`]: JSON.stringify({
       name: rule.name,
       when: { kind: "every", minutes: rule.minutes },
     }),
-    [`.infinitary/rules/${key}.md`]: rule.prompt,
+    [`.heygm/rules/${key}.md`]: rule.prompt,
   };
 }
 
@@ -254,13 +254,13 @@ describe("rules from a repository's own files", () => {
     const { read, ruleOf, reader, wakes } = world([repo], new Map([["harbour", "har"]]));
     await read(repo);
     repo.push({
-      ".infinitary/rules/weekly.json": JSON.stringify({
+      ".heygm/rules/weekly.json": JSON.stringify({
         name: "Weekly",
         when: { kind: "every", minutes: 120 },
         enabled: true,
       }),
       ...ruleFiles("outside-intake", { ...INTAKE, prompt: "Reply twice." }),
-      ".infinitary/notes.txt": "stray",
+      ".heygm/notes.txt": "stray",
     });
     await read(repo);
     await read(repo);
@@ -271,8 +271,8 @@ describe("rules from a repository's own files", () => {
         repoId: "harbour",
         commit: repo.head(),
         faults: [
-          { kind: "unknown-file", path: ".infinitary/notes.txt" },
-          { kind: "grant", path: ".infinitary/rules/weekly.json", key: "enabled" },
+          { kind: "unknown-file", path: ".heygm/notes.txt" },
+          { kind: "grant", path: ".heygm/rules/weekly.json", key: "enabled" },
         ],
       },
     ]);
@@ -289,10 +289,10 @@ describe("rules from a repository's own files", () => {
     await read(repo);
     scheduler.update((ruleOf(repo, "weekly") as { id: string }).id, {}, { enable: true });
     repo.push({
-      ".infinitary/rules/outside-intake.json": null,
-      ".infinitary/rules/outside-intake.md": null,
-      ".infinitary/rules/weekly.json": null,
-      ".infinitary/rules/weekly.md": null,
+      ".heygm/rules/outside-intake.json": null,
+      ".heygm/rules/outside-intake.md": null,
+      ".heygm/rules/weekly.json": null,
+      ".heygm/rules/weekly.md": null,
     });
     await read(repo);
     expect(ruleOf(repo, "outside-intake")).toBeUndefined();
@@ -444,13 +444,13 @@ describe("rules from a repository's own files", () => {
         const key = pickFrom(next, ["off", "paused"] as const);
         const extra = pickFrom(next, grants);
         repo.push({
-          [`.infinitary/rules/${key}.json`]: JSON.stringify({
+          [`.heygm/rules/${key}.json`]: JSON.stringify({
             name: key,
             when: { kind: "every", minutes: 15 + Math.floor(next() * 120) },
             ...extra,
           }),
-          [`.infinitary/rules/${key}.md`]: `Step ${step}`,
-          ".infinitary/settings.json": JSON.stringify(pickFrom(next, grants)),
+          [`.heygm/rules/${key}.md`]: `Step ${step}`,
+          ".heygm/settings.json": JSON.stringify(pickFrom(next, grants)),
         });
         await read(repo);
         const where = `round ${round} step ${step}`;

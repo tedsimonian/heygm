@@ -91,10 +91,10 @@ class PushedBranches extends FakeForge {
 function world() {
   const db = freshDatabase();
   const tasks = new TaskService({ db, now: () => 1_000, strict: true });
-  const dir = scratchDir("infinitary-repair-base-");
+  const dir = scratchDir("heygm-repair-base-");
   for (const [id, path, origin] of [
     ["meter", dir, ORIGIN],
-    ["gauge", scratchDir("infinitary-repair-base-"), "https://github.com/acme/gauge.git"],
+    ["gauge", scratchDir("heygm-repair-base-"), "https://github.com/acme/gauge.git"],
   ] as const)
     seedProject(db, { id, name: id, path, origin, delivery: "queue-pr" });
   const service = createChangeDelivery({

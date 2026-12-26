@@ -4,7 +4,7 @@ description: Agrega tus otras computadoras para controlar a tu primer oficial de
 ---
 
 Si tu organización desactiva el acceso remoto en un ordenador administrado, solo su ventana y su línea de comandos pueden acceder al primer oficial y a la tripulación. Los dispositivos enlazados siguen en la lista y pueden volver a conectarse cuando se levante la restricción.
-En una computadora así, el primer inicio de Infinitary ofrece solo **Esta computadora**.
+En una computadora así, el primer inicio de HeyGM ofrece solo **Esta computadora**.
 
 Tu primer oficial vive en una computadora.
 Sus tareas, tarjetas y conversación se quedan ahí.
@@ -16,15 +16,15 @@ Abre Configuración con ⌘, (Ctrl+, en Linux y Windows).
 ## La computadora donde vive tu primer oficial {#the-computer-where-your-first-mate-lives}
 
 Elige una computadora que permanezca encendida tanto como sea posible.
-Tus otras computadoras y tu teléfono la necesitan despierta, con Infinitary abierto.
-El primer inicio de Infinitary pregunta dónde debe vivir tu primer oficial: **Esta computadora**, **Otra computadora** o **Una que ya funciona** (consulta [Primer inicio](/es/first-launch/)).
+Tus otras computadoras y tu teléfono la necesitan despierta, con HeyGM abierto.
+El primer inicio de HeyGM pregunta dónde debe vivir tu primer oficial: **Esta computadora**, **Otra computadora** o **Una que ya funciona** (consulta [Primer inicio](/es/first-launch/)).
 Puedes [mudar a tu primer oficial](#move-your-first-mate) más adelante.
 
 Mientras está en reposo o fuera de alcance:
 
 - Otra computadora muestra lo último que vio, y dice «Los cambios están desactivados».
   Un mensaje que escribes ahí no se envía, y tus palabras se quedan en el cuadro de mensaje hasta que esa computadora vuelva.
-- Automatización solo se ejecuta mientras Infinitary está abierto ahí y la computadora está despierta.
+- Automatización solo se ejecuta mientras HeyGM está abierto ahí y la computadora está despierta.
   Una ejecución perdida mientras tanto ocurre una vez cuando vuelve.
 
 ## El mapa de tus dispositivos {#the-map-of-your-devices}
@@ -44,7 +44,7 @@ Una línea une cada dispositivo con el centro, y sus palabras dicen cómo está 
 - **Iniciando sesión**, mientras ese dispositivo inicia sesión en Tailscale.
 - **Sin Tailscale**, en naranja, cuando esa conexión no puede usar Tailscale (consulta [Tailscale integrado](#built-in-tailscale)).
 
-Un dispositivo puede decir más debajo de su nombre, como **Actualizando**, **Reiniciando**, **Conectado · sin trabajo nuevo** cuando necesita una actualización antes de aceptar trabajo nuevo, o **Ventana conectada · trabajo no disponible** mientras Infinitary está abierto allí y su trabajo no ha arrancado.
+Un dispositivo puede decir más debajo de su nombre, como **Actualizando**, **Reiniciando**, **Conectado · sin trabajo nuevo** cuando necesita una actualización antes de aceptar trabajo nuevo, o **Ventana conectada · trabajo no disponible** mientras HeyGM está abierto allí y su trabajo no ha arrancado.
 La barra sobre el mapa cuenta tus dispositivos, como «3 de 4 conectados» y «2 de 5 en Tailscale»; el segundo recuento incluye la computadora donde vive tu primer oficial.
 
 Selecciona un dispositivo para mostrar su fila debajo del mapa, con sus detalles, sus interruptores y su menú.
@@ -67,25 +67,25 @@ Sesión remota debe estar activada ahí; en Linux, su servidor SSH.
 Las computadoras de la misma red aparecen en **En esta red**, para que puedas elegir una.
 También puedes pedirle a tu primer oficial que agregue una computadora, y te recomienda la dirección.
 
-En una Mac nueva o una computadora Linux x64 o ARM64 nueva, el primer inicio de Infinitary muestra la dirección que hay que escribir: elige **Una que ya funciona** y luego **Configurar desde la computadora de tu primer oficial**.
+En una Mac nueva o una computadora Linux x64 o ARM64 nueva, el primer inicio de HeyGM muestra la dirección que hay que escribir: elige **Una que ya funciona** y luego **Configurar desde la computadora de tu primer oficial**.
 Muestra primero la dirección de la computadora que estás usando en la red privada, como la de Tailscale, y luego su dirección en la red local, cada una con **Copiar**.
 Cuando la computadora donde vive tu primer oficial la agrega, esa ventana abre a tu primer oficial por sí sola, siempre que todavía no se haya configurado nada en ella.
-Una ventana en la que ya iniciaste sesión, agregaste un proyecto o hablaste con su primer oficial conserva su propio primer oficial, y lo mismo pasa con una ventana junto a un Infinitary que iniciaste tú mismo desde Terminal.
-Si Infinitary estaba cerrado en esa computadora cuando se agregó, abre a tu primer oficial la próxima vez que se inicie, sin importar lo que se haya configurado en él.
+Una ventana en la que ya iniciaste sesión, agregaste un proyecto o hablaste con su primer oficial conserva su propio primer oficial, y lo mismo pasa con una ventana junto a un HeyGM que iniciaste tú mismo desde Terminal.
+Si HeyGM estaba cerrado en esa computadora cuando se agregó, abre a tu primer oficial la próxima vez que se inicie, sin importar lo que se haya configurado en él.
 Una PC con Windows se une con **Pegar su enlace** en su lugar, también en **Una que ya funciona**.
 
 Debajo de la dirección, **¿No puedes activar la Sesión remota allí?** ofrece otras dos formas.
 Cada una agrega una computadora que puede hacer lo que dicen los interruptores que hay encima de ellas (consulta [Agrega una computadora que solo acepte trabajo](#add-a-computer-that-only-takes-work)).
 
-**Pegar un enlace en Infinitary allí**, cuando estás en esa computadora o es una PC con Windows.
-Copia el enlace y luego abre Infinitary por primera vez en la otra computadora.
+**Pegar un enlace en HeyGM allí**, cuando estás en esa computadora o es una PC con Windows.
+Copia el enlace y luego abre HeyGM por primera vez en la otra computadora.
 Cuando tu primer oficial pregunte dónde debe vivir, elige **Una que ya funciona**.
 Luego, en **Tu primer oficial está en otra computadora**, elige **Pegar su enlace**, pégalo y presiona **Continuar**.
-Infinitary pregunta una vez si quieres controlar a tu primer oficial desde ahí; presiona **Controlarlo desde aquí**.
+HeyGM pregunta una vez si quieres controlar a tu primer oficial desde ahí; presiona **Controlarlo desde aquí**.
 
 **Ejecutar un comando allí**, cuando puedes escribir en Terminal ahí pero Sesión remota está desactivada.
 Copia el comando y ejecútalo una vez en Terminal en la otra computadora, como el usuario que debe hacer su trabajo.
-Obtiene Infinitary desde la computadora donde vive tu primer oficial, así que ambas necesitan la misma red.
+Obtiene HeyGM desde la computadora donde vive tu primer oficial, así que ambas necesitan la misma red.
 
 Cuando tu primer oficial vive en una PC con Windows, **+ Una computadora** ofrece solo el enlace y el comando.
 
@@ -94,7 +94,7 @@ También puedes unirte desde la otra computadora: en su primer inicio, elige **U
 
 ## Controlar a tu primer oficial desde otra computadora {#control-your-first-mate-from-another-computer}
 
-Cuando una computadora se ha unido, abrir Infinitary ahí muestra a tu primer oficial.
+Cuando una computadora se ha unido, abrir HeyGM ahí muestra a tu primer oficial.
 La parte superior de la ventana muestra el nombre de esa computadora después de un punto; deja el puntero sobre el punto, o llega a él con Tab, para leer «Controlando» y ese nombre.
 Tus tarjetas, tareas y conversación se quedan en la computadora donde vive tu primer oficial.
 
@@ -128,14 +128,14 @@ Al salir del que se muestra, la ventana muestra el que mostrabas antes.
 
 Cada computadora que agregas, tu teléfono y la computadora donde vive tu primer oficial pueden llevar un nombre que tú elijas.
 Abre el menú de su fila, los tres puntos, y elige **Cambiar nombre**, o pídele a tu primer oficial que le cambie el nombre.
-Escribe el nombre y pulsa Intro: todos los lugares de Infinitary muestran ese nombre, y su propio nombre la sigue seleccionando cuando lo pides.
+Escribe el nombre y pulsa Intro: todos los lugares de HeyGM muestran ese nombre, y su propio nombre la sigue seleccionando cuando lo pides.
 Deja el nombre vacío para volver a su propio nombre.
 Se rechaza un nombre que ya muestra otro de tus dispositivos.
 
 ## Elige qué puede hacer una computadora {#choose-what-a-computer-can-do}
 
 Cada computadora de tu lista tiene interruptores en **Qué puede hacer**, en su fila de Configuración → Dispositivos.
-**Puede controlar a tu primer oficial**: Infinitary abierto allí muestra a tu primer oficial y sus tarjetas.
+**Puede controlar a tu primer oficial**: HeyGM abierto allí muestra a tu primer oficial y sus tarjetas.
 Si lo desactivas, las ventanas de esa computadora se cortan al instante; sigue en tu lista y sigue ejecutando trabajo.
 **Puede aceptar trabajo**: allí pueden empezar tareas nuevas.
 Si lo desactivas, las tareas que ya están allí terminan allí, ninguna tarea nueva empieza allí, y sus proyectos se ejecutan en la computadora donde vive tu primer oficial.
@@ -187,7 +187,7 @@ En Configuración → **Proyectos**, abre un proyecto y define **Se ejecuta en**
 Mientras esa computadora está fuera de alcance, las tareas del proyecto esperan, y nunca se ejecutan en la computadora donde vive tu primer oficial en su lugar.
 
 Un proyecto que vive solo en la computadora donde vive tu primer oficial también puede ejecutarse en tus otras computadoras.
-Infinitary le envía a esa computadora el historial del proyecto, y el trabajo de cada tarea vuelve para fusionarse en la carpeta del proyecto.
+HeyGM le envía a esa computadora el historial del proyecto, y el trabajo de cada tarea vuelve para fusionarse en la carpeta del proyecto.
 
 Cuando la app elige la computadora para una tarea, tus directrices permanentes pueden decir cuál toma trabajo, como «haz el trabajo de facturación en la iMac» o «no mientras la estoy usando».
 Las lee cuando empieza la tarea, y la tarea espera mientras una directriz mantiene el trabajo nuevo fuera de una computadora por ahora.
@@ -206,24 +206,24 @@ Presiona **+ Como otro usuario** para crear su comando.
 
 Quitar una computadora que hace trabajo trae primero de vuelta su trabajo sin fusionar.
 
-**Reiniciar Infinitary** en la fila de una computadora vuelve a iniciar Infinitary allí, como cerrarlo y abrirlo, sin cambiar nada allí.
+**Reiniciar HeyGM** en la fila de una computadora vuelve a iniciar HeyGM allí, como cerrarlo y abrirlo, sin cambiar nada allí.
 Primero se guarda el trabajo de su tripulación, durante un minuto como mucho, y **Reiniciar más tarde** deja el reinicio mientras se guarda.
-Una computadora que agregaste por su dirección se reinicia por tu SSH, lo que funciona aunque Infinitary allí esté trabado.
+Una computadora que agregaste por su dirección se reinicia por tu SSH, lo que funciona aunque HeyGM allí esté trabado.
 Tu primer oficial también puede reiniciar una cuando se lo pides.
 
 Tu primer oficial sabe a cuáles de tus computadoras llega con tu clave SSH: las que agregaste por su dirección.
-Una computadora donde Infinitary tuvo que dejar entrar su propia clave con una contraseña no está entre ellas.
+Una computadora donde HeyGM tuvo que dejar entrar su propia clave con una contraseña no está entre ellas.
 En una de ellas, usa primero acciones de Configuración, como actualizar o reiniciar.
 Para un paso que ninguna acción cubre, como leer un registro allí, inicia una tarea en la computadora donde vive, que hace ese único paso por tu SSH y deja todo lo demás allí como está.
 
-Un ordenador Linux vinculado que ejecuta Infinitary desde un paquete puede actualizarse solo si puede ejecutar una copia sin desactivar el aislamiento.
-Dispositivos indica entonces que ejecuta su propia copia de Infinitary.
-El paquete y el comando `infinitary` conservan la versión instalada. Al quitar el ordenador se borra la copia y se conserva el paquete.
+Un ordenador Linux vinculado que ejecuta HeyGM desde un paquete puede actualizarse solo si puede ejecutar una copia sin desactivar el aislamiento.
+Dispositivos indica entonces que ejecuta su propia copia de HeyGM.
+El paquete y el comando `heygm` conservan la versión instalada. Al quitar el ordenador se borra la copia y se conserva el paquete.
 Si el ordenador no puede guardar su propia copia, actualizar el paquete de Ubuntu sigue requiriendo un clic y la contraseña de la cuenta.
 
 ## Mantener una computadora despierta mientras trabaja {#keep-a-computer-awake-while-it-works}
 
-Mientras tu tripulación trabaja en una computadora, Infinitary evita que esa computadora se duerma cuando está inactiva, siempre que esté enchufada.
+Mientras tu tripulación trabaja en una computadora, HeyGM evita que esa computadora se duerma cuando está inactiva, siempre que esté enchufada.
 Esto incluye un comando que tu tripulación dejó ejecutándose en segundo plano, hasta que termine.
 Con batería duerme como siempre.
 La pantalla puede apagarse igualmente, y cerrar la tapa de una laptop la sigue durmiendo.
@@ -251,9 +251,9 @@ Tu primer oficial avisa al tripulante cuya tarea escribe el archivo o te pregunt
 Una advertencia no impide que se inicien tareas nuevas.
 Mientras el disco que guarda el trabajo de una tarea tenga menos de 10 GiB libres, su computadora, si tiene activado el Programador de recursos del sistema, ejecuta una sola ejecución pesada a la vez en ese disco, como una instalación, una compilación o una comprobación, para que un disco pequeño también termine su trabajo; las que ya están en marcha siguen.
 El registro de la tarea muestra una ejecución que espera su turno como en espera de espacio en disco, con el espacio libre, y empieza sola en cuanto termina la ejecución anterior o el disco tiene más.
-Si quedan menos de 10 GiB libres en una Mac, Infinitary puede pausar un programa de una tarea si su archivo sigue creciendo y llenaría el disco en 30 minutos.
+Si quedan menos de 10 GiB libres en una Mac, HeyGM puede pausar un programa de una tarea si su archivo sigue creciendo y llenaría el disco en 30 minutos.
 Actividad y el registro de la tarea indican qué programa se pausó. Las demás tareas siguen funcionando, y si el poco espacio libre se mantiene estable, nada se pausa.
-El tripulante puede terminar o reanudar el programa. Infinitary nunca lo reanuda automáticamente.
+El tripulante puede terminar o reanudar el programa. HeyGM nunca lo reanuda automáticamente.
 
 ## Mover una tarea a otra computadora {#move-a-task-to-another-computer}
 
@@ -286,7 +286,7 @@ Con Tailscale integrado activado allí, también escucha en Tailscale, y la comp
 Cuando ninguna responde, la lista nombra cada dirección y el motivo, y **Mudar ahora** queda desactivado; si el firewall de esa computadora puede impedir la entrada de tus dispositivos, la lista muestra el comando que los deja entrar.
 Si sabes de otra dirección para esa computadora, como un puerto redirigido, elige **Indicar otra dirección**, escríbela y selecciona **Comprobar**.
 Si la nueva computadora responde en esa dirección, tus dispositivos la prueban primero después de la mudanza.
-En un Mac donde macOS no ha dejado que Infinitary use tu red local, la lista lo dice y nombra dónde permitirlo: Configuración del Sistema › Privacidad y seguridad › Red local.
+En un Mac donde macOS no ha dejado que HeyGM use tu red local, la lista lo dice y nombra dónde permitirlo: Configuración del Sistema › Privacidad y seguridad › Red local.
 Tus otras computadoras, ventanas y teléfonos conectados también la llaman, cada uno a través de su propio Tailscale integrado cuando está activado, y la lista nombra los que llegaron; uno que no pudo aparece como aviso con cada dirección que probó, y **Mudar ahora** sigue disponible, ya que quizá llegues a tu primer oficial de otra forma después de la mudanza.
 La lista también ofrece **Iniciar el primer oficial al iniciar sesión en Mac mini**, con el nombre de esa computadora, y está activado a menos que lo desmarques.
 Cuando tu primer oficial llega, Actividad dice si se inicia ahí al iniciar sesión; puedes cambiarlo después con **Abrir al iniciar sesión** en Configuración → **General** en cualquier ventana desde la que controles a tu primer oficial.
@@ -331,10 +331,10 @@ Una computadora que toma el relevo sabe entonces lo que ya se hizo, y no lo vuel
 Mientras la computadora que ejecuta a tu primer oficial está fuera de alcance, una computadora que puede ejecutar a tu primer oficial puede tomar el relevo: tu primer oficial empieza ahí desde su copia.
 Nada toma el relevo por sí solo, y ningún temporizador lo decide: solo tu clic.
 
-Abre Infinitary en una computadora que puede ejecutar a tu primer oficial, y abre Configuración → **Dispositivos**.
+Abre HeyGM en una computadora que puede ejecutar a tu primer oficial, y abre Configuración → **Dispositivos**.
 Si esa computadora no puede controlar a tu primer oficial, **Tomar el relevo** aparece en el centro de su ventana en su lugar.
 Si su ventana muestra otro primer oficial, **Tomar el relevo** aparece en la fila del primer oficial que no puede controlar, en el menú de arriba de la ventana y en Configuración → **Dispositivos**.
-En **Controlando**, **Tomar el relevo** dice de cuándo es esta copia, y si la computadora de tu primer oficial dijo que iba a entrar en reposo o que Infinitary se cerró ahí.
+En **Controlando**, **Tomar el relevo** dice de cuándo es esta copia, y si la computadora de tu primer oficial dijo que iba a entrar en reposo o que HeyGM se cerró ahí.
 También enumera cada otra copia, marcada como **puede ser más reciente** cuando puede tener más cambios.
 Si hay una copia más reciente al alcance, la computadora que estás usando la trae primero.
 
@@ -363,7 +363,7 @@ Las fusiones, las inserciones y los usos de un secreto esperan hasta que elijas,
 ## Cómo se encuentran las computadoras {#how-computers-find-each-other}
 
 En la computadora donde vive tu primer oficial, Configuración → **Dispositivos** muestra **Cómo encuentran esta computadora otros dispositivos**: **En esta red** y **En tu red privada**.
-**Por internet** dice «Nunca. Infinitary no abre esta computadora a internet».
+**Por internet** dice «Nunca. HeyGM no abre esta computadora a internet».
 Para controlar a tu primer oficial desde otro lugar, pon las dos computadoras en la misma red privada.
 
 ### Llegar a tu primer oficial en otra dirección {#reach-your-first-mate-at-another-address}
@@ -372,17 +372,17 @@ Una computadora puede pasar uno de sus puertos a otro, como una PC con Windows a
 Tu primer oficial responde entonces en una dirección que su propia computadora no conoce.
 En una computadora que lo controla, mientras está fuera de alcance, abre Configuración → **Dispositivos** y pulsa **Llegar a … en otra dirección** bajo su fila.
 Escribe la dirección, o la dirección y el puerto, y pulsa **Probar**.
-Infinitary guarda la dirección solo si tu primer oficial responde allí con su propia clave, y entonces se conecta allí.
+HeyGM guarda la dirección solo si tu primer oficial responde allí con su propia clave, y entonces se conecta allí.
 Tu primer oficial ofrece entonces esa dirección a tus otros dispositivos después de las suyas, en **Direcciones que dieron tus dispositivos**, donde **Quitar** la quita.
 
 ## Tailscale integrado {#built-in-tailscale}
 
-También puedes unir directamente a tu red de Tailscale una computadora con Infinitary sin instalar la app independiente de Tailscale en ella. Abre **Ajustes → Dispositivos**, activa **Tailscale** e inicia sesión en la página de Tailscale. Desde la computadora donde vive tu primer oficial o cualquier computadora de control, también puedes activar Tailscale integrado, iniciar sesión y cerrar sesión en la fila de cada computadora conectada en **Ajustes → Dispositivos**.
+También puedes unir directamente a tu red de Tailscale una computadora con HeyGM sin instalar la app independiente de Tailscale en ella. Abre **Ajustes → Dispositivos**, activa **Tailscale** e inicia sesión en la página de Tailscale. Desde la computadora donde vive tu primer oficial o cualquier computadora de control, también puedes activar Tailscale integrado, iniciar sesión y cerrar sesión en la fila de cada computadora conectada en **Ajustes → Dispositivos**.
 En una computadora que controla a tu primer oficial, el interruptor de la computadora que estás usando está en su propia fila de **Tus dispositivos**, con el título **Tailscale en esta computadora**. Sigue ahí mientras la computadora donde vive tu primer oficial está fuera de alcance, solo en esa fila.
 
-**Tus dispositivos** muestra cuáles de tus dispositivos están en Tailscale. Cada línea entre dos dispositivos dice **Sin Tailscale** en naranja cuando uno de los dos extremos no está en Tailscale, y la barra cuenta cuántos de tus dispositivos lo están. Una computadora que no está en Tailscale dice en su fila que, desde otra red, no puede llegar a la computadora donde vive tu primer oficial. Una computadora con la app independiente de Tailscale cuenta como conectada. Un iPhone o iPad dice si está en Tailscale, en Infinitary o a través de la app de Tailscale, y uno que no lo está dice en su fila que lo actives allí en Infinitary, en **Configuración → Dispositivos**. Un teléfono con una versión anterior de Infinitary nunca avisa por sí solo.
+**Tus dispositivos** muestra cuáles de tus dispositivos están en Tailscale. Cada línea entre dos dispositivos dice **Sin Tailscale** en naranja cuando uno de los dos extremos no está en Tailscale, y la barra cuenta cuántos de tus dispositivos lo están. Una computadora que no está en Tailscale dice en su fila que, desde otra red, no puede llegar a la computadora donde vive tu primer oficial. Una computadora con la app independiente de Tailscale cuenta como conectada. Un iPhone o iPad dice si está en Tailscale, en HeyGM o a través de la app de Tailscale, y uno que no lo está dice en su fila que lo actives allí en HeyGM, en **Configuración → Dispositivos**. Un teléfono con una versión anterior de HeyGM nunca avisa por sí solo.
 
-Mientras Tailscale integrado está activo, la computadora aparece en tu tailnet como `infinitary-<computer>`, los nuevos enlaces de vinculación incluyen su dirección de Tailscale y una computadora de control o de trabajo con Tailscale integrado activado se conecta directamente desde su propio dispositivo cuando las direcciones locales no responden. El acceso sigue exigiendo la vinculación de Infinitary y las claves fijadas; el nombre de Tailscale solo se muestra como referencia.
+Mientras Tailscale integrado está activo, la computadora aparece en tu tailnet como `heygm-<computer>`, los nuevos enlaces de vinculación incluyen su dirección de Tailscale y una computadora de control o de trabajo con Tailscale integrado activado se conecta directamente desde su propio dispositivo cuando las direcciones locales no responden. El acceso sigue exigiendo la vinculación de HeyGM y las claves fijadas; el nombre de Tailscale solo se muestra como referencia.
 
 Tailscale solo ve que la computadora está en línea en tu tailnet y retransmite paquetes WireGuard cifrados cuando no es posible la conexión directa; nunca ve tus tareas, mensajes, archivos ni claves, y el envío de registros de Tailscale está excluido en la compilación.
 

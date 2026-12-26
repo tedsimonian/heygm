@@ -248,7 +248,7 @@ describe("the Play listing under packaging/play-store", () => {
 
 describe("the Play pictures the listing check reads", () => {
   type Step = { if?: string; uses?: string; with?: Record<string, string> };
-  const { jobs } = loadYamlFile(".github/workflows/android-play-pictures.yml") as {
+  const { jobs } = loadYamlFile(".github/upstream-workflows/android-play-pictures.yml") as {
     jobs: Record<string, { strategy?: { matrix?: { profile?: string[] } }; steps?: Step[] }>;
   };
 
@@ -353,7 +353,7 @@ describe("Play's tracks", () => {
     const { privateKey, publicKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
     const credentials = JSON.stringify({
       type: "service_account",
-      client_email: "play-release@infinitary.iam.gserviceaccount.com",
+      client_email: "play-release@heygm.iam.gserviceaccount.com",
       private_key: privateKey.export({ type: "pkcs8", format: "pem" }),
       token_uri: "https://oauth2.googleapis.com/token",
     });
@@ -377,7 +377,7 @@ describe("Play's tracks", () => {
       ),
     ).toBe(true);
     expect(JSON.parse(Buffer.from(claims, "base64url").toString())).toEqual({
-      iss: "play-release@infinitary.iam.gserviceaccount.com",
+      iss: "play-release@heygm.iam.gserviceaccount.com",
       scope: "https://www.googleapis.com/auth/androidpublisher",
       aud: "https://oauth2.googleapis.com/token",
       iat: 1_796_700_000,
@@ -395,7 +395,7 @@ describe("android-release.yml", () => {
     permissions?: Record<string, string>;
     steps?: { name?: string; run?: string }[];
   };
-  const { jobs } = loadYamlFile(".github/workflows/android-release.yml") as {
+  const { jobs } = loadYamlFile(".github/upstream-workflows/android-release.yml") as {
     jobs: Record<string, Job>;
   };
 

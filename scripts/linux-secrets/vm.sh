@@ -40,7 +40,7 @@ users:
     ssh_authorized_keys:
       - $(cat guest-key.pub)
 write_files:
-  - path: /etc/infinitary-guest
+  - path: /etc/heygm-guest
     content: linux-secrets
 EOF
 cloud-localds seed.img user-data

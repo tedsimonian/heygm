@@ -25,11 +25,11 @@ it("tells its home of a new private-network address from a look on the rest cloc
     return join(everyMs, run);
   });
   const at = await home();
-  const dataDir = scratchDir("infinitary-helper-");
+  const dataDir = scratchDir("heygm-helper-");
   const joined = await join_(await at.link(), dataDir, person().io);
   if (!joined.ok) throw new Error(joined.reason);
   // Built-in Tailscale off, as on a Linux box that reaches its home over the Tailscale app.
-  const tailscaleDir = scratchDir("infinitary-helper-tailscale-");
+  const tailscaleDir = scratchDir("heygm-helper-tailscale-");
   const tailscale = createClientTailscaleDialer({
     userDataDir: tailscaleDir,
     binaryPath: writeTailscaleStandIn(tailscaleDir),

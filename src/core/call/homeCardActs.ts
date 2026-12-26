@@ -13,7 +13,7 @@ function refusalOf(error: unknown): { refusal: string } {
 
 /**
  * A call's voice on the card in front, through the same doors a window's
- * click and `infinitary-axi card` take (docs/live-voice.md, "Answering the
+ * click and `heygm-axi card` take (docs/live-voice.md, "Answering the
  * card in front"): the stage's card, its draft's one writer, the card's
  * choice, a note's own button and its thread. The call marks each press and
  * reply as the voice's (`asTheVoice`) before it comes here.

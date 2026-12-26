@@ -187,7 +187,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   const { dataDir, say } = options;
   const joinedHome = new JoinedHome(dataDir, () => {});
   if (!joinedHome.read()) {
-    // Saved by a newer Infinitary: named, and never read as not joined.
+    // Saved by a newer HeyGM: named, and never read as not joined.
     if (joinedHome.savedByNewer()) {
       say([m.devicesWorkSavedByNewer()]);
       return { ok: false, reason: "newer" };

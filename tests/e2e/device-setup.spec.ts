@@ -47,7 +47,7 @@ import { expectNoCard, shownCard } from "./stack";
  */
 
 const KEY = "sk-or-v1-e2e-setup-key-1350";
-const HELPER = join(process.cwd(), "resources", "git-credential-infinitary");
+const HELPER = join(process.cwd(), "resources", "git-credential-heygm");
 const BUILDER = { name: "builder", uid: (process.getuid?.() ?? userInfo().uid) + 1000 };
 const PLACE = signInPlace({ name: "Mac mini", user: BUILDER.name, onThisMac: true });
 const CARD = deviceSetupTitle(PLACE);
@@ -61,13 +61,13 @@ test.afterEach(async () => {
   for (const app of apps.splice(0)) await app.close();
   await github?.close();
   github = undefined;
-  delete process.env.INFINITARY_GITHUB_OAUTH_URL;
-  delete process.env.INFINITARY_GITHUB_API_URL;
+  delete process.env.HEYGM_GITHUB_OAUTH_URL;
+  delete process.env.HEYGM_GITHUB_API_URL;
   configureGitRoute(undefined);
 });
 
 function githubProject(): string {
-  const root = scratchDir("infinitary-e2e-device-setup-");
+  const root = scratchDir("heygm-e2e-device-setup-");
   const website = join(root, "website");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--initial-branch=main", website]);
@@ -86,8 +86,8 @@ async function homeAndComputer() {
   const app = await launchApp({ withMockProvider: true, env: github.env });
   apps.push(app);
   const { page } = app;
-  const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
-  const dataDir = scratchDir("infinitary-e2e-computer-");
+  const invite = await page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
+  const dataDir = scratchDir("heygm-e2e-computer-");
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -148,7 +148,7 @@ async function expectRows(page: Page, expected: readonly string[]): Promise<void
 
 async function setupCard(page: Page, deviceId: string) {
   const id = deviceSetupCardId(deviceId);
-  const card = (await page.evaluate(() => window.infinitary.cards.list())).find(
+  const card = (await page.evaluate(() => window.heygm.cards.list())).find(
     (entry) => entry.id === id,
   );
   if (!card) throw new Error(`No setup card ${id} is up`);
@@ -163,7 +163,7 @@ async function setupAction(page: Page, deviceId: string, id: string) {
 
 async function runProjectThere(page: Page, deviceId: string): Promise<void> {
   const { repo } = await page.evaluate(
-    (path) => window.infinitary.repos.setup({ kind: "adopt", path }),
+    (path) => window.heygm.repos.setup({ kind: "adopt", path }),
     githubProject(),
   );
   await page.getByRole("button", { name: "Settings", exact: true }).click();
@@ -173,7 +173,7 @@ async function runProjectThere(page: Page, deviceId: string): Promise<void> {
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.repos.list())).find(
+        (await page.evaluate(() => window.heygm.repos.list())).find(
           (entry) => entry.name === "website",
         )?.runsOn,
     )
@@ -246,14 +246,13 @@ test("an answered setup card stays closed across reconnect until a setup need ch
   const { page, deviceId, work, startWork } = await homeAndComputer();
   const signIns = () =>
     page.evaluate(
-      async (id) =>
-        (await window.infinitary.devices.signIns()).find((device) => device.deviceId === id),
+      async (id) => (await window.heygm.devices.signIns()).find((device) => device.deviceId === id),
       deviceId,
     );
   const cardId = deviceSetupCardId(deviceId);
   const cardIsUp = () =>
     page.evaluate(
-      async (id) => (await window.infinitary.cards.list()).some((card) => card.id === id),
+      async (id) => (await window.heygm.cards.list()).some((card) => card.id === id),
       cardId,
     );
 

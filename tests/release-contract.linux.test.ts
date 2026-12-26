@@ -40,7 +40,7 @@ describe("the Linux packages", () => {
   // command line, so one configuration builds the x64 and the arm64 packages.
   it("builds an Ubuntu package, a Fedora package and an AppImage for the chip each build names", () => {
     expect(linux.target).toEqual(["deb", "rpm", "AppImage"]);
-    const builds = read(".github/workflows/linux-packages.yml")
+    const builds = read(".github/upstream-workflows/linux-packages.yml")
       .split("\n")
       .filter((line) => line.includes("electron-builder --linux"));
     expect(
@@ -49,13 +49,13 @@ describe("the Linux packages", () => {
   });
 
   it("installs to a folder whose path holds no space, so Chromium's sandbox helper runs", () => {
-    expect(linuxConfig.productName).toBe("infinitary");
-    expect(linux.executableName).toBe("infinitary");
-    expect(linux.desktop.entry.Name).toBe("Infinitary");
+    expect(linuxConfig.productName).toBe("heygm");
+    expect(linux.executableName).toBe("heygm");
+    expect(linux.desktop.entry.Name).toBe("HeyGM");
     expect(linux.desktop.entry.Exec).toBeUndefined();
   });
 
-  // FI3-1780 step 10: Infinitary's packages take Firstmate 3000's place, and
+  // FI3-1780 step 10: HeyGM's packages take Firstmate 3000's place, and
   // the rpm makes its links again once the obsoleted package is gone.
   it("replaces, conflicts with and provides Firstmate 3000's package", () => {
     for (const format of ["deb", "rpm"]) {
@@ -139,47 +139,43 @@ describe("the Linux packages", () => {
     const { renderRecipes, tapUrl } = await import("../scripts/linux-recipes.ts");
     const sha256 = "ab".repeat(32);
     const render = (version: string) => {
-      const debName = `infinitary-${version}-linux-amd64.deb`;
+      const debName = `heygm-${version}-linux-amd64.deb`;
       return renderRecipes({ version, debName, sha256, url: tapUrl(version, debName) });
     };
     const alpha = render("0.4.0-alpha.3");
-    expect(alpha.pkgbuild).toMatch(/^pkgname=infinitary-alpha-bin$/m);
+    expect(alpha.pkgbuild).toMatch(/^pkgname=heygm-alpha-bin$/m);
     expect(alpha.pkgbuild).toMatch(/^pkgver=0\.4\.0_alpha\.3$/m);
-    expect(alpha.pkgbuild).toMatch(
-      /^conflicts=\('infinitary' 'firstmate-3000' 'infinitary-bin'\)$/m,
-    );
+    expect(alpha.pkgbuild).toMatch(/^conflicts=\('heygm' 'firstmate-3000' 'heygm-bin'\)$/m);
     expect(alpha.pkgbuild).toMatch(/^replaces=\('firstmate-3000' 'firstmate-3000-alpha-bin'\)$/m);
     expect(alpha.pkgbuild).toContain(
       buildDownloadUrl(
         "0.4.0-alpha.3",
-        "infinitary-0.4.0-alpha.3-linux-amd64.deb",
+        "heygm-0.4.0-alpha.3-linux-amd64.deb",
         PUBLIC_RELEASE_NAMES,
       ),
     );
     expect(alpha.pkgbuild).toContain(`sha256sums=('${sha256}')`);
-    expect(alpha.nix).toContain('pname = "infinitary-alpha";');
+    expect(alpha.nix).toContain('pname = "heygm-alpha";');
     expect(alpha.nix).toContain(
       `hash = "sha256-${Buffer.from(sha256, "hex").toString("base64")}";`,
     );
     const stable = render("0.4.0");
-    expect(stable.pkgbuild).toMatch(/^pkgname=infinitary-bin$/m);
-    expect(stable.pkgbuild).toMatch(
-      /^conflicts=\('infinitary' 'firstmate-3000' 'infinitary-alpha-bin'\)$/m,
-    );
+    expect(stable.pkgbuild).toMatch(/^pkgname=heygm-bin$/m);
+    expect(stable.pkgbuild).toMatch(/^conflicts=\('heygm' 'firstmate-3000' 'heygm-alpha-bin'\)$/m);
     expect(stable.pkgbuild).toMatch(/^replaces=\('firstmate-3000' 'firstmate-3000-bin'\)$/m);
-    expect(stable.nix).toContain('pname = "infinitary";');
+    expect(stable.nix).toContain('pname = "heygm";');
     const arm64 = renderRecipes({
       version: "0.4.0",
-      debName: "infinitary-0.4.0-linux-arm64.deb",
+      debName: "heygm-0.4.0-linux-arm64.deb",
       sha256,
-      url: tapUrl("0.4.0", "infinitary-0.4.0-linux-arm64.deb"),
+      url: tapUrl("0.4.0", "heygm-0.4.0-linux-arm64.deb"),
     });
     expect(arm64.pkgbuild).toMatch(/^arch=\('aarch64'\)$/m);
-    expect(arm64.pkgbuild).toContain("infinitary-0.4.0-linux-arm64.deb");
+    expect(arm64.pkgbuild).toContain("heygm-0.4.0-linux-arm64.deb");
     expect(arm64.nix).toContain('platforms = [ "aarch64-linux" ];');
     expect(arm64.nix).toContain('autoPatchelfIgnoreMissingDeps = [ "libc.musl-aarch64.so.1" ];');
     expect(arm64.nix).toContain(
-      buildDownloadUrl("0.4.0", "infinitary-0.4.0-linux-arm64.deb", PUBLIC_RELEASE_NAMES),
+      buildDownloadUrl("0.4.0", "heygm-0.4.0-linux-arm64.deb", PUBLIC_RELEASE_NAMES),
     );
     for (const rendered of [
       alpha.pkgbuild,
@@ -197,11 +193,11 @@ describe("the Linux packages", () => {
   });
 
   // The captain's site address (FI3-1780's question 4, INF-12): every Linux
-  // package links to Infinitary's website, as the casks do. electron-builder
+  // package links to HeyGM's website, as the casks do. electron-builder
   // names the repository, which is private, when the metadata has none.
-  it("names Infinitary's website as every package's homepage", async () => {
+  it("names HeyGM's website as every package's homepage", async () => {
     const { renderRecipes, tapUrl } = await import("../scripts/linux-recipes.ts");
-    const debName = "infinitary-0.4.0-linux-amd64.deb";
+    const debName = "heygm-0.4.0-linux-amd64.deb";
     const recipes = renderRecipes({
       version: "0.4.0",
       debName,
@@ -218,17 +214,17 @@ describe("the Linux packages", () => {
   // and publishedAssetName, and release.yml fetches both artifacts.
   it("publishes x64 and arm64 Linux packages keyed by chip in linux-recipes, publishedBuilds and release.yml", async () => {
     const { writeRelease } = await import("../scripts/linux-recipes.ts");
-    const dir = scratchDir("infinitary-linux-release-chips-");
+    const dir = scratchDir("heygm-linux-release-chips-");
     const packages = join(dir, "packages");
     const out = join(dir, "out");
     mkdirSync(packages);
     const version = "0.8.15";
-    const x64Deb = `infinitary-${version}-linux-amd64.deb`;
-    const x64Rpm = `infinitary-${version}-linux-x86_64.rpm`;
-    const x64AppImage = `infinitary-${version}-linux-x86_64.AppImage`;
-    const arm64Deb = `infinitary-${version}-linux-arm64.deb`;
-    const arm64Rpm = `infinitary-${version}-linux-aarch64.rpm`;
-    const arm64AppImage = `infinitary-${version}-linux-arm64.AppImage`;
+    const x64Deb = `heygm-${version}-linux-amd64.deb`;
+    const x64Rpm = `heygm-${version}-linux-x86_64.rpm`;
+    const x64AppImage = `heygm-${version}-linux-x86_64.AppImage`;
+    const arm64Deb = `heygm-${version}-linux-arm64.deb`;
+    const arm64Rpm = `heygm-${version}-linux-aarch64.rpm`;
+    const arm64AppImage = `heygm-${version}-linux-arm64.AppImage`;
     for (const name of [x64Deb, x64Rpm, x64AppImage, arm64Deb, arm64Rpm, arm64AppImage]) {
       writeFileSync(join(packages, name), `bytes:${name}`);
     }
@@ -241,14 +237,14 @@ describe("the Linux packages", () => {
         arm64Deb,
         arm64Rpm,
         arm64AppImage,
-        `infinitary-bin-${version}.PKGBUILD`,
-        `infinitary-${version}.nix`,
-        `infinitary-bin-${version}-arm64.PKGBUILD`,
-        `infinitary-${version}-arm64.nix`,
-        `infinitary-alpha-bin-${version}.PKGBUILD`,
-        `infinitary-alpha-${version}.nix`,
-        `infinitary-alpha-bin-${version}-arm64.PKGBUILD`,
-        `infinitary-alpha-${version}-arm64.nix`,
+        `heygm-bin-${version}.PKGBUILD`,
+        `heygm-${version}.nix`,
+        `heygm-bin-${version}-arm64.PKGBUILD`,
+        `heygm-${version}-arm64.nix`,
+        `heygm-alpha-bin-${version}.PKGBUILD`,
+        `heygm-alpha-${version}.nix`,
+        `heygm-alpha-bin-${version}-arm64.PKGBUILD`,
+        `heygm-alpha-${version}-arm64.nix`,
         "SHA256SUMS",
       ]),
     );
@@ -258,8 +254,8 @@ describe("the Linux packages", () => {
     >;
     const sums = readFileSync(join(out, "SHA256SUMS"), "utf8");
     for (const channel of ["stable", "alpha"] as const) {
-      const archPkg = channel === "alpha" ? "infinitary-alpha-bin" : "infinitary-bin";
-      const nixPkg = channel === "alpha" ? "infinitary-alpha" : "infinitary";
+      const archPkg = channel === "alpha" ? "heygm-alpha-bin" : "heygm-bin";
+      const nixPkg = channel === "alpha" ? "heygm-alpha" : "heygm";
       expect(Object.keys(manifest[channel]?.x64 ?? {}).sort()).toEqual([
         "appimage",
         "arch",
@@ -307,20 +303,20 @@ describe("the Linux packages", () => {
     expect(publishedAssetName(version, { system: "linux", chip: "arm64", kind: "appimage" })).toBe(
       arm64AppImage,
     );
-    const linuxPackagesWorkflow = loadYamlFile(".github/workflows/linux-packages.yml") as {
+    const linuxPackagesWorkflow = loadYamlFile(".github/upstream-workflows/linux-packages.yml") as {
       on: { workflow_call: { outputs: Record<string, { value: string }> } };
     };
     expect(linuxPackagesWorkflow.on.workflow_call.outputs.sums_arm64?.value).toBe(
       // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression syntax in workflow YAML.
       "${{ jobs.build-arm64.outputs.sums }}",
     );
-    const releaseText = read(".github/workflows/release.yml");
+    const releaseText = read(".github/upstream-workflows/release.yml");
     expect(releaseText).toContain("artifact-name: linux-packages-arm64");
     expect(releaseText).toContain("needs.linux.outputs.sums_arm64");
   });
 
   it("refuses an older source predating ARM64 Linux release publication early in resolve", () => {
-    const releaseWorkflow = loadYamlFile(".github/workflows/release.yml") as {
+    const releaseWorkflow = loadYamlFile(".github/upstream-workflows/release.yml") as {
       jobs: { resolve: { steps: Array<{ id?: string; if?: string; run?: string }> } };
     };
     const capStep = releaseWorkflow.jobs.resolve.steps.find(
@@ -328,7 +324,7 @@ describe("the Linux packages", () => {
     );
     expect(capStep?.if).toBe("steps.gate.outputs.skip != 'true'");
     expect(capStep?.run).toBeTruthy();
-    const repoDir = scratchDir("infinitary-older-alpha-cap-");
+    const repoDir = scratchDir("heygm-older-alpha-cap-");
     const isolatedEnv: NodeJS.ProcessEnv = {
       PATH: process.env.PATH,
       HOME: repoDir,

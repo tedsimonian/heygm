@@ -630,12 +630,12 @@ export function parseArgs(argv: string[]): CliArgs {
   };
 }
 
-const USAGE = `Extract the Infinitary dispatch corpus (PoC-2 C5) from the Firstmate's sessions + firstmate.db.
+const USAGE = `Extract the HeyGM dispatch corpus (PoC-2 C5) from the Firstmate's sessions + firstmate.db.
 
   pnpm extract:dispatch [options]      (or: node scripts/extract-dispatch-corpus.ts)
 
   --user-data <dir>     app userData dir (default: the platform userData path,
-                        or INFINITARY_USER_DATA_DIR); an exported copy works too
+                        or HEYGM_USER_DATA_DIR); an exported copy works too
   --sessions <dir>      transcripts dir (default: <user-data>/firstmate/sessions)
   --claude-sessions <dir>
                         Claude-served transcripts (default: <user-data>/firstmate/claude)

@@ -20,7 +20,7 @@ import { commitsLanded, commitsTouching, readProjectFolder } from "./readFolder"
 
 /**
  * Rules a repository's own files declare (docs/project-files.md): each
- * registered repository's `.infinitary` folder is read as committed on its
+ * registered repository's `.heygm` folder is read as committed on its
  * default branch, at start, whenever that branch moves, and before each run
  * of one of its rules. Every write goes through the Scheduler, the rules'
  * one writer.
@@ -63,7 +63,7 @@ export type ProjectFileRulesOptions = {
    */
   settings?: FileSettingsStore;
   /**
-   * The runbooks a repository's `.infinitary/runbooks/` folder brings
+   * The runbooks a repository's `.heygm/runbooks/` folder brings
    * (docs/project-files.md, "Runbooks"), read at each read by the rules'
    * own approval rule. Absent, runbook folders are left alone.
    */
@@ -72,7 +72,7 @@ export type ProjectFileRulesOptions = {
     "read" | "follow" | "waits" | "repositoryGone" | "repositories" | "apply"
   >;
   /**
-   * The panels a repository's `.infinitary/panels/` folder brings
+   * The panels a repository's `.heygm/panels/` folder brings
    * (docs/project-files.md, "Panels"), read beside its runbooks by the same
    * rule. Absent, panel folders are left alone.
    */

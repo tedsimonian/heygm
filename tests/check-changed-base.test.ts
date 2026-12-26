@@ -20,16 +20,16 @@ describe("the base pnpm check:changed measures from", () => {
 
   it("starts a branch rebuilt on a batch branch's version at that version", () => {
     const { git, own, batch } = batchedProject();
-    git("fetch", "-q", "origin", "infinitary-batch/b1");
-    git("checkout", "-q", "-b", "inf/on-batch", "origin/infinitary-batch/b1");
+    git("fetch", "-q", "origin", "heygm-batch/b1");
+    git("checkout", "-q", "-b", "inf/on-batch", "origin/heygm-batch/b1");
     own("src/core/own.ts");
     expect(changeBase(git("rev-parse", "--show-toplevel"))).toEqual({ base: batch, batch });
   });
 
   it("starts a branch rebuilt on a practice version, which only origin names, at that version", () => {
     const { git, own, practice } = batchedProject();
-    git("fetch", "-q", "origin", "refs/infinitary/practice/p1");
-    expect(git("for-each-ref", "refs/infinitary/")).toBe("");
+    git("fetch", "-q", "origin", "refs/heygm/practice/p1");
+    expect(git("for-each-ref", "refs/heygm/")).toBe("");
     git("checkout", "-q", "-b", "inf/on-practice", "FETCH_HEAD");
     own("src/core/own.ts");
     expect(changeBase(git("rev-parse", "--show-toplevel"))).toEqual({
@@ -40,7 +40,7 @@ describe("the base pnpm check:changed measures from", () => {
 
   it("falls back to the batch branches the copy holds when origin cannot be listed, and says why", () => {
     const { root, git, own, batch } = batchedProject();
-    git("fetch", "-q", "origin", "refs/infinitary/practice/p1");
+    git("fetch", "-q", "origin", "refs/heygm/practice/p1");
     git("checkout", "-q", "-b", "inf/on-practice", "FETCH_HEAD");
     own("src/core/own.ts");
     git("remote", "set-url", "origin", join(root, "gone.git"));

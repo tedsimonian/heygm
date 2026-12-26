@@ -226,7 +226,7 @@ async function play(from: string, end: End, runs: number, sequence: readonly Ste
     } else {
       if (end !== "failed-before-crossing")
         tasks.placement.setComputerMove(taskId, { ...move, phase: "moving" });
-      // Infinitary stopped while the work crossed: the home starts again and ends the move.
+      // HeyGM stopped while the work crossed: the home starts again and ends the move.
       if (end === "quit-while-crossing") {
         loads.dispose();
         loads = receiver();

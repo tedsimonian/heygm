@@ -121,7 +121,7 @@ async function keeps(placed: string, kept: string, system: HomeCopySystem): Prom
 
 /**
  * Places the kept copy in `~/Applications`, marked as a disk image's copy,
- * since Infinitary itself installs and updates it, and answers it; a copy the
+ * since HeyGM itself installs and updates it, and answers it; a copy the
  * first mate keeps there is answered as it is. The new copy is whole before
  * it replaces the one there. Null where the kept copy is no Mac bundle, or
  * where placing it failed, which `log` says; the first mate then starts from
@@ -142,7 +142,7 @@ export async function placeHomeCopy(options: {
   let staging: string | null = null;
   try {
     await mkdir(folder, { recursive: true });
-    staging = await mkdtemp(join(folder, ".infinitary-"));
+    staging = await mkdtemp(join(folder, ".heygm-"));
     const next = join(staging, basename(placed));
     await system.copy(kept, next);
     await system.mark(next);

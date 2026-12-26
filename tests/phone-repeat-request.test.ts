@@ -42,8 +42,8 @@ type Workflow = {
   };
 };
 const workflows = {
-  phone: loadYamlFile(".github/workflows/phone.yml") as Workflow,
-  android: loadYamlFile(".github/workflows/android.yml") as Workflow,
+  phone: loadYamlFile(".github/upstream-workflows/phone.yml") as Workflow,
+  android: loadYamlFile(".github/upstream-workflows/android.yml") as Workflow,
 };
 const requestJob = (check: Check) => workflows[check].jobs.request!;
 const PHONE_WHOLE = "phone · whole request";
@@ -100,11 +100,11 @@ describe("a tmp/ branch's repeat whole phone request", () => {
     expect(refusal?.failed.map((one) => one.name)).toEqual([
       "Manual request · Phone checks (job 10 of 12: iPhone)",
     ]);
-    const lines = refusalLines("phone", refusal!, "infinitary-labs/infinitary-apps").join(" ");
+    const lines = refusalLines("phone", refusal!, "tedsimonian/heygm").join(" ");
     expect(lines).toContain("run 51000583458 at 8a0b831252");
     expect(lines).toContain('{"parts":"<the failed part>","device":"<the device it failed on>"}');
     expect(lines).toContain(
-      "POST /repos/infinitary-labs/infinitary-apps/actions/runs/51000583458/rerun-failed-jobs",
+      "POST /repos/tedsimonian/heygm/actions/runs/51000583458/rerun-failed-jobs",
     );
   });
 
@@ -211,7 +211,7 @@ describe("a tmp/ branch's repeat whole Android request", () => {
     );
     expect(refusal?.run.id).toBe(51005199140);
     expect(refusal?.failed).toHaveLength(6);
-    const lines = refusalLines("android", refusal!, "infinitary-labs/infinitary-apps");
+    const lines = refusalLines("android", refusal!, "tedsimonian/heygm");
     expect(lines[0]).toBe(
       "This tmp/ branch's last whole android request, run 51005199140 at aa81405f50, failed in: " +
         "Manual request · Android build, JVM tests and pictures (Linux); Manual request · Android journeys (emulator; job 5/22); " +
@@ -373,12 +373,12 @@ describe("a same-head repeat of a whole phone request on any branch", () => {
     expect(refusal?.failed.map((one) => one.name)).toEqual([
       "Manual request · Phone checks (job 6 of 14: iPhone)",
     ]);
-    const lines = refusalLines("phone", refusal!, "infinitary-labs/infinitary-apps").join(" ");
+    const lines = refusalLines("phone", refusal!, "tedsimonian/heygm").join(" ");
     expect(lines).toContain(
       "run 51214190918 already checked 850bddfd85 with the same inputs and failed in: Manual request · Phone checks (job 6 of 14: iPhone).",
     );
     expect(lines).toContain(
-      "POST /repos/infinitary-labs/infinitary-apps/actions/runs/51214190918/rerun-failed-jobs",
+      "POST /repos/tedsimonian/heygm/actions/runs/51214190918/rerun-failed-jobs",
     );
     expect(lines).toContain('{"parts":"<the failed part>","device":"<the device it failed on>"}');
   });
@@ -447,7 +447,7 @@ describe("a same-head repeat of a whole phone request on any branch", () => {
       run: { id: passed.id },
       failed: [],
     });
-    expect(refusalLines("phone", refusal!, "infinitary-labs/infinitary-apps")[0]).toBe(
+    expect(refusalLines("phone", refusal!, "tedsimonian/heygm")[0]).toBe(
       "This branch's whole phone request run 51008148303 already passed 0d4829edd6 with the same inputs, so it is this version's proof and nothing runs again.",
     );
   });

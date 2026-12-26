@@ -40,8 +40,8 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 - The Subscriptions tab is the Instruments direction (captain's pick from the three-way prototype review, 2026-09-05; spec and evidence in the mini's `fm3000-subscriptions-ux-proto-s1/report.md`, handoff section): ONE flat list of accounts in catalog order then age - status dot, provider, label + plan/identity, every window as a `QuotaMicroMeter` with the row's one verdict, actions behind a `RowMenu` kebab - providers with no account are chips in the "Add account" foot, and Models is a disclosure expanded by default.
   Claude's row follows the current identity from the shared store reader, including when that reading arrives with its allowance, and has no Rename action; other providers retain their account labels and Rename.
   A row's second line names the identity only when it differs from the row's name (`readRow` in `src/renderer/src/settings/accountRows.ts`), so a Claude row says its email once and stays two lines tall, while a renamed account keeps its email there; the phone's Intelligence page reads the same line.
-  On the first mate's computer its second line ends "signed in for Infinitary only" for an account with a Claude Code folder of its own, or "the Claude sign-in your terminal uses" for one from before those folders (`claudeLogin`, `docs/claude-client.md`); a signed-out row names no login, and the foot's Claude chip stays a live way to add another account.
-  On a computer that runs work whose Claude rows name their login (`claudeLogin`, sent on every Claude subscription row there, signed in or not), an account in a folder of its own ends "signed in for Infinitary only" as here, and the chip there stays a live way to add another account.
+  On the first mate's computer its second line ends "signed in for HeyGM only" for an account with a Claude Code folder of its own, or "the Claude sign-in your terminal uses" for one from before those folders (`claudeLogin`, `docs/claude-client.md`); a signed-out row names no login, and the foot's Claude chip stays a live way to add another account.
+  On a computer that runs work whose Claude rows name their login (`claudeLogin`, sent on every Claude subscription row there, signed in or not), an account in a folder of its own ends "signed in for HeyGM only" as here, and the chip there stays a live way to add another account.
   One still on that computer's terminal login, or any on an older computer, ends "Claude sign-in on" that computer, since its terminal shares that one sign-in and switching it switches the row (`docs/quota.md`, "A changed login"); on an older computer the chip there is off with a mono "one sign-in per computer" note, and its reason on rest names the account and says to sign in to another in a terminal there; neither names the client, which the hide-the-machinery check in `tests/e2e/phase5-quota.spec.ts` holds.
   The row's state is one function (`rowView` in `src/renderer/src/settings/accountRows.ts`, which the phone's Intelligence page reads too, `docs/ios.md` "Settings pages in the computer's words") and its honesty rules must not regress: the verdict comes from `providerScopes().allModels` where a combined bound exists, a stale row dims its raw numbers and says `as of 3h ago` where the verdict goes, only `auth_required` (and an empty store) says "sign in again" and keeps the ONE inline action - `accounts.signIn` re-runs the provider's login into the account's EXISTING store (`AccountVault.signIn`), never a new account - `not_measured` renders the sensor's `detail` verbatim, an unread window is "–", and the internal account id never renders.
   A Claude row on access set up for Claude Code (`access`, `docs/claude-client.md` "Access a company set up") is named "Claude Code access" and names where the access comes from in place of a plan and email, a subscription whose requests go to an address in Claude Code's settings (`gateway`) says so after its email, and its sign-out hold asks for the access to be renewed and offers Try again, which opens no browser.
@@ -63,7 +63,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   Reset model slots),
   then a line and Disconnect;
   a computer that runs work's account keeps the same order,
-  its Check for new models dim with a line to update Infinitary there while that computer is in reach and cannot take the check;
+  its Check for new models dim with a line to update HeyGM there while that computer is in reach and cannot take the check;
   a computer out of reach offers it,
   and its check answers failed (`docs/model-lists.md`,
   "Checking one account now").
@@ -79,7 +79,7 @@ Every panel stays mounted and the others are hidden, so a sign-in step, a rename
 A computer out of reach keeps its rows' items as the version it last came into reach with takes them (`DeviceSignIns.view`).
 The home drops a computer's version when its last connection closes, so it keeps that one in memory, as it keeps the rows.
 Each order checks reach first: an item pressed while the computer is away sends nothing and says it is out of reach, or for Check for new models that the check failed.
-The note to update Infinitary there shows only when that version lacks the item's change.
+The note to update HeyGM there shows only when that version lacks the item's change.
 A tab carries a `--warn` dot while a row there needs a sign-in, or its computer is out of reach, connecting or updating; its accessible name adds why, in the words the phone's Intelligence row uses ("1 account · 1 needs a sign-in", `accountsSummary`) or the away note (`computerTabWhy`, which reads each row as its group draws it, `groupRowView`).
 Settings opens on the first mate's computer's tab and keeps the pick while it stays open (`subscriptionsComputer` in the shell store).
 A card's landing on a row or Add account foot (`accountArrival`), a saved reset's use, a run-out card's saved resets, an account's allowance reader sheet and a host card naming `computer:<device id>` as its item, as a computer's setup card's Add a subscription does, show that computer's tab first, in the same render, so the group's own landing finds its row drawn.
@@ -93,18 +93,18 @@ An account-wide scope stays authoritative even when its headroom or runway is un
 When only narrower scopes exist, the row uses the lowest-headroom scope, giving unknown headroom precedence, and never adds the all-models check mark.
 Each scope includes all its own bounds, excludes extra usage, and warns of projected exhaustion only before the limiting window's reset.
 A reading that says what the provider does past the allowance adds one line under the meters, such as "Extra usage on · 12% of your monthly limit used · change it on claude.ai" or "Credits: 15 left · change it on chatgpt.com" (`creditsLine`, `docs/quota.md` "Credits past the allowance").
-An unknown fact, a row that is not a reading and a provider Infinitary reads no credits for say nothing.
+An unknown fact, a row that is not a reading and a provider HeyGM reads no credits for say nothing.
 A Codex reading that says the account holds saved resets adds one more line under the meters, such as "1 saved reset · use it on chatgpt.com" (`savedResetsLine`, `docs/quota.md` "Saved resets"); none held, or an unknown count, says nothing.
 A Claude or Codex row's menu holds "Keep going on credits", the account's switch (`docs/quota.md`, "Keep going on credits"), with "Only after every included allowance" under it; while the provider says its credits are off the item is dim and says so, such as "Extra usage is off on claude.ai".
 Its switch shows whether it is on, and while it is on the credits line ends "keeps going on credits" in place of where to change it, so the line stays one line.
 The item is reached like every menu item, by Tab to the row's menu and the arrows inside it; it is a setting chosen now and then, so it adds no command.
 While a saved reset applies now, a Codex row's menu also holds "Use a saved reset", with "Codex signs in and uses the one that expires first" under it (`savedResetItem`, `docs/codex-client.md`).
 Choosing it runs the use on the row: Codex's sign-in, when it needs one, shows its link and asks for the address the browser ended on under the row as a sign-in does; a refusal stays under the row, and the feed says what the use came to.
-On a computer that runs work's own account the item is dim, with a note to update Infinitary there first, until that computer lists the `use-saved-reset` change.
+On a computer that runs work's own account the item is dim, with a note to update HeyGM there first, until that computer lists the `use-saved-reset` change.
 It is reached the same way and is chosen rarely, so it adds no command either; a card's Use a saved reset opens this tab and starts it on the account's row.
 Every Codex row's menu also holds "Use saved resets on their own", the account's switch (`autoResetsItem`, `docs/quota.md` "Saved resets on their own"), with "Only when work waits and no account has room" under it.
 Turning it on while Codex is not signed in to the account shows Codex's sign-in under the row first, as Use a saved reset does, and uses nothing.
-On a computer that runs work's own account the item is dim, with a note to update Infinitary there first, until that computer lists the `auto-saved-resets` change; it is a setting chosen now and then, so it adds no command.
+On a computer that runs work's own account the item is dim, with a note to update HeyGM there first, until that computer lists the `auto-saved-resets` change; it is a setting chosen now and then, so it adds no command.
 An unknown runway has no verdict, while an already empty scope still reports empty now.
 `SubscriptionsTab.test.ts` owns verdict wording and boundaries; `tests/e2e/subscriptions-instruments.spec.ts` checks that the tab renders the scope projection from an isolated allowance snapshot.
 
@@ -154,10 +154,10 @@ Save sends only listed projects, so a project removed since the account named it
 Save is off until Selected names a project, and says so; Escape or Cancel closes it unsaved; an error the save met shows beside the buttons.
 A limited row shows a quiet mono tag, such as "2 projects", a Tab stop whose rest label names the projects (`docs/keyboard.md`, "Facts shown on rest").
 A Custom API connection, here or on a computer, has a Use on button beside its actions that opens the same picker.
-This Mac saves it with `inf:accounts:use-on`; a computer that runs work saves its own with the `inf:sign-ins:use-on` order (`account-use-on`), and a computer whose Infinitary predates it shows the item dimmed with "update Infinitary there first".
+This Mac saves it with `inf:accounts:use-on`; a computer that runs work saves its own with the `inf:sign-ins:use-on` order (`account-use-on`), and a computer whose HeyGM predates it shows the item dimmed with "update HeyGM there first".
 Add project appends the new project on the account’s own computer using `inf:sign-ins:allow-new-project`;
 without `project-setup-account-choices` on that computer,
-its box is dimmed with “Update Infinitary there first”,
+its box is dimmed with “Update HeyGM there first”,
 and while that computer is away,
 with “out of reach”.
 
@@ -216,11 +216,11 @@ That computer reads the address, fetches the model list, checks each model and s
 The key and headers go there once, and this Mac keeps no copy.
 A saved connection shows in the group with each model's status, Edit and Disconnect, and never offers the first mate's own model.
 Its checked models join the one Models board tagged with the computer, start not in use, and only a task on that computer routes to a placed one.
-While that computer runs an older Infinitary, the chip stays and reads "update Infinitary there first".
+While that computer runs an older HeyGM, the chip stays and reads "update HeyGM there first".
 In **Add account**, every desktop window offers **Install Claude Code** or **Install Codex CLI** for a missing client on the computer named by that group.
 A click starts a setup task, an operation that needs no model account, and runs the vendor’s own installer as that computer’s user without asking for administrator rights.
 The installer is fixed by the choice of client; the window sends no command, path or URL.
-The installer gets no input, and `CODEX_NON_INTERACTIVE=1` keeps Codex from asking to start on the terminal that launched Infinitary.
+The installer gets no input, and `CODEX_NON_INTERACTIVE=1` keeps Codex from asking to start on the terminal that launched HeyGM.
 A fresh client check and a new reading of the group follow installation; signing in is a separate choice.
 A first mate that restarts before it hears the result closes the setup task as failed, even for an install on another computer.
 It cannot resume the installer, and a new click checks for the client before running it again.
@@ -233,7 +233,7 @@ A browser sign-in whose link sends the browser back to the Mac it opens on (Code
 A computer older than `FORGE_SIGN_INS_SINCE` still ends a Claude sign-in with no login there as "Claude Code signs in on Mac mini itself", and the step says to log in there once.
 A Claude row shows the allowance that computer read with its own login, or, when macOS there would have to ask first, why it is not read there, with no Retry: that computer never asks on a screen nobody may be at (`docs/helper.md`, "Claude's allowance, never asking").
 A row's menu holds Prefer for crew work, Rename (not for Claude) and Pause, each saved on that computer (`docs/helper.md`, "Prefer, rename and pause, saved here"), and Disconnect, which signs that computer out, and the feed says so; Sign in again runs on that computer too.
-A computer whose Infinitary predates those orders shows the three dimmed, with a note to update it there first; its saved Custom API connections gain Pause and Resume beside Disconnect on the same terms.
+A computer whose HeyGM predates those orders shows the three dimmed, with a note to update it there first; its saved Custom API connections gain Pause and Resume beside Disconnect on the same terms.
 Refresh asks each computer to read its allowance now.
 For Claude, Disconnect signs the account's own folder there out, leaves that computer's terminal login, and the feed line says which (`docs/helper.md`, "Its own sign-ins").
 A card asking to sign in to an account there lands on its row and starts it there (`accountArrival`; "Landing on a row" in the design skill's `SignInOnAMac`), once the home publishes current `flows`.
@@ -257,11 +257,11 @@ See `custom-api.md`.
 ## Amazon Bedrock
 
 Add Amazon Bedrock under Add account with a named AWS profile already on this computer or a long-term Bedrock API key and an AWS region.
-Infinitary checks which Claude models that sign-in can use in the chosen region; AWS may bill those small requests.
+HeyGM checks which Claude models that sign-in can use in the chosen region; AWS may bill those small requests.
 The first mate and crew run them through the built-in agent, not through Claude Code.
 After the region the sign-in asks where requests go: straight to AWS, or the organization's own address.
-The person types the address; Infinitary reads the network class from every DNS answer of its name (this computer, a private network or the public internet, as a custom API's address is read) and shows the host and class with one button, Send requests there.
-The address and its class are saved beside the region (`INFINITARY_BEDROCK_ADDRESS`, `INFINITARY_BEDROCK_NETWORK`); a saved address without its class is no sign-in.
+The person types the address; HeyGM reads the network class from every DNS answer of its name (this computer, a private network or the public internet, as a custom API's address is read) and shows the host and class with one button, Send requests there.
+The address and its class are saved beside the region (`HEYGM_BEDROCK_ADDRESS`, `HEYGM_BEDROCK_NETWORK`); a saved address without its class is no sign-in.
 Each new connection resolves the name again and connects only to answers in the approved class, over HTTP/1.1, with no redirect and no proxy; plain http is only for an address on this computer.
 Nothing around the app moves a request: proxy variables, AWS endpoint variables and a profile's `endpoint_url` are never read.
 Every Bedrock connection, to AWS's own address too, checks certificates against this computer's trusted list (`src/core/trustedRoots.ts`, the one Claude's usage reporting uses), and a sign-in says a certificate this computer does not trust apart from an address it cannot reach.
@@ -270,4 +270,4 @@ When Claude Code's settings turn Bedrock on (`CLAUDE_CODE_USE_BEDROCK`), from th
 Signing in again answers every step from what was saved but the key; when the address's name now reads as another network class, the approval step shows the new class for the person to approve.
 The account's row says sent through and the address's host.
 Connect separately on each computer that runs work.
-The account is billed by use and shows this month's estimate from Infinitary's own usage record, not an AWS bill (`docs/usage.md`, "A pay-per-use account's month"); with a spending budget it also shows the budget's meter and what it spent of the budget (`docs/quota.md`, "A spending budget").
+The account is billed by use and shows this month's estimate from HeyGM's own usage record, not an AWS bill (`docs/usage.md`, "A pay-per-use account's month"); with a spending budget it also shows the budget's meter and what it spent of the budget (`docs/quota.md`, "A spending budget").

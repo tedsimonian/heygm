@@ -23,7 +23,7 @@ import { readMicAccess } from "../voice/micAccess";
 const HOLD_MS = 250;
 
 /**
- * Calls from the overlay. Nothing here opens Infinitary's window or a
+ * Calls from the overlay. Nothing here opens HeyGM's window or a
  * question of macOS, which would take the keys over the game: with no live
  * voice model picked the line says a model is picked in the window, and on
  * a Mac whose microphone macOS has not asked about, that the first call is
@@ -44,7 +44,7 @@ export async function callFromOverlay(): Promise<void> {
  */
 export function startOverlayCall(): () => void {
   const { getState: get } = useShellStore;
-  const api = window.infinitary;
+  const api = window.heygm;
   void api.voice
     .callShown()
     .then(({ shown }) => useShellStore.setState({ callsShown: shown }))
@@ -86,7 +86,7 @@ function nameCardToHolder(): () => void {
     const card = shownCard();
     if (card === named) return;
     named = card;
-    void window.infinitary.voice.askCall({ kind: "card", cardId: card }).catch(() => {});
+    void window.heygm.voice.askCall({ kind: "card", cardId: card }).catch(() => {});
   };
   const stopShell = useShellStore.subscribe(look);
   const stopShared = useSharedCall.subscribe(look);
@@ -127,7 +127,7 @@ function followCallKey(): () => void {
   window.addEventListener("keydown", down, true);
   window.addEventListener("keyup", up);
   window.addEventListener("blur", elsewhere);
-  const stopTaken = window.infinitary.keyboard.onTaken(elsewhere);
+  const stopTaken = window.heygm.keyboard.onTaken(elsewhere);
   return () => {
     callKey.drop();
     window.removeEventListener("keydown", down, true);

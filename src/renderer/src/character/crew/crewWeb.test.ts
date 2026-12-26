@@ -45,7 +45,7 @@ function taskId(next: () => number): string {
 }
 
 /** Real fleets lean on one or two projects; the rest are small. */
-const PROJECT_NAMES = ["infinitary", "website", "docs-site", "phone", "android", "billing", "lab"];
+const PROJECT_NAMES = ["heygm", "website", "docs-site", "phone", "android", "billing", "lab"];
 
 /**
  * A roster as a massive fleet's board names it: one to seven projects of

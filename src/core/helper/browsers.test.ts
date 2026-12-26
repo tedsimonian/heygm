@@ -22,7 +22,7 @@ afterEach(() => {
 
 /** A computer's browsers as `startConversations` opens them; no page opens and no command runs here. */
 async function computerBrowsers(folders: string, heldTasks: () => readonly string[]) {
-  const dir = scratchDir("infinitary-computer-browsers-");
+  const dir = scratchDir("heygm-computer-browsers-");
   const browsers = await ComputerBrowsers.open({
     host: {
       open: async () => {
@@ -55,7 +55,7 @@ async function computerBrowsers(folders: string, heldTasks: () => readonly strin
 // 8 GB one runs two and refuses the third in words.
 describe("a work computer's own browser limit", () => {
   it("refuses an open past what its memory holds", async () => {
-    const dir = scratchDir("infinitary-work-size-");
+    const dir = scratchDir("heygm-work-size-");
     const computer = await ComputerBrowsers.open({
       host: { open: async (input) => new FakePage(input) },
       spawner: {
@@ -90,7 +90,7 @@ describe("a work computer's own browser limit", () => {
 // that runs its task restarts, so the home must hear that page then.
 describe('a work computer after its restart (docs/task-browser.md, "After a restart")', () => {
   it("tells the home the page kept with a task it holds, though no browser spoke since the restart", async () => {
-    const folders = scratchDir("infinitary-held-tasks-");
+    const folders = scratchDir("heygm-held-tasks-");
     // What the quit before the restart kept with the task.
     keptPagesIn((task) => join(folders, task)).write("t1", {
       fact: {
@@ -127,7 +127,7 @@ describe('a work computer after its restart (docs/task-browser.md, "After a rest
 // ComputerBrowsers answers a real PlacedBrowsers, with stand-in pages there.
 describe('a work computer\'s kept page and outage, heard at the home (docs/task-browser.md, "On another computer")', () => {
   it("reopens the page after that computer restarts, and tells the home of the outage under one name", async () => {
-    const folders = scratchDir("infinitary-work-computer-");
+    const folders = scratchDir("heygm-work-computer-");
     const pages: FakePage[] = [];
     const told: { task: string; unanswered: PageUnanswered }[] = [];
     let computer: ComputerBrowsers | undefined;
@@ -154,7 +154,7 @@ describe('a work computer\'s kept page and outage, heard at the home (docs/task-
       log: () => {},
     });
     const start = async () => {
-      const dir = scratchDir("infinitary-work-run-");
+      const dir = scratchDir("heygm-work-run-");
       computer = await ComputerBrowsers.open({
         host: {
           open: async (input) => {
@@ -229,8 +229,8 @@ describe('a work computer\'s kept page and outage, heard at the home (docs/task-
 // there wakes it from the home, which alone reaches the crewmate's lane.
 describe('a work computer\'s browser stop, heard at the home (docs/task-browser.md, "What a crewmate has")', () => {
   async function refusedThere(homeChanges: string[], taskNowOn = "work") {
-    const folders = scratchDir("infinitary-work-limit-");
-    const dir = scratchDir("infinitary-work-limit-run-");
+    const folders = scratchDir("heygm-work-limit-");
+    const dir = scratchDir("heygm-work-limit-run-");
     const woken: { task: string; free: BrowserSlotFree }[] = [];
     const sent: string[] = [];
     const home = new PlacedBrowsers({
@@ -323,8 +323,8 @@ describe("a work computer's browser under the home's policy key (docs/task-brows
     homeKeyFile?: string,
     homeDevice = "grant-1",
   ) {
-    const folders = scratchDir("infinitary-work-engine-");
-    const dir = scratchDir("infinitary-work-engine-run-");
+    const folders = scratchDir("heygm-work-engine-");
+    const dir = scratchDir("heygm-work-engine-run-");
     const placed = new PlacedBrowsers({
       devices: {
         ask: async () => undefined,
@@ -423,7 +423,7 @@ describe("a work computer's browser under the home's policy key (docs/task-brows
   });
 
   it("keeps the home's last answer across a restart before the home is heard again", async () => {
-    const file = join(scratchDir("infinitary-work-engine-kept-"), "home-browser-engine.json");
+    const file = join(scratchDir("heygm-work-engine-kept-"), "home-browser-engine.json");
     const before = await computerThere({ changes: NEWER, key: false, answers: true }, false, file);
     expect(await before.open()).toBeUndefined();
     const after = await computerThere({ changes: null, key: true, answers: false }, false, file);
@@ -431,7 +431,7 @@ describe("a work computer's browser under the home's policy key (docs/task-brows
   });
 
   it("keeps an older home's lack of the key across a restart before it is heard again", async () => {
-    const file = join(scratchDir("infinitary-work-engine-kept-"), "home-browser-engine.json");
+    const file = join(scratchDir("heygm-work-engine-kept-"), "home-browser-engine.json");
     const before = await computerThere({ changes: [], key: true, answers: true }, false, file);
     expect(await before.open()).toBeUndefined();
     const after = await computerThere({ changes: null, key: true, answers: false }, false, file);
@@ -439,7 +439,7 @@ describe("a work computer's browser under the home's policy key (docs/task-brows
   });
 
   it("counts another home's saved answer as never heard after the computer joins a new home", async () => {
-    const file = join(scratchDir("infinitary-work-engine-kept-"), "home-browser-engine.json");
+    const file = join(scratchDir("heygm-work-engine-kept-"), "home-browser-engine.json");
     const before = await computerThere(
       { changes: NEWER, key: false, answers: true },
       false,
@@ -477,7 +477,7 @@ describe("a work computer's browser under its own and its home's browser rules (
   const RULES = ["managed-browser-engine", "home-browser-rules"];
 
   async function computerThere(home: Home, own: EffectivePolicy, homeKeyFile?: string) {
-    const dir = scratchDir("infinitary-work-rules-");
+    const dir = scratchDir("heygm-work-rules-");
     const placed = new PlacedBrowsers({
       devices: {
         ask: async () => undefined,
@@ -596,7 +596,7 @@ describe("a work computer's browser under its own and its home's browser rules (
   });
 
   it("keeps the home's last answer across a restart before the home is heard again", async () => {
-    const file = join(scratchDir("infinitary-work-rules-kept-"), "home-browser-engine.json");
+    const file = join(scratchDir("heygm-work-rules-kept-"), "home-browser-engine.json");
     const blocking = { ...NO_POLICY, browserBlockedUrls: ["example.com/billing"] };
     const before = await computerThere(
       { changes: RULES, effective: blocking, answers: true },

@@ -2,7 +2,7 @@
  * What `pnpm dev`'s starter and the app it starts tell each other
  * (docs/alpha.md, "Updates from source"). The starter (`scripts/dev.ts`)
  * runs electron-vite as its child and names a private folder of its own in
- * `INFINITARY_DEV_STARTER`. It writes `session.json` there before each
+ * `HEYGM_DEV_STARTER`. It writes `session.json` there before each
  * start: the copy it runs, the commit, whether tracked files are edited,
  * the lockfile's digest and how the last update it ran ended. The app
  * marks `started` once its main process runs, and an update it was asked
@@ -17,7 +17,7 @@ import { join } from "node:path";
 import { z } from "zod";
 
 /** The environment variable that names the starter's folder; the app reads it through `settingFrom`. */
-export const DEV_STARTER_VARIABLE = "INFINITARY_DEV_STARTER";
+export const DEV_STARTER_VARIABLE = "HEYGM_DEV_STARTER";
 /** `DEV_STARTER_VARIABLE` without its prefix, as `settingFrom` takes it. */
 export const DEV_STARTER_SETTING = "DEV_STARTER";
 

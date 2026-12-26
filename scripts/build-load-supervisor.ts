@@ -49,7 +49,7 @@ export function buildLoadSupervisor(): void {
   // Windows has no fork or process groups: a heavy run there runs its program
   // in a Windows job of its own with no supervisor (docs/heavy-runs.md, "On Windows").
   if (process.platform === "win32") return;
-  buildNative("scripts/load-supervisor.c", "infinitary-load-supervisor", process.platform === "darwin");
+  buildNative("scripts/load-supervisor.c", "heygm-load-supervisor", process.platform === "darwin");
 }
 
 /**
@@ -59,7 +59,7 @@ export function buildLoadSupervisor(): void {
  */
 export function buildFseventsdRestartHelper(): void {
   if (process.platform !== "darwin") return;
-  buildNative("scripts/fseventsd-restart.c", "infinitary-fseventsd-restart", true);
+  buildNative("scripts/fseventsd-restart.c", "heygm-fseventsd-restart", true);
 }
 
 /**
@@ -68,7 +68,7 @@ export function buildFseventsdRestartHelper(): void {
  */
 export function buildFolderWatchHelper(): void {
   if (process.platform !== "darwin") return;
-  buildNative("scripts/folder-watch.c", "infinitary-folder-watch", true, ["CoreServices"]);
+  buildNative("scripts/folder-watch.c", "heygm-folder-watch", true, ["CoreServices"]);
 }
 
 function buildNative(

@@ -2,10 +2,10 @@ import { z } from "zod";
 import * as m from "./i18n/messages.generated.ts";
 
 /**
- * Why a protected run failed, from a closed list Infinitary works out itself
+ * Why a protected run failed, from a closed list HeyGM works out itself
  * (docs/secrets.md, "Why a run failed"): the system refused to start it
  * (`not-started`, with its error code), a signal ended it, or its error output held a
- * string only Infinitary knows - its own task command's no-channel lines, a
+ * string only HeyGM knows - its own task command's no-channel lines, a
  * missing file beside the run's private copy, a file argument's read-only
  * copy with exit 126, or the private copy itself. Never output text.
  */

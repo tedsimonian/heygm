@@ -24,30 +24,28 @@ const OFF = '{"disableRemoteAccess":true}';
 test("a managed startup keeps the local window and refuses remote commands and transports", async () => {
   const folder = scratchDir("remote-startup-policy-");
   writeFileSync(join(folder, "managed-policy.json"), OFF);
-  const app = await launchApp({ env: { INFINITARY_MANAGED_POLICY_DIR: folder } });
+  const app = await launchApp({ env: { HEYGM_MANAGED_POLICY_DIR: folder } });
   const other = await launchApp({}).catch(async (error: unknown) => {
     await app.close();
     throw error;
   });
   try {
     const { page, userDataDir, homeDir, connectionPort } = app;
-    expect(await page.evaluate(() => window.infinitary.app.healthcheck())).toMatchObject({
+    expect(await page.evaluate(() => window.heygm.app.healthcheck())).toMatchObject({
       ok: true,
     });
     expect(await answersAt(connectionPort)).toBe(false);
     expect(existsSync(appPathsFor(userDataDir).phoneDoorDir)).toBe(false);
-    const { link } = await other.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const { link } = await other.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
     for (const request of [
-      () => page.evaluate((text) => window.infinitary.devices.join(text), link),
-      () => page.evaluate(() => window.infinitary.devices.setLocalTailscale(true)),
-      () => page.evaluate(() => window.infinitary.devices.setTailscale(true)),
+      () => page.evaluate((text) => window.heygm.devices.join(text), link),
+      () => page.evaluate(() => window.heygm.devices.setLocalTailscale(true)),
+      () => page.evaluate(() => window.heygm.devices.setTailscale(true)),
     ])
       await expect(request()).rejects.toThrow(REMOTE_ACCESS_DISABLED);
     const env = {
       ...hermeticEnv({ userDataDir, homeDir, loopbackPort: String(connectionPort) }),
-      INFINITARY_MANAGED_POLICY_DIR: folder,
+      HEYGM_MANAGED_POLICY_DIR: folder,
     };
     for (const args of [["link"], ["work", "join", link], ["work", "run"]]) {
       const result = promisify(execFile)(
@@ -71,16 +69,16 @@ test("a managed startup keeps the local window and refuses remote commands and t
 });
 
 // The approved enterprise controls plan (docs/devices.md): closing remote
-// access while Infinitary runs suspends listed peers, not the local window.
+// access while HeyGM runs suspends listed peers, not the local window.
 test("the organization suspends a paired computer and its controls until the policy lifts", async () => {
   const folder = scratchDir("remote-access-policy-");
   const file = join(folder, "managed-policy.json");
-  const app = await launchApp({ env: { INFINITARY_MANAGED_POLICY_DIR: folder } });
+  const app = await launchApp({ env: { HEYGM_MANAGED_POLICY_DIR: folder } });
   const peers: Awaited<ReturnType<typeof connectClient>>[] = [];
   try {
     const { page } = app;
     const phoneDoor = appPathsFor(app.userDataDir).phoneDoorDir;
-    const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const { link } = await page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
     const device = await claimLink(link, {
       kind: "mac",
       name: "Studio Mac",
@@ -108,12 +106,12 @@ test("the organization suspends a paired computer and its controls until the pol
     await expect(page.locator("[data-device-add]")).toHaveCount(0);
     expect(await peer.closed).toBe(1006);
     expect(existsSync(phoneDoor)).toBe(false);
-    expect(await page.evaluate(() => window.infinitary.app.healthcheck())).toMatchObject({
+    expect(await page.evaluate(() => window.heygm.app.healthcheck())).toMatchObject({
       ok: true,
     });
-    await expect(
-      page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" })),
-    ).rejects.toThrow(REMOTE_ACCESS_DISABLED);
+    await expect(page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }))).rejects.toThrow(
+      REMOTE_ACCESS_DISABLED,
+    );
     await atRest(notice);
     await notice.scrollIntoViewIfNeeded();
     await expect(notice).toBeInViewport({ ratio: 1 });

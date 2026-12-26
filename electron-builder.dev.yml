@@ -2,14 +2,14 @@
 # directly. A distinct appId and productName keeps local bundles from
 # colliding with the installed cask app in macOS LaunchServices.
 extends: ./electron-builder.yml
-appId: com.getinfinitary.infinitary.dev
-productName: Infinitary Dev
+appId: com.heygm.heygm.dev
+productName: HeyGM Dev
 # Stamps the bundle's own package.json as the dev flavor, so the local app
-# keeps its state in <appData>/infinitary-dev like `pnpm dev` does and
-# never opens the installed release's <appData>/infinitary
+# keeps its state in <appData>/heygm-dev like `pnpm dev` does and
+# never opens the installed release's <appData>/heygm
 # (src/shared/userDataFolders.ts, src/main/userDataDir.ts).
 extraMetadata:
-  infinitaryBuildFlavor: dev
+  heygmBuildFlavor: dev
 mac:
   # The electron fuses are flipped after Electron's own linker signature, so
   # the binary must be re-signed or Apple Silicon SIGKILLs it at exec. That
@@ -28,4 +28,4 @@ mac:
   sign: ./scripts/sign-local-mac.mjs
   hardenedRuntime: false
   extendInfo:
-    CFBundleDisplayName: Infinitary Dev
+    CFBundleDisplayName: HeyGM Dev

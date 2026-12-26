@@ -12,7 +12,7 @@ import { EARLIER_DELETED_NOTES } from "@shared/savedOutsideData";
  *
  * Words read before the fence existed carry no mark. A conversation still
  * shows the call that fetched them - the first mate's `use_integration`,
- * or a crewmate's `infinitary-integrations-axi call` - so the result of
+ * or a crewmate's `heygm-integrations-axi call` - so the result of
  * such a call goes whole (`LegacyCalls`), dated by its own line. One an
  * earlier pass cleaned stays as it is (`JsonLineScrub.cleaned`).
  */
@@ -63,7 +63,7 @@ const CLOSING = /\[\[\/([a-z][a-z0-9-]*) fence=([0-9a-f]{16})\]\]/g;
 const ANSWERED_CALL = /"(?:toolCallId|tool_use_id)"\s*:\s*("(?:[^"\\]|\\.)*")/g;
 
 /** The integrations command a crewmate calls an action through (`src/core/axi/integrationCommands.ts`). */
-const COMMAND_CALL = /infinitary-integrations-axi\s+call\s+(?:'([^']*)'|"([^"]*)"|([^\s'"]+))/g;
+const COMMAND_CALL = /heygm-integrations-axi\s+call\s+(?:'([^']*)'|"([^"]*)"|([^\s'"]+))/g;
 
 /** What one rewrite did: the text after it, and how many spans and results it replaced. */
 export type Scrubbed<T> = { value: T; replaced: number };
@@ -317,7 +317,7 @@ function replacedCopy(copy: unknown, note: string): unknown {
 export const NEWLINE = 0x0a;
 
 /** What every call that fetched words before the fence names. */
-const CALL_HINTS = ["use_integration", "infinitary-integrations-axi"];
+const CALL_HINTS = ["use_integration", "heygm-integrations-axi"];
 
 /**
  * Bytes of a saved record and the text that takes their place: a changed

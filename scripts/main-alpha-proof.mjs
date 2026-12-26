@@ -157,7 +157,7 @@ export function verifyMainEvidence(run, named, repository, source) {
 // was started by the team queue's after-merge signal, a repository_dispatch;
 // such a run still proves its own source.
 function checkMainRun(run, jobs, repository, source) {
-  if (run.path !== ".github/workflows/main.yml" || !["push", "repository_dispatch"].includes(run.event) ||
+  if (run.path !== ".github/upstream-workflows/main.yml" || !["push", "repository_dispatch"].includes(run.event) ||
       run.head_branch !== "main" || run.head_repository?.full_name !== repository ||
       run.repository?.full_name !== repository || run.head_sha !== source ||
       run.status !== "completed" || run.conclusion !== "success")
@@ -185,13 +185,13 @@ function checkMainRun(run, jobs, repository, source) {
 //
 // Main runs from before this project merged in batches of the person's own
 // name older batch runs, which are still read: the team queue's
-// (infinitary-queue.yml), whose batch checks ran under its `Batch checks`
+// (heygm-queue.yml), whose batch checks ran under its `Batch checks`
 // job and again under `Batch confirm`, the tree named by the last job of
 // either; and, before that queue, batch.yml, which named the tree in its
 // verdict job and called verify.yml as `sweep`.
 const COVERED = /^covered by batch (\d+)$/;
-const QUEUE_RUN = ".github/workflows/infinitary-queue.yml";
-const OLD_BATCH_RUN = ".github/workflows/batch.yml";
+const QUEUE_RUN = ".github/upstream-workflows/heygm-queue.yml";
+const OLD_BATCH_RUN = ".github/upstream-workflows/batch.yml";
 const BATCH_CHECKS = "Batch checks / ";
 const BATCH_CONFIRM = "Batch confirm / ";
 

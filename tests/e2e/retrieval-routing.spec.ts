@@ -34,7 +34,7 @@ import { runFromSearch } from "./windowKeys";
 test("a bounded explanation requests low, reads its source and stays an answer after restart", async () => {
   // The isolated account's real catalog entry is explicitly assigned low for this journey.
   const lookupModel = starterFor("xai", "medium");
-  const userDataDir = scratchDir("infinitary-retrieval-");
+  const userDataDir = scratchDir("heygm-retrieval-");
   const { repoDir } = seedRepo(userDataDir);
   writeFileSync(join(repoDir, "release-info.json"), `${RETRIEVAL_SOURCE}\n`);
   const git = (...args: string[]) =>
@@ -53,7 +53,7 @@ test("a bounded explanation requests low, reads its source and stays an answer a
     },
   );
 
-  const env = { INFINITARY_QUOTA_FIXTURE_DIR: fixtureDir };
+  const env = { HEYGM_QUOTA_FIXTURE_DIR: fixtureDir };
   const modelsJson = (port: number) => {
     const config = JSON.parse(mockModelsJson(port));
     config.providers.xai = {
@@ -111,14 +111,14 @@ test("a bounded explanation requests low, reads its source and stays an answer a
     env,
     modelsJson,
   });
-  const evidence = process.env.INFINITARY_RETRIEVAL_EVIDENCE;
+  const evidence = process.env.HEYGM_RETRIEVAL_EVIDENCE;
   try {
-    await launched.page.evaluate(() => window.infinitary.quota.refresh());
+    await launched.page.evaluate(() => window.heygm.quota.refresh());
     const input = promptInput(launched.page);
     await input.fill(RETRIEVAL_TASK_ASK);
     await input.press("Enter");
     await expect(shownCard(launched.page, RETRIEVAL_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
-    const board = await launched.page.evaluate(() => window.infinitary.tasks.board());
+    const board = await launched.page.evaluate(() => window.heygm.tasks.board());
     const task = board.tasks.find((row) => row.title === RETRIEVAL_TASK_TITLE);
     if (!task) throw new Error("Lookup task missing");
     const row = () => tasks.get(task.id);
@@ -135,10 +135,7 @@ test("a bounded explanation requests low, reads its source and stays an answer a
       bucket: "low",
       served: "low",
     });
-    const detail = await launched.page.evaluate(
-      (id) => window.infinitary.tasks.detail(id),
-      task.id,
-    );
+    const detail = await launched.page.evaluate((id) => window.heygm.tasks.detail(id), task.id);
     expect(detail).toMatchObject({
       deliverable: "answer",
       rigor: null,
@@ -225,7 +222,7 @@ test("a bounded explanation requests low, reads its source and stays an answer a
             tasks: tasks.list(),
             routing: db.prepare("SELECT * FROM routing_decisions").all(),
             slots: new SettingsStore(db).getModelSlots(),
-            quota: await launched.page.evaluate(() => window.infinitary.quota.models()),
+            quota: await launched.page.evaluate(() => window.heygm.quota.models()),
             requests: launched.mockProvider?.requestBodies().map((body) => JSON.parse(body)),
           },
           null,

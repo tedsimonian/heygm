@@ -104,7 +104,7 @@ describe("the first mate's computer's update, as a paired view sees it", () => {
       stops,
     });
     expect((await unknown.status()).problem).toMatch(
-      /^Infinitary konnte nicht feststellen, wie diese Kopie installiert wurde\./,
+      /^HeyGM konnte nicht feststellen, wie diese Kopie installiert wurde\./,
     );
   });
 
@@ -133,7 +133,7 @@ describe("the first mate's computer's update, as a paired view sees it", () => {
       app: {
         version: "0.7.2-alpha.577",
         packaged: true,
-        userDataDir: scratchDir("infinitary-home-update-unconfirmed-"),
+        userDataDir: scratchDir("heygm-home-update-unconfirmed-"),
         platform: "darwin",
       },
       macDriver: {
@@ -246,7 +246,7 @@ describe("checking and choosing the channel of the first mate's computer from a 
 // whose update asks for a password names the one line that ends that, and
 // once it stands its Update works from any app open elsewhere.
 describe("a Linux package's update, from a paired view", () => {
-  const LINE = "sudo /opt/infinitary/resources/updater/infinitary-allow-updates on";
+  const LINE = "sudo /opt/heygm/resources/updater/heygm-allow-updates on";
 
   it("names the one line while it asks for a password, then offers Update from here", async () => {
     const deb = updater(

@@ -108,7 +108,7 @@ export function shownCardArriving(): boolean {
  */
 async function placesNow(): Promise<CardPlaces | undefined> {
   try {
-    return await window.infinitary.cards.places();
+    return await window.heygm.cards.places();
   } catch {
     return undefined;
   }

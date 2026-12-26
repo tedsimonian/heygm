@@ -118,7 +118,7 @@ describe("files command: closed app and work roots", () => {
   it.each(MADE)(
     "checks every app spelling, work location and copy made %s first use",
     async (made) => {
-      const home = realpathSync(scratchDir("infinitary-closed-"));
+      const home = realpathSync(scratchDir("heygm-closed-"));
       const support = join(home, "Application Support");
       const apps = [
         ...Object.values(USER_DATA_FOLDERS)

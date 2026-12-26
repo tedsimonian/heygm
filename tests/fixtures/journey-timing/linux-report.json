@@ -285,7 +285,7 @@
                   "type": "skip",
                   "description": "needs macOS zip tools",
                   "location": {
-                    "file": "/home/runner/work/infinitary/infinitary/Application Support/firstmate/tests/e2e/devices.spec.ts",
+                    "file": "/home/runner/work/heygm/heygm/Application Support/firstmate/tests/e2e/devices.spec.ts",
                     "line": 937,
                     "column": 12
                   }
@@ -324,7 +324,7 @@
                   "type": "skip",
                   "description": "needs macOS zip tools",
                   "location": {
-                    "file": "/home/runner/work/infinitary/infinitary/Application Support/firstmate/tests/e2e/devices.spec.ts",
+                    "file": "/home/runner/work/heygm/heygm/Application Support/firstmate/tests/e2e/devices.spec.ts",
                     "line": 937,
                     "column": 12
                   }
@@ -624,7 +624,7 @@
                   "type": "skip",
                   "description": "needs macOS zip tools and isolated SSH",
                   "location": {
-                    "file": "/home/runner/work/infinitary/infinitary/Application Support/firstmate/tests/e2e/devices.spec.ts",
+                    "file": "/home/runner/work/heygm/heygm/Application Support/firstmate/tests/e2e/devices.spec.ts",
                     "line": 1921,
                     "column": 12
                   }
@@ -663,7 +663,7 @@
                   "type": "skip",
                   "description": "needs macOS zip tools and isolated SSH",
                   "location": {
-                    "file": "/home/runner/work/infinitary/infinitary/Application Support/firstmate/tests/e2e/devices.spec.ts",
+                    "file": "/home/runner/work/heygm/heygm/Application Support/firstmate/tests/e2e/devices.spec.ts",
                     "line": 1921,
                     "column": 12
                   }
@@ -702,7 +702,7 @@
                   "type": "skip",
                   "description": "needs macOS zip tools and isolated SSH",
                   "location": {
-                    "file": "/home/runner/work/infinitary/infinitary/Application Support/firstmate/tests/e2e/devices.spec.ts",
+                    "file": "/home/runner/work/heygm/heygm/Application Support/firstmate/tests/e2e/devices.spec.ts",
                     "line": 1921,
                     "column": 12
                   }

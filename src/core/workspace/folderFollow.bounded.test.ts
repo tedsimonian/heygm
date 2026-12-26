@@ -58,7 +58,7 @@ async function commit(dir: string, file: string, text: string): Promise<void> {
 
 /** A project in `<holder>/code/meter`, beside the folder the app keeps working copies in. */
 async function project(links: Links) {
-  const holder = scratchDir("infinitary-folder-follow-");
+  const holder = scratchDir("heygm-folder-follow-");
   const folder = join(holder, "code", "meter");
   const copies = join(holder, "worktrees");
   mkdirSync(folder, { recursive: true });

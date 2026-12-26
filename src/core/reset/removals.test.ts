@@ -21,20 +21,20 @@ import {
  */
 
 function dataDir(): string {
-  const dir = join(scratchDir("infinitary-reset-removals-"), "Infinitary");
+  const dir = join(scratchDir("heygm-reset-removals-"), "HeyGM");
   mkdirSync(dir);
   return dir;
 }
 
 function reset(at: number, names: string[]): ResetRemoval {
-  const home = loadOrCreateHomeIdentity(scratchDir("infinitary-reset-home-"));
+  const home = loadOrCreateHomeIdentity(scratchDir("heygm-reset-home-"));
   return {
     at,
     home: { key: home.key, cert: home.cert, pin: home.pin },
     computers: names.map((name) => ({
       id: `${name.toLowerCase().replace(/ /g, "-")}-id`,
       name,
-      keyPin: loadOrCreateHomeIdentity(scratchDir("infinitary-reset-computer-")).pin,
+      keyPin: loadOrCreateHomeIdentity(scratchDir("heygm-reset-computer-")).pin,
       told: 0,
     })),
   };

@@ -23,19 +23,19 @@ export function contentText(content: unknown): string {
 /**
  * The tool a call names, as the session's own tools name it when it is
  * one of them: the program may name an MCP tool with its server before it
- * (`infinitary/report`, `mcp_infinitary_report`). Any other call is named
+ * (`heygm/report`, `mcp_heygm_report`). Any other call is named
  * by its kind, in the Pi dialect's words where one matches (`bash`,
  * `read`, `edit`), so a crewmate's Activity reads it as it reads Pi's.
  */
 export function toolNameOf(update: Record<string, unknown>, own: ReadonlySet<string>): string {
   const title = typeof update.title === "string" ? update.title.trim() : "";
   const raw = isRecord(update.rawInput) ? update.rawInput : undefined;
-  // Longest first, so `mcp_infinitary_emit_card` is emit_card, never a shorter name it ends in.
+  // Longest first, so `mcp_heygm_emit_card` is emit_card, never a shorter name it ends in.
   const names = [...own].sort((a, b) => b.length - a.length);
   for (const candidate of [title, raw?.name, raw?.tool, raw?.toolName]) {
     if (typeof candidate !== "string") continue;
     if (own.has(candidate)) return candidate;
-    if (!/infinitary/i.test(candidate)) continue;
+    if (!/heygm/i.test(candidate)) continue;
     const named = names.find(
       (name) => /[/_:.]$/.test(candidate.slice(0, -name.length)) && candidate.endsWith(name),
     );
@@ -126,14 +126,14 @@ export function modelChoiceOf(response: unknown): ModelChoice {
 /**
  * Orchestrator models pair a planner and an executor that Antigravity's own
  * settings choose, with a thinking level of its own, none of which
- * Infinitary can choose or show (INF-9508, kept on the #982 plan).
+ * HeyGM can choose or show (INF-9508, kept on the #982 plan).
  */
 export function isOrchestratorModel(model: OfferedModel): boolean {
   return /orchestrator/i.test(model.id) || /orchestrator/i.test(model.name);
 }
 
 /**
- * Infinitary runs every model the program offers a sign-in, Claude's on a
+ * HeyGM runs every model the program offers a sign-in, Claude's on a
  * paid Google AI plan included, since agy 1.5.1 offers every model on the
  * account to every ACP client (#982). It leaves out Antigravity's
  * Orchestrator pairings (INF-9508).

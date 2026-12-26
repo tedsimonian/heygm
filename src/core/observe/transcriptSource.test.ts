@@ -18,7 +18,7 @@ afterEach(() => walks.mockClear());
 
 /** A Claude account's store beside other crewmates' sessions, and a worktree reached through a link. */
 function claudeStore() {
-  const root = scratchDir("infinitary-transcript-source-");
+  const root = scratchDir("heygm-transcript-source-");
   const worktree = join(root, "worktrees", "e4f169f6");
   mkdirSync(worktree, { recursive: true });
   const linked = join(root, "linked-worktree");

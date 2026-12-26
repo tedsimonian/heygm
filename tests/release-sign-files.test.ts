@@ -76,15 +76,7 @@ describe("what the release signs", () => {
     Buffer.from("cffaed", "hex"),
   ];
 
-  const stems = [
-    "Infinitary",
-    "icon",
-    "lib.so",
-    "\u4f60\u597d",
-    "a b (Renderer)",
-    ".hidden",
-    "feed",
-  ];
+  const stems = ["HeyGM", "icon", "lib.so", "\u4f60\u597d", "a b (Renderer)", ".hidden", "feed"];
   const endings = [
     "",
     ".png",
@@ -113,13 +105,13 @@ describe("what the release signs", () => {
 
   it(`signs every Mach-O file and bundle and none of the data among ${FILES} files`, () => {
     const random = seededRandom(SEED);
-    const folder = scratchDir("infinitary-release-sign-");
-    const bundle = join(folder, "Infinitary.app");
+    const folder = scratchDir("heygm-release-sign-");
+    const bundle = join(folder, "HeyGM.app");
     const contents = join(bundle, "Contents");
     const nested = [
       join(contents, "Frameworks/Electron Framework.framework"),
-      join(contents, "Frameworks/Infinitary Helper.app"),
-      join(contents, "Frameworks/Infinitary Helper (GPU).app"),
+      join(contents, "Frameworks/HeyGM Helper.app"),
+      join(contents, "Frameworks/HeyGM Helper (GPU).app"),
     ];
     const framework = nested[0] as string;
     const resourceFolders = [
@@ -181,8 +173,8 @@ describe("what the release signs", () => {
         env: {
           ...process.env,
           PATH: `${tools}${delimiter}${process.env.PATH}`,
-          INFINITARY_FAKE_CODESIGN_LOG: log,
-          INFINITARY_FAKE_VERIFY_COUNT: verified,
+          HEYGM_FAKE_CODESIGN_LOG: log,
+          HEYGM_FAKE_VERIFY_COUNT: verified,
         },
       },
     );
@@ -198,8 +190,8 @@ describe("what the release signs", () => {
   }, 10_000);
 
   it("never leaves out a program a link reaches outside the app", () => {
-    const folder = scratchDir("infinitary-release-sign-");
-    const app = join(folder, "Infinitary.app");
+    const folder = scratchDir("heygm-release-sign-");
+    const app = join(folder, "HeyGM.app");
     mkdirSync(join(app, "Contents/Resources"), { recursive: true });
     writeFileSync(join(folder, "outside"), universal);
     const link = join(app, "Contents/Resources/tool");

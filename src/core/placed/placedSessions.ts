@@ -152,7 +152,7 @@ export type PlacedSessionsOptions = {
   onThisMac?: (deviceId: string) => boolean;
   /**
    * Whether this Mac reaches a computer on the list with the captain's own
-   * SSH key: added by its address, and not one where Infinitary let only its
+   * SSH key: added by its address, and not one where HeyGM let only its
    * own key in.
    */
   reachedByCaptainKey?: (deviceId: string) => boolean;
@@ -636,7 +636,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   ): Promise<string> {
     if (statSync(file).size === 0 && !this.options.devices.takesCurrentWork(machine))
       throw new Error(
-        "Update Infinitary on the work computer before it can receive an empty attached file.",
+        "Update HeyGM on the work computer before it can receive an empty attached file.",
       );
     return sendSourceFile(
       this.options.devices,

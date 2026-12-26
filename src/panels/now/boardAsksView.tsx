@@ -1,11 +1,5 @@
-import type { PanelTaskRow } from "@infinitary/contracts";
-import {
-  focusWithRing,
-  useMinute,
-  waitChainWords,
-  waitRecordedTime,
-  waitStopsOf,
-} from "@infinitary/ui";
+import type { PanelTaskRow } from "@heygm/contracts";
+import { focusWithRing, useMinute, waitChainWords, waitRecordedTime, waitStopsOf } from "@heygm/ui";
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,

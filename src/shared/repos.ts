@@ -271,7 +271,7 @@ export const repoHostSchema = z
 export type RepoHost = z.infer<typeof repoHostSchema>;
 
 export const BATCH_HOST_REFUSAL =
-  "Batched pull requests need a host where Infinitary can open and merge a batch pull request, and this project's host has none it can use yet. Choose pull requests or a local merge.";
+  "Batched pull requests need a host where HeyGM can open and merge a batch pull request, and this project's host has none it can use yet. Choose pull requests or a local merge.";
 
 /**
  * Whether a project's host takes a batch pull request, so it may choose
@@ -473,7 +473,7 @@ export function noChecksSaid(name: string, change: NoChecksChange): Said {
 }
 
 /**
- * What a repository's own `.infinitary/settings.json` did to what applies:
+ * What a repository's own `.heygm/settings.json` did to what applies:
  * its settings at `commit` now apply, it now sets nothing so the app's saved
  * values apply again, or a change at `commit` waits for the captain's Apply.
  * `moved` is a waiting change whose settings stayed as they were while the
@@ -594,7 +594,7 @@ export const repoViewSchema = z.object({
    */
   batchesOffered: z.boolean().optional(),
   /**
-   * The settings its own `.infinitary/settings.json` sets, which `scope`,
+   * The settings its own `.heygm/settings.json` sets, which `scope`,
    * `rigor` and `noChecks` above already read, and a change to it waiting
    * for the captain's Apply (docs/project-files.md, "Settings"); absent
    * while the file sets nothing and nothing waits.

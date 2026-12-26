@@ -241,7 +241,7 @@ describe("the load command while a computer's System resource scheduler is off",
           grant: (taskId, tools) => {
             granted.push(tools);
             return {
-              env: { INFINITARY_AXI_KEY: `/channel/${taskId}.key` },
+              env: { HEYGM_AXI_KEY: `/channel/${taskId}.key` },
               path: ["/app/axi-bin"],
             };
           },
@@ -255,7 +255,7 @@ describe("the load command while a computer's System resource scheduler is off",
       expect(granted.at(-1)?.load).toBeDefined();
       // The bash tool takes this flag as its receipt's `stoppable` (`createEventBashTool`).
       expect(backgroundJobReceipt("30d411a0", undefined, spec?.load)).toBe(
-        "Still running as background job 30d411a0; you will receive the result when it exits. To stop it early, run `infinitary-load-axi cancel 30d411a0`.",
+        "Still running as background job 30d411a0; you will receive the result when it exits. To stop it early, run `heygm-load-axi cancel 30d411a0`.",
       );
     } finally {
       line.dispose();

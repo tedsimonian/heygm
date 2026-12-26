@@ -40,7 +40,7 @@ function schedulerWith(workspaces: string[]) {
   };
   const integrations = new IntegrationsService({
     bindings: [binding],
-    store: new IntegrationSettingsStore(scratchDir("infinitary-rule-accounts-")),
+    store: new IntegrationSettingsStore(scratchDir("heygm-rule-accounts-")),
   });
   const scheduler = new Scheduler({
     store: new ScheduleStore(openInMemoryDatabase()),

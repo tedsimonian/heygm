@@ -32,7 +32,7 @@ export async function computerName(platform: string = hostPlatform()): Promise<s
 
 /**
  * This Mac's own name for what it tells others: `computerName`, or for a
- * development run the one `INFINITARY_DEVICE_NAME` stands in (under either of
+ * development run the one `HEYGM_DEVICE_NAME` stands in (under either of
  * its names, `@shared/envSettings`), so two copies on one Mac read as two
  * Macs. An installed app never reads the variable.
  */

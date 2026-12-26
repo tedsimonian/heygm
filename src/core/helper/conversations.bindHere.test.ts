@@ -116,7 +116,7 @@ describe("binding Claude work on a computer that runs work", () => {
   // docs/helper.md: an older home that sends no project reads no Use on limit.
   it("picks a limited account that ranks first when an older home sends no project", async () => {
     const { ids, accounts } = await here([90, 20]);
-    accounts.vault.setUseOn(ids[0] as string, ["infinitary"]);
+    accounts.vault.setUseOn(ids[0] as string, ["heygm"]);
     const binding = await bindHere(
       { backend: "claude", accountId: "acct_removed_there" },
       accounts,
@@ -148,7 +148,7 @@ describe("binding Antigravity work on a computer that runs work", () => {
   it("refuses with the Use on wait when every Antigravity account there leaves the project out", async () => {
     const { accounts } = await antigravityHere(["acme-api"]);
     await expect(
-      bindHere({ backend: "antigravity", project: "infinitary" }, accounts),
+      bindHere({ backend: "antigravity", project: "heygm" }, accounts),
     ).rejects.toBeInstanceOf(UseOnLeftOut);
   });
 
@@ -192,7 +192,7 @@ describe("the shell groups of a computer's own run", () => {
 // INF-17742: earlier versions wrote every task's long command output to one
 // shared temporary folder, where a purge cannot tell whose it is.
 it("removes the command output earlier versions left in the temporary folder as its work starts", async () => {
-  const shared = join(tmpdir(), "infinitary-overflow");
+  const shared = join(tmpdir(), "heygm-overflow");
   mkdirSync(shared, { recursive: true });
   removeLater(shared);
   writeFileSync(join(shared, "job-output-30d411a0.txt"), "48 rivets");

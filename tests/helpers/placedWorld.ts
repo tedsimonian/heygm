@@ -462,7 +462,7 @@ export async function world(
     runsForAnotherFirstmate?: (deviceId: string) => boolean;
     /**
      * Its work starts in Firstmate 3000's folder, as a computer's does
-     * before its first update to Infinitary (`moveComputer`).
+     * before its first update to HeyGM (`moveComputer`).
      */
     inOlderFolder?: boolean;
     /**
@@ -547,7 +547,7 @@ export async function world(
      */
     pictures?: boolean;
     /**
-     * It runs Infinitary from its Ubuntu package, on this version, joined from
+     * It runs HeyGM from its Ubuntu package, on this version, joined from
      * another computer: its run takes the package install order with this
      * stand-in sudo, and this background starts it again once installed
      * (tests/helpers/ubuntuPackage.ts). `build` is the deb this Mac sends it.
@@ -561,7 +561,7 @@ export async function world(
     };
   } = {},
 ) {
-  const userData = scratchDir("infinitary-placed-home-");
+  const userData = scratchDir("heygm-placed-home-");
   let pairing: DevicePairing | undefined;
   const pairingNow = () => {
     pairing ??= new DevicePairing({
@@ -586,10 +586,10 @@ export async function world(
   await home.settled();
   // The application-data folder that holds both apps' folders, for a computer
   // whose work starts in Firstmate 3000's.
-  const appData = options.inOlderFolder ? scratchDir("infinitary-placed-app-data-") : undefined;
+  const appData = options.inOlderFolder ? scratchDir("heygm-placed-app-data-") : undefined;
   let dataDir = appData
     ? olderWorkFolder(appData)
-    : join(scratchDir("infinitary-placed-computer-"), "work");
+    : join(scratchDir("heygm-placed-computer-"), "work");
   mkdirSync(dataDir, { recursive: true, mode: 0o700 });
   const joined = await joinHome({
     text: link,
@@ -612,7 +612,7 @@ export async function world(
   let protocolVersion = options.protocolVersion;
   /** The contract changes the running computer's hello lists. */
   let changes = options.changes;
-  /** The version of Infinitary the running Ubuntu computer's hello names. */
+  /** The version of HeyGM the running Ubuntu computer's hello names. */
   let appVersion = options.ubuntu?.app;
   const ubuntu = options.ubuntu;
   /** Every binding the home asked the computer to resolve with its own sign-ins. */
@@ -844,7 +844,7 @@ export async function world(
   else await inReach();
   return {
     deviceId,
-    /** The computer's work folder now: Infinitary's once `moveComputer` moved it. */
+    /** The computer's work folder now: HeyGM's once `moveComputer` moved it. */
     get dataDir() {
       return dataDir;
     },
@@ -897,7 +897,7 @@ export async function world(
       protocolVersion?: string;
       /** The contract changes its new version lists. */
       changes?: readonly string[];
-      /** The version of Infinitary an Ubuntu computer's new run names. */
+      /** The version of HeyGM an Ubuntu computer's new run names. */
       appVersion?: string;
     }) => {
       if (updated?.protocolVersion) protocolVersion = updated.protocolVersion;
@@ -911,8 +911,8 @@ export async function world(
       await run?.stop();
     },
     /**
-     * The computer's first update to Infinitary: its work stops, the
-     * one-time move brings Firstmate 3000's folder into Infinitary's, and its
+     * The computer's first update to HeyGM: its work stops, the
+     * one-time move brings Firstmate 3000's folder into HeyGM's, and its
      * work runs again from there (docs/helper.md, "Under the other name"),
      * after `moved` runs on the work folder the move made.
      */
@@ -1078,7 +1078,7 @@ export async function commit(dir: string, message: string): Promise<string> {
  * whose workflow evidence answers one artifact.
  */
 export async function gitProject(format?: "sha256") {
-  const root = scratchDir("infinitary-placed-project-");
+  const root = scratchDir("heygm-placed-project-");
   const origin = join(root, "origin.git");
   const made = [
     "--quiet",

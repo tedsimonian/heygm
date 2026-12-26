@@ -13,9 +13,9 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 
 describe("a computer that runs work tells its home its policy", () => {
   it("on reaching the home, at once on a change, and again after the home restarts", async () => {
-    const policyDir = scratchDir("infinitary-helper-policy-");
+    const policyDir = scratchDir("heygm-helper-policy-");
     writeFileSync(join(policyDir, "managed-policy.json"), '{"disableBrowser": true}');
-    vi.stubEnv("INFINITARY_MANAGED_POLICY_DIR", policyDir);
+    vi.stubEnv("HEYGM_MANAGED_POLICY_DIR", policyDir);
     const world = await joined();
     const heard = () => world.policies().of(world.deviceId)?.effective ?? null;
 

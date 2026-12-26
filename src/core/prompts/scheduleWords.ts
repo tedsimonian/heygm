@@ -6,4 +6,4 @@
  * serves both, so they never drift.
  */
 export const SCHEDULE_SOONER =
-  "To hear sooner: on_event for an event an integration announces; on_event <integration>/answer_changed to watch a read, which the app makes every minute, waking you only when its answer changes; for what only a program on this computer sees, a crewmate's kept job running infinitary-axi note, heard on inbox/event_arrived.";
+  "To hear sooner: on_event for an event an integration announces; on_event <integration>/answer_changed to watch a read, which the app makes every minute, waking you only when its answer changes; for what only a program on this computer sees, a crewmate's kept job running heygm-axi note, heard on inbox/event_arrived.";

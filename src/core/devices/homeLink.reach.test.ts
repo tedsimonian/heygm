@@ -76,7 +76,7 @@ describe("a window's answer to your devices' check before a move", () => {
       },
     });
 
-    // A window on an Infinitary without the change reads not checked, and is sent nothing.
+    // A window on an HeyGM without the change reads not checked, and is sent nothing.
     const olderGrant = await at.join("Mac Studio");
     const older = follow(olderGrant, { changes: [WINDOW_ASKS] });
     older.link.start();

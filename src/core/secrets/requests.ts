@@ -71,7 +71,7 @@ export type UseCheckInput = Pick<Injection, "argv" | "env" | "cwd">;
  * Which check a run failed, as a typed fact (docs/secrets.md, "The crew's
  * pre-check"): a named secret the crew cannot use, the working folder, a
  * variable a recipient cannot receive a secret in, the program, the
- * interpreter its `#!` line names, one of Infinitary's own task commands
+ * interpreter its `#!` line names, one of HeyGM's own task commands
  * named as the program, its interpreter or a file argument (`task-command`),
  * protection that cannot answer now, or a run that would need the captain's
  * card on a computer where no allow can be carried out (`confirmation`,
@@ -876,7 +876,7 @@ function controlVariable(name: string): boolean {
     ].includes(name) ||
     name.startsWith("LD_") ||
     name.startsWith("DYLD_") ||
-    name.startsWith("INFINITARY_") ||
+    name.startsWith("HEYGM_") ||
     name.startsWith("FM3000_") // Firstmate 3000's launcher controls remain forbidden.
   );
 }

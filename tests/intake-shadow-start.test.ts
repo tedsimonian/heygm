@@ -16,7 +16,7 @@ import { ROLES } from "../scripts/intake/shadow/agent.mjs";
 import { loadYamlFile } from "./helpers/releaseWorkflows";
 
 type Step = { id?: string; if?: string; run?: string };
-const { jobs } = loadYamlFile(".github/workflows/intake-shadow.yml") as {
+const { jobs } = loadYamlFile(".github/upstream-workflows/intake-shadow.yml") as {
   jobs: Record<string, { steps: Step[] }>;
 };
 

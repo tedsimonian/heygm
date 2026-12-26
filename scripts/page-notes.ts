@@ -61,7 +61,7 @@ export function grownPages(root: string, base: string): string[] {
 }
 
 function main(): number {
-  if (process.env.GITHUB_HEAD_REF?.startsWith("infinitary-batch/")) {
+  if (process.env.GITHUB_HEAD_REF?.startsWith("heygm-batch/")) {
     console.log("page notes: a merge batch is not checked");
     return 0;
   }

@@ -40,12 +40,12 @@ const items = (query: string, given: SettingSearchFacts = facts()) =>
 afterEach(() => setCurrentLanguage("en"));
 
 // #385's plan, part 3: "inbox" finds the Inbox switch, which Settings titles
-// Infinitary command, with its section on a second line.
+// HeyGM command, with its section on a second line.
 it("finds a row by the extra words its title lacks, naming its section", () => {
   expect(settingSearchRows("inbox", facts())).toEqual([
     {
       setting: { section: "integrations", item: "inbox" },
-      label: "Infinitary command",
+      label: "HeyGM command",
       context: "Integrations",
       refusal: null,
     },
@@ -105,10 +105,8 @@ it("lists only the rows this kind of window draws", () => {
   for (const item of ["start-at-login", "show-in-dock", "your-panels"])
     expect(onAView).not.toContain(item);
   expect(onAView).toContain("notifications");
-  expect(onAView).not.toContain("reset-infinitary");
-  expect(items("", facts({ thisMac: { ...VIEW, homeResets: true } }))).toContain(
-    "reset-infinitary",
-  );
+  expect(onAView).not.toContain("reset-heygm");
+  expect(items("", facts({ thisMac: { ...VIEW, homeResets: true } }))).toContain("reset-heygm");
 
   expect(items("")).not.toContain("stop-command");
   expect(items("", facts({ thisMac: { ...HOME, byCommand: true } }))).toContain("stop-command");

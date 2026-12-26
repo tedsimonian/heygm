@@ -307,7 +307,7 @@ export function seedPhoneSettings(root: string, userData: string): void {
   mkdirSync(userData, { recursive: true });
   seedAccounts(userData, now);
   // Read once the computer's allowance reader starts, in place of every provider's own address.
-  process.env.INFINITARY_QUOTA_FIXTURE_DIR = seedAllowance(allowanceDir(root), now);
+  process.env.HEYGM_QUOTA_FIXTURE_DIR = seedAllowance(allowanceDir(root), now);
   seedWork(userData, now);
   seedOtherComputer(userData, now);
 }
@@ -489,8 +489,8 @@ async function seedPhoneProjectRunbooks(core: Core): Promise<void> {
   };
   const manifest = (id: string, name: string, description: string) =>
     JSON.stringify({ id, name, description, crew: { file: "crew.md" } });
-  const release = ".infinitary/runbooks/release";
-  const review = ".infinitary/runbooks/review";
+  const release = ".heygm/runbooks/release";
+  const review = ".heygm/runbooks/review";
   const added = commit({
     [`${release}/runbook.json`]: manifest("release", "Release", "How a website release goes out."),
     [`${release}/crew.md`]: "Tag each release from main.\n",

@@ -94,7 +94,7 @@ function closeStub(stub: StubEndpoint): Promise<void> {
 // Made per launch, never at module load: Playwright's runner loads this file
 // too, and a directory made there outlives every worker's cleanup.
 const clients = () => ({
-  INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")),
+  HEYGM_CLAUDE_CLI: writeMockClaudeClient(scratchDir("heygm-claude-stub-")),
 });
 
 function launchWithStub(stub: StubEndpoint, options: LaunchOptions = {}): Promise<LaunchedApp> {
@@ -103,8 +103,8 @@ function launchWithStub(stub: StubEndpoint, options: LaunchOptions = {}): Promis
     ...options,
     env: {
       ...clients(),
-      INFINITARY_UMAMI_HOST: stub.url,
-      INFINITARY_UMAMI_WEBSITE_ID: "e2e-site",
+      HEYGM_UMAMI_HOST: stub.url,
+      HEYGM_UMAMI_WEBSITE_ID: "e2e-site",
       ...options.env,
     },
   });
@@ -198,16 +198,16 @@ function notice(page: Page) {
 }
 
 async function sharingView(page: Page) {
-  return page.evaluate(() => window.infinitary.settings.getSharing());
+  return page.evaluate(() => window.heygm.settings.getSharing());
 }
 
 /** The version this install reports: every body it sends carries it. */
 async function appVersionOf(page: Page): Promise<string> {
-  return (await page.evaluate(() => window.infinitary.app.healthcheck())).version;
+  return (await page.evaluate(() => window.heygm.app.healthcheck())).version;
 }
 
 async function send(page: Page, text: string): Promise<void> {
-  await page.evaluate((turn) => window.infinitary.conversation.send(turn), text);
+  await page.evaluate((turn) => window.heygm.conversation.send(turn), text);
 }
 
 /**
@@ -217,7 +217,7 @@ async function send(page: Page, text: string): Promise<void> {
  * read here comes after every event the app recorded before it.
  */
 async function sharingPreview(page: Page) {
-  return page.evaluate(() => window.infinitary.settings.sharingPreview());
+  return page.evaluate(() => window.heygm.settings.sharingPreview());
 }
 const TURN_MS = 45_000;
 

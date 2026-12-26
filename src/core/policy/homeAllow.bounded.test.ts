@@ -9,7 +9,7 @@ it("a terminal allow grants only the named waiting controller and only to a read
   for (const caller of ["person", "crew", "unreadable"])
     for (const count of [1, 2])
       for (const named of ["", "Studio", "Other"]) {
-        const folder = scratchDir("infinitary-allow-");
+        const folder = scratchDir("heygm-allow-");
         const yes = createLocalYes({ folder, required: () => true, computer: () => "Office" });
         const door = new LocalYesDoorServer({
           folder,

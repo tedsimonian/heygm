@@ -307,7 +307,7 @@ describe("a Claude crewmate's shell on Windows", () => {
       jobs: { lead: (_pid, started) => started },
     });
     const shells = (group: number) => groups.of(group);
-    // The shell started infinitary-load-axi run; Git Bash's exec made its
+    // The shell started heygm-load-axi run; Git Bash's exec made its
     // wrapper 16020 a program with no parent, the line made it lead a job of
     // its own inside the shell's, and its payload 16100 runs in that job.
     const RUN = 16020;

@@ -1,6 +1,6 @@
 # Rules from a project's own files
 
-Adds the optional `source` and `pending` fields to an automation rule (`inf:automation:list`, `inf:automation:save`, `inf:automation:state`): the repository and files that declare a rule from a project's `.infinitary` folder with the commit whose text it runs, and a change to those files that waits for the captain's Apply.
+Adds the optional `source` and `pending` fields to an automation rule (`inf:automation:list`, `inf:automation:save`, `inf:automation:state`): the repository and files that declare a rule from a project's `.heygm` folder with the commit whose text it runs, and a change to those files that waits for the captain's Apply.
 Adds the optional `files` field to the automation list: faults in each repository's project files at the commit last read.
 Adds the optional `sourceCommit` field to an automation run (`inf:automation:history`).
 Adds the request `inf:automation:apply`, which applies a file rule's waiting change at the commit the view showed and answers the rule, or null once the change removed it.

@@ -17,7 +17,7 @@ import { githubScript, loadYamlFile } from "./helpers/releaseWorkflows";
  */
 
 type Step = { name?: string; with?: { script?: string } };
-const linuxPackages = loadYamlFile(".github/workflows/linux-packages.yml") as {
+const linuxPackages = loadYamlFile(".github/upstream-workflows/linux-packages.yml") as {
   jobs: { "build-arm64": { steps: Step[] } };
 };
 const wait = linuxPackages.jobs["build-arm64"].steps.find(

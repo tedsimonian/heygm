@@ -1,9 +1,9 @@
 ---
-title: O que é o Infinitary
-description: O Infinitary é o seu próprio estúdio de IA, um app para computador em que um imediato e uma tripulação de tripulantes de IA fazem o trabalho no seu próprio computador.
+title: O que é o HeyGM
+description: O HeyGM é o seu próprio estúdio de IA, um app para computador em que um imediato e uma tripulação de tripulantes de IA fazem o trabalho no seu próprio computador.
 ---
 
-O Infinitary é o seu próprio estúdio de IA.
+O HeyGM é o seu próprio estúdio de IA.
 É um app para computador, para macOS, Linux e Windows.
 Você conversa com um imediato, e uma tripulação de tripulantes de IA faz o trabalho.
 
@@ -20,20 +20,20 @@ Sua tripulação traz só o que você precisa saber, para que a decisão seja su
 
 ## Seu {#your-own}
 
-O Infinitary roda no seu computador, com as assinaturas de IA que você já tem.
+O HeyGM roda no seu computador, com as assinaturas de IA que você já tem.
 
 - **Seu computador.**
   O imediato, a tripulação e seus projetos ficam no seu computador.
   O trabalho acontece em cópias de trabalho dos seus próprios projetos.
 - **Suas assinaturas.**
-  O Infinitary funciona com as assinaturas que você já tem.
+  O HeyGM funciona com as assinaturas que você já tem.
   Sem créditos e sem medição: a conta do seu provedor é a sua conta de modelos.
 - **Seu registro.**
   Cada tarefa deixa um registro: o que você pediu, o que mudou, as evidências e o que você decidiu.
 
 ## Próximos passos {#next}
 
-- [Instalar o Infinitary](/pt-br/install/)
+- [Instalar o HeyGM](/pt-br/install/)
 - [Primeira abertura](/pt-br/first-launch/)
 - [Sua primeira tarefa](/pt-br/your-first-task/)
 - [O que você pode pedir](/pt-br/what-you-can-ask-for/)

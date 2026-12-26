@@ -22,7 +22,7 @@ function contactWith(
   tasks: TaskService,
   listed: { task: string; closed: boolean; accountId?: string }[],
 ) {
-  const paths = appPathsFor("/nowhere/infinitary-placed-roster");
+  const paths = appPathsFor("/nowhere/heygm-placed-roster");
   const devices = new WorkDevices();
   let contact: (heard: { deviceId: string; contact: "in-reach" | "gone" }) => void = () => {};
   const asked: string[] = [];

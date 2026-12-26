@@ -12,7 +12,7 @@ function row(id: string, activity: TaskView["activity"]): TaskView {
   return {
     id,
     key: `INF-${id}`,
-    projectId: "infinitary",
+    projectId: "heygm",
     parentId: null,
     kind: "work",
     title: "Fix the reply row",

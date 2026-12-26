@@ -8,10 +8,10 @@ import { hostPlatform } from "../platform";
 import { installerDirs, isExecutable, lookupThroughLoginShell, programFiles } from "../userBin";
 
 /**
- * The Codex CLI the person installed (docs/codex-client.md). Infinitary
+ * The Codex CLI the person installed (docs/codex-client.md). HeyGM
  * ships none: Codex is a large program the person keeps up to date
  * themselves, as the Claude client is (docs/claude-client.md). It is looked
- * for at `INFINITARY_CODEX_CLI` when it is set, else on the host search
+ * for at `HEYGM_CODEX_CLI` when it is set, else on the host search
  * path, then in the installers' usual folders, then through the login
  * shell, and its `--version` is read each time, since the person may
  * update it between two uses.
@@ -66,7 +66,7 @@ export function findCodex(env: NodeJS.ProcessEnv, platform: string): string | un
 export async function checkCodexCli(reach: CodexCliReach = {}): Promise<CodexCliCheck> {
   const env = reach.env ?? hostEnv();
   const platform = reach.platform ?? hostPlatform();
-  // An explicit INFINITARY_CODEX_CLI wins outright, and a missing one is no
+  // An explicit HEYGM_CODEX_CLI wins outright, and a missing one is no
   // Codex, never a fallback: a test points it at a stand-in, so the
   // person's real Codex is never started by one.
   const override = settingFrom(env, "CODEX_CLI")?.trim();

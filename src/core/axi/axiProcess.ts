@@ -1,5 +1,5 @@
 import { FEEDBACK_COMMAND } from "@shared/feedback";
-import { INBOX_COMMAND, INFINITARY_COMMAND } from "../integrations/commandWords";
+import { HEYGM_COMMAND, INBOX_COMMAND } from "../integrations/commandWords";
 import { type AppToolOp, appToolAxi } from "./appToolCommands";
 import { isAppToolCommand } from "./appToolRegistry";
 import { withAppToolWords } from "./appToolWords";
@@ -24,7 +24,7 @@ import { type StopsOp, stopsAxi } from "./stopCommands";
 
 /**
  * The command process's entry (docs/axi-commands.md, "The channel"): one
- * process for one `infinitary-<tool>-axi` command, started by the app when the
+ * process for one `heygm-<tool>-axi` command, started by the app when the
  * task's channel accepted it. axi-sdk-js writes `process.exitCode` and
  * reads `process.argv`, so its dispatcher runs here, in a process of its
  * own, and never in the app's.
@@ -91,15 +91,15 @@ const TOOLS: Record<
   string,
   (version: string, connect: () => Promise<Connection>, cwd: string) => TaskAxiCli<Connection>
 > = {
-  "infinitary-browser-axi": browserAxi as never,
-  "infinitary-integrations-axi": integrationsAxi as never,
-  "infinitary-secrets-axi": secretsAxi as never,
-  [INFINITARY_COMMAND]: captainAxi as never,
+  "heygm-browser-axi": browserAxi as never,
+  "heygm-integrations-axi": integrationsAxi as never,
+  "heygm-secrets-axi": secretsAxi as never,
+  [HEYGM_COMMAND]: captainAxi as never,
   // The old name, until the captain retires it: the same command, with a notice.
   [INBOX_COMMAND]: captainAxi as never,
-  "infinitary-load-axi": loadAxi as never,
-  "infinitary-files-axi": filesAxi as never,
-  "infinitary-stops-axi": stopsAxi as never,
+  "heygm-load-axi": loadAxi as never,
+  "heygm-files-axi": filesAxi as never,
+  "heygm-stops-axi": stopsAxi as never,
   [FEEDBACK_COMMAND]: feedbackAxi as never,
 };
 

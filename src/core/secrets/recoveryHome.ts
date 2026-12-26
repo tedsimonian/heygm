@@ -10,7 +10,7 @@ const headSchema = z.strictObject({
   digest: z.string().regex(/^[0-9a-f]{64}$/),
 });
 const envelopeSchema = z.strictObject({
-  format: z.literal("infinitary-secrets-home/1"),
+  format: z.literal("heygm-secrets-home/1"),
   generation: z.uuid(),
   root: z.string().refine((text) => {
     const bytes = Buffer.from(text, "base64");
@@ -52,7 +52,7 @@ function layout(bytes: Buffer): Layout | undefined {
   }
 }
 const copySchema = envelopeSchema.omit({ head: true, generation: true }).extend({
-  format: z.literal("infinitary-secrets-copy/1"),
+  format: z.literal("heygm-secrets-copy/1"),
   generation: z.uuid().optional(),
 });
 
@@ -62,7 +62,7 @@ export function keyringCopy(bytes: Buffer): Buffer | undefined {
   if (!found) return undefined;
   const root = found.kind === "legacy" ? found.root.toString("base64") : found.envelope.root;
   const generation = found.kind === "recovered" ? found.envelope.generation : undefined;
-  return Buffer.from(canonical({ format: "infinitary-secrets-copy/1", generation, root }));
+  return Buffer.from(canonical({ format: "heygm-secrets-copy/1", generation, root }));
 }
 
 /** A crash after selecting the seal can leave the original item in the keyring. */
@@ -307,7 +307,7 @@ export function commitSecretHome(
       let value: unknown;
       try {
         value = {
-          format: "infinitary-secrets-home/1",
+          format: "heygm-secrets-home/1",
           generation,
           root: root.toString("base64"),
           head: JSON.parse(head.toString("utf8")),

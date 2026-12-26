@@ -10,10 +10,10 @@ The home owns its local line and each work computer owns its own line.
 
 ## Asking and running
 
-The task's `infinitary-load-axi` command uses the existing task command channel ([AXI commands](axi-commands.md)).
+The task's `heygm-load-axi` command uses the existing task command channel ([AXI commands](axi-commands.md)).
 A bare invocation reads only that task's declared runs, with each run's command and folder ("Cancelling a run").
-`infinitary-load-axi run --processors <number> --memory-mib <number> -- <program> [arguments]` declares positive processor equivalents and memory in MiB, then waits for admission.
-The launcher runs `resources/axi-bin/infinitary-load-run` in `/bin/bash` where there is one and otherwise in the bash on the search path, as on NixOS, and answers `NO_BASH` without starting anything when there is none.
+`heygm-load-axi run --processors <number> --memory-mib <number> -- <program> [arguments]` declares positive processor equivalents and memory in MiB, then waits for admission.
+The launcher runs `resources/axi-bin/heygm-load-run` in `/bin/bash` where there is one and otherwise in the bash on the search path, as on NixOS, and answers `NO_BASH` without starting anything when there is none.
 The bare listing reads commands and folders through that wrapper in the same bash, and with no bash it answers with the app's listing alone, without commands and folders.
 The launcher starts its waiting child in a native process group before asking, and the app verifies that group's live process identity.
 Bash's job control moves that child into its group from both sides of the fork, and on macOS the child's side can lose the race and print `child setpgid (N to N): Operation not permitted` though the group was made (INF-10643).
@@ -88,7 +88,7 @@ Its wrapper's next verified claim brings it back into the line where it was, and
 A hold whose wrapper may have been told to start never lapses: one a claim answered running, and one restored running after a restart, which a lost reply may have reached.
 The lapse is in memory only, so after a restart a lapsed hold is an ordinary waiting run.
 
-A nested wrapper carries `INFINITARY_LOAD_HOLD` and reuses the outer declaration only when the app verifies the same task and process group.
+A nested wrapper carries `HEYGM_LOAD_HOLD` and reuses the outer declaration only when the app verifies the same task and process group.
 A nested demand larger than the outer declaration refuses before starting its program, naming both declarations and the processors and MiB the outer run must declare at least.
 A command that takes its own place in the line, as some projects' checks do, therefore rides any outer declaration around it, so the wrapper starts one its project lists at once, with no hold ("A listed command").
 A disconnected or revoked command cannot start a new program; a living, already admitted group keeps its memory growth reservation and any unconfirmed processor startup charge.
@@ -141,7 +141,7 @@ So on Windows a run that outlived the update to this version cannot be cancelled
 
 ## A listed command
 
-A project lists the commands that take their own place in the line in its `.infinitary/settings.json`, as `ownPlaceCommands`: each the program and its leading arguments, such as `pnpm check:changed` ([Project files](project-files.md), "Settings").
+A project lists the commands that take their own place in the line in its `.heygm/settings.json`, as `ownPlaceCommands`: each the program and its leading arguments, such as `pnpm check:changed` ([Project files](project-files.md), "Settings").
 Before the wrapper starts its waiting child, it asks the app with the hidden `own` verb, which the app answers itself, with no command process, as it answers claims.
 The app reads the settings file at the top of the working copy around the wrapper's folder, the nearest folder holding `.git`, as checked out there, since the listed commands are that checkout's own scripts; no file, a faulty one, or no working copy lists none.
 Each listed command comes back as its words joined by single spaces, and the wrapper compares them with the leading words of its program and arguments in its own shell, so the program still never crosses the task channel.
@@ -196,7 +196,7 @@ The first mate's card for it says the same count, and its press answers the ques
 Turning it on is immediate: the runs already going count against the room, and the next claim waits its turn as before.
 Neither ever stops, pauses or re-queues a running run.
 A crewmate is served the line's instruction (`CREWMATE_LOAD_LINE`) and the load wrapper's words in the secrets line only where the switch is on, read when its conversation starts; the load command stays in every shell, so a background job keeps its cancel line, and its bare help says when that computer's scheduler is off.
-A work computer whose Infinitary does not read the switch (`load-scheduler.md`) keeps its line on, so while its switch reads off the home grants its tasks no load command.
+A work computer whose HeyGM does not read the switch (`load-scheduler.md`) keeps its line on, so while its switch reads off the home grants its tasks no load command.
 
 The update that brought the switch turned it off on every computer whose line held nothing then, and kept it on, recorded as set, on one that held a run (the captain's pick, "Off at the update, except a computer whose line holds runs then").
 The first mate's computer decides its own at its first open of that version from its saved holds and restart places (`LoadLine.holdsRun`), and each work computer's from that computer's first answer to the updated home's load order, which says `holds` when that line holds a run or a restart place.
@@ -368,7 +368,7 @@ A volume's first folder that vanishes, moves or stops answering has its volume's
 On a Mac, the floor pause below reads through the same reader, and a scan and a warning reading at the same moment share one reading.
 A volume is filling when both the five-minute and one-minute rates would fill it within two hours and at least 1 GiB disappeared in five minutes.
 A volume under 20 GiB is low even when it is steady.
-A development or end-to-end run can stand in every volume's free space with `INFINITARY_DISK_FREE_GIB`, which every journey sets to 200 (`docs/e2e-contracts.md`); a packaged build always reads its disks.
+A development or end-to-end run can stand in every volume's free space with `HEYGM_DISK_FREE_GIB`, which every journey sets to 200 (`docs/e2e-contracts.md`); a packaged build always reads its disks.
 A missing reading is unknown, not clear.
 Rate and diagnosis history follow the mounted filesystem when a different work folder supplies its reading; an undelivered warning keeps its original cleanup location.
 While filling or low and falling, the computer compares open regular files every 30 seconds and uses the same process owners as the memory reading.
@@ -412,7 +412,7 @@ The file’s allocated growth over that window must also be fast enough to use t
 Its length is the largest any program holding it reports, and which programs hold it may change between readings.
 Every program holding the file open to write must be the same open task’s throughout; a writer that is no task’s, or another task’s, clears the file’s history.
 The pause takes each running writer of the file that started no other running writer of it, walking the process table’s parents.
-Through `infinitary-load-axi` with the output redirected into a log, the wrapper’s shell, its supervisor and the payload’s shell hold the log too, but only the program below them, such as a follower relaying the log into itself, is paused.
+Through `heygm-load-axi` with the output redirected into a log, the wrapper’s shell, its supervisor and the payload’s shell hold the log too, but only the program below them, such as a follower relaying the log into itself, is paused.
 The computer rereads the file’s holders before the pause and pauses nothing when a writer is missing from the process table, or a chosen writer is unnamed, stopped, reborn, the app or one of its parents, or a protected root itself.
 A protected root, a Claude client, an Antigravity crewmate’s program or a page start’s shell, is never paused, but the commands it runs are paused like any task program.
 An ambiguous inode, incomplete writer scan, steady tight disk, brief burst or unowned writer does not qualify.
@@ -627,7 +627,7 @@ On Linux, when memory and swap run out, the kernel's out-of-memory killer stops 
 
 ## Cancelling a run
 
-`infinitary-load-axi cancel <id>` stops one of the task's own runs, waiting or running, by the id the bare command lists.
+`heygm-load-axi cancel <id>` stops one of the task's own runs, waiting or running, by the id the bare command lists.
 The app finds the hold only among the asking task's runs: a hold of another task answers exactly as one that does not exist, so a task can never stop, or learn of, another task's run.
 A run whose group was never shown to be the task's is refused, with no signal sent and its hold left as it was ("Whose group it is").
 It reads the process table first and never signals a group whose leader carries another birth stamp than the saved one, a reused process number; a group whose leader has ended but whose other processes live on still takes the signals, since its number cannot have been reused while the group exists, and a group that already ended just leaves the line.
@@ -713,7 +713,7 @@ A computer without that field ignores it, and a move off it waits for its waitin
 
 A waiting run that leaves for a move keeps its place until the move ends, however long the move takes (INF-15034).
 The line names it among its ended runs with `place`, the part of its passing window it had used if it was first in line (`load-moved-places.md`), and the home keeps that place on the task's record in `line_places`, beside the run's join time, as it keeps every ended run ("A run that ended").
-When the move ends, the home marks each place due on the computer where the task now runs: the one it moved to once the move lands, or the one it left when the move failed before or after crossing, was cancelled, or ended because Infinitary stopped while the work crossed.
+When the move ends, the home marks each place due on the computer where the task now runs: the one it moved to once the move lands, or the one it left when the move failed before or after crossing, was cancelled, or ended because HeyGM stopped while the work crossed.
 The home's own line takes its due places on its next pass; a computer that runs work takes them from the `places` field of the `inf:computer:load` order, which the home sends at once, and answers their ids in `placed`, after which the home removes them from the record.
 A line that is given a place keeps it for `MOVED_PLACE_MS` (30 minutes): the task's next claim with the same processors and memory rejoins ahead of every run that joined after the first join, its wait counted from that join, and its passing window goes on where it stopped.
 A claim of that task and size already waiting behind that join, one that came before its place, moves ahead at once.

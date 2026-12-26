@@ -25,22 +25,22 @@ export function useWorkComputers(): DeviceSignIns[] | null {
   useEffect(() => {
     let live = true;
     let shown = false;
-    void window.infinitary.devices
+    void window.heygm.devices
       .shown()
       .then(({ shown: offered }) => {
         if (!live || !offered) return;
         shown = true;
-        void window.infinitary.devices.signIns().then((next) => live && setComputers(next));
-        void window.infinitary.devices
+        void window.heygm.devices.signIns().then((next) => live && setComputers(next));
+        void window.heygm.devices
           .list()
           .then((next) => live && setNoWork(noWorkOf(next)))
           .catch(() => {});
       })
       .catch(() => {});
-    const off = window.infinitary.devices.onSignIns((next) => {
+    const off = window.heygm.devices.onSignIns((next) => {
       if (shown) setComputers(next);
     });
-    const offDevices = window.infinitary.devices.onDevices((next) => setNoWork(noWorkOf(next)));
+    const offDevices = window.heygm.devices.onDevices((next) => setNoWork(noWorkOf(next)));
     return () => {
       live = false;
       off();

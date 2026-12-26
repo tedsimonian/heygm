@@ -23,7 +23,7 @@ export type HoursEndFacts = {
   automatic: boolean;
   /** The captain kept it in its computer's line there (`WorkShape.line_kept`). */
   kept: boolean;
-  /** Infinitary may move it to another computer now (no `moveBlocker`); this rules out only the move, never the pause. */
+  /** HeyGM may move it to another computer now (no `moveBlocker`); this rules out only the move, never the pause. */
   movable: boolean;
   /** Its computer is outside its own work hours, and no Start now keeps the task there. */
   closed: boolean;
@@ -63,7 +63,7 @@ export type HoursEndHost = {
   inReach(computerId: string | null, taskId: string): boolean;
   /** Its place follows Automatic: no computer named by the captain for it, its parent or its project, and no move the captain asked. */
   automatic(record: TaskRecord): boolean;
-  /** Infinitary may move it now (no `moveBlocker`). */
+  /** HeyGM may move it now (no `moveBlocker`). */
   movable(record: TaskRecord): boolean;
   /** The captain kept it in the line of the computer it runs on. */
   kept(record: TaskRecord): boolean;

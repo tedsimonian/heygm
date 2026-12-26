@@ -9,7 +9,7 @@ import { commitSchema } from "./workIdentity";
  */
 
 /** The command in every crewmate's shell (docs/axi-commands.md, "The files command"). */
-export const FILES_COMMAND = "infinitary-files-axi";
+export const FILES_COMMAND = "heygm-files-axi";
 
 /** One piece of a file the home reads from another computer, as the other copies read theirs. */
 export const FILE_PIECE_BYTES = 4 * 1024 * 1024;
@@ -94,7 +94,7 @@ export const folderBundleSchema = z.object({
 export type FolderBundle = z.infer<typeof folderBundleSchema>;
 
 /** The ref a folder's bundle carries its changed files on, made only in the bundle. */
-export const FOLDER_WORKTREE_REF = "refs/infinitary/folder-worktree";
+export const FOLDER_WORKTREE_REF = "refs/heygm/folder-worktree";
 
 /**
  * The orders a home asks a computer that runs work for one of its files,

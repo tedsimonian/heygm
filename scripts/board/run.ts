@@ -18,7 +18,7 @@ if (!existsSync(join("out", "main", "index.js"))) {
   console.error("The scoreboard launches the built app: run `pnpm build` first.");
   process.exit(1);
 }
-const dir = mkdtempSync(join(tmpdir(), "infinitary-board-"));
+const dir = mkdtempSync(join(tmpdir(), "heygm-board-"));
 const out = join(dir, "board.json");
 try {
   const run = spawnSync(
@@ -31,7 +31,7 @@ try {
     ],
     {
       stdio: ["ignore", process.stderr, process.stderr],
-      env: { ...process.env, INFINITARY_BOARD_OUT: out },
+      env: { ...process.env, HEYGM_BOARD_OUT: out },
     },
   );
   if (run.status !== 0 || !existsSync(out)) {

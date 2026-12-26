@@ -1,6 +1,6 @@
 # Linux packages
 
-Infinitary is packaged for Linux on x64 and arm64 as one package for each supported system and an AppImage for every other Linux (captain's install answer on FI3-1432: "per-system packages plus AppImage"; widened to ARM64 on INF-9050).
+HeyGM is packaged for Linux on x64 and arm64 as one package for each supported system and an AppImage for every other Linux (captain's install answer on FI3-1432: "per-system packages plus AppImage"; widened to ARM64 on INF-9050).
 This page is how the packages are made and checked.
 Every alpha and stable publishes them at the configured public destination beside the Mac ZIP and disk image, with their checksums, and installed Linux apps update from them (`docs/alpha.md` "Builds by system and chip" and "Updates on Linux").
 
@@ -11,22 +11,22 @@ For x64, the packages are:
 
 | System | Package | Made by |
 | --- | --- | --- |
-| Ubuntu 24.04 and 26.04 | `infinitary-<version>-linux-amd64.deb` | electron-builder |
-| Fedora and openSUSE | `infinitary-<version>-linux-x86_64.rpm` | electron-builder |
-| Arch and Omarchy | `infinitary-bin`, or `infinitary-alpha-bin` for an alpha | `packaging/linux/aur/PKGBUILD.in` |
-| NixOS | `infinitary`, or `infinitary-alpha` for an alpha | `packaging/linux/nix/package.nix.in` |
-| Any other Linux | `infinitary-<version>-linux-x86_64.AppImage` | electron-builder |
+| Ubuntu 24.04 and 26.04 | `heygm-<version>-linux-amd64.deb` | electron-builder |
+| Fedora and openSUSE | `heygm-<version>-linux-x86_64.rpm` | electron-builder |
+| Arch and Omarchy | `heygm-bin`, or `heygm-alpha-bin` for an alpha | `packaging/linux/aur/PKGBUILD.in` |
+| NixOS | `heygm`, or `heygm-alpha` for an alpha | `packaging/linux/nix/package.nix.in` |
+| Any other Linux | `heygm-<version>-linux-x86_64.AppImage` | electron-builder |
 
-For arm64, electron-builder builds `infinitary-<version>-linux-arm64.deb`, `infinitary-<version>-linux-aarch64.rpm` and `infinitary-<version>-linux-arm64.AppImage` (using electron-builder's static AppImage runtime `toolsets.appimage=1.0.3`, since its legacy FUSE 2 arm64 runtime links against unversioned `libz.so`), and `scripts/linux-recipes.ts` renders the Arch (`aarch64`) and Nix (`aarch64-linux`) recipes from the arm64 Ubuntu package.
+For arm64, electron-builder builds `heygm-<version>-linux-arm64.deb`, `heygm-<version>-linux-aarch64.rpm` and `heygm-<version>-linux-arm64.AppImage` (using electron-builder's static AppImage runtime `toolsets.appimage=1.0.3`, since its legacy FUSE 2 arm64 runtime links against unversioned `libz.so`), and `scripts/linux-recipes.ts` renders the Arch (`aarch64`) and Nix (`aarch64-linux`) recipes from the arm64 Ubuntu package.
 The Fedora package also serves openSUSE, so each of its requirements names a package or capability both systems provide: where their names differ it lists both, such as `(mesa-libgbm or libgbm1)` for GBM, which openSUSE ships as `libgbm1`.
 The package carries no signature, so openSUSE's zypper installs it from a file only with `--allow-unsigned-rpm`, which the app's own update passes (`src/core/update/rootInstall.ts`) and the install page tells a person to type.
 Every alpha and stable release publishes the arm64 Ubuntu package, Fedora package, AppImage, Arch recipe and Nix package beside the x64 files and lists them under `linux` → `arm64` in the builds file, so installed arm64 copies update inside the app or from their update notice.
 
-The app installs to `/opt/infinitary` with the command `infinitary`.
-Every package names Infinitary's website, `https://getinfinitary.com/`, as its homepage: the Ubuntu package's `Homepage` and the Fedora package's `URL` come from `extraMetadata.homepage` in `electron-builder.linux.yml`, since electron-builder otherwise names the source repository instead of the website, and the Arch recipe's `url` and the Nix package's `meta.homepage` are in their templates.
+The app installs to `/opt/heygm` with the command `heygm`.
+Every package names HeyGM's website, `https://heygm.invalid/`, as its homepage: the Ubuntu package's `Homepage` and the Fedora package's `URL` come from `extraMetadata.homepage` in `electron-builder.linux.yml`, since electron-builder otherwise names the source repository instead of the website, and the Arch recipe's `url` and the Nix package's `meta.homepage` are in their templates.
 Each package names itself in the app's resources folder, `resources/package-type` (`deb`, `rpm`, `arch` or `nix`), which the update notice reads to know how this installation updates; the deb and rpm get theirs from `packaging/linux/package-type/` through electron-builder's `fpm` option, and the AppImage is told by its runtime instead.
-The install folder takes the package's name rather than the app's because Chromium splits a sandbox-helper path that holds a space; people read "Infinitary" in the desktop entry.
-The desktop entry's icon, `infinitary`, is one picture for each application size the hicolor icon theme's index lists, 16 to 512 pixels, from `packaging/build/linux-icons/`, which electron-builder installs as `/usr/share/icons/hicolor/<size>x<size>/apps/infinitary.png`.
+The install folder takes the package's name rather than the app's because Chromium splits a sandbox-helper path that holds a space; people read "HeyGM" in the desktop entry.
+The desktop entry's icon, `heygm`, is one picture for each application size the hicolor icon theme's index lists, 16 to 512 pixels, from `packaging/build/linux-icons/`, which electron-builder installs as `/usr/share/icons/hicolor/<size>x<size>/apps/heygm.png`.
 A desktop looks for an icon only in the size folders that index lists, and none lists 1024x1024, so a lone 1024-pixel picture leaves the dock and search with a generic icon (issue #1169).
 `scripts/render-app-linux-icons.mjs` makes the set from `packaging/build/icon.png`, and `tests/app-icon.test.ts` holds what electron-builder resolves from `linux.icon` to those sizes and to the app's own picture.
 Each package carries only Linux's own speech library and koffi's Linux addon, unpacked from the archive.
@@ -39,43 +39,43 @@ Its client, node-gyp, gives each of the server's IPv4 addresses a quarter of a s
 
 ## The old program path
 
-Infinitary's packages take the place of `firstmate-3000`, the package of Firstmate 3000, the app's earlier name.
+HeyGM's packages take the place of `firstmate-3000`, the package of Firstmate 3000, the app's earlier name.
 The Ubuntu and Fedora packages each replace, conflict with and provide `firstmate-3000`, through electron-builder's `fpm` option in `electron-builder.linux.yml`: the Ubuntu package's `Replaces`, `Conflicts` and `Provides`, and the Fedora package's `Obsoletes`, `Conflicts` and `Provides`.
-So apt or dnf, given the Infinitary package where `firstmate-3000` is installed, takes that package away and installs this one, as an older app does with an update it offers (`src/core/update/linuxInstall.ts`).
+So apt or dnf, given the HeyGM package where `firstmate-3000` is installed, takes that package away and installs this one, as an older app does with an update it offers (`src/core/update/linuxInstall.ts`).
 Firstmate 3000's package put its program at `/opt/firstmate-3000/firstmate-3000` and its command at `/usr/bin/firstmate-3000`, and an older app starts again from the program it ran from once it installs an update.
-So the install script leaves both paths as links to `/opt/infinitary/infinitary`: an older app that installed this package starts Infinitary, and so does what an older app set up to start at login or in the background.
+So the install script leaves both paths as links to `/opt/heygm/heygm`: an older app that installed this package starts HeyGM, and so does what an older app set up to start at login or in the background.
 The install script is electron-builder's own with this step and the ones below added, and its command link and sandbox helper test changed (`packaging/linux/scripts/after-install.tpl`); this step leaves a path alone while it still leads to a program elsewhere.
 On Ubuntu dpkg runs it once the replaced package is gone, but on Fedora rpm runs it before it takes the replaced package away, which deletes both paths, so the Fedora package makes the links again in `%posttrans`, once its whole transaction is done (`packaging/linux/scripts/rpm-posttrans.sh`).
-The removal script (`packaging/linux/scripts/after-remove.tpl`) takes the links away on a removal alone, never on an upgrade, and only while they still lead into `/opt/infinitary`.
+The removal script (`packaging/linux/scripts/after-remove.tpl`) takes the links away on a removal alone, never on an upgrade, and only while they still lead into `/opt/heygm`.
 `scripts/check-linux-package.sh` checks that both paths lead to the installed program after each Ubuntu and Fedora install.
 No check installs a package over Firstmate 3000's yet: each installs on a clean system ("The checks").
 
 ## Your own command
 
-Each package puts the person's own command on everyone's search path, so a script runs `infinitary-axi` by its short name (`docs/axi-commands.md`, "Infinitary from your terminal"), and its old name `infinitary-inbox-axi` until the captain retires it.
-The Ubuntu and Fedora install script links `/usr/bin/infinitary-axi` and `/usr/bin/infinitary-inbox-axi` to the same names in `/opt/infinitary/resources/axi-bin`, leaving a path alone while it holds something not of this package's, and the removal script takes each link away on a removal alone while it still leads into `/opt/infinitary`.
-The Arch package owns the same links, and the Nix package links them in its `bin` to the commands in its `lib/infinitary/resources/axi-bin`.
-Settings reads the `/usr/bin/infinitary-axi` link as linked; the Nix link is on the person's path but Settings does not look for it, so it offers the full path.
+Each package puts the person's own command on everyone's search path, so a script runs `heygm-axi` by its short name (`docs/axi-commands.md`, "HeyGM from your terminal"), and its old name `heygm-inbox-axi` until the captain retires it.
+The Ubuntu and Fedora install script links `/usr/bin/heygm-axi` and `/usr/bin/heygm-inbox-axi` to the same names in `/opt/heygm/resources/axi-bin`, leaving a path alone while it holds something not of this package's, and the removal script takes each link away on a removal alone while it still leads into `/opt/heygm`.
+The Arch package owns the same links, and the Nix package links them in its `bin` to the commands in its `lib/heygm/resources/axi-bin`.
+Settings reads the `/usr/bin/heygm-axi` link as linked; the Nix link is on the person's path but Settings does not look for it, so it offers the full path.
 
 ## Arch, Omarchy and NixOS
 
 The Arch recipe and the Nix package install each chip's Ubuntu package (x64 or arm64), so the two systems run the same bytes as Ubuntu.
 `node scripts/linux-recipes.ts render --version <version> --deb <file> --out <dir>` fills their templates with the version, the Ubuntu package's name, its download address and its checksum.
-The address comes from `packaging/release-source.json` and the version's `releases/v<version>/` directory on `downloads.getinfinitary.com`, independently of Homebrew (`docs/alpha.md`).
+The address comes from `packaging/release-source.json` and the version's `releases/v<version>/` directory on `downloads.heygm.invalid`, independently of Homebrew (`docs/alpha.md`).
 Before storage is configured, release publication selects `RECIPE_HOST=tap` so the recipes and newly installed copies still use the public tap's downloads.
 An alpha's Arch version swaps its hyphen for an underscore, as Arch versions take none, and the stable and alpha packages conflict, so only one is installed.
 Each recipe takes its channel's package names, the version's own by default, and a release renders alpha's for a stable version too, for when stable is handed to alpha.
 Each writes `resources/update-channel.json` with its channel and version beside the app, so its update notice follows its own channel.
-Each Arch package provides `infinitary` and `firstmate-3000`, conflicts with `infinitary`, `firstmate-3000` and the other channel's package, and replaces `firstmate-3000` and its own channel's Firstmate 3000 package, `firstmate-3000-bin` or `firstmate-3000-alpha-bin`.
-Firstmate 3000's Arch packages provided `firstmate-3000`, so pacman asks to remove the installed one when the Infinitary package is installed; `replaces` acts only on a repository's upgrade, and these recipes install from a file.
+Each Arch package provides `heygm` and `firstmate-3000`, conflicts with `heygm`, `firstmate-3000` and the other channel's package, and replaces `firstmate-3000` and its own channel's Firstmate 3000 package, `firstmate-3000-bin` or `firstmate-3000-alpha-bin`.
+Firstmate 3000's Arch packages provided `firstmate-3000`, so pacman asks to remove the installed one when the HeyGM package is installed; `replaces` acts only on a repository's upgrade, and these recipes install from a file.
 The Arch package also owns links at the old program path, `/opt/firstmate-3000/firstmate-3000` and `/usr/bin/firstmate-3000`, to its program ("The old program path").
-The Nix package's main program is `infinitary`, and its `bin` links `firstmate-3000` to it.
-NixOS has no `/bin/bash`, so a crewmate's commands (`posixBash` in `src/core/jobs/jobManager.ts`) and `infinitary-load-axi run` (`resources/axi-bin/infinitary-axi` and `scripts/load-supervisor.c`) run in `/bin/bash` where there is one and otherwise in the bash on the search path, which the person's login shell gives with the system profile; with none, a command answers that bash is needed without running.
+The Nix package's main program is `heygm`, and its `bin` links `firstmate-3000` to it.
+NixOS has no `/bin/bash`, so a crewmate's commands (`posixBash` in `src/core/jobs/jobManager.ts`) and `heygm-load-axi run` (`resources/axi-bin/heygm-axi` and `scripts/load-supervisor.c`) run in `/bin/bash` where there is one and otherwise in the bash on the search path, which the person's login shell gives with the system profile; with none, a command answers that bash is needed without running.
 A Claude crewmate's crew shell also looks in NixOS's system profile and on the search path, in its own order (`docs/claude-client.md`, "A crewmate's shell").
-Nix has no way to say that one package replaces another: `nix-env` refuses to install the Infinitary package beside Firstmate 3000's, whose `firstmate-3000` command it shares, until `nix-env -e` takes the older one away.
+Nix has no way to say that one package replaces another: `nix-env` refuses to install the HeyGM package beside Firstmate 3000's, whose `firstmate-3000` command it shares, until `nix-env -e` takes the older one away.
 Omarchy is Arch with its own desktop, so it takes the Arch recipe.
 The Nix package builds against nixpkgs' own libraries with `autoPatchelfHook`, and its wrapper puts its own git on the search path.
-Its `lib/infinitary/libvulkan.so.1` links to nixpkgs' Vulkan loader in place of Electron's, so the voice helper finds the drivers NixOS keeps under `/run/opengl-driver`: the helper's graphics library opens the loader beside the executable before any search path, and Electron's looks only under `/etc/xdg` and `/usr`.
+Its `lib/heygm/libvulkan.so.1` links to nixpkgs' Vulkan loader in place of Electron's, so the voice helper finds the drivers NixOS keeps under `/run/opengl-driver`: the helper's graphics library opens the loader beside the executable before any search path, and Electron's looks only under `/etc/xdg` and `/usr`.
 The Nix check requires that link to resolve into the store's `vulkan-loader`.
 Its recipe takes only nixpkgs' own names as arguments and fixes its download inside the derivation: `callPackage` fills every argument nixpkgs has a name for, a defaulted one too, and nixpkgs' `src` is an alias that fails when read.
 A package file on the computer replaces the download through `overrideAttrs`, as the recipe's header shows.
@@ -94,7 +94,7 @@ An AppImage cannot require it: its work draws on an X session's display while th
 
 ## Secrets confirmation
 
-The Ubuntu and Fedora packages own `app.infinitary.secrets.approve.policy` under `/usr/share/polkit-1/actions/`; the Arch recipe carries that file from the Ubuntu package, and the Nix package carries it under its own `share/polkit-1/actions/`.
+The Ubuntu and Fedora packages own `app.heygm.secrets.approve.policy` under `/usr/share/polkit-1/actions/`; the Arch recipe carries that file from the Ubuntu package, and the Nix package carries it under its own `share/polkit-1/actions/`.
 The Linux packager's `beforePack` hook (`packaging/linux/prepare-policy.mjs`) stages the policy with mode `0644` before either package reads it, so the checkout's permissions cannot grant group or other write access.
 Both packages install it as root; the installed-package check verifies that ownership and rejects group or other write access.
 Its active-session default is `auth_self`, never a retained authorization; inactive and other sessions receive `no`.
@@ -102,7 +102,7 @@ Secrets reads that `no` without a dialog, so an install used from a remote deskt
 A local session with no polkit authentication agent, such as a console or a desktop that runs none, counts as unable to confirm too, since polkit has no way to ask there.
 The policy adds no password-free approval and changes no system lock behavior.
 The Ubuntu, Fedora and Arch packages require polkit, and the Fedora package also names libsecret explicitly; the Nix wrapper puts libsecret and GLib on the native module’s library search path, not only the executable’s runtime dependency list.
-On NixOS, `security.polkit.enable` and Infinitary in `environment.systemPackages` make the action available through the system profile; installing only into a user profile does not register the system action.
+On NixOS, `security.polkit.enable` and HeyGM in `environment.systemPackages` make the action available through the system profile; installing only into a user profile does not register the system action.
 An AppImage cannot install a system policy, so local Secrets confirmation stays unavailable where the action is absent.
 A desktop authentication agent is still needed to ask the person, and package contents alone do not prove a live confirmation or change the [Secrets custody boundary](secrets.md).
 The Nix installed-package journey loads `libsecret-1.so.0` through the installed package's Koffi module with the launched wrapper's library search path and resolves `void *secret_service_get_sync(int, void *, void *)` without invoking it.
@@ -153,8 +153,8 @@ An AppImage's launcher turns the sandbox off on a system where it cannot make a 
 
 Chromium aborts before any of the app's own code runs when it can make neither its namespaces nor its setuid helper's.
 A container with Docker's defaults shows both: its seccomp filter refuses user namespaces and its root lacks `CAP_SYS_ADMIN`, so the setuid helper cannot make namespaces either.
-So the Ubuntu, Fedora and Arch packages' command, `/usr/bin/infinitary`, leads to a launcher, `/opt/infinitary/resources/launcher/infinitary`, rather than to the program itself.
-Its template is `packaging/linux/launcher/infinitary`; the build fills in the package's version (`packaging/linux/prepare-policy.mjs`), and the launcher answers `--version` and `-v` with it before Chromium starts, as the app has no version command.
+So the Ubuntu, Fedora and Arch packages' command, `/usr/bin/heygm`, leads to a launcher, `/opt/heygm/resources/launcher/heygm`, rather than to the program itself.
+Its template is `packaging/linux/launcher/heygm`; the build fills in the package's version (`packaging/linux/prepare-policy.mjs`), and the launcher answers `--version` and `-v` with it before Chromium starts, as the app has no version command.
 It keeps the sandbox on where the person can make a user namespace (`unshare -Ur true`), where the system restricts them and the package's AppArmor profile is installed, or where the helper is setuid root, may gain `CAP_SYS_ADMIN` and is not held by `no_new_privs`; anywhere else it adds `--no-sandbox`, and the app says its sandbox is off ("What the app checks at start"), in words of its own for a package, since an AppImage's words point to the package.
 The person's own starts lead to the launcher too: the menu entry, the login entry, the run agent the window starts and `start-at-boot`'s service (`appLauncher` and `packageLauncher`, `src/core/helper/launcher.ts`).
 The install script points the menu entry at the launcher, as electron-builder writes the program itself there and refuses another `Exec`, and the Arch recipe does the same; `dpkg --verify` and `rpm -V` therefore name the entry as changed.
@@ -297,32 +297,32 @@ The Ubuntu machine job and the Nix job install on the runner itself and still re
 
 ## Updates with no password
 
-The Ubuntu and Fedora packages ship their own updater, `/opt/infinitary/resources/updater/infinitary-update`, and the command that allows it, `infinitary-allow-updates`, beside it, both root's and writable by nobody else (`packaging/linux/updater/`, staged by `packaging/linux/prepare-policy.mjs`).
+The Ubuntu and Fedora packages ship their own updater, `/opt/heygm/resources/updater/heygm-update`, and the command that allows it, `heygm-allow-updates`, beside it, both root's and writable by nobody else (`packaging/linux/updater/`, staged by `packaging/linux/prepare-policy.mjs`).
 Each package depends on `python3`, which runs the updater, since the app's own fuses turn off running it as Node.
 A person gives one yes, and from then on the package's updates install with no password: from the app's Install, from a window controlling it from another computer, and, for a joined work computer, from its home's update by itself (`docs/devices.md`, "Updating").
 Each installs only a version a person chose: the one clicked to install, or for a work computer its home's, which the home itself installs only on a click; nothing installs on its own from the release source, `apt` or `dnf`.
 
 - **The yes.**
-  `sudo /opt/infinitary/resources/updater/infinitary-allow-updates on`, run once at the computer, or the tick beside Install's password prompt, which runs the same command through `pkexec`.
-  It writes `/etc/sudoers.d/infinitary-<account>` for the account that asked, never root, checked with `visudo` before and after it is moved into place and dropped when `sudo` would refuse it or does not read the folder.
+  `sudo /opt/heygm/resources/updater/heygm-allow-updates on`, run once at the computer, or the tick beside Install's password prompt, which runs the same command through `pkexec`.
+  It writes `/etc/sudoers.d/heygm-<account>` for the account that asked, never root, checked with `visudo` before and after it is moved into place and dropped when `sudo` would refuse it or does not read the folder.
   The rule carries `Defaults!<updater> !requiretty`, which a classic `sudo` set to require a terminal needs for the app's `sudo -n` calls; `sudo-rs`, Ubuntu 26.04's `sudo`, has no `requiretty` setting and its `visudo` refuses the whole rule with that line, so when `visudo` refuses it the command writes the rule again without it, since `sudo-rs` never requires a terminal.
   The check after the move reads the whole configuration from the file this computer's `sudo` reads, `/etc/sudoers-rs` under `sudo-rs` when it exists and otherwise `/etc/sudoers`, named with `-f`: plain `visudo -c` under `sudo-rs` also refuses an `/etc/sudoers` that is not mode 0440, which Ubuntu 26.04's `sudo-common` installs as 0644 and `sudo-rs` reads; whether `sudo` reads the rule at all is the last check's.
   A refusal prints `visudo`'s own first lines before the command's sentence.
-  The rule lets that account run, with no password, `infinitary-update check`, `infinitary-update stable` or `infinitary-update alpha` followed by any words, which the updater itself checks, and `infinitary-allow-updates off`, and nothing else.
-  The Version row, Devices beside a work computer's password update, a window's row for its home and `infinitary help run` each show the line with Copy.
+  The rule lets that account run, with no password, `heygm-update check`, `heygm-update stable` or `heygm-update alpha` followed by any words, which the updater itself checks, and `heygm-allow-updates off`, and nothing else.
+  The Version row, Devices beside a work computer's password update, a window's row for its home and `heygm help run` each show the line with Copy.
   On a controlling computer, Run over SSH beside the first mate's update line reviews and runs that exact command without opening a terminal (`docs/required-actions.md`, "Running from another computer").
   The package checks its own updater permission again before the run and after it; the password never travels in an update request.
 - **What the updater trusts.**
   It takes two words, the channel and the exact version to install, or the one word `check`, which reads and installs nothing and exits 0, and refuses anything else.
   It reads from one place, the release source built into it as the package is built (`packaging/linux/render-updater.mjs`, from `packaging/release-source.json`): the version given's own release folder, which the strict version pattern keeps it inside, so no answer names an address.
   It empties its environment first, uses no proxy, follows no redirect and checks the system's certificates, so no argument or environment value changes where it downloads from.
-  It installs only the version it was given, only when that version is newer than its own, and only that version's own package for this computer's chip and this package's kind (`releases/v<version>/infinitary-<version>-linux<ending>`, named as `scripts/linux-recipes.ts` names it), whose SHA-256 it reads from the `.sha256` the release publishes beside it; the release publishes both before the builds file names the version and keeps them once a newer one is out, so a computer that missed a version still catches up to it; only bytes matching that SHA-256 install; then the root install every update uses checks its own copy again (`rootInstallScript`).
-  It says what happened on one line, `infinitary:installed=<version>`, `infinitary:current=<version> given=<version>` or `infinitary:problem=<why>`, and exits 0 once installed, 3 when the version given is not newer, 5 when the release source cannot be read (an answer other than the file or a 404), 6 when that version's release publishes no package for it (a 404, or a checksum line the release did not write), 7 when the download fails and 65 when the bytes do not match.
+  It installs only the version it was given, only when that version is newer than its own, and only that version's own package for this computer's chip and this package's kind (`releases/v<version>/heygm-<version>-linux<ending>`, named as `scripts/linux-recipes.ts` names it), whose SHA-256 it reads from the `.sha256` the release publishes beside it; the release publishes both before the builds file names the version and keeps them once a newer one is out, so a computer that missed a version still catches up to it; only bytes matching that SHA-256 install; then the root install every update uses checks its own copy again (`rootInstallScript`).
+  It says what happened on one line, `heygm:installed=<version>`, `heygm:current=<version> given=<version>` or `heygm:problem=<why>`, and exits 0 once installed, 3 when the version given is not newer, 5 when the release source cannot be read (an answer other than the file or a 404), 6 when that version's release publishes no package for it (a 404, or a checksum line the release did not write), 7 when the download fails and 65 when the bytes do not match.
 - **How the app reads it.**
   `sudo -n -k <updater> check` answers whether the account may run it with no password: the updater itself answers, so a password typed for `sudo` a moment ago never reads as the yes, nor does a rule `sudo` lists but would not run, and a read that takes over three seconds counts as no (`src/core/update/rootUpdater.ts`).
   An account whose own `sudo` needs no password reads as allowed too.
 - **Turn off.**
-  Settings → General's Turn off runs `sudo -n infinitary-allow-updates off`, which the rule itself allows; `sudo /opt/infinitary/resources/updater/infinitary-allow-updates off` does the same at the computer.
+  Settings → General's Turn off runs `sudo -n heygm-allow-updates off`, which the rule itself allows; `sudo /opt/heygm/resources/updater/heygm-allow-updates off` does the same at the computer.
   A rule file the command did not write is left as it is.
 - **Removal.**
   Removing the package removes every rule the command wrote (`packaging/linux/scripts/after-remove.tpl`), which each one's first line names; an upgrade keeps them.
@@ -341,7 +341,7 @@ The computer reads that run's `SHA256SUMS` from a download of its own, then fetc
 `scripts/wsl-computer.sh` does each step inside the computer, and the run's log prints only facts that name no home.
 
 With `check`, the run's own source plays the home on the same computer: `check` names a file under `tests/wsl` without `.spec.ts`, which `playwright.wsl.config.ts` runs as root inside the computer, for at most `minutes`.
-Once apt has installed the package, the computer clones the run's checkout into `/opt/infinitary-home` and installs its packages there with its own Node, pinned by its SHA-256, and the pnpm `package.json` names, which the worker's PATH never reaches, so the package meets only what apt installed.
+Once apt has installed the package, the computer clones the run's checkout into `/opt/heygm-home` and installs its packages there with its own Node, pinned by its SHA-256, and the pnpm `package.json` names, which the worker's PATH never reaches, so the package meets only what apt installed.
 Linux's Electron for that install comes from the Actions cache through `.github/actions/electron-download`, as every install's does.
 `tests/wsl/wslComputer.ts` gives a check the stand-in home: the real pairing and connection on the computer's loopback, which pair the worker as a computer that runs work, as the Mac app pairs it, and list each contact that reaches it.
 It also runs the script's `join` and `sample` phases as `worker`, and names the packages run's files, the Ubuntu package and the AppImage among them.
@@ -369,7 +369,7 @@ A check whose home must be a computer elsewhere, which this machine reaches, ins
 ## A WSL computer on a PC of your own
 
 `scripts/wsl-over-ssh.sh` makes the same computer on a Windows PC that runs WSL 2, from a computer that reaches the PC over SSH, such as a Mac on the same private network, so the home can be the Mac app itself and the evidence stays on the two computers.
-It signs in as one standard user of the PC, with WSL already installed, and keeps everything in a folder `infinitary-wsl` in that user's own folder and a distribution of the same name, both of which `remove` deletes.
+It signs in as one standard user of the PC, with WSL already installed, and keeps everything in a folder `heygm-wsl` in that user's own folder and a distribution of the same name, both of which `remove` deletes.
 `INF_WSL_SSH_CONFIG` names an SSH config file to read instead of your own, such as one naming that user and its key.
 
 - `check` says whether WSL 2 runs on the PC.
@@ -385,7 +385,7 @@ Files cross with scp, since Windows PowerShell passes neither standard input nor
 The worker's phases start from root's session with `runuser`, as a `wsl.yml` check's do: WSLg mounts a folder of its own over a user's runtime directory at that user's first `wsl.exe` session, which hides the user's systemd from it.
 WSL 2's own network reaches what Windows reaches.
 
-The Mac app as the home is the isolated app `tests/e2e/launch.ts` starts, with `INFINITARY_STAND_IN_ADDRESSES` set to the Mac's address on the network the PC reaches, so its links name that address and it listens there (`docs/devices.md`).
+The Mac app as the home is the isolated app `tests/e2e/launch.ts` starts, with `HEYGM_STAND_IN_ADDRESSES` set to the Mac's address on the network the PC reaches, so its links name that address and it listens there (`docs/devices.md`).
 A check there:
 
 1. runs `check` and `make`;
@@ -396,7 +396,7 @@ A check there:
 
 ## Automatic startup for joined work
 
-Infinitary sets up automatic startup through systemd on Linux, not through every Linux startup system.
+HeyGM sets up automatic startup through systemd on Linux, not through every Linux startup system.
 A container or another unsupported startup arrangement can keep a successful join without automatic startup.
 Devices reports that distinction without promising work at the next login; explicit startup and the kept join are described in [the helper manual](helper.md#in-the-background).
 This does not configure container startup or add an adapter for another startup system.

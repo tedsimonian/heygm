@@ -40,7 +40,7 @@ export type WaitMoveFacts = {
   kept: boolean;
   /** The captain moved it to this computer, or a move the app asked off it was cancelled (`WaitMove.stays`). */
   stays: boolean;
-  /** Infinitary may move it now (no `moveBlocker`). */
+  /** HeyGM may move it now (no `moveBlocker`). */
   movable: boolean;
   /**
    * Nothing would hold its move past its turn: no run of it going in the line,

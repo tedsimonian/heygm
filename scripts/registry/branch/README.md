@@ -1,10 +1,10 @@
 # Panel and runbook registry
 
-This branch lists the panels and runbooks people share for [Infinitary](https://github.com/infinitary-labs/infinitary-apps).
+This branch lists the panels and runbooks people share for [HeyGM](https://github.com/tedsimonian/heygm).
 It holds only `listings/`, one small file for each shared item, `index.json`, made from them for the app to read, and this page.
 Each item's files stay in its author's own public GitHub repository; a listing names one exact commit of them.
 
-`index.json` needs no sign-in: <https://raw.githubusercontent.com/infinitary-labs/infinitary-apps/registry/index.json>
+`index.json` needs no sign-in: <https://raw.githubusercontent.com/tedsimonian/heygm/registry/index.json>
 
 ## List a panel or runbook
 
@@ -31,7 +31,7 @@ Each item's files stay in its author's own public GitHub repository; a listing n
    `repositoryId` is the number `id` in `https://api.github.com/repos/<you>/<repository>`.
    `folder` names the folder that holds it, when it is not at the repository's top.
 4. Open one pull request with one commit, into the `registry` branch, from the account that owns the repository.
-5. Accept the [Contributor License Agreement](https://github.com/infinitary-labs/infinitary-apps/blob/main/CLA.md) once, as the pull request's comment asks.
+5. Accept the [Contributor License Agreement](https://github.com/tedsimonian/heygm/blob/main/CLA.md) once, as the pull request's comment asks.
 
 GitHub checks it with the app's own add checks and an automated review reads every file and looks at every picture.
 When both pass it is listed, with no person in between. When either refuses, a comment says why. Taking a listing back needs no review.
@@ -44,5 +44,5 @@ To take a listing back, add `"withdrawn": {"reason": "author"}` and nothing else
 
 ## Report one
 
-[Open a listing report](https://github.com/infinitary-labs/infinitary-apps/issues/new?template=listing-report.yml).
+[Open a listing report](https://github.com/tedsimonian/heygm/issues/new?template=listing-report.yml).
 A harmful listing is withdrawn, and `index.json` says so.

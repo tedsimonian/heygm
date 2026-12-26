@@ -12,7 +12,7 @@ import type {
 } from "./protocol";
 
 /**
- * `infinitary-integrations-axi`, the integrations' command (docs/axi-commands.md,
+ * `heygm-integrations-axi`, the integrations' command (docs/axi-commands.md,
  * "The integrations command"; docs/integrations.md): discover, then call.
  * The bare command lists what this task may reach, `show` lists one
  * integration's actions, and `call` runs one. Every decision - a paused

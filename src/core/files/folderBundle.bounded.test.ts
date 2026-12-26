@@ -15,10 +15,7 @@ vi.setConfig({ testTimeout: 180_000 });
 // With no system or global settings, a copy's bytes are git's alone.
 beforeEach(() => {
   vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
-  vi.stubEnv(
-    "GIT_CONFIG_GLOBAL",
-    join(scratchDir("infinitary-folder-bounded-config-"), "gitconfig"),
-  );
+  vi.stubEnv("GIT_CONFIG_GLOBAL", join(scratchDir("heygm-folder-bounded-config-"), "gitconfig"));
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -116,7 +113,7 @@ async function refsOf(dir: string): Promise<string> {
 it(`copies every folder shape back exactly and writes nothing into the folder (${CASES.length} cases)`, async () => {
   for (const { head, changes } of CASES) {
     const label = `${head} with ${changes.join(", ") || "nothing"} changed`;
-    const root = scratchDir("infinitary-folder-bounded-");
+    const root = scratchDir("heygm-folder-bounded-");
     const folder = await folderOf(root, head, changes);
     const before = folderDigest(folder);
     const expected = {

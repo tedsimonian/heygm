@@ -14,7 +14,7 @@ export type XKeptApp = { id: string; name: string };
 
 /**
  * X's guided setup (docs/integrations.md, "X"): the person makes an X app
- * of their own on X's developer console, used only for Infinitary, and
+ * of their own on X's developer console, used only for HeyGM, and
  * pastes its Client ID; a confidential app's secret is optional. Connect
  * adds X's MCP server with that app, which opens X's sign-in in the
  * browser. A second X account may reuse an app another X row already
@@ -215,7 +215,7 @@ export function XSetup({
                     variant="secondary"
                     size="sm"
                     data-integration-x-page=""
-                    onClick={() => void window.infinitary.app.openExternal(X_CONSOLE_PAGE)}
+                    onClick={() => void window.heygm.app.openExternal(X_CONSOLE_PAGE)}
                   >
                     {m.integrationsXSetupOpenPage()}
                   </Button>

@@ -523,7 +523,7 @@ export function catalogLessRouter(
 }
 
 export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
-  const paths = appPathsFor(scratchDir("infinitary-crew-"));
+  const paths = appPathsFor(scratchDir("heygm-crew-"));
   const events: FmEvent[] = [];
   const ops: string[] = [];
   /**
@@ -828,7 +828,7 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
       ? {
           taskCommands: extras.taskCommands ?? {
             grant: (taskId: string) => ({
-              env: { INFINITARY_AXI_KEY: `/channel/${taskId}.key` },
+              env: { HEYGM_AXI_KEY: `/channel/${taskId}.key` },
               path: ["/app/axi-bin"],
             }),
           },

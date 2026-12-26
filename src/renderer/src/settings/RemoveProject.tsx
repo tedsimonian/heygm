@@ -26,7 +26,7 @@ export function RemoveProject({ repo, onRemoved }: { repo: RepoView; onRemoved: 
   const begin = () => {
     setNotice(null);
     setPhase({ kind: "checking" });
-    window.infinitary.repos.removal(repo.id).then(
+    window.heygm.repos.removal(repo.id).then(
       ({ tasks }) => {
         if (tasks.length > 0) {
           setNotice(repoRemovalRefusal(repo.name, tasks));
@@ -42,7 +42,7 @@ export function RemoveProject({ repo, onRemoved }: { repo: RepoView; onRemoved: 
 
   const remove = () => {
     setPhase({ kind: "removing" });
-    window.infinitary.repos.remove(repo.id).then(onRemoved, (caught: unknown) => {
+    window.heygm.repos.remove(repo.id).then(onRemoved, (caught: unknown) => {
       setNotice(caught instanceof Error ? caught.message : m.settingsProjectsRemoveFailed());
       setPhase({ kind: "rest" });
     });

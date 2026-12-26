@@ -87,7 +87,7 @@ function startedCommand(label: string, child: ChildProcess, env: NodeJS.ProcessE
     child,
     startedAt: Date.now(),
     said: [],
-    dataDir: env.INFINITARY_HELPER_DATA_DIR,
+    dataDir: env.HEYGM_HELPER_DATA_DIR,
   };
   const heard = (stream: "stdout" | "stderr") => (chunk: unknown) => {
     for (const line of String(chunk).split("\n").filter(Boolean))
@@ -164,7 +164,7 @@ export async function home(
 ) {
   let port = await claimedPort();
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-run-work-home-"), "devices"),
+    dir: join(scratchDir("heygm-run-work-home-"), "devices"),
     onProblem: () => {},
     interfaces: network,
     port,
@@ -316,7 +316,7 @@ function backgroundOf(homeDir: string) {
  * (`agentPid`), as launchd and systemd stop an agent's process.
  */
 export function user(model?: MockProviderServer) {
-  const homeDir = scratchDir("infinitary-run-work-user-");
+  const homeDir = scratchDir("heygm-run-work-user-");
   // The work folder sits in the app's data folder, as a real computer keeps
   // it: the files command closes that whole folder, so a work folder straight
   // in the home would close the home's own folders too.
@@ -339,17 +339,17 @@ export function user(model?: MockProviderServer) {
     env: hostEnv({
       HOME: homeDir,
       CFFIXED_USER_HOME: homeDir,
-      INFINITARY_HELPER_DATA_DIR: dataDir,
+      HEYGM_HELPER_DATA_DIR: dataDir,
       // Where this user's own systemd reads their services, inside its home.
       ...(SYSTEMD
-        ? { XDG_CONFIG_HOME: join(homeDir, ".config"), INFINITARY_SYSTEMCTL: manager }
-        : { INFINITARY_LAUNCHCTL: manager }),
-      INFINITARY_DEVICE_NAME: "Studio Mac",
+        ? { XDG_CONFIG_HOME: join(homeDir, ".config"), HEYGM_SYSTEMCTL: manager }
+        : { HEYGM_LAUNCHCTL: manager }),
+      HEYGM_DEVICE_NAME: "Studio Mac",
       ELECTRON_RENDERER_URL: "",
       PI_OFFLINE: "1",
       ...(model
         ? {
-            INFINITARY_CLAUDE_CLI: writeMockClaudeClient(homeDir, {
+            HEYGM_CLAUDE_CLI: writeMockClaudeClient(homeDir, {
               turns: { baseUrl: `http://127.0.0.1:${model.port}` },
             }),
           }
@@ -366,7 +366,7 @@ export function work(
   packaged = false,
   switches: string[] = [],
 ) {
-  const cwd = scratchDir("infinitary-run-work-cwd-");
+  const cwd = scratchDir("heygm-run-work-cwd-");
   const child = spawn(
     electronPath as unknown as string,
     [packaged ? packagedEntry() : builtAppDir(), ...switches, "work", ...args],
@@ -393,7 +393,7 @@ export function work(
  * Linux notes a session bus it cannot reach.
  */
 export function terminal(command: string, env: NodeJS.ProcessEnv, input: string) {
-  const cwd = scratchDir("infinitary-run-work-cwd-");
+  const cwd = scratchDir("heygm-run-work-cwd-");
   const child = spawn("/bin/sh", ["-c", command], {
     env,
     cwd,
@@ -427,10 +427,10 @@ export function terminal(command: string, env: NodeJS.ProcessEnv, input: string)
  */
 export function onLinuxThatRunsIt(
   env: NodeJS.ProcessEnv,
-  record = scratchDir("infinitary-run-work-linux-record-"),
+  record = scratchDir("heygm-run-work-linux-record-"),
 ): NodeJS.ProcessEnv {
   if (process.platform !== "linux") return env;
-  const bin = scratchDir("infinitary-run-work-linux-bin-");
+  const bin = scratchDir("heygm-run-work-linux-bin-");
   const tool = (name: string, lines: readonly string[]) =>
     writeFileSync(join(bin, name), ["#!/bin/sh", ...lines, ""].join("\n"), { mode: 0o755 });
   tool("unshare", ["exit 0"]);
@@ -455,9 +455,9 @@ export function onLinuxThatRunsIt(
 /**
  * Where a Linux computer the command runs on says its release and keeps the
  * Ubuntu package's program: neither there, so a hosted Ubuntu runner is
- * read as Linux with no Infinitary installed, which gets the AppImage.
+ * read as Linux with no HeyGM installed, which gets the AppImage.
  */
 export function noUbuntuPackage() {
-  const dir = scratchDir("infinitary-run-work-linux-files-");
-  return { osRelease: join(dir, "os-release"), packageBin: join(dir, "infinitary") };
+  const dir = scratchDir("heygm-run-work-linux-files-");
+  return { osRelease: join(dir, "os-release"), packageBin: join(dir, "heygm") };
 }

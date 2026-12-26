@@ -75,7 +75,7 @@ test("Leave after joining from beside the command starts the app again, which st
   const pro = await launchApp({
     userDataDir: homePro,
     reuseMockProvider: provider,
-    env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" },
+    env: { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" },
   });
   try {
     const manager = serviceManagerStandIn(homeDir);
@@ -87,16 +87,16 @@ test("Leave after joining from beside the command starts the app again, which st
         reuseMockProvider: provider,
         env: {
           ...manager.env,
-          INFINITARY_WINDOW_STARTS_RUN: "1",
-          INFINITARY_DEVICE_NAME: "Mac mini",
-          INFINITARY_RELAUNCH_NOTE: relaunchNote,
+          HEYGM_WINDOW_STARTS_RUN: "1",
+          HEYGM_DEVICE_NAME: "Mac mini",
+          HEYGM_RELAUNCH_NOTE: relaunchNote,
         },
       });
     let mini = await open();
     try {
       const { page } = mini;
       await test.step("opens beside the command it started, with its own card", async () => {
-        expect(await page.evaluate(() => window.infinitary.devices.thisMac())).toMatchObject({
+        expect(await page.evaluate(() => window.heygm.devices.thisMac())).toMatchObject({
           role: "home",
           byCommand: true,
         });
@@ -105,11 +105,9 @@ test("Leave after joining from beside the command starts the app again, which st
       });
 
       await test.step("joins the other computer, which stops the command", async () => {
-        const invite = await pro.page.evaluate(() =>
-          window.infinitary.devices.invite({ kind: "mac" }),
-        );
+        const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
         await page.evaluate((link) => {
-          void window.infinitary.devices.join(link);
+          void window.heygm.devices.join(link);
         }, invite.link);
         await expect(shownCard(page, OTHER_CARD)).toBeVisible({ timeout: 60_000 });
         await expect.poll(() => manager.running(LABEL), { timeout: 30_000 }).toBe(false);
@@ -121,7 +119,7 @@ test("Leave after joining from beside the command starts the app again, which st
           mini.app.process().once("exit", () => resolve()),
         );
         await page.evaluate(() => {
-          void window.infinitary.devices.leave();
+          void window.heygm.devices.leave();
         });
         await expect
           .poll(() => existsSync(relaunchNote), {
@@ -141,7 +139,7 @@ test("Leave after joining from beside the command starts the app again, which st
       const { page } = mini;
       await test.step("the app started again starts the command and shows its card", async () => {
         await expect(shownCard(page, OWN_CARD)).toBeVisible({ timeout: 90_000 });
-        expect(await page.evaluate(() => window.infinitary.devices.thisMac())).toMatchObject({
+        expect(await page.evaluate(() => window.heygm.devices.thisMac())).toMatchObject({
           role: "home",
           byCommand: true,
         });

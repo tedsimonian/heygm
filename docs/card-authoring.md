@@ -89,8 +89,8 @@ The effects an agent may declare:
 | effect | what the host does |
 |---|---|
 | `{ kind: "settle", mode: "merge" }` | Settles the card's task by the repository's delivery posture: on a direct-pr repository it re-checks every check on the proposed change's head, puts the change in where the project lives - merges the pull request on GitHub, fast-forwards the default branch onto the sent-up working copy on a plain Git host, never forced (`docs/forge.md`) - and only then removes the task worktree; on a local-only repository it merges the task branch into the current checkout and removes the worktree. The agent never learns which - one effect, one button, labelled "Merge the pull request" or "Merge the branch" by the posture the brief named ("Merge in the next batch" on batched pull requests, whose click puts the change in line for its next batch), and, where a click keeps the captain's approval (`docs/delivery-rigor.md`, "A kept merge approval"), "Merge when checks pass" while checks are pending or unreadable, and "Merge after fixing errors" when checks fail, unless the captain's override passes the checks at the card's version. |
-| `{ kind: "settle", mode: "discard" }` | Discard drops the task without merging. On a merge card, the app asks for confirmation first. The app saves unmerged work on the task's kept ref (`refs/infinitary/kept/<task-id>`) before removing the working copy. |
-| `{ kind: "open", target: "settings" \| "subscriptions" \| "projects", sign_in?, section?, item? }` | The shell opens Settings on that section. `sign_in` names the host whose sign-in Settings -> Projects starts on arrival (github.com's lands on Settings -> Integrations, which owns it, `docs/integrations.md`), exactly as a "Not signed in to <host>" refusal's way names it (contract v4.9), so the code is already on screen. `section` and `item`, with target `settings`, name one row from the shared list of places (`src/shared/settingsPlaces.ts`), such as `integrations` and `inbox` for the Infinitary command switch: the button's label on rest and focus names it ("Settings › Integrations › Infinitary command"), and its press opens that section with the row in view, its control focused with the ring and the row marked until focus or a press leaves it. The host refuses a section or row the list lacks and names the ones it holds; a listed row this window does not draw, such as Show in dock away from a Mac, opens its section with one line saying this computer has no such setting. |
+| `{ kind: "settle", mode: "discard" }` | Discard drops the task without merging. On a merge card, the app asks for confirmation first. The app saves unmerged work on the task's kept ref (`refs/heygm/kept/<task-id>`) before removing the working copy. |
+| `{ kind: "open", target: "settings" \| "subscriptions" \| "projects", sign_in?, section?, item? }` | The shell opens Settings on that section. `sign_in` names the host whose sign-in Settings -> Projects starts on arrival (github.com's lands on Settings -> Integrations, which owns it, `docs/integrations.md`), exactly as a "Not signed in to <host>" refusal's way names it (contract v4.9), so the code is already on screen. `section` and `item`, with target `settings`, name one row from the shared list of places (`src/shared/settingsPlaces.ts`), such as `integrations` and `inbox` for the HeyGM command switch: the button's label on rest and focus names it ("Settings › Integrations › HeyGM command"), and its press opens that section with the row in view, its control focused with the ring and the row marked until focus or a press leaves it. The host refuses a section or row the list lacks and names the ones it holds; a listed row this window does not draw, such as Show in dock away from a Mac, opens its section with one line saying this computer has no such setting. |
 
 A settle effect needs the card's `task_id`.
 A crewmate whose task has its own browser may also give the card one door to it, `browser_button`, which is not an action: the host draws it as chrome between the body and the buttons, and its click opens the task's browser view without answering the card (`docs/task-browser.md`, "From a card").
@@ -190,7 +190,7 @@ The strip is at most two parts: the status line, and under it what needs the cap
   For the keyboard a state with such words is a Tab stop, by itself or through the link its words hold, and while it holds focus the same words show on a line under the states (`data-rest`), which never moves the reference.
   At the line's far end stands the reference, in quiet mono: the project (or "Default workspace"), the PR number as a link for the change the card offers (its completion offer or merge review, else the task's current change), the lines the offered change adds and deletes (`+128 −42`, with `+128 added · −42 deleted` on rest, INF-820; omitted for a card whose target is not the task's current change so it never shows another change's counts), and the task's effective care only when it is not Default (`Quick care`, `Careful care`, including a per-task ask).
   On a card about someone else's pull request,
-  its author's own Infinitary Careful record fills the Review state the crew's own review leaves empty,
+  its author's own HeyGM Careful record fills the Review state the crew's own review leaves empty,
   as Review passed with Careful rigor when it covers the version on offer and as passed at an earlier version when it does not,
   and a pull request with neither reads Review none recorded;
   the crew's own review always wins,
@@ -408,7 +408,7 @@ A press on the button, by pointer or key, asks the frame bridge to open the log 
 The log reader opens over the whole window, the way a picture opens in the picture viewer (`LogReader`, `src/renderer/src/design/cards/LogReader.tsx`; the design skill's `components/cards/PictureViewer.prompt.md`, "A proof log"): the line's words and the size in its header, the log's text below in the mono face, Esc or its close button to leave.
 The address is a name, not a place any frame loads: the frame scheme serves nothing there, and the window's policy lets nothing connect to it.
 The reader asks the core for the log by its kept name, `<taskId>-<its sha256>.txt` (or `.log`, `.json`), which the core reads from that task's `cards` folder and answers as base64 (`inf:cards:log`, `src/core/dispatcher/cardMedia.ts`); a name of any other shape is refused.
-A paired view's reader asks the home the same read (`docs/view.md`), and the phone asks it too and shows the text in a sheet of its own (`CardLogView`, `ios/Infinitary/InfinitaryApp/CardLogView.swift`).
+A paired view's reader asks the home the same read (`docs/view.md`), and the phone asks it too and shows the text in a sheet of its own (`CardLogView`, `ios/HeyGM/HeyGMApp/CardLogView.swift`).
 Pictures and recordings in the table keep their disclosure and open in the picture viewer, as before.
 
 ## The size check
@@ -530,7 +530,7 @@ Every ready card body renders as HTML inside `<iframe sandbox="allow-scripts">` 
 It renders VERBATIM: there is no sanitizer, no tag allowlist and no CSS allowlist (captain decision, 2026-09-15).
 Card chrome - the derived chip, title, close, pager, and footer actions - remains host-owned React.
 Streaming task results stay plain text until complete so incremental updates do not replace the frame document.
-The hooks a body writes are Infinitary's (`data-inf-*`, the `inf-*` classes, `inf.action` and `inf.stage`); a body written before the rename with Firstmate 3000's `data-fm-*`, `fm-*` and `fm.*` renders and answers the same (`docs/ui-plugins.md`, the bridge's hooks).
+The hooks a body writes are HeyGM's (`data-inf-*`, the `inf-*` classes, `inf.action` and `inf.stage`); a body written before the rename with Firstmate 3000's `data-fm-*`, `fm-*` and `fm.*` renders and answers the same (`docs/ui-plugins.md`, the bridge's hooks).
 
 For finished code-work merge cards the title carries the answer and the body opens at Why under the outline above; other cards orient the reader first, then give a brief answer.
 Explain visually wherever a picture carries a point better than prose.
@@ -855,7 +855,7 @@ The same picture elements move into the pair, so the viewer's order and a note's
 
 Prefer the design system, so a card looks like the app: design-token CSS variables (`--fg-1`, `--accent`, `--line-2`, `--font-mono`, ...) and the helper classes `inf-mono`, `inf-muted`, `inf-row`, `inf-grid`, `inf-panel`.
 This is a preference, not a filter.
-A preview or a drawing of a project's screens takes that project's own look, read from its source: its colors, type, spacing and controls, which for Infinitary's own screens is this design system.
+A preview or a drawing of a project's screens takes that project's own look, read from its source: its colors, type, spacing and controls, which for HeyGM's own screens is this design system.
 It may bring its own `<style>` sheet, its own classes, ordinary CSS lengths and colors, and `data-*` hooks its script reads, and it restyles every element it draws, since the frame stylesheet dresses whatever it leaves bare.
 It loads the project's own font files by reference (Fonts by reference, above).
 The card's own answer, explanation and questions keep the app's look.
@@ -948,7 +948,7 @@ Draw whatever the explanation calls for - a diagram, a chart, a picture of the t
 A drawing of a project's screens is the one exception: it takes that project's own look (Style, above).
 Each part of an explanation gets its own figure, never one crowded drawing, and the figure carries its own names and numbers, the deciding one at display size, with one sentence beside it.
 
-The design skill states the whole rule (`.claude/skills/infinitary-design/components/viz/Viz.prompt.md`); in brief:
+The design skill states the whole rule (`.claude/skills/heygm-design/components/viz/Viz.prompt.md`); in brief:
 
 - **Scaling.**
   A full-width drawing is 750 units wide with `width="100%"`, so one unit is one pixel in the usual card.
@@ -1647,7 +1647,7 @@ The visual rules are the design skill's (`components/cards/ResponseCard.prompt.m
   An updated window reports the exact released update only after its body draws while the window is visible and focused (`inf:cards:seen-update`, `useSeenReport`; focus inside a card's own frame counts) and someone is at the computer (INF-7038's plan, Part 1; `reportWhileHere`).
   Someone is there while no away reason holds (`docs/ambient-music.md`, "When nobody is at the computer") and the keyboard or mouse was touched in the 10 seconds before the update drew or at any time since: a key or the pointer in the window counts at once, and every other touch through the system's idle time (`inf:window:idle`, `powerMonitor.getSystemIdleTime`), asked every 2 seconds while a report waits.
   A change to presence or to the window's front starts the reading again from that moment, so a card drawn while locked is reported after the unlock, and one drawn on an untouched computer at the next touch, if it is still drawn in front.
-  A computer that cannot tell (`watched` false: Linux, or an isolated run unless `INFINITARY_PRESENCE=system`) reports as soon as the body draws in front.
+  A computer that cannot tell (`watched` false: Linux, or an isolated run unless `HEYGM_PRESENCE=system`) reports as soon as the body draws in front.
   The window coming back to the front with the focus inside a card's frame gives the page no focus of its own, so the report also reads the window again when a frame's bridge says its window gained or lost the focus (`focused`, `docs/ui-plugins.md` "Focus and the frames").
   A sighting the home did not take goes again while the same update stays drawn in front with someone there (`docs/renderer.md`); a view that reads only sends none, as the home refuses them.
   When the shown card is the only new one, a press on its "1 new" sends its sighting at once with none of the conditions above, the press itself saying someone is there (design skill `CardStack`).

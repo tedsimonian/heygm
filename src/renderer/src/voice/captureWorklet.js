@@ -34,4 +34,4 @@ class CaptureProcessor extends AudioWorkletProcessor {
   }
 }
 
-registerProcessor("infinitary-capture", CaptureProcessor);
+registerProcessor("heygm-capture", CaptureProcessor);

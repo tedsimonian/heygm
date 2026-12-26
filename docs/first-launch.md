@@ -13,7 +13,7 @@ See `docs/saved-data-compatibility.md` for the guard.
 ## What a fresh install shows
 
 The null state is unchanged - the character greets - except that the message box waits hidden, and for one caption while **no model can answer the first mate**.
-The caption stands under the character: "Welcome aboard Infinitary, Captain", then the first mate's own line.
+The caption stands under the character: "Welcome aboard HeyGM, Captain", then the first mate's own line.
 That line reads "I'm your first mate.
 I'll help you manage the rest of the crew."
 Under it the first mate asks where it lives before anything opens (the captain's approval of INF-6207, "ask first"): "Where should I live?
@@ -78,15 +78,15 @@ The routing ladder it reads walks only the providers that can answer the first m
 It is true on a fresh install, false the moment an account that can serve the first mate signs in - Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter with an API key, or Amazon Bedrock with your AWS sign-in (or a custom provider in the app's `models.json` exists, which is how dev and every other e2e run, or the dev-only local seat of `docs/local-orchestrator.md` is set) - and true again if the last such account is ever removed or cannot run (a Claude login with no Claude Code, which the stage names).
 A provider outside the catalog counts only when the app's `models.json` defines it or the app's auth file saves its key (`PiAuthService.customProviderModels`): Pi also serves a built-in provider whose key it finds in the process environment, such as `OPENAI_API_KEY`, and a Windows app keeps its whole environment (`hostEnv.ts`), so such a key, which outlives an uninstall and a data wipe, never closes the gate on its own.
 A seat that is only paused - its account refused, signed out or out of allowance by a typed cut-off the vault holds (`Flagship.standsOnCutOff`) - keeps the gate down: the pause card speaks for it, the input stays open, and the captain's words wait on the inbox (`docs/architecture.md` §16.8).
-The renderer reads it over `inf:app:first-run` (a core channel on the frozen `app` namespace; `window.infinitary.app.firstRun`), at boot, on every quota push (one follows each account change), on every model change, and after the gate's own sign-in or fresh check; `FirstRunGate` (`src/renderer/src/app/FirstRunGate.tsx`) draws it and dissolves over `--dur-slow` when it closes.
+The renderer reads it over `inf:app:first-run` (a core channel on the frozen `app` namespace; `window.heygm.app.firstRun`), at boot, on every quota push (one follows each account change), on every model change, and after the gate's own sign-in or fresh check; `FirstRunGate` (`src/renderer/src/app/FirstRunGate.tsx`) draws it and dissolves over `--dur-slow` when it closes.
 
 ## Joining the first mate on another Mac
 
 One already running opens a group, a hairline apart, that offers the other way in: `YOUR FIRST MATE IS ON ANOTHER COMPUTER` with "+ Paste its link" and "+ Join by its address", which join the first mate on a computer the person already has instead (`docs/view.md`, "Joining").
 On a Mac or an x64 or ARM64 Linux computer "+ Set up from your first mate's computer" leads them, with the three chips on their own line: its aside shows this computer's address, private network first, whether Remote Login is on, and the line to compare, and waits for that computer to add this one (`docs/view.md`, "Set up from your first mate's computer").
 Once it does, this window opens that first mate by itself, with no relaunch, while nothing was done on this computer yet: no sign-in, connection, project or turn (`docs/view.md`, "Following along").
-Another computer's "Set it up with commands", under its address form and on each of its stops, sets the first mate up there by commands instead (`docs/run.md`), in numbered steps under "Set me up on another computer with commands": install Infinitary there; start it, with `infinitary start-at-boot` ("Starting at boot"); make a link for this computer, with `infinitary link` ("A link by command"); and paste the link it prints here.
-Each command sits in a mono box with its own Copy, and a line under the steps says a Mac types `/Applications/Infinitary.app/Contents/MacOS/Infinitary` in place of `infinitary`.
+Another computer's "Set it up with commands", under its address form and on each of its stops, sets the first mate up there by commands instead (`docs/run.md`), in numbered steps under "Set me up on another computer with commands": install HeyGM there; start it, with `heygm start-at-boot` ("Starting at boot"); make a link for this computer, with `heygm link` ("A link by command"); and paste the link it prints here.
+Each command sits in a mono box with its own Copy, and a line under the steps says a Mac types `/Applications/HeyGM.app/Contents/MacOS/HeyGM` in place of `heygm`.
 The last step's "Paste its link" opens One already running at its paste box, so the link joins as any pasted link does; its Cancel leaves One already running's chips.
 When a connected subscription still cannot answer, the first mate's line keeps "Pick a computer that stays on.
 Other computers need it awake."
@@ -100,13 +100,13 @@ Another computer opens "Set me up on another computer" (the captain's approval o
 Continue runs seven steps in a list under "Setting up your first mate on studio", the one under way lit, each done step with what it found beside it:
 
 1. **Read its SSH key** - the key line to compare, asked once before any sign-in, as Join by its address asks it; the step names the port where one was typed, and its stop names the port the person's SSH settings resolve.
-2. **Sign in with your SSH key** - the person's own SSH, or that account's password once where the computer did not let the key in, which lets Infinitary's own key in.
+2. **Sign in with your SSH key** - the person's own SSH, or that account's password once where the computer did not let the key in, which lets HeyGM's own key in.
 3. **Check its system** - what it is, what it lacks, whether a Linux computer has systemd to start it at every restart, and who signed in.
-   An account that already runs work for another first mate, or whose closed window joined one, stops with "studio already runs work for another first mate.", checked again as `infinitary` after a root sign-in, so two first mates never share that account's record.
-   A root sign-in on Linux asks once whether to make an ordinary account named `infinitary` there; a yes makes it with root's SSH keys and linger on, and the setup goes on as that account, whose system is checked again as that account; the Ubuntu package still goes in over root's sign-in, since the new account may not install software.
-   Infinitary open there already for that account stops the setup with "Infinitary already runs on studio." and **Connect to it instead**, which opens Join by its address with that address.
-   Only an account where no Infinitary is open goes on: one that controls another computer, or an answer with no link, stops the setup, so a second copy never starts beside it.
-4. **Send Infinitary** - the Ubuntu package where it applies (24.04 and 26.04), otherwise the copy for its system, kept in that account's own `~/Applications`, with the megabytes sent beside the step.
+   An account that already runs work for another first mate, or whose closed window joined one, stops with "studio already runs work for another first mate.", checked again as `heygm` after a root sign-in, so two first mates never share that account's record.
+   A root sign-in on Linux asks once whether to make an ordinary account named `heygm` there; a yes makes it with root's SSH keys and linger on, and the setup goes on as that account, whose system is checked again as that account; the Ubuntu package still goes in over root's sign-in, since the new account may not install software.
+   HeyGM open there already for that account stops the setup with "HeyGM already runs on studio." and **Connect to it instead**, which opens Join by its address with that address.
+   Only an account where no HeyGM is open goes on: one that controls another computer, or an answer with no link, stops the setup, so a second copy never starts beside it.
+4. **Send HeyGM** - the Ubuntu package where it applies (24.04 and 26.04), otherwise the copy for its system, kept in that account's own `~/Applications`, with the megabytes sent beside the step.
 5. **Start your first mate there** - the kept copy's own `start-at-boot` (`docs/run.md`, "Starting at boot"), which starts the record that account already has, never a new one in its place.
 6. **Connect from here** - port 47623: Join by its address's two requests, asked again every two seconds for up to a minute while the first mate there opens, or for as long as a Mac account that is not logged in waits for its login, which a line says.
    Its key line was said yes to at step 1, so it joins without asking again.
@@ -115,7 +115,7 @@ Continue runs seven steps in a list under "Setting up your first mate on studio"
 
 The first five are one core request, `inf:devices:home-at`, asked again with each answer as Join by its address asks (`src/core/devices/homeAt.ts`, `docs/devices.md`, "Setting the first mate up from a first launch").
 A stop marks its step and says what stopped it and what to try (`homeAtRefusalLines`, `src/shared/homeAt.ts`), with **Ask again**, **Set it up with commands** and **Back** (to the address form, its fields kept), and a footer such as "4 more steps not started · nothing changed on studio", or that the first mate keeps running there once it started; once an account was made or the Ubuntu package went in, neither the footer nor the stop's own words say nothing changed, and the stop ends with Ask again or the commands instead.
-The Ubuntu package's install asks for that account's password with the install question, as Settings' add does; the `infinitary` account made after a root sign-in has no password, so a password question there stops as the key not taken.
+The Ubuntu package's install asks for that account's password with the install question, as Settings' add does; the `heygm` account made after a root sign-in has no password, so a password question there stops as the key not taken.
 After it started, connecting is always tried, and Ask again tries it again; when it fails, a computer with no private-network address, a firewall that may keep it out, or a port that did not answer says so, with the one command to run there where there is one; a Linux account that does not linger shows the administrator's `loginctl enable-linger` line with its Copy.
 Cancel stops at the next step: before step 5 the copy sent is deleted and nothing was started there; pressed during step 5 or after it, the first mate keeps running there, the stop says so without connecting, and Ask again connects to it.
 Once an account was made or the package went in at that address, no later stop there says nothing changed until Continue asks a new address.
@@ -136,7 +136,7 @@ The first-run steps themselves (the gate shown, the first sign-in, the first tur
 The captain's approved plan on INF-9573 (2026-12-05) replaces the five-page “How we work” welcome card for new profiles with an empty-stage greeting, so a new person's first card is the answer to their own ask rather than arriving behind a welcome card.
 On an eligible new profile, the host commits no How we work card: when a usable model closes the gate, `FirstRunService` records `welcomeState: "consumed"`, `welcomedAt`, and `greetingState: "stage"` (`src/shared/firstRun.ts`).
 
-While the gate is closed, `greetingState` is `"stage"`, no captain message has been accepted (`firstTurnAt === null`), and no card is up (`showsStageGreeting`), the empty stage shows the greeting in the gate caption's place under the first mate (`StageGreeting`, `src/renderer/src/app/StageGreeting.tsx`), on iPhone and iPad on the empty Home stage (`PhoneStageGreeting`, `ios/Infinitary/InfinitaryApp/PhoneStageGreeting.swift`), and on Android on the empty Home stage (`StageGreeting`, `android/app/src/main/kotlin/com/getinfinitary/app/StageGreeting.kt`):
+While the gate is closed, `greetingState` is `"stage"`, no captain message has been accepted (`firstTurnAt === null`), and no card is up (`showsStageGreeting`), the empty stage shows the greeting in the gate caption's place under the first mate (`StageGreeting`, `src/renderer/src/app/StageGreeting.tsx`), on iPhone and iPad on the empty Home stage (`PhoneStageGreeting`, `ios/HeyGM/HeyGMApp/PhoneStageGreeting.swift`), and on Android on the empty Home stage (`StageGreeting`, `android/app/src/main/kotlin/com/heygm/app/StageGreeting.kt`):
 
 - Heading: “What should we work on first?”
 - Line: “Tell me in the message box.”
@@ -147,9 +147,8 @@ While the gate is closed, `greetingState` is `"stage"`, no captain message has b
     In a view (`docs/view.md`) or on iPhone/iPad it drafts “Work in the folder ” instead.
   - **Clone a project** drafts “Clone the project at ” in the message box.
   - **Find something out** drafts “Find out ” in the message box.
-- Under the four starters, behind a thin `--line-1` divider, sits the quieter `kunchenguid/firstmate` line from INF-9450: “Used kunchenguid/firstmate in a terminal before?” with **Move my projects over** (`startFirstmateMove`, `src/renderer/src/settings/firstmateMove.ts`), which opens the folder picker on the first mate's computer and drafts “Move my projects over from the kunchenguid/firstmate folder at `<path>`” (or the words alone in a view or on iPhone/iPad).
 
-The saved welcome card draws the folder and migration starters with `data-welcome-starter`; only a welcome body can route that typed draft to the picker.
+The saved welcome card draws the folder starter with `data-welcome-starter`; only a welcome body can route that typed draft to the picker.
 Every starter press drafts through `beginDraft`, sends nothing, and is refused while the message box is held (`mainMessageRefusal`).
 Focus stays in the message box; Tab reaches each starter and Enter or Space activates it.
 The greeting fits the smallest window without clipping or overlapping the message box, and leaves immediately at the first accepted message (`markFirstTurn` / `noteCaptainTurn`).
@@ -244,7 +243,7 @@ Its record keeps the note's sentences in English as its answer, without the pane
 
 It is a first-mate note committed with its completed answer through `CardService.addRecordedFirstmateNote`, the regular width, and one button, Got it, on Command-1.
 It takes a reply, which the first mate answers (docs/card-threads.md, "Who answers a card").
-Like the startup note, it is marked as Infinitary's own (`Card.appNote`; `docs/release-notes.md`, "The startup note").
+Like the startup note, it is marked as HeyGM's own (`Card.appNote`; `docs/release-notes.md`, "The startup note").
 Its arrival makes no notification on the computer, in a view or on a paired phone (#656).
 The first mate's answer to a reply under it notifies as under any card.
 
@@ -252,7 +251,7 @@ The first mate's answer to a reply under it notifies as under any card.
   On the first `task_started` the app broadcasts, of any kind of work, after the event reached every window (`createEventSeam`'s `attachFirstLaunch`, `FirstRunService.noteCrewmateStarted`).
 - **Who.**
   Only a profile greeted by the stage or an earlier welcome (`welcomeState` `consumed`) that never started a crewmate.
-  The first read of the record decides `firstCrewmateAt` with the crewmate state words: a profile that already has crew history is stamped as past it, so people already using Infinitary never see the note; a skipped profile gets its first start stamped and no note.
+  The first read of the record decides `firstCrewmateAt` with the crewmate state words: a profile that already has crew history is stamped as past it, so people already using HeyGM never see the note; a skipped profile gets its first start stamped and no note.
 - **Once.**
   `firstCrewmateAt`, `firstCrewmateNoteId` and `firstCrewmateTaskId` join the first-run record (`src/shared/firstRun.ts`), written in the same commit as the note; `firstCrewmateTaskId` is cleared from the record once that crewmate's first on-stage card is decided, while `firstCrewmateAt` and `firstCrewmateNoteId` stay.
   Putting it away, a restart, an update and reconnection never show it again; a failed commit leaves the stamp unwritten, so the next start tries again.

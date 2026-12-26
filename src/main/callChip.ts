@@ -1,7 +1,7 @@
 /**
  * The call's chip over other apps (docs/live-voice/chip-over-other-apps.md): a call held in
- * Infinitary's window keeps running behind a game, and the chip says so - a dot, the time and the
- * call's state in a word - while the card overlay is switched on and neither Infinitary's window
+ * HeyGM's window keeps running behind a game, and the chip says so - a dot, the time and the
+ * call's state in a word - while the card overlay is switched on and neither HeyGM's window
  * nor the overlay's panel is in front. It takes no keys or clicks. A call
  * started in the overlay has ended once another app is in front, so the
  * chip only ever shows a window's call. Electron stays behind `CallChipDeps`,
@@ -20,7 +20,7 @@ export type ChipWindow = {
 export type CallChipDeps = {
   /** Whether the card overlay is switched on now. */
   overlayOn(): boolean;
-  /** Whether a window of this program, Infinitary's window or the overlay's panel, is in front now. */
+  /** Whether a window of this program, HeyGM's window or the overlay's panel, is in front now. */
   appInFront(): boolean;
   /**
    * Windows only: whether a Direct3D program holds the screen in exclusive

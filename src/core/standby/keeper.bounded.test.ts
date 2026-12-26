@@ -125,7 +125,7 @@ it("a full copy after one given up at any point holds exactly what was listed la
           for (const restarted of [false, true]) {
             cases += 1;
             const label = JSON.stringify({ first, then, cut, had, restarted });
-            const workDir = scratchDir("infinitary-standby-resume-");
+            const workDir = scratchDir("heygm-standby-resume-");
             let keeper = keeperIn(workDir);
             if (had) await untilWhole(keeper, RECORDS[0] as Listing, 1);
             // A path in the way of a new one may refuse the attempt; the copy there stays as it was.
@@ -150,7 +150,7 @@ it("a full copy after one given up at any point holds exactly what was listed la
 }, 60_000);
 
 it("a full copy asked again leaves each file the attempt before already put in place as it is", async () => {
-  const workDir = scratchDir("infinitary-standby-kept-");
+  const workDir = scratchDir("heygm-standby-kept-");
   const keeper = keeperIn(workDir);
   const listing = { "tasks/a": "one", "tasks/b": "two", "tasks/c": "three" };
   await attempt(keeper, listing, 1, 1);
@@ -168,7 +168,7 @@ it("a full copy asked again leaves each file the attempt before already put in p
 });
 
 it("a file an attempt could not replace is still let go once the record no longer names it", async () => {
-  const workDir = scratchDir("infinitary-standby-refused-");
+  const workDir = scratchDir("heygm-standby-refused-");
   const keeper = keeperIn(workDir);
   await attempt(keeper, { "tasks/a": "one", "tasks/b": "two", "tasks/c": "three" }, 1, 1);
   const changed = { "tasks/a": "one", "tasks/b": "two, changed", "tasks/c": "three" };
@@ -188,7 +188,7 @@ it("a file an attempt could not replace is still let go once the record no longe
 });
 
 it("the computer goes on answering between any two files a full copy puts in place, and while what it replaced is removed", async () => {
-  const workDir = scratchDir("infinitary-standby-answering-");
+  const workDir = scratchDir("heygm-standby-answering-");
   const keeper = keeperIn(workDir);
   const FILES = 300;
   const listing = Object.fromEntries(
@@ -231,7 +231,7 @@ it("the computer goes on answering between any two files a full copy puts in pla
 });
 
 it("a folder a stop left on its way out is removed at the next start", async () => {
-  const workDir = scratchDir("infinitary-standby-left-");
+  const workDir = scratchDir("heygm-standby-left-");
   const listing = { "tasks/a": "one" };
   await untilWhole(keeperIn(workDir), listing, 1);
   const at = join(workDir, STANDBY_DIR);

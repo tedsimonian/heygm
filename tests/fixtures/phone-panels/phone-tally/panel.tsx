@@ -1,10 +1,10 @@
-import type { PanelProps, PanelSettings, PanelTaskBoard, StoreValue } from "@infinitary/contracts";
-import { Badge, Button } from "@infinitary/ui";
+import type { PanelProps, PanelSettings, PanelTaskBoard, StoreValue } from "@heygm/contracts";
+import { Badge, Button } from "@heygm/ui";
 import { useEffect, useState } from "react";
 import { useSoundRule } from "./sound";
 
 /**
- * The phone's panel fixture (ios/Infinitary/InfinitaryUITests/PhoneJourney+Panels.swift, INF-3830 pieces 2 and 3): a
+ * The phone's panel fixture (ios/HeyGM/HeyGMUITests/PhoneJourney+Panels.swift, INF-3830 pieces 2 and 3): a
  * panel built from the app's own parts that reads the computer's board, shows its own store's tally, adds one through
  * its background work on a press, and can end that work, so the phone shows its drawing, live data, a press and a stop.
  * Its title row has a button that puts up its note card and one that asks the panel itself, which it counts; its own

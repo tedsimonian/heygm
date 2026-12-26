@@ -1,9 +1,9 @@
 # Cards shared as links
 
-A card shared as a link opens on the web at `https://share.getinfinitary.com/c/<id>#<key>`.
+A card shared as a link opens on the web at `https://share.heygm.invalid/c/<id>#<key>`.
 Whoever has the link sees the card drawn as the app draws it, votes on its options and buttons, and leaves notes on its words, parts and pictures, live with everyone else on the link.
 There are no accounts and no permissions: the link is the access.
-This page owns the web page and the app's side, where a card is shared from; the share service that keeps the sealed card, votes and notes lives in the `infinitary-infra` repository (its `docs/share-service.md` is the contract the page follows).
+This page owns the web page and the app's side, where a card is shared from; the share service that keeps the sealed card, votes and notes lives in the `heygm-infra` repository (its `docs/share-service.md` is the contract the page follows).
 The page is `src/share-page/`, the app's side `src/core/cardLinks/` and `src/renderer/src/cards/share/`; what the page shares with the app is `src/shared/share/` and `src/shared/plugins/frameVoteScript.ts`.
 
 ## Sealed in the browser
@@ -21,7 +21,7 @@ The service counts digests and relays sealed notes; it reads neither.
 ## The card's frame
 
 The card is a stranger's page.
-It runs in an `<iframe sandbox="allow-scripts">` loaded from a second address, `https://share-frame.getinfinitary.com/frame.html`, whose only job is to write the document the page hands it (`src/share-page/frame.html`).
+It runs in an `<iframe sandbox="allow-scripts">` loaded from a second address, `https://share-frame.heygm.invalid/frame.html`, whose only job is to write the document the page hands it (`src/share-page/frame.html`).
 The page builds that document with the app's own `buildFrameDocument` and bridge, so the card draws exactly as in the app, under the policy `shareFrameCsp` (`src/shared/share/shareFrame.ts`): nothing loads from anywhere, typefaces and pictures ride inside the document as `data:` addresses, and only the scripts it names by hash run.
 The frame's own policy (`_headers`, written by `scripts/build-share-page.ts`) is the outer bound, and the page's policy lets the frame show only `frame.html`, so a card that navigates its frame anywhere else is refused.
 The sandbox gives the card no storage, forms, popups or downloads, and the `allow` attribute refuses every browser feature it could ask for.
@@ -43,7 +43,7 @@ Open is offered only for an https address that is not on the viewer's own comput
 An address is on the viewer's own computer or phone when its host is `localhost` or a name under `.localhost`, or an IPv4 address in `127.0.0.0/8` or `0.0.0.0/8` written alone or inside IPv6 (`::a.b.c.d`, `::ffff:a.b.c.d`), which takes in `::1` and `::`; dots at the end of a host change nothing.
 The page reads the address as the browser does, so a host spelled as a whole number, in hex or octal, shortened, with escapes or in capitals is read in its one written form.
 A name that a resolver answers with a loopback address is not known before the link opens, so the page cannot refuse it.
-Made with Infinitary at the foot of every page is the page's own link, so it opens `https://getinfinitary.com/` in a new window without asking, with no opener and no referrer.
+Made with HeyGM at the foot of every page is the page's own link, so it opens `https://heygm.invalid/` in a new window without asking, with no opener and no referrer.
 
 ### Where a card's own scripts run
 
@@ -117,7 +117,7 @@ An Enter pressed again while a note is on its way posts nothing more.
 Before a browser's first vote or note, and before a report, Cloudflare Turnstile checks that a person is there (`src/share-page/turnstile.ts`); its script loads only then, so a page that is only read loads nothing from anyone else.
 Turnstile runs in a frame of its own, `check.html` at the card frame's address, never in the page: its script can read the address of the page it runs in, and the page's address carries the link's key after `#`.
 The check frame's address carries only the page's language, it hears nothing from the page, and it sends the page only the check's token or that the check failed, to the page's address alone; its policy (`_headers`) lets it load and connect only to Turnstile.
-The published page uses the Turnstile widget made for `share-frame.getinfinitary.com` alone, in managed mode; its public site key is `TURNSTILE_SITE` in `scripts/build-share-page.ts`, and its secret key is kept only by the share service and in Infinitary's Secrets as `share-turnstile-secret`, never in this repository.
+The published page uses the Turnstile widget made for `share-frame.heygm.invalid` alone, in managed mode; its public site key is `TURNSTILE_SITE` in `scripts/build-share-page.ts`, and its secret key is kept only by the share service and in HeyGM's Secrets as `share-turnstile-secret`, never in this repository.
 Cloudflare refuses that widget on any other address, so a build for other addresses passes its own key with `--turnstile-site`, such as Cloudflare's public test keys.
 When the check fails, cannot load or has no site key, the page says nothing was sent; a note's words stay in its box until the service takes the note.
 The service holds every limit (docs/share-service.md there): the page says what each refusal means.
@@ -239,7 +239,7 @@ End link deletes the copy, votes and notes from the service; a link the service 
 ### Open links
 
 Settings → General lists every open link under Card links, below Sharing, with Copy link and End link.
-Reset Infinitary ends every open link first, and its question says how many; a link the service cannot be reached to end lasts until its days pass.
+Reset HeyGM ends every open link first, and its question says how many; a link the service cannot be reached to end lasts until its days pass.
 Purge task data ends the links of the cards it removes.
 The links, their owner keys and link keys are kept in `firstmate.db` (docs/saved-data-compatibility.md, "Card links"); a link past its days is forgotten.
 
@@ -267,7 +267,7 @@ Remove deletes a note and its replies from the page and the app.
 
 The iPhone, iPad and Android apps offer the same Share in a card's ⋯ menu in its top bar, and the same count beside it on a shared card, while the first mate's computer lists the `card-links` and `card-link-input` contract changes (docs/ios.md, docs/android.md).
 The phone asks the same channels a window on another computer does and holds no key: the first mate's computer builds the preview, seals the copy, talks to the share service and reads what came in.
-The Share sheet shows the panel's parts in its order; the finished page is drawn by the phone's card host (`phoneCard.preview`, `ios/Infinitary/CardRuntime/cardHost.ts`) from the same markup as the panel's frame (`sharePreviewPage`), and the look it sends is that host's card stylesheet.
+The Share sheet shows the panel's parts in its order; the finished page is drawn by the phone's card host (`phoneCard.preview`, `ios/HeyGM/CardRuntime/cardHost.ts`) from the same markup as the panel's frame (`sharePreviewPage`), and the look it sends is that host's card stylesheet.
 Link lasts lists the panel's lengths, those past the first week's allowance held off with the day they open (`PhoneCardLinks.dayLengths` in each phone kit): on the iPhone and iPad a menu whose open lengths are a picker and whose later ones are buttons held off, since a menu picker holds off no single choice, and on Android chips held off.
 Create link then opens the phone's own share sheet with the link's address; opening a link inside the apps is not offered.
 A shared card's body runs the author's vote drawing in the phone's card frame as on the Mac (`phoneCard.votes`), and From the link offers the same votes, notes, Use in my reply and Remove.
@@ -285,7 +285,7 @@ Every answer carries `X-Robots-Tag: noindex, nofollow, noarchive`, the page name
 
 `node scripts/build-share-page.ts` builds the page into one folder: `index.html` for `/c/*`, `frame.html` and `check.html` for the frame's address, `assets/`, `fonts/` and `_headers`, the headers each part is served with.
 With `--archive <folder> --version <version>` it also writes `share-page-<version>.tar.gz`, whose bytes depend only on the files, and `share-page-<version>.tar.gz.sha256`.
-The release workflow builds both at the release's version, and its upload job puts the archive on the release's record, where its `.sha256` beside it carries the same line: the bundle and checksum the host of the page's two addresses, in the `infinitary-infra` repository, takes.
+The release workflow builds both at the release's version, and its upload job puts the archive on the release's record, where its `.sha256` beside it carries the same line: the bundle and checksum the host of the page's two addresses, in the `heygm-infra` repository, takes.
 
 ## Testing the page
 

@@ -379,7 +379,7 @@ async function fetchOneAccount(
     return held(answered({ ...second, reason: "rejected_after_renewal" }, renewed), renewed);
   };
 
-  // Claude asked Infinitary to wait, and the wait is kept on the account's
+  // Claude asked HeyGM to wait, and the wait is kept on the account's
   // row: only a person's Recheck asks inside it.
   const savedWait = (): QuotaProviderView | undefined => {
     if (allowPrompt) return undefined;

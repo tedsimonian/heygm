@@ -100,7 +100,7 @@ function* localListsUpTo(size: number): Generator<Source[]> {
   }
 }
 
-const ADDRESS = "https://policy.example.test/infinitary.json";
+const ADDRESS = "https://policy.example.test/heygm.json";
 
 /** One state of the address: how it got there, and what the rule says it counts as. */
 type Outcome = {
@@ -130,7 +130,7 @@ async function readAddress(
       {
         config,
         folder,
-        userAgent: "Infinitary/test",
+        userAgent: "HeyGM/test",
         fetch: async () => answer,
         changed: () => {},
       },

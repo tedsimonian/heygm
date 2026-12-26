@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         This reports a panel or runbook listed for others. An automated review reads its files again with your report, and a harmful one is withdrawn.
-        For a problem in Infinitary itself, use the problem form. For a security problem, write privately to help@getinfinitary.com.
+        For a problem in HeyGM itself, use the problem form. For a security problem, write privately to help@heygm.invalid.
   - type: input
     id: listing
     attributes:

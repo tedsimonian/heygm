@@ -10,7 +10,7 @@ import { type FrameAnswers, frameAnswersSchema } from "@shared/plugins/bridge";
  * unreadable costs the saved copy alone, never a pick.
  */
 
-const PREFIX = "infinitary.cardAnswers.";
+const PREFIX = "heygm.cardAnswers.";
 
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem" | "key" | "length">;
 

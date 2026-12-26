@@ -292,13 +292,13 @@ let launched: LaunchedApp;
 
 test.beforeAll(async () => {
   const fixtureDir = seedQuotaFixture(
-    scratchDir("infinitary-quota-fixture-"),
+    scratchDir("heygm-quota-fixture-"),
     buildQuotaFixture(Date.now()),
     MODELS_FIXTURE,
   );
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("heygm-e2e-");
   seedAccounts(userDataDir);
-  const claudeClient = writeMockClaudeClient(scratchDir("infinitary-claude-stub-"));
+  const claudeClient = writeMockClaudeClient(scratchDir("heygm-claude-stub-"));
   // A missing Codex would offer installation alongside the connected subscriptions.
   const codex = writeMockCodexClient(join(userDataDir, "codex-client"), {
     accountId: CODEX_PERSONAL,
@@ -309,14 +309,14 @@ test.beforeAll(async () => {
     withMockProvider: true,
     userDataDir,
     env: {
-      INFINITARY_QUOTA_FIXTURE_DIR: fixtureDir,
-      INFINITARY_CLAUDE_CLI: claudeClient,
-      INFINITARY_CODEX_CLI: codex.path,
+      HEYGM_QUOTA_FIXTURE_DIR: fixtureDir,
+      HEYGM_CLAUDE_CLI: claudeClient,
+      HEYGM_CODEX_CLI: codex.path,
     },
   });
   // The flagship pin is a persisted setting; mark Personal as Firstmate's.
   await launched.page.evaluate(
-    (accountId) => window.infinitary.settings.setFirstmateAccount(accountId),
+    (accountId) => window.heygm.settings.setFirstmateAccount(accountId),
     CODEX_PERSONAL,
   );
   await expectClaudeConnected(launched.page, CLAUDE_PERSONAL);
@@ -374,22 +374,22 @@ test("a Cursor account from an earlier version is skipped, and its store is kept
   await expect(intelligence.getByText(LEFTOVER_CURSOR_LABEL)).toHaveCount(0);
   await expect(intelligence.getByText("Cursor", { exact: true })).toHaveCount(0);
   await expect(page.locator('[data-connect-provider="cursor"]')).toHaveCount(0);
-  const accounts = await page.evaluate(() => window.infinitary.accounts.list());
+  const accounts = await page.evaluate(() => window.heygm.accounts.list());
   expect(accounts.map((account) => account.id)).not.toContain(LEFTOVER_CURSOR);
-  const pool = await page.evaluate(() => window.infinitary.models.available());
+  const pool = await page.evaluate(() => window.heygm.models.available());
   expect(pool.some((model) => model.provider === "cursor")).toBe(false);
 
   // Nothing can bind to it either: the Firstmate refuses it as gone.
   const refusal = await page.evaluate(
     (accountId) =>
-      window.infinitary.settings
+      window.heygm.settings
         .setFirstmateAccount(accountId)
         .then(() => null)
         .catch((error: Error) => error.message),
     LEFTOVER_CURSOR,
   );
   expect(refusal).toContain("That account no longer exists.");
-  const bound = await page.evaluate(() => window.infinitary.settings.getFirstmateAccount());
+  const bound = await page.evaluate(() => window.heygm.settings.getFirstmateAccount());
   expect(bound).toBe(CODEX_PERSONAL);
 
   // And nothing was deleted: the store and its registry row stay on disk.
@@ -406,7 +406,7 @@ test("the account pin toggles and persists", async () => {
   const { page } = launched;
   const work = page.locator(`[data-account-row="${CODEX_WORK}"]`);
   const preferred = async () =>
-    (await page.evaluate(() => window.infinitary.accounts.list()))
+    (await page.evaluate(() => window.heygm.accounts.list()))
       .filter((account) => account.pinned)
       .map((account) => account.id);
   await expect(page.locator("[data-crew-preferred]")).toHaveCount(0);
@@ -453,13 +453,13 @@ async function offCodexModel(page: Page): Promise<{ key: string; label: string }
   const id = starterFor("openai-codex", "medium");
   const codexRow = (view: ModelSlotsView) =>
     view.models.find((row) => row.provider === "openai-codex" && row.id === id);
-  let view = await page.evaluate(() => window.infinitary.models.slots());
+  let view = await page.evaluate(() => window.heygm.models.slots());
   const model = codexRow(view);
   if (!model) throw new Error(`Codex's medium starter ${id} is not listed`);
   const key = offeringKey(model);
   for (const level of model.slots) {
     view = await page.evaluate(
-      ({ offering, slot }) => window.infinitary.models.setSlotMembership(offering, slot, false),
+      ({ offering, slot }) => window.heygm.models.setSlotMembership(offering, slot, false),
       { offering: key, slot: level },
     );
   }

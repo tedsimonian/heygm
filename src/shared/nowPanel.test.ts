@@ -435,14 +435,14 @@ describe("waiting on you holds only what the captain can act on now", () => {
   it("leaves a held merge card's task out of Waiting on you and its project's count, put aside or not", () => {
     const idle = task({
       id: "t1",
-      projectId: "infinitary",
+      projectId: "heygm",
       status: "active",
       activity: "idle",
       title: "Keep kept jobs and task stops through a first mate's move",
       waitingCardId: heldMerge.id,
       waitingCardMerges: true,
     });
-    const project = { id: "infinitary", name: "infinitary", counts: { waitingOnYou: 1 } };
+    const project = { id: "heygm", name: "heygm", counts: { waitingOnYou: 1 } };
     const board = { seq: 1, at: 1, projects: [project], tasks: [idle], links: [] } as never;
     for (const card of [heldMerge, putAside(heldMerge)]) {
       const presented = presentBoard(board, [card]);
@@ -483,7 +483,7 @@ describe("nowGroupsOf", () => {
     const reviews = [1, 2].map((n) =>
       task({ id: `review-${n}`, parentId: "fix", title: "Review: Fix: browser command", ...done }),
     );
-    const app = task({ id: "ios", title: "Infinitary iOS app", startPolicy: "on-request" });
+    const app = task({ id: "ios", title: "HeyGM iOS app", startPolicy: "on-request" });
     const plan = task({ id: "plan", parentId: "ios", title: "Plan: split the iOS app", ...done });
     const join = task({
       id: "join",

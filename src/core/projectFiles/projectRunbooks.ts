@@ -32,7 +32,7 @@ import {
 } from "./runbookFolders";
 
 /**
- * Runbooks from a repository's own `.infinitary/runbooks/` folder
+ * Runbooks from a repository's own `.heygm/runbooks/` folder
  * (docs/project-files.md, "Runbooks"; INF-14675's approved plan, part 1).
  * The one writer of their saved switches and kept copies, under
  * `<userData>/project-runbooks/`.

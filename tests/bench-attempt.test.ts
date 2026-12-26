@@ -23,16 +23,16 @@ describe("a dry-run attempt", () => {
   it("writes a scored row with the attempt's usage and routing from a spaced project path", () => {
     // Preserve the script's symlinked path so its fixture check lives under
     // this alias even on a CI checkout whose own path has no spaces.
-    const alias = join(scratchDir("infinitary-bench-alias-"), "project's spaced path");
+    const alias = join(scratchDir("heygm-bench-alias-"), "project's spaced path");
     symlinkSync(PROJECT, alias, "dir");
     const cli = join(alias, "scripts", "bench", "run-attempt.ts");
-    const out = join(scratchDir("infinitary-bench-attempt-"), "attempt");
+    const out = join(scratchDir("heygm-bench-attempt-"), "attempt");
     const run = spawnSync(
       process.execPath,
       ["--preserve-symlinks-main", cli, "--dry-run", "--out", out],
       {
         encoding: "utf8",
-        cwd: scratchDir("infinitary-bench-cwd-"),
+        cwd: scratchDir("heygm-bench-cwd-"),
       },
     );
     expect(run.status, `${run.stdout}\n${run.stderr}`).toBe(0);

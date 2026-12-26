@@ -18,4 +18,4 @@ pnpm exec electron-builder --mac dmg --universal --publish never \
   --prepackaged "$APP" --config electron-builder.yml \
   -c.mac.identity=null -c.mac.notarize=false -c.dmg.sign=false \
   "-c.extraMetadata.version=$VERSION" "-c.directories.output=$OUTPUT" \
-  "-c.artifactName=Infinitary-${VERSION}-mac-universal.dmg"
+  "-c.artifactName=HeyGM-${VERSION}-mac-universal.dmg"

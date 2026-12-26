@@ -50,7 +50,7 @@ import { fakeBinding, fakeSession } from "./helpers/fakeSession";
  *
  * Every run records the session afresh and reads it back through the one
  * session reader and the replay, so a client that changes what it
- * writes fails here, not in a baseline. `INFINITARY_WRITE_CLAUDE_FIXTURE=1`
+ * writes fails here, not in a baseline. `HEYGM_WRITE_CLAUDE_FIXTURE=1`
  * also exports the recording through the replay's own export path (its
  * scrub pass included) to `tests/fixtures/replay/sep26-claude/`, the
  * committed fixture the gate replays.
@@ -61,7 +61,7 @@ import { fakeBinding, fakeSession } from "./helpers/fakeSession";
 vi.setConfig({ testTimeout: 15_000 });
 
 const FIXTURE = resolve(__dirname, "fixtures", "replay", "sep26-claude");
-const WRITE_FIXTURE = process.env.INFINITARY_WRITE_CLAUDE_FIXTURE === "1";
+const WRITE_FIXTURE = process.env.HEYGM_WRITE_CLAUDE_FIXTURE === "1";
 /** Where the committed fixture says the recording's userData lived. */
 const FIXTURE_USER_DATA = "/Users/captain/Library/Application Support/firstmate-3000";
 

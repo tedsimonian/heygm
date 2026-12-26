@@ -63,7 +63,7 @@ function expectSameFolder(copy: string, program: Buffer): void {
 
 describe("cloneOrCopy", () => {
   it("copies a folder whole, links kept as links, sharing the program's blocks on a Mac", async () => {
-    const dir = scratchDir("infinitary-clone-");
+    const dir = scratchDir("heygm-clone-");
     const program = plantFolder(join(dir, "source"));
 
     cloneOrCopy(join(dir, "source"), join(dir, "copy"));
@@ -73,7 +73,7 @@ describe("cloneOrCopy", () => {
   });
 
   it("lands a plain copy when cloning cannot run", async () => {
-    const dir = scratchDir("infinitary-clone-");
+    const dir = scratchDir("heygm-clone-");
     const program = plantFolder(join(dir, "source"));
 
     cloneOrCopy(join(dir, "source"), join(dir, "copy"), { cp: "/usr/bin/false" });
@@ -83,7 +83,7 @@ describe("cloneOrCopy", () => {
   });
 
   it("refuses a target that already exists", () => {
-    const dir = scratchDir("infinitary-clone-");
+    const dir = scratchDir("heygm-clone-");
     plantFolder(join(dir, "source"));
     mkdirSync(join(dir, "copy"));
 
@@ -96,7 +96,7 @@ describe("cloneOrCopy", () => {
  * prunes (git-lfs, Git Credential Manager) and a link between programs.
  */
 function plantArchive(cacheDir: string, arch: Arch): ManifestEntry & { git: Buffer } {
-  const tree = scratchDir("infinitary-git-archive-");
+  const tree = scratchDir("heygm-git-archive-");
   const git = randomBytes(MIB);
   const core = join(tree, "libexec", "git-core");
   mkdirSync(join(tree, "bin"), { recursive: true });
@@ -137,17 +137,17 @@ function expectPlacedGit(vendorDir: string, arch: Arch, entry: ManifestEntry & {
     "git-upload-pack",
   ]);
   expect(readlinkSync(join(tree, "libexec", "git-core", "git-upload-pack"))).toBe("../../bin/git");
-  expect(readFileSync(join(tree, ".infinitary-source"), "utf8")).toBe(
+  expect(readFileSync(join(tree, ".heygm-source"), "utf8")).toBe(
     `${entry.name} ${entry.checksum}\n`,
   );
 }
 
 describe("ensure-bundled-git.ts", () => {
   it("unpacks each archive once and clones its pruned tree into every working copy", async () => {
-    const cacheDir = scratchDir("infinitary-git-cache-");
+    const cacheDir = scratchDir("heygm-git-cache-");
     const { entryFor } = plantArchives(cacheDir);
-    const first = join(scratchDir("infinitary-copy-a-"), "vendor", "git");
-    const second = join(scratchDir("infinitary-copy-b-"), "vendor", "git");
+    const first = join(scratchDir("heygm-copy-a-"), "vendor", "git");
+    const second = join(scratchDir("heygm-copy-b-"), "vendor", "git");
 
     await ensureBundledGit({ vendorDir: first, cacheDir, entryFor });
     // The second working copy needs neither the archive nor the network.
@@ -166,12 +166,12 @@ describe("ensure-bundled-git.ts", () => {
   });
 
   it("leaves a placed tree alone and replaces one stamped for another archive", async () => {
-    const cacheDir = scratchDir("infinitary-git-cache-");
+    const cacheDir = scratchDir("heygm-git-cache-");
     const { entryFor } = plantArchives(cacheDir);
-    const vendorDir = join(scratchDir("infinitary-copy-"), "vendor", "git");
+    const vendorDir = join(scratchDir("heygm-copy-"), "vendor", "git");
     await ensureBundledGit({ vendorDir, cacheDir, entryFor });
     const placed = statSync(join(vendorDir, "darwin-arm64", "bin", "git")).ino;
-    writeFileSync(join(vendorDir, "darwin-x64", ".infinitary-source"), "an-older-archive 0\n");
+    writeFileSync(join(vendorDir, "darwin-x64", ".heygm-source"), "an-older-archive 0\n");
 
     await ensureBundledGit({ vendorDir, cacheDir, entryFor });
 
@@ -181,7 +181,7 @@ describe("ensure-bundled-git.ts", () => {
   });
 
   it("keeps the cached tree another install placed first", () => {
-    const cacheDir = scratchDir("infinitary-git-cache-");
+    const cacheDir = scratchDir("heygm-git-cache-");
     const { entryFor } = plantArchives(cacheDir);
     const entry = entryFor("arm64");
     const tree = cachedTreeDir(entry, cacheDir);
@@ -205,7 +205,7 @@ describe("copy-ort-assets.mjs", () => {
   it("places the installed runtime files over the last run's, cloned on a Mac", async () => {
     const script = pathToFileURL(join(repoRoot, "scripts", "copy-ort-assets.mjs")).href;
     const { FILES, ortDist, copyOrtAssets } = (await import(script)) as OrtAssets;
-    const outDir = join(scratchDir("infinitary-ort-"), "generated", "ort");
+    const outDir = join(scratchDir("heygm-ort-"), "generated", "ort");
 
     copyOrtAssets({ outDir });
     copyOrtAssets({ outDir });
@@ -235,7 +235,7 @@ describe.runIf(isMac)("one unpacked Electron for every working copy", () => {
   `;
   let folder: string;
   beforeEach(() => {
-    folder = scratchDir("infinitary-electron-shared-");
+    folder = scratchDir("heygm-electron-shared-");
   });
 
   /** The install's own step, with a home of its own for the kept trees. */
@@ -260,7 +260,7 @@ describe.runIf(isMac)("one unpacked Electron for every working copy", () => {
       unpacked: existsSync(join(electronDir, "unpacked.log")),
     };
   }
-  const kept = () => join(folder, "home", "Library", "Caches", "infinitary", "electron");
+  const kept = () => join(folder, "home", "Library", "Caches", "heygm", "electron");
 
   it("unpacks a version once and clones it into every later copy", async () => {
     const first = install("first");

@@ -25,7 +25,7 @@ export async function makeTamperedCopy(
   version: string,
   work: string,
 ): Promise<string> {
-  const source = `Infinitary-${version}-universal.zip`;
+  const source = `HeyGM-${version}-universal.zip`;
   const digests: Record<string, unknown> = JSON.parse(
     readFileSync(join(fixtures, "digests.json"), "utf8"),
   );
@@ -41,13 +41,13 @@ export async function makeTamperedCopy(
   const unpacked = mkdtempSync(join(work, "installer-invalid-signature-"));
   try {
     execFileSync("/usr/bin/ditto", ["-x", "-k", join(fixtures, source), unpacked]);
-    appendFileSync(join(unpacked, "Infinitary.app/Contents/Resources/app.asar"), "\n");
+    appendFileSync(join(unpacked, "HeyGM.app/Contents/Resources/app.asar"), "\n");
     execFileSync("/usr/bin/ditto", [
       "-c",
       "-k",
       "--sequesterRsrc",
       "--keepParent",
-      join(unpacked, "Infinitary.app"),
+      join(unpacked, "HeyGM.app"),
       join(feed, TAMPERED_COPY),
     ]);
   } finally {

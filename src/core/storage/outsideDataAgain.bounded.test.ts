@@ -38,7 +38,7 @@ const PARTS: Record<string, Part> = {
   "cleaned by an earlier version": { text: EARLIER_NOTE, asks: 1, after: EARLIER_NOTE },
 };
 
-const ASK = `infinitary-integrations-axi call Google read_message '{"id":"18f2a9c4b1d07e55"}'`;
+const ASK = `heygm-integrations-axi call Google read_message '{"id":"18f2a9c4b1d07e55"}'`;
 
 type Writer = { call: (asks: number) => string; result: (text: string) => string };
 const line = (entry: object) =>

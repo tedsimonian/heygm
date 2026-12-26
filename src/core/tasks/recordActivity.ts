@@ -36,7 +36,7 @@ import {
 } from "@shared/tasks";
 import { type MarkedThrough, markedThroughOf, THROUGH_THE_VOICE } from "@shared/through";
 import { commitSchema } from "@shared/workIdentity";
-import { INFINITARY_COMMAND } from "../integrations/commandWords";
+import { HEYGM_COMMAND } from "../integrations/commandWords";
 import type { TaskConcernRelation } from "../storage/taskEventStore";
 import { keptLoadRunInEvent } from "./keptLoadRuns";
 import { savedSaid } from "./taskFeed";
@@ -164,8 +164,8 @@ type ProducedRow = Omit<TaskActivityRow, "folded"> & ProducedLine & { folded?: P
  *   reads as its first sentence under the card's title;
  * - a move a panel made on the captain's click says which panel
  *   (`data.panel`, docs/ui-plugins.md "A panel's cards"), and a change the
- *   captain made through `infinitary-axi` says so (`data.through`,
- *   docs/axi-commands.md, "Infinitary from your terminal"), as does one a
+ *   captain made through `heygm-axi` says so (`data.through`,
+ *   docs/axi-commands.md, "HeyGM from your terminal"), as does one a
  *   call's voice made on the card in front (docs/live-voice.md);
  * - another task's event that concerns this one (FI3-1189's rule 1) is a
  *   row naming that task (`from`), in its time: what happened to it, by how
@@ -666,7 +666,7 @@ function fromLine(
         })
       : said(stopped ? "recordFromCommand" : "recordFromCommandStop", {
           words,
-          command: INFINITARY_COMMAND,
+          command: HEYGM_COMMAND,
         });
   return typeof words === "string" ? verbatim(englishOf(qualified)) : saidLine(qualified);
 }

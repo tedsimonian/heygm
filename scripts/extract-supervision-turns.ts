@@ -975,7 +975,7 @@ export type SupervisionTurnCounts = {
 
 /**
  * The whole extraction. The gate is checked FIRST: a packaged build without
- * `INFINITARY_DEV_OBSERVE=1` must not so much as open a transcript.
+ * `HEYGM_DEV_OBSERVE=1` must not so much as open a transcript.
  */
 export function extractSupervisionTurns(
   options: SupervisionExtractOptions,
@@ -1165,7 +1165,7 @@ have no model input; they remain in the output, never invented transcripts.
   pnpm extract:supervision [options]      (or: node scripts/extract-supervision-turns.ts)
 
   --user-data <dir>             pre-S7c exported userData (default: the platform userData
-                                path, or INFINITARY_USER_DATA_DIR, for retained archives)
+                                path, or HEYGM_USER_DATA_DIR, for retained archives)
   --supervision-sessions <dir>  archived transcripts (default: <user-data>/supervision/sessions)
   --db <path>                   firstmate.db (default: <user-data>/firstmate.db)
   --session-file <path>         one transcript; repeatable, overrides --supervision-sessions
@@ -1173,7 +1173,7 @@ have no model input; they remain in the output, never invented transcripts.
   --help, -h
 
 Local development only: this command needs an unpackaged build, or an explicit
-INFINITARY_DEV_OBSERVE=1 (docs/dev-observe.md, "Hard gate"). Read-only; nothing
+HEYGM_DEV_OBSERVE=1 (docs/dev-observe.md, "Hard gate"). Read-only; nothing
 leaves the box. pnpm export:corpus writes the same records as supervision-turns.jsonl.`;
 
 export function summarize(

@@ -27,7 +27,7 @@ afterEach(() => {
 });
 
 function arrange(served: string[][] | undefined) {
-  const root = scratchDir("infinitary-story-sections-");
+  const root = scratchDir("heygm-story-sections-");
   const media = join(root, "cards");
   const worktree = join(root, "work");
   const evidence = join(root, "evidence");

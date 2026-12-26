@@ -55,7 +55,7 @@ export function ownerGaps(
 }
 
 const PRODUCTION = /^ios\/.*\.swift$/;
-const TEST_CODE = /\/(?:InfinitaryUITests|InfinitaryTests|Tests)\//;
+const TEST_CODE = /\/(?:HeyGMUITests|HeyGMTests|Tests)\//;
 
 /** The repository's UI test files and production Swift files, as `git ls-files` lists them under `root`. */
 export function phoneSwiftFiles(root: string): { tests: Map<string, string>; production: Map<string, string> } {

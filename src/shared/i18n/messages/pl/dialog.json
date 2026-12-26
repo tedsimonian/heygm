@@ -5,9 +5,9 @@
   "dialogChoose": "Wybierz",
   "dialogExport": "Eksportuj",
   "dialogLeaveIt": "Zostaw",
-  "dialogOnceClosedDetail": "Skorzystaj z okna tej aplikacji. Jeśli żadne okno nie pojawiło się na wierzchu, aplikacja może jeszcze kończyć pracę – możesz otworzyć Infinitary tutaj, gdy się zamknie.",
-  "dialogOpenInDock": "Infinitary jest już otwarte.",
-  "dialogOpenInDockDetail": "Kliknij Infinitary w Docku, aby pokazać okno aplikacji.",
+  "dialogOnceClosedDetail": "Skorzystaj z okna tej aplikacji. Jeśli żadne okno nie pojawiło się na wierzchu, aplikacja może jeszcze kończyć pracę – możesz otworzyć HeyGM tutaj, gdy się zamknie.",
+  "dialogOpenInDock": "HeyGM jest już otwarte.",
+  "dialogOpenInDockDetail": "Kliknij HeyGM w Docku, aby pokazać okno aplikacji.",
   "dialogOpenOnceClosed": "Otwórz tutaj po zamknięciu",
-  "dialogSandboxOffPackageDetail": "Piaskownica oddziela strony internetowe i karty od reszty twojego komputera. Ten system nie pozwala Infinitary jej utworzyć, jak to bywa w kontenerze, więc Infinitary działa bez niej."
+  "dialogSandboxOffPackageDetail": "Piaskownica oddziela strony internetowe i karty od reszty twojego komputera. Ten system nie pozwala HeyGM jej utworzyć, jak to bywa w kontenerze, więc HeyGM działa bez niej."
 }

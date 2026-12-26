@@ -653,7 +653,7 @@ describe("GitLabForge", () => {
       await forge.putIn(
         {
           ...change,
-          body: "<!-- infinitary-story:x:start -->\n## Why",
+          body: "<!-- heygm-story:x:start -->\n## Why",
           squashMessage: "The meter reads on time.",
         },
         change.headSha,
@@ -1015,10 +1015,10 @@ describe("GitLabForge", () => {
       expect(url.searchParams.get("ref")).toBe("trunk");
       if (url.searchParams.get("path") === ".gitlab")
         return Response.json([
-          { id: "1".repeat(40), name: "infinitary", type: "tree", path: ".gitlab/infinitary" },
-          blob("infinitary-queue.yml"),
-          blob("infinitary-batch.yml"),
-          blob("infinitary-batch-checks.yml"),
+          { id: "1".repeat(40), name: "heygm", type: "tree", path: ".gitlab/heygm" },
+          blob("heygm-queue.yml"),
+          blob("heygm-batch.yml"),
+          blob("heygm-batch-checks.yml"),
           blob("merge_request_templates.md"),
         ]);
       // GitLab answers 404 for a folder the branch does not hold.
@@ -1027,9 +1027,9 @@ describe("GitLabForge", () => {
 
     expect(await forge.teamQueueLeftovers()).toEqual({
       files: [
-        ".gitlab/infinitary-queue.yml",
-        ".gitlab/infinitary-batch.yml",
-        ".gitlab/infinitary-batch-checks.yml",
+        ".gitlab/heygm-queue.yml",
+        ".gitlab/heygm-batch.yml",
+        ".gitlab/heygm-batch-checks.yml",
       ],
     });
   });

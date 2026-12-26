@@ -9,7 +9,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 const temporaryDirs: string[] = [];
 
 function temporaryCheckout() {
-  const dir = scratchDir("infinitary-e2e-launch-");
+  const dir = scratchDir("heygm-e2e-launch-");
   temporaryDirs.push(dir);
   return dir;
 }
@@ -52,7 +52,7 @@ describe("e2e Electron launch guard", () => {
  * (tests/helpers/networkFence.test.ts).
  */
 describe("the hermetic environment", () => {
-  it("sends phone pushes to the dead loopback relay instead of Infinitary's relay", () => {
+  it("sends phone pushes to the dead loopback relay instead of HeyGM's relay", () => {
     const dir = temporaryCheckout();
     const env = hermeticEnv({ userDataDir: dir, homeDir: dir, loopbackPort: "40123" });
 

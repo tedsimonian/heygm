@@ -455,7 +455,7 @@ export function googleMcp(options: GoogleMcpOptions): {
   const connected = (): Promise<Client> => {
     connecting ??= (async () => {
       const client = new Client(
-        { name: "infinitary", version: options.version },
+        { name: "heygm", version: options.version },
         {
           versionNegotiation: { mode: "auto" },
           // A form can reach a person, but no handler answers one: the captain does, on a card.

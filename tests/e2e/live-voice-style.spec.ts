@@ -42,12 +42,12 @@ const setups = () =>
 test("How it sounds sets Grok Voice's speaker and pace, reaching a call under way and falling back to Standard when refused", async () => {
   standIn = new VoiceStandIn();
   const url = await standIn.start();
-  const userDataDir = scratchDir("infinitary-live-voice-style-");
+  const userDataDir = scratchDir("heygm-live-voice-style-");
   seedGrokVoicePicked(userDataDir);
   launched = await launchApp({
     userDataDir,
     withMockProvider: true,
-    env: { INFINITARY_LIVE_VOICE_GROK_URL: url },
+    env: { HEYGM_LIVE_VOICE_GROK_URL: url },
   });
   const app = launched;
   const { page } = app;

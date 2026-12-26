@@ -254,7 +254,7 @@ it("draws personal panels when the first link reading finds the home already in 
 /** What the store reads again when the link comes back or the window catches up, each answering as the core does. */
 function stubWindowReads(): void {
   vi.stubGlobal("window", {
-    infinitary: {
+    heygm: {
       releaseNotes: { list: vi.fn(async () => null) },
       devices: { shown: vi.fn(async () => ({ shown: true })) },
       secrets: { shown: vi.fn(async () => ({ shown: true })) },

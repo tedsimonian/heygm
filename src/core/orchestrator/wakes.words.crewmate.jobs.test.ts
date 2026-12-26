@@ -35,7 +35,7 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
         },
       },
       words:
-        'The time this task was waiting for has come. Your background job 30d411a0 is still running after 1h: "pnpm test:repeats". Read its output so far: if it is stuck or waiting on something that will not come, stop it with `infinitary-load-axi cancel 30d411a0` and say so; if it is still making progress, report again with check_back for your next look. Carry on from where you stopped.',
+        'The time this task was waiting for has come. Your background job 30d411a0 is still running after 1h: "pnpm test:repeats". Read its output so far: if it is stuck or waiting on something that will not come, stop it with `heygm-load-axi cancel 30d411a0` and say so; if it is still making progress, report again with check_back for your next look. Carry on from where you stopped.',
     },
     {
       // The host's key for a Claude client's unnamed work is no id the crewmate saw.
@@ -72,7 +72,7 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
           kind: "timed-wait-over",
           reason: "the dependency install",
           job: {
-            command: "infinitary-load-axi run --processors 4 --memory-mib 12288 -- pnpm install",
+            command: "heygm-load-axi run --processors 4 --memory-mib 12288 -- pnpm install",
             runMs: 420_000,
             jobId: "5d1e9c07",
             waiting: { waitedMs: 360_000, computer: "Mac mini", ahead: 2, reason: "line" },
@@ -80,7 +80,7 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
         },
       },
       words:
-        'The time this task was waiting for has come (the dependency install). Your background job 5d1e9c07 has not started yet: its heavy run "infinitary-load-axi run --processors 4 --memory-mib 12288 -- pnpm install" has waited 6m in Mac mini\'s heavy-run line, with 2 runs ahead, and starts once the runs ahead of it have started. If you no longer need it, stop it with `infinitary-load-axi cancel 5d1e9c07` and say so; otherwise report again with check_back for your next look. Carry on from where you stopped.',
+        'The time this task was waiting for has come (the dependency install). Your background job 5d1e9c07 has not started yet: its heavy run "heygm-load-axi run --processors 4 --memory-mib 12288 -- pnpm install" has waited 6m in Mac mini\'s heavy-run line, with 2 runs ahead, and starts once the runs ahead of it have started. If you no longer need it, stop it with `heygm-load-axi cancel 5d1e9c07` and say so; otherwise report again with check_back for your next look. Carry on from where you stopped.',
     },
     {
       name: "with a job whose heavy run waits for disk space",
@@ -88,7 +88,7 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
         facts: {
           kind: "timed-wait-over",
           job: {
-            command: "infinitary-load-axi run --processors 2 --memory-mib 4096 -- pnpm build",
+            command: "heygm-load-axi run --processors 2 --memory-mib 4096 -- pnpm build",
             runMs: 3_600_000,
             jobId: "30d411a0",
             waiting: {
@@ -102,7 +102,7 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
         },
       },
       words:
-        'The time this task was waiting for has come. Your background job 30d411a0 has not started yet: its heavy run "infinitary-load-axi run --processors 2 --memory-mib 4096 -- pnpm build" has waited 59m in this computer\'s heavy-run line, with 1 run ahead, and starts once the disk holding its work has free space again. If you no longer need it, stop it with `infinitary-load-axi cancel 30d411a0` and say so; otherwise report again with check_back for your next look. Carry on from where you stopped.',
+        'The time this task was waiting for has come. Your background job 30d411a0 has not started yet: its heavy run "heygm-load-axi run --processors 2 --memory-mib 4096 -- pnpm build" has waited 59m in this computer\'s heavy-run line, with 1 run ahead, and starts once the disk holding its work has free space again. If you no longer need it, stop it with `heygm-load-axi cancel 30d411a0` and say so; otherwise report again with check_back for your next look. Carry on from where you stopped.',
     },
     {
       name: "bare",
@@ -150,28 +150,28 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
       wake: {
         facts: {
           kind: "check-back-ask",
-          command: "infinitary-load-axi run --processors 4 --memory-mib 12288 -- pnpm install",
+          command: "heygm-load-axi run --processors 4 --memory-mib 12288 -- pnpm install",
           runMs: 420_000,
           boundMs: 7_200_000,
           waiting: { waitedMs: 360_000, computer: "Mac mini", ahead: 0, reason: "pressure" },
         },
       },
       words:
-        "Your turn ended while your background job has not started yet: its heavy run \"infinitary-load-axi run --processors 4 --memory-mib 12288 -- pnpm install\" has waited 6m in Mac mini's heavy-run line, with no runs ahead, and starts once the computer's memory pressure eases. Nothing tells you when it starts. Report again with check_back: how many minutes until you look at it again, and what you wait for. The app wakes you then with the job's facts. If you are not waiting on it, say so in that report.",
+        "Your turn ended while your background job has not started yet: its heavy run \"heygm-load-axi run --processors 4 --memory-mib 12288 -- pnpm install\" has waited 6m in Mac mini's heavy-run line, with no runs ahead, and starts once the computer's memory pressure eases. Nothing tells you when it starts. Report again with check_back: how many minutes until you look at it again, and what you wait for. The app wakes you then with the job's facts. If you are not waiting on it, say so in that report.",
     },
     {
       name: "with a job whose heavy run waits for its computer's readings",
       wake: {
         facts: {
           kind: "check-back-ask",
-          command: "infinitary-load-axi run --processors 2 --memory-mib 2048 -- pnpm test",
+          command: "heygm-load-axi run --processors 2 --memory-mib 2048 -- pnpm test",
           runMs: 60_000,
           boundMs: 7_200_000,
           waiting: { waitedMs: 60_000, computer: "Studio", ahead: 0, reason: "unavailable" },
         },
       },
       words:
-        "Your turn ended while your background job has not started yet: its heavy run \"infinitary-load-axi run --processors 2 --memory-mib 2048 -- pnpm test\" has waited 1m in Studio's heavy-run line, with no runs ahead, and starts once the computer's readings come back. Nothing tells you when it starts. Report again with check_back: how many minutes until you look at it again, and what you wait for. The app wakes you then with the job's facts. If you are not waiting on it, say so in that report.",
+        "Your turn ended while your background job has not started yet: its heavy run \"heygm-load-axi run --processors 2 --memory-mib 2048 -- pnpm test\" has waited 1m in Studio's heavy-run line, with no runs ahead, and starts once the computer's readings come back. Nothing tells you when it starts. Report again with check_back: how many minutes until you look at it again, and what you wait for. The app wakes you then with the job's facts. If you are not waiting on it, say so in that report.",
     },
   ],
   // INF-11418: a lab run's demand and run time from a line journal, with a quiet stretch added.
@@ -190,7 +190,7 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
         },
       },
       words:
-        "Your heavy run 32bfca7f-d888-459c-89b7-fe6e0e183810 on Mac mini has used almost no processor for 10m while 36 other runs wait in its line. It holds 1 processor and 2.40 GB declared and has run 1h 35m. If its program is stuck or waiting on something that will not come, end it with `infinitary-load-axi cancel 32bfca7f-d888-459c-89b7-fe6e0e183810` and say so in your next report; if it is still making progress, leave it running. The app stopped nothing.",
+        "Your heavy run 32bfca7f-d888-459c-89b7-fe6e0e183810 on Mac mini has used almost no processor for 10m while 36 other runs wait in its line. It holds 1 processor and 2.40 GB declared and has run 1h 35m. If its program is stuck or waiting on something that will not come, end it with `heygm-load-axi cancel 32bfca7f-d888-459c-89b7-fe6e0e183810` and say so in your next report; if it is still making progress, leave it running. The app stopped nothing.",
     },
     {
       name: "a run with no saved admission time and one run waiting",
@@ -205,7 +205,7 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
         },
       },
       words:
-        "Your heavy run 32bfca7f-d888-459c-89b7-fe6e0e183810 on This computer has used almost no processor for 11m while 1 other run waits in its line. It holds 4 processors and 8.00 GB declared. If its program is stuck or waiting on something that will not come, end it with `infinitary-load-axi cancel 32bfca7f-d888-459c-89b7-fe6e0e183810` and say so in your next report; if it is still making progress, leave it running. The app stopped nothing.",
+        "Your heavy run 32bfca7f-d888-459c-89b7-fe6e0e183810 on This computer has used almost no processor for 11m while 1 other run waits in its line. It holds 4 processors and 8.00 GB declared. If its program is stuck or waiting on something that will not come, end it with `heygm-load-axi cancel 32bfca7f-d888-459c-89b7-fe6e0e183810` and say so in your next report; if it is still making progress, leave it running. The app stopped nothing.",
     },
   ],
   // INF-17878: the voice run of SCR-3109 past four times its ask, and the captain's "like asking
@@ -230,7 +230,7 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
         },
       },
       words:
-        "Your heavy run a6e8e1e1-dbb5-4011-91a1-3c13579224e0 on MacBook Pro has held at least 35.16 GB for 1m and holds 36.00 GB now, graphics and compressed memory included. You declared 8.79 GB. That is at least 4 times your ask, so other work there can run short of memory. If the run was not meant to grow this far, such as a cache with no limit or more workers than you planned, stop it with `infinitary-load-axi cancel a6e8e1e1-dbb5-4011-91a1-3c13579224e0` and start it again with a limit of its own; on a Mac, `taskpolicy -m <MiB>` before the program ends that program if it passes the limit. If the work needs this much, leave it running and declare that next time. Say which in your next report. The app stopped nothing. To reach you now, the app moved the command you were waiting on to the background: it keeps running, and your client tells you when it ends.",
+        "Your heavy run a6e8e1e1-dbb5-4011-91a1-3c13579224e0 on MacBook Pro has held at least 35.16 GB for 1m and holds 36.00 GB now, graphics and compressed memory included. You declared 8.79 GB. That is at least 4 times your ask, so other work there can run short of memory. If the run was not meant to grow this far, such as a cache with no limit or more workers than you planned, stop it with `heygm-load-axi cancel a6e8e1e1-dbb5-4011-91a1-3c13579224e0` and start it again with a limit of its own; on a Mac, `taskpolicy -m <MiB>` before the program ends that program if it passes the limit. If the work needs this much, leave it running and declare that next time. Say which in your next report. The app stopped nothing. To reach you now, the app moved the command you were waiting on to the background: it keeps running, and your client tells you when it ends.",
     },
     {
       name: "a run on a computer that reads resident memory",
@@ -244,7 +244,7 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
         },
       },
       words:
-        "Your heavy run 32bfca7f-d888-459c-89b7-fe6e0e183810 on Studio has held at least 4.00 GB for 1m and holds 5.00 GB now. You declared 2.00 GB. That is at least 2 times your ask, so other work there can run short of memory. If the run was not meant to grow this far, such as a cache with no limit or more workers than you planned, stop it with `infinitary-load-axi cancel 32bfca7f-d888-459c-89b7-fe6e0e183810` and start it again with a limit of its own. If the work needs this much, leave it running and declare that next time. Say which in your next report. The app stopped nothing.",
+        "Your heavy run 32bfca7f-d888-459c-89b7-fe6e0e183810 on Studio has held at least 4.00 GB for 1m and holds 5.00 GB now. You declared 2.00 GB. That is at least 2 times your ask, so other work there can run short of memory. If the run was not meant to grow this far, such as a cache with no limit or more workers than you planned, stop it with `heygm-load-axi cancel 32bfca7f-d888-459c-89b7-fe6e0e183810` and start it again with a limit of its own. If the work needs this much, leave it running and declare that next time. Say which in your next report. The app stopped nothing.",
     },
     {
       name: "a run averaging 8 processors on an ask of 2",
@@ -258,7 +258,7 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
         },
       },
       words:
-        "Your heavy run 32bfca7f-d888-459c-89b7-fe6e0e183810 on Mac mini has used 8.0 processors on average over the last 5m. You declared 2. That is at least 4 times your ask, so other work there slows. If the run was not meant to spread this far, such as more workers than you planned, stop it with `infinitary-load-axi cancel 32bfca7f-d888-459c-89b7-fe6e0e183810` and start it again with a limit of its own. If the work needs this many, leave it running and declare that next time. Say which in your next report. The app stopped nothing.",
+        "Your heavy run 32bfca7f-d888-459c-89b7-fe6e0e183810 on Mac mini has used 8.0 processors on average over the last 5m. You declared 2. That is at least 4 times your ask, so other work there slows. If the run was not meant to spread this far, such as more workers than you planned, stop it with `heygm-load-axi cancel 32bfca7f-d888-459c-89b7-fe6e0e183810` and start it again with a limit of its own. If the work needs this many, leave it running and declare that next time. Say which in your next report. The app stopped nothing.",
     },
   ],
   // #480 (INF-11789's plan, part 2): the lab VM's 2,960,756 kB of memory gives a

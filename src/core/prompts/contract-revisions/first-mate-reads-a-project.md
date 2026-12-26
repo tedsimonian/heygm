@@ -5,7 +5,7 @@ The captain asked for the reads "via axi as much as possible", so they are two v
 
 What the first mate is now told:
 
-- While its commands are on, its command list holds `infinitary-project-axi read` (`read_project_file`) and `infinitary-project-axi search` (`search_project`), with each tool's own description and fields.
+- While its commands are on, its command list holds `heygm-project-axi read` (`read_project_file`) and `heygm-project-axi search` (`search_project`), with each tool's own description and fields.
   The read's description is the one home of when to read: an ask that names its files, or that a few reads settle, it reads and answers on its own card; a wider survey, anything that changes a file and anything that needs a program run go to a crewmate as before.
   It also says the project's own instructions file is not read for it, so it reads that too when the answer depends on how the project works.
 - With its commands off it holds neither, and its tool list and descriptions are unchanged.

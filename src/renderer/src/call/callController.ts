@@ -228,7 +228,7 @@ function sharedOf(view: CallView): SharedCall | null {
 }
 
 function share(call: SharedCall | null): void {
-  void window.infinitary.voice.shareCall(call).catch(() => {});
+  void window.heygm.voice.shareCall(call).catch(() => {});
 }
 
 /** Tells the other pages how this page's call stands whenever it changes, until it ends. */
@@ -286,7 +286,7 @@ function asked(ask: CallAsk): void {
  * Started once per page.
  */
 export function followSharedCall(): () => void {
-  const api = window.infinitary.voice;
+  const api = window.heygm.voice;
   const stopShared = api.onSharedCall((call) => {
     const before = useSharedCall.getState().call;
     if (call) dropEndedTurns();
@@ -307,12 +307,12 @@ export function followSharedCall(): () => void {
 /** Asks the page holding the call another page holds, when this page holds none. */
 function askHolder(ask: CallAsk): boolean {
   if (current || useSharedCall.getState().call === null) return false;
-  void window.infinitary.voice.askCall(ask).catch(() => {});
+  void window.heygm.voice.askCall(ask).catch(() => {});
   return true;
 }
 
 function tellEnd(callId: string): void {
-  void window.infinitary.voice.callEnd(callId).catch(() => {});
+  void window.heygm.voice.callEnd(callId).catch(() => {});
 }
 
 /** The newest moment the record holds, as far as this page knows: what a turn that opens now stands after. */
@@ -399,7 +399,7 @@ function heard(call: Attempt, live: CallLive): void {
  */
 function passOn(live: Extract<CallLive, { kind: "move" | "browser" }>): boolean {
   if (!namedElsewhere) return false;
-  void window.infinitary.voice.askCall(live).catch(() => {});
+  void window.heygm.voice.askCall(live).catch(() => {});
   return true;
 }
 
@@ -437,7 +437,7 @@ async function ranMove(
   over: () => boolean,
   live: Extract<CallLive, { kind: "move" }>,
 ): Promise<void> {
-  const api = window.infinitary.voice;
+  const api = window.heygm.voice;
   const named = {
     ...(live.cardId ? { id: live.cardId } : {}),
     ...(live.card ? { title: live.card } : {}),
@@ -538,7 +538,7 @@ function follow(call: Attempt, cardAtStart: string | undefined): void {
     const card = cardInFront();
     if (card !== lastCard) {
       lastCard = card;
-      if (call.id) void window.infinitary.voice.callCard(call.id, card ?? null).catch(() => {});
+      if (call.id) void window.heygm.voice.callCard(call.id, card ?? null).catch(() => {});
     }
     const { lastTurnSeq, lastTurn } = useShellStore.getState();
     if (lastTurnSeq === lastRound) return;
@@ -586,7 +586,7 @@ export async function startCall(): Promise<CallEnd | null> {
   const place = (async () => {
     await before;
     if (call.over) return null;
-    const api = window.infinitary.voice;
+    const api = window.heygm.voice;
     // Listen before starting: the call's first pushes can arrive before its answer.
     call.unhear = api.onCall((live) => heard(call, live));
     const cardId = cardInFront();
@@ -626,7 +626,7 @@ export async function startCall(): Promise<CallEnd | null> {
  * headset to its call profile, which reopens its sound.
  */
 async function openMicrophone(call: Attempt, callId: string): Promise<void> {
-  const api = window.infinitary.voice;
+  const api = window.heygm.voice;
   const capture = new CallCapture((pcm) => {
     void api.callAudio(callId, pcm).catch(() => {});
   }, false);

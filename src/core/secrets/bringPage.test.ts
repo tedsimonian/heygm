@@ -560,7 +560,7 @@ describe("bringing a key a website shows", () => {
     const kept = await store();
     const f = await crewmate(kept, consolePage(alone()));
     const text = await f.look();
-    expect(text).toContain("infinitary-secrets-axi bring --from");
+    expect(text).toContain("heygm-secrets-axi bring --from");
     const started = await f.ask(refBy(text, keyLine));
     expect(started).toEqual({ bring: "console-key", state: "waiting" });
     const card = f.cards.at(-1);

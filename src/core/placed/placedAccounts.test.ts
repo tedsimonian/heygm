@@ -393,7 +393,7 @@ async function world(options: {
   accounts?: AccountAttachment;
   bind?: (accountId: string | undefined, providerId?: string) => Promise<SessionBinding>;
 }) {
-  const userData = scratchDir("infinitary-placed-accounts-home-");
+  const userData = scratchDir("heygm-placed-accounts-home-");
   let pairing: DevicePairing | undefined;
   const pairingNow = () => {
     pairing ??= new DevicePairing({
@@ -423,7 +423,7 @@ async function world(options: {
   await home.listen();
   const { link } = pairingNow().invite({ kind: "work", at: `127.0.0.1:${port}` });
   await home.settled();
-  const dataDir = scratchDir("infinitary-placed-accounts-computer-");
+  const dataDir = scratchDir("heygm-placed-accounts-computer-");
   const joined = await joinHome({
     text: link,
     dataDir,

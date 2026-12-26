@@ -60,7 +60,7 @@ export function restartRoute(device: DeviceView): DeviceRestartRoute | null {
   return device.inReach === true || device.otherVersion !== undefined ? "connection" : null;
 }
 
-/** Restart Infinitary: a route reaches it, and nothing settles it now. */
+/** Restart HeyGM: a route reaches it, and nothing settles it now. */
 export function offersRestart(device: DeviceView, settling = false): boolean {
   return (
     restartRoute(device) !== null &&

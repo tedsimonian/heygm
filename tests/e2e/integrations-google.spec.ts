@@ -67,7 +67,7 @@ import { focusOn, pressKey, runFromSearch, typeInto } from "./windowKeys";
  *   section at the bottom of the integrations tab"), then puts a note where
  *   Gmail's words were in the first mate's saved conversation and the
  *   rule's run, and the conversation stays (INF-952: "A person can
- *   delete the Gmail and Calendar content Infinitary saved without purging
+ *   delete the Gmail and Calendar content HeyGM saved without purging
  *   every task").
  * - Data: the stand-in Google (`tests/helpers/googleStandIn.ts`), answering
  *   in Google's documented shapes, as the run's Google and its client; one
@@ -157,9 +157,9 @@ test("development and released builds set up the person's own Google client by k
               packaged,
               withMockProvider: true,
               env: {
-                INFINITARY_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
-                INFINITARY_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
-                INFINITARY_GOOGLE_URL: "http://127.0.0.1:1",
+                HEYGM_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
+                HEYGM_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
+                HEYGM_GOOGLE_URL: "http://127.0.0.1:1",
               },
             })
           : await launchSecrets({ withMockProvider: true });
@@ -229,7 +229,7 @@ test("development and released builds set up the person's own Google client by k
           await expect(chip).toHaveText(INTEGRATION_KIND_NAMES.google);
           expect(
             await page.evaluate(
-              async () => (await window.infinitary.integrations.list()).integrations.length,
+              async () => (await window.heygm.integrations.list()).integrations.length,
             ),
           ).toBe(0);
         } finally {
@@ -243,7 +243,7 @@ test("development and released builds set up the person's own Google client by k
 
 /**
  * INF-5549's plan, piece 3: the Google row's states and the switch-over. "A
- * sign-in made with Infinitary's client keeps renewing until piece 5 and
+ * sign-in made with HeyGM's client keeps renewing until piece 5 and
  * shows Set up your own Google connection"; "while Google's page is open, the
  * row reminds the person to sign in with the account that made the client";
  * "if the token answer carries a lifetime, the row says the client is not in
@@ -260,7 +260,7 @@ test("development and released builds set up the person's own Google client by k
  * Shared resources: none; its own userData, HOME and stand-in Google.
  */
 test("the Google row moves a sign-in to the person's own client by keys", async () => {
-  const userDataDir = scratchDir("infinitary-google-own-");
+  const userDataDir = scratchDir("heygm-google-own-");
   google = await startGoogleStandIn();
   const stand = google;
   const recordOpened = (app: LaunchedApp["app"]) =>
@@ -274,16 +274,16 @@ test("the Google row moves a sign-in to the person's own client by keys", async 
     app.evaluate(() => (globalThis as { googleOpened?: string[] }).googleOpened ?? []);
   let custody: Map<CustodySlot, Buffer> = new Map();
 
-  await test.step("an earlier sign-in made with Infinitary's client", async () => {
+  await test.step("an earlier sign-in made with HeyGM's client", async () => {
     stand.knobs.lasts = undefined;
     launched = await launchSecrets({
       userDataDir,
       withMockProvider: true,
       env: {
         ...SHORT_TICK,
-        INFINITARY_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
-        INFINITARY_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
-        INFINITARY_GOOGLE_URL: stand.base,
+        HEYGM_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
+        HEYGM_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
+        HEYGM_GOOGLE_URL: stand.base,
       },
     });
     const { app, page } = launched;
@@ -310,7 +310,7 @@ test("the Google row moves a sign-in to the person's own client by keys", async 
     userDataDir,
     withMockProvider: true,
     leftCustody: custody,
-    env: { ...SHORT_TICK, INFINITARY_GOOGLE_URL: stand.base },
+    env: { ...SHORT_TICK, HEYGM_GOOGLE_URL: stand.base },
   });
   const { app, page } = launched;
   await recordOpened(app);
@@ -327,7 +327,7 @@ test("the Google row moves a sign-in to the person's own client by keys", async 
     exact: true,
   });
 
-  await test.step("the sign-in on Infinitary's retired client asks to sign in again", async () => {
+  await test.step("the sign-in on HeyGM's retired client asks to sign in again", async () => {
     await expect(row).toHaveAttribute("data-integration-state", "needs_reauth");
     await expect(state).toHaveCount(0);
     await expect(signInAgain).toBeVisible();
@@ -387,7 +387,7 @@ test("the Google row moves a sign-in to the person's own client by keys", async 
   await test.step("Google's refusals of an unmarked client and a service turned off say so, and open Google Cloud by keys", async () => {
     const opened = (await opening(app)).length;
     stand.knobs.agentRefused = true;
-    await page.evaluate(() => window.infinitary.integrations.check("google"));
+    await page.evaluate(() => window.heygm.integrations.check("google"));
     await expect(state).toHaveText(m.integrationsGoogleAgentRefused());
     await expect(detail).toHaveText(m.integrationsGoogleAgentRefusedDetail());
     await expect(row).toHaveAttribute("data-integration-state", "ok");
@@ -400,7 +400,7 @@ test("the Google row moves a sign-in to the person's own client by keys", async 
 
     stand.knobs.agentRefused = false;
     stand.knobs.off.add("calendar");
-    await page.evaluate(() => window.infinitary.integrations.check("google"));
+    await page.evaluate(() => window.heygm.integrations.check("google"));
     // INF-7536's ask: "what does this mean? it's unclear what i need to do". The row names what to
     // turn on, what still works and what to press, and its link turns Calendar on as the sign-in's account.
     await expect(state).toHaveText(m.integrationsGoogleTurnOn({ services: "Calendar" }));
@@ -431,7 +431,7 @@ test("the Google row moves a sign-in to the person's own client by keys", async 
   await test.step("a client Google refused reads as stopped and sets up again by keys", async () => {
     stand.knobs.deleted.add(OWN_CLIENT_ID);
     stand.lapse();
-    await page.evaluate(() => window.infinitary.integrations.check("google"));
+    await page.evaluate(() => window.heygm.integrations.check("google"));
     await expect(state).toHaveText(m.integrationsGoogleStopped());
     await expect(detail).toHaveText(m.integrationsGoogleStoppedDetail());
     await pressKey(next(m.integrationsGoogleSetUpAgain()), "Enter");
@@ -467,7 +467,7 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
   // The Gmail look tells mail only once it is a minute old (gmail.ts, SETTLE_SECONDS), so the
   // rule's turn comes over a minute after its first look, past the default test limit.
   test.setTimeout(3 * 60_000);
-  const userDataDir = scratchDir("infinitary-google-");
+  const userDataDir = scratchDir("heygm-google-");
   google = await startGoogleStandIn();
   const seen: AutomationEventsSeen = { turns: [] };
   // The sign-in's lasting key is kept in Secrets (INF-785), here on disposable custody.
@@ -477,9 +477,9 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
     scenarios: [automationEvents(seen)],
     env: {
       ...SHORT_TICK,
-      INFINITARY_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
-      INFINITARY_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
-      INFINITARY_GOOGLE_URL: google.base,
+      HEYGM_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
+      HEYGM_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
+      HEYGM_GOOGLE_URL: google.base,
     },
   });
   const { app, page } = launched;
@@ -530,8 +530,8 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
     await expect(row).toContainText(`as ${STAND_IN_ACCOUNT}`);
     await expect(tab.locator('[data-integration-signing-in="google"]')).toHaveCount(0);
     const actions = tab.locator('[data-integration-actions="google"]');
-    // INF-10361, the captain's answer "Reads and changes: Infinitary asks only before sends":
-    // Gmail's reads and changes start at Google asks, under the line saying Infinitary does not
+    // INF-10361, the captain's answer "Reads and changes: HeyGM asks only before sends":
+    // Gmail's reads and changes start at Google asks, under the line saying HeyGM does not
     // ask there, and its send stays at Asks you.
     await expect(tab.locator('[data-integration-asker-line="google"]')).toHaveText(
       m.settingsIntegrationsAskerLine({ asker: "Google" }),
@@ -583,7 +583,7 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
   await test.step("a message that arrives reaches the first mate through a rule", async () => {
     const rule = await page.evaluate(
       (event) =>
-        window.infinitary.automation.save({
+        window.heygm.automation.save({
           name: "Triage new mail",
           spec: { kind: "event", integration: "google", event },
           prompt: "Sort these by urgency: {{events}}",
@@ -725,7 +725,7 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
  * - Shared resources: none; its own userData, HOME and stand-in Google.
  */
 test("a sign-in that leaves Drive out keeps the row, says so quietly, and Sign in again adds Drive by keys", async () => {
-  const userDataDir = scratchDir("infinitary-google-drive-");
+  const userDataDir = scratchDir("heygm-google-drive-");
   google = await startGoogleStandIn();
   const stand = google;
   stand.knobs.lasts = undefined;
@@ -738,9 +738,9 @@ test("a sign-in that leaves Drive out keeps the row, says so quietly, and Sign i
     withMockProvider: true,
     env: {
       ...SHORT_TICK,
-      INFINITARY_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
-      INFINITARY_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
-      INFINITARY_GOOGLE_URL: stand.base,
+      HEYGM_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
+      HEYGM_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
+      HEYGM_GOOGLE_URL: stand.base,
     },
   });
   const { app, page } = launched;
@@ -819,7 +819,7 @@ test("a sign-in that leaves Drive out keeps the row, says so quietly, and Sign i
  * custody and Google, no real sign-in.
  */
 test("Calendar shares the Google row and a calendar selected by keys fires Automation", async () => {
-  const userDataDir = scratchDir("infinitary-calendar-");
+  const userDataDir = scratchDir("heygm-calendar-");
   google = await startGoogleStandIn();
   const stand = google;
   const shoot = shootEventAt(Date.now() + 3 * 24 * 60 * 60 * 1000);
@@ -832,9 +832,9 @@ test("Calendar shares the Google row and a calendar selected by keys fires Autom
     scenarios: [automationEvents(seen)],
     env: {
       ...SHORT_TICK,
-      INFINITARY_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
-      INFINITARY_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
-      INFINITARY_GOOGLE_URL: stand.base,
+      HEYGM_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
+      HEYGM_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
+      HEYGM_GOOGLE_URL: stand.base,
     },
   });
   const { app, page } = launched;
@@ -882,7 +882,7 @@ test("Calendar shares the Google row and a calendar selected by keys fires Autom
   await pressKey(sheet.locator("[data-automation-enable]"), "Enter");
   await expect(sheet.locator("[data-automation-review]")).toContainText(STUDIO_CALENDAR);
   await pressKey(sheet.locator("[data-automation-turn-on]"), "Enter");
-  const rules = await page.evaluate(() => window.infinitary.automation.list());
+  const rules = await page.evaluate(() => window.heygm.automation.list());
   const rule = rules.rules.find((one) => one.name === "Studio calendar changes");
   expect(rule?.spec).toEqual({
     kind: "event",

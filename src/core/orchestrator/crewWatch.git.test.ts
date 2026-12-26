@@ -89,7 +89,7 @@ describe("CrewSupervisor", () => {
 
     supervisor.watch.checkQuietTasks(start + QUIET_CARD_MS + 60_000);
 
-    await expect(reading).rejects.toThrow("Infinitary answered this github_read call for you");
+    await expect(reading).rejects.toThrow("HeyGM answered this github_read call for you");
     expect(
       tasks
         .timeline(taskId)
@@ -120,7 +120,7 @@ describe("CrewSupervisor", () => {
  * cleaned up period. no exceptions"), end to end over REAL git: the real
  * supervisor's close and boot paths, the real workspace service, real
  * repositories. A closed task's worktree and branch always go; whatever
- * never merged is saved first as one commit on refs/infinitary/kept/<id>,
+ * never merged is saved first as one commit on refs/heygm/kept/<id>,
  * outside every branch listing. The MacBook evidence this reproduces: 27 of
  * 32 kept trees were squash-merged pull requests that git ancestry reads
  * as unlanded forever, and 5 held real uncommitted edits.
@@ -135,7 +135,7 @@ describe("closed task worktrees always go, work saved first (real git)", {
   // generous bounds, polled, so a slow host never reads as a failure.
   const REAL_GIT_WAIT = { timeout: 20_000, interval: 25 };
 
-  const kept = (taskId: string) => `refs/infinitary/kept/${taskId}`;
+  const kept = (taskId: string) => `refs/heygm/kept/${taskId}`;
 
   async function refExists(repoDir: string, ref: string): Promise<boolean> {
     try {
@@ -323,7 +323,7 @@ describe("closed task worktrees always go, work saved first (real git)", {
     const saved = tasks.timeline(taskId).find((event) => event.data?.saved);
     expect(saved).toMatchObject({ feed: false });
     expect(saved?.text).not.toContain("refs/");
-    expect(JSON.stringify(events)).not.toContain("refs/infinitary");
+    expect(JSON.stringify(events)).not.toContain("refs/heygm");
   });
 
   // Outside request #1316: the new copy must already contain all saved work, even without a report.
@@ -396,7 +396,7 @@ describe("closed task worktrees always go, work saved first (real git)", {
 
     expect(await refExists(repoDir, kept(taskId))).toBe(true);
     expect(await git(repoDir, ["branch", "--all", "--format=%(refname)"])).not.toContain(
-      "refs/infinitary",
+      "refs/heygm",
     );
     expect(await git(repoDir, ["tag", "--list"])).toBe("");
     expect(await realWorkspace?.listTaskBranches(repoDir)).toEqual([]);

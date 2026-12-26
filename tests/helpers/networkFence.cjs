@@ -14,7 +14,7 @@
  * starts, and its live lanes (`LIVE_LANES` there) never load it.
  */
 
-const INSTALLED = Symbol.for("infinitary.networkFence");
+const INSTALLED = Symbol.for("heygm.networkFence");
 
 const REFUSED = "closed by the test run's network fence (tests/helpers/networkFence.cjs)";
 

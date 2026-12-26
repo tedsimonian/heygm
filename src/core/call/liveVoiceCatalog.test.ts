@@ -240,8 +240,8 @@ describe("Amazon Bedrock", () => {
       {
         AWS_REGION: "us-east-1",
         AWS_PROFILE: "work",
-        INFINITARY_BEDROCK_ADDRESS: "https://gateway.example.test",
-        INFINITARY_BEDROCK_NETWORK: "private",
+        HEYGM_BEDROCK_ADDRESS: "https://gateway.example.test",
+        HEYGM_BEDROCK_NETWORK: "private",
       },
       "custom-address",
     ],

@@ -1,9 +1,9 @@
 ---
-title: Atualizar e remover o Infinitary
-description: Como cada tipo de instalação recebe uma nova versão estável e como remover o Infinitary mantendo seu trabalho salvo.
+title: Atualizar e remover o HeyGM
+description: Como cada tipo de instalação recebe uma nova versão estável e como remover o HeyGM mantendo seu trabalho salvo.
 ---
 
-O Infinitary procura uma nova versão estável a cada poucas horas.
+O HeyGM procura uma nova versão estável a cada poucas horas.
 Procurar não baixa nada, e nada é instalado até você escolher.
 Uma atualização mantém seu trabalho salvo.
 
@@ -17,28 +17,28 @@ Para verificar você mesmo, use qualquer uma destas opções:
 
 - **Verificar atualizações** em **Versão**, em Ajustes → **Geral**.
 - **Verificar atualizações** na busca de comandos.
-- No Mac, **Verificar Atualizações…** no menu Infinitary.
+- No Mac, **Verificar Atualizações…** no menu HeyGM.
 
-O que fazer em seguida depende de como você instalou o Infinitary.
+O que fazer em seguida depende de como você instalou o HeyGM.
 
 ## Uma cópia para Mac da página de downloads {#a-mac-copy-from-the-downloads-page}
 
 1. Aperte **Atualizar e reiniciar**.
-2. O Infinitary baixa a nova versão e verifica o checksum e a assinatura da Apple dela.
+2. O HeyGM baixa a nova versão e verifica o checksum e a assinatura da Apple dela.
 3. Ele salva o trabalho da sua tripulação.
    O trabalho em andamento termina primeiro o que está rodando, então nada se perde.
-4. O Infinitary reinicia na nova versão e retoma o trabalho que a atualização pausou.
+4. O HeyGM reinicia na nova versão e retoma o trabalho que a atualização pausou.
 
 Enquanto ele espera pelo trabalho em andamento, **Atualizar mais tarde** deixa a atualização para quando você a escolher de novo.
 Seu trabalho continua.
 
-Se ainda houver trabalho rodando depois de 2 minutos, o Infinitary o para onde está e atualiza.
+Se ainda houver trabalho rodando depois de 2 minutos, o HeyGM o para onde está e atualiza.
 Esse trabalho continua depois do reinício.
 
-Se o Infinitary não conseguir terminar de reiniciar, o botão mostra **Reiniciar**.
+Se o HeyGM não conseguir terminar de reiniciar, o botão mostra **Reiniciar**.
 Aperte-o de novo quando o trabalho em andamento parar.
 
-O Infinitary só se atualiza a partir de Aplicativos.
+O HeyGM só se atualiza a partir de Aplicativos.
 Se ele estiver rodando a partir da imagem de disco, arraste-o para Aplicativos, ejete a imagem de disco e abra a cópia em Aplicativos.
 
 ## Uma cópia para Mac do Homebrew {#a-mac-copy-from-homebrew}
@@ -47,22 +47,22 @@ Uma cópia que você instalou com o Homebrew é atualizada pelo Homebrew.
 O aviso mostra o comando, com **Copiar comando**:
 
 ```sh wrap
-brew update && brew upgrade --cask infinitary-labs/tap/infinitary
+brew update && brew upgrade --cask tedsimonian/tap/heygm
 ```
 
 Execute-o no Terminal.
-O Homebrew fecha o Infinitary enquanto o substitui, então abra o Infinitary de novo quando ele terminar.
+O Homebrew fecha o HeyGM enquanto o substitui, então abra o HeyGM de novo quando ele terminar.
 
 ## Linux {#linux}
 
 - **Ubuntu, Debian, Fedora e openSUSE**, a partir do pacote .deb ou .rpm: aperte **Instalar**.
-  O Infinitary baixa a nova versão, verifica-a, salva o trabalho da sua tripulação e pede sua senha, depois inicia de novo.
+  O HeyGM baixa a nova versão, verifica-a, salva o trabalho da sua tripulação e pede sua senha, depois inicia de novo.
   Para ele parar de pedir sua senha, marque uma vez **A partir de agora, instalar atualizações sem senha** ao lado de **Instalar**.
   Sua senha é pedida só essa vez, e as próximas atualizações são instaladas sem senha, também a partir de outro computador e em um computador que você adicionou.
   Em um computador sem tela, execute uma vez em um terminal lá a linha que Ajustes → **Geral** mostra em **Versão**, com **Copiar linha**.
-  **Desativar** em **Versão** volta a pedir a senha a partir da próxima atualização, e remover o Infinitary remove a permissão.
+  **Desativar** em **Versão** volta a pedir a senha a partir da próxima atualização, e remover o HeyGM remove a permissão.
 - **Um AppImage**: aperte **Instalar**.
-  O Infinitary substitui o arquivo AppImage pela nova versão e inicia de novo, sem senha.
+  O HeyGM substitui o arquivo AppImage pela nova versão e inicia de novo, sem senha.
   Ele precisa poder alterar a pasta em que o AppImage está.
 - **Arch, Omarchy e NixOS** são atualizados pelo próprio gerenciador de pacotes.
   O aviso mostra o comando, com **Copiar comando**; execute-o em um terminal.
@@ -73,8 +73,8 @@ O aviso então mostra um comando que instala a mesma versão manualmente.
 ## Windows {#windows}
 
 1. Aperte **Atualizar e reiniciar**.
-2. O Infinitary baixa o novo instalador, verifica o checksum dele e salva o trabalho da sua tripulação.
-3. O Infinitary fecha, o instalador o substitui e o Infinitary abre de novo na nova versão.
+2. O HeyGM baixa o novo instalador, verifica o checksum dele e salva o trabalho da sua tripulação.
+3. O HeyGM fecha, o instalador o substitui e o HeyGM abre de novo na nova versão.
 
 Se a instalação não puder terminar, nada muda e o trabalho da sua tripulação continua.
 
@@ -101,14 +101,14 @@ Quando ele é mais antigo, obtém essa versão sozinho e reinicia nela quando ni
 A linha dele em Ajustes → **Dispositivos** diz até onde ele chegou, e **Atualizar app** obtém a versão na hora.
 As palavras digitadas lá e ainda não enviadas seguram o reinício até serem enviadas ou apagadas.
 Uma cópia do Homebrew executa a atualização do Homebrew assim que o Homebrew oferece essa versão, e um AppImage substitui o próprio arquivo.
-Em um PC com Windows, o trabalho mantém a própria cópia do Infinitary, separada do app instalado, desde a primeira atualização; depois, o app nesse PC executa o instalador, e esse trabalho continua rodando.
+Em um PC com Windows, o trabalho mantém a própria cópia do HeyGM, separada do app instalado, desde a primeira atualização; depois, o app nesse PC executa o instalador, e esse trabalho continua rodando.
 Quando esse app não consegue se atualizar sozinho, como uma cópia de um pacote .deb ou .rpm, que pede uma senha, a linha dele e um cartão dizem o que fazer lá.
 
 Em um computador que controla o seu imediato, as atualizações começam no computador onde fica o seu imediato, já que todos os outros computadores seguem depois a versão dele.
 No fim de Ajustes → **Geral**, a área de atualização começa com a linha desse computador, marcada **Imediato**: a versão dele, em que pé está a atualização e quando ele verificou pela última vez.
-**Verificar atualizações** ao lado verifica agora para esse computador, assim como **Verificar atualizações** na busca de comandos, **Verificar Atualizações…** no menu Infinitary e o botão redondo no canto superior direito.
+**Verificar atualizações** ao lado verifica agora para esse computador, assim como **Verificar atualizações** na busca de comandos, **Verificar Atualizações…** no menu HeyGM e o botão redondo no canto superior direito.
 Quando ele tiver uma atualização pronta, aperte **Atualizar** seguido do nome dele.
-O Infinitary verifica mais uma vez e então pergunta primeiro: ele nomeia a versão, os computadores que o seguem, o trabalho em andamento que termina antes do reinício e diz que alguém precisa estar nesse computador se a nova versão não iniciar.
+O HeyGM verifica mais uma vez e então pergunta primeiro: ele nomeia a versão, os computadores que o seguem, o trabalho em andamento que termina antes do reinício e diz que alguém precisa estar nesse computador se a nova versão não iniciar.
 Enquanto esse trabalho é salvo, **Atualizar mais tarde** deixa a atualização para depois.
 Abaixo dela, uma linha para cada um dos seus outros computadores mostra a versão dele e até onde ele já seguiu; o computador em que você está é marcado **Este computador**, e um computador que precisa de você lá oferece **Abrir Dispositivos**.
 No computador em que você está, **Canal de atualização** define o canal do computador onde fica o seu imediato, que todos os outros computadores seguem.
@@ -116,48 +116,48 @@ O computador em que você está nunca oferece nem instala uma versão mais nova 
 Seu celular também pode verificar essa atualização e iniciá-la, depois de perguntar a você primeiro.
 Veja [Seus outros computadores](/pt-br/your-other-computers/) e [iPhone e iPad](/pt-br/iphone-and-ipad/).
 
-## Remover o Infinitary {#remove-infinitary}
+## Remover o HeyGM {#remove-heygm}
 
-Remover o app deixa seu trabalho salvo no lugar, então instalar o Infinitary de novo retoma de onde você parou.
+Remover o app deixa seu trabalho salvo no lugar, então instalar o HeyGM de novo retoma de onde você parou.
 Se o computador de onde você o remove roda trabalho para outro, aperte **Sair** em Ajustes → **Dispositivos** primeiro.
 
-- **Uma cópia para Mac da página de downloads**: feche o Infinitary e mova-o de Aplicativos para o Lixo.
-- **Uma cópia para Mac do Homebrew**: execute `brew uninstall --cask infinitary` no Terminal.
+- **Uma cópia para Mac da página de downloads**: feche o HeyGM e mova-o de Aplicativos para o Lixo.
+- **Uma cópia para Mac do Homebrew**: execute `brew uninstall --cask heygm` no Terminal.
   Nunca acrescente `--zap`: isso exclui seu trabalho salvo.
 - **Linux**: remova o pacote com o instalador de programas ou o gerenciador de pacotes que você usou para instalá-lo.
   Para um AppImage, exclua o arquivo.
-- **Windows**: em Configurações do Windows → **Aplicativos** → **Aplicativos instalados**, escolha **Desinstalar** no menu do Infinitary.
+- **Windows**: em Configurações do Windows → **Aplicativos** → **Aplicativos instalados**, escolha **Desinstalar** no menu do HeyGM.
 
-Seu trabalho salvo fica em `~/Library/Application Support/infinitary` no Mac, em `~/.config/infinitary` no Linux e em `%APPDATA%\infinitary` no Windows.
+Seu trabalho salvo fica em `~/Library/Application Support/heygm` no Mac, em `~/.config/heygm` no Linux e em `%APPDATA%\heygm` no Windows.
 
 ### O que exclui seu trabalho salvo {#what-deletes-your-saved-work}
 
-Estes excluem essa pasta, e o que o Infinitary guardava nela vai junto:
+Estes excluem essa pasta, e o que o HeyGM guardava nela vai junto:
 
 - `brew uninstall --zap`.
 - Um app desinstalador que também remove os arquivos de suporte de um app.
 - Mover a própria pasta para o Lixo, ou excluí-la.
-- **Redefinir o Infinitary**, que existe para recomeçar do zero: veja [Redefinir o Infinitary](#reset-infinitary).
+- **Redefinir o HeyGM**, que existe para recomeçar do zero: veja [Redefinir o HeyGM](#reset-heygm).
 
 Em um computador que roda trabalho para outro, essa pasta guarda a chave do próprio computador, as cópias de trabalho dele e os arquivos das tarefas dele.
 Sem ela, o computador entra de novo como uma entrada nova, e o trabalho que ele ainda não tinha trazido fica perdido.
 Veja [Um computador aparece duas vezes](/pt-br/troubleshooting/#a-computer-is-listed-twice).
 
-## Redefinir o Infinitary {#reset-infinitary}
+## Redefinir o HeyGM {#reset-heygm}
 
-**Redefinir o Infinitary**, uma linha em Ajustes → **Geral**, deixa o Infinitary no computador que você está usando como estava logo depois de instalado, e mantém o app.
-Ele apaga tudo o que o Infinitary guarda nesse computador, incluindo tarefas, logins, Segredos, ajustes e dispositivos pareados.
+**Redefinir o HeyGM**, uma linha em Ajustes → **Geral**, deixa o HeyGM no computador que você está usando como estava logo depois de instalado, e mantém o app.
+Ele apaga tudo o que o HeyGM guarda nesse computador, incluindo tarefas, logins, Segredos, ajustes e dispositivos pareados.
 Os projetos nas suas próprias pastas mantêm todos os arquivos e commits.
 Para apagar só as tarefas, use **Excluir dados das tarefas**, a linha acima dela.
 
 1. Aperte **Redefinir**.
-   O Infinitary diz o que apaga e quantas tarefas abertas param.
-2. Aperte **Redefinir o Infinitary**, ou **Manter tudo** para não mudar nada.
+   O HeyGM diz o que apaga e quantas tarefas abertas param.
+2. Aperte **Redefinir o HeyGM**, ou **Manter tudo** para não mudar nada.
 3. Confirme que é você do jeito que seu computador pedir, por exemplo com Touch ID ou sua senha.
-4. O Infinitary encerra e depois abre na tela de boas-vindas, como se tivesse acabado de ser instalado.
+4. O HeyGM encerra e depois abre na tela de boas-vindas, como se tivesse acabado de ser instalado.
 
 Um computador que roda trabalho para outro sai desse outro como parte da redefinição.
-Em um computador que controla o seu imediato, a linha redefine o Infinitary nos dois computadores: este e o computador onde fica o seu imediato.
+Em um computador que controla o seu imediato, a linha redefine o HeyGM nos dois computadores: este e o computador onde fica o seu imediato.
 Se aquele computador não responder, nada é redefinido em nenhum dos dois.
 
-Quando o Infinitary não consegue abrir, você ainda pode redefini-lo: veja [O Infinitary não conseguiu iniciar](/pt-br/troubleshooting/#infinitary-could-not-start).
+Quando o HeyGM não consegue abrir, você ainda pode redefini-lo: veja [O HeyGM não conseguiu iniciar](/pt-br/troubleshooting/#heygm-could-not-start).

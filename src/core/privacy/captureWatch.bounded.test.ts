@@ -10,14 +10,14 @@ import { ShellGroups } from "../placed/shellGroups";
 import { ANSWER_WAIT_MS, CaptureWatch, NAMING_LIMIT_MS, ownerIn } from "./captureWatch";
 
 // INF-17679: "a program a crewmate runs cannot open the microphone on the
-// strength of the permission a person gave Infinitary for dictation and calls,
+// strength of the permission a person gave HeyGM for dictation and calls,
 // or the app names it and stops it at once", and the app's own dictation and
 // calls are left alone. Every case below runs on the real watch.
 
 const APP = 4100;
 const OTHER_APP = 9100;
-const BUNDLE = "/Applications/Infinitary.app/";
-const HELPER = `${BUNDLE}Contents/Frameworks/Infinitary Helper.app/Contents/MacOS/Infinitary Helper`;
+const BUNDLE = "/Applications/HeyGM.app/";
+const HELPER = `${BUNDLE}Contents/Frameworks/HeyGM Helper.app/Contents/MacOS/HeyGM Helper`;
 
 const row = (pid: number, parent: number): ProcessReading => ({
   pid,
@@ -49,7 +49,7 @@ const PROGRAMS = [
   { name: "app's file under a shell", pid: 4204, path: HELPER, side: "crew" },
   { name: "app's file as a shell", pid: 4205, path: HELPER, side: "crew" },
   { name: "app's helper", pid: 4300, path: HELPER, side: "own" },
-  { name: "app itself", pid: APP, path: `${BUNDLE}Contents/MacOS/Infinitary`, side: "own" },
+  { name: "app itself", pid: APP, path: `${BUNDLE}Contents/MacOS/HeyGM`, side: "own" },
   { name: "test browser", pid: 4502, path: "/opt/example/Chromium Helper", side: "crew" },
   { name: "made-up microphone", pid: 4501, path: "/opt/example/Chromium Helper", side: "own" },
   { name: "made-up ones", pid: 4503, path: "/opt/example/Chromium Helper", side: "own" },
@@ -235,7 +235,7 @@ it("names a program started again in a loop once, and stops it each time", async
 // The disposable virtual Mac of INF-17679: once the app that started a program
 // had ended, macOS named the program itself as responsible, beside the app's file.
 it("stops a program that outlived the background app that started it, and no other app's", async () => {
-  const background = `${BUNDLE}Contents/MacOS/Infinitary`;
+  const background = `${BUNDLE}Contents/MacOS/HeyGM`;
   const recorder = "/opt/example/bin/recorder";
   const cases = [
     { startedBy: background, program: recorder, responsible: 4203, stopped: true },

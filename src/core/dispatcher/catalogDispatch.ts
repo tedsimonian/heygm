@@ -190,7 +190,7 @@ export function createCatalogDispatch({
                 ? {
                     change: CARD_VIEW_FOLLOWS,
                     // i18n-exempt: app_change refusal for the first mate, never shown
-                    unavailable: `Infinitary on ${window.name} must be connected and updated before its card view can be switched.`,
+                    unavailable: `HeyGM on ${window.name} must be connected and updated before its card view can be switched.`,
                   }
                 : undefined,
             )

@@ -70,7 +70,7 @@ export async function reading(copy: string) {
  * an unstaged edit, an untracked file and a deleted file.
  */
 export async function world(options: { submodules?: boolean; detached?: boolean } = {}) {
-  const root = realpathSync(scratchDir("infinitary-work-takeover-"));
+  const root = realpathSync(scratchDir("heygm-work-takeover-"));
   const homeData = join(root, "userData");
   const workDir = join(homeData, "work");
   const project = join(root, "project");
@@ -93,8 +93,8 @@ export async function world(options: { submodules?: boolean; detached?: boolean 
   writeFileSync(join(copy, "page.html"), "<h1>Hello there, friend</h1>\n");
   writeFileSync(join(copy, "notes.txt"), "untracked\n");
   await git(copy, ["rm", "--quiet", "old.css"]);
-  await git(clone, ["config", "branch.inf/fix-title.remote", "infinitary-inf/fix-title"]);
-  await git(clone, ["config", "remote.infinitary-inf/fix-title.url", "https://example.com/x.git"]);
+  await git(clone, ["config", "branch.inf/fix-title.remote", "heygm-inf/fix-title"]);
+  await git(clone, ["config", "remote.heygm-inf/fix-title.url", "https://example.com/x.git"]);
   if (options.submodules) writeFileSync(join(copy, ".gitmodules"), "");
   if (options.detached) await git(copy, ["checkout", "--quiet", "--detach"]);
 

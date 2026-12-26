@@ -172,7 +172,7 @@ export function homeAt(
   deviceId: string;
   moveTo: (next: string) => void;
 } {
-  const userData = scratchDir("infinitary-computers-");
+  const userData = scratchDir("heygm-computers-");
   const clock = manualClock();
   let interfaces = network(address);
   const pairing = new DevicePairing({

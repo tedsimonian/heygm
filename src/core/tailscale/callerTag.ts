@@ -2,7 +2,7 @@ import type { Socket } from "node:net";
 import type { TailscaleCaller } from "@shared/tailscale";
 
 /**
- * Tracks raw sockets forwarded from `infinitary-tailscale` into the devices'
+ * Tracks raw sockets forwarded from `heygm-tailscale` into the devices'
  * TLS listener, along with any Tailscale `WhoIs` caller facts.
  *
  * - `isTailscaleSocket` and `socketPeerAddress` carry the transport origin so

@@ -71,7 +71,7 @@ describe("FIRSTMATE_PROMPT_CORE (contract v1)", () => {
     expect(core).toContain("Zero cards is correct when nothing needs the captain");
     expect(core).toContain("write one emote mark such as <emote>greet</emote>");
     expect(core).toContain("never instead of a required card or action");
-    // Revises infinitary-firstmate-empty-turn-instruction option B: no magic token,
+    // Revises heygm-firstmate-empty-turn-instruction option B: no magic token,
     // and do not revert to "write nothing" (the 21-minute silence loop).
     expect(core).not.toContain("the single word done");
     expect(core).not.toMatch(/write nothing/i);

@@ -120,7 +120,7 @@ export function bridge(): AuthInteractionBridge & {
 export function accountDir(name: string): string {
   // Nested, so an account's own folder, which goes beside the terminal
   // folder, lands inside this scratch directory and is removed with it.
-  const dir = join(scratchDir(`infinitary-claude-${name}-`), "claude");
+  const dir = join(scratchDir(`heygm-claude-${name}-`), "claude");
   mkdirSync(dir, { mode: 0o700 });
   return dir;
 }
@@ -130,11 +130,11 @@ export const FOLDER_RECORD = "claude-folder.json";
 
 /**
  * An account a first connect already signed in into its own folder:
- * `acct_<suffix>`, whose folder is `.claude-infinitary-<suffix>` beside the
+ * `acct_<suffix>`, whose folder is `.claude-heygm-<suffix>` beside the
  * terminal folder.
  */
 export function ownFolderAccount(terminal: string, suffix: string) {
-  const folder = join(dirname(terminal), `.claude-infinitary-${suffix}`);
+  const folder = join(dirname(terminal), `.claude-heygm-${suffix}`);
   mkdirSync(folder, { mode: 0o700 });
   const dir = accountDir(`own-${suffix}-vault`);
   writeFileSync(join(dir, FOLDER_RECORD), JSON.stringify({ version: 1, configDir: folder }));

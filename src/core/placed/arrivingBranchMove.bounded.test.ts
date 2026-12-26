@@ -62,13 +62,9 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-const markArgs = (branch: string, task: string) => [
-  "config",
-  `branch.${branch}.infinitaryTask`,
-  task,
-];
+const markArgs = (branch: string, task: string) => ["config", `branch.${branch}.heygmTask`, task];
 function isMark(args: readonly string[]) {
-  return args.length === 3 && args[0] === "config" && !!args[1]?.endsWith(".infinitaryTask");
+  return args.length === 3 && args[0] === "config" && !!args[1]?.endsWith(".heygmTask");
 }
 
 placedWorldHooks({

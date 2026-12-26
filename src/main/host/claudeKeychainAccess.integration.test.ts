@@ -16,7 +16,7 @@ import { createKeychainRequester, createProcessKeychain } from "./keychainProces
 
 /**
  * The Mac mini's Claude row, on a throwaway keychain only.
- * HOME, CFFIXED_USER_HOME and INFINITARY_LOCAL_CODESIGN_DIR are a scratch
+ * HOME, CFFIXED_USER_HOME and HEYGM_LOCAL_CODESIGN_DIR are a scratch
  * directory. Every security command names that keychain file. Nothing is
  * added to a search list, and the login keychain is never named.
  *
@@ -76,7 +76,7 @@ function throwawayKeychain(prefix: string): {
     ...hostEnv(),
     HOME: home,
     CFFIXED_USER_HOME: home,
-    INFINITARY_LOCAL_CODESIGN_DIR: signing,
+    HEYGM_LOCAL_CODESIGN_DIR: signing,
   };
   const run = (...args: string[]) =>
     execFileSync("/usr/bin/security", args, {
@@ -105,7 +105,7 @@ function buildLargeApp(dir: string, env: NodeJS.ProcessEnv): string {
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>Large</string>
-<key>CFBundleIdentifier</key><string>dev.infinitary.test.large-app</string>
+<key>CFBundleIdentifier</key><string>dev.heygm.test.large-app</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 </dict></plist>
 `,
@@ -127,17 +127,17 @@ describe.runIf(process.platform === "darwin")(
   () => {
     let largeApp = "";
     beforeAll(() => {
-      const dir = scratchDir("infinitary-large-app-");
+      const dir = scratchDir("heygm-large-app-");
       largeApp = buildLargeApp(dir, {
         ...hostEnv(),
         HOME: dir,
         CFFIXED_USER_HOME: dir,
-        INFINITARY_LOCAL_CODESIGN_DIR: join(dir, "signing"),
+        HEYGM_LOCAL_CODESIGN_DIR: join(dir, "signing"),
       });
     }, LARGE_APP_BUILD_MS);
 
     it("returns the sign-in when other items trust a large app", async () => {
-      const { dir, store, run } = throwawayKeychain("infinitary-claude-item-");
+      const { dir, store, run } = throwawayKeychain("heygm-claude-item-");
       const login = JSON.stringify({
         claudeAiOauth: { accessToken: TOKEN, expiresAt: Date.now() + 3_600_000 },
       });
@@ -394,7 +394,7 @@ describe.runIf(process.platform === "darwin")(
     // require-password bit came and went. Every save that left it set made
     // the background read fail -25293 until the person clicked Retry.
     it("reads through Apple's tool whatever the save left in the password bit", async () => {
-      const { store, env, run } = throwawayKeychain("infinitary-claude-resave-");
+      const { store, env, run } = throwawayKeychain("heygm-claude-resave-");
       // The granted item: the decrypt entry lists the helper's program (this
       // one, which the child below runs) and Apple's tool, with the bit set.
       createItemRequiringPassword(store, SERVICE, ACCOUNT, "granted", ["self", TOOL_PATH]);
@@ -455,7 +455,7 @@ describe.runIf(process.platform === "darwin")(
     // client runs on Bun, whose userInfo() names an unset USER that way)
     // while the app ran as USER "kunchen" and asked for that name alone.
     it("INF-2321: the child finds the service, names its account, and reads that exact item", async () => {
-      const { dir, store, run, env: childEnv } = throwawayKeychain("infinitary-claude-account-");
+      const { dir, store, run, env: childEnv } = throwawayKeychain("heygm-claude-account-");
       const login = JSON.stringify(
         {
           claudeAiOauth: { accessToken: TOKEN, expiresAt: Date.now() + 3_600_000 },

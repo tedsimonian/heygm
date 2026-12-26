@@ -146,7 +146,7 @@ function WorkHoursEditor({
   const send = (next: WorkHours | null) => {
     setSaving(true);
     setRefusal(null);
-    window.infinitary.devices.setHours(row, next).then(
+    window.heygm.devices.setHours(row, next).then(
       () => onClose(true),
       (caught: unknown) => {
         setSaving(false);

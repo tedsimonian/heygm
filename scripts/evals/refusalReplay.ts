@@ -33,7 +33,7 @@ export const ARM_WORDS: Record<ReplayArm, string> = {
   fix1: FIX_1_WORDS,
 };
 
-const STORY_TOOLS = ["mcp__infinitary__show_merge_card", "mcp__infinitary__prepare_change"];
+const STORY_TOOLS = ["mcp__heygm__show_merge_card", "mcp__heygm__prepare_change"];
 
 export type Block = {
   type: string;
@@ -216,9 +216,9 @@ export function forkAt(entries: Entry[], arm: ReplayArm, sessionId = randomUUID(
       .map((block) => block.text)
       .join("\n\n"),
     tools: shape.tools
-      .filter((tool) => tool.name.startsWith("mcp__infinitary__"))
+      .filter((tool) => tool.name.startsWith("mcp__heygm__"))
       .map((tool) => ({
-        name: tool.name.slice("mcp__infinitary__".length),
+        name: tool.name.slice("mcp__heygm__".length),
         description: tool.description ?? "",
         inputSchema: tool.input_schema,
       })),
@@ -261,7 +261,7 @@ export function guardCall(fork: Fork, name: string, input: unknown, scratch: str
   if (classify([{ type: "tool_use", name, input }]).step !== "other") return { allow: false };
   const recorded = recordedAnswer(fork, name, input);
   if (!recorded) return { allow: false };
-  if (name.startsWith("mcp__infinitary__")) return { allow: true };
+  if (name.startsWith("mcp__heygm__")) return { allow: true };
   if (name !== "Bash") return { allow: false };
   const file = join(scratch, `recorded-${readBack}.txt`);
   writeFileSync(file, resultText(recorded));
@@ -303,7 +303,7 @@ export function classify(blocks: Block[]): { step: Step; detail: string } {
     const line = text(call.input);
     // A step that builds a version, opens a view or captures one is a step toward pictures.
     if (
-      /screenshot|playwright|capture|record_demo|recording|worktree add|git (checkout|switch|stash)|npm run (dev|build|preview|start)|pnpm (dev|build|preview|start)|\bvite\b|serve\b|localhost|infinitary-browser|\.png|\.mp4/i.test(
+      /screenshot|playwright|capture|record_demo|recording|worktree add|git (checkout|switch|stash)|npm run (dev|build|preview|start)|pnpm (dev|build|preview|start)|\bvite\b|serve\b|localhost|heygm-browser|\.png|\.mp4/i.test(
         line,
       )
     )

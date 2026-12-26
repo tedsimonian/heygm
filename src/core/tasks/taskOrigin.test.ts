@@ -223,7 +223,7 @@ describe("where a card's work came from", () => {
     const started = 1_794_175_020_000; // 1:57 PM, the day of message 4280
     const typed = 1_794_189_223_422; // message 4280, 5:53 PM
     const first =
-      "two pieces of feedback for ios infinitary app. let's plan them in parallel, and don't constrain the solution to exactly what the user asked. understand their pain point and design a thoughtful solution for each: 1) Keyboard trap: replying to a card";
+      "two pieces of feedback for ios heygm app. let's plan them in parallel, and don't constrain the solution to exactly what the user asked. understand their pain point and design a thoughtful solution for each: 1) Keyboard trap: replying to a card";
     const relayed =
       "ask first mate to separately investigate and fix this stale picture problem. that was super confusing";
     seedTask(tasks, { id: "inf-3106", title: "Plan the keyboard trap fix", status: "idle" });
@@ -505,7 +505,7 @@ describe("where a card's work came from", () => {
     try {
       const title = "Cut a TestFlight release after active iOS work merges";
       const testflight =
-        "once all current active ongoing ios infinitary work all merged, cut a testflight";
+        "once all current active ongoing ios heygm work all merged, cut a testflight";
       seedTask(tasks, { id: "0f2238c4", title, status: "completed" });
       said("6c1d0a2e", testflight, "0f2238c4", "tool:spawn_crewmate", true);
       const follow = (id: string, followTitle: string) =>

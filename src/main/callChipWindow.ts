@@ -44,7 +44,7 @@ export function startCallChip(options: CallChipWindowOptions): CallChipControlle
   const windows = hostPlatform() === "win32";
 
   const open = (): ChipWindow => {
-    // The display the call started on: the one holding Infinitary's window.
+    // The display the call started on: the one holding HeyGM's window.
     const main = openMainWindows()[0];
     const display = main
       ? screen.getDisplayMatching(main.getBounds())
@@ -111,7 +111,7 @@ export function startCallChip(options: CallChipWindowOptions): CallChipControlle
 
   const chip = new CallChipController({
     overlayOn: options.overlayOn,
-    // The chip itself is never focused, so a focused window is Infinitary's or the overlay's panel.
+    // The chip itself is never focused, so a focused window is HeyGM's or the overlay's panel.
     appInFront: () => BrowserWindow.getFocusedWindow() !== null,
     ...(windows ? { exclusiveFullScreen } : {}),
     open,

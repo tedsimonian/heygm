@@ -99,7 +99,7 @@ async function commitAll(dir: string, message: string): Promise<string> {
 
 /** A project where it lives, with one commit on `main`, and the home's clone of it. */
 async function project(): Promise<string> {
-  const root = scratchDir("infinitary-detached-review-");
+  const root = scratchDir("heygm-detached-review-");
   const origin = join(root, "origin.git");
   await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
   const seed = join(root, "seed");
@@ -168,7 +168,7 @@ describe("a review's copy detached on its branch's own commit moves to the next 
     await Promise.all(
       Array.from({ length: LANES }, async (_, lane) => {
         const home = await project();
-        const paths = appPathsFor(scratchDir("infinitary-detached-review-home-"));
+        const paths = appPathsFor(scratchDir("heygm-detached-review-home-"));
         const workspace = new WorkspaceService(paths, { pool: false });
         const builder = (await workspace.createTaskWorktree(`b${lane}`, home)).cwd;
         for (const [n, c] of all.filter((_, at) => at % LANES === lane).entries()) {

@@ -142,7 +142,7 @@ function recordOf(next: Next, words: string[]): TaskEvent[] {
 }
 
 it(`reads the captain's words from new lines as from the whole transcript, over ${CASES} tasks from seed ${SEED}`, () => {
-  const root = scratchDir("infinitary-captain-prompts-");
+  const root = scratchDir("heygm-captain-prompts-");
   const seen = { words: 0, fromPrompts: 0, cut: 0, rewritten: 0 };
   for (let index = 0; index < CASES; index += 1) {
     const next = seededRandom(SEED + index);

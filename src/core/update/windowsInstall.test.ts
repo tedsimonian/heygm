@@ -25,7 +25,7 @@ import {
 const INSTALLER = "the new installer's bytes";
 const VERSION = "0.8.4-alpha.3";
 const RUNNING = "0.8.4-alpha.2";
-const EXECUTABLE = "C:\\Users\\person\\AppData\\Local\\Programs\\Infinitary\\Infinitary.exe";
+const EXECUTABLE = "C:\\Users\\person\\AppData\\Local\\Programs\\HeyGM\\HeyGM.exe";
 const PAGE = "https://example.invalid/releases/alpha";
 
 /**
@@ -46,7 +46,7 @@ function child(outcome: Outcome) {
   return emitter;
 }
 
-const name = `Infinitary-${VERSION}-windows-x64-setup.exe`;
+const name = `HeyGM-${VERSION}-windows-x64-setup.exe`;
 
 function installer(
   options: {
@@ -116,7 +116,7 @@ describe("the in-app Windows update", () => {
     // The hand-over it starts waits for this program, runs this download and
     // opens this copy again, saying what it kept as this version.
     expect(
-      Buffer.from(spawned.env.INFINITARY_UPDATE_HAND_OVER as string, "base64").toString("utf16le"),
+      Buffer.from(spawned.env.HEYGM_UPDATE_HAND_OVER as string, "base64").toString("utf16le"),
     ).toBe(
       windowsHandOverScript({
         pid: 4242,
@@ -145,7 +145,7 @@ describe("the in-app Windows update", () => {
       { env: NodeJS.ProcessEnv },
     ];
     expect(
-      Buffer.from(spawned.env.INFINITARY_UPDATE_HAND_OVER as string, "base64").toString("utf16le"),
+      Buffer.from(spawned.env.HEYGM_UPDATE_HAND_OVER as string, "base64").toString("utf16le"),
     ).toBe(
       windowsHandOverScript({
         pid: 4242,
@@ -167,17 +167,16 @@ describe("the in-app Windows update", () => {
     const SCHTASKS = "C:\\Windows\\System32\\schtasks.exe";
     let start: string[] | null = null;
     const f = installer({ afterInstall: () => start });
-    start = [SCHTASKS, "/Run", "/TN", "Infinitary work"];
+    start = [SCHTASKS, "/Run", "/TN", "HeyGM work"];
     await f.install(f.plan, f.saved);
     const [, , spawned] = f.spawnImpl.mock.calls[0] as [
       string,
       string[],
       { env: NodeJS.ProcessEnv },
     ];
-    const script = Buffer.from(
-      spawned.env.INFINITARY_UPDATE_HAND_OVER as string,
-      "base64",
-    ).toString("utf16le");
+    const script = Buffer.from(spawned.env.HEYGM_UPDATE_HAND_OVER as string, "base64").toString(
+      "utf16le",
+    );
     expect(script).toBe(
       windowsHandOverScript({
         pid: 4242,
@@ -187,7 +186,7 @@ describe("the in-app Windows update", () => {
         result: { from: RUNNING, to: VERSION },
         marker: { file: join(f.dataRoot, UPDATE_CHANNEL_MARKER), earlier: null },
         page: PAGE,
-        afterInstall: [SCHTASKS, "/Run", "/TN", "Infinitary work"],
+        afterInstall: [SCHTASKS, "/Run", "/TN", "HeyGM work"],
       }),
     );
     // Review INF-12312's F16: the start runs right after the installer ends,
@@ -196,7 +195,7 @@ describe("the in-app Windows update", () => {
     const installed = lines.findIndex((line) => line.includes("$installer.WaitForExit()"));
     expect(installed).toBeGreaterThan(-1);
     expect(lines[installed + 1]).toBe(
-      "try { & 'C:\\Windows\\System32\\schtasks.exe' '/Run' '/TN' 'Infinitary work' *> $null } catch {}",
+      "try { & 'C:\\Windows\\System32\\schtasks.exe' '/Run' '/TN' 'HeyGM work' *> $null } catch {}",
     );
   });
 
@@ -244,7 +243,7 @@ describe("the in-app Windows update", () => {
     // A folder where the marker goes: the marker can be neither read nor written.
     mkdirSync(join(f.dataRoot, UPDATE_CHANNEL_MARKER, "held"), { recursive: true });
     await expect(f.install(f.plan, f.saved)).rejects.toThrow(
-      "Infinitary could not record the update's channel, so nothing was installed.",
+      "HeyGM could not record the update's channel, so nothing was installed.",
     );
     expect(f.spawnImpl).not.toHaveBeenCalled();
     expect(f.end).not.toHaveBeenCalled();
@@ -262,7 +261,7 @@ describe("the in-app Windows update", () => {
       { env: NodeJS.ProcessEnv },
     ];
     expect(
-      Buffer.from(spawned.env.INFINITARY_UPDATE_HAND_OVER as string, "base64").toString("utf16le"),
+      Buffer.from(spawned.env.HEYGM_UPDATE_HAND_OVER as string, "base64").toString("utf16le"),
     ).toBe(
       windowsHandOverScript({
         pid: 4242,

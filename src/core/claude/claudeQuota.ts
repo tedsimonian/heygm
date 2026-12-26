@@ -13,12 +13,12 @@ import {
 import { hostPlatform } from "../platform";
 
 /**
- * A Claude Code login as Infinitary is allowed to read it: the access token
+ * A Claude Code login as HeyGM is allowed to read it: the access token
  * behind the same read-only usage request the client itself makes, its
  * advisory expiry and its current identity in one present/absent/unreadable
  * result.
  *
- * Infinitary never mints or refreshes Anthropic OAuth. It reads what the
+ * HeyGM never mints or refreshes Anthropic OAuth. It reads what the
  * vendor's own `claude auth login` maintains in one config folder: a
  * `.credentials.json` there when the Keychain is unavailable, otherwise one
  * login-Keychain item. For the terminal's own folder (`~/.claude`, run with
@@ -29,8 +29,8 @@ import { hostPlatform } from "../platform";
  * under whatever account the client keyed it on (findClaudeKeychainItem).
  *
  * macOS may ask before the Keychain item can be read. On a Claude Code item
- * with an apple-tool partition, even Always Allow for Infinitary's decrypt ACL
- * does not grant Infinitary's process access; the host first tries the direct
+ * with an apple-tool partition, even Always Allow for HeyGM's decrypt ACL
+ * does not grant HeyGM's process access; the host first tries the direct
  * read and, only when that one item's access rules already trust Apple's
  * security tool without a password, uses that trusted path
  * (see darwinKeychain.ts). Neither
@@ -433,7 +433,7 @@ function lockFromFailure(
  * Why no dialog could be presented. macOS reports the same status whether the
  * session has no SecurityAgent at all or WE suppressed the dialog for a
  * background read - but we do not have to guess, because we are the ones who
- * chose. A background read of an item Infinitary has not been granted access to
+ * chose. A background read of an item HeyGM has not been granted access to
  * lands here on every tick, and "relaunch it from the Dock" sends the captain
  * somewhere there is nothing to find: what that item needs is one Always Allow.
  */

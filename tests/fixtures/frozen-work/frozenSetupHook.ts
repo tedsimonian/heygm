@@ -8,8 +8,8 @@ import { afterAll } from "vitest";
 // tests/wait-window.test.ts freezes the run once this writes `waiting` and
 // lets it go once `done` appears; the hook's own work is a second, and its
 // limit is the budget.
-const signals = process.env.INFINITARY_FROZEN_WORK_SIGNALS ?? "";
-const budget = Number(process.env.INFINITARY_FROZEN_WORK_BUDGET);
+const signals = process.env.HEYGM_FROZEN_WORK_SIGNALS ?? "";
+const budget = Number(process.env.HEYGM_FROZEN_WORK_BUDGET);
 
 afterAll(async () => {
   writeFileSync(join(signals, "waiting"), "");

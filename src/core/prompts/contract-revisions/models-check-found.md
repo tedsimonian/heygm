@@ -11,6 +11,6 @@ The line's one home is that catalog line. The fixed context does not change: the
 
 One served sentence is altered, and kept whole otherwise:
 
-- Before: "A checked answer may also carry the Codex client version Codex's list was asked as (Codex leaves out models a newer client needs), when the model catalog Infinitary runs from was published (catalogAt), ..."
-- After: "A checked answer may also carry newModels: each model of the account's provider the Models board marks new, with the levels it takes (none means not in use until given a level), empty when none is new; client and clientVersion: the program whose version the list was asked as (codex: Codex leaves out models a newer client needs; claude-code: Claude Code lists only the models its installed version knows); when the model catalog Infinitary runs from was published (catalogAt), ..."
+- Before: "A checked answer may also carry the Codex client version Codex's list was asked as (Codex leaves out models a newer client needs), when the model catalog HeyGM runs from was published (catalogAt), ..."
+- After: "A checked answer may also carry newModels: each model of the account's provider the Models board marks new, with the levels it takes (none means not in use until given a level), empty when none is new; client and clientVersion: the program whose version the list was asked as (codex: Codex leaves out models a newer client needs; claude-code: Claude Code lists only the models its installed version knows); when the model catalog HeyGM runs from was published (catalogAt), ..."
 - Mark: kept; the Codex version's reason stays, now beside Claude Code's.

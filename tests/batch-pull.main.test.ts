@@ -86,8 +86,8 @@ describe("main's check sorting a push that merged a batch pull request", () => {
   // non-journey lanes the batch did not pass on the first try."
   it("reruns on main only the lanes a run that leaned on its confirm did not pass on its first try, when the batch changed a file its own check is made of", () => {
     for (const changed of [
-      { filename: ".github/workflows/batch-checks.yml" },
-      { filename: ".github/workflows/verify.yml" },
+      { filename: ".github/upstream-workflows/batch-checks.yml" },
+      { filename: ".github/upstream-workflows/verify.yml" },
       { filename: ".github/actions/linux-desktop/action.yml" },
       // A file of an action the run uses, which a step runs by its path.
       { filename: ".github/actions/electron-download/zips.mjs" },
@@ -95,8 +95,8 @@ describe("main's check sorting a push that merged a batch pull request", () => {
       { filename: ".github/actions/linux-desktop/setup.sh" },
       // A check file the run reads under a new name is a changed check file.
       {
-        filename: ".github/workflows/verify.yml",
-        previous_filename: ".github/workflows/full-check.yml",
+        filename: ".github/upstream-workflows/verify.yml",
+        previous_filename: ".github/upstream-workflows/full-check.yml",
       },
     ])
       expect(
@@ -114,8 +114,8 @@ describe("main's check sorting a push that merged a batch pull request", () => {
   it("reuses the run of a batch that changed its own check files when that run passed every job main's full check runs outright", () => {
     const changed = [
       ...files,
-      { filename: ".github/workflows/batch-checks.yml" },
-      { filename: ".github/workflows/verify.yml" },
+      { filename: ".github/upstream-workflows/batch-checks.yml" },
+      { filename: ".github/upstream-workflows/verify.yml" },
     ];
     expect(sorted({ files: changed, total: 4 })).toEqual({ kind: "covered", run: rehearsal.run });
     // Each job main's full check runs, read from main.yml itself, is needed:
@@ -231,13 +231,13 @@ describe("main's check sorting a push that merged a batch pull request", () => {
         checkFiles,
         ...input,
       }).reason;
-    const changed = [...files, { filename: ".github/workflows/verify.yml" }];
+    const changed = [...files, { filename: ".github/upstream-workflows/verify.yml" }];
     expect(reason({})).toBe(`Batch run ${rehearsal.run} passed on exactly these files.`);
     expect(reason({ files: changed, total: 3 })).toBe(
-      `Batch run ${rehearsal.run} passed on exactly these files and passed every job main's full check runs outright; it changed .github/workflows/verify.yml, which its own run reads.`,
+      `Batch run ${rehearsal.run} passed on exactly these files and passed every job main's full check runs outright; it changed .github/upstream-workflows/verify.yml, which its own run reads.`,
     );
     expect(reason({ runs: [confirmed], files: changed, total: 3 })).toBe(
-      `Batch run ${rehearsal.run} passed on exactly these files, but it changed .github/workflows/verify.yml, which its own run reads, and that run did not pass every job main's full check runs outright, so main reruns only the lanes it did not pass on its first try: integration-2; the alpha reruns the journey lanes it did not pass on its first try: none.`,
+      `Batch run ${rehearsal.run} passed on exactly these files, but it changed .github/upstream-workflows/verify.yml, which its own run reads, and that run did not pass every job main's full check runs outright, so main reruns only the lanes it did not pass on its first try: integration-2; the alpha reruns the journey lanes it did not pass on its first try: none.`,
     );
     expect(reason({ runs: [confirmed], total: 3001 })).toBe(
       `Batch run ${rehearsal.run} passed on exactly these files, but GitHub listed only part of its files, so it may have changed a check file its own run reads, and that run did not pass every job main's full check runs outright, so main reruns only the lanes it did not pass on its first try: integration-2; the alpha reruns the journey lanes it did not pass on its first try: none.`,
@@ -251,13 +251,16 @@ describe("main's check sorting a push that merged a batch pull request", () => {
   // files the batch did not run, so the alpha does not re-run every journey."
   it("reuses the run of a batch whose changed check files that run never reads", () => {
     for (const changed of [
-      { filename: ".github/workflows/release.yml" },
-      { filename: ".github/workflows/main.yml" },
-      { filename: ".github/workflows/ci.yml" },
-      { filename: ".github/workflows/journeys.yml" },
+      { filename: ".github/upstream-workflows/release.yml" },
+      { filename: ".github/upstream-workflows/main.yml" },
+      { filename: ".github/upstream-workflows/ci.yml" },
+      { filename: ".github/upstream-workflows/journeys.yml" },
       { filename: ".github/actions/linux-packages/action.yml" },
       // A check file moved out of its folder is one the run could not read.
-      { filename: "docs/old-check.yml", previous_filename: ".github/workflows/old-check.yml" },
+      {
+        filename: "docs/old-check.yml",
+        previous_filename: ".github/upstream-workflows/old-check.yml",
+      },
     ])
       expect(sorted({ files: [...files, changed], total: 3 }), changed.filename).toEqual({
         kind: "covered",
@@ -269,25 +272,25 @@ describe("main's check sorting a push that merged a batch pull request", () => {
   // file drives."
   it("reuses the run of a batch that changed only what the Windows check drives", () => {
     const own = windowsOnlyCheckFiles(checkFiles);
-    expect(own).toContain(".github/workflows/windows.yml");
+    expect(own).toContain(".github/upstream-workflows/windows.yml");
     // An action other checks use too drives them as well.
-    for (const path of [".github/actions/pnpm/action.yml", ".github/workflows/verify.yml"])
+    for (const path of [".github/actions/pnpm/action.yml", ".github/upstream-workflows/verify.yml"])
       expect(own, path).not.toContain(path);
     // So do its test entries, one file each, and editing one reuses the run too.
     const entry = ".github/windows-tests/hook-runner.yml";
     expect(own).toContain(entry);
-    for (const filename of [".github/workflows/windows.yml", entry])
+    for (const filename of [".github/upstream-workflows/windows.yml", entry])
       expect(sorted({ files: [...files, { filename }], total: 3 }), filename).toEqual({
         kind: "covered",
         run: rehearsal.run,
       });
-    const changed = { filename: ".github/workflows/windows.yml" };
+    const changed = { filename: ".github/upstream-workflows/windows.yml" };
     // The same batch that also changes a check file other checks read, and
     // passed only on its confirm, gets main's rerun of the lane it confirmed.
     expect(
       sorted({
         runs: [confirmed],
-        files: [...files, changed, { filename: ".github/workflows/verify.yml" }],
+        files: [...files, changed, { filename: ".github/upstream-workflows/verify.yml" }],
         total: 4,
       }),
     ).toEqual(confirmedPartly);
@@ -295,13 +298,13 @@ describe("main's check sorting a push that merged a batch pull request", () => {
     const named = new Map(checkFiles);
     named.set(".github/actions/win-only/action.yml", "name: only windows\n");
     named.set(
-      ".github/workflows/windows.yml",
-      `${checkFiles.get(".github/workflows/windows.yml")}\n      - uses: ./.github/actions/win-only\n`,
+      ".github/upstream-workflows/windows.yml",
+      `${checkFiles.get(".github/upstream-workflows/windows.yml")}\n      - uses: ./.github/actions/win-only\n`,
     );
     expect(windowsOnlyCheckFiles(named)).toContain(".github/actions/win-only/action.yml");
     named.set(
-      ".github/workflows/batch-checks.yml",
-      `${checkFiles.get(".github/workflows/batch-checks.yml")}\n      - uses: ./.github/actions/win-only\n`,
+      ".github/upstream-workflows/batch-checks.yml",
+      `${checkFiles.get(".github/upstream-workflows/batch-checks.yml")}\n      - uses: ./.github/actions/win-only\n`,
     );
     expect(windowsOnlyCheckFiles(named)).not.toContain(".github/actions/win-only/action.yml");
   });
@@ -311,30 +314,33 @@ describe("main's check sorting a push that merged a batch pull request", () => {
     // The batch's workflow, what it calls, and what that calls in turn.
     for (const path of [
       BATCH_PULL_RUN,
-      ".github/workflows/batch-checks.yml",
-      ".github/workflows/verify.yml",
-      ".github/workflows/source-journeys.yml",
-      ".github/workflows/linux-startup.yml",
+      ".github/upstream-workflows/batch-checks.yml",
+      ".github/upstream-workflows/verify.yml",
+      ".github/upstream-workflows/source-journeys.yml",
+      ".github/upstream-workflows/linux-startup.yml",
       // Used from a checkout in another folder: ./Application Support/firstmate/.github/actions/pnpm.
       ".github/actions/pnpm/action.yml",
       // A whole action's folder, the file a step runs included.
       ".github/actions/electron-download/zips.mjs",
     ])
       expect(read, path).toContain(path);
-    for (const path of [".github/workflows/release.yml", ".github/workflows/main.yml"])
+    for (const path of [
+      ".github/upstream-workflows/release.yml",
+      ".github/upstream-workflows/main.yml",
+    ])
       expect(read, path).not.toContain(path);
     const named = new Map(checkFiles);
-    const checks = ".github/workflows/batch-checks.yml";
+    const checks = ".github/upstream-workflows/batch-checks.yml";
     named.set(
       checks,
-      `# The alpha's own check is .github/workflows/release.yml.\n${checkFiles.get(checks)}`,
+      `# The alpha's own check is .github/upstream-workflows/release.yml.\n${checkFiles.get(checks)}`,
     );
-    expect(batchRunCheckFiles(named)).not.toContain(".github/workflows/release.yml");
+    expect(batchRunCheckFiles(named)).not.toContain(".github/upstream-workflows/release.yml");
     named.set(
       checks,
-      `${checkFiles.get(checks)}\n      - run: cat .github/workflows/release.yml\n`,
+      `${checkFiles.get(checks)}\n      - run: cat .github/upstream-workflows/release.yml\n`,
     );
-    expect(batchRunCheckFiles(named)).toContain(".github/workflows/release.yml");
+    expect(batchRunCheckFiles(named)).toContain(".github/upstream-workflows/release.yml");
   });
 
   it("reads the merged pull request, its files and its own run from GitHub", async () => {
@@ -401,7 +407,7 @@ describe("main's check sorting a push that merged a batch pull request", () => {
       {
         number: 111,
         merge_commit_sha: merge,
-        head: { ref: "patch-1", sha: "f".repeat(40), repo: { full_name: "someone/infinitary" } },
+        head: { ref: "patch-1", sha: "f".repeat(40), repo: { full_name: "someone/heygm" } },
         base: { ref: "main", repo: { full_name: REPOSITORY } },
       },
     ];
@@ -444,7 +450,7 @@ describe("main's check leaving a push that merged an outside pull request to the
   });
   type MainRun = ReturnType<typeof mainRun>;
   const githubOf = ({
-    pull = outsidePull("someone/infinitary") as ReturnType<typeof outsidePull> | undefined,
+    pull = outsidePull("someone/heygm") as ReturnType<typeof outsidePull> | undefined,
     runs = [] as MainRun[],
     jobs = [] as string[],
   }) => ({
@@ -502,7 +508,7 @@ describe("main's check leaving a push that merged an outside pull request to the
     // A fork's branch named like a batch is no batch, so it has no run to reuse.
     expect(
       await sort({
-        pull: outsidePull("someone/infinitary", rehearsal.branch),
+        pull: outsidePull("someone/heygm", rehearsal.branch),
         runs: [mainRun("success")],
       }),
     ).toEqual({ kind: "outside", pull: 93 });

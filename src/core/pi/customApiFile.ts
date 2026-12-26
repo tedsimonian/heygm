@@ -21,9 +21,9 @@ import { cutText } from "@shared/textCut";
 
 /**
  * A connection file is Pi's own models.json (pi.dev/schemas/models.schema.json),
- * read with Infinitary's stricter rules: each `providers` entry with a base
- * address and one of the three protocols is one connection. Infinitary's own
- * settings sit in an `infinitary` object, so a later Pi key never collides
+ * read with HeyGM's stricter rules: each `providers` entry with a base
+ * address and one of the three protocols is one connection. HeyGM's own
+ * settings sit in an `heygm` object, so a later Pi key never collides
  * with them. Nothing in the file can send a key: each computer keeps its own.
  */
 
@@ -41,7 +41,7 @@ const REASONING_COMPAT: Record<string, "boolean" | "string"> = {
   forceAdaptiveThinking: "boolean",
   allowEmptySignature: "boolean",
 };
-/** The Pi model settings Infinitary reads; the rest are said to go unused. */
+/** The Pi model settings HeyGM reads; the rest are said to go unused. */
 const MODEL_KEYS = new Set([
   "id",
   "name",
@@ -57,7 +57,7 @@ const MODEL_KEYS = new Set([
   "headers",
   "samplingParams",
   "samplingParamsByThinkingLevel",
-  "infinitary",
+  "heygm",
 ]);
 const MAX_MODELS = 100;
 
@@ -86,7 +86,7 @@ function stripJsonComments(text: string): string {
  * A header value as Pi reads it (its resolve-config-value template): a
  * leading `!` runs a command, `$NAME` or `${NAME}` anywhere fills in an
  * environment variable, and `$$` or `$!` stand for a plain `$` or `!`.
- * Infinitary runs and reads neither, so a value holding one is undefined;
+ * HeyGM runs and reads neither, so a value holding one is undefined;
  * any other value comes back unescaped, as Pi would send it.
  */
 function literalHeaderValue(value: string): string | undefined {
@@ -163,9 +163,9 @@ function definitionOf(
   if (entry.oauth !== undefined) warn("oauth", "oauth");
   if (entry.authHeader !== undefined) warn("auth-header", "authHeader");
   if (entry.modelOverrides !== undefined) warn("model-overrides", "modelOverrides");
-  const own = objectOr(entry.infinitary);
+  const own = objectOr(entry.heygm);
   for (const key of Object.keys(own))
-    if (key !== "secretHeaders" && key !== "compaction") warn("unused", `infinitary.${key}`);
+    if (key !== "secretHeaders" && key !== "compaction") warn("unused", `heygm.${key}`);
   const secret = own.secretHeaders ?? [];
   if (!Array.isArray(secret) || secret.some((header) => typeof header !== "string"))
     throw new Invalid();
@@ -207,10 +207,10 @@ function definitionOf(
         raw.samplingParams !== undefined ? "samplingParams" : "samplingParamsByThinkingLevel",
         id,
       );
-    const modelOwn = objectOr(raw.infinitary);
+    const modelOwn = objectOr(raw.heygm);
     for (const key of Object.keys(modelOwn))
       if (!["cacheRetention", "reasoningProfile", "compaction", "provider"].includes(key))
-        warn("unused", `infinitary.${key}`, id);
+        warn("unused", `heygm.${key}`, id);
     const context = positive(raw.contextWindow);
     const output = positive(raw.maxTokens);
     const input = inputOf(raw.input);

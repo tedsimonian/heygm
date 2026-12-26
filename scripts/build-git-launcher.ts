@@ -8,7 +8,7 @@
 // A file that already holds both chips is one @electron/universal takes as
 // it is, so it needs no line in mac.x64ArchFiles.
 //
-// Only a Mac that builds Infinitary compiles it, with Apple's developer
+// Only a Mac that builds HeyGM compiles it, with Apple's developer
 // tools; a person who installs the app gets it built. A Mac with no
 // developer tools skips it with a note, and that checkout then runs the
 // system git (resolveBundledGit finds no launcher).
@@ -32,7 +32,7 @@ function oldestMacOS(): string {
   if (!found?.[1]) throw new Error("electron-builder.yml names no mac.minimumSystemVersion");
   return found[1];
 }
-const STAMP = ".infinitary-source";
+const STAMP = ".heygm-source";
 
 /**
  * Compiles the launcher to `out`: for both Mac chips with Apple's clang when
@@ -88,7 +88,7 @@ export function ensureGitLauncher(binDir: string = join(root, "vendor", "git-bin
   }
   if (!hasDeveloperTools()) {
     console.warn(
-      "[infinitary] this Mac has no developer tools, so the app's git launcher was not built; " +
+      "[heygm] this Mac has no developer tools, so the app's git launcher was not built; " +
         "this checkout runs the system git. Install them with `xcode-select --install` and re-run `pnpm install`.",
     );
     return false;
@@ -104,6 +104,6 @@ export function ensureGitLauncher(binDir: string = join(root, "vendor", "git-bin
   } finally {
     rmSync(partial, { recursive: true, force: true });
   }
-  console.log(`[infinitary] the app's git launcher is in ${binDir}`);
+  console.log(`[heygm] the app's git launcher is in ${binDir}`);
   return true;
 }

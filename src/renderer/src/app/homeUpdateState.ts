@@ -68,7 +68,7 @@ function keep(update: HomeUpdate): void {
 export async function readHomeUpdate(): Promise<HomeUpdate | null> {
   const own = ++reading;
   try {
-    const update = await window.infinitary.update.home.status();
+    const update = await window.heygm.update.home.status();
     if (own === reading) keep(update);
     return update;
   } catch {
@@ -80,7 +80,7 @@ export async function readHomeUpdate(): Promise<HomeUpdate | null> {
 export function useFollowersMoving(): void {
   useEffect(() => {
     let before: string | null = null;
-    return window.infinitary.devices.onDevices((devices) => {
+    return window.heygm.devices.onDevices((devices) => {
       const followers = JSON.stringify(homeFollowersOf(devices));
       if (followers === before) return;
       before = followers;
@@ -96,7 +96,7 @@ export function useFollowersMoving(): void {
  * the home, which refuses a window that may only read across a version split.
  */
 export async function installHomeVersion(): Promise<void> {
-  await window.infinitary.update.install().catch(() => {});
+  await window.heygm.update.install().catch(() => {});
   await readHomeUpdate();
 }
 
@@ -118,7 +118,7 @@ export function checkHomeUpdate(): Promise<void> {
   useHomeUpdateState.setState({ checking: true, checkFailed: false });
   pressed = (async () => {
     try {
-      heardHomeUpdate(await window.infinitary.update.home.check());
+      heardHomeUpdate(await window.heygm.update.home.check());
     } catch {
       // Unanswered: what was known stays, and the line below says the check failed.
     } finally {
@@ -138,7 +138,7 @@ export async function chooseHomeChannel(channel: UpdateChannel): Promise<void> {
   useHomeUpdateState.setState({ channelBusy: true, channelProblem: null });
   reading++;
   try {
-    const update = await window.infinitary.update.home.setChannel(channel);
+    const update = await window.heygm.update.home.setChannel(channel);
     keep(update);
     useHomeUpdateState.setState({ channelBusy: false });
   } catch (caught) {

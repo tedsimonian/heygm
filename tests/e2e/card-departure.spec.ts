@@ -14,7 +14,7 @@ const CHOSEN_PLAN = "The chosen plan";
 const NEXT_PREVIEW = "The next preview";
 for (const action of [APPROVE_AND_BUILD, "Put aside", "Put aside with a draft"]) {
   test(`${action} leaves without waiting for the next body`, async () => {
-    const userDataDir = scratchDir("infinitary-card-departure-");
+    const userDataDir = scratchDir("heygm-card-departure-");
     const db = openDatabase(userDataDir);
     const cards = new CardStore(db);
     for (const [id, title, body, createdAt] of [
@@ -152,7 +152,7 @@ for (const action of [APPROVE_AND_BUILD, "Put aside", "Put aside with a draft"])
             }
           ).departureProbe,
       );
-      const stack = await page.evaluate(() => window.infinitary.cards.list());
+      const stack = await page.evaluate(() => window.heygm.cards.list());
       expect(stack.filter((card) => !card.minimized).map((card) => card.id)).toEqual([
         "next",
         "last",

@@ -26,7 +26,7 @@ export const REVISION_BASE = `<h2>What you asked</h2><p>Review the project befor
 export function seedRevisionCard(
   options: { many?: boolean; preview?: boolean; simple?: boolean } = {},
 ) {
-  const userDataDir = scratchDir("infinitary-revisions-");
+  const userDataDir = scratchDir("heygm-revisions-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const cardStore = new CardStore(db);

@@ -77,7 +77,7 @@ function lookSaves() {
   vi.stubGlobal("document", {
     documentElement: { style: { setProperty: vi.fn() }, hasAttribute: () => false },
   });
-  vi.stubGlobal("window", { infinitary: { settings: { setAppearance: write } } });
+  vi.stubGlobal("window", { heygm: { settings: { setAppearance: write } } });
   return write;
 }
 

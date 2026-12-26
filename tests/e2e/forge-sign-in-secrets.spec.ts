@@ -58,7 +58,7 @@ function forgesText(userDataDir: string): string {
 }
 
 test("an earlier version's GitHub sign-in moves into Secrets, renews once, and sign-out forgets it", async () => {
-  const userDataDir = scratchDir("infinitary-forge-sign-in-secrets-");
+  const userDataDir = scratchDir("heygm-forge-sign-in-secrets-");
   const stub = await startGitHubStub();
   github = stub;
   const issued = stub.issuedBefore("gho_e2e_from_an_earlier_version");
@@ -106,7 +106,7 @@ test("an earlier version's GitHub sign-in moves into Secrets, renews once, and s
   });
 
   await test.step("signing out forgets the entry", async () => {
-    await page.evaluate(() => window.infinitary.forges.signOut("github.com"));
+    await page.evaluate(() => window.heygm.forges.signOut("github.com"));
     const section = settingsSection(page, "secrets");
     await expect(section.getByRole("listitem").filter({ hasText: label })).toHaveCount(0);
     expect(forgesText(userDataDir)).not.toMatch(/gh[opr]_/);

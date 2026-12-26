@@ -74,7 +74,7 @@ function world() {
   const db = freshDatabase();
   let clock = SINCE;
   const tasks = new TaskService({ db, strict: true, now: () => clock });
-  tasks.projects.ensureForRepo({ id: "infinitary", name: "Infinitary" }, "INF");
+  tasks.projects.ensureForRepo({ id: "heygm", name: "HeyGM" }, "INF");
   const usage = new UsageStore(db);
   const tool = createTasksQueryTool((input) =>
     queryTasksAsync(tasks, input, undefined, undefined, undefined, {
@@ -88,7 +88,7 @@ function world() {
   };
   const task = (id: string, moment: number, title = `Review the ${id} report`) => {
     at(moment);
-    const record = seedTask(tasks, { id, title, repoId: "infinitary", status: "idle" });
+    const record = seedTask(tasks, { id, title, repoId: "heygm", status: "idle" });
     updated.set(id, (tasks.get(id) ?? record).updatedAt);
     keyOf.set(id, record.key ?? id);
   };

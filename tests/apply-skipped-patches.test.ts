@@ -62,7 +62,7 @@ describe(script, () => {
   let registry: Awaited<ReturnType<typeof npmRegistryStandIn>> | undefined;
 
   beforeEach(() => {
-    folder = scratchDir("infinitary-skipped-patches-");
+    folder = scratchDir("heygm-skipped-patches-");
   });
 
   afterEach(async () => {

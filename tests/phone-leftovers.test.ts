@@ -57,8 +57,8 @@ describe("a killed phone check's leftovers", () => {
   });
 
   it("takes only the gate's scratch folders, never a unit test's with a longer prefix", () => {
-    expect(isScratchFolder("infinitary-native-0UfcM9")).toBe(true);
-    expect(isScratchFolder("infinitary-native-requirement-yJqT8X")).toBe(false);
-    expect(isScratchFolder("infinitary-phone-activity-Xy12Ab")).toBe(false);
+    expect(isScratchFolder("heygm-native-0UfcM9")).toBe(true);
+    expect(isScratchFolder("heygm-native-requirement-yJqT8X")).toBe(false);
+    expect(isScratchFolder("heygm-phone-activity-Xy12Ab")).toBe(false);
   });
 });

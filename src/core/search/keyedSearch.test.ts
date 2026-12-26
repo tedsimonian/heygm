@@ -203,8 +203,8 @@ describe("either service", () => {
 
   it("asks a local stand-in only in an unpackaged run, and only one on this computer", () => {
     const env = {
-      INFINITARY_BRAVE_SEARCH_URL: "http://127.0.0.1:4100/res/v1/web/search",
-      INFINITARY_EXA_SEARCH_URL: "https://stand-in.example/search",
+      HEYGM_BRAVE_SEARCH_URL: "http://127.0.0.1:4100/res/v1/web/search",
+      HEYGM_EXA_SEARCH_URL: "https://stand-in.example/search",
     };
     expect(keyedServiceUrl("brave", false, env)).toBe("http://127.0.0.1:4100/res/v1/web/search");
     expect(keyedServiceUrl("brave", true, env)).toBe(

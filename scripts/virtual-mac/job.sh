@@ -6,7 +6,7 @@ set -uo pipefail
 IN="/Volumes/My Shared Files/in"
 OUT="/Volumes/My Shared Files/out"
 export PATH="$HOME/node/bin:/opt/homebrew/bin:/usr/local/bin:$PATH" CI=true
-WORKING_COPY="$HOME/job/Application Support/infinitary"
+WORKING_COPY="$HOME/job/Application Support/heygm"
 
 # step <log name> <command...>: its output goes to out/<log name>.log; a
 # failed step ends the job.

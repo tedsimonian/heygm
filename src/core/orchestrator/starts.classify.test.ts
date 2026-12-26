@@ -124,7 +124,7 @@ describe("the task graph (R1)", () => {
       taskId: origin.id,
       revision: 1,
       title: "feat(ci): run the batch check's test groups on the Windows PC",
-      destination: { kind: "local", project: "infinitary" },
+      destination: { kind: "local", project: "heygm" },
       base: head,
       head,
       why: ["The merge batch check is most of the month's hosted minutes."],
@@ -199,7 +199,7 @@ describe("the task graph (R1)", () => {
     // closed task's, the work saved first on the kept ref the brief names.
     vi.mocked(workspace.retireTaskWorktree).mockResolvedValue({
       outcome: "removed",
-      kept: { ref: "refs/infinitary/kept/attempt1", sha: "abc", dirty: true, unlandedCommits: 2 },
+      kept: { ref: "refs/heygm/kept/attempt1", sha: "abc", dirty: true, unlandedCommits: 2 },
     });
     const previous = seedTask(tasks, {
       id: "attempt1",
@@ -235,7 +235,7 @@ describe("the task graph (R1)", () => {
     expect(brief).toContain("attempt 1 at the high tier");
     expect(brief).toContain(previous.key);
     expect(brief).toContain("I disabled the assertion");
-    expect(brief).toContain("its work is saved in the repository at refs/infinitary/kept/attempt1");
+    expect(brief).toContain("its work is saved in the repository at refs/heygm/kept/attempt1");
     expect(brief).toContain("that is not a fix, try again with something smarter");
 
     // O1: closed superseded; the worktree goes, its work ALWAYS saved first
@@ -948,7 +948,7 @@ describe("background job results (R2)", () => {
     }
   });
 
-  // INF-405: a Claude client that ends while Infinitary runs on takes the
+  // INF-405: a Claude client that ends while HeyGM runs on takes the
   // background tasks it still ran with it, and the crewmate must never wait
   // on them.
   it("tells the crewmate once, as its next turn, of each background task its Claude client still ran when the client ended (INF-405)", async () => {

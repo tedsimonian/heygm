@@ -122,7 +122,7 @@ export function buildSelfMap({
 // "Versions"); the release workflows name it here so the map says which
 // build a reader holds. Every other build reports the repository's version.
 export function selfMapVersion(repoVersion, env = process.env) {
-  const release = env.INFINITARY_RELEASE_VERSION?.trim();
+  const release = env.HEYGM_RELEASE_VERSION?.trim();
   return release ? release : repoVersion;
 }
 
@@ -197,6 +197,6 @@ if (invokedDirectly) {
   const { outDir, writeRepoMap } = parseArgs(process.argv.slice(2));
   const result = await generateSelfSource({ ...(outDir ? { outDir } : {}), writeRepoMap });
   console.log(
-    `[infinitary] self-source ${result.trackedFiles.length} files @ ${result.map.commit.slice(0, 12)} -> ${result.selfSourceDir}`,
+    `[heygm] self-source ${result.trackedFiles.length} files @ ${result.map.commit.slice(0, 12)} -> ${result.selfSourceDir}`,
   );
 }

@@ -24,9 +24,9 @@ describe("the Claude client's files of a session", () => {
       writeFileSync(join(dir, SESSION, "tool-results", "toolu_01.txt"), "spilled output");
       return dir;
     };
-    const moved = place(".claude-infinitary-one");
-    const kept = place(".claude-infinitary-two");
-    const folders = [".claude", ".claude-infinitary-one", ".claude-infinitary-two"].map((name) =>
+    const moved = place(".claude-heygm-one");
+    const kept = place(".claude-heygm-two");
+    const folders = [".claude", ".claude-heygm-one", ".claude-heygm-two"].map((name) =>
       join(home, name),
     );
     const expected = [moved, kept].flatMap((dir) => [
@@ -53,7 +53,7 @@ describe("the Claude client's files of a session", () => {
     for (let layout = 0; layout < 2 ** 8; layout += 1) {
       const home = join(root, String(layout));
       const cwd = join(home, "worktrees", "task-1");
-      const projectsOf = (login: number) => join(home, `.claude-infinitary-${login}`, "projects");
+      const projectsOf = (login: number) => join(home, `.claude-heygm-${login}`, "projects");
       const projectDirs = [
         encodeClaudeProjectDir(cwd),
         encodeClaudeProjectDir(join(home, "worktrees", "task-2")),
@@ -72,8 +72,8 @@ describe("the Claude client's files of a session", () => {
       }
       const folders = [
         join(home, ".claude"),
-        join(home, ".claude-infinitary-0"),
-        join(home, ".claude-infinitary-1"),
+        join(home, ".claude-heygm-0"),
+        join(home, ".claude-heygm-1"),
       ];
       const listed = await ClaudeFiles.list(folders);
       for (const id of sessions) {

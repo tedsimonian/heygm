@@ -57,7 +57,7 @@ for (const rail of ["left", "right"] as const) {
     const scenarios: Scenario[] = rail === "right" ? [panelOnRail("right")] : [];
     const provider = await startMockProvider({ scenarios: [...scenarios, personalPanels] });
     try {
-      const userDataDir = scratchDir("infinitary-capture-beside-");
+      const userDataDir = scratchDir("heygm-capture-beside-");
       seedMockModelCatalog(userDataDir, mockModelsJson(provider.port));
       const ran = run(await runEnv(userDataDir));
       await ran.started();

@@ -72,7 +72,7 @@ async function expectWent(command: string, words?: string) {
 }
 
 describe.runIf(windows)("a hook on Windows, under cmd.exe", () => {
-  const absent = `C:\\Program Files\\Infinitary hook test ${unique}\\command-guard.exe`;
+  const absent = `C:\\Program Files\\HeyGM hook test ${unique}\\command-guard.exe`;
   const warn = join(work, "warn.cmd");
   const deny = join(work, "deny.cmd");
   writeFileSync(warn, "@echo off\r\necho this repository builds with make 1>&2\r\nexit /b 1\r\n");
@@ -83,7 +83,7 @@ describe.runIf(windows)("a hook on Windows, under cmd.exe", () => {
   });
 
   it("stops the call when a program named by its name is on no search path", async () => {
-    const name = `infinitary-missing-guard-${unique}`;
+    const name = `heygm-missing-guard-${unique}`;
     await expectStopped(`${name} --check`, false, `${name} was not found`);
   });
 
@@ -129,7 +129,7 @@ describe.skipIf(windows)("a hook under sh", () => {
   });
 
   it("stops the call when a program named by its name is on no search path", async () => {
-    const name = `infinitary-missing-guard-${unique}`;
+    const name = `heygm-missing-guard-${unique}`;
     await expectStopped(`${name} --check`, false, name);
   });
 
@@ -190,7 +190,7 @@ describe.runIf(!windows)("a hook's git", () => {
       operationKey: () => ({ file: "/keys/operation.key", done: () => {} }),
     });
     try {
-      await expectWent('printf "key %s" "$INFINITARY_GIT_KEY" >&2; exit 1', "key /keys/task-1.key");
+      await expectWent('printf "key %s" "$HEYGM_GIT_KEY" >&2; exit 1', "key /keys/task-1.key");
     } finally {
       configureGitRoute(undefined);
     }

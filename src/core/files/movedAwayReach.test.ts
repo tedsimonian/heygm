@@ -51,7 +51,7 @@ function row(id: string, providerId: string, login: string) {
  * folder of the service beside it, each sign-in where its writer keeps it.
  */
 function computer() {
-  const root = realpathSync(scratchDir("infinitary-moved-away-reach-"));
+  const root = realpathSync(scratchDir("heygm-moved-away-reach-"));
   const homeData = join(root, "userData");
   const workDir = join(homeData, "work");
   // The first mate's record, which a move carries.
@@ -124,7 +124,7 @@ function computer() {
   const reach = new FileReach({
     home: root,
     protectedPlaces: places,
-    stagingDir: join(scratchDir("infinitary-moved-away-reach-staging-"), "set-aside"),
+    stagingDir: join(scratchDir("heygm-moved-away-reach-staging-"), "set-aside"),
   });
   return { root, homeData, workDir, places, reach };
 }

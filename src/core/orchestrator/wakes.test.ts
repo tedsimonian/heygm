@@ -751,10 +751,10 @@ describe("renderWake", () => {
     const quit = renderWake({ facts: { ...facts, browserGone: "quit" } });
     // The whole words are the crewmate words table's.
     expect(quit).toContain(
-      'your card "The payment on aurora.example is unknown", but the browser that card named stopped when Infinitary quit, so the captain got no page',
+      'your card "The payment on aurora.example is unknown", but the browser that card named stopped when HeyGM quit, so the captain got no page',
     );
     expect(quit).toContain(
-      "open the site again with `infinitary-browser-axi open <url>` and ask again on a new card with browser_handoff.",
+      "open the site again with `heygm-browser-axi open <url>` and ask again on a new card with browser_handoff.",
     );
     expect(quit).toContain("it still is: never submit, reload or resend it");
     expect(quit.startsWith(BROWSER_GONE_OPENING)).toBe(true);

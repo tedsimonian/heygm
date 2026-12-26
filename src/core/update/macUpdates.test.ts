@@ -26,7 +26,7 @@ import { releaseSource } from "./releaseSource";
 import {
   buildUpdateTarget,
   FIRSTMATE_TAP,
-  INFINITARY_TAP,
+  HEYGM_TAP,
   readUpdateChannelMarker,
   targetsUrlOf,
   UPDATE_CHANNEL_MARKER,
@@ -319,11 +319,11 @@ describe("INF-640 Mac update consent and channel ownership", () => {
   it("reports permission failure and never calls native installation", async () => {
     const f = fixture();
     f.driver.download.mockRejectedValue(
-      new MacUpdateProblem("Copy Infinitary into Applications and open that copy before updating."),
+      new MacUpdateProblem("Copy HeyGM into Applications and open that copy before updating."),
     );
     expect(await f.checker.install()).toEqual({
       ok: false,
-      problem: "Copy Infinitary into Applications and open that copy before updating.",
+      problem: "Copy HeyGM into Applications and open that copy before updating.",
     });
     expect((await f.checker.getStatus()).phase).toBe("error");
     expect(f.driver.install).not.toHaveBeenCalled();
@@ -356,7 +356,7 @@ describe("INF-640 Mac update consent and channel ownership", () => {
     });
     const installing = f.checker.install();
     await started.promise;
-    await expect(f.checker.setChannel?.("stable")).rejects.toThrow("after Infinitary restarts");
+    await expect(f.checker.setChannel?.("stable")).rejects.toThrow("after HeyGM restarts");
     expect(readUpdateChannelMarker(f.dataRoot)).toBe("alpha");
     staged.resolve();
     await installing;
@@ -380,7 +380,7 @@ describe("INF-640 Mac update consent and channel ownership", () => {
     );
     expect((await f.checker.install()).ok).toBe(false);
     expect((await f.checker.getStatus()).phase).toBe("ready");
-    await expect(f.checker.setChannel?.("stable")).rejects.toThrow("after Infinitary restarts");
+    await expect(f.checker.setChannel?.("stable")).rejects.toThrow("after HeyGM restarts");
     expect(await f.checker.install()).toEqual({ ok: true });
     expect(f.driver.download).toHaveBeenCalledTimes(1);
     expect(f.driver.install).toHaveBeenCalledTimes(2);
@@ -591,7 +591,7 @@ describe("an offered update on a direct Mac copy", () => {
 });
 
 describe("per-copy Mac installation routing", () => {
-  for (const tap of [INFINITARY_TAP, FIRSTMATE_TAP]) {
+  for (const tap of [HEYGM_TAP, FIRSTMATE_TAP]) {
     it.each(["stable", "alpha"] as const)(
       `keeps ${tap.tap} %s updates with Homebrew`,
       async (channel) => {
@@ -604,7 +604,7 @@ describe("per-copy Mac installation routing", () => {
         const target = buildUpdateTarget(
           {
             version: "0.5.1",
-            assetName: "Infinitary-0.5.1-universal.zip",
+            assetName: "HeyGM-0.5.1-universal.zip",
             sha256: "a".repeat(64),
             sourceCommit: "b".repeat(40),
           },
@@ -863,12 +863,12 @@ describe("following the version of the computer this copy controls", () => {
   it("answers that its installation cannot be replaced when the download says so", async () => {
     const f = following("0.8.3");
     f.driver.download.mockRejectedValueOnce(
-      new MacUpdateProblem("Copy Infinitary into Applications and open that copy before updating."),
+      new MacUpdateProblem("Copy HeyGM into Applications and open that copy before updating."),
     );
     expect(await f.follow("0.8.4")).toEqual({
       ok: false,
       reason: "installation",
-      problem: "Copy Infinitary into Applications and open that copy before updating.",
+      problem: "Copy HeyGM into Applications and open that copy before updating.",
     });
     expect(f.driver.install).not.toHaveBeenCalled();
   });
@@ -877,7 +877,7 @@ describe("following the version of the computer this copy controls", () => {
 // Locked values: update channel and runbooks (docs/managed-policy.md, "The update channel"):
 // a channel the administrator's policy locks is the one a direct Mac copy reads, over the
 // person's saved choice, and a locked Stable waits for the next stable without downgrading.
-const POLICY_FILE = "/Library/Application Support/Infinitary/managed-policy.json";
+const POLICY_FILE = "/Library/Application Support/HeyGM/managed-policy.json";
 function administrator(channel: UpdateChannel | null) {
   const listeners = new Set<(policy: ManagedPolicy) => void>();
   const policyFor = (locked: UpdateChannel | null): ManagedPolicy =>

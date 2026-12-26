@@ -43,7 +43,7 @@ export function MoveRepository({
   const move = () => {
     const to: RepoMoveTarget = own ? { own: true } : chosen;
     setPhase({ kind: "moving" });
-    window.infinitary.repos.move([repo.id], to).then(onMoved, (caught: unknown) => {
+    window.heygm.repos.move([repo.id], to).then(onMoved, (caught: unknown) => {
       setNotice(caught instanceof Error ? caught.message : m.settingsProjectsMoveFailed());
       setPhase({ kind: "rest" });
     });

@@ -98,13 +98,13 @@ function firstmateOn(at: Host, body: () => unknown) {
 /** A job of the Dec 24 merge batch as GitHub's REST API answered it, with a step list as long as its Linux jobs'. */
 function job(index: number) {
   const id = 159734690663 + index;
-  const api = "https://api.github.com/repos/infinitary-labs/infinitary-apps";
-  const page = "https://github.com/infinitary-labs/infinitary-apps";
+  const api = "https://api.github.com/repos/tedsimonian/heygm";
+  const page = "https://github.com/tedsimonian/heygm";
   return {
     id,
     run_id: 51674076798,
     workflow_name: "batch",
-    head_branch: "infinitary-batch/0a1c90a6",
+    head_branch: "heygm-batch/0a1c90a6",
     run_url: `${api}/actions/runs/51674076798`,
     run_attempt: 1,
     node_id: "CR_kwDOV0je5c8AAAAlMO3zZw",
@@ -134,7 +134,7 @@ function job(index: number) {
   };
 }
 const JOBS = Array.from({ length: 85 }, (_, index) => job(index));
-const JOBS_PATH = "/repos/infinitary-labs/infinitary-apps/actions/runs/51674076798/jobs";
+const JOBS_PATH = "/repos/tedsimonian/heygm/actions/runs/51674076798/jobs";
 
 describe("the first mate's read of a long job list", () => {
   it("serves only the fields it names, whole and in one line", async () => {
@@ -163,13 +163,13 @@ describe("the first mate's read of a long job list", () => {
   // The gateway's own 256 KiB cap refuses this one, before the first mate's limit is read.
   it("names fields too when one record passes the gateway's cap and no smaller page would shrink it", async () => {
     const { read } = firstmateOn(GITHUB, () => ({ ...job(0), log: "x".repeat(300 * 1024) }));
-    const text = await read({ path: "/repos/infinitary-labs/infinitary-apps/actions/jobs/1" });
+    const text = await read({ path: "/repos/tedsimonian/heygm/actions/jobs/1" });
     expect(text).toContain("The answer exceeds the 256 KiB read limit.");
     expect(text).toContain("Read it again with fields, ");
     expect(
       JSON.parse(
         await read({
-          path: "/repos/infinitary-labs/infinitary-apps/actions/jobs/1",
+          path: "/repos/tedsimonian/heygm/actions/jobs/1",
           fields: ["conclusion"],
         }),
       ).body,

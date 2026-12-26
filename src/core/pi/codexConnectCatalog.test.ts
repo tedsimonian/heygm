@@ -169,7 +169,7 @@ describe("Codex connected while the app keeps running", () => {
       "fetch",
       standInNetwork(() => ({ catalog: CATALOG })),
     );
-    const paths = appPathsFor(scratchDir("infinitary-codex-connect-"));
+    const paths = appPathsFor(scratchDir("heygm-codex-connect-"));
     const told: string[][] = [];
     const vault = AccountVault.create(paths, {
       pi: appPiAccountBackend(paths.modelsPath, {}, () => told.push(codexIds(vault))),
@@ -194,7 +194,7 @@ describe("Codex connected while the app keeps running", () => {
       "fetch",
       standInNetwork(() => answers),
     );
-    const paths = appPathsFor(scratchDir("infinitary-codex-published-"));
+    const paths = appPathsFor(scratchDir("heygm-codex-published-"));
     const told: string[][] = [];
     const tell = () => told.push(codexIds(store.vault));
     const store = createAccountStore(paths, {
@@ -257,7 +257,7 @@ describe("Check for new models on a Codex account", () => {
         },
       })),
     );
-    const paths = appPathsFor(scratchDir("infinitary-codex-check-"));
+    const paths = appPathsFor(scratchDir("heygm-codex-check-"));
     const store = createAccountStore(paths, {
       pi: appPiAccountBackend(paths.modelsPath, {}, () => {}),
       packaged: false,

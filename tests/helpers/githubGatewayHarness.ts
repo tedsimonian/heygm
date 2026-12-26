@@ -213,7 +213,7 @@ export function workflowRun(index: number, message?: string) {
     node_id: "WFR_kwLOVLsFlM8AAAAJOzKUww",
     head_branch: branch,
     head_sha: sha,
-    path: ".github/workflows/ci.yml",
+    path: ".github/upstream-workflows/ci.yml",
     display_title: "test(e2e): turn the microphone check off for the run-evidence fixture runs",
     run_number: 618 - index,
     event: "pull_request",
@@ -253,7 +253,7 @@ export function workflowRun(index: number, message?: string) {
       tree_id: "8ac84a35d8406eea66624bca5a3167d56e7a4eff",
       message:
         message ??
-        "test(e2e): turn the microphone check off for the run-evidence fixture runs\n\nThe fixture runs in tests/run-evidence-playwright.test.ts go through the\ne2e global setup, which in a virtual Mac boots Electron to open the fake\nmicrophone (20 s budget) before the held spec writes. On a slow guest, or\na stage without the microphone grant, that outlasted the test's 12 s wait.\nTheir specs open no microphone, so the test sets\nINFINITARY_E2E_MIC_PREFLIGHT=0, a new value that turns the check off.\n\nRefs: INF-726",
+        "test(e2e): turn the microphone check off for the run-evidence fixture runs\n\nThe fixture runs in tests/run-evidence-playwright.test.ts go through the\ne2e global setup, which in a virtual Mac boots Electron to open the fake\nmicrophone (20 s budget) before the held spec writes. On a slow guest, or\na stage without the microphone grant, that outlasted the test's 12 s wait.\nTheir specs open no microphone, so the test sets\nHEYGM_E2E_MIC_PREFLIGHT=0, a new value that turns the check off.\n\nRefs: INF-726",
       timestamp: "2026-10-21T17:47:46Z",
       author: { name: "kunchenguid", email: "kun@kunchenguid.com" },
       committer: { name: "kunchenguid", email: "kun@kunchenguid.com" },
@@ -589,7 +589,7 @@ export async function fixture(
       [
         "/repos/octo/meter/actions/runs/9/cancel",
         "/repos/octo/meter/actions/workflows/verify.yml/disable",
-        "/repos/octo/meter/contents/.github/workflows/verify.yml",
+        "/repos/octo/meter/contents/.github/upstream-workflows/verify.yml",
         "/repos/octo/meter",
         "/repos/octo/meter/collaborators/someone",
         "/repos/octo/meter/actions/secrets",

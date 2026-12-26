@@ -14,7 +14,7 @@ import {
 /**
  * INF-16678's approved plan, part review-window-reads: a crewmate on commands reads a past
  * window's tasks with their token use and the captain's own conversation in it, from the
- * home's record, through `infinitary-task-axi tasks --since` and `conversation --since`, and
+ * home's record, through `heygm-task-axi tasks --since` and `conversation --since`, and
  * its served instructions name both reads. The app reads the shipped switch, which serves a
  * Pi crewmate commands, and the reads cross Pi's shell and the task command channel.
  */
@@ -31,7 +31,7 @@ test.afterEach(async () => {
 test("a crewmate reads the last day's tasks and the captain's conversation through its commands", async () => {
   launched = await launchApp({
     withMockProvider: true,
-    env: { INFINITARY_APP_TOOL_COMMANDS: "" },
+    env: { HEYGM_APP_TOOL_COMMANDS: "" },
     scenarios: [crewReviewWindow],
   });
   const { page, mockProvider } = launched;
@@ -45,8 +45,8 @@ test("a crewmate reads the last day's tasks and the captain's conversation throu
   const key = () =>
     page.evaluate(
       async (wanted) =>
-        (await window.infinitary.tasks.board()).tasks.find((task) => task.title.includes(wanted))
-          ?.key ?? null,
+        (await window.heygm.tasks.board()).tasks.find((task) => task.title.includes(wanted))?.key ??
+        null,
       REVIEW_WINDOW_MARKER,
     );
   await expect.poll(key, { timeout: 30_000 }).not.toBeNull();
@@ -60,7 +60,7 @@ test("a crewmate reads the last day's tasks and the captain's conversation throu
   expect(crewmate.length).toBeGreaterThan(1);
   for (const body of crewmate) {
     expect(servedInstructions(body)).toContain(
-      "infinitary-task-axi tasks reads the backlog, and with since and until a past window's tasks with their decisions and token use; infinitary-task-axi conversation reads the captain's own messages and card answers in such a window",
+      "heygm-task-axi tasks reads the backlog, and with since and until a past window's tasks with their decisions and token use; heygm-task-axi conversation reads the captain's own messages and card answers in such a window",
     );
   }
   // The reads' answer, as the crewmate's next request carries it back.

@@ -21,10 +21,7 @@ import { readUpdateMarker } from "./updateChannels";
  * removes; `sudo -n -k <updater> check` answers whether it stands;
  * `sudo -n <updater> <channel> <version>` answers as `updater` says. Every call is logged, one per line.
  */
-function system(
-  updater = { code: 0, out: "infinitary:installed=0.9.0\n", err: "" },
-  pkexecCode = 0,
-) {
+function system(updater = { code: 0, out: "heygm:installed=0.9.0\n", err: "" }, pkexecCode = 0) {
   const dir = scratchDir("inf-root-updater-");
   const bin = join(dir, "bin");
   mkdirSync(bin);
@@ -90,7 +87,7 @@ function linuxInstaller(s: ReturnType<typeof system>) {
     version: "0.8.20",
     channel: "stable",
     download: {
-      url: "https://example.invalid/infinitary_0.8.20_amd64.deb",
+      url: "https://example.invalid/heygm_0.8.20_amd64.deb",
       sha256: createHash("sha256").update(BYTES).digest("hex"),
     },
     ...extra,
@@ -176,7 +173,7 @@ describe("the package's own updater", () => {
   });
 
   it("says nothing newer is published when the updater refuses to go back or reinstall", async () => {
-    const s = system({ code: 3, out: "infinitary:current=0.9.0 given=0.9.0\n", err: "" });
+    const s = system({ code: 3, out: "heygm:current=0.9.0 given=0.9.0\n", err: "" });
     s.allow();
     await expect(s.root.run("stable", "0.9.0")).rejects.toThrow(m.updateRootNothingNewer());
   });

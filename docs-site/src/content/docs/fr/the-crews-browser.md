@@ -19,7 +19,7 @@ Si l’ordinateur de travail est déconnecté quand l’ordinateur principal dé
 
 Le navigateur s’exécute sur l’ordinateur où s’exécute la tâche, et appartient à cette seule tâche.
 Il démarre vide et déconnecté de tout, séparé de votre propre navigateur, si bien qu’il n’utilise jamais les connexions, l’historique ni les mots de passe enregistrés de votre navigateur.
-Quand Google Chrome ou Microsoft Edge est installé sur cet ordinateur, le navigateur de la tâche s’exécute dedans, séparé de la même façon ; sinon, il utilise celui d’Infinitary.
+Quand Google Chrome ou Microsoft Edge est installé sur cet ordinateur, le navigateur de la tâche s’exécute dedans, séparé de la même façon ; sinon, il utilise celui d’HeyGM.
 Google refuse la connexion dans un navigateur intégré à une app : une connexion à Google dans le navigateur d’une tâche demande donc Google Chrome sur cet ordinateur ; sans lui, la ligne sous le champ d’adresse le dit.
 Sur un ordinateur géré par votre organisation, son administrateur peut imposer Chrome ou Edge : chaque navigateur démarre alors avec un profil neuf, sous la stratégie de navigateur de l’organisation, et si aucun n’est utilisable, le navigateur ne s’ouvre pas, et l’équipier et l’onglet Navigateur disent pourquoi.
 Sa fenêtre reste réduite, et les images que l’équipier prend de la page ne l’amènent jamais sur votre écran.
@@ -38,7 +38,7 @@ Pendant que l’équipier pilote, le navigateur refuse une page qui demande votr
 Un site qui demande une clé d’accès apprend qu’il n’y en a pas, et propose donc un autre moyen, comme un mot de passe ou un code.
 Quand une page a besoin d’une connexion, d’un code ou d’un paiement, l’équipier vous le demande ([voir plus bas](#when-a-page-needs-you)).
 
-Le navigateur s’arrête quand l’équipier le ferme, quand vous appuyez sur **Arrêter le navigateur**, quand sa tâche se ferme, après 30 minutes sans usage pendant que personne ne regarde, ou quand Infinitary quitte.
+Le navigateur s’arrête quand l’équipier le ferme, quand vous appuyez sur **Arrêter le navigateur**, quand sa tâche se ferme, après 30 minutes sans usage pendant que personne ne regarde, ou quand HeyGM quitte.
 Chaque ordinateur fait tourner à la fois autant de navigateurs de tâche que sa mémoire le permet : un pour 4 Go, au plus un par processeur, et jamais plus de 16.
 Un ordinateur de 16 Go en fait tourner quatre, un de 8 Go deux.
 
@@ -90,7 +90,7 @@ Pendant que vous avez le contrôle :
 - un site web qui ne répond pas en https, ou un lien qui mène à du http simple, propose **Ouvrir en http** dans la ligne sous le champ d’adresse ; votre clic ouvre ce site en http jusqu’à ce que vous rendiez le contrôle, le champ indique **Non sécurisé** tant que vous y êtes, et l’équipier n’ouvre toujours les sites web qu’en https ;
 - une page qui demande votre caméra, votre micro, votre presse-papiers ou vos notifications vous le demande sur une ligne au-dessus de la page, avec **Autoriser une fois** et **Pas maintenant**, et Rendre le contrôle reprend ce que vous avez autorisé ;
 - une connexion qui tente d’atteindre une app de cet ordinateur, comme un authentificateur, vous le demande sur la même ligne, avec **Autoriser une fois** et **Pas maintenant** : pour une app qui écoute sur un port, recommencez la connexion après l’avoir autorisée, et pour le lien propre à un authentificateur, comme celui d’Okta Verify ou de Microsoft Authenticator, Autoriser une fois ouvre l’app sur cet ordinateur, où elle peut vous demander de confirmer ; un lien qui exécute une commande, fait une recherche dans l’ordinateur ou ouvre un partage réseau, et tout lien d’app sur un ordinateur qui exécute le travail d’un autre, ne reçoit qu’une ligne disant que la page a tenté d’ouvrir une autre app ; Rendre le contrôle reprend le port autorisé ;
-- une page qui demande un fichier ouvre pour vous le sélecteur de fichiers d’Infinitary.
+- une page qui demande un fichier ouvre pour vous le sélecteur de fichiers d’HeyGM.
   Pour une page sur l’ordinateur de votre second, choisissez le fichier sur l’ordinateur que vous utilisez.
 
 Une fois le contrôle rendu, l’équipier jette un œil neuf sur la page.
@@ -199,7 +199,7 @@ Son bouton nomme votre part, comme « Ouvrir le navigateur et payer », à cô
 
 Un fichier qu’une page télécharge, y compris un fichier que vous téléchargez pendant que vous avez le contrôle, est enregistré avec les éléments de la tâche, et l’Activité de la tâche note chacun.
 Si un tel fichier contient une clé, comme une clé que vous venez de créer pendant que vous aviez le contrôle, l’équipier reçoit une copie où la clé est masquée et place le fichier entier sur une carte pour que vous l’enregistriez.
-Cela concerne les fichiers texte, comme un tableau de clés ou un fichier de réglages, et les fichiers qui ne contiennent que des clés ; Infinitary ne regarde pas à l’intérieur d’un PDF, d’une archive ou d’une image.
+Cela concerne les fichiers texte, comme un tableau de clés ou un fichier de réglages, et les fichiers qui ne contiennent que des clés ; HeyGM ne regarde pas à l’intérieur d’un PDF, d’une archive ou d’une image.
 Quand une page demande un fichier, l’équipier ne peut lui donner qu’un fichier de la copie de travail de la tâche.
 Un fichier qu’il n’a pas est à vous de le donner : il vous le demande sur une carte qui vous confie le navigateur.
 
@@ -208,5 +208,5 @@ Un fichier qu’il n’a pas est à vous de le donner : il vous le demande sur 
 Une tâche qui s’exécute sur un autre de vos ordinateurs y a son navigateur.
 Vous le regardez et en prenez le contrôle depuis n’importe quelle fenêtre, comme pour un navigateur de l’ordinateur que vous utilisez.
 Cet ordinateur garde ses propres sites connectés, et la liste des [sites privés](#private-sites) s’y applique aussi.
-Une page là-bas qui demande un fichier pendant que vous avez le contrôle attend l’équipier, car le sélecteur de fichiers d’Infinitary ne peut pas joindre cet ordinateur.
+Une page là-bas qui demande un fichier pendant que vous avez le contrôle attend l’équipier, car le sélecteur de fichiers d’HeyGM ne peut pas joindre cet ordinateur.
 Voir [Vos autres ordinateurs](/fr/your-other-computers/).

@@ -1,5 +1,5 @@
 {
-  "name": "Infinitary",
+  "name": "HeyGM",
   "about": "A desktop AI studio: a first mate and a crew of agents working on the person's own computer and subscriptions. A link stands for a value import or a use its why names, so a part that imports only another part's types may have no link to it, even when it calls an object of those types handed in at start.",
   "groups": [
     {
@@ -140,7 +140,7 @@
     },
     {
       "name": "push relay",
-      "about": "Infinitary's service that hands sealed cards to Apple, which wakes the phone"
+      "about": "HeyGM's service that hands sealed cards to Apple, which wakes the phone"
     },
     {
       "name": "usage collectors",
@@ -171,7 +171,7 @@
     {
       "from": "renderer",
       "to": "preload",
-      "why": "calls the app through window.infinitary"
+      "why": "calls the app through window.heygm"
     },
     {
       "from": "renderer",

@@ -94,7 +94,7 @@ describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", ()
     const facts = JSON.parse(await until(() => textOf(page, "webdriver")));
     expect(facts.webdriver).toBe(false);
     expect(facts.brands).toContain("Google Chrome");
-    expect(facts.ua).not.toMatch(/Electron|Headless|infinitary/i);
+    expect(facts.ua).not.toMatch(/Electron|Headless|heygm/i);
     // The page is sized, not Chrome's window, whose own bars take room of their own.
     expect({ width: facts.width, height: facts.height }).toEqual({ width: 1280, height: 800 });
     const reading = running.pages()[0];
@@ -903,13 +903,13 @@ describe.skipIf(!chrome)("the audit stream through Google Chrome", () => {
       await until(() => existsSync(file) || undefined);
       const sha256 = createHash("sha256").update("a receipt").digest("hex");
       const read = () =>
-        records(org.arrived).filter((r) => String(r.name).startsWith("infinitary.browser."));
+        records(org.arrived).filter((r) => String(r.name).startsWith("heygm.browser."));
       await until(async () => {
         await telemetry.flush();
         return read().some((r) => r["file.hash.sha256"] === sha256) || undefined;
       });
       const pages = read()
-        .filter((r) => r.name === "infinitary.browser.page")
+        .filter((r) => r.name === "heygm.browser.page")
         .map((r) => [r["url.full"], r["browser.outcome"]]);
       expect(pages).toEqual([
         [local("/audit"), "opened"],
@@ -921,7 +921,7 @@ describe.skipIf(!chrome)("the audit stream through Google Chrome", () => {
       ]);
       expect(
         read()
-          .filter((r) => r.name === "infinitary.browser.download")
+          .filter((r) => r.name === "heygm.browser.download")
           .map((r) => [r["download.phase"], r["file.name"], r["file.hash.sha256"]]),
       ).toEqual([
         ["start", "receipt.txt", undefined],

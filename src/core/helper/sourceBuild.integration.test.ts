@@ -25,14 +25,14 @@ import {
 
 const COMMIT = "d".repeat(40);
 const GRANT = { deviceId: "mini", at: "127.0.0.1:1", homeKey: "k" } as unknown as DeviceGrant;
-const LAUNCHER = { executable: "/Applications/Infinitary.app/Contents/MacOS/Infinitary", args: [] };
+const LAUNCHER = { executable: "/Applications/HeyGM.app/Contents/MacOS/HeyGM", args: [] };
 
 /** A Mac's background set up for the installed app, with launchctl a stand-in that writes down what it was asked. */
 async function macAt() {
-  const homeDir = scratchDir("infinitary-source-home-");
+  const homeDir = scratchDir("heygm-source-home-");
   const context: BackgroundContext = {
     flavor: "dev",
-    dataDir: join(scratchDir("infinitary-source-"), "work"),
+    dataDir: join(scratchDir("heygm-source-"), "work"),
     homeDir,
     uid: 502,
     launchctl: async () => ({ ok: true, output: "" }),
@@ -44,10 +44,10 @@ async function macAt() {
 
 /** The home's committed tree as one gzipped tar, which the stand-in home sends to the sink. */
 function homeSource() {
-  const tree = scratchDir("infinitary-source-tree-");
-  writeFileSync(join(tree, "package.json"), '{"name":"infinitary","main":"out/main/index.js"}');
+  const tree = scratchDir("heygm-source-tree-");
+  writeFileSync(join(tree, "package.json"), '{"name":"heygm","main":"out/main/index.js"}');
   writeFileSync(join(tree, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
-  const archive = join(scratchDir("infinitary-source-archive-"), "source.tar.gz");
+  const archive = join(scratchDir("heygm-source-archive-"), "source.tar.gz");
   expect(spawnSync("/usr/bin/tar", ["-czf", archive, "-C", tree, "."]).status).toBe(0);
   return (async (_grant, sink) => {
     await pipeline(createReadStream(archive), sink as NodeJS.WritableStream);
@@ -153,7 +153,7 @@ describe("the build a run says it is", () => {
     expect(buildIdentityOf({ packaged: true, appDir: "/x", releaseCommit: COMMIT })).toEqual({
       commit: COMMIT,
     });
-    const checkout = scratchDir("infinitary-source-checkout-");
+    const checkout = scratchDir("heygm-source-checkout-");
     expect(buildIdentityOf({ packaged: false, appDir: checkout })).toEqual({
       source: true,
     });

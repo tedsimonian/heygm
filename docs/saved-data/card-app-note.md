@@ -1,7 +1,7 @@
-# Infinitary's own notes
+# HeyGM's own notes
 
 The migration `src/core/storage/migration-steps/card-app-note.ts` adds nullable `cards.app_note`.
-It is 1 on a note Infinitary wrote from its own copy: the startup note and the first crewmate's note.
+It is 1 on a note HeyGM wrote from its own copy: the startup note and the first crewmate's note.
 The arrival of such a note makes no notification (`docs/release-notes.md`, "The startup note").
 `CardStore` is its only writer.
 A note put off until later comes back with the column null, so its return notifies like any card (`docs/card-authoring.md`, "Not until").

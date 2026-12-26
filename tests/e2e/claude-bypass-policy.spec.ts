@@ -19,7 +19,7 @@ import { pressWindowKey } from "./windowKeys";
  * Fixture: the SDK's own client boxed as the first mate's seat, handed the policy through its own
  * `--managed-settings` flag, the way an administrator's managed settings reach it, and the app
  * handed the same policy as the organization's server-managed settings
- * (`INFINITARY_CLAUDE_POLICY_FIXTURE`); dummy subscription, isolated HOME/userData and loopback
+ * (`HEYGM_CLAUDE_POLICY_FIXTURE`); dummy subscription, isolated HOME/userData and loopback
  * provider.
  * Completion: under both modes off, the first mate's answer card arrives with no note and Settings
  * names ask-first mode for the crew; under bypass off alone, the answer arrives with no note and
@@ -34,7 +34,7 @@ const BYPASS_AND_AUTO_OFF = {
 
 /** The SDK's own client started under `policy`, and the app handed the same policy. */
 function underPolicy(policy: object): { client: string; env: Record<string, string> } {
-  const dir = scratchDir("infinitary-claude-policy-client-");
+  const dir = scratchDir("heygm-claude-policy-client-");
   const client = join(dir, "claude");
   writeFileSync(
     client,
@@ -43,12 +43,12 @@ function underPolicy(policy: object): { client: string; env: Record<string, stri
   chmodSync(client, 0o755);
   const fixture = join(dir, "server-managed.json");
   writeFileSync(fixture, JSON.stringify(policy));
-  return { client, env: { INFINITARY_CLAUDE_POLICY_FIXTURE: fixture } };
+  return { client, env: { HEYGM_CLAUDE_POLICY_FIXTURE: fixture } };
 }
 
 function openCount(page: Page, title: string): Promise<number> {
   return page
-    .evaluate(() => window.infinitary.cards.list())
+    .evaluate(() => window.heygm.cards.list())
     .then((cards) => cards.filter((card) => card.title === title).length);
 }
 

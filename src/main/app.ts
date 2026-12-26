@@ -330,9 +330,9 @@ export async function startApp(
 
   // userData is decided before anything reads it - above all before the
   // single-instance lock, which lives inside it (./userDataDir.ts). The
-  // release and pnpm dev open <appData>/infinitary, the person's own saved
-  // data; the local dev bundle opens <appData>/infinitary-dev. In dev, an
-  // isolated dir can be requested via INFINITARY_USER_DATA_DIR so e2e runs
+  // release and pnpm dev open <appData>/heygm, the person's own saved
+  // data; the local dev bundle opens <appData>/heygm-dev. In dev, an
+  // isolated dir can be requested via HEYGM_USER_DATA_DIR so e2e runs
   // get fresh state without touching real data; packaged builds ignore it.
   const folderSpelling = folderSpellingFor({ packaged: app.isPackaged, env: process.env });
   const userDataChoice = chooseUserDataDir({
@@ -345,7 +345,7 @@ export async function startApp(
   });
   // The one-time move (src/core/folderMove/move.ts): an app with a new
   // identity that finds an older app's folder of its flavor brings that work
-  // into its own before anything opens either: this build is Infinitary, so
+  // into its own before anything opens either: this build is HeyGM, so
   // it moves Firstmate 3000's folder of its flavor. An isolated or switched
   // folder never moves. While a move is due, Chromium runs on a
   // throwaway profile beside the folders (./handOver.ts).
@@ -390,7 +390,7 @@ export async function startApp(
   const sourceOnOwnData = !app.isPackaged && userDataChoice.kind === "flavor";
   // An isolated run is started from outside, which starts it again; only a person's app starts
   // itself again. A development one notes the words it would start with in the file
-  // `INFINITARY_RELAUNCH_NOTE` names, so a journey starts what it asked for
+  // `HEYGM_RELAUNCH_NOTE` names, so a journey starts what it asked for
   // (tests/e2e/window-starts-run.spec.ts).
   const relaunchNote =
     isDev && isolatedUserDataDir ? settingFrom(process.env, "RELAUNCH_NOTE") : undefined;
@@ -641,7 +641,7 @@ export async function startApp(
       // One app writes a data folder: pnpm dev says in its terminal why it ended.
       if (sourceOnOwnData)
         console.warn(
-          `[data folder] Infinitary is already open on ${dataDir}; quit it to run this copy on your saved data.`,
+          `[data folder] HeyGM is already open on ${dataDir}; quit it to run this copy on your saved data.`,
         );
       app.quit();
     }
@@ -802,7 +802,7 @@ export async function startApp(
           }
           const { response } = await dialog.showMessageBox({
             type: "warning",
-            title: "Infinitary",
+            title: "HeyGM",
             message: question.message,
             detail: question.detail,
             buttons: [STARTUP_ASK_BUTTONS.quit, STARTUP_ASK_BUTTONS.open],
@@ -830,7 +830,7 @@ export async function startApp(
             }
             const { response } = await dialog.showMessageBox({
               type: "question",
-              title: "Infinitary",
+              title: "HeyGM",
               message: words.message,
               detail: words.detail,
               buttons: [...words.buttons],
@@ -1042,7 +1042,7 @@ export async function startApp(
         : Number.NaN;
       // ...and contract changes its welcome leaves out (docs/view.md); a packaged app ignores it.
       const changes = changesWithout(isDev && settingFrom(process.env, "CONTRACT_CHANGES_WITHOUT"));
-      // ...and Infinitary's spelling of channel names, so two development
+      // ...and HeyGM's spelling of channel names, so two development
       // runs rehearse a home and a device on two sides of the rename
       // (docs/connection.md, "Two spellings"); a packaged app ignores it.
       const standInSpelling = isDev
@@ -1372,7 +1372,7 @@ export async function startApp(
         // A call hears the microphone too, wherever the first mate lives (docs/live-voice.md).
         () => shell.dictationEnabled() || callsHere.live,
       );
-      // A folder that moved to Infinitary, or one a move holds, is never opened
+      // A folder that moved to HeyGM, or one a move holds, is never opened
       // here: nothing is started on it (./savedDataRefusal.ts).
       const startOver = resets.withoutFirstMate(secrets?.authentication);
       const refusal = dataFolderRefusal(dataDir, privacy);
@@ -1400,7 +1400,7 @@ export async function startApp(
           const kept = keepRecordBeforeSourceRun(dataDir);
           if (kept)
             console.warn(
-              `[data folder] Kept a copy of your saved record from before this source run in ${kept}. To go back, quit Infinitary and copy its files back into ${dataDir}.`,
+              `[data folder] Kept a copy of your saved record from before this source run in ${kept}. To go back, quit HeyGM and copy its files back into ${dataDir}.`,
             );
         } catch (error) {
           console.warn(

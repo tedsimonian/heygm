@@ -16,7 +16,7 @@ afterEach(() => vi.restoreAllMocks());
 // of the record's pages. So the main thread waits for no page itself: the
 // database thread has read every row those lists ask for.
 it("reads the rows of the start's first task lists on the database thread, before them", async () => {
-  const db = openDatabase(scratchDir("infinitary-live-tasks-ahead-"));
+  const db = openDatabase(scratchDir("heygm-live-tasks-ahead-"));
   try {
     const seeded = new TaskService({ db, strict: true });
     seedTask(seeded, { id: "tides", title: "Plot the tide table", status: "queued" });

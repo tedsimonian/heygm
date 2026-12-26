@@ -6,8 +6,8 @@ import type { RunningDeviceVersion } from "../connection/connectionTypes";
  * own SSH (docs/devices.md, "What the first mate knows of SSH"): the address
  * the captain added it at, and this computer's SSH connection to it now.
  * `state` is absent while this computer keeps no such connection, such as
- * before its connections start. `key: "infinitary"` marks a computer that
- * refused the captain's key at setup, where Infinitary let its own key in
+ * before its connections start. `key: "heygm"` marks a computer that
+ * refused the captain's key at setup, where HeyGM let its own key in
  * with the password (docs/devices.md, "The password, once"): only that key
  * reaches it, and no task's shell ever holds it.
  */
@@ -15,7 +15,7 @@ export type ComputerSshFact = {
   address: string;
   state?: DeviceSsh["state"];
   reason?: DeviceSsh["reason"];
-  key?: "infinitary";
+  key?: "heygm";
 };
 
 export type RunningComputerVersion = {
@@ -39,13 +39,13 @@ function sshFact(
     address: device.remoteLogin,
     ...(device.ssh ? { state: device.ssh.state } : {}),
     ...(device.ssh?.reason ? { reason: device.ssh.reason } : {}),
-    ...(reachedByCaptainKey(device, ownKeyAt) ? {} : { key: "infinitary" as const }),
+    ...(reachedByCaptainKey(device, ownKeyAt) ? {} : { key: "heygm" as const }),
   };
 }
 
 /**
  * Whether a task's own SSH, with the captain's key, reaches this computer:
- * it was added by its address and Infinitary did not have to let its own key
+ * it was added by its address and HeyGM did not have to let its own key
  * in there. The fact's `key` mark and the crewmate computers note both read
  * this, so the two never disagree.
  */
@@ -65,7 +65,7 @@ export function runningComputerVersions(input: {
   home: { name: string; ownName?: string; version: string };
   devices: readonly DeviceView[];
   running: readonly RunningDeviceVersion[];
-  /** Whether Infinitary let its own key in at that address (`DevicePairing.ownKeyPlacedIn`). */
+  /** Whether HeyGM let its own key in at that address (`DevicePairing.ownKeyPlacedIn`). */
   ownKeyAt: (address: string) => boolean;
 }): RunningComputerVersion[] {
   return [

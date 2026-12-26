@@ -82,7 +82,7 @@ const LIST = "[data-web-search-list]";
  * add"); its Remove asks on its row.
  */
 export function WebSearchSection({ accountsKey }: { accountsKey: string }) {
-  const save = useSettingSave(() => window.infinitary.settings.getWebSearch());
+  const save = useSettingSave(() => window.heygm.settings.getWebSearch());
   const thereKey = useDeviceSignIns()
     .flatMap((device) => device.signIns?.accounts ?? [])
     .map((account) => `${account.providerId}:${account.id}:${account.enabled ? 1 : 0}`)
@@ -99,7 +99,7 @@ export function WebSearchSection({ accountsKey }: { accountsKey: string }) {
   const removed = (service: SearchService) => {
     void save
       .save(() =>
-        window.infinitary.settings.removeWebSearchService(service).catch(() => {
+        window.heygm.settings.removeWebSearchService(service).catch(() => {
           throw new Error(m.settingsWebSearchSaveFailed());
         }),
       )
@@ -178,7 +178,7 @@ export function WebSearchSection({ accountsKey }: { accountsKey: string }) {
                     checked={row.allowed}
                     onChange={(allowed) =>
                       void save.save(() =>
-                        window.infinitary.settings.setWebSearch(row.id, allowed).catch(() => {
+                        window.heygm.settings.setWebSearch(row.id, allowed).catch(() => {
                           throw new Error(m.settingsWebSearchSaveFailed());
                         }),
                       )
@@ -311,7 +311,7 @@ function AddServiceForm({
   const add = () => {
     setSaving(true);
     setProblem(null);
-    void window.infinitary.settings
+    void window.heygm.settings
       .addWebSearchService(service, key)
       .then((added) => {
         if (added.added) onAdded(added.view);

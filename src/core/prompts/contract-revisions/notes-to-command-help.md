@@ -4,8 +4,8 @@ INF-9559 piece E (captain approved): reduces per-task crewmate fixed context by 
 
 ## Homes
 
-1. `CREWMATE_STOPS_LINE` (`src/core/pi/piResources.ts`) -> `infinitary-stops-axi keep --help` (`commands.keep.description` in `src/core/axi/stopCommands.ts`, also shown in `infinitary-stops-axi --help`): the seven-sentence keep-a-job paragraph moves verbatim alongside the existing keep help description (preserving that a keep's remove runs after the stops), leaving `For a job the captain's words ask to keep running after the task, register no stop for it and run \`infinitary-stops-axi keep --help\` before you set it up.`
-2. `CREWMATE_SECRETS_LINE` (`src/core/secrets/commandWords.ts`) -> `infinitary-secrets-axi ask --help` (`COMMANDS.ask.description` in `src/core/axi/secretsCommands.ts`, also shown in `infinitary-secrets-axi --help`): the three `ask`, `place` and `--how` sentences move verbatim alongside the existing ask help description, leaving `When the work needs a secret the captain has not kept, or one that stopped working, run \`infinitary-secrets-axi ask --help\`.`
+1. `CREWMATE_STOPS_LINE` (`src/core/pi/piResources.ts`) -> `heygm-stops-axi keep --help` (`commands.keep.description` in `src/core/axi/stopCommands.ts`, also shown in `heygm-stops-axi --help`): the seven-sentence keep-a-job paragraph moves verbatim alongside the existing keep help description (preserving that a keep's remove runs after the stops), leaving `For a job the captain's words ask to keep running after the task, register no stop for it and run \`heygm-stops-axi keep --help\` before you set it up.`
+2. `CREWMATE_SECRETS_LINE` (`src/core/secrets/commandWords.ts`) -> `heygm-secrets-axi ask --help` (`COMMANDS.ask.description` in `src/core/axi/secretsCommands.ts`, also shown in `heygm-secrets-axi --help`): the three `ask`, `place` and `--how` sentences move verbatim alongside the existing ask help description, leaving `When the work needs a secret the captain has not kept, or one that stopped working, run \`heygm-secrets-axi ask --help\`.`
 3. `sourceContext` (`src/core/selfSource/resolve.ts`) -> `comparingBuilds` at the top of `self-map.json` (`SOURCE_INDEX_COMPARING_BUILDS`, written as the first key by `scripts/generate-self-source.mjs`): the four build-comparison sentences move verbatim, leaving `Read the executing computer's source only at the root above, starting with its index, which holds the steps for comparing another computer's build.`
 
 ## Marked served sentences
@@ -19,7 +19,7 @@ Per-task notes are not yet counted by `tests/crewmate-fixed-context.test.ts` (IN
    - Before: Set it up with the system's own scheduler as the account your shell runs as - a systemd user unit or timer on Linux, a launchd agent on a Mac, where cron cannot read protected folders such as Documents - never as a plain background program.
    - Mark: moved (`src/core/axi/stopCommands.ts`, `commands.keep.description`, verbatim).
 3. `CREWMATE_STOPS_LINE`
-   - Before: Before you set it up, record a keep with `infinitary-stops-axi keep --label "<the job>" --check '<command that checks it runs>' '<command that removes it>'`; it answers a kept folder outside your working copy and temporary folder, which no close removes, so keep the job's script and files there and point the job at them.
+   - Before: Before you set it up, record a keep with `heygm-stops-axi keep --label "<the job>" --check '<command that checks it runs>' '<command that removes it>'`; it answers a kept folder outside your working copy and temporary folder, which no close removes, so keep the job's script and files there and point the job at them.
    - Mark: moved (`src/core/axi/stopCommands.ts`, `commands.keep.description`, verbatim).
 4. `CREWMATE_STOPS_LINE`
    - Before: A merge or an answer leaves the job running; a discard, cancel or failure runs its remove once.
@@ -34,7 +34,7 @@ Per-task notes are not yet counted by `tests/crewmate-fixed-context.test.ts` (IN
    - Before: A step that needs an administrator, such as a system-wide unit or letting a job run while the captain is logged out, is one required action naming its one command, never a password asked for.
    - Mark: moved (`src/core/axi/stopCommands.ts`, `commands.keep.description`, verbatim).
 8. `CREWMATE_SECRETS_LINE`
-   - Before: When the work needs a secret the captain has not kept, run `ask` with a short name and your reason, or `--replace` with the reference of one that stopped working: Infinitary draws its own field for the captain, and you hear once which reference was kept, never the value.
+   - Before: When the work needs a secret the captain has not kept, run `ask` with a short name and your reason, or `--replace` with the reference of one that stopped working: HeyGM draws its own field for the captain, and you hear once which reference was kept, never the value.
    - Mark: moved (`src/core/axi/secretsCommands.ts`, `COMMANDS.ask.description`, verbatim).
 9. `CREWMATE_SECRETS_LINE`
    - Before: A place is only a short label such as staging that tells two secrets of one name apart.

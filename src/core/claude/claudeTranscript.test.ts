@@ -20,7 +20,7 @@ describe("locateClaudeTranscriptAsync", () => {
   });
 
   it("finds the transcript under the encoded cwd", async () => {
-    const configDir = scratchDir("infinitary-claude-cfg-");
+    const configDir = scratchDir("heygm-claude-cfg-");
     const cwd = "/w/fleet/demo/.worktrees/ab12";
     const dir = join(configDir, "projects", encodeClaudeProjectDir(cwd));
     mkdirSync(dir, { recursive: true });
@@ -30,7 +30,7 @@ describe("locateClaudeTranscriptAsync", () => {
   });
 
   it("falls back to scanning the project dirs when the encoding differs", async () => {
-    const configDir = scratchDir("infinitary-claude-cfg-");
+    const configDir = scratchDir("heygm-claude-cfg-");
     const dir = join(configDir, "projects", "some-future-encoding");
     mkdirSync(dir, { recursive: true });
     const file = join(dir, "sess-2.jsonl");
@@ -41,7 +41,7 @@ describe("locateClaudeTranscriptAsync", () => {
   });
 
   it("returns null before the client has written anything", async () => {
-    const configDir = scratchDir("infinitary-claude-cfg-");
+    const configDir = scratchDir("heygm-claude-cfg-");
     expect(
       await locateClaudeTranscriptAsync({ configDir, cwd: "/w", sessionId: "sess-3" }),
     ).toBeNull();
@@ -54,7 +54,7 @@ describe("locateClaudeTranscriptAsync", () => {
 
 // INF-2248: rolling sessions must discover missing/renamed paths without a synchronous project walk.
 it("shares asynchronous discovery, keeps found paths and retries a missing or removed file", async () => {
-  const configDir = scratchDir("infinitary-claude-lookup-");
+  const configDir = scratchDir("heygm-claude-lookup-");
   const cwd = "/work/crew";
   const lookup = new ClaudeTranscriptLookup(configDir, cwd);
   expect(await lookup.find("session")).toBeNull();
@@ -86,10 +86,10 @@ it("shares asynchronous discovery, keeps found paths and retries a missing or re
 // INF-6587's approved plan: the person's connection carries the first mate's turns on Claude's own
 // client too, which the client finishes writing after the app's copy was made.
 it("reads the first mate seat's session from the client's own transcript while it holds more than the app's copy", () => {
-  const recordDir = scratchDir("infinitary-seat-records-");
-  const configDir = scratchDir("infinitary-claude-cfg-");
+  const recordDir = scratchDir("heygm-seat-records-");
+  const configDir = scratchDir("heygm-claude-cfg-");
   // The seat's home as the app names it; the client names its folder after the resolved one.
-  const home = scratchDir("infinitary-seat-home-");
+  const home = scratchDir("heygm-seat-home-");
   const session = "5f0c2a4e-1111-4222-8333-944455556666";
   const prompt = {
     type: "user",
@@ -151,8 +151,8 @@ describe("newestClientTranscript", () => {
     };
     // The terminal folder's copy is listed first and froze at the move.
     place(".claude", 1_800_000_000);
-    const moved = place(".claude-infinitary-work", 1_800_000_600);
-    place(".claude-infinitary-old", 1_799_999_000);
+    const moved = place(".claude-heygm-work", 1_800_000_600);
+    place(".claude-heygm-old", 1_799_999_000);
 
     expect(newestClientTranscript(join(home, ".claude"), cwd, session)).toBe(moved);
   });

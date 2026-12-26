@@ -28,7 +28,7 @@ import type { UsageReportDestination } from "./usageReporter";
 import type { OtlpSignal } from "./usageReportFormats";
 
 /**
- * INF-6587's approved plan, piece 2: Infinitary's own usage report, in one
+ * INF-6587's approved plan, piece 2: HeyGM's own usage report, in one
  * format per destination, read from the ledger rows `UsageStore.record`
  * writes. The collector is a real local HTTP server reading what arrives.
  */
@@ -218,8 +218,8 @@ describe("UsageReporter", () => {
         {
           model: "gpt-5.5",
           provider: "openai-codex",
-          "infinitary.role": "crewmate",
-          "infinitary.work_kind": "fix",
+          "heygm.role": "crewmate",
+          "heygm.work_kind": "fix",
         },
         0.0123,
       ],
@@ -256,7 +256,7 @@ describe("UsageReporter", () => {
           received[0]?.body.resourceLogs[0].resource,
       ),
     ).toEqual({
-      "service.name": "infinitary",
+      "service.name": "heygm",
       "user.email": "dev@example.com",
       team: "platform",
     });
@@ -372,7 +372,7 @@ describe("UsageReporter", () => {
     await usage.usageReporter.flush();
 
     const metrics = metricsOf(received, "/tool/v1/metrics");
-    const cost = metrics.find((metric: any) => metric.name === "infinitary.cost.usage");
+    const cost = metrics.find((metric: any) => metric.name === "heygm.cost.usage");
     const tokens = metrics.find((metric: any) => metric.name === "gen_ai.client.token.usage");
     const spans = received
       .filter((entry) => entry.path === "/tool/v1/traces")
@@ -426,11 +426,11 @@ describe("UsageReporter", () => {
     await usage.usageReporter.flush();
 
     const metrics = metricsOf(received, "/tool/v1/metrics");
-    const cost = metrics.find((metric: any) => metric.name === "infinitary.cost.usage");
+    const cost = metrics.find((metric: any) => metric.name === "heygm.cost.usage");
     expect(
       cost.sum.dataPoints.map((point: any) => [
         attrs(point)["gen_ai.provider.name"],
-        attrs(point)["infinitary.role"],
+        attrs(point)["heygm.role"],
         point.asDouble,
       ]),
     ).toEqual([
@@ -465,8 +465,8 @@ describe("UsageReporter", () => {
     expect(attrs(turn)).toEqual({
       "gen_ai.operation.name": "invoke_agent",
       "gen_ai.agent.name": "crewmate",
-      "infinitary.role": "crewmate",
-      "infinitary.work_kind": "fix",
+      "heygm.role": "crewmate",
+      "heygm.work_kind": "fix",
     });
     for (const name of ["execute_tool read", "chat gpt-5.5", "execute_tool edit"]) {
       const child = spans.find((span: any) => span.name === name);
@@ -500,11 +500,11 @@ describe("UsageReporter", () => {
     expect(namesAt(received, "/tool/").sort()).toEqual([
       "chat gpt-5.5",
       "gen_ai.client.token.usage",
-      "infinitary.cost.usage",
+      "heygm.cost.usage",
     ]);
     for (const [path, name] of [
       ["/company/v1/metrics", "claude_code.cost.usage"],
-      ["/tool/v1/metrics", "infinitary.cost.usage"],
+      ["/tool/v1/metrics", "heygm.cost.usage"],
     ]) {
       const points = metricsOf(received, path ?? "").find((metric: any) => metric.name === name).sum
         .dataPoints;
@@ -527,7 +527,7 @@ describe("UsageReporter", () => {
     usage.recordUsage(CODEX_CALL);
     await usage.usageReporter.flush();
     expect(received.filter((entry) => entry.path.startsWith("/managed/"))).toEqual([]);
-    expect(namesAt(received, "/tool/")).toContain("infinitary.cost.usage");
+    expect(namesAt(received, "/tool/")).toContain("heygm.cost.usage");
     expect(kept.map((entry) => entry.signal).sort()).toEqual(["logs", "metrics"]);
     expect(JSON.stringify(kept)).toContain("claude_code.api_request");
   });
@@ -607,7 +607,7 @@ describe("UsageReporter", () => {
 
 /**
  * INF-6587's approved plan, piece 3: with the content switch on, a turn
- * carries its prompts, outputs and tool arguments from Infinitary's own
+ * carries its prompts, outputs and tool arguments from HeyGM's own
  * session records, and only to the destination whose switch it is. The
  * record is a crewmate's Pi session file.
  */
@@ -666,7 +666,7 @@ describe("a turn's prompts and replies", () => {
     const { url, received } = await collector();
     vi.useFakeTimers({ toFake: ["Date"] });
     const start = Date.now();
-    const sessions = scratchDir("infinitary-usage-words-");
+    const sessions = scratchDir("heygm-usage-words-");
     const { usage, hear } = home(
       () => [
         destination(url, "claude-code", "company"),
@@ -717,8 +717,8 @@ describe("a turn's prompts and replies", () => {
       {
         "gen_ai.operation.name": "invoke_agent",
         "gen_ai.agent.name": "crewmate",
-        "infinitary.role": "crewmate",
-        "infinitary.work_kind": "fix",
+        "heygm.role": "crewmate",
+        "heygm.work_kind": "fix",
       },
     ]);
     // The session may still be writing the turn's last lines: its span waits for them.
@@ -764,7 +764,7 @@ describe("a turn's prompts and replies", () => {
     const { url, received } = await collector();
     vi.useFakeTimers({ toFake: ["Date"] });
     const start = Date.now();
-    const sessions = scratchDir("infinitary-usage-words-");
+    const sessions = scratchDir("heygm-usage-words-");
     const { usage, hear } = home(
       () => [{ ...destination(url, "claude-code", "mine"), words: true }],
       () => [crewTurn(sessions, start)],
@@ -817,8 +817,8 @@ describe("a turn's prompts and replies", () => {
     const grouping = {
       "session.id": CREW_SESSION,
       "prompt.id": request?.[1]["prompt.id"],
-      "infinitary.role": "crewmate",
-      "infinitary.work_kind": "fix",
+      "heygm.role": "crewmate",
+      "heygm.work_kind": "fix",
     };
     expect(words).toEqual([
       [
@@ -913,7 +913,7 @@ describe("the company's Claude Code setup as a destination", () => {
     for (const entry of received) {
       const resource = (entry.body.resourceMetrics ?? entry.body.resourceLogs)[0].resource;
       expect(attrs(resource)).toEqual({
-        "service.name": "infinitary",
+        "service.name": "heygm",
         "user.email": "dev@example.com",
         department: "engineering",
       });
@@ -966,7 +966,7 @@ describe("the company's Claude Code setup as a destination", () => {
     expect(call?.signal).toBe("metrics");
     expect(call?.metadata.authorization).toBe("Bearer your-token");
     expect(call?.metadata["x-team-token"]).toBe("from-helper");
-    expect(call?.metadata["user-agent"]).toMatch(/^infinitary /);
+    expect(call?.metadata["user-agent"]).toMatch(/^heygm /);
     // The setup's own time limit for the signal, sent as grpc-timeout.
     expect(call?.timeoutMs).toBeGreaterThan(0);
     expect(call?.timeoutMs).toBeLessThanOrEqual(4000);
@@ -1083,7 +1083,7 @@ describe("the company's Claude Code setup as a destination", () => {
     for (const entry of received) {
       expect(entry.headers.authorization).toBe("Bearer managed-token");
       const resource = (entry.body.resourceMetrics ?? entry.body.resourceLogs)[0].resource;
-      expect(attrs(resource)).toEqual({ "service.name": "infinitary", department: "finance" });
+      expect(attrs(resource)).toEqual({ "service.name": "heygm", department: "finance" });
     }
     expect(JSON.stringify(received)).toContain("openai-codex");
     expect(JSON.stringify(received)).not.toContain("anthropic-claude");

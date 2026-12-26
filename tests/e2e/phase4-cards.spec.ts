@@ -83,7 +83,7 @@ test("an entity-escaped body is refused by name and the raw-tag retry renders as
   // repeats the mistake and re-emits with raw tags only once the tool
   // result names the escaping, so the card on screen is the proof.
   const { page } = launched;
-  const before = (await page.evaluate(() => window.infinitary.cards.list())).length;
+  const before = (await page.evaluate(() => window.heygm.cards.list())).length;
   const input = promptInput(page);
   await input.click();
   await input.fill(`${SPAWN_PROMPT_MARKER} ${ESCAPED_CARD_PROMPT_MARKER}`);

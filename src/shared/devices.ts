@@ -69,7 +69,7 @@ export function deviceTakesWork(device: {
 }
 
 /**
- * Whether a computer can build Infinitary from its home's source
+ * Whether a computer can build HeyGM from its home's source
  * (docs/devices.md, "Matching the home's build"): a Mac, or one that never
  * said its system; never a Linux computer or a Windows PC.
  */
@@ -130,11 +130,11 @@ export function systemRunsWork(system: DeviceSystem | undefined): boolean {
 }
 
 /**
- * Whether a computer that runs work gets a newer Infinitary only by an
+ * Whether a computer that runs work gets a newer HeyGM only by an
  * install there (docs/devices.md, "Updating"): a Windows PC whose work keeps
  * no copy of its own its home updates, as one on a version from before
  * `windows-work-copy` does not (`downloads` on its other version). Its home
- * says to install the newer Infinitary on that PC rather than offer Update.
+ * says to install the newer HeyGM on that PC rather than offer Update.
  */
 export function installedThere(
   device: { system?: DeviceSystem | undefined },
@@ -145,7 +145,7 @@ export function installedThere(
 
 /** What a home says of a computer it cannot update, on another version. */
 export function installItThereWords(label: string): string {
-  return `Infinitary cannot update ${label} from here yet. Install the newer Infinitary on ${label}, and it carries on with the new version.`;
+  return `HeyGM cannot update ${label} from here yet. Install the newer HeyGM on ${label}, and it carries on with the new version.`;
 }
 
 /**
@@ -184,17 +184,17 @@ export const PAIRING_LINK_TTL_MS = 10 * 60 * 1000;
  * about 14.4 minutes. Thirty minutes leaves the person about 15 minutes to
  * carry the command to that Mac and type yes, more than the 2.3 a ten-minute
  * link left them at that rate, and keeps both fitting, with five minutes to
- * run it, until the app passes about 700 MB. A command that gets Infinitary from here alone keeps
+ * run it, until the app passes about 700 MB. A command that gets HeyGM from here alone keeps
  * `PAIRING_LINK_TTL_MS`.
  */
 export const DOWNLOAD_COMMAND_LINK_TTL_MS = 30 * 60 * 1000;
 
 /** The link's scheme and path, as this build writes it; nothing in a browser answers it. */
-export const PAIRING_LINK_PREFIX = "infinitary://join?";
+export const PAIRING_LINK_PREFIX = "heygm://join?";
 
 /**
- * Every scheme a pasted link may carry: Infinitary's, which this build
- * writes, and Firstmate 3000's, which a computer from before the Infinitary
+ * Every scheme a pasted link may carry: HeyGM's, which this build
+ * writes, and Firstmate 3000's, which a computer from before the HeyGM
  * rename wrote and still shows. Both read the same link.
  */
 export const PAIRING_LINK_PREFIXES = [PAIRING_LINK_PREFIX, "firstmate3000://join?"] as const;
@@ -336,13 +336,13 @@ export function buildPairingLink(link: PairingLink): string {
 export function parsePairingLink(text: string): PairingLink {
   const trimmed = text.trim();
   const prefix = PAIRING_LINK_PREFIXES.find((known) => trimmed.startsWith(known));
-  if (!prefix) throw new Error(`This is not a link to join Infinitary on another ${COMPUTER.one}.`);
+  if (!prefix) throw new Error(`This is not a link to join HeyGM on another ${COMPUTER.one}.`);
   const query = new URLSearchParams(trimmed.slice(prefix.length));
   const parts: Record<string, string> = {};
   for (const [name, value] of query) {
     const part = LINK_PARTS[name as keyof typeof LINK_PARTS];
     if (!part || part in parts)
-      throw new Error(`This link to join Infinitary on another ${COMPUTER.one} is damaged.`);
+      throw new Error(`This link to join HeyGM on another ${COMPUTER.one} is damaged.`);
     parts[part] = value;
   }
   const parsed = pairingLinkSchema.safeParse({
@@ -350,7 +350,7 @@ export function parsePairingLink(text: string): PairingLink {
     ...(parts.also ? { also: parts.also.split(",").filter((at) => at.length > 0) } : {}),
   });
   if (!parsed.success)
-    throw new Error(`This link to join Infinitary on another ${COMPUTER.one} is damaged.`);
+    throw new Error(`This link to join HeyGM on another ${COMPUTER.one} is damaged.`);
   return parsed.data;
 }
 
@@ -399,7 +399,7 @@ export function deviceFoldedLine(device: {
 
 /** What a fold's signature covers: the home's pin, the entry that goes and the one kept. */
 export function deviceFoldText(homePin: string, from: string, into: string): string {
-  return `infinitary-fold\n${homePin}\n${from}\n${into}`;
+  return `heygm-fold\n${homePin}\n${from}\n${into}`;
 }
 
 /**
@@ -457,7 +457,7 @@ export const deviceOtherVersionSchema = z.strictObject({
 export type DeviceOtherVersion = z.infer<typeof deviceOtherVersionSchema>;
 
 /**
- * The Infinitary app open on a device now, as its connection's hello said it
+ * The HeyGM app open on a device now, as its connection's hello said it
  * (docs/devices.md, "Each copy's version"): the version it runs, absent when
  * the app is too old to say one; for a computer, `than` when that version is
  * older or newer than this computer's and `same` when it is this computer's.
@@ -647,7 +647,7 @@ export function servedAwayWord(
 }
 
 /**
- * How long after Infinitary starts on the home a computer that runs work,
+ * How long after HeyGM starts on the home a computer that runs work,
  * not heard from since, reads connecting rather than out of reach: each one
  * dials the home again every few seconds (docs/devices.md, "Updating").
  */
@@ -751,12 +751,12 @@ export const deviceViewSchema = z.strictObject({
    */
   otherVersion: deviceOtherVersionSchema.optional(),
   /**
-   * The version of Infinitary its work runs, while connected on this
+   * The version of HeyGM its work runs, while connected on this
    * computer's version; one on another version says it in `otherVersion`.
    */
   workVersion: z.string().min(1).max(64).optional(),
   /**
-   * The Infinitary app open on it now, while it controls this computer:
+   * The HeyGM app open on it now, while it controls this computer:
    * its version, and how it compares with this computer's. Absent while no
    * app is open there, when this computer cannot tell.
    */
@@ -830,7 +830,7 @@ export const deviceViewSchema = z.strictObject({
   packageLine: z.string().min(1).max(2048).optional(),
   /**
    * `packageLine` is a guess: its hello is older than the package kind's
-   * and names none, so the line updates Infinitary's Ubuntu package, which
+   * and names none, so the line updates HeyGM's Ubuntu package, which
    * it may not run. Sent beside `packageLine` alone.
    */
   packageLineUbuntu: z.literal(true).optional(),
@@ -1223,7 +1223,7 @@ export function deviceNamed(
   );
 }
 
-/** Which Infinitary a computer on another version has, beside this computer's. */
+/** Which HeyGM a computer on another version has, beside this computer's. */
 function otherVersionLine({ app, than }: DeviceOtherVersion): string {
   if (app) {
     if (than === "older") return m.settingsDevicesVersionHasOlder({ version: app });
@@ -1343,8 +1343,8 @@ export const deviceWords = {
 
 /**
  * What a new link says to the person who will use it, in Settings ->
- * Devices' panel and from `infinitary link` (docs/run.md, "A link by
- * command"): a computer's, pasted into Infinitary there at its first launch,
+ * Devices' panel and from `heygm link` (docs/run.md, "A link by
+ * command"): a computer's, pasted into HeyGM there at its first launch,
  * and a phone's, scanned as its code or pasted there.
  */
 export const LINK_SAY = {
@@ -1380,5 +1380,5 @@ export const automaticStartupWords = {
   unavailable: "automatic startup not set up",
   unknown: "automatic startup not checked",
   guidance: "This setup does not start work at login.",
-  unchecked: "Infinitary could not check automatic startup here.",
+  unchecked: "HeyGM could not check automatic startup here.",
 };

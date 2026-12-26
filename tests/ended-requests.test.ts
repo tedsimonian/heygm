@@ -188,7 +188,7 @@ beforeAll(async () => {
 
 const reader = (): Git =>
   projectGit({
-    folder: join(scratchDir("infinitary-ended-requests-"), "git"),
+    folder: join(scratchDir("heygm-ended-requests-"), "git"),
     url: pathToFileURL(project.bare).href,
     token: "none",
   });
@@ -235,7 +235,7 @@ type WorkflowJob = {
     with?: Record<string, unknown>;
   }[];
 };
-const workflow = loadYamlFile(".github/workflows/ended-requests.yml") as {
+const workflow = loadYamlFile(".github/upstream-workflows/ended-requests.yml") as {
   on: Record<string, unknown>;
   jobs: Record<string, WorkflowJob>;
 };
@@ -275,7 +275,7 @@ async function runWorkflow(
   const env = {
     ...process.env,
     GITHUB_WORKSPACE: root,
-    RUNNER_TEMP: scratchDir("infinitary-ended-requests-run-"),
+    RUNNER_TEMP: scratchDir("heygm-ended-requests-run-"),
     TOKEN: "none",
     DRY: String(dry),
   };
@@ -355,7 +355,7 @@ describe("a requested check left waiting by a merged change", () => {
     };
     git(project.bare, "branch", "inf/starts-from-a-merged-change", ref(twin));
     move(checked, "tmp/check-merged");
-    move(batched, "infinitary-batch/12ab34cd");
+    move(batched, "heygm-batch/12ab34cd");
     git(project.bare, "update-ref", "-d", ref(deleted));
     const branches = [
       merged,
@@ -363,7 +363,7 @@ describe("a requested check left waiting by a merged change", () => {
       twin,
       "inf/starts-from-a-merged-change",
       "tmp/check-merged",
-      "infinitary-batch/12ab34cd",
+      "heygm-batch/12ab34cd",
       deleted,
       "main",
     ];
@@ -398,7 +398,7 @@ describe("a requested check left waiting by a merged change", () => {
               return {
                 run: {
                   id,
-                  path: `.github/workflows/${file}.yml`,
+                  path: `.github/upstream-workflows/${file}.yml`,
                   event,
                   status: "queued",
                   head_branch: branch,
@@ -419,12 +419,11 @@ describe("a requested check left waiting by a merged change", () => {
 });
 
 describe("a requested check a task registers a stop for", () => {
-  const address = (id: number) =>
-    `https://github.com/infinitary-labs/infinitary-apps/actions/runs/${id}`;
+  const address = (id: number) => `https://github.com/tedsimonian/heygm/actions/runs/${id}`;
   /** gh as it answers this project's recorded runs, with every write it is asked for. */
   const stopped = ({ run, jobs }: Listed) => {
     const writes: string[] = [];
-    const project = "repos/infinitary-labs/infinitary-apps";
+    const project = "repos/tedsimonian/heygm";
     const answers: Record<string, unknown> = {
       [project]: { default_branch: "main" },
       [`${project}/actions/runs/${run.id}`]: run,
@@ -440,9 +439,7 @@ describe("a requested check a task registers a stop for", () => {
 
   it("cancels a run whose jobs all wait, whatever became of its change", () => {
     for (const each of [leftover, waiting])
-      expect(stopped(each)).toEqual([
-        `repos/infinitary-labs/infinitary-apps/actions/runs/${each.run.id}/cancel`,
-      ]);
+      expect(stopped(each)).toEqual([`repos/tedsimonian/heygm/actions/runs/${each.run.id}/cancel`]);
   });
 
   it("leaves a run with a job at work, one that ended and one on main", () => {

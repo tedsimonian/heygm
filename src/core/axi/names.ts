@@ -1,19 +1,19 @@
 /**
  * A task command's name (docs/axi-commands.md, "The launcher"): every
- * `infinitary-<tool>-axi` in `resources/axi-bin` is a copy of the one
+ * `heygm-<tool>-axi` in `resources/axi-bin` is a copy of the one
  * launcher, and so is the `fm-<tool>-axi` name Firstmate 3000 gave it,
- * kept for a crewmate whose instructions predate the Infinitary rename. The
+ * kept for a crewmate whose instructions predate the HeyGM rename. The
  * name it ran as says which command it is.
  */
-export const TASK_COMMAND_NAME = /^(infinitary|fm)-[a-z][a-z0-9-]*-axi$/;
+export const TASK_COMMAND_NAME = /^(heygm|fm)-[a-z][a-z0-9-]*-axi$/;
 
 /**
  * The program Claude's client and the Windows `.cmd` task command launchers
- * run through (`resources/axi-bin/infinitary-crew-shell`, docs/axi-commands.md,
+ * run through (`resources/axi-bin/heygm-crew-shell`, docs/axi-commands.md,
  * "Never the crew's"), and the name its message on the task channel carries.
  * It is no command of a crewmate's: it only names its shell's process group.
  */
-export const CREW_SHELL_PROGRAM = "infinitary-crew-shell";
+export const CREW_SHELL_PROGRAM = "heygm-crew-shell";
 
 /**
  * The search path a Claude crewmate's session hands its client, which the
@@ -21,7 +21,7 @@ export const CREW_SHELL_PROGRAM = "infinitary-crew-shell";
  * (docs/claude-client.md, "A crewmate's shell"): the person's start-up files,
  * which may set another `PATH`, leave this name alone.
  */
-export const CREW_SHELL_PATH_ENV = "INFINITARY_CREW_SHELL_PATH";
+export const CREW_SHELL_PATH_ENV = "HEYGM_CREW_SHELL_PATH";
 
 /**
  * The one tool that carries a line of the app's commands where no shell can
@@ -33,19 +33,19 @@ export const CREW_SHELL_PATH_ENV = "INFINITARY_CREW_SHELL_PATH";
 export const APP_COMMAND_TOOL_NAME = "app_command";
 
 /**
- * The variables a task's shell carries (`resources/axi-bin/infinitary-axi`
+ * The variables a task's shell carries (`resources/axi-bin/heygm-axi`
  * and its Windows `.cmd` launchers read them). They live here, not in
  * `channel.ts`, because a Claude crewmate's command tool reads them and the
  * Claude session imports that tool: `channel.ts` loads the Pi SDK, which a
  * Claude-only process such as the kind scorer must never load.
  */
-export const AXI_ADDRESS_ENV = "INFINITARY_AXI_ADDRESS";
-export const AXI_KEY_ENV = "INFINITARY_AXI_KEY";
-export const AXI_VERSION_ENV = "INFINITARY_AXI_VERSION";
-export const AXI_BASH_ENV = "INFINITARY_AXI_BASH";
+export const AXI_ADDRESS_ENV = "HEYGM_AXI_ADDRESS";
+export const AXI_KEY_ENV = "HEYGM_AXI_KEY";
+export const AXI_VERSION_ENV = "HEYGM_AXI_VERSION";
+export const AXI_BASH_ENV = "HEYGM_AXI_BASH";
 
 export function ownTaskCommand(name: string): string {
-  return name.startsWith("fm-") ? `infinitary-${name.slice("fm-".length)}` : name;
+  return name.startsWith("fm-") ? `heygm-${name.slice("fm-".length)}` : name;
 }
 
 /**
@@ -61,7 +61,7 @@ export function runsTaskCommand(commandLine: string): boolean {
 
 /**
  * A task command line as a transcript names it: the command and what it was
- * asked to do (`infinitary-browser-axi fill`), never its other words, which may
+ * asked to do (`heygm-browser-axi fill`), never its other words, which may
  * hold what a crewmate types into a page.
  */
 export function taskCommandShown(commandLine: string): string {

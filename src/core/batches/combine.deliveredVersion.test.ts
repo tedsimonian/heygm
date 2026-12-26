@@ -18,7 +18,7 @@ it("does not assign a later same-title commit without the host's merge endpoint"
   });
   await pushBatch({
     repoDir: at.home,
-    branch: "infinitary-batch/receipt",
+    branch: "heygm-batch/receipt",
     head: combined.head,
     expected: null,
   });
@@ -27,7 +27,7 @@ it("does not assign a later same-title commit without the host's merge endpoint"
   write(at.work, "README.md", "# Meter\n");
   run(at.work, "add", "-A");
   run(at.work, "commit", "-m", "docs: add a readme");
-  run(at.work, "checkout", "--quiet", "-B", "rebased", "origin/infinitary-batch/receipt");
+  run(at.work, "checkout", "--quiet", "-B", "rebased", "origin/heygm-batch/receipt");
   run(at.work, "rebase", "--quiet", "main");
   const delivered = run(at.work, "rev-parse", "HEAD");
   write(at.work, "README.md", "# Meter\n\nDate parsing guide.\n");
@@ -85,7 +85,7 @@ it("keeps rewritten receipts when a later merge also introduces the original com
   });
   await pushBatch({
     repoDir: at.home,
-    branch: "infinitary-batch/receipt",
+    branch: "heygm-batch/receipt",
     head: combined.head,
     expected: null,
   });
@@ -94,7 +94,7 @@ it("keeps rewritten receipts when a later merge also introduces the original com
   write(at.work, "README.md", "# Meter\n");
   run(at.work, "add", "-A");
   run(at.work, "commit", "-m", "docs: add a readme");
-  run(at.work, "checkout", "--quiet", "-B", "rebased", "origin/infinitary-batch/receipt");
+  run(at.work, "checkout", "--quiet", "-B", "rebased", "origin/heygm-batch/receipt");
   run(at.work, "rebase", "--quiet", "main");
   const delivered = run(at.work, "rev-parse", "HEAD");
   run(
@@ -103,7 +103,7 @@ it("keeps rewritten receipts when a later merge also introduces the original com
     "--no-ff",
     "-m",
     "chore: retain the original batch history",
-    "origin/infinitary-batch/receipt",
+    "origin/heygm-batch/receipt",
   );
   run(at.work, "push", "origin", "HEAD:refs/heads/main");
   const member = combined.members[0];
@@ -176,7 +176,7 @@ it("matches both same-title rewritten members in sent order at the endpoint", as
   });
   await pushBatch({
     repoDir: at.home,
-    branch: "infinitary-batch/ordered-receipts",
+    branch: "heygm-batch/ordered-receipts",
     head: combined.head,
     expected: null,
   });

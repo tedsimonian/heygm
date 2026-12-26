@@ -1,6 +1,6 @@
 # Windows
 
-Infinitary on Windows is one unsigned installer for x64 PCs, built and checked by `.github/workflows/windows.yml`.
+HeyGM on Windows is one unsigned installer for x64 PCs, built and checked by `.github/upstream-workflows/windows.yml`.
 Every alpha and every stable publishes it, unsigned: an alpha as an early build for testers, a stable as an experimental download ("Published on every release" below); nothing signs it yet.
 The installed app updates itself in one click from the installer its channel's release carries, checked against the published SHA-256 (`docs/alpha.md`, "Updates on Windows"); a channel whose release carries no Windows installer offers no update.
 Windows on Arm and signing are later pieces of the Windows plan.
@@ -8,7 +8,7 @@ The earlier hosted investigation and what it observed are `docs/windows-feasibil
 
 ## What is built
 
-`electron-builder.win.yml` extends the shared `electron-builder.yml` and builds one NSIS installer, `Infinitary-<version>-windows-x64-setup.exe`, and a zip of the same app folder, `Infinitary-<version>-windows-x64.zip`.
+`electron-builder.win.yml` extends the shared `electron-builder.yml` and builds one NSIS installer, `HeyGM-<version>-windows-x64-setup.exe`, and a zip of the same app folder, `HeyGM-<version>-windows-x64.zip`.
 It keeps only Windows x64's own native code: the speech library, koffi's addon, the SQLite build and the terminal helper.
 The speech library imports the Visual C++ v14 runtime,
 which a fresh Windows 11 lacks,
@@ -19,19 +19,19 @@ and fails the build when no Visual Studio with the C++ build tools is there.
 Native modules are not rebuilt, as on Linux: better-sqlite3 carries a Node-API build for Windows x64 that Electron loads as it is.
 The load supervisor (`scripts/load-supervisor.c`) is a POSIX program, so a Windows build skips it and the installer ships no `load-bin`.
 The installer and the program carry the committed `packaging/build/icon.ico`, rendered from the same picture as the Mac and Linux icons (`scripts/render-app-ico.mjs`); electron-builder ships it unchanged, so the build runs no icon tool of its own.
-The task commands (`resources/axi-bin/`) are POSIX shell scripts that talk to the app over loopback with curl, so they run in Git Bash unchanged; each crew task command also ships an identical `.cmd` launcher beside it (found by name through `PATHEXT` from PowerShell and Command Prompt) that runs the script in the app's Git Bash through `infinitary-crew-shell`, while `infinitary-axi` gets none (`docs/axi-commands.md`, "The launcher").
+The task commands (`resources/axi-bin/`) are POSIX shell scripts that talk to the app over loopback with curl, so they run in Git Bash unchanged; each crew task command also ships an identical `.cmd` launcher beside it (found by name through `PATHEXT` from PowerShell and Command Prompt) that runs the script in the app's Git Bash through `heygm-crew-shell`, while `heygm-axi` gets none (`docs/axi-commands.md`, "The launcher").
 
 ## The installer
 
 The installer is one click for one person: it asks no question and never asks for administrator rights (`requestedExecutionLevel: asInvoker`, `perMachine: false`).
-It installs under `%LOCALAPPDATA%\Programs`, registers its removal for this person in Windows Settings, and puts an `Infinitary` entry in the person's Start menu, with no desktop shortcut.
-The Start menu entry carries the app's identity (its AppUserModelID), `appId` from `electron-builder.yml`; the app sets the same one at start (`src/main/windowsStartup.ts`), so Windows files its windows and notifications as Infinitary's.
+It installs under `%LOCALAPPDATA%\Programs`, registers its removal for this person in Windows Settings, and puts an `HeyGM` entry in the person's Start menu, with no desktop shortcut.
+The Start menu entry carries the app's identity (its AppUserModelID), `appId` from `electron-builder.yml`; the app sets the same one at start (`src/main/windowsStartup.ts`), so Windows files its windows and notifications as HeyGM's.
 A run from source takes the development flavor's identity, with `.dev` after it, so it never stands in for the installed app.
 At its end the installer opens the app through that Start menu entry (electron-builder's `runAfterFinish`, a shell open of the shortcut), so Explorer starts the app as the Start menu does, never the installer.
-Removing Infinitary in Windows Settings keeps the saved work: `deleteAppDataOnUninstall` is false, so tasks, settings and sign-ins stay in `%APPDATA%\infinitary` for a later install.
+Removing HeyGM in Windows Settings keeps the saved work: `deleteAppDataOnUninstall` is false, so tasks, settings and sign-ins stay in `%APPDATA%\heygm` for a later install.
 Nothing the app does afterwards needs administrator rights either: every link the app makes to a folder is a junction, which a standard account may make, where a folder symlink would need Developer Mode (`folderLinkType` in `src/core/platform.ts`).
 The projects folder links an adopted project that way (`src/core/workspace/repoRegistry.ts`), and so does a Claude crewmate's staged skills: its working copy's, its personal ones and the runbooks' (`src/core/claude/claudeProjectResources.ts`).
-The inbox's one-click link for `infinitary-axi` goes into `/usr/local/bin`, a folder Windows does not have, so Settings offers no link there and shows the command's full path.
+The inbox's one-click link for `heygm-axi` goes into `/usr/local/bin`, a folder Windows does not have, so Settings offers no link there and shows the command's full path.
 
 ## Git for Windows
 
@@ -53,7 +53,7 @@ Moving to a newer Git for Windows changes the version, file, address, SHA-256 an
 
 The app runs its own scripts in Windows' own PowerShell, found by its path under the system folder, never by the search path (`windowsPowerShell`, `src/core/storage/ownerOnly.ts`): a data folder's access lists, the Git for Windows installer's signature, an update's hand-over and a reset's restart, a Windows PC's own copy, its Task Scheduler lookup, its network browsing and announcing, its firewall reading and an administrator's policy.
 Each starts with its module path pinned to that PowerShell's own modules folder (`windowsPowerShellEnv`), since every script uses only modules Windows ships.
-PowerShell 7 hands every program it starts a module path that names its own module folders first, and Windows PowerShell started with that path loads PowerShell 7's copies of the modules both ship, of which the Security module, holding `Get-Acl` and `Get-AuthenticodeSignature`, does not load; so without the pin an app started from a PowerShell 7 terminal would refuse its data folder with "Infinitary could not check this folder" and could not check Git for Windows' installer.
+PowerShell 7 hands every program it starts a module path that names its own module folders first, and Windows PowerShell started with that path loads PowerShell 7's copies of the modules both ship, of which the Security module, holding `Get-Acl` and `Get-AuthenticodeSignature`, does not load; so without the pin an app started from a PowerShell 7 terminal would refuse its data folder with "HeyGM could not check this folder" and could not check Git for Windows' installer.
 A step that runs in the person's terminal gets no module path instead, so Windows PowerShell builds its own there, the person's own module folders included (`docs/required-actions.md`, "A step that runs in your terminal").
 
 ## Programs installed while the app runs
@@ -68,7 +68,7 @@ A run whose settings file names its folders reads no saved `Path` (`docs/run.md`
 
 ## Antigravity
 
-Infinitary finds an installed Antigravity (`agy.exe`) on Windows by checking `%LOCALAPPDATA%\agy\bin` first — where Antigravity's `install.ps1` puts it — then the search path (`src/core/antigravity/agyExecutable.ts`), which on Windows includes the saved `Path` ("Programs installed while the app runs"), so installing Antigravity with `install.ps1`, or with an installer that adds its folder to the saved `Path` such as WinGet, while the app or a work computer's runner is running enables it without a restart (`docs/antigravity-client.md`, "Finding and starting the program").
+HeyGM finds an installed Antigravity (`agy.exe`) on Windows by checking `%LOCALAPPDATA%\agy\bin` first — where Antigravity's `install.ps1` puts it — then the search path (`src/core/antigravity/agyExecutable.ts`), which on Windows includes the saved `Path` ("Programs installed while the app runs"), so installing Antigravity with `install.ps1`, or with an installer that adds its folder to the saved `Path` such as WinGet, while the app or a work computer's runner is running enables it without a restart (`docs/antigravity-client.md`, "Finding and starting the program").
 Every start of `agy.exe` passes `windowsHide: true` (`acpConnection.ts`, `antigravityAuth.ts`, `antigravityUsage.ts`) so the console binary never opens or flashes a console window on the desktop.
 
 ## Task programs under one memory ceiling
@@ -107,10 +107,10 @@ Those are a Pi crewmate's and the first mate's shell commands from their start, 
 
 ## Joining another computer
 
-Infinitary at its first launch on a Windows PC joins a first mate on a Mac, a Linux computer or another Windows PC by a pasted link or by that computer's address (`docs/view.md`, "Joining"), and both controls it and runs its work, as a Mac that joined by its window does (`systemRunsWork` in `src/shared/devices.ts`).
+HeyGM at its first launch on a Windows PC joins a first mate on a Mac, a Linux computer or another Windows PC by a pasted link or by that computer's address (`docs/view.md`, "Joining"), and both controls it and runs its work, as a Mac that joined by its window does (`systemRunsWork` in `src/shared/devices.ts`).
 Its work runs while its person is signed in to Windows, started by their own Task Scheduler with no administrator (`docs/helper.md`, "In the background").
 A second Windows account on a Windows home runs that home's work too, by a line for PowerShell (`docs/devices.md`, "Joining by a command").
-Its home updates its work over the connection, which keeps a copy of Infinitary of its own under `%LOCALAPPDATA%`, apart from the installed app (`docs/helper.md`, "A Windows PC's own copy"; `docs/devices.md`, "Updating a Windows PC"); a PC from before that change is sent no update, and its row on Settings -> Devices says to install the newer Infinitary there.
+Its home updates its work over the connection, which keeps a copy of HeyGM of its own under `%LOCALAPPDATA%`, apart from the installed app (`docs/helper.md`, "A Windows PC's own copy"; `docs/devices.md`, "Updating a Windows PC"); a PC from before that change is sent no update, and its row on Settings -> Devices says to install the newer HeyGM there.
 Once its work keeps that copy, its window follows the home's version through the installer while nobody uses it, which leaves the copy running; before that it installs nothing, since the installer would end the work it runs mid-run (`docs/alpha.md`, "Updates on Windows").
 It says who it is by its user's security identifier, which Windows' own `whoami` reads, since a Windows user has no number (`docs/devices.md`, "Joining").
 Windows refuses to replace a file another program holds open, as one may the moment the file appears, so a join that knows the home's name already, as the window's work setup does, puts the grant the PC keeps (`home.json`) in place with that name in one write (`JoinedHome.join`, `src/core/devices/joinedHome.ts`).
@@ -138,11 +138,11 @@ Adding Windows to that set is a major change to the published contract that brea
 
 ## Secrets
 
-Secrets work on Windows as on a Mac or Linux computer (`docs/secrets.md`): the installed app on the person's own data folder offers Settings -> Secrets and the crew's `infinitary-secrets-axi`.
+Secrets work on Windows as on a Mac or Linux computer (`docs/secrets.md`): the installed app on the person's own data folder offers Settings -> Secrets and the crew's `heygm-secrets-axi`.
 The root and the rules' head live in Windows Credential Manager,
 for this person on this PC alone,
-under `Infinitary Secrets/root` and `Infinitary Secrets/authority-head`,
-with the check on what tasks may use under `Infinitary Secrets/task-uses-head`,
+under `HeyGM Secrets/root` and `HeyGM Secrets/authority-head`,
+with the check on what tasks may use under `HeyGM Secrets/task-uses-head`,
 which Credential Manager lists under Windows Credentials.
 Each allow is confirmed with Windows Hello, or with the person's Windows password where Hello is off.
 Where Hello is off and the account has no password, that dialog can confirm nobody: once the person presses OK there with nothing typed, Settings and the card say to set a password until the app quits or one is set (`docs/secrets.md`, "On a computer that cannot confirm you").
@@ -168,7 +168,7 @@ a fresh standard account on the PC removed when the job ends,
 pins the build back there,
 and that place then needs Visual Studio's C++ build tools for the runtime files ("What is built");
 `hosted` always takes the hosted machine.
-It installs, builds and packages the installer and the zip of the same app folder, unpacks the zip with Windows' own `tar.exe` and asks its `Infinitary.exe` for `work version`, keeps both on the run with their `SHA256SUMS` as the `windows-installer` artifact (a request keeps them as `windows-installer-<key>`, "Named journeys" below), and hands both lines of `SHA256SUMS` to a calling workflow as the `sums` output; only a release's upload job publishes them.
+It installs, builds and packages the installer and the zip of the same app folder, unpacks the zip with Windows' own `tar.exe` and asks its `HeyGM.exe` for `work version`, keeps both on the run with their `SHA256SUMS` as the `windows-installer` artifact (a request keeps them as `windows-installer-<key>`, "Named journeys" below), and hands both lines of `SHA256SUMS` to a calling workflow as the `sums` output; only a release's upload job publishes them.
 Beside the build, on the same Windows, `tests` runs the Windows-only tests, so the fresh Windows 11 check starts once the installer is built; a failed test still fails the workflow, and so its caller's Windows check, and a batch's or a cut's stop cancels it with the build.
 A call that names `tests`, as a pushed branch's check does for the Windows-only tests its change reaches (`docs/testing.md`, "What a pull request runs"), builds nothing, so the fresh Windows 11 check skips too, and `tests` runs only the named files, each alone, every one though another failed.
 It runs `src/core/policy/readPolicy.registry.integration.test.ts`, which reads a policy from the machine's real registry (`docs/managed-policy.md`), `src/core/hooks/hookRunner.integration.test.ts`, which runs hooks whose program is missing under the real `cmd.exe` ([hooks](hooks.md), "Where it runs"), and `src/core/integrations/providers/mcp/windowsRuns.integration.test.ts`, which starts MCP servers from Runs lines written as a person on Windows writes them ([integrations](integrations.md), "MCP servers"); Each test the job runs is one file in `.github/windows-tests/` with its name, its test file and why it runs there, so a new test adds a file; `scripts/windows-paths.ts` counts those entries and the test files they name as the check's own, so a change to one runs the Windows check.
@@ -212,11 +212,11 @@ That journey checks, in order:
 1. The install is for this person alone, under `%LOCALAPPDATA%\Programs`, and the Start menu entry carries the release's identity.
 2. The app opened after install with Explorer as its parent, as the Start menu opens it.
 3. The Git for Windows offer is up.
-   While it is, the window holds the data folder and has opened no door yet, so `Infinitary.exe link --phone` says Infinitary is open here but did not answer (`docs/run.md`, "A link by command").
+   While it is, the window holds the data folder and has opened no door yet, so `HeyGM.exe link --phone` says HeyGM is open here but did not answer (`docs/run.md`, "A link by command").
    The journey then presses its install button through Windows' accessibility tree, and the pinned Git installs for this person, the app's saved data appears and its window shows.
    That first window started no command, since a run could not have found Git then.
-   Opened again from the Start menu, the window starts the command with no window through this person's Task Scheduler (`docs/run.md`, "On Windows"): the run's task runs `Infinitary.exe run --agent <label>` as this person in their session, its sign-in trigger off, and closing the window leaves that run going until a stop asked through the data folder ends it.
-   `Infinitary.exe start-at-boot` then turns the task's sign-in trigger on and starts it, and `start-at-boot --off` takes the task away; Task Scheduler's own answer for that task, which a refused removal reads, is there before and not found after.
+   Opened again from the Start menu, the window starts the command with no window through this person's Task Scheduler (`docs/run.md`, "On Windows"): the run's task runs `HeyGM.exe run --agent <label>` as this person in their session, its sign-in trigger off, and closing the window leaves that run going until a stop asked through the data folder ends it.
+   `HeyGM.exe start-at-boot` then turns the task's sign-in trigger on and starts it, and `start-at-boot --off` takes the task away; Task Scheduler's own answer for that task, which a refused removal reads, is there before and not found after.
    Windows then suspends that running command whole,
    twice:
    its guard,
@@ -229,7 +229,7 @@ That journey checks, in order:
 4. Launched again with the mock provider and the `tests/windows/windowsCrew.ts` scenario, the app adds a small Node project whose origin is a bare copy elsewhere on the PC, so it runs on Automatic.
    Its task starts on the PC with none of Automatic's checks refusing it, the task's activity says Automatic chose this computer, and the PC's own reading is fresh with a memory figure.
    Its crewmate runs `git status`, `pnpm install`, one test file, a build and a task command in that Git's Git Bash, plus a task command by name from Windows PowerShell, each step printing its mark only when it succeeded.
-   The job also unpacks a pinned portable PowerShell 7 zip (checked by its SHA-256 in `windows.yml`, never installed system-wide) so the journey checks every crew `.cmd` launcher in the installed app from both Windows PowerShell 5.1 and PowerShell 7: bare-name lookup, JSON and quoted arguments, `infinitary-load-axi run` claiming its crew-shell Windows job, and `infinitary-axi` having no launcher and staying refused at the local door (`tests/windows/powershellAxiCheck.ts`).
+   The job also unpacks a pinned portable PowerShell 7 zip (checked by its SHA-256 in `windows.yml`, never installed system-wide) so the journey checks every crew `.cmd` launcher in the installed app from both Windows PowerShell 5.1 and PowerShell 7: bare-name lookup, JSON and quoted arguments, `heygm-load-axi run` claiming its crew-shell Windows job, and `heygm-axi` having no launcher and staying refused at the local door (`tests/windows/powershellAxiCheck.ts`).
    The crewmate then starts a background job whose program starts a child; cancelling the task ends both.
    During the data-folder takeover check, the journey brings the app forward with one desktop click on its drag strip if needed and verifies foreground ownership before pressing Ctrl+Q.
    The input evidence distinguishes a missing or lost window from failure to bring an existing window forward; the journey still checks that the app exits without starting anything else.
@@ -241,10 +241,10 @@ That journey checks, in order:
    the app places speech nowhere when Windows lists only Microsoft's own adapters and in the helper otherwise,
    and its voice log says which (`docs/architecture.md` section 8,
    "Where speech runs").
-6. The installed app joins a home on the PC's loopback with the line Devices shows another Windows user, run in a PowerShell console window, the home standing in another Windows account's Infinitary.
+6. The installed app joins a home on the PC's loopback with the line Devices shows another Windows user, run in a PowerShell console window, the home standing in another Windows account's HeyGM.
    The journey types the yes into that console's input as a keyboard does, and reads the question and the answer from its screen.
-   The same line run against a home whose own account is this one is refused with the words for the user Infinitary already runs as, and nothing joins.
-   The work's task in this person's Task Scheduler runs `Infinitary.exe work run` in their session and starts it again a minute after any end; the run reaches the home, and the work folder lets in this person alone.
+   The same line run against a home whose own account is this one is refused with the words for the user HeyGM already runs as, and nothing joins.
+   The work's task in this person's Task Scheduler runs `HeyGM.exe work run` in their session and starts it again a minute after any end; the run reaches the home, and the work folder lets in this person alone.
    The home sends the run a full copy of a small record and then a newer one, and the run puts each in place with the newer file's content and no old copy left beside it.
    The journey ends the run as a crash would, and the task's next minute starts it again and it reaches the home again, with its copy as it was.
    When the home removes it, the run forgets the home and takes its task away.
@@ -255,7 +255,7 @@ That journey checks, in order:
    A port nobody answers is refused as SSH off; the check line names the server's own key, read by `ssh.exe`; after the yes, `ssh.exe` signs in with the person's own key, the home's door answers a one-use link, and the window joins, sets up the same task, and leaves the same way when the home removes it.
    The PC's first mate offers no add by address, since Windows' own ssh keeps no control connection.
    A run asked with `home_link`, a one-use link from a throwaway home on another computer, also has the window join that home over the network, run its work until that home removes the PC, and end it.
-7. The removal entry's own command removes the app silently, as Settings does: the program, its removal entry and its Start menu entry are gone, and `%APPDATA%\infinitary` still holds the saved data.
+7. The removal entry's own command removes the app silently, as Settings does: the program, its removal entry and its Start menu entry are gone, and `%APPDATA%\heygm` still holds the saved data.
 
 The card overlay's own job installs the checked installer, silently and without opening it, and runs `tests/windows/card-overlay-windows.spec.ts`, the card overlay's journey (`docs/card-overlay.md`, "On Windows").
 Its machine has no Git for Windows, so the app would offer it at the overlay's launch: the job closes the window the install opened and unpacks its own pinned portable Git, the same release, into `%LOCALAPPDATA%\Programs\Git`, where the app's offer installs it, before installing the app again.
@@ -300,9 +300,9 @@ A lookup that fails builds, and a reused installer reports the earlier commit it
 
 A release's installer packages the release notes job's verified catalog and its hero pictures, never the development placeholder `pnpm build` leaves, and `build` runs `verify-package` on the packaged catalog before it keeps the installer (`docs/release-notes.md`), so the installed app's update note lists what changed.
 An alpha or a stable publishes the installer its own Windows check built, installed and ran, and the zip of the same app, and no other: `release.yml`'s upload job downloads the `windows-installer` artifact and refuses either file unless its bytes match the `sums` the windows job handed over.
-The build checks the zip with Windows' own `tar.exe` and asks its `Infinitary.exe` for `work version` before it hands either file on.
+The build checks the zip with Windows' own `tar.exe` and asks its `HeyGM.exe` for `work version` before it hands either file on.
 Both go beside the release's other downloads, under the same rules: on the release record and on Cloudflare under `releases/v<version>/`, each with a `.sha256` sidecar, never on a Homebrew tap.
-Signing must sign `Infinitary.exe` before both files are packed, so the zip and the installer carry the same signed program.
+Signing must sign `HeyGM.exe` before both files are packed, so the zip and the installer carry the same signed program.
 A retry keeps a Windows installer or zip a place already holds only when its bytes are the ones this run's Windows check built and checked; any other copy stops the release before anything is written, the record's Mac zip included, so testers only ever get checked bytes.
 The publication job fetches both back from the record and, without a credential, from Cloudflare, and checks each copy against the upload job's list before any feed moves.
 The builds file then names the installer at `channels.<channel>.systems.windows.x64.exe` and the zip at `channels.<channel>.systems.windows.x64.zip` for each channel the release moves ("Builds by system and chip" in `docs/alpha.md`).
@@ -314,7 +314,7 @@ A rehearsal checks and lists the installer and the zip and writes both into its 
 A stable promotion builds its own installer and zip at the stable version from the alpha's commit; when it hands its version to alpha, alpha's entry names that installer and zip too.
 The alpha's release notes call it an unsigned early build; the stable's call it an experimental build, not yet signed with a certificate Microsoft verifies; both say Windows warns before it runs, and a PC with Smart App Control on blocks it until the signed build.
 This gives the downloads page the entry it reads; the page lists a channel's installer once its own change is deployed.
-The builds file that lists Windows is the one download storage serves at `feeds/infinitary-builds.json` (`docs/alpha.md`, "Download storage"); the Homebrew tap keeps its own copy of `infinitary-builds.json`, which lists macOS and Linux and never Windows, so a check for a release's Windows build reads the download storage copy.
+The builds file that lists Windows is the one download storage serves at `feeds/heygm-builds.json` (`docs/alpha.md`, "Download storage"); the Homebrew tap keeps its own copy of `heygm-builds.json`, which lists macOS and Linux and never Windows, so a check for a release's Windows build reads the download storage copy.
 
 ## The update check
 
@@ -346,9 +346,9 @@ It stops every process it started when it ends, and keeps the hand-overs' error 
 
 Then `tests/windows/windows-work-copy.spec.ts` runs on the version the update left installed, for a Windows PC's own copy (`docs/helper.md`, "A Windows PC's own copy").
 The PC joins a home standing in for another Windows account with the Devices line, typed yes and all, so its work runs the installed app through Task Scheduler, while the installed app's window holds words not yet sent.
-The journey serves that version's zip, and a zip whose `Infinitary.exe` is Windows' own `whoami.exe`, which exits at start, over HTTPS with a certificate of its own made and trusted as the update journey's is, and the home's download order then:
+The journey serves that version's zip, and a zip whose `HeyGM.exe` is Windows' own `whoami.exe`, which exits at start, over HTTPS with a certificate of its own made and trusted as the update journey's is, and the home's download order then:
 
-1. keeps the version's zip as the work's first copy under `%LOCALAPPDATA%\InfinitaryWork`, owner-only, with the entry registered again to start it and `installed.json` naming it, and once the copy reached the home its trial ends and what was set aside goes;
+1. keeps the version's zip as the work's first copy under `%LOCALAPPDATA%\HeyGMWork`, owner-only, with the entry registered again to start it and `installed.json` naming it, and once the copy reached the home its trial ends and what was set aside goes;
 2. keeps the copy that exits at start, which never reaches the home: after the trial's wait of three minutes the watcher puts the entry and `installed.json` back on the first copy, starts it and takes the new folder away, and the next hello says the update failed;
 3. leaves the work's copy running through the installed version's installer, run silently as the window's follow runs it;
 4. removes the PC, which takes the entry away, ends the work's run and takes every copy away, the running copy's folder once its run ended.

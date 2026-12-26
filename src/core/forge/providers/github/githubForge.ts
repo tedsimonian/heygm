@@ -94,7 +94,7 @@ const MAX_PULL_FILE_PAGES = 30;
 const REQUEST_TIMEOUT_MS = 30_000;
 
 /**
- * The API base: `INFINITARY_GITHUB_API_URL` in dev and e2e only, gated exactly
+ * The API base: `HEYGM_GITHUB_API_URL` in dev and e2e only, gated exactly
  * like the quota sensor's endpoint overrides, so a packaged app can never
  * be pointed anywhere but GitHub.
  */
@@ -107,7 +107,7 @@ export function githubApiBaseUrl(options: { packaged: boolean; env?: NodeJS.Proc
  * The API of any GitHub host (`docs/forge.md`, "GitHub Enterprise"):
  * github.com's own (`githubApiBaseUrl`); a GitHub Enterprise Cloud host's
  * `api.<name>.ghe.com`; any other GitHub Enterprise host's `/api/v3`.
- * `INFINITARY_GITHUB_ENTERPRISE_API_URL` stands in for every enterprise host's
+ * `HEYGM_GITHUB_ENTERPRISE_API_URL` stands in for every enterprise host's
  * API in dev and e2e only, gated like the github.com override.
  */
 export function githubApiBaseFor(
@@ -192,9 +192,9 @@ const MAX_LISTED_PROJECTS = 1000;
  * ran, its action, and its scripts.
  */
 const TEAM_QUEUE_FILES: Record<string, readonly string[]> = {
-  ".github/workflows": ["infinitary-queue.yml", "infinitary-batch-checks.yml"],
-  ".github/actions/infinitary-batch": ["action.yml", "compose.sh"],
-  ".github/infinitary": ["rules.mjs", "message.mjs", "github.mjs"],
+  ".github/workflows": ["heygm-queue.yml", "heygm-batch-checks.yml"],
+  ".github/actions/heygm-batch": ["action.yml", "compose.sh"],
+  ".github/heygm": ["rules.mjs", "message.mjs", "github.mjs"],
 };
 
 export class GitHubForge implements Forge {

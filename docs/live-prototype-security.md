@@ -89,7 +89,7 @@ What changed is where a script-bearing body is served, not what the frame may do
   A `data-inf-draft` button's press posts the `draft` message: one line of at most 500 characters, from the document the frame shows.
   The window takes it only from the card on screen whose frame holds its focus - the captain's own click or key, which a script cannot give - and only while the message box is not held, then puts the words at the start of the box with the caret after them.
   It sends nothing: the worst a body can do is put words in front of the captain, who reads them in the box before anything leaves, as with text the captain pastes.
-  No `window.infinitary`, no parent DOM, no storage, no network, no top-level navigation, no popups, no forms.
+  No `window.heygm`, no parent DOM, no storage, no network, no top-level navigation, no popups, no forms.
 
 ## Live reads on a card (INF-5531, INF-16652)
 
@@ -186,7 +186,7 @@ The frame's policy is unchanged: `connect-src` stays at none, no host of the fra
 - The `inf:cards:data` read answers a minted name from `crewmates/<taskId>/cards/` alone: no path segments, no listing.
 - The answer is text handed to the card's own script, which runs in its sandboxed frame as it would with the same data in its body; nothing in the text is run by the host.
 - A copied address reaches only data the captain already has, as with pictures.
-- A computer that runs work checks the file there and sends it home before the card as a card's media; the phone asks its Mac for the text the same way, from its trusted parent page alone (`ios/Infinitary/CardRuntime/cardHost.ts`).
+- A computer that runs work checks the file there and sends it home before the card as a card's media; the phone asks its Mac for the text the same way, from its trusted parent page alone (`ios/HeyGM/CardRuntime/cardHost.ts`).
 - The bridge gained one request verb, `data`, and one refusal code, `data_failed`; `FRAME_BRIDGE_SHA256` moved with it.
 
 ## Code and binary files on a card (INF-17696)
@@ -368,7 +368,7 @@ Neither WKWebView nor Android's WebView has a public setting for WebRTC, and the
 
 So no script of a card or a panel holds the constructor (`src/shared/plugins/frameWebRtc.ts`): every script a card's or panel's frame lets run opens with a guard that deletes `RTCPeerConnection` and `webkitRTCPeerConnection` from its realm before any of the author's code runs.
 - The bridge opens with the classic guard, so a body's realm has no constructor before the body's first script.
-- A card mount pins each script the body runs with the guard at its start, after a leading `"use strict"` directive so the directive still holds (`guardFrameScripts`); the desktop mount (`FrameMountRegistry`) and the phones' card page (`ios/Infinitary/CardRuntime/cardHost.ts`, on the iPhone, iPad and Android) serve and hash the same guarded text.
+- A card mount pins each script the body runs with the guard at its start, after a leading `"use strict"` directive so the directive still holds (`guardFrameScripts`); the desktop mount (`FrameMountRegistry`) and the phones' card page (`ios/HeyGM/CardRuntime/cardHost.ts`, on the iPhone, iPad and Android) serve and hash the same guarded text.
   A data block, a `<script>` whose type is no script type such as `application/json` or `importmap`, never runs and is not pinned.
   A template's one script takes the same guard.
   The registry serves and pins that script with LF line endings, whatever endings the build bundled, since the browser hashes a script's text after turning each CRLF and lone CR into LF.
@@ -482,7 +482,7 @@ Any other action id is refused (`action_not_declared`).
 Its view state is the count of presses of its own header buttons, with how the latest came, and of F6's focus asks (`asks`), the task ids of the records the captain has open and the shown entry's task when it reads the board (`view`), whether it is collapsed, and, in a card's frame, that card's data, revision and kept place.
 The bridge keeps the first of these pushes, `inf.birthState`, so the page counts presses from its birth; it reads nothing the page was not already pushed, and `FRAME_BRIDGE_SHA256` moved with it.
 `inf.fetch` is refused (`capability_not_granted`; `net` is refused at install anyway), and it has no server code (a tree holding `server.ts` is refused at install and at every scan).
-No `window.infinitary`, no parent DOM, no storage, no network, no top-level navigation, no popups, no forms, no `eval`.
+No `window.heygm`, no parent DOM, no storage, no network, no top-level navigation, no popups, no forms, no `eval`.
 
 A card view is part of the same pinned graph: `cards/<view>.mjs`, compiled and hashed with the panel at install, mounted at a host of its own exactly as a panel is, with the card's id in its config and its data pushed as view state.
 A panel's own stylesheet is part of it too: `board.css.mjs`, a module whose default export is the file's text, pinned like any other file of the graph; the page puts it in a `<style>` (the policy's `style-src 'unsafe-inline'`), and it loads nothing.
@@ -501,7 +501,7 @@ The frame watchdog is armed for an added panel: it is torn down and its served d
 A page that wedges again at once never answers the four pings in a row that would earn it another reload on its own, so a runaway panel always ends at the Retry.
 One that answers four pings and then wedges is mounted again each time, at most once every ten ticks; it gains nothing it lacked, since a page that answers its pings may already keep its own process busy.
 
-**Measured through the real path** (`tests/e2e/installed-panel-containment.spec.ts`): a hostile panel added by talking - fetched from a folder, checked, consented on the host's card - that assembles its URL and the app's API name at run time to get past the install tidy-up, then tries: `fetch`, `sendBeacon`, a WebSocket, an image and an iframe on a live local server, top-level navigation, `window.open`, the parent's DOM, `eval`, `new Function`, `localStorage`, `window.infinitary`, an unpinned lib file, another mount's host, the fonts host and the personal-extension scheme as scripts, an undeclared read, a gesture, the mediated fetch, and another panel's store slice.
+**Measured through the real path** (`tests/e2e/installed-panel-containment.spec.ts`): a hostile panel added by talking - fetched from a folder, checked, consented on the host's card - that assembles its URL and the app's API name at run time to get past the install tidy-up, then tries: `fetch`, `sendBeacon`, a WebSocket, an image and an iframe on a live local server, top-level navigation, `window.open`, the parent's DOM, `eval`, `new Function`, `localStorage`, `window.heygm`, an unpinned lib file, another mount's host, the fonts host and the personal-extension scheme as scripts, an undeclared read, a gesture, the mediated fetch, and another panel's store slice.
 Every one is refused; the server counts zero requests; the other slice is untouched and the write landed in its own.
 Two controls load (a pinned lib module, an inline image), so a refusal is the boundary, not a broken probe.
 A second panel that runs away is torn down while its sibling keeps drawing.
@@ -552,7 +552,7 @@ A PDF's embedded fonts load through `FontFace` from its own bytes, which the pol
 ## Containment model
 
 - Host: `<iframe sandbox="allow-scripts">`, never `allow-same-origin`.
-  The frame runs with an opaque origin: no DOM access to the parent, no `window.infinitary` bridge, no storage, no cookies.
+  The frame runs with an opaque origin: no DOM access to the parent, no `window.heygm` bridge, no storage, no cookies.
 - Focus: every frame's `allow` (`FRAME_ALLOW`) also carries `focus-without-user-activation 'none'`, which Chromium honours because the main process turns on `BlockingFocusWithoutUserActivation` (`docs/ui-plugins.md`, "Focus and the frames").
   A script cannot take focus from the main message, so the captain's typing cannot be pulled into a frame.
   Chromium lets a frame's script take focus for about five seconds after the captain's own click or key inside it, so the shell spends the page's user activation, which spends every frame's, each time focus comes back to the window's own page, while a frame holds focus each time the pointer moves over the page's own content, and each time it sees focus move from one frame to another (`guardFrameActivation`); `tests/e2e/frame-focus.spec.ts` proves it for the main message and for a panel's field.

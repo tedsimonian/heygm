@@ -108,8 +108,8 @@ it("returns early steers after an attachment failure and releases its lease", as
 // store back, or every later renewal stands down until a restart.
 it("releases its lease when a resumed session's transcript copy cannot be read", async () => {
   const { hasActiveSession } = await import("./claudeStoreLease");
-  const configDir = scratchDir("infinitary-claude-unreadable-copy-");
-  const recordDir = scratchDir("infinitary-claude-unreadable-record-");
+  const configDir = scratchDir("heygm-claude-unreadable-copy-");
+  const recordDir = scratchDir("heygm-claude-unreadable-record-");
   const cwd = "/worktree";
   const recorded = "0b7e3a52-5f1c-4c7e-9d3a-2f6b8e1c4a90";
   // The client's transcript, so the session resumes, and the app's copy of
@@ -447,7 +447,7 @@ it("announces a failed first-mate result before its queued usage boundary", asyn
       });
     },
   });
-  const dir = scratchDir("infinitary-claude-priced-failure-");
+  const dir = scratchDir("heygm-claude-priced-failure-");
   const session = await scriptedClaudeFactory({
     configDir: dir,
     query: factory,

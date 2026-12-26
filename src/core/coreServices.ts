@@ -311,7 +311,7 @@ export type CoreServices = {
   integrationDiscord: DiscordBinding;
   /** Trusted Secrets controls; only its closed command facade reaches a crewmate. */
   secrets: SecretsSettings;
-  /** Bringing secrets from another tool: Infinitary's own card and the window's Bring (docs/secrets.md). */
+  /** Bringing secrets from another tool: HeyGM's own card and the window's Bring (docs/secrets.md). */
   secretBrings: SecretBrings;
   /** Words from outside in saved conversations: their sweep and the captain's delete. */
   savedOutsideData: SavedOutsideData;
@@ -345,12 +345,12 @@ export type CoreServices = {
   inviteDevice: (request: DeviceInviteRequest) => Promise<DeviceInvite>;
   /**
    * The app a command on another Mac gets from this one, or null when this
-   * copy cannot send itself (docs/devices.md, "Getting Infinitary from this Mac").
+   * copy cannot send itself (docs/devices.md, "Getting HeyGM from this Mac").
    */
   appBundle: () => string | null;
   /**
    * The Firstmate a computer that names its system and chip gets from this
-   * one (docs/devices.md, "Infinitary for another system"), or its Ubuntu
+   * one (docs/devices.md, "HeyGM for another system"), or its Ubuntu
    * package when it asks for that (`deb`), or null when there is none to send.
    */
   farBuild: (

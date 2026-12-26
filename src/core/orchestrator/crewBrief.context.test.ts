@@ -93,7 +93,7 @@ describe("CrewSupervisor direction context", () => {
       });
       const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "firstmate-3000" });
       for (const [id, scope, text] of [
-        ["secrets-storage", "everywhere", "Keep new secrets in Infinitary's Secrets."],
+        ["secrets-storage", "everywhere", "Keep new secrets in HeyGM's Secrets."],
         ["smoke-check", repo.id, "Check package smoke before publishing."],
         ["plain-words", "captain", "Write every card in plain words."],
       ] as const)
@@ -106,7 +106,7 @@ describe("CrewSupervisor direction context", () => {
       const minted = crewmate.promptCalls[0] ?? "";
       expect(minted).toContain("Compare two laptops for the captain.");
       expect(minted.split("Standing directions.")).toHaveLength(2);
-      expect(minted).toContain("Keep new secrets in Infinitary's Secrets.");
+      expect(minted).toContain("Keep new secrets in HeyGM's Secrets.");
       expect(minted).toContain('"project":"Everywhere"');
       expect(minted).not.toContain("Check package smoke before publishing.");
       expect(minted).not.toContain("Write every card in plain words.");
@@ -354,7 +354,7 @@ describe("finding context is not starting code (INF-1964)", () => {
     }) => {
       const { nowGroupOf } = await import("@shared/nowPanel");
       const crew = fakeCrewmate();
-      const sourceRef = vi.fn(async () => "refs/infinitary/sources/filing-origin");
+      const sourceRef = vi.fn(async () => "refs/heygm/sources/filing-origin");
       const machine = "875ece86-3e09-4c54-a108-15fafad9b31b";
       const work = scratchDir("inf1953-worker-");
       const prepare = vi.fn(async (_machine: string, id: string) => ({
@@ -401,12 +401,12 @@ describe("finding context is not starting code (INF-1964)", () => {
         // An origin makes the scratch project eligible for a worker; no network call follows.
         execFileSync(
           "git",
-          ["-C", path, "remote", "add", "origin", `https://github.com/infinitary-labs/${name}.git`],
+          ["-C", path, "remote", "add", "origin", `https://github.com/tedsimonian/${name}.git`],
           { stdio: "ignore" },
         );
         return (await repos.setup({ kind: "adopt", path, name })).repo;
       };
-      const inf = await addRepo("infinitary");
+      const inf = await addRepo("heygm");
       const pool = await addRepo("quillmark");
       const origin = seedTask(tasks, {
         id: "1189fbc8",
@@ -434,7 +434,7 @@ describe("finding context is not starting code (INF-1964)", () => {
         status: "ready",
         createdAt: Date.now(),
       });
-      const pullUrl = "https://github.com/infinitary-labs/infinitary/pull/57";
+      const pullUrl = "https://github.com/tedsimonian/heygm/pull/57";
       if (pulled)
         tasks.delivery.recordChangeEvidence(origin.id, {
           changeLabel: "#57",
@@ -455,7 +455,7 @@ describe("finding context is not starting code (INF-1964)", () => {
           news: false,
           data: {
             saved: {
-              ref: "refs/infinitary/kept/1189fbc8",
+              ref: "refs/heygm/kept/1189fbc8",
               sha: "4b7db06c9dfeb7018e0dd259a5d44fab12e22f1c",
               dirty: false,
               unlandedCommits: 5,
@@ -581,17 +581,17 @@ describe("finding context is not starting code (INF-1964)", () => {
             }),
           );
           expect(sourceRef).not.toHaveBeenCalled();
-          expect(brief).not.toContain("refs/infinitary/");
+          expect(brief).not.toContain("refs/heygm/");
           expect(brief).not.toContain("fm/task-source");
         } else if (recovery) {
           expect(sourceRef).toHaveBeenCalledOnce();
-          expect(brief).toContain("refs/infinitary/sources/filing-origin");
+          expect(brief).toContain("refs/heygm/sources/filing-origin");
           if (recovery === "replacement")
             expect(brief).toContain("Recover its saved work yourself");
         } else {
           expect(brief).toContain("Recorded origin");
           expect(sourceRef).not.toHaveBeenCalled();
-          expect(brief).not.toContain("refs/infinitary/");
+          expect(brief).not.toContain("refs/heygm/");
           expect(brief).not.toContain("fm/task-source");
         }
       } finally {

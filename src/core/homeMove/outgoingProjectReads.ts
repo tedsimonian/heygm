@@ -25,7 +25,7 @@ export async function packedSize(path: string): Promise<number> {
  * a takeover clones from, then the project's own remotes, then the app's task
  * remotes (`taskRemoteName`), each kept in the order given, up to what a
  * destination reads. `git remote` lists names sorted, and every
- * `infinitary-<branch>` sorts before origin, so the first names git lists can
+ * `heygm-<branch>` sorts before origin, so the first names git lists can
  * all be task remotes. A person's own remote named like one waits with them.
  */
 export function carriedRemoteNames(names: readonly string[]): string[] {
@@ -99,11 +99,11 @@ async function managedPushOf(
 ): Promise<MovedProject["remotes"][number]["managedPush"]> {
   const read = async (key: string) =>
     (await configValues(path, ["--local"], key).catch(() => []))[0];
-  const push = await read("infinitary.contributionPush");
+  const push = await read("heygm.contributionPush");
   if (!push) return undefined;
   let previous: unknown;
   try {
-    previous = JSON.parse((await read("infinitary.contributionPushPrevious")) ?? "[]");
+    previous = JSON.parse((await read("heygm.contributionPushPrevious")) ?? "[]");
   } catch {
     return undefined;
   }

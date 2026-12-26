@@ -29,7 +29,7 @@ it("refuses a physical side in a stylesheet and an inline style, outside the win
     logicalCssProblems({
       "src/renderer/src/app/row.css": sheet,
       "src/panels/now/Row.tsx": code,
-      "docs-site/src/styles/infinitary.css": ".x { margin-left: 4px; }",
+      "docs-site/src/styles/heygm.css": ".x { margin-left: 4px; }",
     }).map((problem) => problem.replace(/ names a physical side.*/, "")),
   ).toEqual([
     "src/renderer/src/app/row.css:2: margin-left: 4px;",

@@ -399,14 +399,14 @@ export class Shell {
   /**
    * Stop, in Settings → General, beside a command (docs/run.md, "Quit and
    * Stop"): its first mate and crew stop cleanly until the person starts
-   * Infinitary again. False where the window runs no first mate beside one.
+   * HeyGM again. False where the window runs no first mate beside one.
    */
   stopCommand(): boolean {
     return this.mode?.kind === "beside" ? this.mode.beside.stop() : false;
   }
 
   /**
-   * Whether this window's own Reset Infinitary runs here (docs/reset.md): as
+   * Whether this window's own Reset HeyGM runs here (docs/reset.md): as
    * this computer's own first mate or beside its command. A view of another
    * computer's first mate asks that computer first (`ResetAsk` "of-home").
    */
@@ -417,7 +417,7 @@ export class Shell {
 
   /**
    * Whether this window controls another computer's first mate, whose own
-   * reset its Reset Infinitary row asks before this computer resets itself
+   * reset its Reset HeyGM row asks before this computer resets itself
    * (docs/reset.md, "From a computer that controls the first mate").
    */
   controlsAnother(): boolean {
@@ -425,7 +425,7 @@ export class Shell {
   }
 
   /**
-   * Reset Infinitary's last step before the app starts again: this
+   * Reset HeyGM's last step before the app starts again: this
    * computer's first mate stops - beside a command, whichever run holds
    * the folder, with its starter let go for good - so nothing writes the
    * folder the next start wipes.
@@ -477,7 +477,7 @@ export class Shell {
     viewer?: BrowserViewer,
   ): Promise<InvokeResponse<C>> {
     const mode = this.mode;
-    if (!mode) throw new Error("Infinitary is still starting.");
+    if (!mode) throw new Error("HeyGM is still starting.");
     // Dictation never follows the shown link. A local core, even one beside a
     // command, already serves this computer's choice, model and progress.
     const speech = isDictationChannel(channel);

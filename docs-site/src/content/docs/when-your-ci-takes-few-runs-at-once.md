@@ -1,14 +1,14 @@
 ---
 title: When your CI takes few runs at once
-description: Hold a project's check runs to what its runners can take, in its own CI files, and how Infinitary reads a run that waits in that queue.
+description: Hold a project's check runs to what its runners can take, in its own CI files, and how HeyGM reads a run that waits in that queue.
 ---
 
 Every crewmate who pushes a branch, and every batch of changes you approved, starts a run of your project's checks.
 When your CI has few runners, those runs can pile up and slow each other down.
-Infinitary does not hold a limit of its own: the limit lives in your project's CI files, where your CI enforces it for everyone, people included.
+HeyGM does not hold a limit of its own: the limit lives in your project's CI files, where your CI enforces it for everyone, people included.
 This page gives the lines for GitHub Actions, GitLab CI and Bitbucket Pipelines.
 
-## How Infinitary reads a waiting run
+## How HeyGM reads a waiting run
 
 A run that your CI holds back until another run finishes reads as waiting in its CI's queue, not as running.
 The task's checks line, the merge card's Checks, the Batches panel and what the crew reads all say so, with how long it has waited, such as "waiting in its CI's queue for 40m".
@@ -24,7 +24,7 @@ Batches are unchanged: they form, run and merge as before, and a batch's run wai
 Add a `concurrency` block to the workflow that runs your checks.
 The first group stops a replaced version of the same branch: when a crewmate pushes again, the run at the older version is cancelled.
 The second group, on the job, lets one heavy run go at a time and keeps the others waiting in order.
-Batches use branches whose names start with `infinitary-batch/`, so a batch gets a place of its own and never waits behind a task's run.
+Batches use branches whose names start with `heygm-batch/`, so a batch gets a place of its own and never waits behind a task's run.
 
 ```yaml
 concurrency:
@@ -35,7 +35,7 @@ jobs:
   test:
     concurrency:
       # one heavy run at a time; the batch in its own place
-      group: heavy-${{ startsWith(github.head_ref || github.ref_name, 'infinitary-batch/') && 'batch' || 'other' }}
+      group: heavy-${{ startsWith(github.head_ref || github.ref_name, 'heygm-batch/') && 'batch' || 'other' }}
       queue: max
 ```
 
@@ -48,7 +48,7 @@ These lines were run as written on a test repository: runs in a group waited and
 ### Keep queue: max on a shared group
 
 Without `queue: max`, GitHub keeps only one run waiting in a group: a newer waiting run cancels the older one.
-Infinitary reads a cancelled check as failed, so a batch's run cancelled this way holds that batch until it is run again.
+HeyGM reads a cancelled check as failed, so a batch's run cancelled this way holds that batch until it is run again.
 
 ## GitLab CI
 
@@ -61,7 +61,7 @@ workflow:
   auto_cancel:
     on_new_commit: interruptible
   rules:
-    - if: $CI_COMMIT_BRANCH =~ /^infinitary-batch\//
+    - if: $CI_COMMIT_BRANCH =~ /^heygm-batch\//
       variables:
         RUN_PLACE: batch
     - when: always
@@ -80,7 +80,7 @@ These lines follow GitLab's documentation and have not been run on a test projec
 ## Bitbucket Pipelines
 
 A `concurrency-group` on a step lets one step of the group run at a time across the repository, and the others wait.
-Give the steps on `infinitary-batch/` branches a group of their own.
+Give the steps on `heygm-batch/` branches a group of their own.
 
 ```yaml
 pipelines:
@@ -91,7 +91,7 @@ pipelines:
         script:
           - ./run-tests
   branches:
-    "infinitary-batch/**":
+    "heygm-batch/**":
       - step:
           name: Test
           concurrency-group: heavy-batch

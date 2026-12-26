@@ -43,7 +43,7 @@ If the same review's earlier task is still open with its card up, start nothing;
 
 ## The captain's picks
 
-The review's crewmate reports the captain's picks word for word. Carry out each pick in Infinitary's own way:
+The review's crewmate reports the captain's picks word for word. Carry out each pick in HeyGM's own way:
 
 - a standing direction or a revised one: save it with the words the card showed;
 - work to start or file: start it, or file it for later, as its own task in the project the card named;

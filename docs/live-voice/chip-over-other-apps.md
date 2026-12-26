@@ -1,6 +1,6 @@
 # The call chip over other apps
 
-During a call held in Infinitary's window,
+During a call held in HeyGM's window,
 with cards over other apps on,
 a small chip at the top centre of the display shows the call over whatever app is in front:
 its dot,
@@ -12,7 +12,7 @@ its window,
 its page,
 `src/renderer/src/call/CallChipPage.tsx`).
 It is display only: it takes no keys and no clicks, which pass to the app behind, and it draws no voice level, which lives in the holder's page.
-It goes while Infinitary's window or the overlay's panel is in front, while the screen is locked, and at the call's end, when its window is destroyed.
+It goes while HeyGM's window or the overlay's panel is in front, while the screen is locked, and at the call's end, when its window is destroyed.
 A display going away moves it to the display under the pointer.
 On Windows,
 while a program holds exclusive full screen (`exclusiveFullScreen`,

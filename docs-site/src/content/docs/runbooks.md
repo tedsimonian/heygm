@@ -5,7 +5,7 @@ description: The written guidance your first mate and crew follow for kinds of w
 
 A runbook is written guidance your first mate and crew follow for a kind of work, such as planning a change, teaching a lesson or naming commits.
 It holds words, examples and pictures, and runs nothing on your computer.
-Infinitary comes with runbooks of its own, and you can make or add more.
+HeyGM comes with runbooks of its own, and you can make or add more.
 
 <img class="picture-dark" src="/pictures/runbooks-dark.webp" alt="Settings, Runbooks section: the Built in list with Common workflows, Delivery judgment, Testing rules, Rigor levels, Commit and PR naming, Clean UI and Programs, each with a short description, a View button and a switch that is on." width="1264" height="642" />
 <img class="picture-light" src="/pictures/runbooks-light.webp" alt="Settings, Runbooks section: the Built in list with Common workflows, Delivery judgment, Testing rules, Rigor levels, Commit and PR naming, Clean UI and Programs, each with a short description, a View button and a switch that is on." width="1264" height="642" />
@@ -17,7 +17,7 @@ You can also search for **Open Runbooks** in the command search.
 
 The section has these groups:
 
-- **Built in** lists the runbooks that come with Infinitary.
+- **Built in** lists the runbooks that come with HeyGM.
 - **Yours** lists the runbooks you added or made with your first mate.
 - **From your projects** lists the runbooks your projects keep in their own files, by project, when any does.
 - **Make your own** has **Your runbooks folder** and examples of what to ask.
@@ -38,7 +38,7 @@ A runbook that is off guides nobody, but it stays in the list, so you can turn i
 
 Most built-in runbooks start on.
 Seven start off until you turn them on: **Batched pull requests**, **Pull request comments**, **Heartbeat**, **Self-improvement**, **Computer cleanup**, **Advanced architecture** and **Formal verification**.
-**Computer cleanup** starts off only on a new install: if you used Infinitary before, it keeps the setting you had.
+**Computer cleanup** starts off only on a new install: if you used HeyGM before, it keeps the setting you had.
 
 - **Common workflows**: how your first mate approaches planning, building, fixing and research.
 - **Delivery judgment**: how crewmates judge checks, repairs and when a change is ready to merge, for work that goes through a pull request.
@@ -61,7 +61,7 @@ Seven start off until you turn them on: **Batched pull requests**, **Pull reques
   See [Projects](/projects/#how-changes-reach-your-project).
 - **Pull request comments**: a crewmate answers comments on its pull request until it merges.
   It makes clear fixes by itself, and brings unclear ones to you as a choice.
-- **Outside work items**: when work answers an issue, ticket or request kept outside Infinitary, a task of its own replies to that item and closes it once the work ships.
+- **Outside work items**: when work answers an issue, ticket or request kept outside HeyGM, a task of its own replies to that item and closes it once the work ships.
   Each reply or close waits for your click unless you allowed it.
   It also sets what a crewmate reading an issue may propose and the choices its card gives you, such as **Welcome a pull request** on an idea: nothing is filed, and the crewmate asks to reply that a pull request is welcome, the project's own way.
   See [A step that waits on work](/tasks-and-crewmates/#a-step-that-waits-on-work).
@@ -72,14 +72,12 @@ Seven start off until you turn them on: **Batched pull requests**, **Pull reques
   A review only reads and changes nothing until you choose; turning the runbook off removes its automations.
 - **Computer cleanup**: a look that only reads, after you agree, and a card to choose which leftovers to stop.
   See [What you can ask for](/what-you-can-ask-for/#a-look-at-a-computer-under-strain).
-  While it is on, Infinitary also watches macOS's file change service on each Mac and shows a card when it uses too much memory, which offers **Restart and keep it in check**; while it is off, Infinitary does not check that service at all.
+  While it is on, HeyGM also watches macOS's file change service on each Mac and shows a card when it uses too much memory, which offers **Restart and keep it in check**; while it is off, HeyGM does not check that service at all.
   Turning it off offers a card to remove the automatic restart from each Mac where it is on.
 - **Moving secrets in**: how a crewmate moves secrets from another tool into **Secrets** without any agent seeing a value.
   A crewmate reads it only during such a move.
   See [Secrets](/secrets/).
-- **Moving from kunchenguid/firstmate**: how your first mate and a crewmate move projects, queued work, standing preferences and secrets files from a `kunchenguid/firstmate` folder into Infinitary without changing that folder.
-  See [Moving from kunchenguid/firstmate](/from-firstmate/).
-- **Feedback**: type `/feedback` and a few words in any message box, and a crewmate drafts an issue for Infinitary's maker that you read and publish yourself.
+- **Feedback**: type `/feedback` and a few words in any message box, and a crewmate drafts an issue for HeyGM's maker that you read and publish yourself.
   It carries facts about the app and your system, never your names, paths or projects.
 - **Advanced architecture**: maps a project's parts and how they connect, and shows what a change moves on that map.
   It is an experiment.
@@ -88,7 +86,7 @@ Seven start off until you turn them on: **Batched pull requests**, **Pull reques
   A change with no such rule costs one line in its report.
   It is an experiment.
 
-Infinitary does not let you turn **Batched pull requests** off while a project uses batched pull requests, and names that project.
+HeyGM does not let you turn **Batched pull requests** off while a project uses batched pull requests, and names that project.
 
 ## Read a runbook
 
@@ -119,11 +117,11 @@ A runbook about one kind of file can keep to the projects that have it, such as 
 A runbook can also add its own section to merge cards.
 It keeps a schema for what the crewmate gives, and a template each for the card and the pull request, in its own folder.
 Ask your first mate for one, such as "Make a runbook that adds a Screen reader section to merge cards, listing each page read aloud."
-The next merge card shows the section, with no update to Infinitary.
+The next merge card shows the section, with no update to HeyGM.
 A runbook can redraw the merge card's Live validation table the same way, such as "Make a runbook that shows Live validation as one line per scenario."
-Infinitary fills it from its own record of what was checked live, so the crewmate never writes it.
+HeyGM fills it from its own record of what was checked live, so the crewmate never writes it.
 It can redraw the list of checks under Checked and the How it was checked fold too, such as "Make a runbook that shows the checks as a table."
-The crewmate still writes the checks it ran, and Infinitary draws them through the runbook's templates.
+The crewmate still writes the checks it ran, and HeyGM draws them through the runbook's templates.
 
 ## Make a built-in runbook yours
 
@@ -159,11 +157,11 @@ A built-in runbook it turned off stays off until you turn it on again.
 
 Only a built-in runbook or one of your own brings automations, so an added runbook or a project's runbook that holds them shows why, with no switch, and guides nobody.
 
-A runbook in **Yours** that Infinitary cannot read shows why, with no switch, and guides nobody until it is fixed.
+A runbook in **Yours** that HeyGM cannot read shows why, with no switch, and guides nobody until it is fixed.
 
 ## A runbook from a project
 
-A repository can keep runbooks for its own project in its `.infinitary` folder (see [Project files](/project-files/#runbooks)).
+A repository can keep runbooks for its own project in its `.heygm` folder (see [Project files](/project-files/#runbooks)).
 Each one is listed under **From your projects**, with the repository and version it comes from, and starts off.
 
 Turn it on and a card asks you first, such as "Add Release?".

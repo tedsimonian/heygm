@@ -4,7 +4,7 @@ import { userEvent } from "vitest/browser";
 import { openOverlay, TITLES } from "./overlayMessage";
 
 /**
- * A call held in Infinitary's window, drawn in the card overlay's message
+ * A call held in HeyGM's window, drawn in the card overlay's message
  * box (docs/live-voice/in-the-card-overlay.md). INF-15581's approved
  * plan, items 1 and 4: the overlay shows the call row, the call's turn takes
  * the round's place above the box, Mute and End reach the page holding the

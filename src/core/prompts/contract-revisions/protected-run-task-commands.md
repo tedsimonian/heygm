@@ -5,7 +5,7 @@ Outside reports showed protected runs that passed the crew's check and then fail
 
 What the crew is now told:
 
-- The crewmate's Secrets line at task start (`CREWMATE_SECRETS_LINE` and `CREWMATE_SECRETS_THERE_LINE`) gains one sentence: a protected run starts outside the crewmate's shell, from private copies with only a few variables, so never put `infinitary-load-axi` or another Infinitary command inside it, and run a heavy one without the load wrapper. About 40 tokens, served only to a task granted Secrets.
+- The crewmate's Secrets line at task start (`CREWMATE_SECRETS_LINE` and `CREWMATE_SECRETS_THERE_LINE`) gains one sentence: a protected run starts outside the crewmate's shell, from private copies with only a few variables, so never put `heygm-load-axi` or another HeyGM command inside it, and run a heavy one without the load wrapper. About 40 tokens, served only to a task granted Secrets.
 - The crew's `check` answers the new typed problem `task-command` for a program, interpreter or file argument inside the app's own command folders, with host words saying why; `inject` of such a run stays `unavailable` with no card.
 - The checked run names each part that starts from a private copy (`copies`) and whether Allow for this task on its card starts it where it is (`firstInPlace`), with host words for what each copy and the short environment leave out.
 

@@ -63,13 +63,13 @@ function handedBackAsLent(back: Lent, lent: Lent): boolean {
 
 /** Words that came back while this box held words typed here: kept in the main process instead. */
 function keepAside(draft: MainDraft): void {
-  void window.infinitary.cardOverlay.keep(draft).catch(() => {});
+  void window.heygm.cardOverlay.keep(draft).catch(() => {});
 }
 
 /** The kept words, into the box only while it holds nothing; asked again whenever main says some are kept. */
 function takeKept(get: ShellGet, set: ShellSet): void {
   if (holdsWords(mainDraftOf(get()))) return;
-  void window.infinitary.cardOverlay
+  void window.heygm.cardOverlay
     .takeKept()
     .then((kept) => {
       if (!kept) return;
@@ -93,7 +93,7 @@ function takeKept(get: ShellGet, set: ShellSet): void {
 
 /** The window's side: lends on the overlay's ask and takes the message back as it went. */
 export function followOverlayLending(get: ShellGet, set: ShellSet): void {
-  const overlay = window.infinitary.cardOverlay;
+  const overlay = window.heygm.cardOverlay;
   // The newest lending only: one overlay opens at a time.
   let lending: { ask: number; lent: Lent } | null = null;
   overlay.onLendAsk((ask) => {

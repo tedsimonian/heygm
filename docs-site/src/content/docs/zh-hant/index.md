@@ -1,9 +1,9 @@
 ---
-title: Infinitary 是什麼
-description: Infinitary 是你自己的 AI 工作室，一款桌面程式，由一位大副和一群 AI 船員在你自己的電腦上完成工作。
+title: HeyGM 是什麼
+description: HeyGM 是你自己的 AI 工作室，一款桌面程式，由一位大副和一群 AI 船員在你自己的電腦上完成工作。
 ---
 
-Infinitary 是你自己的 AI 工作室。
+HeyGM 是你自己的 AI 工作室。
 它是一款適用於 macOS、Linux 和 Windows 的桌面程式。
 你只跟一位大副說話，由一群 AI 船員完成工作。
 
@@ -20,20 +20,20 @@ Infinitary 是你自己的 AI 工作室。
 
 ## 屬於你自己 {#your-own}
 
-Infinitary 在你的電腦上執行，使用你已經有的 AI 訂閱方案。
+HeyGM 在你的電腦上執行，使用你已經有的 AI 訂閱方案。
 
 - **你的電腦。**
   大副、船員和你的專案都在你的電腦上。
   工作在你自己專案的工作副本裡進行。
 - **你的訂閱方案。**
-  Infinitary 透過你已經有的訂閱方案運作。
+  HeyGM 透過你已經有的訂閱方案運作。
   沒有點數，也不另外計量：供應商的帳單就是你的模型費用。
 - **你的紀錄。**
   每項任務都會留下紀錄：你要求了什麼、改了什麼、有哪些證據，以及你做了什麼決定。
 
 ## 下一步 {#next}
 
-- [安裝 Infinitary](/zh-hant/install/)
+- [安裝 HeyGM](/zh-hant/install/)
 - [第一次啟動](/zh-hant/first-launch/)
 - [你的第一項任務](/zh-hant/your-first-task/)
 - [你可以請它做什麼](/zh-hant/what-you-can-ask-for/)

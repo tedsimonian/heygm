@@ -398,7 +398,7 @@ it("answers a bring-back with the card in front once the home brought the cards 
   });
   const SAVED_AFTER_MS = 300;
   // The minus's request on the home, which saves each card back a moment later.
-  Object.assign(window.infinitary, {
+  Object.assign(window.heygm, {
     cards: {
       minimize: () => new Promise((saved) => setTimeout(() => saved({ ok: true }), SAVED_AFTER_MS)),
       list: async () => [first, second],

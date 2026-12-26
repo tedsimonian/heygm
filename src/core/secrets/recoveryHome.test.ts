@@ -266,7 +266,7 @@ describe("native recovery activation", () => {
     expect(await readHome(f.base, f.native)).toBe("tampered");
     f.native.slots.set(
       "root",
-      Buffer.from('{"format":"infinitary-secrets-home/1","generation":"../../elsewhere"}'),
+      Buffer.from('{"format":"heygm-secrets-home/1","generation":"../../elsewhere"}'),
     );
     expect(await openSecretHome(f.base, f.native)).toBe("lost");
   });

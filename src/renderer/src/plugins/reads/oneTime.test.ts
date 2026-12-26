@@ -75,7 +75,7 @@ it.each(["shared", "older home", "gap"])(
         if (args && route === "older home") throw new Error("unsupported argument");
         return pending;
       });
-      vi.stubGlobal("window", { infinitary: { tasks: { board: stage } } });
+      vi.stubGlobal("window", { heygm: { tasks: { board: stage } } });
       reads.follow(readBoardWithoutClosed);
       const reload = reads.welcome(true);
       if (route === "gap") {

@@ -20,7 +20,7 @@ const RUN = 18_993_001_244;
 
 function forgeAnswering(status: number, headers: Record<string, string>, body: string) {
   return new GitHubForge(
-    { kind: "github", host: "github.com", owner: "kunchenguid", name: "infinitary", dir: "/r" },
+    { kind: "github", host: "github.com", owner: "kunchenguid", name: "heygm", dir: "/r" },
     {
       token: async () => "gho_fixture_owned_by_app",
       apiBaseUrl: "https://api.github.com",
@@ -50,7 +50,7 @@ describe("GitHub's rate-limit refusals (INF-16087)", () => {
     expect(caught).toMatchObject({
       failure: "permission",
       resetAt: ANSWERED + 60_000,
-      message: `GitHub answered 403 to GET /repos/kunchenguid/infinitary/actions/runs/${RUN}: You have exceeded a secondary rate limit. Please wait a few minutes before you try again.`,
+      message: `GitHub answered 403 to GET /repos/kunchenguid/heygm/actions/runs/${RUN}: You have exceeded a secondary rate limit. Please wait a few minutes before you try again.`,
     });
   });
 
@@ -117,7 +117,7 @@ describe("GitHub's rate-limit refusals (INF-16087)", () => {
       { ...SECONDARY_HEADERS, "retry-after": "Thu, 29 Sep 2022 12:58:19 GMT" },
       SECONDARY_BODY,
     );
-    const answer = await forge.api.call("GET", `/repos/kunchenguid/infinitary/actions/runs/${RUN}`);
+    const answer = await forge.api.call("GET", `/repos/kunchenguid/heygm/actions/runs/${RUN}`);
     expect(answer).toMatchObject({ status: 429, retryAfterSeconds: 180 });
   });
 });

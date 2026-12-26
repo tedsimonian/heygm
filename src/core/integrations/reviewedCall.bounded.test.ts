@@ -115,7 +115,7 @@ async function reviewed(
   let reviews = 0;
   const service: IntegrationsService = new IntegrationsService({
     bindings: [binding],
-    store: new IntegrationSettingsStore(scratchDir("infinitary-reviewed-call-")),
+    store: new IntegrationSettingsStore(scratchDir("heygm-reviewed-call-")),
     asks: {
       keep: (_taskId, ask) => {
         asks.set(ask.id, ask);

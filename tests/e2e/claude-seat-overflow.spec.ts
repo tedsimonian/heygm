@@ -42,14 +42,14 @@ test("Claude answers after a context refusal without asking the captain to Retry
     await expect(cardBody(page, MOCK_ANSWER_TITLE).getByText(MOCK_ANSWER_TEXT)).toBeVisible();
     await atRest(shownCard(page, MOCK_ANSWER_TITLE));
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).every(
+      (await page.evaluate(() => window.heygm.cards.list())).every(
         (card) => card.author !== "host",
       ),
     ).toBe(true);
-    if (process.env.INFINITARY_OVERFLOW_EVIDENCE_DIR) {
+    if (process.env.HEYGM_OVERFLOW_EVIDENCE_DIR) {
       await windowShot(
         page,
-        join(process.env.INFINITARY_OVERFLOW_EVIDENCE_DIR, "claude-overflow-after.png"),
+        join(process.env.HEYGM_OVERFLOW_EVIDENCE_DIR, "claude-overflow-after.png"),
       );
     }
     await closeOpenCards(page);

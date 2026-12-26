@@ -8,7 +8,7 @@ import type { Page } from "@playwright/test";
 export const PANEL = "batches-panel";
 export const REPO = "repo-meterlab";
 export const HEAD = "9f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6";
-export const BRANCH = "infinitary-batch/7c41";
+export const BRANCH = "heygm-batch/7c41";
 
 export const CHANGES = {
   parser: "fix(parser): read dates with a time zone",

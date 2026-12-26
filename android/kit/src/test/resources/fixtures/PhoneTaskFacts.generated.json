@@ -40,13 +40,13 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
           "prNumber": 612,
-          "prUrl": "https://github.com/infinitary-labs/infinitary/pull/612",
+          "prUrl": "https://github.com/tedsimonian/heygm/pull/612",
           "headSha": "c0ffee1",
           "ci": "pending",
           "ciAt": 1793293140000,
@@ -95,7 +95,7 @@
             "kind": "pr_opened",
             "text": "Opened pull request #612.",
             "change": {
-              "url": "https://github.com/infinitary-labs/infinitary/pull/612",
+              "url": "https://github.com/tedsimonian/heygm/pull/612",
               "from": 7,
               "to": 23
             },
@@ -213,7 +213,7 @@
           "change": {
             "noun": "Pull request",
             "label": "#612",
-            "url": "https://github.com/infinitary-labs/infinitary/pull/612"
+            "url": "https://github.com/tedsimonian/heygm/pull/612"
           },
           "checks": {
             "dot": "running",
@@ -300,13 +300,13 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
           "prNumber": 612,
-          "prUrl": "https://github.com/infinitary-labs/infinitary/pull/612",
+          "prUrl": "https://github.com/tedsimonian/heygm/pull/612",
           "headSha": "c0ffee1",
           "ci": "pending"
         },
@@ -333,7 +333,7 @@
           "change": {
             "noun": "Pull request",
             "label": "#612",
-            "url": "https://github.com/infinitary-labs/infinitary/pull/612"
+            "url": "https://github.com/tedsimonian/heygm/pull/612"
           },
           "checks": {
             "dot": "running",
@@ -386,13 +386,13 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
           "prNumber": 612,
-          "prUrl": "https://github.com/infinitary-labs/infinitary/pull/612",
+          "prUrl": "https://github.com/tedsimonian/heygm/pull/612",
           "headSha": "c0ffee1",
           "ci": "green",
           "ciAt": 1793292960000,
@@ -442,7 +442,7 @@
             "kind": "pr_opened",
             "text": "Opened pull request #612.",
             "change": {
-              "url": "https://github.com/infinitary-labs/infinitary/pull/612",
+              "url": "https://github.com/tedsimonian/heygm/pull/612",
               "from": 7,
               "to": 23
             },
@@ -561,7 +561,7 @@
           "change": {
             "noun": "Pull request",
             "label": "#612",
-            "url": "https://github.com/infinitary-labs/infinitary/pull/612"
+            "url": "https://github.com/tedsimonian/heygm/pull/612"
           },
           "checks": {
             "dot": "ok",
@@ -649,7 +649,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -713,7 +713,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -782,7 +782,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -851,7 +851,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -924,7 +924,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -996,7 +996,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -1072,7 +1072,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -1145,7 +1145,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -1213,7 +1213,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -1277,7 +1277,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -1340,7 +1340,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -1404,7 +1404,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -1464,7 +1464,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -1524,7 +1524,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -1585,7 +1585,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -1646,7 +1646,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -1707,7 +1707,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -1768,7 +1768,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -1835,7 +1835,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -1895,7 +1895,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -1956,7 +1956,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -2022,7 +2022,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -2051,7 +2051,7 @@
             "kind": "pr_opened",
             "text": "Opened pull request #612.",
             "change": {
-              "url": "https://github.com/infinitary-labs/infinitary/pull/612",
+              "url": "https://github.com/tedsimonian/heygm/pull/612",
               "from": 7,
               "to": 23
             },
@@ -2238,7 +2238,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -2267,7 +2267,7 @@
             "kind": "pr_opened",
             "text": "Opened pull request #612.",
             "change": {
-              "url": "https://github.com/infinitary-labs/infinitary/pull/612",
+              "url": "https://github.com/tedsimonian/heygm/pull/612",
               "from": 7,
               "to": 23
             },
@@ -2454,7 +2454,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -2483,7 +2483,7 @@
             "kind": "pr_opened",
             "text": "Opened pull request #612.",
             "change": {
-              "url": "https://github.com/infinitary-labs/infinitary/pull/612",
+              "url": "https://github.com/tedsimonian/heygm/pull/612",
               "from": 7,
               "to": 23
             },
@@ -2670,7 +2670,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -2699,7 +2699,7 @@
             "kind": "pr_opened",
             "text": "Opened pull request #612.",
             "change": {
-              "url": "https://github.com/infinitary-labs/infinitary/pull/612",
+              "url": "https://github.com/tedsimonian/heygm/pull/612",
               "from": 7,
               "to": 23
             },
@@ -2885,7 +2885,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -2914,7 +2914,7 @@
             "kind": "pr_opened",
             "text": "Opened pull request #612.",
             "change": {
-              "url": "https://github.com/infinitary-labs/infinitary/pull/612",
+              "url": "https://github.com/tedsimonian/heygm/pull/612",
               "from": 7,
               "to": 23
             },
@@ -3100,7 +3100,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -3129,7 +3129,7 @@
             "kind": "pr_opened",
             "text": "Opened pull request #612.",
             "change": {
-              "url": "https://github.com/infinitary-labs/infinitary/pull/612",
+              "url": "https://github.com/tedsimonian/heygm/pull/612",
               "from": 7,
               "to": 23
             },
@@ -3314,13 +3314,13 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
           "prNumber": 612,
-          "prUrl": "https://github.com/infinitary-labs/infinitary/pull/612",
+          "prUrl": "https://github.com/tedsimonian/heygm/pull/612",
           "headSha": "c0ffee1",
           "ci": "red",
           "ciStartedAt": 1793290200000,
@@ -3369,7 +3369,7 @@
             "kind": "pr_opened",
             "text": "Opened pull request #612.",
             "change": {
-              "url": "https://github.com/infinitary-labs/infinitary/pull/612",
+              "url": "https://github.com/tedsimonian/heygm/pull/612",
               "from": 7,
               "to": 23
             },
@@ -3488,7 +3488,7 @@
           "change": {
             "noun": "Pull request",
             "label": "#612",
-            "url": "https://github.com/infinitary-labs/infinitary/pull/612"
+            "url": "https://github.com/tedsimonian/heygm/pull/612"
           },
           "checks": {
             "dot": "failed",
@@ -3576,7 +3576,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -3641,7 +3641,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -3711,7 +3711,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -3782,7 +3782,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -3853,7 +3853,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -3921,7 +3921,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -3987,7 +3987,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -4061,7 +4061,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -4129,7 +4129,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -4200,7 +4200,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -4272,13 +4272,13 @@
         "model": "anthropic/claude-opus-5-5",
         "tier": "premium",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
           "prNumber": 612,
-          "prUrl": "https://github.com/infinitary-labs/infinitary/pull/612",
+          "prUrl": "https://github.com/tedsimonian/heygm/pull/612",
           "headSha": "c0ffee1",
           "checks": {
             "headSha": "c0ffee1",
@@ -4311,7 +4311,7 @@
             "kind": "pr_opened",
             "text": "Opened pull request #612.",
             "change": {
-              "url": "https://github.com/infinitary-labs/infinitary/pull/612",
+              "url": "https://github.com/tedsimonian/heygm/pull/612",
               "from": 7,
               "to": 23
             },
@@ -4429,7 +4429,7 @@
           "change": {
             "noun": "Pull request",
             "label": "#612",
-            "url": "https://github.com/infinitary-labs/infinitary/pull/612"
+            "url": "https://github.com/tedsimonian/heygm/pull/612"
           },
           "checks": {
             "dot": "idle",
@@ -4508,7 +4508,7 @@
         "model": null,
         "tier": null,
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -4537,7 +4537,7 @@
             "kind": "pr_opened",
             "text": "Opened pull request #612.",
             "change": {
-              "url": "https://github.com/infinitary-labs/infinitary/pull/612",
+              "url": "https://github.com/tedsimonian/heygm/pull/612",
               "from": 7,
               "to": 23
             },
@@ -4718,13 +4718,13 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
           "prNumber": 612,
-          "prUrl": "https://github.com/infinitary-labs/infinitary/pull/612",
+          "prUrl": "https://github.com/tedsimonian/heygm/pull/612",
           "headSha": "c0ffee1",
           "ci": "pending",
           "checks": {
@@ -4762,7 +4762,7 @@
           "change": {
             "noun": "Pull request",
             "label": "#612",
-            "url": "https://github.com/infinitary-labs/infinitary/pull/612"
+            "url": "https://github.com/tedsimonian/heygm/pull/612"
           },
           "checks": {
             "problem": "the host refused the read",
@@ -4812,13 +4812,13 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
           "prNumber": 612,
-          "prUrl": "https://github.com/infinitary-labs/infinitary/pull/612",
+          "prUrl": "https://github.com/tedsimonian/heygm/pull/612",
           "headSha": "c0ffee1",
           "ci": "merged",
           "reviewVerdict": "pass",
@@ -4849,7 +4849,7 @@
             "kind": "pr_opened",
             "text": "Opened pull request #612.",
             "change": {
-              "url": "https://github.com/infinitary-labs/infinitary/pull/612",
+              "url": "https://github.com/tedsimonian/heygm/pull/612",
               "from": 7,
               "to": 23
             },
@@ -5037,7 +5037,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -5102,13 +5102,13 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
           "prNumber": 612,
-          "prUrl": "https://github.com/infinitary-labs/infinitary/pull/612",
+          "prUrl": "https://github.com/tedsimonian/heygm/pull/612",
           "headSha": "c0ffee1",
           "reviewVerdict": "findings",
           "reviewRisk": "high"
@@ -5180,13 +5180,13 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
           "prNumber": 612,
-          "prUrl": "https://github.com/infinitary-labs/infinitary/pull/612",
+          "prUrl": "https://github.com/tedsimonian/heygm/pull/612",
           "headSha": "d00d1e2",
           "ci": "pending",
           "checks": {
@@ -5223,7 +5223,7 @@
           "change": {
             "noun": "Pull request",
             "label": "#612",
-            "url": "https://github.com/infinitary-labs/infinitary/pull/612"
+            "url": "https://github.com/tedsimonian/heygm/pull/612"
           },
           "checks": {
             "dot": "idle",
@@ -5276,13 +5276,13 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
           "prNumber": 612,
-          "prUrl": "https://github.com/infinitary-labs/infinitary/pull/612",
+          "prUrl": "https://github.com/tedsimonian/heygm/pull/612",
           "headSha": "c0ffee1",
           "ci": "pending",
           "checks": {
@@ -5324,7 +5324,7 @@
           "change": {
             "noun": "Pull request",
             "label": "#612",
-            "url": "https://github.com/infinitary-labs/infinitary/pull/612"
+            "url": "https://github.com/tedsimonian/heygm/pull/612"
           },
           "checks": {
             "dot": "running",
@@ -5377,13 +5377,13 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
           "prNumber": 612,
-          "prUrl": "https://github.com/infinitary-labs/infinitary/pull/612",
+          "prUrl": "https://github.com/tedsimonian/heygm/pull/612",
           "headSha": "c0ffee1",
           "ci": "green",
           "checks": {
@@ -5424,7 +5424,7 @@
           "change": {
             "noun": "Pull request",
             "label": "#612",
-            "url": "https://github.com/infinitary-labs/infinitary/pull/612"
+            "url": "https://github.com/tedsimonian/heygm/pull/612"
           },
           "checks": {
             "dot": "ok",
@@ -5477,13 +5477,13 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
           "prNumber": 612,
-          "prUrl": "https://github.com/infinitary-labs/infinitary/pull/612",
+          "prUrl": "https://github.com/tedsimonian/heygm/pull/612",
           "headSha": "c0ffee1",
           "ci": "pending",
           "checks": {
@@ -5525,7 +5525,7 @@
           "change": {
             "noun": "Pull request",
             "label": "#612",
-            "url": "https://github.com/infinitary-labs/infinitary/pull/612"
+            "url": "https://github.com/tedsimonian/heygm/pull/612"
           },
           "checks": {
             "dot": "warn",
@@ -5578,13 +5578,13 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
           "prNumber": 612,
-          "prUrl": "https://github.com/infinitary-labs/infinitary/pull/612",
+          "prUrl": "https://github.com/tedsimonian/heygm/pull/612",
           "headSha": "c0ffee1",
           "ci": "green",
           "checks": {
@@ -5626,7 +5626,7 @@
           "change": {
             "noun": "Pull request",
             "label": "#612",
-            "url": "https://github.com/infinitary-labs/infinitary/pull/612"
+            "url": "https://github.com/tedsimonian/heygm/pull/612"
           },
           "checks": {
             "dot": "ok",
@@ -5679,13 +5679,13 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
           "prNumber": 612,
-          "prUrl": "https://github.com/infinitary-labs/infinitary/pull/612",
+          "prUrl": "https://github.com/tedsimonian/heygm/pull/612",
           "headSha": "c0ffee1",
           "ci": "pending",
           "ciStartedAt": 1793282400000,
@@ -5701,7 +5701,7 @@
                 "state": "success"
               },
               {
-                "name": "infinitary/queue",
+                "name": "heygm/queue",
                 "state": "pending"
               }
             ],
@@ -5731,7 +5731,7 @@
           "change": {
             "noun": "Pull request",
             "label": "#612",
-            "url": "https://github.com/infinitary-labs/infinitary/pull/612"
+            "url": "https://github.com/tedsimonian/heygm/pull/612"
           },
           "checks": {
             "dot": "idle",
@@ -5784,13 +5784,13 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
           "prNumber": 612,
-          "prUrl": "https://github.com/infinitary-labs/infinitary/pull/612",
+          "prUrl": "https://github.com/tedsimonian/heygm/pull/612",
           "headSha": "c0ffee1",
           "ci": "pending",
           "ciStartedAt": 1793293080000,
@@ -5823,7 +5823,7 @@
           "change": {
             "noun": "Pull request",
             "label": "#612",
-            "url": "https://github.com/infinitary-labs/infinitary/pull/612"
+            "url": "https://github.com/tedsimonian/heygm/pull/612"
           },
           "checks": {
             "dot": "running",
@@ -5880,13 +5880,13 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
           "prNumber": 612,
-          "prUrl": "https://github.com/infinitary-labs/infinitary/pull/612",
+          "prUrl": "https://github.com/tedsimonian/heygm/pull/612",
           "headSha": "c0ffee1",
           "ci": "pending",
           "ciStartedAt": 1793293080000,
@@ -5925,7 +5925,7 @@
           "change": {
             "noun": "Pull request",
             "label": "#612",
-            "url": "https://github.com/infinitary-labs/infinitary/pull/612"
+            "url": "https://github.com/tedsimonian/heygm/pull/612"
           },
           "checks": {
             "dot": "running",
@@ -5982,13 +5982,13 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
           "prNumber": 612,
-          "prUrl": "https://github.com/infinitary-labs/infinitary/pull/612",
+          "prUrl": "https://github.com/tedsimonian/heygm/pull/612",
           "headSha": "c0ffee1",
           "ci": "green",
           "checks": {
@@ -6030,7 +6030,7 @@
           "change": {
             "noun": "Pull request",
             "label": "#612",
-            "url": "https://github.com/infinitary-labs/infinitary/pull/612"
+            "url": "https://github.com/tedsimonian/heygm/pull/612"
           },
           "checks": {
             "dot": "ok",
@@ -6083,7 +6083,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
@@ -6167,13 +6167,13 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
           "prNumber": 612,
-          "prUrl": "https://github.com/infinitary-labs/infinitary/pull/612",
+          "prUrl": "https://github.com/tedsimonian/heygm/pull/612",
           "headSha": "c0ffee1",
           "ci": "green",
           "ciStartedAt": 1793282100000,
@@ -6202,7 +6202,7 @@
           "change": {
             "noun": "Pull request",
             "label": "#612",
-            "url": "https://github.com/infinitary-labs/infinitary/pull/612"
+            "url": "https://github.com/tedsimonian/heygm/pull/612"
           },
           "checks": {
             "dot": "ok",
@@ -6260,7 +6260,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
@@ -6350,7 +6350,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
@@ -6441,13 +6441,13 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
           "prNumber": 612,
-          "prUrl": "https://github.com/infinitary-labs/infinitary/pull/612",
+          "prUrl": "https://github.com/tedsimonian/heygm/pull/612",
           "headSha": "c0ffee1",
           "ci": "green",
           "reviewVerdict": "blocked"
@@ -6475,7 +6475,7 @@
           "change": {
             "noun": "Pull request",
             "label": "#612",
-            "url": "https://github.com/infinitary-labs/infinitary/pull/612"
+            "url": "https://github.com/tedsimonian/heygm/pull/612"
           },
           "checks": {
             "dot": "ok",
@@ -6531,7 +6531,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -6619,7 +6619,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -6797,7 +6797,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -6826,7 +6826,7 @@
             "kind": "pr_opened",
             "text": "Opened pull request #612.",
             "change": {
-              "url": "https://github.com/infinitary-labs/infinitary/pull/612",
+              "url": "https://github.com/tedsimonian/heygm/pull/612",
               "from": 7,
               "to": 23
             },
@@ -7220,7 +7220,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -7249,7 +7249,7 @@
             "kind": "pr_opened",
             "text": "Opened pull request #612.",
             "change": {
-              "url": "https://github.com/infinitary-labs/infinitary/pull/612",
+              "url": "https://github.com/tedsimonian/heygm/pull/612",
               "from": 7,
               "to": 23
             },
@@ -7716,7 +7716,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -7745,7 +7745,7 @@
             "kind": "pr_opened",
             "text": "Opened pull request #612.",
             "change": {
-              "url": "https://github.com/infinitary-labs/infinitary/pull/612",
+              "url": "https://github.com/tedsimonian/heygm/pull/612",
               "from": 7,
               "to": 23
             },
@@ -8013,7 +8013,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -8042,7 +8042,7 @@
             "kind": "pr_opened",
             "text": "Opened pull request #612.",
             "change": {
-              "url": "https://github.com/infinitary-labs/infinitary/pull/612",
+              "url": "https://github.com/tedsimonian/heygm/pull/612",
               "from": 7,
               "to": 23
             },
@@ -8193,7 +8193,7 @@
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
-          "name": "infinitary",
+          "name": "heygm",
           "branch": "fm/task-1887"
         },
         "delivery": null,
@@ -8222,7 +8222,7 @@
             "kind": "pr_opened",
             "text": "Opened pull request #612.",
             "change": {
-              "url": "https://github.com/infinitary-labs/infinitary/pull/612",
+              "url": "https://github.com/tedsimonian/heygm/pull/612",
               "from": 7,
               "to": 23
             },

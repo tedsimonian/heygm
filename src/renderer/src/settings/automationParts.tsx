@@ -78,11 +78,11 @@ export function useListenable(): Listenable[] {
   useEffect(() => {
     let live = true;
     if (!waits)
-      window.infinitary.integrations
+      window.heygm.integrations
         .list()
         .then((next) => live && setView(next))
         .catch(() => {});
-    const off = window.infinitary.integrations.onChange((next) => setView(next));
+    const off = window.heygm.integrations.onChange((next) => setView(next));
     return () => {
       live = false;
       off();

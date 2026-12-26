@@ -19,7 +19,7 @@ export function micSettingsUrl(platform: string = hostPlatform()): string {
  * asking (docs/composer.md, "Voice"); Windows answers from its Privacy &
  * security switches, which it never asks a person about for a desktop app.
  * A development or e2e run stands in for the system's answer with
- * INFINITARY_MIC_ACCESS, read on every call so a test can change it the way
+ * HEYGM_MIC_ACCESS, read on every call so a test can change it the way
  * a person changes System Settings.
  */
 export function micAccess(): MicAccess {

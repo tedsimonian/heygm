@@ -12,7 +12,7 @@ const EVERY_MS = 50;
 const WHAT = "none in reach";
 
 // Where the command process keeps its load clock (`startCommandLoadClock`), which `budgetTimer` reads.
-const COMMAND_CLOCK = Symbol.for("infinitary.loadClock");
+const COMMAND_CLOCK = Symbol.for("heygm.loadClock");
 const scope = globalThis as { [COMMAND_CLOCK]?: LoadClock };
 
 afterEach(() => {

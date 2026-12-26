@@ -117,7 +117,7 @@ The exact subject belongs to the unit tests that compose it (`panelInstructions.
 ## Scripted first mate turns
 
 The served frame carries each segment's kind, origin and body, never a card choice's typed facts, so the mock never recovers a choice from its words.
-A spec that needs the first mate to answer a known input scripts it ahead: it reads the card and its action off `window.infinitary.cards.list()`, renders the expected segment with `captainCardChoice` (the product's own `renderWake` and `frameServedInput`, `tests/e2e/providerRequest.ts`), and registers it with the calls to answer with (`scriptFirstmateTurn`).
+A spec that needs the first mate to answer a known input scripts it ahead: it reads the card and its action off `window.heygm.cards.list()`, renders the expected segment with `captainCardChoice` (the product's own `renderWake` and `frameServedInput`, `tests/e2e/providerRequest.ts`), and registers it with the calls to answer with (`scriptFirstmateTurn`).
 The mock decodes each request's newest served input in every dialect it serves (`latestServedTurn`: chat completions, Anthropic messages, Responses input) and answers only a segment equal in kind, origin and body.
 History, a same-titled card on another task, and a wake that carries the captain's words never match.
 The outcome is the spec's checkpoint (`armed`, `answered`, `closed`), and a miss prints the inputs the first mate was served instead.
@@ -215,7 +215,7 @@ So `focusOn(target)` and `pressKey(target, key)` (`tests/e2e/windowKeys.ts`) foc
 Playwright's keyboard reaches a frame through Chromium's debugger, which answers a key only once the frame it went to has handled it, and a frame removed first never answers.
 A key whose command takes its own frame away, as Settings takes the cards (the side panels' frames stay, folded away behind it), therefore goes through `pressKeyTakingFrame(target, key)`: the key goes down, and comes up only once the frame is gone.
 A `pressKey` there releases the key at once, and a release still on its way when the frame goes leaves the press waiting until the test times out (`tests/e2e/not-typing-keys.spec.ts`).
-A key whose command ends the app, as Try again on the screen shown when Infinitary could not start does, goes through `pressKeyEndingApp(app, target, key)`: the app can quit before the release reaches its window, which fails a plain press with "has been closed", so the helper lets only that failure pass and returns once the app's process ended (`tests/e2e/reset-screens.spec.ts`).
+A key whose command ends the app, as Try again on the screen shown when HeyGM could not start does, goes through `pressKeyEndingApp(app, target, key)`: the app can quit before the release reaches its window, which fails a plain press with "has been closed", so the helper lets only that failure pass and returns once the app's process ended (`tests/e2e/reset-screens.spec.ts`).
 For a pointer activation dispatched inside a hidden frame, `focusOn(target, { focusVisible: false, preventScroll: true })` preserves pointer modality without revealing the target; the journey then dispatches its in-frame click.
 Hover alone does not change Chromium's focus-visible modality, so scripted default focus is not evidence of pointer focus.
 A `fill` moves focus the same way, so a window key a journey presses after filling a field inside a frame (`pressWindowKey`) waits on `focusOn(field)` first: a key that reaches the window before it hears focus moved finds the window's focus where it was before, and command search opened then gives focus back there (INF-1132).
@@ -242,7 +242,7 @@ A journey whose subject is someone else's write says so with `// e2e-writer-ok: 
 Such a write takes the write lock before it reads, as `seedDelivery` (`tests/helpers/taskDelivery.ts`) does with `BEGIN IMMEDIATE`.
 A transaction that reads first and then writes is refused at once, with no busy wait, whenever the running app holds the write lock at that moment.
 The check-refresh journey lost an alpha run to "database is locked" that way.
-`closeOpenCards` (`tests/e2e/stack.ts`) puts the stack away through the core's shared leave call, `window.infinitary.cards.close`, and waits for the stage to agree, instead of pressing the minus on a drawing that may be leaving: the window's drawing always lags the core's state by a push, and a cleanup that reads the drawing fails whenever the card leaves between its read and its press.
+`closeOpenCards` (`tests/e2e/stack.ts`) puts the stack away through the core's shared leave call, `window.heygm.cards.close`, and waits for the stage to agree, instead of pressing the minus on a drawing that may be leaving: the window's drawing always lags the core's state by a push, and a cleanup that reads the drawing fails whenever the card leaves between its read and its press.
 
 ## A probe in the main process
 
@@ -260,7 +260,7 @@ The upgrade to an Electron whose V8 is 15.2 or later removes that hunk.
 The inspector also runs a probe inside the async context of the JavaScript it interrupted.
 A probe that arrives while the first mate's computer answers a paired window's request gets that request's `AsyncLocalStorage` stores, so `askingWindow()` names that window, and a read of the Secrets view returns that window's question and status line (INF-14054).
 `onTurn` alone does not prevent this, since the turn it schedules gets the same context.
-So the same wrapper runs each call in the context a test entry installed under `Symbol.for("infinitary.probeContext")`, where one did.
+So the same wrapper runs each call in the context a test entry installed under `Symbol.for("heygm.probeContext")`, where one did.
 `launchSecrets`'s entry installs an `AsyncLocalStorage.snapshot()` taken before the app answers any request, so each of its probes reads as that computer's own window.
 `tests/e2e/main-process-answers.spec.ts` keeps the main process inside a store of its own and expects none of forty reads in a `launchSecrets` app to see it.
 A journey launched with the app's own entry has no such context, and its probes run in whatever they interrupt.
@@ -306,13 +306,13 @@ Every wait deadline reads it through `patches/playwright@1.62.1.patch` and `patc
 Each wait also ends by its wall cap, 20 times its budget and at most 10 minutes (`waitCap`), so a wait whose work never comes still fails, by its own message, long before the whole check's limit.
 The cap only lengthens a wait: a budget longer than 10 minutes, such as a phone part's deadline, ends at its own length on the wall clock, never at 10 minutes.
 A journey's own failure timer in the test process goes through `budgetTimer`, as the app's quit grace in `launch.ts` and the microphone probe do; a poll interval, a deliberate pause or a product deadline stays a plain timer.
-A graded run (`INFINITARY_PERF_BUDGETS=1`) starts no clock, and every wait keeps its budget on the wall clock; so do the runner's own process and its whole-run limit.
+A graded run (`HEYGM_PERF_BUDGETS=1`) starts no clock, and every wait keeps its budget on the wall clock; so do the runner's own process and its whole-run limit.
 Test durations, traces and reports keep the wall clock either way.
 The runner's timeout slots accumulate wall elapsed time separately from their load elapsed time, so durations exposed to hooks and reports, and consumed by `scripts/journey-budget.ts` for journey placement, include time spent frozen without spending the timeout budget.
 `tests/load-clock.test.ts` runs the real runner over a fixture and freezes its whole process group: a writer frozen 7 s past its 5 s budget still passes, a frozen after-hook writer also passes, both durations include the freeze, a missing file fails at its budget on a quiet run and by the cap under a frozen runner, and a graded run fails the frozen writer at its budget.
 
 Unit tests run their limits and waits on the same clock and cap, through a clock of their own in each vitest worker (`docs/test-cohorts.md`, "Budgets").
-The native phone gate mirrors the clock and cap in `PhoneLoadClock/PhoneWaitDeadline.swift`, read by `InfinitaryUITests/PhoneWaits.swift` and the app-hosted display samples, and explicitly starts the Node clock for its own failure timers (`docs/ios.md`, "Disposable verification").
+The native phone gate mirrors the clock and cap in `PhoneLoadClock/PhoneWaitDeadline.swift`, read by `HeyGMUITests/PhoneWaits.swift` and the app-hosted display samples, and explicitly starts the Node clock for its own failure timers (`docs/ios.md`, "Disposable verification").
 Native predicate reads happen directly, so a short polling interval cannot time out before evaluating the predicate.
 
 ## A crashed page
@@ -371,7 +371,7 @@ A session runs turns when it names a session (`--session-id=`, `--resume=`) or a
   Windows keeps the existing forwarding wrapper.
   `tests/mockClaudeClient.test.ts` checks arguments, stdin, exit status, literal quoted paths, boxed credentials and the unchanged process identity through the executable interface.
 - **One script, two dialects.**
-  The mock provider serves a scripted call under `mcp__infinitary__<name>` when the request declares the tool that way, so one marker drives a Pi turn and a Claude turn.
+  The mock provider serves a scripted call under `mcp__heygm__<name>` when the request declares the tool that way, so one marker drives a Pi turn and a Claude turn.
   A scripted `bash` goes out as the client's own `Bash` where the request declares that tool.
   The client returns tool results as `tool_result` blocks in a user message, often beside a `<system-reminder>` note of its own; the mock reads such a message as a step of the running turn, so a script that counts its steps (`sinceLastUser`) drives both backends.
   `settle-effects.spec.ts` runs the kept-merge journey this way on a Pi crewmate and on a Claude one.
@@ -409,7 +409,7 @@ Loaded then, the compile froze the test's clock for seconds inside a timed wait 
 
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
-- E2E runs are hermetic and windowless: `tests/e2e/launch.ts` gives each app a throwaway userData and HOME (`INFINITARY_USER_DATA_DIR` keeps the window hidden - captain directive; `INFINITARY_HIDE_WINDOW=1` does the same for an unpackaged launch without one) and passes that same directory as `--user-data-dir`.
+- E2E runs are hermetic and windowless: `tests/e2e/launch.ts` gives each app a throwaway userData and HOME (`HEYGM_USER_DATA_DIR` keeps the window hidden - captain directive; `HEYGM_HIDE_WINDOW=1` does the same for an unpackaged launch without one) and passes that same directory as `--user-data-dir`.
   Playwright's electron loader calls `app.whenReady()` before the main script's `setPath`, so without the switch every parallel electron shares `~/Library/Application Support/Electron` and a peer can SIGTERM a process that has not opened its singleton socket yet (verify run 35928921757, `first-launch.spec.ts`).
   Those temp dirs are removed when the Playwright worker exits (`close()` keeps them: a relaunch reads the same userData after quit).
   `close()` asks the app to quit and waits for its process to end; the quit itself takes milliseconds, and the rest is Chromium's own shutdown, which a loaded Mac can stretch to seconds (`docs/architecture.md`, the sharp edges).
@@ -421,21 +421,21 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   An app never outlives the worker that launched it: Playwright stops a worker's apps from the worker's own exit handlers, which a killed worker never runs, and a cancelled CI job's runner kills a job's processes one by one from a list it took first, so an app launched meanwhile would run on with no parent.
   So `launchApp` names each app's user-data folder to a watcher process beside the worker (`tests/e2e/workerApps.ts`) before the app starts, and once the worker has exited, however it ended, the watcher stops every process still running with one of those folders.
   The watcher works in the root folder, never the worker's, because a unit file that launches from inside a scratch folder would leave it holding that folder at the run's leftover scan (`docs/testing.md`).
-  Fake media devices (no macOS mic prompt) with `INFINITARY_MIC_ACCESS=granted` standing in for macOS's microphone answer (a spec names another in `env`), a mock OpenAI-compatible provider (`tests/e2e/mockProvider.ts`) wired through app-scoped `models.json` (`tests/e2e/mockModels.ts`), and faked voice-model readiness (opt out with `voiceModelReady: false`).
-  The fake flag does not put the Whisper weights on disk, and every launch forks a stand-in voice helper in place of the app's own (`tests/e2e/voiceHelperStandIn.ts`, through `INFINITARY_VOICE_HELPER_ENTRY`).
+  Fake media devices (no macOS mic prompt) with `HEYGM_MIC_ACCESS=granted` standing in for macOS's microphone answer (a spec names another in `env`), a mock OpenAI-compatible provider (`tests/e2e/mockProvider.ts`) wired through app-scoped `models.json` (`tests/e2e/mockModels.ts`), and faked voice-model readiness (opt out with `voiceModelReady: false`).
+  The fake flag does not put the Whisper weights on disk, and every launch forks a stand-in voice helper in place of the app's own (`tests/e2e/voiceHelperStandIn.ts`, through `HEYGM_VOICE_HELPER_ENTRY`).
   It answers no words for a recording that arrives as PCM, as the app's helper does without its weights; a spec that needs words passes `voiceTranscript`.
-  `INFINITARY_GRAPHICS_CARD=present` stands in a graphics card for speech, which the hosted Linux runner lacks, and the stand-in helper lists WebGPU when asked what its speech library can do, as the library's builds for Apple silicon and Linux x64 do (`docs/architecture.md` section 8, "Where speech runs").
+  `HEYGM_GRAPHICS_CARD=present` stands in a graphics card for speech, which the hosted Linux runner lacks, and the stand-in helper lists WebGPU when asked what its speech library can do, as the library's builds for Apple silicon and Linux x64 do (`docs/architecture.md` section 8, "Where speech runs").
   Together they put speech in the helper on every computer the suite runs on, so dictation is offered under a virtual screen on Linux arm64 too, whose library lists no graphics provider and would leave the answer to the window's own adapter.
   A spec names `absent` in `env` to see dictation hide, and a check with the real model on disk passes `useAppVoiceHelper` to run the app's own helper on this computer's library (`voice-freeze.check`).
   A voice journey presses the dictation key and reads its words through `tests/e2e/dictation.ts`: right ⌥ on a Mac and right Ctrl on Linux, from `desktopConventions`.
-  `INFINITARY_MEMORY_PRESSURE=normal` stands in macOS's memory pressure level, so a loaded Mac running the suite never wakes a journey's first mate about its own memory, which with no signed-in model puts up a sign-in card the journey never asked for (INF-2108); a spec names another level in `env`.
+  `HEYGM_MEMORY_PRESSURE=normal` stands in macOS's memory pressure level, so a loaded Mac running the suite never wakes a journey's first mate about its own memory, which with no signed-in model puts up a sign-in card the journey never asked for (INF-2108); a spec names another level in `env`.
   The journey runner's setup (`tests/e2e/globalSetup.ts`) names it too for a work computer's helper a spec runs in its own process, so that helper's resources are stand-ins as well: it starts no crew groups, which on a Linux runner would set the runner's own crew slice (`startCrewWatch`, `tests/e2e-worker-crew-groups.test.ts`).
-  `INFINITARY_DISK_FREE_GIB=200` stands in every disk's free space, in the launched app and, through `tests/e2e/globalSetup.ts`, in a work computer's helper a spec runs in its own process, so a nearly full computer running the suite never puts a Disk low line among the Activity lines a journey counts, nor wakes its first mate about the disk; a spec names another amount in `env`.
-  `INFINITARY_COMPUTER_SIZE=16gb/8` stands in the computer's memory and processors, so every runner runs the four task browsers a 16 GB computer does, where a small runner's own size would allow one or two (`docs/task-browser.md`, "What a crewmate has"); a spec names another size in `env`.
-  Quota fixtures ride `INFINITARY_QUOTA_FIXTURE_DIR`.
-  A seeded Grok API key's allowance read goes to a local port nothing listens on (`INFINITARY_GROK_KEY_URL`), never to xAI; a spec that serves that read names its own stub in `env` (`quota-live-sensor.spec.ts`, `docs/quota.md`).
-  So does a seeded Kimi Code or Grok subscription sign-in's (`INFINITARY_GROK_USAGE_URL`,
-  `INFINITARY_KIMI_USAGE_URL`),
+  `HEYGM_DISK_FREE_GIB=200` stands in every disk's free space, in the launched app and, through `tests/e2e/globalSetup.ts`, in a work computer's helper a spec runs in its own process, so a nearly full computer running the suite never puts a Disk low line among the Activity lines a journey counts, nor wakes its first mate about the disk; a spec names another amount in `env`.
+  `HEYGM_COMPUTER_SIZE=16gb/8` stands in the computer's memory and processors, so every runner runs the four task browsers a 16 GB computer does, where a small runner's own size would allow one or two (`docs/task-browser.md`, "What a crewmate has"); a spec names another size in `env`.
+  Quota fixtures ride `HEYGM_QUOTA_FIXTURE_DIR`.
+  A seeded Grok API key's allowance read goes to a local port nothing listens on (`HEYGM_GROK_KEY_URL`), never to xAI; a spec that serves that read names its own stub in `env` (`quota-live-sensor.spec.ts`, `docs/quota.md`).
+  So does a seeded Kimi Code or Grok subscription sign-in's (`HEYGM_GROK_USAGE_URL`,
+  `HEYGM_KIMI_USAGE_URL`),
   never to Grok or Kimi with a made-up token;
   `quota-live-sensor.spec.ts` names its own stubs for Grok's and Kimi's.
   Every other address a run could reach is closed by one owner,
@@ -456,12 +456,12 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   A live lane (`LIVE_LANES` in `closedRun.ts`) opts out by its own switch; a spec that serves an answer names that setting in `env`, which wins.
   `tests/helpers/closedRun.test.ts` fails on a `StandIns` key with no closed value.
   A spec that serves a turn points the provider at its stand-in in `modelsJson`, or in a helper's `pi-base/models.json`, and that address wins.
-  An OpenCode Go key's allowance read goes to that same unused port (`INFINITARY_OPENCODE_GO_USAGE_URL`), never to OpenCode; `opencode-go.spec.ts` names its own stub.
-  A seeded Copilot sign-in's allowance read goes there too (`INFINITARY_COPILOT_USAGE_URL`), never to GitHub with a made-up token; `quota-live-sensor.spec.ts` and `copilot-sign-in.spec.ts` serve it from the stand-in in `tests/e2e/copilotAllowance.ts`, and `computer-keys.spec.ts` names its own.
-  A seeded Claude login's allowance read goes there too (`INFINITARY_CLAUDE_USAGE_URL`), never to Anthropic with a made-up token; `quota-live-sensor.spec.ts` and `claude-seat-cutoff.spec.ts` name their own stubs.
-  Each home's connection stays on loopback at a port kept per userData (`INFINITARY_CONNECTION_LOOPBACK_PORT`, `docs/devices.md`), so a relaunched home is where its devices left it, and no test listens on the Mac's own network or on the port a real app holds.
+  An OpenCode Go key's allowance read goes to that same unused port (`HEYGM_OPENCODE_GO_USAGE_URL`), never to OpenCode; `opencode-go.spec.ts` names its own stub.
+  A seeded Copilot sign-in's allowance read goes there too (`HEYGM_COPILOT_USAGE_URL`), never to GitHub with a made-up token; `quota-live-sensor.spec.ts` and `copilot-sign-in.spec.ts` serve it from the stand-in in `tests/e2e/copilotAllowance.ts`, and `computer-keys.spec.ts` names its own.
+  A seeded Claude login's allowance read goes there too (`HEYGM_CLAUDE_USAGE_URL`), never to Anthropic with a made-up token; `quota-live-sensor.spec.ts` and `claude-seat-cutoff.spec.ts` name their own stubs.
+  Each home's connection stays on loopback at a port kept per userData (`HEYGM_CONNECTION_LOOPBACK_PORT`, `docs/devices.md`), so a relaunched home is where its devices left it, and no test listens on the Mac's own network or on the port a real app holds.
   The port comes from `claimedPort` (`tests/helpers/claimedPort.ts`): it lies below every ephemeral range, so the system never hands it to a listener that asks for port 0, and the worker holds a claim on it until it exits, so no other worker or run on the computer hands it out.
   A launched home never takes a port that a port-0 listener found and closed again: that port can go to any other port-0 listener in the run, and a probe would then read that listener as the home.
   `connectionPort` on the launched app names that port, so a probe of whether a home listens dials that home and no other process.
-  Claude credentials seed into each account's own folder in that HOME, `.claude-infinitary-<id>`, with the record naming it in the account's vault directory (`claudeOwnFolderHome`, `claudeOwnFolderLogins`); that HOME's `.claude` holds a login (`signedInClaudeHome`) only for a computer that runs work, which signs in there, or a journey about the Terminal's login, which then expects the card asking that account to sign in once more.
+  Claude credentials seed into each account's own folder in that HOME, `.claude-heygm-<id>`, with the record naming it in the account's vault directory (`claudeOwnFolderHome`, `claudeOwnFolderLogins`); that HOME's `.claude` holds a login (`signedInClaudeHome`) only for a computer that runs work, which signs in there, or a journey about the Terminal's login, which then expects the card asking that account to sign in once more.
   Context/fixture maintenance and the shared request decoder: `docs/e2e-contracts.md`; current snapshots must never be unioned with conversation history.

@@ -174,17 +174,17 @@ describe("a computer signed out of one of its own subscriptions", () => {
       english(feedLineFrom({ ...signedOut, provider: "Claude", login: "signed-out" })),
     ).toEqual({
       kind: "info",
-      text: "Infinitary signed Mac mini out of the Claude login it made.",
+      text: "HeyGM signed Mac mini out of the Claude login it made.",
     });
     expect(english(feedLineFrom({ ...signedOut, provider: "Claude", login: "kept" }))).toEqual({
       kind: "info",
-      text: "Infinitary stopped using Mac mini's Claude login. It stays, since Infinitary did not make it.",
+      text: "HeyGM stopped using Mac mini's Claude login. It stays, since HeyGM did not make it.",
     });
     expect(
       english(feedLineFrom({ ...signedOut, provider: "Claude", login: "not-signed-out" })),
     ).toEqual({
       kind: "warn",
-      text: "Infinitary stopped using Mac mini's Claude login, but could not sign it out.",
+      text: "HeyGM stopped using Mac mini's Claude login, but could not sign it out.",
     });
   });
 });

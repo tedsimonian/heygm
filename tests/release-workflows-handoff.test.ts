@@ -46,8 +46,8 @@ vi.setConfig({ testTimeout: 10_000 });
 /** The signing job's handoff to the upload and publication jobs (release.yml). */
 
 describe("the signed channel workflow", () => {
-  const release = loadYamlFile(".github/workflows/release.yml") as Workflow;
-  const verify = loadYamlFile(".github/workflows/verify.yml") as Workflow;
+  const release = loadYamlFile(".github/upstream-workflows/release.yml") as Workflow;
+  const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as Workflow;
   const { jobOf, signingSteps, uploadSteps, publishSteps, steps, step } = signedChannel(
     release,
     verify,
@@ -387,7 +387,7 @@ describe("the signed channel workflow", () => {
    * the publication job's step accepts them or refuses before any effect.
    * Readings from release run 40651382197, alpha 0.6.1-alpha.30, whose
    * Linux files the release's own renderer lays out on the publication side;
-   * the personal team 9T2J7MNUP9 signed it.
+   * the personal team TEAMID0001 signed it.
    * Where a case reads or writes the record, the release's own steps run
    * against a stand-in `gh` keeping it in a scratch folder.
    */
@@ -403,17 +403,17 @@ describe("the signed channel workflow", () => {
       source_commit: source,
       version,
       tag_name: `v${version}`,
-      zip_name: `Infinitary-${version}-universal.zip`,
+      zip_name: `HeyGM-${version}-universal.zip`,
       old_cask: "true",
       prerelease: "true",
-      public_tag: `infinitary-alpha-v${version}`,
+      public_tag: `heygm-alpha-v${version}`,
       old_public_tag: `firstmate-3000-alpha-v${version}`,
-      cask_token: "infinitary@alpha",
-      ...signingOutputs("9T2J7MNUP9"),
+      cask_token: "heygm@alpha",
+      ...signingOutputs("TEAMID0001"),
       ...overrides,
     });
     // The repository the run records in, as GITHUB_REPOSITORY names it.
-    const recordRepository = "infinitary-labs/infinitary";
+    const recordRepository = "tedsimonian/heygm";
     // Stand-in keys: the disposable storage accepts only these.
     const secrets = {
       GITHUB_TOKEN: "stand-in",
@@ -449,7 +449,7 @@ describe("the signed channel workflow", () => {
       record?: ReturnType<typeof standInGh>;
     }) => {
       const { dryRun = false, direct = true, adopted = false, attempt = "1", record } = options;
-      const temp = scratchDir("infinitary-handoff-signing-");
+      const temp = scratchDir("heygm-handoff-signing-");
       const resolve = resolveOutputs({ dry_run: String(dryRun) });
       const env = jobEnv("release", resolve);
       mkdirSync(join(temp, "dist"));
@@ -535,7 +535,7 @@ describe("the signed channel workflow", () => {
         update?: { result: string; outputs?: Record<string, string> };
       } = {},
     ) => {
-      const temp = scratchDir("infinitary-handoff-publication-");
+      const temp = scratchDir("heygm-handoff-publication-");
       const download = join(temp, "handoff-download");
       // Each artifact in a folder of its own name, as one fetch of several ids leaves them.
       const arrived = join(temp, "checked-files");
@@ -617,7 +617,7 @@ describe("the signed channel workflow", () => {
       const resolve = resolveOutputs();
       const env = jobEnv("release", resolve);
       const background = (verifyStatus: number) => {
-        const temp = scratchDir("infinitary-handoff-dmg-");
+        const temp = scratchDir("heygm-handoff-dmg-");
         const work = join(temp, "source");
         const bin = join(temp, "bin");
         mkdirSync(join(work, "scripts"), { recursive: true });
@@ -707,19 +707,19 @@ describe("the signed channel workflow", () => {
       [
         "an altered zip",
         (dir: string) =>
-          writeFileSync(join(dir, "zip", `Infinitary-${version}-universal.zip`), "altered"),
-        /zip\/Infinitary-.* is not the file the signing job checked/,
+          writeFileSync(join(dir, "zip", `HeyGM-${version}-universal.zip`), "altered"),
+        /zip\/HeyGM-.* is not the file the signing job checked/,
       ],
       [
         "an altered image",
         (dir: string) =>
-          writeFileSync(join(dir, "dmg", `Infinitary-${version}-mac-universal.dmg`), "altered"),
+          writeFileSync(join(dir, "dmg", `HeyGM-${version}-mac-universal.dmg`), "altered"),
         /dmg\/.* is not the file/,
       ],
       [
         "a missing image",
-        (dir: string) => rmSync(join(dir, "dmg", `Infinitary-${version}-mac-universal.dmg`)),
-        /missing \["dmg\/Infinitary-.*-mac-universal\.dmg"\]/,
+        (dir: string) => rmSync(join(dir, "dmg", `HeyGM-${version}-mac-universal.dmg`)),
+        /missing \["dmg\/HeyGM-.*-mac-universal\.dmg"\]/,
       ],
       [
         "an extra file",
@@ -748,7 +748,7 @@ describe("the signed channel workflow", () => {
         consume(produced, {
           resolve: resolveOutputs({
             version: "0.6.1-alpha.31",
-            zip_name: "Infinitary-0.6.1-alpha.31-universal.zip",
+            zip_name: "HeyGM-0.6.1-alpha.31-universal.zip",
           }),
         }),
         /its version is "0\.6\.1-alpha\.30"/,
@@ -911,27 +911,27 @@ describe("the signed channel workflow", () => {
         ),
       );
     const tag = `v${version}`;
-    const zipName = `Infinitary-${version}-universal.zip`;
-    const dmgName = `Infinitary-${version}-mac-universal.dmg`;
-    const tapTag = `infinitary-alpha-v${version}`;
+    const zipName = `HeyGM-${version}-universal.zip`;
+    const dmgName = `HeyGM-${version}-mac-universal.dmg`;
+    const tapTag = `heygm-alpha-v${version}`;
     const oldTapTag = `firstmate-3000-alpha-v${version}`;
     const tapRepository = release.env.TAP_REPO ?? "";
     const oldTapRepository = release.env.OLD_TAP_REPO ?? "";
-    const deb = `infinitary-${version}-linux-amd64.deb`;
+    const deb = `heygm-${version}-linux-amd64.deb`;
     // INF-5230's piece 1: the Windows installer the alpha's Windows check built and tested.
-    const windowsName = `Infinitary-${version}-windows-x64-setup.exe`;
-    const windowsZipName = `Infinitary-${version}-windows-x64.zip`;
+    const windowsName = `HeyGM-${version}-windows-x64-setup.exe`;
+    const windowsZipName = `HeyGM-${version}-windows-x64.zip`;
     const windowsBytes = Buffer.concat([bytes, Buffer.from("windows")]);
     const windowsZipBytes = Buffer.concat([bytes, Buffer.from("windows-zip")]);
     const linuxPackagesX64 = [
       deb,
-      `infinitary-${version}-linux-x86_64.rpm`,
-      `infinitary-${version}-linux-x86_64.AppImage`,
+      `heygm-${version}-linux-x86_64.rpm`,
+      `heygm-${version}-linux-x86_64.AppImage`,
     ];
     const linuxPackagesArm64 = [
-      `infinitary-${version}-linux-arm64.deb`,
-      `infinitary-${version}-linux-aarch64.rpm`,
-      `infinitary-${version}-linux-arm64.AppImage`,
+      `heygm-${version}-linux-arm64.deb`,
+      `heygm-${version}-linux-aarch64.rpm`,
+      `heygm-${version}-linux-arm64.AppImage`,
     ];
     const linuxPackages = [...linuxPackagesX64, ...linuxPackagesArm64];
     const shaOf = (bytes: Buffer | string) => createHash("sha256").update(bytes).digest("hex");
@@ -1022,7 +1022,7 @@ describe("the signed channel workflow", () => {
       const consumed = consume(produced);
       const listed = succeeded(uploadAfterChecks(produced, consumed, places)).files?.files ?? "";
       const files = JSON.parse(listed) as Record<string, string>;
-      const temp = scratchDir("infinitary-handoff-checks-");
+      const temp = scratchDir("heygm-handoff-checks-");
       const check = (id: string, upload: string, script = step(id).run ?? "") => {
         const contexts = {
           needs: {
@@ -1083,7 +1083,7 @@ describe("the signed channel workflow", () => {
                 },
                 secrets,
               }),
-              APP_NAME: "Infinitary.app",
+              APP_NAME: "HeyGM.app",
               RUNNER_TEMP: temp,
               GITHUB_OUTPUT: join(temp, "fetch-back-output"),
               GITHUB_REPOSITORY: recordRepository,
@@ -1231,7 +1231,7 @@ describe("the signed channel workflow", () => {
       expect(uploaded.results["windows-file"]?.status).toBe(0);
       expect(uploaded.results.adopt?.status).not.toBe(0);
       expect(uploaded.results.adopt?.stderr).toMatch(
-        /cloudflare holds Infinitary-.*-windows-x64-setup\.exe with sha256 [0-9a-f]{64}, not the [0-9a-f]{64} this run's Windows check built and checked/,
+        /cloudflare holds HeyGM-.*-windows-x64-setup\.exe with sha256 [0-9a-f]{64}, not the [0-9a-f]{64} this run's Windows check built and checked/,
       );
       expect(uploaded.results.private).toBeUndefined();
       expect(uploaded.results.upload).toBeUndefined();
@@ -1249,7 +1249,7 @@ describe("the signed channel workflow", () => {
       expect(uploaded.results["windows-file"]?.status).toBe(0);
       expect(uploaded.results.adopt?.status).not.toBe(0);
       expect(uploaded.results.adopt?.stderr).toMatch(
-        /cloudflare holds Infinitary-.*-windows-x64\.zip with sha256 [0-9a-f]{64}, not the [0-9a-f]{64} this run's Windows check built and checked/,
+        /cloudflare holds HeyGM-.*-windows-x64\.zip with sha256 [0-9a-f]{64}, not the [0-9a-f]{64} this run's Windows check built and checked/,
       );
       expect(uploaded.results.private).toBeUndefined();
       expect(places.published(recordRepository, tag)).toBeNull();
@@ -1298,7 +1298,7 @@ describe("the signed channel workflow", () => {
       const uploaded = uploadAfterChecks(produced, consumed, places, { windows: "altered" });
       expect(uploaded.results["windows-file"]?.status).not.toBe(0);
       expect(uploaded.results["windows-file"]?.stderr).toMatch(
-        /Infinitary-.*-windows-x64-setup\.exe has sha256 [0-9a-f]{64}, not the [0-9a-f]{64} the windows job built and checked/,
+        /HeyGM-.*-windows-x64-setup\.exe has sha256 [0-9a-f]{64}, not the [0-9a-f]{64} the windows job built and checked/,
       );
       expect(uploaded.results.private).toBeUndefined();
       expect(places.published(recordRepository, tag)).toBeNull();
@@ -1312,7 +1312,7 @@ describe("the signed channel workflow", () => {
       const uploaded = uploadAfterChecks(produced, consumed, places, { windowsZip: "altered zip" });
       expect(uploaded.results["windows-file"]?.status).not.toBe(0);
       expect(uploaded.results["windows-file"]?.stderr).toMatch(
-        /Infinitary-.*-windows-x64\.zip has sha256 [0-9a-f]{64}, not the [0-9a-f]{64} the windows job built and checked/,
+        /HeyGM-.*-windows-x64\.zip has sha256 [0-9a-f]{64}, not the [0-9a-f]{64} the windows job built and checked/,
       );
       expect(uploaded.results.private).toBeUndefined();
       expect(places.published(recordRepository, tag)).toBeNull();
@@ -1347,7 +1347,7 @@ describe("the signed channel workflow", () => {
     it("refuses to read a record whose tag names another commit", () => {
       const record = standInGh(source);
       record.seed(recordRepository, tag, "f".repeat(40), { [zipName]: "elsewhere" });
-      const temp = scratchDir("infinitary-handoff-signing-");
+      const temp = scratchDir("heygm-handoff-signing-");
       const resolve = resolveOutputs();
       const result = run(step("recorded").run ?? "", {
         ...jobEnv("release", resolve),
@@ -1394,7 +1394,7 @@ function publicationCheckout(folder: string) {
       `#!/bin/bash\necho "${gate} token=\${GH_TOKEN:+set} $*" >> "${log}"\n`,
       { mode: 0o755 },
     );
-  writeFileSync(join(bin, "ditto"), '#!/bin/bash\nmkdir -p "$4/Infinitary.app"\n', { mode: 0o755 });
+  writeFileSync(join(bin, "ditto"), '#!/bin/bash\nmkdir -p "$4/HeyGM.app"\n', { mode: 0o755 });
   const gated = () => (existsSync(log) ? readFileSync(log, "utf8").trim().split("\n") : []);
   return { checkout, bin, log, gated };
 }
@@ -1413,20 +1413,20 @@ function publicationCheckout(folder: string) {
  * read through a stand-in gh, which fetches from the same server.
  */
 describe("the publication job's fetch-back", () => {
-  const release = loadYamlFile(".github/workflows/release.yml") as Workflow;
-  const verify = loadYamlFile(".github/workflows/verify.yml") as Workflow;
+  const release = loadYamlFile(".github/upstream-workflows/release.yml") as Workflow;
+  const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as Workflow;
   const { jobOf, step } = signedChannel(release, verify);
   // Alpha run 42565170037's names and the places it fetched back from.
   const version = "0.6.5-alpha.378";
   const tag = `v${version}`;
-  const zipName = `Infinitary-${version}-universal.zip`;
-  const dmgName = `Infinitary-${version}-mac-universal.dmg`;
-  const debName = `infinitary-${version}-linux-amd64.deb`;
+  const zipName = `HeyGM-${version}-universal.zip`;
+  const dmgName = `HeyGM-${version}-mac-universal.dmg`;
+  const debName = `heygm-${version}-linux-amd64.deb`;
   const token = "a-token-that-only-reads";
   const places = {
     record: `/record/${tag}`,
     cloudflare: `/releases/v${version}`,
-    tap: `/infinitary-labs/homebrew-tap/releases/download/infinitary-alpha-v${version}`,
+    tap: `/tedsimonian/homebrew-tap/releases/download/heygm-alpha-v${version}`,
     "old-tap": `/kunchenguid/homebrew-tap/releases/download/firstmate-3000-alpha-v${version}`,
   } as const;
   type Place = keyof typeof places;
@@ -1487,7 +1487,7 @@ describe("the publication job's fetch-back", () => {
    */
   async function fetchBack(pauses: Record<string, string>) {
     const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-    const folder = scratchDir("infinitary-fetch-back-");
+    const folder = scratchDir("heygm-fetch-back-");
     const { checkout, bin, log, gated } = publicationCheckout(folder);
     const temp = join(folder, "temp");
     mkdirSync(join(temp, "expected"), { recursive: true });
@@ -1496,11 +1496,11 @@ describe("the publication job's fetch-back", () => {
     mkdirSync(packages);
     for (const name of [
       debName,
-      `infinitary-${version}-linux-x86_64.rpm`,
-      `infinitary-${version}-linux-x86_64.AppImage`,
-      `infinitary-${version}-linux-arm64.deb`,
-      `infinitary-${version}-linux-aarch64.rpm`,
-      `infinitary-${version}-linux-arm64.AppImage`,
+      `heygm-${version}-linux-x86_64.rpm`,
+      `heygm-${version}-linux-x86_64.AppImage`,
+      `heygm-${version}-linux-arm64.deb`,
+      `heygm-${version}-linux-aarch64.rpm`,
+      `heygm-${version}-linux-arm64.AppImage`,
     ])
       writeFileSync(join(packages, name), `the package ${name}`);
     const rendered = spawnSync(
@@ -1523,8 +1523,8 @@ describe("the publication job's fetch-back", () => {
       [zipName]: Buffer.from("the signed zip"),
       [dmgName]: Buffer.from("the disk image"),
       // INF-5230's piece 1: an alpha's Windows installer, on the record and Cloudflare only.
-      [`Infinitary-${version}-windows-x64-setup.exe`]: Buffer.from("the Windows installer"),
-      [`Infinitary-${version}-windows-x64.zip`]: Buffer.from("the Windows app zip"),
+      [`HeyGM-${version}-windows-x64-setup.exe`]: Buffer.from("the Windows installer"),
+      [`HeyGM-${version}-windows-x64.zip`]: Buffer.from("the Windows app zip"),
       ...Object.fromEntries(linuxNames.map((name) => [name, readFileSync(join(linux, name))])),
     };
     // The upload job's list and the Linux names, as the job's earlier step writes them.
@@ -1583,8 +1583,8 @@ describe("the publication job's fetch-back", () => {
         HOME: folder,
         ...env(jobOf(release, "publish").env),
         ...env(found.env),
-        APP_NAME: "Infinitary.app",
-        GITHUB_REPOSITORY: "infinitary-labs/infinitary",
+        APP_NAME: "HeyGM.app",
+        GITHUB_REPOSITORY: "tedsimonian/heygm",
         GITHUB_OUTPUT: outputs,
         RUNNER_TEMP: temp,
         ...pauses,
@@ -1599,7 +1599,7 @@ describe("the publication job's fetch-back", () => {
   }
 
   /** The files a place holds: the disk image, Windows installer and Windows zip only on the record and Cloudflare. */
-  const windowsZipName = `Infinitary-${version}-windows-x64.zip`;
+  const windowsZipName = `HeyGM-${version}-windows-x64.zip`;
   const heldBy = (place: Place) =>
     Object.keys(files).filter(
       (name) =>

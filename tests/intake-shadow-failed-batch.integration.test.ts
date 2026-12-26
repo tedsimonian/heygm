@@ -38,7 +38,7 @@ type Job = {
   strategy?: { matrix: { batch: string } };
   steps: Step[];
 };
-const { jobs } = loadYamlFile(".github/workflows/intake-shadow.yml") as {
+const { jobs } = loadYamlFile(".github/upstream-workflows/intake-shadow.yml") as {
   jobs: Record<string, Job>;
 };
 
@@ -58,7 +58,7 @@ const SECOND_BATCH = "521,522,523,524,525";
 
 const GITHUB = `const issues = ${JSON.stringify(ISSUES)};
 const answer = ({ pathname, searchParams }) => {
-  const path = pathname.replace("/repos/infinitary-labs/infinitary-apps", "");
+  const path = pathname.replace("/repos/tedsimonian/heygm", "");
   if (path.startsWith("/actions/")) return { workflow_runs: [] };
   if (path.startsWith("/collaborators/")) return { permission: "none" };
   if (path === "/issues") return searchParams.get("state") === "open" ? issues : [];
@@ -170,7 +170,7 @@ function runWorkflow(
             RUNNER_TEMP: temp,
             GITHUB_WORKSPACE: checkout,
             GITHUB_OUTPUT: output,
-            GITHUB_REPOSITORY: "infinitary-labs/infinitary-apps",
+            GITHUB_REPOSITORY: "tedsimonian/heygm",
             GITHUB_RUN_ID: "51751984999",
             GITHUB_RUN_ATTEMPT: "1",
             ...Object.fromEntries(env),

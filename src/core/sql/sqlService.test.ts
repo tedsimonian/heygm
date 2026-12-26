@@ -38,7 +38,7 @@ beforeAll(async () => {
 }, 60_000);
 
 beforeEach(() => {
-  dir = scratchDir("infinitary-sql-service-");
+  dir = scratchDir("heygm-sql-service-");
   core = openDatabase(dir);
   core
     .prepare(

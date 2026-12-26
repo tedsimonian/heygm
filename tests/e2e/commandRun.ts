@@ -10,7 +10,7 @@ import { builtAppDir, defaultClaudeStubDir, hermeticEnv } from "./launch";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 
 /**
- * Infinitary started by a command, as a journey starts it (docs/run.md):
+ * HeyGM started by a command, as a journey starts it (docs/run.md):
  * the built app as `<app> run`, the way a boot entry, a login or a terminal
  * starts it, in the hermetic environment `launchApp` uses. On Linux each
  * command has no display of the person's, so it draws on its own (Xvfb,
@@ -44,10 +44,10 @@ function noScreen(env: Record<string, string>): Record<string, string> {
 }
 
 export async function runEnv(userDataDir: string, extra: Record<string, string> = {}) {
-  const homeDir = scratchDir("infinitary-run-command-home-");
+  const homeDir = scratchDir("heygm-run-command-home-");
   return noScreen({
     ...hermeticEnv({ userDataDir, homeDir, loopbackPort: String(await claimedPort()) }),
-    INFINITARY_CLAUDE_CLI: writeMockClaudeClient(defaultClaudeStubDir(userDataDir)),
+    HEYGM_CLAUDE_CLI: writeMockClaudeClient(defaultClaudeStubDir(userDataDir)),
     ...extra,
   });
 }
@@ -65,7 +65,7 @@ export function run(
 ) {
   const child = spawn(electronPath as unknown as string, [entry, ...switches, "run", ...args], {
     env,
-    cwd: scratchDir("infinitary-run-command-cwd-"),
+    cwd: scratchDir("heygm-run-command-cwd-"),
   });
   children.push(child);
   let out = "";

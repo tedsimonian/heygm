@@ -164,7 +164,7 @@ export class CallCapture {
       await ctx.audioWorklet.addModule(captureWorkletUrl);
       if (this.stopped) return this.release();
       const source = ctx.createMediaStreamSource(stream);
-      const node = new AudioWorkletNode(ctx, "infinitary-capture", {
+      const node = new AudioWorkletNode(ctx, "heygm-capture", {
         numberOfInputs: 1,
         numberOfOutputs: 1,
         channelCount: 1,

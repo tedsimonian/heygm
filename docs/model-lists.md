@@ -33,7 +33,7 @@ Families are data, beside `STARTER_SLOTS` in `src/shared/modelSlots.ts`:
   - Claude, Codex, Grok, Copilot and OpenCode Go track `"every"` family.
     They serve a handful of families, and a new one there is news.
   - Kimi Code lists `k3` and `kimi-for-coding` only, its two starters (captain, 2026-10-19: "k3 high, kimi-for-coding medium only"); `k3-256k` and the highspeed row stay reachable by name.
-  - OpenRouter's rows are its own `~vendor/family-latest` aliases for Infinitary's families.
+  - OpenRouter's rows are its own `~vendor/family-latest` aliases for HeyGM's families.
   - A provider outside the table - the person's own `models.json` providers - lists everything.
 - **"Newest"** is the version rule `newerId` routes by (the line is the id's prefix and suffix around the version).
   The probe digest shows every computed newest, so a misfire is visible.
@@ -46,14 +46,14 @@ So the listed rows are the head of each family group, a newcomer lands at the to
 ## The served starter list
 
 The starting levels can move for every install without an app release (captain, INF-1904: "a starter list served by us so defaults move for every install without a release").
-The file is `infinitary-starters.json` in the public tap `infinitary-labs/homebrew-tap`, beside the update targets file, read from its default branch (`STARTERS_URL` in `src/core/update/updateChannels.ts`).
+The file is `heygm-starters.json` in the public tap `tedsimonian/homebrew-tap`, beside the update targets file, read from its default branch (`STARTERS_URL` in `src/core/update/updateChannels.ts`).
 Its shape is `servedStartersSchema` in `src/shared/modelSlots.ts`: `{ "schema": 1, "starters": { "<provider>": { "<model id>": ["medium"] } }, "codexClientVersion": "0.178.0" }`, where `codexClientVersion` is optional.
 Each provider it names replaces that provider's `STARTER_SLOTS` rows whole; a provider it leaves out keeps the shipped rows.
 `createServedStarters` (`src/core/models/servedStarters.ts`) is its one reader: it asks at start and then once a day, keeps the last answer in the `served-starters` settings row, and puts it in force (`starterMap()`) for seeding, reset, the fallback, listing and the account-list rail.
 A 404 withdraws the list, so the shipped map alone applies; a failed request or a file that does not parse keeps the last answer.
 A served row changes where a model starts, never a level an install already saved: a model this install has seen keeps its levels until the person moves it or resets the provider's levels.
 The catalog checks read the shipped map, since that is what a release puts in the bundle.
-Changing the starting levels is a commit to that file in the tap; a development run names its own file with `INFINITARY_STARTERS_URL`, and every journey points it at an unused port.
+Changing the starting levels is a commit to that file in the tap; a development run names its own file with `HEYGM_STARTERS_URL`, and every journey points it at an unused port.
 
 The same file moves the Codex client version Codex's own model list is asked as (below, "Where "served" comes from"), so a new Codex model reaches every install with no release (INF-12506's finding 1).
 `codexClientVersion` is used only when it is newer than the shipped `CODEX_MODELS_CLIENT_VERSION`; a lower one is ignored, since an older version only hides models, and a value that is not three dotted numbers is dropped without failing the rest of the file.
@@ -96,7 +96,7 @@ An alias row whose model the shipped list does not name is named by that model's
 The Pi account's own list is a **filter, never a source**: Pi cannot run an id it has no definition for.
 It sits behind a **safety rail** (captain's decision A, 2026-09-23; `railVerdict` in `src/core/models/piAccountLists.ts`).
 An answer that omits any starter or kept id Pi can serve is treated as unrecognised: no filter, and a silent fallback.
-Neither endpoint can be verified from here without the credentials Infinitary never reads, and a filter that could remove a default would break the rule that a read never says a model is gone.
+Neither endpoint can be verified from here without the credentials HeyGM never reads, and a filter that could remove a default would break the rule that a read never says a model is gone.
 **The accepted cost:** in-app dead-default detection comes only from the Claude read; the CI check still covers Pi defaults.
 `CODEX_MODELS_CLIENT_VERSION` is shipped beside the Pi SDK version - review the two together.
 Codex answers the list as a client of the version asked would see it, leaving out every model whose `minimal_client_version` is newer.
@@ -162,7 +162,7 @@ It checks again on its own later.", signed out, too slow, the provider's program
 Every checked answer also says what the read found (`ModelCheck.list`, INF-12506's finding 1 and INF-16348's approved plan, part 2), and the row says each on a line of its own, in this order:
 - on the main line, the program whose version decides the list, where one does: "Checked just now as Codex 0.178.0" for the Codex client version Codex's list was asked as, and "Checked just now as Claude Code 2.1.330" for the installed Claude Code that answered a Claude read (`CatalogReadResult.clientVersion`); every other provider says "Checked just now";
 - each model of the account's provider that carries the Models board's "new" mark, by its board name, and where it sits, in the board's words: "New: Claude Opus 5.6 - not in use until you give it a level." or "New: Claude Sonnet 5.6 - it takes normal tasks."; with none, "No new models.";
-- for a Pi account, when the catalog Infinitary runs from was published: the pi.dev overlay's Last-Modified where it is newer than the data Pi ships, else that data's date (`PiAccountBackend.catalogDate`, which reads Pi's catalog store for the account);
+- for a Pi account, when the catalog HeyGM runs from was published: the pi.dev overlay's Last-Modified where it is newer than the data Pi ships, else that data's date (`PiAccountBackend.catalogDate`, which reads Pi's catalog store for the account);
 - for a Codex account, each model its list offers that the catalog does not define, by its name; a row whose `visibility` is not `list`, such as an internal review model, is never named (`ServedModel.hidden`);
 - apart from those, each offered model Pi's Codex catalog leaves out on purpose because it always fails for a ChatGPT account (`CODEX_CHATGPT_UNSUPPORTED` in `src/core/models/piAccountLists.ts`, the two models named under "Where "served" comes from"), said as never running with a ChatGPT account, since no newer catalog brings it.
 
@@ -170,11 +170,11 @@ The new models are read after the read is in the lists: the check awaits the mod
 A mark lasts as long as the board's ("The news"), so a model that arrived from an earlier read is still named until its levels change or its week ends.
 An older home's answer carries no new models and names Codex alone, and the row then leaves the new-models line out.
 
-A Grok check names no offered model: xAI's list holds every model a key may use, image and video models included, so a model it names that Pi's chat catalog lacks is not one Infinitary is missing.
+A Grok check names no offered model: xAI's list holds every model a key may use, image and video models included, so a model it names that Pi's chat catalog lacks is not one HeyGM is missing.
 
 The first mate's `models-check` answer carries the same facts, and its served line asks it to name the one that holds a missing model back.
 Neither a busy nor a failed check needs a second press, and the row says it runs again on its own: a busy read is deferred and starts again at the next allowance reading (`ServedModels.retryDeferred`), and a failed or too slow one waits for the schedule above, the next catalog pass or an opening of Settings → Intelligence once its gap has passed.
-A development run's `INFINITARY_PI_CATALOG_URL` (`src/core/standIns.ts`) points every Pi runtime's catalog at a stand-in pi.dev, so a press's catalog request can be checked live without reaching pi.dev; `accountStore.test.ts` checks the press through the real Pi backend against such a stand-in.
+A development run's `HEYGM_PI_CATALOG_URL` (`src/core/standIns.ts`) points every Pi runtime's catalog at a stand-in pi.dev, so a press's catalog request can be checked live without reaching pi.dev; `accountStore.test.ts` checks the press through the real Pi backend against such a stand-in.
 Bedrock, custom connections and a paused account offer no item (`checksModelsFree`): Bedrock's check sends a request per model that AWS may bill, and a custom connection's listing sends the person's key to their server, so both stay on their own Sign in again and Fetch from server.
 A computer that runs work's rows offer the same item by the same rule,
 and its check runs on that computer:
@@ -191,7 +191,7 @@ which carry the list the check read,
 and adds the models its own board now marks new from them (`withNewModels`),
 so the row says what a home row's says.
 A computer in reach whose app lists no `model-check-on-computers` change is never sent the order:
-its rows show the item dim with "Update Infinitary on {computer} before checking for new models here.",
+its rows show the item dim with "Update HeyGM on {computer} before checking for new models here.",
 and the home refuses a request naming it with the same words.
 A computer out of reach still offers the item, whatever its version,
 and its check answers failed without sending anything (`computerModelCheck`).
@@ -323,7 +323,7 @@ Answering a failure is a one-line data edit:
 ## The live check (Codex and Grok)
 
 Codex and Grok lists ship behind the rail, so a wrong answer can only fail to hide a model.
-Verify them on a machine that has the accounts signed in, with Infinitary quit (vault metadata can change):
+Verify them on a machine that has the accounts signed in, with HeyGM quit (vault metadata can change):
 
 ```
 pnpm check:account-models
@@ -337,11 +337,11 @@ pnpm check:account-models
 
 **Concurrent evaluation calls are different:** `tests/eval-auth-turn-taking.test.ts` proves Pi's installed resolver/file-store double-checked locking in two processes sharing a scratch auth file and an expired, single-use fake OAuth refresh, for both Codex and Grok provider ids.
 Exactly one refresh occurs; both processes resolve the new auth and resolve again.
-The developer [account evaluation runner](account-evaluation.md) therefore permits those runtime calls while Infinitary stays open, with an approved run sheet and only `list/get/runtimeFor` vault access plus before/after registry hashes.
+The developer [account evaluation runner](account-evaluation.md) therefore permits those runtime calls while HeyGM stays open, with an approved run sheet and only `list/get/runtimeFor` vault access plus before/after registry hashes.
 This does not authorize account-management operations in two processes or prove the real providers' endpoints; keep quitting for the account-list command above, whose quota-resolution path has broader vault access.
 
 **Do not use `pnpm dev` for this.**
-`pnpm dev` opens the release profile, `~/Library/Application Support/infinitary`, and runs the whole app on real data: queued work would resume and rows would be written.
+`pnpm dev` opens the release profile, `~/Library/Application Support/heygm`, and runs the whole app on real data: queued work would resume and rows would be written.
 
 **Reading a running app's log instead:**
 - A successful read logs `[models] <provider> model list read: N models`.

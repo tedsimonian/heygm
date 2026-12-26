@@ -2,16 +2,16 @@
   "run": {
     "conclusion": "failure",
     "event": "pull_request",
-    "head_branch": "infinitary-batch/423da1bf",
+    "head_branch": "heygm-batch/423da1bf",
     "head_repository": {
-      "full_name": "infinitary-labs/infinitary-apps"
+      "full_name": "tedsimonian/heygm"
     },
     "head_sha": "ab9c38216b380df0047607d6116802ad3680fb60",
     "id": 45583608556,
     "name": "batch",
     "path": ".github/workflows/batch-pull-request.yml",
     "repository": {
-      "full_name": "infinitary-labs/infinitary-apps"
+      "full_name": "tedsimonian/heygm"
     },
     "run_attempt": 1,
     "run_number": 104,

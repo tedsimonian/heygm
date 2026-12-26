@@ -1,7 +1,7 @@
 # Arabic lines on the iPhone
 
 iOS gives each text the direction of its first letter.
-That keeps an English message a person wrote reading left to right in the Arabic app, and would turn around an Arabic line of the app's own that opens with a Latin word, such as Infinitary's name.
+That keeps an English message a person wrote reading left to right in the Arabic app, and would turn around an Arabic line of the app's own that opens with a Latin word, such as HeyGM's name.
 So in a language read right to left the phone leads such a line of its own with a right-to-left mark (U+200F):
 
 - `PhoneWords.format` leads the lines of its string files.

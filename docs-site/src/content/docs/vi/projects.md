@@ -1,6 +1,6 @@
 ---
 title: Dự án
-description: Cách thêm một dự án vào Infinitary, đặt nhiều kho lưu trữ vào một dự án, gắn nhãn cho dự án, tập trung cửa sổ vào một dự án, chọn cách gộp các thay đổi của dự án và gỡ bỏ dự án.
+description: Cách thêm một dự án vào HeyGM, đặt nhiều kho lưu trữ vào một dự án, gắn nhãn cho dự án, tập trung cửa sổ vào một dự án, chọn cách gộp các thay đổi của dự án và gỡ bỏ dự án.
 ---
 
 Dự án là thứ thủy thủ đoàn của bạn làm việc trên đó: một kho lưu trữ, hoặc nhiều kho lưu trữ đi cùng nhau, chẳng hạn một ứng dụng và dịch vụ của nó.
@@ -23,15 +23,14 @@ Bạn có thể thêm một dự án theo hai cách.
 
 1. **Thư mục trên máy tính này** thêm một thư mục bạn đã có trên máy tính nơi thuyền phó của bạn sống.
    Trên máy tính điều khiển thuyền phó của bạn, nút này nêu tên máy tính đó, chẳng hạn **Thư mục trên Mac mini**, và nhận đường dẫn của thư mục ở đó.
-   Nếu thư mục chưa dùng git, Infinitary khởi tạo git ở đó với một commit đầu tiên trống.
-   Với mỗi máy tính khác chạy công việc cho thuyền phó của bạn, dòng này còn có một nút như **Thư mục trên Studio Mac**: nhập đường dẫn của thư mục ở đó, và Infinitary sao chép thư mục vào thư mục dự án của bạn cùng mọi nhánh, mọi tag và mọi thay đổi chưa commit.
+   Nếu thư mục chưa dùng git, HeyGM khởi tạo git ở đó với một commit đầu tiên trống.
+   Với mỗi máy tính khác chạy công việc cho thuyền phó của bạn, dòng này còn có một nút như **Thư mục trên Studio Mac**: nhập đường dẫn của thư mục ở đó, và HeyGM sao chép thư mục vào thư mục dự án của bạn cùng mọi nhánh, mọi tag và mọi thay đổi chưa commit.
    Các tệp git bỏ qua, như `.env`, ở lại, và thư mục trên máy tính đó vẫn giữ nguyên, không nhận phần việc nào của thủy thủ đoàn; trong một cửa sổ trên máy tính đó, **Thư mục trên máy tính này** tạo cùng bản sao từ bộ chọn thư mục của nó.
    Với thư mục không dùng git, các tệp của nó thành commit đầu tiên của bản sao, và chỉ các tệp mà `.gitignore` của nó nêu tên ở lại.
 2. **Dự án GitHub**, **Dự án GitLab** hoặc **Dự án Bitbucket** clone một dự án từ nơi lưu trữ dự án.
    Chọn nó từ **Các dự án GitHub của bạn**, dùng **Tìm dự án** để tìm kiếm, hoặc dán liên kết của nó.
    Khi có nhiều dự án, một số có thể chưa được kiểm tra, và danh sách sẽ cho biết điều đó; hãy dán liên kết để thêm một dự án còn thiếu.
 3. **Dự án mới** bắt đầu một dự án trống với tên bạn nhập.
-4. **Chuyển thiết lập kunchenguid/firstmate sang đây** mở trình chọn thư mục trên máy tính của thuyền phó và soạn sẵn một yêu cầu chuyển đổi, kèm đường dẫn của thư mục đó, trong ô tin nhắn mà không gửi đi (hoặc chỉ soạn sẵn lời yêu cầu khi ở máy tính khác); xem [Chuyển từ kunchenguid/firstmate](/vi/from-firstmate/).
 
 Một dự án được clone hoặc dự án mới sẽ nằm trong thư mục dự án của bạn.
 Dòng **Các dự án mới nằm trong** hiển thị thư mục đó, và **Chọn thư mục** thay đổi nó.
@@ -39,7 +38,7 @@ Các dự án bạn đã thêm không bao giờ bị di chuyển khi bạn thay 
 
 **Mã tác vụ** là tùy chọn.
 Nhập tối đa bốn chữ cái hoặc chữ số, và các tác vụ của dự án tiếp theo sẽ được đánh số theo mã đó.
-Nếu để trống, Infinitary sẽ tạo mã từ tên dự án.
+Nếu để trống, HeyGM sẽ tạo mã từ tên dự án.
 
 Với một dự án trên máy chủ dự án khác, hãy hỏi thuyền phó của bạn.
 
@@ -47,7 +46,7 @@ Nếu có tài khoản nào bị giới hạn cho các dự án đã chọn, **T
 
 ## Đăng nhập GitHub, GitLab hoặc Bitbucket của bạn {#your-github-gitlab-or-bitbucket-sign-in}
 
-Để clone một dự án và đề xuất các thay đổi của nó, Infinitary dùng tài khoản đăng nhập GitHub, GitLab hoặc Bitbucket của bạn.
+Để clone một dự án và đề xuất các thay đổi của nó, HeyGM dùng tài khoản đăng nhập GitHub, GitLab hoặc Bitbucket của bạn.
 
 Nếu bạn chưa đăng nhập khi nhấn **Dự án GitHub**, **Dự án GitLab** hoặc **Dự án Bitbucket**, hàng sẽ hiển thị **Đăng nhập vào GitHub**, **Đăng nhập vào GitLab** hoặc **Đăng nhập vào Bitbucket** thay cho các dự án của bạn.
 Nút đó mở **Cài đặt → Tích hợp**, nơi giữ các lần đăng nhập của bạn; xem [Tích hợp](/vi/integrations/).
@@ -126,13 +125,13 @@ Một dự án có thể đi theo thư mục của nó đến vị trí mới tr
 3. Nhấn **Lưu chi tiết**.
 
 Các tác vụ đang mở sẽ đi cùng, kèm các commit và những chỉnh sửa chưa commit, và một thủy thủ đang làm dở vẫn làm tiếp.
-Hãy nhập thư mục đã di chuyển, không phải một bản sao khác của dự án: nếu thư mục không chứa công việc của một tác vụ đã bắt đầu, Infinitary sẽ nêu tên tác vụ đó và không thay đổi gì.
+Hãy nhập thư mục đã di chuyển, không phải một bản sao khác của dự án: nếu thư mục không chứa công việc của một tác vụ đã bắt đầu, HeyGM sẽ nêu tên tác vụ đó và không thay đổi gì.
 
 ## Nhãn {#tags}
 
 Mỗi dự án giữ danh sách nhãn riêng, chẳng hạn bug, feature hoặc idea.
 Một nhãn có tên và phần mô tả cho biết những tác vụ nào phù hợp.
-Nhãn giúp bạn tìm và nhóm các tác vụ, và không có gì khác trong Infinitary hành động dựa trên nhãn.
+Nhãn giúp bạn tìm và nhóm các tác vụ, và không có gì khác trong HeyGM hành động dựa trên nhãn.
 
 Trang của một dự án liệt kê các nhãn của nó dưới **Nhãn**, mỗi nhãn kèm số tác vụ mang nhãn đó.
 
@@ -177,7 +176,7 @@ Trong khi phần tóm tắt của thủy thủ đang mở, mọi thủy thủ c�
 Mỗi mã tác vụ ở dòng đầu của thẻ, nội dung, tiêu đề và chuỗi trao đổi của thẻ, trang của một tác vụ, bảng Hoạt động và Cài đặt đều có phần dự án, chẳng hạn `WEB` trong `WEB-12`: chỉ vào đó để xem số liệu và các kho lưu trữ của dự án ấy.
 
 Nhấn **×** bên cạnh nút (**Hiện tất cả dự án**), hoặc chọn **Tất cả dự án** trong hàng, để xem lại mọi thứ.
-Infinitary ghi nhớ tiêu điểm của bạn khi bạn khởi động lại.
+HeyGM ghi nhớ tiêu điểm của bạn khi bạn khởi động lại.
 
 Trên iPhone hoặc iPad, chạm **Lọc** ở bên phải thanh trên cùng để tập trung điện thoại vào một dự án.
 Điện thoại giữ tiêu điểm riêng cho từng máy tính, tách biệt với tiêu điểm trên máy tính của bạn.
@@ -207,12 +206,12 @@ Một dự án chỉ nằm trên máy tính nơi thuyền phó của bạn sốn
 
 Khi một thay đổi đã sẵn sàng, thủy thủ của nó mang đến cho bạn một thẻ gộp.
 Nút của thẻ cho biết nó làm gì, chẳng hạn **Gộp pull request**, **Gộp nhánh** hoặc **Gộp trong lô tiếp theo**.
-Nếu các kiểm tra vẫn đang chạy, nút sẽ ghi **Gộp khi các kiểm tra đạt**, và Infinitary sẽ gộp khi chúng đạt.
+Nếu các kiểm tra vẫn đang chạy, nút sẽ ghi **Gộp khi các kiểm tra đạt**, và HeyGM sẽ gộp khi chúng đạt.
 
 Trên một dự án dùng pull request theo lô, bảng **Lô** cho phép bạn tự điều khiển các lô của dự án, và thuyền phó của bạn cũng làm như vậy khi bạn yêu cầu.
 **Bắt đầu ngay** bắt đầu lô đang chờ trước khi hết thời gian chờ giữa các lô.
 **Tạm dừng** giữ lại các lô mới, kể cả khi đã quá thời gian chờ đó và sau khi khởi động lại, cho đến khi bạn nhấn **Tiếp tục**.
-Các nút này hoạt động như vậy trong cửa sổ Infinitary trên một máy tính khác đang điều khiển thuyền phó của bạn.
+Các nút này hoạt động như vậy trong cửa sổ HeyGM trên một máy tính khác đang điều khiển thuyền phó của bạn.
 **Dừng** đóng lô đang được kiểm tra sau khi hỏi bạn: các thay đổi của lô quay về đầu hàng, giữ nguyên sự chấp thuận, và chờ ở trạng thái tạm dừng cho đến khi bạn bắt đầu chúng.
 Các kiểm tra của lô còn đang chạy tại nơi lưu trữ dự án sẽ bị hủy, trừ trên Bitbucket Data Center, nơi các kiểm tra do một dịch vụ khác chạy.
 **Thử lại** xuất hiện đầu tiên trên một lô đang tạm giữ khi một cài đặt chặn việc gộp, không có tác vụ sửa chữa nào đang xử lý lô, hoặc không có gì đang đẩy lô tiến lên (tác vụ sửa chữa đã dừng, không có kiểm tra nào đang chạy và không có bản sửa nào đang đến); nút này kết hợp lại lô và chạy lại mọi kiểm tra từ đầu.
@@ -220,7 +219,7 @@ Khi không có gì đang đẩy một lô đang tạm giữ tiến lên, thuyề
 Một lô chờ các kiểm tra mà pull request của chính nó chạy, kể cả khi nhánh của từng thay đổi không chạy kiểm tra nào.
 Khi một lô chờ hai giờ mà không có kiểm tra nào bắt đầu, thuyền phó của bạn được báo một lần và đưa ra một lối ra, chẳng hạn tắt **Yêu cầu các kiểm tra pull request** cho một dự án mà pull request không chạy kiểm tra nào.
 Khi các kiểm tra của một lô đã đạt, bảng **Lô** ghi **đang gộp** thay vì **đang kiểm tra**.
-Nếu việc gộp thất bại tại nơi lưu trữ dự án, chẳng hạn khi nơi đó gặp sự cố, Infinitary thử lại ở mỗi lần xem, và phần chi tiết của lô cho biết bao nhiêu lần thử đã thất bại cùng câu trả lời gần nhất nhận được.
+Nếu việc gộp thất bại tại nơi lưu trữ dự án, chẳng hạn khi nơi đó gặp sự cố, HeyGM thử lại ở mỗi lần xem, và phần chi tiết của lô cho biết bao nhiêu lần thử đã thất bại cùng câu trả lời gần nhất nhận được.
 Khi một lô đã đạt kiểm tra mà nửa giờ sau vẫn chưa được gộp, thuyền phó của bạn được báo một lần và cho bạn biết lối ra phù hợp, chẳng hạn chờ, dừng lô rồi bắt đầu lại, hoặc tự gộp nó tại nơi lưu trữ dự án.
 Trong khi một tác vụ sửa chữa đang xử lý hoặc một bản sửa đang chờ bạn phê duyệt, bảng **Lô** chỉ hiển thị trạng thái (với **Xem bản sửa** hoặc **Mở thẻ** khi có một thẻ đang chờ bạn), và các thao tác can thiệp bằng tay vẫn nằm trong **Cài đặt → Dự án** dưới **Tự can thiệp**.
 Bảng cho biết điều đang diễn ra, như **đang sửa 14 phút** hoặc **đang chờ bạn 14 phút**, ai giữ bước tiếp theo và dòng báo cáo mới nhất của tác vụ sửa chữa, và chỉ hiện thanh kiểm tra trong khi các bước kiểm tra đang chạy.
@@ -263,14 +262,14 @@ Phần mô tả của một pull request chứa bản mô tả của thay đổi
 Trên GitHub, một thay đổi **Cẩn thận** kết thúc phần mô tả bằng một bản ghi rà soát, được ẩn khỏi trang, chỉ khi các kiểm tra của dự án có đọc bản ghi đó.
 
 **Công khai sự hỗ trợ của AI** được bật cho một dự án có các thay đổi đi qua pull request.
-Khi một thủy thủ rà soát pull request của người khác, bình luận nó đăng sẽ mở đầu bằng một dòng cho biết một thủy thủ của Infinitary đã viết bình luận đó.
+Khi một thủy thủ rà soát pull request của người khác, bình luận nó đăng sẽ mở đầu bằng một dòng cho biết một thủy thủ của HeyGM đã viết bình luận đó.
 Hãy sửa dòng đó và nhấn **Lưu**, hoặc tắt công tắc để bỏ dòng đó đi.
 
 ## Cài đặt từ các tệp của dự án {#settings-from-a-projects-files}
 
-Một kho lưu trữ có thể tự đặt **Phạm vi**, **Độ kỹ lưỡng**, **Yêu cầu các kiểm tra pull request** và **Nhánh làm việc** trong `.infinitary/settings.json` trên nhánh mặc định của nó, để mọi người làm việc trên đó cùng dùng chung.
+Một kho lưu trữ có thể tự đặt **Phạm vi**, **Độ kỹ lưỡng**, **Yêu cầu các kiểm tra pull request** và **Nhánh làm việc** trong `.heygm/settings.json` trên nhánh mặc định của nó, để mọi người làm việc trên đó cùng dùng chung.
 Một cài đặt mà tệp nêu ra sẽ hiển thị trên trang của dự án cùng với tệp và phiên bản mà nó lấy từ đó, và chỉ thay đổi được trong tệp.
-Một thay đổi không do Infinitary gộp sẽ chờ **Áp dụng** trên trang của dự án.
+Một thay đổi không do HeyGM gộp sẽ chờ **Áp dụng** trên trang của dự án.
 Xem [Tệp của dự án](/vi/project-files/) để biết từng cài đặt, một ví dụ và những gì vẫn ở trong Cài đặt.
 
 ## Các tài khoản mà một dự án dùng {#the-accounts-a-project-uses}
@@ -287,8 +286,8 @@ Nếu không tài khoản nào được phép chạy dự án, công việc củ
 
 Việc gỡ bỏ sẽ đưa dự án ra khỏi danh sách.
 Thư mục và các tác vụ đã hoàn thành của dự án vẫn còn.
-Khi thêm lại, Infinitary dùng thư mục mà dự án để lại trong thư mục dự án của bạn thay vì clone thêm một bản thứ hai, và dự án bắt đầu lại với các cài đặt mặc định.
-Nếu dự án vẫn còn tác vụ, Infinitary sẽ nêu tên chúng, và bạn cần hoàn thành hoặc bỏ qua chúng trước.
+Khi thêm lại, HeyGM dùng thư mục mà dự án để lại trong thư mục dự án của bạn thay vì clone thêm một bản thứ hai, và dự án bắt đầu lại với các cài đặt mặc định.
+Nếu dự án vẫn còn tác vụ, HeyGM sẽ nêu tên chúng, và bạn cần hoàn thành hoặc bỏ qua chúng trước.
 
 Trong một dự án gồm nhiều kho lưu trữ, **Gỡ bỏ** sẽ gỡ kho lưu trữ có thẻ mục đang được chọn, và dự án giữ lại các kho còn lại.
 

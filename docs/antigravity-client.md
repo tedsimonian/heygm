@@ -1,6 +1,6 @@
 # The Antigravity client
 
-Infinitary runs crewmates, never the first mate, on a person's Google AI plan through the Antigravity program they installed (`agy`), in its mode for other apps, `agy acp`.
+HeyGM runs crewmates, never the first mate, on a person's Google AI plan through the Antigravity program they installed (`agy`), in its mode for other apps, `agy acp`.
 The captain granted this exception to the rule that every supported subscription runs through Pi, for crewmates on the program as Google ships it (`docs/principles.md`); Claude and Cursor are the other exceptions, Claude on its own client (`docs/claude-client.md`) and Cursor through Grok Build, crew only.
 Every Antigravity touchpoint stays behind `src/core/antigravity/`.
 
@@ -15,10 +15,10 @@ An earlier version turned Antigravity off for every person and asked each saved 
 
 ## Google's terms
 
-Google's Antigravity terms (`https://antigravity.google/terms`) let another app run Antigravity unchanged, for example as a subagent, which is how Infinitary uses it.
+Google's Antigravity terms (`https://antigravity.google/terms`) let another app run Antigravity unchanged, for example as a subagent, which is how HeyGM uses it.
 A use Google judges against its terms can cost the person their Antigravity access, which they can appeal, and leaves their Google account alone.
 Google's FAQ (`https://antigravity.google/docs/faq`) says the same in its answers on third-party software and headless use, so the sign-in links to both and says they agree.
-Google's reply on the program's issue tracker (`https://github.com/google-antigravity/antigravity-cli/issues/2065`) names the use Infinitary keeps to: a coordinating agent for one person handing tasks to unmodified `agy acp` sessions, each running as the genuine Antigravity agent, never stripped down to a bare model behind another agent loop.
+Google's reply on the program's issue tracker (`https://github.com/google-antigravity/antigravity-cli/issues/2065`) names the use HeyGM keeps to: a coordinating agent for one person handing tasks to unmodified `agy acp` sessions, each running as the genuine Antigravity agent, never stripped down to a bare model behind another agent loop.
 So a crewmate runs the program's default agent with its own tools and system prompt, never a custom agent of the app's, never `excludeDefaultComponents` and never a word added to that system prompt; the app's tools reach it as an MCP server named in `session/new`, and the app's words arrive as the conversation's first message, reading as a task handed over ("Instructions").
 The first mate, which would run on the app's tools and words alone, never runs on Antigravity, and the sign-in says so and links that reply.
 A new sign-in starts Gemini 4 Hydrogen, Neon and Carbon in the crewmate levels (`STARTER_SLOTS`, `docs/model-lists.md`), so automatic routing sends unattended crew work there.
@@ -30,8 +30,8 @@ Each computer keeps one Antigravity account, on the sign-in the program keeps fo
 ## What it may and may not do
 
 The program holds the person's Google sign-in, and only the program uses it.
-Infinitary never reads the program's saved sign-in, never saves a sign-in of its own, never calls Google itself, never names itself as another client, never switches the program's sign-in unless the person asks ("One account on agy's own sign-in"), and never touches its AI credits setting.
-It names itself `infinitary` in the protocol's `initialize`.
+HeyGM never reads the program's saved sign-in, never saves a sign-in of its own, never calls Google itself, never names itself as another client, never switches the program's sign-in unless the person asks ("One account on agy's own sign-in"), and never touches its AI credits setting.
+It names itself `heygm` in the protocol's `initialize`.
 It offers every model the sign-in offers, Gemini, Claude and GPT alike, except Antigravity's Orchestrator models, which pair a planner and an executor, each with a thinking level, that Antigravity's own settings choose and the app can neither choose nor show (#982): a session moves off an Orchestrator default to a model the sign-in offers, and refuses an Orchestrator model asked for by name (`isOfferedAntigravityModel`, `antigravityModelRefusal`).
 A program that lists no models keeps its own model unless that one is an Orchestrator model.
 Startup ends by confirming the model: the model the program said last, by a reply or a model update for the conversation being opened, counted in the order their lines arrive (`onAnswer` on `AcpConnection.request`), must be the chosen one, or no prompt is sent.
@@ -66,7 +66,7 @@ A stop is `session/cancel`; a program that does not end the turn within ten seco
 
 ## The app's tools
 
-The app's tools reach the program as an MCP server on this computer's loopback (`acpToolServer.ts`), named `infinitary`, with the same names and descriptions Pi and Claude serve, and their schemas without field descriptions ("The tool budget").
+The app's tools reach the program as an MCP server on this computer's loopback (`acpToolServer.ts`), named `heygm`, with the same names and descriptions Pi and Claude serve, and their schemas without field descriptions ("The tool budget").
 The same requests name that server in `_meta.antigravity.eagerMcpServers`, the program's own setting for a server whose tools it lists by their own names: without it, the 1.5.26 program and later serve a server's tools only through their `call_mcp_tool` and a schema file per tool, which a crewmate reads before each first call, spending its requests.
 Each session's server has its own 256-bit key, handed to a crewmate's program only inside `session/new`, `session/resume` or `session/load`, never on a command line.
 A request without the key, one naming another host, or one carrying an origin is refused before it is read, the task channel's rules (`docs/axi-commands.md`).
@@ -85,16 +85,16 @@ A crewmate, in alpha and release builds, is served most of the app's tools as co
 Two checks fail loud rather than run without a tool:
 
 - A session whose served list is over the budget on its own refuses to open, before the program starts, naming the tools the program would cut (`ANTIGRAVITY_WORDS.overBudget`).
-- A call of one of the app's tools that the program answers "tool X is not enabled for server infinitary" stops the turn with words naming that tool and pointing at the project's own Antigravity skills and workflows (`ANTIGRAVITY_WORDS.toolCut`); a shell, file or web call that merely prints those words stops nothing.
+- A call of one of the app's tools that the program answers "tool X is not enabled for server heygm" stops the turn with words naming that tool and pointing at the project's own Antigravity skills and workflows (`ANTIGRAVITY_WORDS.toolCut`); a shell, file or web call that merely prints those words stops nothing.
 
 The second check sees a cut only when the model calls the tool: the program tells the client nothing when it cuts one, and tells its model the tool was left out, so the model may never call it.
 The stand-in (`tests/helpers/agyStandIn.ts`) keeps the same budget over the tools it lists and the skills its scenario names, so a test sees a cut as the program makes it.
 Stand-ins cannot show the real program's count, so a live check of Antigravity serves the app's real tool list, never a one-tool stand-in.
-`antigravityTools.live.test.ts` (opt-in, `INFINITARY_ANTIGRAVITY_TOOLS_LIVE=1`, never in CI) runs the installed program on this computer's own sign-in in a scratch folder of its own, and has the model call the largest of the app's crewmate tools and `emit_card`; since the program cuts the largest first, the largest one running shows none was cut.
+`antigravityTools.live.test.ts` (opt-in, `HEYGM_ANTIGRAVITY_TOOLS_LIVE=1`, never in CI) runs the installed program on this computer's own sign-in in a scratch folder of its own, and has the model call the largest of the app's crewmate tools and `emit_card`; since the program cuts the largest first, the largest one running shows none was cut.
 It spends one turn of the person's plan, so a change to the app's tools or to how they reach the program asks the person before it runs.
-`INFINITARY_ANTIGRAVITY_LIVE_FAMILY` (such as `claude`) makes the same check first read the models the program offers, choose one of that family and check the turn ran on it; with `claude` the turn is spent from the plan's Claude and GPT limit.
+`HEYGM_ANTIGRAVITY_LIVE_FAMILY` (such as `claude`) makes the same check first read the models the program offers, choose one of that family and check the turn ran on it; with `claude` the turn is spent from the plan's Claude and GPT limit.
 It also checks that the sign-in offers each Antigravity starter model of that family under its id (`STARTER_SLOTS`).
-`INFINITARY_ANTIGRAVITY_LIVE_ACCOUNT_DIR`, an app account's Antigravity folder, runs the turn on that account's sign-in the way a crewmate runs on it, so the person signs in from the app's Antigravity row alone.
+`HEYGM_ANTIGRAVITY_LIVE_ACCOUNT_DIR`, an app account's Antigravity folder, runs the turn on that account's sign-in the way a crewmate runs on it, so the person signs in from the app's Antigravity row alone.
 
 ## Instructions
 
@@ -103,7 +103,7 @@ They open as a task handed over by the first mate, saying whom the crewmate work
 The same session's conversation, reopened after the program stops, holds what it was sent already.
 A new session that reopens a recorded conversation, as after an app restart, serves them again, since the earlier session's instructions and staged skill folders may be gone.
 The instructions carry the tools' field guide ("The tool budget"), the working copy's own instruction file (`AGENTS.md`, else `CLAUDE.md`) and its project skills, read through `src/core/session/projectResources.ts` as Pi and Claude read them.
-On Windows, a crewmate's instructions also state that its shell commands run in PowerShell (PowerShell 7 when installed, otherwise Windows PowerShell 5.1), that Infinitary's task commands run there by name, and how to quote arguments safely for the `.cmd` launchers (compact JSON using `\u0022` for quotes inside strings, single quotes inside plain words, double quotes inside single quotes such as `'"R&D"'` for spaceless words holding `& | < >`, a file where the command takes one, and quoting or omitting `@` on browser refs because PowerShell treats bare `@ref` as splatting) (`ANTIGRAVITY_WINDOWS_SHELL`).
+On Windows, a crewmate's instructions also state that its shell commands run in PowerShell (PowerShell 7 when installed, otherwise Windows PowerShell 5.1), that HeyGM's task commands run there by name, and how to quote arguments safely for the `.cmd` launchers (compact JSON using `\u0022` for quotes inside strings, single quotes inside plain words, double quotes inside single quotes such as `'"R&D"'` for spaceless words holding `& | < >`, a file where the command takes one, and quoting or omitting `@` on browser refs because PowerShell treats bare `@ref` as splatting) (`ANTIGRAVITY_WINDOWS_SHELL`).
 With the personal opt-in on, the instructions also carry the person's own instructions and skills, read through `src/core/session/personalResources.ts` as Pi and Claude read them.
 The program itself loads the rules, skills, hooks and MCP servers of the folder it runs in, and nothing it documents for `agy acp` turns that off, so a crewmate's program never runs in the person's own Antigravity folder (`~/.gemini`).
 It runs in `antigravity` beside the crewmate's record (`--gemini-dir`), readable by this user alone and shared by the task's sessions; with the several-account path on, for a folder account, `antigravity-cli` stays a real directory inside that folder so each task keeps its own `agy` conversations (`conversations/`, `brain/`), and only `antigravity-cli/antigravity-oauth-token` links to `<account>/home/.gemini/antigravity-cli/antigravity-oauth-token` (symlink on macOS/Linux, hard link on Windows) with `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`.
@@ -133,17 +133,17 @@ The program cuts a tool answer longer than about 10,000 bytes to its two ends an
 
 ## One account on agy's own sign-in
 
-Google asked that the integration use the sign-in the program keeps for itself, and that Infinitary manage no sign-in of its own.
+Google asked that the integration use the sign-in the program keeps for itself, and that HeyGM manage no sign-in of its own.
 So each computer keeps one Antigravity account, and every run of the program uses the program's own sign-in, in the system keyring or, on a computer with none, the file the program writes at `~/.gemini/antigravity-cli/antigravity-oauth-token` (agy #1336), which agy 1.6.0 names `antigravity-oauth-token-unified` for a unified sign-in.
 That second name comes from the program itself; no keyring-less unified sign-in has been seen writing it.
-Infinitary never reads, copies or moves that sign-in, makes no account folder and never passes `AGY_CLI_FORCE_FILE_TOKEN_STORAGE`.
+HeyGM never reads, copies or moves that sign-in, makes no account folder and never passes `AGY_CLI_FORCE_FILE_TOKEN_STORAGE`.
 
 The several-account path, with each account's sign-in in a folder of its own, a second account, Make active and "Sign in with another Google account", stays in the code behind one switch, `antigravityMultiAccount` in `src/shared/providers.ts`, off in every build (docs/architecture.md §16.1).
-Every test process turns it on (`tests/helpers/antigravityMultiAccountRuns.ts`), and a launched app's core does when a journey names `INFINITARY_ANTIGRAVITY_MULTI_ACCOUNT=1` (`ANTIGRAVITY_ON`, `tests/e2e/agyStandIn.ts`), so that code stays tested; a test of the shipped path turns it off itself, and a journey of it launches with `ANTIGRAVITY_ONE_ACCOUNT`.
+Every test process turns it on (`tests/helpers/antigravityMultiAccountRuns.ts`), and a launched app's core does when a journey names `HEYGM_ANTIGRAVITY_MULTI_ACCOUNT=1` (`ANTIGRAVITY_ON`, `tests/e2e/agyStandIn.ts`), so that code stays tested; a test of the shipped path turns it off itself, and a journey of it launches with `ANTIGRAVITY_ONE_ACCOUNT`.
 While it is off, `keepsOneAccount` holds for Antigravity: the backend binds every account to `antigravity-login`, a second account is refused (`MachineLogins.refuseSecond`), and so is a sign-in with another Google account (`refuseAnother`).
 The window never reads the switch: the core's provider view says `oneAccount`, so the chip, once a row is there, is off with "Antigravity uses Antigravity CLI's sign-in on this computer", and the row offers no Make active and no other Google account.
 
-Connecting shows Google's terms first, whose second sentence says Infinitary uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own.
+Connecting shows Google's terms first, whose second sentence says HeyGM uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own.
 "Sign in with Google" asks the program whether it is signed in (`checkSignIn` in a `check` folder inside the account's folder, removed afterwards); a session that opens adds the account with no Google page and keeps its plan tier and models.
 Otherwise it runs the program's own sign-in, `agy acp --login` with no `--gemini-dir` and no file switch, after the version question every sign-in asks; the app opens Google's link and writes the pasted code to the program, as below, and the sign-in lands where the program keeps its own, as the terminal's would.
 Once that sign-in exits 0, it asks the program once more the same way, and a session that opens keeps the new sign-in's plan tier and models, so the lists name every model it offers at once; any other answer leaves the account signed in with the shipped list until the next offer check ("The model list").

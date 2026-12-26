@@ -30,7 +30,7 @@ import { closedPastWeek, type DropEffects } from "@shared/tasks";
 import { cutText } from "@shared/textCut";
 import { encode } from "@toon-format/toon";
 import { AxiError } from "axi-sdk-js";
-import { INBOX_COMMAND, INFINITARY_COMMAND } from "../integrations/commandWords";
+import { HEYGM_COMMAND, INBOX_COMMAND } from "../integrations/commandWords";
 import type { AxiArguments, AxiCommand, TaskAxiCli } from "./cli";
 import type { CaptainOp, CaptainOpInput, CaptainReply, InboxOp, InboxOpInput } from "./protocol";
 import { SKILL_TEXT } from "./skillText";
@@ -38,8 +38,8 @@ import { SKILL_TEXT } from "./skillText";
 export { SKILL_TEXT };
 
 /**
- * `infinitary-axi`, Infinitary from your terminal (docs/axi-commands.md,
- * "Infinitary from your terminal"; INF-1894 from INF-1893's agreed design,
+ * `heygm-axi`, HeyGM from your terminal (docs/axi-commands.md,
+ * "HeyGM from your terminal"; INF-1894 from INF-1893's agreed design,
  * the captain's picks: nouns with verbs as gh-axi, the raw verb `api`, the
  * six daily nouns with automation and knowledge, and setup as a thin skill
  * that points an agent at the command). Every verb asks the app as the
@@ -68,9 +68,9 @@ export type CaptainConnection = {
   ) => Promise<CaptainReply>;
 };
 
-const C = INFINITARY_COMMAND;
+const C = HEYGM_COMMAND;
 
-const DESCRIPTION = "Infinitary from your terminal, as you: your cards, your tasks and your crew.";
+const DESCRIPTION = "HeyGM from your terminal, as you: your cards, your tasks and your crew.";
 
 /** Rows a list prints unless `--limit` asks for others. */
 const ROWS = 50;
@@ -83,7 +83,7 @@ function invalid(message: string, help: string[] = []): never {
 
 function answerOf(reply: CaptainReply): Record<string, unknown> {
   if (reply.kind !== "answer")
-    throw new AxiError("Infinitary is still answering an earlier command; run this again", "BUSY");
+    throw new AxiError("HeyGM is still answering an earlier command; run this again", "BUSY");
   const { answer } = reply;
   if (answer.refused)
     throw new AxiError(
@@ -424,10 +424,10 @@ function checkboxAnswer(card: string, question: QuestionForm, values: string[]):
   return { name, values: ticks, changed: true };
 }
 
-/** What a card's button did that only Infinitary's window shows, in words. */
+/** What a card's button did that only HeyGM's window shows, in words. */
 function effectWords(effect: { target?: string } | undefined): Record<string, unknown> {
   return effect?.target
-    ? { window: `This button opens ${effect.target} in Infinitary's window; open it there.` }
+    ? { window: `This button opens ${effect.target} in HeyGM's window; open it there.` }
     : {};
 }
 
@@ -1446,7 +1446,7 @@ async function setup(
   );
 }
 
-/** The inbox's two verbs, kept word for word from `infinitary-inbox-axi`. */
+/** The inbox's two verbs, kept word for word from `heygm-inbox-axi`. */
 async function note(args: AxiArguments, connection: CaptainConnection): Promise<string> {
   const text = args.positional.join(" ").trim();
   if (!text) invalid("note takes the event's words", [`Usage: ${C} ${NOTE_USAGE}`]);
@@ -1461,7 +1461,7 @@ async function note(args: AxiArguments, connection: CaptainConnection): Promise<
   );
   return printed(args, data, [
     `Run \`${C} receipts\` to see when your first mate handled it`,
-    "listening 0 means no turned-on rule listens, so nothing wakes your first mate: turn on the Infinitary Inbox events rule in Settings → Automation",
+    "listening 0 means no turned-on rule listens, so nothing wakes your first mate: turn on the HeyGM Inbox events rule in Settings → Automation",
   ]);
 }
 

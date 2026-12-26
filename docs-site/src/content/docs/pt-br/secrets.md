@@ -21,7 +21,7 @@ Quando seu imediato mora em um Mac, a linha abaixo da lista nele diz “Guardado
 Em um computador que o controla, a linha nomeia esse Mac, como “Guardados em Mac mini, onde vive seu imediato. Sua tripulação os usa, mas nunca os vê.”
 No Linux e no Windows, ela diz que sua tripulação só os usa com a sua aprovação, mas que qualquer programa que você executa pode alcançá-los enquanto o cofre de segredos do seu sistema estiver desbloqueado.
 
-No Linux sem tela ou após uma inicialização com o chaveiro bloqueado, o Infinitary usa o TPM do computador, se disponível, assim que você desbloqueia o chaveiro.
+No Linux sem tela ou após uma inicialização com o chaveiro bloqueado, o HeyGM usa o TPM do computador, se disponível, assim que você desbloqueia o chaveiro.
 Se o computador usa o TPM sem armazenamento de segredos, não há cópia no chaveiro.
 O TPM abre os segredos na inicialização.
 A partir daí, os programas executados na sua conta podem lê-los.
@@ -55,15 +55,15 @@ Esquecer o remove do computador onde vive seu imediato, mas não desativa a chav
 ### Quando um tripulante precisa de um que você não guardou {#when-a-crewmate-needs-one-you-have-not-kept}
 
 Um tripulante que precisa de um segredo que você não guardou o pede pelo nome, nunca pelo valor.
-O Infinitary então mostra um cartão próprio, como “Adicionar Publicação do site a Segredos?”, com o motivo do tripulante nas palavras dele.
+O HeyGM então mostra um cartão próprio, como “Adicionar Publicação do site a Segredos?”, com o motivo do tripulante nas palavras dele.
 Quando você precisa criar ou encontrar o segredo por conta própria, o cartão também mostra **Como obter**: os passos, nomes ou lugares que o tripulante organizou para este caso, e uma linha dizendo quem os escreveu.
 Confira cada endereço que ele mostra antes de entrar nele.
 
-Digite ou cole cada valor no campo oculto que o Infinitary desenha no cartão e escolha **Salvar segredo**.
+Digite ou cole cada valor no campo oculto que o HeyGM desenha no cartão e escolha **Salvar segredo**.
 **Não salvar** não salva nada.
 O tripulante recebe o nome do segredo, nunca o valor, e cada uso continua pedindo sua permissão.
 
-Digite um segredo só em um campo que o Infinitary desenha, nunca no campo de resposta de um cartão nem na sua caixa de mensagem.
+Digite um segredo só em um campo que o HeyGM desenha, nunca no campo de resposta de um cartão nem na sua caixa de mensagem.
 
 ## Copiar um valor {#copy-a-value}
 
@@ -76,7 +76,7 @@ No Mac e no Windows, ele não passa para seus outros dispositivos.
 No Linux, uma ferramenta de histórico da área de transferência ainda pode guardá-lo, e a linha avisa isso.
 
 A linha então diz “Copiado. Ele sai da área de transferência às” e um horário, 90 segundos depois da cópia.
-O Infinitary tira o valor de lá nesse horário, ou quando você escolhe **Limpar agora**, ou quando você encerra o Infinitary.
+O HeyGM tira o valor de lá nesse horário, ou quando você escolhe **Limpar agora**, ou quando você encerra o HeyGM.
 Se você copiou outra coisa nesse meio-tempo, ele não mexe na sua área de transferência.
 
 No computador do imediato, a linha do segredo e o [Histórico de uso](#use-history-and-backups) mostram **Copiado por você**. Em um Mac ou PC com Windows vinculado, a linha mostra quando você autorizou a cópia, e o histórico identifica o computador que a autorizou, sem confirmar se o valor chegou à área de transferência dele.
@@ -87,24 +87,24 @@ Peça um a ele, e ele traz um cartão, como “Abrir Publicação do site em Seg
 
 ## Permitir um uso {#allow-a-use}
 
-Quando um tripulante quer usar um segredo, o Infinitary mostra um cartão, como “Dar a chave do App Store Connect a python3?”, com a tarefa que pediu acima do título.
+Quando um tripulante quer usar um segredo, o HeyGM mostra um cartão, como “Dar a chave do App Store Connect a python3?”, com a tarefa que pediu acima do título.
 O cartão diz exatamente o que o receberia:
 
 - **Segredo**: cada segredo, e o nome com que o programa o recebe.
 - **Executa**: o comando exato.
 - **Motivo do tripulante**: o motivo do tripulante, com as próprias palavras.
 
-**Tudo o que foi verificado** lista o que o Infinitary verificou sobre o programa, e o que não conseguiu verificar.
+**Tudo o que foi verificado** lista o que o HeyGM verificou sobre o programa, e o que não conseguiu verificar.
 Depois escolha:
 
 - **Só desta vez** dá o segredo só para esta execução.
 - **Permitir nesta tarefa** dá o segredo para esta execução e deixa qualquer programa dessa tarefa usar os mesmos segredos de novo até a tarefa fechar, com quaisquer argumentos ou script.
-  Isso continua valendo quando o Infinitary reinicia, até a tarefa fechar, você substituir o segredo ou clicar em **Encerrar acesso** na linha do segredo em Ajustes → Segredos.
+  Isso continua valendo quando o HeyGM reinicia, até a tarefa fechar, você substituir o segredo ou clicar em **Encerrar acesso** na linha do segredo em Ajustes → Segredos.
   Só aparece para a tarefa de um tripulante, e nunca para um segredo configurado para perguntar toda vez.
   Você também pode escolhê-lo em um celular, Mac ou PC com Windows que aprova usos de segredos, para que uma série de execuções de uma tarefa pergunte a você uma vez só.
   Quando o programa roda em outro computador que executa trabalho, vale só para as execuções dessa tarefa nesse computador, e a linha ao lado do botão diz o nome do computador.
 - **Sempre permitir** dá o segredo para esta execução e coloca cada segredo do cartão em [Sempre permitida](#always-allowed): qualquer programa, qualquer tarefa, qualquer um dos seus computadores, até você desativar nos Ajustes.
-  Só aparece no Infinitary do computador onde seu imediato mora.
+  Só aparece no HeyGM do computador onde seu imediato mora.
 - **Agora não** recusa, e a próxima execução pergunta de novo.
 
 Uma linha acima dos botões diz até onde vai cada um.
@@ -116,9 +116,9 @@ Quando o motivo do tripulante cita um teste, como experimentar uma chamada de vo
 Permitir nunca aprova nada além disso, como implantar ou enviar algo.
 O tripulante fica sabendo quando o programa começa, para seguir trabalhando, e se a execução terminou, nunca o que ela imprimiu.
 Um pedido espera por você enquanto a tarefa dele estiver aberta, então você pode respondê-lo horas depois.
-Se algo que ele usaria mudou nesse meio-tempo, como o programa ou o segredo, o Infinitary não executa nada e o tripulante pergunta de novo.
+Se algo que ele usaria mudou nesse meio-tempo, como o programa ou o segredo, o HeyGM não executa nada e o tripulante pergunta de novo.
 Um tripulante que pede de novo o mesmo programa com os mesmos segredos atualiza a execução que aguarda em vez de adicionar outra.
-Se o Infinitary fechar enquanto um pedido aguarda ou o programa dele roda, o tripulante fica sabendo como terminou quando o Infinitary abrir de novo.
+Se o HeyGM fechar enquanto um pedido aguarda ou o programa dele roda, o tripulante fica sabendo como terminou quando o HeyGM abrir de novo.
 
 Enquanto um pedido aguarda, Ajustes → Segredos o mostra no topo, com **Revisar pedido** para abrir o cartão dele.
 
@@ -130,14 +130,14 @@ Uma só confirmação permite cada execução marcada, cada uma exatamente como 
 **Permitir em cada tarefa** e **Sempre permitir** aparecem só quando todas as execuções do cartão poderiam tê-los.
 **Sempre permitir** coloca em Sempre permitida cada segredo que as execuções marcadas citam.
 Uma execução que pede enquanto o cartão está aberto entra nele, e tocar no cartão como ele era antes não faz nada; leia de novo e escolha.
-Um pedido que o Infinitary faz para si mesmo, e não para um tripulante, fica com um cartão próprio.
+Um pedido que o HeyGM faz para si mesmo, e não para um tripulante, fica com um cartão próprio.
 Um celular, Mac ou PC com Windows que aprova pelo computador onde seu imediato mora permite todas as execuções marcadas com um toque e uma confirmação nele, como Face ID, Touch ID ou Windows Hello, desta vez ou em cada tarefa.
-Um aparelho com uma versão mais antiga do Infinitary permite uma execução marcada a cada toque.
+Um aparelho com uma versão mais antiga do HeyGM permite uma execução marcada a cada toque.
 
 ### Quando uma conexão precisa de um {#when-a-connection-needs-one}
 
 Um servidor MCP que executa um programa pode precisar de uma chave que você já guarda em Segredos.
-Peça ao seu imediato para dá-la: o Infinitary mostra um cartão com o segredo, a conexão, o programa dela e a variável em que a chave chega.
+Peça ao seu imediato para dá-la: o HeyGM mostra um cartão com o segredo, a conexão, o programa dela e a variável em que a chave chega.
 **Permitir** pede que você confirme uma vez, e a conexão passa a receber a chave em cada início sem mais perguntas.
 O que você tinha ali em Sempre permitir continua, e você pode adicionar um novo servidor com o mesmo toque.
 Se o programa não iniciar com a chave, nada muda.
@@ -146,7 +146,7 @@ A conexão guarda a própria cópia: **Substituir** a atualiza ali também, enqu
 ## Decisões salvas {#saved-decisions}
 
 Abra **Acesso, histórico e recuperação** abaixo da lista de segredos e depois **Decisões salvas**.
-Cada decisão que você salvou com **Sempre permitir** numa versão anterior do Infinitary aparece como uma frase, e continua cobrindo só aquela execução exata.
+Cada decisão que você salvou com **Sempre permitir** numa versão anterior do HeyGM aparece como uma frase, e continua cobrindo só aquela execução exata.
 **Sempre permitir** não salva mais decisões novas: coloca os segredos em [Sempre permitida](#always-allowed).
 Aqui você pode **Remover** uma: seu computador pede que você confirme, e a tripulação pergunta de novo antes do próximo uso.
 
@@ -167,14 +167,14 @@ Sempre permitida é o seu sim para a tripulação usar o segredo e para o que is
 **Histórico de uso** marca cada uso assim com “Permitido pelo seu ajuste”.
 **Copiar valor** continua pedindo confirmação a cada vez.
 Substituir o segredo mantém o ajuste, e esquecê-lo remove o ajuste.
-Sua organização pode desativar Sempre permitida; aí cada segredo volta a perguntar, e o ajuste volta quando a política é retirada ([Gerenciar o Infinitary na sua organização](/pt-br/manage-in-your-organization/)).
+Sua organização pode desativar Sempre permitida; aí cada segredo volta a perguntar, e o ajuste volta quando a política é retirada ([Gerenciar o HeyGM na sua organização](/pt-br/manage-in-your-organization/)).
 
 ## Aprovar pelo celular {#approve-from-your-phone}
 
 Você pode permitir um uso pelo seu iPhone ou iPad quando estiver longe do computador.
 
 1. Em Ajustes → **Dispositivos**, ative **Aprova usos de segredos** na linha do seu celular.
-2. Abra o Infinitary no celular, que então mostra o código dele.
+2. Abra o HeyGM no celular, que então mostra o código dele.
 3. Escolha **Comparar códigos** e verifique se o código no cartão do seu computador é igual ao dos Ajustes do celular → **Este celular** → **Aprovações de Segredos**.
 4. Escolha **Confirmar e permitir** no seu computador, que pede que você confirme.
 
@@ -196,17 +196,17 @@ Se você guarda segredos em outra ferramenta, como o Automic Vault, um arquivo .
 3. O tripulante mostra um cartão, como “Trazer 3 segredos do Automic Vault?”, que diz o comando que ele executa ou o arquivo que ele lê, e por quê.
 4. Marque cada segredo que deseja guardar e escolha **Trazer para Segredos**, ou **Não trazer**.
 
-O Infinitary executa o comando ou lê o arquivo por conta própria, e guarda só o que você marcar.
+O HeyGM executa o comando ou lê o arquivo por conta própria, e guarda só o que você marcar.
 Para um arquivo como um arquivo .env, **Ler** primeiro lista os nomes que ele contém.
 O tripulante recebe nomes, nunca um valor, e a cópia na outra ferramenta continua como está.
-Você pode escolhê-los na janela do Infinitary no computador onde seu imediato mora, ou no cartão do seu iPhone ou iPad.
+Você pode escolhê-los na janela do HeyGM no computador onde seu imediato mora, ou no cartão do seu iPhone ou iPad.
 Quando o comando precisa de uma chave que o Segredos guarda, como a chave de desbloqueio do seu cofre, **Trazer para Segredos** pede que você confirme onde escolher, como uma permissão: um telefone, Mac ou PC com Windows precisa ter **Aprova usos de segredos** ativado antes.
 
 Se a ferramenta está em outro dos seus computadores que executam trabalho, diga o nome desse computador no seu pedido, e um tripulante que trabalha lá traz os segredos dele.
 O cartão continua aparecendo no computador onde seu imediato mora, com uma linha **No computador** que diz o nome do computador onde o comando é executado.
 Quando você escolhe **Trazer para Segredos**, esse computador executa o comando e envia só os segredos que você marcou, uma vez, pela conexão entre seus computadores.
 **Ler** envia uma vez cada valor que o arquivo contém, para que o cartão possa listar os nomes, e Segredos continua guardando só o que você marcar.
-Quando esse comando precisa de uma chave que o Segredos guarda, você confirma do mesmo jeito, e o Infinitary envia a chave para esse computador só para essa execução.
+Quando esse comando precisa de uma chave que o Segredos guarda, você confirma do mesmo jeito, e o HeyGM envia a chave para esse computador só para essa execução.
 
 ## Trazer uma chave de um site {#move-a-key-from-a-website}
 
@@ -216,18 +216,18 @@ Ele pode mostrar um cartão que traz a chave para Segredos, e você não copia n
 1. Leia o cartão: ele diz o site, a página, as palavras ao lado da chave, o nome com que ela será guardada e por quê.
 2. Escolha **Trazer para Segredos**, ou **Não trazer**.
 
-Quando você escolhe, o Infinitary lê a chave na página de novo, e não guarda nada se a página mudou.
+Quando você escolhe, o HeyGM lê a chave na página de novo, e não guarda nada se a página mudou.
 O tripulante recebe o nome da chave, nunca a chave.
 Texto digitado em uma página, como um número de cartão, um código ou uma senha, nunca é trazido assim.
 Quando um site só dá a chave pelo próprio botão Copiar ou dentro de uma caixa de texto, o tripulante pede em um cartão que você a cole em Segredos.
 
 ## Chaves das suas integrações {#keys-for-your-integrations}
 
-Quando você faz login no Google, GitHub, GitLab, Bitbucket ou em um servidor MCP, ou adiciona um servidor MCP com chaves, em Ajustes → **Integrações**, o Infinitary guarda essas chaves em Segredos.
+Quando você faz login no Google, GitHub, GitLab, Bitbucket ou em um servidor MCP, ou adiciona um servidor MCP com chaves, em Ajustes → **Integrações**, o HeyGM guarda essas chaves em Segredos.
 Ele também guarda a chave secreta do cliente do Google que você configura lá.
 Segredos as lista com **Gerenciar em Integrações** no lugar de Substituir e Esquecer.
 A chave de um servidor também oferece **Copiar valor**; a entrada de um login, não.
-O Infinitary as usa sem perguntar, porque fazer login, ou adicionar o servidor com as chaves dele, foi o seu consentimento.
+O HeyGM as usa sem perguntar, porque fazer login, ou adicionar o servidor com as chaves dele, foi o seu consentimento.
 Sua tripulação não pode vê-las nem pedir para usá-las.
 Saia da conta, ou remova o servidor, em Integrações para esquecê-las.
 Veja [Integrações](/pt-br/integrations/).
@@ -235,7 +235,7 @@ Veja [Integrações](/pt-br/integrations/).
 ## Histórico de uso e backups {#use-history-and-backups}
 
 **Histórico de uso** lista cada uso: quais segredos, o motivo, o programa, como foi permitido e como terminou, nunca um valor.
-Quando a execução de um tripulante falha por um motivo que o Infinitary consegue identificar, como um arquivo de que ela precisa e que a cópia deixou de fora, a linha também diz esse motivo, nunca a saída da execução.
+Quando a execução de um tripulante falha por um motivo que o HeyGM consegue identificar, como um arquivo de que ela precisa e que a cópia deixou de fora, a linha também diz esse motivo, nunca a saída da execução.
 Os usos que o app faz por conta própria com uma chave ou um login que você deu a ele, como **Pesquisa na web** ou um modelo de decisão, mostram os dez mais recentes um a um e contam os mais antigos em uma linha por dia, com como terminaram.
 Ele fica até você excluí-lo, com **Exportar histórico** e **Excluir histórico**.
 
@@ -251,7 +251,7 @@ Nele, Segredos continua guardando os logins de **Integrações**, mas nenhum nov
 Um aviso no topo da seção Segredos diz isso e como mudar, por exemplo instalando o pacote .deb, .rpm ou Arch.
 Em um computador Linux com o pacote .deb, .rpm ou Arch que não tem desktop na própria tela, ou que você acessa por área de trabalho remota ou SSH, o aviso indica configurar um dispositivo que aprova usos de segredos, como descrito abaixo.
 Em um PC com Windows assim, o aviso indica definir uma senha nas Configurações do Windows, em Contas → Opções de entrada, onde você também pode configurar o Windows Hello.
-Depois de cada início do Infinitary, ele aparece quando você clica em OK em Segurança do Windows sem digitar uma senha.
+Depois de cada início do HeyGM, ele aparece quando você clica em OK em Segurança do Windows sem digitar uma senha.
 **Adicionar segredo** e **Trazer de outra ferramenta** ficam desativados, assim como **Aprova usos de segredos** em Ajustes → **Dispositivos** nesse computador, **Remover** em **Decisões salvas** e **Parar aprovações**.
 Um uso coberto por uma decisão salva, ou cujos segredos estão todos em Sempre permitida, continua rodando.
 Se um celular, Mac ou PC com Windows já aprova usos de segredos, a seção diz o nome dele, assim como cada uso em espera: permita cada uso a partir dele, uma vez ou para a tarefa dele, e **Adicionar segredo** e **Trazer de outra ferramenta** continuam ativados.
@@ -276,17 +276,17 @@ Com o KWallet ou o KeePassXC, desbloqueie o armazenamento no próprio computador
 O cartão desaparece de todas as janelas assim que Segredos abre.
 
 Se o TPM for trocado ou apagado, escolha **Recuperar segredos** no cartão ou em Ajustes → Segredos e digite a senha do GNOME Keyring.
-O Infinitary bloqueia o chaveiro para verificar sua senha.
+O HeyGM bloqueia o chaveiro para verificar sua senha.
 Se ela estiver errada, ele permanece bloqueado.
 A recuperação mantém os valores, mas redefine as permissões salvas, “Sempre permitida” e os dispositivos de aprovação.
-Se você esqueceu a senha, usa KWallet ou KeePassXC ou não tem uma cópia válida, restaure um backup ou escolha **Recomeçar** em Ajustes → Segredos. O computador precisa confirmar sua identidade. Recomeçar apaga os valores. Se o computador usa um chaveiro, o Infinitary salva nele uma nova cópia de recuperação. Se ele estiver bloqueado, o Infinitary salva a cópia na próxima vez que ler os segredos com o chaveiro desbloqueado.
+Se você esqueceu a senha, usa KWallet ou KeePassXC ou não tem uma cópia válida, restaure um backup ou escolha **Recomeçar** em Ajustes → Segredos. O computador precisa confirmar sua identidade. Recomeçar apaga os valores. Se o computador usa um chaveiro, o HeyGM salva nele uma nova cópia de recuperação. Se ele estiver bloqueado, o HeyGM salva a cópia na próxima vez que ler os segredos com o chaveiro desbloqueado.
 
 Se o TPM abre os segredos mas o chaveiro impede a substituição, escolha **Desbloquear** e tente de novo. Se o TPM falhar em um computador que executa trabalho, entre novamente no serviço de hospedagem de código nesse computador.
 
 Se o cofre de segredos do seu computador estiver bloqueado, Segredos mostra **Armazenamento bloqueado**, com **Desbloquear ou verificar de novo**.
 Os pedidos continuam aguardando até ele abrir.
 
-Se Segredos não conseguiu confirmar se um salvamento foi mantido, ele para até você reiniciar o Infinitary: os Ajustes pedem que você reinicie e não oferecem **Desbloquear ou verificar de novo**, porque desbloquear não o traz de volta.
+Se Segredos não conseguiu confirmar se um salvamento foi mantido, ele para até você reiniciar o HeyGM: os Ajustes pedem que você reinicie e não oferecem **Desbloquear ou verificar de novo**, porque desbloquear não o traz de volta.
 Depois de reiniciar, Segredos mantém o salvamento só se o seu cofre de segredos o aceitou.
 
 No Linux, se o armazenamento de segredos ainda não tem chaveiro, Segredos mostra **Sem chaveiro**, com **Configurar chaveiro**: o sistema pede, no próprio computador Linux, a senha do novo chaveiro; escolha sua senha de login para que o chaveiro abra sempre que você entrar.
@@ -298,7 +298,7 @@ Se esse armazenamento for o GNOME Keyring, abra **Ajustes** e depois **Segredos*
 A senha vai uma única vez para o computador sem tela e não fica guardada em lugar nenhum.
 Com outro armazenamento de segredos, Segredos diz que só a própria tela daquele computador o abre.
 
-Se o Infinitary não conseguir mais ler o que guardou, Segredos mostra **Recuperação necessária** e não permite nenhum uso.
+Se o HeyGM não conseguir mais ler o que guardou, Segredos mostra **Recuperação necessária** e não permite nenhum uso.
 **Opções de recuperação** abre **Backup e restauração**, para restaurar de um backup.
 **Começar do zero** apaga seus segredos guardados, as decisões salvas, as aprovações de dispositivos e os acessos temporários, e não pode ser desfeito.
 Você pode confirmar **Restaurar do backup** ou **Começar do zero** em um Mac ou PC com Windows configurado para aprovar se o imediato ainda puder verificar a aprovação desse computador. Sem esse registro, você precisa confirmar no computador do imediato.

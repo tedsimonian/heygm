@@ -45,6 +45,7 @@ Commit and PR naming,
 Clean UI,
 Programs,
 Casual projects,
+Game craft,
 Lessons,
 Batched pull requests,
 Pull request comments,
@@ -53,7 +54,6 @@ Heartbeat,
 Self-improvement,
 Computer cleanup,
 Moving secrets in,
-Moving from kunchenguid/firstmate,
 Feedback,
 Advanced architecture,
 Formal verification),
@@ -77,7 +77,7 @@ The `app_state` description says the reads include it; the read changes nothing 
 
 ## From a project
 
-A repository's own `.infinitary/runbooks/` folder brings runbooks for the project it is in (docs/project-files.md, "Runbooks").
+A repository's own `.heygm/runbooks/` folder brings runbooks for the project it is in (docs/project-files.md, "Runbooks").
 `ProjectRunbooks` (`src/core/projectFiles/projectRunbooks.ts`) reads them with the project's files and keeps the switches and kept copies of those the captain added; `Runbooks.bindProjects` serves them.
 Each one's id is its folder's name and its repository's id joined by `@`, so it never shares an id with a built-in, added or personal runbook, or with another project's.
 
@@ -312,6 +312,7 @@ Its retrieval line follows INF-1441: a fact or how/why answer from what the app 
 Programs has its own switch, so turning Common workflows off does not remove the programs guidance.
 Its first-mate guide sends a programs ask to one crewmate nudged to use `start_program`, and its `programs` skill holds the dialect, the shapes and the bound for that crewmate; turning it off serves neither, and no crewmate is served `start_program` (`docs/programs.md`, "Starting a program").
 Casual projects holds the small-project setup guidance.
+Game craft holds the guide that picks a game development skill for each job, and 19 skills copied from gamedev-craft under its MIT license (`resources/runbooks/game-craft/CREDITS.md`).
 Lessons holds its first-mate section and the lesson skill with its tested card parts and warm voice.
 Its guide points to the workspace-owned `personal-panel/parts/lesson/` template; executable panel source is not inside the runbook's guidance skill.
 It declares ongoing work and a requested intelligence rather than a special task kind.
@@ -381,7 +382,7 @@ which reads its window through `tasks` and `conversation` (`docs/axi-commands.md
 Its skills `crew-review`,
 `development-review`,
 `architecture-review` and `backlog-upkeep` each state one review's outcome and what it reads,
-including the app's user guide in the Infinitary source;
+including the app's user guide in the HeyGM source;
 `review-card` holds the shape every review's one decision card shares.
 Computer cleanup supplies the first mate’s ask-first procedure and the `computer-cleanup` skill for a look on a computer short on memory or whose heavy-run line a finished task's run blocks, after the captain agrees to use their plan’s allowance.
 It starts off (`startsOff`), so a person setting up a fresh install meets no cleanup offer.
@@ -391,7 +392,6 @@ Its manifest's `offers` also names `cleanup-look`, so the sheet that moves the f
 It names `fseventsd-watch` too, so the home reads no computer's file change service, and raises no notice, card or note about it, while it is off (`docs/fseventsd.md`).
 Disabling it removes both guides through the existing instruction-refresh and new-session doors; pressure facts and the unconditional no-kill instruction remain, and already running conversations keep what they received.
 Moving secrets in holds only the `bring-secrets` skill, with no first-mate or crew section, so no session is served its guidance: a crewmate opens it when its task moves secrets from another tool into Secrets, and reads only the recipe file for that tool (`docs/secrets.md`, "How a move starts").
-Moving from kunchenguid/firstmate supplies the first mate's six-sentence guide and the `from-firstmate` skill (with its layout, mapping, live-work and survey schema files) for moving projects, queued work, standing preferences and secrets files from a `kunchenguid/firstmate` folder without changing that folder (`docs/from-firstmate.md`).
 Feedback supplies the first mate's guide for a `/feedback` request, which starts one feedback task at once with no card, and the `feedback-report` skill, the crewmate's drafting procedure (`docs/feedback.md`).
 Advanced architecture is an experiment and starts off (`startsOff`).
 It maps a project as flat diagrams of its parts, the links between them and the state machines inside them, and shows what a change moves on that map.

@@ -60,7 +60,7 @@ async function clickFirstmateMerge(h: Harness): Promise<void> {
 // Intent: INF-15983, filed from INF-15371 in its crewmate's words: "A merge
 // with no kept approval records nothing when the host answers queued", so
 // "the queue's later merge is read as one made outside the app" and "its
-// .infinitary change waits for Apply". The goal: such a merge, "which the
+// .heygm change waits for Apply". The goal: such a merge, "which the
 // queue then merges at the version handed over, counts as the captain's for
 // project files instead of waiting for Apply". A merge at another version, or
 // one nothing handed to the queue, still waits, and so does one after a kept

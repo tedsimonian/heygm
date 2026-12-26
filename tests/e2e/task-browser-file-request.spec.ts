@@ -30,7 +30,7 @@ test("a page's file request never shows its window: the crewmate attaches from i
 }, info) => {
   void browserName;
   test.setTimeout(120_000);
-  const dir = scratchDir("infinitary-browser-files-");
+  const dir = scratchDir("heygm-browser-files-");
   const workingCopy = join(dir, "work");
   const elsewhere = join(dir, "elsewhere");
   mkdirSync(workingCopy);
@@ -79,7 +79,7 @@ test("a page's file request never shows its window: the crewmate attaches from i
             type Reading = { shown: () => Promise<boolean> };
             const engines = (
               globalThis as Record<symbol, Set<{ pages: () => Reading[] }> | undefined>
-            )[Symbol.for("infinitary.taskBrowser.chromeEngines")];
+            )[Symbol.for("heygm.taskBrowser.chromeEngines")];
             const inChrome = await Promise.all(
               [...(engines ?? [])].flatMap((engine) => engine.pages().map((page) => page.shown())),
             );

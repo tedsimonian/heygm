@@ -35,7 +35,7 @@ describeSessionContract({
   advancesSessionClock: false,
   cleanup: placedContractCleanup,
   world: async () => {
-    const dir = scratchDir("infinitary-placed-agy-contract-");
+    const dir = scratchDir("heygm-placed-agy-contract-");
     const scenario = join(dir, "scenario.json");
     const log = join(dir, "acp.jsonl");
     const offered = antigravityAvailableModels()[0];

@@ -19,11 +19,11 @@ export function useCrewGroupingShown(): boolean {
     let heard = false;
     const read = (devices: readonly DeviceView[]) =>
       setOtherWorker(devices.some((device) => deviceRunsWork(device.kind) && !device.onThisMac));
-    const off = window.infinitary.devices.onDevices((devices) => {
+    const off = window.heygm.devices.onDevices((devices) => {
       heard = true;
       read(devices);
     });
-    void window.infinitary.devices.list().then(
+    void window.heygm.devices.list().then(
       (devices) => {
         if (!heard) read(devices);
       },

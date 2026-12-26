@@ -11,7 +11,7 @@ import { JOURNEYS, plainTaps, TAP_OWNER, tapProblem } from "../scripts/phone-tap
  * is the code's own file; the refused line is the one that dropped its tap.
  */
 describe("the tap check", () => {
-  const JOURNEY = "ios/Infinitary/InfinitaryUITests/PhoneJourney.swift";
+  const JOURNEY = "ios/HeyGM/HeyGMUITests/PhoneJourney.swift";
   const owner = readFileSync(TAP_OWNER.path, "utf8");
 
   it("passes the taps tapOnPhone itself sends", () => {
@@ -34,7 +34,7 @@ describe("the tap check", () => {
     const taps = plainTaps(JOURNEY, text);
     expect(taps).toEqual([{ path: JOURNEY, line: 5 }]);
     expect(taps.map(tapProblem)[0]).toMatch(
-      /^ios\/Infinitary\/InfinitaryUITests\/PhoneJourney\.swift:5: .* tapOnPhone/,
+      /^ios\/HeyGM\/HeyGMUITests\/PhoneJourney\.swift:5: .* tapOnPhone/,
     );
   });
 
@@ -65,7 +65,7 @@ describe("the tap check", () => {
 // The phone journey rule in docs/testing.md: only the corresponding observation or gesture owner may time a
 // wait or inject a touch. These are the calls the card, keyboard, settings and shared clock paths use.
 describe("phone journey waits and steady taps", () => {
-  const swift = "ios/Infinitary/InfinitaryUITests/";
+  const swift = "ios/HeyGM/HeyGMUITests/";
   const cases = [
     [swift, "PhoneKeys.swift", "tapOnPhone", "element.tap()"],
     [swift, "PhoneKeys.swift", "doubleTapOnPhone", "viewer.doubleTap()"],

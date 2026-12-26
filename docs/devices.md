@@ -19,7 +19,7 @@ The connection that carries a paired device's requests and pushes is `docs/conne
 
 - **A device** is one of three kinds, set at the home and never by the device (`deviceKindSchema`, `src/shared/devices.ts`):
   - `mac`: another Mac, however it was added - a link pasted at its first launch, a command, or its address.
-    It can control this first mate while Infinitary is open there (`docs/view.md`), and it can run work: there the app itself runs the work, started with no window (`docs/helper.md`).
+    It can control this first mate while HeyGM is open there (`docs/view.md`), and it can run work: there the app itself runs the work, started with no window (`docs/helper.md`).
   - `work`: runs work only - another macOS user on this Mac, which never controls, or another Mac added before a Mac could do both.
     Its work asks only the work requests about a conversation its home opened there, and is asked only its home's orders (`docs/helper.md`, "Holding a conversation").
   - `view`: only controls - a Mac that joined with a link before a Mac could do both, or a second app on this Mac (below, "Joining").
@@ -111,7 +111,7 @@ Joining says the same in every place the person reads it:
 
 - The joining window asks "This link lets this computer take work for the first mate on the computer at 192.168.1.20.
   It cannot control it." with Take work for it (`JoinAnotherMac`, `docs/view.md`, "Joining").
-- The command in Terminal asks with "It takes work only and cannot control your first mate." or "It can control your first mate from Infinitary opened on this computer, and takes no work.", and its last words say the same (`macAsk`, `joined`, `src/core/helper/words.ts`).
+- The command in Terminal asks with "It takes work only and cannot control your first mate." or "It can control your first mate from HeyGM opened on this computer, and takes no work.", and its last words say the same (`macAsk`, `joined`, `src/core/helper/words.ts`).
 - Activity says "Mac mini joined.
   It takes work only and cannot control your first mate." or "MacBook Air joined.
   It can control your first mate and takes no work.", from the `can` on `device_joined` (`deviceJoinedOnlySaid`), naming this computer as a place (`PLACE_SAID`) so a computer that controls it names the first mate's computer; the link panel's joined line says the same, and asks for no project or sign-in from a computer that only controls.
@@ -119,9 +119,9 @@ Joining says the same in every place the person reads it:
 - The first mate's card for a computer the captain asked to only take work or only control opens + A computer with only that switch on (`addFormCan`, `abilityFormOffer`, below, "Asking the first mate").
 - Settings -> Devices' first mates list says of one this computer takes work for but cannot control "Cannot control it · This computer takes work for it", with no Switch (`docs/view.md`, "A computer that cannot control").
 
-A home whose window lists no `device-add-abilities` refuses nothing new; a window that sends answers to such a home is refused with "Update Infinitary on Mac mini before choosing what a computer can do as you add it."
+A home whose window lists no `device-add-abilities` refuses nothing new; a window that sends answers to such a home is refused with "Update HeyGM on Mac mini before choosing what a computer can do as you add it."
 (`src/main/view/viewBackend.ts`).
-An older Infinitary reads a link with `can` as damaged, since its link reader refuses parts it does not know, so a computer added with one switch off needs this version.
+An older HeyGM reads a link with `can` as damaged, since its link reader refuses parts it does not know, so a computer added with one switch off needs this version.
 
 ### While it works
 
@@ -140,7 +140,7 @@ The phone apps show no list of computers, so they show no switch.
 ### Staying awake while it works
 
 Each computer's row in Settings -> Devices has one line on whether it stays awake while it works, in its "While it works" group, with no switch: standing directions change it (`docs/helper.md`, "Staying awake while it works").
-It reads "Stays awake while it works" by default while plugged in, "Sleeps as usual: on battery" on battery, "Sleeps as usual" where a direction lets it sleep plugged in and the answer names none, the standing direction that decided, quoted and cut to 80 characters with the whole in the line's tooltip, or "Infinitary cannot keep it awake" on a Linux computer where no desktop and no `systemd-inhibit` takes the hold.
+It reads "Stays awake while it works" by default while plugged in, "Sleeps as usual: on battery" on battery, "Sleeps as usual" where a direction lets it sleep plugged in and the answer names none, the standing direction that decided, quoted and cut to 80 characters with the whole in the line's tooltip, or "HeyGM cannot keep it awake" on a Linux computer where no desktop and no `systemd-inhibit` takes the hold.
 The device view carries it as `awake` (`awakeLineSchema`, `src/shared/awake.ts`), and this computer's row reads it from `inf:devices:own-name`; an older view never receives it, and a computer that runs work shows none until it answers the awake order.
 The phone apps show no list of computers, so they show no line.
 
@@ -181,7 +181,7 @@ The app checks them itself, so they hold whichever decision model answers and wh
 - **Where they show.**
   Each computer's row reads "Takes work the app sends it on its own at any time", or "only" followed by its hours in the window's language, naming the zone when it is not the window's own.
   The device view carries them as `workHours`, and this computer's row reads its own from `inf:devices:own-name`; a view whose hello does not list `computer-work-hours` never receives them.
-  The phone apps show no list of computers that run work, so they show no line, and the hours change from any computer's Infinitary window.
+  The phone apps show no list of computers that run work, so they show no line, and the hours change from any computer's HeyGM window.
 - **What they decide.**
   Only work the app places by itself follows them:
   a computer the captain names for a task,
@@ -231,16 +231,16 @@ No session is resumed: the home issues no ticket it can resume and keeps no sess
 ## The link
 
 ```
-infinitary://join?as=mac&at=192.168.1.20:47623&key=<pin>&code=<code>
+heygm://join?as=mac&at=192.168.1.20:47623&key=<pin>&code=<code>
 ```
 
-A pasted link reads in either scheme: `infinitary://join?` (what a home builds) or `firstmate3000://join?`, which a computer from before the rename built, with the same parts.
-Firstmate 3000's computers from before the bridge release read only the old scheme (`docs/infinitary-rename.md`).
+A pasted link reads in either scheme: `heygm://join?` (what a home builds) or `firstmate3000://join?`, which a computer from before the rename built, with the same parts.
+Firstmate 3000's computers from before the bridge release read only the old scheme (`docs/heygm-rename.md`).
 
 | Part | What it is |
 | --- | --- |
 | `as` | The kind the home made the link for: `mac` for another Mac, by a link, a command or its address, and `work` for another user on this Mac, by its command. A device that cannot be that kind refuses the link before using it. The home makes no new link for a `view` (`inf:devices:invite` refuses one), and still reads one an older home made. |
-| `at` | Where the device dials first, as `host:port`: an address, or a name the device resolves. An older Infinitary reads only this part. |
+| `at` | Where the device dials first, as `host:port`: an address, or a name the device resolves. An older HeyGM reads only this part. |
 | `also` | The other addresses to try after `at`, comma-separated in one optional part, at most eight. Absent when the link names one address. |
 | `key` | The home's pin, 43 characters. |
 | `code` | 32 random bytes, base64url, 43 characters. Good for one use, for ten minutes. |
@@ -252,18 +252,18 @@ Using it once spends it, ten minutes after it was made it expires, Stop it close
 A device that uses a closed link is refused as `unknown`.
 
 `inf:devices:invite` answers the link only to the window that asked: this Mac's own, or a computer that controls this first mate (below).
-This account's own `infinitary link` asks the running app's phone door for one instead, and prints it (`docs/run.md`, "A link by command"; below, "A phone that joins by its address").
+This account's own `heygm link` asks the running app's phone door for one instead, and prints it (`docs/run.md`, "A link by command"; below, "A phone that joins by its address").
 Its catalog action is the captain's own (`device-invite`, tier `hands`): the first mate can only offer the card whose button makes one there ("Asking the first mate", below), and `app_change` reads back only the list after a change.
 No log line, feed line, record entry, card or error carries a link or a code.
 
-Nothing on either Mac answers the `infinitary:` or `firstmate3000:` scheme.
+Nothing on either Mac answers the `heygm:` or `firstmate3000:` scheme.
 A link is pasted by its person, and a device joins only after that person confirms the kind and the address it names: the app on another Mac at its first launch (`docs/view.md`, "Joining"), and a computer that runs work in Terminal, by the command that carries its link, with a typed yes (below, "Joining by a command"; `docs/helper.md`, "Joining").
 A device never joins because a page or a document opened a link.
 
 ## Joining
 
-1. The device reads the link with `parsePairingLink` and refuses one it cannot read or whose `as` it cannot be: Infinitary at its first launch takes a link for a Mac (or an older home's `view`), and the work mode a link for a Mac or for another user.
-   A phone first sorts a scanned code or a pasted text (`JoinText` in each phone kit): any `infinitary:` text is read as a link, Infinitary's own download address says it gets the app and points to Join, and anything else says it joins no computer, so a phone never calls Get the app's code a damaged link (`docs/ios.md`, "Joining and trust").
+1. The device reads the link with `parsePairingLink` and refuses one it cannot read or whose `as` it cannot be: HeyGM at its first launch takes a link for a Mac (or an older home's `view`), and the work mode a link for a Mac or for another user.
+   A phone first sorts a scanned code or a pasted text (`JoinText` in each phone kit): any `heygm:` text is read as a link, HeyGM's own download address says it gets the app and points to Join, and anything else says it joins no computer, so a phone never calls Get the app's code a damaged link (`docs/ios.md`, "Joining and trust").
 2. It makes its own key, opens TLS 1.3 to each address in turn, `at` then each of `also`, and sends no request until the home's public key hashes to `key`.
    It keeps the address that answered.
    A link with `via` is dialed only through the private socket this Mac's SSH connection forwards there, never at `at` (`docs/connection.md`, "Where a device dials").
@@ -271,11 +271,11 @@ A device never joins because a page or a document opened a link.
    Inside the handshake the device has shown only its certificate and a signature bound to that handshake.
 3. On that socket it sends `POST /pair` with `{ "code", "kind", "name" }`, its `kind` the link's.
    A device that may run work adds `"user": { "name", "uid" }`, the user it runs as, by name and number (`thisDeviceUser`, `src/core/devices/deviceUser.ts`); a Windows PC, whose users have no number, says its security identifier, `"user": { "name", "sid" }`, read from Windows' own `whoami` (`deviceUserSchema`, `src/shared/connection.ts`).
-   A user's name may hold a space, as Windows' often do, but never at either end; the work mode adds `"found": { "git", "claudeCode" }`, what it has there (`docs/helper.md`, "Joining"); and Infinitary at its first launch adds `"window": true`.
+   A user's name may hold a space, as Windows' often do, but never at either end; the work mode adds `"found": { "git", "claudeCode" }`, what it has there (`docs/helper.md`, "Joining"); and HeyGM at its first launch adds `"window": true`.
    `name` is the device's own label, such as its computer name.
-   The home pairs it as the link's kind, but for a link for a Mac used from this Mac itself (`joinedKind`): Infinitary at a second app's first launch joins as a `view`, and the work mode as another user here as `work`, refused as `same-user` when it runs as the home's own user.
+   The home pairs it as the link's kind, but for a link for a Mac used from this Mac itself (`joinedKind`): HeyGM at a second app's first launch joins as a `view`, and the work mode as another user here as `work`, refused as `same-user` when it runs as the home's own user.
    A phone adds `"system": "ios"` or `"system": "android"` and no `user`: it joins as a `view` whichever link it used, a link for a Mac or an older home's `view`, so it is never a computer a project can run on and Settings -> Devices' "Runs on" never lists it.
-   Infinitary at its first launch on a Windows PC adds `"system": "windows"` with its `user`, and joins a link for a Mac as a Mac does, a computer that controls and runs work (`systemRunsWork`, `src/shared/devices.ts`; INF-4260's plan, piece 10: "A PC joined as a window can also run work, with no new link").
+   HeyGM at its first launch on a Windows PC adds `"system": "windows"` with its `user`, and joins a link for a Mac as a Mac does, a computer that controls and runs work (`systemRunsWork`, `src/shared/devices.ts`; INF-4260's plan, piece 10: "A PC joined as a window can also run work, with no new link").
    A PC that joined before Windows ran work, as a `view`, stays one; it joins again with a new link to run work.
    An older home refuses the identifier as `malformed`, and a home on a version from before a Windows PC ran work is sent the system too, so it lists the PC as a `view`.
    A link made for another user here is not for a phone (409 `kind`).
@@ -289,7 +289,7 @@ A device never joins because a page or a document opened a link.
 | 400 `malformed` | The body is not the shape above, or a computer that runs work sent no user. An older home also answers it to a phone's `system` and to `controls` (below, "A computer that only controls"). |
 | 401 `unknown` | No open link has that code |
 | 401 `unproven` | The device showed no key of its own |
-| 409 `kind` | The link was made for another kind, or Infinitary at its first launch, or a phone, used a link for another user, or the joined kind has none of the parts the link grants (above, "Choosing what it can do") |
+| 409 `kind` | The link was made for another kind, or HeyGM at its first launch, or a phone, used a link for another user, or the joined kind has none of the parts the link grants (above, "Choosing what it can do") |
 | 201 `{ "deviceId", "kind" }`, with `again` | A device finding its home again showed a key on the list (below, "Finding the home again"). The link is spent and the entry stays as it was, kind and all: a computer that runs work finds its home with any link that adds one, and a phone, a view, with a link for a Mac. |
 | 409 `paired` | That key is on the list already, and the device did not ask `again`. One entry per key keeps Remove whole. |
 | 409 `same-user` | A computer that runs work dialed from this Mac as the user the home runs as, by its number, or on Windows by its security identifier, which a Windows home reads from `whoami` at its start and until then refuses every identifier, since one might be its own (`docs/helper.md`, "The home's side") |
@@ -330,7 +330,7 @@ So the moment one joins, the host files one card, "Finish setting up Mac mini" o
   An answered card stays closed across connection changes and returns only when a setup need or its offered action changes.
   If the sign-in read did not answer, the card says so and notes that the computer may need this computer's version.
 - **Its rows.**
-  "A subscription of its own", done once the computer reports any account there, whatever its allowance read (the captain's pick: a Claude login whose allowance macOS there will not let Infinitary read still counts); "Its own GitHub sign-in, to clone and push", done once it reports a sign-in for GitHub, whatever its health; and last, "A project that runs there", worded as optional - a computer with no project runs nothing, and that is fine - done once a project's Runs on names it.
+  "A subscription of its own", done once the computer reports any account there, whatever its allowance read (the captain's pick: a Claude login whose allowance macOS there will not let HeyGM read still counts); "Its own GitHub sign-in, to clone and push", done once it reports a sign-in for GitHub, whatever its health; and last, "A project that runs there", worded as optional - a computer with no project runs nothing, and that is fine - done once a project's Runs on names it.
   Each row carries its id and whether it is done (`data-setup-row`, `data-done`), so a reader takes the fact, never the words.
 - **Its buttons.**
   While work is in reach and has reported, the card footer offers one button per open row that has a usable Settings destination.
@@ -359,7 +359,7 @@ A Mac that joined with its window also runs its work in the background, and its 
 When it cannot, the window tells this Mac why (`inf:devices:work-setup`), and `Computers` keeps what each Mac's window last said while that window is connected (`heardWorkSetup`).
 The row of a Mac whose window is connected and whose work is not in reach carries `workSetup` (`deviceWorkSetupSchema`, `src/shared/workSetup.ts`):
 
-- `blocked` with the window's own reason: another first mate's work there (`other-home`), this first mate's work under another entry on the list (`other-entry`), an earlier removal there not finished (`removal-unfinished`), work there a newer Infinitary saved, which that window's version cannot read (`newer-work`), the app running from a disk image or a moved-aside copy (`app-place`), the system refusing the background (`background-off`), or no background the app can use (`no-background`);
+- `blocked` with the window's own reason: another first mate's work there (`other-home`), this first mate's work under another entry on the list (`other-entry`), an earlier removal there not finished (`removal-unfinished`), work there a newer HeyGM saved, which that window's version cannot read (`newer-work`), the app running from a disk image or a moved-aside copy (`app-place`), the system refusing the background (`background-off`), or no background the app can use (`no-background`);
 - `starting` for `WORK_REACH_GRACE_MS` (30 seconds) after the window found a run or asked the background for one;
 - after that moment a run that has not reached this Mac is `blocked` with this Mac's own reading: `local-network` when its work's dial is held on the local network (below, "Held on the local network"), and `not-reached` otherwise;
 - while this Mac updates or restarts that work (`updatingOf`), its work is out of reach on purpose and the row reads updating, so this Mac reads nothing of its reach, and a run the window found is neither `starting` nor `blocked` until that is over; a reason the window found itself still shows.
@@ -367,7 +367,7 @@ The row of a Mac whose window is connected and whose work is not in reach carrie
 Held on the local network is decided from the work's own contact alone: the window's connection never writes when that Mac was last seen (`viewContact`), so a connected window does not hide that its work's dial is held.
 A window that goes takes what it said with it, and says it again at its next connection.
 Fix it on the row (`inf:devices:fix-work`) sends that Mac's window, connected now, a live frame outside the numbering (`inf:devices:set-up-work`, `HomeConnection.liveToView`), and its window checks again; it answers `asked: false` when no window of that Mac is connected.
-When the background started the app there because the copy it named was gone, the report says so (`copyGone`), and this Mac's feed says once that its work starts from the Infinitary installed there.
+When the background started the app there because the copy it named was gone, the report says so (`copyGone`), and this Mac's feed says once that its work starts from the HeyGM installed there.
 An older window never reports, and its row reads as before.
 
 ## Joining by a command
@@ -375,69 +375,69 @@ An older window never reports, and its row reads as before.
 A computer that runs work joins by one command, run once in Terminal as the macOS user who should run the work (design skill `components/devices/AddAMac`).
 The command carries a link inside it, with the link's rules: it works once, for ten minutes, it exists only after the captain's own click, and it lives in Settings -> Devices' panel alone.
 A command for another Mac that downloads this computer's published version there has a link that lasts thirty minutes from the start instead (`DOWNLOAD_COMMAND_LINK_TTL_MS`, captain's choice on INF-369), so on a slow network both the download and the copy from this Mac it falls back to fit: for today's 401 MB app at 1 MB a second, about 6.7 minutes each and a minute to join, which leaves the person about 15 minutes to run it.
-A command that gets Infinitary from this Mac alone keeps ten minutes, and the expired words name the lifetime its link had.
+A command that gets HeyGM from this Mac alone keeps ten minutes, and the expired words name the lifetime its link had.
 `inf:devices:invite` with `command` (`another-mac` or `another-user`) answers the link and the command (`joinCommand`, `src/core/devices/joinCommand.ts`): the command for another Mac carries a link for kind `mac`, and the one for another user a link for kind `work`.
-A Mac joined by its command can open Infinitary there any time to control this one, with no new link (`docs/view.md`, "A Mac that runs work"), and its Terminal says so.
-A Linux computer joins a Mac or a Linux home by the command for another computer, with or without a screen (INF-1181); one with a screen may instead paste a link into its own Infinitary at its first launch (`docs/view.md`, "Joining"), and a Mac joins a Linux home either way: each runs its own system's Infinitary, and its work runs in that system's background (`docs/helper.md`, "In the background").
-On Linux with no display (neither `DISPLAY` nor `WAYLAND_DISPLAY`), Infinitary's window does not start: it says "Infinitary's window needs a screen, and this computer has none." and "To run your first mate's work here, use Run a command there in Devices on your other computer, then run that command here.", and exits 1 (`src/main/noScreen.ts`).
-The command for another computer runs on a Mac or on a Linux computer with an x64 or ARM64 chip, and gets Infinitary for that computer's system (below, "Infinitary for another system").
-A Mac with no Infinitary to send for any system - a development run, or an installed one that is no release - refuses to make it at once: "This copy of Infinitary cannot send itself to another computer; only an installed one can."
-A Linux home with none to send still makes it, since a Linux computer with Infinitary installed joins with that copy; on any other computer the command says "MacBook Pro cannot send Infinitary for this computer.", "Install Infinitary here, then run this command again." and "Nothing changed on this computer." once the home answers it has nothing to send.
+A Mac joined by its command can open HeyGM there any time to control this one, with no new link (`docs/view.md`, "A Mac that runs work"), and its Terminal says so.
+A Linux computer joins a Mac or a Linux home by the command for another computer, with or without a screen (INF-1181); one with a screen may instead paste a link into its own HeyGM at its first launch (`docs/view.md`, "Joining"), and a Mac joins a Linux home either way: each runs its own system's HeyGM, and its work runs in that system's background (`docs/helper.md`, "In the background").
+On Linux with no display (neither `DISPLAY` nor `WAYLAND_DISPLAY`), HeyGM's window does not start: it says "HeyGM's window needs a screen, and this computer has none." and "To run your first mate's work here, use Run a command there in Devices on your other computer, then run that command here.", and exits 1 (`src/main/noScreen.ts`).
+The command for another computer runs on a Mac or on a Linux computer with an x64 or ARM64 chip, and gets HeyGM for that computer's system (below, "HeyGM for another system").
+A Mac with no HeyGM to send for any system - a development run, or an installed one that is no release - refuses to make it at once: "This copy of HeyGM cannot send itself to another computer; only an installed one can."
+A Linux home with none to send still makes it, since a Linux computer with HeyGM installed joins with that copy; on any other computer the command says "MacBook Pro cannot send HeyGM for this computer.", "Install HeyGM here, then run this command again." and "Nothing changed on this computer." once the home answers it has nothing to send.
 
 - **Running as another user on this Mac**: this Mac's own app started in its work mode with the link, `'<app>' work join '<link>'` (in a development run, Electron and the checkout's folder before `work`).
   The app asks its yes and joins (`docs/helper.md`, "Joining").
   On a Linux home it is that computer's own Linux app, started as it starts again past its next update (`appLauncher`, `docs/helper.md` "In the background"), and the other user's work draws on a display of its own (`docs/helper.md`, "No screen needed").
   Its link names `127.0.0.1`, which that user reaches from this Mac itself whatever network this Mac is on, so a new address never strands its work (below, "Finding the home again").
   On a Windows home it is one line for PowerShell that starts `(Join-Path $env:LOCALAPPDATA '<program>') work join <link>` as a .NET process with its input piped, the program and its command line in PowerShell's single quotes (`powerShellWord`) and each word of that command line quoted as Windows reads it back (`windowsWord`; INF-4260's plan, piece 10, the captain: "Yes, as part of piece 10").
-  Windows installs Infinitary for each account in its own `%LOCALAPPDATA%\Programs`, which no other account may read, so the line names the program at the same place in the folder of the account that runs it, which installs Infinitary first; the program asks its yes in that PowerShell window and the line waits until it is done.
+  Windows installs HeyGM for each account in its own `%LOCALAPPDATA%\Programs`, which no other account may read, so the line names the program at the same place in the folder of the account that runs it, which installs HeyGM first; the program asks its yes in that PowerShell window and the line waits until it is done.
   A program with a window cannot read what is typed in that PowerShell window (the installed app's read ended at once on a fresh Windows 11 PC), so once the person starts typing, PowerShell reads their line and writes it into the program's input, which the program reads as a piped yes; a program that ends without asking leaves the line waiting for nothing, and a stopped line closes that input, which the program reads as no answer.
-  Settings -> Devices says "Sign in to Windows as the user who should run the work, install Infinitary there, and run this once in PowerShell."
+  Settings -> Devices says "Sign in to Windows as the user who should run the work, install HeyGM there, and run this once in PowerShell."
 - **Another computer**: one line, `/bin/sh -c '<script>' firstmate '<link>' '<this Mac's name>' '<address>' ...`.
   The script is the same every time and names no value; every value is its own quoted word after it, so nothing a name holds can change what runs.
-  On a system Infinitary does not run on (`uname -s` and `uname -m`: anything but a Mac, or Linux on x64 or ARM64) it stops before anything else: "Infinitary does not run on this computer's system.", "It runs on Macs, and on Linux computers with an x64 or ARM64 chip." and "Nothing changed on this computer."
-  On Linux it then looks for Infinitary installed there, in three ways in this order (captain's picks on INF-1181).
-  Where it is installed - the Ubuntu package's program (`UBUNTU_PACKAGE_BIN`) or an `infinitary` on the search path - it downloads nothing: it asks that copy its `work version`, and where it is not this Mac's version it stops with "The Infinitary installed on this computer is not version 0.13.0, which MacBook Pro runs.", then the one line that updates the package where `dpkg-query` knows an `infinitary` package ("Update it with this line, then run this command again:" and `linuxUpdateCommand`'s line), or "Update it to version 0.13.0, then run this command again.", and "Nothing changed on this computer."
+  On a system HeyGM does not run on (`uname -s` and `uname -m`: anything but a Mac, or Linux on x64 or ARM64) it stops before anything else: "HeyGM does not run on this computer's system.", "It runs on Macs, and on Linux computers with an x64 or ARM64 chip." and "Nothing changed on this computer."
+  On Linux it then looks for HeyGM installed there, in three ways in this order (captain's picks on INF-1181).
+  Where it is installed - the Ubuntu package's program (`UBUNTU_PACKAGE_BIN`) or an `heygm` on the search path - it downloads nothing: it asks that copy its `work version`, and where it is not this Mac's version it stops with "The HeyGM installed on this computer is not version 0.13.0, which MacBook Pro runs.", then the one line that updates the package where `dpkg-query` knows an `heygm` package ("Update it with this line, then run this command again:" and `linuxUpdateCommand`'s line), or "Update it to version 0.13.0, then run this command again.", and "Nothing changed on this computer."
   Otherwise it starts that copy as `work join <link>`, which asks its own yes (`docs/helper.md`, "Joining").
-  On Ubuntu 24.04 or 26.04 (`/etc/os-release`, `UBUNTU_PACKAGE_RELEASES`) with none installed, it asks `sudo -n true` before its yes, and an account sudo refuses outright, which is any answer but sudo's words that it needs the password (`SUDO_ASKS_PASSWORD_CASE`, as the look reads them), stops with "Infinitary is not installed on this computer, and this account cannot install software.", "Use an account that can, or install the Infinitary package for this system, then run this command again." and "Nothing changed on this computer."
-  After its yes it gets the Ubuntu package from this Mac with the link's code (`package: "deb"` on `FETCH_APP_PATH`), which answers its SHA-256 in `FETCH_APP_SHA256_HEADER`, says "Installing Infinitary, which may ask for this account's password.", and installs it with `sudo apt-get install`, which asks the password on the terminal; a wrong password or a refused install says "Could not install Infinitary on this computer." and "Nothing changed on this computer.".
+  On Ubuntu 24.04 or 26.04 (`/etc/os-release`, `UBUNTU_PACKAGE_RELEASES`) with none installed, it asks `sudo -n true` before its yes, and an account sudo refuses outright, which is any answer but sudo's words that it needs the password (`SUDO_ASKS_PASSWORD_CASE`, as the look reads them), stops with "HeyGM is not installed on this computer, and this account cannot install software.", "Use an account that can, or install the HeyGM package for this system, then run this command again." and "Nothing changed on this computer."
+  After its yes it gets the Ubuntu package from this Mac with the link's code (`package: "deb"` on `FETCH_APP_PATH`), which answers its SHA-256 in `FETCH_APP_SHA256_HEADER`, says "Installing HeyGM, which may ask for this account's password.", and installs it with `sudo apt-get install`, which asks the password on the terminal; a wrong password or a refused install says "Could not install HeyGM on this computer." and "Nothing changed on this computer.".
   Classic sudo asks a password even of an account it then refuses, such as one outside the `sudo` group, so that account stops there, after its password, with nothing installed; sudo-rs refuses that account outright, so it stops before its yes.
   The package waits in this account's own folder while sudo asks, so root copies it into a folder only root writes, checks that copy against the SHA-256 and installs only a copy that matches; one that does not says the same two lines.
   The command reads `dpkg -l` before it asks root, so a failed install that changed no package is the two lines above.
-  One that changed packages says "Could not finish installing Infinitary on this computer.", and then what stays: where dpkg unpacked part of the package (`dpkg -l infinitary` lists it as anything but not installed), "Part of it stays installed, and this line removes it:" and `sudo apt-get remove -y infinitary`; where apt installed only packages it needs and stopped before the package, "Packages it needs that apt installed stay installed."
+  One that changed packages says "Could not finish installing HeyGM on this computer.", and then what stays: where dpkg unpacked part of the package (`dpkg -l heygm` lists it as anything but not installed), "Part of it stays installed, and this line removes it:" and `sudo apt-get remove -y heygm`; where apt installed only packages it needs and stopped before the package, "Packages it needs that apt installed stay installed."
   The same root step lets this user's work keep running after logout (`loginctl enable-linger`); where systemd does not run, that fails and the install still stands.
   Then it starts the installed program as `work join --agreed <link>`, which joins without asking again.
-  A join that stops then, such as on a command used already or a computer it cannot reach, drops the words that say nothing changed and ends with "Infinitary stays installed on this computer.", and where the install turned linger on, "Programs kun runs now keep running after kun logs out.", "To turn that off, an administrator runs this once:" and `sudo loginctl disable-linger kun`.
+  A join that stops then, such as on a command used already or a computer it cannot reach, drops the words that say nothing changed and ends with "HeyGM stays installed on this computer.", and where the install turned linger on, "Programs kun runs now keep running after kun logs out.", "To turn that off, an administrator runs this once:" and `sudo loginctl disable-linger kun`.
   Any other Linux computer gets the AppImage, as below.
   It stops first where that user cannot make a user namespace, asked with the AppImage launcher's own probe (`SANDBOX_PROBE`, `unshare -Ur true`): the AppImage would start with Chromium's sandbox off each time its work starts, with nobody there to ask (`docs/linux-packages.md`, "The sandbox").
-  It says "Infinitary would run on this computer without its sandbox: its system keeps apps from making one.", "Install the Infinitary package for this system, then run this command again." and "Nothing changed on this computer.", as adding that computer by its address refuses `sandbox-off` (below, "Adding, step by step").
-  It then runs the look's own checks for git, Xvfb, FUSE 2 and the AppImage's libraries (`LINUX_TOOL_NEEDS`, below, "Infinitary for another system"), and where any is missing stops before its yes with "Infinitary needs more on this computer before it can run work for MacBook Pro.", "Install it with this line, then run this command again:" and that computer's own installer's line, such as `sudo apt-get install -y libfuse2t64 libgbm1`, or the needs by name where it has no installer the command knows.
+  It says "HeyGM would run on this computer without its sandbox: its system keeps apps from making one.", "Install the HeyGM package for this system, then run this command again." and "Nothing changed on this computer.", as adding that computer by its address refuses `sandbox-off` (below, "Adding, step by step").
+  It then runs the look's own checks for git, Xvfb, FUSE 2 and the AppImage's libraries (`LINUX_TOOL_NEEDS`, below, "HeyGM for another system"), and where any is missing stops before its yes with "HeyGM needs more on this computer before it can run work for MacBook Pro.", "Install it with this line, then run this command again:" and that computer's own installer's line, such as `sudo apt-get install -y libfuse2t64 libgbm1`, or the needs by name where it has no installer the command knows.
   Each join writes how its work runs in the background (`running`, `at-login`, `failed` or `none`) to a file the command names with `--background`.
   After a Linux computer joined with its work in the background, the command keeps it running after that user logs out where systemd lets it (`loginctl enable-linger --no-ask-password`) and says "It keeps running after kun logs out."; where it does not, it prints the one line an administrator runs: "To keep it running after kun logs out, an administrator runs this once:" and `sudo loginctl enable-linger kun`.
   Where the join set up nothing in the background, or setting it up failed, the command says nothing about after logout, and the join's own words say how the work runs.
-  It checks this Mac's key with the system's own curl (a Mac's `/usr/bin/curl`, Linux's on its search path, `--pinnedpubkey`), saying "Could not reach MacBook Pro at 192.168.1.20." or "Something answered at 192.168.1.20, but not the computer that made this command." before anything else, then asks its yes; a Linux computer with no curl says "This command needs curl to get Infinitary from MacBook Pro." and "Install curl, then run it again."
-  Only after a yes does it get Infinitary.
+  It checks this Mac's key with the system's own curl (a Mac's `/usr/bin/curl`, Linux's on its search path, `--pinnedpubkey`), saying "Could not reach MacBook Pro at 192.168.1.20." or "Something answered at 192.168.1.20, but not the computer that made this command." before anything else, then asks its yes; a Linux computer with no curl says "This command needs curl to get HeyGM from MacBook Pro." and "Install curl, then run it again."
+  Only after a yes does it get HeyGM.
   On a Mac, when this Mac's version is published, the command first asks this Mac whether its code is still open, which sends nothing and spends nothing (`check`, below), then downloads that version there itself from its public release over HTTPS with the instructions a Mac reached by its address runs (`MAC_DOWNLOAD`, below, "Downloading on a Mac reached by its address"): its own curl, the published SHA-256, its own ditto and its own codesign against the release's publisher.
-  Its count rewrites one Terminal line in place, "Downloading Infinitary… 200.6 MB of 401.1 MB", or "200.6 MB so far" when the release states no size, and the line ends ", done." once the copy is checked and unpacked.
+  Its count rewrites one Terminal line in place, "Downloading HeyGM… 200.6 MB of 401.1 MB", or "200.6 MB so far" when the release states no size, and the line ends ", done." once the copy is checked and unpacked.
   The download stops after two minutes with no byte moving, or once what is left of the link is only what a copy from this Mac needs on a slow network, so that copy and the join still finish in time (captain's choice on INF-369): a minute to unpack it and join, plus the download's stated size at 1 MB a second, since this Mac's copy is the same app, compressed alike.
-  One that failed or stopped says "Could not download Infinitary, so getting it from MacBook Pro instead.", and one that did not match its checksum or publisher "The download did not match, so getting Infinitary from MacBook Pro instead.".
-  Otherwise - a development or unpublished version, Linux, or after that line - it gets Infinitary from this Mac with the link's code, naming its own system and chip ("Getting Infinitary from MacBook Pro… done."), unpacks it in a temporary folder - a Mac the home's gzipped tar, or a published zip with its own ditto; Linux keeps the AppImage as it came, in its own cache folder rather than a shared `/tmp`.
+  One that failed or stopped says "Could not download HeyGM, so getting it from MacBook Pro instead.", and one that did not match its checksum or publisher "The download did not match, so getting HeyGM from MacBook Pro instead.".
+  Otherwise - a development or unpublished version, Linux, or after that line - it gets HeyGM from this Mac with the link's code, naming its own system and chip ("Getting HeyGM from MacBook Pro… done."), unpacks it in a temporary folder - a Mac the home's gzipped tar, or a published zip with its own ditto; Linux keeps the AppImage as it came, in its own cache folder rather than a shared `/tmp`.
   Either way it starts that copy as `work join --fetched <app> <link>`, which joins without asking again and keeps the copy (`docs/helper.md`, "Joining").
   The temporary folder is deleted whatever the join answered, and when the command is stopped part way.
   A used, expired or stopped command says so ("That command was used already.
   Make a new one on MacBook Pro.") and gets nothing, before any download.
   Both computers then run the same version - the download is this Mac's own version as its release published it - and need only the same network.
 
-### Getting Infinitary from this Mac
+### Getting HeyGM from this Mac
 
 `POST /firstmate` (`FETCH_APP_PATH`) on the connection's listener answers this app as one gzipped tar of its bundle, made as it is sent (`/usr/bin/tar`, at utility QoS).
 The body is `{ "code" }`: pairing answers whether that code is an open link for a device that may run work (`DevicePairing.opened`), and reading it never spends it, so only `/pair` joins.
-From protocol 5.1 (`FETCH_APP_SYSTEM_SINCE`) the body may also name the asking computer's `system` and `chip`, and the home answers Infinitary for them (below, "Infinitary for another system"), by its `Content-Type` (`FETCH_APP_TYPES`): a Mac's bundle as before (`application/gzip`), a Mac's published zip from a home that is not a Mac (`application/zip`), or a Linux AppImage itself (`application/octet-stream`).
+From protocol 5.1 (`FETCH_APP_SYSTEM_SINCE`) the body may also name the asking computer's `system` and `chip`, and the home answers HeyGM for them (below, "HeyGM for another system"), by its `Content-Type` (`FETCH_APP_TYPES`): a Mac's bundle as before (`application/gzip`), a Mac's published zip from a home that is not a Mac (`application/zip`), or a Linux AppImage itself (`application/octet-stream`).
 A computer that names no system is a Mac asking as Macs always have, and gets this home's own bundle or `none`; a computer names its system only to a home whose welcome says 5.1 or later, since an older home refuses the field as `malformed`.
-From protocol 8.15 the body may say `check: true`: the home answers 204 when the code is open, and sends nothing; only this home's own command asks it, before it downloads Infinitary from the published release.
+From protocol 8.15 the body may say `check: true`: the home answers 204 when the code is open, and sends nothing; only this home's own command asks it, before it downloads HeyGM from the published release.
 A computer on the list that gets the app with its own key is heard as it is sent: the connection tells `WorkDevices` each piece it sends that computer (`onAppSent`), which an update counts (below, "Updating over the connection"); a command's get names no computer yet, and is not heard.
 A refusal is `/pair`'s, with the same statuses - `malformed` 400, `unknown` 401, `kind` 409, `used` and `expired` 410 - or `none` 404 from a home that cannot send itself; none echoes the code.
 Like `/pair`, it refuses an `Origin` (403), another method (405), another body type (415) and a body over 4 KiB (413).
-The bundle is the installed app this runs from (`appBundleOf`): a Mac's `.app`, or the AppImage an installed Linux app runs from; a development run has none, so its command for another computer is refused at once ("This copy of Infinitary cannot send itself to another computer"), unless `INFINITARY_APP_BUNDLE` names one, a `.app` or an `.AppImage`, as a test's stand-in does.
+The bundle is the installed app this runs from (`appBundleOf`): a Mac's `.app`, or the AppImage an installed Linux app runs from; a development run has none, so its command for another computer is refused at once ("This copy of HeyGM cannot send itself to another computer"), unless `HEYGM_APP_BUNDLE` names one, a `.app` or an `.AppImage`, as a test's stand-in does.
 
 ## Adding a computer by its address
 
@@ -445,9 +445,9 @@ The captain may add a Mac, or a Linux computer with an x64 or ARM64 chip, by the
 It is the way Settings -> Devices and the first mate lead with, since this computer then keeps the other one updated and reaches it by itself, with no visit there after setup.
 A Mac home or a Linux home then sets it up over SSH - a Mac's Remote Login, a Linux computer's SSH server - with the captain's own SSH key, and nothing needs to be open on it.
 The look there asks the other computer's system first, and that system's adapter sets it up (`FarSystem`, `src/core/devices/farSystems.ts`): a Mac exactly as before, and a Linux computer the same steps in its own folders.
-Its work may be in either spelling's data folder of the Infinitary rename, so the look reads the grant, and the removal and the controller start the copy kept there, from the first folder that holds one, Infinitary's first, and never from a folder that moved (`farFolderArgs`; `docs/helper.md`, "Under the other name").
-When that computer does not let the captain's key in, Infinitary asks once for that user's password, uses it only to let its own key in there, and keeps none of it (below, "The password, once").
-An Ubuntu 24.04 or 26.04 computer is set up from Infinitary's Ubuntu package instead of the AppImage (below, "The Ubuntu package").
+Its work may be in either spelling's data folder of the HeyGM rename, so the look reads the grant, and the removal and the controller start the copy kept there, from the first folder that holds one, HeyGM's first, and never from a folder that moved (`farFolderArgs`; `docs/helper.md`, "Under the other name").
+When that computer does not let the captain's key in, HeyGM asks once for that user's password, uses it only to let its own key in there, and keeps none of it (below, "The password, once").
+An Ubuntu 24.04 or 26.04 computer is set up from HeyGM's Ubuntu package instead of the AppImage (below, "The Ubuntu package").
 It is the captain's own click: Add it on Settings -> Devices' address form, or Add it on the first mate's card (below, "Asking the first mate"), which asks `inf:devices:add` with the address (`RemoteLogin`, `src/core/devices/remoteLogin.ts`).
 The address is the one thing the captain supplies: one address, never an option, with no space and never a leading dash (`remoteLoginAddressSchema`, `src/shared/remoteLogin.ts`).
 A port other than SSH's 22, typed in the Port field beside it, joins the address as SSH's own URI, `ssh://sam@mini.local:2222` (`addressAtPort`), so ssh, `ssh -G` and the kept key line all read one address, and every later update, removal and key check reaches the computer there.
@@ -462,7 +462,7 @@ It hears every Mac with Remote Login on, and a Linux computer whose SSH server A
 A Linux home with no `avahi-browse` lists nothing, as before.
 A Windows home listens with Windows' own network browsing, the `DnsServiceBrowse` and `DnsServiceResolve` calls its DNS client service answers since Windows 10 (1809), which Windows' own PowerShell makes, as it announces (`runWindowsDnsSd`, `src/core/devices/windowsDnsSd.ts`); it prints what it heard as dns-sd does, so the same readers read it, and it only listens.
 While nothing answered, a Linux home's list reads "Looking for computers on this network that announce SSH…".
-Each Mac that announces it is asked once for its name on this network (`dns-sd -L`), four at a time, and is listed by the name it announces, drawn as text, with the address it fills in: the user Infinitary runs as here, at that name, such as `sam@Sams-Mac-mini.local`.
+Each Mac that announces it is asked once for its name on this network (`dns-sd -L`), four at a time, and is listed by the name it announces, drawn as text, with the address it fills in: the user HeyGM runs as here, at that name, such as `sam@Sams-Mac-mini.local`.
 This Mac answers too, and is left out by its own names on the network (`ownNetworkNames`, `src/core/devices/computerName.ts`); nothing is listed until those are read.
 A Mac already on Your devices is marked "on your list": one added at that name, or one not on this Mac that joined under the same name (`nearbyOnList`, `src/shared/nearbyMacs.ts`).
 Picking one fills the field with the user name selected, to change before Add it, which then runs as for a typed address.
@@ -472,17 +472,17 @@ The list is looked for only while the aside is open: the window asks `inf:device
 The window applies that ask's answer only when no push of the list has arrived since the ask was sent, so an older answer never covers a newer push.
 Every run of dns-sd also ends by itself (`-t`): a browse after 75 seconds, when another starts if the list is still looked for, and a name lookup after five, when that Mac is left off.
 A Mac the last browse announced stays two seconds for the next one to announce it again, so the list does not blink.
-So an Infinitary that stopped without a word leaves nothing listening for long.
-A development run may stand in its own program with `INFINITARY_DNS_SD`; a packaged app ignores it, and every end-to-end launch and every unit run (`tests/helpers/vitestGlobalSetup.ts`) sets one that finds nothing unless the test names its own, so a test never listens or announces on the Mac's own network.
+So an HeyGM that stopped without a word leaves nothing listening for long.
+A development run may stand in its own program with `HEYGM_DNS_SD`; a packaged app ignores it, and every end-to-end launch and every unit run (`tests/helpers/vitestGlobalSetup.ts`) sets one that finds nothing unless the test names its own, so a test never listens or announces on the Mac's own network.
 A test that boots a packaged core, which reads no stand-in, replaces macOS's own program with a stand-in of its own (`src/core/core.boot.test.ts`).
 
 ### Announcing to devices
 
-While a device that may look for it is on Your devices, or an unspent direct computer invitation is open, this computer announces itself over Bonjour as `_infinitary._tcp` in the local domain, at the port the connection listens on (`HomeAnnouncement`, `src/core/devices/announce.ts`): a Mac under its own name in System Settings, a Linux or Windows home under its host name.
+While a device that may look for it is on Your devices, or an unspent direct computer invitation is open, this computer announces itself over Bonjour as `_heygm._tcp` in the local domain, at the port the connection listens on (`HomeAnnouncement`, `src/core/devices/announce.ts`): a Mac under its own name in System Settings, a Linux or Windows home under its host name.
 A device that may look for it is a phone (a device whose system is `ios` or `android`), or a computer that dials this one at an address: a Mac that controls this first mate or runs its work, which is neither on this computer nor reached through this computer's own SSH (`looksForAnnouncement`).
 An open invitation lets the first phone find this computer before it has joined; invitations through SSH and commands for another user do not announce.
 A device browses for that to find this computer again after its address moved, and then dials it and checks the key it was paired with (above, "Joining"; below, "Finding the home again"), so the announcement carries no key and no secret.
-A Mac runs macOS's own `dns-sd -R` (or a development run's `INFINITARY_DNS_SD` stand-in, on either system).
+A Mac runs macOS's own `dns-sd -R` (or a development run's `HEYGM_DNS_SD` stand-in, on either system).
 A Linux home runs Avahi's `avahi-publish --no-fail --service` from its search path (`avahiAnnounceArgs`, `src/core/devices/avahi.ts`), from the same package as `avahi-browse` above.
 Neither has an end of its own, so a shell holds it with the app's pipe (`runDnsSdHeld`, `src/core/devices/dnsSd.ts`): it is killed once the pipe closes, when the announcement stops or the app is gone however it went, so a quit or a crash leaves no announcement.
 A Windows home has no program that announces from the command line, so Windows' own PowerShell makes Windows' own call, `DnsServiceRegister`, which its DNS client service answers since Windows 10 (1809), under the computer's host name at `<host name>.local`, never Windows' older 15-letter computer name (`runWindowsAnnouncement`, `src/core/devices/windowsAnnounce.ts`).
@@ -494,18 +494,18 @@ Stop, expiry and spending the last invitation stop its announcement unless such 
 One that ends by itself, as when mDNSResponder restarts, starts again while either condition holds, five seconds later and doubling up to a minute.
 Avahi's daemon restarting does not end one: `avahi-publish` publishes again by itself, and with `--no-fail` one started while the daemon is not running waits for it.
 Another computer on the network announcing the same name makes dns-sd or Avahi announce under another, such as `studio #2`.
-A second announcement under the same name on the same Linux computer, as a second person's Infinitary there with a phone of their own, is refused by Avahi as a local name collision and ends, so it is tried again as above until the name is free.
+A second announcement under the same name on the same Linux computer, as a second person's HeyGM there with a phone of their own, is refused by Avahi as a local name collision and ends, so it is tried again as above until the name is free.
 A computer with no such device and no open direct invitation announces nothing.
 A Linux home announces nothing where it has no `avahi-publish` (Ubuntu's `avahi-utils`, Fedora's `avahi-tools`, Arch's `avahi`), and nothing its phone can hear where its Avahi does not publish a user's services, which Avahi refuses as not permitted, or its firewall keeps mDNS out (Ubuntu's ufw lets it in).
 NixOS publishes one only with `services.avahi.publish.enable` and `services.avahi.publish.userServices` set.
 The native phone reader, its scan-code panel and its isolated tests are described in `docs/ios.md`.
 
 Bonjour browsing is a local network operation (Apple's TN3179).
-When macOS does not let the app use the local network, dns-sd says so with Bonjour's policy-denied answer (-65570), and the list says "macOS has not let Infinitary look for computers on this network." and "Allow it in System Settings, under Privacy & Security, Local Network.
+When macOS does not let the app use the local network, dns-sd says so with Bonjour's policy-denied answer (-65570), and the list says "macOS has not let HeyGM look for computers on this network." and "Allow it in System Settings, under Privacy & Security, Local Network.
 You can still type an address."; a Mac that answers once it is allowed is listed.
 The list says so only on that answer, never on a guess: while no Mac answered it reads "Looking for computers on this network with Remote Login on…", and when dns-sd stopped some other way, "Could not look for computers on this network.
 You can still type an address."
-The app's `NSLocalNetworkUsageDescription` is the sentence macOS shows if it asks (`electron-builder.yml`): "Infinitary lists the computers on your network that have Remote Login on, so you can add one, reaches the computers you added, and lets your phone find this Mac."
+The app's `NSLocalNetworkUsageDescription` is the sentence macOS shows if it asks (`electron-builder.yml`): "HeyGM lists the computers on your network that have Remote Login on, so you can add one, reaches the computers you added, and lets your phone find this Mac."
 Listing asks for no entitlement and no `NSBonjourServices` list, which macOS does not require for it.
 
 ### The captain's own SSH
@@ -514,7 +514,7 @@ Every step runs the system's own ssh - a Mac's `/usr/bin/ssh`, Linux's from its 
 The app reads no SSH settings and no keys: SSH reads the person's own, so an alias still resolves.
 What the app adds only narrows what SSH does: no terminal, no agent or display forwarding, no port forwarding a setting asks for, no local command, and no shared connection left behind.
 It never loosens how SSH checks that the other Mac is the one it reached before.
-It stores no password, and every SSH sign-in but one types none: the one that lets Infinitary's own key in (below, "The password, once").
+It stores no password, and every SSH sign-in but one types none: the one that lets HeyGM's own key in (below, "The password, once").
 An Ubuntu package install types that account's password to the installer on an already signed-in session, never to SSH, and keeps none of it (below, "The Ubuntu package").
 
 ### Your yes on the check line
@@ -529,14 +529,14 @@ It reads no known hosts, its known-hosts command only writes down the key it was
 A jump host is signed in to as their settings say, as any reach of that address does.
 The aside asks "Is this sam@mini.local?" and "Compare this line with the one that computer shows.", with the line, "This is the computer" and "Cancel".
 Cancel keeps the address and sends nothing.
-The yes is remembered in `devices/host-trust.json`, 0600, and in a known-hosts file beside it that only Infinitary's own SSH reads (`PairingHostTrust`, `src/core/devices/pairingHostTrust.ts`, which `DevicePairing` builds).
+The yes is remembered in `devices/host-trust.json`, 0600, and in a known-hosts file beside it that only HeyGM's own SSH reads (`PairingHostTrust`, `src/core/devices/pairingHostTrust.ts`, which `DevicePairing` builds).
 A computer with no first mate of its own keeps the same files in `sign-in/`, which its shell builds for Join by its address (`shellSignInTrust`, `src/core/devices/addressSignIn.ts`; `docs/view.md`, "Joining by its address").
 The captain's SSH settings are not written, and a yes is never taken on first sight.
 A later add of that address does not ask again.
 A Mac that answers unlike the remembered key is refused as `host-changed` before a sign-in or a copy, and nothing is sent.
-`ssh` for a remembered address sets `UserKnownHostsFile` to Infinitary's file, `GlobalKnownHostsFile` to `/dev/null`, `KnownHostsCommand` to none, `VerifyHostKeyDNS` to no, `StrictHostKeyChecking` to yes and `UpdateHostKeys` to no, so a changed key is also refused by SSH itself before it signs in (`hostTrustSshOptions`, `src/core/devices/hostTrust.ts`).
-SSH splits an option's value at spaces, and Infinitary's folder is under Application Support, so the file's path is quoted to stay one file (`sshPathWord`).
-A development run may stand in its own program with `INFINITARY_SSH`; a packaged app ignores it.
+`ssh` for a remembered address sets `UserKnownHostsFile` to HeyGM's file, `GlobalKnownHostsFile` to `/dev/null`, `KnownHostsCommand` to none, `VerifyHostKeyDNS` to no, `StrictHostKeyChecking` to yes and `UpdateHostKeys` to no, so a changed key is also refused by SSH itself before it signs in (`hostTrustSshOptions`, `src/core/devices/hostTrust.ts`).
+SSH splits an option's value at spaces, and HeyGM's folder is under Application Support, so the file's path is quoted to stay one file (`sshPathWord`).
+A development run may stand in its own program with `HEYGM_SSH`; a packaged app ignores it.
 
 ### The password, once
 
@@ -544,44 +544,44 @@ A Mac that lets the captain's key in never asks for a password.
 When the look is refused with `key-refused`, SSH's own `-v` note says which ways that Mac lets a user in (`passwordMethods`, `src/core/devices/sshPassword.ts`).
 A Mac that takes no password is refused as `password-off`, and nothing is asked.
 Otherwise `inf:devices:add` answers the password question (`{ asks: "password", address, user }`, `remoteLoginAddAnswerSchema`), and nothing else happens there.
-Settings -> Devices shows it in the aside: "sam@mini.local did not let your SSH key in." and "Infinitary can let its own key in with that user's password.
+Settings -> Devices shows it in the aside: "sam@mini.local did not let your SSH key in." and "HeyGM can let its own key in with that user's password.
 It uses the password once and keeps none of it.", a password field named "sam's password on that computer", a primary "Add it" and a ghost "Cancel".
 Cancel keeps the address and sends nothing.
 
 Add it asks `inf:devices:add` again with `{ password }`, on that one call.
 The look runs again with the captain's key, so a Mac that lets it in by then never gets the password.
-Then the feed says "Letting Infinitary's own key in on sam@mini.local." and one SSH run types the password (`placeOwnKey`):
+Then the feed says "Letting HeyGM's own key in on sam@mini.local." and one SSH run types the password (`placeOwnKey`):
 
 1. It runs only with the remembered check line (`hostTrustSshOptions`): with none, it is `host-unknown` and nothing starts.
    SSH checks the host key before it signs in, so a Mac that answers unlike the remembered one never sees the password.
 2. It asks nothing but the password, once: `BatchMode=no`, `PubkeyAuthentication=no`, `IdentityAgent=none`, one method (`password`, else `keyboard-interactive`), `NumberOfPasswordPrompts=1`, its own connection (`ControlPath=none`) and no proxy.
 3. The password is never an argument, in the environment or in a file.
    SSH asks for it through a small askpass script in a fresh 0700 folder (`SSH_ASKPASS`, `SSH_ASKPASS_REQUIRE=force`), which prints a word only this run knows on SSH's notes and reads one line from SSH's input, which it shares.
-   Infinitary writes the password there once, only on that word and only before SSH says it signed in, then ends that input and zeroes its copy.
+   HeyGM writes the password there once, only on that word and only before SSH says it signed in, then ends that input and zeroes its copy.
    The folder is deleted whatever happens.
-4. The remote command adds Infinitary's public key line to that user's `~/.ssh/authorized_keys` once, with the folder and the file only that user may change, on a system Infinitary is set up on over SSH only: a Mac or Linux (`other-system` otherwise).
+4. The remote command adds HeyGM's public key line to that user's `~/.ssh/authorized_keys` once, with the folder and the file only that user may change, on a system HeyGM is set up on over SSH only: a Mac or Linux (`other-system` otherwise).
 
-The key's comment is `infinitary` on a key this app makes, and a key whose comment reads `firstmate-3000`, made before the rename, is read as this app's too.
+The key's comment is `heygm` on a key this app makes, and a key whose comment reads `firstmate-3000`, made before the rename, is read as this app's too.
 
 A password that Mac did not take is said in the feed with two `warn` lines, and `inf:devices:add` answers the question again with `wrong`, which the aside shows above an empty field.
 A Mac that never asked for one is `password-off`.
 Once the key is in, the look runs again with it and the add goes on as above, with no password.
 A key placed that the Mac still does not let in is `key-not-taken`.
 
-Infinitary's own key is made with `/usr/bin/ssh-keygen` the first time it is needed: ed25519, no passphrase, named `infinitary`, in `devices/ssh-key/`, a 0700 folder that appears whole or not at all, with both halves 0600 (`makeOwnKey`, `src/core/devices/ownKey.ts`).
+HeyGM's own key is made with `/usr/bin/ssh-keygen` the first time it is needed: ed25519, no passphrase, named `heygm`, in `devices/ssh-key/`, a 0700 folder that appears whole or not at all, with both halves 0600 (`makeOwnKey`, `src/core/devices/ownKey.ts`).
 The addresses where it is let in are kept in `devices/ssh-key-placed.json`, 0600 (`PairingHostTrust.ownKeyPlacedAt`).
 Every later `ssh` to such an address, the setup's, an update's, a removal's and this Mac's own connection, offers that key first with `-i`, only the keys named (`IdentitiesOnly=yes`) and none added to an agent (`PairingHostTrust.sshOptions`), so the captain's other keys and agent are not needed there.
 The password is held only as the one request's argument in memory, and as bytes zeroed once written or once the run ends: it is in no feed line, log, saved file, task record or command's arguments.
 
 The same aside asks again when an Ubuntu package needs that account's password to install or update (below, "The Ubuntu package").
-The words then say Infinitary will install itself, or update itself, and the password is written only to `sudo -S` on that computer, never as an argument.
+The words then say HeyGM will install itself, or update itself, and the password is written only to `sudo -S` on that computer, never as an argument.
 A password already typed on this add, to let the key in, is the one used for the install, so it is not asked twice.
 
 ### The Ubuntu package
 
-Ubuntu 24.04 and 26.04 added by address run from Infinitary's Ubuntu package, not the AppImage.
+Ubuntu 24.04 and 26.04 added by address run from HeyGM's Ubuntu package, not the AppImage.
 The owner turns on that computer's SSH server, then types the address and, when the package is missing or another version, that account's password once.
-The look also reads whether the account may install software (`sudo -n true`) and the installed `infinitary` version.
+The look also reads whether the account may install software (`sudo -n true`) and the installed `heygm` version.
 Where sudo says it needs the password, in classic sudo's "a password is required" or sudo-rs's "interactive authentication is required" (`SUDO_ASKS_PASSWORD_CASE`, `src/core/devices/ubuntuPackage.ts`), the account may install once it gives its password; any other answer means it may not, such as sudo-rs's "I'm sorry … I'm afraid I can't do that" to an account it lets run nothing.
 An account that may not is refused as `cannot-install`, unless the package already matches this computer's version, in which case no password is asked.
 This computer gets the deb for its own version from the tap, checks it, and sends it to root there in one session that also installs it (`RemoteLoginUbuntu`, `src/core/devices/remoteLoginUbuntu.ts`; `STAGE_AS_ROOT`).
@@ -597,28 +597,28 @@ Root removes both directories on exit, including a failed send, check or install
 The same step turns on linger for that account, so its work keeps running after that user logs out.
 Where systemd does not run, as in a container or WSL without it, linger fails and the install still stands: the step says so on a line of its own (`LINGER_OFF_LINE`), and the add or update goes on.
 Once the work there joined, or updated, and runs in the background or starts at the next login, the last two lines are warnings that name the one line an administrator runs there: "To keep Mac mini running work after sam logs out, an administrator runs this there once:" and `sudo loginctl enable-linger sam`.
-The work then joins from `/opt/infinitary/infinitary` as `work join --from-home --agreed`, which asks nothing there since the captain agreed here, and no AppImage is kept there.
+The work then joins from `/opt/heygm/heygm` as `work join --from-home --agreed`, which asks nothing there since the captain agreed here, and no AppImage is kept there.
 Match asks for the password again and installs the new package the same way.
 Removing the computer leaves the package installed.
 Any other Linux system keeps the AppImage way above.
-Only a home that reads the tap installs the package; one that reads none (below, "Infinitary for another system"), such as a development run or the journeys on a Linux runner, sets up Ubuntu 24.04 and 26.04 the AppImage way too.
+Only a home that reads the tap installs the package; one that reads none (below, "HeyGM for another system"), such as a development run or the journeys on a Linux runner, sets up Ubuntu 24.04 and 26.04 the AppImage way too.
 
 ### Adding, step by step
 
 1. "Reaching sam@mini.local with your SSH key.": one look at the other computer, which writes nothing there - its system and chip (`uname -s`, `uname -m`), the user it runs as, its own name, whether it is this Mac itself (below, "Where a computer joins from"), and whether that user already runs work for a first mate.
-   A system with no adapter, or a chip Infinitary is not published for there, is refused as `other-system`; a Linux computer that lacks what its work needs - git, Xvfb for the display its hidden windows draw on (`docs/helper.md`, "No screen needed"), FUSE 2's `fusermount` and library, which open the AppImage, or a library the AppImage needs to start (`docs/linux-packages.md`, "What the AppImage needs") - is refused as `needs-tools`, before anything is sent.
+   A system with no adapter, or a chip HeyGM is not published for there, is refused as `other-system`; a Linux computer that lacks what its work needs - git, Xvfb for the display its hidden windows draw on (`docs/helper.md`, "No screen needed"), FUSE 2's `fusermount` and library, which open the AppImage, or a library the AppImage needs to start (`docs/linux-packages.md`, "What the AppImage needs") - is refused as `needs-tools`, before anything is sent.
    The refusal names the package for each it lacks, by the program that installs software there (`apt`, with Debian's 64-bit time names where apt knows them, `dnf`, `pacman` or `zypper`; `LINUX_NEEDS`, `src/shared/remoteLogin.ts`), or by its plain name where the look found none of them.
    A Linux computer where that user cannot make a user namespace - Ubuntu 24.04 and later keep an app with no profile of its own from making one - is refused as `sandbox-off`, unless it is Ubuntu 24.04 or 26.04, which gets the package instead (above, "The Ubuntu package").
    The AppImage's own launcher would turn Chromium's sandbox off there, and its work's web pages and cards run in that sandbox or not at all (`docs/linux-packages.md`, "The sandbox").
-   The look asks with the launcher's own probe (`unshare -Ur true`); on any other such system the Infinitary package keeps the sandbox on, so that computer joins by Run a command there instead (above, "Joining by a command").
+   The look asks with the launcher's own probe (`unshare -Ur true`); on any other such system the HeyGM package keeps the sandbox on, so that computer joins by Run a command there instead (above, "Joining by a command").
    A Linux computer keeps its work in `${XDG_CONFIG_HOME:-~/.config}/<folder>/work`, as Electron keeps a Linux user's data, and names itself by its pretty host name, or else `uname -n`.
-   A Mac that did not let the captain's key in asks for that user's password first (above, "The password, once"), and the look runs again with Infinitary's own key.
+   A Mac that did not let the captain's key in asks for that user's password first (above, "The password, once"), and the look runs again with HeyGM's own key.
    When it does, the look also reads which one, by the pin of that first mate's key, and the id it gave that user, both public, from the grant the work mode keeps there (`JoinedHome`).
    A user that runs this first mate's work as a computer on the list is found again instead (below, "Finding the home again"); one this Mac removed is set up anew; another first mate's is asked about first (below, "Another first mate's Mac"), and one whose grant names no key is refused.
-2. "Preparing Infinitary for Mac mini.": Infinitary for that computer's system, got and checked first when it is not this app's own (below, "Infinitary for another system"); then a one-use link for a computer that reaches this Mac only through this Mac's own SSH connection, kept with the address and where the look found that Mac is (`invite`, `{ remoteLogin, via: "ssh", locality }`).
+2. "Preparing HeyGM for Mac mini.": HeyGM for that computer's system, got and checked first when it is not this app's own (below, "HeyGM for another system"); then a one-use link for a computer that reaches this Mac only through this Mac's own SSH connection, kept with the address and where the look found that Mac is (`invite`, `{ remoteLogin, via: "ssh", locality }`).
    This Mac opens one SSH connection of its own for the setup (`SshMaster`, below, "Through the home's SSH"), whose own session runs that system's fixed bootstrap there: it makes a fresh folder only that user may enter under `/tmp`, for the join's private socket, and a temporary folder for the copy - on Linux in that user's own cache folder, since a shared `/tmp` may forbid running it - and says where both are.
-   This Mac forwards that socket to its own loopback listener over the connection's control socket, then sends the copy in a session of its own, with its own end, saying how much it sent so far (below, "How far the copy has gone"): a Mac home's own Infinitary as one gzipped tar (`packApp`, `src/core/devices/appArchive.ts`, the same archive `/firstmate` sends), or a file - a Mac's published zip, unpacked there with ditto, or a Linux AppImage - which that computer checks against its SHA-256 before it keeps it, refusing a copy that did not arrive whole.
-   Once all of it arrived there, "Starting Infinitary on Mac mini.", and only then does the bootstrap get one typed line (`sshJoinSchema`, `src/shared/sshConnection.ts`), the link and the socket, and start the copy as `work join --fetched <app> --from-home` with that line on its input - never in its arguments, where that Mac's other users could read it.
+   This Mac forwards that socket to its own loopback listener over the connection's control socket, then sends the copy in a session of its own, with its own end, saying how much it sent so far (below, "How far the copy has gone"): a Mac home's own HeyGM as one gzipped tar (`packApp`, `src/core/devices/appArchive.ts`, the same archive `/firstmate` sends), or a file - a Mac's published zip, unpacked there with ditto, or a Linux AppImage - which that computer checks against its SHA-256 before it keeps it, refusing a copy that did not arrive whole.
+   Once all of it arrived there, "Starting HeyGM on Mac mini.", and only then does the bootstrap get one typed line (`sshJoinSchema`, `src/shared/sshConnection.ts`), the link and the socket, and start the copy as `work join --fetched <app> --from-home` with that line on its input - never in its arguments, where that Mac's other users could read it.
    The join dials this Mac through that socket alone, joins, keeps the copy and sets itself to run in the background (`docs/helper.md`, "Started by the home").
    Both folders are deleted whatever happens, the setup's connection ends with the join, and a link nobody used is closed at once.
 3. The joined line, as for any device, and, when nobody is logged in there as that user, "Mac mini starts running work the next time sam logs in there.".
@@ -638,35 +638,35 @@ After a card's Add it, the page scrolls to the row while the add is under way, t
 The copy is made as it is sent, so nothing knows its size before its end: the row and the feed say the bytes sent so far, never a share of a total (captain's approval of FI3-1361, piece 5).
 `device_setup` carries it as `copy`: `preparing` on the setup's first line, `sending` with `sent`, the bytes handed to that Mac's input so far, and `starting` once all of it arrived.
 This Mac counts each piece of the archive as it hands it to that Mac's SSH session (`copyCount`, `src/core/devices/appArchive.ts`), so the count runs ahead of what arrived by no more than what SSH holds in flight.
-The count is said at its first bytes, then at most once a second while it moves, and once more at its end with all it sent: "Sending Infinitary to Mac mini: 42.3 MB sent.", in the size words a file's chip uses (`fileSizeWords`).
+The count is said at its first bytes, then at most once a second while it moves, and once more at its end with all it sent: "Sending HeyGM to Mac mini: 42.3 MB sent.", in the size words a file's chip uses (`fileSizeWords`).
 Each count is one run of feed lines (`feedRunSchema`, `src/shared/events.ts`): it rewrites the line before it in place while that line is still Activity's newest, the same way the captain's settled runs do (`docs/orchestrator-contract.md`, "Settled runs"), and a count after any other line starts a line of its own.
 A copy that stops is refused as before, with its last count left in the feed above the two lines.
 Updating a Mac by its address counts a send the same way, or shows its own download count (below, "Downloading on a Mac reached by its address"), and so does updating any computer over the connection (below, "Updating over the connection" and "Downloading over the connection").
-After either transfer, the row says "Starting Infinitary on Mac mini…" while the update starts.
+After either transfer, the row says "Starting HeyGM on Mac mini…" while the update starts.
 A sent copy says Starting only after its last count, whenever that Mac prints that it starts: a count after Starting would put the row back to sending while the update runs.
 
-### Infinitary for another system
+### HeyGM for another system
 
 A computer gets this app's own copy when it runs the same system and chip: a Mac home sends its universal bundle to any Mac, as it always has, and a Linux home that runs from an AppImage sends that file to Linux on its own chip (`FarBuilds`, `src/core/devices/farBuilds.ts`).
-Any other computer gets the copy of Infinitary published for its system at this computer's own version, from that version's release on the public tap (`PublishedBuilds`, `src/core/devices/publishedBuilds.ts`; `docs/alpha.md`, "Builds by system and chip"): a Mac the universal zip, Linux on x64 or ARM64 the AppImage, and Ubuntu 24.04 and 26.04 the deb (above, "The Ubuntu package").
+Any other computer gets the copy of HeyGM published for its system at this computer's own version, from that version's release on the public tap (`PublishedBuilds`, `src/core/devices/publishedBuilds.ts`; `docs/alpha.md`, "Builds by system and chip"): a Mac the universal zip, Linux on x64 or ARM64 the AppImage, and Ubuntu 24.04 and 26.04 the deb (above, "The Ubuntu package").
 Its SHA-256 is the one the tap's builds file names for this version, written after the release fetched every file back; a version the file no longer names, once a newer one is published, is checked against the `.sha256` its release publishes beside the file.
-The feed says "Getting Infinitary for Studio's system from its published release, and checking it." while it is got, and the row still reads "Preparing Infinitary for Studio…".
+The feed says "Getting HeyGM for Studio's system from its published release, and checking it." while it is got, and the row still reads "Preparing HeyGM for Studio…".
 Bytes that do not match are refused as `build-unverified` and kept nowhere; a tap that cannot be reached, or a version with no such build, is `no-build`.
 Matching bytes are kept in `devices/builds/<version>/<system>-<chip>/`, checked again against the published checksum each time they are sent, used as they are when the tap cannot be reached, and deleted once another version's are kept.
 The other computer checks the copy against the same SHA-256 when it arrives (`sha256sum`, or a Mac's `shasum`), so a copy cut short is never kept.
-The same build answers a computer that names its system where it gets Infinitary (above, "Getting Infinitary from this Mac"): the command run on a Linux computer, and a computer updated over the connection, which this computer gets and checks before it asks the update order, so its copy starts at once.
+The same build answers a computer that names its system where it gets HeyGM (above, "Getting HeyGM from this Mac"): the command run on a Linux computer, and a computer updated over the connection, which this computer gets and checks before it asks the update order, so its copy starts at once.
 
 Only an installed release reads the tap.
-A development run, or an installed build that is no release, reads none, so it adds a computer of another system only by a link pasted at that computer's first launch (`docs/view.md`, "Joining"); a test stands in its own tap with `INFINITARY_PUBLISHED_TAP`, a folder laid out as the tap's releases (`standInTapFetch`), which a packaged app never reads.
+A development run, or an installed build that is no release, reads none, so it adds a computer of another system only by a link pasted at that computer's first launch (`docs/view.md`, "Joining"); a test stands in its own tap with `HEYGM_PUBLISHED_TAP`, a folder laid out as the tap's releases (`standInTapFetch`), which a packaged app never reads.
 
 ### Another first mate's Mac
 
-A user there that runs another first mate's work may run it for one that is gone for good, as after Infinitary was set up again on its Mac.
+A user there that runs another first mate's work may run it for one that is gone for good, as after HeyGM was set up again on its Mac.
 Add it then asks once, before anything is sent there, and the captain's yes is what lets that user leave it (captain's answer on FI3-985).
 
 1. The look reads the other first mate's pin from the grant there, and `inf:devices:add` answers the question (`{ asks: "leave", address, name }`, `remoteLoginAddAnswerSchema`) in place of a device.
    The feed says only "Reaching sam@mini.local with your SSH key."; nothing was written there and no link was made.
-2. Settings -> Devices shows it where the captain clicked: "sam@mini.local runs work for another first mate.", "If that first mate is gone for good, adding Mac mini leaves it: Infinitary removes what it set up there for that one, with its sign-ins." and "Work that never merged stays there.
+2. Settings -> Devices shows it where the captain clicked: "sam@mini.local runs work for another first mate.", "If that first mate is gone for good, adding Mac mini leaves it: HeyGM removes what it set up there for that one, with its sign-ins." and "Work that never merged stays there.
    If that first mate still answers, nothing changes.", with a danger "Leave it and add" and a ghost "Cancel", which holds the focus so Enter never leaves it.
    Cancel changes nothing.
 3. "Leave it and add" asks `inf:devices:add` again with `{ leave: true }`: the steps above run, and the join's line carries `leave` (`sshJoinSchema`).
@@ -695,26 +695,26 @@ Why SSH failed is read from its own fixed messages after it exits 255 (`sshRefus
 | `key-refused` | It did not accept the key, when updating, removing or changing its address; adding asks for the password instead | "sam@mini.local did not accept your SSH key." "Check that Remote Login is on there and lets you in, then ask again." |
 | `password-off` | It did not accept the key, and lets no one in with a password | "sam@mini.local did not accept your SSH key, and does not take a password." "Let your SSH key in there and ask again, or add it with a command instead." |
 | `password-wrong` | It did not take the password typed once; said in the feed, and the aside asks again | "sam@mini.local did not take that password." "Nothing was kept. Check it, then try again." |
-| `key-not-taken` | Infinitary placed its own key there, and the Mac still did not let it in | "sam@mini.local did not let Infinitary's own key in, after it was placed there." "Its Remote Login may read keys from another file. Add it with a command instead." |
+| `key-not-taken` | HeyGM placed its own key there, and the Mac still did not let it in | "sam@mini.local did not let HeyGM's own key in, after it was placed there." "Its Remote Login may read keys from another file. Add it with a command instead." |
 | `remote-login-off` | Nothing answered Remote Login there | "sam@mini.local did not answer over Remote Login." "Turn on Remote Login there, in System Settings under General, Sharing, or start the SSH server on a Linux computer. Then ask again." |
 | `unreachable` | Nothing answered at that address, or the connection dropped; "When it could not reach the computer" below says each step's lines | "Could not reach sam@mini.local." "Check its address and that it is on. Both computers need the same network or private network, such as Tailscale. Then ask again." |
 | `host-unknown` | This Mac has not checked that address, and the check could not be asked | "This computer has not checked sam@mini.local yet, so it cannot tell it is your computer." "Add it again by its address, and say this is the computer." |
 | `host-changed` | It answers unlike the Mac this Mac reached before | "sam@mini.local does not answer as the computer this computer reached before." "If you did not set it up again, someone may be in between, so nothing was sent to it." |
-| `other-system` | It runs a system Infinitary is not set up on over SSH, or Linux on a chip with no published build | "Infinitary cannot run on sam@mini.local's system." "It runs work on Macs, and on Linux computers with an x64 or ARM64 chip. Nothing changed there." |
+| `other-system` | It runs a system HeyGM is not set up on over SSH, or Linux on a chip with no published build | "HeyGM cannot run on sam@mini.local's system." "It runs work on Macs, and on Linux computers with an x64 or ARM64 chip. Nothing changed there." |
 | `needs-tools` | A Linux computer lacks git, Xvfb, FUSE 2 or a library the AppImage needs to start | "Studio needs xvfb, libfuse2 and libgtk-3-0 before it can run your first mate's work." "Install them there with its software app or package manager, then ask again." |
-| `sandbox-off` | A Linux computer, other than Ubuntu 24.04 or 26.04, where the AppImage would run without Chromium's sandbox | "Studio would run Infinitary without its sandbox: its system keeps apps from making one." "Install the Infinitary package for its system there, then add it with Run a command there instead. Nothing changed there." |
-| `cannot-install` | An Ubuntu 24.04 or 26.04 account may not install software, and the package is missing or not this version | "Studio cannot install software there." "Use an account that can, or install Infinitary there and add it with Run a command there. Nothing changed there." |
-| `no-build` | This computer could not get the copy of Infinitary published for that computer's system at this version | "Could not get Infinitary for Studio's system from its published release." "Check that this computer is online, then ask again. Nothing changed there." |
-| `build-unverified` | The published Infinitary did not match its published checksum | "The copy of Infinitary published for Studio's system did not match its checksum, so nothing was sent." "Ask again later. Nothing changed there." |
+| `sandbox-off` | A Linux computer, other than Ubuntu 24.04 or 26.04, where the AppImage would run without Chromium's sandbox | "Studio would run HeyGM without its sandbox: its system keeps apps from making one." "Install the HeyGM package for its system there, then add it with Run a command there instead. Nothing changed there." |
+| `cannot-install` | An Ubuntu 24.04 or 26.04 account may not install software, and the package is missing or not this version | "Studio cannot install software there." "Use an account that can, or install HeyGM there and add it with Run a command there. Nothing changed there." |
+| `no-build` | This computer could not get the copy of HeyGM published for that computer's system at this version | "Could not get HeyGM for Studio's system from its published release." "Check that this computer is online, then ask again. Nothing changed there." |
+| `build-unverified` | The published HeyGM did not match its published checksum | "The copy of HeyGM published for Studio's system did not match its checksum, so nothing was sent." "Ask again later. Nothing changed there." |
 | `already-joined` | That user already runs work for a first mate whose key its grant does not name, or, when updating or changing its address, another first mate's | "sam@mini.local already runs work for another first mate." "Remove it from that first mate, then ask again." |
 | `still-answers` | The captain chose to leave another first mate that user runs work for, and it still answers there | "sam@mini.local runs work for another first mate, which still answers." "Remove it from that first mate, then ask again." |
 | `in-reach` | That user runs this first mate's work already, as a computer on the list that is in reach | "Mac mini already runs work for your first mate, and is in reach." "Nothing changed there." |
-| `same-user` | It is this Mac, as the user Infinitary runs as | "sam@mini.local is the user Infinitary already runs as, on this computer." "Add another user on this computer, or another computer." |
-| `forwarding-refused` | Its Remote Login would not carry the join's connection back to this Mac | "Remote Login on sam@mini.local does not let Infinitary's connection through." "Allow forwarding in its SSH settings, then ask again." |
-| `cannot-send` | This copy of Infinitary has nothing to send for that system: a development run without `INFINITARY_APP_BUNDLE` for it or a stand-in tap, or an installed one that is no release | "This copy of Infinitary cannot send itself to another computer." "Only an installed Infinitary can add a computer." |
-| `busy` | Someone runs Infinitary's work there by hand | "Someone is running Infinitary's work by hand on Mac mini." "Stop it there, then ask again." |
-| `failed` | The AppImage there could not mount itself: FUSE refused one more mount, its limit (`mount_max`) reached, as `fusermount` says on the join's error output (`fuseMountLimit`, `src/core/devices/fuseMountLimit.ts`) | "Studio could not start Infinitary: FUSE there reached its limit on mounts (mount_max)." "Restart Studio to clear its old mounts, then add it again." |
-| `failed` | Anything else | "Could not set up Infinitary on Mac mini." "Nothing changed there. Ask again." |
+| `same-user` | It is this Mac, as the user HeyGM runs as | "sam@mini.local is the user HeyGM already runs as, on this computer." "Add another user on this computer, or another computer." |
+| `forwarding-refused` | Its Remote Login would not carry the join's connection back to this Mac | "Remote Login on sam@mini.local does not let HeyGM's connection through." "Allow forwarding in its SSH settings, then ask again." |
+| `cannot-send` | This copy of HeyGM has nothing to send for that system: a development run without `HEYGM_APP_BUNDLE` for it or a stand-in tap, or an installed one that is no release | "This copy of HeyGM cannot send itself to another computer." "Only an installed HeyGM can add a computer." |
+| `busy` | Someone runs HeyGM's work there by hand | "Someone is running HeyGM's work by hand on Mac mini." "Stop it there, then ask again." |
+| `failed` | The AppImage there could not mount itself: FUSE refused one more mount, its limit (`mount_max`) reached, as `fusermount` says on the join's error output (`fuseMountLimit`, `src/core/devices/fuseMountLimit.ts`) | "Studio could not start HeyGM: FUSE there reached its limit on mounts (mount_max)." "Restart Studio to clear its old mounts, then add it again." |
+| `failed` | Anything else | "Could not set up HeyGM on Mac mini." "Nothing changed there. Ask again." |
 
 ### When it could not reach the computer
 
@@ -727,7 +727,7 @@ Its second line names what to check, the private network among it, and on an add
 | Reading its SSH key | Nothing answered there in time, on Linux and Windows, whose wait at the port starts once the name has found an address (`portAnswer`) | "Nothing answered at kun@vps on port 22 when reading its SSH key." over a check of the address, the private network and its firewall |
 | Reading its SSH key | On a Mac, which never dials the port itself, since its local network privacy would ask; or where the name finds no address, or none within five seconds of Linux's or Windows' own dial | "Could not read the SSH key of kun@vps on port 22." over a check that its SSH server listens on that port and of the private network |
 | Signing in | A key read came first, as on every add and on an update or a change of address whose key is remembered, and SSH then could not reach it, or could not reach it to let Firstmate's own key in; the port is the one the person's SSH settings resolve, left out behind a proxy | "Could not reach kun@vps on port 22 to sign in, after reading its SSH key." |
-| Sending Infinitary | The connection dropped after the sign-in: while an add sends and starts Infinitary, once an update's download answers or SSH has read more of its copy than a pipe holds, or during an Ubuntu update after its package went there | "The connection to vps dropped while sending Infinitary." |
+| Sending HeyGM | The connection dropped after the sign-in: while an add sends and starts HeyGM, once an update's download answers or SSH has read more of its copy than a pipe holds, or during an Ubuntu update after its package went there | "The connection to vps dropped while sending HeyGM." |
 
 An update or a change of address to a computer whose key is not remembered reads no key first, so SSH failing there keeps the bare "Could not reach sam@mini.local." with the same second line.
 The port is the one `ssh -G` resolves for the address (`resolveDestination`, `src/core/devices/hostKey.ts`); an address the settings reach through a proxy, or one SSH cannot resolve, keeps the bare "Could not reach sam@mini.local." with the same second line.
@@ -742,7 +742,7 @@ This Mac leaves a fresh token in a file of its own under `/tmp`, which only this
 The token read back means the other end is this Mac, as the captain's user or another one; anything else is another Mac.
 The file goes once the look ends, holds no secret, and nothing names this Mac's hardware.
 The link carries what the look found (`locality`), and pairing reads it in place of where the device's socket dialed from.
-So the user Infinitary runs as on this Mac is still refused (`same-user`), another user here is still this Mac, and another Mac whose user has the same number joins.
+So the user HeyGM runs as on this Mac is still refused (`same-user`), another user here is still this Mac, and another Mac whose user has the same number joins.
 It guards a mistake, as `same-user` always has: code already running as the captain could answer either way.
 A link made any other way reads the socket, as before.
 A computer keeps where it joined from when it finds this Mac again, and on every connection after.
@@ -760,10 +760,10 @@ A file that cannot be read leaves every computer on the list and none reached ov
 
 ### Updating by itself
 
-A computer that runs work and connects on an older Infinitary than this Mac's is updated by itself, with no card to click (`DeviceUpdateNudge`, `src/core/devices/deviceUpdateNudge.ts`).
+A computer that runs work and connects on an older HeyGM than this Mac's is updated by itself, with no card to click (`DeviceUpdateNudge`, `src/core/devices/deviceUpdateNudge.ts`).
 It reads the same comparison as the row (`Computers.list`'s `otherVersion`, `than: "older"`), hung on `WorkDevices.onVersion`, and never asks the first mate to judge it.
 So once this Mac installs a new version, each computer it updates comes up on it as it connects.
-The update is the one Update in Devices asks (`Computers.update`, below, "Updating"), so its crew's work is saved and carries on after (below, "Saving work before an update"), and the feed says each step, from "Updating Infinitary on Mac mini.".
+The update is the one Update in Devices asks (`Computers.update`, below, "Updating"), so its crew's work is saved and carries on after (below, "Saving work before an update"), and the feed says each step, from "Updating HeyGM on Mac mini.".
 While Settings -> Devices is open, its row follows those steps as it follows a click's update, from the first step that says how far it is (a count, or that it is starting there) until a step says it is done or refused, with no Match meanwhile (`useSetups.follow`, `src/renderer/src/settings/devicesState.ts`); a step that says none, such as one that only asks a password, leaves the row as it was.
 It is tried once per gap while this Mac runs, never again for a reconnect on the same versions, and never while one is under way.
 Every computer this Mac can update with nothing asked of the captain is updated this way (`deviceUpdatesItself`, `src/shared/deviceUpdateNudge.ts`), whether over the connection or over Remote Login with the captain's own SSH key.
@@ -785,7 +785,7 @@ The card below asks the captain instead when this Mac cannot do it alone:
 - **It did not go through.**
   The update was refused or failed, and its card carries what it said.
 - **Not this Mac's to do.**
-  The computer is too old to take the update order, so it needs a new command run there, or it is a Windows PC from before it kept a copy of its own (below, "Updating a Windows PC"), where a newer Infinitary is installed there.
+  The computer is too old to take the update order, so it needs a new command run there, or it is a Windows PC from before it kept a copy of its own (below, "Updating a Windows PC"), where a newer HeyGM is installed there.
 - **The captain said Not now.**
   A Not now for that gap leaves the computer on its version: nothing updates it by itself until either version changes.
 
@@ -793,12 +793,12 @@ The version that did not start on that computer is never sent there again, by it
 
 ### The card that asks for it
 
-The app raises one Attention card per computer that runs work, is connected on an older Infinitary than this Mac's and was not updated by itself (above; words in `src/shared/deviceUpdateNudge.ts`; design skill `components/devices/UpdateNudge`).
-A computer on a newer Infinitary, or out of reach, gets none; one that goes out of reach takes its card down without memory.
-The card is "Update Infinitary on Mac mini": both versions, what the gap costs only while it costs something (no new work, or "still takes work"), and how Update it reaches that computer.
+The app raises one Attention card per computer that runs work, is connected on an older HeyGM than this Mac's and was not updated by itself (above; words in `src/shared/deviceUpdateNudge.ts`; design skill `components/devices/UpdateNudge`).
+A computer on a newer HeyGM, or out of reach, gets none; one that goes out of reach takes its card down without memory.
+The card is "Update HeyGM on Mac mini": both versions, what the gap costs only while it costs something (no new work, or "still takes work"), and how Update it reaches that computer.
 For a computer that takes the package install order, it says that Update it asks for the password of its account there in Devices, then installs the new package over this connection, with no Remote Login.
 For a computer that keeps no copy of its own, takes no package install order, and whose package's line is known, it also shows the one line that updates that package by hand (`packageLine`), as text; the Devices row holds the same line with Copy.
-For any other computer that keeps no copy of its own, it says that Devices updates Infinitary's Ubuntu package over Remote Login where that package runs on Ubuntu 24.04 or 26.04, which may ask for the password of its account there, and that otherwise Infinitary is updated there; for an older Linux computer that does not say, it names both the connection and that package route; for a Linux computer added by its address, it adds that installing Ubuntu's package may ask for the password of its account there.
+For any other computer that keeps no copy of its own, it says that Devices updates HeyGM's Ubuntu package over Remote Login where that package runs on Ubuntu 24.04 or 26.04, which may ask for the password of its account there, and that otherwise HeyGM is updated there; for an older Linux computer that does not say, it names both the connection and that package route; for a Linux computer added by its address, it adds that installing Ubuntu's package may ask for the password of its account there.
 Those sentences, and the package refusal's lines, are saved facts each reader words in its own language (`docs/i18n.md`, "Saved facts"), on this card and on the first mate's offer for the same computer (`packageRouteSaid`).
 Its button is Update it, which opens Settings -> Devices with the update running (the `update` arrival), or Make the command for one too old to update from here.
 It is raised once per gap, with one feed line, and a reconnect that says the same raises nothing.
@@ -825,7 +825,7 @@ Its answers carry both versions and the step in their action ids (`not-now@app:<
 
 ### Each copy's version
 
-Every copy tells the home the version of Infinitary it runs in its hello (`appVersion`, `docs/connection.md`): a computer's work, the app open on another computer, and the phone, which says its own version and build as its Settings shows them (`PhoneAppVersion`).
+Every copy tells the home the version of HeyGM it runs in its hello (`appVersion`, `docs/connection.md`): a computer's work, the app open on another computer, and the phone, which says its own version and build as its Settings shows them (`PhoneAppVersion`).
 Settings -> Devices' list reads the apps open now from the connection's `runningVersions` and says each on its entry as `appVersion`: the version it said, `older` or `newer` as `than` when both read as versions, and `same` when it is this computer's (`src/core/devices/computerVersions.ts`).
 Two apps of one device read as the older, and an app from before apps said their version reads with no `app`, as one too old to say it.
 A phone's versions are its own, so its `appVersion` is never measured against this computer's.
@@ -836,13 +836,13 @@ The first mate reads the same versions in `computer_versions`.
 
 ### Updating
 
-`inf:devices:update` updates Infinitary on a computer added by its address to this Mac's version, the same way: "Updating Infinitary on Mac mini.", Infinitary for the system that computer said in its hello - asked there when it never said one - sent in an SSH session of its own and started as `work update --fetched <app> --from-home --home <pin> --device <id> --on-home-mac <true|false>`, which checks the folder there runs work for this home as that computer, stops the run there, keeps the new copy in place of the old and starts it again, then "Mac mini runs this computer's version of Infinitary now.".
+`inf:devices:update` updates HeyGM on a computer added by its address to this Mac's version, the same way: "Updating HeyGM on Mac mini.", HeyGM for the system that computer said in its hello - asked there when it never said one - sent in an SSH session of its own and started as `work update --fetched <app> --from-home --home <pin> --device <id> --on-home-mac <true|false>`, which checks the folder there runs work for this home as that computer, stops the run there, keeps the new copy in place of the old and starts it again, then "Mac mini runs this computer's version of HeyGM now.".
 An Ubuntu 24.04 or 26.04 computer is asked for that account's password again, in the same aside, and the new deb is installed the same way as the first one; the installed program is then told to start again, with no copy kept in the work folder.
-The copy for another system is got and checked first (above, "Infinitary for another system"), and that computer checks it again when it arrives.
+The copy for another system is got and checked first (above, "HeyGM for another system"), and that computer checks it again when it arrives.
 This Mac's own SSH connection to it stays up while its crew's work is saved over it (below, "Saving work before an update") and while the copy moves into a folder of its own there, and this Mac asks that save again every minute meanwhile, so the computer starts nothing new however long the copy takes (`SshConnections.hold` with `keepUp`).
 The connection ends just before anything there is replaced - before the downloaded copy is told to install, before a sent copy's input ends (each sent form reads its copy whole before it goes on), before an Ubuntu package is installed, and before `work update` - so its controller never runs from a copy being replaced, and it is made again to the new copy after; an update refused before then still ends it and makes it again, so a computer that stopped answering reads so until it answers.
 So the update there cannot dial this Mac, and `--on-home-mac` carries this Mac's word on whether that computer runs on this Mac instead: its list's `onThisMac` (above, "Where a computer joins from"), left out while the list does not say, which the update keeps on its grant before it sets its agent up anew (`docs/helper.md`, "Started by the home").
-When the session there refused to start it in the background, the feed says "Mac mini has this computer's version of Infinitary now." then the two warning lines "Mac mini could not set itself to start in the background, so it runs no work for now." and "Ask again to update it.".
+When the session there refused to start it in the background, the feed says "Mac mini has this computer's version of HeyGM now." then the two warning lines "Mac mini could not set itself to start in the background, so it runs no work for now." and "Ask again to update it.".
 A turn running there is saved first and carries on after (below, "Saving work before an update"); one still running at the save's limit is cut from this Mac, and on a computer that saves nothing itself it is cut off as when that computer restarts (`docs/helper.md`, "That computer restarts").
 For a joined Linux computer not added by its address, Match in the desktop Devices list can fall back to installing its Ubuntu package over Remote Login.
 For a package update, this Mac verifies the address, then checks that the Linux account has the named worker's grant for this Mac and an installed Ubuntu package before it asks for administrator approval or installs anything.
@@ -858,27 +858,27 @@ The package route refuses a worker already running a kept AppImage, even if an U
 This Mac waits for a welcome on its own version before saying that the updated copy is running.
 When Remote Login or administrator approval is unavailable, the address form gives local update and restart instructions.
 Other computers not added by address are updated over the connection (below, "Another version, and updating").
-A Windows PC that runs work for another computer is updated over the connection once its hello lists `windows-work-copy` (below, "Updating a Windows PC"); one from before that change is sent no copy: its row says it has another version and "Install the newer Infinitary on that computer.", with no Match button, and asking to update it says the same (`installedThere`, `installItThereWords`, `src/shared/devices.ts`).
+A Windows PC that runs work for another computer is updated over the connection once its hello lists `windows-work-copy` (below, "Updating a Windows PC"); one from before that change is sent no copy: its row says it has another version and "Install the newer HeyGM on that computer.", with no Match button, and asking to update it says the same (`installedThere`, `installItThereWords`, `src/shared/devices.ts`).
 
 ### Removing it there
 
 Remove for a computer added by its address works as for any computer that runs work (below, "Remove").
-Out of reach, Remove now also removes what Infinitary set up there over Remote Login at once: "Removing what Infinitary set up on Mac mini, over Remote Login."
-(on a Linux computer "…, over SSH."), the copy kept there - a Mac's bundle, a Linux computer's AppImage, or on Ubuntu 24.04 and 26.04 the package's own program - found by what `uname -s` answers there - started as `work remove --from-home --home <pin> --device <id>`, then "Removed what Infinitary set up on Mac mini."
+Out of reach, Remove now also removes what HeyGM set up there over Remote Login at once: "Removing what HeyGM set up on Mac mini, over Remote Login."
+(on a Linux computer "…, over SSH."), the copy kept there - a Mac's bundle, a Linux computer's AppImage, or on Ubuntu 24.04 and 26.04 the package's own program - found by what `uname -s` answers there - started as `work remove --from-home --home <pin> --device <id>`, then "Removed what HeyGM set up on Mac mini."
 The Ubuntu package itself stays installed.
 (`RemoteLogin.removeThere`).
-The work mode there checks first that its folder runs work for this home as that computer, and touches nothing of another home's or another computer's (`other-home`), so an old address that reaches another Mac now never removes its Infinitary.
+The work mode there checks first that its folder runs work for this home as that computer, and touches nothing of another home's or another computer's (`other-home`), so an old address that reaches another Mac now never removes its HeyGM.
 When its folder there is another's, as on a Mac that left this first mate, or holds nothing (`not-joined`), the feed says "Mac mini had nothing of your first mate's to remove." in place of the removed line.
 A working copy that still holds unmerged work stays there, as it does when a computer removes itself.
-When it could not remove all of it there yet, the feed says so in two warning lines, "Could not remove all that Infinitary set up on Mac mini yet." and "Mac mini tries again the next time sam logs in there.", in place of the removed line: that computer has let the home go, and finishes it itself (`docs/helper.md`, "Removed").
+When it could not remove all of it there yet, the feed says so in two warning lines, "Could not remove all that HeyGM set up on Mac mini yet." and "Mac mini tries again the next time sam logs in there.", in place of the removed line: that computer has let the home go, and finishes it itself (`docs/helper.md`, "Removed").
 Once nothing is left there to hear it, the home does not listen for it.
 When Remote Login could not do it, the feed says so, and this Mac keeps a cleanup-only record bound to that computer's id (`DevicePairing.sshCleanups`), never a connection: it tries again quietly after 1, 5, 15, then every 30 minutes, and at once when this Mac wakes, and says once when it removed something there.
-After thirty days it stops, and says so once: "Could not remove what Infinitary set up on Mac mini: this computer has not reached sam@mini.local in thirty days." and "It stays there, with any unmerged work, until it is deleted there by hand."
+After thirty days it stops, and says so once: "Could not remove what HeyGM set up on Mac mini: this computer has not reached sam@mini.local in thirty days." and "It stays there, with any unmerged work, until it is deleted there by hand."
 Removed in reach, a computer this Mac reaches over its own SSH hears it through that connection, which stays until it went or fifteen seconds passed, and then gets the same cleanup as a backstop, which finds nothing of this home's left once it removed it itself.
 
 ## Restarting
 
-Restart Infinitary on a row in Settings -> Devices starts Infinitary on a computer that runs work again, as quitting and opening it there would, with nothing changed there (`ComputerRestarts`, `src/core/devices/computerRestart.ts`; `inf:devices:restart`).
+Restart HeyGM on a row in Settings -> Devices starts HeyGM on a computer that runs work again, as quitting and opening it there would, with nothing changed there (`ComputerRestarts`, `src/core/devices/computerRestart.ts`; `inf:devices:restart`).
 The first mate runs the same as the settings act `device-restart` when the captain asks for it, and its current value says how each computer restarts (`restartBy`) or why it cannot now (`restartNot`).
 The row offers it while a route reaches the computer and nothing settles it: no update, move, removal or restart under way (`offersRestart`, `src/shared/deviceActs.ts`).
 
@@ -889,22 +889,22 @@ It goes one of two ways (`restartRoute`):
 - Any other computer in reach restarts by the order `fm:firstmate:restart` over its connection, once its hello lists `work-restart`: the run answers, ends as an update ends it, and its background starts it again.
 
 Before either, its crew's work is saved as before an update (above, "Saving work before an update"), but for at most a minute (`RESTART_SAVE_MS`): a restart is usually for something stuck, so a save that does not finish never holds it.
-While it saves, the row offers Restart later, which lets the restart go with nothing there stopped: "Infinitary on Mac mini was not restarted, since you chose Restart later.
+While it saves, the row offers Restart later, which lets the restart go with nothing there stopped: "HeyGM on Mac mini was not restarted, since you chose Restart later.
 Its work carries on."
-From the save until the computer says hello again, every place that names it reads it restarting: its row says "Restarting Infinitary on Mac mini…", its tasks' place, its sign-ins, a placement's wait and its paused crew's lines say it, and its crew waits as for an update.
+From the save until the computer says hello again, every place that names it reads it restarting: its row says "Restarting HeyGM on Mac mini…", its tasks' place, its sign-ins, a placement's wait and its paused crew's lines say it, and its crew waits as for an update.
 The center crew animation's cluster says updating, as for an update.
 A view from before the restart reads it updating (`computer-restarting`).
-The feed says "Restarting Infinitary on Mac mini." then "Infinitary on Mac mini started again.", or, when no hello came within the update's wait, "Infinitary on Mac mini has not started again yet." and "It may still be starting.
+The feed says "Restarting HeyGM on Mac mini." then "HeyGM on Mac mini started again.", or, when no hello came within the update's wait, "HeyGM on Mac mini has not started again yet." and "It may still be starting.
 Check Devices before you restart it again." in warn.
 
 A restart that cannot go says why in two lines, in the feed and in place on Devices, and changes nothing there (`DEVICE_RESTART_REFUSALS`, `src/shared/deviceRestart.ts`):
 
 - `busy`: an update, a move, a removal or another restart settles it now, or its run answers that an update, a download or a source build runs there.
 - `out-of-reach`: no route reaches it, SSH did not reach it, its remembered key changed, or its folder there holds nothing of this home's.
-- `update-instead`: its Infinitary is from before the restart: its hello lacks `work-restart`, or the copy kept there answers its usage.
+- `update-instead`: its HeyGM is from before the restart: its hello lacks `work-restart`, or the copy kept there answers its usage.
   Updating starts it again.
 - `other-firstmate`: it runs work for another first mate now.
-- `not-logged-in`: nobody is logged in there as the user Infinitary runs as, so its service manager cannot start it.
+- `not-logged-in`: nobody is logged in there as the user HeyGM runs as, so its service manager cannot start it.
 - `failed`: its run answers that nothing there would start it again (`{ restarts: false }`), so it goes on, or anything else went wrong; nothing changed there.
 
 ## A phone that joins by its address
@@ -915,37 +915,37 @@ SSH carries only the joining: the phone asks for an ordinary one-use phone link,
 The device it adds is listed in Devices for Remove like any phone, never as on this Mac, and the feed line says it joined.
 
 The phone runs one of two fixed commands, both in `src/shared/phoneLink.ts`, each one line for any login shell - sh, bash, zsh, fish or csh - whose script holds no single quote, backslash, `!` or newline.
-The link command looks in the account's data folders (`INFINITARY_USER_DATA_DIR`, then the release's and a development run's, on a Mac and on Linux) for the phone's door, and asks it with the system's curl.
+The link command looks in the account's data folders (`HEYGM_USER_DATA_DIR`, then the release's and a development run's, on a Mac and on Linux) for the phone's door, and asks it with the system's curl.
 The door (`src/core/devices/phoneDoor.ts`, `AppPaths.phoneDoorDir`) is the task channel's pattern: while the app runs it listens on a loopback port and writes that address and a 256-bit key, as the header line curl sends, to two 0600 files in a 0700 folder, emptied when it opens and closes.
 Reading the key is the permission: only this account can, and it could already make a link at the keyboard.
 A request naming another host or carrying an `Origin` is refused before its key is read.
-The door answers one line, `infinitary-phone-link 1 link <link>`, from `DevicePairing.invite({ kind: "mac", phone: true })`, with the default ten minutes; no log or feed line carries the link.
+The door answers one line, `heygm-phone-link 1 link <link>`, from `DevicePairing.invite({ kind: "mac", phone: true })`, with the default ten minutes; no log or feed line carries the link.
 It answers a link only once the connection listens for it (`WorkDevices.settled`), as adding a computer by its address waits before it hands over its link: the phone tries the link the moment it has it, once on each address, and says the computer is out of reach when refused.
-With no door, Chromium's `SingletonLock` in a data folder tells a running Infinitary that is too old, with no door, from none open; a Linux home with no curl says so.
-The same door, with the same key, answers this account's own `infinitary link` at `/link?for=computer` or `?for=phone` (`LINK_COMMAND_PATH`): JSON with the link and when it expires, from `DevicePairing.invite({ kind: "mac" })`, or `phone: true` for a phone, or with 503 pairing's reason when it made none (`docs/run.md`, "A link by command").
+With no door, Chromium's `SingletonLock` in a data folder tells a running HeyGM that is too old, with no door, from none open; a Linux home with no curl says so.
+The same door, with the same key, answers this account's own `heygm link` at `/link?for=computer` or `?for=phone` (`LINK_COMMAND_PATH`): JSON with the link and when it expires, from `DevicePairing.invite({ kind: "mac" })`, or `phone: true` for a phone, or with 503 pairing's reason when it made none (`docs/run.md`, "A link by command").
 It too answers a link only once the connection listens for it.
 The key command, the one a password signs in for, adds the phone's public key line to that account's `~/.ssh/authorized_keys` once, making the folder and file only that account may change.
 
 ## A computer that joins by its address
 
-Infinitary at its first launch joins the first mate on another computer by the address its person signs in with, the way a phone does (INF-1827; `docs/view.md`, "Joining by its address").
+HeyGM at its first launch joins the first mate on another computer by the address its person signs in with, the way a phone does (INF-1827; `docs/view.md`, "Joining by its address").
 It signs in there with the person's own SSH, as adding a computer does, and runs one fixed command, `COMPUTER_LINK_COMMAND` in `src/shared/phoneLink.ts`, one line for any login shell under the same rule as the phone's.
-That command asks the same door for `/link?for=computer`, as `infinitary link` does, and prints `infinitary-computer-link 1 answer <json> <status>`, or `infinitary-computer-link 1 none <why>` (`readComputerLinkAnswer`).
+That command asks the same door for `/link?for=computer`, as `heygm link` does, and prints `heygm-computer-link 1 answer <json> <status>`, or `heygm-computer-link 1 none <why>` (`readComputerLinkAnswer`).
 Its reasons are the phone's - no app open, one too old to have a door, or a Linux computer with no curl - and `controls`, a running app that controls another computer: it opens no door, and keeps that computer's grant in `joined/home.json`.
-A door that answers 404 is an Infinitary from before `/link`, read as too old; one that made no link answers its 503, read as refused.
+A door that answers 404 is an HeyGM from before `/link`, read as too old; one that made no link answers its 503, read as refused.
 `RemoteLogin.linkAt` runs it with no feed line, and refuses a link that carries this app's own pin.
 The link stays in the main process (`ShellJoins.joinAt`, `src/main/shellJoin.ts`, `inf:devices:join-at`): the window reads only the paste path's question, and `inf:devices:join-held` joins with the held link as a pasted one joins, dialing first the host SSH reached (`linkDialingFirst`).
-Beside a command the window started, the command's first mate runs `RemoteLogin.linkAt` and answers the link over the local door with `inf:devices:link-at`, which only the window's program asks: the window's page is served no such request, and `infinitary-axi` reaches none (`PROGRAM_ONLY_CHANNELS`, `src/shared/ipc.ts`; `docs/run.md`, "Joining another computer").
+Beside a command the window started, the command's first mate runs `RemoteLogin.linkAt` and answers the link over the local door with `inf:devices:link-at`, which only the window's program asks: the window's page is served no such request, and `heygm-axi` reaches none (`PROGRAM_ONLY_CHANNELS`, `src/shared/ipc.ts`; `docs/run.md`, "Joining another computer").
 No log, feed line, record entry or file carries it.
 
 ## Setting the first mate up from a first launch
 
-The welcome screen's Another computer sets the first mate up on a computer by its address (`docs/first-launch.md`, "Setting it up from here"), as one core request on this computer alone, `inf:devices:home-at` (`reach: "home"`), asked again with each answer: the key line, the password once, the yes to an `infinitary` account after a root sign-in on Linux, Infinitary already running there, a stop at a step, or the first mate started there.
+The welcome screen's Another computer sets the first mate up on a computer by its address (`docs/first-launch.md`, "Setting it up from here"), as one core request on this computer alone, `inf:devices:home-at` (`reach: "home"`), asked again with each answer: the key line, the password once, the yes to an `heygm` account after a root sign-in on Linux, HeyGM already running there, a stop at a step, or the first mate started there.
 `RemoteLogin.homeAt` (`src/core/devices/homeAt.ts`) reuses adding a computer's key read, sign-in, look, Ubuntu package and copies; the look also says whether a Linux computer runs systemd (`farSystems.ts`).
 The copy goes into that account's `~/Applications` (`homeReceive`, `src/core/devices/farHome.ts`), then `HOME_START` runs its `start-at-boot` and says whether that computer has a private-network address, the firewall `firewallKeepsOut` would name there, whether a Mac account is logged in and whether a Linux account lingers.
 `MAKE_ACCOUNT` makes the ordinary account, keeps an existing one, adds root's authorized keys to it as that account (`su`), so a link the account placed in its `.ssh` never leads root to another file, stops when the account has no home folder, and turns linger on; the key line said yes to is remembered under the new address too, the look's checks run again as that account, and the Ubuntu package is installed over root's sign-in, since the new account has no `sudo`.
 A look whose account already runs work for a first mate, or whose closed window joined one (`joined`, `windowHome`), stops it as `already-joined`, before an account is made and again as that account.
-The link request that finds Infinitary already running there lets the setup go on only when it answers that none is open; one that controls another computer, an answer with no link or one it cannot read stops it.
+The link request that finds HeyGM already running there lets the setup go on only when it answers that none is open; one that controls another computer, an answer with no link or one it cannot read stops it.
 An SSH failure while making the account, sending the copy or starting it names its step and port as adding a computer's does (`refusedOver`), and a stop after an account was made or the package went in says so (`changed`), so the window does not say nothing changed there.
 `inf:devices:home-at-cancel` asks it to stop at the next step, deleting the copy it sent when nothing started yet; the window sends it too when the screen goes away mid-setup, and only the run under way clears it.
 It adds no computer here: the window then joins by its address (above), and the feed carries the same setup lines adding a computer does.
@@ -969,7 +969,7 @@ The home has no identity for a computer beyond its keys, so each step below rest
   Removing the entry a window holds never returns that window to its first screen while the Mac's work still runs for the same home as another entry: the window takes that entry's grant at once and carries on, saying so in Settings -> Devices (`docs/view.md`, "A Mac that runs work").
   An entry waiting to be removed once it is back that only its window holds - its work out of reach and no working copy kept there - is removed when that window connects (`Computers.viewContact`).
 - **Joined again under a new key.**
-  A computer whose data folder was deleted, or whose Infinitary was reinstalled, joins with a new key, so the home cannot prove it is the earlier entry; see "Joined again" below.
+  A computer whose data folder was deleted, or whose HeyGM was reinstalled, joins with a new key, so the home cannot prove it is the earlier entry; see "Joined again" below.
 
 ## Joined again
 
@@ -1034,16 +1034,16 @@ A Mac that controls this first mate and a computer that runs work keep every add
 The grant keeps the address that answered last (`at`) and up to eight others (`also`): those the link named, then those each welcome offers (`addresses`, this Mac's addresses now, below "Where devices find this Mac"), refreshed on every connection (`grantRoutes`, `src/shared/devices.ts`; `JoinedHome.routes`, and for a window that controls this Mac and a computer that runs work `JoinedHome.heard`, in the same write as the home's name, `docs/windows.md`, "Joining another computer", and `docs/helper.md`, "Running").
 The others are kept beside the grant in `home-addresses.json` (0600, with the grant's `deviceId`), never in `home.json`, so a version that knows only the grant, as after a revert or a move from the alpha to the stable channel, still reads `home.json` and dials `at` alone.
 An address the welcome no longer offers is dropped then, and the grant is written only when what it keeps changed.
-Each dial tries the address that answered last alone, then every address the grant keeps at once, then, when none answered with this Mac's key, every address heard announcing Infinitary on the local network at once beside the one that answered last (`dialHome`, `src/core/devices/dial.ts`; above, "Announcing to devices").
-Listening asks the system's Bonjour - macOS's own `dns-sd -B` then `-L`, Avahi's `avahi-browse --resolve` on Linux, Windows' own network browsing on Windows (below), or a development run's `INFINITARY_DNS_SD` stand-in - and sends nothing (`homeFinder`, `src/core/devices/findHome.ts`); a computer with none of them has no last way to try.
+Each dial tries the address that answered last alone, then every address the grant keeps at once, then, when none answered with this Mac's key, every address heard announcing HeyGM on the local network at once beside the one that answered last (`dialHome`, `src/core/devices/dial.ts`; above, "Announcing to devices").
+Listening asks the system's Bonjour - macOS's own `dns-sd -B` then `-L`, Avahi's `avahi-browse --resolve` on Linux, Windows' own network browsing on Windows (below), or a development run's `HEYGM_DNS_SD` stand-in - and sends nothing (`homeFinder`, `src/core/devices/findHome.ts`); a computer with none of them has no last way to try.
 A dial that stops - its connection closed, as when the app quits, or another address came - ends the listening with it and stops each run it started, so none outlives the app (`DialOptions.find`, `HomeLink.close`).
-The first address that answers with this Mac's key wins and the others are closed; one that answers with another key is refused with `HomeKeyMismatchError` and nothing of it is kept, as at the address that answered last, so another computer that took this Mac's old address or announces Infinitary under its name is never taken for it.
+The first address that answers with this Mac's key wins and the others are closed; one that answers with another key is refused with `HomeKeyMismatchError` and nothing of it is kept, as at the address that answered last, so another computer that took this Mac's old address or announces HeyGM under its name is never taken for it.
 The address that answered is kept as `at`, dialed first from then on.
 How often a device tries again stays as it was (`HomeLink`'s retry steps).
 A device reached through this Mac's own SSH dials only the route that connection keeps (below, "Through the home's SSH"), and a computer that runs work on this Mac itself dials only loopback: neither keeps other addresses or listens for the announcement.
 
 Another user on this Mac is not stranded so: its command's link names loopback, which no address change moves, and its work dials loopback from its next run whenever its grant names one of this Mac's own addresses and the home has not said the computer runs elsewhere, as one kept before that did (`docs/helper.md`, "Finding the home again").
-When no address answers and nothing announcing Infinitary answers with this Mac's key, as when the device is on another network, a Mac that controls this first mate comes back by Leave and a new link (`docs/view.md`, "Leave").
+When no address answers and nothing announcing HeyGM answers with this Mac's key, as when the device is on another network, a Mac that controls this first mate comes back by Leave and a new link (`docs/view.md`, "Leave").
 A computer that runs work comes back by a new link from this Mac, in a new command, which it uses to find this Mac where it is now, as the same computer (design skill `components/devices/AddAMac`, "Finding this computer again"; `docs/helper.md`, "Finding the home again"):
 
 1. The device sees that the link's `key` is the pin of the home its grant names, checks that key answers at the link's `at`, and sends `POST /pair` there with `"again": true`, showing the key it was paired with rather than a new one (`findHomeAgain`, `src/core/devices/dial.ts`).
@@ -1054,19 +1054,19 @@ A computer that runs work comes back by a new link from this Mac, in a new comma
 
 With that key no longer on the list - the home removed it while it was out of reach - the home answers `removed` and spends nothing.
 That answer is how the device hears it was removed, so the home forgets the key's pin in `removed.json` and stops listening for it.
-The device removes what Infinitary set up there, as a removal would have, then uses the same link to join anew, with a new key.
+The device removes what HeyGM set up there, as a removal would have, then uses the same link to join anew, with a new key.
 A link from another home is refused on the device before anything is sent while the home it runs work for answers ("This user already runs work for MacBook Pro.").
 While that home does not answer, the device asks its person to leave it first, as a removal would, keeping unmerged work (`docs/helper.md`, "Leaving a home that is gone").
 Without a new link, a device follows this Mac to a new address only through the addresses it keeps and the announcement, as above.
 
 A computer added by its address is never stranded so: this Mac's own SSH connection forwards to wherever this Mac listens (below, "Through the home's SSH").
-Add it at its address (`RemoteLogin.add`) still finds such a computer again when it is out of reach, and sets its copy of Infinitary up anew.
+Add it at its address (`RemoteLogin.add`) still finds such a computer again when it is out of reach, and sets its copy of HeyGM up anew.
 It finds a computer a command added the same way, once the captain reaches it with SSH, and moves it onto this Mac's own SSH connection for good (captain's pick on FI3-985).
-The look reads that its user runs this first mate's work, as a computer on the list (above, "Adding, step by step"), and the feed's `finding` stage, with its `deviceId`, says "Telling Mac mini where this computer is now." in place of "Preparing Infinitary for Mac mini."; the copy's count and "Starting Infinitary on Mac mini." follow in the same stage, with the same `deviceId`, so the computer's own row follows them.
-The same one-use link and this Mac's Infinitary go there and start as `work join --fetched <app> --from-home`, which finds this Mac with the link as above (`docs/helper.md`, "Finding the home again"): the home answers `again`, the link's handle names the same id (`claimedBy`), and `inf:devices:add` answers that computer, still on the list with its id, its projects and its sign-ins.
+The look reads that its user runs this first mate's work, as a computer on the list (above, "Adding, step by step"), and the feed's `finding` stage, with its `deviceId`, says "Telling Mac mini where this computer is now." in place of "Preparing HeyGM for Mac mini."; the copy's count and "Starting HeyGM on Mac mini." follow in the same stage, with the same `deviceId`, so the computer's own row follows them.
+The same one-use link and this Mac's HeyGM go there and start as `work join --fetched <app> --from-home`, which finds this Mac with the link as above (`docs/helper.md`, "Finding the home again"): the home answers `again`, the link's handle names the same id (`claimedBy`), and `inf:devices:add` answers that computer, still on the list with its id, its projects and its sign-ins.
 The link says `via=ssh`, so the computer's grant keeps `via` from then on and dials only the route this Mac's connection keeps there, and this Mac keeps it with `connection: "ssh"` and the address that found it (`findHomeAgain`, `PairingSshRecords.keep`).
 Nothing moves the other way: a computer on this Mac's SSH refuses a link that dials an address (`via`), so a new command never takes it off that connection.
-It then runs this Mac's version of Infinitary, as after an update.
+It then runs this Mac's version of HeyGM, as after an update.
 In reach, Add it changes nothing there and says so (`in-reach`): only a computer out of reach has anything to find.
 
 Pairing keeps where each device last reached this Mac, the address and port its connection's socket was dialed at, in `devices/reached.json` (`{ "version": 1, "reached": { "<id>": "192.168.1.20:47623" } }`, 0600), noted when it joins, finds this Mac again, or connects.
@@ -1079,7 +1079,7 @@ Settings -> Devices then says how it comes back (below, "Settings -> Devices").
 
 ### An address a window gave
 
-Something between a device and this Mac can reach it at an address this Mac does not have, such as a port a Windows PC forwards to a Linux guest that runs Infinitary.
+Something between a device and this Mac can reach it at an address this Mac does not have, such as a port a Windows PC forwards to a Linux guest that runs HeyGM.
 This Mac cannot see that address, so a Mac that controls it while out of reach can be told it: Settings -> Devices offers "Reach MacBook Pro at another address" under the Controlling row, a field for a host or host and port (`CONNECTION_PORT` when no port is typed) and Try it (`docs/view.md`, "Out of reach: another address").
 Try it dials that address once, pinned to this Mac's key (`probeHome`, `src/core/devices/dial.ts`, through macOS's own nc on macOS; `reachAnother`, `src/core/devices/reachAnother.ts`).
 Only an answer with this Mac's key keeps it: it becomes `at` of that window's grant, with every address it kept before in `also`, and of the grant its own work keeps when that work runs for the same home (`JoinedHome.routes`); the window dials there at once, cutting short a dial still trying its old addresses.
@@ -1133,12 +1133,12 @@ Both ways run side by side within the same 5 seconds, so the answer fits the old
 A connected phone whose hello lists `home-move-reach-phone` is asked the same window ask and answers it with its own pinned handshake (`src/shared/contract-changes/home-move-reach-phone.md`; docs/ios.md, "Moving the first mate").
 Each answers each address with no reason where its key answered, or why it did not (no answer in time, refused or dropped, another computer answered), and the old home waits for none past 10 seconds (`DEVICE_REACH_WAIT_MS`).
 A device asked both ways, a Mac whose window and work are connected, reached an address only where each answer that arrived reached it; a side that does not answer in time leaves the other's answer to decide.
-The Ready list then adds, after the reach check's own line: one note naming every device that reached that computer (`devicesMoveReachDevices`); a note shown in `--warn` for each device that reached none of its addresses, with each address in mono and why (`devicesMoveReachDeviceNone`, `tone` and `tried` on `homeMoveGapSchema`); and one note naming each device not checked, not connected now or on an Infinitary without the change, such as a phone whose app is older (`devicesMoveReachUnchecked`).
+The Ready list then adds, after the reach check's own line: one note naming every device that reached that computer (`devicesMoveReachDevices`); a note shown in `--warn` for each device that reached none of its addresses, with each address in mono and why (`devicesMoveReachDeviceNone`, `tone` and `tried` on `homeMoveGapSchema`); and one note naming each device not checked, not connected now or on an HeyGM without the change, such as a phone whose app is older (`devicesMoveReachUnchecked`).
 None of these lines blocks: Move now stays on, since a device that could not reach the new computer may still reach it after the move by another route, and the captain decides (the captain's pick when planning this check).
 Every device on this computer's list is in one of them but the destination itself and each computer only this computer's SSH reaches, named as its row in Settings -> Devices names it.
 Such a computer is still asked, but its link stays on this computer's SSH whatever it dialed, so it is out of reach after the move, and its SSH note below is its only line.
 Only the Ready list Settings -> Devices reads (`inf:home-move:ready`) asks them: Move now's own read (`start`) asks no device again, since none of these lines blocks, and Ready to take over and Look for space to free read the list without them.
-A computer that stops answering while each started task is read against it, out of reach or its facts unanswered, is one line of its own saying it stopped answering while Infinitary checked it and to try again in a moment (`devicesMoveStoppedAnswering`), and never a reason a task cannot move: a task's refusal carries that fact beside its words (`MoveRefusal`, `src/core/placed/automaticPlacement.ts`; `readMoveOptions`, `src/core/orchestrator/computerMoves.ts`).
+A computer that stops answering while each started task is read against it, out of reach or its facts unanswered, is one line of its own saying it stopped answering while HeyGM checked it and to try again in a moment (`devicesMoveStoppedAnswering`), and never a reason a task cannot move: a task's refusal carries that fact beside its words (`MoveRefusal`, `src/core/placed/automaticPlacement.ts`; `readMoveOptions`, `src/core/orchestrator/computerMoves.ts`).
 A computer that answers on a version too old to say what it runs keeps its task's own line.
 The map shows the destination’s own paired work service as part of Home, not as another computer.
 After the move it is part of Home: the first mate arriving there takes its work over (below, "The work already there").
@@ -1221,8 +1221,8 @@ A home on a version without `home-move-steps` sends no steps, and the window sho
 The move first sends every started task on this computer to the destination, as a captain's move of each would (`requestComputerMove`), so each keeps its key, branch, files and record; a task that cannot move, or whose move waits on a problem or stops, stops the move before anything else crosses.
 Each project folder outside the data folder, and the local-only repository of tasks with no project (`default-workspace/`), crosses as a git bundle of every ref, with its remotes as saved in its git config (never as a `url.<base>.insteadOf` rule rewrites them, which `git remote get-url` applies), and is cloned there under the same place relative to the home folder or data folder, or in `fleet/` when it lay elsewhere; a folder already there is never written over, and the project lands beside it.
 The destination reads the old home's paths with the old home's own path rules, which the manifest's data folder names (`pathRulesOf`): a Windows home's `C:\...` paths on Linux or a Mac, or a Linux or Mac home's on Windows, so a project lands under its relative place or as `fleet/<its folder's name>`, never in a folder named after its whole old path.
-A project carries at most `MOVED_PROJECT_REMOTES` (32) remotes, which is all a destination reads: origin first, then the project's own remotes, then the app's task remotes (`taskRemoteName`, `infinitary-<branch>`), so a project with 32 or more live tasks still keeps origin and its own remotes, and leaves out task remotes past the limit (`carriedRemoteNames`, `src/core/homeMove/outgoingProjectReads.ts`).
-The clone there fetches every bundled ref in one pass, including branches, tags, notes, the latest stash and the refs the app keeps under `refs/infinitary/` and Firstmate 3000's `refs/fm3000/` (`cloneProject`, `src/core/homeMove/arriving.ts`), such as a closed task's saved work on `refs/infinitary/kept/<task>`, which no branch holds and a task built on it starts from ([helper](helper.md), "Starting from a source task").
+A project carries at most `MOVED_PROJECT_REMOTES` (32) remotes, which is all a destination reads: origin first, then the project's own remotes, then the app's task remotes (`taskRemoteName`, `heygm-<branch>`), so a project with 32 or more live tasks still keeps origin and its own remotes, and leaves out task remotes past the limit (`carriedRemoteNames`, `src/core/homeMove/outgoingProjectReads.ts`).
+The clone there fetches every bundled ref in one pass, including branches, tags, notes, the latest stash and the refs the app keeps under `refs/heygm/` and Firstmate 3000's `refs/fm3000/` (`cloneProject`, `src/core/homeMove/arriving.ts`), such as a closed task's saved work on `refs/heygm/kept/<task>`, which no branch holds and a task built on it starts from ([helper](helper.md), "Starting from a source task").
 That fetch starts no git cleanup, since nothing waits for one and an undo may remove the clone at once; the project's next fetch asks for it.
 Each remote's `HEAD` keeps naming the branch it named on the old home, which the move's list of files carries as `head` because a bundle holds it only as a commit, so the new home still reads the project's default branch and brings the folder up to date at start and after a merge ([task record](task-record.md), "A folder a merge left behind"); from a home without `head`, a remote `HEAD` that arrived as a plain commit is removed, and the folder's next `git fetch` names the branch again.
 Each remote's `pushurl` lines cross as the folder's own config keeps them, as `pushUrls`, and `origin`'s carries the contribution push the app set with the lines it replaced, as `managedPush` (`setManagedOriginPush`, `src/core/workspace/git.ts`), so a project set to push to a fork still pushes there and Settings can still release that push there (`placeMovedPushes`); a push address in the person's global git config stays with that config, a home without the fields sends none, and an older destination reads the rest of the list without them.
@@ -1337,7 +1337,7 @@ When the destination comes back the wait starts over, and a step without the off
 `OutgoingHomeMove.startHere` then drops the mark and the window it added for itself, takes a home number one above the one the move gave (`DevicePairing.raiseHomeNumber`) and starts the first mate here with the record as it was.
 Every device reaches this computer at that higher number, so a device refuses the destination should it come back running the first mate, as it refuses any home with a lower number.
 Started by a command, the old home's run ends for its starter to start it again, saying so in words of its own (`docs/run.md`).
-A development run may shorten the wait with `INFINITARY_HOME_MOVE_OFFER_MS`, as `tests/e2e/home-move-command.spec.ts` does; an installed app reads none.
+A development run may shorten the wait with `HEYGM_HOME_MOVE_OFFER_MS`, as `tests/e2e/home-move-command.spec.ts` does; an installed app reads none.
 
 ### The newest copy first
 
@@ -1352,7 +1352,7 @@ The old home tells every device it holds, its own window included, with the live
 Those are the new home's own; the addresses windows gave the old home name the old computer and stay with it (above, "An address a window gave").
 A device keeps them and dials there, with no new link or code; one from before the change finds the new home by its announcement, since it shows the same key.
 The home number lives in `devices/home-number.json` at a home and beside the grant in `joined/` at a device (`src/core/devices/homeNumber.ts`): 1 until the first move, one more at each, said in every welcome.
-A device that heard a higher number refuses a home with a lower one, so a first mate a move left behind is never reached again; the phone keeps it the same way (`PhoneHomeMove`, `ios/Infinitary/InfinitaryKit`).
+A device that heard a higher number refuses a home with a lower one, so a first mate a move left behind is never reached again; the phone keeps it the same way (`PhoneHomeMove`, `ios/HeyGM/HeyGMKit`).
 The old home sets its own record aside in `moved-away/<move>/`, deleting nothing, keeps the grant, and starts again as a Mac of the new home: a window of it that also runs its work (`ShellHome.homeMoved`, `src/main/shellHome.ts`).
 Its work keeps the sign-ins the first mate had there (below, "The computer it leaves").
 Run by a command with no window, the old home's run ends for good and forgets its background (`docs/run.md`).
@@ -1360,7 +1360,7 @@ On the destination, its window starts again as the home itself, never as a windo
 
 ### The first mate's copy on a Mac
 
-The work keeps the copy of Infinitary it was sent in its data folder's `app/` (`keepApp`,
+The work keeps the copy of HeyGM it was sent in its data folder's `app/` (`keepApp`,
 `src/core/helper/join.ts`;
 docs/helper.md),
 which macOS reads as outside Applications and which carries no installation receipt,
@@ -1373,7 +1373,7 @@ which needs no administrator (`placeHomeCopy`,
 It copies the kept copy there with `ditto`,
 writes a disk image's receipt on it (docs/mac-installation.md,
 "Per-copy update ownership"),
-since Infinitary itself installs and updates that copy,
+since HeyGM itself installs and updates that copy,
 and only then puts it in place of any copy there.
 A copy already there that is newer than the kept one,
 which the first mate updated itself,
@@ -1527,7 +1527,7 @@ A move names the computer it leaves too, unless the captain turned Can run off t
 The named computers are kept in `devices/standbys.json`, part of the record, so a move carries them; a computer no longer on the list keeps no copy, and the one the first mate runs on holds the record itself.
 Turning it off ends that computer's copy at its next order, in the middle of a full copy too: the home asks it nothing more, and asks it to delete its copy (`inf:standby:drop`) only once every order already on its way has its answer, so nothing lands after the copy is gone.
 Until that computer answers, the home keeps it in the list's copies still to go (`dropping`) and asks again at its next start or when the computer comes back; a computer removed or moved to meanwhile is asked nothing.
-A removed computer's copy goes with the rest of what Infinitary set up there (`cleanUp`, `docs/helper.md`, "Removed"), and a computer the first mate moves to drops its own copy once the first mate starts there; either way the home takes it off the list without asking it anything.
+A removed computer's copy goes with the rest of what HeyGM set up there (`cleanUp`, `docs/helper.md`, "Removed"), and a computer the first mate moves to drops its own copy once the first mate starts there; either way the home takes it off the list without asking it anything.
 The home sends each copy (`StandbyStream`, `src/core/standby/stream.ts`) and the computer keeps it (`StandbyKeeper`, `src/core/standby/keeper.ts`), over the connection it already keeps, under the contract change `standby-copy` (`src/shared/contract-changes/standby-copy.md`).
 A computer from before is never asked; its row says to update it.
 The record still has one writer, the first mate on its home, and nothing here holds up a save.
@@ -1651,8 +1651,8 @@ A computer about to take over gathers the newest copy over it (below, "The newes
   `inf:copy:files` lists the copy's files a page at a time with each one's size and SHA-256, answering each page with the files hashed so far, so a large copy never holds an ask up while the rest are hashed, and `inf:copy:piece` answers one piece of one file, so a computer about to take over brings in a newer copy whole; each answer stays under the link's frame, and a path outside the copy is refused.
 - **What the captain sees.**
   The home asks each computer that keeps a copy `inf:standby:peers`, which answers each other copy its record names as in reach, out of reach, or not yet heard where it listens.
-  Its Ready to take over list says so after the copy's own line, one line for each other copy: that it reaches it, as a note, or, as a gap, that it cannot, adding where both are Macs that macOS lets Infinitary on each use the local network only once someone there allows it.
-  A computer from before says to update it, as does an other copy in reach of the home that runs an older Infinitary.
+  Its Ready to take over list says so after the copy's own line, one line for each other copy: that it reaches it, as a note, or, as a gap, that it cannot, adding where both are Macs that macOS lets HeyGM on each use the local network only once someone there allows it.
+  A computer from before says to update it, as does an other copy in reach of the home that runs an older HeyGM.
   The work mode's `status` command says which copies the computer reaches while its work runs (`docs/helper.md`, "Its commands").
 
 ### Secrets in a move
@@ -1755,7 +1755,7 @@ Values sealed before then stay readable to a later break of X25519 in any earlie
 ## Taking over
 
 A Mac or Windows PC whose Can run your first mate is on offers Take over under Controlling in Settings -> Devices while the home is out of reach, and so does one whose Can control is off: its window, cut from the home, offers Take over in its middle once its own work says the home is out of its reach (`home-reach.json`, `docs/helper.md`; `docs/view.md`, "A computer that cannot control"), and a phone can ask it too (below, "Taking over from a phone") (design skill `components/devices/DevicesTab`, "Taking over"; contract change `standby-take-over`).
-It says when its copy is from, whether that computer said it went to sleep or that Infinitary quit there, and each other copy as the home last told it, marked as maybe newer when it held more changes.
+It says when its copy is from, whether that computer said it went to sleep or that HeyGM quit there, and each other copy as the home last told it, marked as maybe newer when it held more changes.
 Only the captain's click, confirmed with Touch ID or the password on a Mac, or with Windows Hello or the Windows password where Hello is off on a Windows PC, starts it: nothing takes over by itself, and no timer decides.
 The window writes the ask in its work folder (`take-over-ask.json`), and that computer's own work answers it (`TakeOverHere`, `src/core/standby/takeOver.ts`).
 Each side hears the other through a watch on that folder and also reads the file again every second, because the system's watch may miss a change.
@@ -1835,7 +1835,7 @@ The sheet keeps Take over from a whole round that failed to reach the home until
 A row that finds a takeover running there, or whose own ask's link dropped while it ran, reads it again until that computer answers it; after a started answer the row stays taking over, since that computer no longer keeps a copy.
 After a takeover the phone dials the home's addresses again and finds the computer that took over, at the home's own key, with the next home number and its takeover's id, and follows it as after a move.
 It refuses the old home's lower number, and another home with the same number and another takeover ("Two homes with one number"), and keeps dialing the one it follows; unlike a window, it tells neither home of the other.
-A computer from before answers `/phone` with 404, and the phone says to update Infinitary there first.
+A computer from before answers `/phone` with 404, and the phone says to update HeyGM there first.
 
 ## Through the home's SSH
 
@@ -1853,7 +1853,7 @@ This Mac's own SSH runs under the captain's own session, and accepting a connect
 
 ### The connection
 
-`SshConnections` (`src/core/devices/sshConnections.ts`) keeps one connection to each computer `DevicePairing.sshConnections` lists while this Mac's Infinitary runs.
+`SshConnections` (`src/core/devices/sshConnections.ts`) keeps one connection to each computer `DevicePairing.sshConnections` lists while this Mac's HeyGM runs.
 It starts only when the shell attaches the paired connection, and the shell stops it on quit after the connection closed, so each computer hears this Mac quit first.
 Closing the window does not end it; quitting does, and sleep pauses it.
 
@@ -1861,7 +1861,7 @@ Closing the window does not end it; quitting does, and sleep pauses it.
    `SshMaster` (`src/core/devices/ssh.ts`) starts `/usr/bin/ssh` with `SSH_MASTER_OPTIONS`: `SSH_OPTIONS`' batch mode and narrowing, `ClearAllForwardings=yes`, and a control socket of the app's own (`ControlMaster=yes`, `ControlPersist=no`) in a fresh 0700 folder under `/tmp`, short enough for the suffix SSH adds while it makes it.
    It never shares the captain's own connections, and it ends with its own session.
 2. **The controller there.**
-   Its session runs the copy of Infinitary kept there - a Mac's bundle, or a Linux computer's AppImage, by what `uname -s` answers there (`CONNECT`, `src/core/devices/farSystems.ts`) - as `work connect --from-home --home <pin> --device <id>` (`docs/helper.md`, "Through the home's SSH"), which checks its folder runs work for this home as that computer, makes a fresh private socket folder and says the socket's path.
+   Its session runs the copy of HeyGM kept there - a Mac's bundle, or a Linux computer's AppImage, by what `uname -s` answers there (`CONNECT`, `src/core/devices/farSystems.ts`) - as `work connect --from-home --home <pin> --device <id>` (`docs/helper.md`, "Through the home's SSH"), which checks its folder runs work for this home as that computer, makes a fresh private socket folder and says the socket's path.
 3. **The forward.**
    `ClearAllForwardings` clears a forward on the command line too, so this Mac adds the one it needs afterwards, over the control socket alone: `ssh -F /dev/null -S <control> -O forward -R <socket>:127.0.0.1:<port>`, to wherever the paired connection listens now.
    No setting of the captain's adds anything to it, and a forward the captain's settings ask for stays closed.
@@ -1881,11 +1881,11 @@ While this Mac sleeps nothing is tried; waking tries each computer not connected
 This Mac's address changing needs nothing: the forward goes to its loopback, and a new port after a restart is forwarded on the next connection.
 
 **Stopped until Try again.**
-What only a person can mend stops the tries: a Mac this Mac never reached (`host-unknown`), one that answers unlike before (`host-changed`), a key refused (`key-refused`), locked or not answered by its app (`key-locked`), not approved by its app (`agent-declined`) or held by an app that is not open (`agent-not-running`), Remote Login that will not forward (`forwarding-refused`), Infinitary gone there (`not-set-up`), or a Mac whose Infinitary runs work for another home or as another computer (`other-home`).
+What only a person can mend stops the tries: a Mac this Mac never reached (`host-unknown`), one that answers unlike before (`host-changed`), a key refused (`key-refused`), locked or not answered by its app (`key-locked`), not approved by its app (`agent-declined`) or held by an app that is not open (`agent-not-running`), Remote Login that will not forward (`forwarding-refused`), HeyGM gone there (`not-set-up`), or a Mac whose HeyGM runs work for another home or as another computer (`other-home`).
 SSH has checked that Mac answers as before, so `other-home` is that Mac, which left this first mate: Devices and the feed say its address runs work for another first mate now and to remove it here, never that it reaches another Mac or that its work catches up when it is back (`runsForAnotherFirstmate`).
 Try again and Change address are not offered on that row, and Try again for every stopped Mac skips it, because it is not coming back.
 The feed says it once, in two warning lines (`sshConnectionWords.stopped`), and once more when the computer is back after Try again ("Mac mini is connected using SSH again.").
-A key that is locked, or whose app did not answer (`key-locked`), a key its app did not approve (`agent-declined`) and a key whose app is not open (`agent-not-running`) are mended outside Infinitary, by unlocking the key, approving it in that app or opening that app (`QUIET_RETRY_STOPS`), so this Mac also tries them again quietly when it wakes and every five minutes, each a little early or late.
+A key that is locked, or whose app did not answer (`key-locked`), a key its app did not approve (`agent-declined`) and a key whose app is not open (`agent-not-running`) are mended outside HeyGM, by unlocking the key, approving it in that app or opening that app (`QUIET_RETRY_STOPS`), so this Mac also tries them again quietly when it wakes and every five minutes, each a little early or late.
 Devices keeps saying it stopped while it is tried, the feed says why only once until it is back or the captain presses Try again, and the next try after it is unlocked, approved or opened brings it back by itself.
 Try again (`inf:devices:try-again`) tries one computer, or every stopped one when none is named, except a Mac that left for another first mate; it changes nothing saved.
 
@@ -1896,20 +1896,20 @@ A computer that joins during a setup is not tried until the setup is done, so th
 
 **Ending.**
 Stopping a connection ends the controller's input first, so it withdraws its route and removes its own socket folder; then the master over its control socket; then a stop signal, then a kill, each within a bound; then this Mac's control folder goes.
-If this Mac's Infinitary crashes, the master's input ends with it, and the controller there withdraws its route and ends; if this Mac sleeps or loses power, the controller hears no beat for 75 seconds and does the same, and the route's lease runs out by itself.
+If this Mac's HeyGM crashes, the master's input ends with it, and the controller there withdraws its route and ends; if this Mac sleeps or loses power, the controller hears no beat for 75 seconds and does the same, and the route's lease runs out by itself.
 Nothing reads a process number that may be another's now.
 
 ### Changing its address
 
 The captain may reach a computer at another address: Change address on its row, or `inf:devices:change-address`.
-One look there (`RemoteLogin.changeAddress`) must find a Mac whose Infinitary runs work for this home with this computer's id; anything else changes nothing and says why in two lines - another first mate's (`already-joined`), this first mate's as another computer (`another-computer`), none (`not-set-up`), or one SSH could not reach.
+One look there (`RemoteLogin.changeAddress`) must find a Mac whose HeyGM runs work for this home with this computer's id; anything else changes nothing and says why in two lines - another first mate's (`already-joined`), this first mate's as another computer (`another-computer`), none (`not-set-up`), or one SSH could not reach.
 Found, `DevicePairing.setSshAddress` keeps the new address, the feed says "This computer reaches Mac mini at sam@studio.local now.", and the connection is made there.
 No address is ever guessed, and no key is ever trusted anew.
 
 ### What the first mate knows of SSH
 
 The first mate's per-turn `computer_versions` facts give a computer added by its address an `ssh` fact: the address the captain added it at and this computer's connection to it, `state` as Devices reads it and a stopped connection's `reason` (`runningComputerVersions`, `src/core/orchestrator/computerFacts.ts`).
-Where the captain's key was refused at setup and Infinitary let its own key in with the password (above, "The password, once"), the fact also says `key: "infinitary"`: only that key reaches it, and no task's shell holds it.
+Where the captain's key was refused at setup and HeyGM let its own key in with the password (above, "The password, once"), the fact also says `key: "heygm"`: only that key reaches it, and no task's shell holds it.
 `state` is absent while this computer keeps no connection there, and a computer joined by a link or a command has no `ssh` at all: no address is guessed.
 While any line carries it, the context's `computers` rule adds how to use that reach: the first mate uses the app's own actions first; on a computer the captain's own key reaches, with no `key`, it sends a one-off step no action covers to a task on its own computer whose brief names the computer, its address, the one effect and what stays untouched, and never says it cannot reach one whose SSH reads connected (`SSH_REACH_RULE`, `src/core/orchestrator/firstmateContext.ts`).
 A crewmate on the first mate's computer is told which listed computers that computer reaches with the captain's own key, never the address or the state, so its paragraph of computers changes only when such a computer is added or removed (`crewmateComputersNote`, `src/core/pi/piResources.ts`), and reaches it as a message on its next turn, never as a new conversation (`docs/helper.md`, "What each side is told"); it acts there over SSH only when its brief names the address and the step, never loosens SSH's host key check or accepts a key it does not already know, and reports a refused host key or sign-in to the first mate.
@@ -1918,11 +1918,11 @@ A crewmate on another computer hears nothing of it: reach from one computer that
 
 ## Another version, and updating
 
-A computer that runs work says in its hello the contract it speaks and, from `WORK_UPDATE_SINCE` on, the version of Infinitary it runs (`appVersion`, `docs/connection.md`).
+A computer that runs work says in its hello the contract it speaks and, from `WORK_UPDATE_SINCE` on, the version of HeyGM it runs (`appVersion`, `docs/connection.md`).
 The connection tells the home's `WorkDevices` both at each welcome, whether or not the computer takes work, and that it went once its last connection did (`onWorkVersion`).
-Settings -> Devices' list (`Computers.list`) measures them against this Mac's own: the versions of Infinitary when both are known, otherwise the contracts.
+Settings -> Devices' list (`Computers.list`) measures them against this Mac's own: the versions of HeyGM when both are known, otherwise the contracts.
 A computer connected on another version carries `otherVersion` on its entry - the version it said, `older` or `newer` when both read as versions (`compareSemver`), whether it still takes work, how this Mac would update it, and `downloads` when it would download this Mac's published version itself over the connection - and one out of reach carries none, because the home cannot tell (design skill `components/devices/DevicesTab`, "Another version").
-One that takes no work is still connected, so it reads "seen just now" and "no new work", never out of reach, and a task waiting for it says so too ("It takes no new work until it is updated.", `docs/helper.md`, "Runs on"), recalls its update by itself or its Update card ("Updating by itself"), and Automatic's compared computers name it "has an older Infinitary".
+One that takes no work is still connected, so it reads "seen just now" and "no new work", never out of reach, and a task waiting for it says so too ("It takes no new work until it is updated.", `docs/helper.md`, "Runs on"), recalls its update by itself or its Update card ("Updating by itself"), and Automatic's compared computers name it "has an older HeyGM".
 
 ### Updating
 
@@ -1937,9 +1937,9 @@ A computer whose administrator policy, as it said it, keeps it on stable release
   - *Takes the package install order* (`packageOrder`: its hello says `systemPackage`, names `packageKind: "deb"` and lists `package-install-order`, and it cannot keep a copy and was not added by its address): a click asks the password of its account there and installs this Mac's Ubuntu package over the connection, with no Remote Login (below, "Updating a package over the connection").
     It is never updated by itself.
   - *Keeps no copy of its own* (`systemPackage`, contract change `system-package-hello`, the fact its update order answers `needsPackage` from): it is never sent that order and never updated by itself.
-    A click with `packageFallback` goes to the package route at once; any other update is refused at once, before its crew's work is saved, with "Mac mini keeps no copy of Infinitary for this connection to replace." and "If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, update it over Remote Login in Devices on the computer where your first mate lives.
+    A click with `packageFallback` goes to the package route at once; any other update is refused at once, before its crew's work is saved, with "Mac mini keeps no copy of HeyGM for this connection to replace." and "If it runs HeyGM's Ubuntu package on Ubuntu 24.04 or 26.04, update it over Remote Login in Devices on the computer where your first mate lives.
     Remote Login may ask for the password of its account there.
-    Otherwise, update Infinitary on that computer."
+    Otherwise, update HeyGM on that computer."
     No kept copy is not proof of that package: an AppImage started by hand or another system's package keeps none too, and the package route refuses all but that package on Ubuntu 24.04 and 26.04 with an x64 or ARM64 chip and no kept AppImage (`RemoteLogin.update`).
     Its Devices row says so after its version (`DeviceView.systemPackage`), as its card does.
   - *Too old to say* (`systemPackage: "maybe"`): it is never updated by itself, and its row and card name both routes.
@@ -1951,7 +1951,7 @@ A computer whose administrator policy, as it said it, keeps it on stable release
   Every update over the connection reads the worker's version again right after its work is saved, after this Mac's release is looked up for a Mac that downloads it, and after its copy is prepared; the package route a click takes, which counts it as on this Mac's version only once it runs this Mac's release (its hello names this Mac's app version and it is not a run from source), reads it before its work is saved, again after, before its package is sent, before it is installed and before its work restarts there, and before it says a refusal or asks a question until its installer or restart starts there, whose own answer is said as a warning while the update still ends as one on this Mac's version, with no address form and no password asked again; a save whose connection dropped, or whose older connection answered with an error, ends without asking again or refusing once the computer runs this Mac's version; and any late answer from an older connection gives way to a newer one already on this Mac's version; so a worker brought to this Mac's version meanwhile is neither saved again, sent a package or an order, refused, asked nor restarted, while a warning about an install that already ran there is still said.
   Devices can try a saved address or an eligible direct peer before asking for one, without changing the pairing.
   The worker stays selected while its update sends a request or needs an answer, including an update started from a card.
-- **Joined Windows PC**: updated over the connection, by itself or by a click, once its hello lists `windows-work-copy`; one from before that is refused, its Infinitary installed there (below, "Updating a Windows PC").
+- **Joined Windows PC**: updated over the connection, by itself or by a click, once its hello lists `windows-work-copy`; one from before that is refused, its HeyGM installed there (below, "Updating a Windows PC").
 - **Any other computer that takes the update order** (`takesUpdate`, a contract from `WORK_UPDATE_SINCE` on, whatever its major): over the connection, below.
 - **One too old to take it**: refused as `not-updatable`; Devices' Match makes the command for it instead, which run there once finds this Mac again and keeps this Mac's version (above, "Finding the home again").
 
@@ -2007,12 +2007,12 @@ Every route of `Computers.update` - over Remote Login, over the connection and M
   A returning computer's let-go (`CrewUpdates.letGoReturned`) takes back only the rows written before it asked, so a turn the limit cut while its answer was on the way keeps its row.
   A computer read on this Mac's release as the save starts, or once that release is answered, needs no update: nothing there is cut, and its row says it already runs this version.
 - **What saving does here.**
-  Each task with a turn running there gets one `turn-resumed` row on its lane, which says its last turn stopped part way while Infinitary there was updated and asks it to check what already took effect before it repeats a step.
+  Each task with a turn running there gets one `turn-resumed` row on its lane, which says its last turn stopped part way while HeyGM there was updated and asks it to check what already took effect before it repeats a step.
   A later turn its crewmate carries on by itself there meanwhile is held the same way, and the same row carries both on.
-  The task's Activity says it paused, and the feed says once that it paused while Infinitary there is updated and carries on once that computer is back.
+  The task's Activity says it paused, and the feed says once that it paused while HeyGM there is updated and carries on once that computer is back.
   No interrupt is recorded, so a kept merge approval stands, and idle, paused or other computers' tasks are not touched.
 - **Settings -> Devices.**
-  While it saves, the row reads "Updating Infinitary on Mac mini…" and, once that computer's own save says what it waits for, one strip says it is saving work there and names each task it waits for, beside a small secondary "Update later", reached with Tab (`updateWork`, `saving`), and says when the limit cuts what still runs (`until`).
+  While it saves, the row reads "Updating HeyGM on Mac mini…" and, once that computer's own save says what it waits for, one strip says it is saving work there and names each task it waits for, beside a small secondary "Update later", reached with Tab (`updateWork`, `saving`), and says when the limit cuts what still runs (`until`).
   A computer whose turns are stopped from here shows no strip, since letting the update go could not keep its work running.
   Update later (`inf:devices:update-later`, `Computers.updateLater`) lets the update go before anything there is replaced: the feed says once that the computer was not updated and its work carries on, the computer lets its save go, a turn it had not stopped yet goes on as if never asked, and a turn it stopped carries on as below.
   After the update, until each turn it stopped has started again, the row adds that the computer is resuming work the update paused (`updateWork`, `resuming`; `CrewUpdates.resumingByComputer`, read once for the whole list from the inbox's `turn-resumed` rows alone, `InboxStore.allOfKind`, which keeps them until the next inbox write, since the list is read again on each task write while a task resumes).
@@ -2037,7 +2037,7 @@ Before starting it, `codesign --verify --deep --strict -R` verifies its Develope
 A bad or wrong-publisher signature follows the same immediate counted-send fallback as a checksum mismatch.
 A Mac reached by its address but proven to be this Mac uses the local copy as before, without even looking up a public download.
 Each second it reports received bytes and the final release response's Content-Length, if present, never a redirect's size.
-Devices and one rewritten feed line say "Mac mini is downloading Infinitary… 200.6 MB of 401.1 MB", or "200.6 MB so far" without a known total.
+Devices and one rewritten feed line say "Mac mini is downloading HeyGM… 200.6 MB of 401.1 MB", or "200.6 MB so far" without a known total.
 If fetching, checking or unpacking fails, this computer immediately sends its own copy, explains the fallback and counts bytes sent for Add and Update.
 The row clears the failed download count and returns to preparing while this computer gets the fallback build, before the sent count begins.
 A development, unpublished or offline version sends its copy directly.
@@ -2047,7 +2047,7 @@ Preparation, the home's own fallback fetch, and silent start/join work use the e
 The public address/checksum lookup has a separate five-second deadline, after which a local bundle can still be sent.
 The first empty observation stays silent until either bytes or a release-stated total arrives.
 A stalled download falls back to sending; a stalled send names inactivity instead of reporting that the address could not be reached.
-A stop by the thirty-minute backstop (`REMOTE_LOGIN_TIME_LIMIT_MS`) before Infinitary starts there names that limit the same way, for Add, Update and the Ubuntu package's send and install, never what SSH answered once it was stopped: in a session it exits 255 then, which `sshRefusal` would read as not reached.
+A stop by the thirty-minute backstop (`REMOTE_LOGIN_TIME_LIMIT_MS`) before HeyGM starts there names that limit the same way, for Add, Update and the Ubuntu package's send and install, never what SSH answered once it was stopped: in a session it exits 255 then, which `sshRefusal` would read as not reached.
 Setting up runs that backstop on its own SSH connection, so a refusal after it stopped that connection is the limit's too.
 For Update, a downloaded app enters its start phase when the home acknowledges it; a sent copy enters it only when its script prints the execution marker after checks and unpacking.
 A lost outcome after that boundary says it may already have updated and asks the person to check Devices, never claiming nothing changed or inviting a second update while it may still run.
@@ -2062,17 +2062,17 @@ Linux keeps its current delivery path, and a Mac a command added downloads over 
 
 `ComputerConnectionUpdates` (`src/core/devices/computerConnectionUpdates.ts`) runs this route, the download before it (below, "Downloading over the connection") and Match's source build, and reads for every route of `Computers.update` whether the computer came back on this Mac's version.
 
-1. "Updating Infinitary on Mac mini.", and once its crew's work is saved, the home asks the update order, `fm:firstmate:update` (`updateOrders`, `src/shared/workUpdate.ts`), of a connected computer whatever its version (`ask` with `anyVersion`).
+1. "Updating HeyGM on Mac mini.", and once its crew's work is saved, the home asks the update order, `fm:firstmate:update` (`updateOrders`, `src/shared/workUpdate.ts`), of a connected computer whatever its version (`ask` with `anyVersion`).
    The order takes no arguments and answers `{ restarts }`, and its name and shape never change across majors, so a home on any later major can still ask it.
-   A computer already back on this Mac's version once its work is saved, such as one updated by hand there meanwhile, is not asked: the feed says "Mac mini runs this computer's version of Infinitary now." at once.
-2. A computer that keeps a copy of Infinitary - another Mac added by a command - gets this Mac's at `/firstmate` with its own key and no code (below, "Getting Infinitary by its own key"), unpacks it beside its own and keeps it in its place; another user on this Mac runs this Mac's own app, so it gets nothing.
+   A computer already back on this Mac's version once its work is saved, such as one updated by hand there meanwhile, is not asked: the feed says "Mac mini runs this computer's version of HeyGM now." at once.
+2. A computer that keeps a copy of HeyGM - another Mac added by a command - gets this Mac's at `/firstmate` with its own key and no code (below, "Getting HeyGM by its own key"), unpacks it beside its own and keeps it in its place; another user on this Mac runs this Mac's own app, so it gets nothing.
    Another Mac that joined by pasting its link runs its own installed app, so its first update keeps this Mac's copy the same way and its background starts that copy from then on (`docs/helper.md`, "Updated by its home").
-   This Mac counts what it sends that computer as it goes (`onAppSent`), and the row and one feed line rewritten in place say "Sending Infinitary to Mac mini… 42.3 MB sent", as for a Mac reached by its address (above, "How far the copy has gone").
+   This Mac counts what it sends that computer as it goes (`onAppSent`), and the row and one feed line rewritten in place say "Sending HeyGM to Mac mini… 42.3 MB sent", as for a Mac reached by its address (above, "How far the copy has gone").
    Nothing there changes if the copy does not arrive whole.
    That computer reads this Mac's answer to its end even after its tar has the whole app, since tar stops reading at the archive's end, before the padding that fills its last block (`fetchFirstmate`).
 3. It answers, then its run ends, and its background, which keeps it running while it is joined, starts it again from what is kept (`docs/helper.md`, "Updated by its home").
-   The feed says "Starting Infinitary on Mac mini.", and the row "Starting Infinitary on Mac mini…" until it is back.
-4. "Mac mini runs this computer's version of Infinitary now." once it is back on this Mac's version.
+   The feed says "Starting HeyGM on Mac mini.", and the row "Starting HeyGM on Mac mini…" until it is back.
+4. "Mac mini runs this computer's version of HeyGM now." once it is back on this Mac's version.
    Still on another version after three minutes, the feed says which version it sees rather than claiming the update installed.
    If it is not in reach, the feed says that it has not come back after the update, and one with no background to start it again says it runs the new copy once it is started there again.
 
@@ -2083,7 +2083,7 @@ and each refusal two `warn` lines that `inf:devices:update` answers as typed dat
 `current` (it runs this Mac's version already),
 `not-updatable`,
 `cannot-send` (another Mac,
-from a copy of Infinitary with no bundle to send),
+from a copy of HeyGM with no bundle to send),
 and `failed` (the computer could not get or keep the copy).
 A turn running there is cut off, as when that computer restarts.
 
@@ -2093,27 +2093,27 @@ A joined Linux computer on a system package can update by itself if a unit of it
 The copy starts as such a unit, outside the package's AppArmor profile, so Ubuntu 24.04 and later, which refuse it a user namespace unless the person turned that restriction off, keep the package route below.
 Its hello then says `canKeepCopy` (`package-kept-copy`), so this Mac sends its AppImage without asking for administrator rights or a password.
 The worker starts the AppImage from its work folder; if it never reaches this Mac, it goes back to the package.
-Once the copy runs, the Devices row says it runs a copy of Infinitary of its own, and later updates replace that copy.
-The installed package and its `infinitary` command stay on their installed version, and removing the computer takes the kept copy and service away, not the package.
+Once the copy runs, the Devices row says it runs a copy of HeyGM of its own, and later updates replace that copy.
+The installed package and its `heygm` command stay on their installed version, and removing the computer takes the kept copy and service away, not the package.
 If the probe fails, the computer keeps the existing package route below.
 A kept copy that later cannot start its sandbox, such as once Ubuntu restricts user namespaces again, goes back to the package by itself, and the computer keeps no copy of its own again (`docs/helper.md`, "A kept copy that loses its sandbox").
 
 ### Updating a Windows PC
 
-A Windows PC that runs work for another computer and whose hello lists `windows-work-copy` (`WINDOWS_WORK_COPY_CHANGE`, `src/shared/workUpdate.ts`) keeps a copy of Infinitary of its own, apart from the app installed there, and this computer updates it over the connection as it does a Mac added by a command (`docs/helper.md`, "A Windows PC's own copy"):
+A Windows PC that runs work for another computer and whose hello lists `windows-work-copy` (`WINDOWS_WORK_COPY_CHANGE`, `src/shared/workUpdate.ts`) keeps a copy of HeyGM of its own, apart from the app installed there, and this computer updates it over the connection as it does a Mac added by a command (`docs/helper.md`, "A Windows PC's own copy"):
 
-1. Before its crew's work is saved, this computer looks up its version's Windows zip, `Infinitary-<version>-windows-x64.zip`, among the release's downloads (`HomeDevices.download`, `windowsDownload`, `src/core/devices/farBuilds.ts`).
-   No zip published says "No Windows copy of Infinitary 0.1.29 is published, so nothing changed there.", downloads it cannot reach say "The downloads of Infinitary 0.1.29 could not be reached, so nothing changed there.", and either says "Update Mac mini again later, once Infinitary 0.1.29 for Windows can be downloaded." under it, with nothing paused or sent.
+1. Before its crew's work is saved, this computer looks up its version's Windows zip, `HeyGM-<version>-windows-x64.zip`, among the release's downloads (`HomeDevices.download`, `windowsDownload`, `src/core/devices/farBuilds.ts`).
+   No zip published says "No Windows copy of HeyGM 0.1.29 is published, so nothing changed there.", downloads it cannot reach say "The downloads of HeyGM 0.1.29 could not be reached, so nothing changed there.", and either says "Update Mac mini again later, once HeyGM 0.1.29 for Windows can be downloaded." under it, with nothing paused or sent.
 2. It asks the download order with the zip's address and SHA-256 (below, "Downloading over the connection"): the PC downloads it itself, checks it and keeps it as a new copy, with the feed counting its download.
 3. A download that failed or did not match falls back to the update order, which sends the same published zip, checked against its SHA-256 here before it is sent (`windowsZip`, `prepare`).
 4. Its run ends, Task Scheduler starts the new copy, and the update reads its return as for any other computer; a copy that does not reach this computer in time goes back by itself (below, "A copy that does not start").
 
 The PC's first update keeps its first copy in place of the installed app its work started, and the app open there follows this computer's version by its own installer from then on (`docs/view.md`, "Following the home's version"), which leaves the copy running.
-A PC whose hello lacks the change stays as before: its row says to install the newer Infinitary there, and it is never asked an update.
+A PC whose hello lacks the change stays as before: its row says to install the newer HeyGM there, and it is never asked an update.
 
 ### Updating a package over the connection
 
-A joined Linux computer that cannot keep its own copy may still run work from Infinitary's Ubuntu package, and an SSH server may not reach it, such as Ubuntu under WSL on a Windows PC behind its network address translation.
+A joined Linux computer that cannot keep its own copy may still run work from HeyGM's Ubuntu package, and an SSH server may not reach it, such as Ubuntu under WSL on a Windows PC behind its network address translation.
 From contract change `package-install-order` its hello names its package kind (`packageKind`, from the package's own `resources/package-type`).
 A computer whose hello says `systemPackage`, names `deb` and lists the change can take the package install order, `inf:package:install` (`packageOrders`, `src/shared/workUpdate.ts`; `installPackageOverConnection`, `src/core/devices/packageOverConnection.ts`).
 Devices lists it with `packageOrder`, and its row says Match "asks for the password of its account there, then installs the new package over this connection, with no Remote Login."
@@ -2126,7 +2126,7 @@ Beside that password question and in the row, Devices shows the one line that le
    Its crew's work is saved, this Mac gets its Ubuntu package for that computer's chip (`packageDeb`, the published deb, checked), and asks the order with the password and the deb's size and SHA-256.
    The save cuts what still runs there at its limit, as on every route ("Saving work before an update").
    A password asked again past its save - one sudo did not take, or one asked after a drop left that computer on its old version - saves again as Update does.
-3. That computer gets the deb from this Mac at `/firstmate` with its own key (`package: "deb"`), counted as "Sending Infinitary to Mac mini…", and installs it under `sudo -S` with root's staging and install steps (`docs/helper.md`, "Installing its package").
+3. That computer gets the deb from this Mac at `/firstmate` with its own key (`package: "deb"`), counted as "Sending HeyGM to Mac mini…", and installs it under `sudo -S` with root's staging and install steps (`docs/helper.md`, "Installing its package").
 4. It answers `{ restarts: true }` and its run ends, so its user service starts the new program; the home waits for it back on this Mac's version, as above.
    `{ restarts: false }` says it was updated and starts again once started there.
 
@@ -2138,22 +2138,22 @@ The order is never sent again with it: a connection that drops before the answer
 
 - **Wrong password**: the order answers `wrong`; nothing is installed, the feed says Remote Login's wrong-password lines, and the row asks again with them.
 - **An account that cannot install software**: `refused: "cannot-install"`, refused with "Mac mini's account there cannot install software." and "Nothing changed there.
-  Ask someone who can install software there to run this line:" followed by the line below, or to update Infinitary when none is known.
+  Ask someone who can install software there to run this line:" followed by the line below, or to update HeyGM when none is known.
 - **A deb that does not match**: `failed: "mismatch"`, refused as `build-unverified`; any other failure is `failed`.
 
 An older computer that does not list the change keeps the Remote Login route of "Updating" above where SSH reaches it.
 Where it does not, the address form in its row, and the card, show the line that updates its package by hand for this Mac's version and that computer's chip (`linuxUpdateCommand`, `packageLine` on its row and `line` on the `package-address` question), with Copy in the row; the card's Update it opens that row.
 One rule decides the line for the row, the card and the address question alike (`PackageLines.lineOf`).
 A computer whose hello names another package kind, such as `rpm`, takes no order and gets that kind's line, from where this Mac's version publishes it (`FarBuilds.linuxPackageDownload`, the builds file's entry), under "This line updates it there by hand:".
-An older one whose hello names no kind gets the Ubuntu package's line as a guess, marked `packageLineUbuntu` on its row and `lineUbuntu` on the address question, each beside its own line so the row never words one line by another's mark, under "If it runs Infinitary's Ubuntu package, this line updates it there by hand:"; one that lists the change but names no kind, or that names no chip, gets none.
+An older one whose hello names no kind gets the Ubuntu package's line as a guess, marked `packageLineUbuntu` on its row and `lineUbuntu` on the address question, each beside its own line so the row never words one line by another's mark, under "If it runs HeyGM's Ubuntu package, this line updates it there by hand:"; one that lists the change but names no kind, or that names no chip, gets none.
 The line is looked up once per chip and kind, and a card already up says it again once it is known (`DeviceUpdateNudge.listChanged`).
 A view whose hello lacks `package-install-order` gets the list without `packageOrder`, `packageLine` and `packageLineUbuntu`, and the `package-address` question without `line` and `lineUbuntu`; Devices there sends no `connection` to a home that does not list the change.
 
 ### A copy that does not start
 
 A computer that went back to the copy it kept, because the one an update brought did not reach this Mac within the update's wait (`docs/helper.md`, "A copy that does not start"), says so in its hello (`failedUpdate`) until it has reached this Mac once.
-The copy that did not start is the one this Mac sent, so `Computers` keeps this Mac's own version on pairing's `failed-updates.json` (`DevicePairing.noteFailedUpdate`), and the feed says once, in two warning lines, "Mac mini could not start Infinitary 0.1.29, so it went back to the version it ran before." and "This computer does not send Infinitary 0.1.29 there again."
-While this Mac's version is that one (`Computers.failedHere`), Match refuses before anything is asked there ("Mac mini could not start Infinitary 0.1.29 before, so this computer does not send it there again.
+The copy that did not start is the one this Mac sent, so `Computers` keeps this Mac's own version on pairing's `failed-updates.json` (`DevicePairing.noteFailedUpdate`), and the feed says once, in two warning lines, "Mac mini could not start HeyGM 0.1.29, so it went back to the version it ran before." and "This computer does not send HeyGM 0.1.29 there again."
+While this Mac's version is that one (`Computers.failedHere`), Match refuses before anything is asked there ("Mac mini could not start HeyGM 0.1.29 before, so this computer does not send it there again.
 It can be updated once a newer version is here."), and neither the update by itself nor the update card is for it (`DeviceUpdateNudge`'s `failedHere`, which reads the note `Computers` keeps first, since it hears each version before the card does).
 The note goes once that computer runs that version or a newer one, and when it is removed.
 
@@ -2170,7 +2170,7 @@ The home says its own from its starter (`starterBuild`, `src/core/devices/source
 The row says "Runs another build than this computer, which runs its code at commit 1a2b3c4." and offers one Match, which replaces Update and Install older version for every computer, installed copies too: it brings that computer to whatever the home runs, older or newer.
 
 Match on a source home (`ComputerConnectionUpdates.matchSource`, `src/core/devices/computerConnectionUpdates.ts`) sends a committed source archive that a Mac builds and runs; edits not committed stay on the home.
-It refuses before anything is asked there when that computer is out of reach, is not a Mac ("Only a Mac builds Infinitary from code, and Mac mini is not a Mac."), or speaks no `source-builds` change ("Install the newest Infinitary release there, then choose Match again."), each with "It keeps the version it runs."
+It refuses before anything is asked there when that computer is out of reach, is not a Mac ("Only a Mac builds HeyGM from code, and Mac mini is not a Mac."), or speaks no `source-builds` change ("Install the newest HeyGM release there, then choose Match again."), each with "It keeps the version it runs."
 Otherwise its crew's work is saved as for an update (above, "Saving work before an update"), the home asks the source order, `inf:source:build` (`sourceOrders`, `src/shared/workUpdate.ts`), with the commit, and follows `fm:firstmate:update-progress` as it runs: "Mac mini is getting this computer's code.", "… is installing what this computer's code needs." and "… is building this computer's code."
 (`fetching`, `installing`, `building`).
 A step that fails answers which (`tools`, `fetch`, `install`, `build`, `keep` or `system`) and changes nothing there; the feed says it in two warning lines, the second "It keeps the version it runs."
@@ -2182,7 +2182,7 @@ The captain's own Match is that yes, and so is Match it on the card "Run this co
 The yes is kept on pairing's `source-builds.json` (`DevicePairing.noteSourceAllowed`), goes when that computer is removed, and from then on the update by itself matches that computer whenever the home runs another commit, with no card.
 For an allowed computer the card comes back only after a match that did not go through: "Match Mac mini again?", with the first paragraph and why, and Match again beside Not now; it does not ask for the yes again or say the password sentence.
 
-`/infinitary-source` (`FETCH_SOURCE_PATH`) answers `{ commit }` from a computer that runs work, already on the list and proven by its key in TLS, as `/firstmate` admits it, with `git archive --format=tar.gz` of that commit from the home's starter folder (`homeSourceOf`): `malformed` for a body it does not read, `unknown` for a key the list does not hold or a view, and `none` for another commit than the one the home runs, or a home that does not run source.
+`/heygm-source` (`FETCH_SOURCE_PATH`) answers `{ commit }` from a computer that runs work, already on the list and proven by its key in TLS, as `/firstmate` admits it, with `git archive --format=tar.gz` of that commit from the home's starter folder (`homeSourceOf`): `malformed` for a body it does not read, `unknown` for a key the list does not hold or a view, and `none` for another commit than the one the home runs, or a home that does not run source.
 An archive that fails part way cuts the answer short, so the computer never builds half a tree.
 How the computer builds and starts it is in `docs/helper.md`, "Building the home's source".
 
@@ -2192,32 +2192,32 @@ A Mac a command added - a Mac elsewhere that keeps its own copy - on a contract 
 A Windows PC whose hello lists `windows-work-copy` downloads too, its version's published Windows zip, which it checks against the SHA-256 and unpacks with Windows' own `tar.exe` instead of curl, ditto and codesign (above, "Updating a Windows PC").
 One on an older contract keeps the update order alone, now counted, and takes the download order only from the update after (captain's direction B on INF-322: every work computer).
 
-1. After "Updating Infinitary on Mac mini.", this Mac looks up its version in the published builds without downloading it here, with the five-second lookup a Mac reached by its address uses (`FarBuilds.downloadFor`); a development, unpublished or offline version is sent at once, as above.
+1. After "Updating HeyGM on Mac mini.", this Mac looks up its version in the published builds without downloading it here, with the five-second lookup a Mac reached by its address uses (`FarBuilds.downloadFor`); a development, unpublished or offline version is sent at once, as above.
 2. It asks the download order, `fm:firstmate:update-download`, with the address and the published SHA-256 (`downloadOrders`, `src/shared/workUpdate.ts`), whatever that computer's major (`anyVersion`).
    Its name and shape never change across majors, nor in either spelling (`FROZEN_CHANNELS`), as the update order's do not.
 3. That computer downloads it with the instructions a Mac reached by its address runs (`MAC_DOWNLOAD`; `downloadHere`, `src/core/helper/update.ts`): its own curl over HTTPS, the published SHA-256, its own ditto and its own codesign against the release's publisher, into a private folder in its work folder that goes whatever happens.
 4. While it runs, this Mac asks `fm:firstmate:update-progress` once a second: the bytes received, the size the release states, never a redirect's, and what is under way there (`state`: `idle`, `downloading`, `updating` while it keeps what it got or the update order runs, or `failed` and `mismatch` once a download ended with nothing changed).
    The answer's shape never changes across majors, so a state a later computer adds is read, as under way.
-   The row and one feed line rewritten in place say "Mac mini is downloading Infinitary… 200.6 MB of 401.1 MB", or "200.6 MB so far" with no stated size; the first empty count says nothing.
+   The row and one feed line rewritten in place say "Mac mini is downloading HeyGM… 200.6 MB of 401.1 MB", or "200.6 MB so far" with no stated size; the first empty count says nothing.
    The download order's own answer carries the last count, so the line ends on it even when a second's asking missed it, and a count that arrives after that answer is not said.
-5. Checked and unpacked, the copy is kept as the update order keeps this Mac's, and that computer answers `{ restarts }` with its last count; only that answer has the feed say "Starting Infinitary on Mac mini.", and its run ends for its background to start it again, as above.
+5. Checked and unpacked, the copy is kept as the update order keeps this Mac's, and that computer answers `{ restarts }` with its last count; only that answer has the feed say "Starting HeyGM on Mac mini.", and its run ends for its background to start it again, as above.
 6. A download that failed, stopped after two minutes with no byte moving, or did not match its checksum or publisher answers `fallback` with nothing there changed, and so does any other failure the download order answers.
    Heartbeats never renew the two minutes; checking and unpacking what arrived have the update's thirty-minute backstop instead.
-   The feed says "Mac mini could not download Infinitary, so this computer is sending its copy." or "Mac mini's download did not match, so this computer is sending its copy.", the row returns to updating, and this Mac asks the update order at once, its send counted as above.
+   The feed says "Mac mini could not download HeyGM, so this computer is sending its copy." or "Mac mini's download did not match, so this computer is sending its copy.", the row returns to updating, and this Mac asks the update order at once, its send counted as above.
 7. A connection that drops while the download runs does not stop it (captain's choice on INF-369: this Mac reconnects and follows the running download until the new version is up).
    This Mac follows it by its progress once that computer is back: it says each count as before, and the update is done once that computer is on this Mac's version, whatever became of the answer it could not hear.
    A download that ended there with nothing changed - `failed` or `mismatch`, or nothing under way there on its old version, as after its run stopped part way and took the download with it - has this Mac send its own copy at once, counted, after the line that says why.
 8. Asked the download order while a download or an update already runs there, as after this Mac restarted, that computer answers `{ updating }` and changes nothing; this Mac follows that one the same way, and never says it could not download it, or that nothing changed.
-9. Not heard from again within the update's three-minute wait, it may still be downloading or may have updated: the feed says "Mac mini may already have updated Infinitary." and "Check Devices for its version.
+9. Not heard from again within the update's three-minute wait, it may still be downloading or may have updated: the feed says "Mac mini may already have updated HeyGM." and "Check Devices for its version.
    Do not start another update while it may still be running.", never that nothing changed.
 
 Another user on this Mac, a Mac a command added on this Mac itself, and a Linux computer keep the update order alone.
-A development run may stand in the publisher check of a computer's own download with `INFINITARY_CODESIGN`, as a test's stand-in release needs; an installed app never reads it.
+A development run may stand in the publisher check of a computer's own download with `HEYGM_CODESIGN`, as a test's stand-in release needs; an installed app never reads it.
 
-### Getting Infinitary by its own key
+### Getting HeyGM by its own key
 
 `/firstmate` with `{}` and no code answers this app to a computer that runs work already on the list, proven by the key it shows in TLS, as `/connection` admits it (`DevicePairing.opened`): `unknown` 401 for a key the list does not hold, and `kind` 409 for a Mac that only controls this first mate.
-That path and body never change across majors either, nor across the two spellings of the Infinitary rename (`docs/connection.md`, "Two spellings"), so a home on either side of it updates a computer on the other: the computer keeps the app it is sent under its own name and moves its background to it (`docs/helper.md`, "Updated by its home").
+That path and body never change across majors either, nor across the two spellings of the HeyGM rename (`docs/connection.md`, "Two spellings"), so a home on either side of it updates a computer on the other: the computer keeps the app it is sent under its own name and moves its background to it (`docs/helper.md`, "Updated by its home").
 
 ## Every connection after
 
@@ -2225,7 +2225,7 @@ The device opens TLS to `at`, or another address it keeps or hears (above, "Find
 The home admits the request when the key the socket showed is on its list.
 Nothing secret rides the request: no header, path or query carries one.
 
-What a connection may do follows what it is, which its hello says (`as`, `docs/connection.md`) within what its kind may be, never beyond: a `view` is Infinitary open on the device, which a `mac` or a `view` may be, and a `work` connection its work, which a `mac` or a `work` device may be.
+What a connection may do follows what it is, which its hello says (`as`, `docs/connection.md`) within what its kind may be, never beyond: a `view` is HeyGM open on the device, which a `mac` or a `view` may be, and a `work` connection its work, which a `mac` or a `work` device may be.
 A `mac` holds one of each at once; a hello that says what its kind may not be is closed as `protocol`.
 
 | Connection | Requests | Pushes |
@@ -2249,12 +2249,12 @@ Once joined, a computer that runs work dials the home from its background agent 
 That is why a Mac added by its address is to reach this Mac through this Mac's own SSH connection instead (above, "Through the home's SSH").
 A private network service's address, such as Tailscale's, is not a local-network address, so none of this touches it: the background work reaches the home over one with nothing to answer.
 The home otherwise listens, and accepting a connection is not a local network operation (TN3179); it reaches another Mac over Remote Login with `/usr/bin/ssh`, which runs under the person's own shell and is exempt.
-Its one dial to another computer's address, a move's reach check, goes through nc as a device's does, and is asked about as the app's own: on a Mac where nobody allowed Infinitary on the local network, that check reads no answer there, as the window's dial after the move would, and its line says what to allow on this Mac ("The Ready list").
+Its one dial to another computer's address, a move's reach check, goes through nc as a device's does, and is asked about as the app's own: on a Mac where nobody allowed HeyGM on the local network, that check reads no answer there, as the window's dial after the move would, and its line says what to allow on this Mac ("The Ready list").
 
 ### Held on the local network
 
 A Mac a command added joins, since the command runs under Terminal or SSH, and then its background work dials this Mac from a launchd agent.
-On a local-network address macOS holds that dial until someone at that Mac allows Infinitary there, so with nobody at its screen it never comes into reach (captain's pick on FI3-1001).
+On a local-network address macOS holds that dial until someone at that Mac allows HeyGM there, so with nobody at its screen it never comes into reach (captain's pick on FI3-1001).
 This Mac cannot see a dial macOS holds on another Mac, so it says what it knows (`DevicePairing.heldOnLocalNetwork`, `heldOnLocalNetwork` on the list):
 
 - a computer that runs work, joined from another Mac, out of reach now,
@@ -2266,7 +2266,7 @@ The join's own dial to hear this Mac's name says so in its hello (`nameOnly`, `d
 A computer whose address changed since carries `addressChanged` instead, never both: that old address is the first thing to mend.
 While `seen.json` cannot be read, no computer reads as held, since one in reach before cannot be told from one never in reach.
 Settings -> Devices says why on its row and offers Add it by its address (below, "Settings -> Devices"), which finds it again over Remote Login and moves it onto this Mac's own SSH connection for good (above, "Finding the home again").
-Someone at that Mac allowing Infinitary there brings it into reach too, and once its work reached this Mac either way the row never says it again.
+Someone at that Mac allowing HeyGM there brings it into reach too, and once its work reached this Mac either way the row never says it again.
 
 ## The saved list
 
@@ -2352,8 +2352,8 @@ A moment off the network while this Mac changes Wi-Fi is no change.
 The connection then listens on the addresses this Mac has now, and closes only the links of devices that came in on an address that went away (`docs/connection.md`).
 Settings -> Devices is sent where devices find this Mac, whole, each time it reads differently (`inf:devices:addresses`), so its rows follow with the tab open.
 The list then says a computer still looks for this Mac at its old address, per address (above, "Finding the home again").
-A development run may keep the connection to loopback at a port of its own with `INFINITARY_CONNECTION_LOOPBACK_PORT`: pairing then sees no private address, so a link names `127.0.0.1` at that port and the connection listens there alone; a packaged app ignores it.
-A development run may also stand in addresses and a network name with `INFINITARY_STAND_IN_ADDRESSES` and `INFINITARY_STAND_IN_NETWORK_NAME`, so a picture can show the rows without this computer's own network; a packaged app ignores both.
+A development run may keep the connection to loopback at a port of its own with `HEYGM_CONNECTION_LOOPBACK_PORT`: pairing then sees no private address, so a link names `127.0.0.1` at that port and the connection listens there alone; a packaged app ignores it.
+A development run may also stand in addresses and a network name with `HEYGM_STAND_IN_ADDRESSES` and `HEYGM_STAND_IN_NETWORK_NAME`, so a picture can show the rows without this computer's own network; a packaged app ignores both.
 Every end-to-end launch sets it (`tests/e2e/launch.ts`), so a test never listens on the Mac's own network, where a firewall can drop the dial, or on the port a real app holds.
 The launch reports that port as `connectionPort`, so a test that probes whether its app listens dials that app, never the port an installed app holds (`tests/e2e/phase0-guardrails.spec.ts`).
 The app lists only this Mac's own interfaces and never reads another program's settings.
@@ -2380,7 +2380,7 @@ Windows asks its person when this app first listens and writes a rule from their
 Settings -> Devices then says "To let them in, run this once in PowerShell as an administrator:" over one line that lets the profile's rules apply where it blocked every incoming connection, removes the rule that blocks this app where one does, and adds one that allows this app's program at the port on those profiles (`windowsFirewallWay`, `src/shared/homeAddresses.ts`).
 It stands in the open link or command panel while one for another computer is open, and otherwise under the ways box; the command for another user on this computer never takes it, since that user dials loopback.
 A server with no window says it from `<app> link`: under a link it prints the same two lines and the way, read the same way on Linux and Windows (`docs/run.md`, "A link by command").
-A Mac never looks: macOS asks its person before its firewall keeps Infinitary out.
+A Mac never looks: macOS asks its person before its firewall keeps HeyGM out.
 The new field keeps older windows reading the addresses: one that knows only `firewall` shows no warning for a Windows home.
 
 ## Leave
@@ -2403,16 +2403,16 @@ When the last device goes and no link is open, the connection stops listening.
 A computer that runs work never loses work that never merged to a removal (`Computers.remove`):
 
 - **In reach**: each project whose Runs on names it runs on this Mac from then on, so a task that has not started follows its project here, and a task's own Runs on that names it is forgotten, so that task follows its parent's or its project's (`TaskService.placement.forgetRunsOn`); each task started there stops, as the captain's Stop stops one (`CrewSessions.stopTasksOn`); every task's conversation there is closed and its working copy retired once its kept work is here (`PlacedSessions.bringHome`), which refuses when a working copy there still holds work this Mac lacks; and only then is it taken off the list.
-  Cut off, it removes what Infinitary set up there (`docs/helper.md`, "Removed").
+  Cut off, it removes what HeyGM set up there (`docs/helper.md`, "Removed").
   Its key's pin is kept in `removed.json`, as for one removed out of reach (below), until its work hears it on its connection (`PairedDevices.heardRemoval`).
   A connection lost as it was removed tells it nothing, so it hears it when it dials again, though it was the last device.
-  Devices reads "Bringing website's unmerged work to this computer…", then "Removing what Infinitary set up on Mac mini…" (`removal` on its row), and the feed "Removed Mac mini. website runs on this computer now.".
+  Devices reads "Bringing website's unmerged work to this computer…", then "Removing what HeyGM set up on Mac mini…" (`removal` on its row), and the feed "Removed Mac mini. website runs on this computer now.".
   When its work cannot all come here, it stays on the list and the tab says why.
 - **Out of reach**, `inf:devices:remove` refuses unless the captain chose: `when-back` keeps it on the list, saved, and removes it as above the next time it is in reach; Keep it (`inf:devices:keep`) takes that back; `now` stops its tasks here, marks their working copies as left there, runs its projects here, and takes it off the list at once.
   A Mac waiting under `when-back` whose work is out of reach and keeps no working copy is removed this way when its window connects (above, "One computer, one entry").
   While a removal runs its row reads its stage, and the computer coming back meanwhile starts no second one.
   Its unmerged work stays on that computer.
-  It has not heard it was removed, so its key's pin is kept in `removed.json` (`PairingFarewells`, `src/core/devices/pairingFarewells.ts`) and the connection keeps listening for it; the next time it dials it is refused, reads that as removed, and removes what Infinitary set up there, but a working copy that still holds work.
+  It has not heard it was removed, so its key's pin is kept in `removed.json` (`PairingFarewells`, `src/core/devices/pairingFarewells.ts`) and the connection keeps listening for it; the next time it dials it is refused, reads that as removed, and removes what HeyGM set up there, but a working copy that still holds work.
   The pin is forgotten after three refusals - a device needs two in a row - or after thirty days.
   A computer out of reach when the first mate was reset hears it the same way from the fresh first mate, under the old first mate's key (`docs/reset.md`, "Computers out of reach").
   A computer that runs work for another first mate now (`other-home`, above) is not coming back, so Devices asks only to remove it now, and the feed says nothing of this first mate's was there to remove (above, "Removing it there").
@@ -2431,7 +2431,7 @@ A computer that runs work never loses work that never merged to a removal (`Comp
 | `inf:devices:try-again` | views | none: the captain's Try again, or the `devices.try-again` command, tries this Mac's own SSH connection once more and sets nothing |
 | `inf:devices:change-address` | views | none: the captain's Change address reaches a computer added by its address somewhere else, once a look there finds the same computer |
 | `inf:devices:add` | views | none: the captain's click adds the Mac at an address over Remote Login; `device-invite` with `how: "address"`, tier `hands`, only offers the card |
-| `inf:devices:update` | views | none: the captain's click updates Infinitary on a computer that runs work, over Remote Login or the connection; `device-update`, tier `hands`, only offers the card |
+| `inf:devices:update` | views | none: the captain's click updates HeyGM on a computer that runs work, over Remote Login or the connection; `device-update`, tier `hands`, only offers the card |
 | `inf:devices:shown` | views | none: whether Devices is offered here; every build's home answers `{ shown: true }`, to its own window and to a computer that controls it |
 | `inf:devices:stop` | views | none: it closes the captain's own open link and sets nothing |
 | `inf:devices:addresses` | views | none |
@@ -2484,7 +2484,7 @@ A click from a script in a card's frame names no window.
 
 Every build offers the tab and the first mate's device cards: `inf:devices:shown` answers yes on every home, stable, alpha and development alike.
 The tab offers **+ A phone** on every build too; no flag gates it.
-On an app that controls another Mac the tab is that Mac's row with Leave, Reach MacBook Pro at another address under it while that Mac is out of reach, then that Mac's own Devices, read and changed there; one too old to answer a view's devices shows "Update Infinitary on Mac mini to do this from here." in its place (`docs/view.md`, "Settings on a view").
+On an app that controls another Mac the tab is that Mac's row with Leave, Reach MacBook Pro at another address under it while that Mac is out of reach, then that Mac's own Devices, read and changed there; one too old to answer a view's devices shows "Update HeyGM on Mac mini to do this from here." in its place (`docs/view.md`, "Settings on a view").
 
 The tab after Usage, built to the agreed design in the design skill's `components/devices/DevicesTab` (`src/renderer/src/settings/DevicesTab.tsx`):
 
@@ -2510,21 +2510,21 @@ The tab after Usage, built to the agreed design in the design skill's `component
   Under home's ways, "Addresses your devices gave" lists each address a window gave this Mac in mono, "added by MacBook Air today 14:06", with Remove (above, "An address a window gave").
   On home, a named standby's inspector reads its saved endpoints by device ID and labels them Last reported for takeover, not as proof of current reach.
   It does not ask a device for addresses or substitute a saved SSH destination for them.
-  A Mac that only controls this first mate (a `view`) reads "a computer · joined today 14:06 · seen just now" with its dot `ok` and "Controlling your first mate now" under it while Infinitary is open there and connected (`controlling` on its row), and "a computer · joined today 14:06 · out of reach since 14:02" with its dot `warn` once its last connection goes.
+  A Mac that only controls this first mate (a `view`) reads "a computer · joined today 14:06 · seen just now" with its dot `ok` and "Controlling your first mate now" under it while HeyGM is open there and connected (`controlling` on its row), and "a computer · joined today 14:06 · out of reach since 14:02" with its dot `warn` once its last connection goes.
   The home hears a view come and go through the connection's `onViewDevice`, held by `WorkDevices`, and keeps when it was last seen in `seen.json`, so a restart still says since when.
-  A device that may run work - a Mac, or a computer that only runs work - is drawn in `components/machines/MachineRow`'s shape, and a Mac's summary leads with "Controlling your first mate now" while Infinitary is open there (`controlling`, read as for a view), its dot and state following its work: "Running as Builder" with "another user on this computer · runs work only, while Builder is logged in · seen just now", or another Mac's name with "a computer · joined today 14:06 · seen just now"; then "Runs website and api · Signed in to Codex and GitHub" (or "Runs no project yet", "No sign-ins yet"); its dot `ok` in reach, `idle` while its connection is being made and `warn` out of reach; and on the right "1 task" in the accent, "idle", "connecting" while its SSH connection is being made, or "out of reach" in `--warn`.
+  A device that may run work - a Mac, or a computer that only runs work - is drawn in `components/machines/MachineRow`'s shape, and a Mac's summary leads with "Controlling your first mate now" while HeyGM is open there (`controlling`, read as for a view), its dot and state following its work: "Running as Builder" with "another user on this computer · runs work only, while Builder is logged in · seen just now", or another Mac's name with "a computer · joined today 14:06 · seen just now"; then "Runs website and api · Signed in to Codex and GitHub" (or "Runs no project yet", "No sign-ins yet"); its dot `ok` in reach, `idle` while its connection is being made and `warn` out of reach; and on the right "1 task" in the accent, "idle", "connecting" while its SSH connection is being made, or "out of reach" in `--warn`.
   Out of reach it reads "out of reach since 14:02", or "not logged in since this computer restarted" for another user on this Mac nobody has logged in as since.
-  Connected on another version of Infinitary, a line under its summary says which, "Has Infinitary 0.1.20, older than this computer's.", with "It takes no new work until it is updated." in `--warn` while it takes none, its dot `warn` and "no new work" on the right; Match stands before Remove (above, "Another version, and updating").
-  Under it, each copy's version: "Its app has Infinitary 0.8.3, older than this computer's." in `--warn` while the app open there is behind, "Its work runs Infinitary 0.8.4, as this computer does.", or one line, "Its app and its work run Infinitary 0.8.4, as this computer does.", when both run this computer's; a Mac that only controls and a phone say their app's the same way, a phone's as "Its app has version 0.1.0 (212)."
+  Connected on another version of HeyGM, a line under its summary says which, "Has HeyGM 0.1.20, older than this computer's.", with "It takes no new work until it is updated." in `--warn` while it takes none, its dot `warn` and "no new work" on the right; Match stands before Remove (above, "Another version, and updating").
+  Under it, each copy's version: "Its app has HeyGM 0.8.3, older than this computer's." in `--warn` while the app open there is behind, "Its work runs HeyGM 0.8.4, as this computer does.", or one line, "Its app and its work run HeyGM 0.8.4, as this computer does.", when both run this computer's; a Mac that only controls and a phone say their app's the same way, a phone's as "Its app has version 0.1.0 (212)."
   (above, "Each copy's version").
   Match on one too old to update from here makes the command for it, for another Mac or for another user on this Mac.
 - **Bringing a computer back**: added by a command and out of reach with `addressChanged`, a computer's row adds "It still looks for this computer at its old address." under its summary, for another Mac with "A new command run there brings it back.", and for another user on this Mac with "A new command run as Builder brings it back."; Make a command opens the command panel for that kind.
-- **Held on the local network**: a computer a command added that macOS holds on the local network (above, "Held on the local network") reads "a computer · joined today 14:06 · out of reach", and adds under its summary "It has not reached this computer since it joined. macOS lets Infinitary on Mac mini use your local network only once someone there allows it.
+- **Held on the local network**: a computer a command added that macOS holds on the local network (above, "Held on the local network") reads "a computer · joined today 14:06 · out of reach", and adds under its summary "It has not reached this computer since it joined. macOS lets HeyGM on Mac mini use your local network only once someone there allows it.
   Added by its address, this computer reaches it with your SSH key instead.", with a secondary Add it by its address before Remove.
   It opens one question in place: "Where to reach Mac mini" over "The address you use with SSH for it, as sam.
   Remote Login must be on there.", an address field with "sam@mini.local" as its placeholder, Add it and Cancel.
   Add it asks `inf:devices:add` with that address, as the address form does, and the row reads "Checking sam@mini.local…", "Reaching sam@mini.local with your SSH key…", then "Telling Mac mini where this computer is now…".
-- **A Mac that has not finished setting up**: a Mac whose window is connected and whose work cannot be set up (above, "A Mac that has not finished setting up") adds its reason under its summary, such as "Its work cannot start: Infinitary on iMac is not allowed to run in the background.
+- **A Mac that has not finished setting up**: a Mac whose window is connected and whose work cannot be set up (above, "A Mac that has not finished setting up") adds its reason under its summary, such as "Its work cannot start: HeyGM on iMac is not allowed to run in the background.
   On a Mac, turn it on there in System Settings › General › Login Items.", with a secondary Fix it, which asks its window to check again, before Add it by its address and Remove.
   Held on the local network it keeps that line instead; while its work is starting it reads "Its work on iMac is starting." with "setting up" on the right and no Fix it.
 - **Reached over your SSH**: a computer added by its address reads "a computer · sam@mini.local · connected using SSH" once its work said hello through the connection (`ssh` on its entry, `SshConnections.state`), "connecting using SSH…" before, and after an operation held it (an update, a change of address, finding it again) or a move of its work's folder, which make the connection again by design (`fresh` on the line, until an attempt fails), "reconnecting using SSH…" while this Mac tries again by itself after a drop, and Devices distinguishes these active attempts from an out-of-reach warning.
@@ -2546,7 +2546,7 @@ The tab after Usage, built to the agreed design in the design skill's `component
   Stopped, its mono line says since when it is out of reach, the reason's two lines stand under its summary in `--warn`, and a secondary Try again stands before the rest.
   A ghost Change address stands on every such row and opens one question in place: "Where to reach Mac mini", its address in a mono field, Change it and Cancel; while it looks, the row reads "Reaching sam@studio.local with your SSH key…", with no state or Remove.
   Add it at its address while it is out of reach finds it again on the same row: "Checking sam@mini.local…", "Reaching sam@mini.local with your SSH key…", then "Telling Mac mini where this computer is now…".
-- **What it can do**: under a device's facts, the micro label "What it can do" over its switches, each a row with its name, one line and the switch: "Can control your first mate" with "Infinitary open there shows your first mate and its cards.", "Can take work" with "New tasks can start there.", and, on a computer that could run the first mate, "Can run your first mate" with "It keeps a live copy of your first mate, so it can take over if the computer that runs it is out of reach." and "Runs your first mate" with "Turn on to move your first mate here.
+- **What it can do**: under a device's facts, the micro label "What it can do" over its switches, each a row with its name, one line and the switch: "Can control your first mate" with "HeyGM open there shows your first mate and its cards.", "Can take work" with "New tasks can start there.", and, on a computer that could run the first mate, "Can run your first mate" with "It keeps a live copy of your first mate, so it can take over if the computer that runs it is out of reach." and "Runs your first mate" with "Turn on to move your first mate here.
   Only one computer runs it."
   (`DeviceAbilities`, `src/renderer/src/settings/DeviceAbilities.tsx`).
   On the home's row they read "It holds your first mate's record." and "Your first mate runs here.
@@ -2565,7 +2565,7 @@ The tab after Usage, built to the agreed design in the design skill's `component
   Add it again to change this.", stays a Tab stop, and does not turn.
   Turning Can control, Can take work or Can run on asks nothing.
   Turning one off asks in place first, with Keep it on focused and a danger Turn off: "Stop MacBook Air controlling your first mate?
-  Infinitary open there stops showing your first mate at once.
+  HeyGM open there stops showing your first mate at once.
   It keeps taking work."
   (with "It also stops approving secret uses." for a Mac, and "You are using it now." while that computer's window is connected), or "Stop giving Mac mini work?
   Tasks already there finish there.
@@ -2580,7 +2580,7 @@ The tab after Usage, built to the agreed design in the design skill's `component
 - **Remove** asks once in place, with Keep it focused, so Enter never removes: "Remove MacBook Air?
   It is cut off at once." over "To come back, it needs a new link." for a Mac that controls this first mate; "Remove Mac mini?
   Its unmerged work comes here first." over "Its task on website stops.
-  Infinitary then removes what it set up there, with its sign-ins." and "website runs on this computer after." for a computer that runs work in reach; and "Remove Mac mini?
+  HeyGM then removes what it set up there, with its sign-ins." and "website runs on this computer after." for a computer that runs work in reach; and "Remove Mac mini?
   It is out of reach."
   ("It is connecting." while its connection is being made) over "Its unmerged work on website is still there.
   Wait, and it comes here before Mac mini is removed.", with Remove when it is back and a danger Remove now, out of reach.
@@ -2593,15 +2593,15 @@ The tab after Usage, built to the agreed design in the design skill's `component
   Its SSH server, or Remote Login on a Mac, must be on.", as does a row's own address question.
   Under them, the micro label "On this network" over the Macs nearby (above, "Macs nearby"): each by its name with the address it fills in, in mono, and "on your list" on one already added.
   The list is one Tab stop: ↑, ↓, Home and End move in it, ↓ in the field reaches it and ↑ from its first row goes back, and Enter or a click fills the field with the user name selected.
-  Under the list, a hairline and "Can't turn on Remote Login there?" lead the two other ways, each a secondary button with when to use it beside it and each reached with Tab: "Paste a link into Infinitary there", "You're at that computer, or it is a Windows PC.", which opens the link panel for a Mac (`mac`); and "Run a command there", "You can type in Terminal there.", which opens the command panel for another Mac.
-  Updating a Linux computer to Infinitary's package uses the same form with its own words and no other ways (above, "The Ubuntu package").
+  Under the list, a hairline and "Can't turn on Remote Login there?" lead the two other ways, each a secondary button with when to use it beside it and each reached with Tab: "Paste a link into HeyGM there", "You're at that computer, or it is a Windows PC.", which opens the link panel for a Mac (`mac`); and "Run a command there", "You can type in Terminal there.", which opens the command panel for another Mac.
+  Updating a Linux computer to HeyGM's package uses the same form with its own words and no other ways (above, "The Ubuntu package").
   A Windows home adds no computer by its address (`addsByAddress: false` on `inf:devices:addresses`), so there + A computer opens the two other ways alone, as before, and never looks for the computers nearby.
   Until that answer arrives, + A computer shows the two other ways alone too, with the link's button focused, and looks for no computer nearby: on a home that adds by its address, the form then takes their place with the caret in its field and the two ways under it; on a Windows home they stay as they are.
   A view on a version from before the address form is never sent `addsByAddress`, on the read or its push (`device-adds-by-address`).
-  While it is reached and set up, a row stands in the list with an idle dot, the address, and "Checking sam@mini.local…" while its key is read, "Reaching sam@mini.local with your SSH key…", then the Mac's own name and "Preparing Infinitary for Mac mini…", "Sending Infinitary to Mac mini… 42.3 MB sent" with the count moving (above, "How far the copy has gone"), and "Starting Infinitary on Mac mini…".
+  While it is reached and set up, a row stands in the list with an idle dot, the address, and "Checking sam@mini.local…" while its key is read, "Reaching sam@mini.local with your SSH key…", then the Mac's own name and "Preparing HeyGM for Mac mini…", "Sending HeyGM to Mac mini… 42.3 MB sent" with the count moving (above, "How far the copy has gone"), and "Starting HeyGM on Mac mini…".
   A refusal keeps the address in the field and shows its two lines in that aside, with Try again and Cancel.
   A Mac whose user runs another first mate's work asks once under the foot, with Cancel focused, before anything is sent there (above, "Another first mate's Mac").
-  A computer whose Infinitary is updating reads "Updating Infinitary on Mac mini…" in place of what it runs, with no Update or Remove.
+  A computer whose HeyGM is updating reads "Updating HeyGM on Mac mini…" in place of what it runs, with no Update or Remove.
   **+ Running as another user** makes the command for another user on this Mac at once.
   **+ A phone**, offered on every build, opens the scan-code panel (`docs/ios.md`).
   An Add press, or one of the two ways under + A computer, brings the panel it opens into view, since a tab scrolled to its foot holds the top out of sight, and moves focus to its first control: the phone's step row, or Copy link or Copy command, ringed when a key made the press.
@@ -2628,15 +2628,15 @@ Asked to connect a Mac, or to remove one, the first mate calls `app_change`, and
 
 | Asked | The card | Its button |
 | --- | --- | --- |
-| `device-invite { name? }` | "Connect your MacBook Air": "Make a link here, then paste it into Infinitary on your MacBook Air." and "It works once, for ten minutes. Only your click can make it, so I never see it." | Make a link, beside Not now |
+| `device-invite { name? }` | "Connect your MacBook Air": "Make a link here, then paste it into HeyGM on your MacBook Air." and "It works once, for ten minutes. Only your click can make it, so I never see it." | Make a link, beside Not now |
 | `device-invite { name?, how: "command" }` | "Add your Mac mini by a command": "Make the command here, then run it once in Terminal on your Mac mini." and "It works once, for ten minutes. Only your click can make it, so I never see it." | Make the command, beside Not now |
-| `device-invite { how: "phone" }` | "Connect your phone": the Devices lead for a phone and "Open Devices here. If no phone has joined yet, it first shows a code to get Infinitary from the App Store, then the code to scan inside Infinitary on your phone. That link works once, for ten minutes. Only your click can make it, so I never see it." | Show the code, beside Not now: the phone panel opens at Get the app, or at Join, which makes the link, when a phone is already listed (`docs/ios.md`, "Joining and trust") |
+| `device-invite { how: "phone" }` | "Connect your phone": the Devices lead for a phone and "Open Devices here. If no phone has joined yet, it first shows a code to get HeyGM from the App Store, then the code to scan inside HeyGM on your phone. That link works once, for ten minutes. Only your click can make it, so I never see it." | Show the code, beside Not now: the phone panel opens at Get the app, or at Join, which makes the link, when a phone is already listed (`docs/ios.md`, "Joining and trust") |
 | `device-invite { how: "another-user" }` | "Run work as another user on this computer": "Its work then runs as that user, with sign-ins of its own, and cannot control your first mate.", "That user, like every user on this computer, can read files in your home folder, outside private folders such as Desktop and Documents." and "Make the user in System Settings first. Then make the command here, and run it once as that user." | Make the command, beside Not now |
 | `device-invite { name?, how: "address" }`, with no address | "Add your Mac mini by its address" (or "Add a computer by its address"): "I set it up from this computer over SSH, with your own SSH key, and keep it updated." and "Open the form here, then type its address or pick it from the computers on this network." | Open the form, beside Not now |
 | `device-invite { how: "address", address }` | "Add the computer at sam@mini.local": "Your first mate stays on this computer, and the computer at sam@mini.local runs work for it. Once it is added, I can move your first mate there instead.", "I set it up over SSH, with your own SSH key. Nothing needs to be open on it.", for an address with no account name "This address names no account, so I sign in with your user name on this computer. If your account there has another name, tell me first.", and "Only your click can add a computer, so I ask first." | Add it, beside Not now |
-| `device-invite { name?, how, can: "work" }`, by a link, a command or an address | "Add your Mac mini to only take work" (or "Add a computer that only takes work"): "Your first mate stays on this computer. That computer runs only the projects you give it and cannot control your first mate." and "Open the form here with only that switch on, then add it by its address, a link or a command."; with `can: "control"`, "Add your MacBook Air to only control your first mate" and "Your first mate stays on this computer. That computer can control it from Infinitary opened there and takes no work."; refused with `how` phone or another-user, which have one part each | Open the form, beside Not now |
-| `device-update { deviceId }` | "Update Infinitary on Mac mini", for a Mac added by its address: "It downloads this computer's version of Infinitary, or this computer sends its own copy, with a count. Remote Login uses your own SSH key." and "Its running work stops for a moment and goes on after."; for a Linux computer added by its address "Update it gets this computer's version of Infinitary there over Remote Login, with your own SSH key, and starts it again." and "On Ubuntu, installing its package may ask for the password of its account there." with the same last line; for another computer in reach on another version "I send this computer's Infinitary to it over your network, and it starts again." (another user on this Mac: "I start it again on this computer's own Infinitary.") with the same second line, except a joined Linux computer that keeps no copy of its own, whose first line is the package sentence its own update card says ("It keeps no copy of Infinitary for this connection to replace. If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, Devices updates that package over Remote Login. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer."), and one too old to say whether it keeps one, whose first line names the network copy first ("Its older Infinitary does not say how it was installed. If it keeps a copy of its own, Devices replaces that copy over this connection." and the same package and password sentences); for a Mac to match this computer's code, the source card's own title and words, with no line saying its work stops only for a moment, and Match it | Update it, beside Not now |
-| `device-update { deviceId }`, too old to update from here | "Update Infinitary on Mac mini": "Its version of Infinitary is too old to update from here, so it needs a new command." and "Make the command here, then run it once in Terminal on Mac mini." (or "as Builder") | Make the command, beside Not now |
+| `device-invite { name?, how, can: "work" }`, by a link, a command or an address | "Add your Mac mini to only take work" (or "Add a computer that only takes work"): "Your first mate stays on this computer. That computer runs only the projects you give it and cannot control your first mate." and "Open the form here with only that switch on, then add it by its address, a link or a command."; with `can: "control"`, "Add your MacBook Air to only control your first mate" and "Your first mate stays on this computer. That computer can control it from HeyGM opened there and takes no work."; refused with `how` phone or another-user, which have one part each | Open the form, beside Not now |
+| `device-update { deviceId }` | "Update HeyGM on Mac mini", for a Mac added by its address: "It downloads this computer's version of HeyGM, or this computer sends its own copy, with a count. Remote Login uses your own SSH key." and "Its running work stops for a moment and goes on after."; for a Linux computer added by its address "Update it gets this computer's version of HeyGM there over Remote Login, with your own SSH key, and starts it again." and "On Ubuntu, installing its package may ask for the password of its account there." with the same last line; for another computer in reach on another version "I send this computer's HeyGM to it over your network, and it starts again." (another user on this Mac: "I start it again on this computer's own HeyGM.") with the same second line, except a joined Linux computer that keeps no copy of its own, whose first line is the package sentence its own update card says ("It keeps no copy of HeyGM for this connection to replace. If it runs HeyGM's Ubuntu package on Ubuntu 24.04 or 26.04, Devices updates that package over Remote Login. Remote Login may ask for the password of its account there. Otherwise, update HeyGM on that computer."), and one too old to say whether it keeps one, whose first line names the network copy first ("Its older HeyGM does not say how it was installed. If it keeps a copy of its own, Devices replaces that copy over this connection." and the same package and password sentences); for a Mac to match this computer's code, the source card's own title and words, with no line saying its work stops only for a moment, and Match it | Update it, beside Not now |
+| `device-update { deviceId }`, too old to update from here | "Update HeyGM on Mac mini": "Its version of HeyGM is too old to update from here, so it needs a new command." and "Make the command here, then run it once in Terminal on Mac mini." (or "as Builder") | Make the command, beside Not now |
 | `device-remove { deviceId }` | "Remove MacBook Air?", named from the list itself: "It is cut off at once." and "To come back, it needs a new link. Only your click can remove a computer."; for a computer that runs work "Its task on website stops, and its unmerged work comes here first." and "Then I remove what I set up there, with its sign-ins. Only your click can remove it." | a danger Remove Mac mini, beside Keep it |
 | `device-change-address { deviceId }`, for a computer added by its address | "Change the address of Mac mini?": "Open Mac mini in Settings → Devices and type the address it answers at now." and that this computer keeps the new address only if the same computer answers | Open Mac mini, beside Not now |
 | `home-move { deviceId }`, in reach and on this version | "Move your first mate to Mac mini?": the first mate and its record would then run there, this computer would still control it and keep a copy, and turning on Runs your first mate on its row shows what differs first | Open Mac mini, beside Not now |
@@ -2646,10 +2646,10 @@ Asked to connect a Mac, or to remove one, the first mate calls `app_change`, and
 | `keep-home {}`, while two first mates answer | "Keep one of your two first mates": acts that cannot be undone wait until the captain keeps one, and Settings → Devices asks which | Open Devices, beside Not now |
 | `device-forge-sign-in { deviceId }`, in reach and not signed in | "Sign in to GitHub on Mac mini": its own sign-in, nothing from this computer's, and the code under its row | Sign in, beside Not now |
 
-For another user on this Mac added by its address, the update card says "This computer copies its own Infinitary there over Remote Login, with your own SSH key, and starts it again."
+For another user on this Mac added by its address, the update card says "This computer copies its own HeyGM there over Remote Login, with your own SSH key, and starts it again."
 A user added by a command instead starts again on this computer's own installed app, as before.
 
-The button's effect is `open` on `devices` with `make` (`link`, `command` or `user-command`), `phone`, `addressForm: true`, which opens + A computer's address form, `addFormCan: "work" | "control"`, which opens it with only that switch on, `add: <address>`, `update: <id>` or `remove: <id>`; the captain's click opens Settings -> Devices, which makes the link or the command, adds the Mac or updates Infinitary there, or removes the device, on arrival; `phone` opens the phone panel by + A phone's rule, at Get the app with nothing made when no phone is listed or the list cannot be read, and at Join, which makes the link, when one is (`docs/ios.md`, "Joining and trust").
+The button's effect is `open` on `devices` with `make` (`link`, `command` or `user-command`), `phone`, `addressForm: true`, which opens + A computer's address form, `addFormCan: "work" | "control"`, which opens it with only that switch on, `add: <address>`, `update: <id>` or `remove: <id>`; the captain's click opens Settings -> Devices, which makes the link or the command, adds the Mac or updates HeyGM there, or removes the device, on arrival; `phone` opens the phone panel by + A phone's rule, at Get the app with nothing made when no phone is listed or the list cannot be read, and at Join, which makes the link, when one is (`docs/ios.md`, "Joining and trust").
 A phone's link rides the optional `phone` field rather than a new `make`, so a view from before ignores it and opens Settings -> Devices with nothing made.
 The address, move and copy cards carry `item: <id>` instead, which only chooses that computer's row: its Change address, Runs your first mate and Can run your first mate stay the captain's clicks, as does Keep this one on the two first mates' question.
 The GitHub sign-in card opens Settings -> Integrations with that computer's sign-in started (`forgeSignInOn`), as its row's own Sign in does.
@@ -2658,7 +2658,7 @@ In that case it leaves the card up and says where to choose instead (`docs/view.
 A value a line does not read, such as an address that is not one, is refused as `app_change`'s answer, and no card is offered for it; so is updating a computer out of reach, whose version the home cannot tell, or one on this Mac's version already.
 `app_state` carries each computer's `otherVersion`, so the first mate can say which run another version.
 A computer that runs work out of reach is not removed on arrival: its question opens instead, so the captain chooses whether to wait for it.
-A link or a command therefore exists only after the captain's own click and lives in the panel alone, never in a card, its thread, a feed line, a record entry or a transcript; the one other way to a link is this account's own `infinitary link`, which prints it to that command's output alone (`docs/run.md`, "A link by command").
+A link or a command therefore exists only after the captain's own click and lives in the panel alone, never in a card, its thread, a feed line, a record entry or a transcript; the one other way to a link is this account's own `heygm link`, which prints it to that command's output alone (`docs/run.md`, "A link by command").
 Asking twice revises one card while it is up, and only the host's cards carry the `devices` target: no agent's `emit_card` offers it.
 Once the captain answered that card, with its button or Not now, the next ask is a new question on a new card (`CardEmits.offerCardId`), so adding a second computer is never refused as the first one's answered card.
 
@@ -2673,7 +2673,7 @@ The wake tells the first mate to say what happened in full and offer the next st
 
 ## While a link is open
 
-The connection listens while something is paired, a link is open, or a computer removed while out of reach has yet to hear it, so a device can use its link, and a command can get Infinitary with it.
+The connection listens while something is paired, a link is open, or a computer removed while out of reach has yet to hear it, so a device can use its link, and a command can get HeyGM with it.
 A link that expires with nothing paired stops the listener.
 
 ## Threats and what meets them
@@ -2685,7 +2685,7 @@ A link that expires with nothing paired stops the listener.
 | Another macOS user on this Mac | Loopback gets no shortcut: it takes the same TLS and a key the home paired. The devices folder is 0700 and its files 0600. The window's own IPC is not reachable from another user. |
 | A web page in a browser on either Mac | A request with an `Origin` is refused on `/connection` and `/pair`. The home sends no CORS headers, and a browser trusts neither key. |
 | A page or a document opens a link | The Mac does not handle the join scheme. The phone treats an opened link as a proposal and requires confirmation before sending it; it always joins as a view, never a computer that runs work. |
-| Someone on the same network sees the announcement | While a phone or a computer that dials this one at an address is on the list, or a direct computer invitation is open, any network this computer is on, public Wi-Fi included, learns that Infinitary runs here, this computer's name and the connection's port. It carries no key and no secret, and learning it joins nothing: a device still needs an open link and the home's pin. A device looking for its home dials what it hears and refuses any computer that does not answer with the home's key, keeping nothing of it. |
+| Someone on the same network sees the announcement | While a phone or a computer that dials this one at an address is on the list, or a direct computer invitation is open, any network this computer is on, public Wi-Fi included, learns that HeyGM runs here, this computer's name and the connection's port. It carries no key and no secret, and learning it joins nothing: a device still needs an open link and the home's pin. A device looking for its home dials what it hears and refuses any computer that does not answer with the home's key, keeping nothing of it. |
 | A device says `system` to change what it becomes | The word can only narrow a link for a Mac to a `view`; it never widens, and a link for another user refuses it. Whether a device is a phone is fixed by the first system it declares (at pairing, or at its first hello for a device paired before systems were kept): a later hello never changes it, and the home reset and Secrets page checks read that kept record. |
 | Work run as another macOS user on this Mac reads the captain's files | Nothing in the app: macOS opens every home folder to every user on the Mac, outside private folders such as Desktop, Documents and Library, so that user reads the rest of the captain's home folder. The card, the Terminal question and Devices say so, and the app changes no permission (the captain's pick on FI3-862, words only). The files command reaches no further: it reads a home file for that user's tasks as that user, never inside those private folders (`docs/files.md`, "Another user on this Mac"). |
 | Work run as the captain on the home Mac | A computer that runs work dialing from this Mac as the home's own macOS user is refused (`same-user`): its work would read and change everything the captain can. Where it dialed from is read off the socket; the user is its own word, so this guards a mistake, and code already running as the captain is out of pairing's reach (below). |
@@ -2696,7 +2696,7 @@ A link that expires with nothing paired stops the listener.
 | A paired Mac or phone is lost or stolen | Remove cuts it off at once, and its key is useless afterwards. Until it is removed it can make links, including for a computer that runs work, add a Mac by its address and remove the captain's other devices, as the captain can (`devices-from-a-view`); it cannot keep itself on the list once removed from another computer. Until it is removed, it is the captain at another computer: its typed words are the captain's own (FI3-709), and it can start work, answer cards, change settings and projects, sign accounts in and out, set API keys, delete tasks and purge their data (the requests `docs/view.md` lists, "What the window asks"). |
 | A view's saved grant is read later, from a backup of that Mac | It holds the view's own key (`userData/joined/home.json`, 0600, `docs/view.md`), which lets someone reach the home as that Mac until it is removed there. Leave deletes it, and Remove makes it useless. |
 | A computer that runs work reads the stage, or a view runs work | Kind is set at home, checked at the claim, and checked on every request. A `work` device is sent no push, asks only the work requests, as itself, and is answered them only about a task the home runs there; a view is refused them. |
-| A computer that runs work holds the captain's website sign-ins | Each computer keeps only the sites the captain signed in to on its own task browsers, in its own kept browser profile, and nothing of a sign-in crosses between computers (`docs/task-browser.md`, "Signed-in sites"): a computer that runs work learns no other computer's sign-ins, and the home learns none of its. Someone who reads that computer's disk as its macOS user, or runs work there as that user, can use its signed-in sites as the captain; the built-in engine's cookies are encrypted with a key that computer's system keeps for the app. Remove in Settings signs that computer's kept profile out of a site; removing the computer removes what Infinitary set up there, its sign-ins with it. |
+| A computer that runs work holds the captain's website sign-ins | Each computer keeps only the sites the captain signed in to on its own task browsers, in its own kept browser profile, and nothing of a sign-in crosses between computers (`docs/task-browser.md`, "Signed-in sites"): a computer that runs work learns no other computer's sign-ins, and the home learns none of its. Someone who reads that computer's disk as its macOS user, or runs work there as that user, can use its signed-in sites as the captain; the built-in engine's cookies are encrypted with a key that computer's system keeps for the app. Remove in Settings signs that computer's kept profile out of a site; removing the computer removes what HeyGM set up there, its sign-ins with it. |
 | A prompt-injected first mate | It can neither make a link nor remove a device: it can only offer the host's card, whose words the host writes from the list and whose button only the captain's click runs. `app_change` reads back the list, never a link. |
 | Code running as the captain on the home Mac, such as a crewmate's shell | Out of pairing's reach: the same macOS user can read the local door's key and reach the first mate at once with the captain's own reach, Secrets included (`docs/connection.md`, "The local door"), and can read the home's key and add an entry to the list, which takes effect at the next launch. Crewmate isolation is social (`docs/architecture.md` §2, §4). |
 | Flooding the home's listener | It listens beyond loopback only while something is paired, a link is open, or a removed computer has yet to hear it (thirty days at most); the local door listens on loopback alone whenever the app runs. A handshake, the request headers and `/pair` each have 10 seconds. `/pair` and `/firstmate` take 4 KiB at most. Frames are capped and slow devices cut (`docs/connection.md`). |
@@ -2704,25 +2704,25 @@ A link that expires with nothing paired stops the listener.
 | A move sealing every Secret to a lock nobody confirmed on the destination | Only a computer that runs work on the list, asked over its pinned link, answers `inf:home:lock`. The values cross only after fresh confirmation naming the destination on the old home or a signed confirmation on the initiating enrolled computer, sealed to the public half that computer answered for that move; the owner's pass for it lives in memory, is bound to that move and lock, and is spent once. Whoever holds that computer's keychain and the record can open them, as with a copy's lock. A refusal, a cancel or a failed move seals nothing or takes the destination's key out again, and the destination removes a lock it made for that move (above, "Secrets in a move"). |
 | A new home taking approving devices it never confirmed | They are devices the captain confirmed on the old home, each by its code, and the old computer itself; they go only under the same one confirmation at Move now that names the destination, and that reason says the approving devices go too. The list is sealed under a key derived from the archive's key, bound to that archive, and names the move's lock: a first mate starts with it only when that lock opened the archive, and saved decisions never cross (above, "Approving devices in a move"). Every computer that keeps a copy can open the archive's key too, so it can read the list or seal one naming its own lock; only the move's own transfer of the sealed file to the destination, not the list's seal, keeps a list made elsewhere out. A copy that takes over from the move's file starts with none. |
 | Someone else sees a command, or reads it off the other Mac while it runs | It carries a link, with a link's bounds: once, ten minutes, the kind set at home. While it runs on the other Mac its words are visible to that Mac's other users; if one of them uses it first, the intended Mac is refused as `used` and the other is on the list to Remove. |
-| Getting Infinitary from this Mac | `/firstmate` answers only the holder of an open link for kind `work`, or a computer that runs work already on the list proving its own key in TLS, over TLS pinned to the home's key, and never spends a link; what it sends is the same app anyone can download. Nothing is fetched or written on the other Mac before its person's yes, and the copy joins only with that same link. |
-| Updating a computer over the connection | The update order is asked only of a computer on the list and only to bring it to the home's own version: by the app itself when that computer connects on an older version, or by the captain's click. The computer gets Infinitary only from the home its grant pins, keeps it only once it arrived whole, and runs only what its background starts from its own folder. A prompt-injected first mate can only offer the card; no words start an update, since the app starts one only from the versions both computers said. |
+| Getting HeyGM from this Mac | `/firstmate` answers only the holder of an open link for kind `work`, or a computer that runs work already on the list proving its own key in TLS, over TLS pinned to the home's key, and never spends a link; what it sends is the same app anyone can download. Nothing is fetched or written on the other Mac before its person's yes, and the copy joins only with that same link. |
+| Updating a computer over the connection | The update order is asked only of a computer on the list and only to bring it to the home's own version: by the app itself when that computer connects on an older version, or by the captain's click. The computer gets HeyGM only from the home its grant pins, keeps it only once it arrived whole, and runs only what its background starts from its own folder. A prompt-injected first mate can only offer the card; no words start an update, since the app starts one only from the versions both computers said. |
 | A command's words running on the other Mac | Every value - the link, this Mac's name, the address - is its own quoted word after a script that names none, so a name cannot add a command. |
 | An older protocol or a replayed handshake | TLS 1.3 on both sides, with no early data and no resumed session. |
 | A misleading device name | The name is limited as above, and the list shows when each device was added and its kind as the home set it. |
-| A connection forwarded through SSH reaches this Mac from its own loopback | Where a computer joins from is this Mac's own finding before its link exists - a token only this Mac has, read back over the captain's SSH - and the link carries it; the claim reads that, never the socket. The user Infinitary runs as on this Mac is still refused, and another Mac with the same user number joins. |
+| A connection forwarded through SSH reaches this Mac from its own loopback | Where a computer joins from is this Mac's own finding before its link exists - a token only this Mac has, read back over the captain's SSH - and the link carries it; the claim reads that, never the socket. The user HeyGM runs as on this Mac is still refused, and another Mac with the same user number joins. |
 | A computer that reaches this Mac through its SSH connection is pointed at an address | Its link and grant say `via=ssh`: a dial with no private socket is refused before anything is sent and never goes to the address instead, and whatever answers at a socket must still show this Mac's key. |
 | Another user on that Mac plants a socket, or reads the route | The route names a socket this user owns, in a folder only this user may enter, or it is no route; it holds no key and no link; and the pin, not the socket, decides who answers. |
 | Something answers at an address in the other Mac's place | The captain's own SSH checks it is the Mac it reached before, in batch mode it trusts no Mac it never reached, and the app never loosens either, so it refuses before anything is sent. A link also checks the home's key from the other side before it is used. |
 | The link on its way to a Mac added by its address | It rides the captain's own SSH and reaches the work mode on its input, never in an argument that Mac's other users could read; it works once, for ten minutes, and is used within seconds or closed. |
 | An address made to read as something else | It is one address: no space, no leading dash, and it follows `--`, so it cannot be an option to SSH or a word to a shell. The remote command is a fixed script with every value its own quoted word. |
 | The captain's SSH key | It never leaves the captain's agent or the captain's key file: the app reads neither, forwards neither, types no passphrase and stores no password. |
-| The password typed once to let Infinitary's own key in | It goes only to the Mac whose check line the captain said yes to, checked by SSH before it signs in, on a run that asks nothing else. It is never an argument, in the environment or in a file: it passes from Infinitary to its askpass on SSH's own input, only when that askpass asks with a word only that run knows, and its bytes are zeroed after. No feed line, log, saved file or task record holds it. |
-| Infinitary's own SSH key | Its private half stays in its own 0700 folder, 0600, is never added to an agent and never leaves this Mac; only its public half is placed there. |
+| The password typed once to let HeyGM's own key in | It goes only to the Mac whose check line the captain said yes to, checked by SSH before it signs in, on a run that asks nothing else. It is never an argument, in the environment or in a file: it passes from HeyGM to its askpass on SSH's own input, only when that askpass asks with a word only that run knows, and its bytes are zeroed after. No feed line, log, saved file or task record holds it. |
+| HeyGM's own SSH key | Its private half stays in its own 0700 folder, 0600, is never added to an agent and never leaves this Mac; only its public half is placed there. |
 | A Mac added by its address claims to run this first mate's work already | The look only reads a pin and an id, both public, and decides what the feed says and whether a Mac in reach is left alone. Finding this Mac again still needs the key on the list, shown in the handshake; any other key is told `removed` and joins anew with the captain's one-use link, as Add it would have. |
 | The connection this Mac keeps to a Mac it added by its address | Its own master and control socket, in a 0700 folder only this user enters, never the captain's shared connections; only the one forward the app adds, over the control socket with no setting read; every other request fails once the master is gone instead of connecting anew. A crash ends the controller there through its input, and silence through its 75-second lease. |
 | An address that reaches another Mac later | Updating, changing the address and removing each check there first that the folder runs work for this home as that computer, and touch nothing else. A host key that changed stops the connection until the captain's Try again. |
 | Something answers at the address a phone typed | The phone shows its SSH fingerprint and asks once, signs in to nothing before the yes, and stops before signing in at a different key later. The link it gets must still show this computer's pin before the phone sends its code. |
-| The phone's link door on this computer | It listens only on loopback, answers only the holder of its 0600 key in a 0700 folder - this account, which could already make a link - refuses a request naming another host or carrying an `Origin`, and its folder is emptied when the app opens and closes. Its answer to `infinitary link`, a link for a computer as well as a phone's, adds no reach: the same account could already ask it for a phone's link, which joins a device as a computer's does. |
+| The phone's link door on this computer | It listens only on loopback, answers only the holder of its 0600 key in a 0700 folder - this account, which could already make a link - refuses a request naming another host or carrying an `Origin`, and its folder is emptied when the app opens and closes. Its answer to `heygm link`, a link for a computer as well as a phone's, adds no reach: the same account could already ask it for a phone's link, which joins a device as a computer's does. |
 | The password a phone types once | It signs in only at the fingerprint the person said yes to, runs only the command that adds the phone's own public key, and is kept nowhere on the phone or here. |
 | A prompt-injected first mate asks to add an attacker's Mac by its address | It can only offer the card, which names the address; only the captain's click reaches it, and a Mac added runs no work until the captain sets a project to run on it. |
 
@@ -2755,7 +2755,7 @@ A link that expires with nothing paired stops the listener.
   "A phone's own Tailscale marks its line, the count and its row": a phone that says it is off reads "No Tailscale" in `--warn`, is not counted, and its row names who cannot reach this computer and where on the phone to turn it on, with no switch; on in its app or through the Tailscale app it reads Connected and its row says so; a phone that never says reads Connected.
   `src/core/devices/pairingPhoneTailscale.test.ts`: only a paired phone says it, the same word again tells nobody, and it goes with the phone; `src/core/connection/phoneTailscaleCompatibility.test.ts`: a view without `phone-tailscale` gets the list without it.
   `src/renderer/src/settings/deviceTailnet.test.ts`: each device's place on Tailscale and its row's words; `src/core/tailscale/privateNetwork.test.ts`: the private-network address a computer reports, only to a first mate's computer that lists the change; `src/core/tailscale/deviceTailscale.test.ts`: the hub carries it on that computer's entry.
-- `src/core/devices/phoneDoor.test.ts`: a phone's fixed commands, run as sshd runs them under each login shell this computer has, with the system's curl: the link the real pairing made, answered only once the connection listens for it, the Mac and Linux data folders, the door's modes and refusals, not open, too old, no link, and the key let in once; and the door's answer to `infinitary link`, a computer's link and a phone's, answered only once the connection listens, its refusals and pairing's reason.
+- `src/core/devices/phoneDoor.test.ts`: a phone's fixed commands, run as sshd runs them under each login shell this computer has, with the system's curl: the link the real pairing made, answered only once the connection listens for it, the Mac and Linux data folders, the door's modes and refusals, not open, too old, no link, and the key let in once; and the door's answer to `heygm link`, a computer's link and a phone's, answered only once the connection listens, its refusals and pairing's reason.
 - `tests/e2e/home-move.spec.ts`: the captain moves the live first mate by keys from Settings -> Devices to a computer that runs work; the old home's process ends, the new home keeps the record at number 2 with the project cloned with its branches and lists the old home with Can control on and named to keep a copy, the old home opens as a Mac of the new one, and the work mode on the computer that ran work ends once the first mate takes its work over (above, "Moving the first mate" and "The work already there"); and with a destination short of disk space, Look for space to free pressed by keys tells the first mate that computer's figures once and turns the button off, while with Computer cleanup off the line offers nothing; and with a destination that answers at none of the addresses it would offer, the Ready list blocks naming each address and why with Move now off, and once it answers at one the move goes there, the old home's grant keeps that address first and its window reaches the new home; and with a destination reached only over its built-in Tailscale, through stand-in helpers on both sides, the Ready list says it answered over Tailscale with Move now on, and the grant carries its Tailscale address first ("The Ready list").
 - `tests/e2e/home-move-command.spec.ts`: a first mate started by a command moves from the window beside it, the command ending for good and forgetting its background while the window follows as a Mac of the new home with its work; and with a destination that never answers, Start my first mate here again from that window passes the move's hold, ends the command in its own words and starts the first mate here at the next home number ("A destination that never answers").
 - `tests/e2e/home-move-secrets.spec.ts`: the Secrets go along: the Ready list says so, a refusal of the confirmation here starts no move and leaves the destination no lock, one yes seals the values to that computer's lock alone while nobody there is asked, and the new home runs an approved use with the value and keeps a sign-in's hidden key, with no restore by hand ("Secrets in a move").
@@ -2822,7 +2822,7 @@ A link that expires with nothing paired stops the listener.
   left alone.
 - `src/core/homeMove/packs.test.ts`: the record crossing in packs over real files and git: many small files to an order, each landing whole, with eight orders at most on their way and progress said once per order; a pack whose bytes did not arrive whole keeping nothing, and the arrive refusing a file it never kept whole; a manifest's lines read back whole when a character of several bytes falls across a megabyte read, leaving no file open; the packs on their way ending before the destination's folder goes when the move is cancelled during the record copy; and, over 150 seeded packs, exactly the bytes each file names kept and nothing of a pack with any byte changed.
 - `src/core/homeMove/homeMove.test.ts`, "keeps each remote's push address in a moved project folder": over a whole move, a project whose `origin` the app set to push to the person's fork, and a second remote with its own push address, push to the same places there, and releasing the contribution push there puts back what it replaced.
-- `src/core/homeMove/arrivedRefs.test.ts`: over a whole move, one ref of each name the home keeps under `refs/infinitary/` and `refs/fm3000/`, each naming a commit no branch holds, arriving at the same commit in a project and in the repository of tasks with no project.
+- `src/core/homeMove/arrivedRefs.test.ts`: over a whole move, one ref of each name the home keeps under `refs/heygm/` and `refs/fm3000/`, each naming a commit no branch holds, arriving at the same commit in a project and in the repository of tasks with no project.
 - `src/core/homeMove/workTakeover.test.ts`: the hand-over of a computer's own work over real files, SQLite and git: its sign-ins read back through the first mate's account store, a working copy re-linked with its commit, branch, index, status and settings, one with submodules unpacked anew, one also detached left on its clone, git's cleanup finishing in the project after a copy with a replaced commit and a resolved conflict was handed over, with the replaced commit still readable and the project's own tags kept, the record's task placed on this computer with its folders, account and joined move, and the rest of the work folder set aside.
 - `src/core/homeMove/handOverCopies.windows.integration.test.ts`:
   under Git for Windows,
@@ -2850,8 +2850,8 @@ A link that expires with nothing paired stops the listener.
   "answers a Tailscale address reached only through this Mac's own built-in Tailscale": the window dials it again through its own built-in Tailscale and answers it reached.
 - `src/core/devices/homeLink.reach.test.ts`, "a window's answer to your devices' check before a move": over the real connection and a real TLS listener, a window dials where that computer listens pinned to the key the home sent, says another key and a closed port apart, and a window without `home-move-reach-devices` is sent nothing.
 - `src/core/devices/homeLink.test.ts`, "a device when the first mate moves to another computer": a device follows the move frame and refuses number 1 after it, and a work request left unanswered while the home moves is answered once by the new home.
-- `ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhoneHomeMoveTests.swift`: the phone follows the move frame, keeps the highest number and refuses the home left behind.
-- `tests/e2e/link-command.spec.ts` and `src/main/linkCommand.test.ts`: `infinitary link` beside a run, its links joining, and its words with no answer (`docs/run.md`, "Tests").
+- `ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/PhoneHomeMoveTests.swift`: the phone follows the move frame, keeps the highest number and refuses the home left behind.
+- `tests/e2e/link-command.spec.ts` and `src/main/linkCommand.test.ts`: `heygm link` beside a run, its links joining, and its words with no answer (`docs/run.md`, "Tests").
 
 - `src/shared/devices.test.ts`: the link and the name, and every malformed link refused.
 - `src/core/devices/identity.test.ts`: the certificate carries its key and verifies, the home's key survives a restart, and its files are 0600 in a 0700 folder.
@@ -2874,40 +2874,40 @@ A link that expires with nothing paired stops the listener.
 - `tests/e2e/devices-command.spec.ts`, the first test: another user joins with a command made from the first mate's card, Devices lists what it runs, out of reach Remove waits and Keep it takes that back, and Remove takes it off with its project run here.
 - `src/core/devices/dialTarget.test.ts`: a link for a computer that reaches this Mac through its SSH connection joins, connects and is answered through a private socket that does what the forward does, found to be another Mac with the home's own user number; it never dials its address, with or without an address given; nothing answering at a socket, or another key, is refused; a direct grant may dial through a socket with the same keys; and finding the home again moves a grant that dials an address onto the SSH connection, never back.
 - `src/core/devices/pairingRecords.test.ts`, "reads where a computer joins from off its link", "makes a link that reaches this Mac only through its own SSH connection" and "keeps a computer on the list, out of reach": the link's locality over the socket's, the link naming loopback, `connection: "ssh"` kept and never an address change, and an unreadable `ssh.json` never written over.
-- `src/core/devices/sshConnections.test.ts`: this Mac's own SSH connection against a throwaway SSH server and a stand-in controller there - the socket forwarded to this Mac's listener carrying a computer's pinned connection, connected only on its welcome, beats, and nothing left on either side once stopped; tried again after a drop; stopped on a changed host until Try again, said once each way; a locked key tried again quietly every few minutes and at once on waking, still stopped in Devices and said once, and back by itself once unlocked; a key its app did not approve, a stand-in agent that asks before each use, stopped with its own reason, tried again quietly the same way, and back by itself once the app approves; a key whose app quit and left its socket behind, stopped with its own reason, tried again quietly, and back by itself once the app opens; stopped on Remote Login that will not forward and on Infinitary gone there; held while an update runs; a connection a find-again gives a computer a command added made only once that find ends; nothing tried asleep and at once on waking; removal in reach cleaned up over SSH after the connection let go; and a removal out of reach tried quietly and given up after thirty days.
+- `src/core/devices/sshConnections.test.ts`: this Mac's own SSH connection against a throwaway SSH server and a stand-in controller there - the socket forwarded to this Mac's listener carrying a computer's pinned connection, connected only on its welcome, beats, and nothing left on either side once stopped; tried again after a drop; stopped on a changed host until Try again, said once each way; a locked key tried again quietly every few minutes and at once on waking, still stopped in Devices and said once, and back by itself once unlocked; a key its app did not approve, a stand-in agent that asks before each use, stopped with its own reason, tried again quietly the same way, and back by itself once the app approves; a key whose app quit and left its socket behind, stopped with its own reason, tried again quietly, and back by itself once the app opens; stopped on Remote Login that will not forward and on HeyGM gone there; held while an update runs; a connection a find-again gives a computer a command added made only once that find ends; nothing tried asleep and at once on waking; removal in reach cleaned up over SSH after the connection let go; and a removal out of reach tried quietly and given up after thirty days.
   `src/core/helper/connect.test.ts`: the controller itself - its private socket, its route published only once this Mac answers through it, renewed on beats, withdrawn with its folder when the home lets go or goes quiet, ended when a later connection took the route, and another home's or computer's folder refused untouched.
 - `tests/e2e/devices-ssh.spec.ts`, "reached over this Mac's own SSH": added by its address from the keyboard, connected using SSH, back by itself after this Mac restarts at another port, stopped with its reason when the host changed, and Try again, Change address and the `devices.try-again` command, each by keys.
 - `tests/e2e/devices-ssh.spec.ts`, "leaves for another Firstmate": a Mac added by its address whose grant names another home while this Mac is quit, stopped as `other-home` with its reason in Devices and the feed, Try again and Change address absent, Remove by keys asking only to remove it now, and the feed saying nothing of this first mate's was there to remove.
-- `src/core/devices/remoteLoginPassword.test.ts`, the password: against a throwaway SSH server that offers passwords, a refused key asks for the password with nothing placed; a wrong one, through the Mac's own SSH and askpass, is said and asked again; with the right one (invented, which a stand-in for that server takes) Infinitary's own key is placed, 0600 in a 0700 folder, the Mac joins, and a later add reaches it with that key and asks for nothing; a Mac that takes no password says so; a Mac unlike its remembered key, or none remembered, never gets the password; and no argument, environment, feed line or saved file holds it, with every askpass folder gone.
+- `src/core/devices/remoteLoginPassword.test.ts`, the password: against a throwaway SSH server that offers passwords, a refused key asks for the password with nothing placed; a wrong one, through the Mac's own SSH and askpass, is said and asked again; with the right one (invented, which a stand-in for that server takes) HeyGM's own key is placed, 0600 in a 0700 folder, the Mac joins, and a later add reaches it with that key and asks for nothing; a Mac that takes no password says so; a Mac unlike its remembered key, or none remembered, never gets the password; and no argument, environment, feed line or saved file holds it, with every askpass folder gone.
   Its pairing folder has a space in its path, as Application Support does.
 - `src/core/devices/nearby.test.ts`: Macs nearby against dns-sd's own lines in memory - each Mac asked its name once, four at a time, this Mac left out and nothing listed before its names are read, a Mac gone from every interface taken off, macOS's policy-denied answer said and a Mac that answers after listed, another error or an ended run said as could not look, a browse that ran its time followed by another with no blink, and nothing running once stopped or a minute after the last ask, and the short browse a move's reach check reads macOS's refusal from, anything else reading as not refused; `src/core/devices/dnsSd.test.ts` the same through a stand-in program, every run gone once stopped.
   `src/shared/nearbyMacs.test.ts`: the address a Mac fills in and which Macs read as on your list; `src/renderer/src/settings/DevicesTab.test.tsx`: the list, its states and its keys.
 - `src/core/devices/homeRoutes.test.ts`: against the real pairing and connection on loopback, a device keeps every address the welcome offers and comes back at one once its own is gone, a computer that runs work finds its home by the announcement once no address it keeps answers, and a route answering with another key is refused whether kept or heard, and nothing of it is kept.
-- `src/core/devices/findHome.test.ts`: what dns-sd's browse and lookup and Avahi's resolved lines say of where each computer announcing Infinitary can be reached, and nothing when macOS does not let it look.
-- `tests/e2e/view-home-moved.spec.ts`: a Mac controlling another finds it at its new address by its announcement and refuses another computer announcing Infinitary (`docs/view.md`).
+- `src/core/devices/findHome.test.ts`: what dns-sd's browse and lookup and Avahi's resolved lines say of where each computer announcing HeyGM can be reached, and nothing when macOS does not let it look.
+- `tests/e2e/view-home-moved.spec.ts`: a Mac controlling another finds it at its new address by its announcement and refuses another computer announcing HeyGM (`docs/view.md`).
 - `src/core/devices/announce.test.ts`: this Mac announces itself over Bonjour while a phone or a computer that dials it at an address is on the list, or a direct invitation is open, never for one on this computer or on its own SSH, once, under its own name at the connection's port, stops when neither remains, starts again after a run that ended by itself, and starts nothing once disposed, and a Linux home asks `avahi-publish` for the same; `src/core/devices/dnsSd.test.ts` the held run ending dns-sd when stopped.
   `src/core/devices/pairing.test.ts`: a phone joins as a `view` by a link for a Mac or an older `view`, is refused a link for another user here, finds the home again, and is never a computer that runs work.
 - `tests/e2e/devices-address.spec.ts`, "lists Macs nearby but this one": with a stand-in dns-sd, this Mac is not a row, ↓ reaches the row, the first Enter shows its hidden address (`docs/private-details.md`) and the next fills the field with the user name selected, a changed user name is typed, the Mac is added over a throwaway SSH server and marked on the list when the aside opens again, and closing it leaves no run of dns-sd; "has not allowed the local network": the list says so and a private network's name still goes in.
 - `src/core/devices/remoteLogin.test.ts`, "how far the copy has gone": a copy of incompressible bytes over a throwaway SSH server, its count said at every piece, each more than the last, its last count the archive's own size, one run of lines in the feed's words between preparing and starting, no total and no percentage; said at most once a second, a second copy says fewer counts and the same last one.
   `src/core/devices/appArchive.test.ts`: the count's rule, its first bytes at once and its end once; `src/core/core.settings.trail.test.ts`: a count rewrites its line in place while it is Activity's newest, and one after another line writes its own; `src/renderer/src/settings/DevicesTab.test.tsx`: the row preparing, sending with its count and starting, on a new row and on a computer found again.
 - `tests/e2e/devices-address.spec.ts`, "says how far the copy has gone": an add by its address with a stand-in carrying incompressible bytes hears preparing, counts that rise, and starting, with no share of a total, and the feed keeps the last count as one line beside the starting line.
-- `tests/e2e/devices-address.spec.ts`, "did not let your SSH key in": after the check line the aside asks for the password in a hidden field, says a wrong one above an empty field, and adds the Mac with Infinitary's own key, all by keys, with neither password in the feed, a card, a task, a saved file or an ssh's arguments.
-- The SSH tests run on a Mac and on Linux alike: the throwaway SSH server is the system's own OpenSSH, and on Linux the far computer is Linux, so the stand-in Infinitary there is an AppImage (`STAND_IN_APP`, `tests/helpers/standInFirstmate.ts`) and the server stands in Xvfb and FUSE where the computer lacks them, a library list that holds every library the AppImage needs, and the user-namespace probe, since the stand-in uses none of them.
+- `tests/e2e/devices-address.spec.ts`, "did not let your SSH key in": after the check line the aside asks for the password in a hidden field, says a wrong one above an empty field, and adds the Mac with HeyGM's own key, all by keys, with neither password in the feed, a card, a task, a saved file or an ssh's arguments.
+- The SSH tests run on a Mac and on Linux alike: the throwaway SSH server is the system's own OpenSSH, and on Linux the far computer is Linux, so the stand-in HeyGM there is an AppImage (`STAND_IN_APP`, `tests/helpers/standInFirstmate.ts`) and the server stands in Xvfb and FUSE where the computer lacks them, a library list that holds every library the AppImage needs, and the user-namespace probe, since the stand-in uses none of them.
   A command for another computer that a test runs on that Linux computer outside SSH gets the same stand-in probe, with stand-ins for FUSE 2, the library list and `loginctl` (`onLinuxThatRunsIt` in `tests/e2e/run-work.spec.ts`), since a hosted runner's kernel may refuse the real probe, its system may lack what the AppImage needs, and no test changes its linger.
-- `src/core/devices/remoteLogin.test.ts`: adding a Mac by its address with the Mac's own `/usr/bin/ssh` in batch mode against a throwaway SSH server on loopback (`tests/helpers/sshServer.ts`, shared through `tests/helpers/remoteLoginHome.ts`), the real pairing and connection, and a stand-in Infinitary that joins at the wire (`tests/helpers/standInFirstmate.ts`) - the copy sent whole, the link on its input and never in its words, each step said; and every refusal, from a locked or refused key, a key whose agent did not approve it or quit, taking its socket or leaving it behind, Remote Login off, no answer, a Mac never reached or answering unlike before, to not a Mac and a user already joined, with nothing started there and the link closed.
+- `src/core/devices/remoteLogin.test.ts`: adding a Mac by its address with the Mac's own `/usr/bin/ssh` in batch mode against a throwaway SSH server on loopback (`tests/helpers/sshServer.ts`, shared through `tests/helpers/remoteLoginHome.ts`), the real pairing and connection, and a stand-in HeyGM that joins at the wire (`tests/helpers/standInFirstmate.ts`) - the copy sent whole, the link on its input and never in its words, each step said; and every refusal, from a locked or refused key, a key whose agent did not approve it or quit, taking its socket or leaving it behind, Remote Login off, no answer, a Mac never reached or answering unlike before, to not a Mac and a user already joined, with nothing started there and the link closed.
   The same file holds aliases the person's SSH settings reach through a `ProxyCommand` and a `ProxyJump`, one with no name outside those settings, each asked on the same check line as the server's own key, the person's known hosts left unwritten, and each added after the yes.
   `src/core/devices/remoteLoginFound.test.ts` holds this Mac's own user and a Mac that cannot reach this one back, refused the same way; where the look finds that Mac is - this Mac, with the token gone afterwards, or another Mac whose user has the home's own number, which joins; and, with the stand-in keeping its grant, a Mac of this first mate found again at this Mac's new address as the same computer, one in reach left as it is with nothing sent, one this Mac removed set up anew, another first mate's asked about once with nothing sent, the captain's yes carried to the join there and its leaving said, and another first mate that still answers left as it is (`still-answers`).
   `src/core/devices/remoteLoginUpdate.test.ts` holds updating, which tells the work there whether it runs on this Mac as the look found it, a save that lost the computer refusing the update as out of reach with nothing started there, and removing it there, or saying nothing of this first mate's was there to remove when its folder is another first mate's or holds nothing; the thirty-minute time limit said as that limit, never as not reached, when it stops an update while that computer still checks the copy, or setting it up while the join waits; and a background the session there refused, said as such after adding and after updating, never as the next login.
   `src/core/devices/remoteLoginForward.test.ts` holds a private socket the Mac's own OpenSSH forwards from the app's own connection to the home's listener: it carries a pinned connection, is 0600 for this user alone and taken by a route, a forward the person's settings ask for stays closed, and once cancelled it answers nothing.
   `sshRefusal.test.ts` reads SSH's own messages as the Mac's SSH printed them.
 - `src/core/devices/relay.test.ts`: a computer that runs work joins, connects and is answered through a relay, against the real pairing and connection, and a home that does not answer or another computer answering is refused through it as directly; each through a stand-in that does what nc does, and on a Mac through macOS's own nc; the relay stops once its socket closes, and only macOS dials another computer through it.
-- `src/core/placed/placedComputers.test.ts`, "removing a computer that runs work": out of reach, Remove now on a computer added by its address removes what Infinitary set up there at once, keeps its unmerged work there, and leaves the home listening for nothing.
+- `src/core/placed/placedComputers.test.ts`, "removing a computer that runs work": out of reach, Remove now on a computer added by its address removes what HeyGM set up there at once, keeps its unmerged work there, and leaves the home listening for nothing.
 - `tests/e2e/devices-address.spec.ts`, the first test: the captain asks the first mate to add a Mac at its address, clicks Add it, and Devices adds it over SSH; an address nothing answers at says what to do there and in the feed; nothing saved holds the link.
   `tests/e2e/run-work.spec.ts`: the built app on the other side of SSH - a Mac's bundle, or on Linux the AppImage a Linux computer gets - joins, runs in the background, is updated, comes back by itself after this Mac's address changes, and is removed; and a Mac a command joined, stranded once this Mac moved, is found by Add it at its address as the same computer with its sign-in kept and is on this Mac's SSH connection from then on.
 - `tests/e2e/devices-address.spec.ts`, "a Mac whose user runs another Firstmate's work": Add it asks once in Devices with nothing sent, Cancel holds the focus and changes nothing, and Leave it and add by keys adds it, with the leave on the join's input and its leaving in the feed.
   `tests/e2e/run-work.spec.ts`, "its home gone for good, a new home adds it by its address": the built app there, asked by the home's question, stays with a home that still answers, and once that home is gone leaves it as a removal would, keeping its unmerged working copy, and joins over the home's SSH.
 - `tests/e2e/devices-command.spec.ts`, "this Mac's address changes": the app started again at another port, a computer added by a command shows the line and Make a command, whose command finds this Mac again as the same computer with its project.
-- `tests/e2e/devices-ssh.spec.ts`, "a Mac a command added that macOS holds on the local network": a stand-in Infinitary joins with the command made in Devices, the list is left as a Mac elsewhere on the local network leaves it, Devices says why, and Add it by its address by keys finds it again over a throwaway SSH server, after which its run is connected using SSH.
+- `tests/e2e/devices-ssh.spec.ts`, "a Mac a command added that macOS holds on the local network": a stand-in HeyGM joins with the command made in Devices, the list is left as a Mac elsewhere on the local network leaves it, Devices says why, and Add it by its address by keys finds it again over a throwaway SSH server, after which its run is connected using SSH.
   `src/core/devices/pairingRecords.test.ts`, "says macOS holds a computer joined from another Mac on the local network", and `src/core/devices/computers.test.ts`: which computers read as held, until in reach once, and never beside `addressChanged`; `src/core/connection/connection.test.ts` and `src/core/helper/helper.test.ts`: the join's dial for the name welcomed and counted as nothing of that computer in reach.
 - `src/core/devices/pairingRecords.test.ts`, "keeps where each device last reached this Mac": where a device reached this Mac kept beside the list, the address changed or not, on no network, at another loopback port, and found again; "keeps the address a computer was found again at over Remote Login".
 - `src/core/devices/pairing.test.ts`, "follows this Mac's network": a move told once two looks agree and only once, a moment off the network not told, a new address beside the one in use told, the captain's choice told once by the choice, and nothing looking once stopped; `src/main/shell.test.ts`: only a development build follows it, and stops with the connection.
@@ -2918,14 +2918,14 @@ A link that expires with nothing paired stops the listener.
 - `src/core/devices/computerUpdateLimit.test.ts`: the save's limit over the real connection - what still runs there cut at 2 minutes and the computer updated, for an update a click asks and one the app starts by itself; `src/core/devices/packageConnectionUpdate.test.ts`: the same cut before a package installs over the connection.
 - `src/core/devices/computerUpdateDownload.test.ts`: on a Mac, a Mac a command added downloading from a stand-in release over local HTTPS: its count in one line toward the release's size, the downloaded copy kept; a download that does not match its checksum or publisher, cannot be got, or stops with nothing moving falls back to a counted send with nothing left of it; a dropped connection followed to the new version, with the order asked again answering `updating`; an update asked while a download runs following it with no fallback; a run stopped part way coming back on its old version and sent this Mac's copy; one not heard from again said to have maybe updated; and an older contract kept on the update order.
 - `src/core/devices/joinCommand.test.ts`, "when this Mac's version is published": the command downloads it there with its count rewriting one line and joins with it, getting nothing from this Mac; falls back to this Mac's copy when the download does not match or cannot be got, or once only the time a copy of its size needs is left of the link, and downloads while more is left even under two minutes; and says a used or expired command before it downloads anything.
-- `tests/e2e/devices-command.spec.ts`, "a computer on another version": the app brings an older one to this Mac's version by itself, its row following the update and no card asking, and one too old gets the card and, from Match, the command; `tests/e2e/run-work.spec.ts`, "updated over the connection": the built app gets the home's Infinitary with its own key, keeps it and ends for its background.
+- `tests/e2e/devices-command.spec.ts`, "a computer on another version": the app brings an older one to this Mac's version by itself, its row following the update and no card asking, and one too old gets the card and, from Match, the command; `tests/e2e/run-work.spec.ts`, "updated over the connection": the built app gets the home's HeyGM with its own key, keeps it and ends for its background.
 - `tests/e2e/devices.spec.ts`, "a Mac a command added downloads its update": Devices' command names the published download, and the update the app starts by itself as the Mac connects on an older version counts the download in its row and one rewritten feed line, or falls back to a counted send when it does not match.
   `tests/e2e/run-work.spec.ts`, "the command for another Mac downloads the published version" and "updated over the connection, the copy a command kept downloads": the built app joins with the copy the command downloaded, and keeps the one its work mode downloaded, after a mismatch changed nothing.
 - `tests/browser/devices-tab-update-by-itself.test.tsx`: an update the app started by itself reads in its row from its first count until it is done, with no Match meanwhile; `tests/browser/devices-tab-update-from-card.test.tsx`: the update card's Update it opens Devices and asks that computer's update there, its row reading as updating until the update answers.
 
 ## Unsupported Linux automatic startup
 
-A joined Linux computer keeps its join when Infinitary cannot set up automatic startup.
+A joined Linux computer keeps its join when HeyGM cannot set up automatic startup.
 Its optional `automaticStartup` fact is kept beside the system and chip, and is independent of whether work is reachable.
 Devices says “automatic startup not set up” and “This setup does not start work at login”, rather than promising work at a later login.
 An unreadable check is unknown, not an absent session.
@@ -2945,7 +2945,7 @@ Distinct live roles or versions on one device keep separate rows rather than pic
 
 ## Built-in Tailscale
 
-The computer app can join the person's Tailscale network as its own device (`infinitary-<computer>`) via a bundled Go helper (`tailscale-helper/`, `tsnet`, BSD-3-Clause) shipped outside `app.asar` beside bundled git (`Contents/Resources/tailscale/`) and started through `hostEnv()`.
+The computer app can join the person's Tailscale network as its own device (`heygm-<computer>`) via a bundled Go helper (`tailscale-helper/`, `tsnet`, BSD-3-Clause) shipped outside `app.asar` beside bundled git (`Contents/Resources/tailscale/`) and started through `hostEnv()`.
 It is off by default, keeps private state and its shared `enabled.json` on/off store under `userData/tailscale` (mode `0700`), and compiles out Tailscale log upload (`ts_omit_logtail`).
 Turning it on in Settings → Devices (or through the first mate's `device-tailscale` consent card) opens sign-in on Tailscale's own page, never with a typed key.
 Until Tailscale gives the page's link, its row reads "Waiting for Tailscale's sign-in page…": Tailscale reaches its control service first, and keeps trying on its own when it cannot.
@@ -2967,15 +2967,15 @@ Each device is one of:
 - **Signing in**: its built-in Tailscale is on and waits for its sign-in.
 - **On another tailnet**: its built-in Tailscale runs on another tailnet; it counts as off, and its row names that tailnet.
 - **Off**: none of these.
-- **Unknown**: a computer or phone on an older Infinitary that does not report, or a device on the first mate's computer itself, which reaches it over loopback; unknown never warns of its own, and its line turns only while the first mate's computer is off.
+- **Unknown**: a computer or phone on an older HeyGM that does not report, or a device on the first mate's computer itself, which reaches it over loopback; unknown never warns of its own, and its line turns only while the first mate's computer is off.
 
 An iPhone, iPad or Android phone counts as on while Tailscale in its app runs, on through the Tailscale app while it holds a private-network address of its own, and off otherwise (docs/ios.md and docs/android.md, "Tailscale in this app").
 It says so with `inf:devices:phone-tailscale`, `{ inApp, privateNetwork }`, only to a first mate's computer that lists `phone-tailscale`, at each welcome and whenever it reads differently; only that paired phone may say it, and `DevicePairing` keeps it beside the phone's entry as `phoneTailscale` until this computer restarts or the phone is removed.
-A phone's row adds "Tailscale on iPhone" with no switch, since only the phone turns it on: "On Tailscale in Infinitary.", the Tailscale app's line, or "Not on Tailscale.
-On another network, iPhone cannot reach this computer." then "Turn it on in Infinitary on iPhone, on the page for Mac mini in Settings." in `--warn`, naming the first mate's computer, whose row in either phone app's Settings opens the page that keeps the switch.
+A phone's row adds "Tailscale on iPhone" with no switch, since only the phone turns it on: "On Tailscale in HeyGM.", the Tailscale app's line, or "Not on Tailscale.
+On another network, iPhone cannot reach this computer." then "Turn it on in HeyGM on iPhone, on the page for Mac mini in Settings." in `--warn`, naming the first mate's computer, whose row in either phone app's Settings opens the page that keeps the switch.
 
 A computer sends whether it holds a private-network address as the second argument of `inf:work:tailscale` and `inf:view:tailscale`, `{ privateNetwork }`, only to a first mate's computer that lists `computer-private-network`, and looks again every 15 seconds (`src/core/tailscale/privateNetwork.ts`); `DeviceTailscaleHub` adds `privateNetwork: true` to that computer's `inf:devices:tailscale:devices` entry.
-A development or end-to-end run reads only its stand-in addresses (`INFINITARY_STAND_IN_ADDRESSES`), as the first mate's computer's own addresses do there.
+A development or end-to-end run reads only its stand-in addresses (`HEYGM_STAND_IN_ADDRESSES`), as the first mate's computer's own addresses do there.
 
 On the map each connection line keeps its contact shape and carries its words in a small box between the tiles: Connected, Connecting, Out of reach, Signing in, or No Tailscale.
 A line is `--warn` and reads "No Tailscale" when the link cannot use Tailscale, which is when either end is off or on another tailnet; while the first mate's computer is off every line turns `--warn` and its tile reads "No Tailscale".

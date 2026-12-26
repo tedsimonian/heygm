@@ -15,7 +15,7 @@ import { git, withWorktreeFiles } from "./git";
  * branch (`adoptTaskBranch`, docs/forge.md "A rebuild on a new branch").
  *
  * The repository says which task a branch belongs to with a per-branch git
- * setting, `branch.<name>.infinitaryTask=<task id>`, which git moves with a
+ * setting, `branch.<name>.heygmTask=<task id>`, which git moves with a
  * renamed branch and removes with a deleted one. A branch named
  * `fm/task-<id>` from before the mark existed is still the task's.
  */
@@ -24,7 +24,7 @@ import { git, withWorktreeFiles } from "./git";
 export const TASK_BRANCH_PREFIX = "fm/task-";
 
 /** The per-branch git setting that names the task a branch belongs to. */
-const MARK = "infinitaryTask";
+const MARK = "heygmTask";
 
 /**
  * The branch a working copy is made on when no name reaches it: a computer
@@ -87,7 +87,7 @@ function gitRefusal(name: string): string | undefined {
 }
 
 /**
- * Filing checks Git syntax and reserves `fm/task-` names, `infinitary-batch`
+ * Filing checks Git syntax and reserves `fm/task-` names, `heygm-batch`
  * and its descendants. Ownership and collisions need the destination at start.
  */
 export function branchNameRefusal(name: string): string | undefined {

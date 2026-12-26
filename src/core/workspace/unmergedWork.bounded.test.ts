@@ -105,7 +105,7 @@ async function commitFile(
  * three commits past `main`; with the home's clone of it.
  */
 async function project() {
-  const root = scratchDir("infinitary-taken-in-");
+  const root = scratchDir("heygm-taken-in-");
   const origin = join(root, "origin.git");
   await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
   const seed = join(root, "seed");
@@ -246,10 +246,10 @@ describe("#1600: a working copy's unmerged commits are those it made, never thos
   it.concurrent("holds at the home", { timeout: HOME_BUDGET }, async () => {
     await inLanes(async (lane, index) => {
       const { home } = await project();
-      const fresh = new WorkspaceService(appPathsFor(scratchDir("infinitary-taken-in-fresh-")), {
+      const fresh = new WorkspaceService(appPathsFor(scratchDir("heygm-taken-in-fresh-")), {
         pool: false,
       });
-      const pooled = new WorkspaceService(appPathsFor(scratchDir("infinitary-taken-in-pool-")));
+      const pooled = new WorkspaceService(appPathsFor(scratchDir("heygm-taken-in-pool-")));
       let n = 0;
       for (const c of lane) {
         const task = `h${index}-${++n}`;
@@ -272,8 +272,8 @@ describe("#1600: a working copy's unmerged commits are those it made, never thos
   it.concurrent("holds on a computer that runs work", { timeout: THERE_BUDGET }, async () => {
     await inLanes(async (lane, index) => {
       const { origin, home } = await project();
-      const freshDir = scratchDir("infinitary-taken-in-there-fresh-");
-      const pooledDir = scratchDir("infinitary-taken-in-there-pool-");
+      const freshDir = scratchDir("heygm-taken-in-there-fresh-");
+      const pooledDir = scratchDir("heygm-taken-in-there-pool-");
       const there = {
         fresh: { dataDir: freshDir, copies: new WorkingCopies(freshDir, { pool: false }) },
         pooled: { dataDir: pooledDir, copies: new WorkingCopies(pooledDir) },

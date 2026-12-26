@@ -4,15 +4,15 @@ import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import type { SecretUseFailure } from "@shared/secretUseFailure";
 
 /**
- * How much of a failed run's error output Infinitary reads to work out its
+ * How much of a failed run's error output HeyGM reads to work out its
  * reason (docs/secrets.md, "Why a run failed"): the last 64 KB, where a
  * program's final error is.
  */
 export const FAILURE_TAIL_BYTES = 64 * 1024;
 
 /**
- * The first lines Infinitary's own task command launchers print when the
- * shell they run in has no channel to its task (each `infinitary-<tool>-axi`
+ * The first lines HeyGM's own task command launchers print when the
+ * shell they run in has no channel to its task (each `heygm-<tool>-axi`
  * in `resources/axi-bin`, and on Windows its `.cmd` file, which prints the
  * Git Bash line), each followed by the line `code: NO_CHANNEL`. A
  * protected run never has that channel, so a script inside it that calls one
@@ -20,7 +20,7 @@ export const FAILURE_TAIL_BYTES = 64 * 1024;
  */
 // i18n-exempt: the launcher's own lines, matched in a run's output, never shown
 export const NO_CHANNEL_LEADS = [
-  "error: this shell has no channel to an Infinitary task, so ",
+  "error: this shell has no channel to an HeyGM task, so ",
   "error: this shell has no Git Bash configured, so ",
 ] as const;
 // i18n-exempt: the launcher's own line, matched in a run's output, never shown
@@ -40,7 +40,7 @@ export function startCode(error: unknown): StartCode {
 /**
  * What a run's own private folder holds, by the paths the run was started
  * with: the folders its program and interpreter were copied into, and each
- * file argument's read-only copy. All are Infinitary's own random paths.
+ * file argument's read-only copy. All are HeyGM's own random paths.
  */
 export type RunCopies = {
   /** `inputs/program` and `inputs/interpreter` under the run's folder, for those that ran from a copy. */

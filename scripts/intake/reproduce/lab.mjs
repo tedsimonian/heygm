@@ -12,7 +12,7 @@ import { parseArgs } from "node:util";
 import { apiHeaders, gitHubReader } from "../shadow/github.mjs";
 import { newestArtifact } from "../shadow/newest-artifact.mjs";
 
-export const LAB = "infinitary-labs/reproduce-lab";
+export const LAB = "tedsimonian/reproduce-lab";
 export const LAB_WORKFLOW = "reproduce.yml";
 
 /**

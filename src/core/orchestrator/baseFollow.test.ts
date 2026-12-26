@@ -52,7 +52,7 @@ function commit(repo: string, file: string, text: string, subject: string): stri
  * `newer` at `replayed`.
  */
 function chain() {
-  const repo = scratchDir("infinitary-base-follow-");
+  const repo = scratchDir("heygm-base-follow-");
   run(repo, "init", "--initial-branch=main");
   run(repo, "config", "user.name", "Ada Crew");
   run(repo, "config", "user.email", "ada@example.com");
@@ -169,7 +169,7 @@ describe("following the part under it", () => {
       commit: batch,
     };
     const open = {
-      branch: "infinitary-batch/3fa9c1d2",
+      branch: "heygm-batch/3fa9c1d2",
       head: batch,
       base: run(facts.repo, "rev-parse", "main"),
       members: [member],
@@ -263,7 +263,7 @@ describe("following the part under it", () => {
 // moved onto by itself, which sat on a practice version, then rebuilt on the default branch.
 describe("a repair of a change approved on another task's version no record names", () => {
   function moved() {
-    const repo = scratchDir("infinitary-moved-onto-");
+    const repo = scratchDir("heygm-moved-onto-");
     run(repo, "init", "--initial-branch=main");
     run(repo, "config", "user.name", "Ada Crew");
     run(repo, "config", "user.email", "ada@example.com");

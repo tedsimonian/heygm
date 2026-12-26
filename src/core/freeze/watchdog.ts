@@ -35,7 +35,7 @@ const ARMING_WAIT_MS = 2_000;
 /**
  * Whether this build runs the recorder: an alpha build, and nothing else
  * (the captain's answer on INF-2061, "activate it only in alpha builds"). A
- * run that sets INFINITARY_FREEZE_RECORDER=1 turns it on too, for an
+ * run that sets HEYGM_FREEZE_RECORDER=1 turns it on too, for an
  * end-to-end journey that reads the record of an unpackaged build.
  */
 export function isFreezeRecorderEnabled(build: {
@@ -147,7 +147,7 @@ function readCallPath() {
   }
   return { frames, at: process.hrtime.bigint().toString() };
 }
-const READ_CALL_PATH = "(" + readCallPath.toString() + ")()\n//# sourceURL=infinitary-freeze-capture";
+const READ_CALL_PATH = "(" + readCallPath.toString() + ")()\n//# sourceURL=heygm-freeze-capture";
 
 let record = null;
 // The threads that write the records (./recordWriter.ts) and read the system

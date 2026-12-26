@@ -41,7 +41,7 @@ export const TICK_PERIOD_MS = 60_000;
 
 /**
  * The period a run of the app ticks at: `TICK_PERIOD_MS`, or a shorter one
- * a development or end-to-end run names in `INFINITARY_TICK_PERIOD_MS`. A
+ * a development or end-to-end run names in `HEYGM_TICK_PERIOD_MS`. A
  * packaged build always ticks at the design's period, and a value that is
  * not a whole number of milliseconds from 1 to `TICK_PERIOD_MS` is ignored.
  */

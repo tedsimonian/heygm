@@ -37,7 +37,7 @@ export type HomeUsageFacts = {
   /** Hands the usage report every broadcast event (`EventSeam.attachUsageReport`). */
   hearEvents(hear: (event: FmEvent) => void): void;
   /**
-   * Where Infinitary's own usage report goes (docs/usage-report.md), from
+   * Where HeyGM's own usage report goes (docs/usage-report.md), from
    * their sources: a company's Claude Code setup, a connection the person
    * adds. With none, nothing is sent or kept. Asked on every heard event,
    * so it answers from what its sources already hold.
@@ -78,7 +78,7 @@ export type HomeUsage = {
    * the request, for the usage report alone.
    */
   recordUsage(input: Omit<UsageInput, "at"> & { sessionId?: string }): void;
-  /** Infinitary's own usage report; stopped once, with the app. */
+  /** HeyGM's own usage report; stopped once, with the app. */
   usageReporter: UsageReporter;
 };
 

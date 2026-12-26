@@ -216,7 +216,7 @@ export async function checkPluginTree(
     /** A panel inside a runbook, whose runbook names its author and version. */
     inRunbook?: boolean;
     /**
-     * A panel from a repository's own `.infinitary` folder, whose repository
+     * A panel from a repository's own `.heygm` folder, whose repository
      * and commit name its maker and version (docs/project-files.md, "Panels").
      */
     inProject?: boolean;

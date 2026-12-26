@@ -20,7 +20,7 @@ import { formatDateTime } from "@shared/i18n/format";
 import { INBOX_WORDS, type IntegrationDoorView } from "@shared/integrations";
 import { AXI_KEY_HEADER } from "../../axi/protocol";
 import type { IntegrationBinding, IntegrationEventItem, IntegrationEventSpec } from "../binding";
-import { INFINITARY_COMMAND } from "../commandWords";
+import { HEYGM_COMMAND } from "../commandWords";
 
 /**
  * The inbox (docs/integrations.md, "The inbox"; INF-1214, direction A): a
@@ -29,10 +29,10 @@ import { INFINITARY_COMMAND } from "../commandWords";
  * listens to, so the first mate wakes on it as evidence from outside, never
  * an instruction.
  *
- * Since `infinitary-axi` (INF-1894) the inbox is that command's switch and
- * its notes: a program drops an event with `infinitary-axi note`, which
+ * Since `heygm-axi` (INF-1894) the inbox is that command's switch and
+ * its notes: a program drops an event with `heygm-axi note`, which
  * enters through the connection's local door like every other verb
- * (docs/axi-commands.md, "Infinitary from your terminal"), and the inbox
+ * (docs/axi-commands.md, "HeyGM from your terminal"), and the inbox
  * answers it through `door`.
  *
  * Its folder, `userData/integrations/inbox/` (0700), holds the mark that it
@@ -42,7 +42,7 @@ import { INFINITARY_COMMAND } from "../commandWords";
  * mate turn handled the rule's delivery that carried it. A line's `seq` is
  * its place in the log: a look reads events after a cursor of it, and a
  * receipts read lists lines after one. Once something ran the command's
- * old name, `infinitary-inbox-axi`, it also holds when that last happened
+ * old name, `heygm-inbox-axi`, it also holds when that last happened
  * and from which folder (`old-name.json`, 0600), which Settings shows,
  * and each folder whose run raised the warning note (`old-name-warned.json`).
  *
@@ -56,7 +56,7 @@ export const INBOX_EVENT: IntegrationEventSpec = {
   name: "event_arrived",
   label: "An event arrives",
   description:
-    "Each event a program on this computer drops into the inbox with infinitary-axi note; the summary is where it came from, when the program named it, and its words.",
+    "Each event a program on this computer drops into the inbox with heygm-axi note; the summary is where it came from, when the program named it, and its words.",
   every: 1,
   atOnce: true,
 };
@@ -136,8 +136,8 @@ export function oldNameWarning(run: { at: number; cwd: string }): OldNameWarning
     title: words.title,
     meta: FIRSTMATE_CARD_META,
     body: [
-      `<p>${words.ran(mono("infinitary-inbox-axi"), escapeHtml(when), mono(run.cwd))}</p>`,
-      `<p>${words.change(mono(INFINITARY_COMMAND))}</p>`,
+      `<p>${words.ran(mono("heygm-inbox-axi"), escapeHtml(when), mono(run.cwd))}</p>`,
+      `<p>${words.change(mono(HEYGM_COMMAND))}</p>`,
     ].join("\n"),
     actions: [{ id: "got-it", label: words.gotIt, variant: "primary", default: true }],
   };
@@ -148,7 +148,7 @@ export type InboxOptions = {
   dir: string;
   /** The app's data folder, whose local door the command enters through. */
   dataDir: string;
-  /** The launcher's `infinitary-axi` name in the app's `axi-bin` folder. */
+  /** The launcher's `heygm-axi` name in the app's `axi-bin` folder. */
   command: string;
   /**
    * The data folder the launcher reads when nothing names one: the
@@ -166,17 +166,17 @@ export type InboxOptions = {
 };
 
 /**
- * The data folder the launcher reads when `INFINITARY_DATA` names none: the
- * release's own, `~/Library/Application Support/infinitary` on a Mac and
- * `$XDG_CONFIG_HOME/infinitary` (or `~/.config`) on Linux, as
- * `resources/axi-bin/infinitary-axi` writes it.
+ * The data folder the launcher reads when `HEYGM_DATA` names none: the
+ * release's own, `~/Library/Application Support/heygm` on a Mac and
+ * `$XDG_CONFIG_HOME/heygm` (or `~/.config`) on Linux, as
+ * `resources/axi-bin/heygm-axi` writes it.
  */
 export function launcherDataDir(platform: string, home: string, xdgConfigHome?: string): string {
   const appData =
     platform === "darwin"
       ? join(home, "Library", "Application Support")
       : xdgConfigHome?.trim() || join(home, ".config");
-  return join(appData, "infinitary");
+  return join(appData, "heygm");
 }
 
 /** A path as a POSIX shell reads it inside single quotes. */
@@ -217,7 +217,7 @@ export class Inbox {
 
   /**
    * The old name's warning (docs/integrations.md, "The inbox"): a run of
-   * `infinitary-inbox-axi` the inbox recorded raises a card that the next
+   * `heygm-inbox-axi` the inbox recorded raises a card that the next
    * version removes that name, once per folder it ran from. Bound once the
    * cards exist; a run recorded by an earlier version is looked at now. A
    * raise that throws keeps the folder unwarned, so the next run or start
@@ -288,14 +288,14 @@ export class Inbox {
   /** What Settings shows: the line to copy, and the link a click can make. */
   doorView(): IntegrationDoorView {
     const { command, dataDir, defaultDataDir, linkDir, installedDir } = this.options;
-    const named = dataDir === defaultDataDir ? "" : `INFINITARY_DATA=${quoted(dataDir)} `;
+    const named = dataDir === defaultDataDir ? "" : `HEYGM_DATA=${quoted(dataDir)} `;
     const line = `${named}${quoted(command)}`;
     const oldName = this.oldName();
     const seen = { command, line, ...(oldName ? { oldName } : {}) };
-    const installed = installedDir ? join(installedDir, INFINITARY_COMMAND) : undefined;
+    const installed = installedDir ? join(installedDir, HEYGM_COMMAND) : undefined;
     if (installed && this.leadsHere(installed))
       return { ...seen, link: { state: "linked", path: installed } };
-    const path = join(linkDir, INFINITARY_COMMAND);
+    const path = join(linkDir, HEYGM_COMMAND);
     if (this.leadsHere(path)) return { ...seen, link: { state: "linked", path } };
     if (this.exists(path)) return { ...seen, link: { state: "taken", path } };
     return {
@@ -309,9 +309,7 @@ export class Inbox {
     const view = this.doorView();
     if (view.link.state === "linked") return;
     if (view.link.state === "taken")
-      throw new Error(
-        `${view.link.path} is already something else, so Infinitary left it as it is.`,
-      );
+      throw new Error(`${view.link.path} is already something else, so HeyGM left it as it is.`);
     if (view.link.state === "unwritable")
       throw new Error(
         `${this.options.linkDir} cannot be written to without an administrator, so use the full path.`,
@@ -347,7 +345,7 @@ export class Inbox {
       check: async () => {},
       remove: () => this.delete(),
       call: async () => ({
-        text: `The inbox has no actions: an event arrives through ${INFINITARY_COMMAND} note, and a rule listens to it.`,
+        text: `The inbox has no actions: an event arrives through ${HEYGM_COMMAND} note, and a rule listens to it.`,
         refused: "invalid",
       }),
       look: async (_id, _event, cursor) => this.look(cursor),
@@ -376,7 +374,7 @@ export class Inbox {
 
   private note(input: { text: string; requestId?: string; source?: string }): InboxReceipt {
     if (!this.on)
-      throw new Error(`${INFINITARY_COMMAND} is off: turn it on in Settings → Integrations.`);
+      throw new Error(`${HEYGM_COMMAND} is off: turn it on in Settings → Integrations.`);
     const text = input.text.trim();
     if (!text) throw new Error("An event needs words.");
     for (const [name, value] of [
@@ -411,7 +409,7 @@ export class Inbox {
 
   private receipts(after: number): { receipts: InboxReceiptLine[]; cursor: number; more: boolean } {
     if (!this.on)
-      throw new Error(`${INFINITARY_COMMAND} is off: turn it on in Settings → Integrations.`);
+      throw new Error(`${HEYGM_COMMAND} is off: turn it on in Settings → Integrations.`);
     const lines = this.lines();
     const events = new Map(
       lines.flatMap((line) => (line.type === "event" ? [[line.id, line] as const] : [])),

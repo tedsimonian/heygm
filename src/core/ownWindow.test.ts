@@ -121,7 +121,7 @@ describe("this computer's window, as a first mate a command started asks it", ()
       const { own, sent } = firstMate();
       own.here(connection(["message-picture-sets"]).viewer);
       await expect(own.capturePanel(panel)).rejects.toThrow(
-        "Infinitary's window on this computer is older than its first mate and cannot photograph a panel; quit Infinitary and open it again",
+        "HeyGM's window on this computer is older than its first mate and cannot photograph a panel; quit HeyGM and open it again",
       );
       expect(sent).toEqual([]);
     });
@@ -158,7 +158,7 @@ describe("this computer's window, as a first mate a command started asks it", ()
           () => (settled = true),
         );
         const ended = expect(asked).rejects.toThrow(
-          "Infinitary's window on this computer gave no answer within 30 seconds",
+          "HeyGM's window on this computer gave no answer within 30 seconds",
         );
         await vi.advanceTimersByTimeAsync(PANEL_CAPTURE_ANSWER_MS - 1);
         expect(settled).toBe(false);
@@ -187,8 +187,8 @@ describe("this computer's window, as a first mate a command started asks it", ()
   // Secrets backup's and restore's pickers are the window's to show, and only paths come back.
   describe("a Secrets recovery's file pickers", () => {
     const chosen = {
-      archive: "/home/sam/Documents/Secrets.infinitary-recovery",
-      key: "/media/sam/USB/Secrets.infinitary-recovery-key",
+      archive: "/home/sam/Documents/Secrets.heygm-recovery",
+      key: "/media/sam/USB/Secrets.heygm-recovery-key",
     };
 
     it("finds no window when none is open, and asks nobody", async () => {

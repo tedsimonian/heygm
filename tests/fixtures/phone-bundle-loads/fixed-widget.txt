@@ -1,4 +1,4 @@
-Infinitary.app/PlugIns/InfinitaryWidget.appex/InfinitaryWidget:
+HeyGM.app/PlugIns/HeyGMWidget.appex/HeyGMWidget:
 Load command 15
           cmd LC_LOAD_DYLIB
       cmdsize 48

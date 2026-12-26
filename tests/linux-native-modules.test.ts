@@ -104,7 +104,7 @@ describe("the Linux packages' native modules", () => {
       const matcher = new FileMatcher(
         "/app",
         "/dest",
-        (pattern) => expandMacro(pattern, chip, { productName: "infinitary" }),
+        (pattern) => expandMacro(pattern, chip, { productName: "heygm" }),
         ["**/*", ...config.linux.files.filter((pattern) => pattern.startsWith("!"))],
       );
       const filter = matcher.createFilter();

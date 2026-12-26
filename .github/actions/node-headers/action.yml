@@ -15,5 +15,5 @@ runs:
           test -f "$node_root/include/node/node.h"
           test -f "$node_root/include/node/common.gypi"
           test -f "$node_root/include/node/config.gypi"
-          printf 'INFINITARY_NODE_HEADERS=%s\n' "$node_root" >> "$GITHUB_ENV"
+          printf 'HEYGM_NODE_HEADERS=%s\n' "$node_root" >> "$GITHUB_ENV"
         fi

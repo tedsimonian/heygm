@@ -70,14 +70,14 @@ async function send(page: Page, text: string): Promise<void> {
 }
 
 async function cardTask(page: Page, title: string): Promise<string> {
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.heygm.cards.list());
   const taskId = cards.find((card) => card.title === title)?.taskId;
   if (!taskId) throw new Error(`No task card titled "${title}"`);
   return taskId;
 }
 
 test("a crewmate opens its change in another project the app manages, and the completion card merges it there", async () => {
-  const userDataDir = scratchDir("infinitary-other-project-");
+  const userDataDir = scratchDir("heygm-other-project-");
   const own = gitProject(userDataDir, OWN_PROJECT);
   const other = gitProject(userDataDir, OTHER_PROJECT);
   // The crewmate pushed its work to the other project under a branch of its own.
@@ -128,7 +128,7 @@ test("a crewmate opens its change in another project the app manages, and the co
     // The change opened in the other project, from the branch pushed there.
     expect(github.requests()).toContain("POST /repos/octo/dotfiles/pulls");
     expect(github.requests()).not.toContain(`POST /repos/octo/${OWN_PROJECT}/pulls`);
-    expect(other.head(`refs/infinitary/opened/${taskId}`)).toBe(otherHead);
+    expect(other.head(`refs/heygm/opened/${taskId}`)).toBe(otherHead);
     // Its checks were read there.
     expect(github.requests().some((line) => line.startsWith("GET /repos/octo/dotfiles/"))).toBe(
       true,
@@ -151,7 +151,7 @@ test("a crewmate opens its change in another project the app manages, and the co
       .toEqual([{ number: 100, sha: otherHead }]);
     expect(github.mergeRequests()).toEqual(["PUT /repos/octo/dotfiles/pulls/100/merge-async"]);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId), {
+      .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), taskId), {
         timeout: 20_000,
       })
       .toMatchObject({ status: "done", closedReason: "merged" });

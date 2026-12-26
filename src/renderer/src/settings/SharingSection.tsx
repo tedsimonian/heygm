@@ -172,9 +172,7 @@ export function SharingSectionView({
           <Button
             variant="secondary"
             size="sm"
-            onClick={() =>
-              void window.infinitary.app.openExternal(PRIVACY_POLICY_PAGE).catch(() => {})
-            }
+            onClick={() => void window.heygm.app.openExternal(PRIVACY_POLICY_PAGE).catch(() => {})}
           >
             {m.settingsSharingPrivacyPolicy()}
           </Button>
@@ -549,7 +547,7 @@ export function SharingSection() {
   useEffect(() => {
     if (!viewerOpen || !view) return;
     let cancelled = false;
-    void window.infinitary.settings.sharingPreview().then((next) => {
+    void window.heygm.settings.sharingPreview().then((next) => {
       if (!cancelled) setPreview(next);
     });
     return () => {
@@ -562,7 +560,7 @@ export function SharingSection() {
   useEffect(() => {
     if (!viewerOpen || !preview || !awaitingKey) return;
     for (const channel of awaitingKey.split(",") as SharingChannel[]) {
-      void window.infinitary.settings.markSharingViewed(channel);
+      void window.heygm.settings.markSharingViewed(channel);
     }
   }, [viewerOpen, preview, awaitingKey]);
 
@@ -577,7 +575,7 @@ export function SharingSection() {
       termsOpen={termsOpen}
       onSwitch={(channel, enabled) => {
         setChanged(channel);
-        void save.save(() => window.infinitary.settings.setSharing(channel, enabled));
+        void save.save(() => window.heygm.settings.setSharing(channel, enabled));
       }}
       onViewer={setViewerOpen}
       onTerms={setTermsOpen}
@@ -593,12 +591,12 @@ export function SharingSection() {
  * and supplies its own recovery hint because it lives outside Settings.
  */
 export function useSharingSave(recoveryHint?: string) {
-  const save = useSettingSave(() => window.infinitary.settings.getSharing(), recoveryHint);
+  const save = useSettingSave(() => window.heygm.settings.getSharing(), recoveryHint);
   const waits = useShellStore((s) => waitsForUpdate(s.thisMac));
   useEffect(() => {
     if (!waits) void save.refresh();
     try {
-      return window.infinitary.settings.onSharing(save.apply);
+      return window.heygm.settings.onSharing(save.apply);
     } catch {
       return undefined;
     }
@@ -671,7 +669,7 @@ export function SharingAsk() {
       error={save.error}
       saving={save.saving}
       onAnswer={(answer) => {
-        void save.save(() => window.infinitary.settings.answerSharingAsk(answer));
+        void save.save(() => window.heygm.settings.answerSharingAsk(answer));
       }}
     />
   );

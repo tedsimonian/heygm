@@ -13,10 +13,10 @@
  */
 
 /** What root's steps say, on their way out, when they could not remove what they made or were given. */
-export const STAGE_KEPT_LINE = "infinitary:kept";
+export const STAGE_KEPT_LINE = "heygm:kept";
 
 /** What the install says when it could not turn on linger, on a line of its own. */
-export const LINGER_OFF_LINE = "infinitary:linger=off";
+export const LINGER_OFF_LINE = "heygm:linger=off";
 
 /** What the install exits with when root's own copy did not match its SHA-256. */
 export const ROOT_INSTALL_MISMATCH = 65;
@@ -40,10 +40,10 @@ export function rootInstallScript(options: { work: boolean }): string {
     'src="$1"',
     'sum="$2"',
     'kind="${3:-deb}"',
-    'd="$(mktemp -d /tmp/infinitary-install-XXXXXX)"',
+    'd="$(mktemp -d /tmp/heygm-install-XXXXXX)"',
     `trap 'rm -rf "$d" || printf "%s\\n" ${STAGE_KEPT_LINE}' EXIT`,
     "trap 'exit 1' HUP INT TERM",
-    'pkg="$d/infinitary.$kind"',
+    'pkg="$d/heygm.$kind"',
     'cp -- "$src" "$pkg"',
     // The file's mode is set before the folder opens, whatever the umask, and
     // the folder opens only once its copy matched: the source could name a

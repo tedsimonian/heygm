@@ -1290,7 +1290,7 @@ describe("review F4/F5 recovery report bounds", () => {
       8,
     );
   it("bounds durable recovery fields and counts, retaining the complete details through existing overflow", () => {
-    initOverflowDir(scratchDir("infinitary-recovery-overflow-"));
+    initOverflowDir(scratchDir("heygm-recovery-overflow-"));
     const { tasks, db } = setup();
     seedTask(tasks, { id: "recovery", title: "Recover the blocked branch", status: "idle" });
     const workWait = {
@@ -1336,7 +1336,7 @@ describe("review F4/F5 recovery report bounds", () => {
   });
 
   it("keeps long wait identity stable and distinguishes a changed tail after clipping", () => {
-    initOverflowDir(scratchDir("infinitary-wait-overflow-"));
+    initOverflowDir(scratchDir("heygm-wait-overflow-"));
     const { tasks, db } = setup();
     seedTask(tasks, { id: "recovery", title: "Check takeover ownership", status: "idle" });
     const workWait = {

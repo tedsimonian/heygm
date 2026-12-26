@@ -96,7 +96,7 @@ describe("a project's saved batch record", () => {
   });
 
   it("follows a record another connection saved", () => {
-    const dir = scratchDir("infinitary-batch-connections-");
+    const dir = scratchDir("heygm-batch-connections-");
     writeFileSync(join(dir, "firstmate.db"), kept(freshDatabase()).serialize());
     const here = withProject(kept(openDatabase(dir)));
     here.recordBatch("meter", lineOf("first"));

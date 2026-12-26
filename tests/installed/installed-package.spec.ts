@@ -30,7 +30,7 @@ test.afterAll(async () => {
 });
 
 function project(): string {
-  const dir = scratchDir("infinitary-installed-repo-");
+  const dir = scratchDir("heygm-installed-repo-");
   const git = (...args: string[]) => execFileSync("git", ["-C", dir, ...args]);
   git("init", "--initial-branch=main");
   git("config", "user.name", "Test");
@@ -46,10 +46,10 @@ test("the installed package opens sandboxed, reports its version and runs a crew
   const { page } = launched;
 
   await test.step("it opens on Linux with Chromium's sandbox on", async () => {
-    const health = await page.evaluate(() => window.infinitary.app.healthcheck());
+    const health = await page.evaluate(() => window.heygm.app.healthcheck());
     expect(health.ok).toBe(true);
     expect(health.platform).toBe("linux");
-    const expected = process.env.INFINITARY_INSTALLED_VERSION?.trim();
+    const expected = process.env.HEYGM_INSTALLED_VERSION?.trim();
     if (expected) expect(health.version).toBe(expected);
     const processes = appProcesses(launched.process.pid as number);
     const table = JSON.stringify(processes, null, 1);
@@ -68,7 +68,7 @@ test("the installed package opens sandboxed, reports its version and runs a crew
 
   await test.step("the package carries a fresh-confirmation policy, not a retained approval", async () => {
     // INF-1109: check the installed payload, not source text; this is not a live human-confirmation proof.
-    const policy = process.env.INFINITARY_INSTALLED_SECRET_POLICY;
+    const policy = process.env.HEYGM_INSTALLED_SECRET_POLICY;
     if (!policy) {
       // An AppImage cannot install system policy or silently substitute another authorization method.
       expect(process.env.APPIMAGE_EXTRACT_AND_RUN).toBe("1");
@@ -99,7 +99,7 @@ test("the installed package opens sandboxed, reports its version and runs a crew
       error: null,
       actions: [{ id: POLKIT_ACTION, any: "no", inactive: "no", active: "auth_self" }],
     });
-    const evidence = process.env.INFINITARY_INSTALLED_EVIDENCE;
+    const evidence = process.env.HEYGM_INSTALLED_EVIDENCE;
     if (evidence) {
       mkdirSync(evidence, { recursive: true });
       writeFileSync(join(evidence, "secrets-policy.json"), JSON.stringify(parsed, null, 2));
@@ -108,7 +108,7 @@ test("the installed package opens sandboxed, reports its version and runs a crew
 
   // INF-3042: Nix must resolve libsecret from the packaged native module,
   // not merely place the library in the executable's runpath. No service call.
-  const nativeModule = process.env.INFINITARY_INSTALLED_SECRET_MODULE;
+  const nativeModule = process.env.HEYGM_INSTALLED_SECRET_MODULE;
   if (nativeModule) {
     await test.step("the installed native module resolves the secret library", async () => {
       const environment = readFileSync(`/proc/${launched.process.pid}/environ`, "utf8");
@@ -123,7 +123,7 @@ test("the installed package opens sandboxed, reports its version and runs a crew
         /\/nix\/store\/[^\s]+\/libc\.so\.6(?=\n|$)/,
       )?.[0];
       expect(appLibc).toBeTruthy();
-      const nativeNode = process.env.INFINITARY_INSTALLED_SECRET_NODE;
+      const nativeNode = process.env.HEYGM_INSTALLED_SECRET_NODE;
       if (!nativeNode)
         throw new Error("The installed native-module check needs its Nix Node runtime.");
       const loaded = execFileSync(
@@ -157,7 +157,7 @@ test("the installed package opens sandboxed, reports its version and runs a crew
         invoked: false,
         libc: appLibc,
       });
-      const evidence = process.env.INFINITARY_INSTALLED_EVIDENCE;
+      const evidence = process.env.HEYGM_INSTALLED_EVIDENCE;
       if (evidence)
         writeFileSync(
           join(evidence, "native-secret-library.json"),
@@ -168,7 +168,7 @@ test("the installed package opens sandboxed, reports its version and runs a crew
 
   await test.step("a crewmate takes a task on a project and reports", async () => {
     const repo = project();
-    await page.evaluate((path) => window.infinitary.repos.setup({ kind: "adopt", path }), repo);
+    await page.evaluate((path) => window.heygm.repos.setup({ kind: "adopt", path }), repo);
     const title = `tidy the readme in ${basename(repo)}`;
     const input = promptInput(page);
     await input.click();
@@ -180,8 +180,7 @@ test("the installed package opens sandboxed, reports its version and runs a crew
     // branch its record names.
     const id = await page.evaluate(
       async (wanted) =>
-        (await window.infinitary.tasks.board()).tasks.find((task) => task.title === wanted)?.id ??
-        "",
+        (await window.heygm.tasks.board()).tasks.find((task) => task.title === wanted)?.id ?? "",
       title,
     );
     const branch = await taskBranch(page, id);
@@ -191,7 +190,7 @@ test("the installed package opens sandboxed, reports its version and runs a crew
     await expect(
       reportLine(page, key).filter({ hasText: reportSummary(MOCK_COMPLETION_TEXT) }),
     ).toBeVisible({ timeout: 60_000 });
-    const evidence = process.env.INFINITARY_INSTALLED_EVIDENCE;
+    const evidence = process.env.HEYGM_INSTALLED_EVIDENCE;
     if (evidence) {
       mkdirSync(evidence, { recursive: true });
       await page.screenshot({ path: join(evidence, "crew-turn.png"), animations: "disabled" });

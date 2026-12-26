@@ -23,9 +23,9 @@ const allowed = policy.rules.flatMap((rule) =>
   rule.type === "restrict_action_events" ? rule.parameters.allowed_events : [],
 );
 
-const workflowDir = fileURLToPath(new URL("../.github/workflows/", import.meta.url));
+const workflowDir = fileURLToPath(new URL("../.github/upstream-workflows/", import.meta.url));
 const triggers = (file: string) =>
-  Object.keys(loadYamlFile(`.github/workflows/${file}`).on as Record<string, unknown>);
+  Object.keys(loadYamlFile(`.github/upstream-workflows/${file}`).on as Record<string, unknown>);
 const workflows = readdirSync(workflowDir).filter((file) => file.endsWith(".yml"));
 
 describe("the pull request event policy", () => {
@@ -38,7 +38,7 @@ describe("the pull request event policy", () => {
   it("targets every workflow that starts on pull_request_target, and no other", () => {
     const fromMain = workflows
       .filter((file) => triggers(file).includes("pull_request_target"))
-      .map((file) => `.github/workflows/${file}`);
+      .map((file) => `.github/upstream-workflows/${file}`);
     expect(fromMain.length).toBeGreaterThan(0);
     expect(targeted.toSorted()).toEqual(fromMain.toSorted());
   });

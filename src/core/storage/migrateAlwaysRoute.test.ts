@@ -17,7 +17,7 @@ const pins = [
 it.each([false, true])(
   "upgrades routing=%s without activating dormant pins or moving committed work",
   (enabled) => {
-    const folder = scratchDir("infinitary-model-choice-");
+    const folder = scratchDir("heygm-model-choice-");
     const before = openDatabase(folder, MIGRATIONS.indexOf(migrateAlwaysRoute));
     try {
       before

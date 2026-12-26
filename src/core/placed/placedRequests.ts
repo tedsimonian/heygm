@@ -112,7 +112,7 @@ export class PlacedRequests {
     }
     // An audit event is never kept in the call ledger: each one would cost
     // two synced appends and a lasting line. A repeat reaches the collector
-    // again under the same `infinitary.audit.id`, by which a collector can
+    // again under the same `heygm.audit.id`, by which a collector can
     // drop it (docs/audit-stream.md).
     if (channel === "inf:work:browser-event") {
       const { event } = request as InvokeRequest<"inf:work:browser-event">[0];

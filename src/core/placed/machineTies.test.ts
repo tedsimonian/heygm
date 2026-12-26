@@ -47,20 +47,20 @@ n->0x1c0cf2c1d6f6a7e3
  * Fixture: SCR-910's reading of INF-1361's two Apple container machines, and
  * the stop INF-1361 registered when it started the container service.
  */
-const PROOF_VM = [`${CONTAINERS}/infinitary-systemd-proof/rootfs.ext4`];
+const PROOF_VM = [`${CONTAINERS}/heygm-systemd-proof/rootfs.ext4`];
 const BUILDER_VM = [`${CONTAINERS}/buildkit/rootfs.ext4`];
 const INF_1361: TaskTies = {
   taskId: "018aeb98",
   key: "INF-1361",
-  prefixes: [`${HOME}/Library/Application Support/infinitary/worktrees/018aeb98`],
+  prefixes: [`${HOME}/Library/Application Support/heygm/worktrees/018aeb98`],
   stops: [
-    "container stop infinitary-systemd-proof; container rm infinitary-systemd-proof; container system stop",
+    "container stop heygm-systemd-proof; container rm heygm-systemd-proof; container system stop",
   ],
 };
 const INF_3844: TaskTies = {
   taskId: "4d1c2b7a",
   key: "INF-3844",
-  prefixes: [`${HOME}/Library/Application Support/infinitary/worktrees/4d1c2b7a`],
+  prefixes: [`${HOME}/Library/Application Support/heygm/worktrees/4d1c2b7a`],
   stops: [],
 };
 
@@ -74,7 +74,7 @@ describe("a machine program's open files", () => {
   });
 
   it("names a machine by its runtime's folder of machines", () => {
-    expect(machineNames(PROOF_VM[0] ?? "")).toEqual(["infinitary-systemd-proof"]);
+    expect(machineNames(PROOF_VM[0] ?? "")).toEqual(["heygm-systemd-proof"]);
     expect(machineNames(`${HOME}/.tart/vms/runner-up-mini-vm1/disk.img`)).toEqual([
       "runner-up-mini-vm1",
     ]);
@@ -136,12 +136,12 @@ describe("the task a machine counts as", () => {
   });
 
   it("never counts a stop that names a longer machine's name as naming this one", () => {
-    const other: TaskTies = { ...INF_3844, stops: ["container stop infinitary-systemd-proof-2"] };
+    const other: TaskTies = { ...INF_3844, stops: ["container stop heygm-systemd-proof-2"] };
     expect(tieMachine(PROOF_VM, [other])).toEqual({ status: "none" });
   });
 
   it("keeps a machine two tasks tie shared, counted as no task's", () => {
-    const both: TaskTies = { ...INF_3844, stops: ["container stop infinitary-systemd-proof"] };
+    const both: TaskTies = { ...INF_3844, stops: ["container stop heygm-systemd-proof"] };
     expect(tieMachine(PROOF_VM, [INF_1361, both])).toEqual({
       status: "shared",
       taskIds: ["018aeb98", "4d1c2b7a"],
@@ -245,8 +245,8 @@ describe("bounded check: the folder lookup ties what testing every folder tied",
 });
 
 describe("a machine's files tie the tasks whose folders hold them", () => {
-  const WORK = "/Users/me/Library/Application Support/infinitary/worktrees";
-  const CREW = "/Users/me/Library/Application Support/infinitary/crewmates";
+  const WORK = "/Users/me/Library/Application Support/heygm/worktrees";
+  const CREW = "/Users/me/Library/Application Support/heygm/crewmates";
   const task = (taskId: string, ...prefixes: string[]): TaskTies => ({
     taskId,
     prefixes,
@@ -288,12 +288,12 @@ describe("a machine's files tie the tasks whose folders hold them", () => {
 
   it("ties Windows spellings without case, by backslash only", () => {
     const pc = [
-      task("task-1", "C:\\Users\\Me\\AppData\\Roaming\\infinitary\\worktrees\\task-1"),
-      task("task-10", "C:\\Users\\Me\\AppData\\Roaming\\infinitary\\worktrees\\task-10"),
+      task("task-1", "C:\\Users\\Me\\AppData\\Roaming\\heygm\\worktrees\\task-1"),
+      task("task-10", "C:\\Users\\Me\\AppData\\Roaming\\heygm\\worktrees\\task-10"),
     ];
     const machines = new Map([
-      [7, ["c:\\users\\me\\appdata\\roaming\\INFINITARY\\worktrees\\TASK-10\\disk.vhdx"]],
-      [8, ["C:/Users/Me/AppData/Roaming/infinitary/worktrees/task-1/disk.vhdx"]],
+      [7, ["c:\\users\\me\\appdata\\roaming\\HEYGM\\worktrees\\TASK-10\\disk.vhdx"]],
+      [8, ["C:/Users/Me/AppData/Roaming/heygm/worktrees/task-1/disk.vhdx"]],
     ]);
     expect(tiedMachines(machines, pc, [], "\\")).toEqual([
       { pid: 7, kind: "machine", taskIds: ["task-10"] },
@@ -304,7 +304,7 @@ describe("a machine's files tie the tasks whose folders hold them", () => {
 /**
  * The memory reading: a machine program outside every task's tree, reading
  * none of its folders, counts toward the task whose registered stop names it,
- * written the way `infinitary-stops-axi add` writes it.
+ * written the way `heygm-stops-axi add` writes it.
  */
 describe("a memory reading counts a task's machine as that task's", () => {
   let dir: string | undefined;
@@ -396,7 +396,7 @@ describe("a memory reading counts a task's machine as that task's", () => {
 
   it("counts the proof machine as INF-1361's and leaves the builder unclaimed", async () => {
     const processes = await read([
-      "container stop infinitary-systemd-proof; container rm infinitary-systemd-proof; container system stop",
+      "container stop heygm-systemd-proof; container rm heygm-systemd-proof; container system stop",
     ]);
     expect(processes.tasks).toEqual([
       expect.objectContaining({
@@ -413,7 +413,7 @@ describe("a memory reading counts a task's machine as that task's", () => {
   // as memory runs out, so a recent reading's owners answer it (INF-17884's review).
   it("gives the proof machine INF-1361's key and the builder none, listing no programs again after a reading", async () => {
     const { sampler, listings } = await sampling([
-      "container stop infinitary-systemd-proof; container rm infinitary-systemd-proof; container system stop",
+      "container stop heygm-systemd-proof; container rm heygm-systemd-proof; container system stop",
     ]);
     expect(await sampler.programTasks()).toEqual(new Map([[70624, "INF-1361"]]));
     const listed = listings();

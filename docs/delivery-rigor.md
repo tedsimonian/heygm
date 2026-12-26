@@ -158,7 +158,7 @@ The order is fixed and short (captain rulings, 2026-09-19); the first rule that 
    A standing direction of theirs counts as that ask, cited with `update_task`'s `direction`, including one that names a risk radar reading (INF-11293, the captain's answer "Yes, both ways: a low reading may also drop Careful to Default").
    Such a direction raises or lowers care only once the work is built and its crewmate declares the reading: the crewmate reads its directions against that reading before its first push or review request and reports a match with `needs_firstmate`, naming the direction and the matching dimensions, and the first mate edits the care citing it ("Directions that read the risk radar" below).
 2. **The repository's own rigor.**
-   The `rigor` its own applied `.infinitary/settings.json` sets comes first (`docs/project-files.md`, "Settings"); while it does, Settings and `app_change project-settings` refuse a rigor edit, naming the file.
+   The `rigor` its own applied `.heygm/settings.json` sets comes first (`docs/project-files.md`, "Settings"); while it does, Settings and `app_change project-settings` refuse a rigor edit, naming the file.
    Where the file sets none, `repos.rigor` (migration 36) applies, set by talking - `app_change project-settings` with `changes.rigor: quick|standard|reviewed`, on the user's words alone, and `default` to hand the repository back to this derivation.
    Null is "derive".
 3. **Standard.**
@@ -343,11 +343,11 @@ iPad and Android cards carry the same chip.
 
 On github.com,
 `check_change` pull also reads the description,
-and `readPipelineAttestation` beside `pipelineAttestationSection` keeps only Infinitary's own Careful record,
+and `readPipelineAttestation` beside `pipelineAttestationSection` keeps only HeyGM's own Careful record,
 read as the project check `scripts/careful-review-check.mjs` reads it:
 the signature line,
 then the first record,
-naming producer `infinitary`,
+naming producer `heygm`,
 a 40-character head,
 review,
 test and document completed,
@@ -748,9 +748,9 @@ Stopping decisions belong to the agents' guidance, while consent and version ide
 
 **The repository's rigor is a posture.**
 `app_change project-settings` writes `rigor` beside `delivery` and `autonomy` (`configure_repo` is retired); Settings → Projects writes the same row.
-The project-settings feed line (`repo_configured` in `src/shared/feed.ts`) names the care (`RIGOR_WORDS`: Quick, Default, Careful) only when the repository declares one, from its own `.infinitary/settings.json` or the column, and says nothing when the host derives it.
+The project-settings feed line (`repo_configured` in `src/shared/feed.ts`) names the care (`RIGOR_WORDS`: Quick, Default, Careful) only when the repository declares one, from its own `.heygm/settings.json` or the column, and says nothing when the host derives it.
 The context block does the same: `rigor` is on a repo only when the repository declares one, from its file or the column (`firstmateContext`'s `repos`).
-`rigorFor` reads the repository's rigor as `repoRigor` (rule 2 above): the rigor its own `.infinitary/settings.json` applied, else the column, as `RepoRegistry` lays the file over the row.
+`rigorFor` reads the repository's rigor as `repoRigor` (rule 2 above): the rigor its own `.heygm/settings.json` applied, else the column, as `RepoRegistry` lays the file over the row.
 `setup_repo` is retired; `project-setup` puts up the setup card, where the captain may set a new project's care before it is added (`docs/fleet.md` "Asking the first mate to add a project").
 The personal workspace takes no policy at all - its registry refuses the whole patch with one message - because it is a workspace KIND (`repos.kind: personal`, migration 37) rather than a posture.
 

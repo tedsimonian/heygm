@@ -31,7 +31,7 @@ test.beforeAll(async () => {
   launched = await launchApp({
     withMockProvider: true,
     scenarios: [cardLibraries],
-    env: { INFINITARY_DEVICE_NAME: "MacBook Pro" },
+    env: { HEYGM_DEVICE_NAME: "MacBook Pro" },
   });
   const { page } = launched;
   const input = promptInput(page);
@@ -79,17 +79,15 @@ test("WebAssembly is refused in a card that names no engine, and in a panel", as
 test("a window on another computer offers Retry while the home cannot hand the library over, then runs it", async () => {
   // A second app starts here and joins the first.
   test.setTimeout(120_000);
-  const invite = await launched.page.evaluate(() =>
-    window.infinitary.devices.invite({ kind: "mac" }),
-  );
-  const air = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Air" } });
+  const invite = await launched.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
+  const air = await launchApp({ env: { HEYGM_DEVICE_NAME: "MacBook Air" } });
   try {
     const { page } = air;
     // Taken away before the window joins, since it may prepare a card's page before showing it.
     const giveBack = withholdCardLibraries(launched.userDataDir);
     // Joining starts the window over as the other computer's, so the call is not awaited in it.
     await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",

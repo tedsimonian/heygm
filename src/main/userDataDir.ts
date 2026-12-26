@@ -15,7 +15,7 @@ import {
  * single-instance lock or any path helper reads userData.
  */
 export type UserDataChoice =
-  /** `INFINITARY_USER_DATA_DIR` on an unpackaged run: e2e and throwaway dev state. */
+  /** `HEYGM_USER_DATA_DIR` on an unpackaged run: e2e and throwaway dev state. */
   | { kind: "isolated"; dir: string }
   /**
    * Chromium's `--user-data-dir` already set userData (the release launch
@@ -49,8 +49,8 @@ export function chooseUserDataDir(input: UserDataInput): UserDataChoice {
 
 /**
  * Whose data folders this run opens: this build's own identity's
- * (`OWN_IDENTITY`, `@shared/codeNames`). A development run may stand in Infinitary's with
- * `INFINITARY_FOLDER_SPELLING=inf`, so it opens `infinitary` and first moves
+ * (`OWN_IDENTITY`, `@shared/codeNames`). A development run may stand in HeyGM's with
+ * `HEYGM_FOLDER_SPELLING=inf`, so it opens `heygm` and first moves
  * `firstmate-3000` into it: the one-time move, rehearsed on a throwaway
  * home (docs/saved-data-compatibility.md, "The one-time move"). A packaged
  * app ignores it.
@@ -85,9 +85,9 @@ export function runFlavor(input: {
 
 /**
  * Whether something isolates a run from source from the person's own
- * folders: its data folder named (`INFINITARY_USER_DATA_DIR`, Chromium's
+ * folders: its data folder named (`HEYGM_USER_DATA_DIR`, Chromium's
  * `--user-data-dir`, or a folder a test handed the window) or its work folder
- * named (`INFINITARY_HELPER_DATA_DIR`). Every name a run derives from its
+ * named (`HEYGM_HELPER_DATA_DIR`). Every name a run derives from its
  * flavor - its folders, its background and run labels, its standby lock, the
  * folder it looks for on another computer - reads `runFlavor` with this.
  */
@@ -106,7 +106,7 @@ export function sourceRunIsolated(input: {
 
 /**
  * Whether the window stays hidden: on a test's isolated folder, and on a development run that asks
- * (`INFINITARY_HIDE_WINDOW=1`), as an e2e run from source with no isolated folder does (captain
+ * (`HEYGM_HIDE_WINDOW=1`), as an e2e run from source with no isolated folder does (captain
  * directive: e2e runs are windowless). A packaged app always shows it.
  */
 export function windowStaysHidden(input: {

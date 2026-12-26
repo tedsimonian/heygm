@@ -66,15 +66,13 @@ describe("the Claude crewmate's coding session", () => {
       {
         ...baseSpec,
         configDir: "/home/person/.claude",
-        configDirOf: (accountId) => `/home/person/.claude-infinitary-${accountId}`,
+        configDirOf: (accountId) => `/home/person/.claude-heygm-${accountId}`,
       },
       factory,
     );
     await session.prompt("go");
     // The helper binds the session to account acct_claude.
-    expect(harness().options.env?.CLAUDE_CONFIG_DIR).toBe(
-      "/home/person/.claude-infinitary-acct_claude",
-    );
+    expect(harness().options.env?.CLAUDE_CONFIG_DIR).toBe("/home/person/.claude-heygm-acct_claude");
   });
 
   it("hands the client its account's own login folder, its coding set, and nothing ambient", async () => {
@@ -86,7 +84,7 @@ describe("the Claude crewmate's coding session", () => {
     const options = harness().options;
 
     expect(options.env?.CLAUDE_CONFIG_DIR).toBe(baseSpec.configDir);
-    expect(options.env?.CLAUDE_CODE_ENTRYPOINT).toBe("infinitary");
+    expect(options.env?.CLAUDE_CODE_ENTRYPOINT).toBe("heygm");
     expect(options.env?.ANTHROPIC_API_KEY).toBeUndefined();
     expect(options.env?.CLAUDE_CODE_OAUTH_TOKEN).toBeUndefined();
     // No proxy anywhere in the path: nothing redirects the client's traffic.
@@ -216,12 +214,12 @@ describe("the Claude crewmate's coding session", () => {
       codingSpec({
         binding: { backend: "claude", accountId: "acct_claude" },
         cwd: baseSpec.cwd,
-        shell: { env: { INFINITARY_AXI_KEY: "/channel/task-1.key" }, path: ["/app/axi-bin"] },
+        shell: { env: { HEYGM_AXI_KEY: "/channel/task-1.key" }, path: ["/app/axi-bin"] },
       }),
     );
     await session.prompt("go");
     const env = harness().options.env;
-    expect(env?.INFINITARY_AXI_KEY).toBe("/channel/task-1.key");
+    expect(env?.HEYGM_AXI_KEY).toBe("/channel/task-1.key");
     expect(env?.PATH?.split(":")[0]).toBe("/app/axi-bin");
     session.dispose();
   });
@@ -231,7 +229,7 @@ describe("the Claude crewmate's coding session", () => {
     // refused too (docs/axi-commands.md, "Never the crew's"): the app's own
     // command folder holds the program the client runs each command through.
     const binDir = resolve(__dirname, "../../../resources/axi-bin");
-    const shell = { env: { INFINITARY_AXI_KEY: "/channel/task-1.key" }, path: [binDir] };
+    const shell = { env: { HEYGM_AXI_KEY: "/channel/task-1.key" }, path: [binDir] };
     const opened = async (env: NodeJS.ProcessEnv) => {
       const { factory, harness } = scriptedQuery({
         onInput: answering(() => [result({ cost: 0.01, input: 10, output: 2 })]),
@@ -305,7 +303,7 @@ describe("the Claude crewmate's coding session", () => {
   });
 
   it("resumes a session the client has recorded", async () => {
-    const configDir = scratchDir("infinitary-claude-coding-");
+    const configDir = scratchDir("heygm-claude-coding-");
     const recorded = "0b7e3a52-5f1c-4c7e-9d3a-2f6b8e1c4a90";
     const project = join(configDir, "projects", encodeClaudeProjectDir(baseSpec.cwd));
     mkdirSync(project, { recursive: true });
@@ -479,7 +477,7 @@ describe("the Claude crewmate's coding session", () => {
     });
 
     it("resumes on the model the client swapped out, never the one it swapped in", async () => {
-      const configDir = scratchDir("infinitary-claude-coding-");
+      const configDir = scratchDir("heygm-claude-coding-");
       const project = join(configDir, "projects", encodeClaudeProjectDir(baseSpec.cwd));
       mkdirSync(project, { recursive: true });
       const swapped = "0b7e3a52-5f1c-4c7e-9d3a-2f6b8e1c4a90";
@@ -617,7 +615,7 @@ describe("the Claude crewmate's coding session", () => {
   it("speaks its own tools by their bare names", async () => {
     const { factory } = scriptedQuery({
       onInput: answering(() => [
-        says.toolCall("call-1", "mcp__infinitary__note_progress"),
+        says.toolCall("call-1", "mcp__heygm__note_progress"),
         says.toolResult("call-1"),
         result({ cost: 0.01, input: 10, output: 2 }),
       ]),
@@ -1080,7 +1078,7 @@ describe("the Claude crewmate's coding session", () => {
     // The vault account is bookkeeping: whichever Claude account binds a
     // crewmate, the client runs on the machine's default login, never an
     // account dir of the app's.
-    const store = scratchDir("infinitary-claude-default-");
+    const store = scratchDir("heygm-claude-default-");
     const factory = scriptedClaudeFactory({
       configDir: store,
       query: scriptedQuery({
@@ -1154,7 +1152,7 @@ describe("the Claude crewmate's coding session", () => {
     if (server?.type !== "sdk") throw new Error("expected the in-process server");
     const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
     await server.instance.connect(serverTransport);
-    const client = new Client({ name: "infinitary-test", version: "0" });
+    const client = new Client({ name: "heygm-test", version: "0" });
     await client.connect(clientTransport);
     try {
       const { tools } = await client.listTools();

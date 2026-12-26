@@ -73,7 +73,7 @@ test("two Google accounts each sign in, call Google and sign out on their own ro
   const stand = google;
   launched = await launchSecrets({
     withMockProvider: true,
-    env: { ...SHORT_TICK, INFINITARY_GOOGLE_URL: stand.base },
+    env: { ...SHORT_TICK, HEYGM_GOOGLE_URL: stand.base },
   });
   const { app, page } = launched;
   await app.evaluate(({ shell }) => {
@@ -84,7 +84,7 @@ test("two Google accounts each sign in, call Google and sign out on their own ro
   });
   const opened = () =>
     app.evaluate(() => (globalThis as { googleOpened?: string[] }).googleOpened ?? []);
-  const view = () => page.evaluate(() => window.infinitary.integrations.list());
+  const view = () => page.evaluate(() => window.heygm.integrations.list());
   const googleRows = async () =>
     (await view()).integrations
       .filter((row) => row.kind === "google")
@@ -155,10 +155,10 @@ test("two Google accounts each sign in, call Google and sign out on their own ro
 
   await test.step("each row calls Google as its own account with its own client", async () => {
     let from = stand.calls().length;
-    await page.evaluate((id) => window.infinitary.integrations.check(id), "google");
+    await page.evaluate((id) => window.heygm.integrations.check(id), "google");
     expect(callersSince(from)).toEqual([`${STAND_IN_ACCOUNT} ${OWN_CLIENT_ID}`]);
     from = stand.calls().length;
-    await page.evaluate((id) => window.infinitary.integrations.check(id), second);
+    await page.evaluate((id) => window.heygm.integrations.check(id), second);
     expect(callersSince(from)).toEqual([`${SECOND_ACCOUNT} ${SECOND_CLIENT_ID}`]);
   });
 
@@ -184,14 +184,14 @@ test("two Google accounts each sign in, call Google and sign out on their own ro
     // Google is told to forget the removed account's sign-in alone.
     expect(stand.revoked.length).toBe(revokes + 1);
     const from = stand.calls().length;
-    await page.evaluate((id) => window.infinitary.integrations.check(id), "google");
+    await page.evaluate((id) => window.heygm.integrations.check(id), "google");
     expect(callersSince(from)).toEqual([`${STAND_IN_ACCOUNT} ${OWN_CLIENT_ID}`]);
     expect((await view()).integrations.find((each) => each.id === "google")?.health).toBe("ok");
   });
   await test.step("signing in again on a row as another account keeps the row and offers to add it", async () => {
     stand.revokeElsewhere();
     const row = tab.locator('[data-integration-row="google"]');
-    await page.evaluate((id) => window.infinitary.integrations.check(id), "google");
+    await page.evaluate((id) => window.heygm.integrations.check(id), "google");
     await expect(row).toHaveAttribute("data-integration-state", "needs_reauth");
     await pressKey(
       row.getByRole("button", { name: m.settingsIntegrationsSignInAgain(), exact: true }),

@@ -118,7 +118,7 @@ export const PHONE_AUTOMATION_RULE = "Morning summary";
 
 /**
  * INF-3830 piece 2's phone part: the computer's side of the Panels journey
- * (ios/Infinitary/InfinitaryUITests/PhoneJourney+Panels.swift). The real core
+ * (ios/HeyGM/HeyGMUITests/PhoneJourney+Panels.swift). The real core
  * serves its panels, files and library to the phone; these put the fixture
  * panel in the captain's workspace and take it away, write its data and its
  * note card's from the computer, end its background work, change a library

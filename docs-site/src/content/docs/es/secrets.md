@@ -21,7 +21,7 @@ Cuando tu primer oficial vive en una Mac, la línea debajo de la lista dice all�
 En una computadora que lo controla, la línea nombra esa Mac en su lugar, como «Se guardan en Mac mini, donde vive tu primer oficial. Tu tripulación los usa pero nunca los ve».
 En Linux y Windows, dice que tu tripulación solo los usa con tu aprobación, pero que cualquier programa que ejecutes puede alcanzarlos mientras el almacén de secretos de tu sistema esté desbloqueado.
 
-En Linux sin pantalla o después de arrancar con el llavero bloqueado, Infinitary usa el TPM del ordenador si está disponible una vez que desbloqueas el llavero.
+En Linux sin pantalla o después de arrancar con el llavero bloqueado, HeyGM usa el TPM del ordenador si está disponible una vez que desbloqueas el llavero.
 Si el ordenador usa el TPM sin un almacén de secretos, no guarda una copia en el llavero.
 El TPM abre Secretos al arrancar.
 Desde entonces, los programas que se ejecutan con tu cuenta pueden leerlos.
@@ -55,15 +55,15 @@ Olvidar lo quita de la computadora donde vive tu primer oficial, pero no desacti
 ### Cuando un tripulante necesita uno que no has guardado {#when-a-crewmate-needs-one-you-have-not-kept}
 
 Un tripulante que necesita un secreto que no has guardado lo pide por su nombre, nunca por su valor.
-Infinitary pone entonces su propia tarjeta, como «¿Añadir Despliegue del sitio web a Secretos?», con el motivo del tripulante en sus propias palabras.
+HeyGM pone entonces su propia tarjeta, como «¿Añadir Despliegue del sitio web a Secretos?», con el motivo del tripulante en sus propias palabras.
 Cuando tienes que crear o encontrar el secreto tú mismo, la tarjeta también muestra **Cómo conseguirlo**: los pasos, nombres o lugares que el tripulante preparó para este caso, y una línea que dice quién los escribió.
 Revisa cada dirección que muestra antes de iniciar sesión ahí.
 
-Escribe o pega cada valor en el campo oculto que Infinitary dibuja en la tarjeta, y luego elige **Guardar secreto**.
+Escribe o pega cada valor en el campo oculto que HeyGM dibuja en la tarjeta, y luego elige **Guardar secreto**.
 **No guardar** no guarda nada.
 El tripulante recibe el nombre del secreto, nunca su valor, y cada uso sigue preguntándote.
 
-Escribe un secreto solo en un campo que dibuje Infinitary, nunca en el campo de respuesta de una tarjeta ni en tu cuadro de mensaje.
+Escribe un secreto solo en un campo que dibuje HeyGM, nunca en el campo de respuesta de una tarjeta ni en tu cuadro de mensaje.
 
 ## Copiar un valor {#copy-a-value}
 
@@ -76,7 +76,7 @@ En una Mac y en Windows, no viaja a tus otros dispositivos.
 En Linux, una herramienta de historial del portapapeles podría conservarlo de todos modos, y la fila lo dice.
 
 La fila dice entonces «Copiado. Sale del portapapeles a las» y una hora, 90 segundos después de la copia.
-Infinitary lo borra entonces, o cuando eliges **Borrar ahora**, o cuando sales de Infinitary.
+HeyGM lo borra entonces, o cuando eliges **Borrar ahora**, o cuando sales de HeyGM.
 Si desde entonces copiaste otra cosa, deja tu portapapeles como está.
 
 En la computadora del primer oficial, la fila del secreto y el [Historial de uso](#use-history-and-backups) muestran **Copiado por ti**. En una Mac o una PC con Windows vinculada, la fila muestra cuándo autorizaste la copia y el historial indica qué computadora la autorizó, no si el valor llegó a su portapapeles.
@@ -87,24 +87,24 @@ Pídele uno, y te trae una tarjeta, como «Abrir Despliegue del sitio web en Sec
 
 ## Permitir un uso {#allow-a-use}
 
-Cuando un tripulante quiere usar un secreto, Infinitary pone una tarjeta, como «¿Dar la clave de App Store Connect a python3?», con la tarea que lo pidió encima del título.
+Cuando un tripulante quiere usar un secreto, HeyGM pone una tarjeta, como «¿Dar la clave de App Store Connect a python3?», con la tarea que lo pidió encima del título.
 La tarjeta dice exactamente qué lo recibiría:
 
 - **Secreto**: cada secreto, y el nombre con el que lo recibe el programa.
 - **Ejecuta**: el comando exacto.
 - **Motivo del tripulante**: el motivo del tripulante, con sus propias palabras.
 
-**Todo lo que se comprobó** enumera lo que Infinitary comprobó sobre el programa, y lo que no pudo comprobar.
+**Todo lo que se comprobó** enumera lo que HeyGM comprobó sobre el programa, y lo que no pudo comprobar.
 Luego elige:
 
 - **Solo esta vez** da el secreto solo a esta ejecución.
 - **Permitir para esta tarea** lo da a esta ejecución, y deja que cualquier programa de esa tarea vuelva a usar los mismos secretos hasta que la tarea se cierre, con cualquier argumento o script.
-  Se mantiene aunque Infinitary se reinicie, hasta que la tarea se cierra, reemplazas el secreto o pulsas **Terminar acceso** en la fila del secreto en Configuración → Secretos.
+  Se mantiene aunque HeyGM se reinicie, hasta que la tarea se cierra, reemplazas el secreto o pulsas **Terminar acceso** en la fila del secreto en Configuración → Secretos.
   Solo se ofrece para la tarea de un tripulante, y nunca para un secreto configurado para preguntar cada vez.
   También puedes elegirlo en un teléfono, Mac o PC con Windows que aprueba usos de secretos, para que una serie de ejecuciones de una tarea te pregunte una sola vez.
   Cuando el programa se ejecuta en otra computadora que ejecuta trabajo, cubre solo las ejecuciones de esa tarea en esa computadora, y la línea junto al botón nombra la computadora.
 - **Permitir siempre** lo da a esta ejecución y pone cada secreto de la tarjeta en [Siempre permitida](#always-allowed): cualquier programa, cualquier tarea, cualquiera de tus computadoras, hasta que lo desactives en Configuración.
-  Solo se ofrece en Infinitary en la computadora donde vive tu primer oficial.
+  Solo se ofrece en HeyGM en la computadora donde vive tu primer oficial.
 - **Ahora no** lo rechaza, y la próxima ejecución vuelve a preguntar.
 
 Una línea encima de los botones dice hasta dónde llega cada uno.
@@ -116,9 +116,9 @@ Cuando el motivo del tripulante nombra una prueba, como probar una llamada de vo
 Permitir nunca aprueba nada más, como desplegar o enviar algo.
 El tripulante se entera de cuándo empieza su programa, para seguir trabajando, y de si la ejecución terminó, nunca de lo que imprimió.
 Una petición te espera mientras su tarea siga abierta, así que puedes responderla horas después.
-Si mientras tanto cambió algo que usaría, como el programa o el secreto, Infinitary no ejecuta nada y el tripulante vuelve a preguntar.
+Si mientras tanto cambió algo que usaría, como el programa o el secreto, HeyGM no ejecuta nada y el tripulante vuelve a preguntar.
 Un tripulante que vuelve a pedir el mismo programa con los mismos secretos actualiza su ejecución en espera en lugar de añadir otra.
-Si Infinitary se cierra mientras una petición espera o su programa se ejecuta, el tripulante se entera de cómo terminó cuando Infinitary vuelve a abrirse.
+Si HeyGM se cierra mientras una petición espera o su programa se ejecuta, el tripulante se entera de cómo terminó cuando HeyGM vuelve a abrirse.
 
 Mientras una petición espera, Configuración → Secretos la muestra arriba, con **Revisar la petición** para abrir su tarjeta.
 
@@ -130,14 +130,14 @@ Una sola confirmación permite cada ejecución marcada, cada una exactamente com
 **Permitir para cada tarea** y **Permitir siempre** aparecen solo cuando todas las ejecuciones de la tarjeta podrían tenerlos.
 **Permitir siempre** pone en Siempre permitida cada secreto que nombran las ejecuciones marcadas.
 Una ejecución que pide mientras la tarjeta está a la vista se suma a ella, y pulsar la tarjeta tal como estaba antes no hace nada, así que vuelve a leerla y elige.
-Una petición que Infinitary hace para sí mismo, no para un tripulante, conserva una tarjeta propia.
+Una petición que HeyGM hace para sí mismo, no para un tripulante, conserva una tarjeta propia.
 Un teléfono, una Mac o una PC con Windows que aprueba por la computadora donde vive tu primer oficial permite todas las ejecuciones marcadas con una pulsación y una confirmación en ella, como Face ID, Touch ID o Windows Hello, para esta vez o para cada tarea.
-Uno con una versión anterior de Infinitary permite una ejecución marcada por cada pulsación.
+Uno con una versión anterior de HeyGM permite una ejecución marcada por cada pulsación.
 
 ### Cuando una conexión necesita uno {#when-a-connection-needs-one}
 
 Un servidor MCP que ejecuta un programa puede necesitar una clave que ya guardas en Secretos.
-Pide a tu primer oficial que se la dé: Infinitary muestra una tarjeta con el secreto, la conexión, su programa y la variable en la que llega la clave.
+Pide a tu primer oficial que se la dé: HeyGM muestra una tarjeta con el secreto, la conexión, su programa y la variable en la que llega la clave.
 **Permitir** te pide confirmar una vez, y desde entonces la conexión recibe la clave en cada inicio sin más preguntas.
 Lo que tenías allí en Permitir siempre se mantiene, y puedes añadir un servidor nuevo con la misma pulsación.
 Si el programa no se inicia con la clave, nada cambia.
@@ -146,7 +146,7 @@ La conexión guarda su propia copia: **Reemplazar** la actualiza también allí,
 ## Decisiones guardadas {#saved-decisions}
 
 Abre **Acceso, historial y recuperación** debajo de la lista de secretos, y luego **Decisiones guardadas**.
-Cada decisión que guardaste con **Permitir siempre** en una versión anterior de Infinitary aparece como una frase, y sigue cubriendo solo esa ejecución exacta.
+Cada decisión que guardaste con **Permitir siempre** en una versión anterior de HeyGM aparece como una frase, y sigue cubriendo solo esa ejecución exacta.
 **Permitir siempre** ya no guarda decisiones nuevas: pone los secretos en [Siempre permitida](#always-allowed).
 Aquí puedes **Quitar** una: tu computadora te pide confirmar, y la tripulación vuelve a preguntarte antes de su próximo uso.
 
@@ -167,14 +167,14 @@ Siempre permitida es tu sí a que la tripulación use el secreto y a lo que gast
 **Historial de uso** marca cada uso así con «Permitido por tu configuración».
 **Copiar valor** sigue pidiéndote confirmar cada vez.
 Reemplazar el secreto mantiene la opción, y olvidarlo la quita.
-Tu organización puede desactivar Siempre permitida; entonces cada secreto vuelve a preguntar, y la opción regresa cuando se levanta la política ([Administrar Infinitary en tu organización](/es/manage-in-your-organization/)).
+Tu organización puede desactivar Siempre permitida; entonces cada secreto vuelve a preguntar, y la opción regresa cuando se levanta la política ([Administrar HeyGM en tu organización](/es/manage-in-your-organization/)).
 
 ## Aprobar desde tu teléfono {#approve-from-your-phone}
 
 Puedes permitir un uso desde tu iPhone o iPad mientras estás lejos de tu computadora.
 
 1. En Configuración → **Dispositivos**, activa **Aprueba usos de secretos** en la fila de tu teléfono.
-2. Abre Infinitary en el teléfono, que entonces muestra su código.
+2. Abre HeyGM en el teléfono, que entonces muestra su código.
 3. Elige **Comparar códigos**, y comprueba que el código de la tarjeta de tu computadora coincide con el de la Configuración del teléfono → **Este teléfono** → **Aprobaciones de Secretos**.
 4. Elige **Confirmar y permitir** en tu computadora, que te pide confirmar.
 
@@ -196,17 +196,17 @@ Si guardas secretos en otra herramienta, como Automic Vault, un archivo .env o e
 3. El tripulante pone una tarjeta, como «¿Traer 3 secretos de Automic Vault?», que nombra el comando que ejecuta o el archivo que lee, y por qué.
 4. Marca cada secreto que quieras guardar, y luego elige **Traer a Secretos**, o **No traer**.
 
-Infinitary ejecuta el comando o lee el archivo por sí mismo, y solo guarda lo que marcas.
+HeyGM ejecuta el comando o lee el archivo por sí mismo, y solo guarda lo que marcas.
 Para un archivo como un .env, **Leerlo** enumera primero los nombres que contiene.
 El tripulante recibe nombres, nunca un valor, y la copia de la otra herramienta se queda como está.
-Puedes elegirlos en la ventana de Infinitary de la computadora donde vive tu primer oficial, o en la tarjeta de tu iPhone o iPad.
+Puedes elegirlos en la ventana de HeyGM de la computadora donde vive tu primer oficial, o en la tarjeta de tu iPhone o iPad.
 Cuando el comando necesita una clave que guarda Secretos, como la clave de desbloqueo de tu bóveda, **Traer a Secretos** te pide confirmar donde lo eliges, como lo hace un permiso: un teléfono, un Mac o una PC con Windows necesita tener activado **Aprueba usos de secretos** primero.
 
 Si la herramienta está en otra de tus computadoras que hacen trabajo, nombra esa computadora en tu petición, y un tripulante que trabaja allí trae los secretos desde ella.
 La tarjeta sigue apareciendo en la computadora donde vive tu primer oficial, con una línea **En la computadora** que nombra la computadora donde se ejecuta el comando.
 Cuando eliges **Traer a Secretos**, esa computadora ejecuta el comando y envía solo los secretos que marcaste, una vez, por la conexión entre tus computadoras.
 **Leerlo** envía una vez cada valor que contiene el archivo, para que la tarjeta pueda enumerar sus nombres, y Secretos sigue guardando solo lo que marcas.
-Cuando ese comando necesita una clave que guarda Secretos, lo confirmas de la misma manera, e Infinitary envía la clave a esa computadora solo para esa ejecución.
+Cuando ese comando necesita una clave que guarda Secretos, lo confirmas de la misma manera, e HeyGM envía la clave a esa computadora solo para esa ejecución.
 
 ## Traer una clave de un sitio web {#move-a-key-from-a-website}
 
@@ -216,18 +216,18 @@ Puede poner una tarjeta que trae la clave a Secretos, así que no copias nada.
 1. Lee la tarjeta: nombra el sitio, la página, las palabras junto a la clave, el nombre con que se guarda y por qué.
 2. Elige **Traer a Secretos**, o **No traer**.
 
-Cuando eliges, Infinitary vuelve a leer la clave de la página, y no guarda nada si la página cambió.
+Cuando eliges, HeyGM vuelve a leer la clave de la página, y no guarda nada si la página cambió.
 El tripulante recibe el nombre de la clave, nunca la clave.
 El texto escrito en una página, como un número de tarjeta, un código o una contraseña, nunca se trae así.
 Cuando un sitio solo da su clave con su propio botón Copiar o dentro de un cuadro de texto, el tripulante te pide en una tarjeta que la pegues en Secretos.
 
 ## Claves de tus integraciones {#keys-for-your-integrations}
 
-Cuando inicias sesión en Google, GitHub, GitLab, Bitbucket o en un servidor MCP, o agregas un servidor MCP con claves, en Configuración → **Integraciones**, Infinitary guarda esas claves en Secretos.
+Cuando inicias sesión en Google, GitHub, GitLab, Bitbucket o en un servidor MCP, o agregas un servidor MCP con claves, en Configuración → **Integraciones**, HeyGM guarda esas claves en Secretos.
 También guarda el secreto del cliente de Google que configuras ahí.
 Secretos las enumera con **Gestionar en Integraciones** en lugar de Reemplazar y Olvidar.
 La clave de un servidor también ofrece **Copiar valor**; la entrada de un inicio de sesión, no.
-Infinitary las usa sin preguntar, porque iniciar sesión, o agregar el servidor con sus claves, fue tu consentimiento.
+HeyGM las usa sin preguntar, porque iniciar sesión, o agregar el servidor con sus claves, fue tu consentimiento.
 Tu tripulación no puede verlas ni pedir usarlas.
 Cierra sesión, o quita el servidor, en Integraciones para olvidarlas.
 Consulta [Integraciones](/es/integrations/).
@@ -235,7 +235,7 @@ Consulta [Integraciones](/es/integrations/).
 ## Historial de uso y copias de seguridad {#use-history-and-backups}
 
 **Historial de uso** enumera cada uso: qué secretos, el motivo, el programa, cómo se permitió y cómo terminó, nunca un valor.
-Cuando la ejecución de un tripulante falla por un motivo que Infinitary puede identificar, como un archivo que necesita y que su copia dejó fuera, la fila también dice ese motivo, nunca la salida de la ejecución.
+Cuando la ejecución de un tripulante falla por un motivo que HeyGM puede identificar, como un archivo que necesita y que su copia dejó fuera, la fila también dice ese motivo, nunca la salida de la ejecución.
 Los usos que la app hace por su cuenta con una clave o un inicio de sesión que le diste, como **Búsqueda web** o un modelo de decisión, muestran sus diez más recientes uno por uno y cuentan los anteriores en una línea por día, con cómo terminaron.
 Se queda hasta que lo eliminas, con **Exportar historial** y **Eliminar historial**.
 
@@ -251,7 +251,7 @@ Allí, Secretos sigue guardando los inicios de sesión de **Integraciones**, per
 Un aviso arriba de la sección Secretos lo dice, y cómo cambiarlo, por ejemplo instalando el paquete .deb, .rpm o Arch.
 En una computadora Linux con el paquete .deb, .rpm o Arch que no tiene escritorio en su propia pantalla, o a la que llegas por un escritorio remoto o SSH, el aviso indica en su lugar configurar un dispositivo que apruebe usos de secretos, como se describe abajo.
 En una PC con Windows así, el aviso indica poner una contraseña en Configuración de Windows, en Cuentas → Opciones de inicio de sesión, donde también puedes configurar Windows Hello.
-Después de cada inicio de Infinitary, aparece cuando pulsas Aceptar en Seguridad de Windows sin escribir una contraseña.
+Después de cada inicio de HeyGM, aparece cuando pulsas Aceptar en Seguridad de Windows sin escribir una contraseña.
 **Agregar secreto** y **Traer de otra herramienta** quedan desactivados, y también **Aprueba usos de secretos** en Configuración → **Dispositivos** en esa computadora, **Quitar** en **Decisiones guardadas** y **Dejar de aprobar**.
 Un uso que cubre una decisión guardada, o cuyos secretos están todos en Siempre permitida, sigue ejecutándose.
 Si un teléfono, Mac o PC con Windows ya aprueba usos de secretos, la sección lo nombra, y también cada uso en espera: permite cada uso desde allí, una vez o para su tarea, y **Agregar secreto** y **Traer de otra herramienta** siguen activados.
@@ -276,17 +276,17 @@ Con KWallet o KeePassXC, desbloquea el almacén en la propia computadora con Lin
 La tarjeta desaparece de todas las ventanas en cuanto se abre Secretos.
 
 Si se cambia o borra el TPM, elige **Recuperar secretos** en la tarjeta o en Ajustes → Secretos e introduce tu contraseña de GNOME Keyring.
-Infinitary bloquea el llavero para comprobar tu contraseña.
+HeyGM bloquea el llavero para comprobar tu contraseña.
 Si es incorrecta, queda bloqueado.
 La recuperación conserva los valores, pero restablece los permisos guardados, «Siempre permitida» y los dispositivos de aprobación.
-Si olvidaste la contraseña, usas KWallet o KeePassXC o no tienes una copia útil, restaura una copia de seguridad o elige **Empezar de nuevo** en Ajustes → Secretos. La computadora debe confirmar tu identidad. Empezar de nuevo borra los valores. Si tu computadora usa un llavero, Infinitary guarda allí una nueva copia de recuperación. Si está bloqueado, la guarda la próxima vez que lea los secretos con el llavero desbloqueado.
+Si olvidaste la contraseña, usas KWallet o KeePassXC o no tienes una copia útil, restaura una copia de seguridad o elige **Empezar de nuevo** en Ajustes → Secretos. La computadora debe confirmar tu identidad. Empezar de nuevo borra los valores. Si tu computadora usa un llavero, HeyGM guarda allí una nueva copia de recuperación. Si está bloqueado, la guarda la próxima vez que lea los secretos con el llavero desbloqueado.
 
 Si el TPM abre los secretos pero el llavero impide reemplazarlos, pulsa **Desbloquear** y vuelve a intentarlo. Si falla el TPM de una computadora que ejecuta trabajo, vuelve a iniciar sesión ahí en el servicio que aloja tu código.
 
 Si el almacén de secretos de tu computadora está bloqueado, Secretos muestra **Almacenamiento bloqueado**, con **Desbloquear o volver a revisar**.
 Las peticiones siguen esperando hasta que se abra.
 
-Si Secretos no pudo confirmar si un guardado se conservó, se detiene hasta que reinicies Infinitary: Ajustes te pide reiniciar y no ofrece **Desbloquear o volver a revisar**, porque desbloquear no lo recupera.
+Si Secretos no pudo confirmar si un guardado se conservó, se detiene hasta que reinicies HeyGM: Ajustes te pide reiniciar y no ofrece **Desbloquear o volver a revisar**, porque desbloquear no lo recupera.
 Tras el reinicio, Secretos conserva el guardado solo si tu almacén de secretos lo aceptó.
 
 En Linux, si el almacén de secretos aún no tiene llavero, Secretos muestra **Sin llavero**, con **Configurar llavero**: tu sistema te pide, en el propio ordenador Linux, la contraseña del nuevo llavero; elige tu contraseña de inicio de sesión para que el llavero se abra cada vez que inicies sesión.
@@ -298,7 +298,7 @@ Si ese almacén es GNOME Keyring, abre **Configuración** y luego **Secretos** e
 La contraseña va una sola vez a la computadora sin pantalla y no se guarda en ningún sitio.
 Con otro almacén de secretos, Secretos dice que solo la propia pantalla de esa computadora lo abre.
 
-Si Infinitary ya no puede leer lo que guardó, Secretos muestra **Se necesita recuperación** y no permite ningún uso.
+Si HeyGM ya no puede leer lo que guardó, Secretos muestra **Se necesita recuperación** y no permite ningún uso.
 **Opciones de recuperación** abre **Copia de seguridad y restauración**, para restaurar desde una copia de seguridad.
 **Empezar de nuevo** borra tus secretos guardados, las decisiones guardadas, las aprobaciones de dispositivos y el acceso temporal, y no se puede deshacer.
 Puedes confirmar **Restaurar desde una copia de seguridad** o **Empezar de nuevo** en una Mac o una PC con Windows configurada para aprobar si tu primer oficial aún puede verificar su aprobación. Sin ese registro, debes confirmar en la computadora de tu primer oficial.

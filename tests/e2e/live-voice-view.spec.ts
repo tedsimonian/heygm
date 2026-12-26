@@ -60,11 +60,11 @@ const listen = (page: Page) =>
   page.evaluate(() => {
     const heard: CallLive[] = [];
     (window as unknown as Heard).callHeard = heard;
-    window.infinitary.voice.onCall((live) => heard.push(live));
+    window.heygm.voice.onCall((live) => heard.push(live));
   });
 const heard = (page: Page) => page.evaluate(() => (window as unknown as Heard).callHeard ?? []);
 const startCall = (page: Page) =>
-  page.evaluate(() => window.infinitary.voice.callStart({ cardId: "harbour" }));
+  page.evaluate(() => window.heygm.voice.callStart({ cardId: "harbour" }));
 const callButton = (page: Page) => page.getByRole("button", { name: m.uiCallStart() });
 const callRow = (page: Page) => page.locator("[data-call-row]");
 async function press(control: Locator): Promise<void> {
@@ -73,9 +73,9 @@ async function press(control: Locator): Promise<void> {
 }
 /** Joins `view` to `home`, as a link pasted in Devices does; joining starts the window over. */
 async function joinTo(view: Page, home: Page): Promise<void> {
-  const invite = await home.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+  const invite = await home.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
   await view.evaluate((link) => {
-    void window.infinitary.devices.join(link);
+    void window.heygm.devices.join(link);
   }, invite.link);
   await expect(contactOf(view)).toHaveAttribute("data-remote-control", "in-reach");
 }
@@ -98,14 +98,14 @@ test("another computer holds the same call with its own card, and loses it with 
   test.setTimeout(180_000);
   const voice = new VoiceStandIn();
   const url = await voice.start();
-  const proDir = scratchDir("infinitary-call-home-");
+  const proDir = scratchDir("heygm-call-home-");
   seedHome(proDir);
   const provider = await startMockProvider();
   const launchPro = () =>
     launchApp({
       userDataDir: proDir,
       reuseMockProvider: provider,
-      env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_LIVE_VOICE_GROK_URL: url },
+      env: { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_LIVE_VOICE_GROK_URL: url },
     });
   let pro = await launchPro();
   let air: LaunchedApp | undefined;
@@ -115,7 +115,7 @@ test("another computer holds the same call with its own card, and loses it with 
     air = await launchApp({
       useAppMediaPermissions: true,
       voiceTranscript: transcript,
-      env: { INFINITARY_DEVICE_NAME: "MacBook Air" },
+      env: { HEYGM_DEVICE_NAME: "MacBook Air" },
     });
     const view = air.page;
     const airApp = air.app;
@@ -136,16 +136,16 @@ test("another computer holds the same call with its own card, and loses it with 
       await expect(promptInput(view)).toHaveValue("");
       expect(voice.urls).toHaveLength(0);
       await view.evaluate(async () => {
-        const settings = window.infinitary.settings;
+        const settings = window.heygm.settings;
         await settings.setDictation({ ...(await settings.getDictation()), enabled: false });
       });
       // The call uses the fake device alone, not the worklet supplying speech for dictation.
       await view.reload();
       await expect(shownCard(view, CARDS.harbour)).toBeVisible();
       expect(await microphoneOpens(view)).toBe(false);
-      expect(
-        (await pro.page.evaluate(() => window.infinitary.settings.getDictation())).enabled,
-      ).toBe(true);
+      expect((await pro.page.evaluate(() => window.heygm.settings.getDictation())).enabled).toBe(
+        true,
+      );
     });
     await listen(pro.page);
     await listen(view);
@@ -276,7 +276,7 @@ test("another computer holds the same call with its own card, and loses it with 
  */
 test("a first mate's computer on a stable release gives another computer a call", async () => {
   test.setTimeout(180_000);
-  const proDir = scratchDir("infinitary-call-stable-home-");
+  const proDir = scratchDir("heygm-call-stable-home-");
   const provider = await startMockProvider();
   const launchPro = (version: string) =>
     launchApp({
@@ -284,14 +284,14 @@ test("a first mate's computer on a stable release gives another computer a call"
       reuseMockProvider: provider,
       packaged: true,
       version,
-      env: { INFINITARY_DEVICE_NAME: "MacBook Pro" },
+      env: { HEYGM_DEVICE_NAME: "MacBook Pro" },
     });
   let pro = await launchPro("0.1.30");
   let air: LaunchedApp | undefined;
   try {
     air = await launchApp({
       withMockProvider: true,
-      env: { INFINITARY_DEVICE_NAME: "MacBook Air" },
+      env: { HEYGM_DEVICE_NAME: "MacBook Air" },
     });
     const { page: view } = air;
     await expect(callButton(view)).toBeVisible();

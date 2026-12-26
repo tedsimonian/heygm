@@ -66,7 +66,7 @@ describe("an outside pull request in a batch", () => {
       `${MAINTAINER}|${MAINTAINER}`,
     );
     expect(run(at.home, "log", "-1", "--format=%B", merge)).toBe(
-      "feat(report): add a total row\n\n- A report ends with its total.\n\nInfinitary-Outside-Pull-Request: lin/meter#7",
+      "feat(report): add a total row\n\n- A report ends with its total.\n\nHeyGM-Outside-Pull-Request: lin/meter#7",
     );
     expect(run(at.home, "diff", "--name-only", own, merge)).toBe("src/report.ts");
   });
@@ -76,7 +76,7 @@ describe("an outside pull request in a batch", () => {
   it("goes in under the app's name when the computer saves no git name", async () => {
     const at = host();
     const outside = outsidePull(at);
-    const empty = scratchDir("infinitary-combine-no-name-");
+    const empty = scratchDir("heygm-combine-no-name-");
     vi.stubEnv("HOME", empty);
     vi.stubEnv("GIT_CONFIG_GLOBAL", join(empty, ".gitconfig"));
     vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
@@ -93,7 +93,7 @@ describe("an outside pull request in a batch", () => {
       });
 
       expect(run(at.home, "log", "-1", "--format=%an <%ae>|%cn <%ce>", result.head ?? "")).toBe(
-        "Infinitary <infinitary@localhost>|Infinitary <infinitary@localhost>",
+        "HeyGM <heygm@localhost>|HeyGM <heygm@localhost>",
       );
     } finally {
       vi.unstubAllEnvs();

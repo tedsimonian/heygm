@@ -33,7 +33,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 const root = join(__dirname, "..");
 const LSREGISTER =
   "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister";
-const BUNDLE_ID = "com.example.infinitary-start-check";
+const BUNDLE_ID = "com.example.heygm-start-check";
 const NAME = "Start Check";
 /**
  * Five times the slowest case's fastest run on a Mac, an Electron start of
@@ -156,7 +156,7 @@ describe.skipIf(process.platform !== "darwin")("the app's own executables on a M
     });
 
   beforeAll(() => {
-    const dir = realpathSync(scratchDir("infinitary-app-launcher-"));
+    const dir = realpathSync(scratchDir("heygm-app-launcher-"));
     home = join(dir, "home");
     mkdirSync(home);
     report = join(dir, "report.jsonl");

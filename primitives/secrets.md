@@ -55,7 +55,7 @@ The agent facade contains only metadata/receipt reads,
 `bring` and `ask`,
 which asks the captain to keep a secret by name,
 place and reason and never carries a value;
-Infinitary draws the field,
+HeyGM draws the field,
 and only `SecretsSettings.keep`,
 called by the window's own request,
 writes what was typed ([`../docs/secrets.md`](../docs/secrets.md),
@@ -63,7 +63,7 @@ writes what was typed ([`../docs/secrets.md`](../docs/secrets.md),
 `bring` asks the captain to bring secrets from another tool,
 or a key a page in the task's browser hides from the crewmate ([`../docs/secrets.md`](../docs/secrets.md),
 "Bringing a key a website shows"):
-Infinitary binds the program or file by real path and digest,
+HeyGM binds the program or file by real path and digest,
 raises its own card,
 and on the captain's press runs or reads it itself,
 sealing each ticked value with no agent ever holding one;
@@ -184,7 +184,7 @@ card,
 record or inbox.
 [`../src/main/host/darwinSecretClipboard.test.ts`](../src/main/host/darwinSecretClipboard.test.ts) writes a copy with its markers on a uniquely named pasteboard and clears it only while it still holds it; [`../src/main/host/windowsSecretClipboard.test.ts`](../src/main/host/windowsSecretClipboard.test.ts) and [`../src/main/host/linuxSecretClipboard.test.ts`](../src/main/host/linuxSecretClipboard.test.ts) check the same rules against stand-ins of user32's calls and Electron's clipboard, with the Windows formats written or none at all.
 [`../src/main/host/linuxSecretCustody.test.ts`](../src/main/host/linuxSecretCustody.test.ts) is a probe that runs custody and the owner on a real gnome-keyring and session bus under a scratch HOME.
-[`../src/main/host/darwinSecretCustody.scratch.test.ts`](../src/main/host/darwinSecretCustody.scratch.test.ts) does the same on a scratch macOS keychain, opt-in with `INFINITARY_SCRATCH_KEYCHAIN_PROBE=1`.
+[`../src/main/host/darwinSecretCustody.scratch.test.ts`](../src/main/host/darwinSecretCustody.scratch.test.ts) does the same on a scratch macOS keychain, opt-in with `HEYGM_SCRATCH_KEYCHAIN_PROBE=1`.
 The fresh-authentication tests check LocalAuthentication without a prompt and polkit through stand-in commands; no automated test confirms a real person.
 These tests do not prove containment against same-user programs.
 No existing isolation test is removed or weakened by the revised authority model.

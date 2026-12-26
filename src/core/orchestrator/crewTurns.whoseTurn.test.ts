@@ -161,7 +161,7 @@ describe("CrewSupervisor", () => {
     });
     await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", () => resolve()));
     const port = (server.address() as AddressInfo).port;
-    const dir = scratchDir("infinitary-cut-stream-");
+    const dir = scratchDir("heygm-cut-stream-");
     const modelsPath = join(dir, "models.json");
     writeFileSync(join(dir, "auth.json"), "{}", { mode: 0o600 });
     writeFileSync(
@@ -1570,10 +1570,10 @@ describe("a cardless internal step's report", () => {
         ]),
       );
       expect(tasks.get(fix.id)?.status).toBe("open");
-      if (process.env.INFINITARY_OWNERSHIP_PROOF_DIR) {
-        mkdirSync(process.env.INFINITARY_OWNERSHIP_PROOF_DIR, { recursive: true });
+      if (process.env.HEYGM_OWNERSHIP_PROOF_DIR) {
+        mkdirSync(process.env.HEYGM_OWNERSHIP_PROOF_DIR, { recursive: true });
         writeFileSync(
-          join(process.env.INFINITARY_OWNERSHIP_PROOF_DIR, `owner-${backgroundWork}.json`),
+          join(process.env.HEYGM_OWNERSHIP_PROOF_DIR, `owner-${backgroundWork}.json`),
           JSON.stringify(
             {
               card,

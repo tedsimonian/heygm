@@ -77,7 +77,7 @@ export type DiscordIntegrationOptions = {
   now: () => number;
   changed: () => void;
   version: string;
-  /** A development run's stand-in Discord, reached in Discord's place (`INFINITARY_DISCORD_URL`). */
+  /** A development run's stand-in Discord, reached in Discord's place (`HEYGM_DISCORD_URL`). */
   reach?: string;
   /** The network a stand-in is on; Discord's own address is on the public internet. */
   network?: CustomNetworkMode;
@@ -100,7 +100,7 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
   const cdnFetch = heldApiFetch(cdn, network, DISCORD_NAME);
   const file = join(options.root, DISCORD_FILE);
   // i18n-exempt: Discord's form for a bot's User-Agent, which it asks every bot to send
-  const userAgent = `DiscordBot (https://getinfinitary.com, ${options.version})`;
+  const userAgent = `DiscordBot (https://heygm.invalid, ${options.version})`;
   /** Rows Discord could not be reached for at their last check, in memory. */
   const unreachable = new Set<string>();
   const holds = new DiscordHolds(options.now);
@@ -389,7 +389,7 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
     },
     attachment: async (url) => {
       // i18n-exempt: words served to the crew, which stay English
-      if (!url.startsWith(cdn)) throw new Error(`Infinitary saves attachments only from ${cdn}.`);
+      if (!url.startsWith(cdn)) throw new Error(`HeyGM saves attachments only from ${cdn}.`);
       const response = await cdnFetch(url, {
         redirect: "error",
         signal: AbortSignal.timeout(60_000),

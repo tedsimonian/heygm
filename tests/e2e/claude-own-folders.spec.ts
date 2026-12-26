@@ -122,15 +122,15 @@ async function expectOwnRows(page: Page): Promise<void> {
 
 test("two Claude accounts each read who, which plan and how much is left from their own folder", async () => {
   const usage = await startUsage();
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("heygm-e2e-");
   seedLogins(userDataDir);
   try {
     const app = await launchApp({
       userDataDir,
       prepareHome: claudeOwnFolderLogins(userDataDir, FOLDER_LOGINS),
       env: {
-        INFINITARY_CLAUDE_CLI: writeMockClaudeClient(join(userDataDir, "bin")),
-        INFINITARY_CLAUDE_USAGE_URL: usage.url,
+        HEYGM_CLAUDE_CLI: writeMockClaudeClient(join(userDataDir, "bin")),
+        HEYGM_CLAUDE_USAGE_URL: usage.url,
       },
     });
     try {
@@ -158,7 +158,7 @@ test("two Claude accounts each read who, which plan and how much is left from th
 
 test("signing the Terminal's Claude Code in to another account changes no account's own row", async () => {
   const usage = await startUsage();
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("heygm-e2e-");
   seedLogins(userDataDir);
   const [before, after] = TERMINAL;
   const [personal] = LOGINS;
@@ -171,8 +171,8 @@ test("signing the Terminal's Claude Code in to another account changes no accoun
         accessToken: before.token,
       }),
       env: {
-        INFINITARY_CLAUDE_CLI: writeMockClaudeClient(join(userDataDir, "bin")),
-        INFINITARY_CLAUDE_USAGE_URL: usage.url,
+        HEYGM_CLAUDE_CLI: writeMockClaudeClient(join(userDataDir, "bin")),
+        HEYGM_CLAUDE_USAGE_URL: usage.url,
       },
     });
     try {

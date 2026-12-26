@@ -39,7 +39,7 @@ describe("migrations 17-19 (the task record, P0)", () => {
     expect(appliedVersions(db).at(-1)).toBe(16);
     db.prepare(
       "INSERT INTO repos (id, path, name, added_at, setup_kind, origin, delivery, autonomy) VALUES (?, ?, ?, ?, 'adopt', NULL, 'local-only', 0)",
-    ).run("r1", "/tmp/infinitary-fixture/firstmate-3000", "firstmate-3000", 100);
+    ).run("r1", "/tmp/heygm-fixture/firstmate-3000", "firstmate-3000", 100);
     const insert = db.prepare(
       `INSERT INTO tasks (id, kind, title, prompt, repo_id, repo_dir, worktree_dir, branch, session_file, account_id, difficulty, gate_kind, gate_ref, gate_until, gate_reason, status, created_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -379,7 +379,7 @@ describe("migration 23 (fleet hygiene backfill, WI-7)", () => {
 
   it("stamps closed_at on closed rows, clears present only where the worktree is gone, and reverses", () => {
     const dir = tmpUserData();
-    const survivingWorktree = scratchDir("infinitary-wt-");
+    const survivingWorktree = scratchDir("heygm-wt-");
     const atTwentyTwo = openDatabase(dir, 22);
     let now = 5_000;
     const tasks = new TaskService({ db: atTwentyTwo, now: () => now, strict: true });

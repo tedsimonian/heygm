@@ -11,7 +11,7 @@ import { readWindowsSavedPath } from "./windowsSavedPath";
 
 // On Windows a program keeps the PATH it started with, and an installer that
 // saves a new folder to the person's Path reaches only programs started
-// later, while closing Infinitary's window leaves it running. Here the
+// later, while closing HeyGM's window leaves it running. Here the
 // person's Path, in this account's own hive, gains two folders after this
 // process started: one named in a language reg.exe's console answer would
 // garble, and one through a variable saved at the same time, which this
@@ -22,7 +22,7 @@ import { readWindowsSavedPath } from "./windowsSavedPath";
 
 const REG = "C:\\Windows\\System32\\reg.exe";
 const ENVIRONMENT = "HKCU\\Environment";
-const VARIABLE = "INFINITARY_SAVED_PATH_CHECK";
+const VARIABLE = "HEYGM_SAVED_PATH_CHECK";
 const CLAUDE_OVERRIDES = SETTING_PREFIXES.map((prefix) => `${prefix}CLAUDE_CLI`);
 
 function reg(...args: string[]): void {
@@ -41,7 +41,7 @@ describe.runIf(process.platform === "win32")("Windows' saved Path, read while th
   let throughVariable = "";
 
   beforeAll(() => {
-    root = scratchDir("infinitary-saved-path-");
+    root = scratchDir("heygm-saved-path-");
     exported = join(root, "environment.reg");
     named = join(root, "Zoë 張", "bin");
     throughVariable = join(root, "through-variable");
@@ -50,7 +50,7 @@ describe.runIf(process.platform === "win32")("Windows' saved Path, read while th
     mkdirSync(named, { recursive: true });
     mkdirSync(join(throughVariable, "bin"), { recursive: true });
     writeFileSync(join(named, "claude.exe"), "MZ");
-    writeFileSync(join(named, "infinitary-saved-path-probe.cmd"), "@echo found\r\n");
+    writeFileSync(join(named, "heygm-saved-path-probe.cmd"), "@echo found\r\n");
     writeFileSync(join(throughVariable, "bin", "agy.exe"), "MZ");
     resetLoginPathForTests();
     resetClaudeClientCache();
@@ -101,7 +101,7 @@ describe.runIf(process.platform === "win32")("Windows' saved Path, read while th
     expect(resolveAgyExecutable(env)).toBe(join(throughVariable, "bin", "agy.exe"));
     const answer = execFileSync(
       process.env.ComSpec ?? "C:\\Windows\\System32\\cmd.exe",
-      ["/d", "/c", "infinitary-saved-path-probe"],
+      ["/d", "/c", "heygm-saved-path-probe"],
       { env, encoding: "utf8", cwd: root },
     );
     expect(answer.trim()).toBe("found");

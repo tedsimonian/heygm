@@ -36,7 +36,7 @@ import {
  *   Before that, Settings' When picker names the row's four events, each with
  *   the fields it takes.
  * - Data: the stand-in Discord (`tests/helpers/discordStandIn.ts`) reached
- *   in Discord's place through `INFINITARY_DISCORD_URL`, connected from
+ *   in Discord's place through `HEYGM_DISCORD_URL`, connected from
  *   Settings' Discord setup with its bot's token; messages posted into its
  *   server as Discord would list them.
  * - Completion signal: the hold's rule's saved place (its first look), then
@@ -56,13 +56,13 @@ test.afterEach(async () => {
 });
 
 test("a task's hold until a member posts in a Discord channel ends on that member's message, not the bot's or another member's", async () => {
-  const userDataDir = scratchDir("infinitary-discord-hold-");
+  const userDataDir = scratchDir("heygm-discord-hold-");
   const db = openDatabase(userDataDir);
   seedTask(new TaskService({ db, strict: true }), {
     id: "launch",
     title: "Answer the launch questions",
     status: "idle",
-    worktreeDir: scratchDir("infinitary-discord-hold-work-"),
+    worktreeDir: scratchDir("heygm-discord-hold-work-"),
   });
   db.close();
   const discord = await serveDiscord();
@@ -71,7 +71,7 @@ test("a task's hold until a member posts in a Discord channel ends on that membe
   try {
     launched = await launchSecrets({
       userDataDir,
-      env: { INFINITARY_DISCORD_URL: discord.url, ...SHORT_TICK },
+      env: { HEYGM_DISCORD_URL: discord.url, ...SHORT_TICK },
     });
     const { app, page } = launched;
     const mockProvider = launched.mockProvider;

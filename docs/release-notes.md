@@ -41,7 +41,7 @@ An exclusion's `reason` and a `noPicture` reason never reach a screen, so the ru
   When a change to what the first mate or a crewmate is told does have a result a person notices, the note describes that result, not the instructions.
   The check refuses a `maintenance` entry from a change or a release review; `pi-1-0`, written and shipped before the rule, is the one it allows.
 - **Only products the app supports.**
-  A note may name a product Infinitary explicitly supports: a subscription on the Subscriptions tab (`src/shared/providers.ts`: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, Antigravity, OpenRouter, or a custom provider the person names), a host where projects live (`docs/forge.md`: GitHub, on github.com and as GitHub Enterprise, and GitLab, on gitlab.com and on the person's own server, and Bitbucket, at bitbucket.org and as Bitbucket Data Center on the person's own server), GitHub CLI, whose sign-in the app can use for GitHub (`docs/forge.md`, "GitHub CLI's sign-in"), the Mac the app runs on, a Linux system it publishes packages for (`docs/linux-packages.md`: Ubuntu, Fedora, Arch, Omarchy and NixOS, and any other Linux through the AppImage), and a model a supported subscription serves, named the way the app names it.
+  A note may name a product HeyGM explicitly supports: a subscription on the Subscriptions tab (`src/shared/providers.ts`: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, Antigravity, OpenRouter, or a custom provider the person names), a host where projects live (`docs/forge.md`: GitHub, on github.com and as GitHub Enterprise, and GitLab, on gitlab.com and on the person's own server, and Bitbucket, at bitbucket.org and as Bitbucket Data Center on the person's own server), GitHub CLI, whose sign-in the app can use for GitHub (`docs/forge.md`, "GitHub CLI's sign-in"), the Mac the app runs on, a Linux system it publishes packages for (`docs/linux-packages.md`: Ubuntu, Fedora, Arch, Omarchy and NixOS, and any other Linux through the AppImage), and a model a supported subscription serves, named the way the app names it.
   It names nothing else from outside: no engine or library the app is built on (such as Pi or Electron), no developer tool (such as npm), no other service (such as Discord), and no provider the app no longer supports.
   A `removal` entry may name the product whose support it removes, since saying what is gone is its whole point.
 - **People judge, not a word list.**
@@ -76,7 +76,7 @@ The release crewmate pins each published manifest after publication, with `node 
 
 ### A fresh history
 
-The Infinitary rename (step 7 of FI3-1780's plan) starts a new repository from one parentless commit of the old one's tree, so the commits every published manifest names, and the tags the versions number from, stay with the archived history, `infinitary-labs/firstmate-3000-archive`.
+The HeyGM rename (step 7 of FI3-1780's plan) starts a new repository from one parentless commit of the old one's tree, so the commits every published manifest names, and the tags the versions number from, stay with the archived history, `tedsimonian/firstmate-3000-archive`.
 `archive.json` is the record that carries them across.
 
 - **What it pins.**
@@ -182,7 +182,7 @@ and runs `ledgerProblems` the same way,
 so a change with no note of its own fails the batch before it merges.
 It reads each change's docs site declaration against the pages that change's own commit edits.
 A batch's regenerated commit is no change of its own: a commit carrying the trailer `Batch-regenerated: phone`, with one parent, whose every file the `.gitattributes` of that parent marks `linguist-generated`, needs no note in the batch or at the alpha (`Repo.regenerated`; `docs/testing.md`, "The swept batch"), and the changes whose sources it follows carry their own.
-An outside contributor's pull request in a batch is one change: the app carries it as one merge commit whose first parent is the batch so far and whose second is the contributor's approved head, with the crew's verified title and body and the trailer `Infinitary-Outside-Pull-Request: <owner>/<repo>#<number>`, and leaves the contributor's commits as they wrote them.
+An outside contributor's pull request in a batch is one change: the app carries it as one merge commit whose first parent is the batch so far and whose second is the contributor's approved head, with the crew's verified title and body and the trailer `HeyGM-Outside-Pull-Request: <owner>/<repo>#<number>`, and leaves the contributor's commits as they wrote them.
 That merge commit and the commits it brings in through its second parent, those its first parent does not reach, count as one change in the batch and at the alpha (`Repo.commits`, `uncoveredCommits`), covered when the merge commit or any one of those commits adds a note or an exclusion, so a contributor writes no note per commit; the refusal names the merge commit.
 The trailer alone marks such a merge, never its shape or subjects: any other merge commit is no change, and the commits it brings in each count as their own.
 A note the merge commit adds is credited to it, since each merge reads as what it adds to its first parent, and its docs site declaration reads against everything the merge adds to the batch so far, whichever of its commits added the note.
@@ -207,7 +207,7 @@ A saved-data refusal still happens before any of this writes, and a profile open
 
 The captain's FI3-608 choices, as revised on FI3-706 and FI3-1164: the **Briefing** design; an existing profile that came from a version with no recorded history gets every change the catalog records for people, once; a first installation gets no note, so its welcome is its only card.
 `ReleaseNotesService` (`src/core/releaseNotes/startup.ts`) runs where `recordLaunch` used to, before the window's first card snapshot, with no network, sign-in or model.
-A packaged build reads its own `release-notes.json`; a dev or end-to-end run reads one only from `INFINITARY_RELEASE_NOTES_DIR` (a folder holding `release-notes.json`, ignored by a packaged build) and otherwise just records its version.
+A packaged build reads its own `release-notes.json`; a dev or end-to-end run reads one only from `HEYGM_RELEASE_NOTES_DIR` (a folder holding `release-notes.json`, ignored by a packaged build) and otherwise just records its version.
 A run from source on the person's own data records nothing, since its package.json version names no release (`HostAppInfo.sourceOnOwnData`, `docs/saved-data-compatibility.md`, "A run from source").
 
 - **What it lists** (`select.ts`).
@@ -235,7 +235,7 @@ A run from source on the person's own data records nothing, since its package.js
 - **No notification.**
   The note asks nothing of the person, so its arrival makes no notification on any surface: the computer's, a view's, or a push to a paired phone (#656).
   The first mate's answer to a reply under it notifies as under any card, and so does the note's return after the person put it off until later: it comes back without the mark.
-  `addRecordedFirstmateNote` marks it as Infinitary's own (`Card.appNote`, saved as `cards.app_note`), which no emitted card can carry.
+  `addRecordedFirstmateNote` marks it as HeyGM's own (`Card.appNote`, saved as `cards.app_note`), which no emitted card can carry.
   `CardNotifier` (`src/core/notifications.ts`) skips such a card's arrival.
   A card about the person's work arriving later notifies as it always does.
 - **Atomic delivery.**
@@ -278,7 +278,7 @@ Nothing else asks: it is never a card, toast or reminder, and it offers no rewar
   It stops for good once the person's github.com sign-in shows a star, or once they opened the project's page.
   With a github.com sign-in on file and no answer read yet, the note goes without it.
 - **What the button does.**
-  It is a plain link to `https://github.com/infinitary-labs/infinitary-apps`, where the person stars it themselves; the app never stars anything, since GitHub forbids automated starring.
+  It is a plain link to `https://github.com/tedsimonian/heygm`, where the person stars it themselves; the app never stars anything, since GitHub forbids automated starring.
   Opening that address from any window,
   from a note or from the Community tab,
   stamps `starAsk.openedAt` on the first mate's computer (`src/main/ipc/index.ts`,
@@ -290,11 +290,11 @@ Nothing else asks: it is never a card, toast or reminder, and it offers no rewar
   Each time the github.com sign-in's health turns ok,
   as it does at each start,
   and each time the Community tab opens,
-  the app asks GitHub `GET /user/starred/infinitary-labs/infinitary-apps` through that sign-in,
+  the app asks GitHub `GET /user/starred/tedsimonian/heygm` through that sign-in,
   for at most one answer a day and never again once it showed a star.
   A visit to the page stops the note's ask but not the read, so the tab can say the star is there.
   204 is starred and 404 is not; any other answer or a failure keeps the last one.
-  The answer waits on the record for the next note, which is built offline; nothing reaches Infinitary's makers.
+  The answer waits on the record for the next note, which is built offline; nothing reaches HeyGM's makers.
 - **The record.**
   `starAsk` on the version tracking record keeps each show, the visit and the last answer (`src/shared/releaseTracking.ts`).
   A show is stamped in the same transaction as its note's delivery, so a failed write counts none.
@@ -315,7 +315,7 @@ The captain's FI3-932 plan, direction B: a note the app showed can be read again
   A new note pushes the list whole (`inf:release-notes`), so the window and the Help menu know at once that there is one to open.
   Both channels are the home's own: a Mac that controls another runs a version of its own, so it asks neither.
 - **The Help menu.**
-  The app menu gains a Help menu whose one item, What’s New in Infinitary, tells the page the window command `whats-new.show`; it is greyed out until a note was shown (`src/main/appMenu.ts`, `docs/keyboard.md` "The app menu").
+  The app menu gains a Help menu whose one item, What’s New in HeyGM, tells the page the window command `whats-new.show`; it is greyed out until a note was shown (`src/main/appMenu.ts`, `docs/keyboard.md` "The app menu").
 - **Command search.**
   Show what's new (`whats-new.show`) has no default key and is chosen by name; release, notes, changes and version find it too (`searchWords`), and before any note its row says "No release notes yet" and runs nothing (`docs/keyboard.md`).
 - **Settings → General → Version.**

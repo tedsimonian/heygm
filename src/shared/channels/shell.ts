@@ -103,7 +103,7 @@ export const shellChannels = {
     request: z.tuple([]),
     response: okSchema,
   },
-  // The notice over the window opened beside Infinitary started by a command
+  // The notice over the window opened beside HeyGM started by a command
   // that stopped (docs/run.md, "When the command stops"): Start it here
   // starts the app again as this computer's own first mate, and answers
   // false where nothing offers it; Quit ends this window's program.
@@ -129,9 +129,9 @@ export const shellChannels = {
     request: z.tuple([]),
     response: z.boolean(),
   },
-  // Stop, in Settings → General beside Infinitary started by a command
+  // Stop, in Settings → General beside HeyGM started by a command
   // (docs/run.md, "Quit and Stop"): its first mate and crew stop cleanly
-  // until the person starts Infinitary again; false where none runs beside.
+  // until the person starts HeyGM again; false where none runs beside.
   "inf:app:stop-command": {
     effect: "change",
     surface: "host",
@@ -144,8 +144,8 @@ export const shellChannels = {
     request: z.tuple([]),
     response: okSchema,
   },
-  // Reset Infinitary, in Settings → General (docs/reset.md): after the
-  // system's own confirmation, this computer's Infinitary undoes what it set
+  // Reset HeyGM, in Settings → General (docs/reset.md): after the
+  // system's own confirmation, this computer's HeyGM undoes what it set
   // up, quits and wipes its folder at the next start.
   "inf:app:reset": {
     effect: "change",

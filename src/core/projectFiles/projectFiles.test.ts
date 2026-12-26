@@ -1,5 +1,5 @@
 /**
- * A repository's `.infinitary` files as the app parses them (INF-8221's
+ * A repository's `.heygm` files as the app parses them (INF-8221's
  * approved plan, the project-file-rules part; docs/project-files.md). The
  * plan's words: an unknown key or a grant makes that file invalid by name,
  * an invalid or unpaired rule file holds back only its own rule, an invalid
@@ -32,8 +32,8 @@ const INTAKE_MD = "Read the new issues from people outside the team and reply to
 describe("project files", () => {
   it("reads a rule pair as its name, schedule and prompt", () => {
     const parsed = folder({
-      ".infinitary/rules/outside-intake.json": INTAKE_JSON,
-      ".infinitary/rules/outside-intake.md": INTAKE_MD,
+      ".heygm/rules/outside-intake.json": INTAKE_JSON,
+      ".heygm/rules/outside-intake.md": INTAKE_MD,
     });
     expect(parsed.faults).toEqual([]);
     expect(parsed.rules.get("outside-intake")).toEqual({
@@ -42,34 +42,34 @@ describe("project files", () => {
         name: "Outside intake",
         spec: { kind: "daily", hour: 9, minute: 0, timeZone: "America/New_York" },
         prompt: "Read the new issues from people outside the team and reply to each reporter.",
-        paths: [".infinitary/rules/outside-intake.json", ".infinitary/rules/outside-intake.md"],
+        paths: [".heygm/rules/outside-intake.json", ".heygm/rules/outside-intake.md"],
       },
     });
   });
 
   it("names a grant, even nested, and an unknown key in the file that holds it", () => {
     const parsed = folder({
-      ".infinitary/rules/a.json": JSON.stringify({
+      ".heygm/rules/a.json": JSON.stringify({
         name: "A",
         when: { kind: "every", minutes: 30, enabled: true },
       }),
-      ".infinitary/rules/a.md": "Prompt a",
-      ".infinitary/rules/b.json": JSON.stringify({
+      ".heygm/rules/a.md": "Prompt a",
+      ".heygm/rules/b.json": JSON.stringify({
         name: "B",
         when: { kind: "every", minutes: 30 },
         colour: "red",
       }),
-      ".infinitary/rules/b.md": "Prompt b",
-      ".infinitary/settings.json": JSON.stringify({ autonomy: "on" }),
+      ".heygm/rules/b.md": "Prompt b",
+      ".heygm/settings.json": JSON.stringify({ autonomy: "on" }),
     });
     expect(parsed.rules.get("a")).toEqual({
-      faults: [{ kind: "grant", path: ".infinitary/rules/a.json", key: "enabled" }],
+      faults: [{ kind: "grant", path: ".heygm/rules/a.json", key: "enabled" }],
     });
     expect(parsed.rules.get("b")).toEqual({
-      faults: [{ kind: "unknown-key", path: ".infinitary/rules/b.json", key: "colour" }],
+      faults: [{ kind: "unknown-key", path: ".heygm/rules/b.json", key: "colour" }],
     });
     expect(parsed.faults).toEqual([
-      { kind: "grant", path: ".infinitary/settings.json", key: "autonomy" },
+      { kind: "grant", path: ".heygm/settings.json", key: "autonomy" },
     ]);
   });
 
@@ -81,7 +81,7 @@ describe("project files", () => {
       rigor: "standard",
       ownPlaceCommands: ["pnpm check:changed", "  pnpm   test:repeats ", "pnpm exec vitest run"],
     });
-    const parsed = folder({ ".infinitary/settings.json": settings });
+    const parsed = folder({ ".heygm/settings.json": settings });
     expect(parsed.faults).toEqual([]);
     expect(parsed.settings).toEqual({ rigor: "standard" });
     expect(ownPlaceCommandsOf(settings)).toEqual([
@@ -98,31 +98,31 @@ describe("project files", () => {
 
   it("names an unpaired file, a file it does not read, a bad key and the floor", () => {
     const parsed = folder({
-      ".infinitary/rules/lonely.md": "No JSON beside me",
-      ".infinitary/notes.txt": "hello",
-      ".infinitary/rules/Bad_Key.json": "{}",
-      ".infinitary/rules/fast.json": JSON.stringify({
+      ".heygm/rules/lonely.md": "No JSON beside me",
+      ".heygm/notes.txt": "hello",
+      ".heygm/rules/Bad_Key.json": "{}",
+      ".heygm/rules/fast.json": JSON.stringify({
         name: "Fast",
         when: { kind: "every", minutes: 5 },
       }),
-      ".infinitary/rules/fast.md": "Too often",
+      ".heygm/rules/fast.md": "Too often",
     });
     expect(parsed.rules.get("lonely")).toEqual({
       faults: [
         {
           kind: "unpaired",
-          path: ".infinitary/rules/lonely.md",
-          missing: ".infinitary/rules/lonely.json",
+          path: ".heygm/rules/lonely.md",
+          missing: ".heygm/rules/lonely.json",
         },
       ],
     });
     expect(parsed.rules.get("fast")).toEqual({
-      faults: [{ kind: "too-often", path: ".infinitary/rules/fast.json", minutes: 15 }],
+      faults: [{ kind: "too-often", path: ".heygm/rules/fast.json", minutes: 15 }],
     });
     expect(parsed.faults).toEqual(
       expect.arrayContaining([
-        { kind: "unknown-file", path: ".infinitary/notes.txt" },
-        { kind: "bad-key", path: ".infinitary/rules/Bad_Key.json" },
+        { kind: "unknown-file", path: ".heygm/notes.txt" },
+        { kind: "bad-key", path: ".heygm/rules/Bad_Key.json" },
       ]),
     );
     expect(parsed.faults).toHaveLength(2);
@@ -133,11 +133,11 @@ describe("project files", () => {
   it("takes a one-time moment exactly as the file names it", () => {
     const once = (at: string) =>
       folder({
-        ".infinitary/rules/launch.json": JSON.stringify({
+        ".heygm/rules/launch.json": JSON.stringify({
           name: "Launch",
           when: { kind: "once", at },
         }),
-        ".infinitary/rules/launch.md": "Announce the launch.",
+        ".heygm/rules/launch.md": "Announce the launch.",
       }).rules.get("launch");
     expect(once("2026-12-05T09:00:00-08:00")).toMatchObject({
       rule: { spec: { kind: "once", at: Date.parse("2026-12-05T17:00:00Z") } },
@@ -151,22 +151,22 @@ describe("project files", () => {
   it("judges a rule from its own two files whatever else the folder holds (seeded)", () => {
     const next = seededRandom(8221);
     const others: (() => [string, ProjectFileBlob])[] = [
-      () => [".infinitary/rules/other.json", text(INTAKE_JSON)],
-      () => [".infinitary/rules/other.md", text("Another prompt")],
-      () => [".infinitary/rules/broken.json", text("{ not json")],
-      () => [".infinitary/rules/broken.md", text("")],
+      () => [".heygm/rules/other.json", text(INTAKE_JSON)],
+      () => [".heygm/rules/other.md", text("Another prompt")],
+      () => [".heygm/rules/broken.json", text("{ not json")],
+      () => [".heygm/rules/broken.md", text("")],
       () => [
-        ".infinitary/rules/grant.json",
+        ".heygm/rules/grant.json",
         text(JSON.stringify({ name: "G", when: { kind: "every", minutes: 60 }, state: "enabled" })),
       ],
-      () => [".infinitary/rules/grant.md", text("Turn me on")],
-      () => [".infinitary/rules/half.md", text("Only a prompt")],
-      () => [".infinitary/settings.json", text(JSON.stringify({ costLimit: 0 }))],
-      () => [".infinitary/settings.json", text("[]")],
-      () => [".infinitary/stray.yml", text("key: value")],
-      () => [".infinitary/rules/UPPER.md", text("bad key")],
-      () => [".infinitary/rules/large.json", { tooLarge: true }],
-      () => [".infinitary/rules/large.md", { notText: true }],
+      () => [".heygm/rules/grant.md", text("Turn me on")],
+      () => [".heygm/rules/half.md", text("Only a prompt")],
+      () => [".heygm/settings.json", text(JSON.stringify({ costLimit: 0 }))],
+      () => [".heygm/settings.json", text("[]")],
+      () => [".heygm/stray.yml", text("key: value")],
+      () => [".heygm/rules/UPPER.md", text("bad key")],
+      () => [".heygm/rules/large.json", { tooLarge: true }],
+      () => [".heygm/rules/large.md", { notText: true }],
     ];
     const pairs: [string, string][] = [
       [INTAKE_JSON, INTAKE_MD],
@@ -197,8 +197,8 @@ describe("project files", () => {
     for (let round = 0; round < 400; round++) {
       const [json, md] = pickFrom(next, pairs);
       const own = new Map<string, ProjectFileBlob>([
-        [".infinitary/rules/mine.json", text(json)],
-        [".infinitary/rules/mine.md", text(md)],
+        [".heygm/rules/mine.json", text(json)],
+        [".heygm/rules/mine.md", text(md)],
       ]);
       const crowded = new Map(own);
       const count = Math.floor(next() * 6);
@@ -215,14 +215,14 @@ describe("project files", () => {
   it("says what a change does to each rule for the merge card", () => {
     expect(
       projectFileReach([
-        { path: ".infinitary/rules/outside-intake.md", change: "edit" },
-        { path: ".infinitary/rules/triage.json", change: "add" },
-        { path: ".infinitary/rules/triage.md", change: "add" },
-        { path: ".infinitary/rules/weekly.json", change: "edit" },
-        { path: ".infinitary/rules/old.json", change: "remove" },
-        { path: ".infinitary/rules/old.md", change: "remove" },
-        { path: ".infinitary/settings.json", change: "edit" },
-        { path: ".infinitary/README.md", change: "add" },
+        { path: ".heygm/rules/outside-intake.md", change: "edit" },
+        { path: ".heygm/rules/triage.json", change: "add" },
+        { path: ".heygm/rules/triage.md", change: "add" },
+        { path: ".heygm/rules/weekly.json", change: "edit" },
+        { path: ".heygm/rules/old.json", change: "remove" },
+        { path: ".heygm/rules/old.md", change: "remove" },
+        { path: ".heygm/settings.json", change: "edit" },
+        { path: ".heygm/README.md", change: "add" },
         { path: "src/index.ts", change: "edit" },
       ]),
     ).toEqual([
@@ -231,7 +231,7 @@ describe("project files", () => {
       { kind: "rule", key: "triage", change: "add", part: "both" },
       { kind: "rule", key: "weekly", change: "edit", part: "times" },
       { kind: "settings" },
-      { kind: "other", path: ".infinitary/README.md" },
+      { kind: "other", path: ".heygm/README.md" },
     ]);
   });
 });

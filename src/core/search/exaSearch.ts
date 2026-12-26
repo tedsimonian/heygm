@@ -25,7 +25,7 @@ export type ExaOutcome = Pick<WebSearchOutcome, "searched" | "sources" | "failur
 
 /**
  * Where Exa Free is asked. An unpackaged run may name a stand-in on this
- * computer with `INFINITARY_EXA_URL`, an http address on 127.0.0.1 or
+ * computer with `HEYGM_EXA_URL`, an http address on 127.0.0.1 or
  * localhost, so a test's search reaches no real network; a packaged app never
  * reads it.
  */

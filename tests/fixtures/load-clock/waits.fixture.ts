@@ -6,8 +6,8 @@ import { expect, test } from "@playwright/test";
 // INF-1083's proof: tests/load-clock.test.ts starts this file's runs, freezes the
 // whole run - runner, worker and writer - once a poll writes `waiting`, and lets
 // it go once `done` appears, then reads each test's result from the real runner.
-const signals = process.env.INFINITARY_LOAD_CLOCK_SIGNALS ?? "";
-const budget = Number(process.env.INFINITARY_LOAD_CLOCK_BUDGET);
+const signals = process.env.HEYGM_LOAD_CLOCK_SIGNALS ?? "";
+const budget = Number(process.env.HEYGM_LOAD_CLOCK_BUDGET);
 
 /** Polls for `file` within the budget, saying so from inside the poll, once its deadline is set. */
 async function poll(file: string) {

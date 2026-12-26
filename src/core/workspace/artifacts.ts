@@ -3,10 +3,10 @@ import { lstat, mkdir, open, realpath } from "node:fs/promises";
 import { join } from "node:path";
 
 /** The folder downloaded workflow artifacts go in, at the top of a task's working copy. */
-export const ARTIFACTS_FOLDER = ".infinitary-artifacts";
+export const ARTIFACTS_FOLDER = ".heygm-artifacts";
 /**
- * The folder a computer from before the Infinitary rename writes them in
- * (`INFINITARY_NAMES_SINCE`), so the home names that path to its crewmate.
+ * The folder a computer from before the HeyGM rename writes them in
+ * (`HEYGM_NAMES_SINCE`), so the home names that path to its crewmate.
  */
 export const OLDER_ARTIFACTS_FOLDER = ".firstmate-artifacts";
 

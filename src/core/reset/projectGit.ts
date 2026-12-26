@@ -9,7 +9,7 @@ import { clearManagedOriginPush, git } from "../workspace/git";
  * the links to working copies inside the folder. Discarding each open task
  * already released its own remote and branch; every branch, commit and file
  * of the person's stays, and so does each task's saved work under
- * `refs/infinitary/`, which another run of the app on the same project may
+ * `refs/heygm/`, which another run of the app on the same project may
  * also hold.
  */
 export async function undoProjectSettings(repo: string, dataDir: string): Promise<void> {

@@ -64,7 +64,7 @@ describe("RunWatcher on a spent allowance (INF-2149)", () => {
         attempt: 1,
         status: "completed",
         conclusion: "success",
-        url: "https://github.com/kunchenguid/infinitary/actions/runs/18993001244",
+        url: "https://github.com/kunchenguid/heygm/actions/runs/18993001244",
       },
       list: { jobs: [], total: 0, complete: true },
     });
@@ -189,7 +189,7 @@ describe("RunWatcher on a batch run", () => {
       id: watch.runId,
       name: "Batch pull request",
       headSha: "a93f07b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7",
-      branch: "infinitary-batch/b1",
+      branch: "heygm-batch/b1",
       attempt: 1,
       status: "in_progress" as const,
       conclusion: null as string | null,
@@ -223,7 +223,7 @@ describe("RunWatcher on a batch run", () => {
       list: { jobs: [], total: 0, complete: true },
     };
     await watcher.poll(start + RUN_WATCH_TICK_MS);
-    expect(asked).toEqual(["t1 infinitary-batch/b1"]);
+    expect(asked).toEqual(["t1 heygm-batch/b1"]);
     expect(steers).toHaveLength(1);
     expect(steers[0]).toMatchObject({ facts: { kind: "run-watch", outcome: "passed", batch } });
   });

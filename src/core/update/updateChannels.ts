@@ -37,29 +37,29 @@ export type TapNames = {
   targetsFile: string;
   buildsFile: string;
   /**
-   * Set on the tap of Firstmate 3000's casks, which install Infinitary for
+   * Set on the tap of Firstmate 3000's casks, which install HeyGM for
    * the people who installed Firstmate 3000 (the old-cask switch, the
-   * Infinitary rename's steps 13 and 14): what they install says it came
+   * HeyGM rename's steps 13 and 14): what they install says it came
    * through the old cask, so its update notice keeps naming that cask.
    */
   throughOldCask?: true;
 };
 
-export const INFINITARY_TAP: TapNames = {
-  repo: "infinitary-labs/homebrew-tap",
-  tap: "infinitary-labs/tap",
-  stableTagPrefix: "infinitary-v",
-  alphaTagPrefix: "infinitary-alpha-v",
-  caskTokens: { stable: "infinitary", alpha: "infinitary@alpha" },
-  targetsFile: "infinitary-updates.json",
-  buildsFile: "infinitary-builds.json",
+export const HEYGM_TAP: TapNames = {
+  repo: "tedsimonian/homebrew-tap",
+  tap: "tedsimonian/tap",
+  stableTagPrefix: "heygm-v",
+  alphaTagPrefix: "heygm-alpha-v",
+  caskTokens: { stable: "heygm", alpha: "heygm@alpha" },
+  targetsFile: "heygm-updates.json",
+  buildsFile: "heygm-builds.json",
 };
 
 /**
  * Firstmate 3000's tap, shared with the captain's other products. An
  * installed Firstmate 3000 reads only its schema-1 files and accepts only
  * its `firstmate-3000-v` and `firstmate-3000-alpha-v` releases, so the
- * old-cask switch publishes Infinitary there under those names.
+ * old-cask switch publishes HeyGM there under those names.
  */
 export const FIRSTMATE_TAP: TapNames = {
   repo: "kunchenguid/homebrew-tap",
@@ -73,7 +73,7 @@ export const FIRSTMATE_TAP: TapNames = {
 };
 
 /** The tap this build publishes to and reads from. */
-export const TAP: TapNames = INFINITARY_TAP;
+export const TAP: TapNames = HEYGM_TAP;
 
 export const TAP_REPO = TAP.repo;
 /** Public tap tag prefixes. Stable's never changes: older apps still read it. */
@@ -128,7 +128,7 @@ function rawUrlOf(tap: TapNames, file: string): string {
  * The starter list served beside the update feed (docs/model-lists.md,
  * "The served starter list"), read from this build's own tap.
  */
-export const STARTERS_URL = rawUrlOf(TAP, "infinitary-starters.json");
+export const STARTERS_URL = rawUrlOf(TAP, "heygm-starters.json");
 
 export function targetsUrlOf(tap: TapNames): string {
   return rawUrlOf(tap, tap.targetsFile);

@@ -162,17 +162,17 @@
           "completed_at": "2026-11-07T18:34:11Z"
         },
         {
-          "name": "Run scripts/check-user-data-dir.sh \"dist/mac-universal/Infinitary Dev.app\" infinitary-dev",
+          "name": "Run scripts/check-user-data-dir.sh \"dist/mac-universal/HeyGM Dev.app\" heygm-dev",
           "started_at": "2026-11-07T18:34:11Z",
           "completed_at": "2026-11-07T18:34:11Z"
         },
         {
-          "name": "Run scripts/check-bundled-git.sh \"dist/mac-universal/Infinitary Dev.app\"",
+          "name": "Run scripts/check-bundled-git.sh \"dist/mac-universal/HeyGM Dev.app\"",
           "started_at": "2026-11-07T18:34:11Z",
           "completed_at": "2026-11-07T18:34:11Z"
         },
         {
-          "name": "Run scripts/check-helper.sh \"dist/mac-universal/Infinitary Dev.app\"",
+          "name": "Run scripts/check-helper.sh \"dist/mac-universal/HeyGM Dev.app\"",
           "started_at": "2026-11-07T18:34:11Z",
           "completed_at": "2026-11-07T18:34:11Z"
         },
@@ -374,17 +374,17 @@
           "completed_at": "2026-11-07T18:25:37Z"
         },
         {
-          "name": "Run scripts/check-user-data-dir.sh \"dist/mac-universal/Infinitary Dev.app\" infinitary-dev",
+          "name": "Run scripts/check-user-data-dir.sh \"dist/mac-universal/HeyGM Dev.app\" heygm-dev",
           "started_at": "2026-11-07T18:25:37Z",
           "completed_at": "2026-11-07T18:25:39Z"
         },
         {
-          "name": "Run scripts/check-bundled-git.sh \"dist/mac-universal/Infinitary Dev.app\"",
+          "name": "Run scripts/check-bundled-git.sh \"dist/mac-universal/HeyGM Dev.app\"",
           "started_at": "2026-11-07T18:25:39Z",
           "completed_at": "2026-11-07T18:25:39Z"
         },
         {
-          "name": "Run scripts/check-helper.sh \"dist/mac-universal/Infinitary Dev.app\"",
+          "name": "Run scripts/check-helper.sh \"dist/mac-universal/HeyGM Dev.app\"",
           "started_at": "2026-11-07T18:25:39Z",
           "completed_at": "2026-11-07T18:26:03Z"
         },
@@ -586,17 +586,17 @@
           "completed_at": "2026-11-07T18:46:12Z"
         },
         {
-          "name": "Run scripts/check-user-data-dir.sh \"dist/mac-universal/Infinitary Dev.app\" infinitary-dev",
+          "name": "Run scripts/check-user-data-dir.sh \"dist/mac-universal/HeyGM Dev.app\" heygm-dev",
           "started_at": "2026-11-07T18:46:12Z",
           "completed_at": "2026-11-07T18:46:12Z"
         },
         {
-          "name": "Run scripts/check-bundled-git.sh \"dist/mac-universal/Infinitary Dev.app\"",
+          "name": "Run scripts/check-bundled-git.sh \"dist/mac-universal/HeyGM Dev.app\"",
           "started_at": "2026-11-07T18:46:12Z",
           "completed_at": "2026-11-07T18:46:12Z"
         },
         {
-          "name": "Run scripts/check-helper.sh \"dist/mac-universal/Infinitary Dev.app\"",
+          "name": "Run scripts/check-helper.sh \"dist/mac-universal/HeyGM Dev.app\"",
           "started_at": "2026-11-07T18:46:12Z",
           "completed_at": "2026-11-07T18:46:12Z"
         },

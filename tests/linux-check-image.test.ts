@@ -55,7 +55,7 @@ const SOURCES: Record<string, string[]> = {
 };
 
 type Matrix = { strategy: { matrix: { include: Array<{ image?: string }> } } };
-const { jobs } = loadYamlFile(".github/workflows/linux-packages.yml") as {
+const { jobs } = loadYamlFile(".github/upstream-workflows/linux-packages.yml") as {
   jobs: { check: Matrix; "check-arm64": Matrix };
 };
 const images = [

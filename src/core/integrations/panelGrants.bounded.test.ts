@@ -123,7 +123,7 @@ function replay(start: string[], events: Event[]): Rule {
 
 function run(start: string[], events: Event[]): number {
   const rule = new Rule(start);
-  const root = scratchDir("infinitary-panel-ties-");
+  const root = scratchDir("heygm-panel-ties-");
   const rows = rule.rows.map((row) => ({ ...row }));
   const binding: IntegrationBinding = {
     kind: "mcp",

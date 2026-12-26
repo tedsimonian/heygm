@@ -11,7 +11,7 @@ import {
  * Joining the first mate on another computer by its address, from this
  * app's first launch (docs/view.md, "Joining by its address"; design skill
  * `components/devices/JoinAnotherMac`, "By its address"): this computer
- * signs in there with the person's own SSH, asks the Infinitary open there
+ * signs in there with the person's own SSH, asks the HeyGM open there
  * for a one-use computer link, then asks the paste path's question and
  * joins as a pasted link does. The link stays in the main process; the
  * window reads only these answers.
@@ -34,10 +34,10 @@ export type JoinAtOptions = z.infer<typeof joinAtOptionsSchema>;
  * (`remoteLoginRefusalSchema`), or one of this join's own:
  *
  * - `not-an-address`: the text is no address, or the port no port.
- * - `not-open`: no Infinitary is open for that account there.
- * - `too-old`: the Infinitary open there makes no link this way.
+ * - `not-open`: no HeyGM is open for that account there.
+ * - `too-old`: the HeyGM open there makes no link this way.
  * - `no-curl`: that Linux computer has no curl, which the link is asked with.
- * - `controls`: the Infinitary open there controls another computer.
+ * - `controls`: the HeyGM open there controls another computer.
  * - `no-link`: it answered without a link.
  * - `self`: the link it made is this app's own.
  */
@@ -131,21 +131,21 @@ export function joinAtRefusalWords(
     case "not-an-address":
       return `That is not an address to reach a ${COMPUTER.one} at, such as kun@studio, with a port from 1 to 65535 or none.`;
     case "not-open":
-      return `Infinitary is not open on ${address}. Open it there, then try again.`;
+      return `HeyGM is not open on ${address}. Open it there, then try again.`;
     case "too-old":
-      return `Infinitary on ${address} is too old to make a link this way. Update it there, or paste a link from it instead.`;
+      return `HeyGM on ${address} is too old to make a link this way. Update it there, or paste a link from it instead.`;
     case "no-curl":
-      return `${address} has no curl, which ${HERE.this} asks Infinitary there for a link with. Install curl there, then try again.`;
+      return `${address} has no curl, which ${HERE.this} asks HeyGM there for a link with. Install curl there, then try again.`;
     case "controls":
-      return `Infinitary on ${address} controls your first mate on another ${COMPUTER.one}. Join that ${COMPUTER.one} instead.`;
+      return `HeyGM on ${address} controls your first mate on another ${COMPUTER.one}. Join that ${COMPUTER.one} instead.`;
     case "no-link":
-      return `Infinitary on ${address} made no link. Make one there, in Settings → Devices, and paste it instead.`;
+      return `HeyGM on ${address} made no link. Make one there, in Settings → Devices, and paste it instead.`;
     case "self":
       return `${address} is ${HERE.this}. Type the address of the ${COMPUTER.one} your first mate is on.`;
     case "password-off":
       return `${address} did not accept your SSH key, and does not take a password. Let your SSH key in there, then try again.`;
     case "key-not-taken":
-      return `${address} did not let Infinitary's own key in after it was placed there. Paste a link from that ${COMPUTER.one} instead.`;
+      return `${address} did not let HeyGM's own key in after it was placed there. Paste a link from that ${COMPUTER.one} instead.`;
     case "failed":
       return `Could not ask ${address} for a link. Try again.`;
     default:
@@ -164,7 +164,7 @@ export function joinAtRefusalWords(
  */
 export const setUpHereSchema = z.strictObject({
   offered: z.boolean(),
-  /** The account Infinitary runs as here, which the address names first. */
+  /** The account HeyGM runs as here, which the address names first. */
   user: z.string().min(1).max(64).nullable(),
   /** Its private network address, such as Tailscale's (100.64.0.0/10). */
   privateAddress: z.string().min(1).max(64).nullable(),

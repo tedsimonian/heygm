@@ -43,7 +43,7 @@ export function OutsideDataRow({
     inFlight.current = true;
     setDeleting(true);
     setNote(null);
-    void window.infinitary.retention
+    void window.heygm.retention
       .deleteOutside(label)
       .then((done: OutsideDataDeleted) => setNote(words.done(done)))
       .catch((caught) => setNote(caught instanceof Error ? caught.message : String(caught)))

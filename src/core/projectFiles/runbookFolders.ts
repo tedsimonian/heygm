@@ -20,7 +20,7 @@ import { git, writeGitBlob } from "../workspace/git";
 /**
  * A repository's own runbooks as committed at one version
  * (docs/project-files.md, "Runbooks"): each folder under
- * `.infinitary/runbooks/` is one runbook, read from git's object store,
+ * `.heygm/runbooks/` is one runbook, read from git's object store,
  * never the checked-out files, within the installer's tree and byte bounds
  * in place of the 64 KB cap other project files have.
  */

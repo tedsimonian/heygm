@@ -60,7 +60,7 @@ function withWindow<Options extends { timeout?: number }>(options: Options | und
   return { ...options, timeout: windowNow(options?.timeout) } as Options;
 }
 
-const WRAPPED = Symbol.for("infinitary.waitWindow");
+const WRAPPED = Symbol.for("heygm.waitWindow");
 type Wrapped = { [WRAPPED]?: true };
 
 // Setup files run again for each file in a shared module cache, so wrap once.

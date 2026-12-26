@@ -69,16 +69,14 @@ function PrivateDetailsRow() {
  * WHY they are off instead of reading as a setting the captain forgot.
  */
 function YourPanelsRow() {
-  const save = useSettingSave(
-    async () => (await window.infinitary.settings.getPreferences()).panels,
-  );
+  const save = useSettingSave(async () => (await window.heygm.settings.getPreferences()).panels);
   const panels = save.value;
   const switchRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     void save.refresh();
     try {
-      return window.infinitary.settings.onPreferences((preferences) => {
+      return window.heygm.settings.onPreferences((preferences) => {
         save.apply(preferences.panels);
       });
     } catch {
@@ -112,7 +110,7 @@ function YourPanelsRow() {
             checked={panels?.enabled ?? true}
             disabled={!panels || save.saving}
             onChange={(checked) => {
-              void save.save(() => window.infinitary.settings.setPanels(checked));
+              void save.save(() => window.heygm.settings.setPanels(checked));
             }}
           />
         </div>
@@ -341,13 +339,13 @@ export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot 
   const [byName, setByName] = useState<ByNameModel[]>([]);
   // Auto is a saved choice too, so the saved value is boxed: null is "not read yet".
   const save = useSettingSave(async () => ({
-    model: await window.infinitary.settings.getFirstmateModel(),
+    model: await window.heygm.settings.getFirstmateModel(),
   }));
   const chosen = save.value?.model ?? null;
 
   const readLists = useCallback(() => {
-    void window.infinitary.models.available().then(setAvailable);
-    void window.infinitary.models.slots().then((view) =>
+    void window.heygm.models.available().then(setAvailable);
+    void window.heygm.models.slots().then((view) =>
       setByName(
         view.byName.map((model) => ({
           provider: model.provider,
@@ -364,12 +362,12 @@ export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot 
       void save.refresh();
     };
     refresh();
-    return window.infinitary.models.onChanged(refresh);
+    return window.heygm.models.onChanged(refresh);
   }, [readLists, save.refresh]);
 
   const choose = (model: PiModelRefView | null) => {
     void save
-      .save(async () => ({ model: await window.infinitary.settings.setFirstmateModel(model) }))
+      .save(async () => ({ model: await window.heygm.settings.setFirstmateModel(model) }))
       .then((saved) => {
         if (!saved) return;
         // A model chosen by name is kept now, so it joins the listed choices.
@@ -415,14 +413,14 @@ function DictationRow({ remote }: { remote: boolean }) {
   const dictation = useShellStore((s) => s.dictation);
   const picking = useShellStore((s) => s.pickingDictationKey);
   const save = useSettingSave(async () => {
-    const saved = await window.infinitary.settings.getDictation();
+    const saved = await window.heygm.settings.getDictation();
     useShellStore.getState().applyDictation(saved);
     return saved;
   });
   const write = useCallback(
     (next: DictationSettings) => {
       void save.save(async () => {
-        const saved = await window.infinitary.settings.setDictation(next);
+        const saved = await window.heygm.settings.setDictation(next);
         useShellStore.getState().applyDictation(saved);
         return saved;
       });
@@ -503,7 +501,7 @@ function DictationRow({ remote }: { remote: boolean }) {
 }
 
 /**
- * Stop, beside Infinitary started by a command (docs/run.md, "Quit and
+ * Stop, beside HeyGM started by a command (docs/run.md, "Quit and
  * Stop"): quitting closes only the window, so this row is where the person
  * ends the first mate and crew. A first press arms it, as Purge does.
  */
@@ -517,7 +515,7 @@ function StopCommandRow() {
       return;
     }
     setStopping(true);
-    void window.infinitary.app
+    void window.heygm.app
       .stopCommand()
       .then((stopped) => setNote(stopped ? null : m.settingsCommandStopFailed()))
       .catch((caught: unknown) =>
@@ -550,14 +548,14 @@ function StopCommandRow() {
 }
 
 function HomeLoginRow({ computer }: { computer: string }) {
-  const login = useSettingSave(() => window.infinitary.presence.homeLogin());
+  const login = useSettingSave(() => window.heygm.presence.homeLogin());
   useEffect(() => {
     void login.refresh();
   }, [login.refresh]);
   const platform = login.value?.platform;
   const change = (enabled: boolean) =>
     login.save(async () => {
-      const actual = await window.infinitary.presence.setHomeLogin(enabled).catch(() => null);
+      const actual = await window.heygm.presence.setHomeLogin(enabled).catch(() => null);
       if (actual?.startAtLogin !== enabled) throw new Error(m.settingsSaveFailed());
       return actual;
     });
@@ -610,8 +608,8 @@ export function GeneralTab() {
   const byCommand = thisMac?.role === "home" && thisMac.byCommand === true && !thisMac.command;
   // Presence (D-17): dock on, start-at-login off by default; both live in
   // main (login item with the OS, dock visibility persisted).
-  const presenceSave = useSettingSave(() => window.infinitary.presence.get());
-  const notificationSave = useSettingSave(() => window.infinitary.settings.getNotifications());
+  const presenceSave = useSettingSave(() => window.heygm.presence.get());
+  const notificationSave = useSettingSave(() => window.heygm.settings.getNotifications());
   const [presenceField, setPresenceField] = useState<keyof PresenceSettings>("startAtLogin");
   const presence = presenceSave.value;
   const notifications = notificationSave.value;
@@ -631,7 +629,7 @@ export function GeneralTab() {
 
   useEffect(() => {
     let live = true;
-    void window.infinitary.retention
+    void window.heygm.retention
       .scope()
       .then(({ knowledge }) => {
         if (!live) return;
@@ -644,7 +642,7 @@ export function GeneralTab() {
   }, []);
 
   const saveNotifications = (enabled: boolean) => {
-    void notificationSave.save(() => window.infinitary.settings.setNotifications(enabled));
+    void notificationSave.save(() => window.heygm.settings.setNotifications(enabled));
   };
 
   const savePresence = (next: PresenceSettings, field: keyof PresenceSettings) => {
@@ -652,8 +650,8 @@ export function GeneralTab() {
     void presenceSave.save(async () => {
       // Another window can change startup while General stays open here. A Dock press
       // must not put back the login setting this window first read.
-      const current = await window.infinitary.presence.get();
-      return window.infinitary.presence.set({ ...current, [field]: next[field] });
+      const current = await window.heygm.presence.get();
+      return window.heygm.presence.set({ ...current, [field]: next[field] });
     });
   };
 
@@ -666,7 +664,7 @@ export function GeneralTab() {
     purgeInFlight.current = true;
     setPurging(true);
     setPurgedNote(null);
-    void window.infinitary.retention
+    void window.heygm.retention
       .purge()
       .then(({ purgedTasks }) => {
         setPurgedNote(purgedTasksText(purgedTasks));

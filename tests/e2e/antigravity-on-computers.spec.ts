@@ -67,7 +67,7 @@ test("a paired computer receives Google's code from home for its Antigravity fol
       };
     });
     const opened = () => app.evaluate(() => (globalThis as unknown as { opened: string[] }).opened);
-    const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+    const invite = await page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
     const joined = await joinHome({
       text: invite.link,
       dataDir: worker.dataDir,
@@ -130,7 +130,7 @@ test("a paired computer receives Google's code from home for its Antigravity fol
       await code.fill(CODE);
       await pressKey(code, "Enter");
       await expect.poll(() => agy.log().flatMap((entry) => entry.code ?? [])).toEqual([CODE]);
-      const signIns = () => page.evaluate(() => window.infinitary.devices.signIns());
+      const signIns = () => page.evaluate(() => window.heygm.devices.signIns());
       await expect
         .poll(async () => {
           const rows = await signIns();
@@ -150,7 +150,7 @@ test("a paired computer receives Google's code from home for its Antigravity fol
           ["model:claude+gpt:7d", 100],
           ["model:gemini:7d", 98],
         ]);
-      const dir = process.env.INFINITARY_ANTIGRAVITY_EVIDENCE;
+      const dir = process.env.HEYGM_ANTIGRAVITY_EVIDENCE;
       if (dir) await heroShot(app, page, { region: group, name: "antigravity-on-computers", dir });
       // Approved work-computer plan, part 2: the row's menu signs in with another
       // Google account there. The program now answers as signed in, so the folder's
@@ -212,7 +212,7 @@ test("a Gemini crewmate resumes on the work computer and its signed-out account 
   });
   agyHome(agy)(worker.homeDir);
   const env = { ...worker.env, ...ANTIGRAVITY_ON };
-  const userData = scratchDir("infinitary-paired-antigravity-home-");
+  const userData = scratchDir("heygm-paired-antigravity-home-");
   const port = await claimedPort();
   const pairing = new DevicePairing({
     dir: join(userData, "devices"),

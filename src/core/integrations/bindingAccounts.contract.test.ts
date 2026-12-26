@@ -5,7 +5,7 @@ import { integrationKeys } from "../../../tests/helpers/integrationKeys";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { hostEnv } from "../hostEnv";
 import type { IntegrationBinding } from "./binding";
-import { INFINITARY_COMMAND } from "./commandWords";
+import { HEYGM_COMMAND } from "./commandWords";
 import {
   discordIntegration,
   forgeHostIntegration,
@@ -49,7 +49,7 @@ const gateway = {
 };
 
 function registered(): Record<IntegrationKind, IntegrationBinding> {
-  const root = scratchDir("infinitary-binding-accounts-");
+  const root = scratchDir("heygm-binding-accounts-");
   const forgeHost = (kind: "gitlab" | "github-enterprise" | "bitbucket") =>
     forgeHostIntegration(kind, {
       signIns: signIns as never,
@@ -86,7 +86,7 @@ function registered(): Record<IntegrationKind, IntegrationBinding> {
     inbox: new Inbox({
       dir: join(root, "integrations", INBOX_ID),
       dataDir: root,
-      command: join(resolve(__dirname, "../../../resources/axi-bin"), INFINITARY_COMMAND),
+      command: join(resolve(__dirname, "../../../resources/axi-bin"), HEYGM_COMMAND),
       defaultDataDir: join(root, "elsewhere"),
       linkDir: join(root, "bin"),
     }).binding(),

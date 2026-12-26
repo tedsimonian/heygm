@@ -210,7 +210,7 @@ describe("CardService evidence", () => {
   });
 
   it("uses the current answer hold across reopen and restart without erasing historical messages or choices", () => {
-    const directory = scratchDir("infinitary-thread-witness-");
+    const directory = scratchDir("heygm-thread-witness-");
     let { db, tasks, cardStore, make } = setup(openDatabase(directory));
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     let cards = make();
@@ -304,7 +304,7 @@ describe("CardService evidence", () => {
   });
 
   it("says who owes each thread an answer from the current lifecycle, across reopen, close and restart (FI3-359)", () => {
-    const directory = scratchDir("infinitary-thread-owed-");
+    const directory = scratchDir("heygm-thread-owed-");
     let { db, tasks, make } = setup(openDatabase(directory));
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     seedTask(tasks, { id: "t2", title: "Ship it", status: "idle" });

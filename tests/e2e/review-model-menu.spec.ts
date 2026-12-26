@@ -129,10 +129,10 @@ function xaiWorld(dir: string) {
 async function placeModels(page: Page): Promise<void> {
   await page.evaluate(
     async ([grok, heavy, mini]) => {
-      await window.infinitary.models.setSlotMembership(grok, "medium", true);
-      await window.infinitary.models.setSlotMembership(heavy, "high", true);
-      await window.infinitary.models.setSlotMembership(heavy, "premium", true);
-      await window.infinitary.models.setSlotMembership(mini, "high", true);
+      await window.heygm.models.setSlotMembership(grok, "medium", true);
+      await window.heygm.models.setSlotMembership(heavy, "high", true);
+      await window.heygm.models.setSlotMembership(heavy, "premium", true);
+      await window.heygm.models.setSlotMembership(mini, "high", true);
     },
     [`xai/${GROK}`, `xai/${HEAVY}`, `xai/${MINI}`] as const,
   );
@@ -142,7 +142,7 @@ const menus = (page: Page) => page.getByRole("menu");
 const item = (page: Page, id: string) => page.locator(`[data-menu-item="${id}"]`);
 
 async function board(page: Page): Promise<TaskView[]> {
-  return (await page.evaluate(() => window.infinitary.tasks.board())).tasks;
+  return (await page.evaluate(() => window.heygm.tasks.board())).tasks;
 }
 
 async function taskRow(page: Page, match: (task: TaskView) => boolean): Promise<TaskView> {
@@ -153,7 +153,7 @@ async function taskRow(page: Page, match: (task: TaskView) => boolean): Promise<
 
 /** The model a task runs on, as its record names it; null until it is assigned. */
 async function modelOf(page: Page, id: string): Promise<string | null> {
-  return (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id)).modelLabel;
+  return (await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id)).modelLabel;
 }
 
 /** Opens the chevron's menu by pointer, opens Normal and picks the running model there. */
@@ -166,7 +166,7 @@ async function pickRunning(page: Page, chevron: ReturnType<Page["locator"]>): Pr
 
 test("Critique's model menu: a pick sets the button and starts nothing, Auto and Delete clear it, keys open it, and the press critiques on the pick", async () => {
   test.setTimeout(240_000);
-  const userDataDir = scratchDir("infinitary-review-model-menu-plan-");
+  const userDataDir = scratchDir("heygm-review-model-menu-plan-");
   const repo = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   seedProject(db, {
@@ -186,7 +186,7 @@ test("Critique's model menu: a pick sets the button and starts nothing, Auto and
     scenarios: [planCritique],
     userDataDir,
     modelsJson: world.modelsJson,
-    env: { INFINITARY_QUOTA_FIXTURE_DIR: world.quotaDir },
+    env: { HEYGM_QUOTA_FIXTURE_DIR: world.quotaDir },
   });
   const { page, app } = launched;
   await resizeWindow(app, page, { width: 1200, height: 900 });
@@ -298,7 +298,7 @@ test("Critique's model menu: a pick sets the button and starts nothing, Auto and
 
 test("Review carefully's model menu: the press reviews on the picked model and the builder's timeline names it", async () => {
   test.setTimeout(240_000);
-  const userDataDir = scratchDir("infinitary-review-model-menu-merge-");
+  const userDataDir = scratchDir("heygm-review-model-menu-merge-");
   const repo = seedRepo(userDataDir);
   const repoDir = repo.repoDir;
   github = await startGitHubStub();
@@ -328,7 +328,7 @@ test("Review carefully's model menu: the press reviews on the picked model and t
     scenarios: [reviewCarefully, reviewedTier],
     userDataDir,
     modelsJson: world.modelsJson,
-    env: { ...github.env, INFINITARY_QUOTA_FIXTURE_DIR: world.quotaDir },
+    env: { ...github.env, HEYGM_QUOTA_FIXTURE_DIR: world.quotaDir },
   });
   const { page, app } = launched;
   await resizeWindow(app, page, { width: 1200, height: 800 });
@@ -364,7 +364,7 @@ test("Review carefully's model menu: the press reviews on the picked model and t
   const line = m.cardReviewModelStarted({ review: review.key, model: PICK });
   await expect
     .poll(async () =>
-      (await page.evaluate((id) => window.infinitary.tasks.detail(id), builder.id)).events.some(
+      (await page.evaluate((id) => window.heygm.tasks.detail(id), builder.id)).events.some(
         (event) => event.text === line,
       ),
     )
@@ -375,7 +375,7 @@ test("Review carefully's model menu: the press reviews on the picked model and t
 test("a pick on one Mac's card shows on another Mac controlling the same first mate, and Auto there clears it on both", async () => {
   // Two launches: the first mate's computer and the Mac that joins it.
   test.setTimeout(240_000);
-  const userDataDir = scratchDir("infinitary-review-model-menu-windows-");
+  const userDataDir = scratchDir("heygm-review-model-menu-windows-");
   const repo = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   seedProject(db, {
@@ -395,7 +395,7 @@ test("a pick on one Mac's card shows on another Mac controlling the same first m
     scenarios: [planCritique],
     userDataDir,
     modelsJson: world.modelsJson,
-    env: { INFINITARY_QUOTA_FIXTURE_DIR: world.quotaDir, INFINITARY_DEVICE_NAME: "MacBook Pro" },
+    env: { HEYGM_QUOTA_FIXTURE_DIR: world.quotaDir, HEYGM_DEVICE_NAME: "MacBook Pro" },
   });
   const { page } = launched;
   const input = promptInput(page);
@@ -405,7 +405,7 @@ test("a pick on one Mac's card shows on another Mac controlling the same first m
   const card = shownCard(page, PLAN_CRITIQUE_CARD_TITLE);
   await expect(card).toBeVisible({ timeout: 60_000 });
   await placeModels(page);
-  joined = await joinAsView(launched, { INFINITARY_DEVICE_NAME: "MacBook Air" });
+  joined = await joinAsView(launched, { HEYGM_DEVICE_NAME: "MacBook Air" });
   const view = joined.page;
   await showCard(view, PLAN_CRITIQUE_CARD_TITLE);
   const there = shownCard(view, PLAN_CRITIQUE_CARD_TITLE);

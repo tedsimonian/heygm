@@ -97,7 +97,7 @@ const stillThere = (root: string, place: string) =>
 it(`removes exactly the left-over locks, in each of ${CASES.length} cases of one file`, async () => {
   const wrong: string[] = [];
   for (const one of CASES) {
-    const root = scratchDir("infinitary-locks-");
+    const root = scratchDir("heygm-locks-");
     plant(root, one);
     const removed = await removeLeftOverLocks(join(root, ".git"), NOW);
     const expected = leftOver(one) ? [one.place.path] : [];
@@ -109,7 +109,7 @@ it(`removes exactly the left-over locks, in each of ${CASES.length} cases of one
 });
 
 it("removes every left-over lock at once, and nothing else, from a folder with an old empty file in each place", async () => {
-  const root = scratchDir("infinitary-locks-");
+  const root = scratchDir("heygm-locks-");
   for (const place of PLACES) plant(root, { place, kind: "file", size: 0, ageMs: 3 * DAY_MS });
   const removed = await removeLeftOverLocks(join(root, ".git"), NOW);
   const expected = PLACES.filter((place) => place.onARef).map((place) => place.path);

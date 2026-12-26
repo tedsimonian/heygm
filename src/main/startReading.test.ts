@@ -60,14 +60,14 @@ it("limits the GitHub problem form to the startup facts", () => {
     log: process.cwd(),
   } as const;
   const draft = new URL(startDetails(reading, "0.8.19", "macOS 15", "arm64").url);
-  expect(draft.pathname).toBe("/infinitary-labs/infinitary-apps/issues/new");
+  expect(draft.pathname).toBe("/tedsimonian/heygm/issues/new");
   expect(Object.fromEntries(draft.searchParams)).toEqual({
     template: "bug.yml",
-    title: "Infinitary startup: personal-workspace",
+    title: "HeyGM startup: personal-workspace",
     version: "0.8.19",
     system: "macOS 15 (arm64)",
     "what-happened":
-      "Infinitary 0.8.19\nmacOS 15 (arm64)\nstalled: personal-workspace\n54 s · 30 s on step\nRestarts: 1",
+      "HeyGM 0.8.19\nmacOS 15 (arm64)\nstalled: personal-workspace\n54 s · 30 s on step\nRestarts: 1",
   });
 });
 

@@ -57,7 +57,7 @@ const crewStatus = boundTool({
 function movingAccount() {
   const box = claudeSeatBox(api);
   const terminal = box.configDir;
-  const own = join(box.home, ".claude-infinitary-acct");
+  const own = join(box.home, ".claude-heygm-acct");
   mkdirSync(own, { recursive: true });
   const account = { folder: terminal };
   const upkeep = new Set<(now: number) => void>();

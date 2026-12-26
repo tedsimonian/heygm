@@ -10,7 +10,7 @@ import {
 import type { RepoPolicyPatch, RepoView } from "@shared/repos";
 
 /**
- * A repository's settings from its own `.infinitary/settings.json`
+ * A repository's settings from its own `.heygm/settings.json`
  * (docs/project-files.md, "Settings"), laid over the app's own saved row.
  * A key the applied file sets wins; a key it leaves out keeps the app's
  * saved value, which the file never overwrites, so removing a key returns

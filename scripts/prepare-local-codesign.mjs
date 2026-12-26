@@ -46,7 +46,7 @@ import {
   signWithLocalIdentity,
 } from "./local-codesign.mjs";
 
-const PREFIX = "[infinitary]";
+const PREFIX = "[heygm]";
 
 /**
  * The lifecycle stages a package manager runs as part of an install; it names

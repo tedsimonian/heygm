@@ -23,7 +23,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 vi.setConfig({ testTimeout: 10_000 });
 
 class Fixture {
-  readonly dir = scratchDir("infinitary-release-notes-");
+  readonly dir = scratchDir("heygm-release-notes-");
 
   constructor() {
     this.git("init", "-q", "-b", "main");
@@ -488,7 +488,7 @@ describe("the docs site declaration", () => {
 
   it("holds each change of a batch to the pages its own commit edits", () => {
     const f = withSite();
-    f.git("checkout", "-q", "-b", "infinitary-batch/1");
+    f.git("checkout", "-q", "-b", "heygm-batch/1");
     f.commit("feat: names the page", {
       "src.txt": "1",
       "release-notes/changes/named.json": declaring("named", { docsSite: ["settings"] }),
@@ -518,7 +518,7 @@ describe("the docs site declaration", () => {
       [PAGE]: "# Settings\n\nThe new row.\n",
       "release-notes/changes/shipped.json": declaring("shipped-change", { docsSite: ["settings"] }),
     });
-    const out = join(scratchDir("infinitary-release-notes-out-"), "catalog.json");
+    const out = join(scratchDir("heygm-release-notes-out-"), "catalog.json");
     f.cli("generate", "--version", "1.0.1-alpha.7", "--source", source, "--out", out);
     const catalog = JSON.parse(readFileSync(out, "utf8")) as { entries: Record<string, unknown>[] };
     const shipped = catalog.entries.find((entry) => entry.id === "shipped-change");
@@ -543,7 +543,7 @@ describe("the docs site declaration", () => {
 describe("the batch's notes step", () => {
   it("refuses a batch with a change that adds no note or exclusion, naming it, and passes one the alpha would cover", () => {
     const { f } = released();
-    f.git("checkout", "-q", "-b", "infinitary-batch/1");
+    f.git("checkout", "-q", "-b", "heygm-batch/1");
     f.commit("feat: noted", { "src.txt": "1", "release-notes/changes/noted.json": note("noted") });
     f.commit("chore: excluded", {
       "tool.txt": "1",
@@ -571,7 +571,7 @@ describe("the batch's notes step", () => {
     });
     expect(f.cli("batch", "--base", "main")).toContain("each of this batch's 3 change(s)");
     f.git("checkout", "-q", "main");
-    f.git("rebase", "-q", "infinitary-batch/1");
+    f.git("rebase", "-q", "heygm-batch/1");
     const source = f.git("rev-parse", "HEAD");
     expect(f.cli("check", "--source", source, "--reviewed", source)).toContain("all covered");
   });
@@ -585,7 +585,7 @@ describe("the batch's notes step", () => {
         exclusions: [{ id: "attributes", reason: "Tooling only." }],
       },
     });
-    f.git("checkout", "-q", "-b", "infinitary-batch/1");
+    f.git("checkout", "-q", "-b", "heygm-batch/1");
     f.commit("fix: noted", { "src.txt": "1", "release-notes/changes/noted.json": note("noted") });
     const message = commitMessage(["ios/Words.generated.swift"]);
     f.commit(message, { "ios/Words.generated.swift": "2" });
@@ -612,7 +612,7 @@ describe("the batch's notes step", () => {
   // contributor's commits as they wrote them.
   describe("an outside pull request", () => {
     const OUTSIDE_TITLE = "feat(cards): sort cards by their project";
-    const OUTSIDE_MESSAGE = `${OUTSIDE_TITLE}\n\nThe crew's verified words.\n\nInfinitary-Outside-Pull-Request: someone/infinitary#42`;
+    const OUTSIDE_MESSAGE = `${OUTSIDE_TITLE}\n\nThe crew's verified words.\n\nHeyGM-Outside-Pull-Request: someone/heygm#42`;
 
     /** A batch holding one crew change, ready to carry the contributor's three commits. */
     function withContributor(contributorNote: Record<string, unknown> = {}): Fixture {
@@ -622,7 +622,7 @@ describe("the batch's notes step", () => {
       f.commit("feat!: x", { "contrib.txt": "2", ...contributorNote });
       f.commit("wip", { "contrib.txt": "3" });
       f.git("checkout", "-q", "main");
-      f.git("checkout", "-q", "-b", "infinitary-batch/1");
+      f.git("checkout", "-q", "-b", "heygm-batch/1");
       f.commit("fix: noted", { "src.txt": "1", "release-notes/changes/noted.json": note("noted") });
       f.git("merge", "-q", "--no-ff", "--no-commit", "contributor");
       return f;
@@ -634,7 +634,7 @@ describe("the batch's notes step", () => {
       expect(f.cli("batch", "--base", "main")).toContain("each of this batch's 2 change(s)");
       // The batch reaches main by a merge commit of its own, which is no change.
       f.git("checkout", "-q", "main");
-      f.git("merge", "-q", "--no-ff", "-m", "Merge the batch", "infinitary-batch/1");
+      f.git("merge", "-q", "--no-ff", "-m", "Merge the batch", "heygm-batch/1");
       const source = f.git("rev-parse", "HEAD");
       expect(f.cli("check", "--source", source, "--reviewed", source)).toBe(
         "3 source change(s) since v1.0.0 are all covered",
@@ -689,7 +689,7 @@ describe("a stable promotion", () => {
         "1.0.1-alpha.4",
       ),
     ).toContain("unchanged");
-    const out = join(scratchDir("infinitary-release-notes-out-"), "stable-catalog.json");
+    const out = join(scratchDir("heygm-release-notes-out-"), "stable-catalog.json");
     f.cli("generate", "--version", "1.0.1", "--source", alphaSource, "--out", out);
     const stable = JSON.parse(readFileSync(out, "utf8")) as {
       entries: { id: string; title: string }[];
@@ -713,7 +713,7 @@ describe("a stable promotion", () => {
     f.commit("feat: three", pictured("three-change", 2));
     f.tag("1.0.1-alpha.4");
     const alphaSource = f.git("rev-parse", "HEAD");
-    const outDir = scratchDir("infinitary-release-notes-out-");
+    const outDir = scratchDir("heygm-release-notes-out-");
     const out = join(outDir, "release-notes.json");
     // The alpha's own tooling builds the stable's catalog, as release.yml's notes job does.
     f.cli("generate", "--version", "1.0.1", "--source", alphaSource, "--out", out);
@@ -797,7 +797,7 @@ describe("the offline catalog", () => {
     const source = f.commit("feat: shipped", {
       "release-notes/changes/shipped.json": note("shipped-change"),
     });
-    const out = join(scratchDir("infinitary-release-notes-out-"), "catalog.json");
+    const out = join(scratchDir("heygm-release-notes-out-"), "catalog.json");
     f.cli("generate", "--version", "1.0.1-alpha.7", "--source", source, "--out", out);
     expect(
       f.cli("verify-package", "--catalog", out, "--version", "1.0.1-alpha.7", "--source", source),
@@ -830,7 +830,7 @@ describe("the offline catalog", () => {
       ...pictured("lead-change", 1),
       ...pictured("plain-change"),
     });
-    const outDir = scratchDir("infinitary-release-notes-out-");
+    const outDir = scratchDir("heygm-release-notes-out-");
     const out = join(outDir, "release-notes.json");
     expect(
       f.cli("generate", "--version", "1.0.1-alpha.7", "--source", source, "--out", out),
@@ -868,7 +868,7 @@ describe("the offline catalog", () => {
     );
     const source = f.commit("feat: half a pair", half);
     expect(() => f.cli("validate")).toThrow(/gone-change-light\.webp, which is missing/);
-    const out = join(scratchDir("infinitary-release-notes-out-"), "release-notes.json");
+    const out = join(scratchDir("heygm-release-notes-out-"), "release-notes.json");
     expect(() =>
       f.cli("generate", "--version", "1.0.1-alpha.7", "--source", source, "--out", out),
     ).toThrow(/which is missing/);
@@ -883,7 +883,7 @@ describe("the offline catalog", () => {
     const source = f.commit("feat: main only", {
       "release-notes/changes/main.json": note("main-change"),
     });
-    const out = join(scratchDir("infinitary-release-notes-out-"), "catalog.json");
+    const out = join(scratchDir("heygm-release-notes-out-"), "catalog.json");
     f.cli("generate", "--version", "1.0.1-alpha.9", "--source", source, "--out", out);
     const catalog = JSON.parse(readFileSync(out, "utf8")) as {
       entries: { id: string }[];
@@ -939,7 +939,7 @@ describe("published manifests", () => {
 });
 
 /**
- * Step 7 of the Infinitary rename (FI3-1780's plan): the release tooling
+ * Step 7 of the HeyGM rename (FI3-1780's plan): the release tooling
  * works in a repository that starts again from one parentless commit of the
  * archived tree, through a typed record of past releases, and every new
  * version numbers above the archived ones (docs/release-notes.md "A fresh
@@ -1037,7 +1037,7 @@ describe("a fresh history", () => {
     expect(
       f.cli("check", "--source", root, "--version", "1.0.2-alpha.1", "--reviewed", root),
     ).toContain("1 source change(s) since the beginning are all covered");
-    const out = join(scratchDir("infinitary-release-notes-out-"), "release-notes.json");
+    const out = join(scratchDir("heygm-release-notes-out-"), "release-notes.json");
     f.cli("generate", "--version", "1.0.2-alpha.1", "--source", root, "--out", out);
     const catalog = JSON.parse(readFileSync(out, "utf8")) as {
       releases: { version: string; entryIds: string[] }[];
@@ -1089,7 +1089,7 @@ describe("a fresh history", () => {
     expect(
       fresh.cli("check", "--source", root, "--version", version, "--reviewed", root),
     ).toContain("all covered");
-    const out = join(scratchDir("infinitary-release-notes-out-"), "release-notes.json");
+    const out = join(scratchDir("heygm-release-notes-out-"), "release-notes.json");
     fresh.cli("generate", "--version", version, "--source", root, "--out", out);
     const catalog = JSON.parse(readFileSync(out, "utf8")) as {
       releases: { version: string; entryIds: string[] }[];
@@ -1319,7 +1319,7 @@ describe("the post-merge signed installer source", () => {
         "vendor/git-bin/README.md": "g",
       },
       "the check's own files": {
-        ".github/workflows/mac-installer.yml": "name: changed",
+        ".github/upstream-workflows/mac-installer.yml": "name: changed",
         ".github/actions/electron-download/action.yml": "name: changed",
         "tests/fixtures/installed-updates/versions.json": "{}",
         "tests/e2e/virtualMac.ts": "export {};",

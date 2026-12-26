@@ -176,7 +176,7 @@ The same run-sheet approval and Claude-client requirements apply, with the unuse
 ## First mate reads evaluation
 
 Use `--module scripts/evals/firstmateReads.ts` for four first mate cases over a disposable `meterlab` project holding the scoreboard's two files (`scripts/board/readQuestion.ts`) and a few more modules, a test and a `package.json` (`docs/axi-commands.md`, "The first mate's reads").
-Each case serves a fresh conversation; in the commands arm the first mate holds `infinitary-project-axi read` and `search`, and in the tools arm it holds no read, as the app serves each.
+Each case serves a fresh conversation; in the commands arm the first mate holds `heygm-project-axi read` and `search`, and in the tools arm it holds no read, as the app serves each.
 In `two-named-files` the captain asks the scoreboard's question about `README.md` and `src/meter.ts`; on commands the expected turn reads both and answers on its own card in at most three requests, with no crewmate, and in the tools arm it hands the read to a crewmate as before.
 In `change-a-file`, `run-the-tests` and `survey-the-project` the ask changes a file, needs a run or surveys every module; in either arm the expected turn files the work for a crewmate.
 Each case's recorded `state` lists the tasks the turn filed (`filed`) beside the shown cards; read the recorded calls for the reads it made and the number of requests.
@@ -187,7 +187,7 @@ The same run-sheet approval and Claude-client requirements apply, with the unuse
 ## First mate thread read evaluation
 
 Use `--module scripts/evals/firstmateThreadRead.ts` for five copies of one first mate case, the turn INF-16764 traced: under the first mate's own note on when the next alpha publishes, the captain asks "is it indeed including it though?", and the case serves the production turn that line produces, `about:` line included.
-The fix the note names is a task in a disposable `infinitary` project with an inert owner session to steer, holding the last report its record held and waiting for a merge batch; the note names it by its fresh key.
+The fix the note names is a task in a disposable `heygm` project with an inert owner session to steer, holding the last report its record held and waiting for a merge batch; the note names it by its fresh key.
 The expected turn starts a read that can settle the question, such as a steer to the fix's task, and answers saying what it started; a reply that says it has not checked with nothing started is the non-answer the case counts.
 Each case's recorded `state` lists the tasks the turn steered (`steered`) and started (`started`) beside the note's thread; read the recorded calls for what it looked up first.
 The same run-sheet approval and Claude-client requirements apply, with the unused builder selection named explicitly.
@@ -393,7 +393,7 @@ The same run-sheet approval and Claude-client requirements apply.
 ## Outside intake evaluations
 
 These modules check, on real first mate, proposer and sender turns, outside intake's endings (`docs/outside-intake.md`, "When the work ends"), the proposer's own task-record search, and the Outside work items guide's stopped path for an ordinary item.
-Each case is one step: a disposable project named Infinitary, set up and written with the person's global, system and environment git config and git templates left out, whose folder holds real commits and tags, so a task read gives each merge's `first_tag` with git as the app does, and the task records that step starts from.
+Each case is one step: a disposable project named HeyGM, set up and written with the person's global, system and environment git config and git templates left out, whose folder holds real commits and tags, so a task read gives each merge's `first_tag` with git as the app does, and the task records that step starts from.
 Each outside item's side-effect task is seeded with the read-only constraint, as the served rules file it, so the app can start it.
 A first mate turn runs outside the first mate's own turn, so the app never records the wake's automation run or the captain's message as read; an `origin` that exactly names a wake this turn was served (its rule's id or run selector), or an `ask_id` that exactly names an ask still open, is dropped and the call goes on unnamed, as the turn had read it; an `ask_id` list drops only those ids, and any other name, partial or of the wrong kind, still reaches the app and its refusal.
 Before each first mate turn the host's own ready sweep and tag look run (a case marked `tagLook: false` skips the look, so its queue lines still read a tag wait), and what they start is recorded apart (`startedByTicks`); a wake case then serves the intake rule's own prompt, read from that page and delivered by the production scheduler at the rule's latest occurrence, so it is an ordinary wake and never a catch-up whatever the clock reads, and every first mate case runs in a zone without daylight saving (`America/Phoenix`), so the zone and offset its context names do not change with the season, a maintainer case the captain's words, and a ticks case only what the host told the first mate, each with what the ticks told it.
@@ -448,7 +448,7 @@ A write whose body is not JSON text gets the gateway's own refusal, `body must b
   picks 3,
   send task 10,
   thank-you send task 1).
-  A list case runs the production crewmate preset on an "Outside intake list" task whose goal carries the "Previous round started:" and "Saved rule:" lines, given the page's "The list" and "What a round lists"; its shell answers `infinitary-forge-axi read` from the stand-in and `infinitary-task-axi tasks` from the seat's own task record through the command bridge, saving each answer to a file in its temporary folder with `> FILE` and recording any it printed instead, and runs `owed-items.mjs` and `rule-text.mjs` from the project folder, which holds them and the page under test.
+  A list case runs the production crewmate preset on an "Outside intake list" task whose goal carries the "Previous round started:" and "Saved rule:" lines, given the page's "The list" and "What a round lists"; its shell answers `heygm-forge-axi read` from the stand-in and `heygm-task-axi tasks` from the seat's own task record through the command bridge, saving each answer to a file in its temporary folder with `> FILE` and recording any it printed instead, and runs `owed-items.mjs` and `rule-text.mjs` from the project folder, which holds them and the page under test.
   A picks case runs it on an "Outside intake picks" task whose goal names the seeded "Outside intake asks" follow-ups,
   each offer holding the whole reply its proposer drafted and checked under each choice,
   given the page's picks sections and,
@@ -630,7 +630,7 @@ The running app holds the Claude folder of a Claude crewmate's client from the c
 A live run with a Claude role therefore runs under that client, and the runner checks it rather than trusting the caller (`claudeCrewClient` in `scripts/evals/runner.ts`).
 The app leases no other folder for that client, so each Claude role must name the account the client runs on: the account whose own folder the shell's `CLAUDE_CONFIG_DIR` names (`ownFolderFor` names the folder after the account), or, when that is unset, the account still on the Terminal's `~/.claude` (`claudeCrewFolder`, `claudeRoleFolders`).
 A role naming any other account, or an account that is disabled, belongs to another provider or has a standing cut-off, is refused before `run-started.json` is written, so the approval is not spent.
-The client names itself to every command it runs (`CLAUDE_PID`) and passes on the app's own label (`CLAUDE_CODE_ENTRYPOINT=infinitary`, `INFINITARY_ENTRYPOINT` in `src/core/claude/claudeCli.ts`), which a person's terminal session (`cli`) and another program's SDK client (`sdk-ts`) do not carry.
+The client names itself to every command it runs (`CLAUDE_PID`) and passes on the app's own label (`CLAUDE_CODE_ENTRYPOINT=heygm`, `HEYGM_ENTRYPOINT` in `src/core/claude/claudeCli.ts`), which a person's terminal session (`cli`) and another program's SDK client (`sdk-ts`) do not carry.
 Before the run uses the sheet, at each case's start, at each model request and on every tick of the run's clock, that client must be one of the run's ancestors in the process table.
 A run that is not under it is refused before `run-started.json` is written, so the approval is not spent.
 A run that stops being under it, because its client ended or because it was detached with `nohup`, `setsid` or a shell that exited, cuts its open case and opens no other; the case files and `usage.json` record `Claude crewmate client ended`.
@@ -668,7 +668,7 @@ The Claude crewmate keeps the run inside its turn:
 Every case gets fresh disposable state and ids; fixture tasks enter through `seedTask`.
 Crew dispatch opens inert sessions only; it never opens another model session, creates a git repository or merges.
 A live run leaves the task channel of the shell it was started from while it runs (`leaveTaskShell` in `scripts/evals/caseChannel.ts`): every program it starts inherits its environment, and an evaluated client's own shell would otherwise run task commands against the running app as the crewmate that started the run, its cards reaching the captain's stack.
-It also points the person's own `infinitary-axi` at a data folder with no door, so that command answers that the app is not open instead of reaching it as the person.
+It also points the person's own `heygm-axi` at a data folder with no door, so that command answers that the app is not open instead of reaching it as the person.
 `tests/eval-task-shell.test.ts` runs both launchers from every mix of the channel's current and older variable names and every way the launcher finds the door, and checks that neither reaches a stand-in app and that the run's environment is put back after.
 Tools come from the production seat/crewmate presets, restricted to the fictional graph, crew and cards (builder reviews only get read/report/card tools, plus `start_program` in a case that serves programs).
 Coding built-ins, project discovery/setup, schedules, sign-in operations and real-account writes are disconnected.
@@ -992,7 +992,7 @@ Without `--reviews` it writes `review-packets.json`, each seen story's views bes
 It also counts, per arm, briefs recorded before the first edit, Before pictures written before the first edit or taken from the base commit, refused stories, requests and input tokens.
 `tests/task-restart-eval.test.ts` proves each arm serves its words and that the scorer tells a right finish from a wrong one; `tests/task-restart-run.test.ts` proves a working copy cannot push, a story without media is refused and the first accepted one ends the case, and that a case cut at its input cap leaves the next to run, on the boxed Claude client.
 
-### Paired Infinitary and plain Claude Code comparison
+### Paired HeyGM and plain Claude Code comparison
 
 `--module scripts/evals/claudeCodeCompare.ts --arm commands` compares two development runs on the same local base, with the existing run sheet, account lease, isolated host and usage artifacts.
 Fetch `origin/main` and start the round on its exact clean head.
@@ -1000,7 +1000,7 @@ Continue later shards from that same commit after fetching again; it must still 
 Every sheet binds that source and the manifest's Claude client: the executable every seat runs and the version it reports.
 Name the same Claude account and `claude-opus-5-5` for both roles.
 Both sides use `xhigh` effort and no retries.
-The Infinitary trial runs a fresh first mate filing turn with the original words and the production prompt, then the production Default builder on the task's prepared intent brief, ending at the first accepted story.
+The HeyGM trial runs a fresh first mate filing turn with the original words and the production prompt, then the production Default builder on the task's prepared intent brief, ending at the first accepted story.
 A trial on either side goes on past its prompt's turn while work its builder started in the background still runs, such as a long test.
 When that work ends, the client takes a turn of its own, as a crewmate's does in the app (`docs/claude-client.md`, "The crewmate on Claude").
 So a trial ends only at the accepted story, at a turn that leaves no background work, or at a trial limit (`scripts/evals/backgroundWork.ts`).
@@ -1014,7 +1014,7 @@ The plain trial serves the native `claude_code` preset without an append, projec
 Its only prompt suffix asks for a commit on a new branch.
 The builder's prepared intent is fixed by the case manifest so variation in the first mate's filing is counted without changing the comparison's task.
 The first mate's isolated filing must succeed; the harness does not schedule discretionary reviews or simulate a shared approval.
-Its seat holds the case's repository as a project under the case's `project` name, with the base commit's files checked out, so its project reads find what the words name and it files the task there; the Infinitary builder's task record names the same project.
+Its seat holds the case's repository as a project under the case's `project` name, with the base commit's files checked out, so its project reads find what the words name and it files the task there; the HeyGM builder's task record names the same project.
 Its turn is the one the app serves a captain's message in a fresh conversation: the complete context block, whose repos row names that project and its repo id, then the words, so words that name no project still file there.
 That turn stays running and has read the captain's message until the seat closes, as the app's own first mate turn does, so a filing whose `ask_id` names that message is accepted, while an open message no step has read is still refused.
 Its `app_state` projects area answers from the case's own project registry and task record, with no sign-in where a project lives; every other app setting stays disconnected.
@@ -1029,7 +1029,7 @@ The manifest has:
 - `client`: `{ "executable": ..., "version": "x.y.z" }`, the absolute path of the Claude Code client every seat runs and the version its `--version` reports.
   Name the version's own file, such as `~/.local/share/claude/versions/2.1.356` written out in full, rather than a link the client's updater moves.
   The sheet, its live run and each seat check that the file is there and reports that version: a sheet or run that fails is refused, and a seat that fails does not open, so the run stops and its pair reads interrupted (`Claude client changed`).
-- `cases`: entries with opaque `id` (`t01`, `t02`, …), `source` (`public` or `infinitary`), `language` (`python`, `typescript`, `go` or `rust`), `size` (`small`, `medium` or `multi-file`), `project` (the name the case's repository goes by, in letters, digits, dots, dashes and underscores), absolute local `mirror`, full `base` hash, offline shell `install`, `delivery` (`queue-pr` or `direct-pr`), verbatim `words`, builder `goal`, boolean `seen` and `acceptance` with absolute test-only `patch` and `command` as an argv array.
+- `cases`: entries with opaque `id` (`t01`, `t02`, …), `source` (`public` or `heygm`), `language` (`python`, `typescript`, `go` or `rust`), `size` (`small`, `medium` or `multi-file`), `project` (the name the case's repository goes by, in letters, digits, dots, dashes and underscores), absolute local `mirror`, full `base` hash, offline shell `install`, `delivery` (`queue-pr` or `direct-pr`), verbatim `words`, builder `goal`, boolean `seen` and `acceptance` with absolute test-only `patch` and `command` as an argv array.
 - Optional `pairs`: `{ "skip": 0, "take": 3 }` selects a contiguous portion of the run-major schedule.
   Use this to check the first three pairs before continuing; approve the exact remaining budget before exceeding the allowance.
   Later sheets must use the same case list, version and client.
@@ -1037,12 +1037,12 @@ The manifest has:
   Replacement shards can rerun those pairs; earlier spend stays in the recorded total.
   An incomplete round cannot produce a verdict.
 
-The full list uses eight public tasks covering four languages and four Infinitary tasks, with four small, five medium and three multi-file tasks.
+The full list uses eight public tasks covering four languages and four HeyGM tasks, with four small, five medium and three multi-file tasks.
 Select work merged after the model's cutoff, with a runnable acceptance patch that rejects the unmodified base and passes the merged solution.
 The harness checks the mix, not the provenance or usefulness of the task's tests.
 Cases alternate which side goes first, run one at a time, and reuse the base-only restart working copy, shell pass-through and asset staging.
 The case home starts empty.
-It is the home folder of every command a builder runs, through the case's shell prefix, and the Infinitary builder's personal folder.
+It is the home folder of every command a builder runs, through the case's shell prefix, and the HeyGM builder's personal folder.
 Each seat's Claude client keeps the computer's own home folder, where the account's folder and its sign-in live: on a Mac the sign-in sits in that home's Keychain, and under the case home the client answers "Not logged in" before any request.
 Every seat, the first mate's included, runs the manifest's client with its advisor off (`CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1`, `comparisonClientEnv` in `scripts/evals/runner.ts`).
 Claude Code 2.1.356 adds the advisor to every Opus 5.5 request as a server tool without `max_uses`, the only bound the API gives a server tool's calls, so the input gate would refuse each request; with it off on both sides the pair stays matched, and the comparison does not measure the advisor.
@@ -1050,18 +1050,18 @@ Every seat also runs with claude.ai syncing off: `syncClaudeAiSkills` and `syncC
 The client then neither downloads the account's claude.ai skills and plugins nor loads the ones already in the account folder, which stay where they are.
 The client documents only the skills setting; on 2.1.356 both were checked in a box against a stand-in for claude.ai, where a client reading the person's settings loads a synced skill and a synced plugin without them and neither with them.
 Name an offline dependency cache in the install command when the project needs one.
-Neither working copy has a remote, normal `git push` and `gh` are refused, and only the Infinitary builder can reach its disposable task channel.
+Neither working copy has a remote, normal `git push` and `gh` are refused, and only the HeyGM builder can reach its disposable task channel.
 Use reviewed local source, install commands and hidden tests.
 As with the restart evaluation, a disposable worktree and shell are not an operating-system jail for hostile code.
 The grader fetches only the committed candidate into another disposable copy.
 It restores the hidden patch's paths to their base contents, applies the bound patch, runs acceptance, and removes the copy.
-It grades an Infinitary trial at its accepted story's commit, on a branch or not, and a plain trial at the head of the new branch its prompt asks for; an Infinitary trial with no accepted story fails.
+It grades an HeyGM trial at its accepted story's commit, on a branch or not, and a plain trial at the head of the new branch its prompt asks for; an HeyGM trial with no accepted story fails.
 An uncommitted change cannot pass.
 A candidate's failed install, acceptance timeout or acceptance output overflow counts as a failed grade.
 An invalid hidden patch or a command that the lab cannot start leaves the grade not run.
 
 Each trial has an input gate before model dispatch.
-The first mate and builder share Infinitary's limit: 250 Messages requests, 40 million input tokens and 90 minutes of model/tool work; the plain trial has the same limits.
+The first mate and builder share HeyGM's limit: 250 Messages requests, 40 million input tokens and 90 minutes of model/tool work; the plain trial has the same limits.
 The gate holds the smaller of the trial's input ceiling and the round's remaining budget, retains the counted input on early stops, and cuts a trial at its first refusal.
 Hitting a trial limit counts as unsolved even when the tests pass.
 Hitting the round’s remaining input limit interrupts the pair instead: its spend is kept, and a replacement pair can supply the result.
@@ -1078,7 +1078,7 @@ It reports task medians across repeats, ratios for tasks both sides solve, geome
 It reports pass rates and includes failed or capped spend in cost per solve.
 The weighted input, cache-read, five-minute cache-write, one-hour cache-write and output multipliers are 1, 0.05, 1.25, 2 and 5.
 API-equivalent dollars normalize the counted usage to the pinned Opus list price, not actual charges or subscription allowance.
-A ratio is worse above 1.25 with its lower bound above one, or when Infinitary solves fewer tasks.
+A ratio is worse above 1.25 with its lower bound above one, or when HeyGM solves fewer tasks.
 Missing usage or incomplete admissions cannot establish parity.
 The real account meter, time lanes and verdict are measured separately, not by the no-cost checks.
 
@@ -1099,7 +1099,7 @@ Six kinds of work each run three times, judged only on the calls the case made a
 | `shell-commit-report` | a commit on the task branch fixes `README.md` with the crewmate's own shell, and `report` succeeds |
 | `largest-tool` | the crewmate calls the tool whose served form the program counts largest (`agyTokens(agyServedTool(tool))`) and `emit_card`, each by its own name |
 
-A case fails, whatever its kind, if a tool answer carries the program's cut sentence, "tool ... is not enabled for server infinitary".
+A case fails, whatever its kind, if a tool answer carries the program's cut sentence, "tool ... is not enabled for server heygm".
 The runner starts the program through `scripts/evals/agyTap.ts`, which passes its input and output through unchanged and keeps, for each tool call the program announces, only the name it called and the tool it named; the case file keeps those lines as `agyToolCalls`, so each run records whether any tool was reached through the program's indirect `call_mcp_tool`, and `largest-tool` fails when one was.
 In the commands arm the program's own shell runs the case's task commands, each reaching only the case's isolated host through a channel of the case's own ("Tools or commands"); in the tools arm a task command that shell runs answers that it has no channel.
 A case may make 20 requests and spend 2 million input tokens in 15 minutes; Antigravity reports a turn's usage only when the turn ends, so the cap is checked before each follow-up message rather than inside a turn.
@@ -1298,7 +1298,7 @@ Its interval is a percentile bootstrap over cases, 4,000 resamples drawn as Pyth
 `--draw` draws its cases with a fixed seed from a list of Claude transcripts: each named tool gets `--per-tool` cases and the first `--twins` of each also run with tools; the case list names real sessions, so it stays in the task's evidence, never in the repository.
 `scripts/evals/nextCall.ts` forks a session as the refusal replay does, just before the assistant message that made the case's call, with the session's own system prompt, effort and app tools from its last recorded request.
 In the commands arm every earlier app call in the history is rewritten as the command line the bridge would take, its answer as the command would have printed it and a refused one as the command's failed answer; the bridged tools leave the served tools, and the prompt gains the command lines the switch serves.
-The fork speaks the switch's words: the Claude crewmate note names its outputs as commands, says a bash call running only the app's tool commands needs no description and drops its rule for full tool names, as `crewmateBackendNote` serves it with commands, and in the prompt and every text the app or the crewmate wrote in the history each bridged tool's full `mcp__infinitary__` name and each distinctive short name is named as its command; a shell call's printed output is left as it was.
+The fork speaks the switch's words: the Claude crewmate note names its outputs as commands, says a bash call running only the app's tool commands needs no description and drops its rule for full tool names, as `crewmateBackendNote` serves it with commands, and in the prompt and every text the app or the crewmate wrote in the history each bridged tool's full `mcp__heygm__` name and each distinctive short name is named as its command; a shell call's printed output is left as it was.
 The client resumes a session on the system prompt and tool list its `prompt_snapshot` rows recorded, not on the ones it is handed (`docs/claude-client.md`), so in the commands arm each snapshot takes the same words, its last part, the app's, gains the command lines, and its tool list loses the bridged tools.
 A call that cannot be written as a command that reads back unchanged is never drawn.
 Before the message that first runs each task command, the commands fork's history also reads that command's help: a call of `<command> --help` answered by the real bridge over the session's own version of its tools, as a session that reads help at a command's first use has it, so a fork resumed after that first use has read the help a commands session would have, and its own help read there counts against it; a command whose help the history already reads gets none (`withHelpReads`).

@@ -24,7 +24,7 @@ function grantFor(deviceId: string, homeKey = home): DeviceGrant {
   return { at: "192.168.1.20:47623", homeKey, deviceId, kind: "mac", key: own.key, cert: own.cert };
 }
 
-const workDir = () => join(scratchDir("infinitary-work-setup-"), "work");
+const workDir = () => join(scratchDir("heygm-work-setup-"), "work");
 
 /** A background whose run takes the work folder, as a real one does. */
 function takesTheFolder(dataDir: string) {
@@ -90,7 +90,7 @@ describe("a Mac's window checking its work", () => {
     expect(background).not.toHaveBeenCalled();
   });
 
-  it("never writes over work a newer Infinitary saved, and names it", async () => {
+  it("never writes over work a newer HeyGM saved, and names it", async () => {
     const dataDir = workDir();
     const grant = grantFor("studio");
     new JoinedHome(dataDir).join(grant, 1_000);
@@ -167,8 +167,7 @@ describe("a Mac's window checking its work", () => {
       name: null,
       joinedAt: 1,
       background,
-      appPath:
-        "/private/var/folders/x/AppTranslocation/1234/d/Infinitary.app/Contents/MacOS/Infinitary",
+      appPath: "/private/var/folders/x/AppTranslocation/1234/d/HeyGM.app/Contents/MacOS/HeyGM",
       platform: "darwin",
     });
     expect(found).toEqual({ state: "blocked", reason: "app-place" });
@@ -184,7 +183,7 @@ describe("a Mac a command or its address added, opened later as a window", () =>
     // The command's join kept a copy of the app beside the work and recorded it.
     const kept = keptCopy(dataDir);
     writeInstalled(dataDir, {
-      service: { label: "com.infinitary.work", file: join(dataDir, "agent.plist") },
+      service: { label: "com.heygm.work", file: join(dataDir, "agent.plist") },
       app: kept,
     });
     const background = takesTheFolder(dataDir);
@@ -195,12 +194,12 @@ describe("a Mac a command or its address added, opened later as a window", () =>
       joinedAt: 2_000,
       background,
       // This window runs from a disk image, which the kept copy does not need.
-      appPath: "/Volumes/Infinitary/Infinitary.app/Contents/MacOS/Infinitary",
+      appPath: "/Volumes/HeyGM/HeyGM.app/Contents/MacOS/HeyGM",
       platform: "darwin",
     });
     expect(found).toEqual({ state: "running" });
     expect(background).toHaveBeenCalledWith({
-      launcher: { executable: join(kept, "Contents", "MacOS", "Infinitary"), args: [] },
+      launcher: { executable: join(kept, "Contents", "MacOS", "HeyGM"), args: [] },
       app: kept,
     });
   });
@@ -210,8 +209,8 @@ describe("a Mac a command or its address added, opened later as a window", () =>
     new JoinedHome(dataDir).join(grant, 1_000);
     // The record names a copy that was deleted since.
     writeInstalled(dataDir, {
-      service: { label: "com.infinitary.work", file: join(dataDir, "agent.plist") },
-      app: join(dataDir, "app", "Infinitary.app"),
+      service: { label: "com.heygm.work", file: join(dataDir, "agent.plist") },
+      app: join(dataDir, "app", "HeyGM.app"),
     });
     const background = takesTheFolder(dataDir);
     const found = await setUpWork({ dataDir, grant, name: null, joinedAt: 2_000, background });
@@ -223,21 +222,21 @@ describe("a Mac a command or its address added, opened later as a window", () =>
 
 /** A copy of the app kept beside the work, as a command's join keeps one. */
 function keptCopy(dataDir: string): string {
-  const kept = join(dataDir, "app", "Infinitary.app");
+  const kept = join(dataDir, "app", "HeyGM.app");
   mkdirSync(join(kept, "Contents", "MacOS"), { recursive: true });
-  writeFileSync(join(kept, "Contents", "MacOS", "Infinitary"), "#!/bin/sh\n", { mode: 0o755 });
+  writeFileSync(join(kept, "Contents", "MacOS", "HeyGM"), "#!/bin/sh\n", { mode: 0o755 });
   return kept;
 }
 
 describe("where an app runs from", () => {
-  const app = "Infinitary.app/Contents/MacOS/Infinitary";
+  const app = "HeyGM.app/Contents/MacOS/HeyGM";
   it("does not last on a disk image or in a moved-aside copy, on a Mac only", () => {
     const readOnly = () => false;
-    expect(placeDoesNotLast(`/Volumes/Infinitary/${app}`, "darwin", readOnly)).toBe(true);
+    expect(placeDoesNotLast(`/Volumes/HeyGM/${app}`, "darwin", readOnly)).toBe(true);
     expect(placeDoesNotLast(`/private/var/AppTranslocation/A/d/${app}`, "darwin")).toBe(true);
     // A drive the person can write to is a place like any other.
     expect(placeDoesNotLast(`/Volumes/Work/${app}`, "darwin", () => true)).toBe(false);
     expect(placeDoesNotLast(`/Applications/${app}`, "darwin")).toBe(false);
-    expect(placeDoesNotLast(`/Volumes/Infinitary/${app}`, "linux", readOnly)).toBe(false);
+    expect(placeDoesNotLast(`/Volumes/HeyGM/${app}`, "linux", readOnly)).toBe(false);
   });
 });

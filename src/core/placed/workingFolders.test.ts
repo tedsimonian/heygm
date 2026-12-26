@@ -10,7 +10,7 @@ import { folderOwners, under, workingFoldersFromLsof } from "./workingFolders";
  */
 describe("a program's working folder names its task", () => {
   it("matches a working folder the system names by its real path to the task's folder", async () => {
-    const tasksDir = scratchDir("infinitary-working-folders-");
+    const tasksDir = scratchDir("heygm-working-folders-");
     const work = join(tasksDir, "worktrees", "task-a");
     const temp = join(tasksDir, "tasks", "task-a", "temp");
     const other = join(tasksDir, "worktrees", "task-b");
@@ -48,23 +48,15 @@ describe("a Windows folder holds a path", () => {
   it("whatever case Windows names either in, and never a neighbour that only starts the same", () => {
     // Windows names one folder in more than one case (INF-4253): a program's
     // working folder reads as the shell wrote it, the task's as the app did.
-    const task = ["C:\\Users\\kun\\AppData\\Roaming\\infinitary\\work\\worktrees\\858b7095"];
+    const task = ["C:\\Users\\kun\\AppData\\Roaming\\heygm\\work\\worktrees\\858b7095"];
     expect(
-      under(
-        "c:\\users\\kun\\appdata\\roaming\\infinitary\\work\\worktrees\\858b7095\\src",
-        task,
-        "\\",
-      ),
+      under("c:\\users\\kun\\appdata\\roaming\\heygm\\work\\worktrees\\858b7095\\src", task, "\\"),
     ).toBe(true);
     expect(
-      under("C:\\Users\\kun\\AppData\\Roaming\\infinitary\\work\\worktrees\\858b7095", task, "\\"),
+      under("C:\\Users\\kun\\AppData\\Roaming\\heygm\\work\\worktrees\\858b7095", task, "\\"),
     ).toBe(true);
     expect(
-      under(
-        "C:\\Users\\kun\\AppData\\Roaming\\infinitary\\work\\worktrees\\858b7095-old",
-        task,
-        "\\",
-      ),
+      under("C:\\Users\\kun\\AppData\\Roaming\\heygm\\work\\worktrees\\858b7095-old", task, "\\"),
     ).toBe(false);
   });
 });

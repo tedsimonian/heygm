@@ -203,7 +203,7 @@ export function deviceNoun(device: { system?: DeviceSystem | undefined }): Devic
  * user, and makes users in System Settings; Linux leaves it to the home
  * folder's own permissions, and makes users in the desktop's settings.
  * Windows keeps each user's own folder from every other user who is not an
- * administrator, makes users in Settings, and installs Infinitary for each
+ * administrator, makes users in Settings, and installs HeyGM for each
  * user apart, so that user installs it too.
  */
 export function anotherUserHere(platform: string): {
@@ -224,7 +224,7 @@ export function anotherUserHere(platform: string): {
       get readsHere() {
         return m.settingsDevicesUserReadsWindows();
       },
-      makeUser: "Make the user in Windows Settings first, and install Infinitary as that user.",
+      makeUser: "Make the user in Windows Settings first, and install HeyGM as that user.",
     };
   return platform === "darwin"
     ? {

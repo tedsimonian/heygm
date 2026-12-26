@@ -102,7 +102,7 @@ export function FirstRunGate() {
   // Where the first mate lives, as pressed: nothing until a press, and "ask" after Where I live.
   const [picked, setPicked] = useState<GateChoice | "ask" | null>(null);
   // Another computer's commands end at One already running's paste box, and its
-  // setup, where Infinitary already runs there, at Join by its address.
+  // setup, where HeyGM already runs there, at Join by its address.
   const [joinOpens, setJoinOpens] = useState<
     { opens: "paste" } | { opens: "address"; address: string } | null
   >(null);
@@ -169,11 +169,11 @@ export function FirstRunGate() {
   } | null>(null);
 
   const refresh = useCallback(() => {
-    void window.infinitary.auth
+    void window.heygm.auth
       .providers()
       .then(setProviders)
       .catch(() => {});
-    void window.infinitary.accounts
+    void window.heygm.accounts
       .list()
       .then(setAccounts)
       .catch(() => {});
@@ -182,8 +182,8 @@ export function FirstRunGate() {
   useEffect(() => {
     if (!shown || waits) return;
     refresh();
-    const offPrompt = window.infinitary.auth.onPrompt(setPrompt);
-    const offNotice = window.infinitary.auth.onNotice((incoming) => setNotice(incoming));
+    const offPrompt = window.heygm.auth.onPrompt(setPrompt);
+    const offNotice = window.heygm.auth.onNotice((incoming) => setNotice(incoming));
     return () => {
       offPrompt();
       offNotice();
@@ -216,15 +216,11 @@ export function FirstRunGate() {
     setEnterpriseHost(host);
     cancelled.current = false;
     void runAccountAdd(provider.id, () =>
-      window.infinitary.accounts.add(
-        provider.id,
-        type,
-        host ? { enterpriseHost: host } : undefined,
-      ),
+      window.heygm.accounts.add(provider.id, type, host ? { enterpriseHost: host } : undefined),
     )
       .then(() => {
         // The sign-in finished in the browser: the window comes forward.
-        void window.infinitary.app.controlWindow("front").catch(() => {});
+        void window.heygm.app.controlWindow("front").catch(() => {});
       })
       .catch((caught) => {
         if (cancelled.current) return;
@@ -240,7 +236,7 @@ export function FirstRunGate() {
         // The gate may have just closed: the store re-reads and the
         // caption dissolves; the quota snapshot that follows re-reads too.
         void loadFirstRun();
-        void window.infinitary.quota.refresh().catch(() => {});
+        void window.heygm.quota.refresh().catch(() => {});
         const next = restart.current;
         restart.current = null;
         if (next) start(next.provider, "oauth", next.host);
@@ -249,7 +245,7 @@ export function FirstRunGate() {
   const cancel = () => {
     cancelled.current = true;
     if (busyProviderId) abandonAccountAdd(busyProviderId);
-    void window.infinitary.auth.cancel().catch(() => {});
+    void window.heygm.auth.cancel().catch(() => {});
   };
 
   useEffect(() => {
@@ -286,7 +282,7 @@ export function FirstRunGate() {
   const checkAgain = (check: FreshCheck) => {
     setChecking(true);
     setCheckError(null);
-    void window.infinitary.accounts.custom
+    void window.heygm.accounts.custom
       .recheck(check.accountId)
       .then((view) => {
         const failed = view.models.find((model) => model.failure);
@@ -304,7 +300,7 @@ export function FirstRunGate() {
   const answerPrompt = (value: string | null) => {
     if (!prompt) return;
     if (value === null) cancelled.current = true;
-    void window.infinitary.auth.replyPrompt(prompt.promptId, value);
+    void window.heygm.auth.replyPrompt(prompt.promptId, value);
     answeredSignInPrompt(prompt.promptId);
     setPrompt(null);
   };
@@ -625,7 +621,7 @@ function GateChoices({
 }
 
 /**
- * Another computer, by commands (docs/run.md): install Infinitary there,
+ * Another computer, by commands (docs/run.md): install HeyGM there,
  * start it at boot, make a link, and paste that link in One already
  * running's paste box, which the last step opens.
  */

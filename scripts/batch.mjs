@@ -2,7 +2,7 @@
  * "The swept batch").
  *
  * A batch is one pull request from a branch of this repository whose name
- * starts with infinitary-batch/, one commit per change, merged in one push
+ * starts with heygm-batch/, one commit per change, merged in one push
  * (docs/forge.md, "Batches of your own"). batch-pull-request.yml runs the
  * swept batch on its version, and scripts/batch-pull.mjs reads that run.
  * This module reads it for main.yml's first job: a push whose files are

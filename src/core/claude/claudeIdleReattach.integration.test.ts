@@ -61,7 +61,7 @@ afterEach(async () => {
 });
 
 function box(deps: Partial<ClaudeSessionDeps> = {}) {
-  const home = scratchDir("infinitary-claude-reattach-");
+  const home = scratchDir("heygm-claude-reattach-");
   const client = resolveClaudeExecutable();
   const stub = writeMockClaudeClient(home, {
     turns: {
@@ -74,7 +74,7 @@ function box(deps: Partial<ClaudeSessionDeps> = {}) {
   const cwd = join(home, "worktree");
   mkdirSync(cwd, { recursive: true });
   const configDir = join(home, ".claude");
-  const env = { PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub };
+  const env = { PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: stub };
   const factory = createClaudeSessionFactory({
     configDir,
     env: () => env,

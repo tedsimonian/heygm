@@ -86,7 +86,7 @@ afterEach(() => {
 
 describe("locate_project while macOS holds ~/Documents", () => {
   const homeWithDocuments = () => {
-    const home = scratchDir("infinitary-held-locate-");
+    const home = scratchDir("heygm-held-locate-");
     mkdirSync(join(home, "projects", "meter-scan"), { recursive: true });
     mkdirSync(join(home, "Documents", "meter-scan-notes"), { recursive: true });
     return { home, documents: join(home, "Documents") };
@@ -132,14 +132,14 @@ describe("locate_project while macOS holds ~/Documents", () => {
 
   it("tells the first mate on a Mac that macOS is asking on that Mac's own screen", () => {
     expect(heldFoldersWords(["/Users/sam/Documents"], 4_000, "darwin")).toBe(
-      "Reading /Users/sam/Documents did not finish within 4 seconds. macOS is most likely asking on this Mac's own screen whether Infinitary may open it, and the read waits until someone answers there. Someone at this Mac, or on Screen Sharing to it, can answer; giving Infinitary Full Disk Access in System Settings, Privacy & Security answers it for every folder. Ask again once it is answered.",
+      "Reading /Users/sam/Documents did not finish within 4 seconds. macOS is most likely asking on this Mac's own screen whether HeyGM may open it, and the read waits until someone answers there. Someone at this Mac, or on Screen Sharing to it, can answer; giving HeyGM Full Disk Access in System Settings, Privacy & Security answers it for every folder. Ask again once it is answered.",
     );
   });
 });
 
 describe("project setup's folder check while macOS holds the folder", () => {
   it("refuses at the limit naming the held folder, with no card", async () => {
-    const home = scratchDir("infinitary-held-setup-");
+    const home = scratchDir("heygm-held-setup-");
     const folder = join(home, "Documents", "meter");
     mkdirSync(folder, { recursive: true });
     const cards: string[] = [];

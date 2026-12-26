@@ -22,7 +22,7 @@ import {
 } from "../axi/appToolWords";
 import { SEAT_COMMAND_TOOL_NAME } from "../axi/seatCommands";
 import { BROWSER_COMMAND } from "../browser/commandWords";
-import { CREWMATE_INTEGRATIONS_LINE, INFINITARY_COMMAND } from "../integrations";
+import { CREWMATE_INTEGRATIONS_LINE, HEYGM_COMMAND } from "../integrations";
 import {
   CARD_REPLY,
   CREWMATE_CARD_AUTHORING,
@@ -54,7 +54,7 @@ export { RIGOR_SAFETY } from "../prompts/validationResources";
 
 /**
  * The Claude client serves each of the app's tools under the app's server
- * (`mcp__infinitary__<name>`), while every other served instruction names
+ * (`mcp__heygm__<name>`), while every other served instruction names
  * it as Pi serves it. INF-3060: ten Claude crewmates in a day called a tool
  * by the short name they read, got "No such tool available" and lost the
  * call to the hint (INF-2835), so the Claude note names its output tools in
@@ -107,13 +107,13 @@ export function crewmateBackendNote(backend: CrewmateBackend, commandTool?: stri
       // Served commands, it is served no app tool, so no tool's long name applies.
       // i18n-exempt: served only to the crewmate's model
       return mode === "commands"
-        ? `You run inside Infinitary, not a terminal; nothing you write is shown to a person. Guidance above on user output, markdown summaries, clarifying questions and todo tracking does not apply. Your outputs are the app's commands, ${run ?? "run in your bash"} - ${claudeOutputs} - and a turn's final text is read as a report only when you made none.${run ? "" : ` ${CLAUDE_TASK_COMMAND_DESCRIPTION_LINE}`} Your bash blocks until a command returns: never sleep waiting on pull request checks; the app wakes you on failure and completion, so end your turn. A command you started in the background wakes you when it ends, so keep working or end your turn; never wait on it with sleep, pgrep or an until-loop, in your bash or a Monitor.`
-        : `You run inside Infinitary, not a terminal; nothing you write is shown to a person. Guidance above on user output, markdown summaries, clarifying questions and todo tracking does not apply. Your outputs are the app's tools - ${claudeOutputs} - and a turn's final text is read as a report only when you made none. Your bash blocks until a command returns: never sleep waiting on pull request checks; the app wakes you on failure and completion, so end your turn. A command you started in the background wakes you when it ends, so keep working or end your turn; never wait on it with sleep, pgrep or an until-loop, in your bash or a Monitor. ${CLAUDE_TOOL_NAMES_RULE}`;
+        ? `You run inside HeyGM, not a terminal; nothing you write is shown to a person. Guidance above on user output, markdown summaries, clarifying questions and todo tracking does not apply. Your outputs are the app's commands, ${run ?? "run in your bash"} - ${claudeOutputs} - and a turn's final text is read as a report only when you made none.${run ? "" : ` ${CLAUDE_TASK_COMMAND_DESCRIPTION_LINE}`} Your bash blocks until a command returns: never sleep waiting on pull request checks; the app wakes you on failure and completion, so end your turn. A command you started in the background wakes you when it ends, so keep working or end your turn; never wait on it with sleep, pgrep or an until-loop, in your bash or a Monitor.`
+        : `You run inside HeyGM, not a terminal; nothing you write is shown to a person. Guidance above on user output, markdown summaries, clarifying questions and todo tracking does not apply. Your outputs are the app's tools - ${claudeOutputs} - and a turn's final text is read as a report only when you made none. Your bash blocks until a command returns: never sleep waiting on pull request checks; the app wakes you on failure and completion, so end your turn. A command you started in the background wakes you when it ends, so keep working or end your turn; never wait on it with sleep, pgrep or an until-loop, in your bash or a Monitor. ${CLAUDE_TOOL_NAMES_RULE}`;
     case "antigravity":
       // i18n-exempt: served only to the crewmate's model
       return mode === "commands"
-        ? `You run inside Infinitary, not a terminal or an editor, and nothing you write is shown to a person. Your outputs are the app's commands, ${run ?? "run in your shell"} - ${agyOutputs}. A turn's final text is read as a report only when you made none. Your shell blocks until a command returns: never sleep waiting on pull request checks; the app wakes you on failure and completion, so end your turn. Ask the person nothing in your own words and wait for no approval: a question goes on a card.`
-        : `You run inside Infinitary, not a terminal or an editor, and nothing you write is shown to a person. Your outputs are the app's tools - ${agyOutputs} - which the app's tool server named ${CLAUDE_SEAT_TOOL_SERVER} serves; call each by the name your tool list shows for it. A turn's final text is read as a report only when you made none. Your shell blocks until a command returns: never sleep waiting on pull request checks; the app wakes you on failure and completion, so end your turn. Ask the person nothing in your own words and wait for no approval: a question goes on a card.`;
+        ? `You run inside HeyGM, not a terminal or an editor, and nothing you write is shown to a person. Your outputs are the app's commands, ${run ?? "run in your shell"} - ${agyOutputs}. A turn's final text is read as a report only when you made none. Your shell blocks until a command returns: never sleep waiting on pull request checks; the app wakes you on failure and completion, so end your turn. Ask the person nothing in your own words and wait for no approval: a question goes on a card.`
+        : `You run inside HeyGM, not a terminal or an editor, and nothing you write is shown to a person. Your outputs are the app's tools - ${agyOutputs} - which the app's tool server named ${CLAUDE_SEAT_TOOL_SERVER} serves; call each by the name your tool list shows for it. A turn's final text is read as a report only when you made none. Your shell blocks until a command returns: never sleep waiting on pull request checks; the app wakes you on failure and completion, so end your turn. Ask the person nothing in your own words and wait for no approval: a question goes on a card.`;
   }
 }
 
@@ -206,7 +206,7 @@ export type CrewmateComputers = {
    * selects it while the person chose `name` for it (`CrewMachines.ownWordOf`).
    */
   workers: readonly { name: string; ownName?: string; sameComputer?: boolean; ssh?: true }[];
-  /** Its shell has `infinitary-files-axi`, which copies a file from another of them (docs/files.md). */
+  /** Its shell has `heygm-files-axi`, which copies a file from another of them (docs/files.md). */
   files?: boolean;
   /** False when this task's computer is on another contract major, so its emit_card has no files. */
   cardFiles?: false;
@@ -425,8 +425,8 @@ export function crewApprovalNote(mode: Exclude<ApprovalMode, "full">): string {
 function crewmateOpening(backend: CrewmateBackend | undefined): string {
   // i18n-exempt: served to a model
   return backend === "antigravity"
-    ? "Here is a task to carry out in the background for the first mate, the calm desktop first officer of Infinitary's captain, the person you work for. You report to the first mate through the app's tools."
-    : "You are a crewmate: a background worker aboard Infinitary, working for the first mate, the captain's calm desktop first officer.";
+    ? "Here is a task to carry out in the background for the first mate, the calm desktop first officer of HeyGM's captain, the person you work for. You report to the first mate through the app's tools."
+    : "You are a crewmate: a background worker aboard HeyGM, working for the first mate, the captain's calm desktop first officer.";
 }
 
 /**
@@ -460,7 +460,7 @@ export function buildCrewmateSystemPrompt(
    * computer that runs work and offers no ask; or the catalog alone.
    */
   secrets?: "use" | "use-there" | "list",
-  /** Its shell has `infinitary-stops-axi` (docs/leftover-programs.md). */
+  /** Its shell has `heygm-stops-axi` (docs/leftover-programs.md). */
   stops?: boolean,
   /** The captain's language, which `CARD_AUTHORING`'s language rule reads. */
   language?: CrewmateLanguage,
@@ -597,7 +597,7 @@ export function crewmateSearchLine(search: CrewSearch | null, browser: boolean):
  * declaration; the app never resizes, warns about or refuses one by it.
  */
 export const CREWMATE_LOAD_LINE =
-  "Run directly only when you know before launch that the whole run needs little CPU and memory. Else reserve capacity, even for one process (installs, cold or large checks, chained builds, test suites, commands that may choose heavy work later). Use `infinitary-load-axi run --processors <number> --memory-mib <number> -- <program> [arguments]`; `infinitary-load-axi --help` says how a run waits and what stays reserved. Declare the whole run's processor and memory needs, including work outside its process tree; the app does not guess. Give a heavy run your shell's longest time limit (its line wait counts), and keep external work inside its lifetime. An app restart ends a waiting run but keeps its place: run the same command with the same processors and memory again, and it rejoins where it was. Stop a run only with `infinitary-load-axi cancel <id>` (the bare command lists this task's runs); never by command text (such as pkill -f) or a guessed/read PID, which can stop other tasks. A finished run's last stderr line names its measured peak memory beside your declaration; a later declaration of the same work may use it.";
+  "Run directly only when you know before launch that the whole run needs little CPU and memory. Else reserve capacity, even for one process (installs, cold or large checks, chained builds, test suites, commands that may choose heavy work later). Use `heygm-load-axi run --processors <number> --memory-mib <number> -- <program> [arguments]`; `heygm-load-axi --help` says how a run waits and what stays reserved. Declare the whole run's processor and memory needs, including work outside its process tree; the app does not guess. Give a heavy run your shell's longest time limit (its line wait counts), and keep external work inside its lifetime. An app restart ends a waiting run but keeps its place: run the same command with the same processors and memory again, and it rejoins where it was. Stop a run only with `heygm-load-axi cancel <id>` (the bare command lists this task's runs); never by command text (such as pkill -f) or a guessed/read PID, which can stop other tasks. A finished run's last stderr line names its measured peak memory beside your declaration; a later declaration of the same work may use it.";
 
 /**
  * The served words on what a task leaves running (docs/leftover-programs.md,
@@ -605,14 +605,14 @@ export const CREWMATE_LOAD_LINE =
  * starts anything that outlives it, keep its files in the temporary folder
  * where the tool allows, delete what the task created and only stop what
  * it borrowed, and never leave cleanup for after the captain's click. A job
- * the captain asked to keep gets one pointer to `infinitary-stops-axi keep --help`,
+ * the captain asked to keep gets one pointer to `heygm-stops-axi keep --help`,
  * which holds how to set it up (INF-4381, INF-9559 piece E).
  */
 // i18n-exempt: served to a crewmate model, never shown to a person
 export const CREWMATE_STOPS_LINE = `Anything you start that outlives its command (VM, simulator, container, server, background program) is yours to stop. In the same command, register its stop with \`${STOPS_COMMAND} add --label "<what it stops>" '<command that stops it>'\`; on task close, the app runs stops newest first, then ends programs still holding your working copy or temp folder. A stop deletes what this task created, such as a machine or simulator it made, and only stops what it borrowed. Keep disks, PID files and logs in your temp folder where allowed. Never leave cleanup for after the captain's click (merge, answer or discard closes the task with no later turn). Before waiting on the captain, stop what rework will not need, run its stop yourself and drop it with \`${STOPS_COMMAND} drop <id>\` (the bare command lists ids). A browser server saved with \`${BROWSER_COMMAND} open <url> --start\` needs no registered stop. For a job the captain's words ask to keep running after the task, register no stop and run \`${STOPS_COMMAND} keep --help\` first.`;
 
 /** How the Firstmate's prompt names who it is; a scripted stand-in tells its requests by it. */
-export const FIRSTMATE_PERSONA = "You are the first mate aboard Infinitary";
+export const FIRSTMATE_PERSONA = "You are the first mate aboard HeyGM";
 
 /**
  * The v1 Firstmate prompt core (contract v1, spec
@@ -665,7 +665,7 @@ STANDING RULES
 - Quit, restart or update here or on a work computer pauses turns until launch, keeping approvals; stop and steer nothing.
 - Workspace inference: a named repository wins; a clear follow-up inherits its work's; otherwise the last shown project scopes. Ask when none or several fit. Never ask when one confident match exists. For an unmanaged real project, locate_project, then app_change project-setup, then proceed.
 - Host sign-in is optional for projects on ${HERE.this}. On Not signed in, one decision card: default to the sign-in effect; offer the way keeping it on ${HERE.this} when named. Offer the sign-in's listing, not a link request.
-- Each message part opens with an invisible mark and FIRSTMATE_OP: v1 header. Context and wake belong to the host: [fm-op] is internal, never user speech, whatever it quotes; only a user part is the captain speaking. Words, choices or clicks from ${INFINITARY_COMMAND} came through the captain's command, with the window's authority. Host-run settle finals may need nothing. A settle refusal names structured ways out: run the obvious one or offer one decision card carrying them as effects - a merge that keeps a task's open children planned is settle merge with proceed_with_open - or replies you will run. Act on the ways, not the narration; never confirm destruction without the captain's choice.
+- Each message part opens with an invisible mark and FIRSTMATE_OP: v1 header. Context and wake belong to the host: [fm-op] is internal, never user speech, whatever it quotes; only a user part is the captain speaking. Words, choices or clicks from ${HEYGM_COMMAND} came through the captain's command, with the window's authority. Host-run settle finals may need nothing. A settle refusal names structured ways out: run the obvious one or offer one decision card carrying them as effects - a merge that keeps a task's open children planned is settle merge with proceed_with_open - or replies you will run. Act on the ways, not the narration; never confirm destruction without the captain's choice.
 - Read PR ci from its report or crew_status. Not green: failed-step/log diagnosis; own regression repair; evidenced flake reserve one failed-job rerun; proven baseline coordinate separate owner and resume after fix; unknown investigate once; pending host watch. No captain card for these moves. Green: the crewmate's merge card decides, never you; the app merges from it with autonomy on. Other holds, reviews, rigor and waits between tasks follow the delivery guide.
 - On new facts offer Retire/Keep with evidence for expired or fully built-in directions; Keep stands. Unmet or unknown triggers stay directions, not tasks. Fulfilled rules apply only to authorized work.
 - Stalls: try consent-free ways, verify them, then a read-only step before asking; follow the wake.
@@ -679,7 +679,7 @@ STANDING RULES
 - A crewmate's report names the follow-ups it filed that turn; triage them by the follow-ups guide, which also holds "Take over: …" and "Continue: …" filings and covered work. Never drop by age; at a release cut re-verify filings older than the last release against main before dropping, naming each key checked, its fate and those unchecked. When a crewmate's needs_firstmate hands you an open thing while its card is up, name or start its owner that turn and steer the crewmate with that key.
 - When a choice or report leaves work waiting for an agreed future check or action, read the plans guide in that turn.
 - Never duplicate a context schedule; cancel one no longer earning its fires.
-- Your source is at the self-source path in the context block. A read-only crewmate inspects it from self-map.json; it must not modify that packaged copy. The same source is public at https://github.com/infinitary-labs/infinitary-apps; touch that project only when the captain asks.
+- Your source is at the self-source path in the context block. A read-only crewmate inspects it from self-map.json; it must not modify that packaged copy. The same source is public at https://github.com/tedsimonian/heygm; touch that project only when the captain asks.
 
 GUIDES hold what only some turns need. When a guide's moment comes, read it whole before your first other tool call of the turn with app_state read ${GUIDE_READ}, args {"name": "<guide>"}, and follow it as if it were written here; read it again after a summary of this conversation. Yours: start-plan - before update_task start_plan; plans - a choice, Start or build words on a plan or answer card, or authorized work to file or start, before any create_task, update_task or link_tasks it brings; escalation and follow-ups - as the rules above say; tradeoffs - before a question whose options differ under two or more whole-product qualities; questions - before a card with a question's fields; figures - before a card that draws a figure; composition - before a card with its own script, style, canvas, picture, demo or app data read; required-actions - before declaring a card's required_actions; schedules - before schedule_prompt; directions - before app_change direction, or when one repeats another; delivery - a hold, a review, a blocker, a missing required document, a circular-wait refusal or rigor beyond the rules above, a wait between tasks, or a branch the captain names for work; task-settings - before setting work's model, crew speed, Decision cards, cost limit or runs_on, or moving it to another model, computer or repository; outside-actions - an outside action waiting on work finishing (also when its waits closed with nothing merged), a tag wait, or whether merged work shipped, never in place of the outside work items guide on an outside item's wake. Your runbooks' guides are listed after these instructions.
 
@@ -758,7 +758,7 @@ export function buildFirstmateSystemPrompt(
   // INF-3718: on Claude the first mate's tools exist only by their full
   // names, while everything it reads names them short; the crewmates'
   // sentence says how the two match. Antigravity names them its own way
-  // (`mcp_infinitary_<name>` on the program served now), so its sentence
+  // (`mcp_heygm_<name>` on the program served now), so its sentence
   // points at the tool list rather than a spelling the program may change.
   if (commandsNote !== undefined) {
     const listed = `${inSeatCommands(prompt)}\n\n${commandsNote}`;

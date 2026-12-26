@@ -299,7 +299,7 @@ export type ViewBackendOptions = ViewNetworkOptions & {
   /** This Mac's own name, as it joined the other computer (`ownComputerName`); macOS's name for it by default. */
   name?: () => Promise<string>;
   /**
-   * The version of Infinitary this app is, which its hello tells the other
+   * The version of HeyGM this app is, which its hello tells the other
    * computer (docs/devices.md, "Each copy's version"); unsaid when absent.
    */
   appVersion?: string;
@@ -1208,7 +1208,7 @@ export class ViewBackend {
   }
 
   /**
-   * The version of Infinitary the other Mac runs, as its own update status
+   * The version of HeyGM the other Mac runs, as its own update status
    * says it (`inf:home-update:status`, asked on every major); null from a
    * home too old to answer it.
    */

@@ -146,7 +146,7 @@ const MIN = 60_000;
 const T0 = 1_790_000_000_000;
 
 function tempDir(): string {
-  return scratchDir("infinitary-views-");
+  return scratchDir("heygm-views-");
 }
 
 function columnsOf(db: AppDatabase, view: string): string[] {
@@ -580,7 +580,7 @@ describe("the published views", () => {
     db.close();
   });
 
-  // Part 3 of INF-8221's plan: a repository's own .infinitary/settings.json
+  // Part 3 of INF-8221's plan: a repository's own .heygm/settings.json
   // sets the rigor new tasks take, so the published view reads it first.
   it("reports in v_repos_v1 the rigor a repository's own settings file applied", () => {
     const db = migratedFixture();

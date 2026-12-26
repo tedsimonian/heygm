@@ -43,7 +43,7 @@ export function pictureSetRefusal(
 
 /**
  * Why a captain's message with text files cannot reach this task's computer, answered before
- * the message is accepted: a work computer whose Infinitary takes no hand-over files.
+ * the message is accepted: a work computer whose HeyGM takes no hand-over files.
  */
 export function filesRefusal(core: CrewCore, taskId: string): Error | undefined {
   const machine = core.facts.machineOf(taskId);
@@ -52,7 +52,7 @@ export function filesRefusal(core: CrewCore, taskId: string): Error | undefined 
   return machines?.sourceFile && machines.takesHandover?.(machine)
     ? undefined
     : new Error(
-        "Update Infinitary on the work computer before it can receive this message’s attachments.",
+        "Update HeyGM on the work computer before it can receive this message’s attachments.",
       );
 }
 

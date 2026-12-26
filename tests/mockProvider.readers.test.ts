@@ -165,7 +165,7 @@ describe("calledTool reads a call of a tool, never its definition", () => {
 describe("calledTool reads a first mate's command as a call of the tool it runs", () => {
   /** The knowledge gate scenario's call, as the stand-in sends it to a first mate served commands. */
   const record =
-    'infinitary-knowledge-axi record --input \'{"action":"publish","request_id":"deploy-day","kind":"concept","title":"Deploy day","text":"Deploys happen on Tuesdays."}\'';
+    'heygm-knowledge-axi record --input \'{"action":"publish","request_id":"deploy-day","kind":"concept","title":"Deploy day","text":"Deploys happen on Tuesdays."}\'';
   const ask = { role: "user", content: "remember that deploys happen on tuesdays" };
 
   it("on Pi's completions wire", () => {
@@ -226,12 +226,12 @@ describe("calledTool reads a first mate's command as a call of the tool it runs"
     const body = JSON.stringify({
       messages: [
         ask,
-        ...line("infinitary-task-axi create --help --full", "call_1"),
+        ...line("heygm-task-axi create --help --full", "call_1"),
         ...line(
-          "infinitary-task-axi create --title 'Repair the gauge' --goal 'The gauge reads true again.' && infinitary-card-axi emit --title 'Gauge repair filed' --body '<p>It waits in the backlog.</p>'; infinitary-card-axi emit --title 'Second note' --body '<p>Filed.</p>'",
+          "heygm-task-axi create --title 'Repair the gauge' --goal 'The gauge reads true again.' && heygm-card-axi emit --title 'Gauge repair filed' --body '<p>It waits in the backlog.</p>'; heygm-card-axi emit --title 'Second note' --body '<p>Filed.</p>'",
           "call_2",
         ),
-        ...line("infinitary-card-axi close --card-id 'card-1' | tee card.txt", "call_3"),
+        ...line("heygm-card-axi close --card-id 'card-1' | tee card.txt", "call_3"),
       ],
     });
     expect(toolCallCount(body, "create_task")).toBe(1);
@@ -255,7 +255,7 @@ describe("providerToolCalls reads a first mate's command as the call it runs", (
       messages: [
         ask,
         ...line(
-          `infinitary-card-axi emit --input '{"title":"Mock answer","body":"<p>Filed.</p>"}' && infinitary-task-axi create --title 'Repair the gauge' --short-title 'Gauge repair' --blocked-by-json '["INF-7"]'`,
+          `heygm-card-axi emit --input '{"title":"Mock answer","body":"<p>Filed.</p>"}' && heygm-task-axi create --title 'Repair the gauge' --short-title 'Gauge repair' --blocked-by-json '["INF-7"]'`,
           "call_1",
         ),
       ],
@@ -280,7 +280,7 @@ describe("providerToolCalls reads a first mate's command as the call it runs", (
               type: "tool_use",
               id: "toolu_1",
               name: `${CLAUDE_SEAT_TOOL_PREFIX}${SEAT_COMMAND_TOOL_NAME}`,
-              input: { command: "infinitary-card-axi close --card-id card-1" },
+              input: { command: "heygm-card-axi close --card-id card-1" },
             },
           ],
         },
@@ -294,13 +294,13 @@ describe("providerToolCalls reads a first mate's command as the call it runs", (
     const body = JSON.stringify({
       messages: [
         ask,
-        ...line("infinitary-task-axi create --help --full", "call_1"),
-        ...line("infinitary-card-axi emit --input @card.json", "call_2"),
+        ...line("heygm-task-axi create --help --full", "call_1"),
+        ...line("heygm-card-axi emit --input @card.json", "call_2"),
         ...line(
-          "infinitary-card-axi close --card-id card-1 && infinitary-card-axi emit --input '{\"title\": '",
+          "heygm-card-axi close --card-id card-1 && heygm-card-axi emit --input '{\"title\": '",
           "call_3",
         ),
-        ...line("infinitary-card-axi close --card-id card-1 && rm -rf crew", "call_4"),
+        ...line("heygm-card-axi close --card-id card-1 && rm -rf crew", "call_4"),
       ],
     });
     expect(providerToolCalls(body)).toEqual([]);
@@ -310,12 +310,12 @@ describe("providerToolCalls reads a first mate's command as the call it runs", (
   // read each line the same way, so neither counts a call the other misses.
   it("agrees with calledTool and toolCallCount on every line, run or refused", () => {
     const lines: [command: string, closes: number][] = [
-      ["infinitary-card-axi close --card-id card-1", 1],
-      ["infinitary-card-axi close --card-id card-1; infinitary-card-axi close --card-id card-2", 2],
-      ["infinitary-card-axi close --help", 0],
-      ["infinitary-card-axi close --card-id card-1 && rm -rf crew", 0],
-      ["infinitary-card-axi close --card-id card-1 && infinitary-card-axi emit --input '{'", 0],
-      ["infinitary-card-axi close --card-id card-1 | tee card.txt", 0],
+      ["heygm-card-axi close --card-id card-1", 1],
+      ["heygm-card-axi close --card-id card-1; heygm-card-axi close --card-id card-2", 2],
+      ["heygm-card-axi close --help", 0],
+      ["heygm-card-axi close --card-id card-1 && rm -rf crew", 0],
+      ["heygm-card-axi close --card-id card-1 && heygm-card-axi emit --input '{'", 0],
+      ["heygm-card-axi close --card-id card-1 | tee card.txt", 0],
     ];
     for (const [command, closes] of lines) {
       const body = JSON.stringify({ messages: [ask, ...line(command, "call_1")] });
@@ -327,7 +327,7 @@ describe("providerToolCalls reads a first mate's command as the call it runs", (
   });
 
   it("keeps a line that names no first mate command, and a typed call, as they were made", () => {
-    const report = "infinitary-task-axi report --text 'Counted the bolts.'";
+    const report = "heygm-task-axi report --text 'Counted the bolts.'";
     const body = JSON.stringify({
       messages: [
         ask,

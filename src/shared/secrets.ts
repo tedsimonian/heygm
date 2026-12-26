@@ -264,7 +264,7 @@ export const secretQuestionSchema = z.strictObject({
 });
 /**
  * How this app was installed, as the reason a computer cannot confirm the
- * person names it: a Linux AppImage or an install Infinitary cannot name, a
+ * person names it: a Linux AppImage or an install HeyGM cannot name, a
  * NixOS user profile, a deb, rpm or Arch package, or any other run.
  */
 export const SECRETS_INSTALLS = ["appimage", "nix", "package", "other"] as const;
@@ -369,7 +369,7 @@ export const secretsViewSchema = z.strictObject({
   setup: z.enum(["no-keyring", "no-store"]).optional(),
   /**
    * That a protected write whose outcome is unknown stopped Secrets until
-   * Infinitary restarts (docs/secrets.md, "Protected rules"): unlocking
+   * HeyGM restarts (docs/secrets.md, "Protected rules"): unlocking
    * cannot bring it back, so Settings names only the restart. Absent
    * otherwise, or from an older home.
    */
@@ -384,7 +384,7 @@ export const secretsViewSchema = z.strictObject({
   seal: sealStateSchema.optional(),
   copyLocked: z.literal(true).optional(),
   /**
-   * The value Copy value last put on the clipboard, while Infinitary still
+   * The value Copy value last put on the clipboard, while HeyGM still
    * means to clear it: its secret and when it clears. `concealed` is false
    * where the platform's one write could not tell clipboard history tools to
    * skip it.
@@ -582,10 +582,10 @@ const secretApprovalsShape = {
     }),
   ),
   /**
-   * The signed formats the home checks beside `infinitary-secrets-decision/1`
-   * (docs/secrets.md, "Remote decisions"): `infinitary-secrets-decision/2`,
+   * The signed formats the home checks beside `heygm-secrets-decision/1`
+   * (docs/secrets.md, "Remote decisions"): `heygm-secrets-decision/2`,
    * one signature over a shared card's ticked rows, sent as `allow-rows`,
-   * and `infinitary-secrets-decision/2:allow-task`, the same list signed as
+   * and `heygm-secrets-decision/2:allow-task`, the same list signed as
    * Allow for this task. Absent from an older home, where a device signs
    * each row in turn and makes no lasting allow.
    */
@@ -701,7 +701,7 @@ export const secretDecisionInputSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("deny"), request: z.string() }),
   /**
    * One signed Allow for a shared card's ticked rows
-   * (`infinitary-secrets-decision/2`), sent only to a home whose approvals
+   * (`heygm-secrets-decision/2`), sent only to a home whose approvals
    * list that format: `uses` in the order signed, each with the nonce the
    * device signed, and `refused`, the card's rows the press read unticked.
    * Together they name every row of the card as the home shows it, or the
@@ -712,7 +712,7 @@ export const secretDecisionInputSchema = z.discriminatedUnion("kind", [
    * `allows: "task"` is a press of Allow for this task (or Allow for each
    * task), whose signature ends `decision:allow-task` and whose `pass` is
    * that answer's; sent only to a home whose approvals list
-   * `infinitary-secrets-decision/2:allow-task`, and the home grants each
+   * `heygm-secrets-decision/2:allow-task`, and the home grants each
    * use's task the allowance its own Allow for this task grants.
    */
   z.strictObject({
@@ -749,7 +749,7 @@ export type SecretDecision = z.infer<typeof secretDecisionSchema>;
 
 /**
  * How long a value Copy value put on the clipboard stays there before
- * Infinitary clears it: the captain's choice of 90 seconds on the plan.
+ * HeyGM clears it: the captain's choice of 90 seconds on the plan.
  */
 export const SECRET_COPY_SECONDS = 90;
 
@@ -1060,7 +1060,7 @@ export const SECRETS_RECOVERY_WORDS = {
   needed: (there?: string | null) =>
     there
       ? m.settingsSecretsRecoveryNeededThere({ mac: there })
-      : "Infinitary can no longer read the secrets and saved decisions kept on this computer, so no use is allowed. Restore them from a backup, or start over with an empty list.",
+      : "HeyGM can no longer read the secrets and saved decisions kept on this computer, so no use is allowed. Restore them from a backup, or start over with an empty list.",
   /**
    * The notice where storage needs recovery that the computer cannot confirm
    * (`secretsRecoveryCannotConfirm`); Settings follows it with the way out.
@@ -1138,7 +1138,7 @@ export const SECRET_DEVICE_WORDS = {
   approves: "Approves secret uses",
   on: (code: string) =>
     `Each Allow there asks for its own Windows Hello, Face ID, Touch ID, passcode or password. Code ${code}.`,
-  waiting: (name: string) => `Waiting for ${name}. Open Infinitary there to show its code.`,
+  waiting: (name: string) => `Waiting for ${name}. Open HeyGM there to show its code.`,
   /** A Windows PC asked to approve whose Windows Hello is not set up, so it keeps no key. */
   needsWindowsHello: (name: string) => m.secretsDevicesNeedsWindowsHello({ name }),
   comparing: (name: string) =>
@@ -1149,10 +1149,10 @@ export const SECRET_DEVICE_WORDS = {
     `${label} stays paired. The system will ask you to confirm.`,
   ],
   cancelled: "The switch was turned off before this device was confirmed.",
-  /** Why a code card an earlier run of Infinitary raised comes down as Secrets starts. */
+  /** Why a code card an earlier run of HeyGM raised comes down as Secrets starts. */
   restarted:
     // i18n-exempt: the card's withdrawal record, which the first mate reads and no window shows
-    "Infinitary restarted before this device was confirmed. Turn on Approves secret uses on its row in Settings, Devices to ask it again.",
+    "HeyGM restarted before this device was confirmed. Turn on Approves secret uses on its row in Settings, Devices to ask it again.",
 } as const;
 
 /** What a Mac that approves Secrets uses for another computer says in its own window. */
@@ -1224,7 +1224,7 @@ export function secretsListed(names: readonly string[]): string {
 
 /**
  * What Settings says once a protected write whose outcome is unknown stopped
- * Secrets (`restart` on the view): only restarting Infinitary, on the first
+ * Secrets (`restart` on the view): only restarting HeyGM, on the first
  * mate's computer named as `there` when the window is on another one.
  */
 export function secretsRestartWords(there: string | null): string {
@@ -1256,7 +1256,7 @@ const NOT_KEPT_WORDS: Record<SecretDecisionNotKept, () => string> = {
  * answers include the two decisions a person can save.
  */
 export const SECRET_APPROVAL_CARD_WORDS = {
-  /** A service's use: who asks, the task's title in quotes, or Infinitary itself when no task asked. */
+  /** A service's use: who asks, the task's title in quotes, or HeyGM itself when no task asked. */
   title: (secrets: string, task: string | null) =>
     task ? m.secretsApprovalTitleTask({ secrets, task }) : m.secretsApprovalTitleApp({ secrets }),
   /**
@@ -1363,7 +1363,7 @@ export const SECRET_APPROVAL_CARD_WORDS = {
    * Said once Always allow's run has begun and its decision was not saved
    * (docs/secrets.md, "Saved decisions"). Only `changed` blames the
    * person's decisions; after `unconfirmed` Secrets stays unavailable until
-   * Infinitary restarts, and the restart settles whether the save took.
+   * HeyGM restarts, and the restart settles whether the save took.
    */
   notKept: (why: SecretDecisionNotKept) => NOT_KEPT_WORDS[why](),
   /** Said in a use card's thread when a click cannot go ahead. */
@@ -1540,7 +1540,7 @@ export const SECRET_CHECKED_WORDS = {
   secrets: "Secrets go in as",
   gets: "gets",
   output: "Output",
-  /** A failed run's reason comes from a closed list Infinitary works out itself (docs/secrets.md, "Why a run failed"). */
+  /** A failed run's reason comes from a closed list HeyGM works out itself (docs/secrets.md, "Why a run failed"). */
   outputValue:
     "Stays private. The crew hears only whether it finished, its exit code and, when it fails, a reason from a fixed list.",
   limit: "Not checked",
@@ -1568,7 +1568,7 @@ export const SECRET_CHECKED_WORDS = {
   /** A program a service starts and keeps talking to (docs/secrets.md, "Programs that keep running"). */
   startsInPlace: "runs where it is, checked again right before it starts",
   readInPlace: "read where it is; what it holds is not checked",
-  keepsRunningOutput: "Goes to Infinitary, which keeps talking to the program until it stops.",
+  keepsRunningOutput: "Goes to HeyGM, which keeps talking to the program until it stops.",
   keepsRunningLimit:
     "The rest of the program's environment, what the files it names hold, other files it reads while it runs, programs it starts, and what it does with the secrets.",
 } as const;
@@ -1580,7 +1580,7 @@ export const SECRET_QUESTION_WORDS = {
   forgetLines: (home?: string) => [
     home
       ? m.settingsSecretsForgetRemovesThere({ mac: home })
-      : "Infinitary removes it from this computer, and no task can use it after this.",
+      : "HeyGM removes it from this computer, and no task can use it after this.",
     "This does not turn it off where it was made, and it cannot take back a copy a program already received.",
   ],
   forget: "Forget secret",
@@ -1590,7 +1590,7 @@ export const SECRET_QUESTION_WORDS = {
   notForgotten: "This secret changed or storage is locked. Nothing was forgotten.",
   historyTitle: "Delete Secrets history?",
   historyLines: [
-    "Infinitary forgets which tasks asked for your secrets, and when. It never kept the secrets themselves there.",
+    "HeyGM forgets which tasks asked for your secrets, and when. It never kept the secrets themselves there.",
     "Uses still waiting or running keep their record until they end. Export the history first if you want a copy; backups and copies you exported stay as they are.",
   ],
   deleteHistory: "Delete history",

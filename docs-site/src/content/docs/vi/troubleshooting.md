@@ -1,14 +1,14 @@
 ---
 title: Khắc phục sự cố
-description: Các sự cố thường gặp trong Infinitary, những chữ ứng dụng hiển thị cho từng sự cố, và việc cần làm.
+description: Các sự cố thường gặp trong HeyGM, những chữ ứng dụng hiển thị cho từng sự cố, và việc cần làm.
 ---
 
-Mỗi sự cố dưới đây bắt đầu bằng những chữ Infinitary hiển thị cho bạn.
+Mỗi sự cố dưới đây bắt đầu bằng những chữ HeyGM hiển thị cho bạn.
 
-## Infinitary không phản hồi {#infinitary-is-not-answering}
+## HeyGM không phản hồi {#heygm-is-not-answering}
 
 Hãy chờ nếu các bước vẫn thay đổi. Sau 30 giây ở một bước hoặc tổng cộng 3 phút, hãy thử khởi động lại. Nếu không được, hãy thử khởi động tại đây.
-Nếu cửa sổ báo kết nối cục bộ bị từ chối sau khi khởi động, hãy kiểm tra xem phần mềm bảo mật có cho phép Infinitary kết nối cục bộ không.
+Nếu cửa sổ báo kết nối cục bộ bị từ chối sau khi khởi động, hãy kiểm tra xem phần mềm bảo mật có cho phép HeyGM kết nối cục bộ không.
 
 Sao chép chi tiết lấy tối đa 50 dòng từ run.log. Báo cáo vấn đề này mở bản nháp để bạn xem lại và gửi bằng tài khoản GitHub.
 Kiểm tra thông tin riêng tư trong nhật ký đã sao chép trước khi chia sẻ. Bản nháp báo cáo công khai trên GitHub không chứa nhật ký.
@@ -75,21 +75,21 @@ Trên một tác vụ tự động gộp, hoặc khi một chỉ dẫn thường
 ## Một máy tính khác ngoài tầm với {#another-computer-is-out-of-reach}
 
 Một cửa sổ trên máy tính khác cho biết “Thay đổi tạm tắt cho đến khi” máy tính kia “quay lại. Có thể máy đang ngủ, hoặc ở mạng khác.”
-Hoặc: “Infinitary đang đóng trên” máy tính đó.
+Hoặc: “HeyGM đang đóng trên” máy tính đó.
 
-1. Đánh thức máy tính nơi thuyền phó của bạn ở, và mở Infinitary tại đó.
+1. Đánh thức máy tính nơi thuyền phó của bạn ở, và mở HeyGM tại đó.
 2. Đưa cả hai máy tính vào cùng một mạng, hoặc cùng một mạng riêng.
 3. Trong Cài đặt → **Thiết bị**, nhấn **Thử lại** trên hàng của máy đó.
 
 Nếu một máy tính bạn đã thêm bằng địa chỉ có địa chỉ mới, hãy mở menu của máy, ba dấu chấm trên hàng của nó, và chọn **Đổi địa chỉ**.
-Trên Mac, macOS có thể chặn Infinitary khỏi mạng cục bộ cho đến khi có người tại máy Mac đó cho phép.
+Trên Mac, macOS có thể chặn HeyGM khỏi mạng cục bộ cho đến khi có người tại máy Mac đó cho phép.
 Khi đó hàng của máy sẽ đề nghị **Thêm bằng địa chỉ** thay thế.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 
 ## Một máy tính xuất hiện hai lần {#a-computer-is-listed-twice}
 
 Cài đặt → **Thiết bị** hiển thị cùng một tên hai lần: một hàng trong tầm với, và một hàng ngoài tầm với vẫn còn tác vụ trên đó.
-Việc này xảy ra khi một máy tính chạy công việc tham gia lại sau khi công việc đã lưu của nó bị xóa, hoặc sau khi Infinitary được cài mới tại đó.
+Việc này xảy ra khi một máy tính chạy công việc tham gia lại sau khi công việc đã lưu của nó bị xóa, hoặc sau khi HeyGM được cài mới tại đó.
 Hàng trong tầm với hiển thị “Một mục cũ cùng tên và người dùng này đang ngoài tầm với”.
 
 1. Trên hàng trong tầm với, nhấn **Chuyển tiếp các tác vụ về đây**.
@@ -104,48 +104,48 @@ Xem [Những gì xóa công việc đã lưu của bạn](/vi/update-and-remove/
 ## Cửa sổ ngừng phản hồi {#the-window-stops-answering}
 
 Trước hết hãy chờ một lát.
-Nếu cửa sổ vẫn bị treo, hãy thoát Infinitary và mở lại.
+Nếu cửa sổ vẫn bị treo, hãy thoát HeyGM và mở lại.
 Những tin nhắn mà thuyền phó hoặc thủy thủ của bạn chưa xử lý xong sẽ được tiếp tục khi ứng dụng mở.
 
-## Infinitary không thể khởi chạy {#infinitary-could-not-start}
+## HeyGM không thể khởi chạy {#heygm-could-not-start}
 
-Sau hai lần khởi chạy bị dừng trước khi Infinitary khởi động xong, ứng dụng hiển thị một màn hình có tiêu đề “Infinitary không thể khởi chạy”.
+Sau hai lần khởi chạy bị dừng trước khi HeyGM khởi động xong, ứng dụng hiển thị một màn hình có tiêu đề “HeyGM không thể khởi chạy”.
 Màn hình cho biết “Ứng dụng đã dừng hai lần trước khi khởi động xong. Công việc đã lưu của bạn không bị thay đổi.”
 
-- **Thử lại** khởi chạy Infinitary thêm một lần.
-- **Đặt lại Infinitary** bắt đầu lại như vừa cài đặt.
+- **Thử lại** khởi chạy HeyGM thêm một lần.
+- **Đặt lại HeyGM** bắt đầu lại như vừa cài đặt.
   Ứng dụng hỏi trước, kèm **Giữ lại mọi thứ** để quay lại, rồi máy tính của bạn xác nhận đó là bạn.
-  Thao tác này xóa mọi thứ Infinitary giữ trên máy tính bạn đang dùng, trong khi các dự án trong thư mục riêng của bạn vẫn giữ nguyên mọi tệp và commit.
-- **Thoát** đóng màn hình, và màn hình sẽ hiện lại vào lần tới Infinitary khởi chạy.
+  Thao tác này xóa mọi thứ HeyGM giữ trên máy tính bạn đang dùng, trong khi các dự án trong thư mục riêng của bạn vẫn giữ nguyên mọi tệp và commit.
+- **Thoát** đóng màn hình, và màn hình sẽ hiện lại vào lần tới HeyGM khởi chạy.
 
-Các màn hình Infinitary hiển thị khi không thể mở công việc đã lưu của bạn cũng đề nghị **Đặt lại Infinitary**.
-Xem [Đặt lại Infinitary](/vi/update-and-remove/#reset-infinitary) để biết việc đặt lại xóa những gì.
+Các màn hình HeyGM hiển thị khi không thể mở công việc đã lưu của bạn cũng đề nghị **Đặt lại HeyGM**.
+Xem [Đặt lại HeyGM](/vi/update-and-remove/#reset-heygm) để biết việc đặt lại xóa những gì.
 
 ### Đặt lại từ cửa sổ dòng lệnh {#reset-from-a-terminal}
 
-Khi không có cửa sổ nào mở được, hãy thoát Infinitary và chạy lệnh này trong một cửa sổ dòng lệnh:
+Khi không có cửa sổ nào mở được, hãy thoát HeyGM và chạy lệnh này trong một cửa sổ dòng lệnh:
 
 ```sh
-infinitary reset
+heygm reset
 ```
 
-Trên Mac, hãy gõ `/Applications/Infinitary.app/Contents/MacOS/Infinitary` thay cho `infinitary`, và với AppImage, hãy gõ đường dẫn của tệp.
-Máy tính của bạn xác nhận đó là bạn, và lệnh trả lời “Đã đặt lại Infinitary. Ứng dụng sẽ mở ở màn hình chào mừng vào lần tới.”
-Trong khi Infinitary đang mở trên máy tính đó, hoặc khi bạn không xác nhận, lệnh sẽ cho biết chưa có gì bị đặt lại.
+Trên Mac, hãy gõ `/Applications/HeyGM.app/Contents/MacOS/HeyGM` thay cho `heygm`, và với AppImage, hãy gõ đường dẫn của tệp.
+Máy tính của bạn xác nhận đó là bạn, và lệnh trả lời “Đã đặt lại HeyGM. Ứng dụng sẽ mở ở màn hình chào mừng vào lần tới.”
+Trong khi HeyGM đang mở trên máy tính đó, hoặc khi bạn không xác nhận, lệnh sẽ cho biết chưa có gì bị đặt lại.
 
 ## macOS hỏi về dữ liệu của ứng dụng khác {#macos-asks-about-other-apps-data}
 
-macOS có thể hỏi “Infinitary muốn truy cập dữ liệu từ các ứng dụng khác.”
+macOS có thể hỏi “HeyGM muốn truy cập dữ liệu từ các ứng dụng khác.”
 Việc này xảy ra khi một lần tìm kiếm của thủy thủ chạm tới các tệp do ứng dụng khác giữ.
-Công việc của Infinitary hiếm khi cần đến chúng, nên **Không cho phép** thường không sao.
+Công việc của HeyGM hiếm khi cần đến chúng, nên **Không cho phép** thường không sao.
 Hồ sơ của tác vụ hiển thị “Đang chờ macOS” cho đến khi bạn trả lời, rồi lần tìm kiếm tiếp tục.
 
 ## Thiếu Claude Code {#claude-code-is-missing}
 
 Để dùng gói đăng ký Claude, trước hết hãy cài Claude Code trên máy tính đó.
-Nếu chưa có, Infinitary sẽ báo “Claude Code chưa được cài trên máy tính này. Hãy cài đặt để dùng Claude tại đây.”
+Nếu chưa có, HeyGM sẽ báo “Claude Code chưa được cài trên máy tính này. Hãy cài đặt để dùng Claude tại đây.”
 Nếu bản của bạn quá cũ, ứng dụng nêu phiên bản cần có và bảo bạn chạy `claude update`.
-Trên máy tính khác, Claude Code tự đăng nhập tại máy đó: hãy đăng nhập vào Claude Code tại đó một lần, và Infinitary sẽ dùng thông tin đăng nhập đó.
+Trên máy tính khác, Claude Code tự đăng nhập tại máy đó: hãy đăng nhập vào Claude Code tại đó một lần, và HeyGM sẽ dùng thông tin đăng nhập đó.
 
 ## Vẫn chưa giải quyết được {#still-stuck}
 

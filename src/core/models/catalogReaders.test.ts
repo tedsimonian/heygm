@@ -252,7 +252,7 @@ describe("the Codex and Grok account lists", () => {
   });
 
   // Intent: INF-12506's finding 1 - a check names each model the account
-  // offers that Infinitary cannot run. Codex's own rows (openai/codex
+  // offers that HeyGM cannot run. Codex's own rows (openai/codex
   // models.json, 2026-12-14) include models its picker hides, which no
   // person is offered, so the read marks them.
   it("marks the rows Codex's picker hides", async () => {

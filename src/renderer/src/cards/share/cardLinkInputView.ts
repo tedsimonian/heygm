@@ -20,10 +20,8 @@ function follow(): void {
   if (following) return;
   following = true;
   try {
-    window.infinitary.cardLinks.onInput((counts) =>
-      useCountsStore.setState({ counts: toMap(counts) }),
-    );
-    void window.infinitary.cardLinks.inputCounts().then(
+    window.heygm.cardLinks.onInput((counts) => useCountsStore.setState({ counts: toMap(counts) }));
+    void window.heygm.cardLinks.inputCounts().then(
       (counts) => useCountsStore.setState({ counts: toMap(counts) }),
       () => {
         following = false;
@@ -53,7 +51,7 @@ export function useCardLinkInput(cardId: string | undefined): CardLinkInput | nu
       return;
     }
     let current = true;
-    void window.infinitary.cardLinks.input(cardId).then(
+    void window.heygm.cardLinks.input(cardId).then(
       (read) => {
         if (current) setInput(read);
       },

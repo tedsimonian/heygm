@@ -17,9 +17,9 @@ import { ANDROID_APP_FIXTURES, ANDROID_ASSETS, ANDROID_KIT_FIXTURES, keepGenerat
  */
 function androidCopy(file: string): string {
   const name = file.slice(file.lastIndexOf("/") + 1);
-  if (file.startsWith("ios/Infinitary/InfinitaryApp/")) return `${ANDROID_ASSETS}/${name}`;
-  if (file.startsWith("ios/Infinitary/InfinitaryTests/")) return `${ANDROID_APP_FIXTURES}/${name}`;
-  if (file.startsWith("ios/Infinitary/InfinitaryKit/Tests/")) return `${ANDROID_KIT_FIXTURES}/${name}`;
+  if (file.startsWith("ios/HeyGM/HeyGMApp/")) return `${ANDROID_ASSETS}/${name}`;
+  if (file.startsWith("ios/HeyGM/HeyGMTests/")) return `${ANDROID_APP_FIXTURES}/${name}`;
+  if (file.startsWith("ios/HeyGM/HeyGMKit/Tests/")) return `${ANDROID_KIT_FIXTURES}/${name}`;
   throw new Error(`No Android place for ${file}`);
 }
 
@@ -130,7 +130,7 @@ try {
   const { isPanelHidden } = await runner.import<typeof import("../src/shared/preferences.ts")>(join(REPO_ROOT, "src/shared/preferences.ts"));
   const { OPEN_EXTERNAL_HREF_MAX, splitCardBodyUrls } = await runner.import<typeof import("../src/shared/linkify.ts")>(join(REPO_ROOT, "src/shared/linkify.ts"));
   const outputs = {
-    "ios/Infinitary/InfinitaryApp/PhoneSceneData.generated.json": {
+    "ios/HeyGM/HeyGMApp/PhoneSceneData.generated.json": {
       orbit: DEFAULT_ORBIT, remoteTrip: REMOTE_TRIP, program: Object.fromEntries(Object.entries(CONSTELLATION).filter(([, value]) => typeof value === "number")),
       firstmateID: FIRSTMATE_SESSION_ID, dependency: { ...DEPENDENCY_VISUAL, phase: satellitePhase(0, 1, 0, true) },
       targets: FM_STATES, durations: EMOTE_DURATION_MS, fidgets: FIDGET_DURATION_MS,
@@ -147,26 +147,26 @@ try {
       massiveFleet: MASSIVE_FLEET,
       fixedStars: { ...FIXED_STARS, corners: CORNERS, rho: RHO, jitter: JITTER, stepDeg: STEP_DEG, narrowStepDeg: NARROW_STEP_DEG, roomPx: ROOM_PX, reachDeg: REACH_DEG },
     },
-    "ios/Infinitary/InfinitaryTests/PhoneSceneTraces.generated.json": REPLY_EMOTES.flatMap((emote) =>
+    "ios/HeyGM/HeyGMTests/PhoneSceneTraces.generated.json": REPLY_EMOTES.flatMap((emote) =>
       [0, 0.05, 0.15, 0.25, 0.4, 0.55, 0.7, 0.85, 1].map((progress) => ({ emote, progress, frame: replyFrame(emote, progress) }))),
-    "ios/Infinitary/InfinitaryTests/PhoneCinchTraces.generated.json": cinchTraces(),
-    "ios/Infinitary/InfinitaryTests/PhoneFocusLight.generated.json": focusLightTraces(),
-    "ios/Infinitary/InfinitaryTests/PhoneCrewGroups.generated.json": crewGroupReadings(),
-    "ios/Infinitary/InfinitaryTests/PhoneSupernovaTraces.generated.json": supernovaTraces(),
-    "ios/Infinitary/InfinitaryTests/PhoneMeteorsTraces.generated.json": meteorsTraces(),
-    "ios/Infinitary/InfinitaryTests/PhoneOrbitSeats.generated.json": orbitSeats(),
-    "ios/Infinitary/InfinitaryTests/PhoneFixedStars.generated.json": fixedStarReadings(),
-    "ios/Infinitary/InfinitaryTests/PhoneLargeFleet.generated.json": largeFleetReadings(),
-    "ios/Infinitary/InfinitaryTests/PhoneCrewWeb.generated.json": crewWebReadings(),
-    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneTaskFacts.generated.json": taskFactReadings(),
-    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneTaskList.generated.json": taskListReadings(),
-    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneTaskRecord.generated.json": taskRecordReadings(),
-    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneRowMoves.generated.json": taskMoveReadings(),
-    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneCardDeparture.generated.json": departureReadings(),
-    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhonePanelOrder.generated.json": panelOrderReadings(),
-    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhonePanelProjects.generated.json": panelProjectsReadings(),
-    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneLinkedWords.generated.json": addressReadings(),
-    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneProjectFocus.generated.json": projectFocusReadings(),
+    "ios/HeyGM/HeyGMTests/PhoneCinchTraces.generated.json": cinchTraces(),
+    "ios/HeyGM/HeyGMTests/PhoneFocusLight.generated.json": focusLightTraces(),
+    "ios/HeyGM/HeyGMTests/PhoneCrewGroups.generated.json": crewGroupReadings(),
+    "ios/HeyGM/HeyGMTests/PhoneSupernovaTraces.generated.json": supernovaTraces(),
+    "ios/HeyGM/HeyGMTests/PhoneMeteorsTraces.generated.json": meteorsTraces(),
+    "ios/HeyGM/HeyGMTests/PhoneOrbitSeats.generated.json": orbitSeats(),
+    "ios/HeyGM/HeyGMTests/PhoneFixedStars.generated.json": fixedStarReadings(),
+    "ios/HeyGM/HeyGMTests/PhoneLargeFleet.generated.json": largeFleetReadings(),
+    "ios/HeyGM/HeyGMTests/PhoneCrewWeb.generated.json": crewWebReadings(),
+    "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhoneTaskFacts.generated.json": taskFactReadings(),
+    "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhoneTaskList.generated.json": taskListReadings(),
+    "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhoneTaskRecord.generated.json": taskRecordReadings(),
+    "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhoneRowMoves.generated.json": taskMoveReadings(),
+    "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhoneCardDeparture.generated.json": departureReadings(),
+    "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhonePanelOrder.generated.json": panelOrderReadings(),
+    "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhonePanelProjects.generated.json": panelProjectsReadings(),
+    "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhoneLinkedWords.generated.json": addressReadings(),
+    "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhoneProjectFocus.generated.json": projectFocusReadings(),
   };
   /**
    * INF-7045's plan, part 2: thread replies as the computer splits them at the addresses the opener takes
@@ -471,14 +471,14 @@ try {
       goal: "Show the crewmate's checks on the phone", priority: 0, status: "active", activity: "running",
       workPosture: { state: "active", reason: "turn" }, closedReason: null, startPolicy: "when-ready",
       flags: { blocked: false, held: false, needsYou: false, ready: false }, blockedBy: [], blocks: [], children: { total: 0, closed: 0 },
-      assignee: "crewmate", model: "openai-codex/gpt-6.1-terra", tier: "high", repo: { name: "infinitary", branch: "fm/task-1887" },
+      assignee: "crewmate", model: "openai-codex/gpt-6.1-terra", tier: "high", repo: { name: "heygm", branch: "fm/task-1887" },
       delivery: null, outcomeSummary: null, waitingCardId: null, createdAt: now - 90 * min, updatedAt: now - 2 * min,
       startedAt: now - 80 * min, closedAt: null,
     };
     const log: TaskDetail["activityLog"] = [
       { id: 1, at: now - 80 * min, kind: "dispatched", text: "The crewmate started on GPT-6.1 Terra." },
       { id: 2, at: now - 40 * min, kind: "progress", text: "Read the phone's task row and the desktop's summary." },
-      { id: 3, at: now - 12 * min, kind: "pr_opened", text: "Opened pull request #612.", change: { url: "https://github.com/infinitary-labs/infinitary/pull/612", from: 7, to: 23 },
+      { id: 3, at: now - 12 * min, kind: "pr_opened", text: "Opened pull request #612.", change: { url: "https://github.com/tedsimonian/heygm/pull/612", from: 7, to: 23 },
         actions: [{ at: now - 9 * min, text: "Running the phone's unit tests" }] },
       { id: 4, at: now - 3 * min, kind: "steered", text: "You asked it to keep the scene still." },
       { id: 5, at: now - 2 * min, kind: "progress", text: "Checked the waiting task's words.", from: { id: "t-1890", key: "INF-1890" } },
@@ -490,7 +490,7 @@ try {
     const plan = { items: items(["Brief the work", "Port the facts", "Draw the sheet", "Photograph it"], 2), at: now - 6 * min };
     const read: Partial<TaskDetail> = { activityLog: log, said: { at: now - 5 * min, text: "Drawing the sheet's fact strip." }, plan,
       reasoning: { level: "high", lower: "quick" } };
-    const pr = { mode: "direct-pr" as const, prNumber: 612, prUrl: "https://github.com/infinitary-labs/infinitary/pull/612", headSha: "c0ffee1" };
+    const pr = { mode: "direct-pr" as const, prNumber: 612, prUrl: "https://github.com/tedsimonian/heygm/pull/612", headSha: "c0ffee1" };
     const checks = (states: ForgeCheckState[], extra: object = {}) => ({ headSha: "c0ffee1", items: states.map((state, i) => ({ name: `check-${i + 1}`, state })), absenceDeclared: false, ...extra });
     const cases: Array<[string, Partial<TaskView> & Partial<TaskDetail>]> = [
       ["working with its record, plan and checks", { ...read, delivery: { ...pr, ci: "pending", ciAt: now - min, ciStartedAt: now - 15 * min,
@@ -567,7 +567,7 @@ try {
         checks: { ...checks(["success"]), items: [{ name: "check-1", state: "success" }, { name: "lint", state: "neutral", failureAllowed: true }] } } }],
       // INF-11418 fix 2: the app's own batch check waiting in line counts apart, never as a check running.
       ["its checks passed, waiting for its batch", { delivery: { ...pr, ci: "pending", ciStartedAt: now - 3 * 60 * min,
-        checks: { ...checks(["success", "success"]), items: [{ name: "check-1", state: "success" }, { name: "check-2", state: "success" }, { name: "infinitary/queue", state: "pending" }] } } }],
+        checks: { ...checks(["success", "success"]), items: [{ name: "check-1", state: "success" }, { name: "check-2", state: "success" }, { name: "heygm/queue", state: "pending" }] } } }],
       ["no checks reported yet", { delivery: { ...pr, ci: "pending", ciStartedAt: now - 2 * min, checks: checks([]) } }],
       // INF-3915: PR #1600's first reading, one skipped check before the checks that run registered.
       ["only a skipped check", { delivery: { ...pr, ci: "pending", ciStartedAt: now - 2 * min, checks: checks(["skipped"], { complete: true }) } }],
@@ -655,7 +655,7 @@ try {
     const { now, min, project, row, started, idle, running, done } = boardRows();
     const keyed = (n: number, key: string, projectId: string, title: string, patch: Record<string, unknown> = {}) =>
       row(n, title, { key: `${key}-${n}`, projectId, ...patch });
-    const projects = [project("p-inf", "INF", "Infinitary", "infinitary"), project("p-har", "HAR", "Harbour", "harbour"),
+    const projects = [project("p-inf", "INF", "HeyGM", "heygm"), project("p-har", "HAR", "Harbour", "harbour"),
       project("p-web", "WEB", "Website", "website"), { ...project("p-old", "OLD", "Old site", "old-site"), archived: true },
       project("p-scr", "SCR", "Scratch", null), project("p-ws", "WS", "Workspace", "workspace", "personal"),
       project("p-own", "OWN", "Your notes", "notes", "personal")];
@@ -774,9 +774,9 @@ try {
       row(2911, "Survey the harbour floor", { ...done(60), pinnedAt: now - 25 * min }),
     ];
     // The board's read time, which the week's rule (`closedPastWeek`) reads.
-    const several = { at: now, tasks, projects: [project("p-inf", "INF", "Infinitary", "infinitary"), project("p-har", "HAR", "Harbour", "harbour")] };
-    const single = { at: now, tasks, projects: [project("p-inf", "INF", "Infinitary", "infinitary"), project("p-har", "HAR", "Harbour", null)] };
-    // INF-6620 piece 5: the tag row and a pressed tag, read where Infinitary is the only project with tags, and where
+    const several = { at: now, tasks, projects: [project("p-inf", "INF", "HeyGM", "heygm"), project("p-har", "HAR", "Harbour", "harbour")] };
+    const single = { at: now, tasks, projects: [project("p-inf", "INF", "HeyGM", "heygm"), project("p-har", "HAR", "Harbour", null)] };
+    // INF-6620 piece 5: the tag row and a pressed tag, read where HeyGM is the only project with tags, and where
     // both have tags, so no row shows and a tag asked for is let go, as the Mac's panel lets go of it.
     const tag = (id: string, name: string) => ({ id: `tag-${id}`, name, description: `Tasks about ${name}.`, revision: 1, tasks: 0 });
     const projectTags = [tag("bug", "bug"), tag("feature", "feature"), tag("idea", "idea")];
@@ -790,9 +790,9 @@ try {
     };
     const taggedTasks = tasks.map(tagged);
     const taggedEarlier = earlier.map(tagged);
-    const oneTagged = { at: now, tasks: taggedTasks, projects: [{ ...project("p-inf", "INF", "Infinitary", "infinitary"), tags: projectTags },
+    const oneTagged = { at: now, tasks: taggedTasks, projects: [{ ...project("p-inf", "INF", "HeyGM", "heygm"), tags: projectTags },
       project("p-har", "HAR", "Harbour", "harbour")] };
-    const bothTagged = { at: now, tasks: taggedTasks, projects: [{ ...project("p-inf", "INF", "Infinitary", "infinitary"), tags: projectTags },
+    const bothTagged = { at: now, tasks: taggedTasks, projects: [{ ...project("p-inf", "INF", "HeyGM", "heygm"), tags: projectTags },
       { ...project("p-har", "HAR", "Harbour", "harbour"), tags: [tag("lamp", "lamp")] }] };
     type Board = NowBoard;
     const read = (name: string, board: typeof several, query: string, found: TaskView[], asked: string | null = null,
@@ -841,7 +841,7 @@ try {
         ...posture({ state: "idle", reason: "inactive", outside: "@alice", review: { state: "required", who: "@alice" } }) }),
       row(2961, "Merge the search fix", { ...started(30),
         ...posture({ state: "idle", reason: "inactive", outside: "@bob", review: { state: "changes", who: "@bob" } }) }),
-    ], projects: [project("p-inf", "INF", "Infinitary", "infinitary")] };
+    ], projects: [project("p-inf", "INF", "HeyGM", "heygm")] };
     return { readings: [read("several projects", several, "", []), read("one project", single, "", []),
       read("tasks resting at Working's end", resting, "", []),
       read("a search", several, "HARBOUR", earlier),

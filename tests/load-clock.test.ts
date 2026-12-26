@@ -37,15 +37,15 @@ async function run(
   freeze: Freeze,
   graded = false,
 ): Promise<Outcome> {
-  const signals = scratchDir("infinitary-load-clock-");
+  const signals = scratchDir("heygm-load-clock-");
   const child = spawn(process.execPath, [playwrightCli, "test", "--config", config, "-g", title], {
     cwd: repoRoot,
     env: {
       ...process.env,
-      INFINITARY_LOAD_CLOCK_SIGNALS: signals,
-      INFINITARY_LOAD_CLOCK_OUTPUT: join(signals, "results"),
-      INFINITARY_LOAD_CLOCK_BUDGET: String(budget),
-      INFINITARY_PERF_BUDGETS: graded ? "1" : "0",
+      HEYGM_LOAD_CLOCK_SIGNALS: signals,
+      HEYGM_LOAD_CLOCK_OUTPUT: join(signals, "results"),
+      HEYGM_LOAD_CLOCK_BUDGET: String(budget),
+      HEYGM_PERF_BUDGETS: graded ? "1" : "0",
     },
     stdio: ["ignore", "pipe", "pipe"],
     detached: true,

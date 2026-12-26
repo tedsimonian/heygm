@@ -12,7 +12,7 @@ import { forgetTaken, markTaken } from "./takenDrafts";
 // the shell's store; the rules are ./draftSync.ts's (docs/card-authoring.md,
 // "Unsent picks follow you").
 
-const BASE_PREFIX = "infinitary.cardDraftBase.";
+const BASE_PREFIX = "heygm.cardDraftBase.";
 
 function storage(): Storage | null {
   try {
@@ -61,7 +61,7 @@ export function startCardDrafts(
   set: ShellSet,
   subscribe: (listener: (state: ShellState, previous: ShellState) => void) => () => void,
 ): DraftSync | null {
-  const cards = window.infinitary.cards;
+  const cards = window.heygm.cards;
   const read = cards.drafts;
   const send = cards.draft;
   if (!read || !send || !cards.onDraft) return null;
@@ -148,7 +148,7 @@ export function startCardDrafts(
   const homeKeepsDrafts = async (): Promise<boolean> => {
     const mac = get().thisMac;
     if (isView(mac)) return mac.cardDrafts === true;
-    return (await window.infinitary.app.healthcheck()).changes?.includes(CARD_DRAFTS) ?? false;
+    return (await window.heygm.app.healthcheck()).changes?.includes(CARD_DRAFTS) ?? false;
   };
   // Read only over a loaded stack, so each card's opening is known when its draft is taken.
   const readAll = async (round = new ReadRound()) => {

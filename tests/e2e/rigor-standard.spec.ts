@@ -57,7 +57,7 @@ let launched: LaunchedApp;
 let github: GitHubStub;
 
 test.beforeEach(async () => {
-  const userDataDir = scratchDir("infinitary-rigor-standard-");
+  const userDataDir = scratchDir("heygm-rigor-standard-");
   const repo = seedRepo(userDataDir);
   github = await startGitHubStub();
   github.servePull({ number: 56, title: "fix: the meter reads on the first paint" });
@@ -150,11 +150,11 @@ test("a standard-tier crewmate's completion card renders the completion outline 
   // delivery and care, read from its record: this local task's omits the
   // pull-request passages its standard tier does not need.
   const taskView = await page.evaluate(async (title) => {
-    const row = (await window.infinitary.tasks.board()).tasks.find((task) => task.title === title);
+    const row = (await window.heygm.tasks.board()).tasks.find((task) => task.title === title);
     if (!row) throw new Error(`No task "${title}"`);
     return {
       id: row.id,
-      policies: (await window.infinitary.tasks.detail(row.id)).policies ?? null,
+      policies: (await window.heygm.tasks.detail(row.id)).policies ?? null,
     };
   }, STANDARD_TIER_PROMPT_MARKER);
   const procedure = crewmateProcedureFor(taskView.policies);
@@ -224,9 +224,9 @@ test("the host attaches completion buttons and facts after the outline", async (
   await expect
     .poll(
       async () => {
-        const board = await page.evaluate(() => window.infinitary.tasks.board());
+        const board = await page.evaluate(() => window.heygm.tasks.board());
         const row = board.tasks.find((task) => task.title === title);
-        return row ? page.evaluate((id) => window.infinitary.tasks.detail(id), row.id) : null;
+        return row ? page.evaluate((id) => window.heygm.tasks.detail(id), row.id) : null;
       },
       { timeout: 30_000 },
     )
@@ -235,8 +235,7 @@ test("the host attaches completion buttons and facts after the outline", async (
   // The card publishes with its own outline, not the report's five headings.
   await expect
     .poll(
-      () =>
-        page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.title)),
+      () => page.evaluate(async () => (await window.heygm.cards.list()).map((card) => card.title)),
       { timeout: 30_000 },
     )
     .toEqual([MOCK_STANDARD_HOST_BUTTONS_CARD_TITLE]);
@@ -278,7 +277,7 @@ test("a missing completion heading is refused and the corrected outline publishe
   const frame = cardBody(page, MOCK_STANDARD_CARD_TITLE);
   await expect(frame.locator("h3")).toHaveText([...COMPLETION_CARD_HEADINGS]);
   await expect(authoredFirst(frame)).toHaveText(COMPLETION_CARD_HEADINGS[0]);
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.heygm.cards.list());
   expect(cards).toHaveLength(1);
   expect(cards[0]?.body).toContain(MOCK_STANDARD_CARD_BODY);
   const refused = (mockProvider?.requestBodies() ?? []).filter((body) =>

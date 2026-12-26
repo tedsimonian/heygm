@@ -787,7 +787,7 @@ describe("Allow for this task on a computer that runs work", () => {
 });
 
 // Intent: INF-15946's plan, part 1, the captain's ask that a secret "never ask
-// the user for approval (always allow for any usage from within infinitary)":
+// the user for approval (always allow for any usage from within heygm)":
 // a run on a computer that runs work naming only Always allowed secrets runs
 // there in place with no card, its crew is told the setting allowed it, and
 // Use history says so; a computer on an older build hears a plain allow.

@@ -126,7 +126,7 @@ export type ChangeLineCount = {
   deleted: number;
   /** Lines in files `.gitattributes` marks `linguist-generated`; absent when none changed. */
   generated?: LineTotals;
-  /** What the change does under `.infinitary/`, for the merge card's line (docs/project-files.md). */
+  /** What the change does under `.heygm/`, for the merge card's line (docs/project-files.md). */
   projectFiles?: ProjectFileChange[];
   /** What it does to each setting `settings.json` sets, when it changes that file. */
   projectSettings?: ProjectSettingChange[];
@@ -703,7 +703,7 @@ export class WorkspaceService {
     await git(dir, ["config", "user.email", APP_GIT_EMAIL]);
     await writeFile(
       join(dir, "README.md"),
-      "# Infinitary workspace\n\nThe app-managed default workspace. Tasks not tied to a registered repo run here, one git worktree per task.\n",
+      "# HeyGM workspace\n\nThe app-managed default workspace. Tasks not tied to a registered repo run here, one git worktree per task.\n",
     );
     await git(dir, ["add", "-A"]);
     await git(dir, ["commit", "-m", "initialize default workspace"]);
@@ -956,7 +956,7 @@ export class WorkspaceService {
   }
 
   /**
-   * The commit a project's own `.infinitary` files are read at: the host's
+   * The commit a project's own `.heygm` files are read at: the host's
    * default branch even while a working branch is set (docs/forge.md, "The
    * working branch").
    */

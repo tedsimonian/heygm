@@ -23,49 +23,47 @@ import { onResync, onRetryFailed } from "./resync";
 import { sharedSubscription } from "./sharedPush";
 
 const boardPushes = sharedSubscription(
-  (listener: (json: string) => void) => window.infinitary.tasks.onBoardJson(listener),
+  (listener: (json: string) => void) => window.heygm.tasks.onBoardJson(listener),
   (json): TaskBoard => JSON.parse(json),
 );
 const boardDeltaPushes = sharedSubscription(
-  (listener: (delta: TaskBoardDelta) => void) => window.infinitary.tasks.onBoardDelta(listener),
+  (listener: (delta: TaskBoardDelta) => void) => window.heygm.tasks.onBoardDelta(listener),
   (delta) => delta,
 );
 
 export const resourcePushes = sharedSubscription(
-  (listener: (view: ComputerResourcesView) => void) =>
-    window.infinitary.devices.onResources(listener),
+  (listener: (view: ComputerResourcesView) => void) => window.heygm.devices.onResources(listener),
   (view) => view,
 );
 
 /**
- * The app's one read executor, over the frozen `window.infinitary` API.
+ * The app's one read executor, over the frozen `window.heygm` API.
  * Every push other than `inf:event` is mapped here, so a catalog entry
  * naming a push channel the API does not expose is a type error, which
  * is the point.
  */
 const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> = {
-  "inf:voice:progress": (_channel, listener) => window.infinitary.voice.onProgress(listener),
+  "inf:voice:progress": (_channel, listener) => window.heygm.voice.onProgress(listener),
   // Settings -> Devices subscribes directly while a move runs.
   "inf:home-move:progress": (_channel, listener) =>
-    window.infinitary.devices.homeMove.onProgress(listener),
+    window.heygm.devices.homeMove.onProgress(listener),
   // Settings -> Devices subscribes directly to where each copy stands.
-  "inf:standby:views": (_channel, listener) => window.infinitary.devices.standby.onViews(listener),
-  "inf:quota": (_channel, listener) => window.infinitary.quota.onSnapshot(listener),
+  "inf:standby:views": (_channel, listener) => window.heygm.devices.standby.onViews(listener),
+  "inf:quota": (_channel, listener) => window.heygm.quota.onSnapshot(listener),
   // Settings -> General subscribes directly to the administrator policy.
-  "inf:policy": (_channel, listener) => window.infinitary.policy.onChange(listener),
-  "inf:policy:worker": (_channel, listener) => window.infinitary.policy.onWorkerChange(listener),
+  "inf:policy": (_channel, listener) => window.heygm.policy.onChange(listener),
+  "inf:policy:worker": (_channel, listener) => window.heygm.policy.onWorkerChange(listener),
   "inf:models:changed": (_channel, listener) =>
-    window.infinitary.models.onChanged(() => listener({ ok: true })),
-  "inf:cards": (_channel, listener) => window.infinitary.cards.onCards(listener),
+    window.heygm.models.onChanged(() => listener({ ok: true })),
+  "inf:cards": (_channel, listener) => window.heygm.cards.onCards(listener),
   // One card's thread (cards-as-threads phase 1): no read names it - the
   // card layer subscribes directly, because a thread belongs to the card
   // on screen rather than to a panel.
-  "inf:cards:thread": (_channel, listener) => window.infinitary.cards.onThread(listener),
+  "inf:cards:thread": (_channel, listener) => window.heygm.cards.onThread(listener),
   // Each open card's unsent draft (docs/card-authoring.md, "Unsent picks
   // follow you"): no read names it - the card drafts follower subscribes
   // directly; an older preload without it hears nothing.
-  "inf:cards:draft": (_channel, listener) =>
-    window.infinitary.cards.onDraft?.(listener) ?? (() => {}),
+  "inf:cards:draft": (_channel, listener) => window.heygm.cards.onDraft?.(listener) ?? (() => {}),
   // The payload rides along: `tasks.board` takes the pushed board as its
   // value (the preload validated it like any invoke response). Every task
   // change pushes it, so it crosses the bridge once as text and is parsed
@@ -78,9 +76,9 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
   // A task's browser pictures go to the one view that watches it
   // (docs/task-browser.md, "The view"): no read names it; the browser view
   // subscribes directly.
-  "inf:browser:frame": (_channel, listener) => window.infinitary.browser.onFrame(listener),
+  "inf:browser:frame": (_channel, listener) => window.heygm.browser.onFrame(listener),
   // A call's speech goes to the window that started it (docs/live-voice.md): no read names it.
-  "inf:call:live": (_channel, listener) => window.infinitary.voice.onCall(listener),
+  "inf:call:live": (_channel, listener) => window.heygm.voice.onCall(listener),
   // The app's own panels a phone draws (docs/view.md, "The app's own panels
   // on the phone"): a window draws them from its own build, so none hears it.
   "inf:plugins:app-panels": () => () => {},
@@ -95,53 +93,50 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
   // this computer was touched just before (src/main/attendance.ts); no page hears.
   "inf:window:captain-on-phone": () => () => {},
   // A paired view started this computer's update: the update notice subscribes directly.
-  "inf:update:asked": (_channel, listener) => window.infinitary.update.onAsked(listener),
+  "inf:update:asked": (_channel, listener) => window.heygm.update.onAsked(listener),
   // The yes at this computer: its sheet subscribes directly.
-  "inf:local-yes": (_channel, listener) => window.infinitary.localYes.onChange(listener),
-  "inf:auth:prompt": (_channel, listener) => window.infinitary.auth.onPrompt(listener),
-  "inf:auth:notice": (_channel, listener) => window.infinitary.auth.onNotice(listener),
+  "inf:local-yes": (_channel, listener) => window.heygm.localYes.onChange(listener),
+  "inf:auth:prompt": (_channel, listener) => window.heygm.auth.onPrompt(listener),
+  "inf:auth:notice": (_channel, listener) => window.heygm.auth.onNotice(listener),
   // Personal extensions (talk-to-personalize Step 2): no read names these
   // yet; the reconciler and a panel's bound store subscribe directly.
   "inf:plugins:personal": (_channel, listener) =>
-    window.infinitary.plugins.personal.onSnapshot(listener),
-  "inf:plugins:db": (_channel, listener) => window.infinitary.plugins.db.onChange(listener),
+    window.heygm.plugins.personal.onSnapshot(listener),
+  "inf:plugins:db": (_channel, listener) => window.heygm.plugins.db.onChange(listener),
   // The captain's preferences ride along whole: `shell.preferences` takes
   // the pushed value as its own (talk-to-personalize Step 1).
-  "inf:shell:preferences": (_channel, listener) =>
-    window.infinitary.settings.onPreferences(listener),
+  "inf:shell:preferences": (_channel, listener) => window.heygm.settings.onPreferences(listener),
   // The two switches (roadmap 1.4): no read names this; the Settings
   // section subscribes directly.
-  "inf:settings:dictation": (_channel, listener) =>
-    window.infinitary.settings.onDictation(listener),
-  "inf:sharing": (_channel, listener) => window.infinitary.settings.onSharing(listener),
+  "inf:settings:dictation": (_channel, listener) => window.heygm.settings.onDictation(listener),
+  "inf:sharing": (_channel, listener) => window.heygm.settings.onSharing(listener),
   // Cards shared as links: no read names it; Settings and the Share panel subscribe directly.
-  "inf:card-links": (_channel, listener) => window.infinitary.cardLinks.onChange(listener),
+  "inf:card-links": (_channel, listener) => window.heygm.cardLinks.onChange(listener),
   // Counts of votes and notes from cards' links: no read names it; the card corner subscribes directly.
-  "inf:card-link-input": (_channel, listener) => window.infinitary.cardLinks.onInput(listener),
+  "inf:card-link-input": (_channel, listener) => window.heygm.cardLinks.onInput(listener),
   // The release notes the app showed: no read names it; the shell store subscribes directly.
-  "inf:release-notes": (_channel, listener) => window.infinitary.releaseNotes.onChange(listener),
+  "inf:release-notes": (_channel, listener) => window.heygm.releaseNotes.onChange(listener),
   // The sign-ins where projects live (git integration PR 1.2): the Projects
   // section subscribes directly; `forge.changes` re-reads when one changes.
-  "inf:forges": (_channel, listener) => window.infinitary.forges.onChange(listener),
+  "inf:forges": (_channel, listener) => window.heygm.forges.onChange(listener),
   // Integrations (docs/integrations.md): no read names it; Settings ->
   // Integrations subscribes directly.
-  "inf:integrations": (_channel, listener) => window.infinitary.integrations.onChange(listener),
-  "inf:secrets:changed": (_channel, listener) =>
-    window.infinitary.secrets.onChange(() => listener({})),
+  "inf:integrations": (_channel, listener) => window.heygm.integrations.onChange(listener),
+  "inf:secrets:changed": (_channel, listener) => window.heygm.secrets.onChange(() => listener({})),
   // A computer's own sign-ins (docs/helper.md, "Its own sign-ins"): no read
   // names these; Settings -> Intelligence subscribes directly.
-  "inf:devices:sign-ins": (_channel, listener) => window.infinitary.devices.onSignIns(listener),
+  "inf:devices:sign-ins": (_channel, listener) => window.heygm.devices.onSignIns(listener),
   // Your devices (docs/devices.md): no read names it; Settings -> Devices subscribes directly.
-  "inf:devices": (_channel, listener) => window.infinitary.devices.onDevices(listener),
+  "inf:devices": (_channel, listener) => window.heygm.devices.onDevices(listener),
   "inf:computers:resources": (_channel, listener) => resourcePushes(listener),
   "inf:computers:presence": (_channel, listener) =>
-    window.infinitary.devices.onDevices((list) => listener(computerPresenceOf(list))),
-  "inf:devices:addresses": (_channel, listener) => window.infinitary.devices.onAddresses(listener),
-  "inf:devices:tailscale": (_channel, listener) => window.infinitary.devices.onTailscale(listener),
+    window.heygm.devices.onDevices((list) => listener(computerPresenceOf(list))),
+  "inf:devices:addresses": (_channel, listener) => window.heygm.devices.onAddresses(listener),
+  "inf:devices:tailscale": (_channel, listener) => window.heygm.devices.onTailscale(listener),
   "inf:devices:tailscale:devices": (_channel, listener) =>
-    window.infinitary.devices.onTailscaleDevices(listener),
-  "inf:devices:nearby": (_channel, listener) => window.infinitary.devices.onNearby(listener),
-  "inf:devices:sign-in": (_channel, listener) => window.infinitary.devices.onSignIn(listener),
+    window.heygm.devices.onTailscaleDevices(listener),
+  "inf:devices:nearby": (_channel, listener) => window.heygm.devices.onNearby(listener),
+  "inf:devices:sign-in": (_channel, listener) => window.heygm.devices.onSignIn(listener),
 };
 
 /**
@@ -198,9 +193,9 @@ function rememberFound(tasks: readonly TaskView[]): void {
  */
 export function readBoardWithoutClosed(round = new ReadRound()): Promise<TaskBoard> {
   return round.ask("inf:tasks:board", [{ closed: false }], () =>
-    window.infinitary.tasks
+    window.heygm.tasks
       .board({ closed: false })
-      .catch(() => round.ask("inf:tasks:board", [], () => window.infinitary.tasks.board())),
+      .catch(() => round.ask("inf:tasks:board", [], () => window.heygm.tasks.board())),
   );
 }
 
@@ -254,11 +249,11 @@ export function firstmateReadApi(): ReadApi {
     read: async (name, args, grant, held, round) => {
       if (name === "tasks.board" && (args as { closed?: false }).closed === false) {
         // An older home refuses the lesser read: the whole board answers it.
-        return window.infinitary.plugins
+        return window.heygm.plugins
           .read(name, args as never, grant)
-          .catch(() => window.infinitary.plugins.read(name, {}, grant));
+          .catch(() => window.heygm.plugins.read(name, {}, grant));
       }
-      const value = await window.infinitary.plugins.read(name, args as never, grant, held);
+      const value = await window.heygm.plugins.read(name, args as never, grant, held);
       if (name === "projects.list") {
         followBoard();
         if (!board) rememberBoard(await readBoardWithoutClosed(round));
@@ -298,7 +293,7 @@ export function firstmateReadApi(): ReadApi {
       useShellStore.subscribe((next, previous) => {
         if (next.cards !== previous.cards) listener();
       }),
-    onEvent: (listener) => window.infinitary.events.on(listener),
+    onEvent: (listener) => window.heygm.events.on(listener),
     onPush: (channel, listener) => PUSHES[channel](channel, listener),
     onResync,
     onRetryFailed,

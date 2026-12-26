@@ -57,7 +57,7 @@ const COUNTED = [
 /** Words the captain said are fine to show. */
 const FINE = ["Sam’s MacBook Pro", "~/Projects/studio-site", "Sam Rivera"];
 
-const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
 const picture = (name: string) => (evidence ? join(evidence, name) : test.info().outputPath(name));
 
 type Bars = { found: number; open: string[]; barred: string[] };
@@ -199,7 +199,7 @@ const escapesHeard = (body: Locator) =>
   );
 
 function seed(): string {
-  const userDataDir = scratchDir("infinitary-private-details-");
+  const userDataDir = scratchDir("heygm-private-details-");
   seedAccountRoot(userDataDir);
   const logins = [
     { id: "acct_claude_studio", email: OTHER_EMAIL },

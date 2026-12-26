@@ -35,12 +35,12 @@ describe("the copy rule when the save fails", () => {
 
   it("keeps the copy, with the computer's reason, for a save the computer refused", async () => {
     const { side, retired } = sideWhoseKeep(
-      new Error("cannot lock ref 'refs/infinitary/kept/t-footer'"),
+      new Error("cannot lock ref 'refs/heygm/kept/t-footer'"),
     );
 
     expect(await retireCopy(side, "t-footer", { home: async () => "/home/repo" })).toEqual({
       outcome: "kept",
-      reason: "cannot lock ref 'refs/infinitary/kept/t-footer'",
+      reason: "cannot lock ref 'refs/heygm/kept/t-footer'",
     });
     expect(retired).toEqual([]);
   });

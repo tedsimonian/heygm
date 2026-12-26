@@ -8,7 +8,7 @@
 #     when any device failed.
 set -uo pipefail
 export PATH="$HOME/node/bin:/opt/homebrew/bin:/usr/local/bin:$PATH" CI=true
-WORKING_COPY="$HOME/job/Application Support/infinitary"
+WORKING_COPY="$HOME/job/Application Support/heygm"
 # Results are written inside the virtual Mac, then copied out whole.
 RESULTS="$HOME/phone-results"
 stamp() { date -u +%Y-%m-%dT%H:%M:%SZ; }

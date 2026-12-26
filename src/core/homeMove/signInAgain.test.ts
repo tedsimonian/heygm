@@ -26,7 +26,7 @@ const CLAUDE = `${SIGN_IN_AGAIN_CARD}provider-claude`;
 
 /** A new home after a move from MacBook Pro, signed in to nothing, with the projects and rules given. */
 function newHome(input: { projectHosts: string[]; listening?: Record<string, number> }) {
-  const userData = scratchDir("infinitary-sign-in-again-");
+  const userData = scratchDir("heygm-sign-in-again-");
   keepSignInsToAsk(userData, "MacBook Pro", {
     providers: [{ id: "claude", name: "Claude" }],
     forges: [
@@ -144,7 +144,7 @@ describe("a moved first mate's sign-in cards", () => {
       user: "7310442",
     };
     const asking = (here: { held: string[]; projects: { forgeAccount?: string }[] }) => {
-      const userData = scratchDir("infinitary-sign-in-again-");
+      const userData = scratchDir("heygm-sign-in-again-");
       keepSignInsToAsk(userData, "MacBook Pro", { providers: [], forges: [OCTO, WORK] });
       const asked: string[] = [];
       const cleared: string[] = [];

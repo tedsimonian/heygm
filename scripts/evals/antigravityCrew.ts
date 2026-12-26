@@ -333,7 +333,7 @@ export const crewHost = async (
   };
 };
 
-const root = process.env.ANTIGRAVITY_CREW_ROOT ?? join(tmpdir(), "infinitary-antigravity-crew");
+const root = process.env.ANTIGRAVITY_CREW_ROOT ?? join(tmpdir(), "heygm-antigravity-crew");
 if (!isAbsolute(root)) throw new Error("ANTIGRAVITY_CREW_ROOT names an absolute folder");
 const cases = crewCases(root);
 

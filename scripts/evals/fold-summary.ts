@@ -193,7 +193,7 @@ async function client() {
   };
   // A shell inside another Claude session carries that session's own window, which overrides the one set here.
   delete env.CLAUDE_CODE_AUTO_COMPACT_WINDOW;
-  const cwd = join(homedir(), ".infinitary-fold-summary-eval");
+  const cwd = join(homedir(), ".heygm-fold-summary-eval");
   mkdirSync(cwd, { recursive: true });
   return {
     configDir: resolve(configDir),

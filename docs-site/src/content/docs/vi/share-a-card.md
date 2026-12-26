@@ -1,11 +1,11 @@
 ---
 title: Chia sẻ thẻ dưới dạng liên kết
-description: Gửi một thẻ cho bất kỳ ai dưới dạng trang web họ có thể đọc, bình chọn và để lại ghi chú, xem trong Infinitary những gì họ nói, rồi kết thúc liên kết khi bạn xong việc.
+description: Gửi một thẻ cho bất kỳ ai dưới dạng trang web họ có thể đọc, bình chọn và để lại ghi chú, xem trong HeyGM những gì họ nói, rồi kết thúc liên kết khi bạn xong việc.
 ---
 
 Bạn có thể chia sẻ một thẻ dưới dạng liên kết.
-Ai có liên kết sẽ thấy thẻ trên một trang web, được vẽ như Infinitary vẽ nó, trên máy tính hay điện thoại.
-Họ có thể bình chọn các phương án và nút của thẻ, và để lại ghi chú trên chữ và ảnh của thẻ, trực tiếp cùng mọi người khác có liên kết, còn bạn thấy những gì họ nói ngay trên thẻ trong Infinitary.
+Ai có liên kết sẽ thấy thẻ trên một trang web, được vẽ như HeyGM vẽ nó, trên máy tính hay điện thoại.
+Họ có thể bình chọn các phương án và nút của thẻ, và để lại ghi chú trên chữ và ảnh của thẻ, trực tiếp cùng mọi người khác có liên kết, còn bạn thấy những gì họ nói ngay trên thẻ trong HeyGM.
 Không có tài khoản và không có quyền truy cập riêng: liên kết chính là quyền truy cập.
 
 Tính năng chia sẻ hoạt động trên các bản alpha và bản ổn định từ 0.8.20.
@@ -30,7 +30,7 @@ Một số thứ không bao giờ rời đi: chuỗi trao đổi của thẻ, c�
 Tệp đính kèm ở lại trên máy tính của bạn, và trang chỉ nêu tên chúng; một bản ghi hay âm thanh chỉ hiện dưới dạng ảnh tĩnh của nó.
 Thẻ chạy script của riêng nó chỉ hiện một trang cảnh báo trên web, và bảng sẽ nói vậy trước khi bạn tạo liên kết.
 
-Không thể chia sẻ các thẻ đăng nhập, thanh toán, mở một bí mật hoặc xin sự đồng ý của bạn, và cả các thẻ do chính Infinitary đưa ra.
+Không thể chia sẻ các thẻ đăng nhập, thanh toán, mở một bí mật hoặc xin sự đồng ý của bạn, và cả các thẻ do chính HeyGM đưa ra.
 
 ## Sau khi chia sẻ {#after-you-share}
 
@@ -42,7 +42,7 @@ Trên điện thoại, **Tạo liên kết** mở bảng chia sẻ của chính 
 - **Hiện quyết định của tôi**: khi bạn trả lời thẻ, bình chọn đóng lại và trang chỉ ghi là bạn đã quyết định. Bật mục này để hiện cả điều bạn đã chọn. Một khi đã hiện, nó vẫn được hiện.
 
 Cài đặt → **Chung** liệt kê mọi liên kết đang mở trong **Liên kết thẻ**, bên dưới **Chia sẻ**, nơi bạn có thể sao chép hoặc kết thúc từng liên kết.
-**Đặt lại Infinitary** kết thúc mọi liên kết đang mở trước tiên, và **Xóa sạch dữ liệu tác vụ** kết thúc liên kết của các thẻ mà nó xóa.
+**Đặt lại HeyGM** kết thúc mọi liên kết đang mở trước tiên, và **Xóa sạch dữ liệu tác vụ** kết thúc liên kết của các thẻ mà nó xóa.
 
 ## Những gì người có liên kết có thể làm {#what-people-with-the-link-can-do}
 
@@ -58,7 +58,7 @@ Bất kỳ ai có liên kết đều có thể báo cáo nó, và báo cáo từ
 
 Một thẻ đã chia sẻ hiện số phiếu và ghi chú mà liên kết của nó nhận được, ngay trước menu **⋯** của thẻ.
 Nhấn vào đó để mở **Từ liên kết**: mọi phiếu kèm tên những người đã bình chọn, và mọi ghi chú kèm vị trí của nó trên thẻ và các câu trả lời.
-**Dùng trong câu trả lời của tôi** trích một ghi chú vào câu trả lời của bạn, và **Gỡ** xóa một ghi chú cùng các câu trả lời của nó khỏi trang và khỏi Infinitary.
+**Dùng trong câu trả lời của tôi** trích một ghi chú vào câu trả lời của bạn, và **Gỡ** xóa một ghi chú cùng các câu trả lời của nó khỏi trang và khỏi HeyGM.
 Phiếu và ghi chú mới làm thay đổi các con số và không gửi cho bạn thông báo nào.
 Những gì mọi người viết chỉ đến các cửa sổ và điện thoại của bạn, không bao giờ đến thuyền phó hay thủy thủ đoàn của bạn.
 
@@ -74,4 +74,4 @@ Trình duyệt không bao giờ gửi phần đó, nên dịch vụ chia sẻ ch
 Lần đầu một trình duyệt mở một liên kết, trang của nó báo điều đó, và dịch vụ chia sẻ đếm một người xem, không kèm địa chỉ và không có gì chỉ ra liên kết hay trình duyệt.
 Xem [Những gì rời khỏi máy tính của bạn](/vi/what-leaves-your-computer/#a-card-you-share-as-a-link).
 
-Một tổ chức có thể tắt việc chia sẻ bằng `disableCardSharing`; xem [Quản lý Infinitary trong tổ chức của bạn](/vi/manage-in-your-organization/).
+Một tổ chức có thể tắt việc chia sẻ bằng `disableCardSharing`; xem [Quản lý HeyGM trong tổ chức của bạn](/vi/manage-in-your-organization/).

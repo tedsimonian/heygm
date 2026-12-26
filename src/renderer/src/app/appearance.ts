@@ -101,10 +101,10 @@ export type AppearanceSlice = {
   setLanguage: (language: string | null) => void;
   /**
    * The fonts the captain chose for the app, reading and code; a slot left
-   * out is Infinitary's own (docs/fonts.md).
+   * out is HeyGM's own (docs/fonts.md).
    */
   fonts: FontChoices;
-  /** Chooses one slot's font, or Infinitary's own for null. */
+  /** Chooses one slot's font, or HeyGM's own for null. */
   setFont: (slot: FontSlot, family: string | null) => void;
   /**
    * Why the last appearance write was refused, beside the control that made
@@ -220,7 +220,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
    * gives way to the answers still owed.
    */
   const appearanceSave = new SettingSave<Appearance>(
-    () => window.infinitary.settings.getAppearance(),
+    () => window.heygm.settings.getAppearance(),
     (state) => {
       const s = get();
       const appearanceError =
@@ -263,7 +263,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       // gave way is saved, so the save's answer never brings it back. A window
       // facing a first mate from before the one list keeps its own, which the
       // save then carries.
-      if (removal) await window.infinitary.settings.removeOwn(removal);
+      if (removal) await window.heygm.settings.removeOwn(removal);
       const s = get();
       const saved = appearanceSave.state.value ?? {
         theme: s.theme,
@@ -291,7 +291,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         ...(s.language ? { language: s.language } : {}),
         ...(Object.keys(s.fonts).length > 0 ? { fonts: s.fonts } : {}),
       };
-      return window.infinitary.settings.setAppearance({ ...saved, ...change });
+      return window.heygm.settings.setAppearance({ ...saved, ...change });
     });
   }
 
@@ -436,7 +436,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       set({ language });
       saveAppearance("language", { language: language ?? undefined });
     },
-    // A look with no fonts takes Infinitary's own: the core removes the row.
+    // A look with no fonts takes HeyGM's own: the core removes the row.
     setFont: (slot, family) => {
       const { [slot]: _was, ...others } = get().fonts;
       const fonts: FontChoices = family ? { ...others, [slot]: family } : others;

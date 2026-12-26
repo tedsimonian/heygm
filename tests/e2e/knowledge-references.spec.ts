@@ -65,7 +65,7 @@ function knowledgeRows(userDataDir: string): Record<string, number> {
 
 /** How many tasks the record holds: reading never files one. */
 async function taskCount(page: Page): Promise<number> {
-  return page.evaluate(async () => (await window.infinitary.tasks.board()).tasks.length);
+  return page.evaluate(async () => (await window.heygm.tasks.board()).tasks.length);
 }
 
 async function hideBrowser(page: Page): Promise<void> {
@@ -77,7 +77,7 @@ async function hideBrowser(page: Page): Promise<void> {
 }
 
 test("an answer's finding opens the inspector, a task's Knowledge used opens the revision it used beside the current one, and Ask about this starts a message that nothing sends", async () => {
-  const userDataDir = scratchDir("infinitary-knowledge-references-");
+  const userDataDir = scratchDir("heygm-knowledge-references-");
   const k = await seedKnowledge(userDataDir);
   // Firstmate's answer cites the two findings it relies on by their ids,
   // beside an id-shaped word that names no entry.
@@ -201,7 +201,7 @@ test("an answer's finding opens the inspector, a task's Knowledge used opens the
       // question, read over the window's channel after anything the press or
       // the typing could have sent along it; no request ever carried the
       // question, and it is still in the field.
-      const newest = await page.evaluate(() => window.infinitary.conversation.lastTurn());
+      const newest = await page.evaluate(() => window.heygm.conversation.lastTurn());
       expect(newest?.you ?? "").not.toContain("Is it still true?");
       const sent = (mockProvider?.requestBodies() ?? []).filter((body) =>
         body.includes("Is it still true?"),

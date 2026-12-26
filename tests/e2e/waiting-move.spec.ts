@@ -71,7 +71,7 @@ test.afterEach(async () => {
 });
 
 function projectWithOrigin(name: string): string {
-  const root = scratchDir("infinitary-e2e-waiting-move-");
+  const root = scratchDir("heygm-e2e-waiting-move-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -111,7 +111,7 @@ function grokModels(port: number): string {
 
 async function homeAndMini() {
   process.env.PI_OFFLINE = "1";
-  const userDataDir = scratchDir("infinitary-e2e-waiting-move-home-");
+  const userDataDir = scratchDir("heygm-e2e-waiting-move-home-");
   seedGrokKey(userDataDir);
   const quota = join(userDataDir, "quota");
   const generatedAt = new Date().toISOString();
@@ -128,7 +128,7 @@ async function homeAndMini() {
     withMockProvider: true,
     scenarios: [waitingRun, movedLoadRun],
     modelsJson: grokModels,
-    env: { INFINITARY_QUOTA_FIXTURE_DIR: quota },
+    env: { HEYGM_QUOTA_FIXTURE_DIR: quota },
   });
   apps.push(app);
   const { page } = app;
@@ -137,8 +137,8 @@ async function homeAndMini() {
     .poll(() => homeReading(app), { timeout: 90_000 })
     .toMatchObject({ status: "fresh", observation: { cpu: replayedCpu("available") } });
   restores.push(replayHelperCpuAvailable());
-  const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
-  const dataDir = scratchDir("infinitary-e2e-waiting-move-computer-");
+  const invite = await page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
+  const dataDir = scratchDir("heygm-e2e-waiting-move-computer-");
   const port = app.mockProvider?.port;
   if (!port) throw new Error("The stand-in provider did not start.");
   seedGrokKey(dataDir);
@@ -181,10 +181,10 @@ async function start(
   if (!mockProvider) throw new Error("Asking Firstmate needs the mock provider");
   const repo = await page.evaluate(
     async ([path, name, runsOn]) => {
-      const result = await window.infinitary.repos.setup({ kind: "adopt", path, name });
-      await window.infinitary.devices.runsOn(result.repo.id, runsOn);
+      const result = await window.heygm.repos.setup({ kind: "adopt", path, name });
+      await window.heygm.devices.runsOn(result.repo.id, runsOn);
       // Both computers read this one computer's memory: the smallest size fits either.
-      await window.infinitary.repos.configure(result.repo.id, {
+      await window.heygm.repos.configure(result.repo.id, {
         placementRequirements: { profile: "conversation" },
       });
       return result.repo;
@@ -221,7 +221,7 @@ async function start(
   await expect
     .poll(answer.outcome, { timeout: 30_000 })
     .toMatchObject({ state: "closed", results: calls.map(() => expect.any(String)) });
-  const { tasks } = await page.evaluate(() => window.infinitary.tasks.board());
+  const { tasks } = await page.evaluate(() => window.heygm.tasks.board());
   const task = tasks.find((each) => each.title === options.title);
   if (!task) throw new Error(`No task "${options.title}" was started`);
   return { id: task.id, key: task.key };
@@ -230,14 +230,12 @@ async function start(
 const view = (page: Page, id: string): Promise<TaskView | undefined> =>
   page.evaluate(
     (taskId) =>
-      window.infinitary.tasks
-        .board()
-        .then((board) => board.tasks.find((task) => task.id === taskId)),
+      window.heygm.tasks.board().then((board) => board.tasks.find((task) => task.id === taskId)),
     id,
   );
 
 const activity = async (page: Page, id: string): Promise<string[]> =>
-  (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id)).events.map(
+  (await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id)).events.map(
     (event) => event.text,
   );
 
@@ -245,7 +243,7 @@ const activity = async (page: Page, id: string): Promise<string[]> =>
 const lineHere = (page: Page, taskId: string): Promise<string[]> =>
   page.evaluate(
     async (id) =>
-      (await window.infinitary.plugins.read("computers.resources", {})).computers
+      (await window.heygm.plugins.read("computers.resources", {})).computers
         .find((computer) => computer.computerId === null)
         ?.load?.runs.filter((run) => run.taskId === id)
         .map((run) => run.state) ?? [],
@@ -295,13 +293,13 @@ const clockAhead = (app: LaunchedApp, ms: number): Promise<void> =>
 
 test("a heavy run that waited half an hour in a full line moves its task to the computer with room, and one whose project names this computer stays", async () => {
   test.setTimeout(420_000);
-  const evidence = process.env.INFINITARY_WAITING_MOVE_EVIDENCE;
+  const evidence = process.env.HEYGM_WAITING_MOVE_EVIDENCE;
   const { app, page, deviceId, dataDir } = await homeAndMini();
   const mock = app.mockProvider;
   if (!mock) throw new Error("The stand-in provider did not start.");
 
   // Outside its hours the Mac mini takes nothing, so the task starts here.
-  await page.evaluate(([id, hours]) => window.infinitary.devices.setHours(id, hours), [
+  await page.evaluate(([id, hours]) => window.heygm.devices.setHours(id, hours), [
     deviceId,
     closedNow(new Date()),
   ] as const);
@@ -328,7 +326,7 @@ test("a heavy run that waited half an hour in a full line moves its task to the 
       await expect.poll(() => lineHere(page, named.id), { timeout: 60_000 }).toEqual(["waiting"]);
       mock.releaseHeldCrew();
       await expect.poll(() => lineHere(page, task.id), { timeout: 60_000 }).toEqual(["waiting"]);
-      await page.evaluate((id) => window.infinitary.devices.setHours(id, null), deviceId);
+      await page.evaluate((id) => window.heygm.devices.setHours(id, null), deviceId);
     });
 
     await test.step("nothing moves before half an hour", async () => {
@@ -351,7 +349,7 @@ test("a heavy run that waited half an hour in a full line moves its task to the 
     });
 
     await test.step("Activity names the wait and both computers, once asked and once moved", async () => {
-      const entry = (await page.evaluate(() => window.infinitary.devices.list())).find(
+      const entry = (await page.evaluate(() => window.heygm.devices.list())).find(
         (each) => each.id === deviceId,
       );
       if (!entry) throw new Error("The Mac mini is not on the list.");
@@ -407,7 +405,7 @@ test("a move asked for a wait ends where its task is when the other computer's h
   if (!mock) throw new Error("The stand-in provider did not start.");
   const closed = closedNow(new Date());
   const hours = (at: WorkHours | null) =>
-    page.evaluate(([id, value]) => window.infinitary.devices.setHours(id, value), [
+    page.evaluate(([id, value]) => window.heygm.devices.setHours(id, value), [
       deviceId,
       at,
     ] as const);
@@ -437,7 +435,7 @@ test("a move asked for a wait ends where its task is when the other computer's h
       .poll(async () => (await view(page, task.id))?.computerMove, { timeout: 90_000 })
       .toBeUndefined();
     expect((await view(page, task.id))?.executionDeviceId ?? null).toBeNull();
-    const entry = (await page.evaluate(() => window.infinitary.devices.list())).find(
+    const entry = (await page.evaluate(() => window.heygm.devices.list())).find(
       (each) => each.id === deviceId,
     );
     const reason = m.crewmateMoveRefusedNoLonger({ computer: entry?.name ?? "" });

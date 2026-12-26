@@ -107,7 +107,7 @@ export const HOME_UPDATE_STEPS = [
 export type HomeUpdateStep = (typeof HOME_UPDATE_STEPS)[number];
 
 export const homeUpdateSchema = z.object({
-  /** The Infinitary version the home runs. */
+  /** The HeyGM version the home runs. */
   version: z.string(),
   /** The update channel the home follows, as its own Version row names it. */
   channel: z.string(),

@@ -108,7 +108,7 @@ function leftWithSignIns() {
   const reach = new FileReach({
     home: join(homeData, ".."),
     protectedPlaces: places,
-    stagingDir: join(scratchDir("infinitary-work-sign-ins-reach-staging-"), "set-aside"),
+    stagingDir: join(scratchDir("heygm-work-sign-ins-reach-staging-"), "set-aside"),
   });
   return { ...at, places, reach };
 }

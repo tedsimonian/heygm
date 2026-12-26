@@ -3,7 +3,7 @@ title: The first mate
 description: Who your first mate is, what it does and does not do, how to talk to it, and how to choose the model it answers with.
 ---
 
-Your first mate is the one you talk to in Infinitary.
+Your first mate is the one you talk to in HeyGM.
 It is drawn in the middle of the window, and it runs your crew.
 
 ## What your first mate does
@@ -74,7 +74,7 @@ Press or hold the dictation key to talk.
 The hint in the message box names it: "type, or press/hold right ⌥ to talk".
 On Linux and Windows the key is right Ctrl.
 What you say is turned into text on your computer, and you can edit it before sending.
-You can talk for as long as you need: every two minutes or so, the words so far go into the message while Infinitary keeps listening. After 20 minutes it stops listening, keeps every word and says so under the message box; the press you meant as stop starts nothing new.
+You can talk for as long as you need: every two minutes or so, the words so far go into the message while HeyGM keeps listening. After 20 minutes it stops listening, keeps every word and says so under the message box; the press you meant as stop starts nothing new.
 To change the key, or turn dictation off, use **Dictation** in [Settings → General](/settings/#general).
 
 ### Call your first mate
@@ -98,7 +98,7 @@ On a call from your computer, ask to see your cards as a list or a stack, or to 
 This works with every live voice model but GPT-Live, which only talks.
 
 First pick a live voice model in Settings → **Intelligence** → **Live voice**.
-It lists every provider Infinitary can hold a call through, whether or not you have signed in to it yet:
+It lists every provider HeyGM can hold a call through, whether or not you have signed in to it yet:
 
 - **Grok**: Grok Voice, with a Grok subscription. A Grok API key does not include it.
 - **Google**: Gemini's live models, with a Gemini key you add there. It is kept apart from the Gemini key for Decisions.
@@ -136,7 +136,7 @@ While the call is on:
 Press **End call**, or ⌥⌘C again, to hang up; Esc never ends a call.
 If a call drops or cannot start, a line under the message box says why, with a button for what to do next.
 Press **Dismiss** to take the line away.
-With **Show cards over other apps** on in Settings → Keyboard, you can also call from the message box under the cards, even over a full-screen game. That call ends when the cards go away. A call from Infinitary's window goes on, and a small chip at the top of the screen shows it while another app is in front. During a call, ⌃⇧M (Ctrl+Shift+M on Windows) mutes and unmutes from any app.
+With **Show cards over other apps** on in Settings → Keyboard, you can also call from the message box under the cards, even over a full-screen game. That call ends when the cards go away. A call from HeyGM's window goes on, and a small chip at the top of the screen shows it while another app is in front. During a call, ⌃⇧M (Ctrl+Shift+M on Windows) mutes and unmutes from any app.
 The iPhone, iPad and Android apps call your first mate the same way, through your computer ([iPhone and iPad](/iphone-and-ipad/#talk-to-your-first-mate)).
 What a call sends, and to whom, is in [What leaves your computer](/what-leaves-your-computer/#calls-with-your-first-mate).
 
@@ -173,7 +173,7 @@ Opening and reading it tells your first mate nothing.
 
 Your first mate answers through one of your subscriptions.
 To choose which model, open Settings → Intelligence and use **First mate model**.
-**Auto (from subscriptions)** lets Infinitary pick from what your subscriptions offer.
+**Auto (from subscriptions)** lets HeyGM pick from what your subscriptions offer.
 A change applies the next time your first mate is idle.
 Moving between two models of your Claude subscription, or between two of your other subscriptions such as Codex and GitHub Copilot, keeps its conversation.
 Moving between your Claude subscription and another one starts a new conversation there: your first mate gets a short summary of its last few turns, and the Activity panel says it starts a new conversation.
@@ -191,7 +191,7 @@ Your first mate lives on one computer.
 Your phone and your other computers reach it there.
 Set it up on a computer that stays on as much as possible.
 
-When that computer is asleep or Infinitary is closed there, your first mate cannot answer.
-To open Infinitary when you sign in, turn on **Start at login** in Settings → General.
+When that computer is asleep or HeyGM is closed there, your first mate cannot answer.
+To open HeyGM when you sign in, turn on **Start at login** in Settings → General.
 
 To reach your first mate from elsewhere, see [Your other computers](/your-other-computers/) and [iPhone and iPad](/iphone-and-ipad/).

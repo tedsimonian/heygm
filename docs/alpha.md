@@ -1,27 +1,27 @@
 # Alpha, stable and public downloads
 
 Stable and Alpha support both Homebrew Casks and signed, notarized drag-to-Applications disk images.
-Homebrew copies update through Homebrew; direct copies update inside Infinitary without Homebrew.
+Homebrew copies update through Homebrew; direct copies update inside HeyGM without Homebrew.
 Both channels keep one app, one bundle identity and the same saved work.
 User instructions and migration precautions are in `docs/mac-installation.md`.
 
 ## How it holds together
 
 `packaging/release-source.json` selects the public download origin and hidden download page at build time.
-The selected download destination is `downloads.getinfinitary.com`; its Cloudflare storage configuration is separate from the source repository's visibility.
+The selected download destination is `downloads.heygm.invalid`; its Cloudflare storage configuration is separate from the source repository's visibility.
 The workflow keeps each immutable signed `v<version>` record on the active source repository using its own token.
-The source moves to the public development repository `infinitary-apps` at the cutover below; the preparation changes do not switch publication.
+The source moves to the public development repository `heygm-apps` at the cutover below; the preparation changes do not switch publication.
 Bucket-scoped R2 credentials publish the public copy only after storage is configured.
 Without those settings, the approved fallback keeps a stable's Homebrew and Linux publishing through the taps and skips disk images and direct feeds, its Windows installer and zip reaching the release record alone; a live alpha refuses to publish, since its Windows installer and zip reach testers only through download storage.
 
 Each release carries the finalized universal ZIP, a signed and notarized disk image, the Linux files, the unsigned Windows installer and the zip of that same Windows app, with checksum sidecars.
 The ZIP remains the native updater's payload and the download paired computers use.
-The disk image places Infinitary on the left, an instruction to drag it across, and the Applications shortcut on the right; its artwork and dimensions are owned by the design skill and `electron-builder.yml`.
+The disk image places HeyGM on the left, an instruction to drag it across, and the Applications shortcut on the right; its artwork and dimensions are owned by the design skill and `electron-builder.yml`.
 The release publishes the verified ZIP to the Homebrew tap as well as the configured direct-download destination, then advances each path after its own credential-free fetch-back.
 Cask publication keeps its style, compatibility, immutability and channel-isolation gates; direct installation and native updates do not require Homebrew.
 Historical download URLs stay available; the readers retain their exact-version fallback for older paired computers.
 
-- Contribution stays hidden until approved terms are published; [Infinitary’s privacy policy](https://getinfinitary.com/privacy) covers Diagnostics and phone notifications.
+- Contribution stays hidden until approved terms are published; [HeyGM’s privacy policy](https://heygm.invalid/privacy) covers Diagnostics and phone notifications.
   The alpha notice ships with the build, and outside code merges only once its author accepted the Contributor License Agreement (`CLA.md`; `docs/public-ci.md`, "Outside contributors").
   The amendment is the EONA alpha-before-incorporating decision (captain, 2026-09-22: "on from the first cask: an anonymous daily count, opt-out, disclosed in the notice"), widened by the captain the same day for funnel and retention accounting: the Diagnostics switch is ON by default and carries an allowlisted set of anonymous usage events - the app opening, a first mate turn ending or failing, the first-run funnel - with the app version and an anonymous random install ID that resets when Diagnostics is turned off and back on, never anything typed; it is disclosed in the alpha notice and on the first launch, and turned off by the switch (`docs/sharing.md` is the one home).
 
@@ -52,7 +52,7 @@ The host enables native replacement only for an installed release Mac, not a dev
   It removes a `.updaterId` an earlier version left, from the folder the library used.
   `src/main/host/macUpdateFeed.test.ts` reads a feed through the adapter and the patched library and holds all three.
 - **The active mark.**
-  An installed copy's first answered feed read of each Pacific day carries `Infinitary-Active: day`, or `day, month` on the first of a Pacific month, so copies in use can be counted with no ID (`docs/sharing.md`, "The update check's active mark").
+  An installed copy's first answered feed read of each Pacific day carries `HeyGM-Active: day`, or `day, month` on the first of a Pacific month, so copies in use can be counted with no ID (`docs/sharing.md`, "The update check's active mark").
   The adapter sets it on the library's request headers for that check alone and clears them, so a download never carries it.
 - **Consent before replacement.**
   Checking never downloads; Update and restart (Install on Linux, and Try again after an install that can pass) first reads the release source, so it installs the newest version on the channel, falling back to the version already offered when that read fails; a staged update reads nothing.
@@ -93,7 +93,7 @@ The host enables native replacement only for an installed release Mac, not a dev
 ## Builds by system and chip
 
 The selected Cloudflare snapshot serves `feeds/latest-mac.yml` for Stable and `feeds/alpha-mac.yml` for Alpha, using standard updater metadata with the finalized ZIP's URL, size and SHA-512.
-The same snapshot carries schema-1 `infinitary-updates.json`, `infinitary-builds.json`, and `versions/<version>.json` with immutable ZIP and disk-image identities.
+The same snapshot carries schema-1 `heygm-updates.json`, `heygm-builds.json`, and `versions/<version>.json` with immutable ZIP and disk-image identities.
 `releaseFeedFiles` reuses the existing forward-only target and builds producers and validates URLs against the configured destination.
 
 The builds file carries `macos` → `arm64` and `x64` → `zip` and `dmg`, `linux` → `x64` and `arm64` → `deb`, `rpm`, `appimage`, `arch` and `nix`, and `windows` → `x64` → `exe` and `zip`, the unsigned installer and the zip of the same app the release's Windows check tested (`docs/windows.md`, "Published on every release").
@@ -116,7 +116,7 @@ A Linux installation updates through the one update reader (`src/core/update/upd
   Arch, Omarchy and NixOS copies offer no choice, since the channel is the recipe's.
 - **Which package it is.**
   The deb and the rpm carry `resources/package-type` (`electron-builder.linux.yml`), the Arch recipe and the Nix package write their own, and an AppImage is told by its runtime's `APPIMAGE` and `APPDIR` (`src/core/update/linuxInstall.ts`).
-  An installation whose package Infinitary cannot name is offered the version and its release page, and installs nothing.
+  An installation whose package HeyGM cannot name is offered the version and its release page, and installs nothing.
 - **A deb or an rpm.**
   The panel offers Install.
   The app downloads the build into its own data folder, refuses bytes whose SHA-256 is not the published one, saves the crew's work ("Saving work before an update" below), and asks the system for the person's password (`pkexec`).
@@ -141,8 +141,8 @@ A Linux installation updates through the one update reader (`src/core/update/upd
   A stopped installer's notice names every requirement it said it could not meet, read from rpm's, dnf's, zypper's or apt's own words, and otherwise its last line (`stoppedInstallerProblem`).
   An rpm's command names `dnf`, or `zypper` with `--allow-unsigned-rpm` where the system has zypper and no dnf, as on openSUSE.
 - **Development and tests.**
-  Only an unpackaged run reads `INFINITARY_UPDATE_BUILDS_URL` and `INFINITARY_UPDATE_LINUX_PACKAGE` (with `APPIMAGE` for an AppImage), which point the reader at a stand-in download source and stand in for a package; a run from source on Linux without them reads what a Mac reads.
-  Only an unpackaged run reads `INFINITARY_UPDATE_ROOT_COMMANDS`, a folder holding stand-in `sudo` and `pkexec` through which a stand-in deb or rpm reads and runs its own updater; without it a run from source has no updater of its own and never asks this computer's `sudo`.
+  Only an unpackaged run reads `HEYGM_UPDATE_BUILDS_URL` and `HEYGM_UPDATE_LINUX_PACKAGE` (with `APPIMAGE` for an AppImage), which point the reader at a stand-in download source and stand in for a package; a run from source on Linux without them reads what a Mac reads.
+  Only an unpackaged run reads `HEYGM_UPDATE_ROOT_COMMANDS`, a folder holding stand-in `sudo` and `pkexec` through which a stand-in deb or rpm reads and runs its own updater; without it a run from source has no updater of its own and never asks this computer's `sudo`.
 
 ## Updates on Windows
 
@@ -180,7 +180,7 @@ A Windows installation updates through the same update reader, from the builds f
   Its Version row names a newer version of its own copy and its downloads page, and installs nothing.
   Once that PC's work keeps a copy of its own (`docs/helper.md`, "A Windows PC's own copy"), the window follows the home's version by itself through this installer while nobody uses it, and unsent words in a window hold it (`docs/view.md`, "Following the home's version"); until then it follows nothing, since the installer would end the work it runs mid-run (`docs/windows.md`, "Joining another computer").
 - **Development and tests.**
-  Only an unpackaged run reads `INFINITARY_UPDATE_BUILDS_URL` and `INFINITARY_UPDATE_WINDOWS_INSTALLER=1`, which stand in for the download source and for an installed copy; a run from source on Windows without them reads what a Mac reads.
+  Only an unpackaged run reads `HEYGM_UPDATE_BUILDS_URL` and `HEYGM_UPDATE_WINDOWS_INSTALLER=1`, which stand in for the download source and for an installed copy; a run from source on Windows without them reads what a Mac reads.
 
 ## Saving work before an update
 
@@ -202,7 +202,7 @@ The Mac updater asks once the download is done and before native installation; t
 - **What it records.**
   Each turn it stops gets one `turn-resumed` lane row, `stopped: "update"` with no computer, written before the stop (`docs/inbox.md`, "A turn a quit or crash cut").
   A turn a crewmate carries on by itself after its earlier turn stopped stops too, the same row carries both on, and the save waits for it.
-  The feed says once that the task paused while Infinitary is updated and carries on after the update, naming no computer (`updatePauseLine`).
+  The feed says once that the task paused while HeyGM is updated and carries on after the update, naming no computer (`updatePauseLine`).
   Nothing else is copied: the conversation, the task, its files, its approvals and its pause stay with their owners, and an idle or separately paused task gets no row.
 - **Closing.**
   Once every turn has stopped, the shutdown waits, with no bound, until every conversation's client is gone (`disposeAll`), so each transcript is written before the new copy reads it.
@@ -229,7 +229,7 @@ The Mac updater asks once the download is done and before native installation; t
 ## Updates from source
 
 A copy run by `pnpm dev` updates from where the project lives instead of from a release, through a starter that stays as the app's parent (`scripts/dev.ts`, `scripts/dev-starter.ts`).
-The starter makes a private folder for each run and names it to the app in `INFINITARY_DEV_STARTER` (`src/core/update/devStarter.ts`); the app's children never inherit it (`hostEnv`).
+The starter makes a private folder for each run and names it to the app in `HEYGM_DEV_STARTER` (`src/core/update/devStarter.ts`); the app's children never inherit it (`hostEnv`).
 Before each start it writes the session there: the copy's commit, whether a tracked file differs from it, the lockfile's digest and how its last update ended.
 The app marks the folder once its main process runs, and an app the starter started keeps running when its last window closes, as the installed app does.
 
@@ -247,13 +247,13 @@ It runs `pnpm install --frozen-lockfile` when the lockfile, `package.json`, `pnp
 A commit whose packages do not install, whose `predev` fails or whose app ends before its main process runs moves the copy back to the commit before, installs and prepares that one again, and starts it; the app then says why it went back.
 An app that crashes after its main process ran is not moved back.
 A clean starter run names its commit in the build's identity (`readSelfSource`), still mutable, since the copy can change.
-Every other run from source, journeys among them, keeps the simulated update; `INFINITARY_SIMULATE_UPDATE=1` gives a starter run the simulated one too.
+Every other run from source, journeys among them, keeps the simulated update; `HEYGM_SIMULATE_UPDATE=1` gives a starter run the simulated one too.
 
 ## Casks and update targets
 
 The cask generator and strict tap readers remain active release prerequisites for Homebrew installations.
 The new feed writer reuses their typed forward-only target rules with the configured release names; it never renders a cask.
-Every cask's homepage is Infinitary's website, `https://getinfinitary.com/` (`HOMEPAGE`), on both supported taps; the release contract checks it.
+Every cask's homepage is HeyGM's website, `https://heygm.invalid/` (`HOMEPAGE`), on both supported taps; the release contract checks it.
 The app's offered Homebrew command runs `brew update` and upgrades the installed channel's fully qualified cask (`upgradeCommandFor`), including the old Firstmate tap.
 Naming the tap and cask lets Homebrew 6 and later trust that cask when the installation predates tap trust, without trusting the whole tap, and works on older Homebrew too.
 
@@ -267,7 +267,7 @@ Historical releases, tags and checksum sidecars stay intact, and unrelated produ
 
 ## The old-cask switch
 
-Existing Firstmate 3000 users install an Infinitary disk image directly, without a final Homebrew upgrade.
+Existing Firstmate 3000 users install an HeyGM disk image directly, without a final Homebrew upgrade.
 The existing saved-folder handover preserves their work and explicit channel choice; the new updater replaces the marker's legacy routing fields with its persistent subscription.
 Optional Homebrew ownership cleanup happens before copying the new app and never uses `--zap` (`docs/mac-installation.md`).
 For channels activated in `packaging/old-cask-switch.json`, the release also mirrors the finalized ZIP and Linux assets to the old tap, verifies their public downloads, and advances its casks and frozen-schema metadata.
@@ -304,7 +304,7 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
   The source repository becomes public at cutover, independently of the installer origins; both Homebrew taps retain their releases and update files.
 - **Two version identities.**
   The packaged `package.json` carries the logical version (`-c.extraMetadata.version`), which the running app reports (`app.getVersion()`); `CFBundleShortVersionString` and `CFBundleVersion` both carry its numeric core, so nothing relies on macOS accepting a prerelease suffix.
-  The packaged `self-map.json`, in `Resources/` and inside `Resources/self-source/`, names the logical version too: the build step passes it as `INFINITARY_RELEASE_VERSION` to `scripts/generate-self-source.mjs`, so a crewmate reading only the self-source can tell which build it holds; the `package.json` inside that tree is the repository's own and keeps 0.1.30.
+  The packaged `self-map.json`, in `Resources/` and inside `Resources/self-source/`, names the logical version too: the build step passes it as `HEYGM_RELEASE_VERSION` to `scripts/generate-self-source.mjs`, so a crewmate reading only the self-source can tell which build it holds; the `package.json` inside that tree is the repository's own and keeps 0.1.30.
   That tree leaves out past releases' pictures; the release's own hero pictures ship beside its catalog in `Resources/release-notes/`.
   `scripts/check-app-launch.sh <app> <logical version>` proves them separately at every launch gate - the built app, the distribution zip, and both fetched-back copies: the two fields from the bundle, the logical version by asking the running app, on a throwaway profile, through its own healthcheck over Chromium's debugging port (`scripts/app-runtime-version.mjs`).
   The gate starts the app in a process group of its own; afterwards it asks the app to quit and waits for it, stops outright whatever of that group, or whatever names the profile, is still running, reaps the app, and removes the profile only once nothing can write into it.
@@ -497,12 +497,12 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
 
 Pause automatic and manual desktop and phone releases in the old project and let any in-flight releases finish before taking either snapshot.
 From a full checkout of the old main, pin the release-notes archive ([A fresh history](release-notes.md#a-fresh-history)).
-With read access to the old project’s workflow runs, write the phone snapshot using `node scripts/phone-order.ts archive infinitary-labs/infinitary` (the same `GH_TOKEN` input as the phone gate).
+With read access to the old project’s workflow runs, write the phone snapshot using `node scripts/phone-order.ts archive tedsimonian/heygm` (the same `GH_TOKEN` input as the phone gate).
 Place the output in `packaging/phone-release-archive.json` in the new project’s initial tree alongside the notes archive and its manifests.
 The snapshot keeps the old workflow’s highest run number and the release attempts’ contract and TestFlight confirmation, so the new workflow does not need access to the old project.
 The next phone release adds that fixed run-number offset; status-only requests still take the explicit build number.
 Keep the current repository publishing during preparation and private rehearsal; a dry run on the new repository does not take over publication.
-At the switch, change `repository` in `packaging/release-source.json` and the job-level repository guards in `docs-site-publish.yml` and `republish-casks.yml` to `infinitary-labs/infinitary-apps` together in the new project’s initial tree.
+At the switch, change `repository` in `packaging/release-source.json` and the job-level repository guards in `docs-site-publish.yml` and `republish-casks.yml` to `tedsimonian/heygm` together in the new project’s initial tree.
 Do not change `downloadBase` or `releasePage`.
 Rehearse that tree privately; keep the old project paused and archive it before starting live publication from the new project.
 Promote only an alpha built in the new project; finish any intended promotion of an old alpha before the move.
@@ -521,10 +521,10 @@ A move takes two releases on each channel.
 The bridge release, still signed by the old team, lists both teams, and copies reach it through ordinary updates.
 The switch changes `teamId`, `signer` and `electron-builder.yml`'s `mac.identity` to the new team, and keeps both teams in `acceptedTeamIds`, so a release the old team signs stays installable while any channel still needs one.
 Dropping the old team from `acceptedTeamIds` is a later change, once no release the old team signs is left to publish.
-Releases now sign with Infinitary Labs, Inc. (team `Y44V95NP6K`); sources from before the switch name the personal team `9T2J7MNUP9`.
+Releases now sign with HeyGM contributors (team `TEAMID0000`); sources from before the switch name the personal team `TEAMID0001`.
 
 Each release signs with the team its own source names.
-`release.yml`'s resolve job reads it with the workflow's own `scripts/release-signing-team.ts`, which also names the prefix of the release secrets that hold that team's Developer ID certificate and App Store Connect key: `COMPANY_` for Infinitary Labs, none for the personal team.
+`release.yml`'s resolve job reads it with the workflow's own `scripts/release-signing-team.ts`, which also names the prefix of the release secrets that hold that team's Developer ID certificate and App Store Connect key: `COMPANY_` for HeyGM contributors, none for the personal team.
 A stable promoting an alpha the old team signed therefore signs with the old team, as that alpha's own `electron-builder.yml` asks.
 The same step refuses a release whose team the channel's current release does not accept, before anything builds.
 An alpha checks the newest release of either channel, since alpha copies also take a promoted stable; a stable checks the newest stable.
@@ -538,7 +538,7 @@ The Keychain's items are tied to the signing team, so each saved item asks once 
 `packaging/release-source.json` owns the production download origin and hidden download-page address.
 The hidden download-page address, `/alpha-downloads/`, forwards to the site's official downloads page, `/downloads/`, keeping its query, and the site lists no alpha installers.
 The app keeps naming `/alpha-downloads/` as its release page, since older copies refuse a builds file that names another one (`src/core/update/releaseBuilds.ts`).
-The storage and serving Worker belong to `infinitary-infra`; creating or deploying them is separate from merging this release code.
+The storage and serving Worker belong to `heygm-infra`; creating or deploying them is separate from merging this release code.
 Repository variable `R2_BUCKET` and secrets `R2_ENDPOINT` (`https://<account-id>.r2.cloudflarestorage.com`), `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` activate direct publication.
 The endpoint stays secret because it contains the Cloudflare account identifier; the two upload keys are bucket-scoped.
 With all four absent, a live stable skips the disk image and direct feeds but still publishes Homebrew and Linux to both activated taps, and puts its Windows installer and zip on the release record alone.
@@ -564,7 +564,7 @@ Release objects and snapshot objects carry `Cache-Control: public, max-age=31536
 A snapshot lives under `feed-snapshots/<id>/`.
 The ID is SHA-256 of the JSON encoding of sorted `[filename, SHA256(content)]` pairs.
 The snapshot retains all prior feed files and version manifests and applies all changed channels together.
-`feeds/current.json` contains `{ "schemaVersion": 1, "prefix": "feed-snapshots/<id>/", "files": ["alpha-mac.yml", "infinitary-builds.json", "infinitary-updates.json", "latest-mac.yml", "versions/<version>.json"] }`, with the actual sorted list of files; a channel not yet published may be absent.
+`feeds/current.json` contains `{ "schemaVersion": 1, "prefix": "feed-snapshots/<id>/", "files": ["alpha-mac.yml", "heygm-builds.json", "heygm-updates.json", "latest-mac.yml", "versions/<version>.json"] }`, with the actual sorted list of files; a channel not yet published may be absent.
 The uploader requests identity encoding when reading R2 objects, verifies every snapshot object publicly, then replaces this pointer with `If-Match: <previous strong ETag>`, or `If-None-Match: *` for its first creation.
 If R2 still supplies a weak or missing validator, the uploader refuses the pointer write; it never strips `W/` or guesses a strong validator.
 A signed R2 read, of the pointer or of an object an immutable write found already there, waits out a server error (HTTP 5xx, 408 or 429) or a lost connection with the same patience as the public read-back, naming only the object's key in the log; any other answer fails at once.
@@ -699,7 +699,7 @@ A phone build keeps changing things on a release when the release's view floor r
   The change that moves the major or the view floor is flagged earlier, by its branch check's phone contract flag, and its story carries that phone build as an after-merge step (`docs/testing.md`, "What a pull request runs").
 - **Stable.**
   The phone job asks Apple which phone build is live in the App Store and waits for one that keeps changing things on the stable.
-  Until Apple shows that a version of Infinitary was ever released in the App Store, a stable waits for no phone.
+  Until Apple shows that a version of HeyGM was ever released in the App Store, a stable waits for no phone.
   Once one was, a stable always waits for such a build, also while a withdrawn version leaves none live.
 - **Android.**
   The same job waits for the Android app too (`docs/android.md`, "Releases on Google Play").
@@ -772,7 +772,7 @@ It may leave `highlights` empty to keep the alpha reviews' ranks.
 
 ## Announcing a stable
 
-Each stable posts once to the project's Discord channel and once to X as @getinfinitary; an alpha or a rehearsal posts nothing (`.github/workflows/release-announce.yml`, `scripts/release-announce.ts`).
+Each stable posts once to the project's Discord channel and once to X as @heygm; an alpha or a rehearsal posts nothing (`.github/upstream-workflows/release-announce.yml`, `scripts/release-announce.ts`).
 The Discord message shows the stable's three picked highlights, lead first, each with its title and the first sentence of its note, the lead's dark hero picture, and links to the version's own What's new page (`/whats-new/0-8-7/` for 0.8.7) and to the download page.
 Below them, a second embed shows the release card ("The release card"), uploaded with the message as `release-card.png` with the card's alt text as its description.
 It mentions nobody: `allowed_mentions` is empty.
@@ -780,7 +780,7 @@ It mentions nobody: `allowed_mentions` is empty.
 The workflow follows every release run's end, as the docs site's publish does, and runs only in this project, on main, for the operator, after a successful release run on main.
 The two independent jobs run on machines GitHub hosts, in the `release-announcement` environment, limited to main.
 Runs queue one at a time per channel and are never cancelled midway.
-The Discord job uses the environment webhook `INFINITARY_DISCORD_RELEASE_WEBHOOK_URL`.
+The Discord job uses the environment webhook `HEYGM_DISCORD_RELEASE_WEBHOOK_URL`.
 The Discord job follows these checks and steps; the first failed check stops that job without a post:
 
 1. The release run counts only when its latest jobs include one named `Requested stable · …`; otherwise the run ends green as `not_stable`.
@@ -789,7 +789,7 @@ The Discord job follows these checks and steps; the first failed check stops tha
 4. It draws the release card; a failed GitHub read stops the job red as `github_error`, and a card Chrome cannot draw as `invalid`.
    The message must fit Discord's limits, the card's description included.
 5. A missing Discord webhook stops the Discord job red as `no_webhook` before anything is claimed.
-6. It waits up to 30 minutes for the docs site to serve the version's own page (`https://docs.getinfinitary.com/whats-new/0-8-7/` for 0.8.7), reading past any cache, and otherwise stops red as `whats_new_not_listed`.
+6. It waits up to 30 minutes for the docs site to serve the version's own page (`https://docs.heygm.invalid/whats-new/0-8-7/` for 0.8.7), reading past any cache, and otherwise stops red as `whats_new_not_listed`.
 7. It claims the version by creating `refs/announcements/discord/v<version>` at the tag's commit.
    GitHub creates a ref only once, so only the run that created it may post.
    If the claim already exists and `refs/announcements/discord-posted/v<version>` does too, the run ends green as `already_announced`; with no posted marker it stops red as `ambiguous`.
@@ -848,13 +848,13 @@ People are ranked by items, then by merged pull requests, then by login A to Z, 
 The reads start a day before the commit P's tag names, since work P does not hold came after it.
 
 To connect, configure the X app for confidential OAuth 2.0 user context, with callback `http://127.0.0.1:8765/callback` and scopes `tweet.read tweet.write users.read media.write offline.access`.
-Keep the client ID and secret and the GitHub token in the `release-announcement` environment as `INFINITARY_X_CLIENT_ID`, `INFINITARY_X_CLIENT_SECRET` and `INFINITARY_X_GRANT_WRITER`.
+Keep the client ID and secret and the GitHub token in the `release-announcement` environment as `HEYGM_X_CLIENT_ID`, `HEYGM_X_CLIENT_SECRET` and `HEYGM_X_GRANT_WRITER`.
 Limit the fine-grained writer token to this repository and Environments read and write; grant no other optional permissions.
 GitHub does not scope this permission to one secret or one environment: it can also delete environment secrets and create, edit or delete environment variables in this repository.
 The helper and workflow use it only to replace the X refresh token in `release-announcement`.
 Provide those same values in the helper's environment and run `node scripts/x-connect.ts` from a trusted checkout, not while an X announcement job is running.
-Open the consent URL on that computer and approve as @getinfinitary.
-The helper uses PKCE, checks the X account, and saves `INFINITARY_X_REFRESH_TOKEN` through `gh secret set` from standard input without printing the token or posting to X.
+Open the consent URL on that computer and approve as @heygm.
+The helper uses PKCE, checks the X account, and saves `HEYGM_X_REFRESH_TOKEN` through `gh secret set` from standard input without printing the token or posting to X.
 
 After What's new is live, the X job refreshes the single-use OAuth grant and saves the replacement token before claiming, uploading media, attaching alt text or posting.
 `signed_out` or `grant_not_saved` stops the job without a post: use the connect helper again before retrying.
@@ -868,7 +868,7 @@ If the post was confirmed but the marker was not, inspect the marker and the act
 Use the same workflow commands with `-f channel=x` to run X only.
 X `preview` reads no X secrets, prints the text and its weight, and produces the release card, heroes and `post.json` in the `x-announcement-preview` artifact.
 X `normal` announces the newest stable only, once, and X `replay` requires an existing X claim without a posted marker.
-Only replay after checking that @getinfinitary does not already show the post.
+Only replay after checking that @heygm does not already show the post.
 Without a channel, `normal` and `preview` run both jobs, and `replay` runs Discord only.
 
 ## Activating the channels
@@ -887,7 +887,7 @@ Keep the Homebrew casks publishing alongside direct installers; neither a shared
 ## The update check
 
 Every alpha, a dry run included, proves on Apple silicon that the version alpha subscribers have now updates to it (INF-1900, the captain's direction D).
-`.github/workflows/mac-update.yml` runs `scripts/check-update-from-alpha.mjs` in a placement-service virtual Mac, on the `release_light` kind's queue in a publishing release, otherwise the `light` kind's or `mini-mac-virtual` (`docs/testing.md`, "Each Mac job's kind and size").
+`.github/upstream-workflows/mac-update.yml` runs `scripts/check-update-from-alpha.mjs` in a placement-service virtual Mac, on the `release_light` kind's queue in a publishing release, otherwise the `light` kind's or `mini-mac-virtual` (`docs/testing.md`, "Each Mac job's kind and size").
 Intel is a best-effort side effect of the universal build: no release runs a hosted Mac for it (the captain, INF-1900).
 It reads the published alpha feed, `feeds/alpha-mac.yml`, for the version alpha subscribers have now, which is a promoted stable right after a promotion.
 It downloads that version's public disk image, checks it against its published checksum and copies the app into `/Applications` the way a person installs it, with its direct-installation receipt.
@@ -925,7 +925,7 @@ A stable inherits its alpha's update check and does not run it.
 
 The five-copy check below stays available on request.
 In the legacy private repository, a pull request that changes Electron or `electron-updater`, update code, signing, packaging or shutdown runs the five-copy check before merging through `verify.yml` with `installer_only=true`.
-On `infinitary-apps`, the first alpha and subsequent alphas with changes to installer inputs must pass this check after merge and before any uploads.
+On `heygm-apps`, the first alpha and subsequent alphas with changes to installer inputs must pass this check after merge and before any uploads.
 The installer inputs are what the check guards, compared with the previous release (`signedInstallerChanges`, `scripts/desktop-build.ts`): the Mac update code, including the update file Mac shares with Linux and Windows, but not the builds file only Linux and Windows read (`src/core/update/releaseBuilds.ts`); the `electron`, `electron-updater` or `electron-builder` version, or a patch to the updater library, Electron or the universal merge; the app's own executables the packaging steps place and the receipt they write; signing and notarization; and app shutdown.
 In `electron-builder.yml` only the `appId`, `productName`, `mac`, `afterPack`, `afterSign`, `electronFuses`, `publish` and `dmg` settings count, so a copyright line, a license file the app carries or a comment does not.
 Inside `mac`, the language list `electronLanguages` does not count either: a new language alone runs no five-copy check, and a language beside any other Mac setting still does.
@@ -938,7 +938,7 @@ The update check covers only the path from the current alpha to the release; cha
 ## Isolated signed verification
 
 `verify.yml` with `installer_only=true` invokes `mac-installer.yml` and runs no personal-Mac signing job.
-A fresh manual run in `infinitary-apps` must use the exact commit of its protected `main` dispatch.
+A fresh manual run in `heygm-apps` must use the exact commit of its protected `main` dispatch.
 The build and the Apple silicon check request the `build` and `light` kinds' queues, or the placement service's `mini-mac-virtual` virtual-only label where those have none; a publishing release hands the build its `release_build` kind's queue instead (`docs/testing.md`, "Each Mac job's kind and size").
 The installed check runs on Apple silicon only: no Intel Mac runs it.
 A fresh build checks its own copies in the build job, on the Mac that built them, after it removes the signing material and returns to the runner's own home without the signing home's variables.
@@ -976,7 +976,7 @@ Only acceptance followed by ticket attachment and validation passes, and signatu
 Failed requests capture the guest's network interfaces, default route and power assertions beside the submission journal, which the workflow retains even on failure.
 The status wait has a thirty-minute budget per artifact; transport retries wait fifteen seconds, thirty seconds, then one minute three times, within the workflow's existing limit.
 Before redirecting GitHub, the probe prepares Homebrew's Ruby runtime and real `homebrew/core` tap, retaining the tap's commit in its observations.
-The API-disabled cask upgrade needs that core metadata even though Infinitary has no formula dependency; a missing tap is fetched while public GitHub is still reachable, never replaced with an empty tap, and its one-time clone has fifteen minutes.
+The API-disabled cask upgrade needs that core metadata even though HeyGM has no formula dependency; a missing tap is fetched while public GitHub is still reachable, never replaced with an empty tap, and its one-time clone has fifteen minutes.
 That clone takes only the tap's newest commit, every formula and metadata file in about 13 MB, from the address Homebrew itself uses (`HOMEBREW_CORE_GIT_REMOTE`, GitHub by default), so Homebrew trusts it as its own official tap.
 `brew tap` clones the whole 1.4 GB history, which can take longer than fifteen minutes on the Mac mini's virtual Mac; only `brew update` refuses a shallow core tap, and the check never runs it.
 A temporary local HTTPS server supplies the normal production addresses inside those disposable machines; no production feed override or disabled signature check enters the app.
@@ -998,11 +998,11 @@ It leaves the shared `Library/Caches` directory and other cache owners intact; s
 The fixture certificate is registered in the disposable System keychain and must appear in the admin trust listing; cleanup deletes that certificate by SHA-1 rather than removing the last admin trust record.
 Independent cleanup continues after an error and never replaces the original proof failure.
 While a native replacement is awaited, the probe samples from outside the signed app every two seconds and appends each change to `install-stages.jsonl`: whether the app and ShipIt are running, the installed version, and the app's update phase and problem while its page answers.
-A replacement that never arrives keeps the app's last status reading, ShipIt's `ShipIt_stderr.log`, `ShipIt_stdout.log` and `ShipItState.plist` from the scratch home, and ten minutes of the system log for ShipIt, Infinitary and Squirrel; cleanup also keeps ShipIt's files before removing the scratch home.
+A replacement that never arrives keeps the app's last status reading, ShipIt's `ShipIt_stderr.log`, `ShipIt_stdout.log` and `ShipItState.plist` from the scratch home, and ten minutes of the system log for ShipIt, HeyGM and Squirrel; cleanup also keeps ShipIt's files before removing the scratch home.
 The app itself is unchanged, so this tracing never voids reused signed copies.
 The installed-version reader pins the archive with a temporary hard link on the same volume, so replacement cannot mix one archive's header with another's contents; a missing archive remains unobserved and malformed contents still fail.
 The saved-work handover must finish with both copies intact, the original retired and refused, and the new folder openable; the recovery copy is never expected to disappear.
-The proof exercises fresh copies, alpha-to-alpha with unchanged numeric bundle versions, alpha-to-promoted-stable-to-next-alpha, stable-to-stable, no-downgrade switching, cancellation, corrupt bytes, invalid signatures, permissions, read-only images and the saved-work handover from Firstmate 3000 to Infinitary.
+The proof exercises fresh copies, alpha-to-alpha with unchanged numeric bundle versions, alpha-to-promoted-stable-to-next-alpha, stable-to-stable, no-downgrade switching, cancellation, corrupt bytes, invalid signatures, permissions, read-only images and the saved-work handover from Firstmate 3000 to HeyGM.
 An unwritable copy's refusal withdraws Update and restart for the rest of that run, so the probe starts the restored copy again before it checks cancellation.
 It temporarily removes Homebrew's standard entrypoints on each disposable machine for the native-update checks, then restores them for signed Homebrew installation and upgrade checks.
 `scripts/check-installed-homebrew.mjs` runs generated Stable and Alpha casks from both supported taps against the signed ZIPs, using disposable local taps and cached artifacts.
@@ -1104,11 +1104,11 @@ An item is done when its result is recorded where it names; it is never ticked h
 
 ### Checking older Homebrew consumers
 
-`INFINITARY_CASK_HOMEBREW_VERSIONS=5.1.13,5.1.14,6.0.14,6.0.15,current pnpm test tests/cask-consumers.test.ts` runs the cask journeys on each version: installation, upgrade and channel switching, upgrading through republished targets, and the old-cask migration.
+`HEYGM_CASK_HOMEBREW_VERSIONS=5.1.13,5.1.14,6.0.14,6.0.15,current pnpm test tests/cask-consumers.test.ts` runs the cask journeys on each version: installation, upgrade and channel switching, upgrading through republished targets, and the old-cask migration.
 The source Homebrew repository must already contain those tags and their matching vendored Ruby versions; the test checks them out only in its scratch clone and never fetches or updates the source.
-For archived versions with different Ruby requirements, run each version separately with `INFINITARY_CASK_HOMEBREW_REPOSITORY=<prepared-repository>` pointing at an offline-ready Homebrew copy for that tag.
+For archived versions with different Ruby requirements, run each version separately with `HEYGM_CASK_HOMEBREW_REPOSITORY=<prepared-repository>` pointing at an offline-ready Homebrew copy for that tag.
 Without that variable the test uses the installed version.
-`INFINITARY_CASK_PRETRUST_VERSION=5.1.14 INFINITARY_CASK_HOMEBREW_VERSIONS=5.1.14,6.0.0,7.0.11 pnpm test tests/cask-consumers.test.ts -t "executes the offered upgrade"` installs before tap trust, then runs the app's complete offered command under each selected Homebrew, on both channels and both taps.
+`HEYGM_CASK_PRETRUST_VERSION=5.1.14 HEYGM_CASK_HOMEBREW_VERSIONS=5.1.14,6.0.0,7.0.11 pnpm test tests/cask-consumers.test.ts -t "executes the offered upgrade"` installs before tap trust, then runs the app's complete offered command under each selected Homebrew, on both channels and both taps.
 That regression uses the scratch clone's compatible Ruby, local Git sources for `brew update`, and cached stand-in downloads; it verifies the installed version, channel marker, saved work and cask-only trust.
 Its default run revokes scratch tap trust after installation to reproduce the same untrusted state without requiring historical Homebrew tags.
 Every version runs with `HOMEBREW_DEVELOPER=1`, so current Homebrew also proves the deprecated block is not evaluated.

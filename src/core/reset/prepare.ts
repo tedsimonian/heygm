@@ -42,7 +42,7 @@ export type ResetPrepareDeps = {
   removeKeptJob: (id: string) => Promise<{ removed: boolean }>;
   /** Projects that live outside the data folder, by their folder. */
   projects: () => readonly string[];
-  /** Undoes the settings Infinitary wrote into one (`undoProjectSettings`). */
+  /** Undoes the settings HeyGM wrote into one (`undoProjectSettings`). */
   undoProject: (folder: string) => Promise<unknown>;
   /** Open card links: how many, and ending each on the share service (docs/card-links.md). */
   cardLinks?: { openCount: () => number; endAll: () => Promise<unknown> };

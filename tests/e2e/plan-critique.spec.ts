@@ -63,7 +63,7 @@ async function planCardUp(): Promise<{
   launched: Awaited<ReturnType<typeof launchApp>>;
   taskId: string;
 }> {
-  const userDataDir = scratchDir("infinitary-plan-critique-");
+  const userDataDir = scratchDir("heygm-plan-critique-");
   const repo = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   seedProject(db, {
@@ -92,7 +92,7 @@ async function planCardUp(): Promise<{
     timeout: 60_000,
   });
   const taskId = await page.evaluate(async (title) => {
-    const board = await window.infinitary.tasks.board();
+    const board = await window.heygm.tasks.board();
     return board.tasks.find((task) => task.title.includes(title))?.id;
   }, "meterlab first paint");
   if (!taskId) throw new Error("no planning task");
@@ -102,7 +102,7 @@ async function planCardUp(): Promise<{
 /** The planning task's row as the board reads it. */
 async function plannerRow(page: Page, taskId: string) {
   return page.evaluate(
-    async (id) => (await window.infinitary.tasks.board()).tasks.find((task) => task.id === id),
+    async (id) => (await window.heygm.tasks.board()).tasks.find((task) => task.id === id),
     taskId,
   );
 }
@@ -172,7 +172,7 @@ test("Critique on a ready plan card sends it away, starts a critique, closes not
         dir: process.env.HERO_DIR,
       });
 
-    const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+    const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), taskId);
     // The press resolved nothing: the planning task is open and its card was never answered.
     expect(detail.status).not.toBe("done");
     expect(detail.events.some((event) => event.kind === "card_resolved")).toBe(false);
@@ -183,13 +183,10 @@ test("Critique on a ready plan card sends it away, starts a critique, closes not
       ),
     ).toBe(true);
     const critiqueId = await page.evaluate(async () => {
-      const board = await window.infinitary.tasks.board();
+      const board = await window.heygm.tasks.board();
       return board.tasks.find((task) => task.title.startsWith("Critique:"))?.id;
     });
-    const critic = await page.evaluate(
-      (id) => window.infinitary.tasks.detail(id),
-      critiqueId as string,
-    );
+    const critic = await page.evaluate((id) => window.heygm.tasks.detail(id), critiqueId as string);
     // The critique is a review child of the planner that closed on its one verdict.
     expect(critic).toMatchObject({
       status: "done",
@@ -221,7 +218,7 @@ test("A plan card away for its running critique leaves Waiting on you, opens ear
     const { page, app } = launched;
     const card = shownCard(page, PLAN_CRITIQUE_CARD_TITLE);
     const cardId = await page.evaluate(
-      async (title) => (await window.infinitary.cards.list()).find((c) => c.title === title)?.id,
+      async (title) => (await window.heygm.cards.list()).find((c) => c.title === title)?.id,
       PLAN_CRITIQUE_CARD_TITLE,
     );
     if (!cardId) throw new Error("no plan card");
@@ -281,14 +278,14 @@ test("A plan card away for its running critique leaves Waiting on you, opens ear
     await expect(card).toBeVisible();
     const after = await plannerRow(page, taskId);
     expect(after?.workPosture && workPostureLabel(after.workPosture)).toMatch(running);
-    const critique = await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+    const critique = await page.evaluate((id) => window.heygm.tasks.detail(id), taskId);
     expect(critique.status).not.toBe("done");
 
     // The default still answers the plan while the critique runs.
     await shownEntry(page).getByRole("button", { name: PLAN_CRITIQUE_APPROVE }).click();
     await expect
       .poll(async () =>
-        (await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId)).events.some(
+        (await page.evaluate((id) => window.heygm.tasks.detail(id), taskId)).events.some(
           (event) => event.kind === "card_resolved",
         ),
       )

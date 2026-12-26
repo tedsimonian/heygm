@@ -71,15 +71,15 @@ export async function addChecked(
 export const standInBundle = (record: string, uid = THEIR_UID) => standInFirstmate(record, uid);
 
 export function otherUser(extra: Record<string, string> = {}) {
-  const home = scratchDir("infinitary-remote-user-");
+  const home = scratchDir("heygm-remote-user-");
   const work = join(home, "work");
   return {
     home,
     work,
     env: {
       HOME: home,
-      INFINITARY_HELPER_DATA_DIR: work,
-      INFINITARY_DEVICE_NAME: "Mac mini",
+      HEYGM_HELPER_DATA_DIR: work,
+      HEYGM_DEVICE_NAME: "Mac mini",
       ...extra,
     },
   };
@@ -112,8 +112,7 @@ export async function home(options: {
   const port = await claimedPort();
   const pairing = new DevicePairing({
     // Where the app keeps it has a space in it, as Application Support does.
-    dir:
-      options.dir ?? join(scratchDir("infinitary-remote-home-"), "Application Support", "devices"),
+    dir: options.dir ?? join(scratchDir("heygm-remote-home-"), "Application Support", "devices"),
     onProblem: () => {},
     interfaces: () => ({}),
     port,

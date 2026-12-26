@@ -160,7 +160,7 @@ async function raiseCopyCard(core: Core): Promise<{ title: string; text: string 
 /**
  * INF-16705's approved plan, part 1: a merge card about a pull request a
  * contributor opened on github.com, whose description carried the author's
- * own Infinitary Careful record for the version on offer. The home holds a
+ * own HeyGM Careful record for the version on offer. The home holds a
  * GitHub sign-in whose number is not the author's, so the computer stamps the
  * card as someone else's; the author's handle is GitHub's longest, 39
  * characters, so the phone's top bar shows how it shortens beside its controls.

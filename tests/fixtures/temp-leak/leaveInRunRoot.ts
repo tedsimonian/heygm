@@ -32,21 +32,21 @@ function chromiumSharedMemory(root: string): string[] {
 /**
  * What the browser fixture leaves in its run's root, when the run asks.
  *
- * INFINITARY_FIXTURE_CHROMIUM names a file that receives Chromium's shared
+ * HEYGM_FIXTURE_CHROMIUM names a file that receives Chromium's shared
  * memory files; one more file from Chromium's template is then left beside
  * them, as a Chromium process ending between making and unlinking one leaves
- * it. INFINITARY_FIXTURE_LEAK is the prefix of a folder the test itself
+ * it. HEYGM_FIXTURE_LEAK is the prefix of a folder the test itself
  * leaves behind.
  */
 export const leaveInRunRoot: BrowserCommand<[]> = () => {
   const root = tmpdir();
-  const record = process.env.INFINITARY_FIXTURE_CHROMIUM;
+  const record = process.env.HEYGM_FIXTURE_CHROMIUM;
   if (record) {
     const files = chromiumSharedMemory(root);
     writeFileSync(record, files.map((file) => `${file}\n`).join(""));
     if (files[0]) writeFileSync(join(dirname(files[0]), ".org.chromium.Chromium.LEFTxx"), "");
   }
-  const stray = process.env.INFINITARY_FIXTURE_LEAK;
+  const stray = process.env.HEYGM_FIXTURE_LEAK;
   if (stray) mkdtempSync(join(root, stray));
 };
 

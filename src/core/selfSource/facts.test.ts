@@ -30,7 +30,7 @@ function rolling(spec: SessionSpec | undefined) {
 describe("each computer's installed source", () => {
   it("reads indexed real files at background and Linux-style paths, then follows a relocated installation", () => {
     const dir = scratchDir("source-paths-");
-    const home = sourceInstall(join(dir, "Applications/Infinitary.app/Contents/Resources"));
+    const home = sourceInstall(join(dir, "Applications/HeyGM.app/Contents/Resources"));
     const work = sourceInstall(join(dir, "background app/resources"), "0.5.0");
     const first = readSelfSource(home.location);
     const second = readSelfSource(work.location);
@@ -45,8 +45,8 @@ describe("each computer's installed source", () => {
         );
       }
     }
-    const moved = join(dir, "linux/opt/Infinitary/resources");
-    mkdirSync(join(dir, "linux/opt/Infinitary"), { recursive: true });
+    const moved = join(dir, "linux/opt/HeyGM/resources");
+    mkdirSync(join(dir, "linux/opt/HeyGM"), { recursive: true });
     renameSync(work.location.resourcesPath, moved);
     const relocated = readSelfSource({ ...work.location, resourcesPath: moved });
     expect(relocated.availability).toBe("available");
@@ -277,7 +277,7 @@ describe("each computer's installed source", () => {
         binding: { backend },
         thinking: { level: "off" },
         tools: [],
-        instructions: "Investigate Infinitary's source.",
+        instructions: "Investigate HeyGM's source.",
         homeSource: sourceIdentity(readSelfSource(home.location)),
       });
       const open = () =>

@@ -9,14 +9,14 @@
     "status": "completed",
     "conclusion": "failure",
     "run_attempt": 1,
-    "head_branch": "infinitary-batch/b4f1a995",
+    "head_branch": "heygm-batch/b4f1a995",
     "head_sha": "a5723f1947461ab27f655b8b2d0b854141ef3c25",
-    "html_url": "https://github.com/infinitary-labs/infinitary-apps/actions/runs/47594742496",
+    "html_url": "https://github.com/tedsimonian/heygm/actions/runs/47594742496",
     "head_repository": {
-      "full_name": "infinitary-labs/infinitary-apps"
+      "full_name": "tedsimonian/heygm"
     },
     "repository": {
-      "full_name": "infinitary-labs/infinitary-apps"
+      "full_name": "tedsimonian/heygm"
     }
   },
   "tree": "b8f61d92f12bd5b03dbd1760df884ace2b67b7af",
@@ -541,31 +541,31 @@
       "head_sha": "a5723f1947461ab27f655b8b2d0b854141ef3c25",
       "status": "completed",
       "conclusion": "skipped",
-      "name": "Merge batch · Batch checks / ${{ inputs.trigger }} · Hosted Mac allocation recovered ${{ needs.read-mac-retry.outputs.replaced }} [infinitary-recovery]"
+      "name": "Merge batch · Batch checks / ${{ inputs.trigger }} · Hosted Mac allocation recovered ${{ needs.read-mac-retry.outputs.replaced }} [heygm-recovery]"
     }
   ],
   "pull": {
     "number": 626,
     "head": {
-      "ref": "infinitary-batch/b4f1a995",
+      "ref": "heygm-batch/b4f1a995",
       "sha": "a5723f1947461ab27f655b8b2d0b854141ef3c25"
     },
     "changed_files": 517,
     "files": [
       {
-        "filename": ".claude/skills/infinitary-design/components/cards/CardStack.prompt.md"
+        "filename": ".claude/skills/heygm-design/components/cards/CardStack.prompt.md"
       },
       {
-        "filename": ".claude/skills/infinitary-design/components/projects/AddProject.prompt.md"
+        "filename": ".claude/skills/heygm-design/components/projects/AddProject.prompt.md"
       },
       {
-        "filename": ".claude/skills/infinitary-design/components/projects/SetupCard.prompt.md"
+        "filename": ".claude/skills/heygm-design/components/projects/SetupCard.prompt.md"
       },
       {
-        "filename": ".claude/skills/infinitary-design/components/usage/UsageTab.prompt.md"
+        "filename": ".claude/skills/heygm-design/components/usage/UsageTab.prompt.md"
       },
       {
-        "filename": ".claude/skills/infinitary-design/readme.md"
+        "filename": ".claude/skills/heygm-design/readme.md"
       },
       {
         "filename": ".gitattributes"
@@ -958,91 +958,91 @@
         "filename": "electron-builder.linux.yml"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryApp/CardAssets/CardHost.generated.js"
+        "filename": "ios/HeyGM/HeyGMApp/CardAssets/CardHost.generated.js"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryApp/CardAssets/PanelHost.generated.js"
+        "filename": "ios/HeyGM/HeyGMApp/CardAssets/PanelHost.generated.js"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt"
+        "filename": "ios/HeyGM/HeyGMApp/Fonts/Font-licenses.txt"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryApp/Fonts/JetBrainsMono.ttf"
+        "filename": "ios/HeyGM/HeyGMApp/Fonts/JetBrainsMono.ttf"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryApp/Fonts/SpaceGrotesk.ttf"
+        "filename": "ios/HeyGM/HeyGMApp/Fonts/SpaceGrotesk.ttf"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryApp/SettingsWords.generated.js"
+        "filename": "ios/HeyGM/HeyGMApp/SettingsWords.generated.js"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneMessages.generated.swift"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneMessages.generated.swift"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/ar.lproj/Localizable.strings"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/ar.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/ar.lproj/Localizable.stringsdict"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/ar.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/de.lproj/Localizable.strings"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/de.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/de.lproj/Localizable.stringsdict"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/de.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/en.lproj/Localizable.strings"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/en.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/en.lproj/Localizable.stringsdict"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/en.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/es.lproj/Localizable.strings"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/es.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/es.lproj/Localizable.stringsdict"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/es.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/fr.lproj/Localizable.strings"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/fr.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/fr.lproj/Localizable.stringsdict"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/fr.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/ja.lproj/Localizable.strings"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/ja.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/ja.lproj/Localizable.stringsdict"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/ja.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/ko.lproj/Localizable.strings"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/ko.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/ko.lproj/Localizable.stringsdict"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/ko.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/pt-BR.lproj/Localizable.strings"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/pt-BR.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/pt-BR.lproj/Localizable.stringsdict"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/pt-BR.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/zh-Hans.lproj/Localizable.strings"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/zh-Hans.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/zh-Hans.lproj/Localizable.stringsdict"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/zh-Hans.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/zh-Hant.lproj/Localizable.strings"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/zh-Hant.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/zh-Hant.lproj/Localizable.stringsdict"
+        "filename": "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/zh-Hant.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneWords.generated.json"
+        "filename": "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhoneWords.generated.json"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryUITests/PhoneJourney+CardQuestions.swift"
+        "filename": "ios/HeyGM/HeyGMUITests/PhoneJourney+CardQuestions.swift"
       },
       {
         "filename": "packaging/linux/aur/PKGBUILD.in"
@@ -1165,31 +1165,31 @@
         "filename": "release-notes/pictures/usage-task-sort-light.webp"
       },
       {
-        "filename": "resources/axi-bin/infinitary-browser-axi.cmd"
+        "filename": "resources/axi-bin/heygm-browser-axi.cmd"
       },
       {
-        "filename": "resources/axi-bin/infinitary-crew-shell"
+        "filename": "resources/axi-bin/heygm-crew-shell"
       },
       {
-        "filename": "resources/axi-bin/infinitary-feedback-axi.cmd"
+        "filename": "resources/axi-bin/heygm-feedback-axi.cmd"
       },
       {
-        "filename": "resources/axi-bin/infinitary-files-axi.cmd"
+        "filename": "resources/axi-bin/heygm-files-axi.cmd"
       },
       {
-        "filename": "resources/axi-bin/infinitary-integrations-axi.cmd"
+        "filename": "resources/axi-bin/heygm-integrations-axi.cmd"
       },
       {
-        "filename": "resources/axi-bin/infinitary-load-axi.cmd"
+        "filename": "resources/axi-bin/heygm-load-axi.cmd"
       },
       {
-        "filename": "resources/axi-bin/infinitary-secrets-axi.cmd"
+        "filename": "resources/axi-bin/heygm-secrets-axi.cmd"
       },
       {
-        "filename": "resources/axi-bin/infinitary-stops-axi.cmd"
+        "filename": "resources/axi-bin/heygm-stops-axi.cmd"
       },
       {
-        "filename": "resources/axi-bin/infinitary-win-launch"
+        "filename": "resources/axi-bin/heygm-win-launch"
       },
       {
         "filename": "resources/runbooks/formal-verification/crew.md"

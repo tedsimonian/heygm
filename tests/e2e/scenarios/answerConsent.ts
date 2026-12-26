@@ -65,7 +65,7 @@ export const answerConsent: Scenario =
             name: "emit_card",
             args: {
               title: SIGNED_CARD_TITLE,
-              body: "<p>The Mac mini signed the Secrets test app with Developer ID Application: Kun Chen.</p><p>Every signature names team 9T2J7MNUP9, with hardened runtime and a timestamp.</p>",
+              body: "<p>The Mac mini signed the Secrets test app with Developer ID Application: Kun Chen.</p><p>Every signature names team TEAMID0001, with hardened runtime and a timestamp.</p>",
               actions: [{ ...SIGNED_CHOICE, default: true }, SIGNED_RECHECK],
             },
           },

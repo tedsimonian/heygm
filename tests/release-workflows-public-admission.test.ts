@@ -9,13 +9,13 @@ import { loadYamlFile, workflowValue } from "./helpers/releaseWorkflows";
 // "Outside contributors"). The workflow contract is checked here; the owner's
 // approval of each outside run is the host's gate.
 describe("public CI admission", () => {
-  const repository = "infinitary-labs/infinitary-apps";
-  const contributor = "contributor/infinitary-apps";
+  const repository = "tedsimonian/heygm";
+  const contributor = "contributor/heygm-apps";
   const paths = [
-    ".github/workflows/ci.yml",
-    ".github/workflows/docs-site.yml",
-    ".github/workflows/batch-pull-request.yml",
-    ".github/workflows/contributors.yml",
+    ".github/upstream-workflows/ci.yml",
+    ".github/upstream-workflows/docs-site.yml",
+    ".github/upstream-workflows/batch-pull-request.yml",
+    ".github/upstream-workflows/contributors.yml",
   ];
   type Job = {
     if?: string;
@@ -70,7 +70,7 @@ describe("public CI admission", () => {
   const hostedLabel = /^(ubuntu-2\d\.04|macos-\d+|windows-20\d\d)$/;
 
   it("starts an outside pull request's checks, never the batch, even on a batch-like branch", () => {
-    for (const branch of ["inf/ordinary", "infinitary-batch/reviewed"])
+    for (const branch of ["inf/ordinary", "heygm-batch/reviewed"])
       expect(admitted(contributor, branch), branch).toEqual([
         STARTED,
         ["build-and-check"],
@@ -154,11 +154,11 @@ describe("public CI admission", () => {
     runner("contributors.yml:paths", contributors.paths, {});
     const calls = Object.entries(contributors).filter(([, job]) => job.uses);
     expect(calls.map(([id, job]) => `${id} ${job.uses}`)).toEqual([
-      "sweep ./.github/workflows/verify.yml",
-      "journeys ./.github/workflows/journeys.yml",
-      "startup ./.github/workflows/linux-startup.yml",
-      "windows ./.github/workflows/windows.yml",
-      "android ./.github/workflows/android.yml",
+      "sweep ./.github/upstream-workflows/verify.yml",
+      "journeys ./.github/upstream-workflows/journeys.yml",
+      "startup ./.github/upstream-workflows/linux-startup.yml",
+      "windows ./.github/upstream-workflows/windows.yml",
+      "android ./.github/upstream-workflows/android.yml",
     ]);
     for (const [, call] of calls) follow(String(call.uses).replace("./", ""), { ...call.with });
     // The batch's Mac lanes reached GitHub's Mac, its Linux test groups and
@@ -175,34 +175,40 @@ describe("public CI admission", () => {
       "desktop-1",
       "desktop-2",
     ])
-      expect(reached).toContain(`.github/workflows/verify.yml:lane ${lane} macos-15`);
+      expect(reached).toContain(`.github/upstream-workflows/verify.yml:lane ${lane} macos-15`);
     // The last desktop group, the journeys GitHub's Mac runs too close to a
     // fixed line, is left to the batch, which runs it on the project's Mac.
-    expect(reached).toContain(".github/workflows/verify.yml:lane desktop-9 macos-15");
+    expect(reached).toContain(".github/upstream-workflows/verify.yml:lane desktop-9 macos-15");
     expect(reached.filter((line) => line.includes(`:lane ${PROJECT_MAC_GROUP} `))).toEqual([]);
-    expect(reached).toContain(".github/workflows/verify.yml:lane linux-checks ubuntu-24.04");
+    expect(reached).toContain(
+      ".github/upstream-workflows/verify.yml:lane linux-checks ubuntu-24.04",
+    );
     expect(
       reached.some((line) => /verify\.yml:linux-tests Unit tests .* ubuntu-24\.04$/.test(line)),
     ).toBe(true);
     expect(reached).toContain(
-      ".github/workflows/source-journeys.yml:source-desktop desktop 10 10 ubuntu-24.04",
+      ".github/upstream-workflows/source-journeys.yml:source-desktop desktop 10 10 ubuntu-24.04",
     );
     // The edited journeys' rounds reached hosted Ubuntu and GitHub's Mac, and
     // the request-replacing job, which only a request needs, took none.
-    expect(reached).toContain(".github/workflows/journeys.yml:choose-journeys ubuntu-24.04");
-    expect(reached).toContain(".github/workflows/journeys.yml:affected-journeys macos-15");
-    expect(reached.some((line) => line.includes("replace-older-request"))).toBe(false);
-    expect(reached).toContain(".github/workflows/linux-startup.yml:runtime-facts ubuntu-24.04");
-    expect(reached).toContain(".github/workflows/windows.yml:build windows-2025");
-    expect(reached.some((line) => line.startsWith(".github/workflows/windows.yml:check"))).toBe(
-      false,
+    expect(reached).toContain(
+      ".github/upstream-workflows/journeys.yml:choose-journeys ubuntu-24.04",
     );
+    expect(reached).toContain(".github/upstream-workflows/journeys.yml:affected-journeys macos-15");
+    expect(reached.some((line) => line.includes("replace-older-request"))).toBe(false);
+    expect(reached).toContain(
+      ".github/upstream-workflows/linux-startup.yml:runtime-facts ubuntu-24.04",
+    );
+    expect(reached).toContain(".github/upstream-workflows/windows.yml:build windows-2025");
+    expect(
+      reached.some((line) => line.startsWith(".github/upstream-workflows/windows.yml:check")),
+    ).toBe(false);
     // The Android build, its chooser and its emulator journeys reached hosted Ubuntu.
-    expect(reached).toContain(".github/workflows/android.yml:checks ubuntu-24.04");
-    expect(reached).toContain(".github/workflows/android.yml:request ubuntu-24.04");
+    expect(reached).toContain(".github/upstream-workflows/android.yml:checks ubuntu-24.04");
+    expect(reached).toContain(".github/upstream-workflows/android.yml:request ubuntu-24.04");
     expect(
       reached.some((line) =>
-        /^\.github\/workflows\/android\.yml:journeys .*ubuntu-24\.04$/.test(line),
+        /^\.github\/upstream-workflows\/android\.yml:journeys .*ubuntu-24\.04$/.test(line),
       ),
     ).toBe(true);
     expect(reached.some((line) => line.includes("mac-installer.yml"))).toBe(false);
@@ -213,12 +219,12 @@ describe("public CI admission", () => {
   // tests/contributors-confirm.test.ts): the branch check and full sweep
   // already cover the critical path.
   it("runs the swept batch's selection on an outside pull request", () => {
-    const batch = jobsOf(".github/workflows/batch-checks.yml");
-    const contributors = jobsOf(".github/workflows/contributors.yml");
+    const batch = jobsOf(".github/upstream-workflows/batch-checks.yml");
+    const contributors = jobsOf(".github/upstream-workflows/contributors.yml");
     const called = (jobs: Record<string, Job>) =>
       new Set(Object.values(jobs).flatMap((job) => (job.uses ? [job.uses] : [])));
     for (const uses of called(batch))
-      if (uses !== "./.github/workflows/source-journeys.yml")
+      if (uses !== "./.github/upstream-workflows/source-journeys.yml")
         expect(called(contributors).has(uses), uses).toBe(true);
     const routing =
       "trigger ref mac_runner native_runner project_mac_runner fleet_tests confirm confirm_in_group confirm_lanes_in_group".split(
@@ -237,7 +243,7 @@ describe("public CI admission", () => {
     // The one lane the batch runs and the outside run does not: the group
     // GitHub's Mac runs too close to a fixed line, which the batch runs on
     // the project's Mac after the merge click.
-    const verify = loadYamlFile(".github/workflows/verify.yml") as {
+    const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as {
       on: { workflow_call: { inputs: Record<string, { default?: unknown }> } };
       jobs: { lane: { strategy: { matrix: { lane: string } } } };
     };
@@ -263,7 +269,7 @@ describe("public CI admission", () => {
 
   it("keeps the ordinary and swept internal PR routes, and starts no contributor job", () => {
     expect(admitted(repository, "inf/ordinary")).toEqual([STARTED, ["build-and-check"], [], []]);
-    expect(admitted(repository, "infinitary-batch/reviewed")).toEqual([
+    expect(admitted(repository, "heygm-batch/reviewed")).toEqual([
       [],
       ["build-and-check"],
       ["checks"],

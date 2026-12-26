@@ -86,7 +86,7 @@ beforeAll(() => {
 
 /** A computer that runs work for the home: its work run's answer, whether it is in reach, and what it was asked. */
 function computer(id: string) {
-  const homeData = join(scratchDir("infinitary-set-aside-computer-"), "userData");
+  const homeData = join(scratchDir("heygm-set-aside-computer-"), "userData");
   mkdirSync(join(homeData, "work"), { recursive: true });
   return {
     id,
@@ -99,7 +99,7 @@ function computer(id: string) {
 }
 
 function home(computers: ReturnType<typeof computer>[] = []) {
-  const paths = appPathsFor(join(scratchDir("infinitary-set-aside-home-"), "userData"));
+  const paths = appPathsFor(join(scratchDir("heygm-set-aside-home-"), "userData"));
   const clock = { now: READ_AT + DAY };
   const outsideReads = new OutsideReads(paths.integrationsDir);
   let tick: () => unknown = () => {};
@@ -464,9 +464,9 @@ describe("the Antigravity sign-in in a set-aside task folder", () => {
   });
 
   it("goes as the work run starts on a computer the first mate left, unless a first mate lives there", async () => {
-    const away = join(scratchDir("infinitary-set-aside-computer-"), "userData");
+    const away = join(scratchDir("heygm-set-aside-computer-"), "userData");
     const left = signIns(away);
-    const lived = join(scratchDir("infinitary-set-aside-computer-"), "userData");
+    const lived = join(scratchDir("heygm-set-aside-computer-"), "userData");
     const stays = signIns(lived);
     put(join(lived, "firstmate.db"), "");
     setAsideWordsOnWork(join(lived, "work"), () => {}, NO_CLIENT);
@@ -477,7 +477,7 @@ describe("the Antigravity sign-in in a set-aside task folder", () => {
 
   it("is never reached through a linked folder", async () => {
     const at = home();
-    const account = scratchDir("infinitary-set-aside-account-");
+    const account = scratchDir("heygm-set-aside-account-");
     const token = put(
       join(account, "sessions/antigravity/antigravity-cli", ANTIGRAVITY_TOKEN_FILE_NAME),
       "made-up token",

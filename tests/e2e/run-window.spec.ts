@@ -27,7 +27,7 @@ import { showCard, shownCard } from "./stack";
 import { pressKey, pressKeyEndingApp } from "./windowKeys";
 
 /**
- * The window opened beside Infinitary started by a command (docs/run.md,
+ * The window opened beside HeyGM started by a command (docs/run.md,
  * "The window opened beside it" and "When the command stops"): one rule
  * splits the work, the captain's answers on the plan for it. The first mate
  * keeps the settings, the records and the crew, and only this computer's
@@ -46,7 +46,7 @@ test.afterEach(endCommands);
 const RUN_CARD_TITLE = "A card the command's first mate shows";
 
 function seededDataDir(provider: MockProviderServer): string {
-  const userDataDir = scratchDir("infinitary-run-window-");
+  const userDataDir = scratchDir("heygm-run-window-");
   seedMockModelCatalog(userDataDir, mockModelsJson(provider.port));
   const db = openDatabase(userDataDir);
   try {
@@ -55,7 +55,7 @@ function seededDataDir(provider: MockProviderServer): string {
       author: "host",
       priority: HOST_CARD_PRIORITY,
       title: RUN_CARD_TITLE,
-      meta: "Infinitary",
+      meta: "HeyGM",
       body: "<p>Shown by the first mate a command started.</p>",
       actions: [],
       status: "ready",
@@ -69,7 +69,7 @@ function seededDataDir(provider: MockProviderServer): string {
 
 /** A stand-in for the start entry the app wrote, in place: a file the window is told to read instead. */
 function startEntryInPlace(): string {
-  const entry = join(scratchDir("infinitary-run-window-entry-"), "start-entry");
+  const entry = join(scratchDir("heygm-run-window-entry-"), "start-entry");
   writeFileSync(entry, "a stand-in start entry\n");
   return entry;
 }
@@ -104,7 +104,7 @@ const ended = (opened: LaunchedApp) =>
  * the window's process ending when Start it here starts the app again,
  * which an isolated launch leaves to whoever started it.
  */
-test("Infinitary's window opened while a command runs joins it, and offers Start it here once the command is stopped", async () => {
+test("HeyGM's window opened while a command runs joins it, and offers Start it here once the command is stopped", async () => {
   // A command and a window of it, each a launch of the built app.
   test.setTimeout(120_000);
   const provider = await startMockProvider();
@@ -118,7 +118,7 @@ test("Infinitary's window opened while a command runs joins it, and offers Start
       await showCard(page, RUN_CARD_TITLE);
       await expect(shownCard(page, RUN_CARD_TITLE)).toBeVisible();
       // This computer's own window, not a device of the first mate's: it has nothing to leave.
-      expect(await page.evaluate(() => window.infinitary.devices.thisMac())).toEqual({
+      expect(await page.evaluate(() => window.heygm.devices.thisMac())).toEqual({
         role: "home",
         left: null,
         byCommand: true,
@@ -140,7 +140,7 @@ test("Infinitary's window opened while a command runs joins it, and offers Start
       expect(["quit", "signal"]).toContain(reason);
       const stopped: CommandNotice = { state: "stopped", ending: reason };
       await expectNotice(page, stopped);
-      expect(await page.evaluate(() => window.infinitary.devices.thisMac())).toMatchObject({
+      expect(await page.evaluate(() => window.heygm.devices.thisMac())).toMatchObject({
         role: "home",
         command: stopped,
       });
@@ -221,15 +221,15 @@ test("under a start entry, the window waits for a command that ended for its upd
   const provider = await startMockProvider();
   try {
     const userDataDir = seededDataDir(provider);
-    const program = join(scratchDir("infinitary-run-window-program-"), "Infinitary");
+    const program = join(scratchDir("heygm-run-window-program-"), "HeyGM");
     writeFileSync(program, "this version\n");
     const commandEnv = {
-      INFINITARY_RUN_PROGRAM: program,
-      INFINITARY_RUN_PROGRAM_EVERY_MS: "200",
+      HEYGM_RUN_PROGRAM: program,
+      HEYGM_RUN_PROGRAM_EVERY_MS: "200",
     };
     const windowEnv = {
-      INFINITARY_RUN_PROGRAM: program,
-      INFINITARY_RUN_START_ENTRY: startEntryInPlace(),
+      HEYGM_RUN_PROGRAM: program,
+      HEYGM_RUN_START_ENTRY: startEntryInPlace(),
     };
     const ran = run(await runEnv(userDataDir, commandEnv));
     await ran.started();
@@ -285,8 +285,8 @@ test("a start entry that does not start the command again in its time ends in St
     const opened = await launchApp({
       userDataDir,
       env: {
-        INFINITARY_RUN_START_ENTRY: startEntryInPlace(),
-        INFINITARY_RUN_RESTART_WAIT_MS: "1000",
+        HEYGM_RUN_START_ENTRY: startEntryInPlace(),
+        HEYGM_RUN_RESTART_WAIT_MS: "1000",
       },
     });
     try {
@@ -302,7 +302,7 @@ test("a start entry that does not start the command again in its time ends in St
       await expect(noticeOver(page)).toHaveCount(0, { timeout: 60_000 });
       await showCard(page, RUN_CARD_TITLE);
       // This computer's own window again, with no notice left to show.
-      const here = await page.evaluate(() => window.infinitary.devices.thisMac());
+      const here = await page.evaluate(() => window.heygm.devices.thisMac());
       expect(here.role).toBe("home");
       expect(here).not.toHaveProperty("command");
     } finally {
@@ -319,7 +319,7 @@ test("a slow start shows the current step until the window connects", async () =
   const provider = await startMockProvider();
   try {
     const userDataDir = seededDataDir(provider);
-    const controls = scratchDir("infinitary-start-holds-");
+    const controls = scratchDir("heygm-start-holds-");
     const first = join(controls, "before-core");
     const last = join(controls, "before-door");
     // e2e-fixture: input -- the built run holds both sides of core startup until released
@@ -328,8 +328,8 @@ test("a slow start shows the current step until the window connects", async () =
     writeFileSync(last, "");
     const ran = run(
       await runEnv(userDataDir, {
-        INFINITARY_RUN_START_HOLD: first,
-        INFINITARY_RUN_STARTED_HOLD: last,
+        HEYGM_RUN_START_HOLD: first,
+        HEYGM_RUN_STARTED_HOLD: last,
       }),
     );
     await expect.poll(() => existsSync(`${first}.reached`), { timeout: 30_000 }).toBe(true);
@@ -378,7 +378,7 @@ test("a window opened beside a command that does not answer draws under a notice
     ran.child.kill("SIGSTOP");
     const opened = await launchApp({
       userDataDir,
-      env: { INFINITARY_RUN_ANSWER_WAIT_MS: "1000" },
+      env: { HEYGM_RUN_ANSWER_WAIT_MS: "1000" },
     });
     try {
       const { page } = opened;
@@ -394,7 +394,7 @@ test("a window opened beside a command that does not answer draws under a notice
       ran.child.kill("SIGCONT");
       await expect(noticeOver(page)).toHaveCount(0, { timeout: 60_000 });
       await showCard(page, RUN_CARD_TITLE);
-      const here = await page.evaluate(() => window.infinitary.devices.thisMac());
+      const here = await page.evaluate(() => window.heygm.devices.thisMac());
       expect(here).not.toHaveProperty("command");
     } finally {
       await opened.close();
@@ -421,7 +421,7 @@ test("a window opened between two starts of a command waits for the next one, un
   const provider = await startMockProvider();
   try {
     const userDataDir = seededDataDir(provider);
-    const env = { INFINITARY_RUN_START_ENTRY: startEntryInPlace() };
+    const env = { HEYGM_RUN_START_ENTRY: startEntryInPlace() };
     const first = run(await runEnv(userDataDir));
     await first.started();
     first.child.kill("SIGKILL");
@@ -501,8 +501,8 @@ test("a look changed at the first mate reaches the window opened beside it, and 
       await expect(drawn).toHaveAttribute("data-theme", "light");
 
       await page.evaluate(async () => {
-        const appearance = await window.infinitary.settings.getAppearance();
-        await window.infinitary.settings.setAppearance({ ...appearance, theme: "dark" });
+        const appearance = await window.heygm.settings.getAppearance();
+        await window.heygm.settings.setAppearance({ ...appearance, theme: "dark" });
       });
       await expect(drawn).toHaveAttribute("data-theme", "dark");
       expect((await other.dispatch("inf:settings:appearance:get", [])).theme).toBe("dark");

@@ -42,7 +42,7 @@ export const BUILDER = { name: "builder", uid: 502 };
  * stands in for, whose program exits at once, as a copy that does not start does.
  */
 export function bundle(marker: string, name = "Firstmate 3000"): string {
-  const app = join(scratchDir("infinitary-update-bundle-"), `${name}.app`);
+  const app = join(scratchDir("heygm-update-bundle-"), `${name}.app`);
   mkdirSync(join(app, "Contents", "MacOS"), { recursive: true });
   mkdirSync(join(app, "Contents", "Resources"), { recursive: true });
   writeFileSync(join(app, "Contents", "MacOS", name), "#!/bin/sh\nexit 1\n", { mode: 0o755 });
@@ -98,7 +98,7 @@ export async function world(
     >;
     /** Added by its address over Remote Login, which `RemoteLogin` updates. */
     remoteLogin?: string;
-    /** The spelling of channel names the home writes: Infinitary's, standing in a home that moved to it. */
+    /** The spelling of channel names the home writes: HeyGM's, standing in a home that moved to it. */
     speaks?: Spelling;
     /** Its work folder is in Firstmate 3000's data folder, as an installed app keeps it, not one a test named. */
     inDataFolder?: boolean;
@@ -151,7 +151,7 @@ export async function world(
     keepsStable?: (deviceId: string) => boolean;
   } = {},
 ) {
-  const userData = scratchDir("infinitary-update-home-");
+  const userData = scratchDir("heygm-update-home-");
   const pairing = new DevicePairing({
     dir: join(userData, "devices"),
     onProblem: () => {},
@@ -178,7 +178,7 @@ export async function world(
   const homeApp = options.app === undefined ? bundle("the home's own copy") : options.app;
   const deb = options.deb
     ? {
-        path: join(scratchDir("infinitary-update-deb-"), "infinitary.deb"),
+        path: join(scratchDir("heygm-update-deb-"), "heygm.deb"),
         sha256: createHash("sha256").update(options.deb.bytes).digest("hex"),
         size: options.deb.bytes.length,
         named: options.deb.named,
@@ -360,7 +360,7 @@ export async function world(
     options.remoteLogin ? { remoteLogin: options.remoteLogin } : {},
   );
   await connection.settled();
-  const appData = scratchDir("infinitary-update-computer-");
+  const appData = scratchDir("heygm-update-computer-");
   const dataDir = options.inDataFolder ? join(appData, "firstmate-3000", "work") : appData;
   const joined = await joinHome({
     text: link,
@@ -404,7 +404,7 @@ export async function world(
   /** The one-time move's own: a Mac's copier, and Claude's records in a folder of the test's. */
   const moveDeps = {
     platform: process.platform,
-    claudeConfigDir: scratchDir("infinitary-update-claude-"),
+    claudeConfigDir: scratchDir("heygm-update-claude-"),
     hostname: "builder-mac",
   };
   /**

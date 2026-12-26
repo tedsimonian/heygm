@@ -65,23 +65,23 @@ function buildGuard(env: NodeJS.ProcessEnv): Run {
 /** A fresh fixture working copy, and what its held spec reads and writes. */
 function fixtureRuns() {
   rmSync(join(fixtures, "test-results"), { recursive: true, force: true });
-  const log = join(scratchDir("infinitary-evidence-log-"), "started.log");
+  const log = join(scratchDir("heygm-evidence-log-"), "started.log");
   writeFileSync(log, "");
-  const release = join(scratchDir("infinitary-evidence-release-"), "go");
+  const release = join(scratchDir("heygm-evidence-release-"), "go");
   const env: NodeJS.ProcessEnv = {
     // No load line here: the runs start at once (tests/heavy-run-place.test.ts).
     ...withoutLoadLine(process.env),
-    TMPDIR: scratchDir("infinitary-evidence-tmp-"),
-    INFINITARY_FIXTURE_LOG: log,
-    INFINITARY_FIXTURE_RELEASE: release,
+    TMPDIR: scratchDir("heygm-evidence-tmp-"),
+    HEYGM_FIXTURE_LOG: log,
+    HEYGM_FIXTURE_RELEASE: release,
     // Their specs open no microphone. In a virtual Mac the global setup's
     // check would boot Electron first, for up to 20 s, past the wait for the
     // held spec on a slow guest (INF-726).
     [MIC_PREFLIGHT]: "0",
   };
   // This suite's run owns its own temp root; the fixture runs open theirs.
-  delete env.INFINITARY_UNIT_TEMP_ROOT_OWNED;
-  delete env.INFINITARY_E2E_RUN;
+  delete env.HEYGM_UNIT_TEMP_ROOT_OWNED;
+  delete env.HEYGM_E2E_RUN;
   delete env.PLAYWRIGHT_LAST_RUN_OUTPUT_FILE;
   const lines = () => readFileSync(log, "utf8").split("\n").filter(Boolean);
   return { env, release, lines };

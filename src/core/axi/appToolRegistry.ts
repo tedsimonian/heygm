@@ -3,7 +3,7 @@ import { ownTaskCommand } from "./names.ts";
 /**
  * The task commands that carry the crew's app tools: six bridge 22 crewmate
  * app tools onto the task channel (INF-9584 part 1, `command-bridge`), and
- * `infinitary-app-axi` holds an unsafe data reader's own three (`integrations`,
+ * `heygm-app-axi` holds an unsafe data reader's own three (`integrations`,
  * `use_integration`, `web_read`), which only its command tool runs, in the
  * app's own process: a reader has no shell and no channel grant
  * (docs/agents-reach.md, "An unsafe data reader").
@@ -13,14 +13,14 @@ import { ownTaskCommand } from "./names.ts";
  * tool repetition, and the transcript view).
  */
 
-export const TASK_AXI_COMMAND = "infinitary-task-axi";
-export const CARD_AXI_COMMAND = "infinitary-card-axi";
-export const CHANGE_AXI_COMMAND = "infinitary-change-axi";
-export const FORGE_AXI_COMMAND = "infinitary-forge-axi";
-export const KNOWLEDGE_AXI_COMMAND = "infinitary-knowledge-axi";
-export const PANEL_AXI_COMMAND = "infinitary-panel-axi";
+export const TASK_AXI_COMMAND = "heygm-task-axi";
+export const CARD_AXI_COMMAND = "heygm-card-axi";
+export const CHANGE_AXI_COMMAND = "heygm-change-axi";
+export const FORGE_AXI_COMMAND = "heygm-forge-axi";
+export const KNOWLEDGE_AXI_COMMAND = "heygm-knowledge-axi";
+export const PANEL_AXI_COMMAND = "heygm-panel-axi";
 /** The first mate's command for the same tools under the same names (`seatRegistry.ts`). */
-export const APP_AXI_COMMAND = "infinitary-app-axi";
+export const APP_AXI_COMMAND = "heygm-app-axi";
 
 export type AppToolVerbDef = {
   readonly verb: string;

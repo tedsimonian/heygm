@@ -52,7 +52,7 @@ function report(id: number, chars: number): Report {
 
 function printed(text: string, field: string): string {
   return renderAppToolReply(
-    "infinitary-task-axi",
+    "heygm-task-axi",
     "tasks",
     { kind: "answer", answer: { text } } as Parameters<typeof renderAppToolReply>[2],
     [],

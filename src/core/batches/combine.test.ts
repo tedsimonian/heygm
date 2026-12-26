@@ -712,7 +712,7 @@ describe("a change rebuilt on an open batch's version", () => {
     files: { "src/report.ts": "export const rows = ['date', 'total', 'count'];\n" },
     approvedAt: 500,
   };
-  const BATCH = "infinitary-batch/6a2b";
+  const BATCH = "heygm-batch/6a2b";
 
   /** The rows change combined and pushed as the open batch, with the count change left out. */
   async function openBatch(at: Host) {
@@ -1183,11 +1183,11 @@ describe("pushing the batch branch the app owns", () => {
     });
     await pushBatch({
       repoDir: at.home,
-      branch: "infinitary-batch/7c41",
+      branch: "heygm-batch/7c41",
       head: first.head,
       expected: null,
     });
-    expect(run(at.bare, "rev-parse", "infinitary-batch/7c41")).toBe(first.head);
+    expect(run(at.bare, "rev-parse", "heygm-batch/7c41")).toBe(first.head);
 
     const second = await combine({
       repoDir: at.home,
@@ -1197,11 +1197,11 @@ describe("pushing the batch branch the app owns", () => {
     });
     await pushBatch({
       repoDir: at.home,
-      branch: "infinitary-batch/7c41",
+      branch: "heygm-batch/7c41",
       head: second.head,
       expected: first.head,
     });
-    expect(run(at.bare, "rev-parse", "infinitary-batch/7c41")).toBe(second.head);
+    expect(run(at.bare, "rev-parse", "heygm-batch/7c41")).toBe(second.head);
   });
 
   it("refuses a branch someone else moved, and never overwrites it", async () => {
@@ -1214,16 +1214,16 @@ describe("pushing the batch branch the app owns", () => {
     });
     await pushBatch({
       repoDir: at.home,
-      branch: "infinitary-batch/7c41",
+      branch: "heygm-batch/7c41",
       head: first.head,
       expected: null,
     });
     run(at.work, "fetch", "--quiet", "origin");
-    run(at.work, "checkout", "--quiet", "-B", "by-hand", "origin/infinitary-batch/7c41");
+    run(at.work, "checkout", "--quiet", "-B", "by-hand", "origin/heygm-batch/7c41");
     write(at.work, "NOTES.md", "a note\n");
     run(at.work, "add", "-A");
     run(at.work, "commit", "-m", "docs: a note by hand");
-    run(at.work, "push", "origin", "HEAD:refs/heads/infinitary-batch/7c41");
+    run(at.work, "push", "origin", "HEAD:refs/heads/heygm-batch/7c41");
     const byHand = run(at.work, "rev-parse", "HEAD");
 
     const second = await combine({
@@ -1235,12 +1235,12 @@ describe("pushing the batch branch the app owns", () => {
     await expect(
       pushBatch({
         repoDir: at.home,
-        branch: "infinitary-batch/7c41",
+        branch: "heygm-batch/7c41",
         head: second.head,
         expected: first.head,
       }),
     ).rejects.toThrow();
-    expect(run(at.bare, "rev-parse", "infinitary-batch/7c41")).toBe(byHand);
+    expect(run(at.bare, "rev-parse", "heygm-batch/7c41")).toBe(byHand);
   });
 });
 
@@ -1254,7 +1254,7 @@ describe("each member's own commit on the default branch after its batch merged"
     });
     await pushBatch({
       repoDir: at.home,
-      branch: "infinitary-batch/7c41",
+      branch: "heygm-batch/7c41",
       head: result.head,
       expected: null,
     });
@@ -1266,7 +1266,7 @@ describe("each member's own commit on the default branch after its batch merged"
     const result = await pushed(at);
     run(at.work, "fetch", "--quiet", "origin");
     run(at.work, "checkout", "--quiet", "-B", "main", "origin/main");
-    run(at.work, "merge", "--no-ff", "-m", "Merge the batch", "origin/infinitary-batch/7c41");
+    run(at.work, "merge", "--no-ff", "-m", "Merge the batch", "origin/heygm-batch/7c41");
     run(at.work, "push", "origin", "HEAD:refs/heads/main");
 
     const landed = await landedCommits({
@@ -1288,7 +1288,7 @@ describe("each member's own commit on the default branch after its batch merged"
     write(at.work, "README.md", "# Meter\n");
     run(at.work, "add", "-A");
     run(at.work, "commit", "-m", "docs: add a readme");
-    run(at.work, "checkout", "--quiet", "-B", "rebased", "origin/infinitary-batch/7c41");
+    run(at.work, "checkout", "--quiet", "-B", "rebased", "origin/heygm-batch/7c41");
     run(at.work, "rebase", "--quiet", "main");
     run(at.work, "push", "origin", "HEAD:refs/heads/main");
     const tip = run(at.work, "rev-parse", "HEAD");
@@ -1319,11 +1319,11 @@ describe("each member's own commit on the default branch after its batch merged"
     write(at.work, "README.md", "# Meter\n");
     run(at.work, "add", "-A");
     run(at.work, "commit", "-m", "docs: add a readme");
-    run(at.work, "checkout", "--quiet", "-B", "rebased", "origin/infinitary-batch/7c41");
+    run(at.work, "checkout", "--quiet", "-B", "rebased", "origin/heygm-batch/7c41");
     run(at.work, "rebase", "--quiet", "main");
     const rebased = run(at.work, "rev-parse", "HEAD");
     run(at.work, "checkout", "--quiet", "main");
-    run(at.work, "merge", "--quiet", "--no-ff", "-m", "Merged in infinitary-batch/7c41", "rebased");
+    run(at.work, "merge", "--quiet", "--no-ff", "-m", "Merged in heygm-batch/7c41", "rebased");
     run(at.work, "push", "origin", "HEAD:refs/heads/main");
     const mergeCommit = run(at.work, "rev-parse", "HEAD");
 
@@ -1352,7 +1352,7 @@ describe("each member's own commit on the default branch after its batch merged"
     });
     await pushBatch({
       repoDir: at.home,
-      branch: "infinitary-batch/7c41",
+      branch: "heygm-batch/7c41",
       head: result.head,
       expected: null,
     });
@@ -1361,7 +1361,7 @@ describe("each member's own commit on the default branch after its batch merged"
     write(at.work, "README.md", "# Meter\n");
     run(at.work, "add", "-A");
     run(at.work, "commit", "-m", "docs: add a readme");
-    run(at.work, "checkout", "--quiet", "-B", "rebased", "origin/infinitary-batch/7c41");
+    run(at.work, "checkout", "--quiet", "-B", "rebased", "origin/heygm-batch/7c41");
     run(at.work, "rebase", "--quiet", "main");
     const rebased = run(at.work, "rev-parse", "HEAD");
     run(at.work, "checkout", "--quiet", "main");
@@ -1399,7 +1399,7 @@ describe("each member's own commit on the default branch after its batch merged"
 // batch's version only when it builds on the batch's version and changes nothing but files
 // the project marks generated; every other commit is combined over, as before.
 describe("a commit of generated files the project's own checks pushed on the batch", () => {
-  const BATCH = "infinitary-batch/7c41";
+  const BATCH = "heygm-batch/7c41";
   const GENERATED = "chore(phone): regenerate the phone's generated files in the batch";
 
   /** The project marks its phone files generated, and a batch of one is pushed. */
@@ -1681,14 +1681,14 @@ describe("a place the project lives that stops answering", () => {
     await expect(
       pushBatch({
         repoDir: at.home,
-        branch: "infinitary-batch/7c41",
+        branch: "heygm-batch/7c41",
         head: result.head,
         expected: null,
         timeoutMs: SOON,
       }),
     ).rejects.toMatchObject({ killed: true });
     expect(gaveUp()).toBe(false);
-    expect(run(at.bare, "branch", "--list", "infinitary-batch/*")).toBe("");
+    expect(run(at.bare, "branch", "--list", "heygm-batch/*")).toBe("");
   });
 
   it("names no merged commit it could not read in time", async () => {
@@ -1701,13 +1701,13 @@ describe("a place the project lives that stops answering", () => {
     });
     await pushBatch({
       repoDir: at.home,
-      branch: "infinitary-batch/7c41",
+      branch: "heygm-batch/7c41",
       head: result.head,
       expected: null,
     });
     // The batch merged keeping its commit, which an answering host would name.
     run(at.work, "fetch", "--quiet", "origin");
-    run(at.work, "push", "origin", "origin/infinitary-batch/7c41:refs/heads/main");
+    run(at.work, "push", "origin", "origin/heygm-batch/7c41:refs/heads/main");
     const gaveUp = goesSilent(at, 0);
 
     // Naming none would record the change as landed nowhere for good (INF-18540): the merge is

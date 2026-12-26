@@ -46,7 +46,7 @@ function heldBack(path: string): string | undefined {
   // i18n-exempt: a wake served to the first mate, never shown to a person
   if (key) return `the rule "${key}" is held back`;
   // i18n-exempt: a wake served to the first mate, never shown to a person
-  if (path === ".infinitary/settings.json") return "the settings are held back";
+  if (path === ".heygm/settings.json") return "the settings are held back";
   const folder = runbookFolderOf(path);
   // i18n-exempt: a wake served to the first mate, never shown to a person
   if (folder) return `the runbook "${folder}" is held back`;

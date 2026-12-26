@@ -20,7 +20,7 @@ import { ClaudeClientExit } from "./claudeClientProcess";
  * it (`claudeModelCatalog.ts`, `claudeUsageRead.ts`).
  *
  * It runs under the production credential boundary: the installed
- * executable (or INFINITARY_CLAUDE_CLI), the account's own folder named in
+ * executable (or HEYGM_CLAUDE_CLI), the account's own folder named in
  * CLAUDE_CONFIG_DIR (or, with none given, the machine's default login with
  * it unset), no ambient key, none of the person's own Claude settings and
  * none of their connectors.

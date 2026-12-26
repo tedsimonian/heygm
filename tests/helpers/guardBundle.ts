@@ -12,7 +12,7 @@ import { scratchDir } from "./scratchDirs";
  */
 export async function bundleGuard(): Promise<{ guard: string; server: string }> {
   const root = resolve(import.meta.dirname, "../..");
-  const outDir = scratchDir("infinitary-guard-");
+  const outDir = scratchDir("heygm-guard-");
   const koffi = pathToFileURL(createRequire(join(root, "package.json")).resolve("koffi")).href;
   await build({
     configFile: false,

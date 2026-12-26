@@ -34,19 +34,19 @@ function packageFile(at: string): string {
   mkdirSync(data);
   writeFileSync(
     join(control, "control"),
-    "Package: infinitary-test\nVersion: 1.0\nArchitecture: all\nMaintainer: Test <test@example.invalid>\nDescription: Installer boundary fixture\n",
+    "Package: heygm-test\nVersion: 1.0\nArchitecture: all\nMaintainer: Test <test@example.invalid>\nDescription: Installer boundary fixture\n",
   );
-  writeFileSync(join(data, "payload"), "Infinitary installer boundary fixture\n");
+  writeFileSync(join(data, "payload"), "HeyGM installer boundary fixture\n");
   writeFileSync(join(at, "debian-binary"), "2.0\n");
   const options = { cwd: at, env: hostEnv() };
   execFileSync("tar", ["-czf", "control.tar.gz", "-C", control, "."], options);
   execFileSync("tar", ["-czf", "data.tar.gz", "-C", data, "."], options);
   execFileSync(
     "ar",
-    ["-qcS", "infinitary.deb", "debian-binary", "control.tar.gz", "data.tar.gz"],
+    ["-qcS", "heygm.deb", "debian-binary", "control.tar.gz", "data.tar.gz"],
     options,
   );
-  return join(at, "infinitary.deb");
+  return join(at, "heygm.deb");
 }
 
 /**
@@ -69,7 +69,7 @@ function installer(
     join?: boolean;
   } = {},
 ) {
-  const at = scratchDir("infinitary-install-test-");
+  const at = scratchDir("heygm-install-test-");
   const bin = join(at, "bin");
   mkdirSync(bin);
   const src = packageFile(at);
@@ -125,7 +125,7 @@ function installer(
           ? [
               "-c",
               `umask 000\n${rootInstallScript({ work: false })}`,
-              "infinitary-update",
+              "heygm-update",
               src,
               sum,
               "deb",
@@ -255,14 +255,14 @@ async function stage(
     lingerFails?: boolean;
   } = {},
 ) {
-  const at = scratchDir("infinitary-stage-test-");
+  const at = scratchDir("heygm-stage-test-");
   const bin = join(at, "bin");
   mkdirSync(bin);
   const deb = readFileSync(packageFile(at));
   const sum = createHash("sha256").update(deb).digest("hex");
   const cache = join(at, "cache");
   mkdirSync(join(cache, "firstmate-earlier"), { recursive: true });
-  writeFileSync(join(cache, "firstmate-earlier", "infinitary.deb"), "another installer");
+  writeFileSync(join(cache, "firstmate-earlier", "heygm.deb"), "another installer");
   writeFileSync(join(cache, "notes"), "kept");
   const file = (name: string) => shellWord(join(at, name));
   const tool = (name: string, lines: string[]) =>
@@ -295,7 +295,7 @@ async function stage(
       `second="$(/usr/bin/sed -n 2p ${file("staged")})"`,
       options.rmFails === "stage"
         ? 'if [ "$2" = "$first" ]; then exit 1; fi'
-        : 'case "$2" in "$second" | "$first/infinitary.deb") exit 1 ;; esac',
+        : 'case "$2" in "$second" | "$first/heygm.deb") exit 1 ;; esac',
       'exec /bin/rm "$@"',
     ]);
   const child = spawn(
@@ -388,7 +388,7 @@ async function stage(
 
 const CACHE_BEFORE = [
   "firstmate-earlier/",
-  "firstmate-earlier/infinitary.deb: another installer",
+  "firstmate-earlier/heygm.deb: another installer",
   "notes: kept",
 ];
 
@@ -399,7 +399,7 @@ describe("root's step that receives the package", () => {
   it("installs the bytes sent only once told to, and removes its folder", async () => {
     const ran = await stage("install", { passwordLine: true });
     expect(ran.status).toBe(0);
-    expect(ran.held).toEqual(["infinitary.deb"]);
+    expect(ran.held).toEqual(["heygm.deb"]);
     expect(ran.installed()).toEqual(ran.deb);
     expect(ran.left()).toEqual([]);
     expect(ran.cache()).toEqual(CACHE_BEFORE);
@@ -476,7 +476,7 @@ describe("root's step that receives the package", () => {
 describe("the look's reading of sudo", () => {
   /** The look's sudo line where `sudo -n true` says `said` and fails. */
   function lookWhereSudoSays(said: string): string | undefined {
-    const bin = scratchDir("infinitary-look-sudo-");
+    const bin = scratchDir("heygm-look-sudo-");
     writeFileSync(join(bin, "sudo"), `#!/bin/sh\necho ${shellWord(said)} >&2\nexit 1\n`, {
       mode: 0o755,
     });
@@ -485,21 +485,21 @@ describe("the look's reading of sudo", () => {
       encoding: "utf8",
     });
     expect(ran.status, ran.stderr).toBe(0);
-    return ran.stdout.split("\n").find((line) => line.startsWith("infinitary:sudo="));
+    return ran.stdout.split("\n").find((line) => line.startsWith("heygm:sudo="));
   }
 
   it.each([
     [
       "sudo-rs 0.2.13 to an account in the sudo group",
       "sudo: interactive authentication is required",
-      "infinitary:sudo=password",
+      "heygm:sudo=password",
     ],
     [
       "sudo-rs 0.2.13 to an account outside sudoers",
       "sudo: I'm sorry labnosudo. I'm afraid I can't do that",
-      "infinitary:sudo=no",
+      "heygm:sudo=no",
     ],
-    ["sudo 1.9.17p2 to any account", "sudo: a password is required", "infinitary:sudo=password"],
+    ["sudo 1.9.17p2 to any account", "sudo: a password is required", "heygm:sudo=password"],
   ] as const)("reads what %s says", (_, said, line) => {
     expect(lookWhereSudoSays(said)).toBe(line);
   });

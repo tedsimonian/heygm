@@ -21,7 +21,7 @@ vi.mock("./utilityQos", async (importOriginal) =>
 );
 
 /**
- * INF-14415, the captain's choice "Privately to Infinitary Labs, typed facts
+ * INF-14415, the captain's choice "Privately to HeyGM contributors, typed facts
  * only, no words" (docs/sharing.md, "A report of a model's words"): a paired
  * phone previews and sends a report of a crewmate's card over the
  * connection, and the real core posts one body of typed facts to a stand-in
@@ -50,16 +50,16 @@ describe("a phone reports a model's words through its computer", () => {
     });
     await new Promise<void>((resolve) => umami.listen(0, "127.0.0.1", resolve));
     const { port } = umami.address() as import("node:net").AddressInfo;
-    userDataDir = scratchDir("infinitary-core-output-report-");
+    userDataDir = scratchDir("heygm-core-output-report-");
     process.env.PI_OFFLINE = "1";
     // The runtime override a release build reads for its ids, read once at boot.
-    process.env.INFINITARY_UMAMI_HOST = `http://127.0.0.1:${port}`;
-    process.env.INFINITARY_UMAMI_WEBSITE_ID = "site-1";
+    process.env.HEYGM_UMAMI_HOST = `http://127.0.0.1:${port}`;
+    process.env.HEYGM_UMAMI_WEBSITE_ID = "site-1";
     try {
       core = await startCore(fakeHost(userDataDir).host);
     } finally {
-      delete process.env.INFINITARY_UMAMI_HOST;
-      delete process.env.INFINITARY_UMAMI_WEBSITE_ID;
+      delete process.env.HEYGM_UMAMI_HOST;
+      delete process.env.HEYGM_UMAMI_WEBSITE_ID;
     }
     ({ connection, at } = await serveConnection(core));
   }, 60_000);
@@ -104,7 +104,7 @@ describe("a phone reports a model's words through its computer", () => {
     );
     core.services.supervisor.cards.hostCards.addSystemNoteCard(
       "card-app-note",
-      "Infinitary updated",
+      "HeyGM updated",
       "<p>The app restarted.</p>",
     );
 

@@ -37,7 +37,7 @@ test("a Pi first mate and crewmate in a release build work through their command
   // The empty setting replaces the hermetic start's `none`, so the app reads the shipped switch.
   launched = await launchApp({
     withMockProvider: true,
-    env: { INFINITARY_APP_TOOL_COMMANDS: "" },
+    env: { HEYGM_APP_TOOL_COMMANDS: "" },
     scenarios: [piCrewCommands],
   });
   const { page, mockProvider } = launched;
@@ -50,8 +50,8 @@ test("a Pi first mate and crewmate in a release build work through their command
   const key = () =>
     page.evaluate(
       async (wanted) =>
-        (await window.infinitary.tasks.board()).tasks.find((task) => task.title.includes(wanted))
-          ?.key ?? null,
+        (await window.heygm.tasks.board()).tasks.find((task) => task.title.includes(wanted))?.key ??
+        null,
       PI_COMMANDS_MARKER,
     );
   await expect.poll(key, { timeout: 30_000 }).not.toBeNull();
@@ -67,14 +67,14 @@ test("a Pi first mate and crewmate in a release build work through their command
   for (const body of crewmate) {
     expect(requestToolNames(body)).toContain("bash");
     expect(requestToolNames(body).filter(isBridgedAppTool)).toEqual([]);
-    expect(servedInstructions(body)).toContain("infinitary-task-axi report");
+    expect(servedInstructions(body)).toContain("heygm-task-axi report");
   }
 
   const firstmate = bodies.filter((body) => body.includes(FIRSTMATE_PERSONA));
   expect(firstmate.length).toBeGreaterThan(0);
   for (const body of firstmate) {
     expect(requestToolNames(body).sort()).toEqual([SEAT_COMMAND_TOOL_NAME, "read_more"]);
-    expect(servedInstructions(body)).toContain("infinitary-crew-axi spawn");
+    expect(servedInstructions(body)).toContain("heygm-crew-axi spawn");
   }
   const commissions = firstmate
     .flatMap(providerToolCalls)

@@ -52,7 +52,7 @@ export type OtlpBodies = Partial<Record<OtlpSignal, unknown>>;
  */
 export const GEN_AI_SCHEMA_URL = "https://opentelemetry.io/schemas/1.37.0";
 
-const SCOPE = { name: "infinitary.usage-report", version: "1" };
+const SCOPE = { name: "heygm.usage-report", version: "1" };
 
 /** gen_ai.client.token.usage's advised bucket boundaries, from the conventions. */
 const TOKEN_BUCKETS = [
@@ -78,7 +78,7 @@ function nanos(ms: number): string {
 }
 
 function resource(destination: Record<string, string>): { attributes: KeyValue[] } {
-  return { attributes: attributes({ "service.name": "infinitary", ...destination }) };
+  return { attributes: attributes({ "service.name": "heygm", ...destination }) };
 }
 
 /** OTLP JSON's pieces, for the organization's own signals (`orgTelemetryFormats.ts`). */
@@ -93,7 +93,7 @@ function grouping(of: {
   role: UsageRole;
   workKind: UsageWorkKind | null;
 }): Record<string, string | null> {
-  return { "infinitary.role": of.role, "infinitary.work_kind": of.workKind };
+  return { "heygm.role": of.role, "heygm.work_kind": of.workKind };
 }
 
 /**
@@ -502,7 +502,7 @@ export function callSpan(row: ReportedRow): ReportedSpan {
         "gen_ai.usage.output_tokens": row.output,
         "gen_ai.usage.cache_read.input_tokens": row.cacheRead,
         "gen_ai.usage.cache_creation.input_tokens": row.cacheWrite,
-        "infinitary.cost.usd": row.cost,
+        "heygm.cost.usd": row.cost,
         ...grouping(row),
       }).filter((entry): entry is [string, string | number] => entry[1] !== null),
     ),
@@ -511,7 +511,7 @@ export function callSpan(row: ReportedRow): ReportedSpan {
 
 /**
  * The standard format: all work, Claude included, under OpenTelemetry's
- * conventions for AI calls, plus infinitary.cost.usage in estimated US
+ * conventions for AI calls, plus heygm.cost.usage in estimated US
  * dollars (the conventions define no cost), and the turns' spans.
  */
 export function standardBodies(
@@ -554,7 +554,7 @@ export function standardBodies(
     ...(cost.length
       ? [
           sumMetric(
-            "infinitary.cost.usage",
+            "heygm.cost.usage",
             "USD",
             // i18n-exempt: a metric description stored by a collector, never shown in the app
             "Estimated cost of model calls in US dollars.",

@@ -44,7 +44,7 @@ setInterval(() => Atomics.add(ticks, 0, 1), workerData.every);
 /**
  * Which guard this app starts: an installed app always has one, and a
  * development run only where it sets how fast its guard counts
- * (`INFINITARY_SILENCE_GUARD`, 1 for real time).
+ * (`HEYGM_SILENCE_GUARD`, 1 for real time).
  */
 export function silenceGuardHost(
   spawner: HostChildSpawner,

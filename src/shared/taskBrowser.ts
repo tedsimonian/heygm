@@ -359,7 +359,7 @@ export const taskBrowserFactSchema = z.discriminatedUnion("state", [
      */
     unanswered: z.literal(true).optional(),
     /**
-     * While nothing answers there, Infinitary runs the start command its
+     * While nothing answers there, HeyGM runs the start command its
      * crewmate saved for the page and waits for it to answer
      * (docs/task-browser.md, "Starting a page again").
      */
@@ -403,7 +403,7 @@ export const taskBrowserFactSchema = z.discriminatedUnion("state", [
     stopped: z.enum(TASK_BROWSER_STOPS),
     at: z.number(),
     /**
-     * It was open when Infinitary quit, read again after the restart from
+     * It was open when HeyGM quit, read again after the restart from
      * the page kept with its task (docs/task-browser.md, "After a
      * restart"); its `stopped` is then `gone`, which a reader without this
      * field shows.
@@ -799,7 +799,7 @@ export const STOP_VIEW_WORDS: Record<TaskBrowserStop, { lead: string; detail: st
   },
 };
 
-/** What stopped it, in the record's Browser line: Infinitary's quit when it was open then. */
+/** What stopped it, in the record's Browser line: HeyGM's quit when it was open then. */
 export function stopLineWords(fact: Extract<TaskBrowserFact, { state: "stopped" }>): string {
   return fact.quit ? m.taskBrowserStoppedQuit() : STOP_LINE_WORDS[fact.stopped];
 }
@@ -818,7 +818,7 @@ export function stopViewWords(fact: Extract<TaskBrowserFact, { state: "stopped" 
  * The view's line while nothing answers at its page's address
  * (docs/task-browser.md, "When nothing answers"): its crewmate was asked to
  * start it again, or is working now and was not asked; or, with `starting`,
- * Infinitary runs the start its crewmate saved ("Starting a page again").
+ * HeyGM runs the start its crewmate saved ("Starting a page again").
  */
 export function unansweredWords(
   site: string,
@@ -834,7 +834,7 @@ export function unansweredWords(
 /**
  * The view's line while its page is on an address the browser refuses
  * (docs/task-browser.md, "A page on a refused address"): the page shows the
- * browser engine's own error, so the line says in Infinitary's words what
+ * browser engine's own error, so the line says in HeyGM's words what
  * was blocked and why, and while the captain holds a page a program on its
  * computer blocked, that returning control lets the crewmate open it.
  */
@@ -963,7 +963,7 @@ export const STALE_ATTACHMENT_WORDS: Record<Exclude<AttachmentStanding, "same">,
   replaced:
     "This card's browser has stopped, so this is the task's newer one, which kept nothing from it.",
   restarted:
-    "This card's browser stopped when Infinitary quit; only what you signed in to for a sign-in request stays.",
+    "This card's browser stopped when HeyGM quit; only what you signed in to for a sign-in request stays.",
 };
 
 /** Whether Open again is offered: never once the task has closed. */

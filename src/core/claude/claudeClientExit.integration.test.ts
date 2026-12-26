@@ -63,7 +63,7 @@ afterEach(async () => {
 async function boxedClaude() {
   const api = await startStubApi((body) => JSON.stringify(body.system ?? "").includes(INSTRUCTION));
   apis.push(api);
-  const home = scratchDir("infinitary-claude-client-exit-");
+  const home = scratchDir("heygm-claude-client-exit-");
   const executable = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0 },
   });
@@ -73,7 +73,7 @@ async function boxedClaude() {
   const clock = manualClock();
   const factory = createClaudeSessionFactory({
     configDir,
-    env: () => ({ PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: executable }),
+    env: () => ({ PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: executable }),
     clock,
     records: (dir) => {
       const store = new SessionRecordStore(dir);

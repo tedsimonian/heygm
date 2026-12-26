@@ -213,7 +213,7 @@ export function FirstmateAccountSelect({
  * sensor's own tick reads again.
  */
 function askSensorNow(apply: (snapshot: QuotaSnapshotView | null) => void): void {
-  void window.infinitary.quota
+  void window.heygm.quota
     .refresh()
     .then(apply)
     .catch(() => {});
@@ -259,14 +259,14 @@ export function SubscriptionsTab() {
   const place = useFirstMatePlace();
   const [providers, setProviders] = useState<ProviderView[]>([]);
   // The list is the saved state an account's edit returns to when refused.
-  const accountsSave = useSettingSave(() => window.infinitary.accounts.list());
+  const accountsSave = useSettingSave(() => window.heygm.accounts.list());
   const accounts = accountsSave.value ?? NO_ACCOUNTS;
   const [snapshot, setSnapshot] = useState<QuotaSnapshotView | null>(null);
   // A snapshot read applies only when no snapshot was pushed while it was out: that push is newer.
   const snapshotPushes = useRef(0);
-  const slotSave = useSettingSave(() => window.infinitary.models.slots());
-  const decisionSave = useSettingSave(() => window.infinitary.models.decisions());
-  const personalSave = useSettingSave(() => window.infinitary.settings.getPersonalResources());
+  const slotSave = useSettingSave(() => window.heygm.models.slots());
+  const decisionSave = useSettingSave(() => window.heygm.models.decisions());
+  const personalSave = useSettingSave(() => window.heygm.settings.getPersonalResources());
   // The organization's policy turns the switch off, read-only (docs/managed-policy.md).
   const policy = useManagedPolicy();
   const personalOff = policy?.effective.disablePersonalResources === true;
@@ -286,13 +286,13 @@ export function SubscriptionsTab() {
     void decisionsAccountsKey;
     void refreshDecisions();
   }, [decisionsAccountsKey, refreshDecisions]);
-  const routingSave = useSettingSave(() => window.infinitary.settings.getRouting());
+  const routingSave = useSettingSave(() => window.heygm.settings.getRouting());
   const slots = slotSave.value;
   const decisions = decisionSave.value;
   const routing = routingSave.value;
   // Firstmate's own seat: its account (beside the row menu's crew ✱) and the
   // model whose provider that account must belong to.
-  const accountSave = useSettingSave(() => window.infinitary.settings.getFirstmateAccount());
+  const accountSave = useSettingSave(() => window.heygm.settings.getFirstmateAccount());
   const flagshipAccountId = accountSave.value;
   const [seatModel, setSeatModel] = useState<PiModelRefView | null>(null);
   const [busyProvider, setBusyProvider] = useState<string | null>(null);
@@ -320,13 +320,13 @@ export function SubscriptionsTab() {
   const refreshInFlight = useRef(false);
 
   const refresh = useCallback(() => {
-    void window.infinitary.auth
+    void window.heygm.auth
       .providers()
       .then(setProviders)
       .catch(() => {});
     void accountsSave.refresh();
     void accountSave.refresh();
-    void window.infinitary.settings
+    void window.heygm.settings
       .getFirstmateModel()
       .then(setSeatModel)
       .catch(() => {});
@@ -342,14 +342,14 @@ export function SubscriptionsTab() {
   useEffect(() => {
     refresh();
     const pushes = snapshotPushes.current;
-    void window.infinitary.quota.snapshot().then((read) => {
+    void window.heygm.quota.snapshot().then((read) => {
       if (snapshotPushes.current === pushes) setSnapshot(read);
     });
     // Opening the tab is the press that reads an allowance read only on a
     // press (Antigravity's usage report, docs/antigravity-client.md); an
     // older home has no such request, and the tab keeps its snapshot.
     void Promise.resolve()
-      .then(() => window.infinitary.quota.opened())
+      .then(() => window.heygm.quota.opened())
       .then((next) => {
         if (next) setSnapshot(next);
       })
@@ -358,19 +358,19 @@ export function SubscriptionsTab() {
     void personalSave.refresh();
     // Status dots poll while the tab is open.
     const interval = setInterval(refresh, 10_000);
-    const offSnapshot = window.infinitary.quota.onSnapshot((incoming) => {
+    const offSnapshot = window.heygm.quota.onSnapshot((incoming) => {
       snapshotPushes.current += 1;
       setSnapshot(incoming);
       // The same reading can discover a changed Claude login and row label.
       void accountsSave.refresh();
       void slotSave.refresh();
     });
-    const offPrompt = window.infinitary.auth.onPrompt(setPrompt);
-    const offNotice = window.infinitary.auth.onNotice((notice) => {
+    const offPrompt = window.heygm.auth.onPrompt(setPrompt);
+    const offNotice = window.heygm.auth.onNotice((notice) => {
       setNotices((current) => ({ ...current, [notice.providerId]: notice }));
     });
     // A Firstmate model change takes an account of its provider with it.
-    const offModels = window.infinitary.models.onChanged(refresh);
+    const offModels = window.heygm.models.onChanged(refresh);
     return () => {
       clearInterval(interval);
       offSnapshot();
@@ -381,7 +381,7 @@ export function SubscriptionsTab() {
   }, [refresh, routingSave.refresh, slotSave.refresh, personalSave.refresh, accountsSave.refresh]);
 
   const saveRouting = (next: RoutingSettings) => {
-    void routingSave.save(() => window.infinitary.settings.setRouting(next));
+    void routingSave.save(() => window.heygm.settings.setRouting(next));
   };
 
   const clearAuthFlow = useCallback((providerId: string) => {
@@ -413,16 +413,12 @@ export function SubscriptionsTab() {
     cancelled.current = false;
     void runAccountAdd(provider.id, () =>
       addWithAccountUseQuestion(() =>
-        window.infinitary.accounts.add(
-          provider.id,
-          type,
-          host ? { enterpriseHost: host } : undefined,
-        ),
+        window.heygm.accounts.add(provider.id, type, host ? { enterpriseHost: host } : undefined),
       ),
     )
       .then((added) => {
         // The sign-in finished in the browser: the window comes forward.
-        void window.infinitary.app.controlWindow("front").catch(() => {});
+        void window.heygm.app.controlWindow("front").catch(() => {});
         // Invite a rename right away ("Personal", "Work #2" are editable),
         // unless the sign-in named the account itself.
         if (!added.identity && !pendingAccountUseQuestions().has(added.id))
@@ -443,7 +439,7 @@ export function SubscriptionsTab() {
   };
   const cancelSignIn = () => {
     cancelled.current = true;
-    void window.infinitary.auth.cancel().catch(() => {});
+    void window.heygm.auth.cancel().catch(() => {});
   };
 
   // Leaving this tab used to drop the busy flag while the sign-in kept
@@ -478,10 +474,10 @@ export function SubscriptionsTab() {
       setSignInEnded(null);
       cancelled.current = false;
       forgetSignInNotice(account.providerId);
-      void window.infinitary.accounts
+      void window.heygm.accounts
         .signIn(account.id, options)
         .then(() => {
-          void window.infinitary.app.controlWindow("front").catch(() => {});
+          void window.heygm.app.controlWindow("front").catch(() => {});
         })
         .catch((caught) => ended(account.providerId, account.id, caught))
         .finally(() => {
@@ -508,7 +504,7 @@ export function SubscriptionsTab() {
       setSignInEnded(null);
       cancelled.current = false;
       forgetSignInNotice(account.providerId);
-      void window.infinitary.accounts
+      void window.heygm.accounts
         .redeemSavedReset(account.id, { signIn: true })
         .catch((caught) => ended(account.providerId, account.id, caught))
         .finally(() => {
@@ -528,7 +524,7 @@ export function SubscriptionsTab() {
   const toggleAutoResets = useCallback(
     (account: AccountView) => {
       if (account.useSavedResets) {
-        void window.infinitary.accounts
+        void window.heygm.accounts
           .setUseSavedResets(account.id, false)
           .catch((caught) => ended(account.providerId, account.id, caught))
           .finally(() => void refresh());
@@ -538,7 +534,7 @@ export function SubscriptionsTab() {
       setSignInEnded(null);
       cancelled.current = false;
       forgetSignInNotice(account.providerId);
-      void window.infinitary.accounts
+      void window.heygm.accounts
         .setUseSavedResets(account.id, true, { signIn: true })
         .catch((caught) => ended(account.providerId, account.id, caught))
         .finally(() => {
@@ -609,14 +605,14 @@ export function SubscriptionsTab() {
         refusal = caught;
         throw caught;
       }
-      return window.infinitary.accounts.list();
+      return window.heygm.accounts.list();
     });
     refresh();
     if (!saved) throw refusal ?? new Error(m.settingsSaveFailed());
   };
 
   const chooseFirstmateAccount = (accountId: string) => {
-    void accountSave.save(() => window.infinitary.settings.setFirstmateAccount(accountId));
+    void accountSave.save(() => window.heygm.settings.setFirstmateAccount(accountId));
   };
 
   const useOnProjects = useUseOnProjects();
@@ -624,7 +620,7 @@ export function SubscriptionsTab() {
   const answerPrompt = (value: string | null) => {
     if (!prompt) return;
     if (value === null) cancelled.current = true;
-    void window.infinitary.auth.replyPrompt(prompt.promptId, value);
+    void window.heygm.auth.replyPrompt(prompt.promptId, value);
     answeredSignInPrompt(prompt.promptId);
     setPrompt(null);
   };
@@ -674,35 +670,32 @@ export function SubscriptionsTab() {
       if (account) signIn(account);
       else if (provider) startAdd(provider, "oauth", enterpriseHost);
     },
-    rename: (account, label) =>
-      editAccount(() => window.infinitary.accounts.rename(account.id, label)),
+    rename: (account, label) => editAccount(() => window.heygm.accounts.rename(account.id, label)),
     setEnabled: (account, enabled) =>
-      editAccount(() => window.infinitary.accounts.setEnabled(account.id, enabled)),
+      editAccount(() => window.heygm.accounts.setEnabled(account.id, enabled)),
     pin: (account) =>
       editAccount(() =>
-        window.infinitary.accounts.pin(account.providerId, account.pinned ? null : account.id),
+        window.heygm.accounts.pin(account.providerId, account.pinned ? null : account.id),
       ),
     keepGoing: (account) =>
-      editAccount(() =>
-        window.infinitary.accounts.keepGoing(account.id, !account.keepGoingOnCredits),
-      ),
-    remove: (account) => editAccount(() => window.infinitary.accounts.remove(account.id)),
+      editAccount(() => window.heygm.accounts.keepGoing(account.id, !account.keepGoingOnCredits)),
+    remove: (account) => editAccount(() => window.heygm.accounts.remove(account.id)),
     savedReset: applySavedReset,
     savedResets: toggleAutoResets,
     offerUseOn: (account) => ({
       projects: choicesForUseOn(useOnProjects, account.useOn),
       onSave: savingUseOn(
-        (projects) => window.infinitary.accounts.setUseOn(account.id, projects),
+        (projects) => window.heygm.accounts.setUseOn(account.id, projects),
         () => editAccount(async () => {}),
       ),
     }),
-    checkReader: (command) => window.infinitary.accounts.checkAllowanceReader(command),
+    checkReader: (command) => window.heygm.accounts.checkAllowanceReader(command),
     saveReader: (account, command) =>
-      window.infinitary.accounts
+      window.heygm.accounts
         .setAllowanceReader(account.id, command)
         .then(() => accountsSave.refresh()),
     saveBudget: (account, budget) =>
-      window.infinitary.accounts.setBudget(account.id, budget).then(() => accountsSave.refresh()),
+      window.heygm.accounts.setBudget(account.id, budget).then(() => accountsSave.refresh()),
     enterprise: (flow) => {
       const provider = providerOf(flow.providerId);
       if (!provider || flow.ended || accountOf(flow.accountId)) return undefined;
@@ -724,7 +717,7 @@ export function SubscriptionsTab() {
     refreshInFlight.current = true;
     setRefreshing(true);
     setError(null);
-    void window.infinitary.quota
+    void window.heygm.quota
       .refresh()
       .then((next) => {
         setSnapshot(next);
@@ -824,9 +817,7 @@ export function SubscriptionsTab() {
                       setModelsFocus(account.id);
                     },
                     onResetSlots: () => {
-                      void slotSave.save(() =>
-                        window.infinitary.models.resetSlots(account.providerId),
-                      );
+                      void slotSave.save(() => window.heygm.models.resetSlots(account.providerId));
                     },
                     ...(offersModelCheck(account)
                       ? { onCheckModels: () => void checkModels(account) }
@@ -885,32 +876,32 @@ export function SubscriptionsTab() {
                 onSaveRouting={saveRouting}
                 routingError={routingSave.error}
                 onSetSlotMembership={(key, slot, on) =>
-                  slotSave.save(() => window.infinitary.models.setSlotMembership(key, slot, on))
+                  slotSave.save(() => window.heygm.models.setSlotMembership(key, slot, on))
                 }
                 onSetSpeed={(key, speed) =>
-                  slotSave.save(() => window.infinitary.models.setSpeed(key, speed))
+                  slotSave.save(() => window.heygm.models.setSpeed(key, speed))
                 }
                 onSetReasoning={(key, slot, level) =>
                   slotSave.save(() =>
                     level === "persistent"
-                      ? window.infinitary.models.setPersistentReasoning(key, slot)
-                      : window.infinitary.models.setReasoning(key, slot, level),
+                      ? window.heygm.models.setPersistentReasoning(key, slot)
+                      : window.heygm.models.setReasoning(key, slot, level),
                   )
                 }
                 onResetSlots={() => {
-                  void slotSave.save(() => window.infinitary.models.resetSlots());
+                  void slotSave.save(() => window.heygm.models.resetSlots());
                 }}
                 onSetDecisions={(next) =>
-                  decisionSave.save(() => window.infinitary.models.setDecisions(next))
+                  decisionSave.save(() => window.heygm.models.setDecisions(next))
                 }
                 onSetDecisionKey={(id, key) =>
-                  decisionSave.save(() => window.infinitary.models.setDecisionKey(id, key))
+                  decisionSave.save(() => window.heygm.models.setDecisionKey(id, key))
                 }
                 onRemoveDecisionKey={(id) => {
-                  void decisionSave.save(() => window.infinitary.models.removeDecisionKey(id));
+                  void decisionSave.save(() => window.heygm.models.removeDecisionKey(id));
                 }}
                 onSetDecisionUse={(request) => {
-                  void decisionSave.save(() => window.infinitary.models.setDecisionUse(request));
+                  void decisionSave.save(() => window.heygm.models.setDecisionUse(request));
                 }}
               />
             ) : null
@@ -940,7 +931,7 @@ export function SubscriptionsTab() {
                       disabled={personalSave.value === null || personalSave.saving}
                       onChange={(enabled) =>
                         void personalSave.save(() =>
-                          window.infinitary.settings.setPersonalResources(enabled),
+                          window.heygm.settings.setPersonalResources(enabled),
                         )
                       }
                     />

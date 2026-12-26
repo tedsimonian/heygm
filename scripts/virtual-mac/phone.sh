@@ -11,7 +11,7 @@
 #        scripts/virtual-mac/phone.sh delete
 #
 # start deletes a clone an earlier check left, clones IMAGE (default
-# infinitary-lane) as PHONE_VM (default <IMAGE>-phone), starts it with the
+# heygm-lane) as PHONE_VM (default <IMAGE>-phone), starts it with the
 # working copy's committed version and installs its packages. gate runs
 # scripts/test-phone.ts in the clone for the device it names, or for both at
 # once from one build when it names two, and copies each device's results into
@@ -19,7 +19,7 @@
 # with the gate's own exit code. delete stops and deletes the clone.
 set -euo pipefail
 
-IMAGE="${IMAGE:-infinitary-lane}"
+IMAGE="${IMAGE:-heygm-lane}"
 NAME="${BORROWED_VM:-${PHONE_VM:-$IMAGE-phone}}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 # The clone's shared input folder outlives each step: the clone runs from
@@ -51,7 +51,7 @@ source "$ROOT/scripts/virtual-mac/borrow.sh"
 case "${1:-}" in
   run)
     [ "$#" -ge 3 ] || usage
-    borrow_virtual_mac "Infinitary phone check" "$@"
+    borrow_virtual_mac "HeyGM phone check" "$@"
     out="$2"
     shift 2
     # Keep the borrow until the gates and cleanup finish, including failure.

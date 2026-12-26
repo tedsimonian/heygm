@@ -10,12 +10,12 @@ import {
 const run = {
   id: 46701845511,
   run_attempt: 2,
-  path: ".github/workflows/contributors.yml",
+  path: ".github/upstream-workflows/contributors.yml",
   event: "pull_request",
-  head_repository: { full_name: "contributor/infinitary-apps" },
+  head_repository: { full_name: "contributor/heygm-apps" },
 };
-const repository = "infinitary-labs/infinitary-apps";
-const workflow = loadYamlFile(".github/workflows/contributor-stop.yml") as {
+const repository = "tedsimonian/heygm";
+const workflow = loadYamlFile(".github/upstream-workflows/contributor-stop.yml") as {
   on: { workflow_run: { types: string[]; workflows: string[] } };
   jobs: {
     watch: {
@@ -31,12 +31,12 @@ const workflow = loadYamlFile(".github/workflows/contributor-stop.yml") as {
   };
 };
 const { watch, stop } = workflow.jobs;
-const checks = loadYamlFile(".github/workflows/contributors.yml") as {
+const checks = loadYamlFile(".github/upstream-workflows/contributors.yml") as {
   name: string;
   jobs: Record<string, { uses?: string; concurrency?: string }>;
 };
 const context = {
-  repo: { owner: "infinitary-labs", repo: "infinitary-apps" },
+  repo: { owner: "tedsimonian", repo: "heygm-apps" },
   payload: { workflow_run: run },
 };
 const actions = { listJobsForWorkflowRunAttempt: Symbol("attempt jobs") };
@@ -101,7 +101,7 @@ describe("stopping a failed contributor attempt", () => {
     for (const overrides of [
       { head_repository: { full_name: repository } },
       { event: "push" },
-      { path: ".github/workflows/batch-pull-request.yml" },
+      { path: ".github/upstream-workflows/batch-pull-request.yml" },
       { head_repository: null },
     ])
       expect(starts(overrides)).toBe(false);

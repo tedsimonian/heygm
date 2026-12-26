@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, rmSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import { join } from "node:path";
-import { speaksInfinitaryNames } from "@shared/contractFeatures";
+import { speaksHeyGMNames } from "@shared/contractFeatures";
 import { preparedPublicationRemote } from "@shared/contributions";
 import { HERE } from "@shared/deviceNames";
 import { computerForgeName } from "@shared/deviceSetup";
@@ -333,7 +333,7 @@ export class PlacedCopies {
     }
     if (base && answer.headSha !== base.headSha)
       throw new Error(
-        `${name} did not prepare the assigned commit. Update Infinitary there before reviewing.`,
+        `${name} did not prepare the assigned commit. Update HeyGM there before reviewing.`,
       );
     if (answer.cloned && project) {
       const signIn = answer.signedIn
@@ -515,16 +515,14 @@ export class PlacedCopies {
       );
     // Read before a stand-in is made from it, whose git error would name neither.
     if (!(await commitOf(repoDir, named))) throw missing();
-    const infinitary = speaksInfinitaryNames(
-      this.options.devices.version(deviceId)?.contract ?? "",
-    );
+    const heygm = speaksHeyGMNames(this.options.devices.version(deviceId)?.contract ?? "");
     // A computer from before the rename takes kept work only under Firstmate
     // 3000's name, and any computer takes only a ref named in the order's
     // letters, so the bundle carries other work under a stand-in kept ref,
     // made here only for the bundle; any kept ref already there is left alone.
-    const kept = infinitary ? KEPT_REF_PREFIX : OLDER_KEPT_REF_PREFIX;
+    const kept = heygm ? KEPT_REF_PREFIX : OLDER_KEPT_REF_PREFIX;
     const standIn =
-      !infinitary && named.startsWith(KEPT_REF_PREFIX)
+      !heygm && named.startsWith(KEPT_REF_PREFIX)
         ? `${OLDER_KEPT_REF_PREFIX}for-older/${taskId}-${sourceId}`
         : SOURCE_REF_FROM.test(named)
           ? null
@@ -553,7 +551,7 @@ export class PlacedCopies {
           `${there} cannot get ${whose}'s work: its starting ref ${named} is at ${made.sha} on ${HERE.this}, but its bundle came out empty.`,
         );
       await sendSourceFile(this.options.devices, deviceId, taskId, name, file);
-      const to = sourceRefFor(taskId, sourceId, infinitary);
+      const to = sourceRefFor(taskId, sourceId, heygm);
       const answer = await this.ask(deviceId, "inf:working-copy:source-ref", [
         {
           task: taskId,
@@ -725,7 +723,7 @@ export class PlacedCopies {
       throw new Error("The computer holding the task's working copy is out of reach.");
     if (!listsChange(this.options.devices.version(deviceId)?.changes, WORKING_COPY_ADOPT_BRANCH))
       throw new Error(
-        "The computer holding the task's working copy needs an Infinitary update before it can move the task to another branch.",
+        "The computer holding the task's working copy needs an HeyGM update before it can move the task to another branch.",
       );
     await this.ask(deviceId, "inf:working-copy:adopt-branch", [
       // Stamped per attempt: a computer answers an order id it already applied
@@ -1369,7 +1367,7 @@ export class PlacedCopies {
     }
     const dir = crewmatePlacedDir(this.options.paths, taskId);
     const file = join(dir, `${ref}.bundle`);
-    const receive = own ? `refs/infinitary/received/${randomUUID()}` : to;
+    const receive = own ? `refs/heygm/received/${randomUUID()}` : to;
     try {
       await this.download(deviceId, taskId, ref, bundle.size, dir, file);
       const from =
@@ -1581,7 +1579,7 @@ export class PlacedCopies {
 
 /**
  * The ref a bundle of that kind carries, as the computer names it: a kept
- * one under Infinitary's name or, from a computer not yet updated, under
+ * one under HeyGM's name or, from a computer not yet updated, under
  * Firstmate 3000's, read off the bundle's own heads.
  */
 async function bundledName(

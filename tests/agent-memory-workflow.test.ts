@@ -18,7 +18,7 @@ type Workflow = {
 };
 
 describe("the AGENTS.md warning line check", () => {
-  const workflow = loadYamlFile(`.github/workflows/${FILE}`) as Workflow;
+  const workflow = loadYamlFile(`.github/upstream-workflows/${FILE}`) as Workflow;
 
   it("runs only on pushes to main and by hand", () => {
     expect(Object.keys(workflow.on).toSorted()).toEqual(["push", "workflow_dispatch"]);
@@ -27,7 +27,11 @@ describe("the AGENTS.md warning line check", () => {
 
   it("runs the warning line on every change to the file or the check", () => {
     const paths = workflow.on.push?.paths ?? [];
-    for (const path of [MEMORY_FILE, "scripts/agent-memory.ts", `.github/workflows/${FILE}`])
+    for (const path of [
+      MEMORY_FILE,
+      "scripts/agent-memory.ts",
+      `.github/upstream-workflows/${FILE}`,
+    ])
       expect(paths).toContain(path);
     const runs = Object.values(workflow.jobs).flatMap((job) =>
       (job.steps ?? []).map((step) => step.run),
@@ -36,11 +40,11 @@ describe("the AGENTS.md warning line check", () => {
   });
 
   it("is read by no other workflow, so a red run holds no merge or release", () => {
-    const readers = readdirSync(`${root}.github/workflows`)
+    const readers = readdirSync(`${root}.github/upstream-workflows`)
       .filter((file) => file.endsWith(".yml") && file !== FILE)
       .filter((file) =>
         /agent-memory|agent-memory\.ts --warn/.test(
-          readFileSync(`${root}.github/workflows/${file}`, "utf8"),
+          readFileSync(`${root}.github/upstream-workflows/${file}`, "utf8"),
         ),
       );
     expect(readers).toEqual([]);

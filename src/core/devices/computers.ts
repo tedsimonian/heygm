@@ -177,7 +177,7 @@ export class Computers {
   /** Computers out of reach whose tasks are being carried on, with where they go (`carryOn`). */
   private readonly carrying = new Map<string, string>();
   private readonly updating = new Set<string>();
-  /** The line that updates Infinitary's system package by hand, once looked up. */
+  /** The line that updates HeyGM's system package by hand, once looked up. */
   private readonly packageLines = new PackageLines(
     (chip, kind) => this.options.packageLine?.(chip, kind) ?? Promise.resolve(null),
     () => this.options.now(),
@@ -461,7 +461,7 @@ export class Computers {
       throw new Error(`${device.name} controls your first mate, and runs no work to update.`);
     if (this.removing.has(deviceId)) throw new Error(`${deviceLabel(device)} is being removed.`);
     // A Windows PC whose work keeps no copy of its own is updated by a newer
-    // Infinitary installed there.
+    // HeyGM installed there.
     const running = this.options.work.version(deviceId);
     if (
       installedThere(

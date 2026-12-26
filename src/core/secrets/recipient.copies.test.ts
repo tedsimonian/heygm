@@ -15,7 +15,7 @@ import { copiedSlots, operationKeys, prepareRecipient, recipientBase } from "./r
 /**
  * Intent: part 1 of INF-7917's approved plan (protected-run-check), with the
  * captain's choice "Allow for this task in place, and native programs where
- * they are": a protected run never names one of Infinitary's own task
+ * they are": a protected run never names one of HeyGM's own task
  * commands; the app's git keeps working inside it; the check names which
  * parts start from a private copy; a native program runs where it is and is
  * hashed again right before it starts; and a decision saved when such a
@@ -31,7 +31,7 @@ function app() {
   const root = realpathSync(scratchDir("secrets-app-commands-"));
   const axiBin = join(root, "Resources", "axi-bin");
   mkdirSync(axiBin, { recursive: true });
-  const wrapper = join(axiBin, "infinitary-load-axi");
+  const wrapper = join(axiBin, "heygm-load-axi");
   writeFileSync(wrapper, '#!/bin/sh\nexec "$@"\n');
   chmodSync(wrapper, 0o755);
   const cwd = join(root, "work");
@@ -39,7 +39,7 @@ function app() {
   return { root, axiBin, wrapper, cwd };
 }
 
-describe.runIf(POSIX)("a protected run and Infinitary's own task commands", () => {
+describe.runIf(POSIX)("a protected run and HeyGM's own task commands", () => {
   it("is refused when the program, a file argument or a script's #! interpreter is one", async () => {
     const a = app();
     writeFileSync(join(a.cwd, "heavy.sh"), `#!${a.wrapper}\necho hi\n`);
@@ -64,7 +64,7 @@ describe.runIf(POSIX)("a protected run and Infinitary's own task commands", () =
 
   it("is not refused for a program only named like the wrapper outside the app's folders", async () => {
     const a = app();
-    const look = join(a.cwd, "infinitary-load-axi");
+    const look = join(a.cwd, "heygm-load-axi");
     writeFileSync(look, "#!/bin/sh\necho hi\n");
     chmodSync(look, 0o755);
     const recipient = await prepareRecipient(
@@ -81,16 +81,15 @@ describe("what reaches a protected run from the app's environment", () => {
   it("keeps the app's git folder, which its git launcher needs, and drops the task channel", () => {
     const env = recipientBase(
       {
-        PATH: "/Applications/Infinitary.app/Contents/Resources/git-bin:/usr/bin:/bin",
-        INFINITARY_GIT_DIR: "/Applications/Infinitary.app/Contents/Resources/git",
-        INFINITARY_AXI_CHANNEL:
-          "/Users/captain/Library/Application Support/infinitary/axi/task.key",
+        PATH: "/Applications/HeyGM.app/Contents/Resources/git-bin:/usr/bin:/bin",
+        HEYGM_GIT_DIR: "/Applications/HeyGM.app/Contents/Resources/git",
+        HEYGM_AXI_CHANNEL: "/Users/captain/Library/Application Support/heygm/axi/task.key",
       },
       "darwin",
       undefined,
     );
-    expect(env.INFINITARY_GIT_DIR).toBe("/Applications/Infinitary.app/Contents/Resources/git");
-    expect(env.INFINITARY_AXI_CHANNEL).toBeUndefined();
+    expect(env.HEYGM_GIT_DIR).toBe("/Applications/HeyGM.app/Contents/Resources/git");
+    expect(env.HEYGM_AXI_CHANNEL).toBeUndefined();
   });
 });
 

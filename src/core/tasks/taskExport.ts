@@ -50,8 +50,8 @@ import type { SavedSpecification } from "../storage/taskSpecificationStore";
  * is a refusal before anything is written.
  */
 
-export const TASK_EXPORT_FORMAT = "infinitary-tasks/1";
-/** The same lines as Firstmate 3000 named them before the Infinitary rename: still imported. */
+export const TASK_EXPORT_FORMAT = "heygm-tasks/1";
+/** The same lines as Firstmate 3000 named them before the HeyGM rename: still imported. */
 const OLDER_TASK_EXPORT_FORMAT = "fm3000-tasks/1";
 
 const nullableNumber = z.number().nullable();

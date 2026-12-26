@@ -169,7 +169,7 @@ export async function moveThisMac(app: LaunchedApp, env: Record<string, string> 
     userDataDir,
     homeDir,
     ...(mockProvider ? { reuseMockProvider: mockProvider } : {}),
-    env: { ...env, INFINITARY_CONNECTION_LOOPBACK_PORT: String(await claimedPort()) },
+    env: { ...env, HEYGM_CONNECTION_LOOPBACK_PORT: String(await claimedPort()) },
   });
 }
 
@@ -196,20 +196,20 @@ export async function otherMacOverSsh(
   startGate?: { when: "update" | "join"; ready: string; resume: string },
 ) {
   const sshd = await startSshServer();
-  const record = join(scratchDir("infinitary-e2e-remote-record-"), "started");
-  const them = scratchDir("infinitary-e2e-remote-user-");
+  const record = join(scratchDir("heygm-e2e-remote-record-"), "started");
+  const them = scratchDir("heygm-e2e-remote-user-");
   const work = join(them, "work");
   const ssh = sshd.ssh({
     remote: {
       HOME: them,
       CFFIXED_USER_HOME: them,
-      INFINITARY_HELPER_DATA_DIR: work,
-      INFINITARY_DEVICE_NAME: "Mac mini",
+      HEYGM_HELPER_DATA_DIR: work,
+      HEYGM_DEVICE_NAME: "Mac mini",
       ELECTRON_RENDERER_URL: "",
       PI_OFFLINE: "1",
     },
   });
-  const builtApp = join(scratchDir("infinitary-e2e-remote-app-"), "firstmate");
+  const builtApp = join(scratchDir("heygm-e2e-remote-app-"), "firstmate");
   writeFileSync(
     builtApp,
     `#!/bin/sh\nexec ${shellWord(electronPath as unknown as string)} ${shellWord(builtAppDir())} "$@"\n`,
@@ -227,7 +227,7 @@ export async function otherMacOverSsh(
     them,
     work,
     bundle,
-    env: { INFINITARY_SSH: ssh.program, INFINITARY_APP_BUNDLE: bundle },
+    env: { HEYGM_SSH: ssh.program, HEYGM_APP_BUNDLE: bundle },
   };
 }
 
@@ -253,13 +253,13 @@ export async function addByAddress(
     "Enter",
   );
   await expect
-    .poll(async () => (await page.evaluate(() => window.infinitary.devices.list())).length, {
+    .poll(async () => (await page.evaluate(() => window.heygm.devices.list())).length, {
       timeout,
     })
     .toBe(1);
   await expect(page.locator("[data-device-adding]")).toHaveCount(0);
   await expect(page.locator("[data-device-address-question]")).toHaveCount(0);
-  const [device] = await page.evaluate(() => window.infinitary.devices.list());
+  const [device] = await page.evaluate(() => window.heygm.devices.list());
   if (!device) throw new Error("Nothing joined.");
   return device;
 }

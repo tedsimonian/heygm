@@ -64,10 +64,10 @@ import {
 import { ANDROID_PARTS, type AndroidPartRow } from "./android-test-plan.ts";
 
 const REPO = resolve(import.meta.dirname, "..");
-const PACKAGE = "com.getinfinitary.app";
+const PACKAGE = "com.heygm.app";
 
 /**
- * The ports an `infinitary://join` link and a control address name, which the emulator must reach at 127.0.0.1: the
+ * The ports an `heygm://join` link and a control address name, which the emulator must reach at 127.0.0.1: the
  * link's own address and each `also` address, and the control's.
  */
 export function portsOf(link: string, control: string): number[] {
@@ -119,7 +119,7 @@ async function startHome(scratch: string, live: boolean, starts: readonly string
   const child = spawn(process.execPath, ["scripts/phone-test-home.ts", output, ...starts], {
     cwd: REPO,
     stdio: ["ignore", "inherit", "inherit"],
-    env: live ? { ...process.env, INFINITARY_LIVE_PUSH_RELAY: "1" } : process.env,
+    env: live ? { ...process.env, HEYGM_LIVE_PUSH_RELAY: "1" } : process.env,
   });
   for (let waited = 0; waited < 180_000; waited += 500) {
     if (child.exitCode !== null) throw new Error(`The test home ended with ${child.exitCode} before it was ready`);
@@ -492,7 +492,7 @@ async function main() {
       // forwards it for every journey that later asks for that link.
       const stalled = (await (await fetch(`${control}/link-with-unreachable`, { method: "POST" })).json()) as { link: string };
       const ports = [...portsOf(link, control), ...portsOf(stalled.link, control)];
-      // The push journey's app posts to the home's stand-in relay as it would to Infinitary's.
+      // The push journey's app posts to the home's stand-in relay as it would to HeyGM's.
       const { relay } = (await (await fetch(`${control}/push-state`)).json()) as { relay: string };
       ports.push(Number(new URL(relay).port));
       if (row?.live) adb("push", join(REPO, "scripts/android-doze-post.sh"), "/data/local/tmp/doze-post.sh");
@@ -524,7 +524,7 @@ async function main() {
     } finally {
       await watch?.stop();
       await stopHome(child);
-      await adbAsync(["shell", "pkill -f com.getinfinitary.kit.EmulatorLoopbackBridge"], 60_000);
+      await adbAsync(["shell", "pkill -f com.heygm.kit.EmulatorLoopbackBridge"], 60_000);
     }
     times[testClass] = Date.now() - started;
   }

@@ -747,7 +747,7 @@ export function ConversationCard({
   useEffect(() => {
     let live = true;
     if (loadedRef.current && loadedRef.current.focus !== focus) setLoaded(null);
-    window.infinitary.conversation.thread(focus ? { projectId: focus } : undefined).then(
+    window.heygm.conversation.thread(focus ? { projectId: focus } : undefined).then(
       (page: ConversationPage) => {
         if (!live) return;
         const kept = loadedRef.current;
@@ -786,7 +786,7 @@ export function ConversationCard({
     setReading(true);
     const element = body.current;
     const { focus: readFor } = now;
-    window.infinitary.conversation
+    window.heygm.conversation
       .thread({
         before: { at: oldest.at, id: oldest.id },
         ...(readFor ? { projectId: readFor } : {}),

@@ -7,13 +7,13 @@ import { socketScratchDir } from "../../helpers/scratchDirs";
 
 /** A real daemon holding test scratch, deliberately leaked for the approved run guard regression. */
 export async function leaveProgram(home: string): Promise<void> {
-  const mode = process.env.INFINITARY_FIXTURE_PROGRAM;
+  const mode = process.env.HEYGM_FIXTURE_PROGRAM;
   if (!mode) return;
-  const pidFile = process.env.INFINITARY_FIXTURE_PID;
+  const pidFile = process.env.HEYGM_FIXTURE_PID;
   if (!pidFile) throw new Error("A program fixture needs its pid file");
   const folder =
     mode === "socket"
-      ? socketScratchDir("infinitary-fixture-socket-")
+      ? socketScratchDir("heygm-fixture-socket-")
       : mode === "browser"
         ? mkdtempSync(join(tmpdir(), "playwright_chromiumdev_profile-"))
         : home;

@@ -70,9 +70,9 @@ Lee la tarjeta y luego elige:
   Tu trabajo queda guardado.
 
 Si las comprobaciones todavía están en curso, el botón dice **Fusionar cuando se superen las comprobaciones**.
-Haz clic en él, e Infinitary fusiona en cuanto se superen.
+Haz clic en él, e HeyGM fusiona en cuanto se superen.
 Si las comprobaciones fallaron, el botón dice **Fusionar tras corregir los errores**.
-Haz clic en él, e Infinitary fusiona cuando los errores estén corregidos y se superen las comprobaciones.
+Haz clic en él, e HeyGM fusiona cuando los errores estén corregidos y se superen las comprobaciones.
 
 Si el cambio va a entrar en un lote, **Fusionar de todos modos** te permite aceptar las comprobaciones fallidas que aparecen en la tarjeta solo para esa versión de la rama.
 El lote sigue ejecutando sus propias comprobaciones.

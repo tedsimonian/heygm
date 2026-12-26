@@ -16,7 +16,7 @@ import { pathToFileURL } from "node:url";
  */
 
 export const PAGE = 16 * 1024;
-export const TAILSCALE_LIBRARY = "libinfinitary_tailscale.so";
+export const TAILSCALE_LIBRARY = "libheygm_tailscale.so";
 export const ABIS = ["arm64-v8a", "armeabi-v7a", "x86_64"] as const;
 const PT_LOAD = 1;
 

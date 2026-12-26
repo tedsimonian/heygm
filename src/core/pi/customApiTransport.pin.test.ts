@@ -13,7 +13,7 @@ vi.mock("node:https", () => ({ request: fixture.request }));
 beforeEach(() => {
   const home = scratchDir("custom-api-pin-home-");
   vi.stubEnv("HOME", home);
-  vi.stubEnv("INFINITARY_LOCAL_CODESIGN_DIR", join(home, "signing"));
+  vi.stubEnv("HEYGM_LOCAL_CODESIGN_DIR", join(home, "signing"));
 });
 afterEach(() => {
   vi.clearAllMocks();

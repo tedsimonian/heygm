@@ -57,7 +57,7 @@ afterEach(async () => {
 async function joined() {
   const port = await claimedPort();
   const pairing = new DevicePairing({
-    dir: `${scratchDir("infinitary-connect-home-")}/devices`,
+    dir: `${scratchDir("heygm-connect-home-")}/devices`,
     onProblem: () => {},
     interfaces: () => ({}),
     port,
@@ -83,7 +83,7 @@ async function joined() {
     { kind: "work", name: "Mac mini", user: { name: "sam", uid: 501 } },
     { target: { socket: joining } },
   );
-  const dataDir = scratchDir("infinitary-connect-work-");
+  const dataDir = scratchDir("heygm-connect-work-");
   new JoinedHome(dataDir).join(grant, 0);
   return {
     pairing,
@@ -253,13 +253,13 @@ describe("the controller of the home's SSH connection", () => {
 
   it("ends at the next beat once its folder moved into a newer app's, so the home connects to where the work is", async () => {
     const { port, grant, expected } = await joined();
-    const dataDir = join(scratchDir("infinitary-connect-moving-"), "work");
+    const dataDir = join(scratchDir("heygm-connect-moving-"), "work");
     new JoinedHome(dataDir).join(grant, 0);
     const moving = controller({ dataDir, expected });
     await forwardAt(await moving.socket(), port);
     moving.home("forwarded");
     await vi.waitFor(() => expect(moving.said[1]?.firstmate).toBe("route"));
-    writeRetiredMarker(dirname(dataDir), "/Users/sam/Library/Application Support/infinitary", "x");
+    writeRetiredMarker(dirname(dataDir), "/Users/sam/Library/Application Support/heygm", "x");
     moving.home("beat");
     expect(await moving.ended).toBe("moved");
     expect(moving.said.at(-1)).toEqual({ firstmate: "refused", reason: "moved" });
@@ -279,7 +279,7 @@ describe("the controller of the home's SSH connection", () => {
     }
     expect(existsSync(`${dataDir}/route.json`)).toBe(false);
 
-    const empty = controller({ dataDir: scratchDir("infinitary-connect-none-"), expected });
+    const empty = controller({ dataDir: scratchDir("heygm-connect-none-"), expected });
     expect(await empty.ended).toEqual({ refused: "not-joined" });
   });
 

@@ -393,8 +393,8 @@ describe("the phone's page of a draft from a repository's files", () => {
       source: {
         repoId: "repo-harbour",
         repository: "harbour",
-        json: ".infinitary/rules/weekly-summary.json",
-        md: ".infinitary/rules/weekly-summary.md",
+        json: ".heygm/rules/weekly-summary.json",
+        md: ".heygm/rules/weekly-summary.md",
         commit: "35d8cfbed0331dcbd0768a72b2d3a3e616ba5291",
       },
     });
@@ -407,7 +407,7 @@ describe("the phone's page of a draft from a repository's files", () => {
       home: "Studio",
       now: NOW,
     });
-    expect(notes).toContain("From harbour/.infinitary/rules/weekly-summary.md at 35d8cfb");
+    expect(notes).toContain("From harbour/.heygm/rules/weekly-summary.md at 35d8cfb");
     expect(notes).not.toContain(m.settingsPhoneByFirstMate());
   });
 });
@@ -447,7 +447,7 @@ describe("the phone's project page for a repository whose file sets its rigor", 
     ).toEqual({
       title: "Rigor",
       description:
-        "From .infinitary/settings.json at dc078f1. Change that file on the default branch to change this.",
+        "From .heygm/settings.json at dc078f1. Change that file on the default branch to change this.",
       fixed: "Careful",
       value: "reviewed",
       choices: [],

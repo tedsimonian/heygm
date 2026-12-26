@@ -271,7 +271,7 @@ const actionLines = {
       repoId: z.string().min(1),
       changes: repoPolicyPatchSchema,
     }),
-    line: "Change costLimit (estimated dollars as {usd}, {none:true} for no limit, null to follow the app), scope (what work belongs here; null clears it), delivery, autonomy, decisionCards (who answers a crewmate's decision card there: ask, the default, waits for the captain; recommend waits with the card's recommended answers already picked; choose takes the card's default action and recommended answers at once and shows a note; set it only on the captain's exact words, never as your own suggestion; a consent or an effect always waits), rigor, requireChecks (false records that the project runs no pull request checks; true ends that record), reviewGate (true when the project's merges need a person's review: the crew's pull requests open as drafts that the captain's merge click sends for review; false opens them ready, and a reading never turns it on again), batchGap (a batched project's least minutes from one batch's start to the next; null starts one as soon as a change is approved; for one early batch, use project-batch-control's start-now instead; a held batch's repair never waits), contributorDisclosure (the line opening what the crew posts to an outside contributor; an empty string posts none; null restores the default), workingBranch (the branch new work starts from, is brought up to date with, and is offered onto; null uses the project's default branch), declared computer requirements (placementRequirements: systems, chips, tools, profile; null restores defaults), name, path (an already moved folder; its open tasks come along), or origin (the folder’s current git address, never a git configuration write). Exact captain words apply; otherwise the app asks on its exact-change card. Origin always asks. Personal workspace settings stay fixed; keys and history stay. A repository's own .infinitary/settings.json may set its scope, rigor, requireChecks and workingBranch: a value its fileSettings.settings names is refused here, so propose a change to that file instead, and fileSettings.pending is a change to it that applies only after the captain's Apply in Settings.",
+    line: "Change costLimit (estimated dollars as {usd}, {none:true} for no limit, null to follow the app), scope (what work belongs here; null clears it), delivery, autonomy, decisionCards (who answers a crewmate's decision card there: ask, the default, waits for the captain; recommend waits with the card's recommended answers already picked; choose takes the card's default action and recommended answers at once and shows a note; set it only on the captain's exact words, never as your own suggestion; a consent or an effect always waits), rigor, requireChecks (false records that the project runs no pull request checks; true ends that record), reviewGate (true when the project's merges need a person's review: the crew's pull requests open as drafts that the captain's merge click sends for review; false opens them ready, and a reading never turns it on again), batchGap (a batched project's least minutes from one batch's start to the next; null starts one as soon as a change is approved; for one early batch, use project-batch-control's start-now instead; a held batch's repair never waits), contributorDisclosure (the line opening what the crew posts to an outside contributor; an empty string posts none; null restores the default), workingBranch (the branch new work starts from, is brought up to date with, and is offered onto; null uses the project's default branch), declared computer requirements (placementRequirements: systems, chips, tools, profile; null restores defaults), name, path (an already moved folder; its open tasks come along), or origin (the folder’s current git address, never a git configuration write). Exact captain words apply; otherwise the app asks on its exact-change card. Origin always asks. Personal workspace settings stay fixed; keys and history stay. A repository's own .heygm/settings.json may set its scope, rigor, requireChecks and workingBranch: a value its fileSettings.settings names is refused here, so propose a change to that file instead, and fileSettings.pending is a change to it that applies only after the captain's Apply in Settings.",
     toRequest: (v) => [v.repoId, v.changes],
     readValue: (c) => ({ projects: projectSettingsRead(c as RepoView[]) }),
     done: (v) => (v.description as string | undefined) ?? repoPolicyOutcome(v.repo as RepoView),
@@ -288,7 +288,7 @@ const actionLines = {
       commit: commitSchema,
     }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "A change to a repository's .infinitary/settings.json that the captain did not merge applies only after their Apply in Settings.",
+    line: "A change to a repository's .heygm/settings.json that the captain did not merge applies only after their Apply in Settings.",
     toRequest: (v) => [v.repoId, v.commit],
     readValue: (c) => ({
       projects: (c as RepoView[]).flatMap(({ id, name, fileSettings }) =>
@@ -297,7 +297,7 @@ const actionLines = {
     }),
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) =>
-      `Applied the change to ${(v.repo as RepoView).name}'s .infinitary/settings.json. ${repoPolicyOutcome(v.repo as RepoView)}`,
+      `Applied the change to ${(v.repo as RepoView).name}'s .heygm/settings.json. ${repoPolicyOutcome(v.repo as RepoView)}`,
   },
   // Repositories join another project with their tasks, keys kept (INF-5005,
   // docs/fleet.md "Moving a repository to another project"): asked, through
@@ -443,7 +443,7 @@ const actionLines = {
           title: name ? `Add your ${name} by a command` : `Add a ${COMPUTER.one} by a command`,
           paragraphs: [
             `Make the command here, then run it once in Terminal on ${name ? `your ${name}` : `that ${COMPUTER.one}`}.`,
-            "It works once, for ten minutes, or thirty when it downloads Infinitary there. Only your click can make it, so I never see it.",
+            "It works once, for ten minutes, or thirty when it downloads HeyGM there. Only your click can make it, so I never see it.",
           ],
           label: "Make the command",
           decline: "Not now",
@@ -454,7 +454,7 @@ const actionLines = {
         title: name ? `Connect your ${name}` : `Connect a ${COMPUTER.one}`,
         paragraphs: [
           `Your first mate stays on ${HERE.this}. ${name ? `Your ${name}` : `Your other ${COMPUTER.one}`} will show it and can run work for it.`,
-          `Make a link here, then paste it into Infinitary on ${name ? `your ${name}` : `your other ${COMPUTER.one}`}.`,
+          `Make a link here, then paste it into HeyGM on ${name ? `your ${name}` : `your other ${COMPUTER.one}`}.`,
           "It works once, for ten minutes. Only your click can make it, so I never see it.",
         ],
         label: "Make a link",
@@ -565,7 +565,7 @@ const actionLines = {
     change: null,
     current: "inf:devices:list",
     value: z.strictObject({ deviceId: z.string().min(1) }),
-    line: `Update Infinitary on a computer that runs work when the captain asks: app_change offers them one card whose button brings it to ${HERE.this}'s version - over Remote Login for a ${COMPUTER.one} added by its address, where an Ubuntu install may ask the password of its account there; over the network for any other, except a joined Linux ${COMPUTER.one} that keeps no copy of its own or is too old to say whether it does: one that keeps a copy is still updated over the network, one running Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04 has that package updated over Remote Login, which may ask the password of its account there, and any other is updated there - or, for one too old to update from here, makes the command to run there once. Its running work stops for a moment and goes on after. When this computer runs Infinitary from its code, otherVersion names a source commit instead: that card has a Mac get this computer's committed code, build it and start from it, asks once for each computer and then matches it by itself, keeps that computer's running work paused through the whole download, install and build, which takes minutes, and refuses a computer that is not a Mac. A computer in reach on another version says so as otherVersion in app_state; the app updates an older one by itself as it connects, except a joined Linux ${COMPUTER.one} that keeps no copy of its own or is too old to say, and raises the same card itself when it does not, so offering it then finds that card standing. Name it by its id from app_state.`,
+    line: `Update HeyGM on a computer that runs work when the captain asks: app_change offers them one card whose button brings it to ${HERE.this}'s version - over Remote Login for a ${COMPUTER.one} added by its address, where an Ubuntu install may ask the password of its account there; over the network for any other, except a joined Linux ${COMPUTER.one} that keeps no copy of its own or is too old to say whether it does: one that keeps a copy is still updated over the network, one running HeyGM's Ubuntu package on Ubuntu 24.04 or 26.04 has that package updated over Remote Login, which may ask the password of its account there, and any other is updated there - or, for one too old to update from here, makes the command to run there once. Its running work stops for a moment and goes on after. When this computer runs HeyGM from its code, otherVersion names a source commit instead: that card has a Mac get this computer's committed code, build it and start from it, asks once for each computer and then matches it by itself, keeps that computer's running work paused through the whole download, install and build, which takes minutes, and refuses a computer that is not a Mac. A computer in reach on another version says so as otherVersion in app_state; the app updates an older one by itself as it connects, except a joined Linux ${COMPUTER.one} that keeps no copy of its own or is too old to say, and raises the same card itself when it does not, so offering it then finds that card standing. Name it by its id from app_state.`,
     toRequest: () => [],
     readValue: (c) => ({
       devices: (c as DeviceView[]).map(
@@ -581,7 +581,7 @@ const actionLines = {
         }),
       ),
     }),
-    done: () => "offered to update Infinitary on a computer",
+    done: () => "offered to update HeyGM on a computer",
     offer: (v, c) => {
       const device = (c as DeviceView[]).find((candidate) => candidate.id === v.deviceId);
       if (!device) throw new Error("No device with that id is on the list. Look with app_state.");
@@ -595,7 +595,7 @@ const actionLines = {
         );
       if (installedThere(device, device.otherVersion)) throw new Error(installItThereWords(label));
       const cardId = `app-device-update-${cardSlug(device.id)}`;
-      const title = `Update Infinitary on ${label}`;
+      const title = `Update HeyGM on ${label}`;
       const stops = "Its running work stops for a moment and goes on after.";
       // This computer's code, which the captain's yes lets that computer build and run from
       // now on: said as the card the app raises for it says it (docs/devices.md, "Matching the home's build").
@@ -625,7 +625,7 @@ const actionLines = {
               ? [remoteLoginWords.updateLocalCopyOffer()]
               : device.system === "linux" && route
                 ? [
-                    `I copy ${HERE.this}'s Infinitary there over Remote Login, with your own SSH key, and start it again.`,
+                    `I copy ${HERE.this}'s HeyGM there over Remote Login, with your own SSH key, and start it again.`,
                     route,
                   ]
                 : [remoteLoginWords.updateDownloadOffer()],
@@ -637,7 +637,7 @@ const actionLines = {
         };
       if (!other) {
         if (device.inReach)
-          throw new Error(`${label} already runs ${HERE.this}'s version of Infinitary.`);
+          throw new Error(`${label} already runs ${HERE.this}'s version of HeyGM.`);
         throw new Error(
           `${label} is out of reach, so ${HERE.this} cannot tell its version or update it now. Ask again once it is back.`,
         );
@@ -648,7 +648,7 @@ const actionLines = {
           cardId,
           title,
           paragraphs: [
-            "Its version of Infinitary is too old to update from here, so it needs a new command.",
+            "Its version of HeyGM is too old to update from here, so it needs a new command.",
             hereAsUser
               ? `Make the command here, then run it once in Terminal as ${userDisplayName(device.user as string)}.`
               : `Make the command here, then run it once in Terminal on ${label}.`,
@@ -663,11 +663,11 @@ const actionLines = {
         ...offerParts([
           [
             hereAsUser
-              ? `I start it again on ${HERE.this}'s own Infinitary.`
+              ? `I start it again on ${HERE.this}'s own HeyGM.`
               : (route ??
                 (other.downloads
                   ? remoteLoginWords.updateConnectionDownloadOffer()
-                  : `I send ${HERE.this}'s Infinitary to it over your network, and it starts again.`)),
+                  : `I send ${HERE.this}'s HeyGM to it over your network, and it starts again.`)),
           ],
           [stops],
         ]),
@@ -821,7 +821,7 @@ const actionLines = {
     change: "inf:settings:appearance:set",
     current: "inf:settings:appearance:get",
     value: z.strictObject({ slot: z.enum(FONT_SLOTS), font: fontFamilySchema.nullable() }),
-    line: "Set the font of one place when asked: app (the window's words), reading (what the crew writes on cards) or code. font is a family installed on the captain's computer by its exact name, system-ui (ui-monospace for code) for the computer's own font, or null for Infinitary's own. Reading follows the app font while it is null. Settings → Appearance lists the installed fonts.",
+    line: "Set the font of one place when asked: app (the window's words), reading (what the crew writes on cards) or code. font is a family installed on the captain's computer by its exact name, system-ui (ui-monospace for code) for the computer's own font, or null for HeyGM's own. Reading follows the app font while it is null. Settings → Appearance lists the installed fonts.",
     toRequest: (v, c) => {
       const slot = v.slot as FontSlot;
       const font = v.font as string | null;
@@ -836,13 +836,13 @@ const actionLines = {
       const fonts = (v.fonts ?? {}) as FontChoices;
       const chosen = FONT_SLOTS.filter((slot) => fonts[slot]);
       return chosen.length === 0
-        ? "set every font to Infinitary's own"
+        ? "set every font to HeyGM's own"
         : `set the fonts: ${chosen.map((slot) => `${slot} ${fonts[slot]}`).join(", ")}`;
     },
     settled: (from, to) => {
       const was = (from.fonts ?? {}) as FontChoices;
       const now = (to.fonts ?? {}) as FontChoices;
-      const named = (font: string | undefined) => font ?? "Infinitary's own";
+      const named = (font: string | undefined) => font ?? "HeyGM's own";
       const moved = FONT_SLOTS.filter((slot) => was[slot] !== now[slot]);
       return moved.length === 0
         ? "kept the fonts"
@@ -1249,7 +1249,7 @@ const actionLines = {
       .refine((v) => (v.pins === undefined) !== (v.restore === undefined), {
         message: "model-pins takes pins, or restore alone",
       }),
-    line: "Replace the ordered model pins that Infinitary tries first. restore true puts back the saved pins (dormant) after the current ones, as Settings → Intelligence's Restore does.",
+    line: "Replace the ordered model pins that HeyGM tries first. restore true puts back the saved pins (dormant) after the current ones, as Settings → Intelligence's Restore does.",
     toRequest: (v, c) => {
       const routing = c as RoutingSettings;
       if (v.restore !== true) return [{ ...routing, pins: v.pins }];

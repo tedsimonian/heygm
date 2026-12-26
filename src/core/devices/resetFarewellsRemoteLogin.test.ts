@@ -45,18 +45,18 @@ describe.runIf(SSH_SERVER_AVAILABLE)("a reset's computer reached over Remote Log
   it("is tried again while out of reach, and once back, what the old first mate set up there is removed with its key and the host key the captain checked", async () => {
     const sshd = await startSshServer();
     stops.push(() => sshd.stop());
-    const theirHome = scratchDir("infinitary-reset-ssh-user-");
+    const theirHome = scratchDir("heygm-reset-ssh-user-");
     const them = {
       HOME: theirHome,
-      INFINITARY_HELPER_DATA_DIR: join(theirHome, "work"),
-      INFINITARY_DEVICE_NAME: "Mac mini",
+      HEYGM_HELPER_DATA_DIR: join(theirHome, "work"),
+      HEYGM_DEVICE_NAME: "Mac mini",
     };
     const reach = sshd.ssh({ remote: them });
 
     // The old first mate adds the Mac mini by its address over Remote Login.
     const port = await claimedPort();
     const pairing = new DevicePairing({
-      dir: join(scratchDir("infinitary-reset-ssh-home-"), "devices"),
+      dir: join(scratchDir("heygm-reset-ssh-home-"), "devices"),
       onProblem: () => {},
       interfaces: () => ({}),
       port,
@@ -70,7 +70,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("a reset's computer reached over Remote Log
     });
     const work = new WorkDevices();
     work.attach(connection);
-    const record = join(scratchDir("infinitary-reset-ssh-record-"), "started");
+    const record = join(scratchDir("heygm-reset-ssh-record-"), "started");
     const controlBase = socketScratchDir("fm-r-");
     const connections = new SshConnections({
       pairing,
@@ -105,7 +105,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("a reset's computer reached over Remote Log
     if ("asks" in added) throw new Error(remoteLoginWords.leaveQuestion(added)[0]);
 
     // Reset while it is out of reach: the old first mate is gone.
-    const dataDir = join(scratchDir("infinitary-reset-ssh-"), "Infinitary");
+    const dataDir = join(scratchDir("heygm-reset-ssh-"), "HeyGM");
     mkdirSync(dataDir);
     new ResetFarewells({ dataDir, said: () => {} }).add(
       pairing.resetRemoval([added.id], Date.now()),

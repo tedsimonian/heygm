@@ -18,7 +18,7 @@ type Workflow = {
 };
 
 describe("the size warning check (INF-4496)", () => {
-  const workflow = loadYamlFile(`.github/workflows/${FILE}`) as Workflow;
+  const workflow = loadYamlFile(`.github/upstream-workflows/${FILE}`) as Workflow;
 
   it("runs only on pushes to main and by hand", () => {
     expect(Object.keys(workflow.on).toSorted()).toEqual(["push", "workflow_dispatch"]);
@@ -46,11 +46,11 @@ describe("the size warning check (INF-4496)", () => {
   });
 
   it("is read by no other workflow, so a red run holds no merge or release", () => {
-    const readers = readdirSync(`${root}.github/workflows`)
+    const readers = readdirSync(`${root}.github/upstream-workflows`)
       .filter((file) => file.endsWith(".yml") && file !== FILE)
       .filter((file) =>
         /size-warning|file-sizes\.ts --warn/.test(
-          readFileSync(`${root}.github/workflows/${file}`, "utf8"),
+          readFileSync(`${root}.github/upstream-workflows/${file}`, "utf8"),
         ),
       );
     expect(readers).toEqual([]);

@@ -56,8 +56,8 @@ export function thisComputerSize(): ComputerSize {
 
 /**
  * The size a development or end-to-end run stands in for this computer's
- * with INFINITARY_COMPUTER_SIZE (`<GB>gb/<processors>`, such as `16gb/8`),
- * as INFINITARY_MEMORY_PRESSURE stands in its memory pressure: the computer
+ * with HEYGM_COMPUTER_SIZE (`<GB>gb/<processors>`, such as `16gb/8`),
+ * as HEYGM_MEMORY_PRESSURE stands in its memory pressure: the computer
  * running a test is not the one the test describes, and a small runner would
  * otherwise run fewer browsers than a journey opens. A packaged build always
  * reads the computer.

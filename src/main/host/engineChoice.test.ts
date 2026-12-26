@@ -69,7 +69,7 @@ describe("which engine a task browser opens in", () => {
 
   it("does not try either installed browser in ordinary journeys", async () => {
     const { open, tried } = openWith();
-    expect((await open({ INFINITARY_TASK_BROWSER_ENGINE: "built-in" })).engine).toEqual({
+    expect((await open({ HEYGM_TASK_BROWSER_ENGINE: "built-in" })).engine).toEqual({
       kind: "built-in",
     });
     expect(tried).toEqual(["built-in"]);
@@ -77,9 +77,7 @@ describe("which engine a task browser opens in", () => {
 
   it("does not substitute Edge in an explicit Chrome trial", async () => {
     const { open, tried } = openWith("not-installed");
-    expect((await open({ INFINITARY_TASK_BROWSER_ENGINE: "chrome" })).engine?.kind).toBe(
-      "built-in",
-    );
+    expect((await open({ HEYGM_TASK_BROWSER_ENGINE: "chrome" })).engine?.kind).toBe("built-in");
     expect(tried).toEqual(["chrome", "built-in"]);
   });
 
@@ -120,7 +118,7 @@ describe("under the managed key no outcome lands on the built-in engine", () => 
           for (const installedOnly of [true, false]) {
             const tried: string[] = [];
             const outcome = { chrome, edge };
-            const env: NodeJS.ProcessEnv = order ? { INFINITARY_TASK_BROWSER_ENGINE: order } : {};
+            const env: NodeJS.ProcessEnv = order ? { HEYGM_TASK_BROWSER_ENGINE: order } : {};
             const kinds = installedEngineOrder(env);
             const result = await openInEngine(
               { ...input, ...(installedOnly ? { installedOnly: true as const } : {}) },

@@ -21,7 +21,7 @@ Khi thuyền phó của bạn sống trên một máy Mac, dòng bên dưới da
 Trên máy tính điều khiển thuyền phó, dòng này nêu tên máy Mac đó, chẳng hạn “Lưu trên Mac mini, nơi thuyền phó của bạn ở. Thủy thủ đoàn dùng chúng nhưng không bao giờ thấy nội dung.”
 Trên Linux và Windows, dòng này cho biết thủy thủ đoàn của bạn chỉ dùng chúng khi bạn duyệt, nhưng bất kỳ chương trình nào bạn chạy cũng có thể truy cập chúng khi kho bí mật của hệ thống đang mở khóa.
 
-Trên máy Linux không có màn hình hoặc sau khi khởi động với chuỗi khóa bị khóa, Infinitary dùng TPM của máy nếu có thể ngay khi bạn mở chuỗi khóa.
+Trên máy Linux không có màn hình hoặc sau khi khởi động với chuỗi khóa bị khóa, HeyGM dùng TPM của máy nếu có thể ngay khi bạn mở chuỗi khóa.
 Máy tính dùng TPM mà không có kho bí mật sẽ không giữ bản sao trong chuỗi khóa.
 TPM mở Bí mật khi khởi động.
 Từ lúc đó, các chương trình chạy bằng tài khoản của bạn có thể đọc chúng.
@@ -55,15 +55,15 @@ Quên sẽ xóa bí mật khỏi máy tính nơi thuyền phó của bạn đang
 ### Khi một thủy thủ cần một bí mật bạn chưa giữ {#when-a-crewmate-needs-one-you-have-not-kept}
 
 Một thủy thủ cần một bí mật bạn chưa giữ sẽ hỏi nó theo tên, không bao giờ hỏi giá trị.
-Khi đó Infinitary tự đưa ra một thẻ, chẳng hạn “Thêm Triển khai trang web vào Bí mật?”, kèm lý do của thủy thủ bằng lời của chính nó.
+Khi đó HeyGM tự đưa ra một thẻ, chẳng hạn “Thêm Triển khai trang web vào Bí mật?”, kèm lý do của thủy thủ bằng lời của chính nó.
 Khi bạn phải tự tạo hoặc tự tìm bí mật, thẻ còn hiển thị **Cách lấy**: các bước, tên hoặc nơi mà thủy thủ đã nêu cho trường hợp này, cùng một dòng cho biết ai đã viết chúng.
 Hãy kiểm tra từng địa chỉ thẻ hiển thị trước khi đăng nhập ở đó.
 
-Nhập hoặc dán từng giá trị vào ô ẩn mà Infinitary vẽ trên thẻ, rồi chọn **Lưu bí mật**.
+Nhập hoặc dán từng giá trị vào ô ẩn mà HeyGM vẽ trên thẻ, rồi chọn **Lưu bí mật**.
 **Không lưu** sẽ không lưu gì cả.
 Thủy thủ nhận được tên của bí mật, không bao giờ nhận được giá trị, và mỗi lần dùng vẫn sẽ hỏi bạn.
 
-Chỉ nhập bí mật vào ô do Infinitary vẽ, không bao giờ nhập vào ô trả lời của một thẻ hay ô tin nhắn của bạn.
+Chỉ nhập bí mật vào ô do HeyGM vẽ, không bao giờ nhập vào ô trả lời của một thẻ hay ô tin nhắn của bạn.
 
 ## Sao chép một giá trị {#copy-a-value}
 
@@ -76,8 +76,8 @@ Trên Mac và trên Windows, giá trị không được chuyển sang các thi�
 Trên Linux, một công cụ lưu lịch sử bộ nhớ tạm vẫn có thể giữ nó, và hàng của bí mật sẽ cho biết điều đó.
 
 Sau đó hàng ghi “Đã sao chép. Giá trị sẽ rời khỏi bộ nhớ tạm lúc” kèm một thời điểm, 90 giây sau khi sao chép.
-Infinitary xóa giá trị vào lúc đó, hoặc khi bạn chọn **Xóa ngay**, hoặc khi bạn thoát Infinitary.
-Nếu từ đó bạn đã sao chép thứ khác, Infinitary để yên bộ nhớ tạm của bạn.
+HeyGM xóa giá trị vào lúc đó, hoặc khi bạn chọn **Xóa ngay**, hoặc khi bạn thoát HeyGM.
+Nếu từ đó bạn đã sao chép thứ khác, HeyGM để yên bộ nhớ tạm của bạn.
 
 Tại máy tính của thuyền phó, hàng của bí mật và [Lịch sử dùng](#use-history-and-backups) ghi **Bạn đã sao chép**. Với máy Mac hoặc PC Windows đã liên kết, lịch sử ghi thời điểm và tên máy đã cho phép, chứ không cho biết giá trị đã đến bộ nhớ tạm hay chưa.
 Nơi máy tính của bạn không thể xác nhận đó là bạn, nút này bị tắt và hàng cho biết lý do.
@@ -87,24 +87,24 @@ Nếu bạn nhờ nó lấy một giá trị, nó sẽ mang đến cho bạn m�
 
 ## Cho phép một lần dùng {#allow-a-use}
 
-Khi một thủy thủ muốn dùng một bí mật, Infinitary đưa ra một thẻ, chẳng hạn “Cấp khóa App Store Connect cho python3?”, với tác vụ đã yêu cầu ở phía trên tiêu đề.
+Khi một thủy thủ muốn dùng một bí mật, HeyGM đưa ra một thẻ, chẳng hạn “Cấp khóa App Store Connect cho python3?”, với tác vụ đã yêu cầu ở phía trên tiêu đề.
 Thẻ cho biết chính xác cái gì sẽ nhận được bí mật:
 
 - **Bí mật**: từng bí mật, và tên mà chương trình nhận nó.
 - **Chạy**: lệnh chính xác.
 - **Lý do của thủy thủ**: lý do của thủy thủ, bằng lời của chính nó.
 
-**Mọi thứ đã được kiểm tra** liệt kê những gì Infinitary đã kiểm tra về chương trình, và những gì nó không thể kiểm tra.
+**Mọi thứ đã được kiểm tra** liệt kê những gì HeyGM đã kiểm tra về chương trình, và những gì nó không thể kiểm tra.
 Sau đó hãy chọn:
 
 - **Chỉ lần này** chỉ cấp bí mật cho lần chạy này.
 - **Cho phép trong tác vụ này** cấp bí mật cho lần chạy này, và cho phép mọi chương trình trong tác vụ đó dùng lại cùng các bí mật cho đến khi tác vụ đóng, với bất kỳ đối số hay tập lệnh nào.
-  Quyền này vẫn giữ nguyên khi Infinitary khởi động lại, và kéo dài cho đến khi tác vụ đóng, bạn thay thế bí mật, hoặc bạn nhấn **Kết thúc quyền truy cập** trên hàng của bí mật trong Cài đặt → Bí mật.
+  Quyền này vẫn giữ nguyên khi HeyGM khởi động lại, và kéo dài cho đến khi tác vụ đóng, bạn thay thế bí mật, hoặc bạn nhấn **Kết thúc quyền truy cập** trên hàng của bí mật trong Cài đặt → Bí mật.
   Lựa chọn này chỉ có cho tác vụ của một thủy thủ, và không bao giờ có với một bí mật được đặt để hỏi mỗi lần.
   Bạn cũng có thể chọn nó trên một điện thoại, máy Mac hoặc PC Windows duyệt việc dùng bí mật, để một loạt lần chạy trong một tác vụ chỉ hỏi bạn một lần.
   Khi chương trình chạy trên một máy tính khác đang chạy công việc, quyền này chỉ áp dụng cho các lần chạy của tác vụ đó trên máy tính đó, và dòng bên cạnh nút ghi tên máy tính.
 - **Luôn cho phép** cấp bí mật cho lần chạy này và đặt mọi bí mật trên thẻ thành [Luôn cho phép](#always-allowed): mọi chương trình, mọi tác vụ, mọi máy tính của bạn, cho đến khi bạn tắt trong Cài đặt.
-  Nút này chỉ có trong Infinitary trên máy tính nơi thuyền phó của bạn ở.
+  Nút này chỉ có trong HeyGM trên máy tính nơi thuyền phó của bạn ở.
 - **Để sau** từ chối, và lần chạy tiếp theo sẽ hỏi lại.
 
 Một dòng phía trên các nút cho biết mỗi nút có phạm vi đến đâu.
@@ -116,9 +116,9 @@ Khi lý do của thủy thủ nêu một bài thử, như thử một cuộc g�
 Việc cho phép không bao giờ duyệt điều gì khác, như triển khai hay gửi đi một thứ gì đó.
 Thủy thủ được báo khi chương trình của nó bắt đầu, để nó tiếp tục công việc, và được báo lần chạy có hoàn tất hay không, không bao giờ được biết chương trình đã in ra gì.
 Một yêu cầu chờ bạn chừng nào tác vụ của nó còn mở, nên bạn có thể trả lời sau nhiều giờ.
-Nếu trong lúc đó có bất cứ thứ gì nó sẽ dùng đã thay đổi, chẳng hạn chương trình hay bí mật, Infinitary không chạy gì cả và thủy thủ sẽ hỏi lại.
+Nếu trong lúc đó có bất cứ thứ gì nó sẽ dùng đã thay đổi, chẳng hạn chương trình hay bí mật, HeyGM không chạy gì cả và thủy thủ sẽ hỏi lại.
 Một thủy thủ hỏi lại cùng một chương trình với cùng các bí mật sẽ cập nhật lần chạy đang chờ của nó thay vì thêm lần chạy mới.
-Nếu Infinitary đóng trong khi một yêu cầu đang chờ hoặc chương trình của nó đang chạy, thủy thủ sẽ được báo kết quả khi Infinitary mở lại.
+Nếu HeyGM đóng trong khi một yêu cầu đang chờ hoặc chương trình của nó đang chạy, thủy thủ sẽ được báo kết quả khi HeyGM mở lại.
 
 Trong khi một yêu cầu đang chờ, Cài đặt → Bí mật hiển thị nó ở trên cùng, với **Xem yêu cầu** để mở thẻ của nó.
 
@@ -130,14 +130,14 @@ Một lần xác nhận cho phép mọi lần chạy được đánh dấu, mỗ
 **Cho phép trong từng tác vụ** và **Luôn cho phép** chỉ xuất hiện khi mọi lần chạy trên thẻ đều có thể nhận chúng.
 **Luôn cho phép** đặt mọi bí mật mà các lần chạy được đánh dấu nêu tên thành Luôn cho phép.
 Một lần chạy xin trong lúc thẻ đang hiện sẽ được thêm vào thẻ, và bấm vào thẻ như nó trước đó sẽ không làm gì cả, nên hãy đọc lại rồi chọn.
-Một yêu cầu Infinitary tự đưa ra cho chính nó, không phải cho một thủy thủ, vẫn có thẻ riêng.
+Một yêu cầu HeyGM tự đưa ra cho chính nó, không phải cho một thủy thủ, vẫn có thẻ riêng.
 Một điện thoại, máy Mac hoặc PC Windows duyệt thay cho máy tính nơi thuyền phó của bạn sống cho phép mọi lần chạy được đánh dấu chỉ với một lần bấm và một lần xác nhận ở đó, chẳng hạn Face ID, Touch ID hoặc Windows Hello, cho lần này hoặc cho từng tác vụ.
-Thiết bị có Infinitary cũ hơn cho phép một lần chạy được đánh dấu mỗi lần bấm.
+Thiết bị có HeyGM cũ hơn cho phép một lần chạy được đánh dấu mỗi lần bấm.
 
 ### Khi một kết nối cần bí mật {#when-a-connection-needs-one}
 
 Một máy chủ MCP chạy chương trình có thể cần một khóa bạn đã giữ trong Bí mật.
-Hãy nhờ thuyền phó cấp khóa đó: Infinitary hiện một thẻ nêu bí mật, kết nối, chương trình của nó và biến mà khóa được đưa vào.
+Hãy nhờ thuyền phó cấp khóa đó: HeyGM hiện một thẻ nêu bí mật, kết nối, chương trình của nó và biến mà khóa được đưa vào.
 **Cho phép** yêu cầu bạn xác nhận một lần, rồi kết nối nhận khóa mỗi lần khởi chạy, không hỏi thêm.
 Những gì bạn đã đặt Luôn cho phép ở đó vẫn giữ nguyên, và bạn có thể thêm máy chủ mới bằng cùng một lần nhấn.
 Nếu chương trình không khởi chạy được với khóa đó, không có gì thay đổi.
@@ -146,7 +146,7 @@ Kết nối giữ bản sao riêng: **Thay thế** cũng cập nhật bản sao 
 ## Quyết định đã lưu {#saved-decisions}
 
 Mở **Quyền truy cập, lịch sử & khôi phục** bên dưới danh sách bí mật, rồi **Quyết định đã lưu**.
-Mỗi quyết định bạn đã lưu bằng **Luôn cho phép** trong một phiên bản Infinitary cũ hơn được liệt kê thành một câu, và vẫn chỉ áp dụng cho đúng lần chạy đó.
+Mỗi quyết định bạn đã lưu bằng **Luôn cho phép** trong một phiên bản HeyGM cũ hơn được liệt kê thành một câu, và vẫn chỉ áp dụng cho đúng lần chạy đó.
 **Luôn cho phép** không còn lưu quyết định mới: nó đặt các bí mật thành [Luôn cho phép](#always-allowed).
 Tại đây bạn có thể **Gỡ bỏ** một quyết định: máy tính của bạn yêu cầu bạn xác nhận, và thủy thủ đoàn sẽ hỏi lại bạn trước lần dùng tiếp theo.
 
@@ -167,14 +167,14 @@ Luôn cho phép là sự đồng ý của bạn để thủy thủ đoàn dùng 
 **Lịch sử dùng** đánh dấu mỗi lần dùng như vậy là “Được cho phép theo cài đặt của bạn”.
 **Sao chép giá trị** vẫn yêu cầu xác nhận mỗi lần.
 Thay thế bí mật giữ nguyên cài đặt, còn quên bí mật thì bỏ cài đặt.
-Tổ chức của bạn có thể tắt Luôn cho phép; khi đó mọi bí mật lại hỏi, và cài đặt quay lại khi chính sách được gỡ ([Quản lý Infinitary trong tổ chức của bạn](/vi/manage-in-your-organization/)).
+Tổ chức của bạn có thể tắt Luôn cho phép; khi đó mọi bí mật lại hỏi, và cài đặt quay lại khi chính sách được gỡ ([Quản lý HeyGM trong tổ chức của bạn](/vi/manage-in-your-organization/)).
 
 ## Duyệt từ điện thoại của bạn {#approve-from-your-phone}
 
 Bạn có thể cho phép một lần dùng từ iPhone hoặc iPad khi bạn không ở cạnh máy tính.
 
 1. Trong Cài đặt → **Thiết bị**, bật **Duyệt việc dùng bí mật** trên hàng của điện thoại.
-2. Mở Infinitary trên điện thoại, điện thoại sẽ hiển thị mã của nó.
+2. Mở HeyGM trên điện thoại, điện thoại sẽ hiển thị mã của nó.
 3. Chọn **So sánh mã**, và kiểm tra rằng mã trên thẻ ở máy tính của bạn khớp với mã trong Cài đặt của điện thoại → **Điện thoại này** → **Quyền duyệt Bí mật**.
 4. Chọn **Xác nhận và cho phép** trên máy tính của bạn, máy tính sẽ yêu cầu bạn xác nhận.
 
@@ -196,17 +196,17 @@ Nếu bạn giữ bí mật trong một công cụ khác, chẳng hạn Automic 
 3. Thủy thủ đưa ra một thẻ, chẳng hạn “Đưa 3 bí mật từ Automic Vault vào?”, nêu lệnh nó chạy hoặc tệp nó đọc, và lý do.
 4. Đánh dấu từng bí mật muốn giữ, rồi chọn **Đưa vào Bí mật**, hoặc **Không đưa vào**.
 
-Infinitary tự chạy lệnh hoặc tự đọc tệp, và chỉ giữ những gì bạn đánh dấu.
+HeyGM tự chạy lệnh hoặc tự đọc tệp, và chỉ giữ những gì bạn đánh dấu.
 Với một tệp như tệp .env, **Đọc tệp** trước hết liệt kê các tên mà tệp chứa.
 Thủy thủ nhận được các tên, không bao giờ nhận được giá trị, và bản trong công cụ kia vẫn giữ nguyên.
-Bạn có thể chọn chúng trong cửa sổ Infinitary trên máy tính nơi thuyền phó của bạn đang ở, hoặc trên thẻ ở iPhone hay iPad của bạn.
+Bạn có thể chọn chúng trong cửa sổ HeyGM trên máy tính nơi thuyền phó của bạn đang ở, hoặc trên thẻ ở iPhone hay iPad của bạn.
 Khi lệnh cần một khóa mà Bí mật đang giữ, chẳng hạn khóa mở kho của bạn, **Đưa vào Bí mật** sẽ yêu cầu bạn xác nhận tại nơi bạn chọn nó, như một lần Cho phép: điện thoại, máy Mac hoặc PC Windows cần bật **Duyệt việc dùng bí mật** trước.
 
 Khi công cụ nằm trên một máy tính khác của bạn có chạy công việc, hãy nêu tên máy tính đó trong yêu cầu, và một thủy thủ làm việc ở đó sẽ lấy bí mật từ máy đó.
 Thẻ vẫn xuất hiện trên máy tính nơi thuyền phó của bạn đang ở, với một dòng **Trên máy tính** nêu tên máy tính chạy lệnh.
 Khi bạn chọn **Đưa vào Bí mật**, máy tính đó chạy lệnh và chỉ gửi những bí mật bạn đã đánh dấu, một lần, qua kết nối giữa các máy tính của bạn.
 **Đọc tệp** gửi mọi giá trị trong tệp một lần, để thẻ có thể liệt kê tên của chúng, và Bí mật vẫn chỉ giữ những gì bạn đánh dấu.
-Khi lệnh đó cần một khóa mà Bí mật đang giữ, bạn xác nhận theo cùng cách đó, và Infinitary gửi khóa đến máy tính đó chỉ cho đúng một lần chạy ấy.
+Khi lệnh đó cần một khóa mà Bí mật đang giữ, bạn xác nhận theo cùng cách đó, và HeyGM gửi khóa đến máy tính đó chỉ cho đúng một lần chạy ấy.
 
 ## Chuyển khóa từ một trang web {#move-a-key-from-a-website}
 
@@ -216,18 +216,18 @@ Thủy thủ có thể đưa ra một thẻ chuyển khóa vào Bí mật, nên 
 1. Đọc thẻ: thẻ nêu trang web, trang, những chữ bên cạnh khóa, tên để giữ và lý do.
 2. Chọn **Đưa vào Bí mật**, hoặc **Không đưa vào**.
 
-Khi bạn chọn, Infinitary đọc lại khóa từ trang và không giữ gì nếu trang đã thay đổi.
+Khi bạn chọn, HeyGM đọc lại khóa từ trang và không giữ gì nếu trang đã thay đổi.
 Thủy thủ nhận được tên của khóa, không bao giờ nhận được khóa.
 Chữ được gõ vào trang, chẳng hạn số thẻ, mã hoặc mật khẩu, không bao giờ được chuyển theo cách này.
 Khi trang web chỉ đưa khóa qua nút Sao chép riêng của nó hoặc trong một ô nhập chữ, thủy thủ sẽ nhờ bạn trên một thẻ dán khóa vào Bí mật.
 
 ## Khóa cho các tích hợp của bạn {#keys-for-your-integrations}
 
-Khi bạn đăng nhập vào Google, GitHub, GitLab, Bitbucket hoặc vào một máy chủ MCP, hoặc thêm một máy chủ MCP kèm khóa, trong Cài đặt → **Tích hợp**, Infinitary giữ các khóa đó trong Bí mật.
+Khi bạn đăng nhập vào Google, GitHub, GitLab, Bitbucket hoặc vào một máy chủ MCP, hoặc thêm một máy chủ MCP kèm khóa, trong Cài đặt → **Tích hợp**, HeyGM giữ các khóa đó trong Bí mật.
 Nó cũng giữ bí mật của ứng dụng khách Google mà bạn thiết lập ở đó.
 Bí mật liệt kê chúng với **Quản lý trong Tích hợp** thay cho Thay thế và Quên.
 Khóa của một máy chủ còn có **Sao chép giá trị**; mục của một lần đăng nhập thì không.
-Infinitary dùng chúng mà không hỏi, vì việc đăng nhập, hoặc việc thêm máy chủ kèm khóa của nó, chính là sự đồng ý của bạn.
+HeyGM dùng chúng mà không hỏi, vì việc đăng nhập, hoặc việc thêm máy chủ kèm khóa của nó, chính là sự đồng ý của bạn.
 Thủy thủ đoàn của bạn không thể nhìn thấy hay xin dùng chúng.
 Hãy đăng xuất, hoặc gỡ bỏ máy chủ, trong Tích hợp để quên chúng.
 Xem [Tích hợp](/vi/integrations/).
@@ -235,7 +235,7 @@ Xem [Tích hợp](/vi/integrations/).
 ## Lịch sử dùng và bản sao lưu {#use-history-and-backups}
 
 **Lịch sử dùng** liệt kê từng lần dùng: những bí mật nào, lý do, chương trình, cách nó được cho phép và kết thúc ra sao, không bao giờ có giá trị.
-Khi một lần chạy của thủy thủ thất bại vì một lý do Infinitary nhận ra được, chẳng hạn một tệp cần có mà bản sao đã bỏ ra ngoài, dòng đó cũng ghi lý do ấy, không bao giờ ghi đầu ra của lần chạy.
+Khi một lần chạy của thủy thủ thất bại vì một lý do HeyGM nhận ra được, chẳng hạn một tệp cần có mà bản sao đã bỏ ra ngoài, dòng đó cũng ghi lý do ấy, không bao giờ ghi đầu ra của lần chạy.
 Những lần ứng dụng tự dùng một khóa hoặc lần đăng nhập bạn đã đưa cho nó, như **Tìm kiếm trên web** hay mô hình quyết định, hiện mười lần mới nhất từng lần một và đếm các lần cũ hơn trên một dòng mỗi ngày, kèm cách chúng kết thúc.
 Lịch sử được giữ cho đến khi bạn xóa, với **Xuất lịch sử** và **Xóa lịch sử**.
 
@@ -251,7 +251,7 @@ Trên máy đó, Bí mật vẫn giữ các lần đăng nhập trong **Tích h�
 Một thông báo ở đầu mục Bí mật cho biết điều này, và cách thay đổi, chẳng hạn cài gói .deb, .rpm hoặc gói Arch.
 Trên máy tính Linux cài gói .deb, .rpm hoặc gói Arch mà không có màn hình nền trên chính màn hình của nó, hoặc bạn truy cập qua màn hình từ xa hay SSH, thông báo sẽ hướng dẫn thiết lập một thiết bị duyệt việc dùng bí mật thay vào đó, như mô tả bên dưới.
 Trên máy tính Windows như vậy, thông báo hướng dẫn đặt mật khẩu trong Cài đặt Windows, mục Tài khoản → Tùy chọn đăng nhập; tại đó bạn cũng có thể thiết lập Windows Hello.
-Sau mỗi lần khởi động Infinitary, thông báo xuất hiện khi bạn bấm OK trong Bảo mật Windows mà không nhập mật khẩu.
+Sau mỗi lần khởi động HeyGM, thông báo xuất hiện khi bạn bấm OK trong Bảo mật Windows mà không nhập mật khẩu.
 **Thêm bí mật** và **Chuyển từ công cụ khác** bị tắt, cũng như **Duyệt việc dùng bí mật** trong Cài đặt → **Thiết bị** trên máy tính đó, **Gỡ bỏ** trong **Quyết định đã lưu** và **Dừng duyệt**.
 Một lần dùng được một quyết định đã lưu bao gồm, hoặc có mọi bí mật đều ở Luôn cho phép, vẫn chạy.
 Nếu một điện thoại, máy Mac hoặc PC Windows đã duyệt việc dùng bí mật, mục này và từng lần dùng đang chờ đều nêu tên thiết bị đó: hãy cho phép từng lần dùng từ đó, một lần hoặc cho tác vụ của nó, và **Thêm bí mật** cùng **Chuyển từ công cụ khác** vẫn bật.
@@ -276,17 +276,17 @@ Với KWallet hoặc KeePassXC, hãy mở khóa kho ngay trên máy tính Linux.
 Thẻ biến mất khỏi mọi cửa sổ ngay khi Bí mật mở được.
 
 Nếu TPM bị thay hoặc xóa, hãy chọn **Khôi phục Bí mật** trên thẻ hoặc trong Cài đặt → Bí mật rồi nhập mật khẩu GNOME Keyring.
-Infinitary khóa chuỗi khóa để kiểm tra mật khẩu của bạn.
+HeyGM khóa chuỗi khóa để kiểm tra mật khẩu của bạn.
 Nếu mật khẩu sai, chuỗi khóa vẫn bị khóa.
 Khi khôi phục, các giá trị được giữ lại nhưng quyền đã lưu, “Luôn cho phép” và các thiết bị phê duyệt được đặt lại.
-Nếu bạn quên mật khẩu, dùng KWallet hoặc KeePassXC hay không có bản sao dùng được, hãy khôi phục từ bản sao lưu hoặc chọn **Bắt đầu lại** trong Cài đặt → Bí mật. Máy tính phải xác nhận danh tính của bạn. Bắt đầu lại sẽ xóa các giá trị. Nếu máy tính dùng chuỗi khóa, Infinitary sẽ lưu bản sao khôi phục mới ở đó. Nếu chuỗi khóa đang bị khóa, Infinitary sẽ lưu bản sao vào lần đọc bí mật tiếp theo sau khi mở khóa.
+Nếu bạn quên mật khẩu, dùng KWallet hoặc KeePassXC hay không có bản sao dùng được, hãy khôi phục từ bản sao lưu hoặc chọn **Bắt đầu lại** trong Cài đặt → Bí mật. Máy tính phải xác nhận danh tính của bạn. Bắt đầu lại sẽ xóa các giá trị. Nếu máy tính dùng chuỗi khóa, HeyGM sẽ lưu bản sao khôi phục mới ở đó. Nếu chuỗi khóa đang bị khóa, HeyGM sẽ lưu bản sao vào lần đọc bí mật tiếp theo sau khi mở khóa.
 
 Nếu TPM vẫn mở được Bí mật nhưng chuỗi khóa chặn việc thay thế, hãy chọn **Mở khóa** rồi thử lại. Nếu TPM gặp lỗi trên máy tính chạy công việc, hãy đăng nhập lại vào dịch vụ lưu trữ mã trên máy đó.
 
 Nếu kho bí mật của máy tính đang bị khóa, Bí mật hiển thị **Kho lưu trữ đang khóa**, với **Mở khóa hoặc kiểm tra lại**.
 Các yêu cầu tiếp tục chờ cho đến khi kho mở.
 
-Nếu Bí mật không xác nhận được một lần lưu có được giữ lại hay không, nó sẽ dừng cho đến khi bạn khởi động lại Infinitary: Cài đặt nhắc bạn khởi động lại và không hiển thị **Mở khóa hoặc kiểm tra lại**, vì mở khóa không đưa nó trở lại.
+Nếu Bí mật không xác nhận được một lần lưu có được giữ lại hay không, nó sẽ dừng cho đến khi bạn khởi động lại HeyGM: Cài đặt nhắc bạn khởi động lại và không hiển thị **Mở khóa hoặc kiểm tra lại**, vì mở khóa không đưa nó trở lại.
 Sau khi khởi động lại, Bí mật chỉ giữ lần lưu đó nếu kho bí mật của bạn đã nhận nó.
 
 Trên Linux, một kho bí mật chưa có chuỗi khóa sẽ hiển thị **Không có chuỗi khóa**, với **Thiết lập chuỗi khóa**: hệ thống của bạn hỏi mật khẩu cho chuỗi khóa mới, ngay trên máy tính Linux đó; hãy chọn mật khẩu đăng nhập của bạn để chuỗi khóa tự mở mỗi khi bạn đăng nhập.
@@ -298,7 +298,7 @@ Nếu kho đó là GNOME Keyring, hãy mở **Cài đặt**, rồi **Bí mật**
 Mật khẩu được gửi đến máy tính không có màn hình một lần và không được lưu ở đâu cả.
 Với một kho bí mật khác, Bí mật cho biết chỉ màn hình của chính máy tính đó mới mở được nó.
 
-Nếu Infinitary không còn đọc được những gì nó đã giữ, Bí mật hiển thị **Cần khôi phục** và không cho phép lần dùng nào.
+Nếu HeyGM không còn đọc được những gì nó đã giữ, Bí mật hiển thị **Cần khôi phục** và không cho phép lần dùng nào.
 **Tùy chọn khôi phục** mở **Sao lưu và khôi phục**, để khôi phục từ một bản sao lưu.
 **Bắt đầu lại** xóa các bí mật bạn đã lưu, các quyết định đã lưu, việc duyệt bằng thiết bị và quyền truy cập tạm thời, và không thể hoàn tác.
 Bạn có thể xác nhận **Khôi phục từ bản sao lưu** hoặc **Bắt đầu lại** trên máy Mac hoặc PC Windows dùng để duyệt nếu thuyền phó còn xác minh được quyền duyệt. Nếu không có bản ghi đó, bạn phải xác nhận trên máy tính của thuyền phó.

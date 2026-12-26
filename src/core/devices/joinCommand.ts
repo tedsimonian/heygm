@@ -59,7 +59,7 @@ import {
  *   else from this Mac with the same link (`FETCH_APP_PATH`). It unpacks it
  *   and has it join with `--fetched`, so the person is not asked twice. Both
  *   Macs then run the same version and need only the same network. On Linux
- *   it joins with an Infinitary installed there, or installs the Ubuntu
+ *   it joins with an HeyGM installed there, or installs the Ubuntu
  *   package first on Ubuntu 24.04 and 26.04, before it gets the AppImage
  *   (INF-1181).
  *
@@ -87,7 +87,7 @@ export type JoinCommandInput = {
    */
   download?: UpdateDownload & { expiresAt: number };
   /**
-   * This computer's version, which an Infinitary already installed on a
+   * This computer's version, which an HeyGM already installed on a
    * Linux computer must be to join with it (captain's pick on INF-1181).
    */
   version: string;
@@ -105,7 +105,7 @@ export type JoinCommandInput = {
   /**
    * On a Windows home, where this user keeps their per-user programs
    * (`%LOCALAPPDATA%`): the command for another user here is a line for
-   * PowerShell that starts that user's own Infinitary at the same place in
+   * PowerShell that starts that user's own HeyGM at the same place in
    * their own folder (`anotherWindowsUserCommand`).
    */
   windows?: { localAppData: string };
@@ -122,7 +122,7 @@ export function powerShellWord(text: string): string {
 
 /**
  * The line another Windows user on this PC runs in PowerShell (docs/helper.md,
- * "Another user here"). Windows installs Infinitary for each user in their
+ * "Another user here"). Windows installs HeyGM for each user in their
  * own `%LOCALAPPDATA%\Programs`, which no other user may read, so the line
  * names the program at the same place in the folder of whoever runs it,
  * never this user's own. The program asks its question in that PowerShell
@@ -281,7 +281,7 @@ function needArms(): string {
   return [...specific, ...any].join(" ");
 }
 
-/** The words for an installed Infinitary of another version, with the line that updates it; said in parts. */
+/** The words for an installed HeyGM of another version, with the line that updates it; said in parts. */
 const OTHER_VERSION = otherVersion(NAME, VERSION, WHAT);
 
 /**
@@ -333,7 +333,7 @@ const INSTALL_CASES = Object.entries(INSTALL_LINES)
  * `printf %b` reads it, `${15}` the line that updates an ARM64 Ubuntu package
  * there to it, or empty, and any later words are the link's other addresses.
  *
- * On Linux it first looks for an Infinitary installed there, which joins by
+ * On Linux it first looks for an HeyGM installed there, which joins by
  * itself when it is this computer's version and stops with the line that
  * updates it when not; on Ubuntu 24.04 and 26.04 with none, after the yes it
  * gets the Ubuntu package from this computer and installs it with sudo, as
@@ -358,7 +358,7 @@ const INSTALL_CASES = Object.entries(INSTALL_LINES)
  */
 const MAC_SCRIPT = [
   'L="$1"; N="$2"; A="$3"; H="$4"; P="$5"; C="$6"; D="$7"; S="$8"; E="$9"; V="${10}"; Q="${11}"; R="${12}"; O="${13}"; U="$(id -un)"; M="$(uname -m)"',
-  // Infinitary runs on a Mac, and on Linux with an x64 or ARM64 chip: any other computer stops here.
+  // HeyGM runs on a Mac, and on Linux with an x64 or ARM64 chip: any other computer stops here.
   `case "$(uname -s)" in Darwin) K=/usr/bin/curl; W=macos; if [ "$M" = arm64 ]; then M=arm64; else M=x64; fi;; Linux) K="$(command -v curl)"; W=linux; case "$M" in x86_64|amd64) M=x64;; aarch64|arm64) M=arm64; Q="\${15}";; *) ${say(otherSystem())}; exit 1;; esac;; *) ${say(otherSystem())}; exit 1;; esac`,
   // Whether the account's programs keep running after it logs out.
   'lg() { loginctl show-user "$U" --property=Linger --value 2>/dev/null; }',
@@ -367,12 +367,12 @@ const MAC_SCRIPT = [
   // written where `--background` names): it stays on after this user logs out
   // where systemd lets this user say so, or it names the one line that does.
   `j() { b="$(mktemp 2>/dev/null)"; "$@" \${b:+--background "$b"} "$L"; r=$?; o="$(cat "$b" 2>/dev/null)"; [ -n "$b" ] && rm -f "$b"; if [ "$r" = 0 ] && [ "$W" = linux ] && { [ "$o" = running ] || [ "$o" = at-login ]; } && command -v loginctl >/dev/null 2>&1; then if [ "$(lg)" = yes ] || loginctl enable-linger --no-ask-password "$U" >/dev/null 2>&1; then ${say(afterLogout(USER, true))}; else ${say(afterLogout(USER, false))}; fi; fi; }`,
-  // An Infinitary installed on Linux - the Ubuntu package's program, or one on
+  // An HeyGM installed on Linux - the Ubuntu package's program, or one on
   // the search path - joins by itself, asking its own yes, with nothing got
   // from this computer; one of another version stops with the line that
   // updates it (captain's picks on INF-1181).
-  'I=""; if [ "$W" = linux ]; then if [ -x "$O" ]; then I="$O"; else I="$(command -v infinitary 2>/dev/null)"; fi; fi',
-  `if [ -n "$I" ]; then v="$("$I" work version 2>/dev/null | head -n 1)"; v="\${v#Infinitary }"; v="\${v%% *}"; if [ "$v" != "$V" ]; then ${say(OTHER_VERSION.slice(0, 1))}; if [ -n "$Q" ] && command -v dpkg-query >/dev/null 2>&1 && dpkg-query -W infinitary >/dev/null 2>&1; then Z="$Q"; ${say(OTHER_VERSION.slice(1, -1))}; else ${say(otherVersion(NAME, VERSION, null).slice(1, -1))}; fi; ${say(OTHER_VERSION.slice(-1))}; exit 1; fi; j "$I" work join; exit "$r"; fi`,
+  'I=""; if [ "$W" = linux ]; then if [ -x "$O" ]; then I="$O"; else I="$(command -v heygm 2>/dev/null)"; fi; fi',
+  `if [ -n "$I" ]; then v="$("$I" work version 2>/dev/null | head -n 1)"; v="\${v#HeyGM }"; v="\${v%% *}"; if [ "$v" != "$V" ]; then ${say(OTHER_VERSION.slice(0, 1))}; if [ -n "$Q" ] && command -v dpkg-query >/dev/null 2>&1 && dpkg-query -W heygm >/dev/null 2>&1; then Z="$Q"; ${say(OTHER_VERSION.slice(1, -1))}; else ${say(otherVersion(NAME, VERSION, null).slice(1, -1))}; fi; ${say(OTHER_VERSION.slice(-1))}; exit 1; fi; j "$I" work join; exit "$r"; fi`,
   // Ubuntu 24.04 and 26.04 with none get the Ubuntu package, which keeps the
   // sandbox on and brings git and Xvfb, and install it with sudo, as adding
   // the computer by its address does; an account that may not stops here.
@@ -386,8 +386,8 @@ const MAC_SCRIPT = [
   `elif [ "$W" = linux ]; then if ! ${SANDBOX_PROBE}; then ${say(sandboxOff())}; exit 1; fi`,
   `F="$(printf "%b" "\${14}" | /bin/sh 2>/dev/null)"`,
   NEED_NAMES,
-  `J="$(printf "%s\\n" "$F" | sed -n 's/^infinitary:installer=//p' | head -n 1)"; if [ "$J" = apt ] && printf "%s\\n" "$F" | grep -q '^infinitary:t64=yes$'; then J=apt64; fi`,
-  `Z=""; for n in $(printf "%s\\n" "$F" | sed -n 's/^infinitary:needs=//p'); do nm "$n" "$J"; case "|$Z|" in *"|$n|"*) ;; *) Z="\${Z:+$Z|}$n";; esac; done`,
+  `J="$(printf "%s\\n" "$F" | sed -n 's/^heygm:installer=//p' | head -n 1)"; if [ "$J" = apt ] && printf "%s\\n" "$F" | grep -q '^heygm:t64=yes$'; then J=apt64; fi`,
+  `Z=""; for n in $(printf "%s\\n" "$F" | sed -n 's/^heygm:needs=//p'); do nm "$n" "$J"; case "|$Z|" in *"|$n|"*) ;; *) Z="\${Z:+$Z|}$n";; esac; done`,
   `if [ -n "$Z" ]; then x=""; case "$J" in ${INSTALL_CASES} esac; if [ -n "$x" ]; then Z="$x $(printf "%s" "$Z" | sed 's/|/ /g')"; ${say(commandNeeds(NAME, "", WHAT))}; else Z="$(printf "%s" "$Z" | sed 's/|/, /g')"; ${say(commandNeeds(NAME, WHAT, null))}; fi; exit 1; fi`,
   "fi",
   `if [ -z "$K" ]; then ${say(needsCurl(NAME))}; exit 1; fi`,
@@ -409,22 +409,22 @@ const MAC_SCRIPT = [
   // Stopped part way, as by Control-C, it leaves nothing it fetched.
   `trap 'rm -rf "$T"; exit 1' HUP INT TERM`,
   // What the home answered for a code it would not take, said as words, with nothing kept.
-  `refused() { if grep -q "\\"used\\"" "$T/f" 2>/dev/null; then ${say(commandUsed(NAME))}; elif grep -q "\\"expired\\"" "$T/f" 2>/dev/null; then if [ -n "$D" ]; then ${say(commandExpired(NAME, DOWNLOAD_COMMAND_LINK_TTL_MS))}; else ${say(commandExpired(NAME))}; fi; elif [ "$1" = 404 ]; then ${say(commandNothingToSend(NAME))}; elif [ "$1" = 401 ]; then ${say(commandClosed(NAME))}; else ${say([`Could not get Infinitary from ${NAME}.`, NOTHING_CHANGED])}; fi; rm -rf "$T"; exit 1; }`,
+  `refused() { if grep -q "\\"used\\"" "$T/f" 2>/dev/null; then ${say(commandUsed(NAME))}; elif grep -q "\\"expired\\"" "$T/f" 2>/dev/null; then if [ -n "$D" ]; then ${say(commandExpired(NAME, DOWNLOAD_COMMAND_LINK_TTL_MS))}; else ${say(commandExpired(NAME))}; fi; elif [ "$1" = 404 ]; then ${say(commandNothingToSend(NAME))}; elif [ "$1" = 401 ]; then ${say(commandClosed(NAME))}; else ${say([`Could not get HeyGM from ${NAME}.`, NOTHING_CHANGED])}; fi; rm -rf "$T"; exit 1; }`,
   // A size in the words a file's chip uses, as fileSizeWords says it.
   `z() { awk -v n="$1" 'BEGIN { if (n < 1024) printf "%d B", n; else if (n < 1048576) { k = int(n / 1024 + 0.5); if (k < 1) k = 1; printf "%d KB", k } else if (n < 1073741824) printf "%.1f MB", n / 1048576; else printf "%.1f GB", n / 1073741824 }'; }`,
   // Ubuntu gets the package from this computer, checks it again as root,
   // installs it, which turns linger on too, and joins with its program,
   // which asks nothing: the person said yes above.
-  `if [ -n "$Y" ]; then printf "%s" ${line(`Getting Infinitary from ${NAME}… `)}`,
+  `if [ -n "$Y" ]; then printf "%s" ${line(`Getting HeyGM from ${NAME}… `)}`,
   `s="$(printf "{\\"code\\":\\"%s\\",\\"system\\":\\"linux\\",\\"chip\\":\\"%s\\",\\"package\\":\\"deb\\"}" "$C" "$M" | k -o "$T/f" -w "%{http_code} %header{${FETCH_APP_SHA256_HEADER}}" -H "Content-Type: application/json" --data-binary @- "https://$A${FETCH_APP_PATH}")"; h="\${s#* }"; s="\${s%% *}"`,
   'if [ "$s" != 200 ]; then echo; refused "$s"; fi',
-  'F="$T/infinitary.deb"; mv "$T/f" "$F" || { echo; rm -rf "$T"; exit 1; }',
+  'F="$T/heygm.deb"; mv "$T/f" "$F" || { echo; rm -rf "$T"; exit 1; }',
   'echo "done."',
   say([COMMAND_INSTALLING]),
   // Whether linger was on before, and every package's state, so a stop after says what the install left.
   `g="$(lg)"`,
   'x0="$(dpkg -l 2>/dev/null | cksum)"',
-  `if ! sudo /bin/sh -c ${shellWord(UBUNTU_INSTALL)} firstmate "$F" "$U" "$h"; then if [ "$(dpkg -l 2>/dev/null | cksum)" = "$x0" ]; then ${say(commandInstallFailed())}; else ${say(commandInstallFailed("part").slice(0, 1))}; if dpkg -l infinitary 2>/dev/null | grep -q "^[a-z][^n]"; then ${say(commandInstallFailed("part").slice(1))}; else ${say(commandInstallFailed("needs").slice(1))}; fi; fi; rm -rf "$T"; exit 1; fi`,
+  `if ! sudo /bin/sh -c ${shellWord(UBUNTU_INSTALL)} firstmate "$F" "$U" "$h"; then if [ "$(dpkg -l 2>/dev/null | cksum)" = "$x0" ]; then ${say(commandInstallFailed())}; else ${say(commandInstallFailed("part").slice(0, 1))}; if dpkg -l heygm 2>/dev/null | grep -q "^[a-z][^n]"; then ${say(commandInstallFailed("part").slice(1))}; else ${say(commandInstallFailed("needs").slice(1))}; fi; fi; rm -rf "$T"; exit 1; fi`,
   `rm -rf "$T"; j "$O" work join --agreed; if [ "$r" != 0 ] && [ "$g" != yes ] && [ "$(lg)" = yes ]; then ${say(lingerStays(USER))}; fi; exit "$r"`,
   "fi",
   'B=""',
@@ -433,15 +433,15 @@ const MAC_SCRIPT = [
   'if [ "$s" != 204 ]; then refused "$s"; fi',
   `printf "%s" ${line(COMMAND_DOWNLOADING)}`,
   // Each count rewrites the line; the first, with nothing yet and no size, says nothing.
-  `{ /bin/sh -c ${shellWord(oneLine(MAC_DOWNLOAD))} infinitary "$T" "$S" "$D" ${DOWNLOAD_IDLE_SECONDS} "$E" ${SLOW_COPY_BYTES_PER_SECOND} 2>/dev/null; echo "$?" > "$T/e"; } | while IFS= read -r l; do case "$l" in infinitary:download=*) set -- \${l#infinitary:download=}; if [ "$1" -gt 0 ] || [ "$2" -gt 0 ]; then if [ "$2" -gt 0 ] && [ "$1" -le "$2" ]; then w="$(z "$1") of $(z "$2")"; else w="$(z "$1") so far"; fi; printf "\\r\\033[K%s %s" ${line(COMMAND_DOWNLOADING)} "$w"; fi;; esac; done`,
+  `{ /bin/sh -c ${shellWord(oneLine(MAC_DOWNLOAD))} heygm "$T" "$S" "$D" ${DOWNLOAD_IDLE_SECONDS} "$E" ${SLOW_COPY_BYTES_PER_SECOND} 2>/dev/null; echo "$?" > "$T/e"; } | while IFS= read -r l; do case "$l" in heygm:download=*) set -- \${l#heygm:download=}; if [ "$1" -gt 0 ] || [ "$2" -gt 0 ]; then if [ "$2" -gt 0 ] && [ "$1" -le "$2" ]; then w="$(z "$1") of $(z "$2")"; else w="$(z "$1") so far"; fi; printf "\\r\\033[K%s %s" ${line(COMMAND_DOWNLOADING)} "$w"; fi;; esac; done`,
   'e="$(cat "$T/e" 2>/dev/null)"',
   `if [ "$e" = 0 ]; then echo ", done."; B="$(ls -d "$T"/*.app | head -n 1)"; elif [ "$e" = 7 ]; then echo; ${say([commandDownloadFallback(NAME, true)])}; else echo; ${say([commandDownloadFallback(NAME, false)])}; fi`,
   "fi",
-  `if [ -z "$B" ]; then printf "%s" ${line(`Getting Infinitary from ${NAME}… `)}`,
+  `if [ -z "$B" ]; then printf "%s" ${line(`Getting HeyGM from ${NAME}… `)}`,
   `s="$(printf "{\\"code\\":\\"%s\\",\\"system\\":\\"%s\\",\\"chip\\":\\"%s\\"}" "$C" "$W" "$M" | k -o "$T/f" -w "%{http_code}" -H "Content-Type: application/json" --data-binary @- "https://$A${FETCH_APP_PATH}")"`,
   'if [ "$s" != 200 ]; then echo; refused "$s"; fi',
-  `if [ "$W" = linux ]; then B="$T/${LINUX_APP_FILE}"; mv "$T/f" "$B" && chmod 0700 "$B" || { echo; ${say([`Could not get Infinitary from ${NAME}.`, NOTHING_CHANGED])}; rm -rf "$T"; exit 1; }; echo "done."`,
-  `else if [ "$(head -c 2 "$T/f")" = PK ]; then /usr/bin/ditto -x -k "$T/f" "$T"; else tar -xzf "$T/f" -C "$T"; fi || { echo; ${say([`Could not get Infinitary from ${NAME}.`, NOTHING_CHANGED])}; rm -rf "$T"; exit 1; }`,
+  `if [ "$W" = linux ]; then B="$T/${LINUX_APP_FILE}"; mv "$T/f" "$B" && chmod 0700 "$B" || { echo; ${say([`Could not get HeyGM from ${NAME}.`, NOTHING_CHANGED])}; rm -rf "$T"; exit 1; }; echo "done."`,
+  `else if [ "$(head -c 2 "$T/f")" = PK ]; then /usr/bin/ditto -x -k "$T/f" "$T"; else tar -xzf "$T/f" -C "$T"; fi || { echo; ${say([`Could not get HeyGM from ${NAME}.`, NOTHING_CHANGED])}; rm -rf "$T"; exit 1; }`,
   'rm -f "$T/f"; echo "done."',
   'B="$(ls -d "$T"/*.app | head -n 1)"; fi',
   "fi",
@@ -455,7 +455,7 @@ const MAC_SCRIPT = [
  * installed bundle this runs from, `<name>.app` three folders above its
  * executable; on Linux the AppImage file it runs from (`appImage`), since a
  * Linux package cannot be sent whole. A development run has none unless
- * `INFINITARY_APP_BUNDLE` names one, as a test's stand-in does.
+ * `HEYGM_APP_BUNDLE` names one, as a test's stand-in does.
  */
 export function appBundleOf(input: {
   packaged: boolean;

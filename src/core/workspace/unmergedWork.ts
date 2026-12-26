@@ -100,7 +100,7 @@ export async function workTips(copy: CopyAt): Promise<string[]> {
  * temporary index so the crewmate's own index is untouched.
  */
 export async function worktreeTree(cwd: string, tip: string): Promise<string> {
-  const index = resolve(cwd, await git(cwd, ["rev-parse", "--git-path", "infinitary-kept-index"]));
+  const index = resolve(cwd, await git(cwd, ["rev-parse", "--git-path", "heygm-kept-index"]));
   const env = { GIT_INDEX_FILE: index };
   try {
     await git(cwd, ["read-tree", tip], { env });

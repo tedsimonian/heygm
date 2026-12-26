@@ -7,8 +7,8 @@ import {
 } from "@shared/through";
 
 /**
- * Work the captain's own command, `infinitary-axi`, asked for
- * (docs/axi-commands.md, "Infinitary from your terminal"; INF-1895): the
+ * Work the captain's own command, `heygm-axi`, asked for
+ * (docs/axi-commands.md, "HeyGM from your terminal"; INF-1895): the
  * command acts as the captain, and what it changes is recorded as the
  * captain's from the command, so the record and the first mate can tell it
  * from a click in the window. Only the command's door enters it.

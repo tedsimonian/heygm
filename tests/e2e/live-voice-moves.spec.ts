@@ -105,7 +105,7 @@ const spokenMessages = (userDataDir: string) =>
 /** Keeps the first mate on the stand-in model: the seeded Grok sign-in would otherwise take it. */
 async function keepFirstmateOnStandIn(page: Page): Promise<void> {
   await page.evaluate(() =>
-    window.infinitary.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
+    window.heygm.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
   );
 }
 
@@ -114,7 +114,7 @@ test("a call's voice moves through the cards, puts one aside and brings it back,
   standIn = new VoiceStandIn();
   const voice = standIn;
   const url = await voice.start();
-  const userDataDir = scratchDir("infinitary-call-moves-");
+  const userDataDir = scratchDir("heygm-call-moves-");
   seedAccountRegistry(userDataDir, [seedGrokSubscription(userDataDir)]);
   const db = openDatabase(userDataDir);
   try {
@@ -146,7 +146,7 @@ test("a call's voice moves through the cards, puts one aside and brings it back,
   launched = await launchApp({
     userDataDir,
     withMockProvider: true,
-    env: { INFINITARY_LIVE_VOICE_GROK_URL: url },
+    env: { HEYGM_LIVE_VOICE_GROK_URL: url },
   });
   const { page, app } = launched;
   await keepFirstmateOnStandIn(page);
@@ -316,7 +316,7 @@ test("a call's voice goes to a row by its handle, bringing the automation card t
   standIn = new VoiceStandIn();
   const voice = standIn;
   const url = await voice.start();
-  const userDataDir = scratchDir("infinitary-call-row-");
+  const userDataDir = scratchDir("heygm-call-row-");
   seedAccountRegistry(userDataDir, [seedGrokSubscription(userDataDir)]);
   const rule = "r-weekly-reach";
   const runCard = runCardIdOf(rule);
@@ -357,16 +357,15 @@ test("a call's voice goes to a row by its handle, bringing the automation card t
   launched = await launchApp({
     userDataDir,
     withMockProvider: true,
-    env: { INFINITARY_LIVE_VOICE_GROK_URL: url },
+    env: { HEYGM_LIVE_VOICE_GROK_URL: url },
   });
   const { page } = launched;
   await keepFirstmateOnStandIn(page);
   await voiceSettled(page);
   const placeOf = async (id: string) =>
-    (await page.evaluate(() => window.infinitary.cards.places())).places.find(
-      (entry) => entry.id === id,
-    )?.place;
-  const runTitle = (await page.evaluate(() => window.infinitary.cards.list())).find(
+    (await page.evaluate(() => window.heygm.cards.places())).places.find((entry) => entry.id === id)
+      ?.place;
+  const runTitle = (await page.evaluate(() => window.heygm.cards.list())).find(
     (open) => open.id === runCard,
   )?.title;
   if (!runTitle) throw new Error("the automation drew no card for its run");

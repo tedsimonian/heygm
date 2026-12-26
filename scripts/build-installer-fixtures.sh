@@ -15,20 +15,20 @@ node scripts/installer-environment.ts
 # installed from a disk image, that image signed and notarized.
 finish() {
   local VERSION="$1" OUTPUT="$2" INSTALLED_FROM="$3"
-  local APP="$OUTPUT/mac-universal/Infinitary.app"
+  local APP="$OUTPUT/mac-universal/HeyGM.app"
   local SUBMIT="$OUTPUT/notarize.zip"
   scripts/verify-app.sh "$APP" --signed
   ditto -c -k --sequesterRsrc --keepParent "$APP" "$SUBMIT"
   node scripts/installer-notarize.ts "$SUBMIT" "$APP" "$INSTALLER_EVIDENCE/notarization/$VERSION-app.json"
   rm "$SUBMIT"
   scripts/verify-app.sh "$APP" --signed --gatekeeper
-  local ZIP="$INSTALLER_FIXTURES/Infinitary-$VERSION-universal.zip"
+  local ZIP="$INSTALLER_FIXTURES/HeyGM-$VERSION-universal.zip"
   ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
   if [[ "$INSTALLED_FROM" == image ]]; then
     # Its own folder, so two disk images built at once never share one.
     scripts/build-mac-dmg.sh "$APP" "$VERSION" "$OUTPUT/dmg"
-    local DMG="$INSTALLER_FIXTURES/Infinitary-$VERSION-mac-universal.dmg"
-    mv "$OUTPUT/dmg/Infinitary-$VERSION-mac-universal.dmg" "$DMG"
+    local DMG="$INSTALLER_FIXTURES/HeyGM-$VERSION-mac-universal.dmg"
+    mv "$OUTPUT/dmg/HeyGM-$VERSION-mac-universal.dmg" "$DMG"
     codesign --force --sign "$SIGN_IDENTITY" --keychain "$CSC_KEYCHAIN" --timestamp "$DMG"
     node scripts/installer-notarize.ts "$DMG" "$DMG" "$INSTALLER_EVIDENCE/notarization/$VERSION-dmg.json"
     scripts/verify-mac-dmg.sh "$DMG" "$ZIP" "$VERSION"

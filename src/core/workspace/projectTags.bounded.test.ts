@@ -62,7 +62,7 @@ function historyOf(shape: number[][], index: number): Set<number> {
 describe("tipsHolding over every small history", { timeout: 25_000 }, () => {
   it(`counts a tag as holding a commit exactly when the commit is in its history, up to ${BOUND} commits`, async () => {
     const shapes = histories();
-    const folder = scratchDir("infinitary-tips-holding-");
+    const folder = scratchDir("heygm-tips-holding-");
     execFileSync("git", ["-C", folder, "init", "--quiet"]);
     // One fast-import writes every history; each commit's own message keeps two roots from being one commit.
     const stream: string[] = [];

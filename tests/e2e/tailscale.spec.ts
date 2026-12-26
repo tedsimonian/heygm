@@ -35,7 +35,7 @@ test("built-in Tailscale switch, sign-in, link address, caller label, and first-
     signInTriggerFile: triggerFile,
     peerListenFile,
     account: "alex@example.com",
-    dnsName: "infinitary-studio.tail1234.ts.net",
+    dnsName: "heygm-studio.tail1234.ts.net",
     tailscaleIPs: ["100.64.0.42"],
     keyExpiry: "2027-06-15T00:00:00Z",
     magicDnsEnabled: false,
@@ -50,7 +50,7 @@ test("built-in Tailscale switch, sign-in, link address, caller label, and first-
 
   const app = await launchApp({
     withMockProvider: true,
-    env: { INFINITARY_TAILSCALE_BIN: standIn },
+    env: { HEYGM_TAILSCALE_BIN: standIn },
   });
   try {
     const { page } = app;
@@ -71,7 +71,7 @@ test("built-in Tailscale switch, sign-in, link address, caller label, and first-
     // Complete stand-in sign-in -> Running with account, name, expiry, and DNS/HTTPS warning.
     writeFileSync(triggerFile, "ok", "utf8");
     await expect(tsRow).toHaveAttribute("data-on", "yes");
-    await expect(tsRow).toContainText("infinitary-studio.tail1234.ts.net");
+    await expect(tsRow).toContainText("heygm-studio.tail1234.ts.net");
     await expect(tsRow).toContainText("alex@example.com");
     await expect(tsRow).toContainText("2027");
     await expect(tsRow.locator("[data-tailscale-dns-warning]")).toBeVisible();
@@ -79,9 +79,7 @@ test("built-in Tailscale switch, sign-in, link address, caller label, and first-
 
     // Pairing link carries the built-in Tailscale address while on.
     await page.locator('[data-device-add="mac"]').click();
-    await page
-      .getByRole("button", { name: "Paste a link into Infinitary there", exact: true })
-      .click();
+    await page.getByRole("button", { name: "Paste a link into HeyGM there", exact: true }).click();
     const link = (await linkInTab(page).textContent()) ?? "";
     const parsed = parsePairingLink(link);
     const offered = [parsed.at, ...(parsed.also ?? [])];
@@ -111,9 +109,7 @@ test("built-in Tailscale switch, sign-in, link address, caller label, and first-
 
     // Verify a new pairing link no longer carries the Tailscale address once off.
     await page.locator('[data-device-add="mac"]').click();
-    await page
-      .getByRole("button", { name: "Paste a link into Infinitary there", exact: true })
-      .click();
+    await page.getByRole("button", { name: "Paste a link into HeyGM there", exact: true }).click();
     const offLink = (await linkInTab(page).textContent()) ?? "";
     const offParsed = parsePairingLink(offLink);
     const offOffered = [offParsed.at, ...(offParsed.also ?? [])];
@@ -145,7 +141,7 @@ test("controlling computer shows this computer's Tailscale on its own row and si
     initialState: "NeedsLogin",
     signInTriggerFile: triggerFile,
     account: "alex@example.com",
-    dnsName: "infinitary-macbook-air.tail1234.ts.net",
+    dnsName: "heygm-macbook-air.tail1234.ts.net",
     tailscaleIPs: ["100.64.0.55"],
     keyExpiry: "2027-08-20T00:00:00Z",
     magicDnsEnabled: true,
@@ -156,14 +152,13 @@ test("controlling computer shows this computer's Tailscale on its own row and si
   const pro = await launchApp({
     userDataDir: proData,
     env: {
-      INFINITARY_DEVICE_NAME: "MacBook Pro",
-      INFINITARY_JOINS_FROM_ANOTHER_MAC: "1",
+      HEYGM_DEVICE_NAME: "MacBook Pro",
+      HEYGM_JOINS_FROM_ANOTHER_MAC: "1",
     },
   });
   let air: Awaited<ReturnType<typeof launchApp>> | null = null;
   try {
-    const link = (await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" })))
-      .link;
+    const link = (await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }))).link;
     const grant = await claimLink(link, {
       kind: "mac",
       name: "MacBook Air",
@@ -174,7 +169,7 @@ test("controlling computer shows this computer's Tailscale on its own row and si
 
     air = await launchApp({
       userDataDir: airData,
-      env: { INFINITARY_TAILSCALE_BIN: airStandIn },
+      env: { HEYGM_TAILSCALE_BIN: airStandIn },
     });
     const { page } = air;
     await openDevices(page);
@@ -204,7 +199,7 @@ test("controlling computer shows this computer's Tailscale on its own row and si
       "data-on",
       "yes",
     );
-    await expect(localBox).toContainText("infinitary-macbook-air.tail1234.ts.net");
+    await expect(localBox).toContainText("heygm-macbook-air.tail1234.ts.net");
     await expect(localBox).toContainText("alex@example.com");
 
     // Sign out from this controlling computer's built-in Tailscale device.
@@ -233,7 +228,7 @@ test("home and controlling apps set built-in Tailscale for every connected deskt
     initialState: "NeedsLogin",
     signInTriggerFile: workTrigger,
     account: "alex@example.com",
-    dnsName: "infinitary-linux-box.tail1234.ts.net",
+    dnsName: "heygm-linux-box.tail1234.ts.net",
     tailscaleIPs: ["100.64.0.61"],
     keyExpiry: "2027-08-20T00:00:00Z",
     magicDnsEnabled: true,
@@ -243,7 +238,7 @@ test("home and controlling apps set built-in Tailscale for every connected deskt
     initialState: "NeedsLogin",
     signInTriggerFile: airTrigger,
     account: "alex@example.com",
-    dnsName: "infinitary-macbook-air.tail1234.ts.net",
+    dnsName: "heygm-macbook-air.tail1234.ts.net",
     tailscaleIPs: ["100.64.0.62"],
     keyExpiry: "2027-08-20T00:00:00Z",
     magicDnsEnabled: true,
@@ -259,8 +254,8 @@ test("home and controlling apps set built-in Tailscale for every connected deskt
   const pro = await launchApp({
     userDataDir: proData,
     env: {
-      INFINITARY_DEVICE_NAME: "MacBook Pro",
-      INFINITARY_JOINS_FROM_ANOTHER_MAC: "1",
+      HEYGM_DEVICE_NAME: "MacBook Pro",
+      HEYGM_JOINS_FROM_ANOTHER_MAC: "1",
     },
   });
   let air: Awaited<ReturnType<typeof launchApp>> | null = null;
@@ -274,9 +269,8 @@ test("home and controlling apps set built-in Tailscale for every connected deskt
 
   try {
     // 1. Pair and start headless work computer ("Linux Box").
-    const workLink = (
-      await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }))
-    ).link;
+    const workLink = (await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "work" })))
+      .link;
     const workJoined = await joinHome({
       text: workLink,
       dataDir: workDataDir,
@@ -300,9 +294,8 @@ test("home and controlling apps set built-in Tailscale for every connected deskt
     workRun = startedWork.run;
 
     // 2. Pair and launch controlling computer ("MacBook Air").
-    const airLink = (
-      await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }))
-    ).link;
+    const airLink = (await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" })))
+      .link;
     const airGrant = await claimLink(airLink, {
       kind: "mac",
       name: "MacBook Air",
@@ -313,7 +306,7 @@ test("home and controlling apps set built-in Tailscale for every connected deskt
     new JoinedHome(join(airData, "joined")).join(airGrant, Date.now(), "MacBook Pro");
     air = await launchApp({
       userDataDir: airData,
-      env: { INFINITARY_TAILSCALE_BIN: airStandIn },
+      env: { HEYGM_TAILSCALE_BIN: airStandIn },
     });
 
     // 3. From Home ("MacBook Pro") Settings -> Devices, control Linux Box (work computer).
@@ -332,7 +325,7 @@ test("home and controlling apps set built-in Tailscale for every connected deskt
       "data-on",
       "yes",
     );
-    await expect(proWorkRow).toContainText("infinitary-linux-box.tail1234.ts.net");
+    await expect(proWorkRow).toContainText("heygm-linux-box.tail1234.ts.net");
     await proWorkRow.getByRole("button", { name: m.settingsDevicesTailscaleSignOut() }).click();
     await expect(proWorkRow.locator('[data-device-way="tailscale"]')).toHaveAttribute(
       "data-on",
@@ -358,7 +351,7 @@ test("home and controlling apps set built-in Tailscale for every connected deskt
       "data-on",
       "yes",
     );
-    await expect(proAirRow).toContainText("infinitary-macbook-air.tail1234.ts.net");
+    await expect(proAirRow).toContainText("heygm-macbook-air.tail1234.ts.net");
     await proAirRow.getByRole("button", { name: m.settingsDevicesTailscaleSignOut() }).click();
     await expect(proAirRow.locator('[data-device-way="tailscale"]')).toHaveAttribute(
       "data-on",
@@ -390,7 +383,7 @@ test("home and controlling apps set built-in Tailscale for every connected deskt
       "data-on",
       "yes",
     );
-    await expect(airWorkRow).toContainText("infinitary-linux-box.tail1234.ts.net");
+    await expect(airWorkRow).toContainText("heygm-linux-box.tail1234.ts.net");
     await airWorkRow.getByRole("button", { name: m.settingsDevicesTailscaleSignOut() }).click();
     await expect(airWorkRow.locator('[data-device-way="tailscale"]')).toHaveAttribute(
       "data-on",
@@ -425,7 +418,7 @@ test("Your devices marks which devices are on Tailscale on the map, the bar and 
     initialState: "Running",
     account: "alex@example.com",
     tailnet: "example.com",
-    dnsName: "infinitary-macbook-pro.tail1234.ts.net",
+    dnsName: "heygm-macbook-pro.tail1234.ts.net",
     tailscaleIPs: ["100.64.0.70"],
   });
   const workStandIn = writeTailscaleStandIn(bin("work-bin"), {
@@ -433,13 +426,13 @@ test("Your devices marks which devices are on Tailscale on the map, the bar and 
     signInTriggerFile: workTrigger,
     account: "alex@example.com",
     tailnet: "example.com",
-    dnsName: "infinitary-linux-box.tail1234.ts.net",
+    dnsName: "heygm-linux-box.tail1234.ts.net",
     tailscaleIPs: ["100.64.0.71"],
   });
   const airStandIn = writeTailscaleStandIn(bin("air-bin"), {
     initialState: "NeedsLogin",
     account: "alex@example.com",
-    dnsName: "infinitary-macbook-air.tail1234.ts.net",
+    dnsName: "heygm-macbook-air.tail1234.ts.net",
     tailscaleIPs: ["100.64.0.72"],
   });
   const proData = join(scratch, "pro");
@@ -451,9 +444,9 @@ test("Your devices marks which devices are on Tailscale on the map, the bar and 
   const pro = await launchApp({
     userDataDir: proData,
     env: {
-      INFINITARY_DEVICE_NAME: "MacBook Pro",
-      INFINITARY_JOINS_FROM_ANOTHER_MAC: "1",
-      INFINITARY_TAILSCALE_BIN: proStandIn,
+      HEYGM_DEVICE_NAME: "MacBook Pro",
+      HEYGM_JOINS_FROM_ANOTHER_MAC: "1",
+      HEYGM_TAILSCALE_BIN: proStandIn,
     },
   });
   let air: Awaited<ReturnType<typeof launchApp>> | null = null;
@@ -468,7 +461,7 @@ test("Your devices marks which devices are on Tailscale on the map, the bar and 
   try {
     const user = { name: userInfo().username, uid: userInfo().uid };
     const invite = async (kind: "mac" | "work") =>
-      (await pro.page.evaluate((k) => window.infinitary.devices.invite({ kind: k }), kind)).link;
+      (await pro.page.evaluate((k) => window.heygm.devices.invite({ kind: k }), kind)).link;
 
     // Linux Box: built-in Tailscale off, and no Tailscale app.
     const workJoined = await joinHome({
@@ -502,7 +495,7 @@ test("Your devices marks which devices are on Tailscale on the map, the bar and 
     new JoinedHome(join(airData, "joined")).join(airGrant, Date.now(), "MacBook Pro");
     air = await launchApp({
       userDataDir: airData,
-      env: { INFINITARY_TAILSCALE_BIN: airStandIn, INFINITARY_STAND_IN_ADDRESSES: "100.101.12.7" },
+      env: { HEYGM_TAILSCALE_BIN: airStandIn, HEYGM_STAND_IN_ADDRESSES: "100.101.12.7" },
     });
 
     // An iPhone, connected, which cannot say where it stands on Tailscale.
@@ -631,20 +624,19 @@ test("a phone's own Tailscale marks its line, the count and its row", async () =
     initialState: "Running",
     account: "alex@example.com",
     tailnet: "example.com",
-    dnsName: "infinitary-macbook-pro.tail1234.ts.net",
+    dnsName: "heygm-macbook-pro.tail1234.ts.net",
     tailscaleIPs: ["100.64.0.70"],
   });
   const pro = await launchApp({
     userDataDir: join(scratch, "pro"),
-    env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_TAILSCALE_BIN: proStandIn },
+    env: { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_TAILSCALE_BIN: proStandIn },
   });
   const phones: Awaited<ReturnType<typeof connectClient>>[] = [];
   try {
     const user = { name: userInfo().username, uid: userInfo().uid };
     const join_ = async (name: string) => {
-      const link = (
-        await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }))
-      ).link;
+      const link = (await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" })))
+        .link;
       const grant = await claimLink(link, { kind: "mac", name, window: true, user });
       const client = await connectClient(grant, { system: { system: "ios", chip: "arm64" } });
       phones.push(client);

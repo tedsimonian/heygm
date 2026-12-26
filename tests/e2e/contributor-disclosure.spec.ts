@@ -27,7 +27,7 @@ import { focusOn, pressKey } from "./windowKeys";
  */
 test("a project's line saying a crewmate wrote it is edited, turned off and back on by keys", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-contributor-disclosure-");
+  const userDataDir = scratchDir("heygm-contributor-disclosure-");
   const { repoDir } = seedRepo(userDataDir);
   const github = await startGitHubStub();
   seedGitHubSignIn(userDataDir);
@@ -73,7 +73,7 @@ test("a project's line saying a crewmate wrote it is edited, turned off and back
       row.getByRole("img", { name: PROJECT_POLICY_WORDS.disclosure(true), exact: true }),
     ).toBeVisible();
     await expect(field).toHaveValue(
-      "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._",
+      "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._",
     );
     expect(await saved()).toBeNull();
 
@@ -108,7 +108,7 @@ test("a project's line saying a crewmate wrote it is edited, turned off and back
     await pressKey(toggle, " ");
     await expect.poll(saved).toBeNull();
     await expect(field).toHaveValue(
-      "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._",
+      "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._",
     );
   } finally {
     await launched.close();

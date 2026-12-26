@@ -1,14 +1,14 @@
 ---
 title: 当你的 CI 一次只能承受少量运行时
-description: 在项目自己的 CI 文件中，把项目的检查运行限制在它的运行器能承受的数量，以及 Infinitary 如何看待在那个队列中等待的运行。
+description: 在项目自己的 CI 文件中，把项目的检查运行限制在它的运行器能承受的数量，以及 HeyGM 如何看待在那个队列中等待的运行。
 ---
 
 每位船员推送一个分支，以及你批准的每批改动，都会启动一次项目检查的运行。
 当你的 CI 只有少量运行器时，这些运行可能会堆积起来，互相拖慢。
-Infinitary 自己不设限制：限制写在项目的 CI 文件中，由你的 CI 对所有人执行，人也包括在内。
+HeyGM 自己不设限制：限制写在项目的 CI 文件中，由你的 CI 对所有人执行，人也包括在内。
 本页给出 GitHub Actions、GitLab CI 和 Bitbucket Pipelines 的配置行。
 
-## Infinitary 如何看待等待中的运行 {#how-infinitary-reads-a-waiting-run}
+## HeyGM 如何看待等待中的运行 {#how-heygm-reads-a-waiting-run}
 
 被你的 CI 扣住、要等另一次运行结束的运行，会显示为在 CI 队列中等待，而不是正在运行。
 任务的检查一行、合并卡片的“检查”、批量拉取请求面板以及船员们读到的内容都会这样说明，并附上已等待的时长，例如“已在 CI 队列中等待 40 分钟”。
@@ -24,7 +24,7 @@ Infinitary 自己不设限制：限制写在项目的 CI 文件中，由你的 C
 在运行检查的工作流中添加一个 `concurrency` 块。
 第一个组会停止同一分支被替换的版本：船员再次推送时，旧版本上的运行会被取消。
 第二个组设在 job 上，一次只放行一个繁重的运行，让其他运行按顺序等待。
-批量拉取请求使用名称以 `infinitary-batch/` 开头的分支，因此每批改动都有自己的位置，从不排在任务的运行后面。
+批量拉取请求使用名称以 `heygm-batch/` 开头的分支，因此每批改动都有自己的位置，从不排在任务的运行后面。
 
 ```yaml
 concurrency:
@@ -35,7 +35,7 @@ jobs:
   test:
     concurrency:
       # one heavy run at a time; the batch in its own place
-      group: heavy-${{ startsWith(github.head_ref || github.ref_name, 'infinitary-batch/') && 'batch' || 'other' }}
+      group: heavy-${{ startsWith(github.head_ref || github.ref_name, 'heygm-batch/') && 'batch' || 'other' }}
       queue: max
 ```
 
@@ -48,7 +48,7 @@ jobs:
 ### 在共享组上保留 queue: max {#keep-queue-max-on-a-shared-group}
 
 没有 `queue: max` 时，GitHub 在一个组中只保留一次等待中的运行：较新的等待运行会取消较旧的那个。
-Infinitary 把被取消的检查视为未通过，因此以这种方式被取消的批量运行会让这批改动暂缓，直到它再次运行。
+HeyGM 把被取消的检查视为未通过，因此以这种方式被取消的批量运行会让这批改动暂缓，直到它再次运行。
 
 ## GitLab CI {#gitlab-ci}
 
@@ -61,7 +61,7 @@ workflow:
   auto_cancel:
     on_new_commit: interruptible
   rules:
-    - if: $CI_COMMIT_BRANCH =~ /^infinitary-batch\//
+    - if: $CI_COMMIT_BRANCH =~ /^heygm-batch\//
       variables:
         RUN_PLACE: batch
     - when: always
@@ -80,7 +80,7 @@ test:
 ## Bitbucket Pipelines {#bitbucket-pipelines}
 
 在 step 上设置 `concurrency-group`，可以让组中的 step 在整个仓库中一次只运行一个，其他的则等待。
-给 `infinitary-batch/` 分支上的 step 一个单独的组。
+给 `heygm-batch/` 分支上的 step 一个单独的组。
 
 ```yaml
 pipelines:
@@ -91,7 +91,7 @@ pipelines:
         script:
           - ./run-tests
   branches:
-    "infinitary-batch/**":
+    "heygm-batch/**":
       - step:
           name: Test
           concurrency-group: heavy-batch

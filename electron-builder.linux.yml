@@ -9,18 +9,18 @@ extends: ./electron-builder.yml
 beforePack: ./packaging/linux/prepare-policy.mjs
 # The install folder is /opt/<productName>. Chromium's sandbox helper lives
 # there, and Chromium splits a helper path that contains a space, so the
-# folder takes the package's name. People read "Infinitary": the
+# folder takes the package's name. People read "HeyGM": the
 # desktop entry's Name below.
-productName: infinitary
-artifactName: infinitary-${version}-linux-${arch}.${ext}
+productName: heygm
+artifactName: heygm-${version}-linux-${arch}.${ext}
 # Electron names its window after the desktop entry, so the desktop's top
 # bar and switcher put the running window under the app's own icon. The
 # Ubuntu package's Homepage and the Fedora package's URL are the homepage
-# here, Infinitary's website (HOMEPAGE in src/core/update/tapPublication.ts);
+# here, HeyGM's website (HOMEPAGE in src/core/update/tapPublication.ts);
 # without one electron-builder uses the source repository instead of the download origin.
 extraMetadata:
-  desktopName: infinitary.desktop
-  homepage: https://getinfinitary.com/
+  desktopName: heygm.desktop
+  homepage: https://heygm.invalid/
 # No rebuild of native modules for Electron. The one the app ships with a
 # binding.gyp, better-sqlite3, carries Node-API builds for Linux x64 and arm64
 # that Electron loads as they are, and its binding.gyp builds nothing beside
@@ -35,22 +35,22 @@ linux:
     - deb
     - rpm
     - AppImage
-  executableName: infinitary
+  executableName: heygm
   syncDesktopName: true
   # koffi's Linux addon, beside the shared list's (electron-builder adds a
   # system's own list to it; a top-level list here would replace it).
   asarUnpack:
     - node_modules/@koromix/koffi-linux-*/**
   # One picture for each size the hicolor icon theme's index lists, which
-  # electron-builder installs as hicolor/NxN/apps/infinitary.png: a desktop
+  # electron-builder installs as hicolor/NxN/apps/heygm.png: a desktop
   # finds the menu entry's icon only in a size folder that index lists
   # (scripts/render-app-linux-icons.mjs, docs/linux-packages.md).
   icon: packaging/build/linux-icons
   category: Development
-  maintainer: Infinitary Labs, Inc. <help@getinfinitary.com>
-  vendor: Infinitary Labs, Inc.
+  maintainer: HeyGM contributors <help@heygm.invalid>
+  vendor: HeyGM contributors
   synopsis: "Your own AI studio: a first mate and crew that work for you"
-  description: Infinitary is a desktop app with a first mate that plans your work and a crew of AI agents that each do one task, on this computer, with your own AI subscriptions.
+  description: HeyGM is a desktop app with a first mate that plans your work and a crew of AI agents that each do one task, on this computer, with your own AI subscriptions.
   # Never --no-sandbox here: Chromium's sandbox stays on wherever it can
   # start, and each launcher, the AppImage's and the packages' command,
   # turns it off only where it cannot (docs/linux-packages.md, "The
@@ -59,9 +59,9 @@ linux:
   executableArgs: []
   desktop:
     entry:
-      Name: Infinitary
+      Name: HeyGM
       Comment: A calm first mate for your AI subscriptions
-      StartupWMClass: infinitary
+      StartupWMClass: heygm
   files:
     # The shared list's app rules first, as electron-builder.yml says why.
     - out/**/*
@@ -96,7 +96,7 @@ linux:
 # and openSUSE install by default (docs/linux-packages.md, "Updates with no
 # password").
 #
-# Each package is infinitary, and replaces, conflicts with and provides
+# Each package is heygm, and replaces, conflicts with and provides
 # firstmate-3000, Firstmate 3000's package, so installing it takes that
 # package's place (fpm writes --replaces as the Ubuntu package's Replaces
 # and the Fedora package's Obsoletes). Its install script, electron-builder's
@@ -128,18 +128,18 @@ linux:
 # libappindicator3-1 is electron-builder's own recommendation, which naming
 # `recommends` replaces. docs/linux-packages.md, "A secret store".
 deb:
-  packageName: infinitary
+  packageName: heygm
   afterInstall: packaging/linux/scripts/after-install.tpl
   afterRemove: packaging/linux/scripts/after-remove.tpl
   fpm:
     - --replaces=firstmate-3000
     - --conflicts=firstmate-3000
     - --provides=firstmate-3000
-    - packaging/linux/package-type/deb=/opt/infinitary/resources/package-type
-    - packaging/generated/linux/updater/infinitary-update=/opt/infinitary/resources/updater/infinitary-update
-    - packaging/generated/linux/updater/infinitary-allow-updates=/opt/infinitary/resources/updater/infinitary-allow-updates
-    - packaging/generated/linux/launcher/infinitary=/opt/infinitary/resources/launcher/infinitary
-    - packaging/generated/linux/app.infinitary.secrets.approve.policy=/usr/share/polkit-1/actions/app.infinitary.secrets.approve.policy
+    - packaging/linux/package-type/deb=/opt/heygm/resources/package-type
+    - packaging/generated/linux/updater/heygm-update=/opt/heygm/resources/updater/heygm-update
+    - packaging/generated/linux/updater/heygm-allow-updates=/opt/heygm/resources/updater/heygm-allow-updates
+    - packaging/generated/linux/launcher/heygm=/opt/heygm/resources/launcher/heygm
+    - packaging/generated/linux/app.heygm.secrets.approve.policy=/usr/share/polkit-1/actions/app.heygm.secrets.approve.policy
   depends:
     - polkitd
     - git
@@ -163,7 +163,7 @@ deb:
     - libtss2-rc0t64 | libtss2-rc0
     - gnome-keyring | kwallet6 | libkf5wallet-bin | keepassxc-full | keepassxc (<< 2.7.7)
 rpm:
-  packageName: infinitary
+  packageName: heygm
   afterInstall: packaging/linux/scripts/after-install.tpl
   afterRemove: packaging/linux/scripts/after-remove.tpl
   fpm:
@@ -174,11 +174,11 @@ rpm:
     - "--rpm-tag=Recommends: (gnome-keyring or kf6-kwallet or keepassxc)"
     - "--rpm-tag=Suggests: gnome-keyring"
     - "--rpm-tag=Recommends: tpm2-tss"
-    - packaging/linux/package-type/rpm=/opt/infinitary/resources/package-type
-    - packaging/generated/linux/updater/infinitary-update=/opt/infinitary/resources/updater/infinitary-update
-    - packaging/generated/linux/updater/infinitary-allow-updates=/opt/infinitary/resources/updater/infinitary-allow-updates
-    - packaging/generated/linux/launcher/infinitary=/opt/infinitary/resources/launcher/infinitary
-    - packaging/generated/linux/app.infinitary.secrets.approve.policy=/usr/share/polkit-1/actions/app.infinitary.secrets.approve.policy
+    - packaging/linux/package-type/rpm=/opt/heygm/resources/package-type
+    - packaging/generated/linux/updater/heygm-update=/opt/heygm/resources/updater/heygm-update
+    - packaging/generated/linux/updater/heygm-allow-updates=/opt/heygm/resources/updater/heygm-allow-updates
+    - packaging/generated/linux/launcher/heygm=/opt/heygm/resources/launcher/heygm
+    - packaging/generated/linux/app.heygm.secrets.approve.policy=/usr/share/polkit-1/actions/app.heygm.secrets.approve.policy
   depends:
     - polkit
     - libsecret

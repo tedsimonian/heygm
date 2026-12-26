@@ -22,7 +22,7 @@ export function channelFixture(bundleAxiProcess: () => Promise<string>) {
   });
 
   async function openChannel(
-    keysDir = join(scratchDir("infinitary-axi-channel-"), "task-channel"),
+    keysDir = join(scratchDir("heygm-axi-channel-"), "task-channel"),
     answering?: (shell: string) => void,
   ) {
     const channel = await AxiChannel.open({
@@ -52,7 +52,7 @@ export function shell(
   granted: TaskShell | undefined,
   args: string[],
   extra: NodeJS.ProcessEnv = {},
-  command = "infinitary-browser-axi",
+  command = "heygm-browser-axi",
 ): Promise<Run> {
   const env: NodeJS.ProcessEnv = {
     PATH: [...(granted?.path ?? [BIN_DIR]), process.env.PATH ?? ""].join(":"),

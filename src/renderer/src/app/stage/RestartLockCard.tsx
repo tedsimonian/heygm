@@ -52,7 +52,7 @@ export function RestartLockCard({ lock, onDrawn }: { lock: RestartLock; onDrawn:
                 setBusy(true);
                 setMessage(null);
                 try {
-                  const view = await window.infinitary.secrets.action({ kind: "unlock", password });
+                  const view = await window.heygm.secrets.action({ kind: "unlock", password });
                   setMessage(view.message ?? null);
                 } catch {
                   setMessage(SECRETS_KEYRING_WORDS.unanswered(computer));

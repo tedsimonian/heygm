@@ -111,7 +111,7 @@ async function cpuOf<T>(work: () => T | Promise<T>): Promise<{ ms: number; resul
  * deleted before this returns, so the record the app opens is the seed's.
  */
 export async function timeRecordPlaces(userDataDir: string, runs = 5): Promise<PlaceReading[]> {
-  const copyDir = scratchDir("infinitary-record-places-");
+  const copyDir = scratchDir("heygm-record-places-");
   for (const name of ["firstmate.db", "firstmate.db-wal", "firstmate.db-shm"])
     if (existsSync(join(userDataDir, name)))
       copyFileSync(join(userDataDir, name), join(copyDir, name));

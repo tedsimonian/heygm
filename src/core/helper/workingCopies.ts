@@ -1128,7 +1128,7 @@ export class WorkingCopies {
       }
       const branch = request.branch || defaultTaskBranch(checked(task));
       if (request.bundle && files.bundle && !(await commitOf(repoDir, head))) {
-        const to = `refs/infinitary/sources/${checked(task)}-move`;
+        const to = `refs/heygm/sources/${checked(task)}-move`;
         await takeBundle(repoDir, files.bundle, request.bundle, `refs/heads/${branch}`, to, head);
         await git(repoDir, ["update-ref", "-d", to]).catch(() => {});
       }
@@ -1348,7 +1348,7 @@ export class WorkingCopies {
     if (!workspace && (await this.workspace.removeEmptyWorktreeDir(checked(task)))) return null;
     if (!workspace)
       throw new Error(
-        `Infinitary cannot read the work history in ${this.dir(task)}. The working copy stays here until its history can be read.`,
+        `HeyGM cannot read the work history in ${this.dir(task)}. The working copy stays here until its history can be read.`,
       );
     // Every working copy here was made on its task's branch, which stays the
     // task's wherever its checkout points now, as a reviewer's checks out the
@@ -1375,7 +1375,7 @@ function checked(task: string): string {
 }
 
 /**
- * The name a task's kept work is under in this repository: Infinitary's, or
+ * The name a task's kept work is under in this repository: HeyGM's, or
  * Firstmate 3000's for work kept before this computer was updated; null
  * when there is none.
  */

@@ -35,7 +35,7 @@ const SIM_STOP = {
 
 describe("task stops", () => {
   it("adds, lists and drops stops, saved readable only by the user across a restart", () => {
-    const folder = join(scratchDir("infinitary-stops-"), "task");
+    const folder = join(scratchDir("heygm-stops-"), "task");
     const command = taskStopsCommand(folder, () => 1_700_000_000_000);
     const first = command.add({ ...TART_STOP, cwd: "/Users/someone/work/copy" });
     expect(first.added).toMatchObject({ id: "s1", ...TART_STOP, cwd: "/Users/someone/work/copy" });
@@ -58,7 +58,7 @@ describe("task stops", () => {
   });
 
   it("refuses a stop with no label or no command", () => {
-    const command = taskStopsCommand(join(scratchDir("infinitary-stops-"), "task"), () => 0);
+    const command = taskStopsCommand(join(scratchDir("heygm-stops-"), "task"), () => 0);
     expect(command.add({ label: "", command: "tart stop x" })).toMatchObject({
       refused: "invalid",
     });
@@ -67,7 +67,7 @@ describe("task stops", () => {
   });
 
   it("is taken newest first, once", () => {
-    const folder = join(scratchDir("infinitary-stops-"), "task");
+    const folder = join(scratchDir("heygm-stops-"), "task");
     const command = taskStopsCommand(folder, () => 0);
     command.add(TART_STOP);
     command.add(SIM_STOP);
@@ -76,7 +76,7 @@ describe("task stops", () => {
   });
 
   it("hands its stops to the task that carries the work on, after that task's own", () => {
-    const root = scratchDir("infinitary-stops-");
+    const root = scratchDir("heygm-stops-");
     const from = join(root, "first");
     const to = join(root, "successor");
     taskStopsCommand(from, () => 0).add(TART_STOP);
@@ -105,7 +105,7 @@ const BACKUP = {
 
 describe("task keeps", () => {
   it("records a keep with a kept folder outside the task's folders, saved across a restart", () => {
-    const tasksDir = join(scratchDir("infinitary-keeps-"), "crewmates");
+    const tasksDir = join(scratchDir("heygm-keeps-"), "crewmates");
     const folder = join(tasksDir, "task-7");
     const command = taskStopsCommand(folder, () => 1_700_000_000_000);
     command.add(TART_STOP);
@@ -133,7 +133,7 @@ describe("task keeps", () => {
   });
 
   it("drops a keep without running its remove, and refuses one with a missing part", () => {
-    const folder = join(scratchDir("infinitary-keeps-"), "crewmates", "task");
+    const folder = join(scratchDir("heygm-keeps-"), "crewmates", "task");
     const command = taskStopsCommand(folder, () => 0);
     expect(command.keep({ ...BACKUP, check: "" })).toMatchObject({ refused: "invalid" });
     expect(command.keep({ ...BACKUP, remove: " " })).toMatchObject({ refused: "invalid" });
@@ -144,7 +144,7 @@ describe("task keeps", () => {
   });
 
   it("refuses a keep where the job would run as another user, or the home has no word on keeps", () => {
-    const folder = join(scratchDir("infinitary-keeps-"), "tasks", "task");
+    const folder = join(scratchDir("heygm-keeps-"), "tasks", "task");
     expect(taskStopsCommand(folder, () => 0, undefined, keepsThere(false)).keep(BACKUP)).toEqual({
       text: KEEP_AS_ANOTHER_USER,
       refused: "refused",
@@ -161,7 +161,7 @@ describe("task keeps", () => {
   // INF-15290: a task that moved off a computer leaves the job it kept running there, and
   // the folder of its stops goes; back on that computer it counts its ids from 1 again.
   it("gives a task back on a computer it left a new kept folder, never the one its earlier job keeps", () => {
-    const tasksDir = join(scratchDir("infinitary-keeps-"), "crewmates");
+    const tasksDir = join(scratchDir("heygm-keeps-"), "crewmates");
     const folder = join(tasksDir, "task-7");
     const earlier = taskStopsCommand(folder, () => 0).keep(BACKUP).kept;
     expect(earlier?.folder).toBe(join(keptRoot(tasksDir), "task-7-s1"));
@@ -178,7 +178,7 @@ describe("task keeps", () => {
   // folders and in its work's under one entry, each by its folder's name (`keptJobId`;
   // docs/leftover-programs.md, "A first mate's move"), so two of one task never share a name.
   it("gives a new kept folder a name that neither the first mate's nor the work's kept folders there hold", () => {
-    const data = scratchDir("infinitary-keeps-");
+    const data = scratchDir("heygm-keeps-");
     const asHome = join(data, "crewmates", "task-7");
     const first = taskStopsCommand(asHome, () => 0).keep(BACKUP).kept;
     expect(first?.folder).toBe(join(data, "kept", "task-7-s1"));
@@ -193,7 +193,7 @@ describe("task keeps", () => {
   });
 
   it("hands its keeps to the task that carries the work on, its kept folder unmoved", () => {
-    const tasksDir = join(scratchDir("infinitary-keeps-"), "crewmates");
+    const tasksDir = join(scratchDir("heygm-keeps-"), "crewmates");
     const from = join(tasksDir, "first");
     const to = join(tasksDir, "successor");
     taskStopsCommand(from, () => 0).add(TART_STOP);

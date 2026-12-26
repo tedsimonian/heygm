@@ -65,7 +65,7 @@ export async function home(
 ) {
   const { pairing: pairingOptions, ...connectionOptions } = options;
   const core = standInCore();
-  const devicesDir = join(scratchDir("infinitary-connection-"), "devices");
+  const devicesDir = join(scratchDir("heygm-connection-"), "devices");
   const pairing = new DevicePairing({
     dir: devicesDir,
     onProblem: () => {},

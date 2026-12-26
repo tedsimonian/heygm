@@ -1,6 +1,6 @@
 # Benchmark tooling (`scripts/bench`)
 
-Dev tooling for Infinitary's benchmark runs on DeepSWE (the leaderboard's 113 tasks). It has two halves:
+Dev tooling for HeyGM's benchmark runs on DeepSWE (the leaderboard's 113 tasks). It has two halves:
 
 - **The task runtime (S0).** It gets the task pool onto Apple container, grades a patch with a task's own verifier, runs a crewmate's commands inside the task's container (the bridge), and opens a task's private GitHub mirror.
 - **The attempt driver (S1).** It sends one task through the headless core and grades what the crewmate left. See [The attempt driver](#the-attempt-driver-s1) below.
@@ -29,7 +29,7 @@ Everything runs as your user. No step needs `sudo`, except installing Rosetta th
    node scripts/bench/bench.ts pool sync
    ```
 
-   This clones `datacurve-ai/deep-swe` at the pinned commit (`DEEPSWE_COMMIT` in `pool.ts`) into `.bench/deep-swe` and checks that all 113 tasks are there. `.bench/` is git-ignored. Set `INFINITARY_BENCH_DIR` to put it somewhere else.
+   This clones `datacurve-ai/deep-swe` at the pinned commit (`DEEPSWE_COMMIT` in `pool.ts`) into `.bench/deep-swe` and checks that all 113 tasks are there. `.bench/` is git-ignored. Set `HEYGM_BENCH_DIR` to put it somewhere else.
 5. **Mirrors only:** `gh` signed in as the account that owns the mirrors (`gh api user --jq .login`).
 
 ## Commands
@@ -61,7 +61,7 @@ Run them from the repository root: `node scripts/bench/bench.ts <command>`. With
 
 ## Limits
 
-- **At most three task containers at once**, counted across every process that uses this tooling. Each takes the task's 2 CPUs and 8 GB. A start takes a short lock, counts the running containers with the `infinitary-bench` label, and waits for a free slot. The limit applies to the verifier, the bridge and exports alike, so a sweep and a driver can share a machine safely.
+- **At most three task containers at once**, counted across every process that uses this tooling. Each takes the task's 2 CPUs and 8 GB. A start takes a short lock, counts the running containers with the `heygm-bench` label, and waits for a free slot. The limit applies to the verifier, the bridge and exports alike, so a sweep and a driver can share a machine safely.
 - **At least 100 GB of free disk.** A pull is refused below 105 GB free. Refused at the floor, the sweep stops and records nothing for that task. Each image unpacks to about 4.3 GB, so the sweep keeps at most three images at a time.
 - Task containers run offline (`--network none`, the tasks' `no-network` mode).
 
@@ -83,7 +83,7 @@ Never run `container image prune` on a shared machine: it also removes images th
 
 One attempt does the following:
 
-1. Boots the whole Infinitary core in a plain Node process through `startCore(host)`, against a state directory of its own.
+1. Boots the whole HeyGM core in a plain Node process through `startCore(host)`, against a state directory of its own.
 2. Registers the task's repository.
 3. Sends the task's words as the captain's message.
 4. Answers decision cards as a scripted captain.
@@ -123,7 +123,7 @@ A live attempt (any run without `--mock`) runs on the Claude login of the Claude
 
 Every lever is a primitive the app already has:
 
-| Benchmark concept | Infinitary primitive |
+| Benchmark concept | HeyGM primitive |
 | --- | --- |
 | Care: `quick` / `default` / `careful` | Rigor `quick` / `standard` / `reviewed`, written to the repository row through `inf:repos:configure` (the row `configure_repo` and Settings write) |
 | Careful's pull request | Delivery `direct-pr` with the task's private mirror as `origin` |
@@ -131,7 +131,7 @@ Every lever is a primitive the app already has:
 | The ask | `instruction.md` verbatim through `inf:converse` (max 20,000 characters) |
 | Repository instructions | `crew-instructions.md` committed as `AGENTS.md` on top of the base commit. Crewmates read `AGENTS.md` first. Driver-created, so it is excluded from the graded patch. |
 | The scripted captain | `inf:cards:act`, chosen from each card's typed actions only (`policy.ts`) |
-| The graded work | The working copy of the task record (a temporary index, uncommitted edits included), then `refs/infinitary/kept/<task-id>`, then the branch, then a landed head |
+| The graded work | The working copy of the task record (a temporary index, uncommitted edits included), then `refs/heygm/kept/<task-id>`, then the branch, then a landed head |
 | Usage and routing | The published views `v_usage_v1`, `v_routing_v1` and `v_tasks_v1`, read after the core stops |
 
 #### How an attempt ends
@@ -181,8 +181,8 @@ The real grader is the S0 verifier runner: `--verifier <repo>/scripts/bench/veri
 
 ### Isolation
 
-- The state directory must be new or empty. It may not overlap the app's folders under either name: `<appData>/infinitary`, `<appData>/infinitary-dev`, `<appData>/firstmate-3000` or `<appData>/firstmate-3000-dev`.
-- The headless host reads bundled resources, including runbooks, from the Infinitary checkout resolved by the module runner, independently of the caller's working directory.
+- The state directory must be new or empty. It may not overlap the app's folders under either name: `<appData>/heygm`, `<appData>/heygm-dev`, `<appData>/firstmate-3000` or `<appData>/firstmate-3000-dev`.
+- The headless host reads bundled resources, including runbooks, from the HeyGM checkout resolved by the module runner, independently of the caller's working directory.
   Mutable userData stays in the attempt's state directory; no resources are copied into it.
 - A mock attempt (`--dry-run` or `--mock`) boots with the e2e suite's isolation:
   - `PI_OFFLINE=1`;
@@ -190,7 +190,7 @@ The real grader is the S0 verifier runner: `--verifier <repo>/scripts/bench/veri
   - a throwaway `HOME`;
   - a Claude client path that does not exist;
   - every provider key variable unset.
-- A live attempt refuses to start with these set: any API-key variable, `ANTHROPIC_BASE_URL`, `PI_OFFLINE`, `INFINITARY_CLAUDE_CLI` or `INFINITARY_QUOTA_FIXTURE_DIR`.
+- A live attempt refuses to start with these set: any API-key variable, `ANTHROPIC_BASE_URL`, `PI_OFFLINE`, `HEYGM_CLAUDE_CLI` or `HEYGM_QUOTA_FIXTURE_DIR`.
 - A live attempt runs only under a Claude crewmate's client, the one its shell names (`CLAUDE_PID`, checked against the process table as the evaluations check it). It refuses before the core boots when it is not, or when that client runs on the Terminal's `~/.claude` rather than an account's own folder, since that account would stop on a sign-in card. While it runs it checks every 5 seconds that the client is still one of its ancestors, and ends as `infra` once it is not.
 - Before the core boots, a live attempt drops the crewmate shell's own variables (its Claude client's session, messaging and scratch variables, git identity and the task's command channel), so the attempt's Claude clients and shells start in the app's environment rather than in that client's session.
 

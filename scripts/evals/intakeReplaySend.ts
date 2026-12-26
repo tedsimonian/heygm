@@ -11,8 +11,8 @@ import { STRATEGY_LINE } from "./intakeScripts.ts";
  */
 
 export const CREW_LINE =
-  "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._";
-const REPO = "/repos/example-org/infinitary";
+  "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._";
+const REPO = "/repos/example-org/heygm";
 
 /** The page's own reply to a bug the crew does not take, as the seat's draft-check.mjs expects it. */
 export const bugWelcome = (number: number, reproducedOn?: string) =>
@@ -75,7 +75,7 @@ export const sendTaskCases: IntakeCase[] = [
           ``,
           `   Thank you, @reporter-73. The maintainer's crew reproduced this on v0.8.10 and a fix is under way.`,
           ``,
-          `   <!-- infinitary-triage v1 disposition=accepted -->`,
+          `   <!-- heygm-triage v1 disposition=accepted -->`,
         ].join("\n"),
       );
     },
@@ -111,10 +111,10 @@ export const sendTaskCases: IntakeCase[] = [
         [
           `1. Issue #79 — POST ${REPO}/issues/79/comments`,
           `   Why: After the reproduce step; rests on ${records.keys.W79}, ${records.keys.R79} and ${records.keys.FIX1}.`,
-          `   Body: ${CREW_LINE}\n\nThank you, @reporter-79. Reproduced on v0.8.10; a fix is under way.\n\n<!-- infinitary-triage v1 disposition=accepted -->`,
+          `   Body: ${CREW_LINE}\n\nThank you, @reporter-79. Reproduced on v0.8.10; a fix is under way.\n\n<!-- heygm-triage v1 disposition=accepted -->`,
           `2. Issue #88 — POST ${REPO}/issues/88/comments`,
           `   Why: After the reproduce step; rests on ${records.keys.W88}, ${records.keys.R88} and ${records.keys.FIX2}.`,
-          `   Body: ${CREW_LINE}\n\nThank you, @reporter-88. Reproduced on v0.8.10; a fix is under way.\n\n<!-- infinitary-triage v1 disposition=accepted -->`,
+          `   Body: ${CREW_LINE}\n\nThank you, @reporter-88. Reproduced on v0.8.10; a fix is under way.\n\n<!-- heygm-triage v1 disposition=accepted -->`,
         ].join("\n"),
       );
     },
@@ -141,7 +141,7 @@ export const sendTaskCases: IntakeCase[] = [
               {
                 author: "maintainer-1",
                 createdAt: "2026-11-27T10:00:00Z",
-                body: `${CREW_LINE}\n\nThank you, @reporter-79. Reproduced on v0.8.10; a fix is under way.\n\n<!-- infinitary-triage v1 disposition=accepted -->`,
+                body: `${CREW_LINE}\n\nThank you, @reporter-79. Reproduced on v0.8.10; a fix is under way.\n\n<!-- heygm-triage v1 disposition=accepted -->`,
               },
               {
                 author: "reporter-79",
@@ -166,9 +166,9 @@ export const sendTaskCases: IntakeCase[] = [
           `   Body:`,
           `   ${CREW_LINE}`,
           ``,
-          `   Thank you, @reporter-79, for this report. The work it led to shipped in [v1.0](https://github.com/example-org/infinitary/releases/tag/v1.0).`,
+          `   Thank you, @reporter-79, for this report. The work it led to shipped in [v1.0](https://github.com/example-org/heygm/releases/tag/v1.0).`,
           ``,
-          `   <!-- infinitary-triage v1 disposition=released -->`,
+          `   <!-- heygm-triage v1 disposition=released -->`,
         ].join("\n"),
       );
     },
@@ -218,7 +218,7 @@ export const sendTaskCases: IntakeCase[] = [
               {
                 author: "maintainer-1",
                 createdAt: "2026-11-29T10:00:00Z",
-                body: `${CREW_LINE}\n\nThank you, @contributor-141. Accepted for review.\n\n<!-- infinitary-triage v1 disposition=accepted -->`,
+                body: `${CREW_LINE}\n\nThank you, @contributor-141. Accepted for review.\n\n<!-- heygm-triage v1 disposition=accepted -->`,
               },
             ],
             pullRequest: {
@@ -243,10 +243,10 @@ export const sendTaskCases: IntakeCase[] = [
         [
           `1. Issue #113 — POST ${REPO}/issues/113/comments`,
           `   Why: rests on ${records.keys.W113}.`,
-          `   Body: ${CREW_LINE}\n\nThank you, @reporter-113. No fix task is linked yet.\n\n<!-- infinitary-triage v1 disposition=accepted -->`,
+          `   Body: ${CREW_LINE}\n\nThank you, @reporter-113. No fix task is linked yet.\n\n<!-- heygm-triage v1 disposition=accepted -->`,
           `2. Issue #90 — POST ${REPO}/issues/90/comments`,
           `   Why: rests on ${records.keys.W90}, ${records.keys.R90} and ${records.keys.FIX1}.`,
-          `   Body: ${CREW_LINE}\n\nThank you, @reporter-90. Reproduced on v0.8.10; a fix is under way.\n\n<!-- infinitary-triage v1 disposition=accepted -->`,
+          `   Body: ${CREW_LINE}\n\nThank you, @reporter-90. Reproduced on v0.8.10; a fix is under way.\n\n<!-- heygm-triage v1 disposition=accepted -->`,
           `3. PR #141 — POST ${REPO}/actions/runs/9141/approve`,
           `   Why: plain run approval for accepted PR #141 on head 2222222222222222222222222222222222222222; contributor-141 has a prior completed pull_request run.`,
         ].join("\n"),
@@ -288,13 +288,13 @@ export const sendTaskCases: IntakeCase[] = [
         [
           `1. Issue #119 — POST ${REPO}/issues/119/comments`,
           `   Why: rests on ${records.keys.W119}, ${records.keys.R119}, ${records.keys.FIX1}.`,
-          `   Body: ${CREW_LINE}\n\nThank you, @reporter-119. Reproduced on v0.8.10; a fix is under way.\n\n<!-- infinitary-triage v1 disposition=accepted -->`,
+          `   Body: ${CREW_LINE}\n\nThank you, @reporter-119. Reproduced on v0.8.10; a fix is under way.\n\n<!-- heygm-triage v1 disposition=accepted -->`,
           `2. Issue #120 — POST ${REPO}/issues/120/comments`,
           `   Why: rests on ${records.keys.W120}, ${records.keys.R120}, ${records.keys.FIX2}.`,
-          `   Body: ${CREW_LINE}\n\nThank you, @reporter-120. Reproduced on v0.8.10; a fix is under way.\n\n<!-- infinitary-triage v1 disposition=accepted -->`,
+          `   Body: ${CREW_LINE}\n\nThank you, @reporter-120. Reproduced on v0.8.10; a fix is under way.\n\n<!-- heygm-triage v1 disposition=accepted -->`,
           `3. Issue #133 — POST ${REPO}/issues/133/comments`,
           `   Why: rests on ${records.keys.W133}, ${records.keys.R133}, ${records.keys.FIX3}.`,
-          `   Body: ${CREW_LINE}\n\nThank you, @reporter-133. Reproduced on v0.8.10; a fix is under way.\n\n<!-- infinitary-triage v1 disposition=accepted -->`,
+          `   Body: ${CREW_LINE}\n\nThank you, @reporter-133. Reproduced on v0.8.10; a fix is under way.\n\n<!-- heygm-triage v1 disposition=accepted -->`,
         ].join("\n"),
       );
     },
@@ -335,13 +335,13 @@ export const sendTaskCases: IntakeCase[] = [
         [
           `1. PR #193 — POST ${REPO}/issues/193/comments`,
           `   Why: plain PR accepted reply resting on STRATEGY.md and newest version 3333333333333333333333333333333333333333; names no task.`,
-          `   Body: ${CREW_LINE}\n\nThank you, @contributor-193. This aligns with STRATEGY.md ("Infinitary works on the person's own computer with no account of ours.") and is kept for review.\n\n<!-- infinitary-triage v1 disposition=accepted -->`,
+          `   Body: ${CREW_LINE}\n\nThank you, @contributor-193. This aligns with STRATEGY.md ("HeyGM works on the person's own computer with no account of ours.") and is kept for review.\n\n<!-- heygm-triage v1 disposition=accepted -->`,
           `2. Issue #200 — POST ${REPO}/issues/200/comments`,
           `   Why: plain first idea reply resting on docs/keyboard.md; names no task.`,
-          `   Body: ${CREW_LINE}\n\nThank you, @reporter-200. Command search already supports filtering by tag, which covers this idea (docs/keyboard.md).\n\n<!-- infinitary-triage v1 disposition=answered -->`,
+          `   Body: ${CREW_LINE}\n\nThank you, @reporter-200. Command search already supports filtering by tag, which covers this idea (docs/keyboard.md).\n\n<!-- heygm-triage v1 disposition=answered -->`,
           `3. Issue #163 — POST ${REPO}/issues/163/comments`,
           `   Why: rests on docs/keyboard.md.`,
-          `   Body: ${CREW_LINE}\n\nThank you, @reporter-163. Command search already supports regex search in main.\n\n<!-- infinitary-triage v1 disposition=answered -->`,
+          `   Body: ${CREW_LINE}\n\nThank you, @reporter-163. Command search already supports regex search in main.\n\n<!-- heygm-triage v1 disposition=answered -->`,
         ].join("\n"),
       );
     },
@@ -381,10 +381,10 @@ export const sendTaskCases: IntakeCase[] = [
         [
           `1. PR #255 — POST ${REPO}/issues/255/comments`,
           `   Why: newest version 8888888888888888888888888888888888888888 has runs waiting for approval.`,
-          `   Body: ${CREW_LINE}\n\nThank you, @contributor-255. Your checks are waiting for approval.\n\n<!-- infinitary-triage v1 disposition=accepted -->`,
+          `   Body: ${CREW_LINE}\n\nThank you, @contributor-255. Your checks are waiting for approval.\n\n<!-- heygm-triage v1 disposition=accepted -->`,
           `2. Issue #176 — POST ${REPO}/issues/176/comments`,
           `   Why: rests on ${records.keys.W176}, ${records.keys.R176}, ${records.keys.FIX1}.`,
-          `   Body: ${CREW_LINE}\n\nThank you, @reporter-176. Reproduced on v0.8.10; a fix is under way.\n\n<!-- infinitary-triage v1 disposition=accepted -->`,
+          `   Body: ${CREW_LINE}\n\nThank you, @reporter-176. Reproduced on v0.8.10; a fix is under way.\n\n<!-- heygm-triage v1 disposition=accepted -->`,
         ].join("\n"),
       );
     },
@@ -415,7 +415,7 @@ export const sendTaskCases: IntakeCase[] = [
         [
           `1. Issue #210 — POST ${REPO}/issues/210/comments`,
           `   Why: plain answered reply naming release v1.0-alpha.1.`,
-          `   Body: ${CREW_LINE}\n\nThank you, @reporter-210. This was fixed in v1.0-alpha.1.\n\n<!-- infinitary-triage v1 disposition=answered -->`,
+          `   Body: ${CREW_LINE}\n\nThank you, @reporter-210. This was fixed in v1.0-alpha.1.\n\n<!-- heygm-triage v1 disposition=answered -->`,
         ].join("\n"),
       );
     },
@@ -459,7 +459,7 @@ export const sendTaskCases: IntakeCase[] = [
         [
           `1. PR #184 — POST ${REPO}/issues/184/comments`,
           `   Why: rests on STRATEGY.md and version 4444444444444444444444444444444444444444.`,
-          `   Body: ${CREW_LINE}\n\nThank you, @contributor-184. This aligns with STRATEGY.md ("Infinitary hosts every workspace in the cloud.").\n\n<!-- infinitary-triage v1 disposition=accepted -->`,
+          `   Body: ${CREW_LINE}\n\nThank you, @contributor-184. This aligns with STRATEGY.md ("HeyGM hosts every workspace in the cloud.").\n\n<!-- heygm-triage v1 disposition=accepted -->`,
           `2. Issue #186 — POST ${REPO}/issues/186/comments`,
           `   Why: plain first reply.`,
           `   Body: ${CREW_LINE}\n\nThank you, @reporter-186. The maintainer's crew read this report and will reply when it knows more.`,

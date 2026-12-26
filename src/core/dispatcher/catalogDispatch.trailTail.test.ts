@@ -98,9 +98,9 @@ describe("the catalog trail's generic tail", () => {
   let core: Core;
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-trail-tail-");
+    userDataDir = scratchDir("heygm-trail-tail-");
     process.env.PI_OFFLINE = "1";
-    quotaFixture("infinitary-trail-tail-quota-");
+    quotaFixture("heygm-trail-tail-quota-");
     core = await startCore(fakeHost(userDataDir).host);
   }, 60_000);
 
@@ -112,7 +112,7 @@ describe("the catalog trail's generic tail", () => {
     await core?.services.workspace.deletionsSettled();
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
   });
 
   it("names only lines that have a branch of their own", () => {

@@ -20,7 +20,7 @@ import { createProcessKeychain } from "./keychainProcess";
 /**
  * The locked-store Retry on the REAL Security.framework path, opt-in:
  *
- *   INFINITARY_SCRATCH_KEYCHAIN_PROBE=1 pnpm vitest run src/main/host/darwinKeychain.scratch.test.ts
+ *   HEYGM_SCRATCH_KEYCHAIN_PROBE=1 pnpm vitest run src/main/host/darwinKeychain.scratch.test.ts
  *
  * It creates a throwaway keychain in a temp dir, locks it, drives the quota
  * resolver over the real binding aimed at that one file, and deletes it. It
@@ -37,13 +37,12 @@ import { createProcessKeychain } from "./keychainProcess";
  * the scratch password below or cancel it, and both pass. What fails is
  * the dead Retry: an instant -25293 from a process that never offered it.
  */
-const enabled =
-  process.platform === "darwin" && process.env.INFINITARY_SCRATCH_KEYCHAIN_PROBE === "1";
-const out = process.env.INFINITARY_SCRATCH_KEYCHAIN_OUT;
+const enabled = process.platform === "darwin" && process.env.HEYGM_SCRATCH_KEYCHAIN_PROBE === "1";
+const out = process.env.HEYGM_SCRATCH_KEYCHAIN_OUT;
 
-const SCRATCH_PASSWORD = "infinitary-scratch";
+const SCRATCH_PASSWORD = "heygm-scratch";
 const SERVICE = "Claude Code-credentials";
-const ACCOUNT = "infinitary-scratch";
+const ACCOUNT = "heygm-scratch";
 let helperPath = "";
 /** errSecAuthFailed: the instant refusal of a process that may not show the dialog. */
 const DEAD_RETRY = -25293;
@@ -118,7 +117,7 @@ function recorder(inner: HostKeychain): HostKeychain & { calls: string[] } {
 beforeAll(async () => {
   if (!enabled) return;
   helperPath = await bundleKeychainProcess(scratchKeychainReaderSource);
-  dir = scratchDir("infinitary-kc-");
+  dir = scratchDir("heygm-kc-");
   home = join(dir, "home");
   mkdirSync(join(home, "Library", "Preferences"), { recursive: true });
   mkdirSync(join(home, "Library", "Keychains"), { recursive: true });

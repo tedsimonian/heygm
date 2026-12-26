@@ -22,7 +22,7 @@ const RUNNING: TailscaleStatus = {
   enabled: true,
   state: "running",
   available: true,
-  dnsName: "infinitary-mini.tail.ts.net",
+  dnsName: "heygm-mini.tail.ts.net",
   ips: ["100.64.0.10"],
 };
 

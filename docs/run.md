@@ -1,41 +1,41 @@
-# Infinitary started by a command
+# HeyGM started by a command
 
-How Infinitary runs with no window, started by a command: `<app> run` starts the whole app - its record, first mate, crew and scheduler - and keeps it running until it is stopped (INF-1228's approved plan, piece 1).
-It is for a computer or an account where nobody sits at Infinitary's window, such as a second macOS account that runs the crew while the everyday account only controls it.
+How HeyGM runs with no window, started by a command: `<app> run` starts the whole app - its record, first mate, crew and scheduler - and keeps it running until it is stopped (INF-1228's approved plan, piece 1).
+It is for a computer or an account where nobody sits at HeyGM's window, such as a second macOS account that runs the crew while the everyday account only controls it.
 
 ## Who owns what
 
 The app owns what no starter can do: running with no window, a clean stop, and an exit with its reason.
 Whatever runs the command owns everything about how it runs: when it starts (at boot, at login or by hand), as which account, whether it starts again after a crash or an update, its priority, its log and its settings file.
 So the app adds no option per setup: a macOS boot entry, a Linux service, a login item and a terminal all run the same command.
-Infinitary's own window is one more such starter: opened with no command running, it sets the command up with this account's service manager and opens beside it ("The window starts it" below).
+HeyGM's own window is one more such starter: opened with no command running, it sets the command up with this account's service manager and opens beside it ("The window starts it" below).
 On screen the mode is called "started by a command", beside Settings' "Start at login"; the words server, service, daemon and headless stay off the app's screens (`docs/vocabulary.md`).
 
 ## The command
 
-`<app> run`, where `<app>` is `Infinitary.app/Contents/MacOS/Infinitary` on a Mac, `infinitary` from a Linux package, the AppImage file itself, or `electron . run` in a checkout.
+`<app> run`, where `<app>` is `HeyGM.app/Contents/MacOS/HeyGM` on a Mac, `heygm` from a Linux package, the AppImage file itself, or `electron . run` in a checkout.
 Chromium's own switches may stand before `run`, as they may before `work` (`commandWords`, `src/main/workCommand.ts`); `<app> work run` is the work mode's own command, never this one (`docs/helper.md`).
 `<app> run --settings <file>` names a settings file ("A settings file" below); `--agent <label>` after it is the mark this app's own Windows task gives its run ("On Windows" below); any other word after `run` prints how to use it and exits 2.
 
 The main entry (`src/main/index.ts`) reads the words before anything of the app loads (`runCommand`, `src/main/runCommand.ts`) and starts the app itself (`startApp`, `src/main/app.ts`) with no window:
 
 - **The same app.**
-  It opens the same data folder the app with its window opens in that account, holds the same single-instance lock, and starts the same core, connection and scheduler, so a device paired with that account's Infinitary reaches it as it reaches the window.
+  It opens the same data folder the app with its window opens in that account, holds the same single-instance lock, and starts the same core, connection and scheduler, so a device paired with that account's HeyGM reaches it as it reaches the window.
 - **No window.**
   It opens no window, menu or icon in the top bar, and on a Mac its activation policy is `prohibited`, so macOS lists it as background-only with no Dock icon.
-  On a Mac it runs from a file of its own inside the app, so clicking Infinitary in the Dock, Spotlight or Finder, or `open -a`, starts the window beside it however busy the command is ("Opened while it runs" below).
+  On a Mac it runs from a file of its own inside the app, so clicking HeyGM in the Dock, Spotlight or Finder, or `open -a`, starts the window beside it however busy the command is ("Opened while it runs" below).
   The only windows it draws are hidden pages: a task's browser and the checks of a card's demo recording or a preview's font.
   The last of them closing is no reason to quit.
 - **A display of its own on Linux.**
   Before Chromium opens a display, it starts Xvfb with a key of its own in the data folder, `display.auth`, as the work mode does (`startOwnDisplay`, `src/main/ownDisplay.ts`; `docs/helper.md`, "No screen needed"), so its hidden pages draw with nobody logged in.
   The files command refuses that key and any part file a start left beside it, and the one-time move leaves both behind (`docs/files.md`, "What is refused").
   Its graphics then run as a thread of the run (`--in-process-gpu`) and off the hardware, as the work mode's do, so they composite on that display too: a GPU process of its own would keep the desktop's `DISPLAY` the run started with, as the Linux user service starts it inside a desktop session, ask it for a window only the run's display has, and crash (#610).
-  With no Xvfb and no display, it says "Infinitary needs Xvfb to run on a computer with no screen." and "Install Xvfb with your system's software, then run this again." and exits 1.
+  With no Xvfb and no display, it says "HeyGM needs Xvfb to run on a computer with no screen." and "Install Xvfb with your system's software, then run this again." and exits 1.
   With Xvfb that would not start and no display, it says so and why, in the work mode's words, and exits 1 (`docs/helper.md`, "No screen needed", "Xvfb that would not start").
 - **Nobody to ask.**
   Voice is not prepared, and an installed Linux app's checks at start (`docs/linux-packages.md`, "What the app checks at start") are said instead of asked: with no git it exits 1, and with Chromium's sandbox off it says so and runs, since its starter chose to start it that way.
 
-Once its core runs, it says "Infinitary is running here with no window, started by a command." on its output; the notes the app's parts leave go to the same output, each starting with `[`.
+Once its core runs, it says "HeyGM is running here with no window, started by a command." on its output; the notes the app's parts leave go to the same output, each starting with `[`.
 While it holds the folder it keeps `run.json` there, with its process number, start time, startup progress and an environment reading, and takes it away as it ends.
 On a Mac the environment's Keychain reading needs the app ready, and the app is ready only once the run's start has returned, so `run.json` is written first and takes the reading when it arrives, a moment later; until then `status` says no environment reading was recorded, and a reading that arrives after the run ended is not written (INF-1659's check on a disposable Mac found a run that waited for it never started).
 On Linux, and on an isolated or switched data folder, the reading is written with the note at once, so a run that ends right away, as with a settings file it cannot use, keeps it in its last stop.
@@ -44,32 +44,32 @@ A refused second start owns neither file, so it cannot replace the running comma
 
 ## Before it starts
 
-When the one-time move from Firstmate 3000 is due (`docs/saved-data-compatibility.md`, "The one-time move"), the run makes it in its terminal before Chromium opens either folder, then goes on from Infinitary's own folder (`runHandOverInTerminal`, `src/main/runHandOver.ts`).
+When the one-time move from Firstmate 3000 is due (`docs/saved-data-compatibility.md`, "The one-time move"), the run makes it in its terminal before Chromium opens either folder, then goes on from HeyGM's own folder (`runHandOverInTerminal`, `src/main/runHandOver.ts`).
 The entry awaits the app's start before Electron is ready, so the move runs while no browser profile is open, and the run needs no second start.
 Its lines go to its output and are the window's hand-over in words a terminal shows:
 
 - **An older copy with no window.**
   When an older copy's background work or a run a command started holds the older folder, the run takes over from it as the window's hand-over does (`docs/saved-data-compatibility.md`, "An older copy still running"): it says "Stopping Firstmate 3000's background work" with the window's words, lets go of its background agent, asks it to save and stop, and waits up to fifteen seconds.
 - **Asking before forcing.**
-  A copy that has not let go by then is ended only when the person types yes at the run's terminal: Infinitary says "Firstmate 3000 has not stopped", that stopping it now ends it without waiting for it to save, and asks "Type yes to stop it now:".
+  A copy that has not let go by then is ended only when the person types yes at the run's terminal: HeyGM says "Firstmate 3000 has not stopped", that stopping it now ends it without waiting for it to save, and asks "Type yes to stop it now:".
   Any other answer leaves it running and ends the run.
   A run with no terminal to answer, as a service manager starts one, never ends it: it says to run this again in a terminal to stop it now, and ends.
   Either way nothing is changed, and the agents the take-over let go start again.
 - **The move, step by step.**
   It says where the move starts and that Firstmate 3000's folder stays as a recovery copy, how much it copies, when it checks the copy, how far it is at most every fifteen seconds, and when the work is in.
-  Once the work is in, it turns start at login on as the older app had it and hands the older background to Infinitary's label, as the window's move does.
+  Once the work is in, it turns start at login on as the older app had it and hands the older background to HeyGM's label, as the window's move does.
 - **A stop meanwhile.**
-  Ctrl-C, SIGTERM or SIGHUP while it hands over stops the move before its copy is checked, with nothing changed, starts again the agents the take-over let go, says "Infinitary stopped." and exits 0; the move starts again the next time Infinitary runs.
+  Ctrl-C, SIGTERM or SIGHUP while it hands over stops the move before its copy is checked, with nothing changed, starts again the agents the take-over let go, says "HeyGM stopped." and exits 0; the move starts again the next time HeyGM runs.
   At the question, Ctrl-C answers it the same way.
 - **What only the window asks.**
-  When both folders hold work, the run says to open Infinitary with its window once to choose the work it opens, then run this again.
+  When both folders hold work, the run says to open HeyGM with its window once to choose the work it opens, then run this again.
   An older copy with its window open keeps the person's own Quit: the run says to quit it, then run this again.
 
 Any other reason the move cannot go on now - another launch moving the same folders, newer saved work, too little room, or a failed copy - ends the run with 1, saying what happened and what to do on its error output.
 
 ## Opened while it runs
 
-On a Mac, a click on Infinitary in the Dock, Spotlight or Finder, or `open -a`, starts the app's window while a command runs, even one too busy or stuck to answer anything.
+On a Mac, a click on HeyGM in the Dock, Spotlight or Finder, or `open -a`, starts the app's window while a command runs, even one too busy or stuck to answer anything.
 Such a click goes to a running copy that lives at the app's folder or runs the app's main executable, and a command whose main thread is stuck never answers it.
 So the packaged app has two executables of its own, both compiled from `scripts/mac-app-launcher.m` and put in place by `scripts/place-mac-app-launcher.mjs` in electron-builder's `afterPack` (`scripts/after-pack.mjs`): the main executable, `Contents/MacOS/<name>`, in place of Electron's, and beside it the background file, `Contents/MacOS/<name> Background`.
 Each starts Electron as Electron's own executable does, after one choice.
@@ -92,7 +92,7 @@ A command an earlier version started runs from the main executable until it ends
 
 ## Stopping and its reasons
 
-Ctrl-C, SIGTERM or SIGHUP stops it the way quitting the app does: the core stops its crew, scheduler and connection (`deferCoreDisposal`, `src/main/lifecycle.ts`), it says "Infinitary stopped.", and it exits 0.
+Ctrl-C, SIGTERM or SIGHUP stops it the way quitting the app does: the core stops its crew, scheduler and connection (`deferCoreDisposal`, `src/main/lifecycle.ts`), it says "HeyGM stopped.", and it exits 0.
 On Windows, where one program cannot ask another to stop cleanly, Stop writes `run-stop.json` in the data folder instead, and the run stops the same way once it reads one written after its own start ("On Windows" below).
 On every system, a stop for one run alone - a window that lets the command go, or Start it here over a run started by hand - writes `run-stop-for.json` naming that run by its process and start, never a signal to its process number, which another program may have taken by the time it arrives; only that run honours it.
 A run reads these files, and a force stop asked of it, only once its folder and saved data are accepted, so a run that refuses its folder ends with them as they were, and one still starting reads a stop asked meanwhile once it has started.
@@ -103,14 +103,14 @@ When it cannot start, it says why on its error output and exits 1, where the app
 
 | Why | What it says |
 | --- | --- |
-| The app is already open in this account, or another command runs it | "Infinitary is already open here, as this user." and "Quit it, then run this again." |
-| Infinitary's one-time move from Firstmate 3000 cannot go on now ("Before it starts" above) | what stopped it and what to do, such as "Firstmate 3000 is still open here, and it holds your saved work. Quit Firstmate 3000, then run this again." |
+| The app is already open in this account, or another command runs it | "HeyGM is already open here, as this user." and "Quit it, then run this again." |
+| HeyGM's one-time move from Firstmate 3000 cannot go on now ("Before it starts" above) | what stopped it and what to do, such as "Firstmate 3000 is still open here, and it holds your saved work. Quit Firstmate 3000, then run this again." |
 | A move holds the folder | the refusal page's title and reason, as two lines |
 | The folder moved, or newer saved work is in it | the refusal page's title and reason, as two lines, and it exits 65 (`EX_DATAERR`) instead of 1, or 0 when a Mac's own agent started it (below) |
-| This account's Infinitary controls a first mate on another computer (`docs/view.md`) | "Infinitary here controls your first mate on another computer, so there is nothing for a command to run here." and "Leave it from Infinitary's window here first, then run this again." |
-| Anything else stopped its start | "Infinitary could not start: " and the reason |
+| This account's HeyGM controls a first mate on another computer (`docs/view.md`) | "HeyGM here controls your first mate on another computer, so there is nothing for a command to run here." and "Leave it from HeyGM's window here first, then run this again." |
+| Anything else stopped its start | "HeyGM could not start: " and the reason |
 
-A start that throws before the app is ready ends the same way, with "Infinitary could not start: ", the error's message and 1: loading the app's code, writing its own display's key in the data folder on Linux, or keeping the folder private on Windows (`src/main/index.ts`).
+A start that throws before the app is ready ends the same way, with "HeyGM could not start: ", the error's message and 1: loading the app's code, writing its own display's key in the data folder on Linux, or keeping the folder private on Windows (`src/main/index.ts`).
 Left to Electron, a rejected entry reaches only the process's uncaught-exception listeners, which log it (`src/main/processErrors.ts`), and the run would stay up saying nothing, which a service manager that starts a failed run again never does.
 A Linux run with no display at all would still end, with Electron's words and the error's stack, only because Chromium then finds no screen to start on.
 
@@ -122,7 +122,7 @@ On a Mac, launchd cannot spare one exit code, so a run its own agent started (`s
 Since launchd leaves a clean end as it is, nothing starts that run again until its agent's next start, such as the next login with Start at login on; the agent stays in place, as the Linux service does.
 
 A run whose first mate moved to another computer ends for good (`docs/devices.md`, "Moving the first mate"): it says "Your first mate moved to another computer, so this run ends for good.", forgets its background so nothing starts it again, and exits 0.
-A run reset from a computer that controls it ends for good the same way (`docs/reset.md`, "A first mate with no window"): it says "Infinitary here was reset, so this run ends for good, and Infinitary opens on the welcome screen next time.", and a window beside it starts again, which finishes the reset.
+A run reset from a computer that controls it ends for good the same way (`docs/reset.md`, "A first mate with no window"): it says "HeyGM here was reset, so this run ends for good, and HeyGM opens on the welcome screen next time.", and a window beside it starts again, which finishes the reset.
 A move that failed after the first mate stopped, or that the captain answered by choosing to start the first mate again on the old home, ends the run with 75 as an update does, so its background starts it again here with nothing lost.
 It says "Your first mate starts again here, so this run ends." and "Start it again if nothing starts it for you.", and records the stop as `restart`, so a window beside it shows its ordinary stop words, never an update's.
 
@@ -143,7 +143,7 @@ The file is one JSON object, read once as the run starts, relative to where the 
   The run's output notes `[host-env] children search the settings path, <n> entries`.
 
 `path` is the only setting; any other name refuses rather than being ignored, so a misspelled `paths` never starts a run that searches none of the folders it meant.
-A file it cannot use ends the run before its core starts: it says "Infinitary could not use the settings file <file>: <reason>." and "Fix the file, then run this again." on its error output, keeps both lines as its last stop for `status`, and exits 78 (`EX_CONFIG`), so a starter can tell a file to fix from another failed start (`RUN_SETTINGS_EXIT`, `src/main/runCommand.ts`); a run a Mac's own agent started exits 0 instead, as for a refused folder ("Stopping and its reasons" above).
+A file it cannot use ends the run before its core starts: it says "HeyGM could not use the settings file <file>: <reason>." and "Fix the file, then run this again." on its error output, keeps both lines as its last stop for `status`, and exits 78 (`EX_CONFIG`), so a starter can tell a file to fix from another failed start (`RUN_SETTINGS_EXIT`, `src/main/runCommand.ts`); a run a Mac's own agent started exits 0 instead, as for a refused folder ("Stopping and its reasons" above).
 The reasons are a missing or unreadable file, a folder, text that is not JSON, anything but one object, a setting it does not know, no `path`, a `path` that is not a list of folders, and a folder that is not a full path or holds the separator (`readRunSettings`, `src/main/runSettings.ts`).
 `--settings` with no file prints the usage and exits 2.
 The file is the starter's, as the account and the start are: the app never writes it, and it holds no sign-in, since Claude signs in only where someone is logged in ("Not yet").
@@ -190,11 +190,11 @@ The status command itself never queries the Keychain or creates a display, so an
 
 ## A link by command
 
-`<app> link` prints a one-use link another computer's Infinitary joins with at its first launch, and `<app> link --phone` prints a code the phone app scans, with the same link under it (INF-1228's approved plan, piece 3).
-It asks the Infinitary running in this account, started by a command or with its window, so the link joins that app's first mate; it starts nothing, opens no window, takes no lock and works on Linux without a display.
+`<app> link` prints a one-use link another computer's HeyGM joins with at its first launch, and `<app> link --phone` prints a code the phone app scans, with the same link under it (INF-1228's approved plan, piece 3).
+It asks the HeyGM running in this account, started by a command or with its window, so the link joins that app's first mate; it starts nothing, opens no window, takes no lock and works on Linux without a display.
 It finds the data folder as `status` does, and asks at that folder's phone door with the door's key (`docs/devices.md`, "A phone that joins by its address"), so `DevicePairing` makes the link exactly as Settings -> Devices does: one use, ten minutes, and for a phone the addresses a phone reaches first.
 The words above the link are the ones Settings -> Devices shows (`LINK_SAY`, `src/shared/devices.ts`), and the line under it says how long it works.
-For a phone, after those words and just above the code, it prints where the phone gets Infinitary: the App Store sentence with the listing's address (`settingsDevicesPanelPhoneAppStore`, `APP_STORE_PAGE` in `src/shared/sitePages.ts`), and under it, once Infinitary is listed on Google Play, the Google Play sentence with that listing's address (`settingsDevicesPanelPhoneGooglePlay`, `GOOGLE_PLAY_PAGE`), which Settings -> Devices shows as codes instead of words (`phoneAppStores`).
+For a phone, after those words and just above the code, it prints where the phone gets HeyGM: the App Store sentence with the listing's address (`settingsDevicesPanelPhoneAppStore`, `APP_STORE_PAGE` in `src/shared/sitePages.ts`), and under it, once HeyGM is listed on Google Play, the Google Play sentence with that listing's address (`settingsDevicesPanelPhoneGooglePlay`, `GOOGLE_PLAY_PAGE`), which Settings -> Devices shows as codes instead of words (`phoneAppStores`).
 On Linux and Windows, when this computer's own firewall may keep the other computer out, it then prints what Settings -> Devices says of it, two lines and the one line to run, such as `sudo ufw allow 47623/tcp` (`firewallWords`; `docs/devices.md`, "A home's firewall"); a server started by a command has no window to show it.
 The phone's code is drawn from the same modules as the one in Settings -> Devices (`phoneCodeModules`, `src/shared/phoneCode.ts`), in half blocks, black on white whatever the terminal's own colors, with the margin a camera needs.
 `--json` prints one object instead, `schemaVersion` 1, `for` (`computer` or `phone`), `link` and `expiresAt`; it draws no code and reads no firewall.
@@ -203,10 +203,10 @@ With no link it exits 1 and says why on its error output:
 
 | What it read | What it says |
 | --- | --- |
-| No door answers and no app holds the data folder | "Infinitary is not running here, as this user." and "Start it with infinitary run, or open it, then run this again." |
-| An app holds the folder but no door answers, as an older app or one that has not opened its door yet | "Infinitary is open here, but it did not answer this command." and "Quit it and start it again, then run this again." |
-| This account's Infinitary controls a first mate on another computer (`docs/view.md`) | "Infinitary here controls your first mate on another computer." and "Make the link on that computer instead." |
-| Pairing made no link, as when the saved device list is unreadable | "Infinitary here could not make a link: " and pairing's reason |
+| No door answers and no app holds the data folder | "HeyGM is not running here, as this user." and "Start it with heygm run, or open it, then run this again." |
+| An app holds the folder but no door answers, as an older app or one that has not opened its door yet | "HeyGM is open here, but it did not answer this command." and "Quit it and start it again, then run this again." |
+| This account's HeyGM controls a first mate on another computer (`docs/view.md`) | "HeyGM here controls your first mate on another computer." and "Make the link on that computer instead." |
+| Pairing made no link, as when the saved device list is unreadable | "HeyGM here could not make a link: " and pairing's reason |
 
 An app holds the folder when Chromium's lock there is held: on a Mac or Linux the lock names its process, which must be alive, and on Windows it is a file that names none, read as held while the app keeps it open (`lockHolder`, `src/main/runCommand.ts`).
 The link reaches this command's output alone: the door writes it to no log, and the command is this account's, as the door's key is.
@@ -214,7 +214,7 @@ The link reaches this command's output alone: the door writes it to no log, and 
 
 ## Control from another computer
 
-Another computer's Infinitary that joins a first mate a command started controls it as it controls any first mate (`docs/view.md`, "What the window asks"), and the same rule answers a view of a first mate with its window.
+Another computer's HeyGM that joins a first mate a command started controls it as it controls any first mate (`docs/view.md`, "What the window asks"), and the same rule answers a view of a first mate with its window.
 What is left to a command's own first mate is its window's absence:
 
 - **Pages it would open.**
@@ -231,10 +231,10 @@ What is left to a command's own first mate is its window's absence:
 ## After an update
 
 Every account on a computer runs the one installed app, so updating it in one account replaces the program a command runs in another.
-Once a minute the run reads which file the installed program is - its device, inode and time, so a replaced file reads as another whatever its version says - and once it is another, it says "Infinitary here was updated, so this run ends." and "Start it again to run the new version.", stops as it does on a signal, and exits 75 (`EX_TEMPFAIL`), so a starter that starts it again only after a failure starts the new version too (`followInstalledProgram`, `src/main/runCommand.ts`).
+Once a minute the run reads which file the installed program is - its device, inode and time, so a replaced file reads as another whatever its version says - and once it is another, it says "HeyGM here was updated, so this run ends." and "Start it again to run the new version.", stops as it does on a signal, and exits 75 (`EX_TEMPFAIL`), so a starter that starts it again only after a failure starts the new version too (`followInstalledProgram`, `src/main/runCommand.ts`).
 The program is the app's executable, or the AppImage file its runtime names (`APPIMAGE`).
 A program that cannot be read, as while an update moves the app into place, is read again a minute later.
-A development run may stand in the program with `INFINITARY_RUN_PROGRAM` and how often it is read with `INFINITARY_RUN_PROGRAM_EVERY_MS`; an installed app reads neither.
+A development run may stand in the program with `HEYGM_RUN_PROGRAM` and how often it is read with `HEYGM_RUN_PROGRAM_EVERY_MS`; an installed app reads neither.
 
 An update the command's own first mate installs ends the same way (INF-3660's plan, the captain's answer update=window-installs): its updater saves the crew's work, replaces the program, and where the app with its window would start itself again, the command says the same two lines and exits 75, for whatever started it to start the new version (`endUpdated`, `src/main/runLife.ts`).
 A run a Mac's agent started does not leave that next start to `KeepAlive`, which launchd may hold in its on-demand-only mode: once its crew stopped it asks launchd to start its own job again with `kickstart -k`, which ends it with a stop signal and starts the job anew (`restartOwnJob`, `src/core/helper/runAgent.ts`).
@@ -246,7 +246,7 @@ A deb or an rpm asks the system for a password to install, which a command with 
 
 ## The window starts it
 
-Opening Infinitary's window with no command running starts `<app> run` in the background and opens the window beside it, so the first mate never runs in the window's program (INF-1352's plan, piece 7, the captain's answer starter=login-agent: "The window sets it up in the background through the seam a work computer uses, so a crash restarts it and Start at login keeps it").
+Opening HeyGM's window with no command running starts `<app> run` in the background and opens the window beside it, so the first mate never runs in the window's program (INF-1352's plan, piece 7, the captain's answer starter=login-agent: "The window sets it up in the background through the seam a work computer uses, so a crash restarts it and Start at login keeps it").
 The window asks this account's own service manager, as a computer that runs work sets up `<app> work run` (`docs/helper.md`, "In the background"; `startRunAgent`, `src/core/helper/runAgent.ts`):
 
 - **On a Mac** it loads an agent into this user's session, labelled `<bundle id>.run` (`.dev.run` for the local dev bundle and an isolated run from source, `runLabelOf`; `pnpm dev` on the person's own data takes the installed app's label).
@@ -266,7 +266,7 @@ On a Mac the load reads the job back from launchd for up to three seconds, first
 The window's own agent is then let go, so a start launchd gives it later never runs beside the window's first mate.
 Every start the load or a direct start reads back, a normal one included, keeps its outcome, run count and whether a direct start was asked in `mac-start.json` in the data folder, which a problem report carries (`readMacStart`, `docs/feedback.md`).
 It starts no command for a data folder named with Chromium's `--user-data-dir` switch, for an installed app whose home is pinned away from the account's own (macOS's `CFFIXED_USER_HOME`, or a `HOME` naming another folder), since its agent carries no settings and the service manager starts the run with the account's own home, so that run would open another data folder, while a move of the folder is due, for a folder the app refuses, for an app that joined another computer, beside a system job an earlier version had an administrator put in a Mac's `/Library/LaunchDaemons`, which starts the run itself, or after the person chose Start it here on a command that could not start.
-A development run, `pnpm dev` and every journey among them, starts one only with `INFINITARY_WINDOW_STARTS_RUN=1`, so it keeps the window's own first mate and runs the code it was started from; a journey that sets it also names a stand-in service manager.
+A development run, `pnpm dev` and every journey among them, starts one only with `HEYGM_WINDOW_STARTS_RUN=1`, so it keeps the window's own first mate and runs the code it was started from; a journey that sets it also names a stand-in service manager.
 An installed app reads neither, and never starts one for an isolated data folder.
 
 **Start at login** starts the command, not the window: from any controlling window, the switch moves the Mac agent's file into `~/Library/LaunchAgents`, which launchd reads at every login, and back, gives the Linux service the link its user's login reads, or turns the Windows task's sign-in trigger on and off (`setRunAgentAtLogin`).
@@ -277,7 +277,7 @@ A login item the window had before moves to the command the first time the windo
 **Joining another computer** from beside the command: the command's first mate is this computer's own, so joining stops it and lets the agent go, its files and the Linux service with it, and the window becomes a view of the other computer (`ShellJoins.join`, `src/main/shellJoin.ts`).
 It is offered only while the command running is the one the window's agent started, and stops that run, and on a Mac or Linux the agent's job with any run it started again meanwhile, never a run started by hand; beside a command started by hand it is not offered (`docs/view.md`, "Following along").
 While no command runs, and none the window started or restarted is still waiting to welcome it, the shell accepts a pasted link's join as well, though the window shows its stopped notice then rather than the first-launch group: it starts no command, lets the agent go with no stop file or signal, so only a run its own Mac or Linux job started meanwhile ends with that job, and a command started by hand meanwhile keeps going; joining by its address and following along wait for the command the window starts (`joinTarget`'s `owned: null`, `followsAdded`'s `pastes`).
-Joining by its address works there too, as an installed app's first launch offers it (INF-1827, INF-4935): the command's first mate keeps this computer's SSH trust and Infinitary's own key, so the window asks it each step with `inf:devices:link-at`, and it signs in to the other computer and answers the link to the window's program alone, never its page (`BesideWindow.linkAt`, `PROGRAM_ONLY_CHANNELS`).
+Joining by its address works there too, as an installed app's first launch offers it (INF-1827, INF-4935): the command's first mate keeps this computer's SSH trust and HeyGM's own key, so the window asks it each step with `inf:devices:link-at`, and it signs in to the other computer and answers the link to the window's program alone, never its page (`BesideWindow.linkAt`, `PROGRAM_ONLY_CHANNELS`).
 The window then joins with the held link as a pasted one joins, stopping the command as above.
 A command from before that request does not list the `join-by-address-beside` change, and the window says it could not ask that computer for a link.
 Beside a boot entry the window did not set up, which would start the command again at the next boot, joining is refused, by its link or its address.
@@ -288,12 +288,12 @@ Leave from the joined computer's first mate then starts the app again in a new p
 Quitting the window closes only the window: the command's first mate and crew keep working (the captain's answer quit=window-only).
 Settings -> General says so beside the window, as its first row, and offers Stop, which the person presses twice, as Purge (`StopCommandRow`, `src/renderer/src/settings/GeneralTab.tsx`; `inf:app:stop-command`).
 Stop signals the command as a terminal's stop does, so it stops its crew cleanly and exits 0, and neither the agent nor the service starts it again (`stopRunningCommand`, `src/main/runCommand.ts`).
-The window then shows its notice, and Start it here starts the command again through the service manager; opening Infinitary again starts it too.
+The window then shows its notice, and Start it here starts the command again through the service manager; opening HeyGM again starts it too.
 The window says it stands beside a command as `byCommand` on what this app is (`inf:devices:this-mac`).
 
 ## The window opened beside it
 
-Opening Infinitary's window in the same account while the command runs opens the window as a view of the command's first mate, over its local door (INF-1352's plan, piece 6, the captain's answer window_joins=join, which reverses INF-1228's "It says a command started Infinitary here, and quits").
+Opening HeyGM's window in the same account while the command runs opens the window as a view of the command's first mate, over its local door (INF-1352's plan, piece 6, the captain's answer window_joins=join, which reverses INF-1228's "It says a command started HeyGM here, and quits").
 The window asks before it asks for the single-instance lock, since a process the lock refused never becomes ready: `run.json` names a live process that holds Chromium's lock, which on a Mac and on Linux is a link naming its holder (`SingletonLock`, `<host>-<pid>`), and on Windows a file, `lockfile`, its holder keeps open for writing, so it says only that some program holds it (`runningByCommand`, `lockHolder`).
 A note a crashed run left names a process that is gone or holds no lock, so the window starts the command as above, or, where it cannot, opens with its own first mate unless a start entry is about to start the command again ("When the command stops" below).
 
@@ -428,7 +428,7 @@ While the first mate is out of reach the window reads the command's own records 
   On a Mac they come from `ps`, only where they start with this program's own path, joined with spaces, so a word of a switch's value may look like `run`; a real `run` always stays a word of its own, so words with no `run` among them are a window's and any others are not known.
   On a Windows PC, whose lock names no holder, a command holds a pipe of its own, named from the folder, from once it holds the lock until it ends, so a command refused the lock never holds it, never during a folder move or on a folder it refuses, so a holder with that pipe is a command (`commandPipe`); a pipe is no file in the folder and goes with its program, so a command that ended leaves nothing behind.
   A holder with no such pipe is not known, since a command from before that pipe, or one that could not hold it, holds none either: it is waited for until it answers, notes itself or lets the lock go.
-  A holder that still shows nothing when it is read again, as a window from before windows answered, or one never shown to be a command that lets the lock go, read once or not yet, as such a window on a Windows PC quit before its pipe was read, or one that took the lock after the launch's read and refused its ask unseen, has the launch ask the person once whether to open Infinitary here once it closes, or leave it (the default); Leave it quits the launch at once.
+  A holder that still shows nothing when it is read again, as a window from before windows answered, or one never shown to be a command that lets the lock go, read once or not yet, as such a window on a Windows PC quit before its pipe was read, or one that took the lock after the launch's read and refused its ask unseen, has the launch ask the person once whether to open HeyGM here once it closes, or leave it (the default); Leave it quits the launch at once.
   A holder shown to be a command that lets the lock go asks the person nothing, and the launch starts again; another holder seen in its place, by another process number or, on Windows, its pipe gone while the lock stays held, was never read, so one that lets the lock go before the launch reads it has the person asked too.
   Electron never becomes ready in a launch refused the lock before it was ready, as every window launch asks for it, so the launch shows no box itself: a copy of the program started for that one word shows it and says which button was pressed, asking for no lock on the data folder and using a profile of its own kept in it (`askPersonWord`, `src/main/personWord.ts`).
   That profile is a folder the launch made in the data folder under a name no one else chose (`word-profile-` and six random letters, `wordProfileIn`), with the copy's temporary folder inside it (`TEMP`, `TMP` and `TMPDIR`, which a Mac and Linux read first), apart from the private temporary folder a window or run clears at its start, so the copy's temporary files have a place from its start and keep it.
@@ -444,7 +444,7 @@ While the first mate is out of reach the window reads the command's own records 
   So that one launch's next word never meets its previous word's copy, a launch asks its words in turn (`oneWordAtATime`): a word taken away answers only once its copy has ended and let the profile go, and the next word is asked only then, and only if it is still wanted; two separate launches asking at once use a profile each, as above.
   A folder move carries the profile, its record and anything the copy left in them into the moved folder as it is, never counts them as saved work and never copies an older folder's into it (`isWordState`, `docs/saved-data-compatibility.md`); a copy that runs while the folder is set aside may then show nothing.
   On Windows the launch keeps that profile only where its data folder was kept private (`docs/windows-private-files.md`); a folder refused, or never judged, makes none, and the word counts as not shown.
-  The copy starts as the launch did, on Linux from its AppImage file only where the launch runs from that file's mount (`readLinuxInstallation`), never from an `APPIMAGE` it only inherited, and on a Mac keeps out of the Dock, so the Infinitary the word names there is the only one to click.
+  The copy starts as the launch did, on Linux from its AppImage file only where the launch runs from that file's mount (`readLinuxInstallation`), never from an `APPIMAGE` it only inherited, and on a Mac keeps out of the Dock, so the HeyGM the word names there is the only one to click.
   The launch holds the copy's input open while it lives, so the copy and its box end when the launch takes the word away, ends or dies, even where the launch could not end the copy itself.
   On Windows, where Electron gives a program no input to read, the copy instead looks every half second for the launch by the process number it was started with (`endWithRequesterGone`) and ends once that launch is gone.
   Only a press the copy said in full, of a button its box has, and ended on cleanly counts, past the empty lines Electron on Windows writes to a program's output of its own; a copy that could not be made, started or show its box, that crashed, or that said anything else counts as a word not shown, and the launch says the word in its own output.
@@ -453,7 +453,7 @@ While the first mate is out of reach the window reads the command's own records 
   While the question is up the launch keeps watching the folder without taking its lock: a window that answers or a run that notes itself takes the question away and ends the launch as it would have, and a holder it sees take the lock is watched as the first one was, asked once and told apart by what it shows, its pipe and its words included, so a window that takes over answers or is told by its words; where the lock names no holder (Windows), one holder that follows another with no free moment between them is not seen.
   Open here acts on the folder as it is then: free, the launch starts again; held, it watches that holder first.
   A holder that shows it is a window quits the launch at once: its ask brought that window forward, as every version's second launch does.
-  A Mac app from before windows answered that outlived its last window opens nothing at the ask, so a launch that told it by its words says that Infinitary is already open and to click it in the Dock before it quits, unless a window's answer by then confirms it (`endRefusedLaunch`, `src/main/runReopen.ts`).
+  A Mac app from before windows answered that outlived its last window opens nothing at the ask, so a launch that told it by its words says that HeyGM is already open and to click it in the Dock before it quits, unless a window's answer by then confirms it (`endRefusedLaunch`, `src/main/runReopen.ts`).
   The launch sends that window nothing: macOS reaches one process of several only with the person's consent to control the app, and its open of the app's bundle may reach another running copy, or start one where none runs, so it could reopen a copy the person quit.
   That word is made only when it is shown, and taken away once a window answers or the holder lets the folder go, so it never stays up after the window it names answered or quit.
   How the word ended is read when it closes, as before it is made: a window's answer ends the launch; that holder gone, as a window the person quit, with the folder left free starts nothing, so a window quit stays quit; gone with the folder taken by another program, the launch watches that holder as the first one, asked once and told apart by what it shows.
@@ -502,13 +502,13 @@ While the first mate is out of reach the window reads the command's own records 
   Where the rule would offer Start it here at once - no entry in place, an end it does not start again, an entry that already had its time since the recorded stop, or an end the person already answered with Start it here - the app opens as this computer's own first mate, as it always did.
 - **A door that no longer takes the window's key** starts the app again, which reads the door anew.
 - The app never starts itself again on its own - for that door, a command back on a replaced program or a moved folder - while Restart it or Start it here can still act; it does once that settled, and Start it here's own start again carries it.
-- A launch with an isolated data folder quits where the app would start itself again, for whatever started it; a development one notes the words it would start with in the file `INFINITARY_RELAUNCH_NOTE` names.
-- A development run may stand in the start entry with a file named by `INFINITARY_RUN_START_ENTRY` and its wait with `INFINITARY_RUN_RESTART_WAIT_MS`, and the wait for a running command to answer with `INFINITARY_RUN_ANSWER_WAIT_MS`, and a development run's command holds its note back while the file `INFINITARY_RUN_NOTE_HOLD` names is there, and its core's start while the file `INFINITARY_RUN_START_HOLD` names is there, and its started core's return to the startup while the file `INFINITARY_RUN_STARTED_HOLD` names is there, each writing that name with `.reached` after it once held and with `.stopping` after it once a stop was taken while it holds; a development window answers no launch, as one from before windows answered, with `INFINITARY_ANSWERS_NO_LAUNCH` set to 1; an installed app reads none of them.
+- A launch with an isolated data folder quits where the app would start itself again, for whatever started it; a development one notes the words it would start with in the file `HEYGM_RELAUNCH_NOTE` names.
+- A development run may stand in the start entry with a file named by `HEYGM_RUN_START_ENTRY` and its wait with `HEYGM_RUN_RESTART_WAIT_MS`, and the wait for a running command to answer with `HEYGM_RUN_ANSWER_WAIT_MS`, and a development run's command holds its note back while the file `HEYGM_RUN_NOTE_HOLD` names is there, and its core's start while the file `HEYGM_RUN_START_HOLD` names is there, and its started core's return to the startup while the file `HEYGM_RUN_STARTED_HOLD` names is there, each writing that name with `.reached` after it once held and with `.stopping` after it once a stop was taken while it holds; a development window answers no launch, as one from before windows answered, with `HEYGM_ANSWERS_NO_LAUNCH` set to 1; an installed app reads none of them.
 
 ## Never paused by macOS
 
 When a Mac runs out of memory and swap, macOS may pause or end programs that allow it, and macOS itself never resumes a paused one.
-An Electron app allows a pause from its start, before any of Infinitary's code runs, so a first mate short of memory and disk could stop answering every window, phone and crewmate at once.
+An Electron app allows a pause from its start, before any of HeyGM's code runs, so a first mate short of memory and disk could stop answering every window, phone and crewmate at once.
 Once Electron is ready,
 `<app> run` and `<app> work run` withdraw that permission on a Mac (`keepServerUnpaused`,
 `src/main/host/macPauseMark.ts`):
@@ -577,7 +577,7 @@ Every installed app starts one beside `<app> run` and beside `<app> work run`, o
   A program that suspends the server through the system's own call, as Process Explorer's Suspend does, looks the same as the system's pause.
   Linux freezes only a whole control group, and the app's systemd service has the guard in the server's own: a frozen service stays frozen, guard and all, until it is let go.
 
-A development run has no guard unless `INFINITARY_SILENCE_GUARD` says how many times faster than real it counts, 1 for real time.
+A development run has no guard unless `HEYGM_SILENCE_GUARD` says how many times faster than real it counts, 1 for real time.
 
 ## Starting at boot
 
@@ -588,7 +588,7 @@ A run this service started writes it again as it starts when it is not the one t
 To start it at boot with nobody logged in, the user must linger: it asks `loginctl enable-linger --no-ask-password <user>`, which systemd allows some accounts, and otherwise prints "To start it whenever this computer starts, before anyone logs in, an administrator runs this once:" and `sudo loginctl enable-linger <user>`, the line the Linux join prints (`afterLogout`, `docs/devices.md`).
 The service starts the run again ten seconds after a failure, so an update's exit 75 runs the new version, but not after a clean stop (0), a settings file to fix (78) or a data folder this version refuses (65, both `RestartPreventExitStatus`, `BOOT_UNIT_KEEPS_STOPPED`); what the run says goes to the user's journal (`journalctl --user -u <label>.service`), which the command names.
 After every end of its run, a clean stop, a refused start and a crash alike, the service lets go of this user's AppImage mounts nothing serves any more (`ExecStopPost`, `LEFT_MOUNTS`, `src/core/helper/serviceLifecycle.ts`): systemd ends what is left in the run's group as soon as the run has ended, the AppImage's own FUSE server among them, nearly always before that server took its mount down, and each mount it left would count against FUSE's limit (`mount_max`, 1000 by default) until no AppImage could start there.
-It starts the service now, unless another Infinitary holds the data folder (the window, or a run started by hand): then it says the service starts the next time instead, so it never fails beside it; a run of the service itself restarts with the new file.
+It starts the service now, unless another HeyGM holds the data folder (the window, or a run started by hand): then it says the service starts the next time instead, so it never fails beside it; a run of the service itself restarts with the new file.
 `--settings <file>` names a settings file ("A settings file" above) for the service's run, by its full path; a file it cannot use is said now with the run's own words and exit 78, and nothing is written.
 After pairing, Settings → Devices on a controlling computer shows the same line under the first mate's computer when its Linux service entry exists and `loginctl show-user` reports `Linger=no`.
 Copy line keeps the manual route; Run over SSH checks the entry and account again before the administrator command runs (`docs/required-actions.md`, "Running from another computer").
@@ -612,14 +612,14 @@ So the agent loads only in the logged-in session (`LimitLoadToSessionType` `Aqua
 It runs at the priority of an app the person started, as the home's own work runs (INF-247).
 It starts the run again after a failure, so an update's exit 75 runs the new version, but not after a clean stop (0); launchd cannot spare one exit code, so the run it starts ends a settings file to fix and a data folder this version refuses with 0 rather than 78 or 65, says why in the log once, and starts again only at the next login (`agentRunExit`).
 What the run says goes to `~/Library/Logs/<label>.log`, which the command names.
-When the account is logged in it starts the agent now (`launchctl bootstrap gui/<uid>`), unless another Infinitary holds the data folder, as on Linux; a run of the agent itself starts again with the new file.
+When the account is logged in it starts the agent now (`launchctl bootstrap gui/<uid>`), unless another HeyGM holds the data folder, as on Linux; a run of the agent itself starts again with the new file.
 Otherwise it says the agent starts the next time the account logs in.
 An earlier version wrote a system job for an administrator to copy into `/Library/LaunchDaemons` (INF-1362).
 The command takes that version's own copy in `~/Library/LaunchDaemons` away; one still in place starts first at boot and holds the data folder, so the command prints the line that takes it away, `sudo launchctl bootout system/<label> 2>/dev/null; sudo rm -f /Library/LaunchDaemons/<label>.plist`.
 `--settings <file>` and its refusal are as on Linux.
 `--off` takes the agent away and stops its run; while an earlier version's system job is in place, it prints that same line.
 It stops the run first: when launchd refuses and may still hold the job, `--off` says so with launchd's words, exits 1 and keeps the agent, so the run still starts at log in and running it again asks launchd again (`launchdLifecycle`'s checked stop); a job launchd says it does not hold, as with nobody logged in, counts as stopped.
-An earlier `help run` showed how to save a login agent by hand as `~/Library/LaunchAgents/infinitary.run.plist`; it starts the same run, so while that file is there the command says so, setting up and with `--off`, and leaves the file alone.
+An earlier `help run` showed how to save a login agent by hand as `~/Library/LaunchAgents/heygm.run.plist`; it starts the same run, so while that file is there the command says so, setting up and with `--off`, and leaves the file alone.
 
 ### On Windows
 
@@ -627,7 +627,7 @@ On Windows the start entry is a task in this user's own Task Scheduler, under th
 `<app> start-at-boot` registers it with a trigger at this user's sign-in, with `schtasks /Create /XML`, which needs no administrator for a task that runs as the user who registers it and only while they are signed in.
 The task as registered is kept in the data folder as `run-task.xml`, the file `schtasks` reads, so whether it is in place and whether it starts at sign-in are read from that file without asking Task Scheduler, whose answers are in the computer's own language.
 It runs only while the user is signed in: it stops when they sign out, and nothing runs while the computer waits at its sign-in screen, which the command says.
-It starts the run now unless another Infinitary holds the data folder, and otherwise says it starts at the next sign-in.
+It starts the run now unless another HeyGM holds the data folder, and otherwise says it starts at the next sign-in.
 Task Scheduler never starts a run again after it ends, so a crash, or an update's 75 from a package installed by hand, waits for the next sign-in or the window, which offers Start it here at once (`entryRestarts`); after the app's own update the installer opens that window.
 `--settings <file>` and its refusal are as on Linux.
 `--off` deletes the task and leaves a run going alone, since Task Scheduler's own end of a task ends its program at once, with no clean stop.
@@ -636,11 +636,11 @@ For the same reason nothing on Windows signals the run: a stop is asked by writi
 A run on a Mac or Linux reads `run-stop-for.json` the same way.
 The task this app registers runs `run --agent <label>`, since Task Scheduler sets no variable for the mark a Mac's and Linux's agents give their runs (`runTaskXml`, `docs/view.md`, "Following along").
 An installed app's window on a PC with no Git yet starts no command: a run cannot ask, so the window offers Git for Windows and runs its own first mate that time, and the next window starts the command (`docs/windows.md`, "Git for Windows").
-A development run may stand in `schtasks` with `INFINITARY_SCHTASKS`; an installed app reads `%SystemRoot%\System32\schtasks.exe`.
+A development run may stand in `schtasks` with `HEYGM_SCHTASKS`; an installed app reads `%SystemRoot%\System32\schtasks.exe`.
 
-`<app> help` lists the commands, and `<app> help run` prints the run's usage and the ways to start it, each with this app's own path: by hand in a terminal, and `start-at-boot` (INF-1228's plan: "infinitary help run prints examples for other setups").
+`<app> help` lists the commands, and `<app> help run` prints the run's usage and the ways to start it, each with this app's own path: by hand in a terminal, and `start-at-boot` (INF-1228's plan: "heygm help run prints examples for other setups").
 On an Ubuntu or Fedora package that ships its own updater, `help run` also prints the one line that lets its updates install with no password (`updatePasswordFreeHelp`).
-On Windows both are lines for PowerShell, which reads a quoted path as a string, so each calls the program with `&` and quotes its path PowerShell's way, as in `& 'C:\Program Files\Infinitary\Infinitary.exe' run`; cmd.exe, which reads no single quotes, is not the shell these lines are for.
+On Windows both are lines for PowerShell, which reads a quoted path as a string, so each calls the program with `&` and quotes its path PowerShell's way, as in `& 'C:\Program Files\HeyGM\HeyGM.exe' run`; cmd.exe, which reads no single quotes, is not the shell these lines are for.
 
 ## Not yet
 
@@ -690,7 +690,7 @@ and its log line;
 `src/main/linkCommand.test.ts` holds the words after `link`, the readings with no answering door, the printed code read back module by module, and the output; `src/core/devices/phoneDoor.test.ts` holds the door's answer and refusals.
 `tests/e2e/run-control.spec.ts` starts the built app as `<app> run` with the mock provider and Google's stand-in, joins a second app at its first launch with the link `link --json` prints, and from it opens Intelligence with a card's Open settings button, Usage, Automation and Integrations by command, saves a projects folder typed as its path there after a missing one is refused, and signs in to Google, whose page that app's browser opens; once the run stops its own data holds both.
 Its second test, against a first mate with its window, also opens that computer's Knowledge from the second app and adds a stand-in computer to it from that app's Devices, then removes it.
-`src/main/startAtBoot.test.ts` holds `start-at-boot` against a stand-in systemd and logind: the service it writes, linger allowed, refused or already on, an Infinitary already open, a settings file, `--off`, no systemd, and `help run`; and on a Mac against a stand-in launchd: the login agent it writes, read back as launchd reads it, started now in a logged-in session or left for the next log in, an Infinitary already open, the window's own agent it takes the place of, a login agent saved by hand, an earlier version's system job and the administrator's line that takes it away, quoted where its folder has a space, a settings file and `--off` with and without that system job.
+`src/main/startAtBoot.test.ts` holds `start-at-boot` against a stand-in systemd and logind: the service it writes, linger allowed, refused or already on, an HeyGM already open, a settings file, `--off`, no systemd, and `help run`; and on a Mac against a stand-in launchd: the login agent it writes, read back as launchd reads it, started now in a logged-in session or left for the next log in, an HeyGM already open, the window's own agent it takes the place of, a login agent saved by hand, an earlier version's system job and the administrator's line that takes it away, quoted where its folder has a space, a settings file and `--off` with and without that system job.
 `src/main/runStatus.test.ts` holds the account path a run hands to its host and the status it returns without guessing.
 `src/main/host/claudeKeychainAccess.integration.test.ts` checks real unlocked, locked and missing disposable stores through the child process; `keychainProcess.integration.test.ts` proves a blocked status call leaves its parent responsive.
 `src/core/connection/connection.reach.test.ts`, `src/shared/ipc.test.ts`, `src/core/devices/homeLink.test.ts`, `src/main/shell.test.ts` and `src/core/core.connection.test.ts` hold what such a view may ask and is refused, the welcome's field, a replayed page left unopened, and the page the real core sends instead of opening it; `src/renderer/src/devices/viewWords.test.tsx`, `src/renderer/src/settings/SettingsScreen.test.tsx` and `src/renderer/src/app/commandRefusals.test.ts` hold the sections, words and commands.

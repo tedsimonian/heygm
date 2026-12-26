@@ -138,7 +138,7 @@ using System;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-public static class InfinitaryLook {
+public static class HeyGMLook {
   [StructLayout(LayoutKind.Sequential)]
   struct Request {
     public uint Version;
@@ -272,7 +272,7 @@ public static class InfinitaryLook {
 `;
 
 /**
- * The PowerShell around it: what to look for comes in `INFINITARY_LOOK`,
+ * The PowerShell around it: what to look for comes in `HEYGM_LOOK`,
  * never quoted into the script, and it prints in UTF-8, as the app reads it.
  */
 export const LOOK_SCRIPT = `$ErrorActionPreference = 'Stop'
@@ -281,9 +281,9 @@ try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false } c
 Add-Type -TypeDefinition @'
 ${LOOK_SOURCE}
 '@
-$ask = $env:INFINITARY_LOOK | ConvertFrom-Json
-if ($ask.look -eq 'browse') { exit [InfinitaryLook]::Browse($ask.type, [int]$ask.seconds) }
-exit [InfinitaryLook]::Resolve($ask.instance, [int]$ask.seconds)
+$ask = $env:HEYGM_LOOK | ConvertFrom-Json
+if ($ask.look -eq 'browse') { exit [HeyGMLook]::Browse($ask.type, [int]$ask.seconds) }
+exit [HeyGMLook]::Resolve($ask.instance, [int]$ask.seconds)
 `;
 
 /**
@@ -320,7 +320,7 @@ export function runWindowsDnsSd(env: NodeJS.ProcessEnv = process.env): DnsSdRun 
       {
         env: {
           ...windowsPowerShellEnv(hostEnv(), powershell),
-          INFINITARY_LOOK: JSON.stringify(ask),
+          HEYGM_LOOK: JSON.stringify(ask),
         },
         stdio: ["ignore", "pipe", "pipe"],
         windowsHide: true,

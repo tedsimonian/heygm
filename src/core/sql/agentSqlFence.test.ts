@@ -57,7 +57,7 @@ let cards: CardStore;
 let thread: CardThreadStore;
 
 beforeEach(() => {
-  dir = scratchDir("infinitary-agent-sql-");
+  dir = scratchDir("heygm-agent-sql-");
   core = openDatabase(dir);
   tasks = new TaskService({ db: core, strict: true });
   cards = new CardStore(core);

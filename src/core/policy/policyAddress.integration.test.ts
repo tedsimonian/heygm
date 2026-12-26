@@ -48,7 +48,7 @@ import { policyForHome } from "./reportPolicy";
 
 let tls: CollectorTls;
 beforeAll(() => {
-  tls = collectorTlsFixture(scratchDir("infinitary-policy-address-tls-"));
+  tls = collectorTlsFixture(scratchDir("heygm-policy-address-tls-"));
 }, 15_000);
 beforeEach(() => {
   useSystemRootsForTests(() => [tls.ca]);
@@ -63,7 +63,7 @@ afterEach(async () => {
   useSystemRootsForTests();
 });
 
-const VERSION = "Infinitary/0.8.17-alpha.148";
+const VERSION = "HeyGM/0.8.17-alpha.148";
 
 async function address(): Promise<PolicyServer> {
   const server = await policyServer(tls);
@@ -87,7 +87,7 @@ function serves(server: PolicyServer, key: SigningKey, policy: Record<string, un
 type World = { policyDir: string; kept: string; now?: () => number };
 
 function world(): World {
-  return { policyDir: scratchDir("infinitary-policy-dir-"), kept: scratchDir("policy-kept-") };
+  return { policyDir: scratchDir("heygm-policy-dir-"), kept: scratchDir("policy-kept-") };
 }
 
 async function start(at: World): Promise<ManagedPolicyOwner> {
@@ -296,7 +296,7 @@ describe("a policy address", () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     const key = signingKey();
     const at = world();
-    const url = "https://policy.example.test/infinitary.json";
+    const url = "https://policy.example.test/heygm.json";
     namePolicyAddress(at.policyDir, url, [key.publicKey]);
     let answer: ((body: string) => void) | undefined;
     const starting = createManagedPolicy({
@@ -352,7 +352,7 @@ async function workCommand(args: readonly string[], dataDir: string, policyDir: 
     text += chunk;
   });
   const code = await runCli(args, {
-    version: VERSION.slice("Infinitary/".length),
+    version: VERSION.slice("HeyGM/".length),
     place: {
       packaged: false,
       flavor: "dev",
@@ -364,9 +364,9 @@ async function workCommand(args: readonly string[], dataDir: string, policyDir: 
     },
     launcher: { executable: process.execPath, args: [] },
     serviceManager: null,
-    homeDir: scratchDir("infinitary-policy-work-user-"),
+    homeDir: scratchDir("heygm-policy-work-user-"),
     backgroundEnv: {},
-    env: { INFINITARY_MANAGED_POLICY_DIR: policyDir },
+    env: { HEYGM_MANAGED_POLICY_DIR: policyDir },
     stdin: new PassThrough(),
     stdout,
     stopSignal: () => new Promise(() => {}),
@@ -388,7 +388,7 @@ it.each([
     const server = await address();
     const key = signingKey();
     serves(server, key, { serial: 1, disableRemoteAccess: true });
-    const dataDir = scratchDir("infinitary-command-policy-work-");
+    const dataDir = scratchDir("heygm-command-policy-work-");
     const { policyDir } = world();
     namePolicyAddress(policyDir, server.url, [key.publicKey]);
     const { code, text } = await workCommand([command, arg], dataDir, policyDir);
@@ -405,7 +405,7 @@ it.each([
 it("does not write a signed copy when the work folder is already held", async () => {
   const server = await address();
   const key = signingKey();
-  const dataDir = scratchDir("infinitary-busy-policy-work-");
+  const dataDir = scratchDir("heygm-busy-policy-work-");
   const { policyDir } = world();
   const kept = join(dataDir, POLICY_ADDRESS_FOLDER);
   namePolicyAddress(policyDir, server.url, [key.publicKey]);

@@ -431,9 +431,9 @@ describe("a card the captain's reply asks to see later", () => {
     expect(refused.text).toMatch(/^Nothing was written: puts_off goes only on your own card/);
   });
 
-  // #656's plan quiets only the arrival of Infinitary's own notes: one the
+  // #656's plan quiets only the arrival of HeyGM's own notes: one the
   // person asked to see again later is their request, so its return notifies.
-  it("#656 notifies when Infinitary's own note comes back at the moment the captain asked for", () => {
+  it("#656 notifies when HeyGM's own note comes back at the moment the captain asked for", () => {
     const f = fixture();
     const show = vi.fn();
     const notifier = new CardNotifier({ enabled: () => true, focused: () => false, show });

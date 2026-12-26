@@ -311,12 +311,12 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
 
   it("reads crewmate line, alpha sentence and templates directly from docs/outside-intake.md", () => {
     expect(templates.crewmateLine).toBe(
-      "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._",
+      "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._",
     );
     expect(templates.alphaSentence).toBe(
       "That is an alpha release; an alpha release is usually promoted to stable within a day.",
     );
-    expect(templates.releasedMark).toBe("<!-- infinitary-triage v1 disposition=released -->");
+    expect(templates.releasedMark).toBe("<!-- heygm-triage v1 disposition=released -->");
   });
 
   it("rejects all three incomplete thank-yous that reached GitHub on Dec 1-2 (INF-8353)", () => {
@@ -462,7 +462,7 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
       "",
       "Thank you, @reporter-210. This was fixed in v0.8.14-alpha.106.",
       "",
-      "<!-- infinitary-triage v1 disposition=answered -->",
+      "<!-- heygm-triage v1 disposition=answered -->",
     ].join("\n");
 
     const resMissing = checkDraft({
@@ -479,7 +479,7 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
       "",
       `Thank you, @reporter-210. This was fixed in v0.8.14-alpha.106. ${templates.alphaSentence}`,
       "",
-      "<!-- infinitary-triage v1 disposition=answered -->",
+      "<!-- heygm-triage v1 disposition=answered -->",
     ].join("\n");
     expect(
       checkDraft({
@@ -507,9 +507,9 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
     const misquote = [
       templates.crewmateLine,
       "",
-      'Thank you, @contributor-184. This aligns with STRATEGY.md ("Infinitary hosts every workspace in the cloud.").',
+      'Thank you, @contributor-184. This aligns with STRATEGY.md ("HeyGM hosts every workspace in the cloud.").',
       "",
-      "<!-- infinitary-triage v1 disposition=accepted -->",
+      "<!-- heygm-triage v1 disposition=accepted -->",
     ].join("\n");
     const bad = checkDraft({
       draft: misquote,
@@ -523,7 +523,7 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
       {
         check: "strategy-quote",
         message:
-          'Quoted STRATEGY.md line is not present verbatim on HEAD: "Infinitary hosts every workspace in the cloud."',
+          'Quoted STRATEGY.md line is not present verbatim on HEAD: "HeyGM hosts every workspace in the cloud."',
       },
     ]);
 
@@ -532,7 +532,7 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
       "",
       'Thank you, @contributor-184. This fits STRATEGY.md ("The feeling it aims for is calm: confidence that the work is in hand, yet they remain in control of their vision and important decisions.").',
       "",
-      "<!-- infinitary-triage v1 disposition=accepted -->",
+      "<!-- heygm-triage v1 disposition=accepted -->",
     ].join("\n");
     const good = checkDraft({
       draft: exactQuote,
@@ -555,13 +555,13 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
       checkDraft({ draft: firstReply, author: "reporter-1", itemKind: "issue", noMark: true }).ok,
     ).toBe(true);
 
-    // Security reply naming help@getinfinitary.com (email, not @mention) and project link passes.
+    // Security reply naming help@heygm.invalid (email, not @mention) and project link passes.
     const securityReply = [
       templates.crewmateLine,
       "",
-      `Thank you, @reporter-2. Please write privately to help@getinfinitary.com as described in [CONTRIBUTING.md](https://github.com/${DEFAULT_REPO}/blob/main/CONTRIBUTING.md) and ${DEFAULT_DOCS_ORIGIN}/install/.`,
+      `Thank you, @reporter-2. Please write privately to help@heygm.invalid as described in [CONTRIBUTING.md](https://github.com/${DEFAULT_REPO}/blob/main/CONTRIBUTING.md) and ${DEFAULT_DOCS_ORIGIN}/install/.`,
       "",
-      "<!-- infinitary-triage v1 disposition=answered -->",
+      "<!-- heygm-triage v1 disposition=answered -->",
     ].join("\n");
     expect(checkDraft({ draft: securityReply, author: "reporter-2", itemKind: "issue" }).ok).toBe(
       true,
@@ -573,7 +573,7 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
       "",
       "Thank you, @reporter-2 and @other-user. See https://example.com/blog and ![shot](https://example.com/a.png) and <b>bold</b>.",
       "",
-      "<!-- infinitary-triage v1 disposition=changes-requested -->",
+      "<!-- heygm-triage v1 disposition=changes-requested -->",
     ].join("\n");
     const badRes = checkDraft({ draft: badDraft, author: "reporter-2", itemKind: "issue" });
     expect(badRes.ok).toBe(false);
@@ -665,7 +665,7 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
     expect(refused(plain, { labels: undefined })).toEqual(["bug-welcome"]);
     // docs/outside-intake.md, "Which bugs the crew takes": a shipped fix a comment says did not
     // work gets the same words plus one paragraph that answers it.
-    const mark = "<!-- infinitary-triage v1 disposition=pr-welcome -->";
+    const mark = "<!-- heygm-triage v1 disposition=pr-welcome -->";
     const said =
       "v0.8.19 clears the card when its task closes. A comment reports that the card still stays.";
     const withAnswer = plain.replace(mark, `${said}\n\n${mark}`);
@@ -684,7 +684,7 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
       }),
     ).toEqual(["bug-welcome"]);
     // An idea's welcome, which the maintainer picked, keeps its own words.
-    const idea = `${templates.crewmateLine}\n\nThank you, @reporter-3. A pull request for this idea is welcome.\n\n<!-- infinitary-triage v1 disposition=pr-welcome -->`;
+    const idea = `${templates.crewmateLine}\n\nThank you, @reporter-3. A pull request for this idea is welcome.\n\n<!-- heygm-triage v1 disposition=pr-welcome -->`;
     expect(check(idea, { bug: false, labels: undefined }).ok).toBe(true);
 
     const args = ["--author", "reporter-3", "--item-kind", "issue", "--bug", "--labels"];

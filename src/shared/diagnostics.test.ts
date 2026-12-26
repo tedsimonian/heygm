@@ -110,7 +110,7 @@ describe("the allowlist", () => {
       ios_card_answered: { device: phones },
       // INF-10376's goal: "The settled level goes to anonymous diagnostics where diagnostics are on".
       ios_scene_level: { device: phones, level: ["full", "light", "lean"] },
-      // INF-14415, the captain's choice "Privately to Infinitary Labs, typed
+      // INF-14415, the captain's choice "Privately to HeyGM contributors, typed
       // facts only, no words": a phone's report of a model's words.
       output_reported: {
         device: phones,

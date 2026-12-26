@@ -388,7 +388,7 @@ export function usePickerProjects(): {
   }>({ offered: [], names: new Map() });
   useEffect(() => {
     let live = true;
-    void window.infinitary.projects.list().then(
+    void window.heygm.projects.list().then(
       (list) => {
         if (!live) return;
         const open = list.filter((project) => !project.archived);

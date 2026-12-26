@@ -1,10 +1,10 @@
-# App Store の Infinitary
+# App Store の HeyGM
 
 承認済みの日本語の掲載情報です。英語の `en-US.md` と同じ内容を伝えます。
 
 ## App name
 
-Infinitary
+HeyGM
 
 ## Subtitle
 
@@ -20,7 +20,7 @@ AI,エージェント,コーディング,タスク,開発者,自動化,リモー
 
 ## Description
 
-iPhone と iPad 用の Infinitary は、コンピューターの Infinitary とあなたをつなぎます。コンピューターでは、一等航海士と AI エージェントの乗組員が、あなた自身のモデルのサブスクリプションであなたのプロジェクトに取り組みます。
+iPhone と iPad 用の HeyGM は、コンピューターの HeyGM とあなたをつなぎます。コンピューターでは、一等航海士と AI エージェントの乗組員が、あなた自身のモデルのサブスクリプションであなたのプロジェクトに取り組みます。
 
 スマートフォンからできること:
 - 一等航海士が差し出すカードに答える: 選択、承認する計画、マージする変更。
@@ -28,9 +28,9 @@ iPhone と iPad 用の Infinitary は、コンピューターの Infinitary と�
 - すべてのタスクと各乗組員の作業を見て、コンピューターのアクティビティをリアルタイムで追う。
 - 自宅用と職場用など複数のコンピューターを登録して、切り替える。
 
-あなたの作業はあなたのものです。メッセージと回答は、あなた自身のコンピューターにだけ、そのコンピューターの鍵だけを信頼する暗号化された接続で届きます。アプリを閉じているときもコンピューターのカードを受け取れるよう、スマートフォンは Infinitary の通知中継サービスにも登録します。中継サービスは、自分では読めない暗号化されたカードを転送するだけです。AI プロバイダーには何も送らず、アカウントは不要で、広告もありません。
+あなたの作業はあなたのものです。メッセージと回答は、あなた自身のコンピューターにだけ、そのコンピューターの鍵だけを信頼する暗号化された接続で届きます。アプリを閉じているときもコンピューターのカードを受け取れるよう、スマートフォンは HeyGM の通知中継サービスにも登録します。中継サービスは、自分では読めない暗号化されたカードを転送するだけです。AI プロバイダーには何も送らず、アカウントは不要で、広告もありません。
 
-始め方: getinfinitary.com から Mac、Windows、Linux のコンピューターに Infinitary をインストールし、設定、デバイス、スマートフォン を開いて、このアプリでコードを読み取ります。
+始め方: heygm.invalid から Mac、Windows、Linux のコンピューターに HeyGM をインストールし、設定、デバイス、スマートフォン を開いて、このアプリでコードを読み取ります。
 
 まだコンピューターがない場合は、サンプルを見てみる をタップすると、架空の作業でアプリを試せます。
 
@@ -44,10 +44,10 @@ iPhone と iPad 用の Infinitary は、コンピューターの Infinitary と�
 - 有料のCodexプランまたはGrokのサブスクリプションで、乗組員がアイコンやイラストなどの画像を作れるようになりました。
 - iPhoneやiPadが処理中でも、スワイプするとカードがきちんと切り替わるようになりました。
 
-一部の変更には、コンピューターの Infinitary を最新版にする必要があります。
+一部の変更には、コンピューターの HeyGM を最新版にする必要があります。
 
 ## URLs
 
-Privacy Policy URL: `https://getinfinitary.com/privacy/`
-Support URL: `https://docs.getinfinitary.com/ja/get-help/`
-Marketing URL: `https://getinfinitary.com/ja/`
+Privacy Policy URL: `https://heygm.invalid/privacy/`
+Support URL: `https://docs.heygm.invalid/ja/get-help/`
+Marketing URL: `https://heygm.invalid/ja/`

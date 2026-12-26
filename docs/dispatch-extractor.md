@@ -18,7 +18,7 @@ pnpm extract:dispatch --session-file one.jsonl --db firstmate.db
 It reads through its parts under `scripts/dispatch-corpus/`: the user-data folder, the session files, the turns and their classes, the cards, and the fleet tables.
 
 Every input is a parameter with a sensible default (`--user-data`, `--sessions`, `--claude-sessions`, `--db`, `--session-file`), so an **exported copy** of another machine's userData runs identically.
-Nothing hardcodes one machine's path; the default is the platform userData dir, or `INFINITARY_USER_DATA_DIR`.
+Nothing hardcodes one machine's path; the default is the platform userData dir, or `HEYGM_USER_DATA_DIR`.
 Reads are read-only: the extractor never writes to the app's own files.
 
 ## Sources (do not invent a store)
@@ -158,7 +158,7 @@ A Pi file is handed over exactly as written.
 A Claude-served session - the app's copy of the client's transcript and the served sidecar beside it (`docs/provenance-capture.md` section 4) - is handed over in the Pi dialect, so `extractTurnsFromJsonl` reads one shape:
 
 - a `user` line with words is the served prompt, and a `queued_command` attachment is a steer the client folded into the running turn; Pi records both as a user message, so the steer is a turn of its own either way;
-- `tool_use` blocks become `toolCall`s without the seat's `mcp__infinitary__` prefix, the client's several lines of one assistant message are one message, and `tool_result` blocks become `toolResult` messages;
+- `tool_use` blocks become `toolCall`s without the seat's `mcp__heygm__` prefix, the client's several lines of one assistant message are one message, and `tool_result` blocks become `toolResult` messages;
 - the model rides each assistant message as `anthropic-claude/<id>` (the client writes no model entry of its own);
 - the contract comes from the sidecar as an `fm-contract` entry.
   The client writes its transcript late, so the join is by the uuid the seat gave each message, kept in the sidecar's `served` stamps; a turn no stamp names takes the contract stamped last before it.

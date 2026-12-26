@@ -3,7 +3,7 @@ title: Bảng
 description: Các bảng nằm ở hai bên trái và phải của cửa sổ và hiển thị các tác vụ của bạn, hoạt động của thủy thủ đoàn và bất cứ thứ gì khác bạn nhờ thuyền phó xây dựng.
 ---
 
-Bảng là một khung ở bên cạnh cửa sổ Infinitary.
+Bảng là một khung ở bên cạnh cửa sổ HeyGM.
 Các bảng nằm trên hai thanh bên, một bên trái và một bên phải, quanh cuộc trò chuyện của bạn với thuyền phó.
 Một thanh bên không có gì để hiển thị thì không chiếm chỗ.
 
@@ -13,7 +13,7 @@ Một bảng đã thu gọn vẫn có thể cho biết, trong vài từ, nó ch�
 
 ## Các bảng của chính ứng dụng {#the-apps-own-panels}
 
-Infinitary đi kèm các bảng sau.
+HeyGM đi kèm các bảng sau.
 
 - **Hoạt động**, ở cuối thanh bên trái.
   Bảng này hiển thị những gì thuyền phó và thủy thủ đoàn của bạn đang làm, từng dòng một.
@@ -79,7 +79,7 @@ Bạn có thể gỡ bỏ một bảng mà bạn đã yêu cầu, hoặc một b
 - **Bằng bàn phím.**
   Nhấn ⌫ trên mũi tên ở phần đầu của bảng, hoặc trên hàng của nó trong **Cài đặt**, **Bảng**.
 
-Infinitary hỏi trước: **Gỡ bỏ** lấy bảng đi cùng dữ liệu đã lưu của nó, và **Hủy** giữ nó lại.
+HeyGM hỏi trước: **Gỡ bỏ** lấy bảng đi cùng dữ liệu đã lưu của nó, và **Hủy** giữ nó lại.
 Trong khi một thủy thủ đang xây dựng bảng, bảng vẫn ở đó; hãy gỡ bỏ nó khi lượt của tác vụ đó kết thúc.
 Các bảng của chính ứng dụng không thể gỡ bỏ, chỉ có thể ẩn, và một bảng đi kèm một quy trình sẽ mất đi khi bạn tắt quy trình đó.
 
@@ -97,7 +97,7 @@ Xem [Bàn phím](/vi/keyboard/).
 
 Bạn có thể yêu cầu một bảng của riêng mình.
 Hãy nói với thuyền phó bảng đó nên hiển thị gì, chẳng hạn “Hãy làm cho tôi một bảng hiển thị thời tiết ở Tokyo”.
-Một thủy thủ xây dựng nó từ chính các thành phần của ứng dụng, nên nó trông giống phần còn lại của Infinitary.
+Một thủy thủ xây dựng nó từ chính các thành phần của ứng dụng, nên nó trông giống phần còn lại của HeyGM.
 
 Có thể ai đó đã làm sẵn: hãy nhờ thuyền phó tìm trong các bảng mà mọi người chia sẻ.
 Thẻ của một bảng như vậy nêu tài khoản GitHub của tác giả và những gì bảng đọc, và không có gì được thêm cho đến khi bạn nhấn **Thêm**.
@@ -119,7 +119,7 @@ Nếu một bảng làm từ trước chưa gửi được theo cách này, hãy
 ## Các tệp mà một bảng hiển thị {#files-a-panel-shows}
 
 Một bảng bạn đã yêu cầu có thể cho bạn xem một tệp PDF, một video, một hình ảnh hay một âm thanh, chẳng hạn một báo cáo nó lấy về cho bạn.
-Nhấn nút của bảng dành cho việc đó, chẳng hạn **Hiển thị**, và tệp mở ra trong trình xem riêng của Infinitary, phía trên cửa sổ.
+Nhấn nút của bảng dành cho việc đó, chẳng hạn **Hiển thị**, và tệp mở ra trong trình xem riêng của HeyGM, phía trên cửa sổ.
 Lật trang và phóng to một tệp PDF bằng các phím mũi tên và + hoặc -, phát video bằng phím Space, và nhấn Esc để quay về bảng.
 **Lưu** sao chép tệp vào thư mục Tải về của bạn.
 Bảng giữ bản sao riêng của từng tệp, tối đa 2 GB, và bỏ những bản cũ nhất trước.
@@ -135,7 +135,7 @@ Một bảng không bao giờ đọc toàn bộ nội dung của một thẻ hay
 
 ## Bảng từ các dự án của bạn {#panels-from-your-projects}
 
-Một kho lưu trữ có thể mang đến các bảng của riêng nó, trong thư mục `.infinitary/panels` của nó (xem [Tệp của dự án](/vi/project-files/#panels)).
+Một kho lưu trữ có thể mang đến các bảng của riêng nó, trong thư mục `.heygm/panels` của nó (xem [Tệp của dự án](/vi/project-files/#panels)).
 Một bảng như vậy đến ở trạng thái tắt.
 Mở **Cài đặt**, rồi **Bảng**, và tìm nó dưới **Từ các dự án của bạn**, theo dự án của nó.
 Bật công tắc của nó và chọn **Thêm** trên thẻ nêu những gì nó đọc và làm.
@@ -143,7 +143,7 @@ Sau đó nó chỉ hiển thị trong dự án của chính nó, với tên củ
 
 Khi một phiên bản mới hơn muốn đọc hoặc làm nhiều hơn, phiên bản bạn đã thêm vẫn tiếp tục hiển thị và một chấm nhỏ xuất hiện bên cạnh tên của nó.
 Nhấn vào chấm, rồi **Cho phép**, để xem thẻ mới; **Thêm** sẽ hiển thị phiên bản mới hơn.
-Gỡ kho lưu trữ khỏi Infinitary sẽ lấy đi các bảng của nó cùng dữ liệu đã lưu của chúng.
+Gỡ kho lưu trữ khỏi HeyGM sẽ lấy đi các bảng của nó cùng dữ liệu đã lưu của chúng.
 
 ## Tắt các bảng của bạn {#turn-your-panels-off}
 
@@ -154,7 +154,7 @@ Nếu một bảng khác dùng chung dữ liệu đó, dữ liệu vẫn đượ
 Các bảng của chính ứng dụng vẫn ở lại.
 Bật công tắc lại để đưa các bảng của bạn trở lại.
 
-Nếu Infinitary đóng hai lần ngay sau khi khởi động, nó sẽ tự tắt các bảng của bạn, phòng khi một trong số đó là nguyên nhân.
+Nếu HeyGM đóng hai lần ngay sau khi khởi động, nó sẽ tự tắt các bảng của bạn, phòng khi một trong số đó là nguyên nhân.
 Khi đó, công tắc sẽ ghi rõ điều này.
 Hãy bật chúng lại khi bạn sẵn sàng.
 
@@ -165,4 +165,4 @@ Chấm này hiện khi công việc chạy nền của bảng đã dừng hoặc
 Đặt con trỏ lên chấm, hoặc di chuyển tới nó bằng Tab, để xem một dòng về nó.
 Nhấn vào chấm, hoặc nhấn Enter, để mở chi tiết, rồi dùng nút ở đó: **Thử lại**, **Cập nhật bảng**, **Cho phép**, **Hỏi lại** hoặc **Hỏi thuyền phó**.
 Nhấn Esc để đóng phần chi tiết.
-Ứng dụng Infinitary trên iPhone hoặc iPad của bạn hiển thị cùng chấm đó; chạm vào nó để đọc chi tiết.
+Ứng dụng HeyGM trên iPhone hoặc iPad của bạn hiển thị cùng chấm đó; chạm vào nó để đọc chi tiết.

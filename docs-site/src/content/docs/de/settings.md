@@ -9,14 +9,14 @@ Die Pfeiltasten nach oben und unten wechseln zwischen ihnen, und Escape oder **Z
 
 Du kannst deinen ersten Offizier auch bitten, eine Einstellung für dich zu ändern, etwa „Wechsle zum hellen Design“ oder „Schalte Ambient-Musik ein“.
 
-Wenn eine Karte dich bittet, eine Einstellung zu ändern, nennt ihre Schaltfläche, wo diese Einstellung liegt, etwa **Einstellungen › Integrationen › Infinitary-Befehl**, sobald du darauf zeigst oder sie mit Tab erreichst.
+Wenn eine Karte dich bittet, eine Einstellung zu ändern, nennt ihre Schaltfläche, wo diese Einstellung liegt, etwa **Einstellungen › Integrationen › HeyGM-Befehl**, sobald du darauf zeigst oder sie mit Tab erreichst.
 Ein Klick öffnet diesen Bereich mit der Einstellung im Blick und ihrem Bedienelement bereit; ändern tust du sie weiterhin selbst.
 
 Um eine Einstellung über ihre Wörter zu finden, tippe in **Eine Einstellung finden** oben über der Bereichsliste oder drücke ⌘K (Strg+K unter Linux und Windows) und tippe dort.
 Wörter wie Posteingang, Design oder Ausgaben finden die Einstellung, auch wenn ihr Name sie nicht enthält; wähle eine mit den Pfeiltasten und drücke Enter, um sie zu öffnen wie die Schaltfläche einer Karte.
 
-<img class="picture-dark" src="/pictures/command-search-settings-dark.webp" alt="Die Befehlssuche nach der Eingabe von inbox: Eine Gruppe Einstellungen nennt den Infinitary-Befehl, darunter seinen Bereich Integrationen. Darüber steht ein Befehl des Fensters, dessen Wörter inbox enthalten." width="600" height="300" />
-<img class="picture-light" src="/pictures/command-search-settings-light.webp" alt="Die Befehlssuche nach der Eingabe von inbox: Eine Gruppe Einstellungen nennt den Infinitary-Befehl, darunter seinen Bereich Integrationen. Darüber steht ein Befehl des Fensters, dessen Wörter inbox enthalten." width="600" height="300" />
+<img class="picture-dark" src="/pictures/command-search-settings-dark.webp" alt="Die Befehlssuche nach der Eingabe von inbox: Eine Gruppe Einstellungen nennt den HeyGM-Befehl, darunter seinen Bereich Integrationen. Darüber steht ein Befehl des Fensters, dessen Wörter inbox enthalten." width="600" height="300" />
+<img class="picture-light" src="/pictures/command-search-settings-light.webp" alt="Die Befehlssuche nach der Eingabe von inbox: Eine Gruppe Einstellungen nennt den HeyGM-Befehl, darunter seinen Bereich Integrationen. Darüber steht ein Befehl des Fensters, dessen Wörter inbox enthalten." width="600" height="300" />
 
 <img class="picture-dark" src="/pictures/settings-dark.webp" alt="Die Einstellungen sind auf „Allgemein“ geöffnet: links die Bereiche in drei Gruppen, von „Allgemein“ bis „Beobachten“, darüber das Feld „Eine Einstellung finden“, daneben die Einstellungen von „Allgemein“ in kurzen Zeilen." width="1280" height="920" />
 <img class="picture-light" src="/pictures/settings-light.webp" alt="Die Einstellungen sind auf „Allgemein“ geöffnet: links die Bereiche in drei Gruppen, von „Allgemein“ bis „Beobachten“, darüber das Feld „Eine Einstellung finden“, daneben die Einstellungen von „Allgemein“ in kurzen Zeilen." width="1280" height="920" />
@@ -48,7 +48,7 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
 - **Im Dock anzeigen** blendet auf einem Mac das Dock-Symbol aus, wenn es aus ist, während das Fenster bleibt.
 - **Benachrichtigen, wenn mein erster Offizier mich braucht** sendet eine leise Benachrichtigung bei Entscheidungen und Berichten, solange das Fenster im Hintergrund ist.
   Er gilt nur für deine Computer: Telefone und Tablets folgen ihren eigenen Mitteilungseinstellungen.
-  Infinitarys eigene Notizen, etwa „Neu in Infinitary“ nach einem Update, benachrichtigen beim Erscheinen auf keinem Gerät; eine Antwort auf deine Rückmeldung darunter schon.
+  HeyGMs eigene Notizen, etwa „Neu in HeyGM“ nach einem Update, benachrichtigen beim Erscheinen auf keinem Gerät; eine Antwort auf deine Rückmeldung darunter schon.
 - **Persönliche Angaben zeigen** ist von Anfang an aus, also erscheinen E-Mail-Adressen, Netzwerkadressen und Schlüssel als graue Balken, und du kannst deinen Bildschirm teilen, aufnehmen oder streamen, ohne sie zu zeigen.
   Zeig auf einen Balken, um zu sehen, was er verbirgt, und klick darauf oder drück darauf Return, um ihn zu zeigen; Esc verbirgt ihn wieder.
   ⌥⌘S (Ctrl+Alt+S unter Linux und Windows) schaltet den Schalter ein oder aus.
@@ -71,27 +71,27 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
   **Ordner öffnen** zeigt sie, und **Entfernen** löscht sie nach einer Rückfrage alle; eine kürzere Zeit sagt, von wie vielen Aufgaben sie Dateien löscht, und fragt vorher.
   Auf einem Computer, der Arbeit ausführt, kommen sie in einen Ordner für behaltene Arbeitsdateien auf diesem Computer, und die Zeile zeigt, wie viel jeder Computer behält.
   Ein Computer mit einer älteren Version löscht den temporären Ordner einer Aufgabe weiterhin beim Abschluss und lässt ihre übrigen Dateien an ihrem Platz, bis die Zeit endet.
-  Manche Dateien gehen nach ihrer eigenen Regel, egal was du wählst: Dateien von Google nach 30 Tagen, die Arbeitskopie einer Aufgabe beim Abschluss und Dateien, die Infinitary für sich selbst erzeugt.
-  Andere liegen außerhalb der Reichweite von Infinitary: die eigenen Dateien der KI-Programme, Entwürfe, die sie im temporären Ordner deines Computers lassen, was KI-Anbieter aufbewahren, Protokolle beim Host deines Projekts und deine Backups.
+  Manche Dateien gehen nach ihrer eigenen Regel, egal was du wählst: Dateien von Google nach 30 Tagen, die Arbeitskopie einer Aufgabe beim Abschluss und Dateien, die HeyGM für sich selbst erzeugt.
+  Andere liegen außerhalb der Reichweite von HeyGM: die eigenen Dateien der KI-Programme, Entwürfe, die sie im temporären Ordner deines Computers lassen, was KI-Anbieter aufbewahren, Protokolle beim Host deines Projekts und deine Backups.
 - **Aufgabendaten endgültig löschen** entfernt jede Aufgabe mit ihrer Arbeitskopie, ihren Notizen, ihren Karten und ihren behaltenen Arbeitsdateien sowie das Wissen, das deine Crew festgehalten hat.
   Deine Projekte, Anmeldungen und Einstellungen bleiben.
   Drück auf **Endgültig löschen** und dann auf **Löschen bestätigen**.
-- **Infinitary zurücksetzen** setzt Infinitary auf dem Computer, den du gerade nutzt, in den Zustand direkt nach der Installation zurück, und auf einem Computer, der deinen ersten Offizier steuert, auch auf dem Computer, auf dem dein erster Offizier lebt.
-  Es löscht alles, was Infinitary dort aufbewahrt, darunter Aufgaben, Anmeldungen, Geheimnisse, Einstellungen und gekoppelte Geräte, während Projekte in deinen eigenen Ordnern jede Datei und jeden Commit behalten.
-  Drück auf **Zurücksetzen**, dann auf **Infinitary zurücksetzen**, und bestätige, dass du es bist, so wie dein Computer es verlangt.
-  Siehe [Infinitary zurücksetzen](/de/update-and-remove/#reset-infinitary).
+- **HeyGM zurücksetzen** setzt HeyGM auf dem Computer, den du gerade nutzt, in den Zustand direkt nach der Installation zurück, und auf einem Computer, der deinen ersten Offizier steuert, auch auf dem Computer, auf dem dein erster Offizier lebt.
+  Es löscht alles, was HeyGM dort aufbewahrt, darunter Aufgaben, Anmeldungen, Geheimnisse, Einstellungen und gekoppelte Geräte, während Projekte in deinen eigenen Ordnern jede Datei und jeden Commit behalten.
+  Drück auf **Zurücksetzen**, dann auf **HeyGM zurücksetzen**, und bestätige, dass du es bist, so wie dein Computer es verlangt.
+  Siehe [HeyGM zurücksetzen](/de/update-and-remove/#reset-heygm).
 - **Teilen** enthält den Schalter **Diagnose**, eine Zeile dazu, was die Update-Prüfung uns unabhängig von diesem Schalter mitteilt, und **Was diesen Computer verlassen würde**.
   **Datenschutzerklärung** öffnet unsere Datenschutzerklärung, die auf Englisch ist, in deinem Browser; die Einstellungen des Telefons → **Dieses Telefon** → **Über** haben sie auch.
   Siehe [Was deinen Computer verlässt](/de/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
-- **Kartenlinks** listet jede Karte auf, die du als Link geteilt hast, mit **Link kopieren** und **Link beenden**; **Infinitary zurücksetzen** beendet sie alle zuerst.
+- **Kartenlinks** listet jede Karte auf, die du als Link geteilt hast, mit **Link kopieren** und **Link beenden**; **HeyGM zurücksetzen** beendet sie alle zuerst.
   Siehe [Eine Karte als Link teilen](/de/share-a-card/).
 - **Version** nennt die Version, die du nutzt, und öffnet jede Release-Note, die dir gezeigt wurde, noch einmal.
-  Darunter sagt Infinitary, ob du auf dem neuesten Stand bist, mit einer Schaltfläche wie **Nach Updates suchen**.
+  Darunter sagt HeyGM, ob du auf dem neuesten Stand bist, mit einer Schaltfläche wie **Nach Updates suchen**.
   Auf einem Computer, der deinen ersten Offizier steuert, beginnt der Update-Bereich stattdessen mit dem Computer, auf dem dein erster Offizier lebt, und zeigt danach jeden Computer, der seiner Version folgt.
-  Siehe [Infinitary aktualisieren und entfernen](/de/update-and-remove/).
+  Siehe [HeyGM aktualisieren und entfernen](/de/update-and-remove/).
 
 Auf einem Computer, den deine Organisation verwaltet, zeigt Allgemein außerdem **Von deiner Organisation festgelegt**: was ihre Richtlinie ausschaltet und woher jede Einstellung kommt.
-Dort lässt sich in der App nichts ändern; siehe [Infinitary in deiner Organisation verwalten](/de/manage-in-your-organization/).
+Dort lässt sich in der App nichts ändern; siehe [HeyGM in deiner Organisation verwalten](/de/manage-in-your-organization/).
 
 Du kannst ein eigenes oder hinzugefügtes Panel direkt aus der Liste entfernen, ohne die Panels wieder einzuschalten, auch im abgesicherten Modus.
 Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in **Einstellungen → Allgemein**. Wähle neben dem Panel **Entfernen** und bestätige das Entfernen.
@@ -113,27 +113,27 @@ Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in *
 - **Design** ist **Dunkel**, **Hell** oder eines von dreizehn Designs unter den Namen ihrer Macher, etwa **Dracula**, **Catppuccin Mocha** oder **Rosé Pine Dawn**.
   Die Zeile zeigt ein paar davon; **Alle 15 Designs zeigen** blendet die übrigen ein.
   Deine Wahl färbt das Fenster, seine Karten und seine Panels sofort um, und die Pfeiltasten wechseln zwischen den Möglichkeiten.
-  Für ein eigenes Design beschreibst du es deinem ersten Offizier, etwa „ein altes grünes Terminal“: Er speichert es unter **Deine** und wendet es sofort an, und Infinitary hält jede Farbe gut lesbar.
+  Für ein eigenes Design beschreibst du es deinem ersten Offizier, etwa „ein altes grünes Terminal“: Er speichert es unter **Deine** und wendet es sofort an, und HeyGM hält jede Farbe gut lesbar.
   **Eigenes beschreiben** beginnt diese Nachricht, und **Entfernen** löscht das eigene Design, das du gerade trägst.
   Deine Designs gibt es auf jedem Computer, deshalb nimmt **Entfernen** eines von allen, und ein Computer, der es trug, kehrt zu **Dunkel** oder **Hell** zurück.
 
 ### Schriften {#fonts}
 
-Infinitary hat drei Schriften, die du wählen kannst:
+HeyGM hat drei Schriften, die du wählen kannst:
 
 - **App-Schrift**: die Worte des Fensters, seiner Panels, Schaltflächen und der Einstellungen.
 - **Leseschrift**: was die Crew auf Karten schreibt.
   Sie bleibt **Wie die App-Schrift**, bis du eine andere wählst.
 - **Code-Schrift**: Code, Tasten und Aufgabenkürzel.
 
-Jede bietet die eigene Schrift von Infinitary, **Schrift dieses Computers** oder eine deiner **Installierte Schriften**.
+Jede bietet die eigene Schrift von HeyGM, **Schrift dieses Computers** oder eine deiner **Installierte Schriften**.
 
 ### Sprache {#language}
 
-**Sprache** legt fest, in welchen Worten Infinitary erscheint und in welcher Sprache dein erster Offizier und deine Crew dir schreiben.
+**Sprache** legt fest, in welchen Worten HeyGM erscheint und in welcher Sprache dein erster Offizier und deine Crew dir schreiben.
 Englisch ist die Standardsprache.
 Die anderen sind Vereinfachtes Chinesisch, Traditionelles Chinesisch, Japanisch, Koreanisch, Spanisch, Französisch, Deutsch, Portugiesisch, wie es in Brasilien geschrieben wird, Vietnamesisch, Arabisch, Russisch, Polnisch und Tschechisch, jeweils in der eigenen Sprache benannt.
-Einige Teile von Infinitary zeigen noch Englisch.
+Einige Teile von HeyGM zeigen noch Englisch.
 
 ### Ton {#sound}
 
@@ -142,11 +142,11 @@ Sie folgt der Crew und läutet, wenn etwas auf dich wartet.
 Sie ist aus, bis du sie einschaltest.
 
 - **Stil** wählt die Musik aus zehn Stilen in vier Arten: **Weltraum**, **Piraten**, **Seefahrt** und **Insel**.
-  Am Anfang steht er auf **Infinitary**.
+  Am Anfang steht er auf **HeyGM**.
 - **Deine eigene Musik** hat **Eigene beschreiben**, das eine Nachricht an deinen ersten Offizier beginnt.
   Beschreib die Musik, die du möchtest, und dein erster Offizier schreibt sie als Stil, aufgeführt unter **Deine** in **Stil**.
   **Entfernen** erscheint, solange einer deiner eigenen Stile gewählt ist, und nimmt ihn von der Liste.
-  Deine Stile gibt es ebenfalls auf jedem Computer, deshalb nimmt **Entfernen** einen von allen, und ein Computer, der ihn spielte, spielt **Infinitary**.
+  Deine Stile gibt es ebenfalls auf jedem Computer, deshalb nimmt **Entfernen** einen von allen, und ein Computer, der ihn spielte, spielt **HeyGM**.
 - **Lautstärke** legt fest, wie laut die Musik spielt.
 - **Pausieren, wenn du weg bist** pausiert auf einem Mac oder einem Windows-PC die Musik, solange dein Bildschirm aus oder gesperrt ist, damit sie deinen Computer nicht wach hält.
   Sie spielt weiter, sobald du zurück bist, und der Schalter ist an, bis du ihn ausschaltest.
@@ -160,7 +160,7 @@ Auch die Befehlssuche hat **Ambient-Musik abspielen oder stoppen** und **Ambient
 
 Ein Leitfaden ist eine geschriebene Anleitung, der dein erster Offizier und deine Crew bei einer bestimmten Art von Arbeit folgen.
 
-- **Mitgeliefert** listet die, die mit Infinitary kommen.
+- **Mitgeliefert** listet die, die mit HeyGM kommen.
   **Ansehen** liest einen, und sein Schalter schaltet ihn ein oder aus.
 - **Deine** listet die Leitfäden, die du hinzugefügt oder mit deinem ersten Offizier erstellt hast.
 - **Eigenen erstellen** enthält **Dein Leitfäden-Ordner**, in dem sie liegen, mit **Ordner öffnen**.
@@ -171,11 +171,11 @@ Siehe [Leitfäden](/de/runbooks/).
 
 ## Community {#community}
 
-Community enthält die Orte, an denen sich Menschen treffen, die Infinitary nutzen.
+Community enthält die Orte, an denen sich Menschen treffen, die HeyGM nutzen.
 Jede Schaltfläche öffnet eine Seite in deinem Browser.
 
-- **Infinitary auf GitHub** öffnet die Seite des Projekts, wo du den Stern selbst vergibst.
-  Infinitary vergibt nie einen Stern für dich.
-  Wenn du in Infinitary bei GitHub angemeldet bist, fragt es GitHub höchstens einmal am Tag, ob du das Projekt mit einem Stern markiert hast, und sagt es hier, sobald das so ist.
+- **HeyGM auf GitHub** öffnet die Seite des Projekts, wo du den Stern selbst vergibst.
+  HeyGM vergibt nie einen Stern für dich.
+  Wenn du in HeyGM bei GitHub angemeldet bist, fragt es GitHub höchstens einmal am Tag, ob du das Projekt mit einem Stern markiert hast, und sagt es hier, sobald das so ist.
 - **Discord** öffnet eine Einladung zum Discord des Projekts, für Fragen und das, was andere bauen.
 - **X** öffnet das Konto des Projekts auf X, für Neuigkeiten und neue Versionen.

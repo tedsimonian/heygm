@@ -320,7 +320,7 @@ const HISTORIES: Record<
 
 /** The project where it lives with `make`'s history pushed, and this computer's clone of it. */
 async function project({ make, clash }: (typeof HISTORIES)[string]) {
-  const root = scratchDir("infinitary-own-lines-");
+  const root = scratchDir("heygm-own-lines-");
   const origin = join(root, "origin.git");
   const dir = join(root, "clone");
   await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -503,7 +503,7 @@ function once<A extends unknown[], R>(ask: (...args: A) => Promise<R>): (...args
 describe("a change's own lines, over every pair of states of the versions under it", () => {
   it.each(Object.entries(HISTORIES))("%s", async (_name, expected) => {
     const { origin, dir, history, push } = await project(expected);
-    const real = new WorkspaceService(appPathsFor(scratchDir("infinitary-own-lines-home-")));
+    const real = new WorkspaceService(appPathsFor(scratchDir("heygm-own-lines-home-")));
     const workspace = {
       commitsUnder: once(real.commitsUnder.bind(real)),
       changeLines: once(real.changeLines.bind(real)),
@@ -513,13 +513,13 @@ describe("a change's own lines, over every pair of states of the versions under 
       throw new Error("The home read its own clone for a change on another computer.");
     };
     const elsewhere = { commitsUnder: refused, changeLines: refused };
-    const copies = new WorkingCopies(scratchDir("infinitary-own-lines-computer-"), { pool: false });
+    const copies = new WorkingCopies(scratchDir("heygm-own-lines-computer-"), { pool: false });
     const copy = await copies.prepare("t-own", { origin });
     // A computer's copy starts with the default branch alone; the change is made there, and a
     // rebase leaves the commits it replayed in the copy.
     for (const head of [history.before, history.head])
       if (head) await git(copy.dir, ["fetch", "--quiet", "origin", await push(head)]);
-    const computer = copiesThere({ dataDir: scratchDir("infinitary-own-lines-data-"), copies });
+    const computer = copiesThere({ dataDir: scratchDir("heygm-own-lines-data-"), copies });
     const readThere = once(
       (
         head?: string,

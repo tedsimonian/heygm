@@ -55,7 +55,7 @@ export { GOOGLE_SIGN_IN_PROBE_WAIT_MS, type GoogleOwnClient } from "./googleAcco
  * since a client in Google's Personal mode serves only the account that
  * made it (the plan for several accounts, INF-14501). A new sign-in takes
  * only an own client, unless the run names a client of its own for
- * development or tests (`googleSetup`); a sign-in made with Infinitary's
+ * development or tests (`googleSetup`); a sign-in made with HeyGM's
  * retired client has no client to renew it, so it reads as needing a
  * sign-in, which asks for an own client first.
  *
@@ -101,7 +101,7 @@ export type GoogleIntegrationOptions = {
   /**
    * The run's own client, named only by a development run: it takes a new
    * sign-in while an account keeps no client of its own, and renews one
-   * made with it. Absent, a sign-in made with Infinitary's retired client
+   * made with it. Absent, a sign-in made with HeyGM's retired client
    * cannot renew.
    */
   client?: GoogleClient;
@@ -129,7 +129,7 @@ export type GoogleIntegrationOptions = {
  * Google asks the person itself before reading or changing what others own
  * or see, and relays that question here (`IntegrationConfirm`), so its reads
  * and changes start with Google asking alone (the answer "Reads and changes:
- * Infinitary asks only before sends"). Sends keep Infinitary's question:
+ * HeyGM asks only before sends"). Sends keep HeyGM's question:
  * Google asks before each send, with no yes for a whole task.
  */
 export const GOOGLE_ASKS_ITSELF = {

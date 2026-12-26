@@ -23,7 +23,7 @@ import {
   buildDownloadUrl,
   buildUpdateTarget,
   FIRSTMATE_TAP,
-  INFINITARY_TAP,
+  HEYGM_TAP,
   targetsUrlOf,
   UPDATE_CHANNEL_MARKER,
   type UpdateTarget,
@@ -42,14 +42,13 @@ import type { WindowsInstallPlan } from "./windowsInstall";
 // A Windows copy's read of the download server's builds file.
 const windowsBuildsUrl = `${publicBuildsUrl}?system=windows`;
 const TARGETS_URL =
-  "https://raw.githubusercontent.com/infinitary-labs/homebrew-tap/HEAD/infinitary-updates.json";
-const RELEASES_URL =
-  "https://api.github.com/repos/infinitary-labs/homebrew-tap/releases?per_page=100";
+  "https://raw.githubusercontent.com/tedsimonian/homebrew-tap/HEAD/heygm-updates.json";
+const RELEASES_URL = "https://api.github.com/repos/tedsimonian/homebrew-tap/releases?per_page=100";
 
 function target(version: string): UpdateTarget {
   return buildUpdateTarget({
     version,
-    assetName: `Infinitary-${version}-universal.zip`,
+    assetName: `HeyGM-${version}-universal.zip`,
     sha256: "a".repeat(64),
     sourceCommit: "c".repeat(40),
   });
@@ -210,17 +209,17 @@ describe("before the targets file exists", () => {
       // Another product on the tap, newer by date and by version.
       {
         tag_name: "other-tool-v9.0.0",
-        html_url: "https://github.com/infinitary-labs/homebrew-tap/releases/tag/other",
+        html_url: "https://github.com/tedsimonian/homebrew-tap/releases/tag/other",
       },
-      { tag_name: "infinitary-alpha-v0.3.0-alpha.1", prerelease: true },
-      { tag_name: "infinitary-v0.2.1", prerelease: true },
-      { tag_name: "infinitary-v0.3.0", draft: true },
-      { tag_name: "infinitary-v0.2.5-rc.1" },
+      { tag_name: "heygm-alpha-v0.3.0-alpha.1", prerelease: true },
+      { tag_name: "heygm-v0.2.1", prerelease: true },
+      { tag_name: "heygm-v0.3.0", draft: true },
+      { tag_name: "heygm-v0.2.5-rc.1" },
       {
-        tag_name: "infinitary-v0.2.0",
-        html_url: "https://github.com/infinitary-labs/homebrew-tap/releases/tag/infinitary-v0.2.0",
+        tag_name: "heygm-v0.2.0",
+        html_url: "https://github.com/tedsimonian/homebrew-tap/releases/tag/heygm-v0.2.0",
       },
-      { tag_name: "infinitary-v0.1.0" },
+      { tag_name: "heygm-v0.1.0" },
     ],
   };
 
@@ -234,7 +233,7 @@ describe("before the targets file exists", () => {
       channel: "stable",
       latestVersion: "0.2.0",
       updateAvailable: true,
-      releaseUrl: "https://github.com/infinitary-labs/homebrew-tap/releases/tag/infinitary-v0.2.0",
+      releaseUrl: "https://github.com/tedsimonian/homebrew-tap/releases/tag/heygm-v0.2.0",
       upgradeCommand: upgradeCommandFor("stable"),
     });
     expect(requests).toEqual([TARGETS_URL, RELEASES_URL]);
@@ -257,23 +256,21 @@ describe("before the targets file exists", () => {
     expect(requests).toEqual([TARGETS_URL]);
     await updates.openReleasePage();
     expect(opened).toEqual([
-      "https://github.com/infinitary-labs/homebrew-tap/releases?q=infinitary-alpha-v",
+      "https://github.com/tedsimonian/homebrew-tap/releases?q=heygm-alpha-v",
     ]);
   });
 
   it("reads only this app's stable tags", () => {
     expect(pickNewestStableRelease(releases.body)).toEqual({
       version: "0.2.0",
-      url: "https://github.com/infinitary-labs/homebrew-tap/releases/tag/infinitary-v0.2.0",
+      url: "https://github.com/tedsimonian/homebrew-tap/releases/tag/heygm-v0.2.0",
     });
     // A release page off the tap is not opened.
     expect(
-      pickNewestStableRelease([
-        { tag_name: "infinitary-v1.4.0", html_url: "https://example.com/x" },
-      ]),
+      pickNewestStableRelease([{ tag_name: "heygm-v1.4.0", html_url: "https://example.com/x" }]),
     ).toEqual({ version: "1.4.0", url: null });
     expect(pickNewestStableRelease([{ tag_name: "other-tool-v1.0.0" }])).toBeNull();
-    expect(pickNewestStableRelease({ tag_name: "infinitary-v1.0.0" })).toBeNull();
+    expect(pickNewestStableRelease({ tag_name: "heygm-v1.0.0" })).toBeNull();
     expect(pickNewestStableRelease(null)).toBeNull();
   });
 });
@@ -300,9 +297,7 @@ describe("failures never invent an update", () => {
       // Only a missing file reaches the legacy reader.
       expect(requests.every((url) => url === TARGETS_URL)).toBe(true);
       await updates.openReleasePage();
-      expect(opened).toEqual([
-        "https://github.com/infinitary-labs/homebrew-tap/releases?q=infinitary-v",
-      ]);
+      expect(opened).toEqual(["https://github.com/tedsimonian/homebrew-tap/releases?q=heygm-v"]);
     }
   });
 
@@ -415,12 +410,12 @@ describe("a pressed check", () => {
 describe("the installed app's checker", () => {
   const STAND_IN_TARGETS = "http://127.0.0.1:9/targets";
   const standIns = {
-    INFINITARY_SIMULATE_UPDATE: "0",
-    INFINITARY_UPDATE_TARGETS_URL: STAND_IN_TARGETS,
-    INFINITARY_UPDATE_CURRENT_VERSION: "0.1.25-alpha.2",
+    HEYGM_SIMULATE_UPDATE: "0",
+    HEYGM_UPDATE_TARGETS_URL: STAND_IN_TARGETS,
+    HEYGM_UPDATE_CURRENT_VERSION: "0.1.25-alpha.2",
   };
   const alphaRoot = () => {
-    const root = scratchDir("infinitary-update-root-");
+    const root = scratchDir("heygm-update-root-");
     writeFileSync(
       join(root, UPDATE_CHANNEL_MARKER),
       JSON.stringify({ schemaVersion: 1, channel: "alpha" }),
@@ -454,7 +449,7 @@ describe("the installed app's checker", () => {
   });
 
   it("never lets a packaged app read a stand-in", async () => {
-    const { updates, requests } = installed(true, { ...standIns, INFINITARY_SIMULATE_UPDATE: "1" });
+    const { updates, requests } = installed(true, { ...standIns, HEYGM_SIMULATE_UPDATE: "1" });
     expect(await updates.getStatus()).toMatchObject({
       currentVersion: "0.1.24",
       channel: "alpha",
@@ -490,7 +485,7 @@ describe("the installed app's checker", () => {
                 windows: {
                   [chip]: {
                     exe: {
-                      url: buildDownloadUrl(version, `Infinitary-${version}-windows-x64-setup.exe`),
+                      url: buildDownloadUrl(version, `HeyGM-${version}-windows-x64-setup.exe`),
                       sha256: "b".repeat(64),
                     },
                   },
@@ -516,13 +511,13 @@ describe("the installed app's checker", () => {
     });
   });
 
-  // The old-cask switch (FI3-1780's rename, step 10; FI3-1729: "Infinitary
+  // The old-cask switch (FI3-1780's rename, step 10; FI3-1729: "HeyGM
   // must record that it came in through the old cask, so its own update
   // notice keeps showing the same command"): an installation whose marker
   // says so reads Firstmate 3000's tap and names that cask's command, so it
   // is offered only what the command it uses installs.
   it("keeps an installation that came through the old cask on Firstmate 3000's tap and command", async () => {
-    const root = scratchDir("infinitary-update-root-");
+    const root = scratchDir("heygm-update-root-");
     writeFileSync(
       join(root, UPDATE_CHANNEL_MARKER),
       JSON.stringify({ schemaVersion: 1, channel: "alpha", cameThroughOldCask: true }),
@@ -530,7 +525,7 @@ describe("the installed app's checker", () => {
     const switched = buildUpdateTarget(
       {
         version: "0.4.2-alpha.3",
-        assetName: "Infinitary-0.4.2-alpha.3-universal.zip",
+        assetName: "HeyGM-0.4.2-alpha.3-universal.zip",
         sha256: "a".repeat(64),
         sourceCommit: "c".repeat(40),
       },
@@ -558,7 +553,7 @@ describe("the installed app's checker", () => {
       upgradeCommand: upgradeCommandFor("alpha", FIRSTMATE_TAP),
     });
     expect(requests).toEqual([targetsUrlOf(FIRSTMATE_TAP)]);
-    // The same file names nothing Infinitary's own tap would offer.
+    // The same file names nothing HeyGM's own tap would offer.
     expect(requests).not.toContain(TARGETS_URL);
   });
 
@@ -577,9 +572,9 @@ describe("the installed app's checker", () => {
 // update saves the crew's work before it replaces the copy, and Update
 // later lets it go with nothing replaced.
 describe("saving the crew's work before an in-app Linux update", () => {
-  const BUILDS = "https://builds.example.invalid/infinitary-builds.json";
+  const BUILDS = "https://builds.example.invalid/heygm-builds.json";
   const download = {
-    url: buildDownloadUrl("0.6.3", "infinitary-0.6.3-linux-amd64.deb"),
+    url: buildDownloadUrl("0.6.3", "heygm-0.6.3-linux-amd64.deb"),
     sha256: "b".repeat(64),
   };
   const release = target("0.6.3");
@@ -676,7 +671,7 @@ describe("saving the crew's work before an in-app Linux update", () => {
 // reads the builds file first, so it installs the newest version, and installs the version
 // already offered when that read fails.
 describe("Install on Linux reads first", () => {
-  const BUILDS = "https://builds.example.invalid/infinitary-builds.json";
+  const BUILDS = "https://builds.example.invalid/heygm-builds.json";
   function builds(version: string) {
     const release = target(version);
     return {
@@ -690,7 +685,7 @@ describe("Install on Linux reads first", () => {
             linux: {
               x64: {
                 deb: {
-                  url: buildDownloadUrl(version, `infinitary-${version}-linux-amd64.deb`),
+                  url: buildDownloadUrl(version, `heygm-${version}-linux-amd64.deb`),
                   sha256: "b".repeat(64),
                 },
               },
@@ -742,7 +737,7 @@ describe("Install on Linux reads first", () => {
 // whose package ships its own updater says whether its updates ask for a
 // password, offers the one line that allows them with none, and Turn off.
 describe("updates with no password on a deb", () => {
-  const BUILDS = "https://builds.example.invalid/infinitary-builds.json";
+  const BUILDS = "https://builds.example.invalid/heygm-builds.json";
   const release = target("0.6.3");
   const fetchImpl = (async () =>
     Response.json({
@@ -756,7 +751,7 @@ describe("updates with no password on a deb", () => {
             linux: {
               x64: {
                 deb: {
-                  url: buildDownloadUrl("0.6.3", "infinitary-0.6.3-linux-amd64.deb"),
+                  url: buildDownloadUrl("0.6.3", "heygm-0.6.3-linux-amd64.deb"),
                   sha256: "b".repeat(64),
                 },
               },
@@ -855,9 +850,7 @@ describe("the update check's active mark", () => {
         resourcesDir,
       },
       openExternal: () => {},
-      env: packaged
-        ? {}
-        : { INFINITARY_SIMULATE_UPDATE: "0", INFINITARY_UPDATE_LINUX_PACKAGE: "deb" },
+      env: packaged ? {} : { HEYGM_SIMULATE_UPDATE: "0", HEYGM_UPDATE_LINUX_PACKAGE: "deb" },
       fetchImpl: (async (url: string | URL | Request, init?: RequestInit) => {
         sent.push({
           url: String(url),
@@ -994,9 +987,9 @@ describe("the update check's active mark", () => {
 // one-click updates on the alpha and stable channels from the builds file,
 // under windows, x64 and exe, each channel its own version's installer.
 describe("updates on Windows", () => {
-  const BUILDS = "https://builds.example.invalid/infinitary-builds.json";
+  const BUILDS = "https://builds.example.invalid/heygm-builds.json";
   const setupOf = (version: string) => ({
-    url: buildDownloadUrl(version, `Infinitary-${version}-windows-x64-setup.exe`),
+    url: buildDownloadUrl(version, `HeyGM-${version}-windows-x64-setup.exe`),
     sha256: "d".repeat(64),
   });
   function entry(version: string, withWindows = true) {
@@ -1009,7 +1002,7 @@ describe("updates on Windows", () => {
         macos: {
           arm64: {
             zip: {
-              url: buildDownloadUrl(version, `Infinitary-${version}-universal.zip`),
+              url: buildDownloadUrl(version, `HeyGM-${version}-universal.zip`),
               sha256: "a".repeat(64),
             },
           },
@@ -1017,7 +1010,7 @@ describe("updates on Windows", () => {
         linux: {
           x64: {
             deb: {
-              url: buildDownloadUrl(version, `infinitary-${version}-linux-amd64.deb`),
+              url: buildDownloadUrl(version, `heygm-${version}-linux-amd64.deb`),
               sha256: "b".repeat(64),
             },
           },
@@ -1161,12 +1154,12 @@ describe("a Windows copy opened on a data folder of its own", () => {
   // The hand-over reopens such a copy on that folder, so the copy reads the
   // switch as Chromium does, or an update opens the person's own folder instead.
   it.each([
-    [["Infinitary.exe", "--user-data-dir=C:\\data"], true],
-    [["Infinitary.exe", "-user-data-dir=C:\\data"], true],
-    [["Infinitary.exe", "/USER-DATA-DIR=C:\\data"], true],
-    [["Infinitary.exe", "--user-data-dir"], false],
-    [["Infinitary.exe", "--", "--user-data-dir=C:\\data"], false],
-    [["Infinitary.exe", "run"], false],
+    [["HeyGM.exe", "--user-data-dir=C:\\data"], true],
+    [["HeyGM.exe", "-user-data-dir=C:\\data"], true],
+    [["HeyGM.exe", "/USER-DATA-DIR=C:\\data"], true],
+    [["HeyGM.exe", "--user-data-dir"], false],
+    [["HeyGM.exe", "--", "--user-data-dir=C:\\data"], false],
+    [["HeyGM.exe", "run"], false],
   ])("reads %j as %s", (argv, opened) => {
     expect(openedOnSwitch(argv)).toBe(opened);
   });
@@ -1178,11 +1171,11 @@ describe("a Windows copy opened on a data folder of its own", () => {
 // window now offers Stable or Alpha too; a package manager's copy does not.
 describe("choosing Stable or Alpha outside a Mac", () => {
   const exeOf = (version: string) => ({
-    url: buildDownloadUrl(version, `Infinitary-${version}-windows-x64-setup.exe`),
+    url: buildDownloadUrl(version, `HeyGM-${version}-windows-x64-setup.exe`),
     sha256: "d".repeat(64),
   });
   const debOf = (version: string) => ({
-    url: buildDownloadUrl(version, `infinitary-${version}-linux-amd64.deb`),
+    url: buildDownloadUrl(version, `heygm-${version}-linux-amd64.deb`),
     sha256: "b".repeat(64),
   });
   // Each channel's build on every system, keyed by the chip each run reads.
@@ -1208,13 +1201,13 @@ describe("choosing Stable or Alpha outside a Mac", () => {
   const savedMarker = (root: string) =>
     JSON.parse(readFileSync(join(root, UPDATE_CHANNEL_MARKER), "utf8"));
   const packagedAs = (kind: string) => {
-    const resourcesDir = scratchDir("infinitary-update-resources-");
+    const resourcesDir = scratchDir("heygm-update-resources-");
     writeFileSync(join(resourcesDir, PACKAGE_TYPE_FILE), kind);
     return resourcesDir;
   };
 
   it("lets a Windows copy on the old alpha choose Stable, which keeps through a restart", async () => {
-    const userDataDir = scratchDir("infinitary-update-root-");
+    const userDataDir = scratchDir("heygm-update-root-");
     const app = {
       version: "0.8.9-alpha.42",
       packaged: true,
@@ -1254,7 +1247,7 @@ describe("choosing Stable or Alpha outside a Mac", () => {
   });
 
   it("lets a deb copy on Stable choose Alpha", async () => {
-    const userDataDir = scratchDir("infinitary-update-root-");
+    const userDataDir = scratchDir("heygm-update-root-");
     const updates = createInstalledUpdateChecker({
       app: {
         version: "0.8.13",
@@ -1285,7 +1278,7 @@ describe("choosing Stable or Alpha outside a Mac", () => {
       app: {
         version: "0.8.9-alpha.42",
         packaged: true,
-        userDataDir: scratchDir("infinitary-update-root-"),
+        userDataDir: scratchDir("heygm-update-root-"),
         platform: "linux",
         resourcesDir: packagedAs("arch"),
       },
@@ -1303,7 +1296,7 @@ describe("choosing Stable or Alpha outside a Mac", () => {
       currentVersion: "0.8.9-alpha.42",
       channel: () => "alpha",
       windows: { chip: "x64" },
-      buildsUrl: "https://builds.example.invalid/infinitary-builds.json",
+      buildsUrl: "https://builds.example.invalid/heygm-builds.json",
       fetchImpl: (async () =>
         Response.json({
           schemaVersion: 1,
@@ -1326,7 +1319,7 @@ describe("choosing Stable or Alpha outside a Mac", () => {
       },
     });
     await updates.getStatus();
-    const refusal = "The update is installing. Change channels after Infinitary restarts.";
+    const refusal = "The update is installing. Change channels after HeyGM restarts.";
     const installing = updates.install();
     // Before the installer starts, while the install still reads the builds file.
     await expect(updates.setChannel?.("stable")).rejects.toThrow(refusal);
@@ -1360,7 +1353,7 @@ describe("choosing Stable or Alpha outside a Mac", () => {
       currentVersion: "0.8.9-alpha.42",
       channel: () => "alpha",
       windows: { chip: "x64" },
-      buildsUrl: "https://builds.example.invalid/infinitary-builds.json",
+      buildsUrl: "https://builds.example.invalid/heygm-builds.json",
       fetchImpl: (async () => {
         reads += 1;
         // The third read is the second install's: it waits until the first install has failed.
@@ -1389,7 +1382,7 @@ describe("choosing Stable or Alpha outside a Mac", () => {
     releaseSecondRead();
     await vi.waitFor(() => expect(finishSecond).toBeDefined());
     await expect(updates.setChannel?.("stable")).rejects.toThrow(
-      "The update is installing. Change channels after Infinitary restarts.",
+      "The update is installing. Change channels after HeyGM restarts.",
     );
     finishSecond();
     expect(await second).toEqual({ ok: true });
@@ -1401,7 +1394,7 @@ describe("choosing Stable or Alpha outside a Mac", () => {
 // copy names its cask, a Linux recipe copy shows its command, and a locked Stable waits for the
 // next stable rather than offering an older one.
 describe("a copy whose organization locks the update channel", () => {
-  const POLICY_FILE = "/etc/infinitary/managed-policy.json";
+  const POLICY_FILE = "/etc/heygm/managed-policy.json";
   const lockedTo = (channel: UpdateChannel): ChannelPolicy => {
     const policy: ManagedPolicy = policyOf([
       {
@@ -1425,7 +1418,7 @@ describe("a copy whose organization locks the update channel", () => {
         env: {},
         policy: lockedTo("stable"),
         macDriver: {
-          installation: { kind: "homebrew", channel: "alpha", tap: INFINITARY_TAP },
+          installation: { kind: "homebrew", channel: "alpha", tap: HEYGM_TAP },
           check: async () => null,
           download: async () => {},
           install: async () => {},
@@ -1442,7 +1435,7 @@ describe("a copy whose organization locks the update channel", () => {
         latestVersion: "0.6.1",
         updateAvailable: false,
         upgradeCommand: "",
-        channelLock: { ...FROM_POLICY_FILE, cask: "infinitary-labs/tap/infinitary@alpha" },
+        channelLock: { ...FROM_POLICY_FILE, cask: "tedsimonian/tap/heygm@alpha" },
       });
     });
 
@@ -1452,7 +1445,7 @@ describe("a copy whose organization locks the update channel", () => {
         latestVersion: "0.6.2",
         updateAvailable: true,
         upgradeCommand:
-          "brew update && brew uninstall --cask infinitary-labs/tap/infinitary@alpha && brew install --cask infinitary-labs/tap/infinitary",
+          "brew update && brew uninstall --cask tedsimonian/tap/heygm@alpha && brew install --cask tedsimonian/tap/heygm",
       });
     });
   });
@@ -1460,11 +1453,11 @@ describe("a copy whose organization locks the update channel", () => {
   describe("a Linux copy", () => {
     const linuxChip = thisDeviceSystem("linux").chip ?? process.arch;
     const pkgbuildOf = (version: string) => ({
-      url: buildDownloadUrl(version, `infinitary-${version}-linux-x64.PKGBUILD`),
+      url: buildDownloadUrl(version, `heygm-${version}-linux-x64.PKGBUILD`),
       sha256: "e".repeat(64),
     });
     const debOf = (version: string) => ({
-      url: buildDownloadUrl(version, `infinitary-${version}-linux-amd64.deb`),
+      url: buildDownloadUrl(version, `heygm-${version}-linux-amd64.deb`),
       sha256: "b".repeat(64),
     });
     function published(entries: Record<UpdateChannel, string>) {
@@ -1481,7 +1474,7 @@ describe("a copy whose organization locks the update channel", () => {
       return (async () => Response.json({ schemaVersion: 1, channels })) as typeof fetch;
     }
     const packagedAs = (kind: string) => {
-      const resourcesDir = scratchDir("infinitary-update-resources-");
+      const resourcesDir = scratchDir("heygm-update-resources-");
       writeFileSync(join(resourcesDir, PACKAGE_TYPE_FILE), kind);
       return resourcesDir;
     };
@@ -1490,7 +1483,7 @@ describe("a copy whose organization locks the update channel", () => {
         app: {
           version: "0.8.14-alpha.100",
           packaged: true,
-          userDataDir: scratchDir("infinitary-update-root-"),
+          userDataDir: scratchDir("heygm-update-root-"),
           platform: "linux",
           resourcesDir: packagedAs(kind),
         },
@@ -1536,7 +1529,7 @@ describe("a copy whose organization locks the update channel", () => {
         app: {
           version: "0.8.13",
           packaged: true,
-          userDataDir: scratchDir("infinitary-update-root-"),
+          userDataDir: scratchDir("heygm-update-root-"),
           platform: "linux",
           resourcesDir: packagedAs("deb"),
         },

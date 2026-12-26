@@ -91,7 +91,7 @@ export type AskHost = {
 /**
  * Asking the captain to keep a secret (docs/secrets.md, "Asking to keep a
  * secret"), for Settings' controller (`SecretsSettings`): each ask is
- * answered here, raised on Infinitary's own card and kept with the values
+ * answered here, raised on HeyGM's own card and kept with the values
  * typed on it. The controller holds the passes; this owns the waiting asks.
  */
 export class SecretAsks {
@@ -114,7 +114,7 @@ export class SecretAsks {
    * An agent's ask to keep secrets (docs/secrets.md, "Asking to keep a
    * secret"): names, places and a reason, never a value. It answers at once:
    * unavailable where Secrets is not offered, kept when every secret it names
-   * is already kept under that name and place, or waiting while Infinitary's
+   * is already kept under that name and place, or waiting while HeyGM's
    * own card asks the captain. Asking again with a waiting ask's id raises
    * nothing new.
    */
@@ -244,7 +244,7 @@ export class SecretAsks {
   }
 
   /**
-   * Infinitary's own card for one ask. Save secret carries the fields the
+   * HeyGM's own card for one ask. Save secret carries the fields the
    * window draws (`SecretKeepOffer`) and its id is a pass only `keep`
    * spends, with the values; Don't save is an ordinary one-time pass.
    * While storage is locked and this computer can unlock it, Unlock is the

@@ -70,8 +70,8 @@ import {
  * The home's orders are the test's own; it never connects to a real home.
  */
 
-const installers = process.env.INFINITARY_UPDATE_INSTALLERS ?? "";
-const evidence = process.env.INFINITARY_INSTALLED_EVIDENCE;
+const installers = process.env.HEYGM_UPDATE_INSTALLERS ?? "";
+const evidence = process.env.HEYGM_INSTALLED_EVIDENCE;
 const keep = (name: string, text: string) => {
   if (!evidence) return;
   mkdirSync(evidence, { recursive: true });
@@ -79,7 +79,7 @@ const keep = (name: string, text: string) => {
 };
 
 test.skip(
-  !process.env.INFINITARY_UPDATE_CHANNEL,
+  !process.env.HEYGM_UPDATE_CHANNEL,
   "windows.yml's update check names the channel it checks",
 );
 
@@ -107,7 +107,7 @@ function runAside(program: string, args: string[], timeoutMs: number): Promise<n
 function installedVersion(): string | null {
   return ps<string | null>(`
     $entry = Get-ChildItem 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall' -ErrorAction SilentlyContinue |
-      ForEach-Object { Get-ItemProperty $_.PSPath } | Where-Object { $_.DisplayName -like 'Infinitary*' } | Select-Object -First 1
+      ForEach-Object { Get-ItemProperty $_.PSPath } | Where-Object { $_.DisplayName -like 'HeyGM*' } | Select-Object -First 1
     if ($entry) { [string]$entry.DisplayVersion } else { $null }`);
 }
 
@@ -121,11 +121,11 @@ function workRuns(): { readonly pid: number; readonly path: string }[] {
 
 const same = (a: string | undefined, b: string) => a?.toLowerCase() === b.toLowerCase();
 
-/** A home on this PC's loopback standing in another Windows account's Infinitary, as the installer check's does. */
+/** A home on this PC's loopback standing in another Windows account's HeyGM, as the installer check's does. */
 async function standInHome() {
   const port = await claimedPort();
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-windows-home-"), "devices"),
+    dir: join(scratchDir("heygm-windows-home-"), "devices"),
     onProblem: () => {},
     interfaces: () => ({}),
     port,
@@ -214,9 +214,9 @@ test("a Windows PC's work keeps its own copy of the home's version, goes back fr
   test.setTimeout(40 * 60_000);
   const appData = process.env.APPDATA as string;
   const localAppData = process.env.LOCALAPPDATA as string;
-  const dataDir = join(appData, "infinitary");
+  const dataDir = join(appData, "heygm");
   const workDir = join(dataDir, "work");
-  const copiesRoot = join(localAppData, "InfinitaryWork");
+  const copiesRoot = join(localAppData, "HeyGMWork");
   const label = serviceLabel("release");
   const left: string[] = [];
   let removed = false;
@@ -250,8 +250,8 @@ test("a Windows PC's work keeps its own copy of the home's version, goes back fr
     await test.step("the installed app and its zip, served over HTTPS this person trusts, before the work starts", async () => {
       const [entry] = removalEntries();
       if (!entry) throw new Error("no removal entry");
-      executable = join(dirname(uninstallerOf(entry)), "Infinitary.exe");
-      process.env.INFINITARY_INSTALLED_APP = executable;
+      executable = join(dirname(uninstallerOf(entry)), "HeyGM.exe");
+      process.env.HEYGM_INSTALLED_APP = executable;
       version = installedVersion() ?? "";
       expect(version).not.toBe("");
       const zip = join(installers, zipName(version));
@@ -261,7 +261,7 @@ test("a Windows PC's work keeps its own copy of the home's version, goes back fr
       const broken = scratchDir("windows-broken-copy-");
       copyFileSync(
         join(process.env.SystemRoot ?? "C:\\Windows", "System32", "whoami.exe"),
-        join(broken, "Infinitary.exe"),
+        join(broken, "HeyGM.exe"),
       );
       brokenZip = join(scratchDir("windows-broken-zip-"), "broken.zip");
       execFileSync(join(process.env.SystemRoot ?? "C:\\Windows", "System32", "tar.exe"), [
@@ -271,9 +271,9 @@ test("a Windows PC's work keeps its own copy of the home's version, goes back fr
         brokenZip,
         "-C",
         broken,
-        "Infinitary.exe",
+        "HeyGM.exe",
       ]);
-      const work = scratchDir("infinitary-work-copy-feed-");
+      const work = scratchDir("heygm-work-copy-feed-");
       const passphrase = randomUUID();
       const made = await makeFeedCertificate(join(work, "feed.pfx"), passphrase, within);
       thumbprint = made.thumbprint;
@@ -334,7 +334,7 @@ test("a Windows PC's work keeps its own copy of the home's version, goes back fr
       keep("work-copy-task-first.json", JSON.stringify(task, null, 2));
       firstCopy = task?.execute ?? "";
       expect(firstCopy.toLowerCase().startsWith(`${copiesRoot.toLowerCase()}\\`)).toBe(true);
-      expect(firstCopy.toLowerCase()).not.toContain("\\programs\\infinitary");
+      expect(firstCopy.toLowerCase()).not.toContain("\\programs\\heygm");
       expect(task?.arguments).toBe("work run --background");
       const installed = JSON.parse(readFileSync(join(workDir, "installed.json"), "utf8"));
       keep("work-copy-installed-first.json", JSON.stringify(installed, null, 2));

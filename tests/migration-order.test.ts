@@ -58,7 +58,7 @@ it("keeps every step on main at its number, whatever the order file says, and ad
 });
 
 function project() {
-  const dir = scratchDir("infinitary-migration-order-");
+  const dir = scratchDir("heygm-migration-order-");
   const root = join(dir, "work");
   mkdirSync(root);
   const env = {
@@ -122,7 +122,7 @@ it("puts a batch's older change after the step main released meanwhile, from a c
   expect(run(root, ["--write"]).ok).toBe(true);
   const main = commit("feat(automation): watch an answer");
 
-  git("switch", "-q", "-c", "infinitary-batch/one");
+  git("switch", "-q", "-c", "heygm-batch/one");
   // The order file is the one clash, and the worst copy of it is the change's own.
   expect(() => git("merge", "-q", "--no-edit", "older")).toThrow();
   expect(git("diff", "--name-only", "--diff-filter=U")).toBe(ORDER_FILE);
@@ -132,7 +132,7 @@ it("puts a batch's older change after the step main released meanwhile, from a c
   const batch = join(dir, "batch");
   execFileSync(
     "git",
-    ["clone", "-q", "--depth=1", "--branch=infinitary-batch/one", `file://${root}`, batch],
+    ["clone", "-q", "--depth=1", "--branch=heygm-batch/one", `file://${root}`, batch],
     { env },
   );
   const unread = run(batch, ["--write"], main);
@@ -140,7 +140,7 @@ it("puts a batch's older change after the step main released meanwhile, from a c
 
   // The batch's first job fetches main itself, before it writes and then checks the order.
   const { steps } = (
-    loadYamlFile(".github/workflows/batch-checks.yml") as {
+    loadYamlFile(".github/upstream-workflows/batch-checks.yml") as {
       jobs: { regenerate: { steps: { run?: string }[] } };
     }
   ).jobs.regenerate;

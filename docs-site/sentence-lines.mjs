@@ -120,7 +120,7 @@ function joinNode(node, ctx) {
 
 /** The Markdown step, for the site's Markdown processor's mdastPlugins. */
 export const sentenceLines = {
-  name: "infinitary-sentence-lines",
+  name: "heygm-sentence-lines",
   paragraph: joinNode,
   heading: joinNode,
 };

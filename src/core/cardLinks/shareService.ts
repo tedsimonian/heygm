@@ -3,14 +3,14 @@ import type { UpdateChannel } from "@shared/updateChannel";
 import { z } from "zod";
 
 /**
- * The share service's requests the app makes (the infinitary-infra repository's `docs/share-service.md` is the
+ * The share service's requests the app makes (the heygm-infra repository's `docs/share-service.md` is the
  * contract): whether sharing is open, and an owner's create, replace, decide and end. Every body that names a card is
  * sealed before it reaches here; this file sends bytes and reads answers, nothing more. The owner read and the owner's
  * live address carry the votes and sealed notes people left (docs/card-links.md, "What came in from the link").
  */
 
-/** The share service and the page at one address, as `share.getinfinitary.com` serves both. */
-export const SHARE_SERVICE_ADDRESS = "https://share.getinfinitary.com";
+/** The share service and the page at one address, as `share.heygm.invalid` serves both. */
+export const SHARE_SERVICE_ADDRESS = "https://share.heygm.invalid";
 
 /** How long one request may take before the app says the service could not be reached. */
 const REQUEST_MS = 30_000;

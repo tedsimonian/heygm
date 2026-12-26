@@ -66,9 +66,7 @@ const PUTS_OFF = { kind: "date", at: "2026-12-24T09:00:00-08:00" };
 const PUT_OFF_AT = 1798131600000;
 const READS = ["tasks.board", "feed.recent"];
 const SQL = ["v_tasks_v1"];
-const FILES = [
-  "/Users/someone/Library/Application Support/infinitary/crewmates/r7/evidence/run.log",
-];
+const FILES = ["/Users/someone/Library/Application Support/heygm/crewmates/r7/evidence/run.log"];
 /** A first mate decision's two buttons, as a recorded first mate session declared them. */
 const ACTIONS = [
   { id: "start-check", label: "Start the check", default: true },
@@ -230,7 +228,7 @@ function lineOf(c: Case): string {
   const json = (flag: string, reach: Reach, items: unknown[]) =>
     reach === "absent" ? [] : [flag, bashQuote(JSON.stringify(reach === "empty" ? [] : items))];
   return [
-    "infinitary-card-axi emit",
+    "heygm-card-axi emit",
     "--id",
     CARD_ID,
     "--reply",

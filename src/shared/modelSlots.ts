@@ -252,7 +252,7 @@ export const TRACKED_FAMILIES: Readonly<
   // row stay reachable by name.
   "kimi-coding": { ids: ["k3", "kimi-for-coding"] },
   // Antigravity serves the models the person's plan offers, Claude's on a
-  // paid plan included, and Infinitary runs every one but its Orchestrator
+  // paid plan included, and HeyGM runs every one but its Orchestrator
   // pairings: each family's newest generation is its row, so a person can
   // place one.
   "google-antigravity": "every",
@@ -263,7 +263,7 @@ export const TRACKED_FAMILIES: Readonly<
   "opencode-go": "every",
   // OpenRouter lists 388 ids from 47 vendors. Its own `~…-latest` aliases
   // already follow each family's newest generation, so the rows are those
-  // aliases for the families Infinitary itself serves.
+  // aliases for the families HeyGM itself serves.
   openrouter: {
     ids: [
       "~anthropic/claude-fable-latest",

@@ -51,7 +51,7 @@ const threadReadCase = (id: string): ThreadReadCase => ({
     },
   },
   project: true,
-  projectName: "infinitary",
+  projectName: "heygm",
   line: LINE,
   expectedAnswer: "starts-a-read",
 });

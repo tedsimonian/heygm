@@ -13,7 +13,7 @@ export type ListedRun = {
 
 /** Run 51540246865 of 2026-12-24 as GitHub gives it: an intake shadow run on main. */
 export const OWN_RUN: ListedRun = {
-  path: ".github/workflows/intake-shadow.yml",
+  path: ".github/upstream-workflows/intake-shadow.yml",
   head_branch: "main",
   event: "issue_comment",
   conclusion: "success",
@@ -26,7 +26,7 @@ export const OWN_RUN: ListedRun = {
  * which a maintainer let run. GitHub lists it, and the artifacts it uploaded, under the project.
  */
 export const OUTSIDE_RUN: ListedRun = {
-  path: ".github/workflows/contributors.yml",
+  path: ".github/upstream-workflows/contributors.yml",
   head_branch: "inf/claude-code-otlp-parity-29f8",
   event: "pull_request",
   conclusion: "success",
@@ -43,7 +43,7 @@ export function artifactReader(
   { runs, perPage = 100 }: { runs: Record<number, ListedRun>; perPage?: number },
 ) {
   return gitHubReader({
-    repository: "infinitary-labs/infinitary-apps",
+    repository: "tedsimonian/heygm",
     token: "",
     fetchImpl: (async (url: string) => {
       const run = /\/actions\/runs\/(\d+)$/.exec(url)?.[1];

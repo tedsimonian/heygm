@@ -57,7 +57,7 @@ describe("a placed task under an administrator's policy", () => {
     await expect
       .poll(() => feed(home))
       .toContain(
-        "website waits for Infinitary on Mac mini to be updated. It carries on once Mac mini is.",
+        "website waits for HeyGM on Mac mini to be updated. It carries on once Mac mini is.",
       );
     expect(api.requests.length).toBe(requests);
     expect(home.tasks.get("t-policy")).toMatchObject({ status: "active", activity: "idle" });
@@ -142,7 +142,7 @@ describe("a placed task under an administrator's policy", () => {
     await expect
       .poll(() => feed(home))
       .toContain(
-        "website waits for Infinitary on Mac mini to be updated. It carries on once Mac mini is.",
+        "website waits for HeyGM on Mac mini to be updated. It carries on once Mac mini is.",
       );
     expect(api.requests.length).toBe(requests);
 
@@ -155,7 +155,7 @@ describe("a placed task under an administrator's policy", () => {
 
 /** A Release runbook read from a real commit and added as the captain's Add it adds it, serving `repoId`. */
 async function addedRelease(runbooks: Runbooks, repoId: string): Promise<string> {
-  const dir = scratchDir("infinitary-placed-runbook-");
+  const dir = scratchDir("heygm-placed-runbook-");
   const git = (...args: string[]) =>
     execFileSync(
       "git",
@@ -163,7 +163,7 @@ async function addedRelease(runbooks: Runbooks, repoId: string): Promise<string>
       { encoding: "utf8" },
     ).trim();
   git("init", "-q", "--initial-branch=main");
-  const folder = join(dir, ".infinitary/runbooks/release");
+  const folder = join(dir, ".heygm/runbooks/release");
   mkdirSync(folder, { recursive: true });
   writeFileSync(
     join(folder, "runbook.json"),
@@ -180,7 +180,7 @@ async function addedRelease(runbooks: Runbooks, repoId: string): Promise<string>
   const repository = { id: repoId, name: "website", path: dir };
   const project = { id: "project-website", name: "website" };
   const projectRunbooks = new ProjectRunbooks({
-    root: scratchDir("infinitary-placed-runbook-data-"),
+    root: scratchDir("heygm-placed-runbook-data-"),
     repository: (asked) => (asked === repoId ? repository : undefined),
     projectOf: (asked) => (asked === repoId ? project : undefined),
     now: () => Date.now(),

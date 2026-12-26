@@ -44,7 +44,7 @@ const busy: ResourceObservation = {
 };
 const stillClock = () => 0;
 const bin = resolve(__dirname, "../../../resources/axi-bin");
-const launcher = join(bin, "infinitary-load-axi");
+const launcher = join(bin, "heygm-load-axi");
 let entry: string;
 const channels: AxiChannel[] = [];
 const lines: LoadLine[] = [];
@@ -124,7 +124,7 @@ async function command(
  */
 describe.skipIf(process.platform === "win32")("stopping a task's own background job", () => {
   it("stops the owner's job and the heavy run it placed, refuses another task, and tells the end once", async () => {
-    const dir = scratchDir("infinitary-job-stop-");
+    const dir = scratchDir("heygm-job-stop-");
     const { line, jobs, exits } = crewShell(dir);
     const channel = await AxiChannel.open({
       spawner: forkChildProcess(entry),
@@ -164,7 +164,7 @@ describe.skipIf(process.platform === "win32")("stopping a task's own background 
     const text = (receipt.content[0] as { text: string }).text;
     const jobId = /background job ([0-9a-f]{8});/.exec(text)?.[1];
     if (!jobId) throw new Error(`the command did not become a job: ${text}`);
-    expect(text).toContain(`To stop it early, run \`infinitary-load-axi cancel ${jobId}\`.`);
+    expect(text).toContain(`To stop it early, run \`heygm-load-axi cancel ${jobId}\`.`);
     await expect
       .poll(() => line.snapshot().runs.map((run) => [run.taskId, run.state]), { timeout: 15_000 })
       .toEqual([["owner", "running"]]);
@@ -198,7 +198,7 @@ describe.skipIf(process.platform === "win32")("stopping a task's own background 
   // The ask on the line's false hold: refuse a group the asking task does not own, and keep valid
   // runs working. The shell here ends before its run asks, so only its kept group shows whose it is.
   it("takes the run a task's ended shell left behind, and no program the task did not start", async () => {
-    const dir = scratchDir("infinitary-job-owner-");
+    const dir = scratchDir("heygm-job-owner-");
     const { line, jobs } = crewShell(dir);
     const channel = await AxiChannel.open({
       spawner: forkChildProcess(entry),
@@ -249,7 +249,7 @@ describe.skipIf(process.platform === "win32")("stopping a task's own background 
   // ComputerBrowsers, whose cancel must reach that computer's job manager
   // under the granted task alone.
   it("routes a work computer's cancel of a job id to its job manager, under the task it granted", async () => {
-    const dir = scratchDir("infinitary-job-stop-computer-");
+    const dir = scratchDir("heygm-job-stop-computer-");
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
       now: stillClock,
@@ -341,7 +341,7 @@ describe.runIf(process.platform === "win32")(
   "stopping a task's own background job on Windows",
   () => {
     async function nestedRunJob() {
-      const dir = scratchDir("infinitary-job-stop-windows-");
+      const dir = scratchDir("heygm-job-stop-windows-");
       const { line, jobs, exits } = crewShell(dir);
       const channel = await AxiChannel.open({
         spawner: forkChildProcess(entry),
@@ -420,7 +420,7 @@ describe.runIf(process.platform === "win32")(
     // The ask on the line's false hold, as above. Git Bash leaves no parents to go up through, so
     // a Claude crewmate's run is its task's here only by the job its shell claimed.
     it("takes a Claude crewmate's run as its task's, and makes no job for a program the task did not start", async () => {
-      const dir = scratchDir("infinitary-job-owner-windows-");
+      const dir = scratchDir("heygm-job-owner-windows-");
       const { line, shellGroups } = crewShell(dir);
       const channel = await AxiChannel.open({
         spawner: forkChildProcess(entry),

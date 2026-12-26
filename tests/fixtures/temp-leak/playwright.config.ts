@@ -8,7 +8,7 @@ export default defineConfig({
   testMatch: "leaks.pw.ts",
   tsconfig: resolve(import.meta.dirname, "../../../tsconfig.node.json"),
   globalSetup: "../../e2e/globalSetup.ts",
-  outputDir: process.env.INFINITARY_FIXTURE_OUTPUT,
+  outputDir: process.env.HEYGM_FIXTURE_OUTPUT,
   workers: 1,
   retries: 0,
   reporter: "line",

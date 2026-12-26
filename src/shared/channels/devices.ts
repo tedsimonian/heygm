@@ -550,7 +550,7 @@ export const deviceChannels = {
     request: z.tuple([z.string().min(1).max(64)]),
     response: z.boolean(),
   },
-  // Restart Infinitary (docs/devices.md, "Restarting") on a computer that
+  // Restart HeyGM (docs/devices.md, "Restarting") on a computer that
   // runs work: its crew's work is saved first for at most a minute, then it
   // restarts over this Mac's SSH or by the order over its connection.
   // Answers once it is back or the wait ran out, as typed data
@@ -1032,7 +1032,7 @@ export const deviceChannels = {
   },
   // One step of Join by its address asked of the first mate a command runs
   // (docs/run.md, "Joining another computer"): it keeps this computer's SSH
-  // trust and Infinitary's own key, so it signs in there and answers the
+  // trust and HeyGM's own key, so it signs in there and answers the
   // link to the window's program, which holds it as `inf:devices:join-at`
   // does. Only that program asks it, never the window's page
   // (`PROGRAM_ONLY_CHANNELS`).

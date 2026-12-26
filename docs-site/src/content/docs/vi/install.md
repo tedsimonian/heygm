@@ -1,32 +1,32 @@
 ---
 title: Cài đặt
-description: Tải về Infinitary bản ổn định cho Mac, Linux hoặc Windows, hoặc tải cho iPhone và iPad trên App Store.
+description: Tải về HeyGM bản ổn định cho Mac, Linux hoặc Windows, hoặc tải cho iPhone và iPad trên App Store.
 ---
 
-Tải về bản phát hành ổn định của Infinitary cho [Mac](https://getinfinitary.com/downloads/#macos), [Linux](https://getinfinitary.com/downloads/#linux) hoặc [Windows](https://getinfinitary.com/downloads/#windows).
+Tải về bản phát hành ổn định của HeyGM cho [Mac](https://heygm.invalid/downloads/#macos), [Linux](https://heygm.invalid/downloads/#linux) hoặc [Windows](https://heygm.invalid/downloads/#windows).
 Nếu bạn muốn xác minh một tệp tải về, hãy so sánh mã kiểm tra SHA-256 của nó với mã hiển thị bên cạnh tệp đó trên trang tải về.
 
 ## Trên Mac {#on-a-mac}
 
 Tải về **ảnh đĩa (.dmg)** cho Mac dùng Apple silicon hoặc Intel.
-Mở tệp đó và kéo Infinitary vào **Ứng dụng**.
-Nếu bạn chọn **ZIP**, hãy mở tệp đó và chuyển ứng dụng Infinitary đã giải nén vào **Ứng dụng**.
+Mở tệp đó và kéo HeyGM vào **Ứng dụng**.
+Nếu bạn chọn **ZIP**, hãy mở tệp đó và chuyển ứng dụng HeyGM đã giải nén vào **Ứng dụng**.
 
 ## Trên Linux {#on-linux}
 
 Chọn gói **.deb** cho Ubuntu hoặc Debian, hoặc gói **.rpm** cho Fedora hoặc openSUSE, rồi mở nó bằng trình cài đặt phần mềm của hệ thống.
-openSUSE hỏi lại trước khi cài một gói không có chữ ký, nên trên openSUSE hãy cài gói .rpm từ cửa sổ dòng lệnh bằng `sudo zypper install --allow-unsigned-rpm ./infinitary-*.rpm`.
+openSUSE hỏi lại trước khi cài một gói không có chữ ký, nên trên openSUSE hãy cài gói .rpm từ cửa sổ dòng lệnh bằng `sudo zypper install --allow-unsigned-rpm ./heygm-*.rpm`.
 Với Arch hoặc Omarchy, hãy dùng công thức gói Arch; với NixOS, hãy dùng công thức Nix.
 Trên các hệ thống Linux x64 hoặc ARM64 khác, hãy tải về **AppImage**, cho phép nó chạy như một chương trình trong phần thuộc tính tệp, rồi mở nó.
 AppImage không thể để máy tính của bạn xác nhận đó là bạn, nên việc thủy thủ đoàn dùng bí mật ở đó chỉ được cho phép từ một điện thoại, máy Mac hoặc PC Windows duyệt các yêu cầu đó; các gói .deb, .rpm và Arch xác nhận bạn ngay trên chính máy tính.
 
-Trên Linux có systemd, Infinitary chạy các chương trình của thủy thủ đoàn trong một nhóm riêng, với mức ưu tiên bộ xử lý thấp hơn màn hình làm việc của bạn và dưới một giới hạn bộ nhớ chừa chỗ cho ứng dụng và màn hình làm việc.
+Trên Linux có systemd, HeyGM chạy các chương trình của thủy thủ đoàn trong một nhóm riêng, với mức ưu tiên bộ xử lý thấp hơn màn hình làm việc của bạn và dưới một giới hạn bộ nhớ chừa chỗ cho ứng dụng và màn hình làm việc.
 Khi các chương trình chạm giới hạn đó, máy tính của bạn làm chậm chúng và chỉ dừng một chương trình nếu cách đó không đủ; thủy thủ sở hữu chương trình đó được báo và tự quyết định cần làm gì.
-Không có systemd, chẳng hạn trong một container, sẽ không có giới hạn này, và khi hết bộ nhớ máy tính của bạn dừng một chương trình của thủy thủ đoàn trước Infinitary.
+Không có systemd, chẳng hạn trong một container, sẽ không có giới hạn này, và khi hết bộ nhớ máy tính của bạn dừng một chương trình của thủy thủ đoàn trước HeyGM.
 
 ## Trên Windows {#on-windows}
 
-Infinitary cho Windows đang ở giai đoạn thử nghiệm.
+HeyGM cho Windows đang ở giai đoạn thử nghiệm.
 Tải về **trình cài đặt (.exe)** cho PC Windows 11 có bộ xử lý 64 bit của Intel hoặc AMD.
 Trình cài đặt chưa được ký bằng chứng chỉ mà Microsoft xác minh, nên Windows không biết nhà phát hành của nó và cảnh báo hai lần trước khi cài đặt:
 
@@ -37,15 +37,15 @@ Trình cài đặt chưa được ký bằng chứng chỉ mà Microsoft xác mi
 Nếu Smart App Control đang bật, Windows sẽ chặn bản dựng này và không cho cách nào để chạy nó.
 Vui lòng giữ Smart App Control ở trạng thái bật và chờ bản dựng đã ký.
 
-Trình cài đặt cài Infinitary chỉ cho riêng bạn, thêm nó vào menu Start và mở nó.
-Nếu PC của bạn chưa có Git for Windows, Infinitary sẽ đề nghị cài đặt nó ở lần khởi chạy đầu tiên, vì thủy thủ đoàn của bạn cần đến nó.
+Trình cài đặt cài HeyGM chỉ cho riêng bạn, thêm nó vào menu Start và mở nó.
+Nếu PC của bạn chưa có Git for Windows, HeyGM sẽ đề nghị cài đặt nó ở lần khởi chạy đầu tiên, vì thủy thủ đoàn của bạn cần đến nó.
 
-Infinitary giữ các lệnh của thủy thủ đoàn dưới một giới hạn bộ nhớ chừa chỗ cho ứng dụng và màn hình làm việc.
+HeyGM giữ các lệnh của thủy thủ đoàn dưới một giới hạn bộ nhớ chừa chỗ cho ứng dụng và màn hình làm việc.
 Khi một lệnh xin thêm bộ nhớ vượt giới hạn đó, Windows từ chối, và lệnh có thể lỗi vì hết bộ nhớ thay vì lấp đầy bộ nhớ của PC; thủy thủ sở hữu lệnh đó được báo và tự quyết định cần làm gì.
 
 ## Trên iPhone và iPad {#on-iphone-and-ipad}
 
-Tải Infinitary cho iPhone và iPad trên [App Store](https://apps.apple.com/app/infinitary/id6838484382).
+Tải HeyGM cho iPhone và iPad trên [App Store](https://apps.apple.com/app/heygm/id0000000000).
 Xem [iPhone và iPad](/vi/iphone-and-ipad/) để biết cách tham gia máy tính của bạn.
 
 ## Những gì bạn cần {#what-you-need}
@@ -56,11 +56,11 @@ Xem [iPhone và iPad](/vi/iphone-and-ipad/) để biết cách tham gia máy tí
   Thuyền phó của bạn cần ít nhất một gói đăng ký có thể trả lời: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter với khóa API, hoặc Amazon Bedrock với đăng nhập AWS của bạn.
 - **Claude Code, cho Claude.**
   Nếu bạn dùng gói đăng ký Claude, hãy cài Claude Code trên máy tính đó trước.
-  Infinitary dùng Claude Code mà bạn đã cài.
+  HeyGM dùng Claude Code mà bạn đã cài.
 
 ## Lần khởi chạy đầu tiên của bạn {#your-first-launch}
 
-1. Mở Infinitary.
+1. Mở HeyGM.
    Thuyền phó của bạn chào đón bạn và hỏi nên hoạt động ở đâu.
 2. Chọn **Máy tính này** để giữ thuyền phó của bạn trên máy tính bạn đang dùng.
    Một nút xuất hiện cho mỗi nhà cung cấp.
@@ -73,5 +73,5 @@ Các thiết bị khác của bạn cần thuyền phó đang thức.
 Nếu thuyền phó của bạn đã chạy trên một máy tính khác, hãy chọn **Máy đang chạy sẵn** để điều khiển nó từ máy tính bạn đang dùng.
 Xem [Lần mở đầu tiên](/vi/first-launch/) để biết từng lựa chọn.
 
-Để cập nhật hoặc gỡ Infinitary sau này, xem [Cập nhật và gỡ Infinitary](/vi/update-and-remove/).
+Để cập nhật hoặc gỡ HeyGM sau này, xem [Cập nhật và gỡ HeyGM](/vi/update-and-remove/).
 Nếu có gì đó không hoạt động, xem [Nhận trợ giúp](/vi/get-help/).

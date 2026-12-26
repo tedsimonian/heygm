@@ -39,7 +39,7 @@ const OFFERED_IDS = ["gemini-4-hydrogen", "gemini-4-neon", "gemini-4-carbon"];
 
 /** One computer's own accounts, as `createOwnAccounts` builds them, with one Antigravity sign-in. */
 async function computer(name: string, accountId: string, rail: "home" | "own") {
-  const dir = scratchDir(`infinitary-706-${name}-`);
+  const dir = scratchDir(`heygm-706-${name}-`);
   const accountsDir = join(dir, "accounts");
   mkdirSync(accountsDir, { recursive: true });
   writeFileSync(

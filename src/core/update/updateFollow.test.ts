@@ -15,7 +15,7 @@ import { createInstalledUpdateChecker } from "./updateChecker";
 // whose install asks a password, still answers cannot. A Homebrew copy's
 // follow runs a shell, so it is homebrewFollow.test.ts.
 
-const BUILDS = "https://builds.example.invalid/infinitary-builds.json";
+const BUILDS = "https://builds.example.invalid/heygm-builds.json";
 const HOME_VERSION = "0.8.19-alpha.3";
 const NEW_BUILD = "the home's version's AppImage";
 const OLD_BUILD = "the AppImage this computer runs";
@@ -23,15 +23,15 @@ const sha256Of = (text: string) => createHash("sha256").update(text).digest("hex
 
 function appImageCopy(published: { sha256: string } | null) {
   const root = scratchDir("inf-appimage-follow-");
-  const appImage = join(root, "Infinitary.AppImage");
+  const appImage = join(root, "HeyGM.AppImage");
   writeFileSync(appImage, OLD_BUILD);
   const userDataDir = join(root, "data");
   mkdirSync(userDataDir);
   const chip = thisDeviceSystem("linux").chip ?? process.arch;
-  const url = buildDownloadUrl(HOME_VERSION, `infinitary-${HOME_VERSION}-linux-x86_64.AppImage`);
+  const url = buildDownloadUrl(HOME_VERSION, `heygm-${HOME_VERSION}-linux-x86_64.AppImage`);
   const release = buildUpdateTarget({
     version: HOME_VERSION,
-    assetName: `Infinitary-${HOME_VERSION}-universal.zip`,
+    assetName: `HeyGM-${HOME_VERSION}-universal.zip`,
     sha256: "a".repeat(64),
     sourceCommit: "c".repeat(40),
   });
@@ -59,8 +59,8 @@ function appImageCopy(published: { sha256: string } | null) {
     app: { version: "0.8.18", packaged: false, userDataDir, platform: "linux" },
     openExternal: () => {},
     env: {
-      INFINITARY_UPDATE_LINUX_PACKAGE: "appimage",
-      INFINITARY_UPDATE_BUILDS_URL: BUILDS,
+      HEYGM_UPDATE_LINUX_PACKAGE: "appimage",
+      HEYGM_UPDATE_BUILDS_URL: BUILDS,
       APPIMAGE: appImage,
     },
     fetchImpl,
@@ -85,7 +85,7 @@ describe("an AppImage open on another computer follows the home's version", () =
     expect(result?.ok).toBe(false);
     expect(readFileSync(f.appImage, "utf8")).toBe(OLD_BUILD);
     expect(readdirSync(dirname(f.appImage)).filter((name) => name.endsWith(".AppImage"))).toEqual([
-      "Infinitary.AppImage",
+      "HeyGM.AppImage",
     ]);
     expect(f.relaunch).not.toHaveBeenCalled();
   });

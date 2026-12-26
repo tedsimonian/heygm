@@ -1035,7 +1035,7 @@ describe("automatic fseventsd restart compatibility", () => {
     author: "host",
     priority: 30,
     title: "I found a memory problem on Work Mac",
-    meta: "Infinitary",
+    meta: "HeyGM",
     body: "<p>75 GB</p>",
     actions: [
       {
@@ -1168,7 +1168,7 @@ describe("what a card file's bytes said it is", () => {
   });
 });
 
-// #656 (`card-app-note.md`): Infinitary's own notes carry `appNote` so no
+// #656 (`card-app-note.md`): HeyGM's own notes carry `appNote` so no
 // notifier shows their arrival, and an older desktop view reads a card strictly, so a
 // home sends it such a note without the mark rather than a card it refuses.
 describe("app note compatibility", () => {

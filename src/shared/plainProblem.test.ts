@@ -30,11 +30,11 @@ describe("isRunawayProviderError", () => {
 // says so, and is no failure of the model's.
 describe("a turn cut while it waited on an app command", () => {
   const cut =
-    "Turn timed out after 20 minutes waiting on the app command infinitary-app-axi change project-batch-control";
+    "Turn timed out after 20 minutes waiting on the app command heygm-app-axi change project-batch-control";
 
   it("names the command and never says the model ran out of time", () => {
     expect(plainProblem(cut)).toBe(
-      "your first mate will try again - the app's command infinitary-app-axi change project-batch-control did not answer in time",
+      "your first mate will try again - the app's command heygm-app-axi change project-batch-control did not answer in time",
     );
   });
 

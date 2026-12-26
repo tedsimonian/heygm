@@ -14,7 +14,7 @@ export function createSilenceGuardSpawner(entryPath: string): HostChildSpawner {
     spawn: (): HostChildProcess => {
       const child = stopsWithoutWaiting(
         utilityProcess.fork(entryPath, [], {
-          serviceName: "Infinitary Guard",
+          serviceName: "HeyGM Guard",
           stdio: "ignore",
         }),
       );

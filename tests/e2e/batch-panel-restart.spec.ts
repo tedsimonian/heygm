@@ -34,7 +34,7 @@ test("the waiting changes keep their counts through an app restart, with their a
   const first = await launchChecking({ paused: true, moved: true });
   const { github, userDataDir, repoDir } = first;
   const evidence =
-    test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+    test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
   let launched = first.launched;
   const git = (...args: string[]) =>
     execFileSync("git", ["-C", repoDir, ...args], { stdio: "pipe" });

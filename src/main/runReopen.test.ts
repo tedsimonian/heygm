@@ -10,7 +10,7 @@ import { endRefusedLaunch, openWindowOnReopen } from "./runReopen";
  * Data: the installed app's own executable path and a development run's.
  */
 
-const INSTALLED = "/Applications/Infinitary.app/Contents/MacOS/Infinitary";
+const INSTALLED = "/Applications/HeyGM.app/Contents/MacOS/HeyGM";
 
 function runApp() {
   const events = new EventEmitter();
@@ -37,7 +37,7 @@ describe("the run opened from the Dock", () => {
     openWindowOnReopen({ app: run.app, execPath: INSTALLED, args: [], open: run.open });
     expect(run.opened).toEqual([]);
     run.events.emit("activate");
-    expect(run.opened).toEqual([{ bundle: "/Applications/Infinitary.app", args: [] }]);
+    expect(run.opened).toEqual([{ bundle: "/Applications/HeyGM.app", args: [] }]);
     expect(run.policies).toEqual(["prohibited"]);
     // A later click, after that window was quit, opens one again.
     run.events.emit("activate");
@@ -46,19 +46,18 @@ describe("the run opened from the Dock", () => {
 
   it("starts a development run's app folder in Electron's own bundle", () => {
     const run = runApp();
-    const electron =
-      "/src/infinitary/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron";
+    const electron = "/src/heygm/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron";
     openWindowOnReopen({
       app: run.app,
       execPath: electron,
-      args: ["/src/infinitary"],
+      args: ["/src/heygm"],
       open: run.open,
     });
     run.events.emit("activate");
     expect(run.opened).toEqual([
       {
-        bundle: "/src/infinitary/node_modules/electron/dist/Electron.app",
-        args: ["/src/infinitary"],
+        bundle: "/src/heygm/node_modules/electron/dist/Electron.app",
+        args: ["/src/heygm"],
       },
     ]);
   });
@@ -91,7 +90,7 @@ describe("a launch beside an older Mac window", () => {
         windowHolder: (holder) =>
           holderIsWindow(holder, {
             words: async () => ({
-              words: ["/Applications/Infinitary.app/Contents/MacOS/Infinitary"],
+              words: ["/Applications/HeyGM.app/Contents/MacOS/HeyGM"],
               exact: false,
             }),
           }),

@@ -1,13 +1,13 @@
 """Name the commits on stdin that were once a batch version of this repository.
 
-A batch branch, infinitary-batch/<id>, moves on: the app combines it again
+A batch branch, heygm-batch/<id>, moves on: the app combines it again
 onto a newer main, the batch's checks push a regenerated commit on top, or it
 merges with new hashes and is deleted. A branch built on an earlier version
 then holds a commit no batch branch points at any more. GitHub keeps the
 record of each version: every push to a batch branch's pull request starts a
 batch-pull-request.yml run on that version. So a commit counts as an earlier
 batch version only when such a run names it as its head, from a branch of
-this repository itself whose name starts with infinitary-batch/, and that
+this repository itself whose name starts with heygm-batch/, and that
 run's batch job started the called batch workflow: its `if` also requires the
 pull request to target the default branch, so a run whose job skipped, or
 that was cancelled before the called workflow's jobs were listed, is no batch
@@ -27,7 +27,7 @@ import threading
 import urllib.parse
 import urllib.request
 
-PREFIX = "infinitary-batch/"
+PREFIX = "heygm-batch/"
 # The batch job's name in batch-pull-request.yml: once it starts the called
 # batch workflow, each of that workflow's jobs is listed under this prefix,
 # whatever its own conclusion; the job alone, skipped or cancelled, is not.

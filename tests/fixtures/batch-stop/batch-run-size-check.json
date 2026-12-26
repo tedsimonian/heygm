@@ -158,15 +158,15 @@
       { "name": "Package the universal app", "conclusion": "skipped" },
       { "name": "Run pnpm codesign:verify", "conclusion": "skipped" },
       {
-        "name": "Run scripts/check-user-data-dir.sh \"dist/mac-universal/Infinitary Dev.app\" infinitary-dev",
+        "name": "Run scripts/check-user-data-dir.sh \"dist/mac-universal/HeyGM Dev.app\" heygm-dev",
         "conclusion": "skipped"
       },
       {
-        "name": "Run scripts/check-bundled-git.sh \"dist/mac-universal/Infinitary Dev.app\"",
+        "name": "Run scripts/check-bundled-git.sh \"dist/mac-universal/HeyGM Dev.app\"",
         "conclusion": "skipped"
       },
       {
-        "name": "Run scripts/check-helper.sh \"dist/mac-universal/Infinitary Dev.app\"",
+        "name": "Run scripts/check-helper.sh \"dist/mac-universal/HeyGM Dev.app\"",
         "conclusion": "skipped"
       },
       { "name": "Summarize", "conclusion": "success" },
@@ -238,15 +238,15 @@
       { "name": "Package the universal app", "conclusion": "skipped" },
       { "name": "Run pnpm codesign:verify", "conclusion": "skipped" },
       {
-        "name": "Run scripts/check-user-data-dir.sh \"dist/mac-universal/Infinitary Dev.app\" infinitary-dev",
+        "name": "Run scripts/check-user-data-dir.sh \"dist/mac-universal/HeyGM Dev.app\" heygm-dev",
         "conclusion": "skipped"
       },
       {
-        "name": "Run scripts/check-bundled-git.sh \"dist/mac-universal/Infinitary Dev.app\"",
+        "name": "Run scripts/check-bundled-git.sh \"dist/mac-universal/HeyGM Dev.app\"",
         "conclusion": "skipped"
       },
       {
-        "name": "Run scripts/check-helper.sh \"dist/mac-universal/Infinitary Dev.app\"",
+        "name": "Run scripts/check-helper.sh \"dist/mac-universal/HeyGM Dev.app\"",
         "conclusion": "skipped"
       },
       { "name": "Summarize", "conclusion": "skipped" },
@@ -324,15 +324,15 @@
       { "name": "Package the universal app", "conclusion": "skipped" },
       { "name": "Run pnpm codesign:verify", "conclusion": "skipped" },
       {
-        "name": "Run scripts/check-user-data-dir.sh \"dist/mac-universal/Infinitary Dev.app\" infinitary-dev",
+        "name": "Run scripts/check-user-data-dir.sh \"dist/mac-universal/HeyGM Dev.app\" heygm-dev",
         "conclusion": "skipped"
       },
       {
-        "name": "Run scripts/check-bundled-git.sh \"dist/mac-universal/Infinitary Dev.app\"",
+        "name": "Run scripts/check-bundled-git.sh \"dist/mac-universal/HeyGM Dev.app\"",
         "conclusion": "skipped"
       },
       {
-        "name": "Run scripts/check-helper.sh \"dist/mac-universal/Infinitary Dev.app\"",
+        "name": "Run scripts/check-helper.sh \"dist/mac-universal/HeyGM Dev.app\"",
         "conclusion": "skipped"
       },
       { "name": "Summarize", "conclusion": "success" },

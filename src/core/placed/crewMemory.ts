@@ -336,6 +336,6 @@ function largest<T>(items: readonly T[], size: (item: T) => number): T | undefin
 
 /** The task a slice folder belongs to, by the word in its name. */
 function ownerOfSlice(name: string, owners: ReadonlyMap<string, string>): string | undefined {
-  if (!name.startsWith("infinitary-crew-") || !name.endsWith(".slice")) return undefined;
-  return owners.get(name.slice("infinitary-crew-".length, -".slice".length));
+  if (!name.startsWith("heygm-crew-") || !name.endsWith(".slice")) return undefined;
+  return owners.get(name.slice("heygm-crew-".length, -".slice".length));
 }

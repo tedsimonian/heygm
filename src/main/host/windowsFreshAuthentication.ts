@@ -238,26 +238,24 @@ function bindHello(): Pick<WindowsAuthenticationApi, "helloAvailability" | "hell
     "void *",
     koffi.out(voidPtrPtr),
   ]);
-  const Release = koffi.proto("uint32 InfinitaryHelloRelease(void *self)");
+  const Release = koffi.proto("uint32 HeyGMHelloRelease(void *self)");
   const QueryInterface = koffi.proto(
-    "int32 InfinitaryHelloQueryInterface(void *self, void *iid, _Out_ void **out)",
+    "int32 HeyGMHelloQueryInterface(void *self, void *iid, _Out_ void **out)",
   );
   const CheckAvailability = koffi.proto(
-    "int32 InfinitaryHelloCheckAvailability(void *self, _Out_ void **operation)",
+    "int32 HeyGMHelloCheckAvailability(void *self, _Out_ void **operation)",
   );
   const RequestVerification = koffi.proto(
-    "int32 InfinitaryHelloRequestVerification(void *self, void *message, _Out_ void **operation)",
+    "int32 HeyGMHelloRequestVerification(void *self, void *message, _Out_ void **operation)",
   );
   const RequestForWindow = koffi.proto(
-    "int32 InfinitaryHelloRequestForWindow(void *self, uintptr_t window, void *message, void *iid, _Out_ void **operation)",
+    "int32 HeyGMHelloRequestForWindow(void *self, uintptr_t window, void *message, void *iid, _Out_ void **operation)",
   );
-  const GetStatus = koffi.proto("int32 InfinitaryHelloGetStatus(void *self, _Out_ int32 *status)");
-  const GetResults = koffi.proto(
-    "int32 InfinitaryHelloGetResults(void *self, _Out_ int32 *results)",
-  );
-  const Close = koffi.proto("int32 InfinitaryHelloClose(void *self)");
+  const GetStatus = koffi.proto("int32 HeyGMHelloGetStatus(void *self, _Out_ int32 *status)");
+  const GetResults = koffi.proto("int32 HeyGMHelloGetResults(void *self, _Out_ int32 *results)");
+  const Close = koffi.proto("int32 HeyGMHelloClose(void *self)");
   // i18n-exempt: a native function's signature, never shown to a person
-  const Cancel = koffi.proto("int32 InfinitaryHelloCancel(void *self)");
+  const Cancel = koffi.proto("int32 HeyGMHelloCancel(void *self)");
 
   /** The function in an object's table at this slot (IUnknown's three, IInspectable's six, then its own). */
   const method = (object: unknown, slot: number) =>
@@ -425,7 +423,7 @@ function bindPassword(): Pick<WindowsAuthenticationApi, "passwordConfirm" | "pas
   const kernel = koffi.load("kernel32.dll");
   const ole = koffi.load("ole32.dll");
   const ntdll = koffi.load("ntdll.dll");
-  const Info = koffi.struct("InfinitaryCREDUI_INFOW", {
+  const Info = koffi.struct("HeyGMCREDUI_INFOW", {
     cbSize: "uint32",
     hwndParent: "uintptr_t",
     pszMessageText: "str16",
@@ -521,7 +519,7 @@ function bindPassword(): Pick<WindowsAuthenticationApi, "passwordConfirm" | "pas
           cbSize: koffi.sizeof(Info),
           hwndParent: window && window.length >= 8 ? window.readBigUInt64LE(0) : 0,
           pszMessageText: reason,
-          pszCaptionText: "Infinitary",
+          pszCaptionText: "HeyGM",
           hbmBanner: null,
         },
         0,
@@ -608,7 +606,7 @@ function bindAccount() {
   ]);
   const freeInfo = netapi.func("NetApiBufferFree", "uint32", ["void *"]);
   /** How a USER_INFO_1 starts, which is all this reads of it. */
-  const UserInfo = koffi.struct("InfinitaryUSER_INFO_1", {
+  const UserInfo = koffi.struct("HeyGMUSER_INFO_1", {
     name: "void *",
     password: "void *",
     passwordAge: "uint32",

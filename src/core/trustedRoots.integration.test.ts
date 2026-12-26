@@ -28,7 +28,7 @@ import {
 let tls: CollectorTls;
 let nodeDefault: string[];
 beforeAll(() => {
-  tls = collectorTlsFixture(scratchDir("infinitary-trusted-roots-"));
+  tls = collectorTlsFixture(scratchDir("heygm-trusted-roots-"));
   nodeDefault = getCACertificates("default");
 });
 afterAll(() => {
@@ -86,7 +86,7 @@ describe("the computer's trusted list as the process default", () => {
     expect(allowance.status).toBe(200);
     const [github] = forgeSignInProviders({
       packaged: false,
-      env: { INFINITARY_GITHUB_API_URL: proxy.url },
+      env: { HEYGM_GITHUB_API_URL: proxy.url },
       githubFetch: conditionalGets(),
     });
     expect(await github?.whoAmI("local-token")).toMatchObject({

@@ -113,10 +113,7 @@ describe("a hand-over taken back", () => {
     async (way) => {
       const at = await world(way.world);
       const before = listing(at.root);
-      const journalFile = join(
-        scratchDir("infinitary-work-takeover-journal-"),
-        HAND_OVER_STEPS_FILE,
-      );
+      const journalFile = join(scratchDir("heygm-work-takeover-journal-"), HAND_OVER_STEPS_FILE);
       /** A step log of its own for each hand-over, as the arrive starts one. */
       const save = () => {
         rmSync(journalFile, { force: true });
@@ -163,7 +160,7 @@ type World = Awaited<ReturnType<typeof world>>;
 
 /** A copy of the world's folders, put back whole over them by `restore`, so each case starts from the same files. */
 function kept(at: World) {
-  const copy = join(scratchDir("infinitary-work-takeover-kept-"), "root");
+  const copy = join(scratchDir("heygm-work-takeover-kept-"), "root");
   cpSync(at.root, copy, { recursive: true, verbatimSymlinks: true });
   return {
     restore: () => {
@@ -282,7 +279,7 @@ describe("a hand-over's undo run again", () => {
     async (way) => {
       const at = await world(way.world);
       const before = listing(at.root);
-      const arrivingDir = scratchDir("infinitary-work-takeover-arriving-");
+      const arrivingDir = scratchDir("heygm-work-takeover-arriving-");
       const moveDir = join(arrivingDir, ARRIVE);
       placeRecord(at.homeData, ARRIVE);
       const done = await handOverArriving(at, arrivingDir, {}, way.noted);
@@ -322,7 +319,7 @@ describe("a hand-over's undo run again", () => {
       const at = await world({ submodules: true });
       const before = listing(at.root);
       const fresh = kept(at);
-      const arrivingDir = scratchDir("infinitary-work-takeover-arriving-");
+      const arrivingDir = scratchDir("heygm-work-takeover-arriving-");
       const ended = new Error("ended here");
       let ends = 0;
       for (let end = 1; ; end++) {
@@ -429,7 +426,7 @@ describe("sign-ins handed over", () => {
     () => {
       const next = random(SEED);
       for (let n = 0; n < CASES; n++) {
-        const root = scratchDir("infinitary-sign-ins-handed-");
+        const root = scratchDir("heygm-sign-ins-handed-");
         const work = join(root, "work", "accounts");
         const own = join(root, "accounts");
         const ownRows = accounts(next, "own", Math.floor(next() * 4));

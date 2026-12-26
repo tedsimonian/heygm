@@ -166,7 +166,7 @@ export function KeyboardTab() {
     }
     setSaving(true);
     setError(null);
-    void window.infinitary.keyboard
+    void window.heygm.keyboard
       .save(next)
       .then((installed) => {
         setInstalledKeymap(installed);
@@ -191,7 +191,7 @@ export function KeyboardTab() {
     if (recordingId === null) return;
     let current = true;
     useShellStore.setState({ recordingKeys: true });
-    void window.infinitary.keyboard
+    void window.heygm.keyboard
       .record(true)
       .then(() => {
         if (current) markWindowKeys("recording");
@@ -207,7 +207,7 @@ export function KeyboardTab() {
       current = false;
       window.removeEventListener("blur", stop);
       useShellStore.setState({ recordingKeys: false });
-      void window.infinitary.keyboard
+      void window.heygm.keyboard
         .record(false)
         .then(() => markWindowKeys("commands"))
         .catch(() => {});
@@ -216,7 +216,7 @@ export function KeyboardTab() {
 
   useEffect(
     () =>
-      window.infinitary.keyboard.onRecorded((key) => {
+      window.heygm.keyboard.onRecorded((key) => {
         const { snapshot: installed, write: save, setRecording: record } = latest.current;
         if (overlayRecordingNow.current) {
           const action = recorderKey(key);
@@ -1100,13 +1100,13 @@ function CardOverlayRow({
 
   useEffect(() => {
     let current = true;
-    void window.infinitary.cardOverlay
+    void window.heygm.cardOverlay
       .settings()
       .then((value) => {
         if (current) setOverlay(value);
       })
       .catch(() => {});
-    const stop = window.infinitary.cardOverlay.onSettings(setOverlay);
+    const stop = window.heygm.cardOverlay.onSettings(setOverlay);
     return () => {
       current = false;
       stop();
@@ -1116,7 +1116,7 @@ function CardOverlayRow({
   /** Saves the switch and both keys; a refusal stays under the row whose key changed. */
   const save = (on: boolean, key: KeyChord, muteKey: KeyChord, which: "key" | "mute") => {
     setSaving(true);
-    void window.infinitary.cardOverlay
+    void window.heygm.cardOverlay
       .set({ on, key, muteKey })
       .then(({ overlay: next, refused: reason }) => {
         setOverlay(next);

@@ -16,7 +16,7 @@ describe("lintedFiles", () => {
       "vitest.config.ts",
       "docs/testing.md",
       "src/core/note.md",
-      ".github/workflows/ci.yml",
+      ".github/upstream-workflows/ci.yml",
       "scripts/check-changed.ts",
       "src/renderer/logo.webp",
       ".claude/skills/a.json",

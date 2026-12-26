@@ -64,8 +64,8 @@ describe("a start after a run that ended without its quit", () => {
 
   beforeAll(async () => {
     process.env.PI_OFFLINE = "1";
-    userDataDir = scratchDir("infinitary-core-last-run-");
-    quotaDir = quotaFixture("infinitary-core-last-run-quota-");
+    userDataDir = scratchDir("heygm-core-last-run-");
+    quotaDir = quotaFixture("heygm-core-last-run-quota-");
     const paths = appPathsFor(userDataDir);
     const buildBox = pairBuildBox();
     const db = openDatabase(userDataDir);
@@ -108,7 +108,7 @@ describe("a start after a run that ended without its quit", () => {
           label: "the nightly backup",
           check: "launchctl print gui/502/com.example.nightly-backup",
           remove: "launchctl bootout gui/502/com.example.nightly-backup",
-          folder: "/Users/builder/Library/Application Support/infinitary/work/kept/backup-task-s1",
+          folder: "/Users/builder/Library/Application Support/heygm/work/kept/backup-task-s1",
           account: "builder",
         },
       ],
@@ -143,7 +143,7 @@ describe("a start after a run that ended without its quit", () => {
     await core?.services.workspace.poolSettled();
     await core?.services.workspace.deletionsSettled();
     await catalogRefreshesSettled();
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
     rmSync(userDataDir, { recursive: true, force: true });
     rmSync(quotaDir, { recursive: true, force: true });
   }, 30_000);

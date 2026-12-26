@@ -246,7 +246,7 @@ export const PERSON_HERE_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<Core
  * value the window beside a command writes (`window-secret-copy.md`), and an
  * SSH run’s grant and receipt (docs/required-actions.md). The desktop adapter
  * serves the page none of them (`src/main/ipc/index.ts`), and
- * `infinitary-axi` reaches none (`commandReaches`).
+ * `heygm-axi` reaches none (`commandReaches`).
  */
 export const PROGRAM_ONLY_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>([
   "inf:devices:link-at",

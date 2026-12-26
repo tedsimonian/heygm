@@ -716,7 +716,7 @@ export async function startPhoneHome(
     listenAt: async (at) => {
       await connection.close();
       port = at;
-      process.env.INFINITARY_CONNECTION_LOOPBACK_PORT = String(port);
+      process.env.HEYGM_CONNECTION_LOOPBACK_PORT = String(port);
       connection = connect();
       await connection.settled();
     },
@@ -2762,7 +2762,7 @@ export async function startPhoneHome(
           // Home's animation first makes the scene inactive. Wait for the real socket to go,
           // rather than removing a still-connected phone and accidentally testing close 4401.
           // INF-1528: the phone keeps its connection for its background time (iOS gives about
-          // 30 seconds; the journey sets its own end, INFINITARY_TEST_BACKGROUND_TIME) and closes it then.
+          // 30 seconds; the journey sets its own end, HEYGM_TEST_BACKGROUND_TIME) and closes it then.
           const started = performance.now();
           if (views.size > 0)
             await new Promise<void>((resolve, reject) => {
@@ -3274,7 +3274,7 @@ export async function startPhoneHome(
       await new Promise<void>((resolve) => relayServer.close(() => resolve()));
       stopConversationReading();
       google.close();
-      if (options.settings) delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+      if (options.settings) delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
       await core.dispose();
       await provider.close();
       await googleStandIn.close();

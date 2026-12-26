@@ -87,12 +87,12 @@ it("hands a view without the change a repository it reads, and one with it the w
 // docs/project-files.md's own example file does.
 const revision = {
   headSha: "e".repeat(40),
-  changedFiles: [".infinitary/settings.json"],
+  changedFiles: [".heygm/settings.json"],
   changeLines: {
     base: "f".repeat(40),
     added: 6,
     deleted: 0,
-    projectFiles: [{ path: ".infinitary/settings.json", change: "add" }],
+    projectFiles: [{ path: ".heygm/settings.json", change: "add" }],
     projectSettings: [
       { key: "scope", change: "set", to: "The harbour tide tables and their website." },
       { key: "rigor", change: "set", to: "reviewed" },

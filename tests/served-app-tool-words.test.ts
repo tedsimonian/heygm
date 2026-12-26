@@ -831,12 +831,12 @@ describe("served crewmate text names app tools through one helper (INF-9584 part
     const read = (surfaces: Surface[]) => surfaces.map((surface) => surface.text).join("\n");
     const commands = read(withAppToolWords("commands", allowedSurfaces));
     expect(commands).toContain(
-      "for a write infinitary-forge-axi write would keep, name the entry's card as its allowance",
+      "for a write heygm-forge-axi write would keep, name the entry's card as its allowance",
     );
     expect(commands).toContain(
-      "a validation effect or a write infinitary-forge-axi write would keep that these words cover",
+      "a validation effect or a write heygm-forge-axi write would keep that these words cover",
     );
-    expect(commands).toContain("or infinitary-forge-axi write names as its allowance a yes");
+    expect(commands).toContain("or heygm-forge-axi write names as its allowance a yes");
     expect(commands).not.toContain("github_write");
 
     const tools = read(withAppToolWords("tools", allowedSurfaces));
@@ -862,15 +862,13 @@ describe("served crewmate text names app tools through one helper (INF-9584 part
     });
     const commands = withAppToolWords("commands", read);
     expect(commands.emit).toContain(
-      "or answer it with infinitary-card-axi reply on its card_id and emit this card without reply.",
+      "or answer it with heygm-card-axi reply on its card_id and emit this card without reply.",
     );
-    expect(commands.note).toContain("answer it now with infinitary-card-axi reply, in one line");
-    expect(commands.preamble).toContain(
-      "with infinitary-card-axi reply(card_id, text) - prose only",
-    );
-    expect(commands.critique).toContain("read with infinitary-task-axi tasks by that key");
+    expect(commands.note).toContain("answer it now with heygm-card-axi reply, in one line");
+    expect(commands.preamble).toContain("with heygm-card-axi reply(card_id, text) - prose only");
+    expect(commands.critique).toContain("read with heygm-task-axi tasks by that key");
     expect(commands.mark).toContain(
-      "the whole is on this report: infinitary-task-axi tasks key INF-1 field reports]",
+      "the whole is on this report: heygm-task-axi tasks key INF-1 field reports]",
     );
 
     const tools = withAppToolWords("tools", read);
@@ -886,9 +884,9 @@ describe("served crewmate text names app tools through one helper (INF-9584 part
     const seat = withSeatWords(() => true, read);
     const [close, , , mark] = seat;
     expect(close).toContain(
-      "write on its thread with infinitary-card-axi emit under its full id carrying a reply alone",
+      "write on its thread with heygm-card-axi emit under its full id carrying a reply alone",
     );
-    expect(mark).toContain("infinitary-task-axi tasks key INF-1 field reports]");
+    expect(mark).toContain("heygm-task-axi tasks key INF-1 field reports]");
     for (const text of seat) {
       expect([...text.matchAll(BARE_TOOL_RE)].map((match) => match[1])).toEqual([]);
       expect([...text.matchAll(PLAIN_TOOL_MENTION_RE)].map((match) => match[0])).toEqual([]);

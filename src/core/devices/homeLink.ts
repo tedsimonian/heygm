@@ -218,7 +218,7 @@ export type HomeLinkOptions = {
   /**
    * The spelling of channel names it writes to a home that reads it
    * (docs/connection.md, "Two spellings"). Defaults to this build's own; a
-   * test stands in Infinitary's with it.
+   * test stands in HeyGM's with it.
    */
   speaks?: Spelling;
   /**
@@ -254,7 +254,7 @@ export type HomeLinkOptions = {
    */
   packageKind?: () => SystemPackageKind | null;
   /**
-   * Which build of Infinitary the device runs (docs/devices.md, "Matching
+   * Which build of HeyGM the device runs (docs/devices.md, "Matching
    * the home's build"), said in its hello beside its version. Unsaid when absent.
    */
   build?: BuildIdentity;

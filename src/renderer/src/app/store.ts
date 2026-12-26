@@ -311,7 +311,7 @@ export type ShellGet = StoreApi<ShellState>["getState"];
 /** Reads the notes the app showed; unanswered, the last known stay. */
 function readReleaseNotes(round = new ReadRound()): Promise<void> {
   return round
-    .ask("inf:release-notes:list", [], () => window.infinitary.releaseNotes.list())
+    .ask("inf:release-notes:list", [], () => window.heygm.releaseNotes.list())
     .then((releaseNotes) => useShellStore.setState({ releaseNotes }))
     .catch(() => {});
 }
@@ -319,7 +319,7 @@ function readReleaseNotes(round = new ReadRound()): Promise<void> {
 /** Whether Settings -> Devices is offered (`inf:devices:shown`); unanswered, the last known stays. */
 function readDevicesShown(round = new ReadRound()): Promise<void> {
   return round
-    .ask("inf:devices:shown", [], () => window.infinitary.devices.shown())
+    .ask("inf:devices:shown", [], () => window.heygm.devices.shown())
     .then(({ shown }) => useShellStore.setState({ devicesShown: shown }))
     .catch(() => {});
 }
@@ -355,7 +355,7 @@ function readSecretsShown(round = new ReadRound()): Promise<void> {
 /** Whether calls are offered (`inf:call:shown`); unanswered, the last known stays. */
 function readCallsShown(round = new ReadRound()): Promise<void> {
   return round
-    .ask("inf:call:shown", [], () => window.infinitary.voice.callShown())
+    .ask("inf:call:shown", [], () => window.heygm.voice.callShown())
     .then(({ shown }) => useShellStore.setState({ callsShown: shown }))
     .catch(() => {});
 }
@@ -523,9 +523,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     set({ cardsSnapshotLoaded: false });
     const reads: Promise<unknown>[] = [windowReads.welcome(true)];
     for (const cardId of Object.keys(get().threads))
-      reads.push(
-        askThread(get, cardId, () => window.infinitary.cards.thread(cardId)).catch(() => {}),
-      );
+      reads.push(askThread(get, cardId, () => window.heygm.cards.thread(cardId)).catch(() => {}));
     // A turn that began or ended while this Mac was away said so to nobody here.
     set({ firstmateFolding: false, firstmateWriting: null });
     reads.push(get().loadFirstmateBusy(), get().loadFirstRun(), get().loadLastTurn());
@@ -535,16 +533,16 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     if (get().initialized) return;
     set({ initialized: true });
     // What this app is: the one holding Firstmate, or a view of another Mac.
-    window.infinitary.devices.onThisMac((thisMac) => get().applyThisMac(thisMac));
-    void window.infinitary.devices
+    window.heygm.devices.onThisMac((thisMac) => get().applyThisMac(thisMac));
+    void window.heygm.devices
       .thisMac()
       .then((thisMac) => {
         if (!get().thisMac) get().applyThisMac(thisMac);
       })
       .catch(() => {});
     // The first mates this computer keeps, whole after every change and check.
-    window.infinitary.devices.onFirstMates((firstMates) => set({ firstMates }));
-    void window.infinitary.devices
+    window.heygm.devices.onFirstMates((firstMates) => set({ firstMates }));
+    void window.heygm.devices
       .firstMates()
       .then((firstMates) => {
         if (!get().firstMates) set({ firstMates });
@@ -557,12 +555,12 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     // The first status read also covers a lock already present at startup.
     readSecretsShown();
     readCallsShown();
-    if (window.infinitary.policy)
+    if (window.heygm.policy)
       followPolicy((policy) => set({ browserDisabled: policy.effective.disableBrowser }));
-    window.infinitary.cards.onCards((cards) => get().applyCards(cards));
+    window.heygm.cards.onCards((cards) => get().applyCards(cards));
     // The project focus holds other projects' cards back (docs/project-focus.md "The card stack").
     projectFocus.subscribe(() => get().applyHold());
-    window.infinitary.cards.onThread((thread) => get().applyThread(thread.cardId, thread.messages));
+    window.heygm.cards.onThread((thread) => get().applyThread(thread.cardId, thread.messages));
     // Each open card's unsent draft follows every window (./cardDrafts.ts).
     startCardDrafts(get, set, useShellStore.subscribe);
     // The message box's words stay with the first mate they were typed for (./firstMateWords.ts).
@@ -571,8 +569,8 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     followOverlayLending(get, set);
     // A click on a card's notification brings that card to the front, here or
     // in the window the click opened (src/main/notifiedCard.ts).
-    window.infinitary.cards.onNotified(() => void openNotifiedCard(get).catch(() => {}));
-    window.infinitary.events.on((event) => get().applyEvent(event));
+    window.heygm.cards.onNotified(() => void openNotifiedCard(get).catch(() => {}));
+    window.heygm.events.on((event) => get().applyEvent(event));
     // Unanswered (a Mac this one controls is out of reach): the stage stays
     // as it is, and reads again when that Mac is back (resync).
     void loadCards(get, set, () => ({
@@ -598,21 +596,21 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     // The activity feed is not shell state: its rail panel reads it from
     // the core over the read catalog (feed.recent - docs/ui-plugins.md),
     // which is also where its persistence across restarts lives.
-    window.infinitary.settings.onDictation(get().applyDictation);
-    void window.infinitary.settings
+    window.heygm.settings.onDictation(get().applyDictation);
+    void window.heygm.settings
       .getDictation()
       .then(get().applyDictation)
       .catch(() => {});
     // What's new reads the notes the app showed (docs/release-notes.md).
-    window.infinitary.releaseNotes.onChange((releaseNotes) => set({ releaseNotes }));
-    window.infinitary.secrets.onChange(() => readSecretsShown());
+    window.heygm.releaseNotes.onChange((releaseNotes) => set({ releaseNotes }));
+    window.heygm.secrets.onChange(() => readSecretsShown());
     void readReleaseNotes();
     // The graphics gate: no card or adapter where the model runs means the
     // voice affordance hides entirely.
     void recognizerPlace()
       .then(detectVoiceSupport)
       .then((supported) => set({ voiceSupported: supported }));
-    void window.infinitary.voice
+    void window.heygm.voice
       .status()
       .then((status) => set({ voiceModelReady: status.modelReady }))
       .catch(() => {});
@@ -621,13 +619,13 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     void get().loadFirstRun();
     void get().loadLastTurn();
     void get().loadFirstmateBusy();
-    window.infinitary.quota.onSnapshot(() => {
+    window.heygm.quota.onSnapshot(() => {
       void get().loadFirstRun();
     });
-    window.infinitary.models.onChanged(() => {
+    window.heygm.models.onChanged(() => {
       void get().loadFirstRun();
     });
-    window.infinitary.voice.onProgress((progress) => {
+    window.heygm.voice.onProgress((progress) => {
       // A panel or the first mate can start the download outside this page.
       if (progress.fraction === 1) set({ voiceModelReady: true });
       const notice = get().voiceNotice;
@@ -640,7 +638,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     const read = ++firstRunReads;
     if (!get().firstRunAsked) set({ firstRunAsked: true });
     try {
-      const firstRun = await window.infinitary.app.firstRun();
+      const firstRun = await window.heygm.app.firstRun();
       // An answer that opens the input waits at the window's fence: the core
       // publishes the welcome before it answers, and Chromium can hand the
       // window this answer ahead of that push (docs/first-launch.md).
@@ -648,7 +646,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
         mainSendWaits(get()) &&
         !mainSendWaits({ firstRun, firstRunAsked: true, firstRunSettled: true })
       )
-        await window.infinitary.app.fence();
+        await window.heygm.app.fence();
       if (read < firstRunApplied) return;
       firstRunApplied = read;
       // In one update, so a gated profile's input never opens in between.
@@ -676,7 +674,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     const heard = firstmateStatesHeard;
     let busy = false;
     try {
-      ({ busy } = await window.infinitary.conversation.state());
+      ({ busy } = await window.heygm.conversation.state());
     } catch {
       // Out of reach, or an older home: rest, since no push may ever say a turn ended.
     }
@@ -685,7 +683,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   loadLastTurn: async () => {
     const seq = get().lastTurnSeq;
     try {
-      const lastTurn = await window.infinitary.conversation.lastTurn();
+      const lastTurn = await window.heygm.conversation.lastTurn();
       if (get().lastTurnSeq === seq) set({ lastTurn });
     } catch {
       // An unreadable answer leaves the area as it is.
@@ -695,7 +693,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     const seq = get().lastTurnSeq;
     const focus = conversationFocus();
     try {
-      const page = await window.infinitary.conversation.thread({
+      const page = await window.heygm.conversation.thread({
         limit: STRIP_READ,
         ...(focus ? { projectId: focus } : {}),
       });
@@ -712,7 +710,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     const key = word === "working" ? "workingWordAt" : "idleWordAt";
     // Taught on the stage at once, so the word never shows again while the core writes it.
     set((s) => (s.firstRun ? { firstRun: { ...s.firstRun, [key]: Date.now() } } : {}));
-    void window.infinitary.app
+    void window.heygm.app
       .noteCrewWord(word)
       .then((firstRun) => set({ firstRun }))
       .catch(() => {});

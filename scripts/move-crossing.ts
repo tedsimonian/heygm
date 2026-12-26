@@ -15,7 +15,7 @@
  *                 `*_KEPT_PARTS` set, and each file or folder name the task
  *                 modules (`src/core/tasks/`, `src/core/browser/`) export;
  *   computer      each folder a computer's removal takes (`cleanUp`'s lists),
- *                 since every folder of Infinitary's there is one of them.
+ *                 since every folder of HeyGM's there is one of them.
  *
  * Each must be in a row's `where`, or in `NOT_A_TASK_STORE` with why. The
  * record fields about a task's stay and the folders the pack carries are

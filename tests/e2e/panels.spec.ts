@@ -76,7 +76,7 @@ async function dragHeader(
  * Mac-only. Shared resources: none beyond the default serial desktop lane.
  */
 test("panels arrange from Settings → Panels by keys and from their headers on the rails", async () => {
-  const userDataDir = scratchDir("infinitary-panels-");
+  const userDataDir = scratchDir("heygm-panels-");
   seedClockPanels(userDataDir, cities);
   const launched: LaunchedApp = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -133,8 +133,7 @@ test("panels arrange from Settings → Panels by keys and from their headers on 
       await expect(row(page, "clock-0")).toHaveAttribute("data-panels-state", "hidden");
       await expect
         .poll(
-          async () =>
-            (await page.evaluate(() => window.infinitary.settings.getLayout())).hiddenPanels,
+          async () => (await page.evaluate(() => window.heygm.settings.getLayout())).hiddenPanels,
         )
         .toEqual({ "clock-0": true });
       await pressKey(row(page, "clock-0"), " ");

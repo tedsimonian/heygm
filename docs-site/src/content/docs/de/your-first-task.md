@@ -70,9 +70,9 @@ Lies die Karte und wähl dann:
   Deine Arbeit bleibt gespeichert.
 
 Wenn die Überprüfungen noch laufen, heißt die Schaltfläche **Zusammenführen, sobald die Überprüfungen erfolgreich sind**.
-Klick darauf, und Infinitary führt zusammen, sobald sie erfolgreich sind.
+Klick darauf, und HeyGM führt zusammen, sobald sie erfolgreich sind.
 Wenn die Überprüfungen fehlgeschlagen sind, heißt die Schaltfläche **Nach dem Beheben der Fehler zusammenführen**.
-Klick darauf, und Infinitary führt zusammen, sobald die Fehler behoben sind und die Überprüfungen erfolgreich waren.
+Klick darauf, und HeyGM führt zusammen, sobald die Fehler behoben sind und die Überprüfungen erfolgreich waren.
 
 Soll eine Änderung in ein Bündel aufgenommen werden, kannst du mit **Trotzdem zusammenführen** die auf der Karte genannten fehlgeschlagenen Überprüfungen nur für diese Version des Branches akzeptieren.
 Das Bündel durchläuft weiterhin seine eigenen Überprüfungen.

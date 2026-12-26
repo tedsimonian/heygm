@@ -42,7 +42,7 @@ using System;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-public static class InfinitaryAnnouncement {
+public static class HeyGMAnnouncement {
   [StructLayout(LayoutKind.Sequential)]
   struct RegisterRequest {
     public uint Version;
@@ -105,7 +105,7 @@ public static class InfinitaryAnnouncement {
 `;
 
 /**
- * The PowerShell around it: the name and port come in `INFINITARY_ANNOUNCE`,
+ * The PowerShell around it: the name and port come in `HEYGM_ANNOUNCE`,
  * never quoted into the script, and it prints in UTF-8, as the app reads it.
  */
 export const ANNOUNCE_SCRIPT = `$ErrorActionPreference = 'Stop'
@@ -114,8 +114,8 @@ try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false } c
 Add-Type -TypeDefinition @'
 ${ANNOUNCE_SOURCE}
 '@
-$ask = $env:INFINITARY_ANNOUNCE | ConvertFrom-Json
-exit [InfinitaryAnnouncement]::Run($ask.service, $ask.host, [uint16]$ask.port)
+$ask = $env:HEYGM_ANNOUNCE | ConvertFrom-Json
+exit [HeyGMAnnouncement]::Run($ask.service, $ask.host, [uint16]$ask.port)
 `;
 
 /** How long a stopped run has to take its announcement back before it is ended. */
@@ -156,7 +156,7 @@ export function runWindowsAnnouncement(env: NodeJS.ProcessEnv = process.env): Dn
       {
         env: {
           ...windowsPowerShellEnv(hostEnv(), powershell),
-          INFINITARY_ANNOUNCE: JSON.stringify(ask),
+          HEYGM_ANNOUNCE: JSON.stringify(ask),
         },
         stdio: ["pipe", "pipe", "pipe"],
         windowsHide: true,

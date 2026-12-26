@@ -108,9 +108,9 @@ export function commandRun() {
         return { run: channel };
     }
   }) as never);
-  const doorDir = join(scratchDir("infinitary-shell-beside-"), "local-door");
+  const doorDir = join(scratchDir("heygm-shell-beside-"), "local-door");
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-shell-beside-"), "devices"),
+    dir: join(scratchDir("heygm-shell-beside-"), "devices"),
     onProblem: () => {},
   });
   let connection: HomeConnection | null = null;
@@ -216,8 +216,8 @@ export function besideShell(
     picked: ["/home/kai/report.pdf"],
     /** What this program's Secrets recovery pickers choose, and each step they were asked for. */
     recoveryPicked: {
-      archive: "/home/kai/Secrets.infinitary-recovery",
-      key: "/media/kai/USB/Secrets.infinitary-recovery-key",
+      archive: "/home/kai/Secrets.heygm-recovery",
+      key: "/media/kai/USB/Secrets.heygm-recovery-key",
     } as { archive: string; key: string } | "cancelled" | "no-window",
     recoverySteps: [] as ("save" | "restore")[],
     notified: [] as { title: string; body: string }[],
@@ -249,12 +249,12 @@ export function besideShell(
     stopped: [] as (OwnedRun | undefined)[],
   };
   const made = new Shell({
-    joined: new JoinedHome(join(scratchDir("infinitary-shell-beside-"), "joined"), () => {}),
+    joined: new JoinedHome(join(scratchDir("heygm-shell-beside-"), "joined"), () => {}),
     openPage,
     beside: {
       door: doorDir,
       crewmatesDir: "/run/crewmates",
-      look: new JoinedHome(join(scratchDir("infinitary-shell-beside-"), "look"), () => {}),
+      look: new JoinedHome(join(scratchDir("heygm-shell-beside-"), "look"), () => {}),
       status: () => command.records,
       startEntry: () => command.entry,
       // The entry's own wait is the rule's (besideRun.test.ts); here the window only waits to join.

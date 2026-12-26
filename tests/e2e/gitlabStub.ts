@@ -12,7 +12,7 @@ import { join } from "node:path";
  * A local stand-in for GitLab's REST API (`/api/v4`), on gitlab.com or a
  * self-hosted server, over real HTTP so the app runs its real key sign-in,
  * its real GitLab forge and its real git against it. The app finds it
- * through `INFINITARY_GITLAB_API_URL`, which only an unpackaged app reads; no
+ * through `HEYGM_GITLAB_API_URL`, which only an unpackaged app reads; no
  * real account is ever asked.
  *
  * It serves the account and project reads sign-in and Add project use, and
@@ -876,8 +876,8 @@ export async function startGitLabStub(host: string) {
   return {
     url: `http://127.0.0.1:${port}/api/v4`,
     env: {
-      INFINITARY_GITLAB_API_URL: `http://127.0.0.1:${port}/api/v4`,
-      INFINITARY_GITLAB_OAUTH_URL: `http://127.0.0.1:${port}`,
+      HEYGM_GITLAB_API_URL: `http://127.0.0.1:${port}/api/v4`,
+      HEYGM_GITLAB_OAUTH_URL: `http://127.0.0.1:${port}`,
     },
     /** Every request, `METHOD /path` (query dropped). */
     requests: () => [...requests],

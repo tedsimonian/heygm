@@ -57,12 +57,12 @@ type BuilderConfig = Record<string, unknown> & {
   win: { target: Array<{ target: string; arch: string[] }> };
 };
 
-// Every alpha and stable publishes Infinitary-<version>-windows-x64.zip beside the
+// Every alpha and stable publishes HeyGM-<version>-windows-x64.zip beside the
 // installer, under the installer's publish rules.
 describe("the Windows app zip on every release", () => {
   const version = "0.8.18-alpha.164";
-  const zipName = `Infinitary-${version}-windows-x64.zip`;
-  const installerName = `Infinitary-${version}-windows-x64-setup.exe`;
+  const zipName = `HeyGM-${version}-windows-x64.zip`;
+  const installerName = `HeyGM-${version}-windows-x64-setup.exe`;
 
   it("names the zip from the same app folder and leaves the installer name", async () => {
     const { getConfig, validateConfiguration, artifactPatternConfig } = electronBuilderOwn();
@@ -96,7 +96,7 @@ describe("the Windows app zip on every release", () => {
   it("builds both names from a source whose config predates the zip, as the workflow's command line sets them", async () => {
     const { getConfig, validateConfiguration, artifactPatternConfig } = electronBuilderOwn();
     // The Windows build step's own command line: its targets and its -c names.
-    const step = readFileSync(join(root, ".github/workflows/windows.yml"), "utf8");
+    const step = readFileSync(join(root, ".github/upstream-workflows/windows.yml"), "utf8");
     const command =
       /pnpm exec electron-builder --win ([a-z ]+?) --x64 --config electron-builder\.win\.yml[\s\S]*?isVerifyChecksum=false/.exec(
         step,
@@ -112,7 +112,7 @@ describe("the Windows app zip on every release", () => {
     };
     // The keys electron-builder.win.yml had before the zip: the installer's
     // name at the top level and the NSIS target alone.
-    const temp = scratchDir("infinitary-windows-older-source-");
+    const temp = scratchDir("heygm-windows-older-source-");
     const older = join(temp, "electron-builder.win.yml");
     const current = await getConfig(root, "electron-builder.win.yml", null);
     writeFileSync(
@@ -120,7 +120,7 @@ describe("the Windows app zip on every release", () => {
       JSON.stringify({
         extends: join(root, "electron-builder.yml"),
         // biome-ignore lint/suspicious/noTemplateCurlyInString: electron-builder's own macros in its artifact names.
-        artifactName: "Infinitary-${version}-windows-${arch}-setup.${ext}",
+        artifactName: "HeyGM-${version}-windows-${arch}-setup.${ext}",
         npmRebuild: false,
         win: {
           ...current.win,
@@ -150,20 +150,20 @@ describe("the Windows app zip on every release", () => {
       publication: {
         channel: "alpha",
         version,
-        assetName: `Infinitary-${version}-universal.zip`,
+        assetName: `HeyGM-${version}-universal.zip`,
         sha256,
         sourceCommit,
         linux: {
-          alpha: { x64: { deb: { asset: `infinitary-${version}-linux-amd64.deb`, sha256 } } },
-          stable: { x64: { deb: { asset: `infinitary-${version}-linux-amd64.deb`, sha256 } } },
+          alpha: { x64: { deb: { asset: `heygm-${version}-linux-amd64.deb`, sha256 } } },
+          stable: { x64: { deb: { asset: `heygm-${version}-linux-amd64.deb`, sha256 } } },
         },
       },
       manifest: {
         schemaVersion: 1,
         version,
         sourceCommit,
-        zip: { asset: `Infinitary-${version}-universal.zip`, sha256, sha512, size: 1 },
-        dmg: { asset: `Infinitary-${version}-mac-universal.dmg`, sha256, size: 1 },
+        zip: { asset: `HeyGM-${version}-universal.zip`, sha256, sha512, size: 1 },
+        dmg: { asset: `HeyGM-${version}-mac-universal.dmg`, sha256, size: 1 },
         windows: { asset: installerName, sha256, size: 1 },
       },
       windowsZip: { asset: zipName, sha256 },
@@ -180,23 +180,23 @@ describe("the Windows app zip on every release", () => {
         publication: {
           channel: "alpha",
           version,
-          assetName: `Infinitary-${version}-universal.zip`,
+          assetName: `HeyGM-${version}-universal.zip`,
           sha256,
           sourceCommit,
           linux: {
-            alpha: { x64: { deb: { asset: `infinitary-${version}-linux-amd64.deb`, sha256 } } },
-            stable: { x64: { deb: { asset: `infinitary-${version}-linux-amd64.deb`, sha256 } } },
+            alpha: { x64: { deb: { asset: `heygm-${version}-linux-amd64.deb`, sha256 } } },
+            stable: { x64: { deb: { asset: `heygm-${version}-linux-amd64.deb`, sha256 } } },
           },
         },
         manifest: {
           schemaVersion: 1,
           version,
           sourceCommit,
-          zip: { asset: `Infinitary-${version}-universal.zip`, sha256, sha512, size: 1 },
-          dmg: { asset: `Infinitary-${version}-mac-universal.dmg`, sha256, size: 1 },
+          zip: { asset: `HeyGM-${version}-universal.zip`, sha256, sha512, size: 1 },
+          dmg: { asset: `HeyGM-${version}-mac-universal.dmg`, sha256, size: 1 },
           windows: { asset: installerName, sha256, size: 1 },
         },
-        windowsZip: { asset: "Infinitary-setup.zip", sha256 },
+        windowsZip: { asset: "HeyGM-setup.zip", sha256 },
       }),
     ).toThrow("does not describe");
   });
@@ -208,7 +208,7 @@ describe("the Windows app zip on every release", () => {
  * bytes match the Windows job's sums.
  */
 function windowsFileScript(): string {
-  const release = read(".github/workflows/release.yml");
+  const release = read(".github/upstream-workflows/release.yml");
   const marker = "id: windows-file";
   const at = release.indexOf(marker);
   const start = release.indexOf("node --input-type=module <<'JS'", at);
@@ -223,8 +223,8 @@ function windowsFileScript(): string {
 
 describe("a Windows zip publishes only when its bytes match the Windows job's sums", () => {
   const version = "0.8.18";
-  const installerName = `Infinitary-${version}-windows-x64-setup.exe`;
-  const zipName = `Infinitary-${version}-windows-x64.zip`;
+  const installerName = `HeyGM-${version}-windows-x64-setup.exe`;
+  const zipName = `HeyGM-${version}-windows-x64.zip`;
   const sha = (body: Buffer | string) => createHash("sha256").update(body).digest("hex");
 
   const judge = (
@@ -240,7 +240,7 @@ describe("a Windows zip publishes only when its bytes match the Windows job's su
       { [installerName]: installer, [zipName]: zip, SHA256SUMS: Buffer.from(`${sums}\n`) },
       sums,
     );
-    const temp = scratchDir("infinitary-windows-zip-rule-");
+    const temp = scratchDir("heygm-windows-zip-rule-");
     const from = join(temp, "windows-download");
     mkdirSync(from);
     for (const [name, body] of Object.entries(next.files)) writeFileSync(join(from, name), body);
@@ -293,8 +293,8 @@ describe("a Windows zip publishes only when its bytes match the Windows job's su
       .split("\n")
       .find((each) => each.includes('"$NAME" != "$WINDOWS_ZIP_NAME"'));
     expect(line).toBeTruthy();
-    const names = [zipName, installerName, `Infinitary-${version}-universal.zip`, "SHA256SUMS"];
-    const temp = scratchDir("infinitary-windows-zip-tap-");
+    const names = [zipName, installerName, `HeyGM-${version}-universal.zip`, "SHA256SUMS"];
+    const temp = scratchDir("heygm-windows-zip-tap-");
     const expected = join(temp, "expected");
     writeFileSync(expected, names.map((name) => `aa  ${name}\n`).join(""));
     for (const image of ["with-image", "without-image"]) {
@@ -305,7 +305,7 @@ describe("a Windows zip publishes only when its bytes match the Windows job's su
           [
             "set -euo pipefail",
             `image=${image}`,
-            `DMG_NAME=Infinitary-${version}-mac-universal.dmg`,
+            `DMG_NAME=HeyGM-${version}-mac-universal.dmg`,
             `WINDOWS_ZIP_NAME=${zipName}`,
             "fetched=()",
             "while read -r _ NAME; do",
@@ -323,7 +323,7 @@ describe("a Windows zip publishes only when its bytes match the Windows job's su
       if (image === "without-image") {
         expect(fetched, image).not.toContain(zipName);
         expect(fetched, image).not.toContain(installerName);
-        expect(fetched, image).toContain(`Infinitary-${version}-universal.zip`);
+        expect(fetched, image).toContain(`HeyGM-${version}-universal.zip`);
       } else {
         expect(fetched, image).toEqual(names);
       }

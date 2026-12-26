@@ -82,7 +82,7 @@ process.stdin.once('data', () => {
 
 describe.skipIf(process.platform === "win32")("standalone phone activity", () => {
   it("publishes UTC identities from non-UTC live supervisors and removes only its own record after teardown", async () => {
-    const root = scratchDir("infinitary-phone-activity-");
+    const root = scratchDir("heygm-phone-activity-");
     const folder = join(root, "phone-activity");
     const first = liveRun(root, folder, "first");
     const second = liveRun(root, folder, "second");
@@ -143,9 +143,9 @@ describe.skipIf(process.platform === "win32")("standalone phone activity", () =>
     }
   });
   it("uses the real account home rather than a disposable app or test HOME by default", () => {
-    const root = scratchDir("infinitary-phone-home-");
+    const root = scratchDir("heygm-phone-home-");
     expect(phoneActivityDirectory({ HOME: root, CFFIXED_USER_HOME: root })).toBe(
-      join(userInfo().homedir, "Library", "Caches", "infinitary-ci", "phone-activity"),
+      join(userInfo().homedir, "Library", "Caches", "heygm-ci", "phone-activity"),
     );
     expect(phoneActivityDirectory({ IDLE_REBOOT_PHONE_ACTIVITY_DIR: root })).toBe(root);
   });

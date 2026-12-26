@@ -19,7 +19,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 describe("refreshManagedCheckout", () => {
   it("fast-forwards a clean default checkout from origin", async () => {
     const { workspace } = await service();
-    const remoteDir = scratchDir("infinitary-refresh-remote-");
+    const remoteDir = scratchDir("heygm-refresh-remote-");
     const remote = join(remoteDir, "remote.git");
     await git(remoteDir, ["init", "--bare", remote]);
     const local = await workspace.ensureDefaultRepo();
@@ -61,7 +61,7 @@ describe("refreshManagedCheckout", () => {
   describe("names why a folder was not brought up to date", () => {
     async function behindOrigin() {
       const { workspace, paths } = await service();
-      const remote = join(scratchDir("infinitary-refresh-remote-"), "remote.git");
+      const remote = join(scratchDir("heygm-refresh-remote-"), "remote.git");
       await git(dirname(remote), ["init", "--bare", remote]);
       const local = await workspace.ensureDefaultRepo();
       await git(local, ["remote", "add", "origin", remote]);
@@ -118,7 +118,7 @@ describe("refreshManagedCheckout", () => {
 
       it("git reached nothing where the project lives", async () => {
         const { workspace, local, last } = await trackingBehind();
-        const gone = join(scratchDir("infinitary-refresh-gone-"), "gone.git");
+        const gone = join(scratchDir("heygm-refresh-gone-"), "gone.git");
         await git(local, ["remote", "set-url", "origin", gone]);
         expect(await workspace.refreshManagedCheckout(local)).toEqual({
           refreshed: false,
@@ -135,7 +135,7 @@ describe("refreshManagedCheckout", () => {
       it("the time limit stopped it", async () => {
         const { paths, local, last } = await trackingBehind();
         // Where the project lives answers only after the app's limit.
-        const slow = join(scratchDir("infinitary-refresh-slow-"), "upload-pack");
+        const slow = join(scratchDir("heygm-refresh-slow-"), "upload-pack");
         writeFileSync(slow, '#!/bin/sh\nsleep 30\nexec git-upload-pack "$@"\n');
         chmodSync(slow, 0o755);
         await git(local, ["config", "remote.origin.uploadpack", slow]);
@@ -160,7 +160,7 @@ describe("refreshManagedCheckout", () => {
       const { workspace, local, merged } = await behindOrigin();
       const first = await git(local, ["rev-parse", "HEAD"]);
       expect(await workspace.refreshManagedCheckout(local, merged)).toEqual({ refreshed: true });
-      const gone = join(scratchDir("infinitary-refresh-gone-"), "gone.git");
+      const gone = join(scratchDir("heygm-refresh-gone-"), "gone.git");
       await git(local, ["remote", "set-url", "origin", gone]);
       expect(await workspace.refreshManagedCheckout(local, first)).toEqual({ refreshed: true });
       expect(await workspace.refreshManagedCheckout(local, merged)).toEqual({ refreshed: true });
@@ -184,11 +184,11 @@ describe("refreshManagedCheckout", () => {
     });
 
     it("fast-forwards the working branch and does not treat a folder on it as another branch", async () => {
-      const userData = scratchDir("infinitary-ws-staging-");
+      const userData = scratchDir("heygm-ws-staging-");
       const workspace = new WorkspaceService(appPathsFor(userData), {
         workingBranch: () => "staging",
       });
-      const remote = join(scratchDir("infinitary-refresh-staging-"), "remote.git");
+      const remote = join(scratchDir("heygm-refresh-staging-"), "remote.git");
       await git(dirname(remote), ["init", "--bare", remote]);
       const local = await workspace.ensureDefaultRepo();
       await git(local, ["remote", "add", "origin", remote]);
@@ -316,14 +316,14 @@ describe("refreshManagedCheckout", () => {
   describe("reads a folder once at app start", () => {
     async function behind() {
       const { workspace } = await service();
-      const remote = join(scratchDir("infinitary-start-remote-"), "remote.git");
+      const remote = join(scratchDir("heygm-start-remote-"), "remote.git");
       // Named, so a clone checks out main whatever git's own default is.
       await git(dirname(remote), ["init", "--bare", "--initial-branch=main", remote]);
       const local = await workspace.ensureDefaultRepo();
       await git(local, ["remote", "add", "origin", remote]);
       await git(local, ["push", "-u", "origin", "main"]);
       await git(local, ["symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main"]);
-      const clone = join(scratchDir("infinitary-start-clone-"), "clone");
+      const clone = join(scratchDir("heygm-start-clone-"), "clone");
       await git(dirname(clone), ["clone", remote, clone]);
       const commit = (dir: string, message: string) =>
         git(dir, [

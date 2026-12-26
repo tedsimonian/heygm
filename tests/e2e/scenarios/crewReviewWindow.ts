@@ -9,7 +9,7 @@ export const REVIEW_WINDOW_MARKER = "through the review window reads";
 // No apostrophe: the report command quotes it in single quotes for the shell.
 export const REVIEW_WINDOW_SUMMARY = "Read the tasks and conversation of the last day.";
 export const REVIEW_WINDOW_READS =
-  "infinitary-task-axi tasks --since 1; infinitary-task-axi conversation --since 1";
+  "heygm-task-axi tasks --since 1; heygm-task-axi conversation --since 1";
 
 export const crewReviewWindow: Scenario =
   () =>
@@ -24,7 +24,7 @@ export const crewReviewWindow: Scenario =
           {
             name: "bash",
             args: {
-              command: `infinitary-task-axi report --text '${REVIEW_WINDOW_SUMMARY}' --summary '${REVIEW_WINDOW_SUMMARY}'`,
+              command: `heygm-task-axi report --text '${REVIEW_WINDOW_SUMMARY}' --summary '${REVIEW_WINDOW_SUMMARY}'`,
             },
           },
         ],

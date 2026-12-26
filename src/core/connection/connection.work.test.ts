@@ -442,7 +442,7 @@ describe("the home's connection", () => {
     await expect.poll(() => at.connection.runningVersions()).toEqual([]);
     observed.push({ state: "disconnected", versions: at.connection.runningVersions() });
     await lookup.close();
-    const evidenceDir = process.env.INFINITARY_VERSION_EVIDENCE_DIR;
+    const evidenceDir = process.env.HEYGM_VERSION_EVIDENCE_DIR;
     if (evidenceDir)
       writeFileSync(
         join(evidenceDir, "live-connection-versions.json"),

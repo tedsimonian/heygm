@@ -6646,37 +6646,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function accountsAntigravityWarningAllowed() {
     switch (currentLanguage()) {
       case "ar":
-        return `تسمح شروط Google للتطبيقات الأخرى بتشغيل Antigravity دون تعديل، مثلًا كوكيل فرعي، وهكذا يستخدمه Infinitary.`;
+        return `تسمح شروط Google للتطبيقات الأخرى بتشغيل Antigravity دون تعديل، مثلًا كوكيل فرعي، وهكذا يستخدمه HeyGM.`;
       case "cs":
-        return `Podmínky společnosti Google dovolují jiným aplikacím spouštět Antigravity beze změn, například jako subagenta – a právě tak ho aplikace Infinitary používá.`;
+        return `Podmínky společnosti Google dovolují jiným aplikacím spouštět Antigravity beze změn, například jako subagenta – a právě tak ho aplikace HeyGM používá.`;
       case "de":
-        return `Googles Bedingungen erlauben anderen Apps, Antigravity unverändert auszuführen, etwa als Subagent – so nutzt Infinitary es.`;
+        return `Googles Bedingungen erlauben anderen Apps, Antigravity unverändert auszuführen, etwa als Subagent – so nutzt HeyGM es.`;
       case "es":
-        return `Las condiciones de Google permiten que otras apps ejecuten Antigravity sin modificarlo, por ejemplo como subagente, que es como lo usa Infinitary.`;
+        return `Las condiciones de Google permiten que otras apps ejecuten Antigravity sin modificarlo, por ejemplo como subagente, que es como lo usa HeyGM.`;
       case "fr":
-        return `Les conditions de Google autorisent d’autres apps à exécuter Antigravity sans le modifier, par exemple comme sous-agent, et c’est ainsi qu’Infinitary l’utilise.`;
+        return `Les conditions de Google autorisent d’autres apps à exécuter Antigravity sans le modifier, par exemple comme sous-agent, et c’est ainsi qu’HeyGM l’utilise.`;
       case "ja":
-        return `Google の規約では、ほかのアプリが Antigravity を改変せずに動かすこと（たとえばサブエージェントとして）が認められています。Infinitary はその方法で使います。`;
+        return `Google の規約では、ほかのアプリが Antigravity を改変せずに動かすこと（たとえばサブエージェントとして）が認められています。HeyGM はその方法で使います。`;
       case "ko":
-        return `Google 약관은 다른 앱이 Antigravity를 수정하지 않고 실행하는 것을 허용해요. 예를 들어 하위 에이전트로 쓰는 방식이고, Infinitary가 이렇게 사용해요.`;
+        return `Google 약관은 다른 앱이 Antigravity를 수정하지 않고 실행하는 것을 허용해요. 예를 들어 하위 에이전트로 쓰는 방식이고, HeyGM가 이렇게 사용해요.`;
       case "pl":
-        return `Warunki Google pozwalają innym aplikacjom uruchamiać Antigravity bez zmian, na przykład jako podagenta, i właśnie tak używa go Infinitary.`;
+        return `Warunki Google pozwalają innym aplikacjom uruchamiać Antigravity bez zmian, na przykład jako podagenta, i właśnie tak używa go HeyGM.`;
       case "pt-BR":
-        return `Os termos do Google permitem que outros apps executem o Antigravity sem modificações, por exemplo como subagente, que é como o Infinitary o usa.`;
+        return `Os termos do Google permitem que outros apps executem o Antigravity sem modificações, por exemplo como subagente, que é como o HeyGM o usa.`;
       case "ru":
-        return `Условия Google разрешают другим приложениям запускать Antigravity без изменений, например как субагента, — именно так его использует Infinitary.`;
+        return `Условия Google разрешают другим приложениям запускать Antigravity без изменений, например как субагента, — именно так его использует HeyGM.`;
       case "vi":
-        return `Điều khoản của Google cho phép các ứng dụng khác chạy nguyên bản Antigravity, ví dụ như làm tác nhân phụ, đó là cách Infinitary sử dụng nó.`;
+        return `Điều khoản của Google cho phép các ứng dụng khác chạy nguyên bản Antigravity, ví dụ như làm tác nhân phụ, đó là cách HeyGM sử dụng nó.`;
       case "zh-Hans":
-        return `Google 的条款允许其他应用原样运行 Antigravity，例如作为子代理，Infinitary 就是这样使用它的。`;
+        return `Google 的条款允许其他应用原样运行 Antigravity，例如作为子代理，HeyGM 就是这样使用它的。`;
       case "zh-Hant":
-        return `Google 的條款允許其他 App 原樣執行 Antigravity，例如作為子代理，Infinitary 就是這樣使用它。`;
+        return `Google 的條款允許其他 App 原樣執行 Antigravity，例如作為子代理，HeyGM 就是這樣使用它。`;
       case "en-XA":
-        return `[Ĝööĝļé'š ţéŕɱš áļļöŵ öţĥéŕ áþþš ţö ŕûñ Åñţîĝŕáṽîţý ûñçĥáñĝéð, ƒöŕ éẋáɱþļé áš á šûƀáĝéñţ, ŵĥîçĥ îš ĥöŵ Îñƒîñîţáŕý ûšéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĝööĝļé'š ţéŕɱš áļļöŵ öţĥéŕ áþþš ţö ŕûñ Åñţîĝŕáṽîţý ûñçĥáñĝéð, ƒöŕ éẋáɱþļé áš á šûƀáĝéñţ, ŵĥîçĥ îš ĥöŵ ĤéýĜṀ ûšéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Google's terms allow other apps to run Antigravity unchanged, for example as a subagent, which is how Infinitary uses it.‬`;
+        return `‮Google's terms allow other apps to run Antigravity unchanged, for example as a subagent, which is how HeyGM uses it.‬`;
     }
-    return `Google's terms allow other apps to run Antigravity unchanged, for example as a subagent, which is how Infinitary uses it.`;
+    return `Google's terms allow other apps to run Antigravity unchanged, for example as a subagent, which is how HeyGM uses it.`;
   }
   function accountsAntigravityWarningClaude() {
     switch (currentLanguage()) {
@@ -6822,37 +6822,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function accountsAntigravityWarningSignIn() {
     switch (currentLanguage()) {
       case "ar":
-        return `يستخدم Infinitary حساب Google المسجَّل دخوله في Antigravity CLI ولا يحفظ أي تسجيل دخول خاص به، لذا لا يرى كلمة مرورك أو رموزك أبدًا.`;
+        return `يستخدم HeyGM حساب Google المسجَّل دخوله في Antigravity CLI ولا يحفظ أي تسجيل دخول خاص به، لذا لا يرى كلمة مرورك أو رموزك أبدًا.`;
       case "cs":
-        return `Aplikace Infinitary používá účet Google, ke kterému je přihlášeno Antigravity CLI, a žádné vlastní přihlášení neukládá, takže nikdy neuvidí vaše heslo ani tokeny.`;
+        return `Aplikace HeyGM používá účet Google, ke kterému je přihlášeno Antigravity CLI, a žádné vlastní přihlášení neukládá, takže nikdy neuvidí vaše heslo ani tokeny.`;
       case "de":
-        return `Infinitary nutzt das Google-Konto, mit dem Antigravity CLI angemeldet ist, und speichert keine eigene Anmeldung, sieht also nie dein Passwort oder deine Tokens.`;
+        return `HeyGM nutzt das Google-Konto, mit dem Antigravity CLI angemeldet ist, und speichert keine eigene Anmeldung, sieht also nie dein Passwort oder deine Tokens.`;
       case "es":
-        return `Infinitary usa la cuenta de Google con la que Antigravity CLI ha iniciado sesión y no guarda ningún inicio de sesión propio, así que nunca ve tu contraseña ni tus tokens.`;
+        return `HeyGM usa la cuenta de Google con la que Antigravity CLI ha iniciado sesión y no guarda ningún inicio de sesión propio, así que nunca ve tu contraseña ni tus tokens.`;
       case "fr":
-        return `Infinitary utilise le compte Google auquel Antigravity CLI est connecté et n’enregistre aucune connexion à lui, il ne voit donc jamais votre mot de passe ni vos jetons.`;
+        return `HeyGM utilise le compte Google auquel Antigravity CLI est connecté et n’enregistre aucune connexion à lui, il ne voit donc jamais votre mot de passe ni vos jetons.`;
       case "ja":
-        return `Infinitary は Antigravity CLI がサインインしている Google アカウントを使い、独自のサインインは保存しないため、パスワードやトークンを見ることはありません。`;
+        return `HeyGM は Antigravity CLI がサインインしている Google アカウントを使い、独自のサインインは保存しないため、パスワードやトークンを見ることはありません。`;
       case "ko":
-        return `Infinitary는 Antigravity CLI가 로그인한 Google 계정을 사용하고 자체 로그인을 저장하지 않으므로, 비밀번호나 토큰을 절대 보지 않아요.`;
+        return `HeyGM는 Antigravity CLI가 로그인한 Google 계정을 사용하고 자체 로그인을 저장하지 않으므로, 비밀번호나 토큰을 절대 보지 않아요.`;
       case "pl":
-        return `Infinitary używa konta Google, na które zalogowane jest Antigravity CLI, i nie zapisuje własnego logowania, więc nigdy nie widzi twojego hasła ani tokenów.`;
+        return `HeyGM używa konta Google, na które zalogowane jest Antigravity CLI, i nie zapisuje własnego logowania, więc nigdy nie widzi twojego hasła ani tokenów.`;
       case "pt-BR":
-        return `O Infinitary usa a conta do Google em que o Antigravity CLI fez login e não salva nenhum login próprio, então nunca vê sua senha nem seus tokens.`;
+        return `O HeyGM usa a conta do Google em que o Antigravity CLI fez login e não salva nenhum login próprio, então nunca vê sua senha nem seus tokens.`;
       case "ru":
-        return `Infinitary использует аккаунт Google, в который выполнен вход в Antigravity CLI, и не сохраняет собственного входа, поэтому никогда не видит ваш пароль или токены.`;
+        return `HeyGM использует аккаунт Google, в который выполнен вход в Antigravity CLI, и не сохраняет собственного входа, поэтому никогда не видит ваш пароль или токены.`;
       case "vi":
-        return `Infinitary dùng tài khoản Google mà Antigravity CLI đang đăng nhập và không lưu đăng nhập riêng nào, nên không bao giờ thấy mật khẩu hay mã thông báo của bạn.`;
+        return `HeyGM dùng tài khoản Google mà Antigravity CLI đang đăng nhập và không lưu đăng nhập riêng nào, nên không bao giờ thấy mật khẩu hay mã thông báo của bạn.`;
       case "zh-Hans":
-        return `Infinitary 使用 Antigravity CLI 已登录的 Google 账户，不保存自己的登录，因此永远看不到你的密码或令牌。`;
+        return `HeyGM 使用 Antigravity CLI 已登录的 Google 账户，不保存自己的登录，因此永远看不到你的密码或令牌。`;
       case "zh-Hant":
-        return `Infinitary 使用 Antigravity CLI 已登入的 Google 帳號，不儲存自己的登入，因此永遠看不到你的密碼或權杖。`;
+        return `HeyGM 使用 Antigravity CLI 已登入的 Google 帳號，不儲存自己的登入，因此永遠看不到你的密碼或權杖。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ûšéš ţĥé Ĝööĝļé áççöûñţ Åñţîĝŕáṽîţý ÇĻÎ îš šîĝñéð îñ ţö áñð šáṽéš ñö šîĝñ-îñ öƒ îţš öŵñ, šö îţ ñéṽéŕ šééš ýöûŕ þáššŵöŕð öŕ ţöķéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ ûšéš ţĥé Ĝööĝļé áççöûñţ Åñţîĝŕáṽîţý ÇĻÎ îš šîĝñéð îñ ţö áñð šáṽéš ñö šîĝñ-îñ öƒ îţš öŵñ, šö îţ ñéṽéŕ šééš ýöûŕ þáššŵöŕð öŕ ţöķéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.‬`;
+        return `‮HeyGM uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.‬`;
     }
-    return `Infinitary uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.`;
+    return `HeyGM uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.`;
   }
   function accountsAntigravityWarningSuspend() {
     switch (currentLanguage()) {
@@ -10633,215 +10633,215 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationMissedEvent() {
     switch (currentLanguage()) {
       case "ar":
-        return `إذا كان Infinitary مغلقًا أو كان الحاسوب نائمًا، يُرسَل ما وصل في أثناء ذلك مرة واحدة عند عودته.`;
+        return `إذا كان HeyGM مغلقًا أو كان الحاسوب نائمًا، يُرسَل ما وصل في أثناء ذلك مرة واحدة عند عودته.`;
       case "cs":
-        return `Pokud je aplikace Infinitary zavřená nebo počítač spí, co mezitím dorazilo, se odešle jednou, až bude zpět.`;
+        return `Pokud je aplikace HeyGM zavřená nebo počítač spí, co mezitím dorazilo, se odešle jednou, až bude zpět.`;
       case "de":
-        return `Wenn Infinitary geschlossen ist oder der Computer schläft, wird das in der Zwischenzeit Eingetroffene einmal gesendet, sobald er zurück ist.`;
+        return `Wenn HeyGM geschlossen ist oder der Computer schläft, wird das in der Zwischenzeit Eingetroffene einmal gesendet, sobald er zurück ist.`;
       case "es":
-        return `Si Infinitary está cerrado o la computadora está en reposo, lo que llegó mientras tanto se envía una sola vez cuando vuelve.`;
+        return `Si HeyGM está cerrado o la computadora está en reposo, lo que llegó mientras tanto se envía una sola vez cuando vuelve.`;
       case "fr":
-        return `Si Infinitary est fermé ou si l’ordinateur est en veille, ce qui est arrivé entre-temps est envoyé en une seule fois à son retour.`;
+        return `Si HeyGM est fermé ou si l’ordinateur est en veille, ce qui est arrivé entre-temps est envoyé en une seule fois à son retour.`;
       case "ja":
-        return `Infinitary が閉じているかコンピューターがスリープ中の場合、その間に届いたものは復帰時にまとめて1回送信されます。`;
+        return `HeyGM が閉じているかコンピューターがスリープ中の場合、その間に届いたものは復帰時にまとめて1回送信されます。`;
       case "ko":
-        return `Infinitary가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 그동안 온 것은 돌아왔을 때 한 번에 보내요.`;
+        return `HeyGM가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 그동안 온 것은 돌아왔을 때 한 번에 보내요.`;
       case "pl":
-        return `Jeśli aplikacja Infinitary jest zamknięta lub komputer jest uśpiony, to, co nadeszło w tym czasie, zostanie wysłane raz po wznowieniu pracy.`;
+        return `Jeśli aplikacja HeyGM jest zamknięta lub komputer jest uśpiony, to, co nadeszło w tym czasie, zostanie wysłane raz po wznowieniu pracy.`;
       case "pt-BR":
-        return `Se o Infinitary estiver fechado ou o computador estiver em repouso, o que chegou nesse meio-tempo é enviado uma vez quando ele voltar.`;
+        return `Se o HeyGM estiver fechado ou o computador estiver em repouso, o que chegou nesse meio-tempo é enviado uma vez quando ele voltar.`;
       case "ru":
-        return `Если приложение Infinitary закрыто или компьютер спит, всё, что пришло за это время, будет отправлено разом, когда работа возобновится.`;
+        return `Если приложение HeyGM закрыто или компьютер спит, всё, что пришло за это время, будет отправлено разом, когда работа возобновится.`;
       case "vi":
-        return `Nếu Infinitary đóng hoặc máy tính đang ngủ, các sự kiện đến trong lúc đó sẽ được gửi một lần khi máy hoạt động lại.`;
+        return `Nếu HeyGM đóng hoặc máy tính đang ngủ, các sự kiện đến trong lúc đó sẽ được gửi một lần khi máy hoạt động lại.`;
       case "zh-Hans":
-        return `如果 Infinitary 已关闭或电脑处于睡眠状态，期间到达的内容会在它恢复后一次性发送。`;
+        return `如果 HeyGM 已关闭或电脑处于睡眠状态，期间到达的内容会在它恢复后一次性发送。`;
       case "zh-Hant":
-        return `如果 Infinitary 已關閉或電腦正在睡眠，期間到達的內容會在它恢復後一次送出。`;
+        return `如果 HeyGM 已關閉或電腦正在睡眠，期間到達的內容會在它恢復後一次送出。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ŵĥáţ áŕŕîṽéð ɱéáñŵĥîļé îš šéñţ öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ ĤéýĜṀ îš çļöšéð öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ŵĥáţ áŕŕîṽéð ɱéáñŵĥîļé îš šéñţ öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed or the computer is asleep, what arrived meanwhile is sent once when it returns.‬`;
+        return `‮If HeyGM is closed or the computer is asleep, what arrived meanwhile is sent once when it returns.‬`;
     }
-    return `If Infinitary is closed or the computer is asleep, what arrived meanwhile is sent once when it returns.`;
+    return `If HeyGM is closed or the computer is asleep, what arrived meanwhile is sent once when it returns.`;
   }
   function settingsAutomationMissedEventThere(input) {
     const where = input.where;
     switch (currentLanguage()) {
       case "ar":
-        return `إذا كان Infinitary مغلقًا على ${where} أو كان الحاسوب نائمًا، يُرسَل ما وصل في أثناء ذلك مرة واحدة عند عودته.`;
+        return `إذا كان HeyGM مغلقًا على ${where} أو كان الحاسوب نائمًا، يُرسَل ما وصل في أثناء ذلك مرة واحدة عند عودته.`;
       case "cs":
-        return `Pokud je aplikace Infinitary na počítači ${where} zavřená nebo počítač spí, co mezitím dorazilo, se odešle jednou, až bude zpět.`;
+        return `Pokud je aplikace HeyGM na počítači ${where} zavřená nebo počítač spí, co mezitím dorazilo, se odešle jednou, až bude zpět.`;
       case "de":
-        return `Wenn Infinitary auf ${where} geschlossen ist oder der Computer schläft, wird das in der Zwischenzeit Eingetroffene einmal gesendet, sobald er zurück ist.`;
+        return `Wenn HeyGM auf ${where} geschlossen ist oder der Computer schläft, wird das in der Zwischenzeit Eingetroffene einmal gesendet, sobald er zurück ist.`;
       case "es":
-        return `Si Infinitary está cerrado en ${where} o la computadora está en reposo, lo que llegó mientras tanto se envía una sola vez cuando vuelve.`;
+        return `Si HeyGM está cerrado en ${where} o la computadora está en reposo, lo que llegó mientras tanto se envía una sola vez cuando vuelve.`;
       case "fr":
-        return `Si Infinitary est fermé sur ${where} ou si l’ordinateur est en veille, ce qui est arrivé entre-temps est envoyé en une seule fois à son retour.`;
+        return `Si HeyGM est fermé sur ${where} ou si l’ordinateur est en veille, ce qui est arrivé entre-temps est envoyé en une seule fois à son retour.`;
       case "ja":
-        return `${where} の Infinitary が閉じているかコンピューターがスリープ中の場合、その間に届いたものは復帰時にまとめて1回送信されます。`;
+        return `${where} の HeyGM が閉じているかコンピューターがスリープ中の場合、その間に届いたものは復帰時にまとめて1回送信されます。`;
       case "ko":
-        return `${where}에서 Infinitary가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 그동안 온 것은 돌아왔을 때 한 번에 보내요.`;
+        return `${where}에서 HeyGM가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 그동안 온 것은 돌아왔을 때 한 번에 보내요.`;
       case "pl":
-        return `Jeśli aplikacja Infinitary na komputerze ${where} jest zamknięta lub komputer jest uśpiony, to, co nadeszło w tym czasie, zostanie wysłane raz po wznowieniu pracy.`;
+        return `Jeśli aplikacja HeyGM na komputerze ${where} jest zamknięta lub komputer jest uśpiony, to, co nadeszło w tym czasie, zostanie wysłane raz po wznowieniu pracy.`;
       case "pt-BR":
-        return `Se o Infinitary estiver fechado em ${where} ou o computador estiver em repouso, o que chegou nesse meio-tempo é enviado uma vez quando ele voltar.`;
+        return `Se o HeyGM estiver fechado em ${where} ou o computador estiver em repouso, o que chegou nesse meio-tempo é enviado uma vez quando ele voltar.`;
       case "ru":
-        return `Если приложение Infinitary на компьютере ${where} закрыто или компьютер спит, всё, что пришло за это время, будет отправлено разом, когда работа возобновится.`;
+        return `Если приложение HeyGM на компьютере ${where} закрыто или компьютер спит, всё, что пришло за это время, будет отправлено разом, когда работа возобновится.`;
       case "vi":
-        return `Nếu Infinitary trên ${where} đóng hoặc máy tính đang ngủ, các sự kiện đến trong lúc đó sẽ được gửi một lần khi máy hoạt động lại.`;
+        return `Nếu HeyGM trên ${where} đóng hoặc máy tính đang ngủ, các sự kiện đến trong lúc đó sẽ được gửi một lần khi máy hoạt động lại.`;
       case "zh-Hans":
-        return `如果 ${where} 上的 Infinitary 已关闭或电脑处于睡眠状态，期间到达的内容会在它恢复后一次性发送。`;
+        return `如果 ${where} 上的 HeyGM 已关闭或电脑处于睡眠状态，期间到达的内容会在它恢复后一次性发送。`;
       case "zh-Hant":
-        return `如果 ${where} 上的 Infinitary 已關閉或電腦正在睡眠，期間到達的內容會在它恢復後一次送出。`;
+        return `如果 ${where} 上的 HeyGM 已關閉或電腦正在睡眠，期間到達的內容會在它恢復後一次送出。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öñ ${where} öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ŵĥáţ áŕŕîṽéð ɱéáñŵĥîļé îš šéñţ öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ ĤéýĜṀ îš çļöšéð öñ ${where} öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ŵĥáţ áŕŕîṽéð ɱéáñŵĥîļé îš šéñţ öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed on ‬${where}‮ or the computer is asleep, what arrived meanwhile is sent once when it returns.‬`;
+        return `‮If HeyGM is closed on ‬${where}‮ or the computer is asleep, what arrived meanwhile is sent once when it returns.‬`;
     }
-    return `If Infinitary is closed on ${where} or the computer is asleep, what arrived meanwhile is sent once when it returns.`;
+    return `If HeyGM is closed on ${where} or the computer is asleep, what arrived meanwhile is sent once when it returns.`;
   }
   function settingsAutomationMissedOnce() {
     switch (currentLanguage()) {
       case "ar":
-        return `إذا كان Infinitary مغلقًا في ذلك الوقت، فستعمل مرة واحدة عند فتح Infinitary.`;
+        return `إذا كان HeyGM مغلقًا في ذلك الوقت، فستعمل مرة واحدة عند فتح HeyGM.`;
       case "cs":
-        return `Pokud je aplikace Infinitary v tu dobu zavřená, automatizace se spustí jednou, jakmile se aplikace otevře.`;
+        return `Pokud je aplikace HeyGM v tu dobu zavřená, automatizace se spustí jednou, jakmile se aplikace otevře.`;
       case "de":
-        return `Wenn Infinitary zu dieser Zeit geschlossen ist, läuft es einmal, sobald Infinitary geöffnet wird.`;
+        return `Wenn HeyGM zu dieser Zeit geschlossen ist, läuft es einmal, sobald HeyGM geöffnet wird.`;
       case "es":
-        return `Si Infinitary está cerrado a esa hora, se ejecuta en cuanto Infinitary se abre.`;
+        return `Si HeyGM está cerrado a esa hora, se ejecuta en cuanto HeyGM se abre.`;
       case "fr":
-        return `Si Infinitary est fermé à ce moment-là, elle s’exécute dès qu’Infinitary s’ouvre.`;
+        return `Si HeyGM est fermé à ce moment-là, elle s’exécute dès qu’HeyGM s’ouvre.`;
       case "ja":
-        return `その時刻に Infinitary が閉じていた場合は、Infinitary が開いたときに1回実行します。`;
+        return `その時刻に HeyGM が閉じていた場合は、HeyGM が開いたときに1回実行します。`;
       case "ko":
-        return `그 시간에 Infinitary가 닫혀 있으면, Infinitary가 열릴 때 한 번 실행해요.`;
+        return `그 시간에 HeyGM가 닫혀 있으면, HeyGM가 열릴 때 한 번 실행해요.`;
       case "pl":
-        return `Jeśli o tej godzinie aplikacja Infinitary jest zamknięta, automatyzacja uruchomi się, gdy tylko Infinitary się otworzy.`;
+        return `Jeśli o tej godzinie aplikacja HeyGM jest zamknięta, automatyzacja uruchomi się, gdy tylko HeyGM się otworzy.`;
       case "pt-BR":
-        return `Se o Infinitary estiver fechado nesse horário, ela roda assim que o Infinitary abrir.`;
+        return `Se o HeyGM estiver fechado nesse horário, ela roda assim que o HeyGM abrir.`;
       case "ru":
-        return `Если в это время приложение Infinitary закрыто, запуск произойдёт, как только оно откроется.`;
+        return `Если в это время приложение HeyGM закрыто, запуск произойдёт, как только оно откроется.`;
       case "vi":
-        return `Nếu Infinitary đang đóng vào lúc đó, tự động hóa sẽ chạy ngay khi Infinitary mở lại.`;
+        return `Nếu HeyGM đang đóng vào lúc đó, tự động hóa sẽ chạy ngay khi HeyGM mở lại.`;
       case "zh-Hans":
-        return `如果当时 Infinitary 已关闭，它会在 Infinitary 打开后运行一次。`;
+        return `如果当时 HeyGM 已关闭，它会在 HeyGM 打开后运行一次。`;
       case "zh-Hant":
-        return `如果當時 Infinitary 已關閉，它會在 Infinitary 開啟後執行一次。`;
+        return `如果當時 HeyGM 已關閉，它會在 HeyGM 開啟後執行一次。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð áţ ţĥáţ ţîɱé, îţ ŕûñš öñçé Îñƒîñîţáŕý öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ ĤéýĜṀ îš çļöšéð áţ ţĥáţ ţîɱé, îţ ŕûñš öñçé ĤéýĜṀ öþéñš. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed at that time, it runs once Infinitary opens.‬`;
+        return `‮If HeyGM is closed at that time, it runs once HeyGM opens.‬`;
     }
-    return `If Infinitary is closed at that time, it runs once Infinitary opens.`;
+    return `If HeyGM is closed at that time, it runs once HeyGM opens.`;
   }
   function settingsAutomationMissedOnceThere(input) {
     const where = input.where;
     switch (currentLanguage()) {
       case "ar":
-        return `إذا كان Infinitary مغلقًا على ${where} في ذلك الوقت، فستعمل مرة واحدة عند فتح Infinitary.`;
+        return `إذا كان HeyGM مغلقًا على ${where} في ذلك الوقت، فستعمل مرة واحدة عند فتح HeyGM.`;
       case "cs":
-        return `Pokud je aplikace Infinitary na počítači ${where} v tu dobu zavřená, automatizace se spustí jednou, jakmile se aplikace otevře.`;
+        return `Pokud je aplikace HeyGM na počítači ${where} v tu dobu zavřená, automatizace se spustí jednou, jakmile se aplikace otevře.`;
       case "de":
-        return `Wenn Infinitary zu dieser Zeit auf ${where} geschlossen ist, läuft es einmal, sobald Infinitary geöffnet wird.`;
+        return `Wenn HeyGM zu dieser Zeit auf ${where} geschlossen ist, läuft es einmal, sobald HeyGM geöffnet wird.`;
       case "es":
-        return `Si Infinitary está cerrado en ${where} a esa hora, se ejecuta en cuanto Infinitary se abre.`;
+        return `Si HeyGM está cerrado en ${where} a esa hora, se ejecuta en cuanto HeyGM se abre.`;
       case "fr":
-        return `Si Infinitary est fermé sur ${where} à ce moment-là, elle s’exécute dès qu’Infinitary s’ouvre.`;
+        return `Si HeyGM est fermé sur ${where} à ce moment-là, elle s’exécute dès qu’HeyGM s’ouvre.`;
       case "ja":
-        return `その時刻に ${where} の Infinitary が閉じていた場合は、Infinitary が開いたときに1回実行します。`;
+        return `その時刻に ${where} の HeyGM が閉じていた場合は、HeyGM が開いたときに1回実行します。`;
       case "ko":
-        return `그 시간에 ${where}에서 Infinitary가 닫혀 있으면, Infinitary가 열릴 때 한 번 실행해요.`;
+        return `그 시간에 ${where}에서 HeyGM가 닫혀 있으면, HeyGM가 열릴 때 한 번 실행해요.`;
       case "pl":
-        return `Jeśli o tej godzinie aplikacja Infinitary na komputerze ${where} jest zamknięta, automatyzacja uruchomi się, gdy tylko Infinitary się otworzy.`;
+        return `Jeśli o tej godzinie aplikacja HeyGM na komputerze ${where} jest zamknięta, automatyzacja uruchomi się, gdy tylko HeyGM się otworzy.`;
       case "pt-BR":
-        return `Se o Infinitary estiver fechado em ${where} nesse horário, ela roda assim que o Infinitary abrir.`;
+        return `Se o HeyGM estiver fechado em ${where} nesse horário, ela roda assim que o HeyGM abrir.`;
       case "ru":
-        return `Если в это время приложение Infinitary на компьютере ${where} закрыто, запуск произойдёт, как только оно откроется.`;
+        return `Если в это время приложение HeyGM на компьютере ${where} закрыто, запуск произойдёт, как только оно откроется.`;
       case "vi":
-        return `Nếu Infinitary trên ${where} đang đóng vào lúc đó, tự động hóa sẽ chạy ngay khi Infinitary mở lại.`;
+        return `Nếu HeyGM trên ${where} đang đóng vào lúc đó, tự động hóa sẽ chạy ngay khi HeyGM mở lại.`;
       case "zh-Hans":
-        return `如果当时 ${where} 上的 Infinitary 已关闭，它会在 Infinitary 打开后运行一次。`;
+        return `如果当时 ${where} 上的 HeyGM 已关闭，它会在 HeyGM 打开后运行一次。`;
       case "zh-Hant":
-        return `如果當時 ${where} 上的 Infinitary 已關閉，它會在 Infinitary 開啟後執行一次。`;
+        return `如果當時 ${where} 上的 HeyGM 已關閉，它會在 HeyGM 開啟後執行一次。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öñ ${where} áţ ţĥáţ ţîɱé, îţ ŕûñš öñçé Îñƒîñîţáŕý öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ ĤéýĜṀ îš çļöšéð öñ ${where} áţ ţĥáţ ţîɱé, îţ ŕûñš öñçé ĤéýĜṀ öþéñš. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed on ‬${where}‮ at that time, it runs once Infinitary opens.‬`;
+        return `‮If HeyGM is closed on ‬${where}‮ at that time, it runs once HeyGM opens.‬`;
     }
-    return `If Infinitary is closed on ${where} at that time, it runs once Infinitary opens.`;
+    return `If HeyGM is closed on ${where} at that time, it runs once HeyGM opens.`;
   }
   function settingsAutomationMissedRepeats() {
     switch (currentLanguage()) {
       case "ar":
-        return `إذا كان Infinitary مغلقًا أو كان الحاسوب نائمًا، تُنفَّذ عمليات التشغيل الفائتة مرة واحدة عند عودته، مع عددها.`;
+        return `إذا كان HeyGM مغلقًا أو كان الحاسوب نائمًا، تُنفَّذ عمليات التشغيل الفائتة مرة واحدة عند عودته، مع عددها.`;
       case "cs":
-        return `Pokud je aplikace Infinitary zavřená nebo počítač spí, zmeškané běhy proběhnou jednou, až bude zpět, i s údajem, kolik jich bylo.`;
+        return `Pokud je aplikace HeyGM zavřená nebo počítač spí, zmeškané běhy proběhnou jednou, až bude zpět, i s údajem, kolik jich bylo.`;
       case "de":
-        return `Wenn Infinitary geschlossen ist oder der Computer schläft, werden die verpassten Läufe einmal nachgeholt, sobald er zurück ist, mit der Angabe, wie viele es waren.`;
+        return `Wenn HeyGM geschlossen ist oder der Computer schläft, werden die verpassten Läufe einmal nachgeholt, sobald er zurück ist, mit der Angabe, wie viele es waren.`;
       case "es":
-        return `Si Infinitary está cerrado o la computadora está en reposo, las ejecuciones perdidas se hacen una sola vez cuando vuelve, indicando cuántas se perdieron.`;
+        return `Si HeyGM está cerrado o la computadora está en reposo, las ejecuciones perdidas se hacen una sola vez cuando vuelve, indicando cuántas se perdieron.`;
       case "fr":
-        return `Si Infinitary est fermé ou si l’ordinateur est en veille, les exécutions manquées ont lieu une seule fois à son retour, avec leur nombre.`;
+        return `Si HeyGM est fermé ou si l’ordinateur est en veille, les exécutions manquées ont lieu une seule fois à son retour, avec leur nombre.`;
       case "ja":
-        return `Infinitary が閉じているかコンピューターがスリープ中の場合、逃した実行は復帰時に、逃した回数を添えてまとめて1回行われます。`;
+        return `HeyGM が閉じているかコンピューターがスリープ中の場合、逃した実行は復帰時に、逃した回数を添えてまとめて1回行われます。`;
       case "ko":
-        return `Infinitary가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 놓친 실행은 돌아왔을 때 몇 번 놓쳤는지와 함께 한 번 실행해요.`;
+        return `HeyGM가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 놓친 실행은 돌아왔을 때 몇 번 놓쳤는지와 함께 한 번 실행해요.`;
       case "pl":
-        return `Jeśli aplikacja Infinitary jest zamknięta lub komputer jest uśpiony, pominięte uruchomienia odbędą się raz po wznowieniu pracy, z informacją, ile ich pominięto.`;
+        return `Jeśli aplikacja HeyGM jest zamknięta lub komputer jest uśpiony, pominięte uruchomienia odbędą się raz po wznowieniu pracy, z informacją, ile ich pominięto.`;
       case "pt-BR":
-        return `Se o Infinitary estiver fechado ou o computador estiver em repouso, as execuções perdidas acontecem uma vez quando ele voltar, informando quantas foram perdidas.`;
+        return `Se o HeyGM estiver fechado ou o computador estiver em repouso, as execuções perdidas acontecem uma vez quando ele voltar, informando quantas foram perdidas.`;
       case "ru":
-        return `Если приложение Infinitary закрыто или компьютер спит, вместо пропущенных запусков, когда работа возобновится, будет один запуск с указанием, сколько их пропущено.`;
+        return `Если приложение HeyGM закрыто или компьютер спит, вместо пропущенных запусков, когда работа возобновится, будет один запуск с указанием, сколько их пропущено.`;
       case "vi":
-        return `Nếu Infinitary đóng hoặc máy tính đang ngủ, các lần chạy bị lỡ sẽ chạy bù một lần khi hoạt động lại, kèm theo số lần bị lỡ.`;
+        return `Nếu HeyGM đóng hoặc máy tính đang ngủ, các lần chạy bị lỡ sẽ chạy bù một lần khi hoạt động lại, kèm theo số lần bị lỡ.`;
       case "zh-Hans":
-        return `如果 Infinitary 已关闭或电脑处于睡眠状态，错过的运行会在它恢复后合并运行一次，并注明错过了几次。`;
+        return `如果 HeyGM 已关闭或电脑处于睡眠状态，错过的运行会在它恢复后合并运行一次，并注明错过了几次。`;
       case "zh-Hant":
-        return `如果 Infinitary 已關閉或電腦正在睡眠，錯過的執行會在它恢復後合併執行一次，並註明錯過了幾次。`;
+        return `如果 HeyGM 已關閉或電腦正在睡眠，錯過的執行會在它恢復後合併執行一次，並註明錯過了幾次。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ţĥé ŕûñš îţ ɱîššéð ĥáþþéñ öñçé ŵĥéñ îţ ŕéţûŕñš, ŵîţĥ ĥöŵ ɱáñý îţ ɱîššéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ ĤéýĜṀ îš çļöšéð öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ţĥé ŕûñš îţ ɱîššéð ĥáþþéñ öñçé ŵĥéñ îţ ŕéţûŕñš, ŵîţĥ ĥöŵ ɱáñý îţ ɱîššéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.‬`;
+        return `‮If HeyGM is closed or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.‬`;
     }
-    return `If Infinitary is closed or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.`;
+    return `If HeyGM is closed or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.`;
   }
   function settingsAutomationMissedRepeatsThere(input) {
     const where = input.where;
     switch (currentLanguage()) {
       case "ar":
-        return `إذا كان Infinitary مغلقًا على ${where} أو كان الحاسوب نائمًا، تُنفَّذ عمليات التشغيل الفائتة مرة واحدة عند عودته، مع عددها.`;
+        return `إذا كان HeyGM مغلقًا على ${where} أو كان الحاسوب نائمًا، تُنفَّذ عمليات التشغيل الفائتة مرة واحدة عند عودته، مع عددها.`;
       case "cs":
-        return `Pokud je aplikace Infinitary na počítači ${where} zavřená nebo počítač spí, zmeškané běhy proběhnou jednou, až bude zpět, i s údajem, kolik jich bylo.`;
+        return `Pokud je aplikace HeyGM na počítači ${where} zavřená nebo počítač spí, zmeškané běhy proběhnou jednou, až bude zpět, i s údajem, kolik jich bylo.`;
       case "de":
-        return `Wenn Infinitary auf ${where} geschlossen ist oder der Computer schläft, werden die verpassten Läufe einmal nachgeholt, sobald er zurück ist, mit der Angabe, wie viele es waren.`;
+        return `Wenn HeyGM auf ${where} geschlossen ist oder der Computer schläft, werden die verpassten Läufe einmal nachgeholt, sobald er zurück ist, mit der Angabe, wie viele es waren.`;
       case "es":
-        return `Si Infinitary está cerrado en ${where} o la computadora está en reposo, las ejecuciones perdidas se hacen una sola vez cuando vuelve, indicando cuántas se perdieron.`;
+        return `Si HeyGM está cerrado en ${where} o la computadora está en reposo, las ejecuciones perdidas se hacen una sola vez cuando vuelve, indicando cuántas se perdieron.`;
       case "fr":
-        return `Si Infinitary est fermé sur ${where} ou si l’ordinateur est en veille, les exécutions manquées ont lieu une seule fois à son retour, avec leur nombre.`;
+        return `Si HeyGM est fermé sur ${where} ou si l’ordinateur est en veille, les exécutions manquées ont lieu une seule fois à son retour, avec leur nombre.`;
       case "ja":
-        return `${where} の Infinitary が閉じているかコンピューターがスリープ中の場合、逃した実行は復帰時に、逃した回数を添えてまとめて1回行われます。`;
+        return `${where} の HeyGM が閉じているかコンピューターがスリープ中の場合、逃した実行は復帰時に、逃した回数を添えてまとめて1回行われます。`;
       case "ko":
-        return `${where}에서 Infinitary가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 놓친 실행은 돌아왔을 때 몇 번 놓쳤는지와 함께 한 번 실행해요.`;
+        return `${where}에서 HeyGM가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 놓친 실행은 돌아왔을 때 몇 번 놓쳤는지와 함께 한 번 실행해요.`;
       case "pl":
-        return `Jeśli aplikacja Infinitary na komputerze ${where} jest zamknięta lub komputer jest uśpiony, pominięte uruchomienia odbędą się raz po wznowieniu pracy, z informacją, ile ich pominięto.`;
+        return `Jeśli aplikacja HeyGM na komputerze ${where} jest zamknięta lub komputer jest uśpiony, pominięte uruchomienia odbędą się raz po wznowieniu pracy, z informacją, ile ich pominięto.`;
       case "pt-BR":
-        return `Se o Infinitary estiver fechado em ${where} ou o computador estiver em repouso, as execuções perdidas acontecem uma vez quando ele voltar, informando quantas foram perdidas.`;
+        return `Se o HeyGM estiver fechado em ${where} ou o computador estiver em repouso, as execuções perdidas acontecem uma vez quando ele voltar, informando quantas foram perdidas.`;
       case "ru":
-        return `Если приложение Infinitary на компьютере ${where} закрыто или компьютер спит, вместо пропущенных запусков, когда работа возобновится, будет один запуск с указанием, сколько их пропущено.`;
+        return `Если приложение HeyGM на компьютере ${where} закрыто или компьютер спит, вместо пропущенных запусков, когда работа возобновится, будет один запуск с указанием, сколько их пропущено.`;
       case "vi":
-        return `Nếu Infinitary trên ${where} đóng hoặc máy tính đang ngủ, các lần chạy bị lỡ sẽ chạy bù một lần khi hoạt động lại, kèm theo số lần bị lỡ.`;
+        return `Nếu HeyGM trên ${where} đóng hoặc máy tính đang ngủ, các lần chạy bị lỡ sẽ chạy bù một lần khi hoạt động lại, kèm theo số lần bị lỡ.`;
       case "zh-Hans":
-        return `如果 ${where} 上的 Infinitary 已关闭或电脑处于睡眠状态，错过的运行会在它恢复后合并运行一次，并注明错过了几次。`;
+        return `如果 ${where} 上的 HeyGM 已关闭或电脑处于睡眠状态，错过的运行会在它恢复后合并运行一次，并注明错过了几次。`;
       case "zh-Hant":
-        return `如果 ${where} 上的 Infinitary 已關閉或電腦正在睡眠，錯過的執行會在它恢復後合併執行一次，並註明錯過了幾次。`;
+        return `如果 ${where} 上的 HeyGM 已關閉或電腦正在睡眠，錯過的執行會在它恢復後合併執行一次，並註明錯過了幾次。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öñ ${where} öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ţĥé ŕûñš îţ ɱîššéð ĥáþþéñ öñçé ŵĥéñ îţ ŕéţûŕñš, ŵîţĥ ĥöŵ ɱáñý îţ ɱîššéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ ĤéýĜṀ îš çļöšéð öñ ${where} öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ţĥé ŕûñš îţ ɱîššéð ĥáþþéñ öñçé ŵĥéñ îţ ŕéţûŕñš, ŵîţĥ ĥöŵ ɱáñý îţ ɱîššéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed on ‬${where}‮ or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.‬`;
+        return `‮If HeyGM is closed on ‬${where}‮ or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.‬`;
     }
-    return `If Infinitary is closed on ${where} or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.`;
+    return `If HeyGM is closed on ${where} or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.`;
   }
   function settingsAutomationMissedTime() {
     switch (currentLanguage()) {
@@ -12033,130 +12033,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         switch (pluralCategory(input.count)) {
           case "zero":
-            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل ${count} دقيقة.`;
+            return `في كل مرة تصل فيها أحداث جديدة. يتحقق HeyGM كل ${count} دقيقة.`;
           case "one":
-            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل دقيقة.`;
+            return `في كل مرة تصل فيها أحداث جديدة. يتحقق HeyGM كل دقيقة.`;
           case "two":
-            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل ${count} دقيقتين.`;
+            return `في كل مرة تصل فيها أحداث جديدة. يتحقق HeyGM كل ${count} دقيقتين.`;
           case "few":
-            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل ${count} دقائق.`;
+            return `في كل مرة تصل فيها أحداث جديدة. يتحقق HeyGM كل ${count} دقائق.`;
           case "many":
-            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل ${count} دقيقة.`;
+            return `في كل مرة تصل فيها أحداث جديدة. يتحقق HeyGM كل ${count} دقيقة.`;
           default:
-            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل ${count} دقيقة.`;
+            return `في كل مرة تصل فيها أحداث جديدة. يتحقق HeyGM كل ${count} دقيقة.`;
         }
       case "cs":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Pokaždé, když dorazí nové události. Aplikace Infinitary kontroluje každou minutu.`;
+            return `Pokaždé, když dorazí nové události. Aplikace HeyGM kontroluje každou minutu.`;
           case "few":
-            return `Pokaždé, když dorazí nové události. Aplikace Infinitary kontroluje každé ${count} minuty.`;
+            return `Pokaždé, když dorazí nové události. Aplikace HeyGM kontroluje každé ${count} minuty.`;
           case "many":
-            return `Pokaždé, když dorazí nové události. Aplikace Infinitary kontroluje každých ${count} minuty.`;
+            return `Pokaždé, když dorazí nové události. Aplikace HeyGM kontroluje každých ${count} minuty.`;
           default:
-            return `Pokaždé, když dorazí nové události. Aplikace Infinitary kontroluje každých ${count} minut.`;
+            return `Pokaždé, když dorazí nové události. Aplikace HeyGM kontroluje každých ${count} minut.`;
         }
       case "de":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Jedes Mal, wenn neue Ereignisse eintreffen. Infinitary schaut jede Minute nach.`;
+            return `Jedes Mal, wenn neue Ereignisse eintreffen. HeyGM schaut jede Minute nach.`;
           default:
-            return `Jedes Mal, wenn neue Ereignisse eintreffen. Infinitary schaut alle ${count} Minuten nach.`;
+            return `Jedes Mal, wenn neue Ereignisse eintreffen. HeyGM schaut alle ${count} Minuten nach.`;
         }
       case "es":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Cada vez que llegan eventos nuevos. Infinitary revisa cada minuto.`;
+            return `Cada vez que llegan eventos nuevos. HeyGM revisa cada minuto.`;
           case "many":
-            return `Cada vez que llegan eventos nuevos. Infinitary revisa cada ${count} de minutos.`;
+            return `Cada vez que llegan eventos nuevos. HeyGM revisa cada ${count} de minutos.`;
           default:
-            return `Cada vez que llegan eventos nuevos. Infinitary revisa cada ${count} minutos.`;
+            return `Cada vez que llegan eventos nuevos. HeyGM revisa cada ${count} minutos.`;
         }
       case "fr":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Chaque fois que de nouveaux événements arrivent. Infinitary vérifie chaque minute.`;
+            return `Chaque fois que de nouveaux événements arrivent. HeyGM vérifie chaque minute.`;
           case "many":
-            return `Chaque fois que de nouveaux événements arrivent. Infinitary vérifie toutes les ${count} minutes.`;
+            return `Chaque fois que de nouveaux événements arrivent. HeyGM vérifie toutes les ${count} minutes.`;
           default:
-            return `Chaque fois que de nouveaux événements arrivent. Infinitary vérifie toutes les ${count} minutes.`;
+            return `Chaque fois que de nouveaux événements arrivent. HeyGM vérifie toutes les ${count} minutes.`;
         }
       case "ja":
         switch (pluralCategory(input.count)) {
           default:
-            return `新しいイベントが届くたびに実行します。Infinitary は${count}分ごとに確認します。`;
+            return `新しいイベントが届くたびに実行します。HeyGM は${count}分ごとに確認します。`;
         }
       case "ko":
         switch (pluralCategory(input.count)) {
           default:
-            return `새 이벤트가 올 때마다. Infinitary는 ${count}분마다 확인해요.`;
+            return `새 이벤트가 올 때마다. HeyGM는 ${count}분마다 확인해요.`;
         }
       case "pl":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Za każdym razem, gdy nadejdą nowe zdarzenia. Infinitary sprawdza co minutę.`;
+            return `Za każdym razem, gdy nadejdą nowe zdarzenia. HeyGM sprawdza co minutę.`;
           case "few":
-            return `Za każdym razem, gdy nadejdą nowe zdarzenia. Infinitary sprawdza co ${count} minuty.`;
+            return `Za każdym razem, gdy nadejdą nowe zdarzenia. HeyGM sprawdza co ${count} minuty.`;
           case "many":
-            return `Za każdym razem, gdy nadejdą nowe zdarzenia. Infinitary sprawdza co ${count} minut.`;
+            return `Za każdym razem, gdy nadejdą nowe zdarzenia. HeyGM sprawdza co ${count} minut.`;
           default:
-            return `Za każdym razem, gdy nadejdą nowe zdarzenia. Infinitary sprawdza co ${count} minuty.`;
+            return `Za każdym razem, gdy nadejdą nowe zdarzenia. HeyGM sprawdza co ${count} minuty.`;
         }
       case "pt-BR":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Sempre que chegam novos eventos. O Infinitary verifica a cada minuto.`;
+            return `Sempre que chegam novos eventos. O HeyGM verifica a cada minuto.`;
           case "many":
-            return `Sempre que chegam novos eventos. O Infinitary verifica a cada ${count} minutos.`;
+            return `Sempre que chegam novos eventos. O HeyGM verifica a cada ${count} minutos.`;
           default:
-            return `Sempre que chegam novos eventos. O Infinitary verifica a cada ${count} minutos.`;
+            return `Sempre que chegam novos eventos. O HeyGM verifica a cada ${count} minutos.`;
         }
       case "ru":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Каждый раз, когда приходят новые события. Infinitary проверяет их раз в ${count} минуту.`;
+            return `Каждый раз, когда приходят новые события. HeyGM проверяет их раз в ${count} минуту.`;
           case "few":
-            return `Каждый раз, когда приходят новые события. Infinitary проверяет их раз в ${count} минуты.`;
+            return `Каждый раз, когда приходят новые события. HeyGM проверяет их раз в ${count} минуты.`;
           case "many":
-            return `Каждый раз, когда приходят новые события. Infinitary проверяет их раз в ${count} минут.`;
+            return `Каждый раз, когда приходят новые события. HeyGM проверяет их раз в ${count} минут.`;
           default:
-            return `Каждый раз, когда приходят новые события. Infinitary проверяет их раз в ${count} минуты.`;
+            return `Каждый раз, когда приходят новые события. HeyGM проверяет их раз в ${count} минуты.`;
         }
       case "vi":
         switch (pluralCategory(input.count)) {
           default:
-            return `Mỗi khi có sự kiện mới đến. Infinitary kiểm tra mỗi ${count} phút.`;
+            return `Mỗi khi có sự kiện mới đến. HeyGM kiểm tra mỗi ${count} phút.`;
         }
       case "zh-Hans":
         switch (pluralCategory(input.count)) {
           default:
-            return `每次有新事件到达时。Infinitary 每 ${count} 分钟查看一次。`;
+            return `每次有新事件到达时。HeyGM 每 ${count} 分钟查看一次。`;
         }
       case "zh-Hant":
         switch (pluralCategory(input.count)) {
           default:
-            return `每次有新事件到達時。Infinitary 每 ${count} 分鐘查看一次。`;
+            return `每次有新事件到達時。HeyGM 每 ${count} 分鐘查看一次。`;
         }
       case "en-XA":
         switch (pluralCategory(input.count, "en")) {
           case "one":
-            return `[Éáçĥ ţîɱé ñéŵ éṽéñţš áŕŕîṽé. Îñƒîñîţáŕý ļööķš éṽéŕý ɱîñûţé. ~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Éáçĥ ţîɱé ñéŵ éṽéñţš áŕŕîṽé. ĤéýĜṀ ļööķš éṽéŕý ɱîñûţé. ~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Éáçĥ ţîɱé ñéŵ éṽéñţš áŕŕîṽé. Îñƒîñîţáŕý ļööķš éṽéŕý ${count} ɱîñûţéš. ~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Éáçĥ ţîɱé ñéŵ éṽéñţš áŕŕîṽé. ĤéýĜṀ ļööķš éṽéŕý ${count} ɱîñûţéš. ~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input.count, "en")) {
           case "one":
-            return `‮Each time new events arrive. Infinitary looks every minute.‬`;
+            return `‮Each time new events arrive. HeyGM looks every minute.‬`;
           default:
-            return `‮Each time new events arrive. Infinitary looks every ‬${count}‮ minutes.‬`;
+            return `‮Each time new events arrive. HeyGM looks every ‬${count}‮ minutes.‬`;
         }
     }
     switch (pluralCategory(input.count)) {
       case "one":
-        return `Each time new events arrive. Infinitary looks every minute.`;
+        return `Each time new events arrive. HeyGM looks every minute.`;
       default:
-        return `Each time new events arrive. Infinitary looks every ${count} minutes.`;
+        return `Each time new events arrive. HeyGM looks every ${count} minutes.`;
     }
   }
   function settingsAutomationSat() {
@@ -12689,73 +12689,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationZoneNote() {
     switch (currentLanguage()) {
       case "ar":
-        return `تعمل في هذا الوقت حسب المنطقة الزمنية التي تختارها، أينما كان هذا الحاسوب. تعمل الأتمتة فقط ما دام Infinitary مفتوحًا والحاسوب مستيقظًا؛ وأي تشغيل يفوت في أثناء ذلك يُنفَّذ مرة واحدة عند عودته.`;
+        return `تعمل في هذا الوقت حسب المنطقة الزمنية التي تختارها، أينما كان هذا الحاسوب. تعمل الأتمتة فقط ما دام HeyGM مفتوحًا والحاسوب مستيقظًا؛ وأي تشغيل يفوت في أثناء ذلك يُنفَّذ مرة واحدة عند عودته.`;
       case "cs":
-        return `Běží v tento čas ve vybraném pásmu, ať je tento počítač kdekoli. Automatizace běží jen tehdy, když je aplikace Infinitary otevřená a počítač nespí; běh zmeškaný mezitím proběhne jednou, až bude zpět.`;
+        return `Běží v tento čas ve vybraném pásmu, ať je tento počítač kdekoli. Automatizace běží jen tehdy, když je aplikace HeyGM otevřená a počítač nespí; běh zmeškaný mezitím proběhne jednou, až bude zpět.`;
       case "de":
-        return `Läuft zu dieser Uhrzeit in der gewählten Zeitzone, wo auch immer dieser Computer ist. Die Automatisierung läuft nur, solange Infinitary geöffnet und der Computer wach ist; ein in der Zwischenzeit verpasster Lauf wird einmal nachgeholt, sobald er zurück ist.`;
+        return `Läuft zu dieser Uhrzeit in der gewählten Zeitzone, wo auch immer dieser Computer ist. Die Automatisierung läuft nur, solange HeyGM geöffnet und der Computer wach ist; ein in der Zwischenzeit verpasster Lauf wird einmal nachgeholt, sobald er zurück ist.`;
       case "es":
-        return `Se ejecuta a esta hora en la zona que elijas, esté donde esté esta computadora. La automatización se ejecuta solo mientras Infinitary está abierto y la computadora está activa; una ejecución perdida mientras tanto se hace una sola vez cuando vuelve.`;
+        return `Se ejecuta a esta hora en la zona que elijas, esté donde esté esta computadora. La automatización se ejecuta solo mientras HeyGM está abierto y la computadora está activa; una ejecución perdida mientras tanto se hace una sola vez cuando vuelve.`;
       case "fr":
-        return `S’exécute à cette heure dans le fuseau que vous choisissez, où que se trouve cet ordinateur. L’automatisation s’exécute seulement quand Infinitary est ouvert et que l’ordinateur est éveillé ; une exécution manquée entre-temps a lieu une seule fois à son retour.`;
+        return `S’exécute à cette heure dans le fuseau que vous choisissez, où que se trouve cet ordinateur. L’automatisation s’exécute seulement quand HeyGM est ouvert et que l’ordinateur est éveillé ; une exécution manquée entre-temps a lieu une seule fois à son retour.`;
       case "ja":
-        return `このコンピューターがどこにあっても、選んだタイムゾーンのこの時刻に実行します。自動化は Infinitary が開いていてコンピューターがスリープしていない間だけ実行されます。その間に逃した実行は、復帰時に1回行われます。`;
+        return `このコンピューターがどこにあっても、選んだタイムゾーンのこの時刻に実行します。自動化は HeyGM が開いていてコンピューターがスリープしていない間だけ実行されます。その間に逃した実行は、復帰時に1回行われます。`;
       case "ko":
-        return `이 컴퓨터가 어디에 있든 고른 시간대의 이 시각에 실행돼요. 자동화는 Infinitary가 열려 있고 컴퓨터가 깨어 있을 때만 실행돼요. 그동안 놓친 실행은 돌아왔을 때 한 번 실행해요.`;
+        return `이 컴퓨터가 어디에 있든 고른 시간대의 이 시각에 실행돼요. 자동화는 HeyGM가 열려 있고 컴퓨터가 깨어 있을 때만 실행돼요. 그동안 놓친 실행은 돌아왔을 때 한 번 실행해요.`;
       case "pl":
-        return `Uruchamia się o tej godzinie w wybranej strefie, gdziekolwiek jest ten komputer. Automatyzacja działa tylko wtedy, gdy aplikacja Infinitary jest otwarta, a komputer nie jest uśpiony; uruchomienie pominięte w tym czasie odbędzie się raz po wznowieniu pracy.`;
+        return `Uruchamia się o tej godzinie w wybranej strefie, gdziekolwiek jest ten komputer. Automatyzacja działa tylko wtedy, gdy aplikacja HeyGM jest otwarta, a komputer nie jest uśpiony; uruchomienie pominięte w tym czasie odbędzie się raz po wznowieniu pracy.`;
       case "pt-BR":
-        return `Roda neste horário no fuso que você escolher, onde quer que este computador esteja. A automação só roda enquanto o Infinitary estiver aberto e o computador estiver ativo; uma execução perdida nesse meio-tempo acontece uma vez quando ele voltar.`;
+        return `Roda neste horário no fuso que você escolher, onde quer que este computador esteja. A automação só roda enquanto o HeyGM estiver aberto e o computador estiver ativo; uma execução perdida nesse meio-tempo acontece uma vez quando ele voltar.`;
       case "ru":
-        return `Запускается в это время в выбранном часовом поясе, где бы ни был этот компьютер. Автоматизация работает, только пока приложение Infinitary открыто и компьютер не спит; пропущенный за это время запуск выполнится один раз, когда работа возобновится.`;
+        return `Запускается в это время в выбранном часовом поясе, где бы ни был этот компьютер. Автоматизация работает, только пока приложение HeyGM открыто и компьютер не спит; пропущенный за это время запуск выполнится один раз, когда работа возобновится.`;
       case "vi":
-        return `Chạy vào giờ này theo múi giờ bạn chọn, bất kể máy tính này đang ở đâu. Tự động hóa chỉ chạy khi Infinitary đang mở và máy tính đang thức; lần chạy bị lỡ trong lúc đó sẽ chạy bù một lần khi hoạt động lại.`;
+        return `Chạy vào giờ này theo múi giờ bạn chọn, bất kể máy tính này đang ở đâu. Tự động hóa chỉ chạy khi HeyGM đang mở và máy tính đang thức; lần chạy bị lỡ trong lúc đó sẽ chạy bù một lần khi hoạt động lại.`;
       case "zh-Hans":
-        return `按你选择的时区在这个时间运行，无论这台电脑身在何处。自动化仅在 Infinitary 打开且电脑未睡眠时运行；期间错过的运行会在它恢复后运行一次。`;
+        return `按你选择的时区在这个时间运行，无论这台电脑身在何处。自动化仅在 HeyGM 打开且电脑未睡眠时运行；期间错过的运行会在它恢复后运行一次。`;
       case "zh-Hant":
-        return `依你選擇的時區在這個時間執行，不論這台電腦在哪裡。自動化只在 Infinitary 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
+        return `依你選擇的時區在這個時間執行，不論這台電腦在哪裡。自動化只在 HeyGM 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
       case "en-XA":
-        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ, ŵĥéŕéṽéŕ ţĥîš çöɱþûţéŕ îš. Åûţöɱáţîöñ ŕûñš öñļý ŵĥîļé Îñƒîñîţáŕý îš öþéñ áñð ţĥé çöɱþûţéŕ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ, ŵĥéŕéṽéŕ ţĥîš çöɱþûţéŕ îš. Åûţöɱáţîöñ ŕûñš öñļý ŵĥîļé ĤéýĜṀ îš öþéñ áñð ţĥé çöɱþûţéŕ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs at this time in the zone you pick, wherever this computer is. Automation runs only while Infinitary is open and the computer is awake; a run missed meanwhile happens once when it returns.‬`;
+        return `‮Runs at this time in the zone you pick, wherever this computer is. Automation runs only while HeyGM is open and the computer is awake; a run missed meanwhile happens once when it returns.‬`;
     }
-    return `Runs at this time in the zone you pick, wherever this computer is. Automation runs only while Infinitary is open and the computer is awake; a run missed meanwhile happens once when it returns.`;
+    return `Runs at this time in the zone you pick, wherever this computer is. Automation runs only while HeyGM is open and the computer is awake; a run missed meanwhile happens once when it returns.`;
   }
   function settingsAutomationZoneNoteThere(input) {
     const where = input.where;
     switch (currentLanguage()) {
       case "ar":
-        return `تعمل في هذا الوقت حسب المنطقة الزمنية التي تختارها. تعمل الأتمتة على ${where}، فقط ما دام Infinitary مفتوحًا هناك والحاسوب مستيقظًا؛ وأي تشغيل يفوت في أثناء ذلك يُنفَّذ مرة واحدة عند عودته.`;
+        return `تعمل في هذا الوقت حسب المنطقة الزمنية التي تختارها. تعمل الأتمتة على ${where}، فقط ما دام HeyGM مفتوحًا هناك والحاسوب مستيقظًا؛ وأي تشغيل يفوت في أثناء ذلك يُنفَّذ مرة واحدة عند عودته.`;
       case "cs":
-        return `Běží v tento čas ve vybraném pásmu. Automatizace běží na počítači ${where}, jen když je tam aplikace Infinitary otevřená a počítač nespí; běh zmeškaný mezitím proběhne jednou, až bude zpět.`;
+        return `Běží v tento čas ve vybraném pásmu. Automatizace běží na počítači ${where}, jen když je tam aplikace HeyGM otevřená a počítač nespí; běh zmeškaný mezitím proběhne jednou, až bude zpět.`;
       case "de":
-        return `Läuft zu dieser Uhrzeit in der gewählten Zeitzone. Die Automatisierung läuft auf ${where}, nur solange Infinitary dort geöffnet und der Computer wach ist; ein in der Zwischenzeit verpasster Lauf wird einmal nachgeholt, sobald er zurück ist.`;
+        return `Läuft zu dieser Uhrzeit in der gewählten Zeitzone. Die Automatisierung läuft auf ${where}, nur solange HeyGM dort geöffnet und der Computer wach ist; ein in der Zwischenzeit verpasster Lauf wird einmal nachgeholt, sobald er zurück ist.`;
       case "es":
-        return `Se ejecuta a esta hora en la zona que elijas. La automatización se ejecuta en ${where}, solo mientras Infinitary está abierto allí y la computadora está activa; una ejecución perdida mientras tanto se hace una sola vez cuando vuelve.`;
+        return `Se ejecuta a esta hora en la zona que elijas. La automatización se ejecuta en ${where}, solo mientras HeyGM está abierto allí y la computadora está activa; una ejecución perdida mientras tanto se hace una sola vez cuando vuelve.`;
       case "fr":
-        return `S’exécute à cette heure dans le fuseau que vous choisissez. L’automatisation s’exécute sur ${where}, seulement quand Infinitary y est ouvert et que l’ordinateur est éveillé ; une exécution manquée entre-temps a lieu une seule fois à son retour.`;
+        return `S’exécute à cette heure dans le fuseau que vous choisissez. L’automatisation s’exécute sur ${where}, seulement quand HeyGM y est ouvert et que l’ordinateur est éveillé ; une exécution manquée entre-temps a lieu une seule fois à son retour.`;
       case "ja":
-        return `選んだタイムゾーンのこの時刻に実行します。自動化は ${where} で、そこで Infinitary が開いていてスリープしていない間だけ実行されます。その間に逃した実行は、復帰時に1回行われます。`;
+        return `選んだタイムゾーンのこの時刻に実行します。自動化は ${where} で、そこで HeyGM が開いていてスリープしていない間だけ実行されます。その間に逃した実行は、復帰時に1回行われます。`;
       case "ko":
-        return `고른 시간대의 이 시각에 실행돼요. 자동화는 ${where}에서 실행되며, 그곳에서 Infinitary가 열려 있고 컴퓨터가 깨어 있을 때만 실행돼요. 그동안 놓친 실행은 돌아왔을 때 한 번 실행해요.`;
+        return `고른 시간대의 이 시각에 실행돼요. 자동화는 ${where}에서 실행되며, 그곳에서 HeyGM가 열려 있고 컴퓨터가 깨어 있을 때만 실행돼요. 그동안 놓친 실행은 돌아왔을 때 한 번 실행해요.`;
       case "pl":
-        return `Uruchamia się o tej godzinie w wybranej strefie. Automatyzacja działa na komputerze ${where}, tylko wtedy, gdy aplikacja Infinitary jest tam otwarta, a komputer nie jest uśpiony; uruchomienie pominięte w tym czasie odbędzie się raz po wznowieniu pracy.`;
+        return `Uruchamia się o tej godzinie w wybranej strefie. Automatyzacja działa na komputerze ${where}, tylko wtedy, gdy aplikacja HeyGM jest tam otwarta, a komputer nie jest uśpiony; uruchomienie pominięte w tym czasie odbędzie się raz po wznowieniu pracy.`;
       case "pt-BR":
-        return `Roda neste horário no fuso que você escolher. A automação roda em ${where}, só enquanto o Infinitary estiver aberto lá e o computador estiver ativo; uma execução perdida nesse meio-tempo acontece uma vez quando ele voltar.`;
+        return `Roda neste horário no fuso que você escolher. A automação roda em ${where}, só enquanto o HeyGM estiver aberto lá e o computador estiver ativo; uma execução perdida nesse meio-tempo acontece uma vez quando ele voltar.`;
       case "ru":
-        return `Запускается в это время в выбранном часовом поясе. Автоматизация работает на компьютере ${where}, только пока там открыто приложение Infinitary и компьютер не спит; пропущенный за это время запуск выполнится один раз, когда работа возобновится.`;
+        return `Запускается в это время в выбранном часовом поясе. Автоматизация работает на компьютере ${where}, только пока там открыто приложение HeyGM и компьютер не спит; пропущенный за это время запуск выполнится один раз, когда работа возобновится.`;
       case "vi":
-        return `Chạy vào giờ này theo múi giờ bạn chọn. Tự động hóa chạy trên ${where}, chỉ khi Infinitary đang mở ở đó và máy đang thức; lần chạy bị lỡ trong lúc đó sẽ chạy bù một lần khi hoạt động lại.`;
+        return `Chạy vào giờ này theo múi giờ bạn chọn. Tự động hóa chạy trên ${where}, chỉ khi HeyGM đang mở ở đó và máy đang thức; lần chạy bị lỡ trong lúc đó sẽ chạy bù một lần khi hoạt động lại.`;
       case "zh-Hans":
-        return `按你选择的时区在这个时间运行。自动化在 ${where} 上运行，仅在那里的 Infinitary 打开且电脑未睡眠时运行；期间错过的运行会在它恢复后运行一次。`;
+        return `按你选择的时区在这个时间运行。自动化在 ${where} 上运行，仅在那里的 HeyGM 打开且电脑未睡眠时运行；期间错过的运行会在它恢复后运行一次。`;
       case "zh-Hant":
-        return `依你選擇的時區在這個時間執行。自動化在 ${where} 上執行，只在那裡的 Infinitary 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
+        return `依你選擇的時區在這個時間執行。自動化在 ${where} 上執行，只在那裡的 HeyGM 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
       case "en-XA":
-        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ. Åûţöɱáţîöñ ŕûñš öñ ${where}, öñļý ŵĥîļé Îñƒîñîţáŕý îš öþéñ ţĥéŕé áñð îţ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ. Åûţöɱáţîöñ ŕûñš öñ ${where}, öñļý ŵĥîļé ĤéýĜṀ îš öþéñ ţĥéŕé áñð îţ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs at this time in the zone you pick. Automation runs on ‬${where}‮, only while Infinitary is open there and it is awake; a run missed meanwhile happens once when it returns.‬`;
+        return `‮Runs at this time in the zone you pick. Automation runs on ‬${where}‮, only while HeyGM is open there and it is awake; a run missed meanwhile happens once when it returns.‬`;
     }
-    return `Runs at this time in the zone you pick. Automation runs on ${where}, only while Infinitary is open there and it is awake; a run missed meanwhile happens once when it returns.`;
+    return `Runs at this time in the zone you pick. Automation runs on ${where}, only while HeyGM is open there and it is awake; a run missed meanwhile happens once when it returns.`;
   }
   function settingsDevicesSignInsAsOf(input) {
     const time2 = input.time;
@@ -12869,37 +12869,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const who = input.who;
     switch (currentLanguage()) {
       case "ar":
-        return `لم يذكر ${who} ما هو مسجّل الدخول إليه. قد يحتاج إلى نسخة Infinitary الموجودة على ${home}.`;
+        return `لم يذكر ${who} ما هو مسجّل الدخول إليه. قد يحتاج إلى نسخة HeyGM الموجودة على ${home}.`;
       case "cs":
-        return `${who} neuvedl, k čemu je přihlášen. Možná potřebuje verzi aplikace Infinitary, kterou má ${home}.`;
+        return `${who} neuvedl, k čemu je přihlášen. Možná potřebuje verzi aplikace HeyGM, kterou má ${home}.`;
       case "de":
-        return `${who} hat nicht gesagt, wobei er angemeldet ist. Er braucht vielleicht die Infinitary-Version von ${home}.`;
+        return `${who} hat nicht gesagt, wobei er angemeldet ist. Er braucht vielleicht die HeyGM-Version von ${home}.`;
       case "es":
-        return `${who} no dijo en qué tiene la sesión iniciada. Puede que necesite la versión de Infinitary de ${home}.`;
+        return `${who} no dijo en qué tiene la sesión iniciada. Puede que necesite la versión de HeyGM de ${home}.`;
       case "fr":
-        return `${who} n’a pas indiqué à quoi il est connecté. Il lui faut peut-être la version d’Infinitary de ${home}.`;
+        return `${who} n’a pas indiqué à quoi il est connecté. Il lui faut peut-être la version d’HeyGM de ${home}.`;
       case "ja":
-        return `${who} から、サインイン先の応答がありませんでした。${home} と同じバージョンの Infinitary が必要な可能性があります。`;
+        return `${who} から、サインイン先の応答がありませんでした。${home} と同じバージョンの HeyGM が必要な可能性があります。`;
       case "ko":
-        return `${who}이(가) 어디에 로그인되어 있는지 알려 주지 않았어요. ${home}의 Infinitary 버전이 필요할 수 있어요.`;
+        return `${who}이(가) 어디에 로그인되어 있는지 알려 주지 않았어요. ${home}의 HeyGM 버전이 필요할 수 있어요.`;
       case "pl":
-        return `${who}: brak informacji o tym, gdzie jest zalogowane. Być może potrzebna jest tam ta sama wersja Infinitary, co na komputerze ${home}.`;
+        return `${who}: brak informacji o tym, gdzie jest zalogowane. Być może potrzebna jest tam ta sama wersja HeyGM, co na komputerze ${home}.`;
       case "pt-BR":
-        return `${who} não disse em que está com login. Talvez precise da versão do Infinitary de ${home}.`;
+        return `${who} não disse em que está com login. Talvez precise da versão do HeyGM de ${home}.`;
       case "ru":
-        return `${who} не сообщает, куда выполнен вход. Возможно, ему нужна та же версия Infinitary, что у компьютера старпома (${home}).`;
+        return `${who} не сообщает, куда выполнен вход. Возможно, ему нужна та же версия HeyGM, что у компьютера старпома (${home}).`;
       case "vi":
-        return `${who} không phản hồi thông tin đã đăng nhập. Có thể máy cần phiên bản Infinitary giống ${home}.`;
+        return `${who} không phản hồi thông tin đã đăng nhập. Có thể máy cần phiên bản HeyGM giống ${home}.`;
       case "zh-Hans":
-        return `${who} 没有说明它登录了什么。它可能需要与 ${home} 相同版本的 Infinitary。`;
+        return `${who} 没有说明它登录了什么。它可能需要与 ${home} 相同版本的 HeyGM。`;
       case "zh-Hant":
-        return `${who} 沒有說明它登入了什麼。它可能需要和 ${home} 相同版本的 Infinitary。`;
+        return `${who} 沒有說明它登入了什麼。它可能需要和 ${home} 相同版本的 HeyGM。`;
       case "en-XA":
-        return `[${who} ðîð ñöţ šáý ŵĥáţ îţ îš šîĝñéð îñ ţö. Îţ ɱáý ñééð ${home}'š ṽéŕšîöñ öƒ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${who} ðîð ñöţ šáý ŵĥáţ îţ îš šîĝñéð îñ ţö. Îţ ɱáý ñééð ${home}'š ṽéŕšîöñ öƒ ĤéýĜṀ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${who}‮ did not say what it is signed in to. It may need ‬${home}‮'s version of Infinitary.‬`;
+        return `${who}‮ did not say what it is signed in to. It may need ‬${home}‮'s version of HeyGM.‬`;
     }
-    return `${who} did not say what it is signed in to. It may need ${home}'s version of Infinitary.`;
+    return `${who} did not say what it is signed in to. It may need ${home}'s version of HeyGM.`;
   }
   function settingsGeneralCustomApi() {
     switch (currentLanguage()) {
@@ -14600,37 +14600,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsProjectsBatchNoHost() {
     switch (currentLanguage()) {
       case "ar":
-        return `طلبات السحب المجمّعة غير متاحة هنا: لا يستطيع Infinitary فتح طلب سحب مجمّع ودمجه حيث يُستضاف هذا المشروع.`;
+        return `طلبات السحب المجمّعة غير متاحة هنا: لا يستطيع HeyGM فتح طلب سحب مجمّع ودمجه حيث يُستضاف هذا المشروع.`;
       case "cs":
-        return `Hromadné pull requesty tu nejsou k dispozici: Infinitary nemůže tam, kde tento projekt sídlí, otevřít a sloučit hromadný pull request.`;
+        return `Hromadné pull requesty tu nejsou k dispozici: HeyGM nemůže tam, kde tento projekt sídlí, otevřít a sloučit hromadný pull request.`;
       case "de":
-        return `Gebündelte Pull Requests gibt es hier nicht: Infinitary kann dort, wo dieses Projekt liegt, keinen gebündelten Pull Request öffnen und zusammenführen.`;
+        return `Gebündelte Pull Requests gibt es hier nicht: HeyGM kann dort, wo dieses Projekt liegt, keinen gebündelten Pull Request öffnen und zusammenführen.`;
       case "es":
-        return `Aquí no se ofrecen solicitudes de incorporación de cambios por lotes: Infinitary no puede abrir ni fusionar una solicitud de incorporación de cambios por lotes en el sitio que aloja este proyecto.`;
+        return `Aquí no se ofrecen solicitudes de incorporación de cambios por lotes: HeyGM no puede abrir ni fusionar una solicitud de incorporación de cambios por lotes en el sitio que aloja este proyecto.`;
       case "fr":
-        return `Les demandes de tirage groupées ne sont pas proposées ici : Infinitary ne peut pas ouvrir ni fusionner une demande de tirage groupée chez l’hébergeur de ce projet.`;
+        return `Les demandes de tirage groupées ne sont pas proposées ici : HeyGM ne peut pas ouvrir ni fusionner une demande de tirage groupée chez l’hébergeur de ce projet.`;
       case "ja":
-        return `ここでは一括プルリクエストは使えません：このプロジェクトの保管先では、Infinitary が一括プルリクエストを開いてマージできません。`;
+        return `ここでは一括プルリクエストは使えません：このプロジェクトの保管先では、HeyGM が一括プルリクエストを開いてマージできません。`;
       case "ko":
-        return `여기서는 일괄 끌어오기 요청을 쓸 수 없어요: 이 프로젝트 호스트에서는 Infinitary가 일괄 끌어오기 요청을 열고 병합할 수 없어요.`;
+        return `여기서는 일괄 끌어오기 요청을 쓸 수 없어요: 이 프로젝트 호스트에서는 HeyGM가 일괄 끌어오기 요청을 열고 병합할 수 없어요.`;
       case "pl":
-        return `Zbiorcze pull requesty nie są tu dostępne: Infinitary nie może otworzyć ani scalić zbiorczego pull requesta tam, gdzie znajduje się ten projekt.`;
+        return `Zbiorcze pull requesty nie są tu dostępne: HeyGM nie może otworzyć ani scalić zbiorczego pull requesta tam, gdzie znajduje się ten projekt.`;
       case "pt-BR":
-        return `Solicitações de pull em lote não são oferecidas aqui: o Infinitary não consegue abrir e mesclar uma solicitação de pull em lote onde este projeto fica.`;
+        return `Solicitações de pull em lote não são oferecidas aqui: o HeyGM não consegue abrir e mesclar uma solicitação de pull em lote onde este projeto fica.`;
       case "ru":
-        return `Пакетные пул-реквесты здесь недоступны: Infinitary не может открыть и слить пакетный пул-реквест там, где размещён этот проект.`;
+        return `Пакетные пул-реквесты здесь недоступны: HeyGM не может открыть и слить пакетный пул-реквест там, где размещён этот проект.`;
       case "vi":
-        return `Không hỗ trợ pull request theo lô tại đây: Infinitary không thể mở và gộp pull request theo lô tại nơi lưu trữ dự án này.`;
+        return `Không hỗ trợ pull request theo lô tại đây: HeyGM không thể mở và gộp pull request theo lô tại nơi lưu trữ dự án này.`;
       case "zh-Hans":
-        return `这里不提供批量拉取请求：Infinitary 无法在这个项目的托管平台上创建并合并批量拉取请求。`;
+        return `这里不提供批量拉取请求：HeyGM 无法在这个项目的托管平台上创建并合并批量拉取请求。`;
       case "zh-Hant":
-        return `這裡不提供批次 pull request：Infinitary 無法在這個專案所在處開啟並合併批次 pull request。`;
+        return `這裡不提供批次 pull request：HeyGM 無法在這個專案所在處開啟並合併批次 pull request。`;
       case "en-XA":
-        return `[Ɓáţçĥéð þûļļ ŕéǫûéšţš áŕé ñöţ öƒƒéŕéð ĥéŕé: Îñƒîñîţáŕý çáññöţ öþéñ áñð ɱéŕĝé á ƀáţçĥ þûļļ ŕéǫûéšţ ŵĥéŕé ţĥîš þŕöĵéçţ ļîṽéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ɓáţçĥéð þûļļ ŕéǫûéšţš áŕé ñöţ öƒƒéŕéð ĥéŕé: ĤéýĜṀ çáññöţ öþéñ áñð ɱéŕĝé á ƀáţçĥ þûļļ ŕéǫûéšţ ŵĥéŕé ţĥîš þŕöĵéçţ ļîṽéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Batched pull requests are not offered here: Infinitary cannot open and merge a batch pull request where this project lives.‬`;
+        return `‮Batched pull requests are not offered here: HeyGM cannot open and merge a batch pull request where this project lives.‬`;
     }
-    return `Batched pull requests are not offered here: Infinitary cannot open and merge a batch pull request where this project lives.`;
+    return `Batched pull requests are not offered here: HeyGM cannot open and merge a batch pull request where this project lives.`;
   }
   function settingsProjectsCare() {
     switch (currentLanguage()) {
@@ -17042,37 +17042,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookFeedbackDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `يحوّل /feedback إلى بلاغ لصانع Infinitary تراجعه قبل نشره.`;
+        return `يحوّل /feedback إلى بلاغ لصانع HeyGM تراجعه قبل نشره.`;
       case "cs":
-        return `Udělá z /feedback issue pro tvůrce aplikace Infinitary, které před zveřejněním zkontrolujete.`;
+        return `Udělá z /feedback issue pro tvůrce aplikace HeyGM, které před zveřejněním zkontrolujete.`;
       case "de":
-        return `Macht aus /feedback ein Issue für den Hersteller von Infinitary, das du prüfst, bevor es veröffentlicht wird.`;
+        return `Macht aus /feedback ein Issue für den Hersteller von HeyGM, das du prüfst, bevor es veröffentlicht wird.`;
       case "es":
-        return `Convierte /feedback en una incidencia para quien hace Infinitary, que revisas antes de que se publique.`;
+        return `Convierte /feedback en una incidencia para quien hace HeyGM, que revisas antes de que se publique.`;
       case "fr":
-        return `Transforme /feedback en un ticket pour l’auteur d’Infinitary, que vous relisez avant sa publication.`;
+        return `Transforme /feedback en un ticket pour l’auteur d’HeyGM, que vous relisez avant sa publication.`;
       case "ja":
-        return `/feedback を Infinitary の作り手への Issue にし、公開前にあなたが確認します。`;
+        return `/feedback を HeyGM の作り手への Issue にし、公開前にあなたが確認します。`;
       case "ko":
-        return `/feedback를 Infinitary 제작자에게 보내는 이슈로 만들고, 게시하기 전에 직접 검토해요.`;
+        return `/feedback를 HeyGM 제작자에게 보내는 이슈로 만들고, 게시하기 전에 직접 검토해요.`;
       case "pl":
-        return `Zamienia /feedback w zgłoszenie dla twórcy Infinitary, które przeglądasz przed publikacją.`;
+        return `Zamienia /feedback w zgłoszenie dla twórcy HeyGM, które przeglądasz przed publikacją.`;
       case "pt-BR":
-        return `Transforma /feedback em uma issue para quem faz o Infinitary, que você revisa antes de ser publicada.`;
+        return `Transforma /feedback em uma issue para quem faz o HeyGM, que você revisa antes de ser publicada.`;
       case "ru":
-        return `Превращает /feedback в issue для создателя Infinitary, которое вы просматриваете перед публикацией.`;
+        return `Превращает /feedback в issue для создателя HeyGM, которое вы просматриваете перед публикацией.`;
       case "vi":
-        return `Chuyển /feedback thành một issue gửi tới người tạo ra Infinitary để bạn rà soát trước khi đăng.`;
+        return `Chuyển /feedback thành một issue gửi tới người tạo ra HeyGM để bạn rà soát trước khi đăng.`;
       case "zh-Hans":
-        return `把 /feedback 变成发给 Infinitary 制作者的议题，发布前由你审阅。`;
+        return `把 /feedback 变成发给 HeyGM 制作者的议题，发布前由你审阅。`;
       case "zh-Hant":
-        return `把 /feedback 變成發給 Infinitary 製作者的議題，發布前由你審閱。`;
+        return `把 /feedback 變成發給 HeyGM 製作者的議題，發布前由你審閱。`;
       case "en-XA":
-        return `[Ţûŕñš /ƒééðƀáçķ îñţö áñ îššûé ƒöŕ Îñƒîñîţáŕý'š ɱáķéŕ ţĥáţ ýöû ŕéṽîéŵ ƀéƒöŕé îţ îš þûƀļîšĥéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţûŕñš /ƒééðƀáçķ îñţö áñ îššûé ƒöŕ ĤéýĜṀ'š ɱáķéŕ ţĥáţ ýöû ŕéṽîéŵ ƀéƒöŕé îţ îš þûƀļîšĥéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Turns /feedback into an issue for Infinitary's maker that you review before it is published.‬`;
+        return `‮Turns /feedback into an issue for HeyGM's maker that you review before it is published.‬`;
     }
-    return `Turns /feedback into an issue for Infinitary's maker that you review before it is published.`;
+    return `Turns /feedback into an issue for HeyGM's maker that you review before it is published.`;
   }
   function settingsRunbookFeedbackName() {
     switch (currentLanguage()) {
@@ -17179,75 +17179,75 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Formal verification`;
   }
-  function settingsRunbookFromFirstmateDescription() {
+  function settingsRunbookGameCraftDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `كيف تنتقل مشاريع الشخص والأعمال المنتظرة والتفضيلات الدائمة من مجلد kunchenguid/firstmate إلى Infinitary، مع بقاء ذلك المجلد كما كان. يُقرأ أثناء الانتقال فقط.`;
+        return `كيفية تخطيط لعبة وبنائها واختبارها وصقلها، مع مهارة لكل جزء من العمل.`;
       case "cs":
-        return `Jak se projekty, práce ve frontě a trvalé preference člověka přesunou ze složky kunchenguid/firstmate do aplikace Infinitary, aniž by se ta složka změnila. Čte se jen během přesunu.`;
+        return `Jak hru naplánovat, vytvořit, otestovat a vyladit, se skillem pro každou část práce.`;
       case "de":
-        return `Wie Projekte, geplante Aufgaben und feste Vorgaben einer Person aus einem kunchenguid/firstmate-Ordner in Infinitary übernommen werden, während der Ordner unverändert bleibt. Wird nur während eines Umzugs gelesen.`;
+        return `Wie man ein Spiel plant, baut, testet und verfeinert, mit einem Skill für jeden Teil der Arbeit.`;
       case "es":
-        return `Cómo pasan a Infinitary los proyectos, el trabajo en cola y las preferencias fijas desde una carpeta de kunchenguid/firstmate, dejando esa carpeta tal como estaba. Solo se lee durante una migración.`;
+        return `Cómo planear, crear, probar y pulir un juego, con una skill para cada parte del trabajo.`;
       case "fr":
-        return `Comment les projets, le travail en attente et les préférences permanentes d’une personne passent d’un dossier kunchenguid/firstmate à Infinitary, sans modifier ce dossier. Lu seulement pendant une migration.`;
+        return `Comment planifier, créer, tester et peaufiner un jeu, avec un skill pour chaque partie du travail.`;
       case "ja":
-        return `kunchenguid/firstmate のフォルダーからプロジェクト、待機中の作業、常時の設定を Infinitary へ移し、元のフォルダーをそのまま残す方法。移行中だけ読まれます。`;
+        return `ゲームの計画、制作、テスト、仕上げの進め方。作業ごとにスキルがあります。`;
       case "ko":
-        return `kunchenguid/firstmate 폴더의 프로젝트, 대기 중인 작업, 상시 지침을 원래 폴더는 그대로 둔 채 Infinitary로 옮기는 방법. 옮기는 동안에만 읽어요.`;
+        return `게임을 계획하고 만들고 테스트하고 다듬는 방법이에요. 작업마다 스킬이 있어요.`;
       case "pl":
-        return `Jak projekty, praca w kolejce i stałe preferencje danej osoby przechodzą z folderu kunchenguid/firstmate do Infinitary, a sam folder zostaje bez zmian. Czytana tylko podczas przenoszenia.`;
+        return `Jak zaplanować, zbudować, przetestować i dopracować grę, z osobnym skillem do każdej części pracy.`;
       case "pt-BR":
-        return `Como os projetos, o trabalho na fila e as preferências permanentes de uma pessoa passam de uma pasta do kunchenguid/firstmate para o Infinitary, deixando essa pasta como estava. Só é lido durante uma migração.`;
+        return `Como planejar, criar, testar e refinar um jogo, com uma skill para cada parte do trabalho.`;
       case "ru":
-        return `Как проекты человека, работа в очереди и постоянные предпочтения переносятся из папки kunchenguid/firstmate в Infinitary, а сама папка остаётся как была. Читается только во время переноса.`;
+        return `Как спланировать, создать, проверить и отшлифовать игру, с отдельным навыком для каждой части работы.`;
       case "vi":
-        return `Cách các dự án, công việc đang xếp hàng và tùy chọn cố định được chuyển từ thư mục kunchenguid/firstmate sang Infinitary, đồng thời giữ nguyên thư mục đó. Chỉ đọc trong lúc chuyển.`;
+        return `Cách lên kế hoạch, xây dựng, kiểm thử và trau chuốt một trò chơi, với một skill cho từng phần việc.`;
       case "zh-Hans":
-        return `如何把 kunchenguid/firstmate 文件夹中的项目、排队中的工作和长期偏好迁入 Infinitary，同时保持原文件夹不变。只在迁移期间读取。`;
+        return `如何规划、制作、测试和打磨游戏，每个环节都有对应的技能。`;
       case "zh-Hant":
-        return `如何將 kunchenguid/firstmate 資料夾中的專案、排隊中的工作與長期偏好移入 Infinitary，同時保持原資料夾不變。只在移轉期間讀取。`;
+        return `如何規劃、製作、測試和打磨遊戲，每個環節都有對應的技能。`;
       case "en-XA":
-        return `[Ĥöŵ á þéŕšöñ'š þŕöĵéçţš, ǫûéûéð ŵöŕķ áñð šţáñðîñĝ þŕéƒéŕéñçéš ɱöṽé ƒŕöɱ á ķûñçĥéñĝûîð/ƒîŕšţɱáţé ƒöļðéŕ îñţö Îñƒîñîţáŕý, ŵîţĥ ţĥáţ ƒöļðéŕ ļéƒţ áš îţ ŵáš. Ŕéáð öñļý ðûŕîñĝ á ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥöŵ ţö þļáñ, ƀûîļð, ţéšţ áñð þöļîšĥ á ĝáɱé, ŵîţĥ á šķîļļ ƒöŕ éáçĥ þáŕţ öƒ ţĥé ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮How a person's projects, queued work and standing preferences move from a kunchenguid/firstmate folder into Infinitary, with that folder left as it was. Read only during a move.‬`;
+        return `‮How to plan, build, test and polish a game, with a skill for each part of the work.‬`;
     }
-    return `How a person's projects, queued work and standing preferences move from a kunchenguid/firstmate folder into Infinitary, with that folder left as it was. Read only during a move.`;
+    return `How to plan, build, test and polish a game, with a skill for each part of the work.`;
   }
-  function settingsRunbookFromFirstmateName() {
+  function settingsRunbookGameCraftName() {
     switch (currentLanguage()) {
       case "ar":
-        return `الانتقال من kunchenguid/firstmate`;
+        return `صناعة الألعاب`;
       case "cs":
-        return `Přesun z kunchenguid/firstmate`;
+        return `Tvorba her`;
       case "de":
-        return `Von kunchenguid/firstmate umziehen`;
+        return `Spielentwicklung`;
       case "es":
-        return `Migrar desde kunchenguid/firstmate`;
+        return `Creación de juegos`;
       case "fr":
-        return `Migrer depuis kunchenguid/firstmate`;
+        return `Création de jeux`;
       case "ja":
-        return `kunchenguid/firstmate からの移行`;
+        return `ゲーム制作`;
       case "ko":
-        return `kunchenguid/firstmate에서 옮겨 오기`;
+        return `게임 제작`;
       case "pl":
-        return `Przenosiny z kunchenguid/firstmate`;
+        return `Tworzenie gier`;
       case "pt-BR":
-        return `Migrar do kunchenguid/firstmate`;
+        return `Criação de jogos`;
       case "ru":
-        return `Переход с kunchenguid/firstmate`;
+        return `Создание игр`;
       case "vi":
-        return `Chuyển từ kunchenguid/firstmate`;
+        return `Làm game`;
       case "zh-Hans":
-        return `从 kunchenguid/firstmate 迁移`;
+        return `游戏制作`;
       case "zh-Hant":
-        return `從 kunchenguid/firstmate 移轉`;
+        return `遊戲製作`;
       case "en-XA":
-        return `[Ṁöṽîñĝ ƒŕöɱ ķûñçĥéñĝûîð/ƒîŕšţɱáţé ~~~~~~~~~~~]`;
+        return `[Ĝáɱé çŕáƒţ ~~~~]`;
       case "ar-XB":
-        return `‮Moving from kunchenguid/firstmate‬`;
+        return `‮Game craft‬`;
     }
-    return `Moving from kunchenguid/firstmate`;
+    return `Game craft`;
   }
   function settingsRunbookHeartbeatDescription() {
     switch (currentLanguage()) {
@@ -19419,37 +19419,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSubscriptionsClaudeOwnLogin() {
     switch (currentLanguage()) {
       case "ar":
-        return `مسجّل الدخول لـ Infinitary فقط`;
+        return `مسجّل الدخول لـ HeyGM فقط`;
       case "cs":
-        return `přihlášeno jen pro aplikaci Infinitary`;
+        return `přihlášeno jen pro aplikaci HeyGM`;
       case "de":
-        return `nur für Infinitary angemeldet`;
+        return `nur für HeyGM angemeldet`;
       case "es":
-        return `sesión iniciada solo para Infinitary`;
+        return `sesión iniciada solo para HeyGM`;
       case "fr":
-        return `connecté pour Infinitary uniquement`;
+        return `connecté pour HeyGM uniquement`;
       case "ja":
-        return `Infinitary 専用にサインイン済み`;
+        return `HeyGM 専用にサインイン済み`;
       case "ko":
-        return `Infinitary 전용으로 로그인됨`;
+        return `HeyGM 전용으로 로그인됨`;
       case "pl":
-        return `logowanie tylko dla Infinitary`;
+        return `logowanie tylko dla HeyGM`;
       case "pt-BR":
-        return `conectado só para o Infinitary`;
+        return `conectado só para o HeyGM`;
       case "ru":
-        return `вход только для Infinitary`;
+        return `вход только для HeyGM`;
       case "vi":
-        return `chỉ đăng nhập cho Infinitary`;
+        return `chỉ đăng nhập cho HeyGM`;
       case "zh-Hans":
-        return `仅为 Infinitary 登录`;
+        return `仅为 HeyGM 登录`;
       case "zh-Hant":
-        return `僅為 Infinitary 登入`;
+        return `僅為 HeyGM 登入`;
       case "en-XA":
-        return `[šîĝñéð îñ ƒöŕ Îñƒîñîţáŕý öñļý ~~~~~~~~~~]`;
+        return `[šîĝñéð îñ ƒöŕ ĤéýĜṀ öñļý ~~~~~~~~]`;
       case "ar-XB":
-        return `‮signed in for Infinitary only‬`;
+        return `‮signed in for HeyGM only‬`;
     }
-    return `signed in for Infinitary only`;
+    return `signed in for HeyGM only`;
   }
   function settingsSubscriptionsClaudeTerminalLogin() {
     switch (currentLanguage()) {
@@ -20689,73 +20689,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSubscriptionsNoReader() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يقرأ Infinitary الرصيد لدى هذا المزوّد.`;
+        return `لا يقرأ HeyGM الرصيد لدى هذا المزوّد.`;
       case "cs":
-        return `Aplikace Infinitary limit tohoto poskytovatele nenačítá.`;
+        return `Aplikace HeyGM limit tohoto poskytovatele nenačítá.`;
       case "de":
-        return `Infinitary liest das Kontingent dieses Anbieters nicht.`;
+        return `HeyGM liest das Kontingent dieses Anbieters nicht.`;
       case "es":
-        return `Infinitary no lee la asignación de este proveedor.`;
+        return `HeyGM no lee la asignación de este proveedor.`;
       case "fr":
-        return `Infinitary ne lit pas l’allocation de ce fournisseur.`;
+        return `HeyGM ne lit pas l’allocation de ce fournisseur.`;
       case "ja":
-        return `Infinitary はこのプロバイダーの利用枠を読み取りません。`;
+        return `HeyGM はこのプロバイダーの利用枠を読み取りません。`;
       case "ko":
-        return `Infinitary는 이 제공자의 사용 한도를 읽지 않아요.`;
+        return `HeyGM는 이 제공자의 사용 한도를 읽지 않아요.`;
       case "pl":
-        return `Infinitary nie odczytuje limitu dla tego dostawcy.`;
+        return `HeyGM nie odczytuje limitu dla tego dostawcy.`;
       case "pt-BR":
-        return `O Infinitary não lê a franquia deste provedor.`;
+        return `O HeyGM não lê a franquia deste provedor.`;
       case "ru":
-        return `Infinitary не читает лимит этого провайдера.`;
+        return `HeyGM не читает лимит этого провайдера.`;
       case "vi":
-        return `Infinitary không đọc hạn mức cho nhà cung cấp này.`;
+        return `HeyGM không đọc hạn mức cho nhà cung cấp này.`;
       case "zh-Hans":
-        return `Infinitary 不读取这个服务商的额度。`;
+        return `HeyGM 不读取这个服务商的额度。`;
       case "zh-Hant":
-        return `Infinitary 不會讀取這個供應商的方案額度。`;
+        return `HeyGM 不會讀取這個供應商的方案額度。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ðöéšñ'ţ ŕéáð ţĥé áļļöŵáñçé ƒöŕ ţĥîš þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ ðöéšñ'ţ ŕéáð ţĥé áļļöŵáñçé ƒöŕ ţĥîš þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary doesn't read the allowance for this provider.‬`;
+        return `‮HeyGM doesn't read the allowance for this provider.‬`;
     }
-    return `Infinitary doesn't read the allowance for this provider.`;
+    return `HeyGM doesn't read the allowance for this provider.`;
   }
   function settingsSubscriptionsNoReaderKey(input) {
     const apiKey = input.apiKey;
     switch (currentLanguage()) {
       case "ar":
-        return `${apiKey} مضبوط · لا يقرأ Infinitary الرصيد لدى هذا المزوّد.`;
+        return `${apiKey} مضبوط · لا يقرأ HeyGM الرصيد لدى هذا المزوّد.`;
       case "cs":
-        return `Nastaveno: ${apiKey} · Aplikace Infinitary limit tohoto poskytovatele nenačítá.`;
+        return `Nastaveno: ${apiKey} · Aplikace HeyGM limit tohoto poskytovatele nenačítá.`;
       case "de":
-        return `${apiKey} gesetzt · Infinitary liest das Kontingent dieses Anbieters nicht.`;
+        return `${apiKey} gesetzt · HeyGM liest das Kontingent dieses Anbieters nicht.`;
       case "es":
-        return `${apiKey} configurada · Infinitary no lee la asignación de este proveedor.`;
+        return `${apiKey} configurada · HeyGM no lee la asignación de este proveedor.`;
       case "fr":
-        return `${apiKey} définie · Infinitary ne lit pas l’allocation de ce fournisseur.`;
+        return `${apiKey} définie · HeyGM ne lit pas l’allocation de ce fournisseur.`;
       case "ja":
-        return `${apiKey} 設定済み · Infinitary はこのプロバイダーの利用枠を読み取りません。`;
+        return `${apiKey} 設定済み · HeyGM はこのプロバイダーの利用枠を読み取りません。`;
       case "ko":
-        return `${apiKey} 설정됨 · Infinitary는 이 제공자의 사용 한도를 읽지 않아요.`;
+        return `${apiKey} 설정됨 · HeyGM는 이 제공자의 사용 한도를 읽지 않아요.`;
       case "pl":
-        return `${apiKey}: ustawiono · Infinitary nie odczytuje limitu dla tego dostawcy.`;
+        return `${apiKey}: ustawiono · HeyGM nie odczytuje limitu dla tego dostawcy.`;
       case "pt-BR":
-        return `${apiKey} definida · O Infinitary não lê a franquia deste provedor.`;
+        return `${apiKey} definida · O HeyGM não lê a franquia deste provedor.`;
       case "ru":
-        return `${apiKey} задан · Infinitary не читает лимит этого провайдера.`;
+        return `${apiKey} задан · HeyGM не читает лимит этого провайдера.`;
       case "vi":
-        return `Đã đặt ${apiKey} · Infinitary không đọc hạn mức cho nhà cung cấp này.`;
+        return `Đã đặt ${apiKey} · HeyGM không đọc hạn mức cho nhà cung cấp này.`;
       case "zh-Hans":
-        return `${apiKey} 已设置 · Infinitary 不读取这个服务商的额度。`;
+        return `${apiKey} 已设置 · HeyGM 不读取这个服务商的额度。`;
       case "zh-Hant":
-        return `已設定 ${apiKey} · Infinitary 不會讀取這個供應商的方案額度。`;
+        return `已設定 ${apiKey} · HeyGM 不會讀取這個供應商的方案額度。`;
       case "en-XA":
-        return `[${apiKey} šéţ · Îñƒîñîţáŕý ðöéšñ'ţ ŕéáð ţĥé áļļöŵáñçé ƒöŕ ţĥîš þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${apiKey} šéţ · ĤéýĜṀ ðöéšñ'ţ ŕéáð ţĥé áļļöŵáñçé ƒöŕ ţĥîš þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${apiKey}‮ set · Infinitary doesn't read the allowance for this provider.‬`;
+        return `${apiKey}‮ set · HeyGM doesn't read the allowance for this provider.‬`;
     }
-    return `${apiKey} set · Infinitary doesn't read the allowance for this provider.`;
+    return `${apiKey} set · HeyGM doesn't read the allowance for this provider.`;
   }
   function settingsSubscriptionsNotActive() {
     switch (currentLanguage()) {
@@ -23703,72 +23703,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function updateMacNotInApplications() {
     switch (currentLanguage()) {
       case "ar":
-        return `انسخ Infinitary إلى التطبيقات وافتح تلك النسخة قبل التحديث.`;
+        return `انسخ HeyGM إلى التطبيقات وافتح تلك النسخة قبل التحديث.`;
       case "cs":
-        return `Před aktualizací zkopírujte Infinitary do složky Aplikace a otevřete tuto kopii.`;
+        return `Před aktualizací zkopírujte HeyGM do složky Aplikace a otevřete tuto kopii.`;
       case "de":
-        return `Kopiere Infinitary in den Ordner „Programme“ und öffne diese Kopie, bevor du aktualisierst.`;
+        return `Kopiere HeyGM in den Ordner „Programme“ und öffne diese Kopie, bevor du aktualisierst.`;
       case "es":
-        return `Copia Infinitary en Aplicaciones y abre esa copia antes de actualizar.`;
+        return `Copia HeyGM en Aplicaciones y abre esa copia antes de actualizar.`;
       case "fr":
-        return `Copiez Infinitary dans Applications et ouvrez cette copie avant de mettre à jour.`;
+        return `Copiez HeyGM dans Applications et ouvrez cette copie avant de mettre à jour.`;
       case "ja":
-        return `アップデートの前に、Infinitary をアプリケーションフォルダーにコピーし、そのコピーを開いてください。`;
+        return `アップデートの前に、HeyGM をアプリケーションフォルダーにコピーし、そのコピーを開いてください。`;
       case "ko":
-        return `업데이트하기 전에 Infinitary를 응용 프로그램 폴더로 복사하고 그 사본을 여세요.`;
+        return `업데이트하기 전에 HeyGM를 응용 프로그램 폴더로 복사하고 그 사본을 여세요.`;
       case "pl":
-        return `Przed aktualizacją skopiuj Infinitary do folderu Aplikacje i otwórz tę kopię.`;
+        return `Przed aktualizacją skopiuj HeyGM do folderu Aplikacje i otwórz tę kopię.`;
       case "pt-BR":
-        return `Copie o Infinitary para Aplicativos e abra essa cópia antes de atualizar.`;
+        return `Copie o HeyGM para Aplicativos e abra essa cópia antes de atualizar.`;
       case "ru":
-        return `Перед обновлением скопируйте Infinitary в «Программы» и откройте эту копию.`;
+        return `Перед обновлением скопируйте HeyGM в «Программы» и откройте эту копию.`;
       case "vi":
-        return `Hãy sao chép Infinitary vào Ứng dụng (Applications) và mở bản sao đó trước khi cập nhật.`;
+        return `Hãy sao chép HeyGM vào Ứng dụng (Applications) và mở bản sao đó trước khi cập nhật.`;
       case "zh-Hans":
-        return `更新前，请把 Infinitary 复制到“应用程序”，并打开那份副本。`;
+        return `更新前，请把 HeyGM 复制到“应用程序”，并打开那份副本。`;
       case "zh-Hant":
-        return `更新前，請把 Infinitary 複製到「應用程式」，並開啟那份副本。`;
+        return `更新前，請把 HeyGM 複製到「應用程式」，並開啟那份副本。`;
       case "en-XA":
-        return `[Çöþý Îñƒîñîţáŕý îñţö Åþþļîçáţîöñš áñð öþéñ ţĥáţ çöþý ƀéƒöŕé ûþðáţîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöþý ĤéýĜṀ îñţö Åþþļîçáţîöñš áñð öþéñ ţĥáţ çöþý ƀéƒöŕé ûþðáţîñĝ. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Copy Infinitary into Applications and open that copy before updating.‬`;
+        return `‮Copy HeyGM into Applications and open that copy before updating.‬`;
     }
-    return `Copy Infinitary into Applications and open that copy before updating.`;
+    return `Copy HeyGM into Applications and open that copy before updating.`;
   }
   function updateMacTooOld() {
     switch (currentLanguage()) {
       case "ar":
-        return `ثبّت Infinitary على macOS Monterey أو أحدث لاستخدام التحديثات داخل التطبيق.`;
+        return `ثبّت HeyGM على macOS Monterey أو أحدث لاستخدام التحديثات داخل التطبيق.`;
       case "cs":
-        return `Chcete-li aktualizovat přímo v aplikaci, nainstalujte Infinitary na macOS Monterey nebo novější.`;
+        return `Chcete-li aktualizovat přímo v aplikaci, nainstalujte HeyGM na macOS Monterey nebo novější.`;
       case "de":
-        return `Installiere Infinitary auf macOS Monterey oder neuer, um Updates in der App zu nutzen.`;
+        return `Installiere HeyGM auf macOS Monterey oder neuer, um Updates in der App zu nutzen.`;
       case "es":
-        return `Instala Infinitary en macOS Monterey o posterior para usar las actualizaciones dentro de la app.`;
+        return `Instala HeyGM en macOS Monterey o posterior para usar las actualizaciones dentro de la app.`;
       case "fr":
-        return `Installez Infinitary sur macOS Monterey ou une version ultérieure pour utiliser les mises à jour dans l’app.`;
+        return `Installez HeyGM sur macOS Monterey ou une version ultérieure pour utiliser les mises à jour dans l’app.`;
       case "ja":
-        return `アプリ内アップデートを使うには、macOS Monterey 以降に Infinitary をインストールしてください。`;
+        return `アプリ内アップデートを使うには、macOS Monterey 以降に HeyGM をインストールしてください。`;
       case "ko":
-        return `앱 안에서 업데이트하려면 macOS Monterey 이상에 Infinitary를 설치하세요.`;
+        return `앱 안에서 업데이트하려면 macOS Monterey 이상에 HeyGM를 설치하세요.`;
       case "pl":
-        return `Aby korzystać z aktualizacji w aplikacji, zainstaluj Infinitary na macOS Monterey lub nowszym.`;
+        return `Aby korzystać z aktualizacji w aplikacji, zainstaluj HeyGM na macOS Monterey lub nowszym.`;
       case "pt-BR":
-        return `Instale o Infinitary no macOS Monterey ou posterior para usar as atualizações no app.`;
+        return `Instale o HeyGM no macOS Monterey ou posterior para usar as atualizações no app.`;
       case "ru":
-        return `Чтобы обновляться в приложении, установите Infinitary на macOS Monterey или новее.`;
+        return `Чтобы обновляться в приложении, установите HeyGM на macOS Monterey или новее.`;
       case "vi":
-        return `Hãy cài Infinitary trên macOS Monterey trở lên để dùng cập nhật trong ứng dụng.`;
+        return `Hãy cài HeyGM trên macOS Monterey trở lên để dùng cập nhật trong ứng dụng.`;
       case "zh-Hans":
-        return `要使用应用内更新，请在 macOS Monterey 或更高版本上安装 Infinitary。`;
+        return `要使用应用内更新，请在 macOS Monterey 或更高版本上安装 HeyGM。`;
       case "zh-Hant":
-        return `若要使用 App 內更新，請在 macOS Monterey 或以上版本安裝 Infinitary。`;
+        return `若要使用 App 內更新，請在 macOS Monterey 或以上版本安裝 HeyGM。`;
       case "en-XA":
-        return `[Îñšţáļļ Îñƒîñîţáŕý öñ ɱáçÖŠ Ṁöñţéŕéý öŕ ļáţéŕ ţö ûšé îñ-áþþ ûþðáţéš. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñšţáļļ ĤéýĜṀ öñ ɱáçÖŠ Ṁöñţéŕéý öŕ ļáţéŕ ţö ûšé îñ-áþþ ûþðáţéš. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Install Infinitary on macOS Monterey or later to use in-app updates.‬`;
+        return `‮Install HeyGM on macOS Monterey or later to use in-app updates.‬`;
     }
-    return `Install Infinitary on macOS Monterey or later to use in-app updates.`;
+    return `Install HeyGM on macOS Monterey or later to use in-app updates.`;
   }
   function updateNotFromImage() {
     switch (currentLanguage()) {
@@ -23808,37 +23808,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function updateNotRestarted() {
     switch (currentLanguage()) {
       case "ar":
-        return `التحديث جاهز، لكن تعذّر على Infinitary إكمال إعادة التشغيل. حاول إعادة التشغيل مرة أخرى بعد توقف عملك الجاري.`;
+        return `التحديث جاهز، لكن تعذّر على HeyGM إكمال إعادة التشغيل. حاول إعادة التشغيل مرة أخرى بعد توقف عملك الجاري.`;
       case "cs":
-        return `Aktualizace je připravená, ale aplikaci Infinitary se nepodařilo dokončit restart. Zkuste restart znovu, až se vaše běžící práce zastaví.`;
+        return `Aktualizace je připravená, ale aplikaci HeyGM se nepodařilo dokončit restart. Zkuste restart znovu, až se vaše běžící práce zastaví.`;
       case "de":
-        return `Das Update ist bereit, aber Infinitary konnte den Neustart nicht abschließen. Versuche den Neustart erneut, wenn deine laufende Arbeit angehalten hat.`;
+        return `Das Update ist bereit, aber HeyGM konnte den Neustart nicht abschließen. Versuche den Neustart erneut, wenn deine laufende Arbeit angehalten hat.`;
       case "es":
-        return `La actualización está lista, pero Infinitary no pudo terminar de reiniciarse. Intenta reiniciar de nuevo cuando se detenga tu trabajo en curso.`;
+        return `La actualización está lista, pero HeyGM no pudo terminar de reiniciarse. Intenta reiniciar de nuevo cuando se detenga tu trabajo en curso.`;
       case "fr":
-        return `La mise à jour est prête, mais Infinitary n’a pas pu finir de redémarrer. Essayez de redémarrer de nouveau une fois votre travail en cours arrêté.`;
+        return `La mise à jour est prête, mais HeyGM n’a pas pu finir de redémarrer. Essayez de redémarrer de nouveau une fois votre travail en cours arrêté.`;
       case "ja":
-        return `アップデートの準備はできていますが、Infinitary は再起動を完了できませんでした。実行中の作業が止まってから、もう一度再起動してください。`;
+        return `アップデートの準備はできていますが、HeyGM は再起動を完了できませんでした。実行中の作業が止まってから、もう一度再起動してください。`;
       case "ko":
-        return `업데이트는 준비됐지만 Infinitary가 다시 시작을 마치지 못했어요. 실행 중인 작업이 멈춘 후 다시 시작해 보세요.`;
+        return `업데이트는 준비됐지만 HeyGM가 다시 시작을 마치지 못했어요. 실행 중인 작업이 멈춘 후 다시 시작해 보세요.`;
       case "pl":
-        return `Aktualizacja jest gotowa, ale Infinitary nie udało się dokończyć ponownego uruchamiania. Spróbuj uruchomić ponownie, gdy twoja trwająca praca się zatrzyma.`;
+        return `Aktualizacja jest gotowa, ale HeyGM nie udało się dokończyć ponownego uruchamiania. Spróbuj uruchomić ponownie, gdy twoja trwająca praca się zatrzyma.`;
       case "pt-BR":
-        return `A atualização está pronta, mas o Infinitary não conseguiu terminar de reiniciar. Tente reiniciar de novo depois que seu trabalho em andamento parar.`;
+        return `A atualização está pronta, mas o HeyGM não conseguiu terminar de reiniciar. Tente reiniciar de novo depois que seu trabalho em andamento parar.`;
       case "ru":
-        return `Обновление готово, но Infinitary не удалось завершить перезапуск. Попробуйте перезапустить снова, когда текущая работа остановится.`;
+        return `Обновление готово, но HeyGM не удалось завершить перезапуск. Попробуйте перезапустить снова, когда текущая работа остановится.`;
       case "vi":
-        return `Bản cập nhật đã sẵn sàng, nhưng Infinitary không thể khởi động lại xong. Hãy thử khởi động lại sau khi công việc đang chạy dừng.`;
+        return `Bản cập nhật đã sẵn sàng, nhưng HeyGM không thể khởi động lại xong. Hãy thử khởi động lại sau khi công việc đang chạy dừng.`;
       case "zh-Hans":
-        return `更新已就绪，但 Infinitary 未能完成重启。请在正在运行的工作停下后再次尝试重启。`;
+        return `更新已就绪，但 HeyGM 未能完成重启。请在正在运行的工作停下后再次尝试重启。`;
       case "zh-Hant":
-        return `更新已就緒，但 Infinitary 沒能完成重新啟動。請在執行中的工作停下後再次嘗試重新啟動。`;
+        return `更新已就緒，但 HeyGM 沒能完成重新啟動。請在執行中的工作停下後再次嘗試重新啟動。`;
       case "en-XA":
-        return `[Ţĥé ûþðáţé îš ŕéáðý, ƀûţ Îñƒîñîţáŕý çöûļð ñöţ ƒîñîšĥ ŕéšţáŕţîñĝ. Ţŕý ŕéšţáŕţîñĝ áĝáîñ áƒţéŕ ýöûŕ ŕûññîñĝ ŵöŕķ šţöþš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ûþðáţé îš ŕéáðý, ƀûţ ĤéýĜṀ çöûļð ñöţ ƒîñîšĥ ŕéšţáŕţîñĝ. Ţŕý ŕéšţáŕţîñĝ áĝáîñ áƒţéŕ ýöûŕ ŕûññîñĝ ŵöŕķ šţöþš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The update is ready, but Infinitary could not finish restarting. Try restarting again after your running work stops.‬`;
+        return `‮The update is ready, but HeyGM could not finish restarting. Try restarting again after your running work stops.‬`;
     }
-    return `The update is ready, but Infinitary could not finish restarting. Try restarting again after your running work stops.`;
+    return `The update is ready, but HeyGM could not finish restarting. Try restarting again after your running work stops.`;
   }
   function updateUnconfirmed() {
     switch (currentLanguage()) {
@@ -23878,72 +23878,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function updateUnknownInstallation() {
     switch (currentLanguage()) {
       case "ar":
-        return `تعذّر على Infinitary التأكد من طريقة تثبيت هذه النسخة. أعد تثبيتها من صفحة الإصدارات، وسيبقى عملك المحفوظ.`;
+        return `تعذّر على HeyGM التأكد من طريقة تثبيت هذه النسخة. أعد تثبيتها من صفحة الإصدارات، وسيبقى عملك المحفوظ.`;
       case "cs":
-        return `Aplikaci Infinitary se nepodařilo zjistit, jak byla tato kopie nainstalována. Nainstalujte ji znovu ze stránky s vydáními; vaše uložená práce zůstane zachována.`;
+        return `Aplikaci HeyGM se nepodařilo zjistit, jak byla tato kopie nainstalována. Nainstalujte ji znovu ze stránky s vydáními; vaše uložená práce zůstane zachována.`;
       case "de":
-        return `Infinitary konnte nicht feststellen, wie diese Kopie installiert wurde. Installiere sie von der Release-Seite neu; deine gesicherte Arbeit bleibt erhalten.`;
+        return `HeyGM konnte nicht feststellen, wie diese Kopie installiert wurde. Installiere sie von der Release-Seite neu; deine gesicherte Arbeit bleibt erhalten.`;
       case "es":
-        return `Infinitary no pudo confirmar cómo se instaló esta copia. Vuelve a instalarla desde la página de versiones; tu trabajo guardado se conserva.`;
+        return `HeyGM no pudo confirmar cómo se instaló esta copia. Vuelve a instalarla desde la página de versiones; tu trabajo guardado se conserva.`;
       case "fr":
-        return `Infinitary n’a pas pu confirmer comment cette copie a été installée. Réinstallez-la depuis la page des versions ; votre travail enregistré est conservé.`;
+        return `HeyGM n’a pas pu confirmer comment cette copie a été installée. Réinstallez-la depuis la page des versions ; votre travail enregistré est conservé.`;
       case "ja":
-        return `Infinitary は、このコピーがどのようにインストールされたかを確認できませんでした。リリースページからインストールし直してください。保存済みの作業はそのまま残ります。`;
+        return `HeyGM は、このコピーがどのようにインストールされたかを確認できませんでした。リリースページからインストールし直してください。保存済みの作業はそのまま残ります。`;
       case "ko":
-        return `Infinitary가 이 사본이 어떻게 설치됐는지 확인하지 못했어요. 릴리스 페이지에서 다시 설치하세요. 저장된 작업은 그대로 남아요.`;
+        return `HeyGM가 이 사본이 어떻게 설치됐는지 확인하지 못했어요. 릴리스 페이지에서 다시 설치하세요. 저장된 작업은 그대로 남아요.`;
       case "pl":
-        return `Infinitary nie udało się ustalić, jak zainstalowano tę kopię. Zainstaluj ją ponownie ze strony wydań; twoja zapisana praca pozostanie.`;
+        return `HeyGM nie udało się ustalić, jak zainstalowano tę kopię. Zainstaluj ją ponownie ze strony wydań; twoja zapisana praca pozostanie.`;
       case "pt-BR":
-        return `O Infinitary não conseguiu confirmar como esta cópia foi instalada. Reinstale-a pela página de versões; seu trabalho salvo é mantido.`;
+        return `O HeyGM não conseguiu confirmar como esta cópia foi instalada. Reinstale-a pela página de versões; seu trabalho salvo é mantido.`;
       case "ru":
-        return `Infinitary не удалось определить, как была установлена эта копия. Переустановите её со страницы выпусков; ваша сохранённая работа останется.`;
+        return `HeyGM не удалось определить, как была установлена эта копия. Переустановите её со страницы выпусков; ваша сохранённая работа останется.`;
       case "vi":
-        return `Infinitary không xác nhận được bản sao này đã được cài đặt như thế nào. Hãy cài lại từ trang phát hành; công việc đã lưu của bạn được giữ nguyên.`;
+        return `HeyGM không xác nhận được bản sao này đã được cài đặt như thế nào. Hãy cài lại từ trang phát hành; công việc đã lưu của bạn được giữ nguyên.`;
       case "zh-Hans":
-        return `Infinitary 无法确认这份副本是如何安装的。请从发布页面重新安装，你已保存的工作会保留。`;
+        return `HeyGM 无法确认这份副本是如何安装的。请从发布页面重新安装，你已保存的工作会保留。`;
       case "zh-Hant":
-        return `Infinitary 無法確認這份副本是如何安裝的。請從發行頁面重新安裝，你已儲存的工作會保留。`;
+        return `HeyGM 無法確認這份副本是如何安裝的。請從發行頁面重新安裝，你已儲存的工作會保留。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļð ñöţ çöñƒîŕɱ ĥöŵ ţĥîš çöþý ŵáš îñšţáļļéð. Ŕéîñšţáļļ îţ ƒŕöɱ ţĥé ŕéļéášéš þáĝé, ķééþîñĝ ýöûŕ šáṽéð ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ çöûļð ñöţ çöñƒîŕɱ ĥöŵ ţĥîš çöþý ŵáš îñšţáļļéð. Ŕéîñšţáļļ îţ ƒŕöɱ ţĥé ŕéļéášéš þáĝé, ķééþîñĝ ýöûŕ šáṽéð ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary could not confirm how this copy was installed. Reinstall it from the releases page, keeping your saved work.‬`;
+        return `‮HeyGM could not confirm how this copy was installed. Reinstall it from the releases page, keeping your saved work.‬`;
     }
-    return `Infinitary could not confirm how this copy was installed. Reinstall it from the releases page, keeping your saved work.`;
+    return `HeyGM could not confirm how this copy was installed. Reinstall it from the releases page, keeping your saved work.`;
   }
   function updateUnwritable() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يستطيع Infinitary استبدال هذه النسخة. اطلب من مسؤول الحاسوب تثبيت صورة القرص الجديدة، وسيبقى عملك المحفوظ.`;
+        return `لا يستطيع HeyGM استبدال هذه النسخة. اطلب من مسؤول الحاسوب تثبيت صورة القرص الجديدة، وسيبقى عملك المحفوظ.`;
       case "cs":
-        return `Aplikace Infinitary nemůže tuto kopii nahradit. Požádejte správce, aby nainstaloval nový obraz disku; vaše uložená práce zůstane zachována.`;
+        return `Aplikace HeyGM nemůže tuto kopii nahradit. Požádejte správce, aby nainstaloval nový obraz disku; vaše uložená práce zůstane zachována.`;
       case "de":
-        return `Infinitary kann diese Kopie nicht ersetzen. Bitte einen Administrator, das neue Disk-Image zu installieren; deine gesicherte Arbeit bleibt erhalten.`;
+        return `HeyGM kann diese Kopie nicht ersetzen. Bitte einen Administrator, das neue Disk-Image zu installieren; deine gesicherte Arbeit bleibt erhalten.`;
       case "es":
-        return `Infinitary no puede reemplazar esta copia. Pide a un administrador que instale la nueva imagen de disco; tu trabajo guardado se conserva.`;
+        return `HeyGM no puede reemplazar esta copia. Pide a un administrador que instale la nueva imagen de disco; tu trabajo guardado se conserva.`;
       case "fr":
-        return `Infinitary ne peut pas remplacer cette copie. Demandez à un administrateur d’installer la nouvelle image disque ; votre travail enregistré est conservé.`;
+        return `HeyGM ne peut pas remplacer cette copie. Demandez à un administrateur d’installer la nouvelle image disque ; votre travail enregistré est conservé.`;
       case "ja":
-        return `Infinitary はこのコピーを置き換えられません。新しいディスクイメージのインストールを管理者に依頼してください。保存済みの作業はそのまま残ります。`;
+        return `HeyGM はこのコピーを置き換えられません。新しいディスクイメージのインストールを管理者に依頼してください。保存済みの作業はそのまま残ります。`;
       case "ko":
-        return `Infinitary가 이 사본을 바꿀 수 없어요. 관리자에게 새 디스크 이미지를 설치해 달라고 요청하세요. 저장된 작업은 그대로 남아요.`;
+        return `HeyGM가 이 사본을 바꿀 수 없어요. 관리자에게 새 디스크 이미지를 설치해 달라고 요청하세요. 저장된 작업은 그대로 남아요.`;
       case "pl":
-        return `Infinitary nie może zastąpić tej kopii. Poproś administratora o zainstalowanie nowego obrazu dysku; twoja zapisana praca pozostanie.`;
+        return `HeyGM nie może zastąpić tej kopii. Poproś administratora o zainstalowanie nowego obrazu dysku; twoja zapisana praca pozostanie.`;
       case "pt-BR":
-        return `O Infinitary não consegue substituir esta cópia. Peça a um administrador que instale a nova imagem de disco; seu trabalho salvo é mantido.`;
+        return `O HeyGM não consegue substituir esta cópia. Peça a um administrador que instale a nova imagem de disco; seu trabalho salvo é mantido.`;
       case "ru":
-        return `Infinitary не может заменить эту копию. Попросите администратора установить новый образ диска; ваша сохранённая работа останется.`;
+        return `HeyGM не может заменить эту копию. Попросите администратора установить новый образ диска; ваша сохранённая работа останется.`;
       case "vi":
-        return `Infinitary không thể thay thế bản sao này. Hãy nhờ quản trị viên cài ảnh đĩa mới; công việc đã lưu của bạn được giữ nguyên.`;
+        return `HeyGM không thể thay thế bản sao này. Hãy nhờ quản trị viên cài ảnh đĩa mới; công việc đã lưu của bạn được giữ nguyên.`;
       case "zh-Hans":
-        return `Infinitary 无法替换这份副本。请让管理员安装新的磁盘映像，你已保存的工作会保留。`;
+        return `HeyGM 无法替换这份副本。请让管理员安装新的磁盘映像，你已保存的工作会保留。`;
       case "zh-Hant":
-        return `Infinitary 無法取代這份副本。請讓管理員安裝新的磁碟映像檔，你已儲存的工作會保留。`;
+        return `HeyGM 無法取代這份副本。請讓管理員安裝新的磁碟映像檔，你已儲存的工作會保留。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çáññöţ ŕéþļáçé ţĥîš çöþý. Åšķ áñ áðɱîñîšţŕáţöŕ ţö îñšţáļļ ţĥé ñéŵ ðîšķ îɱáĝé, ķééþîñĝ ýöûŕ šáṽéð ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ çáññöţ ŕéþļáçé ţĥîš çöþý. Åšķ áñ áðɱîñîšţŕáţöŕ ţö îñšţáļļ ţĥé ñéŵ ðîšķ îɱáĝé, ķééþîñĝ ýöûŕ šáṽéð ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary cannot replace this copy. Ask an administrator to install the new disk image, keeping your saved work.‬`;
+        return `‮HeyGM cannot replace this copy. Ask an administrator to install the new disk image, keeping your saved work.‬`;
     }
-    return `Infinitary cannot replace this copy. Ask an administrator to install the new disk image, keeping your saved work.`;
+    return `HeyGM cannot replace this copy. Ask an administrator to install the new disk image, keeping your saved work.`;
   }
   const saidTimeSchema = strictObject({ time: number() });
   const leafFillSchema = union([string(), number(), saidTimeSchema]);
@@ -24235,7 +24235,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       id: string(),
       name: string(),
       repository: strictObject({ id: string(), name: string() }),
-      /** Its folder's name under `.infinitary/runbooks/`. */
+      /** Its folder's name under `.heygm/runbooks/`. */
       folder: string(),
       /** The commit it serves, once added, or the one its folder was last read at. */
       commit: string().optional(),
@@ -24309,7 +24309,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     panels: array(strictObject({ id: string(), title: string() })).optional(),
     /**
-     * A runbook from a repository's own `.infinitary/runbooks/` folder
+     * A runbook from a repository's own `.heygm/runbooks/` folder
      * (docs/project-files.md, "Runbooks"), which carries no `source`, so a
      * side from before lists it with yours: the project it serves, the
      * repository and commit it comes from, and what waits on the captain.
@@ -24353,7 +24353,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     // i18n-exempt: a tool answer, not shown in the window
     message: "Not a branch name."
   });
-  const PROJECT_FOLDER = ".infinitary";
+  const PROJECT_FOLDER = ".heygm";
   const PROJECT_SETTINGS_PATH = `${PROJECT_FOLDER}/settings.json`;
   const clock = string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
   const WEEKDAYS$1 = [
@@ -25097,7 +25097,7 @@ ${events}` : prompt;
      * Code the person installed (F14), so a Mac without it says so here.
      * `link` is where the person installs what is missing, drawn beside the
      * chip; `appFound` says the provider's own desktop app is there without
-     * the program Infinitary runs (Antigravity's app or IDE without `agy`), so
+     * the program HeyGM runs (Antigravity's app or IDE without `agy`), so
      * the home can say so in its own words for another computer. A computer
      * built before either (`unavailable-install-link.md`) sends neither.
      */
@@ -25504,7 +25504,7 @@ ${events}` : prompt;
      * - `unavailable` we could not find out this time (network, timeout, a
      *   non-2xx, an unreadable store, a renewal that could not run). Transient
      *   by assumption; last-known-good survives it,
-     * - `not_measured` Infinitary does not read a usage window for this sign-in.
+     * - `not_measured` HeyGM does not read a usage window for this sign-in.
      *   NOT a claim that the credential cannot expose one,
      * - `skipped` the account was not sensed on this pass.
      * `error` remains only so older persisted snapshots still parse.
@@ -25544,7 +25544,7 @@ ${events}` : prompt;
     /**
      * Disclosed uncertainty, in the user's words, for a row with no window.
      * The surface renders it instead of a silent blank, and it is never a
-     * substitute for a real window. It says what Infinitary did or did not do -
+     * substitute for a real window. It says what HeyGM did or did not do -
      * never that a credential is incapable of exposing usage, which no test
      * here has established.
      */
@@ -26948,7 +26948,7 @@ ${events}` : prompt;
       holdsOnlyKnownHosts: false,
       addressExample: "github.example.com",
       // The same `repo workflow read:org` the code asks for on github.com.
-      keyPage: (host) => `https://${host}/settings/tokens/new?scopes=repo,workflow,read:org&description=Infinitary`,
+      keyPage: (host) => `https://${host}/settings/tokens/new?scopes=repo,workflow,read:org&description=HeyGM`,
       batches: true
     },
     gitlab: {
@@ -26968,7 +26968,7 @@ ${events}` : prompt;
       quickActions: true,
       holdsOnlyKnownHosts: true,
       addressExample: "gitlab.com",
-      keyPage: (host) => `https://${host}/-/user_settings/personal_access_tokens?name=Infinitary&scopes=api`,
+      keyPage: (host) => `https://${host}/-/user_settings/personal_access_tokens?name=HeyGM&scopes=api`,
       batches: true
     },
     /**
@@ -27275,7 +27275,7 @@ ${events}` : prompt;
     /**
      * The person ticked "From now on, install updates with no password" beside
      * Install on this computer's own Version row (`linux-password-free-updates.md`):
-     * the system asks the password once to allow Infinitary's own updater,
+     * the system asks the password once to allow HeyGM's own updater,
      * then this install and every later one runs it with none. Only this
      * computer's own window sends it; a view's install never does.
      */
@@ -27306,7 +27306,7 @@ ${events}` : prompt;
       restarts: boolean().optional()
     }).optional(),
     /**
-     * A deb or rpm whose package ships Infinitary's own updater
+     * A deb or rpm whose package ships HeyGM's own updater
      * (docs/linux-packages.md, "Updates with no password";
      * `linux-password-free-updates.md`): `on` when this account may run it
      * with no password now, and `line`, the one command that allows it at
@@ -27583,7 +27583,7 @@ ${events}` : prompt;
        */
       linkBack: number().int().positive().optional(),
       /**
-       * The window was opened beside Infinitary started by a command, which no
+       * The window was opened beside HeyGM started by a command, which no
        * longer runs (`./commandNotice.ts`): absent while it runs, and in a
        * window whose own program runs the first mate.
        */
@@ -27597,7 +27597,7 @@ ${events}` : prompt;
        */
       workFor: strictObject({ name: string().min(1).max(256), control: boolean() }).optional(),
       /**
-       * The window stands beside Infinitary started by a command, which runs
+       * The window stands beside HeyGM started by a command, which runs
        * the first mate in a program of its own (docs/run.md, "Quit and Stop"):
        * quitting closes only the window, and Settings → General offers Stop.
        */
@@ -27639,7 +27639,7 @@ ${events}` : prompt;
       homeUpdateChecks: literal(true).optional(),
       /**
        * The first mate's computer resets itself when this Mac's Reset
-       * Infinitary row asks (`inf:home-reset:start`, the `home-reset` contract
+       * HeyGM row asks (`inf:home-reset:start`, the `home-reset` contract
        * change), so Settings → General offers that row (docs/reset.md).
        */
       homeResets: literal(true).optional(),
@@ -27736,7 +27736,7 @@ ${events}` : prompt;
       /**
        * The first mate there is too old to show a task's browser here (the
        * `browser-from-any-view` contract change), so its view says to update
-       * Infinitary there (docs/view.md, "A task's browser on a view").
+       * HeyGM there (docs/view.md, "A task's browser on a view").
        */
       browserNeedsUpdateThere: literal(true).optional(),
       /**
@@ -27771,7 +27771,7 @@ ${events}` : prompt;
       /**
        * The first mate there does not answer Settings -> Secrets from a view
        * (the `secrets-from-a-view` contract change), so Secrets says to update
-       * Infinitary there (docs/view.md, "Settings on a view").
+       * HeyGM there (docs/view.md, "Settings on a view").
        */
       secretsNeedUpdateThere: literal(true).optional(),
       /**
@@ -27829,7 +27829,7 @@ ${events}` : prompt;
   _enum(["view", "work"]);
   const deviceSystemSchema = _enum(["macos", "linux", "windows", "ios", "android"]);
   const deviceChipSchema = _enum(["arm64", "x64"]);
-  const PAIRING_LINK_PREFIX = "infinitary://join?";
+  const PAIRING_LINK_PREFIX = "heygm://join?";
   const KEY_TEXT_PATTERN = /^[A-Za-z0-9_-]{43}$/;
   const keyTextSchema = string().regex(KEY_TEXT_PATTERN);
   const deviceNameSchema = string().trim().min(1).max(64).regex(/^[^\p{Cc}\p{Cf}\p{Zl}\p{Zp}]+$/u);
@@ -28011,12 +28011,12 @@ ${events}` : prompt;
      */
     otherVersion: deviceOtherVersionSchema.optional(),
     /**
-     * The version of Infinitary its work runs, while connected on this
+     * The version of HeyGM its work runs, while connected on this
      * computer's version; one on another version says it in `otherVersion`.
      */
     workVersion: string().min(1).max(64).optional(),
     /**
-     * The Infinitary app open on it now, while it controls this computer:
+     * The HeyGM app open on it now, while it controls this computer:
      * its version, and how it compares with this computer's. Absent while no
      * app is open there, when this computer cannot tell.
      */
@@ -28090,7 +28090,7 @@ ${events}` : prompt;
     packageLine: string().min(1).max(2048).optional(),
     /**
      * `packageLine` is a guess: its hello is older than the package kind's
-     * and names none, so the line updates Infinitary's Ubuntu package, which
+     * and names none, so the line updates HeyGM's Ubuntu package, which
      * it may not run. Sent beside `packageLine` alone.
      */
     packageLineUbuntu: literal(true).optional(),
@@ -29064,7 +29064,7 @@ ${events}` : prompt;
     budget: accountBudgetSchema.optional(),
     /**
      * Use saved resets on their own (docs/quota.md "Saved resets on their
-     * own"): with work waiting on its spent Codex allowance, Infinitary may
+     * own"): with work waiting on its spent Codex allowance, HeyGM may
      * use one of its saved resets without a click. Absent is off.
      */
     useSavedResets: boolean().optional(),
@@ -29092,14 +29092,14 @@ ${events}` : prompt;
     organization: string().optional(),
     /**
      * Which login a Claude subscription on this computer uses: its own Claude
-     * Code folder, signed in for Infinitary only, or the Terminal's login an
+     * Code folder, signed in for HeyGM only, or the Terminal's login an
      * account connected before each kept its own folder still uses
      * (docs/claude-client.md). Absent for other accounts.
      */
     claudeLogin: _enum(["own-folder", "terminal"]).optional(),
     /**
      * Which login an Antigravity account on this computer uses: its own folder
-     * in the vault, signed in for Infinitary only, or the Terminal's Keychain
+     * in the vault, signed in for HeyGM only, or the Terminal's Keychain
      * sign-in an account connected before each kept its own folder still uses
      * (docs/antigravity-client.md). Absent for other accounts.
      */
@@ -29198,7 +29198,7 @@ ${events}` : prompt;
     /** A model's own `baseUrl` or `api` that differs from its connection's. */
     "model-address",
     "model-headers",
-    /** Another Pi setting Infinitary does not read, such as `promptCache`. */
+    /** Another Pi setting HeyGM does not read, such as `promptCache`. */
     "unused",
     /** Kept history and the summary's room do not fit the model's window. */
     "compaction"
@@ -29207,7 +29207,7 @@ ${events}` : prompt;
     /** Its name is a provider Pi has built in, which it would repoint. */
     "built-in",
     "address",
-    /** No `api`, or one Infinitary does not speak. */
+    /** No `api`, or one HeyGM does not speak. */
     "protocol",
     /** A setting has the wrong shape, such as a model without an id or one listed twice. */
     "invalid"
@@ -30582,7 +30582,7 @@ ${events}` : prompt;
      */
     batchesOffered: boolean().optional(),
     /**
-     * The settings its own `.infinitary/settings.json` sets, which `scope`,
+     * The settings its own `.heygm/settings.json` sets, which `scope`,
      * `rigor` and `noChecks` above already read, and a change to it waiting
      * for the captain's Apply (docs/project-files.md, "Settings"); absent
      * while the file sets nothing and nothing waits.
@@ -30673,9 +30673,9 @@ ${events}` : prompt;
       name: settingsRunbookFormalVerificationName,
       description: settingsRunbookFormalVerificationDescription
     },
-    "from-firstmate": {
-      name: settingsRunbookFromFirstmateName,
-      description: settingsRunbookFromFirstmateDescription
+    "game-craft": {
+      name: settingsRunbookGameCraftName,
+      description: settingsRunbookGameCraftDescription
     },
     heartbeat: {
       name: settingsRunbookHeartbeatName,
@@ -30910,7 +30910,7 @@ ${events}` : prompt;
     words: string().optional(),
     /** The Firstmate's reply line, or null while none has been given. */
     reply: lastTurnReplySchema.nullable(),
-    /** The message came from the captain's own command, `infinitary-axi`, not the window. */
+    /** The message came from the captain's own command, `heygm-axi`, not the window. */
     through: throughSchema.optional(),
     /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
     spoken: literal(true).optional(),
@@ -31096,7 +31096,7 @@ ${events}` : prompt;
      */
     line: string().min(1).max(2048).optional(),
     /**
-     * `line` is a guess at Infinitary's Ubuntu package, for a computer whose
+     * `line` is a guess at HeyGM's Ubuntu package, for a computer whose
      * hello names no package kind (`DeviceView.packageLineUbuntu`). Sent
      * beside `line` alone, so the two are always shown together.
      */
@@ -31659,7 +31659,7 @@ ${events}` : prompt;
       name: string().optional()
     }),
     /**
-     * A paired computer out of reach when Infinitary was reset came back and
+     * A paired computer out of reach when HeyGM was reset came back and
      * heard it was removed, or stayed out of reach for the 30 days the reset
      * waits (docs/reset.md, "Computers out of reach"). `name` is how the old
      * first mate's list named it.
@@ -31810,7 +31810,7 @@ ${events}` : prompt;
     object({
       type: literal("user_turn"),
       text: string(),
-      /** Sent from the captain's own command, `infinitary-axi`, not the window. */
+      /** Sent from the captain's own command, `heygm-axi`, not the window. */
       through: throughSchema.optional(),
       /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
       spoken: literal(true).optional(),

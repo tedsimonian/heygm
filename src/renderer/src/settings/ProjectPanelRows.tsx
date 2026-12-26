@@ -13,14 +13,14 @@ import { useSettingSave } from "./useSettingSave";
 
 /**
  * Settings, Panels' From your projects (docs/project-files.md, "Panels"):
- * each panel a repository's own `.infinitary/panels/` folder brings,
+ * each panel a repository's own `.heygm/panels/` folder brings,
  * grouped by its project, naming its repository and commit. Its switch
  * puts up the add card the first time; a change the captain did not merge
  * shows each changed file Before and After with Apply, and one asking to
  * read or do more shows Allow, which puts the add card up again.
  */
 export function ProjectPanelGroup() {
-  const saved = useSettingSave(() => window.infinitary.settings.getProjectPanels());
+  const saved = useSettingSave(() => window.heygm.settings.getProjectPanels());
   const policy = useManagedPolicy();
   useEffect(() => {
     void saved.refresh();
@@ -28,7 +28,7 @@ export function ProjectPanelGroup() {
   // An add, an Apply or a move changes what draws, so the list is read again with each redraw;
   // a read that only offers a panel or records a waiting change pushes nothing and shows when the tab opens again.
   useEffect(
-    () => window.infinitary.plugins.personal.onSnapshot(() => void saved.refresh()),
+    () => window.heygm.plugins.personal.onSnapshot(() => void saved.refresh()),
     [saved.refresh],
   );
   useEffect(() => followPolicyChanges(() => void saved.refresh()), [saved.refresh]);
@@ -98,7 +98,7 @@ export function ProjectPanelGroup() {
                           press={() =>
                             void saved.save(async () =>
                               bringForward(
-                                await window.infinitary.settings.applyProjectPanel(
+                                await window.heygm.settings.applyProjectPanel(
                                   panel.id,
                                   panel.waiting?.commit ?? "",
                                 ),
@@ -119,7 +119,7 @@ export function ProjectPanelGroup() {
                         onChange={(enabled) =>
                           void saved.save(async () =>
                             bringForward(
-                              await window.infinitary.settings.setProjectPanel(panel.id, enabled),
+                              await window.heygm.settings.setProjectPanel(panel.id, enabled),
                               panel.id,
                             ),
                           )

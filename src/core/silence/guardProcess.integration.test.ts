@@ -47,7 +47,7 @@ afterAll(() => {
   for (const server of servers.splice(0)) server.kill("SIGKILL");
 });
 
-async function guarded(dataDir = scratchDir("infinitary-guarded-"), speed = SPEED) {
+async function guarded(dataDir = scratchDir("heygm-guarded-"), speed = SPEED) {
   const child = fork(built.server, [
     built.guard,
     dataDir,
@@ -107,7 +107,7 @@ describe.runIf(canPause())("a server the system pauses", () => {
       const starts = join(first.dataDir, "starts.txt");
       await expect
         .poll(() => (existsSync(starts) ? readFileSync(starts, "utf8") : ""), { timeout: 60_000 })
-        .toContain(`/Run /TN "Infinitary guard's test"`);
+        .toContain(`/Run /TN "HeyGM guard's test"`);
     }
     expect(first.noted().match(/is woken/g)?.length).toBeGreaterThanOrEqual(3);
 

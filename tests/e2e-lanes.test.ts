@@ -189,7 +189,7 @@ it("refuses local full runs before setup and points to on-demand CI", () => {
 // The real lanes over fixture specs, with app fixtures removed: a full run never
 // stops at its first failure, and desktop still runs after the parallel lanes fail.
 it("reports every failure and still runs later tests and the desktop lane", () => {
-  const dir = scratchDir("infinitary-lane-failures-");
+  const dir = scratchDir("heygm-lane-failures-");
   writeFileSync(join(dir, "package.json"), JSON.stringify({ type: "module" }));
   const testModule = join(process.cwd(), "node_modules/@playwright/test/index.mjs");
   const spec = (name: string, body: string) =>
@@ -283,7 +283,7 @@ it("reports every failure and still runs later tests and the desktop lane", () =
 // teardown, which ran every untagged journey too; the config's tag reaches
 // every lane, and desktop still runs after the parallel lanes.
 it("keeps every lane, the desktop teardown included, to the tag a run names", () => {
-  const dir = scratchDir("infinitary-lane-tag-");
+  const dir = scratchDir("heygm-lane-tag-");
   writeFileSync(join(dir, "package.json"), JSON.stringify({ type: "module" }));
   const testModule = join(process.cwd(), "node_modules/@playwright/test/index.mjs");
   const tagged = (lane: string) =>
@@ -318,7 +318,7 @@ it("keeps every lane, the desktop teardown included, to the tag a run names", ()
     suites?: RunSuite[];
   };
   const ranWith = (tag: string) => {
-    const env: NodeJS.ProcessEnv = { ...process.env, CI: "true", INFINITARY_E2E_TAG: tag };
+    const env: NodeJS.ProcessEnv = { ...process.env, CI: "true", HEYGM_E2E_TAG: tag };
     delete env.PLAYWRIGHT_JSON_OUTPUT_FILE;
     const run = spawnSync(
       process.execPath,
@@ -362,7 +362,7 @@ it("keeps every lane, the desktop teardown included, to the tag a run names", ()
 // the runner starts workers, which reload the config without CLI file arguments.
 for (const ci of ["", "true"]) {
   it(`executes ${ci ? "an unfiltered CI run" : "a focused local file"} through the project config`, () => {
-    const dir = scratchDir("infinitary-ci-only-");
+    const dir = scratchDir("heygm-ci-only-");
     writeFileSync(join(dir, "package.json"), JSON.stringify({ type: "module" }));
     const spec = join(dir, "probe.spec.ts");
     // Resolve Playwright from the project, not from the scratch directory.

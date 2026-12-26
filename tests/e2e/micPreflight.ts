@@ -31,7 +31,7 @@ export function micPreflightFailure(probe: MicProbe): string | null {
  * The run's switch for this check: "1" asks for it on any Mac, and "0" turns
  * it off for a run whose specs open no microphone.
  */
-export const MIC_PREFLIGHT = "INFINITARY_E2E_MIC_PREFLIGHT";
+export const MIC_PREFLIGHT = "HEYGM_E2E_MIC_PREFLIGHT";
 
 /**
  * Whether the run checks the microphone: in a virtual Mac or when asked with

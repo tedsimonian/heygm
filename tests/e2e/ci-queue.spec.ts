@@ -19,7 +19,7 @@ import { factsStrip, showCard } from "./stack";
 // own queue reads as waiting there on its merge card, with how long, never as running.
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires the fixture argument before testInfo.
 test("a merge card whose checks wait in its CI's queue says so in its Checks state", async ({}, testInfo) => {
-  const home = scratchDir("infinitary-ci-queue-");
+  const home = scratchDir("heygm-ci-queue-");
   const db = openDatabase(home);
   const tasks = new TaskService({ db });
   const worktreeDir = join(home, "worktree");
@@ -71,7 +71,7 @@ test("a merge card whose checks wait in its CI's queue says so in its Checks sta
       new RegExp(`${checkQueuedWords().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} for 4[01]m`),
     );
     await expect(facts.cell("checks")).not.toContainText("running");
-    const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+    const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
     await regionShot(
       facts.strip,
       evidence ? join(evidence, "merge-card-queued-after.png") : testInfo.outputPath("queued.png"),

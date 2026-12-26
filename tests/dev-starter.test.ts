@@ -38,7 +38,7 @@ const git = (cwd: string, args: string[]) => {
 
 /** A copy on its first commit, with main's next commit already fetched, as the app's check leaves it. */
 function copyBehind(nextChangesPackages: boolean) {
-  const copy = join(scratchDir("infinitary-dev-starter-"), "copy");
+  const copy = join(scratchDir("heygm-dev-starter-"), "copy");
   run(process.cwd(), "init", "--quiet", "--initial-branch=main", copy);
   writeFileSync(join(copy, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
   writeFileSync(join(copy, "README.md"), "one\n");
@@ -63,7 +63,7 @@ async function starter(
   apps: App[],
   steps: { install?: number[]; prepare?: number[]; stopAt?: "install" } = {},
 ) {
-  const session = scratchDir("infinitary-dev-session-");
+  const session = scratchDir("heygm-dev-session-");
   const seen: StarterSession[] = [];
   const ran: string[] = [];
   const said: string[] = [];
@@ -204,7 +204,7 @@ describe("pnpm dev's starter", () => {
   });
 
   it("starts the app once, without updates, in a folder git cannot read", async () => {
-    const folder = scratchDir("infinitary-dev-archive-");
+    const folder = scratchDir("heygm-dev-archive-");
     const ended = await starter(folder, [() => 4]);
     expect(ended).toMatchObject({ code: 4, ran: ["start without updates"], head: null });
     expect(ended.said.join("\n")).toContain("Git cannot read this copy");

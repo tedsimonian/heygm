@@ -88,7 +88,7 @@ describe("a window from another device where this computer asks for a yes", () =
   it("is refused while it waits, admitted once the person here allows it, and cut when the yes ends", async () => {
     let required = true;
     const yes = createLocalYes({
-      folder: scratchDir("infinitary-connection-yes-"),
+      folder: scratchDir("heygm-connection-yes-"),
       required: () => required,
       computer: () => "Office Mac",
     });

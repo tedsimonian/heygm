@@ -56,7 +56,7 @@ function project(dir: string) {
 }
 
 it("names the changed files the batch's own .gitattributes does not mark generated, whatever the generators wrote there", () => {
-  const dir = scratchDir("infinitary-batch-regenerate-");
+  const dir = scratchDir("heygm-batch-regenerate-");
   const { git, write } = project(dir);
   const root = join(dir, "work");
   mkdirSync(root);
@@ -166,7 +166,7 @@ it("regenerates the phone's message files first, and the project marks every one
     expect.arrayContaining([
       "android/app/src/main/res/values/strings.xml",
       "android/app/src/test/resources/fixtures/PhoneWords.generated.json",
-      "ios/Infinitary/InfinitaryApp/de.lproj/InfoPlist.strings",
+      "ios/HeyGM/HeyGMApp/de.lproj/InfoPlist.strings",
     ]),
   );
   expect(notGenerated(process.cwd(), written)).toEqual([]);
@@ -175,7 +175,7 @@ it("regenerates the phone's message files first, and the project marks every one
 type Step = { run: string; env: Record<string, string> };
 
 it("pushes the regenerated files as one commit on the batch branch, then ends once the app's own push moves the branch on", () => {
-  const dir = scratchDir("infinitary-batch-push-regenerated-");
+  const dir = scratchDir("heygm-batch-push-regenerated-");
   const { gitEnv, git, write } = project(dir);
   // Where the project lives, a batch branch on it, and the job's checkout of the batch's version.
   const bare = join(dir, "project.git");
@@ -185,10 +185,10 @@ it("pushes the regenerated files as one commit on the batch branch, then ends on
   write(seed, "ios/App/Words.generated.swift", "let words = 1\n");
   git(seed, "add", "-A");
   git(seed, "commit", "-q", "-m", "feat(cards): two changes in one batch");
-  git(seed, "push", "-q", "origin", "HEAD:refs/heads/infinitary-batch/one");
+  git(seed, "push", "-q", "origin", "HEAD:refs/heads/heygm-batch/one");
   const head = git(seed, "rev-parse", "HEAD");
   const workspace = join(dir, "workspace");
-  git(dir, "clone", "-q", "--branch", "infinitary-batch/one", bare, workspace);
+  git(dir, "clone", "-q", "--branch", "heygm-batch/one", bare, workspace);
 
   // What the regenerate job handed on: the generators' difference and the commit's words.
   write(seed, "ios/App/Words.generated.swift", "let words = 2\n");
@@ -205,21 +205,21 @@ it("pushes the regenerated files as one commit on the batch branch, then ends on
   // the step's `sleep`, as a shell function, since a login's own shell
   // set-up may set PATH again.
   const appPush = [
-    `git -C "${seed}" fetch -q origin infinitary-batch/one`,
+    `git -C "${seed}" fetch -q origin heygm-batch/one`,
     `git -C "${seed}" checkout -q FETCH_HEAD`,
     `git -C "${seed}" -c user.name=app -c user.email=app@localhost commit -q --allow-empty -m "the app's push"`,
-    `git -C "${seed}" push -q --force origin HEAD:refs/heads/infinitary-batch/one`,
+    `git -C "${seed}" push -q --force origin HEAD:refs/heads/heygm-batch/one`,
   ].join(" && ");
 
   const job = (
-    loadYamlFile(".github/workflows/batch-checks.yml") as {
+    loadYamlFile(".github/upstream-workflows/batch-checks.yml") as {
       jobs: { "push-regenerated": { steps: Partial<Step>[] } };
     }
   ).jobs["push-regenerated"];
   const step = job.steps.find((candidate) => candidate.run) as Step;
   const contexts = {
     inputs: { trigger: "Merge batch", head },
-    github: { head_ref: "infinitary-batch/one" },
+    github: { head_ref: "heygm-batch/one" },
     runner: { temp: dir },
   };
   const env = Object.fromEntries(
@@ -236,7 +236,7 @@ it("pushes the regenerated files as one commit on the batch branch, then ends on
   expect(ran.stdout).toContain("The branch moved on to");
 
   // The regenerated commit sits on the batch's version with the generated file alone.
-  const pushed = git(bare, "rev-parse", "infinitary-batch/one~1");
+  const pushed = git(bare, "rev-parse", "heygm-batch/one~1");
   expect(git(bare, "rev-parse", `${pushed}^`)).toBe(head);
   expect(git(bare, "diff", "--name-only", head, pushed)).toBe("ios/App/Words.generated.swift");
   expect(git(bare, "show", `${pushed}:ios/App/Words.generated.swift`)).toBe("let words = 2");
@@ -258,7 +258,7 @@ type Job = {
  * failed. A job that starts is taken to pass.
  */
 function startedAfterFirstJob(result: "success" | "failure", changed: string): string[] {
-  const { jobs } = loadYamlFile(".github/workflows/batch-checks.yml") as {
+  const { jobs } = loadYamlFile(".github/upstream-workflows/batch-checks.yml") as {
     jobs: Record<string, Job>;
   };
   const needs = (id: string) => [jobs[id]?.needs ?? []].flat();
@@ -302,7 +302,7 @@ function startedAfterFirstJob(result: "success" | "failure", changed: string): s
 // the language checks in the code checks four and a half minutes in, while
 // every lane ran on until the stop, nine to eleven minutes in.
 it("checks languages and messages in the batch's first job, after regenerating, and starts no other job when they fail", () => {
-  const { jobs } = loadYamlFile(".github/workflows/batch-checks.yml") as {
+  const { jobs } = loadYamlFile(".github/upstream-workflows/batch-checks.yml") as {
     jobs: Record<string, Job>;
   };
   const steps = jobs.regenerate?.steps ?? [];
@@ -322,7 +322,7 @@ it("checks languages and messages in the batch's first job, after regenerating, 
 
 // The records check reads each changed text as it was where the batch left main.
 it("still finds where the batch left main after the first job fetches a main that has moved on", () => {
-  const dir = scratchDir("infinitary-batch-base-");
+  const dir = scratchDir("heygm-batch-base-");
   const env = {
     PATH: process.env.PATH,
     HOME: dir,
@@ -340,15 +340,15 @@ it("still finds where the batch left main after the first job fetches a main tha
   git(dir, "init", "-q", "-b", "main", up);
   git(up, "commit", "-q", "--allow-empty", "-m", "the folder");
   const left = git(up, "rev-parse", "HEAD");
-  git(up, "switch", "-q", "-c", "infinitary-batch/one");
+  git(up, "switch", "-q", "-c", "heygm-batch/one");
   git(up, "commit", "-q", "--allow-empty", "-m", "approved");
   // The job checks out the whole history, then main lands another commit.
   const job = join(dir, "job");
-  git(dir, "clone", "-q", "--branch=infinitary-batch/one", `file://${up}`, job);
+  git(dir, "clone", "-q", "--branch=heygm-batch/one", `file://${up}`, job);
   git(up, "switch", "-q", "main");
   git(up, "commit", "-q", "--allow-empty", "-m", "main moved on");
   const { steps } = (
-    loadYamlFile(".github/workflows/batch-checks.yml") as {
+    loadYamlFile(".github/upstream-workflows/batch-checks.yml") as {
       jobs: { regenerate: { steps: { run?: string }[] } };
     }
   ).jobs.regenerate;

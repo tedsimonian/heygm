@@ -34,7 +34,7 @@ export async function untilWelcomed(page: Page): Promise<void> {
       () =>
         unlessReplaced(
           page.evaluate(() =>
-            window.infinitary.devices.list().then(
+            window.heygm.devices.list().then(
               () => true,
               () => false,
             ),

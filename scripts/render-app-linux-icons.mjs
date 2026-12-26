@@ -1,7 +1,7 @@
 // Builds packaging/build/linux-icons/, the Linux packages' icon set, from
 // packaging/build/icon.png: one NxN.png for each size, resized with macOS's
 // sips (macOS only). Given a folder of NxN.png files, electron-builder installs
-// each as /usr/share/icons/hicolor/NxN/apps/infinitary.png; given one PNG, it
+// each as /usr/share/icons/hicolor/NxN/apps/heygm.png; given one PNG, it
 // installs that PNG at its own size alone.
 // A desktop finds the menu entry's icon only in a folder its hicolor theme's
 // index.theme lists, and the 1024px picture alone sat in 1024x1024, which no

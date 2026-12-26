@@ -1,6 +1,6 @@
 /**
  * Which outside items an intake round owes a look, in batches (docs/outside-intake.md, "The list").
- * It reads only metadata the list step saved with `infinitary-forge-axi read --fields ... > file`:
+ * It reads only metadata the list step saved with `heygm-forge-axi read --fields ... > file`:
  * numbers, times, logins, author associations, labels and comment counts, never an item's words;
  * and the items already in flight from the task record answers it saved (in-flight.mjs). It names
  * each GitHub read still to save as a whole command, since the list step never prints a saved file
@@ -228,7 +228,7 @@ export function botCommentsToRead({ open = [], comments = [] }) {
   return comments.filter((c) => loginOf(c) === WORKFLOW_BOT && c.id && undecided.has(issueOf(c))).map((c) => c.id);
 }
 
-/** One saved answer, as `infinitary-forge-axi read` prints it (TOON) or as JSON. */
+/** One saved answer, as `heygm-forge-axi read` prints it (TOON) or as JSON. */
 export function parseSaved(text, file = "answer") {
   const trimmed = text.trim();
   let value;
@@ -250,7 +250,7 @@ function savedWords(value) {
   return words;
 }
 
-/** How `infinitary-forge-axi read` prints an empty list in place of `[]`: `0 items`, `0 workflow_runs`. */
+/** How `heygm-forge-axi read` prints an empty list in place of `[]`: `0 items`, `0 workflow_runs`. */
 const NO_ITEMS = /^0 \w+$/;
 const asList = (inner) => (Array.isArray(inner) ? inner : typeof inner === "string" && NO_ITEMS.test(inner) ? [] : undefined);
 
@@ -422,7 +422,7 @@ export function readsToSave(saved, { repo, since = null, now = Date.now(), pageS
     want("handoff-run", `${base}/actions/workflows/intake-handoff.yml/runs?branch=main&event=workflow_dispatch&status=success&per_page=100`, ["workflow_runs.id"]);
     want("handoff-artifact", `${base}/actions/artifacts?name=intake-handoff&per_page=100`, ["artifacts.id", "artifacts.expired", "artifacts.created_at", "artifacts.workflow_run.id"]);
     if (run && artifact && !("handoff-index" in pages))
-      reads.push({ file: "handoff-index", command: `infinitary-forge-axi artifact --run-id ${run} --artifact-id ${artifact} --file index.json` });
+      reads.push({ file: "handoff-index", command: `heygm-forge-axi artifact --run-id ${run} --artifact-id ${artifact} --file index.json` });
   }
   return reads;
 }
@@ -481,7 +481,7 @@ const recordScope = (since, saved, now) => ({
 });
 
 const readCommand = (read, dir) =>
-  `${read.command ?? `infinitary-forge-axi read --path ${shellWord(read.path)} ${read.fields.map((field) => `--fields ${field}`).join(" ")}`} > ${shellWord(join(dir, read.file))}`;
+  `${read.command ?? `heygm-forge-axi read --path ${shellWord(read.path)} ${read.fields.map((field) => `--fields ${field}`).join(" ")}`} > ${shellWord(join(dir, read.file))}`;
 
 function main() {
   let parsed;

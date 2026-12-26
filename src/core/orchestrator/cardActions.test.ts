@@ -446,7 +446,7 @@ describe("a crewmate's integration approval card (INF-2993)", () => {
   });
 
   /**
-   * `infinitary-axi` as the captain runs it, reaching this harness's card
+   * `heygm-axi` as the captain runs it, reaching this harness's card
    * actions the way the app's door does: a typed refusal is the press's
    * `refusal`, any other throw the request's refused words.
    */
@@ -718,7 +718,7 @@ describe('Yes, and make it standing on a crewmate\'s kept write (docs/forge.md, 
     seedProject(h.db, {
       id: "meter",
       name: "meter",
-      path: scratchDir("infinitary-meter-"),
+      path: scratchDir("heygm-meter-"),
       origin: "https://github.com/meter-co/meter.git",
       delivery: "direct-pr",
     });
@@ -818,7 +818,7 @@ describe('Yes, and make it standing on a crewmate\'s kept write (docs/forge.md, 
     seedProject(h.db, {
       id: "other",
       name: "other",
-      path: scratchDir("infinitary-other-"),
+      path: scratchDir("heygm-other-"),
       origin: "https://github.com/meter-co/other.git",
       delivery: "direct-pr",
     });
@@ -872,7 +872,7 @@ describe('Yes, and make it standing on a crewmate\'s kept write (docs/forge.md, 
     seedProject(h.db, {
       id: "meter",
       name: "meter",
-      path: scratchDir("infinitary-meter-"),
+      path: scratchDir("heygm-meter-"),
       origin: "https://github.com/meter-co/meter.git",
       delivery: "direct-pr",
     });
@@ -913,7 +913,7 @@ describe('Yes, and make it standing on a crewmate\'s kept write (docs/forge.md, 
     seedProject(h.db, {
       id: "meter",
       name: "meter",
-      path: scratchDir("infinitary-meter-"),
+      path: scratchDir("heygm-meter-"),
       origin: "https://github.com/meter-co/meter.git",
       delivery: "direct-pr",
     });
@@ -943,7 +943,7 @@ describe('Yes, and make it standing on a crewmate\'s kept write (docs/forge.md, 
     seedProject(h.db, {
       id: "meter",
       name: "meter",
-      path: scratchDir("infinitary-meter-"),
+      path: scratchDir("heygm-meter-"),
       origin: "https://github.com/meter-co/meter.git",
       delivery: "direct-pr",
     });

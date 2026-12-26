@@ -15,7 +15,7 @@ export const LEFTOVER_BRANCH_AGE_MS = 24 * 60 * 60_000;
 /** How often a project's pass looks for them. */
 export const LEFTOVER_LOOK_MS = 60 * 60_000;
 
-const LEFTOVER_REF = "refs/infinitary/batch/leftover";
+const LEFTOVER_REF = "refs/heygm/batch/leftover";
 
 export type LeftoverInput = {
   repoDir: string;

@@ -24,7 +24,7 @@ vi.setConfig({ testTimeout: 15_000 });
 /**
  * A Claude crewmate's commits and pull requests carry no attribution (the
  * captain, 2026-10-15: "disable commit and PR author attribution for all
- * claude crewmates in infinitary (it's a claude setting)"), on the client the
+ * claude crewmates in heygm (it's a claude setting)"), on the client the
  * product would run - the override, else the installed one, else the SDK's
  * own copy - boxed by the e2e stub (`tests/e2e/mockClaudeClient.ts` turn
  * mode) and opened through Claude's factory the way the supervisor opens it.
@@ -72,7 +72,7 @@ afterEach(async () => {
  * that runs the SDK's query (or the one handed in).
  */
 function boxedCrewmate(sdkQuery?: ClaudeQueryFactory) {
-  const home = scratchDir("infinitary-claude-attribution-home-");
+  const home = scratchDir("heygm-claude-attribution-home-");
   const client = resolveClaudeExecutable();
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, maxRetries: 0, ...(client ? { client } : {}) },
@@ -85,7 +85,7 @@ function boxedCrewmate(sdkQuery?: ClaudeQueryFactory) {
     join(skill, "SKILL.md"),
     "---\nname: release\ndescription: How this project is released.\n---\nTag, then publish.\n",
   );
-  const env = { PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub };
+  const env = { PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: stub };
   const factory = createClaudeSessionFactory({
     configDir: join(home, ".claude"),
     env: () => env,
@@ -99,7 +99,7 @@ function boxedCrewmate(sdkQuery?: ClaudeQueryFactory) {
     ...(sdkQuery ? { query: sdkQuery } : {}),
   });
   const spec = crewmateSessionSpec(
-    appPathsFor(scratchDir("infinitary-claude-attribution-app-")),
+    appPathsFor(scratchDir("heygm-claude-attribution-app-")),
     {
       ...crewmateToolDelegate(),
       machineId: LOCAL_MACHINE_ID,

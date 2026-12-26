@@ -19,7 +19,7 @@ import { mcpIntegration } from "./mcpIntegration";
  * effects from a known table, a send's yes covering one conversation, and a
  * 429 holding that tool alone for its Retry-After. The stand-in Slack
  * (`tests/helpers/slackStandIn.ts`) stands at Slack's address through the
- * binding's `slackReach`, as `INFINITARY_SLACK_URL` puts it in a run.
+ * binding's `slackReach`, as `HEYGM_SLACK_URL` puts it in a run.
  */
 
 vi.setConfig({ testTimeout: 10_000 });

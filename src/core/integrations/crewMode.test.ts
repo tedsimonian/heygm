@@ -189,7 +189,7 @@ describe("the crew's mode on an integration call", () => {
     expect(reviews).toEqual([
       {
         taskId: "task-1",
-        tool: "infinitary-integrations-axi call",
+        tool: "heygm-integrations-axi call",
         input: JSON.stringify({
           name: "Linear",
           action: "create",

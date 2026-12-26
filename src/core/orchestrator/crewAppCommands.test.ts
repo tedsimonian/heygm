@@ -60,7 +60,7 @@ const TOOL_CHANGE = contractChange("app-command-tool");
 const REMOTE = "mac-studio";
 
 function reachAt(place: Place, version: string, setting: string | undefined) {
-  const env = setting === undefined ? {} : { INFINITARY_APP_TOOL_COMMANDS: setting };
+  const env = setting === undefined ? {} : { HEYGM_APP_TOOL_COMMANDS: setting };
   return {
     appToolCommands: (backend: string) => appToolCommandsOn("crewmate", backend, { version, env }),
     ...(place.local && place.grant ? { taskCommands: { grantAppTools: () => undefined } } : {}),

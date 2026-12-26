@@ -256,7 +256,7 @@ Commands should obtain credentials rather than contain literal tokens themselves
 `customApiToken.ts` owns each transport’s in-memory token, expiry and shared in-flight renewal.
 Before a request, an absent or expired token runs the command; **Refresh after (seconds)** defaults to Claude Code’s five-minute interval and accepts the lifetime the token issuer specifies.
 The command may run for ten minutes, as Claude Code’s helper does; stdout is bounded by the existing 8 KiB bearer contract plus a line ending, validated as one token, and stderr and raw child errors are discarded.
-It receives no input, so an expired corporate sign-in must be renewed outside Infinitary.
+It receives no input, so an expired corporate sign-in must be renewed outside HeyGM.
 A 401 before a successful response runs it again and retries that identical request once; a second 401 fails safely, and a 403 never triggers renewal.
 The optional `model/info` request is the exception: its 401 neither runs the command again nor retries, since the model list just took the same token ("Setup, models and selection", item 4).
 Simultaneous requests share renewal and do not renew a token another request already replaced after a refusal.
@@ -481,7 +481,7 @@ Disconnect or an applied replacement meanwhile ends it.
 A crewmate or the first mate that cannot reach its custom connection raises the usual sign-in card, which names the connection and says to press Edit and then Save in Settings → Intelligence to check it again (`CrewServing.signInCardBody`, `FirstmateSeat.signInCardBody`).
 Like every sign-in card, it never quotes the failure: Pi's own text names its terminal sign-in and paths into the app's files, so the raw text stays on the task's timeline or the first mate turn's records.
 Every consumer (turns, compaction and decision/background sessions) uses this same guarded stream; custom sessions disable automatic provider retries.
-Infinitary does not estimate each request's tokens or refuse it for the documented window before it is sent.
+HeyGM does not estimate each request's tokens or refuse it for the documented window before it is sent.
 A first mate's or crewmate's prompt is the exception: it is measured with Pi's character estimate before it is sent, shortened first, and never sent past the window less the smaller of Pi's 16,384 and the session's compaction reserve (`docs/inbox.md`, "The honest retry").
 When the model's instructions,
 tool schemas and output limit already fill its window,
@@ -543,7 +543,7 @@ Neither policy prevents implicit server logging/caching.
 
 A team can define its custom connections once, in a file in Pi's `models.json` format that each computer reads (`src/core/pi/customApiFile.ts`).
 Each entry under `providers` is one connection: `name`, `baseUrl`, `api` (`openai-completions`, `openai-responses` or `anthropic-messages`), visible `headers`, `compat`, and `models[]` with `id`, `name`, `contextWindow`, `maxTokens`, `input`, `cost`, `reasoning`, `thinkingLevelMap`, `samplingParams` and `samplingParamsByThinkingLevel`.
-Infinitary's own keys sit in an `infinitary` object:
+HeyGM's own keys sit in an `heygm` object:
 on the provider,
 `secretHeaders` (header names each computer types a value for) and `compaction`;
 on a model,
@@ -571,7 +571,7 @@ A model's check sends a picture only when its `input` names `image`.
 
 ### Request fields
 
-Pi's `compat.cacheControlFormat: "anthropic"` on `openai-completions` turns Short on for a model whose `infinitary.cacheRetention` says nothing,
+Pi's `compat.cacheControlFormat: "anthropic"` on `openai-completions` turns Short on for a model whose `heygm.cacheRetention` says nothing,
 as Pi itself caches short wherever the file names it;
 a stated retention wins,
 None included.
@@ -608,7 +608,7 @@ A paused connection keeps its key and its checks and offers no model to the crew
 Approving at a new address saves a separate connection, as an edit does ("Lifecycle" below).
 
 The file never supplies a credential.
-Each of these is listed as not used on the connection: `apiKey`, a header value Pi would fill from an environment variable or a command (a `$NAME` or `${NAME}` anywhere, or a leading `!`; `$$` and `$!` are a plain `$` and `!`), `oauth`, `authHeader`, `modelOverrides`, a model's own `baseUrl`, `api` or `headers`, cost tiers and any key Infinitary does not read.
+Each of these is listed as not used on the connection: `apiKey`, a header value Pi would fill from an environment variable or a command (a `$NAME` or `${NAME}` anywhere, or a leading `!`; `$$` and `$!` are a plain `$` and `!`), `oauth`, `authHeader`, `modelOverrides`, a model's own `baseUrl`, `api` or `headers`, cost tiers and any key HeyGM does not read.
 A provider named like one of Pi's built-in providers is refused.
 Stated compaction values replace Pi's own (20,000 tokens kept, 16,384 reserved), bounded by the model's window, with kept turns bounded by what the reserve the session gives Pi leaves of it; a model whose window cannot hold them is warned of.
 

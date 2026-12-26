@@ -47,11 +47,11 @@ const MAC_QUEUES = JSON.stringify({
 });
 
 describe("batch-checks.yml", () => {
-  const batch = workflow(".github/workflows/batch-checks.yml");
+  const batch = workflow(".github/upstream-workflows/batch-checks.yml");
 
   it("sweeps with every journey, PC test groups and the Mac lanes on GitHub's Macs", () => {
     const sweep = batch.jobs.sweep!;
-    expect(sweep.uses).toBe("./.github/workflows/verify.yml");
+    expect(sweep.uses).toBe("./.github/upstream-workflows/verify.yml");
     expect(sweep.with).toMatchObject({
       hosted: true,
       fleet_tests: true,
@@ -81,10 +81,10 @@ describe("batch-checks.yml", () => {
   it("runs the critical path on the batch's version, on hosted Linux, in a job of its own", () => {
     const job = batch.jobs["critical-path"];
     const sweep = batch.jobs.sweep;
-    const change = workflow(".github/workflows/ci.yml").jobs.build?.steps?.find(
+    const change = workflow(".github/upstream-workflows/ci.yml").jobs.build?.steps?.find(
       (step) => step.id === "critical-path",
     );
-    expect(job?.uses).toBe("./.github/workflows/source-journeys.yml");
+    expect(job?.uses).toBe("./.github/upstream-workflows/source-journeys.yml");
     expect(job?.with).toMatchObject({
       ref: sweep?.with?.ref,
       hosted: true,
@@ -105,9 +105,11 @@ describe("batch-checks.yml", () => {
   // so they run before a merge.
   it("runs the Linux startup fixtures on the batch's version, on hosted Ubuntu", () => {
     const job = batch.jobs.startup!;
-    expect(job.uses).toBe("./.github/workflows/linux-startup.yml");
+    expect(job.uses).toBe("./.github/upstream-workflows/linux-startup.yml");
     expect(job.with!.ref).toBe(batch.jobs.sweep!.with!.ref);
-    const fixtures = workflow(".github/workflows/linux-startup.yml").jobs["runtime-facts"]!;
+    const fixtures = workflow(".github/upstream-workflows/linux-startup.yml").jobs[
+      "runtime-facts"
+    ]!;
     expect(fixtures["runs-on"]).toBe("ubuntu-24.04");
     const checkout = fixtures.steps!.find((step) => step.uses?.startsWith("actions/checkout@"))!;
     expect(workflowString(String(checkout.with!.ref), { inputs: { ref: head } })).toBe(head);
@@ -119,8 +121,10 @@ describe("batch-checks.yml", () => {
 // on the platform whose job failed. The files are ones this repository's
 // sweeps failed.
 describe("the batch's confirm", () => {
-  const batch = workflow(".github/workflows/batch-checks.yml");
-  const groupConfirm = workflow(".github/workflows/verify.yml").jobs["linux-tests-confirm"]!;
+  const batch = workflow(".github/upstream-workflows/batch-checks.yml");
+  const groupConfirm = workflow(".github/upstream-workflows/verify.yml").jobs[
+    "linux-tests-confirm"
+  ]!;
   const groups = (groupConfirm as { strategy: { matrix: { group: string[] } } }).strategy.matrix
     .group;
 
@@ -189,8 +193,8 @@ describe("the batch's confirm", () => {
         }),
       ),
     ];
-    const lanes = workflow(".github/workflows/verify.yml").jobs.lane!.steps!.filter((step) =>
-      step.uses?.startsWith("actions/upload-artifact@"),
+    const lanes = workflow(".github/upstream-workflows/verify.yml").jobs.lane!.steps!.filter(
+      (step) => step.uses?.startsWith("actions/upload-artifact@"),
     );
     const sweepNames = ["linux-checks", "mac", "parallel", "desktop"].flatMap((lane) =>
       lanes.map((step) =>
@@ -231,7 +235,7 @@ describe("the batch's confirm", () => {
 });
 
 describe("main.yml's sort", () => {
-  const main = workflow(".github/workflows/main.yml");
+  const main = workflow(".github/upstream-workflows/main.yml");
   const needs = (kind: string, result = "success") => ({
     needs: { sort: { result, outputs: { kind, batch: "41600000001" } } },
   });

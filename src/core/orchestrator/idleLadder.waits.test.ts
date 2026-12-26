@@ -817,7 +817,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         taskId: later.id,
         head,
         on: "9b3d5f7a1c2e4f6a8b1d3e5f7a9c2b4d6e8f1a3c",
-        branch: "infinitary-batch/c71d5e90",
+        branch: "heygm-batch/c71d5e90",
         members: [{ taskId: base.id, head: newer }],
         at: 2,
       };

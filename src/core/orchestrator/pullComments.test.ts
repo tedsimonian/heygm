@@ -251,7 +251,7 @@ describe("comments on a pull request", () => {
       commit,
     });
     const open = {
-      branch: "infinitary-batch/ab12",
+      branch: "heygm-batch/ab12",
       head: "c2",
       base: "b0",
       number: 40,

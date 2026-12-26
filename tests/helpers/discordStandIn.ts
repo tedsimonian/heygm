@@ -3,7 +3,7 @@ import type { AddressInfo } from "node:net";
 
 /**
  * A stand-in for Discord's REST API (docs/integrations.md, "Discord"),
- * reached in Discord's place through `INFINITARY_DISCORD_URL`: under
+ * reached in Discord's place through `HEYGM_DISCORD_URL`: under
  * `/api/v10/` it answers the requests a Discord row makes, in the shapes
  * Discord's API reference gives, for one bot in one server, and under
  * `/attachments/` it serves an attachment's bytes as Discord's attachment

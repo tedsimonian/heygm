@@ -216,7 +216,7 @@ export function loadAxi(
       own: {
         usage: "own",
         description:
-          "The run wrapper's request, before it asks the line, for the commands the working copy's .infinitary/settings.json lists as taking their own place (ownPlaceCommands), one per line, its words joined by single spaces. The wrapper starts a program whose leading words match one at once, with no hold.",
+          "The run wrapper's request, before it asks the line, for the commands the working copy's .heygm/settings.json lists as taking their own place (ownPlaceCommands), one per line, its words joined by single spaces. The wrapper starts a program whose leading words match one at once, with no hold.",
         flags: {},
         run: async (args, connection) => {
           if (args.positional.length)
@@ -282,10 +282,7 @@ export function loadAxi(
           "Wait in this computer's line, which this task shows, then run the program with its original input, output, environment and exit status. Processors stay reserved until a complete reading covers verified launch, then measured load counts instead; memory growth stays reserved until the group exits. When the program ends, the wrapper's last line on standard error names the run's peak memory as the line measured it beside the declaration; a later declaration of the same work may use it.",
         flags: { "--processors": "value", "--memory-mib": "value" },
         run: async () => {
-          throw new AxiError(
-            "Run this through the supplied infinitary-load-axi launcher.",
-            "REFUSED",
-          );
+          throw new AxiError("Run this through the supplied heygm-load-axi launcher.", "REFUSED");
         },
       },
       claim: {

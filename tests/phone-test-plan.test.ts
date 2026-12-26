@@ -77,13 +77,13 @@ const built = JSON.parse(readFileSync("tests/fixtures/phone-test-plan/xcode-26.4
 describe("the phone check's built test plan", () => {
   it("names PHONE_TEST_HOME in both the app-hosted and the UI test targets", () => {
     expect(testHomeKeys(built).sort()).toEqual([
-      "InfinitaryTests.EnvironmentVariables.PHONE_TEST_HOME",
-      "InfinitaryUITests.EnvironmentVariables.PHONE_TEST_HOME",
+      "HeyGMTests.EnvironmentVariables.PHONE_TEST_HOME",
+      "HeyGMUITests.EnvironmentVariables.PHONE_TEST_HOME",
     ]);
   });
   it("refuses a plan where the scheme no longer passes a test home", () => {
     const without = structuredClone(built);
-    for (const target of ["InfinitaryTests", "InfinitaryUITests"])
+    for (const target of ["HeyGMTests", "HeyGMUITests"])
       delete without[target].EnvironmentVariables.PHONE_TEST_HOME;
     expect(() => testHomeKeys(without)).toThrow(/no PHONE_TEST_HOME/);
   });
@@ -92,10 +92,10 @@ describe("the phone check's built test plan", () => {
   it("writes each target's test home, budgets and site visit, and turns XCTest's automatic screen capture off", () => {
     const home = "http://127.0.0.1:51573/3f0c9e2a7d4b4c61a8e5f1b2c3d4e5f60718293a4b5c6d7e";
     expect(partPlanEdits(built, { home, budgets: true, siteVisit: false })).toEqual(
-      ["InfinitaryUITests", "InfinitaryTests"].flatMap((target) => [
+      ["HeyGMUITests", "HeyGMTests"].flatMap((target) => [
         [`${target}.EnvironmentVariables.PHONE_TEST_HOME`, home],
-        [`${target}.EnvironmentVariables.INFINITARY_PERF_BUDGETS`, "1"],
-        [`${target}.EnvironmentVariables.INFINITARY_PHONE_SITE_VISIT`, "0"],
+        [`${target}.EnvironmentVariables.HEYGM_PERF_BUDGETS`, "1"],
+        [`${target}.EnvironmentVariables.HEYGM_PHONE_SITE_VISIT`, "0"],
         [`${target}.SystemAttachmentLifetime`, "keepNever"],
       ]),
     );
@@ -104,8 +104,8 @@ describe("the phone check's built test plan", () => {
     // Phone run 43797348609: the edited talk-drafts part's first two passes ran at once on the iPhone's two lanes, each
     // wrote its copy to one path named for the part alone, and the first pass then drove the second pass's test home.
     const products =
-      "/var/folders/p7/f_99nxmj7s16qrxbl0cbpz4r0000gn/T/infinitary-native-AFTDPH/DerivedData/Build/Products";
-    const builtPlan = join(products, "Infinitary_iphonesimulator27.1-arm64.xctestrun");
+      "/var/folders/p7/f_99nxmj7s16qrxbl0cbpz4r0000gn/T/heygm-native-AFTDPH/DerivedData/Build/Products";
+    const builtPlan = join(products, "HeyGM_iphonesimulator27.1-arm64.xctestrun");
     const lanes = ["D2BE64A7-904E-449F-874B-71AD830D05AD", "9B291690-9562-4A2F-B268-AC5CEC9521A9"];
     const copies = lanes.map((simulator) =>
       partPlanPath(builtPlan, "iphone", "talk-drafts", simulator),
@@ -165,7 +165,7 @@ describe("the phone journey's parts", () => {
     ]);
     // The other app-hosted tests ride with the rest part.
     expect(
-      partsRunning("InfinitaryTests/RecoveryTests/testMissingCertificateReusesTheStoredKey"),
+      partsRunning("HeyGMTests/RecoveryTests/testMissingCertificateReusesTheStoredKey"),
     ).toEqual(["rest"]);
   });
   // INF-2625's phone guard: a part names a test the build has, so no part selects nothing.
@@ -224,8 +224,8 @@ describe("the phone journey's parts", () => {
     expect(() => partDevices("everything")).toThrow(/No phone journey part is named everything/);
   });
   it("still runs a test no part names, such as a new or renamed one", () => {
-    expect(partsRunning("InfinitaryUITests/PhoneJourney/testSomethingNew")).toEqual(["rest"]);
-    expect(partsRunning("InfinitaryUITests/PhoneSettingsJourney/testSettings")).toEqual(["rest"]);
+    expect(partsRunning("HeyGMUITests/PhoneJourney/testSomethingNew")).toEqual(["rest"]);
+    expect(partsRunning("HeyGMUITests/PhoneSettingsJourney/testSettings")).toEqual(["rest"]);
   });
   // INF-1438: each part in the table's start order, on the slower iPad first.
   // INF-2052: the parts that choose a photo run last on each device, so a held library photo holds no part before them.
@@ -778,8 +778,8 @@ describe("the end of a part's selected tests", () => {
     "tests/fixtures/phone-test-plan/cards-swipe-failed-xcodebuild.log",
     "utf8",
   ).split("\n");
-  const panels = "-[InfinitaryUITests.PhoneJourney testPanelFiles]";
-  const swipe = "-[InfinitaryUITests.PhoneJourney testCardsSwipeToDecide]";
+  const panels = "-[HeyGMUITests.PhoneJourney testPanelFiles]";
+  const swipe = "-[HeyGMUITests.PhoneJourney testCardsSwipeToDecide]";
   // The index of the line on which `ended` settled, or -1 when it never did.
   const endsAt = async (lines: readonly string[], cases: readonly string[]) => {
     const listener = phoneCasesEnded(cases);
@@ -801,14 +801,14 @@ describe("the end of a part's selected tests", () => {
       phoneSelectedCases(
         phoneTestSelection(
           "rest",
-          ["InfinitaryUITests/PhoneJourney/testCharacterAndPastChoices"],
+          ["HeyGMUITests/PhoneJourney/testCharacterAndPastChoices"],
           undefined,
-          ["InfinitaryUITests/PhoneWaitsTests/testMissingWorkReachesItsFailureDeadline"],
+          ["HeyGMUITests/PhoneWaitsTests/testMissingWorkReachesItsFailureDeadline"],
         ),
       ),
     ).toEqual([
-      "-[InfinitaryUITests.PhoneJourney testCharacterAndPastChoices]",
-      "-[InfinitaryUITests.PhoneWaitsTests testMissingWorkReachesItsFailureDeadline]",
+      "-[HeyGMUITests.PhoneJourney testCharacterAndPastChoices]",
+      "-[HeyGMUITests.PhoneWaitsTests testMissingWorkReachesItsFailureDeadline]",
     ]);
     expect(phoneSelectedCases(phoneTestSelection("weak-link"))).toBeUndefined();
     expect(phoneSelectedCases(phoneTestSelection("rest"))).toBeUndefined();
@@ -848,7 +848,7 @@ describe("the end of a part's selected tests", () => {
       line(failed, /^Restarting after unexpected exit/),
       line(failed, /^Test Suite 'Selected tests' passed/),
       // A test the part did not select, as the iPhone's join-read part printed its end.
-      "Test Case '-[InfinitaryUITests.PhoneJourney testJoinAndRead]' passed (93.243 seconds).",
+      "Test Case '-[HeyGMUITests.PhoneJourney testJoinAndRead]' passed (93.243 seconds).",
     ];
     expect(new Set(pool).size).toBe(8);
     let sequences = 0;
@@ -870,9 +870,7 @@ describe("the end of a part's selected tests", () => {
 // INF-1083: the native clock proof is not a grading of unrelated UI recovery latency.
 describe("the native clock proof selection", () => {
   it("selects only the existing native clock class on request, leaving ordinary parts unchanged", () => {
-    expect(partSelection("rest", "waits")).toEqual([
-      "-only-testing:InfinitaryUITests/PhoneWaitsTests",
-    ]);
+    expect(partSelection("rest", "waits")).toEqual(["-only-testing:HeyGMUITests/PhoneWaitsTests"]);
     // INF-4326: a part on the Mac is no target of the app's build, so the rest part skips only the device parts. It
     // skips the App Store pictures' store test too, which only the sample part's pass at the store's sizes runs.
     const rest = partSelection("rest");
@@ -889,7 +887,7 @@ describe("the native clock proof selection", () => {
 // The rest part skips the phone check's own tool tests, so a pass of it runs a tool test whose own code changed only by
 // name (`tools`), beside whatever else the pass selects.
 describe("an edited tool test in a pass of the rest part", () => {
-  const holding = everyTest.filter((test) => test.startsWith("InfinitaryUITests/PhoneWaitsTests/"));
+  const holding = everyTest.filter((test) => test.startsWith("HeyGMUITests/PhoneWaitsTests/"));
   const [edited] = holding;
   const restRuns = (test: string) => chosen(partSelection("rest"), test);
   it("runs the tool class that holds it beside the part's own tests, and skips every other tool test", () => {
@@ -899,7 +897,7 @@ describe("an edited tool test in a pass of the rest part", () => {
     for (const test of everyTest)
       expect(chosen(selection, test), test).toBe(restRuns(test) || holding.includes(test));
     // A further round that names its tests runs them and the edited tool test, and nothing else.
-    const named = ["InfinitaryUITests/PhoneJourney/testCharacterAndPastChoices"];
+    const named = ["HeyGMUITests/PhoneJourney/testCharacterAndPastChoices"];
     const further = phoneTestSelection("rest", named, undefined, [edited!]);
     expect(everyTest.filter((test) => chosen(further, test))).toEqual(
       everyTest.filter((test) => test === named[0] || test === edited),
@@ -942,7 +940,7 @@ describe("an edited tool test in a pass of the rest part", () => {
     const [, suite, method] = edited!.split("/");
     expect(phoneTestsStarted("join-read", joinRead)).toBe(true);
     expect(phoneTestsStarted("join-read", joinRead, [], [edited!])).toBe(false);
-    const started = `${joinRead}\nTest Case '-[InfinitaryUITests.${suite} ${method}]' started.\n`;
+    const started = `${joinRead}\nTest Case '-[HeyGMUITests.${suite} ${method}]' started.\n`;
     expect(phoneTestsStarted("join-read", started, [], [edited!])).toBe(true);
   });
 });
@@ -953,11 +951,11 @@ describe("an edited tool test in a pass of the rest part", () => {
 const stalled = `    t =    68.22s Setting device orientation to Landscape Left
     t =    68.22s     Device orientation changed to Landscape Left
     t =    68.30s     Interface orientation changed to Landscape Right
-    t =    68.30s     Wait for com.getinfinitary.infinitary to idle
+    t =    68.30s     Wait for com.heygm.heygm to idle
     t =   128.32s App animations complete notification not received, will attempt to continue.
-    t =   128.32s Open com.getinfinitary.infinitary
-    t =   128.33s     Activate com.getinfinitary.infinitary
-    t =   128.34s         Wait for com.getinfinitary.infinitary to idle
+    t =   128.32s Open com.heygm.heygm
+    t =   128.33s     Activate com.heygm.heygm
+    t =   128.34s         Wait for com.heygm.heygm to idle
     t =   188.38s App animations complete notification not received, will attempt to continue.
     t =   188.39s Checking existence of \`"message-box" TextField\``;
 // Piece 1's own iPhone join part, as its log printed the start of the journey.
@@ -1161,7 +1159,7 @@ describe("dealing a request's passes into jobs", () => {
     const further = phonePasses(["iphone"], {
       parts: ["rest"],
       repeats: ["talk-tasks"],
-      repeatTests: { "talk-tasks": ["InfinitaryUITests/PhoneJourney/testTasksAndSteer"] },
+      repeatTests: { "talk-tasks": ["HeyGMUITests/PhoneJourney/testTasksAndSteer"] },
     });
     expect(readPhonePlan(JSON.stringify(further))).toEqual(further);
     for (const [plan, refusal] of [
@@ -1207,7 +1205,7 @@ describe("a gate's end", () => {
     for (const devices of [["iphone"], ["ipad"], ["ipad", "iphone"]] satisfies PhoneDevice[][]) {
       const jobs = phonePasses(devices, { parts: everyPart });
       const ends = await gate(jobs);
-      const evidence = scratchDir("infinitary-phone-gate-end-");
+      const evidence = scratchDir("heygm-phone-gate-end-");
       endPhoneGate(jobs, ends, evidence);
       const times = JSON.parse(readFileSync(kept(evidence), "utf8"));
       const parts = everyPart.filter((part) =>
@@ -1225,7 +1223,7 @@ describe("a gate's end", () => {
     const jobs = phonePasses(["ipad"], { parts: everyPart });
     const failing = jobs.map(phonePassName).at(-1);
     const ends = await gate(jobs, failing);
-    const evidence = scratchDir("infinitary-phone-gate-end-");
+    const evidence = scratchDir("heygm-phone-gate-end-");
     expect(() => endPhoneGate(jobs, ends, evidence)).toThrow(
       `The phone gate failed: ${failing}; see its results in ${evidence}`,
     );
@@ -1236,13 +1234,13 @@ describe("a gate's end", () => {
 
   it("writes none for a gate of named parts, or one that stopped at its first failed part", async () => {
     const named = phonePasses(["iphone"], { parts: everyPart.slice(1) });
-    const namedEvidence = scratchDir("infinitary-phone-gate-end-");
+    const namedEvidence = scratchDir("heygm-phone-gate-end-");
     endPhoneGate(named, await gate(named), namedEvidence);
     expect(existsSync(kept(namedEvidence))).toBe(false);
     const jobs = phonePasses(["iphone"], { parts: everyPart });
     const [first, ...rest] = jobs.map(phonePassName);
     const ends = await gate(jobs, first, true);
-    const evidence = scratchDir("infinitary-phone-gate-end-");
+    const evidence = scratchDir("heygm-phone-gate-end-");
     expect(() => endPhoneGate(jobs, ends, evidence)).toThrow(
       `The phone gate failed: ${first}; it never started ${rest.join(", ")}; see its results in ${evidence}`,
     );
@@ -1291,7 +1289,7 @@ describe("a gate's end", () => {
               : { work: { ...work(job.part), reads: work(job.part).reads + job.round - 1 } }),
           },
     );
-    const evidence = scratchDir("infinitary-phone-gate-end-");
+    const evidence = scratchDir("heygm-phone-gate-end-");
     expect(() => endPhoneGate(jobs, ends, evidence)).toThrow(
       "The phone gate failed: iphone join-activity;",
     );
@@ -1317,12 +1315,12 @@ describe("a gate's end", () => {
       ms: phonePassMs(pass, recorded),
       ...workOf(pass),
     });
-    const one = scratchDir("infinitary-phone-gate-end-");
+    const one = scratchDir("heygm-phone-gate-end-");
     endPhoneGate(every, every.map(end), one);
     const jobs = dealPhonePasses(every, recorded);
     expect(jobs.length).toBeGreaterThan(1);
     const byJob = jobs.map(({ passes }) => {
-      const evidence = scratchDir("infinitary-phone-gate-end-");
+      const evidence = scratchDir("heygm-phone-gate-end-");
       endPhoneGate(passes, passes.map(end), evidence);
       return { times: keptTimes(evidence), work: keptWork(evidence) };
     });
@@ -1371,10 +1369,10 @@ describe("a gate's end", () => {
       ms: phonePassMs(pass, recorded),
       ...(phonePassName(pass) === "ipad rest" ? {} : workOf(pass)),
     });
-    const one = scratchDir("infinitary-phone-gate-end-");
+    const one = scratchDir("heygm-phone-gate-end-");
     endPhoneGate(every, every.map(end), one);
     const byJob = dealPhonePasses(every, recorded).map(({ passes }) => {
-      const evidence = scratchDir("infinitary-phone-gate-end-");
+      const evidence = scratchDir("heygm-phone-gate-end-");
       endPhoneGate(passes, passes.map(end), evidence);
       return keptWork(evidence);
     });
@@ -1393,7 +1391,7 @@ describe("a gate's end", () => {
   // recorded times never make.
   it("joins one gate's records from any dealing of its passes, and names exactly the passes a lost job or stop left out", () => {
     const next = seededRandom(7181);
-    const jobsRoot = scratchDir("infinitary-phone-join-");
+    const jobsRoot = scratchDir("heygm-phone-join-");
     for (let round = 0; round < 300; round++) {
       const devices = PHONE_DEVICES.filter(() => next() < 0.6);
       if (!devices.length) devices.push(pickFrom(next, PHONE_DEVICES));
@@ -1511,7 +1509,7 @@ describe("a gate's end", () => {
   // INF-4496's fix 2 (the captain's "Let a passing phone retry clear the failed run it retried, so nobody
   // reruns the whole failed job"): a rerun of the failed job runs only what earlier attempts did not pass.
   it("reruns only the passes an earlier attempt of the run failed, stopped or never started", async () => {
-    const record = join(scratchDir("infinitary-phone-passes-"), "phone-passes", "passes.json");
+    const record = join(scratchDir("heygm-phone-passes-"), "phone-passes", "passes.json");
     expect(readPhonePasses(record)).toEqual([]);
     // An edited part's three iPhone passes, as an affected request with edited test code runs them.
     const jobs = phonePasses(["iphone"], { parts: everyPart, repeats: [everyPart[1]!] });
@@ -1555,10 +1553,7 @@ describe("a part's work", () => {
   });
   // A launch is the tested app's own: a log of an app under another identifier counts none.
   it("counts the launches of the app the Xcode project builds", () => {
-    const project = readFileSync(
-      "ios/Infinitary/Infinitary.xcodeproj/project.pbxproj",
-      "utf8",
-    ).split("\n");
+    const project = readFileSync("ios/HeyGM/HeyGM.xcodeproj/project.pbxproj", "utf8").split("\n");
     const app = project
       .filter((line) => line.includes("INFOPLIST_FILE = Info.plist;"))
       .map((line) => /PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);/.exec(line)?.[1]);
@@ -1662,14 +1657,14 @@ it("runs only the named package suites and refuses a filter that started none", 
     "✔ Suite PhoneWordsTests passed after 0.097 seconds.",
     "✔ Test run with 7 tests in 1 suite passed after 0.097 seconds.",
   ].join("\n");
-  const suites = ["InfinitaryKitTests/PhoneWordsTests"];
+  const suites = ["HeyGMKitTests/PhoneWordsTests"];
   const [flag, filter] = packageTestFilter(suites);
   expect(flag).toBe("--filter");
   const pattern = new RegExp(filter!);
-  expect(
-    pattern.test("InfinitaryKitTests.PhoneWordsTests/wordsEverySavedFactAsTheDesktopDoes()"),
-  ).toBe(true);
-  expect(pattern.test("InfinitaryKitTests.PhoneTaskListTests/readsTheList()")).toBe(false);
+  expect(pattern.test("HeyGMKitTests.PhoneWordsTests/wordsEverySavedFactAsTheDesktopDoes()")).toBe(
+    true,
+  );
+  expect(pattern.test("HeyGMKitTests.PhoneTaskListTests/readsTheList()")).toBe(false);
   expect(
     pattern.test(
       "PhoneWeakLinkTests.PhoneWeakLinkTests/testADropOnAWeakLinkComesBackFromTheReplay",
@@ -1677,7 +1672,7 @@ it("runs only the named package suites and refuses a filter that started none", 
   ).toBe(false);
   expect(packageTestsStarted(suites, output)).toBe(true);
   expect(packageTestsStarted(suites, "Build complete! (1.83 sec)")).toBe(false);
-  expect(packageTestsStarted(["InfinitaryKitTests/PhoneTaskListTests"], output)).toBe(false);
+  expect(packageTestsStarted(["HeyGMKitTests/PhoneTaskListTests"], output)).toBe(false);
   expect(() => packageTestFilter([])).toThrow(/target\/suite/);
   expect(() => packageTestFilter(["PhoneWordsTests"])).toThrow(/target\/suite/);
 });

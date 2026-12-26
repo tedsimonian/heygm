@@ -162,7 +162,7 @@ export class ManagedPolicyOwner {
     private readonly places: PolicyPlaces,
     io: PolicyIo,
     first: ManagedPolicy,
-    private readonly addressOptions: PolicyAddressOptions = { userAgent: "Infinitary" },
+    private readonly addressOptions: PolicyAddressOptions = { userAgent: "HeyGM" },
     /** Where each change of a source is kept (`policyChangeRecordPath`); none keeps nothing. */
     changesPath?: string,
   ) {

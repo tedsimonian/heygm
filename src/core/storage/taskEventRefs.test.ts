@@ -22,7 +22,7 @@ function statementOf(db: AppDatabase, read: () => unknown): string {
 }
 
 it("seeks a message's and a card's tasks by kind and ref on saved data opened again", () => {
-  const dir = scratchDir("infinitary-task-event-refs-");
+  const dir = scratchDir("heygm-task-event-refs-");
   const before = openDatabase(dir);
   const tasks = new TaskService({ db: before, now: () => 1000 });
   seedTask(tasks, { id: "panels", title: "Build personal panels", status: "running" });
@@ -62,7 +62,7 @@ it("seeks a message's and a card's tasks by kind and ref on saved data opened ag
 // found a stronger-model move by reading the row's whole timeline. The moves
 // are read through the same index, so the read grows with the moves alone.
 it("seeks every stronger-model move by kind and ref on saved data opened again", () => {
-  const dir = scratchDir("infinitary-task-event-escalations-");
+  const dir = scratchDir("heygm-task-event-escalations-");
   const before = openDatabase(dir);
   const tasks = new TaskService({ db: before, now: () => 1000 });
   for (const id of ["first", "second", "third"])
@@ -106,7 +106,7 @@ it("seeks every stronger-model move by kind and ref on saved data opened again",
 // question, and it read every message in the record: 6,751 of them for a
 // task that has at most 14, up to 8.8 seconds when they were not in memory.
 it("seeks the messages waiting on a requested answer by their task alone on saved data opened again", () => {
-  const dir = scratchDir("infinitary-task-event-requests-");
+  const dir = scratchDir("heygm-task-event-requests-");
   const before = openDatabase(dir);
   const tasks = new TaskService({ db: before, now: () => 1000 });
   seedTask(tasks, { id: "panels", title: "Build personal panels", status: "running" });

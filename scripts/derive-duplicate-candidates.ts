@@ -277,7 +277,7 @@ const USAGE = `Derive weak duplicate-card candidates (interaction P3, WI-20) fro
   pnpm derive:duplicates [options]      (or: node scripts/derive-duplicate-candidates.ts)
 
   --user-data <dir>       app userData dir (default: the platform userData path,
-                          or INFINITARY_USER_DATA_DIR); an exported copy works too
+                          or HEYGM_USER_DATA_DIR); an exported copy works too
   --db <path>             firstmate.db, or a scrubbed tables.json dump
                           (default: <user-data>/firstmate.db)
   --window-minutes <n>    a later card pairs with earlier ones this recent (default: 30)

@@ -48,16 +48,16 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 SOURCE="$(dirname "$HERE")"
 # The distribution's name, and its folder in the SSH user's own on the PC,
 # which both Windows and the distribution reach by this relative name.
-DISTRO=infinitary-wsl
-FOLDER=infinitary-wsl
-SCRIPT=/usr/local/lib/infinitary-wsl/wsl-computer.sh
+DISTRO=heygm-wsl
+FOLDER=heygm-wsl
+SCRIPT=/usr/local/lib/heygm-wsl/wsl-computer.sh
 
 SSH_OPTIONS=(-o BatchMode=yes)
 [[ -n "${INF_WSL_SSH_CONFIG:-}" ]] && SSH_OPTIONS+=(-F "$INF_WSL_SSH_CONFIG")
 
 # The Ubuntu image wsl.yml pins, read from it so both make the same computer.
 pin() {
-  sed -nE "s/^[[:space:]]*$1:[[:space:]]*([^[:space:]]+).*$/\\1/p" "$SOURCE/.github/workflows/wsl.yml" | head -n 1
+  sed -nE "s/^[[:space:]]*$1:[[:space:]]*([^[:space:]]+).*$/\\1/p" "$SOURCE/.github/upstream-workflows/wsl.yml" | head -n 1
 }
 
 on_pc() {

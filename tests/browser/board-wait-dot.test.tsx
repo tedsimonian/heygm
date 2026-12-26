@@ -1,4 +1,4 @@
-import type { PanelProps } from "@infinitary/contracts";
+import type { PanelProps } from "@heygm/contracts";
 import type { TaskBoard } from "@shared/tasks";
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";

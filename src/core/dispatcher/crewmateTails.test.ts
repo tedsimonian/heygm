@@ -31,7 +31,7 @@ const line = (seconds: number, text: string) =>
   })}\n`;
 
 function home() {
-  const root = scratchDir("infinitary-crew-tails-dispatch-");
+  const root = scratchDir("heygm-crew-tails-dispatch-");
   const dir = join(root, "t1", "sessions");
   mkdirSync(dir, { recursive: true });
   const file = join(dir, `${SESSION}.jsonl`);

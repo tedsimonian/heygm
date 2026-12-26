@@ -61,7 +61,7 @@ function describe(target) {
 
 function main(argv) {
   if (process.platform !== "darwin") {
-    console.log("[infinitary] local code signing is macOS-only - nothing to verify");
+    console.log("[heygm] local code signing is macOS-only - nothing to verify");
     return 0;
   }
 
@@ -70,7 +70,7 @@ function main(argv) {
   const requirement = readStoredRequirement();
   if (requirement === null) {
     console.error(
-      "[infinitary] no designated requirement on disk. " +
+      "[heygm] no designated requirement on disk. " +
         "Run `pnpm codesign:local` once the dev Electron is downloaded.",
     );
     return 1;
@@ -86,8 +86,8 @@ function main(argv) {
   if (targets.length === 0) {
     console.error(
       packagedOnly
-        ? "[infinitary] nothing to verify: dist/ holds no app."
-        : "[infinitary] nothing to verify: Electron is not downloaded and dist/ holds no app.",
+        ? "[heygm] nothing to verify: dist/ holds no app."
+        : "[heygm] nothing to verify: Electron is not downloaded and dist/ holds no app.",
     );
     return 1;
   }
@@ -109,7 +109,7 @@ function main(argv) {
 
   if (failed > 0) {
     console.error(
-      `[infinitary] ${failed} target(s) do not carry the local code identity. ` +
+      `[heygm] ${failed} target(s) do not carry the local code identity. ` +
         "Run `pnpm codesign:local` (dev run) or `pnpm package:mac` (local package).",
     );
   }

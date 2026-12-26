@@ -138,7 +138,7 @@ describe("reading free space once per volume", () => {
     // serves the next round, which then reads nothing itself, and a late read leaves its round
     // incomplete.
     vi.useFakeTimers({ toFake: ["performance", "setTimeout", "clearTimeout"] });
-    const home = scratchDir("infinitary-disk-once-");
+    const home = scratchDir("heygm-disk-once-");
     const roots: DiskPath[] = [{ path: home, location: { kind: "app-data" } }];
     const paths = diskPaths(roots, taskTree(home, 40, ["root", "temp", "evidence", "work"]));
     expect(paths).toHaveLength(161);
@@ -179,7 +179,7 @@ describe("reading free space once per volume", () => {
   });
 
   it("remembers missing folders and finds one created there at the next recheck", async () => {
-    const home = scratchDir("infinitary-disk-missing-");
+    const home = scratchDir("heygm-disk-missing-");
     const tasks = taskTree(home, 15, ["root", "work"]);
     const firstTask = tasks[0];
     if (!firstTask) throw new Error("No task folders");
@@ -224,7 +224,7 @@ describe("reading free space once per volume", () => {
    * before are read again on a thread; discovery's process stays for a folder that never did.
    */
   it("rechecks folders that answered before on a thread and starts no discovery process", async () => {
-    const home = scratchDir("infinitary-disk-recheck-");
+    const home = scratchDir("heygm-disk-recheck-");
     const paths = diskPaths([], taskTree(home, 3, ["root", "temp", "evidence", "work"]));
     const discovery = countedDiscovery();
     const recheck = countedDiscovery();
@@ -256,7 +256,7 @@ describe("reading free space once per volume", () => {
    * phone home then never let its process end, so every phone part passed and timed out.
    */
   it("rechecks with the discovery itself when it names no recheck of its own", async () => {
-    const home = scratchDir("infinitary-disk-stand-in-");
+    const home = scratchDir("heygm-disk-stand-in-");
     const paths = diskPaths([], taskTree(home, 2, ["root", "temp"]));
     const batches: string[][] = [];
     const reader = new DiskVolumeReader(async (asked) => {
@@ -273,7 +273,7 @@ describe("reading free space once per volume", () => {
   it.skipIf(process.platform !== "darwin" && process.platform !== "linux")(
     "sends a folder on a volume not yet read to discovery and reports both volumes",
     async () => {
-      const home = scratchDir("infinitary-disk-new-volume-");
+      const home = scratchDir("heygm-disk-new-volume-");
       const paths = diskPaths([], taskTree(home, 10, ["root", "temp", "evidence", "work"]));
       const discovery = countedDiscovery();
       const reader = new DiskVolumeReader(discovery.discover);
@@ -300,7 +300,7 @@ describe("reading free space once per volume", () => {
   it.skipIf(process.platform !== "darwin" && process.platform !== "linux")(
     "holds back only the folder that blocks discovery and reads the folders after it",
     async () => {
-      const home = scratchDir("infinitary-disk-blocked-");
+      const home = scratchDir("heygm-disk-blocked-");
       const tasks = taskTree(home, 2, ["root", "temp", "evidence", "work"]);
       const stuck: DiskPath = { path: join(home, "stuck"), location: { kind: "work-area" } };
       mkdirSync(stuck.path);
@@ -336,7 +336,7 @@ describe("reading free space once per volume", () => {
   );
 
   it("shares one round between readers asking at the same moment", async () => {
-    const home = scratchDir("infinitary-disk-shared-");
+    const home = scratchDir("heygm-disk-shared-");
     const paths = diskPaths([], taskTree(home, 3, ["root"]));
     const discovery = countedDiscovery();
     const reader = new DiskVolumeReader(discovery.discover);
@@ -350,7 +350,7 @@ describe("discovery probes stuck in a read", () => {
   // A folder whose read never returns keeps its probe alive past the kill; sending it again would
   // strand one more probe at every recheck until no discovery could start.
   it("send a stuck folder to no new probe while the one stuck on it lives", async () => {
-    const home = scratchDir("infinitary-disk-stuck-");
+    const home = scratchDir("heygm-disk-stuck-");
     const stuck = join(home, "stuck");
     mkdirSync(stuck);
     const sent: string[][] = [];

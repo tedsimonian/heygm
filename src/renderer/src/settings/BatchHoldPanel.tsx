@@ -295,7 +295,7 @@ export function BatchHoldPanel({
           <Button
             variant={state === "rule" ? "primary" : "secondary"}
             size="sm"
-            onClick={() => void window.infinitary.app.openExternal(url).catch(() => {})}
+            onClick={() => void window.heygm.app.openExternal(url).catch(() => {})}
           >
             {BATCH_HOLD_WORDS.open(changeNumberLabel(repo.host?.kind, batch.number))}
           </Button>
@@ -384,7 +384,7 @@ export function BatchWaitPanel({
           <Button
             variant="secondary"
             size="sm"
-            onClick={() => void window.infinitary.app.openExternal(url).catch(() => {})}
+            onClick={() => void window.heygm.app.openExternal(url).catch(() => {})}
           >
             {BATCH_HOLD_WORDS.open(changeNumberLabel(repo.host?.kind, batch.number))}
           </Button>
@@ -417,7 +417,7 @@ function useBatchAnswer(repoId: string) {
     setError(null);
     setDone(null);
     try {
-      await window.infinitary.repos.batchAnswer(repoId, made);
+      await window.heygm.repos.batchAnswer(repoId, made);
       setDone(words);
       return true;
     } catch (caught) {

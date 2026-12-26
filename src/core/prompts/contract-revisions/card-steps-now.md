@@ -16,7 +16,7 @@ The words cost about 35 more tokens on the `required_actions` description, which
 
 Served sentences altered (`node scripts/served-sentences.ts`):
 
-1. tool emit_card · required_actions (crewmate and first mate), and the crewmate's `infinitary-card-axi emit --required-actions`
+1. tool emit_card · required_actions (crewmate and first mate), and the crewmate's `heygm-card-axi emit --required-actions`
    - Before: A plan card declares its steps only the captain can give the same way, which wait for approval, not a merge.
    - After: A plan card declares its steps only the captain can give the same way, which wait for approval, not a merge; a crewmate's step with now: true on a card without a merge goes up on its own card at once instead, such as an administrator command a look needs before any approval.
    - Mark: kept (says all it did).

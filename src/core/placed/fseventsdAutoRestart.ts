@@ -42,7 +42,7 @@ export const jobTools = {
   signal: "/bin/kill",
   date: "/bin/date",
   log: autoRestartPaths.log,
-  sampleDirectory: "/private/var/tmp/infinitary-fseventsd.XXXXXXXX",
+  sampleDirectory: "/private/var/tmp/heygm-fseventsd.XXXXXXXX",
   limit: FSEVENTSD_AUTO_RESTART_BYTES,
 };
 
@@ -87,7 +87,7 @@ export function fseventsdJobScript(tools = jobTools): string {
 }
 
 /** The program the release signs and ships in the app's `load-bin` (scripts/fseventsd-restart.c). */
-export const FSEVENTSD_HELPER_NAME = "infinitary-fseventsd-restart";
+export const FSEVENTSD_HELPER_NAME = "heygm-fseventsd-restart";
 
 /**
  * This build's own helper. In a checkout only the person's local identity
@@ -100,7 +100,7 @@ export function fseventsdHelperPath(app: Parameters<typeof loadBinProgram>[0]): 
 /**
  * launchd runs the signed helper, which hands the script to the system shell:
  * macOS names the Login Items entry after the program a job runs, and with
- * the app's bundle id beside it lists the entry under Infinitary.
+ * the app's bundle id beside it lists the entry under HeyGM.
  */
 export function fseventsdJobPlist(
   paths: Pick<typeof autoRestartPaths, "helper" | "script"> = autoRestartPaths,
@@ -253,7 +253,7 @@ async function jobLoaded(): Promise<boolean> {
 }
 
 /**
- * Whether a release of Infinitary signed this program. Every release signs it
+ * Whether a release of HeyGM signed this program. Every release signs it
  * with a fresh timestamp, so a copy an earlier release installed differs from
  * this build's in its bytes and still passes; codesign reads it without
  * administrator rights.

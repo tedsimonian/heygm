@@ -94,7 +94,7 @@ func TestBridgeForwardingDialAndTokenAuth(t *testing.T) {
 	homeEvents := make(chan StatusEvent, 32)
 	homeBridge, err := StartBridge(StartConfig{
 		StateDir:    filepath.Join(t.TempDir(), "home"),
-		Hostname:    "infinitary-home",
+		Hostname:    "heygm-home",
 		ListenPort:  47623,
 		ForwardAddr: forwardLn.Addr().String(),
 		Token:       homeToken,
@@ -115,7 +115,7 @@ func TestBridgeForwardingDialAndTokenAuth(t *testing.T) {
 	peerEvents := make(chan StatusEvent, 32)
 	peerBridge, err := StartBridge(StartConfig{
 		StateDir:   filepath.Join(t.TempDir(), "peer"),
-		Hostname:   "infinitary-work",
+		Hostname:   "heygm-work",
 		Token:      peerToken,
 		ControlURL: controlURL,
 	}, func(v any) {
@@ -134,8 +134,8 @@ func TestBridgeForwardingDialAndTokenAuth(t *testing.T) {
 	homeStatus := waitForRunning(t, homeEvents)
 	_ = waitForRunning(t, peerEvents)
 
-	if homeStatus.SelfName != "infinitary-home" {
-		t.Fatalf("expected SelfName infinitary-home, got %q", homeStatus.SelfName)
+	if homeStatus.SelfName != "heygm-home" {
+		t.Fatalf("expected SelfName heygm-home, got %q", homeStatus.SelfName)
 	}
 
 	// 1. Wrong token on local dial proxy must be rejected immediately.
@@ -199,8 +199,8 @@ func TestBridgeForwardingDialAndTokenAuth(t *testing.T) {
 		if hdr.Caller.TailscaleIP == "" {
 			t.Fatal("expected non-empty caller TailscaleIP")
 		}
-		if !strings.Contains(hdr.Caller.NodeName, "infinitary-work") && !strings.Contains(hdr.Caller.DNSName, "infinitary-work") {
-			t.Fatalf("expected caller identity for infinitary-work, got %+v", hdr.Caller)
+		if !strings.Contains(hdr.Caller.NodeName, "heygm-work") && !strings.Contains(hdr.Caller.DNSName, "heygm-work") {
+			t.Fatalf("expected caller identity for heygm-work, got %+v", hdr.Caller)
 		}
 	case <-time.After(5 * time.Second):
 		t.Fatal("timed out waiting for forwarded caller header")
@@ -302,8 +302,8 @@ func TestBridgeListenThroughDialProxy(t *testing.T) {
 		t.Cleanup(func() { _ = b.Close() })
 		return b, waitForRunning(t, events)
 	}
-	dest, destStatus := start("infinitary-dest", destToken)
-	peer, _ := start("infinitary-old-home", peerToken)
+	dest, destStatus := start("heygm-dest", destToken)
+	peer, _ := start("heygm-old-home", peerToken)
 	target := net.JoinHostPort(destStatus.TailscaleIPs[0], "47623")
 
 	// A forward address off loopback listens nowhere.
@@ -429,7 +429,7 @@ func TestBridgeStatusCarriesLoginErrorUntilControlAnswers(t *testing.T) {
 	events := make(chan StatusEvent, 64)
 	b, err := StartBridge(StartConfig{
 		StateDir:   filepath.Join(t.TempDir(), "ts"),
-		Hostname:   "infinitary-pc",
+		Hostname:   "heygm-pc",
 		Token:      "login-error-token",
 		ControlURL: "http://" + addr,
 	}, func(v any) {

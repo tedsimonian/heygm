@@ -44,7 +44,7 @@ describe('the voice model\'s download (docs/composer.md, "Voice")', () => {
           finishDownload = { resolve, reject };
         }),
     );
-    vi.stubGlobal("window", { infinitary: { voice: { ensureModel } } });
+    vi.stubGlobal("window", { heygm: { voice: { ensureModel } } });
     useShellStore.setState({ ...READY, voiceModelReady: false });
   });
 
@@ -101,7 +101,7 @@ describe('a recording that ends (docs/composer.md, "Voice")', () => {
   beforeEach(() => {
     send = vi.fn(async () => ({ ok: true as const }));
     vi.stubGlobal("window", {
-      infinitary: {
+      heygm: {
         voice: { micAccess: async () => ({ access: "granted" }) },
         conversation: { send },
       },
@@ -254,7 +254,7 @@ describe("a recording into the field that has focus", () => {
 
   beforeEach(() => {
     vi.stubGlobal("window", {
-      infinitary: { voice: { micAccess: async () => ({ access: "granted" }) } },
+      heygm: { voice: { micAccess: async () => ({ access: "granted" }) } },
     });
     vi.stubGlobal("document", { activeElement: reply });
     vi.spyOn(voiceController, "start").mockResolvedValue(undefined);

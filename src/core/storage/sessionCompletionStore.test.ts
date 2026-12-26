@@ -150,7 +150,7 @@ const named = (faults: readonly Fault[]) =>
  * hand-ons the run made.
  */
 async function run(faults: readonly Fault[]) {
-  const dir = scratchDir("infinitary-journal-faults-");
+  const dir = scratchDir("heygm-journal-faults-");
   const path = join(dir, "5b0c7a52-3d4e-4f60-8a71-92b3c4d5e6f7.jsonl");
   const journal = join(dir, "completions.sqlite");
   writeFileSync(path, "");

@@ -37,7 +37,7 @@ export function requestedCheck(run, defaultBranch) {
     REQUESTED.includes(fileOf(run)) &&
     Boolean(run.head_branch) &&
     run.head_branch !== defaultBranch &&
-    !run.head_branch.startsWith("infinitary-batch/")
+    !run.head_branch.startsWith("heygm-batch/")
   );
 }
 

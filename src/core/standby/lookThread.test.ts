@@ -13,8 +13,8 @@ import { LookThread, recordLooksHere, recordPlaces, type SeenFile } from "./look
  * conversation.
  */
 function record(): { userData: string; claudeDir: string } {
-  const userData = scratchDir("infinitary-look-thread-home-");
-  const claudeDir = scratchDir("infinitary-look-thread-claude-");
+  const userData = scratchDir("heygm-look-thread-home-");
+  const claudeDir = scratchDir("heygm-look-thread-claude-");
   const put = (abs: string, content: string) => {
     mkdirSync(dirname(abs), { recursive: true });
     writeFileSync(abs, content);

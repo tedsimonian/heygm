@@ -79,7 +79,7 @@ function keep(electronDir, tree) {
   } catch (error) {
     if (!existsSync(tree)) {
       console.warn(
-        `[infinitary] Electron could not be kept for other working copies: ${error.message}`,
+        `[heygm] Electron could not be kept for other working copies: ${error.message}`,
       );
     }
   }
@@ -99,7 +99,7 @@ export function ensureElectronInstalled(
   {
     spawnSync = nodeSpawnSync,
     platform = process.platform,
-    cacheDir = join(homedir(), "Library", "Caches", "infinitary", "electron"),
+    cacheDir = join(homedir(), "Library", "Caches", "heygm", "electron"),
   } = {},
 ) {
   const { version } = JSON.parse(readFileSync(join(electronDir, "package.json"), "utf8"));
@@ -114,7 +114,7 @@ export function ensureElectronInstalled(
     } catch (error) {
       // The installer below sees no complete install and unpacks its own, which is then kept instead.
       rmSync(tree, { recursive: true, force: true });
-      console.warn(`[infinitary] Electron could not be cloned: ${error.message}`);
+      console.warn(`[heygm] Electron could not be cloned: ${error.message}`);
     }
   }
 
@@ -129,7 +129,7 @@ export function ensureElectronInstalled(
         ? `exit code ${result.status}`
         : `signal ${result.signal}`;
     console.error(
-      `[infinitary] Electron binary could not be downloaded (electron's installer failed: ${reason}). ` +
+      `[heygm] Electron binary could not be downloaded (electron's installer failed: ${reason}). ` +
         "pnpm install cannot finish without a runnable Electron binary - check network access and re-run `pnpm install`.",
     );
     return 1;

@@ -20,7 +20,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 // its build runs, from the workflow's own commit, so a stable whose alpha
 // predates one of them still builds and checks its installer.
 
-const { jobs } = loadYamlFile(".github/workflows/windows.yml") as {
+const { jobs } = loadYamlFile(".github/upstream-workflows/windows.yml") as {
   jobs: Record<string, Job>;
 };
 
@@ -79,7 +79,7 @@ describe("windows.yml's listed Windows tests", () => {
   });
 
   const runListed = (entries: Record<string, string>, failing = "") => {
-    const folder = scratchDir("infinitary-windows-tests-");
+    const folder = scratchDir("heygm-windows-tests-");
     const listed = join(folder, ".release-tooling/.github/windows-tests");
     mkdirSync(listed, { recursive: true });
     for (const [name, text] of Object.entries(entries)) writeFileSync(join(listed, name), text);

@@ -18,7 +18,7 @@ const group = (page: Page) => page.locator('[data-device-while="this"]');
 const toggle = (page: Page) => group(page).locator('[data-device-scheduler] [role="switch"]');
 
 async function ownName(page: Page): Promise<string> {
-  const names = await page.evaluate(() => window.infinitary.devices.ownName());
+  const names = await page.evaluate(() => window.heygm.devices.ownName());
   return names.chosen ?? names.name;
 }
 
@@ -30,7 +30,7 @@ test.describe("the System resource scheduler on this computer's row", () => {
   });
 
   test("is off on a fresh install, turns on from the keyboard, says so in Activity and stays on", async () => {
-    const userDataDir = scratchDir("infinitary-e2e-scheduler-");
+    const userDataDir = scratchDir("heygm-e2e-scheduler-");
     launched = await launchApp({ userDataDir, withMockProvider: true });
     const { page } = launched;
     const name = await ownName(page);
@@ -48,7 +48,7 @@ test.describe("the System resource scheduler on this computer's row", () => {
       const line = englishOf(said("feedComputerSchedulerOn", { name, where: "" }));
       await expect
         .poll(async () =>
-          (await page.evaluate(() => window.infinitary.feed.recent())).map((each) => each.text),
+          (await page.evaluate(() => window.heygm.feed.recent())).map((each) => each.text),
         )
         .toContain(line);
     });

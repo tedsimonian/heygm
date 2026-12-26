@@ -19,42 +19,42 @@ describe("where the app keeps its data when it runs work", () => {
       packaged: true,
       flavor: "release",
       spelling: "inf",
-      dataDir: `${APP_DATA}/infinitary/work`,
+      dataDir: `${APP_DATA}/heygm/work`,
       folderSpelling: "inf",
       move: null,
       retired: false,
     });
     expect(helperPlace({ packaged: true, flavor: "dev", appData: APP_DATA, env: {} }).dataDir).toBe(
-      `${APP_DATA}/infinitary-dev/work`,
+      `${APP_DATA}/heygm-dev/work`,
     );
     expect(
       helperPlace({ packaged: false, flavor: "dev", appData: APP_DATA, env: {} }).dataDir,
-    ).toBe(`${APP_DATA}/infinitary-dev/work`);
+    ).toBe(`${APP_DATA}/heygm-dev/work`);
   });
 
   it("lets only a development run take its folder from the environment", () => {
-    const env = { INFINITARY_HELPER_DATA_DIR: " /tmp/run-1 " };
+    const env = { HEYGM_HELPER_DATA_DIR: " /tmp/run-1 " };
     expect(helperPlace({ packaged: false, flavor: "dev", appData: APP_DATA, env }).dataDir).toBe(
       "/tmp/run-1",
     );
     expect(helperPlace({ packaged: true, flavor: "release", appData: APP_DATA, env }).dataDir).toBe(
-      `${APP_DATA}/infinitary/work`,
+      `${APP_DATA}/heygm/work`,
     );
   });
 });
 
 /**
- * Across the Infinitary rename (docs/helper.md, "Under the other name"):
- * Infinitary's work is read where it is now, in Firstmate 3000's folder until
+ * Across the HeyGM rename (docs/helper.md, "Under the other name"):
+ * HeyGM's work is read where it is now, in Firstmate 3000's folder until
  * the one-time move brings that folder over, and a folder that moved is never
  * opened again.
  */
-describe("where the work is across the Infinitary rename", () => {
+describe("where the work is across the HeyGM rename", () => {
   const OLDER = "firstmate-3000";
-  const OWN = "infinitary";
+  const OWN = "heygm";
 
   function appData(): string {
-    return scratchDir("infinitary-place-");
+    return scratchDir("heygm-place-");
   }
 
   function joined(dataDir: string): void {
@@ -62,13 +62,13 @@ describe("where the work is across the Infinitary rename", () => {
     writeFileSync(join(dataDir, "home.json"), "{}\n");
   }
 
-  const infinitary = (at: string) =>
+  const heygm = (at: string) =>
     helperPlace({ packaged: true, flavor: "release", appData: at, env: {}, spelling: "inf" });
 
   it("reads Firstmate 3000's folder until the move, which is due", () => {
     const at = appData();
     joined(join(at, OLDER, "work"));
-    expect(infinitary(at)).toMatchObject({
+    expect(heygm(at)).toMatchObject({
       spelling: "inf",
       dataDir: join(at, OLDER, "work"),
       folderSpelling: "fm",
@@ -89,13 +89,13 @@ describe("where the work is across the Infinitary rename", () => {
       at: "2026-10-14T00:00:00.000Z",
     };
     writeMoveRecord(join(at, OWN), { ...record, state: "committed" });
-    expect(infinitary(at)).toMatchObject({
+    expect(heygm(at)).toMatchObject({
       dataDir: join(at, OWN, "work"),
       folderSpelling: "inf",
       move: { from: join(at, OLDER), to: join(at, OWN) },
     });
     writeMoveRecord(join(at, OWN), { ...record, state: "done" });
-    expect(infinitary(at)).toMatchObject({
+    expect(heygm(at)).toMatchObject({
       dataDir: join(at, OWN, "work"),
       folderSpelling: "inf",
       move: null,
@@ -107,17 +107,17 @@ describe("where the work is across the Infinitary rename", () => {
     const at = appData();
     mkdirSync(join(at, OLDER), { recursive: true });
     writeFileSync(join(at, OLDER, "firstmate.db"), "");
-    expect(infinitary(at)).toMatchObject({ dataDir: join(at, OWN, "work"), move: null });
+    expect(heygm(at)).toMatchObject({ dataDir: join(at, OWN, "work"), move: null });
   });
 
   it("stays in its own folder when that joined, whatever the older one holds", () => {
     const at = appData();
     joined(join(at, OLDER, "work"));
     joined(join(at, OWN, "work"));
-    expect(infinitary(at)).toMatchObject({ dataDir: join(at, OWN, "work"), move: null });
+    expect(heygm(at)).toMatchObject({ dataDir: join(at, OWN, "work"), move: null });
   });
 
-  it("reads the older folder's work, never moving it, when the person kept Infinitary's own", () => {
+  it("reads the older folder's work, never moving it, when the person kept HeyGM's own", () => {
     const at = appData();
     joined(join(at, OLDER, "work"));
     mkdirSync(join(at, OWN), { recursive: true });
@@ -128,7 +128,7 @@ describe("where the work is across the Infinitary rename", () => {
       to: join(at, OWN),
       at: "2026-10-14T00:00:00.000Z",
     });
-    expect(infinitary(at)).toMatchObject({
+    expect(heygm(at)).toMatchObject({
       dataDir: join(at, OLDER, "work"),
       folderSpelling: "fm",
       move: null,

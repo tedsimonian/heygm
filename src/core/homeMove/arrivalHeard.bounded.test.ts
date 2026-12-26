@@ -92,10 +92,10 @@ async function arrivalTheOldHomeSleptThrough(): Promise<Template> {
   }));
   const work = join(to.homeData, "work");
   writeJson(join(work, "home.json"), { grant: "the work service's own" });
-  const unit = join(to.root, "units", "infinitary-run.service");
+  const unit = join(to.root, "units", "heygm-run.service");
   mkdirSync(join(to.root, "units"));
   writeFileSync(unit, "[Service]\n");
-  writeInstalled(work, { service: { label: "infinitary-run", file: unit }, app: null });
+  writeInstalled(work, { service: { label: "heygm-run", file: unit }, app: null });
   let order: unknown;
   const { outgoing } = move(oldHome(), to, {
     ask: async (_id, channel, args) => {
@@ -155,13 +155,13 @@ class World {
     template: Template,
     readonly atLogin: boolean,
   ) {
-    const root = scratchDir("infinitary-arrival-heard-");
+    const root = scratchDir("heygm-arrival-heard-");
     this.homeData = join(root, "data");
     this.work = join(this.homeData, "work");
     cpSync(template.work, this.work, { recursive: true });
-    this.unit = join(root, "units", "infinitary-run.service");
+    this.unit = join(root, "units", "heygm-run.service");
     cpSync(template.unit, this.unit);
-    writeInstalled(this.work, { service: { label: "infinitary-run", file: this.unit }, app: null });
+    writeInstalled(this.work, { service: { label: "heygm-run", file: this.unit }, app: null });
     this.firstMate = firstMateAt(this.homeData);
   }
 

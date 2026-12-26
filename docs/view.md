@@ -21,7 +21,7 @@ An `allowRemoteAccess` list without `computer-windows` does the same for windows
   keys and dictation.
 
 The window's calls, its pushes, its look, its frames' card pictures, its permissions and its focus and wake hooks all go through the shell, so nothing else in the main process reads a core directly.
-The window asks `inf:devices:this-mac`, a host channel, for what this app is, and follows its push of the same name: `home`, with the Mac it last left, or `view`, with that Mac's name, its address, when this Mac joined, whether it is in reach and since when it was last heard, whether the two copies of Infinitary are too far apart to make changes, how many times it had to read everything again, and whether the pushes a welcome replays are still arriving (`replaying`).
+The window asks `inf:devices:this-mac`, a host channel, for what this app is, and follows its push of the same name: `home`, with the Mac it last left, or `view`, with that Mac's name, its address, when this Mac joined, whether it is in reach and since when it was last heard, whether the two copies of HeyGM are too far apart to make changes, how many times it had to read everything again, and whether the pushes a welcome replays are still arriving (`replaying`).
 
 What a view keeps is `JoinedHome`'s (`src/core/devices/joinedHome.ts`) and the list of first mates' (`FirstMates`, `src/core/devices/firstMates.ts`), the two writers over `userData/joined/` (0700, every file 0600):
 
@@ -69,22 +69,22 @@ A refusal changes nothing here and says what happened: not a link, a link for an
 A Windows PC joins a Mac's, a Linux computer's or a Windows PC's first mate the same way, saying its security identifier in place of a user number (`docs/devices.md`, "Joining").
 Paired as a Mac is, it also sets up its work there, which runs as this person's own Task Scheduler task while they are signed in (`docs/helper.md`, "In the background").
 A home from before pairs it as a computer that only controls, and nothing is set up for work there.
-A development run may stand in another name with `INFINITARY_DEVICE_NAME`, so two apps on one Mac read as two Macs; a packaged app ignores it.
-The Mac where the first mate lives takes a second app on its own Mac for a view, which only controls; a development run there may stand in another Mac for every device that joins with `INFINITARY_JOINS_FROM_ANOTHER_MAC=1`, so two apps on one Mac join as two Macs.
+A development run may stand in another name with `HEYGM_DEVICE_NAME`, so two apps on one Mac read as two Macs; a packaged app ignores it.
+The Mac where the first mate lives takes a second app on its own Mac for a view, which only controls; a development run there may stand in another Mac for every device that joins with `HEYGM_JOINS_FROM_ANOTHER_MAC=1`, so two apps on one Mac join as two Macs.
 
 ### Joining by its address
 
 "+ Join by its address" reaches the same question with no link to copy (INF-1827, design skill `components/devices/JoinAnotherMac`, "By its address"), on a Mac and on Linux alike.
 
 1. The person types the address they sign in to that computer with, such as `kun@studio`, and a port when its SSH server listens on another than 22 (`addressAtPort`); or picks a computer nearby, which fills the address from the "Your account" field above the list.
-2. `inf:devices:join-at` signs in there with the person's own SSH (`RemoteLogin.linkAt`): the key-line question the first time, kept by address and port, and the password once when that computer refuses the person's key, letting Infinitary's own key in as Settings -> Devices does.
+2. `inf:devices:join-at` signs in there with the person's own SSH (`RemoteLogin.linkAt`): the key-line question the first time, kept by address and port, and the password once when that computer refuses the person's key, letting HeyGM's own key in as Settings -> Devices does.
    This computer's own first mate signs in, which beside a command the window started, as at an installed app's first launch, is the command's: the shell asks it each step with `inf:devices:link-at` (`docs/run.md`, "Joining another computer").
-   A computer with no first mate of its own, which shows a first mate it keeps, signs in from the shell itself with the same steps (`AddressSignIn`, `src/core/devices/addressSignIn.ts`), keeping its key-line yeses and Infinitary's own key in `userData/sign-in/` (0700, every file 0600), the same files a first mate keeps in its devices folder, which the shell alone writes.
-3. That computer's open Infinitary makes a one-use computer link (`docs/devices.md`, "A computer that joins by its address"), which the shell holds; the window gets only whether it runs work and names a private address.
+   A computer with no first mate of its own, which shows a first mate it keeps, signs in from the shell itself with the same steps (`AddressSignIn`, `src/core/devices/addressSignIn.ts`), keeping its key-line yeses and HeyGM's own key in `userData/sign-in/` (0700, every file 0600), the same files a first mate keeps in its devices folder, which the shell alone writes.
+3. That computer's open HeyGM makes a one-use computer link (`docs/devices.md`, "A computer that joins by its address"), which the shell holds; the window gets only whether it runs work and names a private address.
 4. The window asks step 2's question above, naming the computer the typed address names (`kun@studio` asks of `studio`), and `inf:devices:join-held` joins with the held link as step 3 above does, dialing first the host SSH reached; Cancel forgets it.
 
 A Windows PC signs in with Windows' own SSH, `ssh.exe` in `System32\OpenSSH`, which reads the remembered key's file by a path written with forward slashes; it signs in with the person's key alone, so a computer that refuses that key answers that it did, with no password step.
-Each stop is one warning line with the address kept: Infinitary not open there, which starts nothing there, and on the welcome screen's One already running reads "Infinitary is not open on {address}.
+Each stop is one warning line with the address kept: HeyGM not open there, which starts nothing there, and on the welcome screen's One already running reads "HeyGM is not open on {address}.
 Open it there and ask again, or set it up from here." with **Set it up from here**, which opens Another computer's setup with that address (`docs/first-launch.md`, "Setting it up from here"); too old; controlling another computer; this computer itself; no curl on Linux; or Remote Login's own refusals, where one that could not reach the computer names the step and port it stopped at (`docs/devices.md`, "When it could not reach the computer").
 Nothing reaches the feed or the record until the join itself.
 
@@ -94,7 +94,7 @@ Nothing reaches the feed or the record until the join itself.
 `inf:devices:set-up-here` reads it all without an administrator (`setUpHere`, `src/core/devices/setUpHere.ts`): the chip asks only whether the way is offered here, and the open aside asks the account and addresses, which answer at once, and the keys beside them, again every few seconds while it is open, so it follows this computer's addresses.
 When no address can be read yet, the aside says "Could not find this computer's address yet." and reads again.
 
-- **The address**: the account Infinitary runs as at this computer's private network address (100.64.0.0/10, such as Tailscale's) first, with Copy, and "Its private network address, such as Tailscale's, reaches it wherever both computers are on it."; then "On the same network only:" with its local network name, the one the nearby list fills on the other computer, and its own Copy.
+- **The address**: the account HeyGM runs as at this computer's private network address (100.64.0.0/10, such as Tailscale's) first, with Copy, and "Its private network address, such as Tailscale's, reaches it wherever both computers are on it."; then "On the same network only:" with its local network name, the one the nearby list fills on the other computer, and its own Copy.
 - **Remote Login**: whether this computer's SSH server answers with a key, on loopback or at the address shown first (`readOwnHostKey`), so a server that listens on that address alone reads on; it reads off only where both refuse the connection, and says nothing while it cannot tell, so "Remote Login is on here." or "Remote Login is off here.
   Turn it on, then add this computer.", with Open Sharing settings on a Mac (`inf:devices:open-sharing`); on Linux it names its SSH server.
 - **The check line**: while Remote Login is on, the line the other computer's question shows, under "Your first mate's computer asks you to compare this line."
@@ -126,7 +126,7 @@ The same holds when the starter could not restart it: a run that answered meanwh
 The notice that a first mate does not answer is about the run that timed out, as its door named it: Restart it and Start it here end that run alone, a run that took the folder before the wait was over is not called silent and gets a wait of its own, and a notice redrawn once the starter answers is dropped where its run no longer holds the folder.
 Start it here and Restart it are refused while a join is under way.
 Which run is the window's own comes from the same reading of the command's records as whether one runs (`ownedRunOf`), and records that cannot be read say neither that a join works nor that a command started outside the window runs.
-The agent's definition marks each run it starts with its label in `INFINITARY_RUN_AGENT` (`runAgentEnv`, `src/core/helper/background.ts`), and on Windows, where Task Scheduler sets no variable, the task's `--agent` word (`runTaskXml`); the run takes the variable out of its environment as it starts (`takeRunAgentMark`), so no program it starts inherits it, and notes the mark in its run marker's `agent` (`startedByAgent`).
+The agent's definition marks each run it starts with its label in `HEYGM_RUN_AGENT` (`runAgentEnv`, `src/core/helper/background.ts`), and on Windows, where Task Scheduler sets no variable, the task's `--agent` word (`runTaskXml`); the run takes the variable out of its environment as it starts (`takeRunAgentMark`), so no program it starts inherits it, and notes the mark in its run marker's `agent` (`startedByAgent`).
 A command started by hand in Terminal, from inside another run, or by an agent an older version set up, carries no mark, keeps its own first mate, and the window stays beside it, offering neither the switch nor a join that would stop it.
 The window reads which run it owns, by its process and the start its note keeps, once for each join or follow (`joinTarget`), so the check and the stop name the same run; following along reads it again after its first mate's answer and follows only when the same run still runs.
 Joining or following along then stops that run alone, on every platform by a stop asked through the folder, never a signal, since a signal goes to a process number another program may have taken by the time it arrives: the stop names its process and start in its own file, `run-stop-for.json`, which another run there ignores, a reused process number included, a run from an older version never reads, and a run that cannot tell its own process and start refuses (`requestRunStop`, `watchRunStop`, `BesideWindow.leave`, `stopRunningCommand`'s `only`).
@@ -226,15 +226,15 @@ Another kept first mate's state offers no work notice and no Take over; the top 
 A Mac (`mac`, `docs/devices.md`) both controls that Mac's first mate from its window and runs its work with no window (`docs/helper.md`, "A Mac that also controls"): one device on that Mac's list, whose window and work keep the same grant, each connection saying which it is (`as`, `docs/connection.md`).
 
 - **Joined here at its first launch**: the grant goes to this user's work folder too, and the work starts in the background from this app (`setUpWork`, below): a LaunchAgent on a Mac, a systemd user service on Linux (`docs/helper.md`, "In the background").
-  A Linux computer joins a Mac's or a Linux computer's first mate this way, and a Mac a Linux computer's, each with its own system's Infinitary.
+  A Linux computer joins a Mac's or a Linux computer's first mate this way, and a Mac a Linux computer's, each with its own system's HeyGM.
   Nothing runs there until a project is set to run on it.
-- **Added by a command or its address**: Infinitary opened here with no grant of its own starts as a view of the home its work runs for, with that grant and no new link (`Shell.start`, `windowFromWork`); one already open at its first launch follows along (above, "Following along").
+- **Added by a command or its address**: HeyGM opened here with no grant of its own starts as a view of the home its work runs for, with that grant and no new link (`Shell.start`, `windowFromWork`); one already open at its first launch follows along (above, "Following along").
   A window that opens that way beside no command lets this computer's run agent go for good, as a join does, when Start at login or an earlier start left it in place (`letViewAgentGo`, `src/main/commandStarter.ts`); a run that agent starts on a folder whose window already opened as the view - as an earlier version left it, or where that let-go failed - ends with 0 and takes the agent's files away itself (`docs/run.md`, "Stopping and its reasons").
   A run with no window before then starts this computer's own first mate, since only a window adopts a waiting grant (above).
   It follows where the work's grant dials, and dials through the route the home's SSH keeps when the home reaches it that way.
-- **Clicking Infinitary there** while its work runs opens its window as a view of the home, however it joined.
+- **Clicking HeyGM there** while its work runs opens its window as a view of the home, however it joined.
   On a Mac joined here at its first launch the work runs this same app, so macOS may hand the click to the work, which opens the app beside itself as a new copy that becomes this view (`docs/helper.md`, "What it is").
-- **Another user on that Mac** only runs work: Infinitary opened as that user is its own.
+- **Another user on that Mac** only runs work: HeyGM opened as that user is its own.
 - `thisMac`'s `runsWork` says it, so Leave says it stops that work too (below).
 - **Removed as the entry its window holds** while its work runs for the same home as another entry, the window takes the work's grant at once and carries on, with its windows open as they are (`Shell.removedThere`); `thisMac`'s `carriedOn` makes Settings -> Devices say so (`docs/devices.md`, "One computer, one entry").
 - **On the list twice**, the window asks the home to fold its own entry into the one its work keeps once it is in reach (`foldProof`, `ViewBackend`), then carries on as above.
@@ -244,7 +244,7 @@ A Mac (`mac`, `docs/devices.md`) both controls that Mac's first mate from its wi
 The captain can turn off Can control your first mate for a Mac that runs work (`docs/devices.md`, "What a computer can do").
 The home then cuts its window at once with a `control-off` frame and `controlOff` (4403), and refuses each later window at its hello, while its work keeps running.
 The window's link (`HomeLink`) reads that close as not allowed rather than out of reach: it says so on `thisMac` (`controlOff`), the window shows none of the home's board, its cards kept from before included, leaves Settings and shows only the note (`App`, `applyThisMac`), and the link dials again only at its slowest wait, so the window opens again by itself once control is back on.
-Its work keeps the home's word in `own-abilities.json` beside its grant (`docs/helper.md`), so Infinitary clicked there opens as its own app rather than a view of that home while control is off (`windowFromWork`).
+Its work keeps the home's word in `own-abilities.json` beside its grant (`docs/helper.md`), so HeyGM clicked there opens as its own app rather than a view of that home while control is off (`windowFromWork`).
 A window that turned off its own control is cut before its answer comes back, so it says nothing failed (`DeviceAbilities`).
 Settings -> Devices' first mates list says of that first mate "Cannot control it · This computer takes work for it", with no Switch, as soon as its work link says control is off there (`Shell.firstMatesView`, `WorkGrant.controlOffThere`).
 That word marks only the entry holding the very grant the work keeps, matched by its device id; another entry this window keeps for the same home is a separate device, which still offers Switch.
@@ -274,7 +274,7 @@ A window that only controls, or a computer that runs no work, checks nothing; a 
 
 1. The work folder keeps the window's own grant: a missing one is written again, under the folder's lock.
    Another device's grant there stays as it is and is named, `other-home` for another first mate's and `other-entry` for this one's under another entry on its list, and so does a removal there that has not finished, `removal-unfinished`.
-   A grant a newer Infinitary saved, one this version cannot read, is never written over and is named `newer-work` (`docs/helper.md`, "Saved by a newer Infinitary").
+   A grant a newer HeyGM saved, one this version cannot read, is never written over and is named `newer-work` (`docs/helper.md`, "Saved by a newer HeyGM").
 2. A live run holds the folder (`folderHolder`), or the data folder's move is about to start one: nothing is touched.
 3. Otherwise the background is set up again from the copy of the app the work folder records beside it (`installed.json`, `backgroundFromRecord`), as a command's or an address's join left it, so a removal and the home's updates still find it; with none, from the app that runs now, unless that app runs from a place it cannot be started from later, a disk image under `/Volumes` or a copy macOS moved aside (`placeDoesNotLast`), `app-place`.
    A recorded copy that is no longer there is not used: the app that checks sets the background up from itself, the record is cleared, and the home's feed says so once (`copyGone`).
@@ -344,7 +344,7 @@ Design every captain control to work from a view without waiting for a prompt or
   It shapes every card so, the setup card's code and Confirm here and a key bring card's line included, in each `inf:cards` push and in the list it reads at its start or after a reload (`inf:cards:list`).
   When this Mac's standing changes it shapes the newest cards it heard again: a list read counts as of when it went out, so a push that came while it was out wins (`HeardCards`, `src/main/view/heardCards.ts`).
   Bring into Secrets on a bring that hands kept keys to its program goes the same way (`MacApprover.bring`): it carries this Mac's signed decision in `inf:secrets:bring`, or is refused here with where to set it up, and that bring's card says where while this Mac does not approve; while the home cannot confirm the person, both name the devices that can allow instead, and the card adds nothing when there are none.
-- Reset Infinitary in Settings → General is the window's own `inf:app:reset`, a host channel: once the person confirms here, this Mac's program asks the other Mac `inf:home-reset:start`, a program-only channel the window's page never sends, and resets itself only after the other Mac answered (`docs/reset.md`, "From a computer that controls the first mate").
+- Reset HeyGM in Settings → General is the window's own `inf:app:reset`, a host channel: once the person confirms here, this Mac's program asks the other Mac `inf:home-reset:start`, a program-only channel the window's page never sends, and resets itself only after the other Mac answered (`docs/reset.md`, "From a computer that controls the first mate").
 - The window asks for dictation and the speech model locally ("Settings on a view" below).
   It never asks the other Mac for its microphone settings or model.
 - Anything else is refused here, without being sent: "answered only on the computer where your first mate lives".
@@ -473,7 +473,7 @@ The first mate keeps each panel, builds it and holds its data; a window asks for
   The window holds that library only whole: every file must match the pin the answer names, or none of it is held.
   It keeps one copy per version in memory, while a panel draws from it, and serves it at a host of that version's own, `app-frame://lib-<16 hex of the version's SHA-256>/`, never at `app-frame://lib/`, whose files only its own build made (`docs/ui-plugins.md`, "The frame realm").
   The app's own panels always draw from the window's own library.
-  When the library cannot be had, such as from a first mate too old to answer it, the window draws the panel's place with one line instead: "This panel opens once Infinitary here and on the computer where your first mate lives are on the same version."
+  When the library cannot be had, such as from a first mate too old to answer it, the window draws the panel's place with one line instead: "This panel opens once HeyGM here and on the computer where your first mate lives are on the same version."
 - **A panel that cannot open.**
   The mount answers why from a closed set (`PANEL_MOUNT_REFUSALS`, `src/shared/plugins/frameDocument.ts`): `other-version`, `first-mate-out-of-reach`, `not-served-now`, `too-large`, `no-entry` or `too-many-open`.
   The window words each from its catalog (`panelMount*`), with Retry where asking again can clear it, and never shows the main process's own words.
@@ -499,9 +499,9 @@ The first mate keeps each panel, builds it and holds its data; a window asks for
 
 ## Panels on the phone
 
-The first mate answers Infinitary on iPhone and iPad everything a window on another computer asks for the captain's panels ("Panels in every window" above): the list and its push, each panel's built files, its data, its server actions, its integrations and SQL, all as the captain at another computer.
+The first mate answers HeyGM on iPhone and iPad everything a window on another computer asks for the captain's panels ("Panels in every window" above): the list and its push, each panel's built files, its data, its server actions, its integrations and SQL, all as the captain at another computer.
 It answers a phone a panel's files whatever the phone's own version, since a phone never carries the first mate's build.
-Infinitary on iPhone and iPad draws them on its Panels tab (`docs/ios.md`, "Panels").
+HeyGM on iPhone and iPad draws them on its Panels tab (`docs/ios.md`, "Panels").
 
 - **The library.**
   A panel's files import the frame realm's library of the version they were built for (`PanelFiles.builtFor`), which a window on that version serves from its own build, so the first mate also answers that library by its version (`inf:plugins:library`, `src/shared/personal/panelFiles.ts`), for a device that keeps one copy per version and for a window on another version ("Versions" above).
@@ -539,7 +539,7 @@ The first mate also serves a phone the app's own panels it shows now, so the pho
 
 ## Pages it would open
 
-A page the first mate would open in a browser for a view's request, such as a sign-in's consent page, goes to the computers that control it as the push `inf:app:open-page` instead of opening on the first mate's computer (`asAView`, `src/core/askedFromAView.ts`), and each of those computers' Infinitary opens it in its own browser once, as it arrives; one a welcome replays after a drop is old news and is not opened (`HomePages.openPage`, `src/main/view/homePages.ts`).
+A page the first mate would open in a browser for a view's request, such as a sign-in's consent page, goes to the computers that control it as the push `inf:app:open-page` instead of opening on the first mate's computer (`asAView`, `src/core/askedFromAView.ts`), and each of those computers' HeyGM opens it in its own browser once, as it arrives; one a welcome replays after a drop is old news and is not opened (`HomePages.openPage`, `src/main/view/homePages.ts`).
 A page the first mate's own window asks for opens on that computer, as a command's first mate has none and sends all of them to its views (`docs/run.md`, "Control from another computer").
 A Claude sign-in asked from a view runs the client with no browser on the first mate's computer, and the link the client prints opens on the view instead (`loginWithBrowser`, `src/core/claude/claudeAuth.ts`).
 A sign-in that shows a code or asks for a pasted answer shows it on this computer as in the window.
@@ -561,13 +561,13 @@ A Google sign-in sends that push only once the sign-in it brought is kept and th
 A browser that comes back while the connection is down is not passed on, since a request that changes something is refused while the first mate's computer is out of reach: the browser shows a page saying it could not reach that computer, and Settings asks for the address.
 A first mate older than major 16 that does not list `sign-in-return` sends the view nothing for this sign-in, so the view's Google notice says to update that computer and its accept stays off (`googleUpdateThereWords`).
 A view older than major 16 that does not list it is refused before any page opens, with words saying to update the view; the first mate's own window, and a first mate started by a command, sign in as before at home.
-A development run may set the loopback address the view listens on with `INFINITARY_SIGN_IN_RETURN_HOST`, so two development runs on one Linux PC each play a computer of their own; a packaged app ignores it.
-Infinitary on iPhone and iPad does the same from its Settings (`docs/ios.md`, "Google in Settings").
+A development run may set the loopback address the view listens on with `HEYGM_SIGN_IN_RETURN_HOST`, so two development runs on one Linux PC each play a computer of their own; a packaged app ignores it.
+HeyGM on iPhone and iPad does the same from its Settings (`docs/ios.md`, "Google in Settings").
 
 ## A first mate on an older version
 
 A first mate older than major 16 that does not list `every-view-asks` refuses what a view of it could not ask before, so this app says so rather than asking (`needsUpdateThere`, read from its welcome).
-A Settings section that needs an answer from it shows "Update Infinitary on Mac mini to do this from here." in place of its rows; Appearance, Keyboard and Automation work as ever, and Devices shows the same words under Leave.
+A Settings section that needs an answer from it shows "Update HeyGM on Mac mini to do this from here." in place of its rows; Appearance, Keyboard and Automation work as ever, and Devices shows the same words under Leave.
 A card's button that opens Settings sends nothing and says the same, so the card stays on both computers; the first launch says it in place of its chips, and Switch Usage units and the allowance recheck refuse with those words.
 A first mate older than major 16 that lists `every-view-asks` but not `devices-from-a-view` refuses a view's devices and Knowledge (`devicesNeedUpdateThere`): Devices shows the same words under Leave in place of that computer's list, a card's Devices button says them and sends nothing, and no Knowledge panel shows.
 Once a window knows that version, nothing asks it the wider set on its own either: the diagnostics notice and the one-time sharing ask stay away, Automation's When choice lists no integration events, and a task browser's signed-in sites are not read.
@@ -612,11 +612,11 @@ That window installs from its own reading of the releases and the channel, so wh
 The home's update notice opens on its own when a view starts the update and names who asked (`inf:update:asked`, `askedFrom`), so someone at that computer can still choose Update later.
 
 Updating the first mate's computer is the way every other computer gets a new version, since each follows it ("Following the home's version"; `docs/devices.md`, "Updating by itself"), so on a computer that controls another it leads the update area at the end of Settings → General, and this computer has no update of its own there.
-The first row is "Infinitary on Mac mini" with a First mate tag, the version it runs, where its update stands, and Check for updates beside a filled Update on its title line (`HomeUpdateRow`, words in `src/renderer/src/settings/homeUpdateWords.ts`); a section that waits for that computer's update shows the same row under its words.
+The first row is "HeyGM on Mac mini" with a First mate tag, the version it runs, where its update stands, and Check for updates beside a filled Update on its title line (`HomeUpdateRow`, words in `src/renderer/src/settings/homeUpdateWords.ts`); a section that waits for that computer's update shows the same row under its words.
 Its line says "Version 0.8.20-alpha.213 is available.
 Checked 3h ago.", from the status's `checkedAt`.
 Check for updates reads that computer's release source now (`inf:home-update:check`, the `home-update-check` contract change); while it reads only the button says Checking…, and a check that was not answered, or whose `checkedAt` did not move, keeps the known update and says the check failed, until a later reading says the source answered since.
-It is unavailable while that computer is out of reach, and absent for a first mate's computer without the change, whose line says the version came from its own check every 4 hours and that checking from here works once it runs a newer Infinitary; that row keeps Update, and this computer's own Version row stays under it.
+It is unavailable while that computer is out of reach, and absent for a first mate's computer without the change, whose line says the version came from its own check every 4 hours and that checking from here works once it runs a newer HeyGM; that row keeps Update, and this computer's own Version row stays under it.
 Out of reach, the row says its update cannot be read and offers nothing; this computer waits.
 The Update channel row under it shows and changes that computer's channel (`inf:home-update:channel`, `HomeChannelRow`), since every computer runs that computer's version; a copy there that offers no choice from afar, such as one whose organization locks the channel, shows its channel and says it is set at that computer.
 Under the line, "Computers that follow Mac mini" lists each computer that follows that computer's version with its version and step, read from the status's `followers`, which the home builds from its Devices list (`homeFollowersOf`, `src/shared/homeFollowers.ts`): the app open on a computer that controls it by what it told of catching up, and a computer that runs work by the version it runs and whether the home updates it by itself.
@@ -632,13 +632,13 @@ A home without `jobsBy` names no jobs, only their count, and while the work is s
 While the work is saved the row says when the save's limit stops what still runs; an update an older home let go at its limit reads as an ordinary offer, with Update.
 While it moves the row reads again every few seconds; a computer that does not answer once it began restarting reads "Restarting", and one still silent after a few minutes says someone needs to check it at the computer.
 The command `updates.home` (`docs/keyboard.md`) opens the row on Update, or on Check for updates while nothing is offered; the phone's own controls are in `docs/ios.md`, "Updating the computer".
-A development or end-to-end run stands in a direct Mac copy's update with `INFINITARY_MAC_UPDATE_STAND_IN`,
+A development or end-to-end run stands in a direct Mac copy's update with `HEYGM_MAC_UPDATE_STAND_IN`,
 the version its feed offers,
-and an unconfirmed copy with `INFINITARY_MAC_UPDATE_STAND_IN_RECEIPT` set to a receipt no installation has (`src/main/host/macUpdateStandIn.ts`):
+and an unconfirmed copy with `HEYGM_MAC_UPDATE_STAND_IN_RECEIPT` set to a receipt no installation has (`src/main/host/macUpdateStandIn.ts`):
 the real update controller and the crew's save run,
 nothing is downloaded or replaced,
 and a packaged build always uses the real installer (`tests/e2e/home-update.spec.ts`).
-It stands in the window's opening beside a command's first mate with `INFINITARY_OPEN_WINDOW_STAND_IN`, a file where each ask is noted instead of asking macOS to open the app, so the journey opens the window as macOS would (`src/main/host/openWindowStandIn.ts`); a packaged build always asks macOS.
+It stands in the window's opening beside a command's first mate with `HEYGM_OPEN_WINDOW_STAND_IN`, a file where each ask is noted instead of asking macOS to open the app, so the journey opens the window as macOS would (`src/main/host/openWindowStandIn.ts`); a packaged build always asks macOS.
 
 ## Following the home's version
 
@@ -669,13 +669,13 @@ While the work's first copy is on trial (`firstCopyOnTrial`, `src/core/helper/fi
 A later copy's trial goes back to the copy before, which the installer never touches, so it holds nothing.
 A Windows window whose work still starts the installed app answers `cannot` with `installation`, and then looks every 15 seconds whether the work keeps its own copy, which the work writes to `installed.json` from its own process, as it does at its first update (`whenFollowable`, `WINDOWS_COPY_LOOK_MS`); once it does and its first copy is no longer on trial, the window catches up again, as at a connection, and starts again once nobody uses it, so the home's card that asked for it there comes down with the next step it hears.
 The look ends with the connection.
-The installer stops only programs inside its own folder where PowerShell tells it each program's path, so the work's copy runs on; where PowerShell cannot answer, it stops every Infinitary.exe by name, the work's copy too, and the hand-over starts the work's Task Scheduler entry again once the installer ends (`afterInstall`, `src/core/update/windowsInstall.ts`).
+The installer stops only programs inside its own folder where PowerShell tells it each program's path, so the work's copy runs on; where PowerShell cannot answer, it stops every HeyGM.exe by name, the work's copy too, and the hand-over starts the work's Task Scheduler entry again once the installer ends (`afterInstall`, `src/core/update/windowsInstall.ts`).
 A deb or an rpm, whose install asks a password, a Windows PC whose work still runs the installed app, since the installer would end the work it runs, an Arch or NixOS package, a copy whose installation is unconfirmed, whose own words say why, and a run from source answer `cannot` and change nothing, so the home's card asks for it to be updated there (`docs/devices.md`, "Updating the app open there").
 An app whose computer's administrator policy keeps it on Stable answers `cannot` with `policy` for a home on an alpha, gets nothing and waits for a stable home; a home built before `policy-locked-values` hears `installation` with the policy's words (`docs/managed-policy.md`, "The update channel").
 Update app on the home's Devices row sends the live frame `inf:devices:update-app-now`, and the app catches up at once and starts again as soon as it has the version, even with a window in front, but never while a window holds words not yet sent: those keep it waiting, and it starts again once they are sent or cleared (`wordsLeft`), since they were typed in that window and someone may still be writing them there.
 The press holds for that catching up and the version it got while that waits, so one that ends short of installing leaves the next one to wait for nobody to use the app.
 The app follows any home that answers its version (`homeAnswersUpdate`), and tells its steps only to a home that lists the change or speaks a later major: a home from before is followed with no step on its row, and an app from before neither follows nor answers the frame.
-A development or end-to-end run stands in its installed version with `INFINITARY_UPDATE_CURRENT_VERSION`, which its connection's hello says too, its update with `INFINITARY_MAC_UPDATE_STAND_IN`, and downloads that stop partway before one finishes with `INFINITARY_MAC_UPDATE_STAND_IN_FAILS`, how many (`tests/e2e/app-follows-home.spec.ts`).
+A development or end-to-end run stands in its installed version with `HEYGM_UPDATE_CURRENT_VERSION`, which its connection's hello says too, its update with `HEYGM_MAC_UPDATE_STAND_IN`, and downloads that stop partway before one finishes with `HEYGM_MAC_UPDATE_STAND_IN_FAILS`, how many (`tests/e2e/app-follows-home.spec.ts`).
 
 ## Notifications
 
@@ -687,13 +687,13 @@ A view posts the other Mac's card-worthy moments to this Mac's Notification Cent
 - It follows the other Mac's own Notifications switch (Settings → General there), asked with `inf:settings:notifications:get`, a `views` read, before each one.
   That switch covers the notifications computers post, the first mate's own computer's and each view's; a phone follows only its own notification setting (`docs/phone-push.md`, "When the computer sends").
   A switch it could not ask about posts nothing.
-- A note Infinitary writes from its own copy, the startup note and the first crewmate's note, posts nothing when it arrives (`Card.appNote`, #656; `docs/release-notes.md`, "The startup note").
+- A note HeyGM writes from its own copy, the startup note and the first crewmate's note, posts nothing when it arrives (`Card.appNote`, #656; `docs/release-notes.md`, "The startup note").
   An answer to a reply under it posts as under any card.
   A view whose first mate predates the mark never sees the startup note as news either: every device reloads after the first mate's computer restarts, and the note goes up during that start.
 - What the view finds when it reads everything again - at its start, or after a reload - is old news, as restored cards are at a restart: it seeds from `inf:cards:list` and posts only what changes after.
 - A replay is news: a card that became ready while a dropped connection was being mended posts when its push arrives.
 
-A paired phone hears the same moments through a second `CardNotifier` on the first mate's computer, sealed through Infinitary's relay (`docs/phone-push.md`).
+A paired phone hears the same moments through a second `CardNotifier` on the first mate's computer, sealed through HeyGM's relay (`docs/phone-push.md`).
 This Mac says to the first mate there whether its window is in front (`inf:window:front`) and whether someone is at this Mac (`inf:window:someone-here`), at each change and again at each welcome, so that computer holds a card's push to a phone while the captain works here and sends it once they leave (`docs/phone-push.md`, "When the computer sends").
 It asks the second only of a first mate that lists the `someone-here` change, and hears `inf:window:captain-on-phone` when the captain acted on a phone.
 
@@ -701,7 +701,7 @@ A click on a notification, a view's or the first mate's own computer's, brings t
 The click notes the card in the main process (`noteNotifiedCard`, `src/main/notifiedCard.ts`) and tells the window with `inf:cards:notified`; the window takes it with `inf:cards:take-notified`, which clears it, and reads the cards again first when it does not hold that card yet (`openNotifiedCard`, `src/renderer/src/app/stackActions.ts`).
 A window the click had to open takes it once it starts, so it never depends on a push reaching a page still loading.
 Each notification on screen is held until it goes, the newest for each card, since one the garbage collector took hears no click.
-A run from source started with `INFINITARY_NOTIFICATIONS_STAND_IN=1` posts to a stand-in instead (`src/main/host/notificationCenterStandIn.ts`), which a journey reads and clicks in the main process, since an isolated run posts nothing to the real Notification Center; a packaged build never does.
+A run from source started with `HEYGM_NOTIFICATIONS_STAND_IN=1` posts to a stand-in instead (`src/main/host/notificationCenterStandIn.ts`), which a journey reads and clicks in the main process, since an isolated run posts nothing to the real Notification Center; a packaged build never does.
 
 ## Reaching the other Mac
 
@@ -727,10 +727,10 @@ On macOS it dials through macOS's own nc, as every device does (`docs/devices.md
   one that ended meanwhile stops,
   and a home that cannot answer reads as rest.
   Nothing typed is lost to a reload: the window does not start over.
-- **Read only**: a welcome whose `access` is `read` (`docs/contract.md`) means the two copies of Infinitary are too far apart; the window says which one is newer and makes no changes but one.
-  A first mate on major 16 or later, one whose welcome lists `messages-while-reading`, or one that speaks a newer major than this view, still hears plain words (`messagesWhileReading`): the input sends them as one string without the hints about what is on screen, a turn with pictures or files stays with "Only words can go until Infinitary is updated." under it, and the pill says the first mate still hears the captain and buttons come back once the older side is updated.
+- **Read only**: a welcome whose `access` is `read` (`docs/contract.md`) means the two copies of HeyGM are too far apart; the window says which one is newer and makes no changes but one.
+  A first mate on major 16 or later, one whose welcome lists `messages-while-reading`, or one that speaks a newer major than this view, still hears plain words (`messagesWhileReading`): the input sends them as one string without the hints about what is on screen, a turn with pictures or files stays with "Only words can go until HeyGM is updated." under it, and the pill says the first mate still hears the captain and buttons come back once the older side is updated.
   When the newer one is there, the window asks for this Mac to be updated, and this Mac's own update notice is how.
-  A development run may stand in another contract version for the Mac where the first mate lives with `INFINITARY_CONTRACT_VERSION`, and its view floor with `INFINITARY_VIEW_FLOOR`, so a view on the same build reads as too far apart, and leave contract changes out of its welcome with `INFINITARY_CONTRACT_CHANGES_WITHOUT` (names separated by commas), so a view on the same build meets a first mate without them; a packaged app ignores all three.
+  A development run may stand in another contract version for the Mac where the first mate lives with `HEYGM_CONTRACT_VERSION`, and its view floor with `HEYGM_VIEW_FLOOR`, so a view on the same build reads as too far apart, and leave contract changes out of its welcome with `HEYGM_CONTRACT_CHANGES_WITHOUT` (names separated by commas), so a view on the same build meets a first mate without them; a packaged app ignores all three.
 
 ### When the first mate moves
 
@@ -757,7 +757,7 @@ Catching up changes nothing about what is refused: changes are on as soon as the
 
 ## Out of reach in the window
 
-- **One pill** under the top bar says why changes are off: asleep or on another network, Infinitary closed there, or a newer or older Infinitary there; when contact returns and the catch-up is done it reads "MacBook Pro is back.
+- **One pill** under the top bar says why changes are off: asleep or on another network, HeyGM closed there, or a newer or older HeyGM there; when contact returns and the catch-up is done it reads "MacBook Pro is back.
   This computer caught up." and fades (`ViewPill`).
 - **Changes are off** (`changesOff`, `src/renderer/src/devices/viewWords.ts`) while the other Mac is not in reach or too far apart: card buttons are marked off, still Tab stops whose reason is their description and shows on rest, the pointer's or the keyboard's focus, unless the notice already shows it whole (`docs/keyboard.md`, "Facts shown on rest"), a close says why it did not happen, and sending from the input or a reply refuses at once with "Not sent.
   Your words stay here until MacBook Pro is back." under it.
@@ -785,7 +785,7 @@ Each computer keeps only which one it plays and wears, by id, in its own look.
 - **Saving and removing.**
   Saving or changing one is the first mate's own setting, its `ambient-own-style` and `own-theme` lines; playing and wearing stay a window setting (`ambient-music`, `theme`).
   Remove in Settings sends `inf:settings:own-list:remove`, which the first mate's computer answers with the list without it; out of reach, the view refuses it and keeps the list.
-  Every computer playing a removed style plays Infinitary and every computer wearing a removed theme wears its base: the first mate's computer resets its own look's pick, and a view resets its pick when a first mate whose copy held it is heard without it (`withoutGonePicks`).
+  Every computer playing a removed style plays HeyGM and every computer wearing a removed theme wears its base: the first mate's computer resets its own look's pick, and a view resets its pick when a first mate whose copy held it is heard without it (`withoutGonePicks`).
   A switch to a first mate whose list lacks the pick keeps it, as does a save from that first mate's Settings: the window wears the theme's base and plays the default there, and wears and plays it again when a first mate that has it is shown.
   Settings says so under Yours, for themes and for styles.
 - **Older views and homes.**
@@ -848,7 +848,7 @@ A window on a computer that runs work picks a folder of its own with its own pic
 Their keyboard commands work there (`src/renderer/src/app/commandRefusals.ts`).
 The Name of a project of several repositories and a project's tags change the project there too;
 a first mate's computer without that change (`paired-project-edits.md`) is not sent them,
-and the press says to update Infinitary there.
+and the press says to update HeyGM there.
 Secrets is that computer's Secrets, at the same bar as there: its list, Add secret, Replace, Forget, End access, waiting requests and Use history, with Forget's and Delete history's questions asked in this window only (`docs/secrets.md`, "From a window on another computer").
 Open Secrets and Move secrets from another tool in command search reach it here too.
 Any controlling computer can confirm the first Approves secret uses setup, including a Linux computer (`docs/secrets.md`, "Setting up from a computer that controls it").
@@ -858,7 +858,7 @@ That window chooses both recovery files locally and saves exported history there
 Copy value needs Touch ID on an enrolled Mac or Windows Hello on an enrolled PC and a first mate that supports signed copy.
 Unlock stays with the store's own prompt except for GNOME Keyring, which this window unlocks or sets up with the keyring password typed here.
 Secrets ends with that computer's Signed-in sites, as there (`docs/task-browser.md`, "Signed-in sites"); General does not list them.
-A first mate's computer without that change shows the Secrets tab with one line saying to update Infinitary there, then its Signed-in sites (`secretsNeedUpdateThere`).
+A first mate's computer without that change shows the Secrets tab with one line saying to update HeyGM there, then its Signed-in sites (`secretsNeedUpdateThere`).
 The cards for moving the first mate, keeping a copy and keeping one of two first mates open Devices at the row or question in this window, without choosing for the captain.
 Each keeps `fromHome` for older windows: when the first mate lacks `move-from-a-view`, the button says to choose on that computer (`fromHomeWords`) and sends nothing.
 A first mate that gets a click from a window without that change refuses it too and leaves the card up (`cardActions.ts`).
@@ -902,7 +902,7 @@ A drop ends every watch there, so each welcome watches again, with that room.
   When the sign-in cannot be used, the browser stays paused there and the feed says why, as on that Mac (`docs/task-browser.md`, "Signed-in sites").
 - **A first mate too old to send pictures.**
   A first mate older than major 16 whose welcome does not list `browser-from-any-view` answers no watch, so this Mac marks itself `browserNeedsUpdateThere` and asks nothing of a task's browser.
-  The take-over buttons send nothing and the card says so (`browserNotHereWords`, through `doneThereWords`), on the button's rest, the pointer's or the keyboard's focus, and, once clicked, as its inline line: "Update Infinitary on MacBook Pro to show this task's browser here."
+  The take-over buttons send nothing and the card says so (`browserNotHereWords`, through `doneThereWords`), on the button's rest, the pointer's or the keyboard's focus, and, once clicked, as its inline line: "Update HeyGM on MacBook Pro to show this task's browser here."
   The card's door and the record's Open still open the task's browser view, which shows the stopped panel's shape in place of a page (`browserShownThereWords`), with that line over "Until then, only a window on MacBook Pro can show it.", and no Open again.
 
 ## Leave, and Remove at the other Mac
@@ -957,8 +957,8 @@ The first-launch gate stays derived (`docs/first-launch.md`); the line only says
 - `tests/e2e/update-channels.spec.ts`, "a Mac controlling a newer Firstmate on another Mac says it cannot catch up by itself": the other Mac's newer contract named in the top bar, this Mac's notice saying why it cannot follow, and the other Mac offered nothing; "a window controlling another computer chooses that computer's channel": Stable pressed there saves on the first mate's computer and leaves this copy's own channel alone.
 - `src/main/shell.test.ts`, "a Mac that controls another and runs its work": joining with a link for a Mac keeps the grant for its work and sets it up in the background, a refused background named on the window and told to the home and set up again on the home's Fix it, an older home told nothing while the window still names it, a lost grant written again at the first connection after a launch, nothing set up again for a Mac its home removed while its app was closed, a Mac a command added opens as a view with its work's grant and never again as the device it left, and a grant that only runs work stays the work's; `src/core/helper/fromWindow.test.ts` and `src/core/helper/workSetup.test.ts` the work folder's side, each reason on real folders.
 - `tests/e2e/devices-work-setup.spec.ts`: a Mac joins by a link while a stand-in service manager refuses its first start; the window's notice and the home's Devices row name the reason, with Fix it on the row, and Try again on the window, pressed from the keyboard, brings its work into reach.
-- `tests/e2e/view-home-moved.spec.ts`: the other Mac starts again at another address, which no address the window keeps names; the window refuses another computer announcing Infinitary with a key of its own, comes back by the other Mac's announcement, keeps its new address, and that Mac pairs nothing new.
-- `tests/e2e/view.spec.ts`, "a Mac joined at its first launch also runs that Mac's work": the home standing in another Mac for each app, a link pasted at first launch joins a Mac that controls and, its work started, is in reach to run work; a Mac a command added opens Infinitary there and controls with no first launch and no new link, and its Leave says it stops its work too.
+- `tests/e2e/view-home-moved.spec.ts`: the other Mac starts again at another address, which no address the window keeps names; the window refuses another computer announcing HeyGM with a key of its own, comes back by the other Mac's announcement, keeps its new address, and that Mac pairs nothing new.
+- `tests/e2e/view.spec.ts`, "a Mac joined at its first launch also runs that Mac's work": the home standing in another Mac for each app, a link pasted at first launch joins a Mac that controls and, its work started, is in reach to run work; a Mac a command added opens HeyGM there and controls with no first launch and no new link, and its Leave says it stops its work too.
 - `src/core/devices/firstMates.test.ts`: the list saved whole, `home.json` kept for an older version and none on a computer with its own first mate, an older version's join and leave followed, and the fallback after losing the shown one; its bounded check runs every sequence of up to four steps, each cut short at every write or delete, and holds that a cut-short save leaves the list as before or after, that leaving one never changes another's grant, that work runs for at most one, and that the shown one is always kept.
 - `src/main/shell.firstMates.test.ts`, "several first mates on one computer": a join beside a used first mate keeps its core and joins as one that only controls, switching to and from it, its own card's notification showing it, a link kept to the first mate not shown that hears the window is not in front and whether someone is here and is shown with no new dial, that only the shown one hears the window is in front (a bounded check over every order of up to four front changes and switches, from a computer hosting its own first mate and from one with none), one look kept across a switch on a computer with none of its own, whose top entry kept in the background carries on as its work's entry when removed there, a click on a card posted before a switch showing its first mate, its reach read from its link, Update app pressed on its row there catching it up, its switch of this computer's built-in Tailscale answered there while every other window ask is not, its cards posted here under its own switch with its name and a click showing it, its removal forgetting it alone, the window opening on the last one shown, Leave of one keeping the other, an older first mate's refusal of `controls` joining as before with no work set up, its own first mate's pushes kept out of the window while another is shown, its own list, Remove and look kept with its own first mate then, and whether a join keeps the others; `src/main/shell.besideFirstMates.test.ts` the same beside a command's first mate - a link to the other kept first mate that answers, a switch to it and back while the command's first mate keeps running and its pushes stay out, the window opening on the last one shown, Leave of one not shown, a refused switch saying why, and that only the shown first mate, the command's included, hears the window is in front (a bounded check over every order of up to four front changes and switches); `src/renderer/src/settings/FirstMatesSection.test.tsx` Leave on every other computer's row and a refused switch's words on its row; `src/core/devices/pairing.test.ts` the home's side of `controls`; `src/renderer/src/app/firstMateWords.test.ts` the message box's words put back for the first mate they were typed for.
 - `src/main/shell.signIn.test.ts`: a computer with no first mate of its own joins another by its address over a real SSH server, signing in with the shell's own store, which keeps the yes in `sign-in/`; the join keeps the first mate it controlled beside it, never starts its own first mate again, and the next ask goes straight to a link.

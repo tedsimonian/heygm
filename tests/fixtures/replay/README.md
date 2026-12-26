@@ -106,7 +106,7 @@ Its cards carry no plain-language labels, so it adds nothing to the copy rows.
 
 It replays 4/4 captain turns and 1/1 op turns. The two crewmates carry no recordings (the session is about the Firstmate), and the model reads `mock-1`, the stub API's name.
 
-To re-record it (a client update that changes what the transcript holds, say), run `INFINITARY_WRITE_CLAUDE_FIXTURE=1 pnpm exec vitest run --project integration tests/replay-claude-session.test.ts`: the recording goes through the replay's own export and its scrub pass, with the throwaway HOME written as `/Users/captain/Library/Application Support/firstmate-3000`. Its card's plain-language label is keyed by its words, so a re-recording keeps it; then `pnpm replay:gate --write-baseline` and explain every moved number. Nothing in it came from a person: the words are the script's, and no credential, token or machine path survives.
+To re-record it (a client update that changes what the transcript holds, say), run `HEYGM_WRITE_CLAUDE_FIXTURE=1 pnpm exec vitest run --project integration tests/replay-claude-session.test.ts`: the recording goes through the replay's own export and its scrub pass, with the throwaway HOME written as `/Users/captain/Library/Application Support/firstmate-3000`. Its card's plain-language label is keyed by its words, so a re-recording keeps it; then `pnpm replay:gate --write-baseline` and explain every moved number. Nothing in it came from a person: the words are the script's, and no credential, token or machine path survives.
 
 ## The program reconstruction: `oct22-program`
 

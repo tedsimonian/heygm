@@ -37,11 +37,11 @@ function system(fails?: "copy" | "mark"): HomeCopySystem & { copies: string[] } 
 }
 
 function mac() {
-  const root = scratchDir("infinitary-home-copy-");
+  const root = scratchDir("heygm-home-copy-");
   const homeDir = join(root, "home");
   mkdirSync(homeDir, { recursive: true });
-  const kept = bundle(join(root, "work", "app", "Infinitary.app"), "0.8.20");
-  return { homeDir, kept, placed: join(homeDir, "Applications", "Infinitary.app") };
+  const kept = bundle(join(root, "work", "app", "HeyGM.app"), "0.8.20");
+  return { homeDir, kept, placed: join(homeDir, "Applications", "HeyGM.app") };
 }
 
 describe("the copy a first mate moved onto a Mac starts from", () => {
@@ -54,7 +54,7 @@ describe("the copy a first mate moved onto a Mac starts from", () => {
     );
     expect(await tools.receipt(placed)).toBe("direct");
     expect(await tools.version(placed)).toBe("0.8.20");
-    expect(readdirSync(join(homeDir, "Applications"))).toEqual(["Infinitary.app"]);
+    expect(readdirSync(join(homeDir, "Applications"))).toEqual(["HeyGM.app"]);
     expect(lines).toEqual([]);
     // Once placed, Start at login and a later start name it without placing it again.
     expect(await homeCopyPlaced(kept, homeDir)).toBe(placed);
@@ -86,7 +86,7 @@ describe("the copy a first mate moved onto a Mac starts from", () => {
       expect(tools.copies).toEqual([kept]);
       expect(await tools.version(placed)).toBe("0.8.20");
       expect(await tools.receipt(placed)).toBe("direct");
-      expect(readdirSync(join(homeDir, "Applications"))).toEqual(["Infinitary.app"]);
+      expect(readdirSync(join(homeDir, "Applications"))).toEqual(["HeyGM.app"]);
     }
   });
 
@@ -101,18 +101,14 @@ describe("the copy a first mate moved onto a Mac starts from", () => {
       ).toBeNull();
       expect(lines).toHaveLength(1);
       expect(await tools.version(placed)).toBe("0.8.19");
-      expect(readdirSync(join(homeDir, "Applications"))).toEqual(["Infinitary.app"]);
+      expect(readdirSync(join(homeDir, "Applications"))).toEqual(["HeyGM.app"]);
     }
   });
 
   it("places nothing for a copy that is no Mac bundle, or where nothing is kept", async () => {
     const { homeDir } = mac();
     const tools = system();
-    for (const kept of [
-      null,
-      join(homeDir, "Infinitary.AppImage"),
-      join(homeDir, "Infinitary.exe"),
-    ]) {
+    for (const kept of [null, join(homeDir, "HeyGM.AppImage"), join(homeDir, "HeyGM.exe")]) {
       expect(await placeHomeCopy({ kept, homeDir, system: tools, log: () => {} })).toBeNull();
       expect(await homeCopyPlaced(kept, homeDir)).toBe(kept);
       expect(await homeSelfUpdate(kept, homeDir)).toBeUndefined();

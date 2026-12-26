@@ -51,9 +51,9 @@ function resumed(file: string): string[] {
  * turn the earlier version then took there: the older copy and the moved one.
  */
 function movedConversation() {
-  const cwd = scratchDir("infinitary-record-join-work-");
-  const older = scratchDir("infinitary-record-join-older-");
-  const here = scratchDir("infinitary-record-join-here-");
+  const cwd = scratchDir("heygm-record-join-work-");
+  const older = scratchDir("heygm-record-join-older-");
+  const here = scratchDir("heygm-record-join-here-");
   const record = SessionManager.create(cwd, older);
   turn(record, "Build the footer.", "Started on the footer.");
   const olderFile = record.getSessionFile() as string;
@@ -124,7 +124,7 @@ describe("joinRecord", () => {
     expect(joinRecord(olderFile, file)).toBeUndefined();
     expect(readFileSync(file, "utf8")).toBe(joined);
 
-    const other = SessionManager.create(cwd, scratchDir("infinitary-record-join-other-"));
+    const other = SessionManager.create(cwd, scratchDir("heygm-record-join-other-"));
     turn(other, "Plan the phone app.", "Planned.");
     expect(joinRecord(other.getSessionFile() as string, file)).toBeUndefined();
     expect(readFileSync(file, "utf8")).toBe(joined);

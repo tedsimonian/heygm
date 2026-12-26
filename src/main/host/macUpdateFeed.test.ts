@@ -16,13 +16,13 @@ const FEED = {
   version: "0.8.3-alpha.639",
   files: [
     {
-      url: "https://downloads.getinfinitary.com/releases/v0.8.3-alpha.639/Infinitary-0.8.3-alpha.639-universal.zip",
+      url: "https://downloads.heygm.invalid/releases/v0.8.3-alpha.639/HeyGM-0.8.3-alpha.639-universal.zip",
       sha512:
         "iFNbRe/SUUpcGKonZVK3+DNKGkofFhan5m17HLcnf1Jcx7IiCUf/AoJwRO0PD61ZOpTVwCBPJXBT8QxDyXkKEQ==",
       size: 536687137,
     },
   ],
-  path: "https://downloads.getinfinitary.com/releases/v0.8.3-alpha.639/Infinitary-0.8.3-alpha.639-universal.zip",
+  path: "https://downloads.heygm.invalid/releases/v0.8.3-alpha.639/HeyGM-0.8.3-alpha.639-universal.zip",
   sha512:
     "iFNbRe/SUUpcGKonZVK3+DNKGkofFhan5m17HLcnf1Jcx7IiCUf/AoJwRO0PD61ZOpTVwCBPJXBT8QxDyXkKEQ==",
   minimumSystemVersion: "21.0.0",
@@ -67,7 +67,7 @@ vi.mock("electron", async () => {
     app: {
       isPackaged: true,
       getVersion: () => feed.installed,
-      getName: () => "Infinitary",
+      getName: () => "HeyGM",
       getPath: (name: string) => {
         if (name !== "userData") throw new Error(`no ${name} path in this stand-in`);
         return feed.userData;
@@ -159,7 +159,7 @@ function packagedCopy(): void {
     .mockReturnValue("23.0.0");
   onTestFinished(() => system.mockRestore());
   const resources = scratchDir("mac-update-resources-");
-  writeFileSync(join(resources, "app-update.yml"), "updaterCacheDirName: infinitary-updater\n");
+  writeFileSync(join(resources, "app-update.yml"), "updaterCacheDirName: heygm-updater\n");
   const resourcesPath = process.resourcesPath;
   const packaged = process as { resourcesPath: string };
   packaged.resourcesPath = resources;
@@ -264,13 +264,13 @@ describe("reading one exact version", () => {
     version: "0.8.3-alpha.639",
     sourceCommit: "36d9c3fba85da8ed75bf48035609c939b7b1317d",
     zip: {
-      asset: "Infinitary-0.8.3-alpha.639-universal.zip",
+      asset: "HeyGM-0.8.3-alpha.639-universal.zip",
       sha256: "ad97cb63e8304c7c3eaf685d4afbf8ab53d5f1523a99d368e0091084583b5877",
       size: 536687137,
       sha512: FEED.sha512,
     },
     dmg: {
-      asset: "Infinitary-0.8.3-alpha.639-mac-universal.dmg",
+      asset: "HeyGM-0.8.3-alpha.639-mac-universal.dmg",
       sha256: "4d9faa2cce74c5bd039ffe0ed4a41fa2fbfbfb27411bee5e1b8b10256d31e56c",
       size: 524895876,
     },

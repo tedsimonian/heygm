@@ -105,8 +105,8 @@ describe("card thread messages", () => {
     ]);
   });
 
-  // INF-3898 piece 2, the captain's answer: "From infinitary-axi" beside his line in card threads.
-  it("says From infinitary-axi under a captain's line his command sent, and nothing under the window's", () => {
+  // INF-3898 piece 2, the captain's answer: "From heygm-axi" beside his line in card threads.
+  it("says From heygm-axi under a captain's line his command sent, and nothing under the window's", () => {
     const markup = renderToStaticMarkup(
       <MessageList
         messages={[
@@ -125,7 +125,7 @@ describe("card thread messages", () => {
     // Each captain line's markup runs from its own row to the next.
     const [, window, command] = markup.split('data-thread-message="captain"');
     expect(window).not.toContain("data-thread-through");
-    expect(command).toMatch(/data-thread-through[^>]*>From infinitary-axi</);
+    expect(command).toMatch(/data-thread-through[^>]*>From heygm-axi</);
   });
 });
 

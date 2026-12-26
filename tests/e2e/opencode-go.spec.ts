@@ -126,7 +126,7 @@ test.describe("OpenCode Go", () => {
     test.setTimeout(180_000);
     usage = await standInUsage();
     app = await launchApp({
-      env: { INFINITARY_OPENCODE_GO_USAGE_URL: usage.url, OPENCODE_API_KEY: ENVIRONMENT_KEY },
+      env: { HEYGM_OPENCODE_GO_USAGE_URL: usage.url, OPENCODE_API_KEY: ENVIRONMENT_KEY },
     });
     const { page } = app;
     await resizeWindow(app.app, page, { width: 1180, height: 760 });
@@ -186,7 +186,7 @@ test.describe("OpenCode Go", () => {
   test("a key without a plan, a refused key and a row with no key each say so, and the computer's key answers none", async () => {
     test.setTimeout(180_000);
     usage = await standInUsage();
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("heygm-e2e-");
     seedOpenCodeGo(userDataDir, [
       { id: LIVE, key: LIVE_KEY },
       { id: NO_PLAN, key: NO_PLAN_KEY },
@@ -195,7 +195,7 @@ test.describe("OpenCode Go", () => {
     ]);
     app = await launchApp({
       userDataDir,
-      env: { INFINITARY_OPENCODE_GO_USAGE_URL: usage.url, OPENCODE_API_KEY: ENVIRONMENT_KEY },
+      env: { HEYGM_OPENCODE_GO_USAGE_URL: usage.url, OPENCODE_API_KEY: ENVIRONMENT_KEY },
     });
     await resizeWindow(app.app, app.page, { width: 1180, height: 900 });
     await openIntelligence(app);

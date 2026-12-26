@@ -56,7 +56,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 /** A project where it lives, with one commit on `main`, and the home's clone of it. */
 async function project() {
-  const root = scratchDir("infinitary-copies-project-");
+  const root = scratchDir("heygm-copies-project-");
   const origin = join(root, "origin.git");
   await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
   const seed = join(root, "seed");
@@ -85,7 +85,7 @@ async function commitAll(dir: string, message: string): Promise<string> {
 }
 
 function computer(pool = false) {
-  const dataDir = scratchDir("infinitary-copies-computer-");
+  const dataDir = scratchDir("heygm-copies-computer-");
   return { dataDir, copies: new WorkingCopies(dataDir, pool ? {} : { pool: false }) };
 }
 
@@ -135,7 +135,7 @@ function keeperIn(dataDir: string): WorkspaceService {
 
 /** The home's default workspace, as the home makes it with a git that makes `format` repositories. */
 function homeWorkspace(format: "sha1" | "sha256"): Promise<string> {
-  const root = scratchDir("infinitary-copies-home-");
+  const root = scratchDir("heygm-copies-home-");
   return gitMaking(format, () => keeperIn(root).ensureDefaultRepo());
 }
 
@@ -154,7 +154,7 @@ async function seedFrom(
   const sha = await git(home, ["rev-parse", ref]);
   const asked = await copies.seed({ task, sha, ...(project ? { project } : {}) });
   if (asked.outcome === "have") return sha;
-  const file = join(scratchDir("infinitary-copies-seed-"), "seed.bundle");
+  const file = join(scratchDir("heygm-copies-seed-"), "seed.bundle");
   const made = await bundleRef(home, ref, asked.have ?? [], file);
   if (!made.bundle) throw new Error("The home made no bundle.");
   const bytes = readFileSync(file);
@@ -177,13 +177,13 @@ describe("the working copies a computer that runs work keeps", () => {
   it("serves a task's requests with the account the home named, and waits when this computer holds no sign-in to it", async () => {
     const { origin } = await project();
     const at = "https://github.com/acme/atlas.git";
-    const settings = join(scratchDir("infinitary-copies-settings-"), "gitconfig");
+    const settings = join(scratchDir("heygm-copies-settings-"), "gitconfig");
     writeFileSync(settings, `[url "${origin}"]\n\tinsteadOf = ${at}\n`);
     const before = process.env.GIT_CONFIG_GLOBAL;
     process.env.GIT_CONFIG_GLOBAL = settings;
     try {
       // This computer holds github.com sign-ins for account 5821403 only.
-      const copies = new WorkingCopies(scratchDir("infinitary-copies-computer-"), {
+      const copies = new WorkingCopies(scratchDir("heygm-copies-computer-"), {
         pool: false,
         signedInTo: (host) => host === "github.com",
         signedInAs: (host, account) => host === "github.com" && account === "5821403",
@@ -215,7 +215,7 @@ describe("the working copies a computer that runs work keeps", () => {
     await git(seed, ["push", "--quiet", "origin", "HEAD:staging"]);
     // The project lives at an https address, which git here reads from the bare repository on disk.
     const at = "https://git.example.test/octo/site.git";
-    const settings = join(scratchDir("infinitary-copies-settings-"), "gitconfig");
+    const settings = join(scratchDir("heygm-copies-settings-"), "gitconfig");
     writeFileSync(settings, `[url "${origin}"]\n\tinsteadOf = ${at}\n`);
     const before = process.env.GIT_CONFIG_GLOBAL;
     process.env.GIT_CONFIG_GLOBAL = settings;
@@ -232,7 +232,7 @@ describe("the working copies a computer that runs work keeps", () => {
       expect(made.branch).toBe("inf/named-by-home");
       // The crewmate moves the task's mark onto main in the shared repository.
       const repo = await git(made.dir, ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
-      await git(repo, ["config", "branch.main.infinitaryTask", "t-named"]);
+      await git(repo, ["config", "branch.main.heygmTask", "t-named"]);
       await git(made.dir, ["checkout", "--quiet", "-B", "main"]);
       expect(await copies.branchOf("t-named")).toBe("inf/named-by-home");
       expect(await copies.workingBranchesOf("git.example.test", "octo/site.git")).toEqual([
@@ -371,7 +371,7 @@ describe("the working copies a computer that runs work keeps", () => {
   it("keeps a name one task saved in the shared clone off every other task's commits", async () => {
     const { origin } = await project();
     const { copies } = computer();
-    const owner = join(scratchDir("infinitary-copies-owner-"), "gitconfig");
+    const owner = join(scratchDir("heygm-copies-owner-"), "gitconfig");
     writeFileSync(owner, "[user]\n\tname = Captain\n\temail = captain@example.test\n");
     const as = { env: { GIT_CONFIG_GLOBAL: owner } };
     const nameOn = async (dir: string) => {
@@ -416,7 +416,7 @@ describe("the working copies a computer that runs work keeps", () => {
     await git(made.dir, ["checkout", "--quiet", "--detach", main]);
     expect(await copies.revision("t-named")).toMatchObject({ headSha: head });
 
-    const moving = scratchDir("infinitary-copies-named-");
+    const moving = scratchDir("heygm-copies-named-");
     const packFile = join(moving, "move.pack");
     await git(made.dir, ["checkout", "--quiet", "inf/meter-unit"]);
     const { pack } = await packWork(made.dir, "inf/meter-unit", {}, packFile);
@@ -571,7 +571,7 @@ describe("the working copies a computer that runs work keeps", () => {
     const { origin } = await project();
     const forge = join(origin, "..");
     const address = "git@forge.example.test:owner/origin.git";
-    const config = join(scratchDir("infinitary-copies-rewrite-"), "gitconfig");
+    const config = join(scratchDir("heygm-copies-rewrite-"), "gitconfig");
     writeFileSync(config, `[url "${forge}/"]\n\tinsteadOf = git@forge.example.test:owner/\n`);
     vi.stubEnv("GIT_CONFIG_GLOBAL", config);
     vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
@@ -606,7 +606,7 @@ describe("the working copies a computer that runs work keeps", () => {
 
   it("refuses a project it cannot clone, and leaves nothing half made", async () => {
     const { copies, dataDir } = computer();
-    const missing = join(scratchDir("infinitary-copies-missing-"), "nowhere.git");
+    const missing = join(scratchDir("heygm-copies-missing-"), "nowhere.git");
     await expect(copies.prepare("t-nowhere", { origin: missing })).rejects.toThrow();
     expect(readdirSync(join(dataDir, "repos"))).toEqual([]);
     expect(copies.has("t-nowhere")).toBe(false);
@@ -836,7 +836,7 @@ describe("the working copies a computer that runs work keeps", () => {
     expect(copies.has(task)).toBe(false);
   });
 
-  // The Infinitary rename (step 8 of FI3-1780's plan): work this computer
+  // The HeyGM rename (step 8 of FI3-1780's plan): work this computer
   // kept as Firstmate 3000, before it was updated, is still found.
   it("bundles work kept under Firstmate 3000's name before an update, and retires once the home holds it", async () => {
     const { origin, home, main } = await project();
@@ -958,7 +958,7 @@ describe("the working copies a computer that runs work keeps", () => {
   // An empty remote gets one stated answer, which on a computer that runs
   // work is a refusal in words (docs/helper.md, "One rule on every computer").
   it("refuses a working copy of a project whose origin holds no commits yet, and keeps no clone", async () => {
-    const root = scratchDir("infinitary-copies-empty-");
+    const root = scratchDir("heygm-copies-empty-");
     const origin = join(root, "origin.git");
     await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
     const { dataDir, copies } = computer();
@@ -1026,7 +1026,7 @@ describe("the working copies a computer that runs work keeps", () => {
   it("takes a moved task whose project is kept on the home only, from a bundle of its whole branch, and lets it go after", async () => {
     // Review INF-1772 R8, the captain: "we should try to support all projects, except for when
     // the project is on a forge that isn't signed in on the destination machine".
-    const root = scratchDir("infinitary-copies-local-");
+    const root = scratchDir("heygm-copies-local-");
     const home = join(root, "meter");
     mkdirSync(home);
     await git(home, ["init", "--quiet", "--initial-branch=main"]);
@@ -1114,7 +1114,7 @@ describe("the working copies a computer that runs work keeps", () => {
   ])(
     "takes a moved task whose project is kept on the home only and uses SHA-256, $here",
     async ({ left }) => {
-      const root = scratchDir("infinitary-copies-local-sha256-");
+      const root = scratchDir("heygm-copies-local-sha256-");
       const home = join(root, "meter");
       mkdirSync(home);
       await git(home, ["init", "--quiet", "--object-format=sha256", "--initial-branch=main"]);
@@ -1138,7 +1138,7 @@ describe("the working copies a computer that runs work keeps", () => {
         await gitMaking("sha1", () =>
           git(join(dataDir, "repos"), ["init", "--quiet", "--bare", leftover]),
         );
-        const to = "refs/infinitary/sources/t-meter-move";
+        const to = "refs/heygm/sources/t-meter-move";
         await expect(
           takeBundle(leftover, bundleFile, made.bundle, "refs/heads/fm/task-t-meter", to, head),
         ).rejects.toThrow();
@@ -1211,7 +1211,7 @@ describe("the working copies a computer that runs work keeps", () => {
     const sha = await git(workspace, ["rev-parse", "HEAD"]);
     const { dataDir, copies } = computer();
     const left = await gitMaking("sha1", () => keeperIn(dataDir).ensureDefaultRepo());
-    const file = join(scratchDir("infinitary-copies-seed-"), "seed.bundle");
+    const file = join(scratchDir("heygm-copies-seed-"), "seed.bundle");
     const made = await bundleRef(workspace, "HEAD", [], file);
     if (!made.bundle) throw new Error("The home made no bundle.");
     await expect(takeBundle(left, file, made.bundle, "HEAD", SEEDED_REF, sha)).rejects.toThrow();
@@ -1308,7 +1308,7 @@ describe("the working copies a computer that runs work keeps", () => {
       offset,
       data: bytes.subarray(offset, end).toString("base64"),
     });
-    const path = join(dir, ".infinitary-artifacts", "run-41", "artifact-9.zip");
+    const path = join(dir, ".heygm-artifacts", "run-41", "artifact-9.zip");
     expect(await copies.artifact(piece(0, PLACED_COPY_CHUNK_BYTES))).toEqual({
       outcome: "partial",
     });
@@ -1321,6 +1321,6 @@ describe("the working copies a computer that runs work keeps", () => {
     await expect(
       copies.artifact({ ...piece(0, bytes.length), artifactId: 10, sha256: "0".repeat(64) }),
     ).rejects.toThrow("not the one the home downloaded");
-    expect(existsSync(join(dir, ".infinitary-artifacts", "run-41", "artifact-10.zip"))).toBe(false);
+    expect(existsSync(join(dir, ".heygm-artifacts", "run-41", "artifact-10.zip"))).toBe(false);
   });
 });

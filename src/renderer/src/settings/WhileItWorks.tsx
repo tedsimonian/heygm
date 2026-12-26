@@ -53,7 +53,7 @@ export function WhileItWorks({
   const turn = (next: boolean, startWaiting: boolean) => {
     setProblem(null);
     setPending(true);
-    void window.infinitary.devices
+    void window.heygm.devices
       .setScheduler(computerId, next, startWaiting)
       .then((answer) => {
         if (answer.ok) {

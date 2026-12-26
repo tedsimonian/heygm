@@ -117,7 +117,7 @@ describe("an agent's query answer", () => {
 
 describe("a crewmate's --out", () => {
   it("writes every row the engine answered as JSON lines, for every row count up to 2,000", async () => {
-    const copy = scratchDir("infinitary-sql-out-");
+    const copy = scratchDir("heygm-sql-out-");
     for (const count of [0, 1, 2, 3, 59, 2_000]) {
       for (const length of [0, 301, 9_000]) {
         const rows = taskRows(count, length);
@@ -137,9 +137,9 @@ describe("a crewmate's --out", () => {
   });
 
   it("writes nowhere but the working copy or the temporary folder, and never through a link", async () => {
-    const copy = scratchDir("infinitary-sql-out-copy-");
-    const temp = scratchDir("infinitary-sql-out-temp-");
-    const elsewhere = scratchDir("infinitary-sql-out-elsewhere-");
+    const copy = scratchDir("heygm-sql-out-copy-");
+    const temp = scratchDir("heygm-sql-out-temp-");
+    const elsewhere = scratchDir("heygm-sql-out-elsewhere-");
     mkdirSync(join(copy, "real"), { recursive: true });
     symlinkSync(elsewhere, join(copy, "leads-out"));
     writeFileSync(join(elsewhere, "target.jsonl"), "kept\n");

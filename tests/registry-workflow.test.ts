@@ -33,7 +33,8 @@ type Workflow = {
   jobs: Record<string, Job>;
 };
 
-const load = (name: string) => loadYamlFile(`.github/workflows/${name}.yml`) as unknown as Workflow;
+const load = (name: string) =>
+  loadYamlFile(`.github/upstream-workflows/${name}.yml`) as unknown as Workflow;
 const listing = load("registry");
 const upkeep = load("registry-upkeep");
 const jobs = [...Object.entries(listing.jobs), ...Object.entries(upkeep.jobs)];

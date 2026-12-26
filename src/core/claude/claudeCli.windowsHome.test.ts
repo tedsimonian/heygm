@@ -27,7 +27,7 @@ beforeEach(() => resetClaudeClientCache());
 
 /** A Windows profile, a HOME elsewhere, and the PATH a Start menu launch gives the app. */
 function windowsProfileWithHomeElsewhere() {
-  const root = scratchDir("infinitary-claude-home-");
+  const root = scratchDir("heygm-claude-home-");
   const profile = join(root, "Users", "sam");
   const env: NodeJS.ProcessEnv = {
     HOME: join(root, "home", "sam"),

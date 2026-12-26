@@ -43,7 +43,7 @@ function fixture(answer: AnswerCard = PLAN_ANSWER) {
   const tasks = new TaskService({ db, strict: true, now });
   const inbox = new InboxStore(db);
   const cardStore = new CardStore(db);
-  const root = scratchDir("infinitary-chosen-answer-");
+  const root = scratchDir("heygm-chosen-answer-");
   const workspace = new WorkspaceService(
     {
       worktreesDir: join(root, "worktrees"),

@@ -351,7 +351,7 @@ describe("the reach check before a move", () => {
     const old = oldHome();
     const to = destination();
     const tailnetAt = "100.64.0.42:47623";
-    const tailnetName = "infinitary-mac-mini.tail1234.ts.net:47623";
+    const tailnetName = "heygm-mac-mini.tail1234.ts.net:47623";
     const offered = ["172.31.254.77:47623", tailnetAt, tailnetName];
     to.incoming = new IncomingHomeMove({
       homeData: to.homeData,
@@ -489,7 +489,7 @@ describe("Move now and the stop wait for an address that answered with that comp
 
   // Five times its fastest measured run (4.5 s), rounded up (docs/test-cohorts.md).
   it(`holds for each of the ${cases.length} cases`, { timeout: 25_000 }, async () => {
-    const userData = scratchDir("infinitary-home-move-reach-cases-");
+    const userData = scratchDir("heygm-home-move-reach-cases-");
     mkdirSync(join(userData, "devices"), { recursive: true });
     writeFileSync(join(userData, "devices", "devices.json"), "[]\n");
     const old = oldHome();

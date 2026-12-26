@@ -13,7 +13,6 @@ import {
   appBodyOf,
   WELCOME_BODY,
   WELCOME_CHAPTERS,
-  WELCOME_FIRSTMATE_STARTER,
   WELCOME_LABELS,
   WELCOME_NOTE,
   WELCOME_STARTERS,
@@ -75,22 +74,9 @@ describe("approved welcome document", () => {
         ["Clone a project", "Clone the project at "],
         ["Start a new project", "Start a new project called "],
         ["Work in a folder on my computer", "Work in the folder "],
-        [
-          "Move my projects over",
-          "Move my projects over from the kunchenguid/firstmate folder at ",
-        ],
       ]);
-      expect([
-        ...WELCOME_STARTERS.map((starter) => starter.label),
-        WELCOME_FIRSTMATE_STARTER.label,
-      ]).toEqual(starters.map((button) => words(button)));
-      const firstmateRow = DomUtils.findOne(
-        (node) => node.attribs["data-welcome-firstmate"] !== undefined,
-        document.children,
-      );
-      expect(firstmateRow).toBeTruthy();
-      expect(firstmateRow ? words(firstmateRow) : "").toContain(
-        "Used kunchenguid/firstmate in a terminal before?",
+      expect(WELCOME_STARTERS.map((starter) => starter.label)).toEqual(
+        starters.map((button) => words(button)),
       );
       expect(DomUtils.getElementsByTagName("text", document).map(words)).toEqual([
         WELCOME_LABELS.box,
@@ -175,10 +161,8 @@ describe("the welcome in another language", () => {
     const drawn = appBodyOf(WELCOME_NOTE.body);
     expect(drawn).toContain(m.welcomeBox());
     expect(drawn).toContain(m.welcomeStarterClone());
-    expect(drawn).toContain(m.welcomeStarterFirstmateLead());
-    expect(drawn).toContain(m.welcomeStarterFirstmate());
     expect(drawn).not.toContain(WELCOME_WORDS.box);
-    for (const starter of ["firstmate", "folder"] as const) {
+    for (const starter of ["folder"] as const) {
       expect(drawn).toContain(`data-welcome-starter="${starter}"`);
       expect(welcomeStarter(WELCOME_NOTE.body, starter)).toBe(starter);
       expect(welcomeStarter("<p>Another card</p>", starter)).toBeUndefined();
@@ -209,8 +193,6 @@ describe("the stage greeting", () => {
     for (const starter of STAGE_GREETING_STARTERS) {
       expect(STAGE_GREETING_ANSWER).toContain(starter.label);
     }
-    expect(STAGE_GREETING_ANSWER).toContain(WELCOME_FIRSTMATE_STARTER.lead);
-    expect(STAGE_GREETING_ANSWER).toContain(WELCOME_FIRSTMATE_STARTER.label);
     expect(STAGE_GREETING_ANSWER).not.toMatch(/<(svg|script|button)/);
   });
 

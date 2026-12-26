@@ -61,14 +61,12 @@ describe("macOS memory facts from the real 4:10:05 PM reading", () => {
 // stands in, never that Mac's own, which woke its first mate mid-test.
 describe("a stood-in memory pressure level", () => {
   it("replaces macOS's level in a development run, and never in a packaged build", () => {
-    const env = { INFINITARY_MEMORY_PRESSURE: "normal" };
+    const env = { HEYGM_MEMORY_PRESSURE: "normal" };
     expect(memoryPressureStandIn(env, false)).toBe("normal");
-    expect(memoryPressureStandIn({ INFINITARY_MEMORY_PRESSURE: " warning\n" }, false)).toBe(
-      "warning",
-    );
+    expect(memoryPressureStandIn({ HEYGM_MEMORY_PRESSURE: " warning\n" }, false)).toBe("warning");
     expect(memoryPressureStandIn(env, true)).toBeUndefined();
     expect(memoryPressureStandIn({}, false)).toBeUndefined();
-    expect(memoryPressureStandIn({ INFINITARY_MEMORY_PRESSURE: "2" }, false)).toBeUndefined();
+    expect(memoryPressureStandIn({ HEYGM_MEMORY_PRESSURE: "2" }, false)).toBeUndefined();
   });
 });
 

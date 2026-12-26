@@ -421,7 +421,7 @@ describe("SharingService - diagnostics", () => {
 /**
  * INF-2631, the captain's "Approve and build" on a phone's usage events
  * going through its computer, gated on the computer's own switch: hostname
- * ios, title Infinitary, the phone's own install ID, kept on the computer.
+ * ios, title HeyGM, the phone's own install ID, kept on the computer.
  */
 describe("SharingService - a phone's events", () => {
   const PHONE = "device-iphone";
@@ -445,8 +445,8 @@ describe("SharingService - a phone's events", () => {
         payload: {
           website: "site-1",
           hostname: "ios",
-          title: "Infinitary",
-          url: "app://infinitary-ios/ios_launch",
+          title: "HeyGM",
+          url: "app://heygm-ios/ios_launch",
           name: "ios_launch",
           data: { device: "iphone", version: "0.1.0" },
           timestamp: 10,
@@ -482,7 +482,7 @@ describe("SharingService - a phone's events", () => {
     expect(raw.sent.slice(computerSent).map(payloadOf)).toEqual([
       expect.objectContaining({
         hostname: "ios",
-        url: "app://infinitary-ios/ios_launch",
+        url: "app://heygm-ios/ios_launch",
         data: { device: "android_phone", version: "0.1.0" },
         id: installId(2),
       }),
@@ -515,7 +515,7 @@ describe("SharingService - a phone's events", () => {
     await drain();
     expect(raw.sent.slice(computerSent).map(payloadOf)).toEqual([
       expect.objectContaining({
-        url: "app://infinitary-ios/ios_scene_level",
+        url: "app://heygm-ios/ios_scene_level",
         data: { device: "android_phone", level: "light", version: "0.1.0" },
       }),
     ]);

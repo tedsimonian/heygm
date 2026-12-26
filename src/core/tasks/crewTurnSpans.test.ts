@@ -65,7 +65,7 @@ describe("a crewmate's turns", () => {
   });
 
   it("reads every kept session of the task, oldest turn first", () => {
-    const root = scratchDir("infinitary-crew-turns-");
+    const root = scratchDir("heygm-crew-turns-");
     const dir = join(root, "harbour", "sessions");
     mkdirSync(dir, { recursive: true });
     const write = (name: string, lines: Record<string, unknown>[]) =>
@@ -96,7 +96,7 @@ describe("a crewmate's turns", () => {
   // let go under the transcript reader's cap kept costing a whole parse of
   // its sessions at every time read.
   it("reads an unchanged session again only after it grew, even once its follower was let go", () => {
-    const root = scratchDir("infinitary-crew-turns-kept-");
+    const root = scratchDir("heygm-crew-turns-kept-");
     const write = (id: string, lines: Record<string, unknown>[]) => {
       const dir = join(root, id, "sessions");
       mkdirSync(dir, { recursive: true });
@@ -148,7 +148,7 @@ describe("a crewmate's turns", () => {
 
   // INF-17250: a task's close reads its turns inside its own write.
   it("leaves nothing to read once read ahead, until a session grows", async () => {
-    const root = scratchDir("infinitary-crew-turns-ahead-");
+    const root = scratchDir("heygm-crew-turns-ahead-");
     const dir = join(root, "harbour", "sessions");
     mkdirSync(dir, { recursive: true });
     const path = join(dir, "2026-11-02T17-00-00-000Z_pi-harbour.jsonl");
@@ -194,7 +194,7 @@ describe("a crewmate's turns", () => {
   // the main thread to work out where the task's time went, up to 797 ms at
   // once in the captain's own record.
   it("reads ahead through the record process alone, only what grew, and here when that process fails", async () => {
-    const root = scratchDir("infinitary-crew-turns-ahead-");
+    const root = scratchDir("heygm-crew-turns-ahead-");
     const dir = join(root, "harbour", "sessions");
     mkdirSync(dir, { recursive: true });
     const path = join(dir, "2026-11-02T17-00-00-000Z_pi-harbour.jsonl");

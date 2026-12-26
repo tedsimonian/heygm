@@ -161,7 +161,7 @@ export const REVERSE_CARD_DRAFTS =
 export const REVERSE_SCHEDULE_NOTES = `${REVERSE_CARD_DRAFTS}DROP TABLE IF EXISTS schedule_notes;\n`;
 /** INF-3108's record of the close controls it gave back, undone: its one table. */
 export const REVERSE_CLOSE_CONTROL_RESTORE = "DROP TABLE IF EXISTS card_close_control_restore;\n";
-/** The mark on Infinitary's own notes (docs/saved-data/card-app-note.md), the newest card column, undone first. */
+/** The mark on HeyGM's own notes (docs/saved-data/card-app-note.md), the newest card column, undone first. */
 export const REVERSE_APP_NOTE = "ALTER TABLE cards DROP COLUMN app_note;\n";
 /** How a card's row ended (docs/saved-data/card-row-endings.md), with the newer card column undone. */
 export const REVERSE_CARD_ROW_ENDINGS = `${REVERSE_APP_NOTE}ALTER TABLE cards DROP COLUMN resolved_by;\nALTER TABLE cards DROP COLUMN resolved_how;\n`;
@@ -326,7 +326,7 @@ export const REVERSE_MIGRATION_45_INBOX = `${REVERSE_MIGRATION_74} ${REVERSE_MIG
 
 /** A throwaway userData folder; scratchDir removes it once the test file ends. */
 export function tmpUserData(): string {
-  return scratchDir("infinitary-mig-");
+  return scratchDir("heygm-mig-");
 }
 
 export function appliedVersions(db: AppDatabase): number[] {

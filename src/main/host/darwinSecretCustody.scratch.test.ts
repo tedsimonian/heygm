@@ -11,7 +11,7 @@ import { createDarwinSecretCustody, loadDarwinCustodyApi } from "./darwinSecretC
 /**
  * Secrets custody on the REAL Security.framework path, opt-in:
  *
- *   INFINITARY_SCRATCH_KEYCHAIN_PROBE=1 pnpm vitest run src/main/host/darwinSecretCustody.scratch.test.ts
+ *   HEYGM_SCRATCH_KEYCHAIN_PROBE=1 pnpm vitest run src/main/host/darwinSecretCustody.scratch.test.ts
  *
  * Intent: INF-1105 - prove native custody on macOS before production Secrets
  * access (docs/secrets.md, "Native custody"). It creates a throwaway keychain
@@ -20,12 +20,11 @@ import { createDarwinSecretCustody, loadDarwinCustodyApi } from "./darwinSecretC
  * folder, and the person's search list is read before and after to show it
  * unchanged. It never reads or writes an item of the person's own keychains.
  */
-const enabled =
-  process.platform === "darwin" && process.env.INFINITARY_SCRATCH_KEYCHAIN_PROBE === "1";
+const enabled = process.platform === "darwin" && process.env.HEYGM_SCRATCH_KEYCHAIN_PROBE === "1";
 
 /** The throwaway keychain's password: invented, and gone with the file. */
-const SCRATCH_PASSWORD = "infinitary-secrets-scratch";
-const SERVICE = "Infinitary Secrets (scratch probe)";
+const SCRATCH_PASSWORD = "heygm-secrets-scratch";
+const SERVICE = "HeyGM Secrets (scratch probe)";
 
 let home = "";
 let keychainPath = "";

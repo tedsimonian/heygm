@@ -139,7 +139,7 @@ function claudeResult(id: string, stdout: string, at: number) {
   });
 }
 
-const CALL = `infinitary-integrations-axi call Google read_message '{"id":"18f2a9c4b1d07e55"}'`;
+const CALL = `heygm-integrations-axi call Google read_message '{"id":"18f2a9c4b1d07e55"}'`;
 
 describe("replacing words from outside in a saved record", () => {
   it("puts the note where a due Gmail answer was, with both lines that named its fence, and keeps every other line byte for byte", async () => {
@@ -318,7 +318,7 @@ describe("replacing words from outside in a saved record", () => {
       const lines = [
         claudeCall("toolu_01", CALL, READ),
         claudeResult("toolu_01", MESSAGE, READ),
-        claudeCall("toolu_02", "infinitary-integrations-axi call github read '{}'", READ),
+        claudeCall("toolu_02", "heygm-integrations-axi call github read '{}'", READ),
         claudeResult("toolu_02", '{"login":"ada"}', READ),
         "",
       ];

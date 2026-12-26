@@ -257,7 +257,7 @@ export class RunLife {
       try {
         finish(end);
       } catch {
-        process.stderr.write("[infinitary] Could not record why the command stopped.\n");
+        process.stderr.write("[heygm] Could not record why the command stopped.\n");
       }
     };
     // Noted first, so a launch refused the lock meanwhile reads a run here (`lockHolderKind`).
@@ -288,7 +288,7 @@ export class RunLife {
       this.end = {
         reason: "signal",
         exitCode: 0,
-        lines: [`Infinitary stopped after ${signal}.`],
+        lines: [`HeyGM stopped after ${signal}.`],
       };
       this.stop();
     });

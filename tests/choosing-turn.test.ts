@@ -24,7 +24,7 @@ describe("a turn to choose tests", () => {
   // Every order of 5 events among 4 runs, each asking when it has no turn and ending the one it has.
   it("goes to a run that asks exactly while fewer than two others hold one, in every order of asks and ends", () => {
     const EVENTS = 5;
-    const folder = scratchDir("infinitary-choosing-orders-");
+    const folder = scratchDir("heygm-choosing-orders-");
     for (let order = 0; order < RUNS ** EVENTS; order++) {
       const holding = new Map<number, ChoosingTurn>();
       const events: string[] = [];
@@ -49,7 +49,7 @@ describe("a turn to choose tests", () => {
 
   // Only two programs ask, so a turn is free at every ask, however the two fall together.
   it("is never refused to two programs that ask again and again at the same time", async () => {
-    const folder = scratchDir("infinitary-choosing-together-");
+    const folder = scratchDir("heygm-choosing-together-");
     const asks = `
 import { tryChoosingTurn } from ${JSON.stringify(choosingTurnModule)};
 let refused = 0;
@@ -72,7 +72,7 @@ console.log(refused);
   });
 
   it("passes on from a killed run, with never more than two of six programs choosing at once", async () => {
-    const folder = scratchDir("infinitary-choosing-programs-");
+    const folder = scratchDir("heygm-choosing-programs-");
     const log = join(folder, "log");
     writeFileSync(log, "");
     // A program writes ? when it has to wait, + when it has its turn and - before it ends it. The first two stay.
@@ -130,7 +130,7 @@ const EDITED = "src/core/placed/windowsProcesses.integration.test.ts";
 /** A small project of its own holding the real `test:repeats` script, with one test file its branch edits. */
 function projectWithRepeats(): { dir: string; script: string } {
   // The script runs only when Node's own path to it, links resolved, is the one it was started by.
-  const dir = realpathSync(scratchDir("infinitary-choosing-project-"));
+  const dir = realpathSync(scratchDir("heygm-choosing-project-"));
   const copied = new Set<string>();
   const copy = (file: string): void => {
     if (copied.has(file)) return;

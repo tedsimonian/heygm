@@ -246,9 +246,9 @@ describe("a start that began no crewmate", () => {
     // The message git gave a real start whose branch another working copy held.
     const failed = new Error(
       [
-        "Command failed: /usr/sbin/taskpolicy -c utility /Users/someone/Library/Application Support/infinitary/vendor/git/bin/git -C /Users/someone/code/notes worktree add /Users/someone/Library/Application Support/infinitary/worktrees/lp-a fm/task-lp-a",
+        "Command failed: /usr/sbin/taskpolicy -c utility /Users/someone/Library/Application Support/heygm/vendor/git/bin/git -C /Users/someone/code/notes worktree add /Users/someone/Library/Application Support/heygm/worktrees/lp-a fm/task-lp-a",
         "Preparing worktree (checking out 'fm/task-lp-a')",
-        "fatal: 'fm/task-lp-a' is already used by worktree at '/Users/someone/Library/Application Support/infinitary/held-lp-a'",
+        "fatal: 'fm/task-lp-a' is already used by worktree at '/Users/someone/Library/Application Support/heygm/held-lp-a'",
         "",
       ].join("\n"),
     );
@@ -261,7 +261,7 @@ describe("a start that began no crewmate", () => {
   // INF-3398's proof read: a ref or an address is not a folder, and the command is never the cause.
   it("keeps git's refs and addresses whole, and says only that a silent command failed", () => {
     const command =
-      "Command failed: /usr/sbin/taskpolicy -c utility /Users/someone/Library/Application Support/infinitary/vendor/git/bin/git -C /Users/someone/code/notes fetch origin";
+      "Command failed: /usr/sbin/taskpolicy -c utility /Users/someone/Library/Application Support/heygm/vendor/git/bin/git -C /Users/someone/code/notes fetch origin";
     expect(
       startFailureReason(
         new Error(

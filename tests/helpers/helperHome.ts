@@ -54,7 +54,7 @@ export function helperHomeFixture() {
   ) {
     let port = await claimedPort();
     const pairing = new DevicePairing({
-      dir: join(scratchDir("infinitary-helper-home-"), "devices"),
+      dir: join(scratchDir("heygm-helper-home-"), "devices"),
       onProblem: () => {},
       interfaces: options.network ?? (() => ({})),
       port,

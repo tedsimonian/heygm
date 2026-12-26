@@ -139,14 +139,14 @@ export class ListingIndex {
     let text: string;
     try {
       const response = await this.fetchImpl(this.url, {
-        headers: { "User-Agent": "infinitary" },
+        headers: { "User-Agent": "heygm" },
         signal: AbortSignal.timeout(READ_TIMEOUT_MS),
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       text = await boundedText(response);
     } catch (error) {
       this.state = "out-of-reach";
-      console.warn("[infinitary] the shared list could not be read:", error);
+      console.warn("[heygm] the shared list could not be read:", error);
       return;
     }
     let index: unknown;
@@ -163,7 +163,7 @@ export class ListingIndex {
     this.state = "ready";
     this.kept = Promise.resolve({ readAt, index, listings });
     await this.writeFile({ readAt, index }).catch((error: unknown) => {
-      console.warn("[infinitary] the shared list could not be kept:", error);
+      console.warn("[heygm] the shared list could not be kept:", error);
     });
   }
 

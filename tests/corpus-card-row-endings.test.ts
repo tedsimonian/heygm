@@ -70,7 +70,7 @@ const SEEDED: Seeded[] = [
 
 /** A profile whose cards ended through the card store, the typed ending saved beside each. */
 function profile(): string {
-  const dir = scratchDir("infinitary-corpus-endings-");
+  const dir = scratchDir("heygm-corpus-endings-");
   const db = openDatabase(dir);
   const store = new CardStore(db);
   SEEDED.forEach((card, index) => {
@@ -94,7 +94,7 @@ function profile(): string {
 
 /** The same profile as one exported before the typed ending: no such columns. */
 function olderProfile(dir: string): string {
-  const older = scratchDir("infinitary-corpus-endings-older-");
+  const older = scratchDir("heygm-corpus-endings-older-");
   copyFileSync(join(dir, "firstmate.db"), join(older, "firstmate.db"));
   const db = new Database(join(older, "firstmate.db"));
   db.exec("ALTER TABLE cards DROP COLUMN resolved_how; ALTER TABLE cards DROP COLUMN resolved_by;");

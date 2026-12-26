@@ -53,7 +53,7 @@ async function home() {
     throw new Error(`Rejected ${channel}: malformed request`);
   }) as CoreDispatch;
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-relay-home-"), "devices"),
+    dir: join(scratchDir("heygm-relay-home-"), "devices"),
     onProblem: () => {},
   });
   pairings.push(pairing);
@@ -75,7 +75,7 @@ async function home() {
  * on stderr and exits 1. It notes its pid in `pids`.
  */
 function standInRelay(): { program: string; pids: () => number[] } {
-  const dir = scratchDir("infinitary-relay-");
+  const dir = scratchDir("heygm-relay-");
   const pids = join(dir, "pids");
   const script = join(dir, "relay.mjs");
   writeFileSync(

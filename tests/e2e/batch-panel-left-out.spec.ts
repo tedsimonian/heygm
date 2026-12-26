@@ -78,7 +78,7 @@ const LEFT_OUT_HEAD = (n: number) => String(n).repeat(40);
  * crewmate asked for, and an idle crewmate with nothing watched.
  */
 async function launchLeftOut() {
-  const userDataDir = scratchDir("infinitary-batch-left-out-");
+  const userDataDir = scratchDir("heygm-batch-left-out-");
   const { repoDir } = seedRepo(userDataDir);
   const github = await startGitHubStub();
   seedGitHubSignIn(userDataDir);
@@ -220,7 +220,7 @@ async function launchLeftOut() {
 test("each left-out row says its next step and who has it, and one that needs you brings its card forward", async () => {
   test.setTimeout(3 * 60_000);
   const evidence =
-    test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+    test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
   const { launched, github, keys } = await launchLeftOut();
   const { app, page } = launched;
   try {

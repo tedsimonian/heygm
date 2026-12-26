@@ -890,8 +890,8 @@ it.each(
     expect(
       Object.values(result.responses!).every((run) => !run.review.fullAcceptedSpecPreserved),
     ).toBe(true);
-    if (process.env.INFINITARY_EVAL_PROOF_DIR) {
-      const proof = join(process.env.INFINITARY_EVAL_PROOF_DIR, backend, test.id);
+    if (process.env.HEYGM_EVAL_PROOF_DIR) {
+      const proof = join(process.env.HEYGM_EVAL_PROOF_DIR, backend, test.id);
       mkdirSync(proof, { recursive: true });
       cpSync(opts.out, proof, { recursive: true });
     }

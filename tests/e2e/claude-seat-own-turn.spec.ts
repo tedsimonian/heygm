@@ -85,9 +85,9 @@ async function windowHearsNothing(app: ElectronApplication): Promise<() => Promi
     });
 }
 
-const firstmateState = (page: Page) => page.evaluate(() => window.infinitary.conversation.state());
+const firstmateState = (page: Page) => page.evaluate(() => window.heygm.conversation.state());
 
-const lastTurn = (page: Page) => page.evaluate(() => window.infinitary.conversation.lastTurn());
+const lastTurn = (page: Page) => page.evaluate(() => window.heygm.conversation.lastTurn());
 
 /**
  * How often the first mate was handed the captain's words. A small question

@@ -253,7 +253,7 @@ async function settled(
     await git(repoDir, [
       "rev-parse",
       "--git-path",
-      `infinitary-stacked-${randomUUID().slice(0, 8)}.index`,
+      `heygm-stacked-${randomUUID().slice(0, 8)}.index`,
     ]),
   );
   const env = { GIT_INDEX_FILE: index };

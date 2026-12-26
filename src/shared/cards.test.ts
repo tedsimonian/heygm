@@ -326,7 +326,7 @@ describe("splitSettleFacts", () => {
     });
   });
 
-  it("lifts the strip a home on the other side of the Infinitary rename writes", () => {
+  it("lifts the strip a home on the other side of the HeyGM rename writes", () => {
     const author = "<p>Ready to merge.</p>";
     const theirs = strip.replaceAll("fm-", "inf-");
     expect(splitSettleFacts(`${author}${theirs}`)).toEqual({

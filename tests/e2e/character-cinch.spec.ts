@@ -34,7 +34,7 @@ async function watch(page: Page): Promise<void> {
     window.__fmStates = states;
     window.__fmReach = reach;
     let folding = false;
-    window.infinitary.events.on((event) => {
+    window.heygm.events.on((event) => {
       if (event.type !== "firstmate_state") return;
       states.push(
         event.folding === undefined
@@ -89,7 +89,7 @@ const turnEnded = (page: Page) =>
   expect.poll(async () => (await states(page)).at(-1)?.busy, { timeout: 45_000 }).toBe(false);
 
 test("the first mate draws itself tight while it shortens its conversation", async () => {
-  const evidence = process.env.INFINITARY_CINCH_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_CINCH_EVIDENCE_DIR;
   const mockProvider = await startMockProvider({ scenarios: [contextOverflow, slowShortening] });
   let launched: LaunchedApp | undefined;
   try {

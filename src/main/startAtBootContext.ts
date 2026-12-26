@@ -50,7 +50,7 @@ export function carriedRunEnv(env: NodeJS.ProcessEnv): Record<string, string> {
 
 /**
  * This Windows computer's own schtasks, in its system folder, or a
- * development run's stand-in (`INFINITARY_SCHTASKS`), so a test never
+ * development run's stand-in (`HEYGM_SCHTASKS`), so a test never
  * registers a real task; an installed app reads no stand-in.
  */
 export function windowsSchtasks(env: NodeJS.ProcessEnv, packaged: boolean): Schtasks {

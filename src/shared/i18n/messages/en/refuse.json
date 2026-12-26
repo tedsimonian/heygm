@@ -12,7 +12,7 @@
   "refuseEveryProjectIsShown": "Every project is shown",
   "refuseFirstMateCannotControl": "This computer cannot control it",
   "refuseFirstMateShownNow": "It is shown now",
-  "refuseInfinitaryCouldNotConfirmHowThisCopy": "Infinitary could not confirm how this copy was installed",
+  "refuseHeyGMCouldNotConfirmHowThisCopy": "HeyGM could not confirm how this copy was installed",
   "refuseNoCallIsOn": "No call is on",
   "refuseNoCardInThisProjectIsPutAside": {
     "plural": "count",

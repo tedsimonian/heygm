@@ -19,15 +19,11 @@ export function phoneSecondHome() {
   let control: string | undefined;
   const start = async (): Promise<{ control: string; name: string }> => {
     if (control) return { control, name: SECOND_HOME_NAME };
-    const output = join(scratchDir("infinitary-phone-second-"), "control.json");
+    const output = join(scratchDir("heygm-phone-second-"), "control.json");
     const repo = fileURLToPath(new URL("../..", import.meta.url));
     // The second home sets its own HOME, port and relay; it inherits none of the test home's.
     const env = { ...process.env };
-    for (const name of [
-      "INFINITARY_CONNECTION_LOOPBACK_PORT",
-      "INFINITARY_DNS_SD",
-      "INFINITARY_PUSH_RELAY_URL",
-    ])
+    for (const name of ["HEYGM_CONNECTION_LOOPBACK_PORT", "HEYGM_DNS_SD", "HEYGM_PUSH_RELAY_URL"])
       delete env[name];
     const started = spawn(
       process.execPath,

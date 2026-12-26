@@ -59,7 +59,7 @@ import { usageEnv } from "./antigravityUsage";
  * sign-in and is the only thing that reads it: each folder account keeps its
  * agy folder at `accounts/google-antigravity/<id>/home/.gemini` (mode 0700),
  * signs in with `agy acp --login --gemini-dir <folder>` and
- * `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`, and Infinitary never reads, copies or
+ * `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`, and HeyGM never reads, copies or
  * refreshes what it saves and never touches the person's Terminal Keychain
  * sign-in.
  *
@@ -141,7 +141,7 @@ const SIGN_IN_CHECK_FOLDER = "check";
  * What one background offer check found (`checkOffers`): the models and
  * tier of the session it opened, why it did not run, or why its answer
  * changes nothing: the program opened no session, or the session it opened
- * offered only models Infinitary does not run (`none-to-run`).
+ * offered only models HeyGM does not run (`none-to-run`).
  */
 export type OfferCheck =
   | {
@@ -426,7 +426,7 @@ export class AntigravityAuthBackend implements AccountBackend {
    * docs/antigravity-client.md, "The model list"): the sign-in check's
    * exchange with no sign-in after it. A session it opened names the models
    * the program offers this sign-in and the plan tier, which it saves for
-   * the row when the program named one beside a model Infinitary runs. Any
+   * the row when the program named one beside a model HeyGM runs. Any
    * other answer, a session offering none it runs included, changes nothing:
    * a background check never runs the program's own sign-in, never opens a
    * browser and never records a sign-out, since sessions and the person's
@@ -669,7 +669,7 @@ async function programServed(
       {
         protocolVersion: 1,
         clientCapabilities: { fs: { readTextFile: false, writeTextFile: false }, terminal: false },
-        clientInfo: { name: "infinitary", title: "Infinitary", version: clientVersion },
+        clientInfo: { name: "heygm", title: "HeyGM", version: clientVersion },
       },
       waitMs,
     );
@@ -706,7 +706,7 @@ async function acpLogoutFolder(
       {
         protocolVersion: 1,
         clientCapabilities: { fs: { readTextFile: false, writeTextFile: false }, terminal: false },
-        clientInfo: { name: "infinitary", title: "Infinitary", version: clientVersion },
+        clientInfo: { name: "heygm", title: "HeyGM", version: clientVersion },
       },
       5_000,
     );

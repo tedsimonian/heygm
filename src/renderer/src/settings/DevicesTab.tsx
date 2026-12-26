@@ -198,7 +198,7 @@ function HomeDevicesTab({
   useEffect(() => {
     if (!fromView) return;
     let live = true;
-    void window.infinitary.app
+    void window.heygm.app
       .healthcheck()
       .then((home) => {
         if (!live) return;
@@ -289,7 +289,7 @@ function HomeDevicesTab({
   const [directions, setDirections] = useState<ComputerDirected[]>([]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: each tick reads again, so a line that held only for a quarter hour goes.
   useEffect(() => {
-    void window.infinitary.devices.directions().then(setDirections, () => undefined);
+    void window.heygm.devices.directions().then(setDirections, () => undefined);
   }, [now]);
   const { panel, show, clear } = usePanel();
   // The joined note says "no sign-ins yet" until that Mac has one, even if the
@@ -357,7 +357,7 @@ function HomeDevicesTab({
   const [listUnread, setListUnread] = useState(false);
   const refresh = useCallback(() => {
     const pushes = devicesPushes.current;
-    void window.infinitary.devices.list().then(
+    void window.heygm.devices.list().then(
       (listed) => {
         setListUnread(false);
         if (devicesPushes.current === pushes) updateDevices(listed);
@@ -368,16 +368,16 @@ function HomeDevicesTab({
 
   useEffect(() => {
     refresh();
-    void window.infinitary.devices.addresses().then(setAddresses, () => undefined);
+    void window.heygm.devices.addresses().then(setAddresses, () => undefined);
     const initialTailscalePushes = tailscalePushes.current;
-    void window.infinitary.devices.tailscale().then(
+    void window.heygm.devices.tailscale().then(
       (status) => {
         if (tailscalePushes.current === initialTailscalePushes) setTailscale(status);
       },
       () => undefined,
     );
     const initialDeviceTailscalePushes = deviceTailscalePushes.current;
-    void window.infinitary.devices.tailscaleDevices?.().then(
+    void window.heygm.devices.tailscaleDevices?.().then(
       (list) => {
         if (deviceTailscalePushes.current === initialDeviceTailscalePushes) {
           setDeviceTailscales(Object.fromEntries(list.map((entry) => [entry.deviceId, entry])));
@@ -385,23 +385,23 @@ function HomeDevicesTab({
       },
       () => undefined,
     );
-    void window.infinitary.devices.signIns().then(setSignIns, () => undefined);
-    const offDevices = window.infinitary.devices.onDevices((next) => {
+    void window.heygm.devices.signIns().then(setSignIns, () => undefined);
+    const offDevices = window.heygm.devices.onDevices((next) => {
       devicesPushes.current += 1;
       updateDevices(next);
     });
     // This Mac's network moves while the tab is open, and the row follows.
-    const offAddresses = window.infinitary.devices.onAddresses(setAddresses);
-    const offTailscale = window.infinitary.devices.onTailscale((status) => {
+    const offAddresses = window.heygm.devices.onAddresses(setAddresses);
+    const offTailscale = window.heygm.devices.onTailscale((status) => {
       tailscalePushes.current += 1;
       setTailscale(status);
     });
-    const offDeviceTailscales = window.infinitary.devices.onTailscaleDevices?.((list) => {
+    const offDeviceTailscales = window.heygm.devices.onTailscaleDevices?.((list) => {
       deviceTailscalePushes.current += 1;
       setDeviceTailscales(Object.fromEntries(list.map((entry) => [entry.deviceId, entry])));
     });
-    const offSignIns = window.infinitary.devices.onSignIns(setSignIns);
-    const offNearby = window.infinitary.devices.onNearby((view) => {
+    const offSignIns = window.heygm.devices.onSignIns(setSignIns);
+    const offNearby = window.heygm.devices.onNearby((view) => {
       nearbyPushes.current += 1;
       setNearby(view);
     });
@@ -425,7 +425,7 @@ function HomeDevicesTab({
     let open = true;
     const ask = () => {
       const pushes = nearbyPushes.current;
-      void window.infinitary.devices.nearby(true).then(
+      void window.heygm.devices.nearby(true).then(
         (view) => {
           // Every change is pushed in order, so once a push arrives after asking, the pushes carry this answer or newer.
           if (open && nearbyPushes.current === pushes) setNearby(view);
@@ -439,7 +439,7 @@ function HomeDevicesTab({
       open = false;
       clearInterval(renew);
       setNearby(NEARBY_OFF);
-      void window.infinitary.devices.nearby(false).catch(() => undefined);
+      void window.heygm.devices.nearby(false).catch(() => undefined);
     };
   }, [askingAddress, addsByAddress]);
 
@@ -465,8 +465,8 @@ function HomeDevicesTab({
       try {
         // One link or command in the panel at a time: a new one closes the one it replaces.
         const open = usePanel.getState().panel;
-        if (open?.state === "open") await window.infinitary.devices.stop(open.invite.id);
-        const invite = await window.infinitary.devices.invite(
+        if (open?.state === "open") await window.heygm.devices.stop(open.invite.id);
+        const invite = await window.heygm.devices.invite(
           what === "phone"
             ? { kind: "mac", phone: true }
             : what === "link"
@@ -500,8 +500,7 @@ function HomeDevicesTab({
       if (step === "join") return make("phone");
       const open = usePanel.getState().panel;
       usePanel.getState().showApp();
-      if (open?.state === "open")
-        await window.infinitary.devices.stop(open.invite.id).catch(() => {});
+      if (open?.state === "open") await window.heygm.devices.stop(open.invite.id).catch(() => {});
     },
     [make],
   );
@@ -512,7 +511,7 @@ function HomeDevicesTab({
       setBusy("remove");
       setRemoving(null);
       try {
-        await window.infinitary.devices.remove(deviceId, when);
+        await window.heygm.devices.remove(deviceId, when);
       } catch (caught) {
         setProblem(caught instanceof Error ? caught.message : m.settingsDevicesRemoveFailed());
       } finally {
@@ -531,7 +530,7 @@ function HomeDevicesTab({
       setBusy("carry");
       setCarrying(null);
       try {
-        const answer = await window.infinitary.devices.carryOn(from, to);
+        const answer = await window.heygm.devices.carryOn(from, to);
         if (answer.stayed.length > 0) setProblem(answer.stayed.join("\n"));
       } catch (caught) {
         setProblem(caught instanceof Error ? caught.message : m.settingsDevicesCarryFailed());
@@ -571,7 +570,7 @@ function HomeDevicesTab({
     // key in, the call that carries the password.
     setups.addFrom(address, password ? "letting-in" : confirm ? "reaching" : "checking");
     try {
-      const answer = await window.infinitary.devices.add(address, {
+      const answer = await window.heygm.devices.add(address, {
         ...(leave ? { leave: true as const } : {}),
         ...(confirm ? { confirm } : {}),
         ...(password ? { password } : {}),
@@ -697,7 +696,7 @@ function HomeDevicesTab({
       }
       setups.updateFrom(deviceId);
       try {
-        const answer = await window.infinitary.devices.update(deviceId, options);
+        const answer = await window.heygm.devices.update(deviceId, options);
         if (mine !== undefined && mine !== workerTry.current) return;
         if ("refused" in answer) {
           // An install or restart that may already have run keeps its warning,
@@ -773,7 +772,7 @@ function HomeDevicesTab({
   const tryAgain = useCallback(async (deviceId: string) => {
     setProblem(null);
     try {
-      await window.infinitary.devices.tryAgain(deviceId);
+      await window.heygm.devices.tryAgain(deviceId);
     } catch (caught) {
       setProblem(caught instanceof Error ? caught.message : m.settingsDevicesTryAgainFailed());
     }
@@ -803,7 +802,7 @@ function HomeDevicesTab({
   const fixWork = useCallback(async (deviceId: string) => {
     setProblem(null);
     try {
-      await window.infinitary.devices.fixWork(deviceId);
+      await window.heygm.devices.fixWork(deviceId);
     } catch (caught) {
       setProblem(caught instanceof Error ? caught.message : m.settingsDevicesTryAgainFailed());
     }
@@ -813,20 +812,20 @@ function HomeDevicesTab({
   const updateApp = useCallback(async (deviceId: string) => {
     setProblem(null);
     try {
-      await window.infinitary.devices.updateApp(deviceId);
+      await window.heygm.devices.updateApp(deviceId);
     } catch (caught) {
       setProblem(caught instanceof Error ? caught.message : m.settingsDevicesTryAgainFailed());
     }
   }, []);
 
-  // Restart Infinitary (docs/devices.md, "Restarting"): its row reads restarting from the core's
+  // Restart HeyGM (docs/devices.md, "Restarting"): its row reads restarting from the core's
   // list while it runs; a refusal's two lines stand where any other refusal here does.
   const restart = useCallback(
     async (deviceId: string) => {
       setProblem(null);
       const device = devices.find((entry) => entry.id === deviceId);
       try {
-        const answer = await window.infinitary.devices.restart(deviceId);
+        const answer = await window.heygm.devices.restart(deviceId);
         if ("refused" in answer) setProblem(answer.lines.join(" "));
       } catch (caught) {
         setProblem(
@@ -846,7 +845,7 @@ function HomeDevicesTab({
     async (deviceId: string) => {
       setProblem(null);
       try {
-        await window.infinitary.devices.updateLater(deviceId);
+        await window.heygm.devices.updateLater(deviceId);
       } catch (caught) {
         setProblem(caught instanceof Error ? caught.message : m.devicesUpdateLaterFailed());
       } finally {
@@ -864,7 +863,7 @@ function HomeDevicesTab({
       if (setups.moving.some((each) => each.deviceId === deviceId)) return;
       setups.moveFrom({ deviceId, address });
       try {
-        const answer = await window.infinitary.devices.changeAddress(deviceId, address);
+        const answer = await window.heygm.devices.changeAddress(deviceId, address);
         if ("refused" in answer) refused(deviceId, answer, address);
       } catch (caught) {
         setProblem(
@@ -881,7 +880,7 @@ function HomeDevicesTab({
     async (deviceId: string) => {
       setProblem(null);
       try {
-        await window.infinitary.devices.keep(deviceId);
+        await window.heygm.devices.keep(deviceId);
       } catch (caught) {
         setProblem(caught instanceof Error ? caught.message : m.settingsDevicesKeepFailed());
       } finally {
@@ -936,7 +935,7 @@ function HomeDevicesTab({
       if (takeArrival()) {
         const pushes = tailscalePushes.current;
         setTailscaleBusy(true);
-        void window.infinitary.devices
+        void window.heygm.devices
           .setTailscale(arrival.tailscale)
           .then((status) => {
             if (tailscalePushes.current === pushes) setTailscale(status);
@@ -968,12 +967,12 @@ function HomeDevicesTab({
       const { deviceId, ability, on } = arrival.ability;
       setSelected(deviceId);
       // Turning on asks nothing; turning off opens the row's question, and only its click turns it.
-      if (on) void window.infinitary.devices.setAbility(deviceId, ability, true).catch(() => {});
+      if (on) void window.heygm.devices.setAbility(deviceId, ability, true).catch(() => {});
       else setAbilityAsk({ deviceId, ability });
       return;
     }
     if ("update" in arrival) {
-      void window.infinitary.devices.list().then(
+      void window.heygm.devices.list().then(
         (listed) => {
           if (!takeArrival()) return;
           setSelected(arrival.update);
@@ -990,7 +989,7 @@ function HomeDevicesTab({
     } else if ("make" in arrival) {
       // The phone card follows + A phone's rule: a first phone gets the app
       // before its link exists.
-      void window.infinitary.devices.list().then(
+      void window.heygm.devices.list().then(
         (listed) => {
           if (takeArrival()) void phoneStep(listed.some(isPhone) ? "join" : "app");
         },
@@ -1001,7 +1000,7 @@ function HomeDevicesTab({
     } else {
       const gone = arrival.remove;
       const pushes = devicesPushes.current;
-      void window.infinitary.devices.list().then(
+      void window.heygm.devices.list().then(
         (listed) => {
           if (!takeArrival()) return;
           if (devicesPushes.current === pushes) updateDevices(listed);
@@ -1047,8 +1046,7 @@ function HomeDevicesTab({
   const stop = async () => {
     const open = usePanel.getState().panel;
     clear();
-    if (open?.state === "open")
-      await window.infinitary.devices.stop(open.invite.id).catch(() => {});
+    if (open?.state === "open") await window.heygm.devices.stop(open.invite.id).catch(() => {});
   };
 
   // A link past its thirty minutes reads as expired, whether or not the tab
@@ -1171,7 +1169,7 @@ function HomeDevicesTab({
       onToggleTailscale={(enabled) => {
         setTailscaleBusy(true);
         const pushes = tailscalePushes.current;
-        void window.infinitary.devices
+        void window.heygm.devices
           .setTailscale(enabled)
           .then(
             (status) => {
@@ -1184,7 +1182,7 @@ function HomeDevicesTab({
       onLogoutTailscale={() => {
         setTailscaleBusy(true);
         const pushes = tailscalePushes.current;
-        void window.infinitary.devices
+        void window.heygm.devices
           .logoutTailscale()
           .then(
             (status) => {
@@ -1203,7 +1201,7 @@ function HomeDevicesTab({
       onToggleDeviceTailscale={(deviceId, enabled) => {
         setDeviceTailscaleBusy((prev) => ({ ...prev, [deviceId]: true }));
         const pushes = deviceTailscalePushes.current;
-        void window.infinitary.devices
+        void window.heygm.devices
           .setTailscale(enabled, deviceId)
           .then(
             (status) => {
@@ -1221,7 +1219,7 @@ function HomeDevicesTab({
       onLogoutDeviceTailscale={(deviceId) => {
         setDeviceTailscaleBusy((prev) => ({ ...prev, [deviceId]: true }));
         const pushes = deviceTailscalePushes.current;
-        void window.infinitary.devices
+        void window.heygm.devices
           .logoutTailscale(deviceId)
           .then(
             (status) => {
@@ -1236,7 +1234,7 @@ function HomeDevicesTab({
           )
           .finally(() => setDeviceTailscaleBusy((prev) => ({ ...prev, [deviceId]: false })));
       }}
-      onOpenExternal={(url) => void window.infinitary.app.openExternal(url)}
+      onOpenExternal={(url) => void window.heygm.app.openExternal(url)}
     />
   );
 }

@@ -26,11 +26,11 @@ export type StoodInNotification = {
 };
 
 /** Where a source build's stand-in keeps what it posted: `globalThis[Symbol.for(...)]`. */
-export const STOOD_IN_NOTIFICATIONS = Symbol.for("infinitary.notification-center");
+export const STOOD_IN_NOTIFICATIONS = Symbol.for("heygm.notification-center");
 
 /**
  * The computer's Notification Center, stood in for a development or test run
- * that asks for it (`INFINITARY_NOTIFICATIONS_STAND_IN=1`): an isolated run
+ * that asks for it (`HEYGM_NOTIFICATIONS_STAND_IN=1`): an isolated run
  * posts nothing to the real one, so a journey that follows a notification's
  * click (tests/e2e/several-first-mates.spec.ts) reads each post from the
  * main process's `globalThis[STOOD_IN_NOTIFICATIONS]` and clicks it there,

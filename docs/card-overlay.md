@@ -1,6 +1,6 @@
 # The card overlay
 
-On a Mac and on Windows, one system-wide key shows the card stack in a small panel over whatever app is in front, a full-screen game included, so a person answers a card without switching to Infinitary's window.
+On a Mac and on Windows, one system-wide key shows the card stack in a small panel over whatever app is in front, a full-screen game included, so a person answers a card without switching to HeyGM's window.
 It is this computer's own, off until a person turns it on in Settings → Keyboard, and it gives the keys back to the app behind it as soon as it goes.
 
 | Part | Where |
@@ -90,7 +90,7 @@ The panel always shows the stack, one card alone: it draws no view switch beside
 The hide button sits just above the card's top corner, clear of the peeks, and follows the card as its height eases; a card made large leaves it in the panel's corner.
 So the tallest card gives up a lane above it for the hide button and lanes under it for the pager and the message box.
 
-A choice that opens Infinitary's window - Settings, a browser, a sign-in - is refused on the card with the words that it opens the window, so it is made there and never runs out of sight.
+A choice that opens HeyGM's window - Settings, a browser, a sign-in - is refused on the card with the words that it opens the window, so it is made there and never runs out of sight.
 The system's file and folder pickers are refused the same way (`pickFiles`, `pickProjectFolder`): a picker would take the keys and send the panel away under it.
 Files dropped on the thread still attach.
 Where the panel has no room for the thread beside the card - a narrow display or a large Size - the card holds its thread in place, behind the `card` · `thread · N` control in the card's head (`docs/card-threads.md`); a line that arrives after the thread's first read, the person's own reply or its author's answer, turns the card to its thread.
@@ -124,17 +124,17 @@ Each way out sends the panel away without answering, keeping what was typed:
   while the message box holds nothing unsent and no call is on;
   with words in it,
   or during a call,
-  held here or in Infinitary's window,
+  held here or in HeyGM's window,
   the panel stays as the box alone;
 - a click on the game, another app, another Space (the panel loses the keys);
 - the screen locking, the computer sleeping, or a display going away.
 
 The panel hides at once, the page sends its unsent drafts (`DraftSync.settle`) and hands the main message back to the window that lent it, or to the main process to keep when none did, and the window is destroyed once it has, or after one second.
 Nothing brings the main window forward, and the game stays the front app; a game that quit meanwhile stays gone.
-A click on the card can still make Infinitary the active app, although the panel is nonactivating (seen on macOS 26), and the game would then get no keys once the panel went.
+A click on the card can still make HeyGM the active app, although the panel is nonactivating (seen on macOS 26), and the game would then get no keys once the panel went.
 So the panel notes which app was in front when the key was pressed (`lsappinfo`), and when the card was clicked and the panel still has the keys as it goes, it makes that app active again through Launch Services (`open -b`), only while that same instance still runs.
-Hiding Infinitary instead would activate whichever app the system orders next, which after a Command-Tab is not the game.
-A panel that lost the keys first went because the person moved to another app, Infinitary's own window included, and that app keeps them.
+Hiding HeyGM instead would activate whichever app the system orders next, which after a Command-Tab is not the game.
+A panel that lost the keys first went because the person moved to another app, HeyGM's own window included, and that app keeps them.
 
 Every way out, and the switch going off or the app quitting, also ends a call started in the panel; a call the window holds goes on (`docs/live-voice/in-the-card-overlay.md`).
 
@@ -180,4 +180,4 @@ The overlay works on Windows 11 as on a Mac, with these differences.
 
 ## Timing marks
 
-With `INFINITARY_OVERLAY_MARKS=1` the main process prints one line when the key is pressed and one when the page is ready, with the milliseconds between them, for a timing check.
+With `HEYGM_OVERLAY_MARKS=1` the main process prints one line when the key is pressed and one when the page is ready, with the milliseconds between them, for a timing check.

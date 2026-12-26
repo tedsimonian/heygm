@@ -24,7 +24,7 @@ import type { VoicePressArgs } from "./voiceSession";
  * the card in front"), the way the captain's own hand would: a pick or typed
  * words go into the card's draft, the one writer every window's picks go
  * through, so every Mac and phone shows them; a press takes the core path
- * `infinitary-axi card act` takes, with the card's version as its offer and
+ * `heygm-axi card act` takes, with the card's version as its offer and
  * opening, the draft's answers by name and the reply field's words as
  * `anything_else`; a reply goes into the card's thread. Every act runs only
  * on the card in front of the window holding the call, and a press only at

@@ -456,7 +456,7 @@ export function removeThereOverSsh(options: {
     try {
       let trust: string[] = [];
       if (hostKey) {
-        folder = mkdtempSync(join(tmpdir(), "infinitary-reset-"));
+        folder = mkdtempSync(join(tmpdir(), "heygm-reset-"));
         const knownHosts = join(folder, "known_hosts");
         writeFileSync(knownHosts, `${knownHostsLine(address, hostKey)}\n`, { mode: 0o600 });
         trust = hostTrustSshOptions(knownHosts, address, hostKey);

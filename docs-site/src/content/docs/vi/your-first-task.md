@@ -70,9 +70,9 @@ Xem [Thẻ và quyết định](/vi/cards-and-decisions/) để biết thêm v�
   Công việc của bạn vẫn được lưu.
 
 Nếu các kiểm tra vẫn đang chạy, nút ghi **Gộp khi các kiểm tra đạt**.
-Nhấn vào đó, và Infinitary gộp ngay khi các kiểm tra đạt.
+Nhấn vào đó, và HeyGM gộp ngay khi các kiểm tra đạt.
 Nếu các kiểm tra thất bại, nút ghi **Gộp sau khi sửa các sự cố**.
-Nhấn vào đó, và Infinitary gộp khi các sự cố đã được sửa và các kiểm tra đạt.
+Nhấn vào đó, và HeyGM gộp khi các sự cố đã được sửa và các kiểm tra đạt.
 
 Đối với thay đổi sắp vào một lô, **Vẫn gộp** cho phép bạn chấp nhận các kiểm tra thất bại ghi trên thẻ, chỉ cho phiên bản này của nhánh.
 Lô vẫn chạy các kiểm tra riêng.

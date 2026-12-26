@@ -42,20 +42,19 @@ test.afterEach(async () => {
 
 test("a watch with an Only if offers the event screen, and Turn on switches it on", async () => {
   const testInfo = test.info();
-  const userDataDir = scratchDir("infinitary-event-screen-offer-");
-  const standIn = scratchDir("infinitary-stand-in-integration-");
+  const userDataDir = scratchDir("heygm-event-screen-offer-");
+  const standIn = scratchDir("heygm-stand-in-integration-");
   writeFileSync(join(standIn, "items.jsonl"), "");
   launched = await launchApp({
     userDataDir,
     withMockProvider: true,
-    env: { INFINITARY_STAND_IN_INTEGRATION: standIn },
+    env: { HEYGM_STAND_IN_INTEGRATION: standIn },
   });
   const { app, page } = launched;
   const screenOn = () =>
     page.evaluate(
       async () =>
-        (await window.infinitary.models.decisions()).uses?.find((use) => use.id === "event-screen")
-          ?.on,
+        (await window.heygm.models.decisions()).uses?.find((use) => use.id === "event-screen")?.on,
     );
   expect(await screenOn()).toBe(false);
 
@@ -85,7 +84,7 @@ test("a watch with an Only if offers the event screen, and Turn on switches it o
   await pressKey(turnOnRule, "Enter");
   await expect
     .poll(async () =>
-      (await page.evaluate(async () => (await window.infinitary.automation.list()).rules)).map(
+      (await page.evaluate(async () => (await window.heygm.automation.list()).rules)).map(
         (rule) => rule.state,
       ),
     )
@@ -99,8 +98,7 @@ test("a watch with an Only if offers the event screen, and Turn on switches it o
   const card = shownCard(page, EVENT_SCREEN_OFFER_TITLE);
   await expect(card).toBeVisible({ timeout: 30_000 });
   await expect(cardBody(page, EVENT_SCREEN_OFFER_TITLE).locator("body")).toContainText(ONLY_IF);
-  const evidence =
-    testInfo.repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+  const evidence = testInfo.repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
   if (evidence) {
     await stageAtRest(page);
     await regionShot(card, join(evidence, "event-screen-offer-after.png"));

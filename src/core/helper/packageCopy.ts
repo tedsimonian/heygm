@@ -55,8 +55,8 @@ const KEPT_LAUNCH = [
   `if ${SANDBOX_PROBE}; then shift 7; exec "$@"; fi`,
   `for f in "$1" "$1".*; do if [ -e "$f" ]; then exit 1; fi; done`,
   `if [ ! -f "$2/unit" ] || [ ! -f "$2/installed.json" ]; then exit 1; fi`,
-  `t=$(mktemp "$(dirname "$3")/.infinitary-restore.XXXXXX") && cp -p "$2/installed.json" "$t" && mv -f "$t" "$3" || { rm -f "$t"; exit 1; }`,
-  `t=$(mktemp "$(dirname "$4")/.infinitary-restore.XXXXXX") && cp -p "$2/unit" "$t" && mv -f "$t" "$4" || { rm -f "$t"; exit 1; }`,
+  `t=$(mktemp "$(dirname "$3")/.heygm-restore.XXXXXX") && cp -p "$2/installed.json" "$t" && mv -f "$t" "$3" || { rm -f "$t"; exit 1; }`,
+  `t=$(mktemp "$(dirname "$4")/.heygm-restore.XXXXXX") && cp -p "$2/unit" "$t" && mv -f "$t" "$4" || { rm -f "$t"; exit 1; }`,
   `: > "$5"`,
   `rm -f "$8"`,
   `rm -rf "$2"`,
@@ -87,7 +87,7 @@ function keptLauncher(
     args: [
       "-c",
       guarded ? `${guarded.guard} ${KEPT_LAUNCH}` : KEPT_LAUNCH,
-      "infinitary",
+      "heygm",
       ...(guarded?.args ?? []),
       trialPathOf(dataDir),
       packageRoutePath(dataDir),
@@ -164,7 +164,7 @@ export async function canKeepPackageCopy(
   if (!("systemctl" in context)) return false;
   const no = (why: string) => {
     // i18n-exempt: a line in the service's own log, never shown.
-    log(`keeps no copy of Infinitary of its own: ${why}`);
+    log(`keeps no copy of HeyGM of its own: ${why}`);
     return false;
   };
   const systemdRun = trialWatchOf(context, service)?.wrap[0];
@@ -181,7 +181,7 @@ export async function canKeepPackageCopy(
   if (why) return no(why);
   // i18n-exempt: a line in the service's own log, never shown.
   log(
-    "can keep a copy of Infinitary of its own: a unit of the user's systemd can make a user namespace and FUSE 2 can mount an AppImage",
+    "can keep a copy of HeyGM of its own: a unit of the user's systemd can make a user namespace and FUSE 2 can mount an AppImage",
   );
   return true;
 }

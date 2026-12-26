@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { type OutputReportReads, OutputReports } from "./outputReport";
 
 /**
- * INF-14415, the captain's choice "Privately to Infinitary Labs, typed facts
+ * INF-14415, the captain's choice "Privately to HeyGM contributors, typed facts
  * only, no words": a report names the kind of model (such as Claude), never a
  * custom connection's own name, and a card the app wrote is no model's words.
  */

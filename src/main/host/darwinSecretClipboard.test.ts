@@ -22,7 +22,7 @@ function ownBoard(name: string) {
 // Data: an invented value on a uniquely named pasteboard; never the general one.
 describe.skipIf(process.platform !== "darwin")("macOS secret clipboard", () => {
   it("writes the value with its private markers, then clears it", async () => {
-    const name = `app.infinitary.secret-clipboard-check.${randomUUID()}`;
+    const name = `app.heygm.secret-clipboard-check.${randomUUID()}`;
     const clipboard = ownBoard(name);
     const value = Buffer.from("invented-copy-value ✓ 6315");
     expect(await clipboard.write(value)).toBe(true);
@@ -40,7 +40,7 @@ describe.skipIf(process.platform !== "darwin")("macOS secret clipboard", () => {
   });
 
   it("leaves what was copied after it", async () => {
-    const name = `app.infinitary.secret-clipboard-check.${randomUUID()}`;
+    const name = `app.heygm.secret-clipboard-check.${randomUUID()}`;
     const clipboard = ownBoard(name);
     expect(await clipboard.write(Buffer.from("invented-copy-value"))).toBe(true);
     // Another copy on the same pasteboard, as the person copying something else.
@@ -51,7 +51,7 @@ describe.skipIf(process.platform !== "darwin")("macOS secret clipboard", () => {
   });
 
   it("writes nothing for a value that is not text, and keeps what was there", async () => {
-    const name = `app.infinitary.secret-clipboard-check.${randomUUID()}`;
+    const name = `app.heygm.secret-clipboard-check.${randomUUID()}`;
     const clipboard = ownBoard(name);
     expect(await createDarwinSecretClipboard({ name })?.write(Buffer.from("copied before"))).toBe(
       true,
@@ -61,7 +61,7 @@ describe.skipIf(process.platform !== "darwin")("macOS secret clipboard", () => {
   });
 
   it("keeps clearing an earlier copy after a later copy fails to write", async () => {
-    const name = `app.infinitary.secret-clipboard-check.${randomUUID()}`;
+    const name = `app.heygm.secret-clipboard-check.${randomUUID()}`;
     const clipboard = ownBoard(name);
     expect(await clipboard.write(Buffer.from("invented-copy-value"))).toBe(true);
     expect(await clipboard.write(Buffer.from([0xff, 0xfe, 0xfd]))).toBe(false);

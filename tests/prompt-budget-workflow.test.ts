@@ -18,7 +18,7 @@ type Workflow = {
 };
 
 describe("the prompt-budget check (INF-2930)", () => {
-  const workflow = loadYamlFile(`.github/workflows/${FILE}`) as Workflow;
+  const workflow = loadYamlFile(`.github/upstream-workflows/${FILE}`) as Workflow;
 
   // A batch merges with the captain's sign-in (INF-3759's plan, piece 3), so
   // its merge is a push to main like any other.
@@ -39,10 +39,10 @@ describe("the prompt-budget check (INF-2930)", () => {
   });
 
   it("is read by no other workflow, so a red run holds no merge or release", () => {
-    const readers = readdirSync(`${root}.github/workflows`)
+    const readers = readdirSync(`${root}.github/upstream-workflows`)
       .filter((file) => file.endsWith(".yml") && file !== FILE)
       .filter((file) =>
-        /prompt-budget/.test(readFileSync(`${root}.github/workflows/${file}`, "utf8")),
+        /prompt-budget/.test(readFileSync(`${root}.github/upstream-workflows/${file}`, "utf8")),
       );
     expect(readers).toEqual([]);
   });

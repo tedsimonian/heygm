@@ -21,7 +21,6 @@ import {
   TASK_KEY_WORDS,
   taskKeyTyped,
 } from "./addProjectWords";
-import { startFirstmateMove } from "./firstmateMove";
 import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
 import { type ProjectAccountChoice, ProjectAccountChoices } from "./ProjectAccountChoices";
 import type { GroupProject } from "./projectGroups";
@@ -77,8 +76,6 @@ export function AddProject({
   // Several of these rows can be on the page at once, so each names its own fields.
   const ids = useId();
   const thisMac = useShellStore((s) => s.thisMac);
-  const messageHeld = useShellStore(mainMessageRefusal);
-  const moveFromFirstmateKeys = useCommandKeys("projects.move-from-firstmate");
   // A view adds a folder on the first mate's computer by its path there.
   const there = isView(thisMac) ? thisMac.name : null;
   const place = useFirstMatePlace();
@@ -113,7 +110,7 @@ export function AddProject({
   useEffect(() => {
     if (!there) return;
     let live = true;
-    void window.infinitary.app
+    void window.heygm.app
       .healthcheck()
       .then((home) => {
         if (!live) return;
@@ -130,11 +127,11 @@ export function AddProject({
     let heard = false;
     const read = (devices: readonly DeviceView[]) =>
       setWorkers(devices.filter((device) => deviceRunsWork(device.kind)));
-    const off = window.infinitary.devices.onDevices((devices) => {
+    const off = window.heygm.devices.onDevices((devices) => {
       heard = true;
       read(devices);
     });
-    void window.infinitary.devices.list().then(
+    void window.heygm.devices.list().then(
       (devices) => {
         if (!heard) read(devices);
       },
@@ -156,16 +153,16 @@ export function AddProject({
   const offersChoices = !into && (!there || homeTakesChoices);
   useEffect(() => {
     const refresh = () =>
-      void window.infinitary.forges
+      void window.heygm.forges
         .list()
         .then(setForges)
         .catch(() => undefined);
     refresh();
     const refreshFolder = () =>
-      void window.infinitary.repos.folder().then((value) => setFolder(value.path));
+      void window.heygm.repos.folder().then((value) => setFolder(value.path));
     refreshFolder();
-    const offForges = window.infinitary.forges.onChange(setForges);
-    const offEvents = window.infinitary.events.on((event) => {
+    const offForges = window.heygm.forges.onChange(setForges);
+    const offEvents = window.heygm.events.on((event) => {
       if (event.type === "personalized") refreshFolder();
     });
     return () => {
@@ -208,7 +205,7 @@ export function AddProject({
       return;
     }
     setLoading(true);
-    void window.infinitary.forges
+    void window.heygm.forges
       .projects(listed)
       .then(
         (listing) => {
@@ -242,7 +239,7 @@ export function AddProject({
     setError(null);
     setStatus(null);
     try {
-      const result = await window.infinitary.repos.setup(
+      const result = await window.heygm.repos.setup(
         into ? { ...spec, project: into.key } : taskKey ? { ...spec, key: taskKey } : spec,
         offersChoices ? accountChoices.map(({ account }) => account) : undefined,
       );
@@ -296,7 +293,7 @@ export function AddProject({
     setStatus(null);
     setBusy("folder");
     try {
-      const path = await window.infinitary.app.chooseFolder();
+      const path = await window.heygm.app.chooseFolder();
       if (path)
         await add(
           { kind: "adopt", path, ...folderChoice, ...(computer ? { computer } : {}) },
@@ -304,18 +301,6 @@ export function AddProject({
         );
     } catch {
       setError(m.settingsProjectsFolderPickerFailed());
-    } finally {
-      setBusy(null);
-    }
-  };
-  const migrateFirstmate = async () => {
-    if (messageHeld !== null || busy) return;
-    setError(null);
-    setStatus(null);
-    setBusy("firstmate");
-    try {
-      const outcome = await startFirstmateMove({ goHome: true });
-      if (outcome.kind === "refused") setError(outcome.text);
     } finally {
       setBusy(null);
     }
@@ -462,22 +447,6 @@ export function AddProject({
             {into && <PlusMark />}
             {into ? m.settingsAddRepositoryNew() : m.settingsAddProjectNew()}
           </Button>
-          {!into && (
-            <Button
-              variant="secondary"
-              size="sm"
-              data-add-project-firstmate=""
-              style={{ borderRadius: "var(--radius-pill)" }}
-              disabled={!!busy}
-              off={messageHeld !== null}
-              note={messageHeld ?? undefined}
-              {...moveFromFirstmateKeys}
-              onClick={() => void migrateFirstmate()}
-            >
-              {into && <PlusMark />}
-              {m.settingsAddProjectFirstmate()}
-            </Button>
-          )}
         </div>
       )}
       {into && (

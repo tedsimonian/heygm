@@ -38,9 +38,9 @@ import { GitHubForge } from "./githubForge";
 
 const TICK = RUN_WATCH_TICK_MS;
 const START = Date.parse("2026-12-20T10:00:00Z");
-const REPO = "kunchenguid/infinitary";
+const REPO = "kunchenguid/heygm";
 /** The two rules' repositories, both read through one GitHub sign-in. */
-const RULES = ["kunchenguid/infinitary-one", "kunchenguid/infinitary-two"];
+const RULES = ["kunchenguid/heygm-one", "kunchenguid/heygm-two"];
 const RUN = 18_993_001_244;
 
 type Answer = GithubLimitKind | "answers";
@@ -72,7 +72,7 @@ const json = (value: unknown) =>
 
 function githubOver(answer: (path: string) => Response) {
   return new GitHubForge(
-    { kind: "github", host: "github.com", owner: "kunchenguid", name: "infinitary", dir: "/r" },
+    { kind: "github", host: "github.com", owner: "kunchenguid", name: "heygm", dir: "/r" },
     {
       token: async () => "gho_fixture_owned_by_app",
       apiBaseUrl: "https://api.github.com",

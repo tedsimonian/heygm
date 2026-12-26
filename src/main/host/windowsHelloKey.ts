@@ -173,25 +173,22 @@ function bindHelloKeys(): WindowsHelloApi {
   const taskFree = ole.func("CoTaskMemFree", "void", ["void *"]);
   // i18n-exempt: C signatures koffi reads, never shown
   const SIGNATURES = {
-    Release: "uint32 InfinitaryKeyRelease(void *self)",
-    QueryInterface: "int32 InfinitaryKeyQueryInterface(void *self, void *iid, _Out_ void **out)",
-    NoArgOperation: "int32 InfinitaryKeyNoArgOperation(void *self, _Out_ void **operation)",
-    NamedOperation:
-      "int32 InfinitaryKeyNamedOperation(void *self, void *name, _Out_ void **operation)",
+    Release: "uint32 HeyGMKeyRelease(void *self)",
+    QueryInterface: "int32 HeyGMKeyQueryInterface(void *self, void *iid, _Out_ void **out)",
+    NoArgOperation: "int32 HeyGMKeyNoArgOperation(void *self, _Out_ void **operation)",
+    NamedOperation: "int32 HeyGMKeyNamedOperation(void *self, void *name, _Out_ void **operation)",
     CreateOperation:
-      "int32 InfinitaryKeyCreateOperation(void *self, void *name, int32 option, _Out_ void **operation)",
-    SignOperation:
-      "int32 InfinitaryKeySignOperation(void *self, void *data, _Out_ void **operation)",
-    GetObject: "int32 InfinitaryKeyGetObject(void *self, _Out_ void **out)",
-    GetInt: "int32 InfinitaryKeyGetInt(void *self, _Out_ int32 *out)",
-    GetBool: "int32 InfinitaryKeyGetBool(void *self, _Out_ uint8 *out)",
-    PublicKey: "int32 InfinitaryKeyPublicKey(void *self, int32 blobType, _Out_ void **buffer)",
-    FromBytes:
-      "int32 InfinitaryKeyFromBytes(void *self, uint32 size, void *bytes, _Out_ void **buffer)",
+      "int32 HeyGMKeyCreateOperation(void *self, void *name, int32 option, _Out_ void **operation)",
+    SignOperation: "int32 HeyGMKeySignOperation(void *self, void *data, _Out_ void **operation)",
+    GetObject: "int32 HeyGMKeyGetObject(void *self, _Out_ void **out)",
+    GetInt: "int32 HeyGMKeyGetInt(void *self, _Out_ int32 *out)",
+    GetBool: "int32 HeyGMKeyGetBool(void *self, _Out_ uint8 *out)",
+    PublicKey: "int32 HeyGMKeyPublicKey(void *self, int32 blobType, _Out_ void **buffer)",
+    FromBytes: "int32 HeyGMKeyFromBytes(void *self, uint32 size, void *bytes, _Out_ void **buffer)",
     ToBytes:
-      "int32 InfinitaryKeyToBytes(void *self, void *buffer, _Out_ uint32 *size, _Out_ void **bytes)",
-    GetStatus: "int32 InfinitaryKeyGetStatus(void *self, _Out_ int32 *status)",
-    Close: "int32 InfinitaryKeyClose(void *self)",
+      "int32 HeyGMKeyToBytes(void *self, void *buffer, _Out_ uint32 *size, _Out_ void **bytes)",
+    GetStatus: "int32 HeyGMKeyGetStatus(void *self, _Out_ int32 *status)",
+    Close: "int32 HeyGMKeyClose(void *self)",
   };
   const Release = koffi.proto(SIGNATURES.Release);
   const QueryInterface = koffi.proto(SIGNATURES.QueryInterface);

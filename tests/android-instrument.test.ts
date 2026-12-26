@@ -11,7 +11,7 @@ import { failureLines, runUnfinished } from "../scripts/android-journeys.ts";
 // The ask (INF-16480's answer, "let journeys run through a drop"): each class runs on the emulator detached from the adb
 // link, and the runner reads its result from `am instrument -r`'s raw output once the run is done. The capture is that
 // output from a hosted runner (tests/fixtures/android-journeys/README.md).
-const sceneTier = "com.getinfinitary.app.journeys.SceneTierJourney";
+const sceneTier = "com.heygm.app.journeys.SceneTierJourney";
 const capture = readFileSync(
   new URL("./fixtures/android-journeys/scene-tier-instrument.txt", import.meta.url),
   "utf8",
@@ -29,11 +29,11 @@ describe("a class's raw instrumentation output", () => {
       "\tat org.junit.Assert.fail(Assert.java:89)",
       "\tat org.junit.Assert.assertTrue(Assert.java:42)",
       "\tat org.junit.Assert.assertNotNull(Assert.java:713)",
-      "\tat com.getinfinitary.app.journeys.Journey.reach(Journey.kt:286)",
-      "\tat com.getinfinitary.app.journeys.Journey.reach$default(Journey.kt:285)",
-      "\tat com.getinfinitary.app.journeys.Journey.join(Journey.kt:185)",
-      "\tat com.getinfinitary.app.journeys.Journey.join$default(Journey.kt:183)",
-      "\tat com.getinfinitary.app.journeys.SceneTierJourney.theSceneHoldsItsTierLevelOnTheEmulatorShape(SceneTierJourney.kt:52)",
+      "\tat com.heygm.app.journeys.Journey.reach(Journey.kt:286)",
+      "\tat com.heygm.app.journeys.Journey.reach$default(Journey.kt:285)",
+      "\tat com.heygm.app.journeys.Journey.join(Journey.kt:185)",
+      "\tat com.heygm.app.journeys.Journey.join$default(Journey.kt:183)",
+      "\tat com.heygm.app.journeys.SceneTierJourney.theSceneHoldsItsTierLevelOnTheEmulatorShape(SceneTierJourney.kt:52)",
       "",
     ]);
     expect(instrumentPassed(run)).toBe(false);
@@ -45,7 +45,7 @@ describe("a class's raw instrumentation output", () => {
     expect(lines[0]).toBe(`${sceneTier}.theSceneHoldsItsTierLevelOnTheEmulatorShape failed:`);
     expect(lines).toContain("  java.lang.AssertionError: Home never showed after joining");
     expect(lines).toContain(
-      "  \tat com.getinfinitary.app.journeys.SceneTierJourney.theSceneHoldsItsTierLevelOnTheEmulatorShape(SceneTierJourney.kt:52)",
+      "  \tat com.heygm.app.journeys.SceneTierJourney.theSceneHoldsItsTierLevelOnTheEmulatorShape(SceneTierJourney.kt:52)",
     );
     expect(runUnfinished(sceneTier, [report])).toBe(false);
   });
@@ -88,7 +88,7 @@ describe("a class's raw instrumentation output", () => {
 describe("the class's script on the emulator", () => {
   const script = deviceScript({
     testClass: sceneTier,
-    arguments: { joinLink: "infinitary://join?at=127.0.0.1:23582&key=a'b", shape: "phone-mid" },
+    arguments: { joinLink: "heygm://join?at=127.0.0.1:23582&key=a'b", shape: "phone-mid" },
     ports: [23582, 42103],
     follow: [{ control: "http://127.0.0.1:42103/token", path: "standby-state" }],
   });
@@ -105,10 +105,10 @@ describe("the class's script on the emulator", () => {
 
   it("carries the home's ports to the computer and quotes each argument whole", () => {
     expect(script).toContain(
-      "com.getinfinitary.kit.EmulatorLoopbackBridge '10.0.2.2' '/data/local/tmp/journey/bridge.ready' '23582,42103' 'http://127.0.0.1:42103/token' 'standby-state'",
+      "com.heygm.kit.EmulatorLoopbackBridge '10.0.2.2' '/data/local/tmp/journey/bridge.ready' '23582,42103' 'http://127.0.0.1:42103/token' 'standby-state'",
     );
     expect(script).toContain(
-      `'-e' 'class' '${sceneTier}' '-e' 'joinLink' 'infinitary://join?at=127.0.0.1:23582&key=a'\\''b' '-e' 'shape' 'phone-mid'`,
+      `'-e' 'class' '${sceneTier}' '-e' 'joinLink' 'heygm://join?at=127.0.0.1:23582&key=a'\\''b' '-e' 'shape' 'phone-mid'`,
     );
   });
 });

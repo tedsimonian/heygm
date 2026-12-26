@@ -61,30 +61,30 @@ describe("the disk cache Chrome keeps outside a profile", () => {
   it("finds it where Chrome keeps it: the profile's path under the cache folder", () => {
     expect(
       chromeCacheFolder(
-        "/Users/sam/Library/Application Support/infinitary/task-browser-chrome-kept",
+        "/Users/sam/Library/Application Support/heygm/task-browser-chrome-kept",
         "darwin",
         { CFFIXED_USER_HOME: "/Users/sam" },
       ),
-    ).toBe("/Users/sam/Library/Caches/infinitary/task-browser-chrome-kept");
+    ).toBe("/Users/sam/Library/Caches/heygm/task-browser-chrome-kept");
     expect(
-      chromeCacheFolder("/home/sam/.config/infinitary/work/chromium/task-browser-edge", "linux", {
+      chromeCacheFolder("/home/sam/.config/heygm/work/chromium/task-browser-edge", "linux", {
         HOME: "/home/sam",
       }),
-    ).toBe("/home/sam/.cache/infinitary/work/chromium/task-browser-edge");
+    ).toBe("/home/sam/.cache/heygm/work/chromium/task-browser-edge");
     expect(
-      chromeCacheFolder("/data/config/infinitary/task-browser-profiles/chrome-1", "linux", {
+      chromeCacheFolder("/data/config/heygm/task-browser-profiles/chrome-1", "linux", {
         HOME: "/home/sam",
         XDG_CONFIG_HOME: "/data/config",
         XDG_CACHE_HOME: "/data/cache",
       }),
-    ).toBe("/data/cache/infinitary/task-browser-profiles/chrome-1");
+    ).toBe("/data/cache/heygm/task-browser-profiles/chrome-1");
   });
 
   it("finds none where Chrome keeps it inside the profile", () => {
     // Windows always does, and elsewhere a profile outside the app data folder does.
     expect(
       chromeCacheFolder(
-        "C:\\Users\\sam\\AppData\\Roaming\\infinitary\\task-browser-chrome",
+        "C:\\Users\\sam\\AppData\\Roaming\\heygm\\task-browser-chrome",
         "win32",
         {},
       ),
@@ -106,7 +106,7 @@ describe("the disk cache Chrome keeps outside a profile", () => {
     ).toBeUndefined();
     // One folder for both: the cache's path is the profile's own, never removed.
     expect(
-      chromeCacheFolder("/home/sam/.local/share/infinitary/task-browser-chrome-kept", "linux", {
+      chromeCacheFolder("/home/sam/.local/share/heygm/task-browser-chrome-kept", "linux", {
         HOME: "/home/sam",
         XDG_CONFIG_HOME: "/home/sam/.local/share",
         XDG_CACHE_HOME: "/home/sam/.local/share",
@@ -116,8 +116,8 @@ describe("the disk cache Chrome keeps outside a profile", () => {
 
   it("removes the caches of the profiles it names, and nothing else in the cache folder", async () => {
     const home = scratchDir("chrome-caches-");
-    const data = join(home, "Library", "Application Support", "infinitary");
-    const caches = join(home, "Library", "Caches", "infinitary");
+    const data = join(home, "Library", "Application Support", "heygm");
+    const caches = join(home, "Library", "Caches", "heygm");
     // The cache folder as Chrome and the app left it on a Mac.
     const files = {
       kept: join(caches, "task-browser-chrome-kept", "Default", "Cache", "Cache_Data", "data_0"),

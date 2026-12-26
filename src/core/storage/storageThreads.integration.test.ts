@@ -16,7 +16,7 @@ const OUTBOX =
 
 describe("a plain Node process that used a storage thread", () => {
   it("ends on its own once the database thread answered its last ask", async () => {
-    const database = join(scratchDir("infinitary-sqlite-thread-end-"), "completions.sqlite");
+    const database = join(scratchDir("heygm-sqlite-thread-end-"), "completions.sqlite");
     const kept = {
       stream: "5b0c7a52-3d4e-4f60-8a71-92b3c4d5e6f7.jsonl",
       sequence: 1,
@@ -51,7 +51,7 @@ console.log(JSON.stringify(await database.all(handle, "SELECT stream, sequence, 
   });
 
   it("ends on its own once the copy thread answered its last pass", async () => {
-    const dir = scratchDir("infinitary-copy-thread-end-");
+    const dir = scratchDir("heygm-copy-thread-end-");
     const source = join(dir, "client.jsonl");
     const copy = join(dir, "copy.jsonl");
     const transcript = `${JSON.stringify({

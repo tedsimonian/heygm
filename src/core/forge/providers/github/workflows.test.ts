@@ -561,9 +561,9 @@ describe("workflow evidence through crewmate tools and the app's sign-in", () =>
     expect((await download.run({ runId: 10, artifactId: 30 })).text).toContain("not overwritten");
     const other = await fixture();
     const outside = scratchDir("fm-workflow-outside-");
-    symlinkSync(outside, join(other.cwd, ".infinitary-artifacts"));
+    symlinkSync(outside, join(other.cwd, ".heygm-artifacts"));
     expect((await other.download.run({ runId: 10, artifactId: 30 })).text).toContain("not a link");
-    expect(readFileSync(join(cwd, ".infinitary-artifacts/run-10/artifact-30.zip"))).toEqual(ZIP);
+    expect(readFileSync(join(cwd, ".heygm-artifacts/run-10/artifact-30.zip"))).toEqual(ZIP);
   });
 
   it("refuses invalid ids and unsupported hosts before asking a provider", async () => {
@@ -791,7 +791,7 @@ describe("an artifact read in parts through the crewmate tool (INF-1932)", () =>
         })
       ).text,
     );
-    expect(receipt.path).toMatch(/^\.infinitary-artifacts\/run-10\/artifact-30-[0-9a-f]{12}\.zip$/);
+    expect(receipt.path).toMatch(/^\.heygm-artifacts\/run-10\/artifact-30-[0-9a-f]{12}\.zip$/);
     expect(receipt.path).toContain(`artifact-30-${receipt.sha256.slice(0, 12)}.zip`);
     expect(receipt.selected).toEqual({
       files: 3,
@@ -847,7 +847,7 @@ describe("an artifact read in parts through the crewmate tool (INF-1932)", () =>
     expect(none).toContain("None of the named files is in the artifact; list it with list true");
     expect(served.bytes).toBeLessThan(1024 * 1024);
     expect(statSync(cwd).isDirectory()).toBe(true);
-    expect(() => statSync(join(cwd, ".infinitary-artifacts"))).toThrow();
+    expect(() => statSync(join(cwd, ".heygm-artifacts"))).toThrow();
   });
 
   it("saves a selection on the computer a task runs on only when that computer writes one", async () => {
@@ -867,7 +867,7 @@ describe("an artifact read in parts through the crewmate tool (INF-1932)", () =>
         forgeFor: () => forge,
         writeElsewhere: async (_task, _device, artifact) => {
           sent.push(artifact);
-          return `.infinitary-artifacts/run-10/artifact-30-${artifact.part}.zip`;
+          return `.heygm-artifacts/run-10/artifact-30-${artifact.part}.zip`;
         },
         partsElsewhere: () => writes,
       });
@@ -893,7 +893,7 @@ describe("an artifact read in parts through the crewmate tool (INF-1932)", () =>
       );
       expect([...unzipped(Buffer.from(sent[0]?.bytes ?? [])).keys()]).toEqual(["12-xcrun.log"]);
       expect(JSON.parse(answer).path).toBe(
-        `.infinitary-artifacts/run-10/artifact-30-${sent[0]?.part}.zip`,
+        `.heygm-artifacts/run-10/artifact-30-${sent[0]?.part}.zip`,
       );
     }
   });
@@ -938,7 +938,7 @@ describe("an artifact read in parts through the crewmate tool (INF-1932)", () =>
     expect(listing).toContain("did not send the part of the archive asked for");
     const saved = (await download.run({ runId: 10, artifactId: 30, files: ["12-xcrun.log"] })).text;
     expect(saved).toContain("cannot be read in parts");
-    expect(() => statSync(join(cwd, ".infinitary-artifacts"))).toThrow();
+    expect(() => statSync(join(cwd, ".heygm-artifacts"))).toThrow();
   });
 });
 

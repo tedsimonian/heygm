@@ -108,8 +108,8 @@ test("a drag selects the page's words, a right click opens the window's menu, an
   const title = `${TASK_BROWSER_TAKE_MARKER}${url} open`;
   const detail = async (): Promise<TaskDetail> =>
     page.evaluate(async (wanted) => {
-      const row = (await window.infinitary.tasks.board()).tasks.find((t) => t.title === wanted);
-      return (row ? await window.infinitary.tasks.detail(row.id) : null) as TaskDetail;
+      const row = (await window.heygm.tasks.board()).tasks.find((t) => t.title === wanted);
+      return (row ? await window.heygm.tasks.detail(row.id) : null) as TaskDetail;
     }, title);
   // The window's menu, answered here: what it offered, then the captain's pick of Select all.
   await app.evaluate(({ Menu }) => {

@@ -35,7 +35,7 @@ const busy: ResourceObservation = {
 };
 const stillClock = () => 0;
 const bin = resolve(__dirname, "../../../resources/axi-bin");
-const launcher = join(bin, "infinitary-load-axi");
+const launcher = join(bin, "heygm-load-axi");
 let entry: string;
 const channels: AxiChannel[] = [];
 const lines: LoadLine[] = [];
@@ -113,7 +113,7 @@ async function command(
  */
 describe("cancelling a task's own heavy run", () => {
   it("stops only the asking task's runs, waiting or running, and lists each with its command and folder", async () => {
-    const dir = scratchDir("infinitary-load-cancel-");
+    const dir = scratchDir("heygm-load-cancel-");
     const folder = realpathSync(dir);
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
@@ -195,7 +195,7 @@ describe("cancelling a task's own heavy run", () => {
   });
 
   it("says a run's program had started when pkill on its command text ends it", async () => {
-    const dir = scratchDir("infinitary-load-pkill-");
+    const dir = scratchDir("heygm-load-pkill-");
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
       now: stillClock,
@@ -253,7 +253,7 @@ describe("a group left holding only exited processes (#1139)", () => {
   });
 
   async function setup() {
-    const dir = scratchDir("infinitary-load-zombies-");
+    const dir = scratchDir("heygm-load-zombies-");
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
       now: stillClock,
@@ -356,7 +356,7 @@ print "moved\n"; sleep 600;`;
     program.child.stdin.end();
     expect(await program.ended).toBe(0);
     expect(program.errors()).toContain(
-      `processes its program left still run in its group, so its peak may still rise and the run stays in this computer's line until they end; infinitary-load-axi cancel ${id} stops them`,
+      `processes its program left still run in its group, so its peak may still rise and the run stays in this computer's line until they end; heygm-load-axi cancel ${id} stops them`,
     );
     await expect
       .poll(() => f.line.snapshot().runs.map((run) => [run.id, run.processesLeft]))

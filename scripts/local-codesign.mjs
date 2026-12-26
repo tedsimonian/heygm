@@ -69,7 +69,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 /** Subject common name of the generated certificate, and the codesign identity name. */
-export const LOCAL_IDENTITY_NAME = "Infinitary Local Dev";
+export const LOCAL_IDENTITY_NAME = "HeyGM Local Dev";
 
 /**
  * The code signature identifier both local forms sign with. It is the dev
@@ -78,7 +78,7 @@ export const LOCAL_IDENTITY_NAME = "Infinitary Local Dev";
  * with `--identifier` so the two produce the SAME designated requirement and
  * therefore share one Keychain grant.
  */
-export const LOCAL_SIGNING_IDENTIFIER = "com.getinfinitary.infinitary.dev";
+export const LOCAL_SIGNING_IDENTIFIER = "com.heygm.heygm.dev";
 
 const OPENSSL = "/usr/bin/openssl";
 const SECURITY = "/usr/bin/security";
@@ -117,13 +117,13 @@ const O_SHLOCK = 0x10;
 const O_EXLOCK = 0x20;
 
 /**
- * A setting by its name, `INFINITARY_<NAME>` or the older `FM3000_<NAME>`,
+ * A setting by its name, `HEYGM_<NAME>` or the older `FM3000_<NAME>`,
  * the newer winning when both are set (`src/shared/envSettings.ts`, which a
  * plain script cannot import), so a scratch folder named either way keeps
  * the real material out of reach.
  */
 function setting(name) {
-  return process.env[`INFINITARY_${name}`] ?? process.env[`FM3000_${name}`];
+  return process.env[`HEYGM_${name}`] ?? process.env[`FM3000_${name}`];
 }
 
 /**
@@ -178,13 +178,13 @@ function run(file, args, input) {
 
 /**
  * Material directory. Overridable so tests never touch the real one.
- * The folder from before the Infinitary rename, ~/.firstmate-3000/local-codesign,
+ * The folder from before the HeyGM rename, ~/.firstmate-3000/local-codesign,
  * is never read, moved or deleted: it stays as it was, for a rollback.
  */
 export function localCodesignDir() {
   return (
     setting("LOCAL_CODESIGN_DIR") ||
-    join(homedir(), ".infinitary", "local-codesign")
+    join(homedir(), ".heygm", "local-codesign")
   );
 }
 
@@ -193,7 +193,7 @@ export function localCodesignPaths(dir = localCodesignDir()) {
     dir,
     certificate: join(dir, "local-codesign.cert.pem"),
     bundle: join(dir, "local-codesign.p12"),
-    keychain: join(dir, "infinitary-local.keychain-db"),
+    keychain: join(dir, "heygm-local.keychain-db"),
     secret: join(dir, "secret"),
     requirement: join(dir, "designated-requirement.txt"),
   };

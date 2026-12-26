@@ -197,7 +197,7 @@ export function HomeUpdateIndicator({ mac }: { mac: ViewMac }) {
                     size="sm"
                     onClick={() =>
                       view.primary?.action === "later"
-                        ? void window.infinitary.update.home.later().then(heardHomeUpdate)
+                        ? void window.heygm.update.home.later().then(heardHomeUpdate)
                         : toRow()
                     }
                   >

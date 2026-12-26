@@ -1,11 +1,11 @@
 ---
 title: iPhone e iPad
-description: Baixe o Infinitary para iPhone e iPad na App Store e depois conecte-se ao seu computador para ler cartões e enviar mensagens.
+description: Baixe o HeyGM para iPhone e iPad na App Store e depois conecte-se ao seu computador para ler cartões e enviar mensagens.
 ---
 
 Se sua organização desativar o acesso remoto no computador do seu imediato, seu iPhone ou iPad vai mostrá-lo como inacessível. Quando a restrição for removida, você poderá se reconectar sem emparelhar novamente.
 
-O Infinitary no iPhone e no iPad mostra o imediato que está no seu computador.
+O HeyGM no iPhone e no iPad mostra o imediato que está no seu computador.
 Seu imediato, as tarefas dele e o trabalho delas ficam no seu computador.
 O celular mostra os cartões, as tarefas e a Atividade dele, e envia para lá suas mensagens e respostas.
 
@@ -13,14 +13,14 @@ Ele precisa do iOS 18 ou posterior.
 
 ## Como obter {#getting-it}
 
-Baixe o Infinitary para iPhone e iPad na [App Store](https://apps.apple.com/app/infinitary/id6838484382).
+Baixe o HeyGM para iPhone e iPad na [App Store](https://apps.apple.com/app/heygm/id0000000000).
 
 ## Conectar-se ao seu computador {#join-your-computer}
 
 1. No seu computador, abra Ajustes → **Dispositivos** e aperte **+ Um celular**.
-   Se nenhum celular se conectou ainda, primeiro aparece um código que abre a App Store: leia-o com a câmera do celular para baixar o Infinitary.
+   Se nenhum celular se conectou ainda, primeiro aparece um código que abre a App Store: leia-o com a câmera do celular para baixar o HeyGM.
    Depois aperte **Já tenho o app**, e aparece um código para ler, com o link dele ao lado.
-2. Abra o Infinitary no seu celular.
+2. Abra o HeyGM no seu celular.
    Ele dá as boas-vindas com três formas de entrar: **Ler o código**, **Colar o link** e **Conectar pelo endereço**.
 3. Escolha **Ler o código** e aponte a câmera para o código no seu computador.
 4. Confira o nome do computador e depois aperte **Conectar a** seguido desse nome.
@@ -43,7 +43,7 @@ Se você ainda não tem um computador para se conectar, toque em **Conhecer um e
 Ele abre um computador inventado com alguns cartões, tarefas e Atividade, para você responder a um cartão e enviar uma mensagem.
 Tudo fica no seu celular, e uma mensagem recebe uma resposta dizendo isso.
 Para voltar, toque em **Sair do exemplo** abaixo da barra superior, ou em Ajustes, na própria linha do exemplo.
-A primeira tela também tem o link **Baixe o Infinitary para o seu computador**, porque o app funciona com o Infinitary no seu computador.
+A primeira tela também tem o link **Baixe o HeyGM para o seu computador**, porque o app funciona com o HeyGM no seu computador.
 
 ## Mais de um computador {#more-than-one-computer}
 
@@ -73,7 +73,7 @@ Enquanto **Filtro** foca o celular em um projeto, um painel que você configurou
 
 ## Ler um cartão com mais espaço {#read-a-card-with-more-room}
 
-Num iPhone em pé ou deitado, enquanto **Início** mostra um cartão, o paginador de cartões fica embaixo à esquerda, ao lado de uma caixa de mensagem mais curta que diz **Pergunte ao imediato**; no iPad também, enquanto a janela do Infinitary estiver estreita.
+Num iPhone em pé ou deitado, enquanto **Início** mostra um cartão, o paginador de cartões fica embaixo à esquerda, ao lado de uma caixa de mensagem mais curta que diz **Pergunte ao imediato**; no iPad também, enquanto a janela do HeyGM estiver estreita.
 Toque na caixa para escrever: ela ocupa a linha inteira, e o botão de fotos e suas últimas mensagens voltam.
 Ao rolar para baixo num cartão longo, a barra superior, o paginador, a caixa de mensagem e os botões no pé do cartão saem do caminho, e o cartão ocupa a tela enquanto as palavras que você lê ficam onde estão.
 Perto do fim do cartão, os botões e a caixa de mensagem voltam junto com a rolagem.
@@ -121,7 +121,7 @@ Cada faixa (Trabalhando, Verificações, Revisão, Aguardando você, Esperando n
 
 Ajustes → Aparência → **Tema** no seu iPhone ou iPad é só dele.
 Escolha **Dispositivo**, **Escuro**, **Claro** ou um dos treze temas do seu computador com o nome que o autor deu, como **Dracula** ou **Catppuccin Latte**.
-A escolha muda as cores do app inteiro na hora, cartões incluídos, e continua depois que o Infinitary fecha.
+A escolha muda as cores do app inteiro na hora, cartões incluídos, e continua depois que o HeyGM fecha.
 Seu computador e seus outros dispositivos mantêm o próprio tema.
 Os temas que você fez com seu imediato no computador aparecem em **Seus**, e mudam ali quando você os muda no computador.
 Com vários computadores, **Seus** mostra os temas de cada um, e o que você escolheu continua escolhido quando você troca de computador.
@@ -135,10 +135,10 @@ Começa com a escolha do seu computador.
 
 ## Ler um cartão em um iPhone dobrável aberto {#read-a-card-on-an-open-foldable-iphone}
 
-Com **Dividir na dobra** ativado em Ajustes → Aparência, o Infinitary recolhe o painel lateral enquanto você lê um cartão, deixando mais espaço para o cartão.
+Com **Dividir na dobra** ativado em Ajustes → Aparência, o HeyGM recolhe o painel lateral enquanto você lê um cartão, deixando mais espaço para o cartão.
 Use **Mostrar painéis**, ao lado de Ajustes, para trazer de volta Tarefas, Atividade e seus painéis, ou **Recolher painéis** para voltar ao cartão.
 Os painéis que você mostra continuam abertos quando chegam novos cartões.
-Se o painel fosse se recolher sozinho enquanto você digita, o Infinitary espera o teclado fechar.
+Se o painel fosse se recolher sozinho enquanto você digita, o HeyGM espera o teclado fechar.
 Quando nenhum cartão está aberto, o painel aparece.
 Toque no cartão para esconder a última resposta, ou toque na caixa de mensagem para vê-la de novo.
 **Maximizar o cartão**, no canto do cartão, também esconde a caixa de mensagem.
@@ -151,7 +151,7 @@ Ela também volta quando a janela fica larga o suficiente.
 
 A caixa de mensagem fica no pé de **Início**.
 Digite, ou use o ditado do próprio teclado, e anexe fotos da sua biblioteca.
-Uma mensagem leva fotos de até 25 MB no total; de um computador com uma versão mais antiga do Infinitary, leva quatro.
+Uma mensagem leva fotos de até 25 MB no total; de um computador com uma versão mais antiga do HeyGM, leva quatro.
 No registro de uma tarefa, a caixa no pé da aba **Tripulante** também leva fotos e as envia mesmo sem nada digitado.
 Toque em uma foto que espera o envio para vê-la em tela cheia e passar pelas outras ali.
 **Remover da mensagem**, ou o X no canto da foto, tira uma foto.
@@ -162,10 +162,10 @@ Pressione o ícone de telefone ao lado da caixa de mensagem vazia para ligar par
 O som passa pelo seu computador, e **Silenciar** e **Encerrar ligação** ficam ao alcance em todas as abas.
 Sair do app, ou mostrar outro computador, encerra a ligação.
 
-## Infinitary na sua tela de início {#infinitary-on-your-home-screen}
+## HeyGM na sua tela de início {#heygm-on-your-home-screen}
 
-Adicione o widget do Infinitary para ver o que aguarda você sem abrir o app.
-Toque e segure um espaço vazio da tela de início, toque em **Editar** e depois em **Adicionar widget**, e escolha **Infinitary** no tamanho pequeno, médio ou grande.
+Adicione o widget do HeyGM para ver o que aguarda você sem abrir o app.
+Toque e segure um espaço vazio da tela de início, toque em **Editar** e depois em **Adicionar widget**, e escolha **HeyGM** no tamanho pequeno, médio ou grande.
 
 - O widget conta as tarefas que aguardam você e as tarefas em andamento no computador que seu celular mostra, em todos os projetos dele, e nomeia os cartões em espera mais recentes e as tarefas em andamento.
 - Toque em um cartão para abri-lo em **Início**, ou em uma tarefa em andamento para abrir o registro dela em **Tarefas**.
@@ -173,21 +173,21 @@ Toque e segure um espaço vazio da tela de início, toque em **Editar** e depois
 - O widget grande tem a caixa de mensagem: toque nela para abrir **Início** pronto para digitar.
 - Sem nenhum cartão aguardando, o widget mostra seu imediato.
 
-O widget mostra o que o Infinitary viu por último, com o horário em que viu, no tema próprio do seu celular.
-Ele se atualiza enquanto o Infinitary está aberto no seu celular; enquanto o Infinitary está fechado, ele se atualiza sempre que o seu computador envia a notificação de um cartão ou remove uma.
+O widget mostra o que o HeyGM viu por último, com o horário em que viu, no tema próprio do seu celular.
+Ele se atualiza enquanto o HeyGM está aberto no seu celular; enquanto o HeyGM está fechado, ele se atualiza sempre que o seu computador envia a notificação de um cartão ou remove uma.
 Os nomes de cartões e tarefas aparecem enquanto seu celular está desbloqueado.
-Quando você sai do computador mostrado ou o esquece, o widget se esvazia e pede que você abra o Infinitary.
+Quando você sai do computador mostrado ou o esquece, o widget se esvazia e pede que você abra o HeyGM.
 
 ## Atalhos e Siri {#shortcuts-and-siri}
 
-O Infinitary adiciona três ações ao app Atalhos, que você também pode executar pela Siri ou pelo Spotlight.
+O HeyGM adiciona três ações ao app Atalhos, que você também pode executar pela Siri ou pelo Spotlight.
 
-- **Escrever ao seu imediato** envia uma mensagem ao imediato do computador que seu celular mostra, sem abrir o Infinitary.
+- **Escrever ao seu imediato** envia uma mensagem ao imediato do computador que seu celular mostra, sem abrir o HeyGM.
   Ela só diz que enviou quando seu computador já tem a mensagem; se seu computador continuar fora de alcance por 15 segundos, ela diz que nada foi enviado e não tenta de novo.
 - **Ver o que está aguardando** diz quantas tarefas aguardam você e quantas estão em andamento, nomeia os cartões em espera e mostra o widget médio.
-  Se seu computador estiver fora de alcance, ela responde com o que o Infinitary viu por último, e quando.
+  Se seu computador estiver fora de alcance, ela responde com o que o HeyGM viu por último, e quando.
   Em um atalho, ela passa as contagens e os cartões em espera para a próxima ação.
-- **Abrir um cartão aguardando** abre o Infinitary no primeiro cartão em espera, ou em um que você escolher.
+- **Abrir um cartão aguardando** abre o HeyGM no primeiro cartão em espera, ou em um que você escolher.
 
 Quando seu celular está bloqueado, cada ação pede primeiro o Face ID ou seu código.
 Nenhuma ação responde a um cartão ou muda seu trabalho.
@@ -196,33 +196,33 @@ Nenhuma ação responde a um cartão ou muda seu trabalho.
 
 Os Ajustes do celular têm dois lados, escolhidos no topo.
 **Imediato** reúne os ajustes do seu computador: a linha dele, depois **Projetos**, **Inteligência**, **Manuais**, **Uso**, **Automação** e **Integrações**, com as mesmas palavras do seu computador.
-A página do seu computador também diz o que este celular pode fazer lá, mostra o Infinitary naquele computador e traz **Tailscale neste app**.
+A página do seu computador também diz o que este celular pode fazer lá, mostra o HeyGM naquele computador e traz **Tailscale neste app**.
 **Este celular** (**Este iPad** em um iPad) reúne os do próprio aparelho: **Notificações**, **Aparência**, **Aprovações de Segredos** e **Sobre**, com a versão do app e nossa política de privacidade.
 Depois que seu telefone entra em um computador, as palavras do próprio telefone chamam esse computador pelo nome, como em "Studio Mac mini está fora de alcance", em vez de dizer "seu computador".
 Quando seu computador tem uma atualização pronta, o celular pode iniciá-la, depois de perguntar a você primeiro.
-Veja [Atualizar e remover o Infinitary](/pt-br/update-and-remove/#your-other-computers-and-your-phone).
+Veja [Atualizar e remover o HeyGM](/pt-br/update-and-remove/#your-other-computers-and-your-phone).
 
 ## Quando seu computador está fora de alcance {#when-your-computer-is-out-of-reach}
 
-O celular precisa do seu computador acordado, com o Infinitary aberto.
-Se não conseguir alcançá-lo, ele diz “Seu computador está fora de alcance. Verifique se o Infinitary está aberto e se os dois dispositivos estão na mesma rede.”
+O celular precisa do seu computador acordado, com o HeyGM aberto.
+Se não conseguir alcançá-lo, ele diz “Seu computador está fora de alcance. Verifique se o HeyGM está aberto e se os dois dispositivos estão na mesma rede.”
 
 Se o seu computador agora responde em outro endereço, por exemplo depois que seu imediato se mudou, abra os Ajustes do celular, toque no nome do seu computador e use **Alcançar em outro endereço**: digite o endereço e toque em **Tentar**.
 O celular guarda o endereço só se o seu computador responder lá com a própria chave, e então se conecta lá.
 Antes que seu imediato se mude para outro computador, seu celular também verifica se consegue alcançar esse computador, como seus outros dispositivos.
 
-Com as notificações ativadas, seu celular mostra uma notificação para cada novo cartão, mesmo com o Infinitary fechado nele.
-As notificações são criptografadas de ponta a ponta, então só o seu celular consegue lê-las: a Infinitary Labs e a Apple podem ver que uma chegou, mas nunca o que ela diz.
+Com as notificações ativadas, seu celular mostra uma notificação para cada novo cartão, mesmo com o HeyGM fechado nele.
+As notificações são criptografadas de ponta a ponta, então só o seu celular consegue lê-las: a HeyGM contributors e a Apple podem ver que uma chegou, mas nunca o que ela diz.
 Seu celular segue só o próprio ajuste de notificação: **Avisar quando meu imediato precisar de mim** nos ajustes do seu computador vale só para seus computadores.
 Enquanto você está em um computador que mostra seu imediato, seu celular fica em silêncio; os cartões que chegaram nesse meio-tempo chegam a ele assim que você sai, depois de cinco minutos sem teclado ou mouse ou assim que a tela bloqueia, e um cartão que você já viu lá nunca chega.
 Com mais de um computador mantido, cada um envia as próprias notificações, e a notificação diz o nome do computador de onde veio; tocar nela mostra esse computador e abre o cartão.
-Cada computador continua enviando as notificações enquanto você mostra outro: seu celular deixa para ele um bilhete lacrado pelo retransmissor do Infinitary sempre que a permissão de notificações dele é renovada, e só esse computador consegue ler.
+Cada computador continua enviando as notificações enquanto você mostra outro: seu celular deixa para ele um bilhete lacrado pelo retransmissor do HeyGM sempre que a permissão de notificações dele é renovada, e só esse computador consegue ler.
 
 ## Tailscale neste app {#tailscale-in-this-app}
 
-Se o seu iPhone ou iPad já usa outro app de VPN, o iOS permite apenas um app de VPN ativo por vez. Abra Ajustes no Infinitary, toque no nome do seu computador e ative **Tailscale neste app** (desativado por padrão) para entrar na sua rede Tailscale diretamente dentro do Infinitary, sem instalar o app do Tailscale e sem ocupar o espaço de VPN do iOS. Se a primeira entrada por link falhar antes de o computador responder e o link trouxer um endereço Tailscale com o Tailscale desativado, o erro oferece **Ativar Tailscale neste app** para entrar na conta e tentar o link novamente assim que o Tailscale estiver em execução.
+Se o seu iPhone ou iPad já usa outro app de VPN, o iOS permite apenas um app de VPN ativo por vez. Abra Ajustes no HeyGM, toque no nome do seu computador e ative **Tailscale neste app** (desativado por padrão) para entrar na sua rede Tailscale diretamente dentro do HeyGM, sem instalar o app do Tailscale e sem ocupar o espaço de VPN do iOS. Se a primeira entrada por link falhar antes de o computador responder e o link trouxer um endereço Tailscale com o Tailscale desativado, o erro oferece **Ativar Tailscale neste app** para entrar na conta e tentar o link novamente assim que o Tailscale estiver em execução.
 
-Faça login na página do Tailscale na folha do navegador integrado; é necessária uma conta gratuita do Tailscale, e o Infinitary entra como `infinitary-` mais o nome do dispositivo com o envio de logs do Tailscale desativado; o servidor de coordenação do Tailscale ainda sabe os nomes dos dispositivos, endereços e quando estão online. O Infinitary tenta primeiro os endereços diretos salvos do seu computador e inicia o endereço Tailscale 1,5 segundo depois na mesma rodada para que a primeira conexão aberta vença, voltando ao direto primeiro na próxima reconexão. Atalhos, vários computadores e entrada por link funcionam por ele; **Assumir** continua direto. Quando conectado assim, a linha de alcance mostra **Ao vivo pelo Tailscale**, e uma chave expirada mostra **Entrar novamente**.
+Faça login na página do Tailscale na folha do navegador integrado; é necessária uma conta gratuita do Tailscale, e o HeyGM entra como `heygm-` mais o nome do dispositivo com o envio de logs do Tailscale desativado; o servidor de coordenação do Tailscale ainda sabe os nomes dos dispositivos, endereços e quando estão online. O HeyGM tenta primeiro os endereços diretos salvos do seu computador e inicia o endereço Tailscale 1,5 segundo depois na mesma rodada para que a primeira conexão aberta vença, voltando ao direto primeiro na próxima reconexão. Atalhos, vários computadores e entrada por link funcionam por ele; **Assumir** continua direto. Quando conectado assim, a linha de alcance mostra **Ao vivo pelo Tailscale**, e uma chave expirada mostra **Entrar novamente**.
 ## Sair ou remover {#leave-or-remove}
 
 Para parar de mostrar seu computador, abra Ajustes no celular, toque no nome do seu computador e escolha **Sair de** seguido do nome do seu computador.

@@ -68,7 +68,7 @@ import { filledSections } from "./storySections";
 const HEAD = "5b69b7e32257d7e49adb27d02ea21019ca45d3f4";
 const EARLIER = "9c551a6d0b2f4e1a8c3d5b7e9f1a2c4e6b8d0f13";
 const RUN = 42_556_230_196;
-const PAGE = `https://github.com/infinitary-labs/infinitary/actions/runs/${RUN}`;
+const PAGE = `https://github.com/tedsimonian/heygm/actions/runs/${RUN}`;
 
 /** The strip's text as a window in `language` draws it. */
 const drawn = (language: string, html: string) =>
@@ -131,7 +131,7 @@ describe("a merge card's requested runs (INF-3220)", () => {
           nextAt: queuedAt + 24 * 60 * 60_000,
           reading: {
             head: EARLIER,
-            url: "https://github.com/infinitary-labs/infinitary/actions/runs/42550288172",
+            url: "https://github.com/tedsimonian/heygm/actions/runs/42550288172",
             state: "running",
             since: queuedAt - 30 * 60_000,
             at: queuedAt - 60_000,
@@ -1188,7 +1188,7 @@ describe("a merge card's section state", () => {
 
 // INF-8221's approved plan, the project-file-rules part: the merge card's
 // host strip says what merging does to the repository's own rules, one
-// sentence each, from the paths the change touches under `.infinitary/`.
+// sentence each, from the paths the change touches under `.heygm/`.
 describe("a merge card's project files line", () => {
   const now = Date.parse("2026-12-01T20:00:00Z");
   const strip = (
@@ -1255,17 +1255,17 @@ describe("a merge card's project files line", () => {
   it("names each rule by its name, the settings and any other file the change reaches", () => {
     expect(
       strip([
-        { path: ".infinitary/rules/outside-intake.md", change: "edit" },
-        { path: ".infinitary/rules/triage.json", change: "add" },
-        { path: ".infinitary/rules/triage.md", change: "add" },
-        { path: ".infinitary/settings.json", change: "edit" },
-        { path: ".infinitary/notes.txt", change: "add" },
+        { path: ".heygm/rules/outside-intake.md", change: "edit" },
+        { path: ".heygm/rules/triage.json", change: "add" },
+        { path: ".heygm/rules/triage.md", change: "add" },
+        { path: ".heygm/settings.json", change: "edit" },
+        { path: ".heygm/notes.txt", change: "add" },
       ]),
     ).toEqual([
       "Merging changes the Outside intake rule's prompt.",
       "Merging adds the triage rule, turned off.",
       "Merging changes the project's settings file.",
-      "Merging changes .infinitary/notes.txt, which the app does not read.",
+      "Merging changes .heygm/notes.txt, which the app does not read.",
     ]);
   });
 
@@ -1274,11 +1274,11 @@ describe("a merge card's project files line", () => {
   it("says a runbook the change adds arrives off, and names the parts of one it changes", () => {
     expect(
       strip([
-        { path: ".infinitary/runbooks/deploys/crew.md", change: "add" },
-        { path: ".infinitary/runbooks/deploys/runbook.json", change: "add" },
-        { path: ".infinitary/runbooks/old/runbook.json", change: "remove" },
-        { path: ".infinitary/runbooks/release/crew.md", change: "edit" },
-        { path: ".infinitary/runbooks/release/firstmate.md", change: "edit" },
+        { path: ".heygm/runbooks/deploys/crew.md", change: "add" },
+        { path: ".heygm/runbooks/deploys/runbook.json", change: "add" },
+        { path: ".heygm/runbooks/old/runbook.json", change: "remove" },
+        { path: ".heygm/runbooks/release/crew.md", change: "edit" },
+        { path: ".heygm/runbooks/release/firstmate.md", change: "edit" },
       ]),
     ).toEqual([
       "Merging adds the deploys runbook to Harbour; it arrives off.",
@@ -1292,10 +1292,10 @@ describe("a merge card's project files line", () => {
   it("says a panel the change adds arrives off, and that one asking for more waits for Allow", () => {
     expect(
       strip([
-        { path: ".infinitary/panels/deploys/manifest.json", change: "add" },
-        { path: ".infinitary/panels/deploys/panel.tsx", change: "add" },
-        { path: ".infinitary/panels/old/manifest.json", change: "remove" },
-        { path: ".infinitary/panels/status/panel.tsx", change: "edit" },
+        { path: ".heygm/panels/deploys/manifest.json", change: "add" },
+        { path: ".heygm/panels/deploys/panel.tsx", change: "add" },
+        { path: ".heygm/panels/old/manifest.json", change: "remove" },
+        { path: ".heygm/panels/status/panel.tsx", change: "edit" },
       ]),
     ).toEqual([
       "Merging adds the deploys panel to Harbour; it arrives off.",
@@ -1308,7 +1308,7 @@ describe("a merge card's project files line", () => {
   // merging does to each setting the repository's settings file sets.
   it("names what merging does to each setting the settings file sets", () => {
     expect(
-      strip([{ path: ".infinitary/settings.json", change: "edit" }], HEAD, [
+      strip([{ path: ".heygm/settings.json", change: "edit" }], HEAD, [
         { key: "rigor", change: "set", to: "reviewed" },
         { key: "requireChecks", change: "set", to: false },
         { key: "scope", change: "remove" },
@@ -1323,7 +1323,7 @@ describe("a merge card's project files line", () => {
   it("shows no line for a change outside the folder, or one read at another version", () => {
     expect(strip([])).toBeUndefined();
     expect(
-      strip([{ path: ".infinitary/rules/outside-intake.md", change: "edit" }], EARLIER),
+      strip([{ path: ".heygm/rules/outside-intake.md", change: "edit" }], EARLIER),
     ).toBeUndefined();
   });
 });

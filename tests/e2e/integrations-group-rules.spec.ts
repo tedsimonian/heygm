@@ -29,7 +29,7 @@ import { pressKey, runFromSearch } from "./windowKeys";
  *   program on this computer over stdio, with a changes file this test
  *   rewrites before asking the app to check the server again.
  * - Completion signal: the rule buttons' drawn state in Settings and
- *   `window.infinitary.tasks.board()`'s Activity operations.
+ *   `window.heygm.tasks.board()`'s Activity operations.
  * - Platform prerequisites: Node running the stand-in from its TypeScript
  *   source; nothing leaves this computer.
  * - Shared resources: none; the app, its folder and the server are this
@@ -48,18 +48,18 @@ test.afterEach(async () => {
 
 test("a group's one press sets its actions, a later action press reads Mixed, and an added tool follows its group", async () => {
   test.setTimeout(240_000);
-  const changes = join(scratchDir("infinitary-group-rules-"), "changes.json");
+  const changes = join(scratchDir("heygm-group-rules-"), "changes.json");
   writeFileSync(changes, "{}");
   const relist = async (id: string, next: StandInChanges) => {
     writeFileSync(changes, JSON.stringify(next));
-    await page.evaluate((one) => window.infinitary.integrations.check(one), id);
+    await page.evaluate((one) => window.heygm.integrations.check(one), id);
   };
   launched = await launchApp({});
   const { app, page } = launched;
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   if (evidence) await resizeWindow(app, page, { width: 1280, height: 900 });
   const { id } = await page.evaluate(
-    (runs) => window.infinitary.integrations.addMcp({ name: "Tracker", runs }),
+    (runs) => window.heygm.integrations.addMcp({ name: "Tracker", runs }),
     `'${process.execPath}' '${STAND_IN}' '${changes}'`,
   );
   await runFromSearch(app, page, "settings.integrations");
@@ -91,7 +91,7 @@ test("a group's one press sets its actions, a later action press reads Mixed, an
       was: "ask",
       rule: "allow",
     });
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.heygm.tasks.board());
     return board.tasks.filter((task) => task.kind === "operation" && task.title === line);
   };
 

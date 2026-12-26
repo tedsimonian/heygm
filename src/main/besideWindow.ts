@@ -786,7 +786,7 @@ export class BesideWindow {
   /**
    * One step of Join by its address (docs/run.md, "Joining another
    * computer"): the command's first mate keeps this computer's SSH trust
-   * and Infinitary's own key, so it signs in there and answers this
+   * and HeyGM's own key, so it signs in there and answers this
    * program, never the window's page. One from before the request answers
    * as a step that could not ask.
    */

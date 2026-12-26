@@ -73,7 +73,7 @@ describe("askReviewerChoice", () => {
       title: "Fix the merge card's checks strip",
       goal: "The checks strip shows the newest run.",
       delivers: "change",
-      project: "infinitary",
+      project: "heygm",
       model: "Opus 5.5",
       rigor: "Default",
     },

@@ -145,7 +145,7 @@ export class SecretEnrollments {
   }
 
   /**
-   * A code card an earlier run of Infinitary left on the stack: the asking
+   * A code card an earlier run of HeyGM left on the stack: the asking
    * and the passes behind it ended with that run, so its Confirm and allow
    * would save nothing. It comes down as Secrets starts, and turning the
    * switch on again asks the device to offer its key anew.

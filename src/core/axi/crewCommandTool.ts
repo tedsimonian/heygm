@@ -66,12 +66,12 @@ const SANDBOXED =
   "A Claude Code policy on this computer requires every command to run in its sandbox";
 
 // i18n-exempt: served to a crewmate's model in English
-export const CREW_COMMAND_LINE = `${SANDBOXED}, which cannot reach Infinitary: run each line of the app's commands your instructions list through ${CREW_COMMAND_TOOL}, never your shell; it takes the same lines.`;
+export const CREW_COMMAND_LINE = `${SANDBOXED}, which cannot reach HeyGM: run each line of the app's commands your instructions list through ${CREW_COMMAND_TOOL}, never your shell; it takes the same lines.`;
 
 /** The launcher's own bound on one request (`--max-time 120`). */
 const REQUEST_MS = 120_000;
 
-/** The typed tool behind `infinitary-task-axi program`, a start or a change to a program. */
+/** The typed tool behind `heygm-task-axi program`, a start or a change to a program. */
 const START_PROGRAM: BridgedAppToolName = "start_program";
 
 /**
@@ -82,7 +82,7 @@ const START_PROGRAM: BridgedAppToolName = "start_program";
  */
 function programOutsideSandbox(words: AppToolWordsMode): string {
   // i18n-exempt: served to a crewmate's model in English
-  return `${SANDBOXED}, and Infinitary runs a program's script outside it, so ${appTool(START_PROGRAM, words)} takes nothing here: do its parts in turn yourself.`;
+  return `${SANDBOXED}, and HeyGM runs a program's script outside it, so ${appTool(START_PROGRAM, words)} takes nothing here: do its parts in turn yourself.`;
 }
 
 /** The load command's run and the requests only its wrapper makes about the run's process group. */
@@ -130,11 +130,11 @@ function outsideSandbox(words: readonly string[]): string | undefined {
   const flags = words.includes("--") ? words.slice(0, words.indexOf("--")) : words;
   // i18n-exempt: served to a crewmate's model in English
   if (command === STOPS_COMMAND)
-    return `${SANDBOXED}, and a stop is a command Infinitary would run outside it, so ${STOPS_COMMAND} takes nothing here.`;
+    return `${SANDBOXED}, and a stop is a command HeyGM would run outside it, so ${STOPS_COMMAND} takes nothing here.`;
   if (startsProgram(words)) return programOutsideSandbox("commands");
   // i18n-exempt: served to a crewmate's model in English
   if (command === LOAD_COMMAND && verb !== undefined && LOAD_WRAPPER_VERBS.has(verb))
-    return `${SANDBOXED}, which keeps the ${LOAD_COMMAND} run wrapper from reaching Infinitary, and ${LOAD_COMMAND} ${verb} ${verb === "run" ? "is that wrapper, while this tool starts no program" : "is its own request about its program's process group"}, so nothing was sent: run the program in your shell without the wrapper.`;
+    return `${SANDBOXED}, which keeps the ${LOAD_COMMAND} run wrapper from reaching HeyGM, and ${LOAD_COMMAND} ${verb} ${verb === "run" ? "is that wrapper, while this tool starts no program" : "is its own request about its program's process group"}, so nothing was sent: run the program in your shell without the wrapper.`;
   // i18n-exempt: served to a crewmate's model in English
   if (command === SECRETS_COMMAND && verb === "inject")
     return `${SANDBOXED}, and ${SECRETS_COMMAND} inject would start its program outside it, so nothing was asked.`;
@@ -145,11 +145,11 @@ function outsideSandbox(words: readonly string[]): string | undefined {
     !bringRunsNothing(words.slice(2))
   )
     // i18n-exempt: served to a crewmate's model in English
-    return `${SANDBOXED}, and Infinitary would start a source's run outside it, so ${SECRETS_COMMAND} bring takes only a --from whose source is {"file":"<absolute path>"} or {"page":"<ref>"} here, and nothing was asked.`;
+    return `${SANDBOXED}, and HeyGM would start a source's run outside it, so ${SECRETS_COMMAND} bring takes only a --from whose source is {"file":"<absolute path>"} or {"page":"<ref>"} here, and nothing was asked.`;
   // The command parser takes `--start` and `--start=<command>` alike; `-start` is not one of its flags.
   if (command === BROWSER_COMMAND && flags.some((word) => /^--start(?:=|$)/.test(word)))
     // i18n-exempt: served to a crewmate's model in English
-    return `${SANDBOXED}, and Infinitary would run a page's --start command outside it, so nothing opened: open the page without --start.`;
+    return `${SANDBOXED}, and HeyGM would run a page's --start command outside it, so nothing opened: open the page without --start.`;
   return undefined;
 }
 
@@ -196,13 +196,13 @@ function ofTheLine(refused: string, commands: readonly PlainCommand[]): string {
   return commands.length > 1 ? `${refused} Nothing on this line ran.` : refused;
 }
 
-/** Whether a command is `infinitary-task-axi program`, read by the name the channel runs it under. */
+/** Whether a command is `heygm-task-axi program`, read by the name the channel runs it under. */
 function startsProgram(words: readonly string[]): boolean {
   return ownTaskCommand(words[0] ?? "") === TASK_AXI_COMMAND && words[1] === "program";
 }
 
 /**
- * A line holding `infinitary-task-axi program`, as the channel's tool answers
+ * A line holding `heygm-task-axi program`, as the channel's tool answers
  * it: its first refusal of an app command, when that comes before any other
  * program on the line. Undefined otherwise, for the tool it guards to answer:
  * a line with no program, a line that is no plain command, and one whose first
@@ -237,7 +237,7 @@ async function keyHeader(file: string): Promise<[string, string]> {
 }
 
 /**
- * One command, sent as the launcher sends it (resources/axi-bin/infinitary-axi):
+ * One command, sent as the launcher sends it (resources/axi-bin/heygm-axi):
  * each word its own form field in order, the working copy as its folder, and
  * no shell's limit, as Claude's shell has none.
  */
@@ -255,7 +255,7 @@ async function send(
     return {
       exitCode: 1,
       // i18n-exempt: the launcher's own words, served to a model
-      stdout: `error: this shell has no channel to an Infinitary task, so ${tool} cannot reach its task\ncode: NO_CHANNEL\nhelp[1]: Run ${tool} in the shell of a task that has it, while Infinitary is open\n`,
+      stdout: `error: this shell has no channel to an HeyGM task, so ${tool} cannot reach its task\ncode: NO_CHANNEL\nhelp[1]: Run ${tool} in the shell of a task that has it, while HeyGM is open\n`,
     };
   const [header, key] = keyed;
   try {
@@ -300,7 +300,7 @@ async function send(
     // i18n-exempt: the launcher's own words for a channel it could not reach, served to a model
     return {
       exitCode: 1,
-      stdout: `error: ${tool} could not reach Infinitary: ${reason}\ncode: NO_CHANNEL\n`,
+      stdout: `error: ${tool} could not reach HeyGM: ${reason}\ncode: NO_CHANNEL\n`,
     };
   }
 }
@@ -350,7 +350,7 @@ function commandTool(carrier: Carrier, where: string, files: string): BoundTool 
     // i18n-exempt: the client's label for its own transcript, never shown in the app
     label: "App command",
     // i18n-exempt: served to a crewmate's model in English
-    description: `Run the app's commands your instructions list, infinitary-<tool>-axi lines: one, or several joined by ; or &&.${where} It is no shell: it runs no other program and has no pipes, redirections or variables. Put text in single quotes, and text that holds them in "$(cat <<'EOF' ... EOF)". ${files}`,
+    description: `Run the app's commands your instructions list, heygm-<tool>-axi lines: one, or several joined by ; or &&.${where} It is no shell: it runs no other program and has no pipes, redirections or variables. Put text in single quotes, and text that holds them in "$(cat <<'EOF' ... EOF)". ${files}`,
     parameters: Type.Object({ command: Type.String() }),
     run: ({ command }, signal) => runLine(carrier, command, signal),
   }) as unknown as BoundTool;
@@ -365,7 +365,7 @@ export function crewCommandTool(shell: TaskShell, cwd: string): BoundTool {
       elsewhere: IN_YOUR_SHELL,
     },
     // i18n-exempt: served to a crewmate's model in English
-    ` ${SANDBOXED}, which cannot reach Infinitary, so run them here and never in your shell.`,
+    ` ${SANDBOXED}, which cannot reach HeyGM, so run them here and never in your shell.`,
     // i18n-exempt: served to a crewmate's model in English
     "A relative file path is read from your working copy.",
   );
@@ -398,7 +398,7 @@ export type HeldCommands = {
  */
 // i18n-exempt: served to a crewmate's model in English
 export const READER_RECORD_REFUSAL =
-  "An unsafe data reader cannot read the task record or the captain's conversation with the first mate, since words anyone can write reach it. Ask the first mate with infinitary-task-axi report --needs-firstmate for each fact you need; your own report, progress and followup still pass.";
+  "An unsafe data reader cannot read the task record or the captain's conversation with the first mate, since words anyone can write reach it. Ask the first mate with heygm-task-axi report --needs-firstmate for each fact you need; your own report, progress and followup still pass.";
 
 /** The reads an unsafe data reader's command tool refuses, by tool. */
 export const READER_RECORD_REFUSALS: Readonly<Record<string, string>> = {

@@ -24,7 +24,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
     A session waits for an occupied slot before attaching; the idle renewal defers immediately while any client or the slot is active, without a renewal queue or thirty-second wait.
     A model list read never waits: it defers only while the slot is active, runs beside sessions as one more client, and a login or logout ends it and waits for its client to exit before rewriting the store.
     User-initiated login and logout still serialize through the slot, with the seat detached by their existing owner.
-    Infinitary owns its sessions, so this is a registry, never a process scan.
+    HeyGM owns its sessions, so this is a registry, never a process scan.
   - **Not knowing is its own state, and so is recovering.**
     `quotaProviderViewSchema` carries `ok | auth_required | rate_limited | unavailable | not_measured` plus a sanitized `reason` code and `measuredAt`.
     `renewal_succeeded` on an `ok` row is the ONE positive trace a renewal leaves - without it an `ok` after a failure is indistinguishable from plain network recovery, so a snapshot could only ever prove recovery had NOT worked; never record it on an ordinary reading that needed no renewal.
@@ -34,25 +34,25 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
     `mergeStaleProviders` keeps last-known-good with its age through everything else, dropping windows whose own reset has passed.
     A no-window fallback is never a success and unknown is never zero.
   - **The credential-and-request layer has real coverage.**
-    `tests/e2e/quota-live-sensor.spec.ts` is an e2e that does NOT use the fixture seam: it runs the real `createQuotaFetcher` against a local stub of the vendor endpoint (`INFINITARY_CLAUDE_USAGE_URL`, `INFINITARY_GROK_USAGE_URL`, `INFINITARY_GROK_KEY_URL`, `INFINITARY_KIMI_USAGE_URL`, dev/e2e-gated exactly like `INFINITARY_QUOTA_FIXTURE_DIR`).
-    `tests/e2e/opencode-go.spec.ts` does the same for OpenCode Go's reading through `INFINITARY_OPENCODE_GO_USAGE_URL`.
+    `tests/e2e/quota-live-sensor.spec.ts` is an e2e that does NOT use the fixture seam: it runs the real `createQuotaFetcher` against a local stub of the vendor endpoint (`HEYGM_CLAUDE_USAGE_URL`, `HEYGM_GROK_USAGE_URL`, `HEYGM_GROK_KEY_URL`, `HEYGM_KIMI_USAGE_URL`, dev/e2e-gated exactly like `HEYGM_QUOTA_FIXTURE_DIR`).
+    `tests/e2e/opencode-go.spec.ts` does the same for OpenCode Go's reading through `HEYGM_OPENCODE_GO_USAGE_URL`.
     Two provider defects reached the captain twice because that layer had none.
     Codex's reading (`providers/codex.ts`,
     `chatgpt.com/backend-api/wham/usage`) has no override:
     a test run's network fence (`tests/helpers/networkFence.cjs`) keeps a seeded Codex sign-in from reaching ChatGPT.
-    Grok is METERED since the 2026-09-05 dogfood fix: `providers/grok.ts` reads the consumer credits meter (`grok.com/grok_api_v2.GrokBuildBilling/GetGrokCreditsConfig`, an UNDOCUMENTED gRPC-web endpoint that can change without notice) with the account's own Pi OAuth token and no browser headers: the meter answers with the bearer, the gRPC-web content type and marker alone, so Infinitary sends nothing that claims to be a browser or another client.
+    Grok is METERED since the 2026-09-05 dogfood fix: `providers/grok.ts` reads the consumer credits meter (`grok.com/grok_api_v2.GrokBuildBilling/GetGrokCreditsConfig`, an UNDOCUMENTED gRPC-web endpoint that can change without notice) with the account's own Pi OAuth token and no browser headers: the meter answers with the bearer, the gRPC-web content type and marker alone, so HeyGM sends nothing that claims to be a browser or another client.
     `src/core/quota/grpcWeb.ts` is the schema-less reader (framing, trailers, a bounded protobuf field scanner); the field map in grok.ts is reverse-engineered and confirmed against a live capture (`providers/grok.test.ts` carries the bytes).
     A body the reader does not recognize is `schema_unrecognized`, never a window.
     A meter refusal (401/403, gRPC 16/7) is NOT a sign-in verdict on its own - whether a Pi-minted xAI token reaches the consumer meter was never established on the captain's account - so the sign-in is probed once (`/v1/models`): alive means the honest disclosed line with `meter_*` as the reason, and only the vendor's own 401 is `auth_required`.
-    `INFINITARY_GROK_USAGE_URL` is the dev/e2e endpoint override, gated like `INFINITARY_CLAUDE_USAGE_URL`, and `tests/e2e/launch.ts` points it at a port nothing listens on.
-    An API key's allowance comes from its own read instead (`api.x.ai/v1/api-key`), whose dev/e2e override is `INFINITARY_GROK_KEY_URL`; `tests/e2e/launch.ts` points it at a local port nothing listens on, so no journey sends a seeded key to xAI.
+    `HEYGM_GROK_USAGE_URL` is the dev/e2e endpoint override, gated like `HEYGM_CLAUDE_USAGE_URL`, and `tests/e2e/launch.ts` points it at a port nothing listens on.
+    An API key's allowance comes from its own read instead (`api.x.ai/v1/api-key`), whose dev/e2e override is `HEYGM_GROK_KEY_URL`; `tests/e2e/launch.ts` points it at a local port nothing listens on, so no journey sends a seeded key to xAI.
     Kimi Code is METERED (INF-560): `providers/kimi.ts` reads `api.kimi.com/coding/v1/usages`, an UNDOCUMENTED endpoint that answers either ratio pools under `usages` or the older `usage`/`limits` counts, with the bearer Pi derives from the device-code sign-in or the pasted Kimi Code key and nothing else.
     Its five-hour, weekly and monthly pools are the session, weekly and monthly windows, and the membership level names the plan.
-    A shape it does not know is `schema_unrecognized`, an answer with no pool is `KIMI_NO_WINDOW_DETAIL`, and only the vendor's 401 is `auth_required`; `INFINITARY_KIMI_USAGE_URL` is its dev/e2e override, and `tests/e2e/launch.ts` points it at a port nothing listens on.
+    A shape it does not know is `schema_unrecognized`, an answer with no pool is `KIMI_NO_WINDOW_DETAIL`, and only the vendor's 401 is `auth_required`; `HEYGM_KIMI_USAGE_URL` is its dev/e2e override, and `tests/e2e/launch.ts` points it at a port nothing listens on.
   - **OpenCode Go** is METERED (INF-6873): `providers/opencodeGo.ts` reads `opencode.ai/inference/go/v1/usage`, which OpenCode documents (opencode.ai/docs/go, "Usage"), with the account's own pasted key as the bearer and nothing else.
     Its `rolling` (5-hour), `weekly` and `monthly` meters are the session, weekly and monthly windows; `percent` is the share used, and a meter whose `status` is `rate-limited` is spent whatever its percent says.
     Only a 401 is `auth_required`; OpenCode's 403 `EntitlementError` (a valid key with no Go plan) is `no_entitlement` with a disclosed line, any other refusal is a failed read, and a shape it does not know is `schema_unrecognized`.
-    OpenCode names no typed cut-off, so none is recorded; `INFINITARY_OPENCODE_GO_USAGE_URL` is its dev/e2e override, and `tests/e2e/launch.ts` points it at a port nothing listens on.
+    OpenCode names no typed cut-off, so none is recorded; `HEYGM_OPENCODE_GO_USAGE_URL` is its dev/e2e override, and `tests/e2e/launch.ts` points it at a port nothing listens on.
   - **Copilot** is METERED: `providers/copilot.ts` reads GitHub's `copilot_internal/user` (on `api.github.com`, or `api.<domain>` for GitHub Enterprise), an UNDOCUMENTED endpoint VS Code's Copilot reads, with the bearer and an Accept header only.
     Pi's request auth for Copilot is a short-lived Copilot token that GitHub's API does not take, so the meter reads with the GitHub sign-in Pi minted it from, through Pi's own `readStoredCredential` (`src/core/pi/copilotMeter.ts`, from `AccountVault.resolveForQuota`); nothing renews it and nothing writes the store.
     `quota_snapshots.premium_interactions` is the account's bound, labeled "premium requests"; `quota_snapshots.chat` shows as `product:chat` only when the plan meters it and bounds only its own scope; an unlimited snapshot or a zero-entitlement placeholder is no window.
@@ -60,7 +60,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
     A 401 there is the GitHub sign-in itself refused, so it is `auth_required` with `refresh_token_lapsed`, the proof that may say "sign in again", and `fetchQuota.ts` tries no renewal after that reason; a 403 stays `unavailable`.
     An answer with nothing metered is `not_measured` with `COPILOT_NO_WINDOW_DETAIL`; one without `quota_snapshots` is `schema_unrecognized`.
     No typed cut-off is read from Copilot's refusals yet: the meter's reset is the only hold.
-    `INFINITARY_COPILOT_USAGE_URL` is its dev/e2e endpoint override, gated like the others, and `tests/e2e/launch.ts` points it at a port nothing listens on.
+    `HEYGM_COPILOT_USAGE_URL` is its dev/e2e endpoint override, gated like the others, and `tests/e2e/launch.ts` points it at a port nothing listens on.
 - Quota math (dogfood fix 2026-09-01): `src/shared/quotaSignals.ts` is the ONE home of derived quota math - pace/reserve/burnMultiple, runway projection, spendPriority, per-provider scope bounding.
   `quotaSignals.test.ts` pins constructed readings whose expected values are worked out by hand from those formulas.
   Signals are recomputed from a snapshot's cycle evidence (`resetsAtMs`/`windowSeconds` on windows) at read time, never persisted.
@@ -85,7 +85,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   A sign-in asks macOS nothing itself (`ClaudeAuthBackend.login`, INF-2319); the allowance reading the Subscriptions tab asks for once it ends, a `demand` refresh, can ask for Keychain access only on that Mac’s own attended request.
   A LOCKED store is `keychain_locked`, never held: macOS fixes a process's unlock-dialog policy at its first touch of the store (the silent startup tick), so a tick skips the VALUE read and a user-initiated read first unlocks in a fresh `src/main/host/keychainProcessMain.ts` utility process, then reads in another fresh process (`docs/architecture.md` §16.6; the host sets the interaction flag before EVERY Security call).
   `providers/claude.ts` calls the vendor's OAuth usage endpoint; renewal is delegated to the client, never reimplemented.
-  Its dev/e2e override is `INFINITARY_CLAUDE_USAGE_URL`, and `tests/e2e/launch.ts` points it at a local port nothing listens on, so no journey sends a seeded Claude login to Anthropic.
+  Its dev/e2e override is `HEYGM_CLAUDE_USAGE_URL`, and `tests/e2e/launch.ts` points it at a local port nothing listens on, so no journey sends a seeded Claude login to Anthropic.
   A computer that runs work reads each of its Claude accounts' logins the same way, each from its own folder, but never lets macOS ask, holds no refusal and offers no Retry (`docs/helper.md`, "Claude's allowance, never asking").
   Pace vocabulary: "ahead" = burning faster than the reset clock = the WARN state ("behind" is calm) - an earlier UI had this inverted; don't bring that back.
 
@@ -223,7 +223,7 @@ The first mate offers, once per account, to have a crewmate write an account's a
 - **The crewmate.**
   On Start, a crewmate finds how the hub reports what is left and writes the reader.
   It runs on the computer that holds the account, the one the allowance line names after the account's subject, and tries the reader from that computer's home folder, since a reader runs where its account lives.
-  A script longer than one command line goes in the kept folder `infinitary-stops-axi keep` answers, with the command as its check (`docs/leftover-programs.md`, "A job the captain asked to keep"), so it outlives the task and Settings, Automation lists it under Kept running.
+  A script longer than one command line goes in the kept folder `heygm-stops-axi keep` answers, with the command as its check (`docs/leftover-programs.md`, "A job the captain asked to keep"), so it outlives the task and Settings, Automation lists it under Kept running.
   A hub key stays where the account's token command keeps its own, never in the command: a reader runs with no task, so it reaches no Secrets.
   The crewmate runs the command in its own shell; no crewmate tool reaches the sheet's Check now runner, which the person presses in the sheet.
   When the hub reports no allowance, the crewmate says so and sets nothing.
@@ -235,7 +235,7 @@ The first mate offers, once per account, to have a crewmate write an account's a
 
 ## A spending budget
 
-An account Infinitary reads no allowance for and that bills by use can take a spending budget: OpenRouter, Amazon Bedrock and each custom connection without an allowance reader (`takesBudget` in `src/shared/budgetProviders.ts`; INF-9941's plan, part 2).
+An account HeyGM reads no allowance for and that bills by use can take a spending budget: OpenRouter, Amazon Bedrock and each custom connection without an allowance reader (`takesBudget` in `src/shared/budgetProviders.ts`; INF-9941's plan, part 2).
 A budget is US dollars per calendar day, week or month in the first mate's computer's local time, a week starting on Monday (`AccountBudget`, `budgetPeriod` in `src/shared/budget.ts`).
 The home turns the period's estimated spend into a reading in an allowance reader's shape, so routing paces the account to the budget as it paces a measured subscription.
 
@@ -429,7 +429,7 @@ A provider can keep answering after the plan allowance runs out, paid from credi
 Each reading carries what the provider says about them as `credits` on the account's row (`quotaCreditsViewSchema` in `src/shared/quota.ts`): `available`, `spent`, `off` or `unknown`, with a share of a monthly limit used, a balance, `unlimited` or `inUse` where the provider gives them.
 No `credits` is unknown too, never `off`.
 It is a fact beside the windows: it never bounds or raises a plan window, so a spent window still reads 0% and every reader of the windows is unchanged.
-Infinitary neither buys credits, switches them on nor sets their limit; the provider's own site does.
+HeyGM neither buys credits, switches them on nor sets their limit; the provider's own site does.
 
 - Claude, from the usage reading's `extra_usage`: `is_enabled: false` is `off`; switched on, `spend_limit_reached` or `utilization` at 100 is `spent`, and below it `available` with that share (`claudeCreditsFromUsage`).
 - Claude, from the reading the client pushes mid-session (`readRateLimit` in `src/core/claude/claudeEvents.ts`): `overageStatus`, `overageDisabledReason` and `isUsingOverage` are saved beside the pushed window (`PushedQuotaStore`, three nullable columns).
@@ -459,7 +459,7 @@ INF-4104 piece 2.
 A Claude or Codex account carries a switch, off by default, that lets it keep serving on its provider's credits once its allowance is spent (`CREDITS_SWITCH_PROVIDERS` in `src/shared/quota.ts`; Copilot is left out, since GitHub does not say when a budget stops a request).
 The switch is saved on the account's registry row (`AccountRecord.keepGoingOnCredits`, additive: an older row has none, which is off) by `AccountVault.setKeepGoingOnCredits`, which refuses another provider's account.
 It is the `account-keep-going` catalog line (`inf:accounts:keep-going`), at the own-words tier: the first mate turns it on only on the captain's typed words, and the run-out card's button is the captain's own click.
-The row's menu offers it, and the provider's own limit is the only cap: Infinitary sets none.
+The row's menu offers it, and the provider's own limit is the only cap: HeyGM sets none.
 
 - **One predicate.**
   `answersOnCredits` (`src/shared/quota.ts`) is true for a row whose switch is on, whose provider is one of the two, and whose credits are not `off` or `spent`; an unknown fact still answers, and the provider's refusal is what stops it.
@@ -495,7 +495,7 @@ The Codex usage reading's `rate_limit_reset_credits` carries how many the accoun
 A reading without a count is unknown, never zero, and the row then carries no `savedResets`.
 OpenAI's own Codex client reads only the held count, so what decides whether a reset applies now is the provider's, read from the applicable count as sent: a reading may hold one that does not apply yet.
 It is a fact beside the windows, like credits: it never raises a window, and routing, the account pick and the first mate's pause read nothing from it.
-Infinitary uses one only when the captain chooses Use a saved reset, or on its own for an account whose Use saved resets on their own is on ("Saved resets on their own" below), and then through the Codex CLI the person installed, never by calling ChatGPT itself (`docs/codex-client.md`); the provider's own page (`SAVED_RESETS_PAGE`, `https://chatgpt.com/settings/usage` for Codex) stays the other way.
+HeyGM uses one only when the captain chooses Use a saved reset, or on its own for an account whose Use saved resets on their own is on ("Saved resets on their own" below), and then through the Codex CLI the person installed, never by calling ChatGPT itself (`docs/codex-client.md`); the provider's own page (`SAVED_RESETS_PAGE`, `https://chatgpt.com/settings/usage` for Codex) stays the other way.
 
 - The Subscriptions row says the held count in one line under its meters, with the site where one is used (`savedResetsLine` in `src/renderer/src/settings/subscriptionsWords.ts`); none held, or an unknown count, says nothing.
 - While a saved reset applies now (`savedResetsNow`), the row's menu offers Use a saved reset (`savedResetItem` in `src/renderer/src/settings/SubscriptionsTab.tsx`), on this computer's accounts and on each computer that runs work's own (`docs/helper.md`, "Its own sign-ins").
@@ -512,7 +512,7 @@ Infinitary uses one only when the captain chooses Use a saved reset, or on its o
 
 INF-5478's plan, piece 2.
 Each Codex account carries a switch, Use saved resets on their own, off until the person turns it on (`AccountRecord.useSavedResets`, saved on the computer that holds the account; `AccountVault.setUseSavedResets` refuses any other provider's account).
-With it on, Infinitary may use one of the account's saved resets without a click, only when work waits on its spent allowance and no account at that level has room.
+With it on, HeyGM may use one of the account's saved resets without a click, only when work waits on its spent allowance and no account at that level has room.
 Accounts with allowance left come first.
 A saved reset is weighed as work starts on credits, not before it: an account that keeps going on credits serves that work until the question ends, the reset is used and a new reading shows the allowance back.
 
@@ -522,7 +522,7 @@ A saved reset is weighed as work starts on credits, not before it: an account th
   Its facts are the account's plan, how much of each allowance is left and how many hours until it refills, how many saved resets it holds and how many apply now, and which work waits.
 - It is asked once per spent allowance of an account, like `creditsOffers`; a reading that shows the allowance back above zero lets it be asked again the next time the account is spent.
 - An abstention, a failed question, the use switched off, or the account's switch off all mean wait: nothing is used and the run-out card keeps its Use a saved reset button.
-- A use goes through the same path as Use a saved reset (`SavedResets.use`), and its feed line says Infinitary used a saved reset on the account so waiting work could continue, with how many are left when Codex says (`savedResetLine`).
+- A use goes through the same path as Use a saved reset (`SavedResets.use`), and its feed line says HeyGM used a saved reset on the account so waiting work could continue, with how many are left when Codex says (`savedResetLine`).
   It never shows a sign-in: a use that needs Codex's sign-in fails, says why in the feed and leaves the card's button.
 - The switch sits in the account row's menu (`autoResetsItem`), and the run-out card offers it as a secondary action after Use a saved reset while it is off (`autoResetsAction`, the `use-saved-resets` host operation).
   Turning it on while Codex is not signed in to the account starts Codex's sign-in on the row first and uses nothing; the switch stays off if the sign-in does not finish.
@@ -538,7 +538,7 @@ Its built-in agent uses the named AWS response code, not a bare HTTP 403 or an e
 `AccessDeniedException` says this AWS account may not use the model, and `ThrottlingException` backs off without asking for sign-in.
 A profile renewal rejected by AWS with a terminal code also asks for sign-in: a changed password or expired console sign-in, or a refused IAM Identity Center refresh grant.
 Named AWS permission failures and throttling during profile resolution do not offer sign-in.
-An ambiguous local profile failure says that Infinitary could not use the AWS sign-in and offers Sign in without marking it expired or signed out.
+An ambiguous local profile failure says that HeyGM could not use the AWS sign-in and offers Sign in without marking it expired or signed out.
 The sign-in action opens AWS's own sign-in for an existing AWS IAM Identity Center or console profile, or asks for a replacement Bedrock API key.
-Before work resumes after profile sign-in, Infinitary rechecks Claude model access in that account’s region and saves the new list.
+Before work resumes after profile sign-in, HeyGM rechecks Claude model access in that account’s region and saves the new list.
 AWS may bill those checks.

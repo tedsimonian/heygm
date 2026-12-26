@@ -24,7 +24,7 @@ import { sameWorkAllowances } from "../tasks/alreadyAllowed";
 import type { TaskService } from "../tasks/taskService";
 import { atUtilityQos } from "../utilityQos";
 import type { IntegrationCaller } from "./binding";
-import { INFINITARY_COMMAND } from "./commandWords";
+import { HEYGM_COMMAND } from "./commandWords";
 import type { InsideJobModels } from "./insideJob";
 import { integrationGateway } from "./integrationGateway";
 import { keptWriteHand } from "./keptWriteHand";
@@ -131,7 +131,7 @@ export function startHomeIntegrations(options: {
     };
   };
   // Google signs in as the person's own client; a packaged run names none, so
-  // a sign-in made with Infinitary's retired client cannot renew.
+  // a sign-in made with HeyGM's retired client cannot renew.
   const google = googleSetup({ packaged: host.app.packaged });
   const slackReach = host.app.packaged ? undefined : settingFrom(process.env, "SLACK_URL")?.trim();
   const xReach = host.app.packaged ? undefined : settingFrom(process.env, "X_URL")?.trim();
@@ -141,14 +141,14 @@ export function startHomeIntegrations(options: {
   // A binding's own change reaches the service once it exists.
   let integrationsChanged: () => void = () => {};
   const outsideReads = new OutsideReads(paths.integrationsDir);
-  // The inbox (docs/integrations.md, "The inbox"): infinitary-axi's switch
+  // The inbox (docs/integrations.md, "The inbox"): heygm-axi's switch
   // and the notes the person's own programs drop with it. The command's
   // link goes into /usr/local/bin, or where an unpackaged run names; a Linux
   // package installs its own in /usr/bin.
   const integrationInbox = new Inbox({
     dir: join(paths.integrationsDir, INBOX_ID),
     dataDir: paths.userData,
-    command: join(options.axiBinDir, INFINITARY_COMMAND),
+    command: join(options.axiBinDir, HEYGM_COMMAND),
     defaultDataDir: launcherDataDir(
       host.app.platform,
       hostEnv().HOME ?? homedir(),

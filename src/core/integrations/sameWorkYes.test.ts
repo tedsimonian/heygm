@@ -27,9 +27,9 @@ describe("a task's Allow for this task, through the home's integrations", () => 
   let core: Core;
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-core-");
+    userDataDir = scratchDir("heygm-core-");
     process.env.PI_OFFLINE = "1";
-    quotaFixture("infinitary-core-quota-", [
+    quotaFixture("heygm-core-quota-", [
       {
         provider: "codex",
         label: "Codex",
@@ -49,7 +49,7 @@ describe("a task's Allow for this task, through the home's integrations", () => 
     await core?.services.workspace.deletionsSettled();
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
   });
 
   it("lets the same call run on the task that takes over its work, and still asks for a follow-up", async () => {

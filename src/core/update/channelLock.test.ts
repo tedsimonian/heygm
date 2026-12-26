@@ -21,7 +21,7 @@ describe("an update status's channel lock", () => {
   it("names a full folder of sources and every policy address behind a locked Stable", () => {
     const sources: PolicySource[] = Array.from({ length: POLICY_SOURCES_MAX }, (_, at) => ({
       kind: "drop-in",
-      location: `/etc/infinitary/managed-policy.d/${String(at).padStart(3, "0")}.json`,
+      location: `/etc/heygm/managed-policy.d/${String(at).padStart(3, "0")}.json`,
       state: "read",
       values: { updateChannel: "stable" },
       unknownKeys: [],
@@ -32,7 +32,7 @@ describe("an update status's channel lock", () => {
       { length: POLICY_ADDRESSES_MAX },
       (_, at) => ({
         kind: "address",
-        location: `https://policy.example.com/infinitary-${at}.json`,
+        location: `https://policy.example.com/heygm-${at}.json`,
         state: "unreadable",
         values: {},
         unknownKeys: [],
@@ -57,7 +57,7 @@ describe("an update status's channel lock", () => {
     });
     expect(status.channelLock?.sources.at(-1)).toEqual({
       kind: "address",
-      location: "https://policy.example.com/infinitary-15.json",
+      location: "https://policy.example.com/heygm-15.json",
     });
   });
 });

@@ -278,7 +278,7 @@ export const workingCopyOrders = {
               deleted: z.number().int().nonnegative(),
             })
             .optional(),
-          /** What the change does under `.infinitary/`; absent from an older computer. */
+          /** What the change does under `.heygm/`; absent from an older computer. */
           projectFiles: z.array(projectFileChangeSchema).max(PROJECT_FILE_CHANGES_KEPT).optional(),
           /** What it does to each setting `settings.json` sets; absent from an older computer. */
           projectSettings: z
@@ -469,7 +469,7 @@ export const workingCopyOrders = {
   /**
    * One piece of an artifact the home downloaded for the task's crewmate,
    * written at `offset` into the working copy's
-   * `.infinitary-artifacts/run-<runId>/artifact-<artifactId>.zip` (a computer
+   * `.heygm-artifacts/run-<runId>/artifact-<artifactId>.zip` (a computer
    * before 8.4: `.firstmate-artifacts/`) once every
    * piece is there and its digest matches; never over a file already there.
    */

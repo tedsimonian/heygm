@@ -53,7 +53,7 @@ describe("the pairing link", () => {
   it("reads back exactly what the home wrote, for any address a device can dial", () => {
     for (const at of ["192.168.1.20:47623", "[fd7a:115c:a1e0::1]:47623", "studio.tail.ts.net:9"])
       expect(parsePairingLink(` ${buildPairingLink({ ...link, at })}\n`)).toEqual({ ...link, at });
-    expect(buildPairingLink(link)).toMatch(/^infinitary:\/\/join\?as=view&at=/);
+    expect(buildPairingLink(link)).toMatch(/^heygm:\/\/join\?as=view&at=/);
     // A link for a computer that reaches its home only through the home's
     // SSH connection says so, and reads back the same.
     const overSsh: PairingLink = { ...link, kind: "work", at: "127.0.0.1:47623", via: "ssh" };
@@ -62,9 +62,9 @@ describe("the pairing link", () => {
     expect(parsePairingLink(buildPairingLink(link))).not.toHaveProperty("via");
   });
 
-  it("reads a link in the Firstmate 3000 scheme the same as one in Infinitary's", () => {
+  it("reads a link in the Firstmate 3000 scheme the same as one in HeyGM's", () => {
     const renamed = buildPairingLink(link);
-    const old = renamed.replace("infinitary://", "firstmate3000://");
+    const old = renamed.replace("heygm://", "firstmate3000://");
     expect(parsePairingLink(old)).toEqual(link);
     expect(parsePairingLink(` ${old}\n`)).toEqual(parsePairingLink(renamed));
   });
@@ -93,7 +93,7 @@ describe("the pairing link", () => {
         reason = (error as Error).message;
       }
       expect(reason, text).toMatch(
-        /^This (is not a link|link to join Infinitary on another computer is damaged)/,
+        /^This (is not a link|link to join HeyGM on another computer is damaged)/,
       );
       expect(reason).not.toContain("c".repeat(43));
     }
@@ -168,9 +168,9 @@ describe("the words for a device", () => {
 
   it("saves the label in a line as a fact, worded where the line is read", () => {
     const line = said("devicesRestarted", { device: deviceLabelSaid(builder) });
-    expect(englishOf(line)).toBe("Infinitary on Running as Builder started again.");
+    expect(englishOf(line)).toBe("HeyGM on Running as Builder started again.");
     expect(inLanguage("de", () => wordSaid(line))).toBe(
-      "Infinitary auf Läuft als Builder wurde neu gestartet.",
+      "HeyGM auf Läuft als Builder wurde neu gestartet.",
     );
     expect(deviceLabelSaid(mini)).toBe("Mac mini");
   });
@@ -227,7 +227,7 @@ describe("the words for a device", () => {
 });
 
 // The captain's choice B on the updating plan: for the first minute after
-// Infinitary starts on the home, a work computer not back yet reads
+// HeyGM starts on the home, a work computer not back yet reads
 // connecting, so an update round never flashes out of reach.
 describe("a computer's reach in the first minute after the home starts", () => {
   const startedAt = 1_000_000;

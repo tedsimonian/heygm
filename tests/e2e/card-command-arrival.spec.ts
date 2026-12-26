@@ -94,7 +94,7 @@ async function heldIncoming(page: Page, finish = false): Promise<boolean> {
 
 // INF-7928, approved part 2: a choice belongs to the card only after its reveal finishes.
 test("a choice waits for the incoming card, and command search says why", async () => {
-  const userDataDir = scratchDir("infinitary-card-command-arrival-");
+  const userDataDir = scratchDir("heygm-card-command-arrival-");
   seedReleaseCards(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -138,7 +138,7 @@ test("a choice waits for the incoming card, and command search says why", async 
 // in one shared helper (`cardArrived`), so a key pressed right after paging
 // needs no wait of the journey's own.
 test("a card key pressed right after paging waits for the card to arrive", async () => {
-  const userDataDir = scratchDir("infinitary-card-key-waits-");
+  const userDataDir = scratchDir("heygm-card-key-waits-");
   seedReleaseCards(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -167,14 +167,14 @@ test("a card key pressed right after paging waits for the card to arrive", async
 // helper. Every card opens maximized here, and an Escape nothing in the
 // card used restores it only once it has arrived (docs/keyboard.md).
 test("a locator's Escape right after paging waits for the card to arrive", async () => {
-  const userDataDir = scratchDir("infinitary-card-locator-key-waits-");
+  const userDataDir = scratchDir("heygm-card-locator-key-waits-");
   seedReleaseCards(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
     const { app, page } = launched;
     await page.evaluate(async () =>
-      window.infinitary.settings.setAppearance({
-        ...(await window.infinitary.settings.getAppearance()),
+      window.heygm.settings.setAppearance({
+        ...(await window.heygm.settings.getAppearance()),
         defaultCardSize: "maximized",
       }),
     );

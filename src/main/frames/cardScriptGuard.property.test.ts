@@ -242,7 +242,7 @@ describe("every script a card's frame lets run opens with the WebRTC guard", () 
     for (let run = 0; run < RUNS; run += 1) {
       const card = cardMarkup(r);
       const guarded = guardFrameScripts(card.markup);
-      // The phone's card view serves and pins exactly these (ios/Infinitary/CardRuntime/cardHost.ts).
+      // The phone's card view serves and pins exactly these (ios/HeyGM/CardRuntime/cardHost.ts).
       expect(guarded, card.markup).toEqual({
         html: card.served,
         scripts: card.pins,

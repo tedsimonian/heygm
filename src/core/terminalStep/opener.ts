@@ -135,7 +135,7 @@ export async function runInTerminal(
   // Windows PowerShell cannot load the Security one (`windowsPowerShellEnv`).
   const own = options.platform === "win32" ? withoutModulePath(personEnv()) : personEnv();
   const env = terminalEnv(own, getWorkDisplay());
-  const dir = await mkdtemp(join(tmpdir(), "infinitary-step-"));
+  const dir = await mkdtemp(join(tmpdir(), "heygm-step-"));
   try {
     await chmod(dir, 0o700);
     const windows = options.platform === "win32";

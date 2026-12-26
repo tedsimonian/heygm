@@ -1,4 +1,4 @@
-import type { PanelBatchRepo, PanelBatchTask, PanelTaskRow } from "@infinitary/contracts";
+import type { PanelBatchRepo, PanelBatchTask, PanelTaskRow } from "@heygm/contracts";
 import * as m from "./messages.generated";
 
 /**

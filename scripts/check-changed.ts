@@ -70,7 +70,7 @@ const LIST_TIMEOUT_MS = 10_000;
 /**
  * The batch branches' and practice versions' commits origin lists, or why it
  * could not list them. The fetch the batch line names for a practice version,
- * `git fetch origin refs/infinitary/practice/<id>`, keeps no ref of it, so
+ * `git fetch origin refs/heygm/practice/<id>`, keeps no ref of it, so
  * only origin can say a commit is one, as it does for the branch check's
  * `Find the change's base` step.
  */
@@ -78,7 +78,7 @@ export function listedVersions(cwd?: string): { versions: string[] } | { unread:
   try {
     const listed = execFileSync(
       "git",
-      ["ls-remote", "origin", "refs/heads/infinitary-batch/*", "refs/infinitary/practice/*"],
+      ["ls-remote", "origin", "refs/heads/heygm-batch/*", "refs/heygm/practice/*"],
       {
         cwd,
         encoding: "utf8",

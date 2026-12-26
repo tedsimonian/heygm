@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Builds the bundled Tailscale tsnet helper (`tailscale-helper/`) into
- * `vendor/tailscale/<platform>-<arch>/infinitary-tailscale[.exe]`, beside
+ * `vendor/tailscale/<platform>-<arch>/heygm-tailscale[.exe]`, beside
  * bundled git (`vendor/git/`).
  *
  * Compiled with `CGO_ENABLED=0`, `-tags ts_omit_logtail` (Tailscale log upload
@@ -18,18 +18,18 @@ export type TailscaleTarget = {
   readonly arch: "arm64" | "x64";
   readonly goos: "darwin" | "linux" | "windows";
   readonly goarch: "arm64" | "amd64";
-  readonly binary: "infinitary-tailscale" | "infinitary-tailscale.exe";
+  readonly binary: "heygm-tailscale" | "heygm-tailscale.exe";
 };
 
 export const TAILSCALE_TARGETS: readonly TailscaleTarget[] = [
-  { platform: "darwin", arch: "arm64", goos: "darwin", goarch: "arm64", binary: "infinitary-tailscale" },
-  { platform: "darwin", arch: "x64", goos: "darwin", goarch: "amd64", binary: "infinitary-tailscale" },
-  { platform: "linux", arch: "x64", goos: "linux", goarch: "amd64", binary: "infinitary-tailscale" },
-  { platform: "linux", arch: "arm64", goos: "linux", goarch: "arm64", binary: "infinitary-tailscale" },
-  { platform: "win32", arch: "x64", goos: "windows", goarch: "amd64", binary: "infinitary-tailscale.exe" },
+  { platform: "darwin", arch: "arm64", goos: "darwin", goarch: "arm64", binary: "heygm-tailscale" },
+  { platform: "darwin", arch: "x64", goos: "darwin", goarch: "amd64", binary: "heygm-tailscale" },
+  { platform: "linux", arch: "x64", goos: "linux", goarch: "amd64", binary: "heygm-tailscale" },
+  { platform: "linux", arch: "arm64", goos: "linux", goarch: "arm64", binary: "heygm-tailscale" },
+  { platform: "win32", arch: "x64", goos: "windows", goarch: "amd64", binary: "heygm-tailscale.exe" },
 ];
 
-export const TAILSCALE_HELPER_STAMP = ".infinitary-source";
+export const TAILSCALE_HELPER_STAMP = ".heygm-source";
 
 export function sourceStamp(helperDir: string): string {
   const hash = createHash("sha256");

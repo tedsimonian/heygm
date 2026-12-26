@@ -224,7 +224,7 @@ function ruleOf(diagnostic: Diagnostic): Rule | undefined {
 // It spawns Biome (about 0.1 s), so it runs in the integration cohort at the 5 s default.
 describe("the e2e assertion contract's lint", () => {
   it("flags each line that breaks the contract, and only those, as an error", () => {
-    const root = scratchDir("infinitary-e2e-contract-lint-");
+    const root = scratchDir("heygm-e2e-contract-lint-");
     mkdirSync(join(root, "tests/e2e"), { recursive: true });
     writeFileSync(
       join(root, "tests/e2e/contract.spec.ts"),
@@ -244,7 +244,7 @@ describe("the e2e assertion contract's lint", () => {
   });
 
   it("stays inside tests/e2e and leaves the catalog specs their model ids, the run layout its paths, the typing helper its keys, the pose's own specs its names and the helper files their frames, focus and regions", () => {
-    const root = scratchDir("infinitary-e2e-contract-lint-");
+    const root = scratchDir("heygm-e2e-contract-lint-");
     mkdirSync(join(root, "src"), { recursive: true });
     mkdirSync(join(root, "tests/e2e"), { recursive: true });
     const source = FIXTURE.map(([line]) => line).join("\n");
@@ -295,7 +295,7 @@ describe("the e2e assertion contract's lint", () => {
   // which holds only while the shared stand-in and the other shared helpers
   // import none (docs/testing.md, "A journey's own scenarios").
   it("refuses a scenario import in the shared stand-in and every shared helper, and keeps it in journeys and scenarios", () => {
-    const root = scratchDir("infinitary-e2e-scenario-lint-");
+    const root = scratchDir("heygm-e2e-scenario-lint-");
     mkdirSync(join(root, "tests/e2e/scenarios"), { recursive: true });
     mkdirSync(join(root, "tests/e2e/phone"), { recursive: true });
     const imports = [
@@ -350,7 +350,7 @@ describe("the e2e assertion contract's lint", () => {
 // TypeScript's scoped symbols rather than matching the spelling of a chain.
 describe("native pointer actions in e2e frames", () => {
   it("follows frame chains, scoped aliases and helper returns, without confusing shell elements for frame contents", () => {
-    const root = scratchDir("infinitary-e2e-frame-lint-");
+    const root = scratchDir("heygm-e2e-frame-lint-");
     const dir = join(root, "tests/e2e");
     mkdirSync(dir, { recursive: true });
     const helpers = join(dir, "helpers.ts");
@@ -441,7 +441,7 @@ describe("native pointer actions in e2e frames", () => {
   });
 
   it("the command fails on a native frame action and passes an in-frame action", () => {
-    const root = scratchDir("infinitary-e2e-frame-command-");
+    const root = scratchDir("heygm-e2e-frame-command-");
     const dir = join(root, "tests/e2e");
     mkdirSync(dir, { recursive: true });
     const file = join(dir, "journey.spec.ts");
@@ -461,7 +461,7 @@ describe("native pointer actions in e2e frames", () => {
   });
 
   it("the command fails on words a spec types where it asserts, or copies from the product", () => {
-    const root = scratchDir("infinitary-e2e-typed-words-command-");
+    const root = scratchDir("heygm-e2e-typed-words-command-");
     mkdirSync(join(root, "src"), { recursive: true });
     mkdirSync(join(root, "tests/e2e"), { recursive: true });
     writeFileSync(

@@ -15,7 +15,7 @@ import {
  */
 
 const PORT = 47623;
-const PROGRAM = "C:\\Users\\Kun Chen\\AppData\\Local\\Programs\\Infinitary\\Infinitary.exe";
+const PROGRAM = "C:\\Users\\Kun Chen\\AppData\\Local\\Programs\\HeyGM\\HeyGM.exe";
 
 /** What the policy reading prints on a PC on a private network, as PowerShell's JSON writes it. */
 function printed(rules: object[], profile: object = {}): string {
@@ -55,7 +55,7 @@ describe("Windows Defender Firewall on a Windows home", () => {
       blockAll: false,
     });
     expect(found && firewallWords(found).way).toBe(
-      `New-NetFirewallRule -DisplayName 'Infinitary' -Direction Inbound -Action Allow -Protocol TCP -LocalPort ${PORT} -Program '${PROGRAM}' -Profile Private`,
+      `New-NetFirewallRule -DisplayName 'HeyGM' -Direction Inbound -Action Allow -Protocol TCP -LocalPort ${PORT} -Program '${PROGRAM}' -Profile Private`,
     );
   });
 
@@ -63,7 +63,7 @@ describe("Windows Defender Firewall on a Windows home", () => {
     const found = await look(printed([DECLINED, LET_IN]));
     expect(found).toMatchObject({ profiles: ["private"], blockRule: true, blockAll: false });
     expect(found && firewallWords(found).way).toBe(
-      `Get-NetFirewallApplicationFilter -Program '${PROGRAM}' | Get-NetFirewallRule | Where-Object Action -eq Block | Remove-NetFirewallRule; New-NetFirewallRule -DisplayName 'Infinitary' -Direction Inbound -Action Allow -Protocol TCP -LocalPort ${PORT} -Program '${PROGRAM}' -Profile Private`,
+      `Get-NetFirewallApplicationFilter -Program '${PROGRAM}' | Get-NetFirewallRule | Where-Object Action -eq Block | Remove-NetFirewallRule; New-NetFirewallRule -DisplayName 'HeyGM' -Direction Inbound -Action Allow -Protocol TCP -LocalPort ${PORT} -Program '${PROGRAM}' -Profile Private`,
     );
   });
 

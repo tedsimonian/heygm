@@ -54,8 +54,7 @@ async function startHeldTurn(launched: LaunchedApp, title: string): Promise<stri
   await expect.poll(() => mockProvider?.heldRequests(), { timeout: 30_000 }).toBe(1);
   const key = await taskKey(page, title);
   const id = await page.evaluate(
-    async (wanted) =>
-      (await window.infinitary.tasks.board()).tasks.find((t) => t.key === wanted)?.id,
+    async (wanted) => (await window.heygm.tasks.board()).tasks.find((t) => t.key === wanted)?.id,
     key,
   );
   if (!id) throw new Error(`No task ${key} on the board.`);
@@ -71,7 +70,7 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
   );
   test("holds idle sleep plugged in from a turn's start to its stop, again for the next, and lets go at quit", async () => {
     test.setTimeout(180_000);
-    const launched = await launchClaudeCrew({ env: { INFINITARY_STAND_IN_POWER: "plugged" } });
+    const launched = await launchClaudeCrew({ env: { HEYGM_STAND_IN_POWER: "plugged" } });
     const pid = launched.app.process().pid ?? 0;
     let closed = false;
     try {
@@ -83,7 +82,7 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
       await openDevices(page);
       await expect(ownAwakeLine(page)).toHaveText(m.settingsDevicesAwakeKeeps());
 
-      await page.evaluate((id) => window.infinitary.task.interrupt(id), first);
+      await page.evaluate((id) => window.heygm.task.interrupt(id), first);
       await expect.poll(() => mockProvider?.heldRequests(), { timeout: 30_000 }).toBe(0);
       await expect.poll(() => sleepHolds(pid).length, { timeout: 15_000 }).toBe(0);
 
@@ -104,7 +103,7 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
     const launched = await launchApp({
       scenarios: [resourceUse],
       withMockProvider: true,
-      env: { INFINITARY_STAND_IN_POWER: "plugged" },
+      env: { HEYGM_STAND_IN_POWER: "plugged" },
     });
     const pid = launched.app.process().pid ?? 0;
     let release: string | undefined;
@@ -118,7 +117,7 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
       const task = () =>
         page.evaluate(
           async (wanted) =>
-            (await window.infinitary.tasks.board()).tasks.find((each) => each.key === wanted),
+            (await window.heygm.tasks.board()).tasks.find((each) => each.key === wanted),
           key,
         );
       // The turn is over and its command alone goes on.
@@ -156,7 +155,7 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
 
   test("sleeps as usual on battery, holding nothing while the crew works, and says so on the row", async () => {
     test.setTimeout(180_000);
-    const launched = await launchClaudeCrew({ env: { INFINITARY_STAND_IN_POWER: "battery" } });
+    const launched = await launchClaudeCrew({ env: { HEYGM_STAND_IN_POWER: "battery" } });
     const pid = launched.app.process().pid ?? 0;
     try {
       const { page } = launched;
@@ -171,7 +170,7 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
 
   test("follows a standing direction to let it sleep, holding nothing plugged in, and quotes it on the row", async () => {
     test.setTimeout(180_000);
-    const userDataDir = scratchDir("infinitary-stay-awake-");
+    const userDataDir = scratchDir("heygm-stay-awake-");
     const now = Date.now();
     const knowledge = KnowledgeStore.open(join(userDataDir, "knowledge"));
     knowledge.saveDirection(
@@ -192,16 +191,16 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
     const jev = await startAwakeJev();
     const launched = await launchClaudeCrew({
       userDataDir,
-      env: { INFINITARY_STAND_IN_POWER: "plugged", INFINITARY_JEV_URL: jev.url },
+      env: { HEYGM_STAND_IN_POWER: "plugged", HEYGM_JEV_URL: jev.url },
     });
     const pid = launched.app.process().pid ?? 0;
     try {
       const { page } = launched;
       // Jev answers decisions, through the channels the Decisions form drives.
-      await page.evaluate((key) => window.infinitary.models.setDecisionKey("jev", key), JEV_KEY);
+      await page.evaluate((key) => window.heygm.models.setDecisionKey("jev", key), JEV_KEY);
       await page.evaluate(
         (version) =>
-          window.infinitary.models.setDecisions({
+          window.heygm.models.setDecisions({
             version: 1,
             answerer: { kind: "native", id: "jev" },
             egress: { jev: { enabled: true, consentedVersion: version } },

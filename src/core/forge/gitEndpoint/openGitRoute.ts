@@ -76,13 +76,13 @@ export type GitRouteHandle = {
 export async function openGitRoute(options: {
   /** The endpoint's folder: its keys (emptied at each open) and the branches tasks created. */
   dir: string;
-  /** The shipped credential helper (`resources/git-credential-infinitary`). */
+  /** The shipped credential helper (`resources/git-credential-heygm`). */
   helper: string;
   signIns: GitSignInSource;
   /** The hosts whose own credential helpers are set aside on this computer. */
   resetHosts: () => readonly string[];
   /**
-   * Whether it runs from a packaged app. Off one, `INFINITARY_GIT_UPSTREAM_URL`
+   * Whether it runs from a packaged app. Off one, `HEYGM_GIT_UPSTREAM_URL`
    * stands in for every host's own address in development and end-to-end
    * runs, read at each request, as the GitHub API's override is
    * (`githubApiBaseUrl`); a packaged app reaches only the host itself.

@@ -74,7 +74,7 @@ describe.runIf(SSH_SERVER_AVAILABLE && process.platform === "darwin")(
     ) {
       const sshd = await server();
       const them = otherUser();
-      const record = join(scratchDir("infinitary-download-record-"), "started");
+      const record = join(scratchDir("heygm-download-record-"), "started");
       const bundle = standInFirstmate(record, THEIR_UID, {
         joined: "at-login",
         updated: "running",
@@ -100,7 +100,7 @@ describe.runIf(SSH_SERVER_AVAILABLE && process.platform === "darwin")(
         remote: {
           ...them.env,
           CFFIXED_USER_HOME: them.home,
-          INFINITARY_LOCAL_CODESIGN_DIR: join(them.home, "unused-signing"),
+          HEYGM_LOCAL_CODESIGN_DIR: join(them.home, "unused-signing"),
           TMPDIR: them.home,
           CURL_CA_BUNDLE: release.cert,
         },
@@ -247,7 +247,7 @@ describe.runIf(SSH_SERVER_AVAILABLE && process.platform === "darwin")(
             "/bin/sh",
             "-c",
             MAC_DOWNLOAD_UPDATE,
-            "infinitary",
+            "heygm",
             "fixture-home",
             "fixture-device",
             "false",
@@ -315,7 +315,7 @@ describe.runIf(SSH_SERVER_AVAILABLE && process.platform === "darwin")(
 
     // INF-344 F1/F2: preserve the production argv shape; substitute only the Apple fixture's requirement expression.
     it("the native verifier accepts an inline Apple requirement using the production invocation", () => {
-      const home = scratchDir("infinitary-native-requirement-");
+      const home = scratchDir("heygm-native-requirement-");
       const verifier = join(home, "verify-apple");
       const argsFile = join(home, "argv.json");
       writeNodeStandIn(
@@ -333,14 +333,14 @@ process.exit(ran.status ?? 1);
       const env = hostEnv({
         HOME: home,
         CFFIXED_USER_HOME: home,
-        INFINITARY_LOCAL_CODESIGN_DIR: join(home, "signing"),
+        HEYGM_LOCAL_CODESIGN_DIR: join(home, "signing"),
       });
       const ran = spawnSync(
         "/bin/sh",
         [
           "-c",
           `B="$1"; ${VERIFY_MAC_APP.replace("/usr/bin/codesign", shellWord(verifier))}`,
-          "infinitary",
+          "heygm",
           "/System/Applications/Calculator.app",
         ],
         { env, encoding: "utf8" },
@@ -357,7 +357,7 @@ process.exit(ran.status ?? 1);
       const unsigned = standInFirstmate(join(home, "started"), THEIR_UID);
       const rejected = spawnSync(
         "/bin/sh",
-        ["-c", `B="$1"; ${VERIFY_MAC_APP}`, "infinitary", unsigned],
+        ["-c", `B="$1"; ${VERIFY_MAC_APP}`, "heygm", unsigned],
         { env, encoding: "utf8" },
       );
       expect(rejected.status).toBe(7);
@@ -424,7 +424,7 @@ process.exit(ran.status ?? 1);
       });
       const published = new PublishedBuilds({
         version: "0.13.0",
-        dir: scratchDir("infinitary-lookup-"),
+        dir: scratchDir("heygm-lookup-"),
         fetchImpl: async (_input, init) => {
           expect(init?.signal).toBe(controller.signal);
           requested();
@@ -435,7 +435,7 @@ process.exit(ran.status ?? 1);
           );
         },
       });
-      const bundle = standInBundle(join(scratchDir("infinitary-lookup-app-"), "started"));
+      const bundle = standInBundle(join(scratchDir("heygm-lookup-app-"), "started"));
       const builds = new FarBuilds({ own: () => bundle, chip: "arm64", published });
       try {
         const lookup = builds.downloadFor(MACOS, "arm64");
@@ -517,7 +517,7 @@ process.exit(ran.status ?? 1);
               "/bin/sh",
               "-c",
               each.script,
-              "infinitary",
+              "heygm",
               "fixture-home",
               "fixture-device",
               "false",
@@ -583,7 +583,7 @@ process.exit(ran.status ?? 1);
     for (const mode of ["download", "send"] as const) {
       for (const when of ["join", "update"] as const) {
         it(`${mode}: lets silent ${when} work finish after the transfer deadline and says it is starting`, async () => {
-          const dir = scratchDir("infinitary-start-gate-");
+          const dir = scratchDir("heygm-start-gate-");
           const gate = { when, ready: join(dir, "ready"), resume: join(dir, "resume") };
           const { at, release, address } = await fixture(0, 120_000, {
             gate,
@@ -622,7 +622,7 @@ process.exit(ran.status ?? 1);
     }
 
     it("a lost update outcome after acknowledgement is uncertain, not an invitation to retry", async () => {
-      const dir = scratchDir("infinitary-uncertain-update-");
+      const dir = scratchDir("heygm-uncertain-update-");
       const gate = {
         when: "update" as const,
         ready: join(dir, "ready"),

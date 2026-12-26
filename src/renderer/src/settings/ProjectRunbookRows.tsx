@@ -105,10 +105,7 @@ export function ProjectRunbookGroup({
                         disabled={saving}
                         onChange={(enabled) =>
                           void save(async () => {
-                            const next = await window.infinitary.settings.setRunbook(
-                              book.id,
-                              enabled,
-                            );
+                            const next = await window.heygm.settings.setRunbook(book.id, enabled);
                             // Settings covers the stage, so the add card this press put up comes forward.
                             if (next.find((each) => each.id === book.id)?.project?.asking) {
                               const shell = useShellStore.getState();
@@ -186,7 +183,7 @@ function Waiting({
           disabled={saving}
           onClick={() =>
             void save(async () => {
-              const next = await window.infinitary.settings.applyRunbook(book.id, waiting.commit);
+              const next = await window.heygm.settings.applyRunbook(book.id, waiting.commit);
               // Applying a change whose panels ask for more puts the add card up; Settings covers the stage.
               if (next.find((each) => each.id === book.id)?.project?.asking) {
                 const shell = useShellStore.getState();

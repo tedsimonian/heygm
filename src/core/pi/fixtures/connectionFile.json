@@ -6,7 +6,7 @@
       "baseUrl": "https://llm-gateway.example.com/v1",
       "api": "openai-completions",
       "headers": { "X-Tenant-Id": "team-a" },
-      "infinitary": {
+      "heygm": {
         "secretHeaders": ["X-Gateway-Token"],
         "compaction": { "keepRecentTokens": 20000, "reserveTokens": 16384 }
       },
@@ -27,7 +27,7 @@
             "xhigh": "max"
           },
           "cost": { "input": 3, "output": 15, "cacheRead": 0.3, "cacheWrite": 3.75 },
-          "infinitary": { "cacheRetention": "short" }
+          "heygm": { "cacheRetention": "short" }
         },
         {
           "id": "my-small-model",
@@ -35,14 +35,14 @@
           "contextWindow": 128000,
           "maxTokens": 16000,
           "cost": { "input": 0.5, "output": 2, "cacheRead": 0.05, "cacheWrite": 0.5 },
-          "infinitary": { "cacheRetention": "none" }
+          "heygm": { "cacheRetention": "none" }
         }
       ]
     },
     "my-local-server": {
       "baseUrl": "http://127.0.0.1:8080/v1",
       "api": "openai-responses",
-      "infinitary": { "compaction": { "keepRecentTokens": 8000, "reserveTokens": 4096 } },
+      "heygm": { "compaction": { "keepRecentTokens": 8000, "reserveTokens": 4096 } },
       "models": [
         { "id": "local-model", "name": "Local Model", "contextWindow": 32000, "maxTokens": 8000 }
       ]

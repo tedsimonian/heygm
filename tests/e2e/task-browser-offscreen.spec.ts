@@ -44,7 +44,7 @@ test("on a page drawn offscreen, clicks reach frames from other sites and pictur
 }, info) => {
   void browserName;
   test.setTimeout(120_000);
-  const dir = scratchDir("infinitary-browser-offscreen-");
+  const dir = scratchDir("heygm-browser-offscreen-");
   const require = createRequire(import.meta.url);
   const fromVite = createRequire(require.resolve("vite"));
   const { build } = fromVite("esbuild") as { build: (options: unknown) => Promise<unknown> };

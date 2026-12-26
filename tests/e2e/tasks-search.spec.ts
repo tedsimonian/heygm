@@ -95,12 +95,12 @@ function listedKeys(page: Page): Promise<(string | null)[]> {
 
 test("the Tasks search closes by its close, by Esc and by Search tasks, and every task is listed again", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-tasks-search-");
+  const userDataDir = scratchDir("heygm-tasks-search-");
   seedTasks(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   const { app, page } = launched;
   try {
-    const board = () => page.evaluate(() => window.infinitary.tasks.board());
+    const board = () => page.evaluate(() => window.heygm.tasks.board());
     await expect.poll(async () => (await board()).tasks.length).toBe(5);
     const keys = (await board()).tasks.map((task) => task.key);
     const iconKey = (await board()).tasks.find((task) => task.id === "icon")?.key;
@@ -196,7 +196,7 @@ test("the Tasks search closes by its close, by Esc and by Search tasks, and ever
 });
 
 test("Search tasks opens the search in a panel that lists no row, and its words find an answered question", async () => {
-  const userDataDir = scratchDir("infinitary-tasks-search-answers-");
+  const userDataDir = scratchDir("heygm-tasks-search-answers-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   tasks.capture.fileQuestion({
@@ -208,7 +208,7 @@ test("Search tasks opens the search in a panel that lists no row, and its words 
   const launched = await launchApp({ userDataDir });
   const { page } = launched;
   try {
-    const board = () => page.evaluate(() => window.infinitary.tasks.board());
+    const board = () => page.evaluate(() => window.heygm.tasks.board());
     await expect
       .poll(async () => (await board()).tasks.map((task) => task.id))
       .toEqual(expect.arrayContaining(["answer"]));

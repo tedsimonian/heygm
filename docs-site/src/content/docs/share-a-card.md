@@ -1,11 +1,11 @@
 ---
 title: Share a card as a link
-description: Send a card to anyone as a web page they can read, vote on and leave notes on, see what they said in Infinitary, and end the link when you are done.
+description: Send a card to anyone as a web page they can read, vote on and leave notes on, see what they said in HeyGM, and end the link when you are done.
 ---
 
 You can share a card as a link.
-Whoever has the link sees the card on a web page, drawn as Infinitary draws it, on a computer or a phone.
-They can vote on its options and buttons and leave notes on its words and pictures, live with everyone else who has the link, and you see what they said on the card in Infinitary.
+Whoever has the link sees the card on a web page, drawn as HeyGM draws it, on a computer or a phone.
+They can vote on its options and buttons and leave notes on its words and pictures, live with everyone else who has the link, and you see what they said on the card in HeyGM.
 There are no accounts and no permissions: the link is the access.
 
 Sharing works in alpha and stable builds from 0.8.20.
@@ -30,7 +30,7 @@ Some things never leave: the card's thread, its earlier versions, the task, proj
 Attached files stay on your computer, and the page names them only; a recording or sound shows as its still picture.
 A card that runs scripts of its own shows only a warning page on the web, and the panel says so before you create the link.
 
-Cards that sign in, pay, open a secret or ask for your consent cannot be shared, and neither can cards Infinitary raises itself.
+Cards that sign in, pay, open a secret or ask for your consent cannot be shared, and neither can cards HeyGM raises itself.
 
 ## After you share
 
@@ -42,7 +42,7 @@ On a phone, **Create link** opens the phone's own share sheet.
 - **Show what I decide**: when you answer the card, voting closes and the page says only that you decided. Turn this on to show what you chose too. Once shown, it stays shown.
 
 Settings → **General** lists every open link under **Card links**, below **Sharing**, where you can copy or end each one.
-**Reset Infinitary** ends every open link first, and **Purge task data** ends the links of the cards it removes.
+**Reset HeyGM** ends every open link first, and **Purge task data** ends the links of the cards it removes.
 
 ## What people with the link can do
 
@@ -58,7 +58,7 @@ Anyone with the link can report it, and reports from three networks pause the pa
 
 A shared card shows how many votes and notes its link has, just before its **⋯** menu.
 Press it to open **From the link**: every vote with the names of its voters, and every note with its place on the card and its replies.
-**Use in my reply** quotes a note into your reply, and **Remove** deletes a note and its replies from the page and from Infinitary.
+**Use in my reply** quotes a note into your reply, and **Remove** deletes a note and its replies from the page and from HeyGM.
 New votes and notes change the counts and send you no notification.
 What people write reaches only your windows and phones, never your first mate or crew.
 
@@ -74,4 +74,4 @@ Browsers never send that part, so the share service keeps only what it cannot op
 The first time a browser opens a link, its page says so, and the share service counts one viewer, with no address and nothing that names the link or the browser.
 See [What leaves your computer](/what-leaves-your-computer/#a-card-you-share-as-a-link).
 
-An organization can turn sharing off with `disableCardSharing`; see [Manage Infinitary in your organization](/manage-in-your-organization/).
+An organization can turn sharing off with `disableCardSharing`; see [Manage HeyGM in your organization](/manage-in-your-organization/).

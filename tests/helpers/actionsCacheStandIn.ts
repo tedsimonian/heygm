@@ -10,22 +10,22 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
  */
 export const RUNNER_FOLDERS = {
   "GitHub's Mac": {
-    workspace: "Users/runner/work/infinitary-apps/infinitary-apps",
+    workspace: "Users/runner/work/heygm-apps/heygm-apps",
     temp: "Users/runner/work/_temp",
     home: "Users/runner",
   },
   "a virtual Mac": {
-    workspace: "Users/admin/actions-runner/_work/infinitary-apps/infinitary-apps",
+    workspace: "Users/admin/actions-runner/_work/heygm-apps/heygm-apps",
     temp: "Users/admin/actions-runner/_work/_temp",
     home: "Users/admin",
   },
   "GitHub's Linux machine": {
-    workspace: "home/runner/work/infinitary-apps/infinitary-apps",
+    workspace: "home/runner/work/heygm-apps/heygm-apps",
     temp: "home/runner/work/_temp",
     home: "home/runner",
   },
   "a container job": {
-    workspace: "__w/infinitary-apps/infinitary-apps",
+    workspace: "__w/heygm-apps/heygm-apps",
     temp: "__w/_temp",
     home: "github/home",
   },

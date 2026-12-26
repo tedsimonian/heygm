@@ -192,17 +192,17 @@ describe("Ticker (one clock, P5)", () => {
 // The captain's ask (INF-724): "Let journeys shorten the app's one-minute timer, in test builds only."
 describe("tickPeriodFor (a shorter tick in test builds only)", () => {
   it("lets a development or end-to-end run name a shorter period", () => {
-    expect(tickPeriodFor(false, { INFINITARY_TICK_PERIOD_MS: "2000" })).toBe(2_000);
+    expect(tickPeriodFor(false, { HEYGM_TICK_PERIOD_MS: "2000" })).toBe(2_000);
     expect(tickPeriodFor(false, {})).toBe(TICK_PERIOD_MS);
   });
 
   it("keeps a packaged build on the design's minute whatever its environment names", () => {
-    expect(tickPeriodFor(true, { INFINITARY_TICK_PERIOD_MS: "2000" })).toBe(TICK_PERIOD_MS);
+    expect(tickPeriodFor(true, { HEYGM_TICK_PERIOD_MS: "2000" })).toBe(TICK_PERIOD_MS);
   });
 
   it("ignores a period that is not a shorter whole number of milliseconds", () => {
     for (const named of ["", "0", "-2000", "1.5", "2s", String(2 * TICK_PERIOD_MS)]) {
-      expect(tickPeriodFor(false, { INFINITARY_TICK_PERIOD_MS: named })).toBe(TICK_PERIOD_MS);
+      expect(tickPeriodFor(false, { HEYGM_TICK_PERIOD_MS: named })).toBe(TICK_PERIOD_MS);
     }
   });
 });

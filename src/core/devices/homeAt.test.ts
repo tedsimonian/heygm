@@ -44,7 +44,7 @@ const SYSTEMD = process.platform !== "linux" || existsSync("/run/systemd/system"
 async function setUp(boot = 0, hears?: (event: DeviceSetupEvent) => void) {
   const sshd = await server();
   const them = otherUser();
-  const record = join(scratchDir("infinitary-home-record-"), "started");
+  const record = join(scratchDir("heygm-home-record-"), "started");
   const bundle =
     boot === 0
       ? standInBundle(record)
@@ -121,9 +121,9 @@ describe.runIf(SSH_SERVER_AVAILABLE && SYSTEMD)(
       expect(existsSync(record)).toBe(false);
     });
 
-    it("offers to connect where Infinitary already runs for that account, sending nothing", async () => {
+    it("offers to connect where HeyGM already runs for that account, sending nothing", async () => {
       const sshd = await server();
-      const data = join(scratchDir("infinitary-far-home-"), "data");
+      const data = join(scratchDir("heygm-far-home-"), "data");
       const pairing = new DevicePairing({ dir: join(data, "devices"), interfaces: () => ({}) });
       pairings.push(pairing);
       doors.push(
@@ -133,8 +133,8 @@ describe.runIf(SSH_SERVER_AVAILABLE && SYSTEMD)(
           listening: async () => {},
         }),
       );
-      const them = otherUser({ INFINITARY_USER_DATA_DIR: data });
-      const record = join(scratchDir("infinitary-home-record-"), "started");
+      const them = otherUser({ HEYGM_USER_DATA_DIR: data });
+      const record = join(scratchDir("heygm-home-record-"), "started");
       const at = await home({ ssh: sshd.ssh({ remote: them.env }), bundle: standInBundle(record) });
       const asked = await at.remote.homeAt(sshd.address);
       if (!("asks" in asked) || asked.asks !== "confirm") throw new Error("No key line.");
@@ -174,7 +174,7 @@ describe.runIf(SSH_SERVER_AVAILABLE && !SYSTEMD)("on a Linux computer without sy
  */
 describe("a root sign-in on a Linux computer", () => {
   const ROOT = "root@vps";
-  const ACCOUNT = "infinitary@vps";
+  const ACCOUNT = "heygm@vps";
   const linuxLook = (more: Partial<Look>): Look => ({
     os: "Linux",
     arch: "x86_64",
@@ -188,12 +188,12 @@ describe("a root sign-in on a Linux computer", () => {
 
   /** An ssh that makes the account, and drops the connection at the start step. */
   function standInSsh(): SshProgram {
-    const script = join(scratchDir("infinitary-home-ssh-"), "ssh.mjs");
+    const script = join(scratchDir("heygm-home-ssh-"), "ssh.mjs");
     writeFileSync(
       script,
       [
         "const words = process.argv.slice(2).join(' ');",
-        "if (words.includes('useradd')) { process.stdout.write('infinitary:account=infinitary\\n'); process.exit(0); }",
+        "if (words.includes('useradd')) { process.stdout.write('heygm:account=heygm\\n'); process.exit(0); }",
         "if (words.includes('start-at-boot')) { process.stderr.write('Connection closed by 203.0.113.5 port 22\\n'); process.exit(255); }",
         "process.exit(0);",
       ].join("\n"),
@@ -271,7 +271,7 @@ describe("a root sign-in on a Linux computer", () => {
         }),
         [ACCOUNT]: linuxLook({
           uid: 1001,
-          user: "infinitary",
+          user: "heygm",
           distro: "ubuntu",
           release: "24.04",
           sudo: "no",
@@ -307,7 +307,7 @@ describe("a root sign-in on a Linux computer", () => {
         [ACCOUNT]: linuxLook({
           arch: "aarch64",
           uid: 1001,
-          user: "infinitary",
+          user: "heygm",
           distro: "ubuntu",
           release: "24.04",
           sudo: "no",
@@ -323,7 +323,7 @@ describe("a root sign-in on a Linux computer", () => {
     const { reach, installs } = reachFor(
       {
         [ROOT]: linuxLook({ uid: 0, user: "root" }),
-        [ACCOUNT]: linuxLook({ uid: 1001, user: "infinitary", sandboxOff: true }),
+        [ACCOUNT]: linuxLook({ uid: 1001, user: "heygm", sandboxOff: true }),
       },
       false,
     );
@@ -341,7 +341,7 @@ describe("a root sign-in on a Linux computer", () => {
     const { reach, installs } = reachFor(
       {
         [ROOT]: linuxLook({ uid: 0, user: "root" }),
-        [ACCOUNT]: linuxLook({ uid: 1001, user: "infinitary", joined: true, home: other }),
+        [ACCOUNT]: linuxLook({ uid: 1001, user: "heygm", joined: true, home: other }),
         "kun@box": linuxLook({ uid: 1000, user: "kun", windowHome: other, windowDevice: "d1" }),
       },
       false,
@@ -351,7 +351,7 @@ describe("a root sign-in on a Linux computer", () => {
       step: "look",
       name: "vps",
     });
-    // An infinitary account already there is checked again after root makes it.
+    // An heygm account already there is checked again after root makes it.
     expect(await homeAt(reach, ROOT, { account: true })).toEqual({
       refused: "already-joined",
       step: "look",
@@ -389,7 +389,7 @@ describe("a root sign-in on a Linux computer", () => {
         {
           [ACCOUNT]: linuxLook({
             uid: 1001,
-            user: "infinitary",
+            user: "heygm",
             distro: "ubuntu",
             release: "24.04",
           }),
@@ -403,7 +403,7 @@ describe("a root sign-in on a Linux computer", () => {
   });
 
   it("keeps a running setup's Cancel when a second start is refused", async () => {
-    const { reach } = reachFor({ [ACCOUNT]: linuxLook({ uid: 1001, user: "infinitary" }) }, false);
+    const { reach } = reachFor({ [ACCOUNT]: linuxLook({ uid: 1001, user: "heygm" }) }, false);
     const held = new Set<string>();
     reach.once = async (key, run) => {
       if (held.has(key)) throw new Error("Already being set up.");

@@ -241,7 +241,7 @@ async function main(): Promise<number> {
     const { DECISION_APPROVAL_VERSION, decisionUse } = await runner.import<
       typeof import("../src/shared/decisionUses.ts")
     >("/src/shared/decisionUses.ts");
-    const home = join(REPO_ROOT, "node_modules", ".cache", "infinitary-inside-job-scorer");
+    const home = join(REPO_ROOT, "node_modules", ".cache", "heygm-inside-job-scorer");
     mkdirSync(home, { recursive: true });
     let baseRuntime: import("../src/core/pi/types.ts").ModelRuntime | undefined;
     let pi: import("../src/core/session/session.ts").SessionFactory | undefined;

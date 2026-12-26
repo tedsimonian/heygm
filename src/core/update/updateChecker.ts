@@ -86,7 +86,7 @@ import {
 // chip and `exe`, and installs its channel's installer itself after
 // checking the published checksum (docs/alpha.md "Updates on Windows").
 //
-// A Mac that came to Infinitary through Firstmate 3000's cask (the old-cask
+// A Mac that came to HeyGM through Firstmate 3000's cask (the old-cask
 // switch) reads that tap instead, and its notice names that cask's command,
 // so it is offered only what the command it uses installs.
 const withQuery = (url: string, name: string, value: string) => {
@@ -99,7 +99,7 @@ const releasesUrlOf = (tap: TapNames) =>
 const DEFAULT_INTERVAL_MS = 4 * 60 * 60 * 1000;
 /** How long a read of whether updates ask for a password stands: a rule written at a terminal shows within it. */
 const PASSWORD_FREE_EVERY_MS = 30_000;
-const REQUEST_HEADERS = { "User-Agent": "infinitary" };
+const REQUEST_HEADERS = { "User-Agent": "heygm" };
 
 export type UpdateChecker = {
   /** Returns the cached status for the installed channel, refreshing once it goes stale. */
@@ -1272,7 +1272,7 @@ export type CaskUpgradeOptions = {
  */
 // i18n-exempt: a shell script, never shown to a person
 const CASK_UPGRADE_SCRIPT = `trap '' PIPE HUP
-(eval "$INFINITARY_CASK_COMMAND") >/dev/null 2>&1
+(eval "$HEYGM_CASK_COMMAND") >/dev/null 2>&1
 status=$?
 echo "upgraded $status"
 exit "$status"`;
@@ -1292,7 +1292,7 @@ export function runCaskUpgrade(command: string, options: CaskUpgradeOptions = {}
       else reject(new UpdateInstallProblem(m.updateCaskFailed({ command })));
     };
     const child = spawn("/bin/sh", ["-c", CASK_UPGRADE_SCRIPT], {
-      env: { ...(options.env ?? hostEnv()), INFINITARY_CASK_COMMAND: command },
+      env: { ...(options.env ?? hostEnv()), HEYGM_CASK_COMMAND: command },
       detached: true,
       stdio: ["ignore", "pipe", "ignore"],
     });

@@ -1,7 +1,7 @@
 /**
  * What the task record says of outside items (docs/outside-intake.md, "The list"): which are
  * already in flight, which got news from a finished step, and which wait on work of their own; from
- * the answers the list step saved with `infinitary-task-axi tasks ... > file`. It never prints a
+ * the answers the list step saved with `heygm-task-axi tasks ... > file`. It never prints a
  * goal: a follow-up's goal can quote a stranger.
  */
 
@@ -23,25 +23,25 @@ export const IN_FLIGHT_TITLES = [
 ];
 
 /** `--status live`, since an idle task, such as a picks task waiting on its card, is not `open`. */
-const LIST_READ = (title) => `infinitary-task-axi tasks --status live --text "${title}" --limit 100`;
+const LIST_READ = (title) => `heygm-task-axi tasks --status live --text "${title}" --limit 100`;
 /** Every issue's waiting task names this section of the method in its goal, as the thank-yous rule relies on. */
-const WAITING_READ = 'infinitary-task-axi tasks --status live --side-effect true --text "When the work ends" --limit 100';
+const WAITING_READ = 'heygm-task-axi tasks --status live --side-effect true --text "When the work ends" --limit 100';
 /** A step on an outside item opens its goal so ("The outside request first"). */
-const NEWS_READ = (since) => `infinitary-task-axi tasks --status closed --text "Outside request (#" --since ${since} --limit 100`;
+const NEWS_READ = (since) => `heygm-task-axi tasks --status closed --text "Outside request (#" --since ${since} --limit 100`;
 const NEWS_GOAL = /^Outside request \(#(\d+)\)/;
 const CLOSED = new Set(["done", "dropped"]);
 const ANSWER_FILE = /^(?:tasks-(?:drafts|asks|picks|send|waiting|news)-\d+|goal-[A-Z][A-Z0-9]*-\d+)$/;
 
-/** One saved `infinitary-task-axi tasks` answer, decoded; an unreadable or refused one throws. */
+/** One saved `heygm-task-axi tasks` answer, decoded; an unreadable or refused one throws. */
 export function parseTaskAnswer(text, file = "answer") {
   let value;
   try {
     value = decode(text.trim());
   } catch (error) {
-    throw new Error(`${file} is not a saved infinitary-task-axi answer: ${error.message}`);
+    throw new Error(`${file} is not a saved heygm-task-axi answer: ${error.message}`);
   }
   if (!value || typeof value !== "object" || Array.isArray(value)) {
-    throw new Error(`${file} is not a saved infinitary-task-axi answer: read it again`);
+    throw new Error(`${file} is not a saved heygm-task-axi answer: read it again`);
   }
   if ("error" in value) throw new Error(`${file} holds a refused read (${value.error}): read it again`);
   return value;
@@ -107,7 +107,7 @@ export function inFlightFrom(answers, { newsSince = null, waitingTasks = false }
       rows.push(...rowsOf(answer, name));
       if (!answer.next) return rows;
       if (!/^[A-Za-z0-9_=-]+$/.test(String(answer.next))) throw new Error(`${name} holds a next page this script cannot name`);
-      command = `infinitary-task-axi tasks --next ${answer.next} --limit 100`;
+      command = `heygm-task-axi tasks --next ${answer.next} --limit 100`;
     }
   };
   const live = new Map();
@@ -133,7 +133,7 @@ export function inFlightFrom(answers, { newsSince = null, waitingTasks = false }
   const goal = (key) => {
     const name = `goal-${key}`;
     if (!(name in answers)) {
-      if (!reads.some((read) => read.file === name)) reads.push({ file: name, command: `infinitary-task-axi tasks --key ${key} --field goal` });
+      if (!reads.some((read) => read.file === name)) reads.push({ file: name, command: `heygm-task-axi tasks --key ${key} --field goal` });
       return undefined;
     }
     return goalOf(answers[name], name);

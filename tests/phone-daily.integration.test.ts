@@ -63,7 +63,7 @@ describe("the daily phone run's two commands", () => {
     [daily, releases, logs, reruns, refuse] = [[], [], {}, [], undefined];
     server = createServer((request, response) => {
       const path = new URL(request.url!, "http://github").pathname.replace(
-        "/repos/infinitary-labs/infinitary-apps/actions",
+        "/repos/tedsimonian/heygm/actions",
         "",
       );
       const all = [...daily, ...releases];
@@ -112,7 +112,7 @@ describe("the daily phone run's two commands", () => {
           cwd: dir,
           env: {
             PATH: process.env.PATH,
-            GITHUB_REPOSITORY: "infinitary-labs/infinitary-apps",
+            GITHUB_REPOSITORY: "tedsimonian/heygm",
             RUNS_TOKEN: "token",
             PAUSE_MS: "1",
             GITHUB_API_URL: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
@@ -133,12 +133,12 @@ describe("the daily phone run's two commands", () => {
     command("result", { RUN: String(RUN), ATTEMPT: String(attempt) });
 
   it("skips a day only when nothing changed a phone input since the last full pass, or a release ran every part", async () => {
-    const passed = merge("ios/Infinitary/App.swift", "feat(ios): draw a card");
+    const passed = merge("ios/HeyGM/App.swift", "feat(ios): draw a card");
     expect(await choose(passed)).toBe("run=true");
     releases = [{ id: RELEASE, sha: passed, attempts: [deal("Requested TestFlight", 10)] }];
     const desktop = merge("src/main/window.ts", "fix(window): keep its size");
     expect(await choose(desktop)).toBe("run=false");
-    const phone = merge("ios/Infinitary/App.swift", "fix(ios): draw it once");
+    const phone = merge("ios/HeyGM/App.swift", "fix(ios): draw it once");
     expect(await choose(phone)).toBe("run=true");
     // A day's run that failed a part is no full pass, and a release that ran every part leaves nothing to run.
     daily = [{ id: RUN, sha: phone, attempts: [deal("Daily", 20, true)] }];
@@ -157,10 +157,10 @@ describe("the daily phone run's two commands", () => {
   });
 
   it("reruns a failed part once, then names the part, the device and the changes since the last full pass", async () => {
-    const passed = merge("ios/Infinitary/App.swift", "feat(ios): draw a card");
+    const passed = merge("ios/HeyGM/App.swift", "feat(ios): draw a card");
     releases = [{ id: RELEASE, sha: passed, attempts: [deal("Requested TestFlight", 10)] }];
     merge("src/main/window.ts", "fix(window): keep its size");
-    const sha = merge("ios/Infinitary/Votes.swift", "feat(ios): show a card's votes");
+    const sha = merge("ios/HeyGM/Votes.swift", "feat(ios): show a card's votes");
     const gate =
       "2026-12-24T11:58:00.0000000Z Error: The phone gate failed: ipad cards-share; see its results in /x\n";
     logs = { 21: gate, 41: gate };
@@ -192,7 +192,7 @@ describe("the daily phone run's two commands", () => {
   });
 
   it("calls a job GitHub never gave a Mac neither a pass nor a break", async () => {
-    const sha = merge("ios/Infinitary/App.swift", "feat(ios): draw a card");
+    const sha = merge("ios/HeyGM/App.swift", "feat(ios): draw a card");
     const jobs = deal("Daily", 20);
     jobs[1] = { ...jobs[1]!, conclusion: "cancelled", runner_id: 0 };
     daily = [{ id: RUN, sha, attempts: [jobs] }];

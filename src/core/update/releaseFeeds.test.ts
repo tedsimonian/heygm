@@ -23,11 +23,11 @@ function publication(
       schemaVersion: 1,
       version,
       sourceCommit: "affbc83e0b6ed93d40ca01e6d287823df02e7d39",
-      zip: { asset: `Infinitary-${version}-universal.zip`, sha256, sha512, size: bytes.length },
-      dmg: { asset: `Infinitary-${version}-mac-universal.dmg`, sha256, size: bytes.length },
+      zip: { asset: `HeyGM-${version}-universal.zip`, sha256, sha512, size: bytes.length },
+      dmg: { asset: `HeyGM-${version}-mac-universal.dmg`, sha256, size: bytes.length },
       ...(options.windows && {
         windows: {
-          asset: `Infinitary-${version}-windows-x64-setup.exe`,
+          asset: `HeyGM-${version}-windows-x64-setup.exe`,
           sha256,
           size: bytes.length,
         },
@@ -36,12 +36,12 @@ function publication(
     publication: {
       channel,
       version,
-      assetName: `Infinitary-${version}-universal.zip`,
+      assetName: `HeyGM-${version}-universal.zip`,
       sha256,
       sourceCommit: "affbc83e0b6ed93d40ca01e6d287823df02e7d39",
       linux: {
-        stable: { x64: { deb: { asset: `infinitary-${version}-linux-amd64.deb`, sha256 } } },
-        alpha: { x64: { deb: { asset: `infinitary-${version}-linux-amd64.deb`, sha256 } } },
+        stable: { x64: { deb: { asset: `heygm-${version}-linux-amd64.deb`, sha256 } } },
+        alpha: { x64: { deb: { asset: `heygm-${version}-linux-amd64.deb`, sha256 } } },
       },
     },
   };
@@ -55,7 +55,7 @@ function next(
   return releaseFeedFiles({
     ...publication(version, options),
     ...(options.windows && {
-      windowsZip: { asset: `Infinitary-${version}-windows-x64.zip`, sha256 },
+      windowsZip: { asset: `HeyGM-${version}-windows-x64.zip`, sha256 },
     }),
     currentTargets: read(PUBLIC_RELEASE_NAMES.targetsFile),
     currentBuilds: read(PUBLIC_RELEASE_NAMES.buildsFile),
@@ -150,11 +150,11 @@ describe("public release feeds without cask publication", () => {
     expect(builds(files)?.channels.alpha?.systems.windows).toEqual({
       x64: {
         exe: {
-          url: `${releaseSource.downloadBase}releases/v0.5.0-alpha.9/Infinitary-0.5.0-alpha.9-windows-x64-setup.exe`,
+          url: `${releaseSource.downloadBase}releases/v0.5.0-alpha.9/HeyGM-0.5.0-alpha.9-windows-x64-setup.exe`,
           sha256,
         },
         zip: {
-          url: `${releaseSource.downloadBase}releases/v0.5.0-alpha.9/Infinitary-0.5.0-alpha.9-windows-x64.zip`,
+          url: `${releaseSource.downloadBase}releases/v0.5.0-alpha.9/HeyGM-0.5.0-alpha.9-windows-x64.zip`,
           sha256,
         },
       },
@@ -167,11 +167,11 @@ describe("public release feeds without cask publication", () => {
     files = { ...files, ...next("0.5.0", files, { windows: true }).files };
     const stableWindows = {
       exe: {
-        url: `${releaseSource.downloadBase}releases/v0.5.0/Infinitary-0.5.0-windows-x64-setup.exe`,
+        url: `${releaseSource.downloadBase}releases/v0.5.0/HeyGM-0.5.0-windows-x64-setup.exe`,
         sha256,
       },
       zip: {
-        url: `${releaseSource.downloadBase}releases/v0.5.0/Infinitary-0.5.0-windows-x64.zip`,
+        url: `${releaseSource.downloadBase}releases/v0.5.0/HeyGM-0.5.0-windows-x64.zip`,
         sha256,
       },
     };
@@ -197,12 +197,12 @@ describe("public release feeds without cask publication", () => {
   it("refuses a Windows installer under another name before any feed is written", () => {
     for (const version of ["0.5.0-alpha.9", "0.5.0"]) {
       const misnamed = publication(version, { windows: true });
-      if (misnamed.manifest.windows) misnamed.manifest.windows.asset = "Infinitary-setup.exe";
+      if (misnamed.manifest.windows) misnamed.manifest.windows.asset = "HeyGM-setup.exe";
       expect(
         () =>
           releaseFeedFiles({
             ...misnamed,
-            windowsZip: { asset: `Infinitary-${version}-windows-x64.zip`, sha256 },
+            windowsZip: { asset: `HeyGM-${version}-windows-x64.zip`, sha256 },
           }),
         version,
       ).toThrow("does not describe");
@@ -216,21 +216,21 @@ describe("public release feeds without cask publication", () => {
     const version = "0.8.15-alpha.1";
     const pub = publication(version, { windows: true });
     const arm64 = {
-      deb: { asset: `infinitary-${version}-linux-arm64.deb`, sha256 },
-      rpm: { asset: `infinitary-${version}-linux-aarch64.rpm`, sha256 },
-      appimage: { asset: `infinitary-${version}-linux-arm64.AppImage`, sha256 },
-      arch: { asset: `infinitary-alpha-bin-${version}-arm64.PKGBUILD`, sha256 },
-      nix: { asset: `infinitary-alpha-${version}-arm64.nix`, sha256 },
+      deb: { asset: `heygm-${version}-linux-arm64.deb`, sha256 },
+      rpm: { asset: `heygm-${version}-linux-aarch64.rpm`, sha256 },
+      appimage: { asset: `heygm-${version}-linux-arm64.AppImage`, sha256 },
+      arch: { asset: `heygm-alpha-bin-${version}-arm64.PKGBUILD`, sha256 },
+      nix: { asset: `heygm-alpha-${version}-arm64.nix`, sha256 },
     };
     pub.publication.linux = {
       alpha: {
-        x64: { deb: { asset: `infinitary-${version}-linux-amd64.deb`, sha256 } },
+        x64: { deb: { asset: `heygm-${version}-linux-amd64.deb`, sha256 } },
         arm64,
       },
     };
     const { files } = releaseFeedFiles({
       ...pub,
-      windowsZip: { asset: `Infinitary-${version}-windows-x64.zip`, sha256 },
+      windowsZip: { asset: `HeyGM-${version}-windows-x64.zip`, sha256 },
     });
     const parsed = parseBuilds(
       JSON.parse(files[PUBLIC_RELEASE_NAMES.buildsFile] ?? "null"),

@@ -88,9 +88,9 @@ describe("the connection serves the core to paired devices", () => {
   let frameLib: { dir: string; pins: Record<string, string> } | undefined;
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-core-connection-");
+    userDataDir = scratchDir("heygm-core-connection-");
     process.env.PI_OFFLINE = "1";
-    frameLib = panelLibraryOnDisk(scratchDir("infinitary-core-connection-lib-"));
+    frameLib = panelLibraryOnDisk(scratchDir("heygm-core-connection-lib-"));
     core = await startCore({
       ...fakeHost(userDataDir).host,
       frameLib,
@@ -694,7 +694,7 @@ describe("the connection serves the core to paired devices", () => {
           title: "Connect your MacBook Air",
           paragraphs: [
             "Your first mate stays on this computer. Your MacBook Air will show it and can run work for it.",
-            "Make a link here, then paste it into Infinitary on your MacBook Air.",
+            "Make a link here, then paste it into HeyGM on your MacBook Air.",
             "It works once, for ten minutes. Only your click can make it, so I never see it.",
           ],
           label: "Make a link",
@@ -834,7 +834,7 @@ describe("a first mate started by a command, controlled from another computer", 
   let at: string;
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-core-run-");
+    userDataDir = scratchDir("heygm-core-run-");
     process.env.PI_OFFLINE = "1";
     shell = fakeHost(userDataDir);
     core = await startCore(shell.host, { startedByCommand: true });
@@ -1008,7 +1008,7 @@ describe("a first mate started by a command, controlled from another computer", 
   });
 
   // The captain's answer notifications=window: "This computer's window,
-  // while Infinitary is running; the run never posts".
+  // while HeyGM is running; the run never posts".
   it("posts no notification from its own program", async () => {
     const cardPushes: Card[][] = [];
     const detach = core.events.subscribe((channel, payload) => {
@@ -1037,7 +1037,7 @@ describe("a first mate with its window, asked from another computer", () => {
   let at: string;
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-core-windowed-");
+    userDataDir = scratchDir("heygm-core-windowed-");
     process.env.PI_OFFLINE = "1";
     shell = fakeHost(userDataDir);
     core = await startCore(shell.host);
@@ -1104,15 +1104,15 @@ describe("a Google sign-in asked from another computer", () => {
   let at: string;
   let google: GoogleStandIn;
   const env = {
-    INFINITARY_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
-    INFINITARY_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
+    HEYGM_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
+    HEYGM_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
   };
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-core-google-return-");
+    userDataDir = scratchDir("heygm-core-google-return-");
     process.env.PI_OFFLINE = "1";
     google = await startGoogleStandIn();
-    Object.assign(process.env, env, { INFINITARY_GOOGLE_URL: google.base });
+    Object.assign(process.env, env, { HEYGM_GOOGLE_URL: google.base });
     shell = fakeHost(userDataDir);
     // The sign-in keeps its key in Secrets (docs/integrations.md, "Keys"), here on disposable custody.
     core = await startCore({
@@ -1129,7 +1129,7 @@ describe("a Google sign-in asked from another computer", () => {
     await connection?.close();
     await core?.dispose();
     await google?.close();
-    for (const name of [...Object.keys(env), "INFINITARY_GOOGLE_URL"]) delete process.env[name];
+    for (const name of [...Object.keys(env), "HEYGM_GOOGLE_URL"]) delete process.env[name];
     rmSync(userDataDir, { recursive: true, force: true });
   });
 
@@ -1247,7 +1247,7 @@ describe("words typed on a paired Mac are the captain's own words", () => {
 
   beforeAll(async () => {
     process.env.PI_OFFLINE = "1";
-    userDataDir = scratchDir("infinitary-core-paired-words-");
+    userDataDir = scratchDir("heygm-core-paired-words-");
     mock = await startMockProvider({ scenarios: [projectSetup] });
     mkdirSync(join(userDataDir, "auth"), { recursive: true, mode: 0o700 });
     writeFileSync(join(userDataDir, "auth", "models.json"), mockModelsJson(mock.port));
@@ -1281,8 +1281,8 @@ describe("words typed on a paired Mac are the captain's own words", () => {
   }
 
   it("removes a project asked in the input, and moves the projects folder asked under a card", async () => {
-    const folder = scratchDir("infinitary-paired-words-repo-");
-    const projects = scratchDir("infinitary-paired-words-projects-");
+    const folder = scratchDir("heygm-paired-words-repo-");
+    const projects = scratchDir("heygm-paired-words-projects-");
     writeFileSync(join(folder, "keep.txt"), "mine\n");
     const events: FmEvent[] = [];
     const off = core.events.subscribe((channel, event) => {
@@ -1349,14 +1349,14 @@ describe("a development run keeps the connection to loopback at its own port", (
     core = undefined;
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
-    delete process.env.INFINITARY_CONNECTION_LOOPBACK_PORT;
+    delete process.env.HEYGM_CONNECTION_LOOPBACK_PORT;
   });
 
   const boot = async (packaged: boolean) => {
     const port = await claimedPort();
-    userDataDir = scratchDir("infinitary-core-loopback-");
+    userDataDir = scratchDir("heygm-core-loopback-");
     process.env.PI_OFFLINE = "1";
-    process.env.INFINITARY_CONNECTION_LOOPBACK_PORT = String(port);
+    process.env.HEYGM_CONNECTION_LOOPBACK_PORT = String(port);
     const booted = await startCore(fakeHost(userDataDir, packaged).host);
     core = booted;
     return { port, booted };
@@ -1397,7 +1397,7 @@ describe("a development run keeps the connection to loopback at its own port", (
 });
 
 /**
- * INF-8869's finding from INF-14373: a unit run set no INFINITARY_DNS_SD, so a
+ * INF-8869's finding from INF-14373: a unit run set no HEYGM_DNS_SD, so a
  * core with an open link announced itself with macOS's own /usr/bin/dns-sd on
  * the network the run's computer is on, and one such announcement outlived the
  * run. Every unit run now hands its cores a stand-in (tests/helpers/vitestGlobalSetup.ts).
@@ -1411,23 +1411,23 @@ describe("a core a unit test boots announces only to the run's own dns-sd stand-
     core = undefined;
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
-    delete process.env.INFINITARY_CONNECTION_LOOPBACK_PORT;
+    delete process.env.HEYGM_CONNECTION_LOOPBACK_PORT;
   });
 
   it("an open link's announcement runs the stand-in in the run's own folder", async () => {
-    userDataDir = scratchDir("infinitary-core-announce-");
+    userDataDir = scratchDir("heygm-core-announce-");
     const port = await claimedPort();
     process.env.PI_OFFLINE = "1";
-    process.env.INFINITARY_CONNECTION_LOOPBACK_PORT = String(port);
+    process.env.HEYGM_CONNECTION_LOOPBACK_PORT = String(port);
     core = await startCore(fakeHost(userDataDir).host);
     await core.dispatch("inf:devices:invite", [{ kind: "mac" }]);
-    const dnsSd = process.env.INFINITARY_DNS_SD;
+    const dnsSd = process.env.HEYGM_DNS_SD;
     expect(dnsSd, "the unit run names no dns-sd stand-in").toBeDefined();
     expect(dnsSd?.startsWith(`${process.env[RUN_ROOT_ENV]}/`)).toBe(true);
     // The stand-in writes each run's arguments beside itself (tests/helpers/dnsSdStandIn.ts);
     // other test files share it, so this core's run is the one at its own port.
     const args = join(dirname(dnsSd ?? ""), "args");
-    const announced = (line: string) => /^-R .+ _infinitary\._tcp local\. (\d+)$/.exec(line)?.[1];
+    const announced = (line: string) => /^-R .+ _heygm\._tcp local\. (\d+)$/.exec(line)?.[1];
     await vi.waitFor(
       () =>
         expect(

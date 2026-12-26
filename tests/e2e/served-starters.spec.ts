@@ -53,7 +53,7 @@ function seedGrokKey(userDataDir: string): void {
 
 async function standInFeed(body: ServedStarters): Promise<{ url: string; server: Server }> {
   const server = createServer((request, response) => {
-    if (request.url !== "/infinitary-starters.json") {
+    if (request.url !== "/heygm-starters.json") {
       response.writeHead(404).end();
       return;
     }
@@ -61,21 +61,21 @@ async function standInFeed(body: ServedStarters): Promise<{ url: string; server:
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   const { port } = server.address() as AddressInfo;
-  return { url: `http://127.0.0.1:${port}/infinitary-starters.json`, server };
+  return { url: `http://127.0.0.1:${port}/heygm-starters.json`, server };
 }
 
 test("a served starter list places a newly signed-in model at its served level, offline after one read", async () => {
   const grok = starterFor("xai", "medium");
   const key = `xai/${grok}`;
   const served: ServedStarters = { schema: 1, starters: { xai: { [grok]: ["high"] } } };
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("heygm-e2e-");
 
   // Part 1: the feed answers, and the app keeps its answer.
   const feed = await standInFeed(served);
   try {
     const first = await launchApp({
       userDataDir,
-      env: { INFINITARY_STARTERS_URL: feed.url },
+      env: { HEYGM_STARTERS_URL: feed.url },
     });
     try {
       await expect

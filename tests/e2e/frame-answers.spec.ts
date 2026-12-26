@@ -70,7 +70,7 @@ async function release(app: ElectronApplication, channel: string, fail: boolean)
 }
 
 test("an answer to a replaced card page never settles the request of the page that replaced it", async () => {
-  const userDataDir = scratchDir("infinitary-frame-answers-");
+  const userDataDir = scratchDir("heygm-frame-answers-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: "tide-check",
@@ -110,7 +110,7 @@ test("an answer to a replaced card page never settles the request of the page th
   });
   db.close();
   const launched = await launchApp({ userDataDir });
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   const transcript: string[] = [];
   const { app, page } = launched;
   const frame = cardBody(page, TITLE);

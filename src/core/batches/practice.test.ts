@@ -230,8 +230,8 @@ describe("a practice combine of the changes waiting in line", () => {
       changes: [member],
       at: AT,
     });
-    const open = combined(EMPTY_BATCH_RECORD, batch, { branch: "infinitary-batch/31", at: AT });
-    run(at.home, "push", "--quiet", "origin", `${batch.head}:refs/heads/infinitary-batch/31`);
+    const open = combined(EMPTY_BATCH_RECORD, batch, { branch: "heygm-batch/31", at: AT });
+    run(at.home, "push", "--quiet", "origin", `${batch.head}:refs/heads/heygm-batch/31`);
     const onOpen = { head: batch.head, members: [{ taskId: member.taskId, head: member.head }] };
     const first = { ...report(at, "task-first", "'tax'", 1_000, batch.head), onBatch: onOpen };
     const second = { ...report(at, "task-second", "'fee'", 2_000, batch.head), onBatch: onOpen };
@@ -325,8 +325,8 @@ describe("a practice combine of the changes waiting in line", () => {
       changes: [member],
       at: AT,
     });
-    const open = combined(EMPTY_BATCH_RECORD, batch, { branch: "infinitary-batch/31", at: AT });
-    run(at.home, "push", "--quiet", "origin", `${batch.head}:refs/heads/infinitary-batch/31`);
+    const open = combined(EMPTY_BATCH_RECORD, batch, { branch: "heygm-batch/31", at: AT });
+    run(at.home, "push", "--quiet", "origin", `${batch.head}:refs/heads/heygm-batch/31`);
     const legend = change(at, {
       taskId: "task-legend",
       title: "feat(chart): draw a legend",
@@ -603,7 +603,7 @@ describe("a practice combine of the changes waiting in line", () => {
       changes: [parser],
       at: AT,
     });
-    run(at.home, "push", "--quiet", "origin", `${batch.head}:refs/heads/infinitary-batch/7`);
+    run(at.home, "push", "--quiet", "origin", `${batch.head}:refs/heads/heygm-batch/7`);
     const waiting = {
       ...report(at, "task-waiting", "'date', 'total', 'tax'", 2_000, batch.head),
       onBatch: { head: batch.head, members: [{ taskId: parser.taskId, head: parser.head }] },
@@ -788,8 +788,8 @@ describe("a practice combine of the changes waiting in line", () => {
       changes: [other],
       at: AT,
     });
-    run(at.home, "push", "--quiet", "origin", `${batch.head}:refs/heads/infinitary-batch/41`);
-    const { open } = combined(EMPTY_BATCH_RECORD, batch, { branch: "infinitary-batch/41", at: AT });
+    run(at.home, "push", "--quiet", "origin", `${batch.head}:refs/heads/heygm-batch/41`);
+    const { open } = combined(EMPTY_BATCH_RECORD, batch, { branch: "heygm-batch/41", at: AT });
     home.set({ open, line: marked.line.slice(1) });
 
     await rebuilds.tryLine(repo);
@@ -927,8 +927,8 @@ describe("a practice combine of the changes waiting in line", () => {
       changes: [member],
       at: AT,
     });
-    const open = combined(EMPTY_BATCH_RECORD, batch, { branch: "infinitary-batch/31", at: AT });
-    run(at.home, "push", "--quiet", "origin", `${batch.head}:refs/heads/infinitary-batch/31`);
+    const open = combined(EMPTY_BATCH_RECORD, batch, { branch: "heygm-batch/31", at: AT });
+    run(at.home, "push", "--quiet", "origin", `${batch.head}:refs/heads/heygm-batch/31`);
     const onOpen = { head: batch.head, members: [{ taskId: member.taskId, head: member.head }] };
     const first = { ...report(at, "task-first", "'tax'", 1_000, batch.head), onBatch: onOpen };
     const second = { ...report(at, "task-second", "'fee'", 2_000, batch.head), onBatch: onOpen };
@@ -981,7 +981,7 @@ describe("a practice combine of the changes waiting in line", () => {
     write(
       at.bare,
       "hooks/pre-receive",
-      '#!/bin/sh\nwhile read old new ref; do case "$ref" in refs/infinitary/*) echo "refs/infinitary is not accepted" >&2; exit 1;; esac; done\n',
+      '#!/bin/sh\nwhile read old new ref; do case "$ref" in refs/heygm/*) echo "refs/heygm is not accepted" >&2; exit 1;; esac; done\n',
     );
     chmodSync(hook, 0o755);
     const first = report(at, "task-first", "'date', 'total', 'tax'", 1_000);
@@ -1016,10 +1016,10 @@ describe("a practice combine of the changes waiting in line", () => {
       at: AT,
     });
     const openHeld = combined(EMPTY_BATCH_RECORD, heldBatch, {
-      branch: "infinitary-batch/521",
+      branch: "heygm-batch/521",
       at: AT,
     });
-    run(at.home, "push", "--quiet", "origin", `${heldBatch.head}:refs/heads/infinitary-batch/521`);
+    run(at.home, "push", "--quiet", "origin", `${heldBatch.head}:refs/heads/heygm-batch/521`);
     const csv = report(at, "task-csv", "'PDF', 'CSV'", 1_000);
     const json: BatchChange = {
       ...report(at, "task-json", "'PDF', 'JSON'", 2_000, button.head),
@@ -1062,7 +1062,7 @@ describe("a practice combine of the changes waiting in line", () => {
     expect(told.practice).toBe(true);
     expect(told.branch.startsWith(PRACTICE_REF_PREFIX)).toBe(true);
     expect(carries).toEqual([button.title, csv.title, title.title]);
-    expect(run(at.bare, "rev-parse", "refs/heads/infinitary-batch/521")).toBe(heldBatch.head);
+    expect(run(at.bare, "rev-parse", "refs/heads/heygm-batch/521")).toBe(heldBatch.head);
     expect(home.snapshot()).toEqual({
       onto: heldBatch.head,
       held: true,
@@ -1111,7 +1111,7 @@ describe("a practice combine of the changes waiting in line", () => {
       at: AT,
     });
     const openHeld = combined(EMPTY_BATCH_RECORD, heldBatch, {
-      branch: "infinitary-batch/522",
+      branch: "heygm-batch/522",
       at: AT,
     });
     const clashing = report(at, "task-wait", "'wait'", 300);
@@ -1216,10 +1216,10 @@ describe("a practice combine of the changes waiting in line", () => {
       at: AT,
     });
     const openHeld = combined(EMPTY_BATCH_RECORD, heldBatch, {
-      branch: "infinitary-batch/1142",
+      branch: "heygm-batch/1142",
       at: AT,
     });
-    run(at.home, "push", "--quiet", "origin", `${heldBatch.head}:refs/heads/infinitary-batch/1142`);
+    run(at.home, "push", "--quiet", "origin", `${heldBatch.head}:refs/heads/heygm-batch/1142`);
     const heldOpen = openHeld.open;
     if (!heldOpen) throw new Error("expected open held batch");
     // Writes the shared report file: it fits on the held version alone, and clashes only with the fix.
@@ -1326,7 +1326,7 @@ describe("a practice combine of the changes waiting in line", () => {
     const record: BatchRecord = {
       ...EMPTY_BATCH_RECORD,
       open: {
-        branch: "infinitary-batch/1",
+        branch: "heygm-batch/1",
         base: "9".repeat(40),
         head: heldHead,
         since: 100,
@@ -1451,7 +1451,7 @@ describe("a version rebuilt on a practice version when the open batch drops a ch
   // change still waiting ahead of it, it is judged behind that change when the open batch drops
   // one of its own, never against the open batch alone, whose version leaves that change out.
 
-  const BRANCH = "infinitary-batch/31";
+  const BRANCH = "heygm-batch/31";
 
   /** One batch pass as `Batches` runs these two steps: the open batch's recheck, then practice. */
   function passesAt(at: Host, start: Partial<BatchRecord>) {

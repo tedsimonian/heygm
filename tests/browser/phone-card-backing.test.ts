@@ -31,7 +31,7 @@ beforeAll(async () => {
       cardHost: { postMessage: async () => null },
     },
   };
-  await import("../../ios/Infinitary/CardRuntime/cardHost");
+  await import("../../ios/HeyGM/CardRuntime/cardHost");
 });
 
 beforeEach(() => {

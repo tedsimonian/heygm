@@ -231,10 +231,10 @@ describe("the reach check before a move", () => {
   it("with built-in Tailscale on, listens there too and offers its Tailscale address after its own, which the old home and your devices reach through their own built-in Tailscale", async () => {
     const [own, tailnetPort] = await Promise.all([claimedPort(), claimedPort()]);
     const tailscaleAt = `100.64.0.42:${CONNECTION_PORT}`;
-    const dnsAt = `infinitary-mac-mini.tail1234.ts.net:${CONNECTION_PORT}`;
+    const dnsAt = `heygm-mac-mini.tail1234.ts.net:${CONNECTION_PORT}`;
     const minisTailnet = await builtInTailscale({
       tailscaleIPs: ["100.64.0.42"],
-      dnsName: "infinitary-mac-mini.tail1234.ts.net",
+      dnsName: "heygm-mac-mini.tail1234.ts.net",
       listenMap: { [String(CONNECTION_PORT)]: `127.0.0.1:${tailnetPort}` },
     });
     // The old home's own device reaches Mac mini's Tailscale address on the stand-in tailnet.
@@ -351,7 +351,7 @@ describe("the reach check before a move", () => {
       { length: PAIRING_LINK_ALSO_MAX + 1 },
       (_, i) => `10.0.0.${i + 1}:47623`,
     );
-    const tailnet = ["100.64.0.42:47623", "infinitary-mac-mini.tail1234.ts.net:47623"];
+    const tailnet = ["100.64.0.42:47623", "heygm-mac-mini.tail1234.ts.net:47623"];
     expect(withTailnet(own, tailnet)).toEqual([
       ...own.slice(0, PAIRING_LINK_ALSO_MAX - 1),
       ...tailnet,

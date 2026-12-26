@@ -5,7 +5,7 @@ On that answer's card the captain chose "Let the first mate speak mid-turn, told
 
 What the first mate is now told:
 
-- A new tool, `say_on_call` (`infinitary-app-axi say-on-call` on commands), takes `words` and says them on the live call now, as the reply to the spoken messages the turn has read, and the turn goes on. The call's reply line at the turn's end is then not spoken again. With no live call waiting on a message the turn read, it says nothing and answers so.
+- A new tool, `say_on_call` (`heygm-app-axi say-on-call` on commands), takes `words` and says them on the live call now, as the reply to the spoken messages the turn has read, and the turn goes on. The call's reply line at the turn's end is then not spoken again. With no live call waiting on a message the turn read, it says nothing and answers so.
 - The spoken-call note under a spoken message gains one sentence: answer the spoken words before any other work in the turn, saying the answer with `say_on_call` once it is known, then doing the rest; without it, only the closing words are spoken, after the whole turn.
 
 Homes: when and how to say it is the tool's description and its `words` parameter; answering first is the spoken-call note (`spokenOnACallNote`, a wake line served only under a spoken message).

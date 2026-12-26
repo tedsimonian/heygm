@@ -32,12 +32,12 @@
 #              commit and the writer's summary go to OUT. Never commits or
 #              pushes.
 #
-# A rehearsal against a tap that does not exist yet - Infinitary's own,
+# A rehearsal against a tap that does not exist yet - HeyGM's own,
 # before its first release - starts from an empty tap and says so.
 #
 # Environment: TAP_URL; WORK, a scratch directory; NAMES, whose tap it is:
-# infinitary (the default) or firstmate, for the old-cask switch, which
-# publishes Infinitary under Firstmate 3000's casks, tags and update files
+# heygm (the default) or firstmate, for the old-cask switch, which
+# publishes HeyGM under Firstmate 3000's casks, tags and update files
 # (docs/alpha.md "The old-cask switch"). live and rehearsal:
 # CHANNEL, VERSION, ZIP_NAME, SHA256, SOURCE_COMMIT; DOWNLOAD_URL, the public
 # download that was fetched back and verified - the channel's target must
@@ -75,11 +75,11 @@ SCRIPTS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TAP="$WORK/tap"
 SUMMARY="$WORK/tap-publication.json"
 VERIFIED="$WORK/verified-downloads"
-NAMES="${NAMES:-infinitary}"
+NAMES="${NAMES:-heygm}"
 case "$NAMES" in
-  infinitary) TARGETS_FILE=infinitary-updates.json BUILDS_FILE=infinitary-builds.json ;;
+  heygm) TARGETS_FILE=heygm-updates.json BUILDS_FILE=heygm-builds.json ;;
   firstmate) TARGETS_FILE=firstmate-3000-updates.json BUILDS_FILE=firstmate-3000-builds.json ;;
-  *) fail "NAMES $NAMES is not infinitary or firstmate" ;;
+  *) fail "NAMES $NAMES is not heygm or firstmate" ;;
 esac
 mkdir -p "$WORK"
 rm -f "$VERIFIED"
@@ -259,9 +259,9 @@ for ATTEMPT in 1 2 3 4 5; do
   style_casks
   git -C "$TAP" add -- "${FILES[@]}"
   if [[ "$KIND" == publication && "$NAMES" == firstmate ]]; then
-    MESSAGE=(-m "chore: switch firstmate-3000 to infinitary $VERSION ($CHANNEL)")
+    MESSAGE=(-m "chore: switch firstmate-3000 to heygm $VERSION ($CHANNEL)")
   elif [[ "$KIND" == publication ]]; then
-    MESSAGE=(-m "chore: publish infinitary $VERSION ($CHANNEL)")
+    MESSAGE=(-m "chore: publish heygm $VERSION ($CHANNEL)")
   else
     MESSAGE=(-m "chore: republish $NAMES casks" -m "$(summary notes)")
   fi

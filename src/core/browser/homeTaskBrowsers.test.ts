@@ -99,7 +99,7 @@ describe("a closed task's browser", () => {
 // (tests/e2e/main-thread-freeze.spec.ts). Only a close reaches a browser.
 describe("an open task's change after a restart", () => {
   it("reads no kept page, which the task's own browser read still finds", async () => {
-    const folders = scratchDir("infinitary-task-folders-");
+    const folders = scratchDir("heygm-task-folders-");
     const kept = keptPagesIn((taskId) => join(folders, taskId));
     const reads: string[] = [];
     const keptPages: KeptPages = {
@@ -183,7 +183,7 @@ const PAIRED: { device: DeviceView; site: SavedSignIn }[] = [
 ];
 
 function homeWith(paired: typeof PAIRED) {
-  const dir = scratchDir("infinitary-home-computers-");
+  const dir = scratchDir("heygm-home-computers-");
   const asked: [string, string, unknown][] = [];
   const contacts = new Set<(contact: WorkDeviceContact) => void>();
   let policy: EffectivePolicy = NO_POLICY;

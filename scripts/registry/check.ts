@@ -191,7 +191,7 @@ export async function appTools(runner: Awaited<ReturnType<typeof openModuleRunne
   return {
     checkListing: (source) => checkListing(source, join(REPO_ROOT, "resources", "runbooks")),
     fetchFiles: async ({ repository, commit, folder }) => {
-      const workDir = mkdtempSync(join(tmpdir(), "infinitary-registry-"));
+      const workDir = mkdtempSync(join(tmpdir(), "heygm-registry-"));
       try {
         const fetched = await fetchPluginSource({
           source: "git",

@@ -159,7 +159,9 @@ describe("a change's local unit-file rounds", () => {
   });
 
   it("repeats nothing when the change edits no test file", () => {
-    expect(selectRepeats(["docs/testing.md", ".github/workflows/ci.yml"], () => true)).toEqual({
+    expect(
+      selectRepeats(["docs/testing.md", ".github/upstream-workflows/ci.yml"], () => true),
+    ).toEqual({
       repeat: [],
       onMac: [],
     });
@@ -282,13 +284,12 @@ describe("the local rounds' place in the load line", () => {
     const wide = { repeat: files(3, "edited"), once: files(323, "readers"), onMac: [] };
     // A task program's own group on Linux where the person's systemd holds task programs, laid out as
     // src/core/crewGroups.ts makes it, with the crew slice's limit and "max" in every other group's memory.max.
-    const crewSlice =
-      "/user.slice/user-1000.slice/user@1000.service/infinitary.slice/infinitary-crew.slice";
+    const crewSlice = "/user.slice/user-1000.slice/user@1000.service/heygm.slice/heygm-crew.slice";
     const linux =
       (crewMaxBytes: number) =>
       (path: string): string | undefined =>
         path === "/proc/self/cgroup"
-          ? `0::${crewSlice}/infinitary-crew-INF_16199.slice/infinitary-task-INF_16199-3.scope\n`
+          ? `0::${crewSlice}/heygm-crew-INF_16199.slice/heygm-task-INF_16199-3.scope\n`
           : path === `/sys/fs/cgroup${crewSlice}/memory.max`
             ? `${crewMaxBytes}\n`
             : path.endsWith("/memory.max") && path !== "/sys/fs/cgroup/memory.max"
@@ -471,7 +472,7 @@ describe("the pull request's direct-reader round", () => {
   // INF-2473's break: a ci.yml change broke the Linux gate's workflow test, an
   // integration file the round listed and never ran.
   it("runs an integration reader of a changed workflow", () => {
-    const { run } = selectLinuxReach([".github/workflows/ci.yml"]);
+    const { run } = selectLinuxReach([".github/upstream-workflows/ci.yml"]);
     expect(run).toContain("tests/release-workflows-pr-checks.test.ts");
   });
 
@@ -504,7 +505,7 @@ describe("the pull request's direct-reader round", () => {
   it("finds a Mac reader behind an import alias in a checkout other than the folder it started in", () => {
     const words = ["src", "shared", "updateWords.ts"].join("/");
     const macReader = ["tests", "cask-consumers.test.ts"].join("/");
-    const checkout = realpathSync(scratchDir("infinitary-other-checkout-"));
+    const checkout = realpathSync(scratchDir("heygm-other-checkout-"));
     for (const file of [
       "tsconfig.node.json",
       "tsconfig.web.json",

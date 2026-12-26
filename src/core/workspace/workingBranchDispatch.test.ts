@@ -54,7 +54,7 @@ describe("dispatchBase working branch", () => {
     await expect(at("absent").dispatchBase(dir)).rejects.toThrow(/absent/);
   });
 
-  // A repository's own .infinitary files are read from its default branch
+  // A repository's own .heygm files are read from its default branch
   // even while work goes into another one (docs/forge.md, "The working branch").
   it("reads the default branch for a project's own files while staging is set", async () => {
     const dir = isolated();

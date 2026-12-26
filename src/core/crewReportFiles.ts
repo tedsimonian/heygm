@@ -315,11 +315,11 @@ export function startHomeCrewReportFiles({
       (done) => {
         if (done && done.removed + done.refused > 0)
           console.info(
-            `[infinitary] removed ${done.removed} crew status report files nothing names (${done.bytes} bytes), kept ${done.kept}, could not remove ${done.refused}`,
+            `[heygm] removed ${done.removed} crew status report files nothing names (${done.bytes} bytes), kept ${done.kept}, could not remove ${done.refused}`,
           );
       },
       // i18n-exempt: a line in the app's own log, read in English like its others
-      (error) => console.warn("[infinitary] crew status report files were left alone:", error),
+      (error) => console.warn("[heygm] crew status report files were left alone:", error),
     );
   });
 }

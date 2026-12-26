@@ -60,7 +60,7 @@ function OwnUpdateIndicator() {
       60 * 60 * 1000,
     );
     // A paired phone or Mac started this computer's update: the notice opens and follows it.
-    const unsubscribe = window.infinitary.update.onAsked(() => followAskedUpdate());
+    const unsubscribe = window.heygm.update.onAsked(() => followAskedUpdate());
     return () => {
       clearInterval(interval);
       unsubscribe();

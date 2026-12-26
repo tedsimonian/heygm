@@ -23,7 +23,7 @@ export function homeTakesReviewModels(mac: ThisMac | null): boolean {
   return !isView(mac) || mac.reviewModelMenu === true;
 }
 
-const PREFIX = "infinitary.reviewModelPick.";
+const PREFIX = "heygm.reviewModelPick.";
 
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem" | "key" | "length">;
 

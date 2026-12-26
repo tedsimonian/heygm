@@ -19,7 +19,7 @@ How the pill looks and moves is the design skill's `components/core/ProjectFocus
 | The first mate's line | `project_filter`, written by `projectFilterLine` in `src/core/orchestrator/firstmateContext.ts` |
 | The panels it takes off the rails | `src/shared/panelProjects.ts` (`panelShowsIn`, `offForFocus`), read by `PanelMount` in `src/renderer/src/plugins/Rail.tsx`, Settings → Panels (`PanelsTab.tsx`, `ProjectsPicker.tsx`), command search (`panelCommands.ts`) and the window's panel answer (`panelMounts.ts`) |
 | The keys | `project-focus.open` and `project-focus.clear` (`docs/keyboard.md`) |
-| The phone's own focus | `PhoneProjectFocus` in InfinitaryKit, drawn by `PhoneProjectFilter.swift` (below, "On the phone") |
+| The phone's own focus | `PhoneProjectFocus` in HeyGMKit, drawn by `PhoneProjectFilter.swift` (below, "On the phone") |
 | The phone's cards held back | `PhoneProjectFocus.holdsBack`, `shown` and `LetThrough`, read by `ReadOnlySession.stack` and `pointAt` and by Home's row in `PhoneCards.swift` |
 | The phone's conversation | `ReadOnlySession.conversationFocus`, read by the strip (`readStrip`) and the Conversation sheet (`PhoneConversationModel`); `PhoneConversation.waiting` holds back what Home holds back |
 

@@ -45,20 +45,20 @@ describe("a Playwright run's evidence directory", () => {
     // The runner loading its config again keeps it.
     expect(runDir(env, new Date())).toBe(dir);
     // A worker inherits it: the runner's pid, not its own.
-    expect(runDir({ INFINITARY_E2E_RUN: "20260930T194900Z-4242", TEST_WORKER_INDEX: "3" })).toBe(
+    expect(runDir({ HEYGM_E2E_RUN: "20260930T194900Z-4242", TEST_WORKER_INDEX: "3" })).toBe(
       join(RUNS_DIR, "20260930T194900Z-4242"),
     );
   });
 
   it("is never one a runner inherited from another process, which Playwright would clear", () => {
-    const env: NodeJS.ProcessEnv = { INFINITARY_E2E_RUN: "20260930T194900Z-4242" };
+    const env: NodeJS.ProcessEnv = { HEYGM_E2E_RUN: "20260930T194900Z-4242" };
     const at = new Date("2026-10-01T08:00:00Z");
 
     expect(runDir(env, at)).toBe(join(RUNS_DIR, runName(at, process.pid)));
   });
 
   function workingCopy(runs: string[], loose: string[] = []): string {
-    const root = scratchDir("infinitary-evidence-");
+    const root = scratchDir("heygm-evidence-");
     for (const run of runs) mkdirSync(join(root, RUNS_DIR, run, "a-test"), { recursive: true });
     for (const name of loose) {
       mkdirSync(join(root, "test-results", name), { recursive: true });
@@ -101,6 +101,6 @@ describe("a Playwright run's evidence directory", () => {
     expect(
       liveRuns(root, (pid) => (pid === RUNNER ? Date.parse("2026-09-30T12:00:03Z") : undefined)),
     ).toEqual([]);
-    expect(liveRuns(scratchDir("infinitary-evidence-"), started)).toEqual([]);
+    expect(liveRuns(scratchDir("heygm-evidence-"), started)).toEqual([]);
   });
 });

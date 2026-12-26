@@ -22,12 +22,12 @@ import { createLinuxSecretCustody, loadLibsecretApi } from "../../src/main/host/
 // marker and private login keyring. No platform operation runs on the runner.
 const [phase, expected] = process.argv.slice(2);
 assert.equal(homedir(), "/home/sealcheck");
-assert.equal((await readFile("/etc/infinitary-guest", "utf8")).trim(), "linux-secrets");
+assert.equal((await readFile("/etc/heygm-guest", "utf8")).trim(), "linux-secrets");
 const api = loadLibsecretApi();
 assert(api);
-const name = "Infinitary Secrets (development)";
+const name = "HeyGM Secrets (development)";
 const keyring = createLinuxSecretCustody(api, { store: name });
-const standbyName = "Infinitary Standby Secrets (development)";
+const standbyName = "HeyGM Standby Secrets (development)";
 const standbyKeyring = createLinuxSecretCustody(api, { store: standbyName });
 const standby = () =>
   linuxSealedCustody({
@@ -172,7 +172,7 @@ if (phase === "no-chip") {
   assert.equal((await keyring.read("authority-head")).kind, "absent");
   const copy = await keyring.read("root");
   assert(copy.kind === "value" && copiedRoot(dir, copy.bytes)?.root.equals(original.bytes));
-  const parent = join(homedir(), ".local", "share", "infinitary-credentials");
+  const parent = join(homedir(), ".local", "share", "heygm-credentials");
   const stores = await readdir(parent);
   const plainKeys = [original.bytes];
   for (const slot of standbySlots) {

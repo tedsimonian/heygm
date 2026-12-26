@@ -180,7 +180,7 @@ describe("the deliverable axis (Task B)", () => {
     // Its answer, on a card it does not go on from, closes it.
     specs[0]?.onCard?.({
       title: "The Secrets test app is signed with your Developer ID identity",
-      body: "<p>Every signature names team 9T2J7MNUP9.</p><p>Each has hardened runtime and a timestamp.</p>",
+      body: "<p>Every signature names team TEAMID0001.</p><p>Each has hardened runtime and a timestamp.</p>",
       actions: [
         { id: "noted", label: "Got it", default: true },
         { id: "recheck", label: "Check the signatures again" },
@@ -222,7 +222,7 @@ describe("the deliverable axis (Task B)", () => {
     const { taskId } = await supervisor.intake.commission({
       title: "Build the agreed iOS app card, Activity and tab fixes",
       intent: {
-        goal: "Build the approved INF-944 plan for the Infinitary iOS app as one change. Before deciding the action buttons, first show the captain a playable preview comparing the Mac's row buttons with glass buttons on its own card, and build the buttons only after he picks.",
+        goal: "Build the approved INF-944 plan for the HeyGM iOS app as one change. Before deciding the action buttons, first show the captain a playable preview comparing the Mac's row buttons with glass buttons on its own card, and build the buttons only after he picks.",
         userWords: "the action buttons are WAY too big... looking very odd on the phone.",
         constraints: [
           {
@@ -646,11 +646,11 @@ describe("the deliverable axis (Task B)", () => {
             appToolCommands: () => true,
             taskCommands: {
               grant: (taskId: string) => ({
-                env: { INFINITARY_AXI_KEY: `/k/${taskId}` },
+                env: { HEYGM_AXI_KEY: `/k/${taskId}` },
                 path: [],
               }),
               grantAppTools: (taskId: string) => ({
-                env: { INFINITARY_AXI_KEY: `/k/${taskId}` },
+                env: { HEYGM_AXI_KEY: `/k/${taskId}` },
                 path: ["/app/axi-bin"],
               }),
             },
@@ -711,7 +711,7 @@ describe("the deliverable axis (Task B)", () => {
     for (const { filed } of [tools, commands])
       expect(filed.prompt).toContain("card with the {{tool:tasks}} query");
     expect(tools.brief).toContain("card with the tasks query");
-    expect(commands.brief).toContain("card with the infinitary-task-axi tasks query");
+    expect(commands.brief).toContain("card with the heygm-task-axi tasks query");
     expect(commands.brief).not.toContain("{{tool:");
     // A change is handed its origin's findings, so the line goes in commands words too.
     const change = await filedFollowup("fix", true);
@@ -838,7 +838,7 @@ describe("the deliverable axis (Task B)", () => {
     expect(reread?.rows[0]?.brief).toBe(brief);
     expect(handedCard(reread?.rows[0]?.brief ?? "").body).toBe(fullCard);
     expect(reread?.rows[0]?.brief).toContain('"tiltDeg":57');
-    const evidence = process.env.INFINITARY_SPEC_DELIVERY_EVIDENCE;
+    const evidence = process.env.HEYGM_SPEC_DELIVERY_EVIDENCE;
     if (evidence)
       writeFileSync(
         evidence,
@@ -1209,7 +1209,7 @@ describe("branch_from a closed task whose work is still on another computer", ()
               });
               // Claimed for its start, with its working copy still being made.
               if (status === "starting") expect(tasks.starts.claimForDispatch(id)).toBe(true);
-              const keptRef = `refs/infinitary/kept/${id}`;
+              const keptRef = `refs/heygm/kept/${id}`;
               if (saved)
                 tasks.note(id, "working copy removed - work saved first", {
                   news: false,

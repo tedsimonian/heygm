@@ -4,7 +4,7 @@ import { ESLint } from "eslint";
 import ts from "typescript";
 
 export const repoRoot = resolve(__dirname, "../..");
-const rulePath = resolve(repoRoot, ".claude/skills/infinitary-design/_adherence.oxlintrc.json");
+const rulePath = resolve(repoRoot, ".claude/skills/heygm-design/_adherence.oxlintrc.json");
 
 export type RestrictedRule = { selector: string; message: string };
 

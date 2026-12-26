@@ -9,10 +9,10 @@ type Entry = { chip?: string; system: string; image?: string; runner?: string };
 type Step = { name?: string; uses?: string; run?: string; with?: Record<string, unknown> };
 type CheckJob = { steps: Step[]; strategy: { matrix: { include: Entry[] } } };
 
-const packages = loadYamlFile(".github/workflows/linux-packages.yml") as {
+const packages = loadYamlFile(".github/upstream-workflows/linux-packages.yml") as {
   jobs: { check: CheckJob; "check-arm64": CheckJob };
 };
-const fill = loadYamlFile(".github/workflows/check-images.yml") as {
+const fill = loadYamlFile(".github/upstream-workflows/check-images.yml") as {
   on: { schedule: { cron: string }[]; push: { paths: string[]; branches: string[] } };
   jobs: { linux: { strategy: { matrix: { include: Entry[] } } } };
 };

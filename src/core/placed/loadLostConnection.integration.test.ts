@@ -35,7 +35,7 @@ type Run = { output: () => string; errors: () => string; ended: Promise<number |
 function run(program: string, argv: string[], env: NodeJS.ProcessEnv): Run {
   const child = spawn(program, argv, {
     cwd: scratchDir("load-lost-cwd-"),
-    env: hostEnv({ INFINITARY_LOAD_HOLD: "", ...env }),
+    env: hostEnv({ HEYGM_LOAD_HOLD: "", ...env }),
     stdio: ["ignore", "pipe", "pipe"],
   });
   undo.push(() => {
@@ -120,7 +120,7 @@ it("keeps a waiting run through a lost connection, and ends one whose key went m
   const start = (task: string): Run => {
     const shell: TaskShell = channel.grant(task, { load: line.forTask(task) });
     return run(
-      join(bin, "infinitary-load-axi"),
+      join(bin, "heygm-load-axi"),
       [...declared, process.execPath, "-e", `console.log("${task} ran")`],
       { ...shell.env, [AXI_ADDRESS_ENV]: way.address },
     );
@@ -187,7 +187,7 @@ it("ends a started run's processor charge although its first receipt was lost", 
     });
     const program = `console.log("${task} ran"); setInterval(() => { if (require("node:fs").existsSync(process.argv[1])) process.exit(7) }, 50)`;
     return run(
-      join(bin, "infinitary-load-axi"),
+      join(bin, "heygm-load-axi"),
       ["run", "--processors", processors, "--memory-mib", "256", "--"].concat([
         process.execPath,
         "-e",
@@ -247,7 +247,7 @@ it("ends a started run's processor charge although its first receipt was lost", 
  */
 const ANSWERS = {
   W: "state: waiting\nahead: 1\nreason: room\nretrySeconds: 2",
-  L: "error: infinitary-load-axi could not reach Infinitary: curl: (7) Failed to connect\ncode: CLAIM_UNREACHED",
+  L: "error: heygm-load-axi could not reach HeyGM: curl: (7) Failed to connect\ncode: CLAIM_UNREACHED",
   T: "error: The load request timed out; the same operation can ask again.\ncode: CLAIM_UNAVAILABLE",
   K: "error: This shell's key names no task this app is running\ncode: NO_CHANNEL",
   R: "state: running\nhold: stand-in",
@@ -258,7 +258,7 @@ const ANSWERS = {
  * cadence, a refused key and a saved launch.
  */
 const RECEIPT_ANSWERS = {
-  L: "error: infinitary-load-axi could not reach Infinitary: curl: (56) Connection reset by peer\ncode: RECEIPT_UNREACHED",
+  L: "error: heygm-load-axi could not reach HeyGM: curl: (56) Connection reset by peer\ncode: RECEIPT_UNREACHED",
   T: "error: The load request timed out; the same operation can ask again.\ncode: RECEIPT_UNAVAILABLE",
   U: "error: The command stopped before it answered.\ncode: RECEIPT_UNAVAILABLE\nretrySeconds: 2",
   K: ANSWERS.K,
@@ -280,10 +280,10 @@ function answering(operation: "claim" | "receipt" = "claim"): (answers: string) 
   const packaged = join(dir, "resources/axi-bin");
   mkdirSync(packaged, { recursive: true });
   mkdirSync(join(dir, "resources/load-bin"));
-  cpSync(join(bin, "infinitary-load-run"), join(packaged, "infinitary-load-run"));
+  cpSync(join(bin, "heygm-load-run"), join(packaged, "heygm-load-run"));
   cpSync(
-    resolve(bin, "../../vendor/load-bin/infinitary-load-supervisor"),
-    join(dir, "resources/load-bin/infinitary-load-supervisor"),
+    resolve(bin, "../../vendor/load-bin/heygm-load-supervisor"),
+    join(dir, "resources/load-bin/heygm-load-supervisor"),
   );
   const cases = Object.entries(operation === "claim" ? ANSWERS : RECEIPT_ANSWERS)
     .map(([letter, words]) => {
@@ -292,7 +292,7 @@ function answering(operation: "claim" | "receipt" = "claim"): (answers: string) 
     })
     .join("\n");
   writeFileSync(
-    join(packaged, "infinitary-load-axi"),
+    join(packaged, "heygm-load-axi"),
     `#!/bin/sh
 [ "$1" = ${operation} ] || exit 0
 printf '%s\\n' "$*" >> "$STAND_IN_ANSWERS.asked"
@@ -318,7 +318,7 @@ esac
       operation === "claim"
         ? [...declared, "/bin/echo", "ran"]
         : ["_receipt", "stand-in", String(process.ppid), String(process.pid)];
-    const wrapper = run("/bin/bash", [join(packaged, "infinitary-load-run"), ...argv], {
+    const wrapper = run("/bin/bash", [join(packaged, "heygm-load-run"), ...argv], {
       STAND_IN_ANSWERS: file,
       BASH_ENV: cadence,
     });

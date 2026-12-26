@@ -18,7 +18,7 @@ import { PlacedLedger } from "./placedLedger";
 import { openWithBrowserPolicy, readyPlacedPrompt } from "./placedSpecs";
 
 it("the enterprise controls plan revokes a legacy shell even when its task has not reported a page", async () => {
-  const dir = scratchDir("infinitary-legacy-browser-policy-");
+  const dir = scratchDir("heygm-legacy-browser-policy-");
   const worker = await ComputerBrowsers.open({
     host: { open: async (input) => new FakePage(input) },
     spawner: {
@@ -162,7 +162,7 @@ it("holds a new legacy browser grant until a report without discarding the curre
     {
       kind: "file",
       state: "read",
-      location: "/etc/infinitary/managed-policy.json",
+      location: "/etc/heygm/managed-policy.json",
       values: { disableBrowser: true, disableRemoteAccess: true },
       unknownKeys: [],
       unknownValues: [],
@@ -204,7 +204,7 @@ it("holds a new legacy browser grant until a report without discarding the curre
 });
 
 it("keeps a possibly revoked legacy key across restart when the close reply is lost", async () => {
-  const dir = scratchDir("infinitary-browser-revocation-");
+  const dir = scratchDir("heygm-browser-revocation-");
   const device = "work-computer";
   const task = "website-review";
   const cancelled = vi.fn();
@@ -385,7 +385,7 @@ it("waits to reopen a placed page and refreshes private sites when a permissive 
 });
 
 it("keeps an accepted browserless shell through keyless reattach and home restart", async () => {
-  const dir = scratchDir("infinitary-browserless-resume-");
+  const dir = scratchDir("heygm-browserless-resume-");
   const device = "work-computer";
   const task = "footer-review";
   let contact: ((event: WorkDeviceContact) => void) | undefined;
@@ -465,7 +465,7 @@ it("parks a prompt if a second legacy revocation arrives during the final policy
 it("settles an old handoff on a confirmed engine-less worker without forgiving the revoked key", async () => {
   const device = "work-computer";
   const task = "website-review";
-  const ledger = new PlacedLedger(scratchDir("infinitary-engine-loss-"));
+  const ledger = new PlacedLedger(scratchDir("heygm-engine-loss-"));
   ledger.keepBrowserRevocation({ device, token: "close-order", pageUnknown: true });
   const cancel = vi.fn();
   const ask = vi.fn();

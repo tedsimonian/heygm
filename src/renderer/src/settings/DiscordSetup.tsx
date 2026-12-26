@@ -7,7 +7,7 @@ import { Button, Input } from "../design";
 const RADIO_ROW = { display: "flex", gap: "var(--space-2)", alignItems: "center" } as const;
 const HINT = { fontSize: "var(--text-sm)", color: "var(--fg-3)" } as const;
 
-const openPage = (url: string) => void window.infinitary.app.openExternal(url);
+const openPage = (url: string) => void window.heygm.app.openExternal(url);
 
 /**
  * Discord's guided setup (docs/integrations.md, "Discord"): the person
@@ -46,7 +46,7 @@ export function DiscordSetup({
     setConnecting(true);
     setProblem("");
     try {
-      const added = await window.infinitary.integrations.discord({ ask: "add", token });
+      const added = await window.heygm.integrations.discord({ ask: "add", token });
       setToken("");
       if (added.id) onAdded(added.id, added.view);
     } catch (caught) {
@@ -59,7 +59,7 @@ export function DiscordSetup({
     setChecking(true);
     setProblem("");
     try {
-      onView(await window.infinitary.integrations.check(id));
+      onView(await window.heygm.integrations.check(id));
     } catch (caught) {
       setProblem(caught instanceof Error ? caught.message : String(caught));
     } finally {
@@ -262,11 +262,11 @@ export function DiscordRowDetail({
   const [problem, setProblem] = useState("");
   const discord = integration.discord;
   if (!discord) return null;
-  const ask = async (request: Parameters<typeof window.infinitary.integrations.discord>[0]) => {
+  const ask = async (request: Parameters<typeof window.heygm.integrations.discord>[0]) => {
     setBusy(true);
     setProblem("");
     try {
-      onView((await window.infinitary.integrations.discord(request)).view);
+      onView((await window.heygm.integrations.discord(request)).view);
       setToken("");
     } catch (caught) {
       setProblem(caught instanceof Error ? caught.message : String(caught));

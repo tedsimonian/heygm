@@ -1,6 +1,6 @@
 /**
  * The App Store step's own parts, around the shared review-submission tool the App Store workflow runs
- * (.github/workflows/app-store.yml; docs/ios.md, "App Store releases"):
+ * (.github/upstream-workflows/app-store.yml; docs/ios.md, "App Store releases"):
  *
  *   node scripts/app-store.ts release                 refuses a listing record that does not go live on approval
  *   node scripts/app-store.ts contact --out <file>    the tool's settings with TestFlight's review contact, read from Apple
@@ -82,7 +82,7 @@ export function listingPages(config: Config, root = ROOT): string[] {
 }
 
 /** The help site's page that holds the video of the app joined to a real computer, which the review notes name. */
-export const PAIRING_VIDEO_PAGE = "https://docs.getinfinitary.com/iphone-and-ipad/";
+export const PAIRING_VIDEO_PAGE = "https://docs.heygm.invalid/iphone-and-ipad/";
 /** An embedded video: an HTML video element, or a YouTube or Vimeo player. */
 export const holdsVideo = (html: string) => /<video[\s>]|youtube(?:-nocookie)?\.com\/embed\/|player\.vimeo\.com\/video\//i.test(html);
 

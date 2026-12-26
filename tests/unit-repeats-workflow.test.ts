@@ -3,7 +3,7 @@ import { TEST_GROUPS } from "../scripts/check-lanes.mjs";
 import { loadYamlFile, workflowString, workflowValue } from "./helpers/releaseWorkflows.ts";
 
 type Job = { if?: string; strategy?: { matrix?: { shard?: number[] } } };
-const jobs = loadYamlFile(".github/workflows/ci.yml").jobs as Record<string, Job>;
+const jobs = loadYamlFile(".github/upstream-workflows/ci.yml").jobs as Record<string, Job>;
 // A request runs the sweeps only when it sets ci.yml's `sweep` input. The
 // code checks count one part of the tests a change reaches, so the job for
 // parts past the ones that start at once starts nothing
@@ -96,7 +96,9 @@ describe("a request for one pushed version's edited tests", () => {
   });
 
   it("cancels only an earlier request for the same version", () => {
-    const { group } = loadYamlFile(".github/workflows/ci.yml").concurrency as { group: string };
+    const { group } = loadYamlFile(".github/upstream-workflows/ci.yml").concurrency as {
+      group: string;
+    };
     const named = (rounds: string) =>
       workflowString(group, {
         github: { ref: "refs/heads/main" },
@@ -145,7 +147,10 @@ describe("the branch check's Windows-only tests", () => {
     steps?: Step[];
   };
   const ci = jobs as Record<string, CallJob>;
-  const windows = loadYamlFile(".github/workflows/windows.yml").jobs as Record<string, CallJob>;
+  const windows = loadYamlFile(".github/upstream-workflows/windows.yml").jobs as Record<
+    string,
+    CallJob
+  >;
   const listed = (result: string, tests: string) => ({
     github: { event_name: "push" },
     needs: { "journeys-list": { result, outputs: { "windows-tests": tests } } },
@@ -157,7 +162,7 @@ describe("the branch check's Windows-only tests", () => {
     expect(step?.run).toBe('node scripts/unit-repeats.ts --reach --base "$CHANGE_BASE" --windows');
     const call = ci["windows-tests"];
     expect(call?.needs).toBe("journeys-list");
-    expect(call?.uses).toBe("./.github/workflows/windows.yml");
+    expect(call?.uses).toBe("./.github/upstream-workflows/windows.yml");
     expect(workflowValue(call?.with?.tests ?? "", listed("success", registry))).toBe(registry);
     expect(workflowValue(call?.if ?? "", listed("success", registry))).toBe(true);
     expect(workflowValue(call?.if ?? "", listed("success", ""))).toBe(false);

@@ -1,6 +1,6 @@
 /**
- * The old-name ledger of the Infinitary rename (step 8 of FI3-1780's plan;
- * docs/infinitary-rename.md). Every name the rename leaves behind in the
+ * The old-name ledger of the HeyGM rename (step 8 of FI3-1780's plan;
+ * docs/heygm-rename.md). Every name the rename leaves behind in the
  * files git sees - a name with 3000 in it, Firstmate 3000 spelled with a
  * space, a hyphen or neither, and Firstmate 3000's code names the captain had
  * renamed (`fm:` channels, `data-fm-*` hooks, `window.firstmate`,
@@ -22,7 +22,7 @@
  *   history   what was published or recorded: release notes, the changelog,
  *             contract revisions, recorded fixtures, cited design records.
  *
- * A name renamed to Infinitary's is no longer here. Plain Node type
+ * A name renamed to HeyGM's is no longer here. Plain Node type
  * stripping, no install; `pnpm check` runs it.
  *
  *   node scripts/old-names.ts            exits 1 naming each unclassified old name
@@ -71,7 +71,7 @@ export const RULES: readonly Rule[] = [
   {
     class: "reader",
     why: "each phone bundles the shared bridge that reads older cards' hooks and action names, in its card and panel parent pages",
-    path: /^(ios\/Infinitary\/InfinitaryApp\/CardAssets|android\/app\/src\/main\/assets\/cards)\/(Card|Panel)Host\.generated\.js$/,
+    path: /^(ios\/HeyGM\/HeyGMApp\/CardAssets|android\/app\/src\/main\/assets\/cards)\/(Card|Panel)Host\.generated\.js$/,
     families: ["card-hook"],
   },
   // --- history: published or recorded, never rewritten ----------------------
@@ -138,19 +138,19 @@ export const RULES: readonly Rule[] = [
     why: "a setting under its Firstmate 3000 name still reads (src/shared/envSettings.ts)",
     families: ["3000"],
     name: /^FM3000_/,
-    path: /^(src\/shared\/envSettings\.ts|src\/core\/devices\/farSystems\.ts|scripts\/local-codesign\.mjs|electron\.vite\.config\.ts|resources\/|\.github\/workflows\/)|(\.test\.tsx?|\.spec\.ts)$/,
+    path: /^(src\/shared\/envSettings\.ts|src\/core\/devices\/farSystems\.ts|scripts\/local-codesign\.mjs|electron\.vite\.config\.ts|resources\/|\.github\/upstream-workflows\/)|(\.test\.tsx?|\.spec\.ts)$/,
   },
   {
     class: "reader",
     why: "a sentence that says how an old name still reads",
-    line: /Firstmate 3000's|before the (Infinitary )?rename|older name|older `|the older|still read|either (spelling|scheme|name)|under either|in either|its name before/,
+    line: /Firstmate 3000's|before the (HeyGM )?rename|older name|older `|the older|still read|either (spelling|scheme|name)|under either|in either|its name before/,
     families: ["channel", "card-hook", "preload-api", "panel-module", "task-command", "tool-server", "artifacts", "3000"],
   },
   {
     class: "reader",
-    why: "a line of the docs that names an old name beside Infinitary's, saying how both read",
+    why: "a line of the docs that names an old name beside HeyGM's, saying how both read",
     path: /^docs\/.*\.md$/,
-    line: /infinitary|\binf\b|inf:|inf-|data-inf-|before 8\.4/i,
+    line: /heygm|\binf\b|inf:|inf-|data-inf-|before 8\.4/i,
   },
   {
     class: "reader",
@@ -168,7 +168,7 @@ export const RULES: readonly Rule[] = [
   {
     class: "words",
     why: "the vocabulary's never-say column, which names Firstmate 3000's names so nobody says them",
-    path: /^\.claude\/skills\/infinitary-design\/copy\/Vocabulary\.prompt\.md$/,
+    path: /^\.claude\/skills\/heygm-design\/copy\/Vocabulary\.prompt\.md$/,
     line: /^\| Firstmate 3000, FM3000/,
   },
   // --- identity: names systems outside the code hold ------------------------
@@ -179,7 +179,7 @@ export const RULES: readonly Rule[] = [
   },
   {
     class: "identity",
-    why: "Firstmate 3000's repository, which step 11 moved to infinitary-labs/firstmate-3000-archive and GitHub forwards there",
+    why: "Firstmate 3000's repository, which step 11 moved to tedsimonian/firstmate-3000-archive and GitHub forwards there",
     line: /kunchenguid\/firstmate-3000|kunchenguid%2Ffirstmate-3000|work\/firstmate-3000\/firstmate-3000|FI3 \(firstmate-3000\)/,
   },
   {
@@ -194,7 +194,7 @@ export const RULES: readonly Rule[] = [
   },
   {
     class: "identity",
-    why: "Firstmate 3000's Linux package, command and paths, which Infinitary's packages replace, conflict with, provide and link",
+    why: "Firstmate 3000's Linux package, command and paths, which HeyGM's packages replace, conflict with, provide and link",
     line: /\/opt\/firstmate-3000|\/usr\/bin\/firstmate-3000|firstmate-3000(-alpha)?-bin|firstmate-3000\.(deb|rpm|AppImage|desktop)|firstmate-3000-\$\{version\}|LINUX_|apparmor|executableName|productName|desktopName|StartupWMClass|mainProgram|provides=|dpkg-query|lib\/firstmate-3000|PACKAGE_NAMES|linux|Linux|nix|pacman|out\/(bin|lib|share)/,
   },
   {
@@ -205,7 +205,7 @@ export const RULES: readonly Rule[] = [
   {
     class: "identity",
     why: "Firstmate 3000's casks, tap and Linux packages, as the release tooling, the old-cask switch and the update reader name them",
-    path: /^(scripts\/(resolve-release\.sh|publish-tap\.sh|publish-release-asset\.sh|generate-cask\.sh|tap-publication\.ts|linux-recipes\.ts|check-linux-package\.sh|check-user-data-dir\.sh|verify-app\.sh|fetch-back-copies\.sh)|src\/core\/devices\/(ubuntuPackage|publishedBuilds|farSystems|remoteLogin)\.ts|src\/core\/update\/(linuxInstall|updateChannels|tapPublication)\.ts|packaging\/|electron-builder\.linux\.yml|\.github\/workflows\/(release|republish-casks|linux-packages)\.yml)/,
+    path: /^(scripts\/(resolve-release\.sh|publish-tap\.sh|publish-release-asset\.sh|generate-cask\.sh|tap-publication\.ts|linux-recipes\.ts|check-linux-package\.sh|check-user-data-dir\.sh|verify-app\.sh|fetch-back-copies\.sh)|src\/core\/devices\/(ubuntuPackage|publishedBuilds|farSystems|remoteLogin)\.ts|src\/core\/update\/(linuxInstall|updateChannels|tapPublication)\.ts|packaging\/|electron-builder\.linux\.yml|\.github\/upstream-workflows\/(release|republish-casks|linux-packages)\.yml)/,
     families: ["3000"],
   },
   {
@@ -248,24 +248,24 @@ export const RULES: readonly Rule[] = [
   },
   {
     class: "reader",
-    why: "a reader of an old name, beside its Infinitary twin",
-    path: /^(src\/core\/workspace\/(workspaceService|workspaceRefs|artifacts)\.ts|src\/shared\/work(Update|CopyOrders)?\.ts|src\/core\/placed\/(placedCopies|placedSessions)\.ts|src\/core\/storage\/sessionReader\.ts|src\/core\/tasks\/(taskTemp|taskExport|taskLeftovers)\.ts|src\/shared\/userDataFolders\.ts|src\/main\/userDataDir\.ts|scripts\/ensure-bundled-git\.ts|src\/renderer\/src\/design\/fixtures\/index\.tsx|src\/shared\/devices\.ts|src\/core\/devices\/ownKey\.ts|src\/shared\/plugins\/frameScript\.ts|src\/shared\/personal\/manifest\.ts|src\/renderer\/src\/personal\/hostModules\.ts|src\/preload\/index\.ts|src\/renderer\/src\/env\.d\.ts|tests\/e2e\/global\.d\.ts|scripts\/generate-personal-env\.ts|src\/core\/personal\/seed\/infinitaryEnv\.generated\.ts|src\/core\/personal\/workspace\.ts|src\/core\/axi\/names\.ts|scripts\/app-runtime-version\.mjs|scripts\/windows-feasibility\/browser\.ts|scripts\/bench\/attempt\.ts|scripts\/evals\/caseChannel\.ts|scripts\/local-codesign\.mjs|electron\.vite\.config\.ts|src\/core\/devices\/farSystems\.ts|src\/shared\/envSettings\.ts|resources\/axi-bin\/infinitary-axi|scripts\/git-launcher\.c|src\/core\/plugins\/pluginLint\.ts)$/,
+    why: "a reader of an old name, beside its HeyGM twin",
+    path: /^(src\/core\/workspace\/(workspaceService|workspaceRefs|artifacts)\.ts|src\/shared\/work(Update|CopyOrders)?\.ts|src\/core\/placed\/(placedCopies|placedSessions)\.ts|src\/core\/storage\/sessionReader\.ts|src\/core\/tasks\/(taskTemp|taskExport|taskLeftovers)\.ts|src\/shared\/userDataFolders\.ts|src\/main\/userDataDir\.ts|scripts\/ensure-bundled-git\.ts|src\/renderer\/src\/design\/fixtures\/index\.tsx|src\/shared\/devices\.ts|src\/core\/devices\/ownKey\.ts|src\/shared\/plugins\/frameScript\.ts|src\/shared\/personal\/manifest\.ts|src\/renderer\/src\/personal\/hostModules\.ts|src\/preload\/index\.ts|src\/renderer\/src\/env\.d\.ts|tests\/e2e\/global\.d\.ts|scripts\/generate-personal-env\.ts|src\/core\/personal\/seed\/heygmEnv\.generated\.ts|src\/core\/personal\/workspace\.ts|src\/core\/axi\/names\.ts|scripts\/app-runtime-version\.mjs|scripts\/windows-feasibility\/browser\.ts|scripts\/bench\/attempt\.ts|scripts\/evals\/caseChannel\.ts|scripts\/local-codesign\.mjs|electron\.vite\.config\.ts|src\/core\/devices\/farSystems\.ts|src\/shared\/envSettings\.ts|resources\/axi-bin\/heygm-axi|scripts\/git-launcher\.c|src\/core\/plugins\/pluginLint\.ts)$/,
   },
   {
     class: "reader",
     why: "the release workflows read the repository variables under their older names too",
-    path: /^\.github\/workflows\//,
+    path: /^\.github\/upstream-workflows\//,
     name: /^FM3000_UMAMI_/,
   },
   {
     class: "reader",
     why: "every task command, Firstmate 3000's among them, is a copy of the same launcher",
-    path: /^resources\/axi-bin\/(fm|infinitary)-[a-z]+-axi$/,
+    path: /^resources\/axi-bin\/(fm|heygm)-[a-z]+-axi$/,
   },
   {
     class: "reader",
     why: "a test that holds an old name's reader: an older peer, link, panel, card, record or task command name",
-    path: /^(src\/shared\/(envSettings|devices|cardPictures|cards)\.test\.ts|src\/core\/(observe\/gate|orchestrator\/localOrchestrator|forge\/providers\/github\/(githubForge|oauth)|forge\/providers\/gitlab\/projects|devices\/(computerName|farSystems|homeLink|ownKey)|connection\/connection|telemetry|pi\/(cardImages|cardLint)|storage\/sessionReader|tasks\/(taskTemp|taskExport)|helper\/workingCopies|personal\/(compiler|personalExtensions|workspace|infinitaryEnv|appPanels)|plugins\/(pluginLint|pluginInstaller)|core\.boot|placed\/placedInstructions|personal\/skillText|axi\/(crewCommandTool\.integration|sandboxedCrewSpec\.bounded)|policy\/actionKinds)\.test\.ts|src\/main\/userDataDir\.test\.ts|src\/renderer\/src\/personal\/hostModules\.test\.ts|src\/shared\/plugins\/bridge\.test\.ts|tests\/e2e\/(card-action-feedback|phase0-guardrails)\.spec\.ts|tests\/browser\/past-card-frame\.test\.ts|tests\/(install-clones|release-contract|panel-contracts-aliases)\.test\.ts|tests\/helpers\/pluginInstallerHarness\.ts|tests\/fixtures\/(personal|personal-skills|personal-lint|panel-cards|frame-realm)\/)/,
+    path: /^(src\/shared\/(envSettings|devices|cardPictures|cards)\.test\.ts|src\/core\/(observe\/gate|orchestrator\/localOrchestrator|forge\/providers\/github\/(githubForge|oauth)|forge\/providers\/gitlab\/projects|devices\/(computerName|farSystems|homeLink|ownKey)|connection\/connection|telemetry|pi\/(cardImages|cardLint)|storage\/sessionReader|tasks\/(taskTemp|taskExport)|helper\/workingCopies|personal\/(compiler|personalExtensions|workspace|heygmEnv|appPanels)|plugins\/(pluginLint|pluginInstaller)|core\.boot|placed\/placedInstructions|personal\/skillText|axi\/(crewCommandTool\.integration|sandboxedCrewSpec\.bounded)|policy\/actionKinds)\.test\.ts|src\/main\/userDataDir\.test\.ts|src\/renderer\/src\/personal\/hostModules\.test\.ts|src\/shared\/plugins\/bridge\.test\.ts|tests\/e2e\/(card-action-feedback|phase0-guardrails)\.spec\.ts|tests\/browser\/past-card-frame\.test\.ts|tests\/(install-clones|release-contract|panel-contracts-aliases)\.test\.ts|tests\/helpers\/pluginInstallerHarness\.ts|tests\/fixtures\/(personal|personal-skills|personal-lint|panel-cards|frame-realm)\/)/,
     families: ["3000", "card-hook", "preload-api", "panel-module", "channel", "tool-server", "task-command"],
   },
   {
@@ -401,7 +401,7 @@ function main(argv: string[]): number {
   }
   for (const row of unclassified)
     console.error(
-      `${row.path}:${row.line}: ${row.name} (${row.family}) is an old name no rule classifies; rename it to Infinitary's, or add the rule that says why it stays (scripts/old-names.ts, docs/infinitary-rename.md)`,
+      `${row.path}:${row.line}: ${row.name} (${row.family}) is an old name no rule classifies; rename it to HeyGM's, or add the rule that says why it stays (scripts/old-names.ts, docs/heygm-rename.md)`,
     );
   console.error(`old-names: ${unclassified.length} unclassified of ${rows.length}`);
   return 1;

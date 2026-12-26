@@ -51,7 +51,7 @@ import { OUTSIDE_RUN, OWN_RUN } from "./helpers/intakeArtifacts";
 
 const CREWMATE = readMethodTemplates().crewmateLine;
 const STRATEGY = join(process.cwd(), "STRATEGY.md");
-const project = { owner: "infinitary-labs", repo: "infinitary-apps" };
+const project = { owner: "tedsimonian", repo: "heygm-apps" };
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const FILED = Date.parse("2026-12-20T10:00:00Z");
@@ -113,7 +113,7 @@ function fakeGitHub(
   const listed = () => ({
     number: 412,
     state: issue.state,
-    repository_url: "https://api.github.com/repos/infinitary-labs/infinitary-apps",
+    repository_url: "https://api.github.com/repos/tedsimonian/heygm",
     created_at: iso(FILED),
     comments: issue.comments.length,
     user: { login: "octo-reporter", type: "User" },
@@ -123,7 +123,7 @@ function fakeGitHub(
   });
   const commentsOf = () =>
     issue.comments.map((c) => ({
-      issue_url: "https://api.github.com/repos/infinitary-labs/infinitary-apps/issues/412",
+      issue_url: "https://api.github.com/repos/tedsimonian/heygm/issues/412",
       created_at: iso(c.at),
       user: { login: c.login, type: c.type },
       author_association: c.login === "maintainer-1" ? "OWNER" : "NONE",
@@ -163,7 +163,7 @@ const untouched = (labels = [NEEDS_TRIAGE, "from-app"]): Issue => ({
 });
 
 const body = (words: string, disposition?: string) =>
-  `${CREWMATE}\n\nThank you, @octo-reporter, for the report. ${words}${disposition ? `\n\n<!-- infinitary-triage v1 disposition=${disposition} -->` : ""}`;
+  `${CREWMATE}\n\nThank you, @octo-reporter, for the report. ${words}${disposition ? `\n\n<!-- heygm-triage v1 disposition=${disposition} -->` : ""}`;
 
 /** The agents' answers for issue 412 of each kind of first reply, and one the drafter held as odd. */
 const KINDS = {
@@ -432,7 +432,7 @@ describe("what GitHub's side does with an issue the gate decided", () => {
     number: 420,
     state: "open",
     pull: true,
-    repo: "infinitary-labs/infinitary-apps",
+    repo: "tedsimonian/heygm",
   };
   it.each(["answered", "bug", "idea"] as const)(
     "hands over %s with no reply when an open pull request names it, before the gate or after",
@@ -682,7 +682,7 @@ describe("Rule: no reply posts unless the gate passed that exact text", () => {
       (text) => `${text} `,
       (text) => text.replace("Thank you", "Thank You"),
       (text) => text.replace("\n\n", "\r\n\r\n"),
-      (text) => `${text}\n<!-- infinitary-triage v1 disposition=declined -->`,
+      (text) => `${text}\n<!-- heygm-triage v1 disposition=declined -->`,
       () => "",
     ];
     for (const kind of Object.keys(KINDS) as Kind[])
@@ -1108,7 +1108,7 @@ describe("the hand-off", () => {
         { user: reporter, body: "It is back.", created_at: "2026-12-20T10:00:00Z" },
       ],
     };
-    const repositoryUrl = "https://api.github.com/repos/infinitary-labs/infinitary-apps";
+    const repositoryUrl = "https://api.github.com/repos/tedsimonian/heygm";
     const asked = new Set<number>();
     const timelines: number[] = [];
     const numberIn = (path: string) => Number(path.match(/issues\/(\d+)/)![1]);
@@ -1189,7 +1189,7 @@ describe("the hand-off", () => {
   });
 
   it("reads the open issues of both labels once each, oldest first, and no pull request", async () => {
-    const repositoryUrl = "https://api.github.com/repos/infinitary-labs/infinitary-apps";
+    const repositoryUrl = "https://api.github.com/repos/tedsimonian/heygm";
     const issue = (number: number, extra = {}) => ({
       number,
       created_at: iso(FILED + number * MINUTE),
@@ -1245,7 +1245,7 @@ describe("the hand-off", () => {
   it("carries digests only from this repository's own intake run on main", () => {
     expect(isOwnRun(OWN_RUN, "intake-shadow.yml")).toBe(true);
     for (const change of [
-      { path: ".github/workflows/ci.yml" },
+      { path: ".github/upstream-workflows/ci.yml" },
       { head_branch: "someone/branch" },
       { event: "pull_request" },
       { head_repository: OUTSIDE_RUN.head_repository },

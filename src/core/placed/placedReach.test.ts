@@ -125,13 +125,13 @@ describe("a task that runs on a computer that runs work", () => {
       });
       await telemetry?.flush();
       await until(
-        () => records(org.arrived).some((r) => r.name === "infinitary.browser.page"),
+        () => records(org.arrived).some((r) => r.name === "heygm.browser.page"),
         "the page record",
       );
-      expect(records(org.arrived).find((r) => r.name === "infinitary.browser.page")).toMatchObject({
-        "infinitary.task.id": "t-audited",
-        "infinitary.task.key": home.tasks.get("t-audited")?.key,
-        "infinitary.computer": "work",
+      expect(records(org.arrived).find((r) => r.name === "heygm.browser.page")).toMatchObject({
+        "heygm.task.id": "t-audited",
+        "heygm.task.key": home.tasks.get("t-audited")?.key,
+        "heygm.computer": "work",
       });
     } finally {
       vi.unstubAllEnvs();
@@ -1500,7 +1500,7 @@ describe("a task that runs on a computer that runs work", () => {
     await expect
       .poll(() => feed(home))
       .toContain(
-        "website waits for Infinitary on Mac mini to be updated. It carries on once Mac mini is.",
+        "website waits for HeyGM on Mac mini to be updated. It carries on once Mac mini is.",
       );
     expect(home.tasks.get("t-behind")).toMatchObject({ status: "active", activity: "idle" });
     expect(api.requests.length).toBe(requests);
@@ -1547,7 +1547,7 @@ describe("a task that runs on a computer that runs work", () => {
     await at.inReach("t-underway");
     const wakes = home.wakes.length;
     const waits =
-      "website waits for Infinitary on Mac mini to be updated. It carries on once Mac mini is.";
+      "website waits for HeyGM on Mac mini to be updated. It carries on once Mac mini is.";
     await home.supervisor.steer.steerCrewmate("t-underway", "Make it blue.");
     await expect.poll(() => feed(home).filter((line) => line === waits)).toHaveLength(1);
     expect(home.tasks.get("t-underway")).toMatchObject({ status: "active", activity: "idle" });
@@ -1640,7 +1640,7 @@ describe("a task that runs on a computer that runs work", () => {
         response: { mode: "expected" },
       }),
     ).rejects.toThrow(
-      "Update Infinitary on the work computer before requesting a tracked response. Nothing was sent.",
+      "Update HeyGM on the work computer before requesting a tracked response. Nothing was sent.",
     );
     expect(home.inbox.pendingResponses("t-away")).toHaveLength(1);
   });

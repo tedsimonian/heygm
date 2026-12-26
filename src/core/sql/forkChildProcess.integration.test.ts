@@ -10,7 +10,7 @@ import { forkChildProcess } from "./forkChildProcess";
 
 // Batch #154: a pending AXI reply can reach Node before the parent sees IPC close.
 it("survives a reply after the peer closes IPC but before the parent sees it", async () => {
-  const entry = join(scratchDir("infinitary-fork-close-"), "command.cjs");
+  const entry = join(scratchDir("heygm-fork-close-"), "command.cjs");
   writeFileSync(
     entry,
     `const net = require('node:net');

@@ -31,8 +31,8 @@ const WORDS = {
   blockedSites: { title: () => "Blocked sites" },
 };
 
-const FILE = "/Library/Application Support/Infinitary/managed-policy.json";
-const DROP_IN = "/Library/Application Support/Infinitary/managed-policy.d/20-team.json";
+const FILE = "/Library/Application Support/HeyGM/managed-policy.json";
+const DROP_IN = "/Library/Application Support/HeyGM/managed-policy.d/20-team.json";
 
 function source(location: string, values: Source["values"], more: Partial<Source> = {}): Source {
   return {
@@ -193,7 +193,7 @@ describe("Settings > General's rows set by your organization", () => {
     sources: [
       {
         kind: "file",
-        location: "/Library/Application Support/Infinitary/policy.json",
+        location: "/Library/Application Support/HeyGM/policy.json",
         state: "read",
         values: { disableBrowser: true },
         unknownKeys: [],
@@ -234,7 +234,7 @@ describe("Settings > General's rows set by your organization", () => {
     )?.[1];
   const read = (values: ManagedPolicy["sources"][number]["values"]) => ({
     kind: "file" as const,
-    location: "/Library/Application Support/Infinitary/managed-policy.json",
+    location: "/Library/Application Support/HeyGM/managed-policy.json",
     state: "read" as const,
     values,
     unknownKeys: [],
@@ -275,7 +275,7 @@ describe("Settings > General's rows set by your organization", () => {
  * keeps on and off and the runbooks it names that are not installed here.
  */
 describe("the rows Set by your organization for the update channel and runbooks", () => {
-  const PROFILE = "/Library/Managed Preferences/com.getinfinitary.infinitary.plist";
+  const PROFILE = "/Library/Managed Preferences/com.heygm.heygm.plist";
   const installed: RunbookView[] = [
     {
       id: "formal-verification",

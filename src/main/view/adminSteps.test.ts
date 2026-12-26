@@ -276,7 +276,7 @@ describe("the window's administrator step", () => {
     const updates = await f.read({ kind: "updates" });
     expect(boot.step.terminal.command).toBe("sudo loginctl enable-linger sam");
     expect(updates.step.terminal.command).toBe(
-      "sudo /opt/infinitary/resources/updater/infinitary-allow-updates on",
+      "sudo /opt/heygm/resources/updater/heygm-allow-updates on",
     );
     f.state.linger = false;
     f.state.allowed = true;

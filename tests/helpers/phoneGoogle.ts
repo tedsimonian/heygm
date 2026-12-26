@@ -22,9 +22,9 @@ import {
 export async function startPhoneGoogle(): Promise<GoogleStandIn> {
   const google = await startGoogleStandIn();
   // Read once the computer's integrations start; an unpackaged run names its stand-in Google this way.
-  delete process.env.INFINITARY_GOOGLE_CLIENT_ID;
-  delete process.env.INFINITARY_GOOGLE_CLIENT_SECRET;
-  process.env.INFINITARY_GOOGLE_URL = google.base;
+  delete process.env.HEYGM_GOOGLE_CLIENT_ID;
+  delete process.env.HEYGM_GOOGLE_CLIENT_SECRET;
+  process.env.HEYGM_GOOGLE_URL = google.base;
   return google;
 }
 

@@ -43,14 +43,14 @@ async function typeAtWindow(app: ElectronApplication, keys: readonly string[]): 
 }
 
 test("a cold launch takes the first letters in the main message, and sends them once the first mate is ready", async () => {
-  const homeDir = scratchDir("infinitary-type-at-launch-home-");
+  const homeDir = scratchDir("heygm-type-at-launch-home-");
   standIn = serviceManagerStandIn(homeDir);
   launched = await launchApp({
     homeDir,
     withMockProvider: true,
     // The keys a new profile starts on, where g then s is Go to Settings while not typing.
     keys: "new-profile",
-    env: { ...standIn.env, INFINITARY_WINDOW_STARTS_RUN: "1" },
+    env: { ...standIn.env, HEYGM_WINDOW_STARTS_RUN: "1" },
   });
   const { app, page } = launched;
   const prompt = promptInput(page);

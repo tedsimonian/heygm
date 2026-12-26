@@ -30,7 +30,7 @@ case "$(uname -m)" in
   arm64) HOST_ARCH=arm64 ;;
   *) HOST_ARCH=x86_64 ;;
 esac
-FAKE_HOME="$(cd "$(mktemp -d "${TMPDIR:-/tmp}/infinitary-work-check.XXXXXX")" && pwd -P)"
+FAKE_HOME="$(cd "$(mktemp -d "${TMPDIR:-/tmp}/heygm-work-check.XXXXXX")" && pwd -P)"
 ERRORS="$FAKE_HOME/stderr.txt"
 trap 'rm -rf "$FAKE_HOME"' EXIT
 
@@ -47,11 +47,11 @@ for ARCH in arm64 x86_64; do
   fi
   ANSWER="$(run version)" \
     || fail "the app did not start to run work on $ARCH: $ANSWER $(tail -5 "$ERRORS")"
-  [[ "$ANSWER" == "Infinitary "*" · contract "* ]] \
+  [[ "$ANSWER" == "HeyGM "*" · contract "* ]] \
     || fail "the app answered '$ANSWER' on $ARCH, not its version"
   STATUS="$(run status)" \
     || fail "the app could not say what it runs work for on $ARCH: $STATUS $(tail -5 "$ERRORS")"
-  [[ "$STATUS" == "This user has not joined Infinitary yet." ]] \
+  [[ "$STATUS" == "This user has not joined HeyGM yet." ]] \
     || fail "the app said '$STATUS' on $ARCH with nothing joined"
   VERSION="$ANSWER"
   STARTED+=("$ARCH")

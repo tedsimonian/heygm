@@ -1,6 +1,6 @@
 ---
 title: Projects
-description: How to add a project to Infinitary, put several repositories in one, give it tags, focus the window on one, choose how its changes are merged, and remove it.
+description: How to add a project to HeyGM, put several repositories in one, give it tags, focus the window on one, choose how its changes are merged, and remove it.
 ---
 
 A project is what your crew works on: one repository, or several that belong together, such as an app and its service.
@@ -23,15 +23,14 @@ You can add a project in two ways.
 
 1. **Folder on this computer** adds a folder you already have on the computer where your first mate lives.
    On a computer that controls your first mate, it names that computer, such as **Folder on Mac mini**, and takes the folder's path there.
-   If the folder does not use git yet, Infinitary starts git there with an empty first commit.
-   For each other computer that runs work for your first mate, the row also has a button such as **Folder on Studio Mac**: type the folder's path there, and Infinitary copies the folder into your projects folder with every branch, tag and change not yet committed.
+   If the folder does not use git yet, HeyGM starts git there with an empty first commit.
+   For each other computer that runs work for your first mate, the row also has a button such as **Folder on Studio Mac**: type the folder's path there, and HeyGM copies the folder into your projects folder with every branch, tag and change not yet committed.
    Files git ignores, such as `.env`, stay behind, and the folder on that computer stays as it is and gets none of your crew's work; in a window on that computer, **Folder on this computer** makes the same copy from its folder picker.
    For a folder that does not use git, its files arrive as the copy's first commit, and only files its `.gitignore` names stay behind.
 2. **GitHub repo**, **GitLab repo** or **Bitbucket repo** clones a project from where it lives.
    Pick it from **Your GitHub repos**, use **Find a repo** to search, or paste its link.
    With many repos, some may not be checked, and the list says so; paste a link to add one that is missing.
 3. **New project** starts an empty project with the name you type.
-4. **Migrate a kunchenguid/firstmate setup** opens the folder picker on your first mate's computer and drafts a migration ask with that folder's path in the message box without sending it (or drafts the words alone from another computer); see [Moving from kunchenguid/firstmate](/from-firstmate/).
 
 A cloned or new project goes into your projects folder.
 The line **New projects go in** shows that folder, and **Choose folder** changes it.
@@ -39,7 +38,7 @@ Projects you already added never move when you change it.
 
 **Task key** is optional.
 Type up to four letters or digits, and the next project's tasks are numbered with it.
-Leave it empty, and Infinitary makes a key from the project's name.
+Leave it empty, and HeyGM makes a key from the project's name.
 
 For a project on another host, ask your first mate.
 
@@ -47,7 +46,7 @@ If any accounts are limited to selected projects, **Add project** lists them wit
 
 ## Your GitHub, GitLab or Bitbucket sign-in
 
-To clone a project and offer its changes, Infinitary uses your sign-in to GitHub, GitLab or Bitbucket.
+To clone a project and offer its changes, HeyGM uses your sign-in to GitHub, GitLab or Bitbucket.
 
 If you are not signed in when you press **GitHub repo**, **GitLab repo** or **Bitbucket repo**, the row shows **Sign in to GitHub**, **Sign in to GitLab** or **Sign in to Bitbucket** instead of your projects.
 That button opens **Settings → Integrations**, where your sign-ins live; see [Integrations](/integrations/).
@@ -126,13 +125,13 @@ A project can follow its folder to a new place on the computer where your first 
 3. Press **Save details**.
 
 Its open tasks come with it, with their commits and the edits they have not committed yet, and a crewmate in the middle of its work goes on.
-Name the folder that moved, not another copy of the project: when the folder does not hold a started task's work, Infinitary names that task and changes nothing.
+Name the folder that moved, not another copy of the project: when the folder does not hold a started task's work, HeyGM names that task and changes nothing.
 
 ## Tags
 
 Each project keeps its own list of tags, such as bug, feature or idea.
 A tag has a name and a description that says which tasks qualify.
-Tags help you find and group tasks, and nothing else in Infinitary acts on a tag.
+Tags help you find and group tasks, and nothing else in HeyGM acts on a tag.
 
 A project's page lists its tags under **Tags**, each with how many tasks carry it.
 
@@ -177,7 +176,7 @@ Close the summary and the light goes back.
 Every task key in a card's head, its words, its title and thread, a task's page, the Activity panel and Settings has a project part, such as `WEB` in `WEB-12`: point at it to see that project's counts and repositories.
 
 Press the **×** beside the pill (**Show all projects**), or pick **All projects** in the row, to see everything again.
-Infinitary remembers your focus when you restart it.
+HeyGM remembers your focus when you restart it.
 
 On your iPhone or iPad, tap **Filter** at the right of the top bar to focus the phone on one project.
 The phone keeps its own focus for each computer, apart from the one on your computer.
@@ -207,12 +206,12 @@ A project that lives only on the computer where your first mate lives offers **l
 
 When a change is ready, its crewmate brings you a merge card.
 The card's button says what it does, such as **Merge the pull request**, **Merge the branch** or **Merge in the next batch**.
-If the checks are still running, the button reads **Merge when checks pass**, and Infinitary merges once they pass.
+If the checks are still running, the button reads **Merge when checks pass**, and HeyGM merges once they pass.
 
 On a project with batched pull requests, the **Batches** panel lets you run its batches by hand, and your first mate does the same when you ask.
 **Start now** starts the waiting batch before the wait between batches ends.
 **Pause** holds new batches, even past that wait and after a restart, until you press **Resume**.
-These buttons work the same in Infinitary's window on another computer that controls your first mate.
+These buttons work the same in HeyGM's window on another computer that controls your first mate.
 **Stop** closes the batch being checked after asking: its changes go back to the front of the line, keep their approval, and wait paused until you start them.
 Its checks still running where the project lives are cancelled, except on Bitbucket Data Center, whose checks another service runs.
 **Try again** appears first on a held batch when a setting blocks the merge, no repair is working on it, or nothing is moving it (its repair stopped, no check runs and no fix is on its way), combining the batch again and running every check over.
@@ -220,7 +219,7 @@ When nothing is moving a held batch, your first mate hears about it once and get
 A batch waits for the checks its own pull request runs, even when each change's own branch ran none.
 When a batch waits two hours with no check started, your first mate hears about it once and offers a way out, such as turning off **Require pull request checks** for a project whose pull requests run no checks.
 Once a batch's checks pass, the **Batches** panel says **merging** instead of **checking**.
-If the merge fails where the project lives, such as during an outage there, Infinitary tries again at each look, and the batch's details say how many tries failed and the last answer it got.
+If the merge fails where the project lives, such as during an outage there, HeyGM tries again at each look, and the batch's details say how many tries failed and the last answer it got.
 When a batch whose checks passed has still not merged half an hour later, your first mate hears about it once and tells you the way out that fits, such as waiting, stopping the batch and starting it again, or merging it yourself where the project lives.
 While a repair is working or a fix waits for your approval, the **Batches** panel shows status only (with **Review the fix** or **Open its card** when a card waits on you), and by-hand overrides stay in **Settings → Projects** under **Step in yourself**.
 The panel says what is happening, such as **repairing 14m** or **needs you 14m**, who has the next step and the repair's latest report, and shows its checks bar only while checks are running.
@@ -263,14 +262,14 @@ A pull request's description holds the change's story with no hidden lines.
 On GitHub, a **Careful** change ends it with a review record, hidden from the page, only when the project's checks read one.
 
 **Disclose AI assistance** is on for a project whose changes go through pull requests.
-When a crewmate reviews someone else's pull request, the comment it posts opens with a line saying an Infinitary crewmate wrote it.
+When a crewmate reviews someone else's pull request, the comment it posts opens with a line saying an HeyGM crewmate wrote it.
 Change the line and press **Save**, or turn the switch off to leave it out.
 
 ## Settings from a project's files
 
-A repository can set its own **Scope**, **Rigor**, **Require pull request checks** and **Working branch** in `.infinitary/settings.json` on its default branch, so everyone who works on it shares them.
+A repository can set its own **Scope**, **Rigor**, **Require pull request checks** and **Working branch** in `.heygm/settings.json` on its default branch, so everyone who works on it shares them.
 A setting the file names shows on the project's page with the file and the version it came from, and changes only in the file.
-A change Infinitary did not merge waits for **Apply** on the project's page.
+A change HeyGM did not merge waits for **Apply** on the project's page.
 See [Project files](/project-files/) for each setting, an example and what stays in Settings.
 
 ## The accounts a project uses
@@ -288,7 +287,7 @@ If no account may run the project, its work waits until one does.
 Removing takes the project off the list.
 Its folder and its finished tasks stay.
 Adding it again uses the folder it left in your projects folder instead of cloning a second copy, and the project starts over with default settings.
-If the project still has tasks, Infinitary names them, and you finish or drop them first.
+If the project still has tasks, HeyGM names them, and you finish or drop them first.
 
 In a project of several repositories, **Remove** takes away the repository whose tab is chosen, and the project keeps the others.
 

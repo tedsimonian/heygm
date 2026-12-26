@@ -112,7 +112,7 @@ function stoppingFs(stopAt: number, portion: (bytes: number) => number, how: "en
 }
 
 it("keeps the newest passes whole and in order whatever step of an append or a trim a run ends in or the disk refuses", async () => {
-  const dir = scratchDir("infinitary-pass-record-");
+  const dir = scratchDir("heygm-pass-record-");
   let cases = 0;
   const everyStop = async (how: "ended" | "refused", start: number) => {
     for (let stopAt = 1, more = true; more; stopAt += 1) {
@@ -183,7 +183,7 @@ it("keeps the newest passes whole and in order whatever step of an append or a t
 it.each([65_536, 65_537, 100_000, 300_000])(
   "trims a record of %i byte lines to its newest lines",
   async (bytes) => {
-    const path = join(scratchDir("infinitary-pass-record-trim-"), "minute-passes.jsonl");
+    const path = join(scratchDir("heygm-pass-record-trim-"), "minute-passes.jsonl");
     const append = writersOn(realFs).appendingTo(path, LIMIT);
     const lines = Array.from({ length: ONCE_OVER + 1 }, (_, index) =>
       // Its first letter takes two bytes.
@@ -196,7 +196,7 @@ it.each([65_536, 65_537, 100_000, 300_000])(
 );
 
 it("leaves the stall record as it stood or whole whatever step of a stall's write a run ends in", () => {
-  const path = join(scratchDir("infinitary-stall-record-"), "freezes.jsonl");
+  const path = join(scratchDir("heygm-stall-record-"), "freezes.jsonl");
   const before = textOf(0, LIMIT);
   const after = [1, 2].map(lineOf);
   let changes = 0;

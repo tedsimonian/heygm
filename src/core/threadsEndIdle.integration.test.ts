@@ -87,7 +87,7 @@ const EVENT = `${JSON.stringify({ seq: 1, at: 1_796_000_000_001, event: { type: 
 
 describe("a plain Node process that used a worker thread", () => {
   it("ends on its own once the record's thread answered its last look", async () => {
-    const userData = scratchDir("infinitary-look-thread-end-");
+    const userData = scratchDir("heygm-look-thread-end-");
     const database = "SQLite format 3\0";
     const transcript = '{"line":1}\n';
     mkdirSync(join(userData, "crewmates", "t1"), { recursive: true });
@@ -105,7 +105,7 @@ console.log(JSON.stringify({ files: await looks.list([]), bytes: await looks.byt
   });
 
   it("ends on its own once the outbox writer's last news arrived, with no close", async () => {
-    const file = join(scratchDir("infinitary-outbox-thread-end-"), "outbox.jsonl");
+    const file = join(scratchDir("heygm-outbox-thread-end-"), "outbox.jsonl");
     // The helper's own work holds its process while the writer writes, as
     // its link and timers do; once that work lets go, the writer holds none.
     const ran = runAlone(
@@ -128,7 +128,7 @@ writer.send({ kind: "append", id: 1, file: ${JSON.stringify(file)}, lines: ${JSO
   });
 
   it("ends on its own once the outbox writer's close drained what was asked", async () => {
-    const file = join(scratchDir("infinitary-outbox-thread-close-"), "outbox.jsonl");
+    const file = join(scratchDir("heygm-outbox-thread-close-"), "outbox.jsonl");
     const ran = runAlone(
       "src/core/helper/outboxWriter.ts",
       `const writer = thread.outboxThread(() => {}, (why) => console.log(why));
@@ -142,7 +142,7 @@ console.log("closed");`,
   });
 
   it("ends on its own once the freeze tally answered its last summary", async () => {
-    const path = join(scratchDir("infinitary-freeze-tally-end-"), "freeze-tally.json");
+    const path = join(scratchDir("heygm-freeze-tally-end-"), "freeze-tally.json");
     const old = "0.6.3-alpha.280";
     const build = (version: string) => ({
       computer: "a Mac",
@@ -174,7 +174,7 @@ console.log(JSON.stringify((await next.takeEarlier()).map((summary) => [summary.
   });
 
   it("ends on its own once the kept volume thread answered a round", async () => {
-    const home = scratchDir("infinitary-disk-volume-end-");
+    const home = scratchDir("heygm-disk-volume-end-");
     // A round waits 150 ms for a worker that may start slower on a busy
     // runner (`diskWatch.integration.test.ts`, INF-8438), so the folder is
     // placed through the discovery seam with the probe's own reading, awaited
@@ -202,7 +202,7 @@ show(kept);`,
 
 describe("a worker thread's hold on its process, in every order of up to two asks", () => {
   it("is kept by the record's thread exactly while an order is unanswered", async () => {
-    const userData = scratchDir("infinitary-look-thread-hold-");
+    const userData = scratchDir("heygm-look-thread-hold-");
     mkdirSync(join(userData, "crewmates", "t1"), { recursive: true });
     writeFileSync(join(userData, "firstmate.db"), "SQLite format 3\0");
     writeFileSync(join(userData, "crewmates", "t1", "transcript.jsonl"), '{"line":1}\n');
@@ -221,7 +221,7 @@ describe("a worker thread's hold on its process, in every order of up to two ask
   });
 
   it("is kept by the freeze tally exactly while an ask for earlier versions is unanswered", async () => {
-    const path = join(scratchDir("infinitary-freeze-tally-hold-"), "freeze-tally.json");
+    const path = join(scratchDir("heygm-freeze-tally-hold-"), "freeze-tally.json");
     const current = "0.6.3-alpha.281";
     const build = {
       computer: "a Mac",

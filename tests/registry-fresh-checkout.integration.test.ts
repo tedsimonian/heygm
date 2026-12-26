@@ -31,7 +31,7 @@ function freshCheckout() {
 }
 
 it("loads the app's listing check after the job's own steps", () => {
-  const { jobs } = loadYamlFile(".github/workflows/registry.yml") as {
+  const { jobs } = loadYamlFile(".github/upstream-workflows/registry.yml") as {
     jobs: { check: { steps: Step[] } };
   };
   const runs = jobs.check.steps.flatMap((step) => (step.run ? [step.run] : []));

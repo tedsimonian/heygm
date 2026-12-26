@@ -20,7 +20,7 @@ import { DEV_STARTER_VARIABLE } from "../src/core/update/devStarter.ts";
 import { runDevStarter } from "./dev-starter.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const session = mkdtempSync(join(tmpdir(), "infinitary-dev-"));
+const session = mkdtempSync(join(tmpdir(), "heygm-dev-"));
 const extra = process.argv.slice(2);
 
 /**

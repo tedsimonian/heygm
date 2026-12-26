@@ -8,14 +8,13 @@ import { scratchDir } from "../../helpers/scratchDirs";
 import { leaveProgram } from "./program";
 
 it("makes scratch state and intentionally leaves a program only when asked by the approved cleanup regression", async () => {
-  expect(scratchDir("infinitary-fixture-scratch-")).toContain(tmpdir());
-  const home = scratchDir("infinitary-fixture-home-");
+  expect(scratchDir("heygm-fixture-scratch-")).toContain(tmpdir());
+  const home = scratchDir("heygm-fixture-home-");
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: "http://127.0.0.1:9", client: process.execPath },
   });
   expect(dirname(stub), "immutable preparation is separate from HOME state").not.toBe(home);
-  if (process.env.INFINITARY_FIXTURE_LEAK)
-    mkdtempSync(join(tmpdir(), process.env.INFINITARY_FIXTURE_LEAK));
+  if (process.env.HEYGM_FIXTURE_LEAK) mkdtempSync(join(tmpdir(), process.env.HEYGM_FIXTURE_LEAK));
 
   await leaveProgram(home);
 });

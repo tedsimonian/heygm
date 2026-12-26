@@ -56,28 +56,28 @@ const PLACES = {
   posix: [
     {
       id: "work-mac-1",
-      roster: "/Users/ana/Library/Application Support/Infinitary/worktrees/task-1",
-      real: "/Users/ana/Library/Application Support/Infinitary/worktrees/task-1",
-      moved: "/Volumes/Work/Infinitary/worktrees/task-1",
+      roster: "/Users/ana/Library/Application Support/HeyGM/worktrees/task-1",
+      real: "/Users/ana/Library/Application Support/HeyGM/worktrees/task-1",
+      moved: "/Volumes/Work/HeyGM/worktrees/task-1",
     },
     {
       id: "work-linux-1",
-      roster: "/home/builder/.local/share/infinitary/worktrees/task-7",
-      real: "/home/builder/.local/share/infinitary/worktrees/task-7",
-      moved: "/srv/infinitary/worktrees/task-7",
+      roster: "/home/builder/.local/share/heygm/worktrees/task-7",
+      real: "/home/builder/.local/share/heygm/worktrees/task-7",
+      moved: "/srv/heygm/worktrees/task-7",
     },
   ],
   windows: [
     {
       id: "work-pc-1",
-      roster: "C:\\Users\\Ana\\AppData\\Roaming\\Infinitary/worktrees/task-1",
-      real: "C:\\Users\\Ana\\AppData\\Roaming\\Infinitary\\worktrees\\task-1",
-      moved: "E:\\Infinitary\\worktrees\\task-1",
+      roster: "C:\\Users\\Ana\\AppData\\Roaming\\HeyGM/worktrees/task-1",
+      real: "C:\\Users\\Ana\\AppData\\Roaming\\HeyGM\\worktrees\\task-1",
+      moved: "E:\\HeyGM\\worktrees\\task-1",
     },
     {
       id: "work-pc-2",
-      roster: "D:\\Infinitary-Data/worktrees/task-7",
-      real: "d:\\infinitary-data\\worktrees\\task-7",
+      roster: "D:\\HeyGM-Data/worktrees/task-7",
+      real: "d:\\heygm-data\\worktrees\\task-7",
       moved: "\\\\build\\share\\worktrees\\task-7",
     },
   ],
@@ -163,8 +163,8 @@ describe("the key a saved Secrets decision names for a run on a computer that ru
 
   it("keys a placed run as the same run inside a task's copy on the first mate's computer does, Mac, Linux or Windows", () => {
     const homes = {
-      posix: "/Users/kun/Library/Application Support/infinitary/worktrees/f0e8a058",
-      windows: "C:\\Users\\Kun\\AppData\\Roaming\\Infinitary\\worktrees\\f0e8a058",
+      posix: "/Users/kun/Library/Application Support/heygm/worktrees/f0e8a058",
+      windows: "C:\\Users\\Kun\\AppData\\Roaming\\HeyGM\\worktrees\\f0e8a058",
     };
     for (const choices of everyRun().filter((one) => !one.outside)) {
       const there = run(choices);

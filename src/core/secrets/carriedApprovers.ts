@@ -14,8 +14,8 @@ import type { RecoveryFiles } from "./recoveryArchive";
  * captain confirmed at Move now. Only a first mate that opens the archive
  * with that same lock starts with these devices.
  */
-const MAGIC = Buffer.from("infinitary-move-approvers/1\n");
-const INFO = "infinitary-move-approvers/1";
+const MAGIC = Buffer.from("heygm-move-approvers/1\n");
+const INFO = "heygm-move-approvers/1";
 // File-format fields, not resource limits.
 const KEY_BYTES = 32;
 const NONCE_BYTES = 12;

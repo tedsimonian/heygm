@@ -122,7 +122,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
   // about three minutes on a Mac and longer on a shared runner; the places
   // at rest, passes, turns, starts and the merge take about two more.
   test.setTimeout(600_000);
-  const userDataDir = scratchDir("infinitary-freeze-journey-");
+  const userDataDir = scratchDir("heygm-freeze-journey-");
   // The seed hands this worker's event loop a turn between its transactions,
   // which is when the statements it prepared are freed (WRITES_PER_TURN).
   // Written in one synchronous call it held them all, several gigabytes, and
@@ -193,7 +193,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     userDataDir,
     withMockProvider: true,
     scenarios: [freezeMerge()],
-    env: { ...SHORT_TICK, INFINITARY_FREEZE_RECORDER: "1" },
+    env: { ...SHORT_TICK, HEYGM_FREEZE_RECORDER: "1" },
   });
   // Requests that arrived during the launch are replayed at once, stamped now.
   let firstRequestAt: number | undefined;
@@ -340,14 +340,13 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     // it about 270 ms on Linux, work the app never does for the window.
     const gaugeId = await page.evaluate(
       async (key) =>
-        (await window.infinitary.tasks.board()).tasks.find((row) => row.key === key)?.id ?? null,
+        (await window.heygm.tasks.board()).tasks.find((row) => row.key === key)?.id ?? null,
       gaugeKey,
     );
     if (!gaugeId) throw new Error("The gauge task never reached the board.");
     await expect
       .poll(
-        () =>
-          page.evaluate(async (id) => (await window.infinitary.tasks.detail(id)).status, gaugeId),
+        () => page.evaluate(async (id) => (await window.heygm.tasks.detail(id)).status, gaugeId),
         { timeout: 30_000 },
       )
       .toBe("done");
@@ -357,7 +356,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
       .poll(() =>
         page.evaluate(
           async (title) =>
-            (await window.infinitary.tasks.board()).tasks.some((row) => row.title === title),
+            (await window.heygm.tasks.board()).tasks.some((row) => row.title === title),
           filed,
         ),
       )

@@ -708,7 +708,7 @@ export class CrewWatch {
       this.core.restarts.recordRestartOutcome(
         taskId,
         "stopped",
-        "it ran on a subscription Infinitary does not offer now",
+        "it ran on a subscription HeyGM does not offer now",
       );
       this.orphanTaskGuidance(taskId, record, saidPart("recordNoteCrewWhySubscriptionGone"));
       return;

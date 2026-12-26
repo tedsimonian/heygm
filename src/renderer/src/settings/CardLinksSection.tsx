@@ -27,7 +27,7 @@ export function CardLinksSection() {
     setEnding(link.id);
     setError(null);
     try {
-      const ended = await window.infinitary.cardLinks.end(link.id);
+      const ended = await window.heygm.cardLinks.end(link.id);
       if (!ended.ok)
         setError(
           ended.refusal === "unreachable"

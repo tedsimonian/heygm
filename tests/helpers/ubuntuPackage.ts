@@ -7,7 +7,7 @@ import { hostEnv } from "../../src/core/hostEnv";
 import { scratchDir } from "./scratchDirs";
 
 /**
- * A Linux computer that runs Infinitary from its Ubuntu package, as the
+ * A Linux computer that runs HeyGM from its Ubuntu package, as the
  * package install order meets it there (docs/helper.md, "Installing its
  * package"): a real deb, a stand-in sudo that asks the account's password and
  * runs root's step, and the user's systemd that starts the work again.
@@ -23,9 +23,9 @@ export function debFile(at: string, extra = 0): Buffer {
   mkdirSync(data);
   writeFileSync(
     join(control, "control"),
-    "Package: infinitary-test\nVersion: 0.1.29\nArchitecture: amd64\nMaintainer: Test <test@example.invalid>\nDescription: Package install order fixture\n",
+    "Package: heygm-test\nVersion: 0.1.29\nArchitecture: amd64\nMaintainer: Test <test@example.invalid>\nDescription: Package install order fixture\n",
   );
-  writeFileSync(join(data, "payload"), "Infinitary package install order fixture\n");
+  writeFileSync(join(data, "payload"), "HeyGM package install order fixture\n");
   if (extra) writeFileSync(join(data, "extra"), randomBytes(extra));
   writeFileSync(join(at, "debian-binary"), "2.0\n");
   const options = { cwd: at, env: hostEnv() };
@@ -33,10 +33,10 @@ export function debFile(at: string, extra = 0): Buffer {
   execFileSync("tar", ["-czf", "data.tar.gz", "-C", data, "."], options);
   execFileSync(
     "ar",
-    ["-qcS", "infinitary.deb", "debian-binary", "control.tar.gz", "data.tar.gz"],
+    ["-qcS", "heygm.deb", "debian-binary", "control.tar.gz", "data.tar.gz"],
     options,
   );
-  return readFileSync(join(at, "infinitary.deb"));
+  return readFileSync(join(at, "heygm.deb"));
 }
 
 /**
@@ -51,7 +51,7 @@ export function debFile(at: string, extra = 0): Buffer {
  * on a Mac or for a held check, `sha256sum`.
  */
 export function standInSudo(account: Account) {
-  const at = scratchDir("infinitary-package-order-");
+  const at = scratchDir("heygm-package-order-");
   const bin = join(at, "bin");
   mkdirSync(bin);
   const q = (path: string) => `'${path}'`;
@@ -90,7 +90,7 @@ export function standInSudo(account: Account) {
       ...(account === "no-password"
         ? [`tee ${q(join(at, "input"))} | SUDO_USER=sam "$@"`, "exit $?"]
         : []),
-      'printf "%s" "infinitary%password:" >&2',
+      'printf "%s" "heygm%password:" >&2',
       "IFS= read -r typed || exit 1",
       `if [ "$typed" != ${q(PASSWORD)} ]; then echo "Sorry, try again." >&2; exit 1; fi`,
       // Held: the first run past the password waits for `release`, then fails; later runs install.

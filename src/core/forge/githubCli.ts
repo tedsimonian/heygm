@@ -101,7 +101,7 @@ export function readGitHubCliToken(
 
 /**
  * The person's own GitHub CLI, found on the search path the app captured.
- * `INFINITARY_GITHUB_CLI` stands in for it in dev and e2e only, gated like
+ * `HEYGM_GITHUB_CLI` stands in for it in dev and e2e only, gated like
  * the GitHub endpoint overrides: a program's path, or `none` for no GitHub
  * CLI at all, so no test finds the one installed on the computer it runs on.
  */

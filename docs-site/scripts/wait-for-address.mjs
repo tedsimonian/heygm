@@ -1,4 +1,4 @@
-// Waits after a publish until docs.getinfinitary.com answers at its zone's own
+// Waits after a publish until docs.heygm.invalid answers at its zone's own
 // name servers (docs/docs-site.md, "Verify"), so the live check's first lookup
 // through this computer's resolver finds the address:
 //
@@ -7,7 +7,7 @@
 // A publish that attaches a new address (the first one, or one after the site
 // was withdrawn) gets its DNS record a few seconds after the upload says it is
 // done. A resolver asked before then hears "no such name" and keeps that answer
-// for the zone's negative time, 30 minutes for getinfinitary.com, so a live
+// for the zone's negative time, 30 minutes for heygm.invalid, so a live
 // check that asks too early fails for half an hour while the site already
 // serves. The zone's own name servers keep no such answer: this asks each of
 // their addresses directly, and never asks this computer's resolver about the

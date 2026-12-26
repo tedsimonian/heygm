@@ -74,7 +74,7 @@ const inboxBinding: IntegrationBinding = {
 
 function setup(
   names = ["Notes", "Work notes"],
-  root = scratchDir("infinitary-use-on-service-"),
+  root = scratchDir("heygm-use-on-service-"),
   address?: string,
 ) {
   const notes = notesBinding(names, address);

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { speaksInfinitaryNames } from "@shared/contractFeatures";
+import { speaksHeyGMNames } from "@shared/contractFeatures";
 import type { WorkOrderChannel, WorkOrderResponse } from "@shared/work";
 import { PLACED_COPY_CHUNK_BYTES } from "@shared/work";
 import { ARTIFACTS_FOLDER, artifactPath, OLDER_ARTIFACTS_FOLDER } from "../workspace/artifacts";
@@ -54,7 +54,7 @@ export class PlacedArtifactWrites {
   ): Promise<string> {
     if (artifact.part !== undefined && !this.writesArtifactParts(deviceId))
       throw new Error("That computer cannot write a selection of an artifact's files yet.");
-    const folder = speaksInfinitaryNames(this.options.devices.version(deviceId)?.contract ?? "")
+    const folder = speaksHeyGMNames(this.options.devices.version(deviceId)?.contract ?? "")
       ? ARTIFACTS_FOLDER
       : OLDER_ARTIFACTS_FOLDER;
     const path = artifactPath(artifact.runId, artifact.artifactId, folder, artifact.part);

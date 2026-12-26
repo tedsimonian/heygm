@@ -178,7 +178,7 @@ const withoutKeys = (text: string) =>
  */
 let placesNow: CardPlaces = { places: [], rows: [] };
 (globalThis as { window?: unknown }).window = {
-  infinitary: {
+  heygm: {
     cards: {
       places: async () => placesNow,
       minimize: () => new Promise(() => {}),

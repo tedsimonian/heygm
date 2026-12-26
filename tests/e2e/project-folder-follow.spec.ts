@@ -63,8 +63,8 @@ function copyState(copy: string) {
  */
 test("a project follows its moved folder with its open tasks, one of them mid-turn", async () => {
   test.setTimeout(240_000);
-  const userDataDir = scratchDir("infinitary-moved-folder-");
-  const place = realpathSync.native(scratchDir("infinitary-moved-place-"));
+  const userDataDir = scratchDir("heygm-moved-folder-");
+  const place = realpathSync.native(scratchDir("heygm-moved-place-"));
   const folder = join(place, "meterlab");
   mkdirSync(folder);
   // e2e-fixture: input -- Author the real project file the journey's work changes.
@@ -82,7 +82,7 @@ test("a project follows its moved folder with its open tasks, one of them mid-tu
   if (!mockProvider) throw new Error("The journey needs its stand-in model.");
   try {
     const { repo } = await page.evaluate(
-      (path) => window.infinitary.repos.setup({ kind: "adopt", path }),
+      (path) => window.heygm.repos.setup({ kind: "adopt", path }),
       folder,
     );
     const say = async (words: string) => {

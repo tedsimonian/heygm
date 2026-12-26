@@ -371,8 +371,8 @@ const shared: ViteUserConfig = {
       "@shared": resolve(__dirname, "src/shared"),
       // The files tsconfig.web.json's paths name for the specifiers a panel
       // imports (tests/panel-contracts-aliases.test.ts).
-      "@infinitary/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
-      "@infinitary/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
+      "@heygm/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
+      "@heygm/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
       "@firstmate/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
       "@firstmate/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
     },
@@ -574,12 +574,12 @@ export default defineConfig({
     // reporters drops the GitHub one Vitest adds on its own inside GitHub
     // Actions, so it is named again: each failure stays an annotation the
     // check's summary shows (docs/testing.md, "A failed check says why").
-    ...(process.env.INFINITARY_TEST_TIMING_FILE
+    ...(process.env.HEYGM_TEST_TIMING_FILE
       ? {
           reporters: [
             "default",
             ...(process.env.GITHUB_ACTIONS === "true" ? ["github-actions"] : []),
-            ["json", { outputFile: process.env.INFINITARY_TEST_TIMING_FILE }],
+            ["json", { outputFile: process.env.HEYGM_TEST_TIMING_FILE }],
           ],
         }
       : {}),

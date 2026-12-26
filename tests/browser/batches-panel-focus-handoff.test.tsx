@@ -1,9 +1,4 @@
-import type {
-  PanelBatchRepo,
-  PanelMoveResult,
-  PanelProps,
-  PanelTaskRow,
-} from "@infinitary/contracts";
+import type { PanelBatchRepo, PanelMoveResult, PanelProps, PanelTaskRow } from "@heygm/contracts";
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";

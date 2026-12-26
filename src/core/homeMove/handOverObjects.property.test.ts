@@ -71,7 +71,7 @@ describe("what a re-linked working copy names", () => {
         if (repaired.length) wrong.push({ run, after: "the repair", lacking: repaired });
       };
 
-      const scratch = realpathSync(scratchDir("infinitary-hand-over-objects-cases-"));
+      const scratch = realpathSync(scratchDir("heygm-hand-over-objects-cases-"));
       let next = 0;
       await Promise.all(
         Array.from({ length: AT_ONCE }, async () => {

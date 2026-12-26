@@ -201,7 +201,7 @@ describe("a crewmate's published story shows on a note and merges from its card"
       presentationRevision: 1,
     });
     expect(firstmateOffer?.prNumber).toBeUndefined();
-    const evidence = process.env.INFINITARY_MERGE_OFFER_EVIDENCE;
+    const evidence = process.env.HEYGM_MERGE_OFFER_EVIDENCE;
     if (evidence)
       writeFileSync(
         join(evidence, "emit-refusals.json"),
@@ -591,7 +591,7 @@ describe("a crewmate's published story shows on a note and merges from its card"
       ci: "red",
       mergeAuthorization: { issuer: "autonomy", status: "standing" },
     });
-    const evidence = process.env.INFINITARY_HELD_CARD_EVIDENCE;
+    const evidence = process.env.HEYGM_HELD_CARD_EVIDENCE;
     if (evidence)
       writeFileSync(
         join(evidence, "host-transcript.json"),

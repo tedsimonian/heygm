@@ -54,7 +54,7 @@ The rows are one module for every computer (`webSearchRows`, `src/core/search/we
   The pages are read off WebSearch's own output, never from the model's words.
 - **Exa Free** sends the query alone, as a POST to `https://mcp.exa.ai/mcp?tools=web_search_exa` with no key, header or cookie of the person's (`exaSearch`, `src/core/search/exaSearch.ts`), asking for five pages.
   A rate-limited answer (HTTP 429, or Exa's `ai.exa/rateLimited` mark) reads as limited for now.
-  An unpackaged run may name a stand-in on this computer in `INFINITARY_EXA_URL` (`exaFreeUrl`); the hermetic journeys point it at a closed port unless a spec serves its own.
+  An unpackaged run may name a stand-in on this computer in `HEYGM_EXA_URL` (`exaFreeUrl`); the hermetic journeys point it at a closed port unless a spec serves its own.
 
 - **Brave Search** and **Exa** with the person's key send the query with the key ("Services you add").
 
@@ -100,4 +100,4 @@ Each service's request and answers are typed from its API's own documents (`keye
 
 Any other answer fails with its status alone, and a request that cannot reach the service with the error's kind alone, so a service's own words never reach the crewmate.
 A refused key marks its row: the row says the service refused the key and to remove the service and add it again with a working key, until a later search with that key finds pages or none (`markWebSearchKey`).
-An unpackaged run may name a stand-in on this computer in `INFINITARY_BRAVE_SEARCH_URL` or `INFINITARY_EXA_SEARCH_URL` (`keyedServiceUrl`); the hermetic journeys point both at a closed port unless a spec serves its own.
+An unpackaged run may name a stand-in on this computer in `HEYGM_BRAVE_SEARCH_URL` or `HEYGM_EXA_SEARCH_URL` (`keyedServiceUrl`); the hermetic journeys point both at a closed port unless a spec serves its own.

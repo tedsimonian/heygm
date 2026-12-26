@@ -744,7 +744,7 @@ describe("the measured base of a held batch’s fix", () => {
     };
     run("update-ref", "refs/remotes/origin/main", "main");
     // The held batch carries a member whose title predates the project's naming rule.
-    run("checkout", "-b", "infinitary-batch/5e1d", "origin/main");
+    run("checkout", "-b", "heygm-batch/5e1d", "origin/main");
     const held = commit("report.md", "Generate the report's column page");
     run("checkout", "-b", "fm/task-ab12cd34", held);
     commit("report.md", "fix(docs): list the time zone column");
@@ -797,7 +797,7 @@ describe("the route a held batch's fix is published on", () => {
   ])(
     "confirms the story of the fix %s on its branch measured from the held version, and measures a pull request of its own from the default branch",
     async (_declared, repair) => {
-      const dir = scratchDir("infinitary-held-fix-");
+      const dir = scratchDir("heygm-held-fix-");
       const run = (...args: string[]) =>
         execFileSync("git", ["-C", dir, "-c", "user.name=T", "-c", "user.email=t@l", ...args])
           .toString()
@@ -816,7 +816,7 @@ describe("the route a held batch's fix is published on", () => {
       commit("README.md", "chore: start the meter");
       run("update-ref", "refs/remotes/origin/main", "main");
       // The held batch carries a member whose commit name predates the naming rule.
-      run("checkout", "--quiet", "-b", "infinitary-batch/5e1d");
+      run("checkout", "--quiet", "-b", "heygm-batch/5e1d");
       const held = commit("report.md", "Generate the report's column page");
       run("checkout", "--quiet", "-b", "fm/task-ab12cd34");
       const fix = commit("parser.ts", title);

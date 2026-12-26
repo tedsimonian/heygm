@@ -145,7 +145,7 @@ export type CrewModeReach = {
 
 /**
  * One task's reach, as its crewmate's command asks it
- * (`infinitary-integrations-axi`): this service's `forTask` on this Mac, and
+ * (`heygm-integrations-axi`): this service's `forTask` on this Mac, and
  * on a computer that runs work the home asked each time (`SessionHost`,
  * docs/integrations.md "On a computer that runs work"); or, for an unsafe
  * data reader, as its two typed tools ask it (`forReader`). `signal` ends a

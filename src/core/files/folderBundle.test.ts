@@ -16,10 +16,7 @@ vi.setConfig({ testTimeout: 15_000 });
 // With no system or global settings, a copy's bytes are git's alone.
 beforeEach(() => {
   vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
-  vi.stubEnv(
-    "GIT_CONFIG_GLOBAL",
-    join(scratchDir("infinitary-folder-bundle-config-"), "gitconfig"),
-  );
+  vi.stubEnv("GIT_CONFIG_GLOBAL", join(scratchDir("heygm-folder-bundle-config-"), "gitconfig"));
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -78,7 +75,7 @@ async function refs(dir: string): Promise<string[]> {
 
 describe("bringing a folder over from the computer it is on", () => {
   it("brings every branch and tag and the changed files as uncommitted changes, leaves ignored files, and writes nothing into the folder", async () => {
-    const root = scratchDir("infinitary-folder-bundle-");
+    const root = scratchDir("heygm-folder-bundle-");
     const folder = await websiteFolder(root);
     const before = digest(folder);
     const target = join(root, "projects", "website");
@@ -113,7 +110,7 @@ describe("bringing a folder over from the computer it is on", () => {
   });
 
   it("keeps the folder's remotes, without a sign-in in their address", async () => {
-    const root = scratchDir("infinitary-folder-bundle-remote-");
+    const root = scratchDir("heygm-folder-bundle-remote-");
     const folder = await websiteFolder(root);
     await git(folder, [
       "remote",
@@ -134,7 +131,7 @@ describe("bringing a folder over from the computer it is on", () => {
   });
 
   it("brings a folder without git as one commit on main through a git folder outside it, following its .gitignore", async () => {
-    const root = scratchDir("infinitary-folder-bundle-plain-");
+    const root = scratchDir("heygm-folder-bundle-plain-");
     const folder = join(root, "recipes");
     mkdirSync(join(folder, "cakes"), { recursive: true });
     writeFileSync(join(folder, "cakes", "lemon.md"), "# Lemon cake\n");
@@ -155,7 +152,7 @@ describe("bringing a folder over from the computer it is on", () => {
   });
 
   it("brings a detached checkout at its commit, and a repository with no commit yet with its files", async () => {
-    const root = scratchDir("infinitary-folder-bundle-detached-");
+    const root = scratchDir("heygm-folder-bundle-detached-");
     const folder = await websiteFolder(root);
     await git(folder, ["stash", "-q", "-u"]);
     const tagged = await git(folder, ["rev-parse", "v1"]);
@@ -183,7 +180,7 @@ describe("bringing a folder over from the computer it is on", () => {
   });
 
   it("leaves no bundle ref in the copy and nothing of its own git folder behind", async () => {
-    const root = scratchDir("infinitary-folder-bundle-clean-");
+    const root = scratchDir("heygm-folder-bundle-clean-");
     const folder = await websiteFolder(root);
     const target = join(root, "copy");
 
@@ -195,7 +192,7 @@ describe("bringing a folder over from the computer it is on", () => {
   });
 
   it("refuses a folder inside another repository, and removes a copy whose making failed", async () => {
-    const root = scratchDir("infinitary-folder-bundle-refused-");
+    const root = scratchDir("heygm-folder-bundle-refused-");
     const folder = await websiteFolder(root);
     mkdirSync(join(folder, "assets"));
 

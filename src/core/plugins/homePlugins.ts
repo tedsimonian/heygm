@@ -105,7 +105,7 @@ export async function startHomePlugins({
         .map((entry) => entry.name),
     ],
     panelsOn: () => preferences.get().panels.enabled,
-    log: (message) => console.warn(`[infinitary] ${message}`),
+    log: (message) => console.warn(`[heygm] ${message}`),
   });
   const projectCards: ProjectRunbookCards = {
     raise: (card) => supervisor.cards.hostCards.raiseHostCard(card),

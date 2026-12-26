@@ -417,7 +417,7 @@ export type CrewMachines = {
   takesKnowledge?(machine: string): boolean;
   /**
    * Whether the computer gives its crewmates the home's integrations
-   * through `infinitary-integrations-axi` (docs/integrations.md, "On a
+   * through `heygm-integrations-axi` (docs/integrations.md, "On a
    * computer that runs work"); false while the home cannot tell.
    */
   takesIntegrations?(machine: string): boolean;
@@ -440,13 +440,13 @@ export type CrewMachines = {
    */
   takesSecretBrings?(machine: string): boolean;
   /**
-   * Whether the computer gives its crewmates `infinitary-files-axi`, each
+   * Whether the computer gives its crewmates `heygm-files-axi`, each
    * list and copy asked of the home (docs/files.md); false while the home
    * cannot tell.
    */
   takesFiles?(machine: string): boolean;
   /**
-   * Whether the computer gives its crewmates `infinitary-stops-axi` and runs
+   * Whether the computer gives its crewmates `heygm-stops-axi` and runs
    * their stops at the close (docs/leftover-programs.md); false while the home
    * cannot tell.
    */

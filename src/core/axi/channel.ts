@@ -24,8 +24,8 @@ import type { FeedbackAnswer, TaskFeedback } from "../feedback/feedbackCommand";
 import type { TaskFiles } from "../files/taskFiles";
 import type { HostChildProcess, HostChildSpawner } from "../host";
 import {
+  HEYGM_COMMAND,
   INBOX_COMMAND,
-  INFINITARY_COMMAND,
   INTEGRATIONS_COMMAND,
   type InboxDoor,
   isIntegrationAnswer,
@@ -101,7 +101,7 @@ const NO_LEFT_BEHIND: TaskStopsAnswer = {
 
 /**
  * The task channel (docs/axi-commands.md, "The channel"): how a crewmate's
- * `infinitary-<tool>-axi` command reaches its own task's tools in the app.
+ * `heygm-<tool>-axi` command reaches its own task's tools in the app.
  *
  * The app listens on a port of this Mac's loopback for the run. Each task
  * that is granted a tool gets its own key, written to a file only its owner
@@ -127,8 +127,8 @@ const NO_LEFT_BEHIND: TaskStopsAnswer = {
  * processors the line then lacked (INF-8835).
  *
  * A shell that answers within a limit (Pi's, 3 seconds, which it names in
- * `INFINITARY_SHELL_CAP_MS`) gets its answer within that limit, counted from
- * when the shell started (`INFINITARY_SHELL_STARTED_MS`) while that shell can
+ * `HEYGM_SHELL_CAP_MS`) gets its answer within that limit, counted from
+ * when the shell started (`HEYGM_SHELL_STARTED_MS`) while that shell can
  * still answer, not from when this request arrives: a slow launcher must not
  * answer after Pi has already turned the command into a background job. A
  * request that arrives once that limit has run out counts from receipt. An
@@ -139,7 +139,7 @@ const NO_LEFT_BEHIND: TaskStopsAnswer = {
  * The answer still has to come back through the shell, and a loaded Mac can
  * hold up that way back, or this process, past the limit, which no margin
  * covers. So a request tells its shell, by the id the shell gave it
- * (`INFINITARY_SHELL_ID`), that its command reached the app (`answering`):
+ * (`HEYGM_SHELL_ID`), that its command reached the app (`answering`):
  * the shell then waits for the answer rather than turning it into a job.
  */
 
@@ -147,8 +147,8 @@ export type { TaskShell } from "../session/session";
 
 /**
  * The tools a task was granted: its browser, the integrations its crewmate
- * reaches (`infinitary-integrations-axi`, docs/integrations.md), and the
- * files on the captain's other computers (`infinitary-files-axi`,
+ * reaches (`heygm-integrations-axi`, docs/integrations.md), and the
+ * files on the captain's other computers (`heygm-files-axi`,
  * docs/files.md).
  */
 export type TaskTools = {
@@ -158,12 +158,12 @@ export type TaskTools = {
   secrets?: SecretsCommand;
   load?: TaskLoad;
   /**
-   * The task's registered stops (`infinitary-stops-axi`,
+   * The task's registered stops (`heygm-stops-axi`,
    * docs/leftover-programs.md), kept on the computer that runs the task.
    */
   stops?: TaskStopsCommand;
   /**
-   * A /feedback report's command (`infinitary-feedback-axi`,
+   * A /feedback report's command (`heygm-feedback-axi`,
    * docs/feedback.md), for a task on this Mac.
    */
   feedback?: TaskFeedback;
@@ -178,8 +178,8 @@ export type TaskTools = {
    */
   inbox?: InboxDoor;
   /**
-   * What `infinitary-axi` asks as the captain (`CommandDoor`,
-   * docs/axi-commands.md, "Infinitary from your terminal"): only a request
+   * What `heygm-axi` asks as the captain (`CommandDoor`,
+   * docs/axi-commands.md, "HeyGM from your terminal"): only a request
    * the connection's local door admitted reaches it (`person`).
    */
   captain?: CaptainTool;
@@ -214,7 +214,7 @@ export type AxiChannelOptions = {
   browserDisabled?: (taskId: string) => boolean;
   /** Starts the process that runs one command: a utility process in the app, a fork in tests. */
   spawner: HostChildSpawner;
-  /** The folder holding the launcher and its `infinitary-<tool>-axi` names (`resources/axi-bin`). */
+  /** The folder holding the launcher and its `heygm-<tool>-axi` names (`resources/axi-bin`). */
   binDir: string;
   /** The app's version, which `-v` prints. */
   version: string;
@@ -484,7 +484,7 @@ export class AxiChannel {
         [AXI_VERSION_ENV]: this.options.version,
         ...(bash ? { [AXI_BASH_ENV]: bash } : {}),
         // A new task shell is not nested inside the program that started the app.
-        ...(tools.load ? { INFINITARY_LOAD_HOLD: "" } : {}),
+        ...(tools.load ? { HEYGM_LOAD_HOLD: "" } : {}),
       },
       path: [this.options.binDir],
     };
@@ -509,9 +509,9 @@ export class AxiChannel {
   }
 
   /**
-   * One request of the captain's own command, `infinitary-axi` or its old
+   * One request of the captain's own command, `heygm-axi` or its old
    * name, which the connection's local door admitted by its key
-   * (docs/axi-commands.md, "Infinitary from your terminal"). It reaches the
+   * (docs/axi-commands.md, "HeyGM from your terminal"). It reaches the
    * tools it is given and no task's. A request that also carries a task's
    * key came from a crewmate's shell and is refused: the command is the
    * captain's, never the crew's. The door refuses one from a program the
@@ -530,12 +530,12 @@ export class AxiChannel {
     };
     if (this.closed) {
       request.resume();
-      answer(failed("Infinitary is quitting.", "NO_CHANNEL"));
+      answer(failed("HeyGM is quitting.", "NO_CHANNEL"));
       return;
     }
     if (request.headers[KEY_HEADER] !== undefined) {
       request.resume();
-      answer(failed(`${INFINITARY_COMMAND} is for you, never for the crew.`, "REFUSED"));
+      answer(failed(`${HEYGM_COMMAND} is for you, never for the crew.`, "REFUSED"));
       return;
     }
     const body = await this.readBody(request);
@@ -545,7 +545,7 @@ export class AxiChannel {
     }
     const form = new URLSearchParams(body);
     const tool = form.get("tool") ?? "";
-    if (tool !== INFINITARY_COMMAND && tool !== INBOX_COMMAND) {
+    if (tool !== HEYGM_COMMAND && tool !== INBOX_COMMAND) {
       answer(failed(`${tool || "That"} is not a command this door runs.`, "NO_TOOL"));
       return;
     }
@@ -876,7 +876,7 @@ export class AxiChannel {
             )
           : tool === SECRETS_COMMAND
             ? this.secret(grant, message, command.cwd)
-            : tool === INFINITARY_COMMAND || tool === INBOX_COMMAND
+            : tool === HEYGM_COMMAND || tool === INBOX_COMMAND
               ? message.op.startsWith("inbox.")
                 ? this.inbox(grant, message)
                 : this.captain(grant, message)
@@ -1214,7 +1214,7 @@ export class AxiChannel {
     const captain = grant.tools.captain;
     const op = message.op as CaptainOp;
     if (!captain || !Object.hasOwn(captain, op))
-      return { text: "That is not an infinitary-axi operation.", refused: "invalid" };
+      return { text: "That is not an heygm-axi operation.", refused: "invalid" };
     try {
       return { data: await captain[op]((message.input ?? {}) as never) };
     } catch (error) {

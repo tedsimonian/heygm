@@ -31,8 +31,8 @@ describe.runIf(SSH_SERVER_AVAILABLE)(
       stops.push(closeEach);
       const pro = await otherMac();
       const studio = await otherMac();
-      // Studio's open Infinitary answers the fixed command at its door with a link of its own.
-      const studioData = join(scratchDir("infinitary-shell-studio-"), "data");
+      // Studio's open HeyGM answers the fixed command at its door with a link of its own.
+      const studioData = join(scratchDir("heygm-shell-studio-"), "data");
       doors.push(
         await PhoneDoor.open({
           dir: join(studioData, PHONE_DOOR_FOLDER),
@@ -41,9 +41,9 @@ describe.runIf(SSH_SERVER_AVAILABLE)(
         }),
       );
       const sshd = await server();
-      const signInDir = join(scratchDir("infinitary-shell-sign-in-"), "sign-in");
+      const signInDir = join(scratchDir("heygm-shell-sign-in-"), "sign-in");
       const signIn = new AddressSignIn({
-        ssh: sshd.ssh({ remote: { INFINITARY_USER_DATA_DIR: studioData } }),
+        ssh: sshd.ssh({ remote: { HEYGM_USER_DATA_DIR: studioData } }),
         trust: shellSignInTrust(signInDir, () => {}),
       });
       const air = viewShell(undefined, undefined, { signIn: () => signIn });

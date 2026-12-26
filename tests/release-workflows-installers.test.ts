@@ -30,7 +30,7 @@ describe("the cask republication workflow", () => {
     run?: string;
     env?: Record<string, string>;
   };
-  const workflow = loadYamlFile(".github/workflows/republish-casks.yml") as {
+  const workflow = loadYamlFile(".github/upstream-workflows/republish-casks.yml") as {
     on: {
       push?: { branches: string[]; paths: string[] };
       pull_request?: unknown;
@@ -73,7 +73,7 @@ describe("the cask republication workflow", () => {
     expect(workflow.on.push?.branches).toEqual(["main"]);
     expect(workflow.on.push?.paths).toEqual(
       expect.arrayContaining([
-        ".github/workflows/republish-casks.yml",
+        ".github/upstream-workflows/republish-casks.yml",
         "packaging/alpha-notice.txt",
         "scripts/publish-tap.sh",
         "scripts/tap-publication.ts",
@@ -142,8 +142,8 @@ describe("the cask republication workflow", () => {
     expect(ranSteps("refs/heads/a-branch", { dry_run: false })).toBeNull();
     expect(ranSteps("refs/heads/a-branch", {})).toBeNull();
     // Nor does a push to the Firstmate 3000 repository's main, before it is
-    // archived (FI3-1780 step 11): only Infinitary's own repository writes
-    // Infinitary's tap, and Firstmate 3000's casks move only with a release.
+    // archived (FI3-1780 step 11): only HeyGM's own repository writes
+    // HeyGM's tap, and Firstmate 3000's casks move only with a release.
     expect(ranSteps("refs/heads/main", {}, "kunchenguid/firstmate-3000")).toBeNull();
     expect(
       names(ranSteps("refs/heads/main", { dry_run: true }, "kunchenguid/firstmate-3000")),
@@ -159,10 +159,12 @@ it("selects only the complete installed checks for reuse, without a signing job"
     with?: Record<string, string>;
     steps?: { id?: string; name?: string; if?: string; run?: string; uses?: string }[];
   };
-  const installer = loadYamlFile(".github/workflows/mac-installer.yml") as {
+  const installer = loadYamlFile(".github/upstream-workflows/mac-installer.yml") as {
     jobs: Record<string, Job>;
   };
-  const verify = loadYamlFile(".github/workflows/verify.yml") as { jobs: Record<string, Job> };
+  const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as {
+    jobs: Record<string, Job>;
+  };
   const selected = (job: Job | undefined, contexts: Record<string, unknown>) => {
     if (!job) throw new Error("The verification job is missing");
     return Boolean(workflowValue(job.if ?? "${{ true }}", contexts));
@@ -175,7 +177,7 @@ it("selects only the complete installed checks for reuse, without a signing job"
   expect(checks(installer.jobs.installed)).toHaveLength(1);
   for (const reuse of ["", "reviewed declaration"]) {
     const inputs = { reuse };
-    const github = { repository: "infinitary-labs/infinitary", ref: "refs/heads/inf/rehearsal" };
+    const github = { repository: "tedsimonian/heygm", ref: "refs/heads/inf/rehearsal" };
     expect(selected(installer.jobs.build, { inputs, github })).toBe(!reuse);
     expect(
       selected(installer.jobs.installed, {
@@ -193,7 +195,7 @@ it("selects only the complete installed checks for reuse, without a signing job"
   });
   const source = "28114f4d9a20fee71369281701e2601315a24601";
   const github = {
-    repository: "infinitary-labs/infinitary-apps",
+    repository: "tedsimonian/heygm",
     sha: source,
     ref: "refs/heads/main",
   };
@@ -210,7 +212,9 @@ it("selects only the complete installed checks for reuse, without a signing job"
   expect(
     selected(installer.jobs.build, { github, inputs: { reuse: "verified artifact", ref: source } }),
   ).toBe(false);
-  const release = loadYamlFile(".github/workflows/release.yml") as { jobs: Record<string, Job> };
+  const release = loadYamlFile(".github/upstream-workflows/release.yml") as {
+    jobs: Record<string, Job>;
+  };
   const gate = release.jobs["signed-installer"];
   // The gate starts once the notes and the phone check passed, as the Linux packages do.
   const needs = {
@@ -224,7 +228,7 @@ it("selects only the complete installed checks for reuse, without a signing job"
   expect(selected(gate, { needs })).toBe(true);
   const ref = workflowValue(gate?.with?.ref ?? "", { needs });
   expect(ref).toBe(source);
-  const workflow_ref = `${github.repository}/.github/workflows/release.yml@refs/heads/main`;
+  const workflow_ref = `${github.repository}/.github/upstream-workflows/release.yml@refs/heads/main`;
   expect(
     selected(installer.jobs.build, {
       github: { ...github, sha: "newer main", workflow_ref },
@@ -257,7 +261,7 @@ it("selects only the complete installed checks for reuse, without a signing job"
 // DOP-42 supplies the virtual-only label for INF-643's approved signed rerun.
 // A real-Mac setting cannot redirect these.
 it("keeps installer verification on the selected disposable runners", () => {
-  const { jobs } = loadYamlFile(".github/workflows/mac-installer.yml") as {
+  const { jobs } = loadYamlFile(".github/upstream-workflows/mac-installer.yml") as {
     jobs: {
       build: { "runs-on": string };
       installed: { name: string; "runs-on": string };
@@ -278,7 +282,7 @@ it("keeps installer verification on the selected disposable runners", () => {
 // release's own signed zip. The captain: Intel is a best-effort side effect,
 // with no hosted Mac runs. The promotion gate reads its job by this name.
 it("runs the update check on Apple silicon only, updating from the signing job's handoff", () => {
-  const { jobs } = loadYamlFile(".github/workflows/mac-update.yml") as {
+  const { jobs } = loadYamlFile(".github/upstream-workflows/mac-update.yml") as {
     jobs: Record<string, { name: string; "runs-on": string; strategy?: unknown }>;
   };
   expect(
@@ -294,7 +298,7 @@ it("runs the update check on Apple silicon only, updating from the signing job's
       undefined,
     ],
   ]);
-  const release = loadYamlFile(".github/workflows/release.yml") as {
+  const release = loadYamlFile(".github/upstream-workflows/release.yml") as {
     jobs: Record<
       string,
       {
@@ -308,7 +312,7 @@ it("runs the update check on Apple silicon only, updating from the signing job's
   };
   // INF-2499: the update after signing is the release's only update check.
   const callers = Object.entries(release.jobs).filter(
-    ([, job]) => job.uses === "./.github/workflows/mac-update.yml",
+    ([, job]) => job.uses === "./.github/upstream-workflows/mac-update.yml",
   );
   expect(callers.map(([id]) => id)).toEqual(["update"]);
   const [[, update]] = callers as [[string, (typeof release.jobs)[string]]];
@@ -339,11 +343,11 @@ it("runs the update check on Apple silicon only, updating from the signing job's
 // check, on Apple silicon, and no Intel Mac.
 it("runs the installed check on Apple silicon only, for every caller", () => {
   type Job = { "runs-on"?: string; strategy?: unknown; steps?: { run?: string }[] };
-  const installer = loadYamlFile(".github/workflows/mac-installer.yml") as {
+  const installer = loadYamlFile(".github/upstream-workflows/mac-installer.yml") as {
     on: { workflow_call: { inputs: Record<string, unknown> } };
     jobs: Record<string, Job>;
   };
-  const verify = loadYamlFile(".github/workflows/verify.yml") as {
+  const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as {
     on: { workflow_dispatch: { inputs: Record<string, unknown> } };
     jobs: { installer: { with: Record<string, string> } };
   };
@@ -362,7 +366,7 @@ it("runs the installed check on Apple silicon only, for every caller", () => {
 
 describe("the private alpha (roadmap 1.2)", () => {
   it("publishes the selected source's finalized downloads and verifies them without a sign-in", () => {
-    const workflow = loadYamlFile(".github/workflows/release.yml") as {
+    const workflow = loadYamlFile(".github/upstream-workflows/release.yml") as {
       jobs: Record<
         "release" | "upload" | "publish",
         { env: Record<string, string>; steps: { id?: string; env?: Record<string, string> }[] }
@@ -376,8 +380,8 @@ describe("the private alpha (roadmap 1.2)", () => {
           outputs: {
             release_repository: releaseSource.repository,
             tag_name: "v1.2.3",
-            public_tag: "infinitary-v1.2.3",
-            zip_name: "Infinitary-1.2.3-universal.zip",
+            public_tag: "heygm-v1.2.3",
+            zip_name: "HeyGM-1.2.3-universal.zip",
           },
         },
       },
@@ -390,7 +394,7 @@ describe("the private alpha (roadmap 1.2)", () => {
     const taps = workflow.jobs.upload.steps.filter((step) => step.env?.PUBLIC_TAG !== undefined);
     expect(taps.map((step) => step.id)).toEqual(["adopt", "upload"]);
     for (const step of taps)
-      expect(workflowValue(step.env?.PUBLIC_TAG ?? "", context), step.id).toBe("infinitary-v1.2.3");
+      expect(workflowValue(step.env?.PUBLIC_TAG ?? "", context), step.id).toBe("heygm-v1.2.3");
     // The upload and publication jobs publish under the same names (INF-1716).
     expect(publication.env).toEqual(job.env);
     for (const [name, value] of Object.entries(workflow.jobs.upload.env))
@@ -410,7 +414,7 @@ describe("the Linux packages", () => {
   // check keeps its result bundles 1 day, a recording run 3.
   it("keeps a passing journey run's results and evidence, and a failed phone check's bundles 1 day", () => {
     type Step = { if?: string; uses?: string; with?: Record<string, unknown> };
-    const source = loadYamlFile(".github/workflows/source-journeys.yml") as {
+    const source = loadYamlFile(".github/upstream-workflows/source-journeys.yml") as {
       jobs: { "source-desktop": { steps: Step[] } };
     };
     const uploads = source.jobs["source-desktop"].steps.filter((step) =>
@@ -431,7 +435,7 @@ describe("the Linux packages", () => {
       expect(kept(outcome)).toHaveLength(1);
       expect(kept(outcome)[0]).toContain("Application Support/firstmate/test-results/");
     }
-    const phone = loadYamlFile(".github/workflows/phone.yml") as {
+    const phone = loadYamlFile(".github/upstream-workflows/phone.yml") as {
       jobs: Record<string, { steps?: Step[] }>;
     };
     // A device's job may name its uploads by its matrix device (INF-2970's fix 1), and the shared
@@ -457,14 +461,14 @@ describe("the Linux packages", () => {
   // check, so no pull request starts it; a task requests it once, at its
   // final version, as it requests its edited journeys.
   it("runs only on request or inside a release, never on a pull request", () => {
-    const workflow = loadYamlFile(".github/workflows/linux-packages.yml") as {
+    const workflow = loadYamlFile(".github/upstream-workflows/linux-packages.yml") as {
       on: Record<string, unknown>;
     };
     expect(Object.keys(workflow.on).toSorted()).toEqual(["workflow_call", "workflow_dispatch"]);
   });
 
   it("checks each package on a clean copy of its system and keeps the files on the run alone", () => {
-    const workflow = loadYamlFile(".github/workflows/linux-packages.yml") as {
+    const workflow = loadYamlFile(".github/upstream-workflows/linux-packages.yml") as {
       permissions: Record<string, string>;
       jobs: Record<
         string,
@@ -475,7 +479,7 @@ describe("the Linux packages", () => {
       >;
     };
     expect(workflow.permissions).toEqual({ contents: "read" });
-    const text = read(".github/workflows/linux-packages.yml");
+    const text = read(".github/upstream-workflows/linux-packages.yml");
     expect(text).not.toMatch(/gh release|softprops|--publish always|publish-release-asset/);
     const upload = workflow.jobs.build?.steps.find((step) =>
       step.uses?.startsWith("actions/upload-artifact"),
@@ -532,14 +536,14 @@ describe("the Linux packages", () => {
 // opt-out. An alpha's Windows installer reaches testers only through storage
 // (INF-5230's plan), so a live alpha without it refuses before anything is signed.
 it("selects Homebrew/Linux-only for a stable before storage setup, refuses an alpha without storage and partial R2 configuration", () => {
-  const workflow = loadYamlFile(".github/workflows/release.yml") as {
+  const workflow = loadYamlFile(".github/upstream-workflows/release.yml") as {
     jobs: { release: { steps: { id?: string; run?: string }[] } };
   };
   const command = workflow.jobs.release.steps.find((step) => step.id === "visibility")?.run;
   if (!command) throw new Error("Missing download activation command");
   for (const channel of ["stable", "alpha"])
     for (const configuration of ["absent", "complete", "partial"]) {
-      const folder = scratchDir("infinitary-r2-activation-");
+      const folder = scratchDir("heygm-r2-activation-");
       const output = join(folder, "output");
       const result = spawnSync("bash", ["-e", "-c", command], {
         encoding: "utf8",
@@ -574,7 +578,7 @@ it("selects Homebrew/Linux-only for a stable before storage setup, refuses an al
 // its credentials from mac-installer-signing (docs/public-ci.md), the
 // certificate of the team releases sign with.
 it("signs the installer test copies with its own environment's credentials", () => {
-  const installer = loadYamlFile(".github/workflows/mac-installer.yml") as {
+  const installer = loadYamlFile(".github/upstream-workflows/mac-installer.yml") as {
     on: { workflow_call: { secrets?: unknown } };
     jobs: {
       build: {
@@ -599,11 +603,11 @@ it("signs the installer test copies with its own environment's credentials", () 
   expect(read).toContain(`${team?.secrets}MAC_DEVELOPER_ID_CERT_P12`);
   expect(installer.jobs.build.env.SIGN_IDENTITY).toBe(team?.identity);
   for (const caller of ["release.yml", "verify.yml"]) {
-    const { jobs } = loadYamlFile(`.github/workflows/${caller}`) as {
+    const { jobs } = loadYamlFile(`.github/upstream-workflows/${caller}`) as {
       jobs: Record<string, { uses?: string; secrets?: unknown }>;
     };
     for (const job of Object.values(jobs).filter(
-      (job) => job.uses === "./.github/workflows/mac-installer.yml",
+      (job) => job.uses === "./.github/upstream-workflows/mac-installer.yml",
     ))
       expect(job.secrets).toBe("inherit");
   }

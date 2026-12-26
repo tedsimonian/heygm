@@ -50,7 +50,7 @@ for (const kind of ["enterprise", "gitlab", "plain", "local"] as const) {
   for (const note of [false, true]) {
     test(`${kind}: the saved ${note ? "note" : "offer"} carries the story through its merge`, async () => {
       test.setTimeout(3 * 60_000);
-      const userDataDir = scratchDir("infinitary-story-destination-");
+      const userDataDir = scratchDir("heygm-story-destination-");
       const host =
         kind === "enterprise"
           ? "github.example.com"
@@ -134,7 +134,7 @@ for (const kind of ["enterprise", "gitlab", "plain", "local"] as const) {
           await expect(factsStrip(frame).project).toHaveText("meterlab");
         };
         const storyTask = async () =>
-          (await page.evaluate(() => window.infinitary.cards.list())).find(
+          (await page.evaluate(() => window.heygm.cards.list())).find(
             (entry) => entry.title === DESTINATION_STORY_TITLE,
           )?.taskId;
         if (note) {
@@ -146,8 +146,7 @@ for (const kind of ["enterprise", "gitlab", "plain", "local"] as const) {
               async () => {
                 const id = await storyTask();
                 return id
-                  ? (await page.evaluate((task) => window.infinitary.tasks.detail(task), id))
-                      ?.status
+                  ? (await page.evaluate((task) => window.heygm.tasks.detail(task), id))?.status
                   : undefined;
               },
               { timeout: 90_000 },
@@ -157,11 +156,11 @@ for (const kind of ["enterprise", "gitlab", "plain", "local"] as const) {
           await expect(card).toBeVisible({ timeout: 45_000 });
           await showsStory();
         }
-        const cards = await page.evaluate(() => window.infinitary.cards.list());
+        const cards = await page.evaluate(() => window.heygm.cards.list());
         const savedCard = cards.find((entry) => entry.title === DESTINATION_STORY_TITLE);
         const taskId = savedCard?.taskId;
         if (!taskId) throw new Error("The saved-story card has no task.");
-        const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+        const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), taskId);
         if (kind === "plain" || kind === "local") {
           expect(detail?.delivery?.prNumber).toBeUndefined();
           expect(detail?.delivery?.prUrl).toBeUndefined();
@@ -169,7 +168,7 @@ for (const kind of ["enterprise", "gitlab", "plain", "local"] as const) {
         let description = gitlab?.descriptions().values().next().value;
         if (github) {
           const response = await fetch(
-            `${github.env.INFINITARY_GITHUB_ENTERPRISE_API_URL}/repos/${fullName}/pulls/${detail?.delivery?.prNumber}`,
+            `${github.env.HEYGM_GITHUB_ENTERPRISE_API_URL}/repos/${fullName}/pulls/${detail?.delivery?.prNumber}`,
             { headers: { authorization: `Bearer ${githubSignIn}` } },
           );
           expect(response.status).toBe(200);
@@ -183,7 +182,7 @@ for (const kind of ["enterprise", "gitlab", "plain", "local"] as const) {
         if (!note) expect(git("-C", bare, "rev-parse", "main")).toBe(initial);
         if (!note) await showStoryTop();
         const evidence =
-          test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+          test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
         if (evidence) {
           if (!note) await regionShot(card, join(evidence, `${kind}-offer-after.png`));
           writeFileSync(
@@ -193,7 +192,7 @@ for (const kind of ["enterprise", "gitlab", "plain", "local"] as const) {
         }
         if (!note) await merge.click();
         await expect
-          .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+          .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), taskId))
           .toMatchObject({ status: "done" });
         if (github) expect(github.merges()).toHaveLength(1);
         if (gitlab) expect(gitlab.merges()).toHaveLength(1);
@@ -211,7 +210,7 @@ for (const kind of ["enterprise", "gitlab", "plain", "local"] as const) {
           await expect(line).toContainText(mergedWords("", true).trim());
           await expect(line).not.toContainText(MERGE_SETTING_WORDS.project);
           expect(
-            (await page.evaluate(() => window.infinitary.cards.list())).filter(
+            (await page.evaluate(() => window.heygm.cards.list())).filter(
               (entry) => entry.title === DESTINATION_STORY_TITLE,
             ),
           ).toHaveLength(1);
@@ -224,7 +223,7 @@ for (const kind of ["enterprise", "gitlab", "plain", "local"] as const) {
           writeFileSync(
             join(evidence, `${kind}-${note ? "note" : "offer"}-merged.json`),
             JSON.stringify(
-              await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId),
+              await page.evaluate((id) => window.heygm.tasks.detail(id), taskId),
               null,
               2,
             ),

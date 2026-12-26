@@ -14,6 +14,6 @@ Each moved rule has one home, held by the fixed-context ledger: the delivery gui
 ## Marked list (`node scripts/served-sentences.ts`)
 
 - Kept: the emote list; both `ask_id` lines and the pictures clause ("the work carries their pictures"); the Wrapped sentence; `moment_tag`; `intelligence`; `decision_cards`; the `ask_id` repeats on `steer_crewmate` and `create_task`.
-- Kept, a repeat of its parameters: the `tasks` filter line (both the tool and `infinitary-task-axi tasks`).
+- Kept, a repeat of its parameters: the `tasks` filter line (both the tool and `heygm-task-axi tasks`).
 - Moved: `side_effect`'s "each blocked_by ... holds until merged", "A wait on an answer moves ...", "When every wait closes with nothing merged ..." and the `moment` rules, to the outside-actions guide; every `hold` sentence, to the delivery guide; `start_plan`'s `changes` sentence, to the start-plan guide.
 - Dropped: none.

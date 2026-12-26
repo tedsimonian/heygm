@@ -15,7 +15,7 @@ type Artifact = { id: number; name: string; expired: boolean };
 type Reading = { jobs: Job[]; artifacts: Artifact[] };
 
 type Step = { id?: string; run?: string };
-const release = loadYamlFile(".github/workflows/release.yml") as {
+const release = loadYamlFile(".github/upstream-workflows/release.yml") as {
   jobs: { release: { name: string; steps: Step[] } };
 };
 const signingName = workflowString(String(release.jobs.release.name), {
@@ -48,8 +48,8 @@ async function find(readings: Reading[]) {
     rest: { actions: { listJobsForWorkflowRun, listWorkflowRunArtifacts } },
     paginate: async (method: symbol, parameters: Record<string, unknown>) => {
       expect(parameters).toMatchObject({
-        owner: "infinitary-labs",
-        repo: "infinitary-apps",
+        owner: "tedsimonian",
+        repo: "heygm-apps",
         run_id: 47240127936,
       });
       if (method === listJobsForWorkflowRun) {
@@ -63,7 +63,7 @@ async function find(readings: Reading[]) {
   };
   const result = findSignedZip({
     github,
-    repo: { owner: "infinitary-labs", repo: "infinitary-apps" },
+    repo: { owner: "tedsimonian", repo: "heygm-apps" },
     runId: 47240127936,
     pause: async (ms) => {
       pauses.push(ms);

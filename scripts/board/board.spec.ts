@@ -319,7 +319,7 @@ function boardEntry(): string {
   const { version } = JSON.parse(readFileSync(join(appDir, "package.json"), "utf8")) as {
     version: string;
   };
-  const entry = join(scratchDir("infinitary-board-entry-"), "entry.mjs");
+  const entry = join(scratchDir("heygm-board-entry-"), "entry.mjs");
   writeFileSync(
     entry,
     `import { app } from "electron";
@@ -339,7 +339,7 @@ const PLAYWRIGHT_BACKGROUND_SWITCHES = [
 ];
 
 /**
- * The first mate idle once it has drawn. With `INFINITARY_PRESENCE=system`
+ * The first mate idle once it has drawn. With `HEYGM_PRESENCE=system`
  * on a locked screen nobody is present, so the figures never draw
  * (docs/renderer.md, "When the figures can be seen"); there only the state
  * name, which stays current, is waited on.
@@ -363,8 +363,8 @@ async function firstmateIdle(page: Page): Promise<void> {
 /** The launch times, and the processes at rest with the window in front, behind a card and covered. */
 async function launchAndRest() {
   const provider = await startMockProvider();
-  const userDataDir = scratchDir("infinitary-board-");
-  const homeDir = scratchDir("infinitary-board-home-");
+  const userDataDir = scratchDir("heygm-board-");
+  const homeDir = scratchDir("heygm-board-home-");
   const standIns: ServiceManagerStandIn[] = [];
   const entry = boardEntry();
   const open = () => {
@@ -381,7 +381,7 @@ async function launchAndRest() {
         // Focus emulated in a card's frame keeps the page visible, so a
         // minimized or covered window would still draw.
         frameFocus: false,
-        env: { ...standIn.env, INFINITARY_WINDOW_STARTS_RUN: "1" },
+        env: { ...standIn.env, HEYGM_WINDOW_STARTS_RUN: "1" },
       });
   };
   const endRun = () => standIns.at(-1)?.stopAll();
@@ -429,7 +429,7 @@ async function launchAndRest() {
       // A Mac whose screen is locked or asleep never tells a window it is
       // covered; there the window is minimized instead, which hides its page
       // the same way, and the reading names which it was.
-      const minimizeOnly = process.env.INFINITARY_BOARD_COVER === "minimize";
+      const minimizeOnly = process.env.HEYGM_BOARD_COVER === "minimize";
       const cover = minimizeOnly ? { stop: () => undefined } : coverWindow();
       try {
         const coveredAt = performance.now();
@@ -534,7 +534,7 @@ async function readAnswered(
 }
 
 /** The first mate's commands on, as an alpha build serves them (docs/axi-commands.md, "The switch"). */
-const COMMANDS_ON = { INFINITARY_APP_TOOL_COMMANDS: "all" };
+const COMMANDS_ON = { HEYGM_APP_TOOL_COMMANDS: "all" };
 
 /**
  * The requests a hello and the read question cost, with the first mate on
@@ -721,11 +721,11 @@ function machine() {
 }
 
 /**
- * The parts to read, all of them unless INFINITARY_BOARD_PARTS names some,
+ * The parts to read, all of them unless HEYGM_BOARD_PARTS names some,
  * comma-separated: launch (with the readings at rest), words, claude, pi, threads.
  */
 const PARTS = new Set(
-  (process.env.INFINITARY_BOARD_PARTS || "launch,words,claude,pi,threads").split(",").map((part) => part.trim()),
+  (process.env.HEYGM_BOARD_PARTS || "launch,words,claude,pi,threads").split(",").map((part) => part.trim()),
 );
 
 test("the scoreboard", async () => {
@@ -759,5 +759,5 @@ test("the scoreboard", async () => {
     );
   const text = `${JSON.stringify(board, null, 2)}\n`;
   writeFileSync(test.info().outputPath("board.json"), text);
-  if (process.env.INFINITARY_BOARD_OUT) writeFileSync(process.env.INFINITARY_BOARD_OUT, text);
+  if (process.env.HEYGM_BOARD_OUT) writeFileSync(process.env.HEYGM_BOARD_OUT, text);
 });

@@ -33,7 +33,7 @@ type Refresh =
   | { form: "bad"; value: unknown }
   | { form: "good"; value: number };
 
-const HOST = "https://policy.example.test/infinitary.json";
+const HOST = "https://policy.example.test/heygm.json";
 const NOT_A_KEY = "bm90IGEga2V5";
 const [one, two, three, four, five] = Array.from({ length: 5 }, () => signingKey().publicKey) as [
   string,
@@ -52,10 +52,10 @@ const ADDRESSES: [string, Address][] = [
   ["no address", { form: "absent" }],
   ["an https address", { form: "good", value: HOST, reads: HOST }],
   ["an https address with a # part", { form: "good", value: `${HOST}#copy`, reads: HOST }],
-  ["an http address", { form: "bad", value: "http://policy.example.test/infinitary.json" }],
+  ["an http address", { form: "bad", value: "http://policy.example.test/heygm.json" }],
   [
     "an address with a user name and password",
-    { form: "bad", value: "https://admin:pw@policy.example.test/infinitary.json" },
+    { form: "bad", value: "https://admin:pw@policy.example.test/heygm.json" },
   ],
   ["text that is no address", { form: "bad", value: "policy.example.test" }],
   ["an empty address", { form: "bad", value: "" }],

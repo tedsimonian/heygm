@@ -203,7 +203,7 @@ describe("a decision saved before Always allowed, inside a working copy", () => 
 });
 
 describe("a task's working copy for Secrets", () => {
-  const worktrees = "/Users/someone/Library/Application Support/infinitary/worktrees";
+  const worktrees = "/Users/someone/Library/Application Support/heygm/worktrees";
 
   it("is the folder the app made for a task of a project, and nothing else", () => {
     expect(

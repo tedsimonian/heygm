@@ -4,7 +4,7 @@ import { hostEnv } from "../hostEnv";
 import type { TypedWake } from "../orchestrator/wakes";
 import type { AppPaths } from "../paths";
 import type { TaskService } from "../tasks/taskService";
-import { FreezeRecorder, freezeWake, infinitaryProject } from "./freezeRecorder";
+import { FreezeRecorder, freezeWake, heygmProject } from "./freezeRecorder";
 import { FreezeTally } from "./freezeTally";
 import type { ProgramMemory } from "./memoryRecorder";
 import type { PassSteps } from "./passSteps";
@@ -16,7 +16,7 @@ import { isFreezeRecorderEnabled } from "./watchdog";
  * per-version tally, tagged with the minute pass's step running, and each
  * pass's step timing goes to the pass record. When the app first starts on a
  * new version each earlier version's whole tally goes to the first mate,
- * only when the captain's projects hold Infinitary's own source, where a fix
+ * only when the captain's projects hold HeyGM's own source, where a fix
  * goes (INF-3044). Null in every other build.
  */
 export function startHomeFreezeRecorder(options: {
@@ -65,7 +65,7 @@ export function startHomeFreezeRecorder(options: {
     // One summary per ended version (the inbox's once-identity); a
     // version that ends with no such project is never summarized.
     onVersionsEnded: (summaries) => {
-      const project = infinitaryProject(options.projects());
+      const project = heygmProject(options.projects());
       if (!project) return;
       for (const summary of summaries) options.notify(freezeWake(summary, project));
     },

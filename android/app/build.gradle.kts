@@ -9,20 +9,20 @@ plugins {
 // android-release.yml hands the release build its version and Play's upload key (docs/android.md, "Releases on
 // Google Play"); every other build keeps the placeholders and stays unsigned for release. Play App Signing holds the
 // key the installed app is signed with, so this key only proves an upload came from us.
-val releaseVersionCode = providers.gradleProperty("infinitary.versionCode").map(String::toInt)
-val releaseVersionName = providers.gradleProperty("infinitary.versionName")
-val uploadKeystore = providers.environmentVariable("INFINITARY_UPLOAD_KEYSTORE")
-val uploadKeyPassword = providers.environmentVariable("INFINITARY_UPLOAD_KEY_PASSWORD")
+val releaseVersionCode = providers.gradleProperty("heygm.versionCode").map(String::toInt)
+val releaseVersionName = providers.gradleProperty("heygm.versionName")
+val uploadKeystore = providers.environmentVariable("HEYGM_UPLOAD_KEYSTORE")
+val uploadKeyPassword = providers.environmentVariable("HEYGM_UPLOAD_KEY_PASSWORD")
 
 android {
-    namespace = "com.getinfinitary.app"
+    namespace = "com.heygm.app"
     // Compose 1.13 and androidx.core 1.19 compile only against API 37.1 or later.
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
 
     defaultConfig {
-        applicationId = "com.getinfinitary.app"
+        applicationId = "com.heygm.app"
         minSdk = 29
         // Play requires apps to target API level 36 from August 31, 2026.
         targetSdk = 36
@@ -82,13 +82,13 @@ android {
         unitTests.isIncludeAndroidResources = true
         // The words tests read the catalog itself, the source every language's strings.xml is written from.
         unitTests.all {
-            it.systemProperty("infinitary.catalog", rootDir.resolve("../src/shared/i18n/messages").absolutePath)
+            it.systemProperty("heygm.catalog", rootDir.resolve("../src/shared/i18n/messages").absolutePath)
             // The screen tests' stand-in computer holds the iPhone kit's own Home fixture, as the kit's tests do.
-            it.systemProperty("infinitary.iosFixtures", rootDir.resolve("../ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures").absolutePath)
+            it.systemProperty("heygm.iosFixtures", rootDir.resolve("../ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures").absolutePath)
             // The launcher icon's test holds it to the iPhone's, the app icon drawn flat.
-            val appIcon = rootDir.resolve("../ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png")
+            val appIcon = rootDir.resolve("../ios/HeyGM/HeyGMApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png")
             it.inputs.file(appIcon)
-            it.systemProperty("infinitary.appIcon", appIcon.absolutePath)
+            it.systemProperty("heygm.appIcon", appIcon.absolutePath)
         }
     }
 }

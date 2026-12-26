@@ -89,8 +89,8 @@ export function gateBack(): string {
   return m.shellGateBack();
 }
 
-/** Where a Mac keeps the command that a Linux package puts on the search path as `infinitary`. */
-export const MAC_COMMAND = "/Applications/Infinitary.app/Contents/MacOS/Infinitary";
+/** Where a Mac keeps the command that a Linux package puts on the search path as `heygm`. */
+export const MAC_COMMAND = "/Applications/HeyGM.app/Contents/MacOS/HeyGM";
 
 /**
  * Another computer by commands (docs/run.md): install, start at boot, make a
@@ -98,9 +98,9 @@ export const MAC_COMMAND = "/Applications/Infinitary.app/Contents/MacOS/Infinita
  */
 export const GATE_COMMANDS = {
   // i18n-exempt: a command typed in a terminal, never translated
-  start: "infinitary start-at-boot",
+  start: "heygm start-at-boot",
   // i18n-exempt: a command typed in a terminal, never translated
-  link: "infinitary link",
+  link: "heygm link",
 } as const;
 
 /** The remaining-need line when a connected subscription still cannot answer. */

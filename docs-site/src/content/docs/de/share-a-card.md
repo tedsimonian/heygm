@@ -1,11 +1,11 @@
 ---
 title: Eine Karte als Link teilen
-description: Schick eine Karte an wen du willst, als Webseite, die man lesen, auf der man abstimmen und Notizen hinterlassen kann, sieh in Infinitary, was die anderen gesagt haben, und beende den Link, wenn du fertig bist.
+description: Schick eine Karte an wen du willst, als Webseite, die man lesen, auf der man abstimmen und Notizen hinterlassen kann, sieh in HeyGM, was die anderen gesagt haben, und beende den Link, wenn du fertig bist.
 ---
 
 Du kannst eine Karte als Link teilen.
-Wer den Link hat, sieht die Karte auf einer Webseite, so gezeichnet, wie Infinitary sie zeichnet, auf einem Computer oder einem Telefon.
-Man kann über ihre Optionen und Schaltflächen abstimmen und Notizen zu ihren Wörtern und Bildern hinterlassen, live mit allen anderen, die den Link haben, und du siehst auf der Karte in Infinitary, was sie gesagt haben.
+Wer den Link hat, sieht die Karte auf einer Webseite, so gezeichnet, wie HeyGM sie zeichnet, auf einem Computer oder einem Telefon.
+Man kann über ihre Optionen und Schaltflächen abstimmen und Notizen zu ihren Wörtern und Bildern hinterlassen, live mit allen anderen, die den Link haben, und du siehst auf der Karte in HeyGM, was sie gesagt haben.
 Es gibt keine Konten und keine Berechtigungen: Der Link ist der Zugang.
 
 Teilen funktioniert ab 0.8.20 in Alpha- und stabilen Versionen.
@@ -30,7 +30,7 @@ Manches geht nie hinaus: der Verlauf der Karte, ihre früheren Versionen, die Au
 Angehängte Dateien bleiben auf deinem Computer, und die Seite nennt nur ihre Namen; eine Aufnahme oder ein Ton erscheint als sein Standbild.
 Eine Karte, die eigene Skripte ausführt, zeigt im Web nur eine Warnseite, und das Fenster sagt das, bevor du den Link erstellst.
 
-Karten, die sich anmelden, bezahlen, ein Geheimnis öffnen oder um deine Zustimmung bitten, lassen sich nicht teilen, ebenso wenig Karten, die Infinitary selbst stellt.
+Karten, die sich anmelden, bezahlen, ein Geheimnis öffnen oder um deine Zustimmung bitten, lassen sich nicht teilen, ebenso wenig Karten, die HeyGM selbst stellt.
 
 ## Nachdem du geteilt hast {#after-you-share}
 
@@ -42,7 +42,7 @@ Auf einem Telefon öffnet **Link erstellen** das Teilen-Menü des Telefons.
 - **Meine Entscheidung zeigen**: Wenn du die Karte beantwortest, endet die Abstimmung, und die Seite sagt nur, dass du entschieden hast. Schalte das ein, um auch zu zeigen, was du gewählt hast. Einmal gezeigt, bleibt es sichtbar.
 
 Einstellungen → **Allgemein** listet jeden offenen Link unter **Kartenlinks** unterhalb von **Teilen** auf, wo du jeden kopieren oder beenden kannst.
-**Infinitary zurücksetzen** beendet zuerst jeden offenen Link, und **Aufgabendaten endgültig löschen** beendet die Links der Karten, die es entfernt.
+**HeyGM zurücksetzen** beendet zuerst jeden offenen Link, und **Aufgabendaten endgültig löschen** beendet die Links der Karten, die es entfernt.
 
 ## Was Leute mit dem Link tun können {#what-people-with-the-link-can-do}
 
@@ -58,7 +58,7 @@ Wer den Link hat, kann ihn melden, und Meldungen aus drei Netzwerken pausieren d
 
 Eine geteilte Karte zeigt direkt vor ihrem Menü **⋯**, wie viele Stimmen und Notizen ihr Link hat.
 Drück darauf, um **Über den Link** zu öffnen: jede Stimme mit den Namen ihrer Abstimmenden und jede Notiz mit ihrer Stelle auf der Karte und ihren Antworten.
-**In meiner Antwort verwenden** zitiert eine Notiz in deiner Antwort, und **Entfernen** löscht eine Notiz und ihre Antworten von der Seite und aus Infinitary.
+**In meiner Antwort verwenden** zitiert eine Notiz in deiner Antwort, und **Entfernen** löscht eine Notiz und ihre Antworten von der Seite und aus HeyGM.
 Neue Stimmen und Notizen ändern die Zahlen und schicken dir keine Benachrichtigung.
 Was Leute schreiben, erreicht nur deine Fenster und Telefone, nie deinen ersten Offizier oder deine Crew.
 
@@ -74,4 +74,4 @@ Browser senden diesen Teil nie, also behält der Teilen-Dienst nur, was er nicht
 Öffnet ein Browser einen Link zum ersten Mal, sagt seine Seite das, und der Teilen-Dienst zählt einen Betrachter, ohne Adresse und ohne etwas, das den Link oder den Browser benennt.
 Siehe [Was deinen Computer verlässt](/de/what-leaves-your-computer/#a-card-you-share-as-a-link).
 
-Eine Organisation kann das Teilen mit `disableCardSharing` ausschalten; siehe [Infinitary in deiner Organisation verwalten](/de/manage-in-your-organization/).
+Eine Organisation kann das Teilen mit `disableCardSharing` ausschalten; siehe [HeyGM in deiner Organisation verwalten](/de/manage-in-your-organization/).

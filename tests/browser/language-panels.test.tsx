@@ -1,4 +1,4 @@
-import type { PanelKnowledgeDirectionRow, PanelProps } from "@infinitary/contracts";
+import type { PanelKnowledgeDirectionRow, PanelProps } from "@heygm/contracts";
 import { AUTOMATION_UNREADABLE } from "@shared/automation";
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { flushSync } from "react-dom";

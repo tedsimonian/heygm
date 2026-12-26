@@ -1,5 +1,5 @@
-import type { PanelProject, PanelTaskBoard, PanelTaskRow } from "@infinitary/contracts";
-import { PanelExpandChevron } from "@infinitary/ui";
+import type { PanelProject, PanelTaskBoard, PanelTaskRow } from "@heygm/contracts";
+import { PanelExpandChevron } from "@heygm/ui";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Group } from "./panel";

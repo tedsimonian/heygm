@@ -28,8 +28,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 /** Keep observed service responses for the cutover proof without adding routine CI output. */
 function observe<T>(action: string, result: T): T {
-  if (process.env.INFINITARY_CUTOVER_PROOF === "1")
-    console.info(JSON.stringify({ action, result }));
+  if (process.env.HEYGM_CUTOVER_PROOF === "1") console.info(JSON.stringify({ action, result }));
   return result;
 }
 
@@ -368,9 +367,9 @@ describe("saved stories at the approved cutover (INF-5135 and INF-5411)", () => 
         await git(home, ["rev-parse", "refs/remotes/origin/main"]),
       ),
     ).toBe(movedTip);
-    expect(
-      await git(home, ["for-each-ref", "--format=%(objectname)", "refs/infinitary/range/"]),
-    ).toBe(base);
+    expect(await git(home, ["for-each-ref", "--format=%(objectname)", "refs/heygm/range/"])).toBe(
+      base,
+    );
     expect(await git(home, ["remote"])).toBe("origin");
   });
 

@@ -40,14 +40,14 @@ function seedDisconnectedClaude(userDataDir: string) {
 }
 
 test("a missing Claude login keeps the gate up and offers Sign in, never a sign-in-again", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("heygm-e2e-");
   seedDisconnectedClaude(userDataDir);
   const app = await launchApp({
     userDataDir,
     // The account has its own folder, as every account connected since each
     // kept one does, and no login is in it.
     prepareHome: claudeOwnFolderHome(userDataDir, { signedIn: false }),
-    env: { INFINITARY_CLAUDE_CLI: writeMockClaudeClient(join(userDataDir, "bin")) },
+    env: { HEYGM_CLAUDE_CLI: writeMockClaudeClient(join(userDataDir, "bin")) },
   });
   try {
     // Claude can run the Firstmate (W1), but not a login that is not signed
@@ -69,7 +69,7 @@ test("a missing Claude login keeps the gate up and offers Sign in, never a sign-
     await expect(row.getByTestId("quota-micro-meter")).toHaveCount(0);
     // First-run is not needs_reauth: nothing claims the login lapsed.
     const account = await app.page.evaluate(
-      async (id) => (await window.infinitary.accounts.list()).find((each) => each.id === id),
+      async (id) => (await window.heygm.accounts.list()).find((each) => each.id === id),
       CLAUDE_PERSONAL,
     );
     expect(account).toMatchObject({ connected: false });
@@ -80,10 +80,10 @@ test("a missing Claude login keeps the gate up and offers Sign in, never a sign-
 });
 
 test("Connect Claude on a machine with no account is the first-run chip", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("heygm-e2e-");
   const app = await launchApp({
     userDataDir,
-    env: { INFINITARY_CLAUDE_CLI: writeMockClaudeClient(join(userDataDir, "bin")) },
+    env: { HEYGM_CLAUDE_CLI: writeMockClaudeClient(join(userDataDir, "bin")) },
   });
   try {
     await app.page.getByRole("button", { name: "Settings", exact: true }).click();
@@ -102,14 +102,14 @@ test("Connect Claude on a machine with no account is the first-run chip", async 
     // Claude model says so, and pins nothing.
     const refusal = await app.page.evaluate(
       (id) =>
-        window.infinitary.settings
+        window.heygm.settings
           .setFirstmateModel({ provider: "anthropic-claude", id })
           .then(() => null)
           .catch((error: Error) => error.message),
       starterFor("anthropic-claude", "medium"),
     );
     expect(refusal).toContain("Claude is not connected.");
-    const model = await app.page.evaluate(() => window.infinitary.settings.getFirstmateModel());
+    const model = await app.page.evaluate(() => window.heygm.settings.getFirstmateModel());
     expect(model?.provider).not.toBe("anthropic-claude");
   } finally {
     await app.close();

@@ -9,8 +9,8 @@ export type XPicture = { name: string; alt: string; mime: "image/png" | "image/w
 export type XDraft = { text: string; weight: number; pictures: XPicture[] };
 
 export function fitXText(version: string, { previous, total }: StableChanges, titles: readonly string[], link: string) {
-  const headline = `Infinitary ${version} is out: ${total} changes shipped since ${previous}.`;
-  const short = `Infinitary ${version}: ${total} changes since ${previous}.`;
+  const headline = `HeyGM ${version} is out: ${total} changes shipped since ${previous}.`;
+  const short = `HeyGM ${version}: ${total} changes since ${previous}.`;
   const lines = titles.map((title) => `– ${title.replace(/\s+/g, " ").trim()}`);
   const attempt = (head: string, count: number, lead: string) => {
     const text = [head, lines.slice(0, count).join("\n"), lead + link].filter(Boolean).join("\n\n");

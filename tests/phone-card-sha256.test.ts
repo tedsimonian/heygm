@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { expect, it } from "vitest";
-import { sha256Hex, sha256Pin } from "../ios/Infinitary/CardRuntime/sha256";
+import { sha256Hex, sha256Pin } from "../ios/HeyGM/CardRuntime/sha256";
 
 // INF-17658's plan, section 3: a card's library "pins its hash as for inline scripts" on the phones too,
 // where the page hashes a long library itself; a wrong hash would keep the library from ever running.

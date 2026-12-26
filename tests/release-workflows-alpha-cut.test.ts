@@ -40,7 +40,7 @@ type ReleaseJob = {
   steps?: { run?: string; env?: Record<string, string> }[];
 };
 const releaseJobs = (
-  loadYamlFile(".github/workflows/release.yml") as { jobs: Record<string, ReleaseJob> }
+  loadYamlFile(".github/upstream-workflows/release.yml") as { jobs: Record<string, ReleaseJob> }
 ).jobs;
 const needsOf = (job: ReleaseJob | undefined) =>
   typeof job?.needs === "string" ? [job.needs] : (job?.needs ?? []);
@@ -127,7 +127,9 @@ describe("an alpha with nothing new to build", () => {
     outputs?: Record<string, string>;
     steps?: Step[];
   };
-  const release = loadYamlFile(".github/workflows/release.yml") as { jobs: Record<string, Job> };
+  const release = loadYamlFile(".github/upstream-workflows/release.yml") as {
+    jobs: Record<string, Job>;
+  };
   const resolveSteps = release.jobs.resolve?.steps ?? [];
   const gate = resolveSteps.find((step) => step.id === "gate");
 
@@ -150,7 +152,7 @@ describe("an alpha with nothing new to build", () => {
       merge: "bed09e54a662a8b7d14372999257282134e6ad23",
       cuts: false,
       files: [
-        "ios/Infinitary/InfinitaryUITests/PhoneJourney.swift",
+        "ios/HeyGM/HeyGMUITests/PhoneJourney.swift",
         "release-notes/changes/phone-choice-close-question.json",
         "tests/helpers/phoneHome.ts",
       ],
@@ -175,7 +177,7 @@ describe("an alpha with nothing new to build", () => {
       merge: "2d86878688ced9573e4cbf9d8c0451ccddb25e2a",
       cuts: false,
       files: [
-        ".github/workflows/release.yml",
+        ".github/upstream-workflows/release.yml",
         "docs/alpha.md",
         "release-notes/changes/alpha-proof-wording.json",
       ],
@@ -255,7 +257,7 @@ describe("an alpha with nothing new to build", () => {
       for (const match of values.matchAll(/"\.?\/?(scripts\/[\w./-]+)"/g))
         reached.add(match[1] as string);
     }
-    const linux = loadYamlFile(".github/workflows/linux-packages.yml") as {
+    const linux = loadYamlFile(".github/upstream-workflows/linux-packages.yml") as {
       jobs: Record<string, { steps?: { run?: string }[] }>;
     };
     for (const step of linux.jobs.build?.steps ?? [])
@@ -932,12 +934,12 @@ describe("the next main check waits for the alpha cut", () => {
     concurrency?: { group: string; "cancel-in-progress": boolean };
     steps: Step[];
   };
-  const main = loadYamlFile(".github/workflows/main.yml") as { jobs: Record<string, Job> };
-  const release = loadYamlFile(".github/workflows/release.yml") as {
+  const main = loadYamlFile(".github/upstream-workflows/main.yml") as { jobs: Record<string, Job> };
+  const release = loadYamlFile(".github/upstream-workflows/release.yml") as {
     "run-name": string;
     concurrency: { group: string; "cancel-in-progress": string };
   };
-  const wait = loadYamlFile(".github/workflows/alpha-wait.yml") as {
+  const wait = loadYamlFile(".github/upstream-workflows/alpha-wait.yml") as {
     jobs: { find: WaitJob; wait: WaitJob; ended: WaitJob };
   };
   const [pauseStep, findStep] = wait.jobs.find.steps;
@@ -960,7 +962,7 @@ describe("the next main check waits for the alpha cut", () => {
     ).map((run) => workflowString(wait.jobs.wait.concurrency?.group ?? "", { matrix: { run } }));
 
   it("holds every check of a main run behind the wait, and names a requested release plainly", () => {
-    expect(main.jobs["alpha-wait"]?.uses).toBe("./.github/workflows/alpha-wait.yml");
+    expect(main.jobs["alpha-wait"]?.uses).toBe("./.github/upstream-workflows/alpha-wait.yml");
     // The swept batch's sort (INF-2430's plan, piece 3) runs no check: it
     // only decides whether the full check runs. The outside merge's stop
     // (INF-6982) runs none either: it cancels the run at once, so the run

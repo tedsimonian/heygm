@@ -75,8 +75,8 @@ describe("the PreToolUse hook", () => {
     // INF-15280's brief: under a sandbox policy the command tool carries the lines the
     // shell would have run, and the client's allow rule runs the app's tools unreviewed.
     const { hook, asked } = gate("auto", "auto");
-    const command = "infinitary-integrations-axi call github issues '{}' && git push origin HEAD";
-    await hook(pre("mcp__infinitary__app_command", { command }) as never, "u1", { signal });
+    const command = "heygm-integrations-axi call github issues '{}' && git push origin HEAD";
+    await hook(pre("mcp__heygm__app_command", { command }) as never, "u1", { signal });
     expect(asked).toHaveLength(1);
     expect(asked[0]?.runtimeReviews).toBeUndefined();
   });
@@ -85,8 +85,8 @@ describe("the PreToolUse hook", () => {
     // Review of INF-15280: under allowManagedPermissionRulesOnly the client's reviewer
     // reviews the app's tools too, and two reviews never stack.
     const { hook, asked } = gate("auto", "auto", true);
-    const command = "infinitary-integrations-axi call github issues '{}' && git push origin HEAD";
-    await hook(pre("mcp__infinitary__app_command", { command }) as never, "u1", { signal });
+    const command = "heygm-integrations-axi call github issues '{}' && git push origin HEAD";
+    await hook(pre("mcp__heygm__app_command", { command }) as never, "u1", { signal });
     expect(asked[0]).toMatchObject({ runtimeReviews: true });
   });
 });

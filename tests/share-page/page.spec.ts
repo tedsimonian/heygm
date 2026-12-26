@@ -247,9 +247,9 @@ test("a link to the viewer's own computer is refused over https too", async ({ c
 });
 
 /** The page's address carries the link's key, so the site's window gets neither the page as opener nor its address. */
-test("Made with Infinitary opens the website in a new window", async ({ context, page }) => {
-  await context.route("https://getinfinitary.com/**", (route) =>
-    route.fulfill({ contentType: "text/html", body: "<title>Infinitary</title>" }),
+test("Made with HeyGM opens the website in a new window", async ({ context, page }) => {
+  await context.route("https://heygm.invalid/**", (route) =>
+    route.fulfill({ contentType: "text/html", body: "<title>HeyGM</title>" }),
   );
   const shared = await share(envelope(1));
   await open(page, shared.url);
@@ -265,7 +265,7 @@ test("Made with Infinitary opens the website in a new window", async ({ context,
     const opened = context.waitForEvent("page");
     await press(made);
     const site = await opened;
-    await expect(site).toHaveURL("https://getinfinitary.com/");
+    await expect(site).toHaveURL("https://heygm.invalid/");
     expect(await site.evaluate(() => [window.opener, document.referrer])).toEqual([null, ""]);
     await site.close();
   }

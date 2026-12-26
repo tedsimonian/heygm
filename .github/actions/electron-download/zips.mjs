@@ -105,11 +105,11 @@ if (isMain) {
       cacheRoot: process.env.electron_config_cache || undefined,
       onZip: ({ path, downloaded }) =>
         console.log(
-          `[infinitary] ${basename(path)} ${downloaded ? "was downloaded into" : "was already in"} the download cache, checked against Electron's checksums`,
+          `[heygm] ${basename(path)} ${downloaded ? "was downloaded into" : "was already in"} the download cache, checked against Electron's checksums`,
         ),
     });
   } catch (error) {
-    console.error(`[infinitary] Electron's zips could not be read into the download cache: ${error.stack ?? error}`);
+    console.error(`[heygm] Electron's zips could not be read into the download cache: ${error.stack ?? error}`);
     process.exit(1);
   }
 }

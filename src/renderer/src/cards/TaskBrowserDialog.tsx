@@ -56,7 +56,7 @@ export function TaskBrowserDialog({
     setAnswering(accept);
     setFailed(null);
     try {
-      const result = await window.infinitary.browser.input(taskId, {
+      const result = await window.heygm.browser.input(taskId, {
         kind: "dialog",
         id: dialog.id,
         accept,

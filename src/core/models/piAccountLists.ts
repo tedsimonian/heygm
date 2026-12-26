@@ -45,7 +45,7 @@ import type { CatalogReader, CatalogReadResult, ServedModel } from "./servedMode
  * 0.177.0). The served starter list can raise it with no release
  * (`codexClientVersion`); this value is the floor, the version this build
  * was checked against. Review it beside the Pi SDK version in package.json,
- * because Pi decides which listed ids Infinitary can actually run.
+ * because Pi decides which listed ids HeyGM can actually run.
  */
 export const CODEX_MODELS_CLIENT_VERSION = "0.177.3";
 

@@ -17,14 +17,14 @@ describe("hook copies in the personal set", () => {
   const copies: PersonalFile[] = Array.from(
     { length: Math.ceil(PERSONAL_SET_BUDGET_BYTES / HOOK_FILE_MAX_BYTES) + 1 },
     (_, index) => ({
-      path: `.infinitary-hooks/${index.toString(16).padStart(64, "0")}/check.sh`,
+      path: `.heygm-hooks/${index.toString(16).padStart(64, "0")}/check.sh`,
       data: Buffer.alloc(HOOK_FILE_MAX_BYTES, "#"),
       exec: true,
     }),
   );
 
   function homeSet(personal: boolean) {
-    const home = scratchDir("infinitary-personal-hooks-");
+    const home = scratchDir("heygm-personal-hooks-");
     mkdirSync(join(home, ".claude", "skills", "review"), { recursive: true });
     writeFileSync(
       join(home, ".claude", "skills", "review", "SKILL.md"),

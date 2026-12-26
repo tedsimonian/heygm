@@ -6,4 +6,4 @@
  * its first case and counted that against the case's time limit. Unset in
  * watch mode, where an edited migration would leave the image stale.
  */
-export const MIGRATED_DATABASE_FILE = "INFINITARY_MIGRATED_DATABASE_FILE";
+export const MIGRATED_DATABASE_FILE = "HEYGM_MIGRATED_DATABASE_FILE";

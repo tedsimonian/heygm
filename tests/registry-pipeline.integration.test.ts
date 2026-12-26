@@ -481,7 +481,7 @@ describe("one reading", () => {
 
 describe("the review job's own step", () => {
   it("leaves its verdict where the next step uploads it, on a runner that holds no such folder yet", () => {
-    const { jobs } = loadYamlFile(".github/workflows/registry.yml") as {
+    const { jobs } = loadYamlFile(".github/upstream-workflows/registry.yml") as {
       jobs: { review: { steps: { run?: string; with?: { name?: string; path?: string } }[] } };
     };
     const { steps } = jobs.review;

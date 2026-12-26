@@ -27,7 +27,7 @@
 #
 # The old-cask switch (docs/alpha.md "The old-cask switch"): when the
 # workflow commit's packaging/old-cask-switch.json lists this channel, the
-# release also publishes Infinitary under Firstmate 3000's cask on
+# release also publishes HeyGM under Firstmate 3000's cask on
 # OLD_TAP_REPO, with OLD_TAP_TAG_PREFIX's tags, the only ones an installed
 # Firstmate 3000 accepts.
 #
@@ -109,7 +109,7 @@ brought_in() {
   local merge message
   for merge in $(git rev-list --min-parents=2 "${1:+$1..}$2"); do
     message="$(git log -1 --format=%B "$merge")"
-    grep -Eq '^Infinitary-Outside-Pull-Request: [^[:space:]/]+/[^[:space:]#]+#[1-9][0-9]*$' <<<"$message" || continue
+    grep -Eq '^HeyGM-Outside-Pull-Request: [^[:space:]/]+/[^[:space:]#]+#[1-9][0-9]*$' <<<"$message" || continue
     git rev-list "$merge^2" "^$merge^1" ${1:+"^$1"}
   done
 }
@@ -186,7 +186,7 @@ case "$CHANNEL" in
     VERSION="$(next_core "$SOURCE_COMMIT")-alpha.$RUN_NUMBER"
     PUBLIC_TAG="${TAP_TAG_PREFIX}alpha-v$VERSION"
     OLD_PUBLIC_TAG="${OLD_TAP_TAG_PREFIX:-}alpha-v$VERSION"
-    CASK_TOKEN=infinitary@alpha
+    CASK_TOKEN=heygm@alpha
     PRERELEASE=true
     ;;
   stable)
@@ -235,7 +235,7 @@ case "$CHANNEL" in
     fi
     PUBLIC_TAG="${TAP_TAG_PREFIX}v$VERSION"
     OLD_PUBLIC_TAG="${OLD_TAP_TAG_PREFIX:-}v$VERSION"
-    CASK_TOKEN=infinitary
+    CASK_TOKEN=heygm
     PRERELEASE=false
     ;;
   *)
@@ -253,7 +253,7 @@ if [[ "$(git rev-parse --verify -q "refs/tags/v$VERSION^{commit}" || true)" != "
   done
 fi
 
-ZIP_NAME="Infinitary-${VERSION}-universal.zip"
+ZIP_NAME="HeyGM-${VERSION}-universal.zip"
 
 # Whether this channel's release also switches Firstmate 3000's cask: the
 # switch file lists the channels that do, and none until the captain's step
@@ -293,8 +293,8 @@ fi
   echo "highlights=$HIGHLIGHTS"
 } >>"${GITHUB_OUTPUT:-/dev/stdout}"
 if [[ "$DRY_RUN" == true ]]; then
-  echo "Dry run of infinitary $VERSION ($CHANNEL) from $SOURCE_COMMIT - nothing will be published"
+  echo "Dry run of heygm $VERSION ($CHANNEL) from $SOURCE_COMMIT - nothing will be published"
 else
-  echo "Releasing infinitary $VERSION ($CHANNEL) from $SOURCE_COMMIT"
+  echo "Releasing heygm $VERSION ($CHANNEL) from $SOURCE_COMMIT"
 fi
 [[ "$OLD_CASK" != true ]] || echo "The $CHANNEL release also switches Firstmate 3000's cask on $OLD_TAP_REPO ($OLD_PUBLIC_TAG)"

@@ -35,7 +35,7 @@ const READING_LOG = "The reopened task reading";
  * opens in the log reader from a name-and-size line, never inside the card (INF-3887).
  */
 test("a saved story shows its recorded scenarios and opens their kept evidence", async () => {
-  const userDataDir = scratchDir("infinitary-validation-story-");
+  const userDataDir = scratchDir("heygm-validation-story-");
   const { branchHead } = seedRepo(userDataDir);
   const head = branchHead("main");
   const id = "validation-story";
@@ -175,7 +175,7 @@ test("a saved story shows its recorded scenarios and opens their kept evidence",
     expect(description).toContain("Passed live");
     expect(description).toContain("1 of 1 scenarios driven live in the product");
     expect(description).not.toContain(transcript);
-    const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+    const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
     if (evidence) writeFileSync(join(evidence, `${host}-validation.md`), description);
   }
   new CardStore(db).upsert({
@@ -218,7 +218,7 @@ test("a saved story shows its recorded scenarios and opens their kept evidence",
     expect(
       JSON.parse(kept.toString("utf8")).some((event: { text: string }) => event.text === note),
     ).toBe(true);
-    const evidenceDir = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+    const evidenceDir = process.env.HEYGM_TASK_EVIDENCE_DIR;
     if (evidenceDir) {
       // The pictures wait for the reader's fade in to end.
       await expect(reader).toHaveCSS("opacity", "1");
@@ -242,7 +242,7 @@ test("a saved story shows its recorded scenarios and opens their kept evidence",
     await page.keyboard.press("Escape");
     await expect(viewer).toBeHidden();
     await pressKey(pictureControl, "Enter");
-    const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+    const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
     if (evidence) {
       await regionShot(table, join(evidence, "validation-table-after.png"));
       await heroShot(launched.app, page, { region: table, name: "live-validation-table" });
@@ -252,7 +252,7 @@ test("a saved story shows its recorded scenarios and opens their kept evidence",
     await expectNoCard(page, title);
     await expandDock(page, "now");
     await openGroup(page, "landed");
-    const detail = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+    const detail = await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
     await pressRow(page, detail.key);
     const record = recordFrame(page);
     await pressKey(record.locator('[data-record-section="details"] > summary'), "Enter");

@@ -8,17 +8,17 @@ import { LINGER_OFF_LINE, rootInstallScript, STAGE_KEPT_LINE } from "../update/r
  * different package is installed from the tap's deb, with that account's
  * password on `sudo -S`'s input, never as an argument, and linger is turned
  * on in the same step where systemd runs. The work then runs from the
- * package at `/opt/infinitary`, which already loads its AppArmor profile, so
+ * package at `/opt/heygm`, which already loads its AppArmor profile, so
  * Ubuntu's limit stays on. Other Linux systems keep the AppImage.
  */
 
 /** Releases whose address setup installs the Ubuntu package. */
 export const UBUNTU_PACKAGE_RELEASES = ["24.04", "26.04"] as const;
 
-export const UBUNTU_PACKAGE_BIN = "/opt/infinitary/infinitary";
+export const UBUNTU_PACKAGE_BIN = "/opt/heygm/heygm";
 
 /**
- * Where Firstmate 3000's Ubuntu package put its program. Infinitary's
+ * Where Firstmate 3000's Ubuntu package put its program. HeyGM's
  * package replaces that package and leaves this path as a link to its own
  * program (docs/linux-packages.md, "The old program path").
  */
@@ -86,27 +86,27 @@ export function ubuntuInstallNeed(
 
 /**
  * Look lines for every Linux computer: the distro and release, the installed
- * `infinitary` deb version, and whether this account may install
+ * `heygm` deb version, and whether this account may install
  * software. Each line is one shell line, so the look can indent it.
  */
 export const UBUNTU_PROBE_LINES: readonly string[] = [
   "if [ -r /etc/os-release ]; then",
   "  ID=\"$(sed -n 's/^ID=//p' /etc/os-release | head -n 1 | tr -d '\"')\"",
   "  VER=\"$(sed -n 's/^VERSION_ID=//p' /etc/os-release | head -n 1 | tr -d '\"')\"",
-  "  printf 'infinitary:distro=%s\\n' \"$ID\"",
-  "  printf 'infinitary:release=%s\\n' \"$VER\"",
+  "  printf 'heygm:distro=%s\\n' \"$ID\"",
+  "  printf 'heygm:release=%s\\n' \"$VER\"",
   "fi",
   "if command -v dpkg-query >/dev/null 2>&1; then",
-  "  PKG=\"$(dpkg-query -W -f '${Version}' infinitary 2>/dev/null || true)\"",
-  "  printf 'infinitary:pkg=%s\\n' \"$PKG\"",
+  "  PKG=\"$(dpkg-query -W -f '${Version}' heygm 2>/dev/null || true)\"",
+  "  printf 'heygm:pkg=%s\\n' \"$PKG\"",
   "fi",
   "if sudo -n true >/dev/null 2>&1; then",
-  "  printf 'infinitary:sudo=free\\n'",
+  "  printf 'heygm:sudo=free\\n'",
   "else",
   '  MSG="$(sudo -n true 2>&1 || true)"',
   '  case "$MSG" in',
-  `    ${SUDO_ASKS_PASSWORD_CASE}) printf 'infinitary:sudo=password\\n' ;;`,
-  "    *) printf 'infinitary:sudo=no\\n' ;;",
+  `    ${SUDO_ASKS_PASSWORD_CASE}) printf 'heygm:sudo=password\\n' ;;`,
+  "    *) printf 'heygm:sudo=no\\n' ;;",
   "  esac",
   "fi",
 ];
@@ -115,7 +115,7 @@ export const UBUNTU_PROBE_LINES: readonly string[] = [
  * Finds the copy the work runs from. On Ubuntu 24.04 and 26.04 the package's
  * own program wins, so removing the computer does not need an AppImage kept
  * there; a computer still on Firstmate 3000's package runs from its program
- * until it takes Infinitary's. Anywhere else, the AppImage kept in the work
+ * until it takes HeyGM's. Anywhere else, the AppImage kept in the work
  * folder, as before.
  */
 export const UBUNTU_KEPT_LINES: readonly string[] = [
@@ -152,15 +152,15 @@ export function lingerOff(stdout: string): boolean {
  * `SUDO_PROMPT_ARGUMENT`, whose `%%` it writes as `%`, so SSH's own note of
  * the command it sent never reads as a prompt.
  */
-export const SUDO_PROMPT = "infinitary%password:";
-const SUDO_PROMPT_ARGUMENT = "infinitary%%password:";
+export const SUDO_PROMPT = "heygm%password:";
+const SUDO_PROMPT_ARGUMENT = "heygm%%password:";
 
 /** What `STAGE_AS_ROOT` says once sudo let it run, before anything is sent. */
-export const STAGE_READY_LINE = "infinitary:ready";
+export const STAGE_READY_LINE = "heygm:ready";
 /** What this computer writes before the deb's bytes: anything before it is skipped. */
-export const STAGE_DEB_LINE = "infinitary:deb";
+export const STAGE_DEB_LINE = "heygm:deb";
 /** What `STAGE_AS_ROOT` says once the deb arrived whole. */
-export const STAGE_RECEIVED_LINE = "infinitary:received";
+export const STAGE_RECEIVED_LINE = "heygm:received";
 /** What this computer writes once the install is still needed; anything else, or the input's end, lets it go. */
 export const STAGE_INSTALL_LINE = "install";
 
@@ -183,14 +183,14 @@ export const STAGE_AS_ROOT = [
   "set -eu",
   'size="$1"',
   'sum="$2"',
-  'd="$(mktemp -d /tmp/infinitary-stage-XXXXXX)"',
+  'd="$(mktemp -d /tmp/heygm-stage-XXXXXX)"',
   `trap 'rm -rf "$d" || printf "%s\\n" ${STAGE_KEPT_LINE}' EXIT`,
   "trap 'exit 1' HUP INT TERM",
   `printf '%s\\n' ${STAGE_READY_LINE}`,
   'line=""',
   `while IFS= read -r line; do if [ "$line" = ${STAGE_DEB_LINE} ]; then break; fi; done`,
   `[ "$line" = ${STAGE_DEB_LINE} ] || exit 6`,
-  'deb="$d/infinitary.deb"',
+  'deb="$d/heygm.deb"',
   'head -c "$size" > "$deb"',
   'printf \'%s  %s\\n\' "$sum" "$deb" | sha256sum -c --status || exit 4',
   `printf '%s\\n' ${STAGE_RECEIVED_LINE}`,
@@ -232,10 +232,10 @@ export function sudoStageCommand(
  * only the link, and decline.
  */
 export const PACKAGE_SETUP = [
-  'R="$(mktemp -d /tmp/infinitary-r-XXXXXX)" || exit 3',
+  'R="$(mktemp -d /tmp/heygm-r-XXXXXX)" || exit 3',
   "trap 'rm -rf \"$R\"' EXIT",
   "trap 'exit 5' HUP INT TERM",
-  "printf 'infinitary:socket=%s\\n' \"$R/s\"",
+  "printf 'heygm:socket=%s\\n' \"$R/s\"",
   "IFS= read -r L || exit 5",
   `[ -x ${UBUNTU_PACKAGE_BIN} ] || exit 4`,
   `printf '%s\\n' "$L" | ${UBUNTU_PACKAGE_BIN} work join --from-home --agreed`,

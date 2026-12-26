@@ -26,7 +26,7 @@ import { setThemeViaSettings } from "./theme";
  * the card stack, listing exactly what is new since the version last opened;
  * a restart brings back the same note, and a closed one never returns; the
  * lead highlight shows its hero picture in the reader's theme. The app is
- * unpackaged, so the catalog comes from INFINITARY_RELEASE_NOTES_DIR and the
+ * unpackaged, so the catalog comes from HEYGM_RELEASE_NOTES_DIR and the
  * running version is the package's own.
  */
 
@@ -89,7 +89,7 @@ const NEW_SINCE_EARLIER = ["levels", "past-cards", "task-facts", "old-panel", "s
 const titleOf = (id: string) => ENTRIES.find((e) => e.id === id)?.title ?? id;
 
 function notesDir(): string {
-  const dir = scratchDir("infinitary-release-notes-dir-");
+  const dir = scratchDir("heygm-release-notes-dir-");
   writeFileSync(join(dir, "release-notes.json"), JSON.stringify(CATALOG));
   return dir;
 }
@@ -109,7 +109,7 @@ const HERO = {
 };
 
 function picturedNotesDir(): string {
-  const dir = scratchDir("infinitary-release-notes-pictured-");
+  const dir = scratchDir("heygm-release-notes-pictured-");
   const pictures = join(dir, "release-notes", "pictures");
   mkdirSync(pictures, { recursive: true });
   for (const { file, bytes } of Object.values(HERO)) writeFileSync(join(pictures, file), bytes);
@@ -141,12 +141,11 @@ function tracking(userDataDir: string) {
   }
 }
 
-const stack = (page: Page) =>
-  page.evaluate(() => window.infinitary.cards.list()) as Promise<Card[]>;
+const stack = (page: Page) => page.evaluate(() => window.heygm.cards.list()) as Promise<Card[]>;
 
 test("an upgrade puts one release note on top of the stack, a restart keeps it, and a closed one stays closed", async () => {
-  const userDataDir = scratchDir("infinitary-release-notes-");
-  const env = { INFINITARY_RELEASE_NOTES_DIR: notesDir() };
+  const userDataDir = scratchDir("heygm-release-notes-");
+  const env = { HEYGM_RELEASE_NOTES_DIR: notesDir() };
   const projectQuestion = "Which project first?";
   const firstProject = "First";
   // A profile that last opened the earlier version, after an even earlier
@@ -230,7 +229,7 @@ test("an upgrade puts one release note on top of the stack, a restart keeps it, 
     const launched = await launchApp({ userDataDir, withMockProvider: true, env });
     try {
       await expect
-        .poll(() => launched.page.evaluate(() => window.infinitary.app.healthcheck()))
+        .poll(() => launched.page.evaluate(() => window.heygm.app.healthcheck()))
         .toMatchObject({ ok: true });
       expect(await stack(launched.page)).toEqual([]);
     } finally {
@@ -241,23 +240,21 @@ test("an upgrade puts one release note on top of the stack, a restart keeps it, 
 });
 
 test("a first installation that needs no setup shows no note and records its version quietly", async () => {
-  const userDataDir = scratchDir("infinitary-release-notes-fresh-");
+  const userDataDir = scratchDir("heygm-release-notes-fresh-");
   const launched = await launchApp({
     userDataDir,
     withMockProvider: true,
-    env: { INFINITARY_RELEASE_NOTES_DIR: notesDir() },
+    env: { HEYGM_RELEASE_NOTES_DIR: notesDir() },
   });
   try {
     await expect
-      .poll(() => launched.page.evaluate(() => window.infinitary.app.healthcheck()))
+      .poll(() => launched.page.evaluate(() => window.heygm.app.healthcheck()))
       .toMatchObject({ ok: true });
     expect(await stack(launched.page)).toEqual([]);
-    expect(await launched.page.evaluate(() => window.infinitary.releaseNotes.list())).toMatchObject(
-      {
-        version: VERSION,
-        notes: [],
-      },
-    );
+    expect(await launched.page.evaluate(() => window.heygm.releaseNotes.list())).toMatchObject({
+      version: VERSION,
+      notes: [],
+    });
   } finally {
     await launched.close();
   }
@@ -268,8 +265,8 @@ test("a first installation that needs no setup shows no note and records its ver
 });
 
 test("a profile whose earlier version kept no record gets every change written for it once, on top", async () => {
-  const userDataDir = scratchDir("infinitary-release-notes-unrecorded-");
-  const env = { INFINITARY_RELEASE_NOTES_DIR: notesDir() };
+  const userDataDir = scratchDir("heygm-release-notes-unrecorded-");
+  const env = { HEYGM_RELEASE_NOTES_DIR: notesDir() };
   // What 0.1.28-alpha.23 left on its first launch after a version with no
   // tracking: a baseline seeded silently, no previous version, no delivery.
   const db = openDatabase(userDataDir);
@@ -314,9 +311,9 @@ test("a profile whose earlier version kept no record gets every change written f
 });
 
 test("the lead highlight shows its picture in your theme, opens it whole, and keeps it once the build's own copy is gone", async () => {
-  const userDataDir = scratchDir("infinitary-release-notes-pictures-");
+  const userDataDir = scratchDir("heygm-release-notes-pictures-");
   const notesDir = picturedNotesDir();
-  const env = { INFINITARY_RELEASE_NOTES_DIR: notesDir };
+  const env = { HEYGM_RELEASE_NOTES_DIR: notesDir };
   const db = openDatabase(userDataDir);
   const settings = new SettingsStore(db);
   settings.setReleaseTracking({
@@ -397,7 +394,7 @@ test("the lead highlight shows its picture in your theme, opens it whole, and ke
 });
 
 test("a change's hero pair, taken with heroShot from the view it changed, passes the ledger's picture check", async () => {
-  const userDataDir = scratchDir("infinitary-release-notes-hero-");
+  const userDataDir = scratchDir("heygm-release-notes-hero-");
   const db = openDatabase(userDataDir);
   const settings = new SettingsStore(db);
   settings.setReleaseTracking({
@@ -407,11 +404,11 @@ test("a change's hero pair, taken with heroShot from the view it changed, passes
     previous: { version: "0.0.0", source: null, recordedAt: Date.now() - 2 * 86_400_000 },
   });
   db.close();
-  const dir = scratchDir("infinitary-release-notes-hero-pair-");
+  const dir = scratchDir("heygm-release-notes-hero-pair-");
   const launched = await launchApp({
     userDataDir,
     withMockProvider: true,
-    env: { INFINITARY_RELEASE_NOTES_DIR: picturedNotesDir() },
+    env: { HEYGM_RELEASE_NOTES_DIR: picturedNotesDir() },
   });
   try {
     const { page } = launched;

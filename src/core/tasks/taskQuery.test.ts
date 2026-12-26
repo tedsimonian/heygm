@@ -600,7 +600,7 @@ describe("task query pages (INF-1607)", () => {
   it("lets a release verifier collect every merged task beyond one query page before recording", () => {
     const db = freshDatabase();
     const tasks = new TaskService({ db });
-    tasks.projects.ensureForRepo({ id: "project", name: "Infinitary" });
+    tasks.projects.ensureForRepo({ id: "project", name: "HeyGM" });
     try {
       for (let index = 0; index < 105; index += 1) {
         const id = `fix-${index}`;

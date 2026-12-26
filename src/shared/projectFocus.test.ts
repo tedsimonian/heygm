@@ -17,7 +17,7 @@ import { presentBoard } from "./taskWaiting";
  * counts the collapsed Tasks panel's; the mono tail "N waiting elsewhere").
  */
 
-const repo = { name: "kunchenguid/infinitary", delivery: "direct-pr", autonomy: false } as const;
+const repo = { name: "kunchenguid/heygm", delivery: "direct-pr", autonomy: false } as const;
 const counts = { needsYou: 0, waitingOnYou: 0, open: 0, active: 0, doneRecent: 0 };
 
 function project(id: string, key: string, name: string, more: Partial<ProjectView> = {}) {
@@ -41,7 +41,7 @@ function task(id: string, projectId: string, more: Partial<TaskView> = {}) {
   } as TaskView;
 }
 
-const app = project("p-app", "INF", "infinitary");
+const app = project("p-app", "INF", "heygm");
 const site = project("p-site", "WEB", "website");
 const scratch = project("p-scratch", "SCR", "Scratch", { repo: null });
 const old = project("p-old", "OLD", "old-site", { archived: true });
@@ -71,7 +71,7 @@ describe("projectPillsOf", () => {
       ],
     });
     expect(pills.projects).toEqual([
-      { id: "p-app", key: "INF", name: "infinitary", waiting: 0, working: 0, idle: 1 },
+      { id: "p-app", key: "INF", name: "heygm", waiting: 0, working: 0, idle: 1 },
     ]);
     expect([pills.working, pills.idle]).toEqual([0, 1]);
   });
@@ -87,7 +87,7 @@ describe("projectPillsOf", () => {
     });
     expect(pills).toEqual({
       projects: [
-        { id: "p-app", key: "INF", name: "infinitary", waiting: 1, working: 1, idle: 0 },
+        { id: "p-app", key: "INF", name: "heygm", waiting: 1, working: 1, idle: 0 },
         { id: "p-site", key: "WEB", name: "website", waiting: 0, working: 0, idle: 0 },
       ],
       waiting: 1,
@@ -112,7 +112,7 @@ describe("projectPillsOf", () => {
     });
     expect(pills).toEqual({
       projects: [
-        { id: "p-app", key: "INF", name: "infinitary", waiting: 0, working: 1, idle: 2 },
+        { id: "p-app", key: "INF", name: "heygm", waiting: 0, working: 1, idle: 2 },
         { id: "p-site", key: "WEB", name: "website", waiting: 0, working: 1, idle: 1 },
       ],
       waiting: 0,
@@ -264,7 +264,7 @@ describe("projectSummaryOf", () => {
     expect(projectSummaryOf({ projects: [app, site], tasks }, "p-app")).toEqual({
       id: "p-app",
       key: "INF",
-      name: "infinitary",
+      name: "heygm",
       waiting: 1,
       working: 1,
       idle: 1,
@@ -274,14 +274,14 @@ describe("projectSummaryOf", () => {
 
   it("names its repositories, first first, only when it holds more than one", () => {
     const docs = {
-      name: "kunchenguid/infinitary-docs",
+      name: "kunchenguid/heygm-docs",
       delivery: "direct-pr",
       autonomy: false,
     } as const;
-    const two = project("p-app", "INF", "infinitary", { repos: [repo, docs] });
+    const two = project("p-app", "INF", "heygm", { repos: [repo, docs] });
     expect(projectSummaryOf({ projects: [two], tasks: [] }, "p-app")?.repositories).toEqual([
-      "kunchenguid/infinitary",
-      "kunchenguid/infinitary-docs",
+      "kunchenguid/heygm",
+      "kunchenguid/heygm-docs",
     ]);
     expect(projectSummaryOf({ projects: [scratch], tasks: [] }, "p-scratch")?.repositories).toEqual(
       [],

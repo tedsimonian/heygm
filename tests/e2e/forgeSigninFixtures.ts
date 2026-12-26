@@ -61,7 +61,7 @@ export type ArrangeOptions = {
   githubCli?: string;
   /** Also a project with no origin at all, kept on this computer: notebook. */
   keptHere?: boolean;
-  /** The host the app's git endpoint reaches for every host (`INFINITARY_GIT_UPSTREAM_URL`). */
+  /** The host the app's git endpoint reaches for every host (`HEYGM_GIT_UPSTREAM_URL`). */
   gitUpstream?: string;
 };
 
@@ -76,7 +76,7 @@ export async function arrangeSignin(
   }: ArrangeOptions,
   scenarios: readonly Scenario[],
 ): Promise<ArrangedSignin> {
-  const userDataDir = scratchDir("infinitary-forge-signin-");
+  const userDataDir = scratchDir("heygm-forge-signin-");
   const bare = join(userDataDir, "github-meterlab.git");
   git("init", "--bare", "--initial-branch=main", bare);
   const meterlab = join(userDataDir, "meterlab");
@@ -134,8 +134,8 @@ export async function arrangeSignin(
   github.headOf((branch) => git("-C", bare, "rev-parse", `refs/heads/${branch}`));
   const env = {
     ...github.env,
-    ...(githubCli ? { INFINITARY_GITHUB_CLI: githubCli } : {}),
-    ...(gitUpstream ? { INFINITARY_GIT_UPSTREAM_URL: gitUpstream } : {}),
+    ...(githubCli ? { HEYGM_GITHUB_CLI: githubCli } : {}),
+    ...(gitUpstream ? { HEYGM_GIT_UPSTREAM_URL: gitUpstream } : {}),
   };
   let launched: LaunchedApp | undefined;
   try {
@@ -167,7 +167,7 @@ export async function arrangeSignin(
 /** Each sign-in's host and health, off the typed surface Settings renders. */
 export function signInStates(page: Page): Promise<[string, string][]> {
   return page.evaluate(async () =>
-    (await window.infinitary.forges.list()).signIns.map((signIn): [string, string] => [
+    (await window.heygm.forges.list()).signIns.map((signIn): [string, string] => [
       signIn.host,
       signIn.state,
     ]),

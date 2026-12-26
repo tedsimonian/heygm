@@ -70,7 +70,7 @@ const PRO = "MacBook Pro";
 
 test("a window on another computer follows Secrets, reviews, cancels and ends uses, and handles Use history there", async () => {
   test.setTimeout(240_000);
-  const pro = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: PRO } });
+  const pro = await launchSecrets({ env: { HEYGM_DEVICE_NAME: PRO } });
   let air: LaunchedApp | undefined;
   try {
     await pro.app.evaluate(
@@ -149,13 +149,13 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
             globalThis as SecretsJourneyGlobal
           ).secretsJourney.core.services.secrets.view() as Promise<SecretsView>,
       );
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
     // The same build as the first mate's, so no Update the app card takes either window's stage.
-    air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
+    air = await launchSecrets({ env: { HEYGM_DEVICE_NAME: AIR } });
     const { page } = air;
     // Joining starts the window over as the other Mac's, so the call is not awaited in it.
     await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     // Joining starts the window over, which takes longer than one look.
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
@@ -451,9 +451,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
       const key = generateKeyPairSync("ec", { namedCurve: "prime256v1" })
         .publicKey.export({ format: "der", type: "spki" })
         .toString("base64");
-      const { link } = await pro.page.evaluate(() =>
-        window.infinitary.devices.invite({ kind: "mac" }),
-      );
+      const { link } = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
       const grant = await claimLink(link, { ...PAIRED_FROM_HERE, name: PHONE.label });
       const phone = await connectClient(grant, { system: { system: "ios", chip: "arm64" } });
       try {
@@ -567,7 +565,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
       if (!entry) throw new Error("no row");
       expect(
         (
-          await page.evaluate((input) => window.infinitary.secrets.action(input), {
+          await page.evaluate((input) => window.heygm.secrets.action(input), {
             kind: "unlock",
           } as SecretAction)
         ).message,
@@ -586,7 +584,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
       ];
       for (const action of refused)
         expect(
-          (await page.evaluate((input) => window.infinitary.secrets.action(input), action)).message,
+          (await page.evaluate((input) => window.heygm.secrets.action(input), action)).message,
           action.kind,
         ).toBe(there);
       const fixture = await pro.app.evaluate(() => {
@@ -635,7 +633,7 @@ test("a window on another computer sets up and unlocks a GNOME Keyring there wit
   const CHOSEN = "invented-keyring-chosen";
   const pro = await launchSecrets({
     keyringPassword: FIRST,
-    env: { INFINITARY_DEVICE_NAME: PRO },
+    env: { HEYGM_DEVICE_NAME: PRO },
   });
   let air: LaunchedApp | undefined;
   try {
@@ -647,11 +645,11 @@ test("a window on another computer sets up and unlocks a GNOME Keyring there wit
     await pro.app.evaluate(() => {
       (globalThis as SecretsJourneyGlobal).secretsJourney.custody.lacks = "no-keyring";
     });
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
-    air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
+    const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
+    air = await launchSecrets({ env: { HEYGM_DEVICE_NAME: AIR } });
     const { page } = air;
     await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     // Joining starts the window over, which takes longer than one look.
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
@@ -760,15 +758,15 @@ test("a window on another computer shows Secrets needing recovery there, with St
   await first.putSecret("left-behind", "Left behind", Buffer.from("invented-left-behind-value"));
   const pro = await launchSecrets({
     leftCustody: custody.slots,
-    env: { INFINITARY_DEVICE_NAME: PRO },
+    env: { HEYGM_DEVICE_NAME: PRO },
   });
   let air: LaunchedApp | undefined;
   try {
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
-    air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
+    const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
+    air = await launchSecrets({ env: { HEYGM_DEVICE_NAME: AIR } });
     const { page } = air;
     await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     // Joining starts the window over, which takes longer than one look.
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
@@ -811,25 +809,25 @@ test("a window on another computer shows Secrets needing recovery there, with St
 });
 
 // INF-7970's approved plan, part 1: a first mate's computer without the change shows Secrets
-// in the window with one line saying to update Infinitary there, and sends nothing. Data: the
-// first mate's welcome leaves the change out (`INFINITARY_CONTRACT_CHANGES_WITHOUT`, a
+// in the window with one line saying to update HeyGM there, and sends nothing. Data: the
+// first mate's welcome leaves the change out (`HEYGM_CONTRACT_CHANGES_WITHOUT`, a
 // development stand-in for an older copy), and a second app joined as a window. Completion:
 // the window's line, and the home's Secrets reads counted while the window asks.
 test("a window whose first mate lacks the change shows Secrets with the line to update there, and asks nothing", async () => {
   test.setTimeout(180_000);
   const pro = await launchSecrets({
     env: {
-      INFINITARY_DEVICE_NAME: PRO,
-      INFINITARY_CONTRACT_CHANGES_WITHOUT: "secrets-from-a-view",
+      HEYGM_DEVICE_NAME: PRO,
+      HEYGM_CONTRACT_CHANGES_WITHOUT: "secrets-from-a-view",
     },
   });
   let air: LaunchedApp | undefined;
   try {
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
-    air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
+    const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
+    air = await launchSecrets({ env: { HEYGM_DEVICE_NAME: AIR } });
     const { page } = air;
     await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     // Joining starts the window over, which takes longer than one look.
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
@@ -854,7 +852,7 @@ test("a window whose first mate lacks the change shows Secrets with the line to 
     );
     await expect(section.locator("li[data-secret-row]")).toHaveCount(0);
     const asked = await page.evaluate(() =>
-      window.infinitary.secrets.view().then(
+      window.heygm.secrets.view().then(
         () => "answered",
         (error: Error) => error.message,
       ),
@@ -877,7 +875,7 @@ test("a window whose first mate lacks the change shows Secrets with the line to 
 // window's open list once the link is back, without reopening Settings.
 test("a window on another computer reads Secrets again when its link returns", async () => {
   test.setTimeout(180_000);
-  let pro = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: PRO } });
+  let pro = await launchSecrets({ env: { HEYGM_DEVICE_NAME: PRO } });
   let air: LaunchedApp | undefined;
   try {
     await pro.app.evaluate(async (_electron, label) => {
@@ -889,11 +887,11 @@ test("a window on another computer reads Secrets again when its link returns", a
         environment: "",
       });
     }, CALENDAR);
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
-    air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
+    const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
+    air = await launchSecrets({ env: { HEYGM_DEVICE_NAME: AIR } });
     const { page } = air;
     await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     const control = page.locator("[data-remote-control]");
     // Joining starts the window over, which takes longer than one look.
@@ -904,7 +902,7 @@ test("a window on another computer reads Secrets again when its link returns", a
     await expect(rowOf(CALENDAR)).toBeVisible();
     // Settings stays open over the top line, so the window's contact is read from its backend.
     const contact = async () => {
-      const mac = await page.evaluate(() => window.infinitary.devices.thisMac());
+      const mac = await page.evaluate(() => window.heygm.devices.thisMac());
       return mac.role === "view" ? mac.contact : mac.role;
     };
 
@@ -931,7 +929,7 @@ test("a window on another computer reads Secrets again when its link returns", a
     pro = await launchSecrets({
       userDataDir: homeDir,
       leftCustody: custody.slots,
-      env: { INFINITARY_DEVICE_NAME: PRO },
+      env: { HEYGM_DEVICE_NAME: PRO },
     });
     await expect.poll(contact, { timeout: 30_000 }).toBe("in-reach");
     await expect(rowOf(ADDED_WHILE_AWAY)).toBeVisible();

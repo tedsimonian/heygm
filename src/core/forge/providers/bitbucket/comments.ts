@@ -18,7 +18,7 @@ const PAGE = 100;
 const PAGES = 10;
 
 /** The marker the app's own story comment opens with (`presentationRegionMarkers`). */
-const STORY_MARKER = "<!-- infinitary-story:";
+const STORY_MARKER = "<!-- heygm-story:";
 
 /** The repository permissions that can push: Bitbucket folds every grant into these. */
 const WRITE_ROLES = new Set(["write", "admin"]);

@@ -307,7 +307,7 @@ describe("a task that runs on a computer that runs work", () => {
     const home = at.home();
     const task = "t-message-files";
     const attachments = keepImages("captain-message-files", [{ ...pngImage, name: "dialog.png" }]);
-    initOverflowDir(scratchDir("infinitary-message-files-"));
+    initOverflowDir(scratchDir("heygm-message-files-"));
     const messageFiles: MessageFile[] = [];
     const content =
       "Date,Observation\r\n2026-10-25,Dialog cannot open\r\n".repeat(100) +
@@ -421,7 +421,7 @@ describe("a task that runs on a computer that runs work", () => {
       },
     });
     expect(answer).toMatchObject({
-      refused: { reason: "other", why: expect.stringContaining("runs an older Infinitary") },
+      refused: { reason: "other", why: expect.stringContaining("runs an older HeyGM") },
     });
     expect(home.supervisor.cards.thread(id).messages).toEqual([]);
     const cards = home.supervisor.cards.snapshot();
@@ -533,7 +533,7 @@ describe("a task that runs on a computer that runs work", () => {
         protocolVersion,
       });
       const home = at.home();
-      initOverflowDir(scratchDir("infinitary-attachment-update-"));
+      initOverflowDir(scratchDir("heygm-attachment-update-"));
       const messageFiles: MessageFile[] = [];
       const text = withPastedFiles("Read this", [{ name: "empty.txt", text: "" }], messageFiles);
       seedTask(home.tasks, {
@@ -575,7 +575,7 @@ describe("a task that runs on a computer that runs work", () => {
     // printed or leaked because it's possible the file can contain secrets".
     const at = await world();
     const secret = `client_secret=${createHash("sha256").update("INF-992").digest("hex")}`;
-    const found = join(scratchDir("infinitary-placed-found-"), "client secret.json");
+    const found = join(scratchDir("heygm-placed-found-"), "client secret.json");
     writeFileSync(found, `{"installed":{"${secret}"}}\n`);
     model([{ text: "Waiting for the client file." }]);
     await at.start("t-wait", "Build with the Google client file.");
@@ -1102,7 +1102,7 @@ describe("a task that runs on a computer that runs work", () => {
       status: "completed",
       repoId: repo.id,
       branch: "inf/footer",
-      worktreeDir: scratchDir("infinitary-placed-footer-"),
+      worktreeDir: scratchDir("heygm-placed-footer-"),
     });
     seedDelivery(home.tasks, "t-footer", {
       headSha: first,

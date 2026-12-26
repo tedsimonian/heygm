@@ -104,7 +104,7 @@ function bridge(): AuthInteractionBridge & { notices: AuthNotice[]; prompts: Aut
 }
 
 function freshPaths() {
-  return appPathsFor(scratchDir("infinitary-vault-"));
+  return appPathsFor(scratchDir("heygm-vault-"));
 }
 
 beforeEach(() => {
@@ -118,7 +118,7 @@ beforeEach(() => {
  * with it.
  */
 function claudeTerminalFolder(): string {
-  const dir = join(scratchDir("infinitary-claude-default-"), ".claude");
+  const dir = join(scratchDir("heygm-claude-default-"), ".claude");
   mkdirSync(dir, { mode: 0o700 });
   return dir;
 }
@@ -529,7 +529,7 @@ describe("AccountVault", () => {
 
     // The premise: this account's usage credential IS readable. That is what
     // put live quota bars on a card badged "sign in again".
-    const folder = join(dirname(store), `.claude-infinitary-${account.id.slice("acct_".length)}`);
+    const folder = join(dirname(store), `.claude-heygm-${account.id.slice("acct_".length)}`);
     expect(vault.binding(account.id)).toEqual({ via: "own-folder", configDir: folder });
     expect(
       await readClaudeStore(folder, {

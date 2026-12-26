@@ -17,6 +17,6 @@ The words cost about 85 more tokens in each persona's fixed prompt and about 70 
 Served sentences altered (`node scripts/served-sentences.ts`):
 
 1. tool emit_card · required_actions: "… completion (manual with label, or device-version with deviceId and minVersion), optional site …" now reads "completion (manual with label, device-version with deviceId and minVersion, or terminal), optional terminal {…}, which the card shows whole with Copy and Run in Terminal and which exit status 0 completes for completion terminal, optional site …". Mark: kept, one completion and one field added.
-2. command infinitary-card-axi emit · --required-actions: the same sentence, served from the same description. Mark: kept, as 1.
+2. command heygm-card-axi emit · --required-actions: the same sentence, served from the same description. Mark: kept, as 1.
 
 Added sentences: the fleet-work text's administrator step, in both personas.

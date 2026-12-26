@@ -31,7 +31,7 @@ const git = (cwd: string, ...args: string[]) =>
  * commits on main the clone lacks.
  */
 function sourceCopy(behind: number) {
-  const base = scratchDir("infinitary-source-journey-");
+  const base = scratchDir("heygm-source-journey-");
   const seed = join(base, "seed");
   git(base, "init", "--quiet", "--initial-branch=main", seed);
   writeFileSync(join(seed, "README.md"), "one\n");
@@ -48,7 +48,7 @@ function sourceCopy(behind: number) {
   }
   if (behind > 0) git(seed, "push", "--quiet", remote, "main");
   const to = git(seed, "rev-parse", "HEAD");
-  const starter = scratchDir("infinitary-source-starter-");
+  const starter = scratchDir("heygm-source-starter-");
   writeStarterSession(starter, { root: copy, commit: from, edited: false, lockDigest: "" });
   return { copy, from, to, starter };
 }
@@ -64,7 +64,7 @@ test("a copy run from source updates from the keyboard, handing the update to it
   const { copy, from, to, starter } = sourceCopy(1);
   const launched = await launchApp({
     withMockProvider: true,
-    env: { INFINITARY_DEV_STARTER: starter },
+    env: { HEYGM_DEV_STARTER: starter },
   });
   const { app, page } = launched;
   try {
@@ -102,12 +102,12 @@ test("a copy run from source that is up to date refuses the update command, sayi
   const { starter } = sourceCopy(0);
   const launched = await launchApp({
     withMockProvider: true,
-    env: { INFINITARY_DEV_STARTER: starter },
+    env: { HEYGM_DEV_STARTER: starter },
   });
   const { app, page } = launched;
   try {
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.update.status()))
+      .poll(() => page.evaluate(() => window.heygm.update.status()))
       .toMatchObject({ updateAvailable: false, source: { branch: "main", behind: 0 } });
     const search = commandSearch(page);
     await pressWindowKey(app, "k", ["meta"]);
@@ -133,7 +133,7 @@ test("a copy run from source saves a crewmate's running work before it asks its 
   const launched = await launchApp({
     withMockProvider: true,
     scenarios: [updateResume(1)],
-    env: { INFINITARY_DEV_STARTER: starter },
+    env: { HEYGM_DEV_STARTER: starter },
   });
   const { app, page } = launched;
   try {
@@ -146,7 +146,7 @@ test("a copy run from source saves a crewmate's running work before it asks its 
     // The stand-in keeps the ask's start as the task's title.
     const taskId = await page.evaluate(
       async (marker) =>
-        (await window.infinitary.tasks.board()).tasks.find((task) => task.title.startsWith(marker))
+        (await window.heygm.tasks.board()).tasks.find((task) => task.title.startsWith(marker))
           ?.id ?? "",
       UPDATE_RESUME_MARKER,
     );

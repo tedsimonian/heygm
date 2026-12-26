@@ -10,7 +10,7 @@ import { readSignature } from "./windowsGitSetup";
  * The app started from a PowerShell 7 terminal on Windows (docs/windows.md, "Windows PowerShell"):
  * PowerShell 7 hands every program it starts a module path that names its own module folders
  * first, and Windows' own PowerShell, started with that path, cannot load its Security module - so
- * an app that passed it on would refuse its data folder with "Infinitary could not check this
+ * an app that passed it on would refuse its data folder with "HeyGM could not check this
  * folder" and could not check Git for Windows' installer. Each case runs one of the app's calls
  * into that module under the real Windows PowerShell, with the module path PowerShell 7 itself
  * hands its children. It writes only throwaway folders under the runner account's temporary
@@ -51,7 +51,7 @@ describe.runIf(process.platform === "win32")(
     });
 
     it("reads a new data folder's access list and keeps it to this account", async () => {
-      const folder = join(scratchDir("infinitary-ps7-data-"), "data");
+      const folder = join(scratchDir("heygm-ps7-data-"), "data");
       const { kept } = await keepOwnerOnly([folder]);
       expect(kept).toEqual([{ kind: "owner-only", path: folder, changed: true }]);
     });

@@ -54,7 +54,7 @@ function showCard(card: string): void {
 function useOpenSecrets(): [SecretsView | null, (action: SecretAction) => void, boolean] {
   const [view, setView] = useState<SecretsView | null>(null);
   const read = useCallback(async (round = new ReadRound()) => {
-    const secrets = window.infinitary.secrets;
+    const secrets = window.heygm.secrets;
     const offer = await round.ask("inf:secrets:shown", [], () => secrets.shown()).catch(() => null);
     if (!offer?.shown) return setView(null);
     const next = await round.ask("inf:secrets:view", [], () => secrets.view()).catch(() => null);
@@ -63,12 +63,12 @@ function useOpenSecrets(): [SecretsView | null, (action: SecretAction) => void, 
   useEffect(() => windowReads.follow(read), [read]);
   useEffect(() => {
     void read();
-    return window.infinitary.secrets.onChange(() => void read());
+    return window.heygm.secrets.onChange(() => void read());
   }, [read]);
   const [busy, setBusy] = useState(false);
   const act = useCallback((action: SecretAction) => {
     setBusy(true);
-    void window.infinitary.secrets
+    void window.heygm.secrets
       .action(action)
       .then(
         (next) => setView(next.availability === "available" ? next : null),
@@ -108,7 +108,7 @@ export function PhoneApprovals({ paired, name }: { paired: string; name: string 
   useEffect(
     () => () => {
       if (open.current)
-        void window.infinitary.secrets
+        void window.heygm.secrets
           .action({ kind: "answer", pass: open.current.keep.pass })
           .catch(() => undefined);
     },

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "app": {
-    "appId": "6838484382",
-    "bundleId": "com.getinfinitary.app",
+    "appId": "0000000000",
+    "bundleId": "com.heygm.app",
     "platform": "IOS"
   },
   "release": {
@@ -12,7 +12,7 @@
     "reviewCycle": "0.29.0",
     "releaseType": "AFTER_APPROVAL"
   },
-  "whatsNew": "- The app and its Home Screen widget open again on iPhone and iPad running iOS 18 to 25.\n- A task now has a Timeline tab that shows where its time went: working, checks, review, waiting on you and more.\n- A plan card that is ready to approve now has a Critique button: an independent reviewer reads the plan, and it is revised before you decide.\n- While your computer is out of reach, Your computer in Settings lets you try another address for it.\n- With the app focused on a project, the Panels tab leaves out panels you set to other projects.\n- Your crew can now make pictures, such as icons and illustrations, with your paid Codex plan or Grok subscription.\n- A swipe across your cards now turns the card even while your phone is busy.\n\nSome of these need the latest Infinitary on your computer.",
+  "whatsNew": "- The app and its Home Screen widget open again on iPhone and iPad running iOS 18 to 25.\n- A task now has a Timeline tab that shows where its time went: working, checks, review, waiting on you and more.\n- A plan card that is ready to approve now has a Critique button: an independent reviewer reads the plan, and it is revised before you decide.\n- While your computer is out of reach, Your computer in Settings lets you try another address for it.\n- With the app focused on a project, the Panels tab leaves out panels you set to other projects.\n- Your crew can now make pictures, such as icons and illustrations, with your paid Codex plan or Grok subscription.\n- A swipe across your cards now turns the card even while your phone is busy.\n\nSome of these need the latest HeyGM on your computer.",
   "content": {
     "metadataHashes": {
       "appName": "2bbc9e60b9d19f62988f24789ba0da72f5b8f109807ebb64ab3a5c8e51950bac",
@@ -283,10 +283,10 @@
     "approved": true,
     "approvedBy": "captain",
     "approvedUtc": "2026-12-15T05:23:58Z",
-    "statement": "submit latest infinitary ios app testflight version to app review"
+    "statement": "submit latest heygm ios app testflight version to app review"
   },
   "binding": {
-    "algorithm": "infinitary-app-store-manifest-v1",
+    "algorithm": "heygm-app-store-manifest-v1",
     "manifestHash": "a94124061a964f780fb9b5e7cb0b8dbcce0ebcacfb54ea190a17b969ad451a96"
   }
 }

@@ -58,8 +58,8 @@ const labels = (of: Partial<Record<Name, string>>) =>
 const file = (name: string) => `src/${name}.ts`;
 
 const REPO = { id: "repo-meter", name: "meter" };
-const BRANCH = "infinitary-batch/3e1f";
-const NEXT = "infinitary-batch/77aa";
+const BRANCH = "heygm-batch/3e1f";
+const NEXT = "heygm-batch/77aa";
 const forgeFor = () => ({ defaultBranch: async () => "main" }) as unknown as Forge;
 
 /** The project, the record as the app's one writer saves it, and the batch branch's version. */
@@ -496,7 +496,7 @@ describe("a change approved on a version its batch has left", () => {
     const members = [...(at.record.open?.members ?? []), exported];
     const told = {
       on: practiced.head,
-      branch: "refs/infinitary/practice/1a2b",
+      branch: "refs/heygm/practice/1a2b",
       members: members.map(({ taskId, head }) => ({ taskId, head })),
     };
     at.save(toldPractice(at.record, legend, told, AT).record);
@@ -543,7 +543,7 @@ describe("a change approved on a version its batch has left", () => {
     run(at.at.work, "fetch", "--quiet", "origin");
     const told = {
       on: practiced.head,
-      branch: "refs/infinitary/practice/1a2b",
+      branch: "refs/heygm/practice/1a2b",
       members: [...(at.record.open?.members ?? []), exported].map(({ taskId, head }) => ({
         ...{ taskId, head },
       })),

@@ -66,12 +66,12 @@ async function addByKeys(tab: Locator, name: string, runs: string): Promise<Loca
 }
 
 test("restrictLoopbackMcp holds a saved server on ::1 with its reason, refuses other local forms as they are added, and leaves an unmanaged computer as it was", async () => {
-  const policyDir = scratchDir("infinitary-loopback-policy-");
+  const policyDir = scratchDir("heygm-loopback-policy-");
   const notes = await serveNotesHttp("modern");
   const notesPort = Number(new URL(notes.url).port);
   const v6 = await forwardFromIpv6(notesPort);
   try {
-    launched = await launchApp({ env: { INFINITARY_MANAGED_POLICY_DIR: policyDir } });
+    launched = await launchApp({ env: { HEYGM_MANAGED_POLICY_DIR: policyDir } });
     const { app, page } = launched;
     await runFromSearch(app, page, "settings.integrations");
     const tab = settingsSection(page, "integrations");
@@ -95,9 +95,7 @@ test("restrictLoopbackMcp holds a saved server on ::1 with its reason, refuses o
         m.integrationsMcpHeldDetail(),
       );
       // Check again reaches nothing on ::1.
-      const check = await page.evaluate(() =>
-        window.infinitary.integrations.check("mcp-local-notes"),
-      );
+      const check = await page.evaluate(() => window.heygm.integrations.check("mcp-local-notes"));
       expect(check.integrations.find((entry) => entry.id === "mcp-local-notes")?.held).toBe(
         "loopback-policy",
       );
@@ -166,7 +164,7 @@ test("restrictLoopbackMcp holds a saved server on ::1 with its reason, refuses o
       );
       await expect(settingRow(page, "policy-unknown")).toHaveCount(0);
       expect(
-        (await page.evaluate(() => window.infinitary.policy.get())).effective.restrictLoopbackMcp,
+        (await page.evaluate(() => window.heygm.policy.get())).effective.restrictLoopbackMcp,
       ).toBe(true);
     });
   } finally {
@@ -176,7 +174,7 @@ test("restrictLoopbackMcp holds a saved server on ::1 with its reason, refuses o
 });
 
 test("restrictLoopbackMcp refuses a sign-in on this computer at ::1 before the browser opens", async () => {
-  const policyDir = scratchDir("infinitary-loopback-sign-in-");
+  const policyDir = scratchDir("heygm-loopback-sign-in-");
   writeFileSync(
     join(policyDir, "managed-policy.json"),
     JSON.stringify({ restrictLoopbackMcp: true }),
@@ -186,8 +184,8 @@ test("restrictLoopbackMcp refuses a sign-in on this computer at ::1 before the b
   const stand = await serveSignInNotes("modern", { endpoints: { token } });
   try {
     launched = await launchSecrets({
-      userDataDir: scratchDir("infinitary-loopback-sign-in-home-"),
-      env: { INFINITARY_MANAGED_POLICY_DIR: policyDir },
+      userDataDir: scratchDir("heygm-loopback-sign-in-home-"),
+      env: { HEYGM_MANAGED_POLICY_DIR: policyDir },
     });
     const { app, page } = launched;
     await app.evaluate(({ shell }) => {

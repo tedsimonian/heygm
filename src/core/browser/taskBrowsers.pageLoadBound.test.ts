@@ -36,7 +36,7 @@ async function answered<T>(step: Promise<T>): Promise<T | "still waiting"> {
 }
 
 function onThisComputer(options: Parameters<typeof harness>[0] = {}) {
-  const signIns = new WebSignIns(scratchDir("infinitary-web-sign-ins-"), () => 1_000);
+  const signIns = new WebSignIns(scratchDir("heygm-web-sign-ins-"), () => 1_000);
   const h = harness({ signIns, now: () => 1_000, ...options });
   const stalled: ((outcome: HostLoadOutcome) => void)[] = [];
   /** Every page the host opens from now on starts its load and never finishes it. */

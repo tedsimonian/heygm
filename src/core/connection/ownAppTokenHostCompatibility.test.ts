@@ -17,7 +17,7 @@ it("leaves a waiting sign-in's token host out for a view without the change", as
     signingIn: {
       name: "X",
       attempt: "3f1c9a52-7d4e-4b8a-9e0f-2a6b5c8d1e47",
-      page: "https://x.com/i/oauth2/authorize?client_id=infinitary",
+      page: "https://x.com/i/oauth2/authorize?client_id=heygm",
       tokenHost: "api.x.com",
     },
   };

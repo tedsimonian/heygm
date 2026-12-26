@@ -13,8 +13,8 @@ import { scratchDir } from "./helpers/scratchDirs";
 describe("narrow journey checkouts", () => {
   // The accepted velocity review keeps the source, main, batches, release tags and named base, not other branches.
   it("checks out the requested version with only the refs the journey job reads", () => {
-    const dir = scratchDir("infinitary-journey-refs-");
-    const repo = join(dir, "infinitary-apps");
+    const dir = scratchDir("heygm-journey-refs-");
+    const repo = join(dir, "heygm-apps");
     const env = {
       ...hostEnv(),
       GIT_CONFIG_GLOBAL: "/dev/null",
@@ -34,7 +34,7 @@ describe("narrow journey checkouts", () => {
     const main = commit("Base app version");
     git(repo, "tag", "v0.8.19-alpha.182");
     git(repo, "tag", "inf/stacked-base");
-    git(repo, "branch", "infinitary-batch/1310");
+    git(repo, "branch", "heygm-batch/1310");
     git(repo, "switch", "--quiet", "-c", "inf/stacked-base");
     const base = commit("Change ahead in the batch line");
     git(repo, "switch", "--quiet", "-c", "inf/journey-checkout");
@@ -100,7 +100,7 @@ describe("narrow journey checkouts", () => {
       i,
       [file, job, inputs, expectedHead, comparison, expectedBase],
     ] of routes.entries()) {
-      const workflow = loadYamlFile(`.github/workflows/${file}`) as {
+      const workflow = loadYamlFile(`.github/upstream-workflows/${file}`) as {
         jobs: Record<string, { steps: Step[] }>;
       };
       const step = workflow.jobs[job]?.steps.find(
@@ -127,14 +127,14 @@ describe("narrow journey checkouts", () => {
           ...stepEnv,
           GITHUB_WORKSPACE: workspace,
           GITHUB_SERVER_URL: `file://${dir}`,
-          GITHUB_REPOSITORY: "infinitary-apps",
+          GITHUB_REPOSITORY: "heygm-apps",
         },
         encoding: "utf8",
       });
       expect(run.status, `${route}\n${run.stderr}`).toBe(0);
       expect(git(checkout, "rev-parse", "HEAD"), route).toBe(expectedHead);
       expect(git(checkout, "rev-parse", "origin/main"), route).toBe(main);
-      expect(git(checkout, "rev-parse", "origin/infinitary-batch/1310"), route).toBe(main);
+      expect(git(checkout, "rev-parse", "origin/heygm-batch/1310"), route).toBe(main);
       expect(git(checkout, "rev-parse", "v0.8.19-alpha.182"), route).toBe(main);
       if (expectedBase) {
         expect(git(checkout, "rev-parse", comparison), route).toBe(expectedBase);
@@ -150,7 +150,7 @@ describe("narrow journey checkouts", () => {
         route,
       ).not.toBe(0);
       expect(git(checkout, "for-each-ref", "--format=%(refname)"), route).not.toMatch(
-        /unrelated-change|refs\/tags\/inf\/stacked-base|refs\/infinitary\/checkout/,
+        /unrelated-change|refs\/tags\/inf\/stacked-base|refs\/heygm\/checkout/,
       );
       expect(existsSync(join(checkout, ".previous-job")), route).toBe(false);
       expect(git(checkout, "config", "--local", "--list"), route).not.toMatch(

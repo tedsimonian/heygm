@@ -17,13 +17,13 @@ import { pressWindowKey } from "./windowKeys";
 // says what the keys come to, and an unreadable source allows only Ask first.
 
 function crewActions(page: Page) {
-  return page.evaluate(() => window.infinitary.settings.getCrewActions());
+  return page.evaluate(() => window.heygm.settings.getCrewActions());
 }
 
 test("Administrator policy: Crew actions limited to what the organization allows", async () => {
-  const policyDir = scratchDir("infinitary-crew-actions-");
+  const policyDir = scratchDir("heygm-crew-actions-");
   const file = join(policyDir, "managed-policy.json");
-  const userDataDir = scratchDir("infinitary-crew-actions-home-");
+  const userDataDir = scratchDir("heygm-crew-actions-home-");
   // A disposable API key account, so the Models board has a model that is not Claude's.
   const accountId = "acct_crew_actions_xai";
   seedAccountStore(userDataDir, "xai", accountId, { recursive: true });
@@ -52,7 +52,7 @@ test("Administrator policy: Crew actions limited to what the organization allows
   const app = await launchApp({
     withMockProvider: true,
     userDataDir,
-    env: { INFINITARY_MANAGED_POLICY_DIR: policyDir },
+    env: { HEYGM_MANAGED_POLICY_DIR: policyDir },
   });
   try {
     const { page } = app;
@@ -112,7 +112,7 @@ test("Administrator policy: Crew actions limited to what the organization allows
 
     await test.step("picking Full access is refused, naming the organization", async () => {
       const refused = await page.evaluate(() =>
-        window.infinitary.settings.setCrewActions("full").then(
+        window.heygm.settings.setCrewActions("full").then(
           () => "",
           (error: Error) => error.message,
         ),

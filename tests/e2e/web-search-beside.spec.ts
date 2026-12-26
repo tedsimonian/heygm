@@ -38,14 +38,14 @@ import { focusOn, pressKey, pressWindowKey, typeInto } from "./windowKeys";
  * the computer that runs work is the helper as the work mode composes it, in
  * this test's own process, joined as another macOS user on this Mac. Exa
  * Free is a stand-in in this process too, which the helper names through
- * `INFINITARY_EXA_URL`; the home's own Exa address is the launch's closed
+ * `HEYGM_EXA_URL`; the home's own Exa address is the launch's closed
  * port, so a query reaching the stand-in left from the computer.
  */
 
 const BUILDER = { name: "builder", uid: (process.getuid?.() ?? userInfo().uid) + 1000 };
 const MINI = "Mac mini";
 const GROK = starterFor("xai", "medium");
-const EXA_SETTING = "INFINITARY_EXA_URL";
+const EXA_SETTING = "HEYGM_EXA_URL";
 
 const runs: HelperRun[] = [];
 const apps: LaunchedApp[] = [];
@@ -62,7 +62,7 @@ test.afterEach(async () => {
 
 /** A project where it lives, a bare repository on this disk, and the home's clone of it. */
 function projectWithOrigin(): string {
-  const root = scratchDir("infinitary-e2e-web-search-beside-");
+  const root = scratchDir("heygm-e2e-web-search-beside-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -162,7 +162,7 @@ async function exaStandIn() {
 /** The home, and the Mac mini joined to it from a data folder of its own, in reach. */
 async function homeAndComputer(options: { codexThere?: boolean; scenarios?: boolean }) {
   process.env.PI_OFFLINE = "1";
-  const userDataDir = scratchDir("infinitary-e2e-web-search-beside-home-");
+  const userDataDir = scratchDir("heygm-e2e-web-search-beside-home-");
   seedAccounts(userDataDir);
   const app = await launchApp({
     userDataDir,
@@ -172,8 +172,8 @@ async function homeAndComputer(options: { codexThere?: boolean; scenarios?: bool
   });
   apps.push(app);
   const { page } = app;
-  const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
-  const dataDir = scratchDir("infinitary-e2e-web-search-beside-computer-");
+  const invite = await page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
+  const dataDir = scratchDir("heygm-e2e-web-search-beside-computer-");
   const port = app.mockProvider?.port;
   if (!port) throw new Error("The stand-in provider did not start.");
   seedAccounts(dataDir, options.codexThere);
@@ -229,7 +229,7 @@ async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Prom
 }
 
 async function startedTask(page: Page, title: string): Promise<string> {
-  const { tasks } = await page.evaluate(() => window.infinitary.tasks.board());
+  const { tasks } = await page.evaluate(() => window.heygm.tasks.board());
   const task = tasks.find((each) => each.title === title);
   if (!task) throw new Error(`No task "${title}" was started`);
   return task.id;
@@ -251,7 +251,7 @@ test("a Codex plan only the computer that runs work holds shows its switch in th
   await expect
     .poll(() => readSavedData(app.userDataDir, (db) => new SettingsStore(db).getWebSearch()))
     .toEqual({ codex: false });
-  const dir = process.env.INFINITARY_WEB_SEARCH_EVIDENCE;
+  const dir = process.env.HEYGM_WEB_SEARCH_EVIDENCE;
   if (dir) await regionShot(list, join(dir, "web-search-list-codex-there.png"));
 });
 
@@ -262,8 +262,8 @@ test("a crewmate on the computer that runs work searches there, and no query lea
   const { app, page, deviceId } = await homeAndComputer({ scenarios: true });
   const { repo } = await page.evaluate(
     async ({ path, device }) => {
-      const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-      await window.infinitary.devices.runsOn(result.repo.id, device);
+      const result = await window.heygm.repos.setup({ kind: "adopt", path, name: "website" });
+      await window.heygm.devices.runsOn(result.repo.id, device);
       return result;
     },
     { path: projectWithOrigin(), device: deviceId },
@@ -286,7 +286,7 @@ test("a crewmate on the computer that runs work searches there, and no query lea
   const view = () =>
     page.evaluate(
       (taskId) =>
-        window.infinitary.tasks.board().then((board) => board.tasks.find((t) => t.id === taskId)),
+        window.heygm.tasks.board().then((board) => board.tasks.find((t) => t.id === taskId)),
       id,
     );
   await expect

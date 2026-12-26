@@ -21,14 +21,14 @@ for (const [key, path] of Object.entries({
   USERPROFILE: home,
   APPDATA: join(home, "AppData", "Roaming"),
   LOCALAPPDATA: join(home, "AppData", "Local"),
-  INFINITARY_LOCAL_CODESIGN_DIR: join(home, "signing-unused"),
+  HEYGM_LOCAL_CODESIGN_DIR: join(home, "signing-unused"),
 })) {
   mkdirSync(path, { recursive: true });
   process.env[key] = path;
 }
 process.env.PI_OFFLINE = "1";
 // No installed provider clients or real sign-ins are used by these observations.
-process.env.INFINITARY_CLAUDE_CLI = join(home, "absent-synthetic-client.exe");
+process.env.HEYGM_CLAUDE_CLI = join(home, "absent-synthetic-client.exe");
 const server = await createServer({
   configFile: false,
   server: { middlewareMode: true, watch: null },

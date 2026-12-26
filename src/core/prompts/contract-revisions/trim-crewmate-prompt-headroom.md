@@ -15,8 +15,8 @@ Prompt-budget run 48853567495 on main at 8fca9f1de5 found 9 crewmate rows over t
 
 The 120 bridged command-help items that follow in `node scripts/served-sentences.ts` repeat the tool lines they bridge and carry the same marks.
 
-1. (prompt) Before: Your evidence folder is /Users/person/Library/Application Support/infinitary/work/tasks/12345678/evidence (create it if it is missing).
-   After: Your evidence folder is /Users/person/Library/Application Support/infinitary/work/tasks/12345678/evidence (create if missing).
+1. (prompt) Before: Your evidence folder is /Users/person/Library/Application Support/heygm/work/tasks/12345678/evidence (create it if it is missing).
+   After: Your evidence folder is /Users/person/Library/Application Support/heygm/work/tasks/12345678/evidence (create if missing).
    Mark: kept: same rule, shortened wording.
 2. (prompt) Before: Save screenshots, recordings, transcripts and logs there, never inside your working copy, and do not copy them into it or commit them.
    After: Save screenshots, recordings, transcripts and logs there, never inside your working copy, and never commit them.
@@ -42,7 +42,7 @@ The 120 bridged command-help items that follow in `node scripts/served-sentences
 9. (prompt) Before: If neither works, show pictures and say why.
    After: no served sentence resembles it
    Mark: kept: merged into the GIF sentence ("; if neither works, show pictures and say why.").
-10. (prompt) Before: When what a card shows needs to be heard, such as narration, use <figure data-inf-sound="/Users/person/Library/Application Support/infinitary/work/tasks/12345678/evidence/narration.m4a"><figcaption>what the clip says</figcaption></figure> (M4A, MP3 or WAV, max 16 MB, any length).
+10. (prompt) Before: When what a card shows needs to be heard, such as narration, use <figure data-inf-sound="/Users/person/Library/Application Support/heygm/work/tasks/12345678/evidence/narration.m4a"><figcaption>what the clip says</figcaption></figure> (M4A, MP3 or WAV, max 16 MB, any length).
    After: no served sentence resembles it
    Mark: dropped: "such as narration" and "any length"; kept audio figure tag, M4A/MP3/WAV and max 16 MB in "For audio, use <figure data-inf-sound=...> (M4A/MP3/WAV, max 16 MB)."
 11. (prompt) Before: Put bulk working material there when you choose where it goes: downloads and unpacked copies, throwaway test environments, and bulk output from test runs.
@@ -72,9 +72,9 @@ The 120 bridged command-help items that follow in `node scripts/served-sentences
 19. (prompt) Before: Keep any external work inside the wrapped run's lifetime.
    After: no served sentence resembles it
    Mark: kept: merged into the time-limit sentence ("and keep external work inside its lifetime").
-20. (prompt) Before: Stop a run only with `infinitary-load-axi cancel <id>`, which stops only this task's own; the bare command lists each run's id, command and folder.
+20. (prompt) Before: Stop a run only with `heygm-load-axi cancel <id>`, which stops only this task's own; the bare command lists each run's id, command and folder.
    After: no served sentence resembles it
-   Mark: dropped: "which stops only this task's own" and "command and folder" (kept "Stop a run only with `infinitary-load-axi cancel <id>` (the bare command lists this task's runs)").
+   Mark: dropped: "which stops only this task's own" and "command and folder" (kept "Stop a run only with `heygm-load-axi cancel <id>` (the bare command lists this task's runs)").
 21. (prompt) Before: Never stop one by its command text, such as pkill -f, or by a process number you guessed or read from a process list: either can stop other tasks' runs.
    After: no served sentence resembles it
    Mark: kept: merged into the cancel sentence ("; never by command text (such as pkill -f) or a guessed/read PID, which can stop other tasks.").
@@ -84,8 +84,8 @@ The 120 bridged command-help items that follow in `node scripts/served-sentences
 23. (prompt) Before: Anything you start that outlives the command that started it - a virtual machine, a simulator, a container, a server or a background program - is yours to stop.
    After: Anything you start that outlives its command (VM, simulator, container, server, background program) is yours to stop.
    Mark: kept: same rule, shortened wording.
-24. (prompt) Before: In the same command that starts it, register how to stop it with `infinitary-stops-axi add --label "<what it stops>" '<command that stops it>'`; when the task closes, the app runs each stop you registered, newest first, then ends any program still holding your working copy or temporary folder.
-   After: In the same command, register its stop with `infinitary-stops-axi add --label "<what it stops>" '<command that stops it>'`; on task close, the app runs stops newest first, then ends programs still holding your working copy or temp folder.
+24. (prompt) Before: In the same command that starts it, register how to stop it with `heygm-stops-axi add --label "<what it stops>" '<command that stops it>'`; when the task closes, the app runs each stop you registered, newest first, then ends any program still holding your working copy or temporary folder.
+   After: In the same command, register its stop with `heygm-stops-axi add --label "<what it stops>" '<command that stops it>'`; on task close, the app runs stops newest first, then ends programs still holding your working copy or temp folder.
    Mark: kept: same rule, shortened wording.
 25. (prompt) Before: Keep a machine's disks, process-number files and logs in your temporary folder where the tool allows.
    After: Keep disks, PID files and logs in your temp folder where allowed.
@@ -93,14 +93,14 @@ The 120 bridged command-help items that follow in `node scripts/served-sentences
 26. (prompt) Before: Never leave cleanup for after the captain's click: a merge, an answer or a discard closes the task, and you get no turn after it.
    After: Never leave cleanup for after the captain's click (merge, answer or discard closes the task with no later turn).
    Mark: kept: same rule, shortened wording.
-27. (prompt) Before: Before you wait on the captain, stop what a likely rework will not need, run its stop yourself and drop it with `infinitary-stops-axi drop <id>`; the bare command lists this task's stops with their ids.
-   After: Before waiting on the captain, stop what rework will not need, run its stop yourself and drop it with `infinitary-stops-axi drop <id>` (the bare command lists ids).
-   Mark: dropped: "likely" and "this task's stops with their" (kept "stop what rework will not need, run its stop yourself and drop it with `infinitary-stops-axi drop <id>` (the bare command lists ids)").
-28. (prompt) Before: If your task has a browser, a server you save with `infinitary-browser-axi open <url> --start` needs no registered stop: Infinitary stops what it starts with the task's browser.
+27. (prompt) Before: Before you wait on the captain, stop what a likely rework will not need, run its stop yourself and drop it with `heygm-stops-axi drop <id>`; the bare command lists this task's stops with their ids.
+   After: Before waiting on the captain, stop what rework will not need, run its stop yourself and drop it with `heygm-stops-axi drop <id>` (the bare command lists ids).
+   Mark: dropped: "likely" and "this task's stops with their" (kept "stop what rework will not need, run its stop yourself and drop it with `heygm-stops-axi drop <id>` (the bare command lists ids)").
+28. (prompt) Before: If your task has a browser, a server you save with `heygm-browser-axi open <url> --start` needs no registered stop: HeyGM stops what it starts with the task's browser.
    After: no served sentence resembles it
-   Mark: kept: condensed as "A browser server saved with `infinitary-browser-axi open <url> --start` needs no registered stop."
-29. (prompt) Before: For a job the captain's words ask to keep running after the task, register no stop for it and run `infinitary-stops-axi keep --help` before you set it up.
-   After: For a job the captain's words ask to keep running after the task, register no stop and run `infinitary-stops-axi keep --help` first.
+   Mark: kept: condensed as "A browser server saved with `heygm-browser-axi open <url> --start` needs no registered stop."
+29. (prompt) Before: For a job the captain's words ask to keep running after the task, register no stop for it and run `heygm-stops-axi keep --help` before you set it up.
+   After: For a job the captain's words ask to keep running after the task, register no stop and run `heygm-stops-axi keep --help` first.
    Mark: kept: same rule, shortened wording.
 30. (tool emit_card · files) Before: Files for the captain to open, edit, attach or send: absolute or working-copy-relative paths, at most 1 GB each.
    After: Files for the captain to open, edit, attach or send (absolute or working-copy-relative paths, <=1 GB each); app keeps copies and Save moves them to Downloads.
@@ -156,10 +156,10 @@ The 120 bridged command-help items that follow in `node scripts/served-sentences
 47. (tool emit_card · browser_button) Before: Optional: a short label (at most 32 characters), for a button the app adds under this card's body that opens this task's browser for the captain to watch.
    After: Optional: label (<=32 chars) for a button under the card opening this task's browser to watch.
    Mark: kept: same rule, shortened wording.
-48. (tool emit_card · browser_button) Before: It needs this task's browser, opened with `infinitary-browser-axi open <url>`; if it has stopped, the press opens it again at its page.
+48. (tool emit_card · browser_button) Before: It needs this task's browser, opened with `heygm-browser-axi open <url>`; if it has stopped, the press opens it again at its page.
    After: no served sentence resembles it
-   Mark: kept: condensed into "Needs a browser opened with `infinitary-browser-axi open <url>` (reopens if stopped); ...".
-49. (tool emit_card · browser_button) Before: For a page this computer serves, open it with --start '<command>' --within <seconds> so Infinitary starts its server when nothing answers; if none or it fails, you are woken once.
+   Mark: kept: condensed into "Needs a browser opened with `heygm-browser-axi open <url>` (reopens if stopped); ...".
+49. (tool emit_card · browser_button) Before: For a page this computer serves, open it with --start '<command>' --within <seconds> so HeyGM starts its server when nothing answers; if none or it fails, you are woken once.
    After: no served sentence resembles it
    Mark: dropped: "when nothing answers; if none"; kept "--start '<command>' --within <seconds> (wakes you once on failure)".
 50. (tool emit_card · browser_page) Before: Optional, only beside browser_button: an .html or .htm file of your task's project that the button opens, by its working-copy-relative path, with no .. and no link on the way.
@@ -184,11 +184,11 @@ The 120 bridged command-help items that follow in `node scripts/served-sentences
    After: The app pauses your browser until control returns (resuming you once, earlier refs gone); put steps and values to copy in the body.
    Mark: kept: same rule, shortened wording.
 57. (tool emit_card · browser_handoff) Before: Returning control gives this task the signed-in site, never permission to buy, pay or submit something that matters.
-   After: Returning control gives the signed-in site, never permission to buy, pay or submit something that matters; `infinitary-browser-axi stop` withdraws a waiting request.
+   After: Returning control gives the signed-in site, never permission to buy, pay or submit something that matters; `heygm-browser-axi stop` withdraws a waiting request.
    Mark: kept: same rule, shortened wording.
-58. (tool emit_card · browser_handoff) Before: `infinitary-browser-axi stop` withdraws a waiting request.
+58. (tool emit_card · browser_handoff) Before: `heygm-browser-axi stop` withdraws a waiting request.
    After: no served sentence resembles it
-   Mark: kept: merged into the Returning control sentence ("; `infinitary-browser-axi stop` withdraws a waiting request.").
+   Mark: kept: merged into the Returning control sentence ("; `heygm-browser-axi stop` withdraws a waiting request.").
 59. (tool file_followup) Before: Search tasks first (text, project); if a match exists, file nothing and report its key.
    After: Search tasks first (text, project); if matched, report its key instead.
    Mark: kept: same rule, shortened wording.
@@ -420,9 +420,9 @@ The 120 bridged command-help items that follow in `node scripts/served-sentences
 135. (tool download_artifact) Before: Download project CI artifacts: GitHub lists them at github_read GET /repos/{owner}/{repo}/actions/runs/{runId}/artifacts; GitLab uses a job archive (runId is the pipeline, artifactId the job).
    After: Download CI artifacts: GitHub lists at github_read GET /repos/{owner}/{repo}/actions/runs/{runId}/artifacts; GitLab uses a job archive (runId=pipeline, artifactId=job).
    Mark: kept: same rule, shortened wording.
-136. (tool download_artifact) Before: Saves the unchanged ZIP (up to 64 MiB) at .infinitary-artifacts/run-<runId>/artifact-<artifactId>.zip in the working copy, never overwriting.
-   After: Saves ZIP (<=64 MiB) at .infinitary-artifacts/run-<runId>/artifact-<artifactId>.zip without overwriting.
-   Mark: dropped: "unchanged" and "in the working copy" (kept path .infinitary-artifacts/run-<runId>/artifact-<artifactId>.zip, <=64 MiB, without overwriting).
+136. (tool download_artifact) Before: Saves the unchanged ZIP (up to 64 MiB) at .heygm-artifacts/run-<runId>/artifact-<artifactId>.zip in the working copy, never overwriting.
+   After: Saves ZIP (<=64 MiB) at .heygm-artifacts/run-<runId>/artifact-<artifactId>.zip without overwriting.
+   Mark: dropped: "unchanged" and "in the working copy" (kept path .heygm-artifacts/run-<runId>/artifact-<artifactId>.zip, <=64 MiB, without overwriting).
 137. (tool download_artifact) Before: On GitHub, list true lists files of any size, narrowed by files and paged by offset; files alone saves paths or folders as artifact-<artifactId>-<part>.zip (up to 64 MiB packed).
    After: On GitHub, list true lists files (filtered by files, paged by offset); files alone saves paths/folders as artifact-<artifactId>-<part>.zip (<=64 MiB packed).
    Mark: dropped: "of any size" (kept "list true lists files (filtered by files, paged by offset)").

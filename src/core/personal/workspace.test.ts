@@ -13,7 +13,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 describe("seedPersonalWorkspace", () => {
   it("creates the git repo, writes every managed file, and commits the seed", async () => {
-    const dir = join(scratchDir("infinitary-personal-ws-"), "personal");
+    const dir = join(scratchDir("heygm-personal-ws-"), "personal");
     const result = await seedPersonalWorkspace({ dir });
     expect(result.created).toBe(true);
     expect(result.healed.sort()).toEqual(MANAGED_FILES.map((file) => file.path).sort());
@@ -21,14 +21,12 @@ describe("seedPersonalWorkspace", () => {
       expect(readFileSync(join(dir, file.path), "utf8")).toBe(file.content);
     }
     expect(await git(dir, ["rev-parse", "--abbrev-ref", "HEAD"])).toBe("main");
-    expect(await git(dir, ["log", "--format=%s %an"])).toBe(
-      "seed the personal workspace Infinitary",
-    );
+    expect(await git(dir, ["log", "--format=%s %an"])).toBe("seed the personal workspace HeyGM");
     expect(await git(dir, ["status", "--porcelain"])).toBe("");
   });
 
   it("heals an edited or missing managed file and leaves the captain's files alone", async () => {
-    const dir = join(scratchDir("infinitary-personal-ws-"), "personal");
+    const dir = join(scratchDir("heygm-personal-ws-"), "personal");
     await seedPersonalWorkspace({ dir });
     writeFileSync(join(dir, "AGENTS.md"), "scribbled over");
     writeFileSync(join(dir, "notes.md"), "mine");
@@ -47,29 +45,27 @@ describe("seedPersonalWorkspace", () => {
     expect(third.healed).toEqual([]);
   });
 
-  // The Infinitary rename (step 8 of FI3-1780's plan): the workspace's
-  // types file takes Infinitary's name, and the one Firstmate 3000 kept goes.
+  // The HeyGM rename (step 8 of FI3-1780's plan): the workspace's
+  // types file takes HeyGM's name, and the one Firstmate 3000 kept goes.
   it("retires the types file a workspace kept under Firstmate 3000's name", async () => {
-    const dir = join(scratchDir("infinitary-personal-ws-"), "personal");
+    const dir = join(scratchDir("heygm-personal-ws-"), "personal");
     await seedPersonalWorkspace({ dir });
     writeFileSync(join(dir, "firstmate-env.d.ts"), 'declare module "@firstmate/contracts" {}\n');
     await git(dir, ["add", "firstmate-env.d.ts"]);
     await git(dir, ["-c", "user.name=t", "-c", "user.email=t@localhost", "commit", "-qm", "older"]);
     await seedPersonalWorkspace({ dir });
     expect(await git(dir, ["ls-files", "--", "firstmate-env.d.ts"])).toBe("");
-    expect(readFileSync(join(dir, "infinitary-env.d.ts"), "utf8")).toContain(
-      'declare module "@infinitary/contracts"',
+    expect(readFileSync(join(dir, "heygm-env.d.ts"), "utf8")).toContain(
+      'declare module "@heygm/contracts"',
     );
-    expect(await git(dir, ["log", "-1", "--format=%s %an"])).toBe(
-      "refresh managed files Infinitary",
-    );
+    expect(await git(dir, ["log", "-1", "--format=%s %an"])).toBe("refresh managed files HeyGM");
     expect(await git(dir, ["status", "--porcelain"])).toBe("");
   });
 
   // The app's start never waits for git to commit a heal (INF-4680's start
   // cuts): it hands the commit to the workspace's queue of git writes.
   it("hands a heal's commit to commitLater with the files already on disk, and commits when it runs", async () => {
-    const dir = join(scratchDir("infinitary-personal-ws-"), "personal");
+    const dir = join(scratchDir("heygm-personal-ws-"), "personal");
     await seedPersonalWorkspace({ dir });
     writeFileSync(join(dir, "firstmate-env.d.ts"), 'declare module "@firstmate/contracts" {}\n');
     await git(dir, ["add", "firstmate-env.d.ts"]);
@@ -77,19 +73,17 @@ describe("seedPersonalWorkspace", () => {
     const handed: Array<() => Promise<void>> = [];
     await seedPersonalWorkspace({ dir, commitLater: (commit) => handed.push(commit) });
     expect(handed).toHaveLength(1);
-    expect(readFileSync(join(dir, "infinitary-env.d.ts"), "utf8")).toContain(
-      'declare module "@infinitary/contracts"',
+    expect(readFileSync(join(dir, "heygm-env.d.ts"), "utf8")).toContain(
+      'declare module "@heygm/contracts"',
     );
     expect(await git(dir, ["log", "-1", "--format=%s"])).toBe("older");
     await handed[0]?.();
-    expect(await git(dir, ["log", "-1", "--format=%s %an"])).toBe(
-      "refresh managed files Infinitary",
-    );
+    expect(await git(dir, ["log", "-1", "--format=%s %an"])).toBe("refresh managed files HeyGM");
     expect(await git(dir, ["status", "--porcelain"])).toBe("");
   });
 
   it("commits a workspace it just created before it returns, even with commitLater", async () => {
-    const dir = join(scratchDir("infinitary-personal-ws-"), "personal");
+    const dir = join(scratchDir("heygm-personal-ws-"), "personal");
     const handed: Array<() => Promise<void>> = [];
     await seedPersonalWorkspace({ dir, commitLater: (commit) => handed.push(commit) });
     expect(handed).toEqual([]);
@@ -97,7 +91,7 @@ describe("seedPersonalWorkspace", () => {
   });
 
   it("adopts a pre-existing plain directory, even one inside another repo, without losing what is in it", async () => {
-    const outer = scratchDir("infinitary-personal-ws-");
+    const outer = scratchDir("heygm-personal-ws-");
     await git(outer, ["init", "-b", "main"]);
     const dir = join(outer, "fleet", "personal");
     mkdirSync(dir, { recursive: true });

@@ -19,7 +19,7 @@ Si el ordenador de trabajo está desconectado cuando el ordenador de casa desact
 
 El navegador se ejecuta en la computadora donde se ejecuta la tarea, y pertenece solo a esa tarea.
 Empieza vacío y sin sesión iniciada en nada, separado de tu propio navegador, así que nunca usa los inicios de sesión, el historial ni las contraseñas guardadas de tu propio navegador.
-Cuando Google Chrome o Microsoft Edge está instalado en esa computadora, el navegador de la tarea se ejecuta en él, separado de la misma forma; si no, usa el de Infinitary.
+Cuando Google Chrome o Microsoft Edge está instalado en esa computadora, el navegador de la tarea se ejecuta en él, separado de la misma forma; si no, usa el de HeyGM.
 Google rechaza el inicio de sesión en un navegador integrado en una app, así que iniciar sesión en Google en el navegador de una tarea necesita Google Chrome en esa computadora; sin él, la línea bajo el campo de dirección lo dice.
 En una computadora que administra tu organización, su administrador puede exigir Chrome o Edge: entonces cada navegador empieza con un perfil nuevo bajo la política de navegador de la organización y, si ninguno se puede usar, el navegador no se abre, y el tripulante y la pestaña Navegador dicen por qué.
 Su ventana sigue minimizada, y las fotos que el tripulante toma de la página nunca la traen a tu pantalla.
@@ -38,7 +38,7 @@ Mientras el tripulante lo maneja, el navegador rechaza una página que pide tu c
 A un sitio que pide una llave de acceso se le dice que no hay ninguna, así que ofrece otra forma, como una contraseña o un código.
 Cuando una página necesita un inicio de sesión, un código o un pago, el tripulante te pregunta ([más abajo](#when-a-page-needs-you)).
 
-El navegador se detiene cuando el tripulante lo cierra, cuando presionas **Detener el navegador**, cuando se cierra su tarea, tras 30 minutos sin uso mientras nadie lo mira, o cuando se cierra Infinitary.
+El navegador se detiene cuando el tripulante lo cierra, cuando presionas **Detener el navegador**, cuando se cierra su tarea, tras 30 minutos sin uso mientras nadie lo mira, o cuando se cierra HeyGM.
 Cada computadora ejecuta a la vez tantos navegadores de tareas como permite su memoria: uno por cada 4 GB, como máximo uno por procesador y nunca más de 16.
 Una computadora de 16 GB ejecuta cuatro y una de 8 GB, dos.
 
@@ -90,7 +90,7 @@ Mientras tienes el control:
 - un sitio web que no responde por https, o un enlace que lleva a http sin cifrar, ofrece **Abrir por http** en la línea bajo el campo de dirección; tu clic abre ese sitio por http hasta que devuelvas el control, el campo dice **No seguro** mientras estás ahí, y el tripulante sigue abriendo sitios web solo por https;
 - una página que pide tu cámara, tu micrófono, tu portapapeles o tus notificaciones te pregunta en una línea sobre la página, con **Permitir una vez** y **Ahora no**, y Devolver el control retira lo que permitiste;
 - un inicio de sesión que intenta llegar a una app de esa computadora, como un autenticador, te pregunta en la misma línea, con **Permitir una vez** y **Ahora no**: si la app escucha en un puerto, vuelve a iniciar sesión después de permitirlo, y si es el enlace propio de un autenticador, como el de Okta Verify o el de Microsoft Authenticator, Permitir una vez abre la app en esa computadora, donde puede pedirte que confirmes; un enlace que ejecuta un comando, busca en la computadora o abre una carpeta compartida de red, y cualquier enlace de app en una computadora que ejecuta trabajo para otra, solo recibe una línea que dice que la página intentó abrir otra app; Devolver el control retira el puerto que permitiste;
-- una página que pide un archivo abre para ti el selector de archivos de Infinitary.
+- una página que pide un archivo abre para ti el selector de archivos de HeyGM.
   Si la página está en la computadora de tu primer oficial, elige el archivo en la computadora que estás usando.
 
 Después de que se lo devuelves, el tripulante vuelve a mirar la página.
@@ -199,7 +199,7 @@ Su botón nombra tu parte, como «Abrir el navegador y pagar», al lado de otro 
 
 Un archivo que descarga una página, incluido uno que descargas mientras tienes el control, se guarda con las pruebas de la tarea, y la Actividad de la tarea anota cada uno.
 Si un archivo así contiene una clave, como una que acabas de crear mientras tenías el control, el tripulante recibe una copia con la clave oculta y pone el archivo completo en una tarjeta para que lo guardes.
-Esto abarca los archivos de texto, como una tabla de claves o un archivo de configuración, y los archivos que solo contienen claves; Infinitary no mira dentro de un PDF, un archivo comprimido o una imagen.
+Esto abarca los archivos de texto, como una tabla de claves o un archivo de configuración, y los archivos que solo contienen claves; HeyGM no mira dentro de un PDF, un archivo comprimido o una imagen.
 Cuando una página pide un archivo, el tripulante solo puede darle un archivo de la copia de trabajo de la tarea.
 Un archivo que no tiene te toca darlo a ti: te pregunta en una tarjeta que te entrega el navegador.
 
@@ -208,5 +208,5 @@ Un archivo que no tiene te toca darlo a ti: te pregunta en una tarjeta que te en
 Una tarea que se ejecuta en otra de tus computadoras tiene su navegador ahí.
 Lo miras y tomas el control desde cualquier ventana, como harías con un navegador en la computadora que estás usando.
 Esa computadora conserva sus propios sitios con sesión iniciada, y la lista de [sitios privados](#private-sites) también se aplica ahí.
-Una página ahí que pide un archivo mientras tienes el control espera al tripulante, ya que el selector de archivos de Infinitary no puede alcanzar esa computadora.
+Una página ahí que pide un archivo mientras tienes el control espera al tripulante, ya que el selector de archivos de HeyGM no puede alcanzar esa computadora.
 Consulta [Tus otras computadoras](/es/your-other-computers/).

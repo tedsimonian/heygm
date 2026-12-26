@@ -821,7 +821,7 @@ describe("the merge of a change that joins a batch", () => {
           taskId: TASK,
           head: HEAD,
           on: batchHead,
-          branch: "infinitary-batch/5d6e7f80",
+          branch: "heygm-batch/5d6e7f80",
           members: [{ taskId: "aa11bb22", head: "1".repeat(40) }],
           at: 1,
           merged: true,
@@ -1113,7 +1113,7 @@ describe("the merge of a change that joins a batch", () => {
     const reason = LEFT_OUT_WORDS.ahead("fix(parser): read dates with a time zone");
     const record = at.batches.record(REPO);
     const on = "9".repeat(40);
-    const branch = "infinitary-batch/5d1e";
+    const branch = "heygm-batch/5d1e";
     at.repos.recordBatch(REPO, {
       ...record,
       open: {
@@ -1388,7 +1388,7 @@ describe("the merge of a change that joins a batch", () => {
       // own version went in under, and by no other version's.
       expect(at.presentations.batchSubject(TASK, BRANCH, REPAIRED)).toBe(STORY.title);
       expect(at.presentations.batchSubject(TASK, BRANCH, HEAD)).toBeUndefined();
-      expect(region).not.toContain("infinitary-story");
+      expect(region).not.toContain("heygm-story");
       expect(region).toMatch(/Dates with a time zone are read as written/);
 
       // Any other change of the project still holds its story out of the batch.

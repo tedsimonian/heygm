@@ -15,7 +15,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 /** INF-2394 measure 4: moved fixtures must still satisfy the product's real readers. */
 describe("owned journey fixture data", () => {
   it("keeps the account matrix, disabled rows, pins and provider credentials readable", () => {
-    const userDataDir = scratchDir("infinitary-account-fixture-");
+    const userDataDir = scratchDir("heygm-account-fixture-");
     const accounts = [
       {
         id: "acct_grok_off",
@@ -50,15 +50,15 @@ describe("owned journey fixture data", () => {
       xai: { type: "api_key", key: "disposable-key" },
     });
     expect(statSync(auth).mode & 0o777).toBe(0o600);
-    if (process.env.INFINITARY_FIXTURE_EVIDENCE)
+    if (process.env.HEYGM_FIXTURE_EVIDENCE)
       writeFileSync(
-        join(process.env.INFINITARY_FIXTURE_EVIDENCE, "account-fixture-reading.json"),
+        join(process.env.HEYGM_FIXTURE_EVIDENCE, "account-fixture-reading.json"),
         JSON.stringify(reading, null, 2),
       );
   });
 
   it("feeds the quota fixture consumer both readings without changing their timestamps or model choice", async () => {
-    const dir = join(scratchDir("infinitary-quota-fixture-"), "quota");
+    const dir = join(scratchDir("heygm-quota-fixture-"), "quota");
     const generatedAt = "2026-08-03T00:00:00Z";
     const snapshot = { generatedAt, providers: [] };
     const catalog = {
@@ -76,9 +76,9 @@ describe("owned journey fixture data", () => {
     const reading = await createFixtureRefresh(dir, () => Date.parse(generatedAt))();
     expect(reading.snapshot).toMatchObject(snapshot);
     expect(reading.catalog).toEqual(catalog);
-    if (process.env.INFINITARY_FIXTURE_EVIDENCE)
+    if (process.env.HEYGM_FIXTURE_EVIDENCE)
       writeFileSync(
-        join(process.env.INFINITARY_FIXTURE_EVIDENCE, "quota-fixture-reading.json"),
+        join(process.env.HEYGM_FIXTURE_EVIDENCE, "quota-fixture-reading.json"),
         JSON.stringify(reading, null, 2),
       );
   });
@@ -87,7 +87,7 @@ describe("owned journey fixture data", () => {
   // no catalog, now seed through the owner; the reading is first-launch's empty Claude Mac
   // and needs-reauth's locked store.
   it("seeds a snapshot alone into an existing folder, and refuses a reading the reader would refuse", async () => {
-    const dir = scratchDir("infinitary-quota-fixture-");
+    const dir = scratchDir("heygm-quota-fixture-");
     const generatedAt = "2026-09-10T00:00:00.000Z";
     const snapshot = {
       generatedAt,
@@ -109,7 +109,7 @@ describe("owned journey fixture data", () => {
     expect(reading.snapshot).toEqual({ ...snapshot, fetchedAt: Date.parse(generatedAt) });
     expect(reading.catalog).toEqual({ generatedAt, models: [] });
 
-    const refused = scratchDir("infinitary-quota-fixture-");
+    const refused = scratchDir("heygm-quota-fixture-");
     const unread = { ...snapshot.providers[0], status: "signed_out" };
     // The cast stands for a journey whose reading drifted from the format the reader parses.
     expect(() =>
@@ -119,7 +119,7 @@ describe("owned journey fixture data", () => {
   });
 
   it("places the crew transcript where the shared path owner and session reader expect it", () => {
-    const userDataDir = scratchDir("infinitary-transcript-fixture-");
+    const userDataDir = scratchDir("heygm-transcript-fixture-");
     const entries = [
       { type: "session", version: 3, id: "practice", cwd: "/work/practice" },
       {
@@ -135,15 +135,15 @@ describe("owned journey fixture data", () => {
     const reading = new SessionFollower(file).read();
     expect(reading.entries).toEqual(entries);
     expect(readFileSync(file, "utf8").endsWith("\n")).toBe(true);
-    if (process.env.INFINITARY_FIXTURE_EVIDENCE)
+    if (process.env.HEYGM_FIXTURE_EVIDENCE)
       writeFileSync(
-        join(process.env.INFINITARY_FIXTURE_EVIDENCE, "session-fixture-reading.json"),
+        join(process.env.HEYGM_FIXTURE_EVIDENCE, "session-fixture-reading.json"),
         JSON.stringify(reading, null, 2),
       );
   });
 
   it("keeps personal resources in their real home formats", () => {
-    const home = scratchDir("infinitary-resource-fixture-");
+    const home = scratchDir("heygm-resource-fixture-");
     const marker = "Personal local tone marker: use short sentences.";
     const skillName = "personal-local-rivets";
     personalResourcesHome(marker, skillName)(home);

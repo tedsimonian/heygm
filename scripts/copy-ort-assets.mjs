@@ -51,5 +51,5 @@ export function copyOrtAssets({
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const outDir = copyOrtAssets();
-  console.log(`[infinitary] copied ${FILES.length} onnxruntime-web asset(s) to ${outDir}`);
+  console.log(`[heygm] copied ${FILES.length} onnxruntime-web asset(s) to ${outDir}`);
 }

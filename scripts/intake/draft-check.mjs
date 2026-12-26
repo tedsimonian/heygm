@@ -17,10 +17,10 @@ import { DISPOSITIONS, readMark } from "../triage-mark.mjs";
 export const DEFAULT_PAGE_PATH = fileURLToPath(
   new URL("../../docs/outside-intake.md", import.meta.url),
 );
-export const DEFAULT_REPO = "infinitary-labs/infinitary-apps";
-export const DEFAULT_DOCS_ORIGIN = "https://docs.getinfinitary.com";
+export const DEFAULT_REPO = "tedsimonian/heygm";
+export const DEFAULT_DOCS_ORIGIN = "https://docs.heygm.invalid";
 
-const MARK_COMMENT_RE = /<!--\s*infinitary-triage\b[^>]*-->/g;
+const MARK_COMMENT_RE = /<!--\s*heygm-triage\b[^>]*-->/g;
 const GIT_DESCRIBE_RE = /-\d+-g[0-9a-f]{7,}$/i;
 const RELEASE_TAG_RE = /^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 

@@ -59,7 +59,7 @@ async function project(root: string): Promise<string> {
 }
 
 function setup(options: ConstructorParameters<typeof WorkspaceService>[1] = {}) {
-  const root = realpathSync(scratchDir("infinitary-seeds-"));
+  const root = realpathSync(scratchDir("heygm-seeds-"));
   const paths = appPathsFor(join(root, "data"));
   return { root, paths, workspace: new WorkspaceService(paths, { pool: false, ...options }) };
 }

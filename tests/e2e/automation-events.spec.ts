@@ -45,8 +45,8 @@ test.afterEach(async () => {
 });
 
 test("a rule saved by keys fires once for three items that arrive together", async () => {
-  const userDataDir = scratchDir("infinitary-automation-events-");
-  const standIn = scratchDir("infinitary-stand-in-integration-");
+  const userDataDir = scratchDir("heygm-automation-events-");
+  const standIn = scratchDir("heygm-stand-in-integration-");
   const items = join(standIn, "items.jsonl");
   writeFileSync(items, "");
   const seen: AutomationEventsSeen = { turns: [] };
@@ -54,7 +54,7 @@ test("a rule saved by keys fires once for three items that arrive together", asy
     userDataDir,
     withMockProvider: true,
     scenarios: [automationEvents(seen)],
-    env: { ...SHORT_TICK, INFINITARY_STAND_IN_INTEGRATION: standIn },
+    env: { ...SHORT_TICK, HEYGM_STAND_IN_INTEGRATION: standIn },
   });
   const { app, page } = launched;
 
@@ -84,7 +84,7 @@ test("a rule saved by keys fires once for three items that arrive together", asy
   await expect(sheet.locator("[data-automation-review]")).toContainText(listening);
   await pressKey(turnOn, "Enter");
 
-  const rules = () => page.evaluate(async () => (await window.infinitary.automation.list()).rules);
+  const rules = () => page.evaluate(async () => (await window.heygm.automation.list()).rules);
   await expect
     .poll(async () => (await rules()).map((rule) => [rule.state, rule.when]))
     .toEqual([["enabled", listening]]);
@@ -159,8 +159,8 @@ test("a rule saved by keys fires once for three items that arrive together", asy
  * - Shared resources: none; its own userData, HOME and items folder.
  */
 test("a watch saved by keys wakes the first mate once when its answer changes", async () => {
-  const userDataDir = scratchDir("infinitary-automation-watch-");
-  const standIn = scratchDir("infinitary-stand-in-integration-");
+  const userDataDir = scratchDir("heygm-automation-watch-");
+  const standIn = scratchDir("heygm-stand-in-integration-");
   const items = join(standIn, "items.jsonl");
   writeFileSync(
     items,
@@ -173,7 +173,7 @@ test("a watch saved by keys wakes the first mate once when its answer changes", 
     userDataDir,
     withMockProvider: true,
     scenarios: [automationEvents(seen)],
-    env: { ...SHORT_TICK, INFINITARY_STAND_IN_INTEGRATION: standIn },
+    env: { ...SHORT_TICK, HEYGM_STAND_IN_INTEGRATION: standIn },
   });
   const { app, page } = launched;
 
@@ -211,7 +211,7 @@ test("a watch saved by keys wakes the first mate once when its answer changes", 
   await expect(sheet.locator("[data-automation-review]")).toContainText(STAND_IN_COUNT.name);
   await pressKey(turnOn, "Enter");
 
-  const rules = () => page.evaluate(async () => (await window.infinitary.automation.list()).rules);
+  const rules = () => page.evaluate(async () => (await window.heygm.automation.list()).rules);
   await expect
     .poll(async () => (await rules()).map((rule) => [rule.state, rule.when]))
     .toEqual([["enabled", watching]]);

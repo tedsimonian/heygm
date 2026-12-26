@@ -1,18 +1,18 @@
 // INF-80: the captain's existing square asset, flat, opaque and 1024px for iOS.
-// Run with HOME=CFFIXED_USER_HOME=INFINITARY_ICON_HOME set to a scratch folder.
+// Run with HOME=CFFIXED_USER_HOME=HEYGM_ICON_HOME set to a scratch folder.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { crc32, deflateSync } from "node:zlib";
 import { app, BrowserWindow } from "electron";
 
-const home = process.env.INFINITARY_ICON_HOME;
+const home = process.env.HEYGM_ICON_HOME;
 if (!home || process.env.HOME !== home || process.env.CFFIXED_USER_HOME !== home) {
   throw new Error("Render the phone icon under a scratch HOME and CFFIXED_USER_HOME.");
 }
 app.setPath("userData", join(home, "icon-renderer"));
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const output = join(root, "ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png");
+const output = join(root, "ios/HeyGM/HeyGMApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png");
 
 // An opaque RGB PNG, not an RGBA PNG whose alpha happens to be 255: Apple
 // refuses an alpha channel on the store icon. NativeImage's bitmap is BGRA.
@@ -40,13 +40,13 @@ function rgbPng(image) {
 }
 
 app.whenReady().then(async () => {
-  const svg = readFileSync(join(root, ".claude/skills/infinitary-design/assets/app-icon.svg"), "utf8");
+  const svg = readFileSync(join(root, ".claude/skills/heygm-design/assets/app-icon.svg"), "utf8");
   const window = new BrowserWindow({ show: false, width: 1024, height: 1024, webPreferences: { offscreen: true } });
   await window.loadURL(`data:text/html;base64,${Buffer.from(`<html><body style="margin:0;overflow:hidden">${svg}</body></html>`).toString("base64")}`);
   await window.webContents.executeJavaScript("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))");
   const image = (await window.webContents.capturePage({ x: 0, y: 0, width: 1024, height: 1024 })).resize({ width: 1024, height: 1024 });
   mkdirSync(dirname(output), { recursive: true });
   writeFileSync(output, rgbPng(image));
-  console.log("Rendered the existing Infinitary square asset as an opaque 1024px phone icon.");
+  console.log("Rendered the existing HeyGM square asset as an opaque 1024px phone icon.");
   app.exit(0);
 }).catch((error) => { console.error(error); app.exit(1); });

@@ -35,7 +35,7 @@ const earlier: Record<string, TaskView> = {
 const read = vi.fn(async (_read: string, args: { keys: string[] }) =>
   args.keys.flatMap((key) => earlier[key] ?? []),
 );
-vi.stubGlobal("window", { infinitary: { plugins: { read } } });
+vi.stubGlobal("window", { heygm: { plugins: { read } } });
 
 const { linkedKeys, taskKeyGesture, taskKeyIndex } = await import("./taskLinks");
 const { taskPeek } = await import("../plugins/point/taskPeek");
@@ -123,7 +123,7 @@ describe("a gesture on a part of a key in a card body", () => {
   const ledger = {
     id: "t-ledger",
     key: "INF-9854",
-    projectId: "p-infinitary",
+    projectId: "p-heygm",
     waitingCardId: null,
   } as unknown as TaskView;
   const links = {
@@ -150,7 +150,7 @@ describe("a gesture on a part of a key in a card body", () => {
     taskKeyGesture({ gesture: "rest", key: "INF-9854", part: "project", box }, context);
     expect(taskPeek.get()).toEqual({
       taskId: null,
-      projectId: "p-infinitary",
+      projectId: "p-heygm",
       frame,
       key: inWindow,
       card,

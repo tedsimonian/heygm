@@ -6,8 +6,8 @@ import { commentOnly } from "../scripts/source-comments.ts";
 // reaching no part. Every excerpt is the project's own code; the comment-only pairs are main's commit e51047cff78, which
 // requested six phone Mac jobs and 22 Android jobs before this fix.
 
-const SWIFT = "ios/Infinitary/InfinitaryApp/CardWebView.swift";
-const KOTLIN = "android/kit/src/main/kotlin/com/getinfinitary/kit/PhoneCardReads.kt";
+const SWIFT = "ios/HeyGM/HeyGMApp/CardWebView.swift";
+const KOTLIN = "android/kit/src/main/kotlin/com/heygm/kit/PhoneCardReads.kt";
 
 const liveReadsBefore = String.raw`        granted = Self.liveReads(card, part: part)
     }
@@ -75,18 +75,18 @@ describe("commentOnly", () => {
   });
 
   it("reads `//` inside a Swift string as the string's, so an edit after it on the line is code", () => {
-    // ios/Infinitary/InfinitaryApp/CardMediaView.swift
-    const line = `        let asset = AVURLAsset(url: URL(string: "infinitary-recording://local/clip.mp4")!, options: [\n`;
+    // ios/HeyGM/HeyGMApp/CardMediaView.swift
+    const line = `        let asset = AVURLAsset(url: URL(string: "heygm-recording://local/clip.mp4")!, options: [\n`;
     expect(
       commentOnly(
-        "ios/Infinitary/InfinitaryApp/CardMediaView.swift",
+        "ios/HeyGM/HeyGMApp/CardMediaView.swift",
         line,
         line.replace("options:", "settings:"),
       ),
     ).toBe(false);
     expect(
       commentOnly(
-        "ios/Infinitary/InfinitaryApp/CardMediaView.swift",
+        "ios/HeyGM/HeyGMApp/CardMediaView.swift",
         line,
         line.replace("local/clip", "local/clip2"),
       ),
@@ -94,8 +94,8 @@ describe("commentOnly", () => {
   });
 
   it("reads a Swift interpolation's own strings, so an escaped quote in one leaves a comment edit beside it a comment", () => {
-    // ios/Infinitary/InfinitaryApp/CardMediaView.swift
-    const path = "ios/Infinitary/InfinitaryApp/CardMediaView.swift";
+    // ios/HeyGM/HeyGMApp/CardMediaView.swift
+    const path = "ios/HeyGM/HeyGMApp/CardMediaView.swift";
     const line = String.raw`        let element = "<img alt=\"Card picture\" src=\"\(escaped)\"\(zoom?.drawing == true ? " class=\"drawing\"" : "")>" // the picture
         return element
 `;
@@ -111,9 +111,9 @@ describe("commentOnly", () => {
   });
 
   it("reads a Kotlin character literal holding a quote, so an edit after it is code", () => {
-    // android/kit/src/main/kotlin/com/getinfinitary/kit/PhoneWords.kt
+    // android/kit/src/main/kotlin/com/heygm/kit/PhoneWords.kt
     const line = `        val end = body.indexOf('"', start).takeIf { it >= 0 } ?: return text // the closing quote\n`;
-    const path = "android/kit/src/main/kotlin/com/getinfinitary/kit/PhoneWords.kt";
+    const path = "android/kit/src/main/kotlin/com/heygm/kit/PhoneWords.kt";
     expect(commentOnly(path, line, line.replace("?: return text", "?: return body"))).toBe(false);
     expect(
       commentOnly(path, line, line.replace("the closing quote", "the quote that closes it")),
@@ -121,8 +121,8 @@ describe("commentOnly", () => {
   });
 
   it("reads `//` after a Kotlin template as the string's, so an edit after it is code", () => {
-    // android/kit/src/main/kotlin/com/getinfinitary/kit/JoinLink.kt
-    const path = "android/kit/src/main/kotlin/com/getinfinitary/kit/JoinLink.kt";
+    // android/kit/src/main/kotlin/com/heygm/kit/JoinLink.kt
+    const path = "android/kit/src/main/kotlin/com/heygm/kit/JoinLink.kt";
     const line = `            return "\${if (websocket) "wss" else "https"}://$address$path"\n`;
     expect(commentOnly(path, line, line.replace("$path", "$route"))).toBe(false);
   });
@@ -133,14 +133,10 @@ describe("commentOnly", () => {
     expect(commentOnly(SWIFT, `${liveReadsBefore}/* open`, `${liveReadsAfter}/* open`)).toBe(false);
     const manifest = "// swift-tools-version:5.9\nimport PackageDescription\n";
     expect(
-      commentOnly(
-        "ios/Infinitary/InfinitaryKit/Package.swift",
-        manifest,
-        manifest.replace("5.9", "6.0"),
-      ),
+      commentOnly("ios/HeyGM/HeyGMKit/Package.swift", manifest, manifest.replace("5.9", "6.0")),
     ).toBe(false);
-    expect(
-      commentOnly("ios/Infinitary/InfinitaryApp/Info.plist", "<!-- a -->\n", "<!-- b -->\n"),
-    ).toBe(false);
+    expect(commentOnly("ios/HeyGM/HeyGMApp/Info.plist", "<!-- a -->\n", "<!-- b -->\n")).toBe(
+      false,
+    );
   });
 });

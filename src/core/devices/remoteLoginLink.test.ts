@@ -24,7 +24,7 @@ import { PhoneDoor } from "./phoneDoor";
  * INF-1827's accepted plan, "Join by its address" at first launch, with the
  * captain's answers (the desktop's own SSH, a port on the row, the password
  * once): this computer signs in to the other over the person's own SSH and
- * runs the one fixed command there, which asks the Infinitary open there
+ * runs the one fixed command there, which asks the HeyGM open there
  * for a computer link at its door. The other computer is a real door over
  * real pairing in its own data folder, which each SSH session there is
  * handed as that account's own settings would.
@@ -37,9 +37,9 @@ vi.setConfig({ testTimeout: 15_000 });
 afterEach(closeEach);
 
 describe.runIf(SSH_SERVER_AVAILABLE)("asking a computer for a link by its address", () => {
-  /** The other computer's open Infinitary: its pairing and its door, in a data folder of its own. */
+  /** The other computer's open HeyGM: its pairing and its door, in a data folder of its own. */
   async function farHome() {
-    const data = join(scratchDir("infinitary-far-home-"), "data");
+    const data = join(scratchDir("heygm-far-home-"), "data");
     const pairing = new DevicePairing({ dir: join(data, "devices"), interfaces: () => ({}) });
     pairings.push(pairing);
     const door = await PhoneDoor.open({
@@ -55,7 +55,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("asking a computer for a link by its addres
     const sshd = await server();
     const far = await farHome();
     const at = await home({
-      ssh: sshd.ssh({ remote: { INFINITARY_USER_DATA_DIR: far.data } }),
+      ssh: sshd.ssh({ remote: { HEYGM_USER_DATA_DIR: far.data } }),
       bundle: null,
     });
     const asked = await at.remote.linkAt(sshd.address);
@@ -78,7 +78,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("asking a computer for a link by its addres
     const far = await farHome();
     // The person's own SSH settings name no port that answers: only the typed one does.
     const at = await home({
-      ssh: sshd.ssh({ port: 1, remote: { INFINITARY_USER_DATA_DIR: far.data } }),
+      ssh: sshd.ssh({ port: 1, remote: { HEYGM_USER_DATA_DIR: far.data } }),
       bundle: null,
     });
     const address = addressAtPort(sshd.address, String(sshd.port));
@@ -108,11 +108,11 @@ describe.runIf(SSH_SERVER_AVAILABLE)("asking a computer for a link by its addres
     expect(await at.remote.linkAt(address)).toEqual({ refused: "unreachable" });
   });
 
-  it("says Infinitary is not open there, and refuses a link this computer made for itself", async () => {
+  it("says HeyGM is not open there, and refuses a link this computer made for itself", async () => {
     const sshd = await server();
-    const empty = join(scratchDir("infinitary-far-home-"), "data");
+    const empty = join(scratchDir("heygm-far-home-"), "data");
     const closed = await home({
-      ssh: sshd.ssh({ remote: { INFINITARY_USER_DATA_DIR: empty, HOME: dirname(empty) } }),
+      ssh: sshd.ssh({ remote: { HEYGM_USER_DATA_DIR: empty, HOME: dirname(empty) } }),
       bundle: null,
     });
     const asked = await closed.remote.linkAt(sshd.address);
@@ -122,9 +122,9 @@ describe.runIf(SSH_SERVER_AVAILABLE)("asking a computer for a link by its addres
     });
 
     // Over SSH to its own account, the door that answers is this computer's own.
-    const own = join(scratchDir("infinitary-own-home-"), "data");
+    const own = join(scratchDir("heygm-own-home-"), "data");
     const self = await home({
-      ssh: sshd.ssh({ remote: { INFINITARY_USER_DATA_DIR: own } }),
+      ssh: sshd.ssh({ remote: { HEYGM_USER_DATA_DIR: own } }),
       bundle: null,
       dir: join(own, "devices"),
     });
@@ -142,18 +142,18 @@ describe.runIf(SSH_SERVER_AVAILABLE)("asking a computer for a link by its addres
     });
   });
 
-  it("asks that account's password once when it refuses the key, lets Infinitary's own key in, and keeps none of it", async () => {
+  it("asks that account's password once when it refuses the key, lets HeyGM's own key in, and keeps none of it", async () => {
     const INVENTED = "invented-pw-77aa";
     const them = otherUser();
     const sshd = await startSshServer({ passwords: true, home: them.home });
     servers.push(sshd);
     const far = await farHome();
-    const root = scratchDir("infinitary-remote-home-");
+    const root = scratchDir("heygm-remote-home-");
     const at = await home({
       ssh: sshd.ssh({
         key: "refused",
         password: INVENTED,
-        remote: { ...them.env, INFINITARY_USER_DATA_DIR: far.data },
+        remote: { ...them.env, HEYGM_USER_DATA_DIR: far.data },
       }),
       bundle: null,
       dir: join(root, "Application Support", "devices"),

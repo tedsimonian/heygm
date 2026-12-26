@@ -1,6 +1,6 @@
 ---
 title: Projets
-description: Comment ajouter un projet à Infinitary, y réunir plusieurs dépôts, lui donner des étiquettes, concentrer la fenêtre sur un seul projet, choisir comment ses changements sont fusionnés et le retirer.
+description: Comment ajouter un projet à HeyGM, y réunir plusieurs dépôts, lui donner des étiquettes, concentrer la fenêtre sur un seul projet, choisir comment ses changements sont fusionnés et le retirer.
 ---
 
 Un projet est ce sur quoi travaille votre équipage : un dépôt, ou plusieurs qui vont ensemble, comme une app et son service.
@@ -23,15 +23,14 @@ Vous pouvez ajouter un projet de deux façons.
 
 1. **Dossier sur cet ordinateur** ajoute un dossier que vous avez déjà sur l’ordinateur où vit votre second.
    Sur un ordinateur qui contrôle votre second, l’option nomme l’ordinateur de votre second, comme **Dossier sur Mac mini**, et prend le chemin du dossier là-bas.
-   Si le dossier n’utilise pas encore git, Infinitary y initialise git avec un premier commit vide.
-   Pour chaque autre ordinateur qui exécute le travail de votre second, la ligne a aussi un bouton comme **Dossier sur Studio Mac** : tapez le chemin du dossier là-bas, et Infinitary copie le dossier dans votre dossier de projets avec chaque branche, chaque tag et chaque modification pas encore commitée.
+   Si le dossier n’utilise pas encore git, HeyGM y initialise git avec un premier commit vide.
+   Pour chaque autre ordinateur qui exécute le travail de votre second, la ligne a aussi un bouton comme **Dossier sur Studio Mac** : tapez le chemin du dossier là-bas, et HeyGM copie le dossier dans votre dossier de projets avec chaque branche, chaque tag et chaque modification pas encore commitée.
    Les fichiers que git ignore, comme `.env`, restent sur place, et le dossier sur cet ordinateur reste tel quel et ne reçoit rien du travail de votre équipage ; dans une fenêtre sur cet ordinateur, **Dossier sur cet ordinateur** fait la même copie depuis son sélecteur de dossiers.
    Pour un dossier qui n’utilise pas git, ses fichiers forment le premier commit de la copie, et seuls les fichiers que nomme son `.gitignore` restent sur place.
 2. **Dépôt GitHub**, **Dépôt GitLab** ou **Dépôt Bitbucket** clone un projet depuis l’endroit où il est hébergé.
    Choisissez-le dans **Vos dépôts GitHub**, utilisez **Trouver un dépôt** pour chercher, ou collez son lien.
    Avec beaucoup de dépôts, certains peuvent ne pas avoir été vérifiés, et la liste le signale ; collez un lien pour en ajouter un qui manque.
 3. **Nouveau projet** démarre un projet vide avec le nom que vous tapez.
-4. **Migrer une configuration kunchenguid/firstmate** ouvre le sélecteur de dossier sur l’ordinateur de votre second et prépare la demande de migration avec le chemin de ce dossier dans la zone de message sans l’envoyer (ou prépare seulement le texte depuis un autre ordinateur) ; voir [Migrer depuis kunchenguid/firstmate](/fr/from-firstmate/).
 
 Un projet cloné ou nouveau va dans votre dossier de projets.
 La ligne **Les nouveaux projets vont dans** affiche ce dossier, et **Choisir un dossier** le change.
@@ -39,7 +38,7 @@ Les projets déjà ajoutés ne bougent jamais quand vous le changez.
 
 **Clé des tâches** est facultative.
 Tapez jusqu’à quatre lettres ou chiffres, et les tâches du prochain projet sont numérotées avec.
-Laissez-la vide, et Infinitary fabrique une clé à partir du nom du projet.
+Laissez-la vide, et HeyGM fabrique une clé à partir du nom du projet.
 
 Pour un projet chez un autre hébergeur, demandez à votre second.
 
@@ -47,7 +46,7 @@ Si des comptes sont limités à certains projets, **Ajouter un projet** les affi
 
 ## Votre connexion GitHub, GitLab ou Bitbucket {#your-github-gitlab-or-bitbucket-sign-in}
 
-Pour cloner un projet et proposer ses changements, Infinitary utilise votre connexion à GitHub, GitLab ou Bitbucket.
+Pour cloner un projet et proposer ses changements, HeyGM utilise votre connexion à GitHub, GitLab ou Bitbucket.
 
 Si vous n’êtes pas connecté quand vous appuyez sur **Dépôt GitHub**, **Dépôt GitLab** ou **Dépôt Bitbucket**, la ligne affiche **Se connecter à GitHub**, **Se connecter à GitLab** ou **Se connecter à Bitbucket** au lieu de vos projets.
 Ce bouton ouvre **Réglages → Intégrations**, où se trouvent vos connexions ; voir [Intégrations](/fr/integrations/).
@@ -126,13 +125,13 @@ Un projet peut suivre son dossier vers un nouvel emplacement sur l’ordinateur 
 3. Appuyez sur **Enregistrer les détails**.
 
 Ses tâches ouvertes le suivent, avec leurs commits et leurs modifications pas encore validées, et un équipier en plein travail continue.
-Indiquez le dossier déplacé, pas une autre copie du projet : si le dossier ne contient pas le travail d’une tâche commencée, Infinitary nomme cette tâche et ne change rien.
+Indiquez le dossier déplacé, pas une autre copie du projet : si le dossier ne contient pas le travail d’une tâche commencée, HeyGM nomme cette tâche et ne change rien.
 
 ## Étiquettes {#tags}
 
 Chaque projet garde sa propre liste d’étiquettes, comme bogue, fonctionnalité ou idée.
 Une étiquette a un nom et une description qui dit quelles tâches y entrent.
-Les étiquettes vous aident à retrouver et à grouper des tâches, et rien d’autre dans Infinitary n’en tient compte.
+Les étiquettes vous aident à retrouver et à grouper des tâches, et rien d’autre dans HeyGM n’en tient compte.
 
 La page d’un projet liste ses étiquettes sous **Étiquettes**, chacune avec le nombre de tâches qui la portent.
 
@@ -177,7 +176,7 @@ Fermez le résumé et la lumière revient.
 Chaque clé de tâche dans l’en-tête d’une carte, son texte, son titre et son fil, la page d’une tâche, le panneau Activité et les Réglages a une partie projet, comme `WEB` dans `WEB-12` : pointez-la pour voir les nombres et les dépôts de ce projet.
 
 Appuyez sur le **×** à côté de la pastille (**Afficher tous les projets**), ou choisissez **Tous les projets** dans la rangée, pour tout revoir.
-Infinitary se souvient de votre focus quand vous le redémarrez.
+HeyGM se souvient de votre focus quand vous le redémarrez.
 
 Sur votre iPhone ou iPad, touchez **Filtre** à droite de la barre du haut pour concentrer le téléphone sur un projet.
 Le téléphone garde son propre focus pour chaque ordinateur, à part de celui de votre ordinateur.
@@ -207,12 +206,12 @@ Un projet qui n’existe que sur l’ordinateur où vit votre second ne propose 
 
 Quand un changement est prêt, son équipier vous apporte une carte de fusion.
 Le bouton de la carte dit ce qu’il fait, comme **Fusionner la demande de tirage**, **Fusionner la branche** ou **Fusionner dans le prochain lot**.
-Si les vérifications sont encore en cours, le bouton indique **Fusionner une fois les vérifications réussies**, et Infinitary fusionne dès qu’elles réussissent.
+Si les vérifications sont encore en cours, le bouton indique **Fusionner une fois les vérifications réussies**, et HeyGM fusionne dès qu’elles réussissent.
 
 Sur un projet en demandes de tirage groupées, le panneau **Lots** vous laisse gérer ses lots à la main, et votre second fait de même quand vous le lui demandez.
 **Démarrer maintenant** lance le lot en attente avant la fin de l’attente entre les lots.
 **Mettre en pause** retient les nouveaux lots, même au-delà de cette attente et après un redémarrage, jusqu’à ce que vous appuyiez sur **Reprendre**.
-Ces boutons fonctionnent de la même façon dans la fenêtre d’Infinitary sur un autre ordinateur qui contrôle votre second.
+Ces boutons fonctionnent de la même façon dans la fenêtre d’HeyGM sur un autre ordinateur qui contrôle votre second.
 **Arrêter** ferme le lot en cours de vérification après vous l’avoir demandé : ses modifications reviennent en tête de file, gardent leur approbation et attendent en pause jusqu’à ce que vous les lanciez.
 Ses vérifications encore en cours là où se trouve le projet sont annulées, sauf sur Bitbucket Data Center, dont les vérifications sont lancées par un autre service.
 **Réessayer** apparaît en premier sur un lot retenu lorsqu’un réglage bloque la fusion, qu’aucune réparation n’y travaille ou que rien ne le fait avancer (sa réparation s’est arrêtée, aucune vérification ne tourne et aucune correction n’est en route) ; il recombine le lot et relance toutes les vérifications.
@@ -220,7 +219,7 @@ Quand rien ne fait avancer un lot retenu, votre second l’apprend une fois et l
 Un lot attend les vérifications que lance sa propre demande de tirage, même quand la branche de chacune de ses modifications n’en a lancé aucune.
 Quand un lot attend deux heures sans qu’aucune vérification ne commence, votre second l’apprend une fois et propose une issue, comme désactiver **Exiger les vérifications des demandes de tirage** pour un projet dont les demandes de tirage ne lancent aucune vérification.
 Une fois les vérifications d’un lot réussies, le panneau **Lots** indique **fusion** au lieu de **vérification**.
-Si la fusion échoue là où se trouve le projet, par exemple pendant une panne de ce côté, Infinitary réessaie à chaque passage, et les détails du lot indiquent combien d’essais ont échoué et la dernière réponse reçue.
+Si la fusion échoue là où se trouve le projet, par exemple pendant une panne de ce côté, HeyGM réessaie à chaque passage, et les détails du lot indiquent combien d’essais ont échoué et la dernière réponse reçue.
 Quand un lot dont les vérifications ont réussi n’est toujours pas fusionné une demi-heure plus tard, votre second l’apprend une fois et vous indique l’issue qui convient, comme attendre, arrêter le lot et le relancer, ou le fusionner vous-même là où se trouve le projet.
 Pendant qu’une réparation travaille ou qu’un correctif attend votre approbation, le panneau **Lots** affiche seulement l’état (avec **Examiner le correctif** ou **Ouvrir sa carte** quand une carte vous attend), et les actions manuelles restent dans **Réglages → Projets** sous **Intervenir vous-même**.
 Le panneau dit ce qui se passe, comme **en réparation depuis 14 min** ou **vous attend depuis 14 min**, qui a la prochaine étape et la dernière ligne du compte rendu de la réparation, et n’affiche sa barre de vérifications que pendant que des vérifications tournent.
@@ -263,14 +262,14 @@ La description d’une demande de tirage contient l’histoire du changement, sa
 Sur GitHub, un changement **Minutieux** la termine par une fiche de revue, masquée sur la page, seulement quand les vérifications du projet en lisent une.
 
 **Signaler l’aide de l’IA** est activé pour un projet dont les changements passent par des demandes de tirage.
-Quand un équipier relit la demande de tirage d’une autre personne, le commentaire qu’il publie commence par une ligne qui dit qu’un équipier d’Infinitary l’a écrit.
+Quand un équipier relit la demande de tirage d’une autre personne, le commentaire qu’il publie commence par une ligne qui dit qu’un équipier d’HeyGM l’a écrit.
 Modifiez la ligne et appuyez sur **Enregistrer**, ou désactivez l’interrupteur pour ne pas l’ajouter.
 
 ## Réglages depuis les fichiers d’un projet {#settings-from-a-projects-files}
 
-Un dépôt peut définir son propre **Périmètre**, son **Soin**, **Exiger les vérifications des demandes de tirage** et sa **Branche de travail** dans `.infinitary/settings.json` sur sa branche par défaut, pour que tous ceux qui y travaillent les partagent.
+Un dépôt peut définir son propre **Périmètre**, son **Soin**, **Exiger les vérifications des demandes de tirage** et sa **Branche de travail** dans `.heygm/settings.json` sur sa branche par défaut, pour que tous ceux qui y travaillent les partagent.
 Un réglage que le fichier nomme apparaît sur la page du projet avec le fichier et la version dont il vient, et ne change que dans le fichier.
-Une modification qu’Infinitary n’a pas fusionnée attend **Appliquer** sur la page du projet.
+Une modification qu’HeyGM n’a pas fusionnée attend **Appliquer** sur la page du projet.
 Voir [Fichiers du projet](/fr/project-files/) pour chaque réglage, un exemple et ce qui reste dans les Réglages.
 
 ## Les comptes d’un projet {#the-accounts-a-project-uses}
@@ -287,8 +286,8 @@ Si aucun compte ne peut faire tourner le projet, son travail attend qu’un comp
 
 Retirer un projet l’enlève de la liste.
 Son dossier et ses tâches terminées restent.
-Si vous l’ajoutez de nouveau, Infinitary utilise le dossier qu’il a laissé dans votre dossier de projets au lieu de cloner une deuxième copie, et le projet repart avec les réglages par défaut.
-Si le projet a encore des tâches, Infinitary les nomme, et vous les terminez ou les écartez d’abord.
+Si vous l’ajoutez de nouveau, HeyGM utilise le dossier qu’il a laissé dans votre dossier de projets au lieu de cloner une deuxième copie, et le projet repart avec les réglages par défaut.
+Si le projet a encore des tâches, HeyGM les nomme, et vous les terminez ou les écartez d’abord.
 
 Dans un projet à plusieurs dépôts, **Retirer** enlève le dépôt dont l’onglet est choisi, et le projet garde les autres.
 

@@ -3,7 +3,7 @@ import { settingFrom } from "@shared/envSettings";
 // is the one home). It carries only the events `src/shared/diagnostics.ts`
 // declares - each with its declared enum/boolean/number fields, the app
 // version and the anonymous install ID - to the self-hosted Umami instance
-// Infinitary Labs, Inc. operates. The body is built in one place
+// HeyGM contributors operates. The body is built in one place
 // (`buildDiagnosticBody`), and the client re-checks every body against the
 // same allowlist before it posts (`diagnosticBodyViolation`), so nothing
 // outside the policy can leave even through a caller that builds its own.
@@ -21,7 +21,7 @@ import {
   isPhoneDiagnosticEvent,
 } from "@shared/diagnostics";
 
-const HARDCODED_FALLBACK_HOST = "https://diagnostics.getinfinitary.com";
+const HARDCODED_FALLBACK_HOST = "https://diagnostics.heygm.invalid";
 const UMAMI_PATH = "/api/send";
 const DEFAULT_HOSTNAME = "app";
 const DEFAULT_TITLE = "Firstmate 3000";
@@ -32,8 +32,8 @@ const DEFAULT_APP = "firstmate-3000";
  */
 export const PHONE_DIAGNOSTIC_NAMES = {
   hostname: "ios",
-  title: "Infinitary",
-  app: "infinitary-ios",
+  title: "HeyGM",
+  app: "heygm-ios",
 } as const;
 const DEFAULT_REQUEST_TIMEOUT_MS = 10_000;
 
@@ -108,11 +108,11 @@ export function resolveTelemetryConfig(
 // environment at run time instead, and a release build has no destination.
 // In source/dev/test they read as undefined and the build has no destination.
 export function getBuildTimeUmamiHost(): string {
-  return process.env.INFINITARY_BUILD_UMAMI_HOST || "";
+  return process.env.HEYGM_BUILD_UMAMI_HOST || "";
 }
 
 export function getBuildTimeUmamiWebsiteID(): string {
-  return process.env.INFINITARY_BUILD_UMAMI_WEBSITE_ID || "";
+  return process.env.HEYGM_BUILD_UMAMI_WEBSITE_ID || "";
 }
 
 export function createTelemetryClient(config: TelemetryClientConfig): TelemetryClient {

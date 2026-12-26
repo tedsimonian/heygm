@@ -86,7 +86,7 @@ describe("the credit on a batch's commit", () => {
       { "src/deps.ts": "// deps\n" },
     );
     // A crew commit under the app's own name, and the default branch merged in by a person.
-    commitAs(at, { name: "Infinitary", email: "infinitary@localhost" }, "chore: crew note", {
+    commitAs(at, { name: "HeyGM", email: "heygm@localhost" }, "chore: crew note", {
       "src/note.ts": "// note\n",
     });
     run(at.work, "checkout", "--quiet", "main");
@@ -139,7 +139,7 @@ describe("the credit on a batch's commit", () => {
   it("keeps the head's author and credits nobody when no commit has anyone to credit", async () => {
     const at = host();
     run(at.work, "checkout", "--quiet", "-B", "fm/task-parser", "origin/main");
-    commitAs(at, { name: "Infinitary", email: "infinitary@localhost" }, "fix: crew", {
+    commitAs(at, { name: "HeyGM", email: "heygm@localhost" }, "fix: crew", {
       "src/parser.ts": "// crew\n",
     });
     commitAs(at, { name: "Sam", email: "sam@Studio-iMac.local" }, "fix: guessed", {
@@ -239,7 +239,7 @@ describe("the credit on a batch's commit", () => {
 
   it("credits a change rebuilt on an open batch, or a held batch's fix, with only its own commits, never the batch's", async () => {
     const at = host();
-    const BATCH = "infinitary-batch/7c3d";
+    const BATCH = "heygm-batch/7c3d";
     run(at.work, "checkout", "--quiet", "-B", "fm/task-column", "origin/main");
     commitAs(at, ALICE, "feat(report): a zone column", { "src/zone.ts": "// zone\n" });
     const column = approved(at, "task-column", { title: "feat(report): add a zone column" });
@@ -304,7 +304,7 @@ describe("the credit on a batch's commit", () => {
   // commit").
   it("credits a change approved again on the batch version that carried it with its earlier version's people, never another change's", async () => {
     const at = host();
-    const BATCH = "infinitary-batch/5b1e";
+    const BATCH = "heygm-batch/5b1e";
     run(at.work, "checkout", "--quiet", "-B", "fm/task-column", "origin/main");
     commitAs(at, ALICE, "feat(report): a zone column", { "src/zone.ts": "// zone\n" });
     const column = approved(at, "task-column", { title: "feat(report): add a zone column" });

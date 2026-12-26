@@ -87,9 +87,9 @@ describe("Allow for this task's place on a forge (INF-7339 piece 1)", () => {
     const repo = "/repos/octo/queue-proof-4ca5";
     const asks = [
       ["POST", "/user/repos"],
-      ["PUT", `${repo}/environments/infinitary-batch`],
-      ["PUT", `${repo}/environments/infinitary-batch`],
-      ["PUT", `${repo}/environments/infinitary-batch`],
+      ["PUT", `${repo}/environments/heygm-batch`],
+      ["PUT", `${repo}/environments/heygm-batch`],
+      ["PUT", `${repo}/environments/heygm-batch`],
       ...Array.from({ length: 6 }, (_, n) => ["POST", `${repo}/pulls?n=${n}`]),
       ...Array.from({ length: 7 }, (_, n) => [
         "POST",
@@ -97,7 +97,7 @@ describe("Allow for this task's place on a forge (INF-7339 piece 1)", () => {
       ]),
       ["DELETE", repo],
       ["POST", `${repo}/issues/3/labels`],
-      ["POST", `${repo}/actions/workflows/infinitary-queue.yml/dispatches`],
+      ["POST", `${repo}/actions/workflows/heygm-queue.yml/dispatches`],
     ];
     expect(asks).toHaveLength(20);
     expect([...new Set(asks.map(([method, path]) => github({ method, path }).key))]).toEqual([

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The mark of .claude/skills/infinitary-design/assets/app-icon.svg, in its own 1024 units. Android masks a 108dp layer
+<!-- The mark of .claude/skills/heygm-design/assets/app-icon.svg, in its own 1024 units. Android masks a 108dp layer
      to its middle 72dp, so the viewport is 1536 and the art starts 256 in: the tile then fills what the mask shows, and the
      mark, 852 units across its corner dots, stays inside the 66dp circle no mask cuts. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"

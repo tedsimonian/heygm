@@ -45,11 +45,11 @@ Es wird nichts gesendet.
 - **Einmal** läuft zu einem Datum und einer Uhrzeit.
 - **Wenn etwas passiert** läuft jedes Mal, wenn etwas Neues passiert, zum Beispiel **Eine Aufgabe wird geschlossen**, **Arbeit erreicht ein Tag**, oder bei einem Ereignis von etwas, das du in den Einstellungen verbunden hast.
 
-**Arbeit erreicht ein Tag** passiert, sobald eines der Tags deines Projekts die gesamte zusammengeführte Arbeit der Aufgaben enthält, die du nennst, und es sagt, welches Tag. Du kannst ein Muster für den Tag-Namen angeben, etwa `^v[0-9]`, damit nur Tags zählen, deren Namen passen. Infinitary sieht alle 5 Minuten nach, und ein Tag, das entstand, während die App geschlossen war, zählt beim nächsten Nachsehen.
+**Arbeit erreicht ein Tag** passiert, sobald eines der Tags deines Projekts die gesamte zusammengeführte Arbeit der Aufgaben enthält, die du nennst, und es sagt, welches Tag. Du kannst ein Muster für den Tag-Namen angeben, etwa `^v[0-9]`, damit nur Tags zählen, deren Namen passen. HeyGM sieht alle 5 Minuten nach, und ein Tag, das entstand, während die App geschlossen war, zählt beim nächsten Nachsehen.
 
-**Die Antwort ändert sich** beobachtet eine Leseanfrage an etwas, das du verbunden hast, etwa einen GitHub-Pfad, ein Tool eines MCP-Servers oder eine Google-Leseanfrage, und läuft nur, wenn sich die Antwort seit dem letzten Blick unterscheidet. Jeder Lauf listet die hinzugekommenen Zeilen und wie viele weggefallen sind. **Melden, wenn** wählt jede Änderung oder nur neue Zeilen, und **Nach einem Lauf** wartet 15 Minuten bis zum nächsten Blick oder meldet jede Änderung. Infinitary schaut bei GitHub und GitLab jede Minute nach, bei Bitbucket und Google alle 5 Minuten, und wartet so lange, wie der Dienst verlangt. Eine Leseanfrage, die dich zuerst fragt, läuft erst, wenn du die Automatisierung einschaltest.
+**Die Antwort ändert sich** beobachtet eine Leseanfrage an etwas, das du verbunden hast, etwa einen GitHub-Pfad, ein Tool eines MCP-Servers oder eine Google-Leseanfrage, und läuft nur, wenn sich die Antwort seit dem letzten Blick unterscheidet. Jeder Lauf listet die hinzugekommenen Zeilen und wie viele weggefallen sind. **Melden, wenn** wählt jede Änderung oder nur neue Zeilen, und **Nach einem Lauf** wartet 15 Minuten bis zum nächsten Blick oder meldet jede Änderung. HeyGM schaut bei GitHub und GitLab jede Minute nach, bei Bitbucket und Google alle 5 Minuten, und wartet so lange, wie der Dienst verlangt. Eine Leseanfrage, die dich zuerst fragt, läuft erst, wenn du die Automatisierung einschaltest.
 
-Unter **Wann** sagt Infinitary, was eine Automatisierung kostet.
+Unter **Wann** sagt HeyGM, was eine Automatisierung kostet.
 Jeder Lauf von **Wiederholt**, **Jeden Tag**, **An gewählten Tagen** oder **Einmal** ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat: alle 15 Minuten sind etwa 96 Durchgänge am Tag.
 Eine Automatisierung auf **Die Antwort ändert sich** schaut nach, ohne dein Kontingent zu belasten, und nur eine Änderung ist ein Durchgang, mit **15 Minuten warten** höchstens 4 pro Stunde.
 Wenn du schneller als alle 15 Minuten von etwas hören willst, beobachte seine Antwort, statt eine Prüfung zu wiederholen.
@@ -95,16 +95,16 @@ Sie verschwindet, wenn du ihren Leitfaden unter **Einstellungen** und dann **Lei
 
 ## Automatisierungen aus den Dateien eines Projekts {#automations-from-a-projects-files}
 
-Ein Projekt kann Automatisierungen neben seinem Code aufbewahren, in einem Ordner `.infinitary` ganz oben in seinem Repository.
-Jede Automatisierung besteht aus zwei Dateien in `.infinitary/rules`: einer `.json`-Datei mit ihrem Namen und wann sie läuft, und einer `.md`-Datei mit ihrer Nachricht.
-Infinitary liest sie aus dem Standard-Branch des Projekts und zeigt sie hier als Entwürfe, die erst laufen, wenn du sie einschaltest.
-Um eine zu ändern, änderst du ihre Dateien: Eine Änderung, die Infinitary nicht zusammengeführt hat, wartet auf der Seite der Automatisierung auf **Übernehmen**.
+Ein Projekt kann Automatisierungen neben seinem Code aufbewahren, in einem Ordner `.heygm` ganz oben in seinem Repository.
+Jede Automatisierung besteht aus zwei Dateien in `.heygm/rules`: einer `.json`-Datei mit ihrem Namen und wann sie läuft, und einer `.md`-Datei mit ihrer Nachricht.
+HeyGM liest sie aus dem Standard-Branch des Projekts und zeigt sie hier als Entwürfe, die erst laufen, wenn du sie einschaltest.
+Um eine zu ändern, änderst du ihre Dateien: Eine Änderung, die HeyGM nicht zusammengeführt hat, wartet auf der Seite der Automatisierung auf **Übernehmen**.
 Unter [Projektdateien](/de/project-files/#automations) findest du ein Beispiel, jeden Zeitplan und seine Grenzen.
 
-## Wenn Infinitary geschlossen ist {#when-infinitary-is-closed}
+## Wenn HeyGM geschlossen ist {#when-heygm-is-closed}
 
-Automatisierungen laufen nur, solange Infinitary geöffnet und der Computer wach ist.
-Wenn ein Zeitpunkt vergeht, während es geschlossen ist, läuft die Automatisierung einmal, sobald Infinitary wieder geöffnet wird, und die Nachricht sagt, wie viele Male sie verpasst wurden.
+Automatisierungen laufen nur, solange HeyGM geöffnet und der Computer wach ist.
+Wenn ein Zeitpunkt vergeht, während es geschlossen ist, läuft die Automatisierung einmal, sobald HeyGM wieder geöffnet wird, und die Nachricht sagt, wie viele Male sie verpasst wurden.
 
 ## Verlauf {#history}
 

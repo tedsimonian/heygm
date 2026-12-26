@@ -533,7 +533,7 @@ describe("CheckWatcher on a branch-only change (INF-6241)", () => {
         change: "fm/task-t1",
         branch: true,
         someFinished: true,
-        pending: [{ name: "infinitary/queue", state: "pending" }],
+        pending: [{ name: "heygm/queue", state: "pending" }],
       };
     });
     at.tasks.turns.markIdle("t1", { at: at.start + minutes(1) });
@@ -585,7 +585,7 @@ describe("CheckWatcher at a version the captain's approval covers (INF-4018)", (
       change: "PR #7",
       checks: [
         { name: "typecheck-lint-build", state: "success" },
-        { name: "infinitary/queue", state: "success" },
+        { name: "heygm/queue", state: "success" },
       ],
     });
     await at(minutes(1));
@@ -603,7 +603,7 @@ describe("CheckWatcher at a version the captain's approval covers (INF-4018)", (
       change: "PR #7",
       checks: [
         { name: "typecheck-lint-build", state: "failure" },
-        { name: "infinitary/queue", state: "success" },
+        { name: "heygm/queue", state: "success" },
       ],
     });
     await at(minutes(1));
@@ -629,7 +629,7 @@ describe("CheckWatcher at a version the captain's approval covers (INF-4018)", (
       change: "PR #7",
       checks: [
         { name: "typecheck-lint-build", state: "success" },
-        { name: "infinitary/queue", state: "failure" },
+        { name: "heygm/queue", state: "failure" },
       ],
     });
     await at(minutes(1));
@@ -672,7 +672,7 @@ describe("CheckWatcher at a version the captain's approval covers (INF-4018)", (
       change: "PR #7",
       checks: [
         { name: "typecheck-lint-build", state: "success" },
-        { name: "infinitary/queue", state: "failure" },
+        { name: "heygm/queue", state: "failure" },
       ],
     });
     return watched;

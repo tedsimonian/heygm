@@ -135,7 +135,7 @@ function compactState(status: unknown, conclusion: unknown): string {
 }
 
 // ---------------------------------------------------------------------------
-// 1. tasks (`infinitary-task-axi tasks`)
+// 1. tasks (`heygm-task-axi tasks`)
 // ---------------------------------------------------------------------------
 
 const TASKS_LIST_HEADING = /^(\d+) of (\d+) matching tasks?:\n/;
@@ -547,7 +547,7 @@ function looksLikeTasksKeyOverview(rawText: string): boolean {
 }
 
 // ---------------------------------------------------------------------------
-// 2. read_workflow (`infinitary-forge-axi workflow`)
+// 2. read_workflow (`heygm-forge-axi workflow`)
 // ---------------------------------------------------------------------------
 
 const JOB_LINE_PATTERN = /^(\d+)\s+(.+?)\s+—\s+(.+?)(?:\s+—\s+failed at "(.+)")?$/;
@@ -724,7 +724,7 @@ function shapeReadWorkflowAnswer(
 }
 
 // ---------------------------------------------------------------------------
-// 3. check_change (`infinitary-change-axi check`)
+// 3. check_change (`heygm-change-axi check`)
 // ---------------------------------------------------------------------------
 
 /**
@@ -820,14 +820,14 @@ function shapeCheckChangeAnswer(rawText: string): ShapedAppAnswer | undefined {
   if (failedWithRun) {
     help.push(
       // i18n-exempt: served to the crew in English
-      `Run \`infinitary-forge-axi workflow --run-id ${failedWithRun.run}\` to inspect the failed check's run`,
+      `Run \`heygm-forge-axi workflow --run-id ${failedWithRun.run}\` to inspect the failed check's run`,
     );
   }
   return { data, help };
 }
 
 // ---------------------------------------------------------------------------
-// 4. github_read (`infinitary-forge-axi read`)
+// 4. github_read (`heygm-forge-axi read`)
 // ---------------------------------------------------------------------------
 
 function shapeGithubReadAnswer(
@@ -896,7 +896,7 @@ function shapeGithubReadAnswer(
 }
 
 // ---------------------------------------------------------------------------
-// 5. github_write (`infinitary-forge-axi write`)
+// 5. github_write (`heygm-forge-axi write`)
 // ---------------------------------------------------------------------------
 
 function shapeGithubWriteAnswer(rawText: string): ShapedAppAnswer | undefined {
@@ -930,7 +930,7 @@ function shapeGithubWriteAnswer(rawText: string): ShapedAppAnswer | undefined {
 }
 
 // ---------------------------------------------------------------------------
-// 6. download_artifact (`infinitary-forge-axi artifact`)
+// 6. download_artifact (`heygm-forge-axi artifact`)
 // ---------------------------------------------------------------------------
 
 const ARTIFACT_FILE_LINE = /^(\d+) (\d+) (.+)$/;
@@ -1014,7 +1014,7 @@ function shapeDownloadArtifactAnswer(
 }
 
 // ---------------------------------------------------------------------------
-// 7. knowledge (`infinitary-knowledge-axi search`)
+// 7. knowledge (`heygm-knowledge-axi search`)
 // ---------------------------------------------------------------------------
 
 const KNOWLEDGE_SEARCH_HEADING = /^(\d+) match(?:es)? in (.+?), best first/;
@@ -1069,7 +1069,7 @@ function shapeKnowledgeAnswer(commandName: string, rawText: string): ShapedAppAn
 }
 
 // ---------------------------------------------------------------------------
-// 8. note_progress (`infinitary-task-axi progress`)
+// 8. note_progress (`heygm-task-axi progress`)
 // ---------------------------------------------------------------------------
 
 const PROGRESS_PLAN_PATTERN =

@@ -17,7 +17,7 @@ import {
 
 describe("the freeze recorder's memory reading", () => {
   it("records the process's own memory, split between the JavaScript heap and native memory", async () => {
-    const recordPath = join(scratchDir("infinitary-memory-reading-"), "memory.jsonl");
+    const recordPath = join(scratchDir("heygm-memory-reading-"), "memory.jsonl");
     // A buffer JavaScript still holds is native memory it references.
     const held = Buffer.alloc(32 * 1024 * 1024, 1);
     const recorder = new MemoryRecorder({
@@ -55,7 +55,7 @@ describe("the freeze recorder's memory reading", () => {
   });
 
   it("says the footprint is unknown, never zero, when the host cannot read it", async () => {
-    const recordPath = join(scratchDir("infinitary-memory-unknown-"), "memory.jsonl");
+    const recordPath = join(scratchDir("heygm-memory-unknown-"), "memory.jsonl");
     await new MemoryRecorder({ recordPath, footprint: async () => null }).read();
     await new MemoryRecorder({
       recordPath,
@@ -71,7 +71,7 @@ describe("the freeze recorder's memory reading", () => {
   });
 
   it("keeps only the newest readings, so the record never grows past its bound", async () => {
-    const recordPath = join(scratchDir("infinitary-memory-bound-"), "memory.jsonl");
+    const recordPath = join(scratchDir("heygm-memory-bound-"), "memory.jsonl");
     let minute = 0;
     const recorder = new MemoryRecorder({
       recordPath,
@@ -107,7 +107,7 @@ describe("the freeze recorder's memory reading", () => {
     });
 
     it("takes a line naming the largest programs at the first critical reading, and none while it stays critical", async () => {
-      const recordPath = join(scratchDir("infinitary-memory-critical-"), "memory.jsonl");
+      const recordPath = join(scratchDir("heygm-memory-critical-"), "memory.jsonl");
       const recorder = new MemoryRecorder({ recordPath, largestPrograms: async () => programs });
       for (const pressure of ["normal", "warn", "critical", "critical"] as const)
         recorder.heardSystem(at(pressure));
@@ -120,7 +120,7 @@ describe("the freeze recorder's memory reading", () => {
     });
 
     it("names them again for a later critical stretch, but not for pressure that flaps within five minutes", async () => {
-      const recordPath = join(scratchDir("infinitary-memory-flaps-"), "memory.jsonl");
+      const recordPath = join(scratchDir("heygm-memory-flaps-"), "memory.jsonl");
       const recorder = new MemoryRecorder({ recordPath, largestPrograms: async () => programs });
       let now = 1_000;
       vi.spyOn(performance, "now").mockImplementation(() => now);
@@ -142,7 +142,7 @@ describe("the freeze recorder's memory reading", () => {
     });
 
     it("keeps the line when the programs cannot be read", async () => {
-      const recordPath = join(scratchDir("infinitary-memory-unnamed-"), "memory.jsonl");
+      const recordPath = join(scratchDir("heygm-memory-unnamed-"), "memory.jsonl");
       const recorder = new MemoryRecorder({
         recordPath,
         system: () => at("critical"),
@@ -163,7 +163,7 @@ describe("the freeze recorder's memory reading", () => {
     // footprint read never answers".
     it("keeps the line and the next reading when the programs never answer", async () => {
       vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
-      const recordPath = join(scratchDir("infinitary-memory-unanswering-"), "memory.jsonl");
+      const recordPath = join(scratchDir("heygm-memory-unanswering-"), "memory.jsonl");
       const recorder = new MemoryRecorder({
         recordPath,
         system: () => at("critical"),
@@ -184,7 +184,7 @@ describe("the freeze recorder's memory reading", () => {
   // of the app's folder with ENOTEMPTY after the core's dispose resolved;
   // nothing the recorder started may write there once its stop resolves.
   it("writes nothing once stopped, dropping a reading still being taken", async () => {
-    const recordPath = join(scratchDir("infinitary-memory-stop-taking-"), "memory.jsonl");
+    const recordPath = join(scratchDir("heygm-memory-stop-taking-"), "memory.jsonl");
     let answer: (bytes: number) => void = () => {};
     const footprint = new Promise<number>((resolve) => {
       answer = resolve;
@@ -213,7 +213,7 @@ describe("the freeze recorder's memory reading", () => {
 
     it("records every reading in order, whatever each of up to four footprint reads does", async () => {
       vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
-      const dir = scratchDir("infinitary-memory-unanswered-");
+      const dir = scratchDir("heygm-memory-unanswered-");
       const FOOTPRINT = 3_000_000_000;
       const LATE = 9_000_000_000;
       for (const [index, order] of [1, 2, 3, 4].flatMap(orders).entries()) {
@@ -258,7 +258,7 @@ describe("the freeze recorder's memory reading", () => {
 
   // INF-17473: "with the highest heap total between readings".
   it("carries the highest heap total since the reading before, and starts over after it", async () => {
-    const recordPath = join(scratchDir("infinitary-memory-peak-"), "memory.jsonl");
+    const recordPath = join(scratchDir("heygm-memory-peak-"), "memory.jsonl");
     const recorder = new MemoryRecorder({ recordPath });
     await recorder.read();
     // The crashed run's own swing, 809 to 1,807 MB, far over this process's heap.

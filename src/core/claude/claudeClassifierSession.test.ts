@@ -131,7 +131,7 @@ describe("the Claude classifier session", () => {
     expect(options.env?.MAX_MCP_OUTPUT_TOKENS).toBeUndefined();
     expect(options.env?.ANTHROPIC_API_KEY).toBeUndefined();
     expect(options.env?.CLAUDE_CONFIG_DIR).toBeUndefined();
-    expect(options.env?.CLAUDE_CODE_ENTRYPOINT).toBe("infinitary");
+    expect(options.env?.CLAUDE_CODE_ENTRYPOINT).toBe("heygm");
     expect(harness().inputs.map((input) => input.message.content)).toEqual(["Which way?"]);
     session.dispose();
   });
@@ -252,9 +252,7 @@ describe("the Claude classifier session", () => {
           type: "assistant",
           parent_tool_use_id: null,
           message: {
-            content: [
-              { type: "tool_use", id: "call-1", name: "mcp__infinitary__lookup", input: {} },
-            ],
+            content: [{ type: "tool_use", id: "call-1", name: "mcp__heygm__lookup", input: {} }],
           },
         });
         emit({

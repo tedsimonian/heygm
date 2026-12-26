@@ -9,7 +9,7 @@ Both build ON this system's rails and its one registration door; the third-party
 
 ## Why, in one paragraph
 
-Infinitary hides its machinery behind one agent and a few settings (standing product principle).
+HeyGM hides its machinery behind one agent and a few settings (standing product principle).
 A plugin system fits that only if it adds no concept a person has to learn: contributions render through the host's own chrome, visibility is data, and nothing installable exists until someone actually wants it.
 The phase-0 payoff is internal and immediate - the renderer had no registry anywhere, so every card kind and settings tab was a hard-coded switch - and every later phase is an addition to these registries, never a rewrite.
 
@@ -151,7 +151,7 @@ Every verb is request/response with a correlation id (`FrameRequest` / `HostMess
 `draft` is the link's sibling for the message box (FI3-1164): a click on a `data-inf-draft` control posts its words, one line, which a card's host puts at the start of the message box only from the card on screen whose frame holds the window's focus (`FrameMountSpec.onDraft`, `docs/card-authoring.md` "Style"); a mount that takes none ignores it, and adding it moved `FRAME_BRIDGE_SHA256`.
 `image` is their sibling (card pictures, phase 3): a click on any `<img>` - or on a `figure.inf-pictures` group's `+N` tile - posts the clicked index and every picture of the body in reading order, and a card body's host opens the picture viewer on the ones it may show (`docs/card-authoring.md`, "The viewer").
 
-Every hook reads in either spelling of the app's code names (the Infinitary rename; `src/shared/codeNames.ts`), so a card or panel written before the rename works here.
+Every hook reads in either spelling of the app's code names (the HeyGM rename; `src/shared/codeNames.ts`), so a card or panel written before the rename works here.
 The bridge is `window.inf` as well as `window.fm`, and `window.infAction` as well as `window.fmAction`.
 As each element arrives, and again as one of its attributes changes, the bridge gives a Firstmate 3000 hook - `data-fm-action`, an `fm-mono` class - this build's own beside it, `data-inf-action` or `inf-mono`, so the stylesheet and the bridge read it unchanged; the author's own attributes and classes stay as written, and an element that arrives with a hook in both spellings keeps this build's value.
 The host's own readers of a body - the card lint, its pictures and demos, its width, its parts and its fact strip - read either spelling the same way (`hasHook`, `hasHookClass`).
@@ -210,7 +210,7 @@ The renderer shares its upstream resource push and fans the same frozen value ou
 Personal panels may declare this read; no undeclared frame or panel can subscribe.
 No resource refresh writes the task record or the panel store.
 
-The host executes and pushes: `ReadExecutor` (`src/renderer/src/plugins/reads/executor.ts`) validates args, runs the read over `window.infinitary.plugins.read` (the preload maps the name to its channel and validates the response like any invoke), re-runs on each declared invalidation, and coalesces bursts to one read per `COALESCE_MS` with exactly one follow-up for an invalidation that lands mid-read.
+The host executes and pushes: `ReadExecutor` (`src/renderer/src/plugins/reads/executor.ts`) validates args, runs the read over `window.heygm.plugins.read` (the preload maps the name to its channel and validates the response like any invoke), re-runs on each declared invalidation, and coalesces bursts to one read per `COALESCE_MS` with exactly one follow-up for an invalidation that lands mid-read.
 Readers of the same request share one run and one held value when the entry's value is kept current by its pushes (`valueFromPush`, `deltaFromPush`) or the entry is marked `shared`, as `tasks.detail` is: a shown record has two readers, its card and its body's frame, and a second reader adds no read of its own.
 An entry that declares `held` names the revision of the value it holds on each re-read and reads the answer against that value: an answer saying it still stands is not delivered, an answer carrying only what moved is applied to it, and one that does not fit it sends the next read without a revision, so an unmoved value never crosses whole and a moved one crosses only what moved (`tasks.crewmate`); a subscriber still receives only complete values.
 A read whose last run failed runs again when the link to the first mate comes back or the person presses a record's Try again (`retryFailedReads`, `resync.ts`), once for each, and its readers are then told the value even when it did not move; a read that did not fail is left alone (`executor.failedReads.test.ts` checks both in every order of up to five events).
@@ -268,7 +268,7 @@ Focus the captain's own click had put there goes back through the frame's window
 A link in a frame opens only through the host:
 the bridge turns a click, a middle click (`auxclick`, button 1) or Enter on an `a[href]` into the one-way `link` message,
 and a card frame's host opens it in the browser (`openFrameLink` in `src/renderer/src/plugins/frames/frameLink.ts`).
-Every step that stops it leaves one quiet line on the console, `[infinitary] link <address>: <what happened>`.
+Every step that stops it leaves one quiet line on the console, `[heygm] link <address>: <what happened>`.
 When the captain's own press on the shown card (or a past card or task record) hits an address the card gate (`isSafeCardHref`) or the main-process gate (`inf:app:open-external`) refuses, the card also shows a short notice in its attachment strip (`CardRefusedLink`) naming the refused address in mono with Copy and Dismiss, rather than failing silently to the console; an unadmitted or unfocused frame never raises that notice, and opening an allowed link or switching cards clears it.
 The window says it heard the frame (`FrameController.receive`), or why it dropped the message first: outside the envelope, from a document the frame no longer shows, or after the frame was gone.
 A card frame's host then says why it did not open it - not an address a card may open (`isSafeCardHref`), its card not the one on screen, or its frame not holding the window's focus, naming what the window's page held (`whenFrameHeld`) - or that it is opening it, and why the main process refused or the system could not.
@@ -322,7 +322,7 @@ The paragraphs that follow describe the behavior every shape it has had shares.
 
 It is the right rail's one `side-panel`, fed by `tasks.board`.
 It shows once the board holds an ask's record or a row it would list (`onRail` in `src/panels/now/rows.ts`, said with `rail.show`; FI3-1164), so a new profile's welcome, whose record is an answered question, docks it collapsed on the right, while a window with no tasks, or only the trail of app changes, keeps the rail zero-width, and `side-rails.spec.ts` stays pixel-identical with nothing open.
-Which rows it lists, and under which of its five groups (waiting on you, working, queued, backlog, done · 7d), is the one shared rule, `nowGroupsOf` in `src/shared/nowPanel.ts`, which the folder imports from `@infinitary/ui`.
+Which rows it lists, and under which of its five groups (waiting on you, working, queued, backlog, done · 7d), is the one shared rule, `nowGroupsOf` in `src/shared/nowPanel.ts`, which the folder imports from `@heygm/ui`.
 Its collapsed header counts each task by its own state (`nowGroupOf`), not the contextual tree rows the expanded Working group shows, and splits Working by each row's mark into working now and idle (`workingCountsOf`; `summaryOf` in `rows.ts`, said with `rail.summarize`).
 A started task that only someone outside the captain and crew can move, or that waits on the captain's own put-off, still lists in Working but rests at its end (`workingRestOf` in `src/shared/nowPanel.ts`): under a "waiting on others" sub-line, then a "put off by you" one, each row's word naming who holds it, and it leaves the Working counts of the collapsed header, the top bar's pills and the status command (`countsAsWorking`); the board's Working column still counts every tile it lists.
 A tree rests only when every live row in it rests the same way (`restingLast` in `rows.ts`), and a wait on a clock keeps its place and its count.
@@ -388,12 +388,12 @@ The design skill's `TaskRecord` owns the layout and the attention box's words.
 | Dropped without a replacement or parts | empty | Start again |
 | Done | no bar | no bar |
 
-Drop task is the one end verb (the captain's `end_verb`): on never-started work it runs the footer's own `drop-task` (FI3-243), captain-attributed `dropped/cancelled` with reason "No longer wanted"; once started it runs the host op `stop-task` (the captain's cancel; unlanded work is kept under `refs/infinitary/kept/<id>`).
+Drop task is the one end verb (the captain's `end_verb`): on never-started work it runs the footer's own `drop-task` (FI3-243), captain-attributed `dropped/cancelled` with reason "No longer wanted"; once started it runs the host op `stop-task` (the captain's cancel; unlanded work is kept under `refs/heygm/kept/<id>`).
 It asks once, inline, and the confirm sentence between the slots says whether unfinished work is kept (`dropConfirmLead`): Cancel takes the end slot and focus, and the danger Drop task the next slot.
 An accepted Drop task closes the record, as an accepted Start does; the task stays dropped on its record, which the Tasks panel opens again with Start again.
 Tab reaches the buttons in the order shown.
 Continue and Start run the host ops `continue-task` (the ladder's nudge with the captain's authority, which the stall card's Nudge also runs) and `start-task`, which runs `startQueuedNow` - the first mate's `update_task start_now`, which also clears a hold.
-A click goes through `inf:task:run` (`window.infinitary.task.run`), lands on the task's history as the captain's with `via: "task-card"` (a Continue here reads apart from the stall card's Nudge), and wakes nobody: the first mate's next context block lists it beside the captain's card choices (FI3-695, `docs/inbox.md`).
+A click goes through `inf:task:run` (`window.heygm.task.run`), lands on the task's history as the captain's with `via: "task-card"` (a Continue here reads apart from the stall card's Nudge), and wakes nobody: the first mate's next context block lists it beside the captain's card choices (FI3-695, `docs/inbox.md`).
 On never-started work, open parts are refused and nothing is written; tasks waiting on it stay waiting, and the blocks edge stays.
 A refusal is inline text; a Start the host refuses at once also comes back inline beside its feed line, and stop and continue refuse as a feed line.
 The task board runs the same ops on a tile, plus its own `queue-task` and `unqueue-task` on never-started work (`docs/task-board.md`, "Moves").
@@ -468,7 +468,7 @@ The typed reads stay for now; retiring them, one at a time once their consumers 
 
 ### Agents' queries
 
-The first mate and crewmates count, group and join across the record with `infinitary-task-axi sql --query "<one SELECT>" [--param <value> ...] [--out <file>]` (`src/core/pi/sqlTool.ts`, `src/core/sql/agentSql.ts`).
+The first mate and crewmates count, group and join across the record with `heygm-task-axi sql --query "<one SELECT>" [--param <value> ...] [--out <file>]` (`src/core/pi/sqlTool.ts`, `src/core/sql/agentSql.ts`).
 It is a command only, never a typed tool: every crewmate but an unsafe data reader holds it, and the first mate where its seat serves commands.
 A query reads every published view but `v_feed_v1`, which holds the captain's recent words to the first mate (`SQL_AGENT_VIEWS`, `src/shared/sql.ts`), each by its plain name.
 Concise help names the views, and `--help --full` gives their columns.
@@ -536,7 +536,7 @@ The host stamps `source` (`yours` | `installed`) from the root it found the plug
 **Two roots, one scan** (item 2): `PersonalExtensions` scans `userData/plugins/<id>` from the `plugins` table (migration 43, `PluginRecords` its one writer: id, source, pinned version, installed-at, the consented capabilities).
 An added plugin is served only what the captain consented to: a tree on disk asking for anything else, or holding a `server.ts`, mounts nothing, with the reason named.
 A third root holds the panels of the runbooks that are on (`docs/runbooks.md`, "Panels"), checked the same way by `src/core/personal/framedPanels.ts`; an id either root above holds stays theirs, and the runbook's panel is named in the snapshot's `refused` list, which the window lists among its refused panels.
-The same root holds the panels of a project's own `.infinitary/panels/` folder and of the project runbooks the captain added (`docs/project-files.md`, "Panels"), each served from its kept copy only the grants agreed on its add card (`FramedGrants` `{ within }`): a kept copy asking for more is refused, never widened.
+The same root holds the panels of a project's own `.heygm/panels/` folder and of the project runbooks the captain added (`docs/project-files.md`, "Panels"), each served from its kept copy only the grants agreed on its add card (`FramedGrants` `{ within }`): a kept copy asking for more is refused, never widened.
 Their shown id joins the folder's name and a mark of their repository and path there, and their store slice is keyed by repository and folder, so neither clashes with another root's; the snapshot names their `project`, and `asksMore` when a newer version waits for the captain's Allow (`inf:plugins:allow`).
 
 **Install by talking** (item 3):
@@ -575,7 +575,7 @@ An added panel's update asks again only on a capability diff, while every runboo
 Every panel runs in a sandboxed frame - the app's own, the captain's own and one added from elsewhere - and the frame needs what the app's window would give a panel in-process.
 Four pieces:
 
-- **The lib** (`scripts/frame-lib.ts`, run by the main build): React, the JSX runtimes, `@infinitary/ui` (the design barrel, `src/renderer/src/design/index.ts`), the runtime, and the app's own panel modules, built as ES modules into `out/frame-lib/`.
+- **The lib** (`scripts/frame-lib.ts`, run by the main build): React, the JSX runtimes, `@heygm/ui` (the design barrel, `src/renderer/src/design/index.ts`), the runtime, and the app's own panel modules, built as ES modules into `out/frame-lib/`.
   Every file's SHA-256 is baked into the main bundle (`virtual:fm-frame-lib`, read by `src/main/frames/frameLibFiles.ts`).
   The shell serves `app-frame://lib/<file>` only for a pinned name whose bytes still match its pin (`frameProtocol.ts`); nothing else exists under the host.
   It is a production build in dev too, and a change to it needs the app restarted.
@@ -685,7 +685,7 @@ A panel that reads `tasks.board` gets `PanelProps.point` (`src/renderer/src/plug
   The newest pointing wins: a call whose section check is still answering when a later pointing (a panel's, or the first mate's `show-task` or `show-settings`) begins, or whose panel's frame went meanwhile, answers false and leaves the window where it is (`beginPointing`).
   Like `draft` it names nothing of the app's record, so every panel has it (`PANEL_OPEN_SETTINGS_ACTION`), and it counts only from the captain's own click or key.
   The Automation panel's rows use it to open a rule's page, and its header's Open Automation, an ask, to open the full list (`docs/automation.md`).
-  The sections that read an `item`: Projects opens a project's page by the project's id or key or a repository's id, Devices chooses a computer's row by its id, Secrets opens Manage on a page (`decisions`, `phone`, `history` or `copy`), Integrations focuses the Infinitary command's switch for `inbox`, and Automation opens a rule's page by its id or a kept job by `kept:<id>`.
+  The sections that read an `item`: Projects opens a project's page by the project's id or key or a repository's id, Devices chooses a computer's row by its id, Secrets opens Manage on a page (`decisions`, `phone`, `history` or `copy`), Integrations focuses the HeyGM command's switch for `inbox`, and Automation opens a rule's page by its id or a kept job by `kept:<id>`.
   Any section also takes a row the shared list of places names (`src/shared/settingsPlaces.ts`), such as `notifications` in General: Settings lands on that row, in view, its control ringed and the row marked until focus leaves it (`src/renderer/src/settings/settingsLanding.ts`), or says in one line that this computer has no such setting.
   An item only chooses and shows; every control there stays the captain's, and the first mate's hand-over cards and `show-settings` name the same items (`primitives/app-actions.md`).
   On the phone both `draft` and `openSettings` work the same way from the captain's own tap, over the phone's own message box and Settings (`docs/ios.md`, "Panels").
@@ -753,7 +753,7 @@ asked over its connection as the first mate's `app_change` with `computer` asks 
 "What the first mate asks of a window"),
 and the feed names that computer.
 Pressed on a phone, a window's own setting is refused in words saying it belongs to each computer's own window (`panelChangeOwnWindow`).
-Infinitary on iPhone and iPad hands a panel only the granted settings that live with the first mate, on the same two conditions, and its page checks each change the way a window's does (`pageSettings`, `src/renderer/src/plugins/panelSettingChange.ts`; `docs/ios.md`, "Panels").
+HeyGM on iPhone and iPad hands a panel only the granted settings that live with the first mate, on the same two conditions, and its page checks each change the way a window's does (`pageSettings`, `src/renderer/src/plugins/panelSettingChange.ts`; `docs/ios.md`, "Panels").
 A setting that stays with the first mate's computer,
 whose request has `reach` `home`,
 such as start at login or the Dock,
@@ -817,14 +817,14 @@ Settings is one of those folds (outside request #2080): opening it folds both ra
 
 ### The panel library grows (piece 6)
 
-`@infinitary/ui` exports what a panel that draws tasks draws them with: `TaskStatusMark`, the status words (`taskStatusOf`, `taskStatusLabel`, `waitRecordedTime`), the shared grouping (`NOW_GROUPS`, `NOW_GROUP_LABELS`, `nowGroupOf`, `nowGroupsOf`), Working's rests (`workingRestOf`, `WORKING_RESTS`, `WORKING_REST_TITLES`, `countsAsWorking`), Working's counts by each row's mark (`workingLightOf`, `workingCountsOf`), `focusWithRing` and `useInPlaceReveal` (docs/personal-panels.md, "The library is the panel library").
+`@heygm/ui` exports what a panel that draws tasks draws them with: `TaskStatusMark`, the status words (`taskStatusOf`, `taskStatusLabel`, `waitRecordedTime`), the shared grouping (`NOW_GROUPS`, `NOW_GROUP_LABELS`, `nowGroupOf`, `nowGroupsOf`), Working's rests (`workingRestOf`, `WORKING_RESTS`, `WORKING_REST_TITLES`, `countsAsWorking`), Working's counts by each row's mark (`workingLightOf`, `workingCountsOf`), `focusWithRing` and `useInPlaceReveal` (docs/personal-panels.md, "The library is the panel library").
 Piece 7 added the app's own words for what such a panel says: a task's search folded the app's way (`foldForSearch`), a feed line's age (`feedRelativeAge`), Drop task's question in the task record's own sentences (`DROP_TASK_LABEL`, `dropConfirmLead` and the rest of `src/shared/recordDrop.ts`), and the panel's expand chevron (`PanelExpandChevron`).
 The outside request #429 added the fields a panel sends from with the keyboard: `Input` takes the panel's send as `onSend` on Enter, ⌘Enter or Ctrl+Enter, and `TextArea`, in the same look, sends on ⌘Enter or Ctrl+Enter while Enter adds a line (docs/personal-panels.md, "Fields that send"); the lint's `raw-send-field` note names a raw `<textarea>` and a form's submit handler, which a panel's frame never fires.
 The compiler admits a panel's own stylesheet as text: `import styles from "./board.css"` makes `board.css.mjs`, whose default export is the file's contents, which the panel puts in a `<style>` of its own; a stylesheet imported without a name, or from server code, is refused, and the lint reads it like any panel file.
 
 ### The app's own panels are ordinary folders (piece 7)
 
-Tasks and Activity are `src/panels/now/` and `src/panels/activity/`, each the folder a panel from elsewhere is: a `manifest.json`, a `panel.tsx`, card views under `cards/`, its own stylesheets, and files of its own, importing only React, `@infinitary/ui`, its own files and `@infinitary/contracts` for types.
+Tasks and Activity are `src/panels/now/` and `src/panels/activity/`, each the folder a panel from elsewhere is: a `manifest.json`, a `panel.tsx`, card views under `cards/`, its own stylesheets, and files of its own, importing only React, `@heygm/ui`, its own files and `@heygm/contracts` for types.
 The task board is the Tasks panel's card `board` (`docs/task-board.md`), its header button and its commands the manifest's.
 No code of the app's names either: the app reads each folder's manifest once (`APP_PANEL_FOLDERS` in `src/shared/surfaces.ts`) for the rails' titles and places and the first mate's "your surfaces", and registers each as a side panel exactly as it registers a panel from elsewhere (`FramedPanelBody`, `framedCardBody`), served the reads and moves its manifest asks for, with one difference, a label: the app's own carry no maker's name.
 The main build compiles each folder with the panel compiler for the frame realm (`compileAppPanels` in `scripts/frame-lib.ts`, through Vite's `runnerImport`) into the lib as `builtin/<id>/panel.mjs` and `builtin/<id>/cards/<view>.mjs`, pinned like every lib file; a mount names one with `{ source: "builtin" }`.
@@ -852,19 +852,19 @@ A built-in runbook's panel folder, such as Batches in `resources/runbooks/batche
 ## Personal extensions (talk-to-personalize Step 2)
 
 
-**The workspace** (`src/core/personal/workspace.ts`) is a git repo the app seeds at every boot and never prunes: the managed files - `AGENTS.md`, `tsconfig.json`, and `infinitary-env.d.ts` - are force-copied when their text differs (a stray edit is restored, a new app version ships a new contract), committed under the app's identity only when the staged text differs from HEAD, and nothing else is ever deleted.
+**The workspace** (`src/core/personal/workspace.ts`) is a git repo the app seeds at every boot and never prunes: the managed files - `AGENTS.md`, `tsconfig.json`, and `heygm-env.d.ts` - are force-copied when their text differs (a stray edit is restored, a new app version ships a new contract), committed under the app's identity only when the staged text differs from HEAD, and nothing else is ever deleted.
 The app's start never waits for that commit: the service queues it behind the seed on the workspace's queue of git writes (`commitLater`, `serialWrite`), so a turn's commit still waits for it, while a workspace the seed just created commits before the seed returns.
-`infinitary-env.d.ts` is GENERATED from the type-only contracts in `src/shared/personal/contracts.ts` by `pnpm generate:personal-env` into `src/core/personal/seed/firstmateEnv.generated.ts`; `firstmateEnv.test.ts` renders it again and compares, and type-checks a sample panel and server against it with no node_modules, so a contracts change without regeneration fails CI.
+`heygm-env.d.ts` is GENERATED from the type-only contracts in `src/shared/personal/contracts.ts` by `pnpm generate:personal-env` into `src/core/personal/seed/firstmateEnv.generated.ts`; `firstmateEnv.test.ts` renders it again and compares, and type-checks a sample panel and server against it with no node_modules, so a contracts change without regeneration fails CI.
 The managed set is data (`MANAGED_FILES`): Step 3 adds the app-owned skills under `.claude/skills/` as rows.
 
 **The compiler** (`src/core/personal/compiler.ts`) is where coherence is enforced, at admission rather than display (design section 6, layer 3).
-It transpiles the entry and every local file it reaches with `typescript` at runtime (now a runtime dependency) and walks the emitted imports on the AST: a panel may import `react`, `react/jsx-runtime`, `react/jsx-dev-runtime`, `@infinitary/ui`, and files inside its own directory; a server module `node:*` built-ins and local files; either `@infinitary/contracts` type-only (the transpile elides it; one that survives was a value use and is refused).
+It transpiles the entry and every local file it reaches with `typescript` at runtime (now a runtime dependency) and walks the emitted imports on the AST: a panel may import `react`, `react/jsx-runtime`, `react/jsx-dev-runtime`, `@heygm/ui`, and files inside its own directory; a server module `node:*` built-ins and local files; either `@heygm/contracts` type-only (the transpile elides it; one that survives was a value use and is refused).
 Anything else - an npm package, a `..` or a symlink that leaves the directory, a dynamic `import()`, a re-export of a host module, a syntax error - is a `PersonalCompileError` naming the file as `<id>/<relative>` and the import.
 Output is content-addressed, `userData/cache/personal/<id>/<hash>/<relative>.mjs`: identical sources are the same version; any edit is a fresh one, which IS the hot reload - a new frame for the panel, and the cache bust for the core's `import()` of `server.mjs`.
 Each compile checks every file of its version there and writes any that is missing or not whole, so one cut short by a full disk or an ended app is finished by the next.
 
 **The host modules.**
-The compiler rewrites an admitted host import into a default import of the frame lib's module plus a destructuring (`app-frame://lib/<file>`, "The frame realm" below), so **the `@infinitary/ui` surface is list-free: Step 3 adds a component by exporting it from `design/index.ts` and nothing else moves** - the lib builds that barrel as it stands.
+The compiler rewrites an admitted host import into a default import of the frame lib's module plus a destructuring (`app-frame://lib/<file>`, "The frame realm" below), so **the `@heygm/ui` surface is list-free: Step 3 adds a component by exporting it from `design/index.ts` and nothing else moves** - the lib builds that barrel as it stands.
 No panel code is imported by the app's window.
 
 **Mounting** goes through the host's one door: `src/renderer/src/personal/personalPlugins.ts` registers every extension in the core's snapshot with `registerPlugin` as a plugin `personal-<id>` whose one side-panel contribution binds a Tier-1 `Body` (`FramedPanelBody`, the frame every panel draws in), so the rails learn no new concept; it registers unattributed, so its header names no maker, never a plugin name.
@@ -903,12 +903,12 @@ Step 4 stamps it),
 and any `error` with its stage.
 While a crewmate builds an extension the snapshot carries its last commit and the working files as `drafts`, run apart (`docs/personal-panels.md`, "Built apart"), so the hot reload above reaches the rails for an edit made by hand and, for a build, at its report.
 Stopping the service (`dispose`), at a quit or before a first mate's move takes its last copy, ends every `server.ts`, one still loading included, and waits for a rebuild already running, so nothing is compiled after it; a quit waits at most `QUIT_SEND_MS`.
-The extension store is `plugin_kv` (migration 33; `PersonalStore`): JSON values namespaced by extension id, a key at most 128 characters, a value at most 256 KiB, a slice at most 1 MiB, refused over a cap with the cap named; `context.db` server-side and `window.infinitary.plugins.db` in the renderer are the same table, every write pushes one `inf:plugins:db` notice and re-evaluates presence.
+The extension store is `plugin_kv` (migration 33; `PersonalStore`): JSON values namespaced by extension id, a key at most 128 characters, a value at most 256 KiB, a slice at most 1 MiB, refused over a cap with the cap named; `context.db` server-side and `window.heygm.plugins.db` in the renderer are the same table, every write pushes one `inf:plugins:db` notice and re-evaluates presence.
 The D-13 purge clears the store and the compiled cache; the workspace's files stay, like a repo's.
 
-Frozen surfaces: no new top-level `window.infinitary` key (`plugins` gained `personal`, `invoke`, and `db`), no new tool, three core invoke channels and two core pushes, `PROTOCOL_VERSION` 1.5.0.
+Frozen surfaces: no new top-level `window.heygm` key (`plugins` gained `personal`, `invoke`, and `db`), no new tool, three core invoke channels and two core pushes, `PROTOCOL_VERSION` 1.5.0.
 The word "extension" and the word "plugin" reach no user surface (`tests/e2e/personal-panels.spec.ts` asserts it the way `report-sort.spec.ts` does).
-The e2e drives two of the three fixtures under `tests/fixtures/personal/` through the built app: a panel built from `@infinitary/ui` renders on the rail while its presence key holds data and disappears when a server action empties it; a background task declared at 1 s reads 60 s in the snapshot and has written through the bound store; a thrown render shows the quiet line with the chrome and the rail staying, and rewriting the file on disk reloads it.
+The e2e drives two of the three fixtures under `tests/fixtures/personal/` through the built app: a panel built from `@heygm/ui` renders on the rail while its presence key holds data and disappears when a server action empties it; a background task declared at 1 s reads 60 s in the snapshot and has written through the bound store; a thrown render shows the quiet line with the chrome and the rail staying, and rewriting the file on disk reloads it.
 The third, `bad/panel.tsx`, has its `lodash` import refused with the path named, and nothing mounts for it (`src/core/personal/personalExtensions.test.ts`).
 
 Built since, by the plan's own sequencing and documented in `docs/personal-panels.md`: the component library, the skills and `pluginLint` (Step 3); the `personal` workspace kind, the crewmate brief, the stamp and the commit at turn end, `lint_panel` and `capture_panel`, the declared app-data reads, "your surfaces" and `personalize remove` (Step 4); the host-owned switch, the safe-mode boot and Observe's Panels group (Step 5, the last).
@@ -952,7 +952,7 @@ An older build kept these lines in `.claude/skills/captain/SKILL.md`; `carryPane
 
 **The contract moved to v2.8**: personalization is the operate move's case for the app itself, stated in the prompt with the boundary (a new panel or a change to how one draws is crewmate work), so the six moves and the extractor's classes are unchanged (`personalize` joins the extractor's operate tools).
 The replay gate stamps the new prompt sha and its baseline is unmoved: no recorded session called the tool, so the engine builds its first mate without it.
-Frozen surfaces: no new top-level `window.infinitary` key, one new tool (24 in the self-map), the read catalog gains `shell.preferences`.
+Frozen surfaces: no new top-level `window.heygm` key, one new tool (24 in the self-map), the read catalog gains `shell.preferences`.
 The words "preference", "extension" and "plugin" reach no user surface; `tests/e2e/personalize.spec.ts` drives the three acceptance asks through the mock provider and asserts the feed line, the applied change, the zero-width rail, the committed skill, and the absence of any card.
 
 ## Notes moved from AGENTS.md
@@ -1006,11 +1006,11 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   A panel instruction is a standing direction scoped to the personal workspace (`app_change` `direction`), never a file in the workspace.
   Every outcome is one `personalized` FmEvent, the feed line verbatim; the words "preference", "extension" and "plugin" reach no user surface (`tests/e2e/personalize.spec.ts`).
 - Personal extensions (talk-to-personalize Step 2, landed 2026-09-18; captain decision Q7; "Personal extensions" in `docs/ui-plugins.md` - read it before touching `src/core/personal/`, `src/renderer/src/personal/`, `src/shared/personal/`, or `src/main/plugins/`): a personal panel is a `<id>/panel.tsx` (+ optional `server.ts`, `manifest.json`) in the seeded git workspace `userData/fleet/personal/` (`paths.personalWorkspaceDir`, the name reserved in `RepoRegistry`), compiled by the core at runtime (`typescript` is a runtime dependency for it) drawn in a frame like every panel and its server module run in a process of its own - trusted like the crewmate that wrote it; third-party plugins keep the frame vehicle and D6 unchanged.
-  The compiler (`src/core/personal/compiler.ts`) is the coherence gate: `react`, the JSX runtimes, `@infinitary/ui`, type-only `@infinitary/contracts`, and local files for a panel, `node:*` and local files for a server, everything else refused as `<id>/<file> imports "x"...` - never relax it at display time.
-  `@infinitary/ui` is `src/renderer/src/design/index.ts`, built into the frame lib; host imports are rewritten to destructure the lib's module, so adding a component is exporting it there, with no list to maintain.
+  The compiler (`src/core/personal/compiler.ts`) is the coherence gate: `react`, the JSX runtimes, `@heygm/ui`, type-only `@heygm/contracts`, and local files for a panel, `node:*` and local files for a server, everything else refused as `<id>/<file> imports "x"...` - never relax it at display time.
+  `@heygm/ui` is `src/renderer/src/design/index.ts`, built into the frame lib; host imports are rewritten to destructure the lib's module, so adding a component is exporting it there, with no list to maintain.
   Output is content-addressed under `userData/cache/personal/<id>/<hash>/` and the hash IS the version: a new hash is the hot reload, a new frame, and the core's module-cache bust.
   Visibility stays data: the core evaluates `presence` against the store and pushes `present` in one snapshot (`inf:plugins:personal`); the renderer's `personalPlugins.ts` registers each through `registerPlugin` (unattributed, `running` source for the busy dot, a Tier-1 `FramedPanelBody` whose frame holds the error boundary and the quiet line).
-  `src/shared/personal/contracts.ts` is TYPE-ONLY and generates the workspace's `infinitary-env.d.ts` (`pnpm generate:personal-env`; `firstmateEnv.test.ts` fails on drift) - a change there is a contract change.
+  `src/shared/personal/contracts.ts` is TYPE-ONLY and generates the workspace's `heygm-env.d.ts` (`pnpm generate:personal-env`; `firstmateEnv.test.ts` fails on drift) - a change there is a contract change.
   `plugin_kv` (migration 33, `PersonalStore`) is the one store, namespaced and capped, cleared by the D-13 purge with the compiled cache; the workspace's files are never deleted by the app.
   The words "extension" and "plugin" reach no user surface (`tests/e2e/personal-panels.spec.ts`).
 - The record, through SQL (plugin data surface, Phase B, captain's locked plan 2026-09-24; "The record, through SQL" in `docs/ui-plugins.md` is the one home): a plugin reads the app's record with one read-only query over the eleven published views `v_*_v1` - the `sql` read over `inf:sql:query`, the views a query may reach being the plugin's GRANT the host adds (`ReadGrant`), never the subscriber's args.
@@ -1023,7 +1023,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   The personal `manifest.json` is THE plugin manifest (`personalManifestSchema`; capability keys `reads`/`sql`/`integrations`/`storage`/`moves`; the retired `net`/`secrets` are refused for every source).
   `PersonalExtensions` scans a second root, `userData/plugins/<id>`, from the `plugins` table (migration 43, `PluginRecords`) and stamps `source: yours | installed`; an installed plugin is served only what the captain CONSENTED to and a tree holding `server.ts` mounts nothing.
   Install by talking: `install_plugin` (the first mate's 25th tool) -> `PluginInstaller` (npm pack `--ignore-scripts`, git hooks off, a folder; pinned) -> `checkPluginTree` -> one host consent card (`card-plugin-<id>`) -> one feed line; `personalize remove` uninstalls an added panel; the `panels` switch and safe mode cover every root, the runbooks' panels included.
-  Every panel runs ONLY in the frame realm (`src/renderer/src/frameRealm/`), the captain's own included (INF-2205 piece C): a sandboxed document at its own host `app-frame://panel-<id>/` (`FrameMountRegistry.mountPanel`, `inf:frames:mount` `kind: "panel"`) loading React, the JSX runtime and `@infinitary/ui` from `app-frame://lib/` - built by `scripts/frame-lib.ts` inside the MAIN build into `out/frame-lib/`, every file's SHA-256 baked into main (`virtual:fm-frame-lib`) and served only while its bytes match - with its own compiled files (`compilePersonalModule`, read once at mount from `PersonalExtensions.framePanelDir`, each opening with the frames' WebRTC guard) pinned in the document's import map `integrity`, under `panelFrameCsp` (the frame policy plus `script-src app-frame://lib/ app-frame://panel-<id>/`; reviewed in `docs/live-prototype-security.md` "The frame realm").
+  Every panel runs ONLY in the frame realm (`src/renderer/src/frameRealm/`), the captain's own included (INF-2205 piece C): a sandboxed document at its own host `app-frame://panel-<id>/` (`FrameMountRegistry.mountPanel`, `inf:frames:mount` `kind: "panel"`) loading React, the JSX runtime and `@heygm/ui` from `app-frame://lib/` - built by `scripts/frame-lib.ts` inside the MAIN build into `out/frame-lib/`, every file's SHA-256 baked into main (`virtual:fm-frame-lib`) and served only while its bytes match - with its own compiled files (`compilePersonalModule`, read once at mount from `PersonalExtensions.framePanelDir`, each opening with the frames' WebRTC guard) pinned in the document's import map `integrity`, under `panelFrameCsp` (the frame policy plus `script-src app-frame://lib/ app-frame://panel-<id>/`; reviewed in `docs/live-prototype-security.md` "The frame realm").
   `PanelProps` there is built over the bridge (`framePanelProps`: reads -> `inf.subscribe`, store -> the bridge's `store` verb whose slice the HOST binds, `invoke` -> the host's `server.invoke` for the captain's own and a rejection for an added panel).
   The app's own Tasks and Activity are ordinary panel folders (`src/panels/now/`, `src/panels/activity/`), compiled by the same compiler into the lib and registered first-party exactly as a panel from elsewhere is, on the same API.
   A frame panel's header press reaches its page once the page is born, drawn or not: Chromium drops focus handed to an out-of-process frame still being born, and a page that lists nothing draws nothing until the press opens something in it.

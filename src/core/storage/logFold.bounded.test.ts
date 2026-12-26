@@ -242,11 +242,8 @@ it("a log a reader holds is folded at the next look, not asked for again at once
 
 // INF-12795: SQLite kept the record's log file at the longest it ever was, through restarts too.
 it.each([
-  ["the record's", () => openDatabase(scratchDir("infinitary-log-file-record-"))],
-  [
-    "knowledge's",
-    () => KnowledgeStore.open(scratchDir("infinitary-log-file-knowledge-")).connection(),
-  ],
+  ["the record's", () => openDatabase(scratchDir("heygm-log-file-record-"))],
+  ["knowledge's", () => KnowledgeStore.open(scratchDir("heygm-log-file-knowledge-")).connection()],
 ])(
   "cuts %s log file back to 4 MB at the first write after a whole fold",
   async (_whose, opened) => {
@@ -268,7 +265,7 @@ it.each([
 );
 
 it("keeps every note of a record written while its real thread folds", async () => {
-  const db = openDatabase(scratchDir("infinitary-log-fold-record-"));
+  const db = openDatabase(scratchDir("heygm-log-fold-record-"));
   open.push(db);
   const tasks = new TaskService({ db, now: () => 1_798_000_000_000 });
   // A task's timeline keeps its newest few hundred events, so the notes go round a crew's tasks.

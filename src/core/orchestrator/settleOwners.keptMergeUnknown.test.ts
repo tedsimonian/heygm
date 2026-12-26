@@ -1074,7 +1074,7 @@ it.each([false, true])(
 
 // Intent: INF-15296, filed from INF-15113: the read-backs "label such a
 // merge already, the same as one someone made on the host, so its
-// .infinitary change waits for Apply although the app sent it". A merge the
+// .heygm change waits for Apply although the app sent it". A merge the
 // app sent whose answer never came counts as the captain's for project files
 // when a later read finds it merged at the version the app sent; a read that
 // finds a later push merged, or a pull request found merged with nothing
@@ -1181,7 +1181,7 @@ describe("a merge whose answer never came, read back merged (INF-15296)", () => 
 
 // Intent: INF-15371, filed from INF-15296: a pull request "the host's merge
 // queue merged after the app handed it over" was read as found already made,
-// "so the change's .infinitary edit waits for Apply although the app sent the
+// "so the change's .heygm edit waits for Apply although the app sent the
 // merge". A merge the app handed to the host's own merge queue under a kept
 // approval counts as the captain's for project files when the queue merges it
 // at the version handed over; one merged at a later push, or merged after the

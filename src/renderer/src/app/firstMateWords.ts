@@ -7,7 +7,7 @@ import type { ShellGet, ShellSet, ShellState } from "./store";
  * over keeps and a new run clears, holds each one's unsent words by its id.
  */
 
-const PREFIX = "infinitary.firstMateWords.";
+const PREFIX = "heygm.firstMateWords.";
 
 function storage(): Storage | null {
   try {

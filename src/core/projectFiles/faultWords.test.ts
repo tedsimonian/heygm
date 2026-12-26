@@ -15,8 +15,8 @@ const FITS = `weekly-${"summary-".repeat(7)}of-pull-requests`.slice(0, 64);
 function faultsOf(names: string[]) {
   const files = new Map<string, ProjectFileBlob>();
   for (const name of names) {
-    files.set(`.infinitary/rules/${name}.json`, { text: "{}" });
-    files.set(`.infinitary/rules/${name}.md`, { text: "Summarize." });
+    files.set(`.heygm/rules/${name}.json`, { text: "{}" });
+    files.set(`.heygm/rules/${name}.md`, { text: "Summarize." });
   }
   return parseProjectFolder(files, { zone: "America/Los_Angeles" });
 }
@@ -26,8 +26,8 @@ describe("a rule file's name fault", () => {
     expect(LONG.length).toBeGreaterThan(64);
     const words = faultsOf([LONG]).faults.map(projectFaultWords);
     expect(words).toEqual([
-      `.infinitary/rules/${LONG}.json has a name longer than 64 characters; a shorter name passes.`,
-      `.infinitary/rules/${LONG}.md has a name longer than 64 characters; a shorter name passes.`,
+      `.heygm/rules/${LONG}.json has a name longer than 64 characters; a shorter name passes.`,
+      `.heygm/rules/${LONG}.md has a name longer than 64 characters; a shorter name passes.`,
     ]);
   });
 
@@ -49,8 +49,8 @@ describe("a rule file's name fault", () => {
       .sort();
     expect(words).toEqual(
       [
-        `.infinitary/rules/${shortBad}.json has a name that is not lowercase words joined by hyphens.`,
-        `.infinitary/rules/${longBad}.json has a name that is not lowercase words joined by hyphens.`,
+        `.heygm/rules/${shortBad}.json has a name that is not lowercase words joined by hyphens.`,
+        `.heygm/rules/${longBad}.json has a name that is not lowercase words joined by hyphens.`,
       ].sort(),
     );
   });

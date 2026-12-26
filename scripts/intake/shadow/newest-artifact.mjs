@@ -17,7 +17,7 @@ import { gitHubReader } from "./github.mjs";
  * and a ref.
  */
 export const isOwnRun = (run, workflow) =>
-  run.path.split("@")[0] === `.github/workflows/${workflow}` &&
+  run.path.split("@")[0] === `.github/upstream-workflows/${workflow}` &&
   run.head_branch === "main" &&
   run.head_repository?.id === run.repository.id &&
   run.event !== "pull_request";

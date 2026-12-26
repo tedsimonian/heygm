@@ -14,7 +14,9 @@ type Step = {
   "timeout-minutes"?: number;
 };
 const { steps } = (
-  loadYamlFile(".github/workflows/android.yml") as { jobs: { journeys: { steps: Step[] } } }
+  loadYamlFile(".github/upstream-workflows/android.yml") as {
+    jobs: { journeys: { steps: Step[] } };
+  }
 ).jobs.journeys;
 const emulator = steps.findIndex(({ id }) => id === "emulator");
 const reports = steps.findIndex(({ name }) => name === "Keep the failed journeys' reports");
@@ -26,7 +28,7 @@ const linkRecords = steps.findIndex(({ name }) => name === "Keep the adb link re
  */
 function keeps(failing: number | undefined, keeping = reports): boolean {
   // A rerun of a tier's job that holds the address part, so every setup step starts.
-  const classes = "com.getinfinitary.app.journeys.AddressJourney";
+  const classes = "com.heygm.app.journeys.AddressJourney";
   const ran: Record<string, { outcome: string; outputs: Record<string, string> }> = {};
   const contexts = {
     github: { run_attempt: "2" },

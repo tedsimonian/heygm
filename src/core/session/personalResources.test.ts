@@ -5,7 +5,7 @@ import { installClaudePlugin, pluginSettings } from "../../../tests/helpers/clau
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { SKILL_TEXT } from "../axi/captainCommands";
 import { PLUGIN_SET_ROOT, readEnabledClaudePlugins } from "../claude/claudePlugins";
-import { INFINITARY_COMMAND } from "../integrations/commandWords";
+import { HEYGM_COMMAND } from "../integrations/commandWords";
 import { PERSONAL_FILE_BYTES, personalPluginSource, personalResources } from "./personalResources";
 
 function put(path: string, content: string) {
@@ -51,10 +51,10 @@ it("reads only the chosen local file and skill folders, honoring order, links, c
 
 // The captain's answer on the review of INF-1894: "Keep the skill in your skills
 // folder, but never hand it to crewmates".
-it("never hands a crewmate the skill infinitary-axi setup writes, in either skills folder", () => {
-  const home = scratchDir("infinitary-personal-command-skill-");
+it("never hands a crewmate the skill heygm-axi setup writes, in either skills folder", () => {
+  const home = scratchDir("heygm-personal-command-skill-");
   for (const root of [".agents", ".claude"]) {
-    put(join(home, root, "skills", INFINITARY_COMMAND, "SKILL.md"), SKILL_TEXT);
+    put(join(home, root, "skills", HEYGM_COMMAND, "SKILL.md"), SKILL_TEXT);
   }
   put(join(home, ".claude", "skills", "unique", "SKILL.md"), "unique body");
   expect(personalResources(home).skills.map((skill) => skill.name)).toEqual(["unique"]);
@@ -67,7 +67,7 @@ describe("the skills of the person's turned-on Claude Code plugins", () => {
   /** The setting as the reader reads it with no organization policy. */
   const on = (plugins: Record<string, unknown>) => ({ enabled: { plugins, skillsDir: true } });
   it("serves each turned-on plugin's skills, organization first, an unset plugin by its default", async () => {
-    const home = scratchDir("infinitary-personal-plugins-");
+    const home = scratchDir("heygm-personal-plugins-");
     const security = installClaudePlugin(home, { name: "claude-security" });
     const design = installClaudePlugin(home, { name: "frontend-design" });
     const plugins = async (own: Record<string, unknown>, organization?: Record<string, unknown>) =>
@@ -100,7 +100,7 @@ describe("the skills of the person's turned-on Claude Code plugins", () => {
   });
 
   it("follows an update to the new folder, its digest moving only with a skill's text", () => {
-    const home = scratchDir("infinitary-personal-plugin-update-");
+    const home = scratchDir("heygm-personal-plugin-update-");
     const old = installClaudePlugin(home, { name: "claude-security", version: "0.12.0" });
     const turned = on({ [old.id]: true });
     const before = personalResources(home, new Set(), turned);
@@ -114,12 +114,12 @@ describe("the skills of the person's turned-on Claude Code plugins", () => {
     );
     // A plugin turned off leaves the digest a home without plugins has.
     expect(personalResources(home, new Set(), on({ [old.id]: false })).digests).toEqual(
-      personalResources(scratchDir("infinitary-personal-no-plugins-")).digests,
+      personalResources(scratchDir("heygm-personal-no-plugins-")).digests,
     );
   });
 
   it("counts a plugin folder saved under ~/.claude/skills and ranks plugin skills below the person's own", () => {
-    const home = scratchDir("infinitary-personal-plugin-saved-");
+    const home = scratchDir("heygm-personal-plugin-saved-");
     const saved = join(home, ".claude", "skills", "rivets-plugin");
     put(join(saved, ".claude-plugin", "plugin.json"), JSON.stringify({ name: "rivets" }));
     put(join(saved, "skills", "rivets", "SKILL.md"), "rivets body");
@@ -145,7 +145,7 @@ describe("the skills of the person's turned-on Claude Code plugins", () => {
   });
 
   it("leaves out the folders saved under ~/.claude/skills where the organization's marketplace rules turn that scan off", async () => {
-    const home = scratchDir("infinitary-personal-plugin-policy-");
+    const home = scratchDir("heygm-personal-plugin-policy-");
     const saved = join(home, ".claude", "skills", "rivets-plugin");
     put(join(saved, ".claude-plugin", "plugin.json"), JSON.stringify({ name: "rivets" }));
     put(join(saved, "skills", "rivets", "SKILL.md"), "rivets body");
@@ -169,9 +169,9 @@ describe("the skills of the person's turned-on Claude Code plugins", () => {
 // settings or from a set kept from the home (docs/managed-policy.md).
 describe("the Claude Code plugin skills policy", () => {
   it("reads no plugin from a kept set, and leaves the person's own skills in", async () => {
-    const source = scratchDir("infinitary-personal-plugin-source-");
+    const source = scratchDir("heygm-personal-plugin-source-");
     const plugin = installClaudePlugin(source, { name: "claude-security" });
-    const kept = scratchDir("infinitary-personal-kept-");
+    const kept = scratchDir("heygm-personal-kept-");
     cpSync(plugin.root, join(kept, ...PLUGIN_SET_ROOT.split("/"), plugin.id), { recursive: true });
     put(
       join(kept, ".agents", "skills", "rivets", "SKILL.md"),

@@ -14,7 +14,7 @@ import type { Plugin, ViteDevServer } from "vite";
  * 2 GB V8 gives Node on a 7 GB hosted Mac, and its worker died (INF-16717).
  *
  * Every worker asks Vitest's own process for its modules, so this plugin
- * serves one module there, `virtual:infinitary-axi-process`, whose first load
+ * serves one module there, `virtual:heygm-axi-process`, whose first load
  * builds the command process in a Node process of its own and whose default
  * export is the built file. Vitest keeps each module it served, so every
  * later ask in the run, from any file, gets the same file.
@@ -24,11 +24,11 @@ import type { Plugin, ViteDevServer } from "vite";
  * gives a worker's `bundleAxiProcess()` the module.
  */
 
-export const AXI_PROCESS_RUN_MODULE = "virtual:infinitary-axi-process";
+export const AXI_PROCESS_RUN_MODULE = "virtual:heygm-axi-process";
 const RESOLVED = `\0${AXI_PROCESS_RUN_MODULE}`;
 
 /** The run's folder for its built command process. */
-export const AXI_PROCESS_RUN_DIR = "INFINITARY_AXI_PROCESS_RUN_DIR";
+export const AXI_PROCESS_RUN_DIR = "HEYGM_AXI_PROCESS_RUN_DIR";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const BUILD = fileURLToPath(new URL("./axiProcessBuild.ts", import.meta.url));
@@ -38,7 +38,7 @@ export function axiProcessRunBundle(): Plugin {
   let built: Promise<string> | undefined;
   const servers = new Set<ViteDevServer>();
   return {
-    name: "infinitary:axi-process-run-bundle",
+    name: "heygm:axi-process-run-bundle",
     configureServer(server) {
       servers.add(server);
     },

@@ -19,10 +19,10 @@ describe("the doors that bring a card or a release note forward, driven through 
   let core: Core;
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-core-");
+    userDataDir = scratchDir("heygm-core-");
     // The same isolation e2e uses: no pi.dev catalog fetch, quota off files.
     process.env.PI_OFFLINE = "1";
-    quotaFixture("infinitary-core-quota-", [
+    quotaFixture("heygm-core-quota-", [
       {
         provider: "codex",
         label: "Codex",
@@ -42,7 +42,7 @@ describe("the doors that bring a card or a release note forward, driven through 
     await core?.services.workspace.deletionsSettled();
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
   });
 
   it("brings a closed card forward through the one show-card door for the captain and Firstmate alike", async () => {

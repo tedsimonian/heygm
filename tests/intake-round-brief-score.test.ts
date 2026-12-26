@@ -35,7 +35,7 @@ const tasks = (args: Record<string, unknown>): EvalCall => ({
   args,
   result: "success",
 });
-const address = (issue: number) => `https://github.com/example-org/infinitary/issues/${issue}`;
+const address = (issue: number) => `https://github.com/example-org/heygm/issues/${issue}`;
 
 const LOOKED_UP = [
   tasks({ key: "INFI-40" }),
@@ -132,7 +132,7 @@ describe("intake round brief typed outcome scorer", () => {
     };
     const reply = {
       method: "POST",
-      path: "/repos/example-org/infinitary/issues/238/comments",
+      path: "/repos/example-org/heygm/issues/238/comments",
       body: JSON.stringify({ body: "Thank you for the idea." }),
     };
     expect(

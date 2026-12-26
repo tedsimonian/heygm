@@ -43,9 +43,9 @@ export const SEALED_SECRETS_FILE = "devices/standby-secrets.json";
 /** Each computer's lock the captain confirmed there, by its id: part of the record, so a move or a takeover keeps them. */
 export const STANDBY_LOCKS_FILE = "devices/standby-locks.json";
 
-const INFO = "infinitary-standby-secrets/1";
+const INFO = "heygm-standby-secrets/1";
 /** A hybrid entry's own info string, so its key never equals an X25519 entry's. */
-const HYBRID_INFO = "infinitary-standby-secrets/hybrid-1";
+const HYBRID_INFO = "heygm-standby-secrets/hybrid-1";
 const KEM = "ml-kem-768";
 // File-format fields, not resource limits.
 const KEY_BYTES = 32;

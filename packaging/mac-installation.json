@@ -1,5 +1,5 @@
 {
-  "attribute": "com.getinfinitary.installation",
+  "attribute": "com.heygm.installation",
   "path": "Contents/Info.plist",
   "direct": "1:direct",
   "homebrewPrefix": "1:homebrew:"

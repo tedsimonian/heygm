@@ -7,7 +7,7 @@ import { sinceLastUser } from "../providerRequest";
  * through `use_integration`, and it says what came back.
  */
 export const X_SEARCH_MARKER = "search X for what people say about the launch";
-export const X_SEARCH_QUERY = "infinitary launch";
+export const X_SEARCH_QUERY = "heygm launch";
 export const X_SEARCH_REASON = "You asked what people say about the launch on X.";
 
 export const xSearch: Scenario =

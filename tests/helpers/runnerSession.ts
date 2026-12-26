@@ -30,8 +30,8 @@ const APP_GIT_VARIABLES = new Set([
   "GIT_ASKPASS",
   "GIT_CONFIG_PARAMETERS",
   "GIT_TERMINAL_PROMPT",
-  "INFINITARY_GIT_KEY",
-  "INFINITARY_GIT_SIGNIN_DIR",
+  "HEYGM_GIT_KEY",
+  "HEYGM_GIT_SIGNIN_DIR",
 ]);
 
 function fromRunnerSession(name: string): boolean {

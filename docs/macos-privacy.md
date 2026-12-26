@@ -1,8 +1,8 @@
 # macOS's privacy questions and the crew's programs
 
 macOS protects the folders where other apps keep their private data.
-When a process the app started reads one, macOS asks a person "Infinitary would like to access data from other apps."
-It names Infinitary because Infinitary started the crewmate, and the crewmate never sees the dialog: its command waits until a person answers or stops it.
+When a process the app started reads one, macOS asks a person "HeyGM would like to access data from other apps."
+It names HeyGM because HeyGM started the crewmate, and the crewmate never sees the dialog: its command waits until a person answers or stops it.
 A crewmate's search of the whole disk or the home folder is what walks into those folders (INF-1217).
 
 ## Fewer searches
@@ -70,8 +70,8 @@ The privacy watch above does not see these questions: it keeps App Data requests
 
 ## A crewmate's program and the microphone
 
-macOS gives a permission to a whole app and holds Infinitary responsible for every program it starts.
-So once a person allows Infinitary the microphone for dictation and calls, any program a crewmate runs could open it with no question.
+macOS gives a permission to a whole app and holds HeyGM responsible for every program it starts.
+So once a person allows HeyGM the microphone for dictation and calls, any program a crewmate runs could open it with no question.
 The app stops such a program as soon as macOS's log names it (`CaptureWatch`, `src/core/privacy/captureWatch.ts`), on the home and on every Mac that runs work for it.
 
 `CAPTURE_DEVICES` (`src/shared/captureDevices.ts`) is the one list of what is watched: macOS's name for the permission, the wake's word and the Activity lines.
@@ -126,7 +126,7 @@ What it does not do:
 ## Stand-ins
 
 A development run takes a stand-in for the log reader,
-`INFINITARY_PRIVACY_LOG`;
+`HEYGM_PRIVACY_LOG`;
 every journey runs one that prints nothing unless the spec names its own (`tests/helpers/privacyLogStandIn.ts`),
 in the launched app and,
 through `tests/e2e/globalSetup.ts`,

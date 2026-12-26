@@ -1,17 +1,17 @@
 ---
 title: Fichiers du projet
-description: Gardez les automatisations, les procédures, les panneaux et certains réglages d’un dépôt à côté de son code, dans un dossier .infinitary, pour que tous ceux qui y travaillent les partagent.
+description: Gardez les automatisations, les procédures, les panneaux et certains réglages d’un dépôt à côté de son code, dans un dossier .heygm, pour que tous ceux qui y travaillent les partagent.
 ---
 
-Un dépôt peut garder certains de ses propres réglages, ses automatisations, ses procédures et ses panneaux à côté de son code, dans un dossier `.infinitary` à sa racine.
-Tous ceux qui ajoutent le dépôt à Infinitary partagent alors ses réglages, ses automatisations, ses procédures et ses panneaux, et une modification de ceux-ci est relue et fusionnée comme toute autre modification.
-Infinitary lit le dossier uniquement sur la branche par défaut du dépôt : une modification sur une autre branche, ou pas encore enregistrée dans un commit, ne change rien.
+Un dépôt peut garder certains de ses propres réglages, ses automatisations, ses procédures et ses panneaux à côté de son code, dans un dossier `.heygm` à sa racine.
+Tous ceux qui ajoutent le dépôt à HeyGM partagent alors ses réglages, ses automatisations, ses procédures et ses panneaux, et une modification de ceux-ci est relue et fusionnée comme toute autre modification.
+HeyGM lit le dossier uniquement sur la branche par défaut du dépôt : une modification sur une autre branche, ou pas encore enregistrée dans un commit, ne change rien.
 Un fichier peut décrire un réglage, une automatisation, une procédure ou un panneau, mais jamais approuver quoi que ce soit à votre place : une nouvelle automatisation, une nouvelle procédure ou un nouveau panneau attend que vous l’activiez.
 
 ## Le dossier {#the-folder}
 
 ```
-.infinitary/
+.heygm/
   settings.json
   rules/
     weekly-tidy.json
@@ -31,7 +31,7 @@ Un fichier peut décrire un réglage, une automatisation, une procédure ou un p
 - Chaque dossier dans `runbooks` est une procédure du projet.
 - Chaque dossier dans `panels` est un panneau du projet.
 
-Infinitary ne lit aucun autre fichier du dossier, et nomme sur la page du projet tout autre fichier qu’il y trouve.
+HeyGM ne lit aucun autre fichier du dossier, et nomme sur la page du projet tout autre fichier qu’il y trouve.
 Chaque fichier est facultatif, et chaque fichier hors de `runbooks` et `panels` contient au plus 64 Ko de texte.
 
 ## Réglages {#settings}
@@ -41,7 +41,7 @@ Chacun est facultatif :
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-settings.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-settings.schema.json",
   "scope": "The website and its blog.",
   "rigor": "reviewed",
   "requireChecks": true,
@@ -69,7 +69,7 @@ Chaque automatisation tient en deux fichiers du même nom, sa clé : des lettres
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-rule.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-rule.schema.json",
   "name": "Weekly tidy",
   "when": {
     "kind": "weekly",
@@ -101,7 +101,7 @@ Say which ones to drop.
 - `timeZone` est un nom comme `"America/New_York"`.
   Sans lui, une automatisation quotidienne ou hebdomadaire s’exécute dans le fuseau horaire de l’ordinateur où vit votre second.
 
-Infinitary affiche chaque automatisation dans **Réglages → Automatisation** avec le fichier et la version dont elle vient.
+HeyGM affiche chaque automatisation dans **Réglages → Automatisation** avec le fichier et la version dont elle vient.
 Une nouvelle commence comme brouillon et ne s’exécute qu’une fois que vous l’activez, comme toute automatisation (voir [La mettre en marche](/fr/automation/#turn-it-on)).
 **Configuration** affiche son nom, ses horaires et sa consigne sans les modifier : modifiez plutôt ses fichiers.
 Vous pouvez toujours la mettre en pause et la reprendre.
@@ -120,26 +120,26 @@ Les panneaux qu’il nomme s’affichent dans ce projet tant que la procédure e
 
 Une nouvelle procédure arrive désactivée et ne guide personne.
 Activez-la dans **Réglages → Procédures**, sous **De vos projets**, puis choisissez **L’ajouter** sur la carte qui nomme le dépôt, la version, ce à quoi elle accède et toute procédure intégrée qu’elle désactive.
-Infinitary garde une copie de cette version, et seule la copie guide quelqu’un : votre second, et l’équipage des tâches de ce projet.
+HeyGM garde une copie de cette version, et seule la copie guide quelqu’un : votre second, et l’équipage des tâches de ce projet.
 
 ## Panneaux {#panels}
 
 Chaque dossier dans `panels`, comme `panels/deploys/`, est un panneau pour le projet auquel appartient le dépôt.
 Il contient un `manifest.json` et un `panel.tsx`, comme tout panneau ajouté, sans `name` ni `version`, puisque le dépôt en est l’auteur et que chaque commit en est une version.
-Un dossier de panneau ne peut pas contenir de `server.ts` : un panneau venu d’un projet n’exécute aucun code à lui dans Infinitary, et le dossier est nommé sur la page du projet.
+Un dossier de panneau ne peut pas contenir de `server.ts` : un panneau venu d’un projet n’exécute aucun code à lui dans HeyGM, et le dossier est nommé sur la page du projet.
 Un dépôt apporte au plus 20 panneaux, et le nom d’un dossier est fait de mots en minuscules reliés par des traits d’union.
 
 Un nouveau panneau arrive désactivé et ne s’affiche nulle part.
 Activez-le dans **Réglages → Panneaux**, sous **De vos projets**, puis choisissez **L’ajouter** sur la carte qui nomme le dépôt, la version, et ce que le panneau lit, les services qu’il joint, s’il déplace des tâches et les réglages qu’il modifie.
-Infinitary garde une copie de cette version, ne l’affiche que dans ce projet, et garde ce que vous avez accepté.
+HeyGM garde une copie de cette version, ne l’affiche que dans ce projet, et garde ce que vous avez accepté.
 Voir [Les panneaux de vos projets](/fr/panels/#panels-from-your-projects) pour la façon dont il s’affiche.
 
 ## Quand une modification s’applique {#when-a-change-takes-effect}
 
-- Une modification qu’Infinitary a fusionnée s’applique dès qu’elle est sur la branche par défaut, que vous ayez cliqué sur sa carte de fusion ou qu’elle ait été fusionnée d’elle-même, comme le permettent les réglages de votre projet ou une consigne.
+- Une modification qu’HeyGM a fusionnée s’applique dès qu’elle est sur la branche par défaut, que vous ayez cliqué sur sa carte de fusion ou qu’elle ait été fusionnée d’elle-même, comme le permettent les réglages de votre projet ou une consigne.
   Si elle y arrive depuis votre branche de travail en un seul commit écrasé, elle attend **Appliquer** à la place.
   Elle attend aussi **Appliquer** si l’hébergeur du projet a fusionné des commits poussés après l’approbation de la fusion.
-- Toute autre modification attend, comme celle qu’une autre personne a fusionnée en dehors d’Infinitary, ou celle poussée directement sur la branche par défaut.
+- Toute autre modification attend, comme celle qu’une autre personne a fusionnée en dehors d’HeyGM, ou celle poussée directement sur la branche par défaut.
   La page du projet, ou celle de l’automatisation, affiche **Avant**, **Après** et **Appliquer**, et garde ce que vous avez approuvé jusqu’à ce que vous choisissiez **Appliquer**.
 - Quand vous ajoutez un dépôt dont le dossier définit déjà quelque chose, ses réglages attendent **Appliquer**, ses automatisations arrivent comme brouillons et ses procédures arrivent désactivées.
 - Une procédure suit la même règle : une modification qui vous attend affiche chaque fichier modifié sous **De vos projets** dans **Réglages → Procédures**, avec **Avant**, **Après** et **Appliquer**, et la version que vous avez ajoutée continue de guider jusqu’à ce que vous choisissiez **Appliquer**.
@@ -157,7 +157,7 @@ Un fichier qui nomme l’un d’eux n’est pas utilisé, et la page du projet n
 
 ## Quand un fichier pose problème {#when-a-file-has-a-problem}
 
-Un fichier qu’Infinitary ne peut pas utiliser, par exemple parce qu’il n’est pas du JSON valide, nomme un réglage inconnu, a un fichier d’automatisation sans son partenaire, a une consigne vide ou s’exécute plus souvent que toutes les 15 minutes, est nommé sur la page du projet dans **Réglages → Projets**, avec la version qu’Infinitary a lue.
+Un fichier qu’HeyGM ne peut pas utiliser, par exemple parce qu’il n’est pas du JSON valide, nomme un réglage inconnu, a un fichier d’automatisation sans son partenaire, a une consigne vide ou s’exécute plus souvent que toutes les 15 minutes, est nommé sur la page du projet dans **Réglages → Projets**, avec la version qu’HeyGM a lue.
 Votre second vous le dit aussi dans une note, une fois pour chaque version qui pose problème.
 Un problème ne retient que son propre fichier : une automatisation garde sa dernière version appliquée, les réglages gardent la leur, et tout le reste du dossier s’applique toujours.
 
@@ -165,9 +165,9 @@ Un problème ne retient que son propre fichier : une automatisation garde sa der
 
 Un éditeur qui comprend JSON Schema, comme Visual Studio Code, vérifie un fichier et suggère ses champs quand le fichier nomme son schéma dans `$schema` :
 
-- `https://docs.getinfinitary.com/schemas/project-settings.schema.json` pour `settings.json`
-- `https://docs.getinfinitary.com/schemas/project-rule.schema.json` pour le fichier `.json` de chaque automatisation
-- `https://docs.getinfinitary.com/schemas/project-runbook.schema.json` pour le `runbook.json` de chaque procédure
+- `https://docs.heygm.invalid/schemas/project-settings.schema.json` pour `settings.json`
+- `https://docs.heygm.invalid/schemas/project-rule.schema.json` pour le fichier `.json` de chaque automatisation
+- `https://docs.heygm.invalid/schemas/project-runbook.schema.json` pour le `runbook.json` de chaque procédure
 
 ## Pour la suite {#next}
 

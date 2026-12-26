@@ -124,7 +124,7 @@ import {
  * 10), and removes the app.
  */
 
-const evidence = process.env.INFINITARY_INSTALLED_EVIDENCE;
+const evidence = process.env.HEYGM_INSTALLED_EVIDENCE;
 
 /** The profile a launch's copy was started with, from its command line (`askPersonWord`). */
 function userDataDirOf(commandLine: string): string {
@@ -162,9 +162,9 @@ async function diagnosticReading<T>(read: Promise<T>): Promise<T | { error: stri
 async function keepMissedStart(page: Page, key: string): Promise<void> {
   if (!evidence) return;
   const task = page.evaluate(async (wanted) => {
-    const row = (await window.infinitary.tasks.board()).tasks.find((task) => task.key === wanted);
+    const row = (await window.heygm.tasks.board()).tasks.find((task) => task.key === wanted);
     if (!row) return null;
-    const detail = await window.infinitary.tasks.detail(row.id);
+    const detail = await window.heygm.tasks.detail(row.id);
     return {
       projectId: row.projectId,
       status: row.status,
@@ -179,7 +179,7 @@ async function keepMissedStart(page: Page, key: string): Promise<void> {
     };
   }, key);
   const feed = page.evaluate(async (wanted) => {
-    const lines = await window.infinitary.feed.recent();
+    const lines = await window.heygm.feed.recent();
     return lines.filter((line) => line.taskKey === wanted).map(({ at, event }) => ({ at, event }));
   }, key);
   const activity = (async () => {
@@ -221,7 +221,7 @@ async function keepMissedStart(page: Page, key: string): Promise<void> {
 test.afterEach(() => {
   const info = test.info();
   if (!evidence || info.status === info.expectedStatus) return;
-  const dataDir = join(process.env.APPDATA as string, "infinitary");
+  const dataDir = join(process.env.APPDATA as string, "heygm");
   const read = (file: string) => {
     try {
       return readFileSync(join(dataDir, file), "utf8");
@@ -258,7 +258,7 @@ test.afterEach(() => {
     ),
   );
   // Named once the installer's step found the app.
-  const installed = process.env.INFINITARY_INSTALLED_APP;
+  const installed = process.env.HEYGM_INSTALLED_APP;
   if (!installed) return;
   const again = spawnSync(installed, ["work", "run"], { encoding: "utf8", timeout: 30_000 });
   keep(
@@ -278,8 +278,8 @@ test.afterEach(() => {
  * "Automatic on a Windows home").
  */
 function nodeProject(git: string): string {
-  const dir = scratchDir("infinitary-windows-repo-");
-  const origin = scratchDir("infinitary-windows-origin-");
+  const dir = scratchDir("heygm-windows-repo-");
+  const origin = scratchDir("heygm-windows-origin-");
   execFileSync(git, ["init", "--bare", "--initial-branch=main", origin]);
   const run = (...args: string[]) => execFileSync(git, ["-C", dir, ...args]);
   run("init", "--initial-branch=main");
@@ -294,7 +294,7 @@ function nodeProject(git: string): string {
         private: true,
         type: "module",
         scripts: { build: "node build.mjs", test: "node --test" },
-        packageManager: process.env.INFINITARY_WINDOWS_PNPM ?? undefined,
+        packageManager: process.env.HEYGM_WINDOWS_PNPM ?? undefined,
       },
       null,
       2,
@@ -334,9 +334,9 @@ test("the Windows installer installs for this person, offers Git, starts the com
     expect(location.toLowerCase().startsWith(join(localAppData, "Programs").toLowerCase())).toBe(
       true,
     );
-    executable = join(location, "Infinitary.exe");
+    executable = join(location, "HeyGM.exe");
     expect(existsSync(executable)).toBe(true);
-    process.env.INFINITARY_INSTALLED_APP = executable;
+    process.env.HEYGM_INSTALLED_APP = executable;
     const start = startMenuEntry();
     keep("start-menu.json", JSON.stringify(start, null, 2));
     expect(start?.appId).toBe(windowsAppUserModelId(true));
@@ -350,7 +350,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
     expect(top.map((process) => process.parent.toLowerCase())).toEqual(["explorer.exe"]);
   });
 
-  await test.step("while the Git offer holds the data folder with no door open yet, the link command says Infinitary is open here but did not answer", async () => {
+  await test.step("while the Git offer holds the data folder with no door open yet, the link command says HeyGM is open here but did not answer", async () => {
     // The window takes the folder's lock, a file Chromium holds open that names no process, before
     // it offers Git, and opens the door the command asks at only once the offer is answered.
     let said = "";
@@ -409,7 +409,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
     await expect
       .poll(
         () =>
-          readdirSync(join(appData, "infinitary"), { withFileTypes: true }).some((entry) =>
+          readdirSync(join(appData, "heygm"), { withFileTypes: true }).some((entry) =>
             entry.name.endsWith(".db"),
           ),
         { timeout: 120_000 },
@@ -420,7 +420,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
   });
 
   await test.step("once Git is in place the window starts the command through this person's Task Scheduler, and start-at-boot sets it to start at sign-in", async () => {
-    const dataDir = join(appData, "infinitary");
+    const dataDir = join(appData, "heygm");
     const label = runLabelOf("release");
     const user = userInfo().username;
     const keepTask = (name: string) => keep(name, JSON.stringify(runTask(label), null, 2));
@@ -544,7 +544,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       const holder = await holdLockAsStandIn({
         lockFile: join(dataDir, "lockfile"),
         window: lockWindow,
-        control: scratchDir("infinitary-windows-holder-"),
+        control: scratchDir("heygm-windows-holder-"),
       });
       holders.push(holder);
       return holder;
@@ -753,7 +753,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
     await stopRun();
     expect(await commandPipeHeld(commandPipe(dataDir))).toBe(false);
 
-    // `infinitary start-at-boot` turns the sign-in trigger on and starts it now.
+    // `heygm start-at-boot` turns the sign-in trigger on and starts it now.
     const set = execFileSync(executable, ["start-at-boot"], { encoding: "utf8" });
     keep("start-at-boot.txt", set);
     expect(set).toContain(BOOT_WORDS.windowsSet(user)[0]);
@@ -876,13 +876,13 @@ test("the Windows installer installs for this person, offers Git, starts the com
     const launched = await launchInstalled({ scenarios: [windowsCrew] });
     try {
       const { page, mockProvider } = launched;
-      const health = await page.evaluate(() => window.infinitary.app.healthcheck());
+      const health = await page.evaluate(() => window.heygm.app.healthcheck());
       expect(health.platform).toBe("win32");
       // The 40% default wash leaves a shown Windows window opaque.
       await expectOpaqueVoid(page);
       const repo = nodeProject(join(gitRoot, "cmd", "git.exe"));
       const { repo: project } = await page.evaluate(
-        (path) => window.infinitary.repos.setup({ kind: "adopt", path }),
+        (path) => window.heygm.repos.setup({ kind: "adopt", path }),
         repo,
       );
       expect(project.runsOn).toBe(AUTOMATIC_COMPUTER);
@@ -904,11 +904,11 @@ test("the Windows installer installs for this person, offers Git, starts the com
       // Automatic chose this PC, with none of its checks refusing it: the
       // installed app's start runs on the default model, which notes the
       // choice on the task rather than saving a placement record.
-      const id = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+      const id = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
         (task) => task.key === key,
       )?.id;
       const { activityLog } = await page.evaluate(
-        (taskId) => window.infinitary.tasks.detail(taskId),
+        (taskId) => window.heygm.tasks.detail(taskId),
         id ?? "",
       );
       keep("activity.json", JSON.stringify(activityLog ?? null, null, 2));
@@ -920,7 +920,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       // figure. Each read renews sampling, so the first may still be stale.
       const homeReading = () =>
         page.evaluate(async () => {
-          const view = await window.infinitary.plugins.read("computers.resources", {});
+          const view = await window.heygm.plugins.read("computers.resources", {});
           return view.computers.find((row) => row.computerId === null)?.reading ?? null;
         });
       await expect
@@ -967,7 +967,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
     // shows the load this check proves the shipped files make.
     let bare: ReturnType<typeof speechLibraryProviders> | null = null;
     if (systemRuntime.length === 0) {
-      const alone = scratchDir("infinitary-speech-library-alone-");
+      const alone = scratchDir("heygm-speech-library-alone-");
       for (const file of readdirSync(library))
         if (!VC_RUNTIME_FILES.includes(file)) copyFileSync(join(library, file), join(alone, file));
       bare = speechLibraryProviders(alone);
@@ -980,7 +980,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
     const graphicsCard = vendors.some((vendor) => vendor !== "1414");
     const launched = await launchInstalled();
     try {
-      const { where } = await launched.page.evaluate(() => window.infinitary.voice.recognizer());
+      const { where } = await launched.page.evaluate(() => window.heygm.voice.recognizer());
       const voiceLog = join(launched.userDataDir, "logs", "voice.log");
       await expect.poll(() => existsSync(voiceLog), { timeout: 30_000 }).toBe(true);
       const logged = readFileSync(voiceLog, "utf8");
@@ -994,11 +994,11 @@ test("the Windows installer installs for this person, offers Git, starts the com
     }
   });
 
-  await test.step("crew task commands answer from Windows PowerShell 5.1 and PowerShell 7, preserve quotes and JSON, claim the shell job for heavy runs, and keep infinitary-axi refused", async () => {
-    const pwsh7 = process.env.INFINITARY_WINDOWS_PWSH7;
+  await test.step("crew task commands answer from Windows PowerShell 5.1 and PowerShell 7, preserve quotes and JSON, claim the shell job for heavy runs, and keep heygm-axi refused", async () => {
+    const pwsh7 = process.env.HEYGM_WINDOWS_PWSH7;
     if (!pwsh7 || !existsSync(pwsh7)) {
       throw new Error(
-        `INFINITARY_WINDOWS_PWSH7 must name the pinned portable PowerShell 7 executable (got ${pwsh7 ?? "unset"})`,
+        `HEYGM_WINDOWS_PWSH7 must name the pinned portable PowerShell 7 executable (got ${pwsh7 ?? "unset"})`,
       );
     }
     const axiBinDir = join(dirname(executable), "resources", "axi-bin");
@@ -1044,7 +1044,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       keep("same-user-console.txt", consoleText(consolePid));
       if (evidence) screenshot(join(evidence, "same-user-console.png"));
       expect(home.pairing.list()).toEqual([]);
-      expect(new JoinedHome(join(appData, "infinitary", "work")).read()).toBeNull();
+      expect(new JoinedHome(join(appData, "heygm", "work")).read()).toBeNull();
     } finally {
       if (consolePid) closeProcessTree(consolePid);
       await home.close();
@@ -1052,7 +1052,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
   });
 
   await test.step("it joins a home with the Devices line for another Windows user, its yes typed in a PowerShell console, runs the home's work through this person's Task Scheduler in an owner-only folder, keeps a copy of the home's record and puts a newer one in place, starts it again after it crashed with its copy as it was, and leaves it when the home removes it", async () => {
-    const workDir = join(appData, "infinitary", "work");
+    const workDir = join(appData, "heygm", "work");
     const label = serviceLabel("release");
     const me = await thisDeviceUser({ platform: "win32" });
     if (!me || !("sid" in me)) throw new Error("Windows did not say which user this is");
@@ -1061,7 +1061,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
     try {
       const { link } = home.pairing.invite({ kind: "work", at: `127.0.0.1:${home.port}` });
       // The line Devices on a Windows home shows for another user on that PC,
-      // naming Infinitary in the folder of whoever runs it.
+      // naming HeyGM in the folder of whoever runs it.
       const line = joinCommand({
         for: "another-user",
         link,
@@ -1164,7 +1164,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
   });
 
   await test.step("the window joins a home by its pasted link and sets up the same Task Scheduler work, which leaves when the home removes it; asked to approve secret uses, it says it needs Windows Hello and keeps no key", async () => {
-    const dataDir = join(appData, "infinitary");
+    const dataDir = join(appData, "heygm");
     const workDir = join(dataDir, "work");
     const label = serviceLabel("release");
     const home = await standInHome({ anotherComputer: true, asksApproval: true });
@@ -1176,7 +1176,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       if (!started) throw new Error("the window's command is not running");
       // Joining starts the window over, so its answer may never return to this page.
       await launched.page.evaluate((text) => {
-        void window.infinitary.devices.join(text);
+        void window.heygm.devices.join(text);
       }, link);
       await expect.poll(() => home.pairing.list().length, { timeout: 120_000 }).toBe(1);
       const [device] = home.pairing.list();
@@ -1249,16 +1249,16 @@ test("the Windows installer installs for this person, offers Git, starts the com
   });
 
   await test.step("the window joins a home by its address across a handshake as slow as a network's with Windows' own ssh.exe, which reads the server's check line and signs in with the person's key; a port nobody answers reads as SSH off, and the PC offers no add by address", async () => {
-    const serverDir = process.env.INFINITARY_WINDOWS_SSHD;
-    if (!serverDir) throw new Error("windows.yml named no SSH server (INFINITARY_WINDOWS_SSHD)");
-    const dataDir = join(appData, "infinitary");
+    const serverDir = process.env.HEYGM_WINDOWS_SSHD;
+    if (!serverDir) throw new Error("windows.yml named no SSH server (HEYGM_WINDOWS_SSHD)");
+    const dataDir = join(appData, "heygm");
     const workDir = join(dataDir, "work");
     const label = serviceLabel("release");
     const user = userInfo().username;
     const home = await standInHome({ anotherComputer: true });
     // The home's data folder, where the join's fixed command finds its door
-    // as it finds an open Infinitary's on a Mac or a Linux computer.
-    const homeData = scratchDir("infinitary-windows-door-");
+    // as it finds an open HeyGM's on a Mac or a Linux computer.
+    const homeData = scratchDir("heygm-windows-door-");
     const door = await PhoneDoor.open({
       dir: join(homeData, PHONE_DOOR_FOLDER),
       invite: () => home.pairing.invite({ kind: "mac", at: `127.0.0.1:${home.port}` }),
@@ -1281,14 +1281,14 @@ test("the Windows installer installs for this person, offers Git, starts the com
       await joinReady(launched.page);
       // A Windows PC's own ssh keeps no control connection, so its first mate adds no computer by
       // its address and Devices offers only the link and the command (docs/windows.md).
-      const addresses = await launched.page.evaluate(() => window.infinitary.devices.addresses());
+      const addresses = await launched.page.evaluate(() => window.heygm.devices.addresses());
       expect(addresses.addsByAddress).toBe(false);
 
       // Nothing listens at that port: ssh.exe and the port probe are refused, and the join says SSH
       // is off there.
       const nobody = `ssh://${user}@127.0.0.1:${await claimedPort()}`;
       const refused = await launched.page.evaluate(
-        (address) => window.infinitary.devices.joinAt(address),
+        (address) => window.heygm.devices.joinAt(address),
         nobody,
       );
       keep("address-join-refused.json", JSON.stringify(refused, null, 2));
@@ -1300,7 +1300,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       // from 8.5 on does, so the PC never runs it (hostKey.ts).
       const asking = Date.now();
       const asked = await launched.page.evaluate(
-        (address) => window.infinitary.devices.joinAt(address),
+        (address) => window.heygm.devices.joinAt(address),
         sshd.address,
       );
       keep(
@@ -1314,7 +1314,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       // The yes: ssh.exe signs in with the person's own key, runs the fixed command there, and the
       // home's door answers a one-use link, which the window keeps out of the page.
       const held = await launched.page.evaluate(
-        ([address, line]) => window.infinitary.devices.joinAt(address, { confirm: line }),
+        ([address, line]) => window.heygm.devices.joinAt(address, { confirm: line }),
         [sshd.address, asked.line] as const,
       );
       keep("address-join-held.json", JSON.stringify(held, null, 2));
@@ -1322,7 +1322,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       if (evidence) screenshot(join(evidence, "address-join-asks.png"));
       // Joining starts the window over, so its answer may never return to this page.
       await launched.page.evaluate(() => {
-        void window.infinitary.devices.joinHeld("join");
+        void window.heygm.devices.joinHeld("join");
       });
       await expect.poll(() => home.pairing.list().length, { timeout: 120_000 }).toBe(1);
       const [device] = home.pairing.list();
@@ -1361,9 +1361,9 @@ test("the Windows installer installs for this person, offers Git, starts the com
   await test.step("the window joins a throwaway home on another computer by its pasted link, runs its work over the network, and leaves when that home removes it", async () => {
     // Only a run asked with such a link (windows.yml's `home_link`); the
     // home on the other computer drives the rest and removes this PC.
-    const link = process.env.INFINITARY_WINDOWS_HOME_LINK?.trim();
+    const link = process.env.HEYGM_WINDOWS_HOME_LINK?.trim();
     if (!link) return;
-    const dataDir = join(appData, "infinitary");
+    const dataDir = join(appData, "heygm");
     const workDir = join(dataDir, "work");
     const label = serviceLabel("release");
     const launched = await launchInstalled({ ownDataDir: dataDir });
@@ -1377,7 +1377,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       // its answer never returns.
       const answer = await Promise.race([
         launched.page
-          .evaluate((text) => window.infinitary.devices.join(text), link)
+          .evaluate((text) => window.heygm.devices.join(text), link)
           .then((outcome) => JSON.stringify(outcome))
           .catch((error: unknown) => `the window started over: ${String(error)}`),
         new Promise<string>((resolve) =>
@@ -1431,7 +1431,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
     await expect.poll(() => existsSync(executable), { timeout: 120_000 }).toBe(false);
     await expect.poll(() => removalEntries(), { timeout: 60_000 }).toEqual([]);
     await expect.poll(() => startMenuEntry(), { timeout: 60_000 }).toBe(null);
-    const kept = readdirSync(join(appData, "infinitary"));
+    const kept = readdirSync(join(appData, "heygm"));
     keep("kept-after-removal.json", JSON.stringify(kept, null, 2));
     expect(kept.some((name) => name.endsWith(".db"))).toBe(true);
   });
@@ -1445,7 +1445,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
  */
 async function joinReady(page: Page): Promise<void> {
   await expect
-    .poll(() => page.evaluate(() => window.infinitary.devices.followAdded()), {
+    .poll(() => page.evaluate(() => window.heygm.devices.followAdded()), {
       timeout: 120_000,
     })
     .toMatchObject({ pastes: true });
@@ -1468,7 +1468,7 @@ async function startedAgainBesideCommand(left: InstalledApp): Promise<void> {
     .toBe(1);
 }
 
-/** Each running Infinitary.exe something else started that is neither the command nor a work run. */
+/** Each running HeyGM.exe something else started that is neither the command nor a work run. */
 function appWindows(): number[] {
   const commands = new Set([...runProcesses(), ...workRunProcesses()].map((run) => run.pid));
   return topAppProcesses()
@@ -1508,7 +1508,7 @@ async function jobPidsFile(git: string, repo: string): Promise<string> {
 
 /**
  * A home on this PC's loopback, standing in another Windows account's
- * Infinitary, as a Mac home stands in another macOS user in run-work.spec.ts:
+ * HeyGM, as a Mac home stands in another macOS user in run-work.spec.ts:
  * its own account is never this one unless `ownSid` names it. `reached` lists each computer that
  * reached it to take its work, once per contact.
  */
@@ -1518,7 +1518,7 @@ async function standInHome(
   const ownSid = options.ownSid ?? "S-1-5-21-1000000000-1000000000-1000000000-1999";
   const port = await claimedPort();
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-windows-home-"), "devices"),
+    dir: join(scratchDir("heygm-windows-home-"), "devices"),
     onProblem: () => {},
     interfaces: () => ({}),
     port,
@@ -1641,7 +1641,7 @@ function closeProcessTree(pid: number): void {
 
 /** The force stop of a suspended stand-in run, through its recorded birth (see its caller). */
 async function suspendedRunForce(): Promise<void> {
-  const folder = scratchDir("infinitary-installed-force-");
+  const folder = scratchDir("heygm-installed-force-");
   const heartbeat = join(folder, "heartbeat");
   const reading = join(folder, "reading");
   const startedAt = new Date().toISOString();
@@ -1696,7 +1696,7 @@ async function suspendedRunForce(): Promise<void> {
         `${JSON.stringify({ pid, startedAt, agent: true, recovers: true, birth: recorded })}\n`,
       );
     const context = {
-      label: "infinitary-force-check",
+      label: "heygm-force-check",
       dataDir: folder,
       homeDir: folder,
       uid: 0,

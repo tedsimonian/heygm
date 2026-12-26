@@ -31,7 +31,7 @@ import { RepoRegistry } from "../../../workspace/repoRegistry";
 import { seedProject } from "../../../workspace/seedProject";
 import { GitHubForge } from "./githubForge";
 
-const PROJECT = "/repos/infinitary-labs/infinitary-apps";
+const PROJECT = "/repos/tedsimonian/heygm";
 const HEAD = "8dfa51b3d36a02be894955b0a33b802474155655";
 const BRANCH = "inf/lab-change-544";
 const NUMBER = 1825;
@@ -52,7 +52,7 @@ const target = (id: number, workflow: string, job: string) => ({
     run_started_at: "2026-12-16T22:12:58Z",
     head_branch: BRANCH,
     head_sha: HEAD,
-    head_repository: { id: 1464393445, full_name: "infinitary-labs/infinitary-apps" },
+    head_repository: { id: 1464393445, full_name: "tedsimonian/heygm" },
     pull_requests: [],
   },
   check: {
@@ -97,7 +97,7 @@ async function github(scenario: Scenario) {
     };
     const pull = {
       number: NUMBER,
-      html_url: `https://github.com/infinitary-labs/infinitary-apps/pull/${NUMBER}`,
+      html_url: `https://github.com/tedsimonian/heygm/pull/${NUMBER}`,
       state: "open",
       merged: false,
       draft: false,
@@ -107,7 +107,7 @@ async function github(scenario: Scenario) {
       head: {
         ref: BRANCH,
         sha: HEAD,
-        repo: { id: 1464393445, full_name: "infinitary-labs/infinitary-apps" },
+        repo: { id: 1464393445, full_name: "tedsimonian/heygm" },
       },
       base: { ref: "main" },
       mergeable: scenario.mergeable,
@@ -132,7 +132,7 @@ async function github(scenario: Scenario) {
     else if (req.method === "GET" && path === PROJECT)
       json({
         id: 1464393445,
-        full_name: "infinitary-labs/infinitary-apps",
+        full_name: "tedsimonian/heygm",
         default_branch: "main",
         permissions: { push: true },
       });
@@ -148,8 +148,8 @@ async function github(scenario: Scenario) {
     {
       kind: "github",
       host: "github.com",
-      owner: "infinitary-labs",
-      name: "infinitary-apps",
+      owner: "tedsimonian",
+      name: "heygm-apps",
       dir,
     },
     {
@@ -163,10 +163,10 @@ async function github(scenario: Scenario) {
   });
   seedProject(db, {
     id: "r1",
-    name: "infinitary-apps",
+    name: "heygm-apps",
     path: dir,
     setupKind: "adopt",
-    origin: "https://github.com/infinitary-labs/infinitary-apps.git",
+    origin: "https://github.com/tedsimonian/heygm.git",
     delivery: "direct-pr",
     addedAt: 1,
   });
@@ -183,7 +183,7 @@ async function github(scenario: Scenario) {
   });
   seedDelivery(tasks, "t1", {
     prNumber: NUMBER,
-    prUrl: `https://github.com/infinitary-labs/infinitary-apps/pull/${NUMBER}`,
+    prUrl: `https://github.com/tedsimonian/heygm/pull/${NUMBER}`,
   });
   const repos = new RepoRegistry(db, join(dir, "fleet"));
   const delivery = createChangeDelivery({ tasks, repos, forgeFor: () => forge, now: clock });

@@ -1,17 +1,17 @@
 ---
 title: Archivos del proyecto
-description: Guarda las automatizaciones, los manuales, los paneles y algunos ajustes de un repositorio junto a su código, en una carpeta .infinitary, para que todos los que trabajan en él los compartan.
+description: Guarda las automatizaciones, los manuales, los paneles y algunos ajustes de un repositorio junto a su código, en una carpeta .heygm, para que todos los que trabajan en él los compartan.
 ---
 
-Un repositorio puede guardar algunos de sus propios ajustes, sus automatizaciones, sus manuales y sus paneles junto a su código, en una carpeta `.infinitary` en su raíz.
-Todos los que añaden el repositorio a Infinitary comparten entonces sus ajustes, automatizaciones, manuales y paneles, y un cambio en ellos se revisa y se fusiona como cualquier otro cambio.
-Infinitary lee la carpeta solo de la rama predeterminada del repositorio, así que una edición en otra rama, o una aún sin confirmar, no cambia nada.
+Un repositorio puede guardar algunos de sus propios ajustes, sus automatizaciones, sus manuales y sus paneles junto a su código, en una carpeta `.heygm` en su raíz.
+Todos los que añaden el repositorio a HeyGM comparten entonces sus ajustes, automatizaciones, manuales y paneles, y un cambio en ellos se revisa y se fusiona como cualquier otro cambio.
+HeyGM lee la carpeta solo de la rama predeterminada del repositorio, así que una edición en otra rama, o una aún sin confirmar, no cambia nada.
 Un archivo puede describir un ajuste, una automatización, un manual o un panel, pero nunca aprobar nada por ti: una automatización, un manual o un panel nuevos esperan a que los actives.
 
 ## La carpeta {#the-folder}
 
 ```
-.infinitary/
+.heygm/
   settings.json
   rules/
     weekly-tidy.json
@@ -31,7 +31,7 @@ Un archivo puede describir un ajuste, una automatización, un manual o un panel,
 - Cada carpeta en `runbooks` es un manual del proyecto.
 - Cada carpeta en `panels` es un panel del proyecto.
 
-Infinitary no lee ningún otro archivo de la carpeta, y nombra cualquier otro archivo que encuentre allí en la página del proyecto.
+HeyGM no lee ningún otro archivo de la carpeta, y nombra cualquier otro archivo que encuentre allí en la página del proyecto.
 Cada archivo es opcional, y cada archivo fuera de `runbooks` y `panels` contiene como mucho 64 KB de texto.
 
 ## Ajustes {#settings}
@@ -41,7 +41,7 @@ Cada uno es opcional:
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-settings.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-settings.schema.json",
   "scope": "The website and its blog.",
   "rigor": "reviewed",
   "requireChecks": true,
@@ -69,7 +69,7 @@ Cada automatización son dos archivos con el mismo nombre, su clave: letras min�
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-rule.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-rule.schema.json",
   "name": "Weekly tidy",
   "when": {
     "kind": "weekly",
@@ -101,7 +101,7 @@ Say which ones to drop.
 - `timeZone` es un nombre como `"America/New_York"`.
   Sin él, una automatización diaria o semanal se ejecuta en la zona horaria de la computadora donde vive tu primer oficial.
 
-Infinitary muestra cada automatización en **Configuración → Automatización** con el archivo y la versión de la que viene.
+HeyGM muestra cada automatización en **Configuración → Automatización** con el archivo y la versión de la que viene.
 Una nueva empieza como borrador y solo se ejecuta cuando la activas, como cualquier automatización (consulta [Activarla](/es/automation/#turn-it-on)).
 **Configuración** muestra su nombre, sus horas y su indicación pero no los edita: cambia sus archivos en su lugar.
 Puedes seguir pausándola y reanudándola.
@@ -120,26 +120,26 @@ Los paneles que nombra se muestran en este proyecto mientras el manual está act
 
 Un manual nuevo llega desactivado y no guía a nadie.
 Actívalo en **Configuración → Manuales**, en **De tus proyectos**, y elige **Agregar** en la tarjeta que nombra el repositorio, la versión, a qué llega y cualquier manual incluido que desactiva.
-Infinitary guarda una copia de esa versión, y solo la copia guía a alguien: a tu primer oficial y a la tripulación de las tareas de este proyecto.
+HeyGM guarda una copia de esa versión, y solo la copia guía a alguien: a tu primer oficial y a la tripulación de las tareas de este proyecto.
 
 ## Paneles {#panels}
 
 Cada carpeta en `panels`, como `panels/deploys/`, es un panel para el proyecto en el que está el repositorio.
 Contiene un `manifest.json` y un `panel.tsx`, como cualquier panel agregado, sin `name` ni `version`, ya que el repositorio es su autor y cada confirmación una versión.
-Una carpeta de panel no puede contener un `server.ts`: un panel de un proyecto no ejecuta código propio en Infinitary, y la carpeta se nombra en la página del proyecto.
+Una carpeta de panel no puede contener un `server.ts`: un panel de un proyecto no ejecuta código propio en HeyGM, y la carpeta se nombra en la página del proyecto.
 Un repositorio aporta como mucho 20 paneles, y el nombre de una carpeta son palabras en minúsculas unidas por guiones.
 
 Un panel nuevo llega desactivado y no se muestra en ningún sitio.
 Actívalo en **Configuración → Paneles**, en **De tus proyectos**, y elige **Agregar** en la tarjeta que nombra el repositorio, la versión y qué lee el panel, a qué servicios llega, si mueve tareas y qué ajustes cambia.
-Infinitary guarda una copia de esa versión, la muestra solo en este proyecto y conserva lo que aceptaste.
+HeyGM guarda una copia de esa versión, la muestra solo en este proyecto y conserva lo que aceptaste.
 Consulta [Paneles de tus proyectos](/es/panels/#panels-from-your-projects) para ver cómo se muestra.
 
 ## Cuándo surte efecto un cambio {#when-a-change-takes-effect}
 
-- Un cambio que fusionó Infinitary surte efecto en cuanto está en la rama predeterminada, tanto si pulsaste su tarjeta de fusión como si se fusionó solo, según lo permitan los ajustes de tu proyecto o una directriz.
+- Un cambio que fusionó HeyGM surte efecto en cuanto está en la rama predeterminada, tanto si pulsaste su tarjeta de fusión como si se fusionó solo, según lo permitan los ajustes de tu proyecto o una directriz.
   Si llega a la rama predeterminada desde tu rama de trabajo en una sola confirmación combinada, espera a **Aplicar** en su lugar.
   También espera a **Aplicar** si el servicio del proyecto fusionó un envío hecho después de aprobarse la fusión.
-- Cualquier otro cambio espera, como uno que fusionó otra persona fuera de Infinitary, o uno enviado directamente a la rama predeterminada.
+- Cualquier otro cambio espera, como uno que fusionó otra persona fuera de HeyGM, o uno enviado directamente a la rama predeterminada.
   La página del proyecto, o la de la automatización, muestra **Antes**, **Después** y **Aplicar**, y conserva lo que aprobaste hasta que eliges **Aplicar**.
 - Cuando añades un repositorio cuya carpeta ya fija algo, sus ajustes esperan a **Aplicar**, sus automatizaciones llegan como borradores y sus manuales llegan desactivados.
 - Un manual sigue la misma regla: un cambio que te espera muestra cada archivo cambiado en **De tus proyectos** en **Configuración → Manuales**, con **Antes**, **Después** y **Aplicar**, y la versión que agregaste sigue guiando hasta que eliges **Aplicar**.
@@ -157,7 +157,7 @@ Un archivo que nombra uno de ellos no se usa, y la página del proyecto nombra e
 
 ## Cuando un archivo tiene un problema {#when-a-file-has-a-problem}
 
-Un archivo que Infinitary no puede usar, como uno que no es JSON válido, nombra un ajuste que no conoce, tiene un archivo de automatización sin su pareja, tiene una indicación vacía o se ejecuta más a menudo que cada 15 minutos, aparece en la página del proyecto en **Configuración → Proyectos**, con la versión que leyó Infinitary.
+Un archivo que HeyGM no puede usar, como uno que no es JSON válido, nombra un ajuste que no conoce, tiene un archivo de automatización sin su pareja, tiene una indicación vacía o se ejecuta más a menudo que cada 15 minutos, aparece en la página del proyecto en **Configuración → Proyectos**, con la versión que leyó HeyGM.
 Tu primer oficial también te lo dice en una nota, una vez por cada versión con un problema.
 Un problema retiene solo su propio archivo: una automatización conserva su última versión aplicada, los ajustes conservan la suya y todo lo demás de la carpeta sigue aplicándose.
 
@@ -165,9 +165,9 @@ Un problema retiene solo su propio archivo: una automatización conserva su últ
 
 Un editor que entiende JSON Schema, como Visual Studio Code, comprueba un archivo y sugiere sus campos cuando el archivo nombra su esquema en `$schema`:
 
-- `https://docs.getinfinitary.com/schemas/project-settings.schema.json` para `settings.json`
-- `https://docs.getinfinitary.com/schemas/project-rule.schema.json` para el archivo `.json` de cada automatización
-- `https://docs.getinfinitary.com/schemas/project-runbook.schema.json` para el `runbook.json` de cada manual
+- `https://docs.heygm.invalid/schemas/project-settings.schema.json` para `settings.json`
+- `https://docs.heygm.invalid/schemas/project-rule.schema.json` para el archivo `.json` de cada automatización
+- `https://docs.heygm.invalid/schemas/project-runbook.schema.json` para el `runbook.json` de cada manual
 
 ## Siguiente {#next}
 

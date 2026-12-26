@@ -6,7 +6,7 @@ import { fakeBridge } from "./bridge";
 import { shown } from "./devicesTab";
 
 // The task's ask (INF-17005): a computer out of reach says it is out of
-// reach, never to update Infinitary there. Add project offers its accounts
+// reach, never to update HeyGM there. Add project offers its accounts
 // with a Use on limit, and adding a project to one asks that computer.
 const computer = (
   deviceId: string,
@@ -47,7 +47,7 @@ test("Add project offers a limited account on a computer in reach, and says why 
       computer("studio", "Mac Studio", { reach: "in-reach" }),
     ],
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);
@@ -65,7 +65,7 @@ test("Add project offers a limited account on a computer in reach, and says why 
     expect(rows).toEqual([
       { computer: "Mac mini", offered: true, why: null },
       { computer: "MacBook Pro", offered: false, why: "out of reach" },
-      { computer: "Mac Studio", offered: false, why: "Update Infinitary there first" },
+      { computer: "Mac Studio", offered: false, why: "Update HeyGM there first" },
     ]);
   } finally {
     root.unmount();

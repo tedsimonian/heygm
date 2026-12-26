@@ -22,9 +22,9 @@ import { scratchDir } from "./scratchDirs";
  */
 export function claudeOnComputer(dataDir: string, how: "made" | "made-earlier" | "adopted") {
   // Nested, so the account's own folder beside it stays in this scratch folder.
-  const terminal = join(scratchDir("infinitary-computer-claude-"), ".claude");
+  const terminal = join(scratchDir("heygm-computer-claude-"), ".claude");
   mkdirSync(terminal, { mode: 0o700 });
-  const ownFolder = join(dirname(terminal), ".claude-infinitary-claude");
+  const ownFolder = join(dirname(terminal), ".claude-heygm-claude");
   const seen = { logins: 0, logouts: [] as string[] };
   const signedInAt = (folder: string) => existsSync(join(folder, "credential"));
   const run: RunClaude = async (args, folder, options) => {

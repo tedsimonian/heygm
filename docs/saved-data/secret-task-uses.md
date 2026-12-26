@@ -9,4 +9,4 @@ Both are absent until the first Allow for this task, and an absent item reads as
 An older build reads neither: it holds a task's allowance in memory, so every task asks again there after a restart.
 Back on this build, an allowance saved before stands only while its task is open and its secret is still at the version and record it names, so a secret replaced on the older build asks again.
 An End access pressed on the older build ends only what that build holds in memory, so an allowance this build saved earlier returns with this build until its task closes or the person ends it here.
-The older build's Reset Infinitary leaves the `task-uses-head` item, which holds a digest and no secret and matches no file a new home writes.
+The older build's Reset HeyGM leaves the `task-uses-head` item, which holds a digest and no secret and matches no file a new home writes.

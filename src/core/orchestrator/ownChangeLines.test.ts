@@ -31,7 +31,7 @@ const linesCell = (strip: string | undefined) =>
 
 /** A change that adds 7 lines, built by hand on another task's change, whose approval covers its two versions. */
 async function stackedChange() {
-  const workspace = new WorkspaceService(appPathsFor(scratchDir("infinitary-stacked-lines-")));
+  const workspace = new WorkspaceService(appPathsFor(scratchDir("heygm-stacked-lines-")));
   const repoDir = await workspace.ensureDefaultRepo();
   const commit = async (title: string, file: string, lines: number) => {
     writeFileSync(join(repoDir, file), "month,total\n".repeat(lines));
@@ -55,7 +55,7 @@ async function stackedChange() {
     delivery: "queue-pr",
   });
   const seedChange = (id: string, title: string, branch: string) => {
-    const worktreeDir = join(scratchDir("infinitary-stacked-lines-copy-"), id);
+    const worktreeDir = join(scratchDir("heygm-stacked-lines-copy-"), id);
     mkdirSync(worktreeDir);
     seedTask(tasks, { id, title, status: "idle", repoId: "meter", repoDir, branch, worktreeDir });
   };

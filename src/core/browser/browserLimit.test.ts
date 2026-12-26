@@ -84,11 +84,11 @@ describe("a computer's task browser limit", () => {
   // A small runner would otherwise run fewer than the four browsers
   // journeys rely on.
   it("takes a development run's stand-in size, never a packaged build's", () => {
-    const env = { INFINITARY_COMPUTER_SIZE: "16gb/8" };
+    const env = { HEYGM_COMPUTER_SIZE: "16gb/8" };
     expect(computerSizeStandIn(env, false)).toEqual({ memoryBytes: 16 * GIB, processors: 8 });
     expect(taskBrowserLimit(computerSizeStandIn(env, false) ?? LINUX_4GB_2)).toBe(4);
     expect(computerSizeStandIn(env, true)).toBeUndefined();
-    expect(computerSizeStandIn({ INFINITARY_COMPUTER_SIZE: "16" }, false)).toBeUndefined();
+    expect(computerSizeStandIn({ HEYGM_COMPUTER_SIZE: "16" }, false)).toBeUndefined();
     expect(computerSizeStandIn({}, false)).toBeUndefined();
   });
 

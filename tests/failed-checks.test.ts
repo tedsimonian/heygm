@@ -16,7 +16,7 @@ import { loadYamlFile } from "./helpers/releaseWorkflows";
 // each failed check and a log link, labeled waiting on author, leaving out
 // checks that also fail on main (docs/public-ci.md, "Outside contributors").
 
-const project = { owner: "infinitary-labs", repo: "infinitary-apps" };
+const project = { owner: "tedsimonian", repo: "heygm-apps" };
 const bot = { login: "github-actions[bot]", type: "Bot" };
 const server = "https://github.com";
 
@@ -126,7 +126,7 @@ function pullRequest({ sha = forkSha, own = false, number = 35 } = {}) {
     labels: [] as { name: string }[],
     head: {
       sha,
-      repo: { full_name: own ? "infinitary-labs/infinitary-apps" : "kunchenguid/infinitary-apps" },
+      repo: { full_name: own ? "tedsimonian/heygm" : "kunchenguid/heygm-apps" },
     },
   };
 }
@@ -260,7 +260,7 @@ const finished = ({
   id = forkCi.id,
   conclusion = "failure",
   sha = forkSha,
-  fork = "kunchenguid/infinitary-apps",
+  fork = "kunchenguid/heygm-apps",
   event = "pull_request",
 } = {}) => ({
   repo: project,
@@ -271,8 +271,7 @@ const finished = ({
     workflow_run: { id, event, conclusion, head_sha: sha, head_repository: { full_name: fork } },
   },
 });
-const log = (each: Job) =>
-  `${server}/infinitary-labs/infinitary-apps/actions/runs/${each.run_id}/job/${each.id}`;
+const log = (each: Job) => `${server}/tedsimonian/heygm/actions/runs/${each.run_id}/job/${each.id}`;
 
 describe("the failed-check note", () => {
   it("names each failed job of the version with its log, once, and labels it waiting on author", async () => {
@@ -601,11 +600,11 @@ describe("the failed-check note", () => {
     const contributor = { login: "contributor", type: "User" };
     const crewLine = (from: string, to: string) =>
       [
-        "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._",
+        "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._",
         "",
         "The maintainer's crew brought this branch up to date with the main branch.",
         "",
-        `<!-- infinitary-crew-update v1 from=${from} to=${to} -->`,
+        `<!-- heygm-crew-update v1 from=${from} to=${to} -->`,
       ].join("\n");
     const passing = (id: number, name: string): Run => ({
       id,
@@ -892,7 +891,7 @@ describe("the failed-check note", () => {
 
   it("writes nothing for the project's own branch, an older version or a push", async () => {
     for (const context of [
-      finished({ fork: "infinitary-labs/infinitary-apps" }),
+      finished({ fork: "tedsimonian/heygm" }),
       finished({ event: "push" }),
       finished({ sha: "0a1ef3ec3c1f1d6c1b1d8f1e2b3a4c5d6e7f8091" }),
     ]) {
@@ -948,7 +947,7 @@ describe("the failed-check note", () => {
 // runs the pull request's own code (docs/public-ci.md, "Outside contributors").
 describe("failed-checks.yml", () => {
   type Step = { uses?: string; with?: Record<string, unknown>; run?: string };
-  const workflow = loadYamlFile(".github/workflows/failed-checks.yml") as {
+  const workflow = loadYamlFile(".github/upstream-workflows/failed-checks.yml") as {
     on: { workflow_run: { workflows: string[]; types: string[] } } & Record<string, unknown>;
     jobs: Record<
       string,
@@ -956,7 +955,7 @@ describe("failed-checks.yml", () => {
     >;
   };
   const text = readFileSync(
-    new URL("../.github/workflows/failed-checks.yml", import.meta.url),
+    new URL("../.github/upstream-workflows/failed-checks.yml", import.meta.url),
     "utf8",
   );
   const steps = Object.values(workflow.jobs).flatMap((each) => each.steps);
@@ -971,7 +970,9 @@ describe("failed-checks.yml", () => {
       ["contributors.yml", "contributors"],
       ["docs-site.yml", "docs-site"],
     ])
-      expect((loadYamlFile(`.github/workflows/${file}`) as { name: string }).name).toBe(name);
+      expect((loadYamlFile(`.github/upstream-workflows/${file}`) as { name: string }).name).toBe(
+        name,
+      );
   });
 
   it("checks out only its scripts from the default branch, on GitHub's machines", () => {

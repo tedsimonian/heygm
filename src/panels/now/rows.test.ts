@@ -1,4 +1,4 @@
-import type { PanelProject, PanelTaskBoard, PanelTaskRow } from "@infinitary/contracts";
+import type { PanelProject, PanelTaskBoard, PanelTaskRow } from "@heygm/contracts";
 import { describe, expect, it } from "vitest";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
 import { RECORD_NEXT_LABELS } from "../../shared/recordBar";
@@ -573,7 +573,7 @@ describe("a pinned task's parts in Pinned (INF-3512)", () => {
   const beside = task({
     id: "c3",
     key: "FI3-1360",
-    title: "Opening Infinitary beside a window",
+    title: "Opening HeyGM beside a window",
     parentId: "p",
     priority: 1,
     createdAt: 13,

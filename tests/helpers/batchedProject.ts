@@ -6,12 +6,12 @@ import { scratchDir } from "./scratchDirs";
 /**
  * A crewmate's clone of a project that merges in batches, in real git: a
  * scratch origin holds main, two batch branches and a practice version under
- * `refs/infinitary/practice/`, and the clone builds on them as the batch
+ * `refs/heygm/practice/`, and the clone builds on them as the batch
  * line's rebuild wake says. `tests/check-changed-base.test.ts` reads a branch's
  * base from it and `tests/focused-tests-run.test.ts` starts focused tests on it.
  */
 export function batchedProject() {
-  const root = scratchDir("infinitary-batched-project-");
+  const root = scratchDir("heygm-batched-project-");
   const origin = join(root, "origin.git");
   const gitIn =
     (cwd: string) =>
@@ -47,17 +47,17 @@ export function batchedProject() {
     "export const pairing = 2;\n",
     "fix: a batch member",
   );
-  make("push", "-q", "origin", "HEAD:refs/heads/infinitary-batch/b1");
+  make("push", "-q", "origin", "HEAD:refs/heads/heygm-batch/b1");
   const practice = commitIn(
     maker,
     "src/core/cards.ts",
     "export const cards = 1;\n",
     "fix: the change ahead in line",
   );
-  make("push", "-q", "origin", "HEAD:refs/infinitary/practice/p1");
+  make("push", "-q", "origin", "HEAD:refs/heygm/practice/p1");
   make("checkout", "-q", "-b", "other", "main");
   commitIn(maker, "src/core/other.ts", "export const other = 1;\n", "fix: another batch");
-  make("push", "-q", "origin", "HEAD:refs/heads/infinitary-batch/b2");
+  make("push", "-q", "origin", "HEAD:refs/heads/heygm-batch/b2");
   const work = join(root, "work");
   gitIn(root)("clone", "-q", origin, work);
   const git = gitIn(work);

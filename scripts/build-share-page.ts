@@ -20,8 +20,8 @@ import { REPO_ROOT } from "./moduleRunner.ts";
  */
 
 /** Where the published page and the card's frame live; two addresses, so the card shares nothing with the page. */
-export const SHARE_PAGE_ORIGIN = "https://share.getinfinitary.com";
-export const SHARE_FRAME_ORIGIN = "https://share-frame.getinfinitary.com";
+export const SHARE_PAGE_ORIGIN = "https://share.heygm.invalid";
+export const SHARE_FRAME_ORIGIN = "https://share-frame.heygm.invalid";
 export const TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 /**
  * The public site key of the Turnstile widget made for `SHARE_FRAME_ORIGIN`'s host alone, where `check.html` runs it

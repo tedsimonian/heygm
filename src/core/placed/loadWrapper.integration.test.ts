@@ -20,18 +20,18 @@ beforeAll(() => buildLoadSupervisor(), 60_000);
 function standInWrapper(dir: string, claim: string): string {
   const packagedBin = join(dir, "resources/axi-bin");
   mkdirSync(packagedBin, { recursive: true });
-  cpSync(join(bin, "infinitary-load-run"), join(packagedBin, "infinitary-load-run"));
+  cpSync(join(bin, "heygm-load-run"), join(packagedBin, "heygm-load-run"));
   writeFileSync(
-    join(packagedBin, "infinitary-load-axi"),
+    join(packagedBin, "heygm-load-axi"),
     `#!/bin/sh\ncase $1 in claim) ${claim} ;; esac\n`,
     { mode: 0o755 },
   );
   mkdirSync(join(dir, "resources/load-bin"));
   cpSync(
-    resolve(bin, "../../vendor/load-bin/infinitary-load-supervisor"),
-    join(dir, "resources/load-bin/infinitary-load-supervisor"),
+    resolve(bin, "../../vendor/load-bin/heygm-load-supervisor"),
+    join(dir, "resources/load-bin/heygm-load-supervisor"),
   );
-  return join(packagedBin, "infinitary-load-run");
+  return join(packagedBin, "heygm-load-run");
 }
 
 /**
@@ -49,7 +49,7 @@ function standInWrapper(dir: string, claim: string): string {
  */
 describe("the load wrapper's fork into a group of its own", () => {
   it("leaves the caller's error output and descriptors to the program, run after run", async () => {
-    const dir = scratchDir("infinitary-load-fork-");
+    const dir = scratchDir("heygm-load-fork-");
     const wrapper = standInWrapper(dir, "printf 'state: running\\nhold: stand-in\\n'");
     const program = "echo said >&2; echo three >&3; if (: >&4) 2>/dev/null; then echo four >&3; fi";
     const runOnce = () =>
@@ -63,7 +63,7 @@ describe("the load wrapper's fork into a group of its own", () => {
             ],
             {
               cwd: dir,
-              env: hostEnv({ INFINITARY_LOAD_HOLD: "" }),
+              env: hostEnv({ HEYGM_LOAD_HOLD: "" }),
               stdio: ["ignore", "pipe", "pipe", "pipe"],
             },
           );
@@ -123,7 +123,7 @@ describe("the load wrapper's fork into a group of its own", () => {
  */
 describe("the load wrapper's started signal", () => {
   it("starts the program only once the outer wrapper has taken the signal", async () => {
-    const dir = scratchDir("infinitary-load-started-");
+    const dir = scratchDir("heygm-load-started-");
     const marks = {
       STAND_IN_ASKED: join(dir, "asked"),
       STAND_IN_GO: join(dir, "go"),
@@ -141,7 +141,7 @@ describe("the load wrapper's started signal", () => {
         ...["run", "--processors", "1", "--memory-mib", "64", "--", "/bin/sh", "-c"],
         ': > "$STAND_IN_STARTED"; echo said >&2; exit 7',
       ],
-      { cwd: dir, env: hostEnv({ INFINITARY_LOAD_HOLD: "", ...marks }), stdio: "pipe" },
+      { cwd: dir, env: hostEnv({ HEYGM_LOAD_HOLD: "", ...marks }), stdio: "pipe" },
     );
     let errors = "";
     child.stderr.on("data", (chunk) => {
@@ -200,7 +200,7 @@ describe("the load wrapper's status after an outside signal", () => {
   ] as const;
 
   function signalled(program: string, env: Record<string, string> = {}) {
-    const dir = scratchDir("infinitary-load-signalled-");
+    const dir = scratchDir("heygm-load-signalled-");
     const wrapper = standInWrapper(dir, "printf 'state: running\\nhold: stand-in\\n'");
     const mark = `signalled-mark-${process.pid}-${Date.now()}`;
     const child = spawn(
@@ -211,7 +211,7 @@ describe("the load wrapper's status after an outside signal", () => {
         `${program};console.log(process.ppid);process.stdin.resume();process.stdin.on('end',()=>process.exit(0))`,
         mark,
       ],
-      { cwd: dir, env: hostEnv({ INFINITARY_LOAD_HOLD: "", ...env }), stdio: "pipe" },
+      { cwd: dir, env: hostEnv({ HEYGM_LOAD_HOLD: "", ...env }), stdio: "pipe" },
     );
     let output = "";
     let errors = "";
@@ -303,7 +303,7 @@ describe("the load wrapper's status after an outside signal", () => {
   it.each(SIGNALS)("keeps the program's own status when it catches $name", async ({ name }) => {
     // Bash runs this file first, so the outer wrapper pauses between its interrupted wait and
     // its look at whether the run still lives: the run ends there with its status still kept.
-    const hook = join(scratchDir("infinitary-load-gap-"), "hook");
+    const hook = join(scratchDir("heygm-load-gap-"), "hook");
     writeFileSync(
       hook,
       `trap 'case $stopped:$BASH_COMMAND in ?*:"kill -0 \\"\\$child\\""*) sleep 1 ;; esac' DEBUG\n`,

@@ -58,7 +58,7 @@ const STORY: ChangePresentation = {
   title: "feat(validation): honor existing standing directions for check-only actions",
   base: HEAD,
   head: HEAD,
-  destination: { kind: "branch", origin: "https://github.com/infinitary-labs/infinitary" },
+  destination: { kind: "branch", origin: "https://github.com/tedsimonian/heygm" },
   why: ["A standing direction already allowed some checks, but the app still asked for each one."],
   whatChanged: [WHAT_CHANGED, "The validation record names the direction that allowed each check."],
   before: ["Each check-only action raised its own card, even when a direction covered it."],
@@ -76,7 +76,7 @@ const STORY: ChangePresentation = {
   pictures: [],
   assets: [],
 };
-const STORY_FACTS = { project: "infinitary", storyName: TASK_TITLE };
+const STORY_FACTS = { project: "heygm", storyName: TASK_TITLE };
 
 describe("CardNotifier", () => {
   it("INF-476 minimizing and restoring an open message never posts a notification", () => {
@@ -251,7 +251,7 @@ describe("CardNotifier", () => {
         () => STORY_FACTS,
       );
       expect(notice.title).toBe(
-        m.noticeAskInProject({ ask: m.noticeReadyToMerge(), project: "infinitary" }),
+        m.noticeAskInProject({ ask: m.noticeReadyToMerge(), project: "heygm" }),
       );
       expect(notice.body).toBe(`${TASK_TITLE}\n${WHAT_CHANGED}`);
       // The screenshot's faults: the heading Why, and the pull request title's prefix.
@@ -271,7 +271,7 @@ describe("CardNotifier", () => {
         () => STORY_FACTS,
       );
       expect(notice.title).toBe(
-        m.noticeAskInProject({ ask: m.mergesOnItsOwn(), project: "infinitary" }),
+        m.noticeAskInProject({ ask: m.mergesOnItsOwn(), project: "heygm" }),
       );
       expect(notice.body).toBe(`${TASK_TITLE}\n${WHAT_CHANGED}`);
     });
@@ -291,10 +291,10 @@ describe("CardNotifier", () => {
             { id: "defer", label: "Save and defer" },
           ],
         }),
-        () => ({ project: "infinitary" }),
+        () => ({ project: "heygm" }),
       );
       expect(notice.title).toBe(
-        m.noticeAskInProject({ ask: m.uiCardKindDecision(), project: "infinitary" }),
+        m.noticeAskInProject({ ask: m.uiCardKindDecision(), project: "heygm" }),
       );
       expect(notice.body).toBe(
         "Give each journey its own port\nTwo journeys read the same port, so one fails when both run at once.",
@@ -443,9 +443,9 @@ describe("CardNotifier", () => {
 
 // #656: the reporter's computer showed a notification for the update's
 // What's new note, and only turning every notification off stopped it. A
-// note Infinitary writes from its own copy asks nothing of the person, so it
+// note HeyGM writes from its own copy asks nothing of the person, so it
 // makes no notification when it arrives, while every card about their work still does.
-describe("CardNotifier and Infinitary's own notes (#656)", () => {
+describe("CardNotifier and HeyGM's own notes (#656)", () => {
   /** The first crewmate's note as `CardService.addRecordedFirstmateNote` puts it up. */
   const appNote = (): Card =>
     card({
@@ -467,7 +467,7 @@ describe("CardNotifier and Infinitary's own notes (#656)", () => {
       ],
     });
 
-  it("#656 shows nothing for Infinitary's own note, then notifies for a decision arriving after it", () => {
+  it("#656 shows nothing for HeyGM's own note, then notifies for a decision arriving after it", () => {
     const { instance, show } = notifier();
     instance.observe([]);
     instance.observe([appNote()]);

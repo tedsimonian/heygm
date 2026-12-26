@@ -11,7 +11,7 @@ describe("the database thread", () => {
   it("keeps a write whole or not at all", async () => {
     const thread = sqliteThread();
     const handle = await thread.open(
-      join(scratchDir("infinitary-sqlite-thread-"), "completions.sqlite"),
+      join(scratchDir("heygm-sqlite-thread-"), "completions.sqlite"),
       "PRAGMA journal_mode = WAL; CREATE TABLE outbox (stream TEXT, sequence INTEGER, fact TEXT, PRIMARY KEY (stream, sequence));",
     );
     try {
@@ -35,7 +35,7 @@ describe("the database thread", () => {
   // too, so no read of a growing transcript holds the main thread.
   it("reads a file's bytes from where it is asked, with the file's inode and size", async () => {
     const thread = sqliteThread();
-    const dir = scratchDir("infinitary-sqlite-thread-read-");
+    const dir = scratchDir("heygm-sqlite-thread-read-");
     const path = join(dir, "transcript.jsonl");
     expect(await thread.read(path, 0, 0)).toBeUndefined();
     expect(await thread.read(join(path, "inside"), 0, 0)).toBeUndefined();

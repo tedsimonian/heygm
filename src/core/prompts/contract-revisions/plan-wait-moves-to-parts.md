@@ -1,6 +1,6 @@
 # A wait on a later plan moves to the parts it files
 
-INF-7341's plan, part 2, which the captain approved with the words "this should be baked into the infinitary app logic, not written as direction".
+INF-7341's plan, part 2, which the captain approved with the words "this should be baked into the heygm app logic, not written as direction".
 Before it, work waiting on a plan started at the plan's answer, before any part the plan files existed, unless the first mate relinked it by hand.
 
 What the first mate is now told:

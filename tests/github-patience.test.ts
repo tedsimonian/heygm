@@ -12,14 +12,14 @@ type Wrapper = Parameters<HookedClient["hook"]["wrap"]>[1];
 const jobs = {
   method: "GET",
   url: "/repos/{owner}/{repo}/actions/runs/{run_id}/jobs",
-  owner: "infinitary-labs",
-  repo: "infinitary-apps",
+  owner: "tedsimonian",
+  repo: "heygm-apps",
   run_id: 47237761277,
   filter: "latest",
   per_page: 100,
 };
 const jobsUrl =
-  "https://api.github.com/repos/infinitary-labs/infinitary-apps/actions/runs/47237761277/jobs?filter=latest&per_page=100";
+  "https://api.github.com/repos/tedsimonian/heygm/actions/runs/47237761277/jobs?filter=latest&per_page=100";
 /** Octokit's RequestError as github-script printed it; a lost connection comes as status 500. */
 const answer = (status: number, message: string, method = "GET", url = jobsUrl) =>
   Object.assign(new Error(message), {
@@ -128,13 +128,13 @@ describe("a release step's GitHub reads wait out GitHub not answering", () => {
   it("sends a write once, since a server error does not say whether GitHub took it", async () => {
     const { send, pauses } = installed();
     const dispatchUrl =
-      "https://api.github.com/repos/infinitary-labs/infinitary-apps/actions/workflows/release.yml/dispatches";
+      "https://api.github.com/repos/tedsimonian/heygm/actions/workflows/release.yml/dispatches";
     const lost = answer(502, "Server Error", "POST", dispatchUrl);
     const dispatch = send([lost, listed], {
       method: "POST",
       url: "/repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches",
-      owner: "infinitary-labs",
-      repo: "infinitary-apps",
+      owner: "tedsimonian",
+      repo: "heygm-apps",
       workflow_id: "release.yml",
       ref: "main",
     });

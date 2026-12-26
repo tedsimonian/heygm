@@ -118,7 +118,7 @@ function seedCards(userDataDir: string): void {
     cards.upsert({
       id: "card-raised",
       author: "host",
-      meta: "Infinitary",
+      meta: "HeyGM",
       priority: 10,
       title: RAISED,
       body: "<p>The shop's crewmate reached today's spending limit.</p>",
@@ -221,7 +221,7 @@ const copies = (sent: Sent[]) =>
 
 /** The install ID and data of each `card_link_created` Diagnostics recorded, waiting or sent, as the body it goes as. */
 async function shareEvents(page: Page): Promise<{ id: unknown; data: unknown }[]> {
-  const preview = await page.evaluate(() => window.infinitary.settings.sharingPreview());
+  const preview = await page.evaluate(() => window.heygm.settings.sharingPreview());
   return [...preview.diagnostics.sent, ...preview.diagnostics.pending]
     .map((record) => record.body.payload as { name: string; id: unknown; data: unknown })
     .filter((payload) => payload.name === "card_link_created")
@@ -231,16 +231,16 @@ async function shareEvents(page: Page): Promise<{ id: unknown; data: unknown }[]
 test("Share opens the panel from the card's menu and the command, and Create link sends only what the panel shows", async () => {
   test.setTimeout(4 * 60_000);
   const service = await shareService();
-  const userDataDir = scratchDir("infinitary-card-share-");
+  const userDataDir = scratchDir("heygm-card-share-");
   seedCards(userDataDir);
   const { app, page, close } = await launchApp({
     userDataDir,
     withMockProvider: true,
     // A Diagnostics destination the stand-in refuses, so each recorded event waits in the preview and none leaves.
     env: {
-      INFINITARY_SHARE_SERVICE_URL: service.address,
-      INFINITARY_UMAMI_HOST: service.address,
-      INFINITARY_UMAMI_WEBSITE_ID: "e2e-site",
+      HEYGM_SHARE_SERVICE_URL: service.address,
+      HEYGM_UMAMI_HOST: service.address,
+      HEYGM_UMAMI_WEBSITE_ID: "e2e-site",
     },
   });
   try {
@@ -365,9 +365,9 @@ test("Share opens the panel from the card's menu and the command, and Create lin
         m.cardShareAllowance({ inUse: "1", links: "3" }),
       );
       // INF-16627, the captain's choice "Yes: a Diagnostics event per share, under its install ID".
-      const version = (await page.evaluate(() => window.infinitary.app.healthcheck())).version;
-      const installId = (await page.evaluate(() => window.infinitary.settings.getSharing()))
-        .diagnostics.installId;
+      const version = (await page.evaluate(() => window.heygm.app.healthcheck())).version;
+      const installId = (await page.evaluate(() => window.heygm.settings.getSharing())).diagnostics
+        .installId;
       expect(installId).toEqual(expect.any(String));
       await expect.poll(() => shareEvents(page)).toEqual([{ id: installId, data: { version } }]);
     });
@@ -411,7 +411,7 @@ test("Share opens the panel from the card's menu and the command, and Create lin
     });
 
     await test.step("a past card offers Share, and its page opens with voting already closed", async () => {
-      await page.evaluate(() => window.infinitary.cards.showPast("card-ship"));
+      await page.evaluate(() => window.heygm.cards.showPast("card-ship"));
       await expect(page.locator('[data-past-card="card-ship"]')).toBeVisible();
       await stageAtRest(page);
       await openCardMenu(page);
@@ -446,13 +446,13 @@ test("Create link goes past ten open links once the service says it counts none"
   test.setTimeout(3 * 60_000);
   const service = await shareService();
   service.standIn.openLinks = null;
-  const userDataDir = scratchDir("infinitary-card-share-count-");
+  const userDataDir = scratchDir("heygm-card-share-count-");
   seedCards(userDataDir);
   await seedOpenLinks(userDataDir, service.address, 9);
   const { page, close } = await launchApp({
     userDataDir,
     withMockProvider: true,
-    env: { INFINITARY_SHARE_SERVICE_URL: service.address },
+    env: { HEYGM_SHARE_SERVICE_URL: service.address },
   });
   const openPanel = async (title: string) => {
     await showCard(page, title);
@@ -492,15 +492,15 @@ test("Share is hidden while the service is closed and under the administrator's 
   test.setTimeout(3 * 60_000);
   const service = await shareService();
   service.closed.now = true;
-  const userDataDir = scratchDir("infinitary-card-share-closed-");
+  const userDataDir = scratchDir("heygm-card-share-closed-");
   seedCards(userDataDir);
-  const policyDir = scratchDir("infinitary-card-share-policy-");
+  const policyDir = scratchDir("heygm-card-share-policy-");
   const first = await launchApp({
     userDataDir,
     withMockProvider: true,
     env: {
-      INFINITARY_SHARE_SERVICE_URL: service.address,
-      INFINITARY_MANAGED_POLICY_DIR: policyDir,
+      HEYGM_SHARE_SERVICE_URL: service.address,
+      HEYGM_MANAGED_POLICY_DIR: policyDir,
     },
   });
   try {
@@ -527,8 +527,8 @@ test("Share is hidden while the service is closed and under the administrator's 
     userDataDir,
     withMockProvider: true,
     env: {
-      INFINITARY_SHARE_SERVICE_URL: service.address,
-      INFINITARY_MANAGED_POLICY_DIR: policyDir,
+      HEYGM_SHARE_SERVICE_URL: service.address,
+      HEYGM_MANAGED_POLICY_DIR: policyDir,
     },
   });
   try {

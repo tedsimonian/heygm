@@ -161,7 +161,7 @@ function seedHome(dir: string) {
   seedCard(cards, {
     id: "invite",
     title: INVITE_CARD,
-    body: "<p>Make a link here, then paste it into Infinitary on your iMac.</p>",
+    body: "<p>Make a link here, then paste it into HeyGM on your iMac.</p>",
     actions: [
       {
         id: "open",
@@ -200,9 +200,9 @@ function seedHome(dir: string) {
 }
 
 const shownIds = (page: Page) =>
-  page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.id));
+  page.evaluate(async () => (await window.heygm.cards.list()).map((card) => card.id));
 const feedTexts = (page: Page) =>
-  page.evaluate(async () => (await window.infinitary.feed.recent()).map((line) => line.text));
+  page.evaluate(async () => (await window.heygm.feed.recent()).map((line) => line.text));
 const topLine = (page: Page) => page.locator("[data-remote-control]");
 
 /**
@@ -296,14 +296,14 @@ const recordFiles = (dir: string) =>
 test("a second Mac joins at its first launch, controls this Firstmate, rides out its restart, and leaves", async () => {
   // Three launches of the Mac where Firstmate lives or the one that joins it.
   test.setTimeout(180_000);
-  const homeDir = scratchDir("infinitary-view-home-");
+  const homeDir = scratchDir("heygm-view-home-");
   seedHome(homeDir);
-  const proEnv = { INFINITARY_DEVICE_NAME: "MacBook Pro" };
-  const airEnv = { INFINITARY_DEVICE_NAME: "MacBook Air" };
+  const proEnv = { HEYGM_DEVICE_NAME: "MacBook Pro" };
+  const airEnv = { HEYGM_DEVICE_NAME: "MacBook Air" };
   /** The Mac where Firstmate lives as the view sees it, for the words the view says of it. */
   const seenPro = (contact: ViewMac["contact"], heardAt: number | null = null): ViewMac => ({
     role: "view",
-    name: proEnv.INFINITARY_DEVICE_NAME,
+    name: proEnv.HEYGM_DEVICE_NAME,
     address: "127.0.0.1",
     joinedAt: 0,
     contact,
@@ -323,9 +323,7 @@ test("a second Mac joins at its first launch, controls this Firstmate, rides out
   try {
     await test.step("joins with the link pasted at its own first launch", async () => {
       // The captain's own link, as Settings -> Devices makes it.
-      const invite = await pro.page.evaluate(() =>
-        window.infinitary.devices.invite({ kind: "mac" }),
-      );
+      const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
       air = await launchApp({ env: airEnv });
       const { page } = air;
       await expect(page.locator('[data-first-run-gate="open"]')).toBeVisible();
@@ -350,15 +348,14 @@ test("a second Mac joins at its first launch, controls this Firstmate, rides out
       await expect(topLine(page)).toHaveAttribute("data-freshness", "live");
       await expect(topLine(page)).toHaveText("MacBook Pro");
       expect(
-        (await pro.page.evaluate(() => window.infinitary.devices.list())).map((d) => d.name),
+        (await pro.page.evaluate(() => window.heygm.devices.list())).map((d) => d.name),
       ).toEqual(["MacBook Air"]);
       await expect
         .poll(() => feedTexts(pro.page))
         .toContain(deviceJoinedLine({ name: "MacBook Air", kind: "view" }));
       // Its app tells this Mac its version, which Devices lists (INF-5372's plan, piece 1).
       const version = await pro.app.evaluate(({ app }) => app.getVersion());
-      const listed = async () =>
-        (await pro.page.evaluate(() => window.infinitary.devices.list()))[0];
+      const listed = async () => (await pro.page.evaluate(() => window.heygm.devices.list()))[0];
       await expect
         .poll(async () => (await listed())?.appVersion)
         .toEqual({ app: version, same: true });
@@ -385,17 +382,14 @@ test("a second Mac joins at its first launch, controls this Firstmate, rides out
         .toBe(48);
       // That Mac's own line names it where it says this computer (docs/view.md, "The first mate's own words").
       expect(await feedTexts(page)).toContain(
-        hereAs(
-          deviceJoinedLine({ name: "MacBook Air", kind: "view" }),
-          proEnv.INFINITARY_DEVICE_NAME,
-        ),
+        hereAs(deviceJoinedLine({ name: "MacBook Air", kind: "view" }), proEnv.HEYGM_DEVICE_NAME),
       );
-      const board = await page.evaluate(() => window.infinitary.tasks.board());
+      const board = await page.evaluate(() => window.heygm.tasks.board());
       expect(board.tasks.map((task) => task.title)).toContain("Chart the harbour");
       // Its computers are that Mac's, asked there (INF-1352's plan, piece 2).
-      expect(
-        (await page.evaluate(() => window.infinitary.devices.list())).map((d) => d.name),
-      ).toEqual(["MacBook Air"]);
+      expect((await page.evaluate(() => window.heygm.devices.list())).map((d) => d.name)).toEqual([
+        "MacBook Air",
+      ]);
     });
 
     await test.step("an answer in either app shows in the other", async () => {
@@ -403,7 +397,7 @@ test("a second Mac joins at its first launch, controls this Firstmate, rides out
       await showCard(page, "Two ways to fix the flaky test");
       await page.getByRole("button", { name: "Await the queue" }).click();
       await expect.poll(() => shownIds(pro.page)).not.toContain("flaky");
-      await pro.page.evaluate(() => window.infinitary.cards.noteDone("chart"));
+      await pro.page.evaluate(() => window.heygm.cards.noteDone("chart"));
       await expect.poll(() => shownIds(page)).not.toContain("chart");
       await expectNoCard(page, HARBOUR_CHART);
     });
@@ -428,7 +422,7 @@ test("a second Mac joins at its first launch, controls this Firstmate, rides out
       await expect(topLine(page)).toHaveAttribute("data-freshness", "out-of-reach");
       await expect(topLine(page)).toContainText(said(topLineWords(seenPro("closed", 0)).tail));
       // Since the last word it heard there, naming the day when it was not today.
-      const away = await page.evaluate(() => window.infinitary.devices.thisMac());
+      const away = await page.evaluate(() => window.heygm.devices.thisMac());
       const heardAt = away.role === "view" ? away.heardAt : null;
       expect(heardAt).not.toBeNull();
       await expect(topLine(page).locator("[data-since]")).toHaveText(
@@ -518,17 +512,17 @@ test("a second Mac joins at its first launch, controls this Firstmate, rides out
       await page.getByRole("button", { name: "Leave", exact: true }).click();
       await expect(page.locator('[data-first-run-gate="open"]')).toBeVisible({ timeout: 30_000 });
       await expect(page.locator("[data-left-mac]")).toHaveText(
-        leftLine({ name: proEnv.INFINITARY_DEVICE_NAME, reason: "left", at: 0 }),
+        leftLine({ name: proEnv.HEYGM_DEVICE_NAME, reason: "left", at: 0 }),
       );
       await expect(topLine(page)).toHaveCount(0);
       // None of that Mac's cards are this app's.
       expect(await shownIds(page)).not.toContain("name");
-      expect(await pro.page.evaluate(() => window.infinitary.devices.list())).toEqual([]);
+      expect(await pro.page.evaluate(() => window.heygm.devices.list())).toEqual([]);
       // The feed's words for it name the Mac alone, so its id is left empty.
       const airLeft = feedLineFrom({
         type: "device_left",
         deviceId: "",
-        name: airEnv.INFINITARY_DEVICE_NAME,
+        name: airEnv.HEYGM_DEVICE_NAME,
         kind: "view",
       });
       await expect.poll(() => feedTexts(pro.page)).toContain(airLeft?.text);
@@ -545,9 +539,9 @@ test("a file given on the Mac that controls goes with the message up to 25 MB, a
   // A view whose home lists message-any-files takes any file up to 25 MB, and this
   // view-only Mac refuses one over it (docs/view.md, "What the window asks").
   test.setTimeout(120_000);
-  const homeDir = scratchDir("infinitary-view-files-home-");
+  const homeDir = scratchDir("heygm-view-files-home-");
   seedHome(homeDir);
-  const files = scratchDir("infinitary-view-files-");
+  const files = scratchDir("heygm-view-files-");
   const pdf = join(files, "Harbour survey.pdf");
   const pdfBytes = Buffer.concat([
     Buffer.from("%PDF-1.7\n%"),
@@ -569,16 +563,16 @@ test("a file given on the Mac that controls goes with the message up to 25 MB, a
   const pro = await launchApp({
     userDataDir: homeDir,
     reuseMockProvider: provider,
-    env: { INFINITARY_DEVICE_NAME: "MacBook Pro" },
+    env: { HEYGM_DEVICE_NAME: "MacBook Pro" },
   });
   let air: LaunchedApp | undefined;
   try {
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
-    air = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Air" } });
+    const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
+    air = await launchApp({ env: { HEYGM_DEVICE_NAME: "MacBook Air" } });
     const { page, app } = air;
     // Joining starts the window over as the other Mac's, so the call is not awaited in it.
     await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     await expect(topLine(page)).toHaveAttribute("data-remote-control", "in-reach");
     const input = promptInput(page);
@@ -671,10 +665,10 @@ test("a Mac joined at its first launch also runs that Mac's work, and one a comm
   // The Mac where Firstmate lives takes every app that joins it for another
   // Mac, as two Macs would be; this Mac stands in for both.
   const pro = await launchApp({
-    env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" },
+    env: { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" },
   });
   const listed = async (name: string) =>
-    (await pro.page.evaluate(() => window.infinitary.devices.list())).find(
+    (await pro.page.evaluate(() => window.heygm.devices.list())).find(
       (device) => device.name === name,
     );
   const runs: HelperRun[] = [];
@@ -682,10 +676,8 @@ test("a Mac joined at its first launch also runs that Mac's work, and one a comm
   let mini: LaunchedApp | undefined;
   try {
     await test.step("a link pasted at first launch adds a Mac that controls this Firstmate and runs its work", async () => {
-      const invite = await pro.page.evaluate(() =>
-        window.infinitary.devices.invite({ kind: "mac" }),
-      );
-      air = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Air" } });
+      const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
+      air = await launchApp({ env: { HEYGM_DEVICE_NAME: "MacBook Air" } });
       const { page } = air;
       await chooseWhereFirstMateLives(page, "running");
       await page.locator("[data-join-chip]").click();
@@ -725,7 +717,7 @@ test("a Mac joined at its first launch also runs that Mac's work, and one a comm
         .toMatchObject({ inReach: true, controlling: true });
       const deviceId = (await listed("MacBook Air"))?.id;
       expect(
-        (await pro.page.evaluate(() => window.infinitary.devices.signIns())).map(
+        (await pro.page.evaluate(() => window.heygm.devices.signIns())).map(
           (computer) => computer.deviceId,
         ),
       ).toContain(deviceId);
@@ -734,11 +726,9 @@ test("a Mac joined at its first launch also runs that Mac's work, and one a comm
     });
 
     await test.step("a Mac a command added opens Firstmate there and controls this one, with no new link", async () => {
-      const invite = await pro.page.evaluate(() =>
-        window.infinitary.devices.invite({ kind: "mac" }),
-      );
+      const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
       // The command's join, as it runs in Terminal there, with its yes.
-      const workDir = join(scratchDir("infinitary-view-mini-"), "work");
+      const workDir = join(scratchDir("heygm-view-mini-"), "work");
       const joined = await joinHome({
         text: invite.link,
         dataDir: workDir,
@@ -749,7 +739,7 @@ test("a Mac joined at its first launch also runs that Mac's work, and one a comm
       expect(joined).toMatchObject({ ok: true, grant: { kind: "mac" } });
 
       mini = await launchApp({
-        env: { INFINITARY_DEVICE_NAME: "Mac mini", INFINITARY_HELPER_DATA_DIR: workDir },
+        env: { HEYGM_DEVICE_NAME: "Mac mini", HEYGM_HELPER_DATA_DIR: workDir },
       });
       const { page } = mini;
       await expect(topLine(page)).toHaveAttribute("data-remote-control", "in-reach");
@@ -758,7 +748,7 @@ test("a Mac joined at its first launch also runs that Mac's work, and one a comm
       await expect.poll(() => listed("Mac mini")).toMatchObject({ kind: "mac", controlling: true });
 
       // This Mac runs that Mac's work, so Leave asks about that too.
-      expect(await page.evaluate(() => window.infinitary.devices.thisMac())).toMatchObject({
+      expect(await page.evaluate(() => window.heygm.devices.thisMac())).toMatchObject({
         role: "view",
         runsWork: true,
       });
@@ -790,7 +780,7 @@ test("a Mac that controls another takes over a task's browser there and types in
   const provider = await startMockProvider({ scenarios: [taskBrowserJourneys] });
   const pro = await launchApp({
     reuseMockProvider: provider,
-    env: { INFINITARY_DEVICE_NAME: "MacBook Pro" },
+    env: { HEYGM_DEVICE_NAME: "MacBook Pro" },
   });
   let air: LaunchedApp | undefined;
   try {
@@ -799,20 +789,20 @@ test("a Mac that controls another takes over a task's browser there and types in
     await promptInput(pro.page).press("Enter");
     const detail = (): Promise<TaskDetail | null> =>
       pro.page.evaluate(async (wanted) => {
-        const row = (await window.infinitary.tasks.board()).tasks.find((t) => t.title === wanted);
-        return row ? window.infinitary.tasks.detail(row.id) : null;
+        const row = (await window.heygm.tasks.board()).tasks.find((t) => t.title === wanted);
+        return row ? window.heygm.tasks.detail(row.id) : null;
       }, title);
     await expect
       .poll(async () => (await detail())?.outcome ?? "", { timeout: 90_000 })
       .toContain(MOCK_BROWSER_CARD_REPORT);
     const task = (await detail()) as TaskDetail;
 
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
-    air = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Air" } });
+    const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
+    air = await launchApp({ env: { HEYGM_DEVICE_NAME: "MacBook Air" } });
     const { page } = air;
     // Joining starts the window over as the other Mac's, so the call is not awaited in it.
     await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     await expect(topLine(page)).toHaveAttribute("data-remote-control", "in-reach");
     const view = browserView(page, task.id);

@@ -50,8 +50,8 @@ describe("a client that knows only the published contract", () => {
   const major = Number(PROTOCOL_VERSION.split(".")[0]);
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-core-contract-");
-    _quotaDir = quotaFixture("infinitary-core-contract-quota-");
+    userDataDir = scratchDir("heygm-core-contract-");
+    _quotaDir = quotaFixture("heygm-core-contract-quota-");
     process.env.PI_OFFLINE = "1";
     // Crewmates idle for an hour and a half, nudged and woken twice: each
     // gets its stall card at boot.
@@ -88,7 +88,7 @@ describe("a client that knows only the published contract", () => {
     await connection?.close();
     core?.dispose();
     await catalogRefreshesSettled();
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
   });
 
   const pairView = async (name: string, where = at) => {
@@ -202,7 +202,7 @@ describe("a client that knows only the published contract", () => {
         ]),
       );
     };
-    const file = join(scratchDir("infinitary-core-contract-file-"), "contract.json");
+    const file = join(scratchDir("heygm-core-contract-file-"), "contract.json");
     writeFileSync(file, JSON.stringify(withoutKind(published)));
     const client = await startScriptedClient(await pairView("Older file"), { contract: file });
     // Added once the client listens, so the home pushes the board that carries it.

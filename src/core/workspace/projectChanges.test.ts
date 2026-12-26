@@ -174,7 +174,7 @@ describe("the card the app's own address look raises", () => {
   it("says the app found a different address in the folder, not that the first mate asks", async () => {
     const saved = {
       ...WEBSITE,
-      path: scratchDir("infinitary-address-look-"),
+      path: scratchDir("heygm-address-look-"),
       origin: "git@github.com:someone/website.git",
     };
     const raised: Omit<Card, "author" | "priority" | "status" | "createdAt">[] = [];

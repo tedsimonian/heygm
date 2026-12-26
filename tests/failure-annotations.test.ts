@@ -30,7 +30,7 @@ const env = (extra: Record<string, string>): NodeJS.ProcessEnv => {
 };
 
 it("names a failed journey's file and reason in an error line inside GitHub Actions", () => {
-  const dir = scratchDir("infinitary-annotations-journey-");
+  const dir = scratchDir("heygm-annotations-journey-");
   writeFileSync(join(dir, "package.json"), JSON.stringify({ type: "module" }));
   const testModule = join(process.cwd(), "node_modules/@playwright/test/index.mjs");
   // Named after an application suite, so the real lanes place it.
@@ -64,7 +64,7 @@ test('shows the card', () => expect('closed').toBe('open'));\n`,
 });
 
 it("names a failed unit test's file and reason in an error line when the run also writes its timing file", () => {
-  const dir = scratchDir("infinitary-annotations-unit-");
+  const dir = scratchDir("heygm-annotations-unit-");
   const file = join(dir, "sum.test.ts");
   writeFileSync(
     file,
@@ -83,7 +83,7 @@ it("adds two numbers", () => expect(2 + 2).toBe(5));\n`,
   const run = spawnSync(
     process.execPath,
     ["node_modules/vitest/vitest.mjs", "run", "--config", config],
-    { encoding: "utf8", env: env({ INFINITARY_TEST_TIMING_FILE: timing }) },
+    { encoding: "utf8", env: env({ HEYGM_TEST_TIMING_FILE: timing }) },
   );
   expect(run.status, run.stdout + run.stderr).toBe(1);
   const line = run.stdout.split("\n").find((text) => text.startsWith("::error "));
@@ -93,7 +93,7 @@ it("adds two numbers", () => expect(2 + 2).toBe(5));\n`,
 
 it("names a generated file out of step and the command that refreshes it, in the real generator's check", () => {
   // The runbook fallback's generator and what it reads, at their places in a scratch tree.
-  const dir = scratchDir("infinitary-annotations-generated-");
+  const dir = scratchDir("heygm-annotations-generated-");
   for (const file of [
     "scripts/generate-runbook-fallback.ts",
     "scripts/github-errors.ts",
@@ -127,7 +127,9 @@ it("names a generated file out of step and the command that refreshes it, in the
 
 type Step = { run: string; env?: Record<string, string> };
 const batchJobs = (
-  loadYamlFile(".github/workflows/batch-checks.yml") as { jobs: Record<string, { steps: Step[] }> }
+  loadYamlFile(".github/upstream-workflows/batch-checks.yml") as {
+    jobs: Record<string, { steps: Step[] }>;
+  }
 ).jobs;
 const runStep = (step: Step, stepEnv: Record<string, string>) =>
   spawnSync("bash", ["-e", "-c", step.run], {
@@ -235,7 +237,9 @@ it("says a stopped cut's other jobs show as cancelled only when the watch's read
     conclusion: string | null;
   };
   const watcher = (
-    loadYamlFile(".github/workflows/release.yml") as { jobs: Record<string, { steps: Step[] }> }
+    loadYamlFile(".github/upstream-workflows/release.yml") as {
+      jobs: Record<string, { steps: Step[] }>;
+    }
   ).jobs.watch!;
   const [, fail] = watcher.steps;
   const named = async (file: string, time: string) => {
@@ -259,7 +263,7 @@ it("says a stopped cut's other jobs show as cancelled only when the watch's read
         rest: { actions: { listJobsForWorkflowRun: "jobs" } },
         paginate: async () => reading,
       },
-      context: { repo: { owner: "infinitary-labs", repo: "infinitary-apps" }, runId: 1 },
+      context: { repo: { owner: "tedsimonian", repo: "heygm-apps" }, runId: 1 },
       core: {
         setOutput: (name: string, value: string) => {
           outputs[name] = value;

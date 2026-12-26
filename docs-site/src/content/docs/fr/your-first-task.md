@@ -70,9 +70,9 @@ Lisez la carte, puis choisissez :
   Votre travail reste enregistré.
 
 Si les vérifications sont encore en cours, le bouton indique **Fusionner une fois les vérifications réussies**.
-Cliquez dessus, et Infinitary fusionne dès qu’elles réussissent.
+Cliquez dessus, et HeyGM fusionne dès qu’elles réussissent.
 Si les vérifications ont échoué, le bouton indique **Fusionner après correction des erreurs**.
-Cliquez dessus, et Infinitary fusionne une fois les erreurs corrigées et les vérifications réussies.
+Cliquez dessus, et HeyGM fusionne une fois les erreurs corrigées et les vérifications réussies.
 
 Pour un changement destiné à un lot, **Fusionner quand même** vous permet d’accepter les vérifications en échec indiquées sur la carte pour cette seule version de la branche.
 Le lot exécute toujours ses propres vérifications.

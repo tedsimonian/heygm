@@ -49,8 +49,7 @@ function fleet() {
   const b = task("b5c6d7e8");
   const c = task("c9d0e1f2");
   // Its folder on the other computer, which this one never reads.
-  const remoteEvidence =
-    "/Users/someone/Library/Application Support/infinitary/crewmates/r7/evidence";
+  const remoteEvidence = "/Users/someone/Library/Application Support/heygm/crewmates/r7/evidence";
   writeFileSync(join(outside, "shot.png"), PNG);
   writeFileSync(join(outside, "run.log"), LOG);
   writeFileSync(join(outside, "rows.json"), JSON_DATA);

@@ -34,7 +34,7 @@ const PC = "windows-pc";
 const SOL = { provider: "openai-codex", id: "gpt-6.1-sol" };
 const OPUS = { provider: CLAUDE_PROVIDER_ID, id: "claude-opus-5-5" };
 const USAGE_LIMIT = "Codex error: The usage limit has been reached";
-const SESSIONS = "C:\\Users\\pat\\AppData\\Roaming\\infinitary\\work\\tasks\\t1\\sessions";
+const SESSIONS = "C:\\Users\\pat\\AppData\\Roaming\\heygm\\work\\tasks\\t1\\sessions";
 const PI_FILE = `${SESSIONS}\\2026-12-12T16-00-00-000Z_0b5c.jsonl`;
 const CLAUDE_ID = "7d1e2f30-4a5b-4c6d-8e9f-a0b1c2d3e4f5";
 

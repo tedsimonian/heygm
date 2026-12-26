@@ -18,7 +18,7 @@ import { scratchDir } from "../helpers/scratchDirs";
  * @journey-area src/core/claude/
  *
  * A stand-in for Claude's own client, for e2e. It speaks the three commands
- * Infinitary drives - `--version`, `auth login --claudeai` and `auth status
+ * HeyGM drives - `--version`, `auth login --claudeai` and `auth status
  * --json` - and, when a spec names a listing, the SDK's `initialize`
  * handshake that carries the account's model list (the runtime catalog
  * read, docs/model-lists.md) - against
@@ -129,7 +129,7 @@ export function sdkBundledClaudeClient(): string {
   );
 }
 
-const STATE_DIR = ".infinitary-claude-stub";
+const STATE_DIR = ".heygm-claude-stub";
 
 function keychainLog(home: string): string {
   return join(home, STATE_DIR, "keychain-lookups.log");
@@ -158,8 +158,8 @@ function writeKeychainShim(dir: string): string {
     shim,
     `#!/bin/sh
 # Refuse a missing destination; never fall through to the machine's tool.
-[ -n "$INFINITARY_MOCK_CLAUDE_KEYCHAIN_LOG" ] || exit 2
-printf '%s\\n' "$*" >> "$INFINITARY_MOCK_CLAUDE_KEYCHAIN_LOG" || exit 2
+[ -n "$HEYGM_MOCK_CLAUDE_KEYCHAIN_LOG" ] || exit 2
+printf '%s\\n' "$*" >> "$HEYGM_MOCK_CLAUDE_KEYCHAIN_LOG" || exit 2
 exit 44
 `,
     { mode: 0o755 },
@@ -177,7 +177,7 @@ function shellLiteral(value: string): string {
 }
 
 /**
- * Writes a stub and returns its path for INFINITARY_CLAUDE_CLI. In turn mode,
+ * Writes a stub and returns its path for HEYGM_CLAUDE_CLI. In turn mode,
  * `dir` must be the child's scratch HOME: only its private configuration is
  * written there; immutable executables are prepared once per worker process.
  * Auth/catalog-only stubs keep their standalone output-directory interface.
@@ -306,7 +306,7 @@ if (turns !== null && runsTurns) {
     CLAUDE_CONFIG_DIR: configDir,
     TMPDIR: tmp,
     CLAUDE_CODE_TMPDIR: scratch,
-    INFINITARY_MOCK_CLAUDE_KEYCHAIN_LOG: join(home, ${JSON.stringify(STATE_DIR)}, "keychain-lookups.log"),
+    HEYGM_MOCK_CLAUDE_KEYCHAIN_LOG: join(home, ${JSON.stringify(STATE_DIR)}, "keychain-lookups.log"),
     CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
     DISABLE_AUTOUPDATER: "1",
     PATH: turns.shimDir + delimiter + (env.PATH ?? ""),
@@ -425,7 +425,7 @@ process.exit(loggedIn ? 0 : 1);
 }
 
 type BoxedExecutables = { launcher: string; shimDir: string };
-const BOXED_KEY = Symbol.for("infinitary.tests.boxedClaudeExecutables");
+const BOXED_KEY = Symbol.for("heygm.tests.boxedClaudeExecutables");
 const boxedHolder = globalThis as { [BOXED_KEY]?: BoxedExecutables };
 
 function boxedExecutables(): BoxedExecutables {
@@ -434,7 +434,7 @@ function boxedExecutables(): BoxedExecutables {
   // No mutable client state is shared. Isolated Vitest workers finish one
   // integration file per process; scratchDir removes preparation after that
   // file (or at Playwright worker exit). Keep the existing cleanup and leak gate.
-  const dir = scratchDir("infinitary-claude-executables-");
+  const dir = scratchDir("heygm-claude-executables-");
   const shimDir = writeKeychainShim(dir);
   const path = writeClientScript(
     dir,
@@ -502,7 +502,7 @@ if [ "$input" = 1 ] && [ "$turn" = 1 ]; then
     export HTTPS_PROXY="$mock_proxy" https_proxy="$mock_proxy" NODE_EXTRA_CA_CERTS="$mock_ca"
     export NO_PROXY=${LOOPBACK} no_proxy=${LOOPBACK}
   elif [ "$mock_credential" != settings ]; then export ANTHROPIC_BASE_URL="$mock_base_url"; fi
-  export INFINITARY_MOCK_CLAUDE_KEYCHAIN_LOG="$HOME/${STATE_DIR}/keychain-lookups.log"
+  export HEYGM_MOCK_CLAUDE_KEYCHAIN_LOG="$HOME/${STATE_DIR}/keychain-lookups.log"
   export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
   export DISABLE_AUTOUPDATER=1
   export PATH=${shellLiteral(shimDir)}:"$PATH"

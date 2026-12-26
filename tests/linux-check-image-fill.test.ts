@@ -32,7 +32,7 @@ function stand(root: string, programs: Record<string, string>) {
 
 // INF-16777: apt-get --no-download takes only what apt's archives folder holds under apt's own name, so in the
 // filled Ubuntu images it refused the package file itself ("Internal Error, Pathname to install is not absolute
-// 'infinitary_0.8.21~alpha.247_amd64.deb'", exit 100) after installing every dependency.
+// 'heygm_0.8.21~alpha.247_amd64.deb'", exit 100) after installing every dependency.
 it("installs a store case's packages with nothing left to download", () => {
   const root = scratchDir("inf-store-case-");
   const calls = join(root, "calls");
@@ -40,8 +40,8 @@ it("installs a store case's packages with nothing left to download", () => {
   const archives = join(root, "archives");
   mkdirSync(archives);
   writeFileSync(installed, "");
-  // The published alpha 247 package, as apt read it in that image: infinitary amd64 0.8.21~alpha.247.
-  const deb = join(root, "infinitary-0.8.21-alpha.247-linux-amd64.deb");
+  // The published alpha 247 package, as apt read it in that image: heygm amd64 0.8.21~alpha.247.
+  const deb = join(root, "heygm-0.8.21-alpha.247-linux-amd64.deb");
   writeFileSync(deb, "the package's own bytes");
   const bin = stand(root, {
     // The image's lists name kwallet6; apt-get records what it installs, as dpkg would, and what the archives
@@ -53,7 +53,7 @@ it("installs a store case's packages with nothing left to download", () => {
       'if [[ "$*" == *.deb ]]; then ls "$ARCHIVES" >> "$CALLS"; fi',
     ].join("\n"),
     "dpkg-deb":
-      'case "$3" in Package) echo infinitary ;; Version) echo 0.8.21~alpha.247 ;; Architecture) echo amd64 ;; esac',
+      'case "$3" in Package) echo heygm ;; Version) echo 0.8.21~alpha.247 ;; Architecture) echo amd64 ;; esac',
     "dpkg-query": 'grep -qx "${@: -1}" "$INSTALLED" && printf "ii " || printf "un "',
   });
   const result = spawnSync("bash", [STORE_CASE, deb, "kwallet"], {
@@ -72,9 +72,9 @@ it("installs a store case's packages with nothing left to download", () => {
   expect(readFileSync(calls, "utf8").trim().split("\n")).toEqual([
     "apt-get install -y --no-download --no-install-recommends kwallet6",
     `apt-get install -y --no-download ${deb}`,
-    "infinitary_0.8.21~alpha.247_amd64.deb",
+    "heygm_0.8.21~alpha.247_amd64.deb",
   ]);
-  expect(readFileSync(join(archives, "infinitary_0.8.21~alpha.247_amd64.deb"), "utf8")).toBe(
+  expect(readFileSync(join(archives, "heygm_0.8.21~alpha.247_amd64.deb"), "utf8")).toBe(
     "the package's own bytes",
   );
   expect(result.stdout).toBe("store: kwallet6\nbefore: kwallet6\nafter: kwallet6\n");
@@ -85,7 +85,7 @@ function fill(failOn: string | null) {
   const calls = join(root, "calls");
   const packages = join(root, "packages");
   mkdirSync(packages);
-  writeFileSync(join(packages, "infinitary.deb"), "");
+  writeFileSync(join(packages, "heygm.deb"), "");
   const out = join(root, "out", "image.tar");
   const bin = stand(root, {
     // docker pull and run succeed; exec fails on the command FAIL_ON names; save writes the file it is given.
@@ -116,7 +116,7 @@ it("downloads the package's dependencies into the image, then saves it", () => {
   expect(status).toBe(0);
   expect(written).toBe(true);
   const downloads = calls.filter((call) => call.includes("--download-only"));
-  expect(downloads.some((call) => call.includes("infinitary.deb"))).toBe(true);
+  expect(downloads.some((call) => call.includes("heygm.deb"))).toBe(true);
   const last = calls.map((call) => call.split(" ")[1]);
   expect(last.indexOf("commit")).toBeGreaterThan(last.lastIndexOf("exec"));
   expect(last.indexOf("save")).toBeGreaterThan(last.indexOf("commit"));
@@ -136,7 +136,9 @@ it("saves nothing when a download fails, so the last good image stays", () => {
 // "Unable to fetch some archives" (exit 100).
 type FillStep = { id?: string; if?: string; uses?: string; run?: string };
 const fillSteps = (
-  loadYamlFile(".github/workflows/check-images.yml") as { jobs: { linux: { steps: FillStep[] } } }
+  loadYamlFile(".github/upstream-workflows/check-images.yml") as {
+    jobs: { linux: { steps: FillStep[] } };
+  }
 ).jobs.linux.steps;
 
 /** Runs the daily fill's fetch on main, `change` committed since the newest alpha, 0.8.21-alpha.257. */
@@ -215,10 +217,7 @@ function dailyFill(change: { file: string; text: string }) {
 
 it("fills from the newest alpha's packages while main's packaging files are the ones it was built from", () => {
   expect(dailyFill({ file: "README.md", text: "A change no package carries.\n" })).toEqual({
-    fetched: [
-      "infinitary-0.8.21-alpha.257-linux-aarch64.rpm",
-      "infinitary-0.8.21-alpha.257-linux-arm64.deb",
-    ],
+    fetched: ["heygm-0.8.21-alpha.257-linux-aarch64.rpm", "heygm-0.8.21-alpha.257-linux-arm64.deb"],
     fills: true,
   });
 });

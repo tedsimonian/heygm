@@ -9,14 +9,14 @@ Phím mũi tên lên và xuống di chuyển giữa các mục, và Escape hoặ
 
 Bạn cũng có thể nhờ thuyền phó thay đổi một cài đặt cho bạn, chẳng hạn “chuyển sang chủ đề sáng” hoặc “bật nhạc nền”.
 
-Khi một thẻ đề nghị bạn đổi một cài đặt, nút của thẻ cho biết cài đặt đó nằm ở đâu, chẳng hạn **Cài đặt › Tích hợp › Lệnh Infinitary**, khi bạn trỏ vào hoặc đến nút bằng phím Tab.
+Khi một thẻ đề nghị bạn đổi một cài đặt, nút của thẻ cho biết cài đặt đó nằm ở đâu, chẳng hạn **Cài đặt › Tích hợp › Lệnh HeyGM**, khi bạn trỏ vào hoặc đến nút bằng phím Tab.
 Nhấn nút sẽ mở mục đó với cài đặt hiện ra và nút điều khiển sẵn sàng, còn có đổi hay không vẫn do bạn chọn.
 
 Để tìm một cài đặt theo từ, hãy gõ vào **Tìm một cài đặt** ở đầu danh sách mục, hoặc nhấn ⌘K (Ctrl+K trên Linux và Windows) rồi gõ ở đó.
 Các từ như hộp thư, chế độ tối hay chi tiêu tìm được cài đặt ngay cả khi tên của nó không có các từ ấy; chọn một cài đặt bằng phím mũi tên và nhấn Enter để mở nó như nút của một thẻ.
 
-<img class="picture-dark" src="/pictures/command-search-settings-dark.webp" alt="Tìm lệnh sau khi gõ inbox: nhóm Cài đặt liệt kê Lệnh Infinitary, với mục của nó, Tích hợp, ở dòng bên dưới. Phía trên là một lệnh của cửa sổ có từ inbox." width="600" height="300" />
-<img class="picture-light" src="/pictures/command-search-settings-light.webp" alt="Tìm lệnh sau khi gõ inbox: nhóm Cài đặt liệt kê Lệnh Infinitary, với mục của nó, Tích hợp, ở dòng bên dưới. Phía trên là một lệnh của cửa sổ có từ inbox." width="600" height="300" />
+<img class="picture-dark" src="/pictures/command-search-settings-dark.webp" alt="Tìm lệnh sau khi gõ inbox: nhóm Cài đặt liệt kê Lệnh HeyGM, với mục của nó, Tích hợp, ở dòng bên dưới. Phía trên là một lệnh của cửa sổ có từ inbox." width="600" height="300" />
+<img class="picture-light" src="/pictures/command-search-settings-light.webp" alt="Tìm lệnh sau khi gõ inbox: nhóm Cài đặt liệt kê Lệnh HeyGM, với mục của nó, Tích hợp, ở dòng bên dưới. Phía trên là một lệnh của cửa sổ có từ inbox." width="600" height="300" />
 
 <img class="picture-dark" src="/pictures/settings-dark.webp" alt="Cài đặt mở ở mục Chung: các mục dọc bên trái chia thành ba nhóm, từ Chung đến Quan sát, bên trên là ô Tìm một cài đặt, và bên cạnh là các cài đặt của Chung trong những dòng ngắn." width="1280" height="920" />
 <img class="picture-light" src="/pictures/settings-light.webp" alt="Cài đặt mở ở mục Chung: các mục dọc bên trái chia thành ba nhóm, từ Chung đến Quan sát, bên trên là ô Tìm một cài đặt, và bên cạnh là các cài đặt của Chung trong những dòng ngắn." width="1280" height="920" />
@@ -48,7 +48,7 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 - **Hiện trên Dock**, trên máy Mac, ẩn biểu tượng trên Dock khi tắt, còn cửa sổ vẫn giữ nguyên.
 - **Thông báo khi thuyền phó cần tôi** gửi một thông báo nhẹ nhàng cho các quyết định và báo cáo khi cửa sổ đang ở chế độ nền.
   Tùy chọn này chỉ áp dụng cho máy tính của bạn: điện thoại và máy tính bảng theo cài đặt thông báo của riêng chúng.
-  Ghi chú của chính Infinitary, như phần có gì mới sau khi cập nhật, không bao giờ gửi thông báo trên thiết bị nào khi xuất hiện; câu trả lời cho phản hồi của bạn bên dưới thì vẫn gửi.
+  Ghi chú của chính HeyGM, như phần có gì mới sau khi cập nhật, không bao giờ gửi thông báo trên thiết bị nào khi xuất hiện; câu trả lời cho phản hồi của bạn bên dưới thì vẫn gửi.
 - **Hiện thông tin cá nhân** tắt ngay từ đầu, nên email, địa chỉ mạng và khóa hiện thành thanh xám, và bạn có thể chia sẻ, ghi hoặc phát trực tiếp màn hình mà không để lộ chúng.
   Trỏ vào một thanh để xem nó ẩn gì, rồi bấm vào nó, hoặc nhấn Return trên nó, để hiện; Esc ẩn lại.
   ⌥⌘S (Ctrl+Alt+S trên Linux và Windows) bật hoặc tắt công tắc.
@@ -72,27 +72,27 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
   **Mở thư mục** hiện chúng, và **Xóa** xóa tất cả sau một câu hỏi; thời gian ngắn hơn sẽ cho biết nó xóa tệp của bao nhiêu tác vụ và hỏi trước.
   Trên một máy tính chạy công việc, chúng được chuyển vào thư mục Tệp làm việc đã giữ trên máy tính đó, và hàng này cho biết mỗi máy tính giữ bao nhiêu.
   Một máy tính chạy phiên bản cũ hơn vẫn xóa thư mục tạm của tác vụ khi tác vụ đóng lại, và giữ nguyên các tệp khác cho đến khi hết thời gian.
-  Một số tệp tuân theo quy tắc riêng dù bạn chọn gì: tệp từ Google sau 30 ngày, bản sao làm việc của tác vụ khi tác vụ đóng lại, và các tệp Infinitary tự tạo cho chính nó.
-  Một số tệp khác nằm ngoài tầm tay của Infinitary: tệp riêng của các chương trình AI, tệp nháp chúng để lại trong thư mục tạm của máy tính, những gì các nhà cung cấp AI giữ, nhật ký trên máy chủ dự án của bạn, và các bản sao lưu của bạn.
+  Một số tệp tuân theo quy tắc riêng dù bạn chọn gì: tệp từ Google sau 30 ngày, bản sao làm việc của tác vụ khi tác vụ đóng lại, và các tệp HeyGM tự tạo cho chính nó.
+  Một số tệp khác nằm ngoài tầm tay của HeyGM: tệp riêng của các chương trình AI, tệp nháp chúng để lại trong thư mục tạm của máy tính, những gì các nhà cung cấp AI giữ, nhật ký trên máy chủ dự án của bạn, và các bản sao lưu của bạn.
 - **Xóa sạch dữ liệu tác vụ** xóa mọi tác vụ, cùng bản sao làm việc, ghi chú, thẻ và tệp làm việc đã giữ của nó, và kiến thức thủy thủ đoàn đã ghi nhận.
   Các dự án, thông tin đăng nhập và cài đặt của bạn vẫn được giữ nguyên.
   Nhấn **Xóa sạch**, rồi **Xác nhận xóa sạch**.
-- **Đặt lại Infinitary** đưa Infinitary trên máy tính bạn đang dùng về trạng thái như vừa cài đặt, và trên máy tính điều khiển thuyền phó của bạn, cả máy tính nơi thuyền phó của bạn sống.
-  Nó xóa mọi thứ Infinitary giữ ở đó, bao gồm tác vụ, thông tin đăng nhập, Bí mật, cài đặt và thiết bị đã ghép nối, còn các dự án trong thư mục của riêng bạn vẫn giữ mọi tệp và commit.
-  Nhấn **Đặt lại**, rồi **Đặt lại Infinitary**, và xác nhận đó là bạn theo cách máy tính của bạn yêu cầu.
-  Xem [Đặt lại Infinitary](/vi/update-and-remove/#reset-infinitary).
+- **Đặt lại HeyGM** đưa HeyGM trên máy tính bạn đang dùng về trạng thái như vừa cài đặt, và trên máy tính điều khiển thuyền phó của bạn, cả máy tính nơi thuyền phó của bạn sống.
+  Nó xóa mọi thứ HeyGM giữ ở đó, bao gồm tác vụ, thông tin đăng nhập, Bí mật, cài đặt và thiết bị đã ghép nối, còn các dự án trong thư mục của riêng bạn vẫn giữ mọi tệp và commit.
+  Nhấn **Đặt lại**, rồi **Đặt lại HeyGM**, và xác nhận đó là bạn theo cách máy tính của bạn yêu cầu.
+  Xem [Đặt lại HeyGM](/vi/update-and-remove/#reset-heygm).
 - **Chia sẻ** chứa công tắc **Chẩn đoán**, một dòng về những gì lần kiểm tra cập nhật cho chúng tôi biết bất kể công tắc đó ở trạng thái nào, và **Những gì sẽ rời khỏi máy tính này**.
   **Chính sách quyền riêng tư** mở chính sách quyền riêng tư của chúng tôi, bằng tiếng Anh, trong trình duyệt của bạn; Cài đặt → **Điện thoại này** → **Giới thiệu** trên điện thoại cũng có mục này.
   Xem [Những gì rời khỏi máy tính của bạn](/vi/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
-- **Liên kết thẻ** liệt kê mọi thẻ bạn đã chia sẻ dưới dạng liên kết, kèm **Sao chép liên kết** và **Kết thúc liên kết**; **Đặt lại Infinitary** kết thúc tất cả chúng trước tiên.
+- **Liên kết thẻ** liệt kê mọi thẻ bạn đã chia sẻ dưới dạng liên kết, kèm **Sao chép liên kết** và **Kết thúc liên kết**; **Đặt lại HeyGM** kết thúc tất cả chúng trước tiên.
   Xem [Chia sẻ thẻ dưới dạng liên kết](/vi/share-a-card/).
 - **Phiên bản** nêu phiên bản bạn đang chạy, và mở lại từng ghi chú phát hành bạn đã được xem.
-  Bên dưới, Infinitary cho biết bạn đã cập nhật mới nhất hay chưa, kèm một nút như **Kiểm tra bản cập nhật**.
+  Bên dưới, HeyGM cho biết bạn đã cập nhật mới nhất hay chưa, kèm một nút như **Kiểm tra bản cập nhật**.
   Trên một máy tính điều khiển thuyền phó của bạn, khu vực cập nhật sẽ mở ra với máy tính nơi thuyền phó của bạn ở, rồi đến từng máy tính theo phiên bản của máy đó.
-  Xem [Cập nhật và gỡ bỏ Infinitary](/vi/update-and-remove/).
+  Xem [Cập nhật và gỡ bỏ HeyGM](/vi/update-and-remove/).
 
 Trên máy tính do tổ chức của bạn quản lý, Chung cũng hiển thị **Do tổ chức của bạn đặt**: những gì chính sách của tổ chức tắt, và mỗi cài đặt đến từ đâu.
-Không có gì ở đó có thể thay đổi trong ứng dụng; xem [Quản lý Infinitary trong tổ chức của bạn](/vi/manage-in-your-organization/).
+Không có gì ở đó có thể thay đổi trong ứng dụng; xem [Quản lý HeyGM trong tổ chức của bạn](/vi/manage-in-your-organization/).
 
 ## Giao diện {#appearance}
 
@@ -111,27 +111,27 @@ Không có gì ở đó có thể thay đổi trong ứng dụng; xem [Quản l�
 - **Chủ đề** là **Tối**, **Sáng**, hoặc một trong mười ba chủ đề mang tên người tạo, chẳng hạn **Dracula**, **Catppuccin Mocha** hoặc **Rosé Pine Dawn**.
   Hàng này chỉ hiện một vài chủ đề; nhấn **Hiện cả 15 chủ đề** để xem những chủ đề còn lại.
   Một lựa chọn sẽ đổi màu cửa sổ, các thẻ và các bảng ngay lập tức, và các phím mũi tên di chuyển giữa các lựa chọn.
-  Để tạo một chủ đề của riêng bạn, hãy mô tả nó cho thuyền phó, chẳng hạn “một màn hình dòng lệnh màu xanh lá kiểu cũ”: thuyền phó lưu chủ đề dưới **Của bạn** và áp dụng nó ngay, và Infinitary giữ mọi màu luôn dễ đọc.
+  Để tạo một chủ đề của riêng bạn, hãy mô tả nó cho thuyền phó, chẳng hạn “một màn hình dòng lệnh màu xanh lá kiểu cũ”: thuyền phó lưu chủ đề dưới **Của bạn** và áp dụng nó ngay, và HeyGM giữ mọi màu luôn dễ đọc.
   **Tự mô tả chủ đề riêng** bắt đầu tin nhắn đó, và **Gỡ bỏ** gỡ chủ đề của riêng bạn đang được dùng.
   Các chủ đề của bạn có trên mọi máy tính, nên **Gỡ bỏ** gỡ một chủ đề khỏi tất cả máy tính, và một máy tính đang dùng nó sẽ quay về **Tối** hoặc **Sáng**.
 
 ### Phông chữ {#fonts}
 
-Infinitary có ba phông chữ bạn có thể chọn:
+HeyGM có ba phông chữ bạn có thể chọn:
 
 - **Phông chữ ứng dụng**: chữ của cửa sổ, các bảng, các nút và Cài đặt.
 - **Phông chữ đọc**: những gì thủy thủ đoàn viết trên thẻ.
   Nó giữ ở **Giống phông chữ ứng dụng** cho đến khi bạn chọn phông khác.
 - **Phông chữ mã nguồn**: mã, phím và mã tác vụ.
 
-Mỗi mục cho phép chọn phông chữ riêng của Infinitary, **Phông chữ của máy tính này**, hoặc một trong các **Phông chữ đã cài đặt** của bạn.
+Mỗi mục cho phép chọn phông chữ riêng của HeyGM, **Phông chữ của máy tính này**, hoặc một trong các **Phông chữ đã cài đặt** của bạn.
 
 ### Ngôn ngữ {#language}
 
-**Ngôn ngữ** đặt chữ Infinitary hiển thị, và ngôn ngữ thuyền phó và thủy thủ đoàn dùng để viết cho bạn.
+**Ngôn ngữ** đặt chữ HeyGM hiển thị, và ngôn ngữ thuyền phó và thủy thủ đoàn dùng để viết cho bạn.
 Tiếng Anh là mặc định.
 Các ngôn ngữ khác là tiếng Trung giản thể, tiếng Trung phồn thể, tiếng Nhật, tiếng Hàn, tiếng Tây Ban Nha, tiếng Pháp, tiếng Đức, tiếng Bồ Đào Nha theo cách viết ở Brazil, tiếng Việt, tiếng Ả Rập, tiếng Nga, tiếng Ba Lan và tiếng Séc, mỗi ngôn ngữ được gọi bằng chính tên của nó.
-Một số phần của Infinitary vẫn hiện tiếng Anh.
+Một số phần của HeyGM vẫn hiện tiếng Anh.
 
 ### Âm thanh {#sound}
 
@@ -140,11 +140,11 @@ Nhạc đi theo thủy thủ đoàn, và vang tiếng chuông khi có điều g�
 Nhạc tắt cho đến khi bạn bật lên.
 
 - **Phong cách** chọn nhạc, từ mười phong cách thuộc bốn loại: **Không gian**, **Hải tặc**, **Hải trình** và **Đảo**.
-  Ban đầu là **Infinitary**.
+  Ban đầu là **HeyGM**.
 - **Nhạc của riêng bạn** có **Mô tả phong cách riêng**, để bắt đầu một tin nhắn gửi thuyền phó.
   Hãy mô tả loại nhạc bạn muốn, và thuyền phó viết nó thành một phong cách, được liệt kê dưới **Của bạn** trong **Phong cách**.
   **Gỡ bỏ** hiện khi một trong các phong cách của riêng bạn đang được chọn, và gỡ nó khỏi danh sách.
-  Các phong cách của bạn cũng có trên mọi máy tính, nên **Gỡ bỏ** gỡ một phong cách khỏi tất cả máy tính, và một máy tính đang phát nó sẽ phát **Infinitary**.
+  Các phong cách của bạn cũng có trên mọi máy tính, nên **Gỡ bỏ** gỡ một phong cách khỏi tất cả máy tính, và một máy tính đang phát nó sẽ phát **HeyGM**.
 - **Âm lượng** đặt độ lớn của nhạc.
 - **Tạm dừng khi bạn vắng mặt**, trên máy Mac hoặc máy tính Windows, tạm dừng nhạc khi màn hình tắt hoặc khóa, để nhạc không giữ máy tính của bạn thức.
   Nhạc phát lại khi bạn quay lại, và công tắc này bật cho đến khi bạn tắt nó.
@@ -158,7 +158,7 @@ Tìm kiếm lệnh cũng có **Phát hoặc dừng nhạc nền** và **Chọn n
 
 Quy trình là hướng dẫn bằng văn bản mà thuyền phó và thủy thủ đoàn của bạn làm theo cho một loại công việc.
 
-- **Tích hợp sẵn** liệt kê các quy trình đi kèm Infinitary.
+- **Tích hợp sẵn** liệt kê các quy trình đi kèm HeyGM.
   **Xem** đọc một quy trình, và công tắc của nó bật hoặc tắt nó.
 - **Của bạn** liệt kê các quy trình bạn đã thêm hoặc đã tạo cùng thuyền phó.
 - **Tự tạo quy trình** có **Thư mục quy trình của bạn**, nơi chứa chúng, cùng **Mở thư mục**.
@@ -169,11 +169,11 @@ Xem [Quy trình](/vi/runbooks/).
 
 ## Cộng đồng {#community}
 
-Cộng đồng có những nơi mà người dùng Infinitary gặp nhau.
+Cộng đồng có những nơi mà người dùng HeyGM gặp nhau.
 Mỗi nút mở một trang trong trình duyệt của bạn.
 
-- **Infinitary trên GitHub** mở trang của dự án, nơi bạn có thể tự tặng sao.
-  Infinitary không bao giờ tặng sao thay bạn.
-  Nếu bạn đã đăng nhập GitHub trong Infinitary, ứng dụng hỏi GitHub, nhiều nhất một lần mỗi ngày, xem bạn đã tặng sao cho dự án chưa, và cho biết ở đây khi bạn đã tặng.
+- **HeyGM trên GitHub** mở trang của dự án, nơi bạn có thể tự tặng sao.
+  HeyGM không bao giờ tặng sao thay bạn.
+  Nếu bạn đã đăng nhập GitHub trong HeyGM, ứng dụng hỏi GitHub, nhiều nhất một lần mỗi ngày, xem bạn đã tặng sao cho dự án chưa, và cho biết ở đây khi bạn đã tặng.
 - **Discord** mở lời mời vào Discord của dự án, dành cho câu hỏi và những gì mọi người xây dựng.
 - **X** mở tài khoản của dự án trên X, dành cho tin tức và bản phát hành mới.

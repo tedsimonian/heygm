@@ -14,7 +14,7 @@ const API = "https://gitlab.com/api/v4";
 const SECRET = "66dbcd21ec5d24ed6ea225176098d52b";
 const project = {
   id: 81234567,
-  path_with_namespace: "infinitary-labs/infinitary-test/infinitary-evidence-test-private",
+  path_with_namespace: "tedsimonian/heygm-test/heygm-evidence-test-private",
   visibility: "private",
   enforce_auth_checks_on_uploads: true,
   permissions: { project_access: null, group_access: { access_level: 50 } },
@@ -131,7 +131,7 @@ describe("GitLab native evidence", () => {
     for (const changed of [
       { visibility: "public" },
       { id: project.id + 1 },
-      { path_with_namespace: "infinitary-labs/infinitary-evidence-test-private" },
+      { path_with_namespace: "tedsimonian/heygm-evidence-test-private" },
       { permissions: { project_access: { access_level: 20 }, group_access: null } },
     ]) {
       const { client, fetcher } = arrange({ project: changed });

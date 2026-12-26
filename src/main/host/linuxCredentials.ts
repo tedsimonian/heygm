@@ -182,7 +182,7 @@ function user(host: CredentialsHost, explicit: boolean): Credentials {
 }
 
 async function roundTrip(service: Credentials): Promise<boolean> {
-  const name = "infinitary-probe";
+  const name = "heygm-probe";
   const probe = randomBytes(32);
   let opened: Buffer | undefined;
   try {

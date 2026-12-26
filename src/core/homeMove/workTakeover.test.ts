@@ -124,9 +124,9 @@ describe("a first mate arriving over a computer's work service", () => {
       );
       expect(await git(at.project, ["rev-parse", "inf/fix-title"])).toBe(before.head);
       expect(await git(at.project, ["config", "branch.inf/fix-title.remote"])).toBe(
-        "infinitary-inf/fix-title",
+        "heygm-inf/fix-title",
       );
-      expect(await git(at.project, ["for-each-ref", "refs/infinitary-hand-over"])).toBe("");
+      expect(await git(at.project, ["for-each-ref", "refs/heygm-hand-over"])).toBe("");
       // The service's clone went aside with the rest of its folder.
       expect(existsSync(at.clone)).toBe(false);
       expect(existsSync(join(at.homeData, "moved-away", MOVE, "work", "repos", "project"))).toBe(
@@ -397,12 +397,8 @@ describe("the kept jobs and stops a hand-over finds", () => {
     });
     const jobs = [
       job(DEVICE, left, "t0"),
-      job(
-        "mac-studio",
-        "/Users/someone/Library/Application Support/Infinitary/work/kept/t9-s1",
-        "t9",
-      ),
-      job("old-home", "/Users/someone/Library/Application Support/Infinitary/kept/t8-s1", "t8"),
+      job("mac-studio", "/Users/someone/Library/Application Support/HeyGM/work/kept/t9-s1", "t9"),
+      job("old-home", "/Users/someone/Library/Application Support/HeyGM/kept/t8-s1", "t8"),
     ];
     const file = keptJobsFile(join(at.homeData, "crewmates"));
     mkdirSync(dirname(file), { recursive: true });

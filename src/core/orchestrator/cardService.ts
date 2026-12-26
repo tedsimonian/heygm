@@ -199,7 +199,7 @@ export class CardService {
       cardStore: host.cardStore,
       // The same card, back on top: its answer was only put off, so what the
       // captain left on it comes back too, into the opening `put` just made.
-      // The captain asked for its return, so Infinitary's own note comes back
+      // The captain asked for its return, so HeyGM's own note comes back
       // without its mark and notifies like any card (#656).
       raise: ({ minimized: _aside, awaiting: _held, appNote: _own, ...card }, draft) => {
         this.put({ ...card, priority: this.topPriority(card.priority) });
@@ -909,7 +909,7 @@ export class CardService {
 
   /**
    * Where a card stands for the captain (`CardPlace`): the one read every
-   * agent's card read, `open-work`, the turn rules and `infinitary-axi`
+   * agent's card read, `open-work`, the turn rules and `heygm-axi`
    * serve. A row takes the place of the automation card that draws it, as
    * the last reconcile left the stack (`RunCards.showing`), so it reads as
    * the views draw it. Undefined for a card neither open nor ended.
@@ -1312,7 +1312,7 @@ export class CardService {
   /**
    * The captain's put aside (`aside` true) or bring back (`aside` false),
    * from the window's minus, a phone, the call's voice, the first mate's
-   * `card-aside` or `infinitary-axi card aside` and `card forward --all`
+   * `card-aside` or `heygm-axi card aside` and `card forward --all`
    * (docs/card-threads.md, "Moving a card"): every surface's move goes
    * through here. A row of an automation card moves that card, since the
    * views draw the row only inside it; a card waiting off the stack keeps

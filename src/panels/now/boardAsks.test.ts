@@ -4,7 +4,7 @@ import type {
   PanelTaskAsks,
   PanelTaskBoard,
   PanelTaskRow,
-} from "@infinitary/contracts";
+} from "@heygm/contracts";
 import { describe, expect, it } from "vitest";
 import { type AskLine, askLinesOf, askPageOf, boardAsksOf } from "./boardAsks";
 

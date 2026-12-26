@@ -123,7 +123,7 @@ export function startAppImageAfterExit(options: AppImageRestart): void {
       "bash",
       "-c",
       WAIT_THEN_EXEC,
-      "infinitary-appimage-restart",
+      "heygm-appimage-restart",
       String(options.pid),
       options.target,
       ...options.args,

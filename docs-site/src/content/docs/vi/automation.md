@@ -45,11 +45,11 @@ Không có gì được gửi đi.
 - **Một lần** chạy vào một ngày giờ duy nhất.
 - **Khi có sự kiện xảy ra** chạy mỗi khi có điều gì mới xảy ra, chẳng hạn **Một tác vụ đóng lại**, **Công việc đạt tới một tag**, hoặc một sự kiện từ thứ bạn đã kết nối trong Cài đặt.
 
-**Công việc đạt tới một tag** xảy ra khi một trong các tag của dự án chứa toàn bộ công việc đã gộp của các tác vụ bạn nêu tên, và nó cho biết đó là tag nào. Bạn có thể đưa ra một mẫu tên tag, chẳng hạn `^v[0-9]`, để chỉ những tag có tên khớp mới được tính. Infinitary kiểm tra mỗi 5 phút, và một tag được tạo khi ứng dụng đang đóng sẽ được tính ở lần kiểm tra tiếp theo.
+**Công việc đạt tới một tag** xảy ra khi một trong các tag của dự án chứa toàn bộ công việc đã gộp của các tác vụ bạn nêu tên, và nó cho biết đó là tag nào. Bạn có thể đưa ra một mẫu tên tag, chẳng hạn `^v[0-9]`, để chỉ những tag có tên khớp mới được tính. HeyGM kiểm tra mỗi 5 phút, và một tag được tạo khi ứng dụng đang đóng sẽ được tính ở lần kiểm tra tiếp theo.
 
-**Câu trả lời của nó thay đổi** theo dõi một lần đọc từ thứ bạn đã kết nối, như một đường dẫn GitHub, một công cụ của máy chủ MCP hay một lần đọc Google, và chỉ chạy khi câu trả lời khác với lần xem trước. Mỗi lần chạy liệt kê các dòng được thêm và số dòng đã mất. **Báo khi** chọn mọi thay đổi hoặc chỉ dòng mới, và **Sau một lần chạy** chờ 15 phút trước lần xem tiếp theo hoặc báo mọi thay đổi. Infinitary xem mỗi phút trên GitHub và GitLab, mỗi 5 phút trên Bitbucket và Google, và chờ lâu như dịch vụ yêu cầu. Một lần đọc cần hỏi bạn trước chỉ được thực hiện khi bạn bật tự động hóa.
+**Câu trả lời của nó thay đổi** theo dõi một lần đọc từ thứ bạn đã kết nối, như một đường dẫn GitHub, một công cụ của máy chủ MCP hay một lần đọc Google, và chỉ chạy khi câu trả lời khác với lần xem trước. Mỗi lần chạy liệt kê các dòng được thêm và số dòng đã mất. **Báo khi** chọn mọi thay đổi hoặc chỉ dòng mới, và **Sau một lần chạy** chờ 15 phút trước lần xem tiếp theo hoặc báo mọi thay đổi. HeyGM xem mỗi phút trên GitHub và GitLab, mỗi 5 phút trên Bitbucket và Google, và chờ lâu như dịch vụ yêu cầu. Một lần đọc cần hỏi bạn trước chỉ được thực hiện khi bạn bật tự động hóa.
 
-Dưới **Khi nào**, Infinitary cho biết một tự động hóa tốn bao nhiêu.
+Dưới **Khi nào**, HeyGM cho biết một tự động hóa tốn bao nhiêu.
 Mỗi lần chạy của **Lặp lại**, **Hằng ngày**, **Vào các ngày đã chọn** hoặc **Một lần** là một lượt của thuyền phó, kể cả khi không có gì thay đổi: mỗi 15 phút là khoảng 96 lượt mỗi ngày.
 Một tự động hóa trên **Câu trả lời của nó thay đổi** kiểm tra mà không tốn hạn mức của bạn, và chỉ một thay đổi mới là một lượt, tối đa 4 lượt mỗi giờ với **Chờ 15 phút**.
 Để biết điều gì đó sớm hơn mỗi 15 phút, hãy theo dõi câu trả lời của nó thay vì lặp lại một lần kiểm tra.
@@ -95,16 +95,16 @@ Nó biến mất khi bạn tắt quy trình của nó trong **Cài đặt**, r�
 
 ## Tự động hóa từ các tệp của một dự án {#automations-from-a-projects-files}
 
-Một dự án có thể giữ các tự động hóa bên cạnh mã của nó, trong thư mục `.infinitary` ở cấp trên cùng của kho lưu trữ.
-Mỗi tự động hóa là hai tệp trong `.infinitary/rules`: một tệp `.json` chứa tên và thời điểm chạy, và một tệp `.md` chứa yêu cầu của nó.
-Infinitary đọc chúng từ nhánh mặc định của dự án và liệt kê chúng ở đây dưới dạng bản nháp, chỉ chạy khi bạn bật chúng.
-Để thay đổi một tự động hóa, hãy thay đổi các tệp của nó: một thay đổi không do Infinitary gộp sẽ chờ **Áp dụng** trên trang của tự động hóa.
+Một dự án có thể giữ các tự động hóa bên cạnh mã của nó, trong thư mục `.heygm` ở cấp trên cùng của kho lưu trữ.
+Mỗi tự động hóa là hai tệp trong `.heygm/rules`: một tệp `.json` chứa tên và thời điểm chạy, và một tệp `.md` chứa yêu cầu của nó.
+HeyGM đọc chúng từ nhánh mặc định của dự án và liệt kê chúng ở đây dưới dạng bản nháp, chỉ chạy khi bạn bật chúng.
+Để thay đổi một tự động hóa, hãy thay đổi các tệp của nó: một thay đổi không do HeyGM gộp sẽ chờ **Áp dụng** trên trang của tự động hóa.
 Xem [Tệp của dự án](/vi/project-files/#automations) để có một ví dụ, mọi loại lịch và các giới hạn của chúng.
 
-## Khi Infinitary đang đóng {#when-infinitary-is-closed}
+## Khi HeyGM đang đóng {#when-heygm-is-closed}
 
-Tự động hóa chỉ chạy khi Infinitary đang mở và máy tính đang thức.
-Nếu một thời điểm trôi qua khi ứng dụng đang đóng, tự động hóa sẽ chạy một lần khi Infinitary mở lại, và yêu cầu cho biết nó đã lỡ bao nhiêu lần.
+Tự động hóa chỉ chạy khi HeyGM đang mở và máy tính đang thức.
+Nếu một thời điểm trôi qua khi ứng dụng đang đóng, tự động hóa sẽ chạy một lần khi HeyGM mở lại, và yêu cầu cho biết nó đã lỡ bao nhiêu lần.
 
 ## Lịch sử {#history}
 

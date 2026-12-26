@@ -29,7 +29,7 @@ const KEY_TYPES = "ed25519,ecdsa-sha2-nistp256,rsa";
 /** The same keys, in the same order, as SSH names their signatures. */
 const PROXY_KEY_ALGORITHMS = `ssh-ed25519,ecdsa-sha2-nistp256,${RSA_HOST_KEY_ALGORITHMS}`;
 /** Where the known-hosts command writes the key it was offered, named in its environment. */
-const OFFERED_FILE = "INFINITARY_OFFERED_HOST_KEY";
+const OFFERED_FILE = "HEYGM_OFFERED_HOST_KEY";
 
 /**
  * The key, or why it could not be read: an `unreachable` key read on a port
@@ -115,7 +115,7 @@ function readThroughProxy(
   // The known-hosts command is a POSIX shell's, which a Windows PC lacks.
   if (address.startsWith("-") || hostPlatform() === "win32")
     return Promise.resolve({ refusal: "unreachable" });
-  const dir = mkdtempSync(join(tmpdir(), "infinitary-host-key-"));
+  const dir = mkdtempSync(join(tmpdir(), "heygm-host-key-"));
   const offered = join(dir, "offered");
   return run(
     ssh.program,
@@ -265,7 +265,7 @@ function systemSshKey(
   port: number,
   signal?: AbortSignal,
 ): Promise<{ key: HostKey | null; stderr: string }> {
-  const dir = mkdtempSync(join(tmpdir(), "infinitary-host-key-"));
+  const dir = mkdtempSync(join(tmpdir(), "heygm-host-key-"));
   const offered = join(dir, "offered");
   const none = join(dir, "none");
   writeFileSync(none, "");

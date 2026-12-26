@@ -1,8 +1,8 @@
 #!/bin/bash
 # check-user-data-dir.sh - prove which userData folder a packaged app really
 # opens (src/shared/userDataFolders.ts): the release opens
-# <appData>/infinitary, the local dev bundle opens
-# <appData>/infinitary-dev. A fused build cannot be inspected from
+# <appData>/heygm, the local dev bundle opens
+# <appData>/heygm-dev. A fused build cannot be inspected from
 # outside, so the app is booted with its macOS home pinned to a throwaway
 # directory and the gate reads what it created there.
 #
@@ -26,11 +26,11 @@ fail() {
 [[ -n "$EXPECTED_FOLDER" ]] || fail "usage: check-user-data-dir.sh <app> <expected-folder>"
 
 EXECUTABLE="$APP_DIR/Contents/MacOS/$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$APP_DIR/Contents/Info.plist")"
-FAKE_HOME="$(cd "$(mktemp -d "${TMPDIR:-/tmp}/infinitary-user-data-check.XXXXXX")" && pwd -P)"
+FAKE_HOME="$(cd "$(mktemp -d "${TMPDIR:-/tmp}/heygm-user-data-check.XXXXXX")" && pwd -P)"
 APP_SUPPORT="$FAKE_HOME/Library/Application Support"
 # A fresh data folder has not checked for updates today, so its first check
 # would carry the active mark and count this check as a computer using
-# Infinitary (docs/sharing.md, "The update check's active mark"): mark today
+# HeyGM (docs/sharing.md, "The update check's active mark"): mark today
 # already. Only the expected folder is seeded; the check reads which folder
 # opened a database, which this file does not create.
 mkdir -p "$APP_SUPPORT/$EXPECTED_FOLDER"

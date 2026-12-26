@@ -34,7 +34,7 @@ const TAGS = [
 ];
 
 const TASK = tagState({
-  project: "infinitary",
+  project: "heygm",
   title: "Reproduce the Windows unsupported Codex model error",
   goal: "Reproduce why the first mate on the Windows PC picks a model its Codex account cannot use and fails, and find what differs from the Mac.",
 });

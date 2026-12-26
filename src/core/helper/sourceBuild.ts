@@ -57,7 +57,7 @@ import {
 /** Where the builds live inside the work folder, one folder per commit. */
 export const SOURCE_DIR = "source";
 /** What a finished build says of itself, in its own folder: read by the run it starts. */
-export const SOURCE_BUILD_FILE = "infinitary-build.json";
+export const SOURCE_BUILD_FILE = "heygm-build.json";
 
 const sourceBuildFileSchema = z.strictObject({
   version: z.literal(1),

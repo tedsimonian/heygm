@@ -2,7 +2,7 @@
  * A disposable run that asks GitHub for a hosted Mac outside any batch and
  * records what the run's later jobs see when GitHub never places a leg
  * (docs/testing.md, "A probe of a job GitHub never placed";
- * .github/workflows/mac-placement-probe.yml).
+ * .github/upstream-workflows/mac-placement-probe.yml).
  *
  * Its two legs ask for the same hosted Mac, one as a job of the probe and
  * one through a called workflow, as a batch's Mac lanes are called. Once

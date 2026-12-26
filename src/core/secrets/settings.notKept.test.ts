@@ -106,7 +106,7 @@ describe("Always allow whose decision could not be saved", () => {
 
   // Intent: once that write has stopped Secrets, Settings stops offering
   // Unlock or check again, which cannot bring it back in this process, and
-  // names only restarting Infinitary.
+  // names only restarting HeyGM.
   it("marks the view for a restart after a save that threw, and Unlock answers only with the restart", async () => {
     const h = await home();
     const use = await h.run("deploy-task", "--staging");

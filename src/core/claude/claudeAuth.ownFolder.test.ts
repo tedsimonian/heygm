@@ -46,7 +46,7 @@ describe("ClaudeAuthBackend on this computer: each account's own folder", () => 
 
     await backend.login({ ...ref, type: "oauth", bridge: bridge() });
 
-    const folder = join(dirname(terminal), ".claude-infinitary-7");
+    const folder = join(dirname(terminal), ".claude-heygm-7");
     expect(
       client.calls.filter((call) => call.args[1] === "login").map((call) => call.configDir),
     ).toEqual([folder]);
@@ -101,7 +101,7 @@ describe("ClaudeAuthBackend on this computer: each account's own folder", () => 
       }),
     ).rejects.toThrow(ALREADY_CONNECTED);
 
-    const folder = join(dirname(terminal), ".claude-infinitary-3");
+    const folder = join(dirname(terminal), ".claude-heygm-3");
     const logouts = calls.filter((call) => call.args[1] === "logout");
     expect(logouts.map((call) => call.configDir)).toEqual([folder]);
     expect(existsSync(folder)).toBe(false);
@@ -214,7 +214,7 @@ describe("ClaudeAuthBackend on this computer: each account's own folder", () => 
 
     await backend.login({ ...ref, type: "oauth", bridge: bridge(), again: true });
 
-    const folder = join(dirname(terminal), ".claude-infinitary-1");
+    const folder = join(dirname(terminal), ".claude-heygm-1");
     expect(
       client.calls.filter((call) => call.args[1] === "login").map((call) => call.configDir),
     ).toEqual([folder]);
@@ -262,7 +262,7 @@ describe("ClaudeAuthBackend on this computer: each account's own folder", () => 
       state: "present",
       identity: { accountUuid: "account-a" },
     } as ClaudeStoreRead).login;
-    const folder = join(dirname(terminal), ".claude-infinitary-4");
+    const folder = join(dirname(terminal), ".claude-heygm-4");
 
     await expect(
       backend.login({ ...ref, type: "oauth", bridge: bridge(), again: true, formerLogin }),

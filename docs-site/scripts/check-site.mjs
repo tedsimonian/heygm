@@ -19,7 +19,7 @@
 //   in English and, from each shipped language's home page, for a word of
 //   one of its page titles, finding that language's own pages,
 // - the wordmark drawn in anything but the text color, or leading anywhere
-//   but getinfinitary.com's landing page in the page's language,
+//   but heygm.invalid's landing page in the page's language,
 // - a first visit that does not follow the visitor's system to dark or light
 //   (Starlight opens dark unless the system asks for light; Chromium cannot
 //   stand in for a system that states no preference, so that case is not here).
@@ -31,7 +31,7 @@
 // SCREENSHOTS=<folder> also saves the home, Install and First launch pages in dark and light there.
 //
 // --origin <address> opens the pages there instead of serving dist/, such as
-// the live https://docs.getinfinitary.com after a publish or Cloudflare's own
+// the live https://docs.heygm.invalid after a publish or Cloudflare's own
 // local runtime serving this Worker (docs/docs-site.md, "Publishing"). The
 // pages still come from dist/, so build the version that address serves. A
 // page that the site's security policy blocks anything on fails there.
@@ -402,7 +402,7 @@ try {
     for (const href of await tab.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href")))) {
       links.push({ from: path, href });
     }
-    const landingPage = new URL(languageOf(path).prefix, "https://getinfinitary.com").href;
+    const landingPage = new URL(languageOf(path).prefix, "https://heygm.invalid").href;
     const wordmark = await tab.evaluate(() => document.querySelector("header .wordmark")?.getAttribute("href") ?? null);
     if (wordmark !== landingPage) fail(`${path}'s wordmark leads to ${wordmark}, not the landing page ${landingPage}`);
     if (path !== "/404.html") {

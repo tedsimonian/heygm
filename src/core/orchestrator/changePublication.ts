@@ -1321,7 +1321,7 @@ export class ChangePublication {
       return;
     }
     const name = await this.context.workBranch(repo, forge);
-    const head = `refs/infinitary/opened/${taskId}`;
+    const head = `refs/heygm/opened/${taskId}`;
     try {
       await git(
         dir,

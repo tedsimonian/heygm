@@ -62,7 +62,7 @@ describe.runIf(process.platform === "darwin")("a real stall's native sample", ()
   // written while the stall goes on: an app that never recovers still leaves
   // it behind.
   it("names the native wait a stuck main thread is in, while it is still stuck", async () => {
-    const recordPath = join(scratchDir("infinitary-freeze-native-"), "freezes.jsonl");
+    const recordPath = join(scratchDir("heygm-freeze-native-"), "freezes.jsonl");
     const { native } = await sampledStall(recordPath, () =>
       waitOnProgram('until grep -q \'"native":\' "$1"; do sleep 0.1; done', recordPath),
     );
@@ -74,7 +74,7 @@ describe.runIf(process.platform === "darwin")("a real stall's native sample", ()
   // until the sampler has come and gone. The write then moves the pipe onto
   // the record, so the program waits for the next one to replace it.
   it("names the wait even while the record's write is stuck", async () => {
-    const recordPath = join(scratchDir("infinitary-freeze-stuck-"), "freezes.jsonl");
+    const recordPath = join(scratchDir("heygm-freeze-stuck-"), "freezes.jsonl");
     const pipe = `${recordPath}.next`;
     execFileSync("/usr/bin/mkfifo", [pipe], { env: hostEnv() });
     try {

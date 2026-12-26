@@ -50,10 +50,10 @@ export interface ClientTailscaleDialerOptions {
   readonly remoteAccessDisabled?: () => boolean;
   /** Directory whose `tailscale/` subfolder holds this computer's tsnet state. */
   readonly userDataDir: string;
-  /** Path to the `infinitary-tailscale` binary, or binary lookup location. */
+  /** Path to the `heygm-tailscale` binary, or binary lookup location. */
   readonly binaryPath?: string | null;
   readonly binaryLocation?: TailscaleBinaryLocation;
-  /** Returns this computer's display name (used for `infinitary-<name>`). */
+  /** Returns this computer's display name (used for `heygm-<name>`). */
   readonly computerName: () => string;
   /** Whether built-in Tailscale is enabled for this computer (defaults to `enabled.json`). */
   readonly isEnabled?: () => boolean;

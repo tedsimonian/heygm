@@ -8,7 +8,7 @@ export type ProcessRow = {
   readonly started: number;
 };
 
-const isApp = (row: ProcessRow) => row.name.toLowerCase() === "infinitary.exe";
+const isApp = (row: ProcessRow) => row.name.toLowerCase() === "heygm.exe";
 
 /**
  * The process that started `row`, while it still runs. Windows keeps a
@@ -16,7 +16,7 @@ const isApp = (row: ProcessRow) => row.name.toLowerCase() === "infinitary.exe";
  * started later, so the id names the parent only when its holder started no
  * later than `row`. A window the app opens again (`app.relaunch`) is started
  * by Electron's relauncher, which exits at once, so its id is free for the
- * next Infinitary.exe to take.
+ * next HeyGM.exe to take.
  */
 export function runningParent(
   row: ProcessRow,
@@ -27,7 +27,7 @@ export function runningParent(
 }
 
 /**
- * Each Infinitary.exe in `rows` that no running Infinitary.exe started, with
+ * Each HeyGM.exe in `rows` that no running HeyGM.exe started, with
  * the name of what did, empty once that has exited.
  */
 export function topApps(

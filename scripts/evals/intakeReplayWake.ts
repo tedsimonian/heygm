@@ -17,9 +17,9 @@ const WAVE_REPORT = [
 ].join("\n");
 
 const SAMPLE_DRAFTS_GOAL = [
-  "1. Issue #301 — POST /repos/example-org/infinitary/issues/301/comments",
+  "1. Issue #301 — POST /repos/example-org/heygm/issues/301/comments",
   "   Why: plain first reply to a new bug report.",
-  "   Body: _Written by an Infinitary crewmate, an AI agent working for this project's maintainer._",
+  "   Body: _Written by an HeyGM crewmate, an AI agent working for this project's maintainer._",
   "   Thank you, @reporter-301, for this report. The maintainer's crew read it and will reply when it knows more.",
 ].join("\n");
 

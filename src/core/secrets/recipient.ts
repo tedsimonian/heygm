@@ -45,7 +45,7 @@ import {
  * The only names a recipient keeps from the host environment (docs/secrets.md,
  * "The recipient"). Everything else - the task channel, the app's git sign-in
  * helper, the crewmate's own variables - is dropped, and a mapping onto one of
- * these names is refused rather than overwritten. `INFINITARY_GIT_DIR` names
+ * these names is refused rather than overwritten. `HEYGM_GIT_DIR` names
  * the app's git tree for its `git` launcher (`scripts/git-launcher.c`), which
  * is first on the search path: without it that launcher steps aside, finds
  * itself again and exits 127.
@@ -62,7 +62,7 @@ export const RECIPIENT_VARIABLES = [
   "TZ",
   "TMPDIR",
   "TERM",
-  "INFINITARY_GIT_DIR",
+  "HEYGM_GIT_DIR",
 ] as const;
 
 /**
@@ -197,7 +197,7 @@ export type RecipientFacts = {
  * Which check a recipient failed, as a typed fact the crew's pre-check names
  * (docs/secrets.md, "The crew's pre-check"): the working folder, a variable a
  * recipient keeps from the host, the program, the interpreter a script's
- * `#!` line names, or one of Infinitary's own task commands named as the
+ * `#!` line names, or one of HeyGM's own task commands named as the
  * program, its interpreter or a file argument (`task-command`). Never a path
  * or a value.
  */
@@ -321,7 +321,7 @@ export type PreparedRecipient = {
  * imports work. Its facts and operation key are the same as the exact run's,
  * so every saved decision meets it as it meets that run.
  *
- * `commands` are the real paths of Infinitary's own command folders
+ * `commands` are the real paths of HeyGM's own command folders
  * (`axi-bin`, `load-bin`): a program, interpreter or file argument inside one
  * is refused (`task-command`), since those commands reach their task only
  * from its own shell, which a recipient never is.

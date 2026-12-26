@@ -7,8 +7,8 @@ import { describe, expect, it } from "vitest";
  * are the files `scripts/generate-phone-cards.ts` writes.
  */
 const BUNDLES = [
-  "ios/Infinitary/InfinitaryApp/CardAssets/CardHost.generated.js",
-  "ios/Infinitary/InfinitaryApp/CardAssets/PanelHost.generated.js",
+  "ios/HeyGM/HeyGMApp/CardAssets/CardHost.generated.js",
+  "ios/HeyGM/HeyGMApp/CardAssets/PanelHost.generated.js",
   "android/app/src/main/assets/cards/CardHost.generated.js",
   "android/app/src/main/assets/cards/PanelHost.generated.js",
 ];

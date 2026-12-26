@@ -116,7 +116,7 @@ export function runJobNames(file: string, scenario: Scenario, called = false): s
  * expressions read: a called workflow's jobs in place of its caller.
  */
 export function runJobs(file: string, scenario: Scenario, called = false): RunJob[] {
-  const workflow = loadYamlFile(`.github/workflows/${file}`) as unknown as Workflow;
+  const workflow = loadYamlFile(`.github/upstream-workflows/${file}`) as unknown as Workflow;
   const event = called ? "workflow_call" : String(scenario.github.event_name);
   const inputs = { ...inputDefaults(workflow, event), ...scenario.inputs };
   const run = { github: scenario.github, inputs, vars: scenario.vars ?? {} };
@@ -137,7 +137,7 @@ export function runJobs(file: string, scenario: Scenario, called = false): RunJo
       if (!held(job.if, contexts)) return [];
       const name = job.name === undefined ? id : workflowString(job.name, contexts);
       if (!job.uses) return [{ name, job, contexts }];
-      const child = job.uses.replace(/^\.\/\.github\/workflows\//, "");
+      const child = job.uses.replace(/^\.\/\.github\/upstream-workflows\//, "");
       const passed = Object.fromEntries(
         Object.entries(job.with ?? {}).map(([key, value]) => [key, evaluated(value, contexts)]),
       );

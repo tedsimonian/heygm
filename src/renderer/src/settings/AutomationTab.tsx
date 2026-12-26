@@ -133,7 +133,7 @@ export function AutomationTab() {
   const pauseAllKeys = useCommandKeys("automation.pause-all");
   const pauseAll = () => {
     setError(null);
-    window.infinitary.automation.pauseAll().catch((caught) => setError(messageOf(caught)));
+    window.heygm.automation.pauseAll().catch((caught) => setError(messageOf(caught)));
   };
 
   return (
@@ -296,7 +296,7 @@ function Sheet({
     setBusy(true);
     setError(null);
     try {
-      await window.infinitary.automation.setState(
+      await window.heygm.automation.setState(
         rule.id,
         rule.state === "enabled" ? "pause" : "resume",
       );

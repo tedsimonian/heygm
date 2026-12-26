@@ -102,7 +102,7 @@ describe("FirstmateAgent durable inbox (design A)", () => {
       handled,
     );
     expect(inbox.allFor(FIRSTMATE_RECIPIENT)).toEqual([]);
-    const evidence = process.env.INFINITARY_RESPONSE_EVIDENCE;
+    const evidence = process.env.HEYGM_RESPONSE_EVIDENCE;
     if (evidence)
       writeFileSync(
         evidence,

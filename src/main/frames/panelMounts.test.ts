@@ -33,7 +33,7 @@ const libPins = Object.fromEntries(
 );
 
 function graph(files: Record<string, string>): string {
-  const dir = scratchDir("infinitary-panel-graph-");
+  const dir = scratchDir("heygm-panel-graph-");
   for (const [path, text] of Object.entries(files)) {
     mkdirSync(join(dir, path, ".."), { recursive: true });
     writeFileSync(join(dir, path), text);

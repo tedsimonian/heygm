@@ -196,7 +196,7 @@ const REPAIRS = {
 type Repair = keyof typeof REPAIRS;
 
 function project() {
-  const repo = scratchDir("infinitary-repair-lineage-");
+  const repo = scratchDir("heygm-repair-lineage-");
   run(repo, "init", "--initial-branch=main");
   run(repo, "config", "user.name", "Ada Crew");
   run(repo, "config", "user.email", "ada@example.com");
@@ -340,7 +340,7 @@ const member = (taskId: string, head: string, commit = head) => ({
 function heldBatch(facts: Project, base: "earlier" | "run" | "batch-closed"): BatchRecord {
   const { repo, batch, early, fix } = facts;
   const other = [{ taskId: "other", head: batch }];
-  const branch = "infinitary/batch";
+  const branch = "heygm/batch";
   const trial = {
     task: "repair",
     version: fix,
@@ -388,7 +388,7 @@ function heldBatch(facts: Project, base: "earlier" | "run" | "batch-closed"): Ba
 function combinedAgain(facts: Project, base: "earlier" | "run"): BatchRecord {
   const { repo, batch } = facts;
   const other = [{ taskId: "other", head: batch }];
-  const branch = "infinitary/batch";
+  const branch = "heygm/batch";
   const held = heldBatch(facts, base);
   const formed = facts.newBases.batch;
   const again: BatchRecord = {
@@ -429,7 +429,7 @@ function leftItsBatch(facts: Project, base: "left" | "closed-left"): BatchRecord
   const open = {
     head: carried,
     base: facts.start,
-    branch: "infinitary/batch",
+    branch: "heygm/batch",
     since: 2,
     members: [member("other", batch), member("own", facts.own.main.first, carried)],
   };
@@ -463,7 +463,7 @@ function endedBatch(facts: Project, base: (typeof ENDED)[number]): BatchRecord {
   const open = {
     head: batch,
     base: facts.start,
-    branch: "infinitary/batch",
+    branch: "heygm/batch",
     since: 2,
     number: 31,
     members: [other],
@@ -483,7 +483,7 @@ function endedBatch(facts: Project, base: (typeof ENDED)[number]): BatchRecord {
           members: [other, member("other2", newBases.batch)],
           leftOut: [],
         },
-        { branch: "infinitary/next", at: at + 1 },
+        { branch: "heygm/next", at: at + 1 },
       ),
       at + 1,
     );
@@ -522,7 +522,7 @@ function batchRecord(facts: Project, base: Base): BatchRecord {
           taskId: "part",
           head: "a".repeat(40),
           on: facts.batch,
-          branch: "infinitary/batch",
+          branch: "heygm/batch",
           members: other,
           at: 1,
         },
@@ -537,7 +537,7 @@ function batchRecord(facts: Project, base: Base): BatchRecord {
           taskId: "own",
           head: "a".repeat(40),
           on: facts.batch,
-          branch: "infinitary/batch",
+          branch: "heygm/batch",
           members: other,
           at: 1,
         },
@@ -554,7 +554,7 @@ function batchRecord(facts: Project, base: Base): BatchRecord {
           taskId: "own",
           head: "a".repeat(40),
           on: facts.own.stale.first,
-          branch: "infinitary/batch",
+          branch: "heygm/batch",
           members: carrying,
           at: 2,
           earlier: [
@@ -566,7 +566,7 @@ function batchRecord(facts: Project, base: Base): BatchRecord {
       open: {
         head: facts.own.stale.first,
         base: facts.start,
-        branch: "infinitary/batch",
+        branch: "heygm/batch",
         since: 2,
         members: carrying.map((member) => ({
           taskId: member.taskId,
@@ -586,7 +586,7 @@ function batchRecord(facts: Project, base: Base): BatchRecord {
       open: {
         head: facts.joined,
         base: facts.start,
-        branch: "infinitary/batch",
+        branch: "heygm/batch",
         since: 2,
         members: [
           member("other", facts.batch),

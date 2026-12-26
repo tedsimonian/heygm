@@ -1,14 +1,14 @@
 ---
 title: Khi CI của bạn chỉ nhận ít lần chạy cùng lúc
-description: Giới hạn các lần chạy kiểm tra của một dự án ở mức các runner của nó chịu được, ngay trong các tệp CI của dự án, và cách Infinitary đọc một lần chạy đang chờ trong hàng đợi đó.
+description: Giới hạn các lần chạy kiểm tra của một dự án ở mức các runner của nó chịu được, ngay trong các tệp CI của dự án, và cách HeyGM đọc một lần chạy đang chờ trong hàng đợi đó.
 ---
 
 Mỗi thủy thủ đẩy một nhánh lên, và mỗi lô thay đổi bạn đã duyệt, đều bắt đầu một lần chạy các kiểm tra của dự án.
 Khi CI của bạn có ít runner, các lần chạy đó có thể dồn lại và làm chậm nhau.
-Infinitary không đặt giới hạn riêng: giới hạn nằm trong các tệp CI của dự án, nơi CI áp dụng nó cho mọi người, kể cả con người.
+HeyGM không đặt giới hạn riêng: giới hạn nằm trong các tệp CI của dự án, nơi CI áp dụng nó cho mọi người, kể cả con người.
 Trang này đưa ra các dòng cho GitHub Actions, GitLab CI và Bitbucket Pipelines.
 
-## Cách Infinitary đọc một lần chạy đang chờ {#how-infinitary-reads-a-waiting-run}
+## Cách HeyGM đọc một lần chạy đang chờ {#how-heygm-reads-a-waiting-run}
 
 Một lần chạy mà CI giữ lại cho đến khi một lần chạy khác kết thúc được đọc là đang chờ trong hàng đợi CI, không phải đang chạy.
 Dòng kiểm tra của tác vụ, phần Các kiểm tra của thẻ gộp, bảng Lô và những gì thủy thủ đoàn đọc đều nói như vậy, kèm thời gian đã chờ, chẳng hạn “đang chờ trong hàng đợi CI 40 phút”.
@@ -24,7 +24,7 @@ Các lô không thay đổi: chúng được tạo, chạy và gộp như trư�
 Thêm một khối `concurrency` vào workflow chạy các kiểm tra của bạn.
 Nhóm thứ nhất dừng một phiên bản đã bị thay thế của cùng nhánh: khi một thủy thủ đẩy lên lần nữa, lần chạy ở phiên bản cũ hơn bị hủy.
 Nhóm thứ hai, đặt trên job, cho mỗi lúc một lần chạy nặng đi qua và giữ các lần khác chờ theo thứ tự.
-Các lô dùng những nhánh có tên bắt đầu bằng `infinitary-batch/`, nên một lô có chỗ riêng và không bao giờ chờ sau lần chạy của một tác vụ.
+Các lô dùng những nhánh có tên bắt đầu bằng `heygm-batch/`, nên một lô có chỗ riêng và không bao giờ chờ sau lần chạy của một tác vụ.
 
 ```yaml
 concurrency:
@@ -35,7 +35,7 @@ jobs:
   test:
     concurrency:
       # one heavy run at a time; the batch in its own place
-      group: heavy-${{ startsWith(github.head_ref || github.ref_name, 'infinitary-batch/') && 'batch' || 'other' }}
+      group: heavy-${{ startsWith(github.head_ref || github.ref_name, 'heygm-batch/') && 'batch' || 'other' }}
       queue: max
 ```
 
@@ -48,7 +48,7 @@ Các dòng này đã được chạy đúng như viết trên một kho lưu tr�
 ### Giữ queue: max trên một nhóm dùng chung {#keep-queue-max-on-a-shared-group}
 
 Không có `queue: max`, GitHub chỉ giữ một lần chạy đang chờ trong một nhóm: lần chạy đang chờ mới hơn sẽ hủy lần cũ hơn.
-Infinitary đọc một kiểm tra bị hủy là thất bại, nên lần chạy của một lô bị hủy theo cách này khiến lô đó bị tạm giữ cho đến khi được chạy lại.
+HeyGM đọc một kiểm tra bị hủy là thất bại, nên lần chạy của một lô bị hủy theo cách này khiến lô đó bị tạm giữ cho đến khi được chạy lại.
 
 ## GitLab CI {#gitlab-ci}
 
@@ -61,7 +61,7 @@ workflow:
   auto_cancel:
     on_new_commit: interruptible
   rules:
-    - if: $CI_COMMIT_BRANCH =~ /^infinitary-batch\//
+    - if: $CI_COMMIT_BRANCH =~ /^heygm-batch\//
       variables:
         RUN_PLACE: batch
     - when: always
@@ -80,7 +80,7 @@ Các dòng này theo tài liệu của GitLab và chưa được chạy trên m�
 ## Bitbucket Pipelines {#bitbucket-pipelines}
 
 Một `concurrency-group` trên một step cho mỗi lúc chỉ một step của nhóm chạy trên toàn kho lưu trữ, còn các step khác chờ.
-Hãy cho các step trên nhánh `infinitary-batch/` một nhóm riêng.
+Hãy cho các step trên nhánh `heygm-batch/` một nhóm riêng.
 
 ```yaml
 pipelines:
@@ -91,7 +91,7 @@ pipelines:
         script:
           - ./run-tests
   branches:
-    "infinitary-batch/**":
+    "heygm-batch/**":
       - step:
           name: Test
           concurrency-group: heavy-batch

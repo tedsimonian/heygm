@@ -104,7 +104,7 @@ export function workContext(isolatedUserData?: string): WorkContext {
   const flavor = ownRunFlavor(isolatedUserData);
   const platform = hostPlatform();
   // Whose folders it reads: this build's own, or a development run's
-  // stand-in for Infinitary's, which rehearses the one-time move of its work
+  // stand-in for HeyGM's, which rehearses the one-time move of its work
   // (docs/helper.md, "Under the other name"), as the window's does.
   const place = helperPlace({
     packaged: app.isPackaged,
@@ -171,7 +171,7 @@ export function workKeepsOwnCopy(context: WorkContext): boolean {
 /**
  * Task Scheduler's start of the work's entry while the work keeps its own
  * copy: an installer that cannot ask PowerShell for each program's path
- * stops every Infinitary.exe by name, the work's copy too, and its
+ * stops every HeyGM.exe by name, the work's copy too, and its
  * hand-over runs this once it ends (docs/helper.md, "A Windows PC's own copy").
  */
 export function workEntryStart(context: WorkContext): string[] | null {

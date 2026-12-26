@@ -22,7 +22,7 @@ vi.mock("./utilityQos", async (importOriginal) =>
 // active tasks' pages on the database thread, so that read must have ended
 // before the start first lists those tasks on the main thread.
 it("a start has read its live tasks ahead before it first lists them", async () => {
-  const home = scratchDir("infinitary-live-tasks-start-");
+  const home = scratchDir("heygm-live-tasks-start-");
   const saved = openDatabase(home);
   const tasks = new TaskService({ db: saved, strict: true });
   seedTask(tasks, { id: "gauge", title: "Read the harbour gauge", status: "idle" });
@@ -43,7 +43,7 @@ it("a start has read its live tasks ahead before it first lists them", async () 
   });
   saved.close();
   vi.stubEnv("PI_OFFLINE", "1");
-  quotaFixture("infinitary-live-tasks-quota-");
+  quotaFixture("heygm-live-tasks-quota-");
   try {
     const core = await startCore(fakeHost(home, true).host);
     try {
@@ -58,7 +58,7 @@ it("a start has read its live tasks ahead before it first lists them", async () 
     restore();
     vi.restoreAllMocks();
     vi.unstubAllEnvs();
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
   }
 }, 60_000);
 
@@ -71,7 +71,7 @@ const TASK_ROWS =
 // what they link to - so each of those must be read on the database thread
 // before the main thread first reads it.
 it("a start has read the closed tasks its idle sweep and its first board read ahead of them", async () => {
-  const home = scratchDir("infinitary-start-reads-");
+  const home = scratchDir("heygm-start-reads-");
   const saved = openDatabase(home);
   let at = Date.now() - 2 * BOARD_RECENT_MS;
   const tasks = new TaskService({ db: saved, strict: true, now: () => at });
@@ -142,7 +142,7 @@ it("a start has read the closed tasks its idle sweep and its first board read ah
   during(TaskProtocol.prototype, "boardRead", "board");
   saved.close();
   vi.stubEnv("PI_OFFLINE", "1");
-  vi.stubEnv("INFINITARY_QUOTA_FIXTURE_DIR", quotaFixture("infinitary-start-reads-quota-"));
+  vi.stubEnv("HEYGM_QUOTA_FIXTURE_DIR", quotaFixture("heygm-start-reads-quota-"));
   try {
     const core = await startCore(fakeHost(home, true).host);
     try {

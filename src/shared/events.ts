@@ -570,7 +570,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     name: z.string().optional(),
   }),
   /**
-   * A paired computer out of reach when Infinitary was reset came back and
+   * A paired computer out of reach when HeyGM was reset came back and
    * heard it was removed, or stayed out of reach for the 30 days the reset
    * waits (docs/reset.md, "Computers out of reach"). `name` is how the old
    * first mate's list named it.
@@ -724,7 +724,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("user_turn"),
     text: z.string(),
-    /** Sent from the captain's own command, `infinitary-axi`, not the window. */
+    /** Sent from the captain's own command, `heygm-axi`, not the window. */
     through: throughSchema.optional(),
     /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
     spoken: z.literal(true).optional(),

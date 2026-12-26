@@ -44,8 +44,8 @@ afterEach(scriptedRecordsFlushed);
 
 describe("the crewmate's record (the session contract's step 6)", () => {
   it("INF-2248: follows a starting task without blocking discovery and keeps its late transcript completions", async () => {
-    const configDir = scratchDir("infinitary-claude-start-lookup-");
-    const recordDir = scratchDir("infinitary-claude-start-copy-");
+    const configDir = scratchDir("heygm-claude-start-lookup-");
+    const recordDir = scratchDir("heygm-claude-start-copy-");
     for (let i = 0; i < 64; i++) {
       mkdirSync(join(configDir, "projects", `-work-older-task-${i}`), { recursive: true });
     }
@@ -126,7 +126,7 @@ describe("the crewmate's record (the session contract's step 6)", () => {
       await completion;
       expect(readFileSync(session.recordPath() ?? "", "utf8")).toBe(transcript);
       expect(seen.filter((event) => event.type === "tool_observation")).toHaveLength(1);
-      if (process.env.INFINITARY_TRANSCRIPT_EVIDENCE) {
+      if (process.env.HEYGM_TRANSCRIPT_EVIDENCE) {
         const own = process.threadCpuUsage(cpu);
         console.log(
           JSON.stringify({
@@ -148,8 +148,8 @@ describe("the crewmate's record (the session contract's step 6)", () => {
 
   // INF-40 / review G2: a renewed session may still have its previous client attached.
   it("refreshes the attached client's late tail after its next session ID is renewed", async () => {
-    const configDir = scratchDir("infinitary-claude-renewed-client-");
-    const recordDir = scratchDir("infinitary-claude-renewed-record-");
+    const configDir = scratchDir("heygm-claude-renewed-client-");
+    const recordDir = scratchDir("heygm-claude-renewed-record-");
     const instructions = "Count the footer's rivets.";
     let client = "";
     const line = (text: string) =>
@@ -193,8 +193,8 @@ describe("the crewmate's record (the session contract's step 6)", () => {
   // INF-2392: the app kept every Claude session's parsed transcript for as
   // long as it ran; a renewal and an ended session let go of theirs.
   it("lets go of a session's parsed transcript when it renews and when it ends", async () => {
-    const configDir = scratchDir("infinitary-claude-release-client-");
-    const recordDir = scratchDir("infinitary-claude-release-record-");
+    const configDir = scratchDir("heygm-claude-release-client-");
+    const recordDir = scratchDir("heygm-claude-release-record-");
     const instructions = "Count the footer's rivets.";
     const store = new SessionRecordStore(recordDir);
     let client = "";
@@ -248,8 +248,8 @@ describe("the crewmate's record (the session contract's step 6)", () => {
     expect(store.holdsParsed(first)).toBe(false);
   });
   it("copies the turn into its task's record, and on each tick the tail the client wrote after it", async () => {
-    const configDir = scratchDir("infinitary-claude-coding-record-");
-    const recordDir = scratchDir("infinitary-claude-coding-copy-");
+    const configDir = scratchDir("heygm-claude-coding-record-");
+    const recordDir = scratchDir("heygm-claude-coding-copy-");
     let client = "";
     const line = (n: number) =>
       `${JSON.stringify({ type: "user", uuid: `line-${n}`, sessionId: "s" })}\n`;
@@ -307,8 +307,8 @@ describe("the crewmate's record (the session contract's step 6)", () => {
   });
 
   it("keeps its copy when the client's transcript no longer extends it, and says so once (INF-2625's guardrail)", async () => {
-    const configDir = scratchDir("infinitary-claude-diverged-client-");
-    const recordDir = scratchDir("infinitary-claude-diverged-copy-");
+    const configDir = scratchDir("heygm-claude-diverged-client-");
+    const recordDir = scratchDir("heygm-claude-diverged-copy-");
     const notes: string[] = [];
     let client = "";
     const line = (n: number) =>
@@ -381,8 +381,8 @@ describe("the crewmate's contract across an upgrade", () => {
    * client records each one it took a prompt in, as the real client does.
    */
   function conversations() {
-    const configDir = scratchDir("infinitary-claude-coding-contract-");
-    const recordDir = scratchDir("infinitary-claude-coding-contract-copy-");
+    const configDir = scratchDir("heygm-claude-coding-contract-");
+    const recordDir = scratchDir("heygm-claude-coding-contract-copy-");
     const { factory, harness } = scriptedQuery({
       onInput: answering(() => [result({ cost: 0.01, input: 10, output: 2 })]),
     });
@@ -622,12 +622,12 @@ describe("the session's own guardrails", () => {
             content_block: {
               type: "tool_use",
               id: "call-1",
-              name: "mcp__infinitary__note_progress",
+              name: "mcp__heygm__note_progress",
               input: {},
             },
           },
         });
-        emit(says.toolCall("call-1", "mcp__infinitary__note_progress"));
+        emit(says.toolCall("call-1", "mcp__heygm__note_progress"));
         // A subagent's own call runs inside the call that started it.
         emit({
           type: "assistant",

@@ -6,7 +6,7 @@ import { baseReferences, fileProblems, scan } from "../scripts/main-thread-waits
 import { scratchDir } from "./helpers/scratchDirs";
 
 function project() {
-  const root = scratchDir("infinitary-main-thread-files-");
+  const root = scratchDir("heygm-main-thread-files-");
   const git = (...args: string[]) =>
     execFileSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.com", ...args], {
       cwd: root,

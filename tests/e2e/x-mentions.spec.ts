@@ -28,7 +28,7 @@ import { focusOn, pressKey, runFromSearch, typeInto, untilFocused } from "./wind
  *   without the post's words; a mention by someone else, and the
  *   person's own post, wake nothing.
  * - Data: the stand-in X (`tests/helpers/xStandIn.ts`) reached in X's
- *   address's place through `INFINITARY_X_URL`, its API v2 at `/2/`
+ *   address's place through `HEYGM_X_URL`, its API v2 at `/2/`
  *   listing posts that mention the person, behind a sign-in that knows one
  *   Native App returning to the fixed address.
  * - Completion signal: the rule's saved place (its first look), then the
@@ -52,7 +52,7 @@ test.afterEach(async () => {
 });
 
 test("a rule saved by keys wakes the first mate once for a mention on X from the handle it names, fenced and without the words", async () => {
-  const userDataDir = scratchDir("infinitary-x-mentions-");
+  const userDataDir = scratchDir("heygm-x-mentions-");
   const x = await serveX({ id: CLIENT_ID, redirect: mcpOwnAppReturn() });
   const seen: AutomationEventsSeen = { turns: [] };
   const mentioned = X_EVENTS[0];
@@ -62,7 +62,7 @@ test("a rule saved by keys wakes the first mate once for a mention on X from the
       userDataDir,
       withMockProvider: true,
       scenarios: [automationEvents(seen)],
-      env: { INFINITARY_X_URL: x.notes.url, ...SHORT_TICK },
+      env: { HEYGM_X_URL: x.notes.url, ...SHORT_TICK },
     });
     const { app, page } = launched;
     await app.evaluate(({ shell }) => {
@@ -125,8 +125,7 @@ test("a rule saved by keys wakes the first mate once for a mention on X from the
       await pressKey(turnOn, "Enter");
     });
 
-    const rules = () =>
-      page.evaluate(async () => (await window.infinitary.automation.list()).rules);
+    const rules = () => page.evaluate(async () => (await window.heygm.automation.list()).rules);
     await expect
       .poll(async () => (await rules()).map((rule) => [rule.state, rule.when]))
       .toEqual([["enabled", listening]]);

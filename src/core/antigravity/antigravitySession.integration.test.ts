@@ -36,9 +36,9 @@ import { createAntigravitySessionFactory } from "./session";
 
 /**
  * Intent: INF-3776's approved plan, its first pull request - "Crewmates:
- * find the installed program, talk to it, serve Infinitary's tools, keep
+ * find the installed program, talk to it, serve HeyGM's tools, keep
  * the transcript, and test against a scripted stand-in" - under the
- * captain's constraints: Infinitary names itself as itself, offers every
+ * captain's constraints: HeyGM names itself as itself, offers every
  * model but Orchestrator pairings (INF-9508, #982), and never reads the
  * program's sign-in. The stand-in
  * (`tests/helpers/agyStandIn.ts`) speaks the program's protocol over a
@@ -51,7 +51,7 @@ const OTHER = { id: "claude-sonnet-4-5", name: "Claude Sonnet 4.5" };
 /** A pairing the app never runs (INF-9508): Antigravity's own settings choose its parts. */
 const ORCH = { id: "gemini-pro-orchestrator-neon", name: "Orchestrator (Neon)" };
 const ORCH_REFUSED =
-  "Orchestrator (Neon) pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and Infinitary can neither choose nor show them, so it does not run it.";
+  "Orchestrator (Neon) pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and HeyGM can neither choose nor show them, so it does not run it.";
 const ACCOUNT = { accountId: "antigravity", providerId: ANTIGRAVITY_PROVIDER_ID };
 
 const open: ModelSession[] = [];
@@ -86,7 +86,7 @@ function setUp(
     hooks?: NonNullable<SessionSpec["hooks"]>;
   } = {},
 ) {
-  const home = scratchDir("infinitary-antigravity-");
+  const home = scratchDir("heygm-antigravity-");
   // The person's own home, where their instructions and skills are read from.
   const personHome = join(home, "person");
   mkdirSync(personHome);
@@ -196,7 +196,7 @@ describe("an Antigravity crewmate under the action gate", () => {
               },
             },
             { permission: { name: "view_file", kind: "read" } },
-            { permission: { name: "infinitary/note_progress", kind: "other" } },
+            { permission: { name: "heygm/note_progress", kind: "other" } },
             { say: "Done." },
           ],
           [{ say: "Second turn." }],
@@ -210,8 +210,8 @@ describe("an Antigravity crewmate under the action gate", () => {
     const hooks = JSON.parse(
       readFileSync(join(run.recordDir, "antigravity", "config", "hooks.json"), "utf8"),
     );
-    expect(hooks["infinitary-action-gate"].PreToolUse[0].matcher).toBe("*");
-    expect(hooks["infinitary-action-gate"].PreToolUse[0].hooks[0].command).toContain("force_ask");
+    expect(hooks["heygm-action-gate"].PreToolUse[0].matcher).toBe("*");
+    expect(hooks["heygm-action-gate"].PreToolUse[0].hooks[0].command).toContain("force_ask");
 
     const answers = run.log().flatMap((entry) => ("permission" in entry ? [entry.permission] : []));
     expect(answers).toEqual([
@@ -413,8 +413,8 @@ describe("an Antigravity crewmate", () => {
     // It named itself as itself, and moved off the program's Orchestrator default.
     const init = run.log().find((entry) => entry.method === "initialize");
     expect((init?.params as { clientInfo: unknown } | undefined)?.clientInfo).toEqual({
-      name: "infinitary",
-      title: "Infinitary",
+      name: "heygm",
+      title: "HeyGM",
       version: "9.9.9-test",
     });
     expect(run.log()).toContainEqual({
@@ -429,7 +429,7 @@ describe("an Antigravity crewmate", () => {
     expect((created?.params as { mcpServers: unknown[] } | undefined)?.mcpServers).toEqual([
       {
         type: "http",
-        name: "infinitary",
+        name: "heygm",
         url: expect.stringMatching(/^http:\/\/127\.0\.0\.1:\d+\/mcp$/),
         headers: [{ name: "Authorization", value: "(present)" }],
       },
@@ -437,7 +437,7 @@ describe("an Antigravity crewmate", () => {
     // Intent: the approved plan lets the app name its server eager only when the
     // program hides its tools behind call_mcp_tool, which the 1.5.27 program did.
     expect((created?.params as { _meta?: unknown } | undefined)?._meta).toEqual({
-      antigravity: { eagerMcpServers: ["infinitary"] },
+      antigravity: { eagerMcpServers: ["heygm"] },
     });
 
     await session.prompt("Run the tests and note the result.");
@@ -573,7 +573,7 @@ describe("an Antigravity crewmate", () => {
     expect(claude.events.at(-1)).toEqual({ type: "turn_closed", text: "On Claude." });
 
     await expect(setUp({ models: [ORCH], turns: [] }).start()).rejects.toThrow(
-      "Antigravity offers only Orchestrator models on this sign-in, and Infinitary does not run those.",
+      "Antigravity offers only Orchestrator models on this sign-in, and HeyGM does not run those.",
     );
   });
 
@@ -644,7 +644,7 @@ describe("an Antigravity crewmate", () => {
       { model: GEMINI.id },
     );
     await expect(kept.start()).rejects.toThrow(
-      "Antigravity did not confirm the model, so Infinitary sent it no work.",
+      "Antigravity did not confirm the model, so HeyGM sent it no work.",
     );
     expect(kept.prompts()).toEqual([]);
   });
@@ -669,7 +669,7 @@ describe("an Antigravity crewmate", () => {
 
   it("runs a crewmate's program in a folder of its own beside its record, never the person's own", async () => {
     // Intent: the captain's choice on INF-9194, "Run each crewmate in an
-    // Antigravity folder of Infinitary's own, as your first mate already
+    // Antigravity folder of HeyGM's own, as your first mate already
     // does": the program loads the skills and servers of the folder it runs
     // in, and they share its tool budget with the app's own tools.
     const run = setUp({ turns: [[{ say: "One." }], [{ say: "Two." }]] });
@@ -688,7 +688,7 @@ describe("an Antigravity crewmate", () => {
     // separately manage sign-ins": once the program ends, the task's folder
     // keeps no name for agy's token, which on Windows is a hard link that
     // would keep the token's bytes after agy signs out or replaces its file.
-    const home = scratchDir("infinitary-agy-own-home-");
+    const home = scratchDir("heygm-agy-own-home-");
     const ownToken = join(home, ".gemini", "antigravity-cli", "antigravity-oauth-token");
     mkdirSync(join(ownToken, ".."), { recursive: true });
     writeFileSync(ownToken, "agy's own");
@@ -721,7 +721,7 @@ describe("an Antigravity crewmate", () => {
     // Intent: as above. Every session of a task runs in one folder, and a
     // renewal starts the next session's program before the last has exited:
     // the earlier program's exit must not take the link from the later one.
-    const home = scratchDir("infinitary-agy-own-home-");
+    const home = scratchDir("heygm-agy-own-home-");
     const ownToken = join(home, ".gemini", "antigravity-cli", "antigravity-oauth-token");
     mkdirSync(join(ownToken, ".."), { recursive: true });
     writeFileSync(ownToken, "agy's own");
@@ -799,7 +799,7 @@ describe("an Antigravity crewmate", () => {
       turns: [[{ say: "Never." }]],
     });
     await expect(bare.start()).rejects.toThrow(
-      "Antigravity did not confirm the model, so Infinitary sent it no work.",
+      "Antigravity did not confirm the model, so HeyGM sent it no work.",
     );
     expect(bare.prompts()).toEqual([]);
 
@@ -842,7 +842,7 @@ describe("an Antigravity crewmate", () => {
       { resume: { backend: "antigravity", sessionId: "standin-forgotten" } },
     );
     await expect(failedReopen.start()).rejects.toThrow(
-      "Antigravity did not confirm the model, so Infinitary sent it no work.",
+      "Antigravity did not confirm the model, so HeyGM sent it no work.",
     );
     expect(failedReopen.log()).toContainEqual(
       expect.objectContaining({ method: "session/resume" }),
@@ -857,7 +857,7 @@ describe("an Antigravity crewmate", () => {
       turns: [[{ say: "Never." }]],
     });
     await expect(another.start()).rejects.toThrow(
-      "Antigravity did not confirm the model, so Infinitary sent it no work.",
+      "Antigravity did not confirm the model, so HeyGM sent it no work.",
     );
     expect(another.prompts()).toEqual([]);
   });

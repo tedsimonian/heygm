@@ -397,12 +397,12 @@ describe("the Secrets command's disposable operation proof", () => {
   // value - not in the bring's answer, its status or its cancel.
   it("brings secrets from another tool by name, and the shell never receives a value", async () => {
     const marker = "av_invented_channel_marker_4718";
-    const project = realpathSync(scratchDir("infinitary-axi-bring-"));
+    const project = realpathSync(scratchDir("heygm-axi-bring-"));
     const av = join(project, "av");
     writeFileSync(av, `#!/bin/sh\nprintf 'TOKEN=${marker}\\0'\necho '${marker}' >&2\n`);
     chmodSync(av, 0o755);
     const store = await ProtectedSecrets.open({
-      dir: scratchDir("infinitary-axi-bring-store-"),
+      dir: scratchDir("heygm-axi-bring-store-"),
       custody: disposableCustody(),
       initialize: true,
       environment: () => hostEnv(),
@@ -497,15 +497,15 @@ describe("the Secrets command's disposable operation proof", () => {
   it("says where a run's files go before it runs, counts the removed ones after, across a restart, and stays silent for a run in place", {
     timeout: 30_000,
   }, async () => {
-    const project = realpathSync(scratchDir("infinitary-axi-files-"));
+    const project = realpathSync(scratchDir("heygm-axi-files-"));
     const script = join(project, "stills.sh");
     writeFileSync(
       script,
       'out="${1:-$(dirname "$0")}"\nfor n in 1 2 3; do echo "$IMAGE_KEY" > "$out/still-$n.png"; done\n',
     );
-    const output = realpathSync(scratchDir("infinitary-axi-files-kept-"));
+    const output = realpathSync(scratchDir("heygm-axi-files-kept-"));
     const custody = disposableCustody();
-    const dir = scratchDir("infinitary-axi-files-store-");
+    const dir = scratchDir("heygm-axi-files-store-");
     const cards: Omit<Card, "author" | "priority" | "status" | "createdAt">[] = [];
     const ended = new Map<string, EndedUseReceipt>();
     const open = () =>
@@ -616,16 +616,16 @@ describe("the Secrets command's disposable operation proof", () => {
   it("answers a repeat of a refused use with words that a new --id asks again, and raises no card itself", {
     timeout: 30_000,
   }, async () => {
-    const project = realpathSync(scratchDir("infinitary-axi-refused-"));
+    const project = realpathSync(scratchDir("heygm-axi-refused-"));
     const script = join(project, "smoke.sh");
     writeFileSync(script, 'echo "ran" >> "$1/runs.txt"\n');
-    const output = realpathSync(scratchDir("infinitary-axi-refused-out-"));
+    const output = realpathSync(scratchDir("heygm-axi-refused-out-"));
     const cards: Omit<Card, "author" | "priority" | "status" | "createdAt">[] = [];
     const ended = new Map<string, EndedUseReceipt>();
     const settings = new SecretsSettings({
       open: (initialize) =>
         ProtectedSecrets.open({
-          dir: scratchDir("infinitary-axi-refused-store-"),
+          dir: scratchDir("heygm-axi-refused-store-"),
           custody: disposableCustody(),
           initialize,
           environment: () => ({ PATH: "/usr/bin:/bin" }),

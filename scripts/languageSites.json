@@ -2096,7 +2096,7 @@
         "issues": [
           "data-settings-section horizontal overflow",
           "data-sharing-section horizontal overflow",
-          "data-update-command text: brew update && brew upgrade --cask infinitary-labs/tap/infinitary",
+          "data-update-command text: brew update && brew upgrade --cask tedsimonian/tap/heygm",
           "div horizontal overflow",
           "div horizontal overflow",
           "div horizontal overflow",

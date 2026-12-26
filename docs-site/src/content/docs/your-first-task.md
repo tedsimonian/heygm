@@ -70,9 +70,9 @@ Read the card, then choose:
   Your work stays saved.
 
 If the checks are still running, the button reads **Merge when checks pass**.
-Click it, and Infinitary merges as soon as they pass.
+Click it, and HeyGM merges as soon as they pass.
 If the checks failed, the button reads **Merge after fixing errors**.
-Click it, and Infinitary merges once the errors are fixed and the checks pass.
+Click it, and HeyGM merges once the errors are fixed and the checks pass.
 
 For a change going into a batch, **Merge anyway** lets you accept the failed checks named on the card for this branch version only.
 The batch still runs its own checks.

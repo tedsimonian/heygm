@@ -746,7 +746,7 @@ describe("the task graph (task-system P2)", () => {
       expect(work("next").key).toBe("SCR-3");
     });
 
-    // INF-8: INF-3 moved from firstmate-3000's project into Infinitary's
+    // INF-8: INF-3 moved from firstmate-3000's project into HeyGM's
     // kept firstmate-3000, so its pull request would have opened there. A
     // part bound to a repository of its own keeps it (the captain's answer
     // to INF-61's F1).
@@ -754,9 +754,9 @@ describe("the task graph (task-system P2)", () => {
       const { db, tasks, work } = setup();
       seedProject(db, {
         id: "r2",
-        name: "infinitary",
-        path: "/fleet/infinitary",
-        origin: "https://github.com/infinitary-labs/infinitary",
+        name: "heygm",
+        path: "/fleet/heygm",
+        origin: "https://github.com/tedsimonian/heygm",
         delivery: "direct-pr",
         addedAt: 2,
         key: "INF",
@@ -765,7 +765,7 @@ describe("the task graph (task-system P2)", () => {
         id: "r3",
         name: "website",
         path: "/fleet/website",
-        origin: "https://github.com/infinitary-labs/website",
+        origin: "https://github.com/tedsimonian/website",
         delivery: "direct-pr",
         addedAt: 3,
       });
@@ -777,7 +777,7 @@ describe("the task graph (task-system P2)", () => {
 
       // update_task's project, as the Firstmate sends it.
       expect(tasks.updateFields("step", { project: "INF" }, "firstmate")).toEqual([
-        "moved to infinitary as INF-1",
+        "moved to heygm as INF-1",
       ]);
       expect(where("step", "part", "own")).toEqual([
         ["INF-1", "r2"],
@@ -819,7 +819,7 @@ describe("the task graph (task-system P2)", () => {
       tasks.projects.archiveIfEmpty("proj-r2");
       const before = tasks.get("step");
       expect(() => tasks.updateFields("step", { project: "INF" }, "firstmate")).toThrow(
-        `Refused: infinitary was removed, so ${before?.key} cannot move there.`,
+        `Refused: heygm was removed, so ${before?.key} cannot move there.`,
       );
       expect(tasks.get("step")).toEqual(before);
     });
@@ -1028,14 +1028,14 @@ describe("the task graph (task-system P2)", () => {
     });
 
     // INF-61's R1: INF-5, moved to Scratch and then to notes, still opened
-    // its pull request in infinitary.
+    // its pull request in heygm.
     it("a task moved through Scratch into another project takes that project's repository, and the parts that followed it", () => {
       const { db, tasks, work } = setup();
       seedProject(db, {
         id: "r2",
         name: "notes",
         path: "/fleet/notes",
-        origin: "https://github.com/infinitary-labs/notes",
+        origin: "https://github.com/tedsimonian/notes",
         delivery: "direct-pr",
         addedAt: 2,
         key: "NOTE",
@@ -1044,7 +1044,7 @@ describe("the task graph (task-system P2)", () => {
         id: "r3",
         name: "website",
         path: "/fleet/website",
-        origin: "https://github.com/infinitary-labs/website",
+        origin: "https://github.com/tedsimonian/website",
         delivery: "direct-pr",
         addedAt: 3,
       });
@@ -1136,9 +1136,9 @@ describe("the task graph (task-system P2)", () => {
       const db = openInMemoryDatabase();
       seedProject(db, {
         id: "r1",
-        name: "infinitary",
-        path: "/fleet/infinitary",
-        origin: "https://github.com/infinitary-labs/infinitary.git",
+        name: "heygm",
+        path: "/fleet/heygm",
+        origin: "https://github.com/tedsimonian/heygm.git",
         delivery: "direct-pr",
         addedAt: 1,
         key: "INF",

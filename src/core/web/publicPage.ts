@@ -137,7 +137,7 @@ const normalRoots = [...rootCertificates];
 const REQUEST_HEADERS = {
   accept: "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.5",
   "accept-encoding": "gzip, deflate, br",
-  "user-agent": "Mozilla/5.0 (compatible; Infinitary web_read)",
+  "user-agent": "Mozilla/5.0 (compatible; HeyGM web_read)",
 };
 
 /** An https GET that connects only to the addresses checked, never asking the resolver again. */
@@ -190,7 +190,7 @@ function standInSend(origin: string, url: URL, signal: AbortSignal): Promise<Pag
 
 /**
  * The network a page read uses. An unpackaged run may name stand-in pages
- * with `INFINITARY_WEB_READ_HOSTS`, a JSON map of names to the http origin
+ * with `HEYGM_WEB_READ_HOSTS`, a JSON map of names to the http origin
  * on this computer that serves each, such as `{"pages.example":
  * "http://127.0.0.1:4123"}`; a listed name is never resolved, any other
  * name is not found and nothing else is sent, an address written as

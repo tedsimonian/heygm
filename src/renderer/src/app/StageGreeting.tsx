@@ -3,7 +3,6 @@ import * as m from "@shared/i18n/messages.generated";
 import { type StageGreetingStarterId, stageGreetingStarters } from "@shared/stageGreeting";
 import { useState } from "react";
 import { isView } from "../devices/viewWords";
-import { startFirstmateMove } from "../settings/firstmateMove";
 import { mainMessageRefusal } from "./composer";
 import { useCardUp } from "./LastTurn";
 import { pickProjectFolder } from "./projectFolder";
@@ -16,8 +15,7 @@ import "./firstRunGate.css";
  * was greeted by the stage, no message has been accepted (`firstTurnAt` is
  * null), and no card is up. Leaves immediately at `markFirstTurn`.
  *
- * Focus stays in the message box; Tab reaches each starter and the quieter
- * kunchenguid/firstmate migration line under them. Every press drafts
+ * Focus stays in the message box; Tab reaches each starter. Every press drafts
  * through `beginDraft`, sends nothing, and is refused while the box is held.
  */
 export function StageGreeting() {
@@ -54,18 +52,6 @@ export function StageGreeting() {
     shell.beginDraft(words);
   };
 
-  const pressFirstmate = () => {
-    const shell = useShellStore.getState();
-    if (mainMessageRefusal(shell) !== null || busy) return;
-    setError(null);
-    setBusy(true);
-    void startFirstmateMove({ goHome: false })
-      .then((outcome) => {
-        if (outcome.kind === "refused") setError(outcome.text);
-      })
-      .finally(() => setBusy(false));
-  };
-
   return (
     <div className="fm-gate fm-stage-greeting" data-stage-greeting="">
       <div className="fm-gate-inner fm-stage-greeting-inner">
@@ -91,18 +77,6 @@ export function StageGreeting() {
               {starter.label}
             </button>
           ))}
-        </div>
-        <div className="fm-stage-greeting-firstmate" data-stage-greeting-firstmate="">
-          <span>{m.welcomeStarterFirstmateLead()}</span>
-          <button
-            type="button"
-            className="fm-stage-greeting-firstmate-btn"
-            data-stage-starter="firstmate"
-            disabled={busy}
-            onClick={pressFirstmate}
-          >
-            {m.welcomeStarterFirstmate()}
-          </button>
         </div>
         {error && (
           <p role="alert" className="fm-gate-error" data-stage-greeting-error="">

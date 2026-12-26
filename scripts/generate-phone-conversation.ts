@@ -19,7 +19,7 @@ import { ANDROID_APP_FIXTURES, ANDROID_KIT_FIXTURES, keepGenerated } from "./pho
  * fourth, which only the Android app's screen tests replay (`PhoneScreensTest`), so they are written to its test
  * resources alone.
  */
-const OUT = join(REPO_ROOT, "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneConversation.generated.json");
+const OUT = join(REPO_ROOT, "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhoneConversation.generated.json");
 const REPLY_READING = `${ANDROID_APP_FIXTURES}/PhoneReplyReading.generated.json`;
 
 const runner = await openModuleRunner();

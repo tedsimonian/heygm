@@ -45,10 +45,10 @@ function served(): string {
 describe("the home's personal set on a computer that runs work", () => {
   it("is sent once per version by the home's own triggers, never with a task, and its crew reads it and none of the computer's own", async () => {
     // The computer's own home folder, which the home's crew must never read.
-    const own = scratchDir("infinitary-personal-computer-");
+    const own = scratchDir("heygm-personal-computer-");
     put(join(own, "AGENTS.md"), "The computer's own rule.\n");
     vi.stubEnv("HOME", own);
-    const home = scratchDir("infinitary-personal-home-");
+    const home = scratchDir("heygm-personal-home-");
     put(join(home, "AGENTS.md"), "The home's first rule.\n");
     put(
       join(home, ".agents", "skills", "home-rivets", "SKILL.md"),
@@ -93,9 +93,9 @@ describe("the home's personal set on a computer that runs work", () => {
   // The captain's feature request: the skills of turned-on Claude Code
   // plugins reach every computer, follow plugin updates, need no links.
   it("carries the home's turned-on plugin skills there, and a plugin update once", async () => {
-    const own = scratchDir("infinitary-personal-computer-");
+    const own = scratchDir("heygm-personal-computer-");
     vi.stubEnv("HOME", own);
-    const home = scratchDir("infinitary-personal-home-");
+    const home = scratchDir("heygm-personal-home-");
     const plugin = installClaudePlugin(home, { name: "claude-security", version: "0.12.0" });
     const plugins = () => readEnabledClaudePlugins(pluginSettings({ [plugin.id]: true }));
 

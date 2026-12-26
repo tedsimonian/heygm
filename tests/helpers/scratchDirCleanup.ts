@@ -5,7 +5,7 @@ import { removeScratchDirs, scratchDir } from "./scratchDirs";
 // Message-owned picture copies land in a per-file scratch directory, never in
 // the run's TMPDIR root, where an unremoved one would fail the run.
 beforeAll(() => {
-  initAttachmentsDir(scratchDir("infinitary-attachments-"));
+  initAttachmentsDir(scratchDir("heygm-attachments-"));
 });
 
 // Registered first, so it runs after every hook the test file adds itself:

@@ -132,7 +132,7 @@ describe("a page's dialog for a paired view of the home", () => {
     const browsers = new HomeBrowsers(
       h.browsers,
       there,
-      new PrivateSites(join(scratchDir("infinitary-private-sites-"), "sites.json")),
+      new PrivateSites(join(scratchDir("heygm-private-sites-"), "sites.json")),
     );
     const handle = { session: h.browsers.session, generation: 1 };
     return { browsers, page: h.pages[0] as FakePage, handle };

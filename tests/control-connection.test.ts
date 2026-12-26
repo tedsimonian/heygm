@@ -11,7 +11,7 @@ import { keepControlConnection } from "./helpers/budgets";
 // idle budget must not reset a phone POST queued while its owned process is frozen.
 async function frozenConnection(grades: boolean) {
   const child = fork(join(__dirname, "fixtures/control-connection.fixture.ts"), [], {
-    env: { ...process.env, INFINITARY_PERF_BUDGETS: grades ? "1" : "0" },
+    env: { ...process.env, HEYGM_PERF_BUDGETS: grades ? "1" : "0" },
     stdio: ["ignore", "ignore", "inherit", "ipc"],
   });
   const exited = once(child, "exit");

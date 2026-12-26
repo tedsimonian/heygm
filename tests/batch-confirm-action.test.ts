@@ -36,7 +36,7 @@ const at = (found: (step: Step) => boolean) => {
 function installsChromium(files: string): boolean {
   const decide = steps.find((step) => step.id === "browser")!;
   const install = steps.find((step) => step.uses?.endsWith("/.github/actions/browser-chromium"))!;
-  const dir = scratchDir("infinitary-batch-confirm-");
+  const dir = scratchDir("heygm-batch-confirm-");
   const output = join(dir, "output");
   writeFileSync(output, "");
   // The shell GitHub Actions gives a composite run step that names bash.
@@ -93,7 +93,7 @@ it("installs it with the Browser tests job's own action, after the dependencies 
   expect(install).toBeLessThan(rounds);
   // The same action, in the checkout the rounds run in.
   const browserTests = (
-    loadYamlFile(".github/workflows/verify.yml") as {
+    loadYamlFile(".github/upstream-workflows/verify.yml") as {
       jobs: Record<string, { steps: Step[] }>;
     }
   ).jobs["linux-tests"]!.steps.find((step) =>

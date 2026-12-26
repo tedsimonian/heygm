@@ -28,7 +28,7 @@ export type TailClient = {
 };
 
 export function tailClient(): TailClient {
-  const dir = scratchDir("infinitary-tail-client-");
+  const dir = scratchDir("heygm-tail-client-");
   const armed = join(dir, "armed");
   const holding = join(dir, "holding");
   const handed = join(dir, "handed.jsonl");

@@ -205,7 +205,7 @@ describe("a task key read through the task command", () => {
         unknown
       >;
       const output = renderAppToolReply(
-        "infinitary-task-axi",
+        "heygm-task-axi",
         "tasks",
         { kind: "answer", answer: { text: typedText } },
         [],
@@ -219,8 +219,8 @@ describe("a task key read through the task command", () => {
       // Rule 2: the shell shows the answer whole, a parked answer's lead line included.
       expect(output.length, label).toBeLessThanOrEqual(SHELL_WHOLE_MAX_CHARACTERS);
       const parked = renderAppToolReply(
-        "infinitary-task-axi",
-        "infinitary-task-axi",
+        "heygm-task-axi",
+        "heygm-task-axi",
         { kind: "earlier", command: "tasks", answer: { text: typedText } },
         [],
       );

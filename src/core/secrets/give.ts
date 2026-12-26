@@ -13,7 +13,7 @@ import type { SecretSource } from "./vault";
  * Handing a kept secret to a connection (docs/secrets.md, "Handing a kept
  * secret to a connection"): an agent names a kept secret, a connection that
  * runs a program and the variable the program reads it from, and never a
- * value. Infinitary raises its own card, and one Allow copies the secret into
+ * value. HeyGM raises its own card, and one Allow copies the secret into
  * a hidden entry of the connection's own.
  */
 export type SecretGiveRequest = {

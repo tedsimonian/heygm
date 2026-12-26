@@ -38,7 +38,7 @@ import type { LibsecretApi } from "./linuxSecretCustody";
  * itself first, and there it never skips.
  */
 const ADAPTER = join(import.meta.dirname, "linuxSecretCustody.ts");
-const KEYRING_PASSWORD = "infinitary-scratch-keyring";
+const KEYRING_PASSWORD = "heygm-scratch-keyring";
 
 const PACKAGES = ["gnome-keyring", "dbus-daemon", "libsecret-1-0", "libglib2.0-bin"];
 const daemons = () => installed("gnome-keyring-daemon") && installed("dbus-daemon");
@@ -288,7 +288,7 @@ describe.skipIf(!runs)("Linux Secret Service custody", () => {
   it("keeps each slot in the unlocked login keyring, encrypted at rest, and serves a protected owner", async () => {
     expect(daemons()).toBe(true);
     const { home, custody } = await session(true);
-    const store = custody("infinitary-probe");
+    const store = custody("heygm-probe");
     const root = Buffer.alloc(32, 5);
     expect(await store.read("root")).toEqual({ kind: "absent" });
     expect(await store.write("root", root)).toBe("stored");
@@ -299,10 +299,10 @@ describe.skipIf(!runs)("Linux Secret Service custody", () => {
     expect(await store.write("authority-head", next)).toBe("stored");
     expect(await store.read("authority-head")).toEqual({ kind: "value", bytes: next });
     // Another flavor's store shares the keyring and none of its items.
-    expect(await custody("infinitary-dev-probe").read("root")).toEqual({ kind: "absent" });
+    expect(await custody("heygm-dev-probe").read("root")).toEqual({ kind: "absent" });
 
     const dir = join(home, "owner");
-    const owned = custody("infinitary-owner-probe");
+    const owned = custody("heygm-owner-probe");
     const opened = await ProtectedSecrets.open({
       dir,
       custody: owned,
@@ -333,7 +333,7 @@ describe.skipIf(!runs)("Linux Secret Service custody", () => {
   // Get Locked reading owns the state assertion, independent of our adapter.
   it("leaves locked native items locked and reads them again after the private keeper restarts", async () => {
     const { env, custody, restartKeyring } = await session(true);
-    const store = custody("infinitary-locked-probe");
+    const store = custody("heygm-locked-probe");
     const root = Buffer.alloc(32, 5);
     expect(await store.write("root", root)).toBe("stored");
     const { locked, lock } = secretService(env);
@@ -356,7 +356,7 @@ describe.skipIf(!runs)("Linux Secret Service custody", () => {
   // does not show this; only a keyring loaded locked does.
   it("reads a keyring that restarted locked as locked, and its items once another process unlocks it", async () => {
     const { env, home, custody, restartKeyring } = await session(true);
-    const store = custody("infinitary-restart-probe");
+    const store = custody("heygm-restart-probe");
     const root = Buffer.alloc(32, 6);
     expect(await store.write("root", root)).toBe("stored");
     await restartKeyring(false);
@@ -366,9 +366,7 @@ describe.skipIf(!runs)("Linux Secret Service custody", () => {
     expect(await store.write("root", Buffer.alloc(32, 9))).toBe("locked");
     expect(await store.remove("root")).toBe("locked");
     expect(keyring.locked()).toBe("(<true>,)");
-    expect(await custody("infinitary-restart-probe").open(KEYRING_PASSWORD, false)).toBe(
-      "unlocked",
-    );
+    expect(await custody("heygm-restart-probe").open(KEYRING_PASSWORD, false)).toBe("unlocked");
     expect(keyring.locked()).toBe("(<false>,)");
     expect(await store.read("root")).toEqual({ kind: "value", bytes: root });
     expect(prompters(home)).toEqual([]);
@@ -381,7 +379,7 @@ describe.skipIf(!runs)("Linux Secret Service custody", () => {
   // another process unlocks the keyring.
   it("reads Chromium's window key in a keyring that restarted locked as locked, and removes it once another process unlocks it", async () => {
     const { env, home, custody, restartKeyring } = await session(true);
-    const application = "infinitary-reset-probe";
+    const application = "heygm-reset-probe";
     const store = custody(application);
     const keyring = secretService(env);
     expect(await store.windowKey(application)).toBe(true);
@@ -406,7 +404,7 @@ describe.skipIf(!runs)("Linux Secret Service custody", () => {
   // leaves it locked (docs/secrets.md, "Opening GNOME Keyring with its password").
   it("unlocks a locked login keyring with its password and leaves it locked on a wrong one", async () => {
     const { env, home, custody } = await session(true);
-    const store = custody("infinitary-password-probe");
+    const store = custody("heygm-password-probe");
     const root = Buffer.alloc(32, 7);
     expect(await store.write("root", root)).toBe("stored");
     const keyring = secretService(env);
@@ -424,7 +422,7 @@ describe.skipIf(!runs)("Linux Secret Service custody", () => {
 
   it("makes the default login keyring with a typed password where the store has none", async () => {
     const { env, home, custody } = await session(true, true);
-    const store = custody("infinitary-password-probe");
+    const store = custody("heygm-password-probe");
     expect(await store.lacking()).toBe("no-keyring");
     expect(await store.offered()).toBe(true);
     // An unlock with no keyring to open says the store changed, and makes nothing.
@@ -451,7 +449,7 @@ describe.skipIf(!runs)("Linux Secret Service custody", () => {
   it("refuses with no session bus, and writes nothing anywhere instead", async () => {
     expect(daemons()).toBe(true);
     const { home, custody } = await session(false);
-    const store = custody("infinitary-probe");
+    const store = custody("heygm-probe");
     expect(await store.read("root")).toEqual({ kind: "unavailable" });
     expect(await store.write("root", Buffer.alloc(32, 5))).toBe("unavailable");
     expect(filesUnder(join(home, ".local", "share", "keyrings"))).toEqual([]);

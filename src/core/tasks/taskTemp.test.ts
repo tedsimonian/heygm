@@ -33,13 +33,13 @@ import {
 } from "./taskTemp";
 
 /**
- * The Infinitary rename (step 8 of FI3-1780's plan): a task's temporary
- * folder is marked with Infinitary's marker now, and one Firstmate 3000
+ * The HeyGM rename (step 8 of FI3-1780's plan): a task's temporary
+ * folder is marked with HeyGM's marker now, and one Firstmate 3000
  * provisioned before the update is still the app's to remove at the close.
  */
 describe("a task's temporary folder across the rename", () => {
-  it("removes a folder Firstmate 3000 provisioned under its own marker, and marks new ones Infinitary's", async () => {
-    const root = scratchDir("infinitary-task-temp-");
+  it("removes a folder Firstmate 3000 provisioned under its own marker, and marks new ones HeyGM's", async () => {
+    const root = scratchDir("heygm-task-temp-");
     const older = join(root, "older");
     mkdirSync(join(older, TEMP_DIR_NAME), { recursive: true });
     writeFileSync(join(older, OLDER_TEMP_MARKER_NAME), "fm3000-temp-v1\n");
@@ -76,7 +76,7 @@ describe("a task's temporary folder across the rename", () => {
  */
 describe("closed tasks' temporary folders", () => {
   it("tries a computer's removal again at the next pass, with no new close", async () => {
-    const paths = appPathsFor(scratchDir("infinitary-task-temp-retry-"));
+    const paths = appPathsFor(scratchDir("heygm-task-temp-retry-"));
     const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => 1_000, strict: true });
     seedTask(tasks, { id: "away", title: "away", status: "cancelled", deviceId: "mini" });
     const asked: (string | null | undefined)[] = [];
@@ -112,7 +112,7 @@ describe("closed tasks' temporary folders", () => {
    * record with thousands of tasks kept on computers out of reach (INF-5047).
    */
   it("finds a kept folder's earlier note without decoding the task's history", async () => {
-    const paths = appPathsFor(scratchDir("infinitary-task-temp-history-"));
+    const paths = appPathsFor(scratchDir("heygm-task-temp-history-"));
     const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => 1_000, strict: true });
     seedTask(tasks, { id: "away", title: "away", status: "cancelled", deviceId: "mini" });
     for (let step = 1; step <= 40; step += 1)
@@ -149,7 +149,7 @@ function filesUnder(dir: string): string[] {
 
 /** An account's token file, outside every task's folder, as an account's own folder keeps it. */
 function accountToken(): string {
-  const folder = join(scratchDir("infinitary-task-temp-account-"), "antigravity-cli");
+  const folder = join(scratchDir("heygm-task-temp-account-"), "antigravity-cli");
   mkdirSync(folder);
   writeFileSync(join(folder, ANTIGRAVITY_TOKEN_FILE_NAME), "fake-token-of-the-account");
   return join(folder, ANTIGRAVITY_TOKEN_FILE_NAME);
@@ -174,7 +174,7 @@ function closedTemp(paths: ReturnType<typeof appPathsFor>, tasks: TaskService): 
  */
 describe("the Antigravity sign-in in a closed task's record", () => {
   it("removes the sign-in a work computer's copy brought home and keeps the rest of the record", async () => {
-    const paths = appPathsFor(scratchDir("infinitary-task-temp-sign-in-"));
+    const paths = appPathsFor(scratchDir("heygm-task-temp-sign-in-"));
     const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => 1_000, strict: true });
     seedTask(tasks, { id: "placed", title: "placed", status: "cancelled", deviceId: "mini" });
     const record = crewmateSessionsDir(paths, "placed");
@@ -199,7 +199,7 @@ describe("the Antigravity sign-in in a closed task's record", () => {
   ] as const)(
     "keeps an open task's sign-in linked as $kind and takes a closed task's link down without following it",
     async ({ platform }) => {
-      const paths = appPathsFor(scratchDir("infinitary-task-temp-sign-in-links-"));
+      const paths = appPathsFor(scratchDir("heygm-task-temp-sign-in-links-"));
       const tasks = new TaskService({
         db: openInMemoryDatabase(),
         now: () => 1_000,
@@ -229,7 +229,7 @@ describe("the Antigravity sign-in in a closed task's record", () => {
   // Earlier versions linked the whole program folder to the account's own,
   // so a name inside it is the account's sign-in itself.
   it("never reaches the account's sign-in through a program folder an earlier version linked", async () => {
-    const paths = appPathsFor(scratchDir("infinitary-task-temp-sign-in-folder-"));
+    const paths = appPathsFor(scratchDir("heygm-task-temp-sign-in-folder-"));
     const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => 1_000, strict: true });
     seedTask(tasks, { id: "closed", title: "closed", status: "cancelled" });
     const account = accountToken();

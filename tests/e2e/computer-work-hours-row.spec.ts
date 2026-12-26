@@ -25,7 +25,7 @@ const MINI = "4f1c2a9e-6d3b-4e8a-9b7c-2d5e8f1a3c6b";
 let launched: LaunchedApp;
 
 test.beforeEach(async () => {
-  const userDataDir = scratchDir("infinitary-work-hours-row-");
+  const userDataDir = scratchDir("heygm-work-hours-row-");
   const devicesDir = appPathsFor(userDataDir).devicesDir;
   mkdirSync(devicesDir, { recursive: true });
   writeFileSync(
@@ -67,7 +67,7 @@ test.afterEach(async () => {
 
 test("a joined computer's row says the hours it takes work the app sends it", async () => {
   const { page } = launched;
-  const evidence = process.env.INFINITARY_WORK_HOURS_EVIDENCE;
+  const evidence = process.env.HEYGM_WORK_HOURS_EVIDENCE;
   await resizeWindow(launched.app, page, { width: 1280, height: 860 });
   await openDevices(page);
   await selectDevice(page, MINI);

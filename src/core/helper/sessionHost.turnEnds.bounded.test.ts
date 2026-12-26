@@ -98,7 +98,7 @@ type Kill = { files: string; received: PlacedEventRecord[]; after: string };
 
 /** Runs one order of steps; answers what could come next, and what each kill in its last step leaves. */
 async function run(steps: readonly Step[]): Promise<{ next: Step[]; kills: Kill[] }> {
-  const dir = scratchDir("infinitary-turn-ends-");
+  const dir = scratchDir("heygm-turn-ends-");
   const root = join(dir, "tasks", TASK);
   const received = new Map<number, PlacedEventRecord>();
   let kept = 0;
@@ -179,7 +179,7 @@ async function run(steps: readonly Step[]): Promise<{ next: Step[]; kills: Kill[
 
 /** The next run over what a kill left; answers the rule it broke, if one. */
 async function restart(kill: Kill): Promise<string | undefined> {
-  const dir = scratchDir("infinitary-turn-ends-next-");
+  const dir = scratchDir("heygm-turn-ends-next-");
   const root = join(dir, "tasks", TASK);
   mkdirSync(root, { recursive: true });
   const files = JSON.parse(kill.files) as Record<string, string>;

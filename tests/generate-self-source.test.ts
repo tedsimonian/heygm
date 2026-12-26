@@ -33,7 +33,7 @@ describe("generate-self-source", () => {
   });
 
   it("archives source without test data, draft terms, the App Store listing or old pictures and indexes live behavior", async () => {
-    outDir = scratchDir("infinitary-self-source-");
+    outDir = scratchDir("heygm-self-source-");
     const result = spawnSync(process.execPath, [scriptPath, "--out", "."], {
       cwd: outDir,
       encoding: "utf8",
@@ -76,8 +76,8 @@ describe("generate-self-source", () => {
     expect(existsSync(join(selfSource, "docs/architecture.md"))).toBe(true);
     expect(existsSync(join(selfSource, "tests/release-contract.test.ts"))).toBe(true);
     expect(existsSync(join(selfSource, "electron-builder.yml"))).toBe(true);
-    expect(existsSync(join(selfSource, ".github/workflows/release.yml"))).toBe(true);
-    expect(existsSync(join(selfSource, ".claude/skills/infinitary-design/SKILL.md"))).toBe(true);
+    expect(existsSync(join(selfSource, ".github/upstream-workflows/release.yml"))).toBe(true);
+    expect(existsSync(join(selfSource, ".claude/skills/heygm-design/SKILL.md"))).toBe(true);
     expect(existsSync(join(selfSource, "node_modules"))).toBe(false);
     // docs/runbooks.md, "Built-in panels": a copy of a built-in runbook carries its
     // panel's compiled words, which the repository never commits.
@@ -164,7 +164,7 @@ describe("generate-self-source", () => {
   // the repository's frozen version, while the app reported its logical one.
   // The release build names that version, and both copies of the map carry it.
   it("names the release's logical version when the release build passes one", () => {
-    outDir = scratchDir("infinitary-self-source-");
+    outDir = scratchDir("heygm-self-source-");
     const staging = join(outDir, "self-source");
     mkdirSync(join(staging, "tests/fixtures/replay"), { recursive: true });
     writeFileSync(join(staging, "tests/fixtures/replay/stale.jsonl"), "{}\n");
@@ -173,7 +173,7 @@ describe("generate-self-source", () => {
     const result = spawnSync(process.execPath, [scriptPath, "--out", "."], {
       cwd: outDir,
       encoding: "utf8",
-      env: { ...process.env, INFINITARY_RELEASE_VERSION: releaseVersion },
+      env: { ...process.env, HEYGM_RELEASE_VERSION: releaseVersion },
     });
     expect(result.status, result.stderr || result.stdout).toBe(0);
     for (const mapPath of ["self-map.json", "self-source/self-map.json"]) {

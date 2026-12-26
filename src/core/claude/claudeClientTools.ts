@@ -94,7 +94,7 @@ export function isSdkSkillName(name: string): boolean {
 }
 
 /** The name the app's own tools plugin is loaded under. */
-export const CLAUDE_TOOLS_PLUGIN = "infinitary-tools";
+export const CLAUDE_TOOLS_PLUGIN = "heygm-tools";
 
 /** Where a coding session stages the tools plugin, inside its staging folder. */
 export const CLAUDE_TOOLS_PLUGIN_DIR = "tools-plugin";

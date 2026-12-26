@@ -594,7 +594,7 @@ describe("protected brokered delivery", () => {
   });
 
   // INF-4096: signing in in the app is the consent ("when the user sign-in to google in
-  // infinitary, that sign-in is already the consent"), only for an adapter that declares
+  // heygm, that sign-in is already the consent"), only for an adapter that declares
   // the app's own sign-in and only for entries the app keeps hidden from the crew.
   it("runs an app sign-in's own use without asking, and still asks for an undeclared adapter, a crew-visible secret and a crewmate's run", async () => {
     const f = await fixture();

@@ -61,7 +61,7 @@ const settle = async () => {
 async function run(
   steps: readonly Step[],
 ): Promise<{ next: Step[]; broke?: string; sent: boolean; trimmed: boolean }> {
-  const dir = scratchDir("infinitary-outbox-order-");
+  const dir = scratchDir("heygm-outbox-order-");
   const file = join(dir, "tasks", TASK, "outbox.jsonl");
   // A write that fails once it has written its bytes, as a full disk can.
   const failing = { armed: false, used: false };
@@ -202,7 +202,7 @@ describe("the outbox through every order of records, syncs, sends, answers, trim
 // asked of the home, as when each was synced on the main thread.
 describe("an order's answer", () => {
   it("goes after the events recorded before it are synced and asked of the home", async () => {
-    const dir = scratchDir("infinitary-outbox-answer-");
+    const dir = scratchDir("heygm-outbox-answer-");
     const writer = steppedOutbox();
     const heard: string[] = [];
     const host = new SessionHost({

@@ -165,7 +165,7 @@ const panel = {
 
 /** One case: the yes held while the connection served All projects, then the limit, then every door. */
 async function run(caller: Caller, useOn: UseOn, yes: Yes, spec: IntegrationActionSpec) {
-  const root = scratchDir("infinitary-use-on-");
+  const root = scratchDir("heygm-use-on-");
   const ran: string[] = [];
   const binding: IntegrationBinding = {
     kind: "mcp",

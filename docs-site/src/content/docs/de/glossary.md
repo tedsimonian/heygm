@@ -1,9 +1,9 @@
 ---
 title: Glossar
-description: Die Wörter, die Infinitary mit einer eigenen Bedeutung verwendet, jedes in ein oder zwei Sätzen, mit einem Link zur Seite, die es erklärt.
+description: Die Wörter, die HeyGM mit einer eigenen Bedeutung verwendet, jedes in ein oder zwei Sätzen, mit einem Link zur Seite, die es erklärt.
 ---
 
-Das sind die Wörter, die Infinitary mit einer eigenen Bedeutung verwendet, in der alphabetischen Reihenfolge der englischen Begriffe.
+Das sind die Wörter, die HeyGM mit einer eigenen Bedeutung verwendet, in der alphabetischen Reihenfolge der englischen Begriffe.
 Jedes verlinkt auf die Seite, die es ausführlich erklärt.
 
 ## A {#a}
@@ -66,7 +66,7 @@ Siehe [Deine erste Aufgabe](/de/your-first-task/#5-merge-it).
 
 ### Befehlssuche {#command-search}
 
-Ein Suchfeld, das jeden Befehl in Infinitary findet und seine Tasten zeigt.
+Ein Suchfeld, das jeden Befehl in HeyGM findet und seine Tasten zeigt.
 Drück ⌘K auf einem Mac oder Ctrl+K unter Linux und Windows.
 Siehe [Tastatur](/de/keyboard/#command-search).
 
@@ -79,12 +79,12 @@ Siehe [Deine anderen Computer](/de/your-other-computers/#a-computer-that-runs-wo
 ### Computer, auf dem dein erster Offizier lebt {#computer-where-your-first-mate-lives}
 
 Der eine Computer, der deinen ersten Offizier mit seinen Aufgaben, Karten und seiner Unterhaltung behält.
-Deine anderen Computer und dein Telefon erreichen deinen ersten Offizier dort, deshalb muss er wach bleiben und Infinitary muss offen sein.
+Deine anderen Computer und dein Telefon erreichen deinen ersten Offizier dort, deshalb muss er wach bleiben und HeyGM muss offen sein.
 Siehe [Deine anderen Computer](/de/your-other-computers/#the-computer-where-your-first-mate-lives).
 
 ### Steuert {#controlling}
 
-Was ein weiterer Computer, den du hinzugefügt hast, tut, solange Infinitary dort offen ist: Er zeigt deinen ersten Offizier von dem Computer aus, auf dem er lebt.
+Was ein weiterer Computer, den du hinzugefügt hast, tut, solange HeyGM dort offen ist: Er zeigt deinen ersten Offizier von dem Computer aus, auf dem er lebt.
 Oben in seinem Fenster steht der Name dieses Computers hinter einem Punkt; bleib mit dem Zeiger auf dem Punkt, oder erreiche ihn mit Tab, um zu lesen, dass dieser Computer gesteuert wird.
 Siehe [Deine anderen Computer](/de/your-other-computers/#control-your-first-mate-from-another-computer).
 
@@ -123,7 +123,7 @@ Siehe [Was deinen Computer verlässt](/de/what-leaves-your-computer/#diagnostics
 
 ### Erster Offizier {#first-mate}
 
-Der, mit dem du in Infinitary sprichst, in der Mitte des Fensters dargestellt.
+Der, mit dem du in HeyGM sprichst, in der Mitte des Fensters dargestellt.
 Er antwortet dir, macht aus Arbeit Aufgaben, startet für jede ein Crewmitglied und bringt dir Karten, und er bearbeitet nie selbst deine Dateien.
 Siehe [Der erste Offizier](/de/the-first-mate/).
 
@@ -187,7 +187,7 @@ Siehe [Karten und Entscheidungen](/de/cards-and-decisions/#notes-and-decisions).
 
 ### Außer Reichweite {#out-of-reach}
 
-Sagt man von einem Computer oder Telefon, das Infinitary gerade nicht erreichen kann, etwa weil es schläft, Infinitary dort geschlossen ist oder es in einem anderen Netzwerk ist.
+Sagt man von einem Computer oder Telefon, das HeyGM gerade nicht erreichen kann, etwa weil es schläft, HeyGM dort geschlossen ist oder es in einem anderen Netzwerk ist.
 Arbeit, die es braucht, wartet, bis es wieder da ist.
 Siehe [Fehlerbehebung](/de/troubleshooting/#another-computer-is-out-of-reach).
 
@@ -223,8 +223,8 @@ Siehe [Projekte](/de/projects/).
 
 ### Projektdateien {#project-files}
 
-Der Ordner `.infinitary` ganz oben in einem Repository, mit Einstellungen und Automatisierungen, die alle teilen, die daran arbeiten.
-Infinitary liest ihn aus dem Standard-Branch, und eine neue Automatisierung daraus wartet, bis du sie einschaltest.
+Der Ordner `.heygm` ganz oben in einem Repository, mit Einstellungen und Automatisierungen, die alle teilen, die daran arbeiten.
+HeyGM liest ihn aus dem Standard-Branch, und eine neue Automatisierung daraus wartet, bis du sie einschaltest.
 Siehe [Projektdateien](/de/project-files/).
 
 ### Pull Request {#pull-request}
@@ -277,7 +277,7 @@ Siehe [Leitfäden](/de/runbooks/).
 ### Geheimnis {#secret}
 
 Ein Passwort oder Schlüssel, den deine Crew unter seinem Namen nutzt, erst wenn du diese Nutzung erlaubst.
-Infinitary zeigt den Wert nie wieder, und weder dein erster Offizier noch deine Crew bekommt ihn.
+HeyGM zeigt den Wert nie wieder, und weder dein erster Offizier noch deine Crew bekommt ihn.
 Siehe [Geheimnisse](/de/secrets/).
 
 ### Angemeldete Websites {#signed-in-sites}

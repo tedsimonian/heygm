@@ -79,7 +79,7 @@ function claudeJsonl(sessionId: string, cwd: string): string {
 
 describe("ObserveService", () => {
   it("lists the orchestrator and every crewmate with usage totals from usage_events", async () => {
-    const root = scratchDir("infinitary-observe-");
+    const root = scratchDir("heygm-observe-");
     const fmDir = join(root, "firstmate", "sessions");
     const crewDir = join(root, "crewmates", "ab12", "sessions");
     mkdirSync(fmDir, { recursive: true });
@@ -125,7 +125,7 @@ describe("ObserveService", () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
     const tasks = new TaskService({ db, strict: true });
-    const repos = new RepoRegistry(db, join(tmpdir(), "infinitary-fleet-unused"));
+    const repos = new RepoRegistry(db, join(tmpdir(), "heygm-fleet-unused"));
     settings.setFirstmateSessionFile(fmFile);
     settings.setFirstmateModel({ provider: "anthropic", id: "claude-sonnet" });
     seedTask(tasks, {
@@ -204,7 +204,7 @@ describe("ObserveService", () => {
   });
 
   it("keeps the transcript model separate from tied and later supporting usage models", async () => {
-    const root = scratchDir("infinitary-observe-models-");
+    const root = scratchDir("heygm-observe-models-");
     const file = join(root, "session.jsonl");
     writeFileSync(
       file,
@@ -285,7 +285,7 @@ describe("ObserveService", () => {
       db,
       tasks: new TaskService({ db, strict: true }),
       settings: new SettingsStore(db),
-      repos: new RepoRegistry(db, join(tmpdir(), "infinitary-fleet-unused")),
+      repos: new RepoRegistry(db, join(tmpdir(), "heygm-fleet-unused")),
     });
     expect(service.enabled).toBe(false);
     await expect(service.list()).rejects.toThrow(OBSERVE_DISABLED_MESSAGE);
@@ -293,7 +293,7 @@ describe("ObserveService", () => {
   });
 
   it("marks auth failures from the session transcript", async () => {
-    const root = scratchDir("infinitary-observe-auth-");
+    const root = scratchDir("heygm-observe-auth-");
     const crewDir = join(root, "sessions");
     mkdirSync(crewDir, { recursive: true });
     const crewFile = join(crewDir, "session.jsonl");
@@ -334,7 +334,7 @@ describe("ObserveService", () => {
       db,
       tasks,
       settings: new SettingsStore(db),
-      repos: new RepoRegistry(db, join(tmpdir(), "infinitary-fleet-unused")),
+      repos: new RepoRegistry(db, join(tmpdir(), "heygm-fleet-unused")),
     });
     const row = (await service.list()).find((session) => session.id === "dead");
     expect(row?.status).toBe("failed");
@@ -343,7 +343,7 @@ describe("ObserveService", () => {
   });
 
   it("excludes the retired session from list/detail without deleting its evidence", async () => {
-    const root = scratchDir("infinitary-observe-sup-");
+    const root = scratchDir("heygm-observe-sup-");
     const fmFile = join(root, "firstmate.jsonl");
     const supFile = join(root, "supervision.jsonl");
     writeFileSync(
@@ -398,7 +398,7 @@ describe("ObserveService", () => {
       db,
       tasks: new TaskService({ db, strict: true }),
       settings,
-      repos: new RepoRegistry(db, join(tmpdir(), "infinitary-fleet-unused")),
+      repos: new RepoRegistry(db, join(tmpdir(), "heygm-fleet-unused")),
       liveStatus: () => ({
         firstmateBusy: false,
         firstmateModel: { provider: "xai", id: "grok-4.6" },
@@ -438,7 +438,7 @@ describe("ObserveService", () => {
       db,
       tasks: new TaskService({ db, strict: true }),
       settings: new SettingsStore(db),
-      repos: new RepoRegistry(db, join(tmpdir(), "infinitary-fleet-unused")),
+      repos: new RepoRegistry(db, join(tmpdir(), "heygm-fleet-unused")),
     });
     const main = await service.detail(FIRSTMATE_SESSION_ID);
     expect(main.status).toBe("none");
@@ -450,10 +450,10 @@ describe("ObserveService", () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
     // The Pi seat's rolling file is still recorded; the attached seat is Claude's.
-    const piFile = join(scratchDir("infinitary-observe-fm-claude-"), "pi.jsonl");
+    const piFile = join(scratchDir("heygm-observe-fm-claude-"), "pi.jsonl");
     writeFileSync(piFile, jsonl([{ type: "session", id: "pi-1" }]));
     settings.setFirstmateSessionFile(piFile);
-    const claudeFile = join(scratchDir("infinitary-observe-fm-claude-"), "c1.jsonl");
+    const claudeFile = join(scratchDir("heygm-observe-fm-claude-"), "c1.jsonl");
     writeFileSync(claudeFile, claudeJsonl("c1", "/app/firstmate/home"));
     let attached: string | null = claudeFile;
     const service = new ObserveService({
@@ -461,7 +461,7 @@ describe("ObserveService", () => {
       db,
       tasks: new TaskService({ db, strict: true }),
       settings,
-      repos: new RepoRegistry(db, join(tmpdir(), "infinitary-fleet-unused")),
+      repos: new RepoRegistry(db, join(tmpdir(), "heygm-fleet-unused")),
       liveStatus: () => ({
         firstmateBusy: false,
         firstmateModel: { provider: "anthropic-claude", id: "claude-opus-5-5" },
@@ -493,7 +493,7 @@ describe("ObserveService", () => {
       db,
       tasks,
       settings: new SettingsStore(db),
-      repos: new RepoRegistry(db, join(tmpdir(), "infinitary-fleet-unused")),
+      repos: new RepoRegistry(db, join(tmpdir(), "heygm-fleet-unused")),
     });
     seedTask(
       tasks,
@@ -546,7 +546,7 @@ describe("ObserveService", () => {
       db,
       tasks,
       settings: new SettingsStore(db),
-      repos: new RepoRegistry(db, join(tmpdir(), "infinitary-fleet-unused")),
+      repos: new RepoRegistry(db, join(tmpdir(), "heygm-fleet-unused")),
     });
     seedTask(
       tasks,
@@ -595,7 +595,7 @@ describe("ObserveService", () => {
       db,
       tasks,
       settings: new SettingsStore(db),
-      repos: new RepoRegistry(db, join(tmpdir(), "infinitary-fleet-unused")),
+      repos: new RepoRegistry(db, join(tmpdir(), "heygm-fleet-unused")),
     });
     const review = (id: string) =>
       seedTask(
@@ -644,7 +644,7 @@ describe("ObserveService", () => {
 
   describe("crewmates on non-Pi backends", () => {
     function fixture() {
-      const root = scratchDir("infinitary-observe-backends-");
+      const root = scratchDir("heygm-observe-backends-");
       const db = openInMemoryDatabase();
       const tasks = new TaskService({ db, strict: true });
       const accounts: Record<string, { backend: BackendId; dir: string }> = {
@@ -656,7 +656,7 @@ describe("ObserveService", () => {
         db,
         tasks,
         settings: new SettingsStore(db),
-        repos: new RepoRegistry(db, join(tmpdir(), "infinitary-fleet-unused")),
+        repos: new RepoRegistry(db, join(tmpdir(), "heygm-fleet-unused")),
         crewmateTranscript: createCrewmateTranscriptResolver({
           backendOf: (accountId) => accounts[accountId]?.backend,
           configDirOf: (accountId) => accounts[accountId]?.dir,
@@ -875,7 +875,7 @@ describe("ObserveService", () => {
   });
 
   it("opens a closed task's kept session (D2) and parses it once until the file changes (P5)", async () => {
-    const root = scratchDir("infinitary-observe-closed-");
+    const root = scratchDir("heygm-observe-closed-");
     const crewDir = join(root, "crewmates", "done1", "sessions");
     mkdirSync(crewDir, { recursive: true });
     const crewFile = join(crewDir, "session.jsonl");
@@ -901,7 +901,7 @@ describe("ObserveService", () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
     const tasks = new TaskService({ db, strict: true });
-    const repos = new RepoRegistry(db, join(tmpdir(), "infinitary-fleet-unused"));
+    const repos = new RepoRegistry(db, join(tmpdir(), "heygm-fleet-unused"));
     // Landed and settled: the worktree is gone, the row is done, the
     // session file is exactly where it was.
     seedTask(
@@ -951,7 +951,7 @@ describe("ObserveService", () => {
   it.each(["main", "live crew"])(
     "caches unchanged %s files and invalidates append, truncate, replace, disappearance and rotation",
     async (kind) => {
-      const root = scratchDir("infinitary-observe-cache-");
+      const root = scratchDir("heygm-observe-cache-");
       const file = join(root, "session.jsonl");
       const message = (text: string) =>
         jsonl([
@@ -1012,7 +1012,7 @@ describe("ObserveService", () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
     const tasks = new TaskService({ db, strict: true });
-    const repos = new RepoRegistry(db, join(tmpdir(), "infinitary-fleet-unused"));
+    const repos = new RepoRegistry(db, join(tmpdir(), "heygm-fleet-unused"));
     const threads = [
       {
         cardId: "card-fm-1",

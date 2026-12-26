@@ -16,7 +16,7 @@ export const TALK_WRITES: readonly string[] = [
 
 /**
  * The computer's side of the talk-compose part's messages
- * (ios/Infinitary/InfinitaryUITests/PhoneJourney+TalkCompose.swift): each waits, on the core's own events, for the
+ * (ios/HeyGM/HeyGMUITests/PhoneJourney+TalkCompose.swift): each waits, on the core's own events, for the
  * message the phone sent to reach its saved state, then answers with the last turn the phone reads.
  */
 export function phoneTalkControls(

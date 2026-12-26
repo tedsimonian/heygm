@@ -1386,7 +1386,7 @@ describe("trusted Secrets settings", () => {
 
   // Intent: INF-15946's plan, part 1, from the captain's ask for "a setting
   // that makes a secret never ask the user for approval (always allow for any
-  // usage from within infinitary)": the card's Always allow runs the shown use
+  // usage from within heygm)": the card's Always allow runs the shown use
   // and sets its secret to Always allowed under the card's one confirmation,
   // saving no exact-run decision, so any later run uses it with no card until
   // it is switched off on its row; decisions saved before keep their Remove.

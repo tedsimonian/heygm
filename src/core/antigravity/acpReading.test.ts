@@ -26,10 +26,10 @@ const OWN = new Set(["report", "emit_card", "card", "note_progress"]);
 
 describe("the tool a call names", () => {
   it("reads the app's tool through each prefix the program may give it, longest name first", () => {
-    expect(toolNameOf({ title: "infinitary/report" }, OWN)).toBe("report");
-    expect(toolNameOf({ title: "mcp_infinitary_emit_card" }, OWN)).toBe("emit_card");
-    expect(toolNameOf({ title: "infinitary.note_progress" }, OWN)).toBe("note_progress");
-    expect(toolNameOf({ title: "x", rawInput: { name: "infinitary:card" } }, OWN)).toBe("card");
+    expect(toolNameOf({ title: "heygm/report" }, OWN)).toBe("report");
+    expect(toolNameOf({ title: "mcp_heygm_emit_card" }, OWN)).toBe("emit_card");
+    expect(toolNameOf({ title: "heygm.note_progress" }, OWN)).toBe("note_progress");
+    expect(toolNameOf({ title: "x", rawInput: { name: "heygm:card" } }, OWN)).toBe("card");
     // A name that only ends in an app tool's name, with no server before it, is not one.
     expect(toolNameOf({ title: "postcard", kind: "other" }, OWN)).toBe("postcard");
   });
@@ -73,7 +73,7 @@ describe("the model a session runs on", () => {
       name: gemini.id,
     });
     expect(chooseAntigravityModel({ current: orch.id, offered: [] }, undefined)).toBe(
-      `${orch.id} pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and Infinitary can neither choose nor show them, so it does not run it.`,
+      `${orch.id} pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and HeyGM can neither choose nor show them, so it does not run it.`,
     );
   });
 
@@ -121,7 +121,7 @@ describe("the model a session runs on", () => {
   it("refuses a wanted Orchestrator with Orchestrator words and moves off an Orchestrator default", () => {
     const neon = { id: "gemini-4-neon", name: "Gemini 4 Neon" };
     const refused = (name: string) =>
-      `${name} pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and Infinitary can neither choose nor show them, so it does not run it.`;
+      `${name} pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and HeyGM can neither choose nor show them, so it does not run it.`;
     expect(chooseAntigravityModel({ current: orch.id, offered: recordedOffer }, orch.id)).toBe(
       refused("Orchestrator (Neon)"),
     );

@@ -12,8 +12,8 @@ import { dirname, join } from "node:path";
  * being before every phone check process still running began belongs to none of them. That reading
  * needs no record, age or name of its own: older runs' leftovers are told apart the same way.
  */
-export const GATE_SIMULATOR = "Infinitary isolated test";
-export const SCRATCH_PREFIX = "infinitary-native-";
+export const GATE_SIMULATOR = "HeyGM isolated test";
+export const SCRATCH_PREFIX = "heygm-native-";
 // The prefix and mkdtemp's six letters and digits; a longer prefix, such as a unit test's, is not the gate's.
 const SCRATCH_FOLDER = new RegExp(`^${SCRATCH_PREFIX}[A-Za-z0-9]{6}$`);
 // A gate, a part it starts with Node's full path, and a part inside the starvation wrapper.

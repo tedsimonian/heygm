@@ -248,7 +248,7 @@ export class PersonalPlugins {
  */
 export function startPersonalPlugins(
   host: PluginHost,
-  api: PersonalPluginsApi = window.infinitary.plugins.personal,
+  api: PersonalPluginsApi = window.heygm.plugins.personal,
   booted: () => void = () => {},
 ): () => void {
   const plugins = new PersonalPlugins(host);

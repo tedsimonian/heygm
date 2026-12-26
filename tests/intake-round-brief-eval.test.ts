@@ -104,9 +104,9 @@ describe("intake proposer task-record search evaluation preparation", () => {
           body: Record<string, unknown> & unknown[];
         };
       };
-      const repository = await get("/repos/example-org/infinitary");
+      const repository = await get("/repos/example-org/heygm");
       expect(repository.status).toBe(200);
-      expect(repository.body.full_name).toBe("example-org/infinitary");
+      expect(repository.body.full_name).toBe("example-org/heygm");
       const readerKey = host.tasks.list().find((task) => task.title === "Outside intake read")!.key;
       const tasks = host.spec.tools.find(({ name }) => name === "tasks")!;
       const digest = ((await tasks.run({ key: readerKey })) as { text: string }).text;
@@ -114,7 +114,7 @@ describe("intake proposer task-record search evaluation preparation", () => {
         expect(digest).toContain(
           `#${number} (issue): author reporter-${number} (cannot write); labels: needs triage; changed: new comment from author`,
         );
-        const issue = await get(`/repos/example-org/infinitary/issues/${number}`);
+        const issue = await get(`/repos/example-org/heygm/issues/${number}`);
         expect(issue.status).toBe(200);
         expect(issue.body).toMatchObject({
           number,
@@ -122,7 +122,7 @@ describe("intake proposer task-record search evaluation preparation", () => {
           user: { login: `reporter-${number}` },
           labels: [{ name: "needs triage" }],
         });
-        const comments = await get(`/repos/example-org/infinitary/issues/${number}/comments`);
+        const comments = await get(`/repos/example-org/heygm/issues/${number}/comments`);
         expect(comments.status).toBe(200);
         expect((comments.body as unknown as { user: { login: string } }[]).at(-1)!.user.login).toBe(
           `reporter-${number}`,

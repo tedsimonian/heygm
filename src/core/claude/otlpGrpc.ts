@@ -126,7 +126,7 @@ export function grpcCollector(
           ? credentials.createSsl()
           : credentials.createInsecure(),
       {
-        "grpc.primary_user_agent": "infinitary",
+        "grpc.primary_user_agent": "heygm",
         "grpc.client_idle_timeout_ms": IDLE_MS,
         "grpc.enable_retries": 0,
         // An unclosed channel stays in grpc-js's process-wide channelz list

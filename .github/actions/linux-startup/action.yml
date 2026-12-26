@@ -10,7 +10,7 @@ runs:
       run: |
         set -euo pipefail
         test "$(cat /proc/1/comm)" = systemd
-        user=infinitary-startup-fixture
+        user=heygm-startup-fixture
         sudo useradd --create-home "$user"
         uid=$(id -u "$user")
         fixture=$(mktemp -d)
@@ -43,7 +43,7 @@ runs:
         # cannot fail it with no change to the code; --pull never makes a
         # later edit naming an image this machine lacks fail every run.
         root=$(mktemp -d)
-        image=infinitary-startup-fixture:local
+        image=heygm-startup-fixture:local
         trap 'rm -rf "$root"; docker image rm "$image" >/dev/null 2>&1 || true' EXIT
         chmod 0755 "$root"
         mkdir -p "$root/run" "$root/tmp"

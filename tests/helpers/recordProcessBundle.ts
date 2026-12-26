@@ -13,7 +13,7 @@ export function bundleRecordProcess(): Promise<string> {
 export async function bundleNodeProcess(entry: string): Promise<string> {
   const name = `${basename(entry, ".ts")}.mjs`;
   const root = resolve(__dirname, "../..");
-  const outDir = scratchDir("infinitary-node-process-");
+  const outDir = scratchDir("heygm-node-process-");
   const sqlite = pathToFileURL(
     createRequire(join(root, "package.json")).resolve("better-sqlite3"),
   ).href;

@@ -18,7 +18,7 @@ import { scratchDir } from "./scratchDirs";
  * it has no `require`.
  */
 export function runAlone(module: string, work: string) {
-  const script = join(scratchDir("infinitary-thread-run-"), "run.mjs");
+  const script = join(scratchDir("heygm-thread-run-"), "run.mjs");
   writeFileSync(
     script,
     `const { openModuleRunner } = await import(${JSON.stringify(pathToFileURL(join(REPO_ROOT, "scripts/moduleRunner.ts")).href)});

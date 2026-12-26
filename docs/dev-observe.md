@@ -1,6 +1,6 @@
 # Dev observe
 
-Development observability for Infinitary, in development and alpha builds.
+Development observability for HeyGM, in development and alpha builds.
 The captain uses this to watch every agent session live: transcript, token usage, and enough structure to see how the orchestrator loop is working, what went wrong, and where to optimize.
 
 This document is the information architecture.
@@ -23,7 +23,7 @@ Enabled when any of:
 
 - Electron `app.isPackaged === false` (source / `electron-vite` / unpackaged e2e),
 - the running build is an alpha (captain, 2026-10-09: "i'd like to enable the "observe" tab in alpha builds"), or
-- `INFINITARY_DEV_OBSERVE=1` (explicit local override, including a packaged stable build you are debugging on this machine).
+- `HEYGM_DEV_OBSERVE=1` (explicit local override, including a packaged stable build you are debugging on this machine).
 
 One predicate decides it, `isObserveEnabled` (`src/core/observe/gate.ts`).
 It reads the running build's own version, never the update channel it follows: a packaged build is an alpha only when the logical version it reports is exactly `X.Y.Z-alpha.N` (`isAlphaVersion`), and any other version, malformed or unknown included, counts as stable.
@@ -31,7 +31,7 @@ Never a Settings toggle, never a persisted flag, never a default-on stable path.
 A user who never sets the env var and runs a notarized stable build must not see the tab, must not get the IPC, and must not leak transcripts off-box.
 `tests/e2e/observe-gate.spec.ts` holds both sides through emulated installed builds: an alpha offers the tab and answers its reads, and a stable build offers no tab and refuses them.
 
-The offline transcript tools (`docs/corpus-export.md`, `docs/replay-harness.md`, `docs/supervision-extractor.md`, `docs/kind-classifier.md`) reuse only the gate's development half, `isDevObserveEnabled`: an unpackaged build, or `INFINITARY_DEV_OBSERVE=1`.
+The offline transcript tools (`docs/corpus-export.md`, `docs/replay-harness.md`, `docs/supervision-extractor.md`, `docs/kind-classifier.md`) reuse only the gate's development half, `isDevObserveEnabled`: an unpackaged build, or `HEYGM_DEV_OBSERVE=1`.
 They have no running build's version to read, so an alpha does not open them.
 
 The renderer asks main `inf:observe:enabled` and only then paints the tab.
@@ -45,7 +45,7 @@ The pane is `src/renderer/src/plugins/builtin/observe/observe.html` (markup and 
 Selecting a row is a resubscription with a new id, never an action.
 The e2e (`tests/e2e/dev-observe.spec.ts`) drives it through `iframe[title="Observe"]`.
 
-Hidden windows stay hidden: `INFINITARY_USER_DATA_DIR` already suppresses `BrowserWindow.show()`.
+Hidden windows stay hidden: `HEYGM_USER_DATA_DIR` already suppresses `BrowserWindow.show()`.
 Observe adds no extra window.
 
 ## Sources of truth (do not invent a store)
@@ -93,7 +93,7 @@ Two panes, one job.
 │  talk to…            │ xai/grok-4.6 · 12.4k in              │
 │ ──────────────────── │                                      │
 │                      │ 12:04:01  context                    │
-│                      │           repos: infinitary          │
+│                      │           repos: heygm          │
 │                      │ 12:04:01  you                        │
 │                      │           look at the quota burn     │
 │                      │ 12:04:03  spawn_crewmate             │
@@ -289,7 +289,7 @@ Motion is a status dot, not a spinner on every row.
 
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
-- Observe (Settings → Observe) is gated on `app.isPackaged === false`, an alpha version, or `INFINITARY_DEV_OBSERVE=1`, never a user-facing setting.
+- Observe (Settings → Observe) is gated on `app.isPackaged === false`, an alpha version, or `HEYGM_DEV_OBSERVE=1`, never a user-facing setting.
   It reads existing session JSONL + `usage_events`; see `docs/dev-observe.md`.
   It groups Main, Crew, Review and personal panel MOUNTS (not sessions).
   The retired supervision session is neither listed nor selectable; its historical files and deterministic outcome ledger are untouched.

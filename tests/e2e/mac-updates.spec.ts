@@ -4,7 +4,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { appPathsFor } from "../../src/core/paths";
 import { homebrewInstallationReceipt } from "../../src/core/update/macInstallation";
 import { UpdateFailureRecord } from "../../src/core/update/macUpdateFailures";
-import { INFINITARY_TAP, upgradeCommandFor } from "../../src/core/update/updateChannels";
+import { HEYGM_TAP, upgradeCommandFor } from "../../src/core/update/updateChannels";
 import {
   UPDATE_LATER,
   UPDATE_NOTICES,
@@ -40,7 +40,7 @@ test("a saved channel survives restart and stable never downgrades an ahead alph
     await pressKey(choice.getByRole("radio", { name: "Alpha", exact: true }), "ArrowLeft");
     await expect(choice.getByRole("radio", { name: "Stable", exact: true })).toBeChecked();
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.update.status()))
+      .poll(() => page.evaluate(() => window.heygm.update.status()))
       .toMatchObject({ channel: "stable", updateAvailable: false, latestVersion: STABLE_TARGET });
     for (const theme of ["dark", "light"] as const) {
       await setThemeViaSettings(page, theme, { close: false });
@@ -52,7 +52,7 @@ test("a saved channel survives restart and stable never downgrades an ahead alph
     await launched.close();
     launched = await launchApp({ withMockProvider: true, userDataDir: root });
     await arrangeMacUpdates(launched, "0.5.1-alpha.9", { stable: STABLE_TARGET });
-    expect(await launched.page.evaluate(() => window.infinitary.update.status())).toMatchObject({
+    expect(await launched.page.evaluate(() => window.heygm.update.status())).toMatchObject({
       channel: "stable",
       updateAvailable: false,
     });
@@ -143,7 +143,7 @@ test("switching channels cancels a pending download without installing it", asyn
     const group = page.getByRole("radiogroup", { name: UPDATE_WORDS.channel });
     await pressKey(group.getByRole("radio", { name: "Alpha", exact: true }), "ArrowLeft");
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.update.status()))
+      .poll(() => page.evaluate(() => window.heygm.update.status()))
       .toMatchObject({ channel: "stable", latestVersion: STABLE_TARGET, phase: "idle" });
     expect(await app.evaluate(() => globalThis.__macUpdateFixture.installations)).toBe(0);
     await page.keyboard.press("Escape");
@@ -279,7 +279,7 @@ test("an update saves running work first, and Update later installs nothing, by 
     // clock time in the computer's own region (docs/i18n.md, "Dates and times"),
     // read from the deadline the status reports.
     const deadline = await page.evaluate(async (attribute) => {
-      const until = (await window.infinitary.update.status()).work?.until;
+      const until = (await window.heygm.update.status()).work?.until;
       if (until === undefined) return undefined;
       const tag = document.documentElement.getAttribute(attribute);
       let region: string | undefined;
@@ -345,13 +345,13 @@ test("a Homebrew installation keeps its upgrade command and never offers native 
       launched,
       "0.1.30",
       { stable: "0.1.31" },
-      homebrewInstallationReceipt("stable", INFINITARY_TAP),
+      homebrewInstallationReceipt("stable", HEYGM_TAP),
     );
     for (const theme of ["dark", "light"] as const) {
       await setThemeViaSettings(page, theme);
       await runFromSearch(app, page, "updates.show");
       const panel = page.locator("[data-update-channel]");
-      const command = upgradeCommandFor("stable", INFINITARY_TAP);
+      const command = upgradeCommandFor("stable", HEYGM_TAP);
       await expect(panel.getByText(command, { exact: true })).toBeVisible();
       await expect(panel.getByRole("button", { name: UPDATE_WORDS.restart })).toHaveCount(0);
       await page.evaluate(() => {
@@ -367,7 +367,7 @@ test("a Homebrew installation keeps its upgrade command and never offers native 
       expect(await page.evaluate(() => (globalThis as { __copied?: string[] }).__copied)).toEqual([
         command,
       ]);
-      expect((await page.evaluate(() => window.infinitary.update.install())).ok).toBe(false);
+      expect((await page.evaluate(() => window.heygm.update.install())).ok).toBe(false);
       expect(await app.evaluate(() => globalThis.__macUpdateFixture.downloads)).toBe(0);
       expect(await app.evaluate(() => globalThis.__macUpdateFixture.installations)).toBe(0);
       await regionShot(panel, test.info().outputPath(`homebrew-update-${theme}.png`));
@@ -397,7 +397,7 @@ test("unknown installation ownership explains the refusal without offering repla
       page.getByText(UPDATE_PROBLEMS.unknownInstallation, { exact: true }),
     ).toBeVisible();
     await expect(page.getByRole("radiogroup", { name: UPDATE_WORDS.channel })).toHaveCount(0);
-    expect((await page.evaluate(() => window.infinitary.update.install())).ok).toBe(false);
+    expect((await page.evaluate(() => window.heygm.update.install())).ok).toBe(false);
     expect(await app.evaluate(() => globalThis.__macUpdateFixture.installations)).toBe(0);
     // INF-2670: the explanation sits beside the button that opens the releases page.
     await pressKey(
@@ -458,7 +458,7 @@ test("Check for updates finds a release published within the same four hours, by
     await app.evaluate(() => {
       globalThis.__macUpdateFixture.targets.stable = "0.1.31";
     });
-    expect(await page.evaluate(() => window.infinitary.update.status())).toMatchObject({
+    expect(await page.evaluate(() => window.heygm.update.status())).toMatchObject({
       updateAvailable: false,
     });
     // ...and a press reads the feed now.

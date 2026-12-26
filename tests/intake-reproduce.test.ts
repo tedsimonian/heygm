@@ -192,7 +192,7 @@ describe("the bugs a run starts", () => {
 
   it("check out only a release tag that exists", () => {
     expect(tagOf("0.8.22-alpha.271", TAGS)).toBe("v0.8.22-alpha.271");
-    expect(tagOf("Infinitary v0.8.21 on macOS 27.2", TAGS)).toBe("v0.8.21");
+    expect(tagOf("HeyGM v0.8.21 on macOS 27.2", TAGS)).toBe("v0.8.21");
     expect(tagOf("0.8.2", TAGS)).toBeNull();
     expect(tagOf("main; curl example.com", TAGS)).toBeNull();
   });
@@ -399,13 +399,13 @@ describe("the watcher", () => {
     const pausedWith = async (listing: { ok: boolean; status: number }) => {
       const sent: string[] = [];
       await pause({
-        repository: "infinitary-labs/reproduce-lab",
+        repository: "tedsimonian/reproduce-lab",
         token: "t",
         workflow: "reproduce.yml",
         run: "9",
         fetchImpl: async (url, { method }) => {
           sent.push(
-            `${method} ${new URL(url).pathname.replace("/repos/infinitary-labs/reproduce-lab/actions", "")}`,
+            `${method} ${new URL(url).pathname.replace("/repos/tedsimonian/reproduce-lab/actions", "")}`,
           );
           return method === "GET"
             ? { ...listing, json: async () => ({ workflow_runs: runs }) }
@@ -429,7 +429,7 @@ describe("the watcher", () => {
   it("fails when GitHub does not turn the workflow off", async () => {
     await expect(
       pause({
-        repository: "infinitary-labs/reproduce-lab",
+        repository: "tedsimonian/reproduce-lab",
         token: "t",
         workflow: "reproduce.yml",
         run: "9",

@@ -55,13 +55,13 @@ async function opened(
       ? {
           taskCommands: {
             grant: (taskId: string) => ({
-              env: { INFINITARY_AXI_KEY: `/channel/${taskId}.key` },
+              env: { HEYGM_AXI_KEY: `/channel/${taskId}.key` },
               path: [],
             }),
             grantAppTools: (taskId: string, tools: readonly BoundTool[]) => {
               granted.push({ taskId, tools: tools.map((tool) => tool.name) });
               return {
-                env: { INFINITARY_AXI_KEY: `/channel/${taskId}.key` },
+                env: { HEYGM_AXI_KEY: `/channel/${taskId}.key` },
                 path: ["/app/axi-bin"],
               };
             },
@@ -116,7 +116,7 @@ describe.each<Backend>(["pi", "claude", "antigravity"])("a %s crewmate", (backen
     const { spec, granted, brief } = await opened(backend, false);
     expect(spec.appCommands).toBeUndefined();
     expect(served(spec.tools).filter(isBridgedAppTool).length).toBeGreaterThan(0);
-    expect(spec.instructions.base).not.toContain("infinitary-task-axi");
+    expect(spec.instructions.base).not.toContain("heygm-task-axi");
     expect(mentions(brief)).toContain("open_change");
     // Its shell still holds the bridged tools it is also served.
     expect(granted[0]?.tools).toEqual(served(spec.tools).filter(isBridgedAppTool));
@@ -144,12 +144,12 @@ describe.each<Backend>(["pi", "claude", "antigravity"])("a %s crewmate", (backen
         expect(spec.instructions.base).toContain(`  - \`${def.command} ${verb}`);
     }
     expect(spec.instructions.base).toContain(
-      '  - `infinitary-task-axi report --text "<The report: outcome first, then what you verified; plain prose>" --summary "<summary>" [--check-back-minutes <minutes> --check-back-waiting-for "<What you wait for.>"] [--needs-firstmate "<needs_firstmate>"]`',
+      '  - `heygm-task-axi report --text "<The report: outcome first, then what you verified; plain prose>" --summary "<summary>" [--check-back-minutes <minutes> --check-back-waiting-for "<What you wait for.>"] [--needs-firstmate "<needs_firstmate>"]`',
     );
     expect(spec.instructions.base).not.toContain("before first use");
     expect(mentions(spec.instructions.base)).toEqual([]);
     expect(mentions(brief)).toEqual([]);
-    expect(brief).toContain("infinitary-change-axi open");
+    expect(brief).toContain("heygm-change-axi open");
   });
 });
 
@@ -169,8 +169,8 @@ describe.each<Backend>(["pi", "claude", "antigravity"])(
       expect(served(spec.tools).filter(isBridgedAppTool)).toEqual([]);
       expect(served(spec.appCommands ?? []).length).toBeGreaterThan(0);
       expect(granted[0]?.tools).toEqual(served(spec.appCommands ?? []));
-      expect(spec.instructions.base).toContain("infinitary-task-axi report");
-      expect(brief).toContain("infinitary-change-axi open");
+      expect(spec.instructions.base).toContain("heygm-task-axi report");
+      expect(brief).toContain("heygm-change-axi open");
     });
   },
 );
@@ -183,8 +183,8 @@ describe.each<Backend>(["pi", "claude", "antigravity"])(
       expect(served(spec.tools).filter(isBridgedAppTool)).toEqual([]);
       expect(served(spec.appCommands ?? []).length).toBeGreaterThan(0);
       expect(granted[0]?.tools).toEqual(served(spec.appCommands ?? []));
-      expect(spec.instructions.base).toContain("infinitary-task-axi report");
-      expect(brief).toContain("infinitary-change-axi open");
+      expect(spec.instructions.base).toContain("heygm-task-axi report");
+      expect(brief).toContain("heygm-change-axi open");
     });
   },
 );
@@ -201,7 +201,7 @@ it("shrinks Antigravity's field guide and tool budget to what stays when on", as
 // through one command tool over exactly the tools they hold today, never a shell or a grant; left
 // off, they keep those tools.
 describe.each<Backend>(["pi", "claude"])("a %s seat with no task channel", (backend) => {
-  const toolName = backend === "claude" ? "mcp__infinitary__app_command" : "app_command";
+  const toolName = backend === "claude" ? "mcp__heygm__app_command" : "app_command";
 
   it("is a reader served its tools through its command tool, reading no file", async () => {
     const off = await opened(backend, false, true);
@@ -222,7 +222,7 @@ describe.each<Backend>(["pi", "claude"])("a %s seat with no task channel", (back
     expect(prompt).toContain(
       `The app's tools for this task are commands you run with your \`${toolName}\` tool, never a shell`,
     );
-    expect(prompt).toContain("  - `infinitary-app-axi web-read");
+    expect(prompt).toContain("  - `heygm-app-axi web-read");
     expect(prompt).not.toContain("@file");
     expect(on.brief).toContain("the app's commands run only through your command tool");
     expect(mentions(prompt)).toEqual([]);
@@ -235,7 +235,7 @@ describe.each<Backend>(["pi", "claude"])("a %s seat with no task channel", (back
   it("shows a reader's bare command no task state, as it shows a crewmate's", async () => {
     const reader = await opened(backend, true, true);
     const crewmate = await opened(backend, true, false, undefined, [], false);
-    for (const command of ["infinitary-task-axi", "infinitary-card-axi"]) {
+    for (const command of ["heygm-task-axi", "heygm-card-axi"]) {
       const answer = async (seat: typeof reader) => {
         const tool = seat.spec.tools.find((each) => each.name === "app_command");
         if (!tool) throw new Error("no command tool");
@@ -254,8 +254,8 @@ describe.each<Backend>(["pi", "claude"])("a %s seat with no task channel", (back
     const tool = reader.spec.tools.find((each) => each.name === "app_command");
     if (!tool) throw new Error("no command tool");
     for (const command of [
-      "infinitary-task-axi conversation --since 7",
-      "infinitary-task-axi tasks --since 7",
+      "heygm-task-axi conversation --since 7",
+      "heygm-task-axi tasks --since 7",
     ]) {
       const answer = await tool.run({ command }, new AbortController().signal).then(
         (done) => done.text,
@@ -275,7 +275,7 @@ describe.each<Backend>(["pi", "claude"])("a %s seat with no task channel", (back
     expect(spec.appCommandTool).toBe(true);
     expect(granted).toEqual([]);
     expect(spec.instructions.base).toContain(`commands you run with your \`${toolName}\` tool`);
-    expect(spec.instructions.base).toContain('infinitary-task-axi report --text "<The report');
+    expect(spec.instructions.base).toContain('heygm-task-axi report --text "<The report');
   });
 
   it("keeps its tools while the switch is off", async () => {
@@ -284,7 +284,7 @@ describe.each<Backend>(["pi", "claude"])("a %s seat with no task channel", (back
       expect(served(spec.tools)).not.toContain("app_command");
       expect(served(spec.tools)).toEqual(expect.arrayContaining(["report", "emit_card"]));
       expect(spec.appCommands).toBeUndefined();
-      expect(spec.instructions.base).not.toContain("infinitary-task-axi");
+      expect(spec.instructions.base).not.toContain("heygm-task-axi");
     }
   });
 });
@@ -304,7 +304,7 @@ it("runs a channel-less crewmate's command line through the tool it names", asyn
     return original(params, signal);
   };
   const answer = await tool.run(
-    { command: "infinitary-task-axi progress --text 'Reading the saved meter files'" },
+    { command: "heygm-task-axi progress --text 'Reading the saved meter files'" },
     new AbortController().signal,
   );
   expect(ran).toEqual([{ text: "Reading the saved meter files" }]);
@@ -312,7 +312,7 @@ it("runs a channel-less crewmate's command line through the tool it names", asyn
 });
 
 // Intent: INF-15680's goal: a crewmate on its command tool with no task channel, under a Claude
-// Code policy whose sandbox lets no command out, is refused infinitary-task-axi program as the
+// Code policy whose sandbox lets no command out, is refused heygm-task-axi program as the
 // channel's command tool refuses it, and no program starts; without the policy it starts one.
 it("refuses a channel-less Claude crewmate's program through its command tool under a sandbox policy", async () => {
   const { spec } = await opened("claude", true, false, undefined, [], false, {
@@ -329,7 +329,7 @@ it("refuses a channel-less Claude crewmate's program through its command tool un
     started.push(params);
     return { text: "INF-8 started." };
   };
-  const line = `infinitary-task-axi program --title 'Two parts' --script 'await task({goal:"a"})'`;
+  const line = `heygm-task-axi program --title 'Two parts' --script 'await task({goal:"a"})'`;
   const answer = async (tools: readonly BoundTool[]) => {
     const tool = tools.find((each) => each.name === "app_command");
     if (!tool) throw new Error("no command tool");
@@ -340,7 +340,7 @@ it("refuses a channel-less Claude crewmate's program through its command tool un
     }
   };
   expect(await answer(sandboxedCrewSpec(spec).tools)).toContain(
-    "so infinitary-task-axi program takes nothing here",
+    "so heygm-task-axi program takes nothing here",
   );
   expect(started).toEqual([]);
   expect(await answer(spec.tools)).toContain("INF-8 started.");
@@ -368,7 +368,7 @@ it("names commands in a wake the host sends a crewmate whose switch is on", asyn
   await tick();
   const woke = crewmate.promptCalls.at(-1) ?? "";
   expect(woke).toContain("The first failed check on PR #23");
-  expect(woke).toContain("infinitary-change-axi check");
+  expect(woke).toContain("heygm-change-axi check");
   expect(woke).not.toContain("check_change");
 });
 
@@ -403,7 +403,7 @@ it("names the write as a command in what the captain already allowed", async () 
   h.supervisor.cardActions.act(card.id, "yes", "chrome");
   await vi.waitFor(() =>
     expect(served(crewmate)).toContain(
-      "for a write infinitary-forge-axi write would keep, name the entry's card as its allowance",
+      "for a write heygm-forge-axi write would keep, name the entry's card as its allowance",
     ),
   );
   await endTurn(crewmate, taskId);
@@ -428,7 +428,7 @@ it("names the write as a command in what the captain already allowed", async () 
   );
   await vi.waitFor(() =>
     expect(served(crewmate)).toContain(
-      "a validation effect or a write infinitary-forge-axi write would keep that these words cover",
+      "a validation effect or a write heygm-forge-axi write would keep that these words cover",
     ),
   );
   expect(served(crewmate)).not.toContain("github_write");
@@ -446,7 +446,7 @@ it("names the write as a command in what the captain already allowed", async () 
     `The captain's yes on ${key} "Load saved readings whole", whose work this is`,
   );
   expect(retry.promptCalls[0]).toContain(
-    "for a write infinitary-forge-axi write would keep, name the entry's card as its allowance",
+    "for a write heygm-forge-axi write would keep, name the entry's card as its allowance",
   );
   expect(retry.promptCalls[0]).not.toContain("github_write");
 });
@@ -485,7 +485,7 @@ describe.each<Backend>(["pi", "claude"])("a %s crewmate's summary point", (backe
     const rule = (spec: typeof tools.spec) => compactionNow(spec.compaction);
     expect(rule(tools.spec)).toEqual({ maxContextTokens: 300_000, belowPriceStep: true });
     const block = commandBlock(commands.spec.instructions.base);
-    expect(block).toContain("infinitary-task-axi");
+    expect(block).toContain("heygm-task-axi");
     const unserved = toolText(commands.spec.appCommands ?? []) - tokens(block);
     // Twenty-odd tools' schemas: thousands of tokens, never the whole point.
     expect(unserved).toBeGreaterThan(5_000);
@@ -506,7 +506,7 @@ describe.each<Backend>(["pi", "claude"])("a %s crewmate's summary point", (backe
 });
 
 // Intent: INF-16650's plan, part 1 (`agent-sql`): every crewmate but an unsafe data reader holds
-// `infinitary-task-axi sql`, only as a command, never as a typed tool.
+// `heygm-task-axi sql`, only as a command, never as a typed tool.
 describe("the record query", () => {
   const agentSql = new AgentSql({
     service: {
@@ -521,11 +521,11 @@ describe("the record query", () => {
       const on = await opened(backend, true, false, undefined, [], true, { agentSql });
       expect(served(on.spec.appCommands ?? [])).toContain("sql");
       expect(served(on.spec.tools)).not.toContain("sql");
-      expect(on.spec.instructions.base).toContain("  - `infinitary-task-axi sql --query");
+      expect(on.spec.instructions.base).toContain("  - `heygm-task-axi sql --query");
       const off = await opened(backend, false, false, undefined, [], true, { agentSql });
       expect(served(off.spec.tools)).not.toContain("sql");
       expect(off.granted[0]?.tools).toContain("sql");
-      expect(off.spec.instructions.base).toContain("  - `infinitary-task-axi sql --query");
+      expect(off.spec.instructions.base).toContain("  - `heygm-task-axi sql --query");
     },
   );
 

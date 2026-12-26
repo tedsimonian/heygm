@@ -68,9 +68,7 @@ function recordedFolder(userDataDir: string): string | undefined {
 }
 
 async function cardTitles(app: LaunchedApp): Promise<string[]> {
-  return app.page.evaluate(async () =>
-    (await window.infinitary.cards.list()).map((card) => card.title),
-  );
+  return app.page.evaluate(async () => (await window.heygm.cards.list()).map((card) => card.title));
 }
 
 /**
@@ -80,7 +78,7 @@ async function cardTitles(app: LaunchedApp): Promise<string[]> {
 async function firstmateAnswers(
   app: LaunchedApp,
 ): Promise<{ answers: number; problem: string | null }> {
-  const cards = await app.page.evaluate(() => window.infinitary.cards.list());
+  const cards = await app.page.evaluate(() => window.heygm.cards.list());
   return {
     answers: cards.filter((card) => card.title === MOCK_ANSWER_TITLE).length,
     problem: cards.find((card) => card.title === FIRSTMATE_FAILURE_TITLE)?.body ?? null,
@@ -106,7 +104,7 @@ async function moveWithConversation(mockProvider: Awaited<ReturnType<typeof star
   // The person signs in once more as the same Claude login, which the
   // client records inside the new folder (`writeSignInAsClaudeClient`);
   // every turn still runs on the SDK's own client against the mock.
-  const homeDir = scratchDir("infinitary-home-");
+  const homeDir = scratchDir("heygm-home-");
   const turns = writeMockClaudeClient(homeDir, {
     turns: {
       baseUrl: `http://127.0.0.1:${mockProvider.port}`,
@@ -114,7 +112,7 @@ async function moveWithConversation(mockProvider: Awaited<ReturnType<typeof star
       maxRetries: 0,
     },
   });
-  const client = writeSignInAsClaudeClient(scratchDir("infinitary-claude-cli-"), turns, {
+  const client = writeSignInAsClaudeClient(scratchDir("heygm-claude-cli-"), turns, {
     email: CLAUDE_SEAT_LABEL,
     accountUuid: CLAUDE_SEAT_ACCOUNT,
   });
@@ -123,7 +121,7 @@ async function moveWithConversation(mockProvider: Awaited<ReturnType<typeof star
     // Connected before own folders: the account runs on the Terminal's login.
     claudeLogin: "terminal",
     homeDir,
-    env: { INFINITARY_CLAUDE_CLI: client },
+    env: { HEYGM_CLAUDE_CLI: client },
   });
   const { page, userDataDir } = seat;
   expect(recordedFolder(userDataDir)).toBeUndefined();

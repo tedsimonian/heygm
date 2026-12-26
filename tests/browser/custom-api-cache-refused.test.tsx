@@ -67,7 +67,7 @@ test("a Chat line picks Short, and a refusal of its marks goes back to None with
     "inf:accounts:custom:save": () => GATEWAY,
     "inf:accounts:custom:cancel": { ok: true },
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   let closed = false;
   const mount = document.createElement("div");
   document.body.append(mount);

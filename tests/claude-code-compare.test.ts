@@ -53,7 +53,7 @@ import {
 import { scratchDir } from "./helpers/scratchDirs.ts";
 import { restartStory } from "./helpers/taskRestartCase.ts";
 
-// The approved paired evaluation compares the native Claude prompt, not a second Infinitary seat.
+// The approved paired evaluation compares the native Claude prompt, not a second HeyGM seat.
 it("sends the project instructions and exact plain task through the native Claude client", async () => {
   const root = scratchDir("compare-client-");
   const project = join(root, "project");
@@ -358,7 +358,7 @@ const ROW_CHANGES: {
   },
   keepGoingOnCredits: { to: true, signIn: false },
   useSavedResets: { to: true, signIn: false },
-  useOn: { to: ["infinitary"], signIn: false },
+  useOn: { to: ["heygm"], signIn: false },
   goesByAnswers: { to: true, signIn: false },
   savedResetAttempt: { to: { key: "b1f7c3d2" }, signIn: false },
   quotaWait: { to: { until: 1798050000000, login: "5b0c9e7712ad43f8" }, signIn: false },
@@ -468,8 +468,8 @@ it("refuses a plain working copy below any folder holding Claude instructions", 
 // These counts are the real cache-lifetime fixture described in claudeCallUsage.test.ts.
 // The paired plan owns the transformation of a recorded request, not claims about which arm wins.
 function recordedPair(task: string, slower: boolean): ComparisonTrial[] {
-  return (["infinitary", "plain"] as const).map((side) => {
-    const wallMs = slower && side === "infinitary" ? 3000 : 1500;
+  return (["heygm", "plain"] as const).map((side) => {
+    const wallMs = slower && side === "heygm" ? 3000 : 1500;
     return {
       task,
       side,
@@ -517,17 +517,17 @@ describe("the approved comparison's paired score", () => {
   });
 
   it("keeps an unreported cache write out of dollar totals", () => {
-    const [infinitary, plain] = recordedPair("t01", false);
-    const call = infinitary?.calls[0];
-    if (!infinitary || !plain || !call) throw new Error("Expected a matched fixture");
+    const [heygm, plain] = recordedPair("t01", false);
+    const call = heygm?.calls[0];
+    if (!heygm || !plain || !call) throw new Error("Expected a matched fixture");
     const result = scoreComparison([
-      { ...infinitary, calls: [{ ...call, cacheWrite1h: null }] },
+      { ...heygm, calls: [{ ...call, cacheWrite1h: null }] },
       plain,
       ...recordedPair("t02", false),
     ]);
     expect(result.verdict).toBe("inconclusive");
-    expect(result.infinitary.dollars).toBe(null);
-    expect(result.infinitary.costPerSolved).toBe(null);
+    expect(result.heygm.dollars).toBe(null);
+    expect(result.heygm.costPerSolved).toBe(null);
   });
 
   it("charges capped and failed trials without counting either as solved", () => {
@@ -536,12 +536,12 @@ describe("the approved comparison's paired score", () => {
       for (const acceptance of ["pass", "fail", "not-run"] as const) {
         const first = recordedPair("t01", false);
         const second = recordedPair("t02", false);
-        const [infinitary, plain] = first;
-        if (!infinitary || !plain) throw new Error("Expected a matched fixture");
-        const result = scoreComparison([{ ...infinitary, ending, acceptance }, plain, ...second]);
+        const [heygm, plain] = first;
+        if (!heygm || !plain) throw new Error("Expected a matched fixture");
+        const result = scoreComparison([{ ...heygm, ending, acceptance }, plain, ...second]);
         const solves = ending === "complete" && acceptance === "pass" ? 2 : 1;
-        expect(result.infinitary.solves).toBe(solves);
-        expect(result.infinitary.costPerSolved).toBeCloseTo(0.0514284 / solves, 10);
+        expect(result.heygm.solves).toBe(solves);
+        expect(result.heygm.costPerSolved).toBeCloseTo(0.0514284 / solves, 10);
       }
   });
 });
@@ -663,7 +663,7 @@ async function runBoxedPair(
     );
     const edited = messages.includes("handbook-edited");
     const plain = messages.includes("Commit your change on a new branch when you are done.");
-    const finished = join(root, plain ? "plain-finished" : "infinitary-finished");
+    const finished = join(root, plain ? "plain-finished" : "heygm-finished");
     const run = (line: string) =>
       writeAnthropicToolUse(res, 0, {
         id: `toolu_pair_${increment}`,
@@ -692,16 +692,16 @@ async function runBoxedPair(
         usage: { input_tokens: 1882, output_tokens: 0 },
       },
     });
-    if (command && !bash && !messages.includes("infinitary-project-axi search")) {
-      appCommand(`infinitary-project-axi search --project ${project} --names '*.md'`);
+    if (command && !bash && !messages.includes("heygm-project-axi search")) {
+      appCommand(`heygm-project-axi search --project ${project} --names '*.md'`);
     } else if (
       command &&
       !bash &&
       answers.includes("handbook.md") &&
-      !messages.includes("infinitary-task-axi create")
+      !messages.includes("heygm-task-axi create")
     ) {
       appCommand(
-        `infinitary-task-axi create --title 'Clarify journey testing' --short-title 'Testing handbook' --repo-id PROJECT --kind implement --goal '${ask}' --user-words '${ask}'`,
+        `heygm-task-axi create --title 'Clarify journey testing' --short-title 'Testing handbook' --repo-id PROJECT --kind implement --goal '${ask}' --user-words '${ask}'`,
       );
     } else if (command && !bash) {
       writeAnthropicText(res, 0, "No testing handbook to file the change in.");
@@ -738,7 +738,7 @@ async function runBoxedPair(
         '"head":"' + "HEAD_PLACEHOLDER" + '"',
       );
       run(
-        `head=$(git rev-parse HEAD); story='${draft}'; infinitary-change-axi prepare --story "\${story/HEAD_PLACEHOLDER/$head}"`,
+        `head=$(git rev-parse HEAD); story='${draft}'; heygm-change-axi prepare --story "\${story/HEAD_PLACEHOLDER/$head}"`,
       );
     } else {
       writeAnthropicText(res, 0, "The handbook update is ready.");
@@ -762,7 +762,7 @@ async function runBoxedPair(
     const opened: string[] = [];
     const stopped: string[] = [];
     const task = {
-      source: "infinitary",
+      source: "heygm",
       language: "typescript",
       size: "small",
       project,
@@ -858,7 +858,7 @@ async function runBoxedPair(
         { env: hostEnv(), encoding: "utf8" },
       ),
     );
-    const seatResults = ["firstmate", "infinitary", "plain"].map((seat) => {
+    const seatResults = ["firstmate", "heygm", "plain"].map((seat) => {
       const id = `t01-1-${seat}`;
       const raw = JSON.parse(readFileSync(join(opts.out, `${id}.json`), "utf8"));
       const retained = (file: string) => {
@@ -923,7 +923,7 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
   const { named, score, seatResults, diagnostics, opened, started, sheet } = await runBoxedPair(
     root,
     (seat) => {
-      if (seat === "infinitary")
+      if (seat === "heygm")
         rewriteRegistry(root, (accounts) => [
           ...accounts.map((row) => ({ ...row, lastSelectedAt: 1798050000000 })),
           { ...OTHER_ROW, cutOff: SPENT },
@@ -933,16 +933,16 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
   expect(score, JSON.stringify(diagnostics)).toMatchObject({
     verdict: "inconclusive",
     scheduledPairs: 6,
-    infinitary: { solves: 1 },
+    heygm: { solves: 1 },
     plain: { solves: 0 },
     trials: [
-      { side: "infinitary", ending: "complete", acceptance: "pass", usageComplete: true },
+      { side: "heygm", ending: "complete", acceptance: "pass", usageComplete: true },
       { side: "plain", ending: "complete", acceptance: "fail", usageComplete: true },
     ],
   });
   expect(score.countedInput).toBeGreaterThan(0);
   // Both builders' clients started under the box's home, and each command they ran got its case home.
-  for (const seat of ["infinitary", "plain"]) {
+  for (const seat of ["heygm", "plain"]) {
     const shell = seatResults.find((result) => result.seat === seat)?.shell ?? "";
     const lines = shell
       .split("\n")
@@ -954,13 +954,13 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
     ).toBe(0);
   }
   // The paired plan holds shell isolation equal; Git can commit on some hosts even when it is bypassed.
-  expect(seatResults.find(({ seat }) => seat === "infinitary")?.shell ?? "").toMatch(
+  expect(seatResults.find(({ seat }) => seat === "heygm")?.shell ?? "").toMatch(
     /git commit -qm [^\n]*Clarify journey testing/,
   );
   // INF-16662: every seat runs the manifest's client, with Claude Code's advisor tool off, and the
   // sheet names that client. INF-17490: every seat also runs with claude.ai syncing off, which leaves
-  // an Infinitary seat's own settings standing.
-  expect(opened).toEqual(["firstmate", "infinitary", "plain"]);
+  // an HeyGM seat's own settings standing.
+  expect(opened).toEqual(["firstmate", "heygm", "plain"]);
   const syncOff = { syncClaudeAiSkills: false, syncClaudeAiPlugins: false };
   expect(started.map(({ advisorOff }) => advisorOff)).toEqual(["1", "1", "1"]);
   expect(started.map(({ settings }) => settings)).toEqual([
@@ -973,7 +973,7 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
 
 // INF-17728: a builder told that its background command wakes it ends its turn, and the harness used to
 // end its trial there. Both sides go on in the client's own turn, every request of which is counted, and
-// the Infinitary story is graded at its own commit, here on no branch.
+// the HeyGM story is graded at its own commit, here on no branch.
 it("keeps both sides of a boxed pair going while a builder's journeys run in the background", async () => {
   const { score, seatResults, diagnostics, stopped, requests } = await runBoxedPair(
     scratchDir("boxed-pair-background-"),
@@ -981,19 +981,19 @@ it("keeps both sides of a boxed pair going while a builder's journeys run in the
     (_seat, finished) => writeFileSync(finished, ""),
   );
   expect(score, JSON.stringify(diagnostics)).toMatchObject({
-    infinitary: { solves: 1 },
+    heygm: { solves: 1 },
     plain: { solves: 1 },
     trials: [
-      { side: "infinitary", ending: "complete", acceptance: "pass", usageComplete: true },
+      { side: "heygm", ending: "complete", acceptance: "pass", usageComplete: true },
       { side: "plain", ending: "complete", acceptance: "pass", usageComplete: true },
     ],
   });
   const waited =
     "The selected journeys are still running in the background; I'll continue when they finish.";
   const seat = (name: string) => seatResults.find((result) => result.seat === name);
-  expect(seat("infinitary")?.answered[0]).toBe(waited);
+  expect(seat("heygm")?.answered[0]).toBe(waited);
   expect(seat("plain")?.answered).toEqual([waited, "The handbook update is ready."]);
-  for (const name of ["infinitary", "plain"]) {
+  for (const name of ["heygm", "plain"]) {
     expect(new Set(seat(name)?.waits.map(({ work }) => work.join()))).toEqual(new Set([JOURNEYS]));
     const { waitMs, wallMs } = score.trials.find(({ side }: { side: string }) => side === name);
     expect(waitMs).toBeGreaterThan(0);
@@ -1028,19 +1028,19 @@ it("ends both sides of a boxed pair at the time limit when their background work
       () => reachLimit(),
     );
     expect(score, JSON.stringify(diagnostics)).toMatchObject({
-      infinitary: { solves: 0 },
+      heygm: { solves: 0 },
       plain: { solves: 0 },
       trials: [
-        { side: "infinitary", ending: "capped", usageComplete: true },
+        { side: "heygm", ending: "capped", usageComplete: true },
         { side: "plain", ending: "capped", usageComplete: true },
       ],
     });
-    for (const name of ["infinitary", "plain"]) {
+    for (const name of ["heygm", "plain"]) {
       const seat = seatResults.find((result) => result.seat === name);
       expect(seat).toMatchObject({ ending: "bounded", reason: "trial time limit" });
       expect(seat?.waits.at(-1)?.work).toEqual([JOURNEYS]);
     }
-    expect(stopped).toEqual(["infinitary", "plain"]);
+    expect(stopped).toEqual(["heygm", "plain"]);
   } finally {
     timers.mockRestore();
   }
@@ -1088,18 +1088,17 @@ it("opens no seat once the named client reports another version, and the pair re
   const { score, seatResults, opened, usage } = await runBoxedPair(
     scratchDir("boxed-pair-update-"),
     (seat, named) => {
-      if (seat === "infinitary")
-        writeNamedClient(named.path, "2.1.358", named.client, named.sessions);
+      if (seat === "heygm") writeNamedClient(named.path, "2.1.358", named.client, named.sessions);
     },
   );
-  expect(opened).toEqual(["firstmate", "infinitary"]);
+  expect(opened).toEqual(["firstmate", "heygm"]);
   expect(seatResults.find(({ seat }) => seat === "plain")?.reason).toBe(COMPARE_CLIENT_CHANGED);
   expect(usage.stop).toBe(COMPARE_CLIENT_CHANGED);
   expect(score).toMatchObject({
     verdict: "inconclusive",
     reasons: ["No completed pairs"],
     interrupted: [
-      { task: "t01", repeat: 1, side: "infinitary" },
+      { task: "t01", repeat: 1, side: "heygm" },
       { task: "t01", repeat: 1, side: "plain" },
     ],
   });
@@ -1124,7 +1123,7 @@ it("refuses a comparison sheet whose named client is gone or reports another ver
           client: { executable, version: "2.1.346" },
           cases: (["t01", "t02", "t03"] as const).map((id) => ({
             id,
-            source: "infinitary" as const,
+            source: "heygm" as const,
             language: "typescript" as const,
             size: "small" as const,
             project: "testing-handbook",
@@ -1162,11 +1161,11 @@ it("refuses a comparison sheet whose named client is gone or reports another ver
   expect(existsSync(join(opts.out, "run-sheet.json"))).toBe(false);
 });
 
-// The shakedown's Infinitary case, whose words name no project.
+// The shakedown's HeyGM case, whose words name no project.
 const SHAKEDOWN_WORDS =
   'our intake round card should default all new tasks to "start now" not "file it for later"';
 
-/** The comparison's first mate seat for one Infinitary case with `words`, as the runner prepares it. */
+/** The comparison's first mate seat for one HeyGM case with `words`, as the runner prepares it. */
 async function firstmateSeatFor(words: string) {
   const root = scratchDir("compare-firstmate-");
   const mirror = join(root, "mirror");
@@ -1203,10 +1202,10 @@ async function firstmateSeatFor(words: string) {
       pairs: { skip: 0, take: 1 },
       cases: (["t01", "t02", "t03"] as const).map((id) => ({
         id,
-        source: "infinitary" as const,
+        source: "heygm" as const,
         language: "typescript" as const,
         size: "small" as const,
-        project: "infinitary",
+        project: "heygm",
         mirror,
         base: git("rev-parse", "HEAD"),
         install: "true",
@@ -1230,11 +1229,11 @@ async function firstmateSeatFor(words: string) {
     [],
     module.comparison?.cases[index],
   );
-  const project = seat.repos.list().find(({ name }) => name === "infinitary");
+  const project = seat.repos.list().find(({ name }) => name === "heygm");
   const command = seat.spec.tools.find(({ name }) => name === SEAT_COMMAND_TOOL_NAME);
   if (!project || !command) {
     await seat.close();
-    throw new Error("The seat registered no infinitary project or holds no command tool");
+    throw new Error("The seat registered no heygm project or holds no command tool");
   }
   const [context, captain] = parseServedInput(seat.prompt) ?? [];
   const body = context?.kind === "context" ? context.body : "";
@@ -1251,21 +1250,19 @@ async function firstmateSeatFor(words: string) {
 it("serves the first mate seat its case project's repos row and projects read, so words naming no project file there", async () => {
   const { seat, project, command, block, captain } = await firstmateSeatFor(SHAKEDOWN_WORDS);
   try {
-    expect(block.repos).toEqual([
-      expect.objectContaining({ name: "infinitary", repo_id: project.id }),
-    ]);
+    expect(block.repos).toEqual([expect.objectContaining({ name: "heygm", repo_id: project.id })]);
     expect(captain?.kind).toBe("user");
     expect(withoutWordsMarks(captain?.body ?? "")).toContain(SHAKEDOWN_WORDS);
-    const projects = await command.run({ command: "infinitary-app-axi state --area projects" });
+    const projects = await command.run({ command: "heygm-app-axi state --area projects" });
     const lines = JSON.parse(projects.text.slice(projects.text.indexOf("\n") + 1)) as {
       action: string;
       current: { projects?: unknown };
     }[];
     expect(lines.find(({ action }) => action === "project-settings")?.current.projects).toEqual([
-      expect.objectContaining({ id: project.id, name: "infinitary" }),
+      expect.objectContaining({ id: project.id, name: "heygm" }),
     ]);
     await command.run({
-      command: `infinitary-task-axi create --title 'Default new intake tasks to Start now' --repo-id ${project.id} --kind implement --goal 'New tasks on the intake round card default to Start now.' --user-words '${SHAKEDOWN_WORDS}'`,
+      command: `heygm-task-axi create --title 'Default new intake tasks to Start now' --repo-id ${project.id} --kind implement --goal 'New tasks on the intake round card default to Start now.' --user-words '${SHAKEDOWN_WORDS}'`,
     });
     expect((seat as WorkspaceHost).finished?.()).toBe(true);
   } finally {
@@ -1287,7 +1284,7 @@ it("lets the first mate seat name the message its served turn carries, and still
     });
     const create = (askId: string) =>
       command.run({
-        command: `infinitary-task-axi create --title 'Default new intake tasks to Start now' --short-title 'Intake start now' --repo-id ${project.id} --kind implement --goal 'New tasks on the intake round card default to Start now.' --user-words '${SHAKEDOWN_WORDS}' --ask-id ${askId}`,
+        command: `heygm-task-axi create --title 'Default new intake tasks to Start now' --short-title 'Intake start now' --repo-id ${project.id} --kind implement --goal 'New tasks on the intake round card default to Start now.' --user-words '${SHAKEDOWN_WORDS}' --ask-id ${askId}`,
       });
     await expect(create(unread.id)).rejects.toThrow(
       "ask_id must name a message a step has read; this one waits for its own step.",

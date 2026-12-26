@@ -96,7 +96,7 @@ export function CardOverlay() {
     if (!thisDesktop().windows) return;
     const follower = followOverlayShape(
       CLEAR,
-      (boxes) => void window.infinitary.cardOverlay.shape(boxes),
+      (boxes) => void window.heygm.cardOverlay.shape(boxes),
     );
     shape.current = follower;
     return () => {
@@ -113,14 +113,14 @@ export function CardOverlay() {
     endOwnCall();
     void settleOverlayDrafts()
       .catch(() => {})
-      .finally(() => void window.infinitary.cardOverlay.hide());
+      .finally(() => void window.heygm.cardOverlay.hide());
   }, []);
 
-  useEffect(() => window.infinitary.cardOverlay.onLeave(leave), [leave]);
+  useEffect(() => window.heygm.cardOverlay.onLeave(leave), [leave]);
 
   // The first reads, then the card to show: the notified one while it asks.
   useEffect(() => {
-    void Promise.all([startOverlayStore(), window.infinitary.cardOverlay.start()])
+    void Promise.all([startOverlayStore(), window.heygm.cardOverlay.start()])
       .then(([, { cardId, lent }]) => {
         takeLentDraft(lent);
         const state = useShellStore.getState();
@@ -131,7 +131,7 @@ export function CardOverlay() {
       .catch(() => {
         setPhase("nothing");
         shape.current?.now();
-        void window.infinitary.cardOverlay.ready(false).then(() => setRevealed(true));
+        void window.heygm.cardOverlay.ready(false).then(() => setRevealed(true));
       });
   }, []);
 
@@ -145,7 +145,7 @@ export function CardOverlay() {
       observer.disconnect();
       clearTimeout(limit);
       shape.current?.now();
-      void window.infinitary.cardOverlay.ready(true).then(() => setRevealed(true));
+      void window.heygm.cardOverlay.ready(true).then(() => setRevealed(true));
     };
     const check = () => {
       // With no card, the box alone is ready once drawn.
@@ -220,7 +220,7 @@ export function CardOverlay() {
       const now = cardMaximized();
       if (now === wide) return;
       wide = now;
-      void window.infinitary.cardOverlay.wide(now);
+      void window.heygm.cardOverlay.wide(now);
     };
     follow();
     return followCardMaximized(follow);
@@ -235,12 +235,12 @@ export function CardOverlay() {
       const now = under !== null && !under.matches(CLEAR);
       if (now === over) return;
       over = now;
-      void window.infinitary.cardOverlay.pointer(now);
+      void window.heygm.cardOverlay.pointer(now);
     };
     const out = () => {
       if (!over) return;
       over = false;
-      void window.infinitary.cardOverlay.pointer(false);
+      void window.heygm.cardOverlay.pointer(false);
     };
     window.addEventListener("mousemove", move);
     document.documentElement.addEventListener("mouseleave", out);

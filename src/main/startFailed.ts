@@ -18,7 +18,7 @@ import { type UserDataChoice, windowStaysHidden } from "./userDataDir";
  * A window that stays hidden (`windowStaysHidden`) shows no box, which would hold a test's run until
  * someone closed it. The box opens nothing of the data folder: Chromium runs on a throwaway profile
  * outside it, as the reset's held box does (./reset/held.ts), since this start may have stopped
- * before asking for the folder's lock while another Infinitary holds it.
+ * before asking for the folder's lock while another HeyGM holds it.
  *
  * Every step before readiness is done when this resolves, so the main module awaits it; the box
  * waits for readiness, which waits for the main module, so it goes on after.
@@ -41,7 +41,7 @@ export async function windowStartFailed(
       () => !app.isPackaged,
     );
     if (!hidden) {
-      profile = mkdtempSync(join(tmpdir(), "infinitary-start-failed-"));
+      profile = mkdtempSync(join(tmpdir(), "heygm-start-failed-"));
       app.setPath("userData", profile);
     }
   } catch (problem) {
@@ -62,7 +62,7 @@ async function showStartFailed(reason: string, profile: string): Promise<void> {
     app.focus({ steal: true });
     await dialog.showMessageBox({
       type: "error",
-      title: "Infinitary",
+      title: "HeyGM",
       message: m.resetCouldNotStartTitle(),
       detail: reason,
       buttons: [m.resetHeldQuit()],

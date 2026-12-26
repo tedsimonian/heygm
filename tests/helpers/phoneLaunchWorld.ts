@@ -223,8 +223,8 @@ const SALES_BODY = [
 ].join("");
 
 /** The running club's panel, the launch video's panels part. */
-const RUNS_PANEL = `import type { PanelProps } from "@infinitary/contracts";
-import { MicroLabel, Row } from "@infinitary/ui";
+const RUNS_PANEL = `import type { PanelProps } from "@heygm/contracts";
+import { MicroLabel, Row } from "@heygm/ui";
 
 const RUNS = [
   { title: "Easy · 4 mi", tone: "ok", trailing: "Mon 6 AM" },
@@ -489,8 +489,8 @@ export function phoneLaunchWorld(
           if (computers[name]) continue;
           const invitation = await core.dispatch("inf:devices:invite", [{ kind: "mac" }]);
           await ready();
-          // A real computer's run of Infinitary, joined by the link and kept running, so the home has it in reach.
-          const dataDir = scratchDir("infinitary-launch-computer-");
+          // A real computer's run of HeyGM, joined by the link and kept running, so the home has it in reach.
+          const dataDir = scratchDir("heygm-launch-computer-");
           const joined = await joinHome({
             text: invitation.link,
             platform: name === "Linux VPS" ? "linux" : "win32",
@@ -571,7 +571,7 @@ export function prepareLaunchHome(models: {
 }) {
   // The launch pictures' Linux VPS and Windows PC run on this Mac, so the home takes every computer that joins as
   // another one, as the launch video shows them; the core reads this once, as it starts.
-  process.env.INFINITARY_JOINS_FROM_ANOTHER_MAC = "1";
+  process.env.HEYGM_JOINS_FROM_ANOTHER_MAC = "1";
   return withLaunchModels(models);
 }
 

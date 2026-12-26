@@ -568,7 +568,7 @@ export class MacApprover {
   /**
    * One press on a shared card's Only this time: every row the press did not
    * read unticked, signed together under one confirmation here
-   * (`infinitary-secrets-decision/2`), with the rows read unticked named
+   * (`heygm-secrets-decision/2`), with the rows read unticked named
    * beside them so the home refuses those. The card's rows and tally, on
    * screen before the press, are what is signed; the confirmation names
    * the count. A box read as no answer it offers signs nothing. The pressed

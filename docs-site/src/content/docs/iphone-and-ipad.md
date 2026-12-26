@@ -1,11 +1,11 @@
 ---
 title: iPhone and iPad
-description: Get Infinitary for iPhone and iPad on the App Store, then join your computer to read cards and send messages.
+description: Get HeyGM for iPhone and iPad on the App Store, then join your computer to read cards and send messages.
 ---
 
 If your organization turns off remote access on the computer that holds your first mate, your iPhone or iPad shows it as out of reach. You can reconnect when the policy lifts without pairing again.
 
-Infinitary on iPhone and iPad shows the first mate on your computer.
+HeyGM on iPhone and iPad shows the first mate on your computer.
 Your first mate, its tasks and their work stay on your computer.
 The phone shows its cards, tasks and Activity, and sends your messages and answers there.
 
@@ -13,14 +13,14 @@ It needs iOS 18 or later.
 
 ## Getting it
 
-Get Infinitary for iPhone and iPad on the [App Store](https://apps.apple.com/app/infinitary/id6838484382).
+Get HeyGM for iPhone and iPad on the [App Store](https://apps.apple.com/app/heygm/id0000000000).
 
 ## Join your computer
 
 1. On your computer, open Settings → **Devices** and press **+ A phone**.
-   If no phone has joined yet, it first shows a code that opens the App Store: scan it with your phone's camera to get Infinitary.
+   If no phone has joined yet, it first shows a code that opens the App Store: scan it with your phone's camera to get HeyGM.
    Then press **I have the app**, and a code to scan appears, with its link beside it.
-2. Open Infinitary on your phone.
+2. Open HeyGM on your phone.
    It welcomes you with three ways in: **Scan the code**, **Paste its link** and **Join by its address**.
 3. Choose **Scan the code** and point your camera at the code on your computer.
 4. Check the computer's name, then press **Join** and that name.
@@ -43,7 +43,7 @@ Without a computer to join yet, tap **Look around a sample** under the three way
 It opens a made-up computer with a few cards, tasks and Activity, so you can answer a card and send a message.
 Everything stays on your phone, and a message gets one reply saying so.
 To go back, tap **Leave the sample** under the top bar, or in Settings on the sample's own row.
-The first screen also links **Get Infinitary for your computer**, since the phone app works with Infinitary on your computer.
+The first screen also links **Get HeyGM for your computer**, since the phone app works with HeyGM on your computer.
 
 ## More than one computer
 
@@ -73,7 +73,7 @@ While **Filter** focuses your phone on one project, a panel you set to show only
 
 ## Read a card with more room
 
-On an iPhone, held upright or on its side, while a card shows on **Home**, the card's pager sits at the bottom left, beside a shorter message box that reads **Ask first mate**; on iPad it does too while Infinitary's window is narrow.
+On an iPhone, held upright or on its side, while a card shows on **Home**, the card's pager sits at the bottom left, beside a shorter message box that reads **Ask first mate**; on iPad it does too while HeyGM's window is narrow.
 Tap the box to type: it takes the whole row, and your photos button and last messages come back.
 Scroll down through a long card, and the top bar, the pager, the message box and the buttons at the card's foot move out of the way, so the card fills the screen while the words you are reading stay where they are.
 Near the end of the card, its buttons and the message box slide back in with your scroll.
@@ -121,7 +121,7 @@ Each lane - Working, Checks, Review, Waiting on you, Waiting in line, Merging an
 
 Settings → Appearance → **Theme** on your iPhone or iPad is its own.
 Choose **Device**, **Dark**, **Light** or one of your computer's thirteen themes under their makers' names, such as **Dracula** or **Catppuccin Latte**.
-A pick recolors the whole app at once, cards included, and stays after Infinitary closes.
+A pick recolors the whole app at once, cards included, and stays after HeyGM closes.
 Your computer and your other devices keep their own theme.
 Themes you made with your first mate on your computer show under **Yours**, and change there when you change them on your computer.
 With several computers, **Yours** lists the themes from each of them, and the one you picked stays picked when you switch computers.
@@ -135,10 +135,10 @@ It starts with your computer's choice.
 
 ## Read a card on an open foldable iPhone
 
-With **Split at the fold** on under Settings → Appearance, Infinitary folds the side panel while you read a card, leaving more room for the card.
+With **Split at the fold** on under Settings → Appearance, HeyGM folds the side panel while you read a card, leaving more room for the card.
 Use **Show panels** next to Settings to bring back Tasks, Activity and your panels, or **Fold panels** to return to the card.
 Panels you show stay open as new cards arrive.
-If the panel would fold automatically while you type, Infinitary waits until the keyboard closes.
+If the panel would fold automatically while you type, HeyGM waits until the keyboard closes.
 When no card is open, the panel shows.
 Touch the card to tuck away the last reply, or tap the message box to see it again.
 **Maximize card**, in the card's corner, also hides the message box.
@@ -151,7 +151,7 @@ It also returns when the window widens enough.
 
 The message box sits at the foot of **Home**.
 Type, or use your keyboard's own dictation, and attach photos from your library.
-A message takes photos up to 25 MB together; from a computer with an older version of Infinitary, it takes four.
+A message takes photos up to 25 MB together; from a computer with an older version of HeyGM, it takes four.
 In a task's record, the box at the foot of its **Crewmate** tab takes photos too, and sends them even with nothing typed.
 Tap a photo waiting to be sent to see it full screen and go through the others there.
 **Remove from message**, or the cross on the photo's corner, takes a photo out.
@@ -162,10 +162,10 @@ Press the phone beside the empty message box to call your first mate and talk ou
 The sound travels through your computer, and **Mute** and **End call** stay in reach on every tab.
 Leaving the app, or showing another computer, ends the call.
 
-## Infinitary on your Home Screen
+## HeyGM on your Home Screen
 
-Add Infinitary's widget to see what waits on you without opening the app.
-Touch and hold an empty spot on your Home Screen, tap **Edit**, then **Add Widget**, and choose **Infinitary** in the small, medium or large size.
+Add HeyGM's widget to see what waits on you without opening the app.
+Touch and hold an empty spot on your Home Screen, tap **Edit**, then **Add Widget**, and choose **HeyGM** in the small, medium or large size.
 
 - The widget counts the tasks waiting on you and the tasks working on the computer your phone shows, across all its projects, and names the newest waiting cards and working tasks.
 - Tap a card to open it on **Home**, or a working task to open its record in **Tasks**.
@@ -173,21 +173,21 @@ Touch and hold an empty spot on your Home Screen, tap **Edit**, then **Add Widge
 - The large widget has the message box: tap it to open **Home** ready to type.
 - With no card waiting, the widget shows your first mate.
 
-The widget shows what Infinitary last saw, with the time it saw it, in your phone's own theme.
-It updates while Infinitary is open on your phone; while Infinitary is closed, it updates each time your computer sends a card's notification or clears one.
+The widget shows what HeyGM last saw, with the time it saw it, in your phone's own theme.
+It updates while HeyGM is open on your phone; while HeyGM is closed, it updates each time your computer sends a card's notification or clears one.
 Card and task names show while your phone is unlocked.
-When you leave or forget the computer shown, the widget clears and asks you to open Infinitary.
+When you leave or forget the computer shown, the widget clears and asks you to open HeyGM.
 
 ## Shortcuts and Siri
 
-Infinitary adds three actions to the Shortcuts app, which you can also run from Siri or Spotlight.
+HeyGM adds three actions to the Shortcuts app, which you can also run from Siri or Spotlight.
 
-- **Message your first mate** sends one message to the first mate on the computer your phone shows, without opening Infinitary.
+- **Message your first mate** sends one message to the first mate on the computer your phone shows, without opening HeyGM.
   It says it sent only once your computer has the message; if your computer stays out of reach for 15 seconds, it says nothing was sent and does not try again.
 - **Check what's waiting** says how many tasks wait on you and how many are working, names the waiting cards, and shows the medium widget.
-  If your computer is out of reach, it answers with what Infinitary last saw and when.
+  If your computer is out of reach, it answers with what HeyGM last saw and when.
   In a shortcut, it hands the counts and the waiting cards to the next action.
-- **Open a waiting card** opens Infinitary on the first waiting card, or on one you pick.
+- **Open a waiting card** opens HeyGM on the first waiting card, or on one you pick.
 
 When your phone is locked, each action asks for Face ID or your passcode first.
 No action answers a card or changes your work.
@@ -196,33 +196,33 @@ No action answers a card or changes your work.
 
 The phone's Settings has two sides, chosen at its top.
 **First mate** holds your computer's settings: its row, then **Projects**, **Intelligence**, **Runbooks**, **Usage**, **Automation** and **Integrations**, in your computer's own words.
-Your computer's page also says what this phone can do there, shows Infinitary on that computer and holds **Tailscale in this app**.
+Your computer's page also says what this phone can do there, shows HeyGM on that computer and holds **Tailscale in this app**.
 **This phone** (**This iPad** on an iPad) holds the device's own: **Notifications**, **Appearance**, **Secrets approvals** and **About**, with the app's version and our privacy policy.
 Once your phone has joined a computer, the phone's own words name that computer, as in "Studio Mac mini is out of reach", instead of saying "your computer".
 When your computer has an update ready, the phone can start it, after it asks you first.
-See [Update and remove Infinitary](/update-and-remove/#your-other-computers-and-your-phone).
+See [Update and remove HeyGM](/update-and-remove/#your-other-computers-and-your-phone).
 
 ## When your computer is out of reach
 
-The phone needs your computer awake, with Infinitary open.
-If it cannot reach it, it says "Your computer is out of reach. Check that Infinitary is open and both devices share a network."
+The phone needs your computer awake, with HeyGM open.
+If it cannot reach it, it says "Your computer is out of reach. Check that HeyGM is open and both devices share a network."
 
 If your computer now answers at another address, such as after your first mate moved, open the phone's Settings, tap your computer's name and use **Reach it at another address**: type the address and tap **Try it**.
 The phone keeps the address only if your computer answers there with its own key, then connects there.
 Before your first mate moves to another computer, your phone also checks that it can reach that computer, as your other devices do.
 
-With notifications on, your phone shows a notification for each new card, even while Infinitary is closed there.
-The notifications are end-to-end encrypted, so only your phone can read them: Infinitary Labs and Apple can tell one arrived, but never what it says.
+With notifications on, your phone shows a notification for each new card, even while HeyGM is closed there.
+The notifications are end-to-end encrypted, so only your phone can read them: HeyGM contributors and Apple can tell one arrived, but never what it says.
 Your phone follows only its own notification setting: **Notify me when my first mate needs me** in your computer's Settings covers your computers alone.
 While you are at a computer that shows your first mate, your phone stays quiet; the cards that came meanwhile reach it once you leave, after five minutes without the keyboard or mouse or as soon as the screen locks, and a card you already saw there never does.
 With more than one computer kept, each one sends its own, and the notification names the computer it came from; tapping it shows that computer and opens the card.
-Each computer keeps sending them while you show another one: your phone leaves it a sealed note through Infinitary's relay whenever its notification permission renews, which only that computer can read.
+Each computer keeps sending them while you show another one: your phone leaves it a sealed note through HeyGM's relay whenever its notification permission renews, which only that computer can read.
 
 ## Tailscale in this app
 
-If your iPhone or iPad already uses another VPN app, iOS lets only one VPN app run at a time. Open Settings in Infinitary, tap your computer's name and turn on **Tailscale in this app** (off by default) to join your Tailscale network directly inside Infinitary, with no Tailscale app installed and without taking iOS's VPN slot. If your first join by link fails before your computer answers and the link carries a Tailscale address while Tailscale is off, the join error offers **Turn on Tailscale in this app** so you can sign in and retry the link once Tailscale is running.
+If your iPhone or iPad already uses another VPN app, iOS lets only one VPN app run at a time. Open Settings in HeyGM, tap your computer's name and turn on **Tailscale in this app** (off by default) to join your Tailscale network directly inside HeyGM, with no Tailscale app installed and without taking iOS's VPN slot. If your first join by link fails before your computer answers and the link carries a Tailscale address while Tailscale is off, the join error offers **Turn on Tailscale in this app** so you can sign in and retry the link once Tailscale is running.
 
-Sign in on Tailscale's page in the in-app browser sheet; a free Tailscale account is needed, and Infinitary joins as `infinitary-` plus your device's name with Tailscale log upload turned off; Tailscale's coordination server still learns device names, addresses, and when devices are online. Infinitary tries your computer's direct saved addresses first and starts its Tailscale address 1.5 seconds later in the same round so whichever opens first wins, returning to direct first on the next reconnect. Shortcuts, multiple computers, and joining by link work through it; **Take over** stays direct. When connected this way, the reach line reads **Live over Tailscale**, and an expired key prompts **Sign in again**.
+Sign in on Tailscale's page in the in-app browser sheet; a free Tailscale account is needed, and HeyGM joins as `heygm-` plus your device's name with Tailscale log upload turned off; Tailscale's coordination server still learns device names, addresses, and when devices are online. HeyGM tries your computer's direct saved addresses first and starts its Tailscale address 1.5 seconds later in the same round so whichever opens first wins, returning to direct first on the next reconnect. Shortcuts, multiple computers, and joining by link work through it; **Take over** stays direct. When connected this way, the reach line reads **Live over Tailscale**, and an expired key prompts **Sign in again**.
 
 ## Leave or remove
 

@@ -88,16 +88,16 @@ type PhoneRunbooks = {
 
 test("the phone's Settings pages say what the computer holds, in the computer's words", async () => {
   vi.stubEnv("PI_OFFLINE", "1");
-  for (const name of ["INFINITARY_CONNECTION_LOOPBACK_PORT", "INFINITARY_DNS_SD"])
+  for (const name of ["HEYGM_CONNECTION_LOOPBACK_PORT", "HEYGM_DNS_SD"])
     vi.stubEnv(name, process.env[name]);
-  const home = await startPhoneHome(scratchDir("infinitary-phone-settings-"), undefined, {
+  const home = await startPhoneHome(scratchDir("heygm-phone-settings-"), undefined, {
     settings: true,
   });
   try {
     const context = vm.createContext({});
     vm.runInContext(
       readFileSync(
-        join(import.meta.dirname, "../ios/Infinitary/InfinitaryApp/SettingsWords.generated.js"),
+        join(import.meta.dirname, "../ios/HeyGM/HeyGMApp/SettingsWords.generated.js"),
         "utf8",
       ),
       context,
@@ -185,7 +185,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
     expect(team?.meters).toMatchObject([{ text: "57%", stale: true }]);
     // INF-10022: a pay-per-use account with no allowance reader says its month, its replies with no price counted.
     expect(metered?.state?.text).toBe(
-      "API key set · Infinitary doesn't read the allowance for this provider. About $0.0036 this month, estimated · 1 reply had no price",
+      "API key set · HeyGM doesn't read the allowance for this provider. About $0.0036 this month, estimated · 1 reply had no price",
     );
 
     // Automation: each rule's state and the one thing the phone may do to it.
@@ -296,7 +296,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
       from: `From Website at ${waiting?.commit?.slice(0, 7)}`,
       notes: [
         `Its folder changed at ${commit.slice(0, 7)} in a change you did not merge. The version you added serves until you apply this change.`,
-        ".infinitary/runbooks/release/crew.md changed",
+        ".heygm/runbooks/release/crew.md changed",
         // Apply on the phone serves this text, so the phone shows it, as the desktop does.
         "Before\nTag each release from main.\n",
         "After\nTag each release from main after its checks pass.\n",

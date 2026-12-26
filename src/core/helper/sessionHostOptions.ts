@@ -29,7 +29,7 @@ export type SessionHostOptions = {
    * lists the home's catalog alone.
    */
   secretRunsDir?: string;
-  /** Infinitary's own command folders here, which a protected run may never name (`task-command`). */
+  /** HeyGM's own command folders here, which a protected run may never name (`task-command`). */
   commandFolders?: string[];
   /** Asks the home one work request; asked again after every drop until it answers. */
   ask: (channel: WorkInvokeChannel, args: unknown, signal?: AbortSignal) => Promise<unknown>;
@@ -124,11 +124,11 @@ export type SessionHostOptions = {
   /**
    * This computer's task channel and its task browsers (docs/task-browser.md,
    * "On another computer"): a conversation whose task the home says has a
-   * browser is given it, through `infinitary-browser-axi` in its shell, and
+   * browser is given it, through `heygm-browser-axi` in its shell, and
    * one the home says reaches its integrations is given
-   * `infinitary-integrations-axi`, each call asked of the home
+   * `heygm-integrations-axi`, each call asked of the home
    * (docs/integrations.md, "On a computer that runs work"), and one the
-   * home says lists its secrets is given `infinitary-secrets-axi` with the
+   * home says lists its secrets is given `heygm-secrets-axi` with the
    * catalog alone, each list asked of the home (docs/secrets.md); all go
    * when the conversation closes for good. Absent, this computer keeps no
    * browsers, and its roster says so.

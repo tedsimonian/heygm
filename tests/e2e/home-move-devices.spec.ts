@@ -18,7 +18,7 @@ import { pressKey } from "./windowKeys";
  * The MacBook Pro the first mate moves from. Every computer that joins it
  * stands in for another Mac, so Mac mini reads as a computer of its own.
  */
-const MACBOOK = { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" };
+const MACBOOK = { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" };
 
 const apps: LaunchedApp[] = [];
 const runs: HelperRun[] = [];
@@ -55,16 +55,14 @@ function appVersion(): string {
  */
 test("your devices check the computer the first mate moves to: the Ready list names who reached it, warns of one that could not, and Move now still goes", async () => {
   test.setTimeout(300_000);
-  const proDir = scratchDir("infinitary-home-move-devices-pro-");
+  const proDir = scratchDir("heygm-home-move-devices-pro-");
   const pro = await launchApp({ userDataDir: proDir, env: MACBOOK });
   apps.push(pro);
 
   const workComputer = async (name: string) => {
-    const root = scratchDir("infinitary-home-move-devices-work-");
+    const root = scratchDir("heygm-home-move-devices-work-");
     const dataDir = join(root, "work");
-    const invite = await pro.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "work" }),
-    );
+    const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
     const joined = await joinHome({
       text: invite.link,
       dataDir,
@@ -94,8 +92,8 @@ test("your devices check the computer the first mate moves to: the Ready list na
       miniHome = launchApp({
         userDataDir: dirname(mini.dataDir),
         env: {
-          INFINITARY_DEVICE_NAME: "Mac mini",
-          INFINITARY_CONNECTION_LOOPBACK_PORT: String(miniPort),
+          HEYGM_DEVICE_NAME: "Mac mini",
+          HEYGM_CONNECTION_LOOPBACK_PORT: String(miniPort),
         },
       });
       void miniHome.then((app) => apps.push(app));
@@ -123,17 +121,15 @@ test("your devices check the computer the first mate moves to: the Ready list na
 
   await workComputer("Old laptop");
 
-  const viewInvite = await pro.page.evaluate(() =>
-    window.infinitary.devices.invite({ kind: "mac" }),
-  );
+  const viewInvite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
   const air = await launchApp({
-    userDataDir: scratchDir("infinitary-home-move-devices-air-"),
-    env: { INFINITARY_DEVICE_NAME: "MacBook Air" },
+    userDataDir: scratchDir("heygm-home-move-devices-air-"),
+    env: { HEYGM_DEVICE_NAME: "MacBook Air" },
   });
   apps.push(air);
   // Joining starts the window over, so its answer may never return to this page.
   await air.page.evaluate((link) => {
-    void window.infinitary.devices.join(link);
+    void window.heygm.devices.join(link);
   }, viewInvite.link);
   await expect(air.page.locator("[data-remote-control]")).toHaveAttribute(
     "data-remote-control",
@@ -156,7 +152,7 @@ test("your devices check the computer the first mate moves to: the Ready list na
     await expect(moveNow).toBeEnabled({ timeout: 60_000 });
     await pro.page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await regionShot(ready, test.info().outputPath("home-move-devices-ready.png"));
-    if (test.info().repeatEachIndex === 0 && process.env.INFINITARY_TASK_EVIDENCE_DIR)
+    if (test.info().repeatEachIndex === 0 && process.env.HEYGM_TASK_EVIDENCE_DIR)
       await heroShot(pro.app, pro.page, { region: ready, name: "move-devices-check-new-computer" });
     await expect(ready.locator('[data-gap="devices-reached"]')).toHaveText(
       m.devicesMoveReachDevices({ computer: "Mac mini", devices: "MacBook Air" }),

@@ -68,7 +68,7 @@ export const CAPTAIN = captainLine(`Keep the harbour site on ${HERE.this}.`);
 /** A project's move back to the first mate's computer, which says it and here as places (INF-3676). */
 export const RUNS_HERE = runsOnSaid("harbour-site", null, true);
 
-/** A computer on an older Infinitary, whose update card the first mate's computer writes itself. */
+/** A computer on an older HeyGM, whose update card the first mate's computer writes itself. */
 const OLDER: DeviceUpdateNudgeFacts = {
   deviceId: "old-studio",
   name: "Mac Studio",
@@ -235,7 +235,7 @@ function ownRunsOn(): TaskDetail["runsOn"] {
  * computer that runs work by its name, and the first mate's computer as
  * this computer.
  */
-const MISSING_REF = `Mac Studio cannot get INF-10918's work: its starting ref refs/infinitary/kept/525d77ca is missing on ${HERE.this}.`;
+const MISSING_REF = `Mac Studio cannot get INF-10918's work: its starting ref refs/heygm/kept/525d77ca is missing on ${HERE.this}.`;
 function ownStartNotice(): TaskDetail["startNotice"] {
   const db = openInMemoryDatabase();
   const tasks = new TaskService({ db, strict: true });

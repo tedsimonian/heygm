@@ -105,7 +105,7 @@ async function movedOnto(): Promise<{ home: string; deviceId: string; worktree: 
 function start(home: string): Promise<LaunchedApp> {
   return launchSecrets({
     userDataDir: home,
-    env: { ...MACBOOK, INFINITARY_SSH: "/usr/bin/false" },
+    env: { ...MACBOOK, HEYGM_SSH: "/usr/bin/false" },
   });
 }
 
@@ -126,7 +126,7 @@ test("the work service beside the first mate joins it at its start", async () =>
     );
     // One computer: the service's device is gone, its task runs here, and its subscription is the first mate's.
     expect(
-      (await app.page.evaluate(() => window.infinitary.devices.list())).map((device) => device.id),
+      (await app.page.evaluate(() => window.heygm.devices.list())).map((device) => device.id),
     ).not.toContain(deviceId);
     const placed = await app.app.evaluate(
       async (_, id) =>
@@ -138,9 +138,7 @@ test("the work service beside the first mate joins it at its start", async () =>
     );
     expect(placed).toEqual({ deviceId: null, worktreeDir: worktree });
     expect(
-      (await app.page.evaluate(() => window.infinitary.accounts.list())).map(
-        (account) => account.id,
-      ),
+      (await app.page.evaluate(() => window.heygm.accounts.list())).map((account) => account.id),
     ).toContain(CODEX_ACCOUNT);
     await openDevices(app.page);
     const map = app.page.locator("[data-device-topology]");
@@ -171,7 +169,7 @@ test("a service whose work could not join says so on its row", async () => {
     // As an installed build, which reports the app's version rather than Electron's.
     app = await launchApp({
       userDataDir: home,
-      env: { ...MACBOOK, INFINITARY_SSH: "/usr/bin/false" },
+      env: { ...MACBOOK, HEYGM_SSH: "/usr/bin/false" },
       packaged: true,
       version: appVersion(),
     });
@@ -203,13 +201,13 @@ test("a join held part way keeps the record shut and says why, in its window and
   try {
     app = await launchApp({
       userDataDir: home,
-      env: { ...MACBOOK, INFINITARY_SSH: "/usr/bin/false" },
+      env: { ...MACBOOK, HEYGM_SSH: "/usr/bin/false" },
       shell: false,
     });
     await expect(app.page.getByRole("heading", { name: refusal.title })).toBeVisible();
     await expect(app.page.getByRole("main")).toContainText(refusal.message);
     await expect(app.page.getByRole("main")).toContainText(refusal.next);
-    expect(await app.page.evaluate(() => typeof window.infinitary)).toBe("undefined");
+    expect(await app.page.evaluate(() => typeof window.heygm)).toBe("undefined");
     await app.page.screenshot({ path: test.info().outputPath("join-held.png") });
     await app.close();
     app = undefined;

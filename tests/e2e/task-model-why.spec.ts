@@ -245,16 +245,16 @@ async function readWhy(why: Locator) {
 
 test("the task record explains why its crewmate got its model, and the hover summary does not", async () => {
   test.setTimeout(240_000);
-  const userDataDir = scratchDir("infinitary-model-why-");
-  const fixtureDir = scratchDir("infinitary-model-why-quota-");
+  const userDataDir = scratchDir("heygm-model-why-");
+  const fixtureDir = scratchDir("heygm-model-why-quota-");
   seedAccounts(userDataDir, fixtureDir, Date.now());
   const taskId = startCrewTask(userDataDir);
   const options = {
     withMockProvider: true,
     userDataDir,
     env: {
-      INFINITARY_QUOTA_FIXTURE_DIR: fixtureDir,
-      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-model-why-claude-")),
+      HEYGM_QUOTA_FIXTURE_DIR: fixtureDir,
+      HEYGM_CLAUDE_CLI: writeMockClaudeClient(scratchDir("heygm-model-why-claude-")),
     },
   };
   let launched = await launchSignedInClaude(CLAUDE_ACCOUNT, {
@@ -262,16 +262,14 @@ test("the task record explains why its crewmate got its model, and the hover sum
   });
   const homeDir = launched.homeDir;
   // Where a picture-taking run keeps its pictures; a gate run takes none.
-  const evidence = process.env.INFINITARY_MODEL_WHY_EVIDENCE;
+  const evidence = process.env.HEYGM_MODEL_WHY_EVIDENCE;
   try {
     // INF-2384: this is a connected-account journey. Prove its prerequisite
     // through the app's own reads, before diagnosing a missing display name.
     const claude = await launched.page.evaluate(
       async ({ accountId, modelId }) => {
-        const account = (await window.infinitary.accounts.list()).find(
-          (each) => each.id === accountId,
-        );
-        const slots = await window.infinitary.models.slots();
+        const account = (await window.heygm.accounts.list()).find((each) => each.id === accountId);
+        const slots = await window.heygm.models.slots();
         return {
           connected: account?.connected,
           models: [...slots.models, ...slots.byName].filter((model) => model.id === modelId),
@@ -284,7 +282,7 @@ test("the task record explains why its crewmate got its model, and the hover sum
       contentType: "application/json",
     });
     expect(claude.connected).toBe(true);
-    const detail = await launched.page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+    const detail = await launched.page.evaluate((id) => window.heygm.tasks.detail(id), taskId);
     expect(detail.modelChoice).toMatchObject({
       decidedBy: "band",
       candidates: [
@@ -335,7 +333,7 @@ test("the task record explains why its crewmate got its model, and the hover sum
     // The model's reason lives only there: the footnote no longer says it.
     await expect(taskFact(recordCard(launched.page), "reason")).toHaveCount(0);
 
-    await launched.page.evaluate(() => window.infinitary.quota.refresh());
+    await launched.page.evaluate(() => window.heygm.quota.refresh());
     const refreshed = await readWhy(why);
     expect(refreshed).toEqual(shown);
     await launched.close();

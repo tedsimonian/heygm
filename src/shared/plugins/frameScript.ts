@@ -38,7 +38,7 @@ import { READ_VALUE_DECODER } from "./readTransfer";
  *
  * Inside the frame it exposes exactly `window.inf` and nothing more - the
  * same bridge also as `window.fm`, Firstmate 3000's name for it, which a
- * card or panel written before the Infinitary rename calls:
+ * card or panel written before the HeyGM rename calls:
  *
  * - `inf.subscribe(read, args, onValue, onError?)` - a read-catalog
  *   subscription. The host executes the read, pushes the first value and
@@ -260,7 +260,7 @@ export const FRAME_BRIDGE_SCRIPT = `${CLASSIC_WEBRTC_GUARD}(function () {
   var listen = EventTarget.prototype.addEventListener;
   // A hook in another spelling of the app's code names - Firstmate 3000's
   // data-fm-action, fm-mono - reads as this build's own too, so a card
-  // written before the Infinitary rename works here (src/shared/codeNames.ts). Every
+  // written before the HeyGM rename works here (src/shared/codeNames.ts). Every
   // element is read as it arrives and again as such an attribute changes; the
   // author's own attributes and classes stay as written.
   var OWN = ${JSON.stringify(OWN_SPELLING)};
@@ -762,7 +762,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
   };
   Object.freeze(fm);
   // The same bridge under every spelling's name: window.inf, and window.fm
-  // for a body written before the Infinitary rename.
+  // for a body written before the HeyGM rename.
   ${SPELLINGS.map((spelling) => `window.${spelling} = fm;`).join(" ")}
   ${SPELLINGS.map(
     (spelling) =>

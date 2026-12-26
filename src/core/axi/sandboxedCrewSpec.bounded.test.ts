@@ -10,7 +10,7 @@ import { crewCommandTool, heldCommandTool, sandboxedCrewSpec } from "./crewComma
 
 // Formal verification (bounded check), intent: INF-15680's goal - a crewmate on the command tool
 // over the tools it holds (no task channel), under a Claude Code policy whose sandbox lets no
-// command out, is refused infinitary-task-axi program, as the channel's command tool refuses it;
+// command out, is refused heygm-task-axi program, as the channel's command tool refuses it;
 // its follow-up names the typed start_program a crewmate on tools holds there as the same gap
 // (docs/programs.md, "The runner": a program's script runs outside the sandbox).
 // Rule: under such a policy a Claude crewmate starts or changes no program through any tool it
@@ -66,12 +66,12 @@ function served(spec: { tools: readonly BoundTool[] }, name: string): BoundTool 
 }
 
 const PROGRAM_REFUSED =
-  "A Claude Code policy on this computer requires every command to run in its sandbox, and Infinitary runs a program's script outside it, so infinitary-task-axi program takes nothing here: do its parts in turn yourself.";
+  "A Claude Code policy on this computer requires every command to run in its sandbox, and HeyGM runs a program's script outside it, so heygm-task-axi program takes nothing here: do its parts in turn yourself.";
 
 describe("a Claude crewmate with no task channel under a sandbox policy", () => {
   it("is refused a program through its command tool in the channel's tool's words, and nothing starts", async () => {
     const calls: Call[] = [];
-    const line = `infinitary-task-axi program --title 'Two parts' --script 'await Promise.all([task({goal:"a"}), task({goal:"b"})])'`;
+    const line = `heygm-task-axi program --title 'Two parts' --script 'await Promise.all([task({goal:"a"}), task({goal:"b"})])'`;
     const unsandboxed = channelLess(calls);
     expect(await answered(served(unsandboxed, "app_command"), { command: line })).toMatchObject({
       ok: true,
@@ -108,25 +108,25 @@ describe("a Claude crewmate with no task channel under a sandbox policy", () => 
     };
     const kinds: Kind[] = [
       {
-        line: "infinitary-task-axi progress --text ok",
+        line: "heygm-task-axi progress --text ok",
         runs: { call: { tool: "note_progress", params: { text: "ok" } }, fails: false },
       },
       {
-        line: "infinitary-card-axi reply --card-id c1 --text fails",
+        line: "heygm-card-axi reply --card-id c1 --text fails",
         runs: { call: { tool: "reply", params: { card_id: "c1", text: "fails" } }, fails: true },
       },
-      { line: "infinitary-task-axi --help", runs: { fails: false } },
+      { line: "heygm-task-axi --help", runs: { fails: false } },
       {
-        line: `infinitary-task-axi program --title 'Two parts' --script 'await task({goal:"a"})'`,
+        line: `heygm-task-axi program --title 'Two parts' --script 'await task({goal:"a"})'`,
         program: true,
       },
       { line: "fm-task-axi program --program INF-7 --stop true", program: true },
-      { line: "infinitary-task-axi program --help", program: true },
+      { line: "heygm-task-axi program --help", program: true },
       { line: "git status" },
-      { line: "infinitary-task-axi progress --text ok > progress.txt" },
+      { line: "heygm-task-axi progress --text ok > progress.txt" },
       // The channel's tool refuses a stop under the policy too, but this seat holds no stops
       // command, so a stop fails here as it does without the policy and the line goes on.
-      { line: "infinitary-stops-axi add --label 'Stop it' true", runs: { fails: true } },
+      { line: "heygm-stops-axi add --label 'Stop it' true", runs: { fails: true } },
     ];
     const joins = ["; ", " && "] as const;
     let cases = 0;
@@ -208,7 +208,7 @@ describe("a Claude crewmate's typed tools under a sandbox policy", () => {
       for (const params of programCalls) {
         expect(await answered(served(spec, "start_program"), params)).toEqual({
           ok: false,
-          text: "A Claude Code policy on this computer requires every command to run in its sandbox, and Infinitary runs a program's script outside it, so start_program takes nothing here: do its parts in turn yourself.",
+          text: "A Claude Code policy on this computer requires every command to run in its sandbox, and HeyGM runs a program's script outside it, so start_program takes nothing here: do its parts in turn yourself.",
         });
       }
       expect(calls).toEqual([]);

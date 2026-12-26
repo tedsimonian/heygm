@@ -55,7 +55,7 @@ const GITLAB = {
 } as const;
 
 function fixture(stand?: InsideJobModels, on: { gitlab?: boolean } = {}) {
-  const store = new IntegrationSettingsStore(scratchDir("infinitary-inside-job-"));
+  const store = new IntegrationSettingsStore(scratchDir("heygm-inside-job-"));
   const writes: string[] = [];
   const binding = githubIntegration(
     {

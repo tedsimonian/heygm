@@ -54,7 +54,7 @@ beforeEach(async () => {
       },
     },
   };
-  await import("../../ios/Infinitary/CardRuntime/cardHost");
+  await import("../../ios/HeyGM/CardRuntime/cardHost");
 });
 
 test("a body whose library cannot be read says so to the phone and draws nothing, then draws once it can", async () => {

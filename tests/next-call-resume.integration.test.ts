@@ -85,7 +85,7 @@ async function recordedSession(home: string, executable: string) {
   const store = new SessionRecordStore(crewmateSessionsDir(paths, "task-1"));
   const factory = createClaudeSessionFactory({
     configDir,
-    env: () => ({ PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: executable }),
+    env: () => ({ PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: executable }),
     clock: { now: () => Date.now(), register: () => () => {} },
     log: () => {},
     records: () => store,
@@ -105,10 +105,10 @@ async function recordedSession(home: string, executable: string) {
   const calls = [
     {
       id: "toolu_progress",
-      name: "mcp__infinitary__note_progress",
+      name: "mcp__heygm__note_progress",
       args: { text: "Reading the failed run" },
     },
-    { id: "toolu_read", name: "mcp__infinitary__github_read", args: { path: RUN } },
+    { id: "toolu_read", name: "mcp__heygm__github_read", args: { path: RUN } },
   ];
   api.answer((request, res) => {
     const call = calls[request.n - 1];
@@ -208,26 +208,26 @@ it("resumes each fork on its own arm's words", async () => {
   const asCommands = served(commandsAt);
   // INF-10453: the client follows each row's link back from the last, so the help read written
   // before the progress note's message reaches the model ahead of it, with the bridge's answer.
-  const help = await bridgeFor(commandsFork)("infinitary-task-axi --help");
+  const help = await bridgeFor(commandsFork)("heygm-task-axi --help");
   const blocks = asCommands.messages.flatMap((message) =>
     Array.isArray(message.content) ? (message.content as ServedBlock[]) : [],
   );
   const ran = (command: string) =>
     blocks.findIndex((block) => block.type === "tool_use" && block.input?.command === command);
-  const helpAt = ran("infinitary-task-axi --help");
+  const helpAt = ran("heygm-task-axi --help");
   expect(helpAt).toBeGreaterThanOrEqual(0);
-  expect(helpAt).toBeLessThan(ran("infinitary-task-axi progress --text 'Reading the failed run'"));
+  expect(helpAt).toBeLessThan(ran("heygm-task-axi progress --text 'Reading the failed run'"));
   const answered = blocks.find(
     (block) => block.type === "tool_result" && block.tool_use_id === blocks[helpAt]!.id,
   );
   expect(resultWords(answered)).toBe(help.trim());
-  expect(asCommands.system).not.toContain("mcp__infinitary__");
-  expect(asCommands.system).toContain("infinitary-forge-axi");
+  expect(asCommands.system).not.toContain("mcp__heygm__");
+  expect(asCommands.system).toContain("heygm-forge-axi");
   expect(asCommands.system).toContain(
     withAppToolWords("commands", () => crewmateBackendNote("claude")),
   );
-  expect(asCommands.tools).not.toContain("mcp__infinitary__note_progress");
-  expect(asCommands.tools).not.toContain("mcp__infinitary__github_read");
+  expect(asCommands.tools).not.toContain("mcp__heygm__note_progress");
+  expect(asCommands.tools).not.toContain("mcp__heygm__github_read");
   expect(asCommands.tools).toContain("Bash");
   // INF-10405: the fork runs in a worktree of its own, which its history names where the recorded
   // one stood, so the client tells the model of no move (INF-9707's forks were told theirs moved).
@@ -245,9 +245,9 @@ it("resumes each fork on its own arm's words", async () => {
   });
   expect(tools.ended).toBe("answered");
   const asTools = served(toolsAt);
-  expect(asTools.system).toContain("mcp__infinitary__");
-  expect(asTools.tools).toContain("mcp__infinitary__github_read");
-  expect(asTools.tools).toContain("mcp__infinitary__note_progress");
+  expect(asTools.system).toContain("mcp__heygm__");
+  expect(asTools.tools).toContain("mcp__heygm__github_read");
+  expect(asTools.tools).toContain("mcp__heygm__note_progress");
   expect(asTools.told).not.toContain("Environment update");
   expect(asTools.told).not.toContain(cwd);
 });

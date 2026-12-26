@@ -49,7 +49,7 @@ export async function readSecretsOffer(round = new ReadRound()): Promise<{
   sitesOnly: boolean;
   restartLock?: RestartLock;
 }> {
-  const shownHere = () => window.infinitary.secrets.shown();
+  const shownHere = () => window.heygm.secrets.shown();
   const { shown, crewOff, restartLock } = await round.ask("inf:secrets:shown", [], shownHere);
   if (shown)
     return {
@@ -59,7 +59,7 @@ export async function readSecretsOffer(round = new ReadRound()): Promise<{
       ...(restartLock ? { restartLock } : {}),
     };
   const sites = await Promise.resolve()
-    .then(() => round.ask("inf:browser:sign-ins", [], () => window.infinitary.browser.signIns()))
+    .then(() => round.ask("inf:browser:sign-ins", [], () => window.heygm.browser.signIns()))
     .catch(() => null);
   return { shown, crewOff: false, sitesOnly: sites?.available === true };
 }

@@ -18,7 +18,7 @@ import {
 
 /**
  * The phone's door (docs/devices.md, "A phone that joins by its address"):
- * how a phone signed in to this computer over SSH asks the open Infinitary
+ * how a phone signed in to this computer over SSH asks the open HeyGM
  * for a one-use phone link, by the fixed command in `src/shared/phoneLink.ts`.
  *
  * It is the task channel's pattern (docs/axi-commands.md, "The channel"):
@@ -38,7 +38,7 @@ import {
  * connection listens for it: the phone tries it the moment it has it, once
  * on each address, and calls the computer out of reach when refused.
  *
- * The same door, with the same key, answers this account's own `infinitary
+ * The same door, with the same key, answers this account's own `heygm
  * link` (docs/run.md, "A link by command") at `LINK_COMMAND_PATH`: a link for
  * another computer or for a phone, and when it expires, as JSON.
  */
@@ -184,7 +184,7 @@ export class PhoneDoor {
     }
   }
 
-  /** `infinitary link`'s answer: the link and when it expires, or why pairing made none. */
+  /** `heygm link`'s answer: the link and when it expires, or why pairing made none. */
   private async answerCommand(asked: string | null, response: ServerResponse): Promise<void> {
     const kind = linkCommandForSchema.safeParse(asked);
     if (!kind.success) {

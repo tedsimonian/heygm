@@ -65,7 +65,7 @@ function run(
   dir: string,
   argv: string[],
   demand = { processors: "4", memoryMiB: "4096" },
-  launcher = join(bin, "infinitary-load-axi"),
+  launcher = join(bin, "heygm-load-axi"),
 ): {
   child: ChildProcessWithoutNullStreams;
   output: () => string;
@@ -79,7 +79,7 @@ function run(
       cwd: dir,
       // Starting the app inside an unrelated wrapped program must not make a new task nested.
       env: hostEnv({
-        INFINITARY_LOAD_HOLD: "ca5b9ada-aff3-452b-a4ce-a7cd92324237",
+        HEYGM_LOAD_HOLD: "ca5b9ada-aff3-452b-a4ce-a7cd92324237",
         ...shell.env,
         LOAD_FIXTURE_VALUE: "original environment",
       }),
@@ -111,7 +111,7 @@ function run(
  */
 describe("the declared heavy-run line through its native command", () => {
   it("starts a lone group on a busy CPU, queues another, and keeps running through pressure", async () => {
-    const dir = scratchDir("infinitary-load-command-");
+    const dir = scratchDir("heygm-load-command-");
     // A still wall clock: these answers are compared whole, and a run's age is not their subject.
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
@@ -197,7 +197,7 @@ describe("the declared heavy-run line through its native command", () => {
   // INF-1978: a transient unreadable process table must not end a queued check.
   // Keep the real wrapper and its live identity; fault only the OS reader's null result.
   it("keeps a queued command waiting through an unreadable identity check, then starts it once", async () => {
-    const dir = scratchDir("infinitary-load-unreadable-");
+    const dir = scratchDir("heygm-load-unreadable-");
     let unavailable = false;
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
@@ -253,7 +253,7 @@ describe("the declared heavy-run line through its native command", () => {
   // A claim starts no command process since INF-8835, so a process that cannot
   // start or exits early no longer interrupts one; the deadline still can.
   it("keeps the same queued group after a claim deadline interruption and starts only on a fresh answer", async () => {
-    const dir = scratchDir("infinitary-load-claim-timeout-");
+    const dir = scratchDir("heygm-load-claim-timeout-");
     const delayed = deferred<void>();
     const entered = deferred<void>();
     const again = deferred<void>();
@@ -359,7 +359,7 @@ describe("the declared heavy-run line through its native command", () => {
   });
 
   it("holds a surviving group after its leader exits and restores that hold after app restart", async () => {
-    const dir = scratchDir("infinitary-load-descendant-");
+    const dir = scratchDir("heygm-load-descendant-");
     const stateFile = join(dir, "load.json");
     let port: number | undefined;
     let line = new LoadLine({ stateFile, now: stillClock });
@@ -440,7 +440,7 @@ describe("the declared heavy-run line through its native command", () => {
   });
 
   it("keeps unknown and stale readings and a memory warning closed, and removes a revoked waiting command", async () => {
-    const dir = scratchDir("infinitary-load-waiting-");
+    const dir = scratchDir("heygm-load-waiting-");
     let now = 0;
     const line = new LoadLine({ stateFile: join(dir, "load.json"), now: () => now });
     lines.push(line);
@@ -497,7 +497,7 @@ describe("the declared heavy-run line through its native command", () => {
   // run still waiting in the line it leaves, before its program starts, and a cancel
   // lets the task's runs in again.
   it("ends a moving task's waiting command with the words that it keeps its place and starts nothing", async () => {
-    const dir = scratchDir("infinitary-load-moving-");
+    const dir = scratchDir("heygm-load-moving-");
     const moving = new Set<string>();
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
@@ -540,7 +540,7 @@ describe("the declared heavy-run line through its native command", () => {
   // the move arrives, while its wrapper has not yet heard it may start. Its program
   // still never starts, and the refusal comes within the wrapper's claim cadence.
   it("refuses a moving task's run the moment room frees, before its program starts", async () => {
-    const dir = scratchDir("infinitary-load-moving-room-");
+    const dir = scratchDir("heygm-load-moving-room-");
     const marker = join(dir, "payload-started");
     const moving = new Set<string>();
     const small = { processors: "2", memoryMiB: "64" };
@@ -652,7 +652,7 @@ describe("the declared heavy-run line through its native command", () => {
   // run that fits the measured room starts during that run's first 5 minutes there,
   // and after them a fitting run waits until the first in line starts.
   it("lets a fitting run pass a blocked first in line only during its 5-minute window", async () => {
-    const dir = scratchDir("infinitary-load-passing-");
+    const dir = scratchDir("heygm-load-passing-");
     let now = 0;
     const line = new LoadLine({ stateFile: join(dir, "load.json"), now: () => now });
     lines.push(line);
@@ -754,7 +754,7 @@ describe("the declared heavy-run line through its native command", () => {
   // INF-10591, the captain's plan and passing answer: waiting runs start by their task's
   // priority, then join time; only runs of the first run's own priority pass it.
   it("starts a more urgent waiting run first, names its priority to its crewmate, and lets no less urgent run pass", async () => {
-    const dir = scratchDir("infinitary-load-priority-");
+    const dir = scratchDir("heygm-load-priority-");
     const priorities = new Map([
       ["C", 0],
       ["D", 3],
@@ -843,7 +843,7 @@ describe("the declared heavy-run line through its native command", () => {
   // INF-7916 part 1: the waiting wrapper says how long its run has waited, counted on
   // the line's own clock, again at each five minutes, without repeating the whole answer.
   it("tells a waiting crewmate how many minutes its run has waited, every five minutes", async () => {
-    const dir = scratchDir("infinitary-load-waited-");
+    const dir = scratchDir("heygm-load-waited-");
     const wall = { now: Date.parse("2026-11-30T05:59:00Z") };
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
@@ -922,10 +922,10 @@ describe("the declared heavy-run line through its native command", () => {
   // The captain's pick on the Dec 17 session audit, "Hold them only under 10 GiB, the pause
   // floor you chose", with one heavy run at a time on such a disk. A real sampler reads the
   // real volume of a real task folder, with the development stand-in for its free space
-  // (`INFINITARY_DISK_FREE_GIB`): the first run starts, and the wrapper tells the second's
+  // (`HEYGM_DISK_FREE_GIB`): the first run starts, and the wrapper tells the second's
   // crewmate it waits for disk space until a reading above the floor starts it.
   it("holds a second run while its task's disk reads under 10 GiB and starts it once the disk reads more", async () => {
-    const dir = scratchDir("infinitary-load-disk-");
+    const dir = scratchDir("heygm-load-disk-");
     const work = join(dir, "work");
     const task = join(dir, "task");
     for (const folder of [work, task, join(task, "temp"), join(task, "evidence")])
@@ -1014,7 +1014,7 @@ describe("the declared heavy-run line through its native command", () => {
   // empty computer, so its crewmate can ask less". On the recorded 10-processor reading an
   // empty computer gives one run 8 processors, so an ask of 6 is warned and one of 4 is not.
   it("prints a warning to a waiting run whose ask only a nearly empty computer gives", async () => {
-    const dir = scratchDir("infinitary-load-large-");
+    const dir = scratchDir("heygm-load-large-");
     const line = new LoadLine({ stateFile: join(dir, "load.json"), now: stillClock });
     lines.push(line);
     line.observe(reading, null);
@@ -1049,7 +1049,7 @@ describe("the declared heavy-run line through its native command", () => {
       expect(hold).toBeDefined();
       // The words are loadLineOrder.test.ts's; here the wrapper prints them to its crewmate.
       await expect.poll(b.errors).toMatch(/\nwarning: .*6 of the 8 processors.*\n/);
-      expect(b.errors()).toContain(`infinitary-load-axi cancel ${hold}`);
+      expect(b.errors()).toContain(`heygm-load-axi cancel ${hold}`);
       expect(c.errors()).not.toContain("warning");
       expect(a.errors()).toBe("");
       // The warning only informs: B still starts once A ends.
@@ -1067,7 +1067,7 @@ describe("the declared heavy-run line through its native command", () => {
   // INF-6381: a run asking more memory than the computer can ever give could never
   // start and held every run behind it; its wrapper now ends at once, naming the most.
   it("refuses at once a run too big for its computer, and the run behind it starts", async () => {
-    const dir = scratchDir("infinitary-load-too-big-");
+    const dir = scratchDir("heygm-load-too-big-");
     const line = new LoadLine({ stateFile: join(dir, "load.json"), now: stillClock });
     lines.push(line);
     line.observe(reading, null);
@@ -1109,7 +1109,7 @@ describe("the declared heavy-run line through its native command", () => {
   });
 
   it("refuses admission after a failed state write without hiding held runs or failing measured Use", async () => {
-    const dir = scratchDir("infinitary-load-store-");
+    const dir = scratchDir("heygm-load-store-");
     const stateFile = join(dir, "load.json");
     const line = new LoadLine({ stateFile });
     lines.push(line);
@@ -1170,7 +1170,7 @@ describe("the declared heavy-run line through its native command", () => {
   // INF-2228 approved plan: a lost receipt acknowledgment never re-enters
   // admission/launch. Real native children and event barriers own the ordering.
   it("retries only a saved receipt, starts once, and admits later work after a covering interval", async () => {
-    const dir = scratchDir("infinitary-load-receipt-");
+    const dir = scratchDir("heygm-load-receipt-");
     const stateFile = join(dir, "load.json");
     const saved = deferred<void>();
     const repeated = deferred<void>();
@@ -1304,7 +1304,7 @@ describe("the declared heavy-run line through its native command", () => {
   });
 
   it("ends receipt pursuit with a short-lived payload, without retaining its streams or reviving an ended group", async () => {
-    const dir = scratchDir("infinitary-load-short-receipt-");
+    const dir = scratchDir("heygm-load-short-receipt-");
     const entered = deferred<LoadReceipt>();
     const release = deferred<void>();
     const line = new LoadLine({ stateFile: join(dir, "load.json"), now: stillClock });
@@ -1362,7 +1362,7 @@ describe("the declared heavy-run line through its native command", () => {
   it.each(["SIGINT", "SIGTERM"] as const)(
     "preserves a payload's %s handling through the native supervisor",
     async (signal) => {
-      const dir = scratchDir("infinitary-load-signal-");
+      const dir = scratchDir("heygm-load-signal-");
       // The packaged layout has no source-tree fallback. This exercises the
       // compiled helper that a person receives, without packaging or signing.
       const packaged = join(dir, "resources");
@@ -1370,8 +1370,8 @@ describe("the declared heavy-run line through its native command", () => {
       cpSync(bin, packagedBin, { recursive: true });
       mkdirSync(join(packaged, "load-bin"));
       cpSync(
-        resolve(bin, "../../vendor/load-bin/infinitary-load-supervisor"),
-        join(packaged, "load-bin/infinitary-load-supervisor"),
+        resolve(bin, "../../vendor/load-bin/heygm-load-supervisor"),
+        join(packaged, "load-bin/heygm-load-supervisor"),
       );
       const verified = deferred<LoadReceipt>();
       const line = new LoadLine({ stateFile: join(dir, "load.json"), now: stillClock });
@@ -1400,7 +1400,7 @@ describe("the declared heavy-run line through its native command", () => {
         dir,
         [process.execPath, "-e", program],
         undefined,
-        join(packagedBin, "infinitary-load-axi"),
+        join(packagedBin, "heygm-load-axi"),
       );
       try {
         const identity = await verified.promise;
@@ -1421,7 +1421,7 @@ describe("the declared heavy-run line through its native command", () => {
   );
 
   it("reuses a nested hold, refuses a larger nested demand, and obeys only a recorded override", async () => {
-    const dir = scratchDir("infinitary-load-nested-");
+    const dir = scratchDir("heygm-load-nested-");
     const overrides = new Set<string>();
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
@@ -1435,7 +1435,7 @@ describe("the declared heavy-run line through its native command", () => {
       keysDir: join(dir, "keys"),
     });
     channels.push(channel);
-    const nested = join(bin, "infinitary-load-axi");
+    const nested = join(bin, "heygm-load-axi");
     const program = `const {spawnSync}=require('node:child_process');const run=n=>spawnSync(${JSON.stringify(nested)},['run','--processors',n,'--memory-mib','4096','--',process.execPath,'-e','console.log("nested admitted")'],{encoding:'utf8'});const same=run('4'),larger=run('5');console.log(JSON.stringify({same:{status:same.status,stdout:same.stdout},larger:{status:larger.status,stderr:larger.stderr}}));process.stdin.resume();process.stdin.on('data',()=>process.stdin.pause());`;
     const first = run(channel.grant("nested", { load: line.forTask("nested") }), dir, [
       process.execPath,
@@ -1453,7 +1453,7 @@ describe("the declared heavy-run line through its native command", () => {
       expect(result.larger.status).not.toBe(0);
       // INF-8949 fix 5: the refusal names both declarations and what the outer run must declare.
       expect(result.larger.stderr).toContain(
-        "The outer run declared less than this run needs: it declared 4 processors and 4096 MiB, and this run declares 5 processors and 4096 MiB. Declare at least 5 processors and 4096 MiB on the outer infinitary-load-axi run",
+        "The outer run declared less than this run needs: it declared 4 processors and 4096 MiB, and this run declares 5 processors and 4096 MiB. Declare at least 5 processors and 4096 MiB on the outer heygm-load-axi run",
       );
       expect(line.snapshot().runs.map((run) => [run.taskId, run.state])).toEqual([
         ["nested", "running"],
@@ -1478,7 +1478,7 @@ describe("the declared heavy-run line through its native command", () => {
    * local Mac journey launcher's setup was after its build.
    */
   it("keeps an outer hold through a reading older than its admission, so its nested run rides it", async () => {
-    const dir = scratchDir("infinitary-load-late-reading-");
+    const dir = scratchDir("heygm-load-late-reading-");
     const line = new LoadLine({ stateFile: join(dir, "load.json") });
     lines.push(line);
     const channel = await AxiChannel.open({
@@ -1491,7 +1491,7 @@ describe("the declared heavy-run line through its native command", () => {
     const began = performance.now();
     const before = await readProcesses();
     line.observe(reading, before, began);
-    const nested = join(bin, "infinitary-load-axi");
+    const nested = join(bin, "heygm-load-axi");
     const program = `const {spawnSync}=require('node:child_process');let seen='',asked=false;process.stdin.setEncoding('utf8');process.stdin.on('data',data=>{seen+=data;if(!asked&&seen.includes('go\\n')){asked=true;const r=spawnSync(${JSON.stringify(nested)},['run','--processors','2','--memory-mib','1024','--',process.execPath,'-e','console.log("nested admitted")'],{encoding:'utf8'});console.log(JSON.stringify({nested:{status:r.status,stdout:r.stdout,stderr:r.stderr}}))}if(seen.includes('finish'))process.stdin.pause()});`;
     const outer = run(
       channel.grant("late-reading", { load: line.forTask("late-reading") }),

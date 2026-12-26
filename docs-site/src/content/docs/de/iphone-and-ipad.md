@@ -1,11 +1,11 @@
 ---
 title: iPhone und iPad
-description: Hol dir Infinitary für iPhone und iPad im App Store und verbinde dich dann mit deinem Computer, um Karten zu lesen und Nachrichten zu senden.
+description: Hol dir HeyGM für iPhone und iPad im App Store und verbinde dich dann mit deinem Computer, um Karten zu lesen und Nachrichten zu senden.
 ---
 
 Wenn Ihre Organisation den Fernzugriff auf dem Computer Ihres Ersten Offiziers deaktiviert, zeigt Ihr iPhone oder iPad ihn als nicht erreichbar an. Nach Aufhebung der Richtlinie können Sie sich ohne erneute Kopplung verbinden.
 
-Infinitary auf iPhone und iPad zeigt den ersten Offizier auf deinem Computer.
+HeyGM auf iPhone und iPad zeigt den ersten Offizier auf deinem Computer.
 Dein erster Offizier, seine Aufgaben und deren Arbeit bleiben auf deinem Computer.
 Das Telefon zeigt seine Karten, Aufgaben und seine Aktivität und sendet deine Nachrichten und Antworten dorthin.
 
@@ -13,14 +13,14 @@ Es braucht iOS 18 oder neuer.
 
 ## So bekommst du es {#getting-it}
 
-Hol dir Infinitary für iPhone und iPad im [App Store](https://apps.apple.com/app/infinitary/id6838484382).
+Hol dir HeyGM für iPhone und iPad im [App Store](https://apps.apple.com/app/heygm/id0000000000).
 
 ## Mit deinem Computer verbinden {#join-your-computer}
 
 1. Öffne auf deinem Computer Einstellungen → **Geräte** und drück auf **+ Ein Telefon**.
-   Ist noch kein Telefon verbunden, zeigt er zuerst einen Code, der den App Store öffnet: Scanne ihn mit der Kamera deines Telefons, um Infinitary zu holen.
+   Ist noch kein Telefon verbunden, zeigt er zuerst einen Code, der den App Store öffnet: Scanne ihn mit der Kamera deines Telefons, um HeyGM zu holen.
    Drück dann auf **Ich habe die App**, und es erscheint ein Code zum Scannen, mit seinem Link daneben.
-2. Öffne Infinitary auf deinem Telefon.
+2. Öffne HeyGM auf deinem Telefon.
    Es begrüßt dich mit drei Wegen hinein: **Code scannen**, **Link einfügen** und **Über die Adresse verbinden**.
 3. Wähl **Code scannen** und richte deine Kamera auf den Code auf deinem Computer.
 4. Prüf den Namen des Computers und drück dann auf **Mit {Name} verbinden**, mit dem Namen deines Computers.
@@ -43,7 +43,7 @@ Wenn du noch keinen Computer zum Verbinden hast, tipp unter den drei Wegen auf *
 Es öffnet einen erfundenen Computer mit ein paar Karten, Aufgaben und Aktivität, damit du eine Karte beantworten und eine Nachricht senden kannst.
 Alles bleibt auf deinem Telefon, und eine Nachricht bekommt eine Antwort, die das sagt.
 Zurück geht es mit **Beispiel verlassen** unter der oberen Leiste oder in den Einstellungen in der eigenen Zeile des Beispiels.
-Der erste Bildschirm verlinkt außerdem **Infinitary für deinen Computer laden**, denn die App arbeitet mit Infinitary auf deinem Computer.
+Der erste Bildschirm verlinkt außerdem **HeyGM für deinen Computer laden**, denn die App arbeitet mit HeyGM auf deinem Computer.
 
 ## Mehr als ein Computer {#more-than-one-computer}
 
@@ -73,7 +73,7 @@ Solange **Filter** das Telefon auf ein Projekt konzentriert, verlässt ein Panel
 
 ## Eine Karte mit mehr Platz lesen {#read-a-card-with-more-room}
 
-Auf einem iPhone, aufrecht oder quer gehalten, steht, während **Übersicht** eine Karte zeigt, das Blättern der Karten unten links, neben einem kürzeren Nachrichtenfeld mit **Frag den ersten Offizier**; auf dem iPad ebenso, solange das Fenster von Infinitary schmal ist.
+Auf einem iPhone, aufrecht oder quer gehalten, steht, während **Übersicht** eine Karte zeigt, das Blättern der Karten unten links, neben einem kürzeren Nachrichtenfeld mit **Frag den ersten Offizier**; auf dem iPad ebenso, solange das Fenster von HeyGM schmal ist.
 Tipp auf das Feld, um zu schreiben: Es nimmt die ganze Zeile ein, und die Fototaste und deine letzten Nachrichten kommen zurück.
 Scrollst du in einer langen Karte nach unten, gehen die obere Leiste, das Blättern, das Nachrichtenfeld und die Tasten am Fuß der Karte aus dem Weg, und die Karte füllt den Bildschirm, während die Wörter, die du liest, an ihrer Stelle bleiben.
 Kurz vor dem Ende der Karte gleiten ihre Tasten und das Nachrichtenfeld mit deinem Scrollen wieder herein.
@@ -121,7 +121,7 @@ Jede Bahn - Arbeitet, Überprüfungen, Review, Wartet auf dich, Wartet in der Sc
 
 Einstellungen → Erscheinungsbild → **Darstellung** gilt nur für dein iPhone oder iPad.
 Wähle **Gerät**, **Dunkel**, **Hell** oder eines der dreizehn Designs deines Computers unter den Namen ihrer Macher, etwa **Dracula** oder **Catppuccin Latte**.
-Eine Wahl färbt sofort die ganze App um, Karten eingeschlossen, und bleibt auch, nachdem Infinitary geschlossen wurde.
+Eine Wahl färbt sofort die ganze App um, Karten eingeschlossen, und bleibt auch, nachdem HeyGM geschlossen wurde.
 Dein Computer und deine anderen Geräte behalten ihr eigenes Design.
 Designs, die du auf deinem Computer mit deinem ersten Offizier gemacht hast, stehen unter **Deine** und ändern sich dort, wenn du sie auf deinem Computer änderst.
 Mit mehreren Computern zeigt **Deine** die Designs von jedem davon, und das gewählte Design bleibt gewählt, wenn du zwischen den Computern wechselst.
@@ -135,10 +135,10 @@ Es beginnt mit der Wahl deines Computers.
 
 ## Eine Karte auf einem aufgeklappten faltbaren iPhone lesen {#read-a-card-on-an-open-foldable-iphone}
 
-Wenn unter Einstellungen → Erscheinungsbild **An der Falz teilen** eingeschaltet ist, klappt Infinitary die Seitenleiste mit den Panels ein, während du eine Karte liest, und lässt der Karte mehr Platz.
+Wenn unter Einstellungen → Erscheinungsbild **An der Falz teilen** eingeschaltet ist, klappt HeyGM die Seitenleiste mit den Panels ein, während du eine Karte liest, und lässt der Karte mehr Platz.
 Mit **Panels anzeigen** neben Einstellungen holst du Aufgaben, Aktivität und deine Panels zurück, mit **Panels einklappen** kehrst du zur Karte zurück.
 Panels, die du anzeigst, bleiben offen, wenn neue Karten eintreffen.
-Wenn die Leiste beim Tippen automatisch einklappen würde, wartet Infinitary, bis die Tastatur sich schließt.
+Wenn die Leiste beim Tippen automatisch einklappen würde, wartet HeyGM, bis die Tastatur sich schließt.
 Wenn keine Karte offen ist, wird die Leiste angezeigt.
 Berühre die Karte, um die letzte Antwort wegzustecken, oder tipp auf das Nachrichtenfeld, um sie wieder zu sehen.
 **Karte maximieren** in der Ecke der Karte blendet auch das Nachrichtenfeld aus.
@@ -151,7 +151,7 @@ Sie kehrt auch zurück, wenn das Fenster breit genug wird.
 
 Das Nachrichtenfeld sitzt am Fuß von **Übersicht**.
 Tipp, oder nutz das Diktieren deiner Tastatur, und hänge Fotos aus deiner Mediathek an.
-Eine Nachricht nimmt Fotos bis zu 25 MB zusammen; von einem Computer mit einer älteren Version von Infinitary nimmt sie vier.
+Eine Nachricht nimmt Fotos bis zu 25 MB zusammen; von einem Computer mit einer älteren Version von HeyGM nimmt sie vier.
 Im Protokoll einer Aufgabe nimmt auch das Feld am Fuß ihres Tabs **Crewmitglied** Fotos und sendet sie auch ohne Text.
 Tipp auf ein Foto, das aufs Senden wartet, um es im Vollbild zu sehen und dort durch die übrigen zu blättern.
 **Aus der Nachricht entfernen** oder das Kreuz an der Ecke des Fotos nimmt ein Foto heraus.
@@ -162,10 +162,10 @@ Drück auf das Telefonsymbol neben dem leeren Nachrichtenfeld, um deinen ersten 
 Der Ton läuft über deinen Computer, und **Stummschalten** und **Anruf beenden** bleiben auf jedem Tab erreichbar.
 Wenn du die App verlässt oder einen anderen Computer anzeigst, endet der Anruf.
 
-## Infinitary auf deinem Home-Bildschirm {#infinitary-on-your-home-screen}
+## HeyGM auf deinem Home-Bildschirm {#heygm-on-your-home-screen}
 
-Füge das Widget von Infinitary hinzu, um zu sehen, was auf dich wartet, ohne die App zu öffnen.
-Halte eine freie Stelle auf deinem Home-Bildschirm gedrückt, tippe auf **Bearbeiten** und dann auf **Widget hinzufügen**, und wähle **Infinitary** in der kleinen, mittleren oder großen Größe.
+Füge das Widget von HeyGM hinzu, um zu sehen, was auf dich wartet, ohne die App zu öffnen.
+Halte eine freie Stelle auf deinem Home-Bildschirm gedrückt, tippe auf **Bearbeiten** und dann auf **Widget hinzufügen**, und wähle **HeyGM** in der kleinen, mittleren oder großen Größe.
 
 - Das Widget zählt die Aufgaben, die auf dich warten, und die Aufgaben, die laufen, auf dem Computer, den dein Telefon zeigt, über alle seine Projekte, und nennt die neuesten wartenden Karten und laufenden Aufgaben.
 - Tippe auf eine Karte, um sie auf **Übersicht** zu öffnen, oder auf eine laufende Aufgabe, um ihren Verlauf in **Aufgaben** zu öffnen.
@@ -173,21 +173,21 @@ Halte eine freie Stelle auf deinem Home-Bildschirm gedrückt, tippe auf **Bearbe
 - Das große Widget hat das Nachrichtenfeld: Tippe darauf, um **Übersicht** bereit zum Schreiben zu öffnen.
 - Wartet keine Karte, zeigt das Widget deinen ersten Offizier.
 
-Das Widget zeigt, was Infinitary zuletzt gesehen hat, mit der Uhrzeit, im eigenen Design deines Telefons.
-Es wird aktualisiert, solange Infinitary auf deinem Telefon geöffnet ist; ist Infinitary geschlossen, wird es jedes Mal aktualisiert, wenn dein Computer die Mitteilung einer Karte sendet oder eine entfernt.
+Das Widget zeigt, was HeyGM zuletzt gesehen hat, mit der Uhrzeit, im eigenen Design deines Telefons.
+Es wird aktualisiert, solange HeyGM auf deinem Telefon geöffnet ist; ist HeyGM geschlossen, wird es jedes Mal aktualisiert, wenn dein Computer die Mitteilung einer Karte sendet oder eine entfernt.
 Namen von Karten und Aufgaben erscheinen, solange dein Telefon entsperrt ist.
-Wenn du den gezeigten Computer verlässt oder vergisst, leert sich das Widget und bittet dich, Infinitary zu öffnen.
+Wenn du den gezeigten Computer verlässt oder vergisst, leert sich das Widget und bittet dich, HeyGM zu öffnen.
 
 ## Kurzbefehle und Siri {#shortcuts-and-siri}
 
-Infinitary fügt der App Kurzbefehle drei Aktionen hinzu, die du auch über Siri oder Spotlight ausführen kannst.
+HeyGM fügt der App Kurzbefehle drei Aktionen hinzu, die du auch über Siri oder Spotlight ausführen kannst.
 
-- **Deinem ersten Offizier schreiben** sendet eine Nachricht an den ersten Offizier auf dem Computer, den dein Telefon zeigt, ohne Infinitary zu öffnen.
+- **Deinem ersten Offizier schreiben** sendet eine Nachricht an den ersten Offizier auf dem Computer, den dein Telefon zeigt, ohne HeyGM zu öffnen.
   Erst wenn dein Computer die Nachricht hat, meldet die Aktion, dass sie gesendet wurde; bleibt dein Computer 15 Sekunden außer Reichweite, meldet sie, dass nichts gesendet wurde, und versucht es nicht erneut.
 - **Nachsehen, was wartet** sagt, wie viele Aufgaben auf dich warten und wie viele laufen, nennt die wartenden Karten und zeigt das mittlere Widget.
-  Ist dein Computer außer Reichweite, antwortet die Aktion mit dem, was Infinitary zuletzt gesehen hat, und wann.
+  Ist dein Computer außer Reichweite, antwortet die Aktion mit dem, was HeyGM zuletzt gesehen hat, und wann.
   In einem Kurzbefehl gibt sie die Anzahlen und die wartenden Karten an die nächste Aktion weiter.
-- **Wartende Karte öffnen** öffnet Infinitary mit der ersten wartenden Karte oder einer, die du auswählst.
+- **Wartende Karte öffnen** öffnet HeyGM mit der ersten wartenden Karte oder einer, die du auswählst.
 
 Ist dein Telefon gesperrt, fragt jede Aktion zuerst nach Face ID oder deinem Code.
 Keine Aktion beantwortet eine Karte oder ändert deine Arbeit.
@@ -196,33 +196,33 @@ Keine Aktion beantwortet eine Karte oder ändert deine Arbeit.
 
 Die Einstellungen des Telefons haben zwei Seiten, oben gewählt.
 **Erster Offizier** enthält die Einstellungen deines Computers: seine Zeile, dann **Projekte**, **Intelligenz**, **Leitfäden**, **Nutzung**, **Automatisierung** und **Integrationen**, in den eigenen Worten deines Computers.
-Die Seite deines Computers sagt außerdem, was dieses Telefon dort tun kann, zeigt Infinitary auf diesem Computer und enthält **Tailscale in dieser App**.
+Die Seite deines Computers sagt außerdem, was dieses Telefon dort tun kann, zeigt HeyGM auf diesem Computer und enthält **Tailscale in dieser App**.
 **Dieses Telefon** (**Dieses iPad** auf einem iPad) enthält die Einstellungen des Geräts selbst: **Mitteilungen**, **Erscheinungsbild**, **Geheimnisfreigaben** und **Über**, mit der Version der App und unserer Datenschutzerklärung.
 Sobald dein Telefon einem Computer beigetreten ist, nennt das Telefon diesen Computer in seinen eigenen Worten beim Namen, etwa „Studio Mac mini ist nicht erreichbar“, statt „dein Computer“ zu sagen.
 Wenn auf deinem Computer ein Update bereitsteht, kann das Telefon es starten, nachdem es dich vorher gefragt hat.
-Siehe [Infinitary aktualisieren und entfernen](/de/update-and-remove/#your-other-computers-and-your-phone).
+Siehe [HeyGM aktualisieren und entfernen](/de/update-and-remove/#your-other-computers-and-your-phone).
 
 ## Wenn dein Computer außer Reichweite ist {#when-your-computer-is-out-of-reach}
 
-Das Telefon braucht deinen Computer wach und mit geöffnetem Infinitary.
-Wenn es ihn nicht erreicht, sagt es: „Dein Computer ist außer Reichweite. Prüfe, ob Infinitary geöffnet ist und beide Geräte im selben Netzwerk sind.“
+Das Telefon braucht deinen Computer wach und mit geöffnetem HeyGM.
+Wenn es ihn nicht erreicht, sagt es: „Dein Computer ist außer Reichweite. Prüfe, ob HeyGM geöffnet ist und beide Geräte im selben Netzwerk sind.“
 
 Wenn dein Computer jetzt unter einer anderen Adresse antwortet, etwa nachdem dein erster Offizier umgezogen ist, öffne die Einstellungen des Telefons, tipp auf den Namen deines Computers und nutze **unter einer anderen Adresse erreichen**: Gib die Adresse ein und tipp auf **Ausprobieren**.
 Das Telefon behält die Adresse nur, wenn dein Computer dort mit seinem eigenen Schlüssel antwortet, und verbindet sich dann dort.
 Bevor dein erster Offizier auf einen anderen Computer umzieht, prüft auch dein Telefon, ob es diesen Computer erreicht, wie deine anderen Geräte.
 
-Mit eingeschalteten Mitteilungen zeigt dein Telefon für jede neue Karte eine Mitteilung, auch wenn Infinitary dort geschlossen ist.
-Die Mitteilungen sind Ende-zu-Ende-verschlüsselt, daher kann nur dein Telefon sie lesen: Infinitary Labs und Apple sehen, dass eine Mitteilung ankam, aber nie, was darin steht.
+Mit eingeschalteten Mitteilungen zeigt dein Telefon für jede neue Karte eine Mitteilung, auch wenn HeyGM dort geschlossen ist.
+Die Mitteilungen sind Ende-zu-Ende-verschlüsselt, daher kann nur dein Telefon sie lesen: HeyGM contributors und Apple sehen, dass eine Mitteilung ankam, aber nie, was darin steht.
 Dein Telefon folgt nur seiner eigenen Mitteilungseinstellung: **Benachrichtigen, wenn mein erster Offizier mich braucht** in den Einstellungen deines Computers gilt nur für deine Computer.
 Während du an einem Computer bist, der deinen ersten Offizier zeigt, bleibt dein Telefon still; die Karten, die inzwischen kamen, erreichen es, sobald du gehst, nach fünf Minuten ohne Tastatur oder Maus oder sobald sich der Bildschirm sperrt, und eine Karte, die du dort schon gesehen hast, nie.
 Wenn du mehr als einen Computer behältst, sendet jeder seine eigenen, und die Mitteilung nennt den Computer, von dem sie kommt; tippst du darauf, zeigt das Telefon diesen Computer und öffnet die Karte.
-Jeder Computer sendet sie weiter, während du einen anderen anzeigst: Dein Telefon hinterlässt ihm über das Relay von Infinitary eine versiegelte Nachricht, sobald seine Mitteilungsberechtigung erneuert wird, und nur dieser Computer kann sie lesen.
+Jeder Computer sendet sie weiter, während du einen anderen anzeigst: Dein Telefon hinterlässt ihm über das Relay von HeyGM eine versiegelte Nachricht, sobald seine Mitteilungsberechtigung erneuert wird, und nur dieser Computer kann sie lesen.
 
 ## Tailscale in dieser App {#tailscale-in-this-app}
 
-Wenn dein iPhone oder iPad bereits eine andere VPN-App nutzt, erlaubt iOS immer nur eine aktive VPN-App gleichzeitig. Öffne die Einstellungen in Infinitary, tipp auf den Namen deines Computers und aktiviere **Tailscale in dieser App** (standardmäßig aus), um deinem Tailscale-Netzwerk direkt in Infinitary beizutreten — ohne installierte Tailscale-App und ohne den VPN-Platz von iOS zu belegen. Schlägt der erste Beitritt per Link fehl, bevor dein Computer antwortet, und enthält der Link eine Tailscale-Adresse, während Tailscale aus ist, bietet die Fehlermeldung **Tailscale in dieser App einschalten**, damit du dich anmelden und den Link erneut versuchen kannst, sobald Tailscale läuft.
+Wenn dein iPhone oder iPad bereits eine andere VPN-App nutzt, erlaubt iOS immer nur eine aktive VPN-App gleichzeitig. Öffne die Einstellungen in HeyGM, tipp auf den Namen deines Computers und aktiviere **Tailscale in dieser App** (standardmäßig aus), um deinem Tailscale-Netzwerk direkt in HeyGM beizutreten — ohne installierte Tailscale-App und ohne den VPN-Platz von iOS zu belegen. Schlägt der erste Beitritt per Link fehl, bevor dein Computer antwortet, und enthält der Link eine Tailscale-Adresse, während Tailscale aus ist, bietet die Fehlermeldung **Tailscale in dieser App einschalten**, damit du dich anmelden und den Link erneut versuchen kannst, sobald Tailscale läuft.
 
-Melde dich auf der Tailscale-Seite im In-App-Browser an; ein kostenloses Tailscale-Konto ist erforderlich, und Infinitary tritt als `infinitary-` plus Gerätename bei deaktiviertem Tailscale-Protokoll-Upload bei; der Koordinationsserver von Tailscale erfährt dennoch Gerätenamen, Adressen und Online-Zeiten. Infinitary versucht zuerst die gespeicherten Direktadressen deines Computers und startet die Tailscale-Adresse 1,5 Sekunden später in derselben Runde, sodass die erste offene Verbindung gewinnt, und kehrt beim nächsten Wiederverbinden wieder zu Direkt zuerst zurück. Kurzbefehle, mehrere Computer und der Beitritt per Link funktionieren darüber; **Übernehmen** bleibt direkt. Bei dieser Verbindung zeigt die Erreichbarkeitszeile **Live über Tailscale**, und ein abgelaufener Schlüssel zeigt **Erneut anmelden**.
+Melde dich auf der Tailscale-Seite im In-App-Browser an; ein kostenloses Tailscale-Konto ist erforderlich, und HeyGM tritt als `heygm-` plus Gerätename bei deaktiviertem Tailscale-Protokoll-Upload bei; der Koordinationsserver von Tailscale erfährt dennoch Gerätenamen, Adressen und Online-Zeiten. HeyGM versucht zuerst die gespeicherten Direktadressen deines Computers und startet die Tailscale-Adresse 1,5 Sekunden später in derselben Runde, sodass die erste offene Verbindung gewinnt, und kehrt beim nächsten Wiederverbinden wieder zu Direkt zuerst zurück. Kurzbefehle, mehrere Computer und der Beitritt per Link funktionieren darüber; **Übernehmen** bleibt direkt. Bei dieser Verbindung zeigt die Erreichbarkeitszeile **Live über Tailscale**, und ein abgelaufener Schlüssel zeigt **Erneut anmelden**.
 ## Verlassen oder entfernen {#leave-or-remove}
 
 Um deinen Computer nicht mehr anzuzeigen, öffne die Einstellungen des Telefons, tipp auf den Namen deines Computers und wähl **Verlassen** mit dem Namen deines Computers.

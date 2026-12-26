@@ -79,7 +79,7 @@ async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Prom
 
 test("a crewmate's and the first mate's markers find their tasks, carried on through replaced_by", async () => {
   test.setTimeout(240_000);
-  const userDataDir = scratchDir("infinitary-task-markers-");
+  const userDataDir = scratchDir("heygm-task-markers-");
   const { repoDir } = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   seedProject(db, { id: "repo-harbour", path: repoDir, name: "harbour", key: "HAR", runsOn: null });
@@ -189,7 +189,7 @@ test("a crewmate's and the first mate's markers find their tasks, carried on thr
 
 test("a crewmate's markers file and find through its shell commands, a one-row marker list kept as a list", async () => {
   test.setTimeout(240_000);
-  const userDataDir = scratchDir("infinitary-task-marker-commands-");
+  const userDataDir = scratchDir("heygm-task-marker-commands-");
   const { repoDir } = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   seedProject(db, { id: "repo-hatch", path: repoDir, name: "hatch", key: "HAT", runsOn: null });
@@ -200,7 +200,7 @@ test("a crewmate's markers file and find through its shell commands, a one-row m
   const launched = await launchApp({
     withMockProvider: true,
     userDataDir,
-    env: { INFINITARY_APP_TOOL_COMMANDS: "" },
+    env: { HEYGM_APP_TOOL_COMMANDS: "" },
     scenarios: [taskMarkerCommands(heard)],
   });
   try {

@@ -10,7 +10,7 @@ it("uses only shown cards in the wake and duplicate check for every pair of note
   const { supervisor, tasks, tools } = await firstmateSeat();
   const emit = tools.find((tool) => tool.name === "emit_card");
   if (!emit) throw new Error("No first-mate card tool");
-  const evidence = process.env.INFINITARY_HELD_CARD_EVIDENCE;
+  const evidence = process.env.HEYGM_HELD_CARD_EVIDENCE;
   const readings: { first: string; second: string; shown: string[]; receipt: string }[] = [];
   const places = ["waiting for close-out", "shown", "put aside"] as const;
   for (const first of places) {

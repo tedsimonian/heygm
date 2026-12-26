@@ -18,19 +18,19 @@ import { focusOn as focusControl, pressKey, pressWindowKey, runFromSearch } from
 /** A panel's files: a manifest asking for `reads`, and a page that shows which version draws. */
 function panelFiles(folder: string, version: string, reads: string[]): Record<string, string> {
   return {
-    [`.infinitary/panels/${folder}/manifest.json`]: JSON.stringify({
+    [`.heygm/panels/${folder}/manifest.json`]: JSON.stringify({
       title: "Deploys",
       placement: { x: "left", y: "top" },
       size: "content",
       reads,
     }),
-    [`.infinitary/panels/${folder}/panel.tsx`]: `export default function Panel() {\n  return <p data-fixture="deploys">Deploys ${version}</p>;\n}\n`,
+    [`.heygm/panels/${folder}/panel.tsx`]: `export default function Panel() {\n  return <p data-fixture="deploys">Deploys ${version}</p>;\n}\n`,
   };
 }
 
 /** A repository on `main` with the files given, which a later push changes as a teammate's would. */
 function repository(name: string, files: Record<string, string>) {
-  const dir = realpathSync(scratchDir(`infinitary-project-panels-${name}-`));
+  const dir = realpathSync(scratchDir(`heygm-project-panels-${name}-`));
   const git = (...args: string[]) =>
     execFileSync(
       "git",
@@ -67,7 +67,7 @@ async function focusProject(page: Page, key: string) {
 }
 
 // Intent: INF-14675's approved plan, part 2 (INF-14683), done-when 1 to 4: a panel in a repository's
-// own .infinitary/panels arrives off in Settings, Panels; turning it on shows the add card naming its
+// own .heygm/panels arrives off in Settings, Panels; turning it on shows the add card naming its
 // reads, and Add it draws it on a rail set to its project, with the project's name as its owner word;
 // a focus on another project takes it off its rail; a pushed change waits for Apply; one asking for
 // another read keeps the agreed version drawing while the status mark offers Allow, and Allow then
@@ -79,29 +79,28 @@ test("a project's own panel arrives off, draws only in its project, and asks bef
   test.setTimeout(420_000);
   const harbour = repository("harbour", {
     ...panelFiles("deploys", "v1", ["tasks.board"]),
-    ".infinitary/panels/relay/manifest.json": JSON.stringify({ title: "Relay" }),
-    ".infinitary/panels/relay/panel.tsx":
+    ".heygm/panels/relay/manifest.json": JSON.stringify({ title: "Relay" }),
+    ".heygm/panels/relay/panel.tsx":
       "export default function Panel() {\n  return <p>Relay</p>;\n}\n",
-    ".infinitary/panels/relay/server.ts": "export const actions = {};\n",
+    ".heygm/panels/relay/server.ts": "export const actions = {};\n",
   });
   const lighthouse = repository("lighthouse", {});
   const at = await launchApp({ withMockProvider: true });
   const { app, page } = at;
   try {
     const { repo } = await page.evaluate(
-      (path) => window.infinitary.repos.setup({ kind: "adopt", path, name: "harbour" }),
+      (path) => window.heygm.repos.setup({ kind: "adopt", path, name: "harbour" }),
       harbour.dir,
     );
     await page.evaluate(
-      (path) => window.infinitary.repos.setup({ kind: "adopt", path, name: "lighthouse" }),
+      (path) => window.heygm.repos.setup({ kind: "adopt", path, name: "lighthouse" }),
       lighthouse.dir,
     );
     const id = projectPanelItemId(repo.id, "deploys");
     const shown = projectPanelShownId(repo.id, "deploys");
     const view = () =>
       page.evaluate(
-        async (id) =>
-          (await window.infinitary.settings.getProjectPanels()).find((one) => one.id === id),
+        async (id) => (await window.heygm.settings.getProjectPanels()).find((one) => one.id === id),
         id,
       );
     // The project files' reader looks at each repository once a minute, so a folder just added
@@ -142,9 +141,7 @@ test("a project's own panel arrives off, draws only in its project, and asks bef
       const title = panelConsentTitle("Deploys", "harbour");
       await expect(shownCard(page, title)).toBeVisible();
       const rows = cardBody(page, title).locator("dl").first();
-      await expect(rows).toContainText(
-        `.infinitary/panels/deploys at ${harbour.head().slice(0, 12)}`,
-      );
+      await expect(rows).toContainText(`.heygm/panels/deploys at ${harbour.head().slice(0, 12)}`);
       await expect(rows.locator("dt", { hasText: m.cardConsentReads() })).toBeVisible();
       await expect(rows).toContainText("Your tasks");
       await expect(panel).toHaveCount(0);
@@ -155,20 +152,19 @@ test("a project's own panel arrives off, draws only in its project, and asks bef
         timeout: 30_000,
       });
       await expect(panel.locator("[data-side-panel-attribution]")).toHaveText("harbour");
-      const project = (await page.evaluate(() => window.infinitary.projects.list())).find((one) =>
+      const project = (await page.evaluate(() => window.heygm.projects.list())).find((one) =>
         one.repos?.some((each) => each.id === repo.id),
       );
       await expect
         .poll(
-          async () =>
-            (await page.evaluate(() => window.infinitary.settings.getLayout())).panelProjects,
+          async () => (await page.evaluate(() => window.heygm.settings.getLayout())).panelProjects,
         )
         .toMatchObject({ [shown]: [project?.id] });
       await windowShot(page, testInfo.outputPath("project-panels-on.png"));
     });
 
     await test.step("a focus on another project takes it off its rail, and its own brings it back", async () => {
-      const keys = await page.evaluate(() => window.infinitary.projects.list());
+      const keys = await page.evaluate(() => window.heygm.projects.list());
       const keyOf = (name: string) =>
         keys.find((one) => one.repos?.some((each) => each.name === name))?.key ?? "";
       await focusProject(page, keyOf("lighthouse"));
@@ -252,7 +248,7 @@ test("a project's own panel arrives off, draws only in its project, and asks bef
     });
 
     const evidence =
-      testInfo.repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+      testInfo.repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
     if (evidence) {
       await runFromSearch(app, page, "settings.panels");
       const group = page.locator("[data-panels-from-projects]");

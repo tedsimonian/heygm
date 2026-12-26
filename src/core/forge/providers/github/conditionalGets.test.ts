@@ -75,11 +75,11 @@ function standInGitHub(answers: Record<string, Answer>) {
   return { fetcher, state, sent };
 }
 
-const REPO = "/repos/kunchenguid/infinitary";
+const REPO = "/repos/kunchenguid/heygm";
 const SHA = "c342747a2d8f3e8b1c6e4f0a9b7d5e3c1a2b4d6f";
 const CHANGE = {
   number: 2151,
-  url: "https://github.com/kunchenguid/infinitary/pull/2151",
+  url: "https://github.com/kunchenguid/heygm/pull/2151",
   branch: "fm/task-7d851b8a",
   headSha: SHA,
 };
@@ -148,7 +148,7 @@ const DEFAULT_BRANCH_RUN = JSON.parse(
 
 function forgeOver(fetcher: typeof fetch, token = "gho_captain") {
   return new GitHubForge(
-    { kind: "github", host: "github.com", owner: "kunchenguid", name: "infinitary", dir: "/r" },
+    { kind: "github", host: "github.com", owner: "kunchenguid", name: "heygm", dir: "/r" },
     { token: async () => token, apiBaseUrl: "https://api.github.com", fetch: fetcher },
   );
 }

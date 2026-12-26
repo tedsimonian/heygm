@@ -41,7 +41,7 @@ export function answerTool<N extends ScriptedCall["name"]>(
   beginAnthropicStream(res, 42, request.n);
   writeAnthropicToolUse(res, 0, {
     id: `toolu_${request.n}`,
-    name: `mcp__infinitary__${name}`,
+    name: `mcp__heygm__${name}`,
     args,
   });
   finishAnthropicStream(res, "tool_use", 7);
@@ -171,7 +171,7 @@ type Settings = NonNullable<Parameters<ResolveClaudeSettings>[0]["serverManagedS
  * reach it.
  */
 export function claudePolicyClient(policy: Settings): string {
-  const path = join(scratchDir("infinitary-claude-policy-client-"), "claude");
+  const path = join(scratchDir("heygm-claude-policy-client-"), "claude");
   writeFileSync(
     path,
     `#!/bin/sh\nexec '${sdkBundledClaudeClient()}' --managed-settings '${JSON.stringify(policy)}' "$@"\n`,
@@ -196,7 +196,7 @@ export function claudePolicyClient(policy: Settings): string {
  * first fetch does.
  */
 export function claudeOrganizationClient(saves?: Settings): string {
-  const path = join(scratchDir("infinitary-claude-organization-client-"), "claude");
+  const path = join(scratchDir("heygm-claude-organization-client-"), "claude");
   writeFileSync(
     path,
     [
@@ -226,7 +226,7 @@ export function claudeOrganizationClient(saves?: Settings): string {
  */
 export function claudeSeatBox(api: StubApi, client?: string, policy?: Settings): ClaudeSeatBox {
   if (policy && !client) client = claudePolicyClient(policy);
-  const home = scratchDir("infinitary-claude-seat-home-");
+  const home = scratchDir("heygm-claude-seat-home-");
   const stub = writeMockClaudeClient(home, {
     turns: {
       baseUrl: api.url,
@@ -238,7 +238,7 @@ export function claudeSeatBox(api: StubApi, client?: string, policy?: Settings):
   const cwd = join(home, "firstmate", "home");
   mkdirSync(cwd, { recursive: true });
   // What the app would read from the host, boxed: its HOME and the client.
-  const env = { PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub };
+  const env = { PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: stub };
   const claudeDir = appPathsFor(home).firstmateClaudeDir;
   const store = new SessionRecordStore(claudeDir);
   const opened = new Set<ModelSession>();

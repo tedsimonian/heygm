@@ -20,12 +20,12 @@ import { joinHome } from "./join";
  * kind the organization leaves out, before it dials, naming what it allows.
  */
 async function joinUnder(kinds: readonly string[], at: string) {
-  const policyDir = scratchDir("infinitary-join-kinds-policy-");
+  const policyDir = scratchDir("heygm-join-kinds-policy-");
   writeFileSync(
     join(policyDir, "managed-policy.json"),
     JSON.stringify({ allowRemoteAccess: kinds }),
   );
-  const dataDir = join(scratchDir("infinitary-join-kinds-"), "work");
+  const dataDir = join(scratchDir("heygm-join-kinds-"), "work");
   mkdirSync(dataDir, { recursive: true, mode: 0o700 });
   const link = buildPairingLink({ kind: "mac", at, key: "k".repeat(43), code: "c".repeat(43) });
   const stdout = new PassThrough();
@@ -44,11 +44,11 @@ async function joinUnder(kinds: readonly string[], at: string) {
       move: null,
       retired: false,
     },
-    launcher: { executable: "/Applications/Infinitary.app/Contents/MacOS/Infinitary", args: [] },
+    launcher: { executable: "/Applications/HeyGM.app/Contents/MacOS/HeyGM", args: [] },
     serviceManager: { launchctl: async () => ({ ok: true, output: "" }) },
-    homeDir: scratchDir("infinitary-join-kinds-user-"),
+    homeDir: scratchDir("heygm-join-kinds-user-"),
     backgroundEnv: {},
-    env: { INFINITARY_MANAGED_POLICY_DIR: policyDir },
+    env: { HEYGM_MANAGED_POLICY_DIR: policyDir },
     stdin: new PassThrough(),
     stdout,
     stopSignal: () => new Promise(() => {}),
@@ -83,7 +83,7 @@ it("refuses a join the organization closes under way in the line's own French", 
   const said: string[] = [];
   const refused = await joinHome({
     text: "",
-    dataDir: scratchDir("infinitary-join-closed-"),
+    dataDir: scratchDir("heygm-join-closed-"),
     io: { say: (lines) => said.push(...lines), ask: async () => "" },
     device: { name: "Mac mini", user: { name: "sam", uid: 501 } },
     dial: { signal: AbortSignal.abort() },

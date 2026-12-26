@@ -10,7 +10,7 @@ and the threads the watchdog starts are `src/core/freeze/recordWriter.ts`,
 ## When it runs
 
 It runs in an alpha build and nowhere else, which is the captain's answer on INF-2061: "activate it only in alpha builds".
-A run that sets `INFINITARY_FREEZE_RECORDER=1` turns it on too, so the freeze journey can read the record of an unpackaged build ("Before a change merges").
+A run that sets `HEYGM_FREEZE_RECORDER=1` turns it on too, so the freeze journey can read the record of an unpackaged build ("Before a change merges").
 The latency check reads it while the captain types and scrolls on a record the captain's size (`docs/testing.md`, "The latency check").
 A stable build and an ordinary development run never start it.
 
@@ -476,7 +476,7 @@ Each completed or recovered interrupted incident is handed to the core and count
 When the app first starts on a new version,
 the record's thread first recovers the previous runs' unfinished stalls and says so (`{ recovered: true }`);
 the recorder then takes every earlier version out of the tally and hands each that had a stall to the core as that version's summary (`onVersionsEnded`).
-When one of the captain's projects lives at Infinitary's own source on GitHub (`INFINITARY_SOURCE`, matched by where the project lives, not its name), the first mate hears each summary as a `freeze-recorded` wake, at most once per installed app version through the durable inbox's once-identity.
+When one of the captain's projects lives at HeyGM's own source on GitHub (`HEYGM_SOURCE`, matched by where the project lives, not its name), the first mate hears each summary as a `freeze-recorded` wake, at most once per installed app version through the durable inbox's once-identity.
 The wake says how many runs and minutes awake the version had,
 how many times the main thread stopped and about how many a minute,
 their time and processor time in all and any that never finished,
@@ -493,7 +493,7 @@ Different call paths, restart, acknowledgement or dismissal do not reset that id
 A version that ends while no such project is on the list is taken out of the tally and never summarized, and one kept for days sends nothing until the next version starts.
 A wake saved before the tally (one stall, or one run's stalls with its longest) still renders with its old words.
 Explicit captain questions are independent of this automatic allowance.
-The captain's answer on INF-2061 asked for exactly this: "offer a fix task only if the canonical infinitary github repo is a project in the project list".
+The captain's answer on INF-2061 asked for exactly this: "offer a fix task only if the canonical heygm github repo is a project in the project list".
 The wake gives the facts and leaves the judgment to the first mate: whether investigation is worthwhile, and if so a decision card offering a fix task whose first work is diagnosis.
 It first asks the first mate to judge whether a standing direction already says what to do with the app's stalls: when one says to start diagnosis, the first mate starts that fix task with no card and cites the direction, and when an open task already investigates them, it hands that task the wake instead.
 The host reads no direction's words; the first mate judges whether one covers the stalls.

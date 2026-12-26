@@ -15,12 +15,12 @@ import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
 // language, live and across a restart, until the captain picks the default
 // again. A language the keyboard steps to applies on Enter or when the
 // keyboard leaves the picker, not at each step.
-// The computer asks for German here (`INFINITARY_LANGUAGE` stands in for it).
+// The computer asks for German here (`HEYGM_LANGUAGE` stands in for it).
 test("Language stays English over the computer's, takes the captain's choice on Enter, on leaving or a pick and across a restart, and returns to English", async () => {
-  const computer = { INFINITARY_LANGUAGE: "de" };
+  const computer = { HEYGM_LANGUAGE: "de" };
   // One data folder and HOME across both launches, so the second reads what the first saved.
-  const userDataDir = scratchDir("infinitary-language-");
-  const homeDir = scratchDir("infinitary-language-home-");
+  const userDataDir = scratchDir("heygm-language-");
+  const homeDir = scratchDir("heygm-language-home-");
   const first = await launchApp({ withMockProvider: true, env: computer, userDataDir, homeDir });
   try {
     const { page } = first;
@@ -45,9 +45,9 @@ test("Language stays English over the computer's, takes the captain's choice on 
       const stepped = choosableLanguages().at(-1);
       await expect(picker).toHaveValue(stepped ?? "");
       await expect(html).toHaveAttribute("lang", "en");
-      expect(
-        await page.evaluate(() => window.infinitary.settings.getAppearance()),
-      ).not.toHaveProperty("language");
+      expect(await page.evaluate(() => window.heygm.settings.getAppearance())).not.toHaveProperty(
+        "language",
+      );
       await pressKey(picker, "Enter");
       await expect(html).toHaveAttribute("lang", stepped ?? "");
       await expect(picker).toBeFocused();
@@ -59,7 +59,7 @@ test("Language stays English over the computer's, takes the captain's choice on 
       await pressKey(picker, "Tab");
       await expect(html).toHaveAttribute("lang", left ?? "");
       await expect
-        .poll(() => page.evaluate(() => window.infinitary.settings.getAppearance()))
+        .poll(() => page.evaluate(() => window.heygm.settings.getAppearance()))
         .toMatchObject({ language: left });
     }
 
@@ -77,7 +77,7 @@ test("Language stays English over the computer's, takes the captain's choice on 
       inLanguage("ar", () => m.settingsLanguagePartial()),
     );
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.settings.getAppearance()))
+      .poll(() => page.evaluate(() => window.heygm.settings.getAppearance()))
       .toMatchObject({ language: "ar" });
   } finally {
     await first.close();
@@ -98,7 +98,7 @@ test("Language stays English over the computer's, takes the captain's choice on 
     await expect(html).toHaveAttribute("lang", "en");
     await expect(html).toHaveAttribute("dir", "ltr");
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.settings.getAppearance()))
+      .poll(() => page.evaluate(() => window.heygm.settings.getAppearance()))
       .not.toHaveProperty("language");
   } finally {
     await second.close();

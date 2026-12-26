@@ -102,7 +102,7 @@ it("puts a change that comes back behind every change then waiting, and never in
           const moves = reached(links, (link) => link.kind === "over");
           const free = freeOf(before, told, () => false);
           const members = free.map(({ taskId, head }) => ({ taskId, head }));
-          const target = { on: "f".repeat(40), branch: "refs/infinitary/practice/1", members };
+          const target = { on: "f".repeat(40), branch: "refs/heygm/practice/1", members };
           const returned = {
             ...told,
             head: "e".repeat(40),

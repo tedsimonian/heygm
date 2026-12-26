@@ -126,7 +126,7 @@ function searchesOnce(callId: string): void {
 
 /** A Claude crewmate's turn that searches once, with the Claude row on or off; its activity lines. */
 async function activityAfterSearch(rowOn: boolean, callId: string) {
-  const home = scratchDir("infinitary-claude-web-search-activity-home-");
+  const home = scratchDir("heygm-claude-web-search-activity-home-");
   const stub = writeMockClaudeClient(home, {
     turns: {
       baseUrl: api.url,
@@ -138,13 +138,13 @@ async function activityAfterSearch(rowOn: boolean, callId: string) {
   const cwd = join(home, "worktrees", "repo");
   mkdirSync(cwd, { recursive: true });
   execFileSync("git", ["init", "-q", cwd]);
-  const paths = appPathsFor(scratchDir("infinitary-claude-web-search-activity-app-"));
+  const paths = appPathsFor(scratchDir("heygm-claude-web-search-activity-app-"));
   const records = crewmateSessionsDir(paths, "task-1");
   const store = new SessionRecordStore(records);
   stores.push(store);
   const factory = createClaudeSessionFactory({
     configDir: join(home, ".claude"),
-    env: () => ({ PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub }),
+    env: () => ({ PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: stub }),
     clock: { now: () => Date.now(), register: () => () => {} },
     log: () => {},
     records: () => store,

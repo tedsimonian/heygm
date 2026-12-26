@@ -71,7 +71,7 @@ function named(c: Case): string {
 
 /** A project with one commit on main. */
 async function project(): Promise<string> {
-  const dir = scratchDir("infinitary-unmarked-branch-repo-");
+  const dir = scratchDir("heygm-unmarked-branch-repo-");
   await git(dir, ["init", "--quiet", "--initial-branch=main"]);
   await git(dir, ["config", "user.name", "Unmarked Branch Test"]);
   await git(dir, ["config", "user.email", "unmarked-branch@test"]);
@@ -83,7 +83,7 @@ async function project(): Promise<string> {
 }
 
 const markOf = (repo: string, branch: string) =>
-  git(repo, ["config", "--get", `branch.${branch}.infinitaryTask`]).catch(() => "");
+  git(repo, ["config", "--get", `branch.${branch}.heygmTask`]).catch(() => "");
 
 /** What a reuse and a refusal must both leave as they were: the copy's branch, commit and files. */
 const copyState = (cwd: string) =>
@@ -98,11 +98,11 @@ describe("a start takes an unmarked branch as its task's only when a quit left i
     const template = await project();
     await Promise.all(
       Array.from({ length: LANES }, async (_, lane) => {
-        const repo = scratchDir("infinitary-unmarked-branch-lane-");
+        const repo = scratchDir("heygm-unmarked-branch-lane-");
         cpSync(template, repo, { recursive: true });
         const other = await project();
-        const paths = appPathsFor(scratchDir("infinitary-unmarked-branch-home-"));
-        const elsewhere = scratchDir("infinitary-unmarked-branch-elsewhere-");
+        const paths = appPathsFor(scratchDir("heygm-unmarked-branch-home-"));
+        const elsewhere = scratchDir("heygm-unmarked-branch-elsewhere-");
         mkdirSync(paths.worktreesDir, { recursive: true });
         const workspace = new WorkspaceService(paths, { pool: false });
         const lanes = all.filter((_, at) => at % LANES === lane);
@@ -125,7 +125,7 @@ describe("a start takes an unmarked branch as its task's only when a quit left i
           // The branch is this project's in every case, so only whose checkout the copy is differs.
           if (c.project === "another") await git(repo, ["branch", branch, "main"]);
           if (c.claimed === "mark")
-            await git(repo, ["config", `branch.${branch}.infinitaryTask`, OTHER_TASK]);
+            await git(repo, ["config", `branch.${branch}.heygmTask`, OTHER_TASK]);
           // Another task's record, as the start reads every saved branch of the project's other tasks.
           const savedByAnother = (name: string) => c.claimed === "saved name" && name === branch;
           writeFileSync(join(cwd, "notes.txt"), "kept\n");

@@ -25,16 +25,16 @@ test("the organization's list keeps each kind of remote connection open or close
   const folder = scratchDir("remote-allow-list-");
   const file = join(folder, "managed-policy.json");
   const app = await launchApp({
-    env: { INFINITARY_MANAGED_POLICY_DIR: folder, INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" },
+    env: { HEYGM_MANAGED_POLICY_DIR: folder, HEYGM_JOINS_FROM_ANOTHER_MAC: "1" },
   });
   const peers: Awaited<ReturnType<typeof connectClient>>[] = [];
   try {
     const { page, connectionPort } = app;
     const phoneDoor = appPathsFor(app.userDataDir).phoneDoorDir;
-    const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const { link } = await page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
     const mac = await claimLink(link, { kind: "mac", name: "Studio Mac", user: ANOTHER_USER });
     const forPhone = await page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac", phone: true }),
+      window.heygm.devices.invite({ kind: "mac", phone: true }),
     );
     const phone = await claimLink(forPhone.link, {
       kind: "mac",
@@ -103,7 +103,7 @@ test("the organization's list keeps each kind of remote connection open or close
     await expect(add("mac")).toHaveCount(0);
     expect(existsSync(phoneDoor)).toBe(true);
     await expect(
-      page.evaluate(() => window.infinitary.devices.invite({ kind: "work" })),
+      page.evaluate(() => window.heygm.devices.invite({ kind: "work" })),
     ).rejects.toThrow(REMOTE_KIND_NOT_ALLOWED);
     await expect(connectClient(mac, { as: "view" })).rejects.toThrow("refused: 401");
     rmSync(dropIns, { recursive: true });
@@ -159,19 +159,17 @@ test("the organization's list keeps each kind of remote connection open or close
 test("the list leaves this app no window into another first mate while windows are left out", async () => {
   const folder = scratchDir("remote-allow-list-view-");
   writeFileSync(join(folder, "managed-policy.json"), allow("phones", "work-computers"));
-  const app = await launchApp({ env: { INFINITARY_MANAGED_POLICY_DIR: folder } });
+  const app = await launchApp({ env: { HEYGM_MANAGED_POLICY_DIR: folder } });
   const other = await launchApp({}).catch(async (error: unknown) => {
     await app.close();
     throw error;
   });
   try {
-    const { link } = await other.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const { link } = await other.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
     await expect(
-      app.page.evaluate((text) => window.infinitary.devices.join(text), link),
+      app.page.evaluate((text) => window.heygm.devices.join(text), link),
     ).rejects.toThrow(REMOTE_KIND_NOT_ALLOWED);
-    expect(await app.page.evaluate(() => window.infinitary.app.healthcheck())).toMatchObject({
+    expect(await app.page.evaluate(() => window.heygm.app.healthcheck())).toMatchObject({
       ok: true,
     });
   } finally {

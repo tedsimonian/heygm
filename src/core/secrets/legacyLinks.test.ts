@@ -21,7 +21,7 @@ import { SecretsSettings } from "./settings";
 // wrote; custody and the person's confirmation are the disposable stand-ins.
 const STAGING = "invented-staging-deploy-token";
 const CALENDAR = "invented-planning-calendar-token";
-const OBSOLETE = ["website", "mac-mini", "infinitary", "links"];
+const OBSOLETE = ["website", "mac-mini", "heygm", "links"];
 
 async function fixture() {
   const dir = scratchDir("secrets-legacy-links-");

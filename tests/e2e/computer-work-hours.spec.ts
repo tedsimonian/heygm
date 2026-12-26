@@ -37,7 +37,7 @@ const TITLE = "ledger footer outside its computer's hours";
 let launched: LaunchedApp;
 
 test.beforeEach(async () => {
-  const userDataDir = scratchDir("infinitary-work-hours-");
+  const userDataDir = scratchDir("heygm-work-hours-");
   const { repoDir } = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   seedProject(db, {
@@ -71,7 +71,7 @@ function closedHour(now: Date): { from: string; to: string; opens: number } {
 test("this computer's hours, set on its Devices row, hold new work the app places until they open", async () => {
   test.setTimeout(180_000);
   const { page } = launched;
-  const evidence = process.env.INFINITARY_WORK_HOURS_EVIDENCE;
+  const evidence = process.env.HEYGM_WORK_HOURS_EVIDENCE;
   await resizeWindow(launched.app, page, { width: 1280, height: 860 });
   await openDevices(page);
   const line = page.locator('[data-device-work-hours="this"]');
@@ -81,7 +81,7 @@ test("this computer's hours, set on its Devices row, hold new work the app place
   if (evidence)
     await regionShot(page.locator("[data-device-inspector]"), join(evidence, "row-any-time.png"));
 
-  const own = await page.evaluate(() => window.infinitary.devices.ownName());
+  const own = await page.evaluate(() => window.heygm.devices.ownName());
   // Every day, one hour starting two hours from now, opened from the keyboard.
   const hours = closedHour(new Date());
   await pressKey(
@@ -108,7 +108,7 @@ test("this computer's hours, set on its Devices row, hold new work the app place
   await expect(line.locator("[data-device-work-hours-change]")).toBeFocused();
   const said = page.locator('[data-device-work-hours="this"] [data-device-work-hours-line]');
   await expect(said).toContainText(m.settingsDevicesWorkHoursOnly({ hours: "" }).trim());
-  const saved = await page.evaluate(() => window.infinitary.devices.ownName());
+  const saved = await page.evaluate(() => window.heygm.devices.ownName());
   expect(saved.workHours).toMatchObject({
     zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     windows: [
@@ -136,17 +136,17 @@ test("this computer's hours, set on its Devices row, hold new work the app place
   await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
   await input.press("Enter");
   const key = await taskKey(page, TITLE);
-  const id = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+  const id = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
     (task) => task.key === key,
   )?.id as string;
   const detail = () =>
-    page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id) as Promise<TaskDetail>;
+    page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id) as Promise<TaskDetail>;
   const waits = placementHoursWait(null, hours.opens).words;
   await expect.poll(async () => (await detail()).runsOn?.reason, { timeout: 60_000 }).toBe(waits);
   expect(await detail()).toMatchObject({ status: "open", startedAt: null });
 
   // A computer named for the work runs it whatever its hours: once the project names this
   // computer, the waiting task starts outside them.
-  await page.evaluate((repoId) => window.infinitary.devices.runsOn(repoId, null), PROJECT_ID);
+  await page.evaluate((repoId) => window.heygm.devices.runsOn(repoId, null), PROJECT_ID);
   await expect.poll(async () => (await detail()).startedAt, { timeout: 60_000 }).not.toBeNull();
 });

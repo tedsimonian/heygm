@@ -270,7 +270,7 @@ function thanksLine(count: number): string {
 
 /** The card's alt text: today's line, then the thanks and every drawn login that fits within X's limit. */
 export function cardAlt(version: string, total: number, since: string, count: number, logins: readonly string[], more: number): string {
-  const base = `Infinitary ${version}: ${total} changes shipped, ${since}`;
+  const base = `HeyGM ${version}: ${total} changes shipped, ${since}`;
   if (count === 0) return base;
   for (let fit = logins.length; fit >= 0; fit--) {
     const rest = more + logins.length - fit;
@@ -298,7 +298,7 @@ export function cardPage(
   const size = row
     ? { h1: 60, version: 46, gap: 18, count: Math.min(236, 770 / String(total).length), top: 4, p: 60, footer: 28, below: 12 }
     : { h1: 74, version: 58, gap: 22, count: Math.min(352, 1150 / String(total).length), top: 10, p: 80, footer: 37, below: 22 };
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><title>Infinitary ${version}</title>
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><title>HeyGM ${version}</title>
 <style>
 @font-face{font-family:Grotesk;src:url(${font("spacegrotesk-latin.woff2")});font-weight:300 700}
 @font-face{font-family:Mono;src:url(${font("jetbrainsmono-normal-latin.woff2")});font-weight:100 800}
@@ -315,7 +315,7 @@ h2{font:400 24px/1.3 Mono,monospace;color:#98a4bd;margin:0 0 16px;letter-spacing
 .g{display:grid;grid-template-columns:repeat(${Math.min(ROW, faces.length)},${AVATAR_PX}px);justify-content:center;gap:12px}
 .g img,.cell{width:${AVATAR_PX}px;height:${AVATAR_PX}px;border-radius:50%;box-shadow:0 0 0 3px #05070d,0 0 0 4px #2a3346;object-fit:cover;background:#121826}
 .cell{display:flex;align-items:center;justify-content:center;font:500 22px Mono,monospace;color:#98a4bd}
-</style><main><h1>Infinitary <span>${version}</span></h1><strong>${total}</strong><p>changes shipped</p>
+</style><main><h1>HeyGM <span>${version}</span></h1><strong>${total}</strong><p>changes shipped</p>
 <footer>${since}</footer>${thanks}</main></html>`;
 }
 
@@ -358,7 +358,7 @@ export async function drawReleaseCard({ root, version, publishedAt, releasedAt, 
   const people = rankContributors(await readCredits(version, publishedAt, previous, previousAt, read, git));
   const { shown, more } = drawnCells(people);
   const cells = await Promise.all(shown.map(async ({ login, avatarUrl }) => ({ login, avatar: await avatarData(avatarUrl, fetch) })));
-  const fonts = join(root, ".claude/skills/infinitary-design/assets/fonts");
+  const fonts = join(root, ".claude/skills/heygm-design/assets/fonts");
   const font = (name: string) => `data:font/woff2;base64,${readFileSync(join(fonts, name)).toString("base64")}`;
   const bytes = screenshot(cardPage(version, total, since, people.length, cells, more, font), chrome);
   return {

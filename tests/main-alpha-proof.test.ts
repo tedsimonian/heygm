@@ -22,7 +22,7 @@ import {
 // run 41366596692's API reading. That live run was NOT passing: tests
 // explicitly drive completed states to exercise the future handoff protocol.
 const source = "6073f484509752eb55ee1b1c85c38b82b4909cc3";
-const repository = "infinitary-labs/infinitary";
+const repository = "tedsimonian/heygm";
 // Job names follow main run 41657804530's reading (run 73), less its phone
 // jobs, which main no longer starts (INF-2492). INF-2340 (captain's route
 // "alone-at-author"): main's full check ran no run-alone shards, so its
@@ -45,7 +45,7 @@ function completedMain({ journeys = false }: { journeys?: boolean } = {}) {
   const run = {
     id: 41366596692,
     run_attempt: 1,
-    path: ".github/workflows/main.yml",
+    path: ".github/upstream-workflows/main.yml",
     event: "push",
     head_branch: "main",
     head_sha: source,
@@ -53,7 +53,7 @@ function completedMain({ journeys = false }: { journeys?: boolean } = {}) {
     conclusion: "success",
     head_repository: { full_name: repository },
     repository: { full_name: repository },
-    html_url: "https://github.com/infinitary-labs/infinitary/actions/runs/41366596692",
+    html_url: "https://github.com/tedsimonian/heygm/actions/runs/41366596692",
   };
   const job = (name: string, conclusion = "success") => ({
     name,
@@ -191,7 +191,7 @@ function sweptBatch() {
   const run = {
     id: batchId,
     run_attempt: 2,
-    path: ".github/workflows/batch.yml",
+    path: ".github/upstream-workflows/batch.yml",
     event: "status",
     head_branch: "main",
     head_sha: "aa46269bb969bd40890eb07ace70b28fd00a3de1",
@@ -199,7 +199,7 @@ function sweptBatch() {
     conclusion: "success",
     head_repository: { full_name: repository },
     repository: { full_name: repository },
-    html_url: `https://github.com/infinitary-labs/infinitary/actions/runs/${batchId}`,
+    html_url: `https://github.com/tedsimonian/heygm/actions/runs/${batchId}`,
   };
   const names = [
     "compose",
@@ -246,7 +246,7 @@ function readings(main = coveredMain(), batch = sweptBatch()) {
     },
   };
 }
-const repo = { owner: "infinitary-labs", repo: "infinitary" };
+const repo = { owner: "tedsimonian", repo: "heygm" };
 
 describe("an alpha from a swept batch", () => {
   it("accepts a covered main push by its batch run's full check on the same files", async () => {
@@ -294,7 +294,12 @@ describe("an alpha from a swept batch", () => {
     const partial = jobs.filter((job) => !job.name.endsWith("(desktop 4/4)"));
     expect(verifyBatchEvidence(run, partial, repository, tree).journeys).toBe(false);
     expect(() =>
-      verifyBatchEvidence({ ...run, path: ".github/workflows/verify.yml" }, jobs, repository, tree),
+      verifyBatchEvidence(
+        { ...run, path: ".github/upstream-workflows/verify.yml" },
+        jobs,
+        repository,
+        tree,
+      ),
     ).toThrow("successful batch run");
   });
 
@@ -325,7 +330,7 @@ function recheckedBatch() {
   const run = {
     id: 42456966779,
     run_attempt: 1,
-    path: ".github/workflows/infinitary-queue.yml",
+    path: ".github/upstream-workflows/heygm-queue.yml",
     event: "status",
     head_branch: "main",
     head_sha: recheckBase,
@@ -333,7 +338,7 @@ function recheckedBatch() {
     conclusion: "failure",
     head_repository: { full_name: repository },
     repository: { full_name: repository },
-    html_url: "https://github.com/infinitary-labs/infinitary/actions/runs/42456966779",
+    html_url: "https://github.com/tedsimonian/heygm/actions/runs/42456966779",
   };
   const checks = "Batch checks / Merge batch · ";
   const desktop = `${checks}Desktop checks / Merge batch · `;
@@ -635,7 +640,7 @@ type WorkflowStep = {
   env?: Record<string, string>;
   with?: { script?: string };
 };
-const workflow = loadYamlFile(".github/workflows/release.yml");
+const workflow = loadYamlFile(".github/upstream-workflows/release.yml");
 const jobs = workflow.jobs as Record<string, { if?: string; steps?: WorkflowStep[] }>;
 const job = (name: string) => {
   const result = jobs[name];
@@ -656,7 +661,7 @@ describe("automatic alpha workflow handoff (INF-2259)", () => {
     const { run: ended, jobs: readings } = completedMain();
     const run = { ...ended, run_number: 541 };
     // The main check's last job, run unchanged against GitHub's dispatch call.
-    const main = loadYamlFile(".github/workflows/main.yml") as {
+    const main = loadYamlFile(".github/upstream-workflows/main.yml") as {
       jobs: Record<string, { steps: WorkflowStep[] }>;
     };
     const dispatches: Array<Record<string, unknown>> = [];
@@ -675,7 +680,7 @@ describe("automatic alpha workflow handoff (INF-2259)", () => {
         },
       },
       {
-        repo: { owner: "infinitary-labs", repo: "infinitary" },
+        repo: { owner: "tedsimonian", repo: "heygm" },
         sha: source,
         runId: run.id,
         runNumber: 541,
@@ -684,8 +689,8 @@ describe("automatic alpha workflow handoff (INF-2259)", () => {
     );
     expect(dispatches).toEqual([
       {
-        owner: "infinitary-labs",
-        repo: "infinitary",
+        owner: "tedsimonian",
+        repo: "heygm",
         workflow_id: "release.yml",
         ref: "main",
         inputs: {
@@ -747,7 +752,7 @@ describe("automatic alpha workflow handoff (INF-2259)", () => {
           ];
         },
       }),
-      { repo: { owner: "infinitary-labs", repo: "infinitary" } },
+      { repo: { owner: "tedsimonian", repo: "heygm" } },
       {
         setOutput: (name: string, value: unknown) => {
           outputs[name] = value;
@@ -776,7 +781,7 @@ describe("automatic alpha workflow handoff (INF-2259)", () => {
   it("waits out GitHub not answering its read of main's jobs, then inherits main's proof", async () => {
     const { run, jobs: readings } = completedMain();
     const proof = job("resolve").steps!.find((step) => step.id === "main-proof")!;
-    const jobsUrl = `https://api.github.com/repos/infinitary-labs/infinitary/actions/runs/${run.id}/jobs?filter=latest&per_page=100`;
+    const jobsUrl = `https://api.github.com/repos/tedsimonian/heygm/actions/runs/${run.id}/jobs?filter=latest&per_page=100`;
     const serverError = Object.assign(new Error("Server Error"), {
       name: "HttpError",
       status: 502,
@@ -811,7 +816,7 @@ describe("automatic alpha workflow handoff (INF-2259)", () => {
             return answer;
           },
         }),
-        { repo: { owner: "infinitary-labs", repo: "infinitary" } },
+        { repo: { owner: "tedsimonian", repo: "heygm" } },
         {
           setOutput: (name: string, value: unknown) => {
             outputs[name] = value;
@@ -845,7 +850,7 @@ describe("automatic alpha workflow handoff (INF-2259)", () => {
   // INF-2492: main runs no phone check, so only a passed main check starts a
   // cut; one started by hand starts none.
   it("dispatches the alpha only from a passed main check a push started", () => {
-    const main = loadYamlFile(".github/workflows/main.yml") as {
+    const main = loadYamlFile(".github/upstream-workflows/main.yml") as {
       jobs: Record<string, { if?: string; needs?: string[] }>;
     };
     const alpha = main.jobs.alpha!;

@@ -16,9 +16,10 @@ import { type ListedRun, OUTSIDE_RUN, OWN_RUN } from "./helpers/intakeArtifacts"
 import { loadYamlFile } from "./helpers/releaseWorkflows";
 
 type Workflow = { jobs: Record<string, { steps: { run?: string }[] }> };
-const { jobs } = loadYamlFile(".github/workflows/intake-shadow.yml") as Workflow;
-const handoffJobs = (loadYamlFile(".github/workflows/intake-handoff.yml") as Workflow).jobs;
-const REPOSITORY = "infinitary-labs/infinitary-apps";
+const { jobs } = loadYamlFile(".github/upstream-workflows/intake-shadow.yml") as Workflow;
+const handoffJobs = (loadYamlFile(".github/upstream-workflows/intake-handoff.yml") as Workflow)
+  .jobs;
+const REPOSITORY = "tedsimonian/heygm";
 
 const artifact = (id: number, created_at: string, run: number) => ({
   id,
@@ -45,7 +46,7 @@ const FAILED: ListedRun = { ...OWN_RUN, event: "issues", conclusion: "failure" }
 const OPENED: ListedRun = { ...OWN_RUN, event: "issues" };
 const HANDOFF_RUN: ListedRun = {
   ...OWN_RUN,
-  path: ".github/workflows/intake-handoff.yml",
+  path: ".github/upstream-workflows/intake-handoff.yml",
   event: "workflow_dispatch",
 };
 const RUNS: Record<number, ListedRun> = {

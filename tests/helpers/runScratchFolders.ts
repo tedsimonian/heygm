@@ -2,7 +2,7 @@ import { appendFileSync, readFileSync, realpathSync } from "node:fs";
 import { join, sep } from "node:path";
 
 /** The run owns these paths even after a worker removes its scratch directories. */
-export const RUN_ROOT_ENV = "INFINITARY_TEST_RUN_ROOT";
+export const RUN_ROOT_ENV = "HEYGM_TEST_RUN_ROOT";
 export const SCRATCH_FOLDERS_FILE = ".scratch-folders.jsonl";
 
 /** One append per directory, shared by the run's workers, including short socket paths. */

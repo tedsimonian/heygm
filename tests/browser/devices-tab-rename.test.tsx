@@ -35,7 +35,7 @@ const PHONE: DeviceView = {
   controlling: false,
 };
 const OWN = "MacBook Pro";
-/** Infinitary running as another user on this computer, which its row shows as "Running as Builder". */
+/** HeyGM running as another user on this computer, which its row shows as "Running as Builder". */
 const BUILDER: DeviceView = {
   id: "builder",
   kind: "work",

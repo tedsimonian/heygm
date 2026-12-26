@@ -42,7 +42,7 @@ import { pressKey } from "./windowKeys";
  * and the loopback listener each opens for the other copy on a claimed port.
  */
 
-const MACBOOK = { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" };
+const MACBOOK = { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" };
 
 const apps: LaunchedApp[] = [];
 const runs: HelperRun[] = [];
@@ -55,8 +55,8 @@ type Computer = { name: string; dataDir: string; deviceId: string; run: HelperRu
 
 /** A computer that runs work for the home, joined as another Mac and running. */
 async function computer(home: LaunchedApp, name: string): Promise<Computer> {
-  const dataDir = join(scratchDir("infinitary-standby-computer-"), "work");
-  const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const dataDir = join(scratchDir("heygm-standby-computer-"), "work");
+  const invite = await home.page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -89,7 +89,7 @@ async function running(dataDir: string): Promise<HelperRun> {
 async function saves(page: Page, count: number): Promise<void> {
   await page.evaluate(async (count) => {
     for (let index = 0; index < count; index++)
-      await window.infinitary.settings.setNotifications(index % 2 === 0);
+      await window.heygm.settings.setNotifications(index % 2 === 0);
   }, count);
 }
 
@@ -106,9 +106,9 @@ function homeDigest(userData: string): Record<string, string> | null {
 
 test("two computers keep a live copy: one follows, one stops and catches up, all three records compare equal, and a killed home leaves copies that open", async () => {
   test.setTimeout(300_000);
-  const proDir = scratchDir("infinitary-standby-pro-");
+  const proDir = scratchDir("heygm-standby-pro-");
   // One address for the home across its restart, so both computers find it again.
-  const env = { ...MACBOOK, INFINITARY_CONNECTION_LOOPBACK_PORT: String(await claimedPort()) };
+  const env = { ...MACBOOK, HEYGM_CONNECTION_LOOPBACK_PORT: String(await claimedPort()) };
   const pro = await launchApp({ userDataDir: proDir, env });
   apps.push(pro);
   const mini = await computer(pro, "Mac mini");
@@ -132,7 +132,7 @@ test("two computers keep a live copy: one follows, one stops and catches up, all
     // Capture the selected standby at rest, not the entire Devices panel.
     const selected = await rowOf(mini);
     await pro.page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-    if (test.info().repeatEachIndex === 0 && process.env.INFINITARY_TASK_EVIDENCE_DIR)
+    if (test.info().repeatEachIndex === 0 && process.env.HEYGM_TASK_EVIDENCE_DIR)
       await heroShot(pro.app, pro.page, {
         region: selected,
         name: "standby-copies",
@@ -221,7 +221,7 @@ test("two computers keep a live copy: one follows, one stops and catches up, all
     void pro.page
       .evaluate(async () => {
         for (let index = 0; ; index++)
-          await window.infinitary.settings.setNotifications(index % 2 === 0);
+          await window.heygm.settings.setNotifications(index % 2 === 0);
       })
       .catch(() => {});
     await saves(pro.page, 5).catch(() => {});

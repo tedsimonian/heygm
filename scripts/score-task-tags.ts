@@ -429,7 +429,7 @@ async function main(): Promise<number> {
       process.stderr.write("Way d reads a native decision model's probabilities; a chat model has none.\n");
     }
 
-    const home = join(REPO_ROOT, "node_modules", ".cache", "infinitary-tag-scorer");
+    const home = join(REPO_ROOT, "node_modules", ".cache", "heygm-tag-scorer");
     mkdirSync(home, { recursive: true });
     const { createModelRuntime } = await runner.import<typeof import("../src/core/pi/modelRuntime.ts")>(
       "/src/core/pi/modelRuntime.ts",

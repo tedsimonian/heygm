@@ -951,7 +951,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     if (!this.keeps(taskId)) {
       return Promise.resolve({
         ok: false,
-        text: `${this.where(taskId)} keeps no sign-ins until Infinitary there is updated.`,
+        text: `${this.where(taskId)} keeps no sign-ins until HeyGM there is updated.`,
       });
     }
     const deviceId = this.options.deviceOf(taskId) as string;

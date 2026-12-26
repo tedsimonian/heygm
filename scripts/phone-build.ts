@@ -32,7 +32,7 @@ export type PhoneBuildRun = (command: string, args: string[]) => Promise<string>
 
 /** The one build-for-testing command every phone check runs, whether a job builds for itself or for its check. */
 export function phoneBuildArguments(derivedData: string, packageCache: string, arch: string = process.arch): string[] {
-  return ["-project", "ios/Infinitary/Infinitary.xcodeproj", "-scheme", "Infinitary", "-xcconfig", "ios/Infinitary/SimulatorTests.xcconfig",
+  return ["-project", "ios/HeyGM/HeyGM.xcodeproj", "-scheme", "HeyGM", "-xcconfig", "ios/HeyGM/SimulatorTests.xcconfig",
     "-destination", "generic/platform=iOS Simulator", "-derivedDataPath", derivedData, "-packageCachePath", packageCache,
     `ARCHS=${arch === "x64" ? "x86_64" : "arm64"}`, "build-for-testing"];
 }
@@ -42,13 +42,13 @@ export function phoneBuildArguments(derivedData: string, packageCache: string, a
  * a step of its own before the build, so the build finds them resolved and fetches nothing (`phoneGateEnvs`).
  */
 export function phonePackageResolveArguments(derivedData: string, packageCache: string): string[] {
-  return ["-resolvePackageDependencies", "-project", "ios/Infinitary/Infinitary.xcodeproj", "-scheme", "Infinitary",
+  return ["-resolvePackageDependencies", "-project", "ios/HeyGM/HeyGM.xcodeproj", "-scheme", "HeyGM",
     "-derivedDataPath", derivedData, "-packageCachePath", packageCache];
 }
 
 /** SwiftPM's resolution of the phone package's pins into the build folder its package tests and the Mac's parts use. */
 export function swiftPackageResolveArguments(scratch: string, packageCache: string): string[] {
-  return ["package", "resolve", "--package-path", "ios/Infinitary/InfinitaryKit", "--scratch-path", scratch, "--cache-path", packageCache];
+  return ["package", "resolve", "--package-path", "ios/HeyGM/HeyGMKit", "--scratch-path", scratch, "--cache-path", packageCache];
 }
 
 /** What the gate reads from `src/core/hostEnv.ts`, which it loads through the module runner. */
@@ -172,7 +172,7 @@ async function main() {
     return;
   }
   const derivedData = join(scratch, "DerivedData");
-  const packageCache = process.env.INFINITARY_PHONE_PACKAGE_CACHE || join(scratch, "swift-packages");
+  const packageCache = process.env.HEYGM_PHONE_PACKAGE_CACHE || join(scratch, "swift-packages");
   mkdirSync(values.evidence, { recursive: true });
   const log = join(resolve(values.evidence), "shared-build-xcodebuild.log");
   const building = Date.now();
@@ -192,7 +192,7 @@ async function main() {
   const plans = readdirSync(products).filter((name) => name.endsWith(".xctestrun"));
   const [plan] = plans;
   if (!plan || plans.length !== 1) throw new Error(`The build made ${plans.length} test plans, not one`);
-  await checkPhoneBundleLoads(join(products, "Debug-iphonesimulator", "Infinitary.app"));
+  await checkPhoneBundleLoads(join(products, "Debug-iphonesimulator", "HeyGM.app"));
   const manifest = await keepPhoneBuild(products, plan, identity, resolve(values.out), run);
   console.log(`Kept the build of ${manifest.commit} (${manifest.xcode.replace(/\n/g, ", ")}, simulator SDK ${manifest.sdk}, ${manifest.arch}) `
     + `for this check's other jobs, archive SHA-256 ${manifest.sha256}`);

@@ -20,7 +20,7 @@ import { openSize, openWindow } from "./window";
  * the connection unsaved before Save sets it.
  */
 
-const COMMAND = '/bin/sh "$HOME/Library/Application Support/infinitary/kept/hub-reader.sh"';
+const COMMAND = '/bin/sh "$HOME/Library/Application Support/heygm/kept/hub-reader.sh"';
 
 const CUSTOM_ACCOUNT: AccountView = {
   id: "acct_custom_hub",

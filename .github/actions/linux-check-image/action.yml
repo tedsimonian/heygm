@@ -114,7 +114,7 @@ runs:
       run: |
         if [[ "$LOOKUP_ONLY" != true ]]; then
           docker load -i "$FILE"
-          docker tag "infinitary-check-image/${IMAGE//[^A-Za-z0-9._-]/-}-$SYSTEM:filled" "$IMAGE"
+          docker tag "heygm-check-image/${IMAGE//[^A-Za-z0-9._-]/-}-$SYSTEM:filled" "$IMAGE"
         fi
         rm -rf "${GITHUB_WORKSPACE:?}/${KEPT:?}"
         rmdir "$GITHUB_WORKSPACE/.actions-cache" 2>/dev/null || true

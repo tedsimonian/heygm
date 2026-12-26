@@ -19,8 +19,8 @@ import { clickInBody, shownCard } from "./stack";
 import { taskTabs } from "./taskBrowser";
 
 test("the enterprise controls plan hides the Browser tab and a previously saved browser door", async () => {
-  const userDataDir = scratchDir("infinitary-managed-browser-record-");
-  const policyDir = scratchDir("infinitary-managed-browser-policy-");
+  const userDataDir = scratchDir("heygm-managed-browser-record-");
+  const policyDir = scratchDir("heygm-managed-browser-policy-");
   const policyFile = join(policyDir, "managed-policy.json");
   writeFileSync(policyFile, '{"disableBrowser":true}');
   const db = openDatabase(userDataDir);
@@ -66,7 +66,7 @@ test("the enterprise controls plan hides the Browser tab and a previously saved 
 
   const launched = await launchApp({
     userDataDir,
-    env: { INFINITARY_MANAGED_POLICY_DIR: policyDir },
+    env: { HEYGM_MANAGED_POLICY_DIR: policyDir },
   });
   try {
     const { app, page } = launched;
@@ -113,10 +113,10 @@ test("the enterprise controls plan hides the Browser tab and a previously saved 
 });
 
 test("the enterprise controls plan still hands a person’s account sign-in to the default browser", async () => {
-  const policyDir = scratchDir("infinitary-managed-sign-in-policy-");
+  const policyDir = scratchDir("heygm-managed-sign-in-policy-");
   writeFileSync(join(policyDir, "managed-policy.json"), '{"disableBrowser":true}');
   const launched = await launchApp({
-    env: { INFINITARY_MANAGED_POLICY_DIR: policyDir },
+    env: { HEYGM_MANAGED_POLICY_DIR: policyDir },
   });
   try {
     const { app, page } = launched;

@@ -99,10 +99,10 @@ const until = async (check: () => boolean) => {
  * and the old first mate stops listening, as the wipe ends it.
  */
 async function resetWhileAway() {
-  const dataDir = join(scratchDir("infinitary-reset-farewell-"), "Infinitary");
+  const dataDir = join(scratchDir("heygm-reset-farewell-"), "HeyGM");
   mkdirSync(dataDir);
   const port = await claimedPort();
-  const old = await firstMate(join(scratchDir("infinitary-old-home-"), "devices"), port);
+  const old = await firstMate(join(scratchDir("heygm-old-home-"), "devices"), port);
   const grant = await old.join("Mac Studio");
   const studio = follow(grant);
   await until(() => studio.state().contact === "in-reach");
@@ -221,7 +221,7 @@ describe("a reset's computers out of reach", () => {
     away.studio.close();
     const fresh = farewells(away.dataDir);
     const second = await firstMate(
-      join(scratchDir("infinitary-second-home-"), "devices"),
+      join(scratchDir("heygm-second-home-"), "devices"),
       await claimedPort(),
     );
     const mini = await second.join("Mac mini");

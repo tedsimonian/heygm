@@ -49,7 +49,7 @@ const DUSK = {
   },
 };
 
-const look = (page: Page) => page.evaluate(() => window.infinitary.settings.getAppearance());
+const look = (page: Page) => page.evaluate(() => window.heygm.settings.getAppearance());
 const themeNames = async (page: Page) =>
   ((await look(page)).ownColorThemes ?? []).map((theme) => theme.name);
 const styleNames = async (page: Page) =>
@@ -67,7 +67,7 @@ test("own styles and themes are one list every computer shows, joined once and r
   try {
     const home = await launchApp({
       withMockProvider: true,
-      env: { INFINITARY_DEVICE_NAME: "MacBook Pro" },
+      env: { HEYGM_DEVICE_NAME: "MacBook Pro" },
     });
     opened.push(home);
     const ask = (change: Record<string, unknown>) =>
@@ -77,13 +77,11 @@ test("own styles and themes are one list every computer shows, joined once and r
     await expect.poll(() => wearing(home.page)).toBe("own-moss");
 
     // Studio joins, then comes back as an app updated with its own list from before.
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
-    let studio = await launchApp({ env: { INFINITARY_DEVICE_NAME: "Studio" } });
+    const invite = await home.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
+    let studio = await launchApp({ env: { HEYGM_DEVICE_NAME: "Studio" } });
     opened.push(studio);
     await studio.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     await expect(studio.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
@@ -111,7 +109,7 @@ test("own styles and themes are one list every computer shows, joined once and r
     });
     // e2e-fixture: mutation -- Remove the joined mark, so this computer meets the update with its own list unjoined.
     rmSync(join(studioDir, "joined", "own-list-joined.json"));
-    studio = await launchApp({ userDataDir: studioDir, env: { INFINITARY_DEVICE_NAME: "Studio" } });
+    studio = await launchApp({ userDataDir: studioDir, env: { HEYGM_DEVICE_NAME: "Studio" } });
     opened.push(studio);
 
     await test.step("Studio's own themes join once, its taken name renamed, and it keeps wearing its own", async () => {

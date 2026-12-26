@@ -12,7 +12,7 @@ import { fetchPluginSource, PluginSourceError } from "./pluginSource";
 /**
  * Whether a panel or runbook may be listed for others, judged outside the
  * app: the files are fetched and judged by the installer's own code
- * (./pluginSource.ts, ./installTree.ts), as a fresh Infinitary with nothing
+ * (./pluginSource.ts, ./installTree.ts), as a fresh HeyGM with nothing
  * added would, and then by what a public listing refuses besides
  * (./listingScan.ts). Nothing the files hold runs.
  */
@@ -32,7 +32,7 @@ export async function checkListing(
   /** The app's built-in runbooks' folder, whose ids no listing may take. */
   builtinRunbooksDir: string,
 ): Promise<ListingVerdict> {
-  const workDir = await mkdtemp(join(tmpdir(), "infinitary-listing-"));
+  const workDir = await mkdtemp(join(tmpdir(), "heygm-listing-"));
   try {
     return await judge(source, builtinRunbooksDir, workDir);
   } finally {

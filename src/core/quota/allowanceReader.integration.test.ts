@@ -86,7 +86,7 @@ describe("the allowance reader's runner", () => {
       plan: "Team hub",
       windows: [
         { id: "seven_day", label: "weekly", percentRemaining: 62, resetsAtMs: resetsAt },
-        // Any other id bounds the whole account under Infinitary's own id.
+        // Any other id bounds the whole account under HeyGM's own id.
         { id: "reader_1", label: "team pool", percentRemaining: 15 },
       ],
     });
@@ -101,7 +101,7 @@ describe("the allowance reader's runner", () => {
     expect(
       await runAllowanceReader(readerScript(`console.log('{"windows":[]}'); process.exit(2)`)),
     ).toEqual({ ok: false, reason: "reader_failed" });
-    expect(await runAllowanceReader("infinitary-no-such-reader-command")).toEqual({
+    expect(await runAllowanceReader("heygm-no-such-reader-command")).toEqual({
       ok: false,
       reason: "reader_failed",
     });

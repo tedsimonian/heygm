@@ -1,6 +1,6 @@
 # Reproduce lab
 
-This repository reproduces bugs reported on [Infinitary](https://github.com/infinitary-labs/infinitary-apps) on GitHub's machines.
+This repository reproduces bugs reported on [HeyGM](https://github.com/tedsimonian/heygm) on GitHub's machines.
 It holds two workflow files and nothing else: no app code, no issues and no releases.
 An AI agent works on public bug reports here, so nothing in this repository can write to the app's own repository.
 

@@ -147,10 +147,10 @@ describe("Exa Free", () => {
   });
 
   it("asks the public address unless an unpackaged run names a stand-in on this computer", () => {
-    const env = { INFINITARY_EXA_URL: "http://127.0.0.1:4123/mcp" };
+    const env = { HEYGM_EXA_URL: "http://127.0.0.1:4123/mcp" };
     expect(exaFreeUrl(false, env)).toBe("http://127.0.0.1:4123/mcp");
     expect(exaFreeUrl(true, env)).toBe(EXA_FREE_URL);
-    expect(exaFreeUrl(false, { INFINITARY_EXA_URL: "https://example.com/mcp" })).toBe(EXA_FREE_URL);
+    expect(exaFreeUrl(false, { HEYGM_EXA_URL: "https://example.com/mcp" })).toBe(EXA_FREE_URL);
     expect(EXA_FREE_URL).toBe("https://mcp.exa.ai/mcp?tools=web_search_exa");
   });
 });

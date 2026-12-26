@@ -12,11 +12,11 @@ import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { pressKeyEndingApp } from "./windowKeys";
 
 /**
- * Reset Infinitary from the screens shown when Infinitary cannot open
+ * Reset HeyGM from the screens shown when HeyGM cannot open
  * (docs/reset.md, "Where a reset can start"; the captain's ask that a reset
  * "should make the app go back to the initial installed state no matter
  * what"): a folder a newer version wrote, and starts that keep stopping
- * before Infinitary started. Keep everything and a declined confirmation
+ * before HeyGM started. Keep everything and a declined confirmation
  * change nothing; a confirmed reset quits, and the next start opens on the
  * welcome screen.
  */
@@ -55,7 +55,7 @@ async function opensFresh(userDataDir: string, homeDir: string) {
   }
 }
 
-test("the saved-data refusal resets Infinitary once the person confirms", async () => {
+test("the saved-data refusal resets HeyGM once the person confirms", async () => {
   test.setTimeout(3 * 60_000);
   const userDataDir = scratchDir("reset-refusal-");
   const db = openDatabase(userDataDir);
@@ -106,7 +106,7 @@ test("the saved-data refusal resets Infinitary once the person confirms", async 
   }
 });
 
-test("Infinitary could not start offers Try again and Reset Infinitary", async () => {
+test("HeyGM could not start offers Try again and Reset HeyGM", async () => {
   test.setTimeout(3 * 60_000);
   const userDataDir = scratchDir("reset-could-not-start-");
   const homeDir = scratchDir("reset-could-not-start-home-");
@@ -132,7 +132,7 @@ test("Infinitary could not start offers Try again and Reset Infinitary", async (
       await launched.close();
     });
 
-    await test.step("Reset Infinitary asks first, then resets with no first mate running", async () => {
+    await test.step("Reset HeyGM asks first, then resets with no first mate running", async () => {
       const launched = await stuck();
       await askAndKeep(launched.page);
       // An isolated folder has no system confirmation, so the question alone confirms.

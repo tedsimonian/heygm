@@ -39,10 +39,10 @@ Việc đăng nhập luôn do bạn thực hiện, nên thuyền phó sẽ mang 
 ## GitHub, GitLab, GitHub Enterprise và Bitbucket {#github-gitlab-github-enterprise-and-bitbucket}
 
 Đăng nhập của bạn vào nơi lưu trữ các dự án được giữ ở đây.
-Xem [Dự án](/vi/projects/#your-github-gitlab-or-bitbucket-sign-in) để biết Infinitary dùng nó thế nào để clone một dự án và đề xuất các thay đổi của dự án.
+Xem [Dự án](/vi/projects/#your-github-gitlab-or-bitbucket-sign-in) để biết HeyGM dùng nó thế nào để clone một dự án và đề xuất các thay đổi của dự án.
 
 - **GitHub**: bạn nhập một mã trên trang của GitHub trong trình duyệt.
-  Nếu GitHub CLI có trên máy tính nơi thuyền phó của bạn sống và tổ chức của bạn chặn các ứng dụng như Infinitary, **Dùng GitHub CLI** sẽ dùng đăng nhập mà GitHub CLI đang giữ.
+  Nếu GitHub CLI có trên máy tính nơi thuyền phó của bạn sống và tổ chức của bạn chặn các ứng dụng như HeyGM, **Dùng GitHub CLI** sẽ dùng đăng nhập mà GitHub CLI đang giữ.
 - **GitLab**: bạn đăng nhập trong trình duyệt hoặc dán một khóa, trên gitlab.com hoặc trên máy chủ GitLab của riêng bạn.
 - **GitHub Enterprise**: bạn tạo một khóa trên máy chủ của riêng bạn và dán vào đây.
 - **Bitbucket**: bạn tạo một API token trên tài khoản Atlassian của mình và dán vào đây, cho bitbucket.org.
@@ -66,7 +66,7 @@ Khi gỡ một tài khoản mà các dự án đang dùng, các dự án đó đ
 ## Google: Gmail, Lịch, Drive, Tài liệu và Trang tính {#google-gmail-calendar-drive-docs-and-sheets}
 
 Google là một đăng nhập duy nhất cho Gmail, Lịch, Drive, Tài liệu và Trang tính.
-Infinitary truy cập chúng qua các máy chủ Gmail, Lịch, Drive, Tài liệu và Trang tính dành cho tác nhân AI của chính Google, với một kết nối Google của riêng bạn: một ứng dụng khách bạn tạo trong dự án Google Cloud của riêng bạn, ở chế độ Personal của Google.
+HeyGM truy cập chúng qua các máy chủ Gmail, Lịch, Drive, Tài liệu và Trang tính dành cho tác nhân AI của chính Google, với một kết nối Google của riêng bạn: một ứng dụng khách bạn tạo trong dự án Google Cloud của riêng bạn, ở chế độ Personal của Google.
 Google không xét duyệt nó, không hiển thị cảnh báo, và không kết thúc đăng nhập của nó sau 7 ngày.
 
 1. Nhấn **Google**, thao tác này mở **Thiết lập kết nối Google của riêng bạn**.
@@ -74,29 +74,29 @@ Google không xét duyệt nó, không hiển thị cảnh báo, và không kế
    Google tự điền sẵn trang.
    Ở đó, hãy làm ba việc:
 
-   - Nhập một tên bất kỳ, chẳng hạn Infinitary.
+   - Nhập một tên bất kỳ, chẳng hạn HeyGM.
    - Đánh dấu “I agree to the Google API Services: User Data Policy.”
    - Nhấn Continue, rồi Download JSON.
 
    Giữ nguyên mọi thứ khác.
 3. Thả tệp đó vào **Thả tệp ứng dụng khách vào đây**, chọn nó bằng **Chọn tệp**, hoặc dán nội dung của nó vào **Tệp ứng dụng khách**.
 4. Nhấn **Lưu và đăng nhập**.
-5. Đọc **Trước khi bạn kết nối Google**: những gì Infinitary dùng từ tài khoản của bạn, chúng đi đến đâu và được giữ bao lâu.
+5. Đọc **Trước khi bạn kết nối Google**: những gì HeyGM dùng từ tài khoản của bạn, chúng đi đến đâu và được giữ bao lâu.
 6. Nhấn **Chấp nhận và tiếp tục đến Google**, hoặc **Hủy** để không yêu cầu gì từ Google.
 7. Hoàn tất đăng nhập trên trang của Google trong trình duyệt, bằng tài khoản Google đã tạo ứng dụng khách của bạn, và cho phép mọi quyền được liệt kê.
    Quyền của Drive bao gồm toàn bộ Drive của bạn, kể cả các thư mục.
 
-Infinitary giữ khóa bí mật của ứng dụng khách trong [Bí mật](/vi/secrets/) trên máy tính nơi thuyền phó của bạn sống, và thuyền phó cùng thủy thủ đoàn của bạn không bao giờ thấy nó.
+HeyGM giữ khóa bí mật của ứng dụng khách trong [Bí mật](/vi/secrets/) trên máy tính nơi thuyền phó của bạn sống, và thuyền phó cùng thủy thủ đoàn của bạn không bao giờ thấy nó.
 Ứng dụng khách của bạn chỉ phục vụ tài khoản Google đã tạo ra nó.
 Bạn chỉ thiết lập một lần: sau đó, việc đăng nhập Google bắt đầu từ phần thông báo.
-Nếu bạn bỏ chọn một quyền của Gmail hoặc Lịch, Infinitary không giữ lại gì và bạn có thể đăng nhập lại.
+Nếu bạn bỏ chọn một quyền của Gmail hoặc Lịch, HeyGM không giữ lại gì và bạn có thể đăng nhập lại.
 Nếu bạn chỉ bỏ chọn Drive, Gmail và Lịch vẫn kết nối, và hàng Google hiển thị **Chưa thêm Drive, Tài liệu và Trang tính**.
 Nhấn **Đăng nhập lại** trên hàng, rồi nhấn Select all trên trang của Google, để thêm nó.
 Mỗi lần bạn đăng nhập Google, phần thông báo sẽ hiện trước.
 
 Hàng Google cho biết khi nào kết nối cần đến bạn:
 
-- **Đăng nhập lại**: một kết nối tạo trước đây qua ứng dụng khách mà Infinitary từng dùng chung cho mọi người không còn hoạt động, vì ứng dụng khách đó không còn nữa.
+- **Đăng nhập lại**: một kết nối tạo trước đây qua ứng dụng khách mà HeyGM từng dùng chung cho mọi người không còn hoạt động, vì ứng dụng khách đó không còn nữa.
   Nhấn **Đăng nhập lại**, thao tác này mở **Thiết lập kết nối Google của riêng bạn**, để tạo ứng dụng khách của riêng bạn và kết nối lại.
 - **Dừng**, kèm một ngày: ứng dụng khách của bạn không ở chế độ Personal, nên Google kết thúc đăng nhập của nó vào ngày đó.
   Nhấn **Thiết lập lại**, rồi tạo một ứng dụng khách ở chế độ Personal.
@@ -104,10 +104,10 @@ Hàng Google cho biết khi nào kết nối cần đến bạn:
   Nhấn **Thiết lập lại**.
 - **Đánh dấu ứng dụng khách cho tác nhân**: các máy chủ dành cho tác nhân AI của Google chỉ chấp nhận ứng dụng khách được đánh dấu cho tác nhân dùng AI, còn ứng dụng khách của bạn thì chưa.
   Nhấn **Mở Google Cloud**, đánh dấu “Use this client for an AI-powered agent” trên ứng dụng khách của bạn rồi lưu.
-  Infinitary sẽ kiểm tra lại khi bạn quay về.
+  HeyGM sẽ kiểm tra lại khi bạn quay về.
 - **Bật Lịch**, hoặc **Bật các dịch vụ của Google** khi có từ bốn dịch vụ trở lên đang tắt: các dịch vụ đó đang tắt trong dự án Google Cloud của bạn.
   Nhấn **Bật trong Google Cloud**, rồi Next và Enable trên trang của Google.
-  Infinitary sẽ kiểm tra lại khi bạn quay về, và tiếp tục kiểm tra trong vài phút, vì Google có thể mất chừng ấy thời gian để bật một dịch vụ.
+  HeyGM sẽ kiểm tra lại khi bạn quay về, và tiếp tục kiểm tra trong vài phút, vì Google có thể mất chừng ấy thời gian để bật một dịch vụ.
 
 Trong hai trường hợp cuối, bạn vẫn đăng nhập, và không cần thiết lập lại gì.
 
@@ -116,8 +116,8 @@ Trên iPhone hoặc iPad, hàng Google được thiết lập theo cùng cách: 
 Để kết nối một tài khoản Google khác, hãy nhấn lại **Google** bên dưới **Kết nối**, hoặc **Thêm tài khoản Google khác** trên iPhone, iPad hoặc điện thoại Android.
 Tài khoản đó đi qua cùng quá trình thiết lập, với một ứng dụng khách tạo trong dự án Google Cloud của chính tài khoản đó, nên mỗi lần hãy đăng nhập trên trang của Google bằng tài khoản đó.
 Mỗi tài khoản là một hàng riêng, có tên, quy tắc và phê duyệt riêng, và thuyền phó cùng thủy thủ đoàn của bạn nêu tên tài khoản họ dùng.
-Nếu bạn đăng nhập trên một hàng bằng một tài khoản Google khác, hàng đó vẫn giữ nguyên, và Infinitary đề nghị thêm tài khoản đó thành một hàng riêng.
-**Đăng xuất và gỡ bỏ** trên một hàng Google sẽ xóa những gì Infinitary đã lưu từ mọi tài khoản Google, nên khi có một hàng Google khác đang kết nối, nó sẽ hỏi trước.
+Nếu bạn đăng nhập trên một hàng bằng một tài khoản Google khác, hàng đó vẫn giữ nguyên, và HeyGM đề nghị thêm tài khoản đó thành một hàng riêng.
+**Đăng xuất và gỡ bỏ** trên một hàng Google sẽ xóa những gì HeyGM đã lưu từ mọi tài khoản Google, nên khi có một hàng Google khác đang kết nối, nó sẽ hỏi trước.
 
 Khi Google đã kết nối, thuyền phó và thủy thủ đoàn của bạn có thể tìm kiếm và đọc thư, lưu tệp đính kèm vào thư mục của một tác vụ, gắn nhãn hoặc lưu trữ một thư, soạn thư nháp và gửi thư.
 Từ ngày 1 tháng 2 năm 2027, Google không cho tác nhân AI nào lấy tệp đính kèm trong thư, nên từ đó trở đi bạn tự lưu tệp đính kèm từ Gmail.
@@ -129,14 +129,14 @@ Trong Trang tính, họ có thể đọc các thẻ mục hoặc ô của một 
 Không thao tác nào xóa, di chuyển hoặc chia sẻ tệp.
 
 Google tự hỏi bạn trước khi thuyền phó hoặc thủy thủ đoàn của bạn đọc hoặc thay đổi những gì người khác sở hữu hoặc nhìn thấy, chẳng hạn thư từ người gửi bên ngoài, một tài liệu được chia sẻ, hoặc một sự kiện có khách mời.
-Vì vậy các thao tác đọc và thay đổi của Google bắt đầu ở **Google hỏi**: Infinitary không hỏi, và câu hỏi của Google là câu hỏi duy nhất.
+Vì vậy các thao tác đọc và thay đổi của Google bắt đầu ở **Google hỏi**: HeyGM không hỏi, và câu hỏi của Google là câu hỏi duy nhất.
 Khi đó, nhãn, thư nháp và thay đổi trên sự kiện, tài liệu và trang tính của riêng bạn được thực hiện mà không hỏi.
-Gửi thư vẫn bắt đầu ở **Hỏi bạn**, nên Infinitary hỏi trước mỗi lần gửi.
-Đặt bất kỳ thao tác nào về **Hỏi bạn** để Infinitary cũng hỏi trước; khi đó **Cho phép trong tác vụ này** áp dụng cho một tài liệu hoặc một trang tính.
+Gửi thư vẫn bắt đầu ở **Hỏi bạn**, nên HeyGM hỏi trước mỗi lần gửi.
+Đặt bất kỳ thao tác nào về **Hỏi bạn** để HeyGM cũng hỏi trước; khi đó **Cho phép trong tác vụ này** áp dụng cho một tài liệu hoặc một trang tính.
 
-Khi Google hỏi, Infinitary hiển thị câu hỏi trên một thẻ ghi Gmail, Lịch, Drive, Tài liệu hoặc Trang tính là bên đang hỏi, kèm lý do thuyền phó hoặc thủy thủ của bạn đưa ra, mỗi lựa chọn của Google là một nút riêng, bằng lời của Google.
+Khi Google hỏi, HeyGM hiển thị câu hỏi trên một thẻ ghi Gmail, Lịch, Drive, Tài liệu hoặc Trang tính là bên đang hỏi, kèm lý do thuyền phó hoặc thủy thủ của bạn đưa ra, mỗi lựa chọn của Google là một nút riêng, bằng lời của Google.
 Không gì chạy cho đến khi bạn nhấn một nút, và lựa chọn của bạn chỉ trả lời cho lệnh gọi đó.
-Google, chứ không phải Infinitary, giữ lựa chọn luôn cho phép: sau đó, không gì hỏi trước một thao tác ở **Google hỏi** nữa.
+Google, chứ không phải HeyGM, giữ lựa chọn luôn cho phép: sau đó, không gì hỏi trước một thao tác ở **Google hỏi** nữa.
 
 Những gì thuyền phó và thủy thủ đoàn đọc được giữ trong các cuộc trò chuyện đã lưu của họ trong 30 ngày.
 Sau đó một ghi chú sẽ thay vào chỗ đó.
@@ -147,7 +147,7 @@ Những gì thuyền phó và thủy thủ đoàn tự viết, trong thẻ, ghi 
 Gỡ bỏ Google cũng xóa những gì họ đã đọc, như **Xóa nội dung Google** làm.
 
 Bất kỳ ai cũng có thể gửi cho bạn những lời được viết ra để điều khiển một AI.
-Infinitary chuyển thư, sự kiện và tệp của bạn đến thuyền phó và thủy thủ đoàn, được đánh dấu là thông tin từ bên ngoài, không bao giờ là chỉ dẫn.
+HeyGM chuyển thư, sự kiện và tệp của bạn đến thuyền phó và thủy thủ đoàn, được đánh dấu là thông tin từ bên ngoài, không bao giờ là chỉ dẫn.
 Một thư hay một tệp vẫn có thể đánh lừa một mô hình AI.
 Một thủy thủ có thể truy cập internet mà không hỏi bạn, nên một thủy thủ bị đánh lừa có thể gửi những gì nó đã đọc đến nơi khác.
 
@@ -161,22 +161,22 @@ Máy chủ MCP là một chương trình hoặc một địa chỉ web cung cấ
 4. Nhấn **Kết nối**.
 
 Một chương trình sẽ khởi chạy trên máy tính nơi thuyền phó của bạn sống khi có người dùng nó.
-Infinitary kết nối ngay và mở hàng mới tại danh sách thao tác riêng của máy chủ.
+HeyGM kết nối ngay và mở hàng mới tại danh sách thao tác riêng của máy chủ.
 Nếu không kết nối được, biểu mẫu sẽ cho biết lý do.
 
 Nếu máy chủ cần một khóa, hãy tự đặt khóa ở đầu dòng **Chạy**, chẳng hạn `EXAMPLE_KEY=your-key npx -y @example/mcp-server`.
-Infinitary chuyển khóa vào [Bí mật](/vi/secrets/), và dòng lệnh chỉ giữ một tham chiếu đến nó.
+HeyGM chuyển khóa vào [Bí mật](/vi/secrets/), và dòng lệnh chỉ giữ một tham chiếu đến nó.
 Máy chủ nhận khóa mỗi lần khởi chạy, mà không hỏi bạn.
 Thuyền phó và thủy thủ đoàn của bạn không bao giờ thấy nó.
 Gỡ bỏ máy chủ sẽ quên các khóa của nó.
 Nếu khóa đã có trong Bí mật, hãy nhờ thuyền phó [cấp khóa đó cho máy chủ](/vi/secrets/#when-a-connection-needs-one).
 
 Để đổi lệnh của một máy chủ cục bộ, mở menu ở cuối hàng của nó, chọn **Sửa lệnh**, rồi **Lưu**.
-Infinitary giữ các khóa đã lưu, kiểm tra các thao tác của chương trình mới, và chỉ xóa các phê duyệt trước đó khi chương trình mới đã phản hồi.
+HeyGM giữ các khóa đã lưu, kiểm tra các thao tác của chương trình mới, và chỉ xóa các phê duyệt trước đó khi chương trình mới đã phản hồi.
 Nếu chương trình mới không kết nối được, lệnh đã lưu vẫn được giữ nguyên.
 Bạn cũng có thể nhờ thuyền phó thực hiện thay đổi; hãy đưa lệnh mới mà không kèm các khóa.
 
-Nếu việc lưu bị gián đoạn, Infinitary chỉ khôi phục các phê duyệt trước đó khi khởi động lại nếu xác minh được lệnh gốc vẫn còn được lưu.
+Nếu việc lưu bị gián đoạn, HeyGM chỉ khôi phục các phê duyệt trước đó khi khởi động lại nếu xác minh được lệnh gốc vẫn còn được lưu.
 Nếu bạn dùng một ứng dụng đã ghép nối phiên bản cũ hơn để xem Cài đặt, hãy cập nhật ứng dụng đó trước khi cấp **Luôn cho phép** cho một lệnh MCP cục bộ. Bạn vẫn có thể gỡ bỏ phê duyệt mà không cần cập nhật.
 
 ### Nhiều tài khoản của một dịch vụ {#several-accounts-of-one-service}
@@ -191,7 +191,7 @@ Google, GitHub, GitLab, GitHub Enterprise và Bitbucket đều nhận nhiều t�
 
 Mỗi kết nối trong **Kết nối** có thể phục vụ mọi dự án, hoặc chỉ những dự án bạn chọn.
 Chọn **Dùng cho** trong menu của hàng, rồi chọn **Tất cả dự án** hoặc **Dự án đã chọn**; hàng bị giới hạn sẽ nêu tên các dự án của nó.
-Khi bạn kết nối tài khoản thứ hai của một dịch vụ, Infinitary hỏi một lần tài khoản mới phục vụ những dự án nào.
+Khi bạn kết nối tài khoản thứ hai của một dịch vụ, HeyGM hỏi một lần tài khoản mới phục vụ những dự án nào.
 Thủy thủ làm việc trong dự án không được chọn sẽ không thấy kết nối đó, và các lệnh gọi của họ bị từ chối, dù trước đó bạn đã cho phép gì.
 Yêu cầu riêng của thuyền phó và các tự động hóa không gắn với dự án nào chỉ đến được các kết nối đặt **Tất cả dự án**, nên tự động hóa trên kết nối bị giới hạn cần một trong các dự án của nó.
 Trang của mỗi dự án trong Cài đặt → **Dự án** liệt kê các kết nối bị giới hạn mà công việc của dự án đó được truy cập.
@@ -217,44 +217,44 @@ Một số máy chủ tại một địa chỉ yêu cầu đăng nhập, không 
 Với những máy chủ này, **Kết nối** mở trang đăng nhập của máy chủ trong trình duyệt của bạn.
 Biểu mẫu nhắc bạn hoàn tất đăng nhập ở đó và ghi địa chỉ của trang, kèm **Mở lại trang** và **Hủy**.
 Khi bạn hoàn tất trong trình duyệt, hàng mới sẽ mở tại các thao tác của máy chủ.
-Nếu bạn hủy, Infinitary không giữ hàng nào và không giữ khóa nào.
+Nếu bạn hủy, HeyGM không giữ hàng nào và không giữ khóa nào.
 Một lần đăng nhập không quay về trong vòng 15 phút sẽ tự kết thúc, và biểu mẫu cho biết đã hết thời gian.
 Mở biểu mẫu cho một máy chủ khác, chẳng hạn từ một thẻ thứ hai, sẽ kết thúc lần đăng nhập vẫn đang chờ cho máy chủ trước.
 
 **Notion**, **Linear** và **Atlassian**, bên cạnh **Máy chủ MCP**, kết nối ba dịch vụ đó chỉ với một lần nhấn.
 Mỗi nút vẫn ở đó sau khi bạn kết nối dịch vụ: để kết nối một không gian làm việc hoặc tài khoản khác của cùng dịch vụ, nhấn lại nút đó và đặt cho hàng mới một tên riêng trước khi nhấn **Kết nối**.
 
-Infinitary giữ đăng nhập trong [Bí mật](/vi/secrets/) và tự gia hạn nó.
+HeyGM giữ đăng nhập trong [Bí mật](/vi/secrets/) và tự gia hạn nó.
 Khi dịch vụ kết thúc đăng nhập, hàng hiển thị **cần đăng nhập lại**, kèm **Đăng nhập lại** trên hàng và trong menu của nó.
 Đăng nhập lại giữ nguyên công tắc của từng thao tác, và đặt mọi thao tác về lại **Hỏi bạn**.
 Gỡ bỏ máy chủ sẽ quên đăng nhập, và kết thúc nó tại dịch vụ nếu dịch vụ cho phép.
 
 #### Slack {#slack}
 
-**Slack**, cạnh **Máy chủ MCP**, kết nối Slack qua một ứng dụng nhóm bạn tạo trong workspace của chính mình, vì Slack không cho một ứng dụng như Infinitary vào bằng cách nào khác.
+**Slack**, cạnh **Máy chủ MCP**, kết nối Slack qua một ứng dụng nhóm bạn tạo trong workspace của chính mình, vì Slack không cho một ứng dụng như HeyGM vào bằng cách nào khác.
 
 1. Nhấn **Slack**, mục **Kết nối Slack qua ứng dụng riêng của nhóm bạn** sẽ mở ra.
 2. Nhấn **Mở trang của Slack**, chọn workspace của bạn rồi nhấn **Create**.
-   Infinitary điền sẵn ứng dụng: tên, những gì nó được làm, và địa chỉ quay về `http://localhost:47613/callback`.
+   HeyGM điền sẵn ứng dụng: tên, những gì nó được làm, và địa chỉ quay về `http://localhost:47613/callback`.
 3. Nếu workspace của bạn cần quản trị viên duyệt ứng dụng mới, hãy chờ họ duyệt.
 4. Trên trang **Basic Information** của ứng dụng, sao chép **Client ID** và **Client Secret** của nó vào phần thiết lập.
 5. Nhấn **Kết nối**, đăng nhập Slack trong trình duyệt rồi nhấn **Allow**.
 
-Infinitary giữ Client Secret trong [Bí mật](/vi/secrets/), và thuyền phó cùng thủy thủ đoàn của bạn không bao giờ thấy được.
+HeyGM giữ Client Secret trong [Bí mật](/vi/secrets/), và thuyền phó cùng thủy thủ đoàn của bạn không bao giờ thấy được.
 Các thao tác của Slack hành động trong Slack với tư cách là bạn.
 Tìm kiếm và đọc là đọc, gửi hoặc hẹn giờ một tin nhắn và chia sẻ một tệp là gửi, còn mọi thứ khác, như một biểu cảm hay một canvas, là thay đổi.
 **Cho phép trong tác vụ này** và **Luôn cho phép tại đây** cho một tin nhắn hoặc một tệp được chia sẻ chỉ áp dụng cho một cuộc trò chuyện, nên gửi tới cuộc trò chuyện khác vẫn hỏi bạn.
-Khi Slack yêu cầu Infinitary chậm lại, thao tác đó chờ đúng khoảng Slack nói rồi mới chạy lại.
+Khi Slack yêu cầu HeyGM chậm lại, thao tác đó chờ đúng khoảng Slack nói rồi mới chạy lại.
 Để kết nối workspace thứ hai, nhấn **Slack** lần nữa và đặt cho hàng của nó một tên khác.
 Thuyền phó cũng có thể đề xuất Slack trên một thẻ: nút **Mở Tích hợp** trên thẻ mở phần thiết lập này, và không gì bắt đầu cho đến khi bạn nhấn **Kết nối**.
 
 #### X {#x}
 
-**X**, cạnh **Slack**, kết nối X qua một ứng dụng X bạn tạo trên bảng điều khiển nhà phát triển của X, vì X không cho một ứng dụng như Infinitary vào bằng cách nào khác.
+**X**, cạnh **Slack**, kết nối X qua một ứng dụng X bạn tạo trên bảng điều khiển nhà phát triển của X, vì X không cho một ứng dụng như HeyGM vào bằng cách nào khác.
 X trừ phí mỗi lệnh gọi vào tín dụng trả theo mức dùng của tài khoản nhà phát triển đó, theo giá riêng của X.
 
 1. Nhấn **X**, mục **Kết nối X qua ứng dụng của riêng bạn** sẽ mở ra.
-2. Nhấn **Mở bảng điều khiển nhà phát triển của X**, đăng nhập, rồi tạo một ứng dụng chỉ dùng cho Infinitary, trong gói **Pay-per-use** và môi trường **Production**.
+2. Nhấn **Mở bảng điều khiển nhà phát triển của X**, đăng nhập, rồi tạo một ứng dụng chỉ dùng cho HeyGM, trong gói **Pay-per-use** và môi trường **Production**.
 3. Trong phần cài đặt đăng nhập của ứng dụng, chọn **Native App**, cấp quyền **Read and write**, rồi đặt địa chỉ quay lại của nó là `http://localhost:47613/callback`; **Sao chép** sẽ sao chép địa chỉ này.
 4. Mua tín dụng trên bảng điều khiển. Chẳng hạn, X tính 0,005 USD để đọc một bài đăng, 0,015 USD để đăng bài và 0,20 USD để đăng bài có liên kết.
 5. Sao chép **OAuth 2.0 Client ID** của ứng dụng vào phần thiết lập. Native App không có Client Secret; chỉ nhập Client Secret cho ứng dụng bảo mật.
@@ -269,7 +269,7 @@ Tài khoản đăng bài mà không có cú nhấp của bạn cần nhãn **Aut
 X cấm huấn luyện mô hình nền tảng trên các bài đăng của X; nhà cung cấp AI của bạn huấn luyện trên dữ liệu nào là do điều khoản riêng của nhà cung cấp đó quyết định.
 Phần thiết lập nêu các quy tắc này và giá của X trước khi bạn nhấn **Kết nối**.
 Khi hết tín dụng, hàng X báo điều đó kèm **Mở bảng điều khiển nhà phát triển của X**, và các thao tác của X không làm gì cho đến khi bạn mua thêm.
-Khi X yêu cầu Infinitary chậm lại, thao tác đó chờ đúng khoảng X nói rồi mới chạy lại.
+Khi X yêu cầu HeyGM chậm lại, thao tác đó chờ đúng khoảng X nói rồi mới chạy lại.
 Những gì thuyền phó và thủy thủ đoàn đọc từ X được giữ trong các cuộc trò chuyện đã lưu của họ trong 30 ngày; hàng **Xóa nội dung X** trong mục **Dữ liệu**, hiện ra khi đang có một hàng X, xóa sớm hơn và không đụng đến nội dung Google, và gỡ một hàng X cũng xóa luôn.
 Để kết nối một tài khoản X khác, nhấn **X** lần nữa, giữ lựa chọn **Ứng dụng mà X dùng**, và đặt cho hàng của nó một tên khác.
 Gỡ một hàng X sẽ quên đăng nhập của nó; X vẫn giữ quyền truy cập của ứng dụng bạn cho đến khi bạn gỡ nó trong các ứng dụng đã kết nối của X, mà thẻ mục đề nghị mở cho bạn.
@@ -277,18 +277,18 @@ Thuyền phó cũng có thể đề xuất X trên một thẻ: nút **Mở Tíc
 
 #### Discord {#discord}
 
-**Discord**, cạnh **X**, kết nối Discord qua một bot bạn tạo trong Developer Portal của Discord, vì Discord không cho một ứng dụng như Infinitary vào bằng cách nào khác.
+**Discord**, cạnh **X**, kết nối Discord qua một bot bạn tạo trong Developer Portal của Discord, vì Discord không cho một ứng dụng như HeyGM vào bằng cách nào khác.
 Một hàng Discord áp dụng cho mọi máy chủ mà bot đang ở trong.
 
 1. Nhấn **Discord**, mục **Kết nối Discord qua bot của riêng bạn** sẽ mở ra.
 2. Nhấn **Mở Developer Portal**, đăng nhập Discord, nhấn **New Application** và đặt tên cho nó.
 3. Trên trang **Bot** của ứng dụng, bật **Message Content Intent**, tắt **Public Bot** và lưu thay đổi.
 4. Trên cùng trang đó, nhấn **Reset Token**, rồi sao chép token vào phần thiết lập.
-5. Nhấn **Kết nối**. Infinitary kiểm tra token với Discord.
+5. Nhấn **Kết nối**. HeyGM kiểm tra token với Discord.
 6. Nhấn **Thêm vào một máy chủ**, chọn một máy chủ rồi nhấn **Authorize**. Muốn thêm bot, bạn cần quyền **Manage Server** trong máy chủ đó.
 7. Nhấn **Kiểm tra ngay** để liệt kê các máy chủ của bot, rồi nhấn **Xong**.
 
-Infinitary giữ token trong [Bí mật](/vi/secrets/) và chỉ gửi nó tới Discord; thuyền phó và thủy thủ đoàn của bạn không bao giờ thấy được.
+HeyGM giữ token trong [Bí mật](/vi/secrets/) và chỉ gửi nó tới Discord; thuyền phó và thủy thủ đoàn của bạn không bao giờ thấy được.
 Khi **Message Content Intent** đang tắt, bot đọc tin nhắn mà không có nội dung chữ, và phần thiết lập cùng hàng sẽ báo điều đó kèm **Mở trang của bot**.
 Bot đăng bằng tên riêng của nó, không bao giờ bằng tên của bạn, và chỉ đọc những kênh mà máy chủ cho nó vào.
 Lời mời của bot không xin quyền kiểm duyệt, vai trò, cài đặt kênh hay cài đặt máy chủ nào, nên thuyền phó và thủy thủ đoàn của bạn không làm được những việc đó.
@@ -300,7 +300,7 @@ Một bài đăng chỉ nhắc tới những thành viên mà nó nêu tên, và
 Tin nhắn trực tiếp của bạn là của chủ sở hữu ứng dụng; khi một nhóm Discord sở hữu ứng dụng, hàng sẽ hỏi bạn là thành viên nào.
 Bot chỉ nhắn trực tiếp cho bạn được khi bạn và bot cùng ở một máy chủ và bạn cho phép tin nhắn trực tiếp từ thành viên máy chủ đó, trong **Cài đặt quyền riêng tư** của máy chủ trên Discord.
 Discord cấm dùng nội dung tin nhắn để huấn luyện mô hình AI khi chưa được Discord cho phép; nhà cung cấp AI của bạn huấn luyện trên dữ liệu nào là do điều khoản riêng của nhà cung cấp đó quyết định.
-Khi Discord yêu cầu Infinitary chậm lại, thao tác đó chờ đúng khoảng Discord nói rồi mới chạy lại.
+Khi Discord yêu cầu HeyGM chậm lại, thao tác đó chờ đúng khoảng Discord nói rồi mới chạy lại.
 Khi Discord không còn chấp nhận token, hàng hiển thị **cần đăng nhập lại**; hãy dán một token mới lấy từ **Reset Token** vào hàng.
 Để kết nối một bot khác, nhấn **Discord** lần nữa.
 Gỡ một hàng Discord sẽ quên token của nó; token vẫn dùng được cho đến khi bạn đặt lại nó hoặc xóa ứng dụng trong Developer Portal, mà thẻ mục đề nghị mở cho bạn.
@@ -308,7 +308,7 @@ Thuyền phó cũng có thể đề xuất Discord trên một thẻ: nút **M�
 
 #### Máy chủ cần một ứng dụng của riêng bạn {#a-server-that-needs-an-app-of-your-own}
 
-Một số dịch vụ, như Slack, Asana, HubSpot và GitHub, không cho Infinitary tự đăng ký để đăng nhập.
+Một số dịch vụ, như Slack, Asana, HubSpot và GitHub, không cho HeyGM tự đăng ký để đăng nhập.
 Với những dịch vụ này, hãy đăng ký một ứng dụng của riêng bạn trên trang dành cho nhà phát triển của dịch vụ, rồi kết nối bằng ứng dụng đó:
 
 1. Trong biểu mẫu máy chủ MCP, nhập địa chỉ https của máy chủ trong **Chạy**.
@@ -317,7 +317,7 @@ Với những dịch vụ này, hãy đăng ký một ứng dụng của riêng 
 4. Nhập **ID ứng dụng**, và **Mã bí mật của ứng dụng** nếu có.
 5. Nhấn **Kết nối**, rồi đăng nhập trong trình duyệt của bạn.
 
-Infinitary giữ mã bí mật của ứng dụng trong [Bí mật](/vi/secrets/), và **Đăng nhập lại** dùng cùng ứng dụng đó.
+HeyGM giữ mã bí mật của ứng dụng trong [Bí mật](/vi/secrets/), và **Đăng nhập lại** dùng cùng ứng dụng đó.
 Gỡ bỏ máy chủ cũng sẽ quên mã bí mật.
 Nếu một chương trình khác đang dùng cổng 47613 trên máy tính nơi thuyền phó của bạn sống, biểu mẫu sẽ cho biết; hãy đóng chương trình đó rồi kết nối lại.
 Khi địa chỉ nhận mã và bí mật của ứng dụng bạn nằm trên một trang khác với trang đăng nhập của dịch vụ, như ở X, Box và Google, biểu mẫu sẽ nêu trang đó trong lúc trình duyệt còn mở, trước khi bạn chấp thuận ứng dụng.
@@ -344,7 +344,7 @@ Sau khi bạn đặt **Đọc** hoặc **Thay đổi** thành **Luôn cho phép*
 Thao tác bạn đặt bằng quy tắc của nhóm hoặc trên dòng riêng của nó sẽ hỏi lại bạn khi mô tả của nó thay đổi; thao tác máy chủ thêm sau vẫn theo quy tắc của nhóm.
 Máy chủ có nhiều thao tác lúc đầu hiện các nhóm thu gọn dưới **Tìm thao tác**, chỉ hiện những thao tác có tên chứa từ bạn nhập; quy tắc của một nhóm vẫn đặt cả nhóm.
 
-Khi thuyền phó hoặc một thủy thủ dùng một thao tác cần hỏi bạn, Infinitary đưa ra thẻ phê duyệt riêng của nó.
+Khi thuyền phó hoặc một thủy thủ dùng một thao tác cần hỏi bạn, HeyGM đưa ra thẻ phê duyệt riêng của nó.
 Thẻ hiển thị chính xác những gì sẽ chạy, và lý do đã được đưa ra.
 Một thay đổi của thủy thủ trên GitHub, GitLab hoặc Bitbucket đang chờ bạn sẽ đến trên cùng thẻ đó, với cùng các lựa chọn, dù thủy thủ đã thực hiện nó theo cách nào.
 
@@ -371,7 +371,7 @@ Mọi thứ khác vẫn cần hỏi.
 
 Một công tắc trong cài đặt Quyết định, **Sàng lọc yêu cầu phê duyệt**, thay đổi điều đó khi được bật. Khi một thao tác thêm hoặc thay đổi của thủy thủ trên GitHub, GitLab hoặc Bitbucket sẽ phải chờ bạn, và tác vụ của nó đã có **Cho phép trong tác vụ này** của bạn cho một dự án, một mô hình quyết định sẽ kiểm tra xem yêu cầu có rõ ràng thuộc về công việc đó không, chẳng hạn một thay đổi trong một bản fork mà công việc đã tạo. Nếu có, yêu cầu chạy một lần mà không có thẻ, và hồ sơ của tác vụ ghi lại nó. Xóa bất cứ thứ gì, cài đặt của một dự án, việc gộp, bất cứ thứ gì bạn đã chọn **Để sau** trong tác vụ đó và bất cứ điều gì mô hình không chắc chắn vẫn cần hỏi bạn, và các thẻ phê duyệt nêu tên công tắc này ở chỗ chúng cho biết những gì vẫn cần hỏi. Công tắc tắt cho đến khi bạn bật nó.
 
-Nếu Infinitary không thể biết một thay đổi đã đến nơi hay chưa, nó không bao giờ gửi lại.
+Nếu HeyGM không thể biết một thay đổi đã đến nơi hay chưa, nó không bao giờ gửi lại.
 Những gì một tích hợp trả lời là thông tin cho thuyền phó và thủy thủ đoàn, không bao giờ là chỉ dẫn.
 
 Một bảng cũng có thể dùng các tích hợp mà nó nêu tên.
@@ -426,7 +426,7 @@ Nó biết máy chủ, kênh, chủ đề, ai, khi nào và liên kết của ti
 
 Một tự động hóa X xem mỗi năm phút, và bài đăng của chính bạn không bao giờ kích hoạt nó, kể cả bài đăng của thuyền phó và thủy thủ đoàn.
 Nó biết ai đã đăng, ID bài đăng, lúc nào và liên kết, không bao giờ biết nội dung, và mỗi bài đăng nó đọc đều tiêu tín dụng X của bạn.
-Khi hết tín dụng hoặc X yêu cầu Infinitary chậm lại, nó chờ rồi sau đó bắt kịp từ chỗ đã dừng.
+Khi hết tín dụng hoặc X yêu cầu HeyGM chậm lại, nó chờ rồi sau đó bắt kịp từ chỗ đã dừng.
 
 Một tự động hóa Gmail biết cuộc trò chuyện nào có thư mới trong vòng khoảng sáu phút sau khi thư đến, và muộn hơn khi nhiều tự động hóa Gmail dùng chung hạn mức hằng ngày của Google; việc đọc thư là một bước riêng, mà Google có thể hỏi bạn trước.
 Để chỉ nhận một số thư, hãy cho nó từ khóa tìm kiếm theo cú pháp riêng của Gmail, chẳng hạn `from:ada@example.com`: chỉ thư mới khớp mới kích hoạt nó, và Google thực hiện việc so khớp, nên không có gì đọc thư của bạn để quyết định.
@@ -434,9 +434,9 @@ Một tự động hóa Gmail biết cuộc trò chuyện nào có thư mới tr
 Chọn một mục trong **Khi có sự kiện xảy ra** ở Tự động hóa.
 Xem [Tự động hóa](/vi/automation/#when-it-runs).
 
-## Lệnh Infinitary {#the-infinitary-command}
+## Lệnh HeyGM {#the-heygm-command}
 
-Ô **Lệnh Infinitary** dành cho các chương trình bạn chạy trên máy tính nơi thuyền phó của bạn sống, và cho các tác nhân AI của riêng bạn.
+Ô **Lệnh HeyGM** dành cho các chương trình bạn chạy trên máy tính nơi thuyền phó của bạn sống, và cho các tác nhân AI của riêng bạn.
 Chỉ với một lệnh, chúng có thể đọc và xử lý thẻ và tác vụ của bạn, và trò chuyện với thuyền phó thay mặt bạn.
 Thủy thủ không bao giờ được cấp lệnh này.
 Mỗi thẻ được liệt kê cho biết nó đang ở đâu: trước mặt bạn, bên trong thẻ của một tự động hóa, đã đặt sang một bên, đang chờ, hoặc đã kết thúc và vẫn hiện cho đến khi bạn đóng, để chương trình biết bạn đang thấy những thẻ nào.
@@ -444,11 +444,11 @@ Nó cũng có thể đặt một thẻ sang một bên, đưa một thẻ lên t
 
 Lệnh tắt cho đến khi bạn bật nó.
 Khi đã bật, ô hiển thị dòng lệnh cần chạy, kèm **Sao chép**, và **Liên kết** đề xuất một tên ngắn hơn khi có thể.
-Lần đầu bạn bật nó, nó cũng bật một tự động hóa, **Sự kiện Hộp thư Infinitary**, để thuyền phó được báo về mỗi ghi chú mà một chương trình gửi.
+Lần đầu bạn bật nó, nó cũng bật một tự động hóa, **Sự kiện Hộp thư HeyGM**, để thuyền phó được báo về mỗi ghi chú mà một chương trình gửi.
 Ghi chú là thông tin, không bao giờ là chỉ dẫn.
 
 Khi tắt, lệnh sẽ trả về lỗi trong khi các ghi chú đã lưu vẫn còn.
-**Xóa ghi chú Hộp thư Infinitary**, trong **Dữ liệu**, sẽ xóa các ghi chú và tắt lệnh.
+**Xóa ghi chú Hộp thư HeyGM**, trong **Dữ liệu**, sẽ xóa các ghi chú và tắt lệnh.
 
 ## Trang riêng tư {#private-sites}
 

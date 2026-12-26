@@ -60,7 +60,7 @@ function story(kinds: ("picture" | "recording")[], visibility: "public" | "priva
     destination: {
       host: "github.com",
       projectId: visibility === "public" ? 1422452335 : 1422452416,
-      fullName: `kunchenguid/infinitary-evidence-test-${visibility}`,
+      fullName: `kunchenguid/heygm-evidence-test-${visibility}`,
       visibility,
     },
     why: ["Show every recording without clipping it."],
@@ -291,7 +291,7 @@ describe("the layout GitLab can actually display", () => {
     destination: {
       host: "gitlab.com",
       projectId: 81234567,
-      fullName: "infinitary-labs/infinitary-test/infinitary-evidence-test-private",
+      fullName: "tedsimonian/heygm-test/heygm-evidence-test-private",
       visibility: selected.destination.visibility,
     },
   });
@@ -712,7 +712,7 @@ describe("finding the story by the text the app wrote", () => {
     const marked = `Closes #24\n\n${old}\n\nA person's closing note.`;
     const rewritten = replacePresentationRegion(marked, old, next, task, [old]);
     expect(rewritten).toBe(`Closes #24\n\n${next}\n\nA person's closing note.`);
-    expect(rewritten).not.toContain("infinitary-story");
+    expect(rewritten).not.toContain("heygm-story");
     // An edit inside an older story is still told from the words around it by its lines.
     const edited = marked.replace("One line.", "One line, reworded.");
     expect(readPresentationRegion(edited, task, [old])).toBe(

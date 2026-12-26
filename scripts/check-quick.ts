@@ -34,12 +34,12 @@ export function fixSteps(files: readonly string[]): Step[] {
  * their generator records rather than whole folders.
  */
 const PHONE_GENERATORS: Record<string, RegExp> = {
-  "generate-phone-contract": /^(?:docs\/contract\.json$|src\/(?:core|shared|renderer|panels)\/|ios\/Infinitary\/InfinitaryKit\/|android\/kit\/)/,
-  "generate-phone-theme": /^(?:\.claude\/skills\/infinitary-design\/tokens\/|src\/shared\/|android\/app\/src\/main\/res\/|ios\/Infinitary\/InfinitaryApp\/Assets\.xcassets\/)/,
+  "generate-phone-contract": /^(?:docs\/contract\.json$|src\/(?:core|shared|renderer|panels)\/|ios\/HeyGM\/HeyGMKit\/|android\/kit\/)/,
+  "generate-phone-theme": /^(?:\.claude\/skills\/heygm-design\/tokens\/|src\/shared\/|android\/app\/src\/main\/res\/|ios\/HeyGM\/HeyGMApp\/Assets\.xcassets\/)/,
   "generate-phone-scene": /^(?:src\/(?:renderer|shared|panels)\/|tests\/helpers\/phoneScene|resources\/runbooks\/)/,
   "generate-phone-conversation": /^(?:src\/(?:core|shared)\/|tests\/helpers\/|resources\/runbooks\/|packaging\/release-)/,
-  "generate-phone-cards": /^(?:ios\/Infinitary\/CardRuntime\/|src\/shared\/i18n\/|src\/renderer\/src\/(?:design\/assets\/fonts\/|plugins\/frames\/))/,
-  "generate-phone-settings": /^(?:ios\/Infinitary\/SettingsRuntime\/|src\/(?:renderer|shared)\/)/,
+  "generate-phone-cards": /^(?:ios\/HeyGM\/CardRuntime\/|src\/shared\/i18n\/|src\/renderer\/src\/(?:design\/assets\/fonts\/|plugins\/frames\/))/,
+  "generate-phone-settings": /^(?:ios\/HeyGM\/SettingsRuntime\/|src\/(?:renderer|shared)\/)/,
 };
 
 // Read by every generator: what builds them, and their own output, which a hand edit puts out of step.

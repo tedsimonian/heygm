@@ -40,7 +40,7 @@ vi.setConfig({ testTimeout: 10_000 });
  * never yields, so no turn starts and no tokens are spent; it reads the
  * model list and closes. It signs nobody in and opens no browser. It runs
  * under the production credential boundary: the installed executable (or
- * INFINITARY_CLAUDE_CLI), the machine's default login with CLAUDE_CONFIG_DIR
+ * HEYGM_CLAUDE_CLI), the machine's default login with CLAUDE_CONFIG_DIR
  * unset, and no ambient key. Since F14 the app ships no client, so this is
  * the one suite that deliberately spawns the developer's own Claude Code.
  *
@@ -72,7 +72,7 @@ describeWithClaude("the routed Claude models (live catalog probe)", () => {
   // The client reads the host's environment here, and keeps its own scratch,
   // which it never removes, in /tmp/claude-<uid> unless this names a folder.
   beforeEach(() => {
-    vi.stubEnv("CLAUDE_CODE_TMPDIR", scratchDir("infinitary-claude-model-probe-tmp-"));
+    vi.stubEnv("CLAUDE_CODE_TMPDIR", scratchDir("heygm-claude-model-probe-tmp-"));
   });
   afterEach(() => {
     vi.unstubAllEnvs();

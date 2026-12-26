@@ -52,7 +52,7 @@ function runNode(script: string, args: string[] = []) {
 
 const temporaryDirs: string[] = [];
 function temporaryDir() {
-  const dir = mkdtempSync(join(tmpdir(), "infinitary-local-codesign-"));
+  const dir = mkdtempSync(join(tmpdir(), "heygm-local-codesign-"));
   temporaryDirs.push(dir);
   return dir;
 }
@@ -71,7 +71,7 @@ describe("local signing material never reaches the repository", () => {
     `;
     const result = spawnSync(process.execPath, ["--input-type=module", "-e", source], {
       encoding: "utf8",
-      env: { ...process.env, INFINITARY_LOCAL_CODESIGN_DIR: "" },
+      env: { ...process.env, HEYGM_LOCAL_CODESIGN_DIR: "" },
     });
     expect(result.status, result.stderr).toBe(0);
     // A reinstall wipes node_modules and a clone wipes nothing else; the
@@ -198,20 +198,19 @@ describe.skipIf(!onMacOS)("a routine `pnpm dev` never opens the signing keychain
     const codesignLog = join(dir, "codesign.log");
     const verifyCount = join(dir, "verify-count");
     writeFileSync(verifyCount, "0");
-    const keychain = join(dir, "infinitary-local.keychain-db");
-    const requirement =
-      'identifier "com.getinfinitary.infinitary.dev" and certificate leaf = H"abc"';
+    const keychain = join(dir, "heygm-local.keychain-db");
+    const requirement = 'identifier "com.heygm.heygm.dev" and certificate leaf = H"abc"';
     const env: NodeJS.ProcessEnv = {
       ...process.env,
-      INFINITARY_LOCAL_CODESIGN_DIR: dir,
-      INFINITARY_SECURITY_BIN: fakeSecurity,
-      INFINITARY_CODESIGN_BIN: fakeCodesign,
-      INFINITARY_FAKE_SECURITY_LOG: securityLog,
-      INFINITARY_FAKE_CODESIGN_LOG: codesignLog,
-      INFINITARY_FAKE_SECURITY_MODE: mode,
-      INFINITARY_FAKE_KEYCHAIN: keychain,
-      INFINITARY_FAKE_VERIFY_COUNT: verifyCount,
-      INFINITARY_FAKE_REQUIREMENT: requirement,
+      HEYGM_LOCAL_CODESIGN_DIR: dir,
+      HEYGM_SECURITY_BIN: fakeSecurity,
+      HEYGM_CODESIGN_BIN: fakeCodesign,
+      HEYGM_FAKE_SECURITY_LOG: securityLog,
+      HEYGM_FAKE_CODESIGN_LOG: codesignLog,
+      HEYGM_FAKE_SECURITY_MODE: mode,
+      HEYGM_FAKE_KEYCHAIN: keychain,
+      HEYGM_FAKE_VERIFY_COUNT: verifyCount,
+      HEYGM_FAKE_REQUIREMENT: requirement,
       APP: join(dir, "Electron.app"),
     };
     return { dir, securityLog, codesignLog, keychain, requirement, env };
@@ -308,7 +307,7 @@ describe.skipIf(!onMacOS)("signing opens the keychain only to sign", () => {
         "-days",
         "1",
         "-subj",
-        "/CN=Infinitary Local Dev",
+        "/CN=HeyGM Local Dev",
         "-keyout",
         join(dir, "key.pem"),
         "-out",
@@ -318,22 +317,22 @@ describe.skipIf(!onMacOS)("signing opens the keychain only to sign", () => {
     );
     writeFileSync(join(dir, "secret"), "test-secret\n", { mode: 0o600 });
     writeFileSync(join(dir, "local-codesign.p12"), "bundle");
-    const keychain = join(dir, "infinitary-local.keychain-db");
+    const keychain = join(dir, "heygm-local.keychain-db");
     const searchList = join(dir, "search-list");
     writeFileSync(searchList, `${LOGIN_KEYCHAIN}\n`);
     const env: NodeJS.ProcessEnv = {
       ...process.env,
-      INFINITARY_LOCAL_CODESIGN_DIR: dir,
-      INFINITARY_SECURITY_BIN: fakeSecurity,
-      INFINITARY_CODESIGN_BIN: fakeCodesign,
-      INFINITARY_FAKE_SECURITY_LOG: securityLog,
-      INFINITARY_FAKE_CODESIGN_LOG: codesignLog,
-      INFINITARY_FAKE_SEARCH_LIST: searchList,
-      INFINITARY_FAKE_SECURITY_MODE: "signing",
-      INFINITARY_FAKE_KEYCHAIN: keychain,
-      INFINITARY_FAKE_VERIFY_COUNT: verifyCount,
-      INFINITARY_FAKE_VERIFY_FAIL_FIRST: "1",
-      INFINITARY_FAKE_REQUIREMENT: 'identifier "dev"',
+      HEYGM_LOCAL_CODESIGN_DIR: dir,
+      HEYGM_SECURITY_BIN: fakeSecurity,
+      HEYGM_CODESIGN_BIN: fakeCodesign,
+      HEYGM_FAKE_SECURITY_LOG: securityLog,
+      HEYGM_FAKE_CODESIGN_LOG: codesignLog,
+      HEYGM_FAKE_SEARCH_LIST: searchList,
+      HEYGM_FAKE_SECURITY_MODE: "signing",
+      HEYGM_FAKE_KEYCHAIN: keychain,
+      HEYGM_FAKE_VERIFY_COUNT: verifyCount,
+      HEYGM_FAKE_VERIFY_FAIL_FIRST: "1",
+      HEYGM_FAKE_REQUIREMENT: 'identifier "dev"',
       APP: join(dir, "Electron.app"),
     };
 
@@ -387,53 +386,51 @@ describe.skipIf(!onMacOS)("signing opens the keychain only to sign", () => {
   it("verify does not call security when the requirement file exists", () => {
     const dir = temporaryDir();
     const securityLog = join(dir, "security.log");
-    const requirement =
-      'identifier "com.getinfinitary.infinitary.dev" and certificate leaf = H"abc"';
+    const requirement = 'identifier "com.heygm.heygm.dev" and certificate leaf = H"abc"';
     writeFileSync(join(dir, "designated-requirement.txt"), `${requirement}\n`);
     writeFileSync(join(dir, "verify-count"), "0");
     const env: NodeJS.ProcessEnv = {
       ...process.env,
-      INFINITARY_LOCAL_CODESIGN_DIR: dir,
-      INFINITARY_SECURITY_BIN: fakeSecurity,
-      INFINITARY_CODESIGN_BIN: fakeCodesign,
-      INFINITARY_FAKE_SECURITY_LOG: securityLog,
-      INFINITARY_FAKE_CODESIGN_LOG: join(dir, "codesign.log"),
-      INFINITARY_FAKE_SECURITY_MODE: "routine",
-      INFINITARY_FAKE_KEYCHAIN: join(dir, "infinitary-local.keychain-db"),
-      INFINITARY_FAKE_VERIFY_COUNT: join(dir, "verify-count"),
-      INFINITARY_FAKE_REQUIREMENT: requirement,
+      HEYGM_LOCAL_CODESIGN_DIR: dir,
+      HEYGM_SECURITY_BIN: fakeSecurity,
+      HEYGM_CODESIGN_BIN: fakeCodesign,
+      HEYGM_FAKE_SECURITY_LOG: securityLog,
+      HEYGM_FAKE_CODESIGN_LOG: join(dir, "codesign.log"),
+      HEYGM_FAKE_SECURITY_MODE: "routine",
+      HEYGM_FAKE_KEYCHAIN: join(dir, "heygm-local.keychain-db"),
+      HEYGM_FAKE_VERIFY_COUNT: join(dir, "verify-count"),
+      HEYGM_FAKE_REQUIREMENT: requirement,
     };
     const result = spawnSync(process.execPath, [verifyScript, join(dir, "Electron.app")], {
       encoding: "utf8",
       env,
     });
     expect(result.status, result.stderr).toBe(0);
-    expect(result.stdout).toContain("Infinitary Local Dev");
+    expect(result.stdout).toContain("HeyGM Local Dev");
     expect(readCalls(securityLog)).toEqual([]);
   });
 
   it("verify --packaged checks the packaged app and leaves the dev Electron out", () => {
     const dir = temporaryDir();
     const codesignLog = join(dir, "codesign.log");
-    const requirement =
-      'identifier "com.getinfinitary.infinitary.dev" and certificate leaf = H"abc"';
+    const requirement = 'identifier "com.heygm.heygm.dev" and certificate leaf = H"abc"';
     writeFileSync(join(dir, "designated-requirement.txt"), `${requirement}\n`);
     const verifyCount = join(dir, "verify-count");
     writeFileSync(verifyCount, "0");
     const env: NodeJS.ProcessEnv = {
       ...process.env,
-      INFINITARY_LOCAL_CODESIGN_DIR: dir,
-      INFINITARY_SECURITY_BIN: fakeSecurity,
-      INFINITARY_CODESIGN_BIN: fakeCodesign,
-      INFINITARY_FAKE_SECURITY_LOG: join(dir, "security.log"),
-      INFINITARY_FAKE_CODESIGN_LOG: codesignLog,
-      INFINITARY_FAKE_SECURITY_MODE: "routine",
-      INFINITARY_FAKE_KEYCHAIN: join(dir, "infinitary-local.keychain-db"),
-      INFINITARY_FAKE_VERIFY_COUNT: verifyCount,
-      INFINITARY_FAKE_REQUIREMENT: requirement,
+      HEYGM_LOCAL_CODESIGN_DIR: dir,
+      HEYGM_SECURITY_BIN: fakeSecurity,
+      HEYGM_CODESIGN_BIN: fakeCodesign,
+      HEYGM_FAKE_SECURITY_LOG: join(dir, "security.log"),
+      HEYGM_FAKE_CODESIGN_LOG: codesignLog,
+      HEYGM_FAKE_SECURITY_MODE: "routine",
+      HEYGM_FAKE_KEYCHAIN: join(dir, "heygm-local.keychain-db"),
+      HEYGM_FAKE_VERIFY_COUNT: verifyCount,
+      HEYGM_FAKE_REQUIREMENT: requirement,
     };
     const { checkout, app } = devCheckout(dir);
-    const packaged = join(checkout, "dist", "mac-universal", "Infinitary Dev.app");
+    const packaged = join(checkout, "dist", "mac-universal", "HeyGM Dev.app");
     mkdirSync(packaged, { recursive: true });
     const verify = (args: string[]) =>
       spawnSync(process.execPath, [verifyScript, ...args], {
@@ -492,7 +489,7 @@ describe.skipIf(!onMacOS)("a keychain that refuses the stored secret", () => {
         "-days",
         "1",
         "-subj",
-        "/CN=Infinitary Local Dev",
+        "/CN=HeyGM Local Dev",
         "-keyout",
         key,
         "-out",
@@ -510,7 +507,7 @@ describe.skipIf(!onMacOS)("a keychain that refuses the stored secret", () => {
         "-in",
         certificate,
         "-name",
-        "Infinitary Local Dev",
+        "HeyGM Local Dev",
         "-out",
         join(dir, "local-codesign.p12"),
         "-passout",
@@ -520,9 +517,9 @@ describe.skipIf(!onMacOS)("a keychain that refuses the stored secret", () => {
     );
     rmSync(key);
     writeFileSync(join(dir, "secret"), `${STORED_SECRET}\n`, { mode: 0o600 });
-    const keychain = join(dir, "infinitary-local.keychain-db");
+    const keychain = join(dir, "heygm-local.keychain-db");
     writeFileSync(keychain, "another-password\nidentity\n");
-    const requirement = `identifier "com.getinfinitary.infinitary.dev" and certificate leaf = H"${certificateSha1(certificate)}"`;
+    const requirement = `identifier "com.heygm.heygm.dev" and certificate leaf = H"${certificateSha1(certificate)}"`;
     writeFileSync(join(dir, "designated-requirement.txt"), `${requirement}\n`);
     writeFileSync(join(dir, "search-list-dropped"), "dropped\n");
     const searchList = join(dir, "search-list");
@@ -533,20 +530,20 @@ describe.skipIf(!onMacOS)("a keychain that refuses the stored secret", () => {
     const codesignLog = join(dir, "codesign.log");
     const env: NodeJS.ProcessEnv = {
       ...process.env,
-      INFINITARY_LOCAL_CODESIGN_DIR: dir,
-      INFINITARY_SECURITY_BIN: fakeSecurity,
-      INFINITARY_CODESIGN_BIN: fakeCodesign,
-      INFINITARY_FAKE_SECURITY_LOG: securityLog,
-      INFINITARY_FAKE_CODESIGN_LOG: codesignLog,
-      INFINITARY_FAKE_SEARCH_LIST: searchList,
-      INFINITARY_FAKE_SECURITY_MODE: "signing",
-      INFINITARY_FAKE_KEYCHAIN_PASSWORDS: "1",
-      INFINITARY_FAKE_KEYCHAIN: keychain,
-      INFINITARY_FAKE_VERIFY_COUNT: verifyCount,
+      HEYGM_LOCAL_CODESIGN_DIR: dir,
+      HEYGM_SECURITY_BIN: fakeSecurity,
+      HEYGM_CODESIGN_BIN: fakeCodesign,
+      HEYGM_FAKE_SECURITY_LOG: securityLog,
+      HEYGM_FAKE_CODESIGN_LOG: codesignLog,
+      HEYGM_FAKE_SEARCH_LIST: searchList,
+      HEYGM_FAKE_SECURITY_MODE: "signing",
+      HEYGM_FAKE_KEYCHAIN_PASSWORDS: "1",
+      HEYGM_FAKE_KEYCHAIN: keychain,
+      HEYGM_FAKE_VERIFY_COUNT: verifyCount,
       // The stored requirement, then the identity's own: neither is met
       // until the dev Electron is signed again.
-      INFINITARY_FAKE_VERIFY_FAIL_FIRST: "2",
-      INFINITARY_FAKE_REQUIREMENT: requirement,
+      HEYGM_FAKE_VERIFY_FAIL_FIRST: "2",
+      HEYGM_FAKE_REQUIREMENT: requirement,
       APP: join(dir, "Electron.app"),
     };
     const unlockWithStoredSecret = () =>
@@ -645,7 +642,7 @@ describe.skipIf(!onMacOS)("a keychain that refuses the stored secret", () => {
     // date, and the app installs every working copy it makes; nobody is
     // there for the signing keychain. Every install stage only checks.
     for (const stage of ["preinstall", "install", "postinstall", "prepare"]) {
-      const installed = runAs(stage, { INFINITARY_FAKE_VERIFY_FAIL_FIRST: "100" });
+      const installed = runAs(stage, { HEYGM_FAKE_VERIFY_FAIL_FIRST: "100" });
       expect(installed.status, installed.stderr).toBe(0);
       expect(installed.stdout).toContain("does not carry the local code identity yet");
       expect(installed.stdout).toContain("pnpm dev");
@@ -676,7 +673,7 @@ describe.skipIf(!onMacOS)("signing borrows the search list and always hands it b
 
   function signingFixture() {
     const dir = temporaryDir();
-    const keychain = join(dir, "infinitary-local.keychain-db");
+    const keychain = join(dir, "heygm-local.keychain-db");
     const searchList = join(dir, "search-list");
     writeFileSync(searchList, `${LOGIN_KEYCHAIN}\n`);
     // A machine past its first install: the keychain is known off the list.
@@ -687,14 +684,14 @@ describe.skipIf(!onMacOS)("signing borrows the search list and always hands it b
     writeFileSync(target, "");
     const env: NodeJS.ProcessEnv = {
       ...process.env,
-      INFINITARY_LOCAL_CODESIGN_DIR: dir,
-      INFINITARY_SECURITY_BIN: fakeSecurity,
-      INFINITARY_CODESIGN_BIN: fakeCodesign,
-      INFINITARY_FAKE_SECURITY_LOG: join(dir, "security.log"),
-      INFINITARY_FAKE_CODESIGN_LOG: join(dir, "codesign.log"),
-      INFINITARY_FAKE_SEARCH_LIST: searchList,
-      INFINITARY_FAKE_SECURITY_MODE: "signing",
-      INFINITARY_FAKE_KEYCHAIN: keychain,
+      HEYGM_LOCAL_CODESIGN_DIR: dir,
+      HEYGM_SECURITY_BIN: fakeSecurity,
+      HEYGM_CODESIGN_BIN: fakeCodesign,
+      HEYGM_FAKE_SECURITY_LOG: join(dir, "security.log"),
+      HEYGM_FAKE_CODESIGN_LOG: join(dir, "codesign.log"),
+      HEYGM_FAKE_SEARCH_LIST: searchList,
+      HEYGM_FAKE_SECURITY_MODE: "signing",
+      HEYGM_FAKE_KEYCHAIN: keychain,
       TARGET: target,
     };
     const list = () => readFileSync(searchList, "utf8").split("\n").filter(Boolean);
@@ -723,7 +720,7 @@ describe.skipIf(!onMacOS)("signing borrows the search list and always hands it b
 
   it("takes the keychain back off the list when codesign fails", () => {
     const { dir, keychain, list, env } = signingFixture();
-    const result = runModule(signSource, { ...env, INFINITARY_FAKE_CODESIGN_SIGN_FAIL: "1" });
+    const result = runModule(signSource, { ...env, HEYGM_FAKE_CODESIGN_SIGN_FAIL: "1" });
     expect(result.status).not.toBe(0);
     expect(result.stderr).toContain("signing failed");
     expect(list()).toEqual([LOGIN_KEYCHAIN]);
@@ -736,7 +733,7 @@ describe.skipIf(!onMacOS)("signing borrows the search list and always hands it b
     const source = `
       import { readFileSync } from "node:fs";
       import { withLocalKeychainOnSearchList } from ${JSON.stringify(libPath)};
-      const read = () => readFileSync(process.env.INFINITARY_FAKE_SEARCH_LIST, "utf8");
+      const read = () => readFileSync(process.env.HEYGM_FAKE_SEARCH_LIST, "utf8");
       const out = {};
       out.resolved = await withLocalKeychainOnSearchList(async () => {
         await new Promise((resolve) => setTimeout(resolve, 50));
@@ -800,7 +797,7 @@ describe.skipIf(!onMacOS)("signing borrows the search list and always hands it b
     const { dir, keychain, list, env } = signingFixture();
     // The first signer stays inside codesign until the test releases it.
     const hold = holdIn(dir);
-    const first = signAsync({ ...env, INFINITARY_FAKE_CODESIGN_HOLD: hold });
+    const first = signAsync({ ...env, HEYGM_FAKE_CODESIGN_HOLD: hold });
     await insideCodesign(first, list, keychain);
 
     // A second signer starts, signs and finishes while the first is still
@@ -824,7 +821,7 @@ describe.skipIf(!onMacOS)("signing borrows the search list and always hands it b
   it("never takes the keychain off under a live signer on a routine install", async () => {
     const { dir, keychain, list, env } = signingFixture();
     const hold = holdIn(dir);
-    const signer = signAsync({ ...env, INFINITARY_FAKE_CODESIGN_HOLD: hold });
+    const signer = signAsync({ ...env, HEYGM_FAKE_CODESIGN_HOLD: hold });
     await insideCodesign(signer, list, keychain);
 
     // A checkout from before the signing lease drops the keychain whenever
@@ -852,7 +849,7 @@ describe.skipIf(!onMacOS)("signing borrows the search list and always hands it b
   it("recovers from a signer killed mid-step", async () => {
     const { dir, keychain, list, env } = signingFixture();
     const hold = holdIn(dir);
-    const signer = signAsync({ ...env, INFINITARY_FAKE_CODESIGN_HOLD: hold });
+    const signer = signAsync({ ...env, HEYGM_FAKE_CODESIGN_HOLD: hold });
     await insideCodesign(signer, list, keychain);
     signer.child.kill("SIGKILL");
     await signer.exited;
@@ -881,11 +878,11 @@ describe.skipIf(!onMacOS)("signing borrows the search list and always hands it b
 });
 
 /**
- * The signer before the Infinitary rename lived in ~/.firstmate-3000/local-codesign.
+ * The signer before the HeyGM rename lived in ~/.firstmate-3000/local-codesign.
  * It stays as it was, for a rollback: the signer reads, moves and deletes
- * nothing there, and makes its own material in ~/.infinitary/local-codesign.
+ * nothing there, and makes its own material in ~/.heygm/local-codesign.
  */
-describe("the signer from before the Infinitary rename", () => {
+describe("the signer from before the HeyGM rename", () => {
   function snapshot(dir: string) {
     return Object.fromEntries(
       readdirSync(dir, { recursive: true, encoding: "utf8" })
@@ -918,10 +915,10 @@ describe("the signer from before the Infinitary rename", () => {
       'identifier "com.kunchenguid.firstmate3000.dev" and certificate leaf = H"old"\n',
     );
     writeFileSync(join(oldDir, "search-list-dropped"), "dropped\n");
-    return { home, oldDir, newDir: join(home, ".infinitary", "local-codesign") };
+    return { home, oldDir, newDir: join(home, ".heygm", "local-codesign") };
   }
 
-  it("names its folder, keychain and certificate after Infinitary", () => {
+  it("names its folder, keychain and certificate after HeyGM", () => {
     const { home, newDir } = scratchHome();
     const source = `
       import { LOCAL_IDENTITY_NAME, localCodesignPaths } from ${JSON.stringify(libPath)};
@@ -930,14 +927,14 @@ describe("the signer from before the Infinitary rename", () => {
     const result = runModule(source, {
       ...process.env,
       HOME: home,
-      INFINITARY_LOCAL_CODESIGN_DIR: "",
+      HEYGM_LOCAL_CODESIGN_DIR: "",
       FM3000_LOCAL_CODESIGN_DIR: "",
     });
     expect(result.status, result.stderr).toBe(0);
     const out = JSON.parse(result.stdout) as { name: string; paths: Record<string, string> };
-    expect(out.name).toBe("Infinitary Local Dev");
+    expect(out.name).toBe("HeyGM Local Dev");
     expect(out.paths.dir).toBe(newDir);
-    expect(out.paths.keychain).toBe(join(newDir, "infinitary-local.keychain-db"));
+    expect(out.paths.keychain).toBe(join(newDir, "heygm-local.keychain-db"));
   });
 
   it.skipIf(!onMacOS)(
@@ -956,17 +953,17 @@ describe("the signer from before the Infinitary rename", () => {
       const env: NodeJS.ProcessEnv = {
         ...process.env,
         HOME: home,
-        INFINITARY_LOCAL_CODESIGN_DIR: newDir,
-        INFINITARY_SECURITY_BIN: fakeSecurity,
-        INFINITARY_CODESIGN_BIN: fakeCodesign,
-        INFINITARY_FAKE_SECURITY_LOG: securityLog,
-        INFINITARY_FAKE_CODESIGN_LOG: codesignLog,
-        INFINITARY_FAKE_SEARCH_LIST: searchList,
-        INFINITARY_FAKE_SECURITY_MODE: "signing",
-        INFINITARY_FAKE_KEYCHAIN: join(newDir, "infinitary-local.keychain-db"),
-        INFINITARY_FAKE_VERIFY_COUNT: verifyCount,
-        INFINITARY_FAKE_VERIFY_FAIL_FIRST: "1",
-        INFINITARY_FAKE_REQUIREMENT: 'identifier "dev"',
+        HEYGM_LOCAL_CODESIGN_DIR: newDir,
+        HEYGM_SECURITY_BIN: fakeSecurity,
+        HEYGM_CODESIGN_BIN: fakeCodesign,
+        HEYGM_FAKE_SECURITY_LOG: securityLog,
+        HEYGM_FAKE_CODESIGN_LOG: codesignLog,
+        HEYGM_FAKE_SEARCH_LIST: searchList,
+        HEYGM_FAKE_SECURITY_MODE: "signing",
+        HEYGM_FAKE_KEYCHAIN: join(newDir, "heygm-local.keychain-db"),
+        HEYGM_FAKE_VERIFY_COUNT: verifyCount,
+        HEYGM_FAKE_VERIFY_FAIL_FIRST: "1",
+        HEYGM_FAKE_REQUIREMENT: 'identifier "dev"',
         APP: join(home, "Electron.app"),
       };
       const source = `
@@ -981,9 +978,9 @@ describe("the signer from before the Infinitary rename", () => {
       const certificate = new X509Certificate(
         readFileSync(join(newDir, "local-codesign.cert.pem")),
       );
-      expect(certificate.subject).toContain("CN=Infinitary Local Dev");
+      expect(certificate.subject).toContain("CN=HeyGM Local Dev");
       expect(readFileSync(join(newDir, "designated-requirement.txt"), "utf8")).toMatch(
-        /^identifier "com\.getinfinitary\.infinitary\.dev" and certificate leaf = H"[0-9a-f]{40}"\n$/,
+        /^identifier "com\.heygm\.heygm\.dev" and certificate leaf = H"[0-9a-f]{40}"\n$/,
       );
 
       const calls = [...readCalls(securityLog), ...readCalls(codesignLog)];

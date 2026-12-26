@@ -46,24 +46,24 @@ export type StandInTailscaleConfig = {
 };
 
 /**
- * Writes an executable Node script that speaks the exact `infinitary-tailscale`
+ * Writes an executable Node script that speaks the exact `heygm-tailscale`
  * stdin/stdout JSON-lines and loopback TCP byte-forwarding protocol, for unit
- * and Playwright e2e tests (`INFINITARY_TAILSCALE_BIN`).
+ * and Playwright e2e tests (`HEYGM_TAILSCALE_BIN`).
  */
 export function writeTailscaleStandIn(dir: string, config: StandInTailscaleConfig = {}): string {
   mkdirSync(dir, { recursive: true });
-  const scriptPath = join(dir, "infinitary-tailscale-standin.mjs");
+  const scriptPath = join(dir, "heygm-tailscale-standin.mjs");
   const cfgJson = JSON.stringify({
     initialState: config.initialState ?? "Running",
     authUrl: config.authUrl ?? "https://login.tailscale.com/a/standin-auth",
     account: config.account ?? "alex@example.com",
     tailnet: config.tailnet ?? "example.com",
-    dnsName: config.dnsName ?? "infinitary-studio.tail1234.ts.net",
+    dnsName: config.dnsName ?? "heygm-studio.tail1234.ts.net",
     tailscaleIPs: config.tailscaleIPs ?? ["100.64.0.42"],
     keyExpiry: config.keyExpiry ?? "2027-06-15T00:00:00Z",
     magicDnsEnabled: config.magicDnsEnabled ?? true,
     httpsEnabled: config.httpsEnabled ?? true,
-    certDomains: config.certDomains ?? ["infinitary-studio.tail1234.ts.net"],
+    certDomains: config.certDomains ?? ["heygm-studio.tail1234.ts.net"],
     peerListenFile: config.peerListenFile ?? "",
     caller: config.caller ?? {
       nodeName: "alex-iphone",
@@ -94,7 +94,7 @@ function emit(obj) {
 }
 
 let state = cfg.initialState;
-let hostname = "infinitary-computer";
+let hostname = "heygm-computer";
 let token = "";
 let forwardAddr = "";
 let dialServer = null;

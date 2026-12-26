@@ -89,7 +89,7 @@ const TRACE = { included_categories: ["toplevel"], excluded_categories: ["*"] };
 test.setTimeout(420_000);
 test.skip(
   !GRADES_BUDGETS || process.platform !== "darwin",
-  "a perf run on a Mac: INFINITARY_PERF_BUDGETS=1, journeys.yml with perf or verify.yml with perf",
+  "a perf run on a Mac: HEYGM_PERF_BUDGETS=1, journeys.yml with perf or verify.yml with perf",
 );
 
 /** One stall in words: its wall and processor time, and its call path, innermost first. */
@@ -205,7 +205,7 @@ async function timedAsk(page: Page, text: string, timeout: number): Promise<numb
       if (event.key === "Enter" && !at.sent) at.sent = performance.now();
     };
     window.addEventListener("keydown", onKey, true);
-    const stop = window.infinitary.events.on((event) => {
+    const stop = window.heygm.events.on((event) => {
       if (!at.sent || at.answered) return;
       if (event.type === "user_turn") at.heard.push("turn");
       else if (event.type === "firstmate_reply") at.heard.push("reply");
@@ -275,7 +275,7 @@ test("typing and scrolling on a record the captain's size, while six crewmates w
   // Seeding 909,810 events through the one writer takes about three minutes;
   // commissioning six crewmates and the three measured stretches take
   // about another.
-  const userDataDir = scratchDir("infinitary-latency-check-");
+  const userDataDir = scratchDir("heygm-latency-check-");
   await seedCaptainSizedRecord(userDataDir);
   const recordPath = appPathsFor(userDataDir).freezeRecordPath;
   // INF-1352's plan, measure=inside-pieces: the window's start, memory and
@@ -286,7 +286,7 @@ test("typing and scrolling on a record the captain's size, while six crewmates w
     userDataDir,
     withMockProvider: true,
     scenarios: [writingCrew],
-    env: { INFINITARY_FREEZE_RECORDER: "1" },
+    env: { HEYGM_FREEZE_RECORDER: "1" },
   });
   const { app, page } = launched;
   try {
@@ -308,7 +308,7 @@ test("typing and scrolling on a record the captain's size, while six crewmates w
     const writing = () =>
       page.evaluate(
         async (marker) =>
-          (await window.infinitary.tasks.board()).tasks.filter(
+          (await window.heygm.tasks.board()).tasks.filter(
             (task) => task.title.includes(marker) && task.status === "active",
           ).length,
         WRITING_CREW_MARKER,
@@ -321,7 +321,7 @@ test("typing and scrolling on a record the captain's size, while six crewmates w
       const took: number[] = [];
       for (let n = 0; n < count; n += 1) {
         const began = performance.now();
-        await window.infinitary.app.healthcheck();
+        await window.heygm.app.healthcheck();
         took.push(performance.now() - began);
       }
       return took;
@@ -502,7 +502,7 @@ test("a card's picture and a task browser's picture reach the window", {
     const title = PICTURE_CARD_TITLES.wide;
     const listed = () =>
       page.evaluate(
-        async (wanted) => (await window.infinitary.cards.list()).some((c) => c.title === wanted),
+        async (wanted) => (await window.heygm.cards.list()).some((c) => c.title === wanted),
         title,
       );
     await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${CARD_PICTURES_PROMPT_MARKER}`);
@@ -529,8 +529,8 @@ test("a card's picture and a task browser's picture reach the window", {
     await promptInput(page).press("Enter");
     const task = async () =>
       page.evaluate(async (wanted) => {
-        const row = (await window.infinitary.tasks.board()).tasks.find((t) => t.title === wanted);
-        return row ? window.infinitary.tasks.detail(row.id) : null;
+        const row = (await window.heygm.tasks.board()).tasks.find((t) => t.title === wanted);
+        return row ? window.heygm.tasks.detail(row.id) : null;
       }, browserTitle);
     await expect
       .poll(async () => (await task())?.browser?.state ?? "", { timeout: 60_000 })
@@ -707,7 +707,7 @@ async function measured(
   const writing = () =>
     page.evaluate(
       async (marker) =>
-        (await window.infinitary.tasks.board()).tasks.filter(
+        (await window.heygm.tasks.board()).tasks.filter(
           (task) => task.title.includes(marker) && task.status === "active",
         ).length,
       WRITING_CREW_MARKER,
@@ -717,7 +717,7 @@ async function measured(
     const took: number[] = [];
     for (let n = 0; n < count; n += 1) {
       const began = performance.now();
-      await window.infinitary.app.healthcheck();
+      await window.heygm.app.healthcheck();
       took.push(performance.now() - began);
     }
     return took;
@@ -779,7 +779,7 @@ test("the window beside the first mate in its own program, against the window ru
 
   // One program: the window runs the first mate itself.
   {
-    const userDataDir = scratchDir("infinitary-latency-one-program-");
+    const userDataDir = scratchDir("heygm-latency-one-program-");
     await seedCaptainSizedRecord(userDataDir);
     const launchedAt = performance.now();
     const launched = await launchApp({
@@ -801,9 +801,9 @@ test("the window beside the first mate in its own program, against the window ru
 
   // Two programs: the window starts `<app> run` and opens beside it.
   {
-    const userDataDir = scratchDir("infinitary-latency-two-programs-");
+    const userDataDir = scratchDir("heygm-latency-two-programs-");
     await seedCaptainSizedRecord(userDataDir);
-    const homeDir = scratchDir("infinitary-latency-two-programs-home-");
+    const homeDir = scratchDir("heygm-latency-two-programs-home-");
     const standIn = serviceManagerStandIn(homeDir);
     const provider = await startMockProvider({ scenarios: [writingCrew] });
     try {
@@ -812,7 +812,7 @@ test("the window beside the first mate in its own program, against the window ru
         userDataDir,
         homeDir,
         reuseMockProvider: provider,
-        env: { ...standIn.env, INFINITARY_WINDOW_STARTS_RUN: "1" },
+        env: { ...standIn.env, HEYGM_WINDOW_STARTS_RUN: "1" },
       });
       try {
         await waitForFirstmateIdle(launched.page);

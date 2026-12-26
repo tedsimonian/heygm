@@ -94,11 +94,11 @@ async function showStep(
 }
 
 async function open(command: string, on: string[]) {
-  const userDataDir = scratchDir("infinitary-terminal-step-");
+  const userDataDir = scratchDir("heygm-terminal-step-");
   const row = seed(userDataDir, command, on);
   const launched = await launchApp({
     userDataDir,
-    env: { INFINITARY_TERMINAL_OPENER: standInOpener(scratchDir("infinitary-terminal-opener-")) },
+    env: { HEYGM_TERMINAL_OPENER: standInOpener(scratchDir("heygm-terminal-opener-")) },
   });
   return showStep(launched, row);
 }
@@ -108,7 +108,7 @@ const stepCard = (taskId: string) => `card-fm-required-action-${taskId}`;
 
 const thread = (page: import("@playwright/test").Page, taskId: string) =>
   page.evaluate(
-    async (id) => (await window.infinitary.cards.thread(id)).messages.map((line) => line.text),
+    async (id) => (await window.heygm.cards.thread(id)).messages.map((line) => line.text),
     stepCard(taskId),
   );
 
@@ -145,7 +145,7 @@ test("Run in Terminal runs the step's command after Return and completes it on e
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+          (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
             (task) => task.key === row.key,
           )?.status,
       )
@@ -171,12 +171,12 @@ test("a step whose command exits 3 comes back with its output", async () => {
     // Offered again: the step's open card carries Run in Terminal once more.
     await expect
       .poll(async () =>
-        (await page.evaluate(() => window.infinitary.cards.list()))
+        (await page.evaluate(() => window.heygm.cards.list()))
           .find((open) => open.id === stepCard(row.id))
           ?.actions.map((action) => action.id),
       )
       .toContain("run-in-terminal");
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.heygm.tasks.board());
     expect(board.tasks.find((task) => task.key === row.key)?.status).toBe("open");
   } finally {
     await launched.close();
@@ -191,19 +191,19 @@ test("a window in front of none of the step's computers names where to press Run
     await expect(body.locator("pre")).toHaveText("printf 'switched\\n'");
     await expect(
       body.getByText(
-        "Press Run in Terminal in Infinitary's window on build-box. Your terminal shows this command again and runs it only when you press Return.",
+        "Press Run in Terminal in HeyGM's window on build-box. Your terminal shows this command again and runs it only when you press Return.",
       ),
     ).toBeVisible();
     // A press this window cannot see is refused before the card closes, naming where to press.
     const refused = await page.evaluate(async (id) => {
       try {
-        await window.infinitary.cards.act(id, "run-in-terminal", "chrome");
+        await window.heygm.cards.act(id, "run-in-terminal", "chrome");
         return "";
       } catch (error) {
         return (error as Error).message;
       }
     }, stepCard(row.id));
-    expect(refused).toContain("Press Run in Terminal in Infinitary's window on build-box.");
+    expect(refused).toContain("Press Run in Terminal in HeyGM's window on build-box.");
     await expect(shownCard(page, "Rebuild this Mac's system")).toBeVisible();
   } finally {
     await launched.close();
@@ -218,7 +218,7 @@ test("I ran it myself finishes the step from a window in front of none of its co
     // Finished on the captain's word, which the step's record says, not on a run.
     await expect
       .poll(async () => {
-        const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+        const task = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
           (entry) => entry.key === row.key,
         );
         return [task?.status, task?.requiredAction?.result];
@@ -226,7 +226,7 @@ test("I ran it myself finishes the step from a window in front of none of its co
       .toEqual(["done", "Confirmed by you"]);
     await expect
       .poll(async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).some(
+        (await page.evaluate(() => window.heygm.cards.list())).some(
           (open) => open.id === stepCard(row.id),
         ),
       )
@@ -239,8 +239,8 @@ test("I ran it myself finishes the step from a window in front of none of its co
 // docs/keyboard.md and docs/required-actions.md: a paired window can finish
 // the step by keys, without opening a terminal on either computer.
 test("Run over SSH reviews the exact command by keyboard and records the remote exit", async () => {
-  const userDataDir = scratchDir("infinitary-step-home-");
-  const remote = scratchDir("infinitary-step-ssh-");
+  const userDataDir = scratchDir("heygm-step-home-");
+  const remote = scratchDir("heygm-step-ssh-");
   const receipt = join(remote, "receipt");
   const command = `printf '%s' ready > ${shellWord(receipt)}`;
   const row = seed(userDataDir, command, ["this-mac"]);
@@ -250,24 +250,22 @@ test("Run over SSH reviews the exact command by keyboard and records the remote 
     const home = await launchApp({
       userDataDir,
       env: {
-        INFINITARY_DEVICE_NAME: "Studio",
-        INFINITARY_JOINS_FROM_ANOTHER_MAC: "1",
-        INFINITARY_STAND_IN_OWN_SSH_PORT: String(server.port),
+        HEYGM_DEVICE_NAME: "Studio",
+        HEYGM_JOINS_FROM_ANOTHER_MAC: "1",
+        HEYGM_STAND_IN_OWN_SSH_PORT: String(server.port),
       },
     });
     apps.push(home);
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
     const view = await launchApp({
       env: {
-        INFINITARY_DEVICE_NAME: "Laptop",
-        INFINITARY_SSH: server.ssh({ remote: { HOME: remote } }).program,
+        HEYGM_DEVICE_NAME: "Laptop",
+        HEYGM_SSH: server.ssh({ remote: { HOME: remote } }).program,
       },
     });
     apps.push(view);
     await view.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     await expect(view.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
@@ -287,7 +285,7 @@ test("Run over SSH reviews the exact command by keyboard and records the remote 
     await page.keyboard.press("Enter");
     await expect
       .poll(async () => {
-        const step = (await home.page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+        const step = (await home.page.evaluate(() => window.heygm.tasks.board())).tasks.find(
           (t) => t.key === row.key,
         );
         return [step?.status, step?.requiredAction?.result];

@@ -9,7 +9,7 @@ import { assertInstallerEnvironment } from "./installer-environment.ts";
 assertInstallerEnvironment();
 const root = resolve(process.env.RUNNER_TEMP ?? "/invalid");
 const home = resolve(process.env.HOME ?? "/invalid");
-if (!home.startsWith(`${root}${sep}`) || process.env.CFFIXED_USER_HOME !== home || process.env.INFINITARY_LOCAL_CODESIGN_DIR !== join(home, "local-codesign"))
+if (!home.startsWith(`${root}${sep}`) || process.env.CFFIXED_USER_HOME !== home || process.env.HEYGM_LOCAL_CODESIGN_DIR !== join(home, "local-codesign"))
   throw new Error("Installer verification requires its own scratch home and signing directory.");
 const folder = join(home, "installer-signing");
 const keychain = join(folder, "verification.keychain-db");

@@ -47,7 +47,7 @@ mounted_at() {
 mkdir -p "$work/NewDir"
 cat > "$work/NewDir/AppRun" << 'APPRUN'
 #!/bin/sh
-out="${INFINITARY_APPIMAGE_PROOF:?}"
+out="${HEYGM_APPIMAGE_PROOF:?}"
 mounted=0
 if awk -v d="$APPDIR" '$2 == d { found = 1 } END { exit found ? 0 : 1 }' /proc/mounts; then
   mounted=1
@@ -66,7 +66,7 @@ noprivs=$(awk '/NoNewPrivs/ { print $2 }' /proc/self/status)
   echo "GSETTINGS_SCHEMA_DIR=${GSETTINGS_SCHEMA_DIR-}"
 } > "$out.part"
 mv "$out.part" "$out"
-release="${INFINITARY_APPIMAGE_RELEASE-}"
+release="${HEYGM_APPIMAGE_RELEASE-}"
 if [ -n "$release" ]; then
   for _ in $(seq 1 300); do
     [ -e "$release" ] && break
@@ -89,8 +89,8 @@ export PATH="${APPDIR}:${APPDIR}/usr/sbin${PATH:+:${PATH}}"
 export XDG_DATA_DIRS="${APPDIR}/usr/share/${XDG_DATA_DIRS:+:${XDG_DATA_DIRS}}:/usr/share/gnome:/usr/local/share/:/usr/share/"
 export LD_LIBRARY_PATH="${APPDIR}/usr/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
 export GSETTINGS_SCHEMA_DIR="${APPDIR}/usr/share/glib-2.0/schemas${GSETTINGS_SCHEMA_DIR:+:${GSETTINGS_SCHEMA_DIR}}"
-echo "$APPDIR" > "${INFINITARY_OLD_MOUNT:?}"
-exec "${INFINITARY_NODE:?}" --experimental-strip-types "${INFINITARY_DRIVER:?}" "$@"
+echo "$APPDIR" > "${HEYGM_OLD_MOUNT:?}"
+exec "${HEYGM_NODE:?}" --experimental-strip-types "${HEYGM_DRIVER:?}" "$@"
 APPRUN
 chmod +x "$work/OldDir/AppRun"
 mksquashfs "$work/OldDir" "$work/old.squashfs" -all-root -noappend -quiet
@@ -98,7 +98,7 @@ cat "$work/$runtime_name" "$work/old.squashfs" > "$work/old.AppImage"
 chmod +x "$work/old.AppImage"
 
 set +e
-INFINITARY_APPIMAGE_PROOF="$proof_dir/noprivs" \
+HEYGM_APPIMAGE_PROOF="$proof_dir/noprivs" \
   setpriv --no-new-privs "$work/new.AppImage" \
   > "$proof_dir/noprivs.out" 2> "$proof_dir/noprivs.err"
 noprivs_status=$?
@@ -117,15 +117,15 @@ if ! grep -E -q 'Cannot mount|Operation not permitted' "$proof_dir/noprivs.err";
   exit 1
 fi
 
-INFINITARY_APPIMAGE_PROOF="$proof_dir/direct" "$work/new.AppImage"
+HEYGM_APPIMAGE_PROOF="$proof_dir/direct" "$work/new.AppImage"
 grep -q '^noprivs=0$' "$proof_dir/direct"
 grep -q '^mounted=1$' "$proof_dir/direct"
 
-INFINITARY_OLD_MOUNT="$work/old-mount" \
-  INFINITARY_NODE="$(command -v node)" \
-  INFINITARY_DRIVER="$root/scripts/check-appimage-relaunch.ts" \
-  INFINITARY_APPIMAGE_PROOF="$proof_dir/helper" \
-  INFINITARY_APPIMAGE_RELEASE="$work/release" \
+HEYGM_OLD_MOUNT="$work/old-mount" \
+  HEYGM_NODE="$(command -v node)" \
+  HEYGM_DRIVER="$root/scripts/check-appimage-relaunch.ts" \
+  HEYGM_APPIMAGE_PROOF="$proof_dir/helper" \
+  HEYGM_APPIMAGE_RELEASE="$work/release" \
   "$work/old.AppImage" "$work/new.AppImage"
 old_mount=$(cat "$work/old-mount")
 for _ in $(seq 1 150); do

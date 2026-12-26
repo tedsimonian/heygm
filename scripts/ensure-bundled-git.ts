@@ -13,7 +13,7 @@
 //
 // Each archive is verified against that checksum before anything is
 // unpacked, cached under ~/Library/Caches so a second checkout or a
-// reinstall costs no download (or in the folder INFINITARY_BUNDLED_GIT_CACHE
+// reinstall costs no download (or in the folder HEYGM_BUNDLED_GIT_CACHE
 // names, which CI keeps in its own cache: .github/actions/electron-download),
 // and unpacked once, beside it, into a tree
 // that every working copy then clones (scripts/clone-or-copy.ts): on APFS
@@ -66,7 +66,7 @@ export type Arch = (typeof ARCHES)[number];
 
 /** One platform's archive in dugite's manifest. */
 export type ManifestEntry = { name: string; url: string; checksum: string };
-const STAMP = ".infinitary-source";
+const STAMP = ".heygm-source";
 /** The stamp Firstmate 3000's tooling wrote before the rename: a tree it placed still counts. */
 const OLDER_STAMP = ".fm3000-source";
 
@@ -106,7 +106,7 @@ async function cachedArchive(entry: ManifestEntry, cacheDir: string): Promise<st
   const file = join(cacheDir, entry.name);
   if (existsSync(file) && (await sha256(file)) === entry.checksum) return file;
   rmSync(file, { force: true });
-  console.log(`[infinitary] downloading the app's git: ${entry.name}`);
+  console.log(`[heygm] downloading the app's git: ${entry.name}`);
   const response = await fetch(entry.url, { headers: { Accept: "application/octet-stream" } });
   if (!response.ok || !response.body) {
     throw new Error(`${entry.url} answered ${response.status}`);
@@ -168,8 +168,8 @@ export function cachedTreeDir(entry: ManifestEntry, cacheDir: string): string {
 
 export async function ensureBundledGit({
   vendorDir = join(root, "vendor", "git"),
-  cacheDir = process.env.INFINITARY_BUNDLED_GIT_CACHE ||
-    join(homedir(), "Library", "Caches", "infinitary", "bundled-git"),
+  cacheDir = process.env.HEYGM_BUNDLED_GIT_CACHE ||
+    join(homedir(), "Library", "Caches", "heygm", "bundled-git"),
   entryFor = manifestEntry,
 }: {
   vendorDir?: string;
@@ -189,7 +189,7 @@ export async function ensureBundledGit({
     cloneOrCopy(tree, partial);
     rmSync(target, { recursive: true, force: true });
     renameSync(partial, target);
-    console.log(`[infinitary] the app's git for ${arch} is in ${target}`);
+    console.log(`[heygm] the app's git for ${arch} is in ${target}`);
   }
 }
 
@@ -198,7 +198,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   ensureBundledGit().catch((error: unknown) => {
     const reason = error instanceof Error ? error.message : String(error);
     console.error(
-      `[infinitary] the app's git could not be prepared (${reason}). ` +
+      `[heygm] the app's git could not be prepared (${reason}). ` +
         "A packaged build cannot ship without it - check network access and re-run `pnpm install`.",
     );
     process.exit(1);
@@ -208,7 +208,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
     console.error(
-      `[infinitary] the app's git launcher could not be built (${reason}). ` +
+      `[heygm] the app's git launcher could not be built (${reason}). ` +
         "A packaged build cannot ship without it - re-run `pnpm install`.",
     );
     process.exit(1);

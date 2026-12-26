@@ -100,7 +100,7 @@ describe("when the destination's app stops while git copies a project", () => {
 
       // `clone` waits inside its second page, since one that goes on writing ends by itself once its
       // folder is gone, whether or not the undo ended it; `fetch` waits before git itself starts.
-      const tools = scratchDir("infinitary-slow-git-");
+      const tools = scratchDir("heygm-slow-git-");
       const config = join(tools, "gitconfig");
       if (command === "clone")
         writeFileSync(

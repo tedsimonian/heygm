@@ -14,7 +14,7 @@ test("ambient AWS settings cannot offer or call Bedrock without a connected acco
     const launched = await launchApp({
       withMockProvider: true,
       env: {
-        INFINITARY_BEDROCK_TEST_URL: aws.url,
+        HEYGM_BEDROCK_TEST_URL: aws.url,
         AWS_ENDPOINT_URL_BEDROCK_RUNTIME: aws.url,
         AWS_BEARER_TOKEN_BEDROCK: "disposable-ambient-key",
         AWS_REGION: "us-west-2",
@@ -25,8 +25,8 @@ test("ambient AWS settings cannot offer or call Bedrock without a connected acco
       const bedrockCounts = () =>
         page.evaluate(async (provider) => {
           const [accounts, models] = await Promise.all([
-            window.infinitary.accounts.list(),
-            window.infinitary.models.available(),
+            window.heygm.accounts.list(),
+            window.heygm.models.available(),
           ]);
           return {
             accounts: accounts.filter((row) => row.providerId === provider).length,

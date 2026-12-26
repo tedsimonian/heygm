@@ -21,7 +21,7 @@ assert.equal(process.platform, "darwin", "Packaged transport evidence requires m
 const scratch = scratchDir("custom-api-packaged-home-");
 process.env.HOME = scratch;
 process.env.CFFIXED_USER_HOME = scratch;
-process.env.INFINITARY_LOCAL_CODESIGN_DIR = join(scratch, "signing");
+process.env.HEYGM_LOCAL_CODESIGN_DIR = join(scratch, "signing");
 for (const name of ["CSC_LINK", "CSC_KEYCHAIN", "CSC_NAME", "CSC_KEY_PASSWORD", "CSC_INSTALLER_LINK", "CSC_INSTALLER_KEY_PASSWORD"]) delete process.env[name];
 process.env.CSC_IDENTITY_AUTO_DISCOVERY = "false";
 const fixture = customApiCaFixture(scratch);
@@ -77,7 +77,7 @@ try {
   const manifest = JSON.parse(extractFile(join(output, "mac-arm64", "Firstmate transport probe.app", "Contents", "Resources", "app.asar"), "package.json").toString());
   assert.equal(manifest.main, "bootstrap.cjs");
   const executable = join(output, "mac-arm64", "Firstmate transport probe.app", "Contents", "MacOS", "Firstmate transport probe");
-  const child = childProcess.spawn(executable, [`--fixture-config=${config}`, `--user-data-dir=${join(scratch, "profile")}`], { env: { ...hostEnv(), HOME: scratch, CFFIXED_USER_HOME: scratch, INFINITARY_LOCAL_CODESIGN_DIR: join(scratch, "signing"), PI_OFFLINE: "1" }, stdio: ["ignore", "pipe", "pipe"] });
+  const child = childProcess.spawn(executable, [`--fixture-config=${config}`, `--user-data-dir=${join(scratch, "profile")}`], { env: { ...hostEnv(), HOME: scratch, CFFIXED_USER_HOME: scratch, HEYGM_LOCAL_CODESIGN_DIR: join(scratch, "signing"), PI_OFFLINE: "1" }, stdio: ["ignore", "pipe", "pipe"] });
   const deadline = setTimeout(() => child.kill("SIGTERM"), 90000);
   let stdout = ""; let stderr = "";
   child.stdout.on("data", (chunk) => { stdout += chunk; }); child.stderr.on("data", (chunk) => { stderr += chunk; });

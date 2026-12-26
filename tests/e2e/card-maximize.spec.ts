@@ -127,7 +127,7 @@ async function partAtTop(page: Page, frame: FrameLocator): Promise<number> {
 
 test("a card maximizes into the window and comes back with its page, answers, reply and place", async () => {
   test.setTimeout(150_000);
-  const userDataDir = scratchDir("infinitary-card-maximize-");
+  const userDataDir = scratchDir("heygm-card-maximize-");
   const db = openDatabase(userDataDir);
   try {
     seedTask(new TaskService({ db, strict: true }), {
@@ -280,7 +280,7 @@ test("a card maximizes into the window and comes back with its page, answers, re
  */
 test("a maximized card stands between the open side panels in a wide window, and folds them in a narrower one", async () => {
   test.setTimeout(150_000);
-  const userDataDir = scratchDir("infinitary-card-maximize-panels-");
+  const userDataDir = scratchDir("heygm-card-maximize-panels-");
   const db = openDatabase(userDataDir);
   try {
     seedTask(new TaskService({ db, strict: true }), {
@@ -393,7 +393,7 @@ test("a maximized card stands between the open side panels in a wide window, and
 
 test("a task's record, a past card and the task board maximize too, and Escape restores before it hides", async () => {
   test.setTimeout(150_000);
-  const userDataDir = scratchDir("infinitary-card-maximize-held-");
+  const userDataDir = scratchDir("heygm-card-maximize-held-");
   const db = openDatabase(userDataDir);
   let key = "";
   try {
@@ -431,7 +431,7 @@ test("a task's record, a past card and the task board maximize too, and Escape r
     });
 
     await test.step("a past card", async () => {
-      await page.evaluate((id) => window.infinitary.cards.showPast(id), "card-past");
+      await page.evaluate((id) => window.heygm.cards.showPast(id), "card-past");
       const past = shownEntry(page).locator("[data-past-strip]");
       await expect(past).toBeVisible();
       await sizeControl(page, MAXIMIZE_LABEL).click();
@@ -471,7 +471,7 @@ test("under Vim keys, Escape on a maximized card goes to the card and stops ther
   // while one from its body only went to the card. The captain's rule: Esc
   // goes to the card and stops there; Ctrl+W O or Restore gives the size back.
   test.setTimeout(150_000);
-  const userDataDir = scratchDir("infinitary-card-maximize-vim-");
+  const userDataDir = scratchDir("heygm-card-maximize-vim-");
   const db = openDatabase(userDataDir);
   try {
     new CardStore(db).upsert(card("card-read", READ, 30));
@@ -560,7 +560,7 @@ test("a maximized card whose body overflows by a few pixels stays inside the win
   // the short shell, so the surface hung past the window's foot with its
   // buttons cut off.
   test.setTimeout(150_000);
-  const userDataDir = scratchDir("infinitary-card-maximize-snug-");
+  const userDataDir = scratchDir("heygm-card-maximize-snug-");
   const db = openDatabase(userDataDir);
   try {
     new CardStore(db).upsert({

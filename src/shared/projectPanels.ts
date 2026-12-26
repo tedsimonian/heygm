@@ -4,8 +4,8 @@ import { PROJECT_PANELS_FOLDER, PROJECT_RUNBOOKS_FOLDER } from "./projectFiles";
 import { projectFolderWaitingSchema } from "./runbooks";
 
 /**
- * Panels from a repository's own `.infinitary` folder (docs/project-files.md,
- * "Panels"): a folder under `.infinitary/panels/`, or one a project's
+ * Panels from a repository's own `.heygm` folder (docs/project-files.md,
+ * "Panels"): a folder under `.heygm/panels/`, or one a project's
  * runbook lists. Each has three names, none of which another panel holds:
  *
  * - its switch's id, `<folder>@<repository>`, as a project runbook's is;
@@ -20,7 +20,7 @@ import { projectFolderWaitingSchema } from "./runbooks";
 /** The longest folder name whose shown id still fits a panel id. */
 export const PROJECT_PANEL_FOLDER_MAX = PERSONAL_ID_MAX_LENGTH - 9;
 
-/** Whether a folder under `.infinitary/panels/` can name a panel. */
+/** Whether a folder under `.heygm/panels/` can name a panel. */
 export function projectPanelFolderNamed(folder: string): boolean {
   return PERSONAL_ID_PATTERN.test(folder) && folder.length <= PROJECT_PANEL_FOLDER_MAX;
 }
@@ -115,7 +115,7 @@ export const projectPanelViewSchema = z.strictObject({
   error: z.string().optional(),
   project: z.strictObject({ id: z.string(), name: z.string() }),
   repository: z.strictObject({ id: z.string(), name: z.string() }),
-  /** Its folder's name under `.infinitary/panels/`. */
+  /** Its folder's name under `.heygm/panels/`. */
   folder: z.string(),
   /** The commit it draws, once added, or the one its folder was last read at. */
   commit: z.string().optional(),

@@ -84,7 +84,7 @@ function task(id: string): TaskRecord {
 }
 
 function setup(current?: (task: TaskRecord) => string | null) {
-  const root = scratchDir("infinitary-crew-actions-");
+  const root = scratchDir("heygm-crew-actions-");
   const dirOf = (taskId: string) => join(root, taskId, "sessions");
   const reader = new CrewActions({
     recordDirOf: dirOf,
@@ -113,7 +113,7 @@ describe("a crewmate's actions, read from its kept session", () => {
           description: "Read the failing journey's log",
         }),
         claudeCall(2, "Read", { file_path: `${WORKTREE}/tests/e2e/knowledge.spec.ts` }),
-        claudeCall(3, "mcp__infinitary__note_progress", { text: "The panel opens too early." }),
+        claudeCall(3, "mcp__heygm__note_progress", { text: "The panel opens too early." }),
         claudeCall(4, "Grep", { pattern: "openKnowledge", path: `${WORKTREE}/src` }),
         claudeCall(5, "Edit", {
           file_path: `${WORKTREE}/tests/e2e/knowledge.spec.ts`,
@@ -121,7 +121,7 @@ describe("a crewmate's actions, read from its kept session", () => {
           new_string: "b",
         }),
         claudeCall(6, "Bash", { command: "pnpm test\nsecond line" }),
-        claudeCall(7, "mcp__infinitary__report", { text: "Done." }),
+        claudeCall(7, "mcp__heygm__report", { text: "Done." }),
         claudeCall(8, "ToolSearch", { query: "select:Monitor" }),
       ]),
     );
@@ -142,9 +142,9 @@ describe("a crewmate's actions, read from its kept session", () => {
       "2026-10-07T11-00-00-000Z_pi.jsonl",
       jsonl([
         { type: "session", version: 3, id: "pi-3", timestamp: iso(0), cwd: WORKTREE },
-        piCall(1, "bash", { command: "infinitary-browser-axi open http://127.0.0.1:5173/" }),
+        piCall(1, "bash", { command: "heygm-browser-axi open http://127.0.0.1:5173/" }),
         piCall(2, "bash", {
-          command: "infinitary-browser-axi fill @g1:e2 'Sam Lee'",
+          command: "heygm-browser-axi fill @g1:e2 'Sam Lee'",
           description: "Type the passenger's name",
         }),
         piCall(3, "bash", { command: "pnpm dev --port 5173" }),
@@ -156,19 +156,19 @@ describe("a crewmate's actions, read from its kept session", () => {
       jsonl([
         CLAUDE_HEAD,
         claudeCall(4, "Bash", {
-          command: "infinitary-browser-axi click @g1:e3",
+          command: "heygm-browser-axi click @g1:e3",
           description: "Click Send",
         }),
-        claudeCall(5, "Bash", { command: "echo infinitary-browser-axi" }),
+        claudeCall(5, "Bash", { command: "echo heygm-browser-axi" }),
         // INF-15280: under a sandbox policy the same lines ride the crewmate's command tool.
-        claudeCall(6, "mcp__infinitary__app_command", {
-          command: "infinitary-browser-axi fill @g1:e2 'Sam Lee'",
+        claudeCall(6, "mcp__heygm__app_command", {
+          command: "heygm-browser-axi fill @g1:e2 'Sam Lee'",
         }),
       ]),
     );
     expect(reader.of(task("t3")).map((action) => action.text)).toEqual([
       "Ran pnpm dev --port 5173",
-      "Ran echo infinitary-browser-axi",
+      "Ran echo heygm-browser-axi",
     ]);
   });
 
@@ -245,7 +245,7 @@ describe("a crewmate's actions, read from its kept session", () => {
       `${SESSION}.jsonl`,
       jsonl([
         CLAUDE_HEAD,
-        claudeCall(1, "mcp__infinitary__web_search", { query: "electron showInactive" }),
+        claudeCall(1, "mcp__heygm__web_search", { query: "electron showInactive" }),
         {
           type: "user",
           sessionId: SESSION,
@@ -348,7 +348,7 @@ describe("a crewmate's actions, read from its kept session", () => {
   });
 
   it("reads the session the crewmate runs now where it is further along than the copy", () => {
-    const client = join(scratchDir("infinitary-crew-actions-client-"), `${SESSION}.jsonl`);
+    const client = join(scratchDir("heygm-crew-actions-client-"), `${SESSION}.jsonl`);
     const { reader, write } = setup(() => client);
     const lines = [
       CLAUDE_HEAD,
@@ -459,7 +459,7 @@ describe("a crewmate's actions, read from its kept session", () => {
 // says the picture was written.
 describe("a crewmate's pictures in its actions", () => {
   it("names each picture made once its answer says so, and never one refused or still running", () => {
-    const root = scratchDir("infinitary-crew-pictures-");
+    const root = scratchDir("heygm-crew-pictures-");
     const dirOf = (taskId: string) => join(root, taskId, "sessions");
     const reader = new CrewActions({ recordDirOf: dirOf, appTools: crewmateAppTools() });
     mkdirSync(dirOf("t1"), { recursive: true });

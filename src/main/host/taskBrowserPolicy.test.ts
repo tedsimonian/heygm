@@ -23,7 +23,7 @@ describe("the enterprise controls plan: neither task computer can loosen disable
         for (const worker of [false, true]) {
           const installed = vi.fn(async (input: HostBrowserOpen) => new FakePage(input));
           const builtIn = vi.fn(async (input: HostBrowserOpen) => new FakePage(input));
-          const dir = scratchDir("infinitary-policy-browser-");
+          const dir = scratchDir("heygm-policy-browser-");
           const policyFile = join(dir, "managed-policy.json");
           const policy = await createManagedPolicy({ standIns: { policyDir: dir } });
           const computer = await ComputerBrowsers.open({
@@ -103,7 +103,7 @@ describe("the enterprise controls plan: neither task computer can loosen disable
         },
       },
       disabled: () => disabled,
-      evidenceDir: () => scratchDir("infinitary-policy-browser-"),
+      evidenceDir: () => scratchDir("heygm-policy-browser-"),
     });
     try {
       const navigation = browsers.forTask("task").navigate({ url: site });
@@ -129,7 +129,7 @@ describe("the enterprise controls plan: neither task computer can loosen disable
     const browsers = new TaskBrowsers({
       host: { open: async (input) => (page = new FakePage(input)) },
       disabled: () => disabled,
-      evidenceDir: () => scratchDir("infinitary-policy-browser-"),
+      evidenceDir: () => scratchDir("heygm-policy-browser-"),
       onReturned: returned,
     });
     try {
@@ -156,7 +156,7 @@ describe("the enterprise controls plan: neither task computer can loosen disable
 });
 
 it("the enterprise controls plan closes a project server that finishes after policy revoked its page", async () => {
-  const dir = scratchDir("infinitary-policy-project-");
+  const dir = scratchDir("heygm-policy-project-");
   const serving = deferred<void>();
   const ready = deferred<{ origin: string; folder: string; close: () => void }>();
   let disabled = false;
@@ -199,7 +199,7 @@ it("the enterprise controls plan cannot publish a reopen after its task closes",
         return opened.promise;
       },
     },
-    evidenceDir: () => scratchDir("infinitary-policy-reopen-"),
+    evidenceDir: () => scratchDir("heygm-policy-reopen-"),
   });
   try {
     await browsers.forTask("website-review").navigate({ url: site });

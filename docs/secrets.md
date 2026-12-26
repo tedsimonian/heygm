@@ -34,7 +34,7 @@ The disposable adapters under `tests/helpers/` are fixtures, not a fallback for 
 
 ## Current command seam
 
-`infinitary-secrets-axi` is shipped through the shared launcher and isolated command process.
+`heygm-secrets-axi` is shipped through the shared launcher and isolated command process.
 It runs only where the host explicitly supplies a Secrets capability; the supervisor then grants its closed facade to local tasks and to a task on a computer that runs work whose app takes such uses, and the catalog alone to a task on any other computer.
 The app supplies one on macOS, Linux and Windows ("In the app"), an isolated run supplies none, and a computer that runs work receives a use grant only when its app lists the change that takes such uses ("On a computer that runs work").
 Discovery is global: every task's command lists the same secrets the captain added, whatever its project or computer, and the task's name selects nothing.
@@ -69,7 +69,7 @@ No command may turn a reference into an agent-readable value.
 ## The crew's pre-check
 
 Every request is checked before its card, and the crew can run the same checks itself first, so the person fills in nothing (INF-1690's plan, piece 3).
-`check` takes the run `inject` would take, from the same shell folder, without a reason or an intent, and `ProtectedSecrets.check` makes the checks `prepare` makes: every named secret is one the crew can use, the working folder exists, no variable is one a recipient keeps from the host, the program is a file from the working folder or on the search path, a script's `#!` line names an interpreter that resolves, and none of the program, its interpreter or a file argument lies inside Infinitary's own command folders (`axi-bin` and `load-bin`, `appCommandFolders` in `src/core/secrets/commandFolders.ts`), by real path.
+`check` takes the run `inject` would take, from the same shell folder, without a reason or an intent, and `ProtectedSecrets.check` makes the checks `prepare` makes: every named secret is one the crew can use, the working folder exists, no variable is one a recipient keeps from the host, the program is a file from the working folder or on the search path, a script's `#!` line names an interpreter that resolves, and none of the program, its interpreter or a file argument lies inside HeyGM's own command folders (`axi-bin` and `load-bin`, `appCommandFolders` in `src/core/secrets/commandFolders.ts`), by real path.
 Those commands, the load wrapper among them, reach their task only from the task's own shell, which a protected run never is, so such a run could never work.
 It answers the first failed check as a typed `problem` (`secret`, `folder`, `variable`, `program`, `interpreter`, `task-command`, `unavailable` or `confirmation`, `UseCheckProblem` in `requests.ts`), or the checked run: the program and interpreter by real path, each file argument, the working folder, and the saved decision the exact run meets (`never`, `ask` or `allow`), where an `ask` the asking task's Allow for this task covers answers `allow`, as its use runs with no card, here and on a computer that runs work alike.
 The checked run also names each part that would start from a private copy (`copies`: `program`, `interpreter`, `script` or `files`, `copiedSlots` in `recipient.ts`, read from the bound facts alone), and `firstInPlace` when the run would raise a card that offers Allow for this task, which starts it where it is, and its script or a file argument would otherwise run from a copy; on a computer that runs work the home's check answer says the card offers the button (`firstInPlace` under `secret-first-run-in-place`).
@@ -102,7 +102,7 @@ Each app flavor uses its own custody name, so the local dev bundle and an isolat
 On a Mac every Electron signed with the local development identity shares one designated requirement, so an Always Allow the person gives `pnpm dev` on the release root lets every such build on that Mac read it.
 Every adapter reports what the platform answered (`value`, `absent`, `locked` or `unavailable`) and never falls back to a file, an environment variable or another store.
 A Linux computer whose TPM can seal keeps its custody in files sealed under that TPM instead: a store chosen for that computer, never a fallback, and a sealed file the TPM cannot open reads unavailable, never absent.
-Each adapter can also remove a slot's item for Reset Infinitary (`docs/reset.md`) or, on Linux, retire the old head after a move, answering `removed`, `absent`, `locked` or `unavailable`.
+Each adapter can also remove a slot's item for Reset HeyGM (`docs/reset.md`) or, on Linux, retire the old head after a move, answering `removed`, `absent`, `locked` or `unavailable`.
 The standby lock's custody, under its own name, uses a slot of its own, `post-quantum`, for its ML-KEM half (`docs/devices.md`, "The post-quantum half").
 It also keeps `forge-sign-ins`, the key a computer that runs work seals its own code-host sign-ins with (`docs/helper.md`, "Its own sign-ins").
 
@@ -113,7 +113,7 @@ That is the operating system's program identity, not a promise that a reusable d
 Production custody proof must use the packaged, integrity-checked app with its code-loading and debugging fuses, not infer that boundary from a scratch runtime's successful Keychain calls.
 Every read and write is silent unless the caller asks for interaction: a locked keychain answers `locked`, never a dialog the person did not ask for.
 
-The Linux Secret Service adapter [`../src/main/host/linuxSecretCustody.ts`](../src/main/host/linuxSecretCustody.ts) keeps each slot as an item of the schema `app.infinitary.Secrets`, creating it in the default collection through libsecret on the session bus and replacing an existing item in its original collection.
+The Linux Secret Service adapter [`../src/main/host/linuxSecretCustody.ts`](../src/main/host/linuxSecretCustody.ts) keeps each slot as an item of the schema `app.heygm.Secrets`, creating it in the default collection through libsecret on the session bus and replacing an existing item in its original collection.
 It refuses libsecret's file backend.
 With no store on the session bus this adapter alone keeps nothing, so the Ubuntu and Fedora packages recommend one, GNOME Keyring first, and the Arch recipe lists them as optional ([Linux packages](linux-packages.md), "A secret store").
 Reads search for unlocked and locked paths separately: a locked match returns `locked`, without calling Unlock or Prompt.
@@ -129,23 +129,23 @@ The native probe (`linuxSecretCustody.test.ts`) drives a real gnome-keyring on a
 Live locked-store verification requires the prepared disposable Linux desktop, a private session bus and a scratch keyring; it never uses the person's store.
 The [Secret Service specification](https://specifications.freedesktop.org/secret-service/latest/ch10.html) does not require per-program access control; implementations may add it, and its [unlocking contract](https://specifications.freedesktop.org/secret-service/latest/unlocking.html) allows either per-client or shared unlocking.
 The GNOME Keyring backend used by the Linux proof trusts the user's session: while the collection is unlocked, another same-user program can read these items, an agent's ordinary shell included.
-With the root and the sealed files, such a program can read every value and bypass Infinitary's approval path.
+With the root and the sealed files, such a program can read every value and bypass HeyGM's approval path.
 Other providers differ: KeePassXC's Secret Service integration offers selected-group exposure and optional access-confirmation dialogs, but this adapter does not establish a portable app-bound custody guarantee from them.
-Linux custody therefore protects the sealed files and mediates requests through Infinitary, without promising to stop an unrestricted same-user program that directly reaches an unlocked GNOME Keyring.
-A stronger boundary needs a separately proven custody design; a sandboxed app's per-application Secret portal alone does not isolate Infinitary's unrestricted crew shells.
+Linux custody therefore protects the sealed files and mediates requests through HeyGM, without promising to stop an unrestricted same-user program that directly reaches an unlocked GNOME Keyring.
+A stronger boundary needs a separately proven custody design; a sandboxed app's per-application Secret portal alone does not isolate HeyGM's unrestricted crew shells.
 The app composes Linux custody with this boundary ("In the app").
 
 On Windows,
 [`../src/main/host/windowsSecretCustody.ts`](../src/main/host/windowsSecretCustody.ts) keeps each slot as a generic credential in Windows Credential Manager,
-named for the flavor's custody name and the slot (`Infinitary Secrets/root`,
-`Infinitary Secrets/authority-head`,
-`Infinitary Secrets/task-uses-head`),
+named for the flavor's custody name and the slot (`HeyGM Secrets/root`,
+`HeyGM Secrets/authority-head`,
+`HeyGM Secrets/task-uses-head`),
 through advapi32 in the app's own process.
 Each is kept for this person on this PC alone (`CRED_PERSIST_LOCAL_MACHINE`), so a roaming profile never carries the root to another PC.
 Credential Manager opens with the person's Windows session and has no lock of its own: it never asks the person anything, and there is no Unlock gesture.
 A credential that is not there reads `absent`; any other refusal, such as a run outside a signed-in session where Windows keeps no credentials, reads `unavailable`, never `lost`.
-Credential Manager trusts the person's session as GNOME Keyring does: any program running as this Windows user can read these credentials, an agent's ordinary shell included, and with the root and the sealed files read every value and bypass Infinitary's approval path.
-Windows custody therefore protects the sealed files and mediates requests through Infinitary, as Linux custody does, without promising to stop an unrestricted same-user program.
+Credential Manager trusts the person's session as GNOME Keyring does: any program running as this Windows user can read these credentials, an agent's ordinary shell included, and with the root and the sealed files read every value and bypass HeyGM's approval path.
+Windows custody therefore protects the sealed files and mediates requests through HeyGM, as Linux custody does, without promising to stop an unrestricted same-user program.
 
 #### Linux TPM custody
 
@@ -153,7 +153,7 @@ Windows custody therefore protects the sealed files and mediates requests throug
 A desktop whose login opens the keyring keeps that store.
 A locked start leaves a request to move, not permission to open the keyring.
 Once it opens, the adapter seals and reads back every present slot under that flavor and custody name before publishing the whole directory by rename.
-The private, synced credential files live in `~/.local/share/infinitary-credentials/` outside the app data folder, so deleting the data folder does not reset custody.
+The private, synced credential files live in `~/.local/share/heygm-credentials/` outside the app data folder, so deleting the data folder does not reset custody.
 The keyring keeps a copy of the root, with the generation id for a recovered home but no authority head; its separate head item goes too.
 An interrupted retirement resumes on an open keyring, never by selecting that keyring again.
 Where no Secret Service exists or the libsecret client cannot load, the first write on an eligible TPM computer selects the seal alone.
@@ -166,7 +166,7 @@ A host-only credential never qualifies.
 On 250–255 it requires read/write access to `/dev/tpmrm0` and runs `systemd-creds encrypt --with-key=tpm2 --tpm2-pcrs=` with the credential name and plaintext on stdin.
 Programs running as the person can open Secrets from boot; on 250–255 other members of `tss` can also open the seals if they get the files.
 The disk or backup alone lacks the TPM, but someone holding the whole computer can open Secrets unless disk encryption protects it.
-Approval still mediates uses through Infinitary, not a same-user program reading the store itself.
+Approval still mediates uses through HeyGM, not a same-user program reading the store itself.
 
 A cleared chip, a new motherboard or changed machine identity can prevent opening; on 256–257 a Secure Boot change can also break the PCR 7 binding.
 When a probe still works, the restart card and Settings → Secrets offer **Recover Secrets** for a GNOME Keyring copy.
@@ -237,8 +237,8 @@ A missing root beside sealed records is `lost`, never silently replaced; only a 
 ### In the app
 
 [`../src/main/host/nativeSecrets.ts`](../src/main/host/nativeSecrets.ts) composes the capability the app hands its core (`startApp`, `src/main/app.ts`).
-Only a run on the person's own data folder gets it: a run on an isolated folder (`INFINITARY_USER_DATA_DIR`) or a folder Chromium was given (`--user-data-dir`) gets none, so no check opens a native store unless it injects its own capability.
-The custody name is one per flavor (`SECRETS_CUSTODY_NAMES`): `Infinitary Secrets` for the release and for `pnpm dev` on the person's own data, and `Infinitary Secrets (development)` for the local dev bundle and every isolated run from source.
+Only a run on the person's own data folder gets it: a run on an isolated folder (`HEYGM_USER_DATA_DIR`) or a folder Chromium was given (`--user-data-dir`) gets none, so no check opens a native store unless it injects its own capability.
+The custody name is one per flavor (`SECRETS_CUSTODY_NAMES`): `HeyGM Secrets` for the release and for `pnpm dev` on the person's own data, and `HeyGM Secrets (development)` for the local dev bundle and every isolated run from source.
 Renaming one loses every secret that flavor kept, because its sealed files then sit beside no root.
 On macOS the app composes the Keychain custody on the account's own login keychain, LocalAuthentication and an Unlock gesture in two parts.
 First a silent Keychain process reads that file's lock, and when it is locked, or its lock cannot be read, a fresh one unlocks that same file by its path with macOS's own dialog: the app's own process touched the store silently first, so it can never show that dialog itself ([architecture](architecture.md), "The latch").
@@ -268,7 +268,7 @@ which a run with no window borrows from the window opened beside it ("Trusted ap
 Where the Mac or Windows native store cannot load (no Security framework or no Credential Manager), the app supplies no capability rather than a tab that cannot open.
 The custody opens the login keychain by its path under the home folder the account's user record names, never the default keychain, because a run outside the logged-in session, such as a system job, can get the Mac's System Keychain as its default.
 That path ignores `HOME`, so a check that injects this composition reaches the account's real login keychain even under a throwaway home folder; only the data-folder rule above keeps end-to-end launches off it, and a check names a scratch keychain file instead.
-A data folder removed while its flavor's custody items remain opens as `tampered` (Reset Infinitary removes those items with the folder, `docs/reset.md`), the same reading as a rolled-back rules record, and offers a restore from recovery files or Start over ("Starting over").
+A data folder removed while its flavor's custody items remain opens as `tampered` (Reset HeyGM removes those items with the folder, `docs/reset.md`), the same reading as a rolled-back rules record, and offers a restore from recovery files or Start over ("Starting over").
 
 ## The vault
 
@@ -304,7 +304,7 @@ Its check is keyed by the root, and its head (revision and digest) lives in cust
 A refused record makes the rules `tampered`, and every use answers unavailable until the captain restores a recovery backup or starts over ("Starting over"), each under fresh authentication.
 Saving needs a fresh local confirmation of that exact revision; it writes the next record, moves the head in custody, then renames, so an interruption leaves one record that matches the head.
 A rejected native write keeps its pending record and retires the live owner; reopening reconciles a matching head without repeating the write.
-Since no unlock reconciles that write, the owner says so (`needsRestart`), the Secrets view carries `restart`, and Settings names only restarting Infinitary, with no Unlock or check again; an Unlock sent anyway, such as from an older window, opens no prompt and answers with the same words.
+Since no unlock reconciles that write, the owner says so (`needsRestart`), the Secrets view carries `restart`, and Settings names only restarting HeyGM, with no Unlock or check again; an Unlock sent anyway, such as from an older window, opens no prompt and answers with the same words.
 An old or absent head beside a pending record remains unavailable while the process that attempted its native write is still running, even after reopening the owner.
 A fresh process first reads custody: a matching pending head finishes the save, a readable old head keeps the last committed authority and discards the unconfirmed candidate, and an absent first head discards that candidate and initializes empty authority.
 Locked or unreadable custody discards nothing.
@@ -321,7 +321,7 @@ The core dispatcher composes its routes from `src/core/secrets/handlers.ts`, ret
 Its channels serve its metadata and captain controls to every window that controls the first mate, and the controller checks which window asked for each action ("From a window on another computer"); the native export dialog writes metadata history through the private-file owner on the computer the window is on.
 Settings → Secrets is built around keeping a secret; deciding a use happens on the exact-use card.
 The Protected secrets section counts the secrets when storage is available, and a badge appears only when storage is locked, unavailable or needs recovery.
-Where storage needs recovery, the notice says Infinitary can no longer read what this computer keeps and offers Recovery options, which opens Backup and restore, and Start over ("Starting over").
+Where storage needs recovery, the notice says HeyGM can no longer read what this computer keeps and offers Recovery options, which opens Backup and restore, and Start over ("Starting over").
 A line under its buttons says what Start over clears and that it cannot be undone, because a platform's own confirmation may not say: Linux's polkit shows only the installed policy's message.
 A waiting request shows as one line naming its secrets, with Review request, which brings the exact-use card forward in that window alone without replacing its live choices, and Cancel request, which cancels that use.
 While confirmation is in progress, Review request does not open another card.
@@ -332,8 +332,8 @@ A request refused, cancelled, left to expire or stopped before its program start
 The view's `lastTask` carries that use's task title: the controller reads it from the task its own coordinator saw, or from the task a crewmate's intent names in the history (`taskIntent`), so it survives a restart; a use no task made, or by a task the home no longer knows, names only when.
 A reference appears only when another secret has the same name and place.
 Opening a row offers Copy value, Replace, Forget and that secret's saved decisions; a temporary read shows on the row as Reading until a time, beside End access.
-A hidden entry's row (the view's `kept`, "App sign-ins") instead says Infinitary keeps it for a sign-in made in Integrations and offers Manage in Integrations; the controller refuses Replace and Forget on it.
-A server's key (the view's `kept` with `forProgram`, "Programs that keep running") says Infinitary keeps it for a server added in Integrations and gives it to the server each time it starts, without asking, and offers Copy value and Manage in Integrations with no saved decisions; the controller refuses Replace and Forget on it too.
+A hidden entry's row (the view's `kept`, "App sign-ins") instead says HeyGM keeps it for a sign-in made in Integrations and offers Manage in Integrations; the controller refuses Replace and Forget on it.
+A server's key (the view's `kept` with `forProgram`, "Programs that keep running") says HeyGM keeps it for a server added in Integrations and gives it to the server each time it starts, without asking, and offers Copy value and Manage in Integrations with no saved decisions; the controller refuses Replace and Forget on it too.
 Secure entry asks for a name, the masked value and an optional place, never a reference: the controller makes one from the name when saving.
 Both places that take a value, secure entry and an ask's fields, draw it in `SecretField` (`src/renderer/src/design/core/SecretField.tsx`): a password input that holds the value itself, so a pasted key or certificate keeps its line breaks, which a plain password input drops, while the value stays as hidden from accessibility as any password field.
 The form locates the returned entry through the controller's `saved` receipt; replacements keep their existing reference and exact-record checks.
@@ -346,7 +346,7 @@ No new decision is saved: Always allow sets the use's secrets to Always allowed 
 A Never, Ask or exact-run Allow an earlier version saved keeps applying and is listed with Remove, but nothing makes a new one.
 The exact-use card's title names the secrets and the program that receives them, such as "Give the App Store Connect key to python3?", and the task that asked stays in the line above the title; a service's use names the secrets and, in quotes, the task that asked.
 Its body is labelled rows, one fact each, at one width of at most 44rem (`secretApprovalBody` in `approvalCard.ts`, words in `SECRET_APPROVAL_CARD_WORDS`).
-The rows are Secret (each secret's name and the variable it goes in as), Runs (the command as a shell reads it, in single quotes and never with backslashes) for a program, with the working folder in the fold, or Sends to and Request for a service, then Crewmate's reason in quotes, or, when no task asked, Its reason with a line saying Infinitary itself asked (INF-7339's approved card).
+The rows are Secret (each secret's name and the variable it goes in as), Runs (the command as a shell reads it, in single quotes and never with backslashes) for a program, with the working folder in the fold, or Sends to and Request for a service, then Crewmate's reason in quotes, or, when no task asked, Its reason with a line saying HeyGM itself asked (INF-7339's approved card).
 On a narrow card, 480 pixels and under, each label sits above its value.
 Every checked fact, reference and version folds under one disclosure, what is not checked among them, ending with the sentence that allowing approves this run and the test a crewmate's reason names, never anything else (`secretsApprovalNever`).
 Last, just above the footer, one line beside each allow button's name says how far it reaches (the design skill's choice line, `inf-asks-buttons`): Only this time "This run", Allow for this task "Any program in this task with this secret, until the task closes", and Always allow "Any program, any task, any of your computers, until you switch it off in Settings"; then one muted line says what receives a secret can keep it, adds "Always allow suits a key with a spending cap." when Always allow is offered, and says each yes asks for the person's fingerprint or password.
@@ -441,7 +441,7 @@ Both the restart card and Settings show seal recovery only to the local window o
 Every controlling window and the first mate's own window show one card explaining that the crew's secrets, sign-ins made in Integrations, Google and MCP keys are unavailable.
 The card uses the same `KeyringPasswordForm` and Unlock request, or directs the person to unlock the store on the Linux computer for KWallet and KeePassXC.
 The first mate's context names that card instead of suggesting an unlock script; the password never becomes a card reply or draft.
-While the lock lasts, each connected window repeats the silent status read every five seconds so even an unlock outside Infinitary reaches the windows.
+While the lock lasts, each connected window repeats the silent status read every five seconds so even an unlock outside HeyGM reaches the windows.
 An unavailable reading, such as a timeout on the session bus, keeps the same startup lock and guidance.
 When the store opens, the controller clears the id and tells all windows to read again; a later lock in the same run is not a restart.
 
@@ -449,14 +449,14 @@ Add secret from another window never sets storage up: setting it up asks that co
 Typed values cross only inside the request, as on the first mate's computer, and nothing logs them.
 The question open on a row and the status line under the list are kept for each window, so a Forget asked in one window never shows, or answers, in another.
 Each secret or use-history change a window on another computer makes - adding, replacing or forgetting a secret, ending access, cancelling a waiting use, confirming or removing a decision, stopping approvals and deleting history - adds one feed line naming that computer and the affected secrets or device when applicable (`secretChangeLine`), and End access from there writes no Activity line of its own beside it; a change from the first mate's own window adds no such line.
-A window whose first mate's computer does not list the change shows the Secrets tab with one line saying to update Infinitary there and sends none of the five requests (`secretsNeedUpdateThere`, `viewBackend.ts`).
+A window whose first mate's computer does not list the change shows the Secrets tab with one line saying to update HeyGM there and sends none of the five requests (`secretsNeedUpdateThere`, `viewBackend.ts`).
 Command search's Open Secrets opens the tab in every window that controls the first mate, and Move secrets from another tool starts there as the page's button does, refused with that update line while the tab offers no such button (`commandRefusals.ts`).
 The first mate's card for a page or a row of Secrets opens it in the window it was pressed in; an older window still refuses it there.
 
 ### Asking to keep a secret
 
-An agent that needs a secret the captain has not kept asks for it by name, place and reason, never a value, and Infinitary draws its own masked field for the captain to type it (INF-4239, the captain's direction A).
-A crewmate runs `infinitary-secrets-axi ask --name '<name>' [--place '<place>'] [--how '<HTML>'] --reason '<why>' --id <ask>`; `--replace <reference>` names a kept secret that stopped working, and `--secrets '<JSON list>'` asks for several on one card.
+An agent that needs a secret the captain has not kept asks for it by name, place and reason, never a value, and HeyGM draws its own masked field for the captain to type it (INF-4239, the captain's direction A).
+A crewmate runs `heygm-secrets-axi ask --name '<name>' [--place '<place>'] [--how '<HTML>'] --reason '<why>' --id <ask>`; `--replace <reference>` names a kept secret that stopped working, and `--secrets '<JSON list>'` asks for several on one card.
 The name is short, and a place is only a label that tells two secrets of one name apart, such as staging, never where to get it.
 When the captain must make or find the secret, `--how` says how ("How to get it" below).
 A crewmate on a computer that runs work asks the same way (INF-4239's piece 2): its command sends the ask, or the withdrawal of a waiting one, to the home with one work request, `inf:work:secret-ask`, which carries names, places, references, a reason, the ask's id and its how-to, and never a value (`placedSecretAskInputSchema`, `workSecrets.ts`).
@@ -472,7 +472,7 @@ A task on a computer that runs work reads it from the home with the work route's
 A waiting ask is kept in `<userData>/secret-asks.json`, which holds names, places, reasons, how-tos and references and never a value (`SecretAskBook`, `asks.ts`); after a restart each comes back with new passes, and a closed task's ask ends.
 `SecretsSettings` answers each ask through `SecretAsks` (`askToKeep.ts`), which raises the ask's card and spends its Save with the controller's own passes and protected owner.
 
-The card is Infinitary's own (`askCard.ts`, INF-5516's plan), one column at one measure.
+The card is HeyGM's own (`askCard.ts`, INF-5516's plan), one column at one measure.
 Its title names one or two secrets short, or counts more, and says Replace when every secret on it replaces a saved one.
 Its body is the asker's reason in quotes with who wrote it, then, when the asker gave one, the "How to get it" part.
 Its answers are Don't save, an ordinary one-time pass, and Save secret (Save secrets for several), a host effect `secrets-keep` whose argument names the fields (`SecretKeepOffer`) and whose id is a pass only `keep` spends.
@@ -507,7 +507,7 @@ The card lint refuses an agent's own card that holds a password field and points
 
 A captain who keeps secrets in another tool, such as Automic Vault, a `.env` file or the macOS Keychain, brings them into Secrets without any agent holding a value (INF-4718's plan): the reverse of `inject`.
 A value the crew can make itself, such as a random token, is kept the same way from a generator such as `openssl rand -hex 32`, never asked of the captain; the `ask` and `bring` help both say so.
-A crewmate runs `infinitary-secrets-axi bring --from '<JSON>' --reason '<why>' --id <bring>`, where `--from` names the tool in its own word, the source, how its output holds secrets and the names it wants (`SecretBringRequest`, `bring.ts`).
+A crewmate runs `heygm-secrets-axi bring --from '<JSON>' --reason '<why>' --id <bring>`, where `--from` names the tool in its own word, the source, how its output holds secrets and the names it wants (`SecretBringRequest`, `bring.ts`).
 The source is a program to run,
 `{"run": [argv], "folder"?}`,
 a file to read,
@@ -518,14 +518,14 @@ which has its own rules ("Bringing a key a website shows").
 `reads` says how the output holds them: `value` is one secret (exactly one named), `lines` is `NAME=value` lines as a `.env` file writes them, and `env0` is entries ended by a zero byte, as `/usr/bin/env -0` prints; `trim: "newline"` drops one line end from a `value`.
 `json` reads exact, case-sensitive field names in one top-level object; it never discovers names from the output, follows paths or coerces non-string fields.
 A missing field is `not-found`, a non-string field is `not-text`, and malformed JSON or a repeated requested field keeps nothing.
-Each named secret may take another name (`as`) and a place, or replace a kept secret by its reference; `lines` may leave the names out, and Infinitary then reads the source first and lists every name it found before anything is kept.
+Each named secret may take another name (`as`) and a place, or replace a kept secret by its reference; `lines` may leave the names out, and HeyGM then reads the source first and lists every name it found before anything is kept.
 A shape with any other field is refused, and the command answers at once: `waiting` while the card asks, or `unavailable` with words, and `status` and `cancel` take the bring's id.
 
 The command binds its source before the card goes up (`bindSource`, `bringSource.ts`): a program by its real path and digest, found from the folder (the shell's own when none is named) or on the search path, the interpreter its `#!` line names by path and digest, and the folder by its real path; a file by its real path and digest.
 Without `uses`, unlike `inject`, the program runs where it is installed, never from a private copy, because a tool often works only from its own place and a system program such as `/usr/bin/env` will not start from a copy at all.
 Just before it runs, the press checks every digest again; a program, interpreter, folder or file that changed ends the bring `changed` with nothing run or kept.
 
-The card is Infinitary's own (`bringCard.ts`): its title names how many secrets and the tool, and its body the tool in the asker's word, the exact command line or file, the folder, the asker's reason in quotes, and what the press does and never does.
+The card is HeyGM's own (`bringCard.ts`): its title names how many secrets and the tool, and its body the tool in the asker's word, the exact command line or file, the folder, the asker's reason in quotes, and what the press does and never does.
 The window draws one tick box per secret between the body and the buttons (`SecretBringPicks.tsx`), from the Bring into Secrets button's host effect `secrets-bring`, whose argument names the rows (`SecretBringOffer`) and never a value.
 A name Secrets already keeps under that place arrives unticked and says which version it would replace; a value the source holds as empty, larger than 1 MiB or not UTF-8 text arrives unticked and cannot be ticked.
 Tab reaches the rows, the arrows move between them, Space ticks and Enter brings.
@@ -536,7 +536,7 @@ The phone presses Don't bring and Read it as it presses any choice, since they h
 An iPad's keyboard reaches the rows as the window's does: Tab reaches them, the arrows move between them, Space ticks and Return brings.
 A bring that hands kept keys to its program (`uses`) is approved where Bring into Secrets is pressed: a phone, Mac or Windows PC set up to approve signs the press as it signs an Only this time ("Remote decisions"), and the first mate's computer confirms only a press made in its own window.
 
-On the press the controller spends the pass, journals the bring, and runs the program with only the recipient's base variables and none of Infinitary's secrets by default; it discards error output and reads standard output through a pipe into this process's memory, never a file (`readSource`).
+On the press the controller spends the pass, journals the bring, and runs the program with only the recipient's base variables and none of HeyGM's secrets by default; it discards error output and reads standard output through a pipe into this process's memory, never a file (`readSource`).
 For a trusted command that needs an unlock key, `uses` maps environment variable names to discoverable kept references, for example `{"VAULT_SESSION":"vault-session"}`.
 This requires explicit names to keep; it is not allowed on a file source or for commands with file arguments.
 The card names each reference, version and receiving variable, and the system separately confirms delivery for this run only.
@@ -546,7 +546,7 @@ Only the named command receives the supplied keys; it is not sandboxed and must 
 The key-use journal names the approved program and the input references, not values.
 A source that prints more than 8 MiB is stopped and keeps nothing, and one that ends with an error ends the bring `failed` with only its exit code or signal.
 The readers (`bringReaders.ts`) parse the output's bytes, and each ticked value goes straight into the protected owner as Add secret does, checking a replaced secret's exact version.
-Every Infinitary buffer that held output or a value is filled with zeros once the press ends; a read held for the captain's picks is filled with zeros on Don't bring, at expiry or when the bring ends any other way, and nothing is held across a restart.
+Every HeyGM buffer that held output or a value is filled with zeros once the press ends; a read held for the captain's picks is filled with zeros on Don't bring, at expiry or when the bring ends any other way, and nothing is held across a restart.
 A waiting bring is kept in `<userData>/secret-brings.json`, which holds the bound source, names, places and the reason and never a value, so a restart ends it `expired` and tells its asker.
 A bring waits the request lifetime from its card, and again after a read.
 
@@ -570,7 +570,7 @@ That computer starts only the program it bound, with the keys in its environment
 The home journals the keys' use as ended by what was delivered, as a bring here records it: read output as exit 0, a failed run by its code or signal, a changed program as invalidated, and a bring that ended after the keys left with nothing delivered as unknown.
 A computer whose home does not list the change refuses a bring with `uses` before anything is asked, and a home sends `keys` only for a bring that came with `unlock`, so an older computer never receives them.
 A computer whose app or home does not list the change keeps its `bring` answering `unavailable` with words telling it to name the tool and secrets in its report.
-Another Mac's window and the phone list the contract change `secrets-bring` to draw the rows and send Bring; a view that does not, such as a phone from before it, gets the card without Bring into Secrets, and with a line, hidden in the card's body until the host leaves the button out for that view, saying to pick in Infinitary's window on the first mate's computer.
+Another Mac's window and the phone list the contract change `secrets-bring` to draw the rows and send Bring; a view that does not, such as a phone from before it, gets the card without Bring into Secrets, and with a line, hidden in the card's body until the host leaves the button out for that view, saying to pick in HeyGM's window on the first mate's computer.
 
 #### Bringing a key a website shows
 
@@ -588,7 +588,7 @@ and no answer,
 card,
 event or log holds the value.
 
-The crewmate runs `infinitary-secrets-axi bring --from '{"source":{"page":"g3:e7"},"secrets":[{"name":"Website deployment"}]}' --reason '<why>' --id <bring>`,
+The crewmate runs `heygm-secrets-axi bring --from '{"source":{"page":"g3:e7"},"secrets":[{"name":"Website deployment"}]}' --reason '<why>' --id <bring>`,
 where the ref names the line its own answer hid the key in.
 The one secret may take a `place`, or `replace` a kept secret's reference; `tool`, `reads`, `trim`, `uses`, `as` and a second name are refused, since the host names the site and reads one value.
 
@@ -680,7 +680,7 @@ The skill holds the rules - never run a command that prints a value, never open 
 ### Handing a kept secret to a connection
 
 A connection that runs a program, such as an MCP server, may need a key the captain already keeps here, and the captain only allows it: no one pastes it from one place into another (INF-17632).
-A crewmate runs `infinitary-secrets-axi give <reference> --to '{"connection":"<name>","variable":"<NAME>"}' --reason '<why>' --id <give>`,
+A crewmate runs `heygm-secrets-axi give <reference> --to '{"connection":"<name>","variable":"<NAME>"}' --reason '<why>' --id <give>`,
 and the first mate calls `give_secret` with the same facts;
 neither ever names or receives a value.
 `runs` in `--to`, the program and its arguments on one line, adds the connection with the same press, since a program that needs its key cannot start without it.
@@ -877,7 +877,7 @@ Not now refuses every row it listed without asking the system.
 A row that ends, by a cancel, its task closing or a fact it binds changing, leaves the card, which is drawn again with the rest or taken down with the last.
 In Settings, Review request on any row brings its shared card forward, and Cancel request ends only that row.
 
-An approving phone, Mac or Windows PC answers the card with one press, one confirmation there (Face ID or Touch ID, Touch ID or the Mac's password, or Windows Hello, never a password) and one signature over every row its press did not read unticked, in the card's order (`infinitary-secrets-decision/2`, "Remote decisions"; INF-10968's plan, part 2).
+An approving phone, Mac or Windows PC answers the card with one press, one confirmation there (Face ID or Touch ID, Touch ID or the Mac's password, or Windows Hello, never a password) and one signature over every row its press did not read unticked, in the card's order (`heygm-secrets-decision/2`, "Remote decisions"; INF-10968's plan, part 2).
 Before that confirmation the device shows the card with its rows, boxes and tally, and the phone's system prompt names how many programs it gives secrets to.
 The rows the press read unticked go beside the signature, and the home refuses those once it allows the signed list.
 Its Allow for this task, offered only where every row offers it, signs the same list as a task yes, and the home grants each row's task its allowance ("Allow for this task").
@@ -910,7 +910,7 @@ or the person presses End access on a secret's row,
 which ends it for every secret it covers;
 a secret replaced or forgotten drops out of it,
 and the others it covers stay covered.
-It holds through restarts of Infinitary (INF-17050,
+It holds through restarts of HeyGM (INF-17050,
 the captain's choice):
 the protected owner saves every allowance in `<userData>/secrets/task-uses.json`,
 sealed with a key of its own,
@@ -925,13 +925,13 @@ and that start saves an empty record.
 Custody takes the new digest before the file is written, so a stop between the two costs a card and never brings an ended allowance back.
 An end covers nothing from the moment it is made, and End access, a replaced or forgotten secret and a task's close each answer once the end was saved or refused.
 Custody alone decides whether an end lasts: once it took the new digest, an end whose file the disk refused still holds after a restart.
-When custody refused it, Settings says that End access could not be saved and that the access may come back when Infinitary restarts.
-A task that closed while Infinitary was not running,
+When custody refused it, Settings says that End access could not be saved and that the access may come back when HeyGM restarts.
+A task that closed while HeyGM was not running,
 or while Secrets were locked,
 loses its allowance as Secrets opens,
 even if it is open again by then:
 the owner reads the close from the task's saved history (`TaskService.closedSince`).
-A digest custody cannot read, as while a keyring is locked, reads as no allowance, and one that could not be saved holds until Infinitary stops.
+A digest custody cannot read, as while a keyring is locked, reads as no allowance, and one that could not be saved holds until HeyGM stops.
 The use on the card runs where it is too (INF-7917's plan, the captain's choice): once the press grants the allowance, the owner binds the same run again in place and starts that, and when its facts or operation key differ from the card's it starts nothing and ends invalidated.
 On a computer that runs work, the home's values carry `inPlace` to a computer that lists `secret-first-run-in-place`, which binds the run again in place the same way; one without the change starts that first run from its private copies.
 A later run of any program with those secrets from that task needs no card and runs the script where it is, so the files beside it load (`prepareRecipient`'s `inPlace`).
@@ -1017,15 +1017,15 @@ Signing out where the sign-in was made withdraws the consent: the service forget
 A saved decision naming a sign-in's hidden entry no longer applies and is not listed, and the next decision the captain confirms leaves it out of the record (`withoutKept` in `keptDecisions.ts`), since every authority write needs a fresh confirmation and none is made silently.
 Settings → Secrets keeps listing a sign-in's hidden entry, with no Replace, Forget or decisions: it is replaced by signing in again and removed by signing out, in Settings → Integrations.
 A header the person saves on the reporting connection is the same consent: its `usage-report` broker declares `signIn`, sends only to the saved address, and the connection's Remove forgets the entry.
-Its hidden entry carries the typed `consumer` `usage-report`, so its row says Infinitary keeps it for the reporting connection and offers Manage in Intelligence instead of Integrations.
+Its hidden entry carries the typed `consumer` `usage-report`, so its row says HeyGM keeps it for the reporting connection and offers Manage in Intelligence instead of Integrations.
 The broker also names which entries the connection still uses (`keeps`); a marked entry it no longer names, left by a save that could not forget the old header, shows the view's `unnamed`, says no connection uses it, and offers Forget, which the controller allows on such an entry alone.
 When the protected owner opens, or the broker joins an open one, `SecretAppServices` forgets each such leftover; a connection file that cannot be read names nothing for certain, so nothing is forgotten until it reads again.
 A search service's key the person adds to Web search is the same consent: its `web-search` broker declares `signIn`, sends only to that service's own address, and the service's Remove forgets the entry.
-Its hidden entry carries the typed `consumer` `web-search`, so its row says Infinitary keeps it for a search service and offers Manage in Intelligence, and the broker's `keeps` names the entries the saved list still uses.
+Its hidden entry carries the typed `consumer` `web-search`, so its row says HeyGM keeps it for a search service and offers Manage in Intelligence, and the broker's `keeps` names the entries the saved list still uses.
 A key the person gives a native decision model, Jev or Gemini Decision 1, when turning it on in Settings → Intelligence is the same consent: its `decision-models` broker declares `signIn`, sends only to that model's own address, and the model's Remove forgets the entry, so each decision asks nothing, and Use history counts it ("History").
-Its hidden entry carries the typed `consumer` `decision-models`, so its row says Infinitary keeps it for a decision model and offers Manage in Intelligence, which opens Decisions on the first kept key's menu, and the broker's `keeps` names the entries the saved `decision-keys` setting still uses.
+Its hidden entry carries the typed `consumer` `decision-models`, so its row says HeyGM keeps it for a decision model and offers Manage in Intelligence, which opens Decisions on the first kept key's menu, and the broker's `keeps` names the entries the saved `decision-keys` setting still uses.
 The Gemini key a person adds for calls in Settings → Intelligence → Models → Live voice is the same consent: its `live-voice` broker declares `signIn` and sends only to Google, for the live model list and a one-session token for each session of a call, and Remove the Gemini key forgets the entry ([Live voice](live-voice.md#the-gemini-key)).
-Its hidden entry carries the typed `consumer` `live-voice`, so its row says Infinitary keeps it for Gemini live voice models and offers Manage in Intelligence, which opens the menu on Google's row in Live voice.
+Its hidden entry carries the typed `consumer` `live-voice`, so its row says HeyGM keeps it for Gemini live voice models and offers Manage in Intelligence, which opens the menu on Google's row in Live voice.
 
 ### Programs that keep running
 
@@ -1055,11 +1055,11 @@ A file this user could change, by writing it or any folder above it, is copied i
 A native program or interpreter, a Mach-O on a Mac or an ELF on Linux read from its first bytes as a `#!` line is read (`nativeProgram`), runs in place and is hashed again right before it starts whoever could change it, as a Windows program does, since it loads the libraries beside it: Homebrew's Node, for one, aborts before it starts from a copy (INF-7917's plan, the captain's choice).
 The card says so for such a file ("runs where it is and is checked again right before it starts", from the owner's `checkedAgain`, never a fact the key binds), on a computer that runs work from the `checkedAgain` it sends; an older one sends none and runs in place only what the person cannot change and Windows programs, as before.
 A saved decision made when such a program ran from a copy keeps meeting it: the run's keys end with the ones an earlier version gave the same run with each program or interpreter that now runs in place although the person could change it read as copied (`operationKeys`), so a saved Never still refuses it.
-The program, its interpreter and every file argument are refused by real path inside Infinitary's own command folders ("The crew's pre-check").
+The program, its interpreter and every file argument are refused by real path inside HeyGM's own command folders ("The crew's pre-check").
 A script's interpreter is started directly with the script's copy, so neither its `#!` line nor the search path is read again at launch.
 A `#!` line needs an absolute interpreter and at most one argument; `#!/usr/bin/env NAME` resolves NAME on the search path when the use is prepared, and any other form is refused.
 The working directory is bound by its real path.
-The recipient's environment is a short list of base variables from the host environment plus the approved values (`RECIPIENT_VARIABLES`: the search path, home folder, user and language names, time zone, temporary folder, terminal and `INFINITARY_GIT_DIR`, which the app's own `git` first on the search path needs to find its tree); a mapping onto a base variable is refused.
+The recipient's environment is a short list of base variables from the host environment plus the approved values (`RECIPIENT_VARIABLES`: the search path, home folder, user and language names, time zone, temporary folder, terminal and `HEYGM_GIT_DIR`, which the app's own `git` first on the search path needs to find its tree); a mapping onto a base variable is refused.
 Its output stays private and is removed with its folder when the use ends; removal is not secure erasure ("Files a run saves").
 Opening private output files and rechecking the bound recipient finish before the owner's final synchronous authorization check, with no await between that check and process spawn.
 The operation key a rule names is the digest of these facts, except inside a task's working copy ("A decision that follows the project").
@@ -1088,17 +1088,17 @@ The base variables add what a Windows program needs to start and find its folder
 ### Why a run failed
 
 A run that failed carries why, as one value of a closed list on its receipt (`failure`), in `status`, in the journal's line for its end, in the crewmate's message when the use ends and on its Use history row (INF-7917's plan, part 2, the captain's choice "A reason from the fixed list only; the output stays private").
-Infinitary works it out itself, inside the recipient, before the run's folder is removed (`failureOf` in `src/core/secrets/useFailure.ts`), in this order:
+HeyGM works it out itself, inside the recipient, before the run's folder is removed (`failureOf` in `src/core/secrets/useFailure.ts`), in this order:
 
 1. `not-started`, with the system's code (`ENOENT`, `EACCES`, `ENOEXEC` or `other`): the system refused the start, whether Node reports it as an error or throws it as it does `ENOEXEC` on a Mac, so nothing ran (Linux runs a file with no `#!` line under `/bin/sh` instead, so it never refuses that one), and the use ends `unavailable` rather than `unknown`.
 2. `signal`, with the signal's name: the use stays `unknown`, since a killed run may have done part of its work.
-3. `task-command`: the error output or standard output holds the lines Infinitary's own task command launcher prints when its shell has no channel to a task (`NO_CHANNEL_LEADS`, each followed by `code: NO_CHANNEL`), so the run called one.
+3. `task-command`: the error output or standard output holds the lines HeyGM's own task command launcher prints when its shell has no channel to a task (`NO_CHANNEL_LEADS`, each followed by `code: NO_CHANNEL`), so the run called one.
 4. `missing-beside`: the error output names a path inside the run's private `inputs/program` or `inputs/interpreter` folder, or beside a file argument's copy (the script of `/bin/sh script.sh`), that is not there before removal, so the program or script needed a file beside it that its copy left out.
 5. `read-only-copy`: exit 126, and the error output names a file argument's read-only copy, which the run tried to run as a program.
 6. `names-copy`: the error output names the private copy of the program or interpreter and nothing above matched; its words hedge, since a shell names its script's path in every error.
 
 The recipient reads at most the last 64 KB of the run's error output and of its standard output (`FAILURE_TAIL_BYTES`), each through the handle the run wrote and never by path; standard output counts only for the launcher's lines, which it prints there.
-It reads them once the program ends, and looks only for strings Infinitary itself made: the run's own random folder and the launcher's fixed lines.
+It reads them once the program ends, and looks only for strings HeyGM itself made: the run's own random folder and the launcher's fixed lines.
 A name in the run's folder is read up to a space or a quote, except one of the run's own copies, which is read whole, since its name may hold a space.
 It keeps nothing it read, and only the reason's name and code leave: no output text, path from the output or count.
 A run that exited 0, or whose output holds none of these, carries no reason; the crewmate's words for exit 126 and 127 without one say what those codes usually mean, for the crewmate to judge.
@@ -1111,7 +1111,7 @@ A computer that keeps Secrets but cannot confirm the person, with no phone, Mac 
 Such a computer is a Linux AppImage install, a NixOS install only in a user profile, a Linux system without polkit, a Linux package install whose app runs in a session polkit refuses (a remote desktop, an SSH start or a session in the background) or in one with no polkit authentication agent (a console, or a desktop that runs none), a Windows PC where Windows Hello cannot be asked and the person's empty entry in this run showed their account has no password ("Trusted approvals"), or a start outside the logged-in session; the typed fact is `secretAllowsWhere` (`approvalCard.ts`), which answers `nowhere`, `elsewhere` with an enrolled phone, Mac or Windows PC, or `here`.
 Secrets stays on there, because its storage also keeps the app's own sign-ins, which need no confirmation ("App sign-ins"); only the crew's part turns off, and each answer reads the fact when it is asked.
 
-- Settings -> Secrets leads with a notice that no new secret use can be allowed on this computer, that saved Allows still run, and the way out, chosen by how the app was installed (`install` on the view, `secretsInstall` in `wiring.ts`): an AppImage or an install Infinitary cannot name names the .deb, .rpm and Arch packages, a NixOS user profile names the system configuration, a deb, rpm or Arch install says to start it from the desktop session at that computer, where polkit can ask, and where it already runs there to start polkit and the desktop's polkit authentication agent or reinstall it, and any other run says to start from the person's own desktop session.
+- Settings -> Secrets leads with a notice that no new secret use can be allowed on this computer, that saved Allows still run, and the way out, chosen by how the app was installed (`install` on the view, `secretsInstall` in `wiring.ts`): an AppImage or an install HeyGM cannot name names the .deb, .rpm and Arch packages, a NixOS user profile names the system configuration, a deb, rpm or Arch install says to start it from the desktop session at that computer, where polkit can ask, and where it already runs there to start polkit and the desktop's polkit authentication agent or reinstall it, and any other run says to start from the person's own desktop session.
   A deb, rpm or Arch install whose own desktop polkit cannot reach names the route that works there instead (`desktop` on the view, read only for this notice by `linuxDesktop` in `linuxFreshAuthentication.ts`, from logind without a prompt): where no seat can show a desktop (`none`), setting up a first approving phone, Mac or Windows PC from any computer that controls the first mate and can confirm the person ("Setting up from a computer that controls it"); where the session polkit asks for the app is remote (`remote`), as an SSH login or a remote desktop is, logging in to the desktop at that computer's own screen or that same setup.
   It reads `CanGraphical` on each of logind's seats and `Remote` on its `auto` session, the session the agent check also reads; a reading logind does not answer keeps the install's own words.
   A Windows PC found to have no password (`noPassword` on the view, from `lacksPassword` in `windowsFreshAuthentication.ts`) says to set one in Windows Settings, Accounts, Sign-in options, where Windows Hello is set up too, or to set up that same approving device.
@@ -1171,7 +1171,7 @@ A computer without the change hears no `inPlace` and keeps today's card.
 The journal (`<userData>/secrets/history.jsonl`) records each use's request, approval, consumption and end, one line per event, synced before the call returns.
 Each line carries a check chained to the line before it, so a forged or edited line ends what is read.
 Consumption is written before the recipient starts; a journal that cannot be written refuses the launch.
-Quitting Infinitary neither waits for a running recipient nor stops it: the program goes on with its values until it ends by itself, so the quit ends as promptly as one with nothing running (the restart journey in `tests/e2e/secrets.spec.ts` quits during a run and asserts it).
+Quitting HeyGM neither waits for a running recipient nor stops it: the program goes on with its values until it ends by itself, so the quit ends as promptly as one with nothing running (the restart journey in `tests/e2e/secrets.spec.ts` quits during a run and asserts it).
 At the next start, a use consumed with no recorded end is `unknown`, because its effect may have happened, and a use still waiting is `invalidated`.
 The app opens Secrets once as it starts (`SecretsSettings.resumeUses`), as the Settings page does, which reads custody without any dialog; the uses that opening ended (`UseJournal.cutOff`) are told to their tasks then, each once, rather than at the task's next Secrets read.
 A Settings refresh reads the journal history once and uses that snapshot to supply details for restored receipts.
@@ -1190,7 +1190,7 @@ A `counted` line has no `request` of its own, so a build that predates it reads 
 
 A human Allow needs the operating system to confirm the person now, for that one use.
 On macOS, [`../src/main/host/darwinFreshAuthentication.ts`](../src/main/host/darwinFreshAuthentication.ts) asks LocalAuthentication's device-owner policy (Touch ID, a paired watch or the login password) through a new context every time.
-On Linux, [`../src/main/host/linuxFreshAuthentication.ts`](../src/main/host/linuxFreshAuthentication.ts) asks polkit for the action `app.infinitary.secrets.approve`, whose policy is meant to keep no confirmation (`auth_self`).
+On Linux, [`../src/main/host/linuxFreshAuthentication.ts`](../src/main/host/linuxFreshAuthentication.ts) asks polkit for the action `app.heygm.secrets.approve`, whose policy is meant to keep no confirmation (`auth_self`).
 Only `pkcheck`'s exit 0 confirms, and `pkcheck` and `pkaction` run only from a root-owned system folder with an environment of their own, so a program on the person's search path cannot answer in polkit's place.
 The computer counts as able to confirm (`available`) only where `pkaction` lists the action and a `pkcheck` for this process without `--allow-user-interaction`, which shows no dialog, answers exit 2 (a password would confirm it) or 0; the policy's `no` for a remote, SSH, inactive or session-less process answers exit 1, so such a start reads as unable to confirm rather than offering allows that come back unconfirmed.
 `pkaction` lists an action it has by printing its id and prints nothing for one it lacks, and `available` reads that listing rather than its exit code, because `pkaction` before polkit 0.111, such as Ubuntu 22.04's 0.105, exits 1 even after listing an installed action.
@@ -1256,7 +1256,7 @@ A computer that cannot confirm the person, such as a headless start, refuses loc
 
 ## Remote decisions
 
-An approving Mac or Windows PC that lists `signed-secret-settings` gets two more formats: `infinitary-secrets-decision/2:allow-always` and `infinitary-secrets-decision/2:allow-short`.
+An approving Mac or Windows PC that lists `signed-secret-settings` gets two more formats: `heygm-secrets-decision/2:allow-always` and `heygm-secrets-decision/2:allow-short`.
 The signed last line is `decision:allow-always` or `decision:allow-short`, with `allows` set to `always` or `short` respectively.
 The home checks the enrolled key belongs to the requesting computer and accepts the exact current offer, even when the home cannot confirm locally.
 Only one eligible brokered read can grant the bounded read allowance.
@@ -1270,18 +1270,18 @@ Racing decisions spend the nonce once, and challenges live in memory only.
 
 The signed bytes are `decisionMessage` in `src/core/secrets/approvals.ts`: the format line, one `binding:value` line per entry of `DECISION_BINDINGS` in order, then `decision:allow`, joined by newlines.
 The signature is ECDSA P-256 over SHA-256, DER, or for a Windows Hello key RSASSA-PKCS1-v1_5 over SHA-256, the only scheme Windows Hello signs with, in base64, checked by `verifyDecision`.
-The phone builds the same bytes from `PhoneDecision`, which `scripts/generate-phone-contract.ts` writes from those constants, and InfinitaryKit's `Fixtures/secrets.json` holds a real challenge the phone signed, which `approvals.test.ts` checks with the home's verifier.
+The phone builds the same bytes from `PhoneDecision`, which `scripts/generate-phone-contract.ts` writes from those constants, and HeyGMKit's `Fixtures/secrets.json` holds a real challenge the phone signed, which `approvals.test.ts` checks with the home's verifier.
 A refusal is never signed: any paired view that may change things can deny a waiting use.
 
 One signature can allow several rows of one shared card ("Uses that wait together").
-Its bytes are `rowsDecisionMessage`: the line `infinitary-secrets-decision/2`, the `home`, `device` and `generation` lines, a `uses:<count>` line, then for each use in the card's order its `request`, `digest`, `nonce` and `expires` lines, then `decision:allow`, or `decision:allow-task` for Allow for this task, checked by `verifyRowsDecision` with the same two schemes.
-The home lists the format in `formats` on its approvals answer, and `infinitary-secrets-decision/2:allow-task` beside it when it reads the task kind (`ROWS_DECISION_TASK`); the device sends it as `allow-rows` on `inf:secrets:decide`: the card, the Only this time or Allow for this task pass pressed with `allows: "task"` for the latter, the device and generation, each signed use's request and nonce, the requests read unticked, and the signature.
+Its bytes are `rowsDecisionMessage`: the line `heygm-secrets-decision/2`, the `home`, `device` and `generation` lines, a `uses:<count>` line, then for each use in the card's order its `request`, `digest`, `nonce` and `expires` lines, then `decision:allow`, or `decision:allow-task` for Allow for this task, checked by `verifyRowsDecision` with the same two schemes.
+The home lists the format in `formats` on its approvals answer, and `heygm-secrets-decision/2:allow-task` beside it when it reads the task kind (`ROWS_DECISION_TASK`); the device sends it as `allow-rows` on `inf:secrets:decide`: the card, the Only this time or Allow for this task pass pressed with `allows: "task"` for the latter, the device and generation, each signed use's request and nonce, the requests read unticked, and the signature.
 The pass must still belong to that exact action on the current card.
 A new row invalidates the previous drawing’s passes.
 It also needs the signed and unticked requests together to name exactly the rows still waiting on that card, each once; it rechecks every signed row (`SecretRequests.recheck`), then `RemoteApprovals.consumeRows` checks every nonce, the expiry and the signature and spends every listed nonce at once or none.
 Each signed use then gets its own proof, bound to its request and digest and spent once inside its own 300-second window, as Only this time (`RemoteApprovals.spend`) or, for a task yes, only as the grant of that use's task allowance (`RemoteApprovals.spendTask`); a use outside the list, a changed list, a reused signature or a signature of the other kind allows nothing.
 The rows start oldest first as a press on the card starts them, and every unticked row ends `denied`.
-InfinitaryKit's `Fixtures/secrets-rows.json` holds three real home challenges the phone signed once, which `approvals.test.ts` checks with the home's verifier, and `approvals.rows.test.ts` runs every signed list and every sent list of up to three uses through the real `RemoteApprovals`.
+HeyGMKit's `Fixtures/secrets-rows.json` holds three real home challenges the phone signed once, which `approvals.test.ts` checks with the home's verifier, and `approvals.rows.test.ts` runs every signed list and every sent list of up to three uses through the real `RemoteApprovals`.
 
 A paired view reaches this through three channels, answered in `SecretsSettings` by `SecretRemoteDecisions` (`remoteDecisions.ts`), except `inf:secrets:enroll`, which `SecretEnrollments` (`enrollments.ts`) answers with `inf:secrets:enroll-confirm`, and signs a bring that hands kept keys to its program through a fourth, `inf:secrets:bring` ("Bringing secrets from another tool"):
 
@@ -1344,7 +1344,7 @@ A phone or a computer that only runs work never confirms setup.
 The asked device offers its key and the home raises a code card naming the confirming computer; on every other surface it offers only Not now.
 The home keeps the card's one-time pass for the window that turned the switch on (`SecretEnrollments`), and `inf:secrets:approvals` answers it to that window alone, as `confirmHere` with the card and the label of the device it sets up.
 That window's program (`MacApprover`, in its main process) adds Confirm and allow to the card there; a press asks that computer's own confirmation, naming the device and the first mate's computer, and only once the person confirms does it send the pass with `inf:secrets:enroll-confirm`.
-That channel is program-only (`PROGRAM_ONLY_CHANNELS`): neither the page nor `infinitary-axi` reaches it, and a phone has no program that sends it.
+That channel is program-only (`PROGRAM_ONLY_CHANNELS`): neither the page nor `heygm-axi` reaches it, and a phone has no program that sends it.
 The home checks the caller through `askingView` and consumes the pass once; the protected writer checks the current authority revision and the controller again before saving.
 Outside the two unsigned cases, the requesting computer must itself be enrolled and sign the exact next revision under fresh confirmation, including the new key, pairing, generation and confirming computer (`ProtectedAuthority.signedEnrollment`).
 The saved device records `confirmedOn` and Activity names the computer and device.
@@ -1464,10 +1464,10 @@ Without that capability, Settings offers a Secrets tab only where the first mate
 The window reads `inf:browser:sign-ins` for that only where `inf:secrets:shown` answers no protected storage.
 The window asks `inf:secrets:shown` at start, on reconnect, on each Secrets change and while a locked Linux start waits ("From a window on another computer").
 `shown` answers from the host seam without opening storage.
-Where Secrets is offered, `crewOff` opens it as Infinitary's start does, with no dialog (`SecretsSettings.windowStatus`), and its next read opens a store that read locked or unavailable again ("Native custody").
+Where Secrets is offered, `crewOff` opens it as HeyGM's start does, with no dialog (`SecretsSettings.windowStatus`), and its next read opens a store that read locked or unavailable again ("Native custody").
 Asked to show a page of Manage, the first mate's `secrets-page` offers a card whose Open Secrets opens Settings → Secrets on that page (`item` `decisions`, `phone`, `history` or `copy`); every act there stays the captain's, and no value reaches the first mate.
 Asked to read a saved value back, it names the secret instead: the card opens that secret's row (`item` `secret:` and its name or reference), where Copy value stays the captain's press.
-Copy value is the only way a value comes back out ("Copying a value"): there is no reveal or partial-value display, and an agent never draws a field for a secret: it asks, and Infinitary draws the field ("Asking to keep a secret").
+Copy value is the only way a value comes back out ("Copying a value"): there is no reveal or partial-value display, and an agent never draws a field for a secret: it asks, and HeyGM draws the field ("Asking to keep a secret").
 
 ## Consumer register
 
@@ -1497,7 +1497,7 @@ Public certificates, host pins, fingerprints, token counts and non-secret metada
 | One-use passwords | `src/core/devices/sshPassword.ts`; remote login and system installer authentication | No persistence; exact recipient or delegated system authentication, not reusable captured passwords. |
 | Shell and remote work | `src/core/hostEnv.ts`; `src/core/jobs/jobManager.ts`; `src/core/claude/claudeSessionOptions.ts`; `src/core/helper/` | Audit inherited credentials, separate recipient environments and reference-only task/session specifications. |
 | Development evaluations | `scripts/evals/runner.ts`; `scripts/check-account-models.ts`; `scripts/bench/attempt.ts`; `scripts/live-voice/signIns.ts` | Same service/account adapters and live-check consent, no parallel credential reader or renewer. |
-| Build, signing and release | `.github/workflows/`; `scripts/phone-{certificates,release}.ts`; local signing/release scripts | Explicit delegated CI/platform custody and short-lived recipients; no copying signing material or organization credentials into a desktop vault. |
+| Build, signing and release | `.github/upstream-workflows/`; `scripts/phone-{certificates,release}.ts`; local signing/release scripts | Explicit delegated CI/platform custody and short-lived recipients; no copying signing material or organization credentials into a desktop vault. |
 
 ## Recovery boundary
 
@@ -1525,7 +1525,7 @@ A fresh start without trusted enrollment cannot authorize remote recovery.
 Where the window runs its first mate itself, its own dialogs open over it (`createSecretRecoveryDialogs`, `src/main/host/secretRecoveryDialogs.ts`).
 Where a command runs the first mate and the window opens beside it ([run](run.md), "What only a window can do"), the run has no window to show them over, so it asks the window's program on that window's own connection (the `secrets-recovery` ask of `inf:own-window:ask`, `window-secret-recovery.md`).
 The window's program shows the same dialogs over its window and answers with the two chosen paths only; the run then writes or reads those files through its own private file owner, so no archive or key bytes cross.
-With no window open, Settings says to open Infinitary's window and try again, and a window from before that ask says to quit Infinitary and open it again; neither opens a picker or changes anything.
+With no window open, Settings says to open HeyGM's window and try again, and a window from before that ask says to quit HeyGM and open it again; neither opens a picker or changes anything.
 The reader accepts only regular files and an exact-length recovery key, refuses final symbolic links, and never prints a parse error containing archived data.
 Settings → Secrets → Access, history & recovery → Backup and restore explains separate key storage, replacement of values, reset permissions, retained history and incomplete or unknown outcomes.
 The Settings controller runs Backup, Restore and Start over, and takes a copy's sealed values, through `SecretsRecovery` (`settingsRecovery.ts`), one at a time.
@@ -1586,7 +1586,7 @@ A window that cannot approve sees before moving that the Secrets stay behind; an
 
 ### Starting over
 
-A data folder removed while its flavor's custody items remain opens as `tampered` (Reset Infinitary removes those items with the folder, `docs/reset.md`), the same reading as a rolled-back rules record: the owner cannot tell a removed folder from an agent hiding one, so it never treats leftover items as a fresh start.
+A data folder removed while its flavor's custody items remain opens as `tampered` (Reset HeyGM removes those items with the folder, `docs/reset.md`), the same reading as a rolled-back rules record: the owner cannot tell a removed folder from an agent hiding one, so it never treats leftover items as a fresh start.
 A root missing beside sealed records opens as `lost`, and a damaged rules record as `tampered`, with the same way out.
 `ProtectedSecrets.startOver` is that way out when no recovery backup exists: Settings → Secrets offers Start over where storage reads `lost` or `tampered`, or a failed Linux seal can be replaced.
 An available, uninitialized, locked or otherwise unavailable store is left as it is without asking anything.
@@ -1615,7 +1615,7 @@ After the ordinary build, `node scripts/prepare-secrets-fixture.mjs <output> <ru
 The configuration keeps the release's hardened runtime, entitlements, fuses and archive integrity; signing remains a separately consented operation.
 The runtime and evidence paths are compiled into the fixture, so a signer on another Mac supplies the destination computer's paths.
 
-The runtime folder is disposable, resolves to its exact path and contains a regular `fixture.json` with `{"purpose":"infinitary-native-secrets-fixture"}`.
+The runtime folder is disposable, resolves to its exact path and contains a regular `fixture.json` with `{"purpose":"heygm-native-secrets-fixture"}`.
 Before a separately consented launch, its `home/Library/Keychains/secrets-proof.keychain-db` must be a newly created test store, and the evidence folder must exist.
 The launcher sets `HOME` and `CFFIXED_USER_HOME` to that `home`, and `PI_OFFLINE=1`; the fixture refuses any other home or an unpackaged launch.
 The unrelated sign-in backend returns absent through the desktop Keychain seam, while Secrets uses the actual Keychain custody and LocalAuthentication.

@@ -5,7 +5,7 @@ import { wallAt } from "../orchestrator/calendar.ts";
 /**
  * The update check's active mark (docs/sharing.md, "The update check's
  * active mark"): a copy's first answered read of the release feed each
- * Pacific day carries `Infinitary-Active: day`, and the first of each
+ * Pacific day carries `HeyGM-Active: day`, and the first of each
  * Pacific month `day, month`, so the download server can count copies in
  * use without any identifier. It goes whatever the Diagnostics switch says.
  *
@@ -14,7 +14,7 @@ import { wallAt } from "../orchestrator/calendar.ts";
  * read leaves the mark for the next one. Nothing else is kept: no counter,
  * no ID, no time of day.
  */
-export const ACTIVE_MARK_HEADER = "Infinitary-Active";
+export const ACTIVE_MARK_HEADER = "HeyGM-Active";
 export const ACTIVE_MARK_FILE = "active-mark.json";
 /** The stats page's day, so a copy counts at most once per day there. */
 export const ACTIVE_MARK_TIME_ZONE = "America/Los_Angeles";

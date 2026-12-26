@@ -51,8 +51,8 @@ test.afterEach(async () => {
 /** The report of the task whose title is `title`, once it has one. */
 const outcome = (page: Page, title: string): Promise<string> =>
   page.evaluate(async (wanted) => {
-    const row = (await window.infinitary.tasks.board()).tasks.find((task) => task.title === wanted);
-    return row ? ((await window.infinitary.tasks.detail(row.id))?.outcome ?? "") : "";
+    const row = (await window.heygm.tasks.board()).tasks.find((task) => task.title === wanted);
+    return row ? ((await window.heygm.tasks.detail(row.id))?.outcome ?? "") : "";
   }, title);
 
 async function commission(page: Page, title: string): Promise<string> {
@@ -68,26 +68,26 @@ async function commission(page: Page, title: string): Promise<string> {
 
 test("a connection limited to one project refuses another project's crewmate, naming Use on, whatever its rule allows", async () => {
   test.setTimeout(300_000);
-  const notes = join(scratchDir("infinitary-use-on-notes-"), "notes.json");
+  const notes = join(scratchDir("heygm-use-on-notes-"), "notes.json");
   writeFileSync(notes, JSON.stringify({ notes: SAMPLE_NOTES }));
   // The program and its arguments as a person writes them, quoted where a folder has a space.
   const runs = `'${process.execPath}' '${STAND_IN}' stdio modern '${notes}'`;
   launched = await launchApp({
-    userDataDir: scratchDir("infinitary-use-on-"),
+    userDataDir: scratchDir("heygm-use-on-"),
     withMockProvider: true,
     scenarios: [mcpNotes],
   });
   const { app, page } = launched;
   const projects = await page.evaluate(
     async ({ listed, leftOut, runs, name, action }) => {
-      await window.infinitary.repos.setup({ kind: "init", name: listed });
-      await window.infinitary.repos.setup({ kind: "init", name: leftOut });
-      const added = await window.infinitary.integrations.addMcp({ name, runs });
+      await window.heygm.repos.setup({ kind: "init", name: listed });
+      await window.heygm.repos.setup({ kind: "init", name: leftOut });
+      const added = await window.heygm.integrations.addMcp({ name, runs });
       // Always allow: Use on must refuse even where the rule lets the call run.
       // A local command's grant names the command it was shown, as Settings sends it.
       const revision = added.view.integrations.find((row) => row.id === added.id)?.runsRevision;
-      await window.infinitary.integrations.rule(added.id, action, true, revision);
-      return (await window.infinitary.projects.list()).map(({ id, name }) => ({ id, name }));
+      await window.heygm.integrations.rule(added.id, action, true, revision);
+      return (await window.heygm.projects.list()).map(({ id, name }) => ({ id, name }));
     },
     {
       listed: LISTED,
@@ -100,7 +100,7 @@ test("a connection limited to one project refuses another project's crewmate, na
   const listed = projects.find((project) => project.name === LISTED);
   const leftOut = projects.find((project) => project.name === LEFT_OUT);
   if (!listed || !leftOut) throw new Error("A project is missing.");
-  const evidenceDir = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidenceDir = process.env.HEYGM_TASK_EVIDENCE_DIR;
 
   await test.step("the captain limits Notes to acme-api from its row's menu by keys", async () => {
     if (evidenceDir) await resizeWindow(app, page, { width: 1280, height: 860 });
@@ -131,7 +131,7 @@ test("a connection limited to one project refuses another project's crewmate, na
     await expect(picker).toHaveCount(0);
     await expect(row.locator("[data-use-on-tag]")).toBeVisible();
     expect(
-      (await page.evaluate(() => window.infinitary.integrations.list())).integrations.find(
+      (await page.evaluate(() => window.heygm.integrations.list())).integrations.find(
         (entry) => entry.name === MCP_NOTES_NAME,
       )?.useOn,
     ).toEqual([listed.id]);

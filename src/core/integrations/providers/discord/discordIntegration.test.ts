@@ -20,7 +20,7 @@ import { discordIntegration } from "./discordIntegration";
  * Discord's links, its 429, 401 and 403 answers, the ping rule, and the
  * token kept in Secrets alone and forgotten with the row. The stand-in
  * Discord (`tests/helpers/discordStandIn.ts`) stands at Discord's address,
- * as `INFINITARY_DISCORD_URL` puts it in a run.
+ * as `HEYGM_DISCORD_URL` puts it in a run.
  */
 
 vi.setConfig({ testTimeout: 15_000 });
@@ -369,7 +369,7 @@ describe("a Discord row", () => {
     const sent = world.discord.requests.slice(before);
     expect(sent.map((each) => `${each.method} ${each.path}`)).toEqual(["GET users/@me/guilds"]);
     expect(sent[0]?.authorization).toBe(`Bot ${world.discord.token}`);
-    expect(sent[0]?.userAgent).toBe("DiscordBot (https://getinfinitary.com, 0.8.21-test)");
+    expect(sent[0]?.userAgent).toBe("DiscordBot (https://heygm.invalid, 0.8.21-test)");
   });
 
   it("refuses a token Discord refuses, and adds nothing", async () => {
@@ -585,7 +585,7 @@ describe("a Discord row", () => {
       world.call("save_attachment", {
         link: `https://discord.com/channels/${S.server.id}/${note.channel_id}/${note.id}`,
       }),
-    ).rejects.toThrow(`Infinitary saves attachments only from ${world.discord.url}/attachments/.`);
+    ).rejects.toThrow(`HeyGM saves attachments only from ${world.discord.url}/attachments/.`);
     expect(world.discord.attachmentsServed).toBe(0);
   });
 
@@ -669,7 +669,7 @@ describe("a Discord row", () => {
     });
     const before = (await secrets.entries()).length;
     await expect(again.add({ token: world.discord.otherToken })).rejects.toThrow(
-      "Infinitary could not read its saved Discord bots, so it changed nothing. A newer version of Infinitary may have saved them.",
+      "HeyGM could not read its saved Discord bots, so it changed nothing. A newer version of HeyGM may have saved them.",
     );
     expect(again.connections()).toEqual([]);
     expect(again.saved?.()).toBe(true);
@@ -694,7 +694,7 @@ describe("a Discord row", () => {
     expect(await kept()).toEqual(["Harbor Notes bot token"]);
   });
 
-  // A real bot named "Infinitary test bot" was kept as "Infinitary test bot bot token".
+  // A real bot named "HeyGM test bot" was kept as "HeyGM test bot bot token".
   it("names a bot's token once in Secrets when the bot's name already ends in bot", async () => {
     const world = await discordWorld();
     await world.binding.add({ token: world.discord.otherToken });

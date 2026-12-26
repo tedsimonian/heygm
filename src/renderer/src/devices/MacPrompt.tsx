@@ -15,7 +15,7 @@ export function MacPrompt({ task }: { task?: { id: string } }) {
   const latest = useRef(0);
   const read = useCallback(async () => {
     const request = ++latest.current;
-    const answer = await window.infinitary.devices.macPrompt?.(task?.id).catch(() => null);
+    const answer = await window.heygm.devices.macPrompt?.(task?.id).catch(() => null);
     if (request === latest.current) setPrompt(answer ?? null);
   }, [task]);
   useEffect(() => {
@@ -46,7 +46,7 @@ export function MacPrompt({ task }: { task?: { id: string } }) {
             <Button
               size="sm"
               variant="secondary"
-              onClick={() => void act(window.infinitary.devices.stopCommand(taskId, token))}
+              onClick={() => void act(window.heygm.devices.stopCommand(taskId, token))}
             >
               {m.accountsStopCommand()}
             </Button>
@@ -55,7 +55,7 @@ export function MacPrompt({ task }: { task?: { id: string } }) {
             <Button
               size="sm"
               variant="secondary"
-              onClick={() => void act(window.infinitary.devices.screenSharing())}
+              onClick={() => void act(window.heygm.devices.screenSharing())}
             >
               {m.accountsOpenScreenSharing()}
             </Button>

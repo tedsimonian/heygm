@@ -1,5 +1,5 @@
-import type { PanelBatchRepo, PanelBatchTask, PanelProps, PanelTaskRow } from "@infinitary/contracts";
-import { Button, focusWithRing, StatusDot, type StatusDotTone, useMinute } from "@infinitary/ui";
+import type { PanelBatchRepo, PanelBatchTask, PanelProps, PanelTaskRow } from "@heygm/contracts";
+import { Button, focusWithRing, StatusDot, type StatusDotTone, useMinute } from "@heygm/ui";
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,

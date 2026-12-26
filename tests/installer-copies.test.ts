@@ -73,14 +73,14 @@ it("stamps every fixture version onto every other as the archive packaging it wr
 
 it("names the version and the archive's new digest in every Info.plist packaging writes them to", async () => {
   const folder = scratchDir("inf-installer-copies-");
-  const app = join(folder, "Infinitary.app");
+  const app = join(folder, "HeyGM.app");
   const helpers = ["", " (GPU)", " (Plugin)", " (Renderer)"].map(
-    (helper) => `Contents/Frameworks/Infinitary Helper${helper}.app/Contents/Info.plist`,
+    (helper) => `Contents/Frameworks/HeyGM Helper${helper}.app/Contents/Info.plist`,
   );
   // The universal merge names the digest in frameworks and packed source files too.
   const others = [
     "Contents/Frameworks/Squirrel.framework/Versions/A/Resources/Info.plist",
-    "Contents/Resources/self-source/ios/Infinitary/Info.plist",
+    "Contents/Resources/self-source/ios/HeyGM/Info.plist",
   ];
   const archiveKey = "Resources/app.asar";
   const info = (number: string, hash: string, short?: string) => ({
@@ -108,12 +108,12 @@ it("names the version and the archive's new digest in every Info.plist packaging
   for (const file of others) expect(read(file), file).toEqual(info("17", hash, "1.2"));
 
   rmSync(join(app, helpers[1] ?? ""));
-  expect(() => stampVersion(app, "0.5.0")).toThrow("Infinitary Helper (GPU).app");
+  expect(() => stampVersion(app, "0.5.0")).toThrow("HeyGM Helper (GPU).app");
 });
 
 it("signs a copy's files with the options electron-builder chose for the packaged app's", () => {
-  const app = "/build/0.5.0-alpha.9/mac-universal/Infinitary.app";
-  const copy = "/build/0.5.0/mac-universal/Infinitary.app";
+  const app = "/build/0.5.0-alpha.9/mac-universal/HeyGM.app";
+  const copy = "/build/0.5.0/mac-universal/HeyGM.app";
   // As electron-builder's own: the app's entitlements by its exact path, and
   // plug-ins skipped by where they sit after the app's path.
   const options = releaseSignOptions(
@@ -133,16 +133,16 @@ it("signs a copy's files with the options electron-builder chose for the package
   expect(options.identity).toBe("0123456789ABCDEF");
   const requirements = expect.stringContaining("designated => ");
   expect(options.optionsForFile(copy)).toEqual({ entitlements: "app.plist", requirements });
-  expect(options.optionsForFile(`${copy}/Contents/MacOS/Infinitary Background`)).toEqual({
+  expect(options.optionsForFile(`${copy}/Contents/MacOS/HeyGM Background`)).toEqual({
     entitlements: "inherit.plist",
     requirements,
   });
-  expect(options.optionsForFile(`${copy}/Contents/Frameworks/Infinitary Helper.app`)).toEqual({
+  expect(options.optionsForFile(`${copy}/Contents/Frameworks/HeyGM Helper.app`)).toEqual({
     entitlements: "inherit.plist",
   });
   const ignore = options.ignore as (file: string) => boolean;
   expect(ignore(`${copy}/Contents/PlugIns/one.kext`)).toBe(true);
-  expect(ignore(`${copy}/Contents/MacOS/Infinitary`)).toBe(false);
+  expect(ignore(`${copy}/Contents/MacOS/HeyGM`)).toBe(false);
 });
 
 // The captain's Dec 24 choice, "Start uploads sooner": the disk image copies go

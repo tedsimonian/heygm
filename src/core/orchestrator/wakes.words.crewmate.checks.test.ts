@@ -109,13 +109,13 @@ const CASES: WordsCases<CrewmateChecksWakeKind> = {
         facts: {
           kind: "checks-settled",
           outcome: "observed",
-          change: "PR #1061 https://github.com/infinitary-labs/infinitary/pull/1061",
+          change: "PR #1061 https://github.com/tedsimonian/heygm/pull/1061",
           head: "4be7c1d90a2f",
           checks: [{ name: "typecheck-lint-build", state: "success" }],
         },
       },
       words:
-        "New check observations for PR #1061 https://github.com/infinitary-labs/infinitary/pull/1061 at 4be7c1d: typecheck-lint-build (success). Read current facts with check_change and follow your delivery guidance before offering a merge. This notice is not a merge offer.",
+        "New check observations for PR #1061 https://github.com/tedsimonian/heygm/pull/1061 at 4be7c1d: typecheck-lint-build (success). Read current facts with check_change and follow your delivery guidance before offering a merge. This notice is not a merge offer.",
     },
     {
       name: "finished",
@@ -245,14 +245,14 @@ const CASES: WordsCases<CrewmateChecksWakeKind> = {
           outcome: "timed-out",
           change: "PR #1061",
           head: "4be7c1d90a2f",
-          checks: [{ name: "infinitary/queue", state: "pending" }],
+          checks: [{ name: "heygm/queue", state: "pending" }],
           waitedMs: 7_200_000,
           batch:
             "The change waits in this project's batch of approved changes (In a batch; its checks are running). The app merges the batch once its checks pass, so nothing is needed from you.",
         },
       },
       words:
-        "The checks on PR #1061 at 4be7c1d are still running after 2h: infinitary/queue (pending). The change waits in this project's batch of approved changes (In a batch; its checks are running). The app merges the batch once its checks pass, so nothing is needed from you. The app stopped watching them: read them with check_change, and report a blocker if they never finish.",
+        "The checks on PR #1061 at 4be7c1d are still running after 2h: heygm/queue (pending). The change waits in this project's batch of approved changes (In a batch; its checks are running). The app merges the batch once its checks pass, so nothing is needed from you. The app stopped watching them: read them with check_change, and report a blocker if they never finish.",
     },
     {
       // Outside issue #355, INF-10303's plan spec 2: a pushed branch that joins a batch, where
@@ -623,7 +623,7 @@ const CASES: WordsCases<CrewmateChecksWakeKind> = {
         },
       },
       words:
-        '[job] background job j-12 did not finish: "pnpm vitest run" was stopped after 1m 1s, when Infinitary stopped on the computer running it. No exit will come; run it again if you still need its result.',
+        '[job] background job j-12 did not finish: "pnpm vitest run" was stopped after 1m 1s, when HeyGM stopped on the computer running it. No exit will come; run it again if you still need its result.',
     },
     {
       name: "cut by a crash",
@@ -639,7 +639,7 @@ const CASES: WordsCases<CrewmateChecksWakeKind> = {
         },
       },
       words:
-        '[job] background job j-13 did not finish there: "pnpm vitest run" was still running when Infinitary ended unexpectedly on the computer running it, and it may have kept running, even to the end. No exit will come; check what it left before you run it again.',
+        '[job] background job j-13 did not finish there: "pnpm vitest run" was still running when HeyGM ended unexpectedly on the computer running it, and it may have kept running, even to the end. No exit will come; check what it left before you run it again.',
     },
     {
       name: "stopped with its client",

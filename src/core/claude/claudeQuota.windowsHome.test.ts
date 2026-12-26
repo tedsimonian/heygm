@@ -56,7 +56,7 @@ function writeLogin(home: string, login: { email: string; account: string; token
 
 /** A Windows profile, and HOME naming another folder that holds an older login of its own. */
 function windowsProfileWithHomeElsewhere() {
-  const root = scratchDir("infinitary-claude-windows-home-");
+  const root = scratchDir("heygm-claude-windows-home-");
   const profile = join(root, "Users", "sam");
   const home = join(root, "home", "sam");
   writeLogin(profile, {

@@ -21,7 +21,7 @@ vi.mock("node:fs/promises", async () => {
 // nothing the recorder started may write there once its stop resolves.
 describe("stopping the freeze recorder's memory reading", () => {
   it("resolves its stop only once the reading being written is in the record", async () => {
-    const recordPath = join(scratchDir("infinitary-memory-stop-writing-"), "memory.jsonl");
+    const recordPath = join(scratchDir("heygm-memory-stop-writing-"), "memory.jsonl");
     let appending: () => void = () => {};
     const appendBegan = new Promise<void>((resolve) => {
       appending = resolve;

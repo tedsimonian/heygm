@@ -19,7 +19,7 @@ import { ForgeSignInStore, type GitHubCli } from "../forge";
 import { SIGN_IN_SEAL_SLOT } from "../forge/signInValues";
 import { hostEnv } from "../hostEnv";
 
-const HELPER = join(__dirname, "../../../resources/git-credential-infinitary");
+const HELPER = join(__dirname, "../../../resources/git-credential-heygm");
 
 /** Whether this computer's git sends a host's https addresses to its own git endpoint (`gitRouteParameters`). */
 function routedThrough(host: string): boolean {

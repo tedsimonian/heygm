@@ -10,8 +10,8 @@ import { changedMessages, changedSides, hostCalls, hostLines, quietLine } from "
  * code calls a changed message. A message the app finds only by a name it reads at run time reaches no part here; the
  * release check runs every part.
  */
-export const ANDROID_MESSAGES = "android/kit/src/main/kotlin/com/getinfinitary/kit/PhoneMessages.generated.kt";
-export const ANDROID_MESSAGE_FILLS = "android/kit/src/main/resources/com/getinfinitary/kit/PhoneMessageFills.generated.tsv";
+export const ANDROID_MESSAGES = "android/kit/src/main/kotlin/com/heygm/kit/PhoneMessages.generated.kt";
+export const ANDROID_MESSAGE_FILLS = "android/kit/src/main/resources/com/heygm/kit/PhoneMessageFills.generated.tsv";
 const ANDROID_HOSTS = /^android\/app\/src\/main\/assets\/cards\/\w+Host\.generated\.js$/;
 
 export const androidWordsFile = (path: string) =>
@@ -40,9 +40,9 @@ function wordsLines(path: string, text: string, changed: readonly number[]): (st
  * which can reach any message, so this reader cannot follow it.
  */
 export function namesCalled(text: string): Set<string> | undefined {
-  const names = ["PhoneMessages", ...[...text.matchAll(/^import\s+com\.getinfinitary\.kit\.PhoneMessages\s+as\s+(\w+)/gm)].map((each) => each[1]!)];
+  const names = ["PhoneMessages", ...[...text.matchAll(/^import\s+com\.heygm\.kit\.PhoneMessages\s+as\s+(\w+)/gm)].map((each) => each[1]!)];
   const holder = `(?:${names.join("|")})`;
-  const rest = text.replace(/^import\s+com\.getinfinitary\.kit\.PhoneMessages\b.*$/gm, "");
+  const rest = text.replace(/^import\s+com\.heygm\.kit\.PhoneMessages\b.*$/gm, "");
   const member = new RegExp(`\\b${holder}\\s*(?:\\.|::(?!\\s*class\\b))\\s*\`?([\\w$]+)\`?`, "g");
   // Prose in a comment may name the object; a call written in one still counts below.
   const code = rest.split("\n").filter((line) => !/^\s*(\/\/|\/\*|\*)/.test(line)).join("\n");

@@ -109,15 +109,15 @@ describe("the refs the app keeps in a project, after a move", () => {
 it.each(formats)(
   "hands a %s copy over without replacing project refs or losing task settings",
   async (format) => {
-    const root = realpathSync(scratchDir("infinitary-copy-trip-"));
+    const root = realpathSync(scratchDir("heygm-copy-trip-"));
     const { project, copy } = await serviceCopy(root, 1, format);
     const trip = await repositoryTrip(project);
     const settings = {
-      "branch.inf/fix-title.infinitaryTask": "t1",
-      "branch.inf/fix-title.remote": "infinitary-inf/fix-title",
+      "branch.inf/fix-title.heygmTask": "t1",
+      "branch.inf/fix-title.remote": "heygm-inf/fix-title",
       "branch.inf/fix-title.merge": "refs/heads/inf/fix-title",
-      "remote.infinitary-inf/fix-title.url": "https://example.com/acme/project.git",
-      "remote.infinitary-inf/fix-title.pushurl": "https://example.com/fork/project.git",
+      "remote.heygm-inf/fix-title.url": "https://example.com/acme/project.git",
+      "remote.heygm-inf/fix-title.pushurl": "https://example.com/fork/project.git",
     };
     for (const [key, value] of Object.entries(settings)) await git(copy, ["config", key, value]);
     await WORK.stage(copy, "draft");
@@ -134,7 +134,7 @@ it.each(formats)(
 
 // The shared operation guard must also protect the gap between two picks (docs/devices.md, The work already there).
 it("keeps a task on its clone while the next cherry-pick is still pending", async () => {
-  const root = realpathSync(scratchDir("infinitary-pending-pick-"));
+  const root = realpathSync(scratchDir("heygm-pending-pick-"));
   const { copy } = await serviceCopy(root, 1);
   await git(copy, ["checkout", "-qb", "edits"]);
   await WORK.commit(copy, "first edit");

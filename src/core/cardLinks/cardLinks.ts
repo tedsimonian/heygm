@@ -415,7 +415,7 @@ export class CardLinks {
     });
   }
 
-  /** Ends every open link, as Reset Infinitary does first; returns how many the service could not end. */
+  /** Ends every open link, as Reset HeyGM does first; returns how many the service could not end. */
   endAll(): Promise<{ ended: number; failed: number }> {
     return this.serial(async () => {
       let ended = 0;
@@ -445,7 +445,7 @@ export class CardLinks {
     });
   }
 
-  /** How many links are open, for Reset Infinitary's question. */
+  /** How many links are open, for Reset HeyGM's question. */
   openCount(): number {
     return this.deps.store.open(this.deps.now()).length;
   }

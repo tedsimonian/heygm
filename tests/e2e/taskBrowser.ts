@@ -92,7 +92,7 @@ export function onPage(
       if (contents) return (await contents.executeJavaScript(wanted.expression)) as unknown;
       type Reading = { url: () => string; evaluate: (expression: string) => Promise<unknown> };
       const engines = (globalThis as Record<symbol, Set<{ pages: () => Reading[] }> | undefined>)[
-        Symbol.for("infinitary.taskBrowser.chromeEngines")
+        Symbol.for("heygm.taskBrowser.chromeEngines")
       ];
       for (const engine of engines ?? []) {
         const page = engine.pages().find((candidate) => candidate.url().startsWith(wanted.siteUrl));
@@ -116,7 +116,7 @@ export function pageCookieNames(app: ElectronApplication, siteUrl: string): Prom
     if (contents) return (await contents.session.cookies.get({})).map((cookie) => cookie.name);
     type Reading = { url: () => string; cookieNames: () => Promise<string[]> };
     const engines = (globalThis as Record<symbol, Set<{ pages: () => Reading[] }> | undefined>)[
-      Symbol.for("infinitary.taskBrowser.chromeEngines")
+      Symbol.for("heygm.taskBrowser.chromeEngines")
     ];
     for (const engine of engines ?? []) {
       const page = engine.pages().find((candidate) => candidate.url().startsWith(wanted));
@@ -277,7 +277,7 @@ export function windowCount(app: ElectronApplication): Promise<number> {
   return readInMain(() =>
     app.evaluate(({ BrowserWindow }) => {
       const engines = (globalThis as Record<symbol, Set<{ pages: () => unknown[] }> | undefined>)[
-        Symbol.for("infinitary.taskBrowser.chromeEngines")
+        Symbol.for("heygm.taskBrowser.chromeEngines")
       ];
       let chromePages = 0;
       for (const engine of engines ?? []) chromePages += engine.pages().length;
@@ -310,14 +310,14 @@ export function pageWindow(
 /**
  * Stop every task browser the app runs, as the captain's Stop browser does:
  * a journey that opens browsers of its own makes room under the cap of four
- * its stand-in computer size runs (`INFINITARY_COMPUTER_SIZE` in launch.ts;
+ * its stand-in computer size runs (`HEYGM_COMPUTER_SIZE` in launch.ts;
  * docs/task-browser.md, "What a crewmate has") rather than borrowing what
  * an earlier journey left open.
  */
 export async function stopTaskBrowsers(page: Page): Promise<void> {
   await page.evaluate(async () => {
-    const { tasks } = await window.infinitary.tasks.board();
-    for (const task of tasks) await window.infinitary.browser.stop(task.id);
+    const { tasks } = await window.heygm.tasks.board();
+    for (const task of tasks) await window.heygm.browser.stop(task.id);
   });
 }
 

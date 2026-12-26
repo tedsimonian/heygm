@@ -45,7 +45,7 @@ describe("a home that reaches this computer through its own SSH connection", () 
       { kind: "work", name: "Mac mini", user: BUILDER },
       { target: { socket: first.socket } },
     );
-    const dataDir = scratchDir("infinitary-helper-");
+    const dataDir = scratchDir("heygm-helper-");
     new JoinedHome(dataDir).join(grant, Date.now());
     let now = Date.now();
     const started = startHelper({
@@ -133,7 +133,7 @@ describe("a home that reaches this computer through its own SSH connection", () 
         { target: { socket: joining.socket } },
       );
       expect(grant.onHomeMac).toBeUndefined();
-      const dataDir = scratchDir("infinitary-helper-");
+      const dataDir = scratchDir("heygm-helper-");
       new JoinedHome(dataDir).join(grant, Date.now());
       const expected = { homeKey: grant.homeKey, deviceId: grant.deviceId };
 
@@ -176,13 +176,13 @@ describe("a home that reaches this computer through its own SSH connection", () 
       const background: BackgroundContext = {
         flavor: "dev",
         dataDir,
-        homeDir: scratchDir("infinitary-helper-user-"),
+        homeDir: scratchDir("heygm-helper-user-"),
         uid: 502,
         launchctl: async () => ({ ok: true, output: "" }),
       };
-      const sent = join(scratchDir("infinitary-helper-sent-"), "Infinitary.app");
+      const sent = join(scratchDir("heygm-helper-sent-"), "HeyGM.app");
       mkdirSync(join(sent, "Contents", "MacOS"), { recursive: true });
-      writeFileSync(join(sent, "Contents", "MacOS", "Infinitary"), "#!/bin/sh\n", { mode: 0o755 });
+      writeFileSync(join(sent, "Contents", "MacOS", "HeyGM"), "#!/bin/sh\n", { mode: 0o755 });
       // What the home's list found of where it joined from, which its Update names.
       const onThisMac = at.pairing.list().find(({ id }) => id === grant.deviceId)?.onThisMac;
       expect(onThisMac, locality).toBe(!separate);
@@ -212,7 +212,7 @@ describe("a home that reaches this computer through its own SSH connection", () 
 
   it("moves a computer joined by a command onto the home's SSH when the home finds it again by its address", async () => {
     const at = await home();
-    const dataDir = scratchDir("infinitary-helper-");
+    const dataDir = scratchDir("heygm-helper-");
     const joined = await join_(await at.link(), dataDir, person().io);
     if (!joined.ok) throw new Error(joined.reason);
     expect(joined.grant).not.toHaveProperty("via");
@@ -289,7 +289,7 @@ describe("a home that reaches this computer through its own SSH connection", () 
       { kind: "work", name: "Mac mini", user: BUILDER },
       { target: { socket: through.socket } },
     );
-    const dataDir = scratchDir("infinitary-helper-");
+    const dataDir = scratchDir("heygm-helper-");
     new JoinedHome(dataDir).join(grant, Date.now());
     const outcome = await joinHome({
       text: await at.link(),

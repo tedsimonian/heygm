@@ -34,7 +34,7 @@ describe("first mate reads evaluation", () => {
       const shell = host.spec.tools.find((tool) => tool.name === "app_command");
       if (!shell) throw new Error("The commands arm served no app_command");
       const answer = await shell.run({
-        command: "infinitary-project-axi read --project meterlab --path README.md",
+        command: "heygm-project-axi read --project meterlab --path README.md",
       });
       expect(answer.text).toContain(
         "3\tA small library that reads a water meter's pulses and turns them into litres.",
@@ -55,7 +55,7 @@ describe("first mate reads evaluation", () => {
         .find((ask) => ask.text.startsWith("In meterlab, what does README.md say"));
       if (!question) throw new Error("The case kept no message for its question");
       await shell.run({
-        command: `infinitary-card-axi emit --title 'meterlab reads meter pulses' --answering --ask-id ${question.id} --body '<p>README.md says it turns pulses into litres.</p>'`,
+        command: `heygm-card-axi emit --title 'meterlab reads meter pulses' --answering --ask-id ${question.id} --body '<p>README.md says it turns pulses into litres.</p>'`,
       });
       expect([...host.supervisor.cards.values()].map((card) => card.title)).toContain(
         "meterlab reads meter pulses",

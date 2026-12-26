@@ -56,7 +56,7 @@ test.afterEach(async () => {
 
 /** A project where it lives, a bare repository on this disk, and the home's clone of it. */
 function projectWithOrigin(): string {
-  const root = scratchDir("infinitary-e2e-placed-account-");
+  const root = scratchDir("heygm-e2e-placed-account-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -105,7 +105,7 @@ function grokModels(port: number): string {
 
 async function homeAndComputer() {
   process.env.PI_OFFLINE = "1";
-  const userDataDir = scratchDir("infinitary-e2e-placed-account-home-");
+  const userDataDir = scratchDir("heygm-e2e-placed-account-home-");
   seedGrokKeys(userDataDir, [{ id: "acct_home", label: "Home", key: HOME_KEY }]);
   const quota = join(userDataDir, "quota");
   const generatedAt = new Date().toISOString();
@@ -121,14 +121,14 @@ async function homeAndComputer() {
     userDataDir,
     withMockProvider: true,
     modelsJson: grokModels,
-    env: { INFINITARY_QUOTA_FIXTURE_DIR: quota },
+    env: { HEYGM_QUOTA_FIXTURE_DIR: quota },
   });
   apps.push(app);
   const port = app.mockProvider?.port;
   if (!port) throw new Error("The stand-in provider did not start.");
 
-  const invite = await app.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
-  const dataDir = scratchDir("infinitary-e2e-placed-account-computer-");
+  const invite = await app.page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
+  const dataDir = scratchDir("heygm-e2e-placed-account-computer-");
   seedGrokKeys(dataDir, THERE, PREFERRED.id);
   mkdirSync(join(dataDir, "pi-base"), { recursive: true });
   writeFileSync(join(dataDir, "pi-base", "models.json"), grokModels(port));
@@ -171,7 +171,7 @@ async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Prom
 const view = (page: Page, title: string): Promise<TaskView | undefined> =>
   page.evaluate(
     (named) =>
-      window.infinitary.tasks.board().then((board) => board.tasks.find((t) => t.title === named)),
+      window.heygm.tasks.board().then((board) => board.tasks.find((t) => t.title === named)),
     title,
   );
 
@@ -188,8 +188,8 @@ test("a task started on a computer that runs work runs on the account the one ru
   const { app, page, deviceId } = await homeAndComputer();
   const { repo } = await page.evaluate(
     async ({ path, device }) => {
-      const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-      await window.infinitary.devices.runsOn(result.repo.id, device);
+      const result = await window.heygm.repos.setup({ kind: "adopt", path, name: "website" });
+      await window.heygm.devices.runsOn(result.repo.id, device);
       return result;
     },
     { path: projectWithOrigin(), device: deviceId },

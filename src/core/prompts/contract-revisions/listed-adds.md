@@ -1,6 +1,6 @@
 # Add a shared panel or runbook by its listing
 
-INF-17178, the part `add-from-registry` of INF-17153's plan, which the captain approved ("users should be able to easily submit their custom panels or runbooks to the registry and others should be able to easily discover and install in their infinitary").
+INF-17178, the part `add-from-registry` of INF-17153's plan, which the captain approved ("users should be able to easily submit their custom panels or runbooks to the registry and others should be able to easily discover and install in their heygm").
 
 What the first mate is now told, each in its one home:
 

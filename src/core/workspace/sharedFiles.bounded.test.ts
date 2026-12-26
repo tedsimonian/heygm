@@ -191,7 +191,7 @@ describe.runIf(process.platform === "darwin")("every order of a file's sharing",
   let twins: CleanFiles = new Map();
   beforeAll(async () => {
     vi.spyOn(console, "warn").mockImplementation(() => undefined);
-    root = realpathSync(scratchDir("infinitary-orders-"));
+    root = realpathSync(scratchDir("heygm-orders-"));
     for (const name of ["clean", "copy", "alone"]) mkdirSync(join(root, name));
     writeFileSync(join(root, "clean", NAME), Buffer.alloc(SIZE, "."));
     twins = await cleanFiles(join(root, "clean"));

@@ -213,7 +213,7 @@ export function DevicesTabView(
       runs: false,
       standby,
       now: props.now,
-      onRun: (on) => window.infinitary.devices.standby.name(device.id, on),
+      onRun: (on) => window.heygm.devices.standby.name(device.id, on),
       onMove: moveTo,
       onReady: () => ask(setStandbyAsking)(device.id),
     };

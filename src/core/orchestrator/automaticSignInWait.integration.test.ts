@@ -62,7 +62,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
  * on the person's own network, standing where github.com stands.
  */
 
-const HELPER = join(__dirname, "../../../resources/git-credential-infinitary");
+const HELPER = join(__dirname, "../../../resources/git-credential-heygm");
 const HOST = "127.0.0.1";
 
 let tls: { key: string; cert: string };
@@ -71,7 +71,7 @@ let route: GitRouteHandle | undefined;
 let nativeDeadlines: (() => void) | undefined;
 
 beforeAll(async () => {
-  const dir = scratchDir("infinitary-signin-wait-tls-");
+  const dir = scratchDir("heygm-signin-wait-tls-");
   execFileSync(
     "openssl",
     [
@@ -156,7 +156,7 @@ const opus: RoutePreview = {
 };
 
 function ledgerDir(origin: string): string {
-  const dir = scratchDir("infinitary-signin-wait-ledger-");
+  const dir = scratchDir("heygm-signin-wait-ledger-");
   const git = (...args: string[]) =>
     execFileSync("git", ["-C", dir, ...args], {
       env: {
@@ -227,7 +227,7 @@ async function commission(
   nativeDeadlines = requestDeadlinesOnLoadClock(clock);
   const port = await signInHost(firstAnswerMs);
   const origin = `https://${HOST}:${port}/acme/ledger.git`;
-  const home = scratchDir("infinitary-signin-wait-home-");
+  const home = scratchDir("heygm-signin-wait-home-");
   // git reads none of this computer's own settings, and trusts the stand-in host's certificate.
   vi.stubEnv("HOME", home);
   vi.stubEnv("GIT_CONFIG_GLOBAL", "/dev/null");
@@ -236,7 +236,7 @@ async function commission(
   // A fresh install: the app's git route, and no sign-in on file for the
   // host, whose own credential helpers are set aside all the same.
   route = await openGitRoute({
-    dir: scratchDir("infinitary-signin-wait-git-"),
+    dir: scratchDir("heygm-signin-wait-git-"),
     helper: HELPER,
     signIns: {
       gitSignIn: async () => undefined,

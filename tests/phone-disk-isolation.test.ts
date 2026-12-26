@@ -10,10 +10,10 @@ import { scratchDir } from "./helpers/scratchDirs";
 test("the phone test home never discovers real disk volumes on idle polls", async () => {
   vi.stubEnv("PI_OFFLINE", "1");
   for (const name of [
-    "INFINITARY_CONNECTION_LOOPBACK_PORT",
-    "INFINITARY_DNS_SD",
-    "INFINITARY_GOOGLE_URL",
-    "INFINITARY_PUSH_RELAY_URL",
+    "HEYGM_CONNECTION_LOOPBACK_PORT",
+    "HEYGM_DNS_SD",
+    "HEYGM_GOOGLE_URL",
+    "HEYGM_PUSH_RELAY_URL",
   ])
     vi.stubEnv(name, process.env[name]);
 
@@ -30,7 +30,7 @@ test("the phone test home never discovers real disk volumes on idle polls", asyn
     return read;
   });
 
-  const home = await startPhoneHome(scratchDir("infinitary-phone-disk-isolation-"));
+  const home = await startPhoneHome(scratchDir("heygm-phone-disk-isolation-"));
   try {
     await expect.poll(() => observed, { timeout: 10_000, interval: 100 }).toBeDefined();
     if (!observed) throw new Error("Expected an idle disk poll reading");

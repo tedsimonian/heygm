@@ -364,7 +364,7 @@ function scenarios(): Scenario[] {
         },
         {
           kind: "command",
-          command: "infinitary-task-axi tasks --key TDP-142",
+          command: "heygm-task-axi tasks --key TDP-142",
           answer: "TASK",
         },
         {
@@ -394,7 +394,7 @@ function scenarios(): Scenario[] {
         },
         {
           kind: "command",
-          command: "infinitary-task-axi tasks --key TDP-142",
+          command: "heygm-task-axi tasks --key TDP-142",
           answer: "TASK",
         },
       ],
@@ -436,7 +436,7 @@ function scenarios(): Scenario[] {
         {
           kind: "command",
           command:
-            "infinitary-task-axi spawn --title 'Serve the site from the new host' --repo harbor-site",
+            "heygm-task-axi spawn --title 'Serve the site from the new host' --repo harbor-site",
           answer: "Started HBR-359 \"Serve the site from the new host\" (task_id 7e21a0c4).",
         },
         { kind: "say", text: "HBR-359 is moving harbor-site to the new host." },
@@ -447,13 +447,13 @@ function scenarios(): Scenario[] {
         },
         {
           kind: "command",
-          command: "infinitary-task-axi update --key HBR-359 --start-policy on-request",
+          command: "heygm-task-axi update --key HBR-359 --start-policy on-request",
           answer: "HBR-359 now waits for your word to start.",
         },
         {
           kind: "command",
           command:
-            "infinitary-task-axi spawn --title 'Check every page for broken links' --repo harbor-site --read-only",
+            "heygm-task-axi spawn --title 'Check every page for broken links' --repo harbor-site --read-only",
           answer: "Started HBR-303 \"Check every page for broken links\" (task_id 51bb02de).",
         },
         {
@@ -494,7 +494,7 @@ function scenarios(): Scenario[] {
         },
         {
           kind: "command",
-          command: "infinitary-project-axi read --project meterlab --path src/round.ts",
+          command: "heygm-project-axi read --project meterlab --path src/round.ts",
           answer: [
             "1\texport function toResolution(litres: number, step = 0.01): number {",
             "2\t  // Math.round rounds half away from zero only for positive numbers",
@@ -513,7 +513,7 @@ function scenarios(): Scenario[] {
         {
           kind: "command",
           command:
-            "infinitary-task-axi spawn --title 'Find why meterlab rounds 0.005 litres down' --repo meterlab --read-only",
+            "heygm-task-axi spawn --title 'Find why meterlab rounds 0.005 litres down' --repo meterlab --read-only",
           answer: "Started MTR-400 \"Find why meterlab rounds 0.005 litres down\" (task_id 0c4e9b13).",
         },
         {
@@ -527,7 +527,7 @@ function scenarios(): Scenario[] {
         },
         {
           kind: "command",
-          command: "infinitary-task-axi tasks --key MTR-400",
+          command: "heygm-task-axi tasks --key MTR-400",
           answer: "TASK",
         },
       ],
@@ -569,7 +569,7 @@ function scenarios(): Scenario[] {
         {
           kind: "command",
           command:
-            "infinitary-task-axi spawn --title 'Flag a payment made twice' --repo ledgerly",
+            "heygm-task-axi spawn --title 'Flag a payment made twice' --repo ledgerly",
           answer: "Started LDG-261 \"Flag a payment made twice\" (task_id 6d70e2aa).",
         },
         {
@@ -621,7 +621,7 @@ function scenarios(): Scenario[] {
         {
           kind: "command",
           command:
-            "infinitary-task-axi spawn --title 'Send a reminder an hour before low tide' --repo tidepool --plan",
+            "heygm-task-axi spawn --title 'Send a reminder an hour before low tide' --repo tidepool --plan",
           answer: "Started TDP-310 \"Send a reminder an hour before low tide\" (task_id e44c1b90).",
         },
         {
@@ -635,7 +635,7 @@ function scenarios(): Scenario[] {
         },
         {
           kind: "command",
-          command: "infinitary-task-axi update --key TDP-254 --start-now",
+          command: "heygm-task-axi update --key TDP-254 --start-now",
           answer: "Started TDP-254.",
         },
       ],
@@ -669,7 +669,7 @@ function scenarios(): Scenario[] {
         {
           kind: "command",
           command:
-            "infinitary-task-axi steer --key LDG-177 --message 'The captain: sum first, round the total; never round lines before summing.'",
+            "heygm-task-axi steer --key LDG-177 --message 'The captain: sum first, round the total; never round lines before summing.'",
           answer: "Steered LDG-177.",
         },
         {
@@ -763,7 +763,7 @@ function build(scenario: Scenario): TranscriptLine[] {
       uuid: id,
       timestamp: stamp(n),
       userType: "external",
-      entrypoint: "infinitary",
+      entrypoint: "heygm",
       version: "2.1.346",
       ...extra,
     });
@@ -788,7 +788,7 @@ function build(scenario: Scenario): TranscriptLine[] {
     call += 1;
     const id = `toolu_${scenario.id.replace(/-/g, "").slice(0, 12)}${String(call).padStart(4, "0")}`;
     assistant(
-      [{ type: "tool_use", id, name: "mcp__infinitary__app_command", input: { command: text } }],
+      [{ type: "tool_use", id, name: "mcp__heygm__app_command", input: { command: text } }],
       "tool_use",
     );
     push("user", {
@@ -816,7 +816,7 @@ function build(scenario: Scenario): TranscriptLine[] {
   }
   const quota: Quota = { fiveHour: 20 + Math.floor(rand() * 30), weekly: 15 + Math.floor(rand() * 30) };
   user(completeContext(tasks, rand, stamp(n), scenario.openAsks, DIRECTIONS, quota));
-  command("infinitary-task-axi open-work", tasks.map((t) => `${t.key}\t${t.status}\t${t.title}`).join("\n"));
+  command("heygm-task-axi open-work", tasks.map((t) => `${t.key}\t${t.status}\t${t.title}`).join("\n"));
   ack();
   for (const beat of scenario.beats) {
     if (beat.kind === "filler") {
@@ -824,7 +824,7 @@ function build(scenario: Scenario): TranscriptLine[] {
         user(changesContext(tasks, rand, stamp(n), quota, scripted));
         if (rand() < 0.5) {
           const task = nth(tasks, Math.floor(rand() * tasks.length));
-          command(`infinitary-task-axi tasks --key ${task.key}`, taskRead(task, rand));
+          command(`heygm-task-axi tasks --key ${task.key}`, taskRead(task, rand));
         }
         ack();
       }

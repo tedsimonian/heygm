@@ -2,7 +2,7 @@
 
 INF-15553's first mate evaluation found it, and the follow-up it filed asked for the fix.
 The first mate's `emit_card` required `title`, but a reply alone never read it: it writes one line under a card the host already titled.
-On commands that refused the reply alone before it ran ("Missing required field title"): every cut run of the sign-off cases on Pi with a Codex model opened with `infinitary-card-axi emit --id <card> --reply ... --answers-message 1 --signs-off`, and the second call, which added `--title`, met the case's call limit.
+On commands that refused the reply alone before it ran ("Missing required field title"): every cut run of the sign-off cases on Pi with a Codex model opened with `heygm-card-axi emit --id <card> --reply ... --answers-message 1 --signs-off`, and the second call, which added `--title`, met the case's call limit.
 On typed tools the first mate wrote a title the host threw away.
 
 What the first mate is now served:

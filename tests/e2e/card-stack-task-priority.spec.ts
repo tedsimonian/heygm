@@ -109,7 +109,7 @@ const listRows = (page: Page) => page.locator("[data-card-list-resting]").getByR
 /** The stack's order as the window holds it: the core's order, never re-sorted (`reconcileStack`). */
 async function stackTitles(page: Page): Promise<string[]> {
   return page.evaluate(async () =>
-    (await window.infinitary.cards.list()).map((card: { title: string }) => card.title),
+    (await window.heygm.cards.list()).map((card: { title: string }) => card.title),
   );
 }
 
@@ -123,7 +123,7 @@ async function ask(page: Page, words: string): Promise<void> {
 
 // biome-ignore lint/correctness/noEmptyPattern: Playwright fixture signature.
 test("each card priority group orders its cards by their task's priority, and a priority change or a new card re-sorts without moving the shown card", async ({}) => {
-  const userDataDir = scratchDir("infinitary-stack-priority-");
+  const userDataDir = scratchDir("heygm-stack-priority-");
   seed(userDataDir);
   const launched = await launchApp({
     userDataDir,
@@ -131,7 +131,7 @@ test("each card priority group orders its cards by their task's priority, and a 
     scenarios: [stackTaskPriority],
   });
   // Pictures of the change, only when a task asks for them.
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   try {
     const { page } = launched;
     const picture = async (name: string) => {

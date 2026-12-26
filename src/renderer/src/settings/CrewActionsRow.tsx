@@ -26,7 +26,7 @@ export function CrewActionsRow() {
   // biome-ignore lint/correctness/useExhaustiveDependencies: policy is the trigger, not an input.
   useEffect(() => {
     let live = true;
-    void window.infinitary.settings
+    void window.heygm.settings
       .getCrewActions()
       .then((read) => {
         if (live) setView(read);
@@ -40,7 +40,7 @@ export function CrewActionsRow() {
   const pick = useCallback((mode: ApprovalMode) => {
     setSaving(true);
     setError(null);
-    void window.infinitary.settings
+    void window.heygm.settings
       .setCrewActions(mode)
       .then(setView)
       .catch((caught: unknown) =>

@@ -15,13 +15,13 @@ test("a first mate's computer that does not answer leaves the row on its questio
     "inf:app:reset-scope": { tasks: 0 },
     "inf:app:reset": { outcome: "unreached" },
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);
   root.render(<ResetRow home="Mac mini" />);
   try {
-    (await shown('[data-setting="reset-infinitary"] button')).focus();
+    (await shown('[data-setting="reset-heygm"] button')).focus();
     await userEvent.keyboard("{Enter}");
     await shown("[data-reset-question]");
     // Keep everything holds focus; the reset itself is one Tab away.

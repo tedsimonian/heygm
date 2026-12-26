@@ -31,7 +31,7 @@ Khi đăng nhập không cho biết tên tài khoản, một ô nhập tên sẽ
 Tài khoản Claude thì khác.
 Mỗi tài khoản đăng nhập qua trang đăng nhập riêng của Claude Code trong trình duyệt của bạn, vào một thư mục Claude Code riêng trong thư mục chính của bạn, bên cạnh thư mục của chính Claude Code, nên bạn có thể thêm nhiều tài khoản.
 Hàng của tài khoản cho biết ai đang đăng nhập và gói của họ, và không có **Đổi tên**.
-Hàng đó cũng cho biết tài khoản dùng đăng nhập nào: một đăng nhập chỉ dành cho Infinitary, hay đăng nhập Claude mà terminal của bạn sử dụng.
+Hàng đó cũng cho biết tài khoản dùng đăng nhập nào: một đăng nhập chỉ dành cho HeyGM, hay đăng nhập Claude mà terminal của bạn sử dụng.
 Giới hạn của một gói đăng ký được tính cho mức sử dụng thông thường của một người.
 Mỗi tài khoản phải là gói đăng ký Claude của chính bạn, và cùng một tài khoản Claude không thể được thêm hai lần.
 Một tài khoản Claude được thêm trước thay đổi này vẫn dùng đăng nhập Claude của Terminal cho đến khi đăng nhập lại một lần; một thẻ sẽ yêu cầu lần đăng nhập đó, và đăng nhập của Terminal vẫn giữ nguyên.
@@ -44,7 +44,7 @@ Nếu không tài khoản nào mà dự án được phép dùng còn hạn mứ
 Khi thuyền phó của bạn đề nghị trên một thẻ chuyển công việc Claude đang chờ sang tài khoản khác, thẻ đếm riêng các tác vụ dừng lại cho đến khi hạn mức đặt lại và các tác vụ đang rảnh, vốn cũng chuyển theo cùng một cú nhấp.
 
 Khi bạn ngắt kết nối một tài khoản Claude, mỗi tác vụ đã bắt đầu vẫn giữ cuộc trò chuyện nếu trên máy tính đó có tài khoản Claude khác còn hạn mức mà dự án được phép dùng.
-Nếu việc ngắt kết nối làm gián đoạn một lượt, Infinitary tự động thử lại trên tài khoản kia.
+Nếu việc ngắt kết nối làm gián đoạn một lượt, HeyGM tự động thử lại trên tài khoản kia.
 
 ## Nhiều hơn một gói đăng ký Claude {#more-than-one-claude-subscription}
 
@@ -71,27 +71,27 @@ Mỗi tài khoản Claude phải là gói đăng ký của chính bạn.
 ## Gói Google AI của bạn qua Antigravity {#your-google-ai-plan-through-antigravity}
 
 Antigravity chỉ chạy các thủy thủ của bạn, không bao giờ chạy thuyền phó.
-Infinitary chạy Antigravity CLI đúng như Google phát hành và giao cho mỗi thủy thủ trọn một tác vụ, đúng cách dùng mà điều khoản của Google và [câu trả lời của Google trên trình theo dõi vấn đề của Antigravity CLI](https://github.com/google-antigravity/antigravity-cli/issues/2065) cho phép.
+HeyGM chạy Antigravity CLI đúng như Google phát hành và giao cho mỗi thủy thủ trọn một tác vụ, đúng cách dùng mà điều khoản của Google và [câu trả lời của Google trên trình theo dõi vấn đề của Antigravity CLI](https://github.com/google-antigravity/antigravity-cli/issues/2065) cho phép.
 Nút của nó nằm cùng các gói đăng ký được đánh dấu **chỉ dành cho thủy thủ đoàn**, và thuyền phó của bạn chạy trên một gói đăng ký khác.
-Nếu thuyền phó đang dùng một mô hình Antigravity, Infinitary chuyển nó sang lựa chọn tự động trong các gói đăng ký khác của bạn ở lần khởi động tiếp theo, và một thẻ nêu tên mô hình mới; nếu chưa kết nối gói đăng ký nào khác, màn hình đầu tiên sẽ đề nghị bạn kết nối một gói.
+Nếu thuyền phó đang dùng một mô hình Antigravity, HeyGM chuyển nó sang lựa chọn tự động trong các gói đăng ký khác của bạn ở lần khởi động tiếp theo, và một thẻ nêu tên mô hình mới; nếu chưa kết nối gói đăng ký nào khác, màn hình đầu tiên sẽ đề nghị bạn kết nối một gói.
 
 Nếu Antigravity CLI (`agy`) của Google đã được cài trên máy tính của bạn, **Thêm tài khoản** cũng có **Antigravity**, để các thủy thủ có thể làm việc trên các mô hình trong gói Google AI của bạn, kể cả các mô hình Claude.
-Infinitary chạy Antigravity CLI, thứ Google cài riêng với ứng dụng và IDE Antigravity.
+HeyGM chạy Antigravity CLI, thứ Google cài riêng với ứng dụng và IDE Antigravity.
 Nếu chưa có, nút **Antigravity** sẽ mờ đi với **hãy cài đặt Antigravity CLI trước**, và liên kết **Cài đặt Antigravity CLI** bên cạnh mở [trang cài đặt của Google](https://antigravity.google/docs/getting-started/?tab=cli).
 Trên máy Mac có ứng dụng hoặc IDE Antigravity nhưng chưa có Antigravity CLI, nút sẽ nói rõ điều đó khi bạn dừng con trỏ trên nó.
 
 Một máy tính đã ghép nối chạy công việc cũng có thể dùng bản cài Antigravity và đăng nhập Google của chính nó.
 Chọn **Antigravity** dưới các nút **Thêm tài khoản** của máy tính đó sau khi cập nhật cả hai máy tính.
-Trước khi bạn đăng nhập, Infinitary cho thấy điều khoản của Google nói gì: điều khoản cho phép một ứng dụng khác chạy Antigravity mà không sửa đổi, chỉ các thủy thủ của bạn chạy trên đó, và nếu Google cho rằng một cách sử dụng vi phạm điều khoản, Google có thể tạm ngưng quyền truy cập Antigravity của bạn, và bạn có thể khiếu nại.
+Trước khi bạn đăng nhập, HeyGM cho thấy điều khoản của Google nói gì: điều khoản cho phép một ứng dụng khác chạy Antigravity mà không sửa đổi, chỉ các thủy thủ của bạn chạy trên đó, và nếu Google cho rằng một cách sử dụng vi phạm điều khoản, Google có thể tạm ngưng quyền truy cập Antigravity của bạn, và bạn có thể khiếu nại.
 Khi công việc của một thủy thủ quay về kèm lời từ chối của nhà cung cấp, như việc tạm ngưng đó, thuyền phó của bạn chuyển tác vụ sang nhà cung cấp khác và giữ tài khoản đó, nên không có công việc mới nào của thủy thủ đoàn bắt đầu ở đó và công việc đang có trên đó sẽ chờ; một thẻ trích lời nhà cung cấp, và **Tiếp tục công việc của thủy thủ đoàn ở đó** trên thẻ đó kết thúc việc giữ lại. Tài khoản mà chính thuyền phó của bạn đang chạy trên đó không bao giờ bị giữ theo cách này.
-Infinitary dùng tài khoản Google mà Antigravity CLI đang đăng nhập trên mỗi máy tính và không lưu đăng nhập riêng nào, nên không bao giờ thấy mật khẩu hay mã thông báo của bạn.
+HeyGM dùng tài khoản Google mà Antigravity CLI đang đăng nhập trên mỗi máy tính và không lưu đăng nhập riêng nào, nên không bao giờ thấy mật khẩu hay mã thông báo của bạn.
 Nếu Antigravity CLI chưa đăng nhập, **Đăng nhập bằng Google** sẽ bắt đầu đăng nhập riêng của nó: mở liên kết Google và dán mã vào Cài đặt, trên máy chính nếu đó là máy tính chạy công việc.
 Mỗi máy tính kết nối một tài khoản Antigravity, tài khoản này phải là gói Google AI của chính bạn, và hàng của nó hiển thị cấp gói và tên bạn đặt, không bao giờ hiển thị địa chỉ Google của bạn.
-Để dùng một tài khoản Google khác, hãy đăng nhập Antigravity CLI bằng tài khoản đó trên máy tính; Infinitary sẽ theo nó.
+Để dùng một tài khoản Google khác, hãy đăng nhập Antigravity CLI bằng tài khoản đó trên máy tính; HeyGM sẽ theo nó.
 Hãy dừng mọi công việc trên Antigravity ở máy tính đó trước, vì Antigravity CLI đang chạy có thể ghi lại tài khoản cũ.
-Nếu bạn đã kết nối nhiều hơn một tài khoản Antigravity trên một máy tính, Infinitary giữ tài khoản đang hoạt động, gỡ các tài khoản khác, xóa các đăng nhập Antigravity mà nó từng lưu và một thẻ sẽ báo điều đó.
-Infinitary hỏi Antigravity xem gói của bạn cung cấp những mô hình nào ngay sau khi bạn đăng nhập, khi khởi động, vài giờ một lần và khi bạn mở **Trí tuệ** trong Cài đặt, mà không gửi tin nhắn nào, nên mô hình Google thêm vào gói của bạn sẽ tự xuất hiện.
-Các mô hình Orchestrator của Antigravity không được đưa vào, vì chính cài đặt của Antigravity chọn mô hình lập kế hoạch, mô hình thực thi và mức suy luận của chúng, còn Infinitary không thể chọn cũng không thể hiển thị những thứ đó.
+Nếu bạn đã kết nối nhiều hơn một tài khoản Antigravity trên một máy tính, HeyGM giữ tài khoản đang hoạt động, gỡ các tài khoản khác, xóa các đăng nhập Antigravity mà nó từng lưu và một thẻ sẽ báo điều đó.
+HeyGM hỏi Antigravity xem gói của bạn cung cấp những mô hình nào ngay sau khi bạn đăng nhập, khi khởi động, vài giờ một lần và khi bạn mở **Trí tuệ** trong Cài đặt, mà không gửi tin nhắn nào, nên mô hình Google thêm vào gói của bạn sẽ tự xuất hiện.
+Các mô hình Orchestrator của Antigravity không được đưa vào, vì chính cài đặt của Antigravity chọn mô hình lập kế hoạch, mô hình thực thi và mức suy luận của chúng, còn HeyGM không thể chọn cũng không thể hiển thị những thứ đó.
 Các mô hình Claude trong gói của bạn bắt đầu ở **Không dùng** trong **Mô hình**, nên thủy thủ đoàn chỉ dùng hạn mức Claude trong gói của bạn sau khi bạn tự xếp một mô hình vào một mức.
 Trên bảng **Mô hình**, menu suy luận của mỗi mô hình Antigravity liệt kê các mức Antigravity cung cấp cho mô hình đó, gồm cả **Rất cao** và **Tối đa**, còn mô hình không cung cấp mức nào hiển thị **Mặc định của mô hình**.
 Hạn mức của nó được đọc mỗi năm phút khi đội của bạn làm việc trên đó, và khi bạn mở **Trí tuệ** hoặc nhấn **Làm mới**.
@@ -111,16 +111,16 @@ Con số là phần còn lại.
 - Con số chuyển sang màu hổ phách khi dưới một nửa, và màu đỏ khi dưới một phần năm.
 - Bên cạnh các đồng hồ, một cụm từ tóm tắt tài khoản: **đúng nhịp**, **hết sau** một khoảng thời gian, hoặc **hiện đã hết**.
 - **tính đến 3 giờ trước** nghĩa là lần đọc gần nhất đã cũ, nên các con số của nó bị làm mờ.
-  Một lần đọc Claude vẫn cũ trong lúc Claude từ chối đăng nhập đã lưu hoặc yêu cầu Infinitary chờ, vì khi đó Infinitary ngừng đọc.
+  Một lần đọc Claude vẫn cũ trong lúc Claude từ chối đăng nhập đã lưu hoặc yêu cầu HeyGM chờ, vì khi đó HeyGM ngừng đọc.
   Hạn mức được đọc lại khi đăng nhập thay đổi hoặc có công việc chạy trên tài khoản đó, sau thời gian chờ của Claude, hoặc khi bạn nhấn **Làm mới**.
-  Trong lúc Claude từ chối đăng nhập, Infinitary cũng yêu cầu Claude Code gia hạn đăng nhập mỗi 30 phút, và đọc lại khi việc gia hạn thành công.
+  Trong lúc Claude từ chối đăng nhập, HeyGM cũng yêu cầu Claude Code gia hạn đăng nhập mỗi 30 phút, và đọc lại khi việc gia hạn thành công.
 - Dấu gạch ngang nghĩa là hạn mức đó chưa được đọc.
 - Một tài khoản Codex có [lượt đặt lại đã lưu](#saved-codex-resets) cho biết số lượt dưới các đồng hồ.
 
 **Làm mới**, ở đầu danh sách, đọc lại mọi hạn mức.
-Infinitary không đọc hạn mức của OpenRouter, hay của một API tùy chỉnh không có trình đọc hạn mức, và hàng đó sẽ nói rõ điều này.
+HeyGM không đọc hạn mức của OpenRouter, hay của một API tùy chỉnh không có trình đọc hạn mức, và hàng đó sẽ nói rõ điều này.
 Amazon Bedrock tính phí theo mức dùng trên tài khoản AWS của bạn.
-OpenRouter, Amazon Bedrock và mỗi API tùy chỉnh không có trình đọc hạn mức hiển thị số tiền đã chi trong tháng dương lịch này, theo ước tính của Infinitary từ công việc nó đã ghi lại trên bất kỳ máy tính nào của bạn.
+OpenRouter, Amazon Bedrock và mỗi API tùy chỉnh không có trình đọc hạn mức hiển thị số tiền đã chi trong tháng dương lịch này, theo ước tính của HeyGM từ công việc nó đã ghi lại trên bất kỳ máy tính nào của bạn.
 Dòng này đếm các câu trả lời không có giá hoặc không báo số token, và không bao giờ coi chúng là miễn phí.
 Khi một mô hình của API tùy chỉnh chưa có giá, dòng này nêu tên nó, và **Thêm giá** mở **Tên và giá** của mô hình đó trong **Sửa**.
 Ước tính chỉ để tham khảo, không phải hóa đơn: hóa đơn của nhà cung cấp mới là con số cuối cùng.
@@ -131,9 +131,9 @@ Khi cài đặt Claude Code của công ty bạn cấp quyền truy cập qua hu
 Chọn **Trình đọc hạn mức** trong menu của hàng, hoặc tìm **Đặt trình đọc hạn mức**, rồi gõ một lệnh hỏi hub của bạn xem còn lại bao nhiêu.
 **Kiểm tra ngay** chạy lệnh một lần và cho thấy kết quả đọc được.
 **Lưu** hiển thị toàn bộ lệnh trước, và chỉ **Chạy và lưu** mới đặt lệnh.
-Sau đó Infinitary chạy lệnh mỗi năm phút và khi bạn nhấn **Làm mới**, từ thư mục chính của bạn trên máy tính giữ tài khoản, và dừng lệnh sau một phút.
+Sau đó HeyGM chạy lệnh mỗi năm phút và khi bạn nhấn **Làm mới**, từ thư mục chính của bạn trên máy tính giữ tài khoản, và dừng lệnh sau một phút.
 Hàng hiển thị kết quả đọc được, lần đọc đã cũ bao lâu, và một nhãn **Trình đọc**.
-Khi hub từ chối công việc, Infinitary chạy trình đọc ngay lập tức, và một hạn mức đọc được ở mức 0% sẽ tạm dừng tài khoản cho đến khi hạn mức đó được đặt lại.
+Khi hub từ chối công việc, HeyGM chạy trình đọc ngay lập tức, và một hạn mức đọc được ở mức 0% sẽ tạm dừng tài khoản cho đến khi hạn mức đó được đặt lại.
 
 Lệnh in ra một lần đọc dưới dạng JSON:
 
@@ -147,8 +147,8 @@ Khi lệnh thất bại hoặc in ra bất cứ thứ gì khác, hàng giữ l�
 
 ## Amazon Bedrock qua tổ chức của bạn {#amazon-bedrock-through-your-organization}
 
-Khi bạn thêm Amazon Bedrock, Infinitary hỏi các yêu cầu của nó nên đi đâu: **Trực tiếp đến AWS** hay **Địa chỉ của tổ chức tôi**.
-Gõ địa chỉ của tổ chức bạn, và Infinitary hiển thị máy chủ của địa chỉ đó và mạng mà nó thuộc về: máy tính nơi thuyền phó của bạn sống, mạng của tổ chức bạn hay internet công cộng.
+Khi bạn thêm Amazon Bedrock, HeyGM hỏi các yêu cầu của nó nên đi đâu: **Trực tiếp đến AWS** hay **Địa chỉ của tổ chức tôi**.
+Gõ địa chỉ của tổ chức bạn, và HeyGM hiển thị máy chủ của địa chỉ đó và mạng mà nó thuộc về: máy tính nơi thuyền phó của bạn sống, mạng của tổ chức bạn hay internet công cộng.
 Nhấn **Gửi yêu cầu đến đó** để chấp thuận.
 Sau đó các yêu cầu chỉ đi đến địa chỉ đó, chỉ khi tên của nó vẫn trỏ đến mạng đó, và chỉ khi chứng chỉ của nó là chứng chỉ máy tính của bạn tin cậy.
 Các yêu cầu Amazon Bedrock, kể cả những yêu cầu gửi trực tiếp đến AWS, không còn đi qua proxy được đặt trong môi trường máy tính của bạn.
@@ -167,7 +167,7 @@ Các cài đặt của tài khoản nằm đầu tiên, mỗi cài đặt có m�
 - **Dùng cho** đặt những dự án nào được dùng tài khoản này: **Tất cả dự án**, mặc định, hoặc **Dự án đã chọn**, được đánh dấu trong một danh sách mở ra dưới hàng.
   Một tài khoản bị giới hạn cho biết số dự án, chẳng hạn **2 dự án**.
   Tìm theo tên hoặc mã của dự án, hoặc dùng **Chọn tất cả đang hiện**.
-- **Ngắt kết nối** gỡ tài khoản khỏi Infinitary.
+- **Ngắt kết nối** gỡ tài khoản khỏi HeyGM.
 
 Công việc của một dự án chỉ dùng những tài khoản được đặt **Tất cả dự án** hoặc có liệt kê dự án đó, trên máy tính nơi thuyền phó của bạn sống và trên các máy tính khác của bạn.
 Công việc không gắn với dự án nào, chẳng hạn cuộc trò chuyện của chính thuyền phó, chỉ dùng những tài khoản được đặt **Tất cả dự án**, và thuyền phó ở lại trên tài khoản bạn chọn cho nó.
@@ -179,18 +179,18 @@ Một nhãn **thuyền phó** đánh dấu tài khoản đó.
 ## Mô hình mới {#new-models}
 
 Khi một nhà cung cấp bắt đầu cung cấp một mô hình mới cho một trong các tài khoản của bạn, mô hình đó xuất hiện dưới **Không dùng** trong **Mô hình**, và một dòng trong Hoạt động sẽ báo điều đó.
-Infinitary kiểm tra các mô hình của mỗi tài khoản khi khởi động, khoảng bốn giờ một lần, ngay sau khi gói của bạn thay đổi, và khi bạn mở **Trí tuệ**.
+HeyGM kiểm tra các mô hình của mỗi tài khoản khi khởi động, khoảng bốn giờ một lần, ngay sau khi gói của bạn thay đổi, và khi bạn mở **Trí tuệ**.
 Một lần kiểm tra không gửi yêu cầu nào, nên không dùng chút hạn mức nào của bạn.
 Amazon Bedrock và các kết nối API tùy chỉnh không được kiểm tra theo cách này.
 Để kiểm tra một tài khoản ngay lập tức, mở menu **⋯** của tài khoản và chọn **Kiểm tra mô hình mới**.
 Việc này không dùng hạn mức, và sau đó hàng sẽ ghi **Vừa kiểm tra xong** hoặc lý do lần kiểm tra không chạy được.
 Việc kiểm tra vẫn chạy ngay cả khi thuyền phó hay thủy thủ đoàn của bạn đang làm việc trên tài khoản đó; nó chỉ chờ trong lúc thông tin đăng nhập của tài khoản đang được cập nhật, rồi tự kiểm tra lại.
-Với tài khoản Codex hoặc Grok, hàng còn cho biết ngày của danh sách mô hình Infinitary có thể chạy.
-Với tài khoản Codex, hàng cho biết phiên bản Codex mà Infinitary đã dùng để hỏi, mọi mô hình tài khoản của bạn cung cấp mà Infinitary chưa chạy được, và mọi mô hình không bao giờ chạy được với tài khoản ChatGPT, chẳng hạn GPT-5.5.
+Với tài khoản Codex hoặc Grok, hàng còn cho biết ngày của danh sách mô hình HeyGM có thể chạy.
+Với tài khoản Codex, hàng cho biết phiên bản Codex mà HeyGM đã dùng để hỏi, mọi mô hình tài khoản của bạn cung cấp mà HeyGM chưa chạy được, và mọi mô hình không bao giờ chạy được với tài khoản ChatGPT, chẳng hạn GPT-5.5.
 Với tài khoản Claude, hàng cho biết phiên bản Claude Code đã trả lời.
 Với mọi tài khoản, hàng nêu từng mô hình mới trên bảng Mô hình và vị trí của nó, hoặc cho biết không có mô hình mới.
 Một tài khoản đã đăng nhập trên một máy tính khác của bạn chạy công việc cũng có mục đó dưới tên máy tính đó, và việc kiểm tra chạy trên máy tính đó.
-Nếu Infinitary trên máy tính đó cũ hơn, mục này nhắc bạn cập nhật Infinitary ở đó trước.
+Nếu HeyGM trên máy tính đó cũ hơn, mục này nhắc bạn cập nhật HeyGM ở đó trước.
 
 ## Tốc độ thủy thủ đoàn {#crew-speed}
 
@@ -217,11 +217,11 @@ Sau hạn chót, nhiệm vụ tiếp tục ở **Tối đa**.
 Mức cẩn thận Nhanh chạy lựa chọn Persistent trong **Mô hình** ở **Tối đa**, còn nhiệm vụ mà bạn đã chỉ định Persistent thì vẫn giữ nó.
 Phần tóm tắt cuộc trò chuyện, thuyền phó và Quyết định vẫn ở mức chúng đang dùng.
 Khi OpenAI từ chối Persistent, hoặc danh sách của tài khoản bạn không còn cung cấp nó, nhiệm vụ dùng **Tối đa** trên cùng mô hình và tài khoản, và giải thích lý do trong Hoạt động của nó.
-Một phiên bản Infinitary cũ hơn, hoặc một máy tính khác chưa cập nhật, chạy lựa chọn này như **Tối đa**.
+Một phiên bản HeyGM cũ hơn, hoặc một máy tính khác chưa cập nhật, chạy lựa chọn này như **Tối đa**.
 
 ## Mô hình quyết định {#decision-models}
 
-Trong Cài đặt → **Trí tuệ** → **Quyết định**, bạn chọn mô hình trả lời các câu hỏi quyết định của Infinitary, chẳng hạn một nhiệm vụ là loại công việc gì.
+Trong Cài đặt → **Trí tuệ** → **Quyết định**, bạn chọn mô hình trả lời các câu hỏi quyết định của HeyGM, chẳng hạn một nhiệm vụ là loại công việc gì.
 Ở đó mọi lựa chọn đều hiện ra: **Tự động**, mô hình đã xếp rẻ nhất của bạn; **Một mô hình cụ thể** trong các mô hình đã xếp của bạn; **Jev** của TypeSafe và **Gemini Decision 1** của Google, mỗi cái dùng khóa riêng của bạn; và các mô hình quyết định của **OpenRouter** và **OpenCode Go**, kèm số lượng mỗi bên cung cấp.
 Một lựa chọn bạn chưa dùng được sẽ nói nó cần gì, chẳng hạn một khóa hay một lần đăng nhập, và nút của nó bắt đầu bước đó.
 Khi lựa chọn bạn đã lưu chưa thể trả lời, dòng ở đầu nhóm sẽ nói vậy và mô hình nào trả lời cho đến lúc đó.
@@ -248,7 +248,7 @@ Nếu lần kiểm tra lại cho thấy không có gì thay đổi, thẻ cũng 
 Một số nhà cung cấp có thể tiếp tục trả lời bằng tín dụng bạn thiết lập với họ.
 Với tài khoản Claude hoặc Codex, menu có **Tiếp tục dùng tín dụng**.
 Khi đó thủy thủ đoàn chỉ dùng tín dụng sau khi đã dùng hết mọi hạn mức có sẵn trong gói.
-Infinitary không bao giờ mua tín dụng hay đặt giới hạn cho tín dụng; việc đó do trang của chính nhà cung cấp đảm nhận.
+HeyGM không bao giờ mua tín dụng hay đặt giới hạn cho tín dụng; việc đó do trang của chính nhà cung cấp đảm nhận.
 
 ### Lượt đặt lại Codex đã lưu {#saved-codex-resets}
 
@@ -258,14 +258,14 @@ Hàng của tài khoản cho biết tài khoản có bao nhiêu lượt và dùn
 
 Khi có thể dùng một lượt ngay, menu của tài khoản có **Dùng một lượt đặt lại đã lưu**.
 Thẻ báo một hạn mức đã hết cũng cho biết điều đó, với cùng nút đó và một liên kết đến trang sử dụng trên chatgpt.com.
-Sau đó Infinitary để Codex trên máy tính của bạn dùng lượt đặt lại sắp hết hạn trước tiên.
+Sau đó HeyGM để Codex trên máy tính của bạn dùng lượt đặt lại sắp hết hạn trước tiên.
 Việc này cần Codex 0.143 trở lên, và ở lần đầu, Codex sẽ yêu cầu bạn đăng nhập vào tài khoản ChatGPT đó.
 Một lượt đặt lại đã dùng thì không thể lấy lại.
 Hoạt động cho biết điều gì đã xảy ra, và còn lại bao nhiêu lượt.
 
-Infinitary cũng có thể dùng các lượt này mà không cần bạn nhấn.
+HeyGM cũng có thể dùng các lượt này mà không cần bạn nhấn.
 Bật **Tự động dùng lượt đặt lại đã lưu** trong menu của tài khoản, hoặc trên thẻ đó; tùy chọn này tắt cho đến khi bạn bật.
-Khi đó Infinitary chỉ dùng một lượt khi có công việc đang chờ và không tài khoản nào còn chỗ, và chỉ khi chờ hạn mức nạp lại sẽ mất lâu.
+Khi đó HeyGM chỉ dùng một lượt khi có công việc đang chờ và không tài khoản nào còn chỗ, và chỉ khi chờ hạn mức nạp lại sẽ mất lâu.
 Các tài khoản còn hạn mức luôn được dùng trước.
 Hoạt động ghi lại mỗi lần một lượt được dùng.
 
@@ -282,7 +282,7 @@ Thuyền phó của bạn cũng hỏi trên một thẻ, thẻ này nêu tên m�
 Nếu tổ chức của bạn chạy máy chủ AI riêng, hãy chọn **API tùy chỉnh** dưới **Thêm tài khoản**.
 Đặt cho nó một tên, địa chỉ của máy chủ, một khóa nếu cần, và các mô hình sẽ dùng.
 **Lấy từ máy chủ** liệt kê các mô hình của máy chủ: gõ vào **Lọc mô hình** để thu hẹp danh sách, nhấn một mô hình để thêm hoặc nhấn lần nữa để bỏ đi, hoặc nhấn **Thêm N mục đang hiện** để thêm mọi mô hình trò chuyện mà danh sách đang hiển thị.
-Mỗi mô hình bạn thêm từ danh sách sẽ nhận kích thước ngữ cảnh và đầu ra mà máy chủ nêu. Khi danh sách mô hình của máy chủ không nêu kích thước nào, như máy chủ LiteLLM, Infinitary đọc thêm thông tin mô hình của LiteLLM một lần để lấy kích thước; kích thước bạn tự nhập luôn được giữ nguyên.
+Mỗi mô hình bạn thêm từ danh sách sẽ nhận kích thước ngữ cảnh và đầu ra mà máy chủ nêu. Khi danh sách mô hình của máy chủ không nêu kích thước nào, như máy chủ LiteLLM, HeyGM đọc thêm thông tin mô hình của LiteLLM một lần để lấy kích thước; kích thước bạn tự nhập luôn được giữ nguyên.
 Khi máy chủ không nêu kích thước nào, mô hình có cấu hình suy luận nêu kích thước trong danh mục sẽ hiện **Dùng các kích thước này**, nút này điền cả hai để bạn thay đổi; giới hạn riêng của máy chủ bạn có thể thấp hơn của danh mục.
 **Lưu** kiểm tra từng mô hình trước khi thủy thủ đoàn có thể dùng.
 Sau đó bạn chọn trên bảng **Mô hình** xem thủy thủ đoàn có dùng các mô hình này hay không.
@@ -291,7 +291,7 @@ Sau đó bạn chọn trên bảng **Mô hình** xem thủy thủ đoàn có dù
 
 Nếu máy chủ của tổ chức bạn dùng chứng chỉ do cơ quan cấp chứng chỉ riêng của tổ chức cấp, **Lưu** sẽ báo không xác minh được chứng chỉ của máy chủ và hiện **Chứng chỉ tổ chức**.
 Hãy chọn tệp chứng chỉ CA của tổ chức bạn ở đó: tệp `.pem`, `.crt` hoặc `.cer`, kể cả dạng nhị phân mà Windows xuất ra.
-Infinitary liệt kê từng chứng chỉ CA trong tệp và nêu tên từng chứng chỉ bị bỏ ra: chứng chỉ riêng của một máy chủ, chứng chỉ đã hết hạn hoặc một bản sao thứ hai.
+HeyGM liệt kê từng chứng chỉ CA trong tệp và nêu tên từng chứng chỉ bị bỏ ra: chứng chỉ riêng của một máy chủ, chứng chỉ đã hết hạn hoặc một bản sao thứ hai.
 Đánh dấu **Tôi chỉ chấp thuận các chứng chỉ này cho kết nối riêng tư này** rồi nhấn **Lưu**: chỉ các chứng chỉ CA trong danh sách được lưu, và chỉ kết nối này tin cậy chúng.
 Nếu tệp bị từ chối, dòng dưới trường sẽ nói lý do, chẳng hạn tệp có khóa riêng tư hoặc là một gói PKCS #7.
 
@@ -302,7 +302,7 @@ Lưu giữ lại một cài đặt sau khi quan sát thấy suy luận của mô
 Khi Lưu tìm thấy một cài đặt, dòng của mô hình ghi **Theo mức suy luận của bạn**, hoặc **Bật suy luận ở mọi mức** khi máy chủ chỉ có một công tắc.
 Khi danh sách mô hình của máy chủ nêu các mức suy luận của một mô hình, dòng của mô hình đó ghi **Máy chủ liệt kê** và các mức đó, và Lưu thử đúng các mức đó, kể cả **Rất cao** và **Tối đa**, mỗi mức hai yêu cầu ngắn. Khi đó mô hình chỉ cung cấp những mức được liệt kê mà máy chủ đã chấp nhận; một mức máy chủ đã từ chối được nêu trên dòng sau **Không được cung cấp: máy chủ từ chối**.
 Nếu không phản hồi nào cho thấy cài đặt làm thay đổi suy luận của mô hình, như trên một máy chủ ẩn suy luận, mô hình vẫn cung cấp những mức được liệt kê mà máy chủ đã chấp nhận, và dòng của nó ghi **Đã gửi mức · không hiển thị suy luận**.
-Chọn **Của riêng mô hình · không gửi gì** để bỏ qua việc dò tìm. Nếu bạn chọn mục này hoặc Lưu không tìm thấy gì, Infinitary không gửi cài đặt suy luận nào.
+Chọn **Của riêng mô hình · không gửi gì** để bỏ qua việc dò tìm. Nếu bạn chọn mục này hoặc Lưu không tìm thấy gì, HeyGM không gửi cài đặt suy luận nào.
 Khi đó bảng **Mô hình** hiển thị suy luận của mô hình là **Mặc định của mô hình**: mô hình suy luận hay không là do máy chủ của nó quyết định.
 Nếu **Lưu** thấy mô hình vẫn suy luận, dòng của nó hiển thị **Tự suy luận**.
 Nếu máy chủ của bạn từ chối các cài đặt mà **Cấu hình suy luận** của một mô hình gửi nhưng vẫn phản hồi khi không có chúng, **Lưu** sẽ báo điều đó dưới phần suy luận của mô hình ấy và giữ nguyên cấu hình bạn đã chọn.
@@ -318,9 +318,9 @@ Trên Responses, **Ngắn** và **Dài** cần một cấu hình có lưu bộ n
 Khi một API tùy chỉnh kết nối bằng **Kết nối bằng → Lệnh lấy mã thông báo**, nó cũng có thể có một **Trình đọc hạn mức**: một lệnh hỏi máy chủ xem còn lại bao nhiêu hạn mức và in ra dưới cùng dạng JSON như [trình đọc cho quyền truy cập Claude Code](#claude-code-access-through-a-hub).
 Ô này nằm dưới lệnh lấy mã thông báo, và **Xem định dạng JSON** mở định dạng JSON đó.
 **Lưu** hiển thị toàn bộ trình đọc bên cạnh lệnh lấy mã thông báo và chấp thuận cả hai; chỉ đổi trình đọc thì không kiểm tra lại mô hình nào.
-Sau đó Infinitary chạy trình đọc mỗi năm phút, và kết nối hiển thị kết quả đọc được, lần đọc đã cũ bao lâu, và một nhãn **Trình đọc**.
+Sau đó HeyGM chạy trình đọc mỗi năm phút, và kết nối hiển thị kết quả đọc được, lần đọc đã cũ bao lâu, và một nhãn **Trình đọc**.
 Khi đó thủy thủ đoàn cân nhắc các mô hình của kết nối đó theo hạn mức còn lại, giống như với một gói đăng ký.
-Khi máy chủ từ chối công việc vì quá nhiều yêu cầu, Infinitary chạy trình đọc ngay lập tức, và một hạn mức đọc được ở mức 0% sẽ tạm dừng kết nối cho đến khi hạn mức đó được đặt lại.
+Khi máy chủ từ chối công việc vì quá nhiều yêu cầu, HeyGM chạy trình đọc ngay lập tức, và một hạn mức đọc được ở mức 0% sẽ tạm dừng kết nối cho đến khi hạn mức đó được đặt lại.
 Không có trình đọc, hạn mức của kết nối vẫn chưa biết.
 
 ### Ngân sách chi tiêu {#a-spending-budget}
@@ -328,7 +328,7 @@ Không có trình đọc, hạn mức của kết nối vẫn chưa biết.
 OpenRouter, Amazon Bedrock và một API tùy chỉnh không có trình đọc hạn mức có thể dùng ngân sách chi tiêu thay thế: một số tiền bằng đô la Mỹ mỗi ngày, mỗi tuần hoặc mỗi tháng.
 Đặt ngân sách từ menu của tài khoản bằng **Ngân sách chi tiêu**, từ nút **Ngân sách** hoặc **Sửa** của một API tùy chỉnh, hoặc bằng **Đặt ngân sách chi tiêu** trong tìm kiếm lệnh.
 Một ngày bắt đầu lúc nửa đêm, một tuần vào thứ Hai và một tháng vào ngày 1, theo giờ của máy tính nơi thuyền phó của bạn sống.
-Infinitary tính số tiền tài khoản đã tiêu trong khoảng thời gian đó từ giá của từng mô hình, trên bất kỳ máy tính nào của bạn, và thủy thủ đoàn cân nhắc tài khoản đó giống như cân nhắc hạn mức của một gói đăng ký.
+HeyGM tính số tiền tài khoản đã tiêu trong khoảng thời gian đó từ giá của từng mô hình, trên bất kỳ máy tính nào của bạn, và thủy thủ đoàn cân nhắc tài khoản đó giống như cân nhắc hạn mức của một gói đăng ký.
 Khi mức chi tiêu còn chậm hơn nhịp đều đến cuối kỳ, thủy thủ đoàn dùng tài khoản đó nhiều hơn; khi đã vượt nhịp, thủy thủ đoàn dùng các tài khoản khác trước.
 Khi ngân sách đã tiêu hết, tài khoản tạm dừng cho đến khi ngày, tuần hoặc tháng tiếp theo bắt đầu.
 Nếu có từ hai tài khoản OpenRouter hoặc Amazon Bedrock trở lên, hãy đặt ngân sách cho từng tài khoản: cho đến khi tài khoản nào cũng có ngân sách, tất cả đều được cân nhắc như khi không có ngân sách.
@@ -339,14 +339,14 @@ Mục **Vì sao chọn mô hình này** và thẻ báo hết hạn mức đều 
 
 ### Kết nối từ một tệp {#connections-from-a-file}
 
-Nếu bạn đã lưu các kết nối của mình trong một tệp theo định dạng `models.json` của Pi, Infinitary có thể đọc chúng từ tệp đó.
+Nếu bạn đã lưu các kết nối của mình trong một tệp theo định dạng `models.json` của Pi, HeyGM có thể đọc chúng từ tệp đó.
 Trên hàng **Tệp kết nối** dưới **Gói đăng ký AI**, nhấn **Chọn tệp** và chọn tệp.
-Infinitary chỉ đọc tệp: không bao giờ thay đổi tệp, và không bao giờ dùng khóa được ghi trong tệp.
+HeyGM chỉ đọc tệp: không bao giờ thay đổi tệp, và không bao giờ dùng khóa được ghi trong tệp.
 
 Mỗi kết nối mà tệp định nghĩa xuất hiện với dấu **Từ tệp của bạn** và **Chưa được chấp thuận**.
 Nhấn **Chấp thuận**, gõ khóa mà máy tính nơi thuyền phó của bạn sống dùng và mọi kích thước mô hình mà tệp bỏ trống, rồi nhấn **Lưu**, thao tác này kiểm tra từng mô hình.
 
-Sau đó Infinitary theo dõi tệp.
+Sau đó HeyGM theo dõi tệp.
 Một tên hoặc giá mới được áp dụng ngay, và một giới hạn thay đổi sẽ khiến mô hình đó được kiểm tra lại.
 Một địa chỉ, giao thức hoặc tiêu đề (header) thay đổi sẽ tạm dừng kết nối cho đến khi bạn nhấn **Chấp thuận lại**.
 Một kết nối bị xóa khỏi tệp sẽ được tạm dừng, không bao giờ bị xóa.
@@ -405,10 +405,10 @@ Phím Tab đi tới từng công tắc, và Space bật hoặc tắt công tắc
 
 Dưới danh sách, **Thêm dịch vụ tìm kiếm** có **Brave Search** và **Exa bằng khóa của bạn**, cho một dịch vụ tìm kiếm bạn trả tiền bằng khóa API của riêng bạn.
 Chọn một dịch vụ, dán khóa API của nó rồi chọn **Thêm**; ô nhập không bao giờ hiện khóa, và Escape để hủy.
-Infinitary giữ khóa trong [Bí mật](/vi/secrets/) và chỉ gửi nó tới dịch vụ đó, kèm mỗi lần tìm kiếm.
+HeyGM giữ khóa trong [Bí mật](/vi/secrets/) và chỉ gửi nó tới dịch vụ đó, kèm mỗi lần tìm kiếm.
 Dịch vụ khi đó hiện trong danh sách sau các gói của bạn và trước Exa Free, với công tắc riêng.
 Nếu dịch vụ từ chối khóa của bạn, hàng của nó sẽ báo: gỡ bỏ dịch vụ, rồi thêm lại với một khóa dùng được.
-Để gỡ bỏ một dịch vụ, chọn **Gỡ bỏ** trên hàng của nó, rồi **Gỡ bỏ dịch vụ**; Infinitary quên khóa của nó.
+Để gỡ bỏ một dịch vụ, chọn **Gỡ bỏ** trên hàng của nó, rồi **Gỡ bỏ dịch vụ**; HeyGM quên khóa của nó.
 
 ## Tạo hình ảnh {#image-generation}
 

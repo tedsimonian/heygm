@@ -32,8 +32,8 @@ type WindowGlobal = typeof globalThis & { recoveryDialogs: Recorded[] };
 
 test("beside a command, Save encrypted backup and Restore from backup use the window's file pickers", async () => {
   test.setTimeout(300_000);
-  const userDataDir = scratchDir("infinitary-recovery-beside-");
-  const chosen = scratchDir("infinitary-recovery-beside-files-");
+  const userDataDir = scratchDir("heygm-recovery-beside-");
+  const chosen = scratchDir("heygm-recovery-beside-files-");
   const ran = run(await runEnv(userDataDir), [], [], await secretsEntry({ run: true }));
   await ran.started();
   const opened = await launchApp({ userDataDir });
@@ -58,7 +58,7 @@ test("beside a command, Save encrypted backup and Restore from backup use the wi
           calls.push({ call: "open", title: options.title, overWindow: over(window) });
           return {
             canceled: false,
-            filePaths: [`${folder}${sep}Secrets.infinitary-recovery${kind}`],
+            filePaths: [`${folder}${sep}Secrets.heygm-recovery${kind}`],
           };
         }) as typeof dialog.showOpenDialog;
       },
@@ -87,8 +87,8 @@ test("beside a command, Save encrypted backup and Restore from backup use the wi
     );
     await expect(status).toHaveText(SECRETS_RECOVERY_WORDS.save.saved, { timeout: 30_000 });
     // The run wrote the pair where the window's pickers chose, and only the run held the bytes.
-    const archive = join(chosen, "Secrets.infinitary-recovery");
-    const key = join(chosen, "Secrets.infinitary-recovery-key");
+    const archive = join(chosen, "Secrets.heygm-recovery");
+    const key = join(chosen, "Secrets.heygm-recovery-key");
     expect(existsSync(key)).toBe(true);
     expect(readFileSync(archive, "utf8")).not.toContain(TOKEN);
 

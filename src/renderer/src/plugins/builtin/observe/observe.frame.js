@@ -4,7 +4,7 @@
  * (docs/ui-plugins.md, phase 1; docs/dev-observe.md for what it shows).
  * Runs inside the sandboxed frame with `window.inf` as its whole world: it
  * subscribes to the three reads the built-in manifest declares and paints
- * what the host pushes. No IPC, no window.infinitary, no fetch - and no
+ * what the host pushes. No IPC, no window.heygm, no fetch - and no
  * innerHTML: every string the sessions carry lands through textContent.
  *
  * Type-checked as JavaScript against the bridge's own types

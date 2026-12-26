@@ -24,7 +24,7 @@ type Step = {
   with?: Record<string, string | boolean>;
   env?: Record<string, string>;
 };
-const job = yaml.load(readFileSync(".github/workflows/source-journeys.yml", "utf8")).jobs[
+const job = yaml.load(readFileSync(".github/upstream-workflows/source-journeys.yml", "utf8")).jobs[
   "source-desktop"
 ] as {
   defaults: { run: { "working-directory": string } };
@@ -58,7 +58,7 @@ it.each(["success", "failure", "missing"])(
   "exports %s observations from an older candidate without its own helper",
   (outcome) => {
     // Node resolves the CLI entry through macOS's /var -> /private/var link.
-    const root = realpathSync(scratchDir("infinitary-timing-workflow-"));
+    const root = realpathSync(scratchDir("heygm-timing-workflow-"));
     const repository = join(root, "repository");
     const workspace = join(root, "Application Support", "workspace");
     const temp = join(root, "runner temp");

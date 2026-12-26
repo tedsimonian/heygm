@@ -9,7 +9,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 // Batch #2592 added a seeded home, and its fix, measured from the batch's version, could not list the
 // first screen's findings the batch's own run showed: that version held the seed, so it read as drawn.
 it("counts a seed as drawn only once the default branch holds it", () => {
-  const dir = scratchDir("infinitary-language-seeds-");
+  const dir = scratchDir("heygm-language-seeds-");
   const git = (...args: string[]) =>
     execFileSync("git", ["-c", "user.name=batch", "-c", "user.email=batch@localhost", ...args], {
       cwd: dir,
@@ -30,7 +30,7 @@ it("counts a seed as drawn only once the default branch holds it", () => {
   };
   git("init", "-q", "-b", "main");
   const left = addSeed("crewmate-tab-files");
-  git("checkout", "-q", "-b", "infinitary-batch/one");
+  git("checkout", "-q", "-b", "heygm-batch/one");
   const batch = addSeed("crewmate-tab-scroll-up");
   expect([...seedsDrawn(left, dir)]).toEqual(["crewmate-tab-files"]);
   expect([...seedsDrawn(batch, dir)]).toEqual(["crewmate-tab-files"]);

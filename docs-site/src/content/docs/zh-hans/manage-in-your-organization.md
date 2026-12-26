@@ -1,10 +1,10 @@
 ---
-title: 在你的组织中管理 Infinitary
+title: 在你的组织中管理 HeyGM
 description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略或策略文件，在你管理的电脑上关闭船员的浏览器、远程访问、诊断以及个人自己的用量报告，限制船员的浏览器打开的网站和登录的账户，在其他设备操作某台电脑之前先征得许可，限制船员自行处理的范围，在船员的每项操作之前运行你自己的钩子，限制船员连接的 MCP 服务器、读取的技能以及操作手册和面板的来源，并把用量、错误和审计日志发送到你自己的收集器。
 ---
 
-本页面向运行 Infinitary 的电脑的管理员。
-你设置的策略会在你管理的电脑上关闭 Infinitary 的部分功能，使用这台电脑的人和它所处理的项目都无法重新开启它们。
+本页面向运行 HeyGM 的电脑的管理员。
+你设置的策略会在你管理的电脑上关闭 HeyGM 的部分功能，使用这台电脑的人和它所处理的项目都无法重新开启它们。
 这不需要任何账户，也不需要我们的服务器：每台电脑都从只有管理员才能写入的位置读取策略。
 
 ## 你可以关闭什么 {#what-you-can-turn-off}
@@ -15,7 +15,7 @@ description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略
 | --- | --- |
 | `disableBrowser` | 船员的浏览器。任何任务都不会在自己的浏览器中打开网页，任务也没有“**浏览器**”标签页。已经打开的浏览器会关闭。 |
 | `disableRemoteAccess` | 与其他设备之间的所有连接。手机、平板电脑和其他电脑都无法配对或连接，内置的 Tailscale、通过 SSH 的连接、保存在另一台电脑上的大副副本和手机通知都会停止。只有被管理的电脑自己的窗口和命令行能连到它的大副。 |
-| `disableDiagnostics` | 诊断。Infinitary 不会保留或发送来自被管理的电脑或与它配对的手机的诊断，并会忘记它的安装 ID 和等待发送的事件。 |
+| `disableDiagnostics` | 诊断。HeyGM 不会保留或发送来自被管理的电脑或与它配对的手机的诊断，并会忘记它的安装 ID 和等待发送的事件。 |
 | `disableCardSharing` | 以链接分享卡片。没有卡片提供“**分享**”，已打开的链接仍列在设置中，可以复制或结束。 |
 | `disableUsageConnection` | 个人自己的用量报告。无法在设置中添加或编辑报告连接，已保存的连接不再发送任何内容，但仍提供“**移除**”。Claude Code 托管设置中的公司报告设置不属于这种连接，会继续报告。 |
 | `disableSecretsWithoutAsking` | 已保存机密的**始终允许**。设置 → **机密**中该选项显示为关闭，机密的卡片不提供**始终允许**，每个设为始终允许的机密在每次使用前都会再次询问。该设置仍会保存，策略解除后会再次生效。 |
@@ -25,7 +25,7 @@ description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略
 诊断、用量报告连接和分享的卡片只从大副所在的电脑发送，所以 `disableDiagnostics`、`disableUsageConnection` 和 `disableCardSharing` 在那台电脑上生效。
 机密也在那台电脑上决定每一次使用，所以 `disableSecretsWithoutAsking` 在那台电脑上生效。
 
-不认识某个键的 Infinitary 版本会在设置中列出它，但不会因它关闭任何内容。
+不认识某个键的 HeyGM 版本会在设置中列出它，但不会因它关闭任何内容。
 
 ## 只允许部分类型的远程连接 {#allow-only-some-kinds-of-remote-connection}
 
@@ -53,19 +53,19 @@ description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略
 ## 在其他设备操作电脑之前先询问那里的人 {#ask-the-person-before-another-device-drives-a-computer}
 
 另一个开关 `requireLocalApproval` 会保持远程访问开启，但会先询问。
-在自己的策略把它设为 `true` 的电脑上，在那台电脑前的人同意之前，其他设备都不能在那里操作 Infinitary：
+在自己的策略把它设为 `true` 的电脑上，在那台电脑前的人同意之前，其他设备都不能在那里操作 HeyGM：
 
-- 另一台电脑上的大副在那里打开船员对话、给它发消息、从那里复制文件，或在那里更新 Infinitary；
+- 另一台电脑上的大副在那里打开船员对话、给它发消息、从那里复制文件，或在那里更新 HeyGM；
 - 另一台电脑上的窗口，或手机、平板电脑，操作住在那里的大副。
 
-那个人可以在那台电脑上的 Infinitary 窗口里回答，也可以在带有“**允许**”和“**暂不**”的系统通知中回答；在没有屏幕的电脑上，则在终端中用 `work allow` 和 `work end` 回答。
-要允许窗口或手机控制没有屏幕的大副，请在大副电脑的终端中运行 `infinitary allow`。
+那个人可以在那台电脑上的 HeyGM 窗口里回答，也可以在带有“**允许**”和“**暂不**”的系统通知中回答；在没有屏幕的电脑上，则在终端中用 `work allow` 和 `work end` 回答。
+要允许窗口或手机控制没有屏幕的大副，请在大副电脑的终端中运行 `heygm allow`。
 船员启动的程序无法回答。
 许可会写明提出请求的设备，持续 8 小时，除非那个人提前在设置中或用 `work end` 结束它。
 更新每次都会询问，并写明那里的版本和将要更新到的版本。
 在终端中，`work allow --update` 只允许这一次更新。
 电脑等待期间，另一台设备上的任务会显示“**正在等待许可**”，并写明那台电脑。
-选择“**暂不**”后，Infinitary 自动安排的任务会换到另一台电脑，你放到那台电脑上的任务会在待办列表中等待，直到你开始它。
+选择“**暂不**”后，HeyGM 自动安排的任务会换到另一台电脑，你放到那台电脑上的任务会在待办列表中等待，直到你开始它。
 
 ## 审批模式和自动审查 {#approval-modes-and-automatic-review}
 
@@ -137,14 +137,14 @@ description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略
 ```
 
 每个事件包含若干钩子组，每组的 `matcher` 指明它在每个模型上涵盖的操作，例如 `Bash` 表示 shell 命令，`Edit|Write` 表示编辑和新文件。
-每位船员都会以 shell 命令（例如 `infinitary-task-axi report`）调用 Infinitary 自己的工具，比如汇报和卡片，所以 `Bash` 钩子也会看到这些调用；拒绝陌生命令的守卫必须放行它们，否则船员无法汇报。
-Infinitary 在操作之前的 `PreToolUse` 和操作之后的 `PostToolUse` 运行 `command` 钩子；其他事件或类型的钩子，设置会列为不运行。
+每位船员都会以 shell 命令（例如 `heygm-task-axi report`）调用 HeyGM 自己的工具，比如汇报和卡片，所以 `Bash` 钩子也会看到这些调用；拒绝陌生命令的守卫必须放行它们，否则船员无法汇报。
+HeyGM 在操作之前的 `PreToolUse` 和操作之后的 `PostToolUse` 运行 `command` 钩子；其他事件或类型的钩子，设置会列为不运行。
 钩子的回答方式与 Claude Code 中相同：在操作之前，退出代码 2 或 `deny` 会停止操作，`ask` 会让它等待这个人的许可；在操作之后，退出代码 2 或 `block` 会把它的结果判为失败。
 无法启动的钩子，或运行时间超过其 `timeout` 秒数（省略时为 60）的钩子，会停止这项操作，或在操作之后把它的结果判为失败。
 
 请把钩子运行的每个程序安装在绝对路径下、只有管理员可以写入的文件夹中，因为谁能更改这个程序，谁就能决定钩子做什么。
-Infinitary 无法按所写内容运行的钩子会停止它涵盖的每项操作，因此出错时绝不会放过任何操作：没有写出绝对路径的程序或脚本、来自项目文件夹的文件、不是正则表达式的 `matcher`，或不在 1 到 600 秒之间的 `timeout`。
-Infinitary 不读取 Claude Code 的 `if` 过滤条件，所以带有这种条件的钩子会在其 `matcher` 涵盖的每项操作上运行。
+HeyGM 无法按所写内容运行的钩子会停止它涵盖的每项操作，因此出错时绝不会放过任何操作：没有写出绝对路径的程序或脚本、来自项目文件夹的文件、不是正则表达式的 `matcher`，或不在 1 到 600 秒之间的 `timeout`。
+HeyGM 不读取 Claude Code 的 `if` 过滤条件，所以带有这种条件的钩子会在其 `matcher` 涵盖的每项操作上运行。
 
 所有位置的钩子会合并在一起，无论有多少个位置列出同一个钩子，它都只运行一次。
 无法读取的位置不会添加任何钩子，并会打开 `allowManagedHooksOnly`。
@@ -182,11 +182,11 @@ Notion、Linear、Atlassian、Slack 和 Google 的服务也通过 MCP 服务器�
 列表之外的服务器无法添加，之前添加的服务器会停止并显示 **已被你的组织阻止**，它的密钥和登录会保留，直到那个人移除它或你允许它。
 列表不允许 Google 的任何服务时，Google 那一行显示 **已被你的组织阻止**，登录会保留；列表只允许其中一部分时，团队对其余服务的操作会被拒绝。
 在 Windows 上，把每个条目写成 JSON 文本，每行一个，例如 `{"serverUrl":"https://mcp.notion.com/*"}`。
-Infinitary 只读取这些键：Claude Code 托管设置中的 `allowedMcpServers` 和 `deniedMcpServers` 限制的是 Claude Code，而不是 Infinitary。
+HeyGM 只读取这些键：Claude Code 托管设置中的 `allowedMcpServers` 和 `deniedMcpServers` 限制的是 Claude Code，而不是 HeyGM。
 每个示例都带有这两个列表：在 Mac 描述文件中，删除它们前后那两行注释，其中每个条目是 `<array>` 中的一个 `<dict>`；在 Windows 上，启用“**Allow only some MCP servers**”和“**Block some MCP tools**”；使用文件时，把 `mcp-servers.json` 添加到 `managed-policy.d`。
 请把示例的条目换成你自己的，因为在你换掉之前，这个列表只允许它列出的服务器。
 
-### Infinitary 自己的 MCP 连接的地址 {#the-addresses-of-infinitarys-own-mcp-connections}
+### HeyGM 自己的 MCP 连接的地址 {#the-addresses-of-heygms-own-mcp-connections}
 
 Slack、Google 的服务，以及设置中可选的 Notion、Linear 和 Atlassian 都连接到下面这些地址，所以只有当某个条目与其地址匹配时，列表才会允许它：
 
@@ -211,8 +211,8 @@ Slack、Google 的服务，以及设置中可选的 Notion、Linear 和 Atlassia
 那台电脑上地址的其他任何写法都会在连接之前被拒绝：`[::1]`、其他 `127.` 地址、`0.0.0.0`、那台电脑的其他名称、没有端口的地址，以及低于 1024 的端口。
 之前在这类地址上添加的服务器仍会带着“**移除**”留在列表中，但不会启动，已经在运行的会停止，直到这个人移除它或这个键被删除。
 服务器指定的那台电脑上的登录页面也遵守同样的规则。
-Infinitary 以程序方式启动的服务器不通过地址连接，所以这个键不影响它；限制它的是 `allowedMcpServers`。
-Infinitary 自己在那台电脑上的监听端，例如登录完成后返回的那个，不是 MCP 服务器，保持不变。
+HeyGM 以程序方式启动的服务器不通过地址连接，所以这个键不影响它；限制它的是 `allowedMcpServers`。
+HeyGM 自己在那台电脑上的监听端，例如登录完成后返回的那个，不是 MCP 服务器，保持不变。
 
 ## 关闭技能和这个人自己的资源 {#turn-off-skills-and-the-persons-own-resources}
 
@@ -222,7 +222,7 @@ Infinitary 自己在那台电脑上的监听端，例如登录完成后返回的
 | --- | --- |
 | `disablePersonalResources` | 这个人自己的全局说明和技能，以及他们自己的操作手册，包括内置操作手册的副本。被副本替换的内置操作手册会重新在原处提供，复制内置操作手册也会被拒绝。 |
 | `disableClaudePluginSkills` | 这个人打开的 Claude Code 插件中的技能。 |
-| `disableRepositorySkills` | 项目自己文件夹中的技能，适用于所有模型。项目的 `AGENTS.md`，或在没有它时的 `CLAUDE.md`，仍会加载，Infinitary 提供的操作手册也是如此。 |
+| `disableRepositorySkills` | 项目自己文件夹中的技能，适用于所有模型。项目的 `AGENTS.md`，或在没有它时的 `CLAUDE.md`，仍会加载，HeyGM 提供的操作手册也是如此。 |
 
 船员的对话在打开时读取这些键，所以更改从任务下一次启动时生效，已经打开的对话保留它读到的内容。
 任务在它运行的每台电脑上都遵守这些键，在 `disablePersonalResources` 下运行工作的电脑不读取这个人的任何资源，无论是从大副所在电脑发来的副本，还是它自己的。
@@ -320,7 +320,7 @@ Dropbox 的网络控制属于其商业版套餐，而且 Dropbox 会把请求头
 
 空列表不允许任何地方，无法读取的地方也不允许任何地方。
 当多个地方设置了这个列表时，来源必须在每一个里都匹配一个条目。
-Infinitary 在获取任何内容之前检查来源，并在这个人按下“**添加**”时再检查一次。
+HeyGM 在获取任何内容之前检查来源，并在这个人按下“**添加**”时再检查一次。
 以前从列表之外的地方添加的操作手册或面板会停止工作，设置中会显示“**已被你的组织阻止**”和“**移除**”。
 内置操作手册照常工作，这个人自己做的操作手册和面板也是。
 每个示例都带有这个列表：在 Mac 描述文件中，删除列表前后那两行注释；在 Windows 上，启用“**Allow runbooks and panels only from some places**”，每行填写一个条目；使用文件时，把 `install-sources.json` 添加到 `managed-policy.d`。
@@ -332,36 +332,36 @@ Infinitary 在获取任何内容之前检查来源，并在这个人按下“**�
 删除某个键，或把某个开关设为 `false`，就会让对应的部分保持开启；请把示例规则换成你自己的规则。
 每个示例还带有你的组织的钩子示例、MCP 服务器列表示例，以及可添加操作手册和面板的地方列表示例，在你写好自己的之前，它们与其余部分分开（[运行你的组织的钩子](#run-your-organizations-hooks)、[只允许部分 MCP 服务器](#allow-only-some-mcp-servers)、[只允许从你选定的地方添加操作手册和面板](#allow-runbooks-and-panels-only-from-places-you-choose)）。
 
-- [Mac 配置描述文件](/policy/infinitary.mobileconfig)（`infinitary.mobileconfig`）
-- [Windows 管理模板](/policy/Infinitary.admx)（`Infinitary.admx`）及[其英文语言文件](/policy/en-US/Infinitary.adml)（`en-US/Infinitary.adml`）
+- [Mac 配置描述文件](/policy/heygm.mobileconfig)（`heygm.mobileconfig`）
+- [Windows 管理模板](/policy/HeyGM.admx)（`HeyGM.admx`）及[其英文语言文件](/policy/en-US/HeyGM.adml)（`en-US/HeyGM.adml`）
 - [策略文件](/policy/managed-policy.json)（`managed-policy.json`），以及放在其 `managed-policy.d` 文件夹中的[钩子文件](/policy/managed-policy.d/hooks.json)、[策略地址文件](/policy/managed-policy.d/policy-address.json)、允许手机及其他电脑上工作的[远程访问列表文件](/policy/managed-policy.d/remote-access.json)、[MCP 服务器列表文件](/policy/managed-policy.d/mcp-servers.json)，以及[安装来源文件](/policy/managed-policy.d/install-sources.json)
 
 ## 策略存放的位置 {#where-the-policy-lives}
 
-Infinitary 会读取下面每个存有策略的位置，每次启动时读取一次，位置发生变化后 30 秒内再读取一次，无需重新启动。
-这个人主文件夹中的任何内容，以及 Infinitary 自己的数据，都不会被当作策略读取。
+HeyGM 会读取下面每个存有策略的位置，每次启动时读取一次，位置发生变化后 30 秒内再读取一次，无需重新启动。
+这个人主文件夹中的任何内容，以及 HeyGM 自己的数据，都不会被当作策略读取。
 
 | 电脑 | 位置 | 由谁写入 |
 | --- | --- | --- |
-| Mac | 一个配置描述文件，带有针对 `com.getinfinitary.infinitary` 的设置负载，macOS 会把它保存在 `/Library/Managed Preferences` 中 | 你的设备管理服务，或安装该描述文件的管理员 |
-| Windows | `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Infinitary` 和 `HKEY_CURRENT_USER\SOFTWARE\Policies\Infinitary` | 组策略，或任何能导入管理模板或设置注册表值的管理工具 |
-| Mac | `/Library/Application Support/Infinitary` 中的 `managed-policy.json` | 管理员 |
-| Windows | `C:\ProgramData\Infinitary` 中的 `managed-policy.json` | 管理员 |
-| Linux | `/etc/infinitary` 中的 `managed-policy.json` | 管理员 |
+| Mac | 一个配置描述文件，带有针对 `com.heygm.heygm` 的设置负载，macOS 会把它保存在 `/Library/Managed Preferences` 中 | 你的设备管理服务，或安装该描述文件的管理员 |
+| Windows | `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\HeyGM` 和 `HKEY_CURRENT_USER\SOFTWARE\Policies\HeyGM` | 组策略，或任何能导入管理模板或设置注册表值的管理工具 |
+| Mac | `/Library/Application Support/HeyGM` 中的 `managed-policy.json` | 管理员 |
+| Windows | `C:\ProgramData\HeyGM` 中的 `managed-policy.json` | 管理员 |
+| Linux | `/etc/heygm` 中的 `managed-policy.json` | 管理员 |
 
 除了 `managed-policy.json`，`managed-policy.d` 文件夹中的每个 `.json` 文件也会被读取，所以你可以分几部分添加策略。
 
 ### 在 Mac 上 {#on-a-mac}
 
-把 `infinitary.mobileconfig` 作为自定义描述文件上传到你的设备管理服务，并把它分配给你管理的 Mac。
-描述文件的设置负载类型为 `com.getinfinitary.infinitary`，其中的键就是上面那些：每个开关是 `<true/>` 或 `<false/>`，`allowedApprovalModes` 是一个 `<array>`，其中每个模式是一个 `<string>`，`autoReview` 是一个 `<dict>`，它的键是列表名称，每个键的值是一个 `<array>`，其中每条规则是一个 `<string>`，`hooks` 是一个 `<dict>`，它的键是事件，每个键的值是一个 `<array>`，其中每个组是一个 `<dict>`。
+把 `heygm.mobileconfig` 作为自定义描述文件上传到你的设备管理服务，并把它分配给你管理的 Mac。
+描述文件的设置负载类型为 `com.heygm.heygm`，其中的键就是上面那些：每个开关是 `<true/>` 或 `<false/>`，`allowedApprovalModes` 是一个 `<array>`，其中每个模式是一个 `<string>`，`autoReview` 是一个 `<dict>`，它的键是列表名称，每个键的值是一个 `<array>`，其中每条规则是一个 `<string>`，`hooks` 是一个 `<dict>`，它的键是事件，每个键的值是一个 `<array>`，其中每个组是一个 `<dict>`。
 要在一台 Mac 上试用，请打开该文件，然后在“系统设置”→“**通用**”→“**设备管理**”中用管理员密码批准它。
 为某个账户安装的描述文件只对该账户生效。
 
 ### 在 Windows 上 {#on-windows}
 
-把 `Infinitary.admx` 复制到 `C:\Windows\PolicyDefinitions`，把 `Infinitary.adml` 复制到 `C:\Windows\PolicyDefinitions\en-US`，或者复制到你所在域的中央存储。
-这些策略随后会出现在“**管理模板**”→“**Infinitary**”下，“计算机配置”和“用户配置”中都有。
+把 `HeyGM.admx` 复制到 `C:\Windows\PolicyDefinitions`，把 `HeyGM.adml` 复制到 `C:\Windows\PolicyDefinitions\en-US`，或者复制到你所在域的中央存储。
+这些策略随后会出现在“**管理模板**”→“**HeyGM**”下，“计算机配置”和“用户配置”中都有。
 “**已启用**”会写入值 `1`，关闭对应的部分；“**已禁用**”会写入 `0`，不关闭任何内容。
 “**Limit the crew's approval modes**”每行填写一个允许的模式，“**Automatic review rules**”每行填写各列表的一条规则，“**Run your organization's hooks**”按其说明把钩子写成一行 JSON 文本。
 如果不用这些模板，也可以在任一策略注册表项下，自己把每个开关设为值为 `1` 的 `REG_DWORD`，把 `allowedApprovalModes` 设为由模式组成的 `REG_MULTI_SZ`，把 `autoReview` 设为一个子项，其中每个列表各有一个以列表命名、由规则组成的 `REG_MULTI_SZ`，并把 `hooks` 设为包含钩子 JSON 文本的 `REG_SZ`。
@@ -371,13 +371,13 @@ Infinitary 会读取下面每个存有策略的位置，每次启动时读取一
 把 `managed-policy.json` 放到对应电脑系统的文件夹中，例如在 Linux 上：
 
 ```sh
-sudo mkdir -p /etc/infinitary
-sudo install -m 644 managed-policy.json /etc/infinitary/managed-policy.json
+sudo mkdir -p /etc/heygm
+sudo install -m 644 managed-policy.json /etc/heygm/managed-policy.json
 ```
 
 这个文件是一个由上述键组成的 JSON 对象：每个开关的值为 `true` 或 `false`，`allowedApprovalModes` 是由模式组成的数组，`autoReview` 是由四个列表组成的对象，每个列表都是由规则组成的数组，`hooks` 是由事件组成的对象，写法与 Claude Code 的设置相同。
 请让这个文件夹及其中的文件只有管理员可以写入，因为任何能删除策略文件的人都能解除它。
-在 Windows 上，请自己创建 `C:\ProgramData\Infinitary`，并只给标准用户读取权限，否则任何账户都可能创建这个文件夹，并拥有其中的内容。
+在 Windows 上，请自己创建 `C:\ProgramData\HeyGM`，并只给标准用户读取权限，否则任何账户都可能创建这个文件夹，并拥有其中的内容。
 
 ## 最严格的值生效 {#the-strictest-value-wins}
 
@@ -386,7 +386,7 @@ sudo install -m 644 managed-policy.json /etc/infinitary/managed-policy.json
 对于 `allowedApprovalModes`，只有每个设置了这个键的位置都列出的模式才保持允许；`autoReview` 则会合并所有位置的规则，`hooks` 会合并所有位置的钩子。
 
 在 Mac 上，整台电脑的描述文件和某个账户的描述文件都设置的键是唯一的例外。
-macOS 只为该账户保留电脑的值，即使它更宽松，也不合并任何列表，所以 Infinitary 永远看不到账户的值。
+macOS 只为该账户保留电脑的值，即使它更宽松，也不合并任何列表，所以 HeyGM 永远看不到账户的值。
 请把更严格的值放进电脑的描述文件；只有账户的描述文件设置的键，仍然对该账户生效。
 
 一个存有策略却无法完整读取的位置，例如不是有效 JSON 的文件，或类型不对的值，会被视为关闭了每个部分，并且只允许“**先询问**”。
@@ -432,7 +432,7 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
 
 ### 每台电脑如何读取 {#how-each-computer-reads-it}
 
-每台电脑在 Infinitary 启动时读取这个地址，之后每隔 `policyRefreshMinutes` 读取一次，请求中不含任何能指明这台电脑或这个人的信息。
+每台电脑在 HeyGM 启动时读取这个地址，之后每隔 `policyRefreshMinutes` 读取一次，请求中不含任何能指明这台电脑或这个人的信息。
 它直接连接，不经过代理，也不跟随重定向。
 只有当某个固定的密钥验证了副本的签名、其序列号不低于上次应用的序列号且尚未过期时，它才会应用这个副本；它会保留最后一个有效副本，在地址无法访问时继续生效，直到其 `expires`。
 在第一个有效副本到来之前，以及应答签名不对、较旧或已过期时，这个地址都被视为无法读取，也就是关闭了每个部分。
@@ -447,8 +447,8 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
 无法读取的位置所在的行还会说明原因，例如 10 秒内没有回应，或某个键的值类型不对，以及从何时开始。
 已读取过一次的描述文件或注册表项若在 10 秒内没有回应，它上次读取的内容最多还会适用 60 秒，并有一行说明从何时起没有回应、该内容适用到何时；之后它算作无法读取的位置。
 
-<img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="设置的“通用”，“由你的组织设置”位于“重置 Infinitary”和“共享”之间：“任务浏览器”和“来自其他设备的连接”都显示“关闭”，来自配置描述文件。" width="984" height="492" />
-<img class="picture-light" src="/pictures/organization-policy-light.webp" alt="设置的“通用”，“由你的组织设置”位于“重置 Infinitary”和“共享”之间：“任务浏览器”和“来自其他设备的连接”都显示“关闭”，来自配置描述文件。" width="984" height="492" />
+<img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="设置的“通用”，“由你的组织设置”位于“重置 HeyGM”和“共享”之间：“任务浏览器”和“来自其他设备的连接”都显示“关闭”，来自配置描述文件。" width="984" height="492" />
+<img class="picture-light" src="/pictures/organization-policy-light.webp" alt="设置的“通用”，“由你的组织设置”位于“重置 HeyGM”和“共享”之间：“任务浏览器”和“来自其他设备的连接”都显示“关闭”，来自配置描述文件。" width="984" height="492" />
 
 - 船员的浏览器关闭后，任务没有“**浏览器**”标签页，请求浏览器的船员会被告知你的组织已关闭它。
   之前保留的网站登录仍会列在设置中，并且仍提供“**移除**”。
@@ -482,13 +482,13 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
 - iPhone 和 iPad 应用不读取自己的策略：它会把远程访问已关闭的电脑显示为无法联系，但不会提到策略。
 - 远程访问关闭后，这台电脑仍会连接你使用的 AI 提供商和项目托管处，也仍会检查更新。
 - 打开 `disableRepositorySkills` 后，项目的 `AGENTS.md` 或 `CLAUDE.md` 仍会完整地送到每个船员，船员的 shell 仍然可以读取项目中的任何文件，包括技能的文件。
-- `allowedMcpServers` 和 `deniedMcpTools` 只限制 MCP 连接：GitHub、GitLab、GitHub Enterprise、Bitbucket 和 Infinitary 命令都不是 MCP 连接，保持不变。
+- `allowedMcpServers` 和 `deniedMcpTools` 只限制 MCP 连接：GitHub、GitLab、GitHub Enterprise、Bitbucket 和 HeyGM 命令都不是 MCP 连接，保持不变。
 - 船员的 shell 可以运行其审批模式允许的任何程序，包括 MCP 客户端或服务器自己的程序，任何 MCP 键都看不到它；限制 shell 运行内容的是 `allowedApprovalModes`、`autoReview` 和 `hooks`。
 - 无论策略怎么写，Claude 船员都不会加载项目的 `.mcp.json`、这个人的 claude.ai 连接器，或其 Claude Code 插件的 MCP 服务器。
 
 ## 把用量、错误和审计日志发送到你的收集器 {#send-usage-errors-and-an-audit-log-to-your-collector}
 
-Infinitary 会向你的组织的 OpenTelemetry 收集器发送在许多电脑上运行它所需的信息：每个 AI 服务商的用量、错误、心跳，以及船员在这个人的项目之外所做操作的审计日志。
+HeyGM 会向你的组织的 OpenTelemetry 收集器发送在许多电脑上运行它所需的信息：每个 AI 服务商的用量、错误、心跳，以及船员在这个人的项目之外所做操作的审计日志。
 它没有为此单独设置的选项：它读取 Claude Code 托管设置中的报告设置，也就是管理员已经用来收集 Claude Code 自身报告的那个文件。
 它自己读取这个文件，所以即使一台电脑上没有人使用或登录 Claude Code，这台电脑也会报告。
 这个人自己的设置中的任何内容都不能覆盖它，这个人也无法在应用中移除它。
@@ -507,7 +507,7 @@ Infinitary 会向你的组织的 OpenTelemetry 收集器发送在许多电脑上
 | Windows | `C:\Program Files\ClaudeCode\managed-settings.json` |
 | Linux | `/etc/claude-code/managed-settings.json` |
 
-当你的设备管理服务通过 Claude Code 会读取的其他方式下发这些设置时，例如针对 `com.anthropic.claudecode` 的 Mac 配置描述文件或 Windows 注册表，Infinitary 也会读取同样的设置。
+当你的设备管理服务通过 Claude Code 会读取的其他方式下发这些设置时，例如针对 `com.anthropic.claudecode` 的 Mac 配置描述文件或 Windows 注册表，HeyGM 也会读取同样的设置。
 下载一个示例作为起点：
 
 - [适用于 Mac 或 Linux 的托管设置](/policy/claude-code/managed-settings.json)（`claude-code/managed-settings.json`）
@@ -540,24 +540,24 @@ Infinitary 会向你的组织的 OpenTelemetry 收集器发送在许多电脑上
 | `otelHeadersHelper` | 一个命令，输出你的收集器要求的请求头，例如令牌。 |
 
 Claude Code 自己的客户端会读取同一个文件并发送它自己的报告，所以每个服务商的工作都以相同的名称到达。
-使用 `policyHelper` 的托管设置文件不会让 Infinitary 发送任何内容，因为 Infinitary 永远无法知道这个辅助程序的决定。
+使用 `policyHelper` 的托管设置文件不会让 HeyGM 发送任何内容，因为 HeyGM 永远无法知道这个辅助程序的决定。
 
 ### 不要把收集器的令牌写进文件 {#keep-the-collectors-token-out-of-the-file}
 
 托管设置文件必须让使用这台电脑的每个账户都能读取，所以写在其中的令牌，例如写在 `OTEL_EXPORTER_OTLP_HEADERS` 中的令牌，每个本地账户都能读到。
 请改用 `otelHeadersHelper`：一个输出请求头 JSON 对象的命令，例如 `{"Authorization": "Bearer …"}`。
-Infinitary 会像 Claude Code 一样运行它：首次发送时运行一次，之后每 29 分钟再运行一次，所以它可以发放短期有效的令牌。
+HeyGM 会像 Claude Code 一样运行它：首次发送时运行一次，之后每 29 分钟再运行一次，所以它可以发放短期有效的令牌。
 请让这个命令从只有相应账户才能读取的位置获取令牌，例如你的设备管理服务或这台电脑自己的证书，而不是从每个账户都能读取的文件中获取。
 Claude Code 只在 `http/protobuf` 和 `http/json` 下使用这个命令的请求头，所以如果你使用这个命令，请保留示例中的协议。
 
 ### 会收到什么 {#what-arrives}
 
-每条记录都带有 `infinitary.computer`（大副所在的电脑为 `home`，运行其任务的电脑为 `work`）、作为 `host.name` 的电脑名称、作为 `user.name` 的 Infinitary 运行所用的账户，以及在有的情况下作为 `user.email` 的这个人的 Claude Code 登录邮箱。
+每条记录都带有 `heygm.computer`（大副所在的电脑为 `home`，运行其任务的电脑为 `work`）、作为 `host.name` 的电脑名称、作为 `user.name` 的 HeyGM 运行所用的账户，以及在有的情况下作为 `user.email` 的这个人的 Claude Code 登录邮箱。
 
 - **用量**：指标 `claude_code.cost.usage` 和 `claude_code.token.usage`，以及每次 AI 调用的一条 `claude_code.api_request` 日志记录，每条都带有其 `provider`，与 Claude Code 为自己命名的方式相同。
-- **错误**：大副或船员每个失败的步骤、每个以失败结束的任务，以及 Infinitary 自身进程的每次崩溃，都会产生一条 `infinitary.error` 日志记录，带有 `error.source`、`error.kind`、角色、服务商和模型。
+- **错误**：大副或船员每个失败的步骤、每个以失败结束的任务，以及 HeyGM 自身进程的每次崩溃，都会产生一条 `heygm.error` 日志记录，带有 `error.source`、`error.kind`、角色、服务商和模型。
   开启 `OTEL_LOG_TOOL_DETAILS` 后，它会加入错误的 `message`，其中的密钥会被隐藏，并截断到 1,000 个字符。
-- **心跳**：每 5 分钟一次的指标 `infinitary.heartbeat`，以及 `infinitary.report.waiting`（见下文“发现停止报告的电脑”）。
+- **心跳**：每 5 分钟一次的指标 `heygm.heartbeat`，以及 `heygm.report.waiting`（见下文“发现停止报告的电脑”）。
 - **审计事件**：下面列出的日志记录。
 
 ### 审计事件 {#the-audit-events}
@@ -567,30 +567,30 @@ Claude Code 只在 `http/protobuf` 和 `http/json` 下使用这个命令的请�
 
 | 字段 | 内容 |
 | --- | --- |
-| `infinitary.audit.id` | 每个事件一个 ID，在它到达的每个收集器上都相同，因此可以丢弃重复项。 |
-| `infinitary.task.id`、`infinitary.task.key` | 它所属的任务。 |
-| `infinitary.role` | `firstmate` 或 `crewmate`。 |
-| `infinitary.harness` | `pi`、`claude` 或 `antigravity`。 |
+| `heygm.audit.id` | 每个事件一个 ID，在它到达的每个收集器上都相同，因此可以丢弃重复项。 |
+| `heygm.task.id`、`heygm.task.key` | 它所属的任务。 |
+| `heygm.role` | `firstmate` 或 `crewmate`。 |
+| `heygm.harness` | `pi`、`claude` 或 `antigravity`。 |
 
 各事件及其自身的字段，以及 `OTEL_LOG_TOOL_DETAILS` 为每个事件加入的内容：
 
-- `infinitary.browser.page`：船员的浏览器打开或被拒绝打开的每个网页。
+- `heygm.browser.page`：船员的浏览器打开或被拒绝打开的每个网页。
   它带有作为 `url.domain` 的网站、`browser.outcome`（`opened` 或 `refused`），被拒绝时还有作为 `browser.refusal` 的原因。
   这个开关会加入作为 `url.full` 的完整地址。
-- `infinitary.browser.download`：每次下载，在开始和结束时各一条（`download.phase`）。
+- `heygm.browser.download`：每次下载，在开始和结束时各一条（`download.phase`）。
   它带有 `url.domain`、`file.size`、`download.outcome`（`completed`、`cancelled`、`interrupted` 或 `not-saved`），已完成的下载在结束时还有作为 `file.hash.sha256` 的文件 SHA-256。
   这个开关会加入 `url.full`，以及作为 `file.name` 的文件名。
-- `infinitary.integration.call`：每次集成调用。
+- `heygm.integration.call`：每次集成调用。
   它带有 `integration.kind`、`integration.connection`、`integration.action`、`integration.effect`（`reads`、`changes` 或 `sends`）、`integration.caller`、作为 `integration.approval` 的允许它运行的那次同意，以及 `integration.outcome`（`ran`、`refused`、`unknown` 或 `asked`）。
   这个开关会加入作为 `integration.input` 的调用输入，截断到 2,000 个字符。
 - `tool_name` 为 `Bash` 的 `claude_code.tool_result`：大副或船员要求运行的每个 shell 命令，与 Claude Code 发送它自己的命令时相同。
-  它带有 `tool_use_id`、`success`、`duration_ms`、以 `bash_command` 记录程序名称的 `tool_parameters`，以及在已知时作为 `infinitary.shell.exit_code` 的退出码。
-  这个开关会把完整命令及其说明作为 `full_command` 和 `description` 加入 `tool_parameters`，`tool_input` 中也是如此，并加入作为 `infinitary.shell.folder` 的相对于项目的文件夹；命令截断到 2,000 个字符。
-- `infinitary.shell.job_end`：在后台持续运行的命令退出时。
-  它带有 `tool_use_id`、`infinitary.shell.job_id`、`infinitary.shell.exit_code`、`success` 和 `duration_ms`。
+  它带有 `tool_use_id`、`success`、`duration_ms`、以 `bash_command` 记录程序名称的 `tool_parameters`，以及在已知时作为 `heygm.shell.exit_code` 的退出码。
+  这个开关会把完整命令及其说明作为 `full_command` 和 `description` 加入 `tool_parameters`，`tool_input` 中也是如此，并加入作为 `heygm.shell.folder` 的相对于项目的文件夹；命令截断到 2,000 个字符。
+- `heygm.shell.job_end`：在后台持续运行的命令退出时。
+  它带有 `tool_use_id`、`heygm.shell.job_id`、`heygm.shell.exit_code`、`success` 和 `duration_ms`。
 
-Infinitary 识别出的密钥、令牌和密码会在任何截断之前被隐藏，地址中的用户名和密码会被删除。
-在 Claude 上进行的对话不会发送 Infinitary 的 `claude_code.tool_result`：Claude Code 自己的客户端会根据同一个 `OTEL_LOG_TOOL_DETAILS`，为它的每个命令发送一条。
+HeyGM 识别出的密钥、令牌和密码会在任何截断之前被隐藏，地址中的用户名和密码会被删除。
+在 Claude 上进行的对话不会发送 HeyGM 的 `claude_code.tool_result`：Claude Code 自己的客户端会根据同一个 `OTEL_LOG_TOOL_DETAILS`，为它的每个命令发送一条。
 
 ### 把审计事件转发到你的 SIEM {#forward-audit-events-to-your-siem}
 
@@ -604,11 +604,11 @@ processors:
     logs:
       log_record:
         - >-
-          not (body == "infinitary.browser.page"
-          or body == "infinitary.browser.download"
-          or body == "infinitary.integration.call"
+          not (body == "heygm.browser.page"
+          or body == "heygm.browser.download"
+          or body == "heygm.integration.call"
           or body == "claude_code.tool_result"
-          or body == "infinitary.shell.job_end")
+          or body == "heygm.shell.job_end")
 
 service:
   pipelines:
@@ -624,11 +624,11 @@ service:
 
 ### 发现停止报告的电脑 {#notice-a-computer-that-stops-reporting}
 
-每台电脑在 Infinitary 启动时以及之后每 5 分钟发送一次 `infinitary.heartbeat`，带有 `host.name`、`user.name`、作为 `infinitary.version` 的版本、作为 `infinitary.policy.digest` 的所读策略的摘要，以及作为 `infinitary.policy.on` 的策略关闭的部分。
+每台电脑在 HeyGM 启动时以及之后每 5 分钟发送一次 `heygm.heartbeat`，带有 `host.name`、`user.name`、作为 `heygm.version` 的版本、作为 `heygm.policy.digest` 的所读策略的摘要，以及作为 `heygm.policy.on` 的策略关闭的部分。
 如果一台电脑的心跳中断的时间超过你预期它处于睡眠或关机状态的时长，请发出警报；如果一个摘要与同组其他电脑的不同，也请发出警报，这说明有人更改或删除了策略。
 
-当无法访问你的收集器时，Infinitary 会把要发送的内容保留在这台电脑上，最多 7 天或 100 MB，等收集器应答后再发送，然后发送一条 `error.kind` 为 `report_dropped` 的 `infinitary.error`，统计它不得不丢弃的内容。
-`infinitary.report.waiting` 统计正在等待的批次，所以一段空白之后紧跟着一阵集中发送，意味着发生了中断，而不是某台电脑不再报告。
+当无法访问你的收集器时，HeyGM 会把要发送的内容保留在这台电脑上，最多 7 天或 100 MB，等收集器应答后再发送，然后发送一条 `error.kind` 为 `report_dropped` 的 `heygm.error`，统计它不得不丢弃的内容。
+`heygm.report.waiting` 统计正在等待的批次，所以一段空白之后紧跟着一阵集中发送，意味着发生了中断，而不是某台电脑不再报告。
 发送失败持续一分钟后，设置 → “**用量**”会告诉这个人，报告没有送达你的收集器。
 
 ### 审计日志不涵盖的内容 {#what-the-audit-log-leaves-out}
@@ -642,10 +642,10 @@ service:
 - 任务结束时被停止的后台命令的退出。
 - 机密的使用和合并：“机密”会保留自己的使用历史。
 
-## Infinitary 就是它自己的运行环境 {#infinitary-is-its-own-harness}
+## HeyGM 就是它自己的运行环境 {#heygm-is-its-own-harness}
 
-Infinitary 是它的大副和船员运行所在的运行环境。
-它通过其他程序运行模型——Infinitary 内置的 Pi，以及这个人安装的 Claude Code 和 Antigravity 程序——但不会把船员交给每个程序自己的策略去管。
+HeyGM 是它的大副和船员运行所在的运行环境。
+它通过其他程序运行模型——HeyGM 内置的 Pi，以及这个人安装的 Claude Code 和 Antigravity 程序——但不会把船员交给每个程序自己的策略去管。
 你在一个地方设置船员的规则，也就是本页的策略，无论任务在哪个模型或服务商上运行，都遵循同样的规则。
 
 ### 沿用 Claude Code 或 Codex 的策略 {#carry-over-a-claude-code-or-codex-policy}
@@ -653,74 +653,74 @@ Infinitary 是它的大副和船员运行所在的运行环境。
 下面每个控制项都对应它旁边的 Claude Code 或 Codex 设置，所以现有的策略可以在这里重新写一遍。
 
 - **在哪里设置规则**
-  - Infinitary：本页的策略，形式可以是 Mac 配置描述文件、Windows 组策略、策略文件或策略地址。
+  - HeyGM：本页的策略，形式可以是 Mac 配置描述文件、Windows 组策略、策略文件或策略地址。
   - Claude Code：托管设置，形式可以是 `managed-settings.json`、设备管理描述文件、Windows 注册表或服务器托管设置。
   - Codex：`requirements.toml` 和托管配置。
 - **各个位置如何组合**
-  - Infinitary：所有位置中最严格的值生效，无法读取的位置算作最严格。
+  - HeyGM：所有位置中最严格的值生效，无法读取的位置算作最严格。
   - Claude Code：托管层级高于其他所有设置层级。
   - Codex：要求会限制配置可以选择的内容。
 - **允许哪些审批模式**
-  - Infinitary：`allowedApprovalModes`。
+  - HeyGM：`allowedApprovalModes`。
   - Claude Code：`permissions.disableBypassPermissionsMode` 和 `permissions.disableAutoMode`。
   - Codex：`allowed_approval_policies` 和 `allowed_approvals_reviewers`。
 - **船员何时询问人**
-  - Infinitary：“**船员操作**”，即“**完全访问**”“**自动审查**”和“**先询问**”之一；任何敏感或有费用的事都会发一张卡片；每次合并都要由人点击。
+  - HeyGM：“**船员操作**”，即“**完全访问**”“**自动审查**”和“**先询问**”之一；任何敏感或有费用的事都会发一张卡片；每次合并都要由人点击。
   - Claude Code：权限模式（`defaultMode`）和 `ask` 规则。
   - Codex：`approval_policy`。
 - **自动审查者的规则**
-  - Infinitary：`autoReview`。
+  - HeyGM：`autoReview`。
   - Claude Code：`autoMode`，使用同样的四个列表。
   - Codex：Auto-review 的 `guardian_policy_config`。
 - **船员执行的每项操作**
-  - Infinitary：在每个模型上，每项操作前都有一次检查，船员自己副本中的读取和编辑会运行，其余由审批模式决定。
+  - HeyGM：在每个模型上，每项操作前都有一次检查，船员自己副本中的读取和编辑会运行，其余由审批模式决定。
   - Claude Code：`PreToolUse` 钩子和权限规则（`permissions.allow`、`ask` 和 `deny`）。
   - Codex：审批策略和沙盒。
 - **检查每项操作的钩子**
-  - Infinitary：Claude Code 格式的 `hooks`，以及 `allowManagedHooksOnly`，适用于每个模型。
+  - HeyGM：Claude Code 格式的 `hooks`，以及 `allowManagedHooksOnly`，适用于每个模型。
   - Claude Code：托管设置中的 `hooks` 和 `allowManagedHooksOnly`。
   - Codex：没有对应的设置。
 - **船员可以触及什么**
-  - Infinitary：每个船员都在自己的项目副本中工作，Infinitary 没有自己的沙盒。
+  - HeyGM：每个船员都在自己的项目副本中工作，HeyGM 没有自己的沙盒。
   - Claude Code：`sandbox` 和权限规则。
   - Codex：`allowed_permission_profiles` 或 `allowed_sandbox_modes`。
 - **可以连接哪些外部工具**
-  - Infinitary：集成，每项操作可以始终允许、在一个任务中允许、允许一次，或每次都询问。
+  - HeyGM：集成，每项操作可以始终允许、在一个任务中允许、允许一次，或每次都询问。
   - Claude Code：`allowedMcpServers` 和 `deniedMcpServers`。
   - Codex：`mcp_servers`。
 - **船员的浏览器和来自其他设备的连接**
-  - Infinitary：`disableBrowser` 和 `disableRemoteAccess`。
+  - HeyGM：`disableBrowser` 和 `disableRemoteAccess`。
   - Claude Code 和 Codex：没有对应的设置。
 - **运行哪个模型**
-  - Infinitary：这个人连接的账户，以及 Infinitary 在其中挑选的模型。
+  - HeyGM：这个人连接的账户，以及 HeyGM 在其中挑选的模型。
   - Claude Code：`model` 和 `availableModels`。
   - Codex：`model`。
 - **给你公司的用量记录**
-  - Infinitary：托管设置中的 Claude Code 报告设置会继续报告，`disableUsageConnection` 会关闭这个人自己的报告。
+  - HeyGM：托管设置中的 Claude Code 报告设置会继续报告，`disableUsageConnection` 会关闭这个人自己的报告。
   - Claude Code：`env` 报告键和 `otelHeadersHelper`。
   - Codex：`otel`。
 
-Codex 的要求不会被读取：Codex 模型通过 Pi 在 Infinitary 中运行，在那里本页的策略是唯一的策略。
+Codex 的要求不会被读取：Codex 模型通过 Pi 在 HeyGM 中运行，在那里本页的策略是唯一的策略。
 请在这里重新写出现有的 Codex 策略；在你这样做之前，Codex 模型只遵循本页的策略。
 
 ### Claude Code 和 Antigravity 仍会执行的规则 {#what-claude-code-and-antigravity-still-enforce}
 
-Infinitary 用来运行模型的程序中，有两个是完整的程序，带有自己的公司策略，无论 Infinitary 提出什么要求，它们都会在每个会话中执行这些策略。
+HeyGM 用来运行模型的程序中，有两个是完整的程序，带有自己的公司策略，无论 HeyGM 提出什么要求，它们都会在每个会话中执行这些策略。
 在这两个程序上运行的模型要遵循两份策略，即本页的策略和它所在程序的策略；通过 Pi 运行的模型只遵循本页的策略。
 
 - **Claude Code** 在每个会话中都会读取它的托管设置：它的 `deny` 和 `ask` 规则、钩子、沙盒、MCP 服务器列表、自动模式的 `autoMode` 规则，以及它接受的权限模式。
-  Infinitary 只会向它请求这些设置允许的模式：允许时使用权限绕过，否则使用自动模式，再否则使用先询问模式；在先询问模式下，除了在船员自己副本中的读取或编辑，每项操作都要等这个人在卡片上同意。
+  HeyGM 只会向它请求这些设置允许的模式：允许时使用权限绕过，否则使用自动模式，再否则使用先询问模式；在先询问模式下，除了在船员自己副本中的读取或编辑，每项操作都要等这个人在卡片上同意。
   服务器托管设置可能在 Claude Code 启动后才送达：当它们关闭权限绕过时，船员的 Claude Code 会切换到它们允许的模式，船员继续工作。
   Claude Code 留给人决定的操作，只有在这个人在卡片上同意后才会运行。
-  当你的 Claude Code 策略强制使用自动模式时，由 Claude 自己的审查者决定每项操作，你的 `autoReview` 规则会作为它的 `autoMode` 设置传给它，Infinitary 的审查者不会再被询问，所以两次审查永远不会叠加。
+  当你的 Claude Code 策略强制使用自动模式时，由 Claude 自己的审查者决定每项操作，你的 `autoReview` 规则会作为它的 `autoMode` 设置传给它，HeyGM 的审查者不会再被询问，所以两次审查永远不会叠加。
   设置 → “**通用**”会指出关闭了权限绕过的 Claude Code 策略，并说明 Claude 船员以哪种模式工作。
-  当它的沙盒不让任何命令出去时（`allowUnsandboxedCommands` 为 `false`），船员的命令无法到达 Infinitary，所以 Claude 船员改用 Infinitary 的工具 `mcp__infinitary__app_command` 运行 Infinitary 自己的命令，其他命令仍留在沙盒中。
-  Infinitary 会像对每位船员一样，在沙盒之外的自身进程中执行这些命令，因此沙盒的网络和文件规则不约束它们：船员的浏览器在[它自己的限制](#limit-what-the-crews-browser-opens)内打开页面，集成会到达各自的服务，Infinitary 也会读取命令指定的文件，例如卡片的正文。
-  在那里，Infinitary 会拒绝每一条会让它在沙盒之外启动程序的命令。
-  钩子会以这个工具的名称看到这些调用；由于 Claude 的审查者把 Infinitary 自己的工具留给 Infinitary，Infinitary 会像检查其他任何模型上的操作一样检查每一次调用。
-  当你的策略还只接受它自己的权限规则时（`allowManagedPermissionRulesOnly`），这些调用也由 Claude 的审查者决定，Infinitary 的审查者不会被询问。
+  当它的沙盒不让任何命令出去时（`allowUnsandboxedCommands` 为 `false`），船员的命令无法到达 HeyGM，所以 Claude 船员改用 HeyGM 的工具 `mcp__heygm__app_command` 运行 HeyGM 自己的命令，其他命令仍留在沙盒中。
+  HeyGM 会像对每位船员一样，在沙盒之外的自身进程中执行这些命令，因此沙盒的网络和文件规则不约束它们：船员的浏览器在[它自己的限制](#limit-what-the-crews-browser-opens)内打开页面，集成会到达各自的服务，HeyGM 也会读取命令指定的文件，例如卡片的正文。
+  在那里，HeyGM 会拒绝每一条会让它在沙盒之外启动程序的命令。
+  钩子会以这个工具的名称看到这些调用；由于 Claude 的审查者把 HeyGM 自己的工具留给 HeyGM，HeyGM 会像检查其他任何模型上的操作一样检查每一次调用。
+  当你的策略还只接受它自己的权限规则时（`allowManagedPermissionRulesOnly`），这些调用也由 Claude 的审查者决定，HeyGM 的审查者不会被询问。
 - **Antigravity** 在这个人的 Google 账户和 Google 的条款下运行它自己的智能体循环。
-  它在每项操作前都会询问 Infinitary，Infinitary 用与其他所有模型相同的检查来答复每一项，在“**自动审查**”下使用自己的审查者。
+  它在每项操作前都会询问 HeyGM，HeyGM 用与其他所有模型相同的检查来答复每一项，在“**自动审查**”下使用自己的审查者。
   Antigravity 自己拒绝的操作仍会被拒绝。
 
-Infinitary 永远不会放宽任一程序的策略：它不会传递任何削弱策略的设置，也绝不会换一种方式运行被拒绝的操作。
+HeyGM 永远不会放宽任一程序的策略：它不会传递任何削弱策略的设置，也绝不会换一种方式运行被拒绝的操作。

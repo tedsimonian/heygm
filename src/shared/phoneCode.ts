@@ -4,7 +4,7 @@ import qrcode from "qrcode-generator";
  * A phone's code for a one-use link (docs/ios.md, "Joining and trust"): the
  * QR code the phone scans, made here and never fetched or saved. Settings ->
  * Devices draws it (`PhoneCode`, src/renderer/src/settings/PhoneCode.tsx) and
- * `infinitary link --phone` prints it (src/main/linkCommand.ts), from the
+ * `heygm link --phone` prints it (src/main/linkCommand.ts), from the
  * same modules: rows of the code, `true` where a module is dark, without the
  * quiet zone each drawing adds around it.
  */

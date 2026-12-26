@@ -111,7 +111,7 @@ describe("the Briefing of an upgrade", () => {
     expect(all(body, "p").slice(-3)).toEqual([
       "Notes carried in this version · available offline",
       "You can read this again from What’s New in the Help menu.",
-      "Infinitary is on X: follow @getinfinitary for news between releases.",
+      "HeyGM is on X: follow @heygm for news between releases.",
     ]);
   });
 
@@ -315,9 +315,9 @@ describe("the star ask", () => {
     const panel =
       /<div class="inf-panel" data-star-ask=""[^>]*>.*?<\/a><\/div>/.exec(body)?.[0] ?? "";
     expect(text(panel)).toBe(
-      "Open sourceInfinitary is open source. If you find it useful, a star on GitHub helps more people discover it.Star on GitHub",
+      "Open sourceHeyGM is open source. If you find it useful, a star on GitHub helps more people discover it.Star on GitHub",
     );
-    expect(panel).toContain('<a href="https://github.com/infinitary-labs/infinitary-apps"');
+    expect(panel).toContain('<a href="https://github.com/tedsimonian/heygm"');
     const at = body.indexOf(panel);
     expect(at).toBeGreaterThan(body.indexOf("</section>"));
     expect(at).toBeLessThan(body.indexOf("<details><summary>All "));
@@ -338,11 +338,11 @@ describe("the line about the account on X", () => {
       /<p>(<span data-inf-said[^>]*>[^<]*<\/span>)<a href="([^"]*)">([^<]*)<\/a>(<span data-inf-said[^>]*>[^<]*<\/span>)<\/p>$/.exec(
         body,
       );
-    expect(line?.[2]).toBe("https://x.com/getinfinitary");
-    expect(line?.[3]).toBe("@getinfinitary");
+    expect(line?.[2]).toBe("https://heygm.invalid/news");
+    expect(line?.[3]).toBe("@heygm");
     const german = inLanguage("de", () => wordSaidMarks(line?.[0] ?? ""));
     expect(text(german)).toBe(
-      "Infinitary ist auf X: Folge @getinfinitary für Neuigkeiten zwischen den Releases.",
+      "HeyGM ist auf X: Folge @heygm für Neuigkeiten zwischen den Releases.",
     );
   });
 
@@ -350,7 +350,7 @@ describe("the line about the account on X", () => {
     const nothingNew = note("0.1.25", "0.1.27", {
       delivered: new Set(["change-b", "change-c", "change-d"]),
     });
-    expect(nothingNew.body).not.toContain("x.com/getinfinitary");
-    expect(note("0.1.25", "0.1.27", { catalog: null }).body).not.toContain("x.com/getinfinitary");
+    expect(nothingNew.body).not.toContain("x.com/heygm");
+    expect(note("0.1.25", "0.1.27", { catalog: null }).body).not.toContain("x.com/heygm");
   });
 });

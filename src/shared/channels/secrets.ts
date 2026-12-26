@@ -83,7 +83,7 @@ export const secretsChannels = {
   },
   // Bring into Secrets on a bring card (docs/secrets.md, "Bringing secrets from
   // another tool"): the window that shows it sends the card's one-time pass and
-  // the ids of the ticked rows, never a value. Infinitary runs or reads the
+  // the ids of the ticked rows, never a value. HeyGM runs or reads the
   // source itself, inside the core, and keeps only the ticked rows.
   "inf:secrets:bring": {
     effect: "change",

@@ -400,7 +400,7 @@ export function setup(
     platform?: string;
   } = {},
 ) {
-  const paths = appPathsFor(scratchDir("infinitary-agent-"));
+  const paths = appPathsFor(scratchDir("heygm-agent-"));
   const db: HarnessDatabase = options.db ?? openInMemoryDatabase();
   const settings = new SettingsStore(db);
   const repos = new RepoRegistry(db, paths.fleetDir);
@@ -798,7 +798,7 @@ export function crewCard(id: string, taskId: string, title: string, body: string
 
 /** d:d-9yi5fx, the rule the captain had to type three times (INF-626, INF-638). */
 export const FIX_MERGE_RULE =
-  "In Infinitary, a fix for a broken main or a failed alpha merges on its own once all checks pass: set that task's autonomy on and cite this direction.";
+  "In HeyGM, a fix for a broken main or a failed alpha merges on its own once all checks pass: set that task's autonomy on and cite this direction.";
 
 /**
  * The core's catalog path for the `direction` line, as the dispatcher runs

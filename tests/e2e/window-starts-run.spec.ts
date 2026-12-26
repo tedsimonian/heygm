@@ -89,7 +89,7 @@ test.afterEach(() => {
 });
 
 function seededDataDir(port: number): string {
-  const userDataDir = scratchDir("infinitary-window-starts-run-");
+  const userDataDir = scratchDir("heygm-window-starts-run-");
   seedMockModelCatalog(userDataDir, mockModelsJson(port));
   const db = openDatabase(userDataDir);
   try {
@@ -98,7 +98,7 @@ function seededDataDir(port: number): string {
       author: "host",
       priority: HOST_CARD_PRIORITY,
       title: CARD_TITLE,
-      meta: "Infinitary",
+      meta: "HeyGM",
       body: "<p>Shown by the first mate the window started in a program of its own.</p>",
       actions: [],
       status: "ready",
@@ -153,7 +153,7 @@ async function openGeneral(opened: LaunchedApp): Promise<void> {
 const noticeOver = (page: Page) => page.locator("[data-command-stopped]");
 
 /**
- * Promised result: opening Infinitary with no command running starts
+ * Promised result: opening HeyGM with no command running starts
  * `<app> run` through this account's service manager and opens beside it,
  * showing that first mate's card. Settings → General offers Stop and moves
  * Start at login to the command. Quit closes only the window: the command
@@ -169,15 +169,15 @@ test("the window starts the command in the background, quits alone, and stops it
   const provider = await startMockProvider();
   try {
     const userDataDir = seededDataDir(provider.port);
-    const homeDir = scratchDir("infinitary-window-starts-run-home-");
+    const homeDir = scratchDir("heygm-window-starts-run-home-");
     standIn = serviceManagerStandIn(homeDir);
-    const program = join(scratchDir("infinitary-window-starts-run-program-"), "Infinitary");
+    const program = join(scratchDir("heygm-window-starts-run-program-"), "HeyGM");
     writeFileSync(program, "this version\n");
     const env = {
       ...standIn.env,
-      INFINITARY_WINDOW_STARTS_RUN: "1",
-      INFINITARY_RUN_PROGRAM: program,
-      INFINITARY_RUN_PROGRAM_EVERY_MS: "200",
+      HEYGM_WINDOW_STARTS_RUN: "1",
+      HEYGM_RUN_PROGRAM: program,
+      HEYGM_RUN_PROGRAM_EVERY_MS: "200",
     };
     const open = () => launchApp({ userDataDir, homeDir, env });
 
@@ -199,7 +199,7 @@ test("the window starts the command in the background, quits alone, and stops it
       expect(standIn.runs(LABEL)).toHaveLength(1);
       first = commandPid(userDataDir);
       expect(standIn.runs(LABEL)).toEqual([first]);
-      expect(await page.evaluate(() => window.infinitary.devices.thisMac())).toEqual({
+      expect(await page.evaluate(() => window.heygm.devices.thisMac())).toEqual({
         role: "home",
         left: null,
         byCommand: true,
@@ -315,27 +315,24 @@ test("a window whose user systemd cannot be asked runs its own first mate in one
   const provider = await startMockProvider();
   try {
     const userDataDir = seededDataDir(provider.port);
-    const homeDir = scratchDir("infinitary-window-starts-run-home-");
+    const homeDir = scratchDir("heygm-window-starts-run-home-");
     standIn = serviceManagerStandIn(homeDir);
     standIn.noUserManager();
-    const relaunchNote = join(
-      scratchDir("infinitary-window-starts-run-relaunch-"),
-      "relaunch.json",
-    );
+    const relaunchNote = join(scratchDir("heygm-window-starts-run-relaunch-"), "relaunch.json");
     const opened = await launchApp({
       userDataDir,
       homeDir,
       env: {
         ...standIn.env,
-        INFINITARY_WINDOW_STARTS_RUN: "1",
-        INFINITARY_RELAUNCH_NOTE: relaunchNote,
+        HEYGM_WINDOW_STARTS_RUN: "1",
+        HEYGM_RELAUNCH_NOTE: relaunchNote,
       },
     });
     try {
       const { page } = opened;
       await showCard(page, CARD_TITLE);
       await expect(shownCard(page, CARD_TITLE)).toBeVisible();
-      const thisMac = await page.evaluate(() => window.infinitary.devices.thisMac());
+      const thisMac = await page.evaluate(() => window.heygm.devices.thisMac());
       expect(thisMac).not.toMatchObject({ byCommand: true });
     } finally {
       await opened.close();
@@ -368,11 +365,11 @@ test("Restart it ends a command that does not answer and the window joins the on
   const provider = await startMockProvider();
   try {
     const userDataDir = seededDataDir(provider.port);
-    const homeDir = scratchDir("infinitary-window-starts-run-home-");
+    const homeDir = scratchDir("heygm-window-starts-run-home-");
     standIn = serviceManagerStandIn(homeDir);
     const env = {
       ...standIn.env,
-      INFINITARY_WINDOW_STARTS_RUN: "1",
+      HEYGM_WINDOW_STARTS_RUN: "1",
     };
     const open = () => launchApp({ userDataDir, homeDir, env });
     // Only the window over the frozen command waits one second for an answer. The first launch
@@ -380,7 +377,7 @@ test("Restart it ends a command that does not answer and the window joins the on
     // a wait that short the window says that run is not answering, and once it welcomes the window
     // the window starts over, replacing the page the launch is still reading.
     const openOverFrozen = () =>
-      launchApp({ userDataDir, homeDir, env: { ...env, INFINITARY_RUN_ANSWER_WAIT_MS: "1000" } });
+      launchApp({ userDataDir, homeDir, env: { ...env, HEYGM_RUN_ANSWER_WAIT_MS: "1000" } });
 
     // Section: the window starts the command, then quits; the command is frozen.
     let opened = await open();
@@ -440,8 +437,8 @@ test("Restart it ends a command that does not answer and the window joins the on
 test("Start it here ends a command that does not answer and opens beside the one its job started again", async () => {
   test.setTimeout(420_000);
   const provider = await startMockProvider();
-  const hold = join(scratchDir("infinitary-window-starts-run-hold-"), "hold");
-  const relaunchNote = join(scratchDir("infinitary-window-starts-run-relaunch-"), "relaunch.json");
+  const hold = join(scratchDir("heygm-window-starts-run-hold-"), "hold");
+  const relaunchNote = join(scratchDir("heygm-window-starts-run-relaunch-"), "relaunch.json");
   let waiting: ReturnType<typeof spawn> | null = null;
   try {
     const userDataDir = seededDataDir(provider.port);
@@ -460,13 +457,13 @@ test("Start it here ends a command that does not answer and opens beside the one
       expect(rest.filter(folder)).toEqual([`--user-data-dir=${userDataDir}`]);
       return rest.filter((arg) => !folder(arg));
     };
-    const homeDir = scratchDir("infinitary-window-starts-run-home-");
+    const homeDir = scratchDir("heygm-window-starts-run-home-");
     standIn = serviceManagerStandIn(homeDir);
     const env = {
       ...standIn.env,
-      INFINITARY_WINDOW_STARTS_RUN: "1",
-      INFINITARY_RUN_NOTE_HOLD: hold,
-      INFINITARY_RELAUNCH_NOTE: relaunchNote,
+      HEYGM_WINDOW_STARTS_RUN: "1",
+      HEYGM_RUN_NOTE_HOLD: hold,
+      HEYGM_RELAUNCH_NOTE: relaunchNote,
     };
     const open = (args: string[] = []) => launchApp({ userDataDir, homeDir, env, args });
     // Only the window over the frozen command waits one second for an answer. Every other launch
@@ -474,7 +471,7 @@ test("Start it here ends a command that does not answer and opens beside the one
     // a wait that short the window says that run is not answering, and once it welcomes the window
     // the window starts over, replacing the page the launch is still reading.
     const openOverFrozen = () =>
-      launchApp({ userDataDir, homeDir, env: { ...env, INFINITARY_RUN_ANSWER_WAIT_MS: "1000" } });
+      launchApp({ userDataDir, homeDir, env: { ...env, HEYGM_RUN_ANSWER_WAIT_MS: "1000" } });
     const gone = join(standIn.dir, "state", `${LABEL}.gone`);
     const noted = () =>
       existsSync(join(userDataDir, RUN_MARKER)) ? commandPid(userDataDir) : null;
@@ -490,10 +487,10 @@ test("Start it here ends a command that does not answer and opens beside the one
         {
           env: {
             ...hermeticEnv({ userDataDir, homeDir, loopbackPort: String(await claimedPort()) }),
-            INFINITARY_CLAUDE_CLI: writeMockClaudeClient(defaultClaudeStubDir(userDataDir)),
+            HEYGM_CLAUDE_CLI: writeMockClaudeClient(defaultClaudeStubDir(userDataDir)),
             ...env,
           },
-          cwd: scratchDir("infinitary-window-starts-run-cwd-"),
+          cwd: scratchDir("heygm-window-starts-run-cwd-"),
         },
       );
       waiting = started;
@@ -567,10 +564,10 @@ test("Start it here ends a command that does not answer and opens beside the one
       const { page } = opened;
       await showCard(page, CARD_TITLE);
       await expect(noticeOver(page)).toHaveCount(0);
-      expect(await page.evaluate(() => window.infinitary.devices.thisMac())).toMatchObject({
+      expect(await page.evaluate(() => window.heygm.devices.thisMac())).toMatchObject({
         byCommand: true,
       });
-      expect(await page.evaluate(() => window.infinitary.devices.followAdded())).toMatchObject({
+      expect(await page.evaluate(() => window.heygm.devices.followAdded())).toMatchObject({
         followed: false,
         joins: true,
         outside: false,
@@ -606,7 +603,7 @@ test("Start it here ends a command that does not answer and opens beside the one
       const { page } = opened;
       await showCard(page, CARD_TITLE);
       await expect(noticeOver(page)).toHaveCount(0);
-      expect(await page.evaluate(() => window.infinitary.devices.followAdded())).toMatchObject({
+      expect(await page.evaluate(() => window.heygm.devices.followAdded())).toMatchObject({
         followed: false,
         joins: true,
         outside: false,
@@ -643,7 +640,7 @@ test("Start it here ends a command that does not answer and opens beside the one
       const { page } = opened;
       await showCard(page, CARD_TITLE);
       await expect(noticeOver(page)).toHaveCount(0);
-      expect(await page.evaluate(() => window.infinitary.devices.followAdded())).toMatchObject({
+      expect(await page.evaluate(() => window.heygm.devices.followAdded())).toMatchObject({
         followed: false,
         joins: true,
         outside: false,
@@ -708,9 +705,9 @@ test("Start it here on saved data from a newer version asks the background job n
   const provider = await startMockProvider();
   try {
     const userDataDir = seededDataDir(provider.port);
-    const homeDir = scratchDir("infinitary-window-starts-run-home-");
+    const homeDir = scratchDir("heygm-window-starts-run-home-");
     standIn = serviceManagerStandIn(homeDir);
-    const env = { ...standIn.env, INFINITARY_WINDOW_STARTS_RUN: "1" };
+    const env = { ...standIn.env, HEYGM_WINDOW_STARTS_RUN: "1" };
 
     // Section: the window registers the job, which starts the command; the window quits and the
     // command is stopped through its supervisor, leaving the job registered.
@@ -761,19 +758,17 @@ test("Start it here on a folder joined to another computer opens the view and as
   test.setTimeout(240_000);
   const opened: LaunchedApp[] = [];
   try {
-    const home = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Pro" } });
+    const home = await launchApp({ env: { HEYGM_DEVICE_NAME: "MacBook Pro" } });
     opened.push(home);
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
-    const userDataDir = scratchDir("infinitary-window-starts-run-joined-");
-    const homeDir = scratchDir("infinitary-window-starts-run-home-");
-    const name = { INFINITARY_DEVICE_NAME: "MacBook Air" };
+    const invite = await home.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
+    const userDataDir = scratchDir("heygm-window-starts-run-joined-");
+    const homeDir = scratchDir("heygm-window-starts-run-home-");
+    const name = { HEYGM_DEVICE_NAME: "MacBook Air" };
     const view = await launchApp({ userDataDir, homeDir, env: name });
     opened.push(view);
     // Joining starts the window over, so its answer may never return to this page.
     await view.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     await expect(view.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
@@ -789,7 +784,7 @@ test("Start it here on a folder joined to another computer opens the view and as
     const again = await launchApp({
       userDataDir,
       homeDir,
-      env: { ...name, ...standIn.env, INFINITARY_WINDOW_STARTS_RUN: "1" },
+      env: { ...name, ...standIn.env, HEYGM_WINDOW_STARTS_RUN: "1" },
       args: [START_HERE_ARG, LET_GO_JOB_ARG],
     });
     opened.push(again);
@@ -874,17 +869,17 @@ test("a computer added by its address while closed lets the run's Start at login
   const opened: LaunchedApp[] = [];
   try {
     const home = await launchApp({
-      env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" },
+      env: { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" },
     });
     opened.push(home);
-    const userDataDir = scratchDir("infinitary-window-starts-run-added-");
-    const homeDir = scratchDir("infinitary-window-starts-run-home-");
+    const userDataDir = scratchDir("heygm-window-starts-run-added-");
+    const homeDir = scratchDir("heygm-window-starts-run-home-");
     standIn = serviceManagerStandIn(homeDir);
     const env = {
       ...standIn.env,
-      INFINITARY_WINDOW_STARTS_RUN: "1",
-      INFINITARY_DEVICE_NAME: "Mac mini",
-      INFINITARY_HELPER_DATA_DIR: join(userDataDir, "work"),
+      HEYGM_WINDOW_STARTS_RUN: "1",
+      HEYGM_DEVICE_NAME: "Mac mini",
+      HEYGM_HELPER_DATA_DIR: join(userDataDir, "work"),
     };
 
     // Section: this computer's own first mate, in the command its window started, starts at login.
@@ -908,8 +903,7 @@ test("a computer added by its address while closed lets the run's Start at login
 
     // Section: the home adds this computer by its address while nothing of it runs.
     const joined = await joinHome({
-      text: (await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" })))
-        .link,
+      text: (await home.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }))).link,
       dataDir: join(userDataDir, "work"),
       io: { say: () => {}, ask: async () => "yes" },
       device: { name: "Mac mini", user: { name: userInfo().username, uid: userInfo().uid } },
@@ -970,9 +964,9 @@ test("a run started at login brings an earlier version's unit up to this version
   const provider = await startMockProvider();
   try {
     const userDataDir = seededDataDir(provider.port);
-    const homeDir = scratchDir("infinitary-window-starts-run-home-");
+    const homeDir = scratchDir("heygm-window-starts-run-home-");
     standIn = serviceManagerStandIn(homeDir);
-    const env = { ...standIn.env, INFINITARY_WINDOW_STARTS_RUN: "1" };
+    const env = { ...standIn.env, HEYGM_WINDOW_STARTS_RUN: "1" };
     const unit = join(homeDir, ".config", "systemd", "user", `${LABEL}.service`);
 
     // Section: the window writes the run's unit and starts it, then the person logs out.
@@ -1013,7 +1007,7 @@ test("a run started at login brings an earlier version's unit up to this version
 // answered a launch tells it by what it runs as and ends, starting nothing. On a Mac it sends that
 // window nothing, since macOS reaches one process of several only with the person's consent to
 // control the app, so that window hears no reopen; with no window's answer to confirm it, the launch
-// tells the person to click Infinitary in the Dock, in the language a launch speaks at its start: English for a German
+// tells the person to click HeyGM in the Dock, in the language a launch speaks at its start: English for a German
 // computer that chose nothing, and a pseudo-language as itself; a check's hidden launch says those words in its output
 // instead of showing them. The older window keeps the folder and its first mate. Only a Mac has a
 // Dock to name; elsewhere the launch quits at once, as for any window.
@@ -1026,11 +1020,11 @@ test("a launch refused by a window that answers no launch ends, telling the pers
   let launch: ReturnType<typeof spawn> | null = null;
   try {
     const userDataDir = seededDataDir(provider.port);
-    const homeDir = scratchDir("infinitary-window-starts-run-home-");
+    const homeDir = scratchDir("heygm-window-starts-run-home-");
     const older = await launchApp({
       userDataDir,
       homeDir,
-      env: { INFINITARY_ANSWERS_NO_LAUNCH: "1" },
+      env: { HEYGM_ANSWERS_NO_LAUNCH: "1" },
     });
     try {
       await showCard(older.page, CARD_TITLE);
@@ -1049,10 +1043,10 @@ test("a launch refused by a window that answers no launch ends, telling the pers
           {
             env: {
               ...hermeticEnv({ userDataDir, homeDir, loopbackPort: String(await claimedPort()) }),
-              INFINITARY_CLAUDE_CLI: writeMockClaudeClient(defaultClaudeStubDir(userDataDir)),
-              INFINITARY_LANGUAGE: computer,
+              HEYGM_CLAUDE_CLI: writeMockClaudeClient(defaultClaudeStubDir(userDataDir)),
+              HEYGM_LANGUAGE: computer,
             },
-            cwd: scratchDir("infinitary-window-starts-run-cwd-"),
+            cwd: scratchDir("heygm-window-starts-run-cwd-"),
           },
         );
         let said = "";
@@ -1091,14 +1085,14 @@ test("a task keeps running while the window quits, and the window opened again f
   const provider = await startMockProvider({ scenarios: [heldMoveTurn] });
   try {
     const userDataDir = seededDataDir(provider.port);
-    const homeDir = scratchDir("infinitary-window-starts-run-home-");
+    const homeDir = scratchDir("heygm-window-starts-run-home-");
     standIn = serviceManagerStandIn(homeDir);
-    const env = { ...standIn.env, INFINITARY_WINDOW_STARTS_RUN: "1" };
+    const env = { ...standIn.env, HEYGM_WINDOW_STARTS_RUN: "1" };
     const open = () => launchApp({ userDataDir, homeDir, env });
     const title = `${HELD_MOVE_TURN_MARKER} on the release checklist`;
     const taskOn = (page: Page) =>
       page.evaluate(async (wanted) => {
-        const task = (await window.infinitary.tasks.board()).tasks.find((t) => t.title === wanted);
+        const task = (await window.heygm.tasks.board()).tasks.find((t) => t.title === wanted);
         return task ? { id: task.id, status: task.status } : null;
       }, title);
 
@@ -1139,12 +1133,8 @@ test("a task keeps running while the window quits, and the window opened again f
       provider.releaseHeldCrew();
       const id = task?.id ?? "";
       const outcome = async () =>
-        (
-          (await page.evaluate(
-            (each) => window.infinitary.tasks.detail(each),
-            id,
-          )) as TaskDetail | null
-        )?.outcome ?? "";
+        ((await page.evaluate((each) => window.heygm.tasks.detail(each), id)) as TaskDetail | null)
+          ?.outcome ?? "";
       await expect.poll(outcome, { timeout: 60_000 }).toContain(HELD_MOVE_TURN_REPORT);
     } finally {
       await opened.close();

@@ -243,7 +243,7 @@ it("gates old checked models until the recovered account is checked again (INF-4
     JSON.stringify({
       "amazon-bedrock": {
         type: "api_key",
-        env: { AWS_PROFILE: "fixture", AWS_REGION: "us-west-2", INFINITARY_BEDROCK_MODELS: id },
+        env: { AWS_PROFILE: "fixture", AWS_REGION: "us-west-2", HEYGM_BEDROCK_MODELS: id },
       },
     }),
     { mode: 0o600 },
@@ -276,7 +276,7 @@ it("keeps a connected account to its checked models from the moment its runtime 
     JSON.stringify({
       "amazon-bedrock": {
         type: "api_key",
-        env: { AWS_PROFILE: "fixture", AWS_REGION: "us-west-2", INFINITARY_BEDROCK_MODELS: id },
+        env: { AWS_PROFILE: "fixture", AWS_REGION: "us-west-2", HEYGM_BEDROCK_MODELS: id },
       },
     }),
     { mode: 0o600 },
@@ -360,7 +360,7 @@ it("counts a Bedrock sign-in with no key or profile only where it saved an organ
   };
   const checked = {
     AWS_REGION: "us-west-2",
-    INFINITARY_BEDROCK_MODELS: "us.anthropic.claude-fixture",
+    HEYGM_BEDROCK_MODELS: "us.anthropic.claude-fixture",
   };
   expect(await signedIn(checked)).toBe(false);
   expect(

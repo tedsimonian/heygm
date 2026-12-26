@@ -1,11 +1,11 @@
 ---
 title: Compartilhar um cartão como link
-description: Envie um cartão a qualquer pessoa como uma página web que ela pode ler, votar e comentar com notas, veja no Infinitary o que disseram e encerre o link quando terminar.
+description: Envie um cartão a qualquer pessoa como uma página web que ela pode ler, votar e comentar com notas, veja no HeyGM o que disseram e encerre o link quando terminar.
 ---
 
 Você pode compartilhar um cartão como link.
-Quem tem o link vê o cartão numa página web, desenhado como o Infinitary o desenha, num computador ou num celular.
-As pessoas podem votar nas opções e nos botões dele e deixar notas nas palavras e imagens, ao vivo com todos os outros que têm o link, e você vê o que disseram no cartão, no Infinitary.
+Quem tem o link vê o cartão numa página web, desenhado como o HeyGM o desenha, num computador ou num celular.
+As pessoas podem votar nas opções e nos botões dele e deixar notas nas palavras e imagens, ao vivo com todos os outros que têm o link, e você vê o que disseram no cartão, no HeyGM.
 Não há contas nem permissões: o link é o acesso.
 
 O compartilhamento funciona nas versões alfa e estáveis a partir da 0.8.20.
@@ -30,7 +30,7 @@ Algumas coisas nunca saem: a conversa do cartão, as versões anteriores dele, a
 Os arquivos anexados ficam no seu computador, e a página só cita os nomes deles; uma gravação ou um som aparece como a sua imagem parada.
 Um cartão que roda scripts próprios mostra só uma página de aviso na web, e o painel avisa isso antes de você criar o link.
 
-Cartões que fazem login, pagam, abrem um segredo ou pedem o seu consentimento não podem ser compartilhados, nem os cartões que o próprio Infinitary levanta.
+Cartões que fazem login, pagam, abrem um segredo ou pedem o seu consentimento não podem ser compartilhados, nem os cartões que o próprio HeyGM levanta.
 
 ## Depois de compartilhar {#after-you-share}
 
@@ -42,7 +42,7 @@ Num celular, **Criar link** abre o menu de compartilhamento do próprio celular.
 - **Mostrar o que eu decidir**: quando você responde ao cartão, a votação se encerra e a página diz só que você decidiu. Ative isto para mostrar também o que você escolheu. Depois de mostrado, continua mostrado.
 
 Ajustes → **Geral** lista cada link aberto em **Links de cartões**, abaixo de **Compartilhamento**, onde você pode copiar ou encerrar cada um.
-**Redefinir o Infinitary** encerra antes todos os links abertos, e **Excluir dados das tarefas** encerra os links dos cartões que remove.
+**Redefinir o HeyGM** encerra antes todos os links abertos, e **Excluir dados das tarefas** encerra os links dos cartões que remove.
 
 ## O que quem tem o link pode fazer {#what-people-with-the-link-can-do}
 
@@ -58,7 +58,7 @@ Qualquer pessoa com o link pode denunciá-lo, e denúncias vindas de três redes
 
 Um cartão compartilhado mostra quantos votos e notas o link dele tem, logo antes do menu **⋯** dele.
 Pressione para abrir **Pelo link**: cada voto com os nomes de quem votou, e cada nota com o lugar dela no cartão e as respostas.
-**Usar na minha resposta** cita uma nota na sua resposta, e **Remover** apaga uma nota e as respostas dela da página e do Infinitary.
+**Usar na minha resposta** cita uma nota na sua resposta, e **Remover** apaga uma nota e as respostas dela da página e do HeyGM.
 Votos e notas novos mudam as contagens e não enviam nenhuma notificação.
 O que as pessoas escrevem chega só às suas janelas e celulares, nunca ao seu imediato nem à tripulação.
 
@@ -74,4 +74,4 @@ Os navegadores nunca enviam essa parte, então o serviço de compartilhamento gu
 Na primeira vez que um navegador abre um link, a página avisa, e o serviço de compartilhamento conta um leitor, sem endereço e sem nada que identifique o link ou o navegador.
 Veja [O que sai do seu computador](/pt-br/what-leaves-your-computer/#a-card-you-share-as-a-link).
 
-Uma organização pode desligar o compartilhamento com `disableCardSharing`; veja [Gerenciar o Infinitary na sua organização](/pt-br/manage-in-your-organization/).
+Uma organização pode desligar o compartilhamento com `disableCardSharing`; veja [Gerenciar o HeyGM na sua organização](/pt-br/manage-in-your-organization/).

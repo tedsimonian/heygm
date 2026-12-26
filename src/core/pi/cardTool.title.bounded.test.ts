@@ -67,7 +67,7 @@ function argsOf(c: Case): Record<string, unknown> {
 
 function lineOf(c: Case): string {
   return [
-    "infinitary-card-axi emit",
+    "heygm-card-axi emit",
     ...(c.title ? ["--title", bashQuote(TITLE)] : []),
     ...(c.body ? ["--body", bashQuote(BODY)] : []),
     ...(c.id ? ["--id", CARD_ID] : []),

@@ -34,7 +34,7 @@ test("several task browser pictures in a row, and after a scroll, each come back
 }, info) => {
   void browserName;
   test.setTimeout(120_000);
-  const dir = scratchDir("infinitary-browser-pictures-");
+  const dir = scratchDir("heygm-browser-pictures-");
   const require = createRequire(import.meta.url);
   const fromVite = createRequire(require.resolve("vite"));
   const { build } = fromVite("esbuild") as { build: (options: unknown) => Promise<unknown> };

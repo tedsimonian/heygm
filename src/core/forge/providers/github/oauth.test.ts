@@ -336,7 +336,7 @@ describe("who a sign-in is (the health read)", () => {
 
 describe("the endpoint", () => {
   it("honours the dev override only in an unpackaged app", () => {
-    const env = { INFINITARY_GITHUB_OAUTH_URL: "http://127.0.0.1:9/" };
+    const env = { HEYGM_GITHUB_OAUTH_URL: "http://127.0.0.1:9/" };
     expect(githubOAuthBaseUrl({ packaged: false, env })).toBe("http://127.0.0.1:9");
     expect(githubOAuthBaseUrl({ packaged: true, env })).toBe(GITHUB_OAUTH_URL);
     expect(githubOAuthBaseUrl({ packaged: false, env: {} })).toBe("https://github.com");

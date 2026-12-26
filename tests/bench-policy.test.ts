@@ -39,12 +39,12 @@ describe("the state directory guard", () => {
     }
   });
 
-  // The Infinitary rename (FI3-1780 step 10): the captain's data lives under
-  // Infinitary's folders, and Firstmate 3000's stay on disk as the recovery copy.
+  // The HeyGM rename (FI3-1780 step 10): the captain's data lives under
+  // HeyGM's folders, and Firstmate 3000's stay on disk as the recovery copy.
   it("refuses the app's folders under both names", () => {
     expect(protectedStateDirs(home).map((dir) => basename(dir))).toEqual([
-      "infinitary",
-      "infinitary-dev",
+      "heygm",
+      "heygm-dev",
       "firstmate-3000",
       "firstmate-3000-dev",
     ]);
@@ -54,13 +54,13 @@ describe("the state directory guard", () => {
   });
 
   it("refuses a directory that already holds something", () => {
-    const used = scratchDir("infinitary-bench-policy-");
+    const used = scratchDir("heygm-bench-policy-");
     writeFileSync(join(used, "firstmate.db"), "");
     expect(() => assertIsolatedStateDir(used, home)).toThrow(/starts empty/);
   });
 
   it("accepts a new or empty directory elsewhere", () => {
-    const root = scratchDir("infinitary-bench-policy-");
+    const root = scratchDir("heygm-bench-policy-");
     const empty = join(root, "empty");
     mkdirSync(empty);
     expect(() => assertIsolatedStateDir(join(root, "new"), home)).not.toThrow();

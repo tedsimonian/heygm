@@ -73,9 +73,9 @@ describe("the alpha's proof following a covered push to a batch pull request's r
     for (const other of [
       { head_branch: "fm/task-573def9c" },
       { event: "workflow_dispatch" },
-      { head_repository: { full_name: "someone/infinitary" } },
+      { head_repository: { full_name: "someone/heygm" } },
       { status: "in_progress" },
-      { path: ".github/workflows/ci.yml" },
+      { path: ".github/upstream-workflows/ci.yml" },
     ])
       expect(
         () =>

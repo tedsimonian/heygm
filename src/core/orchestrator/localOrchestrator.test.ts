@@ -24,8 +24,8 @@ import {
  */
 
 const ENV = {
-  INFINITARY_LOCAL_ORCHESTRATOR_URL: "http://localhost:11434/v1/",
-  INFINITARY_LOCAL_ORCHESTRATOR_MODEL: "qwen3:8b",
+  HEYGM_LOCAL_ORCHESTRATOR_URL: "http://localhost:11434/v1/",
+  HEYGM_LOCAL_ORCHESTRATOR_MODEL: "qwen3:8b",
 };
 
 const ROW_ON = { enabled: true, baseUrl: "http://127.0.0.1:8080/v1/", model: "gemma4:12b" };
@@ -44,7 +44,7 @@ describe("resolveLocalOrchestrator", () => {
     expect(
       resolveLocalOrchestrator({
         isPackaged: true,
-        env: { ...ENV, INFINITARY_DEV_OBSERVE: "1", INFINITARY_LOCAL_ORCHESTRATOR: "1" },
+        env: { ...ENV, HEYGM_DEV_OBSERVE: "1", HEYGM_LOCAL_ORCHESTRATOR: "1" },
       }),
     ).toBeUndefined();
   });
@@ -60,14 +60,14 @@ describe("resolveLocalOrchestrator", () => {
     expect(
       resolveLocalOrchestrator({
         isPackaged: false,
-        env: { ...ENV, INFINITARY_LOCAL_ORCHESTRATOR_KEY: " sk-dev " },
+        env: { ...ENV, HEYGM_LOCAL_ORCHESTRATOR_KEY: " sk-dev " },
       })?.apiKey,
     ).toBe("sk-dev");
   });
 
-  it("reads the settings under Firstmate 3000's older names too; Infinitary's win", () => {
+  it("reads the settings under Firstmate 3000's older names too; HeyGM's win", () => {
     const older = {
-      FM3000_LOCAL_ORCHESTRATOR_URL: ENV.INFINITARY_LOCAL_ORCHESTRATOR_URL,
+      FM3000_LOCAL_ORCHESTRATOR_URL: ENV.HEYGM_LOCAL_ORCHESTRATOR_URL,
       FM3000_LOCAL_ORCHESTRATOR_MODEL: "qwen3:8b",
     };
     expect(resolveLocalOrchestrator({ isPackaged: false, env: older })).toMatchObject({
@@ -78,7 +78,7 @@ describe("resolveLocalOrchestrator", () => {
     expect(
       resolveLocalOrchestrator({
         isPackaged: false,
-        env: { ...older, INFINITARY_LOCAL_ORCHESTRATOR_MODEL: "gemma4:12b" },
+        env: { ...older, HEYGM_LOCAL_ORCHESTRATOR_MODEL: "gemma4:12b" },
       })?.model,
     ).toBe("gemma4:12b");
   });
@@ -88,20 +88,20 @@ describe("resolveLocalOrchestrator", () => {
     expect(
       resolveLocalOrchestrator({
         isPackaged: false,
-        env: { INFINITARY_LOCAL_ORCHESTRATOR_URL: ENV.INFINITARY_LOCAL_ORCHESTRATOR_URL },
+        env: { HEYGM_LOCAL_ORCHESTRATOR_URL: ENV.HEYGM_LOCAL_ORCHESTRATOR_URL },
       }),
     ).toBeUndefined();
     expect(
       resolveLocalOrchestrator({
         isPackaged: false,
-        env: { INFINITARY_LOCAL_ORCHESTRATOR_MODEL: "qwen3:8b" },
+        env: { HEYGM_LOCAL_ORCHESTRATOR_MODEL: "qwen3:8b" },
       }),
     ).toBeUndefined();
     for (const url of ["nonsense", "ftp://localhost/v1", "file:///tmp/v1", "  "]) {
       expect(
         resolveLocalOrchestrator({
           isPackaged: false,
-          env: { ...ENV, INFINITARY_LOCAL_ORCHESTRATOR_URL: url },
+          env: { ...ENV, HEYGM_LOCAL_ORCHESTRATOR_URL: url },
         }),
       ).toBeUndefined();
     }
@@ -151,7 +151,7 @@ describe("the Settings row beside the environment", () => {
 describe("LocalOrchestratorService", () => {
   function service(isPackaged: boolean, env: Record<string, string | undefined>) {
     vi.stubEnv("PI_OFFLINE", "1");
-    const userData = scratchDir("infinitary-local-service-");
+    const userData = scratchDir("heygm-local-service-");
     dirs.push(userData);
     let row = { enabled: false, baseUrl: "", model: "" };
     const lines: string[] = [];
@@ -246,7 +246,7 @@ describe("LocalOrchestratorService", () => {
 describe("createLocalOrchestratorSeat", () => {
   it("is a runtime of its own that Pi serves the named model from", async () => {
     vi.stubEnv("PI_OFFLINE", "1");
-    const userData = scratchDir("infinitary-local-seat-");
+    const userData = scratchDir("heygm-local-seat-");
     dirs.push(userData);
     const spec = resolveLocalOrchestrator({ isPackaged: false, env: ENV });
     if (!spec) throw new Error("unreachable");

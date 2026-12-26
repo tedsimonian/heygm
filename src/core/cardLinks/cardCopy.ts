@@ -295,7 +295,7 @@ export function cardCopy(options: CopyOptions): CopyFacts {
   const name = choices.name?.trim();
   return {
     shared: {
-      format: "infinitary-shared-card",
+      format: "heygm-shared-card",
       version: 1,
       title,
       ...(name ? { author: name } : {}),

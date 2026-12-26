@@ -43,7 +43,7 @@ export function readAll(stream: NodeJS.ReadableStream): Promise<Buffer> {
 export function cleanGitEnv(): NodeJS.ProcessEnv {
   const env: NodeJS.ProcessEnv = {};
   for (const [name, value] of Object.entries(process.env))
-    if (!name.startsWith("GIT_") && !name.startsWith("INFINITARY_")) env[name] = value;
+    if (!name.startsWith("GIT_") && !name.startsWith("HEYGM_")) env[name] = value;
   return env;
 }
 

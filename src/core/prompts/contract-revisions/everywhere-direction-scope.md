@@ -28,7 +28,7 @@ Served sentences removed or altered, from `node scripts/served-sentences.ts`:
 Crewmate:
 1. prompt, the validation resource rule's consent sentence: kept ("a captain-origin project direction's words" is now "a served captain-origin direction's words").
 2. tool `github_write` · allowance: kept ("a heard project direction's d: id" is now "a heard direction's d: id").
-3. command `infinitary-forge-axi write` · --allowance: kept, the same words as 2.
+3. command `heygm-forge-axi write` · --allowance: kept, the same words as 2.
 
 First mate:
 1. prompt, the operate line's runbook sentence: kept ("Lasting guidance or a skill for every crewmate is your runbook" now gives lasting guidance to an everywhere direction and keeps a skill as the runbook).

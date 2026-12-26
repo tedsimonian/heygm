@@ -129,7 +129,7 @@ export async function landBesideFolder(
     );
   const ref = `refs/heads/${into}`;
   // i18n-exempt: the reflog's line, read only through git.
-  const reason = `infinitary: merge ${branch}`;
+  const reason = `heygm: merge ${branch}`;
   input.check();
   if (await isAncestor(repoDir, target, head)) {
     await git(repoDir, ["update-ref", "-m", reason, ref, head, target]);

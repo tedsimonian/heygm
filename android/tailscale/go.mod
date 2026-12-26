@@ -1,4 +1,4 @@
-module github.com/infinitary-labs/infinitary-apps/android/tailscale
+module github.com/tedsimonian/heygm/android/tailscale
 
 go 1.27.4
 

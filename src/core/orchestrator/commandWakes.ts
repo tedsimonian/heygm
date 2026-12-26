@@ -56,7 +56,7 @@ export const COMMAND_WORDS: KindWords<CommandAnsweredFacts> = {
     const named = `your command ${facts.command}, called with ${facts.given},`;
     if (facts.outcome === "lost")
       // i18n-exempt: a wake served to the first mate, never shown to a person
-      return `[fm-op] Infinitary closed before ${named} answered, so its answer is lost. It may have taken effect whole, in part or not at all: check what took effect before you run it again.`;
+      return `[fm-op] HeyGM closed before ${named} answered, so its answer is lost. It may have taken effect whole, in part or not at all: check what took effect before you run it again.`;
     // i18n-exempt: a wake served to the first mate, never shown to a person
     return `[fm-op] The answer you were told to wait for: ${named} ${facts.outcome === "refused" ? "was refused" : "answered"} after ${facts.seconds ?? 0} seconds. It ran once; do not run it again for this answer.\n${facts.answer ?? ""}${picturesLine(facts)}`;
   },

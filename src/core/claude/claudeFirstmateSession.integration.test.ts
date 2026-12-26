@@ -72,7 +72,7 @@ const ACCOUNT = "acct_claude";
 
 /** Opt-in, credential-free protocol evidence from the actual client and app session. */
 function evidence(journey: string, observed: unknown): void {
-  if (process.env.INFINITARY_CLAUDE_SEAT_EVIDENCE === "1") {
+  if (process.env.HEYGM_CLAUDE_SEAT_EVIDENCE === "1") {
     console.info("claude-seat-evidence", JSON.stringify({ journey, observed }));
   }
 }
@@ -170,7 +170,7 @@ describe("the Claude seat on the real client", () => {
 
     const served = api.requests[first];
     expect(served?.body.tools?.map((tool) => tool.name).sort()).toEqual(
-      tools.map((tool) => `mcp__infinitary__${tool.name}`).sort(),
+      tools.map((tool) => `mcp__heygm__${tool.name}`).sort(),
     );
     expect(tools).toHaveLength(FIRSTMATE_TOOLS.length);
     const system = (served?.body.system ?? []).map((block) => block.text ?? "").join("\n");

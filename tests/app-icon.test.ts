@@ -185,8 +185,8 @@ function unpackBits(data: Buffer, length: number) {
 }
 
 // Issue #1169: the Ubuntu package installed its one 1024px picture as
-// hicolor/1024x1024/apps/infinitary.png, a folder the hicolor theme's index
-// does not list, so GTK and GNOME Shell found no icon named infinitary and the
+// hicolor/1024x1024/apps/heygm.png, a folder the hicolor theme's index
+// does not list, so GTK and GNOME Shell found no icon named heygm and the
 // dock and search drew a generic gear. These are the application folders
 // /usr/share/icons/hicolor/index.theme lists in Ubuntu 24.04's
 // hicolor-icon-theme 0.17-2 (and Debian 13's 0.18-2), read from the packages.
@@ -197,7 +197,7 @@ it("installs the Linux icon at each application size the hicolor index lists", a
   const linux = yaml.load(readFileSync(resolve("electron-builder.linux.yml"), "utf8"));
   // The icons electron-builder's Linux targets install, resolved as its
   // LinuxTargetHelper.computeDesktopIcons does; fpm and the AppImage put each
-  // at hicolor/<size>x<size>/apps/infinitary.png.
+  // at hicolor/<size>x<size>/apps/heygm.png.
   const { convertIcon } = builder("app-builder-lib/out/util/iconConverter") as {
     convertIcon(options: {
       sources: string[];

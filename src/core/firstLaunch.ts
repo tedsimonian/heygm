@@ -151,7 +151,7 @@ export function startFirstLaunch(options: {
   options.deviceSetup.readsGate(() => firstRun.gateUpAsRead());
   // Release notes (docs/release-notes.md "The startup note"): a packaged
   // build reads the catalog it carries; a dev or e2e run reads one only from
-  // INFINITARY_RELEASE_NOTES_DIR, like the update overrides, and otherwise
+  // HEYGM_RELEASE_NOTES_DIR, like the update overrides, and otherwise
   // just records its version. After first-run eligibility and before the
   // window's first card snapshot, a forward upgrade commits its note on top
   // of the stack with the new baseline. A failed write never holds startup;

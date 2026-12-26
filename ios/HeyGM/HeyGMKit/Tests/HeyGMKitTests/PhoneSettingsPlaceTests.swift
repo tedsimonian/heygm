@@ -1,0 +1,34 @@
+import Testing
+@testable import HeyGMKit
+
+/// INF-6295's piece B: a panel's `point.openSettings` opens the phone's Settings where the phone has the section, by the
+/// desktop's section ids (src/shared/showActions.ts) and the items the Automation panel passes (src/panels/automation/panel.tsx).
+struct PhoneSettingsPlaceTests {
+    @Test func aRuleOpensItsOwnPageInAutomation() {
+        #expect(PhoneSettingsPlace(section: "automation", item: "rule-7")?.detail == .rule("rule-7"))
+        #expect(PhoneSettingsPlace(section: "automation", item: nil)?.detail == nil)
+    }
+
+    @Test func aKeptJobOpensAutomationSinceThePhoneListsNoKeptJobs() {
+        let place = PhoneSettingsPlace(section: "automation", item: "kept:INF-12-backup")
+        #expect(place?.section == .automation)
+        #expect(place?.detail == nil)
+    }
+
+    @Test func theDesktopsIntelligenceIdOpensIntelligence() {
+        #expect(PhoneSettingsPlace(section: "subscriptions", item: nil)?.section == .intelligence)
+    }
+
+    /// INF-14041's approved plan: the phone has no General or Devices page, so the desktop's General opens About and
+    /// its Devices the computer's own page.
+    @Test func theDesktopsGeneralOpensAboutAndDevicesTheComputersPage() {
+        #expect(PhoneSettingsPlace(section: "general", item: nil)?.section == .about)
+        #expect(PhoneSettingsPlace(section: "devices", item: nil)?.section == .computer)
+    }
+
+    @Test func aSectionThePhoneDoesNotHaveOpensNothing() {
+        for section in ["panels", "keyboard", "secrets", "observe", "intelligence", "my-plugin"] {
+            #expect(PhoneSettingsPlace(section: section, item: nil) == nil, "\(section)")
+        }
+    }
+}

@@ -132,7 +132,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     expect(h.tasks.get(taskId)?.status).toBe("active");
     expect(h.tasks.timeline(taskId).filter((event) => event.kind === "steered")).toEqual([]);
     expect(protocol.detail(taskId).plan).toEqual(checkpoint);
-    const evidence = process.env.INFINITARY_PROGRESS_EVIDENCE;
+    const evidence = process.env.HEYGM_PROGRESS_EVIDENCE;
     if (evidence)
       writeFileSync(
         evidence,
@@ -193,7 +193,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     );
 
     it("INF-1554 F5: serves the kept bounded recovery facts, retained overflow and one procedure", async () => {
-      initOverflowDir(scratchDir("infinitary-recovery-wake-"));
+      initOverflowDir(scratchDir("heygm-recovery-wake-"));
       const h = await stopped();
       await h.supervisor.steer.steerCrewmate(h.taskId, "Report the observations and alternatives.");
       await settle();

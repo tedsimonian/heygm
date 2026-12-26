@@ -19,7 +19,7 @@ so the holder passes each voice move on (`inf:call:ask` of kind `move`) and `Cal
 which runs it on its own stack and answers `inf:call:moved` itself;
 a move that reaches the main process after the panel stopped naming goes back to the holder's own cards.
 A browser hand-off the voice pressed goes the same way (kind `browser`) and opens the task's page over the panel's cards,
-although a click on that button in the overlay is refused as one that opens Infinitary's window.
+although a click on that button in the overlay is refused as one that opens HeyGM's window.
 The asks carry the call's own push of each, by one schema (`callMoveSchema` and `callBrowserSchema`, `src/shared/liveVoice.ts`).
 The call's newest turns travel in the call's shared state (`turns`, `drawnTurnSchema`) with the voice's words as far as the holder's speakers got, so every page draws the same words.
 The button the voice got ready travels in the call's shared state (`armed`), so its light shows wherever its card is drawn.

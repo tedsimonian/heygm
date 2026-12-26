@@ -115,8 +115,8 @@ export const LOOKUP_CARDS: Record<string, LookupCard> = {
     key: "INF-15720",
   },
   reset: {
-    title: "Reset Infinitary from Settings: which data should go?",
-    task: "Reset Infinitary on this computer from Settings",
+    title: "Reset HeyGM from Settings: which data should go?",
+    task: "Reset HeyGM on this computer from Settings",
     key: "INF-15733",
   },
   opencode: {

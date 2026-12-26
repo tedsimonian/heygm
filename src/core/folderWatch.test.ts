@@ -38,7 +38,7 @@ describe("what the folder watch program says", () => {
 
 describe("a build without the folder watch program", () => {
   it("goes on hearing its folders, once told that any name may have changed", async () => {
-    const dir = scratchDir("infinitary-folder-watch-");
+    const dir = scratchDir("heygm-folder-watch-");
     const program = new FolderWatchProgram(join(dir, "not-there"));
     const heard: (string | null)[] = [];
     const watcher = program.watch(dir, {}, (_event, name) => heard.push(name));

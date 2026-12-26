@@ -21,7 +21,7 @@ import (
 	"tailscale.com/tsnet"
 )
 
-// StartConfig holds the per-run parameters delivered over stdin by Infinitary.
+// StartConfig holds the per-run parameters delivered over stdin by HeyGM.
 // Secrets such as Token never travel on the command line.
 type StartConfig struct {
 	StateDir    string `json:"stateDir"`
@@ -36,7 +36,7 @@ type StartConfig struct {
 }
 
 // CallerFacts holds Tailscale peer metadata sent ahead of each forwarded byte stream.
-// Infinitary displays this metadata and never uses it to decide admission.
+// HeyGM displays this metadata and never uses it to decide admission.
 type CallerFacts struct {
 	NodeName    string `json:"nodeName,omitempty"`
 	DNSName     string `json:"dnsName,omitempty"`
@@ -91,7 +91,7 @@ type dialResponse struct {
 }
 
 // Bridge runs one tsnet.Server, forwarding incoming Tailscale TCP connections
-// to Infinitary's private local channel and serving a token-authenticated local
+// to HeyGM's private local channel and serving a token-authenticated local
 // loopback dial proxy for outgoing Tailscale connections.
 type Bridge struct {
 	cfg      StartConfig

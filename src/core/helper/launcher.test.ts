@@ -12,20 +12,20 @@ import { appLauncher, packageLauncher } from "./launcher";
  * program itself.
  */
 
-/** An installed package's folder, /opt/infinitary, as the package lays it out. */
+/** An installed package's folder, /opt/heygm, as the package lays it out. */
 function installed(packageType: string, withLauncher: boolean) {
-  const dir = scratchDir("infinitary-launcher-");
+  const dir = scratchDir("heygm-launcher-");
   const resourcesDir = join(dir, "resources");
   mkdirSync(join(resourcesDir, "launcher"), { recursive: true });
   writeFileSync(join(resourcesDir, "package-type"), `${packageType}\n`);
   if (withLauncher) {
-    writeFileSync(join(resourcesDir, "launcher", "infinitary"), "#!/bin/sh\n");
-    chmodSync(join(resourcesDir, "launcher", "infinitary"), 0o755);
+    writeFileSync(join(resourcesDir, "launcher", "heygm"), "#!/bin/sh\n");
+    chmodSync(join(resourcesDir, "launcher", "heygm"), 0o755);
   }
   return {
-    execPath: join(dir, "infinitary"),
+    execPath: join(dir, "heygm"),
     resourcesDir,
-    launcher: join(resourcesDir, "launcher", "infinitary"),
+    launcher: join(resourcesDir, "launcher", "heygm"),
   };
 }
 

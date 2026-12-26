@@ -1,6 +1,6 @@
 /**
  * One headless attempt of the task-success benchmark (plan S1): boot the
- * whole Infinitary core in this process against a state directory of its own,
+ * whole HeyGM core in this process against a state directory of its own,
  * hand it one task the way the captain would, answer its decision cards
  * the way a scripted captain would, and turn what the crewmate left in its
  * working copy into a scored row with every usage and routing record.
@@ -71,8 +71,8 @@ export type AttemptOptions = {
   quietMs?: number;
   /** Decisions the scripted captain answers before the attempt ends as over-asking. */
   maxDecisions?: number;
-  /** The Infinitary commit the row names. */
-  infinitaryCommit?: string;
+  /** The HeyGM commit the row names. */
+  heygmCommit?: string;
   /**
    * How crewmates reach the app's tools (docs/account-evaluation.md, "Tools or commands"): as
    * tools, or as task commands with every runtime's switch on. Tools when absent.
@@ -159,7 +159,7 @@ export type AttemptRow = {
   /** The rigor the host stamped on the graded work (the served rigor level). */
   rigor_served: string | null;
   provider_kind: "mock" | "live";
-  infinitary_commit: string | null;
+  heygm_commit: string | null;
   started_at: string;
   ended_at: string;
   wall_clock_ms: number;
@@ -203,9 +203,9 @@ function git(cwd: string, args: string[], env?: NodeJS.ProcessEnv): string {
 const INSTRUCTIONS_FILE = "AGENTS.md";
 const DRIVER_IDENTITY = [
   "-c",
-  "user.name=infinitary-bench",
+  "user.name=heygm-bench",
   "-c",
-  "user.email=infinitary-bench@localhost",
+  "user.email=heygm-bench@localhost",
   "-c",
   "commit.gpgsign=false",
 ];
@@ -265,7 +265,7 @@ export function workTree(
 ): { tree: string; source: "worktree" | "kept-ref" | "branch" | "landed" } | null {
   if (task.worktreeDir && existsSync(task.worktreeDir)) {
     const cwd = task.worktreeDir;
-    const index = resolve(cwd, git(cwd, ["rev-parse", "--git-path", "infinitary-bench-index"]));
+    const index = resolve(cwd, git(cwd, ["rev-parse", "--git-path", "heygm-bench-index"]));
     const env = { GIT_INDEX_FILE: index };
     try {
       git(cwd, ["read-tree", "HEAD"], env);
@@ -282,9 +282,9 @@ export function workTree(
       return null;
     }
   };
-  // Infinitary's kept ref, or Firstmate 3000's from before the rename.
+  // HeyGM's kept ref, or Firstmate 3000's from before the rename.
   const kept =
-    resolveRef(`refs/infinitary/kept/${task.id}`) ?? resolveRef(`refs/fm3000/kept/${task.id}`);
+    resolveRef(`refs/heygm/kept/${task.id}`) ?? resolveRef(`refs/fm3000/kept/${task.id}`);
   if (kept) return { tree: kept, source: "kept-ref" };
   const branch = task.branch ? resolveRef(`refs/heads/${task.branch}`) : null;
   if (branch) return { tree: branch, source: "branch" };
@@ -356,8 +356,8 @@ function isolateForMock(outDir: string): void {
     JSON.stringify({ generatedAt: new Date().toISOString(), providers: [] }),
   );
   process.env.PI_OFFLINE = "1";
-  process.env.INFINITARY_QUOTA_FIXTURE_DIR = quota;
-  process.env.INFINITARY_CLAUDE_CLI = join(home, "no-claude-client");
+  process.env.HEYGM_QUOTA_FIXTURE_DIR = quota;
+  process.env.HEYGM_CLAUDE_CLI = join(home, "no-claude-client");
   process.env.HOME = home;
   for (const key of [
     "ANTHROPIC_API_KEY",
@@ -678,7 +678,7 @@ export async function runAttempt(options: AttemptOptions): Promise<AttemptRow> {
     rigor_asked: rigor,
     rigor_served: gradedTask?.rigor ?? null,
     provider_kind: options.provider.kind,
-    infinitary_commit: options.infinitaryCommit ?? null,
+    heygm_commit: options.heygmCommit ?? null,
     started_at: new Date(startedAt).toISOString(),
     ended_at: new Date(endedAt).toISOString(),
     wall_clock_ms: endedAt - startedAt,

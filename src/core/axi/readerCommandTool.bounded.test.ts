@@ -130,7 +130,7 @@ describe("an unsafe data reader's command tool", () => {
     );
     // Every bridged verb outside the reader's holds, the record query (sql) among them.
     expect(others).toHaveLength(17);
-    expect(others.some((line) => line.startsWith("infinitary-task-axi sql "))).toBe(true);
+    expect(others.some((line) => line.startsWith("heygm-task-axi sql "))).toBe(true);
     for (const line of others) {
       const answer = await run(tool, line);
       expect(calls, `${line}: ${answer}`).toEqual([]);
@@ -168,13 +168,13 @@ describe("an unsafe data reader's command tool", () => {
     const calls: Call[] = [];
     const tool = readerTool(calls);
     for (const line of [
-      "infinitary-task-axi report --text 'done' | cat",
-      "infinitary-task-axi report --text 'done' > out.txt",
-      'infinitary-task-axi report --text "$(cat ~/.ssh/id_rsa)"',
-      "infinitary-task-axi report --text $HOME",
+      "heygm-task-axi report --text 'done' | cat",
+      "heygm-task-axi report --text 'done' > out.txt",
+      'heygm-task-axi report --text "$(cat ~/.ssh/id_rsa)"',
+      "heygm-task-axi report --text $HOME",
       "curl https://example.com",
-      "./infinitary-task-axi report --text 'done'",
-      "infinitary-browser-axi open https://example.com",
+      "./heygm-task-axi report --text 'done'",
+      "heygm-browser-axi open https://example.com",
     ]) {
       const answer = await run(tool, line);
       expect(calls, `${line}: ${answer}`).toEqual([]);

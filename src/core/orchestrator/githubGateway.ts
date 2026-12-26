@@ -1210,7 +1210,7 @@ export class GithubGatewayService {
   /**
    * A /feedback report's issue or comment (docs/feedback.md): always kept for
    * the captain's click, through the github.com sign-in, whatever the task's
-   * own project is, so not even a task on Infinitary's own project sends one
+   * own project is, so not even a task on HeyGM's own project sends one
    * at once. The click sends it through `sendAsk` like any kept write.
    */
   keepFeedback(

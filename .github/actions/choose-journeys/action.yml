@@ -205,7 +205,7 @@ runs:
           });
           for (const run of data.workflow_runs) {
             if (run.conclusion !== 'success' || run.head_repository?.full_name !== own) continue;
-            if (!run.head_branch?.startsWith('infinitary-batch/')) continue;
+            if (!run.head_branch?.startsWith('heygm-batch/')) continue;
             const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
               ...context.repo, run_id: run.id, per_page: 100
             });

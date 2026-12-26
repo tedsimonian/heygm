@@ -35,7 +35,7 @@ export type CaseScore = {
 
 const INDIRECT = /call_mcp_tool/i;
 // The program's words when it cut one of the app's tools (`agyNotEnabled`).
-const CUT = /tool\s+"?[\w.:/-]+"?\s+is not enabled for server\s+"?infinitary"?/i;
+const CUT = /tool\s+"?[\w.:/-]+"?\s+is not enabled for server\s+"?heygm"?/i;
 
 const succeeded = (results: readonly Result[], name: string) =>
   results.some((entry) => entry.name === name && entry.result === "success");

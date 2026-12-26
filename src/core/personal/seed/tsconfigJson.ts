@@ -16,7 +16,7 @@ export const PERSONAL_TSCONFIG_JSON = `${JSON.stringify(
       skipLibCheck: true,
       types: [],
     },
-    include: ["**/*.ts", "**/*.tsx", "infinitary-env.d.ts"],
+    include: ["**/*.ts", "**/*.tsx", "heygm-env.d.ts"],
   },
   null,
   2,

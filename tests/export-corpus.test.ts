@@ -318,7 +318,7 @@ describe("corpus export - the hard gate", () => {
   let out: string;
 
   beforeEach(() => {
-    dir = scratchDir("infinitary-c4-gate-");
+    dir = scratchDir("heygm-c4-gate-");
     buildFixtureUserData(dir);
     out = join(dir, "corpus");
   });
@@ -333,7 +333,7 @@ describe("corpus export - the hard gate", () => {
     outDir: out,
   });
 
-  it("refuses a packaged build with INFINITARY_DEV_OBSERVE unset, and writes nothing", () => {
+  it("refuses a packaged build with HEYGM_DEV_OBSERVE unset, and writes nothing", () => {
     const result = exportCorpus({ ...options(), gate: { isPackaged: true } });
     expect(result.status).toBe("blocked");
     expect(existsSync(out)).toBe(false);
@@ -343,7 +343,7 @@ describe("corpus export - the hard gate", () => {
     for (const value of [undefined, "", "0", "true", "yes"]) {
       const result = exportCorpus({
         ...options(),
-        gate: { isPackaged: true, env: { INFINITARY_DEV_OBSERVE: value } },
+        gate: { isPackaged: true, env: { HEYGM_DEV_OBSERVE: value } },
       });
       expect(result.status).toBe("blocked");
     }
@@ -356,7 +356,7 @@ describe("corpus export - the hard gate", () => {
     expect(
       exportCorpus({
         ...options(),
-        gate: { isPackaged: true, env: { INFINITARY_DEV_OBSERVE: "1" } },
+        gate: { isPackaged: true, env: { HEYGM_DEV_OBSERVE: "1" } },
       }).status,
     ).toBe("exported");
   });
@@ -373,13 +373,13 @@ describe("corpus export - the hard gate", () => {
       detectPackaged({ moduleUrl: "/Applications/App.app/Contents/Resources/app.asar/x.js" }),
     ).toBe(true);
     // The env var can declare a build packaged; it can never declare one loose.
-    expect(
-      detectPackaged({ moduleUrl: "/repo/scripts/x.ts", env: { INFINITARY_PACKAGED: "1" } }),
-    ).toBe(true);
+    expect(detectPackaged({ moduleUrl: "/repo/scripts/x.ts", env: { HEYGM_PACKAGED: "1" } })).toBe(
+      true,
+    );
     expect(
       detectPackaged({
         moduleUrl: "/Applications/App.app/Contents/Resources/app.asar/x.js",
-        env: { INFINITARY_PACKAGED: "0" },
+        env: { HEYGM_PACKAGED: "0" },
       }),
     ).toBe(true);
   });
@@ -407,7 +407,7 @@ describe("corpus export - over a fixture userData", () => {
   };
 
   beforeEach(() => {
-    dir = scratchDir("infinitary-c4-");
+    dir = scratchDir("heygm-c4-");
     buildFixtureUserData(dir);
     result = exported(
       exportCorpus({
@@ -650,7 +650,7 @@ describe("corpus export - over a fixture userData", () => {
   });
 
   it("reads a database with no supervision table as empty, not as a crash", () => {
-    const bare = scratchDir("infinitary-c4-bare-");
+    const bare = scratchDir("heygm-c4-bare-");
     try {
       openDatabase(bare, 12).close();
       expect(readSupervisionOutcomes(join(bare, "firstmate.db"))).toEqual([]);

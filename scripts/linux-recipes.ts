@@ -67,8 +67,8 @@ export type RecipeInput = {
 export function tapUrl(version: string, debName: string): string {
   // The approved pre-storage unblock must not emit recipes pointing at absent downloads.
   if (process.env.RECIPE_HOST === "tap") {
-    const prefix = version.includes("-alpha.") ? "infinitary-alpha-v" : "infinitary-v";
-    return `https://github.com/infinitary-labs/homebrew-tap/releases/download/${prefix}${version}/${debName}`;
+    const prefix = version.includes("-alpha.") ? "heygm-alpha-v" : "heygm-v";
+    return `https://github.com/tedsimonian/homebrew-tap/releases/download/${prefix}${version}/${debName}`;
   }
   const { downloadBase } = JSON.parse(readFileSync(join(root, "packaging/release-source.json"), "utf8"));
   const base = new URL(downloadBase);
@@ -87,8 +87,8 @@ function fill(template: string, fields: Record<string, string>): string {
 }
 
 export const PACKAGE_NAMES: Record<Channel, { arch: string; nix: string }> = {
-  stable: { arch: "infinitary-bin", nix: "infinitary" },
-  alpha: { arch: "infinitary-alpha-bin", nix: "infinitary-alpha" },
+  stable: { arch: "heygm-bin", nix: "heygm" },
+  alpha: { arch: "heygm-alpha-bin", nix: "heygm-alpha" },
 };
 
 /** Each channel's Arch package as Firstmate 3000 named it, which that channel's recipe replaces. */
@@ -128,7 +128,7 @@ export function renderRecipes(input: RecipeInput): { pkgbuild: string; nix: stri
     // Arch versions take no hyphen.
     PKGVER: input.version.replace("-", "_"),
     ARCH: chipFields.arch,
-    CONFLICTS: `'infinitary' 'firstmate-3000' '${PACKAGE_NAMES[other].arch}'`,
+    CONFLICTS: `'heygm' 'firstmate-3000' '${PACKAGE_NAMES[other].arch}'`,
     REPLACES: `'firstmate-3000' '${FIRSTMATE_ARCH_NAMES[channel]}'`,
     DEBNAME: input.debName,
     URL: input.url,
@@ -178,7 +178,7 @@ type PackageKind = "deb" | "rpm" | "appimage";
 
 const LINUX_CHIPS: readonly LinuxChip[] = ["x64", "arm64"];
 
-/** How a release names each package: infinitary-<version>-linux<ending>; the packages' own updater names them the same way. */
+/** How a release names each package: heygm-<version>-linux<ending>; the packages' own updater names them the same way. */
 export const PACKAGE_ENDINGS: Record<LinuxChip, Record<PackageKind, string>> = {
   x64: { deb: "-amd64.deb", rpm: "-x86_64.rpm", appimage: "-x86_64.AppImage" },
   arm64: { deb: "-arm64.deb", rpm: "-aarch64.rpm", appimage: "-arm64.AppImage" },

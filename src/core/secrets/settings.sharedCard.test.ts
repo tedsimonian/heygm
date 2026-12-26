@@ -82,7 +82,7 @@ describe("crew secret uses that wait together share one card", () => {
     await f.click(SECRETS_WORDS.once, card, boxes(asked.map((one) => one.request)));
     for (const one of asked) await f.ended(one.request);
     expect(f.confirms()).toBe(1);
-    expect(f.reasons).toEqual(["Allow the 7 exact Secrets uses shown in Infinitary once."]);
+    expect(f.reasons).toEqual(["Allow the 7 exact Secrets uses shown in HeyGM once."]);
     expect(await w.ran()).toEqual(["--n1", "--n2", "--n3", "--n4", "--n5", "--n6", "--n7"]);
   });
 
@@ -267,7 +267,7 @@ describe("crew secret uses that wait together share one card", () => {
     await f.ended(a.request);
     await f.ended(c.request);
     expect(await f.state(b.request)).toBe("invalidated");
-    expect(f.reasons).toEqual(["Allow the 2 exact Secrets uses shown in Infinitary once."]);
+    expect(f.reasons).toEqual(["Allow the 2 exact Secrets uses shown in HeyGM once."]);
     expect(await w.ran()).toEqual(["--a", "--c"]);
   });
 
@@ -514,7 +514,7 @@ describe("one confirmation allows exactly the ticked uses its offer listed", () 
 
 // INF-10968's approved plan, part 2, for the same outside request #901: an
 // approving phone, Mac or Windows PC answers a shared card with one signature
-// over its ticked rows (`infinitary-secrets-decision/2`), beside the rows it
+// over its ticked rows (`heygm-secrets-decision/2`), beside the rows it
 // read unticked. The home allows the list only when both lists together name
 // exactly the rows the card shows, rechecks each signed row, and spends every
 // nonce or none (docs/secrets.md, "Remote decisions"). The device is a real

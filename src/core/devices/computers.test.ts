@@ -1172,7 +1172,7 @@ describe("a feedback report's other computers", () => {
       host: {
         app: {
           version: HOME.app,
-          userDataDir: scratchDir("infinitary-feedback-"),
+          userDataDir: scratchDir("heygm-feedback-"),
           packaged: false,
           platform: "darwin",
           resourcesDir: "",

@@ -58,7 +58,7 @@ const figure = (picture: { path: string; alt: string }) =>
   `<figure><img src="${picture.path}" alt="${picture.alt}"><figcaption>${picture.alt}</figcaption></figure>`;
 
 /**
- * INF-9315's plan, part files-place-phone (ios/Infinitary/InfinitaryUITests/PhoneJourney+TaskFiles.swift): one task
+ * INF-9315's plan, part files-place-phone (ios/HeyGM/HeyGMUITests/PhoneJourney+TaskFiles.swift): one task
  * whose two cards hold what a task's Files tab gathers, kept and verified as the host keeps a crewmate's card. The
  * older card, a past card, holds the letter, the gauge note and two pictures; the newer, open one holds the same
  * letter, the repair form, the gauge picture again, a picture of its own, a demo recording and a sound clip. Answers

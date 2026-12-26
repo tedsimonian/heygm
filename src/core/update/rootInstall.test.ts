@@ -20,7 +20,7 @@ import { rootInstallScript } from "./rootInstall";
  * given code.
  */
 function installRpm(installers: Partial<Record<"dnf" | "zypper" | "rpm", number>>) {
-  const at = scratchDir("infinitary-root-rpm-");
+  const at = scratchDir("heygm-root-rpm-");
   const bin = join(at, "bin");
   mkdirSync(bin);
   for (const tool of ["cp", "chmod", "rm", "mktemp", "cat"]) {
@@ -46,12 +46,12 @@ function installRpm(installers: Partial<Record<"dnf" | "zypper" | "rpm", number>
       `exit ${code}`,
     ]);
   }
-  const src = join(at, "infinitary-0.8.16-linux-x86_64.rpm");
+  const src = join(at, "heygm-0.8.16-linux-x86_64.rpm");
   writeFileSync(src, "the published rpm's bytes");
   const sum = createHash("sha256").update(readFileSync(src)).digest("hex");
   const ran = spawnSync(
     "/bin/sh",
-    ["-c", rootInstallScript({ work: false }), "infinitary-update", src, sum, "rpm"],
+    ["-c", rootInstallScript({ work: false }), "heygm-update", src, sum, "rpm"],
     { env: { ...hostEnv(), PATH: bin }, encoding: "utf8" },
   );
   const args = (name: string) => {
@@ -72,7 +72,7 @@ describe("the root install of an rpm", () => {
       "--oldpackage",
       "--allow-unsigned-rpm",
     ]);
-    expect(zypper?.at(-1)).toMatch(/\/infinitary\.rpm$/);
+    expect(zypper?.at(-1)).toMatch(/\/heygm\.rpm$/);
     expect(readFileSync(join(at, "zypper-installed.rpm"))).toEqual(readFileSync(src));
     expect(args("rpm")).toBeNull();
   });

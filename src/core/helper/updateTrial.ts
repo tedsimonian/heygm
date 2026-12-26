@@ -170,7 +170,7 @@ function discardBackup(trial: Trial): void {
 }
 
 function packageWatcherUnit(trial: Trial): string {
-  return `infinitary-update-${trial.id}.service`;
+  return `heygm-update-${trial.id}.service`;
 }
 
 /** The package can start after its unit was restored but before the watcher finished. */
@@ -353,7 +353,7 @@ export function watcherScript(
       // i18n-exempt: shell commands; stage on the destination filesystem before replacing a file.
       lines.push(
         `if [ -e ${q(from)} ]; then`,
-        `  tmp=$(mktemp ${q(join(dirname(to), ".infinitary-restore.XXXXXX"))}) || exit 1`,
+        `  tmp=$(mktemp ${q(join(dirname(to), ".heygm-restore.XXXXXX"))}) || exit 1`,
         `  if ! cp -p ${q(from)} "$tmp" || ! mv -f "$tmp" ${q(to)}; then rm -f "$tmp"; exit 1; fi`,
         "fi",
       );
@@ -438,7 +438,7 @@ export function windowsWatcherScript(
       // i18n-exempt: PowerShell lines; staged beside the file before it replaces it.
       lines.push(
         `  if (Test-Path -LiteralPath ${q(from)}) {`,
-        `    $staged = Join-Path ${q(dirname(to))} ('.infinitary-restore-' + [guid]::NewGuid().ToString('N'))`,
+        `    $staged = Join-Path ${q(dirname(to))} ('.heygm-restore-' + [guid]::NewGuid().ToString('N'))`,
         `    try { Copy-Item -LiteralPath ${q(from)} -Destination $staged; Move-Item -LiteralPath $staged -Destination ${q(to)} -Force } catch { Remove-Item -LiteralPath $staged -Force -ErrorAction SilentlyContinue; throw }`,
         "  }",
       );
@@ -637,7 +637,7 @@ export async function watchTrial(
     return;
   }
   const script = watcherScript(at, restore);
-  const args = ["/bin/sh", "-c", script, "infinitary-update-watch"];
+  const args = ["/bin/sh", "-c", script, "heygm-update-watch"];
   const [program, ...rest] = [...watch.wrap, ...args] as [string, ...string[]];
   const child = spawn(program, rest, { detached: true, stdio: "ignore", env: hostEnv() });
   if (watch.wrap.length === 0) {
@@ -737,7 +737,7 @@ export function putBack(pairs: readonly RestorePair[], previous: string): void {
   for (const { from, to, copy } of pairs) {
     if (!existsSync(from)) continue;
     if (copy) {
-      const temp = mkdtempSync(join(dirname(to), ".infinitary-restore-"));
+      const temp = mkdtempSync(join(dirname(to), ".heygm-restore-"));
       const staged = join(temp, basename(to));
       try {
         cpSync(from, staged, { verbatimSymlinks: true, preserveTimestamps: true });

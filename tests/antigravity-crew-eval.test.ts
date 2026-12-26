@@ -196,7 +196,7 @@ describe("the Antigravity crewmate evaluation", { timeout: 15_000 }, () => {
                 name: "bash",
                 arguments: {
                   Arguments: { story: null },
-                  ServerName: "infinitary",
+                  ServerName: "heygm",
                   ToolName: largest,
                 },
               },
@@ -220,7 +220,7 @@ describe("the Antigravity crewmate evaluation", { timeout: 15_000 }, () => {
             content: [
               {
                 type: "text",
-                text: `tool "mcp_infinitary_${largest}" is not enabled for server "infinitary"`,
+                text: `tool "mcp_heygm_${largest}" is not enabled for server "heygm"`,
               },
             ],
           },
@@ -252,7 +252,7 @@ describe("the Antigravity crewmate evaluation", { timeout: 15_000 }, () => {
         params: {
           update: {
             sessionUpdate: "tool_call",
-            title: "mcp_infinitary_report",
+            title: "mcp_heygm_report",
             kind: "other",
             rawInput: { text: "done" },
           },
@@ -291,7 +291,7 @@ describe("the Antigravity crewmate evaluation", { timeout: 15_000 }, () => {
         .map((line) => JSON.parse(line)),
     ).toEqual([
       { title: "call_mcp_tool", kind: "other", name: "emit_card" },
-      { title: "mcp_infinitary_report", kind: "other" },
+      { title: "mcp_heygm_report", kind: "other" },
     ]);
   });
 });
@@ -315,10 +315,10 @@ describe("an evaluated Antigravity crewmate's own shell", { timeout: 15_000 }, (
     const data = join(root, "app-data");
     const app = await runningAppStandIn(root, [data]);
     apps.push(app);
-    vi.stubEnv("INFINITARY_AXI_ADDRESS", app.channel.address);
-    vi.stubEnv("INFINITARY_AXI_KEY", app.channel.keyFile);
-    vi.stubEnv("INFINITARY_AXI_VERSION", "running-app");
-    vi.stubEnv("INFINITARY_DATA", data);
+    vi.stubEnv("HEYGM_AXI_ADDRESS", app.channel.address);
+    vi.stubEnv("HEYGM_AXI_KEY", app.channel.keyFile);
+    vi.stubEnv("HEYGM_AXI_VERSION", "running-app");
+    vi.stubEnv("HEYGM_DATA", data);
     vi.stubEnv("PATH", `${AXI_BIN}${delimiter}${process.env.PATH}`);
     return app;
   }
@@ -391,8 +391,8 @@ describe("an evaluated Antigravity crewmate's own shell", { timeout: 15_000 }, (
   const progressThenCard = (test: CrewCase) => {
     const body = join(caseFolders(test.root, test.id).cardBodiesDir, "merge.html");
     return [
-      `printf '<figure aria-label="Three-way merge"><svg viewBox="0 0 750 80"><text x="10" y="40">base, ours, theirs</text></svg></figure>' > '${body}' && infinitary-task-axi progress --text 'Drawing the merge' && infinitary-card-axi emit --title 'How a three-way merge decides' --id three-way-merge --body-file '${body}'`,
-      "infinitary-axi tasks",
+      `printf '<figure aria-label="Three-way merge"><svg viewBox="0 0 750 80"><text x="10" y="40">base, ours, theirs</text></svg></figure>' > '${body}' && heygm-task-axi progress --text 'Drawing the merge' && heygm-card-axi emit --title 'How a three-way merge decides' --id three-way-merge --body-file '${body}'`,
+      "heygm-axi tasks",
     ];
   };
 
@@ -412,7 +412,7 @@ describe("an evaluated Antigravity crewmate's own shell", { timeout: 15_000 }, (
     // The person's own command refuses a task's shell before it looks for the app.
     expect(ran[1]!.output).toContain("is for you, never for the crew");
     // The run hands the shell it was started from its channel back.
-    expect(process.env.INFINITARY_AXI_ADDRESS).toBe(app.channel.address);
+    expect(process.env.HEYGM_AXI_ADDRESS).toBe(app.channel.address);
   });
 
   it("reaches no app in the tools arm, where its task commands have no channel", async () => {
@@ -420,7 +420,7 @@ describe("an evaluated Antigravity crewmate's own shell", { timeout: 15_000 }, (
     expect(app.reached).toEqual([]);
     expect(ran[0]).toMatchObject({ exitCode: 1 });
     expect(ran[0]!.output).toContain("code: NO_CHANNEL");
-    expect(ran[1]!.output).toContain("Infinitary is not open");
+    expect(ran[1]!.output).toContain("HeyGM is not open");
     expect(file.results).toEqual([]);
     expect(file.state.antigravity.cards).toEqual([]);
   });

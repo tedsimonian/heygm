@@ -60,7 +60,7 @@ const DOT_COLOR = {
  * "Updating the first mate's computer"; INF-14651's plan, the captain's
  * "updating the first mate instance is the happy path ... we should make
  * that the primary front and center"): the first row of the update area is
- * Infinitary on that computer, with its version, where its update stands,
+ * HeyGM on that computer, with its version, where its update stands,
  * and Check for updates beside a filled Update on the title line. Update
  * reads that computer again first, then asks, naming the version, the
  * running work, the computers that follow and that nothing undoes it from
@@ -187,7 +187,7 @@ export function HomeUpdateRow({ mac, checks }: { mac: ViewMac; checks: boolean }
           size="sm"
           data-home-update-confirm=""
           pending={busy}
-          onClick={() => void press(() => window.infinitary.update.home.install())}
+          onClick={() => void press(() => window.heygm.update.home.install())}
         >
           {m.viewHomeUpdateButton({ name })}
         </Button>
@@ -218,7 +218,7 @@ export function HomeUpdateRow({ mac, checks }: { mac: ViewMac; checks: boolean }
             pending={busy}
             onClick={() =>
               void (primary.action === "later"
-                ? press(() => window.infinitary.update.home.later())
+                ? press(() => window.heygm.update.home.later())
                 : arm())
             }
           >

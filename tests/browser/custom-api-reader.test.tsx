@@ -60,7 +60,7 @@ test("a reader-only edit is typed under the token command, shown whole beside it
     "inf:accounts:custom:save": () => ({ ...SAVED, allowanceReader: TEAM_READER }),
     "inf:accounts:custom:cancel": { ok: true },
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);
@@ -155,7 +155,7 @@ test("a work computer's reader connection shows that computer's reading with a R
     "inf:devices:shown": { shown: true },
     "inf:devices:sign-ins": [work],
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);

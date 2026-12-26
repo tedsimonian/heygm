@@ -45,7 +45,7 @@ test("a declared run waits visibly, starts after readings recover, and releases 
     await expect
       .poll(async () => {
         const view = await page.evaluate(() =>
-          window.infinitary.plugins.read("computers.resources", {}),
+          window.heygm.plugins.read("computers.resources", {}),
         );
         return view.computers.find((computer) => computer.computerId === null)?.reading.status;
       })
@@ -53,14 +53,12 @@ test("a declared run waits visibly, starts after readings recover, and releases 
     await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${LOAD_RUN_MARKER}`);
     await promptInput(page).press("Enter");
     const key = await taskKey(page, LOAD_RUN_MARKER);
-    const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+    const task = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
       (task) => task.key === key,
     );
     if (!task) throw new Error("Missing declared-run task");
     const ownRun = async () => {
-      const view = await page.evaluate(() =>
-        window.infinitary.plugins.read("computers.resources", {}),
-      );
+      const view = await page.evaluate(() => window.heygm.plugins.read("computers.resources", {}));
       return view.computers
         .find((computer) => computer.computerId === null)
         ?.load?.runs.find((run) => run.taskId === task.id);
@@ -107,7 +105,7 @@ test("a declared run waits visibly, starts after readings recover, and releases 
     await expect
       .poll(async () => {
         const view = await page.evaluate(() =>
-          window.infinitary.plugins.read("computers.resources", {}),
+          window.heygm.plugins.read("computers.resources", {}),
         );
         const home = view.computers.find((computer) => computer.computerId === null);
         const read = home?.reading.status === "fresh" ? home.reading.observation : undefined;
@@ -135,7 +133,7 @@ test("a declared run waits visibly, starts after readings recover, and releases 
  * time on that disk, never none". One task's declared run starts on such a disk; a second
  * task's run there waits for disk space, and its record says so with the free space.
  * Fixture: the real channel, native wrapper and disk watch; the development stand-in for
- * free space (`INFINITARY_DISK_FREE_GIB`, docs/e2e-contracts.md) reads 6 GiB.
+ * free space (`HEYGM_DISK_FREE_GIB`, docs/e2e-contracts.md) reads 6 GiB.
  * Signal: the line's own run facts and the task record's Run words.
  * Shared resources: none; the app's disposable data/HOME, keys and working folders only.
  */
@@ -143,7 +141,7 @@ test("a second declared run waits for disk space while its disk reads under 10 G
   const app = await launchApp({
     scenarios: [loadRun],
     withMockProvider: true,
-    env: { INFINITARY_DISK_FREE_GIB: "6" },
+    env: { HEYGM_DISK_FREE_GIB: "6" },
   });
   const works: string[] = [];
   try {
@@ -155,7 +153,7 @@ test("a second declared run waits for disk space while its disk reads under 10 G
       .poll(
         async () => {
           const view = await page.evaluate(() =>
-            window.infinitary.plugins.read("computers.resources", {}),
+            window.heygm.plugins.read("computers.resources", {}),
           );
           const reading = view.computers.find((computer) => computer.computerId === null)?.reading;
           return reading?.status === "fresh"
@@ -169,13 +167,13 @@ test("a second declared run waits for disk space while its disk reads under 10 G
       await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
       await promptInput(page).press("Enter");
       const key = await taskKey(page, title);
-      const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+      const task = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
         (task) => task.key === key,
       );
       if (!task) throw new Error("Missing declared-run task");
       const run = async () => {
         const view = await page.evaluate(() =>
-          window.infinitary.plugins.read("computers.resources", {}),
+          window.heygm.plugins.read("computers.resources", {}),
         );
         return view.computers
           .find((computer) => computer.computerId === null)

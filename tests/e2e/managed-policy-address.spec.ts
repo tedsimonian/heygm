@@ -43,14 +43,14 @@ function serve(
 }
 
 test("Policy address: a signed policy applies as a source Settings names, and a copy no pinned key signed turns every switch off", async () => {
-  const tls = collectorTlsFixture(scratchDir("infinitary-policy-address-tls-"));
+  const tls = collectorTlsFixture(scratchDir("heygm-policy-address-tls-"));
   const server = await policyServer(tls);
   const key = signingKey();
   serve(server, key, { serial: 3, disableBrowser: true });
-  const policyDir = scratchDir("infinitary-policy-");
+  const policyDir = scratchDir("heygm-policy-");
   namePolicyAddress(policyDir, server.url, [key.publicKey]);
   const app = await launchApp({
-    env: { INFINITARY_MANAGED_POLICY_DIR: policyDir, NODE_EXTRA_CA_CERTS: tls.caPath },
+    env: { HEYGM_MANAGED_POLICY_DIR: policyDir, NODE_EXTRA_CA_CERTS: tls.caPath },
   });
   try {
     const { page } = app;
@@ -74,11 +74,11 @@ test("Policy address: a signed policy applies as a source Settings names, and a 
       await expect(browser.locator("[data-policy-source]")).toHaveText(
         m.settingsPolicyFrom({ sources: server.url }),
       );
-      const effective = (await page.evaluate(() => window.infinitary.policy.get())).effective;
+      const effective = (await page.evaluate(() => window.heygm.policy.get())).effective;
       expect(effective).toEqual({ ...NO_POLICY, disableBrowser: true });
-      expect(server.seen[0]?.headers["user-agent"]).toMatch(/^Infinitary\/\S+$/);
+      expect(server.seen[0]?.headers["user-agent"]).toMatch(/^HeyGM\/\S+$/);
       expect(server.seen[0]?.headers.cookie).toBeUndefined();
-      const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+      const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
       if (evidence) {
         const section = settingsSection(page, "general").locator("[data-policy-section]");
         await regionShot(section, join(evidence, "policy-address-applied.png"));
@@ -101,11 +101,11 @@ test("Policy address: a signed policy applies as a source Settings names, and a 
         await expect(
           settingRow(page, `policy-${policyKey}`).locator("[data-policy-value]"),
         ).toHaveAttribute("data-policy-value", "off");
-      const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+      const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
       if (evidence) {
         writeFileSync(
           join(evidence, "policy-address-refused.json"),
-          JSON.stringify(await page.evaluate(() => window.infinitary.policy.get()), null, 2),
+          JSON.stringify(await page.evaluate(() => window.heygm.policy.get()), null, 2),
         );
         // Every switch on adds a row for each policy key, taller than the first picture's window.
         await resizeWindow(app.app, page, { width: 1280, height: 1400 });
@@ -126,14 +126,14 @@ test("Policy address: a signed policy applies as a source Settings names, and a 
 // sets shows on the same rows as one from a file on the computer, names the
 // address as its source, and refuses a change.
 test("Policy address: a channel and a runbook it alone locks show the address as their source and refuse a change", async () => {
-  const tls = collectorTlsFixture(scratchDir("infinitary-policy-address-tls-"));
+  const tls = collectorTlsFixture(scratchDir("heygm-policy-address-tls-"));
   const server = await policyServer(tls);
   const key = signingKey();
   serve(server, key, { serial: 1, updateChannel: "stable", runbooks: { lessons: false } });
-  const policyDir = scratchDir("infinitary-policy-");
+  const policyDir = scratchDir("heygm-policy-");
   namePolicyAddress(policyDir, server.url, [key.publicKey]);
   const app = await launchApp({
-    env: { INFINITARY_MANAGED_POLICY_DIR: policyDir, NODE_EXTRA_CA_CERTS: tls.caPath },
+    env: { HEYGM_MANAGED_POLICY_DIR: policyDir, NODE_EXTRA_CA_CERTS: tls.caPath },
   });
   try {
     const { page } = app;
@@ -141,12 +141,12 @@ test("Policy address: a channel and a runbook it alone locks show the address as
     // reading the policy; a Mac copy's updater reads the lock.
     await arrangeMacUpdates(app, "0.5.1-alpha.9", { stable: "0.5.0" });
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.policy.get())).effective)
+      .poll(async () => (await page.evaluate(() => window.heygm.policy.get())).effective)
       .toMatchObject({ updateChannel: "stable", runbooks: { lessons: false } });
     await resizeWindow(app.app, page, { width: 1280, height: 1000 });
     await pressWindowKey(app.app, ",", ["meta"]);
     await expect(settingsSection(page, "general")).toBeVisible();
-    const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+    const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
 
     await test.step("the Update channel row reads Stable from the address, with no choice", async () => {
       const row = settingRow(page, "update-channel");
@@ -155,9 +155,9 @@ test("Policy address: a channel and a runbook it alone locks show the address as
         m.settingsPolicyLockedFrom({ sources: server.url }),
       );
       await expect(row.getByRole("radio")).toHaveCount(0);
-      await expect(
-        page.evaluate(() => window.infinitary.update.setChannel("alpha")),
-      ).rejects.toThrow(m.settingsPolicyRefused({ setting: m.settingsPolicyUpdateChannel() }));
+      await expect(page.evaluate(() => window.heygm.update.setChannel("alpha"))).rejects.toThrow(
+        m.settingsPolicyRefused({ setting: m.settingsPolicyUpdateChannel() }),
+      );
       if (evidence) await regionShot(row, join(evidence, "policy-address-channel.png"));
     });
 
@@ -170,7 +170,7 @@ test("Policy address: a channel and a runbook it alone locks show the address as
       );
       await expect(lessons.getByRole("switch")).toHaveCount(0);
       await expect(
-        page.evaluate(() => window.infinitary.settings.setRunbook("lessons", true)),
+        page.evaluate(() => window.heygm.settings.setRunbook("lessons", true)),
       ).rejects.toThrow(
         m.settingsPolicyRefused({ setting: m.settingsPolicyRunbook({ name: "Lessons" }) }),
       );

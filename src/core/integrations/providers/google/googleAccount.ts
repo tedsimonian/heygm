@@ -95,7 +95,7 @@ export const SIGN_IN_AGAIN = "Google is signed out. Sign in again in Settings ->
 /** Drive's actions, and Docs' and Sheets', which Drive's one permission reaches too. */
 export const DRIVE_WIDE_ACTIONS = [...DRIVE_ACTIONS, ...DOCS_ACTIONS, ...SHEETS_ACTIONS];
 /** The id the probe asks Docs and Sheets about: no file has it, so neither reads one. */
-const PROBE_FILE = "infinitary-probe";
+const PROBE_FILE = "heygm-probe";
 /** A Drive, Docs or Sheets call on a sign-in without Drive's permission: nothing reaches Google. */
 const WITHOUT_DRIVE =
   "Not run: Drive, Docs and Sheets were not added to the captain's Google sign-in, so nothing reached Google. The captain chooses Sign in again on the Google row in Settings -> Integrations and presses Select all on Google's page; Gmail and Calendar keep working meanwhile.";
@@ -311,7 +311,7 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
       shared.register();
       const used = await options.keys.use({
         id: randomUUID(),
-        reason: "Infinitary renews your Google sign-in so Gmail, Calendar and Drive keep working.",
+        reason: "HeyGM renews your Google sign-in so Gmail, Calendar and Drive keep working.",
         broker: GOOGLE_BROKER,
         input: { ref },
       });
@@ -709,7 +709,7 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
           const used = await options.keys
             .use({
               id: randomUUID(),
-              reason: "Infinitary tells Google to forget the Google sign-in you removed.",
+              reason: "HeyGM tells Google to forget the Google sign-in you removed.",
               broker: GOOGLE_BROKER,
               input: { ref: record.key },
             })
@@ -956,7 +956,7 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
       return {
         id: place.id,
         account: record.account,
-        // A sign-in made with Infinitary's retired client has nothing to renew it.
+        // A sign-in made with HeyGM's retired client has nothing to renew it.
         health: !record.client && !runClient ? "needs_reauth" : record.health,
         ...(everyServiceBlocked(record) ? { blocked: true as const } : {}),
         actions: actionsOf(record),

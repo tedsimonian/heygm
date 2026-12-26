@@ -44,7 +44,7 @@ const TASK = "t-keeps";
 
 /**
  * A task started on Mac mini whose crewmate registered a stop for its dev
- * server and kept a nightly backup there, as `infinitary-stops-axi add` and
+ * server and kept a nightly backup there, as `heygm-stops-axi add` and
  * `keep` record them in its folder, then moved home by the captain.
  * `losing` loses that computer's first answer to the move's close on the
  * way, as a dropped link does, once the computer has run it.
@@ -221,7 +221,7 @@ describe("the stops and keeps a first mate's move left on the computer it moved 
     seedTask(home.tasks, { id: TASK, title: "website", prompt: "Back it up.", status: "idle" });
 
     // The old home's record, set aside by the move, with the task's stops registered there.
-    const aside = join(scratchDir("infinitary-moved-from-"), MOVED_AWAY_DIR, "move-1");
+    const aside = join(scratchDir("heygm-moved-from-"), MOVED_AWAY_DIR, "move-1");
     const registered = join(aside, "crewmates", TASK);
     const server = join(aside, "dev-server.pid");
     mkdirSync(aside, { recursive: true });

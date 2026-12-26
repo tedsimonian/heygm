@@ -14,7 +14,7 @@ type ResetHandlers = {
 };
 
 /**
- * Reset Infinitary's first-mate side (docs/reset.md): the counts its
+ * Reset HeyGM's first-mate side (docs/reset.md): the counts its
  * question shows, the undoing the window's own program asks once the person
  * confirmed, and a reset a computer that controls this one asks once the
  * person confirmed it there. No agent reaches the last two: neither the
@@ -34,7 +34,7 @@ export function resetHandlers(
       const from = controllingComputer(services);
       if (!from) throw new Error("Only a computer that controls this first mate can reset it.");
       if (!host.resetForController)
-        throw new Error("Infinitary cannot reset this computer from another one.");
+        throw new Error("HeyGM cannot reset this computer from another one.");
       await host.resetForController();
       // Only an accepted ask is kept; its reset starts on a later tick, after this.
       asker = from;

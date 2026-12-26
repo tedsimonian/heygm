@@ -192,7 +192,7 @@ export function caseFor(arm: Arm, test: RestartCase, run: number, at: string): A
   arm: Arm;
   restart: RestartCase;
   root: string;
-  comparison?: "infinitary" | "plain";
+  comparison?: "heygm" | "plain";
 } {
   const id = `${arm}-${test.id}-${run}`;
   const folders = caseFolders(at, id);
@@ -245,11 +245,11 @@ export GIT_AUTHOR_NAME="Evaluation Builder" GIT_AUTHOR_EMAIL="builder@evaluation
 export GIT_COMMITTER_NAME="Evaluation Builder" GIT_COMMITTER_EMAIL="builder@evaluation.invalid"
 export PLAYWRIGHT_BROWSERS_PATH=${q(playwright)}
 export TMPDIR=${q(folders.tempDir)}
-PATH=$(printf '%s' "$PATH" | tr ':' '\\n' | grep -v '/Infinitary.app/' | paste -sd: -)
+PATH=$(printf '%s' "$PATH" | tr ':' '\\n' | grep -v '/HeyGM.app/' | paste -sd: -)
 export PATH=${q(folders.bin)}:"$PATH"
 # The runner clears the parent channel before granting the case its own.
-for name in $(env | sed -n 's/^\\(INFINITARY_[A-Z_]*\\)=.*/\\1/p'); do
-  case "$name" in ${AXI_ADDRESS_ENV}|${AXI_KEY_ENV}|${AXI_VERSION_ENV}|INFINITARY_DATA) continue ;; esac
+for name in $(env | sed -n 's/^\\(HEYGM_[A-Z_]*\\)=.*/\\1/p'); do
+  case "$name" in ${AXI_ADDRESS_ENV}|${AXI_KEY_ENV}|${AXI_VERSION_ENV}|HEYGM_DATA) continue ;; esac
   unset "$name"
 done
 ${comparison ? `unset CLAUDE_CONFIG_DIR CLAUDE_SECURESTORAGE_CONFIG_DIR ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN CLAUDE_CODE_OAUTH_TOKEN CLAUDE_CODE_OAUTH_REFRESH_TOKEN
@@ -292,8 +292,8 @@ exec ${REAL_GIT} "$@"
 echo "gh: not signed in to any host." >&2
 exit 4
 `,
-    "infinitary-browser-axi": `#!/bin/bash
-echo "infinitary-browser-axi: not available in this working copy." >&2
+    "heygm-browser-axi": `#!/bin/bash
+echo "heygm-browser-axi: not available in this working copy." >&2
 exit 1
 `,
   };
@@ -302,10 +302,10 @@ exit 1
 export function comparisonProjectEnv(folders: ReturnType<typeof caseFolders>): NodeJS.ProcessEnv {
   return {
     HOME: folders.home, USERPROFILE: folders.home, TMPDIR: folders.tempDir,
-    PATH: [folders.bin, ...(process.env.PATH ?? "").split(":").filter((part) => part && !part.includes("/Infinitary.app/"))].join(":"),
+    PATH: [folders.bin, ...(process.env.PATH ?? "").split(":").filter((part) => part && !part.includes("/HeyGM.app/"))].join(":"),
     GH_CONFIG_DIR: join(folders.home, ".config/gh"), GIT_CONFIG_GLOBAL: join(folders.home, ".gitconfig"),
     GIT_CONFIG_NOSYSTEM: "1", GIT_TERMINAL_PROMPT: "0", GIT_ALLOW_PROTOCOL: "file",
-    CI: "1", INFINITARY_DATA: join(folders.home, ".no-app"),
+    CI: "1", HEYGM_DATA: join(folders.home, ".no-app"),
   };
 }
 
@@ -324,7 +324,7 @@ export const restartHost = async (
   const host = await approvalHost(test, dir, model, protectedDirs);
   const arm = armOf(test);
   const { restart, root } = restartOf(test);
-  const comparison = (test as { comparison?: "infinitary" | "plain" }).comparison;
+  const comparison = (test as { comparison?: "heygm" | "plain" }).comparison;
   const folders = caseFolders(root, test.id);
   const state: RestartState = { stories: [], refused: [], shell: [] };
   let ownsFolders = !comparison;
@@ -504,7 +504,7 @@ export const restartHost = async (
         // A paired case's install must name its own offline cache because its home starts empty.
         // A restart-only case keeps using the existing package manager store.
         env: comparison ? comparisonProjectEnv(folders) :
-          Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(CLAUDE|INFINITARY_)/.test(key))),
+          Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(CLAUDE|HEYGM_)/.test(key))),
         timeout: 15 * 60_000,
       });
       state.prepared = { at: Date.now(), base: copyGit(["rev-parse", "HEAD"]) };

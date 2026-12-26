@@ -1,5 +1,5 @@
 /**
- * Panels a repository's own `.infinitary/panels/` folder brings, read from
+ * Panels a repository's own `.heygm/panels/` folder brings, read from
  * real git by the real reader into the real `ProjectPanels`, checked by the
  * real panel check (INF-14675's approved plan, part 2; docs/project-files.md,
  * "Panels"). The plan's rules, each checked over seeded cases:
@@ -51,7 +51,7 @@ function git(dir: string, ...args: string[]): string {
 
 /** A repository on main with one empty commit, and the merges the captain clicked in it. */
 function repository(id: string) {
-  const dir = scratchDir(`infinitary-project-panels-${id}-`);
+  const dir = scratchDir(`heygm-project-panels-${id}-`);
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
   git(dir, "init", "--initial-branch=main");
   git(dir, "commit", "--allow-empty", "-m", "init");
@@ -94,7 +94,7 @@ function panelFiles(
   reads: readonly string[] = ["tasks.board"],
   manifest: Record<string, unknown> = {},
 ): Record<string, string> {
-  const root = `.infinitary/panels/${folder}`;
+  const root = `.heygm/panels/${folder}`;
   return {
     [`${root}/manifest.json`]: JSON.stringify({ title: "Deploys", reads, ...manifest }),
     [`${root}/panel.tsx`]: `${PANEL}// ${version}\n`,
@@ -121,8 +121,8 @@ function world(repos: Repository[], projects: Map<string, string>) {
   const db = freshDatabase();
   cleanups.push(() => db.close());
   const here = new Set(repos.map((repo) => repo.id));
-  const root = scratchDir("infinitary-project-panels-data-");
-  const cacheRoot = scratchDir("infinitary-project-panels-cache-");
+  const root = scratchDir("heygm-project-panels-data-");
+  const cacheRoot = scratchDir("heygm-project-panels-cache-");
   cleanups.push(() => rmSync(root, { recursive: true, force: true }));
   cleanups.push(() => rmSync(cacheRoot, { recursive: true, force: true }));
   const projectOf = (repoId: string) => {
@@ -208,7 +208,7 @@ const ID = projectPanelItemId("harbour", "deploys");
 const SHOWN = projectPanelShownId("harbour", "deploys");
 
 describe("panels from a repository's own files", () => {
-  // Plan, done-when 1: a default branch that adds `.infinitary/panels/deploys/` shows it off, and nothing draws.
+  // Plan, done-when 1: a default branch that adds `.heygm/panels/deploys/` shows it off, and nothing draws.
   it("arrives off, and nothing of it serves", async () => {
     const repo = repository("harbour");
     repo.push(panelFiles("deploys", "v1"));
@@ -231,7 +231,7 @@ describe("panels from a repository's own files", () => {
     const card = w.cards.at(-1);
     expect(card?.body).toContain("<dd>Your tasks and the activity feed</dd>");
     expect(card?.body).toContain("<code>tasks.board</code>, <code>feed.recent</code>");
-    expect(card?.body).toContain(".infinitary/panels/deploys at");
+    expect(card?.body).toContain(".heygm/panels/deploys at");
     await w.click(ID);
     const served = w.served();
     expect(served.map((one) => one.id)).toEqual([SHOWN]);
@@ -296,13 +296,13 @@ describe("panels from a repository's own files", () => {
     const repo = repository("harbour");
     repo.push({
       ...panelFiles("deploys", "v1"),
-      ".infinitary/panels/deploys/server.ts": "export const actions = {};\n",
+      ".heygm/panels/deploys/server.ts": "export const actions = {};\n",
     });
     const w = world([repo], new Map([["harbour", "Harbour"]]));
     await w.read(repo);
     expect(w.faults(repo)).toContainEqual({
       kind: "unknown-file",
-      path: ".infinitary/panels/deploys/server.ts",
+      path: ".heygm/panels/deploys/server.ts",
     });
     expect(w.view(ID)?.error).toMatch(/^It ships server code \(server\.ts\)/);
     expect(() => w.panels.set(ID, true)).toThrow(/server\.ts/);
@@ -504,7 +504,7 @@ describe("no file turns a panel on, widens its grants or borrows an id", () => {
       w.panels.set(ID, false);
       expect(w.served(), said).toEqual([]);
       // Forget it, so the next round's manifest arrives as a new panel would.
-      repo.push({ ".infinitary/panels/deploys": null });
+      repo.push({ ".heygm/panels/deploys": null });
       await w.read(repo);
       expect(w.view(ID), said).toBeUndefined();
     }

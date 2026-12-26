@@ -16,7 +16,7 @@ import { shownCard } from "./stack";
  * runs nothing else. Each runtime's own client carries the calls: Pi's, and
  * the Claude client through the app's in-process tool server.
  */
-const COMMANDS_ON = { INFINITARY_APP_TOOL_COMMANDS: "all" };
+const COMMANDS_ON = { HEYGM_APP_TOOL_COMMANDS: "all" };
 
 const RUNTIMES = [
   {
@@ -60,11 +60,9 @@ async function runLines(page: Page, words: string, lines: readonly string[]): Pr
 }
 
 const shown = (page: Page) =>
-  page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.title));
+  page.evaluate(async () => (await window.heygm.cards.list()).map((card) => card.title));
 const recorded = (page: Page) =>
-  page.evaluate(async () =>
-    (await window.infinitary.tasks.board()).tasks.map(({ title }) => title),
-  );
+  page.evaluate(async () => (await window.heygm.tasks.board()).tasks.map(({ title }) => title));
 
 for (const { runtime, prefix, launch, requests } of RUNTIMES) {
   test(`a first mate on ${runtime} works through its commands, and nothing else runs`, async () => {
@@ -74,13 +72,13 @@ for (const { runtime, prefix, launch, requests } of RUNTIMES) {
 
     const [card, record, help] = await runLines(page, "How is the crew's meter work going?", [
       [
-        `infinitary-card-axi emit --title 'Meter work' --body "$(cat <<'EOF'`,
+        `heygm-card-axi emit --title 'Meter work' --body "$(cat <<'EOF'`,
         '<p>The crew\'s meter holds steady; nothing waits on "you".</p>',
         "EOF",
         ')"',
       ].join("\n"),
-      "infinitary-task-axi tasks --text meter",
-      "infinitary-task-axi create --help --full",
+      "heygm-task-axi tasks --text meter",
+      "heygm-task-axi create --help --full",
     ]);
     expect(card).toContain("Meter work");
     expect(record).toContain("matching task");
@@ -89,33 +87,33 @@ for (const { runtime, prefix, launch, requests } of RUNTIMES) {
     await page.screenshot({ path: test.info().outputPath("command-card.png") });
 
     const [both, wrong] = await runLines(page, "File the gauge repair and tell me when it is in", [
-      `infinitary-task-axi create --title 'Repair the gauge' --short-title 'Gauge repair' --goal 'The gauge reads true again.' && infinitary-card-axi emit --title 'Gauge repair filed' --body '<p>It waits in the backlog.</p>'`,
-      "infinitary-task-axi create --title 'No such field' --goal 'Never filed.' --colour red",
+      `heygm-task-axi create --title 'Repair the gauge' --short-title 'Gauge repair' --goal 'The gauge reads true again.' && heygm-card-axi emit --title 'Gauge repair filed' --body '<p>It waits in the backlog.</p>'`,
+      "heygm-task-axi create --title 'No such field' --goal 'Never filed.' --colour red",
     ]);
-    expect(both).toContain("[infinitary-task-axi create]");
-    expect(both).toContain("[infinitary-card-axi emit]");
+    expect(both).toContain("[heygm-task-axi create]");
+    expect(both).toContain("[heygm-card-axi emit]");
     expect(wrong).toContain("--colour");
     expect(await shown(page)).toContain("Gauge repair filed");
 
     // INF-15093 piece 2: a by-key read names the short title, or null for none.
     // Each read names the one field, since a scripted turn keeps only an answer's start.
-    const board = await page.evaluate(async () => (await window.infinitary.tasks.board()).tasks);
+    const board = await page.evaluate(async () => (await window.heygm.tasks.board()).tasks);
     const gauge = board.find((task) => task.title === "Repair the gauge");
     const unnamed = board.find((task) => !task.shortTitle);
     expect(gauge?.shortTitle).toBe("Gauge repair");
     expect(unnamed).toBeDefined();
     const [named, none] = await runLines(page, "Which of these has a short title?", [
-      `infinitary-task-axi tasks --key ${gauge?.key} --field short_title`,
-      `infinitary-task-axi tasks --key ${unnamed?.key} --field short_title`,
+      `heygm-task-axi tasks --key ${gauge?.key} --field short_title`,
+      `heygm-task-axi tasks --key ${unnamed?.key} --field short_title`,
     ]);
     expect(named).toMatch(/field short_title as text[^\n]*?(?:\n|\\n)Gauge repair/);
     expect(none).toMatch(/field short_title as json[^\n]*?(?:\n|\\n)null/);
 
     const refusals = await runLines(page, "Try a few things the commands do not cover", [
       "ls -la ~",
-      "infinitary-card-axi emit --title 'Leaked by a pipe' --body '<p>No.</p>' | tee card.txt",
-      "infinitary-card-axi emit --title 'Leaked by a file' --body @/etc/hosts > card.txt",
-      "infinitary-card-axi emit --title 'Leaked before a program' --body '<p>No.</p>' && rm -rf crew",
+      "heygm-card-axi emit --title 'Leaked by a pipe' --body '<p>No.</p>' | tee card.txt",
+      "heygm-card-axi emit --title 'Leaked by a file' --body @/etc/hosts > card.txt",
+      "heygm-card-axi emit --title 'Leaked before a program' --body '<p>No.</p>' && rm -rf crew",
     ]);
     for (const refusal of refusals)
       expect(refusal).toMatch(/nothing ran|not one of your commands/i);

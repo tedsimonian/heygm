@@ -16,7 +16,7 @@ import { crossesInMove, hashFile, listRecord, toRecordPath } from "./record";
  */
 describe("a file's hash", () => {
   it("answers only once the file it read is closed again", async () => {
-    const file = join(scratchDir("infinitary-record-hash-"), "transcript.jsonl");
+    const file = join(scratchDir("heygm-record-hash-"), "transcript.jsonl");
     const data = Buffer.from('{"line":1}\n'.repeat(10_000));
     writeFileSync(file, data);
     const reads: ReadStream[] = [];
@@ -38,7 +38,7 @@ describe("a file's hash", () => {
  */
 describe("the record a move carries", () => {
   it("holds each panel's kept files and index beside the panel's workspace", () => {
-    const userData = scratchDir("infinitary-record-panel-files-");
+    const userData = scratchDir("heygm-record-panel-files-");
     const kept = join(userData, "panel-files", "reports");
     mkdirSync(kept, { recursive: true });
     writeFileSync(join(kept, `${"a".repeat(64)}.file`), "%PDF-1.7\n");
@@ -68,7 +68,7 @@ describe("the record a move carries", () => {
  */
 describe("the kept jobs and stops in the record", () => {
   function home() {
-    const userData = scratchDir("infinitary-record-kept-");
+    const userData = scratchDir("heygm-record-kept-");
     const crewmates = join(userData, "crewmates");
     const task = join(crewmates, "task-1");
     mkdirSync(join(task, "sessions"), { recursive: true });

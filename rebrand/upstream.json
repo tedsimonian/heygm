@@ -1,0 +1,14 @@
+{
+  "name": "Infinitary",
+  "slug": "infinitary",
+  "constant": "INFINITARY",
+  "handle": "getinfinitary",
+  "domain": "getinfinitary.com",
+  "githubOwner": "infinitary-labs",
+  "githubRepo": "infinitary-apps",
+  "maker": "Infinitary Labs, Inc.",
+  "makerShort": "Infinitary Labs",
+  "appleTeamId": "Y44V95NP6K",
+  "appleTeamIdOlder": "9T2J7MNUP9",
+  "appStoreId": "6838484382"
+}

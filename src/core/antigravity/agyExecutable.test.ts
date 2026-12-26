@@ -59,7 +59,7 @@ describe("resolveAgyExecutable on Windows", () => {
 
   it("refuses a copy inside app.asar on Windows", () => {
     const asarDir =
-      "C:\\Users\\Ada Lovelace\\AppData\\Local\\Programs\\Infinitary\\resources\\app.asar\\bin";
+      "C:\\Users\\Ada Lovelace\\AppData\\Local\\Programs\\HeyGM\\resources\\app.asar\\bin";
     const disk = windowsDisk([`${asarDir}\\agy.exe`]);
     expect(
       resolveAgyExecutable(

@@ -30,7 +30,7 @@ Started by hand on `main`, it is a dry run whose summary says what it would canc
 A crewmate registers a stop with each request of those four workflows, on a `tmp/` branch too, once GitHub answers with the run's address:
 
 ```sh
-infinitary-stops-axi add --label "the requested phone check, if it still waits" 'node scripts/ended-requests.mjs https://github.com/<owner>/<project>/actions/runs/<id>'
+heygm-stops-axi add --label "the requested phone check, if it still waits" 'node scripts/ended-requests.mjs https://github.com/<owner>/<project>/actions/runs/<id>'
 ```
 
 The app runs the stop when the task closes for any reason (`docs/leftover-programs.md`), through the computer's own `gh`, and it cancels the run only while its jobs all still wait.

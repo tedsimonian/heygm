@@ -11,7 +11,7 @@ import { openSize, openWindow } from "./window";
 // box, out of the row's own reach, so the window's Escape is what folds it.
 
 const PROJECTS = [
-  { repoId: "repo-inf", name: "infinitary", key: "INF" },
+  { repoId: "repo-inf", name: "heygm", key: "INF" },
   { repoId: "repo-web", name: "website", key: "WEB" },
   { repoId: "repo-lab", name: "quota-lab", key: "LAB" },
 ];
@@ -24,7 +24,7 @@ const WORK = [
   { id: "lab-1", title: "Read the quota ledger again", repoId: "repo-lab" },
 ];
 
-/** The tasks that wait on the captain: one in infinitary, one in quota-lab. */
+/** The tasks that wait on the captain: one in heygm, one in quota-lab. */
 const WAITS_ON = ["inf-1", "lab-1"];
 
 /** How lit a crewmate's model name is on the stage: its anchor's opacity, or null before it draws. */

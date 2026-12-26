@@ -25,7 +25,7 @@ describe("atUtilityQos", () => {
     const run = spawnSync(command.file, command.args, { encoding: "utf8" });
     expect(run.stdout).toBe("one-two");
     expect(run.status).toBe(3);
-    const missing = atUtilityQos("infinitary-no-such-program", []);
+    const missing = atUtilityQos("heygm-no-such-program", []);
     expect(() => execFileSync(missing.file, missing.args, { stdio: "ignore" })).toThrow();
   });
 

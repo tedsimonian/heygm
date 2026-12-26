@@ -170,7 +170,7 @@ async function branchingTask() {
 
 /** The private refs starting work arrived under in the task's working copy there. */
 const carriedRefs = async (work: string) =>
-  (await git(work, ["for-each-ref", "--format=%(refname)", "refs/infinitary/sources/"]))
+  (await git(work, ["for-each-ref", "--format=%(refname)", "refs/heygm/sources/"]))
     .split("\n")
     .filter(Boolean);
 
@@ -192,7 +192,7 @@ describe("a task that branches from work kept here, over the real connection", (
     expect(brief).toContain("git status --porcelain");
     // Here the branch is untouched and no stand-in is left.
     expect(await git(project.home, ["rev-parse", "release/1.2"])).toBe(tip);
-    expect(await git(project.home, ["for-each-ref", "refs/infinitary/kept/"])).toBe("");
+    expect(await git(project.home, ["for-each-ref", "refs/heygm/kept/"])).toBe("");
     expect(
       startWakesOf(home, "t-next").filter((wake) => wake.facts.kind === "queued-start-failed"),
     ).toEqual([]);
@@ -396,15 +396,13 @@ describe("a part that combines others, over the real connection", () => {
     // One ref per part, each under its own name, each at that part's commit.
     const carried = await carriedRefs(work);
     expect(carried.sort()).toEqual(
-      parts.map((part) => `refs/infinitary/sources/t-both-${part.id}`).sort(),
+      parts.map((part) => `refs/heygm/sources/t-both-${part.id}`).sort(),
     );
     for (const [at, part] of parts.entries())
-      expect(await git(work, ["rev-parse", `refs/infinitary/sources/t-both-${part.id}`])).toBe(
-        tips[at],
-      );
+      expect(await git(work, ["rev-parse", `refs/heygm/sources/t-both-${part.id}`])).toBe(tips[at]);
     const brief = JSON.stringify(api.requests.at(-1)?.body);
     expect(brief).toContain(
-      `1. ${keys[0]} \\"Meter cap\\": refs/infinitary/sources/t-both-t-part-0; 2. ${keys[1]} \\"Gauge cap\\": refs/infinitary/sources/t-both-t-part-1.`,
+      `1. ${keys[0]} \\"Meter cap\\": refs/heygm/sources/t-both-t-part-0; 2. ${keys[1]} \\"Gauge cap\\": refs/heygm/sources/t-both-t-part-1.`,
     );
     expect(brief).toContain("has been copied into this repository at the ref named");
     expect(

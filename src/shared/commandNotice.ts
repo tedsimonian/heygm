@@ -3,7 +3,7 @@ import * as m from "./i18n/messages.generated";
 import { START_STEPS } from "./startStep";
 
 /**
- * The notice over the whole window opened beside Infinitary started by a
+ * The notice over the whole window opened beside HeyGM started by a
  * command, once that no longer runs (docs/run.md, "When the command
  * stops"; design skill `components/devices/CommandStopped.prompt.md`).
  * The window never starts a first mate of its own while it waits: it
@@ -118,9 +118,9 @@ export const COMMAND_NOTICE_WORDS = {
           ? m.commandNoticeTitle()
           : notice.ending === "updated"
             ? notice.state === "waiting"
-              ? "Infinitary is updating"
-              : "Infinitary was updated"
-            : "Infinitary stopped",
+              ? "HeyGM is updating"
+              : "HeyGM was updated"
+            : "HeyGM stopped",
   line: (notice: CommandNotice): string => {
     if (notice.start?.repeat) return m.commandNoticeRepeat();
     if (notice.start && notice.state === "waiting") return m.commandNoticeWait();
@@ -132,19 +132,19 @@ export const COMMAND_NOTICE_WORDS = {
     if (notice.byWindow) return byWindowLine(notice);
     if (notice.state === "waiting")
       return notice.ending === "updated"
-        ? "Infinitary started by a command is starting again on its new version. This window waits for it."
-        : "Infinitary started by a command stopped and is starting again. This window waits for it.";
+        ? "HeyGM started by a command is starting again on its new version. This window waits for it."
+        : "HeyGM started by a command stopped and is starting again. This window waits for it.";
     switch (notice.ending) {
       case "updated":
-        return "Infinitary started by a command ended for its update and has not started again. Start it here to carry on in this window.";
+        return "HeyGM started by a command ended for its update and has not started again. Start it here to carry on in this window.";
       case "crashed":
-        return "Infinitary started by a command stopped without saying why and has not started again. Start it here to carry on in this window.";
+        return "HeyGM started by a command stopped without saying why and has not started again. Start it here to carry on in this window.";
       case "not-answering":
-        return "Infinitary started by a command is running but not answering. Wait for it, or start it here to stop it and carry on in this window.";
+        return "HeyGM started by a command is running but not answering. Wait for it, or start it here to stop it and carry on in this window.";
       case "start-failed":
-        return "Infinitary started by a command could not start. Start it here to carry on in this window.";
+        return "HeyGM started by a command could not start. Start it here to carry on in this window.";
       default:
-        return "Infinitary started by a command was stopped, so your first mate is not running. Start it here to carry on in this window.";
+        return "HeyGM started by a command was stopped, so your first mate is not running. Start it here to carry on in this window.";
     }
   },
   get startHere() {

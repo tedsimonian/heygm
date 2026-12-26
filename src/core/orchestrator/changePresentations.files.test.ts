@@ -80,7 +80,7 @@ async function saved(card: ShownFiles, name: string, home: string): Promise<stri
 }
 
 async function arrange(how: { gitDir?: (worktree: string) => string; homeDir?: string } = {}) {
-  const root = scratchDir("infinitary-story-files-");
+  const root = scratchDir("heygm-story-files-");
   const cards = join(root, "cards");
   const home = how.homeDir ?? join(root, "home-cards");
   const worktree = join(root, "work");
@@ -348,7 +348,7 @@ describe("a merge card's files from its saved story", () => {
 
   it("keeps a file it cannot read at the pushed version, and republishes", async () => {
     // The home's copy of the task's commits lacks the pushed version: nothing proves the guide gone.
-    const at = await arrange({ gitDir: () => join(scratchDir("infinitary-story-files-"), "none") });
+    const at = await arrange({ gitDir: () => join(scratchDir("heygm-story-files-"), "none") });
     const staged = await at.stage([{ path: "docs/meter-guide.md" }]);
     await at.service.prepare(TASK, staged, at.forge);
     await at.service.publish(TASK, 1, at.forge, BRANCH, at.draft.title, "pending");
@@ -361,7 +361,7 @@ describe("a merge card's files from its saved story", () => {
   });
 
   it("keeps a file the home cannot copy again, drops a removed one, and republishes", async () => {
-    const blocked = join(scratchDir("infinitary-story-files-"), "a-file");
+    const blocked = join(scratchDir("heygm-story-files-"), "a-file");
     writeFileSync(blocked, "not a folder");
     const at = await arrange({ homeDir: join(blocked, "cards") });
     const staged = await at.stage([

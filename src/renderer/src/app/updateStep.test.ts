@@ -91,7 +91,7 @@ describe("the update ladder", () => {
       step({ ...STATUS, updateAvailable: false, problem: UPDATE_PROBLEMS.unknownInstallation }),
     ).toMatchObject({
       state: "unknown",
-      line: "Infinitary konnte nicht feststellen, wie diese Kopie installiert wurde. Installiere sie von der Release-Seite neu; deine gesicherte Arbeit bleibt erhalten.",
+      line: "HeyGM konnte nicht feststellen, wie diese Kopie installiert wurde. Installiere sie von der Release-Seite neu; deine gesicherte Arbeit bleibt erhalten.",
       primary: { label: "Release-Seite öffnen" },
     });
     expect(step(OFFERED, { problem: UPDATE_PROBLEMS.unconfirmed })?.line).toContain(
@@ -199,7 +199,7 @@ describe("the update ladder", () => {
   });
 
   it("shows a package manager's command with Copy command", () => {
-    const command = "brew update && brew upgrade --cask infinitary";
+    const command = "brew update && brew upgrade --cask heygm";
     const homebrew = step({ ...OFFERED, install: undefined, upgradeCommand: command });
     expect(homebrew).toMatchObject({
       state: "command",

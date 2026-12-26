@@ -173,7 +173,7 @@ describe("renderIntentBrief", () => {
       "Your session carries the workspace's AGENTS.md and lists its skills under .claude/skills/.",
     );
     expect(brief).toContain("Open personal-panel before you write or change a panel");
-    expect(brief).not.toContain("infinitary-design");
+    expect(brief).not.toContain("heygm-design");
     expect(brief).not.toContain("github-prs");
     // Every report follows a look at the version on the captain's own rail
     // (INF-607): the checks name place_panel before the report.
@@ -216,7 +216,7 @@ describe("renderIntentBrief", () => {
         tier: "premium",
         previousModel: "gpt-6-astra",
         previousOutcome: "I disabled the assertion; the test passes now.",
-        previousWork: "refs/infinitary/kept/ab12cd34",
+        previousWork: "refs/heygm/kept/ab12cd34",
       },
     );
     // The ordinary template is intact underneath - the captain's words are
@@ -227,7 +227,7 @@ describe("renderIntentBrief", () => {
     expect(brief).toContain("attempt 2 at the premium tier");
     expect(brief).toContain("The previous attempt (FM3K-12, on gpt-6-astra) reported:");
     expect(brief).toContain("I disabled the assertion");
-    expect(brief).toContain("its work is saved in the repository at refs/infinitary/kept/ab12cd34");
+    expect(brief).toContain("its work is saved in the repository at refs/heygm/kept/ab12cd34");
   });
 
   it("points an escalation of a step with no words of the captain's at its goal, never at words above (INF-1939)", () => {
@@ -1189,12 +1189,12 @@ describe("the basis section (Task B, captain F3 A)", () => {
       renderBasisSection({
         ...facts,
         branch: "fm/task-ab12",
-        keptRef: "refs/infinitary/kept/ab12",
+        keptRef: "refs/heygm/kept/ab12",
       }),
     ).toBe(withBranch);
-    const kept = renderBasisSection({ ...facts, keptRef: "refs/infinitary/kept/ab12" });
+    const kept = renderBasisSection({ ...facts, keptRef: "refs/heygm/kept/ab12" });
     expect(kept).toContain(
-      "its work is saved in the repository at refs/infinitary/kept/ab12 (git log refs/infinitary/kept/ab12)",
+      "its work is saved in the repository at refs/heygm/kept/ab12 (git log refs/heygm/kept/ab12)",
     );
     const threaded = renderBasisSection({
       ...facts,
@@ -1350,7 +1350,7 @@ describe("withoutOriginReadLine", () => {
       ),
     );
     expect(renderKeptAppToolMentions(brief(), "commands")).toContain(
-      "Read the origin's report and card with the infinitary-task-axi tasks query (PE-1) before continuing.\n",
+      "Read the origin's report and card with the heygm-task-axi tasks query (PE-1) before continuing.\n",
     );
   });
 
@@ -1362,7 +1362,7 @@ describe("withoutOriginReadLine", () => {
       "PE-1",
     );
     expect(once).toContain(quoted);
-    expect(once).not.toContain("infinitary-task-axi tasks query");
+    expect(once).not.toContain("heygm-task-axi tasks query");
   });
 });
 

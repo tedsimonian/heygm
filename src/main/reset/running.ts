@@ -2,7 +2,7 @@ import { askedResetMark, type ResetOutsideKind, writeResetMark } from "@core/res
 import type { ResetAnswer } from "@shared/reset";
 
 /**
- * Reset Infinitary, once the person confirmed it in Settings → General
+ * Reset HeyGM, once the person confirmed it in Settings → General
  * (docs/reset.md, "Before it quits"). The system confirms the person at
  * this computer; then the first mate undoes what its own
  * side set up elsewhere; this program clears what only it reaches; the mark

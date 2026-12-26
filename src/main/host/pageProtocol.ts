@@ -198,7 +198,7 @@ function isAskKind(kind: string): kind is HostAskKind {
  */
 const IN_PAGE_LISTS = `(() => {
   const sheet = new CSSStyleSheet();
-  sheet.replaceSync("@layer infinitary-lists { select, ::picker(select) { appearance: base-select !important; } }");
+  sheet.replaceSync("@layer heygm-lists { select, ::picker(select) { appearance: base-select !important; } }");
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
 })();`;
 

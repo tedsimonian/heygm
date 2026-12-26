@@ -21,7 +21,7 @@ const template = readFileSync(
   "utf8",
 );
 const version = agreementVersion(agreement);
-const project = { owner: "infinitary-labs", repo: "infinitary-apps" };
+const project = { owner: "tedsimonian", repo: "heygm-apps" };
 
 // Users and the Actions bot as GitHub's API returns them (pull request 12
 // of this project, and the account an Actions token writes as).
@@ -44,18 +44,18 @@ function pullRequest({
   body?: string;
   own?: boolean;
 } = {}) {
-  const head = own ? "infinitary-labs/infinitary-apps" : `${author.login}/infinitary-apps`;
+  const head = own ? "tedsimonian/heygm" : `${author.login}/heygm-apps`;
   return {
     number,
-    html_url: `https://github.com/infinitary-labs/infinitary-apps/pull/${number}`,
+    html_url: `https://github.com/tedsimonian/heygm/pull/${number}`,
     user: author,
     body,
     head: {
-      ref: own ? "infinitary-batch/3f81080a" : "fix-typo",
+      ref: own ? "heygm-batch/3f81080a" : "fix-typo",
       sha: "13be2c2de5f22816e99d1e7b0499d5efbd262fad",
       repo: { full_name: head },
     },
-    base: { ref: "main", repo: { full_name: "infinitary-labs/infinitary-apps" } },
+    base: { ref: "main", repo: { full_name: "tedsimonian/heygm" } },
   };
 }
 
@@ -89,7 +89,7 @@ function gitHub({
       id: next++,
       user,
       body,
-      html_url: `https://github.com/infinitary-labs/infinitary-apps/issues/${issue}#issuecomment-${next}`,
+      html_url: `https://github.com/tedsimonian/heygm/issues/${issue}#issuecomment-${next}`,
     };
     comments.set(issue, [...(comments.get(issue) ?? []), comment]);
     return comment;
@@ -192,9 +192,7 @@ describe("the contributor agreement check", () => {
     const asks = api.commentsOn(pull.number);
     expect(asks).toHaveLength(1);
     expect(asks[0]?.body).toContain(SENTENCE.replace("Contributor License Agreement", "["));
-    expect(asks[0]?.body).toContain(
-      "https://github.com/infinitary-labs/infinitary-apps/blob/main/CLA.md",
-    );
+    expect(asks[0]?.body).toContain("https://github.com/tedsimonian/heygm/blob/main/CLA.md");
     expect(api.entries()).toEqual([]);
     expect(api.statuses.map((s) => s.state)).toEqual(["failure", "failure"]);
   });
@@ -206,7 +204,7 @@ describe("the contributor agreement check", () => {
     const reply = api.add(
       pull.number,
       contributor,
-      "I agree that my submission is governed by the [Contributor License Agreement](https://github.com/infinitary-labs/infinitary-apps/blob/main/CLA.md)",
+      "I agree that my submission is governed by the [Contributor License Agreement](https://github.com/tedsimonian/heygm/blob/main/CLA.md)",
     );
     expect(await check({ ...api, core, agreement, now, context: replied(pull, reply) })).toBe(
       "accepted now",
@@ -312,7 +310,7 @@ describe("the contributor agreement check", () => {
 // so it never runs the pull request's own code (docs/public-ci.md).
 describe("contributor-agreement.yml", () => {
   type Step = { uses?: string; with?: Record<string, unknown>; run?: string };
-  const workflow = loadYamlFile(".github/workflows/contributor-agreement.yml") as {
+  const workflow = loadYamlFile(".github/upstream-workflows/contributor-agreement.yml") as {
     on: Record<string, unknown>;
     jobs: Record<
       string,
@@ -320,7 +318,7 @@ describe("contributor-agreement.yml", () => {
     >;
   };
   const text = readFileSync(
-    new URL("../.github/workflows/contributor-agreement.yml", import.meta.url),
+    new URL("../.github/upstream-workflows/contributor-agreement.yml", import.meta.url),
     "utf8",
   );
 

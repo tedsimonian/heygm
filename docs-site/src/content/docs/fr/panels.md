@@ -3,7 +3,7 @@ title: Panneaux
 description: Les panneaux se trouvent sur les côtés gauche et droit de la fenêtre et affichent vos tâches, l’activité de votre équipage et tout ce que vous demandez à votre second de construire.
 ---
 
-Un panneau est un cadre sur le côté de la fenêtre d’Infinitary.
+Un panneau est un cadre sur le côté de la fenêtre d’HeyGM.
 Les panneaux se placent sur deux colonnes, l’une à gauche et l’autre à droite, autour de votre conversation avec votre second.
 Une colonne qui n’a rien à afficher ne prend pas de place.
 
@@ -13,7 +13,7 @@ Un panneau replié peut encore dire en quelques mots ce qu’il contient, comme 
 
 ## Les panneaux de l’app {#the-apps-own-panels}
 
-Infinitary est fourni avec ces panneaux.
+HeyGM est fourni avec ces panneaux.
 
 - **Activité**, en bas de la colonne de gauche.
   Il montre ce que font votre second et votre équipage, une ligne à la fois.
@@ -79,7 +79,7 @@ Vous pouvez retirer un panneau que vous avez demandé, ou un panneau que vous av
 - **Au clavier.**
   Appuyez sur ⌫ sur la flèche de l’en-tête du panneau, ou sur sa ligne dans **Réglages**, **Panneaux**.
 
-Infinitary demande d’abord : **Retirer** enlève le panneau avec ses données enregistrées, et **Annuler** le garde.
+HeyGM demande d’abord : **Retirer** enlève le panneau avec ses données enregistrées, et **Annuler** le garde.
 Tant qu’un équipier construit le panneau, il reste ; retirez-le une fois le tour de cette tâche terminé.
 Les panneaux de l’app ne peuvent pas être retirés, seulement masqués, et un panneau venu avec une procédure s’en va quand vous désactivez cette procédure.
 
@@ -97,7 +97,7 @@ Voir [Clavier](/fr/keyboard/).
 
 Vous pouvez demander un panneau à vous.
 Dites à votre second ce qu’il doit afficher, par exemple « Fais-moi un panneau qui affiche la météo à Tokyo ».
-Un équipier le construit à partir des éléments de l’app elle-même, si bien qu’il ressemble au reste d’Infinitary.
+Un équipier le construit à partir des éléments de l’app elle-même, si bien qu’il ressemble au reste d’HeyGM.
 
 Quelqu’un l’a peut-être déjà créé : demandez à votre second de chercher parmi les panneaux que les gens partagent.
 La carte d’un tel panneau indique le compte GitHub de son auteur et ce que le panneau lit, et rien n’est ajouté tant que vous n’avez pas appuyé sur **L’ajouter**.
@@ -119,7 +119,7 @@ Si un panneau construit plus tôt n’envoie pas ainsi, demandez à votre second
 ## Les fichiers qu’un panneau affiche {#files-a-panel-shows}
 
 Un panneau que vous avez demandé peut vous montrer un PDF, une vidéo, une image ou un son, comme un rapport qu’il est allé chercher pour vous.
-Appuyez sur son bouton prévu pour cela, comme **Afficher**, et le fichier s’ouvre dans la visionneuse d’Infinitary, au-dessus de la fenêtre.
+Appuyez sur son bouton prévu pour cela, comme **Afficher**, et le fichier s’ouvre dans la visionneuse d’HeyGM, au-dessus de la fenêtre.
 Tournez les pages et zoomez dans un PDF avec les flèches et + ou -, lisez une vidéo avec Espace, et appuyez sur Esc pour revenir au panneau.
 **Enregistrer** copie le fichier dans votre dossier Téléchargements.
 Le panneau garde sa propre copie de chaque fichier, jusqu’à 2 Go, et laisse partir les plus anciennes en premier.
@@ -135,7 +135,7 @@ Un panneau ne lit jamais le texte complet d’une carte ni vos réglages.
 
 ## Les panneaux de vos projets {#panels-from-your-projects}
 
-Un dépôt peut apporter ses propres panneaux, dans son dossier `.infinitary/panels` (voir [Fichiers du projet](/fr/project-files/#panels)).
+Un dépôt peut apporter ses propres panneaux, dans son dossier `.heygm/panels` (voir [Fichiers du projet](/fr/project-files/#panels)).
 Un tel panneau arrive désactivé.
 Ouvrez **Réglages**, puis **Panneaux**, et trouvez-le sous **De vos projets**, à son projet.
 Activez son interrupteur et choisissez **L’ajouter** sur la carte qui dit ce qu’il lit et fait.
@@ -143,7 +143,7 @@ Il s’affiche ensuite uniquement dans son propre projet, avec le nom du projet 
 
 Quand une version plus récente demande à lire ou à faire plus, la version que vous avez ajoutée continue de s’afficher et un petit point apparaît à côté de son nom.
 Appuyez sur le point, puis sur **Autoriser**, pour voir la nouvelle carte ; **L’ajouter** affiche la version plus récente.
-Retirer le dépôt d’Infinitary emporte ses panneaux avec leurs données enregistrées.
+Retirer le dépôt d’HeyGM emporte ses panneaux avec leurs données enregistrées.
 
 ## Désactiver vos panneaux {#turn-your-panels-off}
 
@@ -151,7 +151,7 @@ Retirer le dépôt d’Infinitary emporte ses panneaux avec leurs données enreg
 Les panneaux de l’app restent.
 Réactivez l’interrupteur pour ramener vos panneaux.
 
-Si Infinitary se ferme deux fois juste après son démarrage, il désactive de lui-même vos panneaux, au cas où l’un d’eux en serait la cause.
+Si HeyGM se ferme deux fois juste après son démarrage, il désactive de lui-même vos panneaux, au cas où l’un d’eux en serait la cause.
 L’interrupteur le signale alors.
 Réactivez-les quand vous êtes prêt.
 
@@ -162,7 +162,7 @@ Le point apparaît quand le travail en arrière-plan du panneau s’est arrêté
 Laissez le pointeur sur le point, ou atteignez-le avec Tab, pour voir une ligne à son sujet.
 Appuyez sur le point, ou sur Entrée, pour ouvrir ses détails, puis utilisez le bouton qui s’y trouve : **Réessayer**, **Mettre à jour le panneau**, **Autoriser**, **Redemander** ou **Demander au second**.
 Appuyez sur Échap pour fermer les détails.
-L’app Infinitary sur votre iPhone ou votre iPad affiche le même point ; touchez-le pour lire les détails.
+L’app HeyGM sur votre iPhone ou votre iPad affiche le même point ; touchez-le pour lire les détails.
 
 Vous pouvez retirer un panneau personnel ou ajouté depuis la liste sans réactiver les panneaux, même en mode sans échec.
 Quand **Vos panneaux** est désactivé, la liste apparaît sous l’interrupteur dans **Réglages → Général**. Choisissez **Retirer** en regard du panneau, puis confirmez.

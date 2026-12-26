@@ -21,7 +21,7 @@ function main(): void {
   const files = [...reasons.keys()];
   if (!files.length || files.some((file) => !needsMac(readFileSync(file, "utf8"), file)))
     throw new Error("Name only explicit journey files holding Mac-required tests.");
-  if (!process.env.INFINITARY_LOAD_HOLD) {
+  if (!process.env.HEYGM_LOAD_HOLD) {
     const needs = localMacJourneyNeeds(LOCAL_JOURNEY_WORKERS);
     const result = spawnSync(LOAD_COMMAND, ["run", "--processors", String(needs.processors), "--memory-mib", String(needs.memoryMib), "--", process.execPath, fileURLToPath(import.meta.url), ...args], { stdio: "inherit" });
     process.exitCode = result.status ?? 1;
@@ -31,7 +31,7 @@ function main(): void {
   if (build.status !== 0) { process.exitCode = build.status ?? 1; return; }
   const run = spawnSync(process.execPath, ["scripts/journey-runs.ts", "--base", base ?? "origin/main", "--files", files.join(" "), "--alone-tag", "@mac-only", "--", "--grep", "@mac-only", "--workers", String(LOCAL_JOURNEY_WORKERS)], {
     stdio: "inherit",
-    env: { ...process.env, INFINITARY_SELECTED_MAC: "1" },
+    env: { ...process.env, HEYGM_SELECTED_MAC: "1" },
   });
   process.exitCode = run.status ?? 1;
 }

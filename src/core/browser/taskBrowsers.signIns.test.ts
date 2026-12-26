@@ -177,7 +177,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
   ];
 
   function onThisComputer() {
-    const signIns = new WebSignIns(scratchDir("infinitary-web-sign-ins-"), () => 1_000);
+    const signIns = new WebSignIns(scratchDir("heygm-web-sign-ins-"), () => 1_000);
     return { ...harness({ signIns, now: () => 1_000 }), signIns };
   }
 
@@ -1048,7 +1048,7 @@ describe("a sign-in request from a computer that runs work, across its home", ()
     const [{ request }] = browserOrders["inf:task-browser:request"].request.parse([
       { task: "t1", request: handoff },
     ]);
-    const signIns = new WebSignIns(scratchDir("infinitary-web-sign-ins-"), () => 1_000);
+    const signIns = new WebSignIns(scratchDir("heygm-web-sign-ins-"), () => 1_000);
     const h = harness({ signIns, now: () => 1_000 });
     const browser = h.browsers.forTask("t1");
     await browser.navigate({ url: `https://${site}/login` });

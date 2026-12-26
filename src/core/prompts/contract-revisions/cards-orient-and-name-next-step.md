@@ -47,7 +47,7 @@ For the crewmate and the first mate alike:
 4. Before: "Card copy is sentence case, factual and free of exclamation points and emoji; title and body each stand alone and name the work plainly, not only a PR number or SHA."
    After: "Card copy is sentence case, factual and free of exclamation points and emoji; title and body each stand alone and name the work plainly, not only a PR number or SHA, a task key always with its title."
    Mark: moved - the body standing alone is now the opening rule in 1; the title still names the work and gains the task key.
-5. Before (tool emit_card, and the crewmate's command infinitary-card-axi emit): "A note is one fact the user needs surfaced, never an unasked FYI."
+5. Before (tool emit_card, and the crewmate's command heygm-card-axi emit): "A note is one fact the user needs surfaced, never an unasked FYI."
    After: none.
    Mark: dropped - "one fact the user needs surfaced", which the merged rule in 3 replaces with a needed fact and the crew's next step; "never an unasked FYI" repeats "A card is allowed only when work cannot move forward without a captain decision, or the captain cannot move forward without seeing that fact", which the first mate's output contract and the crewmate's card rule both keep.
 
@@ -56,7 +56,7 @@ For the crewmate only:
 6. Before: "What the crew decided or already does is a fact with its owner, never a button; a recommended next move on work they did not ask for goes in your report, not on a card."
    After: "What the crew decided or does next is a fact on the card with its owner, never a button."
    Mark: dropped - "a recommended next move on work they did not ask for goes in your report, not on a card", which hid the next step from the card; the rest is kept.
-7. Before (tool github_write and the command infinitary-forge-axi write, reason): "Why this write is needed, which the captain reads on the app's approval card."
+7. Before (tool github_write and the command heygm-forge-axi write, reason): "Why this write is needed, which the captain reads on the app's approval card."
    After: "What this write does and why, which the captain reads on the app's approval card as your only words there: written for a captain who has forgotten the task, naming any choice of theirs it changes and what follows it."
    Mark: kept - it says all it did, and adds orienting and the captain's choice.
 

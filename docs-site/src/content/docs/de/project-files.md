@@ -1,17 +1,17 @@
 ---
 title: Projektdateien
-description: Bewahre die Automatisierungen, Leitfäden, Panels und einige Einstellungen eines Repositorys neben seinem Code auf, in einem Ordner .infinitary, damit alle, die daran arbeiten, sie teilen.
+description: Bewahre die Automatisierungen, Leitfäden, Panels und einige Einstellungen eines Repositorys neben seinem Code auf, in einem Ordner .heygm, damit alle, die daran arbeiten, sie teilen.
 ---
 
-Ein Repository kann einige seiner eigenen Einstellungen, seine Automatisierungen, seine Leitfäden und seine Panels neben seinem Code aufbewahren, in einem Ordner `.infinitary` ganz oben.
-Alle, die das Repository zu Infinitary hinzufügen, teilen dann seine Einstellungen, Automatisierungen, Leitfäden und Panels, und eine Änderung daran wird geprüft und zusammengeführt wie jede andere Änderung.
-Infinitary liest den Ordner nur aus dem Standard-Branch des Repositorys, deshalb ändert eine Bearbeitung in einem anderen Branch, oder eine noch nicht committete, nichts.
+Ein Repository kann einige seiner eigenen Einstellungen, seine Automatisierungen, seine Leitfäden und seine Panels neben seinem Code aufbewahren, in einem Ordner `.heygm` ganz oben.
+Alle, die das Repository zu HeyGM hinzufügen, teilen dann seine Einstellungen, Automatisierungen, Leitfäden und Panels, und eine Änderung daran wird geprüft und zusammengeführt wie jede andere Änderung.
+HeyGM liest den Ordner nur aus dem Standard-Branch des Repositorys, deshalb ändert eine Bearbeitung in einem anderen Branch, oder eine noch nicht committete, nichts.
 Eine Datei kann eine Einstellung, eine Automatisierung, einen Leitfaden oder ein Panel beschreiben, aber nie etwas für dich freigeben: Eine neue Automatisierung, ein neuer Leitfaden und ein neues Panel warten jeweils, bis du sie einschaltest.
 
 ## Der Ordner {#the-folder}
 
 ```
-.infinitary/
+.heygm/
   settings.json
   rules/
     weekly-tidy.json
@@ -31,7 +31,7 @@ Eine Datei kann eine Einstellung, eine Automatisierung, einen Leitfaden oder ein
 - Jeder Ordner in `runbooks` ist ein Leitfaden für das Projekt.
 - Jeder Ordner in `panels` ist ein Panel für das Projekt.
 
-Infinitary liest keine andere Datei im Ordner und nennt jede andere Datei, die es dort findet, auf der Seite des Projekts.
+HeyGM liest keine andere Datei im Ordner und nennt jede andere Datei, die es dort findet, auf der Seite des Projekts.
 Jede Datei ist optional, und jede Datei außerhalb von `runbooks` und `panels` enthält höchstens 64 KB Text.
 
 ## Einstellungen {#settings}
@@ -41,7 +41,7 @@ Jede ist optional:
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-settings.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-settings.schema.json",
   "scope": "The website and its blog.",
   "rigor": "reviewed",
   "requireChecks": true,
@@ -69,7 +69,7 @@ Jede Automatisierung besteht aus zwei Dateien mit demselben Namen, ihrem Schlüs
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-rule.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-rule.schema.json",
   "name": "Weekly tidy",
   "when": {
     "kind": "weekly",
@@ -101,7 +101,7 @@ Say which ones to drop.
 - `timeZone` ist ein Name wie `"America/New_York"`.
   Ohne ihn läuft eine tägliche oder wöchentliche Automatisierung in der Zeitzone des Computers, auf dem dein erster Offizier lebt.
 
-Infinitary zeigt jede Automatisierung unter **Einstellungen → Automatisierung** mit der Datei und der Version, aus der sie stammt.
+HeyGM zeigt jede Automatisierung unter **Einstellungen → Automatisierung** mit der Datei und der Version, aus der sie stammt.
 Eine neue beginnt als Entwurf und läuft erst, wenn du sie einschaltest, wie jede Automatisierung (siehe [Einschalten](/de/automation/#turn-it-on)).
 **Einrichtung** zeigt ihren Namen, ihre Zeiten und ihre Nachricht, bearbeitet sie aber nicht: Ändere stattdessen ihre Dateien.
 Pausieren und fortsetzen kannst du sie weiterhin.
@@ -120,26 +120,26 @@ Panels, die sie nennt, werden in diesem Projekt angezeigt, solange der Leitfaden
 
 Ein neuer Leitfaden kommt ausgeschaltet an und leitet niemanden an.
 Schalte ihn unter **Einstellungen → Leitfäden** bei **Aus deinen Projekten** ein und wähle **Hinzufügen** auf der Karte, die das Repository, die Version, worauf er zugreift und jeden mitgelieferten Leitfaden nennt, den er ausschaltet.
-Infinitary behält eine Kopie dieser Version, und nur die Kopie leitet jemanden an: deinen ersten Offizier und die Crew der Aufgaben dieses Projekts.
+HeyGM behält eine Kopie dieser Version, und nur die Kopie leitet jemanden an: deinen ersten Offizier und die Crew der Aufgaben dieses Projekts.
 
 ## Panels {#panels}
 
 Jeder Ordner in `panels`, etwa `panels/deploys/`, ist ein Panel für das Projekt, zu dem das Repository gehört.
 Er enthält eine `manifest.json` und eine `panel.tsx`, wie jedes hinzugefügte Panel, ohne `name` oder `version`, denn das Repository ist sein Ersteller und jeder Commit eine Version.
-Ein Panel-Ordner darf keine `server.ts` enthalten: Ein Panel aus einem Projekt führt in Infinitary keinen eigenen Code aus, und der Ordner wird auf der Seite des Projekts genannt.
+Ein Panel-Ordner darf keine `server.ts` enthalten: Ein Panel aus einem Projekt führt in HeyGM keinen eigenen Code aus, und der Ordner wird auf der Seite des Projekts genannt.
 Ein Repository bringt höchstens 20 Panels mit, und der Name eines Ordners besteht aus kleingeschriebenen Wörtern, die mit Bindestrichen verbunden sind.
 
 Ein neues Panel kommt ausgeschaltet an und wird nirgends angezeigt.
 Schalte es unter **Einstellungen → Panels** bei **Aus deinen Projekten** ein und wähle **Hinzufügen** auf der Karte, die das Repository und die Version nennt und sagt, was das Panel liest, welche Dienste es erreicht, ob es Aufgaben verschiebt und welche Einstellungen es ändert.
-Infinitary behält eine Kopie dieser Version, zeigt sie nur in diesem Projekt und behält, wozu du zugestimmt hast.
+HeyGM behält eine Kopie dieser Version, zeigt sie nur in diesem Projekt und behält, wozu du zugestimmt hast.
 Wie es angezeigt wird, steht unter [Panels aus deinen Projekten](/de/panels/#panels-from-your-projects).
 
 ## Wann eine Änderung gilt {#when-a-change-takes-effect}
 
-- Eine Änderung, die Infinitary zusammengeführt hat, gilt, sobald sie auf dem Standard-Branch ist, ob du auf ihre Karte zum Zusammenführen geklickt hast oder sie von selbst zusammengeführt wurde, wie es die Einstellungen deines Projekts oder eine Vorgabe erlauben.
+- Eine Änderung, die HeyGM zusammengeführt hat, gilt, sobald sie auf dem Standard-Branch ist, ob du auf ihre Karte zum Zusammenführen geklickt hast oder sie von selbst zusammengeführt wurde, wie es die Einstellungen deines Projekts oder eine Vorgabe erlauben.
   Kommt sie vom Arbeitsbranch in einem einzigen zusammengefassten Commit dorthin, wartet sie stattdessen auf **Übernehmen**.
   Sie wartet auch auf **Übernehmen**, wenn der Host des Projekts einen Push zusammengeführt hat, der nach der Freigabe des Zusammenführens kam.
-- Jede andere Änderung wartet, etwa eine, die jemand anderes außerhalb von Infinitary zusammengeführt hat, oder eine, die direkt in den Standard-Branch gepusht wurde.
+- Jede andere Änderung wartet, etwa eine, die jemand anderes außerhalb von HeyGM zusammengeführt hat, oder eine, die direkt in den Standard-Branch gepusht wurde.
   Die Seite des Projekts oder die Seite der Automatisierung zeigt **Vorher**, **Nachher** und **Übernehmen** und behält, was du freigegeben hast, bis du **Übernehmen** wählst.
 - Wenn du ein Repository hinzufügst, dessen Ordner schon etwas festlegt, warten seine Einstellungen auf **Übernehmen**, seine Automatisierungen kommen als Entwürfe an, und seine Leitfäden kommen ausgeschaltet an.
 - Für einen Leitfaden gilt dieselbe Regel: Eine Änderung, die auf dich wartet, zeigt jede geänderte Datei unter **Aus deinen Projekten** in **Einstellungen → Leitfäden**, mit **Vorher**, **Nachher** und **Übernehmen**, und die Version, die du hinzugefügt hast, leitet weiter an, bis du **Übernehmen** wählst.
@@ -157,7 +157,7 @@ Eine Datei, die eines davon nennt, wird nicht verwendet, und die Seite des Proje
 
 ## Wenn eine Datei ein Problem hat {#when-a-file-has-a-problem}
 
-Eine Datei, die Infinitary nicht verwenden kann, etwa weil sie kein gültiges JSON ist, eine Einstellung nennt, die es nicht kennt, eine Automatisierungsdatei ohne ihr Gegenstück hat, eine leere Nachricht hat oder öfter als alle 15 Minuten läuft, wird auf der Seite des Projekts unter **Einstellungen → Projekte** genannt, mit der Version, die Infinitary gelesen hat.
+Eine Datei, die HeyGM nicht verwenden kann, etwa weil sie kein gültiges JSON ist, eine Einstellung nennt, die es nicht kennt, eine Automatisierungsdatei ohne ihr Gegenstück hat, eine leere Nachricht hat oder öfter als alle 15 Minuten läuft, wird auf der Seite des Projekts unter **Einstellungen → Projekte** genannt, mit der Version, die HeyGM gelesen hat.
 Dein erster Offizier sagt es dir außerdem in einem Hinweis, einmal für jede Version mit einem Problem.
 Ein Problem hält nur seine eigene Datei zurück: Eine Automatisierung behält ihre zuletzt übernommene Version, die Einstellungen behalten ihre, und alles andere im Ordner gilt weiter.
 
@@ -165,9 +165,9 @@ Ein Problem hält nur seine eigene Datei zurück: Eine Automatisierung behält i
 
 Ein Editor, der JSON Schema versteht, wie Visual Studio Code, prüft eine Datei und schlägt ihre Felder vor, wenn die Datei ihr Schema in `$schema` nennt:
 
-- `https://docs.getinfinitary.com/schemas/project-settings.schema.json` für `settings.json`
-- `https://docs.getinfinitary.com/schemas/project-rule.schema.json` für die `.json`-Datei jeder Automatisierung
-- `https://docs.getinfinitary.com/schemas/project-runbook.schema.json` für die `runbook.json` jedes Leitfadens
+- `https://docs.heygm.invalid/schemas/project-settings.schema.json` für `settings.json`
+- `https://docs.heygm.invalid/schemas/project-rule.schema.json` für die `.json`-Datei jeder Automatisierung
+- `https://docs.heygm.invalid/schemas/project-runbook.schema.json` für die `runbook.json` jedes Leitfadens
 
 ## Weiter {#next}
 

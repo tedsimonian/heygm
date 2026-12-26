@@ -49,9 +49,9 @@ describe("the first mate's Settings actions, driven through the whole core", () 
   let core: Core;
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-parity-");
+    userDataDir = scratchDir("heygm-parity-");
     process.env.PI_OFFLINE = "1";
-    quotaFixture("infinitary-parity-quota-", []);
+    quotaFixture("heygm-parity-quota-", []);
     core = await startCore({
       ...fakeHost(userDataDir).host,
       browser: {
@@ -68,7 +68,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     await core?.services.workspace.deletionsSettled();
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
   });
 
   const tool = (name: "app_change" | "app_state") => {
@@ -108,10 +108,10 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     const played = await asked("ambient-music", { on: true });
     // INF-6406: on true and on false turn the same switch the sound button turns.
     expect(await appearance()).toEqual({ ...off, ambientMusic: true, ambientVolume: 40 });
-    // INF-10333: the default style is named Infinitary, as the captain renamed it (INF-8184).
-    expect(played.lines).toEqual(["ambient music on, volume 40%, style Infinitary"]);
+    // INF-10333: the default style is named HeyGM, as the captain renamed it (INF-8184).
+    expect(played.lines).toEqual(["ambient music on, volume 40%, style HeyGM"]);
     expect((await asked("ambient-music", { on: false })).lines).toEqual([
-      "ambient music off, volume 40%, style Infinitary",
+      "ambient music off, volume 40%, style HeyGM",
     ]);
     expect((await appearance()).ambientMusic).toBe(false);
 
@@ -179,7 +179,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     await asked("crew-grouping", { grouping: "computer" });
   });
 
-  // INF-10333, from the captain's rename of the default style to Infinitary
+  // INF-10333, from the captain's rename of the default style to HeyGM
   // (INF-8184): the music's Activity line names a style as Settings names it,
   // a shipped one by its name in the reader's language and an own one by its
   // saved name, while the saved id stays cold-sleep.
@@ -208,7 +208,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       const late = await asked("ambient-music", { on: false, style: ownStyleId(own.name) });
       expect(late.lines).toEqual(["ambient music off, volume 40%, style Late shift"]);
       expect(lines).toEqual([
-        "Erster Offizier · Ambient-Musik an, Lautstärke 40 %, Stil Infinitary",
+        "Erster Offizier · Ambient-Musik an, Lautstärke 40 %, Stil HeyGM",
         "Erster Offizier · Ambient-Musik an, Lautstärke 40 %, Stil Sternenfahrt",
         "Erster Offizier · Ambient-Musik aus, Lautstärke 40 %, Stil Late shift",
       ]);
@@ -538,7 +538,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       await core.dispatch("inf:accounts:rename", [account.id, "Grok work"]);
       const checked = await asked("models-check", { accountId: account.id });
       // INF-12506's finding 1: a checked answer also names when the catalog
-      // Infinitary runs from was published; this account has no pi.dev
+      // HeyGM runs from was published; this account has no pi.dev
       // overlay, so that is the date of the data Pi ships. INF-16348's
       // approved plan, part 2: it also says no new models when the board
       // marks none of Grok's as new.
@@ -772,7 +772,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     }
   });
 
-  it("makes the Infinitary command's link while it is offered", async () => {
+  it("makes the HeyGM command's link while it is offered", async () => {
     let state: "offered" | "linked" = "offered";
     const real = core.services.integrations.view();
     const view = vi.spyOn(core.services.integrations, "view").mockImplementation(
@@ -789,9 +789,9 @@ describe("the first mate's Settings actions, driven through the whole core", () 
               paused: false,
               actions: [],
               door: {
-                command: "/Applications/Infinitary.app/Contents/Resources/bin/infinitary",
-                line: "infinitary inbox",
-                link: { state, path: "/usr/local/bin/infinitary" },
+                command: "/Applications/HeyGM.app/Contents/Resources/bin/heygm",
+                line: "heygm inbox",
+                link: { state, path: "/usr/local/bin/heygm" },
               },
             },
           ],
@@ -805,7 +805,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     try {
       const made = await asked("inbox-link", {});
       expect(link).toHaveBeenCalledTimes(1);
-      expect(made.lines).toEqual(["Infinitary command link linked"]);
+      expect(made.lines).toEqual(["HeyGM command link linked"]);
     } finally {
       view.mockRestore();
       link.mockRestore();
@@ -981,8 +981,8 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     }
   });
 
-  // Restart Infinitary, run by the first mate as the captain asks (INF-7554).
-  it("restarts Infinitary on a computer when asked, reads how each one restarts, and leaves no line for a refusal", async () => {
+  // Restart HeyGM, run by the first mate as the captain asks (INF-7554).
+  it("restarts HeyGM on a computer when asked, reads how each one restarts, and leaves no line for a refusal", async () => {
     const list = vi
       .spyOn(core.services.computers, "list")
       .mockImplementation(() => [
@@ -998,7 +998,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(restart).toHaveBeenCalledWith("mini");
       expect(done.reply.answer).toEqual({ restarted: true, back: true });
       // The restart notes its own started-again line in Activity; the act's trail never repeats it.
-      expect(done.lines).toEqual(["restarted Infinitary on Mac mini"]);
+      expect(done.lines).toEqual(["restarted HeyGM on Mac mini"]);
       expect(done.reply.current).toEqual({
         devices: [
           { id: "mini", name: "Mac mini", restartBy: "ssh" },

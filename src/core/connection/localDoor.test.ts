@@ -39,7 +39,7 @@ const LOCAL_GRANT = {} as DeviceGrant;
 // loopback door its key admits, with no pairing and no row on the list of devices.
 describe("the local door", () => {
   async function withDoor() {
-    const door = join(scratchDir("infinitary-local-door-"), "local-door");
+    const door = join(scratchDir("heygm-local-door-"), "local-door");
     const at = await home({ localDoor: door });
     await at.connection.settled();
     const local = () => connectClient(LOCAL_GRANT, { open: () => dialLocalDoor(door), as: "view" });
@@ -50,7 +50,7 @@ describe("the local door", () => {
   // from a run that is being replaced is never taken for the run started again
   // (docs/connection.md, "The local door"; docs/view.md, "Joining").
   it("names the run that opened it, and a socket dialed through it reached that run", async () => {
-    const door = join(scratchDir("infinitary-local-door-"), "local-door");
+    const door = join(scratchDir("heygm-local-door-"), "local-door");
     const run = { pid: 4242, startedAt: "2026-11-20T08:00:00.000Z" };
     const at = await home({ localDoor: door, localDoorRun: run });
     await at.connection.settled();
@@ -149,7 +149,7 @@ describe("the local door", () => {
   });
 
   it("answers no pairing on the door, and a key from an earlier door no longer opens it", async () => {
-    const door = join(scratchDir("infinitary-local-door-"), "local-door");
+    const door = join(scratchDir("heygm-local-door-"), "local-door");
     const first = await home({ localDoor: door });
     await first.connection.settled();
     const earlier = readLocalDoor(door);
@@ -174,7 +174,7 @@ describe("the local door", () => {
   // The full journey suite's update-channels journey: a first mate standing in a newer contract
   // still takes changes from its own window, which is the same build on the same computer.
   it("lets a local client change things whatever contract the first mate says it is on", async () => {
-    const door = join(scratchDir("infinitary-local-door-"), "local-door");
+    const door = join(scratchDir("heygm-local-door-"), "local-door");
     const newerMajor = Number(PROTOCOL_VERSION.split(".")[0]) + 5;
     const at = await home({
       localDoor: door,
@@ -258,7 +258,7 @@ describe("the local door", () => {
  */
 describe("the local door's yes at this computer", () => {
   async function withCaller(crew: string | undefined) {
-    const door = join(scratchDir("infinitary-local-door-"), "local-door");
+    const door = join(scratchDir("heygm-local-door-"), "local-door");
     const seen: { clientPort: number; serverPort: number }[] = [];
     const at = await home({
       localDoor: door,
@@ -273,12 +273,12 @@ describe("the local door's yes at this computer", () => {
   }
 
   it("refuses an answer from a program the crew started, before it reaches the yes", async () => {
-    const at = await withCaller("A program Infinitary started asked.");
+    const at = await withCaller("A program HeyGM started asked.");
     await expect(
       at.local.invoke("inf:local-yes:answer", ["0b5d1c38-7a0e-4e8b-9f61-2a3c4d5e6f70", "allow"]),
-    ).rejects.toThrow("A program Infinitary started asked.");
+    ).rejects.toThrow("A program HeyGM started asked.");
     await expect(at.local.invoke("inf:local-yes:end", [])).rejects.toThrow(
-      "A program Infinitary started asked.",
+      "A program HeyGM started asked.",
     );
     expect(at.asked.map((each) => each.channel)).not.toContain("inf:local-yes:answer");
     expect(at.asked.map((each) => each.channel)).not.toContain("inf:local-yes:end");

@@ -32,12 +32,12 @@ const minutes = (count: number) => count * 60_000;
 const parts: AndroidPartRow[] = [
   {
     name: "words",
-    test: "com.getinfinitary.app.journeys.WordsOnDeviceJourney",
+    test: "com.heygm.app.journeys.WordsOnDeviceJourney",
     owns: ["android/app/src/main/res/values"],
   },
   {
     name: "join-read",
-    test: "com.getinfinitary.app.journeys.JoinAndReadJourney",
+    test: "com.heygm.app.journeys.JoinAndReadJourney",
     iphone: "join-read",
   },
 ];
@@ -46,7 +46,7 @@ describe("which Android journeys a change reaches", () => {
   it("reaches a part through its own test file alone", () => {
     expect(
       journeyReach(
-        ["android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/JoinAndReadJourney.kt"],
+        ["android/app/src/androidTest/kotlin/com/heygm/app/journeys/JoinAndReadJourney.kt"],
         parts,
       ).parts,
     ).toEqual(["join-read"]);
@@ -62,8 +62,8 @@ describe("which Android journeys a change reaches", () => {
     expect(
       journeyReach(
         [
-          "android/app/src/test/kotlin/com/getinfinitary/app/pictures/ScreenPicturesTest.kt",
-          "android/kit/src/test/kotlin/com/getinfinitary/kit/PhoneMessagesTest.kt",
+          "android/app/src/test/kotlin/com/heygm/app/pictures/ScreenPicturesTest.kt",
+          "android/kit/src/test/kotlin/com/heygm/kit/PhoneMessagesTest.kt",
           "src/core/devices/homeLink.ts",
           "docs/testing.md",
         ],
@@ -78,25 +78,23 @@ describe("which Android journeys a change reaches", () => {
       ...parts,
       {
         name: "weak-link",
-        test: "com.getinfinitary.kit.PhoneWeakLinkTest",
+        test: "com.heygm.kit.PhoneWeakLinkTest",
         iphone: "weak-link",
         kit: true,
       },
     ];
-    const tests = "android/kit/src/test/kotlin/com/getinfinitary/kit/";
+    const tests = "android/kit/src/test/kotlin/com/heygm/kit/";
     expect(journeyReach([`${tests}PhoneWeakLinkTest.kt`], kit).parts).toEqual(["weak-link"]);
     expect(journeyReach([`${tests}PhoneSessionTest.kt`], kit).parts).toEqual([]);
     expect(
-      journeyReach(["android/kit/src/main/kotlin/com/getinfinitary/kit/PhoneSession.kt"], kit)
-        .parts,
+      journeyReach(["android/kit/src/main/kotlin/com/heygm/kit/PhoneSession.kt"], kit).parts,
     ).toEqual(["words", "join-read", "weak-link"]);
   });
 
   it("reaches every part for the app's code, a phone generator, or an unreadable change", () => {
     const every = ["words", "join-read"];
     expect(
-      journeyReach(["android/app/src/main/kotlin/com/getinfinitary/app/MainActivity.kt"], parts)
-        .parts,
+      journeyReach(["android/app/src/main/kotlin/com/heygm/app/MainActivity.kt"], parts).parts,
     ).toEqual(every);
     expect(journeyReach(["scripts/generate-phone-theme.ts"], parts).parts).toEqual(every);
     expect(journeyReach(["android/app/build.gradle.kts"], parts).parts).toEqual(every);
@@ -104,7 +102,7 @@ describe("which Android journeys a change reaches", () => {
   });
 });
 
-const folder = "android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/";
+const folder = "android/app/src/androidTest/kotlin/com/heygm/app/journeys/";
 // A superclass is the one supertype Kotlin writes with a call, so the first name before a "(" is it.
 const parents = new Map(
   readdirSync(folder).flatMap((file) =>
@@ -195,17 +193,16 @@ describe("a change to the Settings words bundle", () => {
   });
 });
 
-// The Phase 2 gate (INF-11636): its journey sends through Infinitary's live relay, so only a request naming it runs it.
+// The Phase 2 gate (INF-11636): its journey sends through HeyGM's live relay, so only a request naming it runs it.
 describe("the live-relay Android part", () => {
   const live: AndroidPartRow[] = [
     ...parts,
-    { name: "push-doze", test: "com.getinfinitary.app.journeys.PushDozeJourney", live: true },
+    { name: "push-doze", test: "com.heygm.app.journeys.PushDozeJourney", live: true },
   ];
 
   it("is dealt by no request that names no part, even one that reaches every part", () => {
     expect(
-      journeyReach(["android/app/src/main/kotlin/com/getinfinitary/app/MainActivity.kt"], live)
-        .parts,
+      journeyReach(["android/app/src/main/kotlin/com/heygm/app/MainActivity.kt"], live).parts,
     ).toEqual(["words", "join-read"]);
     expect(journeyReach(undefined, live).parts).toEqual(["words", "join-read"]);
     expect(onDefault(live).map((part) => part.name)).toEqual(["words", "join-read"]);
@@ -253,13 +250,13 @@ describe("dealing the parts by emulator shape", () => {
     ...parts,
     {
       name: "wide-one",
-      test: "com.getinfinitary.app.journeys.WideOneJourney",
+      test: "com.heygm.app.journeys.WideOneJourney",
       devices: ["tablet"],
       why: "a tablet shows it",
     },
     {
       name: "tier",
-      test: "com.getinfinitary.app.journeys.TierJourney",
+      test: "com.heygm.app.journeys.TierJourney",
       devices: ["phone-low", "tablet"],
       why: "each tier holds a level",
       onlyOn: true,
@@ -331,7 +328,7 @@ describe("the recorded Android part times", () => {
   });
 
   it("deal every part into jobs that end within the journeys job's limit on a slow runner", () => {
-    const { jobs } = loadYamlFile(".github/workflows/android.yml") as {
+    const { jobs } = loadYamlFile(".github/upstream-workflows/android.yml") as {
       jobs: { journeys: { "timeout-minutes": number } };
     };
     const limit = minutes(jobs.journeys["timeout-minutes"]);
@@ -354,14 +351,14 @@ describe("the swept batch's Android reading", () => {
   it("runs the Android check for the app, a phone generator, the check itself, or an unreadable change", () => {
     expect(batchRunsAndroid(["android/gradle/libs.versions.toml"])).toBe(true);
     expect(batchRunsAndroid(["scripts/generate-messages.ts", "src/shared/i18n/en.ts"])).toBe(true);
-    expect(batchRunsAndroid([".github/workflows/android.yml"])).toBe(true);
+    expect(batchRunsAndroid([".github/upstream-workflows/android.yml"])).toBe(true);
     expect(batchRunsAndroid(undefined)).toBe(true);
   });
 
   it("skips it for a change the Android check does not read", () => {
-    expect(
-      batchRunsAndroid(["ios/Infinitary/InfinitaryApp/PhoneSceneTouches.swift", "docs/ios.md"]),
-    ).toBe(false);
+    expect(batchRunsAndroid(["ios/HeyGM/HeyGMApp/PhoneSceneTouches.swift", "docs/ios.md"])).toBe(
+      false,
+    );
   });
 });
 

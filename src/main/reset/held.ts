@@ -17,7 +17,7 @@ export const RESET_HELD_TRY_AGAIN = 0;
  */
 export async function showResetHeld(): Promise<void> {
   const { app, dialog } = await import("electron");
-  const profile = mkdtempSync(join(tmpdir(), "infinitary-reset-"));
+  const profile = mkdtempSync(join(tmpdir(), "heygm-reset-"));
   app.setPath("userData", profile);
   await app.whenReady();
   await startLanguage(
@@ -30,7 +30,7 @@ export async function showResetHeld(): Promise<void> {
     answer = (
       await dialog.showMessageBox({
         type: "warning",
-        title: "Infinitary",
+        title: "HeyGM",
         message: m.resetHeldMessage(),
         detail: m.resetHeldDetail(),
         buttons: [m.resetHeldTryAgain(), m.resetHeldQuit()],

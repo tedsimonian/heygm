@@ -60,8 +60,8 @@ function openRecords(
 
 describe("push registration home binding (INF-9451)", () => {
   it("sends pushes and reads letters only from the data folder and computer where the phone handed its registration", () => {
-    const dirA = scratchDir("infinitary-push-home-a-");
-    const dirB = scratchDir("infinitary-push-home-b-");
+    const dirA = scratchDir("heygm-push-home-a-");
+    const dirB = scratchDir("heygm-push-home-b-");
     const entries = [{ id: PHONE_1 }, { id: PHONE_2 }];
     const first = registration({ withdrawals: true });
     const second = registration();
@@ -101,7 +101,7 @@ describe("push registration home binding (INF-9451)", () => {
     ]);
 
     // Opening the same folder via a symlink on the same computer still matches.
-    const linkParent = scratchDir("infinitary-push-home-link-");
+    const linkParent = scratchDir("heygm-push-home-link-");
     mkdirSync(linkParent, { recursive: true });
     const linkToA = join(linkParent, "same-home");
     symlinkSync(dirA, linkToA);
@@ -147,8 +147,8 @@ describe("push registration home binding (INF-9451)", () => {
   });
 
   it("keeps the home binding after a relay refusal so only the joined home reads its letter box, and clears it on null, stop, remove, or lapse", () => {
-    const dirA = scratchDir("infinitary-push-home-refuse-a-");
-    const dirB = scratchDir("infinitary-push-home-refuse-b-");
+    const dirA = scratchDir("heygm-push-home-refuse-a-");
+    const dirB = scratchDir("heygm-push-home-refuse-b-");
     const clock = { now: 1_795_000_000_000 };
     const entries = [{ id: PHONE_1 }];
     const reg = registration({ grant: grantUntil(1_795_100_000) });
@@ -196,7 +196,7 @@ describe("push registration home binding (INF-9451)", () => {
   });
 
   it("fails closed when push-home.json is missing, unreadable, unwritable, or the computer is unknown", () => {
-    const dir = scratchDir("infinitary-push-home-fail-");
+    const dir = scratchDir("heygm-push-home-fail-");
     const entries = [{ id: PHONE_1 }];
     const reg = registration();
 
@@ -246,8 +246,8 @@ describe("push registration home binding (INF-9451)", () => {
   // last handed that registration, and a home running anywhere else sends nothing
   // and reads no letters until the phone connects there and hands its registration again.
   it("bounded check: every combination of recorded home, running home, and registration state obeys the rule", () => {
-    const dirA = scratchDir("infinitary-push-bound-a-");
-    const dirB = scratchDir("infinitary-push-bound-b-");
+    const dirA = scratchDir("heygm-push-bound-a-");
+    const dirB = scratchDir("heygm-push-bound-b-");
     mkdirSync(dirA, { recursive: true });
     mkdirSync(dirB, { recursive: true });
     // Obtain canonical folder strings through PairingPushRecords' own persisted home record.
@@ -358,8 +358,8 @@ describe("push registration home binding (INF-9451)", () => {
   // Checks arbitrary sequences of hand-over, folder copy, computer switch,
   // relay refusal, renew/stop letters, null, and remove across two phones.
   it("seeded sequence check: multi-step operations across folders, computers, and phones obey the rule after every step", () => {
-    const dirA = scratchDir("infinitary-push-seq-a-");
-    const dirB = scratchDir("infinitary-push-seq-b-");
+    const dirA = scratchDir("heygm-push-seq-a-");
+    const dirB = scratchDir("heygm-push-seq-b-");
     const dirs = [dirA, dirB] as const;
     const computers = ["comp-1", "comp-2"] as const;
     const phones = [PHONE_1, PHONE_2] as const;
@@ -568,7 +568,7 @@ describe("an Android phone's registration (phone-push-fcm)", () => {
             expect(parsed.success, label).toBe(expected);
             if (!parsed.success) continue;
             kept += 1;
-            const dir = scratchDir("infinitary-push-fcm-bounded-");
+            const dir = scratchDir("heygm-push-fcm-bounded-");
             const first = openRecords(dir, "computer-a");
             expect(first.records.set(PHONE_1, parsed.data)).toEqual({ kept: true });
             const restarted = openRecords(dir, "computer-a");
@@ -627,7 +627,7 @@ describe("an Android phone's registration (phone-push-fcm)", () => {
   });
 
   it("keeps an Android phone's registration out of pushes.json beside an iPhone's, through a restart and a removal", () => {
-    const dir = scratchDir("infinitary-push-fcm-files-");
+    const dir = scratchDir("heygm-push-fcm-files-");
     const entries = [{ id: PHONE_1 }, { id: PHONE_2 }];
     const iphone = registration({ withdrawals: true });
     const android: PhonePushRegistration = {
@@ -680,7 +680,7 @@ describe("an Android phone's registration (phone-push-fcm)", () => {
   });
 
   it("a folder without an Android phone writes no FCM file, and an unreadable one pushes nothing and is never written over", () => {
-    const dir = scratchDir("infinitary-push-fcm-unreadable-");
+    const dir = scratchDir("heygm-push-fcm-unreadable-");
     const home = openRecords(dir, "computer-a");
     home.records.set(PHONE_1, registration());
     expect(() => home.file("push-fcm.json")).toThrow();
@@ -693,7 +693,7 @@ describe("an Android phone's registration (phone-push-fcm)", () => {
   });
 
   it("renews an Android phone's registration from its letter with service fcm, and reads a letter without one as Apple's", () => {
-    const dir = scratchDir("infinitary-push-fcm-letter-");
+    const dir = scratchDir("heygm-push-fcm-letter-");
     const clock = { now: 1_795_000_000_000 };
     const home = openRecords(dir, "computer-a", clock);
     const android: PhonePushRegistration = {

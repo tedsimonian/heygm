@@ -168,7 +168,7 @@ async function marked(at: Host, record: BatchRecord): Promise<BatchRecord> {
   return rebuilds.markRebuilt(repoAt(at), record);
 }
 
-const BRANCH = "infinitary-batch/3e1f";
+const BRANCH = "heygm-batch/3e1f";
 
 /** The batch pushed with the legend change's earlier version in it, and the default branch moved since. */
 async function world(batch: BatchCase): Promise<World> {
@@ -347,7 +347,7 @@ async function taken(
     step({ ...record, open: { ...(record.open as NonNullable<BatchRecord["open"]>), number: 7 } });
     step(unfixed(merged(record, new Map(), AT), []));
     step(enqueue(record, again));
-    return last("line", "infinitary-batch/77aa");
+    return last("line", "heygm-batch/77aa");
   }
   step(enqueue(record, again));
   if (leaves) step(withdraw(record, "task-export"));
@@ -357,7 +357,7 @@ async function taken(
   step(reopened(record, AT, true));
   if (route === "a further version of its own fix, approved once that batch was stopped")
     step(enqueue(record, further(at, again)));
-  return last("line", "infinitary-batch/77aa");
+  return last("line", "heygm-batch/77aa");
 }
 
 /** Every file of `version` with its text, the generated one aside: the project's checks write it again. */

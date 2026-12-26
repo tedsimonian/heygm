@@ -34,7 +34,7 @@ import threading
 import urllib.parse
 import urllib.request
 
-BATCH_PREFIX = "infinitary-batch/"
+BATCH_PREFIX = "heygm-batch/"
 # The push's code checks job and its size headroom step, as ci.yml names them.
 CODE_CHECKS = "Branch push · Code checks (Linux)"
 SIZE_STEP = "Size headroom"

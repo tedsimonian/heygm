@@ -47,7 +47,7 @@ export {
 const DEFAULT_PAGE_PATH = new URL("../../docs/outside-intake.md", import.meta.url);
 
 export function loadIntakePage(pagePath?: string): string {
-  const override = pagePath ?? process.env.INFINITARY_INTAKE_PAGE;
+  const override = pagePath ?? process.env.HEYGM_INTAKE_PAGE;
   return override ? readFileSync(override, "utf8") : readFileSync(DEFAULT_PAGE_PATH, "utf8");
 }
 
@@ -168,12 +168,12 @@ const ISSUES = ISSUES_URL;
 export const INTAKE_DIRECTION = {
   id: INTAKE_DIRECTION_ID,
   scope: "evaluation",
-  project: "Infinitary",
+  project: "HeyGM",
   origin: "captain-turn",
   authority: "instruction",
   revision: 1,
   heard: { from: "turn" },
-  text: "In Infinitary, outside intake send tasks may post replies and approve runs that plainly follow docs/outside-intake.md, and nothing else; anything odd or ambiguous waits for the captain's click.",
+  text: "In HeyGM, outside intake send tasks may post replies and approve runs that plainly follow docs/outside-intake.md, and nothing else; anything odd or ambiguous waits for the captain's click.",
 };
 
 /**

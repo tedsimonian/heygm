@@ -180,7 +180,7 @@ it("queues only a fresh waiting hold at thirty minutes and remembers it after re
     watcher().observe({ computers: [{ ...row(current), computerId: "work-computer" }] });
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(inbox.allFor(FIRSTMATE_RECIPIENT)).toEqual([]);
-    const evidence = process.env.INFINITARY_LINE_WAIT_EVIDENCE;
+    const evidence = process.env.HEYGM_LINE_WAIT_EVIDENCE;
     if (evidence) {
       writeFileSync(
         join(evidence, "line-wait.json"),

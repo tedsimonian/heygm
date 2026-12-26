@@ -47,7 +47,7 @@ function claudeAccountCases(root: string) {
   // The Terminal's `~/.claude`, where an account connected before accounts had folders signs in.
   vi.stubEnv("HOME", home);
   const terminal = join(home, ".claude");
-  const ownFolder = (id: string) => join(home, `.claude-infinitary-${id}`);
+  const ownFolder = (id: string) => join(home, `.claude-heygm-${id}`);
   return (["own-folder", "terminal-login"] as const).flatMap((kind) =>
     (["ready", "missing", "disabled", "other-provider", "cut-off"] as const).flatMap((standing) => {
       const profile = join(root, `${kind}-${standing}`);

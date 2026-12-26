@@ -21,7 +21,7 @@ afterEach(() => {
 
 // Phone run 44991488174, attempt 2, the iPhone's talk-tasks part: Find a task opened the task search with the caret,
 // its keyboard took six seconds to come up, and the arbiter's connection failed and resigned the caret 16 seconds later.
-const app = "/private/var/containers/Bundle/Application/7C1D4B2E/Infinitary.app/Infinitary";
+const app = "/private/var/containers/Bundle/Application/7C1D4B2E/HeyGM.app/HeyGM";
 const pid = 5746;
 const field = {
   processImagePath: app,
@@ -30,7 +30,7 @@ const field = {
   category: "KeyboardSceneDelegate",
   timestamp: "2026-11-22 06:41:29.604000+0000",
   eventMessage:
-    "Try reloading input views for responder:<SwiftUI.UIKitTextField: 0x16d9a9400> requiresKB:Y force:N scene-identity:com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.getinfinitary.infinitary-default",
+    "Try reloading input views for responder:<SwiftUI.UIKitTextField: 0x16d9a9400> requiresKB:Y force:N scene-identity:com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.heygm.heygm-default",
 };
 const failed = {
   processImagePath: app,

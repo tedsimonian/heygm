@@ -17,7 +17,7 @@ import {
  * they are". Two rules, each checked over every case up to its bound on the
  * real code:
  *
- * 1. A protected run never starts a file inside Infinitary's own command
+ * 1. A protected run never starts a file inside HeyGM's own command
  *    folders, whichever part of the run names it and however its path is
  *    spelled; a file outside them, even in a folder whose name starts the
  *    same, is never refused for that.
@@ -34,7 +34,7 @@ const SLOTS = ["program", "interpreter", "file", "env-file"] as const;
 const SPELLINGS = ["absolute", "relative", "link", "dot-dot"] as const;
 const PLACES = ["inside", "outside", "look-alike"] as const;
 
-describe.runIf(process.platform !== "win32")("rule 1: Infinitary's own task commands", () => {
+describe.runIf(process.platform !== "win32")("rule 1: HeyGM's own task commands", () => {
   it("refuses exactly the runs naming a file inside the command folder, over every slot, spelling and place", async () => {
     const root = realpathSync(scratchDir("secrets-rule-commands-"));
     const folder = join(root, "Resources", "axi-bin");
@@ -47,7 +47,7 @@ describe.runIf(process.platform !== "win32")("rule 1: Infinitary's own task comm
     for (const dir of [...Object.values(places), cwd]) mkdirSync(dir, { recursive: true });
     let cases = 0;
     for (const place of PLACES) {
-      const target = join(places[place], "infinitary-load-axi");
+      const target = join(places[place], "heygm-load-axi");
       writeFileSync(target, "#!/bin/sh\nexit 0\n");
       chmodSync(target, 0o755);
       for (const spelling of SPELLINGS) {
@@ -64,7 +64,7 @@ describe.runIf(process.platform !== "win32")("rule 1: Infinitary's own task comm
             }
             case "dot-dot":
               // Through its parent and back, a spelling path.join would tidy away.
-              return `${places[place]}/../${basename(places[place])}/infinitary-load-axi`;
+              return `${places[place]}/../${basename(places[place])}/heygm-load-axi`;
           }
         };
         for (const slot of SLOTS) {

@@ -101,7 +101,7 @@ export function fakeHost(
 /**
  * The quota readings the core boots on, from files rather than any
  * provider: a snapshot in a fresh folder the core is pointed at. The
- * caller removes the folder and `INFINITARY_QUOTA_FIXTURE_DIR` when done.
+ * caller removes the folder and `HEYGM_QUOTA_FIXTURE_DIR` when done.
  */
 export function quotaFixture(prefix: string, providers: unknown[] = []): string {
   const quotaDir = scratchDir(prefix);
@@ -109,7 +109,7 @@ export function quotaFixture(prefix: string, providers: unknown[] = []): string 
     join(quotaDir, "snapshot.json"),
     JSON.stringify({ generatedAt: "2026-09-01T00:00:00.000Z", providers }),
   );
-  process.env.INFINITARY_QUOTA_FIXTURE_DIR = quotaDir;
+  process.env.HEYGM_QUOTA_FIXTURE_DIR = quotaDir;
   return quotaDir;
 }
 

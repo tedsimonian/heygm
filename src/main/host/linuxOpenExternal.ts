@@ -51,7 +51,7 @@ export function openExternalOnLinux(
 
     const onError = (caught: NodeJS.ErrnoException) => {
       const code = caught.code ? ` (${caught.code})` : "";
-      console.warn(`[infinitary] ${command} could not start${code}: ${caught.message}`);
+      console.warn(`[heygm] ${command} could not start${code}: ${caught.message}`);
       finish(new Error(m.accountsConnectOpenFailed()));
     };
 
@@ -62,7 +62,7 @@ export function openExternalOnLinux(
         return;
       }
       console.warn(
-        `[infinitary] ${command} failed with ${signal ? `signal ${signal}` : `exit code ${code ?? "unknown"}`}`,
+        `[heygm] ${command} failed with ${signal ? `signal ${signal}` : `exit code ${code ?? "unknown"}`}`,
       );
       finish(new Error(m.accountsConnectOpenFailed()));
     };

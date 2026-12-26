@@ -1,6 +1,6 @@
 // Voice regression measured by FI3-1054: seven budgets on the threads and
 // processes that draw the window, while the real model transcribes.
-// Needs the real 1.6 GB model: INFINITARY_VOICE_MODEL_DIR=<.../models/whisper-large-v3-turbo>.
+// Needs the real 1.6 GB model: HEYGM_VOICE_MODEL_DIR=<.../models/whisper-large-v3-turbo>.
 // macOS only (reads process footprints with `footprint`).
 import { execFileSync } from "node:child_process";
 import { createReadStream, mkdirSync } from "node:fs";
@@ -14,7 +14,7 @@ import { GRADES_BUDGETS, measured, PERF_TAG } from "./perf";
 import { promptInput } from "./prompt";
 import { MAC_ONLY_TAG } from "./tags";
 
-const MODEL_DIR = process.env.INFINITARY_VOICE_MODEL_DIR ?? "";
+const MODEL_DIR = process.env.HEYGM_VOICE_MODEL_DIR ?? "";
 /** One 60 Hz frame: the longest a task may hold the thread that presents the window. */
 const FRAME_MS = 16;
 const FOOTPRINT_GROWTH_MB = 500;
@@ -104,7 +104,7 @@ function busyMs(slices: Slice[]): number {
 test("starting and ending voice input leaves the window thread free", {
   tag: [PERF_TAG, MAC_ONLY_TAG],
 }, async () => {
-  const userDataDir = scratchDir("infinitary-voice-freeze-");
+  const userDataDir = scratchDir("heygm-voice-freeze-");
   mkdirSync(join(userDataDir, "models"), { recursive: true });
   execFileSync("cp", ["-cR", MODEL_DIR, join(userDataDir, "models", "whisper-large-v3-turbo")]);
   const traceDir = test.info().outputPath("chromium");
@@ -127,7 +127,7 @@ test("starting and ending voice input leaves the window thread free", {
     }));
     // The voice helper holds the model on Apple silicon; elsewhere the window does,
     // and the isolation budgets below do not apply.
-    const { where } = await page.evaluate(() => window.infinitary.voice.recognizer());
+    const { where } = await page.evaluate(() => window.heygm.voice.recognizer());
     const before = { renderer: footprintMB(pids.Tab), gpu: footprintMB(pids.GPU) };
     const transcribed = () =>
       expect(page.locator("[data-prompt-dock]")).toHaveAttribute(
@@ -166,7 +166,7 @@ test("starting and ending voice input leaves the window thread free", {
     // Where the model's memory went instead: the helper process, while it is loaded.
     const helperPid = await app.evaluate(
       ({ app: a }) =>
-        a.getAppMetrics().find((m) => m.type === "Utility" && m.name === "Infinitary Voice")?.pid,
+        a.getAppMetrics().find((m) => m.type === "Utility" && m.name === "HeyGM Voice")?.pid,
     );
     const helperMB = helperPid ? Math.round(footprintMB(helperPid)) : null;
 
@@ -185,17 +185,17 @@ test("starting and ending voice input leaves the window thread free", {
     });
     await page.keyboard.down("AltRight");
     await expect(page.getByRole("button", { name: "Abandon", exact: true })).toBeVisible();
-    await page.waitForTimeout(Number(process.env.INFINITARY_VOICE_HOLD_MS ?? 3000));
+    await page.waitForTimeout(Number(process.env.HEYGM_VOICE_HOLD_MS ?? 3000));
     const cdp = await page.context().newCDPSession(page);
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: 6 });
-    if (process.env.INFINITARY_VOICE_PROFILE === "1") {
+    if (process.env.HEYGM_VOICE_PROFILE === "1") {
       await cdp.send("Profiler.enable");
       await cdp.send("Profiler.setSamplingInterval", { interval: 100 });
       await cdp.send("Profiler.start");
     }
     await page.keyboard.up("AltRight");
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
-    if (process.env.INFINITARY_VOICE_PROFILE === "1") {
+    if (process.env.HEYGM_VOICE_PROFILE === "1") {
       const { profile } = await cdp.send("Profiler.stop");
       const { writeFileSync } = await import("node:fs");
       writeFileSync(test.info().outputPath("release.cpuprofile"), JSON.stringify(profile));

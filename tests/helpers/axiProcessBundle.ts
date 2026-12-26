@@ -5,7 +5,7 @@ import { scratchDir } from "./scratchDirs";
 // Vitest holds no limit on a file's imports, so the run's first file to ask
 // waits out the build here: inside `bundleAxiProcess()` the wait counted
 // against the limit of whichever test or hook asked first (INF-17143).
-const runBuild = await globalThis.infinitaryAxiProcessRunBuild?.();
+const runBuild = await globalThis.heygmAxiProcessRunBuild?.();
 
 /**
  * The command process's entry (`src/core/axi/axiProcess.ts`) built into one
@@ -18,5 +18,5 @@ const runBuild = await globalThis.infinitaryAxiProcessRunBuild?.();
  */
 export async function bundleAxiProcess(): Promise<string> {
   buildLoadSupervisor();
-  return runBuild ?? buildAxiProcess(scratchDir("infinitary-axi-process-"));
+  return runBuild ?? buildAxiProcess(scratchDir("heygm-axi-process-"));
 }

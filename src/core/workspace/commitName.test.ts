@@ -18,14 +18,14 @@ vi.mock("../utilityQos", async (importOriginal) =>
  * computer's saved git settings give, and a command that passes a stand-in
  * name with `-c` cannot replace it. SCR-2867's approved plan, part
  * account-address, puts a connection's Commits as above those settings and
- * the account's private address below them, and Infinitary last.
+ * the account's private address below them, and HeyGM last.
  */
 describe("a crewmate session's commit name", () => {
   let home: string;
   let repo: string;
 
   beforeEach(() => {
-    home = scratchDir("infinitary-commit-home-");
+    home = scratchDir("heygm-commit-home-");
     vi.stubEnv("HOME", home);
     vi.stubEnv("GIT_CONFIG_GLOBAL", join(home, ".gitconfig"));
     vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
@@ -33,7 +33,7 @@ describe("a crewmate session's commit name", () => {
       vi.stubEnv(`GIT_${name}_NAME`, undefined);
       vi.stubEnv(`GIT_${name}_EMAIL`, undefined);
     }
-    repo = scratchDir("infinitary-commit-repo-");
+    repo = scratchDir("heygm-commit-repo-");
     execFileSync("git", ["-C", repo, "init", "-q", "-b", "main"]);
   });
 
@@ -53,7 +53,7 @@ describe("a crewmate session's commit name", () => {
         "-c",
         "user.name=Crewmate",
         "-c",
-        "user.email=crew@infinitary.invalid",
+        "user.email=crew@heygm.invalid",
         "-c",
         "commit.gpgsign=false",
         "commit",
@@ -122,7 +122,7 @@ describe("a crewmate session's commit name", () => {
   // SCR-2867's approved plan, part account-address: a crew commit on a
   // task whose project lives on GitHub carries, highest first, the
   // connection's Commits as, Git's settings, the signed-in account's private
-  // address, then Infinitary. Bounded check: every one of the 2^3
+  // address, then HeyGM. Bounded check: every one of the 2^3
   // combinations of the three optional sources, each committed through real
   // git in the session's shell.
   it("commits under the first name present, in order, for every combination of sources", async () => {
@@ -132,7 +132,7 @@ describe("a crewmate session's commit name", () => {
     const commitsAs = "Commits As <commits-as@example.invalid>";
     const gitSettings = "Git Settings <git@example.invalid>";
     const account = "The Octocat <583231+octocat@users.noreply.github.com>";
-    const infinitary = "Infinitary <infinitary@localhost>";
+    const heygm = "HeyGM <heygm@localhost>";
     for (let combination = 0; combination < 8; combination += 1) {
       const has = {
         commitsAs: (combination & 1) !== 0,
@@ -175,7 +175,7 @@ describe("a crewmate session's commit name", () => {
           ? gitSettings
           : has.account
             ? account
-            : infinitary;
+            : heygm;
       const name = sessionCommitName(repo, { branch: "main" }, (host) => ({
         commitsAs: store.commitIdentity(host),
         account: store.accountAddress(host),
@@ -206,7 +206,7 @@ describe("a crewmate session's commit name", () => {
       "[user]\n\tname = Ada Lovelace\n\temail = ada@example.com\n",
     );
     vi.stubEnv("GIT_AUTHOR_NAME", "Crewmate");
-    vi.stubEnv("GIT_AUTHOR_EMAIL", "crew@infinitary.invalid");
+    vi.stubEnv("GIT_AUTHOR_EMAIL", "crew@heygm.invalid");
 
     expect(await resolveCommitName(repo)).toEqual({
       name: "Ada Lovelace",
@@ -214,9 +214,7 @@ describe("a crewmate session's commit name", () => {
     });
   });
 
-  it("commits as Infinitary on a computer with no saved name", async () => {
-    expect(await commitWithStandIn()).toBe(
-      "Infinitary <infinitary@localhost> | Infinitary <infinitary@localhost>",
-    );
+  it("commits as HeyGM on a computer with no saved name", async () => {
+    expect(await commitWithStandIn()).toBe("HeyGM <heygm@localhost> | HeyGM <heygm@localhost>");
   });
 });

@@ -18,18 +18,18 @@ describe("whether a combined batch runs the Windows installer check", () => {
       "fix(ios): show a task's newest card from its Tasks row",
       [
         "docs/ios.md",
-        "ios/Infinitary/InfinitaryApp/PhoneTasks.swift",
-        "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneWork.swift",
-        "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhoneBoardTests.swift",
-        "ios/Infinitary/InfinitaryUITests/PhoneJourney+CardsMerge.swift",
+        "ios/HeyGM/HeyGMApp/PhoneTasks.swift",
+        "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneWork.swift",
+        "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/PhoneBoardTests.swift",
+        "ios/HeyGM/HeyGMUITests/PhoneJourney+CardsMerge.swift",
         "release-notes/changes/task-row-cards-phone.json",
       ],
     ],
     [
       "fix(ci): install Chromium for integration test lanes",
       [
-        ".github/workflows/ci.yml",
-        ".github/workflows/verify.yml",
+        ".github/upstream-workflows/ci.yml",
+        ".github/upstream-workflows/verify.yml",
         "release-notes/changes/chromium-integration-checks.json",
       ],
     ],
@@ -48,10 +48,10 @@ describe("whether a combined batch runs the Windows installer check", () => {
   });
 
   it.each([
-    ["the shared font notice alone", ["ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt"]],
+    ["the shared font notice alone", ["ios/HeyGM/HeyGMApp/Fonts/Font-licenses.txt"]],
     // The app's code is in the installer.
     [
-      "fix(diagnostics): send diagnostics to an address on Infinitary's domain",
+      "fix(diagnostics): send diagnostics to an address on HeyGM's domain",
       [
         "packaging/alpha-notice.txt",
         "release-notes/changes/company-diagnostics-address.json",
@@ -62,11 +62,11 @@ describe("whether a combined batch runs the Windows installer check", () => {
     // The task commands ship in the installer and run in Git Bash.
     [
       "a change to the task commands",
-      ["resources/axi-bin/infinitary-stops-axi", "src/core/axi/channel.ts"],
+      ["resources/axi-bin/heygm-stops-axi", "src/core/axi/channel.ts"],
     ],
     // The Windows check's own files, though they are tests and workflows.
     ["a change to the Windows check's journey", ["tests/windows/installed-windows.spec.ts"]],
-    ["a change to the Windows check's workflow", [".github/workflows/windows.yml"]],
+    ["a change to the Windows check's workflow", [".github/upstream-workflows/windows.yml"]],
     // The build job runs this test against the real registry.
     [
       "a change to the registry policy test",

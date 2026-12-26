@@ -1,11 +1,11 @@
 ---
 title: Partager une carte sous forme de lien
-description: Envoyez une carte à qui vous voulez, sous forme de page web qu’on peut lire, où l’on peut voter et laisser des notes, voyez ce qu’on y a dit dans Infinitary, et mettez fin au lien quand vous avez terminé.
+description: Envoyez une carte à qui vous voulez, sous forme de page web qu’on peut lire, où l’on peut voter et laisser des notes, voyez ce qu’on y a dit dans HeyGM, et mettez fin au lien quand vous avez terminé.
 ---
 
 Vous pouvez partager une carte sous forme de lien.
-Toute personne qui a le lien voit la carte sur une page web, dessinée comme Infinitary la dessine, sur un ordinateur ou un téléphone.
-Elle peut voter sur ses options et ses boutons et laisser des notes sur ses mots et ses images, en direct avec tous ceux qui ont le lien, et vous voyez ce qu’on y a dit sur la carte dans Infinitary.
+Toute personne qui a le lien voit la carte sur une page web, dessinée comme HeyGM la dessine, sur un ordinateur ou un téléphone.
+Elle peut voter sur ses options et ses boutons et laisser des notes sur ses mots et ses images, en direct avec tous ceux qui ont le lien, et vous voyez ce qu’on y a dit sur la carte dans HeyGM.
 Il n’y a ni comptes ni autorisations : le lien est l’accès.
 
 Le partage fonctionne dans les versions alpha et stables à partir de 0.8.20.
@@ -30,7 +30,7 @@ Certaines choses ne partent jamais : le fil de la carte, ses versions précéden
 Les fichiers joints restent sur votre ordinateur, et la page n’en indique que le nom ; un enregistrement ou un son apparaît sous la forme de son image fixe.
 Une carte qui exécute ses propres scripts n’affiche qu’une page d’avertissement sur le web, et le panneau le dit avant que vous créiez le lien.
 
-Les cartes qui se connectent, paient, ouvrent un secret ou demandent votre consentement ne peuvent pas être partagées, pas plus que les cartes qu’Infinitary soulève lui-même.
+Les cartes qui se connectent, paient, ouvrent un secret ou demandent votre consentement ne peuvent pas être partagées, pas plus que les cartes qu’HeyGM soulève lui-même.
 
 ## Après le partage {#after-you-share}
 
@@ -42,7 +42,7 @@ Sur un téléphone, **Créer le lien** ouvre la feuille de partage du téléphon
 - **Afficher ma décision** : quand vous répondez à la carte, le vote est clos et la page indique seulement que vous avez décidé. Activez cette option pour montrer aussi ce que vous avez choisi. Une fois affiché, cela le reste.
 
 Réglages → **Général** liste chaque lien actif sous **Liens de carte**, sous **Partage**, où vous pouvez copier chacun ou y mettre fin.
-**Réinitialiser Infinitary** met d’abord fin à chaque lien actif, et **Effacer les données des tâches** met fin aux liens des cartes qu’il supprime.
+**Réinitialiser HeyGM** met d’abord fin à chaque lien actif, et **Effacer les données des tâches** met fin aux liens des cartes qu’il supprime.
 
 ## Ce que peuvent faire les personnes qui ont le lien {#what-people-with-the-link-can-do}
 
@@ -58,7 +58,7 @@ Toute personne qui a le lien peut le signaler, et des signalements venant de tro
 
 Une carte partagée affiche combien de votes et de notes son lien a reçus, juste avant son menu **⋯**.
 Appuyez dessus pour ouvrir **Depuis le lien** : chaque vote avec le nom de ceux qui l’ont donné, et chaque note avec son endroit sur la carte et ses réponses.
-**Utiliser dans ma réponse** cite une note dans votre réponse, et **Retirer** supprime une note et ses réponses de la page et d’Infinitary.
+**Utiliser dans ma réponse** cite une note dans votre réponse, et **Retirer** supprime une note et ses réponses de la page et d’HeyGM.
 Les nouveaux votes et les nouvelles notes changent les compteurs et ne vous envoient aucune notification.
 Ce que les gens écrivent n’atteint que vos fenêtres et vos téléphones, jamais votre second ni votre équipage.
 
@@ -74,4 +74,4 @@ Les navigateurs n’envoient jamais cette partie, donc le service de partage ne 
 La première fois qu’un navigateur ouvre un lien, sa page le signale, et le service de partage compte un lecteur, sans adresse et sans rien qui nomme le lien ou le navigateur.
 Voir [Ce qui quitte votre ordinateur](/fr/what-leaves-your-computer/#a-card-you-share-as-a-link).
 
-Une organisation peut désactiver le partage avec `disableCardSharing` ; voir [Gérer Infinitary dans votre organisation](/fr/manage-in-your-organization/).
+Une organisation peut désactiver le partage avec `disableCardSharing` ; voir [Gérer HeyGM dans votre organisation](/fr/manage-in-your-organization/).

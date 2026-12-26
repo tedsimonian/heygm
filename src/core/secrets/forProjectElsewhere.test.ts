@@ -351,7 +351,7 @@ describe("a decision saved before Always allowed, inside a working copy on a com
 });
 
 describe("a task's working copy for Secrets on a computer that runs work", () => {
-  const folder = "/home/builder/.local/share/infinitary/worktrees/f0e8a058";
+  const folder = "/home/builder/.local/share/heygm/worktrees/f0e8a058";
 
   it("is the folder its computer's roster names, for a task of a project on that computer", () => {
     const task = { repoId: "repo-website", deviceId: LINUX_BOX.id };

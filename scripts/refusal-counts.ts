@@ -1,5 +1,5 @@
 /**
- * Counts refused Infinitary app-tool calls in crewmate sessions for the weekly
+ * Counts refused HeyGM app-tool calls in crewmate sessions for the weekly
  * reach audit (`docs/agents-reach.md`, "The weekly audit", step 4).
  *
  * Reads session JSONL files in both the Claude (`tool_use` / `tool_result`) and
@@ -37,7 +37,7 @@ import { fileURLToPath } from "node:url";
 import { appToolCommandSpec } from "../src/core/axi/appToolRegistry.ts";
 import { defaultUserDataDir } from "./dispatch-corpus/userData.ts";
 
-const APP_TOOL_PREFIX = "mcp__infinitary__";
+const APP_TOOL_PREFIX = "mcp__heygm__";
 /** Tools whose input is a line that may run the app's commands: a shell, and the app's command tool. */
 const COMMAND_CARRIERS = new Set(["Bash", "bash", "app_command"]);
 const RETRY_LOOKAHEAD = 40;
@@ -180,13 +180,13 @@ type AnsweredBy = {
 
 /** One of the app's bridged commands on a line, as `appCommandsOfLine` reads it. */
 export type AppCommandOnLine = {
-  /** The command's own name, such as `infinitary-card-axi`. */
+  /** The command's own name, such as `heygm-card-axi`. */
   command: string;
   /** The verb it names, when its command has that verb. */
   verb?: string;
   /** The tool its verb calls; the command's name for a verb it does not have. */
   tool: string;
-  /** Shown like the command tool's header for it, such as `infinitary-card-axi close`. */
+  /** Shown like the command tool's header for it, such as `heygm-card-axi close`. */
   shown: string;
   read: boolean;
   /** A help read (`--help`, `-h` or `-v`), which answers without reaching the app. */
@@ -356,7 +356,7 @@ export function commandWordsOf(line: string): { commands: string[][]; sequential
  * tool its verb calls. The browser's, the integrations' and the other task commands call no app
  * tool, so they are left out. `lastDecidesExit` says the line's exit status is its last app
  * command's: every command runs, and that call is the line's last command. `others` names the
- * line's other `-axi` programs run with a verb, such as `infinitary-browser-axi screenshot`, which
+ * line's other `-axi` programs run with a verb, such as `heygm-browser-axi screenshot`, which
  * print their refusals in the same `error`/`code` shape (`docs/axi-commands.md`, "The runtime");
  * a bare or help read of one is left out, like the app's own, which take no refusal.
  */
@@ -1376,7 +1376,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         "  --all               Scan all timestamps with no cutoff",
         "  --top <n>           Number of costliest refusals to list (default: 10)",
         "  --dir <path>        Session root directory to scan (repeatable)",
-        "  --user-data <path>  Infinitary userData directory (scans crewmates/ and work/tasks/)",
+        "  --user-data <path>  HeyGM userData directory (scans crewmates/ and work/tasks/)",
         "  --json              Print the report as JSON",
       ].join("\n"),
     );

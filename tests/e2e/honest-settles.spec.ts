@@ -98,12 +98,12 @@ function seedCompletionCard(db: ReturnType<typeof openDatabase>, taskId: string,
 }
 
 async function feedTexts(page: Page): Promise<string[]> {
-  const lines = await page.evaluate(() => window.infinitary.feed.recent());
+  const lines = await page.evaluate(() => window.heygm.feed.recent());
   return lines.map((line) => line.text);
 }
 
 test("discarding a task that never opened a pull request asks GitHub nothing and says only that it is gone", async () => {
-  const userDataDir = scratchDir("infinitary-quiet-discard-");
+  const userDataDir = scratchDir("heygm-quiet-discard-");
   const taskId = "neveropened";
   const repo = seedRepo(userDataDir, taskId, { commit: false });
   const github = await startGitHubStub();
@@ -161,7 +161,7 @@ test("discarding a task that never opened a pull request asks GitHub nothing and
     });
     await expect(noteLines(page, key)).toHaveCount(0);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), taskId))
       .toMatchObject({ status: "dropped", closedReason: "discarded" });
     // Nothing was asked of GitHub: the task never opened a change.
     expect(github.requests()).toEqual([]);
@@ -191,7 +191,7 @@ test("discarding a task that never opened a pull request asks GitHub nothing and
 });
 
 test("a put-in the project's host refuses reads plainly in the feed, and the raw words stay on the record", async () => {
-  const userDataDir = scratchDir("infinitary-plain-settle-");
+  const userDataDir = scratchDir("heygm-plain-settle-");
   const taskId = "refusedmerge";
   const repo = seedRepo(userDataDir, taskId, { commit: true });
   const github = await startGitHubStub();
@@ -229,7 +229,7 @@ test("a put-in the project's host refuses reads plainly in the feed, and the raw
     await page.getByRole("button", { name: "Merge the pull request", exact: true }).click();
     // One click deeper, the record keeps exactly what the host said.
     const refusal = async () =>
-      (await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))?.events
+      (await page.evaluate((id) => window.heygm.tasks.detail(id), taskId))?.events
         .filter((event) => event.kind === "note")
         .map((event) => String(event.data?.problem ?? ""))
         .find(
@@ -250,15 +250,13 @@ test("a put-in the project's host refuses reads plainly in the feed, and the raw
     expect(feed).not.toMatch(
       new RegExp(`${STUB_BAD_CREDENTIALS}|\\b401\\b|PR merge blocked|\\bgh\\b|token`),
     );
-    expect(await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId)).toMatchObject({
+    expect(await page.evaluate((id) => window.heygm.tasks.detail(id), taskId)).toMatchObject({
       status: "active",
     });
     // The host asked GitHub who the sign-in is, was refused, and raised
     // its one card: "sign in again", pointing at Settings -> Projects.
     await expect(shownCard(page, SIGN_IN_AGAIN)).toBeVisible({ timeout: 20_000 });
-    const titles = (await page.evaluate(() => window.infinitary.cards.list())).map(
-      (card) => card.title,
-    );
+    const titles = (await page.evaluate(() => window.heygm.cards.list())).map((card) => card.title);
     expect(titles.filter((title) => title === SIGN_IN_AGAIN)).toHaveLength(1);
   } finally {
     await launched.close();

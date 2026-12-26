@@ -55,7 +55,7 @@ vi.setConfig({ testTimeout: 15_000 });
 const HOST = "git.example.test";
 const PERSON = "person";
 const SIGN_IN = "gho_made_up_sign_in_for_the_endpoint_test";
-const HELPER = join(__dirname, "../../../../resources/git-credential-infinitary");
+const HELPER = join(__dirname, "../../../../resources/git-credential-heygm");
 const BASIC = `Basic ${Buffer.from(`${PERSON}:${SIGN_IN}`).toString("base64")}`;
 const TASK = "task-1";
 const OWNED = "inf/task-branch";
@@ -230,7 +230,7 @@ function prepare(name: string, through: "direct" | "endpoint", using = PATH_GIT)
     ...baseEnv(home),
     ...(using.dir ? { PATH: `${using.dir}${delimiter}${process.env.PATH ?? ""}` } : {}),
     ...(through === "endpoint"
-      ? { INFINITARY_GIT_KEY: route.endpoint.taskKey(TASK), GIT_CONFIG_PARAMETERS: crewRoute() }
+      ? { HEYGM_GIT_KEY: route.endpoint.taskKey(TASK), GIT_CONFIG_PARAMETERS: crewRoute() }
       : {}),
   };
   host.setRoot(join(dir, "host"));
@@ -269,7 +269,7 @@ async function both(
 
 /** The endpoint's own read of a repository's default branch before a push (edit 3). */
 function endpointsOwnRead(exchange: Exchange): boolean {
-  return exchange.headers["user-agent"] === "git/2 (Infinitary)";
+  return exchange.headers["user-agent"] === "git/2 (HeyGM)";
 }
 
 /** A push advertisement's packets, the first ref line's features apart. */
@@ -374,7 +374,7 @@ function expectSameBytes({ direct, endpoint }: { direct: Run; endpoint: Run }) {
 }
 
 beforeAll(async () => {
-  work = scratchDir("infinitary-git-endpoint-");
+  work = scratchDir("heygm-git-endpoint-");
   host = await startGitHttpHost((authorization) => authorization === BASIC);
   gitSide = await recorder();
   route = await openGitRoute({
@@ -593,7 +593,7 @@ describe("crew pushes of its own branches through the endpoint", () => {
       run.client,
       {
         ...run.env,
-        INFINITARY_GIT_KEY: route.endpoint.taskKey("task-2"),
+        HEYGM_GIT_KEY: route.endpoint.taskKey("task-2"),
       },
     );
     expect(other.stderr).toContain(
@@ -632,7 +632,7 @@ describe("a task that moved to another computer", () => {
     });
     try {
       gitSide.setTarget(landed.address);
-      const env = { ...run.env, INFINITARY_GIT_KEY: landed.taskKey(TASK) };
+      const env = { ...run.env, HEYGM_GIT_KEY: landed.taskKey(TASK) };
       const remoteRefs = () =>
         gitSync(["for-each-ref", "--format=%(refname)"], join(run.dir, "host", "o", "r.git"));
       // As the defect stood: the endpoint where it lands knows nothing of the branch.
@@ -658,7 +658,7 @@ describe("a task that moved to another computer", () => {
       expect(remoteRefs()).toContain("refs/heads/tmp/made-before-move");
       const other = await git(["push", "origin", "--delete", "tmp/made-before-move"], run.client, {
         ...env,
-        INFINITARY_GIT_KEY: landed.taskKey("task-2"),
+        HEYGM_GIT_KEY: landed.taskKey("task-2"),
       });
       expect(other.stderr).toContain("refused: this task did not create or declare");
       const deleted = await git(
@@ -743,7 +743,7 @@ describe("the app's own git through the endpoint", () => {
     const key = gitOperationKey(operationRefs(args), "batch merge");
     expect(key).toBeDefined();
     const env = { ...run.env, ...key?.env };
-    const keyText = readFileSync(String(key?.env.INFINITARY_GIT_KEY), "utf8").trim();
+    const keyText = readFileSync(String(key?.env.HEYGM_GIT_KEY), "utf8").trim();
     const push = await inClient(run, args);
     expect(push.stderr).toContain("[remote rejected]");
     await git(["remote", "set-url", "origin", run.remote], run.client, env);
@@ -757,7 +757,7 @@ describe("the app's own git through the endpoint", () => {
       `${route.endpoint.address}/forge/${HOST}/o/r.git/info/refs?service=git-upload-pack`,
       {
         headers: {
-          authorization: `Basic ${Buffer.from(`infinitary:${keyText}`).toString("base64")}`,
+          authorization: `Basic ${Buffer.from(`heygm:${keyText}`).toString("base64")}`,
         },
       },
     );
@@ -770,8 +770,8 @@ describe("any other child's git through the endpoint", () => {
   // git dependency: each runs with the key every child carries.
   it("fetches with the key every child carries, which pushes nothing", async () => {
     const run = prepare("child", "endpoint");
-    const env = { ...run.env, INFINITARY_GIT_KEY: gitRouteEnv().INFINITARY_GIT_KEY };
-    expect(env.INFINITARY_GIT_KEY).not.toBe(run.env.INFINITARY_GIT_KEY);
+    const env = { ...run.env, HEYGM_GIT_KEY: gitRouteEnv().HEYGM_GIT_KEY };
+    expect(env.HEYGM_GIT_KEY).not.toBe(run.env.HEYGM_GIT_KEY);
     const clone = await git(["clone", "-q", run.remote, "c"], run.dir, env);
     expect(clone.code, clone.stderr).toBe(0);
     await git(["remote", "set-url", "origin", run.remote], run.client, env);
@@ -792,7 +792,7 @@ describe("a project whose account is signed out", () => {
     const answer = await fetch(
       `${route.endpoint.address}/forge/${HOST}/o/held.git/info/refs?service=git-upload-pack`,
       {
-        headers: { authorization: `Basic ${Buffer.from(`infinitary:${key}`).toString("base64")}` },
+        headers: { authorization: `Basic ${Buffer.from(`heygm:${key}`).toString("base64")}` },
       },
     );
     expect(answer.status).toBe(401);
@@ -807,7 +807,7 @@ describe("other paths on the host", () => {
     prepare("api", "endpoint");
     const key = readFileSync(route.endpoint.taskKey(TASK), "utf8").trim();
     const answer = await fetch(`${route.endpoint.address}/forge/${HOST}/api/v4/user`, {
-      headers: { authorization: `Basic ${Buffer.from(`infinitary:${key}`).toString("base64")}` },
+      headers: { authorization: `Basic ${Buffer.from(`heygm:${key}`).toString("base64")}` },
     });
     expect(answer.status).toBe(403);
     expect(await answer.text()).toContain("passes only git's and Git LFS's own requests");
@@ -842,7 +842,7 @@ describe.runIf(hasLfs)("Git LFS through the endpoint", () => {
     expect(host.lfsObjects.size).toBe(1);
     const batch = gitSide.seen.find((e) => e.url.endsWith("/info/lfs/objects/batch"));
     expect(batch?.reply.toString("utf8")).toContain(
-      `${route.endpoint.address}/forge/${HOST}/.infinitary-lfs/`,
+      `${route.endpoint.address}/forge/${HOST}/.heygm-lfs/`,
     );
     for (const exchange of gitSide.seen) {
       expect(exchange.reply.includes(SIGN_IN)).toBe(false);
@@ -873,7 +873,7 @@ describe.runIf(hasLfs)("Git LFS with the key every child carries", () => {
     expect(host.lfsObjects.size).toBe(1);
     host.seen.length = 0;
 
-    const env = { ...run.env, INFINITARY_GIT_KEY: gitRouteEnv().INFINITARY_GIT_KEY };
+    const env = { ...run.env, HEYGM_GIT_KEY: gitRouteEnv().HEYGM_GIT_KEY };
     const clone = await git(["clone", "-q", "--branch", OWNED, run.remote, "c"], run.dir, env);
     expect(clone.code, clone.stderr).toBe(0);
     expect(readFileSync(join(run.dir, "c", "art.psd")).equals(Buffer.alloc(40_000, 5))).toBe(true);

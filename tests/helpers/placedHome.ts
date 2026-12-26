@@ -483,9 +483,9 @@ export function startPlacedHome(options: {
     ? googleSetup({
         packaged: false,
         env: {
-          INFINITARY_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
-          INFINITARY_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
-          INFINITARY_GOOGLE_URL: options.google.base,
+          HEYGM_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
+          HEYGM_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
+          HEYGM_GOOGLE_URL: options.google.base,
         },
       })
     : undefined;

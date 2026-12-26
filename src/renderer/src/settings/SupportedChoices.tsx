@@ -5,7 +5,7 @@ import "./supportedChoices.css";
 
 /**
  * The rows of a list of every supported choice, ready or locked
- * (`.claude/skills/infinitary-design/components/core/SupportedChoices.prompt.md`):
+ * (`.claude/skills/heygm-design/components/core/SupportedChoices.prompt.md`):
  * Live voice and Decisions draw their lists from these, so the two read alike.
  */
 

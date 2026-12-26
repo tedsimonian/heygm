@@ -16,8 +16,8 @@ import { windowShot } from "./pictures";
 // Two isolated apps and the normal mock provider exercise the real join and remote view.
 test("Japanese first launch joins another computer and reports its connection", async () => {
   test.setTimeout(120_000);
-  const guestData = scratchDir("infinitary-language-join-");
-  const homeData = scratchDir("infinitary-language-home-");
+  const guestData = scratchDir("heygm-language-join-");
+  const homeData = scratchDir("heygm-language-home-");
   for (const data of [guestData, homeData]) {
     const db = openDatabase(data);
     new SettingsStore(db).setAppearance({ theme: "dark", language: "ja" });
@@ -30,16 +30,14 @@ test("Japanese first launch joins another computer and reports its connection", 
     home = await launchApp({
       withMockProvider: true,
       userDataDir: homeData,
-      env: { INFINITARY_DEVICE_NAME: "Studio" },
+      env: { HEYGM_DEVICE_NAME: "Studio" },
     });
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
     guest = await launchApp({
       userDataDir: guestData,
       reuseMockProvider: provider,
       modelsJson: mockProviderOverrideModelsJson,
-      env: { INFINITARY_DEVICE_NAME: "Laptop" },
+      env: { HEYGM_DEVICE_NAME: "Laptop" },
     });
     const { app, page } = guest;
     await resizeWindow(app, page, { width: 1280, height: 960 });

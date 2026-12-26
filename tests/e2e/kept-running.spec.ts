@@ -50,7 +50,7 @@ function automationPanel(page: Page) {
 }
 
 test("kept jobs are listed, checked and removed by keys, and a failed remove keeps its job", async () => {
-  const userDataDir = scratchDir("infinitary-kept-running-");
+  const userDataDir = scratchDir("heygm-kept-running-");
   const kept = join(userDataDir, "kept");
   const backup = join(kept, "task-1-s1");
   const stuck = join(kept, "task-2-s1");
@@ -93,7 +93,7 @@ test("kept jobs are listed, checked and removed by keys, and a failed remove kee
 
   const { page, close } = await launchApp({
     userDataDir,
-    env: { INFINITARY_DEVICE_NAME: COMPUTER },
+    env: { HEYGM_DEVICE_NAME: COMPUTER },
   });
   try {
     const panel = automationPanel(page);

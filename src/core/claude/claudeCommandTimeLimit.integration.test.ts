@@ -62,14 +62,14 @@ afterEach(async () => {
 });
 
 function boxedCrewmate(sdkQuery?: ClaudeQueryFactory) {
-  const home = scratchDir("infinitary-claude-time-limit-home-");
+  const home = scratchDir("heygm-claude-time-limit-home-");
   const client = resolveClaudeExecutable();
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, maxRetries: 0, ...(client ? { client } : {}) },
   });
   const cwd = join(home, "worktrees", "repo");
   mkdirSync(cwd, { recursive: true });
-  const env = { PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub };
+  const env = { PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: stub };
   const factory = createClaudeSessionFactory({
     configDir: join(home, ".claude"),
     env: () => env,
@@ -83,7 +83,7 @@ function boxedCrewmate(sdkQuery?: ClaudeQueryFactory) {
     ...(sdkQuery ? { query: sdkQuery } : {}),
   });
   const spec = crewmateSessionSpec(
-    appPathsFor(scratchDir("infinitary-claude-time-limit-app-")),
+    appPathsFor(scratchDir("heygm-claude-time-limit-app-")),
     {
       ...crewmateToolDelegate(),
       machineId: LOCAL_MACHINE_ID,

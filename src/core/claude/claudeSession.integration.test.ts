@@ -111,7 +111,7 @@ function box(
   stubApi: StubApi = api,
   reporting: Pick<ClaudeSessionDeps, "costReports" | "costReportingAllowed"> = {},
 ) {
-  const home = scratchDir("infinitary-claude-coding-home-");
+  const home = scratchDir("heygm-claude-coding-home-");
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: stubApi.url, credential: "subscription", maxRetries: 0 },
   });
@@ -119,7 +119,7 @@ function box(
   mkdirSync(cwd, { recursive: true });
   // The boxed client keeps its config (and so its transcripts) in HOME/.claude.
   const configDir = join(home, ".claude");
-  const env = { PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub };
+  const env = { PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: stub };
   const factory = createClaudeSessionFactory({
     configDir,
     ...reporting,
@@ -392,7 +392,7 @@ describe("the client's own turns, measured on the real client", () => {
  * in a fresh database. The workspace is faked; nothing here is about git.
  */
 function crewOn(b: ReturnType<typeof box>, limit?: number, onUsage?: () => void) {
-  const paths = appPathsFor(scratchDir("infinitary-claude-crew-"));
+  const paths = appPathsFor(scratchDir("heygm-claude-crew-"));
   const db = freshDatabase();
   const tasks = new TaskService({ db, strict: true });
   const inbox = new InboxStore(db);

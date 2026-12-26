@@ -55,9 +55,9 @@ const versionsSchema = z
 
 export function fixtureNames(versions: Versions): string[] {
   return [
-    ...Object.values(versions).map((version) => `Infinitary-${version}-universal.zip`),
+    ...Object.values(versions).map((version) => `HeyGM-${version}-universal.zip`),
     ...[versions.alphaBefore, versions.promotedStable].map(
-      (version) => `Infinitary-${version}-mac-universal.dmg`,
+      (version) => `HeyGM-${version}-mac-universal.dmg`,
     ),
     "digests.json",
     "versions.json",
@@ -107,11 +107,11 @@ export const SIGNED_BUILD_STEP = "Build and notarize the verification copies wit
 // publication gate in release.yml. A Map, so no inherited key reads as a producer.
 export const SIGNED_BUILD_JOBS: ReadonlyMap<string, string> = new Map([
   [
-    ".github/workflows/verify.yml",
+    ".github/upstream-workflows/verify.yml",
     "Verify signed installer and updater / Build signed verification copies",
   ],
   [
-    ".github/workflows/release.yml",
+    ".github/upstream-workflows/release.yml",
     "Signed installer publication gate / Build signed verification copies",
   ],
 ]);
@@ -277,7 +277,7 @@ with zipfile.ZipFile(archive) as outer:
 for name in names:
     if name.endswith(".zip"):
         with zipfile.ZipFile(target / name) as app:
-            location = "Infinitary.app/Contents/Resources/self-map.json"
+            location = "HeyGM.app/Contents/Resources/self-map.json"
             if len([entry for entry in app.infolist() if entry.filename == location]) != 1:
                 raise ValueError("The app has no unique embedded source record")
             if json.loads(app.read(location))["commit"] != source:

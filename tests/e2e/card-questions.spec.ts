@@ -193,13 +193,12 @@ test("picks inside a card queue until a footer button sends them, and survive a 
     await prompt.press("Enter");
     await expect(shownCard(page, INLINE_QUESTIONS_TITLE)).toBeVisible({ timeout: 30_000 });
     const card = await page.evaluate(
-      async (title) =>
-        (await window.infinitary.cards.list()).find((entry) => entry.title === title),
+      async (title) => (await window.heygm.cards.list()).find((entry) => entry.title === title),
       INLINE_QUESTIONS_TITLE,
     );
     const taskId = card?.taskId as string;
     const steers = async () =>
-      (await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId)).events.filter(
+      (await page.evaluate((id) => window.heygm.tasks.detail(id), taskId)).events.filter(
         (event) => event.kind === "steered",
       );
     const steersBefore = (await steers()).length;
@@ -257,7 +256,7 @@ test("picks inside a card queue until a footer button sends them, and survive a 
     // Those picks went out with the reply, and its thread keeps them: a
     // close would lose none of them.
     const sentWithReply = (
-      await page.evaluate((id) => window.infinitary.cards.thread(id), card?.id as string)
+      await page.evaluate((id) => window.heygm.cards.thread(id), card?.id as string)
     ).messages.find((message) => message.who === "captain")?.answers;
     expect(sentWithReply).toEqual(
       expect.arrayContaining([
@@ -305,7 +304,7 @@ test("picks inside a card queue until a footer button sends them, and survive a 
       ),
     );
     const resolved = (
-      await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId)
+      await page.evaluate((id) => window.heygm.tasks.detail(id), taskId)
     ).events.findLast((event) => event.kind === "card_resolved");
     expect(resolved?.data).toMatchObject({
       action: "lock-plan",
@@ -343,7 +342,7 @@ test("a required question written already answered is refused, and the card arri
     expect(refusal).toContain("data-inf-recommended");
 
     // Only the unpicked card reached the stage.
-    const cards = (await page.evaluate(() => window.infinitary.cards.list())).filter(
+    const cards = (await page.evaluate(() => window.heygm.cards.list())).filter(
       (card) => card.title === UNPICKED_TITLE,
     );
     expect(cards).toHaveLength(1);
@@ -386,7 +385,7 @@ test("a required question written already answered is refused, and the card arri
     await ship.click();
     await expectNoCard(page, UNPICKED_TITLE);
     const chosen = async () =>
-      (await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId)).events
+      (await page.evaluate((id) => window.heygm.tasks.detail(id), taskId)).events
         .filter((event) => event.kind === "steered")
         .at(-1)?.text ?? "";
     await expect.poll(chosen, { timeout: 30_000 }).toContain(
@@ -401,7 +400,7 @@ test("a required question written already answered is refused, and the card arri
 });
 
 test("a question's Something else row takes the captain's own words to the author as their answer", async () => {
-  const userDataDir = scratchDir("infinitary-write-in-");
+  const userDataDir = scratchDir("heygm-write-in-");
   const launched = await launchApp({
     userDataDir,
     withMockProvider: true,
@@ -423,7 +422,7 @@ test("a question's Something else row takes the captain's own words to the autho
     expect(refusal).toContain(
       JSON.stringify(`the question "key_app" ${WRITE_IN_REFUSAL}`).slice(1, -1),
     );
-    const cards = (await page.evaluate(() => window.infinitary.cards.list())).filter(
+    const cards = (await page.evaluate(() => window.heygm.cards.list())).filter(
       (card) => card.title === WRITE_IN_TITLE,
     );
     expect(cards).toHaveLength(1);
@@ -509,7 +508,7 @@ test("a question's Something else row takes the captain's own words to the autho
     await send.click();
     await expectNoCard(page, WRITE_IN_TITLE);
     const chosen = async () =>
-      (await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId)).events
+      (await page.evaluate((id) => window.heygm.tasks.detail(id), taskId)).events
         .filter((event) => event.kind === "steered")
         .at(-1)?.text ?? "";
     await expect.poll(chosen, { timeout: 30_000 }).toContain(
@@ -532,7 +531,7 @@ test("a question's Something else row takes the captain's own words to the autho
     // The skipped question reads as the Default it sent (INF-4425).
     await expect.poll(chosen).toContain(skippedLine(ACCOUNT_SKIPPED));
     const resolved = (
-      await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId)
+      await page.evaluate((id) => window.heygm.tasks.detail(id), taskId)
     ).events.findLast((event) => event.kind === "card_resolved");
     expect(resolved?.data).toMatchObject({
       action: "send-answers",
@@ -590,7 +589,7 @@ const UNTOUCHED_TITLE = "Pick a wash";
 const LOOK_TITLE = "Tune the glass";
 
 test("a scripted body stages a snapshot beside its form, and the close confirms only a changed pick", async () => {
-  const userDataDir = scratchDir("infinitary-card-questions-");
+  const userDataDir = scratchDir("heygm-card-questions-");
   const db = openDatabase(userDataDir);
   const store = new CardStore(db);
   const decision = (id: string, title: string, body: string) =>
@@ -680,7 +679,7 @@ const PICK_TITLE = "Share the weekly report";
 const DEFER_TITLE = "Defer the report";
 
 test("tagged recommendations need explicit picks, waiting approval focuses the question, and deferral sends no picks", async () => {
-  const userDataDir = scratchDir("infinitary-recommended-picks-");
+  const userDataDir = scratchDir("heygm-recommended-picks-");
   const db = openDatabase(userDataDir);
   const store = new CardStore(db);
   for (const id of ["card-fm-pick", "card-fm-defer"]) {
@@ -790,7 +789,7 @@ test("tagged recommendations need explicit picks, waiting approval focuses the q
     });
     await approve.click();
     await expectNoCard(page, PICK_TITLE);
-    const resolved = (await page.evaluate(() => window.infinitary.cards.list())).find(
+    const resolved = (await page.evaluate(() => window.heygm.cards.list())).find(
       (card) => card.id === "card-fm-pick",
     );
     expect(resolved).toBeUndefined();
@@ -870,7 +869,7 @@ const SKIP_DISMISSED_ID = "card-fm-skippable-dismissed";
  * Shared resources: none; the test owns its userData.
  */
 test("a question the captain may skip tags its Default, rings it until touched, a first tick keeps it, and a skip sends it", async () => {
-  const userDataDir = scratchDir("infinitary-skippable-questions-");
+  const userDataDir = scratchDir("heygm-skippable-questions-");
   const db = openDatabase(userDataDir);
   const store = new CardStore(db);
   const card: Card = {
@@ -968,7 +967,7 @@ test("a question the captain may skip tags its Default, rings it until touched, 
     expect(unescaped(served())).toContain(unescaped(emptied));
 
     // The past card shows that Default as the answer it sent.
-    await page.evaluate((id) => window.infinitary.cards.showPast(id), SKIP_ID);
+    await page.evaluate((id) => window.heygm.cards.showPast(id), SKIP_ID);
     const past = page.locator(`[data-past-card="${SKIP_ID}"]`);
     await expect(past).toBeVisible();
     const pastFrame = bodyIn(past);
@@ -984,7 +983,7 @@ test("a question the captain may skip tags its Default, rings it until touched, 
     );
 
     // A card dismissed without a choice sent nothing, so shows nothing picked.
-    await page.evaluate((id) => window.infinitary.cards.showPast(id), SKIP_DISMISSED_ID);
+    await page.evaluate((id) => window.heygm.cards.showPast(id), SKIP_DISMISSED_ID);
     const dismissed = page.locator(`[data-past-card="${SKIP_DISMISSED_ID}"]`);
     await expect(dismissed).toBeVisible();
     const dismissedFrame = bodyIn(dismissed);
@@ -1068,7 +1067,7 @@ for (const { shape, decoration, folded } of [
   { shape: "closed details", decoration: "", folded: true },
 ]) {
   test(`reachable questions step on a plan with ${shape}`, async () => {
-    const userDataDir = scratchDir("infinitary-plugin-plan-questions-");
+    const userDataDir = scratchDir("heygm-plugin-plan-questions-");
     const first = folded
       ? PLUGIN_FILES.replace(
           "</legend>",
@@ -1150,7 +1149,7 @@ for (const { shape, decoration, folded } of [
 
 // INF-8777: settings alone neither enable the navigation commands nor make a footer stepper.
 test("a preview's staged plugin settings do not become question steps", async () => {
-  const userDataDir = scratchDir("infinitary-plugin-plan-settings-");
+  const userDataDir = scratchDir("heygm-plugin-plan-settings-");
   const title = "Try the plugin list at another size";
   seedPluginPlan(
     userDataDir,
@@ -1207,7 +1206,7 @@ const STEPS_TITLE = "Three calls settle the weekly report";
 const STEPS_ID = "card-fm-question-steps";
 
 test("a card's questions are stepped through and answered by keys alone", async () => {
-  const userDataDir = scratchDir("infinitary-question-steps-");
+  const userDataDir = scratchDir("heygm-question-steps-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: STEPS_ID,
@@ -1341,7 +1340,7 @@ test("a 37-question card's footer sends its answers", async () => {
     readFileSync(new URL("./card-answers-37.questions.json", import.meta.url), "utf8"),
   ) as LongQuestion[];
   const changedCount = questions.filter((question) => question.changed).length;
-  const userDataDir = scratchDir("infinitary-long-answers-");
+  const userDataDir = scratchDir("heygm-long-answers-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: LONG_ANSWERS_ID,
@@ -1417,7 +1416,7 @@ const UNBOUND_ID = "card-fm-unbound-option";
 const UNBOUND_VALUE = "Merge pull request 50 now";
 
 test("a picked option with no words bound to it is sent with its value as its label", async () => {
-  const userDataDir = scratchDir("infinitary-unbound-option-");
+  const userDataDir = scratchDir("heygm-unbound-option-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: UNBOUND_ID,
@@ -1474,7 +1473,7 @@ const NOTE_TITLE = "The access plan is filed";
  * `anything_else`.
  */
 test("the card's one field replies on Chat and goes with whichever choice the captain clicks", async () => {
-  const userDataDir = scratchDir("infinitary-anything-else-");
+  const userDataDir = scratchDir("heygm-anything-else-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: "card-fm-filed",
@@ -1515,13 +1514,12 @@ test("the card's one field replies on Chat and goes with whichever choice the ca
     // retries until that card has joined the stack.
     await expect(() => showCard(page, INLINE_QUESTIONS_TITLE)).toPass({ timeout: 60_000 });
     const card = await page.evaluate(
-      async (title) =>
-        (await window.infinitary.cards.list()).find((entry) => entry.title === title),
+      async (title) => (await window.heygm.cards.list()).find((entry) => entry.title === title),
       INLINE_QUESTIONS_TITLE,
     );
     const taskId = card?.taskId as string;
     const steers = async () =>
-      (await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId)).events.filter(
+      (await page.evaluate((id) => window.heygm.tasks.detail(id), taskId)).events.filter(
         (event) => event.kind === "steered",
       );
     const steersBefore = (await steers()).length;
@@ -1597,7 +1595,7 @@ test("the card's one field replies on Chat and goes with whichever choice the ca
     expect(chosen).toContain(commentLine);
     expect(chosen).toContain(`[attached: ${attachmentWords([{ name: "theme.png" }])}]`);
     const resolved = (
-      await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId)
+      await page.evaluate((id) => window.heygm.tasks.detail(id), taskId)
     ).events.findLast((event) => event.kind === "card_resolved");
     expect(resolved?.data).toMatchObject({
       action: "later",
@@ -1608,7 +1606,7 @@ test("the card's one field replies on Chat and goes with whichever choice the ca
 
     // The past card shows what went with the choice: the words as one quiet line (INF-5608's
     // plan, item 11), and the picture small, read from its kept copy (INF-7521's plan, part 2).
-    await page.evaluate((id) => window.infinitary.cards.showPast(id), card?.id as string);
+    await page.evaluate((id) => window.heygm.cards.showPast(id), card?.id as string);
     const past = page.locator(`[data-past-card="${card?.id}"]`);
     await expect(past).toBeVisible();
     await expect(shownEntry(page).locator("[data-past-card-words]")).toHaveText(
@@ -1640,7 +1638,7 @@ const ANSWER_NOTE_TITLE = "Recent changes and the next build";
  * the reply under the note (INF-5608).
  */
 test("a note's Done and Got it take the words left in the card's field with them", async () => {
-  const userDataDir = scratchDir("infinitary-note-words-");
+  const userDataDir = scratchDir("heygm-note-words-");
   const { repoDir } = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   const store = new CardStore(db);
@@ -1688,7 +1686,7 @@ test("a note's Done and Got it take the words left in the card's field with them
       (body) => body.includes(words) && !body.includes("You are a crewmate"),
     );
   const captainLines = async (cardId: string) =>
-    (await page.evaluate((id) => window.infinitary.cards.thread(id), cardId)).messages
+    (await page.evaluate((id) => window.heygm.cards.thread(id), cardId)).messages
       .filter((message) => message.who === "captain")
       .map((message) => message.text);
   try {
@@ -1727,8 +1725,7 @@ test("a note's Done and Got it take the words left in the card's field with them
     await expect.poll(() => firstmateHeard(ANSWER_WORDS), { timeout: 30_000 }).toBe(true);
     await expect
       .poll(
-        async () =>
-          (await page.evaluate((id) => window.infinitary.tasks.detail(id), "answer")).status,
+        async () => (await page.evaluate((id) => window.heygm.tasks.detail(id), "answer")).status,
       )
       .toBe("done");
 
@@ -1738,7 +1735,7 @@ test("a note's Done and Got it take the words left in the card's field with them
     await prompt.fill(`${SPAWN_PROMPT_MARKER} ${EMIT_CARDS_PROMPT_MARKER}`);
     await prompt.press("Enter");
     await expect(() => showCard(page, MOCK_QUOTA_NOTE_TITLE)).toPass({ timeout: 60_000 });
-    const crewNote = (await page.evaluate(() => window.infinitary.cards.list())).find(
+    const crewNote = (await page.evaluate(() => window.heygm.cards.list())).find(
       (entry) => entry.title === MOCK_QUOTA_NOTE_TITLE,
     );
     const crewTask = crewNote?.taskId as string;
@@ -1749,7 +1746,7 @@ test("a note's Done and Got it take the words left in the card's field with them
     expect(await captainLines(crewNote?.id as string)).toEqual([CREW_NOTE_WORDS]);
     await expect
       .poll(async () =>
-        (await page.evaluate((id) => window.infinitary.tasks.detail(id), crewTask)).events.some(
+        (await page.evaluate((id) => window.heygm.tasks.detail(id), crewTask)).events.some(
           (event) => event.kind === "steered" && (event.text ?? "").includes(CREW_NOTE_WORDS),
         ),
       )

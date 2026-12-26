@@ -56,7 +56,7 @@ describe("a refused line weighed by the envelope its computer's link gives an or
    * at that two-digit id, set aside and holding; then the home stops, so the task has no runtime.
    */
   async function setAsideCold() {
-    initOverflowDir(scratchDir("infinitary-crew-delivery-overflow-"));
+    initOverflowDir(scratchDir("heygm-crew-delivery-overflow-"));
     const h = await running({ folders: () => undefined });
     h.tasks.placement.setDevice(h.taskId, MINI);
     seedDelivery(h.tasks, h.taskId, { mergeAuthorization: standingApproval() });
@@ -250,7 +250,7 @@ describe("a refused line weighed by the envelope its computer's link gives an or
     await fresh.steer.steerCrewmate(h.taskId, "Over to you.", "firstmate");
     await vi.waitFor(() => expect(after).toHaveLength(1));
     expect(after[0]?.text).toContain("Over to you.");
-    expect(after[0]?.text).toContain("copy it with infinitary-files-axi in your shell");
+    expect(after[0]?.text).toContain("copy it with heygm-files-axi in your shell");
     expect(after[0]?.text).not.toContain("Cold message.");
     expect(h.inbox.get(cold.id)?.escalatedAt).not.toBeNull();
     await fresh.disposeAll();
@@ -374,7 +374,7 @@ describe("a refused line weighed by the envelope its computer's link gives an or
   // back, the computer takes it at exactly the frame, and the second stays set aside. The home's
   // count runs at two digits throughout and the reconnect keeps it, so only the spelling changes.
   it("weighs a relay no frame carries by the shortest spelling a link may speak", async () => {
-    initOverflowDir(scratchDir("infinitary-crew-delivery-overflow-"));
+    initOverflowDir(scratchDir("heygm-crew-delivery-overflow-"));
     const h = await running({ folders: () => undefined });
     h.tasks.placement.setDevice(h.taskId, MINI);
     seedDelivery(h.tasks, h.taskId, { mergeAuthorization: standingApproval() });

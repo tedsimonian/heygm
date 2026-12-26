@@ -81,7 +81,7 @@ const ORIGIN = "https://github.com/o/meterlab.git";
  */
 test("approved changes of a batched project merge in batches of the captain's own, and a failed batch holds until Settings sends one change back by keys", async () => {
   test.setTimeout(6 * 60_000);
-  const userDataDir = scratchDir("infinitary-own-batches-");
+  const userDataDir = scratchDir("heygm-own-batches-");
   const { repoDir } = seedRepo(userDataDir);
   const github = await startGitHubStub();
   // GitHub's merge moves the default branch of its own repository, which each crewmate pushes to.
@@ -116,11 +116,11 @@ test("approved changes of a batched project merge in batches of the captain's ow
   try {
     const { page } = launched;
     const meterlab = async () =>
-      (await page.evaluate(() => window.infinitary.repos.list())).find(
+      (await page.evaluate(() => window.heygm.repos.list())).find(
         (repo) => repo.id === "repo-meterlab",
       );
     const cardTitles = async () =>
-      (await page.evaluate(() => window.infinitary.cards.list())).map((card) => card.title);
+      (await page.evaluate(() => window.heygm.cards.list())).map((card) => card.title);
 
     // Five crewmates each commit a change, save its story and put up its merge card.
     const input = promptInput(page);
@@ -129,7 +129,7 @@ test("approved changes of a batched project merge in batches of the captain's ow
     await expect
       .poll(async () => (await cardTitles()).sort(), { timeout: 120_000 })
       .toEqual(changes.map(ownBatchTitle).sort());
-    const board = (await page.evaluate(() => window.infinitary.tasks.board())).tasks;
+    const board = (await page.evaluate(() => window.heygm.tasks.board())).tasks;
     const idOf = (change: Change) =>
       board.find((task) => task.title === ownBatchTask("meterlab", change))?.id ?? "";
     const saved = (change: Change) =>
@@ -277,7 +277,7 @@ test("approved changes of a batched project merge in batches of the captain's ow
       [third?.body ?? "", told]
         .join("\n")
         .split(`\n# ${presentationMarkdownText(ownBatchTitle(change))}\n`).length - 1;
-    expect([third?.body, told].join("\n")).not.toContain("infinitary-story");
+    expect([third?.body, told].join("\n")).not.toContain("heygm-story");
     expect(Array.from(third?.body ?? "").length).toBeLessThanOrEqual(
       presentationBodyLimit("github.com"),
     );

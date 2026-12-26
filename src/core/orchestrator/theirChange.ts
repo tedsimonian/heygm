@@ -6,7 +6,7 @@ import { reviewCoversHead } from "./reviewCarry";
 /**
  * Someone else's pull request a card is about (docs/delivery-rigor.md,
  * "Someone else's pull request"): the merge review it names, its author, and
- * how the author's Infinitary Careful record stands at the version on offer.
+ * how the author's HeyGM Careful record stands at the version on offer.
  * The record is display only: nothing here sets a care, passes a hold or
  * feeds a merge decision.
  */

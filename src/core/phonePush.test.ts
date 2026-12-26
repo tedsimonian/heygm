@@ -1141,7 +1141,7 @@ describe("each phone's box of letters", () => {
         noteLetterRead: () => {},
         takeLetter: () => "ignored",
       },
-      relay: "https://push.getinfinitary.com/v1/push",
+      relay: "https://push.heygm.invalid/v1/push",
       every: (run) => {
         passes.push(run);
         return () => {
@@ -1185,7 +1185,7 @@ describe("the phone sender beside a window that has the focus", () => {
         noteLetterRead: () => {},
         takeLetter: () => "ignored",
       },
-      relay: "https://push.getinfinitary.com/v1/push",
+      relay: "https://push.heygm.invalid/v1/push",
       every: () => () => {},
     });
     const stage: Card[] = [];
@@ -1244,7 +1244,7 @@ describe("the push of a card the first mate's computer wrote itself", () => {
         noteLetterRead: () => {},
         takeLetter: () => "ignored",
       },
-      relay: "https://push.getinfinitary.com/v1/push",
+      relay: "https://push.heygm.invalid/v1/push",
       every: () => () => {},
       homeName: () => "Mac mini",
     });
@@ -1255,8 +1255,8 @@ describe("the push of a card the first mate's computer wrote itself", () => {
       "MacBook Pro",
     );
     const crewmates = stageCard("card-crewmate", {
-      title: "Restart Infinitary on this computer",
-      body: "<p>Quit and reopen Infinitary on this computer.</p>",
+      title: "Restart HeyGM on this computer",
+      body: "<p>Quit and reopen HeyGM on this computer.</p>",
     });
     notifier.observe([
       { ...own, status: "ready", createdAt: 1_000_000, currentUpdateSeen: false },
@@ -1270,10 +1270,7 @@ describe("the push of a card the first mate's computer wrote itself", () => {
         "card-sign-in-codex",
         "Sign in to Codex on Mac mini\nYour first mate moved to Mac mini from MacBook Pro, which keeps its own sign-ins. Sign in to Codex on Mac mini so your first mate and crew can use it.",
       ],
-      [
-        "card-crewmate",
-        "Restart Infinitary on this computer\nQuit and reopen Infinitary on this computer.",
-      ],
+      ["card-crewmate", "Restart HeyGM on this computer\nQuit and reopen HeyGM on this computer."],
     ]);
   });
 });
@@ -1303,7 +1300,7 @@ describe("the widget's facts before the first board is built", () => {
         noteLetterRead: () => {},
         takeLetter: () => "ignored",
       },
-      relay: "https://push.getinfinitary.com/v1/push",
+      relay: "https://push.heygm.invalid/v1/push",
       every: () => () => {},
       board: () => board,
     });

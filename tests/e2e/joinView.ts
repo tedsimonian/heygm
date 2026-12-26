@@ -12,7 +12,7 @@ export async function joinAsView(
   home: LaunchedApp,
   env: Record<string, string>,
 ): Promise<LaunchedApp> {
-  const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+  const invite = await home.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
   const view = await launchApp({ env });
   const { page } = view;
   await expect(page.locator('[data-first-run-gate="open"]')).toBeVisible();

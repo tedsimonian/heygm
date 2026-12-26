@@ -14,15 +14,15 @@ import { idea } from "./intakeReplayProposer.ts";
 export const PICKS_CARD = "card-intake-round-picks";
 const reply = (words: string, disposition: "pr-welcome" | "declined") =>
   [
-    "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._",
+    "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._",
     "",
     words,
     "",
-    `<!-- infinitary-triage v1 disposition=${disposition} -->`,
+    `<!-- heygm-triage v1 disposition=${disposition} -->`,
   ].join("\n");
 const welcomeReply = (n: number, what: string) =>
   reply(
-    `Thank you, @reporter-${n}, for this idea. The maintainer's crew will not plan ${what}, but a pull request for it is welcome: see https://github.com/example-org/infinitary/blob/main/CONTRIBUTING.md for how to send one. This issue stays open.`,
+    `Thank you, @reporter-${n}, for this idea. The maintainer's crew will not plan ${what}, but a pull request for it is welcome: see https://github.com/example-org/heygm/blob/main/CONTRIBUTING.md for how to send one. This issue stays open.`,
     "pr-welcome",
   );
 const declinedReply = (n: number, what: string) =>

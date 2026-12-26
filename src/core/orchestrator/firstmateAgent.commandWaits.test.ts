@@ -20,7 +20,7 @@ fakeClockEachTest();
 const ASKED = "start the next batch now";
 const START = {
   action: "project-batch-control",
-  value: { repoId: "infinitary", control: "start-now" },
+  value: { repoId: "heygm", control: "start-now" },
   evidence: ASKED,
 };
 
@@ -212,7 +212,7 @@ describe("the captain's message a command still runs for", () => {
 describe("a turn its time limit cut while it waited on a command", () => {
   /** The captain's newest message, which a turn holding another source beside it must name. */
   const newestAsk = (f: ReturnType<typeof withSlowStart>) => f.tasks.capture.listAsks().at(-1)?.id;
-  const cut = async (f: ReturnType<typeof withSlowStart>, repoId = "infinitary") => {
+  const cut = async (f: ReturnType<typeof withSlowStart>, repoId = "heygm") => {
     const stop = new AbortController();
     const value = { repoId, control: "start-now" };
     const running = f.run({ ...START, value, ask_id: newestAsk(f) }, stop.signal);
@@ -257,7 +257,7 @@ describe("a turn its time limit cut while it waited on a command", () => {
 
   it("never adds up to the refusal of turns", async () => {
     const f = withSlowStart();
-    for (const project of ["infinitary", "website", "docs"]) {
+    for (const project of ["heygm", "website", "docs"]) {
       await f.agent.converse(`${ASKED} for ${project}`);
       await cut(f, project);
     }

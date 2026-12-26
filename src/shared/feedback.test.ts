@@ -28,10 +28,10 @@ describe("a feedback request", () => {
 
   it("marks a draft with its kind and a version that holds nothing else", () => {
     expect(feedbackMark("idea", "0.8.6-alpha.23")).toBe(
-      "<!-- infinitary-feedback v1 kind=idea version=0.8.6-alpha.23 -->",
+      "<!-- heygm-feedback v1 kind=idea version=0.8.6-alpha.23 -->",
     );
     expect(feedbackMark("bug", "1.0.0 --><script>")).toBe(
-      "<!-- infinitary-feedback v1 kind=bug version=1.0.0--script -->",
+      "<!-- heygm-feedback v1 kind=bug version=1.0.0--script -->",
     );
   });
 });

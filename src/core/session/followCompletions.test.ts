@@ -32,7 +32,7 @@ const settle = () => new Promise<void>((resolve) => setImmediate(resolve));
 
 describe("waiting for the completion follower", () => {
   it("settles a wait only once a pass begun after it finished, and every wait once the passes finish", async () => {
-    const dir = scratchDir("infinitary-follow-caught-up-");
+    const dir = scratchDir("heygm-follow-caught-up-");
     const record = join(dir, "5b0c7a52-3d4e-4f60-8a71-92b3c4d5e6f7.jsonl");
     writeFileSync(record, "");
     let checked = 0;
@@ -158,7 +158,7 @@ describe("stopping the completion follower", () => {
     })}\n`;
 
   it("settles its stop when the journal's last write is refused", async () => {
-    const dir = scratchDir("infinitary-follow-close-refused-");
+    const dir = scratchDir("heygm-follow-close-refused-");
     const record = join(dir, "5b0c7a52-3d4e-4f60-8a71-92b3c4d5e6f7.jsonl");
     writeFileSync(record, "");
     const session = fakeSession({ recordPath: record });

@@ -12,7 +12,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 const TASKS = Array.from({ length: 20 }, (_, at) => `task-${at}`);
 
 async function projectWithBranches(): Promise<string> {
-  const repo = scratchDir("infinitary-task-marks-");
+  const repo = scratchDir("heygm-task-marks-");
   await git(repo, ["init", "--quiet", "--initial-branch=main"]);
   writeFileSync(join(repo, "README.md"), "# Garden planner\n");
   await git(repo, ["add", "README.md"]);

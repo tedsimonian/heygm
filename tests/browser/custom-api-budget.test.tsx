@@ -52,7 +52,7 @@ async function editWithBudget(original: CustomApiView) {
     "inf:accounts:custom:save": () => original,
     "inf:accounts:custom:cancel": { ok: true },
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const budgets: (AccountBudget | null)[] = [];
   let closed = false;
   const mount = document.createElement("div");

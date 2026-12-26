@@ -28,13 +28,13 @@ import {
 } from "./startAtBoot";
 
 /**
- * `infinitary start-at-boot` (docs/run.md, "Starting at boot"): INF-1228's
+ * `heygm start-at-boot` (docs/run.md, "Starting at boot"): INF-1228's
  * answer boot=both, "start-at-boot writes what the account may and prints
  * the one administrator line", carried unchanged as piece 5 of INF-1352's
  * plan; on a Mac, the captain's choice on INF-1659 below.
  */
 
-const LABEL = "com.getinfinitary.infinitary.run";
+const LABEL = "com.heygm.heygm.run";
 const SERVICE = `${LABEL}.service`;
 
 /**
@@ -97,7 +97,7 @@ function context(
     unitsDir: join(root, "config", "systemd", "user"),
     daemonsDir: join(root, "Library", "LaunchDaemons"),
     label: LABEL,
-    launcher: { executable: "/opt/Infinitary/infinitary", args: [] },
+    launcher: { executable: "/opt/HeyGM/heygm", args: [] },
     dataDir: join(root, "data"),
     env: {},
     cwd: root,
@@ -169,7 +169,7 @@ describe("starting at boot on Linux", () => {
       BOOT_WORDS.log(SERVICE),
     ]);
     const text = readFileSync(unit, "utf8");
-    expect(text).toContain('ExecStart="/opt/Infinitary/infinitary" "--ozone-platform=x11" "run"\n');
+    expect(text).toContain('ExecStart="/opt/HeyGM/heygm" "--ozone-platform=x11" "run"\n');
     // An update's 75 starts the new version; a file to fix (78) and a refused
     // data folder (65, #775) are not retried.
     expect(text).toContain("Restart=on-failure\n");
@@ -201,7 +201,7 @@ describe("starting at boot on Linux", () => {
     expect(calls).not.toContain("loginctl enable-linger --no-ask-password fm");
   });
 
-  it("leaves an Infinitary open here alone, and restarts its own run with a new file", async () => {
+  it("leaves an HeyGM open here alone, and restarts its own run with a new file", async () => {
     const open = context("on", { mainPid: 4242 });
     mkdirSync(open.context.dataDir, { recursive: true });
     symlinkSync("host-777", join(open.context.dataDir, "SingletonLock"));
@@ -222,14 +222,14 @@ describe("starting at boot on Linux", () => {
     writeFileSync(join(root, "settings.json"), '{ "path": ["/usr/bin", "/bin"] }');
     await runStartAtBoot({ off: false, settings: "settings.json" }, c);
     expect(readFileSync(unit, "utf8")).toContain(
-      `ExecStart="/opt/Infinitary/infinitary" "--ozone-platform=x11" "run" "--settings" "${join(root, "settings.json")}"\n`,
+      `ExecStart="/opt/HeyGM/heygm" "--ozone-platform=x11" "run" "--settings" "${join(root, "settings.json")}"\n`,
     );
 
     const fresh = context("on");
     writeFileSync(join(fresh.root, "bad.json"), '{ "paths": [] }');
     const refused = await runStartAtBoot({ off: false, settings: "bad.json" }, fresh.context);
     expect(refused.code).toBe(RUN_SETTINGS_EXIT);
-    expect(lines(refused.error)[0]).toMatch(/^Infinitary could not use the settings file /);
+    expect(lines(refused.error)[0]).toMatch(/^HeyGM could not use the settings file /);
     expect(existsSync(fresh.unit)).toBe(false);
   });
 
@@ -379,7 +379,7 @@ describe("starting at boot on a Mac", () => {
   // The captain's choice on INF-1659 (aqua-run-now): a login agent in the
   // person's own session with automatic log in, never a system job, so the
   // run started at boot sees the login keychain unlocked and can use Secrets.
-  const MAC = { executable: "/Applications/Infinitary.app/Contents/MacOS/Infinitary", args: [] };
+  const MAC = { executable: "/Applications/HeyGM.app/Contents/MacOS/HeyGM", args: [] };
 
   function mac(
     more: Partial<BootContext> = {},
@@ -473,7 +473,7 @@ describe("starting at boot on a Mac", () => {
     expect(words).not.toContain(BOOT_WORDS.startedNow);
   });
 
-  it("leaves an Infinitary open here alone, and starts its own run again with the new file", async () => {
+  it("leaves an HeyGM open here alone, and starts its own run again with the new file", async () => {
     const open = mac();
     mkdirSync(open.context.dataDir, { recursive: true });
     symlinkSync("host-777", join(open.context.dataDir, "SingletonLock"));
@@ -556,16 +556,16 @@ describe("starting at boot on a Mac", () => {
     writeFileSync(join(fresh.root, "bad.json"), '{ "paths": [] }');
     const refused = await runStartAtBoot({ off: false, settings: "bad.json" }, fresh.context);
     expect(refused.code).toBe(RUN_SETTINGS_EXIT);
-    expect(lines(refused.error)[0]).toMatch(/^Infinitary could not use the settings file /);
+    expect(lines(refused.error)[0]).toMatch(/^HeyGM could not use the settings file /);
     expect(existsSync(fresh.agent)).toBe(false);
     expect(fresh.launchd).toEqual([]);
   });
 
   it("carries a development run's stand-ins", async () => {
-    const { context: c, agent } = mac({ env: { INFINITARY_USER_DATA_DIR: "/tmp/fm data" } });
+    const { context: c, agent } = mac({ env: { HEYGM_USER_DATA_DIR: "/tmp/fm data" } });
     await runStartAtBoot({ off: false }, c);
     expect(parsePlist(readFileSync(agent, "utf8")).EnvironmentVariables).toEqual({
-      INFINITARY_USER_DATA_DIR: "/tmp/fm data",
+      HEYGM_USER_DATA_DIR: "/tmp/fm data",
       [RUN_AGENT_ENV]: LABEL,
     });
   });
@@ -610,7 +610,7 @@ describe("a Mac's --off when launchd refuses the stop", () => {
     const fake = launchd({ session: true, stop });
     const { context: c } = context("on", {
       platform: "darwin",
-      launcher: { executable: "/Applications/Infinitary.app/Contents/MacOS/Infinitary", args: [] },
+      launcher: { executable: "/Applications/HeyGM.app/Contents/MacOS/HeyGM", args: [] },
       launchctl: fake.launchctl,
     });
     const agent = loginAgentFile(c);
@@ -638,7 +638,7 @@ describe("a Mac's --off when launchd refuses the stop", () => {
     const fake = launchd({ session: false, stop: { refuses: true } });
     const { context: c } = context("on", {
       platform: "darwin",
-      launcher: { executable: "/Applications/Infinitary.app/Contents/MacOS/Infinitary", args: [] },
+      launcher: { executable: "/Applications/HeyGM.app/Contents/MacOS/HeyGM", args: [] },
       launchctl: fake.launchctl,
     });
     await runStartAtBoot({ off: false }, c);
@@ -671,7 +671,7 @@ function windows(options: { creates?: boolean; runs?: boolean; removes?: boolean
     platform: "win32",
     user: "ada",
     account: "DESKTOP-7Q2\\ada",
-    launcher: { executable: "C:\\Program Files\\Infinitary\\Infinitary.exe", args: [] },
+    launcher: { executable: "C:\\Program Files\\HeyGM\\HeyGM.exe", args: [] },
     systemctl: null,
     loginctl: null,
     schtasks: fake.schtasks,
@@ -692,7 +692,7 @@ describe("starting at sign-in on Windows", () => {
     ]);
     const xml = readFileSync(file).subarray(2).toString("utf16le");
     expect(xml).toContain("<UserId>DESKTOP-7Q2\\ada</UserId>");
-    expect(xml).toContain("<Command>C:\\Program Files\\Infinitary\\Infinitary.exe</Command>");
+    expect(xml).toContain("<Command>C:\\Program Files\\HeyGM\\HeyGM.exe</Command>");
     expect(readRunTask(file)).toEqual({ atLogin: true });
   });
 
@@ -704,7 +704,7 @@ describe("starting at sign-in on Windows", () => {
     expect(readRunTask(file)).toEqual({ atLogin: true, settings: join(root, "my settings.json") });
   });
 
-  it("leaves an Infinitary open on the same data folder alone", async () => {
+  it("leaves an HeyGM open on the same data folder alone", async () => {
     const { calls, context: c, file } = windows();
     mkdirSync(c.dataDir, { recursive: true });
     // Chromium holds the lock file for writing; a file this test may not write stands in for it.
@@ -725,7 +725,7 @@ describe("starting at sign-in on Windows", () => {
     const { context: c, file } = windows({ creates: false });
     const result = await runStartAtBoot({ off: false }, c);
     expect(result.code).toBe(1);
-    expect(lines(result.error)[0]).toMatch(/^Infinitary could not set up its start at boot: /);
+    expect(lines(result.error)[0]).toMatch(/^HeyGM could not set up its start at boot: /);
     expect(existsSync(file)).toBe(false);
   });
 
@@ -747,7 +747,7 @@ describe("starting at sign-in on Windows", () => {
     const off = await runStartAtBoot({ off: true }, c);
     expect(off.code).toBe(1);
     expect(lines(off.error)).toEqual([
-      "Task Scheduler did not take Infinitary's task away, so it is still registered: ERROR: Access is denied.",
+      "Task Scheduler did not take HeyGM's task away, so it is still registered: ERROR: Access is denied.",
     ]);
     expect(existsSync(file)).toBe(true);
   });
@@ -763,10 +763,10 @@ describe("starting at sign-in on Windows", () => {
 
 describe("the words of the command", () => {
   it("reads start-at-boot and its words, and refuses any other", () => {
-    expect(
-      startAtBootCommand(["/opt/Infinitary/infinitary", "start-at-boot", "--off"], false),
-    ).toEqual(["--off"]);
-    expect(startAtBootCommand(["/opt/Infinitary/infinitary", "run"], false)).toBeNull();
+    expect(startAtBootCommand(["/opt/HeyGM/heygm", "start-at-boot", "--off"], false)).toEqual([
+      "--off",
+    ]);
+    expect(startAtBootCommand(["/opt/HeyGM/heygm", "run"], false)).toBeNull();
     expect(bootAsked([])).toEqual({ off: false });
     expect(bootAsked(["--off"])).toEqual({ off: true });
     expect(bootAsked(["--settings", "s.json"])).toEqual({ off: false, settings: "s.json" });
@@ -775,7 +775,7 @@ describe("the words of the command", () => {
   });
 
   it("help run prints run's usage and the ways to start it as this app starts itself", () => {
-    const mac = { executable: "/Applications/Infinitary.app/Contents/MacOS/Infinitary", args: [] };
+    const mac = { executable: "/Applications/HeyGM.app/Contents/MacOS/HeyGM", args: [] };
     const help = helpWords(["run"], mac, "darwin");
     expect(help.code).toBe(0);
     expect(help.lines.slice(0, RUN_WORDS.usage.length)).toEqual([...RUN_WORDS.usage]);
@@ -793,7 +793,7 @@ describe("the words of the command", () => {
   // INF-12012: a deb or rpm that ships its own updater names, in help run,
   // the one line that lets its updates install with no password.
   it("help run names the one line for updates with no password only when the package ships its updater", () => {
-    const deb = { executable: "/opt/infinitary/infinitary", args: [] };
+    const deb = { executable: "/opt/heygm/heygm", args: [] };
     const shipped = helpWords(["run"], deb, "linux", ALLOW_UPDATES_LINE).lines;
     expect(shipped.slice(-2)).toEqual([
       `  ${m.updatePasswordFreeHelp()}`,
@@ -805,15 +805,15 @@ describe("the words of the command", () => {
   it("help run on Windows prints lines PowerShell runs, for a per-user install's path", () => {
     // INF-8511: PowerShell refused the POSIX-quoted path followed by a bare word.
     const perUser = {
-      executable: "C:\\Users\\person\\AppData\\Local\\Programs\\Infinitary\\Infinitary.exe",
+      executable: "C:\\Users\\person\\AppData\\Local\\Programs\\HeyGM\\HeyGM.exe",
       args: [],
     };
     const help = helpWords(["run"], perUser, "win32").lines;
     expect(help).toContain(
-      "    & 'C:\\Users\\person\\AppData\\Local\\Programs\\Infinitary\\Infinitary.exe' run",
+      "    & 'C:\\Users\\person\\AppData\\Local\\Programs\\HeyGM\\HeyGM.exe' run",
     );
     expect(help).toContain(
-      "    & 'C:\\Users\\person\\AppData\\Local\\Programs\\Infinitary\\Infinitary.exe' start-at-boot",
+      "    & 'C:\\Users\\person\\AppData\\Local\\Programs\\HeyGM\\HeyGM.exe' start-at-boot",
     );
   });
 });

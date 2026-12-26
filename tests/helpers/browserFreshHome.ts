@@ -50,7 +50,7 @@ export type HomeSeed = (userDataDir: string, input: never) => void | Promise<voi
 /**
  * An organization's policy a seeded home's boot reads: the keys of the
  * `managed-policy.json` in a throwaway policy folder the boot names in
- * `INFINITARY_MANAGED_POLICY_DIR`, as a journey's launch names one
+ * `HEYGM_MANAGED_POLICY_DIR`, as a journey's launch names one
  * (docs/managed-policy.md).
  */
 export type HomePolicy = Record<string, unknown>;
@@ -72,8 +72,8 @@ const ASKED: HomeRead[] = [
  */
 const OFFLINE: Record<string, string> = {
   PI_OFFLINE: "1",
-  INFINITARY_UPDATE_TARGETS_URL: "http://127.0.0.1:9/targets",
-  INFINITARY_UPDATE_RELEASES_URL: "http://127.0.0.1:9/releases",
+  HEYGM_UPDATE_TARGETS_URL: "http://127.0.0.1:9/targets",
+  HEYGM_UPDATE_RELEASES_URL: "http://127.0.0.1:9/releases",
 };
 
 /**
@@ -86,8 +86,8 @@ function bootEnv(userHome: string): Record<string, string> {
   return {
     ...OFFLINE,
     HOME: userHome,
-    INFINITARY_CLAUDE_CLI: join(userHome, "no-claude-code", "claude"),
-    INFINITARY_CODEX_CLI: join(userHome, "no-codex-cli", "codex"),
+    HEYGM_CLAUDE_CLI: join(userHome, "no-claude-code", "claude"),
+    HEYGM_CODEX_CLI: join(userHome, "no-codex-cli", "codex"),
   };
 }
 
@@ -150,13 +150,13 @@ async function bootAndRead<T>(
   play?: (core: Core) => Promise<T>,
   policy?: HomePolicy,
 ): Promise<[FreshHomeAnswers, T | undefined]> {
-  const home = mkdtempSync(join(tmpdir(), "infinitary-fresh-home-"));
-  const userHome = mkdtempSync(join(tmpdir(), "infinitary-fresh-user-home-"));
-  const policyDir = policy && mkdtempSync(join(tmpdir(), "infinitary-fresh-home-policy-"));
+  const home = mkdtempSync(join(tmpdir(), "heygm-fresh-home-"));
+  const userHome = mkdtempSync(join(tmpdir(), "heygm-fresh-user-home-"));
+  const policyDir = policy && mkdtempSync(join(tmpdir(), "heygm-fresh-home-policy-"));
   if (policyDir) writeFileSync(join(policyDir, "managed-policy.json"), JSON.stringify(policy));
   const env = {
     ...bootEnv(userHome),
-    ...(policyDir ? { INFINITARY_MANAGED_POLICY_DIR: policyDir } : {}),
+    ...(policyDir ? { HEYGM_MANAGED_POLICY_DIR: policyDir } : {}),
   };
   const saved = Object.fromEntries(Object.keys(env).map((name) => [name, process.env[name]]));
   Object.assign(process.env, env);

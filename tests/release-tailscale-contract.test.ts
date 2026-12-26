@@ -62,11 +62,11 @@ describe("Tailscale helper release contract", () => {
   it("builds the Mac Tailscale helper before every step that packages the Mac app", () => {
     const packaging: string[] = [];
     const missing: string[] = [];
-    const workflows = readdirSync(join(root, ".github/workflows")).filter((file) =>
+    const workflows = readdirSync(join(root, ".github/upstream-workflows")).filter((file) =>
       file.endsWith(".yml"),
     );
     for (const file of workflows) {
-      const { jobs } = loadYamlFile(`.github/workflows/${file}`) as {
+      const { jobs } = loadYamlFile(`.github/upstream-workflows/${file}`) as {
         jobs: Record<string, { steps?: WorkflowStep[] }>;
       };
       for (const [id, job] of Object.entries(jobs)) {

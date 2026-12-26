@@ -542,7 +542,7 @@ describe("the shared task facts", () => {
   });
 
   // INF-11418 fix 2: two approved changes read "1 running" for hours while
-  // only the app's own batch check (infinitary/queue) waited in line. The
+  // only the app's own batch check (heygm/queue) waited in line. The
   // reading is a pushed branch's whose own checks passed, as theirs were.
   it("says a change waiting for its batch waits, never that a check runs", () => {
     const started = Date.parse("2026-12-09T22:41:00Z");
@@ -561,7 +561,7 @@ describe("the shared task facts", () => {
             items: [
               { name: "check", state: "success" },
               { name: "affected-journeys", state: "success" },
-              { name: "infinitary/queue", state: "pending" },
+              { name: "heygm/queue", state: "pending" },
             ],
           },
         },
@@ -590,7 +590,7 @@ describe("the shared task facts", () => {
             items: [
               { name: "check", state: "success" },
               { name: "affected-journeys", state: "pending" },
-              { name: "infinitary/queue", state: "pending" },
+              { name: "heygm/queue", state: "pending" },
             ],
           },
         },

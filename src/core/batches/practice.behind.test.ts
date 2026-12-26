@@ -125,7 +125,7 @@ describe("a change told to rebuild while others wait", () => {
       at: AT,
     });
     expect(ids(batch.members)).toEqual(["task-first", "task-title"]);
-    home.set(combined(home.record(), batch, { branch: "infinitary-batch/31", at: AT }));
+    home.set(combined(home.record(), batch, { branch: "heygm-batch/31", at: AT }));
     expect(rebuildTold(home.record(), second)).toBe(true);
   });
 

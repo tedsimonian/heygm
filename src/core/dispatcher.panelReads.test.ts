@@ -35,7 +35,7 @@ describe("the feed and a task's record as a panel reads them", () => {
     core = undefined;
     await catalogRefreshesSettled();
     vi.unstubAllEnvs();
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
     rmSync(quotaDir, { recursive: true, force: true });
     rmSync(userDataDir, { recursive: true, force: true });
   });

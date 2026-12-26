@@ -251,7 +251,7 @@ describe("a Claude Code policy that turns permission bypass off and leaves auto 
 
   it("keeps the policy's deny rule on the first mate's own tool in ask-first mode", async () => {
     const b = claudeSeatBox(api, undefined, {
-      permissions: { ...BYPASS_OFF.permissions, deny: ["mcp__infinitary__crew_status"] },
+      permissions: { ...BYPASS_OFF.permissions, deny: ["mcp__heygm__crew_status"] },
     });
     const result = await seatCallsCrewStatus(b);
     expect(result).not.toContain("No crew right now.");
@@ -285,7 +285,7 @@ describe("a Claude Code policy that turns permission bypass off and leaves auto 
 
   // INF-10838, the captain: "when we know claude ... is forced to auto review, we
   // should disable ours to avoid double gates".
-  it("asks Infinitary's gate with the client's own review marked, so no second reviewer runs", async () => {
+  it("asks HeyGM's gate with the client's own review marked, so no second reviewer runs", async () => {
     const b = claudeSeatBox(api, undefined, BYPASS_OFF);
     const gate = standInGate(true);
     const run = await crewRuns(
@@ -333,7 +333,7 @@ describe("a Claude Code policy that turns permission bypass off and leaves auto 
 // reaches a real task channel; the report's own tool is a stand-in that keeps what it was sent.
 describe("a crewmate served the app's tools as commands, under a Claude Code policy", () => {
   const fixture = channelFixture(bundleAxiProcess);
-  const REPORT = "infinitary-task-axi report --text 'Counted the keel bolts.'";
+  const REPORT = "heygm-task-axi report --text 'Counted the keel bolts.'";
 
   async function reportingShell(): Promise<{ shell: TaskShell; reports: unknown[] }> {
     const channel = await fixture.openChannel();
@@ -396,7 +396,7 @@ describe("a crewmate served the app's tools as commands, under a Claude Code pol
         const b = claudeSeatBox(api, undefined, policy);
         const run = await crewRuns(b, REPORT, ALLOWS, undefined, undefined, undefined, shell);
         expect(run).toMatchObject({ failed: [] });
-        expect(run.result).toContain("could not reach Infinitary");
+        expect(run.result).toContain("could not reach HeyGM");
         expect(reports).toEqual([]);
       }
     },
@@ -435,13 +435,13 @@ describe("a crewmate served the app's tools as commands, under a Claude Code pol
   );
 
   // Review of INF-15280: a joined line is one the gate asks about. In auto mode the client's
-  // allow rule runs the app's tools unreviewed, so Infinitary's reviewer decides it; a policy
+  // allow rule runs the app's tools unreviewed, so HeyGM's reviewer decides it; a policy
   // that ignores that rule has the client's reviewer review it, and two reviews never stack.
   it.runIf(process.platform === "darwin")(
     "leaves a line to exactly one reviewer in auto mode, the client's only when the policy accepts only its own rules",
     async () => {
       const sandbox = { enabled: true, allowUnsandboxedCommands: false };
-      const line = `${REPORT}; infinitary-task-axi report --text 'All forty are tight.'`;
+      const line = `${REPORT}; heygm-task-axi report --text 'All forty are tight.'`;
       for (const rulesOnly of [false, true]) {
         const { shell, reports } = await reportingShell();
         const b = claudeSeatBox(api, undefined, {
@@ -478,11 +478,11 @@ describe("a crewmate served the app's tools as commands, under a Claude Code pol
 
   // INF-15680's goal: a crewmate whose computer opened no task channel holds its commands on a
   // command tool over its own tools; under a policy whose sandbox no command leaves, that tool
-  // refuses infinitary-task-axi program as the channel's does, and runs nothing on the line.
+  // refuses heygm-task-axi program as the channel's does, and runs nothing on the line.
   it.runIf(process.platform === "darwin")(
     "refuses a program through a channel-less crewmate's command tool, which starts one where the policy lets a command out",
     async () => {
-      const line = `${REPORT}; infinitary-task-axi program --title 'Two parts' --script 'await task({goal:"a"})'`;
+      const line = `${REPORT}; heygm-task-axi program --title 'Two parts' --script 'await task({goal:"a"})'`;
       const sandbox = { enabled: true, allowUnsandboxedCommands: false };
       for (const [policy, refused] of [
         [{ ...BYPASS_OFF, sandbox }, true],
@@ -509,7 +509,7 @@ describe("a crewmate served the app's tools as commands, under a Claude Code pol
             files: true,
             shell: true,
           },
-          scratchDir("infinitary-held-sandbox-"),
+          scratchDir("heygm-held-sandbox-"),
         );
         const b = claudeSeatBox(api, undefined, policy);
         const run = await crewRuns(
@@ -754,7 +754,7 @@ describe("a Claude Code policy's MCP server lists", () => {
     const b = claudeSeatBox(api, undefined, {
       ...base,
       allowedMcpServers: [{ serverName: "another-server" }],
-      deniedMcpServers: [{ serverName: "infinitary" }],
+      deniedMcpServers: [{ serverName: "heygm" }],
     });
     const result = await seatCallsCrewStatus(b);
     expect(result).toContain("No crew right now.");
@@ -814,7 +814,7 @@ describe("the crew's approval mode with no Claude Code policy", () => {
     expect(b.logs.filter((line) => line.includes("permission mode"))).toEqual([]);
   });
 
-  it("runs a command Infinitary's gate allows under Automatic review, with no client reviewer", async () => {
+  it("runs a command HeyGM's gate allows under Automatic review, with no client reviewer", async () => {
     const b = claudeSeatBox(api);
     const gate = standInGate(true);
     const run = await crewRuns(b, "touch MARKER", ALLOWS, undefined, { mode: "auto" }, gate.ask);

@@ -1,6 +1,6 @@
 name: reproduce
 
-# Reproduces reported bugs of infinitary-labs/infinitary-apps on GitHub's
+# Reproduces reported bugs of tedsimonian/heygm on GitHub's
 # machines. The scripts, the method and this file's own source live there
 # (docs/outside-intake.md, "Reproduced on GitHub"; scripts/intake/reproduce);
 # change this file there first, since a test there holds its fences.
@@ -26,7 +26,7 @@ on:
         type: string
         default: ""
       scripts:
-        description: The version of infinitary-apps whose scripts run; empty is main
+        description: The version of heygm-apps whose scripts run; empty is main
         type: string
         default: ""
 
@@ -56,14 +56,14 @@ jobs:
       mode: ${{ inputs.mode || 'bugs' }}
       attempt: ${{ github.run_attempt }}
     env:
-      APP: infinitary-labs/infinitary-apps
+      APP: tedsimonian/heygm
       GITHUB_TOKEN: ${{ github.token }}
       MODE: ${{ inputs.mode || 'bugs' }}
       ONLY: ${{ inputs.only }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: infinitary-labs/infinitary-apps
+          repository: tedsimonian/heygm
           ref: ${{ inputs.scripts || 'main' }}
           persist-credentials: false
           sparse-checkout: |
@@ -127,7 +127,7 @@ jobs:
         bug: ${{ fromJSON(needs.list.outputs.bugs) }}
     permissions:
       actions: write
-    uses: ./.github/workflows/reproduce-one.yml
+    uses: ./.github/upstream-workflows/reproduce-one.yml
     # This file's own jobs hold no secret; inheriting is what lets the agent's job read the one of the
     # environment it names.
     secrets: inherit
@@ -157,7 +157,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: infinitary-labs/infinitary-apps
+          repository: tedsimonian/heygm
           ref: ${{ needs.list.outputs.scripts }}
           persist-credentials: false
           sparse-checkout: |

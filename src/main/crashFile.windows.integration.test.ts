@@ -43,7 +43,7 @@ it.runIf(process.platform === "win32")(
   "Windows deletes the folder of a run that keeps its crash files, once the run lets go of them",
   { timeout: 120_000 },
   async () => {
-    const dir = scratchDir("infinitary-removed-pc-");
+    const dir = scratchDir("heygm-removed-pc-");
     const require = createRequire(import.meta.url);
     const fromVite = createRequire(require.resolve("vite"));
     const { build } = fromVite("esbuild") as { build: (options: unknown) => Promise<unknown> };

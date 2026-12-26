@@ -58,7 +58,7 @@ describe("a proposed folder", () => {
   };
 
   it("reads a relative path from the home folder", async () => {
-    const home = scratchDir("infinitary-setup-home-");
+    const home = scratchDir("heygm-setup-home-");
     const meter = join(home, "github", "octo", "meter");
     mkdirSync(meter, { recursive: true });
     const { setups, checked, cards } = proposer(home);
@@ -68,7 +68,7 @@ describe("a proposed folder", () => {
   });
 
   it("refuses a folder that is not there with the folders of a similar name and Choose folder", async () => {
-    const home = scratchDir("infinitary-setup-home-");
+    const home = scratchDir("heygm-setup-home-");
     const meter = join(home, "github", "octo", "meter");
     mkdirSync(meter, { recursive: true });
     const managedPath = join(home, "projects", "meter-web");
@@ -94,7 +94,7 @@ describe("a proposed folder", () => {
   });
 
   it("offers Choose folder alone when no folder has a similar name", async () => {
-    const home = scratchDir("infinitary-setup-home-");
+    const home = scratchDir("heygm-setup-home-");
     const { setups } = proposer(home);
     await expect(setups.propose({ kind: "adopt", path: "~/meter" })).rejects.toThrow(
       `No folder exists at ${join(home, "meter")}, and no folder with a similar name was found.`,
@@ -109,7 +109,7 @@ describe("the setup card for a folder that brings runbooks", () => {
     runbooksIn: (path: string) => Promise<number>,
     panelsIn?: (path: string) => Promise<number>,
   ) => {
-    const home = scratchDir("infinitary-setup-home-");
+    const home = scratchDir("heygm-setup-home-");
     mkdirSync(join(home, "harbour"));
     const bodies: string[] = [];
     const setups = new ProjectSetups({
@@ -140,7 +140,7 @@ describe("the setup card for a folder that brings runbooks", () => {
     ).not.toContain("Its files bring");
   });
 
-  // INF-14675's approved plan, part 2: the same card counts the panels its `.infinitary/panels/` brings.
+  // INF-14675's approved plan, part 2: the same card counts the panels its `.heygm/panels/` brings.
   it("counts the panels it brings beside its runbooks", async () => {
     const body = await bodyWith(
       async () => 2,
@@ -186,7 +186,7 @@ describe("the setup card for a folder a removed project left", () => {
       raiseCard: (card) => bodies.push(card.body),
       tell: () => undefined,
       broadcast: () => undefined,
-      home: scratchDir("infinitary-setup-home-"),
+      home: scratchDir("heygm-setup-home-"),
     });
     return { setups, bodies };
   };
@@ -194,7 +194,7 @@ describe("the setup card for a folder a removed project left", () => {
   it.each(["clone", "adopt"] as const)(
     "names the folder and links it where it is for a %s proposal",
     async (kind) => {
-      const folder = join(scratchDir("infinitary-fleet-"), "field-notes");
+      const folder = join(scratchDir("heygm-fleet-"), "field-notes");
       mkdirSync(folder);
       const { setups, bodies } = proposer(folder);
       await setups.propose(
@@ -240,7 +240,7 @@ describe("batch project-setup proposals", () => {
 
   const makeHarness = (
     checkFn: (spec: RepoSetupSpec) => Promise<RepoSetupCheck>,
-    home = scratchDir("infinitary-batch-setup-"),
+    home = scratchDir("heygm-batch-setup-"),
   ) => {
     const cards: RaisedCard[] = [];
     const wakes: ProjectSetupFacts[] = [];
@@ -289,7 +289,7 @@ describe("batch project-setup proposals", () => {
   });
 
   it("renders one card with ticked rows, notes, expandable five settings and stable set id", async () => {
-    const home = scratchDir("infinitary-batch-home-");
+    const home = scratchDir("heygm-batch-home-");
     const alphaDir = join(home, "alpha");
     const betaDir = join(home, "beta");
     mkdirSync(alphaDir);
@@ -432,7 +432,7 @@ describe("batch project-setup proposals", () => {
   });
 
   it("omits already-managed projects, falls back to single card when 1 remains, and raises none when 0 remain", async () => {
-    const home = scratchDir("infinitary-batch-already-");
+    const home = scratchDir("heygm-batch-already-");
     const existing = repoView("repo-a", "alpha", join(home, "alpha"), null);
     const { setups, cards } = makeHarness(async (spec) => {
       if (spec.kind === "init" && spec.name === "alpha") return { existing };
@@ -1316,7 +1316,7 @@ describe("work-first single setup card", () => {
   });
 
   it("uses matching title forms for a folder, a clone, a left-folder clone, and joining an existing project", async () => {
-    const home = scratchDir("infinitary-work-first-folder-");
+    const home = scratchDir("heygm-work-first-folder-");
     const folder = join(home, "meter");
     mkdirSync(folder, { recursive: true });
 
@@ -1472,7 +1472,7 @@ describe("the setup card's Where changes go row", () => {
       raiseCard: (card) => cards.push(card),
       tell: () => undefined,
       broadcast: () => undefined,
-      home: scratchDir("infinitary-setup-delivery-"),
+      home: scratchDir("heygm-setup-delivery-"),
     });
     return { setups, cards };
   };

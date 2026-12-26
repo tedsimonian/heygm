@@ -43,7 +43,7 @@ afterEach(() => {
 });
 
 function tree(): string {
-  return scratchDir("infinitary-claude-cli-");
+  return scratchDir("heygm-claude-cli-");
 }
 
 function client(path: string, version = "2.1.278"): string {
@@ -75,7 +75,7 @@ describe("resolveClaudeExecutable", () => {
       join(root, "app.asar.unpacked", "node_modules", "sdk-darwin-arm64", "claude"),
     );
 
-    expect(resolveClaudeExecutable({ INFINITARY_CLAUDE_CLI: inArchive })).toBe(unpacked);
+    expect(resolveClaudeExecutable({ HEYGM_CLAUDE_CLI: inArchive })).toBe(unpacked);
   });
 
   it("reports no client at all when the archive was never unpacked", () => {
@@ -83,7 +83,7 @@ describe("resolveClaudeExecutable", () => {
     const inArchive = join(root, "app.asar", "node_modules", "sdk-darwin-arm64", "claude");
     // Nothing on disk. Answering with the in-archive path would hand the
     // caller a spawn that fails, which reads as a signed-out account.
-    expect(resolveClaudeExecutable({ INFINITARY_CLAUDE_CLI: inArchive })).toBeUndefined();
+    expect(resolveClaudeExecutable({ HEYGM_CLAUDE_CLI: inArchive })).toBeUndefined();
   });
 });
 
@@ -125,13 +125,13 @@ describe("resolveClaudeExecutable: the installed client (F14)", () => {
     const override = client(join(home, "override", "claude"));
     const homes = [join(home, ".local", "bin")];
     expect(
-      resolveClaudeExecutable({ ...hermetic(home), INFINITARY_CLAUDE_CLI: override }, { homes }),
+      resolveClaudeExecutable({ ...hermetic(home), HEYGM_CLAUDE_CLI: override }, { homes }),
     ).toBe(override);
     // e2e names a stub this way; a path that is not there must not quietly
     // become the developer's real client.
     expect(
       resolveClaudeExecutable(
-        { ...hermetic(home), INFINITARY_CLAUDE_CLI: join(home, "gone") },
+        { ...hermetic(home), HEYGM_CLAUDE_CLI: join(home, "gone") },
         { homes },
       ),
     ).toBe(undefined);
@@ -172,7 +172,7 @@ describe("resolveClaudeExecutable: the installed client (F14)", () => {
 
 /**
  * Outside issue #2133: on stable 0.8.19 for Windows, Claude Code installed
- * after Infinitary started stayed disabled in Settings → Intelligence. Its
+ * after HeyGM started stayed disabled in Settings → Intelligence. Its
  * reproduction found WinGet, one of the three ways Anthropic's setup page
  * names for Windows, adds its folder only to the PATH of programs started
  * later, while closing the window leaves the app running. The layout
@@ -382,8 +382,8 @@ describe("checkClaudeClient", () => {
 describe("claudeEnvFor", () => {
   // INF-1627's accepted workaround for anthropics/claude-code#97074:
   // an inherited SDK or first-party identity must never win over our own.
-  it.each([undefined, "", "sdk-ts", "sdk-cli", "cli", "claude-vscode", "other-app", "infinitary"])(
-    "identifies Infinitary over inherited entrypoint %j without changing the source environment",
+  it.each([undefined, "", "sdk-ts", "sdk-cli", "cli", "claude-vscode", "other-app", "heygm"])(
+    "identifies HeyGM over inherited entrypoint %j without changing the source environment",
     (entrypoint) => {
       const base = Object.freeze({
         PATH: "/usr/bin",
@@ -396,7 +396,7 @@ describe("claudeEnvFor", () => {
       const original = { ...base };
       const processBefore = { ...process.env };
       const env = claudeEnvFor(base);
-      expect(env.CLAUDE_CODE_ENTRYPOINT).toBe("infinitary");
+      expect(env.CLAUDE_CODE_ENTRYPOINT).toBe("heygm");
       expect(env).toMatchObject({ PATH: base.PATH, HOME: base.HOME, UNRELATED: base.UNRELATED });
       expect(env.ANTHROPIC_API_KEY).toBeUndefined();
       expect(env.CLAUDE_CONFIG_DIR).toBeUndefined();
@@ -407,8 +407,8 @@ describe("claudeEnvFor", () => {
 
   it("points the client at an account's own folder, and at nothing for the Terminal's own", () => {
     const base = { PATH: "/usr/bin", HOME: "/home/person", CLAUDE_CONFIG_DIR: "/inherited" };
-    expect(claudeEnvFor(base, "/home/person/.claude-infinitary-one").CLAUDE_CONFIG_DIR).toBe(
-      "/home/person/.claude-infinitary-one",
+    expect(claudeEnvFor(base, "/home/person/.claude-heygm-one").CLAUDE_CONFIG_DIR).toBe(
+      "/home/person/.claude-heygm-one",
     );
     expect(claudeEnvFor(base, "/home/person/.claude").CLAUDE_CONFIG_DIR).toBeUndefined();
   });
@@ -466,7 +466,7 @@ describe("pasteCodeLink", () => {
 describe("Claude direct launch identity", () => {
   afterEach(() => vi.unstubAllEnvs());
 
-  it("supplies infinitary to direct runs and version reads", async () => {
+  it("supplies heygm to direct runs and version reads", async () => {
     const executable = join(tree(), "claude");
     const seenVersion = join(tree(), "version-entrypoint");
     writeFileSync(
@@ -481,12 +481,12 @@ fi
 `,
       { mode: 0o755 },
     );
-    vi.stubEnv("INFINITARY_CLAUDE_CLI", executable);
+    vi.stubEnv("HEYGM_CLAUDE_CLI", executable);
     vi.stubEnv("CLAUDE_CODE_ENTRYPOINT", "sdk-cli");
     expect(await readClaudeClientVersion(executable)).toBe("2.1.311");
-    expect(readFileSync(seenVersion, "utf8")).toBe("infinitary");
+    expect(readFileSync(seenVersion, "utf8")).toBe("heygm");
     const result = await runClaude(["auth", "status", "--json"], "unused");
-    expect(result).toMatchObject({ code: 0, stdout: "infinitary" });
+    expect(result).toMatchObject({ code: 0, stdout: "heygm" });
     expect(process.env.CLAUDE_CODE_ENTRYPOINT).toBe("sdk-cli");
   });
 });

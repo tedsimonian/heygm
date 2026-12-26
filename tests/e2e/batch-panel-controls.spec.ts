@@ -36,7 +36,7 @@ import { commandSearch, focusOn, pressKey, pressWindowKey, runFromSearch } from 
 // has not started waits in its CI's queue, with how long, never that its checks run.
 test("a batch whose checks wait in its CI's queue reads as waiting there", async () => {
   test.setTimeout(3 * 60_000);
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   const { launched, github } = await launchChecking({ queued: true });
   const { page } = launched;
   try {
@@ -217,7 +217,7 @@ test("a waiting part whose base is out of line reads as waiting for that change"
   const { launched, github, keys } = await launchChecking({ paused: true, part: true });
   const { page } = launched;
   const evidence =
-    test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+    test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
   try {
     const panel = batchesPanel(page);
     await expect(panel).toBeAttached({ timeout: 30_000 });
@@ -268,7 +268,7 @@ test("a stacked change approved before the change it is stacked on fits right be
   const { launched, github, keys } = await launchChecking({ paused: true, stacked: "parser" });
   const { page } = launched;
   const evidence =
-    test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+    test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
   try {
     const panel = batchesPanel(page);
     await expect(panel).toBeAttached({ timeout: 30_000 });
@@ -317,7 +317,7 @@ test("a stacked change whose base task is out of line reads as waiting for that 
   const { launched, github, keys } = await launchChecking({ paused: true, stacked: "dates" });
   const { page } = launched;
   const evidence =
-    test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+    test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
   try {
     const panel = batchesPanel(page);
     await expect(panel).toBeAttached({ timeout: 30_000 });

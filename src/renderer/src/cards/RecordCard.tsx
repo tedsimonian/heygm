@@ -217,7 +217,7 @@ export function RecordCard({
 
   useEffect(() => {
     if (!active || !detail?.filing || !detail.filingNew) return;
-    void window.infinitary.tasks.opened(taskId).catch(() => {});
+    void window.heygm.tasks.opened(taskId).catch(() => {});
   }, [active, taskId, detail?.filing, detail?.filingNew]);
 
   // The task keys its body writes link to their tasks, its own key aside (FI3-1271).
@@ -264,8 +264,8 @@ export function RecordCard({
   const showCard = async () => {
     const current = detailRef.current;
     if (!current) return;
-    if (current.requiredAction) await window.infinitary.task.run(current.id, "show-card");
-    const fresh = await window.infinitary.tasks.detail(current.id);
+    if (current.requiredAction) await window.heygm.task.run(current.id, "show-card");
+    const fresh = await window.heygm.tasks.detail(current.id);
     const shell = useShellStore.getState();
     const { waitingCardId } = presentTask(fresh, shell.cards);
     if (waitingCardId) shell.focusCard(waitingCardId);
@@ -310,12 +310,12 @@ export function RecordCard({
     if (listed.state === "open" && detailRef.current?.awayCardId === cardId)
       await bringForwardHeld(cardId);
     else if (listed.state === "open") useShellStore.getState().focusCard(cardId);
-    else await window.infinitary.cards.showPast(cardId).catch(() => {});
+    else await window.heygm.cards.showPast(cardId).catch(() => {});
   };
   const [optimisticStart, setOptimisticStart] = useState(false);
   const runOp = async (op: TaskLifecycleOp, review?: DropTaskReview) => {
     if (op === "start-task") setOptimisticStart(true);
-    const result = await window.infinitary.task.run(taskId, op, review);
+    const result = await window.heygm.task.run(taskId, op, review);
     if (!result.ok) {
       if (op === "start-task") setOptimisticStart(false);
       throw new Error(result.text);
@@ -373,7 +373,7 @@ export function RecordCard({
       setRefusedState({ taskId, href });
       return;
     }
-    void window.infinitary.app
+    void window.heygm.app
       .openExternal(href)
       .then((result) => {
         if (!result.ok && result.refused) setRefusedState({ taskId, href });
@@ -433,7 +433,7 @@ export function RecordCard({
               ? {
                   pinned: shown.pinnedAt !== undefined,
                   onToggle: () =>
-                    void window.infinitary.task
+                    void window.heygm.task
                       .pin(taskId, shown.pinnedAt === undefined)
                       .catch(() => {}),
                 }
@@ -466,22 +466,22 @@ export function RecordCard({
             move={{
               ...(shown.movable ? { movable: shown.movable } : {}),
               ...(shown.computerMove ? { computerMove: shown.computerMove } : {}),
-              options: () => window.infinitary.task.moveOptions(taskId),
+              options: () => window.heygm.task.moveOptions(taskId),
               move: (to, leaveBehind) =>
                 leaveBehind
-                  ? window.infinitary.task.move(taskId, to, { leaveBehind: true })
-                  : window.infinitary.task.move(taskId, to),
+                  ? window.heygm.task.move(taskId, to, { leaveBehind: true })
+                  : window.heygm.task.move(taskId, to),
             }}
             closeDone={{
               offered: recordOffersCloseDone(shown),
-              close: () => window.infinitary.task.closeDone(taskId),
+              close: () => window.heygm.task.closeDone(taskId),
             }}
             {...(shown.modelSwitch
               ? {
                   modelSwitch: {
                     view: shown.modelSwitch,
-                    keep: () => window.infinitary.task.switchModel(taskId, null),
-                    switchNow: () => window.infinitary.task.switchModel(taskId, "now"),
+                    keep: () => window.heygm.task.switchModel(taskId, null),
+                    switchNow: () => window.heygm.task.switchModel(taskId, "now"),
                   },
                 }
               : {})}
@@ -489,8 +489,8 @@ export function RecordCard({
               ? {
                   effortSwitch: {
                     view: shown.effortSwitch,
-                    keep: () => window.infinitary.task.switchEffort(taskId, null),
-                    changeNow: () => window.infinitary.task.switchEffort(taskId, "now"),
+                    keep: () => window.heygm.task.switchEffort(taskId, null),
+                    changeNow: () => window.heygm.task.switchEffort(taskId, "now"),
                   },
                 }
               : {})}

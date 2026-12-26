@@ -26,7 +26,7 @@ export function followPolicy(
   const read = (round = new ReadRound()): Promise<void> => {
     const asked = ++moments;
     return round
-      .ask("inf:policy:get", [], () => window.infinitary.policy.get())
+      .ask("inf:policy:get", [], () => window.heygm.policy.get())
       .then(
         (policy) => hear(policy, asked),
         () => {
@@ -34,7 +34,7 @@ export function followPolicy(
         },
       );
   };
-  const offPushes = window.infinitary.policy.onChange((policy) => hear(policy, ++moments));
+  const offPushes = window.heygm.policy.onChange((policy) => hear(policy, ++moments));
   const offReturns = windowReads.follow(read);
   void read();
   return () => {
@@ -52,7 +52,7 @@ export function followPolicy(
  * updates that failed.
  */
 export function followPolicyChanges(changed: () => void): () => void {
-  const offPushes = window.infinitary.policy.onChange(changed);
+  const offPushes = window.heygm.policy.onChange(changed);
   const offReturns = windowReads.follow(changed);
   return () => {
     offPushes();

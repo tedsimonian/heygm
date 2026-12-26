@@ -181,7 +181,7 @@ export async function startSshServer(
     env?: Record<string, string>;
   } = {},
 ): Promise<SshServer> {
-  const dir = scratchDir("infinitary-sshd-");
+  const dir = scratchDir("heygm-sshd-");
   const hostKey = keygen(join(dir, "host"));
   const otherHostKey = keygen(join(dir, "other-host"));
   const good = keygen(join(dir, "good"));
@@ -444,7 +444,7 @@ export async function startSshServer(
         // Another Mac cannot read the home computer's locality challenge.
         ...(options.elsewhere
           ? [
-              `if (command) command = command.replace(/'\\/tmp\\/infinitary-here-[^']+\\/here'/g, ${JSON.stringify(shellWord(join(dir, "elsewhere-no-token")))});`,
+              `if (command) command = command.replace(/'\\/tmp\\/heygm-here-[^']+\\/here'/g, ${JSON.stringify(shellWord(join(dir, "elsewhere-no-token")))});`,
             ]
           : []),
         `const child = spawn("/usr/bin/ssh", ["-F", ${JSON.stringify(settings)}, ...args, ...(command === undefined ? [] : [${JSON.stringify(prefix)} + " " + command])], { stdio: "inherit", env });`,

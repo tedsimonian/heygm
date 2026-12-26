@@ -10,7 +10,7 @@ export default defineConfig({
   testMatch: "*.fixture.ts",
   workers: 1,
   retries: 0,
-  outputDir: process.env.INFINITARY_LOAD_CLOCK_OUTPUT,
+  outputDir: process.env.HEYGM_LOAD_CLOCK_OUTPUT,
   reporter: "json",
   // The test parses this run's output as the JSON report. On CI Playwright
   // runs git for the report's details and prints a "GitCommitInfo:" line

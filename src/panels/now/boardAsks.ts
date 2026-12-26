@@ -4,8 +4,8 @@ import type {
   PanelTaskAsks,
   PanelTaskBoard,
   PanelTaskRow,
-} from "@infinitary/contracts";
-import { foldForSearch, nowGroupOf, taskStatusLabel, taskStatusOf } from "@infinitary/ui";
+} from "@heygm/contracts";
+import { foldForSearch, nowGroupOf, taskStatusLabel, taskStatusOf } from "@heygm/ui";
 import {
   type BoardFilter,
   type BoardPage,

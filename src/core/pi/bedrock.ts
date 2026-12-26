@@ -99,8 +99,8 @@ export function bedrockEndpoint(region: string, test?: string): string {
 }
 
 /** Saved beside the region: the approved organization address and its network kind. */
-export const BEDROCK_ADDRESS_ENV = "INFINITARY_BEDROCK_ADDRESS";
-export const BEDROCK_NETWORK_ENV = "INFINITARY_BEDROCK_NETWORK";
+export const BEDROCK_ADDRESS_ENV = "HEYGM_BEDROCK_ADDRESS";
+export const BEDROCK_NETWORK_ENV = "HEYGM_BEDROCK_NETWORK";
 
 export type BedrockAccountOptions = {
   /** The offline journey's local stand-in for AWS's own address. */
@@ -131,7 +131,7 @@ export function bedrockSentThrough(env: Record<string, string> | undefined): str
 function stored(credential: ApiKeyCredential | undefined) {
   const region = credential?.env?.AWS_REGION;
   const profile = credential?.env?.AWS_PROFILE;
-  const checked = credential?.env?.INFINITARY_BEDROCK_MODELS;
+  const checked = credential?.env?.HEYGM_BEDROCK_MODELS;
   const saved = savedBedrockAddress(credential?.env);
   if (!region || !REGION.test(region) || !checked || !saved) return;
   // No key and no profile only where an organization address signs requests itself.
@@ -377,7 +377,7 @@ export function bedrockAccountProvider(
           return {
             type: "api_key",
             ...(key ? { key } : {}),
-            env: { ...env, INFINITARY_BEDROCK_MODELS: checked.join("\n") },
+            env: { ...env, HEYGM_BEDROCK_MODELS: checked.join("\n") },
           };
         },
         async check({ credential }) {

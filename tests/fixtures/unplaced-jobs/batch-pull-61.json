@@ -2,16 +2,16 @@
   "run": {
     "conclusion": "failure",
     "event": "pull_request",
-    "head_branch": "infinitary-batch/c5f93ab1",
+    "head_branch": "heygm-batch/c5f93ab1",
     "head_repository": {
-      "full_name": "infinitary-labs/infinitary-apps"
+      "full_name": "tedsimonian/heygm"
     },
     "head_sha": "4c971d51b373d5d25b8c33cdd178f75563657ff4",
     "id": 45362891764,
     "name": "batch",
     "path": ".github/workflows/batch-pull-request.yml",
     "repository": {
-      "full_name": "infinitary-labs/infinitary-apps"
+      "full_name": "tedsimonian/heygm"
     },
     "run_attempt": 1,
     "run_number": 86,
@@ -763,7 +763,7 @@
       "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830, actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830, actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/",
       "Process completed with exit code 1.",
       "  1 failed\n    [application] › tests/e2e/older-profile.spec.ts:810:1 › tasks an older release related by name read the same after the upgrade \n  1 skipped\n  95 passed (10.3m)",
-      "  1) [application] › tests/e2e/older-profile.spec.ts:810:1 › tasks an older release related by name read the same after the upgrade › a basis set after the upgrade reads back verified, and the plan lists it \n    Error: the answer check settles \"Read the upgraded task's relationships: SCR-6 fields status,basis,blocked_by\"\n\n    the answer check settles \"Read the upgraded task's relationships: SCR-6 fields status,basis,blocked_by\"\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: \"answered whole\"\n    Received: \"turn > busy > reply > idle (delivery retrying)\"\n\n    Call Log:\n    - Test timeout of 60000ms exceeded\n\n       at lastTurn.ts:181\n\n      179 |       { timeout, message: `the answer check settles \"${text}\"` },\n      180 |     )\n    > 181 |     .toBe(\"answered whole\");\n          |      ^\n      182 |   await page.evaluate(() => window.__fmAsk?.stop());\n      183 | }\n      184 |\n        at askFirstmate (/home/runner/work/infinitary-apps/infinitary-apps/Application Support/firstmate/tests/e2e/lastTurn.ts:181:6)\n        at firstmateFields (/home/runner/work/infinitary-apps/infinitary-apps/Application Support/firstmate/tests/e2e/scenarios/olderProfileReads.ts:48:3)\n        at relationshipsAsRead (/home/runner/work/infinitary-apps/infinitary-apps/Application Support/firstmate/tests/e2e/older-profile.spec.ts:791:23)\n        at /home/runner/work/infinitary-apps/infinitary-apps/Application Support/firstmate/tests/e2e/older-profile.spec.ts:887:21\n        at /home/runner/work/infinitary-apps/infinitary-apps/Application Support/firstmate/tests/e2e/older-profile.spec.ts:879:5"
+      "  1) [application] › tests/e2e/older-profile.spec.ts:810:1 › tasks an older release related by name read the same after the upgrade › a basis set after the upgrade reads back verified, and the plan lists it \n    Error: the answer check settles \"Read the upgraded task's relationships: SCR-6 fields status,basis,blocked_by\"\n\n    the answer check settles \"Read the upgraded task's relationships: SCR-6 fields status,basis,blocked_by\"\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: \"answered whole\"\n    Received: \"turn > busy > reply > idle (delivery retrying)\"\n\n    Call Log:\n    - Test timeout of 60000ms exceeded\n\n       at lastTurn.ts:181\n\n      179 |       { timeout, message: `the answer check settles \"${text}\"` },\n      180 |     )\n    > 181 |     .toBe(\"answered whole\");\n          |      ^\n      182 |   await page.evaluate(() => window.__fmAsk?.stop());\n      183 | }\n      184 |\n        at askFirstmate (/home/runner/work/heygm-apps/heygm-apps/Application Support/firstmate/tests/e2e/lastTurn.ts:181:6)\n        at firstmateFields (/home/runner/work/heygm-apps/heygm-apps/Application Support/firstmate/tests/e2e/scenarios/olderProfileReads.ts:48:3)\n        at relationshipsAsRead (/home/runner/work/heygm-apps/heygm-apps/Application Support/firstmate/tests/e2e/older-profile.spec.ts:791:23)\n        at /home/runner/work/heygm-apps/heygm-apps/Application Support/firstmate/tests/e2e/older-profile.spec.ts:887:21\n        at /home/runner/work/heygm-apps/heygm-apps/Application Support/firstmate/tests/e2e/older-profile.spec.ts:879:5"
     ]
   }
 }

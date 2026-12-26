@@ -156,7 +156,7 @@ export const browserOrders = {
   },
   /**
    * A turn of the task's crewmate began or ended at the home (`page-start`):
-   * a build Infinitary started there lives through the turn, and stops at its
+   * a build HeyGM started there lives through the turn, and stops at its
    * end if the browser is still stopped.
    */
   "inf:task-browser:turn": {

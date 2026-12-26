@@ -26,7 +26,7 @@ import { type PluginFetchRequest, PluginSourceError } from "./pluginSource";
  * sentences, never computed by the code under test.
  */
 
-const root = realpathSync(scratchDir("infinitary-install-sources-"));
+const root = realpathSync(scratchDir("heygm-install-sources-"));
 mkdirSync(join(root, "Approved", "team", "runbook-a"), { recursive: true });
 mkdirSync(join(root, "Approved-old", "x"), { recursive: true });
 mkdirSync(join(root, "Other", "x"), { recursive: true });
@@ -117,7 +117,7 @@ function policyFor(lists: readonly SourceList[]): ManagedPolicy {
     lists.map(
       (list, at): PolicySource => ({
         kind: "file",
-        location: `/Library/Infinitary/policy-${at}.json`,
+        location: `/Library/HeyGM/policy-${at}.json`,
         state: list === "unreadable" ? "unreadable" : "read",
         values:
           list === undefined || list === "unreadable"
@@ -208,7 +208,7 @@ describe("install sources: nothing is fetched or served from a source no allowed
   });
 
   it("the installer fetches an add only when the rule allows it, from the registry the policy names", async () => {
-    const staging = scratchDir("infinitary-install-sources-staging-");
+    const staging = scratchDir("heygm-install-sources-staging-");
     let policy = policyFor([]);
     const fetched: PluginFetchRequest[] = [];
     const installer = new PluginInstaller({

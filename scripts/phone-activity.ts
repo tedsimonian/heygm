@@ -9,7 +9,7 @@ import { join } from "node:path";
  * The account's real home is independent of the native gate's disposable HOME.
  */
 export function phoneActivityDirectory(env: NodeJS.ProcessEnv, realHome = userInfo().homedir): string {
-  return env.IDLE_REBOOT_PHONE_ACTIVITY_DIR || join(realHome, "Library", "Caches", "infinitary-ci", "phone-activity");
+  return env.IDLE_REBOOT_PHONE_ACTIVITY_DIR || join(realHome, "Library", "Caches", "heygm-ci", "phone-activity");
 }
 
 export function startPhoneActivity(env: NodeJS.ProcessEnv, realHome = userInfo().homedir): { path: string; close(): void } {

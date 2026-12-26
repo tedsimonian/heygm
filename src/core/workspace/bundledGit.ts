@@ -53,7 +53,7 @@ export function bundledGitLocation(
  * search path finds, as before phase 2. An unpackaged checkout that has
  * not vendored the trees (any platform but macOS), or a Mac checkout with
  * no developer tools to build the launcher, runs the system git, and
- * `INFINITARY_SYSTEM_GIT=1` asks for that on purpose, for a test; a packaged
+ * `HEYGM_SYSTEM_GIT=1` asks for that on purpose, for a test; a packaged
  * app ignores the variable.
  */
 export function resolveBundledGit(

@@ -69,7 +69,7 @@ test.afterEach(endRunWork);
  */
 function builtAppBundle(): string {
   if (process.platform === "linux") {
-    const app = join(scratchDir("infinitary-run-work-bundle-"), "infinitary.AppImage");
+    const app = join(scratchDir("heygm-run-work-bundle-"), "heygm.AppImage");
     writeFileSync(
       app,
       `#!/bin/sh\nexec ${shellWord(electronPath as unknown as string)} ${shellWord(builtAppDir())} "$@"\n`,
@@ -77,7 +77,7 @@ function builtAppBundle(): string {
     );
     return app;
   }
-  const bundle = join(scratchDir("infinitary-run-work-bundle-"), "Firstmate 3000.app");
+  const bundle = join(scratchDir("heygm-run-work-bundle-"), "Firstmate 3000.app");
   mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
   writeFileSync(
     join(bundle, "Contents", "MacOS", "Firstmate 3000"),
@@ -126,11 +126,11 @@ async function sshHome(options: {
     [
       "HOME",
       "CFFIXED_USER_HOME",
-      "INFINITARY_HELPER_DATA_DIR",
+      "HEYGM_HELPER_DATA_DIR",
       "XDG_CONFIG_HOME",
-      "INFINITARY_LAUNCHCTL",
-      "INFINITARY_SYSTEMCTL",
-      "INFINITARY_DEVICE_NAME",
+      "HEYGM_LAUNCHCTL",
+      "HEYGM_SYSTEMCTL",
+      "HEYGM_DEVICE_NAME",
       "ELECTRON_RENDERER_URL",
       "PI_OFFLINE",
     ].map((name) => [name, them.env[name] ?? ""]),
@@ -213,7 +213,7 @@ test("a Mac added by its address over Remote Login: the copy joins through the h
   // The user there: a home of its own, its work's folder, and a launchctl that writes down what it was asked.
   const them = user();
   const said: string[] = [];
-  const dir = join(scratchDir("infinitary-run-work-home-"), "devices");
+  const dir = join(scratchDir("heygm-run-work-home-"), "devices");
   const controlBase = socketScratchDir("fm-c-");
   const homeAt = () => sshHome({ sshd, them, bundle, dir, controlBase, said });
   const first = await homeAt();
@@ -330,7 +330,7 @@ test("a Mac a command joined, stranded when the home's address changes, is found
   const bundle = builtAppBundle();
   const them = user();
   const said: string[] = [];
-  const dir = join(scratchDir("infinitary-run-work-home-"), "devices");
+  const dir = join(scratchDir("heygm-run-work-home-"), "devices");
   const controlBase = socketScratchDir("fm-c-");
   const homeAt = () => sshHome({ sshd, them, bundle, dir, controlBase, said });
   const first = await homeAt();
@@ -423,7 +423,7 @@ test("its home gone for good, a new home adds it by its address: asked once, its
     sshd,
     them: me,
     bundle: builtAppBundle(),
-    dir: join(scratchDir("infinitary-run-work-home-"), "devices"),
+    dir: join(scratchDir("heygm-run-work-home-"), "devices"),
     controlBase: socketScratchDir("fm-c-"),
     said,
   });

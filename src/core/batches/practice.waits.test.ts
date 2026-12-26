@@ -46,8 +46,8 @@ describe("which changes one practice of the waiting line holds back", () => {
         return made;
       };
       const member = change(at, { ...PARSER, taskId: "task-member" });
-      const batch = await version([member], "infinitary-batch/31");
-      const open = combined(EMPTY_BATCH_RECORD, batch, { branch: "infinitary-batch/31", at: AT });
+      const batch = await version([member], "heygm-batch/31");
+      const open = combined(EMPTY_BATCH_RECORD, batch, { branch: "heygm-batch/31", at: AT });
       const edit = (taskId: string, files: Record<string, string>, n: number, from?: string) =>
         change(at, {
           taskId,

@@ -35,7 +35,7 @@ function otherSystemOnly(path: string): boolean {
 }
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const WORKFLOW = ".github/workflows/windows.yml";
+const WORKFLOW = ".github/upstream-workflows/windows.yml";
 const TEST_ENTRIES = ".github/windows-tests/";
 const JOURNEY_CONFIG = "playwright.windows.config.ts";
 

@@ -69,7 +69,7 @@ type ClosingCrewmate = FakeCrewmate & {
  */
 function closingCrewmate(close: Close, sessionId: string): ClosingCrewmate {
   const crewmate = fakeCrewmate({ sessionId });
-  const client = join(scratchDir("infinitary-purge-client-"), "projects", "-work");
+  const client = join(scratchDir("heygm-purge-client-"), "projects", "-work");
   mkdirSync(client, { recursive: true });
   const transcript = join(client, `${sessionId}.jsonl`);
   const closed = deferred<void>();

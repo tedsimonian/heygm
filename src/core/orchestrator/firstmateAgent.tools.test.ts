@@ -521,7 +521,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
         },
       ],
     });
-    const picture = join(scratchDir("infinitary-takeover-"), "meter.png");
+    const picture = join(scratchDir("heygm-takeover-"), "meter.png");
     writeFileSync(picture, "the meter as it stood");
     await keepHandoverFiles([picture], crewmateHandoverDir(paths, "t-blocked"));
     await agent.converse("take over the meter fix");
@@ -575,30 +575,30 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
     expect(order).toEqual([...order].sort((a, b) => a - b));
   });
 
-  // INF-8: INF-3, moved from firstmate-3000's project into Infinitary's,
+  // INF-8: INF-3, moved from firstmate-3000's project into HeyGM's,
   // still worked in the old repository and would have opened its pull
   // request there.
   it("moves a planned task with update_task's project into that project's repository, where it starts", async () => {
     const { agent, specs, tasks, repos } = setup();
     const folder = (name: string, origin: string) => {
-      const dir = scratchDir(`infinitary-move-${name}-`);
+      const dir = scratchDir(`heygm-move-${name}-`);
       execFileSync("git", ["init", "--initial-branch=main", dir], { stdio: "pipe" });
       execFileSync("git", ["-C", dir, "remote", "add", "origin", origin], { stdio: "pipe" });
       return dir;
     };
     const archive = await repos.setup({
       kind: "adopt",
-      path: folder("archive", "https://github.com/infinitary-labs/firstmate-3000-archive.git"),
+      path: folder("archive", "https://github.com/tedsimonian/firstmate-3000-archive.git"),
       name: "firstmate-3000-archive",
       key: "FI3",
     });
-    const infinitary = await repos.setup({
+    const heygm = await repos.setup({
       kind: "adopt",
-      path: folder("infinitary", "https://github.com/infinitary-labs/infinitary.git"),
-      name: "infinitary",
+      path: folder("heygm", "https://github.com/tedsimonian/heygm.git"),
+      name: "heygm",
       key: "INF",
     });
-    await agent.converse("open infinitary's first pull request");
+    await agent.converse("open heygm's first pull request");
     const tools = piToolsOf(specs[0]?.tools ?? []) as unknown as GraphTool[];
     const text = async (name: string, params: Record<string, unknown>) => {
       const tool = tools.find((entry) => entry.name === name);
@@ -607,8 +607,8 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
     };
     await text("create_task", {
       title: "Open the first pull request",
-      goal: "infinitary-labs/infinitary's first pull request passes every check",
-      user_words: "open infinitary's first pull request",
+      goal: "tedsimonian/heygm's first pull request passes every check",
+      user_words: "open heygm's first pull request",
       repo_id: archive.repo.id,
     });
     const step = tasks.byKey("FI3-1");
@@ -617,21 +617,21 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
     tasks.placement.setDevice(step?.id as string, "mini-mac");
 
     expect(await text("update_task", { task: "FI3-1", project: "INF" })).toBe(
-      "Updated INF-1: moved to infinitary as INF-1.",
+      "Updated INF-1: moved to heygm as INF-1.",
     );
     const read = await text("tasks", { key: "INF-1" });
     expect(JSON.parse(read.slice(read.indexOf("[")))[0]).toMatchObject({
       project: "INF",
-      repo: "infinitary",
+      repo: "heygm",
     });
-    // infinitary runs on this Mac, so the task goes there before it starts.
+    // heygm runs on this Mac, so the task goes there before it starts.
     expect(tasks.get(step?.id as string)?.deviceId ?? null).toBeNull();
     expect(await text("update_task", { task: "INF-1", start_now: true })).toContain("is starting.");
     await startedBehind(tasks, step?.id as string);
     expect(tasks.get(step?.id as string)).toMatchObject({
       status: "active",
-      repoId: infinitary.repo.id,
-      repoDir: infinitary.repo.path,
+      repoId: heygm.repo.id,
+      repoDir: heygm.repo.path,
     });
   });
 
@@ -640,14 +640,14 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
   // plan, part B), so the task that leaves where it runs only here has no project.
   it("judges where a task runs in the project the same update_task moves it to", async () => {
     const { agent, specs, tasks, repos } = setup();
-    const dir = scratchDir("infinitary-move-infinitary-");
+    const dir = scratchDir("heygm-move-heygm-");
     execFileSync("git", ["init", "--initial-branch=main", dir], { stdio: "pipe" });
     execFileSync(
       "git",
-      ["-C", dir, "remote", "add", "origin", "https://github.com/infinitary-labs/infinitary.git"],
+      ["-C", dir, "remote", "add", "origin", "https://github.com/tedsimonian/heygm.git"],
       { stdio: "pipe" },
     );
-    await repos.setup({ kind: "adopt", path: dir, name: "infinitary", key: "INF" });
+    await repos.setup({ kind: "adopt", path: dir, name: "heygm", key: "INF" });
     await agent.converse("write the release checklist and run it anywhere");
     const tools = piToolsOf(specs[0]?.tools ?? []) as unknown as GraphTool[];
     const text = async (name: string, params: Record<string, unknown>) => {
@@ -671,13 +671,13 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
       project: "INF",
       runs_on: "automatic",
     });
-    expect(moved).toMatch(/^Updated INF-1: moved to infinitary as INF-1, Runs on: /);
+    expect(moved).toMatch(/^Updated INF-1: moved to heygm as INF-1, Runs on: /);
     expect(tasks.get(id)).toMatchObject({ key: "INF-1", shape: { runs_on_ask: "automatic" } });
 
     // A move whose runs_on is refused where the task lands changes nothing,
     // the move included: the refusal names the key the move gave it, so it
     // was judged after the move, inside the same transaction.
-    const personal = repos.ensurePersonal(scratchDir("infinitary-personal-"));
+    const personal = repos.ensurePersonal(scratchDir("heygm-personal-"));
     const before = tasks.get(id);
     expect(
       await text("update_task", {
@@ -1235,7 +1235,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
     const refusal =
       "Nothing was filed. An unsafe data reader only answers in words: give it the read-only constraint, and neither operation, in_folder nor result_schema.";
     expect(await text("create_task", waiting)).toBe(refusal);
-    const personal = repos.ensurePersonal(scratchDir("infinitary-personal-"));
+    const personal = repos.ensurePersonal(scratchDir("heygm-personal-"));
     expect(
       await text("create_task", {
         ...waiting,

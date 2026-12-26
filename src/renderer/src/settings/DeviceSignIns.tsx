@@ -89,48 +89,42 @@ function computerActions(
   const { deviceId } = device;
   const stop = (flow: SignInView) => {
     const own = flowOf(flow);
-    if (own) void window.infinitary.auth.cancel(own.signInId).catch(() => {});
+    if (own) void window.heygm.auth.cancel(own.signInId).catch(() => {});
   };
   return {
     signIn: (account, options) =>
-      window.infinitary.accounts.signIn(account.id, { ...options, deviceId }),
-    add: (provider, type) => window.infinitary.accounts.add(provider.id, type, { deviceId }),
+      window.heygm.accounts.signIn(account.id, { ...options, deviceId }),
+    add: (provider, type) => window.heygm.accounts.add(provider.id, type, { deviceId }),
     answer: (flow, value) => {
       const own = flowOf(flow);
       if (!own?.prompt) return;
-      void window.infinitary.auth
-        .replyPrompt(own.prompt.promptId, value, own.signInId)
-        .catch(() => {});
+      void window.heygm.auth.replyPrompt(own.prompt.promptId, value, own.signInId).catch(() => {});
     },
     cancel: stop,
     close: stop,
     newCode: (flow) =>
       flow.accountId
-        ? window.infinitary.accounts.signIn(flow.accountId, { deviceId })
-        : window.infinitary.accounts.add(flow.providerId, "oauth", { deviceId }),
-    rename: (account, label) => window.infinitary.accounts.rename(account.id, label, deviceId),
+        ? window.heygm.accounts.signIn(flow.accountId, { deviceId })
+        : window.heygm.accounts.add(flow.providerId, "oauth", { deviceId }),
+    rename: (account, label) => window.heygm.accounts.rename(account.id, label, deviceId),
     setEnabled: (account, enabled) =>
-      window.infinitary.accounts.setEnabled(account.id, enabled, deviceId),
+      window.heygm.accounts.setEnabled(account.id, enabled, deviceId),
     pin: (account: AccountView) =>
-      window.infinitary.accounts.pin(
-        account.providerId,
-        account.pinned ? null : account.id,
-        deviceId,
-      ),
+      window.heygm.accounts.pin(account.providerId, account.pinned ? null : account.id, deviceId),
     keepGoing: (account) =>
-      window.infinitary.accounts.keepGoing(account.id, !account.keepGoingOnCredits, deviceId),
-    remove: (account) => window.infinitary.accounts.remove(account.id, deviceId),
+      window.heygm.accounts.keepGoing(account.id, !account.keepGoingOnCredits, deviceId),
+    remove: (account) => window.heygm.accounts.remove(account.id, deviceId),
     savedReset: (account) => applySavedReset(deviceId, account.id),
     savedResets: (account) =>
       applyAutoResets(deviceId, account.id, account.useSavedResets !== true),
     offerUseOn: (account) => ({
       projects: choicesForUseOn(useOnProjects, account.useOn),
-      onSave: (projects) => window.infinitary.accounts.setUseOn(account.id, projects, deviceId),
+      onSave: (projects) => window.heygm.accounts.setUseOn(account.id, projects, deviceId),
       ...(device.useOn ? {} : { off: m.settingsDevicesSignInsKeepGoingUpdate() }),
     }),
-    checkReader: (command) => window.infinitary.accounts.checkAllowanceReader(command, deviceId),
+    checkReader: (command) => window.heygm.accounts.checkAllowanceReader(command, deviceId),
     saveReader: (account, command) =>
-      window.infinitary.accounts.setAllowanceReader(account.id, command, deviceId),
+      window.heygm.accounts.setAllowanceReader(account.id, command, deviceId),
   };
 }
 
@@ -470,11 +464,9 @@ function ComputerGroup({
                 : {})}
               client={customClient}
               place={placeWords}
-              onDisconnect={(accountId) =>
-                window.infinitary.accounts.remove(accountId, device.deviceId)
-              }
+              onDisconnect={(accountId) => window.heygm.accounts.remove(accountId, device.deviceId)}
               onSetEnabled={(accountId, enabled) =>
-                window.infinitary.accounts.setEnabled(accountId, enabled, device.deviceId)
+                window.heygm.accounts.setEnabled(accountId, enabled, device.deviceId)
               }
               useOn={{
                 current: customAccount(view.accountId).account?.useOn,
@@ -484,11 +476,7 @@ function ComputerGroup({
                     customAccount(view.accountId).account?.useOn,
                   ),
                   onSave: (projects) =>
-                    window.infinitary.accounts.setUseOn(
-                      view.accountId ?? "",
-                      projects,
-                      device.deviceId,
-                    ),
+                    window.heygm.accounts.setUseOn(view.accountId ?? "", projects, device.deviceId),
                   ...(device.useOn ? {} : { off: update }),
                 },
               }}
@@ -538,7 +526,7 @@ export function SignInNeedsUpdate() {
  * what it came to.
  */
 function applySavedReset(deviceId: string, accountId: string): void {
-  void window.infinitary.accounts
+  void window.heygm.accounts
     .redeemSavedReset(accountId, { deviceId, signIn: true })
     .catch(() => {});
 }
@@ -549,7 +537,7 @@ function applySavedReset(deviceId: string, accountId: string): void {
  * row first when it must; a refusal stays under the row as the flow's end.
  */
 function applyAutoResets(deviceId: string, accountId: string, on: boolean): void {
-  void window.infinitary.accounts
+  void window.heygm.accounts
     .setUseSavedResets(accountId, on, { deviceId, ...(on ? { signIn: true } : {}) })
     .catch(() => {});
 }

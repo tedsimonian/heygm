@@ -190,7 +190,7 @@ jobs:
           install_home="$RUNNER_TEMP/phone-install-home"
           mkdir -p "$install_home"
           HOME="$install_home" CFFIXED_USER_HOME="$install_home" \
-            INFINITARY_LOCAL_CODESIGN_DIR="$install_home/local-codesign" \
+            HEYGM_LOCAL_CODESIGN_DIR="$install_home/local-codesign" \
             pnpm install --frozen-lockfile --store-dir "$store"
       # The clone has no simulator until a device gate starts, and the last step
       # deletes it however the job ends, a replaced version's included.
@@ -235,9 +235,9 @@ jobs:
           node scripts/test-phone.ts --both "${parts[@]}" --evidence "$RUNNER_TEMP/phone"
         env:
           PHONE_PARTS: ${{ github.event_name == 'workflow_dispatch' && inputs.parts || needs.choose-phone.outputs.parts }}
-          INFINITARY_PHONE_WAITS_ONLY: ${{ inputs.waits && '1' || '0' }}
-          INFINITARY_STARVE_CHECK: ${{ inputs.starve && '1' || '0' }}
-          INFINITARY_PERF_BUDGETS: ${{ inputs.perf && '1' || '0' }}
+          HEYGM_PHONE_WAITS_ONLY: ${{ inputs.waits && '1' || '0' }}
+          HEYGM_STARVE_CHECK: ${{ inputs.starve && '1' || '0' }}
+          HEYGM_PERF_BUDGETS: ${{ inputs.perf && '1' || '0' }}
       - name: Delete the virtual Mac
         if: ${{ always() && steps.vm.outcome != 'skipped' }}
         run: scripts/virtual-mac/phone.sh delete

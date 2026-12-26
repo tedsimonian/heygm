@@ -7,7 +7,7 @@ import { findOnPath } from "../userBin";
 import type { Launcher } from "./serviceLifecycle";
 
 /** The command a Linux package puts on the search path. */
-const LINUX_COMMAND = "infinitary";
+const LINUX_COMMAND = "heygm";
 
 /**
  * How this app starts itself again from outside this run (docs/helper.md,
@@ -75,7 +75,7 @@ const LAUNCHER_PACKAGES: ReadonlySet<LinuxPackage> = new Set(["deb", "rpm", "arc
 
 /**
  * The Ubuntu, Fedora and Arch packages' launcher (packaging/linux/launcher),
- * the program /usr/bin/infinitary leads to; undefined for any other
+ * the program /usr/bin/heygm leads to; undefined for any other
  * installation and for a package from before it. The Nix package copies the
  * Ubuntu package's folder, launcher included, but that launcher names the
  * Ubuntu package's place, so it never counts.

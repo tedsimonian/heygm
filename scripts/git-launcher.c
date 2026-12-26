@@ -1,12 +1,12 @@
 /*
- * Infinitary's git on a crewmate's search path (git integration phase 2,
+ * HeyGM's git on a crewmate's search path (git integration phase 2,
  * docs/forge.md "The app's own git").
  *
  * The app puts the directory holding this program, built as `git`, first on
  * the search path of every child it starts (src/core/hostEnv.ts), so `git`
  * in a crewmate's shell, and in whatever Claude's client runs, is the app's
  * own git, and every other program the computer has stays visible behind it.
- * INFINITARY_GIT_DIR (or the older FM3000_GIT_DIR) names the app's git
+ * HEYGM_GIT_DIR (or the older FM3000_GIT_DIR) names the app's git
  * tree. That git is built to be told where its parts are: these are the
  * three variables dugite's setupEnvironment gives the app's own git calls on
  * macOS (src/core/workspace/bundledGit.ts; git.test.ts holds the two
@@ -62,7 +62,7 @@ static int ownDir(char *out) {
 
 int main(int argc, char **argv) {
   (void)argc;
-  const char *dir = named("INFINITARY_GIT_DIR", "FM3000_GIT_DIR");
+  const char *dir = named("HEYGM_GIT_DIR", "FM3000_GIT_DIR");
   if (*dir) {
     char binary[PATH_MAX];
     int length = snprintf(binary, sizeof binary, "%s/bin/git", dir);
@@ -80,8 +80,8 @@ int main(int argc, char **argv) {
   }
 
   /* No app git named: step aside for the next git on the search path. */
-  if (*named("INFINITARY_GIT_STEPPED_ASIDE", "FM3000_GIT_STEPPED_ASIDE")) return missing();
-  setenv("INFINITARY_GIT_STEPPED_ASIDE", "1", 1);
+  if (*named("HEYGM_GIT_STEPPED_ASIDE", "FM3000_GIT_STEPPED_ASIDE")) return missing();
+  setenv("HEYGM_GIT_STEPPED_ASIDE", "1", 1);
   char here[PATH_MAX];
   if (!ownDir(here)) return missing();
   const char *path = getenv("PATH");

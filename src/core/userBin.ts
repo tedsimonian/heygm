@@ -165,7 +165,7 @@ export function lookupThroughLoginShell(
   return new Promise((resolve) => {
     execFile(
       shell,
-      ["-lc", 'command -v "$1"', "infinitary-lookup", name],
+      ["-lc", 'command -v "$1"', "heygm-lookup", name],
       { timeout: SHELL_LOOKUP_TIMEOUT_MS, env: { ...env }, windowsHide: true },
       (error, stdout) => {
         if (error) {
@@ -227,8 +227,8 @@ export type LoginShellAnswer =
   | { entries: string[]; claudeKeys: Record<string, string> }
   | { miss: LoginShellMiss };
 
-const PATH_MARK = "__INFINITARY_LOGIN_PATH__";
-const KEY_MARK = "__INFINITARY_CLAUDE_KEY__";
+const PATH_MARK = "__HEYGM_LOGIN_PATH__";
+const KEY_MARK = "__HEYGM_CLAUDE_KEY__";
 
 /**
  * The shell's Claude Code keys the app carries - its reporting keys

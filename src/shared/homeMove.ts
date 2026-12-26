@@ -197,7 +197,7 @@ export type HomeMoveManifestHead = z.infer<typeof homeMoveManifestHeadSchema>;
 
 /** What the destination says of itself before a move (`inf:home:ready`). */
 export const homeMoveFactsSchema = z.object({
-  /** The Infinitary version it runs, for the Ready list to compare. */
+  /** The HeyGM version it runs, for the Ready list to compare. */
   appVersion: z.string().min(1).max(64).nullable(),
   /** Free space where its data folder is, in bytes; null when unread. */
   freeBytes: z.number().int().nonnegative().nullable(),

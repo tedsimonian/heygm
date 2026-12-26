@@ -2,16 +2,16 @@
   "run": {
     "conclusion": "cancelled",
     "event": "pull_request",
-    "head_branch": "infinitary-batch/5afd2463",
+    "head_branch": "heygm-batch/5afd2463",
     "head_repository": {
-      "full_name": "infinitary-labs/infinitary-apps"
+      "full_name": "tedsimonian/heygm"
     },
     "head_sha": "db5672a2033a677f28ab02d703079db8ba00d370",
     "id": 45727530725,
     "name": "batch",
     "path": ".github/workflows/batch-pull-request.yml",
     "repository": {
-      "full_name": "infinitary-labs/infinitary-apps"
+      "full_name": "tedsimonian/heygm"
     },
     "run_attempt": 1,
     "run_number": 117,
@@ -793,7 +793,7 @@
       "Canceling since a higher priority waiting request for batch-refs/pull/105/merge exists",
       "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830, actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830, actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/",
       "The operation was canceled.",
-      "  1) [application] › tests/e2e/sequences.spec.ts:687:1 › a Build row's bug that reproduces: the fix starts built on the reproduction and carries the issue \n    Error: expect(received).toEqual(expected) // deep equality\n\n    - Expected  - 1\n    + Received  + 0\n\n      Object {\n    -   \"closes\": true,\n        \"number\": 14,\n        \"url\": \"https://github.com/octo/meterlab/issues/14\",\n      }\n\n      713 |   expect(brief).toContain(`grounded in ${reproduce.key}`);\n      714 |   expect(brief).toContain(SEQ_ROW_REPRODUCED_YES);\n    > 715 |   expect(readSavedData(userDataDir, (db) => new TaskStore(db).get(fix.id)?.shape?.issue)).toEqual({\n          |                                                                                           ^\n      716 |     ...SEQ_ROW_ISSUE,\n      717 |     closes: true,\n      718 |   });\n        at /home/runner/work/infinitary-apps/infinitary-apps/Application Support/firstmate/tests/e2e/sequences.spec.ts:715:91"
+      "  1) [application] › tests/e2e/sequences.spec.ts:687:1 › a Build row's bug that reproduces: the fix starts built on the reproduction and carries the issue \n    Error: expect(received).toEqual(expected) // deep equality\n\n    - Expected  - 1\n    + Received  + 0\n\n      Object {\n    -   \"closes\": true,\n        \"number\": 14,\n        \"url\": \"https://github.com/octo/meterlab/issues/14\",\n      }\n\n      713 |   expect(brief).toContain(`grounded in ${reproduce.key}`);\n      714 |   expect(brief).toContain(SEQ_ROW_REPRODUCED_YES);\n    > 715 |   expect(readSavedData(userDataDir, (db) => new TaskStore(db).get(fix.id)?.shape?.issue)).toEqual({\n          |                                                                                           ^\n      716 |     ...SEQ_ROW_ISSUE,\n      717 |     closes: true,\n      718 |   });\n        at /home/runner/work/heygm-apps/heygm-apps/Application Support/firstmate/tests/e2e/sequences.spec.ts:715:91"
     ],
     "139601554439": [
       "Canceling since a higher priority waiting request for batch-refs/pull/105/merge exists",

@@ -210,7 +210,7 @@ describe("why a window command cannot run now", () => {
     for (const command of ["usage.unit", "allowance.recheck"] as const)
       expect(
         commandRefusal(command, { ...HOME, thisMac: { ...view, needsUpdateThere: true } }, CLEAR),
-      ).toBe("Update Infinitary on Mac mini to do this from here.");
+      ).toBe("Update HeyGM on Mac mini to do this from here.");
   });
 
   // The captain's answer on INF-1358's review: "Mark them off with the
@@ -295,7 +295,7 @@ describe("why a window command cannot run now", () => {
       const older = { ...HOME, thisMac: { ...view, secretsNeedUpdateThere: true as const } };
       expect(commandRefusal("settings.secrets", older, CLEAR)).toBeNull();
       expect(commandRefusal("secrets.move", older, CLEAR)).toBe(
-        "Update Infinitary on Mac mini to manage Secrets from here.",
+        "Update HeyGM on Mac mini to manage Secrets from here.",
       );
     });
   });
@@ -385,28 +385,6 @@ describe("why a window command cannot run now", () => {
     expect(commandRefusal("focus.card-actions", { ...HOME, recording: true }, answer)).toBe(
       commandRefusal("focus.card-body", { ...HOME, recording: true }, CLEAR),
     );
-  });
-
-  // INF-9424 part 3: Migrate a kunchenguid/firstmate setup runs on home and on a view,
-  // and refuses while the main message box is held.
-  it("refuses Migrate a kunchenguid/firstmate setup while the message box is held", () => {
-    const view = {
-      role: "view",
-      name: "Mac mini",
-      address: "192.168.1.30",
-      joinedAt: 0,
-      contact: "in-reach",
-      readOnly: null,
-      heardAt: null,
-      caughtUp: 1,
-    } as const;
-    expect(commandRefusal("projects.move-from-firstmate", HOME, CLEAR)).toBeNull();
-    expect(
-      commandRefusal("projects.move-from-firstmate", { ...HOME, thisMac: view }, CLEAR),
-    ).toBeNull();
-    expect(
-      commandRefusal("projects.move-from-firstmate", { ...HOME, recording: true }, CLEAR),
-    ).toBe(commandRefusal("focus.main-message", { ...HOME, recording: true }, CLEAR));
   });
 
   it("lets every command run on a home screen with cards", () => {

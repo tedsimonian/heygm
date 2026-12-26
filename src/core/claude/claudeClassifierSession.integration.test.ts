@@ -172,7 +172,7 @@ type Box = { home: string; cwd: string; configDir: string; stub: string; env: No
 
 /** One throwaway HOME with the boxed client in it. */
 function box(): Box {
-  const home = scratchDir("infinitary-claude-classifier-home-");
+  const home = scratchDir("heygm-claude-classifier-home-");
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0 },
   });
@@ -187,10 +187,10 @@ function box(): Box {
     env: {
       PATH: process.env.PATH ?? "",
       HOME: home,
-      INFINITARY_CLAUDE_CLI: stub,
+      HEYGM_CLAUDE_CLI: stub,
       PI_OFFLINE: "1",
       // The child keeps the same clock mode as this run.
-      INFINITARY_PERF_BUDGETS: process.env.INFINITARY_PERF_BUDGETS,
+      HEYGM_PERF_BUDGETS: process.env.HEYGM_PERF_BUDGETS,
     },
   };
 }
@@ -306,7 +306,7 @@ describe("the kind classifier on the real Claude client", () => {
       goal: "Make the action reviewer's Claude session write its prompt cache for five minutes.",
       captain: "Build part 1 with a careful review",
       transcript: "Ran the options test; it passed.",
-      trusted: ["github.com/infinitary-labs/infinitary-apps"],
+      trusted: ["github.com/tedsimonian/heygm"],
       rules: { environment: [], allow: [], soft_deny: [], hard_deny: [] },
     });
     expect(answer.verdict).toBe("allow");
@@ -555,7 +555,7 @@ registerHooks({
     };
     const served = api.requests.slice(first);
     // Keep the real response and request even when an assertion diagnoses a failure.
-    const evidence = process.env.INFINITARY_CLASSIFIER_EVIDENCE_DIR;
+    const evidence = process.env.HEYGM_CLASSIFIER_EVIDENCE_DIR;
     if (evidence) {
       mkdirSync(evidence, { recursive: true });
       writeFileSync(join(evidence, "report.json"), readFileSync(out));

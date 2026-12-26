@@ -46,7 +46,7 @@ export async function startLoopbackSshd(options: {
   serverDir: string;
   /** Git Bash, which runs each command the way a Mac's or Linux computer's login shell does. */
   bash: string;
-  /** The data folder the join's command looks in first (`INFINITARY_USER_DATA_DIR`). */
+  /** The data folder the join's command looks in first (`HEYGM_USER_DATA_DIR`). */
   dataDir: string;
   user: string;
   /** How long each TCP handshake takes to complete, as across a network. */
@@ -55,7 +55,7 @@ export async function startLoopbackSshd(options: {
   const sshd = join(options.serverDir, "sshd.exe");
   if (!existsSync(sshd)) throw new Error(`no sshd.exe in ${options.serverDir}`);
   const keygen = systemSshTool("ssh-keygen");
-  const folder = scratchDir("infinitary-windows-sshd-");
+  const folder = scratchDir("heygm-windows-sshd-");
   // Every path the server and Git Bash read, written with forward slashes, which both take.
   const slashes = (path: string) => path.replace(/\\/g, "/");
   const hostKey = join(folder, "host_ed25519");
@@ -102,7 +102,7 @@ export async function startLoopbackSshd(options: {
 
   let said = "";
   const server: ChildProcess = spawn(sshd, ["-D", "-e", "-f", config], {
-    env: { ...process.env, INFINITARY_USER_DATA_DIR: slashes(options.dataDir) },
+    env: { ...process.env, HEYGM_USER_DATA_DIR: slashes(options.dataDir) },
     stdio: ["ignore", "pipe", "pipe"],
     windowsHide: true,
   });

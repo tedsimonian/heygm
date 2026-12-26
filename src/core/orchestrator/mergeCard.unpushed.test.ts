@@ -98,7 +98,7 @@ async function shownAtA() {
   });
 
   const project = gitRepo("meter");
-  const bare = scratchDir("infinitary-origin-");
+  const bare = scratchDir("heygm-origin-");
   execFileSync("git", ["init", "--bare", "--quiet", bare]);
   const origin = "https://github.com/o/r.git";
   execFileSync("git", ["-C", project.dir, "remote", "add", "origin", origin]);

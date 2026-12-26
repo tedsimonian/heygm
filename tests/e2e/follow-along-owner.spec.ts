@@ -45,8 +45,8 @@ let standIn: ServiceManagerStandIn | null = null;
  * data folder a test isolated keeps its work inside it, and the work service it sets up carries a
  * named work folder (`HELPER_DATA_DIR`) but never the window's own, so the service opens this one.
  */
-function namedWork(userDataDir: string): { INFINITARY_HELPER_DATA_DIR: string } {
-  return { INFINITARY_HELPER_DATA_DIR: join(userDataDir, "work") };
+function namedWork(userDataDir: string): { HEYGM_HELPER_DATA_DIR: string } {
+  return { HEYGM_HELPER_DATA_DIR: join(userDataDir, "work") };
 }
 
 test.afterEach(() => {
@@ -80,7 +80,7 @@ const alive = (pid: number) => {
 /** What the window's role is now, or null while it starts over. */
 function roleOf(page: Page): Promise<string | null> {
   return unlessReplaced(
-    page.evaluate(() => window.infinitary.devices.thisMac().then((mac) => mac.role)),
+    page.evaluate(() => window.heygm.devices.thisMac().then((mac) => mac.role)),
     null,
   );
 }
@@ -92,12 +92,11 @@ test("a window follows along beside the command its agent started, and never sto
   );
   test.setTimeout(300_000);
   const pro = await launchApp({
-    env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" },
+    env: { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" },
   });
   /** What the home leaves in `workDir` once it adds this computer by its address. */
   const addedByAddress = async (workDir: string) => {
-    const link = (await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" })))
-      .link;
+    const link = (await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }))).link;
     const joined = await joinHome({
       text: link,
       dataDir: workDir,
@@ -112,8 +111,8 @@ test("a window follows along beside the command its agent started, and never sto
   let enterprise: GitHubStub | undefined;
   try {
     await test.step("reopened beside a command started by hand with a grant waiting, the window stays and the command keeps running", async () => {
-      const userDataDir = scratchDir("infinitary-follow-hand-");
-      const homeDir = scratchDir("infinitary-follow-hand-home-");
+      const userDataDir = scratchDir("heygm-follow-hand-");
+      const homeDir = scratchDir("heygm-follow-hand-home-");
       standIn = serviceManagerStandIn(homeDir);
       const byHand = run(await runEnv(userDataDir));
       await byHand.started();
@@ -125,13 +124,13 @@ test("a window follows along beside the command its agent started, and never sto
         homeDir,
         env: {
           ...standIn.env,
-          INFINITARY_WINDOW_STARTS_RUN: "1",
-          INFINITARY_DEVICE_NAME: "Mac mini",
+          HEYGM_WINDOW_STARTS_RUN: "1",
+          HEYGM_DEVICE_NAME: "Mac mini",
         },
       });
       await untilWelcomed(air.page);
       // Beside a command it did not start, the window keeps no starter: it neither follows nor joins.
-      expect(await air.page.evaluate(() => window.infinitary.devices.followAdded())).toEqual({
+      expect(await air.page.evaluate(() => window.heygm.devices.followAdded())).toEqual({
         followed: false,
         follows: false,
         joins: false,
@@ -149,16 +148,16 @@ test("a window follows along beside the command its agent started, and never sto
     });
 
     await test.step("its window started the command, which ended, and one started by hand took its place: the window stays beside it", async () => {
-      const userDataDir = scratchDir("infinitary-follow-replaced-");
-      const homeDir = scratchDir("infinitary-follow-replaced-home-");
+      const userDataDir = scratchDir("heygm-follow-replaced-");
+      const homeDir = scratchDir("heygm-follow-replaced-home-");
       standIn = serviceManagerStandIn(homeDir);
       air = await launchApp({
         userDataDir,
         homeDir,
         env: {
           ...standIn.env,
-          INFINITARY_WINDOW_STARTS_RUN: "1",
-          INFINITARY_DEVICE_NAME: "Mac mini",
+          HEYGM_WINDOW_STARTS_RUN: "1",
+          HEYGM_DEVICE_NAME: "Mac mini",
         },
       });
       const { page } = air;
@@ -176,7 +175,7 @@ test("a window follows along beside the command its agent started, and never sto
       await addedByAddress(join(userDataDir, "work"));
       // The window still holds its starter, but this run is not the one it owns: it neither
       // follows along nor offers a join, either of which would stop the run started by hand.
-      expect(await page.evaluate(() => window.infinitary.devices.followAdded())).toEqual({
+      expect(await page.evaluate(() => window.heygm.devices.followAdded())).toEqual({
         followed: false,
         follows: false,
         joins: false,
@@ -194,13 +193,13 @@ test("a window follows along beside the command its agent started, and never sto
     });
 
     await test.step("reopened beside the command its agent started with a grant waiting, the window follows along and stops that command", async () => {
-      const userDataDir = scratchDir("infinitary-follow-agent-");
-      const homeDir = scratchDir("infinitary-follow-agent-home-");
+      const userDataDir = scratchDir("heygm-follow-agent-");
+      const homeDir = scratchDir("heygm-follow-agent-home-");
       standIn = serviceManagerStandIn(homeDir);
       const env = {
         ...standIn.env,
-        INFINITARY_WINDOW_STARTS_RUN: "1",
-        INFINITARY_DEVICE_NAME: "Mac mini",
+        HEYGM_WINDOW_STARTS_RUN: "1",
+        HEYGM_DEVICE_NAME: "Mac mini",
         ...namedWork(userDataDir),
       };
       air = await launchApp({ userDataDir, homeDir, env });
@@ -224,7 +223,7 @@ test("a window follows along beside the command its agent started, and never sto
       await expect
         .poll(
           async () =>
-            (await pro.page.evaluate(() => window.infinitary.devices.list())).some(
+            (await pro.page.evaluate(() => window.heygm.devices.list())).some(
               (device) => device.id === deviceId && device.inReach,
             ),
           // The work service starts this app's work in a program of its own, which then dials the home.
@@ -238,16 +237,16 @@ test("a window follows along beside the command its agent started, and never sto
     });
 
     await test.step("its agent's job starts the run again as the window lets it go: ending the job ends that run too, and nothing starts another", async () => {
-      const userDataDir = scratchDir("infinitary-follow-managed-");
-      const homeDir = scratchDir("infinitary-follow-managed-home-");
+      const userDataDir = scratchDir("heygm-follow-managed-");
+      const homeDir = scratchDir("heygm-follow-managed-home-");
       standIn = serviceManagerStandIn(homeDir);
       air = await launchApp({
         userDataDir,
         homeDir,
         env: {
           ...standIn.env,
-          INFINITARY_WINDOW_STARTS_RUN: "1",
-          INFINITARY_DEVICE_NAME: "Mac mini",
+          HEYGM_WINDOW_STARTS_RUN: "1",
+          HEYGM_DEVICE_NAME: "Mac mini",
           ...namedWork(userDataDir),
         },
       });
@@ -270,7 +269,7 @@ test("a window follows along beside the command its agent started, and never sto
       await expect
         .poll(
           async () =>
-            (await pro.page.evaluate(() => window.infinitary.devices.list())).some(
+            (await pro.page.evaluate(() => window.heygm.devices.list())).some(
               (device) => device.id === deviceId && device.inReach,
             ),
           // The work service starts this app's work in a program of its own, which then dials the home.
@@ -284,8 +283,8 @@ test("a window follows along beside the command its agent started, and never sto
     });
 
     await test.step("a grant waiting before either starts: the window opens as the home's view at once, and nothing starts its command", async () => {
-      const userDataDir = scratchDir("infinitary-follow-cold-");
-      const homeDir = scratchDir("infinitary-follow-cold-home-");
+      const userDataDir = scratchDir("heygm-follow-cold-");
+      const homeDir = scratchDir("heygm-follow-cold-home-");
       standIn = serviceManagerStandIn(homeDir);
       const deviceId = await addedByAddress(join(userDataDir, "work"));
       air = await launchApp({
@@ -293,8 +292,8 @@ test("a window follows along beside the command its agent started, and never sto
         homeDir,
         env: {
           ...standIn.env,
-          INFINITARY_WINDOW_STARTS_RUN: "1",
-          INFINITARY_DEVICE_NAME: "Mac mini",
+          HEYGM_WINDOW_STARTS_RUN: "1",
+          HEYGM_DEVICE_NAME: "Mac mini",
           ...namedWork(userDataDir),
         },
       });
@@ -306,7 +305,7 @@ test("a window follows along beside the command its agent started, and never sto
       await expect
         .poll(
           async () =>
-            (await pro.page.evaluate(() => window.infinitary.devices.list())).some(
+            (await pro.page.evaluate(() => window.heygm.devices.list())).some(
               (device) => device.id === deviceId && device.inReach,
             ),
           // The work service starts this app's work in a program of its own, which then dials the home.
@@ -320,8 +319,8 @@ test("a window follows along beside the command its agent started, and never sto
     });
 
     await test.step("a grant waiting before either starts, beside a sign-in saved here: the window still opens as the home's view, and nothing starts its command", async () => {
-      const userDataDir = scratchDir("infinitary-follow-kept-");
-      const homeDir = scratchDir("infinitary-follow-kept-home-");
+      const userDataDir = scratchDir("heygm-follow-kept-");
+      const homeDir = scratchDir("heygm-follow-kept-home-");
       standIn = serviceManagerStandIn(homeDir);
       // A GitHub Enterprise sign-in saved here before any database: something was done here.
       seedGitHubSignIn(userDataDir, GITHUB_STUB_KEY, "git.example.com");
@@ -334,8 +333,8 @@ test("a window follows along beside the command its agent started, and never sto
         env: {
           ...enterprise.env,
           ...standIn.env,
-          INFINITARY_WINDOW_STARTS_RUN: "1",
-          INFINITARY_DEVICE_NAME: "Mac mini",
+          HEYGM_WINDOW_STARTS_RUN: "1",
+          HEYGM_DEVICE_NAME: "Mac mini",
         },
       });
       const { page } = air;

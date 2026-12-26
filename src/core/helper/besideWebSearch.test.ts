@@ -142,7 +142,7 @@ function computer(options: {
         log: () => {},
       },
       caller,
-      "infinitary",
+      "heygm",
     );
   return { search, asked, bound, opened, booked, fetched, services };
 }
@@ -163,7 +163,7 @@ describe("a web search runs beside the crewmate, on its computer's own accounts"
     // Once before the search and once before its one row.
     expect(there.asked).toEqual(["choice", "choice"]);
     expect(there.bound).toEqual([
-      { backend: "pi", provider: "openai-codex", accountId: "acct-there", project: "infinitary" },
+      { backend: "pi", provider: "openai-codex", accountId: "acct-there", project: "heygm" },
     ]);
     expect(there.opened.map((spec) => [spec.binding.accountId, spec.model])).toEqual([
       ["acct-there", CODEX_MODEL],
@@ -292,7 +292,7 @@ describe("a placed Claude crewmate's own WebSearch asks the home before each cal
       taskId: "task-4",
       binding: { backend: "claude", accountId: "acct-claude-there" },
       model: HAIKU,
-      project: "infinitary",
+      project: "heygm",
       providerSearch: "ask",
     }).providerSearch;
     return { gate, asked };
@@ -327,7 +327,7 @@ describe("a placed Claude crewmate's own WebSearch asks the home before each cal
       taskId: "task-5",
       binding: { backend: "pi", accountId: "acct-xai" } as SessionBinding,
       model: { provider: "xai", id: "grok-5" },
-      project: "infinitary",
+      project: "heygm",
       providerSearch: "ask",
     });
     expect(placed.providerSearch).toBe(false);

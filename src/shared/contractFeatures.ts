@@ -250,7 +250,7 @@ export const PLACED_SEED_SINCE = "3.1.0";
  * The first contract a computer that runs work keeps its tasks' own
  * browsers on (`browserOrders`, src/shared/workBrowsers.ts; docs/task-browser.md,
  * "On another computer"): its roster says so, its crewmates are given
- * `infinitary-browser-axi`, and it answers the captain's side of each browser. One
+ * `heygm-browser-axi`, and it answers the captain's side of each browser. One
  * that speaks an older one gives its tasks no browser.
  */
 export const TASK_BROWSERS_THERE_SINCE = "4.1.0";
@@ -406,15 +406,15 @@ export function speaksResources(deviceVersion: string): boolean {
 
 /**
  * The first contract a computer that runs work knows the code names of the
- * Infinitary rename on (step 8 of FI3-1780's plan): a task's starting work
- * fetched into `refs/infinitary/sources/`, from a kept ref under
- * `refs/infinitary/kept/` (`inf:working-copy:source-ref`, src/shared/work.ts).
+ * HeyGM rename on (step 8 of FI3-1780's plan): a task's starting work
+ * fetched into `refs/heygm/sources/`, from a kept ref under
+ * `refs/heygm/kept/` (`inf:working-copy:source-ref`, src/shared/work.ts).
  * One that speaks an older one knows only Firstmate 3000's names (`refs/fm3000/`),
  * so the home names those to it. The browser command is not
  * swapped: `fm-browser-axi`, Firstmate 3000's command, stays an alias of
- * `infinitary-browser-axi` (src/core/axi/names.ts).
+ * `heygm-browser-axi` (src/core/axi/names.ts).
  */
-export const INFINITARY_NAMES_SINCE = "8.4.0";
+export const HEYGM_NAMES_SINCE = "8.4.0";
 
 /** A copy order may refresh the executing computer's client-owned session tail first. */
 const SESSION_RECORD_REFRESH_SINCE = "8.15.0";
@@ -423,8 +423,8 @@ export function speaksRecordRefresh(deviceVersion: string): boolean {
   return speaksSince(deviceVersion, SESSION_RECORD_REFRESH_SINCE);
 }
 
-export function speaksInfinitaryNames(deviceVersion: string): boolean {
-  return speaksSince(deviceVersion, INFINITARY_NAMES_SINCE);
+export function speaksHeyGMNames(deviceVersion: string): boolean {
+  return speaksSince(deviceVersion, HEYGM_NAMES_SINCE);
 }
 
 /**

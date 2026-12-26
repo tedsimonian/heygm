@@ -67,7 +67,7 @@ test.afterEach(async () => {
 });
 
 function projectWithOrigin(): string {
-  const root = scratchDir("infinitary-e2e-work-hours-move-");
+  const root = scratchDir("heygm-e2e-work-hours-move-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -107,7 +107,7 @@ function grokModels(port: number): string {
 
 async function homeAndNightBox() {
   process.env.PI_OFFLINE = "1";
-  const userDataDir = scratchDir("infinitary-e2e-work-hours-move-home-");
+  const userDataDir = scratchDir("heygm-e2e-work-hours-move-home-");
   seedGrokKey(userDataDir);
   const quota = join(userDataDir, "quota");
   const generatedAt = new Date().toISOString();
@@ -123,7 +123,7 @@ async function homeAndNightBox() {
     userDataDir,
     withMockProvider: true,
     modelsJson: grokModels,
-    env: { INFINITARY_QUOTA_FIXTURE_DIR: quota },
+    env: { HEYGM_QUOTA_FIXTURE_DIR: quota },
   });
   apps.push(app);
   const { page } = app;
@@ -134,8 +134,8 @@ async function homeAndNightBox() {
     .poll(() => homeReading(app), { timeout: 90_000 })
     .toMatchObject({ status: "fresh", observation: { cpu: replayedCpu("available") } });
   restores.push(replayHelperCpuAvailable());
-  const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
-  const dataDir = scratchDir("infinitary-e2e-work-hours-move-computer-");
+  const invite = await page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
+  const dataDir = scratchDir("heygm-e2e-work-hours-move-computer-");
   const port = app.mockProvider?.port;
   if (!port) throw new Error("The stand-in provider did not start.");
   seedGrokKey(dataDir);
@@ -191,9 +191,7 @@ async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Prom
 const view = (page: Page, id: string): Promise<TaskView | undefined> =>
   page.evaluate(
     (taskId) =>
-      window.infinitary.tasks
-        .board()
-        .then((board) => board.tasks.find((task) => task.id === taskId)),
+      window.heygm.tasks.board().then((board) => board.tasks.find((task) => task.id === taskId)),
     id,
   );
 
@@ -207,7 +205,7 @@ function closedNow(now: Date): WorkHours {
 }
 
 const setHours = (page: Page, target: string, hours: WorkHours | null) =>
-  page.evaluate(([to, saved]) => window.infinitary.devices.setHours(to, saved), [
+  page.evaluate(([to, saved]) => window.heygm.devices.setHours(to, saved), [
     target,
     hours,
   ] as const);
@@ -219,10 +217,10 @@ test("a task moves at its turn's end to the computer whose saved hours allow it 
   await setHours(page, deviceId, closedNow(new Date()));
   const { repo } = await page.evaluate(
     async ([path, automatic]) => {
-      const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-      await window.infinitary.devices.runsOn(result.repo.id, automatic);
+      const result = await window.heygm.repos.setup({ kind: "adopt", path, name: "website" });
+      await window.heygm.devices.runsOn(result.repo.id, automatic);
       // Both computers read this one computer's memory: the smallest size fits either.
-      await window.infinitary.repos.configure(result.repo.id, {
+      await window.heygm.repos.configure(result.repo.id, {
         placementRequirements: { profile: "conversation" },
       });
       return result;
@@ -242,11 +240,11 @@ test("a task moves at its turn's end to the computer whose saved hours allow it 
       },
     },
   ]);
-  const { tasks } = await page.evaluate(() => window.infinitary.tasks.board());
+  const { tasks } = await page.evaluate(() => window.heygm.tasks.board());
   const id = tasks.find((task) => task.title === TITLE)?.id;
   if (!id) throw new Error(`No task "${TITLE}" was started`);
   const texts = async () =>
-    (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id)).events.map(
+    (await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id)).events.map(
       (event) => event.text,
     );
   await expect
@@ -258,7 +256,7 @@ test("a task moves at its turn's end to the computer whose saved hours allow it 
   // closed and pause the task rather than move it.
   await setHours(page, deviceId, null);
   await setHours(page, "this", closedNow(new Date()));
-  const entry = (await page.evaluate(() => window.infinitary.devices.list())).find(
+  const entry = (await page.evaluate(() => window.heygm.devices.list())).find(
     (each) => each.id === deviceId,
   );
   if (!entry) throw new Error("The Night box is not on the list.");

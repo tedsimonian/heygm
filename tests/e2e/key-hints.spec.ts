@@ -122,7 +122,7 @@ async function backToBoard(app: LaunchedApp["app"], page: Page, key: string): Pr
 
 test("the task board's own controls name the keys the Tasks panel's commands have now", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-board-keys-");
+  const userDataDir = scratchDir("heygm-board-keys-");
   const db = openDatabase(userDataDir);
   let key = "";
   try {

@@ -35,7 +35,7 @@ import {
 import { useSettingSave } from "./useSettingSave";
 
 export function RunbooksTab() {
-  const saved = useSettingSave(() => window.infinitary.settings.getRunbooks());
+  const saved = useSettingSave(() => window.heygm.settings.getRunbooks());
   const thisMac = useShellStore((s) => s.thisMac);
   const policy = useManagedPolicy();
   const remote = isView(thisMac);
@@ -80,8 +80,8 @@ export function RunbooksTab() {
     setOpening(id ?? "personal");
     setError(null);
     try {
-      if (id) await window.infinitary.settings.viewRunbook(id);
-      else await window.infinitary.settings.openRunbooksFolder();
+      if (id) await window.heygm.settings.viewRunbook(id);
+      else await window.heygm.settings.openRunbooksFolder();
     } catch {
       setError(m.settingsRunbooksOpenFailed());
     } finally {
@@ -187,7 +187,7 @@ export function RunbooksTab() {
                   disabled={saved.saving}
                   onClick={() =>
                     void saved
-                      .save(() => window.infinitary.settings.removeRunbook(book.id))
+                      .save(() => window.heygm.settings.removeRunbook(book.id))
                       .finally(() => setAsking(null))
                   }
                 >
@@ -258,7 +258,7 @@ export function RunbooksTab() {
                   checked={book.enabled}
                   disabled={saved.saving}
                   onChange={(enabled) =>
-                    void saved.save(() => window.infinitary.settings.setRunbook(book.id, enabled))
+                    void saved.save(() => window.heygm.settings.setRunbook(book.id, enabled))
                   }
                 />
               )}

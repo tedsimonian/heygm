@@ -9,7 +9,7 @@ import { LINUX_HOLD_LOOK_MS } from "./linuxAwakeHold";
 /**
  * INF-14680: on Linux the captain chose "the desktop's own blocker;
  * systemd's idle lock where none exists"; where neither is, the row says
- * Infinitary cannot keep the computer awake. A real child stands in for
+ * HeyGM cannot keep the computer awake. A real child stands in for
  * `systemd-inhibit`, so the pipe, the exit and the stop are the real ones; a
  * real desktop service is asked in `desktopSleepInhibit.linux.integration.test.ts`.
  */
@@ -94,7 +94,7 @@ describe("the Linux hold", () => {
     expect(runs(child)).toBe(true);
     expect(readFileSync(said, "utf8").split("\n")).toEqual([
       "--what=idle",
-      "--who=Infinitary",
+      "--who=HeyGM",
       "--why=Your crew is working on this computer",
       "--mode=block",
       "cat",
@@ -179,7 +179,7 @@ describe("the Linux hold", () => {
   });
 
   it("reads the power stand-in only outside the packaged app", () => {
-    const env = { INFINITARY_STAND_IN_POWER: "battery", PATH: "/nonexistent" };
+    const env = { HEYGM_STAND_IN_POWER: "battery", PATH: "/nonexistent" };
     const run = (packaged: boolean) =>
       electronAwakePort({
         electron,

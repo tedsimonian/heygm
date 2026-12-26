@@ -22,7 +22,7 @@ type Opened = { heard: Set<string>; lost: number; failed: string[] };
 
 /** A tasks' folder shaped as a home's: a task's evidence beside its temporary and move folders. */
 function tasksFolder(): string {
-  const crewmates = join(scratchDir("infinitary-watch-thread-"), "crewmates");
+  const crewmates = join(scratchDir("heygm-watch-thread-"), "crewmates");
   for (const folder of ["evidence", "temp", "move"])
     mkdirSync(join(crewmates, "t1", folder), { recursive: true });
   return crewmates;

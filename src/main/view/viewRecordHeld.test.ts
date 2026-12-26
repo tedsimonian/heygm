@@ -107,7 +107,7 @@ describe("the window's record of the computer it controls, held open by another 
  */
 async function joinedEarlier(at: Awaited<ReturnType<typeof homeAt>>): Promise<JoinedHome> {
   const grant: DeviceGrant = await at.join("view", "MacBook Air");
-  const joined = new JoinedHome(scratchDir("infinitary-view-held-"));
+  const joined = new JoinedHome(scratchDir("heygm-view-held-"));
   joined.join({ ...grant, at: EARLIER_AT }, 1_000);
   return joined;
 }

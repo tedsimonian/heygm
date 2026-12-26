@@ -13,7 +13,7 @@ export function signingOnHome(): {
   env: (base?: NodeJS.ProcessEnv) => NodeJS.ProcessEnv;
   signerCalls: () => string[];
 } {
-  const home = scratchDir("infinitary-signing-on-home-");
+  const home = scratchDir("heygm-signing-on-home-");
   const bin = join(home, "bin");
   mkdirSync(bin);
   const calls = join(home, "signer-calls.log");

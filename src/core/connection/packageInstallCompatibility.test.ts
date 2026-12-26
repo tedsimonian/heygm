@@ -10,7 +10,7 @@ import type { CoreDispatch } from "../dispatcher";
 // strictly, so it is answered the question it knows; a view naming the
 // change reads the line.
 it("leaves the line by hand out of an update's address question for a view without the change", async () => {
-  const line = "curl -fsSL https://example.invalid/infinitary.deb -o /tmp/i.deb";
+  const line = "curl -fsSL https://example.invalid/heygm.deb -o /tmp/i.deb";
   const question = { asks: "package-address" as const, line, lineUbuntu: true as const };
   const at = await home({
     dispatch: (async (channel) => {

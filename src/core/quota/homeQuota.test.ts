@@ -79,7 +79,7 @@ async function heldHome(
     computers?: () => readonly Pick<Computer, "place" | "signIns">[];
   } = {},
 ) {
-  const dir = scratchDir("infinitary-home-quota-");
+  const dir = scratchDir("heygm-home-quota-");
   const claude: AccountBackend = {
     id: "claude",
     authTypes: () => ["oauth"],
@@ -276,7 +276,7 @@ describe("a spent allowance this Mac's own reading does not show yet", () => {
 // means - an account removed before the app restarted included.
 describe("the names a Claude sign-in goes by in the published views", () => {
   it("keeps a removed account's name past a restart, after this computer's accounts and those of a computer that runs work", async () => {
-    const dir = scratchDir("infinitary-home-quota-names-");
+    const dir = scratchDir("heygm-home-quota-names-");
     const emails = new Map<string, string>();
     const claude: AccountBackend = {
       id: "claude",

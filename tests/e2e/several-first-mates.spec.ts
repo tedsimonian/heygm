@@ -129,12 +129,12 @@ test("keeps its own first mate beside another computer's, switches by the top li
   const pro = await launchApp({
     userDataDir: homePro,
     reuseMockProvider: provider,
-    env: { INFINITARY_DEVICE_NAME: "MacBook Pro" },
+    env: { HEYGM_DEVICE_NAME: "MacBook Pro" },
   });
   const mini = await launchApp({
     userDataDir: homeMini,
     reuseMockProvider: provider,
-    env: { INFINITARY_DEVICE_NAME: "Mac mini", INFINITARY_NOTIFICATIONS_STAND_IN: "1" },
+    env: { HEYGM_DEVICE_NAME: "Mac mini", HEYGM_NOTIFICATIONS_STAND_IN: "1" },
   });
   try {
     const { page } = mini;
@@ -143,11 +143,9 @@ test("keeps its own first mate beside another computer's, switches by the top li
     await expect(page.locator("[data-first-mate-switcher]")).toHaveCount(0);
 
     await test.step("joins another first mate and keeps its own running", async () => {
-      const invite = await pro.page.evaluate(() =>
-        window.infinitary.devices.invite({ kind: "mac" }),
-      );
+      const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
       await page.evaluate((link) => {
-        void window.infinitary.devices.join(link);
+        void window.heygm.devices.join(link);
       }, invite.link);
       await expect(page.locator("[data-first-mate-switcher]")).toBeVisible({ timeout: 60_000 });
       await expect(page.locator("[data-remote-control]")).toHaveAttribute(
@@ -158,7 +156,7 @@ test("keeps its own first mate beside another computer's, switches by the top li
       await expect(shownCard(page, "Chart the harbour")).toBeVisible();
       // MacBook Pro lists it as a computer that only controls.
       expect(
-        (await pro.page.evaluate(() => window.infinitary.devices.list())).map(({ name, kind }) => ({
+        (await pro.page.evaluate(() => window.heygm.devices.list())).map(({ name, kind }) => ({
           name,
           kind,
         })),
@@ -216,24 +214,20 @@ test("keeps its own first mate beside another computer's, switches by the top li
       await expect(page.locator("[data-first-mate-switcher]")).toHaveCount(0, { timeout: 30_000 });
       await page.keyboard.press("Escape");
       await expect(shownCard(page, "Paint the boathouse")).toBeVisible({ timeout: 30_000 });
-      await expect
-        .poll(() => pro.page.evaluate(() => window.infinitary.devices.list()))
-        .toEqual([]);
+      await expect.poll(() => pro.page.evaluate(() => window.heygm.devices.list())).toEqual([]);
     });
 
     await test.step("forgets the first mate not shown when it removes this computer", async () => {
-      const invite = await pro.page.evaluate(() =>
-        window.infinitary.devices.invite({ kind: "mac" }),
-      );
+      const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
       await page.evaluate((link) => {
-        void window.infinitary.devices.join(link);
+        void window.heygm.devices.join(link);
       }, invite.link);
       await expect(page.locator("[data-first-mate-switcher]")).toBeVisible({ timeout: 60_000 });
       await pick(mini.app, page, "Mac mini");
       await expect(page.locator("[data-first-mate-own]")).toBeVisible({ timeout: 30_000 });
-      const [device] = await pro.page.evaluate(() => window.infinitary.devices.list());
+      const [device] = await pro.page.evaluate(() => window.heygm.devices.list());
       expect(device?.name).toBe("Mac mini");
-      await pro.page.evaluate((id) => window.infinitary.devices.remove(id), device?.id ?? "");
+      await pro.page.evaluate((id) => window.heygm.devices.remove(id), device?.id ?? "");
       // Mac mini forgets MacBook Pro alone and keeps showing its own first mate.
       await expect(page.locator("[data-first-mate-switcher]")).toHaveCount(0, { timeout: 30_000 });
       await expect(shownCard(page, "Paint the boathouse")).toBeVisible();
@@ -256,7 +250,7 @@ test("beside the first mate its window started, keeps the other first mate, swit
   const pro = await launchApp({
     userDataDir: homePro,
     reuseMockProvider: provider,
-    env: { INFINITARY_DEVICE_NAME: "MacBook Pro" },
+    env: { HEYGM_DEVICE_NAME: "MacBook Pro" },
   });
   try {
     await test.step("a window running its own first mate joins another and keeps both", async () => {
@@ -264,15 +258,13 @@ test("beside the first mate its window started, keeps the other first mate, swit
         userDataDir: homeMini,
         homeDir,
         reuseMockProvider: provider,
-        env: { INFINITARY_DEVICE_NAME: "Mac mini" },
+        env: { HEYGM_DEVICE_NAME: "Mac mini" },
       });
       try {
         await expect(shownCard(first.page, "Paint the boathouse")).toBeVisible({ timeout: 30_000 });
-        const invite = await pro.page.evaluate(() =>
-          window.infinitary.devices.invite({ kind: "mac" }),
-        );
+        const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
         await first.page.evaluate((link) => {
-          void window.infinitary.devices.join(link);
+          void window.heygm.devices.join(link);
         }, invite.link);
         await expect(first.page.locator("[data-first-mate-switcher]")).toBeVisible({
           timeout: 60_000,
@@ -291,14 +283,14 @@ test("beside the first mate its window started, keeps the other first mate, swit
       reuseMockProvider: provider,
       env: {
         ...standIn.env,
-        INFINITARY_WINDOW_STARTS_RUN: "1",
-        INFINITARY_DEVICE_NAME: "Mac mini",
+        HEYGM_WINDOW_STARTS_RUN: "1",
+        HEYGM_DEVICE_NAME: "Mac mini",
       },
     });
     try {
       const { page } = mini;
       await test.step("opens beside the command and reads the other first mate as answering", async () => {
-        expect(await page.evaluate(() => window.infinitary.devices.thisMac())).toMatchObject({
+        expect(await page.evaluate(() => window.heygm.devices.thisMac())).toMatchObject({
           role: "home",
           byCommand: true,
         });
@@ -339,11 +331,9 @@ test("beside the first mate its window started, keeps the other first mate, swit
         await expect(page.locator("[data-first-mate-switcher]")).toHaveCount(0, {
           timeout: 30_000,
         });
-        await expect
-          .poll(() => pro.page.evaluate(() => window.infinitary.devices.list()))
-          .toEqual([]);
+        await expect.poll(() => pro.page.evaluate(() => window.heygm.devices.list())).toEqual([]);
         // The command's first mate kept running throughout.
-        expect(await page.evaluate(() => window.infinitary.devices.thisMac())).toMatchObject({
+        expect(await page.evaluate(() => window.heygm.devices.thisMac())).toMatchObject({
           byCommand: true,
         });
       });

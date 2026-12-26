@@ -3,7 +3,7 @@ title: El primer oficial
 description: Quién es tu primer oficial, qué hace y qué no hace, cómo hablarle y cómo elegir el modelo con el que responde.
 ---
 
-Tu primer oficial es con quien hablas en Infinitary.
+Tu primer oficial es con quien hablas en HeyGM.
 Está dibujado en el centro de la ventana y dirige a tu tripulación.
 
 ## Lo que hace tu primer oficial {#what-your-first-mate-does}
@@ -74,7 +74,7 @@ Presiona o mantén presionada la tecla de dictado para hablar.
 La indicación del cuadro de mensaje la nombra: «escribe, o presiona o mantén ⌥ derecha para hablar».
 En Linux y Windows la tecla es Ctrl derecha.
 Lo que dices se convierte en texto en tu computadora, y puedes editarlo antes de enviarlo.
-Puedes hablar todo lo que necesites: cada dos minutos más o menos, las palabras hasta ese momento entran en el mensaje mientras Infinitary sigue escuchando. A los 20 minutos deja de escuchar, conserva cada palabra y lo indica bajo el cuadro del mensaje; la pulsación con la que querías parar no empieza nada nuevo.
+Puedes hablar todo lo que necesites: cada dos minutos más o menos, las palabras hasta ese momento entran en el mensaje mientras HeyGM sigue escuchando. A los 20 minutos deja de escuchar, conserva cada palabra y lo indica bajo el cuadro del mensaje; la pulsación con la que querías parar no empieza nada nuevo.
 Para cambiar la tecla, o desactivar el dictado, usa **Dictado** en [Configuración → General](/es/settings/#general).
 
 ### Llamar a tu primer oficial {#call-your-first-mate}
@@ -98,7 +98,7 @@ En una llamada desde el ordenador, pide ver las tarjetas en una lista o en una p
 Funciona con todos los modelos de voz en directo salvo GPT-Live, que solo habla.
 
 Primero elige un modelo de voz en vivo en Configuración → **Inteligencia** → **Voz en vivo**.
-Ahí aparecen todos los proveedores con los que Infinitary puede mantener una llamada, hayas iniciado sesión en ellos o no:
+Ahí aparecen todos los proveedores con los que HeyGM puede mantener una llamada, hayas iniciado sesión en ellos o no:
 
 - **Grok**: Grok Voice, con una suscripción de Grok. Una clave de API de Grok no lo incluye.
 - **Google**: los modelos en vivo de Gemini, con una clave de Gemini que agregas ahí. Se guarda aparte de la clave de Gemini para Decisiones.
@@ -136,7 +136,7 @@ Mientras dura la llamada:
 Para colgar, presiona **Colgar** o ⌥⌘C otra vez; Esc nunca termina una llamada.
 Si una llamada se corta o no puede empezar, una línea bajo el cuadro de mensaje dice por qué, con un botón para lo que puedes hacer a continuación.
 Pulsa **Descartar** para quitar la línea.
-Con **Mostrar tarjetas sobre otras apps** activado en Ajustes → Teclado, también puedes llamar desde el cuadro de mensajes bajo las tarjetas, incluso sobre un juego a pantalla completa. Esa llamada termina cuando las tarjetas se van. Una llamada desde la ventana de Infinitary sigue, y una pequeña etiqueta en la parte superior de la pantalla la muestra mientras otra app está delante. Durante una llamada, ⌃⇧M (Ctrl+Mayús+M en Windows) silencia y reactiva el micrófono desde cualquier app.
+Con **Mostrar tarjetas sobre otras apps** activado en Ajustes → Teclado, también puedes llamar desde el cuadro de mensajes bajo las tarjetas, incluso sobre un juego a pantalla completa. Esa llamada termina cuando las tarjetas se van. Una llamada desde la ventana de HeyGM sigue, y una pequeña etiqueta en la parte superior de la pantalla la muestra mientras otra app está delante. Durante una llamada, ⌃⇧M (Ctrl+Mayús+M en Windows) silencia y reactiva el micrófono desde cualquier app.
 Las apps de iPhone, iPad y Android llaman a tu primer oficial de la misma forma, a través de tu computadora ([iPhone y iPad](/es/iphone-and-ipad/#talk-to-your-first-mate)).
 Qué envía una llamada, y a quién, está en [Lo que sale de tu computadora](/es/what-leaves-your-computer/#calls-with-your-first-mate).
 
@@ -173,7 +173,7 @@ Abrirla y leerla no le dice nada a tu primer oficial.
 
 Tu primer oficial responde a través de una de tus suscripciones.
 Para elegir qué modelo, abre Configuración → Inteligencia y usa **Modelo del primer oficial**.
-**Automático (según las suscripciones)** deja que Infinitary elija entre lo que ofrecen tus suscripciones.
+**Automático (según las suscripciones)** deja que HeyGM elija entre lo que ofrecen tus suscripciones.
 Un cambio se aplica la próxima vez que tu primer oficial esté inactivo.
 Pasar entre dos modelos de tu suscripción de Claude, o entre dos de tus otras suscripciones como Codex y GitHub Copilot, conserva su conversación.
 Pasar entre tu suscripción de Claude y otra comienza una nueva conversación allí: tu primer oficial recibe un breve resumen de sus últimos turnos, y Actividad dice que comienza una nueva conversación.
@@ -191,7 +191,7 @@ Tu primer oficial vive en una computadora.
 Tu teléfono y tus otras computadoras lo alcanzan ahí.
 Configúralo en una computadora que permanezca encendida tanto como sea posible.
 
-Cuando esa computadora está en reposo o Infinitary está cerrado en ella, tu primer oficial no puede responder.
-Para abrir Infinitary cuando inicias sesión, activa **Abrir al iniciar sesión** en Configuración → General.
+Cuando esa computadora está en reposo o HeyGM está cerrado en ella, tu primer oficial no puede responder.
+Para abrir HeyGM cuando inicias sesión, activa **Abrir al iniciar sesión** en Configuración → General.
 
 Para alcanzar a tu primer oficial desde otro lugar, consulta [Tus otras computadoras](/es/your-other-computers/) y [iPhone y iPad](/es/iphone-and-ipad/).

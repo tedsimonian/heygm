@@ -51,12 +51,12 @@ function swapForLink(path: string, target: string): () => void {
 }
 
 function computer() {
-  const home = scratchDir("infinitary-file-reach-home-");
-  const userData = join(home, "Library", "Application Support", "infinitary");
+  const home = scratchDir("heygm-file-reach-home-");
+  const userData = join(home, "Library", "Application Support", "heygm");
   mkdirSync(join(userData, "accounts", "a1"), { recursive: true });
   writeFileSync(join(userData, "accounts", "a1", "auth.json"), "{}");
   mkdirSync(join(home, "Documents"), { recursive: true });
-  const stagingDir = join(scratchDir("infinitary-file-reach-staging-"), "set-aside");
+  const stagingDir = join(scratchDir("heygm-file-reach-staging-"), "set-aside");
   const reach = new FileReach({
     home,
     protectedPlaces: protectedPlaces({ userData, home }),
@@ -100,7 +100,7 @@ describe("one computer's files", () => {
       { name: "notes.txt", kind: "file", size: 5 },
     ]);
     const app = await reach.list(dirname(userData));
-    expect(app.entries).toEqual([{ name: "infinitary", kind: "protected" }]);
+    expect(app.entries).toEqual([{ name: "heygm", kind: "protected" }]);
   });
 
   it("sets a file aside whole, reads it in pieces that match its sha256, and lets it go", async () => {
@@ -134,7 +134,7 @@ describe("one computer's files", () => {
       expect(existsSync(`${file}-wal`)).toBe(true);
       const snapshot = await reach.answer("inf:files:snapshot", [{ path: file }]);
       expect(snapshot.database).toBe(true);
-      const copy = join(scratchDir("infinitary-file-reach-copy-"), "record.db");
+      const copy = join(scratchDir("heygm-file-reach-copy-"), "record.db");
       writeFileSync(copy, await readWhole(reach, snapshot.id, snapshot.size));
       expect(sha256(readFileSync(copy))).toBe(snapshot.sha256);
       const reader = new Database(copy, { readonly: true });

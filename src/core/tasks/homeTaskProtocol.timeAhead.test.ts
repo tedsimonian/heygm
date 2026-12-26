@@ -25,7 +25,7 @@ const line = (seconds: number, role: "user" | "assistant", text: string) =>
   })}\n`;
 
 function home() {
-  const root = scratchDir("infinitary-time-ahead-");
+  const root = scratchDir("heygm-time-ahead-");
   const paths = appPathsFor(root);
   const db = openInMemoryDatabase();
   const tasks = new TaskService({ db, now: () => T0 + 600_000 });

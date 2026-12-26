@@ -63,7 +63,7 @@ async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Prom
 
 test("a new task is tagged in the background, and Check existing tasks tags older ones by keys", async () => {
   test.setTimeout(240_000);
-  const userDataDir = scratchDir("infinitary-task-tag-check-");
+  const userDataDir = scratchDir("heygm-task-tag-check-");
   const { repoDir } = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   seedProject(db, { id: "repo-harbour", path: repoDir, name: "harbour", key: "HAR", runsOn: null });
@@ -95,13 +95,13 @@ test("a new task is tagged in the background, and Check existing tasks tags olde
     launched = await launchApp({
       withMockProvider: true,
       userDataDir,
-      env: { INFINITARY_JEV_URL: stand.url },
+      env: { HEYGM_JEV_URL: stand.url },
     });
     const run = launched;
     const { app, page } = run;
     await answerDecisionsWithJev(page);
     const tagsOf = async (id: string) =>
-      ((await page.evaluate((task) => window.infinitary.tasks.detail(task), id)).tags ?? []).map(
+      ((await page.evaluate((task) => window.heygm.tasks.detail(task), id)).tags ?? []).map(
         (tag) => `${tag.name}:${tag.by}`,
       );
 

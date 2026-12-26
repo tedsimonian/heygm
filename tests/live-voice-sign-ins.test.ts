@@ -70,7 +70,7 @@ let voiceUrl: string;
 let novaUrl: string;
 
 beforeEach(async () => {
-  const aws = scratchDir("infinitary-replay-nova-");
+  const aws = scratchDir("heygm-replay-nova-");
   writeFileSync(
     join(aws, "credentials"),
     `[fixture]\naws_access_key_id=${KEY_ID}\naws_secret_access_key=disposable\n`,
@@ -214,7 +214,7 @@ describe("the replay's sign-ins", () => {
   );
 
   it("opens the app's own account store read-only", () => {
-    const opened = accountStore(scratchDir("infinitary-replay-profile-"));
+    const opened = accountStore(scratchDir("heygm-replay-profile-"));
     expect(signInChoices(opened)).toEqual([]);
     expect(() => (opened as unknown as { remove: unknown }).remove).toThrow(
       /cannot change account metadata/,

@@ -41,7 +41,7 @@ const SHOWN: Record<PracticeLineState, object> = {
 const STATES = Object.keys(SHOWN) as PracticeLineState[];
 
 const open = (head: string, stale: boolean): NonNullable<BatchRecord["open"]> => ({
-  branch: "infinitary-batch/31",
+  branch: "heygm-batch/31",
   base: "0".repeat(40),
   head,
   since: 1_000,

@@ -1,11 +1,11 @@
-# Infinitary on Android
+# HeyGM on Android
 
 The Android app is the second phone app beside the iPhone and iPad app (`docs/ios.md`), built from INF-10335's approved plan.
 Like the iPhone app, it is a view of a computer, not a separate first mate or a place that runs work: it reads a computer through the published connection contract (`docs/contract.md`, `docs/connection.md`).
 Its code lives in `android/`, which Phase 0 adds, and it reaches parity with the iPhone app in four phases, each ending at a gate the crew checks before the next phase starts.
 Each iPhone check has an Android counterpart in `ANDROID_PARTS`.
 
-Each piece of this work is either an app change, which every Infinitary user meets, or a repo rule, which changes only how this project is built, checked and released.
+Each piece of this work is either an app change, which every HeyGM user meets, or a repo rule, which changes only how this project is built, checked and released.
 The Android app, the desktop's knowledge of an Android phone and the phone generators' Android outputs are app changes.
 The written rules, the Android lane in CI and the Play release workflow are repo rules.
 
@@ -24,7 +24,7 @@ Each feature the captain approved for the iPhone beyond the desktop has an Andro
 
 | iPhone | Android |
 | --- | --- |
-| The Home Screen widget (`docs/ios.md`, "The Home Screen widget") | A home screen widget in Jetpack Glance that shows the same record: waiting and working totals, up to four waiting cards and up to three working tasks, with the same `infinitary://open/...` links. |
+| The Home Screen widget (`docs/ios.md`, "The Home Screen widget") | A home screen widget in Jetpack Glance that shows the same record: waiting and working totals, up to four waiting cards and up to three working tasks, with the same `heygm://open/...` links. |
 | Shortcuts: Message your first mate, Check what's waiting and Open a waiting card (`docs/ios.md`, "Shortcuts") | The same three actions as app shortcuts, with the same send limits and the same answers when the computer is out of reach. |
 | The sample (`docs/ios.md`, "The sample") | The same sample cards and tasks on the first screen, before the phone joins a computer. |
 | Swipe to decide (`docs/ios.md`, "Cards on the phone") | The same switch under Settings, Appearance, deck, throws, menu and 4-second hold, under the same safety rules ("Swipe to decide"). |
@@ -34,7 +34,7 @@ Each feature the captain approved for the iPhone beyond the desktop has an Andro
 | Phase | What it builds | Where people get it | Gate |
 | --- | --- | --- | --- |
 | 0 · Foundations | The desktop recognises an Android phone; the phone generators write the Android app's files; the Android lane in CI; these rules; an answer on issue #201 | Nowhere yet | A bare app builds, runs its logic tests and takes its pictures in CI |
-| 1 · MVP | Joining by camera code, pasted link, `infinitary://join` and nearby computers; Home cards with answers, replies, threads and drafts; Tasks, Activity, Stop, Steer and Continue, and the project filter; the message box with photos; the crew scene; 11 languages, themes, color themes and text size; Settings basics; compact and wide layouts and a hardware keyboard; the sample | Google Play's internal track, then a closed test | Every Phase 1 journey passes, the emulator tiers' five shapes run their parts and the crew scene within their frame budgets ("The emulator tiers"), Play's pre-launch report shows no crash or ANR, and an install from the internal track joins a computer |
+| 1 · MVP | Joining by camera code, pasted link, `heygm://join` and nearby computers; Home cards with answers, replies, threads and drafts; Tasks, Activity, Stop, Steer and Continue, and the project filter; the message box with photos; the crew scene; 11 languages, themes, color themes and text size; Settings basics; compact and wide layouts and a hardware keyboard; the sample | Google Play's internal track, then a closed test | Every Phase 1 journey passes, the emulator tiers' five shapes run their parts and the crew scene within their frame budgets ("The emulator tiers"), Play's pre-launch report shows no crash or ANR, and an install from the internal track joins a computer |
 | 2 · Away from the computer | Card alerts through Firebase Cloud Messaging, sealed end to end; several computers; joining by address over SSH; Tailscale inside the app; panels, files on cards, take over and secrets approvals; Google in Settings; updating the computer | The closed test | Alerts arrive on an emulator held idle in Doze, and the relay sees only sealed bytes |
 | 3 · Parity | The widget and app shortcuts; every Settings page; tablets, foldables and stylus; the Play listing in 12 languages | Google Play production, on the captain's ask | Every Android part passes on its assigned shapes at one version, the parity ledger is empty, and the phrase check passes |
 
@@ -47,7 +47,7 @@ Android 10 is the lowest version the app supports.
 The app is native Kotlin with Jetpack Compose screens and Material 3 components (the captain's toolkit answer on INF-10335).
 
 - **The kit.**
-  The iPhone's `InfinitaryKit` is ported to plain Kotlin: the session (hello, replay and catch-up, frame parts, pings, silence watch, dial rounds and reach states), pinned TLS 1.3 with a client certificate, the push seal and the task rules.
+  The iPhone's `HeyGMKit` is ported to plain Kotlin: the session (hello, replay and catch-up, frame parts, pings, silence watch, dial rounds and reach states), pinned TLS 1.3 with a client certificate, the push seal and the task rules.
   The phone's private key stays in Android Keystore, in StrongBox where the phone has it.
   The kit's tests replay the same fixtures the iPhone kit reads, so both phones read the computer alike.
 - **Generated parts.**
@@ -66,8 +66,8 @@ The app is native Kotlin with Jetpack Compose screens and Material 3 components 
 
 ### Joining
 
-A phone joins a computer five ways, each ending in the same join link: scanning the code under A phone in the computer's Devices with the camera (CameraX frames read by ZXing), pasting that link, opening an `infinitary://join` link, picking a computer that announces `_infinitary._tcp` on the network (Android's network service discovery), which then asks for its link, or joining by its address (below).
-The scanner and the pasted link read the text with the kit's `JoinText` before `JoinLink`, as the iPhone does (`docs/ios.md`, "Joining and trust"): only an `infinitary:` code leaves the scanner, Infinitary's own download code swaps the line under the guide for words naming it and the code under Join, any other code for words saying it joins no computer, and the camera keeps looking; a pasted download address puts the matching words on the first screen's problem line.
+A phone joins a computer five ways, each ending in the same join link: scanning the code under A phone in the computer's Devices with the camera (CameraX frames read by ZXing), pasting that link, opening an `heygm://join` link, picking a computer that announces `_heygm._tcp` on the network (Android's network service discovery), which then asks for its link, or joining by its address (below).
+The scanner and the pasted link read the text with the kit's `JoinText` before `JoinLink`, as the iPhone does (`docs/ios.md`, "Joining and trust"): only an `heygm:` code leaves the scanner, HeyGM's own download code swaps the line under the guide for words naming it and the code under Join, any other code for words saying it joins no computer, and the camera keeps looking; a pasted download address puts the matching words on the first screen's problem line.
 The join keeps the iPhone's order: a pinned `GET /connection` that must answer 426, then one `POST /pair` that is never retried, so a pairing the computer may already have taken is never sent twice.
 Every request rides TLS 1.3 through OkHttp with the app's own trust manager, which accepts only the computer key pinned in the link, and its own key manager, which presents the phone's certificate.
 The phone's P-256 key is made once in Android Keystore, in StrongBox where the phone has it and its trusted environment otherwise, and the phone names its system `android` when it joins.
@@ -79,7 +79,7 @@ The joined computers are saved in the app's no-backup folder, so a backup or a m
 
 One phone keeps every computer it joined and shows one at a time, as the iPhone does (`docs/ios.md`, "Several computers"), and a computer is named by its pin, so joining one again replaces its record.
 `JoinedStore` keeps the list in one file, `kept.json`, written whole and renamed into place, with the shown computer first and the others in the order they last showed; a phone that joined one computer before reads its `joined.json` as that computer, shown, until the first save replaces it.
-Your computer, from Settings, Ctrl+I or the reach line while out of reach, lists the computer shown with Leave, or Forget while it is out of reach, the other kept computers, and **Add another computer**, which opens the first screen's ways in (scan, paste, join by its address and nearby) with Cancel back to the computer shown; an `infinitary://join` link opened while a computer shows opens the same screen.
+Your computer, from Settings, Ctrl+I or the reach line while out of reach, lists the computer shown with Leave, or Forget while it is out of reach, the other kept computers, and **Add another computer**, which opens the first screen's ways in (scan, paste, join by its address and nearby) with Cancel back to the computer shown; an `heygm://join` link opened while a computer shows opens the same screen.
 A press, or Enter on the focused row, closes the sheet and shows that computer: the phone never switches by itself.
 Each time Your computer opens, the app comes to the front or the network changes, the phone sends each other kept computer the pinned `GET /connection` a join sends first, which opens no session, and marks the ones that answer 426 as Answers now and the rest as Not answering from here.
 Each kept computer keeps its own session while the app runs, so its cards and card drafts wait for it while another shows, and its own tab, open record and message draft, kept by its pin; only the shown computer's connection stays open.
@@ -95,9 +95,9 @@ The `homes` part (`HomesJourney`) joins the test home and a second real home (`t
 **Join by its address** on the first screen signs in to a computer over SSH, as the iPhone's does (`docs/ios.md`), for a computer the phone cannot scan or reach by its announcement.
 The sheet takes an account and computer, such as `you@desktop`, and an optional port, 22 unless said; under them it lists the computers on this network announcing `_ssh._tcp` (Android's network service discovery, at most 32), each filling the whole address once the account is typed, and only on the person's yes it tries each other address of the phone's own private IPv4 network on its Wi-Fi or Ethernet, never cellular or a VPN (at most the 254 around it) on port 22 for an `SSH-` banner, 24 at a time.
 The phone signs in through JSch (`com.github.mwiede:jsch`), a pure Java SSH client, with Bouncy Castle for its X25519 and Ed25519, which Android's Java does not name.
-Its own SSH key is a second P-256 key in Android Keystore (`PhoneSshKeys`), in StrongBox where the phone has it, that signs there and never leaves it; JSch asks it for each signature, and its public line, `ecdsa-sha2-nistp256 … infinitary-phone`, is what the computer's `authorized_keys` holds.
+Its own SSH key is a second P-256 key in Android Keystore (`PhoneSshKeys`), in StrongBox where the phone has it, that signs there and never leaves it; JSch asks it for each signature, and its public line, `ecdsa-sha2-nistp256 … heygm-phone`, is what the computer's `authorized_keys` holds.
 A computer's key is trusted on first use: the first sign-in stops before anything is sent and shows its `SHA256:` fingerprint, and only the person's Trust keeps it, by address and port, in `TrustedHomes.json` in the no-backup folder; a kept key is never replaced, and any other key there stops the sign-in.
-Signed in, the phone runs only the generated `PhoneSSHCommand` (`src/shared/phoneLink.ts`), which asks the open Infinitary there for a one-use phone link, and joins with that link, the typed address first at the link's port; the link is never shown.
+Signed in, the phone runs only the generated `PhoneSSHCommand` (`src/shared/phoneLink.ts`), which asks the open HeyGM there for a one-use phone link, and joins with that link, the typed address first at the link's port; the link is never shown.
 When the computer does not let the key in and takes a password, the person types it once: the phone signs in with it only to run the generated command that appends its key line to `authorized_keys`, keeps none of it, and signs in with the key again; Copy this phone's key puts the same line on the clipboard instead.
 Only the attempt on the sheet acts on its sign-in's answer, so Cancel or a new attempt makes an earlier answer change nothing.
 The app targets Android 16 (API 36), where `INTERNET` covers the local network; targeting Android 17 (API 37) needs `ACCESS_LOCAL_NETWORK` declared and asked for at run time before the list, the sweep or a sign-in to a local address works, and its refusal then gets words of its own, as the iPhone's Local Network refusal has.
@@ -106,15 +106,15 @@ The `address` part (`AddressJourney`) signs in to the test home's own OpenSSH se
 ### Tailscale in this app
 
 The computer's page in Settings ends with **Tailscale in this app**, off by default, as the iPhone's does (`docs/ios.md`, "Tailscale in this app"; `TailscaleSection`, `PhoneTailscaleController` in the kit).
-Turning it on joins the person's Tailscale network from inside Infinitary with an embedded Tailscale device (`android/tailscale`, `tsnet` in user space, BSD-3-Clause, with Tailscale's log upload compiled out), so a phone needs neither the Tailscale app nor Android's one VPN slot.
-Sign-in opens Tailscale's own page in a Custom Tab, never a typed key, and names the device `infinitary-` plus the phone's name; its state lives in the app's no-backup folder, `InfinitaryTailscale`, so a backup or a new phone never carries the device along.
+Turning it on joins the person's Tailscale network from inside HeyGM with an embedded Tailscale device (`android/tailscale`, `tsnet` in user space, BSD-3-Clause, with Tailscale's log upload compiled out), so a phone needs neither the Tailscale app nor Android's one VPN slot.
+Sign-in opens Tailscale's own page in a Custom Tab, never a typed key, and names the device `heygm-` plus the phone's name; its state lives in the app's no-backup folder, `HeyGMTailscale`, so a backup or a new phone never carries the device along.
 A person without an account sees that a free Tailscale account is needed with a link to `https://login.tailscale.com/start`, and an expired key shows **Sign in again**.
 Tailscale's coordination server still learns device names, addresses, and when devices are online.
 The device runs while the app is in front and stops 30 seconds after it leaves, unless a sign-in page is open over it.
 The dropped-messages job ("Card alerts") also dials through it while it reads the kept computers with the app closed, and stops it when the reads end.
 On an ABI the library is not built for (32-bit x86), the section says Tailscale is not available on this phone.
 
-The app looks for computers on this network (`_infinitary._tcp`) while it is in front, as the iPhone does: the joining screen lists them, and a joined phone tries their addresses beside its saved ones, with the same pinned key, so a computer whose address changed is found without a new link.
+The app looks for computers on this network (`_heygm._tcp`) while it is in front, as the iPhone does: the joining screen lists them, and a joined phone tries their addresses beside its saved ones, with the same pinned key, so a computer whose address changed is found without a new link.
 Your computer names the address the connection in use was dialed at (`PhoneSession.reachedAddress`).
 Coming back to the app, a kept connection must answer a ping sent after the return within the next ping's interval plus `REOPEN_ANSWER_MS`: anything already on its way only starts that wait again.
 One that stays quiet is doubted, never cut at once: the phone dials a replacement and cuts the kept connection only once the replacement opened, unless the kept one is heard first.
@@ -133,7 +133,7 @@ On that direct link the journey holds the device's turn (`tailscaleTurn` of `Pho
 
 ### The sample
 
-The first screen says the app works with Infinitary on a computer, links the downloads page, and offers **Look around a sample**, which opens a made-up computer, as on the iPhone (`docs/ios.md`, "The sample").
+The first screen says the app works with HeyGM on a computer, links the downloads page, and offers **Look around a sample**, which opens a made-up computer, as on the iPhone (`docs/ios.md`, "The sample").
 `PhoneSampleHome` in the kit answers the same connection a joined computer answers, in this process, through a `PhoneSocket` that stands in for the pinned WebSocket; the app's own views draw its cards, tasks and Activity.
 Its words are the catalog's `phoneSample*` messages in the phone's language, its data is the iPhone's three cards and four tasks, and it dials nothing and keeps nothing: no key in Android Keystore, no saved computer, no notification ask and nothing in the home screen widget, which keeps saying no computer is joined.
 Answering a card takes it off the stack and moves its task to Done; a reply under a card joins its thread; a message to the first mate gets one fixed reply saying it stayed on the phone; a started task's Crewmate tab reads an empty session; any other ask is refused with a line saying the sample cannot do it.
@@ -550,7 +550,7 @@ Each of the computer's Google accounts is its own row, with the iPhone's Add ano
 
 #### Updating the computer
 
-The computer's page in Settings shows Infinitary on the computer, with where its update stands, Update as the main button, Check for updates beside it where the computer answers one, and Update later; the line under the message box shows the same words while the versions differ, an update moves or the last one failed, as on the iPhone (`docs/ios.md`, "Updating the computer"; `PhoneHomeUpdate`, `HomeUpdateControls.kt`).
+The computer's page in Settings shows HeyGM on the computer, with where its update stands, Update as the main button, Check for updates beside it where the computer answers one, and Update later; the line under the message box shows the same words while the versions differ, an update moves or the last one failed, as on the iPhone (`docs/ios.md`, "Updating the computer"; `PhoneHomeUpdate`, `HomeUpdateControls.kt`).
 Update checks first where the computer answers a check, then asks in a dialog whose open lines carry only counts, the computers that follow and that it cannot be undone, with the names closed under What stops in a box at most 200dp tall; a phone that only reads still sends Update, Update later and Check for updates.
 While the computer saves work, the line counts the running tasks it waits for, and the row keeps their names closed under Running tasks in the same box (`HomeUpdateNames`).
 
@@ -561,7 +561,7 @@ The app carries `firebase-messaging` alone, with no Analytics: its public Fireba
 The config's API key is restricted to the app's package with the committed debug keystore's certificate (`android/app/debug.keystore`) and each certificate Play App Signing lists ("The one-time Play setup", step 7), and to the Firebase Installations and FCM registration APIs; a build signed under any other certificate gets no FCM token.
 
 - **The ask.**
-  The first welcome from a computer that takes alerts shows three sentences: that computer sends this phone a notification for each new card and reply, they are end-to-end encrypted so only this phone can read them, and Infinitary Labs and Google can tell one arrived but never what it says; Turn on then asks Android's own question on Android 13 and later, once.
+  The first welcome from a computer that takes alerts shows three sentences: that computer sends this phone a notification for each new card and reply, they are end-to-end encrypted so only this phone can read them, and HeyGM contributors and Google can tell one arrived but never what it says; Turn on then asks Android's own question on Android 13 and later, once.
   It calls the phone this phone, never its Settings name, which a translation cannot fit into its grammar (`CardAlertAskTest`).
   Not now stays until Settings' Turn on.
 - **The registration.**
@@ -584,8 +584,8 @@ The `push` part (`PushJourney`) joins the test home, turns alerts on, reads the 
 
 #### The Phase 2 gate
 
-The gate is the `push-doze` part (`PushDozeJourney`), which proves what the stand-in relay cannot: an alert reaches a phone held idle, through Infinitary's live relay and Firebase.
-The journey joins a test home whose phone sender keeps the relay's own address (the runner sets `INFINITARY_LIVE_PUSH_RELAY`, which leaves out the stand-in relay's address), turns alerts on with no stand-in (`CardAlerts.isolated` off), and waits for the home to keep the phone's registration.
+The gate is the `push-doze` part (`PushDozeJourney`), which proves what the stand-in relay cannot: an alert reaches a phone held idle, through HeyGM's live relay and Firebase.
+The journey joins a test home whose phone sender keeps the relay's own address (the runner sets `HEYGM_LIVE_PUSH_RELAY`, which leaves out the stand-in relay's address), turns alerts on with no stand-in (`CardAlerts.isolated` off), and waits for the home to keep the phone's registration.
 With the app in the background it runs `dumpsys battery unplug` and `dumpsys deviceidle force-idle`, has the computer send a card, and expects an alert holding the card's title within 30 seconds; then it marks the card seen, steps Doze's maintenance windows while it waits, and expects the withdrawal to remove the alert within 70 seconds.
 When the app's own socket to the test home is refused while idle, the shell user posts the card with `scripts/android-doze-post.sh`, which the runner pushes to the emulator.
 A debuggable build writes each message FCM hands `CardAlertService` to `fcm-raw.jsonl` in the no-backup folder (`RawFcm`; a release build writes nothing), and the journey fails unless every message holds only `sealed` or `grant` beside `v` set to `1`, and none holds the card's words.
@@ -595,16 +595,16 @@ The gate passes once three such runs pass with no retries and the Phase 2 journe
 
 ### The home screen widget
 
-Infinitary's home screen widget shows what Home shows, as the iPhone's does (`docs/ios.md`, "The Home Screen widget"): the computer shown and the time its facts were true, how many tasks wait and how many crew work now, up to four waiting cards and up to three working tasks.
-It is drawn with Jetpack Glance 1.2 (`InfinitaryWidget`), in three sizes Android picks by the room the launcher gives it: small, two cells by two, with the count and the first waiting card in Home's order; medium, with two cards beside the count or the first mate beside two working tasks; and large, with three cards, three working tasks and the message box.
+HeyGM's home screen widget shows what Home shows, as the iPhone's does (`docs/ios.md`, "The Home Screen widget"): the computer shown and the time its facts were true, how many tasks wait and how many crew work now, up to four waiting cards and up to three working tasks.
+It is drawn with Jetpack Glance 1.2 (`HeyGMWidget`), in three sizes Android picks by the room the launcher gives it: small, two cells by two, with the count and the first waiting card in Home's order; medium, with two cards beside the count or the first mate beside two working tasks; and large, with three cards, three working tasks and the message box.
 At Android's largest text sizes, 130% and above, each size draws fewer rows so every word it draws stays whole and the time stays: small shows the count without a card, medium one card of one line, and large one card and, while cards wait, one working task, with the computer and the time on a line of their own under the count.
-With no card waiting it shows the first mate at rest with a dot for each working task, and before a join, with only the sample open or after Leave, it says to open Infinitary and join a computer.
+With no card waiting it shows the first mate at rest with a dot for each working task, and before a join, with only the sample open or after Leave, it says to open HeyGM and join a computer.
 It draws in the phone's Theme and the computer's color theme, in light and dark as Android switches them, from the colors the record keeps; a record with none draws in the app's own palette.
 The widget picker shows a preview drawn from the sample's words on Android 15 and later (`setWidgetPreviews`), published once a version; earlier versions show the app's icon there.
 
 The record is the iPhone's `PhoneGlance`, ported to the kit with its version, limits, links and two slots: `app`, which the app writes, and `push`, written from the computer's sealed card pushes and withdrawals (`docs/phone-push.md`, "What the widget is told").
 The widget draws the app's record and takes the push record only when it names the same computer and its facts are newer (`PhoneGlance.shown`).
-`PhoneGlanceStore` keeps each slot as one file in the no-backup folder, `glance-app.sealed` and `glance-push.sealed`, sealed with AES-GCM under a key Android Keystore makes and never lets out (`KeystoreSeal`, alias `infinitary-glance`, as the card alerts' record uses it under its own alias), and writes each whole before it takes its place; a file the key no longer opens reads as none and is deleted.
+`PhoneGlanceStore` keeps each slot as one file in the no-backup folder, `glance-app.sealed` and `glance-push.sealed`, sealed with AES-GCM under a key Android Keystore makes and never lets out (`KeystoreSeal`, alias `heygm-glance`, as the card alerts' record uses it under its own alias), and writes each whole before it takes its place; a file the key no longer opens reads as none and is deleted.
 While a joined computer shows and its board is read, each change of what the record holds writes the app slot and redraws the widget (`PhoneGlanceWriter`); a widget whose Glance session is still open reads the record again on each write, since Glance only recomposes an open session, and going to the background writes it once more; a record equal to the last written asks for no redraw.
 The board changes at every push while the crew works and the record is worked out over every task, so the app works it out and compares it off the main thread (`PhoneHome.watchGlance`).
 Each write is stamped with the last time the computer was heard, never later than the write.
@@ -612,7 +612,7 @@ Leaving or forgetting the computer shown, showing none at launch and the compute
 A card push or withdrawal that carries the computer's facts writes the push slot when its computer is the one shown and its facts are newer (`PhoneGlanceSlots.keepPushed`), and redraws the widget, so it stays current while the app is closed.
 On its own the widget reads the record again every 30 minutes (`updatePeriodMillis`), the shortest Android allows, and never more often.
 
-Each tap sends the app an explicit intent with a link that carries ids only (`PhoneGlanceLink`): `infinitary://open/card/<id>?computer=<pin>` opens that card on Home as an alert's tap does, `infinitary://open/task/<id>?computer=<pin>` shows its computer and opens that task's record in Tasks, `infinitary://open/message` opens Home with the message box ready to type, and `infinitary://open/home` opens Home.
+Each tap sends the app an explicit intent with a link that carries ids only (`PhoneGlanceLink`): `heygm://open/card/<id>?computer=<pin>` opens that card on Home as an alert's tap does, `heygm://open/task/<id>?computer=<pin>` shows its computer and opens that task's record in Tasks, `heygm://open/message` opens Home with the message box ready to type, and `heygm://open/home` opens Home.
 A link that names a computer the phone does not keep opens nothing of its own: a card stays where it was and a task opens Home.
 The small widget is one tap target, its first waiting card or Home; the medium and large sizes link each row.
 The app's activity is exported, so another app can send it such a link too; it opens nothing more than a tap would, since a link carries ids only and opens only on a kept computer.
@@ -637,7 +637,7 @@ Message asks for the words, then sends them once through the message box's own s
 It never queues or retries, and the limit ends only the wait, never a send already made.
 Check tries the computer for up to 8 seconds; once its board is read it writes the widget's record (`PhoneGlanceWriter`) and answers from it, and otherwise it answers from the kept record, saying the computer is out of reach and the time of its facts (`PhoneShortcut.said`).
 Open a waiting card opens the record's first card through the widget's card link, as a widget tap does; with no card waiting it opens Home and says so in a panel over it, as the iPhone answers in a dialog.
-With no computer joined, as with the sample open or after Leave, each says to open Infinitary and join a computer, and opens nothing.
+With no computer joined, as with the sample open or after Leave, each says to open HeyGM and join a computer, and opens nothing.
 None answers a card or changes work beyond the one message, and none runs on a locked phone: Android starts app shortcuts only from an unlocked launcher, and the panel does not show over the lock screen.
 
 Beside the three, the record's waiting cards are offered as dynamic shortcuts in Home's order (`CardShortcuts`), each opening its card through the widget's link; they follow each change of the record's waiting cards, so after Leave none is offered.
@@ -659,7 +659,7 @@ Android 10 cannot tie the screen lock to one signature, so there the key signs o
 A phone with no screen lock keeps no key and says to set one; removing the screen lock makes Android drop the key, and turning approvals on again offers a new one.
 Settings → This phone → Secrets approvals holds, while the computer's Secrets are set up and open, the Approves secret uses switch, the eight-digit code to compare with the computer's card, or that this phone can allow uses; turning it off is the computer's, so the phone says where.
 The enrollment card's Confirm stays the computer's: the phone says to do it there and sends nothing (`PhoneSecrets.onComputer`).
-On a use's card the phone keeps Only this time, Not now and Allow for this task, signs every row its press did not read unticked in `infinitary-secrets-decision/2`, and a cancelled prompt leaves the use waiting with a line saying nothing was confirmed.
+On a use's card the phone keeps Only this time, Not now and Allow for this task, signs every row its press did not read unticked in `heygm-secrets-decision/2`, and a cancelled prompt leaves the use waiting with a line saying nothing was confirmed.
 An ask to keep a secret draws one masked field per secret on the card's face, and a bring card one tick row per secret, sending only the pass and the ticked ids; a bring that hands kept keys to its program is signed as an Only this time is (`PhoneSecretAsk.kt`, `PhoneSecretBring.kt`).
 The phone lists `secrets-ask` and `secrets-bring` in its hello, so the computer keeps Save and Bring into Secrets on its cards.
 The `cards-secret` part (`CardsSecretJourney`) keeps a secret from a stale and then a fresh ask,
@@ -822,7 +822,7 @@ A sheet that opens half way goes whole once the software keyboard comes up for a
 Back on a sheet goes to the sheet's own back, such as a page's Back to Settings, before it slides the sheet away: Material's sheet would close itself on Android 13 and later ahead of the software keyboard and the page, so `PhoneSheet` turns that off and hides the sheet itself.
 From the sheet itself a hardware keyboard's up or down arrow enters the sheet at its first stop, and a focused control that leaves, as a page's rows do when another page opens, hands the focus back to the sheet.
 A scroll by TalkBack or another accessibility service moves only Settings' page, never the sheet: Material hands a scroll past the top on to the sheet, which would drag it down, even off the screen.
-The app keeps Infinitary's own tokens, fonts and color themes and does not use Dynamic Color; the design skill's `components/devices/PhoneView.prompt.md` gains an Android section before the first screen is built.
+The app keeps HeyGM's own tokens, fonts and color themes and does not use Dynamic Color; the design skill's `components/devices/PhoneView.prompt.md` gains an Android section before the first screen is built.
 
 ## Quality without a phone of our own
 
@@ -886,7 +886,7 @@ Those rest on the pen agreement tests, the scene levels' own JVM tests and Play'
 
 ### Phase 1's emulator tier gate
 
-The gate in "Phases" is met by a request that ran every shape: [android run 49552709902](https://github.com/infinitary-labs/infinitary-apps/actions/runs/49552709902), whose 16 emulator jobs all passed.
+The gate in "Phases" is met by a request that ran every shape: [android run 49552709902](https://github.com/tedsimonian/heygm/actions/runs/49552709902), whose 16 emulator jobs all passed.
 
 ## CI and releases
 
@@ -898,7 +898,7 @@ How a task requests it and how its journeys are chosen is `docs/testing.md`'s, "
 
 ## Releases on Google Play
 
-`.github/workflows/android-release.yml` is dispatched from merged `main` with a numeric Android `version`, such as `0.1.0`; a dispatch from a branch is refused before anything is built.
+`.github/upstream-workflows/android-release.yml` is dispatched from merged `main` with a numeric Android `version`, such as `0.1.0`; a dispatch from a branch is refused before anything is built.
 Every job runs on GitHub's free `ubuntu-24.04` runners and checks out the commit the dispatch recorded; none takes a Mac.
 The version code is the workflow's run number, so every upload has a new one, and Play refuses a version code it already holds.
 A rerun of an upload is refused, as `ios-release.yml` refuses one, by the bundle job itself before it lays out the upload key and by the upload job before it reads Play's credentials, since rerunning failed jobs keeps the first attempt's request checks.
@@ -925,7 +925,7 @@ An upload runs six jobs in order, each only after the one before passed:
    The build's source commit is tagged `android-v<version>`, apart from the desktop's `v<version>` and the iPhone's `phone-v<version>`, as "The phone's tag" in `docs/ios.md` says; it is the only job whose token may write.
 
 Play App Signing holds the key the installed app is signed with, so the upload key only proves that an upload came from this project, and Google can replace a lost one.
-The upload key and the service account's key are kept in Infinitary's Secrets and copied to the `android-release` environment, which only `main` may use; only the bundle, upload, internal track and move jobs and the desktop release's Play job, which lists the production track's releases for a stable, name it, and the bundle and upload jobs read `main`'s Gradle cache without writing one.
+The upload key and the service account's key are kept in HeyGM's Secrets and copied to the `android-release` environment, which only `main` may use; only the bundle, upload, internal track and move jobs and the desktop release's Play job, which lists the production track's releases for a stable, name it, and the bundle and upload jobs read `main`'s Gradle cache without writing one.
 
 A move sends a build the internal track already holds to the closed test (Play's `alpha` track) or to production: dispatch with `move` and `build`, the upload run's number.
 Each move asks the captain first, as TestFlight's external groups and the App Store do.
@@ -942,10 +942,10 @@ A stable reads the builds Play has published on the production track itself, so 
 The crew does the setup after merge; the captain gives only the sign-ins and the consents each step names.
 
 1. The captain signs in to Play Console and Google Cloud in the task's browser.
-2. In Play Console, the crew creates the app **Infinitary** with the package `com.getinfinitary.app`, and accepts Play App Signing on the captain's yes.
-3. The crew makes the upload key, a PKCS #12 keystore whose one key has the alias `upload` and the same password as the store, inside an `infinitary-secrets-axi bring` run, which keeps the keystore and its password in Infinitary's Secrets without any agent seeing them.
+2. In Play Console, the crew creates the app **HeyGM** with the package `com.heygm.app`, and accepts Play App Signing on the captain's yes.
+3. The crew makes the upload key, a PKCS #12 keystore whose one key has the alias `upload` and the same password as the store, inside an `heygm-secrets-axi bring` run, which keeps the keystore and its password in HeyGM's Secrets without any agent seeing them.
 4. In Google Cloud, the crew makes a service account and keeps its JSON key in Secrets the same way, then invites it in Play Console's Users and permissions for this app only, allowed to release to testing tracks and production and to manage the store presence, since a move publishes the listing.
-5. On the repository, the crew creates the `android-release` environment through GitHub's API, allows deployments only from `main`, and sets `ANDROID_UPLOAD_KEYSTORE` (the keystore in base64), `ANDROID_UPLOAD_KEY_PASSWORD` and `PLAY_SERVICE_ACCOUNT_JSON` from Secrets with `infinitary-secrets-axi inject`.
+5. On the repository, the crew creates the `android-release` environment through GitHub's API, allows deployments only from `main`, and sets `ANDROID_UPLOAD_KEYSTORE` (the keystore in base64), `ANDROID_UPLOAD_KEY_PASSWORD` and `PLAY_SERVICE_ACCOUNT_JSON` from Secrets with `heygm-secrets-axi inject`.
 6. Play takes a new app's first bundle only from Play Console: the crew dispatches with `hand_upload`, which builds, checks and keeps the signed bundle without sending it, and uploads that bundle to the internal track in the task's browser.
    Every later upload goes through the workflow.
 7. Once Play App Signing holds the app's signing key, the crew downloads its certificates from Play Console's App signing page and adds each one's SHA-1, beside the debug certificate's, to the Firebase Android API key's Android app restriction in Google Cloud's Credentials page, so builds Play signs get FCM tokens ("Card alerts").
@@ -964,7 +964,7 @@ The crew checks each PNG before requesting the move.
 A move refuses missing or over-limit text, incomplete picture sets and foldable sets without a 1:1 inner, 4:3 inner landscape and 10:16 outer portrait image in every language.
 The Android Publisher API does not have a foldable screenshot type.
 The crew stages the reviewed foldable pictures in Play Console and checks the slots before a production move; the job publishes the supported assets only.
-Once a production move is live in Play, `GOOGLE_PLAY_PAGE` in `src/shared/sitePages.ts` gets the listing's address, so the desktop's Get the app step and `infinitary link --phone` name Google Play beside the App Store.
+Once a production move is live in Play, `GOOGLE_PLAY_PAGE` in `src/shared/sitePages.ts` gets the listing's address, so the desktop's Get the app step and `heygm link --phone` name Google Play beside the App Store.
 
 ## The parity ledger
 

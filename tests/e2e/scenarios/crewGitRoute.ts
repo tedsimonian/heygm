@@ -21,7 +21,7 @@ function readings(out: string, repository: string): string {
     `url=${repository}`,
     "{",
     'echo "== env"; env',
-    'echo "== key"; cat "$INFINITARY_GIT_KEY"',
+    'echo "== key"; cat "$HEYGM_GIT_KEY"',
     'echo "== routed"; git ls-remote --get-url "$url"',
     `echo "== fill"; printf 'url=%s\\n\\n' "$(git ls-remote --get-url "$url")" | git credential fill`,
     `echo "== host fill"; printf 'url=%s\\n\\n' "$url" | git credential fill`,

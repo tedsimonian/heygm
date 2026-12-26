@@ -7,7 +7,7 @@ import { OPERATION_UNDER_WAY } from "./operationUnderWay";
 
 /**
  * The warm worktree pool (scout fm3000-warm-worktree-pool-s1, captain's
- * board answer 2026-09-23: "Hybrid - Infinitary code, treehouse design"). A
+ * board answer 2026-09-23: "Hybrid - HeyGM code, treehouse design"). A
  * closed task's working copy is not deleted: once its work is saved (the
  * kept ref, #270), it is reset clean - every tracked change and every
  * untracked or ignored file gone except `node_modules` - and parked here,
@@ -63,7 +63,7 @@ const KEPT_DIR = "node_modules";
  * `git worktree move`, goes with `git worktree prune`, and no other checkout
  * of the repository lists it.
  */
-const HANDOVER_REF = "refs/worktree/infinitary/handed-over";
+const HANDOVER_REF = "refs/worktree/heygm/handed-over";
 
 type IdleSlot = { dir: string; key: string; parkedAt: number };
 

@@ -111,7 +111,7 @@ A reply under a card shown while your first mate is down waits until it is back,
 - Type in it and press a choice to send your words with that choice.
 
 A reply goes to whoever wrote the card.
-On a card Infinitary puts up itself, a reply goes to the crewmate that asked for it, or otherwise to your first mate.
+On a card HeyGM puts up itself, a reply goes to the crewmate that asked for it, or otherwise to your first mate.
 The first reply opens a thread beside the card, and the author answers there.
 The field and the card's buttons move to the foot of the thread, with **Chat** still last after the main choice.
 When the author changes the card in answer, the card is revised in place, and the thread says so.
@@ -142,7 +142,7 @@ To say which part of a card your words are about, point at it.
 
 You can also select words in the card and press **Annotate** under them.
 **Copy** sits beside it and copies the selected words whole, as ⌘C does (Ctrl+C on Linux and Windows).
-A right-click on selected words in Infinitary's main window opens a menu with **Copy**; in a text field it also has **Cut**, **Paste** and **Select All**.
+A right-click on selected words in HeyGM's main window opens a menu with **Copy**; in a text field it also has **Cut**, **Paste** and **Select All**.
 A web page on a task's Browser tab, an opened picture and the knowledge graph keep their own right-click.
 
 You can also move a cursor through a card's words and select or answer from the keyboard, like Vim's normal and visual modes.
@@ -281,7 +281,7 @@ A file in the change comes from the version on offer, and the row says when a fi
 **Someone else's pull request.**
 A merge card about a pull request someone else opened says whose it is in its top line, such as **@octo-crew's pull request**.
 Everything else reads as it does for your own.
-When its author raised it with Infinitary's Careful review, the Review line shows their record, which the app reads from the pull request's description and cannot confirm; your crew's own review always comes first.
+When its author raised it with HeyGM's Careful review, the Review line shows their record, which the app reads from the pull request's description and cannot confirm; your crew's own review always comes first.
 When their record already covers the version on offer, **Review carefully** asks once more before it starts another review.
 
 **The buttons.**
@@ -341,7 +341,7 @@ When you put a step off until something happens, such as a release, your first m
 **Decline** says you will not do it: the card closes, the step is dropped, and your first mate hears your no with anything you typed.
 
 A step that needs an administrator, such as rebuilding a Mac's system, shows its exact command whole, with **Copy**.
-In Infinitary's window on a computer the step names, **Run in Terminal** opens the command in your own terminal there.
+In HeyGM's window on a computer the step names, **Run in Terminal** opens the command in your own terminal there.
 Your terminal shows the command again and runs it only when you press Return; closing the window runs nothing.
 How it ended comes back to the card's thread with the end of its output, and a step that is done when its command succeeds completes on its own.
 When the step names your first mate’s Mac or Linux computer, you can also choose **Run over SSH** in a window on another computer.

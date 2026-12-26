@@ -85,7 +85,7 @@ export function passwordSshOptions(methods: readonly PasswordMethod[] | null): s
  * and nothing is written.
  */
 const PLACE = [
-  `case "$(uname -s 2>/dev/null)" in ${FAR_SYSTEMS.map((far) => far.uname).join("|")}) ;; *) printf 'infinitary:other-system\\n'; exit 0 ;; esac`,
+  `case "$(uname -s 2>/dev/null)" in ${FAR_SYSTEMS.map((far) => far.uname).join("|")}) ;; *) printf 'heygm:other-system\\n'; exit 0 ;; esac`,
   "umask 077",
   'S="$HOME/.ssh"',
   'F="$S/authorized_keys"',
@@ -97,7 +97,7 @@ const PLACE = [
   '  if [ -s "$F" ] && [ -n "$(tail -c 1 "$F")" ]; then printf \'\\n\' >> "$F" || exit 3; fi',
   '  printf \'%s\\n\' "$1" >> "$F" || exit 3',
   "fi",
-  "printf 'infinitary:placed\\n'",
+  "printf 'heygm:placed\\n'",
 ].join("\n");
 
 /** SSH's own note that it signed in; nothing is typed after it. */
@@ -141,7 +141,7 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
     return { refusal: "host-unknown" };
   }
   const nonce = randomBytes(16).toString("hex");
-  const folder = mkdtempSync(join(tmpdir(), "infinitary-p-"));
+  const folder = mkdtempSync(join(tmpdir(), "heygm-p-"));
   try {
     chmodSync(folder, 0o700);
     const askpass = join(folder, "askpass");
@@ -150,7 +150,7 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
       askpass,
       [
         "#!/bin/sh",
-        `printf 'infinitary:askpass=%s\\n' '${nonce}' >&2`,
+        `printf 'heygm:askpass=%s\\n' '${nonce}' >&2`,
         "IFS= read -r P || exit 1",
         "printf '%s\\n' \"$P\"",
         "",
@@ -200,7 +200,7 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
           if (SIGNED_IN.test(line)) {
             signedIn = true;
             if (!typed) letGo();
-          } else if (line === `infinitary:askpass=${nonce}` && !typed && !signedIn && input) {
+          } else if (line === `heygm:askpass=${nonce}` && !typed && !signedIn && input) {
             typed = true;
             const once = Buffer.concat([password, Buffer.from("\n")]);
             password.fill(0);
@@ -225,8 +225,8 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
       });
       child.once("close", (code) => finish(code));
     });
-    if (/^infinitary:other-system$/m.test(ran.stdout)) return "other-system";
-    if (ran.code === 0 && /^infinitary:placed$/m.test(ran.stdout)) return "placed";
+    if (/^heygm:other-system$/m.test(ran.stdout)) return "other-system";
+    if (ran.code === 0 && /^heygm:placed$/m.test(ran.stdout)) return "placed";
     if (ran.code === SSH_FAILED) {
       if (/Permission denied|Too many authentication failures/.test(ran.stderr))
         return ran.typed ? "wrong" : "off";

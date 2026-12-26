@@ -1,4 +1,4 @@
-import type { PanelBatchRepo, PanelProps } from "@infinitary/contracts";
+import type { PanelBatchRepo, PanelProps } from "@heygm/contracts";
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
@@ -40,7 +40,7 @@ const change = (n: number, key: string, title: string, more: Partial<Line>): Lin
 
 const repo: PanelBatchRepo = {
   repoId: "repo-1",
-  name: "infinitary",
+  name: "heygm",
   projectId: null,
   place: "GitHub",
   gap: 180,

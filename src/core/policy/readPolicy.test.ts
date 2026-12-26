@@ -29,8 +29,8 @@ import {
 // answers, with a source that is there but cannot be read reading unreadable
 // (the captain's answer "unreadable") and one that is not there absent.
 
-const MACHINE = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Infinitary";
-const USER = "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Infinitary";
+const MACHINE = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\HeyGM";
+const USER = "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\HeyGM";
 const MACHINE_POLICIES = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies";
 const USER_POLICIES = "HKEY_CURRENT_USER\\SOFTWARE\\Policies";
 const REGISTRY: PolicyPlaces = {
@@ -255,7 +255,7 @@ describe.each(["disableDiagnostics", "disableUsageConnection"] as const)("the ke
     ["0x0", false],
   ])("reads REG_DWORD %s from the computer's policy key", async (data, value) => {
     const io = registryIo({
-      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "Infinitary"),
+      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "HeyGM"),
       [USER_POLICIES]: policies("HKEY_CURRENT_USER"),
       [MACHINE]: {
         code: 0,
@@ -276,7 +276,7 @@ describe.each(["disableDiagnostics", "disableUsageConnection"] as const)("the ke
 
   it("reads a REG_DWORD of 2 as unreadable at that key", async () => {
     const io = registryIo({
-      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "Infinitary"),
+      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "HeyGM"),
       [USER_POLICIES]: policies("HKEY_CURRENT_USER"),
       [MACHINE]: {
         code: 0,
@@ -301,8 +301,8 @@ describe.each(["disableDiagnostics", "disableUsageConnection"] as const)("the ke
 describe("the Windows policy keys", () => {
   it("reads both keys' REG_DWORD values in the 64-bit view", async () => {
     const io = registryIo({
-      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "Microsoft", "Infinitary"),
-      [USER_POLICIES]: policies("HKEY_CURRENT_USER", "Infinitary"),
+      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "Microsoft", "HeyGM"),
+      [USER_POLICIES]: policies("HKEY_CURRENT_USER", "HeyGM"),
       [MACHINE]: {
         code: 0,
         stdout: [
@@ -383,7 +383,7 @@ describe("the Windows policy keys", () => {
       "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies": policies(
         "HKEY_LOCAL_MACHINE",
         "Microsoft",
-        "Infinitary",
+        "HeyGM",
       ),
       "HKEY_CURRENT_USER\\SOFTWARE\\Policies": policies("HKEY_CURRENT_USER"),
     });
@@ -511,8 +511,8 @@ describe("the Windows policy keys", () => {
 
   it("reads a value that is not a REG_DWORD of 0 or 1 as unreadable", async () => {
     const io = registryIo({
-      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "Infinitary"),
-      [USER_POLICIES]: policies("HKEY_CURRENT_USER", "Infinitary"),
+      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "HeyGM"),
+      [USER_POLICIES]: policies("HKEY_CURRENT_USER", "HeyGM"),
       [MACHINE]: {
         code: 0,
         stdout: ["", MACHINE, "    disableBrowser    REG_SZ    1", ""].join("\r\n"),
@@ -573,7 +573,7 @@ describe("a reg that gives no answer in time", () => {
 
   // A PC whose machine key turns the browser off and whose account has no key.
   const REG_ANSWERS: RegAnswers = {
-    [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "Microsoft", "Infinitary"),
+    [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "Microsoft", "HeyGM"),
     [USER_POLICIES]: policies("HKEY_CURRENT_USER", "Microsoft"),
     [MACHINE]: {
       code: 0,
@@ -686,24 +686,24 @@ describe("where each system reads", () => {
   it("names only places an administrator controls", () => {
     const mac = policyPlacesFor("darwin", {});
     expect(mac.profiles?.folder).toBe("/Library/Managed Preferences");
-    expect(mac.folders).toEqual(["/Library/Application Support/Infinitary"]);
+    expect(mac.folders).toEqual(["/Library/Application Support/HeyGM"]);
     expect(mac.registry).toBeUndefined();
     expect(policyPlacesFor("win32", {})).toEqual({
-      folders: ["C:\\ProgramData\\Infinitary"],
-      registry: { key: "SOFTWARE\\Policies\\Infinitary", hives: ["HKLM", "HKCU"] },
+      folders: ["C:\\ProgramData\\HeyGM"],
+      registry: { key: "SOFTWARE\\Policies\\HeyGM", hives: ["HKLM", "HKCU"] },
     });
     expect(policyPlacesFor("linux", { HOME: "/home/someone" })).toEqual({
-      folders: ["/etc/infinitary"],
+      folders: ["/etc/heygm"],
     });
   });
 
   it("reads Windows' own shared folder whatever the environment names", () => {
     expect(policyPlacesFor("win32", { ProgramData: "C:\\Users\\someone\\own" }).folders).toEqual([
-      "C:\\ProgramData\\Infinitary",
-      "C:\\Users\\someone\\own\\Infinitary",
+      "C:\\ProgramData\\HeyGM",
+      "C:\\Users\\someone\\own\\HeyGM",
     ]);
     expect(policyPlacesFor("win32", { ProgramData: "c:\\programdata" }).folders).toEqual([
-      "C:\\ProgramData\\Infinitary",
+      "C:\\ProgramData\\HeyGM",
     ]);
   });
 
@@ -722,8 +722,8 @@ describe("where each system reads", () => {
 describe("a computer profile and this account's, which macOS merges into the account's file", () => {
   const FOLDER = "/Library/Managed Preferences";
   const ACCOUNT = "admin";
-  const COMPUTER_FILE = join(FOLDER, "com.getinfinitary.infinitary.plist");
-  const ACCOUNT_FILE = join(FOLDER, ACCOUNT, "com.getinfinitary.infinitary.plist");
+  const COMPUTER_FILE = join(FOLDER, "com.heygm.heygm.plist");
+  const ACCOUNT_FILE = join(FOLDER, ACCOUNT, "com.heygm.heygm.plist");
 
   /**
    * The admin guide's sample profile as macOS 26.6.2 left it, in both
@@ -1006,8 +1006,8 @@ describe("a policy list", () => {
   // each item is trimmed and either string type is a list entry.
   it("reads a REG_MULTI_SZ and numbered values under the key's own subkey, in number order", async () => {
     const io = registryIo({
-      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "Infinitary"),
-      [USER_POLICIES]: policies("HKEY_CURRENT_USER", "Infinitary"),
+      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "HeyGM"),
+      [USER_POLICIES]: policies("HKEY_CURRENT_USER", "HeyGM"),
       [MACHINE]: {
         code: 0,
         stdout: [
@@ -1055,7 +1055,7 @@ describe("a policy list", () => {
     ["a numbered value that is not a REG_SZ", ["    1    REG_DWORD    0x1"]],
   ])("reads a list subkey with %s as unreadable", async (_, lines) => {
     const io = registryIo({
-      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "Infinitary"),
+      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "HeyGM"),
       [USER_POLICIES]: policies("HKEY_CURRENT_USER"),
       [MACHINE]: {
         code: 0,
@@ -1067,7 +1067,7 @@ describe("a policy list", () => {
 
   it("reads a list set both as a value and as a subkey as unreadable", async () => {
     const io = registryIo({
-      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "Infinitary"),
+      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "HeyGM"),
       [USER_POLICIES]: policies("HKEY_CURRENT_USER"),
       [MACHINE]: {
         code: 0,
@@ -1209,7 +1209,7 @@ describe("the crew's approval modes and review rules", () => {
 
   it("reads a REG_MULTI_SZ of modes and a subkey of REG_MULTI_SZ rule lists through reg", async () => {
     const io = registryIo({
-      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "Infinitary"),
+      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "HeyGM"),
       [USER_POLICIES]: policies("HKEY_CURRENT_USER"),
       [MACHINE]: { code: 0, stdout: MACHINE_READ },
     });
@@ -1244,7 +1244,7 @@ describe("the crew's approval modes and review rules", () => {
 
   it("reads a rules subkey that mixes a REG_MULTI_SZ with a REG_SZ as unreadable", async () => {
     const io = registryIo({
-      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "Infinitary"),
+      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "HeyGM"),
       [USER_POLICIES]: policies("HKEY_CURRENT_USER"),
       [MACHINE]: {
         code: 0,
@@ -1332,8 +1332,8 @@ describe("a policy choice and a map of locks", () => {
 
   it("reads a REG_SZ choice and a subkey of REG_DWORD 0 or 1 as locks", async () => {
     const io = registryIo({
-      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "Infinitary"),
-      [USER_POLICIES]: policies("HKEY_CURRENT_USER", "Infinitary"),
+      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "HeyGM"),
+      [USER_POLICIES]: policies("HKEY_CURRENT_USER", "HeyGM"),
       [MACHINE]: {
         code: 0,
         stdout: [
@@ -1380,7 +1380,7 @@ describe("a policy choice and a map of locks", () => {
     ["locks and list items together", ["    lessons    REG_DWORD    0x0", "    1    REG_SZ    a"]],
   ])("reads a locks subkey with %s as unreadable", async (_, lines) => {
     const io = registryIo({
-      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "Infinitary"),
+      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "HeyGM"),
       [USER_POLICIES]: policies("HKEY_CURRENT_USER"),
       [MACHINE]: {
         code: 0,
@@ -1392,7 +1392,7 @@ describe("a policy choice and a map of locks", () => {
 
   it("reads a REG_DWORD where the choice belongs as unreadable", async () => {
     const io = registryIo({
-      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "Infinitary"),
+      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "HeyGM"),
       [USER_POLICIES]: policies("HKEY_CURRENT_USER"),
       [MACHINE]: {
         code: 0,
@@ -1450,7 +1450,7 @@ describe("a policy choice and a map of locks", () => {
 // runs, and any other shape, or a list past its caps, makes the source
 // unreadable rather than dropping a hook.
 describe("an organization's hooks", () => {
-  /** A company's managed hooks as Claude Code's settings write them, with an `if` rule Settings shows and a field Claude Code shows and Infinitary leaves out. */
+  /** A company's managed hooks as Claude Code's settings write them, with an `if` rule Settings shows and a field Claude Code shows and HeyGM leaves out. */
   const COMPANY_HOOKS = {
     PreToolUse: [
       {
@@ -1535,7 +1535,7 @@ describe("an organization's hooks", () => {
       unknownValues: [],
     };
     const viaReg = registryIo({
-      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "Infinitary"),
+      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "HeyGM"),
       [USER_POLICIES]: policies("HKEY_CURRENT_USER"),
       [MACHINE]: {
         code: 0,
@@ -1674,8 +1674,8 @@ describe("the crew's browser header rules", () => {
 
   it("reads numbered REG_SZ values of JSON text, and one REG_SZ of a JSON array", async () => {
     const io = registryIo({
-      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "Infinitary"),
-      [USER_POLICIES]: policies("HKEY_CURRENT_USER", "Infinitary"),
+      [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "HeyGM"),
+      [USER_POLICIES]: policies("HKEY_CURRENT_USER", "HeyGM"),
       [MACHINE]: {
         code: 0,
         stdout: [

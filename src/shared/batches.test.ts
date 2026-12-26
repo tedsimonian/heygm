@@ -453,7 +453,7 @@ describe("who has a held batch's next step", () => {
     };
     const head = "1111111111111111111111111111111111111111";
     const one: OpenBatch = {
-      branch: "infinitary-batch/7c41",
+      branch: "heygm-batch/7c41",
       base: "0000000000000000000000000000000000000000",
       head,
       since: 1_000,

@@ -221,12 +221,12 @@ describe("ChangeChecks", () => {
   it("leaves out the status the team queue left on a version, so a change whose own checks passed reads green", async () => {
     const forge = new FakeForge();
     forge.states = ["success", "pending"];
-    forge.names = ["typecheck-lint-build", "infinitary/queue"];
+    forge.names = ["typecheck-lint-build", "heygm/queue"];
     const { tasks, repos, service } = setup({ forge });
     await insertDirectPrTask(tasks, repos);
     const result = await service.checkTool.checkForCrew("ab12cd34");
     expect(result).toContain("- typecheck-lint-build: completed / success");
-    expect(result).not.toContain("infinitary/queue");
+    expect(result).not.toContain("heygm/queue");
     expect(service.checks.reading("ab12cd34")?.overall).toBe("green");
     expect(tasks.get("ab12cd34")?.delivery?.checks?.items.map((item) => item.name)).toEqual([
       "typecheck-lint-build",
@@ -433,7 +433,7 @@ describe("ChangeChecks", () => {
       const forge = new FakeForge();
       const { tasks, repos, service } = setup({ forge });
       await insertDirectPrTask(tasks, repos, {
-        worktreeDir: join(tmpdir(), "infinitary-gone-worktree"),
+        worktreeDir: join(tmpdir(), "heygm-gone-worktree"),
       });
       await expect(service.checks.checkOverall("ab12cd34")).resolves.toBe("green");
       const repoDir = tasks.get("ab12cd34")?.repoDir as string;
@@ -539,7 +539,7 @@ describe("an absence declaration beside registered check facts (INF-893, INF-155
         base: "main",
         branch: PR328.branch,
         title: PR328.title,
-        headRepo: "infinitary-labs/infinitary",
+        headRepo: "tedsimonian/heygm",
         readiness: "clean",
       };
     }
@@ -555,14 +555,14 @@ describe("an absence declaration beside registered check facts (INF-893, INF-155
     const { tasks, repos, service } = setup({ forge });
     await insertDirectPrTask(tasks, repos);
     repos.configure(tasks.get("ab12cd34")!.repoId!, {
-      origin: "https://github.com/infinitary-labs/infinitary.git",
+      origin: "https://github.com/tedsimonian/heygm.git",
     });
     const review: MergeReview = {
       id: "mrpr328absent",
       kind: "github",
       host: "github.com",
-      owner: "infinitary-labs",
-      name: "infinitary",
+      owner: "tedsimonian",
+      name: "heygm",
       number: PR328.number,
       headSha: PR328.headSha,
       base: "main",
@@ -676,12 +676,12 @@ describe("the slot's head moves with the change it names (INF-1884 R2)", () => {
   class SelectingForge extends FakeForge {
     constructor() {
       super();
-      if (this.change) this.change.url = "https://github.com/infinitary-labs/infinitary/pull/23";
+      if (this.change) this.change.url = "https://github.com/tedsimonian/heygm/pull/23";
     }
 
     release: ForgeChange = {
       number: 94,
-      url: "https://github.com/infinitary-labs/infinitary/pull/94",
+      url: "https://github.com/tedsimonian/heygm/pull/94",
       branch: RELEASE_BRANCH,
       headSha: R1,
       title: "chore(main): release 0.2.0",
@@ -703,7 +703,7 @@ describe("the slot's head moves with the change it names (INF-1884 R2)", () => {
         base: "main",
         branch: change.branch,
         title: change.title,
-        headRepo: "infinitary-labs/infinitary",
+        headRepo: "tedsimonian/heygm",
         readiness: "clean",
       };
     }
@@ -714,7 +714,7 @@ describe("the slot's head moves with the change it names (INF-1884 R2)", () => {
     const { db, tasks, repos, service } = setup({ forge });
     await insertDirectPrTask(tasks, repos);
     repos.configure(tasks.get("ab12cd34")!.repoId!, {
-      origin: "https://github.com/infinitary-labs/infinitary.git",
+      origin: "https://github.com/tedsimonian/heygm.git",
     });
     seedDelivery(tasks, "ab12cd34", { prNumber: 23, prUrl: forge.change?.url ?? undefined });
     await service.checkTool.checkForCrew("ab12cd34");
@@ -791,7 +791,7 @@ describe("the slot's head moves with the change it names (INF-1884 R2)", () => {
           base: "main",
           branch: this.own.branch,
           title: this.own.title,
-          headRepo: "infinitary-labs/infinitary",
+          headRepo: "tedsimonian/heygm",
           readiness: "clean",
         };
       }
@@ -799,7 +799,7 @@ describe("the slot's head moves with the change it names (INF-1884 R2)", () => {
     const { tasks, repos, service } = setup({ forge });
     await insertDirectPrTask(tasks, repos);
     repos.configure(tasks.get("ab12cd34")!.repoId!, {
-      origin: "https://github.com/infinitary-labs/infinitary.git",
+      origin: "https://github.com/tedsimonian/heygm.git",
     });
     seedDelivery(tasks, "ab12cd34", { prNumber: 23, prUrl: forge.change?.url ?? undefined });
     const own = reportedChange(await service.checkTool.checkForCrew("ab12cd34"));
@@ -824,22 +824,22 @@ describe("the slot's head moves with the change it names (INF-1884 R2)", () => {
     await insertDirectPrTask(tasks, repos);
     const task = tasks.get("ab12cd34");
     if (!task?.repoId) throw new Error("The fixture needs a managed project.");
-    repos.configure(task.repoId, { origin: "https://github.com/infinitary-labs/infinitary.git" });
-    const oldURL = "https://github.com/Infinitary-Labs/Infinitary/pull/94/";
+    repos.configure(task.repoId, { origin: "https://github.com/tedsimonian/heygm.git" });
+    const oldURL = "https://github.com/HeyGM-Labs/HeyGM/pull/94/";
     forge.release = { ...forge.release, url: oldURL };
     const old = reportedChange(await service.checkTool.checkForCrew(task.id, { pull: 94 }));
     if (!old) throw new Error("The fixture needs the former change id.");
-    const equivalent = "https://github.com/infinitary-labs/infinitary/pull/94";
+    const equivalent = "https://github.com/tedsimonian/heygm/pull/94";
     forge.release = { ...forge.release, url: equivalent };
     expect(reportedChange(await service.checkTool.checkForCrew(task.id, { pull: 94 }))).toBe(old);
     seedDelivery(tasks, task.id, { prUrl: undefined });
-    repos.configure(task.repoId, { origin: "https://github.com/infinitary-labs/new-home.git" });
-    const newURL = "https://github.com/infinitary-labs/new-home/pull/94";
+    repos.configure(task.repoId, { origin: "https://github.com/tedsimonian/new-home.git" });
+    const newURL = "https://github.com/tedsimonian/new-home/pull/94";
     forge.release = { ...forge.release, url: newURL, headSha: R2 };
     const pull = forge.pull.bind(forge);
     forge.pull = async (number) => ({
       ...(await pull(number)),
-      headRepo: "infinitary-labs/new-home",
+      headRepo: "tedsimonian/new-home",
     });
     const changeFor = forge.changeFor.bind(forge);
     forge.changeFor = async (branch) => {
@@ -884,7 +884,7 @@ describe("the slot's head moves with the change it names (INF-1884 R2)", () => {
     const { tasks, repos, service } = setup({ forge });
     await insertDirectPrTask(tasks, repos);
     repos.configure(tasks.get("ab12cd34")!.repoId!, {
-      origin: "https://github.com/infinitary-labs/infinitary.git",
+      origin: "https://github.com/tedsimonian/heygm.git",
     });
     seedDelivery(tasks, "ab12cd34", { prNumber: 23, prUrl: forge.change?.url ?? undefined });
     const own = reportedChange(await service.checkTool.checkForCrew("ab12cd34"));
@@ -1046,7 +1046,7 @@ describe('a project with no checks (docs/forge.md, "A project with no checks")',
     repos.applyFileSettings(repoId, headSha, { requireChecks: true });
     const answer = await service.checkTool.checkForCrew(task.id, { absentChecks: absence });
     expect(answer).toContain(
-      "Project not recorded: the repository's own .infinitary/settings.json sets requireChecks true",
+      "Project not recorded: the repository's own .heygm/settings.json sets requireChecks true",
     );
     expect(answer).not.toContain(PROJECT_ABSENCE_WORDS.elsewhere);
     expect(repos.get(repoId)?.noChecks).toBeUndefined();

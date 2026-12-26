@@ -1,6 +1,6 @@
 # The corpus export (PoC-2 capture, C4)
 
-One local command that packages everything Infinitary has already captured into an eval/training corpus: the **supervision** decisions from the tables, **pre-S7c archived** supervision turns, the first mate's **dispatch** turns, and R2's provenance events.
+One local command that packages everything HeyGM has already captured into an eval/training corpus: the **supervision** decisions from the tables, **pre-S7c archived** supervision turns, the first mate's **dispatch** turns, and R2's provenance events.
 The supervision-turn extractor is a reader of pre-S7c exports only (`docs/supervision-extractor.md`): the app no longer writes supervision transcripts, while current whose-turn outcomes still appear in the `supervision_outcomes` compatibility view (`docs/report-sort.md`).
 No schema change, no second store, no product surface, no telemetry, nothing leaves the box.
 
@@ -13,7 +13,7 @@ It calls both extractors rather than re-implementing them.
 This command moves transcripts, which is exactly what Observe's gate exists to contain, so it reuses that gate's development half verbatim - `src/core/observe/gate.ts`, `isDevObserveEnabled` (`docs/dev-observe.md`, "Hard gate"):
 
 - Electron `app.isPackaged === false`, **or**
-- `INFINITARY_DEV_OBSERVE=1`.
+- `HEYGM_DEV_OBSERVE=1`.
 
 Nothing else: an alpha build, which opens Observe's tab, does not open this command.
 Never a Settings toggle, never a persisted flag, never a default-on packaged path.
@@ -24,14 +24,14 @@ so packaged-ness is read off where the script actually sits (`detectPackaged`):
 a packaged build ships filtered git-tracked source as `Contents/Resources/self-source/` and its code inside `app.asar`,
 a checkout does not.
 `scripts/generate-self-source.mjs` names what that copy leaves out.
-`INFINITARY_PACKAGED=1` can only ever *tighten* that answer - nothing can declare a build unpackaged.
+`HEYGM_PACKAGED=1` can only ever *tighten* that answer - nothing can declare a build unpackaged.
 
 ## Run it
 
 ```
 pnpm export:corpus --out ./corpus
 pnpm export:corpus --user-data /path/to/exported/userData --out ./corpus
-INFINITARY_DEV_OBSERVE=1 pnpm export:corpus --out ./corpus   # a packaged build you are debugging
+HEYGM_DEV_OBSERVE=1 pnpm export:corpus --out ./corpus   # a packaged build you are debugging
 ```
 
 Every input is a parameter with a sensible default (`--user-data`, `--sessions`, `--claude-sessions`, `--supervision-sessions`, `--db`, `--session-file`), so an **exported copy** of another machine's userData runs identically - the live corpus lives on whichever machine the captain dogfoods on.
@@ -118,7 +118,7 @@ See `docs/dispatch-extractor.md`.
 
 `tests/export-corpus-corrections.test.ts` drives this **real CLI** over a fixture userData written in today's host shapes and asserts on the exported files: operational turns stay operational, a captain turn that carried wakes keeps both halves, the current decision joins its work, a settle effect is not a steer, a withdrawal is not a dismissal, a card-shape class stays explicitly unknown, backup copies are excluded, history keeps its own contract version, each override is listed with its route and the one it replaced, and no planted credential survives in any field.
 
-`tests/export-corpus.test.ts` builds a fixture userData with the app's **own** migrations and stores (`openDatabase`, `TaskStore`, `CardStore`, `DecisionStore`) plus a fixture Pi JSONL, and proves the gate both ways: a packaged build with the flag unset (or set to anything but exactly `1`) exports nothing and creates no directory, and an unpackaged build - or a packaged one with `INFINITARY_DEV_OBSERVE=1` - writes the expected JSONL.
+`tests/export-corpus.test.ts` builds a fixture userData with the app's **own** migrations and stores (`openDatabase`, `TaskStore`, `CardStore`, `DecisionStore`) plus a fixture Pi JSONL, and proves the gate both ways: a packaged build with the flag unset (or set to anything but exactly `1`) exports nothing and creates no directory, and an unpackaged build - or a packaged one with `HEYGM_DEV_OBSERVE=1` - writes the expected JSONL.
 
 ## Notes moved from AGENTS.md
 
@@ -126,6 +126,6 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
 - The corpus export (PoC-2 capture C4, `scripts/export-corpus.ts`, `docs/corpus-export.md`) is the one command that packages the capture for an eval/training run: `supervision_outcomes` (C1 provenance + C3's confirmed-miss label) joined to `cards`/`tasks` (with WI-14's duplicate label), plus C5's dispatch records - it CALLS the C5 extractor, never re-implements it - and, the same way, G1's `supervision-turns.jsonl` (`scripts/extract-supervision-turns.ts`, `docs/supervision-extractor.md`: a pre-S7c archive reader only, joining historical inputs by R2 decision id, else by `(task_id, wake, at)`, retaining rows without transcripts and explaining misses, with a `task_id='fleet'` warning for the historical taskless-wake coverage gap) and R2's `decided`/`steered`/`interrupted` rows verbatim as `decisions.jsonl`.
   `redactDeep` blanks any key ending in `session`, so a record never names a field `session`.
-  It reuses Observe's development gate verbatim (`isDevObserveEnabled`), checked BEFORE any file is read, because it moves transcripts; `detectPackaged` stands in for `app.isPackaged` in a script and `INFINITARY_PACKAGED=1` can only tighten it.
+  It reuses Observe's development gate verbatim (`isDevObserveEnabled`), checked BEFORE any file is read, because it moves transcripts; `detectPackaged` stands in for `app.isPackaged` in a script and `HEYGM_PACKAGED=1` can only tighten it.
   An unflagged routine row is no label, never a confirmed negative - deriving under-escalation is C2's job.
 - Offline exporter evidence rules are owned by `docs/dispatch-extractor.md`, `docs/corpus-export.md`, and `docs/miss-deriver.md`; `tests/export-corpus-corrections.test.ts` drives the real CLI over current host shapes and is the binding regression suite.

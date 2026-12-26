@@ -14,7 +14,7 @@ function row(id: string, kind: string): TaskView {
   return {
     id,
     key: `INF-${id}`,
-    projectId: "infinitary",
+    projectId: "heygm",
     parentId: null,
     kind,
     title: `Task ${id}`,
@@ -48,9 +48,9 @@ function board(tasks: TaskView[]): TaskBoard {
     at: 1_793_000_100_000,
     projects: [
       {
-        id: "infinitary",
+        id: "heygm",
         key: "INF",
-        name: "infinitary",
+        name: "heygm",
         repo: null,
         archived: false,
         counts: { needsYou: 0, waitingOnYou: 0, open: 0, active: tasks.length, doneRecent: 0 },
@@ -81,7 +81,7 @@ describe("reading a newer home's open lists", () => {
   it("counts a usage kind this view does not know as other task work", () => {
     const amount = { ...EMPTY_USAGE_AMOUNT, records: 3, counted: 3 };
     const read = readKeepingUnknown(usageProjectSchema, {
-      project: { id: "infinitary", name: "infinitary" },
+      project: { id: "heygm", name: "heygm" },
       amount,
       kinds: [
         { kind: "fix", amount },

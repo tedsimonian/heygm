@@ -39,11 +39,11 @@ type Standing = { reach: ReturnType<Computer["reach"]>; lists: boolean };
  * root. `signIns` names that computer's own sign-in folder, under its home.
  */
 function world(standing: Standing = { reach: "in-reach", lists: true }, signIns?: string) {
-  const home = scratchDir("infinitary-elsewhere-mini-home-");
+  const home = scratchDir("heygm-elsewhere-mini-home-");
   const reach = new FileReach({
     home,
     protectedPlaces: signIns ? [join(home, signIns)] : [],
-    stagingDir: join(scratchDir("infinitary-elsewhere-mini-staging-"), "set-aside"),
+    stagingDir: join(scratchDir("heygm-elsewhere-mini-staging-"), "set-aside"),
   });
   const folders = deviceFolders(async (channel, args) => {
     if (!isFileOrderChannel(channel)) throw new Error(`${channel} is not a file order`);
@@ -58,11 +58,11 @@ function world(standing: Standing = { reach: "in-reach", lists: true }, signIns?
         folders,
       }) as unknown as Computer,
   };
-  const fleetRoot = scratchDir("infinitary-elsewhere-fleet-");
+  const fleetRoot = scratchDir("heygm-elsewhere-fleet-");
   const registry = new RepoRegistry(openInMemoryDatabase(), fleetRoot, {
-    appDataDir: scratchDir("infinitary-elsewhere-app-data-"),
+    appDataDir: scratchDir("heygm-elsewhere-app-data-"),
   });
-  const landing = scratchDir("infinitary-elsewhere-landing-");
+  const landing = scratchDir("heygm-elsewhere-landing-");
   registry.bindFolders(
     folderComputersOf(port, () => [MINI]),
     async (read, copy, from) => {
@@ -201,7 +201,7 @@ describe("adding a folder on another computer as a project", () => {
     expect(readdirSync(fleetRoot)).toEqual([]);
   });
 
-  it("refuses a computer out of reach or on an older Infinitary in words that say what passes, and makes nothing", async () => {
+  it("refuses a computer out of reach or on an older HeyGM in words that say what passes, and makes nothing", async () => {
     const out = world({ reach: "out-of-reach", lists: true });
     await bakery(out.home);
     await expect(
@@ -212,7 +212,7 @@ describe("adding a folder on another computer as a project", () => {
     await expect(
       older.registry.check({ kind: "adopt", path: "~/code/bakery", computer: MINI.id }),
     ).rejects.toThrow(
-      "Infinitary on Mac mini must be updated before a folder there can be added as a project.",
+      "HeyGM on Mac mini must be updated before a folder there can be added as a project.",
     );
     await expect(
       older.registry.setup({ kind: "adopt", path: "~/code/bakery", computer: "studio" }),

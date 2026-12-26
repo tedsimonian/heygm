@@ -149,7 +149,7 @@ describe("merging a batch's pull request on GitHub", () => {
   const batch = {
     number: 31,
     url: "https://github.com/acme/meter/pull/31",
-    branch: "infinitary-batch/3fa9c1d2",
+    branch: "heygm-batch/3fa9c1d2",
     headSha: head,
     title: "chore: merge 2 approved changes",
     squashMessage: "- fix(parser): read dates with a time zone\n- feat(export): add a CSV export",
@@ -246,7 +246,7 @@ describe("the checks of a batch's pull request on GitHub", () => {
     conclusion: "success",
     run_started_at: "2026-11-12T02:29:16Z",
     head_sha: HEAD,
-    head_branch: "infinitary-batch/3014ae8f",
+    head_branch: "heygm-batch/3014ae8f",
   };
   const ITS_CHECK = {
     name: "unit-tests",
@@ -287,23 +287,23 @@ describe("clearing up after a batch on GitHub", () => {
         ? new Response(null, { status })
         : Response.json({ message: "Reference does not exist" }, { status }),
     );
-    await forge.deleteBranch("infinitary-batch/3fa9c1d2");
+    await forge.deleteBranch("heygm-batch/3fa9c1d2");
     expect(calls).toEqual([
       {
         method: "DELETE",
-        path: "/repos/acme/meter/git/refs/heads/infinitary-batch/3fa9c1d2",
+        path: "/repos/acme/meter/git/refs/heads/heygm-batch/3fa9c1d2",
         body: undefined,
       },
     ]);
     status = 422;
-    await expect(forge.deleteBranch("infinitary-batch/3fa9c1d2")).resolves.toBeUndefined();
+    await expect(forge.deleteBranch("heygm-batch/3fa9c1d2")).resolves.toBeUndefined();
   });
 
   it("says so when GitHub refuses to delete the branch", async () => {
     const { forge } = forgeAnswering(() =>
       Response.json({ message: "Resource not accessible by integration" }, { status: 403 }),
     );
-    await expect(forge.deleteBranch("infinitary-batch/3fa9c1d2")).rejects.toMatchObject({
+    await expect(forge.deleteBranch("heygm-batch/3fa9c1d2")).rejects.toMatchObject({
       message: expect.stringContaining("Resource not accessible by integration"),
     });
   });
@@ -404,7 +404,7 @@ describe("the comments that carry a batch's stories on GitHub", () => {
 // refusal is said once. GitHub lists a run's pull requests only while they are open, so the
 // closed batch's pull_request run here names none.
 describe("cancelling a stopped batch's GitHub Actions runs", () => {
-  const BRANCH = "infinitary-batch/c71d5e90";
+  const BRANCH = "heygm-batch/c71d5e90";
   const HEAD = "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0";
   const stopped = {
     number: 31,

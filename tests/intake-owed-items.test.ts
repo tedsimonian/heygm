@@ -30,7 +30,7 @@ import { renderAppToolReply } from "../src/core/axi/appToolCommands.ts";
 const OWED_CLI = fileURLToPath(new URL("../scripts/intake/owed-items.mjs", import.meta.url));
 const RULE_CLI = fileURLToPath(new URL("../scripts/intake/rule-text.mjs", import.meta.url));
 const PAGE = fileURLToPath(new URL("../docs/outside-intake.md", import.meta.url));
-const REPO = "https://api.github.com/repos/example-org/infinitary";
+const REPO = "https://api.github.com/repos/example-org/heygm";
 
 const dirs: string[] = [];
 afterEach(() => {
@@ -83,7 +83,7 @@ function comment(
 const crew = (number: number, created: string) =>
   comment(number, created, MAINTAINER.login, MAINTAINER.association);
 
-/** What `infinitary-forge-axi read` prints for a gateway answer with this body, through the app's own renderer. */
+/** What `heygm-forge-axi read` prints for a gateway answer with this body, through the app's own renderer. */
 function printedRead(path: string, fields: string[], body: unknown, status = 200): string {
   const text = JSON.stringify({
     status,
@@ -92,21 +92,18 @@ function printedRead(path: string, fields: string[], body: unknown, status = 200
     nextPath: null,
     body,
   });
-  return renderAppToolReply(
-    "infinitary-forge-axi",
-    "read",
-    { kind: "answer", answer: { text } },
-    [],
-    { toolName: "github_read", params: { path, fields } },
-  );
+  return renderAppToolReply("heygm-forge-axi", "read", { kind: "answer", answer: { text } }, [], {
+    toolName: "github_read",
+    params: { path, fields },
+  });
 }
 
-/** GitHub list reads that found nothing, each as infinitary-forge-axi read saves an empty page. */
+/** GitHub list reads that found nothing, each as heygm-forge-axi read saves an empty page. */
 function saveEmpty(dir: string, files: string[]): void {
   for (const file of files) writeFileSync(join(dir, file), printedRead(`/${file}`, ["number"], []));
 }
 
-/** A pushes read that found no run, as infinitary-forge-axi read saves it. */
+/** A pushes read that found no run, as heygm-forge-axi read saves it. */
 function saveNoPushes(dir: string): void {
   writeFileSync(
     join(dir, "pushes-1"),
@@ -332,10 +329,10 @@ describe("owed-items.mjs, what a round lists", () => {
     expect(() => owedItems({ ...saved, since: null })).toThrow(/maintainer-1/);
   });
 
-  it("reads the answers infinitary-forge-axi read saves, and prints batches from the command line", () => {
+  it("reads the answers heygm-forge-axi read saves, and prints batches from the command line", () => {
     const dir = mkdtempSync(join(tmpdir(), "owed-items-"));
     dirs.push(dir);
-    // The shape infinitary-forge-axi read prints, with fields picked: status lines, the items, the next page.
+    // The shape heygm-forge-axi read prints, with fields picked: status lines, the items, the next page.
     writeFileSync(
       join(dir, "open-1"),
       [
@@ -363,7 +360,7 @@ describe("owed-items.mjs, what a round lists", () => {
         "    comments: 0",
         '    created_at: "2026-11-25T18:25:53Z"',
         "    author_association: CONTRIBUTOR",
-        'help[1]: "Run `infinitary-forge-axi read` for the next page"',
+        'help[1]: "Run `heygm-forge-axi read` for the next page"',
       ].join("\n"),
     );
     writeFileSync(
@@ -461,7 +458,7 @@ describe("owed-items.mjs, what a round lists", () => {
       );
     const reads = inFlight();
     expect(reads.split("\n")[1]).toBe(
-      `infinitary-task-axi tasks --status live --text "Outside intake asks" --limit 100 > ${join(dir, "tasks-asks-1")}`,
+      `heygm-task-axi tasks --status live --text "Outside intake asks" --limit 100 > ${join(dir, "tasks-asks-1")}`,
     );
     saveNoneInFlight(dir);
     writeFileSync(
@@ -474,7 +471,7 @@ describe("owed-items.mjs, what a round lists", () => {
       ].join("\n"),
     );
     expect(inFlight()).toBe(
-      `infinitary-task-axi tasks --key INF-13649 --field goal > ${join(dir, "goal-INF-13649")}\n`,
+      `heygm-task-axi tasks --key INF-13649 --field goal > ${join(dir, "goal-INF-13649")}\n`,
     );
     writeFileSync(
       join(dir, "goal-INF-13649"),
@@ -509,7 +506,7 @@ describe("owed-items.mjs, what a round lists", () => {
           "--dir",
           dir,
           "--repo",
-          "example-org/infinitary",
+          "example-org/heygm",
           "--since",
           "none today",
           ...extra,
@@ -522,7 +519,7 @@ describe("owed-items.mjs, what a round lists", () => {
         .split("\n")
         .map((line) => line.replace(/^.* > /, ""));
     const open =
-      "/repos/example-org/infinitary/issues?state=open&sort=created&direction=asc&per_page=100";
+      "/repos/example-org/heygm/issues?state=open&sort=created&direction=asc&per_page=100";
     const itemFields = [
       "number",
       "created_at",
@@ -542,7 +539,7 @@ describe("owed-items.mjs, what a round lists", () => {
       ["open-1", "closed-1", "pulls-1", "pushes-1"].map((f) => join(dir, f)),
     );
     expect(first.stdout.split("\n")[0]).toBe(
-      `infinitary-forge-axi read --path '${open}&page=1' ${itemFields.map((f) => `--fields ${f}`).join(" ")} > ${join(dir, "open-1")}`,
+      `heygm-forge-axi read --path '${open}&page=1' ${itemFields.map((f) => `--fields ${f}`).join(" ")} > ${join(dir, "open-1")}`,
     );
     expect(first.stdout).toMatch(
       /\/runs\?created=%3E%3D\d{4}-\d\d-\d\dT\d\d:00:00Z&per_page=100&page=1' /,
@@ -581,7 +578,7 @@ describe("owed-items.mjs, what a round lists", () => {
     expect(readFileSync(join(dir, "pulls-1"), "utf8")).toContain("items: 0 items");
     const third = reads();
     expect(third.stdout).toBe(
-      `infinitary-forge-axi read --path /repos/example-org/infinitary/collaborators/maintainer-1/permission --fields permission > ${join(dir, "permission-maintainer-1")}\n`,
+      `heygm-forge-axi read --path /repos/example-org/heygm/collaborators/maintainer-1/permission --fields permission > ${join(dir, "permission-maintainer-1")}\n`,
     );
 
     // A refused read is named and printed again, so the list step reads it once more.
@@ -633,7 +630,7 @@ describe("owed-items.mjs, what a round lists", () => {
     const reads = (since: string) =>
       spawnSync(
         process.execPath,
-        [OWED_CLI, "reads", "--dir", dir, "--repo", "example-org/infinitary", "--since", since],
+        [OWED_CLI, "reads", "--dir", dir, "--repo", "example-org/heygm", "--since", since],
         { encoding: "utf8" },
       );
     expect(reads("2026-12-24 09:56 UTC (INF-13590)").stdout).toContain(
@@ -649,7 +646,7 @@ describe("owed-items.mjs, what a round lists", () => {
   it("reads a saved workflow runs answer's nested list, and refuses one whose fields matched nothing", () => {
     const dir = mkdtempSync(join(tmpdir(), "owed-items-runs-"));
     dirs.push(dir);
-    // As infinitary-forge-axi read printed check-file-flag.yml's runs with workflow_runs.head_sha and .created_at.
+    // As heygm-forge-axi read printed check-file-flag.yml's runs with workflow_runs.head_sha and .created_at.
     writeFileSync(
       join(dir, "pushes-1"),
       [
@@ -826,14 +823,14 @@ describe("what a local round lists beside GitHub's side", () => {
     dirs.push(dir);
     const next = () =>
       readsToSave(readSaved(dir), {
-        repo: "example-org/infinitary",
+        repo: "example-org/heygm",
         since: hoursAgo(8),
         handoff: true,
       }).filter((read) => read.file.startsWith("handoff-"));
     const run = next();
     expect(run.map((read) => ("path" in read ? read.path : read.command))).toEqual([
-      "/repos/example-org/infinitary/actions/workflows/intake-handoff.yml/runs?branch=main&event=workflow_dispatch&status=success&per_page=100",
-      "/repos/example-org/infinitary/actions/artifacts?name=intake-handoff&per_page=100",
+      "/repos/example-org/heygm/actions/workflows/intake-handoff.yml/runs?branch=main&event=workflow_dispatch&status=success&per_page=100",
+      "/repos/example-org/heygm/actions/artifacts?name=intake-handoff&per_page=100",
     ]);
     const save = (file: string, fields: string[], body: unknown) =>
       writeFileSync(join(dir, file), printedRead(`/${file}`, fields, body));
@@ -866,7 +863,7 @@ describe("what a local round lists beside GitHub's side", () => {
     expect(next()).toEqual([
       {
         file: "handoff-index",
-        command: "infinitary-forge-axi artifact --run-id 51 --artifact-id 72 --file index.json",
+        command: "heygm-forge-axi artifact --run-id 51 --artifact-id 72 --file index.json",
       },
     ]);
     const index = [{ number: 1741, actAt: "2026-12-24T12:00:00Z", file: "digests-1.json" }];
@@ -1022,7 +1019,7 @@ describe("owed-items.mjs reads, bounded: following it saves every page the round
   const PAGE = 3;
   const MAX = 7;
   const NOW = Date.parse("2026-12-05T12:30:00Z");
-  const REPO_PATH = "/repos/example-org/infinitary";
+  const REPO_PATH = "/repos/example-org/heygm";
   const hours = (h: number) =>
     new Date(Date.parse("2026-12-01T00:00:00Z") + h * 3_600_000)
       .toISOString()
@@ -1106,7 +1103,7 @@ describe("owed-items.mjs reads, bounded: following it saves every page the round
               let rounds = 0;
               for (;;) {
                 const reads = readsToSave(saved, {
-                  repo: "example-org/infinitary",
+                  repo: "example-org/heygm",
                   since,
                   now: NOW,
                   pageSize: PAGE,

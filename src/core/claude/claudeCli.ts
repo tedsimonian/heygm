@@ -15,7 +15,7 @@ import { isDefaultClaudeConfigDir } from "./claudeQuota";
 /**
  * Locating and driving Claude's own first-party client, which is what makes
  * a Claude subscription reachable at all: its OAuth is refused for any other
- * client, so Infinitary runs it rather than reimplementing it.
+ * client, so HeyGM runs it rather than reimplementing it.
  *
  * The client is the one the person installed (F14, captain lock of
  * 2026-09-20): the app ships no copy and downloads none. It is the same
@@ -27,7 +27,7 @@ import { isDefaultClaudeConfigDir } from "./claudeQuota";
  * Everything Claude-specific stays behind src/core/claude/ the way every Pi
  * touchpoint stays behind src/core/pi/ (Biome noRestrictedImports enforces
  * both). Nothing in THIS module reads a credential: the vendor's own client
- * owns every login, Infinitary only reads it. The one sanctioned read is the
+ * owns every login, HeyGM only reads it. The one sanctioned read is the
  * in-process quota sensor (claudeQuota.ts). A run names the account's config
  * folder through CLAUDE_CONFIG_DIR, left unset for the terminal's own
  * `~/.claude` (claudeEnvFor).
@@ -172,7 +172,7 @@ export type ResolveClaudeOptions = {
 };
 
 /**
- * The client executable, or nothing. An explicit `INFINITARY_CLAUDE_CLI` wins
+ * The client executable, or nothing. An explicit `HEYGM_CLAUDE_CLI` wins
  * outright (dev, and e2e, which points it at a stub) and a missing override
  * is "no client", never a fallback. Otherwise the installed client: the
  * known homes, then the host search path (`hostEnv.ts`: the person's own
@@ -435,7 +435,7 @@ function spawnableExecutable(candidate: string): string | undefined {
  * The label every Claude client the app starts carries (`CLAUDE_CODE_ENTRYPOINT`),
  * which the client passes on to every command it runs.
  */
-export const INFINITARY_ENTRYPOINT = "infinitary";
+export const HEYGM_ENTRYPOINT = "heygm";
 
 /**
  * The environment a Claude client run sees: the login kept in `configDir`
@@ -454,7 +454,7 @@ export function claudeEnvFor(
   const env = withoutAwsEnvironment(base);
   // Identify our own app, never an inherited SDK or first-party client.
   // Claude Code issue 97074's workaround requires an explicit overwrite.
-  env.CLAUDE_CODE_ENTRYPOINT = INFINITARY_ENTRYPOINT;
+  env.CLAUDE_CODE_ENTRYPOINT = HEYGM_ENTRYPOINT;
   const ownFolder =
     configDir !== undefined && !isDefaultClaudeConfigDir(configDir, env) ? configDir : undefined;
   delete env.CLAUDE_CONFIG_DIR;

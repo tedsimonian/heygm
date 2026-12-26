@@ -17,10 +17,10 @@ export type KeyOwner =
 type Held = { owner: KeyOwner; file: string; expires: number | undefined };
 
 /** The variable a child's environment names its key file in; the shipped helper reads it. */
-export const GIT_KEY_ENV = "INFINITARY_GIT_KEY";
+export const GIT_KEY_ENV = "HEYGM_GIT_KEY";
 
 /** The user name the helper gives with a key; the endpoint reads only the password. */
-export const GIT_KEY_USER = "infinitary";
+export const GIT_KEY_USER = "heygm";
 
 /** An operation of the app's own git ends well within this; its key stops opening anything then. */
 export const APP_KEY_LIFETIME_MS = 6 * 60 * 60_000;

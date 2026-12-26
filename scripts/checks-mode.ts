@@ -9,12 +9,12 @@ import { fileURLToPath } from "node:url";
  * added the typecheck and lint. INF-2273 leaves edited unit-file rounds
  * local for every file; those rounds are not controlled by CI mode.
  *
- * Local by default, so anyone building Infinitary checks on their own
- * computer. `git config --global infinitary.checks ci` sends the journeys,
+ * Local by default, so anyone building HeyGM checks on their own
+ * computer. `git config --global heygm.checks ci` sends the journeys,
  * the phone check, the replay gate, the typecheck and the lint through CI
  * instead: each refuses outside CI and names its route on request. Inside CI (`CI` is set) they
  * always run, because the Mac mini's runners read the same user's git
- * settings. `INFINITARY_CHECKS` overrides the git setting for one run.
+ * settings. `HEYGM_CHECKS` overrides the git setting for one run.
  */
 export type ChecksMode = "local" | "ci";
 export type HeavyCheck = "journeys" | "phone" | "replay-gate" | "typecheck" | "lint";
@@ -55,10 +55,10 @@ const ROUTES: Record<HeavyCheck, { name: string; route: string }> = {
 };
 
 export function checksMode(env: NodeJS.ProcessEnv = process.env, cwd = process.cwd()): ChecksMode {
-  let value = env.INFINITARY_CHECKS;
+  let value = env.HEYGM_CHECKS;
   if (value === undefined || value === "") {
     try {
-      value = execFileSync("git", ["config", "--get", "infinitary.checks"], {
+      value = execFileSync("git", ["config", "--get", "heygm.checks"], {
         cwd,
         encoding: "utf8",
         stdio: ["ignore", "pipe", "ignore"],
@@ -70,7 +70,7 @@ export function checksMode(env: NodeJS.ProcessEnv = process.env, cwd = process.c
   }
   if (value === "" || value === "local") return "local";
   if (value === "ci") return "ci";
-  throw new Error(`infinitary.checks reads "${value}"; it takes ci or local.`);
+  throw new Error(`heygm.checks reads "${value}"; it takes ci or local.`);
 }
 
 export function ciModeRefusal(
@@ -85,12 +85,12 @@ export function ciModeRefusal(
   // The config separately verifies explicit existing file filters. Admission
   // covers its build and the nested launcher, which checks the inherited hold.
   if (check === "journeys" && process.platform === "darwin" &&
-      env.INFINITARY_SELECTED_MAC === "1" && env.INFINITARY_LOAD_HOLD &&
+      env.HEYGM_SELECTED_MAC === "1" && env.HEYGM_LOAD_HOLD &&
       journeyArgs.includes("--no-deps") &&
       journeyArgs[journeyArgs.indexOf("--grep") + 1] === "@mac-only") return undefined;
   const { name, route } = ROUTES[check];
   return (
-    `${name} runs through CI on this computer (git config infinitary.checks = ci). ` +
+    `${name} runs through CI on this computer (git config heygm.checks = ci). ` +
     `Instead, ${route} An accepted request is not a passing check: find the run and read it.`
   );
 }

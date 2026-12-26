@@ -985,7 +985,7 @@ const USAGE = `Derive weak candidate under-escalation labels (PoC-2 C2) from fir
   pnpm derive:misses [options]      (or: node scripts/derive-miss-candidates.ts)
 
   --user-data <dir>     app userData dir (default: the platform userData path,
-                        or INFINITARY_USER_DATA_DIR); an exported copy works too
+                        or HEYGM_USER_DATA_DIR); an exported copy works too
   --db <path>           firstmate.db (default: <user-data>/firstmate.db)
   --window-hours <n>    forward window from each routine (default: 24)
   --out, -o <path>      write JSONL here (default: stdout)

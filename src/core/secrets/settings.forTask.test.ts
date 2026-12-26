@@ -574,7 +574,7 @@ describe("Allow for this task", () => {
     await asks("after-end");
   });
 
-  it("ends for a task that closed while Infinitary was not running or Secrets were locked, even once it is open again", async () => {
+  it("ends for a task that closed while HeyGM was not running or Secrets were locked, even once it is open again", async () => {
     const f = fixture();
     await f.put("release-key");
     const w = await work();
@@ -593,7 +593,7 @@ describe("Allow for this task", () => {
     f.closed.length = 0;
     await asks("after-quit");
 
-    // A close while Secrets are locked is remembered however often Infinitary restarts before they open.
+    // A close while Secrets are locked is remembered however often HeyGM restarts before they open.
     for (const restarts of [0, 1]) {
       await allow(`before-lock-${restarts}`);
       f.advance(1);
@@ -631,7 +631,7 @@ describe("Allow for this task", () => {
     f.custody.state = "locked";
     const unsaved = await end();
     expect(unsaved.message).toBe(
-      "Access ended, but that could not be saved. It may come back when Infinitary restarts. If it does, end it again.",
+      "Access ended, but that could not be saved. It may come back when HeyGM restarts. If it does, end it again.",
     );
     expect(unsaved.allowances ?? []).toEqual([]);
     f.custody.state = "open";

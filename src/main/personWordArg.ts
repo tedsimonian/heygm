@@ -12,7 +12,7 @@ export type PersonWord = "dock" | "once-closed";
 export const WORD_BUTTONS: Readonly<Record<PersonWord, number>> = { dock: 1, "once-closed": 2 };
 
 /** What starts a program as the copy that shows one word. */
-export const PERSON_WORD_ARG = "--infinitary-person-word";
+export const PERSON_WORD_ARG = "--heygm-person-word";
 
 /** The word a program was started to show, or null for any other start. */
 export function personWordArg(argv: readonly string[]): PersonWord | null {
@@ -73,7 +73,7 @@ export function readReply(
 }
 
 /** What names the launch that asked for the word, by its process number (`requesterOf`). */
-export const WORD_REQUESTER_ARG = "--infinitary-word-requester";
+export const WORD_REQUESTER_ARG = "--heygm-word-requester";
 
 /** The process number of the launch that asked for the word, or null where none is named. */
 export function requesterOf(argv: readonly string[]): number | null {

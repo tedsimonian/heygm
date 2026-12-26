@@ -48,7 +48,7 @@ fakeCrewTimersEachTest();
 /**
  * INF-549, the captain's words: "when a project folder couldn't be brought up
  * to date, were you informed? if so, why didn't you either resolve it, or ask
- * me? this needs to be corrected durably in infinitary." His approved plan: a
+ * me? this needs to be corrected durably in heygm." His approved plan: a
  * refused refresh leaves a note and a line on the merged task, and the host
  * files and starts one regular task under the project that works in the
  * folder itself, with no delivery line, and closes it once the folder is
@@ -77,7 +77,7 @@ describe("a merge that leaves the project's folder behind (INF-549, real git)", 
     const { repo } = await harness.repos.setup({ kind: "init", name: "shop" });
     const folder = repo.path;
     await run(folder, "commit", "--allow-empty", "-m", "chore: start");
-    const origins = scratchDir("infinitary-folder-origin-");
+    const origins = scratchDir("heygm-folder-origin-");
     const remote = join(origins, "origin.git");
     await git(origins, ["init", "--bare", "--initial-branch=main", remote]);
     await run(folder, "remote", "add", "origin", remote);
@@ -86,7 +86,7 @@ describe("a merge that leaves the project's folder behind (INF-549, real git)", 
     // Merging is automatic in this project, as it was for the folder INB-9 repaired.
     harness.repos.configure(repo.id, { origin: remote, delivery: "direct-pr", autonomy: true });
     // The pull request merged where the project lives, not in the folder.
-    const clones = scratchDir("infinitary-folder-clone-");
+    const clones = scratchDir("heygm-folder-clone-");
     const other = join(clones, "clone");
     await git(clones, ["clone", remote, other]);
     await run(other, "commit", "--allow-empty", "-m", "feat: the merged change (#2)");
@@ -116,7 +116,7 @@ describe("a merge that leaves the project's folder behind (INF-549, real git)", 
 
     const [repair] = repairOf(h.tasks, h.repo.id);
     if (!repair) throw new Error("no repair task was filed");
-    const sentence = `Merged, but your project's folder was not brought up to date: it has edits that are not committed. Infinitary started ${repair.key} "${FOLDER_REPAIR_TITLE}" to do it.`;
+    const sentence = `Merged, but your project's folder was not brought up to date: it has edits that are not committed. HeyGM started ${repair.key} "${FOLDER_REPAIR_TITLE}" to do it.`;
     expect(reply).toContain(sentence);
     expect(h.tasks.get("shipped1")).toMatchObject({ status: "done", closedReason: "merged" });
     // The fact is kept on the merged task's record, and it is the Activity
@@ -186,7 +186,7 @@ describe("a merge that leaves the project's folder behind (INF-549, real git)", 
   it("a merge whose fetch failed keeps how it failed on the notice, the repair and its brief", async () => {
     const h = await behindAfterMerge();
     rmSync(join(h.folder, "draft.txt"));
-    const gone = join(scratchDir("infinitary-folder-gone-"), "gone.git");
+    const gone = join(scratchDir("heygm-folder-gone-"), "gone.git");
     await run(h.folder, "remote", "set-url", "origin", gone);
     h.ship("shipped1", "Ship the shop");
 
@@ -264,7 +264,7 @@ describe("a merge that leaves the project's folder behind (INF-549, real git)", 
   it("a batch's later change finds the folder already holding it and fetches nothing", async () => {
     const h = await behindAfterMerge();
     rmSync(join(h.folder, "draft.txt"));
-    const clones = scratchDir("infinitary-folder-batch-");
+    const clones = scratchDir("heygm-folder-batch-");
     const other = join(clones, "clone");
     await git(clones, ["clone", h.remote, other]);
     await run(other, "commit", "--allow-empty", "-m", "feat: the batch's second change (#3)");
@@ -310,7 +310,7 @@ describe("a merge that leaves the project's folder behind (INF-549, real git)", 
     expect(h.tasks.get("clicked1")).toMatchObject({ status: "done", closedReason: "merged" });
     const [repair] = repairOf(h.tasks, h.repo.id);
     if (!repair) throw new Error("no repair task was filed");
-    const sentence = `Merged, but your project's folder was not brought up to date: it has edits that are not committed. Infinitary started ${repair.key} "${FOLDER_REPAIR_TITLE}" to do it.`;
+    const sentence = `Merged, but your project's folder was not brought up to date: it has edits that are not committed. HeyGM started ${repair.key} "${FOLDER_REPAIR_TITLE}" to do it.`;
     // INF-1845: the note is the task's keyed warning line beside the merge's own line.
     await vi.waitFor(
       () =>
@@ -500,7 +500,7 @@ describe("a project kept only on this computer (#1854, #1978, real git)", {
       repoId: h.repo.id,
     });
     // The folder sits on a drive that is not connected.
-    const away = join(scratchDir("infinitary-unplugged-"), "notes");
+    const away = join(scratchDir("heygm-unplugged-"), "notes");
     renameSync(h.folder, away);
 
     await h.supervisor.starts.dispatchQueuedTask("second01");
@@ -571,7 +571,7 @@ describe("a project folder that is missing or behind (INF-572, real git)", {
     const { repo: created } = await harness.repos.setup({ kind: "init", name: "shop" });
     const folder = created.path;
     await run(folder, "commit", "--allow-empty", "-m", "chore: start");
-    const origins = scratchDir("infinitary-missing-origin-");
+    const origins = scratchDir("heygm-missing-origin-");
     const remote = join(origins, "origin.git");
     await git(origins, ["init", "--bare", "--initial-branch=main", remote]);
     await run(folder, "remote", "add", "origin", remote);
@@ -583,7 +583,7 @@ describe("a project folder that is missing or behind (INF-572, real git)", {
       delivery: "direct-pr",
       autonomy: true,
     });
-    const clone = join(scratchDir("infinitary-missing-clone-"), "clone");
+    const clone = join(scratchDir("heygm-missing-clone-"), "clone");
     await git(dirname(clone), ["clone", remote, clone]);
     const mergeOnWebsite = async (message: string) => {
       await run(clone, "commit", "--allow-empty", "-m", message);
@@ -613,7 +613,7 @@ describe("a project folder that is missing or behind (INF-572, real git)", {
     const [repair] = h.repairs();
     if (!repair) throw new Error("no repair task was filed");
     expect(reply).toContain(
-      `Merged, but your project's folder was not brought up to date: it is missing. Infinitary started ${repair.key} "${FOLDER_REPAIR_TITLE}" to do it.`,
+      `Merged, but your project's folder was not brought up to date: it is missing. HeyGM started ${repair.key} "${FOLDER_REPAIR_TITLE}" to do it.`,
     );
     expect(repair.shape?.in_place).toMatchObject({ cause: "missing" });
 
@@ -667,7 +667,7 @@ describe("a project folder that is missing or behind (INF-572, real git)", {
     const header = h.tasks.get("header01");
     expect(header?.status).toBe("open");
     expect(couldNotStartOf(header)).toContain(
-      `Your project's folder ${h.folder} is missing, so this task cannot start on this computer. Infinitary started ${repair.key} "${FOLDER_REPAIR_TITLE}" to bring it back.`,
+      `Your project's folder ${h.folder} is missing, so this task cannot start on this computer. HeyGM started ${repair.key} "${FOLDER_REPAIR_TITLE}" to bring it back.`,
     );
     expect(repair.shape?.in_place).toMatchObject({
       cause: "missing",
@@ -719,7 +719,7 @@ describe("a project folder that is missing or behind (INF-572, real git)", {
       shape: { in_folder: true },
     });
     await refused.started;
-    const missing = `Your project's folder ${h.folder} is missing, so this task cannot start on this computer. Infinitary started `;
+    const missing = `Your project's folder ${h.folder} is missing, so this task cannot start on this computer. HeyGM started `;
     expect(
       h.ops.find(
         (line) => line.includes(`task ${refused.taskId} `) && line.includes("could not start"),
@@ -770,7 +770,7 @@ describe("a project folder that is missing or behind (INF-572, real git)", {
       status: "queued",
       repoId: h.repo.id,
     });
-    const moved = join(scratchDir("infinitary-moved-"), "shop");
+    const moved = join(scratchDir("heygm-moved-"), "shop");
     renameSync(h.folder, moved);
     const unchecked = new Error("This custom connection needs its checked account.");
     h.sessions.open.mockRejectedValueOnce(unchecked);
@@ -807,7 +807,7 @@ describe("a project folder that is missing or behind (INF-572, real git)", {
       status: "queued",
       repoId: h.repo.id,
     });
-    const moved = join(scratchDir("infinitary-moved-"), "shop");
+    const moved = join(scratchDir("heygm-moved-"), "shop");
     renameSync(h.folder, moved);
     h.sessions.open.mockRejectedValueOnce(
       new Error("This custom connection needs its checked account."),
@@ -866,7 +866,7 @@ describe("a project folder that is missing or behind (INF-572, real git)", {
     await h.supervisor.inPlaceWork.checkFoldersAtStart();
     expect(await git(h.folder, ["rev-parse", "HEAD"])).toBe(first);
     expect(h.notes()).toEqual([
-      "The folder of shop was behind where the project lives; Infinitary brought its main up to date.",
+      "The folder of shop was behind where the project lives; HeyGM brought its main up to date.",
     ]);
     expect(h.repairs()).toEqual([]);
 
@@ -1005,7 +1005,7 @@ describe("a discard that leaves its pull request open (INF-549's sibling)", () =
 
     const [repair] = h.repairs();
     if (!repair) throw new Error("no repair task was filed");
-    const sentence = `Infinitary started ${repair.key} "${PULL_REPAIR_TITLE}" to close it.`;
+    const sentence = `HeyGM started ${repair.key} "${PULL_REPAIR_TITLE}" to close it.`;
     expect(reply).toContain(sentence);
     expect(h.tasks.get(h.taskId)).toMatchObject({ status: "dropped", closedReason: "discarded" });
     // The discarded task's record keeps the fact, as an Activity line of its own.
@@ -1063,7 +1063,7 @@ describe("a discard that leaves its pull request open (INF-549's sibling)", () =
     expect(settleLines(h.tasks, h.taskId)).toContainEqual(
       expect.stringMatching(
         new RegExp(
-          `^Discarded\\. Its pull request is still open where the project lives: .+\\. Infinitary started ${repair.key} "${PULL_REPAIR_TITLE}" to close it\\.$`,
+          `^Discarded\\. Its pull request is still open where the project lives: .+\\. HeyGM started ${repair.key} "${PULL_REPAIR_TITLE}" to close it\\.$`,
         ),
       ),
     );
@@ -1120,7 +1120,7 @@ describe("work the first mate declares in a project's folder (INF-567, real git)
       "-m",
       "chore: start",
     ]);
-    const remote = join(scratchDir("infinitary-folder-work-origin-"), "origin.git");
+    const remote = join(scratchDir("heygm-folder-work-origin-"), "origin.git");
     await git(dirname(remote), ["init", "--bare", "--initial-branch=main", remote]);
     harness.repos.configure(repo.id, { origin: remote, delivery: "direct-pr" });
     harness.repos.setRunsOn(repo.id, MINI);

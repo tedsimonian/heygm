@@ -23,9 +23,9 @@ afterEach(async () => {
 let ipCertificate: CollectorTls;
 let localhostCertificate: CollectorTls;
 beforeAll(() => {
-  ipCertificate = collectorTlsFixture(scratchDir("infinitary-otlp-grpc-ip-tls-"));
+  ipCertificate = collectorTlsFixture(scratchDir("heygm-otlp-grpc-ip-tls-"));
   localhostCertificate = collectorTlsFixture(
-    scratchDir("infinitary-otlp-grpc-localhost-tls-"),
+    scratchDir("heygm-otlp-grpc-localhost-tls-"),
     "localhost",
   );
 });

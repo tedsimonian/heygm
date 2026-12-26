@@ -14,13 +14,13 @@ const NOTE = "Every week is too much for me";
 /** Starts the share service's stand-in the test home's computer shares to, never the real service, before the core starts. */
 export async function startPhoneShare() {
   const service = await shareService();
-  process.env.INFINITARY_SHARE_SERVICE_URL = service.address;
+  process.env.HEYGM_SHARE_SERVICE_URL = service.address;
   return service;
 }
 
 /**
  * INF-14427's plan, part share-phones: the computer's side of the phone's run from share to vote to end
- * (ios/Infinitary/InfinitaryUITests/PhoneJourney+CardsShare.swift, android CardsShareJourney.kt). A first mate's
+ * (ios/HeyGM/HeyGMUITests/PhoneJourney+CardsShare.swift, android CardsShareJourney.kt). A first mate's
  * decision with a question and two choices names a file path; the phone shares it through the computer, the share
  * service's stand-in takes the copy, and a person on the link's page votes and leaves a note, as the page's own protocol
  * sends them. `address` is the stand-in the test home's computer shares to.

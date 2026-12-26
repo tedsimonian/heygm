@@ -22,7 +22,7 @@ export function shareShownCard(): void {
     const trigger = menu.querySelector<HTMLElement>('[aria-haspopup="menu"]');
     if (trigger && trigger.getAttribute("aria-expanded") !== "true") trigger.click();
   };
-  void window.infinitary.cardLinks.card(cardId).then((state) => {
+  void window.heygm.cardLinks.card(cardId).then((state) => {
     if (state.shareable) useSharePanel.getState().open(cardId);
     else why();
   }, why);
@@ -41,7 +41,7 @@ export function CardShareMenu({ cardId, before }: { cardId: string; before: RowM
   const read = (opened: boolean) => {
     if (!opened) return;
     setState("reading");
-    window.infinitary.cardLinks.card(cardId).then(setState, () => setState("failed"));
+    window.heygm.cardLinks.card(cardId).then(setState, () => setState("failed"));
   };
   const items: RowMenuItem[] =
     state === "reading"

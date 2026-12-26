@@ -203,8 +203,8 @@ describe("mixed-base child descending from an older batch and its approved paren
       changes: [m0],
       at: AT,
     });
-    run(at.home, "push", "--quiet", "origin", `${oldBatch.head}:refs/heads/infinitary-batch/521`);
-    run(at.work, "fetch", "--quiet", "origin", "infinitary-batch/521");
+    run(at.home, "push", "--quiet", "origin", `${oldBatch.head}:refs/heads/heygm-batch/521`);
+    run(at.work, "fetch", "--quiet", "origin", "heygm-batch/521");
     // m0's batch merged onto main, and another change touched p1..p4 on main before parent rebased.
     run(at.work, "checkout", "--quiet", "-B", "main", "origin/main");
     const { writeFileSync } = await import("node:fs");
@@ -400,8 +400,8 @@ describe("mixed-base child descending from an older batch and its approved paren
       changes: [m0],
       at: AT,
     });
-    run(at.home, "push", "--quiet", "origin", `${oldBatch.head}:refs/heads/infinitary-batch/522`);
-    run(at.work, "fetch", "--quiet", "origin", "infinitary-batch/522");
+    run(at.home, "push", "--quiet", "origin", `${oldBatch.head}:refs/heads/heygm-batch/522`);
+    run(at.work, "fetch", "--quiet", "origin", "heygm-batch/522");
     // Parent branches directly from main (does NOT contain oldBatch.head).
     const parent = change(at, {
       taskId: "parent-side",
@@ -485,12 +485,12 @@ describe("a stacked pull request in a batch", () => {
       changes: [parser],
       at: AT,
     });
-    run(at.home, "push", "--quiet", "origin", `${batch.head}:refs/heads/infinitary-batch/40`);
+    run(at.home, "push", "--quiet", "origin", `${batch.head}:refs/heads/heygm-batch/40`);
     const rebuiltOn = change(at, {
       taskId: "task-zones-rebuilt",
       title: stacked.title,
       files: { "src/zones.ts": "export const zone = 'Etc/UTC';\n" },
-      from: "origin/infinitary-batch/40",
+      from: "origin/heygm-batch/40",
       approvedAt: 3_000,
     });
     const rebuilt: BatchChange = {

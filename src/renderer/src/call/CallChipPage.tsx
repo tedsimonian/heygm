@@ -15,7 +15,7 @@ export function isCallChipPage(): boolean {
 const noop = () => {};
 
 /**
- * The call's chip over other apps (docs/live-voice/chip-over-other-apps.md): the call Infinitary's
+ * The call's chip over other apps (docs/live-voice/chip-over-other-apps.md): the call HeyGM's
  * window holds, drawn for display alone - the window takes no keys or clicks. The main process
  * makes it for a call and destroys it at the call's end.
  */
@@ -23,7 +23,7 @@ export function CallChipPage() {
   const language = useSyncExternalStore(onLanguageChange, currentLanguage);
   const [call, setCall] = useState<SharedCall | null>(null);
   useEffect(() => {
-    const api = window.infinitary.voice;
+    const api = window.heygm.voice;
     const stop = api.onSharedCall(setCall);
     void api
       .sharedCall()

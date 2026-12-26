@@ -114,8 +114,8 @@ describe("adding by a listing", () => {
     const h = await listedHarness(desk.dir, { policy: () => policy });
     try {
       h.list(listed("panel", "tokyo-clock", [["1.0.0", commit]]));
-      // The list itself lives under infinitary-labs, which allows nothing it lists.
-      policy = installSources(["git:github.com/infinitary-labs"]);
+      // The list itself lives under tedsimonian, which allows nothing it lists.
+      policy = installSources(["git:github.com/tedsimonian"]);
       const ask = () => h.installer.install({ source: "listed", spec: "tokyo-clock" });
       expect(await ask()).toContain("allows adding runbooks and panels only from");
       expect(h.state.fetched).toEqual([]);
@@ -159,7 +159,7 @@ describe("adding by a listing", () => {
       h.state.index = null;
       expect(await ask("tokyo-clock")).toContain("could not be read");
       h.state.index = { version: 2 };
-      expect(await ask("tokyo-clock")).toContain("An update to Infinitary may");
+      expect(await ask("tokyo-clock")).toContain("An update to HeyGM may");
       h.list(
         listed("panel", "tokyo-clock", [["1.0.0", commit]], { withdrawn: { reason: "gone" } }),
       );
@@ -240,7 +240,7 @@ describe("adding by a listing", () => {
   // The plan's spec: "The copy added is byte for byte the listed commit's files."
   it("keeps the committed bytes whatever this computer's git settings do to a checkout", async () => {
     const desk = authorDesk();
-    const settings = join(scratchDir("infinitary-listed-git-"), "gitconfig");
+    const settings = join(scratchDir("heygm-listed-git-"), "gitconfig");
     // Git for Windows' own default, and a filter as Git LFS adds one.
     writeFileSync(
       settings,

@@ -184,7 +184,7 @@ describe("fileArgument", () => {
   // INF-18205: the listing failed when this file ran before another had built the run's database image,
   // since journeys load tests/helpers/database.ts outside Vitest. So the image it names is always missing.
   it("selects exactly its own file in Playwright's own listing", () => {
-    const image = join(scratchDir("infinitary-journey-listing-"), "image.db");
+    const image = join(scratchDir("heygm-journey-listing-"), "image.db");
     const listed = JSON.parse(
       execFileSync(
         process.execPath,
@@ -209,7 +209,7 @@ describe("fileArgument", () => {
 
 describe("the journey groups command", () => {
   const run = (group: string) => {
-    const dir = scratchDir("infinitary-journey-groups-");
+    const dir = scratchDir("heygm-journey-groups-");
     const bin = join(dir, "bin");
     mkdirSync(bin);
     const log = join(dir, "pnpm.log");

@@ -235,7 +235,7 @@ export class SecretAuthorityChanges {
         owner,
         next,
         authority.devices,
-        "Confirm the exact change to your saved Secrets decisions shown in Infinitary.",
+        "Confirm the exact change to your saved Secrets decisions shown in HeyGM.",
         authority.revision,
       ),
     );

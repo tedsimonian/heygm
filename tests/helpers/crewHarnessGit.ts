@@ -42,7 +42,7 @@ import { scratchDir } from "./scratchDirs";
 
 /** A project folder on main with one empty commit, named as the task's project. */
 export function gitRepo(name = "meterlab") {
-  const dir = scratchDir("infinitary-crew-git-");
+  const dir = scratchDir("heygm-crew-git-");
   execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
   execFileSync("git", [
     "-C",
@@ -337,7 +337,7 @@ export async function approved(
     ? (tasks: import("@core/tasks/taskService").TaskService) =>
         new ChangePresentations({
           tasks,
-          mediaDir: () => scratchDir("infinitary-kept-story-"),
+          mediaDir: () => scratchDir("heygm-kept-story-"),
           head: async () => forge.headSha,
         })
     : undefined;
@@ -349,7 +349,7 @@ export async function approved(
   // Each conversation after the builder's has a saved file that exists, as a real one's does,
   // so a wake that names its transcript (`CrewSessions.savedConversation`) finds it; the
   // builder keeps the stand-in's own token.
-  const saved = where.conversations ? scratchDir("infinitary-crew-conversations-") : undefined;
+  const saved = where.conversations ? scratchDir("heygm-crew-conversations-") : undefined;
   const conversationFile = (n: number) =>
     saved && n > 1 ? join(saved, `s${n}.jsonl`) : `/tmp/s${n}.jsonl`;
   const conversationFor = (spec: SessionSpec): FakeCrewmate => {

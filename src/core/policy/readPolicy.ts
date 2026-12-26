@@ -52,7 +52,7 @@ import { windowsPowerShellEnv } from "../storage/ownerOnly";
  */
 
 /** The configuration profile's preference domain on a Mac. */
-export const POLICY_DOMAIN = "com.getinfinitary.infinitary";
+export const POLICY_DOMAIN = "com.heygm.heygm";
 export const POLICY_FILE = "managed-policy.json";
 export const POLICY_DROP_IN = "managed-policy.d";
 /** A configuration profile's own keys start with this; they are the profile's, not the policy's. */
@@ -65,7 +65,7 @@ const PROFILE_OWN_KEYS = "Payload";
  */
 const MANUAL_PROFILE_MARK = "_manualProfile";
 /** The Windows policy key, read under both HKLM and HKCU. */
-export const POLICY_REGISTRY_KEY = "SOFTWARE\\Policies\\Infinitary";
+export const POLICY_REGISTRY_KEY = "SOFTWARE\\Policies\\HeyGM";
 
 /** The Windows hives whose policy key is read: the machine's, then this account's. */
 export type PolicyHive = "HKLM" | "HKCU";
@@ -119,20 +119,20 @@ export function policyPlacesFor(
     const user = accountName();
     return {
       profiles: { folder: "/Library/Managed Preferences", ...(user ? { user } : {}) },
-      folders: ["/Library/Application Support/Infinitary"],
+      folders: ["/Library/Application Support/HeyGM"],
     };
   }
   if (platform === "win32") {
-    const fixed = win32.join(WINDOWS_PROGRAM_DATA, "Infinitary");
+    const fixed = win32.join(WINDOWS_PROGRAM_DATA, "HeyGM");
     const named = env.ProgramData || env.ALLUSERSPROFILE;
     const folders = [fixed];
     if (named) {
-      const folder = win32.join(named, "Infinitary");
+      const folder = win32.join(named, "HeyGM");
       if (folder.toLowerCase() !== fixed.toLowerCase()) folders.push(folder);
     }
     return { folders, registry: { key: POLICY_REGISTRY_KEY, hives: ["HKLM", "HKCU"] } };
   }
-  return { folders: [posix.join("/etc", "infinitary")] };
+  return { folders: [posix.join("/etc", "heygm")] };
 }
 
 /** What the reader asks of the system, so a test can stand in for `reg.exe` alone. */
@@ -777,7 +777,7 @@ const LIST_ENTRY = /^[1-9][0-9]*$/;
 
 /**
  * The allow list the Group Policy template writes as a list policy, whose key
- * the editor empties rather than removes (docs-site/public/policy/Infinitary.admx).
+ * the editor empties rather than removes (docs-site/public/policy/HeyGM.admx).
  * The template's other list, `policyKeys`, reads its emptied key as no keys
  * where the address is read (`addressConfigOf`).
  */

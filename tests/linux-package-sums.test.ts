@@ -29,24 +29,24 @@ import { scratchDir } from "./helpers/scratchDirs";
 // installing, fetches a damaged copy once more, and fails naming each file
 // when the second copy is damaged too.
 
-const DEB = "infinitary-0.1.30-linux-amd64.deb";
-const RPM = "infinitary-0.1.30-x86_64.rpm";
-const APPIMAGE = "infinitary-0.1.30-linux-x86_64.AppImage";
-const ARM64_DEB = "infinitary-0.1.30-linux-arm64.deb";
-const ARM64_RPM = "infinitary-0.1.30-linux-aarch64.rpm";
-const ARM64_APPIMAGE = "infinitary-0.1.30-linux-arm64.AppImage";
+const DEB = "heygm-0.1.30-linux-amd64.deb";
+const RPM = "heygm-0.1.30-x86_64.rpm";
+const APPIMAGE = "heygm-0.1.30-linux-x86_64.AppImage";
+const ARM64_DEB = "heygm-0.1.30-linux-arm64.deb";
+const ARM64_RPM = "heygm-0.1.30-linux-aarch64.rpm";
+const ARM64_APPIMAGE = "heygm-0.1.30-linux-arm64.AppImage";
 const FILES: Record<string, string> = {
   [DEB]: "!<arch>\ndebian-binary   ".repeat(4096),
   [RPM]: "rpm bytes ".repeat(2048),
   [APPIMAGE]: "appimage bytes ".repeat(8192),
-  "aur/PKGBUILD": "pkgname=infinitary-bin\n",
+  "aur/PKGBUILD": "pkgname=heygm-bin\n",
   "nix/package.nix": "{ stdenv }: stdenv.mkDerivation { }\n",
 };
 const ARM64_FILES: Record<string, string> = {
   [ARM64_DEB]: "!<arch>\ndebian-arm64    ".repeat(4096),
   [ARM64_RPM]: "rpm arm64 ".repeat(2048),
   [ARM64_APPIMAGE]: "appimage arm64 ".repeat(8192),
-  "aur/PKGBUILD": "pkgname=infinitary-bin\narch=('aarch64')\n",
+  "aur/PKGBUILD": "pkgname=heygm-bin\narch=('aarch64')\n",
   "nix/package.nix": "{ stdenv }: stdenv.mkDerivation { }\n",
 };
 
@@ -354,12 +354,12 @@ describe("the check job's fetch of the Linux packages", () => {
     const job = fetchInJob(["cut-short", "cut-short"]);
     expect([job.passed, job.fetches, job.installed]).toEqual([false, 2, undefined]);
     expect(job.lines[1]).toMatch(
-      /^::error title=Damaged download%2C twice::.*infinitary-0\.1\.30-linux-amd64\.deb differs: 4096 bytes/,
+      /^::error title=Damaged download%2C twice::.*heygm-0\.1\.30-linux-amd64\.deb differs: 4096 bytes/,
     );
   });
 
   it("is how every check job of linux-packages.yml gets the packages, with the build's own list", () => {
-    const workflow = loadYamlFile(".github/workflows/linux-packages.yml") as {
+    const workflow = loadYamlFile(".github/upstream-workflows/linux-packages.yml") as {
       jobs: Record<string, { outputs?: Record<string, string>; steps: Step[] }>;
     };
     const { build, check: checkJob } = workflow.jobs as Record<
@@ -401,8 +401,10 @@ describe("the check job's fetch of the Linux packages", () => {
 type Job = { uses?: string; outputs?: Record<string, string>; steps?: Step[] };
 type Workflow = { jobs?: Record<string, Job> };
 
-const release = loadYamlFile(".github/workflows/release.yml") as Workflow;
-const packagesWorkflow = loadYamlFile(".github/workflows/linux-packages.yml") as Workflow & {
+const release = loadYamlFile(".github/upstream-workflows/release.yml") as Workflow;
+const packagesWorkflow = loadYamlFile(
+  ".github/upstream-workflows/linux-packages.yml",
+) as Workflow & {
   on: { workflow_call: { outputs?: Record<string, { value: string }> } };
 };
 
@@ -467,7 +469,7 @@ function releaseInputs(
 
 describe("a release's fetch of the Linux packages", () => {
   it("hands both builds' own lists to the release that calls linux-packages.yml", () => {
-    expect(release.jobs?.linux?.uses).toBe("./.github/workflows/linux-packages.yml");
+    expect(release.jobs?.linux?.uses).toBe("./.github/upstream-workflows/linux-packages.yml");
     const x64List = built().sums;
     const arm64List = built(ARM64_FILES).sums;
     expect(listOfLinuxJob(x64List, "x64")).toBe(x64List);
@@ -574,8 +576,11 @@ describe("a release's fetch of the Linux packages", () => {
 
   it("is how the WSL computer fetches an earlier run's packages, against that run's list read on its own", () => {
     const steps =
-      (loadYamlFile(".github/workflows/wsl.yml") as { jobs: Record<string, { steps: Step[] }> })
-        .jobs.computer?.steps ?? [];
+      (
+        loadYamlFile(".github/upstream-workflows/wsl.yml") as {
+          jobs: Record<string, { steps: Step[] }>;
+        }
+      ).jobs.computer?.steps ?? [];
     const read = steps.findIndex((step) => step.id === "packages");
     const fetch = steps.findIndex((step) => step.uses === `./${ACTION}`);
     const install = steps.findIndex((step) => step.name === "Install the Ubuntu package");
@@ -608,11 +613,11 @@ describe("a release's fetch of the Linux packages", () => {
     const fetchesPackages = (step: Step) =>
       step.uses?.startsWith("actions/download-artifact") === true &&
       step.with?.name === "linux-packages";
-    for (const file of readdirSync(join(root, ".github/workflows")).filter((name) =>
+    for (const file of readdirSync(join(root, ".github/upstream-workflows")).filter((name) =>
       /\.ya?ml$/.test(name),
     ))
       for (const [name, job] of Object.entries(
-        (loadYamlFile(`.github/workflows/${file}`) as Workflow).jobs ?? {},
+        (loadYamlFile(`.github/upstream-workflows/${file}`) as Workflow).jobs ?? {},
       ))
         if ((job.steps ?? []).some(fetchesPackages)) fetchers.push(`${file}: ${name}`);
     for (const folder of readdirSync(join(root, ".github/actions"))) {

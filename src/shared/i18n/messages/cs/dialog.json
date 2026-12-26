@@ -5,9 +5,9 @@
   "dialogChoose": "Vybrat",
   "dialogExport": "Exportovat",
   "dialogLeaveIt": "Nechat tak",
-  "dialogOnceClosedDetail": "Použijte jeho okno. Pokud se žádné okno nezobrazilo, možná ještě dokončuje svou práci a aplikaci Infinitary tu můžete otevřít, jakmile se zavře.",
-  "dialogOpenInDock": "Aplikace Infinitary už je otevřená.",
-  "dialogOpenInDockDetail": "Okno zobrazíte kliknutím na Infinitary v Docku.",
+  "dialogOnceClosedDetail": "Použijte jeho okno. Pokud se žádné okno nezobrazilo, možná ještě dokončuje svou práci a aplikaci HeyGM tu můžete otevřít, jakmile se zavře.",
+  "dialogOpenInDock": "Aplikace HeyGM už je otevřená.",
+  "dialogOpenInDockDetail": "Okno zobrazíte kliknutím na HeyGM v Docku.",
   "dialogOpenOnceClosed": "Otevřít tady, až se zavře",
-  "dialogSandboxOffPackageDetail": "Sandbox odděluje webové stránky a karty od zbytku vašeho počítače. Tento systém aplikaci Infinitary nedovolí ho vytvořit (například v kontejneru), takže Infinitary běží bez něj."
+  "dialogSandboxOffPackageDetail": "Sandbox odděluje webové stránky a karty od zbytku vašeho počítače. Tento systém aplikaci HeyGM nedovolí ho vytvořit (například v kontejneru), takže HeyGM běží bez něj."
 }

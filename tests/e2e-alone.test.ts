@@ -198,9 +198,9 @@ describe("the run-alone pass on Linux and the Mac", () => {
   // guard refuses it after its rounds pass.
   it("names the pass's tag and --no-deps to each test's own run, which the native route's guard admits", () => {
     const admitted = {
-      INFINITARY_CHECKS: "ci",
-      INFINITARY_SELECTED_MAC: "1",
-      INFINITARY_LOAD_HOLD: "selected-native-proof",
+      HEYGM_CHECKS: "ci",
+      HEYGM_SELECTED_MAC: "1",
+      HEYGM_LOAD_HOLD: "selected-native-proof",
     };
     // playwright.config.ts hands the guard the runner's arguments after "test".
     const guard = (args: string[], env: NodeJS.ProcessEnv = admitted) =>
@@ -219,7 +219,7 @@ describe("the run-alone pass on Linux and the Mac", () => {
         MAC_ONLY_TAG,
       ]);
       expect(guard(args) === undefined, lane).toBe(process.platform === "darwin");
-      expect(guard(args, { ...admitted, INFINITARY_LOAD_HOLD: "" })).toContain("journeys.yml");
+      expect(guard(args, { ...admitted, HEYGM_LOAD_HOLD: "" })).toContain("journeys.yml");
     }
     // A pass that keeps no tag, as on Linux, names none, and stays outside the native exception.
     const untagged = aloneRunArguments(plain, "out/alone");

@@ -13,10 +13,7 @@ import { type CardIntent, cardEvidence, foldCards, type IntentEvidence } from ".
 type Snapshot = { of: string; with?: Record<string, unknown> }[];
 const fixture = JSON.parse(
   readFileSync(
-    resolve(
-      __dirname,
-      "../../ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneIntents.json",
-    ),
+    resolve(__dirname, "../../ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhoneIntents.json"),
     "utf8",
   ),
 ) as {

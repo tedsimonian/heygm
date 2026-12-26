@@ -5,7 +5,7 @@ import type { AccountModel, Options } from "./runner.ts";
 import { COMPARE_LIMITS, COMPARE_MODEL } from "./claudeCodeCompareScore.ts";
 import { type GateRequest, type InputGate, startInputGate } from "./inputGate.ts";
 
-export type CompareSeat = "firstmate" | "infinitary" | "plain";
+export type CompareSeat = "firstmate" | "heygm" | "plain";
 export type CompareCase = { group: string; seat: CompareSeat; digest: string };
 export type MeteredPhase = {
   env: InputGate["env"];
@@ -35,7 +35,7 @@ export function comparedSignIn(registry: string, accountId: string): string {
   return JSON.stringify(row ? SIGN_IN.map((field) => row[field]) : null);
 }
 
-/** The filing and building seats spend the same Infinitary trial budget. */
+/** The filing and building seats spend the same HeyGM trial budget. */
 export function comparisonMeter(ceiling: number, options: Options, upstream?: string) {
   let used = 0;
   let current: { group: string; gate: InputGate; wallMs: number; blocked?: string; abort: () => void } | undefined;

@@ -46,7 +46,7 @@ function plantSkill(home: string, name: string, description: string): void {
 
 /** The computer's own home folder, which the home's crew must never read once the home sends its set. */
 function computerHome(): void {
-  const own = scratchDir("infinitary-personal-computer-");
+  const own = scratchDir("heygm-personal-computer-");
   put(join(own, "AGENTS.md"), "The computer's own rule.\n");
   plantSkill(own, "computer-rivets", "The computer's own skill.");
   vi.stubEnv("HOME", own);
@@ -62,7 +62,7 @@ async function servedOn(at: Awaited<ReturnType<typeof placed>>, turn: number): P
 describe("the home's personal instructions on a computer that runs work", () => {
   it("keeps one fingerprint on both computers after an edit on the home, and its crew never reads the computer's own files", async () => {
     computerHome();
-    const home = scratchDir("infinitary-personal-home-");
+    const home = scratchDir("heygm-personal-home-");
     put(join(home, "AGENTS.md"), "The home's first rule.\n");
     plantSkill(home, "home-rivets", "The home's skill.");
     put(join(home, ".agents", "skills", "home-rivets", "scripts", "count.sh"), "echo 2\n");
@@ -136,7 +136,7 @@ describe("the home's personal instructions on a computer that runs work", () => 
   // open conversation's skill scripts were reading, mid-run.
   it("keeps the version an open conversation read until that conversation ends", async () => {
     computerHome();
-    const home = scratchDir("infinitary-personal-home-");
+    const home = scratchDir("heygm-personal-home-");
     put(join(home, "AGENTS.md"), "The home's first rule.\n");
     plantSkill(home, "report-builder", "Builds a report from its own templates.");
     put(
@@ -211,7 +211,7 @@ describe("the home's personal instructions on a computer that runs work", () => 
     "lets a version go once no conversation opened from it, even when %s",
     async (failure) => {
       computerHome();
-      const home = scratchDir("infinitary-personal-home-");
+      const home = scratchDir("heygm-personal-home-");
       put(join(home, "AGENTS.md"), "The home's first rule.\n");
       const failed = new Error(`At this open ${failure}.`);
       const nameFails = failure === "the commit name could not be read";

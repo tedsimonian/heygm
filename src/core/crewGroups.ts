@@ -12,10 +12,10 @@ import { hostPlatform } from "./platform";
  * plan, part 2). The app's own processes, and the first mate's model client, stay
  * in the app's group outside it.
  *
- *   infinitary.slice                 CPUWeight
- *   └ infinitary-crew.slice          CPUWeight, MemoryHigh, MemoryMax, MemorySwapMax
- *     └ infinitary-crew-<task>.slice  one per task, its programs' memory counted together
- *       └ infinitary-task-<task>-<n>.scope   one per program the app started
+ *   heygm.slice                 CPUWeight
+ *   └ heygm-crew.slice          CPUWeight, MemoryHigh, MemoryMax, MemorySwapMax
+ *     └ heygm-crew-<task>.slice  one per task, its programs' memory counted together
+ *       └ heygm-task-<task>-<n>.scope   one per program the app started
  *
  * The crew slice runs at a lower processor weight, Linux's counterpart of the
  * Mac's below-the-UI clamp (`atUtilityQos`), and holds every task program under
@@ -32,8 +32,8 @@ import { hostPlatform } from "./platform";
  * keeps the app running (`asTaskProgram`).
  */
 
-export const CREW_SLICE = "infinitary-crew.slice";
-const CREW_PARENT_SLICE = "infinitary.slice";
+export const CREW_SLICE = "heygm-crew.slice";
+const CREW_PARENT_SLICE = "heygm.slice";
 /** Below the default 100 every other user slice and service runs at. */
 export const CREW_CPU_WEIGHT = 20;
 const GIB = 1024 ** 3;
@@ -117,7 +117,7 @@ export function ownerWord(owner: string): string {
 }
 
 export function taskSlice(owner: string): string {
-  return `infinitary-crew-${ownerWord(owner)}.slice`;
+  return `heygm-crew-${ownerWord(owner)}.slice`;
 }
 
 export type CrewGroupsOff =
@@ -293,14 +293,14 @@ async function detect(host: CrewHost): Promise<CrewGroups> {
   let oomPolicy = true;
   let probe = await host.run(
     systemdRun,
-    [...scopeArgs(CREW_SLICE, "infinitary-probe", true), "true"],
+    [...scopeArgs(CREW_SLICE, "heygm-probe", true), "true"],
     env,
   );
   if (!probe.ok) {
     oomPolicy = false;
     probe = await host.run(
       systemdRun,
-      [...scopeArgs(CREW_SLICE, "infinitary-probe", false), "true"],
+      [...scopeArgs(CREW_SLICE, "heygm-probe", false), "true"],
       env,
     );
   }
@@ -397,7 +397,7 @@ export function inTaskGroup(
 ): { args: string[]; runtimeDir: string } | undefined {
   const groups = current;
   if (groups.kind !== "on") return undefined;
-  const unit = `infinitary-task-${ownerWord(owner)}-${randomBytes(4).toString("hex")}`;
+  const unit = `heygm-task-${ownerWord(owner)}-${randomBytes(4).toString("hex")}`;
   if (launched.size >= MAX_LAUNCHED) {
     const oldest = launched.keys().next().value;
     if (oldest !== undefined) launched.delete(oldest);

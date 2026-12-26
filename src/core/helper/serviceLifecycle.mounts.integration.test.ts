@@ -11,7 +11,7 @@ import { agentUnit } from "./serviceLifecycle";
 // it took its mount down; after every end the unit lets go of the mounts nothing serves.
 describe("what a Linux unit does once its run has ended", () => {
   const uid = process.getuid?.() ?? 1000;
-  const app = "infinitary-0.8.19-alpha.180-linux-arm64.AppImage";
+  const app = "heygm-0.8.19-alpha.180-linux-arm64.AppImage";
   const dead = "/tmp/.mount_infiniKq3Lb2";
   const live = "/tmp/.mount_infiniZ0pW7d";
   const theirs = "/tmp/.mount_infiniR8sTn1";
@@ -42,7 +42,7 @@ describe("what a Linux unit does once its run has ended", () => {
       keepAlive: { afterFailure: {} },
       env: {},
     });
-    const dir = scratchDir("infinitary-left-mounts-");
+    const dir = scratchDir("heygm-left-mounts-");
     const bin = join(dir, "bin");
     const record = join(dir, "record");
     mkdirSync(bin);

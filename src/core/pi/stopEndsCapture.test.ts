@@ -119,7 +119,7 @@ it("a stop ends a capture its window never answers at once, and hands back the m
       ? { call: { name: "capture_panel", arguments: { id: PANEL } } }
       : { text: "Answered.", stop: "complete" };
   });
-  const root = scratchDir("infinitary-stop-capture-");
+  const root = scratchDir("heygm-stop-capture-");
   const runtime = await codexStandInRuntime(service.url, join(root, "store"), PROVIDER, MODEL);
   const asks: OwnWindowAsked[] = [];
   let askedWindow!: () => void;

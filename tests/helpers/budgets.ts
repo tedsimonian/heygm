@@ -16,14 +16,14 @@ import {
  * "Grade durations only on a quiet run, as journeys already do").
  *
  * A duration measured on a host running other work grades the load, not the
- * code, so only a run on a quiet host with INFINITARY_PERF_BUDGETS=1 holds a
+ * code, so only a run on a quiet host with HEYGM_PERF_BUDGETS=1 holds a
  * test to its budget: `verify.yml`'s on-demand `perf` input. On every other
  * run a journey's and a unit test's waits run on the load clock below. The
  * e2e budgets read this through `tests/e2e/perf.ts`; vitest's test and hook
  * limits and its waits read the clock `startUnitLoadClock` starts, through
  * the patches of `@vitest/runner` and `vitest` (`patches/`).
  */
-export const GRADES_BUDGETS = process.env.INFINITARY_PERF_BUDGETS === "1";
+export const GRADES_BUDGETS = process.env.HEYGM_PERF_BUDGETS === "1";
 
 export { type DeadlineTimer, LOAD_CLOCK_TICK_MS, type LoadClock, waitCap };
 
@@ -101,7 +101,7 @@ export function startLoadClock(
   return { ...clock, stop: () => clearInterval(ticker) };
 }
 
-const CLOCK = Symbol.for("infinitary.loadClock");
+const CLOCK = Symbol.for("heygm.loadClock");
 const scope = globalThis as { [CLOCK]?: LoadClock };
 
 /** The native phone launcher opts its Node failure timers into the same clock as journeys. */
@@ -128,7 +128,7 @@ export function startCommandLoadClock(): () => void {
   };
 }
 
-const UNIT_CLOCK = Symbol.for("infinitary.unitLoadClock");
+const UNIT_CLOCK = Symbol.for("heygm.unitLoadClock");
 
 /**
  * A vitest worker's clock, which the patched `@vitest/runner` and `vitest`

@@ -24,7 +24,7 @@ function stubVoiceApi(where: Promise<{ where: "helper" | "window" }>) {
     })),
     transcribe: vi.fn(async (_audio: Float32Array) => ({ text: "from the helper" })),
   };
-  vi.stubGlobal("window", { infinitary: { voice } });
+  vi.stubGlobal("window", { heygm: { voice } });
   return voice;
 }
 

@@ -84,12 +84,12 @@ describe("the emulator shapes", () => {
 
 describe("an AVD's config.ini", () => {
   const written =
-    "AvdId=infinitary-phone-low\nhw.ramSize=2048\nskin.name=pixel_6\nskin.path=/sdk/skins/pixel_6\nhw.lcd.width=1080\n";
+    "AvdId=heygm-phone-low\nhw.ramSize=2048\nskin.name=pixel_6\nskin.path=/sdk/skins/pixel_6\nhw.lcd.width=1080\n";
 
   it("takes each setting where the key stands and adds the missing ones once", () => {
     expect(patchConfig(written, avdSettings("phone-low"))).toBe(
       [
-        "AvdId=infinitary-phone-low",
+        "AvdId=heygm-phone-low",
         "hw.ramSize=4096",
         "skin.name=720x1600",
         "hw.lcd.width=720",

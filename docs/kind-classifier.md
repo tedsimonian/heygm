@@ -119,7 +119,7 @@ The boxed corpus integration exercises this same command against the hermetic cl
 Its test-only clock (`tests/helpers/classifierClock.ts`, preloaded in the scorer child) counts the existing load clock for both deadline forms during ordinary runs; performance runs keep their native 15 s wall deadline.
 The runner's capped limit still ends a stuck integration, and `decisionKindClassifier.test.ts` independently checks the production deadline during session creation, a hung turn and a turn that ignores cancellation.
 The app and a normal scorer invocation never load that test clock.
-`INFINITARY_CLASSIFIER_EVIDENCE_DIR` on the integration optionally keeps the scored report, command output and served request for inspection, including a failed verdict.
+`HEYGM_CLASSIFIER_EVIDENCE_DIR` on the integration optionally keeps the scored report, command output and served request for inspection, including a failed verdict.
 
 `--cases <file>` scores a separate labelled boundary corpus rather than treating synthetic contrasts as recorded first mate spawns.
 Each JSONL row carries its source provenance (`task-excerpt` or `synthetic`) and an expected kind beside the actual input words and constraints, and may carry a hand `lane`, `quick` or `deep`.

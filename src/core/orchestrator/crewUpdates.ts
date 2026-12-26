@@ -97,11 +97,11 @@ export const HELD_ASK_AGAIN_MS = 10_000;
 const UPDATE_PAUSE_NOTE = said("recordNoteCrewPausedForUpdate");
 
 /** Why a task this computer's own update stopped has not carried on (`stopForUpdate`). */
-const LOCAL_UPDATE_WAIT = "Infinitary is being updated";
+const LOCAL_UPDATE_WAIT = "HeyGM is being updated";
 
 /** Why a task its computer's update paused has not carried on (`notePaused`). */
 function remoteUpdateWait({ computer, restart }: RemoteUpdate): string {
-  return `Infinitary on ${computer} is being ${restart ? "restarted" : "updated"}`;
+  return `HeyGM on ${computer} is being ${restart ? "restarted" : "updated"}`;
 }
 
 /**
@@ -118,10 +118,10 @@ export function updatePauseLine(
   restart?: boolean,
 ): string {
   if (computer === undefined)
-    return `${title} paused while Infinitary is updated. It carries on after the update.`;
+    return `${title} paused while HeyGM is updated. It carries on after the update.`;
   if (behind)
-    return `${title} waits for Infinitary on ${computer} to be updated. It carries on once ${computer} is.`;
-  return `${title} paused while Infinitary on ${computer} is ${restart ? "restarted" : "updated"}. It carries on once ${computer} is back.`;
+    return `${title} waits for HeyGM on ${computer} to be updated. It carries on once ${computer} is.`;
+  return `${title} paused while HeyGM on ${computer} is ${restart ? "restarted" : "updated"}. It carries on once ${computer} is back.`;
 }
 
 /** What the crew's updates reach of the supervisor beyond its options. */
@@ -367,7 +367,7 @@ export class CrewUpdates {
     this.host.restarts.recordRestartOutcome(
       taskId,
       "waiting",
-      `Infinitary on ${computer} must be updated first`,
+      `HeyGM on ${computer} must be updated first`,
     );
     if (waiting) return;
     this.options.tasks.note(taskId, said("recordNoteCrewWaitsForUpdateOn", { computer }), {

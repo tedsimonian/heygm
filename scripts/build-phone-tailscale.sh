@@ -28,7 +28,7 @@ fi
 
 mkdir -p "$OUT_DIR"
 OUT_ABS="$(cd "$OUT_DIR" && pwd)"
-WORK="$(mktemp -d "${TMPDIR:-/tmp}/infinitary-libtailscale.XXXXXX")"
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/heygm-libtailscale.XXXXXX")"
 cleanup() { rm -rf "$WORK"; }
 trap cleanup EXIT
 

@@ -3,7 +3,7 @@
   "bedrockAddressMoved": "Adresa {host} teď vede jinam než v době, kdy byla schválena. Pro schválení se znovu přihlaste k Amazon Bedrock.",
   "bedrockAddressNotFound": "Adresu {host} se nepodařilo najít.",
   "bedrockAddressPlainHttp": "Prosté http je jen pro adresu na tomto počítači: použijte adresu https vaší organizace.",
-  "bedrockAddressRefused": "Adresa {host} vede tam, kam se aplikace Infinitary nepřipojuje.",
+  "bedrockAddressRefused": "Adresa {host} vede tam, kam se aplikace HeyGM nepřipojuje.",
   "bedrockSecureConnectionFailed": "Připojení k adrese {host} se nepodařilo zabezpečit. Zkontrolujte, že tento počítač důvěřuje jejímu certifikátu.",
   "bedrockSignInAddress": "Zadejte adresu Amazon Bedrock vaší organizace.",
   "bedrockSignInApproveLocal": "Požadavky půjdou na adresu {host}, na tomto počítači.",

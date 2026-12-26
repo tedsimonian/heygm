@@ -16,12 +16,12 @@ import { LOAD_CLOCK_TICK_MS, type LoadClock, tickedLoadClock } from "../helpers/
  * click. So the clock ticks on a beat both answer: the page's own timer, then
  * the command process's reading. A stall of either - a frozen page, or a
  * command process blocked on a shared runner's starved disk - holds the beat,
- * and the clock stops with it. A graded run (INFINITARY_PERF_BUDGETS=1) keeps
+ * and the clock stops with it. A graded run (HEYGM_PERF_BUDGETS=1) keeps
  * the wall clock. The browser project runs this file first, before each file
  * (vitest.config.ts).
  */
 
-const UNIT_CLOCK = Symbol.for("infinitary.unitLoadClock");
+const UNIT_CLOCK = Symbol.for("heygm.unitLoadClock");
 const scope = globalThis as { [UNIT_CLOCK]?: LoadClock };
 
 /** The clock this page's limits and waits run on: none on a graded run. */

@@ -39,7 +39,7 @@ const macRestartTools = {
   signal: "/bin/kill",
   sleep: "/bin/sleep",
   log: "/usr/bin/log",
-  sampleDirectory: "/private/var/tmp/infinitary-fseventsd.XXXXXXXX",
+  sampleDirectory: "/private/var/tmp/heygm-fseventsd.XXXXXXXX",
 };
 
 /** The same fixed operation is used by Terminal and by macOS authorization. */

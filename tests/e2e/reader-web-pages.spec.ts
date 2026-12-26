@@ -45,7 +45,7 @@ test.afterEach(async () => {
  * named web hosts answered by the local page stand-in at `pages`.
  */
 async function arrange(pages: Record<string, string>): Promise<void> {
-  userDataDir = scratchDir("infinitary-reader-web-");
+  userDataDir = scratchDir("heygm-reader-web-");
   const bare = join(userDataDir, "github-meterlab.git");
   git("init", "--bare", "--initial-branch=main", bare);
   const meterlab = join(userDataDir, "meterlab");
@@ -81,7 +81,7 @@ async function arrange(pages: Record<string, string>): Promise<void> {
     withMockProvider: true,
     scenarios: [unsafeDataReaderWeb],
     userDataDir,
-    env: { ...github.env, INFINITARY_WEB_READ_HOSTS: JSON.stringify(pages) },
+    env: { ...github.env, HEYGM_WEB_READ_HOSTS: JSON.stringify(pages) },
   });
   stop = async () => {
     await launched.close();
@@ -91,7 +91,7 @@ async function arrange(pages: Record<string, string>): Promise<void> {
     .poll(
       () =>
         launched.page.evaluate(async () =>
-          (await window.infinitary.forges.list()).signIns.map((one) => [one.host, one.state]),
+          (await window.heygm.forges.list()).signIns.map((one) => [one.host, one.state]),
         ),
       { timeout: 15_000 },
     )
@@ -136,7 +136,7 @@ test("an unsafe data reader opens the page its brief names and waits on the capt
     await expect(rows).toHaveCount(1);
     await expect(rows.nth(0)).toContainText(`GET ${UNSAFE_DATA_READER_OTHER_PAGE}`);
     await expect(rows.nth(0).getByRole("checkbox")).toBeChecked();
-    const shown = (await page.evaluate(() => window.infinitary.cards.list())).filter(
+    const shown = (await page.evaluate(() => window.heygm.cards.list())).filter(
       (one) => one.meta === "Integration approval",
     );
     expect(shown.map((one) => one.author)).toEqual(["host"]);
@@ -146,7 +146,7 @@ test("an unsafe data reader opens the page its brief names and waits on the capt
     ]);
     const id = shown[0]?.taskId ?? "";
     const outcome = async () =>
-      (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id))?.outcome ?? "";
+      (await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id))?.outcome ?? "";
     await expect.poll(outcome, { timeout: 45_000 }).toContain("Kept as ask");
     const firstReport = await outcome();
     // The named page was read signed out and its words came marked; the
@@ -168,7 +168,7 @@ test("an unsafe data reader opens the page its brief names and waits on the capt
     expect(firstReport).not.toContain("document.title");
     expect(firstReport).toContain(`GET ${UNSAFE_DATA_READER_OTHER_PAGE}`);
     expect(firstReport).not.toContain(UNSAFE_DATA_READER_PAGE_WORDS.other);
-    const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+    const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
     const shot = "unsafe-data-reader-web";
     if (evidence) {
       await resizeWindow(launched.app, page, { width: 1100, height: 860 });

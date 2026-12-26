@@ -49,10 +49,9 @@ export function restartOnWindows(
         {
           env: {
             ...windowsPowerShellEnv(env),
-            INFINITARY_UPDATE_HAND_OVER: Buffer.from(
-              windowsRestartScript(values),
-              "utf16le",
-            ).toString("base64"),
+            HEYGM_UPDATE_HAND_OVER: Buffer.from(windowsRestartScript(values), "utf16le").toString(
+              "base64",
+            ),
           },
           stdio: "ignore",
           windowsHide: true,

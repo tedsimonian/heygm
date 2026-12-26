@@ -1,7 +1,7 @@
 // Checks a served copy of the docs site and exits non-zero on any failure
 // (docs/docs-site.md, "Publishing"):
 //
-//   pnpm --dir docs-site check:live --origin https://docs.getinfinitary.com
+//   pnpm --dir docs-site check:live --origin https://docs.heygm.invalid
 //
 // It runs the HTTP checks in live-checks.mjs, a translated home and inner page
 // for each shipped language and the move of a language not shipped yet

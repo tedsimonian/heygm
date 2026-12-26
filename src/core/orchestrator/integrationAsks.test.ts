@@ -1079,7 +1079,7 @@ describe("a place's own question on its confirmation card", () => {
   // message, its question line and its four choices in Google's order.
   const question = {
     message: "**Send an email** to lena@ortiz-studio.com?\n\nSubject: Paid <invoice 2214>",
-    question: "Allow Infinitary to use send_message for these recipients?",
+    question: "Allow HeyGM to use send_message for these recipients?",
     options: [
       { value: "ALLOW_ONCE", label: "Allow once" },
       { value: "ALLOW_AUDIENCE_ALWAYS", label: "Always allow for these recipients" },
@@ -1168,7 +1168,7 @@ describe("a place's own question on its confirmation card", () => {
 
   // INF-9048, the captain's answer "Always allow this tool: one question per send after one
   // click": on Gmail's question about the send itself, Always allow this tool is the default
-  // while Infinitary asks before each send, and Allow once while the action is Always allowed;
+  // while HeyGM asks before each send, and Allow once while the action is Always allowed;
   // the card is drawn again when the captain changes that rule.
   it("makes Always allow this tool the default on a send's own question while the action asks, and follows the rule", async () => {
     let rule: "ask" | "allow" = "ask";
@@ -1225,7 +1225,7 @@ describe("a place's own question on its confirmation card", () => {
       "Always allow this tool ghost",
       "Don't allow secondary",
     ]);
-    // INF-10361: at Always allowed nothing of Infinitary's asks, so the Always line says
+    // INF-10361: at Always allowed nothing of HeyGM's asks, so the Always line says
     // that after an Always choice nothing asks before the send.
     expect(drawn().body).toContain(escapeCardText(integrationsConfirmNothingAsks(words)));
     // INF-10361: Google's question is the only one before the call, so it shows the crewmate's reason.
@@ -1241,7 +1241,7 @@ describe("a place's own question on its confirmation card", () => {
 
   // INF-9048: "Reads and step questions keep Allow once", and so does a question kept before
   // the app named the call it asks about, whatever the action's rule. The captain's answer on
-  // its review: "Keep Allow once when Infinitary did not ask about that send".
+  // its review: "Keep Allow once when HeyGM did not ask about that send".
   it("keeps Allow once the default on a read step's question, a read's, one kept before it named its call, and a send the app ran with no card of its own", async () => {
     const h = setup(fakeCrewmate(), {
       integrations: {
@@ -1424,7 +1424,7 @@ describe("a place's own question on its confirmation card", () => {
     const step = {
       ...question,
       message: "**Read** this email?",
-      question: "Allow Infinitary to use get_message for this email?",
+      question: "Allow HeyGM to use get_message for this email?",
       step: "get_message",
     };
     const card = integrationApprovalCard(

@@ -212,7 +212,7 @@ export const DIAGNOSTIC_EVENTS = {
     fields: {},
   },
   ios_launch: {
-    description: "Phone: the Infinitary app started on a phone joined to this computer.",
+    description: "Phone: the HeyGM app started on a phone joined to this computer.",
     fields: { device },
   },
   ios_opened: {

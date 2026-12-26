@@ -143,7 +143,7 @@ async function meterlab(project: {
         absentChecks: {
           headSha: head,
           evidence:
-            ".github/workflows/lint.yml runs on pull_request and on push to main only; a pushed task branch starts no run.",
+            ".github/upstream-workflows/lint.yml runs on pull_request and on push to main only; a pushed task branch starts no run.",
           localGate: `pnpm lint passed at ${head}`,
         },
       });

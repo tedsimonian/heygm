@@ -111,7 +111,7 @@ async function placedStart(said: ComputerSignIns | null, picks: string | undefin
   // An origin makes the scratch project one a computer that runs work can take; no network call follows.
   execFileSync(
     "git",
-    ["-C", path, "remote", "add", "origin", "https://github.com/infinitary-labs/example.git"],
+    ["-C", path, "remote", "add", "origin", "https://github.com/tedsimonian/example.git"],
     { stdio: "ignore" },
   );
   const repo = (await h.repos.setup({ kind: "adopt", path, name: "example" })).repo;

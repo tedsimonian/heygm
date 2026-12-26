@@ -1,14 +1,14 @@
 ---
 title: Quand votre CI accepte peu d’exécutions à la fois
-description: Limitez les exécutions des vérifications d’un projet à ce que ses exécuteurs peuvent prendre, dans ses propres fichiers de CI, et voyez comment Infinitary lit une exécution qui attend dans cette file.
+description: Limitez les exécutions des vérifications d’un projet à ce que ses exécuteurs peuvent prendre, dans ses propres fichiers de CI, et voyez comment HeyGM lit une exécution qui attend dans cette file.
 ---
 
 Chaque équipier qui pousse une branche, et chaque lot de changements que vous avez approuvés, lance une exécution des vérifications de votre projet.
 Quand votre CI a peu d’exécuteurs, ces exécutions peuvent s’accumuler et se ralentir les unes les autres.
-Infinitary ne fixe aucune limite de son côté : la limite se trouve dans les fichiers de CI de votre projet, où votre CI l’applique à tout le monde, humains compris.
+HeyGM ne fixe aucune limite de son côté : la limite se trouve dans les fichiers de CI de votre projet, où votre CI l’applique à tout le monde, humains compris.
 Cette page donne les lignes pour GitHub Actions, GitLab CI et Bitbucket Pipelines.
 
-## Comment Infinitary lit une exécution en attente {#how-infinitary-reads-a-waiting-run}
+## Comment HeyGM lit une exécution en attente {#how-heygm-reads-a-waiting-run}
 
 Une exécution que votre CI retient jusqu’à la fin d’une autre se lit comme en attente dans la file de sa CI, et non comme en cours.
 La ligne des vérifications de la tâche, les Vérifications de la carte de fusion, le panneau Lots et ce que lit l’équipage le disent tous, avec la durée d’attente, par exemple « en attente dans la file de sa CI depuis 40 min ».
@@ -24,7 +24,7 @@ Les lots ne changent pas : ils se forment, s’exécutent et fusionnent comme a
 Ajoutez un bloc `concurrency` au workflow qui lance vos vérifications.
 Le premier groupe arrête une version remplacée de la même branche : quand un équipier pousse à nouveau, l’exécution de l’ancienne version est annulée.
 Le second groupe, sur le job, laisse passer une exécution lourde à la fois et fait attendre les autres dans l’ordre.
-Les lots utilisent des branches dont le nom commence par `infinitary-batch/`, si bien qu’un lot a sa propre place et n’attend jamais derrière l’exécution d’une tâche.
+Les lots utilisent des branches dont le nom commence par `heygm-batch/`, si bien qu’un lot a sa propre place et n’attend jamais derrière l’exécution d’une tâche.
 
 ```yaml
 concurrency:
@@ -35,7 +35,7 @@ jobs:
   test:
     concurrency:
       # one heavy run at a time; the batch in its own place
-      group: heavy-${{ startsWith(github.head_ref || github.ref_name, 'infinitary-batch/') && 'batch' || 'other' }}
+      group: heavy-${{ startsWith(github.head_ref || github.ref_name, 'heygm-batch/') && 'batch' || 'other' }}
       queue: max
 ```
 
@@ -48,7 +48,7 @@ Ces lignes ont été exécutées telles quelles sur un dépôt de test : les ex
 ### Garder queue: max sur un groupe partagé {#keep-queue-max-on-a-shared-group}
 
 Sans `queue: max`, GitHub ne garde qu’une exécution en attente dans un groupe : une exécution en attente plus récente annule la plus ancienne.
-Infinitary lit une vérification annulée comme échouée, si bien que l’exécution d’un lot annulée ainsi retient ce lot jusqu’à ce qu’elle soit relancée.
+HeyGM lit une vérification annulée comme échouée, si bien que l’exécution d’un lot annulée ainsi retient ce lot jusqu’à ce qu’elle soit relancée.
 
 ## GitLab CI {#gitlab-ci}
 
@@ -61,7 +61,7 @@ workflow:
   auto_cancel:
     on_new_commit: interruptible
   rules:
-    - if: $CI_COMMIT_BRANCH =~ /^infinitary-batch\//
+    - if: $CI_COMMIT_BRANCH =~ /^heygm-batch\//
       variables:
         RUN_PLACE: batch
     - when: always
@@ -80,7 +80,7 @@ Ces lignes suivent la documentation de GitLab et n’ont pas été exécutées s
 ## Bitbucket Pipelines {#bitbucket-pipelines}
 
 Un `concurrency-group` sur une étape laisse tourner une seule étape du groupe à la fois dans tout le dépôt, et les autres attendent.
-Donnez aux étapes des branches `infinitary-batch/` un groupe à elles.
+Donnez aux étapes des branches `heygm-batch/` un groupe à elles.
 
 ```yaml
 pipelines:
@@ -91,7 +91,7 @@ pipelines:
         script:
           - ./run-tests
   branches:
-    "infinitary-batch/**":
+    "heygm-batch/**":
       - step:
           name: Test
           concurrency-group: heavy-batch

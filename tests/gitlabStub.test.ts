@@ -709,7 +709,7 @@ describe("a saved story through the real GitLab forge and the stand-in", () => {
 
   async function arrange() {
     const { gitlab, forge } = await forgeOver("gitlab.com", { [STORY_BRANCH]: HEAD });
-    const root = scratchDir("infinitary-gitlab-story-");
+    const root = scratchDir("heygm-gitlab-story-");
     const media = join(root, "cards");
     const worktree = join(root, "work");
     mkdirSync(media);
@@ -1016,7 +1016,7 @@ describe("a saved story through the real GitLab forge and the stand-in", () => {
       expect(description.startsWith("Reviewer note: looks good.\n\nCloses #24\n\n")).toBe(true);
       const region = at.tasks.delivery.changePresentation(TASK)?.published?.region ?? "";
       expect(description.split(region)).toHaveLength(2);
-      expect(description).not.toContain("infinitary-story");
+      expect(description).not.toContain("heygm-story");
       expect(description).toContain("The pipeline passed for this version\\.");
       expect(at.tasks.delivery.changePresentation(TASK)?.published?.revision).toBe(second);
       expect(description).not.toContain("Story ");

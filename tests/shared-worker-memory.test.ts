@@ -24,18 +24,18 @@ const KEEP_BYTES = 256 * 1024 ** 2;
 const LIMIT_BYTES = 192 * 1024 ** 2;
 
 function runFixture(): FileRun[] {
-  const runs = scratchDir("infinitary-shared-worker-runs-");
+  const runs = scratchDir("heygm-shared-worker-runs-");
   const env = hostEnv({
-    TMPDIR: scratchDir("infinitary-shared-worker-tmp-"),
-    INFINITARY_SHARED_WORKER_RUNS: runs,
-    INFINITARY_SHARED_WORKER_KEEP: String(KEEP_BYTES),
-    INFINITARY_SHARED_WORKER_LIMIT: String(LIMIT_BYTES),
+    TMPDIR: scratchDir("heygm-shared-worker-tmp-"),
+    HEYGM_SHARED_WORKER_RUNS: runs,
+    HEYGM_SHARED_WORKER_KEEP: String(KEEP_BYTES),
+    HEYGM_SHARED_WORKER_LIMIT: String(LIMIT_BYTES),
   });
   // The fixture run is a Vitest of its own, not a worker of this one.
   delete env.VITEST;
   delete env.VITEST_POOL_ID;
   delete env.VITEST_WORKER_ID;
-  delete env.INFINITARY_UNIT_TEMP_ROOT_OWNED;
+  delete env.HEYGM_UNIT_TEMP_ROOT_OWNED;
   const run = spawnSync(
     process.execPath,
     [

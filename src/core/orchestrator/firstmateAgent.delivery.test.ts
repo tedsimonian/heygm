@@ -58,7 +58,7 @@ describe("FirstmateAgent answer delivery", () => {
       integrations: (supervisor) =>
         new IntegrationsService({
           bindings: [notesBinding()],
-          store: new IntegrationSettingsStore(scratchDir("infinitary-agent-integrations-")),
+          store: new IntegrationSettingsStore(scratchDir("heygm-agent-integrations-")),
           asks: {
             keep: (taskId, ask) => f.tasks.delivery.keepWriteAsk(taskId, ask),
             keepForFirstmate: (ask) => supervisor.integrationAsks.askIntegrationForFirstmate(ask),
@@ -563,7 +563,7 @@ describe("FirstmateAgent answer delivery", () => {
       silent: true,
       seedTasks: [{ id: "t58", title: "Check if PR 58 merged", status: "idle" }],
     });
-    initOverflowDir(scratchDir("infinitary-retry-files-"));
+    initOverflowDir(scratchDir("heygm-retry-files-"));
     const messageFiles: MessageFile[] = [];
     withPastedFiles("", [{ name: "notes.txt", text: "Check the attached result." }], messageFiles);
     await g.agent.converse({ text: "is PR 58 merged?", taskId: "t58", messageFiles });

@@ -69,7 +69,7 @@ export type SecretUsesThereOptions = {
   takesCheckedAgain?: () => boolean;
   /** Whether the home reads a failed run's typed reason (`secret-use-failure`); an older one refuses it. */
   takesFailure?: () => boolean;
-  /** Infinitary's own command folders here, which a protected run may never name (`task-command`). */
+  /** HeyGM's own command folders here, which a protected run may never name (`task-command`). */
   commandFolders?: readonly string[];
   /**
    * Where this task's receipts are kept on this computer's disk, never a

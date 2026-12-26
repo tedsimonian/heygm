@@ -37,7 +37,7 @@ async function batchOfTwo() {
 // merges with a receipt for each change; any other commit on the branch is combined over.
 describe("a commit of generated files the project's checks pushed on the batch", () => {
   const GENERATED = "chore(phone): regenerate the phone's generated files in the batch";
-  const BRANCH = "infinitary-batch/3fa9c1d2";
+  const BRANCH = "heygm-batch/3fa9c1d2";
 
   /** The checks push one commit on `parent`, which git reads as generated files on it. */
   function checksPush(home: Awaited<ReturnType<typeof batchOfTwo>>, parent: string): string {
@@ -154,7 +154,7 @@ describe("a project whose batch took a generated commit", () => {
     expect(home.heard.combinedRegenerates).toEqual([undefined]);
 
     const combined = home.open().head;
-    home.host.branches.set("infinitary-batch/3fa9c1d2", `9e${combined.slice(2)}`);
+    home.host.branches.set("heygm-batch/3fa9c1d2", `9e${combined.slice(2)}`);
     home.host.generated.set(`9e${combined.slice(2)}`, {
       parent: combined,
       title: "chore(phone): regenerate the phone's generated files in the batch",
@@ -170,7 +170,7 @@ describe("a project whose batch took a generated commit", () => {
     expect(home.heard.triedRegenerates.at(-1)).toBe(true);
 
     // A push the record never kept is combined over: that combine settles them too.
-    home.host.branches.set("infinitary-batch/3fa9c1d2", "1d0e2f3a4b5c6d7e8f9012345678901234567890");
+    home.host.branches.set("heygm-batch/3fa9c1d2", "1d0e2f3a4b5c6d7e8f9012345678901234567890");
     await home.pass();
     expect(home.heard.combinedRegenerates.at(-1)).toBe(true);
     expect(home.record().regenerated).toBe(regenerated);

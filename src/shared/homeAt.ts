@@ -15,7 +15,7 @@ import {
  * Setting the first mate up on another computer over SSH, from the welcome
  * screen's Another computer (docs/first-launch.md, "Setting it up from
  * here"). Seven steps: read its SSH key, sign in, check its system, send
- * Infinitary, start the first mate there with the copy's own
+ * HeyGM, start the first mate there with the copy's own
  * `start-at-boot`, connect from here as Join by its address does, and
  * connect a subscription for it, which is the view's own first launch. The
  * first five are one request of the first mate here (`inf:devices:home-at`),
@@ -29,7 +29,7 @@ export const homeAtOptionsSchema = z.strictObject({
   confirm: z.string().min(1).max(160).optional(),
   /** That account's password, typed once; never kept. */
   password: z.string().min(1).max(1024).optional(),
-  /** Their yes to making an ordinary account named infinitary there, after a root sign-in. */
+  /** Their yes to making an ordinary account named heygm there, after a root sign-in. */
   account: z.literal(true).optional(),
 });
 export type HomeAtOptions = z.infer<typeof homeAtOptionsSchema>;
@@ -42,7 +42,7 @@ export type HomeAtOptions = z.infer<typeof homeAtOptionsSchema>;
  * - `root`: a root sign-in on a Mac, where no account is made for it.
  * - `no-systemd`: a Linux computer with no systemd, which starts nothing at boot.
  * - `no-curl`: a Linux computer with no curl, which this computer asks for a link with.
- * - `controls`: the Infinitary open there controls a first mate on another computer.
+ * - `controls`: the HeyGM open there controls a first mate on another computer.
  * - `no-link`: something there answered the link request but made no link, so one may run there.
  * - `not-started`: the copy's `start-at-boot` did not start it there.
  * - `cancelled`: the person pressed Cancel; it stopped at the next step.
@@ -81,7 +81,7 @@ const linuxInstallsSchema: z.ZodType<LinuxInstalls> = z.strictObject({
 
 /**
  * One answer: the key line, the password once, the question before making
- * an account, the offer to connect where Infinitary already runs, a stop at
+ * an account, the offer to connect where HeyGM already runs, a stop at
  * a step, or the first mate started there with what the screen says of it.
  */
 export const homeAtAnswerSchema = z.union([
@@ -97,7 +97,7 @@ export const homeAtAnswerSchema = z.union([
     name: z.string().min(1).max(255),
   }),
   z.strictObject({
-    /** Infinitary already runs for that account there: connect to it instead. */
+    /** HeyGM already runs for that account there: connect to it instead. */
     asks: z.literal("runs"),
     address: z.string().min(1).max(255),
     name: z.string().min(1).max(255),

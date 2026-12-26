@@ -84,9 +84,9 @@ export type DevicePairingOptions = {
    */
   ownSid?: () => string | null | undefined;
   /**
-   * A development run's stand-in for another Mac (`INFINITARY_JOINS_FROM_ANOTHER_MAC`):
+   * A development run's stand-in for another Mac (`HEYGM_JOINS_FROM_ANOTHER_MAC`):
    * every device joins as from another Mac, so two apps on one Mac read as
-   * two Macs, as `INFINITARY_DEVICE_NAME` makes them say.
+   * two Macs, as `HEYGM_DEVICE_NAME` makes them say.
    */
   joinsFromAnotherMac?: boolean;
   /**

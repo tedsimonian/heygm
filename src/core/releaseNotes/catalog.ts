@@ -861,7 +861,7 @@ export function coveredCommits(
  * runs under plain Node before any install and reads no app module;
  * scripts/resolve-release.sh repeats it in its own pattern.
  */
-export const OUTSIDE_PULL_REQUEST_TRAILER = "Infinitary-Outside-Pull-Request";
+export const OUTSIDE_PULL_REQUEST_TRAILER = "HeyGM-Outside-Pull-Request";
 
 const OUTSIDE_PULL_REQUEST_LINE = new RegExp(
   `^${OUTSIDE_PULL_REQUEST_TRAILER}: [^\\s/]+/[^\\s#]+#[1-9][0-9]*$`,

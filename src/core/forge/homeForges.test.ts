@@ -38,7 +38,7 @@ describe("a Bitbucket sign-in at the home", () => {
     // Bitbucket's /user answers every token it still accepts; git on the
     // project refused the first one (a token missing a repository scope).
     const accepted = new Set([FIRST_KEY]);
-    vi.stubEnv("INFINITARY_BITBUCKET_API_URL", API);
+    vi.stubEnv("HEYGM_BITBUCKET_API_URL", API);
     vi.stubGlobal(
       "fetch",
       vi.fn<typeof fetch>(async (input, init) => {
@@ -125,7 +125,7 @@ describe("the stamp a project's kept answers are held under", () => {
       [FIRST_KEY]: "{7c1f2a3e-0001-4b7e-9d43-1f0f2b9a7c11}",
       [NEW_KEY]: "{7c1f2a3e-0002-4b7e-9d43-1f0f2b9a7c11}",
     };
-    vi.stubEnv("INFINITARY_BITBUCKET_API_URL", API);
+    vi.stubEnv("HEYGM_BITBUCKET_API_URL", API);
     vi.stubGlobal(
       "fetch",
       vi.fn<typeof fetch>(async (_input, init) => {
@@ -205,7 +205,7 @@ describe("the account a pasted project is added with, read from the host", () =>
     [SECOND_KEY]: { nickname: "octo-work", uuid: "{5f1c2a3b-0000-4000-8000-000000000002}" },
   };
   async function twoAccounts(secondRead: number) {
-    vi.stubEnv("INFINITARY_BITBUCKET_API_URL", API);
+    vi.stubEnv("HEYGM_BITBUCKET_API_URL", API);
     vi.stubGlobal(
       "fetch",
       vi.fn<typeof fetch>(async (input, init) => {

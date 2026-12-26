@@ -619,7 +619,7 @@ export function setup(
     /** Each change tried against the open batch's version. */
     tried: [] as { head: string; batch: string }[],
   };
-  const names = ["infinitary-batch/3fa9c1d2", "infinitary-batch/8be04a67"];
+  const names = ["heygm-batch/3fa9c1d2", "heygm-batch/8be04a67"];
   let named = 0;
   /**
    * A new branch name for each batch the app forms, as its random ones are: the first two as

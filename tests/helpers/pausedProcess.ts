@@ -106,7 +106,7 @@ function changeCounts(pid: number, name: "NtSuspendProcess" | "NtResumeProcess",
  * to lift this one.
  */
 function linuxPauses(pid: number): Pauses {
-  const group = join(CGROUPS, `infinitary-test-${randomUUID()}`);
+  const group = join(CGROUPS, `heygm-test-${randomUUID()}`);
   const write = (file: string, text: string) =>
     execFileSync("sudo", ["-n", "tee", join(group, file)], {
       input: text,

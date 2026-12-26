@@ -221,7 +221,7 @@ export class BitbucketClient {
         true,
       );
     }
-    const boundary = `----infinitary${randomBytes(12).toString("hex")}`;
+    const boundary = `----heygm${randomBytes(12).toString("hex")}`;
     const name = bitbucketDownloadName(file.filename);
     const head = Buffer.from(
       `--${boundary}\r\nContent-Disposition: form-data; name="files"; filename="${name}"\r\nContent-Type: ${file.contentType}\r\n\r\n`,

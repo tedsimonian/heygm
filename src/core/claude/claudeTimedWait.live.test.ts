@@ -32,19 +32,19 @@ import { createClaudeSessionFactory } from "./session";
  * `check_back` without a background sleep, and whether the first request
  * after the reopen read the conversation from the cache.
  *
- * OPT-IN ONLY (`INFINITARY_CLAUDE_TIMED_WAIT_LIVE=1`), never in CI: it spends
+ * OPT-IN ONLY (`HEYGM_CLAUDE_TIMED_WAIT_LIVE=1`), never in CI: it spends
  * two turns of the person's plan and waits several minutes. The Claude
  * client itself sends at most `MODEL_TURNS_PER_PROMPT` model requests a
  * turn (its `maxTurns`, checked before each request), and the probe refuses
  * a third turn: at most 8 requests, the cost the captain was asked to allow,
  * besides the client's own recovery of an answer cut short by its output
- * cap. It never starts a sign-in. `INFINITARY_CLAUDE_TIMED_WAIT_OUT` names a file for the
+ * cap. It never starts a sign-in. `HEYGM_CLAUDE_TIMED_WAIT_OUT` names a file for the
  * readings. Stand-ins: the workspace (a plain folder), the routing (this
  * model) and the first mate (its wakes are only kept).
  */
 
-const LIVE = process.env.INFINITARY_CLAUDE_TIMED_WAIT_LIVE === "1";
-const OUT = process.env.INFINITARY_CLAUDE_TIMED_WAIT_OUT;
+const LIVE = process.env.HEYGM_CLAUDE_TIMED_WAIT_LIVE === "1";
+const OUT = process.env.HEYGM_CLAUDE_TIMED_WAIT_OUT;
 const PUBLISH_MINUTES = 6;
 /** Below this the crewmate did not take the brief's "about 6 minutes" as its wait. */
 const SHORTEST_WAIT_MINUTES = 5;
@@ -170,7 +170,7 @@ describe.runIf(LIVE)("a Claude crewmate that waits for time, on this login", () 
     const clientClock = new Ticker();
     // The client keeps its own scratch, which it never removes, in
     // /tmp/claude-<uid> unless CLAUDE_CODE_TMPDIR names a folder.
-    const clientTmp = scratchDir("infinitary-claude-timed-wait-live-tmp-");
+    const clientTmp = scratchDir("heygm-claude-timed-wait-live-tmp-");
     const factory = createClaudeSessionFactory({
       configDir,
       clock: clientClock,
@@ -407,15 +407,15 @@ describe.runIf(LIVE)("a Claude crewmate that waits for time, on this login", () 
  * client's transcript, on the brief's words. The lifetime scenario runs one short turn on the default
  * lifetime and one with five-minute caching forced.
  *
- * OPT-IN ONLY (`INFINITARY_CLAUDE_QUIET_LOOK_LIVE=1`), never in CI: a wait
+ * OPT-IN ONLY (`HEYGM_CLAUDE_QUIET_LOOK_LIVE=1`), never in CI: a wait
  * scenario takes about two hours and three turns of the person's plan.
- * `INFINITARY_CLAUDE_TIMED_WAIT_OUT` names a file for the readings.
+ * `HEYGM_CLAUDE_TIMED_WAIT_OUT` names a file for the readings.
  * Stand-ins: the workspace (a plain folder), the routing (this model), the
  * first mate (its wakes are only kept) and, for the run, the forge's
  * reading of the watched run; the fill scenarios set the watch or the hold
  * on the record and run the host's clock ahead.
  */
-const QUIET_LOOK_LIVE = process.env.INFINITARY_CLAUDE_QUIET_LOOK_LIVE === "1";
+const QUIET_LOOK_LIVE = process.env.HEYGM_CLAUDE_QUIET_LOOK_LIVE === "1";
 const LOOK_WAIT_MINUTES = 90;
 const LOOK_WORDS = "Nothing new has arrived; this message only keeps your conversation ready.";
 
@@ -438,7 +438,7 @@ function quietLookHarness(options: {
 }) {
   const configDir = defaultClaudeConfigDir();
   const clientClock = new Ticker();
-  const clientTmp = scratchDir("infinitary-claude-quiet-look-live-tmp-");
+  const clientTmp = scratchDir("heygm-claude-quiet-look-live-tmp-");
   const factory = createClaudeSessionFactory({
     configDir,
     clock: clientClock,

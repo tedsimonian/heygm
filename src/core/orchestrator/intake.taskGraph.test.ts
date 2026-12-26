@@ -1659,7 +1659,7 @@ describe("parent tasks with planned children", () => {
     tasks.note("rep2", "working copy removed - 1 commit not in yet saved first", {
       news: false,
       data: {
-        saved: { ref: "refs/infinitary/kept/rep2", sha: "abc", dirty: false, unlandedCommits: 1 },
+        saved: { ref: "refs/heygm/kept/rep2", sha: "abc", dirty: false, unlandedCommits: 1 },
       },
     });
     await supervisor.intake.commission({
@@ -1669,7 +1669,7 @@ describe("parent tasks with planned children", () => {
     });
     await tick();
     const kept = builder.promptCalls.at(-1) ?? "";
-    expect(kept).toContain("its work is saved in the repository at refs/infinitary/kept/rep2");
+    expect(kept).toContain("its work is saved in the repository at refs/heygm/kept/rep2");
     expect(kept).not.toContain("Its work is on branch");
 
     seedTask(tasks, {

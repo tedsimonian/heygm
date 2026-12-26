@@ -393,7 +393,7 @@ test("ending bounded access makes the next exact read ask again", async () => {
 
 // Intent: INF-15946's plan, part 1, from the captain's ask for "a setting that
 // makes a secret never ask the user for approval (always allow for any usage
-// from within infinitary)": Always allow on the approval card runs the shown
+// from within heygm)": Always allow on the approval card runs the shown
 // use and sets the key to Always allowed, so any later run of it needs no card;
 // decisions saved earlier keep matching, stay listed and stay removable.
 // Kept from INF-1690's accepted plan: "The page lists saved decisions with
@@ -544,8 +544,8 @@ test("Always allow on the approval card sets the key, and decisions saved earlie
 
     // The window cannot add a decision: a save that adds one changes nothing.
     const added = await page.evaluate(async () => {
-      const view = await window.infinitary.secrets.view();
-      return window.infinitary.secrets.action({
+      const view = await window.heygm.secrets.view();
+      return window.heygm.secrets.action({
         kind: "save-rules",
         rules: [...view.rules, { id: "added", effect: "never", secret: "website-preview" }],
       });

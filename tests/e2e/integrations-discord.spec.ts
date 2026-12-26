@@ -49,7 +49,7 @@ test.afterEach(async () => {
  *   mate's card opens the setup with nothing started; removing the row
  *   leaves the note that opens the Developer Portal.
  * - Data: the stand-in Discord (`tests/helpers/discordStandIn.ts`),
- *   reached in Discord's place through `INFINITARY_DISCORD_URL`, for one
+ *   reached in Discord's place through `HEYGM_DISCORD_URL`, for one
  *   bot that is in no server until the step that adds it.
  * - Completion signal: the setup's server line, the row's account and
  *   actions, the stand-in's record of the token on each request, and the
@@ -58,13 +58,13 @@ test.afterEach(async () => {
  * - Shared resources: none.
  */
 test("Discord connects a bot of the person's own from its setup by keys, and its row lists servers and removal", async () => {
-  const userDataDir = scratchDir("infinitary-discord-");
+  const userDataDir = scratchDir("heygm-discord-");
   const discord = await serveDiscord({ inServer: false });
   try {
     launched = await launchSecrets({
       userDataDir,
       withMockProvider: true,
-      env: { INFINITARY_DISCORD_URL: discord.url },
+      env: { HEYGM_DISCORD_URL: discord.url },
     });
     const { app, page } = launched;
     await app.evaluate(({ shell }) => {
@@ -172,7 +172,7 @@ test("Discord connects a bot of the person's own from its setup by keys, and its
       await expect(tab.locator('[data-integration-discord-row="discord"]')).toContainText(
         m.integrationsDiscordServers({ servers: S.server.name }),
       );
-      const view = await page.evaluate(() => window.infinitary.integrations.list());
+      const view = await page.evaluate(() => window.heygm.integrations.list());
       const bot = view.integrations.find((entry) => entry.id === "discord");
       expect(bot?.name).toBe(DISCORD_NAME);
       expect(bot?.account).toBe(S.bot.username);
@@ -231,7 +231,7 @@ test("Discord connects a bot of the person's own from its setup by keys, and its
 
     await test.step("the first mate's card opens the setup with nothing started", async () => {
       const value = { kind: "discord" };
-      const current = await page.evaluate(() => window.infinitary.integrations.list());
+      const current = await page.evaluate(() => window.heygm.integrations.list());
       const offer = offeredCard("integration-add", value, current);
       await leaveSettings(page);
       await askFirstmate(

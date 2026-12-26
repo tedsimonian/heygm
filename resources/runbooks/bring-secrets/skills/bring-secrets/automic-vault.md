@@ -2,7 +2,7 @@
 
 Automic Vault keeps secrets in the macOS Keychain and never prints one.
 It hands secrets only to a program it starts (`av inject +NAME ... -- <program>`), after its own approval window names the asking and receiving programs.
-A bring makes Infinitary start `av inject` with `/usr/bin/env -0` as the receiving program and read what it prints, so the captain presses twice: once on Infinitary's card and once in Automic Vault's window.
+A bring makes HeyGM start `av inject` with `/usr/bin/env -0` as the receiving program and read what it prints, so the captain presses twice: once on HeyGM's card and once in Automic Vault's window.
 One name can hold a value used everywhere (Automic Vault's Global Value) and a value for each project folder (a Project Value); Automic Vault picks the nearest project folder at or above the folder the command runs in, and the global value when none matches.
 
 This recipe follows Automic Vault's published documents; it has not been tried against the app yet, so say in your report what happened at each step.
@@ -15,7 +15,7 @@ This recipe follows Automic Vault's published documents; it has not been tried a
 3. Names with the value used everywhere: that same `av list --project-directory=/ --json`.
    It prints an array of `name`, `source` (`global`, `project` or `missing`) and, for a project value, `projectDirectory`; never a value.
    Keep the names whose `source` is `global`.
-4. For each Infinitary project, by its folder from the `{{tool:tasks}}` tool: `av list --project-directory='<project folder>' --json`.
+4. For each HeyGM project, by its folder from the `{{tool:tasks}}` tool: `av list --project-directory='<project folder>' --json`.
    Keep the names whose `source` is `project`: they are that project's values.
    A `projectDirectory` above the project's folder is a value several folders share; it is still the value this project uses, so bring it with this project's place.
 
@@ -27,13 +27,13 @@ Automic Vault never hands out its hardened sign-ins, SSH keys or GPG keys: they 
 One bring for the value used everywhere, run in `/`, with no place:
 
 ```sh
-infinitary-secrets-axi bring --id av-global --reason 'Move the secrets the captain keeps in Automic Vault into Secrets' --from '{"tool":"Automic Vault","source":{"run":["av","inject","--allow-missing-keys","+API_TOKEN","+DATABASE_URL","--","/usr/bin/env","-0"],"folder":"/"},"reads":"env0","secrets":[{"name":"API_TOKEN"},{"name":"DATABASE_URL"}]}'
+heygm-secrets-axi bring --id av-global --reason 'Move the secrets the captain keeps in Automic Vault into Secrets' --from '{"tool":"Automic Vault","source":{"run":["av","inject","--allow-missing-keys","+API_TOKEN","+DATABASE_URL","--","/usr/bin/env","-0"],"folder":"/"},"reads":"env0","secrets":[{"name":"API_TOKEN"},{"name":"DATABASE_URL"}]}'
 ```
 
 One bring per project with project values, run in that project's folder, each secret with the project's name as its place:
 
 ```sh
-infinitary-secrets-axi bring --id av-shop --reason 'Move the Automic Vault values of the shop project into Secrets' --from '{"tool":"Automic Vault","source":{"run":["av","inject","--allow-missing-keys","+API_TOKEN","--","/usr/bin/env","-0"],"folder":"/Users/me/code/shop"},"reads":"env0","secrets":[{"name":"API_TOKEN","place":"shop"}]}'
+heygm-secrets-axi bring --id av-shop --reason 'Move the Automic Vault values of the shop project into Secrets' --from '{"tool":"Automic Vault","source":{"run":["av","inject","--allow-missing-keys","+API_TOKEN","--","/usr/bin/env","-0"],"folder":"/Users/me/code/shop"},"reads":"env0","secrets":[{"name":"API_TOKEN","place":"shop"}]}'
 ```
 
 Every name of one bring goes in one `av inject`, so one approval in Automic Vault covers them all.
@@ -43,11 +43,11 @@ Bring the projects one at a time: wait for each result before the next card.
 
 ## Names the receiving program keeps, and large values
 
-The program Infinitary starts keeps a few of its own variables (`PATH`, `HOME`, `USER`, `LOGNAME`, `LANG`, `LC_ALL`, `LC_CTYPE`, `LC_MESSAGES`, `TZ`, `TMPDIR`, `TERM`).
+The program HeyGM starts keeps a few of its own variables (`PATH`, `HOME`, `USER`, `LOGNAME`, `LANG`, `LC_ALL`, `LC_CTYPE`, `LC_MESSAGES`, `TZ`, `TMPDIR`, `TERM`).
 A secret with one of those names goes on its own through Automic Vault's descriptor mode, read as one exact value:
 
 ```sh
-infinitary-secrets-axi bring --id av-global-tmpdir --reason 'Move the Automic Vault secret named TMPDIR into Secrets' --from '{"tool":"Automic Vault","source":{"run":["av","inject","--mode=fd","+TMPDIR:3","--","/bin/cat","/dev/fd/3"],"folder":"/"},"reads":"value","secrets":[{"name":"TMPDIR"}]}'
+heygm-secrets-axi bring --id av-global-tmpdir --reason 'Move the Automic Vault secret named TMPDIR into Secrets' --from '{"tool":"Automic Vault","source":{"run":["av","inject","--mode=fd","+TMPDIR:3","--","/bin/cat","/dev/fd/3"],"folder":"/"},"reads":"value","secrets":[{"name":"TMPDIR"}]}'
 ```
 
 Descriptor mode needs a fresh approval in Automic Vault each time, accepts no `--allow-missing-keys`, and each value must fit a pipe's buffer.
@@ -61,7 +61,7 @@ An older version (such as 2.7) keeps only values used everywhere, so there are n
 Its `av list` prints the saved names; bring them all in one bring with no place, run in `/`, as the value used everywhere:
 
 ```sh
-infinitary-secrets-axi bring --id av-global --reason 'Move the secrets the captain keeps in Automic Vault into Secrets' --from '{"tool":"Automic Vault","source":{"run":["av","inject","+API_TOKEN","+DATABASE_URL","--","/usr/bin/env","-0"],"folder":"/"},"reads":"env0","secrets":[{"name":"API_TOKEN"},{"name":"DATABASE_URL"}]}'
+heygm-secrets-axi bring --id av-global --reason 'Move the secrets the captain keeps in Automic Vault into Secrets' --from '{"tool":"Automic Vault","source":{"run":["av","inject","+API_TOKEN","+DATABASE_URL","--","/usr/bin/env","-0"],"folder":"/"},"reads":"env0","secrets":[{"name":"API_TOKEN"},{"name":"DATABASE_URL"}]}'
 ```
 
 Leave out `--allow-missing-keys`: the names come straight from `av list`, and this recipe has not confirmed an older version takes the flag.

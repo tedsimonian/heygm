@@ -30,7 +30,7 @@ afterEach(async () => {
 });
 
 async function world(homeChanges: readonly string[]) {
-  const { vault } = await ownStore("infinitary-antigravity-moved-");
+  const { vault } = await ownStore("heygm-antigravity-moved-");
   let signIns: DeviceSignIns | undefined;
   const host = new SignInHost({
     accounts: {

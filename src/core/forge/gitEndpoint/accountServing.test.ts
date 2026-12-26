@@ -64,7 +64,7 @@ const server: ForgeServer = {
 function app() {
   const projects: { account?: string }[] = [];
   const signIns = new ForgeSignIns({
-    store: new ForgeSignInStore(join(scratchDir("infinitary-account-serving-"), "forges")),
+    store: new ForgeSignInStore(join(scratchDir("heygm-account-serving-"), "forges")),
     providers: [],
     servers: [server],
     projectsOn: () => 0,

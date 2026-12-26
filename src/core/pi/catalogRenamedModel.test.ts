@@ -66,7 +66,7 @@ describe("#1975: a model pi.dev renamed in place", () => {
   it("takes pi.dev's name in the quota catalog the Models board reads", async () => {
     vi.stubEnv("PI_OFFLINE", undefined);
     vi.stubGlobal("fetch", standInNetwork());
-    const paths = appPathsFor(scratchDir("infinitary-1975-"));
+    const paths = appPathsFor(scratchDir("heygm-1975-"));
     const auth = await PiAuthService.create(paths);
     const vault = AccountVault.create(paths, { pi: appPiAccountBackend(paths.modelsPath, {}) });
     await vault.warm();

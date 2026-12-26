@@ -31,7 +31,7 @@ function fixture(results: CommandResult[], uploads?: number) {
   writeFileSync(upload, readFileSync("packaging/mac-installation.json"));
   const inputs = {
     upload,
-    target: join(dir, "Infinitary.app"),
+    target: join(dir, "HeyGM.app"),
     journal: join(dir, "submission.json"),
   };
   const calls: string[][] = [];
@@ -253,7 +253,7 @@ describe("release notarization", () => {
   const brokenOff = "7cb8517c-e1ac-435c-a45c-f3c87fa03fa2";
   const connectTimeout = {
     status: 1,
-    stdout: `Conducting pre-submission checks for Infinitary-0.7.1-alpha.556-mac-universal.dmg and initiating connection to the Apple notary service...\nSubmission ID received\n  id: ${brokenOff}\n`,
+    stdout: `Conducting pre-submission checks for HeyGM-0.7.1-alpha.556-mac-universal.dmg and initiating connection to the Apple notary service...\nSubmission ID received\n  id: ${brokenOff}\n`,
     stderr: "Error: HTTPClientError.connectTimeout\n",
   };
 
@@ -359,7 +359,7 @@ describe("disposable installer environment", () => {
       HOME: home,
       CFFIXED_USER_HOME: home,
       LANG: parent.LANG,
-      INFINITARY_LOCAL_CODESIGN_DIR: join(home, "local-codesign"),
+      HEYGM_LOCAL_CODESIGN_DIR: join(home, "local-codesign"),
       PATH: "/usr/bin:/bin:/usr/sbin:/sbin",
       NODE_USE_SYSTEM_CA: "1",
       PI_OFFLINE: "1",
@@ -386,7 +386,7 @@ describe("disposable installer environment", () => {
       const appEnv = {
         HOME: home,
         CFFIXED_USER_HOME: home,
-        INFINITARY_LOCAL_CODESIGN_DIR: join(home, "local-codesign"),
+        HEYGM_LOCAL_CODESIGN_DIR: join(home, "local-codesign"),
         PATH: "/usr/bin:/bin:/usr/sbin:/sbin",
       };
       const parent = {
@@ -406,7 +406,7 @@ describe("disposable installer environment", () => {
       ).not.toThrow();
       expect(child.HOME).toBe(home);
       expect(child.CFFIXED_USER_HOME).toBe(home);
-      expect(child.INFINITARY_LOCAL_CODESIGN_DIR).toBe(appEnv.INFINITARY_LOCAL_CODESIGN_DIR);
+      expect(child.HEYGM_LOCAL_CODESIGN_DIR).toBe(appEnv.HEYGM_LOCAL_CODESIGN_DIR);
       expect(child.APPLE_API_KEY).toBeUndefined();
       expect(appEnv).not.toHaveProperty("GITHUB_ACTIONS");
       expect(appEnv).not.toHaveProperty("RUNNER_ENVIRONMENT");

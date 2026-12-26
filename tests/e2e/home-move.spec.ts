@@ -76,7 +76,7 @@ test.afterEach(async () => {
 
 test("the captain moves the live first mate to a computer that runs work: the old home stops and opens as a window of the new one, and the work mode there hands its work over", async () => {
   test.setTimeout(300_000);
-  const proDir = scratchDir("infinitary-home-move-pro-");
+  const proDir = scratchDir("heygm-home-move-pro-");
   const pro = await launchApp({
     userDataDir: proDir,
     env: MACBOOK,
@@ -84,15 +84,15 @@ test("the captain moves the live first mate to a computer that runs work: the ol
   apps.push(pro);
   const project = projectRepository();
   await pro.page.evaluate(
-    (path) => window.infinitary.repos.setup({ kind: "adopt", path, name: "website" }),
+    (path) => window.heygm.repos.setup({ kind: "adopt", path, name: "website" }),
     project,
   );
 
   // The computer that runs work: its app's data folder, with the work folder inside it.
-  const miniRoot = scratchDir("infinitary-home-move-mini-");
+  const miniRoot = scratchDir("heygm-home-move-mini-");
   const dataDir = join(miniRoot, "work");
   const miniPort = await claimedPort();
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -130,8 +130,8 @@ test("the captain moves the live first mate to a computer that runs work: the ol
       mini = launchApp({
         userDataDir: dirname(dataDir),
         env: {
-          INFINITARY_DEVICE_NAME: "Mac mini",
-          INFINITARY_CONNECTION_LOOPBACK_PORT: String(miniPort),
+          HEYGM_DEVICE_NAME: "Mac mini",
+          HEYGM_CONNECTION_LOOPBACK_PORT: String(miniPort),
         },
       });
       void mini.then((app) => apps.push(app));
@@ -209,7 +209,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
   await test.step("the new home keeps the record: the project, cloned with its branches", async () => {
     if (!mini) throw new Error("The work mode never started the first mate.");
     const home = await mini;
-    const repos = await home.page.evaluate(() => window.infinitary.repos.list());
+    const repos = await home.page.evaluate(() => window.heygm.repos.list());
     const website = repos.find((repo) => repo.name === "website");
     expect(website?.path).toBe(join(miniRoot, "fleet", "website"));
     const branches = execFileSync("git", ["branch", "--format=%(refname:short)"], {
@@ -225,7 +225,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
     const home = await mini;
     expect(atLogin).toBe(true);
     await expect(activityFrame(home.page).locator("[data-feed-row]")).toContainText([
-      m.devicesMovedAtLogin({ from: MACBOOK.INFINITARY_DEVICE_NAME, computer: "Mac mini" }),
+      m.devicesMovedAtLogin({ from: MACBOOK.HEYGM_DEVICE_NAME, computer: "Mac mini" }),
     ]);
   });
 
@@ -234,8 +234,8 @@ test("the captain moves the live first mate to a computer that runs work: the ol
   await test.step("the new home lists the old one with Can run and Can control on", async () => {
     if (!mini) throw new Error("The work mode never started the first mate.");
     const home = await mini;
-    const left = (await home.page.evaluate(() => window.infinitary.devices.list())).find(
-      (device) => device.name === MACBOOK.INFINITARY_DEVICE_NAME,
+    const left = (await home.page.evaluate(() => window.heygm.devices.list())).find(
+      (device) => device.name === MACBOOK.HEYGM_DEVICE_NAME,
     );
     expect(left?.abilities?.control).toMatchObject({ on: true });
     const named = JSON.parse(readFileSync(join(miniRoot, "devices", "standbys.json"), "utf8")) as {
@@ -288,18 +288,18 @@ test("the captain moves the live first mate to a computer that runs work: the ol
  * Shared resources: one loopback port this journey claims.
  */
 async function reachMoveFixture() {
-  const proDir = scratchDir("infinitary-home-move-reach-pro-");
+  const proDir = scratchDir("heygm-home-move-reach-pro-");
   const pro = await launchApp({ userDataDir: proDir, env: MACBOOK });
   apps.push(pro);
 
-  const miniRoot = scratchDir("infinitary-home-move-reach-mini-");
+  const miniRoot = scratchDir("heygm-home-move-reach-mini-");
   const dataDir = join(miniRoot, "work");
   const miniPort = await claimedPort();
   const unreachable = `172.31.254.77:${miniPort}`;
   const loopback = `127.0.0.1:${miniPort}`;
   let offered = [unreachable];
   let destination: Promise<LaunchedApp> | undefined;
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -323,8 +323,8 @@ async function reachMoveFixture() {
       destination = launchApp({
         userDataDir: dirname(dataDir),
         env: {
-          INFINITARY_DEVICE_NAME: "Mac mini",
-          INFINITARY_CONNECTION_LOOPBACK_PORT: String(miniPort),
+          HEYGM_DEVICE_NAME: "Mac mini",
+          HEYGM_CONNECTION_LOOPBACK_PORT: String(miniPort),
         },
       }).then((app) => {
         apps.push(app);
@@ -392,7 +392,7 @@ test("a computer that answers at none of the addresses it would give your device
     await expect(moveNow).toBeDisabled();
     await pro.page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await regionShot(ready, test.info().outputPath("home-move-reach-blocks.png"));
-    if (test.info().repeatEachIndex === 0 && process.env.INFINITARY_TASK_EVIDENCE_DIR)
+    if (test.info().repeatEachIndex === 0 && process.env.HEYGM_TASK_EVIDENCE_DIR)
       await heroShot(pro.app, pro.page, {
         region: ready,
         name: "move-checks-new-computer-answers",
@@ -446,8 +446,8 @@ test("the Ready list checks another address and the move gives it to devices fir
     destination,
     deviceId,
   } = await reachMoveFixture();
-  const viewerDir = scratchDir("infinitary-home-move-witness-");
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+  const viewerDir = scratchDir("heygm-home-move-witness-");
+  const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir: viewerDir,
@@ -548,7 +548,7 @@ test("the Ready list checks another address and the move gives it to devices fir
       "in-reach",
       { timeout: 90_000 },
     );
-    const { added } = await home.page.evaluate(() => window.infinitary.devices.addresses());
+    const { added } = await home.page.evaluate(() => window.heygm.devices.addresses());
     expect(added?.map(({ address }) => address)).toEqual([given]);
   } finally {
     witness.close();
@@ -578,20 +578,20 @@ test("the Ready list checks another address and the move gives it to devices fir
  */
 test("a window a move left out of reach reaches the new first mate at an address the captain types", async () => {
   test.setTimeout(300_000);
-  const proDir = scratchDir("infinitary-home-move-reach-pro-");
+  const proDir = scratchDir("heygm-home-move-reach-pro-");
   const pro = await launchApp({ userDataDir: proDir, env: MACBOOK });
   apps.push(pro);
   const project = projectRepository();
   await pro.page.evaluate(
-    (path) => window.infinitary.repos.setup({ kind: "adopt", path, name: "website" }),
+    (path) => window.heygm.repos.setup({ kind: "adopt", path, name: "website" }),
     project,
   );
-  const miniRoot = scratchDir("infinitary-home-move-reach-mini-");
+  const miniRoot = scratchDir("heygm-home-move-reach-mini-");
   const dataDir = join(miniRoot, "work");
   const miniPort = await claimedPort();
   const staleAddress = `127.0.0.1:${await claimedPort()}`;
   const given = `localhost:${miniPort}`;
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -615,8 +615,8 @@ test("a window a move left out of reach reaches the new first mate at an address
       destination.mini = launchApp({
         userDataDir: dirname(dataDir),
         env: {
-          INFINITARY_DEVICE_NAME: "Mac mini",
-          INFINITARY_CONNECTION_LOOPBACK_PORT: String(miniPort),
+          HEYGM_DEVICE_NAME: "Mac mini",
+          HEYGM_CONNECTION_LOOPBACK_PORT: String(miniPort),
         },
       });
       void destination.mini.then((app) => apps.push(app));
@@ -702,7 +702,7 @@ test("a window a move left out of reach reaches the new first mate at an address
       .poll(
         () =>
           stranded.page.evaluate(() =>
-            window.infinitary.devices
+            window.heygm.devices
               .thisMac()
               .then((mac) => (mac?.role === "view" ? mac.contact : null)),
           ),
@@ -719,7 +719,7 @@ test("a window a move left out of reach reaches the new first mate at an address
       .poll(
         () =>
           home.page.evaluate(() =>
-            window.infinitary.devices.addresses().then((said) => said.added?.map((a) => a.address)),
+            window.heygm.devices.addresses().then((said) => said.added?.map((a) => a.address)),
           ),
         { timeout: 30_000 },
       )
@@ -728,13 +728,13 @@ test("a window a move left out of reach reaches the new first mate at an address
     const listed = home.page.locator(`[data-added-address="${given}"]`);
     await expect(listed).toBeVisible();
     // Who gave it, by the name the home shows for that window.
-    await expect(listed).toContainText(MACBOOK.INFINITARY_DEVICE_NAME);
+    await expect(listed).toContainText(MACBOOK.HEYGM_DEVICE_NAME);
     await regionShot(
       home.page.locator("[data-added-addresses]"),
       test.info().outputPath("added-addresses.png"),
     );
     const link = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "work" }).then((made) => made.link),
+      window.heygm.devices.invite({ kind: "work" }).then((made) => made.link),
     );
     expect(parsePairingLink(link).at).toBe(`127.0.0.1:${miniPort}`);
     expect(parsePairingLink(link).also).toEqual([given]);
@@ -744,7 +744,7 @@ test("a window a move left out of reach reaches the new first mate at an address
     );
     await expect(listed).toHaveCount(0);
     const after = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "work" }).then((made) => made.link),
+      window.heygm.devices.invite({ kind: "work" }).then((made) => made.link),
     );
     expect(parsePairingLink(after).also ?? []).toEqual([]);
   });
@@ -770,27 +770,27 @@ test("a window a move left out of reach reaches the new first mate at an address
  */
 test("a computer reached only over its built-in Tailscale: the Ready list says it answered over Tailscale, and the move carries that address", async () => {
   test.setTimeout(300_000);
-  const proDir = scratchDir("infinitary-home-move-tailnet-pro-");
-  const miniRoot = scratchDir("infinitary-home-move-tailnet-mini-");
+  const proDir = scratchDir("heygm-home-move-tailnet-pro-");
+  const miniRoot = scratchDir("heygm-home-move-tailnet-mini-");
   const dataDir = join(miniRoot, "work");
   const miniPort = await claimedPort();
   const tailnetPort = await claimedPort();
   const unreachable = `172.31.254.77:${miniPort}`;
   const tailscaleAt = `100.64.0.42:${CONNECTION_PORT}`;
-  const miniDnsName = "infinitary-mac-mini.tail1234.ts.net";
+  const miniDnsName = "heygm-mac-mini.tail1234.ts.net";
   writeTailscaleEnabledFile(proDir, true);
-  const proTailscale = writeTailscaleStandIn(scratchDir("infinitary-home-move-tailnet-pro-ts-"), {
+  const proTailscale = writeTailscaleStandIn(scratchDir("heygm-home-move-tailnet-pro-ts-"), {
     tailscaleIPs: ["100.64.0.77"],
-    dnsName: "infinitary-macbook-pro.tail1234.ts.net",
+    dnsName: "heygm-macbook-pro.tail1234.ts.net",
     dialMap: { [tailscaleAt]: `127.0.0.1:${tailnetPort}` },
   });
   const pro = await launchApp({
     userDataDir: proDir,
-    env: { ...MACBOOK, INFINITARY_TAILSCALE_BIN: proTailscale },
+    env: { ...MACBOOK, HEYGM_TAILSCALE_BIN: proTailscale },
   });
   apps.push(pro);
 
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
   // With built-in Tailscale on, the link names only the home's Tailscale addresses; Mac mini joins at loopback.
   const link = parsePairingLink(invite.link);
   const homePort = splitDialAddress(link.at)?.port;
@@ -804,7 +804,7 @@ test("a computer reached only over its built-in Tailscale: the Ready list says i
   if (!joined.ok) throw new Error(joined.reason);
   const miniTailscale = createClientTailscaleDialer({
     userDataDir: miniRoot,
-    binaryPath: writeTailscaleStandIn(scratchDir("infinitary-home-move-tailnet-mini-ts-"), {
+    binaryPath: writeTailscaleStandIn(scratchDir("heygm-home-move-tailnet-mini-ts-"), {
       tailscaleIPs: ["100.64.0.42"],
       dnsName: miniDnsName,
       listenMap: { [String(CONNECTION_PORT)]: `127.0.0.1:${tailnetPort}` },
@@ -833,8 +833,8 @@ test("a computer reached only over its built-in Tailscale: the Ready list says i
       miniHome = launchApp({
         userDataDir: dirname(dataDir),
         env: {
-          INFINITARY_DEVICE_NAME: "Mac mini",
-          INFINITARY_CONNECTION_LOOPBACK_PORT: String(miniPort),
+          HEYGM_DEVICE_NAME: "Mac mini",
+          HEYGM_CONNECTION_LOOPBACK_PORT: String(miniPort),
         },
       });
       void miniHome.then((app) => apps.push(app));
@@ -868,7 +868,7 @@ test("a computer reached only over its built-in Tailscale: the Ready list says i
     });
     await pro.page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await regionShot(ready, test.info().outputPath("home-move-tailnet-ready.png"));
-    if (test.info().repeatEachIndex === 0 && process.env.INFINITARY_TASK_EVIDENCE_DIR)
+    if (test.info().repeatEachIndex === 0 && process.env.HEYGM_TASK_EVIDENCE_DIR)
       await heroShot(pro.app, pro.page, { region: ready, name: "move-reaches-over-tailscale" });
     const reached = ready.locator('[data-gap="reached"]');
     await expect(reached).toHaveAttribute("data-level", "notes");
@@ -919,7 +919,7 @@ test("a computer reached only over its built-in Tailscale: the Ready list says i
  */
 test("a destination that drops out part way through the copy: the move waits for it, saying so, and carries on once it is back", async () => {
   test.setTimeout(300_000);
-  const proDir = scratchDir("infinitary-home-move-pause-");
+  const proDir = scratchDir("heygm-home-move-pause-");
   const evidence = join(proDir, "crewmates", "task-big", "evidence");
   mkdirSync(evidence, { recursive: true });
   const files = new Map<string, string>();
@@ -931,10 +931,10 @@ test("a destination that drops out part way through the copy: the move waits for
   const pro = await launchApp({ userDataDir: proDir, env: MACBOOK });
   apps.push(pro);
 
-  const miniRoot = scratchDir("infinitary-home-move-mini-");
+  const miniRoot = scratchDir("heygm-home-move-mini-");
   const dataDir = join(miniRoot, "work");
   const miniPort = await claimedPort();
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -959,8 +959,8 @@ test("a destination that drops out part way through the copy: the move waits for
         miniHome = launchApp({
           userDataDir: dirname(dataDir),
           env: {
-            INFINITARY_DEVICE_NAME: "Mac mini",
-            INFINITARY_CONNECTION_LOOPBACK_PORT: String(miniPort),
+            HEYGM_DEVICE_NAME: "Mac mini",
+            HEYGM_CONNECTION_LOOPBACK_PORT: String(miniPort),
           },
         });
         void miniHome.then((app) => apps.push(app));
@@ -1057,14 +1057,14 @@ test("a destination that drops out part way through the copy: the move waits for
 test("a computer short of space for the move offers Look for space to free, which tells the first mate once, only while Computer cleanup is on", async () => {
   test.setTimeout(240_000);
   const pro = await launchApp({
-    userDataDir: scratchDir("infinitary-home-move-look-"),
+    userDataDir: scratchDir("heygm-home-move-look-"),
     env: MACBOOK,
     withMockProvider: true,
   });
   apps.push(pro);
-  const miniRoot = scratchDir("infinitary-home-move-look-mini-");
+  const miniRoot = scratchDir("heygm-home-move-look-mini-");
   const dataDir = join(miniRoot, "work");
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -1100,7 +1100,7 @@ test("a computer short of space for the move offers Look for space to free, whic
   };
 
   await test.step("the space line offers Look for space to free, a Tab stop before Not now", async () => {
-    await pro.page.evaluate(() => window.infinitary.settings.setRunbook("computer-cleanup", true));
+    await pro.page.evaluate(() => window.heygm.settings.setRunbook("computer-cleanup", true));
     await openDevices(pro.page);
     await openReady();
     await expect(look).toBeVisible();
@@ -1124,7 +1124,7 @@ test("a computer short of space for the move offers Look for space to free, whic
       );
     await expect.poll(told, { timeout: 30_000 }).toBe(true);
     await regionShot(ready, test.info().outputPath("home-move-look-pressed.png"));
-    if (test.info().repeatEachIndex === 0 && process.env.INFINITARY_TASK_EVIDENCE_DIR) {
+    if (test.info().repeatEachIndex === 0 && process.env.HEYGM_TASK_EVIDENCE_DIR) {
       await pro.page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
       await heroShot(pro.app, pro.page, { region: ready, name: "move-look-for-space" });
     }
@@ -1133,7 +1133,7 @@ test("a computer short of space for the move offers Look for space to free, whic
   });
 
   await test.step("with Computer cleanup off, the same line offers nothing", async () => {
-    await pro.page.evaluate(() => window.infinitary.settings.setRunbook("computer-cleanup", false));
+    await pro.page.evaluate(() => window.heygm.settings.setRunbook("computer-cleanup", false));
     await openReady();
     await expect(look).toHaveCount(0);
     await regionShot(ready, test.info().outputPath("home-move-look-off.png"));
@@ -1144,7 +1144,7 @@ test("a computer short of space for the move offers Look for space to free, whic
 // answering for nine hours. The Ready list says so before Move now and offers each sign-in there.
 test("a computer with none of the first mate's sign-ins: the Ready list warns that the first mate stops answering there, and its button lands on that computer's sign-ins", async () => {
   test.setTimeout(240_000);
-  const proDir = scratchDir("infinitary-home-move-sign-ins-");
+  const proDir = scratchDir("heygm-home-move-sign-ins-");
   const codex = {
     id: "acct-codex-home",
     providerId: CODEX_PROVIDER_ID,
@@ -1159,9 +1159,9 @@ test("a computer with none of the first mate's sign-ins: the Ready list warns th
   const pro = await launchApp({ userDataDir: proDir, env: MACBOOK });
   apps.push(pro);
   const port = await claimedPort();
-  const miniRoot = scratchDir("infinitary-home-move-sign-ins-mini-");
+  const miniRoot = scratchDir("heygm-home-move-sign-ins-mini-");
   const dataDir = join(miniRoot, "work");
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,

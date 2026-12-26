@@ -171,12 +171,12 @@ function escapedBodyRefusal(body: string): string | undefined {
  * Consent (docs/secrets.md, "Asking to keep a secret"; INF-4239): a
  * password field on an agent's own card would carry what the captain types
  * back as the card's answer, into the agent's wake, the card's thread and
- * the task record. Infinitary's own ask draws that field outside the card's
+ * the task record. HeyGM's own ask draws that field outside the card's
  * page instead, so an agent card that holds one is refused and pointed to
  * the ask. A markup field and a script that makes one are both read.
  */
 export const PASSWORD_FIELD_REFUSAL =
-  "the body holds a password field, whose answer would reach you and the card's record; never ask for a secret on a card: ask to keep it in Secrets instead (ask_secret for the first mate, infinitary-secrets-axi ask for a crewmate), and the app draws its own masked field.";
+  "the body holds a password field, whose answer would reach you and the card's record; never ask for a secret on a card: ask to keep it in Secrets instead (ask_secret for the first mate, heygm-secrets-axi ask for a crewmate), and the app draws its own masked field.";
 
 const SCRIPTED_PASSWORD =
   /\btype\s*=\s*["'`]password["'`]|["'`]type["'`]\s*,\s*["'`]password["'`]/i;
@@ -584,7 +584,7 @@ function unmarkedSkipRefusal(body: string): string | undefined {
 /**
  * Consent: the mark on a question's Something else row (FI3-1002), as a
  * refusal names it. Every hook is read in either spelling (`hasHook`), so a
- * card a crewmate on the other side of the Infinitary rename writes passes
+ * card a crewmate on the other side of the HeyGM rename writes passes
  * too.
  */
 const WRITE_IN_MARK = "data-inf-write-in";

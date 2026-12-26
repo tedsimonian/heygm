@@ -16,8 +16,8 @@ import { StandbyStream } from "./stream";
  * mate's move").
  */
 it("leaves the record of kept jobs out of a copy, in its full copy and as it changes", async () => {
-  const userData = scratchDir("infinitary-kept-copy-home-");
-  const workDir = scratchDir("infinitary-kept-copy-there-");
+  const userData = scratchDir("heygm-kept-copy-home-");
+  const workDir = scratchDir("heygm-kept-copy-there-");
   const db = openDatabase(userData);
   onTestFinished(() => {
     db.close();
@@ -47,7 +47,7 @@ it("leaves the record of kept jobs out of a copy, in its full copy and as it cha
   const stream = new StandbyStream({
     userData,
     claudeDir: null,
-    stagingDir: join(scratchDir("infinitary-kept-copy-staging-"), "standby-stream"),
+    stagingDir: join(scratchDir("heygm-kept-copy-staging-"), "standby-stream"),
     pagesDatabases: () => [{ path: "firstmate.db", connection: () => db }],
     // As over the connection: the order and its answer cross as JSON.
     ask: async (_deviceId, channel, args) =>

@@ -6,7 +6,7 @@ export const COMPARE_LIMITS = { requests: 250, inputTokens: 40_000_000, caseMs: 
 export const COMPARE_CLIENT_CHANGED = "Claude client changed";
 export const BOOTSTRAP_SEED = 15991;
 export const BOOTSTRAP_RESAMPLES = 10_000;
-export type Side = "infinitary" | "plain";
+export type Side = "heygm" | "plain";
 
 export type ComparisonCall = {
   seat: "builder" | "firstmate";
@@ -43,7 +43,7 @@ export type ComparisonTrial = {
   builderCommands?: ComparisonCall["commands"];
 };
 
-const sides = ["infinitary", "plain"] as const;
+const sides = ["heygm", "plain"] as const;
 const counters = ["input", "cacheRead", "cacheWrite5m", "cacheWrite1h", "output"] as const;
 const metrics = ["inputTokens", "weightedTokens", "dollars", "wallMs", "calls"] as const;
 type Metric = (typeof metrics)[number];
@@ -164,16 +164,16 @@ export function scoreComparison(trials: ComparisonTrial[], threshold = 1.25) {
         builderMedian: Object.fromEntries(metrics.map((key) => [key, median(runs.map(({ builder }) => builder[key]))])) as Record<Metric, number | null>,
       };
     };
-    const infinitary = arm("infinitary");
+    const heygm = arm("heygm");
     const plain = arm("plain");
     const ratios = Object.fromEntries(metrics.map((key) => {
-      const a = infinitary.median[key];
+      const a = heygm.median[key];
       const b = plain.median[key];
       return [key, a !== null && b !== null && a > 0 && b > 0 ? a / b : null];
     })) as Record<Metric, number | null>;
-    return { task, infinitary, plain, ratios };
+    return { task, heygm, plain, ratios };
   });
-  const comparable = perTask.filter(({ infinitary, plain }) => infinitary.solves > 0 && plain.solves > 0);
+  const comparable = perTask.filter(({ heygm, plain }) => heygm.solves > 0 && plain.solves > 0);
   const comparison = Object.fromEntries(metrics.map((key) => {
     const ratios = comparable.flatMap(({ ratios }) => ratios[key] === null ? [] : [ratios[key]]);
     return [key, ratioInterval(ratios)];
@@ -186,11 +186,11 @@ export function scoreComparison(trials: ComparisonTrial[], threshold = 1.25) {
     return { runs: runs.length, solves, tasksSolved, passRate: solves / runs.length, dollars,
       costPerSolved: dollars === null || !solves ? null : dollars / solves };
   };
-  const infinitary = summarize("infinitary");
+  const heygm = summarize("heygm");
   const plain = summarize("plain");
   const headline = [comparison.weightedTokens, comparison.wallMs];
   const reasons = [
-    ...(infinitary.tasksSolved < plain.tasksSolved ? ["fewer tasks solved"] : []),
+    ...(heygm.tasksSolved < plain.tasksSolved ? ["fewer tasks solved"] : []),
     ...(["weightedTokens", "wallMs"] as const).filter((key) => {
       const interval = comparison[key];
       return interval && interval.ratio > threshold && interval.low > 1;
@@ -202,7 +202,7 @@ export function scoreComparison(trials: ComparisonTrial[], threshold = 1.25) {
       ? "inconclusive" : "not-shown-worse";
   return {
     verdict, reasons, threshold, seed: BOOTSTRAP_SEED, resamples: BOOTSTRAP_RESAMPLES,
-    bothSolvedTasks: comparable.length, comparison, infinitary, plain, perTask,
+    bothSolvedTasks: comparable.length, comparison, heygm, plain, perTask,
     trials: rows.map((row) => ({ ...row, unassignedMs: row.modelMs === null || row.toolMs === null ? null :
       Math.max(0, row.wallMs - row.firstmateMs - row.modelMs - row.toolMs - row.effort.waitMs) })),
   };

@@ -44,7 +44,7 @@ function stall(index: number, frames: FreezeLine["frames"], wallMs: number): Fre
 
 describe("the per-version freeze tally", () => {
   it("summarizes all of a version's stalls over its runs once, when the next version first starts", async () => {
-    const path = join(scratchDir("infinitary-freeze-tally-"), "freeze-tally.json");
+    const path = join(scratchDir("heygm-freeze-tally-"), "freeze-tally.json");
     // Two runs of the old version, 600 stalls between them: more than the
     // 500-line record keeps.
     let index = 0;
@@ -105,7 +105,7 @@ describe("the per-version freeze tally", () => {
   });
 
   it("keeps the current version's stalls across its own restarts", async () => {
-    const path = join(scratchDir("infinitary-freeze-tally-same-"), "freeze-tally.json");
+    const path = join(scratchDir("heygm-freeze-tally-same-"), "freeze-tally.json");
     const first = new FreezeTally(path, OLD, build(OLD));
     first.startRun();
     first.add(stall(0, FEED, 180));
@@ -123,7 +123,7 @@ describe("the per-version freeze tally", () => {
   });
 
   it("answers nothing for a version that ran without a stall", async () => {
-    const path = join(scratchDir("infinitary-freeze-tally-quiet-"), "freeze-tally.json");
+    const path = join(scratchDir("heygm-freeze-tally-quiet-"), "freeze-tally.json");
     const quiet = new FreezeTally(path, OLD, build(OLD));
     quiet.startRun();
     quiet.stop();
@@ -136,7 +136,7 @@ describe("the per-version freeze tally", () => {
   // frames held 25.5 s, and the tally could not say how much of it was
   // garbage collection. Each location sums its stalls' collection time.
   it("sums each location's garbage collection time from its stalls' collections", async () => {
-    const path = join(scratchDir("infinitary-freeze-tally-gc-"), "freeze-tally.json");
+    const path = join(scratchDir("heygm-freeze-tally-gc-"), "freeze-tally.json");
     const tally = new FreezeTally(path, OLD, build(OLD));
     tally.startRun();
     tally.add({ ...stall(1, [], 412), gc: { ms: 96, fullMs: 88, count: 3 } });
@@ -154,7 +154,7 @@ describe("the per-version freeze tally", () => {
   });
 
   it("leaves the collection time absent on a location kept before it was counted", async () => {
-    const path = join(scratchDir("infinitary-freeze-tally-gc-old-"), "freeze-tally.json");
+    const path = join(scratchDir("heygm-freeze-tally-gc-old-"), "freeze-tally.json");
     writeFileSync(
       path,
       JSON.stringify({
@@ -207,7 +207,7 @@ describe("the per-version freeze tally", () => {
         { name: "__psynch_cvwait", library: "libsystem_kernel.dylib", samples: 89, offset: 8 },
       ],
     };
-    const path = join(scratchDir("infinitary-freeze-tally-native-"), "freeze-tally.json");
+    const path = join(scratchDir("heygm-freeze-tally-native-"), "freeze-tally.json");
     const tally = new FreezeTally(path, OLD, build(OLD));
     tally.startRun();
     // Named while it was stuck, so its one line already has the stack.
@@ -247,7 +247,7 @@ describe("the per-version freeze tally", () => {
   // INF-10149, the captain's pick: written whole on the main thread every
   // minute, alpha.131's 8 MB tally held it up to 120 ms on an efficiency core.
   it("leaves the main thread out of writing the tally: its own thread writes each minute's whole file", () => {
-    const path = join(scratchDir("infinitary-freeze-tally-thread-"), "freeze-tally.json");
+    const path = join(scratchDir("heygm-freeze-tally-thread-"), "freeze-tally.json");
     const serialized = vi.spyOn(JSON, "stringify");
     try {
       const tally = new FreezeTally(path, OLD, build(OLD));
@@ -273,7 +273,7 @@ describe("the per-version freeze tally", () => {
   // of the app's folder with ENOTEMPTY after the core's dispose resolved, the
   // tally's thread among those that could still write there.
   it("ends its thread before its stop resolves, so none of its writes lands after", async () => {
-    const path = join(scratchDir("infinitary-freeze-tally-stop-"), "freeze-tally.json");
+    const path = join(scratchDir("heygm-freeze-tally-stop-"), "freeze-tally.json");
     const threads = watchFreezeThreads();
     try {
       const tally = new FreezeTally(path, OLD, build(OLD));

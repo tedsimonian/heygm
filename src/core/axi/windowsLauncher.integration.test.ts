@@ -9,8 +9,8 @@ import { windowsBash } from "../pi/windowsBash";
 vi.setConfig({ testTimeout: 15_000 });
 
 const AXI_BIN = resolve(__dirname, "../../../resources/axi-bin");
-const WIN_LAUNCH = join(AXI_BIN, "infinitary-win-launch");
-const CREW_SHELL = join(AXI_BIN, "infinitary-crew-shell");
+const WIN_LAUNCH = join(AXI_BIN, "heygm-win-launch");
+const CREW_SHELL = join(AXI_BIN, "heygm-crew-shell");
 
 // On Windows the `.cmd` launchers run both scripts in Git Bash, so these cases do too.
 const windows = process.platform === "win32";
@@ -18,19 +18,19 @@ const BASH = windows ? (windowsBash() ?? "bash") : "/bin/bash";
 const SH = windows ? BASH : "/bin/sh";
 
 const CREW_COMMANDS = [
-  "infinitary-browser-axi",
-  "infinitary-card-axi",
-  "infinitary-change-axi",
-  "infinitary-feedback-axi",
-  "infinitary-files-axi",
-  "infinitary-forge-axi",
-  "infinitary-integrations-axi",
-  "infinitary-knowledge-axi",
-  "infinitary-load-axi",
-  "infinitary-panel-axi",
-  "infinitary-secrets-axi",
-  "infinitary-stops-axi",
-  "infinitary-task-axi",
+  "heygm-browser-axi",
+  "heygm-card-axi",
+  "heygm-change-axi",
+  "heygm-feedback-axi",
+  "heygm-files-axi",
+  "heygm-forge-axi",
+  "heygm-integrations-axi",
+  "heygm-knowledge-axi",
+  "heygm-load-axi",
+  "heygm-panel-axi",
+  "heygm-secrets-axi",
+  "heygm-stops-axi",
+  "heygm-task-axi",
 ] as const;
 
 /** Deterministic PRNG (Mulberry32) for seeded property checks. */
@@ -92,14 +92,14 @@ function serializeCommandLineStandard(arg: string): string {
   return out;
 }
 
-function parseWithWinLaunch(cmdline: string, tool = "infinitary-integrations-axi", self?: string) {
+function parseWithWinLaunch(cmdline: string, tool = "heygm-integrations-axi", self?: string) {
   const result = spawnSync(BASH, [WIN_LAUNCH, "--parse-only"], {
     env: {
       PATH: process.env.PATH ?? "/usr/bin:/bin",
-      INFINITARY_WIN_TOOL: tool,
-      INFINITARY_WIN_DIR: AXI_BIN,
-      INFINITARY_WIN_SELF: self ?? `C:\\Program Files\\Infinitary\\resources\\axi-bin\\${tool}.cmd`,
-      INFINITARY_WIN_CMDLINE: cmdline,
+      HEYGM_WIN_TOOL: tool,
+      HEYGM_WIN_DIR: AXI_BIN,
+      HEYGM_WIN_SELF: self ?? `C:\\Program Files\\HeyGM\\resources\\axi-bin\\${tool}.cmd`,
+      HEYGM_WIN_CMDLINE: cmdline,
     },
     encoding: "utf8",
   });
@@ -116,33 +116,33 @@ describe("Windows task command launchers (INF-9314 part 2)", () => {
     expect(first).toContain("\r\n");
     expect(first).toContain(":from_cmdline\r\n");
     expect(first).toMatch(
-      /:from_cmdline\r\n"[^"\r\n]+" "[^"\r\n]+infinitary-crew-shell" --exec "[^"\r\n]+infinitary-win-launch"\r\nexit %ERRORLEVEL%\r\n$/,
+      /:from_cmdline\r\n"[^"\r\n]+" "[^"\r\n]+heygm-crew-shell" --exec "[^"\r\n]+heygm-win-launch"\r\nexit %ERRORLEVEL%\r\n$/,
     );
     for (const name of CREW_COMMANDS) {
       const cmdPath = join(AXI_BIN, `${name}.cmd`);
       expect(existsSync(cmdPath), `${name}.cmd must exist`).toBe(true);
       expect(readFileSync(cmdPath, "utf8"), `${name}.cmd must match`).toBe(first);
     }
-    expect(existsSync(join(AXI_BIN, "infinitary-axi.cmd"))).toBe(false);
-    expect(existsSync(join(AXI_BIN, "infinitary-inbox-axi.cmd"))).toBe(false);
+    expect(existsSync(join(AXI_BIN, "heygm-axi.cmd"))).toBe(false);
+    expect(existsSync(join(AXI_BIN, "heygm-inbox-axi.cmd"))).toBe(false);
   });
 
   /**
    * Formal verification (bounded check): no captain command, unknown name, or
-   * path traversal is ever accepted by `infinitary-win-launch`.
+   * path traversal is ever accepted by `heygm-win-launch`.
    */
   it("refuses captain commands and every tool name outside the crew allowlist", () => {
     const rejected = [
       "",
-      "infinitary-axi",
-      "infinitary-inbox-axi",
-      "infinitary-crew-shell",
-      "infinitary-load-run",
-      "infinitary-win-launch",
-      "infinitary-unknown-axi",
-      "../infinitary-axi",
-      "infinitary-load-axi;infinitary-axi",
-      "infinitary-load-axi && infinitary-axi",
+      "heygm-axi",
+      "heygm-inbox-axi",
+      "heygm-crew-shell",
+      "heygm-load-run",
+      "heygm-win-launch",
+      "heygm-unknown-axi",
+      "../heygm-axi",
+      "heygm-load-axi;heygm-axi",
+      "heygm-load-axi && heygm-axi",
       "sh",
     ];
     for (const tool of rejected) {
@@ -157,12 +157,12 @@ describe("Windows task command launchers (INF-9314 part 2)", () => {
 
   it("preserves real PowerShell 5.1 and PowerShell 7 invocations with spaces, quotes, and JSON", () => {
     const self =
-      "C:\\Users\\Sam Lee\\AppData\\Local\\Programs\\Infinitary\\resources\\axi-bin\\infinitary-integrations-axi.cmd";
+      "C:\\Users\\Sam Lee\\AppData\\Local\\Programs\\HeyGM\\resources\\axi-bin\\heygm-integrations-axi.cmd";
 
     // PowerShell 5.1 / PS 7 Legacy with JSON containing spaces and quotes.
     const jsonObj = '{"max":5,"q":"from:alice \\"urgent\\" & subject:plan","tags":["a b","c"]}';
     const psLegacy = `C:\\Windows\\system32\\cmd.exe /c ""${self}" call gmail list ${serializePowerShellLegacy(jsonObj)} --reason ${serializePowerShellLegacy("read latest inbox items")}"`;
-    expect(parseWithWinLaunch(psLegacy, "infinitary-integrations-axi", self)).toEqual({
+    expect(parseWithWinLaunch(psLegacy, "heygm-integrations-axi", self)).toEqual({
       status: 0,
       stderr: "",
       args: ["call", "gmail", "list", jsonObj, "--reason", "read latest inbox items"],
@@ -171,7 +171,7 @@ describe("Windows task command launchers (INF-9314 part 2)", () => {
     // PowerShell 5.1 / PS 7 Legacy with JSON array (ask-ahead) and no spaces.
     const compactArray = '[{"name":"gmail","action":"list","input":{"max":5},"reason":"check"}]';
     const psCompact = `C:\\Windows\\system32\\cmd.exe /c ""${self}" ask-ahead ${serializePowerShellLegacy(compactArray)}"`;
-    expect(parseWithWinLaunch(psCompact, "infinitary-integrations-axi", self)).toEqual({
+    expect(parseWithWinLaunch(psCompact, "heygm-integrations-axi", self)).toEqual({
       status: 0,
       stderr: "",
       args: ["ask-ahead", compactArray],
@@ -181,7 +181,7 @@ describe("Windows task command launchers (INF-9314 part 2)", () => {
     const standardJson =
       '{"max":5,"q":"from:alice \\"urgent\\" and subject:plan","tags":["a b","c"]}';
     const psStandard = `C:\\Windows\\system32\\cmd.exe /c ""${self}" call gmail list ${serializeCommandLineStandard(standardJson)} --reason ${serializeCommandLineStandard('say "hi" now')}"`;
-    expect(parseWithWinLaunch(psStandard, "infinitary-integrations-axi", self)).toEqual({
+    expect(parseWithWinLaunch(psStandard, "heygm-integrations-axi", self)).toEqual({
       status: 0,
       stderr: "",
       args: ["call", "gmail", "list", standardJson, "--reason", 'say "hi" now'],
@@ -189,16 +189,16 @@ describe("Windows task command launchers (INF-9314 part 2)", () => {
 
     // No arguments (bare command).
     const bare = `C:\\Windows\\system32\\cmd.exe /c ""${self}""`;
-    expect(parseWithWinLaunch(bare, "infinitary-integrations-axi", self)).toEqual({
+    expect(parseWithWinLaunch(bare, "heygm-integrations-axi", self)).toEqual({
       status: 0,
       stderr: "",
       args: [],
     });
 
     // Unquoted program path inside cmd /c outer wrapper.
-    const noSpaceSelf = "C:\\axi-bin\\infinitary-load-axi.cmd";
+    const noSpaceSelf = "C:\\axi-bin\\heygm-load-axi.cmd";
     const singleWrap = `C:\\Windows\\system32\\cmd.exe /c "${noSpaceSelf} run --processors 2 --memory-mib 1024 -- node -e "console.log('hi world')""`;
-    expect(parseWithWinLaunch(singleWrap, "infinitary-load-axi", noSpaceSelf)).toEqual({
+    expect(parseWithWinLaunch(singleWrap, "heygm-load-axi", noSpaceSelf)).toEqual({
       status: 0,
       stderr: "",
       args: [
@@ -223,14 +223,14 @@ describe("Windows task command launchers (INF-9314 part 2)", () => {
       `C:\\Windows\\system32\\cmd.exe`,
     ];
     for (const cmdline of outerCases) {
-      const res = parseWithWinLaunch(cmdline, "infinitary-load-axi");
+      const res = parseWithWinLaunch(cmdline, "heygm-load-axi");
       expect(res.status, cmdline).toBe(2);
       expect(res.stderr, cmdline).toContain("code: VALIDATION_ERROR");
     }
   });
 
   it("refuses cmd.exe /c lines whose quote pairing leaves & | < > outside quotes", () => {
-    const self = "C:\\axi-bin\\infinitary-integrations-axi.cmd";
+    const self = "C:\\axi-bin\\heygm-integrations-axi.cmd";
     // Raw cmd.exe /c lines where & | < > sit at an even quote count (outside
     // cmd.exe quote pairing), including spaced JSON wrapped by PowerShell and
     // raw cmd.exe lines with unwrapped quotes.
@@ -243,7 +243,7 @@ describe("Windows task command launchers (INF-9314 part 2)", () => {
       `C:\\Windows\\system32\\cmd.exe /c ""${self}" call gmail list {} > out.txt"`,
     ];
     for (const cmdline of unsafe) {
-      const res = parseWithWinLaunch(cmdline, "infinitary-integrations-axi", self);
+      const res = parseWithWinLaunch(cmdline, "heygm-integrations-axi", self);
       expect(res.status, cmdline).toBe(2);
       expect(res.stderr, cmdline).toContain("code: VALIDATION_ERROR");
     }
@@ -254,7 +254,7 @@ describe("Windows task command launchers (INF-9314 part 2)", () => {
    * token names this tool, safe arguments following the served PowerShell
    * quoting guidance (plain words, single quotes, compact JSON with `\u0022`
    * or escaped quotes, and spaced JSON without unquoted `& | < >`) round-trip
-   * unchanged through `infinitary-win-launch` across Windows PowerShell 5.1
+   * unchanged through `heygm-win-launch` across Windows PowerShell 5.1
    * Legacy `NeedQuotes` and Standard `CommandLineToArgvW` shapes, while lines
    * constructed with `& | < >` placed outside `cmd.exe` quote pairing are
    * refused with exit 2 (`VALIDATION_ERROR`). Redirections/pipes that `cmd.exe`
@@ -296,7 +296,7 @@ describe("Windows task command launchers (INF-9314 part 2)", () => {
       const self =
         c % 3 === 0
           ? `C:\\axi-bin\\${tool}.cmd`
-          : `C:\\Users\\Kun Chen\\AppData\\Local\\Programs\\Infinitary\\resources\\axi-bin\\${tool}.cmd`;
+          : `C:\\Users\\Kun Chen\\AppData\\Local\\Programs\\HeyGM\\resources\\axi-bin\\${tool}.cmd`;
 
       if (c % 5 === 0) {
         // Deliberately construct an unsafe line with a metacharacter outside cmd.exe quotes.
@@ -373,8 +373,8 @@ describe("Windows task command launchers (INF-9314 part 2)", () => {
     expect(unicodeQuoteCount).toBeGreaterThan(0);
   });
 
-  it("executes target script through infinitary-crew-shell --exec without shell-expanding metacharacters", () => {
-    const dir = scratchDir("infinitary-crew-shell-exec-");
+  it("executes target script through heygm-crew-shell --exec without shell-expanding metacharacters", () => {
+    const dir = scratchDir("heygm-crew-shell-exec-");
     const marker = join(dir, "pwned");
     const target = join(dir, "echo-argv.sh");
     // Print each received argument NUL-delimited to prove zero expansion.

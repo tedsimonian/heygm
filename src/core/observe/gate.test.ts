@@ -4,28 +4,24 @@ import { isDevObserveEnabled, isObserveEnabled } from "./gate";
 describe("isDevObserveEnabled", () => {
   it("is on for unpackaged builds without any env flag", () => {
     expect(isDevObserveEnabled({ isPackaged: false })).toBe(true);
-    expect(isDevObserveEnabled({ isPackaged: false, env: { INFINITARY_DEV_OBSERVE: "0" } })).toBe(
-      true,
-    );
+    expect(isDevObserveEnabled({ isPackaged: false, env: { HEYGM_DEV_OBSERVE: "0" } })).toBe(true);
   });
 
-  it("is off for packaged builds unless INFINITARY_DEV_OBSERVE=1", () => {
+  it("is off for packaged builds unless HEYGM_DEV_OBSERVE=1", () => {
     expect(isDevObserveEnabled({ isPackaged: true })).toBe(false);
     expect(isDevObserveEnabled({ isPackaged: true, env: {} })).toBe(false);
-    expect(isDevObserveEnabled({ isPackaged: true, env: { INFINITARY_DEV_OBSERVE: "true" } })).toBe(
+    expect(isDevObserveEnabled({ isPackaged: true, env: { HEYGM_DEV_OBSERVE: "true" } })).toBe(
       false,
     );
-    expect(isDevObserveEnabled({ isPackaged: true, env: { INFINITARY_DEV_OBSERVE: "1" } })).toBe(
-      true,
-    );
+    expect(isDevObserveEnabled({ isPackaged: true, env: { HEYGM_DEV_OBSERVE: "1" } })).toBe(true);
   });
 
-  it("reads the flag under the older FM3000_ name too; Infinitary's wins", () => {
+  it("reads the flag under the older FM3000_ name too; HeyGM's wins", () => {
     expect(isDevObserveEnabled({ isPackaged: true, env: { FM3000_DEV_OBSERVE: "1" } })).toBe(true);
     expect(
       isDevObserveEnabled({
         isPackaged: true,
-        env: { FM3000_DEV_OBSERVE: "1", INFINITARY_DEV_OBSERVE: "0" },
+        env: { FM3000_DEV_OBSERVE: "1", HEYGM_DEV_OBSERVE: "0" },
       }),
     ).toBe(false);
   });
@@ -38,7 +34,7 @@ describe("isObserveEnabled", () => {
       isObserveEnabled({
         packaged: true,
         version: "0.1.31-alpha.4",
-        env: { INFINITARY_DEV_OBSERVE: "0" },
+        env: { HEYGM_DEV_OBSERVE: "0" },
       }),
     ).toBe(true);
   });
@@ -48,17 +44,17 @@ describe("isObserveEnabled", () => {
     expect(isObserveEnabled({ packaged: false, version: "0.1.31-alpha.4" })).toBe(true);
   });
 
-  it("keeps an installed stable build off unless INFINITARY_DEV_OBSERVE=1", () => {
+  it("keeps an installed stable build off unless HEYGM_DEV_OBSERVE=1", () => {
     expect(isObserveEnabled({ packaged: true, version: "0.1.30" })).toBe(false);
     expect(
       isObserveEnabled({
         packaged: true,
         version: "0.1.30",
-        env: { INFINITARY_DEV_OBSERVE: "true" },
+        env: { HEYGM_DEV_OBSERVE: "true" },
       }),
     ).toBe(false);
     expect(
-      isObserveEnabled({ packaged: true, version: "0.1.30", env: { INFINITARY_DEV_OBSERVE: "1" } }),
+      isObserveEnabled({ packaged: true, version: "0.1.30", env: { HEYGM_DEV_OBSERVE: "1" } }),
     ).toBe(true);
   });
 

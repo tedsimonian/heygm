@@ -140,8 +140,8 @@ export type CliContext = Pick<
     launcher: Launcher;
     /**
      * The system's service manager - launchctl on a Mac, this user's systemd on
-     * Linux - or a development run's stand-in (`INFINITARY_LAUNCHCTL`,
-     * `INFINITARY_SYSTEMCTL`); null for a development run whose data a test
+     * Linux - or a development run's stand-in (`HEYGM_LAUNCHCTL`,
+     * `HEYGM_SYSTEMCTL`); null for a development run whose data a test
      * isolated, or a computer with neither, which sets up nothing in the
      * background.
      */
@@ -478,7 +478,7 @@ async function runCommand(
   switch (command) {
     case "--version":
     case "version":
-      io.say([`Infinitary ${context.version} · contract ${PROTOCOL_VERSION}`]);
+      io.say([`HeyGM ${context.version} · contract ${PROTOCOL_VERSION}`]);
       return 0;
     case "status":
       if (rest.length > 0) break;
@@ -841,7 +841,7 @@ async function runCommand(
       if (!started.ok) {
         // Task Scheduler starts this run every minute, joined or not.
         if (started.reason === "not-joined" && inBackground) await stopUnjoinedTask(inBackground);
-        // Work a newer Infinitary saved is not started on again and again.
+        // Work a newer HeyGM saved is not started on again and again.
         if (started.reason === "newer" && inBackground) await pauseNewerWork(inBackground);
         return 1;
       }

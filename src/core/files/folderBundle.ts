@@ -20,10 +20,10 @@ import { git, isGitRepo } from "../workspace/git";
 
 /** Who the commits made for a folder's changed files name. */
 const FOLDER_COMMITTER = {
-  GIT_AUTHOR_NAME: "Infinitary",
-  GIT_AUTHOR_EMAIL: "infinitary@localhost",
-  GIT_COMMITTER_NAME: "Infinitary",
-  GIT_COMMITTER_EMAIL: "infinitary@localhost",
+  GIT_AUTHOR_NAME: "HeyGM",
+  GIT_AUTHOR_EMAIL: "heygm@localhost",
+  GIT_COMMITTER_NAME: "HeyGM",
+  GIT_COMMITTER_EMAIL: "heygm@localhost",
 };
 
 /** The branch a folder without git arrives on. */

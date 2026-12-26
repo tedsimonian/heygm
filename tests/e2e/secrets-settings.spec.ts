@@ -530,7 +530,7 @@ test("a build without protected storage offers Secrets for signed-in sites alone
   const launched = await launchApp({ withMockProvider: true });
   const { app, page } = launched;
   try {
-    expect(await page.evaluate(() => window.infinitary.secrets.shown())).toEqual({ shown: false });
+    expect(await page.evaluate(() => window.heygm.secrets.shown())).toEqual({ shown: false });
     await runFromSearch(app, page, "settings.open");
     const tabs = page.getByRole("tablist", { name: "Settings sections" });
     await tabs.getByRole("tab", { name: SECRETS_WORDS.title, exact: true }).click();

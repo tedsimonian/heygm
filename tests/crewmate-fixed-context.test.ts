@@ -110,11 +110,10 @@ function label(
 
 /** Realistic per-task facts for the crewmate notes counted in every reading (INF-9559 piece F). */
 const TASK_EVIDENCE_DIR =
-  "/Users/person/Library/Application Support/infinitary/work/tasks/12345678/evidence";
-const TASK_TEMP_DIR =
-  "/Users/person/Library/Application Support/infinitary/work/tasks/12345678/temp";
+  "/Users/person/Library/Application Support/heygm/work/tasks/12345678/evidence";
+const TASK_TEMP_DIR = "/Users/person/Library/Application Support/heygm/work/tasks/12345678/temp";
 const TASK_CARD_BODIES_DIR =
-  "/Users/person/Library/Application Support/infinitary/work/tasks/12345678/card-bodies";
+  "/Users/person/Library/Application Support/heygm/work/tasks/12345678/card-bodies";
 const TASK_TIME_ZONE = "America/Los_Angeles (UTC-08:00)";
 const TASK_LANGUAGE: CrewmateLanguage = { name: "English (en)" };
 const TASK_COMPUTERS: CrewmateComputers = {
@@ -127,8 +126,8 @@ const TASK_SOURCE: SelfSourceFacts = {
   version: "0.8.15-alpha.1",
   commit: "0123456789abcdef0123456789abcdef01234567",
   mutable: false,
-  root: "/Applications/Infinitary.app/Contents/Resources/self-source",
-  index: "/Applications/Infinitary.app/Contents/Resources/self-source/self-map.json",
+  root: "/Applications/HeyGM.app/Contents/Resources/self-source",
+  index: "/Applications/HeyGM.app/Contents/Resources/self-source/self-map.json",
   availability: "available",
 };
 
@@ -611,10 +610,10 @@ describe("the crewmate's fixed context (INF-416 piece J)", () => {
       "The captain's computers:",
       "This task has its own browser:",
       "Integrations reach places outside your projects",
-      "infinitary-load-axi",
-      "infinitary-stops-axi",
-      "infinitary-secrets-axi",
-      "<infinitary_source>",
+      "heygm-load-axi",
+      "heygm-stops-axi",
+      "heygm-secrets-axi",
+      "<heygm_source>",
     ]) {
       expect(prompt, note).toContain(note);
     }

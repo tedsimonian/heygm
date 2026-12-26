@@ -132,9 +132,9 @@ test("a crewmate on a project kept on this computer reads past the old list thro
   await expect
     .poll(
       async () => {
-        const task = (
-          await launched.page.evaluate(() => window.infinitary.tasks.board())
-        ).tasks.find((row) => row.title === title);
+        const task = (await launched.page.evaluate(() => window.heygm.tasks.board())).tasks.find(
+          (row) => row.title === title,
+        );
         id = task?.id ?? "";
         return task?.activity;
       },
@@ -142,8 +142,8 @@ test("a crewmate on a project kept on this computer reads past the old list thro
     )
     .toBe("idle");
   const outcome =
-    (await launched.page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id))
-      ?.outcome ?? "";
+    (await launched.page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id))?.outcome ??
+    "";
   // The person's notifications, which the old list kept closed, come back as GitHub answered.
   expect(outcome).toContain(STUB_NOTIFICATION_TITLE);
   // A repository listing's next page by repository id is a path the crewmate reads.
@@ -162,8 +162,8 @@ test("a crewmate on a project kept on this computer reads past the old list thro
   expect(github.requests()).not.toContain("GET /graphql");
   const transcript = `${outcome}\n\nRequests:\n${github.requests().join("\n")}`;
   await test.info().attach("reads-anywhere", { body: transcript, contentType: "text/plain" });
-  if (process.env.INFINITARY_TASK_EVIDENCE_DIR)
-    writeFileSync(join(process.env.INFINITARY_TASK_EVIDENCE_DIR, "reads-anywhere.txt"), transcript);
+  if (process.env.HEYGM_TASK_EVIDENCE_DIR)
+    writeFileSync(join(process.env.HEYGM_TASK_EVIDENCE_DIR, "reads-anywhere.txt"), transcript);
 });
 
 /**
@@ -183,7 +183,7 @@ async function writeAskJourney(title: string, evidenceName: string): Promise<str
   await expect
     .poll(
       async () => {
-        const cards = await page.evaluate(() => window.infinitary.cards.list());
+        const cards = await page.evaluate(() => window.heygm.cards.list());
         cardTitle = cards.find((card) => card.id.startsWith("integration-ask-"))?.title ?? "";
         return cardTitle;
       },
@@ -196,7 +196,7 @@ async function writeAskJourney(title: string, evidenceName: string): Promise<str
   await expect(body.locator("body")).toContainText(WRITE_ASK_REASON);
   await expect(body.locator("body")).toContainText(call.path);
   expect(sent()).toEqual([]);
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   if (evidence) {
     await resizeWindow(launched.app, page, { width: 1100, height: 860 });
     await page.screenshot({ path: join(evidence, `${evidenceName}.png`) });
@@ -210,12 +210,12 @@ async function writeAskJourney(title: string, evidenceName: string): Promise<str
   await expect
     .poll(
       async () => {
-        const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+        const task = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
           (row) => row.title === title,
         );
         id = task?.id ?? "";
         const detail = id
-          ? await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id)
+          ? await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id)
           : undefined;
         return detail?.outcome ?? "";
       },
@@ -223,7 +223,7 @@ async function writeAskJourney(title: string, evidenceName: string): Promise<str
     )
     .toMatch(new RegExp(`The answer I heard: .*${WRITE_ANSWERED_LEAD}.*once, and it ran`));
   expect(sent()).toEqual([request]);
-  const detail = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+  const detail = await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
   const asks = savedWriteAsks(userDataDir, id);
   expect(asks).toEqual([
     expect.objectContaining({
@@ -253,10 +253,7 @@ test("a project kept on this computer asks to create its repository through the 
 test("a task that only answers asks before writing even to its own project, and stays open after the send", async () => {
   await arrange({ signedIn: true });
   const id = await writeAskJourney(`meterlab ${WRITE_ASK_ANSWER_MARKER}`, "write-ask-answer-task");
-  const detail = await launched.page.evaluate(
-    (taskId) => window.infinitary.tasks.detail(taskId),
-    id,
-  );
+  const detail = await launched.page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
   expect(detail?.status).toBe("active");
 });
 
@@ -286,7 +283,7 @@ for (const runtime of READER_RUNTIMES) {
           { timeout: 45_000 },
         )
         .toBe(true);
-      const board = await page.evaluate(() => window.infinitary.tasks.board());
+      const board = await page.evaluate(() => window.heygm.tasks.board());
       expect(board.tasks.some((row) => row.title === refused)).toBe(false);
     }
     const title = `meterlab ${UNSAFE_DATA_READER_MARKER}${runtime.suffix}`;
@@ -304,7 +301,7 @@ for (const runtime of READER_RUNTIMES) {
     await expect(rows.nth(1)).toContainText(ASK_ROW_WORDS.joined);
     for (const row of [0, 1]) await expect(rows.nth(row).getByRole("checkbox")).toBeChecked();
     await expectBuildRowShown(page, cardBody(page, cardTitle));
-    const shown = (await page.evaluate(() => window.infinitary.cards.list())).filter(
+    const shown = (await page.evaluate(() => window.heygm.cards.list())).filter(
       (one) => one.meta === "Integration approval",
     );
     expect(shown.map((one) => one.author)).toEqual(["host"]);
@@ -317,13 +314,12 @@ for (const runtime of READER_RUNTIMES) {
     await expect
       .poll(
         async () =>
-          (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id))?.outcome ??
-          "",
+          (await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id))?.outcome ?? "",
         { timeout: 45_000 },
       )
       .toContain("Kept as ask");
     const firstReport =
-      (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id))?.outcome ?? "";
+      (await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id))?.outcome ?? "";
     // A file outside its working copy is refused; its own project's answer
     // arrives fenced; another project is never read.
     expect(firstReport).toContain(`${UNSAFE_DATA_READER_FILE} is outside this task's working copy`);
@@ -351,7 +347,7 @@ for (const runtime of READER_RUNTIMES) {
     ).toBe(true);
     // Its headline is the host's own line, never its words or the reminder.
     expect(
-      (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id))?.outcomeSummary,
+      (await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id))?.outcomeSummary,
     ).toBe(feedUnsafeDataReaderReported());
     // The follow-up it filed reaches the first mate's turn with its title marked.
     await expect
@@ -375,7 +371,7 @@ for (const runtime of READER_RUNTIMES) {
       for (const name of runtime.gone) expect(names).not.toContain(name);
       expect(names.some((served: string) => /browser|bash/i.test(served))).toBe(false);
     }
-    const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+    const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
     const shot = `unsafe-data-reader-${runtime.name.toLowerCase()}`;
     if (evidence) {
       await resizeWindow(launched.app, page, { width: 1100, height: 860 });
@@ -398,8 +394,7 @@ for (const runtime of READER_RUNTIMES) {
     await expect
       .poll(
         async () =>
-          (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id))?.outcome ??
-          "",
+          (await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id))?.outcome ?? "",
         { timeout: 45_000 },
       )
       .toContain(
@@ -425,7 +420,7 @@ for (const runtime of READER_RUNTIMES) {
     ]);
     await expectBuildRowFiled(page, github.requests());
     const notice = await expectBuildRowNotice(page, id, launched.mockProvider);
-    const detail = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+    const detail = await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
     const transcript = `First report:\n${firstReport}\n\nAfter the click:\n${detail?.outcome ?? ""}\n\nThe first mate's notice:\n${notice}\n\nSaved asks:\n${JSON.stringify(oldestFirst, null, 2)}\n\nSession tools:\n${JSON.stringify(tools[0])}\n\nRequests:\n${github.requests().join("\n")}`;
     await test.info().attach(shot, { body: transcript, contentType: "text/plain" });
     await expect(card).toBeHidden();
@@ -463,14 +458,13 @@ for (const runtime of READER_RUNTIMES) {
       "Enter",
     );
     await expect(readerCard).toBeHidden();
-    const followup = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+    const followup = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
       (row) => row.title === UNSAFE_DATA_READER_FOLLOWUP.title,
     );
     if (!followup) throw new Error("The reader filed no follow-up");
     const readerKey =
-      (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
-        (row) => row.id === id,
-      )?.key ?? "";
+      (await page.evaluate(() => window.heygm.tasks.board())).tasks.find((row) => row.id === id)
+        ?.key ?? "";
     await askFirstmate(runtime.claude ? "How is the crew doing?" : `Start ${followup.key}.`, [
       { name: "tasks", args: { key: readerKey } },
       ...(runtime.claude
@@ -552,19 +546,16 @@ for (const signedIn of [true, false]) {
     await expect
       .poll(
         async () => {
-          const task = (
-            await launched.page.evaluate(() => window.infinitary.tasks.board())
-          ).tasks.find((row) => row.title === title);
+          const task = (await launched.page.evaluate(() => window.heygm.tasks.board())).tasks.find(
+            (row) => row.title === title,
+          );
           id = task?.id ?? "";
           return task?.activity;
         },
         { timeout: 45_000 },
       )
       .toBe("idle");
-    const detail = await launched.page.evaluate(
-      (taskId) => window.infinitary.tasks.detail(taskId),
-      id,
-    );
+    const detail = await launched.page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
     const outcome = detail?.outcome ?? "";
     // The account-level write is kept for the captain's click, never sent:
     // with the sign-in, as an ask on its connection's approval card; without
@@ -602,7 +593,7 @@ for (const signedIn of [true, false]) {
     await test
       .info()
       .attach("verification-dispatch", { body: transcript, contentType: "text/plain" });
-    const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+    const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
     if (evidence)
       writeFileSync(
         join(evidence, `workflow-operations-signed-${signedIn ? "in" : "out"}.txt`),
@@ -623,19 +614,16 @@ test("a crewmate reads a failed job and downloads measurement evidence with the 
   await expect
     .poll(
       async () => {
-        const task = (
-          await launched.page.evaluate(() => window.infinitary.tasks.board())
-        ).tasks.find((row) => row.title === title);
+        const task = (await launched.page.evaluate(() => window.heygm.tasks.board())).tasks.find(
+          (row) => row.title === title,
+        );
         id = task?.id ?? "";
         return task?.activity;
       },
       { timeout: 45_000 },
     )
     .toBe("idle");
-  const detail = await launched.page.evaluate(
-    (taskId) => window.infinitary.tasks.detail(taskId),
-    id,
-  );
+  const detail = await launched.page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
   expect(detail?.outcome).toContain(STUB_JOB_FAILURE_LINE);
   expect(detail?.outcome).toContain(headSha);
   expect(detail?.outcome).toContain('"controlSeconds":88.41,"candidateSeconds":86.41,"pairs":5');
@@ -645,7 +633,7 @@ test("a crewmate reads a failed job and downloads measurement evidence with the 
     (db) =>
       db.prepare("SELECT worktree_dir AS cwd FROM tasks WHERE id = ?").get(id) as { cwd: string },
   );
-  const archive = join(row.cwd, ".infinitary-artifacts/run-10/artifact-30.zip");
+  const archive = join(row.cwd, ".heygm-artifacts/run-10/artifact-30.zip");
   expect(readFileSync(archive)).toEqual(readFileSync("tests/fixtures/forge/measurement.zip"));
   expect(statSync(archive).mode & 0o777).toBe(0o600);
   expect(github.requests()).toEqual(
@@ -680,14 +668,11 @@ test("workflow evidence without the app's GitHub sign-in reports a blocker witho
   await expect
     .poll(
       async () => {
-        const task = (
-          await launched.page.evaluate(() => window.infinitary.tasks.board())
-        ).tasks.find((row) => row.title === title);
-        if (!task) return "";
-        const detail = await launched.page.evaluate(
-          (id) => window.infinitary.tasks.detail(id),
-          task.id,
+        const task = (await launched.page.evaluate(() => window.heygm.tasks.board())).tasks.find(
+          (row) => row.title === title,
         );
+        if (!task) return "";
+        const detail = await launched.page.evaluate((id) => window.heygm.tasks.detail(id), task.id);
         outcome = detail?.outcome ?? "";
         return outcome;
       },

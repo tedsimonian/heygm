@@ -13,15 +13,15 @@ import { asTheCommand } from "../askedFromTheCommand";
 import { EventJournal, type JournalEntry, type JournalLimits } from "../connection/journal";
 import { type CoreDispatch, VIEWER_CHANNELS } from "../dispatcher";
 import type { CoreEventBus } from "../events";
-import { INFINITARY_COMMAND, type Inbox } from "../integrations";
+import { HEYGM_COMMAND, type Inbox } from "../integrations";
 import { loopbackCaller } from "../placed/loopbackCaller";
 import type { ShellGroup, ShellGroups } from "../placed/shellGroups";
 import { type AxiChannel, CaptainInvalid, type CaptainTool } from "./channel";
 import type { CaptainOpInput } from "./protocol";
 
 /**
- * The door `infinitary-axi` enters through (docs/axi-commands.md,
- * "Infinitary from your terminal"; INF-1894, from INF-1880's and INF-1893's
+ * The door `heygm-axi` enters through (docs/axi-commands.md,
+ * "HeyGM from your terminal"; INF-1894, from INF-1880's and INF-1893's
  * agreed plans): a request the connection's local door admitted by its key
  * runs as the captain, the actor the window on this computer has, in a
  * command process of its own (`AxiChannel.person`).
@@ -53,16 +53,16 @@ import type { CaptainOpInput } from "./protocol";
  * with `reloaded`.
  */
 
-export const CREW_REFUSED = `${INFINITARY_COMMAND} is for you, never for the crew, and a program Infinitary started asked, so nothing was sent.`;
+export const CREW_REFUSED = `${HEYGM_COMMAND} is for you, never for the crew, and a program HeyGM started asked, so nothing was sent.`;
 
-const CALLER_UNREAD = `Infinitary could not tell which program asked, so nothing was sent.`;
+const CALLER_UNREAD = `HeyGM could not tell which program asked, so nothing was sent.`;
 
 /** A refusal `person` answers: its words, and a help line when there is a next step. */
 type Refusal = { refused: string; help?: string };
 
-const UNREAD: Refusal = { refused: CALLER_UNREAD, help: `Run ${INFINITARY_COMMAND} again` };
+const UNREAD: Refusal = { refused: CALLER_UNREAD, help: `Run ${HEYGM_COMMAND} again` };
 
-/** Whether `infinitary-axi` reaches a core request at all, read or change. */
+/** Whether `heygm-axi` reaches a core request at all, read or change. */
 export function commandReaches(channel: CoreInvokeChannel): boolean {
   return (
     invokeContract[channel].reach !== "work" &&
@@ -239,7 +239,7 @@ export class CommandDoor {
             (inbox.on
               ? { captain: this.tool, inbox: inbox.door }
               : {
-                  refused: `${INFINITARY_COMMAND} is off in Settings → Integrations.`,
+                  refused: `${HEYGM_COMMAND} is off in Settings → Integrations.`,
                   // Notes stay only while they are kept: never before the first
                   // turn-on, nor after Delete in Data (the captain's answer on F17).
                   help: inbox.kept
@@ -319,7 +319,7 @@ export class CommandDoor {
     const channel = input.channel as CoreInvokeChannel;
     if (!COMMAND_CHANNELS.includes(channel))
       throw new CaptainInvalid(
-        `${input.channel} is not a request ${INFINITARY_COMMAND} reaches; list them with \`${INFINITARY_COMMAND} api list\``,
+        `${input.channel} is not a request ${HEYGM_COMMAND} reaches; list them with \`${HEYGM_COMMAND} api list\``,
       );
     const { required, rows } = argumentsOf(channel);
     return { channel, effect: invokeContract[channel].effect, required, args: rows };

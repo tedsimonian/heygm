@@ -169,7 +169,7 @@ describe("GitLab projects and key sign-in", () => {
     expect(
       gitlabApiBaseFor("gitlab.com", {
         packaged: false,
-        env: { ...env, INFINITARY_GITLAB_API_URL: "http://localhost:4321/api/v4/" },
+        env: { ...env, HEYGM_GITLAB_API_URL: "http://localhost:4321/api/v4/" },
       }),
     ).toBe("http://localhost:4321/api/v4");
   });

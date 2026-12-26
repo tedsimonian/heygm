@@ -18,7 +18,7 @@ import { fileSettingWords, PROJECT_POLICY_WORDS } from "./projectsWords";
 import { ROW_GAP, SettingError } from "./settingRows";
 
 /**
- * A repository's settings from its own `.infinitary/settings.json`
+ * A repository's settings from its own `.heygm/settings.json`
  * (docs/project-files.md, "In Settings"): a value the file sets reads as
  * from the file, with its commit, and changes only in the file; a change to
  * the file the captain did not merge waits beside Before, After and Apply.
@@ -113,7 +113,7 @@ export function FileSettingsWaiting({ repo }: { repo: RepoView }) {
     setError(null);
     try {
       // The applied repository reaches Settings as its repo_configured event.
-      await window.infinitary.repos.applyFileSettings(repo.id, pending.commit);
+      await window.heygm.repos.applyFileSettings(repo.id, pending.commit);
     } catch (caught) {
       setError(messageOf(caught));
     } finally {

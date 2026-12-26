@@ -13,7 +13,7 @@ async function readFile(id: string | undefined, file: string, signal: AbortSigna
   let offset = 0;
   let size: number | undefined;
   do {
-    const next = await window.infinitary.settings.readRunbook(id, file, offset);
+    const next = await window.heygm.settings.readRunbook(id, file, offset);
     signal.throwIfAborted();
     const bytes = Uint8Array.from(atob(next.data), (c) => c.charCodeAt(0));
     if ((size !== undefined && next.size !== size) || (bytes.length === 0 && next.size !== 0))
@@ -39,7 +39,7 @@ export function RunbookFiles({ id, computer }: { id: string | undefined; compute
   useEffect(() => {
     const controller = new AbortController();
     request.current = controller;
-    void window.infinitary.settings.runbookFiles(id).then(
+    void window.heygm.settings.runbookFiles(id).then(
       (names) => {
         if (!controller.signal.aborted) setFiles(names);
       },

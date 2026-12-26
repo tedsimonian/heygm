@@ -14,7 +14,7 @@ import { staleGeneratedFile } from "./github-errors.ts";
  * differs. `--root` reads and writes another checkout's workflows.
  */
 const HERE = fileURLToPath(new URL("..", import.meta.url));
-const WORKFLOWS = ".github/workflows";
+const WORKFLOWS = ".github/upstream-workflows";
 const CALLED = "job-order-called.generated.yml";
 export const STAND_INS = [
   { source: "release.yml", output: "release-job-order.generated.yml" },

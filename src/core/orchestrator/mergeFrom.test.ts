@@ -49,7 +49,7 @@ function seedPart(tasks: TaskService, id: string, state: State): TaskRecord {
   if (state.endsWith("-saved") && !state.endsWith("nothing-saved"))
     tasks.note(id, "working copy removed - work saved first", {
       news: false,
-      data: { saved: { ref: `refs/infinitary/kept/${id}`, sha: "a".repeat(40) } },
+      data: { saved: { ref: `refs/heygm/kept/${id}`, sha: "a".repeat(40) } },
     });
   if (state.startsWith("done"))
     tasks.close(id, { status: "done", reason: "answered", actor: "host" });
@@ -115,7 +115,7 @@ describe("a program part that combines others", () => {
           .map((entry) => [
             entry.part.id,
             entry.state === "done-saved"
-              ? `refs/infinitary/kept/${entry.part.id}`
+              ? `refs/heygm/kept/${entry.part.id}`
               : `inf/${entry.part.id}`,
           ]),
       );

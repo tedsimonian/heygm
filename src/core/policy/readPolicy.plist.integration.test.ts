@@ -61,7 +61,7 @@ const LIST_PROFILE = `<?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0">
 <dict>
 	<key>PayloadIdentifier</key>
-	<string>com.example.infinitary.policy</string>
+	<string>com.example.heygm.policy</string>
 	<key>allowRemoteAccess</key>
 	<array>
 		<string>work-computers</string>
@@ -217,7 +217,7 @@ const HOOKS_PROFILE = `<?xml version="1.0" encoding="UTF-8"?>
 </plist>
 `;
 
-const FILE = "com.getinfinitary.infinitary.plist";
+const FILE = "com.heygm.heygm.plist";
 
 describe.runIf(process.platform === "darwin")("a Mac configuration profile", () => {
   it("reads the computer's and this account's profile, binary as the system writes it", async () => {

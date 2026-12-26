@@ -72,12 +72,12 @@ describe("appToolCommandsOn", () => {
     };
     const build = {
       version: RELEASE,
-      env: { INFINITARY_APP_TOOL_COMMANDS: "Claude, antigravity" },
+      env: { HEYGM_APP_TOOL_COMMANDS: "Claude, antigravity" },
     };
     expect(appToolCommandsOn("firstmate", "claude", build, off)).toBe(true);
     expect(appToolCommandsOn("firstmate", "antigravity", build, off)).toBe(true);
     expect(appToolCommandsOn("firstmate", "pi", build, off)).toBe(false);
-    const all = { INFINITARY_APP_TOOL_COMMANDS: "all" };
+    const all = { HEYGM_APP_TOOL_COMMANDS: "all" };
     for (const runtime of ["claude", "pi", "antigravity"])
       expect(appToolCommandsOn("firstmate", runtime, { version: RELEASE, env: all })).toBe(true);
     // It only turns runtimes on: another word leaves the table's setting.
@@ -85,14 +85,14 @@ describe("appToolCommandsOn", () => {
       appToolCommandsOn(
         "crewmate",
         "pi",
-        { version: RELEASE, env: { INFINITARY_APP_TOOL_COMMANDS: "off" } },
+        { version: RELEASE, env: { HEYGM_APP_TOOL_COMMANDS: "off" } },
         SPLIT,
       ),
     ).toBe(true);
   });
 
   it("turns every runtime off when the environment setting is none, whatever the build", () => {
-    const none = { INFINITARY_APP_TOOL_COMMANDS: "none" };
+    const none = { HEYGM_APP_TOOL_COMMANDS: "none" };
     for (const runtime of ["claude", "pi", "antigravity"]) {
       expect(appToolCommandsOn("crewmate", runtime, { version: ALPHA, env: none })).toBe(false);
       expect(appToolCommandsOn("crewmate", runtime, { version: RELEASE, env: none })).toBe(false);
@@ -118,7 +118,7 @@ describe("appToolCommandsOn", () => {
       for (const runtime of ["claude", "pi", "antigravity"])
         for (const { version, alpha } of builds)
           for (const setting of settings) {
-            const env = setting === undefined ? NO_ENV : { INFINITARY_APP_TOOL_COMMANDS: setting };
+            const env = setting === undefined ? NO_ENV : { HEYGM_APP_TOOL_COMMANDS: setting };
             const named = (setting ?? "")
               .toLowerCase()
               .split(",")
@@ -142,7 +142,7 @@ describe("appToolCommandsOn", () => {
       expect(
         appToolCommandsOn(seat, "openai", {
           version: ALPHA,
-          env: { INFINITARY_APP_TOOL_COMMANDS: "all" },
+          env: { HEYGM_APP_TOOL_COMMANDS: "all" },
         }),
       ).toBe(false);
   });
@@ -180,16 +180,16 @@ describe("appCommandLines", () => {
       appCommandLines(holding("report", "note_progress", "start_program", "tasks", "emit_card")),
     ).toEqual([
       [
-        "- `infinitary-task-axi`: Report finished work, note timeline progress, start programs, and query the task record.",
-        '  - `infinitary-task-axi report --text "<The report: outcome first, then what you verified; plain prose>" --summary "<summary>" [--check-back-minutes <minutes> --check-back-waiting-for "<What you wait for.>"] [--needs-firstmate "<needs_firstmate>"]`',
-        "  - `infinitary-task-axi progress --text \"<One line, sentence case, factual>\" --plan-json <{label: string; short: string; state: 'done'|'current'|'next'|'skipped'}[]>`",
+        "- `heygm-task-axi`: Report finished work, note timeline progress, start programs, and query the task record.",
+        '  - `heygm-task-axi report --text "<The report: outcome first, then what you verified; plain prose>" --summary "<summary>" [--check-back-minutes <minutes> --check-back-waiting-for "<What you wait for.>"] [--needs-firstmate "<needs_firstmate>"]`',
+        "  - `heygm-task-axi progress --text \"<One line, sentence case, factual>\" --plan-json <{label: string; short: string; state: 'done'|'current'|'next'|'skipped'}[]>`",
         `    ${NOTE_PROGRESS_TOOL_DESCRIPTION}`,
-        "  - `infinitary-task-axi program`",
-        '  - `infinitary-task-axi tasks --key "<One task by key or id>" [--field "<field>"] [--text "<Substring over title and goal>"] [--limit <1-100 list rows (default 30) or history entries>]`',
+        "  - `heygm-task-axi program`",
+        '  - `heygm-task-axi tasks --key "<One task by key or id>" [--field "<field>"] [--text "<Substring over title and goal>"] [--limit <1-100 list rows (default 30) or history entries>]`',
       ].join("\n"),
       [
-        "- `infinitary-card-axi`: Show cards to the captain.",
-        '  - `infinitary-card-axi emit --title "<Short sentence-case title>" --id "<Stable kebab-case id>" --body-file "<body_file>" [--actions <json|@file>] [--asking]`',
+        "- `heygm-card-axi`: Show cards to the captain.",
+        '  - `heygm-card-axi emit --title "<Short sentence-case title>" --id "<Stable kebab-case id>" --body-file "<body_file>" [--actions <json|@file>] [--asking]`',
         "    A decision gives 2 or 3 actions and marks exactly one default, the step you would take; every action closes the card, and changes come by reply, never a revise button.",
         '    A hand-off is a decision naming site and why, with exactly one action whose effect is { kind: "open", target: "browser" }, labeled as their step such as Open browser and sign in, beside one such as Leave waiting.',
       ].join("\n"),
@@ -201,14 +201,14 @@ describe("appCommandLines", () => {
       appCommandLines(holding("github_read", "github_write", "read_workflow", "prepare_change")),
     ).toEqual([
       [
-        "- `infinitary-change-axi`: Prepare change stories.",
-        "  - `infinitary-change-axi prepare --story <json|@file>`",
+        "- `heygm-change-axi`: Prepare change stories.",
+        "  - `heygm-change-axi prepare --story <json|@file>`",
       ].join("\n"),
       [
-        "- `infinitary-forge-axi`: Read where your project lives, write where your project lives, and inspect CI workflow runs and logs.",
-        '  - `infinitary-forge-axi read --path "<path>" --fields "<fields>" --fields "<fields>"`',
-        '  - `infinitary-forge-axi write --method <POST|PATCH|PUT|DELETE> --path "<path>" [--body "<The request\'s JSON text>"] [--allowance "<allowance>"]`',
-        "  - `infinitary-forge-axi workflow --run-id <runId> [--job-id <Job whose log to read; omit for a short run read.>] [--save] [--limit <Log lines per page: 1 to 500, default 200>]`",
+        "- `heygm-forge-axi`: Read where your project lives, write where your project lives, and inspect CI workflow runs and logs.",
+        '  - `heygm-forge-axi read --path "<path>" --fields "<fields>" --fields "<fields>"`',
+        '  - `heygm-forge-axi write --method <POST|PATCH|PUT|DELETE> --path "<path>" [--body "<The request\'s JSON text>"] [--allowance "<allowance>"]`',
+        "  - `heygm-forge-axi workflow --run-id <runId> [--job-id <Job whose log to read; omit for a short run read.>] [--save] [--limit <Log lines per page: 1 to 500, default 200>]`",
       ].join("\n"),
     ]);
   });
@@ -223,9 +223,9 @@ describe("appCommandLines", () => {
     );
     expect(appCommandLines(held)).toEqual([
       [
-        "- `infinitary-forge-axi`: Inspect CI workflow runs and logs and download CI artifacts.",
-        "  - `infinitary-forge-axi workflow --run-id <runId> [--job-id <Job whose log to read; omit for a short run read.>] [--save] [--limit <Log lines per page: 1 to 500, default 200>]`",
-        "  - `infinitary-forge-axi artifact --run-id <runId> --artifact-id <From infinitary-forge-axi read of run artifacts; list needs it> [--list]`",
+        "- `heygm-forge-axi`: Inspect CI workflow runs and logs and download CI artifacts.",
+        "  - `heygm-forge-axi workflow --run-id <runId> [--job-id <Job whose log to read; omit for a short run read.>] [--save] [--limit <Log lines per page: 1 to 500, default 200>]`",
+        "  - `heygm-forge-axi artifact --run-id <runId> --artifact-id <From heygm-forge-axi read of run artifacts; list needs it> [--list]`",
       ].join("\n"),
     ]);
   });
@@ -309,7 +309,7 @@ describe("appCommandLines", () => {
       crewmateToolsFor("commands").filter((tool) => ["file_followup", "tasks"].includes(tool.name)),
     );
     const template = (verb: string) =>
-      lines.find((line) => line.includes(`infinitary-task-axi ${verb} `)) ?? "";
+      lines.find((line) => line.includes(`heygm-task-axi ${verb} `)) ?? "";
     expect(template("followup")).toContain(
       `--short-title "<Max ${SHORT_TITLE_WORDS} words, ${SHORT_TITLE_MAX} chars>"`,
     );

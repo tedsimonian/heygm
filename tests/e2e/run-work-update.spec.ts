@@ -22,7 +22,7 @@ import { MAC_ONLY_TAG } from "./tags";
 
 /**
  * A computer a command joined, updated by its home over the connection
- * (docs/helper.md): the copy kept there gets the home's Infinitary, or
+ * (docs/helper.md): the copy kept there gets the home's HeyGM, or
  * downloads the published version itself, keeps it in its place, and ends
  * for its background to start it again.
  */
@@ -37,7 +37,7 @@ test.afterEach(endRunWork);
  */
 function onAMac(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   if (process.platform === "darwin") return env;
-  const bin = scratchDir("infinitary-run-work-mac-bin-");
+  const bin = scratchDir("heygm-run-work-mac-bin-");
   writeFileSync(join(bin, "uname"), "#!/bin/sh\necho Darwin\n");
   chmodSync(join(bin, "uname"), 0o755);
   return { ...env, PATH: `${bin}:${env.PATH ?? ""}` };
@@ -46,7 +46,7 @@ function onAMac(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
 test("updated over the connection: the copy a command kept gets the home's Firstmate with its own key, keeps it, and ends for its background to start it again", async () => {
   // The home sends a bundle whose program starts the built app, as an
   // installed Firstmate's own program is the app itself.
-  const bundle = join(scratchDir("infinitary-run-work-bundle-"), "Firstmate 3000.app");
+  const bundle = join(scratchDir("heygm-run-work-bundle-"), "Firstmate 3000.app");
   mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
   mkdirSync(join(bundle, "Contents", "Resources"), { recursive: true });
   const program = join(bundle, "Contents", "MacOS", "Firstmate 3000");
@@ -105,7 +105,7 @@ test("updated over the connection: the copy a command kept gets the home's First
  * ends for its background to start it again; asked again with a download
  * that does not match, it changes nothing and answers the fallback. Data: a
  * real universal zip over local HTTPS which curl trusts here alone, and a
- * development run's stand-in publisher check (`INFINITARY_CODESIGN`), as an
+ * development run's stand-in publisher check (`HEYGM_CODESIGN`), as an
  * installed app never reads. Completion: the run exits, and the copy kept
  * there is the downloaded one. macOS only: it downloads a Mac's app.
  */
@@ -115,7 +115,7 @@ test("updated over the connection, the copy a command kept downloads the publish
   test.skip(process.platform !== "darwin", "a Mac downloads a Mac's app");
   const program = (bundle: string) => join(bundle, "Contents", "MacOS", "Firstmate 3000");
   const app = (marker: string) => {
-    const bundle = join(scratchDir("infinitary-run-work-bundle-"), "Firstmate 3000.app");
+    const bundle = join(scratchDir("heygm-run-work-bundle-"), "Firstmate 3000.app");
     mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
     mkdirSync(join(bundle, "Contents", "Resources"), { recursive: true });
     writeFileSync(
@@ -144,7 +144,7 @@ test("updated over the connection, the copy a command kept downloads the publish
     const env = {
       ...me.env,
       CURL_CA_BUNDLE: release.cert,
-      INFINITARY_CODESIGN: release.programs["/usr/bin/codesign"] ?? "",
+      HEYGM_CODESIGN: release.programs["/usr/bin/codesign"] ?? "",
     };
     const started = () => terminal(`${shellWord(program(kept))} work run`, env, "");
     const inReach = helperWords.inReach(THIS_MAC, "MacBook Pro")[0];

@@ -15,14 +15,14 @@ import { PAIRING_LINK_PREFIX } from "./devices";
  */
 
 /** The first word of every answer line the phone reads. */
-export const PHONE_LINK_HEADER = "infinitary-phone-link";
+export const PHONE_LINK_HEADER = "heygm-phone-link";
 
 /**
  * The comment that ends a phone's key line in this computer's
  * `authorized_keys`, as the phone writes it (`PhoneSSHKey.line` in the iOS
  * app); a reset finds the lines phones placed by it.
  */
-export const PHONE_KEY_COMMENT = "infinitary-phone";
+export const PHONE_KEY_COMMENT = "heygm-phone";
 
 /** The door's own version, the second word: a phone reads only this one. */
 export const PHONE_LINK_VERSION = "1";
@@ -32,9 +32,9 @@ export const PHONE_LINK_VERSION = "1";
  * `none <why>`. Each `why` is the home's own finding, which the phone words.
  */
 export const PHONE_LINK_NONE = {
-  /** No Infinitary is open for this account there. */
+  /** No HeyGM is open for this account there. */
   notOpen: "not-open",
-  /** An Infinitary is open there that has no door: it is older than this phone. */
+  /** An HeyGM is open there that has no door: it is older than this phone. */
   tooOld: "too-old",
   /** A Linux home with no curl, which the door is asked with. */
   noCurl: "no-curl",
@@ -46,18 +46,18 @@ export const PHONE_LINK_NONE = {
 export const PHONE_DOOR_PATH = "/phone-link";
 
 /**
- * The same door answers this account's own `infinitary link` (docs/run.md,
+ * The same door answers this account's own `heygm link` (docs/run.md,
  * "A link by command") at this path: `?for=computer` or `?for=phone`, with
  * the same key. Its answer is JSON, `linkCommandAnswerSchema`.
  */
 export const LINK_COMMAND_PATH = "/link";
 
-/** What `infinitary link` asks the door for: a computer's link, or a phone's. */
+/** What `heygm link` asks the door for: a computer's link, or a phone's. */
 export const linkCommandForSchema = z.enum(["computer", "phone"]);
 export type LinkCommandFor = z.infer<typeof linkCommandForSchema>;
 
 /**
- * The door's answer to `infinitary link`: the link pairing made and when it
+ * The door's answer to `heygm link`: the link pairing made and when it
  * expires, or, with 503, why pairing made none, in pairing's own words.
  */
 export const linkCommandAnswerSchema = z.union([
@@ -70,7 +70,7 @@ export const linkCommandAnswerSchema = z.union([
 export type LinkCommandAnswer = z.infer<typeof linkCommandAnswerSchema>;
 
 /** The header the door's key travels in, as the one line of its key file. */
-export const PHONE_DOOR_KEY_HEADER = "x-infinitary-phone-key";
+export const PHONE_DOOR_KEY_HEADER = "x-heygm-phone-key";
 
 /** The door's two files, in its folder (`AppPaths.phoneDoorDir`). */
 export const PHONE_DOOR_FILES = { address: "address", key: "key" } as const;
@@ -79,17 +79,17 @@ export const PHONE_DOOR_FILES = { address: "address", key: "key" } as const;
 export const PHONE_DOOR_FOLDER = "phone-door";
 
 /**
- * Where an account's Infinitary keeps its data: the folder this app was told
+ * Where an account's HeyGM keeps its data: the folder this app was told
  * to use, then the release's and a development run's, on a Mac and on Linux.
  * Firstmate 3000's are only looked at for a running app that is too old.
  */
 const DATA_FOLDERS = [
-  '"$INFINITARY_USER_DATA_DIR"',
-  '"$HOME/Library/Application Support/infinitary"',
-  '"${XDG_CONFIG_HOME:-$HOME/.config}/infinitary"',
-  '"$HOME/.config/infinitary"',
-  '"$HOME/Library/Application Support/infinitary-dev"',
-  '"${XDG_CONFIG_HOME:-$HOME/.config}/infinitary-dev"',
+  '"$HEYGM_USER_DATA_DIR"',
+  '"$HOME/Library/Application Support/heygm"',
+  '"${XDG_CONFIG_HOME:-$HOME/.config}/heygm"',
+  '"$HOME/.config/heygm"',
+  '"$HOME/Library/Application Support/heygm-dev"',
+  '"${XDG_CONFIG_HOME:-$HOME/.config}/heygm-dev"',
 ];
 const OLDER_FOLDERS = [
   '"$HOME/Library/Application Support/firstmate-3000"',
@@ -99,7 +99,7 @@ const OLDER_FOLDERS = [
 const say = (words: string) => `echo "$h ${PHONE_LINK_VERSION} ${words}"`;
 
 /**
- * Asks the open Infinitary there for a one-use phone link through its door,
+ * Asks the open HeyGM there for a one-use phone link through its door,
  * with the system's own curl, and prints one answer line. With no door it
  * reads the single-instance lock Chromium keeps in an app's data folder
  * (`SingletonLock`, a link to `<host>-<pid>`): a running app with no door is
@@ -141,18 +141,18 @@ const PLACE_SCRIPT = [
 /**
  * Joining a home from another computer's first launch by its address
  * (docs/view.md, "Joining by its address"): that computer signs in over SSH
- * and runs this script there, which asks the open Infinitary's door for a
- * one-use computer link, the request `infinitary link` makes. It finds the
+ * and runs this script there, which asks the open HeyGM's door for a
+ * one-use computer link, the request `heygm link` makes. It finds the
  * door as the phone's does; with none, a running app that controls another
  * computer (its `joined/home.json`) says so, any other running app is too
  * old, and none is not open. The door's answer follows `answer` with its
  * status last, which `readComputerLinkAnswer` reads.
  */
-export const COMPUTER_LINK_HEADER = "infinitary-computer-link";
+export const COMPUTER_LINK_HEADER = "heygm-computer-link";
 
 export const COMPUTER_LINK_NONE = {
   ...PHONE_LINK_NONE,
-  /** The Infinitary open there controls another computer, so it has no door. */
+  /** The HeyGM open there controls another computer, so it has no door. */
   controls: "controls",
 } as const;
 

@@ -21,13 +21,13 @@ const TOOL_BY_NAME = new Map<string, (typeof CREWMATE_TOOLS)[number]>(
 
 /** Key protected and ledger rules homed on bridged tools, keyed by command. */
 const COMMAND_KEY_RULES: Record<string, { verb: string; says: string }[]> = {
-  "infinitary-task-axi": [
+  "heygm-task-axi": [
     {
       verb: "followup",
       says: "Work needing your merge first goes in your story's afterMerge instead.",
     },
   ],
-  "infinitary-card-axi": [
+  "heygm-card-axi": [
     {
       verb: "emit",
       says: "No merge or settle effects on intermediate questions; reuse an open merge card's id.",
@@ -37,13 +37,13 @@ const COMMAND_KEY_RULES: Record<string, { verb: string; says: string }[]> = {
       says: "settle discard drops the worktree unmerged; confirm true only when the body already says there are unmerged commits or uncommitted edits",
     },
   ],
-  "infinitary-change-axi": [
+  "heygm-change-axi": [
     {
       verb: "check",
       says: "Judge readiness, flakes, settlement and when to stop from your delivery guidance, not a host count.",
     },
   ],
-  "infinitary-forge-axi": [
+  "heygm-forge-axi": [
     {
       verb: "write",
       says: "Only for a write your task would keep, on your own project or through the github.com sign-in: a yes still standing whose words cover it - a heard direction's d: id, an Already allowed card, or standing.",

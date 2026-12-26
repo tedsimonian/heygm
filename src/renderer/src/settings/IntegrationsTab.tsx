@@ -90,11 +90,11 @@ import "./forges.css";
  * and pushes, with its Sign in, its code and its Sign out
  * (`DeviceForgeRows.tsx`); Settings -> Projects holds no sign-in. Google signs in in the
  * person's browser (`integrations.signIn`), after its notice: what
- * Infinitary uses from Google and where it goes, which the
+ * HeyGM uses from Google and where it goes, which the
  * person accepts before anything is asked of Google (INF-949). While the
  * app waits for the browser to come back, an aside says so, opens the page
- * again or cancels, and the new row opens once it is back. The Infinitary
- * Inbox, Infinitary's own integration, has its own box under the
+ * again or cancels, and the new row opens once it is back. The HeyGM
+ * Inbox, HeyGM's own integration, has its own box under the
  * connections (the captain's reply on INF-1214, moved by INF-1474): what
  * it is and a switch, off until the person turns it on
  * (docs/integrations.md, "The inbox"); on, it shows the line a program
@@ -204,7 +204,7 @@ export function IntegrationsTab() {
       return;
     }
     let live = true;
-    window.infinitary.integrations
+    window.heygm.integrations
       .places()
       .then((next) => live && setPlaces(next))
       // An older home has no such request; its Settings then lists no places, as it keeps none.
@@ -216,7 +216,7 @@ export function IntegrationsTab() {
 
   useEffect(() => {
     let live = true;
-    void Promise.all([window.infinitary.integrations.list(), window.infinitary.forges.list()]).then(
+    void Promise.all([window.heygm.integrations.list(), window.heygm.forges.list()]).then(
       ([next, nextForges]) => {
         if (!live) return;
         setView(next);
@@ -224,8 +224,8 @@ export function IntegrationsTab() {
         setLoaded(true);
       },
     );
-    const offIntegrations = window.infinitary.integrations.onChange(setView);
-    const offForges = window.infinitary.forges.onChange(setForges);
+    const offIntegrations = window.heygm.integrations.onChange(setView);
+    const offForges = window.heygm.forges.onChange(setForges);
     return () => {
       live = false;
       offIntegrations();
@@ -260,7 +260,7 @@ export function IntegrationsTab() {
   useEffect(() => {
     let live = true;
     void rowIds;
-    void window.infinitary.retention
+    void window.heygm.retention
       .scope()
       .then(({ kept }) => {
         if (live) setKept(kept ?? []);
@@ -275,7 +275,7 @@ export function IntegrationsTab() {
   const signIn = useCallback((target: string = INTEGRATIONS_SIGN_IN_HOST) => {
     setError(null);
     setStarting(true);
-    void window.infinitary.forges
+    void window.heygm.forges
       .signIn(target)
       .catch(() => undefined)
       .finally(() => setStarting(false));
@@ -289,7 +289,7 @@ export function IntegrationsTab() {
       setError(null);
       setBrowser(kind);
       const target = kind === "google" ? aimedGoogle().target : undefined;
-      window.infinitary.integrations
+      window.heygm.integrations
         .signIn(kind, consent, target)
         .then(({ id, view: next }) => {
           if (browserRun.current !== run) return;
@@ -382,7 +382,7 @@ export function IntegrationsTab() {
   const cancelBrowser = () => {
     browserRun.current++;
     setBrowser(null);
-    void window.infinitary.integrations.cancelSignIn().then(setView);
+    void window.heygm.integrations.cancelSignIn().then(setView);
   };
   const openMcpForm = useCallback((preset: { server: IntegrationMcpAdd; go: boolean } | null) => {
     setError(null);
@@ -395,7 +395,7 @@ export function IntegrationsTab() {
     if (typeof mcpWaitNow.current === "object") setMcpWait(null);
     const attempt = preset ? takeMcpFormAttempt() : undefined;
     if (attempt)
-      void window.infinitary.integrations.cancelSignIn({ attempt }).then(setView, () => undefined);
+      void window.heygm.integrations.cancelSignIn({ attempt }).then(setView, () => undefined);
     mcpForm.current++;
     setMcpPreset(preset);
     setSlackSetup(null);
@@ -426,7 +426,7 @@ export function IntegrationsTab() {
   const mcpSignInAgain = (id: string) => {
     setError(null);
     setMcpWait(id);
-    window.infinitary.integrations
+    window.heygm.integrations
       .signInAgain(id)
       .then(setView)
       .catch((caught: unknown) =>
@@ -442,8 +442,8 @@ export function IntegrationsTab() {
   const mcpSignInWait = mcpWait !== null && shown && (
     <McpSignInWait
       signingIn={shown}
-      onAgain={() => change(() => window.infinitary.integrations.openSignInPage(shownAttempt))}
-      onCancel={() => void window.infinitary.integrations.cancelSignIn(shownAttempt).then(setView)}
+      onAgain={() => change(() => window.heygm.integrations.openSignInPage(shownAttempt))}
+      onCancel={() => void window.heygm.integrations.cancelSignIn(shownAttempt).then(setView)}
     />
   );
   // A form's wait shows only its own attempt's page.
@@ -571,7 +571,7 @@ export function IntegrationsTab() {
   // The inbox has nothing to wait for: it is on when the answer comes back.
   const turnOnInbox = () => {
     setError(null);
-    window.infinitary.integrations
+    window.heygm.integrations
       .signIn("inbox")
       .then(({ view: next }) => setView(next))
       .catch((caught: unknown) =>
@@ -587,7 +587,7 @@ export function IntegrationsTab() {
       );
   };
   const configure = (id: string, patch: IntegrationSettingsPatch) =>
-    change(() => window.infinitary.integrations.configure(id, patch));
+    change(() => window.heygm.integrations.configure(id, patch));
   // A rule press shows at once: the core builds every connection's whole view for
   // each change, which on a server of hundreds of actions takes a moment.
   const pressRule = (integration: IntegrationView, action: string, allowed: boolean) => {
@@ -607,7 +607,7 @@ export function IntegrationsTab() {
       });
     };
     setError(null);
-    window.infinitary.integrations
+    window.heygm.integrations
       .rule(integration.id, action, allowed, integration.runsRevision)
       .then((next) => {
         setView(next);
@@ -622,14 +622,11 @@ export function IntegrationsTab() {
   const googleRow = googleRows.find((row) => row.id === returnRow) ?? googleRows[0];
   const googleState = googleRow && googleClientState(googleRow.client, googleRow.health);
   const googleReturn = useGoogleReturnCheck(googleState, async () => {
-    if (googleRow) setView(await window.infinitary.integrations.check(googleRow.id));
+    if (googleRow) setView(await window.heygm.integrations.check(googleRow.id));
   });
   const answerOther = (add: boolean) =>
     change(async () => {
-      const { id, view: next } = await window.infinitary.integrations.answerOtherAccount(
-        "google",
-        add,
-      );
+      const { id, view: next } = await window.heygm.integrations.answerOtherAccount("google", add);
       if (id) setOpen(id);
       return next;
     });
@@ -638,7 +635,7 @@ export function IntegrationsTab() {
     if (integration.kind === "mcp" && integration.runs && isXAddress(integration.runs))
       setXRemoved(true);
     if (integration.kind === "discord") setDiscordRemoved(true);
-    change(() => window.infinitary.integrations.remove(integration.id));
+    change(() => window.heygm.integrations.remove(integration.id));
   };
 
   const github = forges.signIns.find((row) => row.host === INTEGRATIONS_SIGN_IN_HOST);
@@ -752,7 +749,7 @@ export function IntegrationsTab() {
               ? () => {
                   setReturnRow(integration.id);
                   googleReturn.pressed(client);
-                  void window.infinitary.app.openExternal(client.link ?? "");
+                  void window.heygm.app.openExternal(client.link ?? "");
                 }
               : client?.next === "sign-in-again"
                 ? () => beginSignIn(integration.kind, googleRowAt(integration.id))
@@ -804,7 +801,7 @@ export function IntegrationsTab() {
                           integration.kind === "google" ? googleRowAt(integration.id) : undefined,
                         )
           }
-          onCheck={() => change(() => window.infinitary.integrations.check(integration.id))}
+          onCheck={() => change(() => window.heygm.integrations.check(integration.id))}
           onPause={(paused) => configure(integration.id, { paused })}
           onRemove={() => {
             // Removing a Google account deletes the Google content read through every one, so
@@ -815,7 +812,7 @@ export function IntegrationsTab() {
             }
             // One of several code-host accounts that projects use asks first where they go.
             if (forge && onHost.length > 1 && forge.projects > 0) {
-              void window.infinitary.repos
+              void window.heygm.repos
                 .list()
                 .then((repos) => {
                   const using = projectsUsing(forge, repos);
@@ -846,7 +843,7 @@ export function IntegrationsTab() {
               projects: choicesForUseOn(useOnProjects, integration.useOn),
               // The write's own refusal rejects, so the picker stays open with its words.
               onSave: (projects) =>
-                window.infinitary.integrations
+                window.heygm.integrations
                   .configure(integration.id, { useOn: projects })
                   .then(setView),
             }}
@@ -878,7 +875,7 @@ export function IntegrationsTab() {
               variant="ghost"
               size="sm"
               data-integration-x-billing={integration.id}
-              onClick={() => void window.infinitary.app.openExternal(X_CONSOLE_PAGE)}
+              onClick={() => void window.heygm.app.openExternal(X_CONSOLE_PAGE)}
             >
               {m.integrationsXSetupOpenPage()}
             </Button>
@@ -935,7 +932,7 @@ export function IntegrationsTab() {
                 focusWithRing(editing.trigger);
               }}
               onSave={async (runs, expected) => {
-                const next = await window.infinitary.integrations.configure(integration.id, {
+                const next = await window.heygm.integrations.configure(integration.id, {
                   runs,
                   expected,
                 });
@@ -950,7 +947,7 @@ export function IntegrationsTab() {
             places={places}
             onForget={(action, scope) => {
               setError(null);
-              window.infinitary.integrations
+              window.heygm.integrations
                 .forgetPlace(integration.id, action, scope)
                 .then(setPlaces)
                 .catch((caught: unknown) =>
@@ -964,7 +961,7 @@ export function IntegrationsTab() {
             }
             onGroupRule={(effect, allowed) => {
               setError(null);
-              return window.infinitary.integrations
+              return window.heygm.integrations
                 .groupRule(integration.id, effect, allowed, integration.runsRevision)
                 .then(setView)
                 .catch((caught: unknown) => {
@@ -993,7 +990,7 @@ export function IntegrationsTab() {
           <IntegrationKeys
             integration={integration}
             onSave={(slot, value) =>
-              change(() => window.infinitary.integrations.secret(integration.id, slot, value))
+              change(() => window.heygm.integrations.secret(integration.id, slot, value))
             }
           />
         )}
@@ -1124,7 +1121,7 @@ export function IntegrationsTab() {
               variant="ghost"
               size="sm"
               data-integration-discord-portal-removed=""
-              onClick={() => void window.infinitary.app.openExternal(DISCORD_APPLICATIONS_PAGE)}
+              onClick={() => void window.heygm.app.openExternal(DISCORD_APPLICATIONS_PAGE)}
             >
               {m.integrationsDiscordOpenPortal()}
             </Button>
@@ -1137,7 +1134,7 @@ export function IntegrationsTab() {
               variant="ghost"
               size="sm"
               data-integration-x-connected-apps=""
-              onClick={() => void window.infinitary.app.openExternal(X_CONNECTED_APPS_PAGE)}
+              onClick={() => void window.heygm.app.openExternal(X_CONNECTED_APPS_PAGE)}
             >
               {m.integrationsXOpenConnectedApps()}
             </Button>
@@ -1333,7 +1330,7 @@ export function IntegrationsTab() {
           if (inbox) configure(inbox.id, { paused: !on });
           else if (on) turnOnInbox();
         }}
-        onLink={() => change(() => window.infinitary.integrations.linkInbox())}
+        onLink={() => change(() => window.heygm.integrations.linkInbox())}
       />
       {/* What task browsers may reach beyond public websites (docs/task-browser.md). */}
       <PrivateSitesSection />
@@ -1351,7 +1348,7 @@ export function IntegrationsTab() {
           {inbox && (
             <InboxDeleteRow
               onDelete={() =>
-                window.infinitary.integrations.remove(inbox.id).then((next) => setView(next))
+                window.heygm.integrations.remove(inbox.id).then((next) => setView(next))
               }
             />
           )}

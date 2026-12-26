@@ -47,11 +47,11 @@ import { focusOn, pressKey, runFromSearch, typeInto, untilFocused } from "./wind
  * captain reaches from the card's tabs by keys, opens folds in, and types
  * into - his line a steer on the crewmate's own lane, ⌃C his interrupt.
  *
- * Pictures of the tab land in INFINITARY_CREWMATE_EVIDENCE_DIR when it is set,
- * and the release note's hero pair when INFINITARY_CREWMATE_HERO is.
+ * Pictures of the tab land in HEYGM_CREWMATE_EVIDENCE_DIR when it is set,
+ * and the release note's hero pair when HEYGM_CREWMATE_HERO is.
  */
 
-const evidence = process.env.INFINITARY_CREWMATE_EVIDENCE_DIR;
+const evidence = process.env.HEYGM_CREWMATE_EVIDENCE_DIR;
 const shoot = async (region: Parameters<typeof regionShot>[0], name: string) => {
   if (evidence) await regionShot(region, join(evidence, name));
 };
@@ -87,7 +87,7 @@ const typedLine = (words: string): TypedWake => ({ facts: { kind: "crewmate-tab-
  * and idle, whose prompt the hero picture shows.
  */
 function seededReplay(): string {
-  const userDataDir = scratchDir("infinitary-crewmate-replay-");
+  const userDataDir = scratchDir("heygm-crewmate-replay-");
   const db = openDatabase(userDataDir);
   const base = Date.now() - 60 * 60_000;
   let at = base;
@@ -176,7 +176,7 @@ function seededReplay(): string {
   result(2.1, "edit", `The file ${WORKTREE}/${FILE} has been updated.`);
   call(3, "bash", "Bash", { command: "pnpm test src/settings", description: TESTS_RAN });
   result(4, "bash", "Test Files  3 passed (3)\n     Tests  12 passed (12)");
-  call(5, "plan", "mcp__infinitary__note_progress", {
+  call(5, "plan", "mcp__heygm__note_progress", {
     text: "The toggle is in; the tests pass.",
     plan: [
       { label: "Read the Settings code", short: "Read", state: "done" },
@@ -188,7 +188,7 @@ function seededReplay(): string {
     attachment: { type: "queued_command", prompt: renderWake(typedLine(TYPED)) },
   });
   assistant(7, { type: "text", text: "Adding the Tab stop as well, then photographing it." });
-  call(8, "capture", "mcp__infinitary__browser_capture", { name: "settings-dark" });
+  call(8, "capture", "mcp__heygm__browser_capture", { name: "settings-dark" });
   result(8.1, "capture", [
     { type: "text", text: "Saved settings-dark.png" },
     {
@@ -196,9 +196,9 @@ function seededReplay(): string {
       source: { type: "base64", media_type: "image/png", data: picture.toString("base64") },
     },
   ]);
-  call(9, "card", "mcp__infinitary__emit_card", { id: CARD.id, title: CARD.title });
-  call(9.2, "change", "mcp__infinitary__open_change", { title: CHANGE_TITLE, body: "..." });
-  call(10, "report", "mcp__infinitary__report", REPORT);
+  call(9, "card", "mcp__heygm__emit_card", { id: CARD.id, title: CARD.title });
+  call(9.2, "change", "mcp__heygm__open_change", { title: CHANGE_TITLE, body: "..." });
+  call(10, "report", "mcp__heygm__report", REPORT);
   for (const id of [REPLAY, UNDERWAY]) {
     seedCrewTranscript(userDataDir, id, `${SESSION}.jsonl`, lines);
   }
@@ -208,8 +208,7 @@ function seededReplay(): string {
 async function boardTask(page: Page, title: string): Promise<{ id: string; key: string }> {
   const key = await taskKey(page, title);
   const id = await page.evaluate(
-    async (wanted) =>
-      (await window.infinitary.tasks.board()).tasks.find((t) => t.key === wanted)?.id,
+    async (wanted) => (await window.heygm.tasks.board()).tasks.find((t) => t.key === wanted)?.id,
     key,
   );
   if (!id) throw new Error(`No task ${key} on the board.`);
@@ -217,7 +216,7 @@ async function boardTask(page: Page, title: string): Promise<{ id: string; key: 
 }
 
 const detailOf = (page: Page, id: string): Promise<TaskDetail> =>
-  page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+  page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
 
 async function crewmateByKeys(page: Page): Promise<void> {
   const { strip, selected } = taskTabs(page);
@@ -378,7 +377,7 @@ test("a closed task's Crewmate tab replays its crewmate's session: calls, folds,
         });
       await lift();
       await shoot(open, "crewmate-underway-dark.png");
-      if (process.env.INFINITARY_CREWMATE_HERO) {
+      if (process.env.HEYGM_CREWMATE_HERO) {
         await heroShot(app, page, { region: open, name: "task-card-crewmate-tab", ready: lift });
       }
     });
@@ -414,7 +413,7 @@ test("a line typed in the Crewmate tab steers a Claude crewmate mid-turn, queued
         .poll(() =>
           page.evaluate(
             async (id) =>
-              (await window.infinitary.cards.list()).find((card) => card.taskId === id)?.awaiting,
+              (await window.heygm.cards.list()).find((card) => card.taskId === id)?.awaiting,
             task.id,
           ),
         )

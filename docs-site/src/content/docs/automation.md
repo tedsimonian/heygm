@@ -45,11 +45,11 @@ Nothing is sent.
 - **Once** runs at one date and time.
 - **When something happens** runs each time something new happens, such as **A task closes**, **Work reaches a tag**, or an event from something you connected in Settings.
 
-**Work reaches a tag** happens once one of your project's tags holds all the merged work of the tasks you name, and it says which tag. You can give a tag name pattern, such as `^v[0-9]`, so only tags whose names match count. Infinitary looks every 5 minutes, and a tag made while the app was closed counts at its next look.
+**Work reaches a tag** happens once one of your project's tags holds all the merged work of the tasks you name, and it says which tag. You can give a tag name pattern, such as `^v[0-9]`, so only tags whose names match count. HeyGM looks every 5 minutes, and a tag made while the app was closed counts at its next look.
 
-**Its answer changes** watches a read from something you connected, such as a GitHub path, an MCP server's tool or a Google read, and runs only when its answer differs from the last look. Each run lists the lines that were added and how many went. **Tell when** picks any change or only new lines, and **After a run** waits 15 minutes before the next look or tells every change. Infinitary looks every minute on GitHub and GitLab and every 5 minutes on Bitbucket and Google, and waits as long as the service asks. A read that asks you first is read only once you turn the automation on.
+**Its answer changes** watches a read from something you connected, such as a GitHub path, an MCP server's tool or a Google read, and runs only when its answer differs from the last look. Each run lists the lines that were added and how many went. **Tell when** picks any change or only new lines, and **After a run** waits 15 minutes before the next look or tells every change. HeyGM looks every minute on GitHub and GitLab and every 5 minutes on Bitbucket and Google, and waits as long as the service asks. A read that asks you first is read only once you turn the automation on.
 
-Under **When**, Infinitary says what an automation costs.
+Under **When**, HeyGM says what an automation costs.
 Each run of **Repeats**, **Every day**, **On chosen days** or **Once** is one turn of your first mate, even when nothing changed: every 15 minutes is about 96 turns a day.
 An automation on **Its answer changes** looks at no cost to your plan, and only a change is a turn, at most 4 an hour with **Wait 15 minutes**.
 To hear about something sooner than every 15 minutes, watch its answer instead of repeating a check.
@@ -95,16 +95,16 @@ It goes when you turn its runbook off in **Settings**, then **Runbooks**.
 
 ## Automations from a project's files
 
-A project can keep automations beside its code, in a `.infinitary` folder at the top of its repository.
-Each automation is two files in `.infinitary/rules`: a `.json` file with its name and when it runs, and a `.md` file with its prompt.
-Infinitary reads them from the project's default branch and lists them here as drafts, which run only once you turn them on.
-To change one, change its files: a change Infinitary did not merge waits for **Apply** on the automation's page.
+A project can keep automations beside its code, in a `.heygm` folder at the top of its repository.
+Each automation is two files in `.heygm/rules`: a `.json` file with its name and when it runs, and a `.md` file with its prompt.
+HeyGM reads them from the project's default branch and lists them here as drafts, which run only once you turn them on.
+To change one, change its files: a change HeyGM did not merge waits for **Apply** on the automation's page.
 See [Project files](/project-files/#automations) for an example, every schedule and its limits.
 
-## When Infinitary is closed
+## When HeyGM is closed
 
-Automations run only while Infinitary is open and the computer is awake.
-If a time passes while it is closed, the automation runs once when Infinitary opens again, and the prompt says how many times it missed.
+Automations run only while HeyGM is open and the computer is awake.
+If a time passes while it is closed, the automation runs once when HeyGM opens again, and the prompt says how many times it missed.
 
 ## History
 

@@ -58,7 +58,7 @@ function task(id: string, activity: TaskView["activity"]): TaskView {
   return {
     id,
     key: `INF-${id}`,
-    projectId: "infinitary",
+    projectId: "heygm",
     parentId: null,
     kind: "work",
     title: "Fix the reply row",
@@ -103,7 +103,7 @@ describe("changes coming back on for a window controlling another computer (docs
   it("takes down every line that said changes were off and keeps the words typed", () => {
     const lost = view("lost");
     const list = vi.fn(async () => []);
-    vi.stubGlobal("window", { infinitary: { cards: { list }, ...onceReads() } });
+    vi.stubGlobal("window", { heygm: { cards: { list }, ...onceReads() } });
     useShellStore.setState({
       thisMac: lost,
       inputText: "ship it",
@@ -132,7 +132,7 @@ describe("changes coming back on for a window controlling another computer (docs
     "refreshes the window once per %s return, without a reload",
     async (route) => {
       const reads = onceReads();
-      vi.stubGlobal("window", { infinitary: reads });
+      vi.stubGlobal("window", { heygm: reads });
       const mac = (linkBack: number): ThisMac =>
         route === "home"
           ? { role: "home", left: null, linkBack }
@@ -195,7 +195,7 @@ describe("changes coming back on for a window controlling another computer (docs
 });
 
 describe("reading everything again after a gap (docs/view.md)", () => {
-  let infinitary: {
+  let heygm: {
     cards: { list: ReturnType<typeof vi.fn>; thread: ReturnType<typeof vi.fn> };
     releaseNotes: { list: ReturnType<typeof vi.fn> };
     tasks: { board: ReturnType<typeof vi.fn> };
@@ -210,7 +210,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
     stackThere = [
       card({ id: "card-b", title: "Merge the reply fix", status: "ready", actions: DECIDE }),
     ];
-    infinitary = {
+    heygm = {
       cards: {
         list: vi.fn(async () => stackThere),
         thread: vi.fn(async (cardId: string) => ({
@@ -225,7 +225,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
       app: { firstRun: vi.fn(async () => Promise.reject(new Error("unreadable"))) },
       conversation: { lastTurn: vi.fn(async () => null) },
     };
-    vi.stubGlobal("window", { infinitary });
+    vi.stubGlobal("window", { heygm });
     resynced = 0;
     stopListening = onResync(() => {
       resynced += 1;
@@ -248,8 +248,8 @@ describe("reading everything again after a gap (docs/view.md)", () => {
   it("reads the stack, every thread it read, the board and every panel's reads again, and the turn that ended away stops showing", async () => {
     useShellStore.setState({ cardsReadFailed: true });
     state().applyThisMac({ ...view("in-reach", 3), linkBack: 1 });
-    expect(infinitary.cards.list).toHaveBeenCalledTimes(1);
-    expect(infinitary.tasks.board).toHaveBeenCalledTimes(1);
+    expect(heygm.cards.list).toHaveBeenCalledTimes(1);
+    expect(heygm.tasks.board).toHaveBeenCalledTimes(1);
 
     expect(state()).toMatchObject({ firstmateBusy: false, cardsSnapshotLoaded: false });
     expect(resynced).toBe(1);
@@ -257,12 +257,12 @@ describe("reading everything again after a gap (docs/view.md)", () => {
 
     expect(state().cards.map((c) => c.id)).toEqual(["card-b"]);
     expect(state().cardsSnapshotLoaded).toBe(true);
-    expect(infinitary.cards.thread).toHaveBeenCalledWith("card-a");
+    expect(heygm.cards.thread).toHaveBeenCalledWith("card-a");
     expect(state().threads["card-a"]?.map((m) => m.text)).toEqual(["Read again after the gap."]);
     expect(state().crewActivity).toEqual({ "t-busy": "running", "t-idle": "idle" });
-    expect(infinitary.releaseNotes.list).toHaveBeenCalledTimes(1);
-    expect(infinitary.app.firstRun).toHaveBeenCalledTimes(1);
-    expect(infinitary.conversation.lastTurn).toHaveBeenCalledTimes(1);
+    expect(heygm.releaseNotes.list).toHaveBeenCalledTimes(1);
+    expect(heygm.app.firstRun).toHaveBeenCalledTimes(1);
+    expect(heygm.conversation.lastTurn).toHaveBeenCalledTimes(1);
     // An unreadable first-run answer still settles the input.
     expect(state().firstRunSettled).toBe(true);
   });
@@ -273,7 +273,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
   it("goes on showing the first mate working when the home says its turn still runs", async () => {
     const state = vi.fn(async () => ({ busy: true }));
     vi.stubGlobal("window", {
-      infinitary: { ...infinitary, conversation: { ...infinitary.conversation, state } },
+      heygm: { ...heygm, conversation: { ...heygm.conversation, state } },
     });
     const seen: boolean[] = [];
     const stop = useShellStore.subscribe((s) => seen.push(s.firstmateBusy));
@@ -290,7 +290,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
   it("stops showing a turn the home says ended while the window was away, and shows one that began", async () => {
     const state = vi.fn(async () => ({ busy: false }));
     vi.stubGlobal("window", {
-      infinitary: { ...infinitary, conversation: { ...infinitary.conversation, state } },
+      heygm: { ...heygm, conversation: { ...heygm.conversation, state } },
     });
     useShellStore.getState().applyThisMac(view("in-reach", 3));
     await settle();
@@ -311,7 +311,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
         }),
     );
     vi.stubGlobal("window", {
-      infinitary: { ...infinitary, conversation: { ...infinitary.conversation, state } },
+      heygm: { ...heygm, conversation: { ...heygm.conversation, state } },
     });
     useShellStore.getState().applyThisMac(view("in-reach", 3));
     useShellStore.getState().applyEvent({ type: "firstmate_state", busy: false });
@@ -325,7 +325,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
   // mate at once, its command search and Settings included, and needs no new
   // link once control is back on.
   it("forgets the first mate's cards and leaves Settings while its control is off, and reads the cards again once it is back", async () => {
-    vi.stubGlobal("window", { infinitary: { ...onceReads(), ...infinitary } });
+    vi.stubGlobal("window", { heygm: { ...onceReads(), ...heygm } });
     useShellStore.setState({ view: "settings" });
 
     state().applyThisMac({ ...view("lost", 2), controlOff: true });
@@ -333,7 +333,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
     expect(state().view).toBe("home");
     expect(state().cards).toEqual([]);
     expect(cardSearchRows(state(), "welcome", () => ({}))).toEqual([]);
-    expect(infinitary.cards.list).not.toHaveBeenCalled();
+    expect(heygm.cards.list).not.toHaveBeenCalled();
 
     state().applyThisMac(view("in-reach", 2));
     await settle();
@@ -345,7 +345,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
   it("says it reads everything again until the reads answer, and only then live", async () => {
     useShellStore.setState({ rereadThrough: 2 });
     let answer: (cards: Card[]) => void = () => {};
-    infinitary.cards.list.mockImplementation(
+    heygm.cards.list.mockImplementation(
       () =>
         new Promise<Card[]>((resolve) => {
           answer = resolve;
@@ -366,7 +366,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
 
   it("keeps a stack that changed while its read was out", async () => {
     let answer: (cards: Card[]) => void = () => {};
-    infinitary.cards.list.mockImplementation(
+    heygm.cards.list.mockImplementation(
       () =>
         new Promise<Card[]>((resolve) => {
           answer = resolve;
@@ -402,8 +402,8 @@ describe("reading everything again after a gap (docs/view.md)", () => {
   // INF-13019: a re-read that failed after a Mac woke left the stack unloaded,
   // so the window reported no sighting until the next reload catch-up.
   it("reads the cards again when the link comes back after a failed read, within grace too", async () => {
-    vi.stubGlobal("window", { infinitary: { ...onceReads(), ...infinitary } });
-    infinitary.cards.list.mockImplementationOnce(async () => {
+    vi.stubGlobal("window", { heygm: { ...onceReads(), ...heygm } });
+    heygm.cards.list.mockImplementationOnce(async () => {
       throw new Error("the link dropped");
     });
     state().applyThisMac(view("in-reach", 3));
@@ -414,36 +414,36 @@ describe("reading everything again after a gap (docs/view.md)", () => {
     state().applyThisMac({ ...view("in-reach", 3), linkBack: 1 });
     await settle();
 
-    expect(infinitary.cards.list).toHaveBeenCalledTimes(2);
+    expect(heygm.cards.list).toHaveBeenCalledTimes(2);
     expect(state().cards.map((c) => c.id)).toEqual(["card-b"]);
     expect(state()).toMatchObject({ cardsSnapshotLoaded: true, cardsReadFailed: false });
     // Read, it asks nothing more on the next return.
     state().applyThisMac({ ...view("in-reach", 3), linkBack: 2 });
     await settle();
-    expect(infinitary.cards.list).toHaveBeenCalledTimes(2);
+    expect(heygm.cards.list).toHaveBeenCalledTimes(2);
   });
 
   it("reads the cards again once the other computer is back in reach after a failed read", async () => {
-    vi.stubGlobal("window", { infinitary: { ...onceReads(), ...infinitary } });
-    infinitary.cards.list.mockImplementationOnce(async () => {
+    vi.stubGlobal("window", { heygm: { ...onceReads(), ...heygm } });
+    heygm.cards.list.mockImplementationOnce(async () => {
       throw new Error("out of reach");
     });
     state().applyThisMac(view("in-reach", 3));
     await settle();
     state().applyThisMac(view("lost", 3));
-    expect(infinitary.cards.list).toHaveBeenCalledTimes(1);
+    expect(heygm.cards.list).toHaveBeenCalledTimes(1);
 
     state().applyThisMac(view("in-reach", 3));
     await settle();
 
-    expect(infinitary.cards.list).toHaveBeenCalledTimes(2);
+    expect(heygm.cards.list).toHaveBeenCalledTimes(2);
     expect(state().cardsSnapshotLoaded).toBe(true);
   });
 
   it("reads nothing again when the other computer has not caught up since", () => {
     state().applyThisMac({ ...view("in-reach", 2), heardAt: 2_500 });
 
-    expect(infinitary.cards.list).not.toHaveBeenCalled();
+    expect(heygm.cards.list).not.toHaveBeenCalled();
     expect(resynced).toBe(0);
     expect(state().firstmateBusy).toBe(true);
   });

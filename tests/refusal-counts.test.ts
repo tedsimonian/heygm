@@ -101,23 +101,23 @@ describe("refusal-counts", () => {
   it("scans Claude sessions for refused app-tool calls, read-before-retry, and refused retries", () => {
     const lines = [
       // Refused report -> reads tasks -> retries report and succeeds
-      claudeToolUse("c1", "mcp__infinitary__report", "2026-12-03T10:00:00Z"),
+      claudeToolUse("c1", "mcp__heygm__report", "2026-12-03T10:00:00Z"),
       claudeToolResult(
         "c1",
         "Live validation refused: Read the current scenario revision before changing it.",
         true,
         "2026-12-03T10:00:01Z",
       ),
-      claudeToolUse("c2", "mcp__infinitary__tasks", "2026-12-03T10:00:05Z"),
+      claudeToolUse("c2", "mcp__heygm__tasks", "2026-12-03T10:00:05Z"),
       claudeToolResult("c2", "task details", false, "2026-12-03T10:00:06Z"),
-      claudeToolUse("c3", "mcp__infinitary__report", "2026-12-03T10:00:10Z"),
+      claudeToolUse("c3", "mcp__heygm__report", "2026-12-03T10:00:10Z"),
       claudeToolResult("c3", "Recorded.", false, "2026-12-03T10:00:11Z"),
       // Refused emit_card -> retries immediately -> refused again
-      claudeToolUse("c4", "mcp__infinitary__emit_card", "2026-12-03T10:01:00Z"),
+      claudeToolUse("c4", "mcp__heygm__emit_card", "2026-12-03T10:01:00Z"),
       claudeToolResult("c4", "Unknown card card-abc123.", true, "2026-12-03T10:01:01Z"),
-      claudeToolUse("c5", "mcp__infinitary__emit_card", "2026-12-03T10:01:05Z"),
+      claudeToolUse("c5", "mcp__heygm__emit_card", "2026-12-03T10:01:05Z"),
       claudeToolResult("c5", "Unknown card card-def456.", true, "2026-12-03T10:01:06Z"),
-      // Built-in and non-Infinitary MCP tool errors are ignored
+      // Built-in and non-HeyGM MCP tool errors are ignored
       claudeToolUse("c6", "Bash", "2026-12-03T10:02:00Z"),
       claudeToolResult("c6", "exit code 1", true, "2026-12-03T10:02:01Z"),
       claudeToolUse("c7", "mcp__other__query", "2026-12-03T10:02:05Z"),
@@ -208,19 +208,19 @@ describe("refusal-counts", () => {
     writeFileSync(
       join(claudeDir, "session.jsonl"),
       [
-        claudeToolUse("a1", "mcp__infinitary__report", "2026-12-04T12:00:00Z"),
+        claudeToolUse("a1", "mcp__heygm__report", "2026-12-04T12:00:00Z"),
         claudeToolResult(
           "a1",
           "Live validation refused: Read the current scenario revision before changing it.",
           true,
           "2026-12-04T12:00:01Z",
         ),
-        claudeToolUse("a2", "mcp__infinitary__tasks", "2026-12-04T12:00:02Z"),
+        claudeToolUse("a2", "mcp__heygm__tasks", "2026-12-04T12:00:02Z"),
         claudeToolResult("a2", "ok", false, "2026-12-04T12:00:03Z"),
-        claudeToolUse("a3", "mcp__infinitary__report", "2026-12-04T12:00:04Z"),
+        claudeToolUse("a3", "mcp__heygm__report", "2026-12-04T12:00:04Z"),
         claudeToolResult("a3", "ok", false, "2026-12-04T12:00:05Z"),
         // Non-app transport refusal should be excluded from ranking
-        claudeToolUse("a4", "mcp__infinitary__emit_card", "2026-12-04T12:00:06Z"),
+        claudeToolUse("a4", "mcp__heygm__emit_card", "2026-12-04T12:00:06Z"),
         claudeToolResult("a4", "Tool call interrupted", true, "2026-12-04T12:00:07Z"),
       ].join("\n"),
     );
@@ -291,33 +291,33 @@ describe("refusal-counts", () => {
 // The command answers below are a real crewmate session's, copied from Claude's
 // transcript; Pi's shell heads the same launcher output with `exit <code>`
 // (src/core/pi/bashTool.ts) and marks no failed command as an error.
-const TASKS_LIMIT_ZERO = "infinitary-task-axi tasks --limit 0";
+const TASKS_LIMIT_ZERO = "heygm-task-axi tasks --limit 0";
 const TASKS_LIMIT_ZERO_ANSWER = [
   'error: "tasks refused: limit is 0, and at least 1 pass."',
   "code: VALIDATION_ERROR",
   'help[15]: "--project string","--status open|active|done|dropped|live|closed","--key string","--field string","--offset integer, at least 1","--text string","--tag string","--parent string","--side-effect boolean","--limit integer, 1 to 100","--card string","--projects boolean","--skip integer, at least 0","--next string","--input <json|@file> takes the whole call as one JSON object; a list flag repeats, a JSON flag also takes @file"',
 ].join("\n");
-const CLOSE_UNKNOWN = "infinitary-card-axi close --card-id card-nonexistent-refusal-probe-1e68";
+const CLOSE_UNKNOWN = "heygm-card-axi close --card-id card-nonexistent-refusal-probe-1e68";
 const CLOSE_UNKNOWN_ANSWER = [
   'error: "Unknown card \\"card-nonexistent-refusal-probe-1e68\\". You have no open cards."',
   "code: REFUSED",
 ].join("\n");
 const CLOSE_UNKNOWN_WORDS =
   'Unknown card "card-nonexistent-refusal-probe-1e68". You have no open cards.';
-const TASK_TITLE = "infinitary-task-axi tasks --key INF-16067 --field title";
+const TASK_TITLE = "heygm-task-axi tasks --key INF-16067 --field title";
 const TASK_TITLE_ANSWER = [
   "field: title",
   "as: text",
   "offset: 1",
   "length: 60",
   'value: "Repo rule: count refused app commands in the refusal counter"',
-  "help[1]: Run `infinitary-task-axi tasks --key INF-16067` for the task overview",
+  "help[1]: Run `heygm-task-axi tasks --key INF-16067` for the task overview",
 ].join("\n");
 const CLOSE_HELP_ANSWER = [
   "command: close",
-  'usage: "infinitary-card-axi close --card-id <card_id> [options] [--input <json|@file>]"',
-  'description: "Withdraw a card of YOUR OWN that is no longer valid or necessary, by the id infinitary-card-axi emit returned."',
-  "help[1]: Run `infinitary-card-axi close --help --full` for every word",
+  'usage: "heygm-card-axi close --card-id <card_id> [options] [--input <json|@file>]"',
+  'description: "Withdraw a card of YOUR OWN that is no longer valid or necessary, by the id heygm-card-axi emit returned."',
+  "help[1]: Run `heygm-card-axi close --help --full` for every word",
 ].join("\n");
 
 describe("refusal-counts on the app's commands", () => {
@@ -388,7 +388,7 @@ describe("refusal-counts on the app's commands", () => {
     const lines = [
       claudeShellCall("r1", CLOSE_UNKNOWN, "2026-12-20T08:49:33Z"),
       claudeToolResult("r1", `Exit code 1\n${CLOSE_UNKNOWN_ANSWER}`, true, "2026-12-20T08:49:34Z"),
-      claudeShellCall("r2", "infinitary-card-axi close --help", "2026-12-20T08:59:14Z"),
+      claudeShellCall("r2", "heygm-card-axi close --help", "2026-12-20T08:59:14Z"),
       claudeToolResult("r2", CLOSE_HELP_ANSWER, false, "2026-12-20T08:59:15Z"),
       claudeShellCall("r3", CLOSE_UNKNOWN, "2026-12-20T08:59:20Z"),
       claudeToolResult("r3", `Exit code 1\n${CLOSE_UNKNOWN_ANSWER}`, true, "2026-12-20T08:59:21Z"),
@@ -401,7 +401,7 @@ describe("refusal-counts on the app's commands", () => {
       retried: true,
       refusedAgain: true,
       readBeforeRetry: true,
-      between: ["infinitary-card-axi help"],
+      between: ["heygm-card-axi help"],
     });
     expect(second).toMatchObject({ tool: "close_card", retried: false });
   });
@@ -429,11 +429,11 @@ describe("refusal-counts on the app's commands", () => {
         "m3",
         `${CLOSE_UNKNOWN}; ${TASK_TITLE}`,
         "2026-12-20T09:06:00Z",
-        "mcp__infinitary__app_command",
+        "mcp__heygm__app_command",
       ),
       claudeToolResult(
         "m3",
-        `[infinitary-card-axi close, exit 1]\n${CLOSE_UNKNOWN_ANSWER}\n\n[infinitary-task-axi tasks]\n${TASK_TITLE_ANSWER}\n`,
+        `[heygm-card-axi close, exit 1]\n${CLOSE_UNKNOWN_ANSWER}\n\n[heygm-task-axi tasks]\n${TASK_TITLE_ANSWER}\n`,
         false,
         "2026-12-20T09:06:01Z",
       ),
@@ -459,16 +459,16 @@ describe("refusal-counts on the app's commands", () => {
 
   it("finds the app's commands on the lines crewmates write, and none in a body they carry", () => {
     expect(
-      appCommandsOfLine('cd "$WORK" && infinitary-change-axi check 2>&1 | tail -20').commands.map(
+      appCommandsOfLine('cd "$WORK" && heygm-change-axi check 2>&1 | tail -20').commands.map(
         (command) => command.tool,
       ),
     ).toEqual(["check_change"]);
     expect(
       appCommandsOfLine(
         [
-          `infinitary-task-axi report --summary "Done" --text "$(cat <<'EOF'`,
-          'I ran "infinitary-task-axi tasks"; then (once) it passed.',
-          "infinitary-card-axi close card-1",
+          `heygm-task-axi report --summary "Done" --text "$(cat <<'EOF'`,
+          'I ran "heygm-task-axi tasks"; then (once) it passed.',
+          "heygm-card-axi close card-1",
           "EOF",
           ')"',
         ].join("\n"),
@@ -478,9 +478,9 @@ describe("refusal-counts on the app's commands", () => {
       appCommandsOfLine(
         [
           `cat > "$TMP/notes.md" <<'EOF'`,
-          "infinitary-task-axi report --text notes",
+          "heygm-task-axi report --text notes",
           "EOF",
-          `infinitary-card-axi emit --title "Notes" --id notes --body-file "$TMP/notes.md"`,
+          `heygm-card-axi emit --title "Notes" --id notes --body-file "$TMP/notes.md"`,
         ].join("\n"),
       ).commands.map((command) => command.tool),
     ).toEqual(["emit_card"]);
@@ -492,8 +492,8 @@ describe("refusal-counts on the app's commands", () => {
   // first two lines and the refusal's opening words follow a real crewmate's Pi session, with its
   // paths and run left out.
   it("leaves out a refusal the browser printed on a line with one app command", () => {
-    const screenshot = `infinitary-browser-axi screenshot "$E/run.png"`;
-    const workflow = "infinitary-forge-axi workflow --run-id 4242";
+    const screenshot = `heygm-browser-axi screenshot "$E/run.png"`;
+    const workflow = "heygm-forge-axi workflow --run-id 4242";
     const workflowAnswer = 'run: "4242 Branch push · Code checks (Linux): success"';
     const lines = [
       // The app command ran last and exited 0, so the browser printed the refusal.
@@ -516,11 +516,11 @@ describe("refusal-counts on the app's commands", () => {
         "b3",
         `${screenshot}; ${TASK_TITLE}`,
         "2026-12-16T18:17:00Z",
-        "mcp__infinitary__app_command",
+        "mcp__heygm__app_command",
       ),
       claudeToolResult(
         "b3",
-        `[infinitary-browser-axi screenshot, exit 1]\n${SCREENSHOT_ANSWER}\n\n[infinitary-task-axi tasks]\n${TASK_TITLE_ANSWER}\n`,
+        `[heygm-browser-axi screenshot, exit 1]\n${SCREENSHOT_ANSWER}\n\n[heygm-task-axi tasks]\n${TASK_TITLE_ANSWER}\n`,
         false,
         "2026-12-16T18:17:01Z",
       ),
@@ -545,22 +545,20 @@ describe("refusal-counts on the app's commands", () => {
 
     expect(events.map(({ tool, response, retried }) => ({ tool, response, retried }))).toEqual([
       {
-        tool: "read_workflow or infinitary-browser-axi",
+        tool: "read_workflow or heygm-browser-axi",
         response: SCREENSHOT_WORDS,
         retried: false,
       },
       { tool: "close_card", response: CLOSE_UNKNOWN_WORDS, retried: true },
       { tool: "close_card", response: CLOSE_UNKNOWN_WORDS, retried: false },
     ]);
-    expect(appCommandsOfLine(`${screenshot}; ${workflow}`).others).toEqual([
-      "infinitary-browser-axi",
-    ]);
+    expect(appCommandsOfLine(`${screenshot}; ${workflow}`).others).toEqual(["heygm-browser-axi"]);
     expect(appCommandsOfLine(`git status; ${workflow}`).others).toEqual([]);
   });
 });
 
 const SCREENSHOT_WORDS =
-  "This browser uses a sign-in the captain saved, so its pages may show the captain's account: a picture of a page is not taken. Read the page with infinitary-browser-axi instead.";
+  "This browser uses a sign-in the captain saved, so its pages may show the captain's account: a picture of a page is not taken. Read the page with heygm-browser-axi instead.";
 const SCREENSHOT_ANSWER = [`error: "${SCREENSHOT_WORDS}"`, "code: REFUSED"].join("\n");
 
 // Intent: INF-16124 - a refusal that reaches a Pi session only in a background job's later exit
@@ -577,8 +575,8 @@ function piUserText(text: string, timestamp: string): string {
 }
 
 const receiptOf = (jobId: string): string =>
-  `Still running as background job ${jobId}; you will receive the result when it exits. To stop it early, run \`infinitary-load-axi cancel ${jobId}\`.`;
-const PREPARE_LINE = `set -e; git merge-base --is-ancestor origin/main HEAD; git diff --exit-code; git push -u origin HEAD; infinitary-change-axi prepare --story "@$T/story.json"`;
+  `Still running as background job ${jobId}; you will receive the result when it exits. To stop it early, run \`heygm-load-axi cancel ${jobId}\`.`;
+const PREPARE_LINE = `set -e; git merge-base --is-ancestor origin/main HEAD; git diff --exit-code; git push -u origin HEAD; heygm-change-axi prepare --story "@$T/story.json"`;
 const PUBLISHABLE_WORDS =
   "prepare_change refused: story.publishable is required; only true passes.";
 const PUBLISHABLE_ANSWER = [
@@ -600,8 +598,8 @@ const TEST_RUN_EXIT = [
 const KEPT_REPORT_ANSWER = [
   "exit 0",
   "running: report",
-  "note: The command is still answering past this shell's time limit; its answer is kept for your next `infinitary-task-axi` command.",
-  'help[2]: Run `infinitary-task-axi` to read its answer once it finishes,"Never run report again for it: that would do it twice"',
+  "note: The command is still answering past this shell's time limit; its answer is kept for your next `heygm-task-axi` command.",
+  'help[2]: Run `heygm-task-axi` to read its answer once it finishes,"Never run report again for it: that would do it twice"',
 ].join("\n");
 const ONCE_WORDS =
   "Live validation refused: Only the current version's approved action may start, once. Reconcile unknown outcomes instead of repeating them.";
@@ -611,7 +609,7 @@ const keptRefusalOf = (notRun: string): string =>
     `error: "Your earlier report finished, so this ${notRun} was not run; run it again if you still need it: ${ONCE_WORDS}"`,
     "code: REFUSED",
   ].join("\n");
-const REPORT_LINE = `infinitary-task-axi report --summary 'Start the cleared save.' --text 'Carry out the recorded choice as one unsent save.' --validation "$(cat "$T/effect-state.json")"`;
+const REPORT_LINE = `heygm-task-axi report --summary 'Start the cleared save.' --text 'Carry out the recorded choice as one unsent save.' --validation "$(cat "$T/effect-state.json")"`;
 const REPORTED_ANSWER =
   'exit 0\nresult: "Reported. Saved response play-deletion-save-host-gate; first mate notification queued immediately."';
 
@@ -633,7 +631,7 @@ describe("refusal-counts on answers that come after their call", () => {
       ),
       piShellCall(
         "j3",
-        'infinitary-change-axi prepare --story "@$T/story.json"',
+        'heygm-change-axi prepare --story "@$T/story.json"',
         "2026-12-19T04:26:40Z",
       ),
       piToolResult("j3", `exit 2\n${PUBLISHABLE_ANSWER}`, false, "2026-12-19T04:26:41Z"),
@@ -672,7 +670,7 @@ describe("refusal-counts on answers that come after their call", () => {
 
   it("counts once a refusal both a job's receipt and its exit tail show, even when the tail was cut", () => {
     const tasksThenTests = `git fetch origin main; ${TASKS_LIMIT_ZERO}; pnpm build; ${CLOSE_UNKNOWN}`;
-    const fetched = "From https://github.com/infinitary-labs/infinitary-apps\n";
+    const fetched = "From https://github.com/tedsimonian/heygm\n";
     const soFar = `${fetched} * branch            main       -> FETCH_HEAD\n${TASKS_LIMIT_ZERO_ANSWER}\n$ electron-vite build`;
     const lines = [
       // The receipt shows the refusal printed before the line became a job, and the whole tail
@@ -716,8 +714,8 @@ describe("refusal-counts on answers that come after their call", () => {
     const lines = [
       piShellCall("k1", REPORT_LINE, "2026-12-18T10:02:32Z"),
       piToolResult("k1", KEPT_REPORT_ANSWER, false, "2026-12-18T10:02:36Z"),
-      piShellCall("k2", "infinitary-task-axi | head -18", "2026-12-18T10:02:37Z"),
-      piToolResult("k2", keptRefusalOf("infinitary-task-axi"), false, "2026-12-18T10:02:38Z"),
+      piShellCall("k2", "heygm-task-axi | head -18", "2026-12-18T10:02:37Z"),
+      piToolResult("k2", keptRefusalOf("heygm-task-axi"), false, "2026-12-18T10:02:38Z"),
       piShellCall("k3", REPORT_LINE, "2026-12-18T10:03:10Z"),
       piToolResult("k3", REPORTED_ANSWER, false, "2026-12-18T10:03:12Z"),
     ].join("\n");
@@ -735,7 +733,7 @@ describe("refusal-counts on answers that come after their call", () => {
         retried: true,
         refusedAgain: false,
         readBeforeRetry: true,
-        between: ["infinitary-task-axi help"],
+        between: ["heygm-task-axi help"],
       },
     ]);
   });
@@ -793,12 +791,12 @@ describe("refusal-counts on answers that come after their call", () => {
       // A script's own call of the command parked the report, so no line shows it.
       piShellCall(
         "s1",
-        `python3 - "$T" <<'PY'\nimport subprocess\nsubprocess.run(['infinitary-task-axi','report','--validation-file','ref.json'])\nPY`,
+        `python3 - "$T" <<'PY'\nimport subprocess\nsubprocess.run(['heygm-task-axi','report','--validation-file','ref.json'])\nPY`,
         "2026-12-19T01:40:00Z",
       ),
       piToolResult("s1", "exit 0\nrunning: report", false, "2026-12-19T01:40:10Z"),
-      piShellCall("s2", "infinitary-task-axi | head -16", "2026-12-19T01:41:31Z"),
-      piToolResult("s2", keptRefusalOf("infinitary-task-axi"), false, "2026-12-19T01:41:32Z"),
+      piShellCall("s2", "heygm-task-axi | head -16", "2026-12-19T01:41:31Z"),
+      piToolResult("s2", keptRefusalOf("heygm-task-axi"), false, "2026-12-19T01:41:32Z"),
     ].join("\n");
 
     const events = scanSessionText(lines, { task: "task-s", file: "s.jsonl" });

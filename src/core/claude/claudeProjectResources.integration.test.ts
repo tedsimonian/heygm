@@ -113,7 +113,7 @@ function plantSkill(root: string, name: string, frontmatter = ""): void {
  * box's HOME.
  */
 function box(client?: string, profile?: string) {
-  const home = scratchDir("infinitary-claude-project-home-");
+  const home = scratchDir("heygm-claude-project-home-");
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0, client },
   });
@@ -150,12 +150,12 @@ function box(client?: string, profile?: string) {
   put(join(home, "CLAUDE.md"), "Planted in HOME.\n");
   put(join(home, ".claude", "CLAUDE.md"), "Planted in HOME's Claude folder.\n");
   plantSkill(join(home, ".claude", "skills"), "home-skill");
-  const recordDir = scratchDir("infinitary-claude-project-record-");
+  const recordDir = scratchDir("heygm-claude-project-record-");
   const env = {
     PATH: process.env.PATH ?? "",
     HOME: home,
     ...(profile ? { USERPROFILE: profile } : {}),
-    INFINITARY_CLAUDE_CLI: stub,
+    HEYGM_CLAUDE_CLI: stub,
   };
   const logs: string[] = [];
   const factory = createClaudeSessionFactory({
@@ -709,7 +709,7 @@ it("renews a reopened conversation when opting in, changing the file or opting o
 // a crewmate is served the person's instructions, skills and plugins from
 // there, and a reopened conversation reads the same folder.
 it("on Windows with HOME naming another folder, serves the profile's personal instructions, skills and plugins, and resumes them unchanged", async () => {
-  const profile = scratchDir("infinitary-claude-windows-profile-");
+  const profile = scratchDir("heygm-claude-windows-profile-");
   const crewmate = box(undefined, profile);
   // The box's HOME already holds a .claude/CLAUDE.md and a home-skill of its own.
   plantSkill(join(crewmate.home, ".agents", "skills"), "home-rivets");

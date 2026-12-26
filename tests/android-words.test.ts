@@ -67,8 +67,7 @@ describe("a regenerated Android words file", () => {
   it("follows an import's other name for PhoneMessages", () => {
     // PlayListingCapture.kt imports PhoneMessages as Words and calls the sample photo card's title through it; it is
     // test code no part runs, so it reaches every part. The change is that message's line written again.
-    const capture =
-      "android/app/src/androidTest/kotlin/com/getinfinitary/app/store/PlayListingCapture.kt";
+    const capture = "android/app/src/androidTest/kotlin/com/heygm/app/store/PlayListingCapture.kt";
     const sources = new Map([[capture, readFileSync(capture, "utf8")]]);
     const after = readFileSync(ANDROID_MESSAGES, "utf8");
     const at = after
@@ -81,7 +80,7 @@ describe("a regenerated Android words file", () => {
   it("follows a function reference to a message, and still reaches no part for one the file never names", () => {
     // INF-17295: PhoneTaskFacts.kt hands each checks count over as PhoneMessages::name, which gave every words change
     // every part. It never names the sample photo card's title.
-    const facts = "android/kit/src/main/kotlin/com/getinfinitary/kit/PhoneTaskFacts.kt";
+    const facts = "android/kit/src/main/kotlin/com/heygm/kit/PhoneTaskFacts.kt";
     const sources = new Map([[facts, readFileSync(facts, "utf8")]]);
     const after = readFileSync(ANDROID_MESSAGES, "utf8");
     const reach = (message: string) => {
@@ -100,7 +99,7 @@ describe("a regenerated Android words file", () => {
     for (const unread of ["val words = PhoneMessages\n", "val words = PhoneMessages::class\n"]) {
       const passed = new Map([
         ...sources,
-        ["android/app/src/main/kotlin/com/getinfinitary/app/Words.kt", unread],
+        ["android/app/src/main/kotlin/com/heygm/app/Words.kt", unread],
       ]);
       expect(
         androidWordsReach(diff, texts[after], passed, ANDROID_MESSAGES),
@@ -125,7 +124,7 @@ describe("a regenerated Android card host", () => {
     cases: Record<string, Recorded>;
   };
   const host = (name: string, file: string) => {
-    const from = `ios/Infinitary/InfinitaryApp/CardAssets/${file}`;
+    const from = `ios/HeyGM/HeyGMApp/CardAssets/${file}`;
     const to = `android/app/src/main/assets/cards/${file}`;
     const { diff, after } = ios.cases[name]!.generated[from]!;
     return androidWordsReach(diff.replaceAll(from, to), ios.texts[after], new Map(), to);

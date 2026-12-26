@@ -88,12 +88,12 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
     environment = true,
     extra: Partial<HostCapabilities> = {},
   ): Promise<Core> {
-    userDataDir = scratchDir("infinitary-core-local-");
-    quotaDir = quotaFixture("infinitary-core-local-quota-");
+    userDataDir = scratchDir("heygm-core-local-");
+    quotaDir = quotaFixture("heygm-core-local-quota-");
     process.env.PI_OFFLINE = "1";
     if (environment) {
-      process.env.INFINITARY_LOCAL_ORCHESTRATOR_URL = "http://127.0.0.1:9/v1";
-      process.env.INFINITARY_LOCAL_ORCHESTRATOR_MODEL = "local-test";
+      process.env.HEYGM_LOCAL_ORCHESTRATOR_URL = "http://127.0.0.1:9/v1";
+      process.env.HEYGM_LOCAL_ORCHESTRATOR_MODEL = "local-test";
     }
     core = await startCore({ ...fakeHost(userDataDir, packaged).host, ...extra });
     return core;
@@ -105,9 +105,9 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
     rmSync(quotaDir, { recursive: true, force: true });
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
-    delete process.env.INFINITARY_LOCAL_ORCHESTRATOR_URL;
-    delete process.env.INFINITARY_LOCAL_ORCHESTRATOR_MODEL;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_LOCAL_ORCHESTRATOR_URL;
+    delete process.env.HEYGM_LOCAL_ORCHESTRATOR_MODEL;
   });
 
   // Regression: service composition must honor the host's optional reader capability.
@@ -211,9 +211,9 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
   }, 60_000);
 
   it("keeps browser data management but starts no task browser when the enterprise policy disables it", async () => {
-    const policyDir = scratchDir("infinitary-core-policy-");
+    const policyDir = scratchDir("heygm-core-policy-");
     writeFileSync(join(policyDir, "managed-policy.json"), '{"disableBrowser":true}');
-    vi.stubEnv("INFINITARY_MANAGED_POLICY_DIR", policyDir);
+    vi.stubEnv("HEYGM_MANAGED_POLICY_DIR", policyDir);
     try {
       const open = vi.fn<HostTaskBrowser["open"]>();
       const booted = await boot(false, false, { browser: { open } });
@@ -367,7 +367,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
         kind: "work",
         command: {
           for: "another-user",
-          text: expect.stringContaining("'work' 'join' 'infinitary://join?as=work"),
+          text: expect.stringContaining("'work' 'join' 'heygm://join?as=work"),
         },
       });
       // A development copy, outside an app bundle, cannot send itself to
@@ -386,7 +386,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
           await vi.waitFor(
             () =>
               expect(existsSync(args) ? readFileSync(args, "utf8") : "").toMatch(
-                new RegExp(`^-R .+ _infinitary\\._tcp local\\. ${CONNECTION_PORT}$`, "m"),
+                new RegExp(`^-R .+ _heygm\\._tcp local\\. ${CONNECTION_PORT}$`, "m"),
               ),
             { timeout: 10_000, interval: 50 },
           );
@@ -419,11 +419,11 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       // first, so it is not asked here, where it would reach the network.
       if (!packaged) {
         await expect(booted.dispatch("inf:devices:add", ["sam@mini.local"])).rejects.toThrow(
-          "This copy of Infinitary cannot send itself to another computer.",
+          "This copy of HeyGM cannot send itself to another computer.",
         );
         await expect(
           booted.dispatch("inf:devices:add", ["sam@mini.local", { leave: true }]),
-        ).rejects.toThrow("This copy of Infinitary cannot send itself to another computer.");
+        ).rejects.toThrow("This copy of HeyGM cannot send itself to another computer.");
       }
       await expect(booted.dispatch("inf:devices:update", ["mini"])).rejects.toThrow(
         "No device with that id",
@@ -767,18 +767,18 @@ describe("safe mode takes back the panels the captain added", () => {
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
     rmSync(quotaDir, { recursive: true, force: true });
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
   });
 
   it("boots an added panel off with the captain's own, then serves both again on the switch", async () => {
-    userDataDir = scratchDir("infinitary-core-safe-");
-    quotaDir = scratchDir("infinitary-core-safe-quota-");
+    userDataDir = scratchDir("heygm-core-safe-");
+    quotaDir = scratchDir("heygm-core-safe-quota-");
     writeFileSync(
       join(quotaDir, "snapshot.json"),
       JSON.stringify({ generatedAt: "2026-09-01T00:00:00.000Z", providers: [] }),
     );
     process.env.PI_OFFLINE = "1";
-    process.env.INFINITARY_QUOTA_FIXTURE_DIR = quotaDir;
+    process.env.HEYGM_QUOTA_FIXTURE_DIR = quotaDir;
     // An added panel as the installer leaves one - its files and its
     // record through the record's one writer - beside one of his own, and
     // a launch record that says the last launch did not settle either.
@@ -835,14 +835,14 @@ describe("calls, offered by every build", () => {
     core = undefined;
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
   });
 
   it.each(["0.2.0", "0.2.0-alpha.1"])(
     "an installed %s offers calls, to the window and in the keys its first mate reads",
     async (version) => {
-      userDataDir = scratchDir("infinitary-core-calls-");
-      quotaFixture("infinitary-core-calls-quota-");
+      userDataDir = scratchDir("heygm-core-calls-");
+      quotaFixture("heygm-core-calls-quota-");
       process.env.PI_OFFLINE = "1";
       const { host } = fakeHost(userDataDir, true);
       core = await startCore({ ...host, app: { ...host.app, version } });
@@ -874,8 +874,8 @@ describe("the knowledge browser's reads, gated at the protocol", () => {
   let quotaDir: string;
 
   async function boot(version: string): Promise<Core> {
-    userDataDir = scratchDir("infinitary-core-knowledge-");
-    quotaDir = quotaFixture("infinitary-core-knowledge-quota-");
+    userDataDir = scratchDir("heygm-core-knowledge-");
+    quotaDir = quotaFixture("heygm-core-knowledge-quota-");
     process.env.PI_OFFLINE = "1";
     const { host } = fakeHost(userDataDir, true);
     core = await startCore({ ...host, app: { ...host.app, version } });
@@ -888,7 +888,7 @@ describe("the knowledge browser's reads, gated at the protocol", () => {
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
     rmSync(quotaDir, { recursive: true, force: true });
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
   });
 
   const READS = [
@@ -968,7 +968,7 @@ describe("the knowledge browser's reads, gated at the protocol", () => {
 });
 
 /**
- * Directions saved before Infinitary recorded where it heard the captain
+ * Directions saved before HeyGM recorded where it heard the captain
  * (INF-6987's approved plan, piece P, and the captain's pick to confirm
  * them once on one card): the first start that finds them asks the first
  * mate once, through the real boot, and a later start does not ask again.
@@ -984,12 +984,12 @@ describe("directions saved before heard marks", () => {
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
     rmSync(quotaDir, { recursive: true, force: true });
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
   });
 
   it("ask the first mate to confirm them at the first start, and not after a restart", async () => {
-    userDataDir = scratchDir("infinitary-core-heard-");
-    quotaDir = quotaFixture("infinitary-core-heard-quota-");
+    userDataDir = scratchDir("heygm-core-heard-");
+    quotaDir = quotaFixture("heygm-core-heard-quota-");
     process.env.PI_OFFLINE = "1";
     const dir = join(userDataDir, "knowledge");
     mkdirSync(dir, { recursive: true });
@@ -1067,18 +1067,18 @@ describe("the idle ladder across a restart", () => {
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
     rmSync(quotaDir, { recursive: true, force: true });
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
   });
 
   it("raises the overdue stall card at boot, once, and its Discard ends the task", async () => {
-    userDataDir = scratchDir("infinitary-core-idle-");
-    quotaDir = scratchDir("infinitary-core-idle-quota-");
+    userDataDir = scratchDir("heygm-core-idle-");
+    quotaDir = scratchDir("heygm-core-idle-quota-");
     writeFileSync(
       join(quotaDir, "snapshot.json"),
       JSON.stringify({ generatedAt: "2026-09-01T00:00:00.000Z", providers: [] }),
     );
     process.env.PI_OFFLINE = "1";
-    process.env.INFINITARY_QUOTA_FIXTURE_DIR = quotaDir;
+    process.env.HEYGM_QUOTA_FIXTURE_DIR = quotaDir;
     // It holds a working copy, so boot reads it as dispatched, not as a
     // claim that never started: a real checkout, made the way a dispatch
     // makes one, so dropping the task can retire it.
@@ -1141,14 +1141,14 @@ describe("the idle ladder across a restart", () => {
   // each computer's accounts through the computer port, so the port is there
   // before boot recovery runs.
   it("boots with work open on a home account a cut-off still holds, and tells the first mate once", async () => {
-    userDataDir = scratchDir("infinitary-core-cut-off-");
-    quotaDir = scratchDir("infinitary-core-cut-off-quota-");
+    userDataDir = scratchDir("heygm-core-cut-off-");
+    quotaDir = scratchDir("heygm-core-cut-off-quota-");
     writeFileSync(
       join(quotaDir, "snapshot.json"),
       JSON.stringify({ generatedAt: "2026-09-01T00:00:00.000Z", providers: [] }),
     );
     process.env.PI_OFFLINE = "1";
-    process.env.INFINITARY_QUOTA_FIXTURE_DIR = quotaDir;
+    process.env.HEYGM_QUOTA_FIXTURE_DIR = quotaDir;
     const tree = await new WorkspaceService(appPathsFor(userDataDir), {
       pool: false,
     }).createTaskWorktree("held-task");
@@ -1217,7 +1217,7 @@ describe("a microphone card an earlier version left", () => {
   });
 
   it("comes down at the next launch", async () => {
-    userDataDir = scratchDir("infinitary-core-mic-card-");
+    userDataDir = scratchDir("heygm-core-mic-card-");
     process.env.PI_OFFLINE = "1";
     const earlier = await startCore(fakeHost(userDataDir).host);
     core = earlier;
@@ -1256,7 +1256,7 @@ describe("the captain's language choice at boot", () => {
   });
 
   it("speaks the saved choice over the computer's language before the core is handed back", async () => {
-    userDataDir = scratchDir("infinitary-core-language-");
+    userDataDir = scratchDir("heygm-core-language-");
     process.env.PI_OFFLINE = "1";
     const db = openDatabase(userDataDir);
     new SettingsStore(db).setAppearance({ ...DEFAULT_APPEARANCE, language: "ja" });
@@ -1285,14 +1285,14 @@ describe("a provider key in the environment at first launch", () => {
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
     rmSync(quotaDir, { recursive: true, force: true });
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
     delete process.env.OPENAI_API_KEY;
-    delete process.env.INFINITARY_MOCK_PROVIDER_KEY;
+    delete process.env.HEYGM_MOCK_PROVIDER_KEY;
   });
 
   it("leaves the sign-in screen up on a packaged build with OPENAI_API_KEY set", async () => {
-    userDataDir = scratchDir("infinitary-core-env-key-");
-    quotaDir = quotaFixture("infinitary-core-env-key-quota-");
+    userDataDir = scratchDir("heygm-core-env-key-");
+    quotaDir = quotaFixture("heygm-core-env-key-quota-");
     process.env.PI_OFFLINE = "1";
     process.env.OPENAI_API_KEY = "not-a-real-key";
     core = await startCore(fakeHost(userDataDir, true).host);
@@ -1310,12 +1310,12 @@ describe("a provider key in the environment at first launch", () => {
   }, 60_000);
 
   it("still counts a models.json provider whose key names an environment variable", async () => {
-    userDataDir = scratchDir("infinitary-core-env-key-");
-    quotaDir = quotaFixture("infinitary-core-env-key-quota-");
+    userDataDir = scratchDir("heygm-core-env-key-");
+    quotaDir = quotaFixture("heygm-core-env-key-quota-");
     process.env.PI_OFFLINE = "1";
-    process.env.INFINITARY_MOCK_PROVIDER_KEY = "not-a-real-key";
+    process.env.HEYGM_MOCK_PROVIDER_KEY = "not-a-real-key";
     const config = JSON.parse(mockModelsJson(9));
-    config.providers[MOCK_PROVIDER_ID].apiKey = "INFINITARY_MOCK_PROVIDER_KEY";
+    config.providers[MOCK_PROVIDER_ID].apiKey = "HEYGM_MOCK_PROVIDER_KEY";
     mkdirSync(join(userDataDir, "auth"), { recursive: true });
     writeFileSync(join(userDataDir, "auth", "models.json"), JSON.stringify(config));
     core = await startCore(fakeHost(userDataDir, true).host);
@@ -1346,7 +1346,7 @@ describe("a run from source on the person's own data", () => {
   });
 
   it("leaves the version the installed app recorded as the record's last", async () => {
-    userDataDir = scratchDir("infinitary-core-source-run-");
+    userDataDir = scratchDir("heygm-core-source-run-");
     process.env.PI_OFFLINE = "1";
     const installed = fakeHost(userDataDir).host;
     core = await startCore({ ...installed, app: { ...installed.app, version: "0.8.6-alpha.16" } });
@@ -1380,7 +1380,7 @@ describe("a purged task's folder a quit left", () => {
   });
 
   it("goes at the next start, and a folder the purge did not hold stays", async () => {
-    userDataDir = scratchDir("infinitary-core-purged-folder-");
+    userDataDir = scratchDir("heygm-core-purged-folder-");
     process.env.PI_OFFLINE = "1";
     const paths = appPathsFor(userDataDir);
     const sessionRecord = (taskId: string, words: string) => {
@@ -1497,7 +1497,7 @@ describe("Batched pull requests across the update that starts it off", () => {
   });
 
   it("refuses the choice while off and keeps the runbook on for a project already batching", async () => {
-    userDataDir = scratchDir("infinitary-core-batches-");
+    userDataDir = scratchDir("heygm-core-batches-");
     process.env.PI_OFFLINE = "1";
     const earlier = await startCore(fakeHost(userDataDir).host);
     core = earlier;

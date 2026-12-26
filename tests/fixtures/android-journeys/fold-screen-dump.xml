@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' ?>
 <testsuites tests="1" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-12-16T02:24:20" hostname="localhost">
-  <testsuite name="com.getinfinitary.app.journeys.FoldJourney" tests="1" failures="1" errors="0" skipped="0" time="62.655" timestamp="2026-12-16T02:24:20" hostname="localhost">
+  <testsuite name="com.heygm.app.journeys.FoldJourney" tests="1" failures="1" errors="0" skipped="0" time="62.655" timestamp="2026-12-16T02:24:20" hostname="localhost">
     <properties>
       <property name="device" value="emulator-5554" />
     </properties>
-    <testcase name="theLayoutFollowsTheFold" classname="com.getinfinitary.app.journeys.FoldJourney" time="62.655">
+    <testcase name="theLayoutFollowsTheFold" classname="com.heygm.app.journeys.FoldJourney" time="62.655">
       <failure>java.lang.AssertionError: off, the sidebar keeps a tablet's share, short of the fold
 android:id/content |  |  | FrameLayout | [0,0][1768,2208]
 last-turn |  |  | View | [42,1820][1726,1946]
@@ -70,8 +70,8 @@ com.android.systemui:id/mobile_combo |  | T-Mobile, signal full. | FrameLayout |
 com.android.systemui:id/mobile_group |  |  | LinearLayout | [1618,2][1657,60]
 com.android.systemui:id/mobile_signal |  |  | ImageView | [1618,11][1657,50]
 com.android.systemui:id/battery |  | Battery charging, 100 percent. | LinearLayout | [1673,14][1704,48]
-	at com.getinfinitary.app.journeys.FoldJourney.until(FoldJourney.kt:123)
-	at com.getinfinitary.app.journeys.FoldJourney.theLayoutFollowsTheFold(FoldJourney.kt:89)
+	at com.heygm.app.journeys.FoldJourney.until(FoldJourney.kt:123)
+	at com.heygm.app.journeys.FoldJourney.theLayoutFollowsTheFold(FoldJourney.kt:89)
 </failure>
     </testcase>
   </testsuite>

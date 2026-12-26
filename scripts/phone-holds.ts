@@ -4,7 +4,7 @@
  * comes back from another app, on a list of 46 open cards. It reads times, so no check runs it: take one build and the
  * next back to back on the same quiet simulator, and compare only those.
  *
- *   node scripts/phone-holds.ts <Infinitary.app> <booted simulator's id> <output folder outside the project>
+ *   node scripts/phone-holds.ts <HeyGM.app> <booted simulator's id> <output folder outside the project>
  *
  * The build is a Release one for the simulator. The app is installed afresh, so use a simulator made for the run.
  */
@@ -17,7 +17,7 @@ import { REPO_ROOT } from "./moduleRunner.ts";
 type Hold = { at: number; held: number; drawn: Record<string, number> };
 type Reading = { act: string; longest: number; held: number; drawn: Record<string, number> };
 
-const APP = "com.getinfinitary.app";
+const APP = "com.heygm.app";
 const [app, simulator, folder] = process.argv.slice(2);
 if (!app || !simulator || !folder) throw new Error("Pass the app, the booted simulator's id and an output folder");
 const out = resolve(folder);
@@ -79,9 +79,9 @@ try {
   try { simctl(["uninstall", simulator, APP]); } catch { /* not installed */ }
   simctl(["install", simulator, resolve(app)]);
   simctl(["launch", simulator, APP, "-phone-swipe-to-decide", "YES"], {
-    SIMCTL_CHILD_INFINITARY_ISOLATED_PHONE_TEST: "1",
-    SIMCTL_CHILD_INFINITARY_TEST_HOLDS: holdsFile,
-    SIMCTL_CHILD_INFINITARY_TEST_HOLDS_JOIN: link,
+    SIMCTL_CHILD_HEYGM_ISOLATED_PHONE_TEST: "1",
+    SIMCTL_CHILD_HEYGM_TEST_HOLDS: holdsFile,
+    SIMCTL_CHILD_HEYGM_TEST_HOLDS_JOIN: link,
   });
   await until("a card on the joined phone", 90, () => holds().some(({ drawn }) => (drawn.card ?? 0) > 0));
   // The first list's cards, their neighbours' bodies and the crew's scene settle before anything is read.
@@ -94,7 +94,7 @@ try {
     await read("A task update", () => post("board-task"));
   }
   for (let round = 0; round < 5; round++)
-    await read("A thrown choice", () => simctl(["spawn", simulator, "notifyutil", "-p", "com.getinfinitary.test.throw-card"]), {
+    await read("A thrown choice", () => simctl(["spawn", simulator, "notifyutil", "-p", "com.heygm.test.throw-card"]), {
       landing: [0, 3.2],
       sent: [3.2, 7],
     });

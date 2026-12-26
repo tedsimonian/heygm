@@ -23,7 +23,7 @@ describe("toolCallbacks", () => {
   // docs/helper.md, "Handed files": a computer that runs work sends each handed
   // file to its home over inf:work:handover-file in pieces, before the report.
   it("sends a report's handed file home in pieces before the report that names it", async () => {
-    const tasks = new PlacedTasks(scratchDir("infinitary-tool-callbacks-"));
+    const tasks = new PlacedTasks(scratchDir("heygm-tool-callbacks-"));
     const folders = tasks.ensure(TASK);
     const rows = ["date,description,amount,balance"];
     for (let day = 0; rows.length < 120_000; day++)
@@ -79,7 +79,7 @@ describe("toolCallbacks", () => {
   // refuses the whole story, so a story carrying sections goes only to a
   // home that lists the change, and the crewmate hears how to say it instead.
   it("sends a story's sections only to a home that draws them", async () => {
-    const tasks = new PlacedTasks(scratchDir("infinitary-tool-callbacks-"));
+    const tasks = new PlacedTasks(scratchDir("heygm-tool-callbacks-"));
     const folders = tasks.ensure(TASK);
     const asked: Record<string, unknown>[] = [];
     const asks: TaskAsks = {
@@ -100,7 +100,7 @@ describe("toolCallbacks", () => {
     } as unknown as Parameters<NonNullable<ReturnType<typeof toolCallbacks>["onPrepareChange"]>>[0];
     const older = toolCallbacks(asks, folders, { tasks, homeChanges: () => ["merge-card-files"] });
     expect(await older.onPrepareChange?.(story)).toBe(
-      "Refused: the computer where your first mate lives runs an older Infinitary whose story cannot carry sections. Nothing was sent; say what each section would show in checked facts instead, or report the gap to the first mate.",
+      "Refused: the computer where your first mate lives runs an older HeyGM whose story cannot carry sections. Nothing was sent; say what each section would show in checked facts instead, or report the gap to the first mate.",
     );
     expect(asked).toEqual([]);
 
@@ -116,7 +116,7 @@ describe("toolCallbacks", () => {
   // refuses a map's packing, so its story's map goes deflated raw, as that
   // home's merge card reads it, and a home that lists the change gets it as packed.
   it("sends a home without the map packing its story's map deflated raw", async () => {
-    const tasks = new PlacedTasks(scratchDir("infinitary-tool-callbacks-"));
+    const tasks = new PlacedTasks(scratchDir("heygm-tool-callbacks-"));
     const folders = tasks.ensure(TASK);
     const asked: { channel: string; input: unknown }[] = [];
     const asks: TaskAsks = {
@@ -170,7 +170,7 @@ describe("toolCallbacks", () => {
   // INF-17658's plan, section 3: a card carries its own code library and binary files, and a merge
   // card draws a story's markup, so that markup's files reach the home before the story does.
   it("sends a story's code library and engine before the story, only to a home that keeps them", async () => {
-    const tasks = new PlacedTasks(scratchDir("infinitary-tool-callbacks-"));
+    const tasks = new PlacedTasks(scratchDir("heygm-tool-callbacks-"));
     const folders = tasks.ensure(TASK);
     const code = keptLibraryName(TASK, HARBOUR_LIBRARY, "js");
     const binary = keptLibraryName(TASK, ADDING_ENGINE, "bin");
@@ -210,7 +210,7 @@ describe("toolCallbacks", () => {
       NonNullable<ReturnType<typeof toolCallbacks>["onShowMergeCard"]>
     >[0];
     const refusal =
-      "Refused: the computer where your first mate lives runs an older Infinitary that cannot keep a story's code library or binary file. Nothing was sent; write the part's own code in its markup until it is updated.";
+      "Refused: the computer where your first mate lives runs an older HeyGM that cannot keep a story's code library or binary file. Nothing was sent; write the part's own code in its markup until it is updated.";
     expect(await older.onPrepareChange?.(story)).toBe(refusal);
     expect(await older.onShowMergeCard?.(shown)).toBe(refusal);
     expect(asked).toEqual([]);
@@ -236,7 +236,7 @@ describe("toolCallbacks", () => {
 
   // Issue #755: an older home must not silently publish a story or accept a reconciliation without its commit words.
   it("forwards the author's squash text and reconciliation only to a home that can keep them", async () => {
-    const tasks = new PlacedTasks(scratchDir("infinitary-tool-callbacks-"));
+    const tasks = new PlacedTasks(scratchDir("heygm-tool-callbacks-"));
     const folders = tasks.ensure(TASK);
     const sent: unknown[] = [];
     const asks: TaskAsks = {
@@ -280,7 +280,7 @@ describe("toolCallbacks", () => {
   // answers whole, so a read that keeps only some fields goes only to a home
   // that lists the change.
   it("sends a read's fields only to a home that keeps them, and refuses it to an older one", async () => {
-    const tasks = new PlacedTasks(scratchDir("infinitary-tool-callbacks-"));
+    const tasks = new PlacedTasks(scratchDir("heygm-tool-callbacks-"));
     const folders = tasks.ensure(TASK);
     const asked: { channel: string; fields: Record<string, unknown> }[] = [];
     const asks: TaskAsks = {
@@ -295,7 +295,7 @@ describe("toolCallbacks", () => {
     const input = { path: "/repos/octo/meter/issues/11", fields: ["state", "user.login"] };
     const older = toolCallbacks(asks, folders, { tasks, homeChanges: () => ["card-sound-clips"] });
     expect(await older.onGithubRead?.(input)).toBe(
-      "Refused: the computer where your first mate lives runs an older Infinitary that would send the whole answer, not only fields. Nothing was read.",
+      "Refused: the computer where your first mate lives runs an older HeyGM that would send the whole answer, not only fields. Nothing was read.",
     );
     expect(await older.onGithubRead?.({ path: input.path })).toBe("read");
     expect(asked.map(({ fields }) => fields.input)).toEqual([{ path: input.path }]);
@@ -315,7 +315,7 @@ describe("toolCallbacks", () => {
   // the home for a query's rows over inf:work:sql, and an older home, which
   // has no such request, answers that it cannot run queries yet.
   it("asks a home that lists agent-sql for a query's rows, and refuses without asking an older one", async () => {
-    const tasks = new PlacedTasks(scratchDir("infinitary-tool-callbacks-"));
+    const tasks = new PlacedTasks(scratchDir("heygm-tool-callbacks-"));
     const folders = tasks.ensure(TASK);
     const asked: { channel: string; fields: Record<string, unknown> }[] = [];
     const rows = {
@@ -345,7 +345,7 @@ describe("toolCallbacks", () => {
     expect(await older.onSql?.(input)).toEqual({
       refused: "sql_invalid",
       message:
-        "Refused: the computer where your first mate lives runs an older Infinitary that cannot run queries yet. Nothing was read.",
+        "Refused: the computer where your first mate lives runs an older HeyGM that cannot run queries yet. Nothing was read.",
     });
     expect(asked).toEqual([]);
 
@@ -362,7 +362,7 @@ describe("toolCallbacks", () => {
   // A reword sent to a home that cannot read it would be kept there as a
   // second write beside the one it rewords.
   it("sends a reword's replaces home only to a home that lists the change, and refuses it otherwise", async () => {
-    const tasks = new PlacedTasks(scratchDir("infinitary-tool-callbacks-"));
+    const tasks = new PlacedTasks(scratchDir("heygm-tool-callbacks-"));
     const folders = tasks.ensure(TASK);
     const asked: { channel: string; fields: Record<string, unknown> }[] = [];
     const asks: TaskAsks = {

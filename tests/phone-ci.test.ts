@@ -25,7 +25,7 @@ import { workflowString, workflowValue } from "./helpers/releaseWorkflows";
 // runs on request and in the phone release, never on a pull request.
 const require = createRequire(import.meta.url);
 const yaml = createRequire(require.resolve("electron-builder/package.json"))("js-yaml");
-const workflow = yaml.load(readFileSync(".github/workflows/phone.yml", "utf8"));
+const workflow = yaml.load(readFileSync(".github/upstream-workflows/phone.yml", "utf8"));
 // The native job, and the one step that runs both device gates (INF-2101).
 const NATIVE_JOB = "native-phone";
 const BOTH = "Read and recover on iPhone and iPad";
@@ -204,11 +204,11 @@ const isGate = (step: Step) => step.name === BOTH;
 
 describe("the native gate on an affected request", () => {
   it.each([
-    "ios/Infinitary/InfinitaryApp/PhoneModel.swift",
+    "ios/HeyGM/HeyGMApp/PhoneModel.swift",
     "scripts/generate-phone-contract.ts",
     "scripts/generate-phone-cards.ts",
     "scripts/phone-contract-shapes.ts",
-    ".github/workflows/phone.yml",
+    ".github/upstream-workflows/phone.yml",
     "scripts/test-phone.ts",
     "tests/helpers/phoneHome.ts",
     "tests/helpers/phoneScene.ts",
@@ -411,13 +411,13 @@ describe("the native gate on an affected request", () => {
       step.run?.includes("Unknown phone device"),
     )!.run!;
     expect(/''\|([\w|]+)\) ;;/.exec(check)?.[1]?.split("|").sort()).toEqual(devices);
-    const release = yaml.load(readFileSync(".github/workflows/ios-release.yml", "utf8"));
+    const release = yaml.load(readFileSync(".github/upstream-workflows/ios-release.yml", "utf8"));
     expect(release.jobs.phone.strategy).toBeUndefined();
     expect(release.jobs.phone.with.device).toBeUndefined();
   });
   it("keeps TestFlight uploads in a line of their own, apart from the phone checks", () => {
     // INF-989 (captain: "keep TestFlight uploads in their own line").
-    const release = yaml.load(readFileSync(".github/workflows/ios-release.yml", "utf8"));
+    const release = yaml.load(readFileSync(".github/upstream-workflows/ios-release.yml", "utf8"));
     const testflight = release.jobs.testflight.concurrency;
     expect(testflight.group).not.toMatch(/\$\{\{/);
     expect(testflight.group).not.toBe("mac-mini-phone");
@@ -429,7 +429,7 @@ describe("the native gate on an affected request", () => {
   // branch phone checks"): the phone release's call waits in the release phone queue, every other phone check in the
   // phone queue, and until MAC_QUEUES names the release phone queue the release's call waits in the phone queue too.
   it("sends the phone release's call to the release phone queue and every other phone check to the phone queue", () => {
-    const release = yaml.load(readFileSync(".github/workflows/ios-release.yml", "utf8"));
+    const release = yaml.load(readFileSync(".github/upstream-workflows/ios-release.yml", "utf8"));
     const native = workflow.jobs[NATIVE_JOB];
     const queues = {
       phone: "mini-mac-phone",
@@ -640,7 +640,7 @@ describe("the phone check's Swift packages", () => {
     names(stepsThatRun(virtualMac, false, {}, github, { "swift-packages": { "cache-hit": hit } }));
   it("restores into the folder the gate reads, and saves that folder under the restore's own key", () => {
     const gate = steps.find(isGate)!;
-    expect(gate.env?.INFINITARY_PHONE_PACKAGE_CACHE).toBe(restore.with?.path);
+    expect(gate.env?.HEYGM_PHONE_PACKAGE_CACHE).toBe(restore.with?.path);
     expect(save.with?.path).toBe(restore.with?.path);
     expect(save.with?.key).toBe("${{ steps.swift-packages.outputs.cache-primary-key }}");
     expect(String(restore.with?.key).startsWith(String(restore.with?.["restore-keys"]))).toBe(true);
@@ -818,13 +818,11 @@ describe("a failing phone check", () => {
         needs: { request: { outputs: { stop_early: String(requestStopsEarly(chosen)) } } },
       };
       expect(requestStopsEarly(chosen)).toBe(stops);
-      expect(workflowString(gate.env!.INFINITARY_PHONE_STOP_EARLY!, contexts)).toBe(
-        stops ? "1" : "0",
-      );
+      expect(workflowString(gate.env!.HEYGM_PHONE_STOP_EARLY!, contexts)).toBe(stops ? "1" : "0");
       expect(workflowValue(String(native.strategy["fail-fast"]), contexts)).toBe(stops);
     }
     // A check that hands on no stop_early, as the phone release's call and a job dealt nothing do, never stops early.
-    expect(workflowString(gate.env!.INFINITARY_PHONE_STOP_EARLY!, { needs: {} })).toBe("0");
+    expect(workflowString(gate.env!.HEYGM_PHONE_STOP_EARLY!, { needs: {} })).toBe("0");
     expect(workflowValue(String(native.strategy["fail-fast"]), { needs: {} })).toBe(false);
   });
   it("keeps the whole results only when the job failed or recorded, and its logs and pictures always", () => {
@@ -899,7 +897,7 @@ describe("a failing phone check", () => {
       "iphone/talk/72-xcrun.log",
       "ipad/talk-tasks-round-2/9-xcodebuild.log",
       "iphone/talk-tasks-round-3/9-xcodebuild.log",
-      "ipad/rest/phone.xcresult/Staging/1_Test/Diagnostics/InfinitaryUITests-71653F01-C0E0-418C-AAA9-959D2FAC473C-Configuration-Test Scheme Action-Iteration-1/scheduling.log",
+      "ipad/rest/phone.xcresult/Staging/1_Test/Diagnostics/HeyGMUITests-71653F01-C0E0-418C-AAA9-959D2FAC473C-Configuration-Test Scheme Action-Iteration-1/scheduling.log",
     ];
     // INF-7181: a full gate's part work rides beside its part times, as docs/testing.md says the logs carry it; the
     // passes' own records and each part's work.json, which the full gate's records hold, stay out.
@@ -1135,7 +1133,7 @@ describe("affected request routing", () => {
   // INF-16773's fix 2: the chooser's package test job takes a phone Mac and its gate, names its suites to the gate and
   // builds and shares no app; a dealt job names none.
   it("starts the gate of a package test job with its suites and no shared build", () => {
-    const job = packageTestJob(["InfinitaryKitTests/PhoneWordsTests"]);
+    const job = packageTestJob(["HeyGMKitTests/PhoneWordsTests"]);
     expect(
       holds(gateCondition(), {
         github: { event_name: "workflow_dispatch" },
@@ -1145,7 +1143,7 @@ describe("affected request routing", () => {
       }),
     ).toBe(true);
     expect(workflowString(gate.env!.PHONE_PACKAGE_TESTS!, { matrix: job })).toBe(
-      "InfinitaryKitTests/PhoneWordsTests",
+      "HeyGMKitTests/PhoneWordsTests",
     );
     for (const dealt of FULL_JOBS)
       expect(workflowString(gate.env!.PHONE_PACKAGE_TESTS!, { matrix: dealt })).toBe("");

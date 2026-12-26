@@ -21,14 +21,14 @@ const SURFACE = "[data-card-layer] [data-card-presentation]";
 // cannot serve; the static body's twin is tests/browser/card-viewport-height.test.tsx.
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
 test("min-height:100vh stops resizing in an emitted scripted card, and still grows to be read and shrinks", async ({}, testInfo) => {
-  const homeDir = scratchDir("infinitary-card-viewport-home-");
+  const homeDir = scratchDir("heygm-card-viewport-home-");
   const launched = await launchApp({
     scenarios: [cardWidths],
     withMockProvider: true,
     homeDir,
     env: {
       CFFIXED_USER_HOME: homeDir,
-      INFINITARY_LOCAL_CODESIGN_DIR: `${homeDir}/local-codesign`,
+      HEYGM_LOCAL_CODESIGN_DIR: `${homeDir}/local-codesign`,
     },
   });
   try {
@@ -37,7 +37,7 @@ test("min-height:100vh stops resizing in an emitted scripted card, and still gro
     await input.fill(`${SPAWN_PROMPT_MARKER} ${CARD_VIEWPORT_PROMPT_MARKER}`);
     await input.press("Enter");
     await expect(shownCard(page, CARD_VIEWPORT_TITLE)).toBeVisible({ timeout: 30_000 });
-    const emitted = (await page.evaluate(() => window.infinitary.cards.list())).find(
+    const emitted = (await page.evaluate(() => window.heygm.cards.list())).find(
       (card) => card.title === CARD_VIEWPORT_TITLE,
     );
     expect(emitted?.body).toBe(CARD_VIEWPORT_BODY);

@@ -193,7 +193,7 @@ describe("the Linux package status's jobs (ci.yml, linux-packages.yml)", () => {
     steps: WorkflowStep[];
   };
   const jobs = (file: string) => (loadYamlFile(file) as { jobs: Record<string, Job> }).jobs;
-  const ci = jobs(".github/workflows/ci.yml");
+  const ci = jobs(".github/upstream-workflows/ci.yml");
   const running = { success: false, failure: false, always: true, cancelled: false };
 
   it("reads the change in journeys-list, a held batch's fix included", () => {
@@ -223,7 +223,7 @@ describe("the Linux package status's jobs (ci.yml, linux-packages.yml)", () => {
   });
 
   it("marks a version passed only for a request whose every check passed on the version it ran on", () => {
-    const mark = jobs(".github/workflows/linux-packages.yml")["mark-the-change-proved"];
+    const mark = jobs(".github/upstream-workflows/linux-packages.yml")["mark-the-change-proved"];
     const asked = "6073f484509752eb55ee1b1c85c38b82b4909cc3";
     const marks = (over: { workflow?: string; check?: string; commit?: string } = {}) => {
       const built = { result: "success", outputs: { commit: over.commit ?? asked } };

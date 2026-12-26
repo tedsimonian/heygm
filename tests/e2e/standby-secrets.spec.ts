@@ -48,7 +48,7 @@ import { pressKey, runFromSearch } from "./windowKeys";
  * Shared resources: none beyond the loopback connection each work mode opens.
  */
 
-const MACBOOK = { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" };
+const MACBOOK = { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" };
 const TOKEN = "ya29.invented-standby-calendar";
 const CHANGED = "ya29.invented-standby-calendar-changed";
 const SECRET = { ref: "planning-calendar", label: "Planning calendar", environment: "Personal" };
@@ -70,8 +70,8 @@ type Computer = {
 
 /** A computer that runs work for the home, with a stand-in lock and confirmation of its own. */
 async function computer(home: LaunchedApp, name: string): Promise<Computer> {
-  const dataDir = join(scratchDir("infinitary-standby-secrets-computer-"), "work");
-  const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const dataDir = join(scratchDir("heygm-standby-secrets-computer-"), "work");
+  const invite = await home.page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -131,7 +131,7 @@ async function keepSecret(home: LaunchedApp, value: string): Promise<void> {
 
 test("Secrets kept with a copy: confirmed once there, sealed with each change, and an approved use runs on a first mate started from that copy", async () => {
   test.setTimeout(300_000);
-  const env = { ...MACBOOK, INFINITARY_CONNECTION_LOOPBACK_PORT: String(await claimedPort()) };
+  const env = { ...MACBOOK, HEYGM_CONNECTION_LOOPBACK_PORT: String(await claimedPort()) };
   const home = await launchSecrets({ env });
   apps.push(home);
   await keepSecret(home, TOKEN);
@@ -173,7 +173,7 @@ test("Secrets kept with a copy: confirmed once there, sealed with each change, a
     });
     await home.page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await regionShot(ready, test.info().outputPath("standby-secrets-kept.png"));
-    if (test.info().repeatEachIndex === 0 && process.env.INFINITARY_TASK_EVIDENCE_DIR)
+    if (test.info().repeatEachIndex === 0 && process.env.HEYGM_TASK_EVIDENCE_DIR)
       await heroShot(home.app, home.page, {
         region: ready,
         anchors: [await rowOf(mini)],
@@ -205,7 +205,7 @@ test("Secrets kept with a copy: confirmed once there, sealed with each change, a
   for (const run of runs.splice(0)) await run.stop();
   await home.close();
   apps.splice(apps.indexOf(home), 1);
-  const takenOver = scratchDir("infinitary-standby-secrets-new-home-");
+  const takenOver = scratchDir("heygm-standby-secrets-new-home-");
   cpSync(copyOf(mini), takenOver, { recursive: true });
   if (!mini.lock.slots.has("root")) throw new Error("Mac mini kept no lock.");
   const newHome = await launchSecrets({

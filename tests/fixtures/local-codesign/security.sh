@@ -28,15 +28,15 @@ after() {
   done
 }
 
-log_args "$INFINITARY_FAKE_SECURITY_LOG" "$@"
+log_args "$HEYGM_FAKE_SECURITY_LOG" "$@"
 for arg in "$@"; do
   [ "$arg" = "-u" ] && exit 42
 done
 
-# INFINITARY_FAKE_SEARCH_LIST names a file holding the user search list, one path
+# HEYGM_FAKE_SEARCH_LIST names a file holding the user search list, one path
 # per line, so `-s` writes are read back the way the real list is. Without
 # it the list is fixed: login plus the local keychain.
-list=$INFINITARY_FAKE_SEARCH_LIST
+list=$HEYGM_FAKE_SEARCH_LIST
 if [ "$1" = "list-keychains" ]; then
   for ((i = 1; i <= $#; i++)); do
     if [ "${!i}" = "-s" ]; then
@@ -44,23 +44,23 @@ if [ "$1" = "list-keychains" ]; then
       exit 0
     fi
   done
-  [ "$INFINITARY_FAKE_SECURITY_MODE" = "empty" ] && exit 0
+  [ "$HEYGM_FAKE_SECURITY_MODE" = "empty" ] && exit 0
   if [ -n "$list" ] && [ -f "$list" ]; then
     while IFS= read -r entry; do
       [ -n "$entry" ] && printf '    "%s"\n' "$entry"
     done <"$list"
   else
-    printf '    "%s"\n' "/Users/test/Library/Keychains/login.keychain-db" "$INFINITARY_FAKE_KEYCHAIN"
+    printf '    "%s"\n' "/Users/test/Library/Keychains/login.keychain-db" "$HEYGM_FAKE_KEYCHAIN"
   fi
   exit 0
 fi
 # The real create-keychain puts the new file on the user search list.
 [ "$1" = "create-keychain" ] && [ -n "$list" ] && printf '%s\n' "${!#}" >>"$list"
-# INFINITARY_FAKE_KEYCHAIN_PASSWORDS=1 makes a keychain file hold its password on
+# HEYGM_FAKE_KEYCHAIN_PASSWORDS=1 makes a keychain file hold its password on
 # its first line, and "identity" once something is imported, so unlock refuses
 # a password the keychain was not made with the way the real one does:
 # errSecAuthFailed, exit 51, at once.
-if [ "$INFINITARY_FAKE_KEYCHAIN_PASSWORDS" = "1" ]; then
+if [ "$HEYGM_FAKE_KEYCHAIN_PASSWORDS" = "1" ]; then
   keychain=${!#}
   case "$1" in
   create-keychain)
@@ -75,7 +75,7 @@ if [ "$INFINITARY_FAKE_KEYCHAIN_PASSWORDS" = "1" ]; then
     exit 0
     ;;
   find-identity)
-    grep -qx identity "$keychain" && printf '  1) "Infinitary Local Dev"\n'
+    grep -qx identity "$keychain" && printf '  1) "HeyGM Local Dev"\n'
     exit 0
     ;;
   import)
@@ -85,8 +85,8 @@ if [ "$INFINITARY_FAKE_KEYCHAIN_PASSWORDS" = "1" ]; then
   esac
 fi
 if [ "$1" = "find-identity" ]; then
-  printf '  1) "Infinitary Local Dev"\n'
+  printf '  1) "HeyGM Local Dev"\n'
   exit 0
 fi
-[ "$INFINITARY_FAKE_SECURITY_MODE" = "routine" ] && exit 99
+[ "$HEYGM_FAKE_SECURITY_MODE" = "routine" ] && exit 99
 exit 0

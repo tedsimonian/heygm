@@ -52,7 +52,7 @@ export function baseEnv(dir: string): NodeJS.ProcessEnv {
  * makes the release before answering; an empty word or none creates it.
  */
 export function standInGh(COMMIT: string) {
-  const dir = scratchDir("infinitary-release-assets-");
+  const dir = scratchDir("heygm-release-assets-");
   const state = join(dir, "state");
   mkdirSync(state);
   const bin = join(dir, "bin");
@@ -157,8 +157,8 @@ if (verb === "view") {
   chmodSync(join(bin, "gh"), 0o755);
 
   const zip = (version: string, build: string) => {
-    const folder = scratchDir("infinitary-release-zip-");
-    const file = join(folder, `Infinitary-${version}-universal.zip`);
+    const folder = scratchDir("heygm-release-zip-");
+    const file = join(folder, `HeyGM-${version}-universal.zip`);
     writeFileSync(file, `${version} ${build}`);
     return file;
   };
@@ -195,7 +195,7 @@ if (verb === "view") {
     file: string,
     extra: Record<string, string> & { PRERELEASE: "true" | "false" },
   ) => {
-    const work = scratchDir("infinitary-release-work-");
+    const work = scratchDir("heygm-release-work-");
     const notes = join(work, "notes.md");
     writeFileSync(notes, "notes\n");
     const output = join(work, "output");
@@ -209,7 +209,7 @@ if (verb === "view") {
           PATH: `${bin}:${process.env.PATH}`,
           WORK: work,
           GITHUB_OUTPUT: output,
-          TITLE: "Infinitary",
+          TITLE: "HeyGM",
           NOTES_FILE: notes,
           TARGET: COMMIT,
           SOURCE_COMMIT: COMMIT,

@@ -184,7 +184,7 @@ it("retries a pacman call the limit ended past the database lock it left", () =>
       "pacman",
       "-U",
       "--noconfirm",
-      "/tmp/build/infinitary-bin.pkg.tar.zst",
+      "/tmp/build/heygm-bin.pkg.tar.zst",
     ],
     {
       encoding: "utf8",
@@ -199,7 +199,7 @@ it("retries a pacman call the limit ended past the database lock it left", () =>
   );
   expect(result.error).toBeUndefined();
   expect(result.stderr).not.toContain("unable to lock database");
-  const install = "-U --noconfirm /tmp/build/infinitary-bin.pkg.tar.zst";
+  const install = "-U --noconfirm /tmp/build/heygm-bin.pkg.tar.zst";
   expect(readFileSync(readings, "utf8").trim().split("\n")).toEqual([
     install,
     "-Syu --noconfirm",
@@ -242,8 +242,7 @@ it("retries a pacman call after syncing the databases a replaced package left st
     ].join("\n"),
     { mode: 0o755 },
   );
-  const install =
-    "-U --noconfirm /tmp/build/infinitary-alpha-bin-0.8.21_alpha.244-1-aarch64.pkg.tar.xz";
+  const install = "-U --noconfirm /tmp/build/heygm-alpha-bin-0.8.21_alpha.244-1-aarch64.pkg.tar.xz";
   const result = spawnSync(
     "bash",
     ["scripts/package-check-attempts.sh", "5s", "pacman", ...install.split(" ")],
@@ -389,7 +388,7 @@ it("retries a dnf call with a floor that moves a slow download to the next mirro
     ].join("\n"),
     { mode: 0o755 },
   );
-  const rpm = "/home/runner/work/_temp/linux-packages/infinitary-0.8.20-alpha.219-linux-x86_64.rpm";
+  const rpm = "/home/runner/work/_temp/linux-packages/heygm-0.8.20-alpha.219-linux-x86_64.rpm";
   const result = spawnSync(
     "bash",
     ["scripts/package-check-attempts.sh", "0.5s", "dnf", "install", "-y", rpm],

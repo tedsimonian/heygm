@@ -53,7 +53,7 @@ function sizeChanger(door: SizeDoor) {
           line.toRequest({ size }, appearance, (path) => path),
         );
       })
-      // A refused step (Infinitary still starting) changes nothing; the next one starts over.
+      // A refused step (HeyGM still starting) changes nothing; the next one starts over.
       .catch(() => {});
   };
 }

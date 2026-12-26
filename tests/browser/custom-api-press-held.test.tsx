@@ -35,7 +35,7 @@ test("a press on Add by hand held while a refused address's answer arrives adds 
         answers.push(resolve);
       }),
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);

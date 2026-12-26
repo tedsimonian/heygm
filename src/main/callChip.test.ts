@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { CallChipController, EXCLUSIVE_READ_MS } from "./callChip";
 
 // Intent: INF-15581's approved plan, items 5 and 6, which the review of
-// INF-15591 held as still asked for a call held in Infinitary's window: the
+// INF-15591 held as still asked for a call held in HeyGM's window: the
 // chip shows while a call is on, the overlay is switched on, and neither
-// Infinitary's window nor the panel is in front; a lock hides it; a removed
+// HeyGM's window nor the panel is in front; a lock hides it; a removed
 // display moves it to the pointer's; on Windows, while a program holds
 // exclusive full screen, the chip hides and the microphone mutes, and when
 // the game lets go the chip returns and the mute goes back as it was.
@@ -56,7 +56,7 @@ describe("the call's chip over other apps", () => {
     expect(h.did).toEqual(["show"]);
   });
 
-  it("hides while Infinitary's window or the overlay's panel is in front, and shows again after", () => {
+  it("hides while HeyGM's window or the overlay's panel is in front, and shows again after", () => {
     const h = harness();
     h.world.appInFront = true;
     h.chip.calling(true);

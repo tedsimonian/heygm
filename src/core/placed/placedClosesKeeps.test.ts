@@ -56,13 +56,13 @@ const STUDIO = "studio";
 const TASK = "t-backup";
 const NEXT = "t-next";
 
-/** The keep a crewmate recorded there, as `infinitary-stops-axi keep` saves it. */
+/** The keep a crewmate recorded there, as `heygm-stops-axi keep` saves it. */
 const KEEP: Omit<TaskKeep, "cwd" | "at"> = {
   id: "s2",
   label: "the nightly backup",
   check: "launchctl print gui/501/com.example.nightly-backup",
   remove: "launchctl bootout gui/501/com.example.nightly-backup",
-  folder: "/Users/builder/Library/Application Support/infinitary/work/kept/t-backup-s2",
+  folder: "/Users/builder/Library/Application Support/heygm/work/kept/t-backup-s2",
   account: "builder",
 };
 
@@ -72,7 +72,7 @@ const STUDIO_KEEP: typeof KEEP = {
   label: "the photo sync",
   check: "launchctl print gui/501/com.example.photo-sync",
   remove: "launchctl bootout gui/501/com.example.photo-sync",
-  folder: "/Users/builder/Library/Application Support/infinitary/work/kept/t-backup-s1",
+  folder: "/Users/builder/Library/Application Support/heygm/work/kept/t-backup-s1",
   account: "builder",
 };
 
@@ -99,7 +99,7 @@ type There = {
 
 function world(there: There = {}) {
   const tasks = new TaskService({ db: freshDatabase() });
-  const dir = scratchDir("infinitary-closes-keeps-");
+  const dir = scratchDir("heygm-closes-keeps-");
   const file = join(dir, "kept", "jobs.json");
   const keptJobs = new KeptJobs(file, () => 1_000);
   const orders: { channel: string; order: Record<string, unknown> }[] = [];
@@ -439,7 +439,7 @@ describe("the jobs the captain asked to keep, at a close on a computer that runs
         ...KEEP,
         id: `s${index + 2}`,
         label,
-        folder: `/Users/builder/Library/Application Support/infinitary/work/kept/t-backup-s${index + 2}`,
+        folder: `/Users/builder/Library/Application Support/heygm/work/kept/t-backup-s${index + 2}`,
       }),
     );
     const [first, second, third] = jobs;

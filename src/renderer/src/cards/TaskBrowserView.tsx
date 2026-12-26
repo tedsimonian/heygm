@@ -253,11 +253,11 @@ const PASTE_KEY: Omit<KeyInput, "type"> = {
  * Paste comes back as the window's own paste, which carries the words.
  */
 async function sendInput(taskId: string, input: TaskBrowserInput): Promise<void> {
-  const answer = await window.infinitary.browser.input(taskId, input).catch(() => null);
+  const answer = await window.heygm.browser.input(taskId, input).catch(() => null);
   if (!answer?.ok) return;
   if (answer.copied) await navigator.clipboard.writeText(answer.copied).catch(() => undefined);
   if (!answer.menu) return;
-  const pick = await window.infinitary.app.browserMenu().catch(() => null);
+  const pick = await window.heygm.app.browserMenu().catch(() => null);
   const key = pick === "copy" ? COPY_KEY : pick === "select-all" ? SELECT_ALL_KEY : null;
   if (!key) return;
   await sendInput(taskId, { ...key, type: "down" });
@@ -614,16 +614,16 @@ function useWatchedPage(taskId: string): WatchedPage {
   }, []);
 
   useEffect(() => {
-    const off = window.infinitary.browser.onFrame((frame) => {
+    const off = window.heygm.browser.onFrame((frame) => {
       if (frame.taskId !== taskId) return;
       latest.current = frame;
       waiting.current = frame;
       void paint();
     });
-    void window.infinitary.browser.watch(taskId).catch(() => undefined);
+    void window.heygm.browser.watch(taskId).catch(() => undefined);
     return () => {
       off();
-      void window.infinitary.browser.unwatch(taskId).catch(() => undefined);
+      void window.heygm.browser.unwatch(taskId).catch(() => undefined);
     };
   }, [taskId, paint]);
 
@@ -673,7 +673,7 @@ function usePageRoom(
   useEffect(() => {
     if (!maximized) return;
     return () => {
-      void window.infinitary.browser.size(taskId, null).catch(() => undefined);
+      void window.heygm.browser.size(taskId, null).catch(() => undefined);
     };
   }, [taskId, maximized]);
 
@@ -695,7 +695,7 @@ function usePageRoom(
       const key = `${size.width}x${size.height}`;
       if (key === asked) return;
       asked = key;
-      void window.infinitary.browser.size(taskId, size).catch(() => undefined);
+      void window.heygm.browser.size(taskId, size).catch(() => undefined);
     };
     // A window being resized settles before the page lays out again.
     const observer = new ResizeObserver(() => {
@@ -890,7 +890,7 @@ export function TaskBrowserView({
       ? unansweredWords(fact.site, driver, fact.starting)
       : undefined;
   // A page on an address the browser refuses shows the engine's own error:
-  // the same line says what Infinitary blocked and why.
+  // the same line says what HeyGM blocked and why.
   const blocked =
     fact?.state === "open" && fact.policyBlocked
       ? m.cardBrowserBlockedPolicy({ site: fact.site })
@@ -1027,7 +1027,7 @@ export function TaskBrowserView({
       setOpening(true);
       setRefusal(null);
       try {
-        const result = await window.infinitary.browser.reopen(taskId);
+        const result = await window.heygm.browser.reopen(taskId);
         if (!result.ok) setRefusal(result.text);
       } catch {
         setRefusal(m.cardBrowserOpenFailed({ place: place.This }));
@@ -1101,7 +1101,7 @@ export function TaskBrowserView({
       ? { session: fact.session, generation: fact.generation }
       : null;
   const stop = async () => {
-    const result = await window.infinitary.browser.stop(taskId).catch(() => null);
+    const result = await window.heygm.browser.stop(taskId).catch(() => null);
     if (result && !result.ok) setRefusal(result.text);
   };
   const handOver = async (which: "take" | "return") => {
@@ -1123,12 +1123,12 @@ export function TaskBrowserView({
       }
       const result =
         which === "return"
-          ? await window.infinitary.browser.return(taskId, handle, {
+          ? await window.heygm.browser.return(taskId, handle, {
               ...(kept ? { site: fact.keepAs ?? fact.site, automatic } : {}),
               ...(hidePage ? { hidePage: true as const } : {}),
               ...(words ? { words } : {}),
             })
-          : await window.infinitary.browser.take(taskId, handle);
+          : await window.heygm.browser.take(taskId, handle);
       if (!result.ok) setRefusal(result.text);
       else {
         if (which === "return" && words && docked?.handoff)
@@ -1155,7 +1155,7 @@ export function TaskBrowserView({
         onClick={() => {
           setRefusal(null);
           // A move the browser refused - one that would send a form again - says why.
-          void window.infinitary.browser
+          void window.heygm.browser
             .input(taskId, { kind: "go", go })
             .then((result) => {
               if (!result.ok) setRefusal(result.text);
@@ -1273,7 +1273,7 @@ export function TaskBrowserView({
     setAnswering(answer);
     setRefusal(null);
     try {
-      const result = await window.infinitary.browser.ask(taskId, handle, asked.id, answer);
+      const result = await window.heygm.browser.ask(taskId, handle, asked.id, answer);
       if (!result.ok) setRefusal(result.text);
     } catch {
       setRefusal(ASK_FAILED_WORDS);

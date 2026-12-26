@@ -25,7 +25,7 @@ import { voiceCardAct } from "./voiceCardActs";
  * desktop call the voice answers the card in front the way the captain's
  * hand would - picks, typed words, the reply field, a press of an ordinary
  * button, Got it, Done and Decline, and a reply in the thread - through the
- * core path `infinitary-axi card act` takes, marked as spoken on a call. A
+ * core path `heygm-axi card act` takes, marked as spoken on a call. A
  * button held for the captain's click only gets ready here: the call presses
  * it after the voice's read-back and the captain's yes (INF-15546,
  * voiceHeldPress.test.ts). Each test runs the real first mate, card service, drafts and

@@ -771,7 +771,7 @@ describe("approving devices crossing in a move", () => {
     taken.dispose();
 
     // A copy taking over from the same sealed file starts with no approving device.
-    const studioData = scratchDir("infinitary-home-move-studio-");
+    const studioData = scratchDir("heygm-home-move-studio-");
     writeSealedSecrets(studioData, sealed);
     const studioLock = disposableCustody();
     await studioLock.write("root", Buffer.from(JSON.stringify(studio)));
@@ -789,7 +789,7 @@ describe("approving devices crossing in a move", () => {
 describe("the protected owner's pass for a move", () => {
   it("seals only for the move the captain confirmed, once", async () => {
     const custody = disposableCustody();
-    const dir = scratchDir("infinitary-move-pass-");
+    const dir = scratchDir("heygm-move-pass-");
     const owner = await ProtectedSecrets.open({
       dir,
       custody,

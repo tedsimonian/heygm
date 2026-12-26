@@ -28,10 +28,10 @@ import {
  * quota sensor's vendor stubs: the REST calls the forge makes and GitHub's
  * device flow, served over real HTTP so the app runs its real forge, its
  * real sign-in service and its real health read against it. The app finds
- * it through `INFINITARY_GITHUB_API_URL` and `INFINITARY_GITHUB_OAUTH_URL`, which
+ * it through `HEYGM_GITHUB_API_URL` and `HEYGM_GITHUB_OAUTH_URL`, which
  * only an unpackaged app reads (`stubEnv`). It stands in for a GitHub
  * Enterprise host too (`host`): the same API under the server's own
- * `/api/v3` and `/api/graphql`, through `INFINITARY_GITHUB_ENTERPRISE_API_URL`,
+ * `/api/v3` and `/api/graphql`, through `HEYGM_GITHUB_ENTERPRISE_API_URL`,
  * with that host in every address it hands out. Nothing here ever reaches
  * github.com, and no test raises a keychain or password prompt.
  *
@@ -1417,9 +1417,9 @@ export async function startGitHubStub(
   return {
     url: base,
     env: {
-      INFINITARY_GITHUB_API_URL: base,
-      INFINITARY_GITHUB_OAUTH_URL: base,
-      INFINITARY_GITHUB_ENTERPRISE_API_URL: `${base}/api/v3`,
+      HEYGM_GITHUB_API_URL: base,
+      HEYGM_GITHUB_OAUTH_URL: base,
+      HEYGM_GITHUB_ENTERPRISE_API_URL: `${base}/api/v3`,
     },
     requests: () => [...log],
     openedIssues: () => [...openedIssues],

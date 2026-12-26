@@ -18,7 +18,7 @@ import { ANTIGRAVITY_ON_COMPUTERS } from "./placedContract";
 vi.setConfig({ testTimeout: 10_000 });
 
 it("admits a new Antigravity session only with a compatible home and serving own sign-in; reattaches and defers replay across downgrade (approved work-computer plan)", async () => {
-  const root = scratchDir("infinitary-placed-agy-admission-");
+  const root = scratchDir("heygm-placed-agy-admission-");
   const scenario = join(root, "scenario.json");
   const cmdScenario = join(root, "cmd-scenario.json");
   const log = join(root, "acp.jsonl");

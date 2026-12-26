@@ -731,14 +731,14 @@ it("answers project folders, and where they are, when a crewmate asks for projec
       return {
         rows: [],
         total: 0,
-        projects: [{ key: "INF", name: "infinitary", folder: "/fleet/infinitary" }],
+        projects: [{ key: "INF", name: "heygm", folder: "/fleet/heygm" }],
       };
     },
   });
   const text = (await tool.run({ projects: true })).text;
   expect(asked).toEqual([{ projects: true }]);
   expect(text).toContain(HOME.the);
-  expect(text).toContain('"folder": "/fleet/infinitary"');
+  expect(text).toContain('"folder": "/fleet/heygm"');
   expect(text).not.toBe("No tasks match.");
 });
 

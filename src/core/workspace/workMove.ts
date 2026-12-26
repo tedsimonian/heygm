@@ -485,7 +485,7 @@ const DIFF = [
 async function treesOf(cwd: string): Promise<{ indexTree: string; workTree: string }> {
   const indexTree = await git(cwd, ["write-tree"]);
   const gitDir = await git(cwd, ["rev-parse", "--absolute-git-dir"]);
-  const scratch = join(gitDir, `infinitary-move-index-${process.pid}-${Date.now()}`);
+  const scratch = join(gitDir, `heygm-move-index-${process.pid}-${Date.now()}`);
   try {
     const env = { GIT_INDEX_FILE: scratch };
     await git(cwd, ["read-tree", indexTree], { env });

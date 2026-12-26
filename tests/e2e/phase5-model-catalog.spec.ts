@@ -31,7 +31,7 @@ import { pressKey } from "./windowKeys";
 
 /**
  * The Subscriptions "Models" section, run against the REAL catalog path -
- * no INFINITARY_QUOTA_FIXTURE_DIR. That fixture substitutes a hand-authored
+ * no HEYGM_QUOTA_FIXTURE_DIR. That fixture substitutes a hand-authored
  * two-model catalog for the whole fetcher, which is exactly why the section
  * could list providers the user had never signed in to without any test
  * noticing: piAuth.catalogModels() and buildModelsCatalog() never ran e2e.
@@ -43,7 +43,7 @@ import { pressKey } from "./windowKeys";
  * Nothing in this test reaches the provider: Claude's isolated store has a
  * dummy credential file for the real health read, and its allowance read
  * goes to the unused loopback port named below. The Grok key's allowance
- * read goes to the local port launch.ts names (`INFINITARY_GROK_KEY_URL`).
+ * read goes to the local port launch.ts names (`HEYGM_GROK_KEY_URL`).
  * The model catalog comes from the stand-in Claude client and pi-ai's
  * bundled data (launch.ts sets PI_OFFLINE).
  */
@@ -114,15 +114,15 @@ function seedAccounts(userDataDir: string): void {
 let launched: LaunchedApp;
 
 test.beforeAll(async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("heygm-e2e-");
   seedAccounts(userDataDir);
   launched = await launchSignedInClaude(CLAUDE_PERSONAL, {
     withMockProvider: true,
     userDataDir,
     env: {
       // Dummy credentials never reach the provider's allowance endpoint.
-      INFINITARY_CLAUDE_USAGE_URL: "http://127.0.0.1:9/usage",
-      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")),
+      HEYGM_CLAUDE_USAGE_URL: "http://127.0.0.1:9/usage",
+      HEYGM_CLAUDE_CLI: writeMockClaudeClient(scratchDir("heygm-claude-stub-")),
     },
   });
   await expectClaudeConnected(launched.page, CLAUDE_PERSONAL);
@@ -266,7 +266,7 @@ test("a model already in a bucket can be added to another from the catalog, and 
 
 /** A listed model that sits in exactly one level, and a level it is not in, read off the app. */
 async function modelInOneLevel(page: Page) {
-  const view = await page.evaluate(() => window.infinitary.models.slots());
+  const view = await page.evaluate(() => window.heygm.models.slots());
   const model = view.models.find((row) => row.slots.length === 1);
   if (!model) throw new Error("No listed model sits in exactly one level");
   const from = model.slots[0] as Level;
@@ -346,7 +346,7 @@ test("dragging a model moves it, ⌥ keeps both levels, and Not in use takes it 
   await expect(modelPill(models, to, key)).toHaveCount(0);
   await expect(modelPill(models, spare, key)).toHaveCount(0);
   expect(
-    (await page.evaluate(() => window.infinitary.models.slots())).models.find(
+    (await page.evaluate(() => window.heygm.models.slots())).models.find(
       (model) => `${model.provider}/${model.id}` === key,
     )?.slots,
   ).toEqual([]);
@@ -365,7 +365,7 @@ test("dragging a model moves it, ⌥ keeps both levels, and Not in use takes it 
 test("crew chip providers use muted UI type without renaming their models", async () => {
   const { page } = launched;
   const models = await openModels(page);
-  const catalog = await page.evaluate(() => window.infinitary.models.slots());
+  const catalog = await page.evaluate(() => window.heygm.models.slots());
   for (const theme of ["light", "dark"] as const) {
     await setThemeViaSettings(page, theme, { close: false });
     for (const model of catalog.models) {
@@ -409,7 +409,7 @@ test("crew chip providers use muted UI type without renaming their models", asyn
   await expect(remove).toBeFocused();
   await pressKey(remove, "Enter");
   await expect(pill).toHaveCount(0);
-  const saved = await page.evaluate(() => window.infinitary.models.slots());
+  const saved = await page.evaluate(() => window.heygm.models.slots());
   expect(saved.models.find((row) => `${row.provider}/${row.id}` === key)?.slots).toEqual(
     model.slots.filter((slot) => slot !== level),
   );

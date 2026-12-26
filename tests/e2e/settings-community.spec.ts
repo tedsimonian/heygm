@@ -13,11 +13,11 @@ import { runFromSearch } from "./windowKeys";
  * browser, and the star's two states. The addresses are typed here, the one
  * place that checks where each button takes the person.
  */
-const STAR_READ = "GET /user/starred/infinitary-labs/infinitary-apps";
+const STAR_READ = "GET /user/starred/tedsimonian/heygm";
 const PAGES = [
-  ["community-github", "https://github.com/infinitary-labs/infinitary-apps"],
-  ["community-discord", "https://discord.gg/Wsy2NpnZDu"],
-  ["community-x", "https://x.com/getinfinitary"],
+  ["community-github", "https://github.com/tedsimonian/heygm"],
+  ["community-discord", "https://heygm.invalid/community"],
+  ["community-x", "https://heygm.invalid/news"],
 ] as const;
 
 /** The system browser, replaced by a recorder: nothing here opens a page. */
@@ -56,7 +56,7 @@ async function signedInApp(starred: readonly string[], env: Record<string, strin
   const github = await startGitHubStub();
   try {
     github.setStarred(starred);
-    const userDataDir = scratchDir("infinitary-community-");
+    const userDataDir = scratchDir("heygm-community-");
     seedGitHubSignIn(userDataDir);
     const launched = await launchApp({
       withMockProvider: true,
@@ -109,9 +109,9 @@ test("Community says the person starred the project, there and from a window con
     github,
     launched: pro,
     userDataDir,
-  } = await signedInApp(["infinitary-labs/infinitary-apps"], {
-    INFINITARY_DEVICE_NAME: "MacBook Pro",
-    INFINITARY_JOINS_FROM_ANOTHER_MAC: "1",
+  } = await signedInApp(["tedsimonian/heygm"], {
+    HEYGM_DEVICE_NAME: "MacBook Pro",
+    HEYGM_JOINS_FROM_ANOTHER_MAC: "1",
   });
   let air: LaunchedApp | undefined;
   try {
@@ -123,12 +123,12 @@ test("Community says the person starred the project, there and from a window con
     };
     await starred(pro.page);
 
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
-    air = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Air" } });
+    const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
+    air = await launchApp({ env: { HEYGM_DEVICE_NAME: "MacBook Air" } });
     const { app, page } = air;
     // Joining starts the window over as the other Mac's, so the call is not awaited in it.
     await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",

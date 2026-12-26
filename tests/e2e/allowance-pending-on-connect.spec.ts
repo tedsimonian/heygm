@@ -11,7 +11,7 @@ import { seedQuotaFixture } from "./quotaFixtures";
 import { setThemeViaSettings } from "./theme";
 
 /**
- * Newly connected sensed accounts must not claim Infinitary "doesn't read the
+ * Newly connected sensed accounts must not claim HeyGM "doesn't read the
  * allowance" while the first sensor pass is still outstanding. That sentence
  * is reserved for genuinely unsensed providers (OpenRouter). Reproduction:
  * connect Grok against an empty quota fixture so the row lands before any
@@ -22,11 +22,11 @@ import { setThemeViaSettings } from "./theme";
 // Made per launch, never at module load: Playwright's runner loads this file
 // too, and a directory made there outlives every worker's cleanup.
 const clients = () => ({
-  INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")),
+  HEYGM_CLAUDE_CLI: writeMockClaudeClient(scratchDir("heygm-claude-stub-")),
 });
 
 function emptyQuotaFixture(): string {
-  return seedQuotaFixture(scratchDir("infinitary-quota-empty-"), {
+  return seedQuotaFixture(scratchDir("heygm-quota-empty-"), {
     generatedAt: new Date().toISOString(),
     fetchedAt: Date.now(),
     providers: [],
@@ -57,11 +57,11 @@ async function connectGrokByApiKey(app: LaunchedApp) {
 
 test("a newly connected sensed account shows reading…, never the no-reader sentence", async () => {
   const fixtureDir = emptyQuotaFixture();
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("heygm-e2e-");
   seedAccountRoot(userDataDir);
   const app = await launchApp({
     userDataDir,
-    env: { ...clients(), INFINITARY_QUOTA_FIXTURE_DIR: fixtureDir },
+    env: { ...clients(), HEYGM_QUOTA_FIXTURE_DIR: fixtureDir },
   });
   try {
     await openIntelligence(app);
@@ -98,10 +98,10 @@ test("a newly connected sensed account shows reading…, never the no-reader sen
 
 test("OpenRouter still uses the no-reader sentence (unsensed lock)", async () => {
   const fixtureDir = emptyQuotaFixture();
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("heygm-e2e-");
   const app = await launchApp({
     userDataDir,
-    env: { ...clients(), INFINITARY_QUOTA_FIXTURE_DIR: fixtureDir },
+    env: { ...clients(), HEYGM_QUOTA_FIXTURE_DIR: fixtureDir },
   });
   try {
     await openIntelligence(app);

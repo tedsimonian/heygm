@@ -39,7 +39,7 @@ import { pressKey } from "./windowKeys";
  *   the stand-in's own answer drawn in the panel.
  * - Platform prerequisites: none beyond the hermetic launcher.
  * - Shared resources: none; the stand-in reads a scratch folder named by
- *   `INFINITARY_STAND_IN_INTEGRATION`.
+ *   `HEYGM_STAND_IN_INTEGRATION`.
  */
 
 const PANEL = "stand-in-count";
@@ -59,9 +59,9 @@ test.afterEach(async () => {
 });
 
 test("a panel's integration call asks the captain once, and Always allow by keys lets it run", async () => {
-  const userDataDir = scratchDir("infinitary-panel-integrations-");
+  const userDataDir = scratchDir("heygm-panel-integrations-");
   seedPersonalWorkspace(userDataDir, FIXTURE, PANEL);
-  const standIn = scratchDir("infinitary-panel-stand-in-");
+  const standIn = scratchDir("heygm-panel-stand-in-");
   writeFileSync(
     join(standIn, "items.jsonl"),
     `${JSON.stringify({ id: "a", summary: "First" })}\n${JSON.stringify({ id: "b", summary: "Second" })}\n`,
@@ -69,24 +69,23 @@ test("a panel's integration call asks the captain once, and Always allow by keys
   launched = await launchApp({
     userDataDir,
     withMockProvider: true,
-    env: { INFINITARY_STAND_IN_INTEGRATION: standIn },
+    env: { HEYGM_STAND_IN_INTEGRATION: standIn },
   });
   const { app, page } = launched;
-  const evidenceDir = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidenceDir = process.env.HEYGM_TASK_EVIDENCE_DIR;
   if (evidenceDir) await resizeWindow(app, page, { width: 1280, height: 800 });
 
   const place = await page.evaluate(
     async () =>
-      (await window.infinitary.integrations.list()).integrations.find(
-        (entry) => entry.id === "stand-in",
-      )?.name ?? "",
+      (await window.heygm.integrations.list()).integrations.find((entry) => entry.id === "stand-in")
+        ?.name ?? "",
   );
   expect(place).not.toBe("");
   const title = integrationApprovalTitle(STAND_IN_COUNT.label, place);
   const approvals = () =>
     page.evaluate(
       async (wanted) =>
-        (await window.infinitary.cards.list()).filter((card) => card.title === wanted).length,
+        (await window.heygm.cards.list()).filter((card) => card.title === wanted).length,
       title,
     );
 

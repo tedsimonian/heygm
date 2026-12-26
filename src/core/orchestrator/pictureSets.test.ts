@@ -242,7 +242,7 @@ const FINDING = {
   ],
 };
 const refusal =
-  "Update Infinitary on the work computer before it can receive this message’s attachments.";
+  "Update HeyGM on the work computer before it can receive this message’s attachments.";
 
 describe("a card send on a computer that cannot take the extra pictures", () => {
   it("is refused before the reply, the choice or the note's press is recorded", async () => {
@@ -366,7 +366,7 @@ describe("a line sent while its other pictures are still crossing", () => {
     const { taskId, crewmate } = h;
     h.tasks.delivery.recordPermissionRecords(taskId, { mergeAuthorization: KEPT_MERGE });
     seedTask(h.tasks, { id: "t-finder", title: "Find the logo", status: "idle" });
-    const logo = join(scratchDir("infinitary-handed-"), "logo.svg");
+    const logo = join(scratchDir("heygm-handed-"), "logo.svg");
     writeFileSync(logo, "<svg/>");
     await keepHandoverFiles([logo], crewmateHandoverDir(h.paths, "t-finder"));
     const heard = () => [

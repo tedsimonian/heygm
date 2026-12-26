@@ -43,9 +43,9 @@ const oneFetchAtATime = {
  * and the app's folder cloned with --no-tags.
  */
 function project(tags: number) {
-  const origin = scratchDir("infinitary-tag-reader-origin-");
+  const origin = scratchDir("heygm-tag-reader-origin-");
   run(origin, "init", "--quiet", "--bare", "--initial-branch=main");
-  const upstream = scratchDir("infinitary-tag-reader-upstream-");
+  const upstream = scratchDir("heygm-tag-reader-upstream-");
   run(upstream, "init", "--quiet", "--initial-branch=main");
   run(upstream, "remote", "add", "origin", origin);
   run(upstream, "commit", "--quiet", "--allow-empty", "-m", "start");
@@ -58,7 +58,7 @@ function project(tags: number) {
   run(upstream, "commit", "--quiet", "--allow-empty", "-m", "work no tag holds yet");
   const untagged = run(upstream, "rev-parse", "HEAD");
   run(upstream, "push", "--quiet", "origin", "main", "--tags");
-  const folder = scratchDir("infinitary-tag-reader-folder-");
+  const folder = scratchDir("heygm-tag-reader-folder-");
   execFileSync("git", ["clone", "--quiet", "--no-tags", origin, folder]);
   const tag = (name: string) => {
     run(upstream, "commit", "--quiet", "--allow-empty", "-m", name);

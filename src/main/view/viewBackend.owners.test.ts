@@ -266,7 +266,7 @@ it.each<{
     change: "device-add-abilities",
     args: [{ kind: "mac", abilities: { control: true, work: false } }],
     plain: [{ kind: "mac" }],
-    says: "Update Infinitary on MacBook Pro before choosing what a computer can do as you add it.",
+    says: "Update HeyGM on MacBook Pro before choosing what a computer can do as you add it.",
   },
   {
     what: "an add over SSH that chooses what a computer can do",
@@ -274,14 +274,14 @@ it.each<{
     change: "device-add-abilities",
     args: ["studio", { abilities: { control: false, work: true } }],
     plain: ["studio", {}],
-    says: "Update Infinitary on MacBook Pro before choosing what a computer can do as you add it.",
+    says: "Update HeyGM on MacBook Pro before choosing what a computer can do as you add it.",
   },
   {
     what: "a check for new models",
     channel: "inf:models:check",
     change: "model-check",
     args: ["acct-claude"],
-    says: "Update Infinitary on MacBook Pro before checking for new models here.",
+    says: "Update HeyGM on MacBook Pro before checking for new models here.",
   },
   {
     // docs/model-lists.md, "Checking one account now".
@@ -291,7 +291,7 @@ it.each<{
     change: "model-check-on-computers",
     args: ["acct-claude", "studio"],
     plain: ["acct-claude"],
-    says: "Update Infinitary on MacBook Pro before checking for new models here.",
+    says: "Update HeyGM on MacBook Pro before checking for new models here.",
   },
   {
     what: "a file from the Crewmate tab",

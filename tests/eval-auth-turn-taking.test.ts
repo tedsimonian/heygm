@@ -71,7 +71,7 @@ describe.each(["openai-codex", "xai"])("%s auth turn-taking", (provider) => {
               HOME: home,
               CFFIXED_USER_HOME: home,
               PI_OFFLINE: "1",
-              INFINITARY_AUTH_PROOF: "scratch-only",
+              HEYGM_AUTH_PROOF: "scratch-only",
             }),
           },
         );

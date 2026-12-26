@@ -105,7 +105,7 @@ export async function settledTree(
     await git(repoDir, [
       "rev-parse",
       "--git-path",
-      `infinitary-settled-${randomUUID().slice(0, 8)}.index`,
+      `heygm-settled-${randomUUID().slice(0, 8)}.index`,
     ]),
   );
   const env = { GIT_INDEX_FILE: index };

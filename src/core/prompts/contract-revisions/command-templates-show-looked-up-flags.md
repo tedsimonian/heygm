@@ -33,12 +33,12 @@ From `node scripts/served-sentences.ts`:
 3. tool emit_card · browser_handoff
    - Before: Leave waiting.
    - Mark: moved ("beside one such as Leave waiting.").
-4. command infinitary-card-axi emit · --browser-handoff
+4. command heygm-card-axi emit · --browser-handoff
    - Before: Ordinary decision naming site and why, with one { kind: "open", target: "browser" } action labeled as their step (e.g.
    - Mark: kept, as 1.
-5. command infinitary-card-axi emit · --browser-handoff
+5. command heygm-card-axi emit · --browser-handoff
    - Before: Open browser and sign in) beside e.g.
    - Mark: moved, as 2.
-6. command infinitary-card-axi emit · --browser-handoff
+6. command heygm-card-axi emit · --browser-handoff
    - Before: Leave waiting.
    - Mark: moved, as 3.

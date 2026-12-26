@@ -1,7 +1,7 @@
 # The app stopping a crewmate's program that opened the microphone wakes its crewmate
 
-INF-17679, from INF-17658's finding: macOS gives the microphone to Infinitary as a whole, so any program a crewmate ran could record on the yes a person gave for dictation and calls.
-The captain chose "Infinitary itself, with a watch on the crew's programs" for the camera, and the microphone follows it.
+INF-17679, from INF-17658's finding: macOS gives the microphone to HeyGM as a whole, so any program a crewmate ran could record on the yes a person gave for dictation and calls.
+The captain chose "HeyGM itself, with a watch on the crew's programs" for the camera, and the microphone follows it.
 
 What a crewmate is now told:
 

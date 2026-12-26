@@ -58,7 +58,7 @@ const changeAllowed = (name: string) =>
 
 /**
  * INF-784, piece 5 of the accepted integrations plan (INF-775): "one Google
- * row on Infinitary's own client, signing in once on a loopback address
+ * row on HeyGM's own client, signing in once on a loopback address
  * with PKCE and asking every Gmail and Calendar permission up front, with
  * Gmail actions and new-mail events" - the captain's q8 ("one Google row
  * that signs in once for both, asking every permission up front") and q5
@@ -183,7 +183,7 @@ describe("Google as an integration", () => {
         name: "Google",
         account: STAND_IN_ACCOUNT,
         health: "ok",
-        // INF-10361, the captain's answer "Reads and changes: Infinitary asks only before sends":
+        // INF-10361, the captain's answer "Reads and changes: HeyGM asks only before sends":
         // reads and changes start at Always allowed, drawn as Google asks; only the send asks.
         asker: "Google",
         actions: [
@@ -644,13 +644,13 @@ describe("Google as an integration", () => {
     expect(firstmate.text).toContain("only a crewmate can call it");
     expect(firstmate.card).toBeUndefined();
 
-    refusals.set("task-1", "update Infinitary on Kun's Mac mini first.");
+    refusals.set("task-1", "update HeyGM on Kun's Mac mini first.");
     const older = await integrations
       .forTask("task-1")
       .call("Google", "save_attachment", { id, part: "1" }, undefined, reason);
     expect(older).toMatchObject({
       refused: "refused",
-      text: "Not run: update Infinitary on Kun's Mac mini first.",
+      text: "Not run: update HeyGM on Kun's Mac mini first.",
     });
     expect(tasks.get("task-1")?.delivery?.writeAsks ?? []).toEqual([]);
     expect(google.calls()).toHaveLength(asked);
@@ -986,13 +986,13 @@ describe("Google as an integration", () => {
   });
 
   it("gives a packaged build no client of its own and ignores development overrides", () => {
-    // INF-6344: Infinitary's registered client is retired; a packaged build names none.
+    // INF-6344: HeyGM's registered client is retired; a packaged build names none.
     const setup = googleSetup({
       packaged: true,
       env: {
-        INFINITARY_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
-        INFINITARY_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
-        INFINITARY_GOOGLE_URL: "http://127.0.0.1:1",
+        HEYGM_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
+        HEYGM_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
+        HEYGM_GOOGLE_URL: "http://127.0.0.1:1",
       },
     });
     expect(setup.client).toBeUndefined();
@@ -1016,8 +1016,8 @@ describe("Google as an integration", () => {
     const named = googleSetup({
       packaged: false,
       env: {
-        INFINITARY_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
-        INFINITARY_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
+        HEYGM_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
+        HEYGM_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
       },
     });
     expect(named.client).toEqual({ id: STAND_IN_CLIENT_ID, secret: STAND_IN_CLIENT_SECRET });
@@ -1054,7 +1054,7 @@ describe("Google's sign-in kept in Secrets", () => {
     });
 
   // Signing in to Google in the app is the consent (INF-4096: "when the user sign-in to google
-  // in infinitary, that sign-in is already the consent"): no card, confirmation or saved decision.
+  // in heygm, that sign-in is already the consent"): no card, confirmation or saved decision.
   it("never asks about the sign-in: renewals hours later and the sign-out run on signing in alone", async () => {
     const { google, clock, integrations, keys } = await signedIn();
     for (let hour = 1; hour <= 3; hour++) {
@@ -1141,9 +1141,9 @@ describe("Google's sign-in kept in Secrets", () => {
     const setup = googleSetup({
       packaged: false,
       env: {
-        INFINITARY_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
-        INFINITARY_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
-        INFINITARY_GOOGLE_URL: google.base,
+        HEYGM_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
+        HEYGM_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
+        HEYGM_GOOGLE_URL: google.base,
       },
     });
     if (!setup) throw new Error("a run that names a client has a Google setup");

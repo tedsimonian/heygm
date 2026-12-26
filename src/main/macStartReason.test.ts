@@ -4,18 +4,18 @@ import { macStartReasonFromLog } from "./macStartReason";
 
 // INF-7226 recorded these launchd lines on a disposable macOS 26.6.2 Mac.
 const denied = [
-  "2026-11-28 07:42:50.459 E  launchd[1:2712] [gui/501/com.getinfinitary.infinitary.run [1182]:] Service could not initialize: posix_spawn(/Applications/Infinitary.app/Contents/MacOS/Infinitary), error 0xd - Permission denied",
-  "2026-11-28 07:43:00.469 E  launchd[1:2765] [gui/501/com.getinfinitary.infinitary.run [1187]:] Service could not initialize: posix_spawn(/Applications/Infinitary.app/Contents/MacOS/Infinitary), error 0xd - Permission denied",
+  "2026-11-28 07:42:50.459 E  launchd[1:2712] [gui/501/com.heygm.heygm.run [1182]:] Service could not initialize: posix_spawn(/Applications/HeyGM.app/Contents/MacOS/HeyGM), error 0xd - Permission denied",
+  "2026-11-28 07:43:00.469 E  launchd[1:2765] [gui/501/com.heygm.heygm.run [1187]:] Service could not initialize: posix_spawn(/Applications/HeyGM.app/Contents/MacOS/HeyGM), error 0xd - Permission denied",
 ].join("\n");
-const label = "com.getinfinitary.infinitary.run";
+const label = "com.heygm.heygm.run";
 
 // Issue #198: recorded on a macOS 26.6.2 Mac whose launchd held every start of the loaded job,
 // from one reload of it: the old job let go, then the new one loaded and never spawned.
 const held = [
-  "2026-12-01 06:51:43.115 Df launchd[1:767e17] [gui/501/com.getinfinitary.infinitary.run:] bootout initiated by: launchctl[11407]<-Infinitary[11372]",
-  "2026-12-01 06:51:43.115 Df launchd[1:767e17] [gui/501 [100023]:] removing service: com.getinfinitary.infinitary.run",
-  "2026-12-01 06:51:43.115 Df launchd[1:767e17] [gui/501/com.getinfinitary.infinitary.run:] internal event: PETRIFIED, code = 0",
-  "2026-12-01 06:51:43.122 Df launchd[1:767c40] [gui/501 [100023]:] pending spawn, domain in on-demand-only mode: com.getinfinitary.infinitary.run",
+  "2026-12-01 06:51:43.115 Df launchd[1:767e17] [gui/501/com.heygm.heygm.run:] bootout initiated by: launchctl[11407]<-HeyGM[11372]",
+  "2026-12-01 06:51:43.115 Df launchd[1:767e17] [gui/501 [100023]:] removing service: com.heygm.heygm.run",
+  "2026-12-01 06:51:43.115 Df launchd[1:767e17] [gui/501/com.heygm.heygm.run:] internal event: PETRIFIED, code = 0",
+  "2026-12-01 06:51:43.122 Df launchd[1:767c40] [gui/501 [100023]:] pending spawn, domain in on-demand-only mode: com.heygm.heygm.run",
 ].join("\n");
 
 describe("the stopped notice's macOS reason", () => {
@@ -23,7 +23,7 @@ describe("the stopped notice's macOS reason", () => {
     const start = new Date(2026, 10, 28, 7, 42, 55).getTime();
     expect(macStartReasonFromLog(denied, 501, label, start)).toEqual({
       kind: "reason",
-      text: "Service could not initialize: posix_spawn(/Applications/Infinitary.app/Contents/MacOS/Infinitary), error 0xd - Permission denied",
+      text: "Service could not initialize: posix_spawn(/Applications/HeyGM.app/Contents/MacOS/HeyGM), error 0xd - Permission denied",
     });
     expect(
       macStartReasonFromLog(denied, 501, label, new Date(2026, 10, 28, 7, 43, 1).getTime()),
@@ -48,7 +48,7 @@ describe("the stopped notice's macOS reason", () => {
         ...(reason ? { macStartDiagnostic: reason } : {}),
       }),
     ).toBe(
-      "macOS could not start your first mate: Service could not initialize: posix_spawn(/Applications/Infinitary.app/Contents/MacOS/Infinitary), error 0xd - Permission denied",
+      "macOS could not start your first mate: Service could not initialize: posix_spawn(/Applications/HeyGM.app/Contents/MacOS/HeyGM), error 0xd - Permission denied",
     );
     expect(
       COMMAND_NOTICE_WORDS.line({
@@ -73,7 +73,7 @@ describe("the stopped notice's macOS reason", () => {
         ...(reason ? { macStartDiagnostic: reason } : {}),
       }),
     ).toBe(
-      "macOS could not start your first mate: pending spawn, domain in on-demand-only mode: com.getinfinitary.infinitary.run",
+      "macOS could not start your first mate: pending spawn, domain in on-demand-only mode: com.heygm.heygm.run",
     );
   });
 

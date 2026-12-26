@@ -19,7 +19,7 @@ const RULE = {
   prompt: "Reply to each outside reporter.",
 };
 const REFUSED =
-  "This automation comes from .infinitary/rules/outside-intake.json and .infinitary/rules/outside-intake.md in the project's repository. Change those files on its default branch to change it.";
+  "This automation comes from .heygm/rules/outside-intake.json and .heygm/rules/outside-intake.md in the project's repository. Change those files on its default branch to change it.";
 
 function setup(ready: { value: boolean } = { value: true }) {
   let now = NOW;
@@ -51,7 +51,7 @@ describe("a file rule in the Scheduler", () => {
       expect(() => scheduler.update(rule.id, changes), JSON.stringify(changes)).toThrow(REFUSED);
     }
     expect(() => scheduler.cancel(rule.id)).toThrow(
-      "This automation comes from .infinitary/rules/outside-intake.json and .infinitary/rules/outside-intake.md in the project's repository. Remove those files from its default branch to delete it.",
+      "This automation comes from .heygm/rules/outside-intake.json and .heygm/rules/outside-intake.md in the project's repository. Remove those files from its default branch to delete it.",
     );
     expect(scheduler.rule(rule.id)).toMatchObject({
       ...RULE,
@@ -106,7 +106,7 @@ describe("a file rule in the Scheduler", () => {
     scheduler.tick(now());
     expect(fired).toHaveLength(1);
     expect(renderWake(fired[0] as TypedWake)).toBe(
-      `[fm-op] scheduled by automation ${rule.id} "Outside intake", declared in repository harbour's .infinitary/rules/outside-intake.md at aaaaaaa: Reply to each outside reporter.`,
+      `[fm-op] scheduled by automation ${rule.id} "Outside intake", declared in repository harbour's .heygm/rules/outside-intake.md at aaaaaaa: Reply to each outside reporter.`,
     );
   });
 });

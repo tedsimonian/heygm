@@ -25,7 +25,7 @@ function counted<T>(read: () => T): { answer: T; bytes: number } {
 }
 
 function database(pageSize: number) {
-  const db = new Database(join(scratchDir("infinitary-wal-read-"), "record.db"));
+  const db = new Database(join(scratchDir("heygm-wal-read-"), "record.db"));
   db.pragma(`page_size = ${pageSize}`);
   db.pragma("journal_mode = WAL");
   db.pragma("wal_autocheckpoint = 0");
@@ -104,7 +104,7 @@ it("gives every page of every whole commit, wherever the log is cut", () => {
     if (how === "a byte changed") cut.writeUInt8(cut.readUInt8(at + FRAME - 1) ^ 1, at + FRAME - 1);
     return cut;
   };
-  const copy = join(scratchDir("infinitary-wal-cut-"), "record.db-wal");
+  const copy = join(scratchDir("heygm-wal-cut-"), "record.db-wal");
   const places = new Map<number, WalPlace | null>([[0, null]]);
   for (const whole of WHOLE_AT.slice(1)) {
     writeFileSync(copy, cutAt(whole, "the file ends"));

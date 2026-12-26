@@ -34,12 +34,12 @@ const BUILDER = "device-builder";
 
 function reachOn(name: string) {
   // As the computer names it once links are followed, as a copy's `from` does.
-  const home = realpathSync(scratchDir(`infinitary-files-${name}-home-`));
-  const userData = join(home, "Library", "Application Support", "infinitary");
+  const home = realpathSync(scratchDir(`heygm-files-${name}-home-`));
+  const userData = join(home, "Library", "Application Support", "heygm");
   mkdirSync(join(userData, "accounts"), { recursive: true });
   writeFileSync(join(userData, "accounts", "registry.json"), "{}");
   mkdirSync(join(home, "Documents"), { recursive: true });
-  const stagingDir = join(scratchDir(`infinitary-files-${name}-staging-`), "set-aside");
+  const stagingDir = join(scratchDir(`heygm-files-${name}-staging-`), "set-aside");
   const reach = new FileReach({
     home,
     protectedPlaces: protectedPlaces({ userData, home }),
@@ -64,10 +64,7 @@ function setUp(options: { tamper?: boolean; builder?: boolean; renamed?: boolean
     ["task-closed", { machine: LOCAL_MACHINE_ID, running: false }],
   ]);
   const handover = new Map<string, string>(
-    [...tasks.keys()].map((task) => [
-      task,
-      join(scratchDir(`infinitary-files-${task}-`), "handover"),
-    ]),
+    [...tasks.keys()].map((task) => [task, join(scratchDir(`heygm-files-${task}-`), "handover")]),
   );
   const computers: FileComputer[] = [
     // `renamed`: the captain chose "Build box" for it (docs/devices.md, "A name the person chooses").
@@ -90,7 +87,7 @@ function setUp(options: { tamper?: boolean; builder?: boolean; renamed?: boolean
   const notes: { task: string; text: string }[] = [];
   const asked: FileOrderChannel[] = [];
   const orders: { machine: string; channel: FileOrderChannel; args: unknown }[] = [];
-  const fetchedDir = join(scratchDir("infinitary-files-fetched-"), "fetched");
+  const fetchedDir = join(scratchDir("heygm-files-fetched-"), "fetched");
   const router = new FileRouter({
     here: home.reach,
     homeName: () => (options.renamed ? "Desk" : "Kun's MacBook Pro"),
@@ -168,7 +165,7 @@ describe("the files command at the home", () => {
           {
             name: "Old iMac",
             role: "runs work",
-            reach: "needs Infinitary updated",
+            reach: "needs HeyGM updated",
             thisTask: false,
           },
           { name: "Studio", role: "runs work", reach: "out of reach", thisTask: false },
@@ -295,12 +292,12 @@ describe("the files command at the home", () => {
       [
         "task-home",
         "Old iMac:~/x",
-        "Infinitary on Old iMac must be updated before its files can be read.",
+        "HeyGM on Old iMac must be updated before its files can be read.",
       ],
       [
         "task-home",
         "~/Documents/a.txt",
-        "Name a computer and a path, such as home:~/Documents; run infinitary-files-axi for the computers' names.",
+        "Name a computer and a path, such as home:~/Documents; run heygm-files-axi for the computers' names.",
       ],
       [
         "task-closed",

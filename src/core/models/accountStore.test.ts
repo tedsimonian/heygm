@@ -59,7 +59,7 @@ const CLIENT_ROWS: ClaudeModelRow[] = [
 ];
 
 async function claudeStore() {
-  const dir = scratchDir("infinitary-account-store-");
+  const dir = scratchDir("heygm-account-store-");
   const store = createAccountStore(
     { accountsDir: join(dir, "accounts") },
     {
@@ -109,8 +109,8 @@ describe("a Claude account's models keep their names", () => {
 // login, so its model list is read in its own folder.
 describe("a Claude account's model list", () => {
   it("is read in the account's own folder, never the default login's", async () => {
-    const dir = scratchDir("infinitary-account-store-");
-    const ownFolder = join(dir, ".claude-infinitary-a1b2c3d4");
+    const dir = scratchDir("heygm-account-store-");
+    const ownFolder = join(dir, ".claude-heygm-a1b2c3d4");
     const readIn: string[] = [];
     const store = createAccountStore(
       { accountsDir: join(dir, "accounts") },
@@ -154,7 +154,7 @@ const SONNET_5_6: ClaudeModelRow = {
 async function countedClaudeStore(
   extra: Pick<Parameters<typeof createAccountStore>[1], "onSettled" | "newModels"> = {},
 ) {
-  const dir = scratchDir("infinitary-account-store-");
+  const dir = scratchDir("heygm-account-store-");
   const configDir = join(dir, "claude-config");
   const client = {
     rows: CLIENT_ROWS,
@@ -510,7 +510,7 @@ describe("Check for new models on a Pi account", () => {
   async function grokStore() {
     vi.stubEnv("PI_OFFLINE", undefined);
     const catalog = await startPiDev();
-    const dir = scratchDir("infinitary-account-store-");
+    const dir = scratchDir("heygm-account-store-");
     const pi = new PiAccountBackend();
     const listReads: string[] = [];
     // Models the account's own list offers beyond Pi's catalog.

@@ -17,7 +17,7 @@ export function ruleWords(rule: IntegrationActionView["rule"], asker?: string): 
     : INTEGRATION_RULE_WORDS[rule];
 }
 
-/** The line over such a connection's actions: Infinitary does not ask there, the place does. */
+/** The line over such a connection's actions: HeyGM does not ask there, the place does. */
 export function AskerLine({ integration }: { integration: IntegrationView }) {
   if (!integration.asker) return null;
   return (

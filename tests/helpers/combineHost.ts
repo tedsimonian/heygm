@@ -26,7 +26,7 @@ export type Host = {
 
 /** A small project where it lives, its folder at home and a working copy, with one commit on main. */
 export function host(): Host {
-  const root = scratchDir("infinitary-batch-combine-");
+  const root = scratchDir("heygm-batch-combine-");
   const bare = join(root, "meter.git");
   const home = join(root, "home");
   const work = join(root, "work");

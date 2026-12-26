@@ -27,7 +27,7 @@ function fileSays(values: ManagedPolicyValues): ManagedPolicy {
   return policyOf([
     {
       kind: "file",
-      location: "/etc/infinitary/managed-policy.json",
+      location: "/etc/heygm/managed-policy.json",
       state: "read",
       values,
       unknownKeys: [],
@@ -140,7 +140,7 @@ describe("a policy report across versions", () => {
     sources: [
       {
         kind: "file",
-        location: "/etc/infinitary/managed-policy.json",
+        location: "/etc/heygm/managed-policy.json",
         state: "read",
         values: { disableBrowser: true, allowRemoteAccess: ["phones"] },
         unknownKeys: [],
@@ -156,7 +156,7 @@ describe("a policy report across versions", () => {
       sources: [
         {
           kind: "file",
-          location: "/etc/infinitary/managed-policy.json",
+          location: "/etc/heygm/managed-policy.json",
           state: "read",
           values: { disableBrowser: true },
           unknownKeys: [],
@@ -176,7 +176,7 @@ describe("a policy report across versions", () => {
       sources: [
         {
           kind: "windows-machine",
-          location: "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Infinitary",
+          location: "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\HeyGM",
           state: "read",
           values: { disableRemoteAccess: true },
           unknownKeys: ["Proxy Server"],

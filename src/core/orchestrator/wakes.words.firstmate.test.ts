@@ -125,7 +125,7 @@ const CASES: WordsCases<FirstmateOtherWakeKind> = {
         facts: {
           kind: "command-answered",
           key: "5f1c",
-          command: "infinitary-task-axi list",
+          command: "heygm-task-axi list",
           given: '{"status":"working"}',
           asks: ["ask-9"],
           outcome: "answered",
@@ -135,7 +135,7 @@ const CASES: WordsCases<FirstmateOtherWakeKind> = {
         },
       },
       words:
-        '[fm-op] The answer you were told to wait for: your command infinitary-task-axi list, called with {"status":"working"}, answered after 194 seconds. It ran once; do not run it again for this answer.\ntasks: []\n(2 pictures of the answer could not be carried here.)',
+        '[fm-op] The answer you were told to wait for: your command heygm-task-axi list, called with {"status":"working"}, answered after 194 seconds. It ran once; do not run it again for this answer.\ntasks: []\n(2 pictures of the answer could not be carried here.)',
     },
     {
       name: "refused",
@@ -143,7 +143,7 @@ const CASES: WordsCases<FirstmateOtherWakeKind> = {
         facts: {
           kind: "command-answered",
           key: "5f1c",
-          command: "infinitary-app-axi change project-batch-control",
+          command: "heygm-app-axi change project-batch-control",
           given: '{"action":"project-batch-control"}',
           asks: [],
           outcome: "refused",
@@ -152,7 +152,7 @@ const CASES: WordsCases<FirstmateOtherWakeKind> = {
         },
       },
       words:
-        '[fm-op] The answer you were told to wait for: your command infinitary-app-axi change project-batch-control, called with {"action":"project-batch-control"}, was refused after 1187 seconds. It ran once; do not run it again for this answer.\nThe line is empty.',
+        '[fm-op] The answer you were told to wait for: your command heygm-app-axi change project-batch-control, called with {"action":"project-batch-control"}, was refused after 1187 seconds. It ran once; do not run it again for this answer.\nThe line is empty.',
     },
     {
       name: "lost when the app closed",
@@ -160,14 +160,14 @@ const CASES: WordsCases<FirstmateOtherWakeKind> = {
         facts: {
           kind: "command-answered",
           key: "5f1c",
-          command: "infinitary-app-axi change project-batch-control",
+          command: "heygm-app-axi change project-batch-control",
           given: '{"action":"project-batch-control"}',
           asks: [],
           outcome: "lost",
         },
       },
       words:
-        '[fm-op] Infinitary closed before your command infinitary-app-axi change project-batch-control, called with {"action":"project-batch-control"}, answered, so its answer is lost. It may have taken effect whole, in part or not at all: check what took effect before you run it again.',
+        '[fm-op] HeyGM closed before your command heygm-app-axi change project-batch-control, called with {"action":"project-batch-control"}, answered, so its answer is lost. It may have taken effect whole, in part or not at all: check what took effect before you run it again.',
     },
   ],
 };

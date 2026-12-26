@@ -87,14 +87,14 @@ async function send(words: string): Promise<void> {
 
 async function boardRow(match: (task: TaskView) => boolean): Promise<TaskView> {
   const find = async () =>
-    (await launched.page.evaluate(() => window.infinitary.tasks.board())).tasks.find(match) ?? null;
+    (await launched.page.evaluate(() => window.heygm.tasks.board())).tasks.find(match) ?? null;
   await expect.poll(find, { timeout: 30_000 }).not.toBeNull();
   return (await find()) as TaskView;
 }
 
 /** The task's reviews on the board, started or not. */
 async function reviewsOf(taskId: string): Promise<TaskView[]> {
-  return (await launched.page.evaluate(() => window.infinitary.tasks.board())).tasks.filter(
+  return (await launched.page.evaluate(() => window.heygm.tasks.board())).tasks.filter(
     (task) => task.reviewOf === taskId,
   );
 }
@@ -130,7 +130,7 @@ function servedToFirstmate(): string[] {
 }
 
 test.beforeAll(async () => {
-  userDataDir = scratchDir("infinitary-careful-check-back-");
+  userDataDir = scratchDir("heygm-careful-check-back-");
   const repo = seedRepo(userDataDir);
   repoDir = repo.repoDir;
   github = await startGitHubStub();
@@ -171,11 +171,11 @@ test("a Careful builder's reports while its work runs start no review; its next 
     builderId = builder.id;
     await expect(startedLine(page, builder.key)).toBeVisible({ timeout: 30_000 });
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), builder.id))
+      .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), builder.id))
       .toMatchObject({ rigor: "reviewed" });
     await sortedReport(builder.id, BRIEF_REPORT);
-    const branch = (await page.evaluate((id) => window.infinitary.tasks.detail(id), builder.id))
-      .repo?.branch;
+    const branch = (await page.evaluate((id) => window.heygm.tasks.detail(id), builder.id)).repo
+      ?.branch;
     if (!branch) throw new Error("The started builder has no branch.");
     const steer = (message: string) =>
       send(`${STEER_PROMPT_MARKER}${CAREFUL_CHECK_BACK_TITLE}: ${message}`);

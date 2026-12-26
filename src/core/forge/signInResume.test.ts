@@ -32,9 +32,9 @@ describe("forge sign-in resume (#613)", () => {
     github = await startGitHubStub();
     gitlab = await startGitLabStub("gitlab.com");
     for (const [k, v] of Object.entries({ ...github.env, ...gitlab.env })) vi.stubEnv(k, v);
-    userDataDir = scratchDir("infinitary-613-");
+    userDataDir = scratchDir("heygm-613-");
     vi.stubEnv("PI_OFFLINE", "1");
-    quotaFixture("infinitary-613-quota-", []);
+    quotaFixture("heygm-613-quota-", []);
     const original = InboxStore.prototype.enqueue;
     vi.spyOn(InboxStore.prototype, "enqueue").mockImplementation(function (
       this: InboxStore,
@@ -52,7 +52,7 @@ describe("forge sign-in resume (#613)", () => {
       return original.apply(this, args);
     });
     core = await startCore(fakeHost(userDataDir).host);
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
     vi.unstubAllEnvs();
   }, 60_000);
 
@@ -72,7 +72,7 @@ describe("forge sign-in resume (#613)", () => {
   });
 
   afterEach(() => {
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
     vi.unstubAllEnvs();
   });
 

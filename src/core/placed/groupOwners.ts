@@ -13,7 +13,7 @@ export type GroupOwners = {
 
 // i18n-exempt: a refusal the crewmate's command reads, served to a model in English
 export const NOT_THE_TASKS =
-  "This process group is not shown to be this task's: no shell or program the app started for this task leads to it. It took no place in the line and nothing started. Run the program with infinitary-load-axi run from this task's own shell; a session that left that shell, such as tmux or setsid, is outside it.";
+  "This process group is not shown to be this task's: no shell or program the app started for this task leads to it. It took no place in the line and nothing started. Run the program with heygm-load-axi run from this task's own shell; a session that left that shell, such as tmux or setsid, is outside it.";
 // i18n-exempt: a refusal the crewmate's command reads, served to a model in English
 export const NOT_SIGNALLED =
   "Its process group is not shown to be this task's, so nothing was stopped and no signal was sent. Leave it: it leaves this computer's line by itself.";

@@ -48,9 +48,7 @@ const AT_FIRST_LAUNCH = {
 async function addMacByLink(page: Page) {
   await scrollToAdd(page);
   await page.locator('[data-device-add="mac"]').click();
-  await page
-    .getByRole("button", { name: "Paste a link into Infinitary there", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Paste a link into HeyGM there", exact: true }).click();
   await expectPanelRevealed(
     page,
     page.getByRole("button", { name: PANEL_WORDS.link.copy, exact: true }),
@@ -67,7 +65,7 @@ test("a Mac joins with a link made from Firstmate's card, and Remove cuts it off
     await ask(page, "device-invite", { name: "MacBook Air" });
     const make = page.getByRole("button", { name: "Make a link", exact: true });
     await expect(make).toBeVisible();
-    const offered = await page.evaluate(() => window.infinitary.cards.list());
+    const offered = await page.evaluate(() => window.heygm.cards.list());
     expect(JSON.stringify(offered)).not.toContain(PAIRING_LINK_PREFIX);
     await waitForFirstmateIdle(page);
     await make.click();
@@ -86,7 +84,7 @@ test("a Mac joins with a link made from Firstmate's card, and Remove cuts it off
     await expect(claimLink(link, { ...AT_FIRST_LAUNCH, name: "Again" })).rejects.toThrow();
 
     const airListed = async () =>
-      (await page.evaluate(() => window.infinitary.devices.list())).find(
+      (await page.evaluate(() => window.heygm.devices.list())).find(
         (device) => device.id === air.deviceId,
       );
     await expect(airRow).toHaveAttribute("data-controlling", "");
@@ -140,12 +138,12 @@ test("a Mac joins with a link made from Firstmate's card, and Remove cuts it off
     await removeMini.click();
     expect(await miniConnection.closed).toBe(CONNECTION_CLOSE.unpaired);
     await expect(page.locator(`[data-device-select="${mini.deviceId}"]`)).toHaveCount(0);
-    expect(await page.evaluate(() => window.infinitary.devices.list())).toEqual([]);
+    expect(await page.evaluate(() => window.heygm.devices.list())).toEqual([]);
 
     // Nothing the captain can read back, and nothing saved, holds a link.
     const readable = JSON.stringify([
-      await page.evaluate(() => window.infinitary.cards.list()),
-      await page.evaluate(() => window.infinitary.tasks.board()),
+      await page.evaluate(() => window.heygm.cards.list()),
+      await page.evaluate(() => window.heygm.tasks.board()),
     ]);
     expect(readable).not.toContain(PAIRING_LINK_PREFIX);
     for (const code of codes) expect(readable).not.toContain(code);
@@ -170,7 +168,7 @@ test("a device says what it is when it connects, and Devices names a phone a pho
   try {
     const { page } = app;
     const joined = async (name: string) => {
-      const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+      const { link } = await page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
       return claimLink(link, { ...AT_FIRST_LAUNCH, name });
     };
     const pocket = await joined("Pocket");
@@ -182,9 +180,7 @@ test("a device says what it is when it connects, and Devices names a phone a pho
     connections.push(await connectClient(quiet));
 
     const listed = async (id: string) =>
-      (await page.evaluate(() => window.infinitary.devices.list())).find(
-        (device) => device.id === id,
-      );
+      (await page.evaluate(() => window.heygm.devices.list())).find((device) => device.id === id);
     await expect
       .poll(() => listed(pocket.deviceId))
       .toMatchObject({ kind: "view", system: "ios", chip: "arm64" });
@@ -213,12 +209,12 @@ test("an Android phone that joins is listed as a phone that does not run work", 
   const app = await launchApp({});
   try {
     const { page } = app;
-    const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const { link } = await page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
     const phone = await claimLink(link, { kind: "mac", name: "Test Pixel", system: "android" });
     expect(phone.kind).toBe("view");
     await expect
       .poll(async () =>
-        (await page.evaluate(() => window.infinitary.devices.list())).find(
+        (await page.evaluate(() => window.heygm.devices.list())).find(
           (device) => device.id === phone.deviceId,
         ),
       )
@@ -240,7 +236,7 @@ test("an Android phone that joins is listed as a phone that does not run work", 
  */
 test("a phone joins as a view whichever link it used, and this Mac announces while it can join or is listed", async () => {
   const dnsSd = standInDnsSd([]);
-  const app = await launchApp({ env: { INFINITARY_DNS_SD: dnsSd } });
+  const app = await launchApp({ env: { HEYGM_DNS_SD: dnsSd } });
   const asked = () =>
     existsSync(join(dirname(dnsSd), "args"))
       ? readFileSync(join(dirname(dnsSd), "args"), "utf8")
@@ -251,13 +247,13 @@ test("a phone joins as a view whichever link it used, and this Mac announces whi
     const { page } = app;
     // Nothing is announced with no phone on the list.
     expect(asked().filter((line) => line.startsWith("-R"))).toEqual([]);
-    const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const { link } = await page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
     // INF-64 piece 2: the first phone can find the Mac before it is on the list.
     await expect.poll(() => asked().filter((line) => line.startsWith("-R"))).toHaveLength(1);
     // A phone says no macOS user and no window: only that it runs iOS.
     const phone = await claimLink(link, { kind: "mac", name: "Kun's iPhone", system: "ios" });
     expect(phone.kind).toBe("view");
-    const listed = (await page.evaluate(() => window.infinitary.devices.list())).find(
+    const listed = (await page.evaluate(() => window.heygm.devices.list())).find(
       (device) => device.id === phone.deviceId,
     );
     expect(listed).toMatchObject({ kind: "view", system: "ios" });
@@ -345,7 +341,7 @@ test("A phone opens its code by keyboard, joins read-only and can stop an unused
 /** INF-1156 accepted option A: keyboard opening explains the detected route without promising reachability. */
 test("phone links explain private preference and local-only fallback", async () => {
   for (const addresses of ["192.168.1.20,100.101.7.3", "192.168.1.20"]) {
-    const app = await launchApp({ env: { INFINITARY_STAND_IN_ADDRESSES: addresses } });
+    const app = await launchApp({ env: { HEYGM_STAND_IN_ADDRESSES: addresses } });
     try {
       const { page } = app;
       await openDevices(page);

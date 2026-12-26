@@ -50,7 +50,7 @@ function windowWith(
     }),
   );
   vi.stubGlobal("window", {
-    infinitary: {
+    heygm: {
       app: { healthcheck },
       cards: {
         drafts,
@@ -331,7 +331,7 @@ describe("startCardDrafts", () => {
     vi.useFakeTimers();
     // Before the restart this window kept the card's draft at its first opening.
     stubStorage({
-      "infinitary.cardDraftBase.card-1": JSON.stringify({
+      "heygm.cardDraftBase.card-1": JSON.stringify({
         lifecycle: "opening-1",
         revision: 0,
         parts: { "answer:harbour": 0 },
@@ -347,7 +347,7 @@ describe("startCardDrafts", () => {
   it("sends a pick restored at start that was never sent, even on a card with no draft yet", async () => {
     vi.useFakeTimers();
     stubStorage({
-      "infinitary.cardDraftBase.card-1": JSON.stringify({
+      "heygm.cardDraftBase.card-1": JSON.stringify({
         lifecycle: "opening-1",
         revision: 0,
         parts: { "answer:harbour": 0 },
@@ -369,7 +369,7 @@ describe("startCardDrafts", () => {
   it("sends a recommended pick restored at start that was never sent, though its answer reads unchanged", async () => {
     vi.useFakeTimers();
     stubStorage({
-      "infinitary.cardDraftBase.card-1": JSON.stringify({
+      "heygm.cardDraftBase.card-1": JSON.stringify({
         lifecycle: "opening-1",
         revision: 0,
         parts: { "answer:harbour": 0 },

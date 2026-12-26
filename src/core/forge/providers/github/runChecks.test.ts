@@ -29,7 +29,7 @@ const RUN = {
   event: "workflow_dispatch",
   status: "queued",
   conclusion: null as string | null,
-  html_url: "https://github.com/infinitary-labs/infinitary/actions/runs/39361345555",
+  html_url: "https://github.com/tedsimonian/heygm/actions/runs/39361345555",
   pull_requests: [],
   created_at: "2026-10-20T02:53:24Z",
   updated_at: "2026-10-20T05:13:29Z",
@@ -71,8 +71,8 @@ function setup(run: () => typeof RUN) {
   const db = openInMemoryDatabase();
   seedProject(db, {
     id: "r1",
-    name: "infinitary",
-    path: "/fleet/infinitary",
+    name: "heygm",
+    path: "/fleet/heygm",
     delivery: "direct-pr",
     addedAt: 1,
   });
@@ -89,7 +89,7 @@ function setup(run: () => typeof RUN) {
     repos: {
       get: (id: string) =>
         id === "r1"
-          ? { name: "infinitary", delivery: "direct-pr" as const, autonomy: false }
+          ? { name: "heygm", delivery: "direct-pr" as const, autonomy: false }
           : undefined,
     },
     cards: { listOpen: () => [], snapshot: () => [] },
@@ -99,7 +99,7 @@ function setup(run: () => typeof RUN) {
     coalesceMs: 0,
   } as never);
   const workflows = new GitHubWorkflows(
-    () => "/repos/infinitary-labs/infinitary",
+    () => "/repos/tedsimonian/heygm",
     async (path) => {
       if (path.endsWith(`/actions/runs/${RUN.id}`)) return run();
       if (path.includes(`/actions/runs/${RUN.id}/jobs`)) return JOBS;
@@ -112,7 +112,7 @@ function setup(run: () => typeof RUN) {
   );
   const evidence = new WorkflowEvidenceService({
     tasks,
-    repos: { get: () => ({ id: "r1", path: "/fleet/infinitary", name: "infinitary" }) } as never,
+    repos: { get: () => ({ id: "r1", path: "/fleet/heygm", name: "heygm" }) } as never,
     forgeFor: () => ({ workflows }) as never,
     now: clock,
   });
@@ -124,7 +124,7 @@ function setup(run: () => typeof RUN) {
   });
   seedTask(tasks, {
     id: "alpha",
-    title: "Cut the next Infinitary alpha",
+    title: "Cut the next HeyGM alpha",
     repoId: "r1",
     status: "running",
     worktreeDir: "/fleet/wt/alpha",
@@ -176,7 +176,7 @@ describe("checks timing for a hand-started run (INF-594)", () => {
     seedDelivery(tasks, "alpha", {
       prNumber: 999,
       changeLabel: "#999",
-      prUrl: "https://github.com/infinitary-labs/infinitary/pull/999",
+      prUrl: "https://github.com/tedsimonian/heygm/pull/999",
       ci: "pending",
       ciStartedAt: Date.parse("2026-10-20T05:50:00Z"),
     });

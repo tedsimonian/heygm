@@ -29,7 +29,7 @@ describe.runIf(process.platform === "darwin")(
 
     it("a local phone gate asks with its declared needs before it builds anything, and leaves the line when stopped while it waits", async () => {
       const { shell, runs } = await computerLine();
-      const evidence = scratchDir("infinitary-heavy-phone-evidence-");
+      const evidence = scratchDir("heygm-heavy-phone-evidence-");
       // The iPhone and the iPad, one simulated device each at once.
       const simulators = 2;
       const needs = phoneRunNeeds(simulators);
@@ -44,7 +44,7 @@ describe.runIf(process.platform === "darwin")(
           "--evidence",
           evidence,
         ],
-        { ...shell("phone"), INFINITARY_CHECKS: "local" },
+        { ...shell("phone"), HEYGM_CHECKS: "local" },
         true,
       );
       const group = -(gate.child.pid as number);

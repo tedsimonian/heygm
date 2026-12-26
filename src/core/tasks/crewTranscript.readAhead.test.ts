@@ -12,7 +12,7 @@ vi.mock("node:fs/promises", { spy: true });
 // INF-17161: after a restart of the computer the merge question's first read of a task's kept
 // words waited on the disk for each of its files, on the main thread.
 
-const root = scratchDir("infinitary-read-ahead-");
+const root = scratchDir("heygm-read-ahead-");
 const recordDirOf = (taskId: string) => join(root, taskId, "sessions");
 const keptWordsOf = (taskId: string) => join(root, taskId, "captain-words.json");
 const reader = () => new CrewTranscripts({ recordDirOf, keptWordsOf });

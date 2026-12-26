@@ -1,6 +1,6 @@
 # Website work is the crew's, done in a task's browser
 
-INF-10718's nightly audit (finding 2, which the captain chose to start) found account setup on websites reaching the captain as steps to do by hand four times in one day: a Google Play developer account step, a payments profile the captain answered was "in my infinitary-business repo", an eight-step Workspace card that drew six thread questions, and a Workers Paid step the captain had already done.
+INF-10718's nightly audit (finding 2, which the captain chose to start) found account setup on websites reaching the captain as steps to do by hand four times in one day: a Google Play developer account step, a payments profile the captain answered was "in my heygm-business repo", an eight-step Workspace card that drew six thread questions, and a Workers Paid step the captain had already done.
 The crew's task browser could do all of it but the sign-ins and the two purchases.
 
 What the crew and the first mate are now told:
@@ -19,5 +19,5 @@ Served sentences altered (`node scripts/served-sentences.ts`, plus the answer-on
 
 1. tool emit_card · required_actions: "… completion (manual with label, or device-version with deviceId and minVersion), and on a plan card's step only, when?" now names "optional site (the host of the website a step is done on, such as example.com, so the captain can hand it to a task's browser)" before the when. Mark: kept, one field added.
 2. tool emit_card · required_actions: "Check available access and tools first; keep crew work with the crew …" now reads "Check available access and tools first, and whether the criterion already holds: declare no step already done; keep crew work with the crew …". Mark: kept, one check added.
-3. command infinitary-card-axi emit · --required-actions: the same two sentences, served from the same description. Mark: kept, as 1 and 2.
+3. command heygm-card-axi emit · --required-actions: the same two sentences, served from the same description. Mark: kept, as 1 and 2.
 4. card contract, plan declaration: "… each step only the captain alone can give, such as a purchase, an account or a request in their name, …" now reads "such as a purchase or a request in their name". Mark: dropped "an account", the change the captain chose: opening an account is crew work in a task's browser, with the captain's sign-in.

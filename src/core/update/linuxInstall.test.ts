@@ -24,7 +24,7 @@ function installer(spawnImpl = vi.fn()) {
   const appFolder = join(root, "apps");
   mkdirSync(dataRoot, { recursive: true });
   mkdirSync(appFolder, { recursive: true });
-  const target = join(appFolder, "Infinitary.AppImage");
+  const target = join(appFolder, "HeyGM.AppImage");
   writeFileSync(target, "the old build's bytes");
   const relaunch = vi.fn();
   const install = createLinuxInstaller({
@@ -39,7 +39,7 @@ function installer(spawnImpl = vi.fn()) {
     version: "0.6.3",
     channel: "stable",
     download: {
-      url: `https://example.invalid/Infinitary-0.6.3.${kind}`,
+      url: `https://example.invalid/HeyGM-0.6.3.${kind}`,
       sha256: createHash("sha256").update(NEW_BUILD).digest("hex"),
     },
     ...(kind === "appimage" ? { appImage: target } : {}),
@@ -69,7 +69,7 @@ describe("the in-app Linux update saves the crew's work before replacing the cop
       }),
     ).rejects.toThrow("Update later");
     expect(readFileSync(f.target, "utf8")).toBe("the old build's bytes");
-    expect(readdirSync(f.appFolder)).toEqual(["Infinitary.AppImage"]);
+    expect(readdirSync(f.appFolder)).toEqual(["HeyGM.AppImage"]);
     expect(f.relaunch).not.toHaveBeenCalled();
   });
 
@@ -90,7 +90,7 @@ describe("the in-app Linux update saves the crew's work before replacing the cop
 // printed, and its command by hand named dnf, which openSUSE lacks.
 describe("an rpm update on openSUSE", () => {
   const download = {
-    url: "https://downloads.example.invalid/releases/v0.8.16/infinitary-0.8.16-linux-x86_64.rpm",
+    url: "https://downloads.example.invalid/releases/v0.8.16/heygm-0.8.16-linux-x86_64.rpm",
     sha256: "c47d229b063a344e5846348d7e9c920c60a224f5c18c865dc350eb1f50015d6b",
   };
 
@@ -105,8 +105,8 @@ describe("an rpm update on openSUSE", () => {
   const read = (env: NodeJS.ProcessEnv) =>
     readLinuxInstallation({
       chip: "x64",
-      resourcesDir: "/opt/infinitary/resources",
-      execPath: "/opt/infinitary/infinitary",
+      resourcesDir: "/opt/heygm/resources",
+      execPath: "/opt/heygm/heygm",
       env,
       override: "rpm",
     });
@@ -115,7 +115,7 @@ describe("an rpm update on openSUSE", () => {
     const installation = read(pathWith("zypper", "rpm"));
     expect(installation.rpmInstaller).toBe("zypper");
     expect(linuxUpdateCommand(installation, download)).toBe(
-      `cd "$(mktemp -d)" && curl -fLO ${download.url} && printf '%s  %s\\n' ${download.sha256} ./infinitary-0.8.16-linux-x86_64.rpm | sha256sum -c && sudo zypper install -y --allow-unsigned-rpm ./infinitary-0.8.16-linux-x86_64.rpm`,
+      `cd "$(mktemp -d)" && curl -fLO ${download.url} && printf '%s  %s\\n' ${download.sha256} ./heygm-0.8.16-linux-x86_64.rpm | sha256sum -c && sudo zypper install -y --allow-unsigned-rpm ./heygm-0.8.16-linux-x86_64.rpm`,
     );
   });
 
@@ -123,7 +123,7 @@ describe("an rpm update on openSUSE", () => {
     const both = read(pathWith("dnf", "zypper"));
     expect(both.rpmInstaller).toBe("dnf");
     expect(linuxUpdateCommand(both, download)).toMatch(
-      /&& sudo dnf install -y \.\/infinitary-0\.8\.16-linux-x86_64\.rpm$/,
+      /&& sudo dnf install -y \.\/heygm-0\.8\.16-linux-x86_64\.rpm$/,
     );
     expect(linuxUpdateCommand(read(pathWith("rpm")), download)).toMatch(/&& sudo dnf install -y /);
   });
@@ -132,8 +132,8 @@ describe("an rpm update on openSUSE", () => {
     expect(
       readLinuxInstallation({
         chip: "x64",
-        resourcesDir: "/opt/infinitary/resources",
-        execPath: "/opt/infinitary/infinitary",
+        resourcesDir: "/opt/heygm/resources",
+        execPath: "/opt/heygm/heygm",
         env: pathWith("zypper"),
         override: "deb",
       }),
@@ -143,32 +143,32 @@ describe("an rpm update on openSUSE", () => {
   // What the installers printed in disposable openSUSE Tumbleweed containers.
   const RPM_REFUSED = [
     "error: Failed dependencies:",
-    "\t(libXtst or libXtst6) is needed by infinitary-0.8.15-1.x86_64",
-    "\talsa-lib is needed by infinitary-0.8.15-1.x86_64",
-    "\tat-spi2-core is needed by infinitary-0.8.15-1.x86_64",
-    "\tgit is needed by infinitary-0.8.15-1.x86_64",
-    "\tgtk3 is needed by infinitary-0.8.15-1.x86_64",
-    "\tlibXScrnSaver is needed by infinitary-0.8.15-1.x86_64",
-    "\tlibnotify is needed by infinitary-0.8.15-1.x86_64",
-    "\tlibsecret is needed by infinitary-0.8.15-1.x86_64",
-    "\tmesa-libgbm is needed by infinitary-0.8.15-1.x86_64",
-    "\tnss is needed by infinitary-0.8.15-1.x86_64",
-    "\tpolkit is needed by infinitary-0.8.15-1.x86_64",
-    "\txdg-utils is needed by infinitary-0.8.15-1.x86_64",
-    "\txorg-x11-server-Xvfb is needed by infinitary-0.8.15-1.x86_64",
+    "\t(libXtst or libXtst6) is needed by heygm-0.8.15-1.x86_64",
+    "\talsa-lib is needed by heygm-0.8.15-1.x86_64",
+    "\tat-spi2-core is needed by heygm-0.8.15-1.x86_64",
+    "\tgit is needed by heygm-0.8.15-1.x86_64",
+    "\tgtk3 is needed by heygm-0.8.15-1.x86_64",
+    "\tlibXScrnSaver is needed by heygm-0.8.15-1.x86_64",
+    "\tlibnotify is needed by heygm-0.8.15-1.x86_64",
+    "\tlibsecret is needed by heygm-0.8.15-1.x86_64",
+    "\tmesa-libgbm is needed by heygm-0.8.15-1.x86_64",
+    "\tnss is needed by heygm-0.8.15-1.x86_64",
+    "\tpolkit is needed by heygm-0.8.15-1.x86_64",
+    "\txdg-utils is needed by heygm-0.8.15-1.x86_64",
+    "\txorg-x11-server-Xvfb is needed by heygm-0.8.15-1.x86_64",
     "",
   ].join("\n");
   const ZYPPER_REFUSED = [
-    "'/tmp/infinitary-install-f97Cjc/infinitary.rpm' looks like an RPM file. Will try to use it.",
+    "'/tmp/heygm-install-f97Cjc/heygm.rpm' looks like an RPM file. Will try to use it.",
     "Loading repository data...",
     "Reading installed packages...",
     "Resolving package dependencies...",
     "",
     "Problem: 1: Detailed information: ",
-    "- nothing provides 'mesa-libgbm' needed by the to be installed infinitary-3.0-1.noarch",
+    "- nothing provides 'mesa-libgbm' needed by the to be installed heygm-3.0-1.noarch",
     "- conflicting requests",
-    " Solution 1: do not install infinitary-3.0-1.noarch",
-    " Solution 2: break infinitary-3.0-1.noarch by ignoring some of its dependencies",
+    " Solution 1: do not install heygm-3.0-1.noarch",
+    " Solution 2: break heygm-3.0-1.noarch by ignoring some of its dependencies",
     "",
     "Choose from above solutions by number or cancel [1/2/c/d/?] (c): c",
     "",
@@ -218,7 +218,7 @@ describe("an rpm update on openSUSE", () => {
       "Repositories loaded.",
       "Failed to resolve the transaction:",
       "Problem: conflicting requests",
-      "  - nothing provides no-such-package-a needed by infinitary-3.0-1.noarch from @commandline",
+      "  - nothing provides no-such-package-a needed by heygm-3.0-1.noarch from @commandline",
       "You can try to add to command line:",
       "  --skip-broken to skip uninstallable packages",
       "",

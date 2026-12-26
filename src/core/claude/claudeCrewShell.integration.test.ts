@@ -100,7 +100,7 @@ function runAsTheClient(
   if (!clientShell || !prefix) throw new Error("the session gave its client no crew shell");
   const snapshot = join(dir, "snapshot-cut.sh");
   writeFileSync(snapshot, CUT_SNAPSHOT);
-  const command = `printf '%s\\n' "$PATH"; command -v infinitary-task-axi; command -v node`;
+  const command = `printf '%s\\n' "$PATH"; command -v heygm-task-axi; command -v node`;
   // The client's command line, as a crewmate's `ps` read it on the installed 2.1.346.
   const line = [
     `source ${quoted(snapshot)} 2>/dev/null || true`,
@@ -128,11 +128,11 @@ function runAsTheClient(
 describe("a Claude crewmate's command whose shell snapshot the client cut short", () => {
   for (const one of SHELLS) {
     it.skipIf(!one.path)(`runs in ${one.name} on its client's search path`, async () => {
-      const dir = scratchDir(`infinitary-crew-shell-path-${one.name}-`);
+      const dir = scratchDir(`heygm-crew-shell-path-${one.name}-`);
       const { stdout, clientPath } = await runAsTheClient(one.path ?? "", one.startUp(dir), dir);
       expect(stdout.split("\n")).toEqual([
         clientPath,
-        join(BIN_DIR, "infinitary-task-axi"),
+        join(BIN_DIR, "heygm-task-axi"),
         process.execPath,
         "",
       ]);

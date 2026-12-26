@@ -269,7 +269,7 @@ describe("a computer that runs work on another version of Firstmate", () => {
     const context: BackgroundContext = {
       flavor: "release",
       dataDir: at.dataDir,
-      homeDir: scratchDir("infinitary-update-agents-"),
+      homeDir: scratchDir("heygm-update-agents-"),
       uid: 502,
       launchctl: async (args) => {
         asked.push([...args]);
@@ -861,7 +861,7 @@ describe("a computer that connects on an older version than the home's", () => {
 describe("a computer that reaches its home through the home's SSH connection", () => {
   it("gets this Mac's Firstmate through the route that connection keeps, never at an address", async () => {
     const pairing = new DevicePairing({
-      dir: join(scratchDir("infinitary-update-home-"), "devices"),
+      dir: join(scratchDir("heygm-update-home-"), "devices"),
       onProblem: () => {},
       interfaces: () => ({}),
       ownUid: 501,
@@ -890,7 +890,7 @@ describe("a computer that reaches its home through the home's SSH connection", (
       { kind: "work", name: "Mac mini", user: BUILDER },
       { target: { socket: forward.socket } },
     );
-    const dataDir = scratchDir("infinitary-update-computer-");
+    const dataDir = scratchDir("heygm-update-computer-");
     new JoinedHome(dataDir).join(grant, Date.now());
     const app = keepApp(bundle("the copy it kept"), dataDir);
     writeInstalled(dataDir, { service: null, app });

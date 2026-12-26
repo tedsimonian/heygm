@@ -15,10 +15,10 @@ import { builtAppDir, defaultClaudeStubDir, hermeticEnv } from "./launch";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 
 /**
- * INF-1228's approved plan, piece 3: "`infinitary link` prints a link for
- * another computer or a code for a phone", from the Infinitary a command
+ * INF-1228's approved plan, piece 3: "`heygm link` prints a link for
+ * another computer or a code for a phone", from the HeyGM a command
  * started in this account. Promised result: a link another computer's
- * Infinitary joins with, a code and link a phone joins with, one JSON object
+ * HeyGM joins with, a code and link a phone joins with, one JSON object
  * for a script, and plain words with no running app. Data: the real built
  * app in a disposable HOME and data folder, a mock Claude client, the
  * pairing listener on a loopback port of this test's own; no credentials or
@@ -51,7 +51,7 @@ async function environment(data: string) {
     homeDir: scratchDir("link-command-home-"),
     loopbackPort: String(await claimedPort()),
   });
-  return { ...env, INFINITARY_CLAUDE_CLI: writeMockClaudeClient(defaultClaudeStubDir(data)) };
+  return { ...env, HEYGM_CLAUDE_CLI: writeMockClaudeClient(defaultClaudeStubDir(data)) };
 }
 
 function command(env: Record<string, string>, args: string[]) {
@@ -91,7 +91,7 @@ const evidence: string[] = [];
 async function link(env: Record<string, string>, args: string[], code: number) {
   const asked = command(env, ["link", ...args]);
   expect(await asked.exited, asked.error()).toBe(code);
-  evidence.push(`$ infinitary ${["link", ...args].join(" ")}\n${asked.out()}${asked.error()}`);
+  evidence.push(`$ heygm ${["link", ...args].join(" ")}\n${asked.out()}${asked.error()}`);
   return { out: asked.out(), error: asked.error() };
 }
 
@@ -143,6 +143,6 @@ test("link prints a computer's link and a phone's code from a running command, e
   running.child.kill("SIGTERM");
   expect(await running.exited).toBe(0);
   expect((await link(env, [], 1)).error).toBe(notRunning.error);
-  const path = process.env.INFINITARY_LINK_EVIDENCE;
+  const path = process.env.HEYGM_LINK_EVIDENCE;
   if (path) writeFileSync(path, evidence.join("\n"));
 });

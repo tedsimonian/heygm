@@ -51,18 +51,18 @@ const root = join(__dirname, "..");
 const COMMIT = "c".repeat(40);
 const OTHER_COMMIT = "d".repeat(40);
 const NOTICE = readFileSync(join(root, "packaging", "alpha-notice.txt"), "utf8");
-const TARGETS_FILE = "infinitary-updates.json";
+const TARGETS_FILE = "heygm-updates.json";
 
 const sha256Of = (bytes: Buffer | string) => createHash("sha256").update(bytes).digest("hex");
 
 type Run = { status: number | null; stdout: string; stderr: string };
 type Mode = "live" | "rehearsal" | "republish" | "republish-rehearsal";
 
-const RELEASES = "https://github.com/infinitary-labs/homebrew-tap/releases/download";
+const RELEASES = "https://github.com/tedsimonian/homebrew-tap/releases/download";
 
 /** A stand-in public tap: a bare repository, seeded the way the tap stands today. */
 function standInTap() {
-  const dir = scratchDir("infinitary-tap-publication-");
+  const dir = scratchDir("heygm-tap-publication-");
   mkdirSync(join(dir, "home"));
   const env = baseEnv(dir);
   const bare = join(dir, "tap.git");
@@ -75,7 +75,7 @@ function standInTap() {
   // another tool's cask sharing the tap.
   mkdirSync(join(seed, "Casks"));
   writeFileSync(
-    join(seed, "Casks", "infinitary.rb"),
+    join(seed, "Casks", "heygm.rb"),
     renderCask("stable", artifact("0.1.24", sha256Of("0.1.24")), NOTICE),
   );
   writeFileSync(join(seed, "Casks", "other-tool.rb"), 'cask "other-tool" do\nend\n');
@@ -137,7 +137,7 @@ function standInTap() {
         ...env,
         PATH: `${bin}:${process.env.PATH}`,
         TAP_URL: `file://${bare}`,
-        WORK: scratchDir("infinitary-tap-work-"),
+        WORK: scratchDir("heygm-tap-work-"),
         // No record of past releases unless a test gives one: the stand-in
         // tap's own state alone decides whether the alpha channel is activated.
         RELEASE_ARCHIVE: join(dir, "no-archive.json"),
@@ -173,7 +173,7 @@ function standInTap() {
 function artifact(version: string, sha256: string) {
   const target = buildUpdateTarget({
     version,
-    assetName: `Infinitary-${version}-universal.zip`,
+    assetName: `HeyGM-${version}-universal.zip`,
     sha256,
     sourceCommit: COMMIT,
   });
@@ -187,7 +187,7 @@ function publication(
   overrides: { sha256?: string; sourceCommit?: string; downloadUrl?: string } = {},
 ) {
   const sha256 = overrides.sha256 ?? sha256Of(version);
-  const zip = `Infinitary-${version}-universal.zip`;
+  const zip = `HeyGM-${version}-universal.zip`;
   const target = buildUpdateTarget({
     version,
     assetName: zip,
@@ -207,12 +207,12 @@ function publication(
 describe("the tap step of a release", () => {
   // The old-cask switch (FI3-1780 step 10, FI3-1729): on Firstmate 3000's
   // tap, one commit moves its casks and its frozen-schema update file to
-  // Infinitary's download, published there under the tag an installed
+  // HeyGM's download, published there under the tag an installed
   // Firstmate 3000 accepts.
-  it("switches Firstmate 3000's casks and update file to Infinitary in one commit", () => {
+  it("switches Firstmate 3000's casks and update file to HeyGM in one commit", () => {
     const tap = standInTap();
     const version = "0.4.2";
-    const zip = `Infinitary-${version}-universal.zip`;
+    const zip = `HeyGM-${version}-universal.zip`;
     const fields = {
       CHANNEL: "stable",
       VERSION: version,
@@ -224,14 +224,14 @@ describe("the tap step of a release", () => {
     };
     const switched = tap.run("live", fields);
     expect(switched.status, switched.stderr).toBe(0);
-    expect(tap.subject("main")).toBe("chore: switch firstmate-3000 to infinitary 0.4.2 (stable)");
+    expect(tap.subject("main")).toBe("chore: switch firstmate-3000 to heygm 0.4.2 (stable)");
     expect(tap.changedIn("main")).toEqual([
       "Casks/firstmate-3000.rb",
       "Casks/firstmate-3000@alpha.rb",
       "firstmate-3000-updates.json",
     ]);
     const cask = tap.show("Casks/firstmate-3000.rb");
-    expect(cask).toContain('app "Infinitary.app"');
+    expect(cask).toContain('app "HeyGM.app"');
     expect(cask).toContain("cameThroughOldCask");
     const old = parseUpdateTargets(
       JSON.parse(tap.show("firstmate-3000-updates.json")),
@@ -241,10 +241,10 @@ describe("the tap step of a release", () => {
     expect(old?.targets.alpha?.downloadUrl).toBe(fields.DOWNLOAD_URL);
   });
 
-  // Infinitary's own tap starts empty after Firstmate 3000's stables (FI3-1780
+  // HeyGM's own tap starts empty after Firstmate 3000's stables (FI3-1780
   // steps 7 and 12): the record of past releases names the protected stable
   // every stable the tap will carry numbers above, so its first alpha publishes.
-  it("publishes Infinitary's first alpha onto an empty tap when the archived stable is protected", () => {
+  it("publishes HeyGM's first alpha onto an empty tap when the archived stable is protected", () => {
     const tap = standInTap();
     const archive = join(tap.dir, "archive.json");
     writeFileSync(archive, JSON.stringify({ schema: 1, stable: "0.4.1", alpha: "0.4.1-alpha.78" }));
@@ -252,14 +252,14 @@ describe("the tap step of a release", () => {
       RELEASE_ARCHIVE: archive,
     });
     expect(first.status, first.stderr).toBe(0);
-    expect(tap.changedIn("main")).toEqual(["Casks/infinitary@alpha.rb", TARGETS_FILE]);
+    expect(tap.changedIn("main")).toEqual(["Casks/heygm@alpha.rb", TARGETS_FILE]);
     expect(tap.targets().targets).toEqual({
       alpha: expect.objectContaining({ version: "0.4.2-alpha.1" }),
     });
     const refused = tap.run("live", publication("alpha", "0.4.2-alpha.2"));
     expect(refused.status).toBe(1);
     expect(refused.stderr).toMatch(
-      /a live alpha is refused: the tap's infinitary-updates.json names no stable target/,
+      /a live alpha is refused: the tap's heygm-updates.json names no stable target/,
     );
   });
 
@@ -275,7 +275,7 @@ describe("the tap step of a release", () => {
     const seeded = tap.head();
     unchanged(
       tap.run("live", publication("alpha", "0.1.25-alpha.40")),
-      /a live alpha is refused: the tap has no infinitary-updates.json yet; a protected stable \(newer than 0\.1\.24\) has to be published first/,
+      /a live alpha is refused: the tap has no heygm-updates.json yet; a protected stable \(newer than 0\.1\.24\) has to be published first/,
     );
     unchanged(
       tap.run("live", publication("stable", "0.1.23")),
@@ -286,41 +286,33 @@ describe("the tap step of a release", () => {
     const bootstrap = tap.run("live", publication("stable", "0.1.25"));
     expect(bootstrap.status, bootstrap.stderr).toBe(0);
     expect(tap.commits()).toBe(2);
-    expect(tap.changedIn("main")).toEqual([
-      "Casks/infinitary.rb",
-      "Casks/infinitary@alpha.rb",
-      TARGETS_FILE,
-    ]);
-    expect(tap.subject("main")).toBe("chore: publish infinitary 0.1.25 (stable)");
+    expect(tap.changedIn("main")).toEqual(["Casks/heygm.rb", "Casks/heygm@alpha.rb", TARGETS_FILE]);
+    expect(tap.subject("main")).toBe("chore: publish heygm 0.1.25 (stable)");
     expect(tap.targets().targets.stable?.version).toBe("0.1.25");
     expect(tap.targets().targets.alpha).toEqual(tap.targets().targets.stable);
-    expect(tap.caskVersion("infinitary@alpha")).toBe("0.1.25");
+    expect(tap.caskVersion("heygm@alpha")).toBe("0.1.25");
     // Homebrew read exactly the casks this commit writes, in the tap clone.
     expect(readFileSync(tap.brewLog, "utf8")).toMatch(
-      /\/tap: style --except-cops=Cask\/InstallSteps Casks\/infinitary\.rb Casks\/infinitary@alpha\.rb\n$/,
+      /\/tap: style --except-cops=Cask\/InstallSteps Casks\/heygm\.rb Casks\/heygm@alpha\.rb\n$/,
     );
 
     expect(tap.run("live", publication("alpha", "0.1.26-alpha.43")).status).toBe(0);
-    expect(tap.changedIn("main")).toEqual(["Casks/infinitary@alpha.rb", TARGETS_FILE]);
+    expect(tap.changedIn("main")).toEqual(["Casks/heygm@alpha.rb", TARGETS_FILE]);
     expect(tap.targets().targets).toMatchObject({
       stable: { version: "0.1.25" },
       alpha: { version: "0.1.26-alpha.43", releaseUrl: expect.stringContaining("alpha-v") },
     });
-    expect(tap.caskVersion("infinitary")).toBe("0.1.25");
+    expect(tap.caskVersion("heygm")).toBe("0.1.25");
 
     expect(tap.run("live", publication("stable", "0.1.26")).status).toBe(0);
-    expect(tap.changedIn("main")).toEqual([
-      "Casks/infinitary.rb",
-      "Casks/infinitary@alpha.rb",
-      TARGETS_FILE,
-    ]);
+    expect(tap.changedIn("main")).toEqual(["Casks/heygm.rb", "Casks/heygm@alpha.rb", TARGETS_FILE]);
     expect(tap.targets().targets.alpha?.version).toBe("0.1.26");
 
     expect(tap.run("live", publication("alpha", "0.1.28-alpha.50")).status).toBe(0);
     const late = tap.run("live", publication("stable", "0.1.27"));
     expect(late.status, late.stderr).toBe(0);
     expect(late.stdout).toContain("alpha keeps 0.1.28-alpha.50, newer than stable 0.1.27");
-    expect(tap.changedIn("main")).toEqual(["Casks/infinitary.rb", TARGETS_FILE]);
+    expect(tap.changedIn("main")).toEqual(["Casks/heygm.rb", TARGETS_FILE]);
     expect(tap.targets().targets).toMatchObject({
       stable: { version: "0.1.27" },
       alpha: { version: "0.1.28-alpha.50" },
@@ -365,7 +357,7 @@ describe("the tap step of a release", () => {
       `git clone --quiet ${quoted(`file://${tap.bare}`)} ${quoted(other)}`,
       `node ${quoted(join(root, "scripts", "tap-publication.ts"))} advance --tap ${quoted(other)} --channel alpha --version ${alpha.VERSION} --asset ${alpha.ZIP_NAME} --sha256 ${alpha.SHA256} --source-commit ${COMMIT} > /dev/null`,
       `git -C ${quoted(other)} add --all`,
-      `git -C ${quoted(other)} commit --quiet -m "chore: publish infinitary ${alpha.VERSION} (alpha)"`,
+      `git -C ${quoted(other)} commit --quiet -m "chore: publish heygm ${alpha.VERSION} (alpha)"`,
       `git -C ${quoted(other)} push --quiet origin HEAD`,
     ].join(" && ");
     const before = tap.commits();
@@ -373,9 +365,9 @@ describe("the tap step of a release", () => {
     expect(result.status, result.stderr).toBe(0);
     expect(result.stdout).toContain("the tap moved during attempt 1; reading it again");
     expect(tap.commits()).toBe(before + 2);
-    expect(tap.subject("main~1")).toBe("chore: publish infinitary 0.1.27-alpha.60 (alpha)");
-    expect(tap.subject("main")).toBe("chore: publish infinitary 0.1.26 (stable)");
-    expect(tap.changedIn("main")).toEqual(["Casks/infinitary.rb", TARGETS_FILE]);
+    expect(tap.subject("main~1")).toBe("chore: publish heygm 0.1.27-alpha.60 (alpha)");
+    expect(tap.subject("main")).toBe("chore: publish heygm 0.1.26 (stable)");
+    expect(tap.changedIn("main")).toEqual(["Casks/heygm.rb", TARGETS_FILE]);
     expect(tap.targets().targets).toMatchObject({
       stable: { version: "0.1.26" },
       alpha: { version: "0.1.27-alpha.60" },
@@ -385,31 +377,28 @@ describe("the tap step of a release", () => {
   it("rehearses the tap commit into a scratch folder and never writes the tap", () => {
     const tap = standInTap();
     const head = tap.head();
-    const out = join(scratchDir("infinitary-tap-rehearsal-"), "out");
+    const out = join(scratchDir("heygm-tap-rehearsal-"), "out");
     const alpha = tap.run("rehearsal", publication("alpha", "0.1.25-alpha.40"), { OUT: out });
     expect(alpha.status, alpha.stderr).toBe(0);
     expect(alpha.stdout).toContain(
-      "a live alpha would be refused now: the tap has no infinitary-updates.json yet",
+      "a live alpha would be refused now: the tap has no heygm-updates.json yet",
     );
     expect(readdirSync(out).sort()).toEqual(["Casks", TARGETS_FILE, "tap-publication.json"]);
-    expect(readdirSync(join(out, "Casks"))).toEqual(["infinitary@alpha.rb"]);
+    expect(readdirSync(join(out, "Casks"))).toEqual(["heygm@alpha.rb"]);
     const targets = parseUpdateTargets(JSON.parse(readFileSync(join(out, TARGETS_FILE), "utf8")));
     expect(targets?.targets.alpha?.version).toBe("0.1.25-alpha.40");
     expect(readFileSync(tap.brewLog, "utf8")).toContain(
-      "style --except-cops=Cask/InstallSteps Casks/infinitary@alpha.rb",
+      "style --except-cops=Cask/InstallSteps Casks/heygm@alpha.rb",
     );
 
     // A stable rehearsal writes both casks, from the old stable cask's floor.
-    const stableOut = join(scratchDir("infinitary-tap-rehearsal-"), "out");
+    const stableOut = join(scratchDir("heygm-tap-rehearsal-"), "out");
     expect(tap.run("rehearsal", publication("stable", "0.1.24"), { OUT: stableOut }).status).toBe(
       0,
     );
-    expect(readdirSync(join(stableOut, "Casks")).sort()).toEqual([
-      "infinitary.rb",
-      "infinitary@alpha.rb",
-    ]);
+    expect(readdirSync(join(stableOut, "Casks")).sort()).toEqual(["heygm.rb", "heygm@alpha.rb"]);
     const older = tap.run("rehearsal", publication("stable", "0.1.23"), {
-      OUT: join(scratchDir("infinitary-tap-rehearsal-"), "out"),
+      OUT: join(scratchDir("heygm-tap-rehearsal-"), "out"),
     });
     expect(older.status).toBe(1);
     expect(older.stderr).toMatch(/newer than 0\.1\.23/);
@@ -459,8 +448,8 @@ describe("republishing the casks on the tap", () => {
     const result = tap.run("republish", {}, { HOMEBREW_TAP_TOKEN: "tap-token-value" });
     expect(result.status, result.stderr).toBe(0);
     expect(tap.commits()).toBe(before + 1);
-    expect(tap.subject("main")).toBe("chore: republish infinitary casks");
-    expect(tap.changedIn("main")).toEqual(["Casks/infinitary.rb", "Casks/infinitary@alpha.rb"]);
+    expect(tap.subject("main")).toBe("chore: republish heygm casks");
+    expect(tap.changedIn("main")).toEqual(["Casks/heygm.rb", "Casks/heygm@alpha.rb"]);
     expect(tap.show(TARGETS_FILE)).toBe(targetsFile);
     for (const channel of ["stable", "alpha"] as const) {
       expect(tap.show(`Casks/${CASK_TOKENS[channel]}.rb`)).toBe(
@@ -479,7 +468,7 @@ describe("republishing the casks on the tap", () => {
     }
     expect(calls.join("\n")).not.toMatch(/tap-token-value|--header|-H |--user|-u /);
     expect(readFileSync(tap.brewLog, "utf8")).toMatch(
-      /\/tap: style --except-cops=Cask\/InstallSteps Casks\/infinitary\.rb Casks\/infinitary@alpha\.rb\n$/,
+      /\/tap: style --except-cops=Cask\/InstallSteps Casks\/heygm\.rb Casks\/heygm@alpha\.rb\n$/,
     );
     expect(tap.git("-C", tap.bare, "log", "--format=%s", "--", "Casks/other-tool.rb")).toBe("seed");
 
@@ -500,27 +489,24 @@ describe("republishing the casks on the tap", () => {
       expect(tap.head()).toBe(before);
     };
     tap.serve(targets.alpha.downloadUrl, targets.alpha.version);
-    unchanged(
-      tap.run("republish", {}),
-      /could not fetch .*infinitary-v0\.1\.25.* without a credential/,
-    );
+    unchanged(tap.run("republish", {}), /could not fetch .*heygm-v0\.1\.25.* without a credential/);
     tap.serve(targets.stable.downloadUrl, "rebuilt");
     unchanged(
       tap.run("republish", {}),
       new RegExp(
-        `Infinitary-0\\.1\\.25-universal\\.zip is ${sha256Of("rebuilt")}, not its target's ${targets.stable.sha256}`,
+        `HeyGM-0\\.1\\.25-universal\\.zip is ${sha256Of("rebuilt")}, not its target's ${targets.stable.sha256}`,
       ),
     );
     tap.serve(targets.stable.downloadUrl, targets.stable.version, sha256Of("rebuilt"));
     unchanged(tap.run("republish", {}), /\.zip\.sha256 names [0-9a-f]{64}, not its target's/);
     tap.serve(targets.stable.downloadUrl, targets.stable.version);
-    const path = join(older, "Casks", "infinitary.rb");
+    const path = join(older, "Casks", "heygm.rb");
     writeFileSync(path, readFileSync(path, "utf8").replace('version "0.1.25"', 'version "0.1.24"'));
     tap.git("-C", older, "commit", "--quiet", "--all", "-m", "a hand edit");
     tap.git("-C", older, "push", "--quiet", "origin", "HEAD:main");
     unchanged(
       tap.run("republish", {}),
-      /the infinitary cask installs 0\.1\.24 from .*, not stable's target 0\.1\.25; republishing never changes what a cask installs/,
+      /the heygm cask installs 0\.1\.24 from .*, not stable's target 0\.1\.25; republishing never changes what a cask installs/,
     );
   });
 
@@ -536,7 +522,7 @@ describe("republishing the casks on the tap", () => {
       `git clone --quiet ${quoted(`file://${tap.bare}`)} ${quoted(other)}`,
       `node ${quoted(join(root, "scripts", "tap-publication.ts"))} advance --tap ${quoted(other)} --channel alpha --version ${alpha.VERSION} --asset ${alpha.ZIP_NAME} --sha256 ${alpha.SHA256} --source-commit ${COMMIT} > /dev/null`,
       `git -C ${quoted(other)} add --all`,
-      `git -C ${quoted(other)} commit --quiet -m "chore: publish infinitary ${alpha.VERSION} (alpha)"`,
+      `git -C ${quoted(other)} commit --quiet -m "chore: publish heygm ${alpha.VERSION} (alpha)"`,
       `git -C ${quoted(other)} push --quiet origin HEAD`,
     ].join(" && ");
     const before = tap.commits();
@@ -544,10 +530,10 @@ describe("republishing the casks on the tap", () => {
     expect(result.status, result.stderr).toBe(0);
     expect(result.stdout).toContain("the tap moved during attempt 1; reading it again");
     expect(tap.commits()).toBe(before + 2);
-    expect(tap.subject("main~1")).toBe("chore: publish infinitary 0.1.27-alpha.60 (alpha)");
-    expect(tap.subject("main")).toBe("chore: republish infinitary casks");
+    expect(tap.subject("main~1")).toBe("chore: publish heygm 0.1.27-alpha.60 (alpha)");
+    expect(tap.subject("main")).toBe("chore: republish heygm casks");
     // The publication already wrote a current alpha cask; only stable is left.
-    expect(tap.changedIn("main")).toEqual(["Casks/infinitary.rb"]);
+    expect(tap.changedIn("main")).toEqual(["Casks/heygm.rb"]);
     expect(tap.targets().targets.alpha?.version).toBe("0.1.27-alpha.60");
     expect(
       curlCalls(tap.curlLog).filter((call) => call.endsWith(` ${alpha.DOWNLOAD_URL}`)),
@@ -557,7 +543,7 @@ describe("republishing the casks on the tap", () => {
   it("rehearses the republished casks into a scratch folder and never writes the tap", () => {
     const { tap, targets } = olderTap();
     const head = tap.head();
-    const out = join(scratchDir("infinitary-tap-rehearsal-"), "out");
+    const out = join(scratchDir("heygm-tap-rehearsal-"), "out");
     const result = tap.run("republish-rehearsal", {}, { OUT: out });
     expect(result.status, result.stderr).toBe(0);
     expect(result.stdout).toContain("nothing committed or pushed");
@@ -572,7 +558,7 @@ describe("republishing the casks on the tap", () => {
       "republish-rehearsal",
       {},
       {
-        OUT: join(scratchDir("infinitary-tap-rehearsal-"), "out"),
+        OUT: join(scratchDir("heygm-tap-rehearsal-"), "out"),
       },
     );
     expect(refused.status).toBe(1);
@@ -582,10 +568,10 @@ describe("republishing the casks on the tap", () => {
 });
 
 describe("a release's published assets", () => {
-  const PRIVATE = "infinitary-labs/infinitary";
-  const PUBLIC = "infinitary-labs/homebrew-tap";
+  const PRIVATE = "tedsimonian/heygm";
+  const PUBLIC = "tedsimonian/homebrew-tap";
   const VERSION = "0.1.26-alpha.43";
-  const NAME = `Infinitary-${VERSION}-universal.zip`;
+  const NAME = `HeyGM-${VERSION}-universal.zip`;
 
   afterEach(() => vi.unstubAllEnvs());
 
@@ -609,13 +595,13 @@ describe("a release's published assets", () => {
         [NAME]: `${VERSION} first build`,
         [`${NAME}.sha256`]: `${sha}  ${NAME}\n`,
       });
-      const publicCopy = gh.run("match", PUBLIC, `infinitary-alpha-v${VERSION}`, zip, {
+      const publicCopy = gh.run("match", PUBLIC, `heygm-alpha-v${VERSION}`, zip, {
         TARGET: "main",
         PRERELEASE: "true",
         LATEST: "false",
       });
       expect(publicCopy.outputs.state).toBe("uploaded");
-      expect(gh.created(PUBLIC, `infinitary-alpha-v${VERSION}`)).toEqual(
+      expect(gh.created(PUBLIC, `heygm-alpha-v${VERSION}`)).toEqual(
         expect.arrayContaining(["--target", "main", "--prerelease", "--latest=false"]),
       );
       expect(gh.calls().flat()).not.toContain("--clobber");
@@ -631,42 +617,42 @@ describe("a release's published assets", () => {
       const gh = standInGh(COMMIT);
       // The tap as GitHub works it out while no release is marked: the newest
       // full release shows as latest, never a prerelease.
-      gh.seed(PUBLIC, "infinitary-v0.1.28", COMMIT, {});
+      gh.seed(PUBLIC, "heygm-v0.1.28", COMMIT, {});
       gh.seed(PUBLIC, "other-tool-v2.0.0", COMMIT, {});
-      gh.seed(PUBLIC, "infinitary-alpha-v0.1.29-alpha.35", COMMIT, {}, { prerelease: true });
+      gh.seed(PUBLIC, "heygm-alpha-v0.1.29-alpha.35", COMMIT, {}, { prerelease: true });
       expect(gh.latest(PUBLIC)).toBe("other-tool-v2.0.0");
 
       // What the tap showed with 0.1.25: --latest=false alone leaves the new
       // full release on the badge.
       const elsewhere = "kunchenguid/stand-in-tap";
       gh.seed(elsewhere, "other-tool-v2.0.0", COMMIT, {});
-      const notes = join(scratchDir("infinitary-release-notes-"), "notes.md");
+      const notes = join(scratchDir("heygm-release-notes-"), "notes.md");
       writeFileSync(notes, "notes\n");
       const unheld = ["--repo", elsewhere, "--target", "main", "--notes-file", notes];
-      expect(
-        gh.gh("release", "create", "infinitary-v0.1.29", ...unheld, "--latest=false").status,
-      ).toBe(0);
-      expect(gh.latest(elsewhere)).toBe("infinitary-v0.1.29");
+      expect(gh.gh("release", "create", "heygm-v0.1.29", ...unheld, "--latest=false").status).toBe(
+        0,
+      );
+      expect(gh.latest(elsewhere)).toBe("heygm-v0.1.29");
 
-      const stable = gh.run("match", PUBLIC, "infinitary-v0.1.29", gh.zip("0.1.29", "build"), {
+      const stable = gh.run("match", PUBLIC, "heygm-v0.1.29", gh.zip("0.1.29", "build"), {
         TARGET: "main",
         PRERELEASE: "false",
         LATEST: "false",
       });
       expect(stable.status, stable.stderr).toBe(0);
       expect(stable.outputs.state).toBe("uploaded");
-      expect(gh.created(PUBLIC, "infinitary-v0.1.29")).toContain("--latest=false");
-      expect(gh.created(PUBLIC, "infinitary-v0.1.29")).not.toContain("--prerelease");
+      expect(gh.created(PUBLIC, "heygm-v0.1.29")).toContain("--latest=false");
+      expect(gh.created(PUBLIC, "heygm-v0.1.29")).not.toContain("--prerelease");
       expect(gh.latest(PUBLIC)).toBe("other-tool-v2.0.0");
       const own = "kunchenguid/own-tap";
-      gh.seed(own, "infinitary-v0.1.28", COMMIT, {});
-      const next = gh.run("match", own, "infinitary-v0.1.29", gh.zip("0.1.29", "build"), {
+      gh.seed(own, "heygm-v0.1.28", COMMIT, {});
+      const next = gh.run("match", own, "heygm-v0.1.29", gh.zip("0.1.29", "build"), {
         TARGET: "main",
         PRERELEASE: "false",
         LATEST: "false",
       });
       expect(next.status, next.stderr).toBe(0);
-      expect(gh.latest(own)).toBe("infinitary-v0.1.28");
+      expect(gh.latest(own)).toBe("heygm-v0.1.28");
     },
   );
 
@@ -676,7 +662,7 @@ describe("a release's published assets", () => {
       vi.stubEnv("PRERELEASE", inheritedPrerelease);
       const gh = standInGh(COMMIT);
       gh.seed(PUBLIC, "other-tool-v2.0.0", COMMIT, {}, { marked: true });
-      const moved = gh.run("match", PUBLIC, "infinitary-v0.1.29", gh.zip("0.1.29", "build"), {
+      const moved = gh.run("match", PUBLIC, "heygm-v0.1.29", gh.zip("0.1.29", "build"), {
         TARGET: "main",
         PRERELEASE: "false",
         LATEST: "false",
@@ -687,14 +673,14 @@ describe("a release's published assets", () => {
 
       // With no full release to keep, GitHub shows the first one; the run says so.
       const fresh = "kunchenguid/fresh-tap";
-      gh.seed(fresh, "infinitary-alpha-v0.1.29-alpha.35", COMMIT, {}, { prerelease: true });
-      const first = gh.run("match", fresh, "infinitary-v0.1.29", gh.zip("0.1.29", "build"), {
+      gh.seed(fresh, "heygm-alpha-v0.1.29-alpha.35", COMMIT, {}, { prerelease: true });
+      const first = gh.run("match", fresh, "heygm-v0.1.29", gh.zip("0.1.29", "build"), {
         TARGET: "main",
         PRERELEASE: "false",
         LATEST: "false",
       });
       expect(first.status, first.stderr).toBe(0);
-      expect(gh.latest(fresh)).toBe("infinitary-v0.1.29");
+      expect(gh.latest(fresh)).toBe("heygm-v0.1.29");
     },
   );
 
@@ -716,19 +702,19 @@ describe("a release's published assets", () => {
     expect(gh.published(PRIVATE, `v${VERSION}`)?.[NAME]).toBe(publishedBytes);
     const adopted = retry.outputs.zip as string;
     expect(
-      gh.run("match", PUBLIC, `infinitary-alpha-v${VERSION}`, adopted, { PRERELEASE: "true" })
-        .outputs.state,
+      gh.run("match", PUBLIC, `heygm-alpha-v${VERSION}`, adopted, { PRERELEASE: "true" }).outputs
+        .state,
     ).toBe("uploaded");
     expect(
-      gh.run("match", PUBLIC, `infinitary-alpha-v${VERSION}`, adopted, { PRERELEASE: "true" })
-        .outputs.state,
+      gh.run("match", PUBLIC, `heygm-alpha-v${VERSION}`, adopted, { PRERELEASE: "true" }).outputs
+        .state,
     ).toBe("identical");
-    const refused = gh.run("match", PUBLIC, `infinitary-alpha-v${VERSION}`, rebuilt, {
+    const refused = gh.run("match", PUBLIC, `heygm-alpha-v${VERSION}`, rebuilt, {
       PRERELEASE: "true",
     });
     expect(refused.status).toBe(1);
     expect(refused.stderr).toContain("published bytes never change");
-    expect(gh.published(PUBLIC, `infinitary-alpha-v${VERSION}`)?.[NAME]).toBe(publishedBytes);
+    expect(gh.published(PUBLIC, `heygm-alpha-v${VERSION}`)?.[NAME]).toBe(publishedBytes);
     expect(gh.calls().flat()).not.toContain("--clobber");
   });
 
@@ -760,7 +746,7 @@ describe("a release's published assets", () => {
     });
 
     // GitHub made the release before its server error: that release is kept.
-    const made = gh.run("match", PUBLIC, `infinitary-alpha-v${VERSION}`, zip, {
+    const made = gh.run("match", PUBLIC, `heygm-alpha-v${VERSION}`, zip, {
       TARGET: "main",
       PRERELEASE: "true",
       LATEST: "false",
@@ -769,7 +755,7 @@ describe("a release's published assets", () => {
     expect(made.status, made.stderr).toBe(0);
     expect(made.outputs.state).toBe("uploaded");
     expect(creates()).toBe(3);
-    expect(gh.published(PUBLIC, `infinitary-alpha-v${VERSION}`)?.[NAME]).toBe(`${VERSION} build`);
+    expect(gh.published(PUBLIC, `heygm-alpha-v${VERSION}`)?.[NAME]).toBe(`${VERSION} build`);
 
     const record = "kunchenguid/stand-in-record";
     const twice = gh.run("adopt", record, `v${VERSION}`, zip, {
@@ -792,10 +778,10 @@ describe("a release's published assets", () => {
     );
     expect(gh.published(PRIVATE, `v${VERSION}`)).toEqual({});
 
-    gh.seed(PUBLIC, `infinitary-alpha-v${VERSION}`, COMMIT, {
+    gh.seed(PUBLIC, `heygm-alpha-v${VERSION}`, COMMIT, {
       [`${NAME}.sha256`]: `${"0".repeat(64)}  ${NAME}\n`,
     });
-    const sidecar = gh.run("match", PUBLIC, `infinitary-alpha-v${VERSION}`, zip, {
+    const sidecar = gh.run("match", PUBLIC, `heygm-alpha-v${VERSION}`, zip, {
       PRERELEASE: "true",
     });
     expect(sidecar.status).toBe(1);
@@ -805,7 +791,7 @@ describe("a release's published assets", () => {
 
 type WorkflowStep = { id?: string; run?: string; with?: Record<string, unknown> };
 const releaseWorkflow = () =>
-  loadYamlFile(".github/workflows/release.yml") as {
+  loadYamlFile(".github/upstream-workflows/release.yml") as {
     jobs: Record<string, { steps: WorkflowStep[] }>;
   };
 
@@ -873,7 +859,7 @@ function cloudflareUpload(): string {
 // INF-640: replacement feeds publish without Homebrew; exact artifacts precede one atomic commit.
 describe("the Homebrew-free feed publication", () => {
   function fixture(downloadBase?: string) {
-    const dir = scratchDir("infinitary-feed-publication-");
+    const dir = scratchDir("heygm-feed-publication-");
     mkdirSync(join(dir, "home"));
     const bare = join(dir, "downloads.git");
     const bin = join(dir, "bin");
@@ -922,21 +908,21 @@ describe("the Homebrew-free feed publication", () => {
       const temp = join(dir, `attempt-${++attempt}`);
       const folder = join(temp, "public-verify");
       mkdirSync(folder, { recursive: true });
-      const windowsName = `Infinitary-${version}-windows-x64-setup.exe`;
-      const windowsZipName = `Infinitary-${version}-windows-x64.zip`;
+      const windowsName = `HeyGM-${version}-windows-x64-setup.exe`;
+      const windowsZipName = `HeyGM-${version}-windows-x64.zip`;
       const installer = join(folder, windowsName);
       const windowsZip = join(folder, windowsZipName);
       if (windows) {
         writeFileSync(installer, bytes);
         writeFileSync(windowsZip, Buffer.concat([bytes, Buffer.from("zip")]));
       }
-      const zipName = `Infinitary-${version}-universal.zip`;
-      const dmgName = `Infinitary-${version}-mac-universal.dmg`;
+      const zipName = `HeyGM-${version}-universal.zip`;
+      const dmgName = `HeyGM-${version}-mac-universal.dmg`;
       const zip = join(folder, zipName);
       const dmg = join(folder, dmgName);
       writeFileSync(zip, bytes);
       writeFileSync(dmg, changedDmg ? Buffer.concat([bytes, Buffer.from("changed")]) : bytes);
-      const file = { asset: `infinitary-${version}-linux-amd64.deb`, sha256: sha256Of(bytes) };
+      const file = { asset: `heygm-${version}-linux-amd64.deb`, sha256: sha256Of(bytes) };
       writeFileSync(join(folder, file.asset), bytes);
       writeFileSync(join(folder, "assets.txt"), `${file.asset}\n`);
       mkdirSync(join(temp, "linux-release"));
@@ -1028,7 +1014,7 @@ describe("the Homebrew-free feed publication", () => {
     expect(f.git("--git-dir", f.bare, "rev-parse", "main")).toBe(f.before);
     expect(
       Object.keys(JSON.parse(readFileSync(join(f.dir, "storage.json"), "utf8"))),
-    ).not.toContain("Casks/infinitary.rb");
+    ).not.toContain("Casks/heygm.rb");
   });
 
   it("adopts an identical retry and refuses changed bytes or an older target without changing the remote", () => {
@@ -1058,8 +1044,8 @@ describe("the Homebrew-free feed publication", () => {
     const rehearsed = JSON.parse(
       readFileSync(join(rehearsal.work, "feeds", PUBLIC_RELEASE_NAMES.buildsFile), "utf8"),
     );
-    const name = "Infinitary-0.5.0-alpha.9-windows-x64-setup.exe";
-    const zipName = "Infinitary-0.5.0-alpha.9-windows-x64.zip";
+    const name = "HeyGM-0.5.0-alpha.9-windows-x64-setup.exe";
+    const zipName = "HeyGM-0.5.0-alpha.9-windows-x64.zip";
     const key = `releases/v0.5.0-alpha.9/${name}`;
     const zipKey = `releases/v0.5.0-alpha.9/${zipName}`;
     expect(rehearsed.channels.alpha.systems.windows.x64.exe.url).toBe(
@@ -1094,7 +1080,7 @@ describe("the Homebrew-free feed publication", () => {
     expect(alpha.status, alpha.stderr).toBe(0);
     const stable = f.publish("0.5.0", "live", false, true);
     expect(stable.status, stable.stderr).toBe(0);
-    const name = "Infinitary-0.5.0-windows-x64-setup.exe";
+    const name = "HeyGM-0.5.0-windows-x64-setup.exe";
     const key = `releases/v0.5.0/${name}`;
     const builds = f.read(PUBLIC_RELEASE_NAMES.buildsFile);
     expect(builds.channels.stable.systems.windows.x64.exe).toEqual({
@@ -1120,7 +1106,7 @@ describe("the Homebrew-free feed publication", () => {
     );
     const prefix = `${origin}releases/v0.5.0-alpha.9/`;
     expect(builds.channels.alpha.systems.windows.x64.exe.url).toBe(
-      `${prefix}Infinitary-0.5.0-alpha.9-windows-x64-setup.exe`,
+      `${prefix}HeyGM-0.5.0-alpha.9-windows-x64-setup.exe`,
     );
     expect(builds.channels.alpha.systems.macos.arm64.zip.url.startsWith(prefix)).toBe(true);
   });

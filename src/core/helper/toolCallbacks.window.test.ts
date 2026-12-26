@@ -15,7 +15,7 @@ const SINCE = Date.parse("2026-12-14T09:00:00.000Z");
 const UNTIL = Date.parse("2026-12-21T09:00:00.000Z");
 
 function computer(homeChanges: string[]) {
-  const tasks = new PlacedTasks(scratchDir("infinitary-window-callbacks-"));
+  const tasks = new PlacedTasks(scratchDir("heygm-window-callbacks-"));
   const folders = tasks.ensure(TASK);
   const asked: { channel: string; fields: Record<string, unknown> }[] = [];
   const asks: TaskAsks = {
@@ -83,16 +83,14 @@ describe("a review window's reads on a computer that runs work", () => {
     await expect(async () =>
       callbacks.onQueryTasks?.({ since: SINCE, until: UNTIL }, new AbortController().signal),
     ).rejects.toThrow(
-      "the computer where your first mate lives runs an older Infinitary that cannot read a review window. Update Infinitary there, or list tasks without since and until.",
+      "the computer where your first mate lives runs an older HeyGM that cannot read a review window. Update HeyGM there, or list tasks without since and until.",
     );
     await expect(async () =>
       callbacks.onReadConversation?.(
         { since: SINCE, until: UNTIL, limit: 5 },
         new AbortController().signal,
       ),
-    ).rejects.toThrow(
-      "Update Infinitary there, or ask the first mate with report --needs-firstmate",
-    );
+    ).rejects.toThrow("Update HeyGM there, or ask the first mate with report --needs-firstmate");
     expect(asked).toEqual([]);
     // A list without a window still goes to that home.
     await callbacks.onQueryTasks?.({ status: "live" }, new AbortController().signal);

@@ -20,7 +20,7 @@ import { endTurn, fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarn
 import { freshDatabase } from "../../../tests/helpers/database";
 import { idleLadderHarness, minutes, settle } from "../../../tests/helpers/idleLadderHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { INFINITARY_COMMAND } from "../integrations/commandWords";
+import { HEYGM_COMMAND } from "../integrations/commandWords";
 import { IntegrationSettingsStore, IntegrationsService } from "../integrations/index";
 import { FIRSTMATE_READER, OutsideReads } from "../integrations/outsideReads";
 import { INBOX_EVENT, INBOX_FENCE, INBOX_ID, Inbox } from "../integrations/providers/inbox";
@@ -58,12 +58,12 @@ describe("a hold a connected source's event ends (INF-5145 part 2)", () => {
   async function inboxHold() {
     const h = await stopped();
     const { supervisor, tasks } = h;
-    const root = scratchDir("infinitary-hold-inbox-");
+    const root = scratchDir("heygm-hold-inbox-");
     const paths = appPathsFor(join(root, "userData"));
     const inbox = new Inbox({
       dir: join(paths.integrationsDir, INBOX_ID),
       dataDir: root,
-      command: join(BIN_DIR, INFINITARY_COMMAND),
+      command: join(BIN_DIR, HEYGM_COMMAND),
       defaultDataDir: join(root, "elsewhere"),
       linkDir: join(root, "bin"),
     });

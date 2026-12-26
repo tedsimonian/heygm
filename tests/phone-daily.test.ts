@@ -124,7 +124,7 @@ describe("phone-daily.yml", () => {
       }
     >;
   };
-  const workflow = loadYamlFile(".github/workflows/phone-daily.yml") as Workflow;
+  const workflow = loadYamlFile(".github/upstream-workflows/phone-daily.yml") as Workflow;
 
   it("runs once a day in the 3 AM hour, Pacific time, on every part at the ordinary priority", () => {
     expect(workflow.on.schedule).toHaveLength(1);
@@ -148,10 +148,10 @@ describe("phone-daily.yml", () => {
   });
 
   it("is read by no other workflow, so a red run holds no merge or release", () => {
-    const readers = readdirSync(join(root, ".github/workflows"))
+    const readers = readdirSync(join(root, ".github/upstream-workflows"))
       .filter((file) => /\.ya?ml$/.test(file) && !file.startsWith("phone-daily"))
       .filter((file) =>
-        /phone-daily/.test(readFileSync(join(root, ".github/workflows", file), "utf8")),
+        /phone-daily/.test(readFileSync(join(root, ".github/upstream-workflows", file), "utf8")),
       );
     expect(readers).toEqual([]);
   });

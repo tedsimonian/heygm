@@ -37,7 +37,7 @@ describe("served state (R2 provenance)", () => {
     timeout: 60_000,
   }, async () => {
     const provider = await startMockProvider();
-    const root = scratchDir("infinitary-served-");
+    const root = scratchDir("heygm-served-");
     const home = join(root, "home");
     const sessionsDir = join(root, "sessions");
     mkdirSync(home, { recursive: true });
@@ -131,7 +131,7 @@ describe("served state (R2 provenance)", () => {
     timeout: 60_000,
   }, async () => {
     const provider = await startMockProvider();
-    const root = scratchDir("infinitary-served-picture-");
+    const root = scratchDir("heygm-served-picture-");
     const home = join(root, "home");
     const sessionsDir = join(root, "sessions");
     mkdirSync(home, { recursive: true });
@@ -185,7 +185,7 @@ describe("served state (R2 provenance)", () => {
     timeout: 60_000,
   }, async () => {
     const provider = await startMockProvider();
-    const root = scratchDir("infinitary-served-failed-");
+    const root = scratchDir("heygm-served-failed-");
     const home = join(root, "home");
     const sessionsDir = join(root, "sessions");
     mkdirSync(home, { recursive: true });

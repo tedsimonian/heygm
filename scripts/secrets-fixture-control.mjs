@@ -7,7 +7,7 @@ const [root, command, ...extra] = process.argv.slice(2);
 if (!root || !isAbsolute(root) || !FIXTURE_COMMANDS.includes(command) || extra.length)
   throw new Error("Name the owned fixture folder and one supported control.");
 const marker = join(root, "fixture.json");
-if (realpathSync(root) !== root || !lstatSync(marker).isFile() || lstatSync(marker).isSymbolicLink() || JSON.parse(readFileSync(marker, "utf8")).purpose !== "infinitary-native-secrets-fixture")
+if (realpathSync(root) !== root || !lstatSync(marker).isFile() || lstatSync(marker).isSymbolicLink() || JSON.parse(readFileSync(marker, "utf8")).purpose !== "heygm-native-secrets-fixture")
   throw new Error("Not an owned native fixture.");
 process.chdir(root);
 const socket = createConnection("control.sock");

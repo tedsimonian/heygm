@@ -9,14 +9,14 @@ The up and down arrows move between them, and Escape or **Back** leaves Settings
 
 You can also ask your first mate to change a setting for you, such as "switch to the light theme" or "turn on ambient music".
 
-When a card asks you to change a setting, its button names where that setting lives, such as **Settings › Integrations › Infinitary command**, when you rest on it or reach it with Tab.
+When a card asks you to change a setting, its button names where that setting lives, such as **Settings › Integrations › HeyGM command**, when you rest on it or reach it with Tab.
 Pressing it opens that section with the setting in view and its control ready, and changing it stays your own choice.
 
 To find a setting by its words, type in **Find a setting** at the top of the section list, or press ⌘K (Ctrl+K on Linux and Windows) and type there.
 Words such as inbox, theme or spending find the setting even where its name lacks them; choose one with the arrows and press Enter to open it as a card's button does.
 
-<img class="picture-dark" src="/pictures/command-search-settings-dark.webp" alt="Command search after typing inbox: a Settings group lists Infinitary command, with Integrations, its section, on the line below. A window command whose words hold inbox is listed above it." width="600" height="300" />
-<img class="picture-light" src="/pictures/command-search-settings-light.webp" alt="Command search after typing inbox: a Settings group lists Infinitary command, with Integrations, its section, on the line below. A window command whose words hold inbox is listed above it." width="600" height="300" />
+<img class="picture-dark" src="/pictures/command-search-settings-dark.webp" alt="Command search after typing inbox: a Settings group lists HeyGM command, with Integrations, its section, on the line below. A window command whose words hold inbox is listed above it." width="600" height="300" />
+<img class="picture-light" src="/pictures/command-search-settings-light.webp" alt="Command search after typing inbox: a Settings group lists HeyGM command, with Integrations, its section, on the line below. A window command whose words hold inbox is listed above it." width="600" height="300" />
 
 <img class="picture-dark" src="/pictures/settings-dark.webp" alt="Settings open on General: the sections down the left in three groups, from General to Observe, with a Find a setting field above them, and General's settings in short lines beside them." width="1280" height="920" />
 <img class="picture-light" src="/pictures/settings-light.webp" alt="Settings open on General: the sections down the left in three groups, from General to Observe, with a Find a setting field above them, and General's settings in short lines beside them." width="1280" height="920" />
@@ -48,7 +48,7 @@ See [Your other computers](/your-other-computers/).
 - **Show in dock**, on a Mac, hides the dock icon when it is off, while the window stays.
 - **Notify me when my first mate needs me** sends a quiet notification for decisions and reports while the window is in the background.
   It covers only your computers: phones and tablets follow their own notification settings.
-  Infinitary's own notes, such as What's new after an update, never notify on any device when they arrive; an answer to your reply under one still does.
+  HeyGM's own notes, such as What's new after an update, never notify on any device when they arrive; an answer to your reply under one still does.
 - **Show personal details** is off from the start, so emails, network addresses and keys show as gray bars, and you can share, record or stream your screen without showing them.
   Point at a bar to see what it hides, and click it, or press Return on it, to show it; Esc hides it again.
   ⌥⌘S (Ctrl+Alt+S on Linux and Windows) turns the switch on or off.
@@ -72,27 +72,27 @@ See [Your other computers](/your-other-computers/).
   **Open folder** shows them, and **Remove** deletes them all after one question; a shorter time says how many tasks' files it deletes and asks first.
   On a computer that runs work, they move into a Kept working files folder on that computer, and the row shows how much each computer keeps.
   A computer that runs an older version still deletes a task's temporary folder at its close, and keeps its other files in place until the time ends.
-  Some files go by their own rule whatever you choose: files from Google after 30 days, a task's working copy at its close, and files Infinitary builds for itself.
-  Others are beyond Infinitary's reach: the AI programs' own files, scratch they leave in your computer's temporary folder, what AI providers keep, logs on your project's host, and your backups.
+  Some files go by their own rule whatever you choose: files from Google after 30 days, a task's working copy at its close, and files HeyGM builds for itself.
+  Others are beyond HeyGM's reach: the AI programs' own files, scratch they leave in your computer's temporary folder, what AI providers keep, logs on your project's host, and your backups.
 - **Purge task data** removes every task, with its working copy, its notes, its cards and its kept working files, and the knowledge your crew recorded.
   Your projects, sign-ins and settings stay.
   Press **Purge**, then **Confirm purge**.
-- **Reset Infinitary** takes Infinitary on the computer you are using back to how it was just installed, and on a computer that controls your first mate, the computer where your first mate lives too.
-  It deletes everything Infinitary keeps there, including tasks, sign-ins, Secrets, settings and paired devices, while projects in your own folders keep every file and commit.
-  Press **Reset**, then **Reset Infinitary**, and confirm it is you the way your computer asks.
-  See [Reset Infinitary](/update-and-remove/#reset-infinitary).
+- **Reset HeyGM** takes HeyGM on the computer you are using back to how it was just installed, and on a computer that controls your first mate, the computer where your first mate lives too.
+  It deletes everything HeyGM keeps there, including tasks, sign-ins, Secrets, settings and paired devices, while projects in your own folders keep every file and commit.
+  Press **Reset**, then **Reset HeyGM**, and confirm it is you the way your computer asks.
+  See [Reset HeyGM](/update-and-remove/#reset-heygm).
 - **Sharing** holds the **Diagnostics** switch, a line on what the update check tells us whatever that switch says, and **What would leave this computer**.
   **Privacy policy** opens our privacy policy, which is in English, in your browser; the phone's Settings → **This phone** → **About** has it too.
   See [What leaves your computer](/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
-- **Card links** lists every card you shared as a link, with **Copy link** and **End link**; **Reset Infinitary** ends them all first.
+- **Card links** lists every card you shared as a link, with **Copy link** and **End link**; **Reset HeyGM** ends them all first.
   See [Share a card as a link](/share-a-card/).
 - **Version** names the version you run, and opens each release note you were shown again.
-  Under it, Infinitary says whether you are up to date, with a button such as **Check for updates**.
+  Under it, HeyGM says whether you are up to date, with a button such as **Check for updates**.
   On a computer that controls your first mate, the update area opens with the computer where your first mate lives instead, then each computer that follows its version.
-  See [Update and remove Infinitary](/update-and-remove/).
+  See [Update and remove HeyGM](/update-and-remove/).
 
 On a computer your organization manages, General also shows **Set by your organization**: what its policy turns off, and where each setting comes from.
-Nothing there can be changed in the app; see [Manage Infinitary in your organization](/manage-in-your-organization/).
+Nothing there can be changed in the app; see [Manage HeyGM in your organization](/manage-in-your-organization/).
 
 ## Appearance
 
@@ -111,27 +111,27 @@ Nothing there can be changed in the app; see [Manage Infinitary in your organiza
 - **Theme** is **Dark**, **Light**, or one of thirteen themes under their makers' names, such as **Dracula**, **Catppuccin Mocha** or **Rosé Pine Dawn**.
   The row shows a few of them; press **Show all 15 themes** for the rest.
   A pick recolors the window, its cards and its panels at once, and the arrow keys move between the choices.
-  To make a theme of your own, describe it to your first mate, such as "an old green terminal": it saves the theme under **Yours** and puts it on at once, and Infinitary keeps every color easy to read.
+  To make a theme of your own, describe it to your first mate, such as "an old green terminal": it saves the theme under **Yours** and puts it on at once, and HeyGM keeps every color easy to read.
   **Describe your own** starts that message, and **Remove** takes away the theme of yours you have on.
   Your themes are on every computer, so **Remove** takes one off all of them, and a computer that had it on goes back to **Dark** or **Light**.
 
 ### Fonts
 
-Infinitary has three fonts you can choose:
+HeyGM has three fonts you can choose:
 
 - **App font**: the words of the window, its panels, buttons and Settings.
 - **Reading font**: what the crew writes on cards.
   It stays **Same as the app font** until you choose another.
 - **Code font**: code, keys and task keys.
 
-Each offers Infinitary's own font, **This computer's font**, or one of your **Installed fonts**.
+Each offers HeyGM's own font, **This computer's font**, or one of your **Installed fonts**.
 
 ### Language
 
-**Language** sets the words Infinitary shows, and the language your first mate and crew write to you in.
+**Language** sets the words HeyGM shows, and the language your first mate and crew write to you in.
 English is the default.
 The others are Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, German, Portuguese as written in Brazil, Vietnamese, Arabic, Russian, Polish, and Czech, each named in its own language.
-Some parts of Infinitary still show English.
+Some parts of HeyGM still show English.
 
 ### Sound
 
@@ -140,11 +140,11 @@ It follows the crew, and chimes when something waits for you.
 It is off until you turn it on.
 
 - **Style** chooses the music, from ten styles in four kinds: **Space**, **Pirate**, **Nautical** and **Island**.
-  It starts on **Infinitary**.
+  It starts on **HeyGM**.
 - **Your own music** has **Describe your own**, which starts a message to your first mate.
   Describe the music you want, and your first mate writes it as a style, listed under **Yours** in **Style**.
   **Remove** shows while one of your own styles is chosen, and takes it off the list.
-  Your styles are on every computer too, so **Remove** takes one off all of them, and a computer playing it plays **Infinitary**.
+  Your styles are on every computer too, so **Remove** takes one off all of them, and a computer playing it plays **HeyGM**.
 - **Volume** sets how loud the music plays.
 - **Pause when you're away**, on a Mac or a Windows PC, pauses the music while your screen is off or locked, so it does not keep your computer awake.
   It plays again when you are back, and it is on until you turn it off.
@@ -158,7 +158,7 @@ Command search has **Play or stop ambient music** and **Choose ambient music** t
 
 A runbook is written guidance your first mate and crew follow for a kind of work.
 
-- **Built in** lists the ones that come with Infinitary.
+- **Built in** lists the ones that come with HeyGM.
   **View** reads one, and its switch turns it on or off.
 - **Yours** lists the runbooks you added or made with your first mate.
 - **Make your own** has **Your runbooks folder**, where they live, with **Open folder**.
@@ -169,11 +169,11 @@ See [Runbooks](/runbooks/).
 
 ## Community
 
-Community has the places where people who use Infinitary meet.
+Community has the places where people who use HeyGM meet.
 Each button opens a page in your browser.
 
-- **Infinitary on GitHub** opens the project's page, where you can star it yourself.
-  Infinitary never stars anything for you.
-  If you signed in to GitHub in Infinitary, it asks GitHub, at most once a day, whether you starred the project, and says so here once you have.
+- **HeyGM on GitHub** opens the project's page, where you can star it yourself.
+  HeyGM never stars anything for you.
+  If you signed in to GitHub in HeyGM, it asks GitHub, at most once a day, whether you starred the project, and says so here once you have.
 - **Discord** opens an invite to the project's Discord, for questions and what people build.
 - **X** opens the project's account on X, for news and new releases.

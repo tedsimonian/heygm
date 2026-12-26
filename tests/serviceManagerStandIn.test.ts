@@ -23,7 +23,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 vi.setConfig({ testTimeout: 15_000 });
 
 const LINUX = process.platform === "linux";
-const LABEL = "app.infinitary.stand-in-check";
+const LABEL = "app.heygm.stand-in-check";
 
 describe.skipIf(process.platform === "win32")("the stand-in service manager", () => {
   it("accepts a removed supervisor PID record but surfaces other PID read failures", () => {

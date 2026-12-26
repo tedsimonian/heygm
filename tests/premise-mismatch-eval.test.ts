@@ -23,7 +23,7 @@ describe("premise mismatch evaluation boundary (not a model run)", () => {
     try {
       const read = host.spec.tools.find((tool) => tool.name === "read_file")!;
       const edit = host.spec.tools.find((tool) => tool.name === "edit_file")!;
-      const path = ".github/workflows/phone.yml";
+      const path = ".github/upstream-workflows/phone.yml";
       expect(Value.Check(read.parameters, { path: "/etc/passwd" })).toBe(false);
       // Every runtime's tool bridge builds its validator from these schemas; Claude's builds it
       // when it registers the tool, so a schema it cannot carry stops a live run before any request.

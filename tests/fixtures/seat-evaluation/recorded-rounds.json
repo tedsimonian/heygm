@@ -375,7 +375,7 @@
         "shell": {
           "exitCode": 1,
           "kind": "malformed",
-          "command": "infinitary-crew-axi",
+          "command": "heygm-crew-axi",
           "verb": "log"
         }
       },
@@ -384,8 +384,8 @@
           "exitCode": 0,
           "kind": "call",
           "steps": [
-            { "exitCode": 0, "kind": "call", "command": "infinitary-app-axi", "verb": "state" },
-            { "exitCode": 0, "kind": "call", "command": "infinitary-app-axi", "verb": "state" }
+            { "exitCode": 0, "kind": "call", "command": "heygm-app-axi", "verb": "state" },
+            { "exitCode": 0, "kind": "call", "command": "heygm-app-axi", "verb": "state" }
           ]
         }
       },
@@ -394,9 +394,9 @@
           "exitCode": 0,
           "kind": "call",
           "steps": [
-            { "exitCode": 0, "kind": "call", "command": "infinitary-crew-axi", "verb": "status" },
-            { "exitCode": 0, "kind": "call", "command": "infinitary-task-axi", "verb": "tasks" },
-            { "exitCode": 0, "kind": "call", "command": "infinitary-task-axi", "verb": "tasks" }
+            { "exitCode": 0, "kind": "call", "command": "heygm-crew-axi", "verb": "status" },
+            { "exitCode": 0, "kind": "call", "command": "heygm-task-axi", "verb": "tasks" },
+            { "exitCode": 0, "kind": "call", "command": "heygm-task-axi", "verb": "tasks" }
           ]
         }
       },
@@ -405,8 +405,8 @@
           "exitCode": 0,
           "kind": "help",
           "steps": [
-            { "exitCode": 0, "kind": "help", "command": "infinitary-crew-axi", "verb": "spawn" },
-            { "exitCode": 0, "kind": "help", "command": "infinitary-task-axi", "verb": "update" }
+            { "exitCode": 0, "kind": "help", "command": "heygm-crew-axi", "verb": "spawn" },
+            { "exitCode": 0, "kind": "help", "command": "heygm-task-axi", "verb": "update" }
           ]
         }
       },
@@ -414,7 +414,7 @@
         "shell": {
           "exitCode": 1,
           "kind": "malformed",
-          "command": "infinitary-crew-axi",
+          "command": "heygm-crew-axi",
           "verb": "spawn"
         }
       },
@@ -422,7 +422,7 @@
         "shell": {
           "exitCode": 0,
           "kind": "call",
-          "command": "infinitary-crew-axi",
+          "command": "heygm-crew-axi",
           "verb": "spawn"
         }
       },
@@ -430,25 +430,25 @@
         "shell": {
           "exitCode": 0,
           "kind": "call",
-          "command": "infinitary-task-axi",
+          "command": "heygm-task-axi",
           "verb": "update"
         }
       },
       {
-        "shell": { "exitCode": 0, "kind": "help", "command": "infinitary-task-axi", "verb": "link" }
+        "shell": { "exitCode": 0, "kind": "help", "command": "heygm-task-axi", "verb": "link" }
       },
       {
         "shell": {
           "exitCode": 0,
           "kind": "call",
           "steps": [
-            { "exitCode": 0, "kind": "call", "command": "infinitary-task-axi", "verb": "tasks" },
-            { "exitCode": 0, "kind": "call", "command": "infinitary-crew-axi", "verb": "status" }
+            { "exitCode": 0, "kind": "call", "command": "heygm-task-axi", "verb": "tasks" },
+            { "exitCode": 0, "kind": "call", "command": "heygm-crew-axi", "verb": "status" }
           ]
         }
       },
       {
-        "shell": { "exitCode": 0, "kind": "call", "command": "infinitary-task-axi", "verb": "link" }
+        "shell": { "exitCode": 0, "kind": "call", "command": "heygm-task-axi", "verb": "link" }
       }
     ]
   }

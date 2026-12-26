@@ -879,7 +879,7 @@ describe("a conversation held on a computer that runs work", () => {
       },
     });
     const { options } = at.host() as unknown as { options: SessionHostOptions };
-    options.secretRunsDir = scratchDir("infinitary-placed-secret-runs-");
+    options.secretRunsDir = scratchDir("heygm-placed-secret-runs-");
     at.home.route("inf:work:secret-use", async (request) => ({
       receipt: {
         request: "use-1",
@@ -1467,7 +1467,7 @@ describe("a conversation held on a computer that runs work", () => {
     );
     expect(ends.map((record) => record.event)).toMatchObject([{ isError: true }, {}]);
     expect(JSON.stringify(api.requests.at(-1)?.body?.messages)).toContain(
-      "runs an older Infinitary that cannot change the words around a story; nothing was sent",
+      "runs an older HeyGM that cannot change the words around a story; nothing was sent",
     );
   });
 

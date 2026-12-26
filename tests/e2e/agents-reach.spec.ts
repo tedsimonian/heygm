@@ -96,7 +96,7 @@ import { pressKey } from "./windowKeys";
  *   counts each override per hold, and every refusal any agent was served
  *   names its hold: a soft hold's way out, or a fixed limit as fixed.
  * - Data: a disposable development home with two projects (meterlab, and
- *   infinitary for the audit), the GitHub stand-in serving each task's
+ *   heygm for the audit), the GitHub stand-in serving each task's
  *   change and its checks, and the mock models, scripted by `reviewedTier`
  *   and `agentsReach`; the captain's words are typed into the composer.
  * - Completion signal: the forge's own records (merges, reruns), the task
@@ -171,13 +171,13 @@ async function send(text: string): Promise<void> {
 
 async function boardRow(match: (task: TaskView) => boolean): Promise<TaskView> {
   const find = async () =>
-    (await launched.page.evaluate(() => window.infinitary.tasks.board())).tasks.find(match) ?? null;
+    (await launched.page.evaluate(() => window.heygm.tasks.board())).tasks.find(match) ?? null;
   await expect.poll(find, { timeout: 30_000 }).not.toBeNull();
   return (await find()) as TaskView;
 }
 
 const detail = (id: string) =>
-  launched.page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+  launched.page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
 
 /** A task's delivery as the core saved it: the override is a saved fact the view does not carry. */
 const stored = (id: string) =>
@@ -185,7 +185,7 @@ const stored = (id: string) =>
 
 async function findCard(field: "id" | "title", value: string) {
   const find = async () =>
-    (await launched.page.evaluate(() => window.infinitary.cards.list())).find(
+    (await launched.page.evaluate(() => window.heygm.cards.list())).find(
       (card) => card[field] === value,
     ) ?? null;
   await expect.poll(find, { timeout: 30_000 }).not.toBeNull();
@@ -217,9 +217,9 @@ function servedTexts(): string[] {
 }
 
 test.beforeAll(async () => {
-  userDataDir = scratchDir("infinitary-agents-reach-");
+  userDataDir = scratchDir("heygm-agents-reach-");
   repoDir = seedRepo(userDataDir).repoDir;
-  // The audit's project: the Infinitary project the weekly rule names.
+  // The audit's project: HeyGM contributors the weekly rule names.
   const auditDir = join(userDataDir, REACH_AUDIT_PROJECT);
   execFileSync("git", ["init", "--initial-branch=main", auditDir], { stdio: "pipe" });
   git(auditDir, "config", "user.name", "Test");
@@ -243,11 +243,11 @@ test.beforeAll(async () => {
   });
   // A project an automation rule may name is one the board lists.
   seedProject(db, {
-    id: "repo-infinitary",
+    id: "repo-heygm",
     path: auditDir,
     name: REACH_AUDIT_PROJECT,
     setupKind: "clone",
-    origin: "https://github.com/o/infinitary.git",
+    origin: "https://github.com/o/heygm.git",
     runsOn: null,
     delivery: "direct-pr",
     key: "INF",
@@ -501,17 +501,17 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
     await expect(reportLine(page, task.key)).toBeVisible({ timeout: 30000 });
     expect(await overrideRows(task.id)).toEqual([]);
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).filter(
+      (await page.evaluate(() => window.heygm.cards.list())).filter(
         (card) => card.taskId === task.id,
       ),
     ).toEqual([]);
   });
 
   await test.step("4. the weekly audit rule, set to run once now, starts its one task", async () => {
-    const project = (await page.evaluate(() => window.infinitary.tasks.board())).projects.find(
+    const project = (await page.evaluate(() => window.heygm.tasks.board())).projects.find(
       (entry) => entry.repo?.name === REACH_AUDIT_PROJECT,
     );
-    if (!project) throw new Error("the board lists the Infinitary project");
+    if (!project) throw new Error("the board lists HeyGM contributors");
     // Saved as a draft first, so it waits in Settings for its picture; only
     // turning it on afterwards lets it run, so the order decides, not a clock.
     const rule = {
@@ -519,7 +519,7 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
       prompt: REACH_AUDIT_RULE.prompt,
       projectId: project.id,
     };
-    const saved = await page.evaluate((draft) => window.infinitary.automation.save(draft), {
+    const saved = await page.evaluate((draft) => window.heygm.automation.save(draft), {
       ...rule,
       spec: { kind: "once" as const, at: Date.now() + 60 * 60_000 },
     });
@@ -530,7 +530,7 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
     await expect(row).toContainText(AUTOMATION_STATE_WORDS.draft);
     await page.screenshot({ path: out("4-automation-rule.png") });
     await page.keyboard.press("Escape");
-    const on = await page.evaluate((turnOn) => window.infinitary.automation.save(turnOn), {
+    const on = await page.evaluate((turnOn) => window.heygm.automation.save(turnOn), {
       ...rule,
       id: saved.id,
       spec: { kind: "once" as const, at: Date.now() + 2_000 },
@@ -545,12 +545,10 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
     // list, so nothing is left to fire; it started one audit.
     await expect
       .poll(async () =>
-        (await page.evaluate(() => window.infinitary.automation.list())).rules.map(
-          (rule) => rule.id,
-        ),
+        (await page.evaluate(() => window.heygm.automation.list())).rules.map((rule) => rule.id),
       )
       .not.toContain(saved.id);
-    const audits = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.filter(
+    const audits = (await page.evaluate(() => window.heygm.tasks.board())).tasks.filter(
       (entry) => entry.title === REACH_AUDIT_RULE.name,
     );
     expect(audits).toHaveLength(1);
@@ -576,7 +574,7 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
     // A refusal that names its hold ends with that hold's own sentence.
     const unnamed = refusals.filter((text) => withoutHoldWords(text) === text);
     await launched.close();
-    const corpus = scratchDir("infinitary-agents-reach-corpus-");
+    const corpus = scratchDir("heygm-agents-reach-corpus-");
     execFileSync(
       process.execPath,
       ["scripts/export-corpus.ts", "--user-data", userDataDir, "--out", corpus],

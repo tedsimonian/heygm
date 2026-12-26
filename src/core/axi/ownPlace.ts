@@ -9,7 +9,7 @@ import {
 /**
  * The commands the working copy around `cwd` lists as taking their own place
  * in this computer's load line (docs/heavy-runs.md, "A listed command"), read
- * from its own `.infinitary/settings.json` as checked out, since the listed
+ * from its own `.heygm/settings.json` as checked out, since the listed
  * commands are that checkout's own scripts. The working copy's top is the
  * nearest folder holding `.git`, a folder in a clone and a file in a git
  * worktree. No file, a faulty one, or no working copy lists none.

@@ -17,7 +17,7 @@ They should finish it feeling the review did the reading for them.
 5. **Findings.** Ranked by payoff, at most four in the open; more go in a folded "Smaller findings". Each finding is one panel:
    - a number and a plain headline of at most ten words;
    - one sentence on what you saw, with its deciding number, and a small figure only when the number has a shape worth seeing;
-   - one sentence on the change, naming the piece of Infinitary it uses: a standing direction, the project's instructions, an automation, a runbook to turn on or copy, a custom panel, a setting, or a Feedback draft for a friction in Infinitary itself;
+   - one sentence on the change, naming the piece of HeyGM it uses: a standing direction, the project's instructions, an automation, a runbook to turn on or copy, a custom panel, a setting, or a Feedback draft for a friction in HeyGM itself;
    - when it proposes work, three short facts in a row: what it pays back, in real tasks done or queued; what it removes; what it costs;
    - one sentence on what the person would notice, with any loss beside the gain;
    - its pick, a radio group in the open with the step you would take marked recommended;

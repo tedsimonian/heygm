@@ -1,14 +1,14 @@
 ---
 title: Solução de problemas
-description: Problemas comuns no Infinitary, as palavras que o app mostra para cada um e o que fazer.
+description: Problemas comuns no HeyGM, as palavras que o app mostra para cada um e o que fazer.
 ---
 
-Cada problema abaixo começa com as palavras que o Infinitary mostra para você.
+Cada problema abaixo começa com as palavras que o HeyGM mostra para você.
 
-## O Infinitary não responde {#infinitary-is-not-answering}
+## O HeyGM não responde {#heygm-is-not-answering}
 
 Aguarde enquanto as etapas avançam. Após 30 segundos na mesma etapa ou 3 minutos no total, tente reiniciar. Se não funcionar, tente iniciar aqui.
-Se a janela indicar que a conexão local foi recusada após a inicialização, confira se o software de segurança permite conexões locais do Infinitary.
+Se a janela indicar que a conexão local foi recusada após a inicialização, confira se o software de segurança permite conexões locais do HeyGM.
 
 Copiar detalhes inclui até 50 linhas de run.log. Relatar este problema abre um rascunho para revisar e enviar com uma conta do GitHub.
 Confira se há dados privados no registro copiado antes de compartilhar. O rascunho público no GitHub não inclui o registro.
@@ -75,21 +75,21 @@ Em uma tarefa que mescla por conta própria, ou quando uma das suas diretrizes p
 ## Outro computador está fora de alcance {#another-computer-is-out-of-reach}
 
 Uma janela em outro computador diz “Alterações desativadas até” o outro computador “voltar. Ele pode estar em repouso, ou em outra rede.”
-Ou: “O Infinitary está fechado em” aquele computador.
+Ou: “O HeyGM está fechado em” aquele computador.
 
-1. Acorde o computador onde seu imediato mora e abra o Infinitary nele.
+1. Acorde o computador onde seu imediato mora e abra o HeyGM nele.
 2. Coloque os dois computadores na mesma rede, ou na mesma rede privada.
 3. Em Ajustes → **Dispositivos**, pressione **Tentar de novo** na linha dele.
 
 Se um computador que você adicionou pelo endereço tiver um endereço novo, abra o menu dele, os três pontos na linha dele, e escolha **Mudar endereço**.
-No Mac, o macOS pode impedir o Infinitary de usar a rede local até que alguém naquele Mac permita.
+No Mac, o macOS pode impedir o HeyGM de usar a rede local até que alguém naquele Mac permita.
 A linha dele então oferece **Adicionar pelo endereço** no lugar.
 Veja [Seus outros computadores](/pt-br/your-other-computers/).
 
 ## Um computador aparece duas vezes {#a-computer-is-listed-twice}
 
 Ajustes → **Dispositivos** mostra o mesmo nome duas vezes: uma linha ao alcance e outra fora de alcance, ainda com tarefas.
-Isso acontece quando um computador que roda trabalho entra de novo depois que o trabalho salvo dele foi excluído, ou depois que o Infinitary foi instalado do zero lá.
+Isso acontece quando um computador que roda trabalho entra de novo depois que o trabalho salvo dele foi excluído, ou depois que o HeyGM foi instalado do zero lá.
 A linha ao alcance diz “Uma entrada anterior com este nome e usuário está fora de alcance”.
 
 1. Na linha ao alcance, pressione **Continuar as tarefas dele aqui**.
@@ -104,48 +104,48 @@ Veja [O que exclui seu trabalho salvo](/pt-br/update-and-remove/#what-deletes-yo
 ## A janela para de responder {#the-window-stops-answering}
 
 Espere um momento primeiro.
-Se ela continuar travada, encerre o Infinitary e abra-o de novo.
+Se ela continuar travada, encerre o HeyGM e abra-o de novo.
 As mensagens que seu imediato ou um tripulante não tinham terminado são retomadas quando ele abre.
 
-## O Infinitary não conseguiu iniciar {#infinitary-could-not-start}
+## O HeyGM não conseguiu iniciar {#heygm-could-not-start}
 
-Depois de duas inicializações que pararam antes de o Infinitary terminar de iniciar, ele mostra uma tela com o título “O Infinitary não conseguiu iniciar”.
+Depois de duas inicializações que pararam antes de o HeyGM terminar de iniciar, ele mostra uma tela com o título “O HeyGM não conseguiu iniciar”.
 A tela diz “Ele parou duas vezes antes de terminar de iniciar. Seu trabalho salvo não foi alterado.”
 
-- **Tentar de novo** inicia o Infinitary mais uma vez.
-- **Redefinir o Infinitary** recomeça como se ele tivesse acabado de ser instalado.
+- **Tentar de novo** inicia o HeyGM mais uma vez.
+- **Redefinir o HeyGM** recomeça como se ele tivesse acabado de ser instalado.
   Ele pergunta primeiro, com **Manter tudo** para voltar, e depois seu computador confirma que é você.
-  Ele apaga tudo o que o Infinitary guarda no computador que você está usando, enquanto os projetos nas suas próprias pastas mantêm todos os arquivos e commits.
-- **Sair** fecha a tela, que aparece de novo na próxima vez que o Infinitary iniciar.
+  Ele apaga tudo o que o HeyGM guarda no computador que você está usando, enquanto os projetos nas suas próprias pastas mantêm todos os arquivos e commits.
+- **Sair** fecha a tela, que aparece de novo na próxima vez que o HeyGM iniciar.
 
-As telas que o Infinitary mostra quando não consegue abrir seu trabalho salvo também oferecem **Redefinir o Infinitary**.
-Veja [Redefinir o Infinitary](/pt-br/update-and-remove/#reset-infinitary) para saber o que uma redefinição apaga.
+As telas que o HeyGM mostra quando não consegue abrir seu trabalho salvo também oferecem **Redefinir o HeyGM**.
+Veja [Redefinir o HeyGM](/pt-br/update-and-remove/#reset-heygm) para saber o que uma redefinição apaga.
 
 ### Redefinir por um terminal {#reset-from-a-terminal}
 
-Quando nenhuma janela abre, encerre o Infinitary e execute isto em um terminal:
+Quando nenhuma janela abre, encerre o HeyGM e execute isto em um terminal:
 
 ```sh
-infinitary reset
+heygm reset
 ```
 
-Em um Mac, digite `/Applications/Infinitary.app/Contents/MacOS/Infinitary` no lugar de `infinitary`, e para um AppImage, digite o caminho do arquivo.
-Seu computador confirma que é você, e o comando responde “O Infinitary foi redefinido. Na próxima vez, ele abre na tela de boas-vindas.”
-Enquanto o Infinitary está aberto nesse computador, ou quando você não confirma, o comando diz que nada foi redefinido.
+Em um Mac, digite `/Applications/HeyGM.app/Contents/MacOS/HeyGM` no lugar de `heygm`, e para um AppImage, digite o caminho do arquivo.
+Seu computador confirma que é você, e o comando responde “O HeyGM foi redefinido. Na próxima vez, ele abre na tela de boas-vindas.”
+Enquanto o HeyGM está aberto nesse computador, ou quando você não confirma, o comando diz que nada foi redefinido.
 
 ## O macOS pergunta sobre dados de outros apps {#macos-asks-about-other-apps-data}
 
-O macOS pode perguntar “O Infinitary gostaria de acessar dados de outros apps.”
+O macOS pode perguntar “O HeyGM gostaria de acessar dados de outros apps.”
 Isso acontece quando a busca de um tripulante alcança arquivos que outro app guarda.
-O trabalho do Infinitary raramente precisa deles, então **Não Permitir** costuma ser suficiente.
+O trabalho do HeyGM raramente precisa deles, então **Não Permitir** costuma ser suficiente.
 O registro da tarefa diz que ela está “Aguardando o macOS” até você responder, e então a busca continua.
 
 ## O Claude Code não está instalado {#claude-code-is-missing}
 
 Para usar uma assinatura do Claude, instale primeiro o Claude Code nesse computador.
-Sem ele, o Infinitary diz “O Claude Code não está instalado neste computador. Instale-o para usar o Claude aqui.”
+Sem ele, o HeyGM diz “O Claude Code não está instalado neste computador. Instale-o para usar o Claude aqui.”
 Se o seu for antigo demais, ele diz a versão necessária e pede para rodar `claude update`.
-Em outro computador, o Claude Code faz login lá por conta própria: faça login nele lá uma vez, e o Infinitary usa esse login.
+Em outro computador, o Claude Code faz login lá por conta própria: faça login nele lá uma vez, e o HeyGM usa esse login.
 
 ## Ainda com problemas {#still-stuck}
 

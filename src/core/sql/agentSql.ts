@@ -34,7 +34,7 @@ export function newAgentSqlService(
     form: "agents",
     timeMs: SQL_AGENT_LIMITS.timeMs,
     idleMs: SQL_AGENT_LIMITS.idleMs,
-    log: (message) => console.warn(`[infinitary] agent sql: ${message}`),
+    log: (message) => console.warn(`[heygm] agent sql: ${message}`),
   });
 }
 

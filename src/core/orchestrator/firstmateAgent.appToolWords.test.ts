@@ -38,7 +38,7 @@ describe("the first mate's words", () => {
     const woke = session.prompts.join("\n");
     expect(woke).toContain("The first failed check on PR #23");
     expect(woke).toContain("check_change");
-    expect(woke).not.toContain("infinitary-change-axi");
+    expect(woke).not.toContain("heygm-change-axi");
   });
 });
 
@@ -88,9 +88,7 @@ describe("a first mate whose runtime's switch is on", () => {
       const before = words(await served(backend));
       for (const version of VERSIONS)
         for (const setting of SETTINGS) {
-          const env: Record<string, string> = setting
-            ? { INFINITARY_APP_TOOL_COMMANDS: setting }
-            : {};
+          const env: Record<string, string> = setting ? { HEYGM_APP_TOOL_COMMANDS: setting } : {};
           const now = words(await served(backend, { version, env }));
           const at = `${backend} ${version} ${setting}`;
           if (setting !== "none") {
@@ -98,7 +96,7 @@ describe("a first mate whose runtime's switch is on", () => {
               now.tools.map((tool) => tool.name),
               at,
             ).toEqual(["app_command", "read_more"]);
-            expect(now.base, at).toContain("infinitary-card-axi emit");
+            expect(now.base, at).toContain("heygm-card-axi emit");
           } else expect(now, at).toEqual(before);
         }
     }
@@ -137,12 +135,12 @@ describe("a first mate whose runtime's switch is on", () => {
       }
     };
     const refused = {
-      "infinitary-crew-axi steer --task-id INF-9 --message 'go on'": "infinitary-crew-axi status",
-      "infinitary-task-axi update --task INF-9 --title 'New name'": "infinitary-task-axi tasks",
-      "infinitary-card-axi emit --title 'Done' --body '<p>Done.</p>' --task-id INF-9":
-        "infinitary-task-axi tasks",
-      "infinitary-crew-axi spawn --title 'A page' --goal 'Add it' --user-words 'what is open?' --shape '{\"runs_on_ask\":\"nowhere\"}'":
-        "infinitary-app-axi state",
+      "heygm-crew-axi steer --task-id INF-9 --message 'go on'": "heygm-crew-axi status",
+      "heygm-task-axi update --task INF-9 --title 'New name'": "heygm-task-axi tasks",
+      "heygm-card-axi emit --title 'Done' --body '<p>Done.</p>' --task-id INF-9":
+        "heygm-task-axi tasks",
+      "heygm-crew-axi spawn --title 'A page' --goal 'Add it' --user-words 'what is open?' --shape '{\"runs_on_ask\":\"nowhere\"}'":
+        "heygm-app-axi state",
     };
     const refusals: string[] = [];
     for (const [line, way] of Object.entries(refused)) {
@@ -150,8 +148,8 @@ describe("a first mate whose runtime's switch is on", () => {
       expect(refusal, line).toContain(way);
       refusals.push(refusal);
     }
-    const help = await run("infinitary-task-axi update --help");
-    expect(help).toContain("infinitary-task-axi tasks with projects");
+    const help = await run("heygm-task-axi update --help");
+    expect(help).toContain("heygm-task-axi tasks with projects");
     // A name with an underscore is never an ordinary word; the others count only in a tool's wording.
     const names = SEAT_TOOL_NAMES.filter((name) => name.includes("_")).join("|");
     // The instructions' list gives each command beside its tool's name, as "tool: `command`".
@@ -178,7 +176,7 @@ describe("a first mate whose runtime's switch is on", () => {
         ? [
             "app_command",
             {
-              command: `infinitary-crew-axi spawn --title "Color audit" --goal "${call.goal}" --user-words '${call.user_words}'`,
+              command: `heygm-crew-axi spawn --title "Color audit" --goal "${call.goal}" --user-words '${call.user_words}'`,
             },
           ]
         : ["spawn_crewmate", call];
@@ -187,7 +185,7 @@ describe("a first mate whose runtime's switch is on", () => {
       const task = tasks.list().find((entry) => entry.title === call.title);
       return JSON.stringify([words(crewSpecs[0] as SessionSpec), task?.goal])
         .replaceAll(task?.id ?? "", "<task>")
-        .replaceAll(/infinitary-agent-\w+/g, "<home>");
+        .replaceAll(/heygm-agent-\w+/g, "<home>");
     };
     expect(await start(true)).toBe(await start(false));
   });
@@ -202,20 +200,20 @@ describe("the first mate's reads of a project", () => {
     const repo = seedProject(on.db, {
       id: "repo-meterlab",
       name: "meterlab",
-      path: scratchDir("infinitary-meterlab-"),
+      path: scratchDir("heygm-meterlab-"),
     });
     writeFileSync(join(repo.path, "README.md"), "# meterlab\n\nReads a water meter's pulses.\n");
     await on.agent.converse("what does meterlab's README say?");
     const spec = on.specs[0] as SessionSpec;
-    expect(spec.instructions.base).toContain("`infinitary-project-axi read --");
-    expect(spec.instructions.base).toContain("`infinitary-project-axi search --");
+    expect(spec.instructions.base).toContain("`heygm-project-axi read --");
+    expect(spec.instructions.base).toContain("`heygm-project-axi search --");
     const command = spec.tools.find((tool) => tool.name === "app_command");
     const read = await command?.run({
-      command: "infinitary-project-axi read --project meterlab --path README.md",
+      command: "heygm-project-axi read --project meterlab --path README.md",
     });
     expect(read?.text).toContain("3\tReads a water meter's pulses.");
     const search = await command?.run({
-      command: `infinitary-project-axi search --project ${repo.id} --text 'water meter'`,
+      command: `heygm-project-axi search --project ${repo.id} --text 'water meter'`,
     });
     expect(search?.text).toContain("README.md,3,Reads a water meter's pulses.");
 
@@ -224,11 +222,11 @@ describe("the first mate's reads of a project", () => {
     const typed = off.specs[0] as SessionSpec;
     expect(typed.tools.map((tool) => tool.name)).not.toContain("read_project_file");
     expect(typed.tools.map((tool) => tool.name)).not.toContain("search_project");
-    expect(typed.instructions.base).not.toContain("infinitary-project-axi");
+    expect(typed.instructions.base).not.toContain("heygm-project-axi");
   });
 });
 
-// Intent: INF-16650's plan, part 1 (`agent-sql`): the first mate holds `infinitary-task-axi sql`
+// Intent: INF-16650's plan, part 1 (`agent-sql`): the first mate holds `heygm-task-axi sql`
 // only where its seat serves commands, with no `--out` and no typed tool.
 describe("the first mate's record query", () => {
   const agentSql = new AgentSql({
@@ -250,24 +248,24 @@ describe("the first mate's record query", () => {
     const on = setup({ appToolCommands: () => true, agentSql });
     await on.agent.converse("how many tasks merged last week in each project?");
     const spec = on.specs[0] as SessionSpec;
-    expect(spec.instructions.base).toContain("`infinitary-task-axi sql --query");
+    expect(spec.instructions.base).toContain("`heygm-task-axi sql --query");
     expect(spec.tools.map((tool) => tool.name)).not.toContain("sql");
     const command = spec.tools.find((tool) => tool.name === "app_command");
     const answer = await command?.run({
       command:
-        "infinitary-task-axi sql --query \"SELECT project_key, COUNT(*) AS merged FROM v_tasks_v1 WHERE closed_reason = 'merged' GROUP BY project_key\"",
+        "heygm-task-axi sql --query \"SELECT project_key, COUNT(*) AS merged FROM v_tasks_v1 WHERE closed_reason = 'merged' GROUP BY project_key\"",
     });
     expect(answer?.text).toContain("row_count: 2");
     expect(answer?.text).toContain("rows[2]{project_key,merged}:");
     expect(answer?.text).toContain("INF,41");
     await expect(
-      command?.run({ command: "infinitary-task-axi sql --query 'SELECT 1 AS n' --out rows.jsonl" }),
+      command?.run({ command: "heygm-task-axi sql --query 'SELECT 1 AS n' --out rows.jsonl" }),
     ).rejects.toThrow("Unknown flag: --out");
 
     const off = setup({ appToolCommands: () => false, agentSql });
     await off.agent.converse("how many tasks merged last week in each project?");
     const typed = off.specs[0] as SessionSpec;
     expect(typed.tools.map((tool) => tool.name)).not.toContain("sql");
-    expect(typed.instructions.base).not.toContain("infinitary-task-axi sql");
+    expect(typed.instructions.base).not.toContain("heygm-task-axi sql");
   });
 });

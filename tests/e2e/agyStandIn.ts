@@ -20,16 +20,16 @@ import { scratchDir } from "../helpers/scratchDirs";
  * `ANTIGRAVITY_ONE_ACCOUNT` instead.
  */
 export const ANTIGRAVITY_ON = {
-  INFINITARY_COMING_SOON_RUNS: "1",
-  INFINITARY_ANTIGRAVITY_MULTI_ACCOUNT: "1",
+  HEYGM_COMING_SOON_RUNS: "1",
+  HEYGM_ANTIGRAVITY_MULTI_ACCOUNT: "1",
 } as const;
 
 /** Antigravity running as every build ships it: one account, on agy's own sign-in. */
-export const ANTIGRAVITY_ONE_ACCOUNT = { INFINITARY_COMING_SOON_RUNS: "1" } as const;
+export const ANTIGRAVITY_ONE_ACCOUNT = { HEYGM_COMING_SOON_RUNS: "1" } as const;
 
 /** A stand-in `agy` where the program installs itself, and the log of what it was asked. */
 export function standInAgy(scenario: AgyCommandScenario) {
-  const dir = scratchDir("infinitary-agy-stand-in-");
+  const dir = scratchDir("heygm-agy-stand-in-");
   const scenarioPath = join(dir, "scenario.json");
   const logPath = join(dir, "agy-log.jsonl");
   writeFileSync(scenarioPath, JSON.stringify(scenario));

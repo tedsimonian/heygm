@@ -32,8 +32,8 @@ vi.setConfig({ testTimeout: 10_000 });
 /** What a release packages, publishes and rehearses (release.yml). */
 
 describe("the signed channel workflow", () => {
-  const release = loadYamlFile(".github/workflows/release.yml") as Workflow;
-  const verify = loadYamlFile(".github/workflows/verify.yml") as Workflow;
+  const release = loadYamlFile(".github/upstream-workflows/release.yml") as Workflow;
+  const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as Workflow;
   const { jobOf, signingSteps, uploadSteps, publishSteps, steps, step, lanes } = signedChannel(
     release,
     verify,
@@ -56,7 +56,7 @@ describe("the signed channel workflow", () => {
     expect(JSON.stringify(resolve)).not.toContain("secrets.");
     expect(call).toMatchObject({
       needs: ["resolve", "notes", "phone"],
-      uses: "./.github/workflows/verify.yml",
+      uses: "./.github/upstream-workflows/verify.yml",
       with: {
         // biome-ignore lint/suspicious/noTemplateCurlyInString: the workflow's own expression, matched literally.
         ref: "${{ needs.resolve.outputs.source_commit }}",

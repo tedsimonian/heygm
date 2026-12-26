@@ -135,7 +135,7 @@ The transcript's lines (`CrewLine`, `src/shared/crewTranscript.ts`):
   A first prompt the served brief is not found in, such as one from before receipts were kept, ends its brief at the first captain's message opening (`CAPTAIN_MESSAGE_OPENINGS`) or matched steer instead.
 - The crewmate's own words, in the app's face.
 - Every call to a tool, in two lines: the tool's name, its target - a path in the working copy relative to it, a command, a page - and the line the crewmate wrote with the call, then what it answered, folded to its first line and a count a press opens.
-  A task command such as `infinitary-browser-axi`, in the shell or in the tool that carries the app's commands under a sandbox policy, for an unsafe data reader or with no task channel (`app_command`), names only what it was asked to do (`infinitary-browser-axi fill`, `taskCommandShown`), never its other words, which may hold what a crewmate typed into a page (`docs/axi-commands.md`).
+  A task command such as `heygm-browser-axi`, in the shell or in the tool that carries the app's commands under a sandbox policy, for an unsafe data reader or with no task channel (`app_command`), names only what it was asked to do (`heygm-browser-axi fill`, `taskCommandShown`), never its other words, which may hold what a crewmate typed into a page (`docs/axi-commands.md`).
   The whole text is read on its own when the fold opens (`inf:tasks:crewmate:result`), so a long session's transcript stays small.
   A call with no answer reads `running…` in the running turn, else `no result`.
 - The app's own tools as blocks: a progress note's plan, a report with its headline that opens to its whole text, a card it put up with Show the card once the stage can show it or once it closed, and the pull request it opened, with its label and page from the record and its checks while the work is live.
@@ -160,7 +160,7 @@ With no card docked in the Browser tab, its folded Crewmate line opens this same
 
 ## Typing
 
-The boxed prompt is the captain's direct door to the crewmate: Enter sends the line as the captain's steer on the crewmate's own lane (`window.infinitary.task.steer`, `inf:task:steer`), the path a reply under its card takes (`docs/card-threads.md`), never a first mate turn.
+The boxed prompt is the captain's direct door to the crewmate: Enter sends the line as the captain's steer on the crewmate's own lane (`window.heygm.task.steer`, `inf:task:steer`), the path a reply under its card takes (`docs/card-threads.md`), never a first mate turn.
 `CrewSteer.steerFromCrewmateTab` refuses in words, writing nothing, when no crewmate can be told anything: an empty line with no notes, pictures or files, a task not started, a closed one.
 Otherwise the steer is a typed wake (`crewmate-tab-line`, `CREWMATE_TAB_STEER_LEAD` then the captain's words verbatim), recorded as a `steered` event with `via: "crewmate-tab"` (`CREWMATE_TAB_VIA`, `src/shared/provenance.ts`) and the span of the captain's words, which Activity reads as `You told the crewmate: ...`, and one task-less feed line (`toldInCrewmateTabLine`).
 Notes the captain made with Point at on the task's running page wait above the box and leave with its next line, or alone, with one marked picture per held picture (`docs/task-browser.md`, "Pointing at a page"): the wake words them as Pointed at lines after the captain's words, the span covers both, and the transcript's line shows both.

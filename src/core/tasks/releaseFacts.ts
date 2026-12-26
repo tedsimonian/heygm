@@ -218,7 +218,7 @@ export class ReleaseFacts {
 /**
  * The tag names of the home's own release line: an alpha takes the first
  * alpha or stable release holding a change, a stable only the next stable.
- * These are Infinitary's own tag names (docs/alpha.md), which hold only
+ * These are HeyGM's own tag names (docs/alpha.md), which hold only
  * where a folder's history holds the home's build; a project without them
  * has no tag, and its change counts as in effect from its task's close.
  */

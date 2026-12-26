@@ -16,7 +16,7 @@ const absolute = z.string().refine(isAbsolute, "Use an absolute path");
 const sha = z.string().regex(/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/);
 const caseSchema = z.object({
   id: z.string().regex(/^t\d{2}$/),
-  source: z.enum(["public", "infinitary"]),
+  source: z.enum(["public", "heygm"]),
   language: z.enum(["python", "typescript", "go", "rust"]),
   size: z.enum(["small", "medium", "multi-file"]),
   // The first mate finds the case's repository by the name it goes by, as a person's project is named.
@@ -62,9 +62,9 @@ export function comparisonSchedule(plan: Plan): Trial[] {
   const pairs = Array.from({ length: full ? 3 : 2 }, (_, i) => list.map((task, j) => {
     const stem = `${task.id}-${i + 1}`;
     const seats = (i + j) % 2 === 0
-      ? (["firstmate", "infinitary", "plain"] as const) : (["plain", "firstmate", "infinitary"] as const);
+      ? (["firstmate", "heygm", "plain"] as const) : (["plain", "firstmate", "heygm"] as const);
     return seats.map((seat) => ({
-      task, repeat: i + 1, seat, group: `${stem}-${seat === "plain" ? "plain" : "infinitary"}`,
+      task, repeat: i + 1, seat, group: `${stem}-${seat === "plain" ? "plain" : "heygm"}`,
       id: `${stem}-${seat}`, patchSha: patches[j]!,
     }));
   })).flat();
@@ -105,7 +105,7 @@ function processErrorCode(error: Error | undefined) {
 }
 
 /**
- * The commit a trial is graded at. An accepted story names an Infinitary trial's, on a branch or not:
+ * The commit a trial is graded at. An accepted story names an HeyGM trial's, on a branch or not:
  * a builder may leave its branch, as when it takes a picture at the base. Only the plain side is asked
  * for a new branch, so only it needs one.
  */

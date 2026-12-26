@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 /**
- * Reset Infinitary (docs/reset.md): the row in Settings → General that takes
- * this computer's Infinitary back to how it was just installed.
+ * Reset HeyGM (docs/reset.md): the row in Settings → General that takes
+ * this computer's HeyGM back to how it was just installed.
  */
 
 /** What the row's question counts before the person answers it. */

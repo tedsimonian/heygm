@@ -30,7 +30,7 @@ import { MAC_ONLY_TAG } from "./tags";
 import { pressKey } from "./windowKeys";
 
 /**
- * A Mac downloads its own copy of Infinitary (docs/devices.md, "Adding a
+ * A Mac downloads its own copy of HeyGM (docs/devices.md, "Adding a
  * computer by its address"): one a command added updates by download, and
  * one added by its address adds and updates by download, each with its count
  * and its fallback to this Mac's copy. macOS only, so every test here carries
@@ -65,10 +65,10 @@ for (const operation of ["download", "fallback"] as const) {
       test.setTimeout(120_000);
       process.env.PI_OFFLINE = "1";
       const standIn = (marker: string) => {
-        const bundle = join(scratchDir("infinitary-e2e-command-app-"), "Infinitary.app");
+        const bundle = join(scratchDir("heygm-e2e-command-app-"), "HeyGM.app");
         mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
         mkdirSync(join(bundle, "Contents", "Resources"), { recursive: true });
-        writeFileSync(join(bundle, "Contents", "MacOS", "Infinitary"), "#!/bin/sh\n", {
+        writeFileSync(join(bundle, "Contents", "MacOS", "HeyGM"), "#!/bin/sh\n", {
           mode: 0o755,
         });
         writeFileSync(join(bundle, "Contents", "Resources", "marker"), `${marker}\n`);
@@ -81,9 +81,9 @@ for (const operation of ["download", "fallback"] as const) {
         withMockProvider: true,
         size: { width: 1280, height: 800 },
         env: {
-          INFINITARY_APP_BUNDLE: standIn("the home's own copy"),
-          INFINITARY_JOINS_FROM_ANOTHER_MAC: "1",
-          INFINITARY_PUBLISHED_TAP: release.dir,
+          HEYGM_APP_BUNDLE: standIn("the home's own copy"),
+          HEYGM_JOINS_FROM_ANOTHER_MAC: "1",
+          HEYGM_PUBLISHED_TAP: release.dir,
         },
       });
       const app = demo.launched;
@@ -105,7 +105,7 @@ for (const operation of ["download", "fallback"] as const) {
         // trusts its certificate alone. The app started without them.
         process.env.HTTPS_PROXY = release.proxy;
         process.env.CURL_CA_BUNDLE = release.cert;
-        const dataDir = scratchDir("infinitary-e2e-command-mini-");
+        const dataDir = scratchDir("heygm-e2e-command-mini-");
         const at = command.indexOf(PAIRING_LINK_PREFIX);
         const joined = await joinHome({
           text: command.slice(at, command.indexOf("'", at)),
@@ -144,7 +144,7 @@ for (const operation of ["download", "fallback"] as const) {
         await page.evaluate(() => {
           const seen = window as Window & { __updateEvents?: unknown[] };
           seen.__updateEvents = [];
-          window.infinitary.events.on((event) => {
+          window.heygm.events.on((event) => {
             if (event.type === "device_update") seen.__updateEvents?.push(event);
           });
         });
@@ -240,7 +240,7 @@ for (const operation of ["add", "update", "fallback"] as const) {
       );
       test.setTimeout(120_000);
       process.env.PI_OFFLINE = "1";
-      const gateDir = scratchDir("infinitary-download-start-");
+      const gateDir = scratchDir("heygm-download-start-");
       const gate = {
         when: operation === "add" ? ("join" as const) : ("update" as const),
         ready: join(gateDir, "ready"),
@@ -254,8 +254,8 @@ for (const operation of ["add", "update", "fallback"] as const) {
           HOME: them,
           CFFIXED_USER_HOME: them,
           TMPDIR: them,
-          INFINITARY_HELPER_DATA_DIR: work,
-          INFINITARY_DEVICE_NAME: "Mac mini",
+          HEYGM_HELPER_DATA_DIR: work,
+          HEYGM_DEVICE_NAME: "Mac mini",
           ELECTRON_RENDERER_URL: "",
           PI_OFFLINE: "1",
           CURL_CA_BUNDLE: release.cert,
@@ -268,9 +268,9 @@ for (const operation of ["add", "update", "fallback"] as const) {
         withMockProvider: true,
         size: { width: 1280, height: 800 },
         env: {
-          INFINITARY_SSH: ssh.program,
-          INFINITARY_APP_BUNDLE: bundle,
-          INFINITARY_PUBLISHED_TAP: release.dir,
+          HEYGM_SSH: ssh.program,
+          HEYGM_APP_BUNDLE: bundle,
+          HEYGM_PUBLISHED_TAP: release.dir,
         },
       });
       const app = demo.launched;
@@ -281,7 +281,7 @@ for (const operation of ["add", "update", "fallback"] as const) {
         await page.evaluate(() => {
           const seen = window as Window & { __downloadEvents?: unknown[] };
           seen.__downloadEvents = [];
-          window.infinitary.events.on((event) => {
+          window.heygm.events.on((event) => {
             if (event.type === "device_setup") seen.__downloadEvents?.push(event);
           });
         });

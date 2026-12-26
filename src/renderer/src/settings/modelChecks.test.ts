@@ -41,7 +41,7 @@ describe("which rows offer Check for new models", () => {
   });
 
   // The approved plan's check on other computers: an older computer says to
-  // update Infinitary there, and one that is not connected answers failed,
+  // update HeyGM there, and one that is not connected answers failed,
   // so its row still offers the check though the home knows no version of it.
   it("offers it on a computer that takes it or is away, and dims it on one in reach that predates it", () => {
     const account = { providerId: CLAUDE_PROVIDER_ID, enabled: true };
@@ -73,7 +73,7 @@ describe("the line a check leaves under its row", () => {
           answer = resolve;
         }),
     );
-    vi.stubGlobal("window", { infinitary: { models: { check } } });
+    vi.stubGlobal("window", { heygm: { models: { check } } });
   });
 
   afterEach(() => {
@@ -139,8 +139,8 @@ describe("the line a check leaves under its row", () => {
       outcome: "checked",
       text: "Checked just now as Codex 0.178.0",
       details: [
-        "Infinitary's list of models it can run dates from Dec 11, 2026.",
-        "This account also offers models Infinitary can't run yet: GPT-6.3-Astra and gpt-7-preview.",
+        "HeyGM's list of models it can run dates from Dec 11, 2026.",
+        "This account also offers models HeyGM can't run yet: GPT-6.3-Astra and gpt-7-preview.",
         "This account also offers models that never run with a ChatGPT account: GPT-5.5.",
       ],
     });
@@ -197,10 +197,7 @@ describe("the line a check leaves under its row", () => {
       state: "done",
       outcome: "checked",
       text: "Checked just now as Codex 0.178.0",
-      details: [
-        "No new models.",
-        "Infinitary's list of models it can run dates from Dec 11, 2026.",
-      ],
+      details: ["No new models.", "HeyGM's list of models it can run dates from Dec 11, 2026."],
     });
     setComputerLocale(null);
   });
@@ -223,18 +220,18 @@ describe("the line a check leaves under its row", () => {
       text: "Checked just now",
       details: [
         "New: Grok 4.7 - it takes hard tasks.",
-        "Infinitary's list of models it can run dates from Dec 11, 2026.",
+        "HeyGM's list of models it can run dates from Dec 11, 2026.",
       ],
     });
     setComputerLocale(null);
   });
 
   it("tells a refused request in its own words, and in the failure's words when it has none", async () => {
-    check.mockRejectedValueOnce(new Error("Update Infinitary on the MacBook before checking."));
+    check.mockRejectedValueOnce(new Error("Update HeyGM on the MacBook before checking."));
     await checkModels(CLAUDE);
     expect(useModelChecks.getState().lines[CLAUDE.id]).toMatchObject({
       outcome: "refused",
-      text: "Update Infinitary on the MacBook before checking.",
+      text: "Update HeyGM on the MacBook before checking.",
     });
 
     useModelChecks.setState({ lines: {} });

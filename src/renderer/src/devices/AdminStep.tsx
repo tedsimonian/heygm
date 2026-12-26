@@ -60,7 +60,7 @@ function Step({ source, button, fallback, completed }: Props) {
   useEffect(() => {
     if (open || busy) return;
     let live = true;
-    void window.infinitary.devices
+    void window.heygm.devices
       .adminStep(initial)
       .then((next) => {
         if (live) setOffer(next);
@@ -180,7 +180,7 @@ function Review({
     setResult(null);
     let answer: AdminResult;
     try {
-      const sent = window.infinitary.devices.runAdminStep(offer, secret);
+      const sent = window.heygm.devices.runAdminStep(offer, secret);
       secret.fill(0);
       answer = await sent;
     } catch {

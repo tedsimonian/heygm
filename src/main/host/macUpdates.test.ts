@@ -3,7 +3,7 @@ import { access } from "node:fs/promises";
 import { app, autoUpdater } from "electron";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { releaseSource } from "../../core/update/releaseSource";
-import { INFINITARY_TAP } from "../../core/update/updateChannels";
+import { HEYGM_TAP } from "../../core/update/updateChannels";
 import { readMacInstallation } from "./macInstallation";
 import { createMacUpdateDriver } from "./macUpdates";
 
@@ -31,7 +31,7 @@ vi.mock("electron", async () => {
     app: {
       isPackaged: true,
       isInApplicationsFolder: vi.fn(() => true),
-      getPath: () => "/Users/someone/Library/Application Support/infinitary",
+      getPath: () => "/Users/someone/Library/Application Support/heygm",
     },
     autoUpdater: native,
   };
@@ -99,7 +99,7 @@ describe("Mac updater native effects", () => {
     vi.mocked(readMacInstallation).mockReturnValue({
       kind: "homebrew",
       channel: "alpha",
-      tap: INFINITARY_TAP,
+      tap: HEYGM_TAP,
     });
     await expect(driver.download(offer, vi.fn(), new AbortController().signal)).rejects.toThrow(
       "Homebrew",
@@ -142,7 +142,7 @@ describe("Mac updater native effects", () => {
     if (!offer) throw new Error("fixture must offer the next alpha");
     vi.mocked(app.isInApplicationsFolder).mockReturnValue(false);
     await expect(driver.download(offer, vi.fn(), new AbortController().signal)).rejects.toThrow(
-      "Copy Infinitary into Applications",
+      "Copy HeyGM into Applications",
     );
     vi.mocked(app.isInApplicationsFolder).mockReturnValue(true);
     vi.mocked(access).mockRejectedValue(new Error("EACCES"));

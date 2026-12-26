@@ -131,7 +131,7 @@ test("a bare key works outside typing and cannot borrow a field, another frame o
     return () =>
       page.evaluate(async () => {
         (window as unknown as { pressWorkHeld: () => void }).pressWorkHeld();
-        await window.infinitary.keyboard.offer({
+        await window.heygm.keyboard.offer({
           key: "F24",
           code: "F24",
           meta: false,
@@ -279,7 +279,7 @@ test("a bare key works outside typing and cannot borrow a field, another frame o
     await test.step("the task list runs the key, while the Crewmate prompt and controlled browser keep it", async () => {
       const task = await page.evaluate(
         async (wanted) =>
-          (await window.infinitary.tasks.board()).tasks.find((row) => row.title === wanted),
+          (await window.heygm.tasks.board()).tasks.find((row) => row.title === wanted),
         title,
       );
       if (!task) throw new Error("The scenario's task is missing");
@@ -473,7 +473,7 @@ test("the first letter shortcut shows the Continue writing hint until writing re
     await expect(shownEntry(page)).toHaveCount(0);
     const taskKey = await page.evaluate(
       async (title) =>
-        (await window.infinitary.tasks.board()).tasks.find((task) => task.title === title)?.key,
+        (await window.heygm.tasks.board()).tasks.find((task) => task.title === title)?.key,
       cardTitle,
     );
     if (!taskKey) throw new Error("The project note's task did not appear in Tasks");

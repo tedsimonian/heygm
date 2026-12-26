@@ -58,7 +58,7 @@ function longTask(options: { closed?: "done" | "dropped"; there?: boolean } = {}
       clock += ms;
     },
     lines: (written: (event: TaskEvent) => boolean) => tasks.timeline(TASK).filter(written),
-    paths: appPathsFor(scratchDir("infinitary-guard-notes-")),
+    paths: appPathsFor(scratchDir("heygm-guard-notes-")),
   };
 }
 

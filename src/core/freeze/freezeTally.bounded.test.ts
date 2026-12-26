@@ -88,7 +88,7 @@ function versionOf(version: string, locations: FreezeLocation[]): VersionTally {
 
 /** A tally file as an earlier app version left it: one line of JSON. */
 function savedTally(versions: VersionTally[]): string {
-  const path = join(scratchDir("infinitary-freeze-tally-bounded-"), "freeze-tally.json");
+  const path = join(scratchDir("heygm-freeze-tally-bounded-"), "freeze-tally.json");
   writeFileSync(path, JSON.stringify({ versions }));
   return path;
 }
@@ -114,7 +114,7 @@ describe("a tally with thousands of locations", () => {
     if (!summary) throw new Error("no summary");
     expect(summary.locations).toHaveLength(200);
     expect(summary.otherLocations?.locations).toBe(6_300);
-    const report = JSON.stringify(freezeWake(summary, { id: "infinitary", name: "infinitary" }));
+    const report = JSON.stringify(freezeWake(summary, { id: "heygm", name: "heygm" }));
     expect(report.length).toBeLessThan(1_000_000);
   });
 

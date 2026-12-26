@@ -77,7 +77,7 @@ type SecretsSupervisor = {
 
 /**
  * How this app was installed, as Settings names the way out when the computer
- * cannot confirm the person: on Linux by its package, where one Infinitary
+ * cannot confirm the person: on Linux by its package, where one HeyGM
  * cannot name reads as an AppImage, since an installed package names itself.
  */
 export function secretsInstall(linux: { package: LinuxPackage | null } | null): SecretsInstall {
@@ -117,7 +117,7 @@ export function startSecrets(options: {
   worktreesDir: string;
   /** A task's working copy on a computer that runs work, as that computer's roster names it. */
   placedCopyFolder?: (computer: string, task: string) => string | undefined;
-  /** Infinitary's own command folders here (`appCommandFolders`), which a crew use may never run. */
+  /** HeyGM's own command folders here (`appCommandFolders`), which a crew use may never run. */
   commandFolders?: readonly string[];
   beforeUse: () => Promise<void>;
   /**

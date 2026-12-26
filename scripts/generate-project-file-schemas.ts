@@ -5,10 +5,10 @@ import { staleGeneratedFile } from "./github-errors.ts";
 import { openModuleRunner, REPO_ROOT } from "./moduleRunner.ts";
 
 /**
- * Writes the JSON Schemas an editor reads for a repository's `.infinitary`
+ * Writes the JSON Schemas an editor reads for a repository's `.heygm`
  * files (docs/project-files.md, "The folder"), rendered from the schemas
  * the app parses them with and published by the docs site at
- * `https://docs.getinfinitary.com/schemas/`. With `--check`, which `pnpm check` runs, it
+ * `https://docs.heygm.invalid/schemas/`. With `--check`, which `pnpm check` runs, it
  * writes nothing and fails when a file differs.
  */
 const FILES = {

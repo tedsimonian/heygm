@@ -19,7 +19,7 @@ import { locateClaudeTranscriptAsync } from "./claudeTranscript";
 
 /**
  * INF-1627's accepted workaround for Claude Code issue 97074: identify
- * Infinitary truthfully, even when the host inherited another entrypoint.
+ * HeyGM truthfully, even when the host inherited another entrypoint.
  * Real client requests and persisted messages, not just SDK options, own
  * the transport fact. Dummy credentials and a local API keep this check
  * independent of Anthropic's accounting and the person's sign-in.
@@ -39,7 +39,7 @@ afterAll(async () => {
 
 type Shape = "crewmate" | "seat" | "question";
 function boxed(shape: Shape) {
-  const home = scratchDir("infinitary-claude-entrypoint-");
+  const home = scratchDir("heygm-claude-entrypoint-");
   const cwd = join(home, "repo");
   mkdirSync(cwd);
   const client = resolveClaudeExecutable();
@@ -50,7 +50,7 @@ function boxed(shape: Shape) {
   const spec: SessionSpec =
     shape === "crewmate"
       ? crewmateSessionSpec(
-          appPathsFor(scratchDir("infinitary-entrypoint-app-")),
+          appPathsFor(scratchDir("heygm-entrypoint-app-")),
           { ...crewmateToolDelegate(), machineId: LOCAL_MACHINE_ID, cwd },
           binding,
         )
@@ -147,22 +147,22 @@ async function expectTranscript(box: ReturnType<typeof boxed>, entrypoint: strin
   );
 }
 
-describe("Infinitary's Claude launch identity on the real client", () => {
+describe("HeyGM's Claude launch identity on the real client", () => {
   for (const shape of ["crewmate", "seat", "question"] as const) {
-    it(`identifies the ${shape}'s requests and persisted messages as infinitary`, async () => {
+    it(`identifies the ${shape}'s requests and persisted messages as heygm`, async () => {
       const box = boxed(shape);
-      expectIdentity(await turn(box.options(), "Say left."), "infinitary");
-      if (shape !== "question") await expectTranscript(box, "infinitary", 1);
+      expectIdentity(await turn(box.options(), "Say left."), "heygm");
+      if (shape !== "question") await expectTranscript(box, "heygm", 1);
       else expect(box.transcriptFiles()).toEqual([]);
     });
   }
   it("keeps the identity when a rolling conversation resumes with its earlier messages", async () => {
     const box = boxed("seat");
-    expectIdentity(await turn(box.options(), "Remember the word lighthouse."), "infinitary");
+    expectIdentity(await turn(box.options(), "Remember the word lighthouse."), "heygm");
     const resumed = await turn(box.options(true), "What word did I ask you to remember?");
-    expectIdentity(resumed, "infinitary");
+    expectIdentity(resumed, "heygm");
     expect(resumed[0]?.raw).toContain("Remember the word lighthouse.");
-    await expectTranscript(box, "infinitary", 2);
+    await expectTranscript(box, "heygm", 2);
   });
   it("observes the SDK default in a control with the app identity removed", async () => {
     const box = boxed("seat");

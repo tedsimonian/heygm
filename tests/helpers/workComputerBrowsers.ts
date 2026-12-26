@@ -20,7 +20,7 @@ afterEach(() => {
  * pages are the stand-in host's. Task `t1`'s crewmate there has opened `url`.
  */
 export async function workComputerBrowsers({ url, changes }: { url: string; changes: string[] }) {
-  const dir = scratchDir("infinitary-work-browsers-");
+  const dir = scratchDir("heygm-work-browsers-");
   const pages: FakePage[] = [];
   let computer: ComputerBrowsers | undefined;
   const home = new PlacedBrowsers({

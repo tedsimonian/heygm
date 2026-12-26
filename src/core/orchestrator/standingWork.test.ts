@@ -763,7 +763,7 @@ describe("the standing list", () => {
         leftOut: [],
         formed: APPROVED_AT - 2 * HOUR,
       };
-      f.projects.push({ id: "infinitary", name: "infinitary", batch });
+      f.projects.push({ id: "heygm", name: "heygm", batch });
       f.at(BATCH_1172 - T0 - 60_000);
       expect(
         f.waits.witnesses("phone-time", f.tasks.get("phone-time")?.idleSince ?? 0),
@@ -773,7 +773,7 @@ describe("the standing list", () => {
       f.at(BATCH_1172 - T0);
       batch.formed = BATCH_1172;
       batch.open = {
-        branch: "infinitary-batch/1172",
+        branch: "heygm-batch/1172",
         head: "e".repeat(40),
         base: "f".repeat(40),
         number: 1172,
@@ -787,7 +787,7 @@ describe("the standing list", () => {
           key: f.task.key,
           title: "Show where a task's time went on the phone",
           since: BATCH_1172,
-          project: "infinitary",
+          project: "heygm",
           place: "line",
           inLineSince: APPROVED_AT,
           new: true,
@@ -800,8 +800,8 @@ describe("the standing list", () => {
       f.at(BATCH_1184 - T0);
       const { open: _merged, ...ended } = batch;
       f.projects[0] = {
-        id: "infinitary",
-        name: "infinitary",
+        id: "heygm",
+        name: "heygm",
         batch: { ...ended, formed: BATCH_1184 },
       };
       expect(f.read().rows).toMatchObject([
@@ -814,8 +814,8 @@ describe("the standing list", () => {
       seedTask(f.tasks, { id: "base-work", title: "The work it builds on", status: "running" });
       for (const id of ["returned", "stacked"]) rest(f, id, id);
       f.projects.push({
-        id: "infinitary",
-        name: "infinitary",
+        id: "heygm",
+        name: "heygm",
         batch: {
           line: [
             inLine("returned", APPROVED_AT),
@@ -855,8 +855,8 @@ describe("the standing list", () => {
       seedTask(f.tasks, { id: "base-work", title: "The work it builds on", status: "running" });
       rest(f, "stacked-pr", "stacked-pr");
       f.projects.push({
-        id: "infinitary",
-        name: "infinitary",
+        id: "heygm",
+        name: "heygm",
         batch: {
           line: [
             inLine("stacked-pr", APPROVED_AT, { base: "inf/base-work" }),
@@ -879,8 +879,8 @@ describe("the standing list", () => {
     it("renders the row with its project and when it joined the line", () => {
       const f = resting();
       f.projects.push({
-        id: "infinitary",
-        name: "infinitary",
+        id: "heygm",
+        name: "heygm",
         batch: {
           line: [inLine("phone-time", APPROVED_AT)],
           receipts: [],
@@ -892,7 +892,7 @@ describe("the standing list", () => {
       const text = standingWorkText(f.tasks, f.read(), BATCH_1184);
       expect(text).toContain("rows[1]{kind,task,title,since,waited,new,project,in_line_since}:");
       expect(text).toContain(
-        `passed-over,${f.task.key},Show where a task's time went on the phone,"2026-12-11T09:01:00.000Z",3h,true,infinitary,"2026-12-11T06:40:00.000Z"`,
+        `passed-over,${f.task.key},Show where a task's time went on the phone,"2026-12-11T09:01:00.000Z",3h,true,heygm,"2026-12-11T06:40:00.000Z"`,
       );
       expect(text).toContain("approved changes a newer batch formed without");
     });
@@ -938,7 +938,7 @@ describe("the standing list", () => {
       leftOut: [],
       formed: BATCH_2212,
       open: {
-        branch: "infinitary-batch/c711455c",
+        branch: "heygm-batch/c711455c",
         head: "e1792f0241".padEnd(40, "0"),
         base: "8fdc641c39".padEnd(40, "0"),
         number: 2212,
@@ -968,12 +968,12 @@ describe("the standing list", () => {
         mergeAuthorization: standingApproval({
           at: APPROVED,
           approvedHead: REBASED,
-          target: { ...standingApproval().target, repoId: "infinitary", prNumber: undefined },
+          target: { ...standingApproval().target, repoId: "heygm", prNumber: undefined },
           waiting: { on: "queue", head: REBASED, at: JOINED },
         }),
       });
       f.tasks.turns.markIdle(ID);
-      f.projects.push({ id: "infinitary", name: "infinitary", batch });
+      f.projects.push({ id: "heygm", name: "heygm", batch });
       return { ...f, task };
     };
 
@@ -989,7 +989,7 @@ describe("the standing list", () => {
         ...afterHold,
         formed: NEXT_BATCH,
         open: {
-          branch: "infinitary-batch/5e0a71d2",
+          branch: "heygm-batch/5e0a71d2",
           head: "9".repeat(40),
           base: "8".repeat(40),
           number: 2219,
@@ -1009,7 +1009,7 @@ describe("the standing list", () => {
         },
       ]);
       expect(standingWorkText(f.tasks, f.read(), NEXT_BATCH + 60_000)).toContain(
-        `passed-over,${f.task.key},"${TITLE}","2026-12-20T10:01:00.000Z",1m,true,infinitary,"2026-12-20T08:37:00.000Z"`,
+        `passed-over,${f.task.key},"${TITLE}","2026-12-20T10:01:00.000Z",1m,true,heygm,"2026-12-20T08:37:00.000Z"`,
       );
     });
 
@@ -1039,7 +1039,7 @@ describe("the standing list", () => {
     const V625 = "800210e".padEnd(40, "0");
     // biome-ignore lint/suspicious/noTemplateCurlyInString: a cancelled matrix run keeps its unexpanded name in the host's reading
     const CANCELLED = "android (${{ matrix.target }})";
-    const PROJECT = "infinitary";
+    const PROJECT = "heygm";
     const approval = (at: number, head: string, waiting: MergeAuthorization["waiting"]) =>
       standingApproval({
         at,
@@ -1341,7 +1341,7 @@ describe("the standing list", () => {
         leftOut: [],
         formed: BATCH_1876,
         open: {
-          branch: "infinitary-batch/1876",
+          branch: "heygm-batch/1876",
           head: "a34f518b52".padEnd(40, "0"),
           base: "65eabc65ae".padEnd(40, "0"),
           number: 1876,
@@ -1350,7 +1350,7 @@ describe("the standing list", () => {
         },
       };
       const next = {
-        branch: "infinitary-batch/1922",
+        branch: "heygm-batch/1922",
         head: "1922".padEnd(40, "0"),
         base: "a34f518b52".padEnd(40, "0"),
         number: 1922,
@@ -1422,7 +1422,7 @@ describe("the standing list", () => {
         leftOut: [],
         formed: BATCH_1876,
         open: {
-          branch: "infinitary-batch/1876",
+          branch: "heygm-batch/1876",
           head: "a34f518b52".padEnd(40, "0"),
           base: "65eabc65ae".padEnd(40, "0"),
           number: 1876,
@@ -1431,7 +1431,7 @@ describe("the standing list", () => {
         },
       };
       const next = {
-        branch: "infinitary-batch/1922",
+        branch: "heygm-batch/1922",
         head: "1922".padEnd(40, "0"),
         base: "a34f518b52".padEnd(40, "0"),
         number: 1922,
@@ -1576,7 +1576,7 @@ describe("the standing list", () => {
                             }
                           : {
                               open: {
-                                branch: "infinitary-batch/1922",
+                                branch: "heygm-batch/1922",
                                 head: "9".repeat(40),
                                 base: "8".repeat(40),
                                 number: 1922,

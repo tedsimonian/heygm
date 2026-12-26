@@ -18,7 +18,7 @@ Disks: 3252847047/56T read, 4307805076/74T written.
 PID    MEM   COMMAND         
 9036   16G   com.apple.Virtua
 48447  4214M esbuild         
-53795  2719M Infinitary Backg
+53795  2719M HeyGM Backg
 50233  977M  java            
 `;
 
@@ -27,7 +27,7 @@ describe("the largest programs in top's listing", () => {
     expect(programsFromTop(sample)).toEqual([
       { pid: 9036, name: "com.apple.Virtua", footprintBytes: 17_179_869_184 },
       { pid: 48447, name: "esbuild", footprintBytes: 4_418_699_264 },
-      { pid: 53795, name: "Infinitary Backg", footprintBytes: 2_851_078_144 },
+      { pid: 53795, name: "HeyGM Backg", footprintBytes: 2_851_078_144 },
       { pid: 50233, name: "java", footprintBytes: 1_024_458_752 },
     ]);
   });

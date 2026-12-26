@@ -59,7 +59,7 @@ vi.mock("node:fs/promises", { spy: true });
 const CALL_REASON = "Find the invoice the captain asked about.";
 
 /**
- * INF-952: "A person can delete the Gmail and Calendar content Infinitary
+ * INF-952: "A person can delete the Gmail and Calendar content HeyGM
  * saved without purging every task ... and Google-derived content is not
  * kept indefinitely." The captain's answers: a due passage is replaced
  * with a note and the conversation stays ("Yes, replace the passage and
@@ -96,7 +96,7 @@ async function world(options: { logins?: number } = {}) {
   const claudeConfigDirs = [
     claudeConfigDir,
     ...Array.from({ length: (options.logins ?? 1) - 1 }, (_, n) =>
-      join(root, `.claude-infinitary-${n + 1}`),
+      join(root, `.claude-heygm-${n + 1}`),
     ),
   ];
   const firstmateClaudeSessions: string[] = [];
@@ -127,9 +127,9 @@ async function world(options: { logins?: number } = {}) {
   const setup = googleSetup({
     packaged: false,
     env: {
-      INFINITARY_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
-      INFINITARY_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
-      INFINITARY_GOOGLE_URL: google.base,
+      HEYGM_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
+      HEYGM_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
+      HEYGM_GOOGLE_URL: google.base,
     },
   });
   if (!setup) throw new Error("a run that names a client has a Google setup");
@@ -272,7 +272,7 @@ async function world(options: { logins?: number } = {}) {
   const piTurn = (
     callId: string,
     result: string,
-    command = "infinitary-integrations-axi call Google read_message",
+    command = "heygm-integrations-axi call Google read_message",
   ) =>
     [
       JSON.stringify({
@@ -761,7 +761,7 @@ describe("words from outside in saved conversations", () => {
       w.piTurn(
         "call-2",
         fencedAnswer(post, { label: X_DATA_FENCE, value: "5be1f0a2c3d4e5f6", at: w.clock.now }),
-        "infinitary-integrations-axi call X search_posts_all",
+        "heygm-integrations-axi call X search_posts_all",
       ),
     );
     w.reads.note("task-1", w.clock.now);
@@ -791,7 +791,7 @@ describe("words from outside in saved conversations", () => {
       w.piTurn(
         "call-2",
         fencedAnswer(post, { label: X_DATA_FENCE, value: "5be1f0a2c3d4e5f6", at: w.clock.now }),
-        "infinitary-integrations-axi call X search_posts_all",
+        "heygm-integrations-axi call X search_posts_all",
       ),
     );
     w.reads.note("task-1", w.clock.now);

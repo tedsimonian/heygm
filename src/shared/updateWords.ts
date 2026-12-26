@@ -117,7 +117,7 @@ export function updateWorded(said: string): string {
  */
 export function updateResumedWords(computer?: string): string {
   // i18n-exempt: served only to the crewmate's model.
-  return `Your last turn stopped part way while Infinitary${computer ? ` on ${computer}` : ""} was updated; it is back now.`;
+  return `Your last turn stopped part way while HeyGM${computer ? ` on ${computer}` : ""} was updated; it is back now.`;
 }
 
 /**

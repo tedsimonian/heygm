@@ -5,7 +5,7 @@ description: Die geschriebene Anleitung, der dein erster Offizier und deine Crew
 
 Ein Leitfaden ist eine geschriebene Anleitung, der dein erster Offizier und deine Crew bei einer bestimmten Art von Arbeit folgen, etwa eine Änderung zu planen, eine Lektion zu halten oder Commits zu benennen.
 Er besteht aus Worten, Beispielen und Bildern und führt auf deinem Computer nichts aus.
-Infinitary bringt eigene Leitfäden mit, und du kannst weitere erstellen oder hinzufügen.
+HeyGM bringt eigene Leitfäden mit, und du kannst weitere erstellen oder hinzufügen.
 
 <img class="picture-dark" src="/pictures/runbooks-dark.webp" alt="Einstellungen, Bereich „Leitfäden“: die Liste „Mitgeliefert“ mit Gängige Abläufe, Lieferurteil, Testregeln, Sorgfaltsstufen, Commit- und PR-Namen, Aufgeräumte Oberfläche und Programme, jeweils mit einer kurzen Beschreibung, einer Schaltfläche „Ansehen“ und einem eingeschalteten Schalter." width="1264" height="642" />
 <img class="picture-light" src="/pictures/runbooks-light.webp" alt="Einstellungen, Bereich „Leitfäden“: die Liste „Mitgeliefert“ mit Gängige Abläufe, Lieferurteil, Testregeln, Sorgfaltsstufen, Commit- und PR-Namen, Aufgeräumte Oberfläche und Programme, jeweils mit einer kurzen Beschreibung, einer Schaltfläche „Ansehen“ und einem eingeschalteten Schalter." width="1264" height="642" />
@@ -17,7 +17,7 @@ Du kannst in der Befehlssuche auch nach **Leitfäden öffnen** suchen.
 
 Der Bereich hat diese Gruppen:
 
-- **Mitgeliefert** listet die Leitfäden, die mit Infinitary kommen.
+- **Mitgeliefert** listet die Leitfäden, die mit HeyGM kommen.
 - **Deine** listet die Leitfäden, die du hinzugefügt oder mit deinem ersten Offizier erstellt hast.
 - **Aus deinen Projekten** listet die Leitfäden, die deine Projekte in ihren eigenen Dateien aufbewahren, nach Projekt, sofern eines welche hat.
 - **Eigenen erstellen** enthält **Dein Leitfäden-Ordner** und Beispiele dafür, worum du bitten kannst.
@@ -38,7 +38,7 @@ Ein ausgeschalteter Leitfaden leitet niemanden an, bleibt aber in der Liste, dam
 
 Die meisten mitgelieferten Leitfäden sind anfangs eingeschaltet.
 Sieben sind anfangs aus, bis du sie einschaltest: **Gebündelte Pull Requests**, **Pull-Request-Kommentare**, **Herzschlag**, **Selbstverbesserung**, **Computer aufräumen**, **Erweiterte Architektur** und **Formale Verifikation**.
-**Computer aufräumen** ist nur bei einer neuen Installation anfangs aus: Wenn du Infinitary schon vorher benutzt hast, bleibt es so eingestellt, wie du es hattest.
+**Computer aufräumen** ist nur bei einer neuen Installation anfangs aus: Wenn du HeyGM schon vorher benutzt hast, bleibt es so eingestellt, wie du es hattest.
 
 - **Gängige Abläufe**: wie dein erster Offizier an Planung, Bau, Fehlerbehebung und Recherche herangeht.
 - **Lieferurteil**: wie Crewmitglieder Überprüfungen und Reparaturen beurteilen und wann eine Änderung bereit zum Zusammenführen ist, bei Arbeit, die über einen Pull Request läuft.
@@ -61,7 +61,7 @@ Sieben sind anfangs aus, bis du sie einschaltest: **Gebündelte Pull Requests**,
   Siehe [Projekte](/de/projects/#how-changes-reach-your-project).
 - **Pull-Request-Kommentare**: Ein Crewmitglied beantwortet Kommentare zu seinem Pull Request, bis er zusammengeführt ist.
   Eindeutige Korrekturen macht es selbst, unklare bringt es dir als Entscheidung.
-- **Externe Arbeitselemente**: Wenn Arbeit ein Issue, Ticket oder eine Anfrage beantwortet, die außerhalb von Infinitary liegt, antwortet eine eigene Aufgabe auf dieses Element und schließt es, sobald die Arbeit ausgeliefert ist.
+- **Externe Arbeitselemente**: Wenn Arbeit ein Issue, Ticket oder eine Anfrage beantwortet, die außerhalb von HeyGM liegt, antwortet eine eigene Aufgabe auf dieses Element und schließt es, sobald die Arbeit ausgeliefert ist.
   Jede Antwort und jedes Schließen wartet auf deinen Klick, sofern du es nicht erlaubt hast.
   Er legt auch fest, was ein Crewmitglied, das ein Issue liest, vorschlagen darf und welche Optionen dir seine Karte gibt, etwa **Pull Request willkommen** bei einer Idee: Nichts wird abgelegt, und das Crewmitglied bittet darum, auf die Art des Projekts zu antworten, dass ein Pull Request willkommen ist.
   Siehe [Ein Schritt, der auf Arbeit wartet](/de/tasks-and-crewmates/#a-step-that-waits-on-work).
@@ -72,14 +72,12 @@ Sieben sind anfangs aus, bis du sie einschaltest: **Gebündelte Pull Requests**,
   Ein Rückblick liest nur und ändert nichts, bis du wählst; schaltest du den Leitfaden aus, verschwinden seine Automatisierungen.
 - **Computer aufräumen**: ein Blick, der nur liest, nachdem du zugestimmt hast, und eine Karte, auf der du wählst, welche Überbleibsel gestoppt werden.
   Siehe [Worum du bitten kannst](/de/what-you-can-ask-for/#a-look-at-a-computer-under-strain).
-  Solange es an ist, beobachtet Infinitary auch den macOS-Dateiänderungsdienst auf jedem Mac und zeigt eine Karte, wenn er zu viel Speicher belegt, die **Neu starten und im Blick behalten** anbietet; solange es aus ist, prüft Infinitary diesen Dienst gar nicht.
+  Solange es an ist, beobachtet HeyGM auch den macOS-Dateiänderungsdienst auf jedem Mac und zeigt eine Karte, wenn er zu viel Speicher belegt, die **Neu starten und im Blick behalten** anbietet; solange es aus ist, prüft HeyGM diesen Dienst gar nicht.
   Beim Ausschalten bietet eine Karte an, den automatischen Neustart von jedem Mac zu entfernen, auf dem er an ist.
 - **Geheimnisse übernehmen**: wie ein Crewmitglied Geheimnisse aus einem anderen Werkzeug in **Geheimnisse** übernimmt, ohne dass ein Agent einen Wert sieht.
   Ein Crewmitglied liest ihn nur bei einer solchen Übernahme.
   Siehe [Geheimnisse](/de/secrets/).
-- **Von kunchenguid/firstmate umziehen**: wie dein Erster Offizier und ein Crewmitglied Projekte, geplante Aufgaben, feste Vorgaben und Geheimnisdateien aus einem `kunchenguid/firstmate`-Ordner in Infinitary übernehmen, ohne diesen Ordner zu verändern.
-  Siehe [Von kunchenguid/firstmate umziehen](/de/from-firstmate/).
-- **Feedback**: Tippe `/feedback` und ein paar Worte in ein beliebiges Nachrichtenfeld, und ein Crewmitglied entwirft ein Issue für den Macher von Infinitary, das du liest und selbst veröffentlichst.
+- **Feedback**: Tippe `/feedback` und ein paar Worte in ein beliebiges Nachrichtenfeld, und ein Crewmitglied entwirft ein Issue für den Macher von HeyGM, das du liest und selbst veröffentlichst.
   Es enthält Fakten über die App und dein System, nie deine Namen, Pfade oder Projekte.
 - **Erweiterte Architektur**: zeichnet die Teile eines Projekts und ihre Verbindungen und zeigt, was eine Änderung auf dieser Karte verschiebt.
   Sie ist ein Experiment.
@@ -88,7 +86,7 @@ Sieben sind anfangs aus, bis du sie einschaltest: **Gebündelte Pull Requests**,
   Eine Änderung ohne solche Regel kostet nur eine Zeile in ihrem Bericht.
   Sie ist ein Experiment.
 
-Infinitary lässt dich **Gebündelte Pull Requests** nicht ausschalten, solange ein Projekt gebündelte Pull Requests nutzt, und nennt dieses Projekt.
+HeyGM lässt dich **Gebündelte Pull Requests** nicht ausschalten, solange ein Projekt gebündelte Pull Requests nutzt, und nennt dieses Projekt.
 
 ## Einen Leitfaden lesen {#read-a-runbook}
 
@@ -119,11 +117,11 @@ Ein Leitfaden zu einer bestimmten Art von Dateien kann sich auf die Projekte bes
 Ein Leitfaden kann Merge-Karten auch einen eigenen Abschnitt hinzufügen.
 Er hält in seinem eigenen Ordner ein Schema für das, was das Crewmitglied angibt, und je eine Vorlage für die Karte und den Pull Request.
 Bitte deinen ersten Offizier um einen, etwa „Erstelle einen Leitfaden, der Merge-Karten einen Abschnitt Bildschirmleser hinzufügt, mit jeder vorgelesenen Seite.“
-Die nächste Merge-Karte zeigt den Abschnitt, ohne ein Update von Infinitary.
+Die nächste Merge-Karte zeigt den Abschnitt, ohne ein Update von HeyGM.
 Ein Leitfaden kann die Tabelle Live validation der Merge-Karte auf dieselbe Weise neu zeichnen, etwa „Erstelle einen Leitfaden, der Live validation als eine Zeile pro Szenario zeigt.“
-Infinitary füllt sie aus seiner eigenen Aufzeichnung dessen, was live geprüft wurde, sodass das Crewmitglied sie nie schreibt.
+HeyGM füllt sie aus seiner eigenen Aufzeichnung dessen, was live geprüft wurde, sodass das Crewmitglied sie nie schreibt.
 Er kann auch die Liste der Prüfungen unter Checked und den aufklappbaren Bereich How it was checked neu zeichnen, etwa „Erstelle einen Leitfaden, der die Prüfungen als Tabelle zeigt.“
-Das Crewmitglied schreibt weiterhin die Prüfungen, die es ausgeführt hat, und Infinitary zeichnet sie mit den Vorlagen des Leitfadens.
+Das Crewmitglied schreibt weiterhin die Prüfungen, die es ausgeführt hat, und HeyGM zeichnet sie mit den Vorlagen des Leitfadens.
 
 ## Einen mitgelieferten Leitfaden zu deinem eigenen machen {#make-a-built-in-runbook-yours}
 
@@ -159,11 +157,11 @@ Ein mitgelieferter Leitfaden, den er ausgeschaltet hat, bleibt aus, bis du ihn w
 
 Nur ein mitgelieferter oder ein eigener Leitfaden bringt Automatisierungen mit, deshalb zeigt ein hinzugefügter Leitfaden oder ein Leitfaden aus einem Projekt, der welche enthält, den Grund, hat keinen Schalter und leitet niemanden an.
 
-Ein Leitfaden unter **Deine**, den Infinitary nicht lesen kann, zeigt den Grund, hat keinen Schalter und leitet niemanden an, bis er repariert ist.
+Ein Leitfaden unter **Deine**, den HeyGM nicht lesen kann, zeigt den Grund, hat keinen Schalter und leitet niemanden an, bis er repariert ist.
 
 ## Ein Leitfaden aus einem Projekt {#a-runbook-from-a-project}
 
-Ein Repository kann Leitfäden für sein eigenes Projekt in seinem Ordner `.infinitary` aufbewahren (siehe [Projektdateien](/de/project-files/#runbooks)).
+Ein Repository kann Leitfäden für sein eigenes Projekt in seinem Ordner `.heygm` aufbewahren (siehe [Projektdateien](/de/project-files/#runbooks)).
 Jeder davon steht unter **Aus deinen Projekten**, mit dem Repository und der Version, aus der er stammt, und ist zu Beginn aus.
 
 Schaltest du ihn ein, fragt dich zuerst eine Karte, etwa „Release hinzufügen?“.

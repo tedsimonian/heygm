@@ -1,6 +1,6 @@
 # The docs index
 
-This folder is how Infinitary is built, checked and decided, for crewmates and contributors, and it is never published; the public help for people who use the app is in `docs-site/`.
+This folder is how HeyGM is built, checked and decided, for crewmates and contributors, and it is never published; the public help for people who use the app is in `docs-site/`.
 
 One line per page under `docs/`, saying what the page owns.
 Each page holds how the project works now, in the present tense; `primitives/README.md` lists the reusable contracts these pages compose.
@@ -49,7 +49,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `vocabulary.md`: the code side of the plain-language words; the rule and table are the design skill's `copy/Vocabulary.prompt.md`.
 - `i18n.md`: the language fact, the message catalog, the shipped languages and translating every new word in the same change.
 - `contract.md`: the published contract `contract.json`, its version rule and the scripted client.
-- `infinitary-rename.md`: the names the rename from Firstmate 3000 writes and still reads, and the old-name ledger.
+- `heygm-rename.md`: the names the rename from Firstmate 3000 writes and still reads, and the old-name ledger.
 - `saved-data-compatibility.md`: where state lives for each build, and how saved data stays readable across versions.
 
 ## The first mate, the crew and their guidance
@@ -69,12 +69,11 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `sequences.md`: how the first mate works an ask through opinionated steps without a workflow engine.
 - `programs.md`: programs, tasks whose steps a script decides.
 - `runbooks.md`: runbooks, the bundled guidance root, typed crew reach, skill precedence and switches.
-- `from-firstmate.md`: the Moving from kunchenguid/firstmate runbook, its read-only survey, landing rule and mapping into Infinitary.
 - `lessons.md`: the teach kind, the lessons guide, learner and progress files and the lesson card.
 - `knowledge.md`: what the captain keeps for later work: personal context and saved references.
 - `personal-resources.md`: the personal instructions and skills switch.
 - `automation.md`: Automation rules the first mate runs: schedules and events.
-- `project-files.md`: Automation rules a repository declares in its own `.infinitary` folder, read from its default branch and run only as text the captain approved.
+- `project-files.md`: Automation rules a repository declares in its own `.heygm` folder, read from its default branch and run only as text the captain approved.
 - `integrations.md`: integrations, how every surface reaches a service outside the person's projects, and GitHub's events.
 - `secrets.md`: secrets, their custody and exact-operation authority.
 - `tool-repetition.md`: how repeated completed operations are noticed.
@@ -92,7 +91,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `task-tags.md`: a project's tags, the tags a task carries and who set each.
 - `task-graph.md`: parents, links and the ready query.
 - `task-retention.md`: compaction, export and the session footprint.
-- `reset.md`: Reset Infinitary, which takes this computer's Infinitary back to how it was just installed.
+- `reset.md`: Reset HeyGM, which takes this computer's HeyGM back to how it was just installed.
 - `card-authoring.md`: the card body contract between agents and the card surface.
 - `card-threads.md`: cards as threads between the captain and the card's author.
 - `card-evidence.md`: the record of what each card offered and what the captain chose.
@@ -119,7 +118,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `personal-panels.md`: writing panels: the library, skills, lint, build loop and switch.
 - `subscriptions-tab.md`: the Subscriptions tab and the honesty rules its rows keep.
 - `usage.md`: Settings → Usage and the usage ledger's models and estimates.
-- `usage-report.md`: Infinitary's own usage report to a company's or a person's collector, one format per destination.
+- `usage-report.md`: HeyGM's own usage report to a company's or a person's collector, one format per destination.
 - `audit-stream.md`: the crew's pages, downloads, integration calls and shell commands, sent to an organization's managed collector.
 - `crash-file.md`: the crash file kept on the computer when the app crashes, what it holds and how many stay.
 - `freeze-recorder.md`: the freeze recorder, its watchdog thread and the freeze journey.
@@ -144,12 +143,12 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `connection.md`: the connection paired devices use.
 - `view.md`: the app as a view of another Mac.
 - `helper.md`: running work for another computer with no window, and the one writer of each store under `userData/work/`.
-- `harness-policies.md`: Infinitary as the harness, each control it provides beside Claude Code's and Codex's, what Claude Code and Antigravity still enforce, and the Claude permission mode chosen from a Claude Code policy.
+- `harness-policies.md`: HeyGM as the harness, each control it provides beside Claude Code's and Codex's, what Claude Code and Antigravity still enforce, and the Claude permission mode chosen from a Claude Code policy.
 - `managed-policy.md`: the administrator policy an organization sets on a computer, its sources, the strictest-wins merge and its Settings rows.
 - `hooks.md`: the person's own Claude Code hooks, run at the action gate before and after each crewmate call on every model, the Hooks row, kept copies and the wire.
 - `action-gate.md`: the one gate every crewmate tool call passes on every model, its order, the reviewer and its evals, the captain's yes for one call, and its timeline lines.
-- `run.md`: Infinitary started by a command with no window.
-- `phone-push.md`: card pushes to a phone, and what Infinitary's relay receives.
+- `run.md`: HeyGM started by a command with no window.
+- `phone-push.md`: card pushes to a phone, and what HeyGM's relay receives.
 - `ios.md`: the native iPhone and iPad reader, its checks and TestFlight.
 - `android.md`: the Android app's phases from MVP to iPhone parity, its architecture, and the parity ledger.
 - `android-build.md`: the Android app's Gradle project, its versions, and the files the phone generators write for it.
@@ -177,7 +176,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `release-notes.md`: the release notes ledger, version tracking and the startup note.
 - `alpha.md`: alpha, stable and public downloads, cutting an alpha and promoting one.
 - `local-code-signing.md`: local code signing on macOS.
-- `mac-installation.md`: installing and updating Infinitary on a Mac.
+- `mac-installation.md`: installing and updating HeyGM on a Mac.
 - `windows.md`: the Windows installer and its checks.
 - `windows-private-files.md`: private files on Windows.
 - `windows-feasibility.md`: observations from the Windows feasibility work.
@@ -188,7 +187,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 ## Sharing and data
 
 - `sharing.md`: Diagnostics and contribution, and what leaves the computer.
-- `feedback.md`: `/feedback`, the issue a person reviews and publishes on Infinitary's own project.
+- `feedback.md`: `/feedback`, the issue a person reviews and publishes on HeyGM's own project.
 - `dev-observe.md`: Observe, development observability in development and alpha builds.
 - `provenance-capture.md`: prospective provenance capture on the task record.
 - `corpus-export.md`: the corpus export.

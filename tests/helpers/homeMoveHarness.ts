@@ -53,7 +53,7 @@ export function sh(cwd: string, ...args: string[]): string {
  * with a branch and a remote, and a conversation file of a crewmate's.
  */
 export function oldHome() {
-  const root = scratchDir("infinitary-home-move-old-");
+  const root = scratchDir("heygm-home-move-old-");
   const userData = join(root, "data");
   const homeDir = join(root, "home");
   const project = join(root, "code", "website");
@@ -131,7 +131,7 @@ export function destination(
   /** Start at login there, given its data folder and home folder; absent, it can set none. */
   homeAtLogin?: (homeData: string, homeDir: string) => HomeAtLogin,
 ) {
-  const root = scratchDir("infinitary-home-move-new-");
+  const root = scratchDir("heygm-home-move-new-");
   const homeData = join(root, "data");
   const homeDir = join(root, "home");
   mkdirSync(join(homeData, "work"), { recursive: true });

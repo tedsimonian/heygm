@@ -16,7 +16,7 @@ type Step = {
   env: { ANDROID_JOURNEY_PASSES: string; CLASSES: string };
   with: { path: string; key: string; "restore-keys": string };
 };
-const { jobs } = loadYamlFile(".github/workflows/android.yml") as {
+const { jobs } = loadYamlFile(".github/upstream-workflows/android.yml") as {
   jobs: { journeys: { steps: Step[] } };
 };
 function step(id: string): Step {

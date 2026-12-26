@@ -45,11 +45,11 @@ Rien n’est envoyé.
 - **Une fois** s’exécute à une date et une heure.
 - **Quand quelque chose se produit** s’exécute chaque fois que quelque chose de nouveau se produit, comme **Une tâche se termine**, **Le travail atteint un tag**, ou un événement venant de quelque chose que vous avez connecté dans les Réglages.
 
-**Le travail atteint un tag** se produit dès qu’un des tags de votre projet contient tout le travail fusionné des tâches que vous nommez, et il indique quel tag. Vous pouvez donner un motif de nom de tag, comme `^v[0-9]`, pour que seuls comptent les tags dont le nom correspond. Infinitary regarde toutes les 5 minutes, et un tag créé pendant que l’app était fermée compte au passage suivant.
+**Le travail atteint un tag** se produit dès qu’un des tags de votre projet contient tout le travail fusionné des tâches que vous nommez, et il indique quel tag. Vous pouvez donner un motif de nom de tag, comme `^v[0-9]`, pour que seuls comptent les tags dont le nom correspond. HeyGM regarde toutes les 5 minutes, et un tag créé pendant que l’app était fermée compte au passage suivant.
 
-**Sa réponse change** surveille une lecture de quelque chose que vous avez connecté, comme un chemin GitHub, un outil d’un serveur MCP ou une lecture Google, et ne s’exécute que lorsque sa réponse diffère du dernier coup d’œil. Chaque exécution liste les lignes ajoutées et combien ont disparu. **Prévenir quand** choisit tout changement ou seulement les nouvelles lignes, et **Après une exécution** attend 15 minutes avant le coup d’œil suivant ou prévient à chaque changement. Infinitary regarde chaque minute sur GitHub et GitLab et toutes les 5 minutes sur Bitbucket et Google, et attend aussi longtemps que le service le demande. Une lecture qui vous demande d’abord n’est faite qu’une fois l’automatisation activée.
+**Sa réponse change** surveille une lecture de quelque chose que vous avez connecté, comme un chemin GitHub, un outil d’un serveur MCP ou une lecture Google, et ne s’exécute que lorsque sa réponse diffère du dernier coup d’œil. Chaque exécution liste les lignes ajoutées et combien ont disparu. **Prévenir quand** choisit tout changement ou seulement les nouvelles lignes, et **Après une exécution** attend 15 minutes avant le coup d’œil suivant ou prévient à chaque changement. HeyGM regarde chaque minute sur GitHub et GitLab et toutes les 5 minutes sur Bitbucket et Google, et attend aussi longtemps que le service le demande. Une lecture qui vous demande d’abord n’est faite qu’une fois l’automatisation activée.
 
-Sous **Quand**, Infinitary indique ce que coûte une automatisation.
+Sous **Quand**, HeyGM indique ce que coûte une automatisation.
 Chaque exécution de **Se répète**, **Tous les jours**, **Les jours choisis** ou **Une fois** est un tour de votre second, même si rien n’a changé : toutes les 15 minutes, cela fait environ 96 tours par jour.
 Une automatisation sur **Sa réponse change** vérifie sans entamer votre quota, et seul un changement est un tour, 4 par heure au plus avec **Attendre 15 minutes**.
 Pour apprendre quelque chose plus tôt que toutes les 15 minutes, surveillez sa réponse au lieu de répéter une vérification.
@@ -95,16 +95,16 @@ Elle disparaît quand vous désactivez sa procédure dans les **Réglages**, pui
 
 ## Automatisations issues des fichiers d'un projet {#automations-from-a-projects-files}
 
-Un projet peut garder des automatisations à côté de son code, dans un dossier `.infinitary` à la racine de son dépôt.
-Chaque automatisation tient en deux fichiers dans `.infinitary/rules` : un fichier `.json` avec son nom et le moment où elle s'exécute, et un fichier `.md` avec sa consigne.
-Infinitary les lit sur la branche par défaut du projet et les affiche ici comme brouillons, qui ne s'exécutent qu'une fois que vous les activez.
-Pour en changer une, modifiez ses fichiers : une modification qu'Infinitary n'a pas fusionnée attend **Appliquer** sur la page de l'automatisation.
+Un projet peut garder des automatisations à côté de son code, dans un dossier `.heygm` à la racine de son dépôt.
+Chaque automatisation tient en deux fichiers dans `.heygm/rules` : un fichier `.json` avec son nom et le moment où elle s'exécute, et un fichier `.md` avec sa consigne.
+HeyGM les lit sur la branche par défaut du projet et les affiche ici comme brouillons, qui ne s'exécutent qu'une fois que vous les activez.
+Pour en changer une, modifiez ses fichiers : une modification qu'HeyGM n'a pas fusionnée attend **Appliquer** sur la page de l'automatisation.
 Voir [Fichiers du projet](/fr/project-files/#automations) pour un exemple, chaque horaire et ses limites.
 
-## Quand Infinitary est fermé {#when-infinitary-is-closed}
+## Quand HeyGM est fermé {#when-heygm-is-closed}
 
-Les automatisations ne s’exécutent que lorsqu’Infinitary est ouvert et que l’ordinateur est éveillé.
-Si une heure passe pendant qu’il est fermé, l’automatisation s’exécute une fois à la réouverture d’Infinitary, et la consigne indique combien de fois elle a été manquée.
+Les automatisations ne s’exécutent que lorsqu’HeyGM est ouvert et que l’ordinateur est éveillé.
+Si une heure passe pendant qu’il est fermé, l’automatisation s’exécute une fois à la réouverture d’HeyGM, et la consigne indique combien de fois elle a été manquée.
 
 ## Historique {#history}
 

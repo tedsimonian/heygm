@@ -441,7 +441,7 @@ describe("the order the outbox writes frames in", () => {
     const { socket, out } = outbox({ pieceBytes: 64, aheadTrips: 2 });
     const busy = result(1, 400);
     out.send(busy.text, undefined, busy.about);
-    // A device from before the Infinitary rename reads the old spelling (docs/connection.md, "Two spellings").
+    // A device from before the HeyGM rename reads the old spelling (docs/connection.md, "Two spellings").
     const older = { seq: 1, channel: "inf:cards", spelling: "fm" } as const;
     const newer = { ...older, seq: 2 };
     const cards = channelIn("inf:cards", "fm");

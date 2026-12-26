@@ -1,5 +1,5 @@
-import type { PanelProps, StoreValue } from "@infinitary/contracts";
-import { Button, Input } from "@infinitary/ui";
+import type { PanelProps, StoreValue } from "@heygm/contracts";
+import { Button, Input } from "@heygm/ui";
 import { useEffect, useState } from "react";
 import { useSoundRule } from "../sound";
 

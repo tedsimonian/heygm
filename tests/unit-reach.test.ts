@@ -85,7 +85,7 @@ describe("local direct unit reach", () => {
     ];
     // phone-order.test.ts reads every workflow's job names through
     // tests/helpers/ciJobNames.ts, a declared reader since INF-7820's audit.
-    expect(directUnitReach([".github/workflows/ci.yml"], readers, root)).toEqual([
+    expect(directUnitReach([".github/upstream-workflows/ci.yml"], readers, root)).toEqual([
       "tests/phone-order.test.ts",
       "tests/release-workflows-main-check.test.ts",
       "tests/unit-repeats-workflow.test.ts",
@@ -103,7 +103,7 @@ describe("local direct unit reach", () => {
     ).toEqual(["tests/release-workflows-resolve.test.ts"]);
     expect(
       directUnitReach(
-        [".github/workflows/republish-casks.yml"],
+        [".github/upstream-workflows/republish-casks.yml"],
         ["tests/release-workflows-pr-checks.test.ts"],
         root,
       ),
@@ -229,7 +229,7 @@ describe("local direct unit reach", () => {
   // request check and failed the merge batch: the freshness test reads the
   // contracts only through the generator's path, so it declares that read.
   it("routes the personal contracts' freshness test to the PR check when the contracts change", () => {
-    const freshness = "src/core/personal/infinitaryEnv.test.ts";
+    const freshness = "src/core/personal/heygmEnv.test.ts";
     const contracts = relative(root, CONTRACTS_PATH);
     expect(directUnitReach([contracts], [freshness], root)).toEqual([freshness]);
     expect(selectLinuxReach([contracts], root).run).toContain(freshness);
@@ -406,8 +406,8 @@ describe("local direct unit reach", () => {
     "src/core/orchestrator/starts.queued.test.ts",
   ];
   it.each([
-    [".github/workflows/ci.yml", workflowReaders],
-    [".github/workflows/release.yml", workflowReaders],
+    [".github/upstream-workflows/ci.yml", workflowReaders],
+    [".github/upstream-workflows/release.yml", workflowReaders],
     ["src/core/storage/migrations.ts", migrationReaders],
     // INF-17172: a new migration is a file of its own, further from the same readers.
     ["src/core/storage/migration-steps/watch-read-yes.ts", migrationReaders],
@@ -1172,7 +1172,7 @@ describe("local direct unit reach", () => {
     // every Mac packaging job to build the helper reads these by folder listing and built path.
     [
       [
-        ".github/workflows/release.yml",
+        ".github/upstream-workflows/release.yml",
         "electron-builder.yml",
         "scripts/build-tailscale.ts",
         "scripts/verify-app.sh",
@@ -1298,16 +1298,11 @@ describe("local direct unit reach", () => {
   it.each([
     [
       [
-        "android/app/src/main/kotlin/com/getinfinitary/app/CardMedia.kt",
-        "android/app/src/main/kotlin/com/getinfinitary/app/PhonePhotos.kt",
+        "android/app/src/main/kotlin/com/heygm/app/CardMedia.kt",
+        "android/app/src/main/kotlin/com/heygm/app/PhonePhotos.kt",
       ],
     ],
-    [
-      [
-        "ios/Infinitary/InfinitaryApp/CardMediaView.swift",
-        "ios/Infinitary/InfinitaryApp/PhoneWaitingPhotos.swift",
-      ],
-    ],
+    [["ios/HeyGM/HeyGMApp/CardMediaView.swift", "ios/HeyGM/HeyGMApp/PhoneWaitingPhotos.swift"]],
   ])("routes the phone phrase test to the PR check for %j", (changed) => {
     const phrases = "tests/phone-phrase-parity.test.ts";
     for (const file of changed) expect(directUnitReach([file], [phrases], root)).toEqual([phrases]);
@@ -1356,8 +1351,8 @@ describe("the read ledger", () => {
     // A test that lists every test file, as the chooser's own gate does.
     report("tests/unit-reach.test.ts", { listsTests: true }),
     report("tests/phone-phrase-parity.test.ts", {
-      lists: ["ios/Infinitary/InfinitaryApp"],
-      listed: { "ios/Infinitary/InfinitaryApp": ["Screen.swift"] },
+      lists: ["ios/HeyGM/HeyGMApp"],
+      listed: { "ios/HeyGM/HeyGMApp": ["Screen.swift"] },
     }),
   ];
   const kept = mkdtempSync(join(tmpdir(), "read-ledger-"));
@@ -1454,12 +1449,12 @@ describe("the read ledger", () => {
   it("selects the tests that listed the folder a new file is in", () => {
     const ledger = ledgerFromReports(reports, undefined, () => true, everyTest);
     const walkers = ["tests/phone-phrase-parity.test.ts", "tests/phone-order.test.ts"];
-    expect(
-      directUnitReach(["ios/Infinitary/InfinitaryApp/Added.swift"], walkers, root, "", ledger),
-    ).toEqual(["tests/phone-phrase-parity.test.ts"]);
-    expect(
-      directUnitReach(["ios/Infinitary/InfinitaryApp/Screen.swift"], walkers, root, "", ledger),
-    ).toEqual([]);
+    expect(directUnitReach(["ios/HeyGM/HeyGMApp/Added.swift"], walkers, root, "", ledger)).toEqual([
+      "tests/phone-phrase-parity.test.ts",
+    ]);
+    expect(directUnitReach(["ios/HeyGM/HeyGMApp/Screen.swift"], walkers, root, "", ledger)).toEqual(
+      [],
+    );
   });
 
   it("gives an owner split out of a module that alone imports it the tests that module reaches", () => {

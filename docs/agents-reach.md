@@ -64,14 +64,14 @@ A hold the captain's words pass often is the signal that it rests on a verdict: 
 
 ## The weekly audit
 
-An Automation rule (`docs/automation.md`) asks the first mate every week to start a task in the Infinitary project that runs this audit.
+An Automation rule (`docs/automation.md`) asks the first mate every week to start a task in HeyGM contributors that runs this audit.
 The host knows nothing of it: the rule is the captain's, a saved prompt like any other, and this section is the procedure its crewmate follows.
 The first mate saves the rule as a draft, and the captain turns it on in Settings → Automation, where the captain can change any part of it:
 
 - Name: Weekly reach audit.
 - Schedule: every Monday at 9:00 AM, America/Los_Angeles (the captain chose every week on INF-484).
-- Project: Infinitary.
-- Prompt: "Start a task in Infinitary that runs the weekly reach audit in docs/agents-reach.md ("The weekly audit") for the week up to {{scheduled time}}.
+- Project: HeyGM.
+- Prompt: "Start a task in HeyGM that runs the weekly reach audit in docs/agents-reach.md ("The weekly audit") for the week up to {{scheduled time}}.
   It answers on a card and changes no code."
 
 The audit is an answer: its crewmate ships nothing, and its card is the deliverable.
@@ -93,7 +93,7 @@ It runs five steps.
    A refusal on a line of several commands goes to the command that printed it where the output shows which (the command tool's heads, the line's one call, or a line of commands joined by `;` that exited with the last one's code); otherwise it is counted under the line's tools together, such as `close_card or tasks`.
    The browser's and the other task commands (any other `-axi` program) print refusals in the same shape, so on a line that runs one of them neither the one call nor matching numbers place a refusal.
    A refusal there is left out under that program's head in the command tool, or on a `;` line whose last app command exited with neither refusal code.
-   Any other refusal there counts under the app tools and that program together, such as `read_workflow or infinitary-browser-axi`.
+   Any other refusal there counts under the app tools and that program together, such as `read_workflow or heygm-browser-axi`.
    A Pi shell line that became a background job is counted from its exit wake's tail, joined with what its receipt already showed so a refusal both show counts once.
    When the next command of a program prints an earlier verb's kept refusal instead of running (`docs/axi-commands.md`, "A shell's limit"), the refusal counts on the call that printed `running:`, in its own words, or under the verb's tool when no line shows that call; the command that printed it counts as a read, never as the retry.
    The report says how many refusals came through the app's commands.
@@ -127,9 +127,9 @@ One with no project runs in an empty folder of its own, `crewmates/<taskId>/read
   It is told so, and asks the first mate with `needs_firstmate` for each of the captain's facts it needs before asking the captain; the report wake carries the first mate's half (`READER_FACTS_WORDS`, `src/core/orchestrator/reportWakes.ts`): search saved knowledge, start a read-only crewmate on a project that may hold the rest, and steer the reader with each fact found, with its value and where, or not found.
   Only facts not found, and what only the captain can confirm, reach its card.
 - It reaches the captain's integrations through two tools of its own, `integrations` and `use_integration` (`readerIntegrationsToolFor`, `READER_USE_INTEGRATION_TOOL`), under the same rules as every task (`IntegrationsService.forReader`), with three of its own ("A reader's integrations" in `docs/integrations.md`).
-- Where its runtime's switch serves commands (`docs/axi-commands.md`, "The switch"), it holds those same tools as the app's commands, its own three as `infinitary-app-axi integrations`, `use-integration` and `web-read`, run through one command tool over them (`heldCommandTool`, `docs/axi-commands.md`, "With no task channel"): still no shell and no channel grant, every tool's own fence and refusal, and no file read, so a reader on commands reaches nothing a reader on tools cannot.
+- Where its runtime's switch serves commands (`docs/axi-commands.md`, "The switch"), it holds those same tools as the app's commands, its own three as `heygm-app-axi integrations`, `use-integration` and `web-read`, run through one command tool over them (`heldCommandTool`, `docs/axi-commands.md`, "With no task channel"): still no shell and no channel grant, every tool's own fence and refusal, and no file read, so a reader on commands reaches nothing a reader on tools cannot.
   A computer that runs work serves it so only when it lists the `app-command-tool` contract change, and otherwise serves it its tools.
-  Its command tool answers the task record's reads, `infinitary-task-axi tasks` and `conversation` among them, `REFUSED` with words saying it asks the first mate with `report --needs-firstmate` for each fact and that its own report, progress and followup still pass (`READER_RECORD_REFUSALS`, `docs/axi-commands.md`, "Reading a review window").
+  Its command tool answers the task record's reads, `heygm-task-axi tasks` and `conversation` among them, `REFUSED` with words saying it asks the first mate with `report --needs-firstmate` for each fact and that its own report, progress and followup still pass (`READER_RECORD_REFUSALS`, `docs/axi-commands.md`, "Reading a review window").
 - `github_read` reaches only its own project, through the project's own sign-in, and a reader with no project is refused every read and write there before any sign-in is chosen, never falling back to the github.com sign-in an ordinary task with no project uses; and every answer comes fenced whole under its host's label, `github-data`, `gitlab-data` or `bitbucket-data` (`readerFenceLabel`), the way Google's words are (`docs/integrations.md`, "Data from outside"), with a fresh fence each read.
   Fencing the whole answer, not only the words of authors who cannot write to the project, keeps the host from judging who is trusted.
   Its answer must reach the model whole, since its fence refuses the temporary folder a long answer is saved to: a listing past that length, measured after the `fields` a read names are kept (`docs/forge.md`, "The gateway"), is read again at the largest page that fits (`smallerPage`), and an answer no page fits is refused with words on asking for less.
@@ -138,7 +138,7 @@ One with no project runs in an empty folder of its own, `crewmates/<taskId>/read
 - `web_read` reads one public web page as text (`ReaderWebService`, `src/core/orchestrator/readerWeb.ts`), under "Web pages" below.
 - It writes no file, so its instructions name no evidence, temporary or card body folder: its card bodies go inline.
   It can never open an email's attachment or any other file an integration saves, and the first mate's `unsafe_data_reader` parameter says so, so a request that needs one starts an ordinary task.
-- Another agent's query over the record's views (`infinitary-task-axi sql`) reads its words, its cards' words and every title it wrote, as `(reader words: read <KEY> by key)`, so a query serves nothing a by-key read of the same task would not serve marked, and a held card of no task, such as an automation run's card, reads `(reader words: read card <id> by id)`, which the card read serves marked; its rows still count (`docs/ui-plugins.md`, "Agents' queries").
+- Another agent's query over the record's views (`heygm-task-axi sql`) reads its words, its cards' words and every title it wrote, as `(reader words: read <KEY> by key)`, so a query serves nothing a by-key read of the same task would not serve marked, and a held card of no task, such as an automation run's card, reads `(reader words: read card <id> by id)`, which the card read serves marked; its rows still count (`docs/ui-plugins.md`, "Agents' queries").
 - Each of its cards carries one line, drawn by the app from its task's shape, saying it reads words anyone can write, so a link or request there may come from a stranger (`Card.unsafeData`).
 - It runs on a computer that runs work only when that computer lists the `fenced-reader` contract change: the home sends its spec `fenced` there, that computer's own session factories build the same fence, its shell grants none of the app's commands, and its `integrations`, `use_integration` and `web_read` are asked of the home, which answers them under the reader's rules and fences (`inf:work:reader-integrations`, `inf:work:reader-use-integration`, `inf:work:web-read`).
   Placement keeps it on this computer when it has no project, since only this computer gives it the empty folder (`TaskPlacement.runsOnlyHere`), when its Runs on names a computer without that change, and under Automatic, which never compares computers for it (`TaskPlacement.runsOnFor`); an open of a fenced spec on such a computer, once it is in reach, is refused as behind (`PlacedOpens.open`, `askedSpec`).
@@ -191,7 +191,7 @@ What it says reaches the first mate between `reader-data` marks (`src/core/orche
 - Its report refuses `recovery_ways`, `work_wait`, `result` and `check_back`, and a reader takes no `result_schema`: each is free text the host would pass on unmarked, so what it would say goes in the report's own words.
 
 The marks and their reminders speak to agents, so the captain's screens show the reader's words alone.
-Every read the home serves them - the board and its pushes, a key lookup, a search and the record with its Activity and timeline, which the Mac, both phones, other computers and the captain's `infinitary-axi` draw - takes the `reader-data` marks and reminders out (`withoutReaderMarksIn`, `withoutFences` in `src/shared/outsideData.ts`), while the saved record and every agent read keep them.
+Every read the home serves them - the board and its pushes, a key lookup, a search and the record with its Activity and timeline, which the Mac, both phones, other computers and the captain's `heygm-axi` draw - takes the `reader-data` marks and reminders out (`withoutReaderMarksIn`, `withoutFences` in `src/shared/outsideData.ts`), while the saved record and every agent read keep them.
 The timeline takes them out before it cuts a summary to its first line, so a follow-up's filing line names why rather than the first reminder.
 
 ### A reader's offer rows

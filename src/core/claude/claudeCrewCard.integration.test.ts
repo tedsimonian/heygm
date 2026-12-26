@@ -86,7 +86,7 @@ function emitsTheCompletionDecision(): void {
 
 describe("a Claude crewmate's completion decision, on the real client", () => {
   it("reaches the host with the merge declared alone, no label, and its risk whole", async () => {
-    const home = scratchDir("infinitary-claude-crew-card-");
+    const home = scratchDir("heygm-claude-crew-card-");
     const stub = writeMockClaudeClient(home, {
       turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0 },
     });
@@ -94,7 +94,7 @@ describe("a Claude crewmate's completion decision, on the real client", () => {
     mkdirSync(cwd, { recursive: true });
     const factory = createClaudeSessionFactory({
       configDir: join(home, ".claude"),
-      env: () => ({ PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub }),
+      env: () => ({ PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: stub }),
       clock: manualClock(),
     });
     const delegate = crewmateToolDelegate();

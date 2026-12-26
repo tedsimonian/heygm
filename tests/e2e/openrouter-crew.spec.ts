@@ -57,7 +57,7 @@ test("a crewmate on an install signed in only to OpenRouter runs on an OpenRoute
     modelsJson: (port) => mockProviderOverrideModelsJson(port, "openrouter"),
     scenarios: [destinationStory(true)],
     prepareHome: gitIdentityHome("OpenRouter Crew", "openrouter-crew@localhost"),
-    env: { INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")) },
+    env: { HEYGM_CLAUDE_CLI: writeMockClaudeClient(scratchDir("heygm-claude-stub-")) },
   });
   try {
     const { app, page, mockProvider } = launched;
@@ -76,7 +76,7 @@ test("a crewmate on an install signed in only to OpenRouter runs on an OpenRoute
       await aside.getByRole("button", { name: "Submit" }).click();
       await expect(input).toBeEnabled();
       await committedStageGreeting(page);
-      const accounts = await page.evaluate(() => window.infinitary.accounts.list());
+      const accounts = await page.evaluate(() => window.heygm.accounts.list());
       expect(accounts.map((account) => account.providerId)).toEqual(["openrouter"]);
     });
 
@@ -89,7 +89,7 @@ test("a crewmate on an install signed in only to OpenRouter runs on an OpenRoute
       await add.getByRole("button", { name: "Start project" }).click();
       await expect
         .poll(async () =>
-          (await page.evaluate(() => window.infinitary.repos.list())).some(
+          (await page.evaluate(() => window.heygm.repos.list())).some(
             (repo) => repo.name === PROJECT,
           ),
         )
@@ -108,10 +108,10 @@ test("a crewmate on an install signed in only to OpenRouter runs on an OpenRoute
       await putAwayFirstCrewmateNote(page);
       const card = shownCard(page, DESTINATION_STORY_TITLE);
       await expect(card).toBeVisible({ timeout: 60_000 });
-      const board = await page.evaluate(() => window.infinitary.tasks.board());
+      const board = await page.evaluate(() => window.heygm.tasks.board());
       const task = board.tasks.find((row) => row.key === key);
       if (!task) throw new Error("The started task is not on the board.");
-      const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), task.id);
+      const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), task.id);
       // Routing chose one of OpenRouter's listed aliases, at the medium slot
       // the fallback placed it in.
       expect(detail?.model).toMatch(/^openrouter\/~/);

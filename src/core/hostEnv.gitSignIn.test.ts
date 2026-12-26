@@ -35,7 +35,7 @@ import { resolveBundledGit } from "./workspace/bundledGit";
  *   fetch-only one other children carry. A git with no key gets nothing.
  */
 
-const HELPER = join(__dirname, "../../resources/git-credential-infinitary");
+const HELPER = join(__dirname, "../../resources/git-credential-heygm");
 const TOKEN = "gho_app_sign_in";
 
 let tls: { key: string; cert: string };
@@ -43,7 +43,7 @@ let server: Server | undefined;
 let route: GitRouteHandle | undefined;
 
 beforeAll(() => {
-  const dir = scratchDir("infinitary-git-tls-");
+  const dir = scratchDir("heygm-git-tls-");
   execFileSync(
     "openssl",
     [
@@ -94,7 +94,7 @@ async function challengingHost(): Promise<{ port: number; auths: string[] }> {
 
 /** The app's route over sign-ins held in this process, `signedIn` read at each spawn and request. */
 async function setup(signedIn: Map<string, { user: string; token: string }>, port: number) {
-  const home = scratchDir("infinitary-git-home-");
+  const home = scratchDir("heygm-git-home-");
   // The person's own git config carries a helper that would answer with
   // another sign-in: the app must never let it speak for its host.
   const globalConfig = join(home, "gitconfig");
@@ -273,11 +273,11 @@ describe("the shipped credential helper", () => {
   };
 
   it("prints the task's own key from its file, and nothing for any other action or a missing file", () => {
-    const dir = scratchDir("infinitary-git-key-");
+    const dir = scratchDir("heygm-git-key-");
     const file = join(dir, "key");
     const key = "0123456789abcdef".repeat(4);
     writeFileSync(file, key, { mode: 0o600 });
-    expect(ask({ [GIT_KEY_ENV]: file })).toBe(`username=infinitary\npassword=${key}\n`);
+    expect(ask({ [GIT_KEY_ENV]: file })).toBe(`username=heygm\npassword=${key}\n`);
     expect(ask({ [GIT_KEY_ENV]: file }, "store")).toBe("");
     expect(ask({ [GIT_KEY_ENV]: join(dir, "gone") })).toBe("");
     expect(ask({})).toBe("");

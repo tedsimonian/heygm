@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 import { cardPlaceWords } from "@shared/cardPlace";
 import { INBOX_WORDS } from "@shared/integrations";
 import { decode } from "@toon-format/toon";
-import { INFINITARY_COMMAND } from "../../src/core/integrations";
+import { HEYGM_COMMAND } from "../../src/core/integrations";
 import { runCardIdOf } from "../../src/core/orchestrator/runCards";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
@@ -31,7 +31,7 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  *   command, against the running app, name the row's place each time.
  * - Platform prerequisites: `/bin/sh`, which the command's line runs in.
  * - Shared resources: none; the command's link goes into a scratch folder
- *   through `INFINITARY_INBOX_LINK_DIR`.
+ *   through `HEYGM_INBOX_LINK_DIR`.
  */
 
 const RULE = "r-weekly-reach";
@@ -52,7 +52,7 @@ const WAITING = "card-reply-waits";
  * stack, and one waiting for its author to answer the captain's reply.
  */
 function fixture(more = false): string {
-  const userDataDir = scratchDir("infinitary-card-places-");
+  const userDataDir = scratchDir("heygm-card-places-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const worktreeDir = join(userDataDir, "worktrees", "export");
@@ -147,7 +147,7 @@ async function linkedCommand(app: LaunchedApp["app"], page: LaunchedApp["page"],
   await focusOn(link);
   await pressKey(link, "Enter");
   await expect(door.locator('[data-inbox-link="linked"]')).toContainText(
-    INBOX_WORDS.linked(join(linkDir, INFINITARY_COMMAND)),
+    INBOX_WORDS.linked(join(linkDir, HEYGM_COMMAND)),
   );
   const line = (await door.locator("[data-inbox-line]").textContent()) ?? "";
   await leaveSettings(page);
@@ -166,16 +166,16 @@ test.afterEach(async () => {
 });
 
 test("the command says a row of an automation card put aside is inside it, aside, and on the stack once it is back", async () => {
-  const linkDir = scratchDir("infinitary-card-places-link-");
+  const linkDir = scratchDir("heygm-card-places-link-");
   launched = await launchApp({
     userDataDir: fixture(),
     withMockProvider: true,
-    env: { INFINITARY_INBOX_LINK_DIR: linkDir },
+    env: { HEYGM_INBOX_LINK_DIR: linkDir },
   });
   const { app, page } = launched;
   const { read, listed, line } = await linkedCommand(app, page, linkDir);
 
-  const runCard = (await page.evaluate(() => window.infinitary.cards.list())).find(
+  const runCard = (await page.evaluate(() => window.heygm.cards.list())).find(
     (card) => card.id === RUN_CARD,
   );
   if (!runCard) throw new Error("the automation drew no card for its run");
@@ -197,7 +197,7 @@ test("the command says a row of an automation card put aside is inside it, aside
   // The row is answered on its automation card, so a press naming the row points there.
   expect(await sh(`${line} card act ${ROW} send`)).toContain(`card show ${RUN_CARD}`);
 
-  await page.evaluate((id) => window.infinitary.cards.minimize(id, false), RUN_CARD);
+  await page.evaluate((id) => window.heygm.cards.minimize(id, false), RUN_CARD);
   await showCard(page, runCard.title);
   await expect
     .poll(async () => (await listed()).map((row) => [row.id, row.place]))
@@ -222,16 +222,16 @@ test("the command says a row of an automation card put aside is inside it, aside
  * - Platform prerequisites and shared resources: as the test above.
  */
 test("the command puts a row's automation card aside, brings cards forward, and leaves a waiting card waiting", async () => {
-  const linkDir = scratchDir("infinitary-card-moves-link-");
+  const linkDir = scratchDir("heygm-card-moves-link-");
   launched = await launchApp({
     userDataDir: fixture(true),
     withMockProvider: true,
-    env: { INFINITARY_INBOX_LINK_DIR: linkDir },
+    env: { HEYGM_INBOX_LINK_DIR: linkDir },
   });
   const { app, page } = launched;
   const { read, listed } = await linkedCommand(app, page, linkDir);
   const titleOf = async (id: string) => {
-    const card = (await page.evaluate(() => window.infinitary.cards.list())).find(
+    const card = (await page.evaluate(() => window.heygm.cards.list())).find(
       (one) => one.id === id,
     );
     if (!card) throw new Error(`no open card ${id}`);
@@ -261,7 +261,7 @@ test("the command puts a row's automation card aside, brings cards forward, and 
   await expect(shownCard(page, plainTitle)).toBeVisible();
 
   // The minus's own request naming the row, as a phone or a call sends it.
-  await page.evaluate((id) => window.infinitary.cards.minimize(id, true), ROW);
+  await page.evaluate((id) => window.heygm.cards.minimize(id, true), ROW);
   await expect
     .poll(async () => (await listed()).filter((row) => row.id === RUN_CARD).map((row) => row.place))
     .toEqual(["aside"]);

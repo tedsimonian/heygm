@@ -50,7 +50,7 @@ const { grades } = await commands.loadReading();
 
 // The hold blocks the command process's event loop, as a read from a starved
 // disk blocks it, for three times the test's limit. A graded run
-// (INFINITARY_PERF_BUDGETS=1) keeps the wall clock, so there the hold fails it.
+// (HEYGM_PERF_BUDGETS=1) keeps the wall clock, so there the hold fails it.
 (grades ? test.fails : test)(
   "a test whose command process is held past its limit still passes",
   { timeout: 1_000 },

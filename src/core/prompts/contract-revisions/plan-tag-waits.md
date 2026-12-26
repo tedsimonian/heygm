@@ -22,11 +22,11 @@ From `node scripts/served-sentences.ts`; the outside-actions guide and the card 
 
 ### Crewmate
 
-1. tool emit_card · required_actions, and command infinitary-card-axi emit · --required-actions
+1. tool emit_card · required_actions, and command heygm-card-axi emit · --required-actions
    - Before: {question, values} and waits_for?
    - After: {question, values}, waits_for?
    - Mark: kept (the list goes on with "and moment? tag with moment_tag? as a part's").
-2. tool emit_card · parts, and command infinitary-card-axi emit · --parts
+2. tool emit_card · parts, and command heygm-card-axi emit · --parts
    - Before: ... which the part also waits for}.
    - After: ... which the part also waits for, moment?: tag with moment_tag?: a tag name expression, such as ^v[0-9], as update_task sets them: it starts only once a tag, matching moment_tag when given, holds the work it needs merged}.
    - Mark: kept (says all it did, and adds the tag wait).

@@ -17,7 +17,7 @@ const ISSUE_COMMENTS = [
     id: 11,
     user: user("octo-owner"),
     author_association: "OWNER",
-    body: "<!-- infinitary-story:task-1:start -->\n## Why\n...",
+    body: "<!-- heygm-story:task-1:start -->\n## Why\n...",
     created_at: "2026-11-15T16:00:00Z",
     updated_at: "2026-11-15T16:00:00Z",
   },

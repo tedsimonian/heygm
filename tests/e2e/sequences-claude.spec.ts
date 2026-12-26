@@ -31,16 +31,14 @@ test("a cardless reproduction on Claude starts its fix without a captain turn", 
   await input.press("Enter");
   const taskNamed = (title: string) =>
     page.evaluate(
-      async (name) =>
-        (await window.infinitary.tasks.board()).tasks.find((task) => task.title === name),
+      async (name) => (await window.heygm.tasks.board()).tasks.find((task) => task.title === name),
       title,
     );
   await expect.poll(() => taskNamed(SEQ_BUG_YES.fix), { timeout: 30_000 }).toBeDefined();
   const reproduce = await taskNamed(SEQ_BUG_YES.reproduce);
   const fix = await taskNamed(SEQ_BUG_YES.fix);
   if (!reproduce || !fix) throw new Error("The scripted bugfix must file both tasks.");
-  const detail = (id: string) =>
-    page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+  const detail = (id: string) => page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
   await expect.poll(() => detail(fix.id), { timeout: 30_000 }).toMatchObject({ status: "active" });
   await expect
     .poll(() => detail(reproduce.id), { timeout: 30_000 })
@@ -67,7 +65,7 @@ test("a cardless reproduction on Claude starts its fix without a captain turn", 
   const fixBrief = fixBriefReceived();
   expect(fixBrief).toContain(SEQ_REPRODUCED_YES);
   expect(fixBrief).toContain(`grounded in ${reproduce.key}`);
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.heygm.cards.list());
   expect(cards.filter((card) => card.taskId === reproduce.id)).toHaveLength(0);
   writeFileSync(
     test.info().outputPath("handoff.json"),

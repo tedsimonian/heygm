@@ -17,9 +17,9 @@ import { compareSemver } from "../src/shared/semver.ts";
  * certificate and App Store Connect key.
  */
 export const SIGNING_TEAMS: Readonly<Record<string, { identity: string; secrets: string }>> = {
-  "9T2J7MNUP9": { identity: "Developer ID Application: Kun Chen (9T2J7MNUP9)", secrets: "" },
-  Y44V95NP6K: {
-    identity: "Developer ID Application: Infinitary Labs, Inc. (Y44V95NP6K)",
+  "TEAMID0001": { identity: "Developer ID Application: Kun Chen (TEAMID0001)", secrets: "" },
+  TEAMID0000: {
+    identity: "Developer ID Application: HeyGM contributors (TEAMID0000)",
     secrets: "COMPANY_",
   },
 };

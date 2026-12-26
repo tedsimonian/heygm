@@ -42,7 +42,7 @@ async function openRecord(page: Page, key: string, id: string): Promise<void> {
 }
 
 test("a task an open card names is dropped, and the card's crewmate hears it once", async () => {
-  const userDataDir = scratchDir("infinitary-named-task-wake-");
+  const userDataDir = scratchDir("heygm-named-task-wake-");
   const db = openDatabase(userDataDir);
   // TaskService performs boot recovery in its constructor, so construct it only before launch.
   const tasks = new TaskService({ db });
@@ -67,7 +67,7 @@ test("a task an open card names is dropped, and the card's crewmate hears it onc
     await expect
       .poll(
         async () => {
-          const board = await page.evaluate(() => window.infinitary.tasks.board());
+          const board = await page.evaluate(() => window.heygm.tasks.board());
           authorId = board.tasks.find((task) => task.title === NAMED_WAKE_TITLE)?.id ?? "";
           return authorId;
         },
@@ -78,7 +78,7 @@ test("a task an open card names is dropped, and the card's crewmate hears it onc
       .poll(() => tasks.get(authorId)?.outcome, { timeout: 30_000 })
       .toBe(NAMED_WAKE_REPORT);
     const cardOf = async () =>
-      (await page.evaluate(() => window.infinitary.cards.list())).find(
+      (await page.evaluate(() => window.heygm.cards.list())).find(
         (card) => card.id.endsWith(NAMED_WAKE_CARD_ID) && card.taskId === authorId,
       );
     await expect.poll(cardOf, { timeout: 30_000 }).toBeDefined();

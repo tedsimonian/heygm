@@ -29,7 +29,7 @@ export type FcmMessage = {
 };
 
 /**
- * INF-4794: a stand-in for Infinitary's push relay beside the phone test home (docs/phone-push.md). The phone asks
+ * INF-4794: a stand-in for HeyGM's push relay beside the phone test home (docs/phone-push.md). The phone asks
  * it for a grant and the home's real phone sender posts each sealed card to it; it answers as the relay does and
  * hands each card push to the part's simulator as Apple would (`push`). The grant alone comes in its answer, since a
  * simulator delivers no background push. It reads no card: what the home posts stays
@@ -176,10 +176,10 @@ export async function startPhonePushRelay(
 }
 
 /**
- * Points the home's phone sender at the stand-in relay. The Android Phase 2 gate's journey sends through Infinitary's
- * live relay, so its runner sets `INFINITARY_LIVE_PUSH_RELAY` and the sender keeps its own address
+ * Points the home's phone sender at the stand-in relay. The Android Phase 2 gate's journey sends through HeyGM's
+ * live relay, so its runner sets `HEYGM_LIVE_PUSH_RELAY` and the sender keeps its own address
  * (docs/android.md, "The Phase 2 gate").
  */
 export function pointSenderAtRelay(url: string): void {
-  if (process.env.INFINITARY_LIVE_PUSH_RELAY !== "1") process.env.INFINITARY_PUSH_RELAY_URL = url;
+  if (process.env.HEYGM_LIVE_PUSH_RELAY !== "1") process.env.HEYGM_PUSH_RELAY_URL = url;
 }

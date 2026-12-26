@@ -386,7 +386,7 @@ describe("the first mate's wake when a resting change's checks run past the watc
       timedOut([
         { name: "linux-checks", state: "success" },
         { name: "mac-checks", state: "success" },
-        { name: "infinitary/queue", state: "pending" },
+        { name: "heygm/queue", state: "pending" },
       ]),
     );
     expect(outcome).toContain("whose own checks have finished");
@@ -399,7 +399,7 @@ describe("the first mate's wake when a resting change's checks run past the watc
       timedOut([
         { name: "linux-checks", state: "pending" },
         { name: "mac-checks", state: "success" },
-        { name: "infinitary/queue", state: "pending" },
+        { name: "heygm/queue", state: "pending" },
       ]),
     );
     expect(outcome).toContain(

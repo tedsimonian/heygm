@@ -24,7 +24,7 @@ function homePolicy(values: PolicySource["values"]): ManagedPolicy {
   return policyOf([
     {
       kind: "file",
-      location: "/etc/infinitary/managed-policy.json",
+      location: "/etc/heygm/managed-policy.json",
       state: "read",
       values,
       unknownKeys: [],
@@ -49,7 +49,7 @@ const RULES = {
 
 describe("the home's answer to a computer that runs its work", () => {
   it("carries the home's own browser keys, read from its policy", async () => {
-    const dir = scratchDir("infinitary-home-browser-rules-");
+    const dir = scratchDir("heygm-home-browser-rules-");
     const policy = homePolicy(RULES);
     const stores = createHomeBrowserStores({
       host: {

@@ -30,7 +30,7 @@ import type { FeedbackHost, SimilarIssue } from "./feedbackCommand";
 import type { HeldIdentifier } from "./guard";
 
 /**
- * The home's readings behind `infinitary-feedback-axi` (docs/feedback.md):
+ * The home's readings behind `heygm-feedback-axi` (docs/feedback.md):
  * each a typed fact or an identifier list read from its owner when asked,
  * and the one effect, keeping a write for the captain's click.
  */
@@ -319,7 +319,7 @@ export function startHomeFeedback(parts: {
         if (api) return api.call("GET", path);
       }
       const answer = await fetch(`${githubApiBaseUrl({ packaged: app.packaged })}${path}`, {
-        headers: { Accept: "application/vnd.github+json", "User-Agent": "infinitary" },
+        headers: { Accept: "application/vnd.github+json", "User-Agent": "heygm" },
         signal: AbortSignal.timeout(30_000),
       });
       return { status: answer.status, body: await answer.text() };

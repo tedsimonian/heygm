@@ -46,7 +46,7 @@ const server: ForgeServer = {
 };
 
 async function twoAccounts(named = true) {
-  const store = new ForgeSignInStore(join(scratchDir("infinitary-commit-as-"), "forges"));
+  const store = new ForgeSignInStore(join(scratchDir("heygm-commit-as-"), "forges"));
   const signIns = new ForgeSignIns({
     store,
     providers: [],

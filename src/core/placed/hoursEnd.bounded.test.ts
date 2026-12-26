@@ -7,7 +7,7 @@ import { hoursEndStep } from "./hoursEnd";
  * read from each computer's own work hours since INF-16603's plan: a task
  * never moves or pauses mid-turn, nor while its computer's hours are open,
  * nor when the captain named its computer or kept it there; it moves only
- * when Infinitary may move it, to a computer that can take it, and at most
+ * when HeyGM may move it, to a computer that can take it, and at most
  * once per local quarter hour; and a paused task comes back exactly when its
  * hours open or the captain placed it. Checked over every combination of one
  * look's facts; whole runs of the sweep are in `hoursEnd.workHours.test.ts`.

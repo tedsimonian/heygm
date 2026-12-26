@@ -22,7 +22,7 @@ export function loggedDatabase(): {
   db: AppDatabase;
   commit: (kind: keyof typeof LOG_ROWS) => void;
 } {
-  const db = new Database(join(scratchDir("infinitary-held-log-"), "record.db"));
+  const db = new Database(join(scratchDir("heygm-held-log-"), "record.db"));
   db.pragma(`page_size = ${LOG_PAGE}`);
   db.pragma("journal_mode = WAL");
   limitLogFile(db);

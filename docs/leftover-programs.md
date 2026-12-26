@@ -11,7 +11,7 @@ The active pause record is removed only after the process is gone; any unsent no
 
 ## Registering a stop
 
-`infinitary-stops-axi` is in every crewmate's shell that has a task channel (`docs/axi-commands.md`, "The stops command").
+`heygm-stops-axi` is in every crewmate's shell that has a task channel (`docs/axi-commands.md`, "The stops command").
 `add --label "<what it stops>" '<command that stops it>'` registers a stop, `drop <id>` drops one the crewmate ran itself, and the bare command or `list` lists them with their ids.
 A stop keeps its label, its command, and the folder the shell was in when it was registered, where it runs.
 The stops live in `stops.json` in the task's own folder on the computer that runs the task (`crewmates/<task>/` here, the task's folder under the work folder on a computer that runs work), readable only by the user, so they survive a restart (`src/core/tasks/taskStops.ts`).
@@ -210,7 +210,7 @@ and it holds each task's stops as the old home kept them.
 
 ## A page's saved start
 
-A program the host started from a page's saved start (`docs/task-browser.md`, "Starting a page again") is the host's own, not the crewmate's: it needs no registered stop, and the host stops it when the task's browser stops (at the end of a crewmate's turn, if the browser stopped during one), at the task's close before the sweep, and when Infinitary quits.
+A program the host started from a page's saved start (`docs/task-browser.md`, "Starting a page again") is the host's own, not the crewmate's: it needs no registered stop, and the host stops it when the task's browser stops (at the end of a crewmate's turn, if the browser stopped during one), at the task's close before the sweep, and when HeyGM quits.
 
 ## What it leaves alone
 

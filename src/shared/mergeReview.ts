@@ -75,7 +75,7 @@ export function withAuthor(author: PullAuthor | undefined): { author?: PullAutho
 }
 
 /**
- * An Infinitary Careful record read from a pull request's description on
+ * An HeyGM Careful record read from a pull request's description on
  * github.com (`readPipelineAttestation`): the version its author's review
  * and live proof covered, and the live validation counts it states. The
  * author's own words, which the app cannot confirm: it only shows on the
@@ -115,7 +115,7 @@ export type MergeReview = {
   /** Who opened it, where its host said; absent on reviews read before authors were kept. */
   author?: PullAuthor;
   /**
-   * The Infinitary Careful record its description carried when it was read
+   * The HeyGM Careful record its description carried when it was read
    * at `headSha`, on github.com only; absent when it carried none.
    */
   authorRecord?: AuthorCarefulRecord;

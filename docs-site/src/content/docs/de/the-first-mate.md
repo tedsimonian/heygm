@@ -3,7 +3,7 @@ title: Der erste Offizier
 description: Wer dein erster Offizier ist, was er tut und was nicht, wie du mit ihm sprichst und wie du das Modell wählst, mit dem er antwortet.
 ---
 
-Dein erster Offizier ist der, mit dem du in Infinitary sprichst.
+Dein erster Offizier ist der, mit dem du in HeyGM sprichst.
 Er ist in der Mitte des Fensters zu sehen und leitet deine Crew.
 
 ## Was dein erster Offizier tut {#what-your-first-mate-does}
@@ -74,7 +74,7 @@ Drück oder halt die Diktiertaste, um zu sprechen.
 Der Hinweis im Nachrichtenfeld nennt sie: „tippen oder rechte ⌥ drücken/halten zum Sprechen“.
 Unter Linux und Windows ist die Taste die rechte Ctrl-Taste.
 Was du sagst, wird auf deinem Computer in Text umgewandelt, und du kannst es vor dem Senden bearbeiten.
-Du kannst so lange sprechen, wie du brauchst: etwa alle zwei Minuten kommen die bisherigen Worte in die Nachricht, während Infinitary weiter zuhört. Nach 20 Minuten hört es auf zuzuhören, behält jedes Wort und sagt es unter dem Nachrichtenfeld; der Tastendruck, mit dem du aufhören wolltest, startet nichts Neues.
+Du kannst so lange sprechen, wie du brauchst: etwa alle zwei Minuten kommen die bisherigen Worte in die Nachricht, während HeyGM weiter zuhört. Nach 20 Minuten hört es auf zuzuhören, behält jedes Wort und sagt es unter dem Nachrichtenfeld; der Tastendruck, mit dem du aufhören wolltest, startet nichts Neues.
 Um die Taste zu ändern oder das Diktat auszuschalten, nutz **Diktat** unter [Einstellungen → Allgemein](/de/settings/#general).
 
 ### Deinen ersten Offizier anrufen {#call-your-first-mate}
@@ -98,7 +98,7 @@ Bei einem Anruf vom Computer kannst du dir die Karten als Liste oder Stapel anze
 Das klappt mit jedem Live-Sprachmodell außer GPT-Live, das nur spricht.
 
 Wähl zuerst ein Live-Sprachmodell unter Einstellungen → **Intelligenz** → **Live-Sprache**.
-Dort steht jeder Anbieter, über den Infinitary einen Anruf führen kann, ob du dich schon bei ihm angemeldet hast oder nicht:
+Dort steht jeder Anbieter, über den HeyGM einen Anruf führen kann, ob du dich schon bei ihm angemeldet hast oder nicht:
 
 - **Grok**: Grok Voice, mit einem Grok-Abo. Ein Grok-API-Schlüssel umfasst es nicht.
 - **Google**: die Live-Modelle von Gemini, mit einem Gemini-Schlüssel, den du dort hinzufügst. Er bleibt getrennt vom Gemini-Schlüssel für Entscheidungen.
@@ -136,7 +136,7 @@ Während der Anruf läuft:
 Drück **Anruf beenden** oder noch einmal ⌥⌘C, um aufzulegen; Esc beendet nie einen Anruf.
 Wenn ein Anruf abbricht oder nicht starten kann, sagt eine Zeile unter dem Nachrichtenfeld, warum, mit einer Schaltfläche für den nächsten Schritt.
 Mit **Ausblenden** verschwindet die Zeile.
-Ist **Karten über anderen Apps zeigen** unter Einstellungen → Tastatur an, kannst du auch aus dem Nachrichtenfeld unter den Karten anrufen, sogar über einem Spiel im Vollbild. Dieser Anruf endet, wenn die Karten verschwinden. Ein Anruf aus dem Infinitary-Fenster geht weiter, und ein kleiner Chip oben am Bildschirm zeigt ihn, solange eine andere App vorne ist. Während eines Anrufs schaltet ⌃⇧M (Strg+Umschalt+M unter Windows) aus jeder App stumm und wieder laut.
+Ist **Karten über anderen Apps zeigen** unter Einstellungen → Tastatur an, kannst du auch aus dem Nachrichtenfeld unter den Karten anrufen, sogar über einem Spiel im Vollbild. Dieser Anruf endet, wenn die Karten verschwinden. Ein Anruf aus dem HeyGM-Fenster geht weiter, und ein kleiner Chip oben am Bildschirm zeigt ihn, solange eine andere App vorne ist. Während eines Anrufs schaltet ⌃⇧M (Strg+Umschalt+M unter Windows) aus jeder App stumm und wieder laut.
 Die Apps für iPhone, iPad und Android rufen deinen ersten Offizier genauso an, über deinen Computer ([iPhone und iPad](/de/iphone-and-ipad/#talk-to-your-first-mate)).
 Was ein Anruf sendet und an wen, steht unter [Was deinen Computer verlässt](/de/what-leaves-your-computer/#calls-with-your-first-mate).
 
@@ -173,7 +173,7 @@ Sie zu öffnen und zu lesen sagt deinem ersten Offizier nichts.
 
 Dein erster Offizier antwortet über eines deiner Abos.
 Um das Modell zu wählen, öffne Einstellungen → Intelligenz und nutz **Modell des ersten Offiziers**.
-**Automatisch (aus den Abos)** lässt Infinitary aus dem wählen, was deine Abos bieten.
+**Automatisch (aus den Abos)** lässt HeyGM aus dem wählen, was deine Abos bieten.
 Eine Änderung gilt, sobald dein erster Offizier das nächste Mal untätig ist.
 Ein Wechsel zwischen zwei Modellen deines Claude-Abos oder zwischen zwei deiner anderen Abos, etwa Codex und GitHub Copilot, behält die Unterhaltung bei.
 Ein Wechsel zwischen deinem Claude-Abo und einem anderen beginnt dort eine neue Unterhaltung: Dein erster Offizier bekommt eine kurze Zusammenfassung seiner letzten Durchgänge, und die Aktivität sagt, dass er eine neue Unterhaltung beginnt.
@@ -191,7 +191,7 @@ Dein erster Offizier lebt auf einem Computer.
 Dein Telefon und deine anderen Computer erreichen ihn dort.
 Richte ihn auf einem Computer ein, der möglichst oft eingeschaltet bleibt.
 
-Wenn dieser Computer im Ruhezustand ist oder Infinitary dort geschlossen ist, kann dein erster Offizier nicht antworten.
-Damit Infinitary sich bei der Anmeldung öffnet, schalte **Bei Anmeldung starten** in Einstellungen → Allgemein ein.
+Wenn dieser Computer im Ruhezustand ist oder HeyGM dort geschlossen ist, kann dein erster Offizier nicht antworten.
+Damit HeyGM sich bei der Anmeldung öffnet, schalte **Bei Anmeldung starten** in Einstellungen → Allgemein ein.
 
 Wie du deinen ersten Offizier von anderswo erreichst, steht unter [Deine anderen Computer](/de/your-other-computers/) und [iPhone und iPad](/de/iphone-and-ipad/).

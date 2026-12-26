@@ -15,8 +15,8 @@ import { SEAT_TOOL_NAMES, type SeatToolName, seatCommandWords } from "./seatRegi
  * mention renders the exact tool name (`emit_card`, `check_change`, `report`,
  * ...), leaving served sentences unchanged. When a runtime's switch is on
  * (`withAppToolWords("commands", ...)` or explicit `"commands"`), every
- * mention renders the bridged command and verb (`infinitary-card-axi emit`,
- * `infinitary-change-axi check`, `infinitary-task-axi report`, ...).
+ * mention renders the bridged command and verb (`heygm-card-axi emit`,
+ * `heygm-change-axi check`, `heygm-task-axi report`, ...).
  */
 
 export type { BridgedAppToolName };

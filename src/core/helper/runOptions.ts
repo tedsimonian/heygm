@@ -69,7 +69,7 @@ export type StartHelperOptions = {
   /** Whether it runs from a packaged app; the dev and test endpoint overrides are read only off one. */
   packaged?: boolean;
   /**
-   * The app's own git credential helper (`resources/git-credential-infinitary`),
+   * The app's own git credential helper (`resources/git-credential-heygm`),
    * which every child it starts names for this computer's git endpoint, so
    * its git reaches a host with this computer's own sign-in (`openGitRoute`).
    * A test that starts no git leaves it out, and the process's git is left
@@ -84,7 +84,7 @@ export type StartHelperOptions = {
    */
   fseventsdHelper?: string;
   /**
-   * Infinitary's own command folders here (`appCommandFolders`), which a
+   * HeyGM's own command folders here (`appCommandFolders`), which a
    * protected run may never name (docs/secrets.md, "The crew's pre-check").
    */
   commandFolders?: string[];
@@ -187,7 +187,7 @@ export type StartHelperOptions = {
     signal?: AbortSignal,
   ) => Promise<WebSocket>;
   /**
-   * The addresses heard announcing Infinitary on the local network, the
+   * The addresses heard announcing HeyGM on the local network, the
    * dial's last way to the home (docs/helper.md, "Finding the home again"):
    * the command passes this computer's own Bonjour, or a development run's
    * dns-sd stand-in (`homeFinder`); none when left out.

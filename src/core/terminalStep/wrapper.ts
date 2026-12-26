@@ -87,7 +87,7 @@ export function posixWrapper(input: WrapperInput): string {
   // i18n-exempt: shell code; every word a person reads comes from `words`.
   return [
     "#!/bin/sh",
-    "infinitary_step() {",
+    "heygm_step() {",
     `  dir=${q(input.dir)}`,
     `  command=${q(input.command)}`,
     `  folder=${q(input.folder ?? "")}`,
@@ -134,7 +134,7 @@ export function posixWrapper(input: WrapperInput): string {
     `  printf '\\n%s %s\\n' "$w_exited" "$code"`,
     "  close_prompt",
     "}",
-    "infinitary_step; exit 0",
+    "heygm_step; exit 0",
     "",
   ].join("\n");
 }
@@ -166,7 +166,7 @@ export function powershellWrapper(input: WrapperInput): string {
     `  $${name} = ${q(text === undefined ? "" : printable(text))}`;
   // i18n-exempt: PowerShell code; every word a person reads comes from `words`.
   const lines = [
-    "function Invoke-InfinitaryStep {",
+    "function Invoke-HeyGMStep {",
     "  [Console]::OutputEncoding = New-Object Text.UTF8Encoding $false",
     `  $dir = ${q(input.dir)}`,
     `  $command = ${q(input.command)}`,
@@ -223,7 +223,7 @@ export function powershellWrapper(input: WrapperInput): string {
     "  Write-Host $wExited $code",
     "  Close-Prompt",
     "}",
-    "Invoke-InfinitaryStep; exit 0",
+    "Invoke-HeyGMStep; exit 0",
     "",
   ];
   return `\uFEFF${lines.join("\r\n")}`;

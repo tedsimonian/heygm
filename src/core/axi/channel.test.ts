@@ -96,21 +96,21 @@ function fetchRun(port: number, headers: Record<string, string>): Promise<string
       },
     );
     request.on("error", fail);
-    request.end("tool=infinitary-browser-axi&arg=snapshot");
+    request.end("tool=heygm-browser-axi&arg=snapshot");
   });
 }
 
-describe("the task channel and the infinitary-browser-axi launcher", () => {
+describe("the task channel and the heygm-browser-axi launcher", () => {
   it("hands a saved start the folder its command's shell was in", async () => {
     const channel = await openChannel();
     const mine = standIn("Mine");
     const granted = channel.grant("task-a", { browser: mine });
-    const folder = scratchDir("infinitary-axi-start-folder-");
+    const folder = scratchDir("heygm-axi-start-folder-");
     const opened = await shell(
       granted,
       ["open", "http://127.0.0.1:5555/", "--start", "pnpm dev", "--within", "45"],
       {},
-      `cd ${JSON.stringify(folder)} && infinitary-browser-axi`,
+      `cd ${JSON.stringify(folder)} && heygm-browser-axi`,
     );
     expect(opened.exitCode).toBe(0);
     expect(mine.calls).toEqual([
@@ -142,7 +142,7 @@ describe("the task channel and the infinitary-browser-axi launcher", () => {
     expect(theirs.calls).toEqual([]);
 
     // The shell carries where the key is, never the key; the file is its owner's alone.
-    const keyFile = granted.env.INFINITARY_AXI_KEY as string;
+    const keyFile = granted.env.HEYGM_AXI_KEY as string;
     const key = readFileSync(keyFile, "utf8").trim().split(": ")[1] as string;
     expect(key).toMatch(/^[0-9a-f]{64}$/);
     expect(Object.values(granted.env).join("\n")).not.toContain(key);
@@ -150,11 +150,11 @@ describe("the task channel and the infinitary-browser-axi launcher", () => {
     expect(statSync(join(keyFile, "..")).mode & 0o777).toBe(0o700);
 
     // A key of its own making names no task, and a shell with none never asks.
-    const forged = join(scratchDir("infinitary-axi-forged-"), "k");
-    writeFileSync(forged, `x-infinitary-axi-key: ${"0".repeat(64)}\n`, { mode: 0o600 });
+    const forged = join(scratchDir("heygm-axi-forged-"), "k");
+    writeFileSync(forged, `x-heygm-axi-key: ${"0".repeat(64)}\n`, { mode: 0o600 });
     for (const file of [forged, `${forged}-missing`]) {
       const stranger = await shell(
-        { env: { ...granted.env, INFINITARY_AXI_KEY: file }, path: granted.path },
+        { env: { ...granted.env, HEYGM_AXI_KEY: file }, path: granted.path },
         ["open", "http://127.0.0.1:5555/"],
       );
       expect(stranger.exitCode).toBe(1);
@@ -163,13 +163,13 @@ describe("the task channel and the infinitary-browser-axi launcher", () => {
 
     // A web page can reach a loopback port too: a request naming another
     // host, or carrying an origin, is refused even with the task's own key.
-    const [host, port] = (granted.env.INFINITARY_AXI_ADDRESS as string).split(":");
+    const [host, port] = (granted.env.HEYGM_AXI_ADDRESS as string).split(":");
     const asked: Record<string, string>[] = [
       { host: `rebound.example:${port}` },
       { host: `${host}:${port}`, origin: "https://page.example" },
     ];
     for (const headers of asked) {
-      const response = await fetchRun(Number(port), { ...headers, "x-infinitary-axi-key": key });
+      const response = await fetchRun(Number(port), { ...headers, "x-heygm-axi-key": key });
       expect(response).toContain("NO_CHANNEL");
     }
 
@@ -182,10 +182,10 @@ describe("the task channel and the infinitary-browser-axi launcher", () => {
   });
 
   it("keeps its keys in the app's own folder, emptied when it opens and when it closes", async () => {
-    const keysDir = join(scratchDir("infinitary-axi-keys-"), "task-channel");
+    const keysDir = join(scratchDir("heygm-axi-keys-"), "task-channel");
     const first = await openChannel(keysDir);
     const stale = first.grant("task-a", { browser: standIn("Sign up") }).env
-      .INFINITARY_AXI_KEY as string;
+      .HEYGM_AXI_KEY as string;
     // A run that was killed never closed its channel: the next one opens on what it left.
     const next = await openChannel(keysDir);
     expect(existsSync(stale)).toBe(false);
@@ -226,7 +226,7 @@ describe("the task channel and the infinitary-browser-axi launcher", () => {
   });
 
   it("answers help and the version without a task, and lists no command outside the approved table", async () => {
-    const version = await shell(undefined, ["-v"], { INFINITARY_AXI_VERSION: "1.2.3" });
+    const version = await shell(undefined, ["-v"], { HEYGM_AXI_VERSION: "1.2.3" });
     expect(version).toMatchObject({ exitCode: 0, stdout: "1.2.3\n" });
     const noChannel = await shell(undefined, ["snapshot"]);
     expect(noChannel.exitCode).toBe(1);
@@ -245,7 +245,7 @@ describe("the task channel and the infinitary-browser-axi launcher", () => {
     const clickHelp = await shell(granted, ["click", "--help"]);
     expect(decode(clickHelp.stdout)).toMatchObject({
       command: "click",
-      usage: "infinitary-browser-axi click @ref",
+      usage: "heygm-browser-axi click @ref",
     });
     expect(browser.calls).toEqual([]);
   });
@@ -331,7 +331,7 @@ describe("the task channel and the infinitary-browser-axi launcher", () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     const running = jobs.run({
       ownerId: "task-a",
-      command: "infinitary-browser-axi wait Ready",
+      command: "heygm-browser-axi wait Ready",
       cwd: "/tmp",
       capMs: cap,
       shell: granted,
@@ -379,17 +379,17 @@ describe("the task channel and the infinitary-browser-axi launcher", () => {
   // Inject that transport result at curl's executable seam while running the
   // real launcher; no real task key, network destination or app state is used.
   it("marks transport timeouts recoverable only for native load claims and launch receipts", async () => {
-    const dir = scratchDir("infinitary-axi-transport-timeout-");
+    const dir = scratchDir("heygm-axi-transport-timeout-");
     const curl = join(dir, "curl");
     writeFileSync(curl, "#!/bin/sh\nexit 28\n", { mode: 0o700 });
-    const launcher = readFileSync(join(BIN_DIR, "infinitary-axi"), "utf8").replace(
+    const launcher = readFileSync(join(BIN_DIR, "heygm-axi"), "utf8").replace(
       "curl=/usr/bin/curl",
       `curl='${curl.replaceAll("'", "'\"'\"'")}'`,
     );
-    for (const name of ["infinitary-load-axi", "infinitary-browser-axi"])
+    for (const name of ["heygm-load-axi", "heygm-browser-axi"])
       writeFileSync(join(dir, name), launcher, { mode: 0o700 });
     // The bare load command lists through the native wrapper, which asks the launcher beside it.
-    copyFileSync(join(BIN_DIR, "infinitary-load-run"), join(dir, "infinitary-load-run"));
+    copyFileSync(join(BIN_DIR, "heygm-load-run"), join(dir, "heygm-load-run"));
     const channel = await openChannel();
     const granted = channel.grant("transport", { browser: standIn("Sign up") });
     const fixture = { ...granted, path: [dir] };
@@ -397,7 +397,7 @@ describe("the task channel and the infinitary-browser-axi launcher", () => {
       fixture,
       ["claim", "--pid", "1", "--processors", "2", "--memory-mib", "2048"],
       {},
-      "infinitary-load-axi",
+      "heygm-load-axi",
     );
     expect(claim.exitCode).toBe(1);
     expect(decode(claim.stdout)).toMatchObject({ code: "CLAIM_UNAVAILABLE" });
@@ -416,13 +416,13 @@ describe("the task channel and the infinitary-browser-axi launcher", () => {
         "Tue Oct 27 11:03:36 2026",
       ],
       {},
-      "infinitary-load-axi",
+      "heygm-load-axi",
     );
     expect(receipt.exitCode).toBe(1);
     expect(decode(receipt.stdout)).toMatchObject({ code: "RECEIPT_UNAVAILABLE" });
     for (const [name, args] of [
-      ["infinitary-load-axi", []],
-      ["infinitary-browser-axi", ["click", "@g1:e2"]],
+      ["heygm-load-axi", []],
+      ["heygm-browser-axi", ["click", "@g1:e2"]],
     ] as const) {
       const answer = await shell(fixture, [...args], {}, name);
       expect(answer.exitCode).toBe(1);
@@ -435,7 +435,7 @@ describe("the task channel and the infinitary-browser-axi launcher", () => {
   // and no other command may repeat. INF-17308: a started run's receipt may ask again too, under
   // its own code.
   it("marks a lost connection recoverable only for native load claims and receipts", async () => {
-    const dir = scratchDir("infinitary-axi-transport-lost-");
+    const dir = scratchDir("heygm-axi-transport-lost-");
     const curl = join(dir, "curl");
     // A reply cut off after its first words, as a claim the app had already admitted.
     writeFileSync(
@@ -443,11 +443,11 @@ describe("the task channel and the infinitary-browser-axi launcher", () => {
       '#!/bin/sh\nprintf "0\\nstate: running\\n"\necho "curl: ($LOST) lost" >&2\nexit "$LOST"\n',
       { mode: 0o700 },
     );
-    const launcher = readFileSync(join(BIN_DIR, "infinitary-axi"), "utf8").replace(
+    const launcher = readFileSync(join(BIN_DIR, "heygm-axi"), "utf8").replace(
       "curl=/usr/bin/curl",
       `curl='${curl.replaceAll("'", "'\"'\"'")}'`,
     );
-    for (const name of ["infinitary-load-axi", "infinitary-browser-axi"])
+    for (const name of ["heygm-load-axi", "heygm-browser-axi"])
       writeFileSync(join(dir, name), launcher, { mode: 0o700 });
     const channel = await openChannel();
     const lost = { ...channel.grant("transport", { browser: standIn("Sign up") }), path: [dir] };
@@ -459,7 +459,7 @@ describe("the task channel and the infinitary-browser-axi launcher", () => {
     const codesOf = async (operation: string[]) => {
       const codes: Record<string, unknown> = {};
       for (const exit of ["7", "18", "52", "55", "56", "26"]) {
-        const answer = await shell(lost, operation, { LOST: exit }, "infinitary-load-axi");
+        const answer = await shell(lost, operation, { LOST: exit }, "heygm-load-axi");
         expect(answer.exitCode).toBe(1);
         expect(answer.stdout).not.toContain("state: running");
         codes[exit] = (decode(answer.stdout) as { code: unknown }).code;
@@ -502,7 +502,7 @@ describe("the task channel and the infinitary-browser-axi launcher", () => {
       },
       binDir: BIN_DIR,
       version: "9.9.9-test",
-      keysDir: join(scratchDir("infinitary-axi-load-"), "task-channel"),
+      keysDir: join(scratchDir("heygm-axi-load-"), "task-channel"),
     });
     channels.push(channel);
     const claims: unknown[] = [];
@@ -542,7 +542,7 @@ describe("the task channel and the infinitary-browser-axi launcher", () => {
         },
       },
     });
-    const load = (args: string[]) => shell(granted, args, {}, "infinitary-load-axi");
+    const load = (args: string[]) => shell(granted, args, {}, "heygm-load-axi");
     const claim = await load([
       "claim",
       "--pid",
@@ -710,7 +710,7 @@ describe("the task channel and the infinitary-browser-axi launcher", () => {
 });
 
 // INF-775 piece 1, the captain's q1: one command on the task channel, discover then call.
-describe("the infinitary-integrations-axi command", () => {
+describe("the heygm-integrations-axi command", () => {
   /** A task's integrations as `IntegrationsService.forTask` answers them; every call recorded. */
   function integrationsStandIn(): TaskIntegrations & { calls: unknown[][] } {
     const calls: unknown[][] = [];
@@ -736,7 +736,7 @@ describe("the infinitary-integrations-axi command", () => {
     };
   }
   const run = (granted: TaskShell | undefined, args: string[]) =>
-    shell(granted, args, {}, "infinitary-integrations-axi");
+    shell(granted, args, {}, "heygm-integrations-axi");
 
   it("lists, shows and calls only the integrations its task was granted", async () => {
     const channel = await openChannel();
@@ -810,7 +810,7 @@ describe("the infinitary-integrations-axi command", () => {
 
 // The captain's choice for INF-2468: read any file on another of their
 // computers through one command, with no click, each copy one line on the record.
-describe("the infinitary-files-axi command", () => {
+describe("the heygm-files-axi command", () => {
   /** A task's files command as `FileRouter.forTask` answers it; every list and copy recorded. */
   function filesStandIn(copy?: () => Promise<void>): TaskFiles & { calls: string[][] } {
     const calls: string[][] = [];
@@ -859,7 +859,7 @@ describe("the infinitary-files-axi command", () => {
     };
   }
   const run = (granted: TaskShell | undefined, args: string[], extra: NodeJS.ProcessEnv = {}) =>
-    shell(granted, args, extra, "infinitary-files-axi");
+    shell(granted, args, extra, "heygm-files-axi");
 
   it("names the computers, lists a folder and copies one file for the task it was granted to", async () => {
     const channel = await openChannel();
@@ -930,13 +930,13 @@ describe("the infinitary-files-axi command", () => {
 // Intent: INF-1085 piece 1 and INF-1093's accepted exact-operation boundary.
 // Disposable adapters prove orchestration, NOT native custody or authentication.
 describe("the Secrets command's disposable operation proof", () => {
-  it("sets INFINITARY_AXI_BASH on Windows grants from windowsBash and omits it elsewhere", async () => {
+  it("sets HEYGM_AXI_BASH on Windows grants from windowsBash and omits it elsewhere", async () => {
     // Intent: INF-9314 part 2 item 2.
     const winChannel = await AxiChannel.open({
       spawner: forkChildProcess(fixture.entry),
       binDir: BIN_DIR,
       version: "9.9.9-test",
-      keysDir: join(scratchDir("infinitary-axi-win-"), "task-channel"),
+      keysDir: join(scratchDir("heygm-axi-win-"), "task-channel"),
       platform: "win32",
       windowsBash: () => "C:\\Program Files\\Git\\bin\\bash.exe",
     });
@@ -948,7 +948,7 @@ describe("the Secrets command's disposable operation proof", () => {
       spawner: forkChildProcess(fixture.entry),
       binDir: BIN_DIR,
       version: "9.9.9-test",
-      keysDir: join(scratchDir("infinitary-axi-win-none-"), "task-channel"),
+      keysDir: join(scratchDir("heygm-axi-win-none-"), "task-channel"),
       platform: "win32",
       windowsBash: () => undefined,
     });
@@ -959,7 +959,7 @@ describe("the Secrets command's disposable operation proof", () => {
       spawner: forkChildProcess(fixture.entry),
       binDir: BIN_DIR,
       version: "9.9.9-test",
-      keysDir: join(scratchDir("infinitary-axi-mac-"), "task-channel"),
+      keysDir: join(scratchDir("heygm-axi-mac-"), "task-channel"),
       platform: "darwin",
       windowsBash: () => "C:\\Program Files\\Git\\bin\\bash.exe",
     });
@@ -1007,49 +1007,49 @@ describe("the Secrets command's disposable operation proof", () => {
       expected: Record<string, unknown>;
     }> = [
       {
-        command: "infinitary-task-axi",
+        command: "heygm-task-axi",
         verb: "report",
         tool: "report",
         argv: ["--text", "All done", "--summary", "Shipped", "--finished"],
         expected: { text: "All done", summary: "Shipped", finished: true },
       },
       {
-        command: "infinitary-task-axi",
+        command: "heygm-task-axi",
         verb: "progress",
         tool: "note_progress",
         argv: ["--text", "Step 1 done"],
         expected: { text: "Step 1 done" },
       },
       {
-        command: "infinitary-task-axi",
+        command: "heygm-task-axi",
         verb: "followup",
         tool: "file_followup",
         argv: ["--title", "Fix bug", "--goal", "No crash", "--why", "Seen on main"],
         expected: { title: "Fix bug", goal: "No crash", why: "Seen on main" },
       },
       {
-        command: "infinitary-task-axi",
+        command: "heygm-task-axi",
         verb: "program",
         tool: "start_program",
         argv: ["--title", "Fan out", "--bound", "4"],
         expected: { title: "Fan out", bound: 4 },
       },
       {
-        command: "infinitary-task-axi",
+        command: "heygm-task-axi",
         verb: "tasks",
         tool: "tasks",
         argv: ["--status", "open", "--limit", "5", "--no-side-effect"],
         expected: { status: "open", limit: 5, side_effect: false },
       },
       {
-        command: "infinitary-task-axi",
+        command: "heygm-task-axi",
         verb: "conversation",
         tool: "conversation",
         argv: ["--since", "7", "--limit", "20"],
         expected: { since: "7", limit: 20 },
       },
       {
-        command: "infinitary-task-axi",
+        command: "heygm-task-axi",
         verb: "sql",
         tool: "sql",
         argv: [
@@ -1065,7 +1065,7 @@ describe("the Secrets command's disposable operation proof", () => {
         },
       },
       {
-        command: "infinitary-card-axi",
+        command: "heygm-card-axi",
         verb: "emit",
         tool: "emit_card",
         argv: [
@@ -1081,21 +1081,21 @@ describe("the Secrets command's disposable operation proof", () => {
         expected: { title: "Choose one", body: "<p>Hi</p>", files: ["a.png", "b.png"] },
       },
       {
-        command: "infinitary-card-axi",
+        command: "heygm-card-axi",
         verb: "close",
         tool: "close_card",
         argv: ["--card-id", "card-1", "--reason", "Obsolete"],
         expected: { card_id: "card-1", reason: "Obsolete" },
       },
       {
-        command: "infinitary-card-axi",
+        command: "heygm-card-axi",
         verb: "reply",
         tool: "reply",
         argv: ["--card-id", "card-1", "--text", "Updated.", "--answers-message", "7"],
         expected: { card_id: "card-1", text: "Updated.", answers_message: 7 },
       },
       {
-        command: "infinitary-card-axi",
+        command: "heygm-card-axi",
         verb: "revise-action",
         tool: "revise_required_action",
         argv: [
@@ -1127,7 +1127,7 @@ describe("the Secrets command's disposable operation proof", () => {
         },
       },
       {
-        command: "infinitary-change-axi",
+        command: "heygm-change-axi",
         verb: "prepare",
         tool: "prepare_change",
         argv: [
@@ -1185,63 +1185,63 @@ describe("the Secrets command's disposable operation proof", () => {
         },
       },
       {
-        command: "infinitary-change-axi",
+        command: "heygm-change-axi",
         verb: "open",
         tool: "open_change",
         argv: ["--title", "feat: bridge", "--presentation", "1"],
         expected: { title: "feat: bridge", presentation: 1 },
       },
       {
-        command: "infinitary-change-axi",
+        command: "heygm-change-axi",
         verb: "check",
         tool: "check_change",
         argv: ["--pull", "42"],
         expected: { pull: 42 },
       },
       {
-        command: "infinitary-change-axi",
+        command: "heygm-change-axi",
         verb: "merge-card",
         tool: "show_merge_card",
         argv: ["--id", "merge-bridge", "--after", "close"],
         expected: { id: "merge-bridge", after: "close" },
       },
       {
-        command: "infinitary-forge-axi",
+        command: "heygm-forge-axi",
         verb: "read",
         tool: "github_read",
         argv: ["--path", "/repos/o/r", "--method", "GET", "--fields", "id", "--fields", "name"],
         expected: { path: "/repos/o/r", method: "GET", fields: ["id", "name"] },
       },
       {
-        command: "infinitary-forge-axi",
+        command: "heygm-forge-axi",
         verb: "write",
         tool: "github_write",
         argv: ["--method", "POST", "--path", "/repos/o/r/issues", "--body", '{"title":"hi"}'],
         expected: { method: "POST", path: "/repos/o/r/issues", body: '{"title":"hi"}' },
       },
       {
-        command: "infinitary-forge-axi",
+        command: "heygm-forge-axi",
         verb: "workflow",
         tool: "read_workflow",
         argv: ["--run-id", "123", "--job-id", "456", "--offset", "1", "--limit", "50"],
         expected: { runId: 123, jobId: 456, offset: 1, limit: 50 },
       },
       {
-        command: "infinitary-forge-axi",
+        command: "heygm-forge-axi",
         verb: "artifact",
         tool: "download_artifact",
         argv: ["--run-id", "123", "--artifact-id", "789", "--list"],
         expected: { runId: 123, artifactId: 789, list: true },
       },
       {
-        command: "infinitary-knowledge-axi",
+        command: "heygm-knowledge-axi",
         verb: "search",
         tool: "knowledge",
         argv: ["--action", "search", "--query", "axi"],
         expected: { action: "search", query: "axi" },
       },
       {
-        command: "infinitary-knowledge-axi",
+        command: "heygm-knowledge-axi",
         verb: "record",
         tool: "record_knowledge",
         argv: [
@@ -1257,21 +1257,21 @@ describe("the Secrets command's disposable operation proof", () => {
         expected: { action: "publish", request_id: "req-1", kind: "concept", title: "AXI" },
       },
       {
-        command: "infinitary-panel-axi",
+        command: "heygm-panel-axi",
         verb: "lint",
         tool: "lint_panel",
         argv: ["--id", "p1"],
         expected: { id: "p1" },
       },
       {
-        command: "infinitary-panel-axi",
+        command: "heygm-panel-axi",
         verb: "place",
         tool: "place_panel",
         argv: ["--id", "p1"],
         expected: { id: "p1" },
       },
       {
-        command: "infinitary-panel-axi",
+        command: "heygm-panel-axi",
         verb: "capture",
         tool: "capture_panel",
         argv: ["--id", "p1"],
@@ -1291,21 +1291,16 @@ describe("the Secrets command's disposable operation proof", () => {
     }
 
     // Bare home view returns task state as TOON with help lines.
-    const home = await shell(granted, [], {}, "infinitary-task-axi");
+    const home = await shell(granted, [], {}, "heygm-task-axi");
     expect(home.exitCode).toBe(0);
     expect(decode(home.stdout)).toMatchObject({
-      command: "infinitary-task-axi",
+      command: "heygm-task-axi",
       task: "INF-9584",
-      from: "infinitary-task-axi",
+      from: "heygm-task-axi",
     });
 
     // Refusal from tool owner exits 1.
-    const refused = await shell(
-      granted,
-      ["report", "--text", "REFUSE_ME"],
-      {},
-      "infinitary-task-axi",
-    );
+    const refused = await shell(granted, ["report", "--text", "REFUSE_ME"], {}, "heygm-task-axi");
     expect(refused.exitCode).toBe(1);
     expect(refused.stdout).toContain("Report refused by owner.");
     expect(refused.stdout).toContain("code: REFUSED");
@@ -1315,7 +1310,7 @@ describe("the Secrets command's disposable operation proof", () => {
       granted,
       ["report", "--summary", "Missing text"],
       {},
-      "infinitary-task-axi",
+      "heygm-task-axi",
     );
     expect(malformed.exitCode).toBe(2);
     expect(malformed.stdout).toContain("code: VALIDATION_ERROR");
@@ -1327,7 +1322,7 @@ describe("the Secrets command's disposable operation proof", () => {
       granted,
       ["artifact", "--run-id", "1", "--artifact-id", "2", "--file", ""],
       {},
-      "infinitary-forge-axi",
+      "heygm-forge-axi",
     );
     expect(emptyFile.exitCode).toBe(2);
     expect(emptyFile.stdout).toContain("code: VALIDATION_ERROR");
@@ -1335,21 +1330,21 @@ describe("the Secrets command's disposable operation proof", () => {
       granted,
       ["artifact", "--run-id", "1", "--artifact-id", "2", "--files-json", "[]"],
       {},
-      "infinitary-forge-axi",
+      "heygm-forge-axi",
     );
     expect(emptyFiles.exitCode).toBe(2);
     expect(emptyFiles.stdout).toContain("code: VALIDATION_ERROR");
     expect(calls).toEqual([]);
 
     // Forged key reaches nothing.
-    const forged = join(scratchDir("infinitary-bridge-forged-"), "k");
-    writeFileSync(forged, `x-infinitary-axi-key: ${"f".repeat(64)}\n`, { mode: 0o600 });
+    const forged = join(scratchDir("heygm-bridge-forged-"), "k");
+    writeFileSync(forged, `x-heygm-axi-key: ${"f".repeat(64)}\n`, { mode: 0o600 });
     calls.length = 0;
     const denied = await shell(
-      { env: { ...granted.env, INFINITARY_AXI_KEY: forged }, path: granted.path },
+      { env: { ...granted.env, HEYGM_AXI_KEY: forged }, path: granted.path },
       ["progress", "--text", "Should not reach"],
       {},
-      "infinitary-task-axi",
+      "heygm-task-axi",
     );
     expect(denied.exitCode).toBe(1);
     expect(denied.stdout).toContain("code: NO_CHANNEL");
@@ -1362,7 +1357,7 @@ describe("the Secrets command's disposable operation proof", () => {
       granted,
       ["read", "--path", "/slow"],
       { [SHELL_CAP_ENV]: "900", [SHELL_STARTED_ENV]: started },
-      "infinitary-forge-axi",
+      "heygm-forge-axi",
     );
     expect(slow.exitCode).toBe(0);
     expect(decode(slow.stdout)).toMatchObject({ running: "read" });
@@ -1371,24 +1366,24 @@ describe("the Secrets command's disposable operation proof", () => {
       granted,
       [],
       { [SHELL_CAP_ENV]: "900", [SHELL_STARTED_ENV]: String(Date.now()) },
-      "infinitary-forge-axi",
+      "heygm-forge-axi",
     );
     expect(busy.exitCode).toBe(1);
     expect(busy.stdout).toContain("code: BUSY");
 
     slowGate.resolve({ text: JSON.stringify({ status: 200, ok: true }) });
-    const earlier = await shell(granted, [], {}, "infinitary-forge-axi");
+    const earlier = await shell(granted, [], {}, "heygm-forge-axi");
     expect(earlier.exitCode).toBe(0);
     expect(earlier.stdout).toContain("earlier:");
     expect(earlier.stdout).toContain("status: 200");
     expect(calls).toHaveLength(1);
 
-    // Remote work computer without panel tools: infinitary-panel-axi exits 1 with NO_TOOL.
+    // Remote work computer without panel tools: heygm-panel-axi exits 1 with NO_TOOL.
     const remoteGrant = channel.grantAppTools(
       "remote-task",
       boundTools.filter((t) => !t.name.endsWith("_panel")),
     );
-    const noPanel = await shell(remoteGrant, ["lint", "--id", "p1"], {}, "infinitary-panel-axi");
+    const noPanel = await shell(remoteGrant, ["lint", "--id", "p1"], {}, "heygm-panel-axi");
     expect(noPanel.exitCode).toBe(1);
     expect(noPanel.stdout).toContain("code: NO_TOOL");
 
@@ -1396,9 +1391,9 @@ describe("the Secrets command's disposable operation proof", () => {
     const commandsGrant = withAppToolWords("commands", () =>
       channel.grant("commands-mode-task", { browser: standIn("Commands") }),
     );
-    const cmdHelp = await shell(commandsGrant, ["click", "--help"], {}, "infinitary-browser-axi");
+    const cmdHelp = await shell(commandsGrant, ["click", "--help"], {}, "heygm-browser-axi");
     expect(cmdHelp.exitCode).toBe(0);
-    expect(cmdHelp.stdout).toContain("infinitary-card-axi emit");
+    expect(cmdHelp.stdout).toContain("heygm-card-axi emit");
     expect(cmdHelp.stdout).not.toContain("emit_card");
   });
 });
@@ -1422,7 +1417,7 @@ describe("a browser command's words", () => {
     const inTools = await shell(tools, ["stop"]);
     const inCommands = await shell(commands, ["stop"]);
     expect(inTools.stdout).toContain("with close_card if");
-    expect(inCommands.stdout).toContain("with infinitary-card-axi close if");
+    expect(inCommands.stdout).toContain("with heygm-card-axi close if");
     expect(inCommands.stdout).not.toContain("close_card");
   });
 });

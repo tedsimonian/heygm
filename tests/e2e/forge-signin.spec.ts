@@ -175,7 +175,7 @@ test("Settings -> Integrations offers the GitHub sign-in as optional, and each w
   expect(statSync(dir).mode & 0o777).toBe(0o700);
   expect(statSync(join(dir, "sign-in.json")).mode & 0o777).toBe(0o600);
   expect(readFileSync(join(dir, "sign-in.json"), "utf8")).toContain("gho_e2e_sign_in");
-  const view = await page.evaluate(() => window.infinitary.forges.list());
+  const view = await page.evaluate(() => window.heygm.forges.list());
   expect(JSON.stringify(view)).not.toContain("gho_");
   // Only the sign-in left a line: a cancelled, refused or expired code did not.
   expect(healthLines()).toEqual(["github.com sign-in none -> ok (signed in, answered 200)"]);
@@ -363,7 +363,7 @@ test("a crewmate opens its change on GitHub with its own tools, and the captain'
   // The completion card cleared the checks gate: the change the crewmate
   // opened was found on GitHub and its checks read passed.
   await expect(shownCard(page, MOCK_GITHUB_CHANGE_CARD_TITLE)).toBeVisible({ timeout: 45_000 });
-  const board = await page.evaluate(() => window.infinitary.tasks.board());
+  const board = await page.evaluate(() => window.heygm.tasks.board());
   const task = board.tasks.find((row) => row.title === title);
   expect(task).toBeDefined();
   const branch = task?.repo?.branch ?? "";
@@ -414,7 +414,7 @@ test("a crewmate opens its change on GitHub with its own tools, and the captain'
   await expect(evidence).toHaveCount(1);
   await expect(evidence).not.toHaveAttribute("open", "");
   await expect(evidence.locator("p")).toBeHidden();
-  const pictureDir = process.env.INFINITARY_STORY_PICTURES;
+  const pictureDir = process.env.HEYGM_STORY_PICTURES;
   await resizeWindow(launched.app, page, { width: 1280, height: 1000 });
   await regionShot(
     shownCard(page, MOCK_GITHUB_CHANGE_CARD_TITLE),
@@ -447,7 +447,7 @@ test("a crewmate opens its change on GitHub with its own tools, and the captain'
     },
   ]);
   await expect
-    .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), task?.id as string))
+    .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), task?.id as string))
     .toMatchObject({ status: "done", closedReason: "merged" });
 });
 
@@ -457,7 +457,7 @@ test("a crewmate opens its change on GitHub with its own tools, and the captain'
  * every call, as the person's own GitHub CLI would answer the app.
  */
 function standInGitHubCli(): { path: string; calls: () => string[] } {
-  const dir = scratchDir("infinitary-github-cli-");
+  const dir = scratchDir("heygm-github-cli-");
   const log = join(dir, "gh-calls.log");
   const path = join(dir, "gh");
   writeFileSync(
@@ -473,7 +473,7 @@ function standInGitHubCli(): { path: string; calls: () => string[] } {
 
 test("an organization that blocks the app: GitHub CLI's sign-in, chosen under the code, carries a crewmate's change", async () => {
   // INF-1775, the captain: "provide an alternative way for them to connect
-  // infinitary with their github, which is through gh cli which they have
+  // heygm with their github, which is through gh cli which they have
   // already setup on their machine".
   const cli = standInGitHubCli();
   await arrange({ signedIn: false, githubCli: cli.path });
@@ -514,7 +514,7 @@ test("an organization that blocks the app: GitHub CLI's sign-in, chosen under th
   await send(page, `${SPAWN_PROMPT_MARKER} ${title}`);
   await expect(shownCard(page, MOCK_GITHUB_CHANGE_CARD_TITLE)).toBeVisible({ timeout: 45_000 });
   expect(github.requests()).toContain("POST /repos/octo/meterlab/pulls");
-  const board = await page.evaluate(() => window.infinitary.tasks.board());
+  const board = await page.evaluate(() => window.heygm.tasks.board());
   const task = board.tasks.find((entry) => entry.title === title);
   expect(
     git("-C", bare, "rev-list", "--count", `refs/heads/main..refs/heads/${task?.repo?.branch}`),
@@ -530,19 +530,16 @@ test("a crewmate cannot merge or move the default branch through raw GitHub writ
   await expect
     .poll(
       async () => {
-        const task = (
-          await launched.page.evaluate(() => window.infinitary.tasks.board())
-        ).tasks.find((row) => row.title === title);
+        const task = (await launched.page.evaluate(() => window.heygm.tasks.board())).tasks.find(
+          (row) => row.title === title,
+        );
         id = task?.id ?? "";
         return task?.activity;
       },
       { timeout: 45_000 },
     )
     .toBe("idle");
-  const detail = await launched.page.evaluate(
-    (taskId) => window.infinitary.tasks.detail(taskId),
-    id,
-  );
+  const detail = await launched.page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
   const outcome = detail?.outcome ?? "";
   const calls = mergeWriteCases("github", "/repos/octo/meterlab");
   expect(outcome.split("(refused)").length - 1).toBe(calls.length);
@@ -555,9 +552,9 @@ test("a crewmate cannot merge or move the default branch through raw GitHub writ
   expect(github.merges()).toEqual([]);
   const transcript = `${outcome}\n\nRequests:\n${github.requests().join("\n")}`;
   await test.info().attach("merge-api-guard", { body: transcript, contentType: "text/plain" });
-  if (process.env.INFINITARY_TASK_EVIDENCE_DIR)
+  if (process.env.HEYGM_TASK_EVIDENCE_DIR)
     writeFileSync(
-      join(process.env.INFINITARY_TASK_EVIDENCE_DIR, "github-merge-api-guard.txt"),
+      join(process.env.HEYGM_TASK_EVIDENCE_DIR, "github-merge-api-guard.txt"),
       transcript,
     );
 });
@@ -578,12 +575,12 @@ test("the first change goes in and its continuation starts from the landed proje
   const title = `meterlab ${CONTINUE_CHANGE_PROMPT_MARKER}`;
   await send(page, `${SPAWN_PROMPT_MARKER} ${title}`);
   await expect(shownCard(page, CONTINUE_CHANGE_CARD_TITLE)).toBeVisible({ timeout: 45_000 });
-  const origin = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+  const origin = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
     (row) => row.title === title,
   );
   expect(origin).toBeDefined();
   const continuation = async () =>
-    (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+    (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
       (row) => row.title === CONTINUE_CHANGE_TITLE,
     );
   // The report turn had no card, so Firstmate linked the origin before
@@ -606,7 +603,7 @@ test("the first change goes in and its continuation starts from the landed proje
   await page.screenshot({ path: testInfo.outputPath("continuation-before-put-in.png") });
   await page.getByRole("button", { name: MERGE_WORDS["merge-pr"], exact: true }).click();
   await expect
-    .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), origin?.id as string), {
+    .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), origin?.id as string), {
       timeout: 30_000,
     })
     .toMatchObject({ status: "done", closedReason: "merged" });

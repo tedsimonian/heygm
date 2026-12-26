@@ -43,10 +43,10 @@ vi.mock("node:fs", async (importOriginal) => {
  */
 
 const LAUNCHER = {
-  executable: "C:\\Users\\Ada Lovelace\\AppData\\Local\\Programs\\Infinitary\\Infinitary.exe",
+  executable: "C:\\Users\\Ada Lovelace\\AppData\\Local\\Programs\\HeyGM\\HeyGM.exe",
   args: [],
 };
-const LABEL = "com.getinfinitary.infinitary.run";
+const LABEL = "com.heygm.heygm.run";
 
 function schtasks(ok = true) {
   const asked: string[][] = [];
@@ -60,7 +60,7 @@ function schtasks(ok = true) {
 // The managed remote-off rule suspends an enrolled service without treating a terminal invocation as one.
 it("marks a registered legacy work task without starting it or changing its other settings", async () => {
   const file = join(scratchDir("legacy-work-task-"), "work.xml");
-  const label = "com.getinfinitary.infinitary.work";
+  const label = "com.heygm.heygm.work";
   const legacy = workTaskXml({ launcher: LAUNCHER, account: "DESKTOP-7Q2\\ada" }).replace(
     "work run --background",
     "work run",

@@ -6,8 +6,8 @@
 export function presentationRegionMarkers(taskId: string): { start: string; end: string } {
   if (!/^[A-Za-z0-9_-]+$/.test(taskId)) throw new Error("Invalid story task identity.");
   return {
-    start: `<!-- infinitary-story:${taskId}:start -->`,
-    end: `<!-- infinitary-story:${taskId}:end -->`,
+    start: `<!-- heygm-story:${taskId}:start -->`,
+    end: `<!-- heygm-story:${taskId}:end -->`,
   };
 }
 
@@ -17,7 +17,7 @@ export function presentationRegionMarkers(taskId: string): { start: string; end:
  * "Batches of your own"): how the app finds them again among the pull
  * request's comments, to rewrite or delete them as the batch changes.
  */
-export const BATCH_STORIES_MARKER = "<!-- infinitary-batch-stories -->";
+export const BATCH_STORIES_MARKER = "<!-- heygm-batch-stories -->";
 
 /** Deliberately plain, escaped author prose; general card HTML is never scraped or exported. */
 export function presentationHtmlText(value: string): string {

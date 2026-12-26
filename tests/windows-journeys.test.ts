@@ -17,7 +17,7 @@ type Step = {
   with?: Record<string, string>;
 };
 type Job = { outputs: Record<string, string>; steps: Step[] };
-const { jobs } = loadYamlFile(".github/workflows/windows.yml") as {
+const { jobs } = loadYamlFile(".github/upstream-workflows/windows.yml") as {
   jobs: Record<"build" | "check", Job>;
 };
 const { build, check } = jobs;

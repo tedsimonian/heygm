@@ -74,12 +74,12 @@ test("the one-row off switch releases the key and mic, and saves the chosen key 
     useAppMediaPermissions: true,
   });
   const screenshot = async (name: string) => {
-    if (process.env.INFINITARY_TASK_EVIDENCE_DIR) {
+    if (process.env.HEYGM_TASK_EVIDENCE_DIR) {
       const row = app.page.locator('[data-setting="dictation"]');
       if (await row.isVisible())
         await row.evaluate((element) => element.scrollIntoView({ block: "center" }));
       await app.page.screenshot({
-        path: join(process.env.INFINITARY_TASK_EVIDENCE_DIR, name),
+        path: join(process.env.HEYGM_TASK_EVIDENCE_DIR, name),
         animations: "disabled",
       });
     }
@@ -107,7 +107,7 @@ test("the one-row off switch releases the key and mic, and saves the chosen key 
       dictationCap("MetaRight"),
     );
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.settings.getDictation()))
+      .poll(() => page.evaluate(() => window.heygm.settings.getDictation()))
       .toEqual({ enabled: true, key: "MetaRight" });
     await page.keyboard.press("Escape");
     await expect(
@@ -158,7 +158,7 @@ test("the one-row off switch releases the key and mic, and saves the chosen key 
     app = await launchApp({ userDataDir, withMockProvider: true, voiceModelReady: false });
     page = app.page;
     await expect(page.getByPlaceholder(m.shellPromptMessageFirstMate())).toBeVisible();
-    expect(await page.evaluate(() => window.infinitary.settings.getDictation())).toEqual({
+    expect(await page.evaluate(() => window.heygm.settings.getDictation())).toEqual({
       enabled: false,
       key: "MetaRight",
     });
@@ -172,14 +172,14 @@ test("the one-row off switch releases the key and mic, and saves the chosen key 
     ).toBeVisible();
     await page.keyboard.press("MetaRight");
     await expect(downloadOffer(page)).toBeVisible();
-    if (process.env.INFINITARY_TASK_EVIDENCE_DIR) {
+    if (process.env.HEYGM_TASK_EVIDENCE_DIR) {
       const { writeFileSync } = await import("node:fs");
       writeFileSync(
-        join(process.env.INFINITARY_TASK_EVIDENCE_DIR, "dictation-probe.json"),
+        join(process.env.HEYGM_TASK_EVIDENCE_DIR, "dictation-probe.json"),
         JSON.stringify(
           {
             ...probe,
-            persisted: await page.evaluate(() => window.infinitary.settings.getDictation()),
+            persisted: await page.evaluate(() => window.heygm.settings.getDictation()),
           },
           null,
           2,
@@ -216,7 +216,7 @@ test("turning dictation off drops an active recording without losing typed text"
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.getByRole("switch", { name: "Dictation", exact: true }).click();
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.settings.getDictation()))
+      .poll(() => page.evaluate(() => window.heygm.settings.getDictation()))
       .toMatchObject({ enabled: false });
     await page.keyboard.up(DICTATION_KEY);
     await page.keyboard.press("Escape");
@@ -224,9 +224,9 @@ test("turning dictation off drops an active recording without losing typed text"
     await expect(page.getByPlaceholder(m.shellPromptMessageFirstMate())).toHaveValue(TYPED_DRAFT);
     await expect(file).toHaveCount(1);
     await expect(file).toContainText(PASTED_FILE);
-    if (process.env.INFINITARY_TASK_EVIDENCE_DIR) {
+    if (process.env.HEYGM_TASK_EVIDENCE_DIR) {
       await page.screenshot({
-        path: join(process.env.INFINITARY_TASK_EVIDENCE_DIR, "dictation-dropped-recording.png"),
+        path: join(process.env.HEYGM_TASK_EVIDENCE_DIR, "dictation-dropped-recording.png"),
         animations: "disabled",
       });
     }

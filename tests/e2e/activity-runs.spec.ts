@@ -31,11 +31,11 @@ function captainWash(from: number, to: number): string {
 
 /** Activity's lines as the core keeps them, oldest first. */
 async function activityLines(page: Page): Promise<string[]> {
-  return (await page.evaluate(() => window.infinitary.feed.recent())).map((line) => line.text);
+  return (await page.evaluate(() => window.heygm.feed.recent())).map((line) => line.text);
 }
 
 async function operations(page: Page): Promise<string[]> {
-  const board = await page.evaluate(() => window.infinitary.tasks.board());
+  const board = await page.evaluate(() => window.heygm.tasks.board());
   return board.tasks
     .filter((task) => task.kind === "operation")
     .sort((a, b) => a.createdAt - b.createdAt)
@@ -52,8 +52,7 @@ async function dragWash(page: Page, strengths: number[]): Promise<void> {
     // Each step is saved on its own, as a drag saves it.
     await expect
       .poll(
-        async () =>
-          (await page.evaluate(() => window.infinitary.settings.getAppearance())).washStrength,
+        async () => (await page.evaluate(() => window.heygm.settings.getAppearance())).washStrength,
       )
       .toBe(strength);
   }
@@ -147,8 +146,7 @@ test("a drag of the window wash is one Activity line and one change, also after 
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.settings.getLayout())).collapsedPanels
-            .activity,
+          (await page.evaluate(() => window.heygm.settings.getLayout())).collapsedPanels.activity,
       )
       .toBeFalsy();
     await expect.poll(() => activityLines(page)).toEqual(linesBefore);

@@ -91,7 +91,7 @@ async function startedTask(crewmates: FakeCrewmate[] = [], change = false) {
     seedProject(h.db, {
       id: "sign-in",
       name: "sign-in",
-      path: scratchDir("infinitary-sign-in-"),
+      path: scratchDir("heygm-sign-in-"),
       origin: "https://github.com/octo/sign-in.git",
       delivery: "direct-pr",
     });

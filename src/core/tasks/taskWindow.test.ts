@@ -96,7 +96,7 @@ function world() {
   const db = freshDatabase();
   let clock = SINCE + HOUR;
   const tasks = new TaskService({ db, strict: true, now: () => clock });
-  tasks.projects.ensureForRepo({ id: "infinitary", name: "Infinitary" }, "INF");
+  tasks.projects.ensureForRepo({ id: "heygm", name: "HeyGM" }, "INF");
   tasks.projects.ensureForRepo({ id: "nimbus", name: "nimbus-api" }, "NIM");
   const usage = new UsageStore(db);
   const read = (): Promise<TaskQueryResult> =>
@@ -130,7 +130,7 @@ describe("a review window's token use", () => {
           seedTask(tasks, {
             id,
             title: `Review the ${id} report`,
-            repoId: project === "INF" ? "infinitary" : "nimbus",
+            repoId: project === "INF" ? "heygm" : "nimbus",
             status: "idle",
           });
           projectOf.set(id, project);
@@ -280,7 +280,7 @@ describe("a review window's token use", () => {
           seedTask(tasks, {
             id,
             title: `Check the ${id} package`,
-            repoId: "infinitary",
+            repoId: "heygm",
             status: "idle",
             ...(parentId ? { parentId } : {}),
             ...(part
@@ -357,7 +357,7 @@ describe("a review window's token use", () => {
         seedTask(tasks, {
           id: `t${index}`,
           title: `Review ${index}`,
-          repoId: "infinitary",
+          repoId: "heygm",
           status: "idle",
         });
         usage.record({
@@ -400,7 +400,7 @@ describe("what a review window reads of each task it holds", () => {
       const { id, projectId } = seedTask(tasks, {
         id: "nightly-audit",
         title: "Review the nightly audit",
-        repoId: "infinitary",
+        repoId: "heygm",
         status: "idle",
       });
       usage.record({
@@ -440,7 +440,7 @@ describe("a review window's task rows", () => {
       seedTask(tasks, {
         id: "audit",
         title: "Check package versions",
-        repoId: "infinitary",
+        repoId: "heygm",
         status: "idle",
       });
       tasks.capture.saveOrigin("audit", {

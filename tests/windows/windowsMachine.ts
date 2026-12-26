@@ -69,7 +69,7 @@ export function removalEntries(): RemovalEntry[] {
     foreach ($hive in 'HKCU','HKLM') {
       Get-ChildItem "$($hive):\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall" -ErrorAction SilentlyContinue |
         ForEach-Object { Get-ItemProperty $_.PSPath } |
-        Where-Object { $_.DisplayName -like 'Infinitary*' } |
+        Where-Object { $_.DisplayName -like 'HeyGM*' } |
         ForEach-Object { [pscustomobject]@{ hive = $hive; DisplayName = $_.DisplayName; UninstallString = $_.UninstallString } }
     }`);
 }
@@ -81,22 +81,22 @@ export function uninstallerOf(entry: RemovalEntry): string {
 /** The Start menu entry for this person, and the app identity Windows reads from it. */
 export function startMenuEntry(): { readonly link: string; readonly appId: string | null } | null {
   return ps(`
-    $link = Join-Path $env:APPDATA 'Microsoft\\Windows\\Start Menu\\Programs\\Infinitary.lnk'
+    $link = Join-Path $env:APPDATA 'Microsoft\\Windows\\Start Menu\\Programs\\HeyGM.lnk'
     if (-not (Test-Path -LiteralPath $link)) { $null } else {
-      $app = Get-StartApps | Where-Object { $_.Name -eq 'Infinitary' } | Select-Object -First 1
+      $app = Get-StartApps | Where-Object { $_.Name -eq 'HeyGM' } | Select-Object -First 1
       [pscustomobject]@{ link = $link; appId = $app.AppID }
     }`);
 }
 
 /**
- * Every running Infinitary.exe and each process its parent id names, as
+ * Every running HeyGM.exe and each process its parent id names, as
  * Windows lists them, with when each started (`./windowsProcesses.ts`).
  */
 function appRows(): ProcessRow[] {
   return psList<ProcessRow>(`
     $all = @(Get-CimInstance Win32_Process)
-    $parents = @($all | Where-Object { $_.Name -eq 'Infinitary.exe' } | ForEach-Object { [int]$_.ParentProcessId })
-    $all | Where-Object { $_.Name -eq 'Infinitary.exe' -or $parents -contains [int]$_.ProcessId } | ForEach-Object {
+    $parents = @($all | Where-Object { $_.Name -eq 'HeyGM.exe' } | ForEach-Object { [int]$_.ParentProcessId })
+    $all | Where-Object { $_.Name -eq 'HeyGM.exe' -or $parents -contains [int]$_.ProcessId } | ForEach-Object {
       [pscustomobject]@{
         pid = [int]$_.ProcessId
         parentPid = [int]$_.ParentProcessId
@@ -107,12 +107,12 @@ function appRows(): ProcessRow[] {
     }`);
 }
 
-/** Each running Infinitary.exe started by something other than Infinitary itself, with that parent's name. */
+/** Each running HeyGM.exe started by something other than HeyGM itself, with that parent's name. */
 export function topAppProcesses(): { readonly pid: number; readonly parent: string }[] {
   return topApps(appRows()).map(({ pid, parent }) => ({ pid, parent }));
 }
 
-/** Each running `Infinitary.exe run`, the command with no window, with the name of what started it; never a `work run`. */
+/** Each running `HeyGM.exe run`, the command with no window, with the name of what started it; never a `work run`. */
 export function runProcesses(): { readonly pid: number; readonly parent: string }[] {
   return topApps(appRows())
     .filter(
@@ -122,7 +122,7 @@ export function runProcesses(): { readonly pid: number; readonly parent: string 
     .map(({ pid, parent }) => ({ pid, parent }));
 }
 
-/** Each running `Infinitary.exe work run`, the work a home gives this computer, with the name of what started it. */
+/** Each running `HeyGM.exe work run`, the work a home gives this computer, with the name of what started it. */
 export function workRunProcesses(): { readonly pid: number; readonly parent: string }[] {
   return topApps(appRows())
     .filter((app) => /\s"?work"?\s+"?run"?(\s|$)/i.test(app.commandLine))
@@ -588,12 +588,12 @@ export async function holdLockAsStandIn(options: {
   };
 }
 
-/** Each Infinitary.exe the process started itself, with its command line. */
+/** Each HeyGM.exe the process started itself, with its command line. */
 export function childApps(
   parentPid: number,
 ): { readonly pid: number; readonly commandLine: string }[] {
   return psList(
-    `Get-CimInstance Win32_Process -Filter "Name = 'Infinitary.exe'" |
+    `Get-CimInstance Win32_Process -Filter "Name = 'HeyGM.exe'" |
       Where-Object { [int]$_.ParentProcessId -eq [int]$env:PARENT_PID } |
       ForEach-Object { [pscustomobject]@{ pid = [int]$_.ProcessId; commandLine = [string]$_.CommandLine } }`,
     { PARENT_PID: String(parentPid) },

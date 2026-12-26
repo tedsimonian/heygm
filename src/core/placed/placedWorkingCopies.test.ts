@@ -80,7 +80,7 @@ placedWorldHooks({
 });
 
 /**
- * The home's one-time move into Infinitary's folder (docs/saved-data-compatibility.md,
+ * The home's one-time move into HeyGM's folder (docs/saved-data-compatibility.md,
  * "The one-time move"), for a project's folder: with the home stopped, the
  * folder is copied to a new one, the older one staying as it was, and the
  * move's own rewrite re-points the home's records, including a task held on
@@ -90,7 +90,7 @@ async function moveProjectFolder(
   at: Awaited<ReturnType<typeof world>>,
   from: string,
 ): Promise<string> {
-  const to = join(scratchDir("infinitary-placed-moved-"), "home");
+  const to = join(scratchDir("heygm-placed-moved-"), "home");
   const { userData } = at.home().paths;
   await at.restartHome(() => {
     cpSync(from, to, { recursive: true, verbatimSymlinks: true });
@@ -242,7 +242,7 @@ describe("a task that runs on a computer that runs work", () => {
     const carried = await git(review, [
       "for-each-ref",
       "--format=%(refname)",
-      "refs/infinitary/sources/",
+      "refs/heygm/sources/",
     ]);
     expect(await git(review, ["rev-parse", carried])).toBe(tip);
   });
@@ -417,23 +417,23 @@ describe("a task that runs on a computer that runs work", () => {
       head: tip,
     });
     // download_artifact downloaded here and wrote the file there, never here.
-    const written = join(work, ".infinitary-artifacts", "run-41", "artifact-9.zip");
+    const written = join(work, ".heygm-artifacts", "run-41", "artifact-9.zip");
     expect(readFileSync(written).equals(artifact)).toBe(true);
     expect(said(api.requests.at(-1))).toContain(
       createHash("sha256").update(artifact).digest("hex"),
     );
-    const selected = readdirSync(join(work, ".infinitary-artifacts", "run-41")).find((name) =>
+    const selected = readdirSync(join(work, ".heygm-artifacts", "run-41")).find((name) =>
       /^artifact-9-[0-9a-f]{12}\.zip$/.test(name),
     );
-    const part = readFileSync(join(work, ".infinitary-artifacts", "run-41", selected ?? "none"));
+    const part = readFileSync(join(work, ".heygm-artifacts", "run-41", selected ?? "none"));
     expect(selected).toBe(
       `artifact-9-${createHash("sha256").update(part).digest("hex").slice(0, 12)}.zip`,
     );
     expect(part.length).toBeLessThan(artifact.length);
     expect(part.includes("ipad/rest/1-plutil.log")).toBe(true);
     expect(part.includes("12-xcrun.log")).toBe(false);
-    expect(said(api.requests.at(-1))).toContain(`.infinitary-artifacts/run-41/${selected}`);
-    expect(existsSync(join(project.home, ".infinitary-artifacts"))).toBe(false);
+    expect(said(api.requests.at(-1))).toContain(`.heygm-artifacts/run-41/${selected}`);
+    expect(existsSync(join(project.home, ".heygm-artifacts"))).toBe(false);
 
     await home.supervisor.sessions.interruptCrewmate("t-copy", "cancel");
     await expect.poll(() => home.tasks.get("t-copy")?.workspaceState).toBe("removed");
@@ -493,7 +493,7 @@ describe("a task that runs on a computer that runs work", () => {
     // The branch is set from a temporary ref the bundle was fetched into,
     // which still holds main's commits until the landing removes it after.
     await expect
-      .poll(() => git(project.home, ["for-each-ref", "refs/infinitary/received/"]), {
+      .poll(() => git(project.home, ["for-each-ref", "refs/heygm/received/"]), {
         timeout: 15_000,
       })
       .toBe("");
@@ -554,7 +554,7 @@ describe("a task that runs on a computer that runs work", () => {
       "release/1.2",
     );
     expect(await git(at.folders("t-release").work, ["rev-parse", to])).toBe(tip);
-    expect(await git(project.home, ["for-each-ref", "refs/infinitary/kept/"])).toBe("");
+    expect(await git(project.home, ["for-each-ref", "refs/heygm/kept/"])).toBe("");
     expect(await git(project.home, ["rev-parse", "release/1.2"])).toBe(tip);
   });
 
@@ -585,7 +585,7 @@ describe("a task that runs on a computer that runs work", () => {
     ).rejects.toThrow(
       `Mac mini cannot get ${saved.key}'s work: its starting ref ${kept} is missing on this computer.`,
     );
-    expect(await git(at.folders("t-redraft").work, ["for-each-ref", "refs/infinitary/"])).toBe("");
+    expect(await git(at.folders("t-redraft").work, ["for-each-ref", "refs/heygm/"])).toBe("");
   });
 
   // Review INF-2546 R2, under the captain's "Fix it in this change" for
@@ -1048,9 +1048,9 @@ describe("a task that runs on a computer that runs work", () => {
   });
 
   // INF-97: INF-40 started on the Mac mini before its home moved Firstmate
-  // 3000's folder into Infinitary's. A reviewed open_change read the branch
+  // 3000's folder into HeyGM's. A reviewed open_change read the branch
   // in the older folder's copy of the project, which never received it:
-  // "git -C .../firstmate-3000/fleet/infinitary rev-parse fm/task-68b12f57
+  // "git -C .../firstmate-3000/fleet/heygm rev-parse fm/task-68b12f57
   // ... unknown revision". The move now rewrites the task's record of this
   // Mac's project folder, and the open still reads the project's folder now.
   it("opens a reviewed change from the project's folder once the home's folder has moved, never from the older copy (INF-97)", async () => {
@@ -1195,7 +1195,7 @@ describe("a task that runs on a computer that runs work", () => {
   // refused it ("Rejected inf:work:read-workflow: malformed request").
   it("reads a run there by its number alone, watches it here, and wakes the crewmate there when it ends (INF-45)", async () => {
     const project = await gitProject();
-    // Infinitary's first alpha release run and two of its jobs, as GitHub
+    // HeyGM's first alpha release run and two of its jobs, as GitHub
     // listed them while its checks still ran and once it passed.
     const runId = 38849548350;
     let finished = false;
@@ -1208,7 +1208,7 @@ describe("a task that runs on a computer that runs work", () => {
         attempt: 1,
         status: finished ? "completed" : "in_progress",
         conclusion: finished ? "success" : null,
-        url: `https://github.com/infinitary-labs/infinitary/actions/runs/${id}`,
+        url: `https://github.com/tedsimonian/heygm/actions/runs/${id}`,
       }),
       jobs: async () => ({
         jobs: [

@@ -126,7 +126,7 @@ function expected(one: Case): { settles: boolean; kept: string[] } {
 }
 
 function repository(cases: readonly Case[]): string {
-  const dir = join(scratchDir("infinitary-settled-"), "repo");
+  const dir = join(scratchDir("heygm-settled-"), "repo");
   execFileSync("git", ["init", "--quiet", dir]);
   execFileSync("git", ["-C", dir, "fast-import", "--quiet"], { input: stream(cases) });
   return dir;

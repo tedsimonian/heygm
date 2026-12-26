@@ -88,7 +88,7 @@ for (const variant of ["steps", "none", "waits", "firstmate"] as const) {
   const steps = variant === "steps" || variant === "waits";
   test(`a merge card ${VARIANTS[variant].name}`, async () => {
     test.setTimeout(3 * 60_000);
-    const userDataDir = scratchDir("infinitary-after-merge-");
+    const userDataDir = scratchDir("heygm-after-merge-");
     const dir = join(userDataDir, "meterlab");
     git("init", "--initial-branch=main", dir);
     git("-C", dir, "config", "user.name", "Test");
@@ -192,12 +192,12 @@ for (const variant of ["steps", "none", "waits", "firstmate"] as const) {
       if (variant === "none") {
         await expect(listed).toHaveCount(0);
       }
-      const board = () => page.evaluate(() => window.infinitary.tasks.board());
+      const board = () => page.evaluate(() => window.heygm.tasks.board());
       // Offering the step files nothing: only the merge does.
       expect((await board()).tasks.filter((row) => row.title === continueTitle)).toEqual([]);
 
       const evidence =
-        test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+        test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
       if (evidence) {
         await stageAtRest(page);
         await cardScroller(page).evaluate((scroller) => {
@@ -214,7 +214,7 @@ for (const variant of ["steps", "none", "waits", "firstmate"] as const) {
       if (!origin) throw new Error("The meter task never reached the board.");
       await card.getByRole("button", { name: MERGE_WORDS.land, exact: true }).click();
       await expect
-        .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), origin.id))
+        .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), origin.id))
         .toMatchObject({ status: "done" });
       expect(git("-C", dir, "show", "main:meter.txt")).toBe("reads on time");
 
@@ -229,11 +229,8 @@ for (const variant of ["steps", "none", "waits", "firstmate"] as const) {
           )
           .toEqual(["open"]);
         const filed = (await board()).tasks.find((row) => row.title === continueTitle);
-        const detail = await page.evaluate(
-          (id) => window.infinitary.tasks.detail(id),
-          filed?.id ?? "",
-        );
-        const existing = await page.evaluate(() => window.infinitary.tasks.detail("dashchart"));
+        const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), filed?.id ?? "");
+        const existing = await page.evaluate(() => window.heygm.tasks.detail("dashchart"));
         if (evidence)
           writeFileSync(
             join(evidence, "waiting-steps-after-merge.json"),
@@ -259,10 +256,7 @@ for (const variant of ["steps", "none", "waits", "firstmate"] as const) {
           )
           .toEqual(["active"]);
         const filed = (await board()).tasks.find((row) => row.title === continueTitle);
-        const detail = await page.evaluate(
-          (id) => window.infinitary.tasks.detail(id),
-          filed?.id ?? "",
-        );
+        const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), filed?.id ?? "");
         if (evidence)
           writeFileSync(
             join(evidence, "continue-task-started.json"),
@@ -304,10 +298,7 @@ for (const variant of ["steps", "none", "waits", "firstmate"] as const) {
         expect(
           (await board()).tasks.filter((task) => task.title.startsWith(AFTER_MERGE_TITLE_PREFIX)),
         ).toEqual([]);
-        const detail = await page.evaluate(
-          (id) => window.infinitary.tasks.detail(id),
-          row?.id ?? "",
-        );
+        const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), row?.id ?? "");
         // The step waits for nothing, so the merge handed it to the first
         // mate: open on request, with no start, since no crewmate holds it.
         expect(detail).toMatchObject({

@@ -1,4 +1,4 @@
-import type { PanelKnowledgeConnection, PanelKnowledgeGraphConcept } from "@infinitary/contracts";
+import type { PanelKnowledgeConnection, PanelKnowledgeGraphConcept } from "@heygm/contracts";
 
 /**
  * The knowledge graph's geometry (the design skill's

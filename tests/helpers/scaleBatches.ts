@@ -57,7 +57,7 @@ const READS = new Set([
  * branch with one commit on it, written by one `git fast-import` and cloned as the home holds it.
  */
 function project(changes: number) {
-  const root = scratchDir("infinitary-scale-batches-");
+  const root = scratchDir("heygm-scale-batches-");
   const origin = join(root, "origin.git");
   const home = join(root, "home");
   const source = (n: number, value: string) =>
@@ -154,7 +154,7 @@ class ScaleHost extends BatchHostForge {
 export async function measureBatches(line: number, gitStarts: () => number): Promise<BatchSample> {
   const { origin, home, headOf, changes } = project(HELD + line);
   const db = freshDatabase();
-  const repos = new RepoRegistry(db, join(scratchDir("infinitary-scale-fleet-"), "fleet"));
+  const repos = new RepoRegistry(db, join(scratchDir("heygm-scale-fleet-"), "fleet"));
   seedProject(db, { id: REPO, name: "meter", path: home, origin, delivery: "queue-pr" });
   const host = new ScaleHost(headOf);
   let reads = 0;

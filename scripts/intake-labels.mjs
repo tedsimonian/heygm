@@ -39,7 +39,7 @@ export const isRegistryItem = (labels) => labels.some((name) => name === REGISTR
 /** The commit statuses main's branch rule requires of an outside pull request. */
 export const REQUIRED = Object.freeze([
   "Contributor License Agreement",
-  "PR raised with Infinitary's Careful review",
+  "PR raised with HeyGM's Careful review",
 ]);
 
 /**
@@ -47,7 +47,7 @@ export const REQUIRED = Object.freeze([
  * update to the author's own branch (docs/outside-intake.md, "Carrying it
  * to the merge"): the version the update starts from and the version it pushes.
  */
-const UPDATE_MARK = /<!-- infinitary-crew-update v1 from=([0-9a-f]{40}) to=([0-9a-f]{40}) -->/g;
+const UPDATE_MARK = /<!-- heygm-crew-update v1 from=([0-9a-f]{40}) to=([0-9a-f]{40}) -->/g;
 /** GitHub's collaborator permissions that can write to the project. */
 const WRITERS = new Set(["admin", "write"]);
 /** At most this many updates in a row, so a cycle of marks ends. */

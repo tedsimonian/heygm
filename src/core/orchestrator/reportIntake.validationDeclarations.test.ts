@@ -62,7 +62,7 @@ async function builder() {
   seedProject(h.db, {
     id: "meter",
     name: "meter",
-    path: scratchDir("infinitary-meter-"),
+    path: scratchDir("heygm-meter-"),
     origin: "https://github.com/octo/meter.git",
     delivery: "direct-pr",
   });
@@ -186,7 +186,7 @@ const CASES: Record<Field, Case> = {
   files: {
     text: "Planned the count check; the screenshot of the dropped press is attached.",
     declare: async (env) => {
-      const picture = join(scratchDir("infinitary-handed-"), "dropped press.png");
+      const picture = join(scratchDir("heygm-handed-"), "dropped press.png");
       writeFileSync(picture, "a picture of the meter reading 7");
       const kept = await keepHandoverFiles([picture], crewmateHandoverDir(env.paths, env.taskId));
       return { files: kept };

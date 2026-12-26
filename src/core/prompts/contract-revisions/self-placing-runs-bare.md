@@ -1,6 +1,6 @@
 # Self-placing runs bare
 
-INF-9787's daily bottleneck review found that crewmates wrapped commands that already take their own place in the computer's line inside `infinitary-load-axi run`.
+INF-9787's daily bottleneck review found that crewmates wrapped commands that already take their own place in the computer's line inside `heygm-load-axi run`.
 Wrapped, such a command rides the outer declaration, which crewmates sized larger than the command's own, so it waited longer for room: on one project, wrapped runs of its changed-files check waited 2.27 minutes a run against 1.29 bare.
 The captain checked fix 2, "run self-placing checks bare", on that review's card.
 

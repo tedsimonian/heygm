@@ -23,7 +23,7 @@ function posted() {
 }
 
 const CARD = {
-  title: "Decision in infinitary",
+  title: "Decision in heygm",
   subtitle: "Studio Mac",
   body: "Sign in as sam.lee@northwind.example\nThe relay at 203.0.113.7 refused key sk-ant-api03-Qx7mK2vL9tR4wN8bC1zP.",
   cardId: "card-sign-in",
@@ -37,7 +37,7 @@ describe("notifications this computer posts", () => {
     notifications.show(CARD);
     expect(shown).toEqual([
       {
-        title: "Decision in infinitary",
+        title: "Decision in heygm",
         subtitle: "Studio Mac",
         body: "Sign in as [hidden email address]\nThe relay at [hidden network address] refused key [hidden key].",
         cardId: "card-sign-in",

@@ -26,7 +26,7 @@ type ObjectFormat = "sha1" | "sha256";
  * objects in `format` whatever this computer's git makes by default.
  */
 async function origin(format: ObjectFormat = "sha1") {
-  const root = scratchDir("infinitary-clone-");
+  const root = scratchDir("heygm-clone-");
   const bare = join(root, "origin.git");
   const made = ["--quiet", `--object-format=${format}`, "--initial-branch=main"];
   await git(root, ["init", ...made, "--bare", bare]);
@@ -93,7 +93,7 @@ describe("the one clone of a project", () => {
     const before = process.env.GIT_DEFAULT_HASH;
     process.env.GIT_DEFAULT_HASH = "sha256";
     try {
-      const plain = join(scratchDir("infinitary-clone-default-"), "plain.git");
+      const plain = join(scratchDir("heygm-clone-default-"), "plain.git");
       await git(root, ["init", "--quiet", "--bare", plain]);
       expect(await git(plain, ["rev-parse", "--show-object-format"])).toBe("sha256");
       expect(await cloneProject(bare, dir, { bare: true, timeoutMs: TIMEOUT_MS })).toEqual({
@@ -110,7 +110,7 @@ describe("the one clone of a project", () => {
   it.each([false, true])(
     "answers an empty remote as empty, bare %s, with nothing fetched",
     async (bareClone) => {
-      const root = scratchDir("infinitary-clone-empty-");
+      const root = scratchDir("heygm-clone-empty-");
       const empty = join(root, "empty.git");
       await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", empty]);
       const dir = join(root, "copy");
@@ -123,7 +123,7 @@ describe("the one clone of a project", () => {
   );
 
   it("names the home's unborn branch as the empty remote does, tracking origin", async () => {
-    const root = scratchDir("infinitary-clone-empty-");
+    const root = scratchDir("heygm-clone-empty-");
     const empty = join(root, "empty.git");
     await git(root, ["init", "--quiet", "--bare", "--initial-branch=trunk", empty]);
     const dir = join(root, "home");

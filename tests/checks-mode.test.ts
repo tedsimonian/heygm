@@ -15,8 +15,8 @@ import { scratchDir } from "./helpers/scratchDirs";
 
 /**
  * INF-800, the captain's approval: "Only the heavy checks: journeys, the
- * phone check and the replay gate". Anyone building Infinitary runs them on
- * their own computer; the git setting infinitary.checks = ci sends them
+ * phone check and the replay gate". Anyone building HeyGM runs them on
+ * their own computer; the git setting heygm.checks = ci sends them
  * through CI, and inside CI they always run (docs/testing.md, "Where the
  * heavy checks run"). INF-2074 added typecheck and lint; INF-2273 leaves
  * every edited unit file's three total rounds local, outside this setting. Each case runs the real command a person types,
@@ -25,9 +25,9 @@ import { scratchDir } from "./helpers/scratchDirs";
 const scripts = JSON.parse(readFileSync("package.json", "utf8")).scripts as Record<string, string>;
 
 function computer(setting?: string) {
-  const home = scratchDir("infinitary-checks-mode-");
+  const home = scratchDir("heygm-checks-mode-");
   const global = join(home, ".gitconfig");
-  writeFileSync(global, setting ? `[infinitary]\n\tchecks = ${setting}\n` : "");
+  writeFileSync(global, setting ? `[heygm]\n\tchecks = ${setting}\n` : "");
   const env: NodeJS.ProcessEnv = {
     ...process.env,
     HOME: home,
@@ -36,7 +36,7 @@ function computer(setting?: string) {
     GIT_CONFIG_GLOBAL: global,
     GIT_CONFIG_NOSYSTEM: "1",
     CI: "",
-    INFINITARY_CHECKS: "",
+    HEYGM_CHECKS: "",
   };
   const run = (command: string, extra: NodeJS.ProcessEnv = {}) =>
     spawnSync("bash", ["-c", command], { encoding: "utf8", env: { ...env, ...extra } });
@@ -48,16 +48,16 @@ describe("where the heavy checks run", () => {
   // unrelated checks unchanged; the real launcher still validates file filters.
   it("allows only admitted, explicitly Mac-tagged selected journeys in CI mode", () => {
     const env = {
-      INFINITARY_CHECKS: "ci",
-      INFINITARY_SELECTED_MAC: "1",
-      INFINITARY_LOAD_HOLD: "selected-native-proof",
+      HEYGM_CHECKS: "ci",
+      HEYGM_SELECTED_MAC: "1",
+      HEYGM_LOAD_HOLD: "selected-native-proof",
     };
     const args = ["--no-deps", "--grep", "@mac-only", "tests/e2e/devices.spec.ts"];
     expect(ciModeRefusal("journeys", env, process.cwd(), args) === undefined).toBe(
       process.platform === "darwin",
     );
     expect(
-      ciModeRefusal("journeys", { ...env, INFINITARY_LOAD_HOLD: "" }, process.cwd(), args),
+      ciModeRefusal("journeys", { ...env, HEYGM_LOAD_HOLD: "" }, process.cwd(), args),
     ).toContain("journeys.yml");
     expect(ciModeRefusal("journeys", env, process.cwd(), ["tests/e2e/devices.spec.ts"])).toContain(
       "journeys.yml",
@@ -79,7 +79,7 @@ describe("where the heavy checks run", () => {
     expect(phone.status).toBe(1);
     expect(phone.stderr).toContain("phone.yml/dispatches");
     // It refuses before it waits for the Mac check lease.
-    expect(existsSync(join(home, "Library/Caches/infinitary-ci"))).toBe(false);
+    expect(existsSync(join(home, "Library/Caches/heygm-ci"))).toBe(false);
     const replay = run(`${scripts["replay:gate"]} --out ${join(home, "replay-report.json")}`);
     expect(replay.status).toBe(1);
     expect(replay.stderr).toContain("replay.yml/dispatches");
@@ -212,12 +212,11 @@ describe("where the heavy checks run", () => {
     }
   });
 
-  it("lets INFINITARY_CHECKS override the git setting for one run", () => {
+  it("lets HEYGM_CHECKS override the git setting for one run", () => {
     expect(
-      computer("ci").run("node scripts/checks-mode.ts phone", { INFINITARY_CHECKS: "local" })
-        .status,
+      computer("ci").run("node scripts/checks-mode.ts phone", { HEYGM_CHECKS: "local" }).status,
     ).toBe(0);
-    const on = computer().run("node scripts/checks-mode.ts phone", { INFINITARY_CHECKS: "ci" });
+    const on = computer().run("node scripts/checks-mode.ts phone", { HEYGM_CHECKS: "ci" });
     expect(on.status).toBe(1);
     expect(on.stderr).toContain("phone.yml/dispatches");
   });
@@ -225,7 +224,7 @@ describe("where the heavy checks run", () => {
   it("refuses a setting it cannot read rather than guess", () => {
     const result = computer("CI").run("node scripts/checks-mode.ts phone");
     expect(result.status).not.toBe(0);
-    expect(result.stderr).toContain('infinitary.checks reads "CI"; it takes ci or local.');
+    expect(result.stderr).toContain('heygm.checks reads "CI"; it takes ci or local.');
   });
 });
 

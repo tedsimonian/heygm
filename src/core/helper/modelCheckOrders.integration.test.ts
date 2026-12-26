@@ -76,7 +76,7 @@ const OLDER = THIS_VERSION.filter((name) => name !== "model-check-on-computers")
 
 async function world(options: { changes?: readonly string[] } = {}) {
   const reach = { inReach: true };
-  const dir = scratchDir("infinitary-model-check-orders-");
+  const dir = scratchDir("heygm-model-check-orders-");
   const configDir = join(dir, "claude-config");
   const client = { rows: CURRENT, reads: 0 };
   const store = createAccountStore(
@@ -209,7 +209,7 @@ describe("Check for new models on a computer that runs work", () => {
     expect(check.list?.newModels?.map((model) => model.id)).toEqual(["claude-sonnet-5-7"]);
   });
 
-  it("says to update Infinitary there on a computer whose app predates the check, and sends it nothing", async () => {
+  it("says to update HeyGM there on a computer whose app predates the check, and sends it nothing", async () => {
     const w = await world({ changes: OLDER });
     await expect(w.computer.signIns.checkModels(w.accountId)).rejects.toThrow(
       m.viewModelCheckUpdateThere({ mac: MINI.name }),

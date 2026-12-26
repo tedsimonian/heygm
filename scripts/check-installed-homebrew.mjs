@@ -14,10 +14,10 @@ export async function checkInstalledHomebrew(world) {
   const { runner, root, work, home, data, installed, fixtures, versions, env, brewPath,
     run, launch, stopApp, status, install, feed, record, checkpoint, saved, installedVersion } = world;
   assert(env.HOME === home && env.CFFIXED_USER_HOME === home);
-  assert(env.INFINITARY_LOCAL_CODESIGN_DIR.startsWith(`${home}/`));
+  assert(env.HEYGM_LOCAL_CODESIGN_DIR.startsWith(`${home}/`));
   assert(existsSync(brewPath), "The disposable Mac must provide Homebrew for its installation check");
   const { renderCask } = await runner.import(join(root, "src/core/update/tapPublication.ts"));
-  const { INFINITARY_TAP, FIRSTMATE_TAP, buildUpdateTarget, targetsUrlOf, upgradeCommandFor } =
+  const { HEYGM_TAP, FIRSTMATE_TAP, buildUpdateTarget, targetsUrlOf, upgradeCommandFor } =
     await runner.import(join(root, "src/core/update/updateChannels.ts"));
   const { MAC_INSTALLATION_ATTRIBUTE, MAC_INSTALLATION_RESOURCE, DIRECT_MAC_INSTALLATION,
     homebrewInstallationReceipt } = await runner.import(join(root, "src/core/update/macInstallation.ts"));
@@ -36,7 +36,7 @@ export async function checkInstalledHomebrew(world) {
     assert.equal(installedVersion(), version);
     assert.equal(run("/usr/bin/xattr", ["-p", MAC_INSTALLATION_ATTRIBUTE, join(installed, MAC_INSTALLATION_RESOURCE)]), receipt);
     run("/usr/bin/codesign", ["--verify", "--deep", "--strict", installed], { timeout: WHOLE_APP_COMMAND_MS });
-    verifyInstallerTicket(installed, join(fixtures, `Infinitary-${version}-universal.zip`), run, record);
+    verifyInstallerTicket(installed, join(fixtures, `HeyGM-${version}-universal.zip`), run, record);
     run("/usr/sbin/spctl", ["--assess", "--type", "execute", installed]);
     assert(saved.savedWorkPresent(data));
   }
@@ -46,7 +46,7 @@ export async function checkInstalledHomebrew(world) {
   await stopApp();
   rmSync(installed, { recursive: true, force: true });
   assert(saved.savedWorkPresent(data), "Switching methods must retain the direct installation's saved work");
-  for (const tap of [INFINITARY_TAP, FIRSTMATE_TAP]) {
+  for (const tap of [HEYGM_TAP, FIRSTMATE_TAP]) {
     assert(!initialTaps.includes(tap.tap), "The disposable image must not already contain the verification tap");
     const source = join(work, tap.tap.replaceAll("/", "-"));
     mkdirSync(join(source, "Casks"), { recursive: true });
@@ -68,7 +68,7 @@ export async function checkInstalledHomebrew(world) {
         const token = tap.caskTokens[channel];
         const fullToken = `${tap.tap}/${token}`;
         function target(version) {
-          const assetName = `Infinitary-${version}-universal.zip`;
+          const assetName = `HeyGM-${version}-universal.zip`;
           return buildUpdateTarget({ version, assetName, sha256: digests[assetName].sha256, sourceCommit }, tap);
         }
         function publishLocal(version) {
@@ -76,7 +76,7 @@ export async function checkInstalledHomebrew(world) {
           writeFileSync(join(checkout, "Casks", `${token}.rb`), renderCask(channel, artifact, "Signed installation verification.", tap));
           const archive = brew(["--cache", "--cask", fullToken]).split("\n").at(-1);
           mkdirSync(dirname(archive), { recursive: true });
-          copyFileSync(join(fixtures, `Infinitary-${version}-universal.zip`), archive);
+          copyFileSync(join(fixtures, `HeyGM-${version}-universal.zip`), archive);
           run("/usr/bin/xattr", ["-w", "com.apple.quarantine", seededQuarantine, archive]);
         }
         const metadata = { [new URL(targetsUrlOf(tap)).pathname]: { schemaVersion: 1, targets: { [channel]: target(after) } } };
@@ -113,8 +113,8 @@ export async function checkInstalledHomebrew(world) {
         assert(saved.savedWorkPresent(data));
         const direct = join(work, "switch-back-to-direct");
         rmSync(direct, { recursive: true, force: true });
-        run("/usr/bin/ditto", ["-x", "-k", join(fixtures, `Infinitary-${after}-universal.zip`), direct], { timeout: WHOLE_APP_COMMAND_MS });
-        run("/usr/bin/ditto", [join(direct, "Infinitary.app"), installed], { timeout: WHOLE_APP_COMMAND_MS });
+        run("/usr/bin/ditto", ["-x", "-k", join(fixtures, `HeyGM-${after}-universal.zip`), direct], { timeout: WHOLE_APP_COMMAND_MS });
+        run("/usr/bin/ditto", [join(direct, "HeyGM.app"), installed], { timeout: WHOLE_APP_COMMAND_MS });
         verifySignedCopy(DIRECT_MAC_INSTALLATION, after);
         const page = await launch();
         assert.equal((await status(page)).channelChoice, true);

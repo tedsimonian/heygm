@@ -78,7 +78,7 @@ export const FETCH_APP_PATH = "/firstmate";
  * `FETCH_APP_PATH`, and sends `{ commit }`. A home that runs no source, or
  * another commit, answers 404 `none`.
  */
-export const FETCH_SOURCE_PATH = "/infinitary-source";
+export const FETCH_SOURCE_PATH = "/heygm-source";
 
 /** What a computer sends to `FETCH_SOURCE_PATH`: the commit it was asked to build. */
 export const fetchSourceRequestSchema = z.strictObject({
@@ -101,7 +101,7 @@ export const fetchAppRequestSchema = z.strictObject({
   /**
    * Asks for the Ubuntu package for that system and chip rather than its
    * AppImage (major 15): the command for another computer
-   * asks it on Ubuntu 24.04 and 26.04 with no Infinitary installed, and
+   * asks it on Ubuntu 24.04 and 26.04 with no HeyGM installed, and
    * installs it there (docs/devices.md, "Joining by a command"). Only this
    * home's own command asks it, so no older home is ever asked it.
    */
@@ -134,7 +134,7 @@ export const FETCH_APP_TYPES = {
  * hex, which root checks the Ubuntu package against before it installs it
  * (docs/devices.md, "Joining by a command").
  */
-export const FETCH_APP_SHA256_HEADER = "x-infinitary-sha256";
+export const FETCH_APP_SHA256_HEADER = "x-heygm-sha256";
 
 /**
  * The user a computer joins as (docs/devices.md, "Joining"): its name, and
@@ -277,10 +277,10 @@ export const CONNECTION_PORT = 47_623;
 export const LOCAL_DOOR_FOLDER = "local-door";
 export const LOCAL_DOOR_FILES = { address: "address", pin: "pin", key: "key", run: "run" } as const;
 /** The header the local door's key travels in on the WebSocket upgrade. */
-export const LOCAL_DOOR_KEY_HEADER = "x-infinitary-local-key";
+export const LOCAL_DOOR_KEY_HEADER = "x-heygm-local-key";
 /**
- * Where `infinitary-axi` posts on the local door's own listener, carrying
- * the door's key in the same header (docs/axi-commands.md, "Infinitary from
+ * Where `heygm-axi` posts on the local door's own listener, carrying
+ * the door's key in the same header (docs/axi-commands.md, "HeyGM from
  * your terminal"). Only the door's listener answers it.
  */
 export const COMMAND_PATH = "/command";
@@ -299,7 +299,7 @@ export const CONNECTION_MAX_FRAME_BYTES = 64 * 1024 * 1024;
  */
 // i18n-exempt: a connection refusal, as every other refusal the link answers is English
 export const FRAME_REFUSAL =
-  "This message is too long to send to the other computer at once, so nothing was sent. Send fewer pictures or shorter files with it, or update Infinitary there.";
+  "This message is too long to send to the other computer at once, so nothing was sent. Send fewer pictures or shorter files with it, or update HeyGM there.";
 
 const versionSchema = z.string().regex(/^\d+\.\d+\.\d+$/);
 
@@ -348,7 +348,7 @@ export type ConnectionCursor = z.infer<typeof connectionCursorSchema>;
 
 /**
  * The spellings of channel names a side reads (`@shared/codeNames`; the
- * Infinitary rename, docs/connection.md "Two spellings"): `fm` for
+ * HeyGM rename, docs/connection.md "Two spellings"): `fm` for
  * `inf:cards`, `inf` for `inf:cards`. Each side writes a name in its own
  * spelling when the other reads it, and in `fm` otherwise; a side that says
  * nothing reads only `fm`. Open strings, so a later spelling still parses.

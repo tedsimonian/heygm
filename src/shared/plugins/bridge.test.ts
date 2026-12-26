@@ -20,7 +20,7 @@ describe("bridge v2", () => {
       expect(FRAME_BRIDGE_SCRIPT).toContain(`${verb}: function`);
     }
     // The v1 affordances agent-authored card bodies rely on stay, under
-    // Infinitary's names and Firstmate 3000's (a data-fm- hook is read as
+    // HeyGM's names and Firstmate 3000's (a data-fm- hook is read as
     // its data-inf- twin).
     expect(FRAME_BRIDGE_SCRIPT).toContain("window.infAction");
     expect(FRAME_BRIDGE_SCRIPT).toContain("window.fmAction");

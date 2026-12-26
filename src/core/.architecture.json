@@ -267,7 +267,7 @@
     {
       "name": "reset",
       "path": "src/core/reset",
-      "about": "Taking this computer's Infinitary back to how it was just installed",
+      "about": "Taking this computer's HeyGM back to how it was just installed",
       "group": "Saved state"
     },
     {
@@ -356,7 +356,7 @@
     {
       "name": "usageReport",
       "path": "src/core/usageReport",
-      "about": "Infinitary's own usage report, one format per destination, and the errors and heartbeat an administrator's managed setup gets",
+      "about": "HeyGM's own usage report, one format per destination, and the errors and heartbeat an administrator's managed setup gets",
       "group": "The app's upkeep"
     },
     {
@@ -450,7 +450,7 @@
     },
     {
       "name": "share service",
-      "about": "Infinitary's service that keeps sealed shared cards and relays their votes and notes"
+      "about": "HeyGM's service that keeps sealed shared cards and relays their votes and notes"
     }
   ],
   "links": [
@@ -4192,7 +4192,7 @@
     {
       "name": "a reset",
       "in": "reset",
-      "about": "The mark beside the data folder that asks the next start to wipe it, written once the person confirms Reset Infinitary",
+      "about": "The mark beside the data folder that asks the next start to wipe it, written once the person confirms Reset HeyGM",
       "states": ["asked", "moved", "outside"],
       "moves": [
         {

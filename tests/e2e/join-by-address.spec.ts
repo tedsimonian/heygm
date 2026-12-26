@@ -16,7 +16,7 @@ import { focusOn, pressKey, typeInto } from "./windowKeys";
 /**
  * Joining by its address at first launch (INF-1827; docs/view.md, "Joining
  * by its address"): a fresh app signs in to the computer its first mate is
- * on with the person's own SSH, asks the Infinitary open there for a link,
+ * on with the person's own SSH, asks the HeyGM open there for a link,
  * and joins as a pasted link does, every step from the keyboard. Both apps
  * run on this computer; a throwaway SSH server on loopback stands in for
  * that computer's Remote Login, and every session it runs reads the first
@@ -74,7 +74,7 @@ async function joinByItsAddress(page: Page, sshd: SshServer): Promise<void> {
 async function listsJoined(pro: LaunchedApp, name: string): Promise<void> {
   await expect
     .poll(async () =>
-      (await pro.page.evaluate(() => window.infinitary.devices.list())).find(
+      (await pro.page.evaluate(() => window.heygm.devices.list())).find(
         (device) => device.name === name,
       ),
     )
@@ -89,10 +89,10 @@ async function sshToward(pro: LaunchedApp): Promise<{ sshd: SshServer; program: 
   const sshd = await startSshServer();
   // The first time this computer reaches it, it asks the key line.
   sshd.knownHosts("unknown");
-  // A home of its own there, so no other Infinitary of this account answers.
-  const there = scratchDir("infinitary-e2e-join-there-");
+  // A home of its own there, so no other HeyGM of this account answers.
+  const there = scratchDir("heygm-e2e-join-there-");
   const ssh = sshd.ssh({
-    remote: { HOME: there, CFFIXED_USER_HOME: there, INFINITARY_USER_DATA_DIR: pro.userDataDir },
+    remote: { HOME: there, CFFIXED_USER_HOME: there, HEYGM_USER_DATA_DIR: pro.userDataDir },
   });
   return { sshd, program: ssh.program };
 }
@@ -103,13 +103,13 @@ test("a fresh app joins another computer's first mate by its address and port, f
   // The computer where the first mate lives takes every app that joins it
   // for another computer, as two computers would be.
   const pro = await launchApp({
-    env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" },
+    env: { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" },
   });
   const { sshd, program } = await sshToward(pro);
   let air: LaunchedApp | undefined;
   try {
     air = await launchApp({
-      env: { INFINITARY_DEVICE_NAME: "MacBook Air", INFINITARY_SSH: program },
+      env: { HEYGM_DEVICE_NAME: "MacBook Air", HEYGM_SSH: program },
     });
     await joinByItsAddress(air.page, sshd);
     await listsJoined(pro, "MacBook Air");
@@ -145,10 +145,10 @@ test("a first launch beside the command its window started joins another compute
   test.skip(!SSH_SERVER_AVAILABLE, "needs the system's own SSH server and client");
   test.setTimeout(180_000);
   const pro = await launchApp({
-    env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" },
+    env: { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" },
   });
   const { sshd, program } = await sshToward(pro);
-  const homeDir = scratchDir("infinitary-e2e-join-beside-home-");
+  const homeDir = scratchDir("heygm-e2e-join-beside-home-");
   const manager = serviceManagerStandIn(homeDir);
   standIn = manager;
   const label = runLabelOf("dev");
@@ -158,15 +158,15 @@ test("a first launch beside the command its window started joins another compute
       homeDir,
       env: {
         ...manager.env,
-        INFINITARY_WINDOW_STARTS_RUN: "1",
-        INFINITARY_DEVICE_NAME: "MacBook Air",
-        INFINITARY_SSH: program,
+        HEYGM_WINDOW_STARTS_RUN: "1",
+        HEYGM_DEVICE_NAME: "MacBook Air",
+        HEYGM_SSH: program,
       },
     });
     const { page } = air;
     // The window stands beside the command it started, which welcomes it before the person asks
     // anything of it.
-    expect(await page.evaluate(() => window.infinitary.devices.thisMac())).toMatchObject({
+    expect(await page.evaluate(() => window.heygm.devices.thisMac())).toMatchObject({
       role: "home",
       byCommand: true,
     });

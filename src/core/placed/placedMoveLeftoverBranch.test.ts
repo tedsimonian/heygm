@@ -40,7 +40,7 @@ afterEach(() => vi.unstubAllEnvs());
 
 /**
  * A project that lives on a forge, so the computer keeps its own clone of it, as it keeps
- * Infinitary's: git on both sides reads its address as the bare repository on disk. A task
+ * HeyGM's: git on both sides reads its address as the bare repository on disk. A task
  * started here has committed and pushed its branch, and holds work left to commit.
  */
 async function pushedTaskHere(options: { changes?: readonly string[] } = {}) {
@@ -105,7 +105,7 @@ async function pushedTaskHere(options: { changes?: readonly string[] } = {}) {
     writeFileSync(join(fetching, "footer.html"), "<footer>teal</footer>\n");
     const theirs = await commit(fetching, "feat: a teal footer");
     await git(fetching, ["switch", "--quiet", own]);
-    await git(clone, ["config", `branch.${branch}.infinitaryTask`, "t-moving"]);
+    await git(clone, ["config", `branch.${branch}.heygmTask`, "t-moving"]);
     return theirs;
   };
   return { at, home, here, branch, pushed, tip, clone, move, unfinished, leaveTheirs };

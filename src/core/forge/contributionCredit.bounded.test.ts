@@ -13,7 +13,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 /**
  * Formal verification, bounded check (docs/forge.md, "Contributing through an owned fork"; the
  * captain's approved plan for the commits of an outside pull request that went out as
- * `Infinitary <infinitary@localhost>`): the count a contribution's card shows is exactly the
+ * `HeyGM <heygm@localhost>`): the count a contribution's card shows is exactly the
  * number of the branch's own commits, those its target lacks, whose author or committer address
  * credits nobody, and the addresses named are those commits' failing addresses, oldest first.
  *
@@ -28,7 +28,7 @@ const BOUND = 3;
 
 type Person = { email: string; credits: boolean };
 const CALVIN: Person = { email: "5641860+ninjz@users.noreply.github.com", credits: true };
-const FALLBACK: Person = { email: "infinitary@localhost", credits: false };
+const FALLBACK: Person = { email: "heygm@localhost", credits: false };
 const MAINTAINER: Person = { email: "maintainer@kernel.org", credits: true };
 const NO_DOMAIN: Person = { email: "x@x", credits: false };
 
@@ -77,7 +77,7 @@ const line = (role: string, person: Person, at: number) =>
 describe("contributionCredit over every small branch", { timeout: 15_000 }, () => {
   it(`counts exactly the own commits that credit nobody, up to ${BOUND} commits and a merge`, async () => {
     const cases = shapes();
-    const folder = scratchDir("infinitary-contribution-credit-");
+    const folder = scratchDir("heygm-contribution-credit-");
     execFileSync("git", ["-C", folder, "init", "--quiet"]);
     let next = 0;
     const stream: string[] = [];

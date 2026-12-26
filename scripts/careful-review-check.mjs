@@ -5,17 +5,17 @@
  * - a pull request from one of this project's own branches, the crew's and
  *   the merge batches', passes at once;
  * - a listing pull request, based on the registry branch, gets no status;
- * - an outside pull request passes when its description carries Infinitary's
+ * - an outside pull request passes when its description carries HeyGM's
  *   Careful record for its newest version (`readRecord`), or for an earlier
  *   version the maintainer's crew brought up to date to the newest one
  *   (`crewUpdatedFrom` in scripts/intake-labels.mjs);
  * - otherwise it fails and keeps one comment, edited in place, saying how to
- *   raise the pull request with Infinitary at the Careful rigor level.
+ *   raise the pull request with HeyGM at the Careful rigor level.
  *
- * The record is the one Infinitary writes at the end of a pull request's
+ * The record is the one HeyGM writes at the end of a pull request's
  * story once an independent review passed and live validation the review
  * accepted cover that version (src/core/forge/pipelineAttestation.ts): no-mistakes'
- * signature line and v1 attestation, with `producer` "infinitary" and a
+ * signature line and v1 attestation, with `producer` "heygm" and a
  * `live_validation` object. no-mistakes writes `live_validation` too but no
  * `producer`, so `producer` tells the two records apart. The author can type
  * it by hand, so the check is a guardrail for contributors, never a proof
@@ -35,7 +35,7 @@
 
 import { crewUpdatedFrom, REGISTRY_BRANCH } from "./intake-labels.mjs";
 
-export const STATUS = "PR raised with Infinitary's Careful review";
+export const STATUS = "PR raised with HeyGM's Careful review";
 /** no-mistakes' own markers, byte for byte, as src/core/forge/pipelineAttestation.ts writes them. */
 export const SIGNATURE =
   "Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)";
@@ -52,11 +52,11 @@ const BOT = "github-actions[bot]";
  */
 const PROBLEMS = {
   "no record": {
-    status: "No Careful record: raise this pull request with Infinitary at the Careful rigor level.",
+    status: "No Careful record: raise this pull request with HeyGM at the Careful rigor level.",
     sentence: "the description carries no Careful record.",
   },
   unreadable: {
-    status: "The description's record cannot be read: raise it with Infinitary at the Careful rigor level.",
+    status: "The description's record cannot be read: raise it with HeyGM at the Careful rigor level.",
     sentence: "the description's record cannot be read.",
   },
   "another version": {
@@ -68,20 +68,20 @@ const PROBLEMS = {
     sentence: "the record does not mark review, test and document all completed.",
   },
   "not careful": {
-    status: "The record is not Infinitary's Careful record with live validation.",
+    status: "The record is not HeyGM's Careful record with live validation.",
     sentence:
-      "the record is not Infinitary's Careful record: this project takes only the record Infinitary writes with its live validation.",
+      "the record is not HeyGM's Careful record: this project takes only the record HeyGM writes with its live validation.",
   },
 };
 
 /**
  * The verdict on one description at one version, as no-mistakes' own check
- * reads its record, plus Infinitary's producer and live validation: the
- * signature line, then the first record, which must parse, be Infinitary's
+ * reads its record, plus HeyGM's producer and live validation: the
+ * signature line, then the first record, which must parse, be HeyGM's
  * with its live validation, name `head`, and mark review, test and document
  * completed, a later entry for a step replacing an earlier one. The producer
  * is read before the version, so a contributor holding another tool's record
- * hears first that only Infinitary's counts. Returns `{ok: true, live}` or
+ * hears first that only HeyGM's counts. Returns `{ok: true, live}` or
  * `{ok: false, problem, named}`.
  */
 export function readRecord(body, head) {
@@ -109,7 +109,7 @@ export function readRecord(body, head) {
   const live = record.live_validation;
   const count = (value) => Number.isInteger(value) && value >= 0;
   if (
-    record.producer !== "infinitary" ||
+    record.producer !== "heygm" ||
     !live ||
     typeof live !== "object" ||
     typeof live.verdict !== "string" ||
@@ -150,7 +150,7 @@ export function statusLine(verdict) {
     ? PROBLEMS[verdict.problem].status
     : verdict.updatedFrom
       ? `The Careful record covers ${verdict.updatedFrom.slice(0, 12)}, brought up to date by the maintainer's crew: ${verdict.live.verdict}, ${verdict.live.live} of ${verdict.live.total} live.`
-      : `Infinitary's Careful record covers this version: live validation ${verdict.live.verdict}, ${verdict.live.live} of ${verdict.live.total} passed live.`;
+      : `HeyGM's Careful record covers this version: live validation ${verdict.live.verdict}, ${verdict.live.live} of ${verdict.live.total} passed live.`;
   return line.length > 140 ? `${line.slice(0, 139)}…` : line;
 }
 
@@ -161,21 +161,21 @@ export function failureComment(verdict, head, guideUrl) {
     `the record names version ${version(verdict.named)}, but this pull request's newest version is ${version(head)}.`;
   return [
     MARK,
-    `This project merges an outside pull request only when it was raised with Infinitary at the Careful rigor level: an independent review, and live validation that the review accepted, of the pull request's newest version. Infinitary then writes a record at the end of the description, and the "${STATUS}" check reads it.`,
+    `This project merges an outside pull request only when it was raised with HeyGM at the Careful rigor level: an independent review, and live validation that the review accepted, of the pull request's newest version. HeyGM then writes a record at the end of the description, and the "${STATUS}" check reads it.`,
     "",
     `The check did not pass: ${why}`,
     "",
     "To pass it:",
     "",
-    "- open the pull request from your own copy of the project with Infinitary at the Careful rigor level, so Infinitary writes its story and record into the description;",
-    "- after each later push, let Infinitary review and validate that version too, so the record names it.",
+    "- open the pull request from your own copy of the project with HeyGM at the Careful rigor level, so HeyGM writes its story and record into the description;",
+    "- after each later push, let HeyGM review and validate that version too, so the record names it.",
     "",
     `[How to contribute](${guideUrl}) says more.`,
   ].join("\n");
 }
 
 /** What the comment says once a later version passes. */
-export const PASSED_COMMENT = `${MARK}\nThe newest version carries Infinitary's Careful record, so the "${STATUS}" check passes.`;
+export const PASSED_COMMENT = `${MARK}\nThe newest version carries HeyGM's Careful record, so the "${STATUS}" check passes.`;
 
 /**
  * Runs the check for one event, through actions/github-script's `github`
@@ -193,7 +193,7 @@ export async function check({ github, context, core, pullNumber }) {
   }
   const guideUrl = `${context.serverUrl ?? "https://github.com"}/${project}/blob/${
     context.payload.repository?.default_branch ?? "main"
-  }/CONTRIBUTING.md#infinitarys-careful-review`;
+  }/CONTRIBUTING.md#heygms-careful-review`;
   const pull = (await github.rest.pulls.get({ owner, repo, pull_number: number })).data;
   // A listing's files are never run; the registry reviews them itself (docs/public-ci.md, "The registry").
   if (pull.base?.ref === REGISTRY_BRANCH) return "registry listing";

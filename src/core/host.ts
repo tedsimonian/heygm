@@ -791,7 +791,7 @@ export type HostCapabilities = {
    */
   openOwnWindow?: () => void;
   /**
-   * Resets this computer's Infinitary for a computer that controls it, whose
+   * Resets this computer's HeyGM for a computer that controls it, whose
    * person confirmed it there (docs/reset.md, "From a computer that controls
    * the first mate"): the program that holds this first mate runs its own
    * reset on a later tick, so the answer reaches that computer first.
@@ -944,7 +944,7 @@ export type HostCapabilities = {
    */
   readonly awake?: import("./placed/stayAwake").AwakePort;
   /**
-   * Starts the process that runs one task command (`infinitary-browser-axi`,
+   * Starts the process that runs one task command (`heygm-browser-axi`,
    * src/core/axi/axiProcess.ts): axi-sdk-js writes `process.exitCode`, so
    * each command runs in a process of its own. Electron spawns a utility
    * process; a test forks the same entry with Node. Absent, no task is

@@ -14,7 +14,7 @@ type MovedClock = typeof globalThis & { clockAhead?: number };
  * reaches them: this one is in place before the app's code loads.
  */
 export function movableClockEntry(appDir = builtAppDir()): string {
-  const entry = join(scratchDir("infinitary-movable-clock-entry-"), "entry.mjs");
+  const entry = join(scratchDir("heygm-movable-clock-entry-"), "entry.mjs");
   writeFileSync(
     entry,
     `

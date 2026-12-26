@@ -119,7 +119,7 @@ async function windowsAdapters(): Promise<GraphicsAdapter[] | string> {
  * and what was read to say so. Every Mac has one (Metal); Linux reads the
  * kernel's render nodes; Windows reads its display adapters and refuses
  * Microsoft's own software and virtual ones. A development or end-to-end
- * run stands in the answer with INFINITARY_GRAPHICS_CARD (`present` or
+ * run stands in the answer with HEYGM_GRAPHICS_CARD (`present` or
  * `absent`), as it does the microphone's.
  */
 export async function graphicsCardReading(

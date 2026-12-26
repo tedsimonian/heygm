@@ -8,7 +8,7 @@ import { REPO_ROOT } from "../../../scripts/moduleRunner.ts";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type ChannelPolicy, channelPolicyOf } from "./channelLock";
 import type { MacUpdateDriver } from "./macUpdates";
-import { buildUpdateTarget, INFINITARY_TAP, targetsUrlOf } from "./updateChannels";
+import { buildUpdateTarget, HEYGM_TAP, targetsUrlOf } from "./updateChannels";
 import { createInstalledUpdateChecker, runCaskUpgrade } from "./updateChecker";
 
 // INF-12006's approved plan, part B: a Homebrew copy open on another
@@ -45,7 +45,7 @@ function standInBrew(how: { upgradeFails?: boolean; quits?: string; moved?: stri
             `if [ "$1" = upgrade ]; then app="$(cat '${how.quits}')"; kill "$app"`,
             'while kill -0 "$app" 2>/dev/null; do sleep 0.1; done',
             // A write that fails ends it, as Ruby raises on a broken pipe.
-            `echo "==> Moving App 'Infinitary.app'" || exit 1; touch '${how.moved}'; fi`,
+            `echo "==> Moving App 'HeyGM.app'" || exit 1; touch '${how.moved}'; fi`,
           ]
         : []),
       ...(how.upgradeFails ? ['[ "$1" = upgrade ] && exit 1'] : []),
@@ -70,7 +70,7 @@ function homebrewCopy(
   policy?: ChannelPolicy,
 ) {
   const driver: MacUpdateDriver = {
-    installation: { kind: "homebrew", channel: "alpha", tap: INFINITARY_TAP },
+    installation: { kind: "homebrew", channel: "alpha", tap: HEYGM_TAP },
     check: async () => null,
     download: async () => {},
     install: async () => {},
@@ -79,7 +79,7 @@ function homebrewCopy(
   const target = () =>
     buildUpdateTarget({
       version: offered(),
-      assetName: `Infinitary-${offered()}-universal.zip`,
+      assetName: `HeyGM-${offered()}-universal.zip`,
       sha256: "a".repeat(64),
       sourceCommit: "c".repeat(40),
     });
@@ -87,7 +87,7 @@ function homebrewCopy(
   // so only the channel tells a copy locked to it apart.
   const stableTarget = buildUpdateTarget({
     version: "0.8.19",
-    assetName: "Infinitary-0.8.19-universal.zip",
+    assetName: "HeyGM-0.8.19-universal.zip",
     sha256: "b".repeat(64),
     sourceCommit: "d".repeat(40),
   });
@@ -98,7 +98,7 @@ function homebrewCopy(
     env: {},
     macDriver: driver,
     fetchImpl: (async (input: string | URL | Request) =>
-      String(input) === targetsUrlOf(INFINITARY_TAP)
+      String(input) === targetsUrlOf(HEYGM_TAP)
         ? Response.json({
             schemaVersion: 1,
             targets: { alpha: target(), ...(policy ? { stable: stableTarget } : {}) },
@@ -117,10 +117,7 @@ describe("a Homebrew copy open on another computer follows the home's version", 
     const f = homebrewCopy(HOME_VERSION, brew);
     expect(await f.updates.follow?.(HOME_VERSION)).toEqual({ ok: true });
     expect(await f.updates.installFollowed?.(HOME_VERSION, () => true)).toEqual({ ok: true });
-    expect(brew.recorded()).toEqual([
-      "update",
-      "upgrade --cask infinitary-labs/tap/infinitary@alpha",
-    ]);
+    expect(brew.recorded()).toEqual(["update", "upgrade --cask tedsimonian/tap/heygm@alpha"]);
     expect(f.relaunch).toHaveBeenCalledTimes(1);
   });
 
@@ -168,7 +165,7 @@ describe("a Homebrew copy open on another computer follows the home's version", 
     const result = await f.updates.installFollowed?.(HOME_VERSION, () => true);
     expect(result).toMatchObject({ ok: false });
     expect(result && "problem" in result ? result.problem : "").toContain(
-      "brew update && brew upgrade --cask infinitary-labs/tap/infinitary@alpha",
+      "brew update && brew upgrade --cask tedsimonian/tap/heygm@alpha",
     );
     expect(f.relaunch).not.toHaveBeenCalled();
   });
@@ -178,7 +175,7 @@ describe("a Homebrew copy open on another computer follows the home's version", 
     const policy = policyOf([
       {
         kind: "file",
-        location: "/etc/infinitary/managed-policy.json",
+        location: "/etc/heygm/managed-policy.json",
         state: "read",
         values: { updateChannel: "stable" },
         unknownKeys: [],
@@ -214,7 +211,7 @@ const runner = await openModuleRunner();
 const { runCaskUpgrade } = await runner.import(${JSON.stringify(join(REPO_ROOT, "src/core/update/updateChecker.ts"))});
 writeFileSync(${JSON.stringify(pidFile)}, String(process.pid));
 setInterval(() => {}, 60_000);
-await runCaskUpgrade("brew update && brew upgrade --cask infinitary-labs/tap/infinitary", {
+await runCaskUpgrade("brew update && brew upgrade --cask tedsimonian/tap/heygm", {
   env: ${JSON.stringify(brew.env)},
 });
 `;
@@ -227,7 +224,7 @@ await runCaskUpgrade("brew update && brew upgrade --cask infinitary-labs/tap/inf
     try {
       expect(await ended).toBe("SIGTERM");
       await vi.waitFor(() => expect(existsSync(moved)).toBe(true), { timeout: 5_000 });
-      expect(brew.recorded()).toEqual(["update", "upgrade --cask infinitary-labs/tap/infinitary"]);
+      expect(brew.recorded()).toEqual(["update", "upgrade --cask tedsimonian/tap/heygm"]);
     } finally {
       appProcess.kill();
     }

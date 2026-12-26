@@ -168,10 +168,10 @@ async function commission(app: LaunchedApp, title: string): Promise<() => Promis
     app.page.evaluate(
       async (start) => {
         // The board may shorten a long title; its start names this task alone.
-        const row = (await window.infinitary.tasks.board()).tasks.find((task) =>
+        const row = (await window.heygm.tasks.board()).tasks.find((task) =>
           task.title.startsWith(start),
         );
-        return row ? window.infinitary.tasks.detail(row.id) : null;
+        return row ? window.heygm.tasks.detail(row.id) : null;
       },
       title.slice(0, 60),
     );
@@ -194,7 +194,7 @@ function openBrowser(task: TaskDetail) {
 }
 
 async function cardTitled(page: Page, taskId: string, title: string) {
-  return (await page.evaluate(() => window.infinitary.cards.list())).find(
+  return (await page.evaluate(() => window.heygm.cards.list())).find(
     (card) => card.taskId === taskId && card.title === title,
   );
 }
@@ -233,7 +233,7 @@ function servedBy(app: LaunchedApp, title: string, runtime: Runtime): boolean {
 
 /** Pictures for the merge card, when a run keeps evidence. */
 function photographer(runtime: Runtime): (target: Locator, name: string) => Promise<void> {
-  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   return async (target, name) => {
     if (evidence) await target.screenshot({ path: join(evidence, `${runtime.name}-${name}`) });
   };
@@ -313,7 +313,7 @@ const SIGN_UP_PAGE = `<!doctype html>
     <p id="out"></p>
     <p id="reach"></p>
     <script>
-      const app = typeof window.infinitary !== "undefined" || typeof process !== "undefined";
+      const app = typeof window.heygm !== "undefined" || typeof process !== "undefined";
       document.getElementById("reach").textContent = app ? "This page reaches the app" : "This page cannot reach the app";
       void fetch("http://localhost:" + location.port + "/api").catch(() => undefined);
       const saved = localStorage.getItem("name");
@@ -544,7 +544,7 @@ for (const runtime of RUNTIMES) {
           expect(
             lines.filter((text) => text === "you returned control of its browser"),
           ).toHaveLength(2);
-          const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+          const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
           if (evidence) {
             writeFileSync(
               join(evidence, `${runtime.name}-booking-report.txt`),
@@ -594,7 +594,7 @@ for (const runtime of RUNTIMES) {
         await test.step("its fresh look knows each field is filled, and nothing he typed reaches a model call, a file or a picture", async () => {
           const current = await reported(detail, MOCK_UNPAID_REPORT_PREFIX);
           expect(current.outcome).not.toContain(CARD_REFUSED);
-          const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+          const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
           if (evidence) {
             writeFileSync(
               join(evidence, `${runtime.name}-unpaid-report.txt`),
@@ -647,7 +647,7 @@ for (const runtime of RUNTIMES) {
       // Every run of the app spaces delivery attempts by a short grace and
       // sweeps its inbox every few seconds, so the work a quit left in flight
       // is delivered again soon after the next start.
-      const env = { ...SHORT_TICK, INFINITARY_INBOX_GRACE_MS: "5000" };
+      const env = { ...SHORT_TICK, HEYGM_INBOX_GRACE_MS: "5000" };
       let app = await runtime.launch({ reuseMockProvider: mockProvider, env });
       const title = `${TASK_BROWSER_LOST_MARKER}${airline.url}pay${runtime.suffix}`;
       try {
@@ -724,10 +724,7 @@ for (const runtime of RUNTIMES) {
           });
           await resizeWindow(app.app, app.page, { width: 1280, height: 900 });
           detail = async () =>
-            (await app.page.evaluate(
-              (id) => window.infinitary.tasks.detail(id),
-              task.id,
-            )) as TaskDetail;
+            (await app.page.evaluate((id) => window.heygm.tasks.detail(id), task.id)) as TaskDetail;
         });
 
         await test.step("its redelivered work finds the browser gone, checks again and asks, never paying again", async () => {
@@ -798,7 +795,7 @@ for (const runtime of RUNTIMES) {
             control: "waiting",
           });
           // The one card that asks now names its fresh browser.
-          const asked = (await app.page.evaluate(() => window.infinitary.cards.list())).filter(
+          const asked = (await app.page.evaluate(() => window.heygm.cards.list())).filter(
             (card) => card.taskId === task.id && card.status === "ready",
           );
           expect(asked.map((card) => [card.title, card.attachment])).toEqual([

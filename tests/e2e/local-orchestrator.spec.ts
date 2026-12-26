@@ -52,8 +52,8 @@ test.beforeAll(async () => {
     reuseMockProvider: mock,
     modelsJson: mockProviderOverrideModelsJson,
     env: {
-      INFINITARY_LOCAL_ORCHESTRATOR_URL: seatUrl,
-      INFINITARY_LOCAL_ORCHESTRATOR_MODEL: MOCK_MODEL_ID,
+      HEYGM_LOCAL_ORCHESTRATOR_URL: seatUrl,
+      HEYGM_LOCAL_ORCHESTRATOR_MODEL: MOCK_MODEL_ID,
     },
   });
 });
@@ -93,7 +93,7 @@ test("a captain turn is served by the local endpoint as the named model", async 
     .toBe(true);
   // The seat is the Firstmate's model, and the pin the person may have set
   // is left alone: nothing about the seat is persisted.
-  expect(await page.evaluate(() => window.infinitary.settings.getFirstmateModel())).toBeNull();
+  expect(await page.evaluate(() => window.heygm.settings.getFirstmateModel())).toBeNull();
 });
 
 test.describe
@@ -166,9 +166,7 @@ test.describe
             { timeout: 30_000 },
           )
           .toBe(true);
-        expect(
-          await page.evaluate(() => window.infinitary.settings.getFirstmateModel()),
-        ).toBeNull();
+        expect(await page.evaluate(() => window.heygm.settings.getFirstmateModel())).toBeNull();
       });
 
       await test.step("turning it off puts the gate back, since nothing else can answer", async () => {

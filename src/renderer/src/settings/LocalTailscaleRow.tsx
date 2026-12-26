@@ -27,13 +27,13 @@ export function LocalTailscaleRow({
   useEffect(() => {
     let active = true;
     const initial = pushes.current;
-    void window.infinitary.devices
+    void window.heygm.devices
       .localTailscale()
       .then((read) => {
         if (active && pushes.current === initial) setStatus(read);
       })
       .catch(() => {});
-    const off = window.infinitary.devices.onLocalTailscale((read) => {
+    const off = window.heygm.devices.onLocalTailscale((read) => {
       pushes.current += 1;
       setStatus(read);
     });
@@ -62,9 +62,9 @@ export function LocalTailscaleRow({
         busy={busy}
         title={m.settingsDevicesTailscaleThisComputerTitle()}
         switchLabel={m.settingsDevicesTailscaleThisComputerSwitch()}
-        onToggle={(enabled) => settle(() => window.infinitary.devices.setLocalTailscale(enabled))}
-        onLogout={() => settle(() => window.infinitary.devices.logoutLocalTailscale())}
-        onOpenExternal={(url) => void window.infinitary.app.openExternal(url)}
+        onToggle={(enabled) => settle(() => window.heygm.devices.setLocalTailscale(enabled))}
+        onLogout={() => settle(() => window.heygm.devices.logoutLocalTailscale())}
+        onOpenExternal={(url) => void window.heygm.app.openExternal(url)}
         standing={standing}
       />
     </div>

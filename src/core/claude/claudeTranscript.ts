@@ -6,7 +6,7 @@ import { FILE_TIME_SLACK_MS, SIDECAR_SUFFIX, sessionFilesIn } from "../storage/s
 /**
  * Where Claude's own client keeps a session transcript.
  *
- * A Claude crewmate's `tasks.session_file` is the session id Infinitary minted
+ * A Claude crewmate's `tasks.session_file` is the session id HeyGM minted
  * for the resume token (session.ts), not a file. The client writes
  * the transcript itself, as JSONL, under the account's config folder:
  * `<folder>/projects/<encoded cwd>/<session id>.jsonl`, the folder being
@@ -20,7 +20,7 @@ import { FILE_TIME_SLACK_MS, SIDECAR_SUFFIX, sessionFilesIn } from "../storage/s
  * change degrades to a directory scan rather than to a blank pane.
  */
 /** How each Claude account's own folder beside the terminal's is named (`ownFolderFor`). */
-export const OWN_FOLDER_PREFIX = ".claude-infinitary-";
+export const OWN_FOLDER_PREFIX = ".claude-heygm-";
 
 /**
  * Every Claude Code folder that may hold this computer's sessions: the

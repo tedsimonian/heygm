@@ -14,8 +14,8 @@ import { pressKey } from "./windowKeys";
  * in the captain's MacBook to Mac mini move, never as another user here.
  */
 export const MACBOOK = {
-  INFINITARY_DEVICE_NAME: "MacBook Pro",
-  INFINITARY_JOINS_FROM_ANOTHER_MAC: "1",
+  HEYGM_DEVICE_NAME: "MacBook Pro",
+  HEYGM_JOINS_FROM_ANOTHER_MAC: "1",
 };
 
 /** The built app's own version, which the home and the work mode must share for a move. */
@@ -25,7 +25,7 @@ export function appVersion(): string {
 
 /** A project repository with a second branch, as a home adopts one. */
 export function projectRepository(): string {
-  const path = join(scratchDir("infinitary-home-move-code-"), "website");
+  const path = join(scratchDir("heygm-home-move-code-"), "website");
   mkdirSync(path, { recursive: true });
   const git = (...args: string[]) => execFileSync("git", args, { cwd: path, encoding: "utf8" });
   git("init", "-q", "-b", "main");

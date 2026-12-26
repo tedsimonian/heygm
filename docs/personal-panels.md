@@ -1,6 +1,6 @@
 # Writing panels: the library, the skills, the lint, the build loop, the switch, and panels for others
 
-Steps 3, 4 and 5 of the talk-to-personalize plan (captain-approved 2026-09-18; the plan is `infinitary-ui-plugin-system-reconcile-state-9e/ report.md`, sections 5.3, 5.5, 6 and 7).
+Steps 3, 4 and 5 of the talk-to-personalize plan (captain-approved 2026-09-18; the plan is `heygm-ui-plugin-system-reconcile-state-9e/ report.md`, sections 5.3, 5.5, 6 and 7).
 Step 3's subject is **coherence by construction**: a panel the captain asks for is built from the app's own components, guided by the app's own design skill, and checked by a lint that names the token it should have used.
 Step 4 is the build loop that produces one; Step 5 is the switch that takes them all back.
 
@@ -9,8 +9,8 @@ This document is the authoring half - and, since the one plugin vehicle (the cap
 
 ## The library is the panel library
 
-`@infinitary/ui` is `src/renderer/src/design/index.ts`, built into the frame lib every panel loads (`scripts/frame-lib.ts`).
-Firstmate 3000's names for the two modules, `@firstmate/ui` and `@firstmate/contracts`, are the same modules to the compiler (`ownHostModule`, `src/shared/codeNames.ts`), and `infinitary-env.d.ts` declares the contracts under both, so a panel written before the rename compiles and type-checks here.
+`@heygm/ui` is `src/renderer/src/design/index.ts`, built into the frame lib every panel loads (`scripts/frame-lib.ts`).
+Firstmate 3000's names for the two modules, `@firstmate/ui` and `@firstmate/contracts`, are the same modules to the compiler (`ownHostModule`, `src/shared/codeNames.ts`), and `heygm-env.d.ts` declares the contracts under both, so a panel written before the rename compiles and type-checks here.
 The workspace's types file was `firstmate-env.d.ts` before the rename; the next seed removes it (`RETIRED_MANAGED_FILES`), since the two side by side would declare every type twice.
 There is no second list to keep: **a component is available to a personal panel when it is exported from that barrel**, and nothing else moves.
 
@@ -60,7 +60,7 @@ A key the field's own `onKeyDown` prevented sends nothing, and a field with no `
 The app's own Tasks and Activity panels are folders built on exactly this library and API (`src/panels/now/`, `src/panels/activity/`; `docs/ui-plugins.md`, "The app's own panels are ordinary folders"), so either is a working example of a panel that lists tasks or lines.
 
 A panel may bring a stylesheet of its own: `import styles from "./board.css"` reads the file as text (the compiler's `board.css.mjs`), which the panel puts in a `<style>`; the lint reads it like any panel file, so a raw color in it is named with its token.
-The workspace's `infinitary-env.d.ts` types such an import as a string.
+The workspace's `heygm-env.d.ts` types such an import as a string.
 
 ## The skills
 
@@ -92,7 +92,7 @@ The Lessons runbook supplies the lesson skill and its tested card parts through 
 The plan has a personal panel read the app's own data (the task board, the feed, quota) through the read catalog (captain decision Q3).
 Step 4 serves it: `manifest.json` `reads` names any of `quota.snapshot`, `tasks.board`, `feed.recent` and - since git integration PR 1.2 - `forge.changes`, the captain's open proposed changes read with the captain's in-app sign-in (`PANEL_READ_NAMES`, `src/shared/personal/manifest.ts`), the core carries the declaration on the snapshot, and `PersonalPanelBody` hands the panel a `reads` prop (`bindReads`) whose `subscribe` rides the same read executor the built-in frames use - coalesced, pushed on change - for exactly the declared names: an undeclared name, or a catalog entry the panel contract does not list, throws, so the declaration is the grant and nothing else in the catalog (Observe, repos, cards) reaches a panel.
 In every build `reads` may name `knowledge.collections`, `knowledge.graph`, `knowledge.concepts`, `knowledge.findings`, `knowledge.entry`, `knowledge.directions` and `knowledge.direction` (`docs/knowledge.md`, "The browser"), which take arguments as `tasks.detail` does.
-The value types a panel sees are the structural `PanelQuotaSnapshot`, `PanelTaskBoard` and `PanelFeedLine` in `src/shared/personal/contracts.ts` (so `infinitary-env.d.ts` stays self-contained), and `contracts.test.ts` pins that the wire schemas are assignable to them.
+The value types a panel sees are the structural `PanelQuotaSnapshot`, `PanelTaskBoard` and `PanelFeedLine` in `src/shared/personal/contracts.ts` (so `heygm-env.d.ts` stays self-contained), and `contracts.test.ts` pins that the wire schemas are assignable to them.
 Assignable is not the same as equal, so `quota.snapshot` reaches a panel or a card through `panelQuotaSnapshot` (`src/shared/quota.ts`), which the read executor applies in a desktop window and on the phone alike and which builds `PanelQuotaSnapshot` field by field.
 Each account's internal id, the identity the provider reports (an email or an organization), credits, saved resets and the sensor's machine reasons stay on the reading Settings draws, and a field later added to the reading reaches no panel until the panel contract names it.
 A panel's `accountLabel` is the reading's `panelAccountLabel`, which the home lays on every reading it keeps (`stampPanelAccountLabels`, `src/core/quota/panelAccountLabels.ts`): the label the captain gave the account, or for a Claude account, whose label is the sign-in email its client reports, its place among the Claude accounts in the order Settings lists them ("Account 2"), paused ones counted.
@@ -101,7 +101,7 @@ A line in `v_feed_v1` or `v_task_events_v1` names a Claude account the same way:
 The list never reaches a panel, since it holds the emails.
 A panel's or a card's `feed.recent` and `tasks.detail` name them the same way: every frame that is not the app's own asks with `{ panel: true }` (`isAppPlugin`, `src/shared/plugins/appPlugin.ts`), and the home writes each such email anywhere in the answer, a saved fact's fills included, as that name (`panelNamed`, `src/shared/panelSignIns.ts`; `panel-read-names.md`).
 The app's own Activity panel and a task's record read without it and keep the email.
-The `quota` and `tasks-and-feed` skills teach the read beside the instrument and the honesty rules; their fixtures (`quota-glance`, `crew-reports`) are written on it, and the e2e feeds the quota one through the fixture seam (`INFINITARY_QUOTA_FIXTURE_DIR`).
+The `quota` and `tasks-and-feed` skills teach the read beside the instrument and the honesty rules; their fixtures (`quota-glance`, `crew-reports`) are written on it, and the e2e feeds the quota one through the fixture seam (`HEYGM_QUOTA_FIXTURE_DIR`).
 
 Task panels use `PanelTaskRow.waitingCardId`, not `flags.needsYou`, for "waiting on you".
 It names a reachable shown ready decision on a live task, or null (including hidden, Working and closed rows).
@@ -140,7 +140,7 @@ It **rewrites nothing**: it returns findings the author reads and fixes, which i
 |---|---|---|
 | `emoji` | refuse | Emoji never appear, in code or in a manifest title; a `StatusDot` says what a green check would |
 | `external-url` | refuse | A panel loads nothing from the network; fetch in `server.ts`, render the store (a URL in `server.ts` is the point, and is allowed) |
-| `host-bridge` | refuse | Extension code never reaches for `window.infinitary`, or Infinitary's `window.infinitary`; it is handed props |
+| `host-bridge` | refuse | Extension code never reaches for `window.heygm`, or HeyGM's `window.heygm`; it is handed props |
 | `raw-color` | warn | Names the nearest color token for a hex or rgb literal (a three-digit hex counts only where the line is about color: `#186` is a PR) |
 | `raw-font-size` | warn | Names the nearest step on the type scale |
 | `off-scale-radius` | warn | Names the nearest radius (3 / 6 / 10 / 16 / pill) |
@@ -163,7 +163,7 @@ There is one fixture directory per rule (`tests/fixtures/personal-lint/`) plus `
   `tests/fixtures/personal-skills/` holds one per skill, written the way that skill teaches.
   The same spec seeds them into a personal workspace and lets the REAL host compile and mount them, so a skill that taught an import the compiler refuses fails here; `src/core/plugins/personalFixtures.test.ts` runs the real lint over them and requires no findings at all.
 
-The gallery rides the design-fixture seam, `src/renderer/src/design/fixtures/`, which is off unless the window's own `localStorage` carries `infinitary.designFixtures`.
+The gallery rides the design-fixture seam, `src/renderer/src/design/fixtures/`, which is off unless the window's own `localStorage` carries `heygm.designFixtures`.
 No product path writes that key, so nothing there reaches a captain's app.
 
 ## The build loop (Step 4)
@@ -312,7 +312,7 @@ On again seeds and scans, which is the only way back.
 A launch that finds the marker still set knows the previous one ended before it settled - a crash, a force quit of a wedged window, a kill: the same fact.
 Two in a row (`SAFE_MODE_AFTER_CRASHES`) and the third writes the switch off with reason `safe-mode`, which is a feed line, the Settings row's own words, and a line in the first mate's context.
 A safe-mode boot starts the count over.
-`INFINITARY_EARLY_LAUNCH_MS` widens the window in dev/e2e only, so the crash-loop fixture kills on a signal rather than racing a slow boot.
+`HEYGM_EARLY_LAUNCH_MS` widens the window in dev/e2e only, so the crash-loop fixture kills on a signal rather than racing a slow boot.
 
 **The reason is the point.**
 An off switch with no reason reads as a setting the captain forgot.
@@ -470,7 +470,7 @@ The personal-panel skill tells a crewmate building a panel where to read it.
 ## Panels for others (the plugin author's guide)
 
 One plugin vehicle, Phase A (the captain's A1a-A4a; the runtime is `docs/ui-plugins.md`, "The one plugin vehicle").
-A panel someone else adds is written EXACTLY like one a crewmate writes in the personal workspace: a directory with a `panel.tsx` whose default export takes `PanelProps`, built from `@infinitary/ui` and React alone, and a `manifest.json`.
+A panel someone else adds is written EXACTLY like one a crewmate writes in the personal workspace: a directory with a `panel.tsx` whose default export takes `PanelProps`, built from `@heygm/ui` and React alone, and a `manifest.json`.
 The library, the skills, the tidy-up and the look above all apply.
 What differs is where it runs and what it is served, and that is the host's call, never the author's.
 
@@ -480,12 +480,12 @@ Its card views (`cards/<view>.tsx`) are checked and pinned with its panel when i
 The capability keys are the grant it asks for and the consent card words: `reads` (the app's own reads, `PANEL_READ_NAMES`), `sql` (published views, by their exact versioned names: `v_usage_v1`), `integrations` (each connection it uses, with its actions, events and why, listed on the card), `storage` (a byte cap under the store's own), `moves` (it queues, starts and drops the captain's tasks on the captain's click or key, in a line of its own on the card), and `actions` (the settings it may change by their action catalog names, each while the captain's click or key is in the panel, each on a line of its own on the card; `docs/ui-plugins.md`, "Changing settings").
 The retired `net` and `secrets` are refused for every panel, saying to name an integration instead: a panel reaches a service outside your projects only through the captain's own connections, each action under its rule in Settings (`docs/integrations.md`, "How a panel reaches them").
 There is no `server.ts`: a tree holding one is refused.
-A panel in a repository's own `.infinitary/panels/` folder carries neither either: its repository is its attribution, its project's name the owner word in its header, and its commit its version (`docs/project-files.md`, "Panels").
+A panel in a repository's own `.heygm/panels/` folder carries neither either: its repository is its attribution, its project's name the owner word in its header, and its commit its version (`docs/project-files.md`, "Panels").
 A newer version of it that asks for more than was agreed never applies by merge; the agreed one keeps drawing and its status mark offers Allow, which asks again on the add card.
 A runbook's panels are agreed on that runbook's own add card, which lists each with its grants, rather than on a card of their own; a runbook in the captain's workspace is served what its panels ask, as the captain's own panels are.
 
 **Where it runs.**
-In the frame realm: a sandboxed frame at a host of its own, loading the app's own React and `@infinitary/ui` from the shell's pinned lib (so it looks like the app), with `PanelProps` built over the bridge:
+In the frame realm: a sandboxed frame at a host of its own, loading the app's own React and `@heygm/ui` from the shell's pinned lib (so it looks like the app), with `PanelProps` built over the bridge:
 
 | `PanelProps` | In the captain's workspace | Added from elsewhere |
 |---|---|---|
@@ -504,7 +504,7 @@ In the frame realm: a sandboxed frame at a host of its own, loading the app's ow
 | `integrations` | `list`, `show`, `call` and `on` over the integrations its manifest names, each action under its rule in Settings | the integrations the captain agreed to, the same way |
 | `rail` (the panel itself) | whether it is collapsed, what it last kept, what it says it holds, and with `presence` `{ "code": true }` whether it shows and, off its rail, why | the same, its page running while collapsed or off its rail until it is let go, and `keep` for its next page's `kept` |
 
-Nothing else is reachable, and the frame proves it rather than asks for it: no network (fetch, beacons, sockets, images or frames from a host), no `window.infinitary`, no parent page, no storage, no top-level navigation or popups, no `eval` or `new Function`, no module that is not its own or the lib's (`docs/live-prototype-security.md`, "The frame realm").
+Nothing else is reachable, and the frame proves it rather than asks for it: no network (fetch, beacons, sockets, images or frames from a host), no `window.heygm`, no parent page, no storage, no top-level navigation or popups, no `eval` or `new Function`, no module that is not its own or the lib's (`docs/live-prototype-security.md`, "The frame realm").
 A panel that wedges its event loop is torn down to a quiet line with a Retry; one that throws shows "This panel stopped drawing."
 
 **Shipping it.**
@@ -621,18 +621,18 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   App data reaches a panel only through declared reads: `manifest.reads` ⊆ `PANEL_READ_NAMES` (`quota.snapshot`, `tasks.board`, `feed.recent`), served by `bindReads` over the read executor as `PanelProps.reads`; undeclared throws.
   Step 1's `personalize remove` deletes and commits and refuses while a personal task is building the extension; the words extension/plugin still reach no user surface.
   `tests/e2e/personal-panels.spec.ts`'s second half is the binding flow through the mock provider.
-- Personal panels, the authoring half (talk-to-personalize Step 3, `docs/personal-panels.md`): the app's design library IS the panel library, so Step 3 adds a component by exporting it from `src/renderer/src/design/index.ts` and nothing else moves (Step 2's `hostModules.ts` publishes that namespace as `@infinitary/ui`).
+- Personal panels, the authoring half (talk-to-personalize Step 3, `docs/personal-panels.md`): the app's design library IS the panel library, so Step 3 adds a component by exporting it from `src/renderer/src/design/index.ts` and nothing else moves (Step 2's `hostModules.ts` publishes that namespace as `@heygm/ui`).
   It gained the five frame-era looks as components - `design/panel/`: Row, FeedLine, MicroLabel, Empty, Disclosure - spec'd in the design skill's `components/panel/Panel.prompt.md`.
   The authoring skills are `resources/personal-workspace/skills/` (`personal-panel`, plus one per data source) and are seeded into the workspace's `.claude/skills/` together with the app's OWN design skill, copied whole and self-healed EXACTLY (`src/core/personal/workspaceSkills.ts`, called from the workspace seeder): an app-owned skill a crewmate edits is restored, and `captain/` and the extensions are never touched.
   The skills are the one home of the authoring rules - `skillText.test.ts` pins that no persona prompt and not the workspace's own `AGENTS.md` repeats a sentence of them, the same structural pin the card contract has.
-  `pluginLint` (`src/core/plugins/pluginLint.ts`) refuses emoji (in code and in a manifest title), an external URL in panel code and a direct `window.infinitary`; warns naming the NEAREST token on a raw color, type size, radius or shadow and on a second accent family (the scale is `src/shared/designTokens.ts`, kept in sync with the token CSS by its own test); notes a list with no empty state; and rewrites nothing.
+  `pluginLint` (`src/core/plugins/pluginLint.ts`) refuses emoji (in code and in a manifest title), an external URL in panel code and a direct `window.heygm`; warns naming the NEAREST token on a raw color, type size, radius or shadow and on a second accent family (the scale is `src/shared/designTokens.ts`, kept in sync with the token CSS by its own test); notes a list with no empty state; and rewrites nothing.
   Evidence: `tests/fixtures/personal-skills/` is one real extension per data skill, compiled and mounted by the real host in `tests/e2e/ui-kit-panel.spec.ts` and lint-clean in `personalFixtures.test.ts`.
-  The gallery seam (`design/fixtures/`) is off unless the window's own localStorage carries `infinitary.designFixtures`.
+  The gallery seam (`design/fixtures/`) is off unless the window's own localStorage carries `heygm.designFixtures`.
 - Hardening the personal panels (talk-to-personalize Step 5, the last; `docs/personal-panels.md` "Hardening"): the host-owned switch is one preference row, `panels` on `ShellPreferences` (`{ enabled, offReason }`), written ONLY by `ShellPreferencesService.setPersonalPanels` - the Settings control over `inf:settings:panels:set`, and the safe-mode boot.
   The first mate never writes it (`personalize` has no action for it) and its context says where it is instead, because the switch exists for when a panel is what went wrong.
   Off is the CORE's, never the rails': `PersonalExtensions.setEnabled(false)` disposes every `server.ts` process, forgets every compiled panel, stops the watcher, and pushes ONE empty snapshot - so a background task stops ticking and a server action is unreachable, not merely hidden - and started off the service does not seed, scan for runtime reconciliation or compile; `ShellPreferencesService.subscribe` is the wire, so the preference and the unmount land in the same tick.
   Safe mode is a marker, because a crash writes no report (`src/core/personal/safeMode.ts`): every launch writes `pending` into the `launch` settings row before anything a panel could reach and clears it after `EARLY_LAUNCH_MS` (10s) or on a clean quit (`LaunchWatch.dispose`, from `startCore`'s dispose); two launches that never settled and the third writes the switch off with reason `safe-mode`, which is a feed line, the Settings row's words, and a context line - then starts the count over.
-  `INFINITARY_EARLY_LAUNCH_MS` widens the window in dev/e2e only.
+  `HEYGM_EARLY_LAUNCH_MS` widens the window in dev/e2e only.
   The reason always travels (`panelsOffLine`): an off switch with no reason reads as a setting the captain forgot.
   Observe gained the fourth kind for it.
   `tests/e2e/personal-panels-hardening.spec.ts` is the acceptance, and its crash fixture is a real SIGKILL before the settle, not a stubbed counter.

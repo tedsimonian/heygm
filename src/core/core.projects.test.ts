@@ -34,10 +34,10 @@ describe("the core, driven with no Electron in the process", () => {
   let shell: ReturnType<typeof fakeHost>;
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-core-");
+    userDataDir = scratchDir("heygm-core-");
     // The same isolation e2e uses: no pi.dev catalog fetch, quota off files.
     process.env.PI_OFFLINE = "1";
-    quotaFixture("infinitary-core-quota-", [
+    quotaFixture("heygm-core-quota-", [
       {
         provider: "codex",
         label: "Codex",
@@ -58,7 +58,7 @@ describe("the core, driven with no Electron in the process", () => {
     await core?.services.workspace.deletionsSettled();
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
   });
 
   it("adds projects through one catalog path with one actor trail and no duplicate or refused entries", async () => {

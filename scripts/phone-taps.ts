@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { blankSwift, UI_TESTS } from "./affected-phone.ts";
 
 export const TAP_OWNER = { path: `${UI_TESTS}PhoneKeys.swift`, function: "tapOnPhone" } as const;
-const androidTests = "android/app/src/androidTest/kotlin/com/getinfinitary/app/";
+const androidTests = "android/app/src/androidTest/kotlin/com/heygm/app/";
 export const JOURNEYS = `${androidTests}journeys/`;
 const listing = `${androidTests}store/PlayListingCapture.kt`;
 

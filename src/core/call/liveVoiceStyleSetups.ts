@@ -70,7 +70,7 @@ export class StyleStandIns {
   options!: LiveVoiceModelsOptions;
 
   async start(): Promise<void> {
-    const aws = scratchDir("infinitary-voice-style-");
+    const aws = scratchDir("heygm-voice-style-");
     await writeFile(
       join(aws, "credentials"),
       "[fixture]\naws_access_key_id=AKIDVOICESTYLE\naws_secret_access_key=disposable\n",

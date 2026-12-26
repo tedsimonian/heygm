@@ -765,7 +765,7 @@ export const cardSchema = z.strictObject({
    */
   replies: z.literal(false).optional(),
   /**
-   * True on a note Infinitary wrote from its own copy rather than about the
+   * True on a note HeyGM wrote from its own copy rather than about the
    * person's work (`cards.app_note`): the startup note and the first
    * crewmate's note, which `CardService.addRecordedFirstmateNote` alone
    * marks. Its arrival makes no notification on any surface, though an answer
@@ -871,7 +871,7 @@ export const cardSchema = z.strictObject({
    * "Someone else's pull request"): its author's handle, the host it lives
    * on and whether the host calls it a merge request (GitLab), which the
    * chrome draws as one quiet chip after the Quick mark's place. `careful`
-   * says the author's Infinitary Careful record covers the version on offer,
+   * says the author's HeyGM Careful record covers the version on offer,
    * so the chrome asks the captain to confirm a press of Review carefully
    * before it runs (the button's `care`). Host-computed
    * on the stage's snapshot from the task's merge review and the app's
@@ -1079,7 +1079,7 @@ export const cardMessageSchema = z.strictObject({
    * together (`replyWithSettings`).
    */
   answers: cardAnswersSchema.optional(),
-  /** On a captain's line: sent from his own command, `infinitary-axi`, or by a call's voice, not the window. */
+  /** On a captain's line: sent from his own command, `heygm-axi`, or by a call's voice, not the window. */
   through: markedThroughSchema.optional(),
   /** On a captain's line: the pictures it sent, each read with `inf:pictures:sent`. */
   sent: sentPicturesSchema.optional(),

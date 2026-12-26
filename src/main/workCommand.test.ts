@@ -32,12 +32,12 @@ describe("starting the app to run work", () => {
   });
 });
 
-// A user's report on Infinitary 0.8.0 under niri, reproduced by INF-4321: Electron picks Wayland
+// A user's report on HeyGM 0.8.0 under niri, reproduced by INF-4321: Electron picks Wayland
 // from the session type niri puts into the user's systemd before any of the app's code runs, finds
 // no display and ends. A Linux unit's command names X11, the display the run starts of its own, and
 // still reads as the command it starts, packaged or from a development checkout.
 describe("the commands a Linux unit starts", () => {
-  const packaged = { executable: "/opt/infinitary/infinitary", args: [] };
+  const packaged = { executable: "/opt/heygm/heygm", args: [] };
   const checkout = { executable: "/repo/node_modules/electron/dist/electron", args: ["/repo"] };
 
   it("starts the run on X11 and reads as run, with the settings file it names", () => {

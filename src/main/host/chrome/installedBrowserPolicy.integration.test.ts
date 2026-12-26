@@ -32,7 +32,7 @@ const asked =
   process.platform === "linux" &&
   process.env.GITHUB_ACTIONS === "true" &&
   process.env.RUNNER_ENVIRONMENT === "github-hosted" &&
-  process.env.INFINITARY_INSTALLED_BROWSER_POLICY === "1";
+  process.env.HEYGM_INSTALLED_BROWSER_POLICY === "1";
 const chrome =
   asked && process.env.DISPLAY ? findChrome("linux", process.env, homedir()) : undefined;
 
@@ -100,11 +100,11 @@ function writeChromePolicy(policy: Record<string, unknown>): void {
   const file = join(scratchDir("chrome-policy-"), "policy.json");
   writeFileSync(file, JSON.stringify(policy));
   execFileSync("sudo", ["mkdir", "-p", POLICY_FOLDER]);
-  execFileSync("sudo", ["cp", file, join(POLICY_FOLDER, "infinitary-check.json")]);
+  execFileSync("sudo", ["cp", file, join(POLICY_FOLDER, "heygm-check.json")]);
 }
 
 function clearChromePolicy(): void {
-  execFileSync("sudo", ["rm", "-f", join(POLICY_FOLDER, "infinitary-check.json")]);
+  execFileSync("sudo", ["rm", "-f", join(POLICY_FOLDER, "heygm-check.json")]);
 }
 
 beforeAll(async () => {

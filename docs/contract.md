@@ -36,7 +36,7 @@ An older desktop draws such a card as a note whose one button closes it.
 | `protocolVersion` | `PROTOCOL_VERSION`, the version of everything below |
 | `versionRule` | The rule below, in words, with `majorsBehind` as a number a client can use |
 | `capabilities` | `HOME_CAPABILITIES`, the names a home serves beyond its channels |
-| `connection` | The port and path, the largest frame, the close codes, the client's and the home's frames, pairing's path, body limit, request, grant, refusal and statuses, and where a command, or a computer being updated, gets Infinitary (`fetchApp`: its path, request, refusal and statuses) |
+| `connection` | The port and path, the largest frame, the close codes, the client's and the home's frames, pairing's path, body limit, request, grant, refusal and statuses, and where a command, or a computer being updated, gets HeyGM (`fetchApp`: its path, request, refusal and statuses) |
 | `requests` | Every core channel by name: its `effect` (`read` or `change`), its `reach` (`views`, `home` or `work`), and the JSON Schema of its `request` (the argument list) and its `response` |
 | `pushes` | Every core push by name, with the JSON Schema of its `payload` |
 | `orders` | What a home asks a computer that runs work (`src/shared/work.ts`), from the version `since` names, and the seed order and a prepare that names a seed from `seedSince`: each order's `effect`, and the JSON Schema of its `request`, which the home sends and so is published open, and of the computer's answer |
@@ -88,7 +88,7 @@ The minor stays where it is until the next major: major 10 keeps 10.1, the last 
 The published file and the phone's generated file carry the version, so they change it only with a major too.
 
 A computer that runs work is answered every request only on the home's own major (`PROTOCOL_MAJORS_BEHIND`, 0), because the home updates it over the connection from the same release.
-A view - a phone, or a computer with Infinitary open that controls the home - updates on its own schedule, a phone through TestFlight or App Review, so it is answered every request from the home's view floor (`VIEW_FLOOR`, `src/shared/protocolVersion.ts`) up to the home's major.
+A view - a phone, or a computer with HeyGM open that controls the home - updates on its own schedule, a phone through TestFlight or App Review, so it is answered every request from the home's view floor (`VIEW_FLOOR`, `src/shared/protocolVersion.ts`) up to the home's major.
 A newer view says its own floor in its hello (`viewFloor`), and is answered every request on an older home whose major that floor reaches.
 A computer viewing from before the floor says none and reads closed lists strictly, so it is answered as a computer that runs work is; a phone from before it reads those lists as text and is measured against the floor all the same.
 A client outside its window is answered its reads (`effect: "read"`) and sent every push, and each change (`effect: "change"`) is refused, as the result's error, until the older side is updated.
@@ -149,20 +149,20 @@ These cross majors:
 | `WORK_UPDATE_SINCE` (1.76) | The home asks a computer the update order, `fm:firstmate:update`, on any major (`takesUpdate`); Settings -> Devices updates an older one by a new command run there (`docs/devices.md`, "Updating over the connection"). |
 | `WORK_DOWNLOAD_SINCE` (8.15) | The home has a Mac elsewhere download the home's published version itself, with the download orders, on any major (`takesDownload`); an older one is updated with the update order alone (`docs/devices.md`, "Downloading over the connection"). |
 | `FOLDED_INTO_16_SINCE` (16.0) | A view and a home have each addition major 16 folded in, which kept views, from this version on, and an older side has one only by the name it lists (`hasSince16`); a phone reads its own the same way (`PhoneContract.foldedInto16Since`). |
-| `FETCH_APP_SYSTEM_SINCE` (5.1) | A computer names its `system` and `chip` where it gets Infinitary (`fetchApp`'s request) only to a home on this version or later, which answers the copy published for them (`readsFetchAppSystem`; `docs/devices.md`, "Infinitary for another system"); an older home reads the request strictly and refuses them. |
+| `FETCH_APP_SYSTEM_SINCE` (5.1) | A computer names its `system` and `chip` where it gets HeyGM (`fetchApp`'s request) only to a home on this version or later, which answers the copy published for them (`readsFetchAppSystem`; `docs/devices.md`, "HeyGM for another system"); an older home reads the request strictly and refuses them. |
 
 These wait within a major, and every one but the last is older than major 10, so every computer that takes work from a home on 10 has it:
 
 | Number | What waits for it |
 | --- | --- |
 | `PLACED_WORK_SINCE` (1.64) | A computer takes work at all (`takesWork`), and the published `orders` start here. |
-| `CUSTOM_API_SIGN_INS_SINCE` (2.6) | The home asks a computer the custom API sign-in orders (`speaksCustomApi`), and refuses with "Update Infinitary on" that computer "first." otherwise; a computer out of reach reports no version, so it is refused as out of reach before this is read. |
+| `CUSTOM_API_SIGN_INS_SINCE` (2.6) | The home asks a computer the custom API sign-in orders (`speaksCustomApi`), and refuses with "Update HeyGM on" that computer "first." otherwise; a computer out of reach reports no version, so it is refused as out of reach before this is read. |
 | `PLACED_SEED_SINCE` (3.1) | A computer takes a task with no project (`speaksSeed`). |
 | `KNOWLEDGE_THERE_SINCE` (5.5) | The home names the knowledge pair among a task's tools and writes its saved-knowledge line into the brief (`speaksKnowledge`; `docs/knowledge.md`, "The tools"). |
 | `RESOURCE_OBSERVATIONS_SINCE` (6.3) | The home asks a computer its CPU and memory (`speaksResources`); an older one's reading is unknown, `unsupported`. |
 | `TEMP_CLEANUP_SINCE` (7.1) | The home asks a computer to remove a closed task's temporary folder (`speaksTempCleanup`), and otherwise says that computer needs an update first (`docs/task-retention.md`, "A task's temporary folder"). |
 | `PLACEMENT_FACTS_SINCE` (8.0) | The home asks a computer its placement facts (`inf:computer:placement`, `src/core/placed/automaticPlacement.ts`). |
-| `INFINITARY_NAMES_SINCE` (8.4) | The home names the Infinitary rename's git refs and artifacts folder to a computer (`speaksInfinitaryNames`), and Firstmate 3000's to an older one (`docs/helper.md`, "Starting from a source task"). |
+| `HEYGM_NAMES_SINCE` (8.4) | The home names the HeyGM rename's git refs and artifacts folder to a computer (`speaksHeyGMNames`), and Firstmate 3000's to an older one (`docs/helper.md`, "Starting from a source task"). |
 | `CARD_TYPEFACES_SINCE` (8.9) | A computer sends a card that names a project font only to a home that keeps one (`keepsCardTypefaces`), and refuses it in words otherwise (`docs/card-authoring.md`, "Fonts by reference"). |
 | `CHANGE_PRESENTATIONS_SINCE` (8.13) | The home and a computer use saved change stories (`speaksChangePresentations`; `docs/forge.md`, "Saved change stories"). |
 | `SESSION_RECORD_REFRESH_SINCE` (8.15) | The home asks `inf:session:copy` with `refresh` (`speaksRecordRefresh`; `docs/helper.md`, "The record's copy"). |
@@ -308,7 +308,7 @@ A Remote Login copy in its `preparing` state may carry a `download` observation:
 Task places, computer sign-ins and placement explanations carry the core's one reach value (`computerReachSchema`), which reads `connecting` for a computer out of reach only because its connection is being made.
 A placement candidate not in reach keeps the `out-of-reach` rejection.
 
-A computer may name its `system` and `chip` where it gets Infinitary (`fetchApp`'s request), and the home answers the copy published for them (`docs/devices.md`, "Infinitary for another system").
+A computer may name its `system` and `chip` where it gets HeyGM (`fetchApp`'s request), and the home answers the copy published for them (`docs/devices.md`, "HeyGM for another system").
 A home asks a Mac that runs work two download orders (`downloadOrders`, `docs/devices.md`, "Downloading over the connection").
 `fm:firstmate:update-download` downloads the home's published version there and keeps it, answers a fallback, or answers `updating` while an update already runs there.
 `fm:firstmate:update-progress` answers how far that download has got and what is under way, by which the home follows it, including after its connection dropped.
@@ -354,8 +354,8 @@ since only the computer holding the change can tell whether it took that merge i
 It may answer the closed variants `preparation-failed` and `preparation-unknown`.
 
 The `inf:session:source-file` and `inf:working-copy:source-ref` orders carry verified source cards, media and starting work to the destination computer (`docs/helper.md`, "Starting from a source task"), and the home names destination paths and refs only after that computer acknowledges them.
-`inf:working-copy:source-ref` fetches into `refs/infinitary/sources/` from a kept ref under `refs/infinitary/kept/`, and accepts Firstmate 3000's `refs/fm3000/` names too, which the home names to a computer older than `INFINITARY_NAMES_SINCE`.
-A computer that runs work gives its crewmates the browser command as `infinitary-browser-axi`, and placed instructions keep the home's words unchanged.
+`inf:working-copy:source-ref` fetches into `refs/heygm/sources/` from a kept ref under `refs/heygm/kept/`, and accepts Firstmate 3000's `refs/fm3000/` names too, which the home names to a computer older than `HEYGM_NAMES_SINCE`.
+A computer that runs work gives its crewmates the browser command as `heygm-browser-axi`, and placed instructions keep the home's words unchanged.
 It recovers saved conversations once, before any opens (`docs/helper.md`, "After the one-time move").
 
 `inf:session:clean-files` removes only a closed placed task's leftover files, after the home checks its retention age and live dependencies, and answers the removed names (`removedFiles`) and byte count (`bytes`).

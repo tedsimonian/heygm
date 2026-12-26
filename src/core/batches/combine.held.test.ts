@@ -57,7 +57,7 @@ describe("a held batch's fix built on the version that held", () => {
     files: { "docs/report.md": "| date | total |\n" },
     approvedAt: 2_000,
   };
-  const BATCH = "infinitary-batch/5e1d";
+  const BATCH = "heygm-batch/5e1d";
 
   /** The two changes combined and pushed as a batch, as it holds: answers its version and what that carries. */
   async function heldBatch(at: Host): Promise<{

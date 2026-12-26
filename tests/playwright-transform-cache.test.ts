@@ -55,11 +55,11 @@ describe("Playwright's transform cache", () => {
       const files = written.map((name) => realpathSync(join(fixture, name)));
       // This run must write them again for the checks below to prove where it writes.
       for (const file of files) for (const entry of cached(file)) rmSync(entry, { force: true });
-      const tmp = scratchDir("infinitary-transform-tmp-");
+      const tmp = scratchDir("heygm-transform-tmp-");
       const childEnv = hostEnv({
         ...env,
         TMPDIR: tmp,
-        INFINITARY_FIXTURE_OUTPUT: join(scratchDir("infinitary-transform-output-"), "output"),
+        HEYGM_FIXTURE_OUTPUT: join(scratchDir("heygm-transform-output-"), "output"),
       });
       delete childEnv.PWTEST_CACHE_DIR;
 

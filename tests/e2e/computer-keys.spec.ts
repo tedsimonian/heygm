@@ -159,16 +159,16 @@ test.describe("keys set on the computer", () => {
   test("sign no account in, reach no meter and lend no account their models", async () => {
     test.setTimeout(180_000);
     meters = await standInMeters();
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("heygm-e2e-");
     seedAccounts(userDataDir);
     app = await launchApp({
       userDataDir,
       env: {
         ...COMPUTER_KEYS,
-        INFINITARY_GROK_KEY_URL: `${meters.base}${PATHS.grokKey}`,
-        INFINITARY_GROK_USAGE_URL: `${meters.base}${PATHS.grokUsage}`,
-        INFINITARY_KIMI_USAGE_URL: `${meters.base}${PATHS.kimi}`,
-        INFINITARY_COPILOT_USAGE_URL: `${meters.base}${PATHS.copilot}`,
+        HEYGM_GROK_KEY_URL: `${meters.base}${PATHS.grokKey}`,
+        HEYGM_GROK_USAGE_URL: `${meters.base}${PATHS.grokUsage}`,
+        HEYGM_KIMI_USAGE_URL: `${meters.base}${PATHS.kimi}`,
+        HEYGM_COPILOT_USAGE_URL: `${meters.base}${PATHS.copilot}`,
       },
     });
     await resizeWindow(app.app, app.page, { width: 1180, height: 900 });

@@ -1,6 +1,6 @@
 # The crash file
 
-When Infinitary's main process crashes, it leaves a crash file on that computer, so a crash can be explained after the fact.
+When HeyGM's main process crashes, it leaves a crash file on that computer, so a crash can be explained after the fact.
 The main process is the background one that holds the core, not a window.
 INF-17458 is why: an alpha ran out of memory while it answered a paired window, and nothing left on disk said which answer it was making.
 

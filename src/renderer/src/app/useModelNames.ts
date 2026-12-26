@@ -18,7 +18,7 @@ export function useModelNames(): (model: string) => string {
     let read = 0;
     const refresh = () => {
       const version = ++read;
-      void window.infinitary.models.slots().then(
+      void window.heygm.models.slots().then(
         (value) => {
           if (!live || version !== read) return;
           lastRows = [...value.models, ...value.byName];
@@ -28,7 +28,7 @@ export function useModelNames(): (model: string) => string {
       );
     };
     refresh();
-    const offQuota = window.infinitary.quota.onSnapshot(refresh);
+    const offQuota = window.heygm.quota.onSnapshot(refresh);
     return () => {
       live = false;
       offQuota();

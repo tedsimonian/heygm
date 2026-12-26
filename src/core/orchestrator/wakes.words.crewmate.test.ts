@@ -321,16 +321,16 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
         facts: {
           kind: "away-copy-kept",
           computer: "Mac mini",
-          folder: "/Users/builder/Library/Application Support/infinitary/work/worktrees/479823ee",
+          folder: "/Users/builder/Library/Application Support/heygm/work/worktrees/479823ee",
           kept: {
             sha: "9f2c1e4b7a0d3c5e8f1a2b4c6d8e0f1a3b5c7d9e",
-            ref: "refs/infinitary/away-copy/479823ee/1795000000000",
+            ref: "refs/heygm/away-copy/479823ee/1795000000000",
           },
           here: true,
         },
       },
       words:
-        "Mac mini, which your task moved off while it was out of reach, is back. Its conversation there is closed, so it no longer runs your task. The working copy your task left there stays there, at /Users/builder/Library/Application Support/infinitary/work/worktrees/479823ee. What it held that never merged - its later commits and its uncommitted edits, saved as one commit 9f2c1e4 - is in your project's repository at refs/infinitary/away-copy/479823ee/1795000000000. Compare it with your working copy (git diff HEAD refs/infinitary/away-copy/479823ee/1795000000000) and take what your task still needs; nothing of it is applied for you. Keep working without restarting; this notice changes nothing else.",
+        "Mac mini, which your task moved off while it was out of reach, is back. Its conversation there is closed, so it no longer runs your task. The working copy your task left there stays there, at /Users/builder/Library/Application Support/heygm/work/worktrees/479823ee. What it held that never merged - its later commits and its uncommitted edits, saved as one commit 9f2c1e4 - is in your project's repository at refs/heygm/away-copy/479823ee/1795000000000. Compare it with your working copy (git diff HEAD refs/heygm/away-copy/479823ee/1795000000000) and take what your task still needs; nothing of it is applied for you. Keep working without restarting; this notice changes nothing else.",
     },
     {
       name: "back with unmerged work, the task on another computer that cannot reach the ref",
@@ -340,13 +340,13 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
           computer: "Mac mini",
           kept: {
             sha: "9f2c1e4b7a0d3c5e8f1a2b4c6d8e0f1a3b5c7d9e",
-            ref: "refs/infinitary/away-copy/479823ee/1795000000000",
+            ref: "refs/heygm/away-copy/479823ee/1795000000000",
           },
           here: false,
         },
       },
       words:
-        "Mac mini, which your task moved off while it was out of reach, is back. Its conversation there is closed, so it no longer runs your task. The working copy your task left there, if any, stays there. What it held that never merged - its later commits and its uncommitted edits, saved as one commit 9f2c1e4 - is kept at refs/infinitary/away-copy/479823ee/1795000000000 in your project on the computer the first mate lives on, which your working copy cannot reach. If your task still needs it, report that with needs_firstmate, naming the ref. Keep working without restarting; this notice changes nothing else.",
+        "Mac mini, which your task moved off while it was out of reach, is back. Its conversation there is closed, so it no longer runs your task. The working copy your task left there, if any, stays there. What it held that never merged - its later commits and its uncommitted edits, saved as one commit 9f2c1e4 - is kept at refs/heygm/away-copy/479823ee/1795000000000 in your project on the computer the first mate lives on, which your working copy cannot reach. If your task still needs it, report that with needs_firstmate, naming the ref. Keep working without restarting; this notice changes nothing else.",
     },
     {
       name: "back holding nothing unmerged",
@@ -375,8 +375,7 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
                 label: "the nightly backup",
                 check: "launchctl print gui/501/com.example.nightly-backup",
                 remove: "launchctl bootout gui/501/com.example.nightly-backup",
-                folder:
-                  "/Users/builder/Library/Application Support/infinitary/work/kept/479823ee-s2",
+                folder: "/Users/builder/Library/Application Support/heygm/work/kept/479823ee-s2",
                 account: "builder",
               },
             ],
@@ -418,8 +417,7 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
                 label: "the nightly backup",
                 check: "launchctl print gui/501/com.example.nightly-backup",
                 remove: "launchctl bootout gui/501/com.example.nightly-backup",
-                folder:
-                  "/Users/builder/Library/Application Support/infinitary/work/kept/479823ee-s1",
+                folder: "/Users/builder/Library/Application Support/heygm/work/kept/479823ee-s1",
                 account: "builder",
               },
               {
@@ -427,8 +425,7 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
                 label: "the status page",
                 check: "curl -fsS http://127.0.0.1:8080/health",
                 remove: "launchctl bootout gui/501/com.example.status-page",
-                folder:
-                  "/Users/builder/Library/Application Support/infinitary/work/kept/479823ee-s3",
+                folder: "/Users/builder/Library/Application Support/heygm/work/kept/479823ee-s3",
                 account: "builder",
               },
             ],
@@ -849,13 +846,13 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
       name: "after an update on a named computer",
       wake: { facts: { kind: "turn-resumed", stopped: "update", computer: "Builder" } },
       words:
-        "Your last turn stopped part way while Infinitary on Builder was updated; it is back now. Carry on where you left off. Before you repeat a step, check what already took effect - your working copy and branch, a push, a pull request, a job or workflow you started, a card you showed - rather than doing it twice.",
+        "Your last turn stopped part way while HeyGM on Builder was updated; it is back now. Carry on where you left off. Before you repeat a step, check what already took effect - your working copy and branch, a push, a pull request, a job or workflow you started, a card you showed - rather than doing it twice.",
     },
     {
       name: "after an update here",
       wake: { facts: { kind: "turn-resumed", stopped: "update" } },
       words:
-        "Your last turn stopped part way while Infinitary was updated; it is back now. Carry on where you left off. Before you repeat a step, check what already took effect - your working copy and branch, a push, a pull request, a job or workflow you started, a card you showed - rather than doing it twice.",
+        "Your last turn stopped part way while HeyGM was updated; it is back now. Carry on where you left off. Before you repeat a step, check what already took effect - your working copy and branch, a push, a pull request, a job or workflow you started, a card you showed - rather than doing it twice.",
     },
     {
       name: "after a quit",

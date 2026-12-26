@@ -23,7 +23,7 @@ import { POLICY_DOMAIN, policyPlacesFor, readLocalPolicy, systemPolicyIo } from 
 // an administrator to. Listed in
 // scripts/mac-unit-tests.ts: only a Mac has plutil.
 
-const PROFILE = join(SAMPLES, "infinitary.mobileconfig");
+const PROFILE = join(SAMPLES, "heygm.mobileconfig");
 
 /** The profile with one note's opening and closing lines deleted, as the guide says. */
 function withNoteOpened(text: string, opening: string, closing: string): string {
@@ -37,7 +37,7 @@ function withNoteOpened(text: string, opening: string, closing: string): string 
 
 /** Writes the profile with one note opened, ready to read as installed. */
 function openedProfile(opening: string, closing: string): string {
-  const opened = join(scratchDir("policy-sample-opened-"), "infinitary.mobileconfig");
+  const opened = join(scratchDir("policy-sample-opened-"), "heygm.mobileconfig");
   writeFileSync(opened, withNoteOpened(readFileSync(PROFILE, "utf8"), opening, closing));
   return opened;
 }

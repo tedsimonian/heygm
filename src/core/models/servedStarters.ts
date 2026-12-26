@@ -109,7 +109,7 @@ export function createServedStarters(options: ServedStartersOptions): ServedStar
   const ask = async () => {
     let response: Response;
     try {
-      response = await fetchImpl(url, { headers: { "User-Agent": "infinitary" } });
+      response = await fetchImpl(url, { headers: { "User-Agent": "heygm" } });
     } catch {
       return;
     }

@@ -9,7 +9,7 @@ import { NOTES_KEY_VARIABLE, publishNotes, SAMPLE_NOTES } from "./mcpStandIn";
 const GIVEN = "Notes";
 
 /**
- * The home's side of the phone check's secret uses (ios/Infinitary/InfinitaryUITests/PhoneJourney.swift,
+ * The home's side of the phone check's secret uses (ios/HeyGM/HeyGMUITests/PhoneJourney.swift,
  * `testSecretsApprovals`): the home's task reads the kept calendar sign-in through the calendar broker, and, for
  * INF-10968's plan, part 2 (docs/secrets.md, "Uses that wait together"), three tasks each run a script with it at once,
  * so their uses share one Secrets card. Each run notes its row once it has the key; `rows` lists the rows that ran.

@@ -37,7 +37,7 @@ import {
  */
 
 /** Where a run keeps what the journey saw, when asked (the crewmate's evidence folder). */
-const evidence = process.env.INFINITARY_KNOWLEDGE_EVIDENCE;
+const evidence = process.env.HEYGM_KNOWLEDGE_EVIDENCE;
 
 function keep(name: string, value: unknown): void {
   if (!evidence) return;
@@ -64,7 +64,7 @@ const DIRECTIONS_HEADER = (() => {
 
 /** A project folder named harbor: one commit with the file the finding cites. */
 function harborRepo(): string {
-  const dir = join(scratchDir("infinitary-knowledge-"), "harbor");
+  const dir = join(scratchDir("heygm-knowledge-"), "harbor");
   mkdirSync(join(dir, "src"), { recursive: true });
   writeFileSync(join(dir, "src", "inbox.ts"), SOURCE);
   const git = (...args: string[]) =>
@@ -101,7 +101,7 @@ async function journey(repoDir: string, mockProvider: MockProviderServer): Promi
 
   // Recording: the first crewmate on harbor records a concept and a finding.
   const { repo } = await first.page.evaluate(
-    (path) => window.infinitary.repos.setup({ kind: "adopt", path }),
+    (path) => window.heygm.repos.setup({ kind: "adopt", path }),
     repoDir,
   );
   expect(repo.name).toBe("harbor");
@@ -183,7 +183,7 @@ async function journey(repoDir: string, mockProvider: MockProviderServer): Promi
   );
   await askFirstmate(first.page, steerWords);
   const updated = await first.page.evaluate(() =>
-    window.infinitary.plugins.read("knowledge.direction", { id: "harbor-review" }),
+    window.heygm.plugins.read("knowledge.direction", { id: "harbor-review" }),
   );
   expect(updated.state === "ready" && updated.direction.text).toBe(revisedText);
   const continueWords = "Ask Harbor's crewmate to continue.";
@@ -210,13 +210,13 @@ async function journey(repoDir: string, mockProvider: MockProviderServer): Promi
   expect(currentCrewTurn()).not.toContain(privateText);
   expect(currentCrewTurn()).not.toContain(directionText);
   await expect
-    .poll(() => first.page.evaluate(() => window.infinitary.crew.counts()))
+    .poll(() => first.page.evaluate(() => window.heygm.crew.counts()))
     .toMatchObject({ idle: 1, working: 0 });
   keep("direction-fresh-and-resumed-crew.json", {
     initial: initialCrew,
     resumed: currentCrewTurn(),
   });
-  await first.page.evaluate((id) => window.infinitary.task.delete(id), recorderId);
+  await first.page.evaluate((id) => window.heygm.task.delete(id), recorderId);
   await first.close();
   const kept = readKnowledgeData(userDataDir, (db) => ({
     entries: db

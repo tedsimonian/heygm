@@ -19,7 +19,7 @@ Nếu máy tính làm việc mất kết nối khi máy tính chính tắt trìn
 
 Trình duyệt chạy trên máy tính nơi tác vụ chạy, và thuộc về riêng tác vụ đó.
 Nó bắt đầu trống và chưa đăng nhập vào đâu cả, tách biệt với trình duyệt của bạn, nên không bao giờ dùng các đăng nhập, lịch sử hay mật khẩu đã lưu của trình duyệt của bạn.
-Khi Google Chrome hoặc Microsoft Edge được cài trên máy tính đó, trình duyệt của tác vụ chạy trong đó, cũng tách biệt như vậy; nếu không, nó dùng trình duyệt riêng của Infinitary.
+Khi Google Chrome hoặc Microsoft Edge được cài trên máy tính đó, trình duyệt của tác vụ chạy trong đó, cũng tách biệt như vậy; nếu không, nó dùng trình duyệt riêng của HeyGM.
 Google từ chối đăng nhập trong trình duyệt tích hợp vào ứng dụng, nên muốn đăng nhập Google trong trình duyệt của tác vụ thì máy tính đó cần có Google Chrome; nếu không có, dòng bên dưới ô địa chỉ sẽ cho biết.
 Trên máy tính do tổ chức của bạn quản lý, quản trị viên có thể yêu cầu dùng Chrome hoặc Edge: khi đó mỗi trình duyệt khởi động với một hồ sơ mới theo chính sách trình duyệt của tổ chức, và nếu không dùng được cái nào, trình duyệt không mở, đồng thời thủy thủ và thẻ Trình duyệt cho biết lý do.
 Cửa sổ của nó luôn được thu nhỏ, và việc thủy thủ chụp ảnh trang không bao giờ đưa nó lên màn hình của bạn.
@@ -38,7 +38,7 @@ Khi thủy thủ đang điều khiển, trình duyệt từ chối trang nào y�
 Một trang yêu cầu passkey sẽ được báo là không có, nên trang đó đưa ra cách khác, chẳng hạn mật khẩu hoặc mã.
 Khi một trang cần đăng nhập, mã hoặc thanh toán, thủy thủ sẽ hỏi bạn ([bên dưới](#when-a-page-needs-you)).
 
-Trình duyệt dừng khi thủy thủ đóng nó, khi bạn nhấn **Dừng trình duyệt**, khi tác vụ của nó đóng, sau 30 phút không dùng trong lúc không ai theo dõi, hoặc khi Infinitary thoát.
+Trình duyệt dừng khi thủy thủ đóng nó, khi bạn nhấn **Dừng trình duyệt**, khi tác vụ của nó đóng, sau 30 phút không dùng trong lúc không ai theo dõi, hoặc khi HeyGM thoát.
 Mỗi máy tính chạy cùng lúc số trình duyệt tác vụ mà bộ nhớ của nó cho phép: một cho mỗi 4 GB, tối đa một cho mỗi bộ xử lý, và không bao giờ quá 16.
 Máy tính 16 GB chạy bốn, máy 8 GB chạy hai.
 
@@ -90,7 +90,7 @@ Khi bạn đang điều khiển:
 - một trang web không trả lời qua https, hoặc một liên kết dẫn tới http thường, sẽ đưa ra **Mở qua http** ở dòng dưới ô địa chỉ; cú nhấp của bạn mở trang đó qua http cho đến khi bạn trả lại quyền điều khiển, ô địa chỉ ghi **Không bảo mật** trong lúc bạn ở đó, và thủy thủ vẫn chỉ mở trang web qua https;
 - một trang yêu cầu camera, micrô, bộ nhớ tạm hoặc thông báo của bạn sẽ hỏi bạn ở một dòng phía trên trang, với **Cho phép một lần** và **Để sau**, và Trả lại quyền điều khiển sẽ thu hồi những gì bạn đã cho phép;
 - một lần đăng nhập cố truy cập ứng dụng trên máy tính đó, chẳng hạn ứng dụng xác thực, sẽ hỏi bạn ở cùng dòng đó, với **Cho phép một lần** và **Để sau**: nếu ứng dụng lắng nghe trên một cổng, hãy bắt đầu đăng nhập lại sau khi cho phép, còn nếu là liên kết riêng của một ứng dụng xác thực, chẳng hạn của Okta Verify hoặc Microsoft Authenticator, Cho phép một lần sẽ mở ứng dụng trên máy tính đó, nơi nó có thể yêu cầu bạn xác nhận; liên kết chạy một lệnh, tìm kiếm trên máy tính hoặc mở thư mục chia sẻ qua mạng, và mọi liên kết ứng dụng trên máy tính chạy công việc cho máy khác, chỉ có một dòng cho biết trang đã cố mở ứng dụng khác; Trả lại quyền điều khiển sẽ thu hồi cổng bạn đã cho phép;
-- một trang yêu cầu một tệp sẽ mở trình chọn tệp riêng của Infinitary cho bạn.
+- một trang yêu cầu một tệp sẽ mở trình chọn tệp riêng của HeyGM cho bạn.
   Với trang trên máy tính của thuyền phó, hãy chọn tệp trên máy tính bạn đang dùng.
 
 Sau khi bạn trao lại, thủy thủ nhìn lại trang từ đầu.
@@ -199,7 +199,7 @@ Nút của thẻ nêu phần việc của bạn, chẳng hạn “Mở trình du
 
 Một tệp mà trang tải xuống, kể cả tệp bạn tải xuống khi đang điều khiển, được lưu cùng bằng chứng của tác vụ, và Hoạt động của tác vụ ghi lại từng tệp.
 Nếu một tệp như vậy chứa khóa, chẳng hạn khóa bạn vừa tạo khi đang điều khiển, thủy thủ nhận một bản sao đã ẩn khóa và đặt tệp đầy đủ lên một thẻ để bạn lưu.
-Điều này áp dụng cho các tệp văn bản, như bảng khóa hoặc tệp cài đặt, và các tệp chỉ chứa khóa; Infinitary không xem bên trong tệp PDF, tệp nén hay hình ảnh.
+Điều này áp dụng cho các tệp văn bản, như bảng khóa hoặc tệp cài đặt, và các tệp chỉ chứa khóa; HeyGM không xem bên trong tệp PDF, tệp nén hay hình ảnh.
 Khi một trang yêu cầu một tệp, thủy thủ chỉ có thể đưa cho trang một tệp từ bản làm việc của tác vụ.
 Một tệp thủy thủ không có là việc bạn đưa: thủy thủ hỏi bạn trên một thẻ trao trình duyệt cho bạn.
 
@@ -208,5 +208,5 @@ Một tệp thủy thủ không có là việc bạn đưa: thủy thủ hỏi b
 Một tác vụ chạy trên máy tính khác của bạn có trình duyệt ở đó.
 Bạn theo dõi và tiếp quản nó từ bất kỳ cửa sổ nào, như với một trình duyệt trên máy tính bạn đang dùng.
 Máy tính đó giữ các trang đã đăng nhập riêng, và danh sách [trang riêng tư](#private-sites) cũng áp dụng ở đó.
-Một trang ở đó yêu cầu một tệp khi bạn đang điều khiển sẽ chờ thủy thủ, vì trình chọn tệp của Infinitary không đến được máy tính đó.
+Một trang ở đó yêu cầu một tệp khi bạn đang điều khiển sẽ chờ thủy thủ, vì trình chọn tệp của HeyGM không đến được máy tính đó.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).

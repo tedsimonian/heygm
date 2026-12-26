@@ -24,7 +24,7 @@ import { readLocalDoor } from "../connection/localDoor";
 import { VIEWER_CHANNELS } from "../dispatcher";
 import { withTaskShell } from "../hostEnv";
 import { type Core, startCore } from "../index";
-import { INBOX_COMMAND, INFINITARY_COMMAND } from "../integrations/commandWords";
+import { HEYGM_COMMAND, INBOX_COMMAND } from "../integrations/commandWords";
 import { INBOX_ID } from "../integrations/providers/inbox";
 import { catalogRefreshesSettled } from "../pi/modelRuntime";
 import { forkChildProcess } from "../sql/forkChildProcess";
@@ -46,7 +46,7 @@ vi.setConfig({ testTimeout: 30_000 });
 /**
  * INF-1894, from INF-1880's plan and INF-1893's agreed design (the captain's
  * picks: nouns with verbs, the raw verb `api`, the daily nouns with
- * automation and knowledge, setup as a thin skill): `infinitary-axi` runs
+ * automation and knowledge, setup as a thin skill): `heygm-axi` runs
  * from any shell of the person's, reaches the running app through the
  * connection's local door with the door's key, and reads as the captain.
  * These run it for real: the shell launcher in `resources/axi-bin` by `sh`
@@ -67,7 +67,7 @@ const sent: string[] = [];
 const pressedWith: unknown[][] = [];
 /**
  * The app's own process as the door sees it: every program it runs stands
- * for one Infinitary started, as a crewmate's shell is. The core runs in
+ * for one HeyGM started, as a crewmate's shell is. The core runs in
  * this test's own process, which also starts the person's shells below, so
  * a stand-in keeps the two apart.
  */
@@ -89,8 +89,8 @@ const stuck = [
 
 beforeAll(async () => {
   const entry = await bundleAxiProcess();
-  userDataDir = scratchDir("infinitary-axi-captain-");
-  quotaFixture("infinitary-axi-captain-quota-");
+  userDataDir = scratchDir("heygm-axi-captain-");
+  quotaFixture("heygm-axi-captain-quota-");
   process.env.PI_OFFLINE = "1";
   // Crewmates idle for an hour and a half, nudged and woken twice: each
   // gets its stall card at boot, a decision with buttons.
@@ -162,14 +162,14 @@ afterAll(async () => {
   await connection?.close();
   core?.dispose();
   await catalogRefreshesSettled();
-  delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+  delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
 });
 
 /** The command as a person's own shell runs it: by `sh`, with only a search path and a home. */
 function run(
   args: string[],
   env: NodeJS.ProcessEnv = {},
-  command: string = INFINITARY_COMMAND,
+  command: string = HEYGM_COMMAND,
 ): Promise<{ stdout: string; exitCode: number }> {
   return new Promise((done) => {
     execFile(
@@ -178,8 +178,8 @@ function run(
       {
         env: {
           PATH: process.env.PATH ?? "",
-          HOME: scratchDir("infinitary-axi-home-"),
-          INFINITARY_DATA: userDataDir,
+          HOME: scratchDir("heygm-axi-home-"),
+          HEYGM_DATA: userDataDir,
           ...env,
         },
       },
@@ -199,8 +199,8 @@ function inTheCrewsShell(line: string): Promise<{ stdout: string; exitCode: numb
   const env = {
     ...grant.env,
     PATH: [...grant.path, process.env.PATH ?? ""].join(":"),
-    HOME: scratchDir("infinitary-axi-crew-home-"),
-    INFINITARY_DATA: userDataDir,
+    HOME: scratchDir("heygm-axi-crew-home-"),
+    HEYGM_DATA: userDataDir,
   };
   const exported = Object.entries(env)
     .map(([name, value]) => `export ${name}='${value.split("'").join(`'\\''`)}'`)
@@ -234,7 +234,7 @@ async function leftRunning(
 ): Promise<{ go: () => Promise<string> }> {
   const grant = core.services.taskCommands?.grant(owner, {});
   if (!grant) throw new Error("the core has no task channel");
-  const dir = scratchDir("infinitary-axi-left-");
+  const dir = scratchDir("heygm-axi-left-");
   const [script, fifo, out] = ["ask.sh", "go", "out"].map((name) => join(dir, name)) as [
     string,
     string,
@@ -246,8 +246,8 @@ async function leftRunning(
   const shell = {
     env: {
       ...grant.env,
-      INFINITARY_DATA: userDataDir,
-      HOME: scratchDir("infinitary-axi-crew-home-"),
+      HEYGM_DATA: userDataDir,
+      HOME: scratchDir("heygm-axi-crew-home-"),
     },
     path: grant.path,
   };
@@ -302,7 +302,7 @@ function answer(stdout: string): Record<string, unknown> {
   return decode(stdout.split(/\nhelp\[/)[0] ?? "") as Record<string, unknown>;
 }
 
-describe("infinitary-axi", () => {
+describe("heygm-axi", () => {
   it("reads your cards, a task and the published contract as you", async () => {
     const cardId = "card-stall-axi-read";
     const key = core.services.tasks.get("axi-read")?.key;
@@ -311,7 +311,7 @@ describe("infinitary-axi", () => {
     const home = await run([]);
     expect(home.exitCode).toBe(0);
     // The bin line names the command's own file, the home folder shortened to ~.
-    const bin = join(BIN_DIR, INFINITARY_COMMAND).replace(homedir(), "~");
+    const bin = join(BIN_DIR, HEYGM_COMMAND).replace(homedir(), "~");
     expect(home.stdout).toContain(`bin: ${bin}`);
     const homeRows = decode(home.stdout) as {
       cards: { id: string; place: string }[];
@@ -322,7 +322,7 @@ describe("infinitary-axi", () => {
       expect.objectContaining({ id: cardId, place: "on_stack" }),
     );
     expect(homeRows.tasks).toMatch(/^\d+ waiting on you · \d+ working · /);
-    expect(homeRows.help).toContain(`${INFINITARY_COMMAND} card show <id>`);
+    expect(homeRows.help).toContain(`${HEYGM_COMMAND} card show <id>`);
 
     const shown = await run(["card", "show", cardId]);
     expect(shown.exitCode).toBe(0);
@@ -483,7 +483,7 @@ describe("infinitary-axi", () => {
       .filter((event) => event.kind === "card_resolved");
     expect(resolved.at(-1)).toMatchObject({ actor: "captain", data: { through: "command" } });
     const detail = await core.dispatch("inf:tasks:detail", ["axi-act"]);
-    expect(JSON.stringify(detail)).toContain(`From ${INFINITARY_COMMAND}.`);
+    expect(JSON.stringify(detail)).toContain(`From ${HEYGM_COMMAND}.`);
 
     // Closing it again is nothing to do: an answer, exit 0.
     const again = await run(["card", "close", cardId]);
@@ -570,15 +570,15 @@ describe("infinitary-axi", () => {
   it("admits only the door's key, never a task's shell, and is off with the inbox's switch", async () => {
     const door = readLocalDoor(core.paths.localDoorDir);
     if (!door) throw new Error("no local door");
-    const elsewhere = scratchDir("infinitary-axi-wrong-");
+    const elsewhere = scratchDir("heygm-axi-wrong-");
     cpSync(core.paths.localDoorDir, join(elsewhere, "local-door"), { recursive: true });
     writeFileSync(join(elsewhere, "local-door", "key"), `${"0".repeat(64)}\n`, { mode: 0o600 });
-    const wrong = await run(["allowance"], { INFINITARY_DATA: elsewhere });
+    const wrong = await run(["allowance"], { HEYGM_DATA: elsewhere });
     expect(wrong.exitCode).toBe(1);
     expect(wrong.stdout).toContain("code: NO_CHANNEL");
 
     // A task's shell is the crew's: the launcher refuses it, and so does the door.
-    const shell = await run(["allowance"], { INFINITARY_AXI_KEY: "/nowhere" });
+    const shell = await run(["allowance"], { HEYGM_AXI_KEY: "/nowhere" });
     expect(shell.exitCode).toBe(1);
     expect(shell.stdout).toContain("never for the crew");
     const [host, port] = door.address.split(":");
@@ -601,7 +601,7 @@ describe("infinitary-axi", () => {
         },
       );
       request.on("error", fail);
-      request.end(`tool=${INFINITARY_COMMAND}&arg=allowance`);
+      request.end(`tool=${HEYGM_COMMAND}&arg=allowance`);
     });
     expect(crew).toContain("code: REFUSED");
 
@@ -612,7 +612,7 @@ describe("infinitary-axi", () => {
     try {
       const off = await run(["allowance"]);
       expect(off.exitCode).toBe(1);
-      expect(off.stdout).toContain(`${INFINITARY_COMMAND} is off in Settings → Integrations`);
+      expect(off.stdout).toContain(`${HEYGM_COMMAND} is off in Settings → Integrations`);
       // Turned on before, its notes are kept, and the refusal says so (the captain's answer on F17).
       expect(off.stdout).toContain("your saved notes stay");
       await core.dispatch("inf:cards:act", ["card-stall-axi-off", "discard", "chrome"], {
@@ -686,13 +686,13 @@ describe("infinitary-axi", () => {
     if (!button) throw new Error("the stall card has no button");
 
     // As given, the shell's key stops the launcher before it reaches the door.
-    const given = await inTheCrewsShell(`${INFINITARY_COMMAND} card act ${cardId} ${button.id}`);
+    const given = await inTheCrewsShell(`${HEYGM_COMMAND} card act ${cardId} ${button.id}`);
     expect(given.exitCode).toBe(1);
     expect(given.stdout).toContain("does not run in a task's shell");
 
     // Cleared, the request reaches the door, which refuses it and presses nothing.
     const cleared = await inTheCrewsShell(
-      `INFINITARY_AXI_KEY= ${INFINITARY_COMMAND} card act ${cardId} ${button.id}`,
+      `HEYGM_AXI_KEY= ${HEYGM_COMMAND} card act ${cardId} ${button.id}`,
     );
     expect(cleared.exitCode).toBe(1);
     expect(cleared.stdout).toBe(`error: ${CREW_REFUSED}\ncode: REFUSED\n`);
@@ -716,7 +716,7 @@ describe("infinitary-axi", () => {
     const live = core.services.supervisor.cards.snapshot().find((one) => one.id === cardId);
     const button = live?.actions[0];
     if (!button) throw new Error("the stall card has no button");
-    const press = `INFINITARY_AXI_KEY= ${INFINITARY_COMMAND} card act ${cardId} ${button.id}`;
+    const press = `HEYGM_AXI_KEY= ${HEYGM_COMMAND} card act ${cardId} ${button.id}`;
 
     const backgrounded = await leftRunning("axi-background", (script) => script, press);
     expect(await backgrounded.go()).toBe(`error: ${CREW_REFUSED}\ncode: REFUSED\n[exit 1]\n`);
@@ -748,7 +748,7 @@ describe("infinitary-axi", () => {
     const live = core.services.supervisor.cards.snapshot().find((one) => one.id === cardId);
     const button = live?.actions[0];
     if (!button) throw new Error("the stall card has no button");
-    const press = `INFINITARY_AXI_KEY= ${INFINITARY_COMMAND} card act ${cardId} ${button.id}`;
+    const press = `HEYGM_AXI_KEY= ${HEYGM_COMMAND} card act ${cardId} ${button.id}`;
 
     const backgrounded = await leftRunning("axi-claude", (script) => script, press, "claude");
     expect(await backgrounded.go()).toBe(`error: ${CREW_REFUSED}\ncode: REFUSED\n[exit 1]\n`);
@@ -764,7 +764,7 @@ describe("infinitary-axi", () => {
     const noted = await run(["note", "--source", "ci", "Deploy finished"], {}, INBOX_COMMAND);
     expect(noted.exitCode).toBe(0);
     const [notice, ...rest] = noted.stdout.split("\n");
-    const words = `${INBOX_COMMAND} is now ${INFINITARY_COMMAND}; the old name still works`;
+    const words = `${INBOX_COMMAND} is now ${HEYGM_COMMAND}; the old name still works`;
     expect(notice).toBe(`notice: ${words}`);
     expect(decode(rest.join("\n").split(/\nhelp\[/)[0] ?? "")).toMatchObject({ recorded: true });
 
@@ -777,7 +777,7 @@ describe("infinitary-axi", () => {
     const inbox = join(userDataDir, "integrations", INBOX_ID);
     const named = await run(
       ["receipts", "--json"],
-      { INFINITARY_DATA: "", INFINITARY_INBOX: inbox },
+      { HEYGM_DATA: "", HEYGM_INBOX: inbox },
       INBOX_COMMAND,
     );
     expect(named.exitCode).toBe(0);
@@ -795,7 +795,7 @@ describe("infinitary-axi", () => {
     try {
       const deleted = await run(["allowance"]);
       expect(deleted.exitCode).toBe(1);
-      expect(deleted.stdout).toContain(`${INFINITARY_COMMAND} is off in Settings → Integrations`);
+      expect(deleted.stdout).toContain(`${HEYGM_COMMAND} is off in Settings → Integrations`);
       expect(deleted.stdout).not.toContain("notes");
     } finally {
       await core.services.integrations.signIn(INBOX_ID);
@@ -804,13 +804,13 @@ describe("infinitary-axi", () => {
   });
 
   it("writes the thin skill that points an agent at it, and checks it", async () => {
-    const skills = scratchDir("infinitary-axi-skills-");
+    const skills = scratchDir("heygm-axi-skills-");
     const missing = await run(["setup", "--check", "--dir", skills]);
     expect(missing.exitCode).toBe(1);
     expect(missing.stdout).toContain("is missing");
 
     expect((await run(["setup", "skill", "--dir", skills])).exitCode).toBe(0);
-    const path = join(skills, INFINITARY_COMMAND, "SKILL.md");
+    const path = join(skills, HEYGM_COMMAND, "SKILL.md");
     expect(readFileSync(path, "utf8")).toBe(SKILL_TEXT);
     expect((await run(["setup", "--check", "--dir", skills])).exitCode).toBe(0);
 

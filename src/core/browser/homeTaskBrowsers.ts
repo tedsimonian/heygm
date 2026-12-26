@@ -170,7 +170,7 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
 
 /**
  * The task channel (docs/axi-commands.md): a crewmate reaches its task's
- * browser through `infinitary-browser-axi` in its shell, each command in a
+ * browser through `heygm-browser-axi` in its shell, each command in a
  * process of its own. With no such process, or no browser, no crewmate has
  * one. A closed task's key answers nothing more, whatever its browser did.
  */

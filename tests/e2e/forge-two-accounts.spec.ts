@@ -35,7 +35,7 @@ import { shownCard } from "./stack";
  * signs in again; signing it out once more moves its projects to octo. The GitHub
  * stand-in answers each token as its own account; a local `git http-backend`
  * stands in for github.com behind the app's git endpoint
- * (`INFINITARY_GIT_UPSTREAM_URL`). Every sign-in is made up. This
+ * (`HEYGM_GIT_UPSTREAM_URL`). Every sign-in is made up. This
  * computer's processor and memory readings are recorded ones with room
  * (`placementCpu.ts`, `placementMemory.ts`).
  */
@@ -80,7 +80,7 @@ test.afterEach(async () => {
 
 /** A bare repository with one commit on main, at `<root>/<fullName>.git`, as the git host serves it. */
 function hostedRepository(root: string, fullName: string): void {
-  const seed = join(scratchDir("infinitary-two-accounts-seed-"), "seed");
+  const seed = join(scratchDir("heygm-two-accounts-seed-"), "seed");
   const run = (...args: string[]) => execFileSync("git", args, { env: cleanGitEnv() });
   run("init", "-q", "--initial-branch=main", seed);
   run(
@@ -133,7 +133,7 @@ function apiTokensFor(stub: GitHubStub, fullName: string): string[] {
 }
 
 async function repoNamed(page: Page, name: string) {
-  const repo = (await page.evaluate(() => window.infinitary.repos.list())).find(
+  const repo = (await page.evaluate(() => window.heygm.repos.list())).find(
     (row) => row.name === name,
   );
   if (!repo) throw new Error(`No project named ${name}`);
@@ -166,7 +166,7 @@ async function addFromAccount(page: Page, login: string, fullName: string, hidde
 // account or not sent" (docs/forge.md, "Several accounts on one host").
 test("two GitHub accounts: each project's requests carry its own account, and a signed-out account's project waits for it", async () => {
   test.setTimeout(300_000);
-  const root = scratchDir("infinitary-two-accounts-host-");
+  const root = scratchDir("heygm-two-accounts-host-");
   hostedRepository(root, OCTO_PROJECT);
   hostedRepository(root, WORK_PROJECT);
   hostedRepository(root, WORK_ONLY);
@@ -221,11 +221,11 @@ test("two GitHub accounts: each project's requests carry its own account, and a 
     gitTokensFor(host, fullName).filter((token) => token !== undefined);
   const waitingCardId = forgeSignInCardId(accountWaitTarget("github.com", workId));
   const waitingCard = async () =>
-    (await page.evaluate(() => window.infinitary.cards.list())).find(
+    (await page.evaluate(() => window.heygm.cards.list())).find(
       (card) => card.id === waitingCardId,
     );
   const waitingTask = async () =>
-    (await page.evaluate(() => window.infinitary.tasks.board())).tasks
+    (await page.evaluate(() => window.heygm.tasks.board())).tasks
       .filter((task) => task.title.includes(WAITING_TASK))
       .map((task) => ({ project: task.repo?.name, status: task.status }));
   let atlasRequestsBefore = 0;
@@ -304,7 +304,7 @@ test("two GitHub accounts: each project's requests carry its own account, and a 
       { timeout: 30_000 },
     );
     expect(
-      (await page.evaluate(() => window.infinitary.repos.list())).map((repo) => repo.name),
+      (await page.evaluate(() => window.heygm.repos.list())).map((repo) => repo.name),
     ).not.toContain("handbook");
     // Added again with octo-work chosen under Account, it uses octo-work.
     await add.locator("[data-add-project-account] select").selectOption({ label: WORK.login });

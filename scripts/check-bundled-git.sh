@@ -42,7 +42,7 @@ for GIT_ARCH in arm64 x64; do
   [[ "$(file -b "$GIT_TREE/bin/git")" == *Mach-O*"$GIT_SLICE"* ]] \
     || fail "the app's git for $GIT_ARCH is not a $GIT_SLICE Mach-O: $(file -b "$GIT_TREE/bin/git")"
 done
-VERSION="$(env -i INFINITARY_GIT_DIR="$APP_DIR/Contents/Resources/git/darwin-$HOST_GIT_ARCH" "$GIT_SHIM" --version 2>&1)" \
+VERSION="$(env -i HEYGM_GIT_DIR="$APP_DIR/Contents/Resources/git/darwin-$HOST_GIT_ARCH" "$GIT_SHIM" --version 2>&1)" \
   || fail "the app's git did not run: $VERSION"
 [[ "$VERSION" == "git version "* ]] \
   || fail "the app's git answered '$VERSION', not a git version"

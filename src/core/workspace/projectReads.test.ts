@@ -18,7 +18,7 @@ import {
 
 /** A project folder beside a secret outside it, with links that point in and out. */
 function layout() {
-  const top = scratchDir("infinitary-project-reads-");
+  const top = scratchDir("heygm-project-reads-");
   const project = join(top, "meterlab");
   const outside = join(top, "private");
   mkdirSync(join(project, "src"), { recursive: true });

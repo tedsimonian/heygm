@@ -14,7 +14,7 @@ import { TaskService } from "../tasks/taskService";
  */
 const other = sep === "\\" ? posix : win32;
 const oldData =
-  other === win32 ? "C:\\Users\\Ada\\AppData\\Roaming\\Infinitary" : "/home/ada/.config/Infinitary";
+  other === win32 ? "C:\\Users\\Ada\\AppData\\Roaming\\HeyGM" : "/home/ada/.config/HeyGM";
 // A project that lay outside both folders landed in a folder named after its whole old path.
 const landedApi = (home: string) =>
   join(home, "fleet", other === win32 ? "D:\\work\\api" : "/srv/work/api");
@@ -85,7 +85,7 @@ function seedArrivedHome(home: string): void {
 
 describe("the repair of a home moved from another kind of computer", () => {
   it("names this data folder in this computer's form at the next open, and keeps a project's landed folder", () => {
-    const home = scratchDir("infinitary-foreign-home-");
+    const home = scratchDir("heygm-foreign-home-");
     seedArrivedHome(home);
 
     const repaired: Saved = {

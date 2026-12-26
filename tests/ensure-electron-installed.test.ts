@@ -67,7 +67,7 @@ describe("ensure-electron-installed.mjs", () => {
   let projectDir: string;
 
   beforeEach(() => {
-    projectDir = scratchDir("infinitary-electron-install-");
+    projectDir = scratchDir("heygm-electron-install-");
   });
 
   afterEach(() => {
@@ -144,7 +144,7 @@ describe(".github/actions/electron-download", () => {
   let folder: string;
 
   beforeEach(() => {
-    folder = scratchDir("infinitary-electron-download-");
+    folder = scratchDir("heygm-electron-download-");
   });
 
   afterEach(() => {
@@ -158,11 +158,11 @@ describe(".github/actions/electron-download", () => {
    */
   const RUNNERS = {
     "GitHub's Mac": {
-      workspace: "Users/runner/work/infinitary-apps/infinitary-apps",
+      workspace: "Users/runner/work/heygm-apps/heygm-apps",
       temp: "Users/runner/work/_temp",
     },
     "a virtual Mac": {
-      workspace: "Users/admin/actions-runner/_work/infinitary-apps/infinitary-apps",
+      workspace: "Users/admin/actions-runner/_work/heygm-apps/heygm-apps",
       temp: "Users/admin/actions-runner/_work/_temp",
     },
   } as const;
@@ -264,7 +264,7 @@ describe(".github/actions/electron-download", () => {
   // names both Mac zips, keeps them under a key of its own that starts from
   // the install's.
   it("keeps the zips a job names under a key of its own, starting from the install's", () => {
-    const { jobs } = loadYamlFile(".github/workflows/verify.yml") as {
+    const { jobs } = loadYamlFile(".github/upstream-workflows/verify.yml") as {
       jobs: Record<string, { steps?: Step[] }>;
     };
     const download = jobs.lane?.steps?.find((step) =>
@@ -331,14 +331,14 @@ describe(".github/actions/electron-download", () => {
     expect(workflowValue(git.if ?? "", { ...contexts, runner: { os: "Linux" } })).toBe(false);
     expect(workflowString(git.with?.key ?? "", contexts)).toBe(`bundled-git-macOS-${dugite}`);
     const pattern = join(workspace, workflowString(git.with?.path ?? "", contexts));
-    const folder = env.INFINITARY_BUNDLED_GIT_CACHE as string;
+    const folder = env.HEYGM_BUNDLED_GIT_CACHE as string;
     expect(folder).toBeTypeOf("string");
     expect(dirname(pattern)).toBe(folder);
 
     // A stand-in archive for each chip, served by a stand-in release server.
     const archives = new Map<Arch, ManifestEntry & { body: Buffer }>();
     for (const arch of ARCHES) {
-      const tree = join(scratchDir("infinitary-git-tree-"), "tree");
+      const tree = join(scratchDir("heygm-git-tree-"), "tree");
       mkdirSync(join(tree, "bin"), { recursive: true });
       mkdirSync(join(tree, "libexec", "git-core"), { recursive: true });
       writeFileSync(join(tree, "bin", "git"), randomBytes(1024));
@@ -365,12 +365,12 @@ describe(".github/actions/electron-download", () => {
       return { ...archive, url: `http://127.0.0.1:${port}/${archive.name}` };
     };
     // A scratch home too, so a script that ignored the folder would miss it here, never write home.
-    const before = { cache: process.env.INFINITARY_BUNDLED_GIT_CACHE, home: process.env.HOME };
-    process.env.INFINITARY_BUNDLED_GIT_CACHE = folder;
-    process.env.HOME = scratchDir("infinitary-git-home-");
+    const before = { cache: process.env.HEYGM_BUNDLED_GIT_CACHE, home: process.env.HOME };
+    process.env.HEYGM_BUNDLED_GIT_CACHE = folder;
+    process.env.HOME = scratchDir("heygm-git-home-");
     try {
       // The first runner fetches both, into the folder the step names.
-      await ensureBundledGit({ vendorDir: join(scratchDir("infinitary-copy-"), "git"), entryFor });
+      await ensureBundledGit({ vendorDir: join(scratchDir("heygm-copy-"), "git"), entryFor });
       expect(asked.sort()).toEqual(ARCHES.map((arch) => `/${entryFor(arch).name}`).sort());
       const kept = globSync(pattern).sort();
       expect(kept.map((file) => basename(file))).toEqual(
@@ -378,21 +378,21 @@ describe(".github/actions/electron-download", () => {
       );
 
       // The next fresh runner starts with only what the cache restored.
-      const saved = scratchDir("infinitary-saved-");
+      const saved = scratchDir("heygm-saved-");
       for (const file of kept) copyFileSync(file, join(saved, basename(file)));
       rmSync(folder, { recursive: true, force: true });
       mkdirSync(folder, { recursive: true });
       for (const file of kept) copyFileSync(join(saved, basename(file)), file);
       asked.length = 0;
-      const vendorDir = join(scratchDir("infinitary-copy-"), "git");
+      const vendorDir = join(scratchDir("heygm-copy-"), "git");
       await ensureBundledGit({ vendorDir, entryFor });
       expect(asked).toEqual([]);
       for (const arch of ARCHES) {
         expect(existsSync(join(vendorDir, `darwin-${arch}`, "bin", "git"))).toBe(true);
       }
     } finally {
-      if (before.cache === undefined) delete process.env.INFINITARY_BUNDLED_GIT_CACHE;
-      else process.env.INFINITARY_BUNDLED_GIT_CACHE = before.cache;
+      if (before.cache === undefined) delete process.env.HEYGM_BUNDLED_GIT_CACHE;
+      else process.env.HEYGM_BUNDLED_GIT_CACHE = before.cache;
       process.env.HOME = before.home;
       await new Promise<void>((resolve) => server.close(() => resolve()));
     }
@@ -415,9 +415,9 @@ describe("every package step in the release path", { timeout: 20_000 }, () => {
   type Step = { id?: string; name?: string; run?: string; uses?: string };
   const steps = (
     [
-      [".github/workflows/verify.yml", "lane"],
-      [".github/workflows/release.yml", "release"],
-      [".github/workflows/linux-packages.yml", "build"],
+      [".github/upstream-workflows/verify.yml", "lane"],
+      [".github/upstream-workflows/release.yml", "release"],
+      [".github/upstream-workflows/linux-packages.yml", "build"],
     ] as const
   ).flatMap(([workflow, job]) => {
     const { jobs } = loadYamlFile(workflow) as { jobs: Record<string, { steps?: Step[] }> };
@@ -444,7 +444,7 @@ describe("every package step in the release path", { timeout: 20_000 }, () => {
   let served: Record<string, string>;
 
   beforeEach(async () => {
-    folder = scratchDir("infinitary-electron-zips-");
+    folder = scratchDir("heygm-electron-zips-");
     asked = [];
     // A zip's bytes stand in for Electron's; the checksums name them as
     // Electron's own package names its zips'.
@@ -496,7 +496,7 @@ describe("every package step in the release path", { timeout: 20_000 }, () => {
       copyFileSync(join(repoRoot, file), join(project, file));
     writeFileSync(
       join(project, "package.json"),
-      JSON.stringify({ name: "infinitary", version: "0.0.0", description: "", author: "" }),
+      JSON.stringify({ name: "heygm", version: "0.0.0", description: "", author: "" }),
     );
     const electronDir = join(project, "node_modules", "electron");
     mkdirSync(electronDir, { recursive: true });
@@ -566,9 +566,9 @@ describe("every package step in the release path", { timeout: 20_000 }, () => {
 
   it("finds the Mac check's package step and the release's Mac and Linux ones", () => {
     expect(steps.map(({ label }) => label)).toEqual([
-      ".github/workflows/verify.yml lane: Package the universal app",
-      ".github/workflows/release.yml release: Package and sign the universal app",
-      ".github/workflows/linux-packages.yml build: Build the Ubuntu package, the Fedora package and the AppImage",
+      ".github/upstream-workflows/verify.yml lane: Package the universal app",
+      ".github/upstream-workflows/release.yml release: Package and sign the universal app",
+      ".github/upstream-workflows/linux-packages.yml build: Build the Ubuntu package, the Fedora package and the AppImage",
     ]);
   });
 

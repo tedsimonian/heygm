@@ -41,7 +41,7 @@ import { pressKey } from "./windowKeys";
  */
 test("a merge card offers the change's file and the files made from it, each marked with its version", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = scratchDir("infinitary-merge-card-files-");
+  const userDataDir = scratchDir("heygm-merge-card-files-");
   const dir = join(userDataDir, "meterlab");
   // The seed's git reads none of this computer's settings: no system, global or inherited -c ones.
   const git = (...args: string[]) =>
@@ -102,7 +102,7 @@ test("a merge card offers the change's file and the files made from it, each mar
       await expect(words).toContainText(cardFileOriginWords(origin));
     }
     const evidence =
-      test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+      test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
     if (evidence) {
       await stageAtRest(page);
       await regionShot(card, join(evidence, "merge-card-files.png"));

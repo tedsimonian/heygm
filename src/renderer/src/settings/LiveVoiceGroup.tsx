@@ -56,7 +56,7 @@ type Dialog = { kind: "approve"; model: LiveVoiceModel } | { kind: "key" } | { k
 
 /** Read at each use: a window drawn without the app's bridge, as a test draws it, reads nothing. */
 function modelsApi() {
-  return window.infinitary.models;
+  return window.heygm.models;
 }
 
 const keyOf = (pick: LiveVoicePick) => `${pick.source}/${pick.model}`;

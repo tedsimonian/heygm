@@ -61,13 +61,13 @@ afterEach(async () => {
 
 /** Opt-in, credential-free evidence of what each request carried. */
 function evidence(journey: string, observed: unknown): void {
-  if (process.env.INFINITARY_CLAUDE_CREW_EVIDENCE === "1") {
+  if (process.env.HEYGM_CLAUDE_CREW_EVIDENCE === "1") {
     console.info("claude-crew-contract-evidence", JSON.stringify({ journey, observed }));
   }
 }
 
 function crewmate() {
-  const home = scratchDir("infinitary-claude-contract-home-");
+  const home = scratchDir("heygm-claude-contract-home-");
   const installed = resolveClaudeExecutable();
   const client = installed ?? sdkBundledClaudeClient();
   const stub = writeMockClaudeClient(home, {
@@ -76,10 +76,10 @@ function crewmate() {
   const cwd = join(home, "worktrees", "repo");
   mkdirSync(cwd, { recursive: true });
   execFileSync("git", ["init", "-q", cwd]);
-  const paths = appPathsFor(scratchDir("infinitary-claude-contract-app-"));
+  const paths = appPathsFor(scratchDir("heygm-claude-contract-app-"));
   const store = new SessionRecordStore(crewmateSessionsDir(paths, "task-1"));
   stores.push(store);
-  const env = { PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub };
+  const env = { PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: stub };
   const factory = createClaudeSessionFactory({
     configDir: join(home, ".claude"),
     env: () => env,
@@ -198,8 +198,8 @@ it("starts a new conversation when an upgrade reworded a tool it had, or its tas
   expect(lost.renewal).toEqual({ from: started.id, changed: ["prompt"], parts: { tools: true } });
   expect(lost.id).not.toBe(started.id);
   expect(lost.messages).not.toContain("cobalt");
-  expect(lost.tools).not.toContain("mcp__infinitary__open_change");
-  expect(lost.tools).toContain("mcp__infinitary__report");
+  expect(lost.tools).not.toContain("mcp__heygm__open_change");
+  expect(lost.tools).toContain("mcp__heygm__report");
   // The next build reworded the report tool: a reopened conversation would
   // describe it the old way, so the crewmate moves to a new one.
   const after = await c.turn(upgraded(build, { report: REWORDED }), "Carry on.", started.id);

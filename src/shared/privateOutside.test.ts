@@ -76,7 +76,7 @@ describe("every counted detail leaves as its stand-in", () => {
     [KEY, () => `AKIA${run("ABCDEFGHIJKLMNOPQRSTUVWXYZ234567", 16, 16)}`],
   ];
   const FILLER = [
-    "Decision in infinitary",
+    "Decision in heygm",
     "Ready to merge",
     "Kun’s Mac mini",
     "Sam’s iPhone asks to use this computer",

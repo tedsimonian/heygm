@@ -444,7 +444,7 @@ export class SecretsSettings {
             : null;
       } else if (this.lockedStart && opened.protected.availability === "available") {
         this.lockedStart = null;
-        // An unlock outside Infinitary sends no Settings change of its own.
+        // An unlock outside HeyGM sends no Settings change of its own.
         this.options.changed();
       }
       const open = (task: string) => this.options.taskOpen?.(task) !== false;
@@ -483,7 +483,7 @@ export class SecretsSettings {
   }
 
   /**
-   * Opens Secrets once as Infinitary starts, as Settings does, which shows no
+   * Opens Secrets once as HeyGM starts, as Settings does, which shows no
    * dialog: a use a restart ended is told to its requester now. A store that
    * reads locked or unavailable is opened again by its next read (`ready`),
    * which tells the ended uses then.
@@ -493,7 +493,7 @@ export class SecretsSettings {
   }
 
   /**
-   * Takes down the use cards and code cards an earlier run of Infinitary
+   * Takes down the use cards and code cards an earlier run of HeyGM
    * left on the stack (docs/secrets.md, "Saved decisions" and "Signed
    * removals"): their answers were passes only that run held, so a press
    * would close the card as chosen while nothing ran or saved. A waiting

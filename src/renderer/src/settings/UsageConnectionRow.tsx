@@ -75,7 +75,7 @@ export function UsageConnectionRow() {
   const [armed, setArmed] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const refresh = useCallback(() => {
-    void window.infinitary.settings
+    void window.heygm.settings
       .getUsageConnection()
       .then(setView)
       // A home without the connection's channels answers nothing: the row stays hidden.
@@ -143,7 +143,7 @@ export function UsageConnectionRow() {
                 size="sm"
                 data-usage-connection-confirm=""
                 onClick={() =>
-                  void window.infinitary.settings
+                  void window.heygm.settings
                     .removeUsageConnection()
                     .then((next) => {
                       setView(next);
@@ -238,7 +238,7 @@ function UsageConnectionForm({
   const save = () => {
     setSaving(true);
     setProblem(null);
-    void window.infinitary.settings
+    void window.heygm.settings
       .saveUsageConnection({
         endpoint: endpoint.trim(),
         format,

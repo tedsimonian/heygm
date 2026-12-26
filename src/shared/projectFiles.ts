@@ -8,7 +8,7 @@ import { commitSchema } from "./workIdentity";
 import { workingBranchSchema } from "./workingBranch";
 
 /**
- * A project repository's own files (docs/project-files.md): a `.infinitary`
+ * A project repository's own files (docs/project-files.md): a `.heygm`
  * folder at the repository's root, read as committed on its default branch.
  * `settings.json` holds the repository's settings, and each automation rule
  * is a pair, `rules/<key>.json` for its name and times and `rules/<key>.md`
@@ -19,7 +19,7 @@ import { workingBranchSchema } from "./workingBranch";
  * name, and a refused rule file holds back only its own rule.
  */
 
-export const PROJECT_FOLDER = ".infinitary";
+export const PROJECT_FOLDER = ".heygm";
 export const PROJECT_SETTINGS_PATH = `${PROJECT_FOLDER}/settings.json`;
 export const PROJECT_RULES_FOLDER = `${PROJECT_FOLDER}/rules`;
 /**
@@ -47,7 +47,7 @@ export const PROJECT_RUNBOOK_REFUSED_KEYS = [
 
 /** Which runbook folder a path is inside, or undefined for any other path. */
 export function runbookFolderOf(path: string): string | undefined {
-  const match = /^\.infinitary\/runbooks\/([^/]+)(?:\/|$)/.exec(path);
+  const match = /^\.heygm\/runbooks\/([^/]+)(?:\/|$)/.exec(path);
   return match?.[1];
 }
 
@@ -61,7 +61,7 @@ export const PROJECT_PANELS_FOLDER = `${PROJECT_FOLDER}/panels`;
 
 /** Which panel folder a path is inside, or undefined for any other path. */
 export function panelFolderOf(path: string): string | undefined {
-  const match = /^\.infinitary\/panels\/([^/]+)(?:\/|$)/.exec(path);
+  const match = /^\.heygm\/panels\/([^/]+)(?:\/|$)/.exec(path);
   return match?.[1];
 }
 
@@ -348,7 +348,7 @@ export function ruleKeyOf(path: string): string | undefined {
 }
 
 function ruleFileNameOf(path: string): string | undefined {
-  return /^\.infinitary\/rules\/([^/]+)\.(json|md)$/.exec(path)?.[1];
+  return /^\.heygm\/rules\/([^/]+)\.(json|md)$/.exec(path)?.[1];
 }
 
 /**

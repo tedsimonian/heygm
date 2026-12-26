@@ -132,7 +132,7 @@ describe("a change in line names the task out of the line it waits behind", () =
     const record: BatchRecord = {
       ...outOfLine(),
       open: {
-        branch: "infinitary-batch/5e1c09aa",
+        branch: "heygm-batch/5e1c09aa",
         head: "d".repeat(40),
         base: "e".repeat(40),
         members: [member],
@@ -228,7 +228,7 @@ describe("a change in line names the task out of the line it waits behind", () =
     const carrying: BatchRecord = {
       ...outOfLine(),
       open: {
-        branch: "infinitary-batch/1876",
+        branch: "heygm-batch/1876",
         head: "d".repeat(40),
         base: "e".repeat(40),
         number: 1876,
@@ -286,7 +286,7 @@ describe("a change in line names the task out of the line it waits behind", () =
               ...(place === "open"
                 ? {
                     open: {
-                      branch: "infinitary-batch/1922",
+                      branch: "heygm-batch/1922",
                       head: "d".repeat(40),
                       base: "e".repeat(40),
                       members: [{ ...BASE, commit: "c".repeat(40) }],

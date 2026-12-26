@@ -43,7 +43,7 @@ export function notingCallStatus(reached: McpFetch): McpFetch {
 
 export function newMcpClient(version: string): Client {
   return new Client(
-    { name: "infinitary", version },
+    { name: "heygm", version },
     {
       versionNegotiation: { mode: "auto" },
       // The library's own validator keeps the first schema it built for an

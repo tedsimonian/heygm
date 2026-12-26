@@ -15,7 +15,7 @@ How it looks and reads is the design skill's `components/usage/UsageTab.prompt.m
 | Its cost per task | `UsageStore.taskCosts`, served as `services.usage.taskCosts` on `inf:usage:task-costs`, read as `usage.taskCosts` |
 | Its Wrapped numbers | `usageWrapped` (`src/core/storage/usageWrapped.ts`), served as `services.usage.wrapped` on `inf:usage:wrapped`, read as `usage.wrapped`; shapes in `src/shared/usageWrapped.ts` |
 | Its shapes and pure math | `src/shared/usage.ts` |
-| What leaves the computer, and in which format | Infinitary's own usage report (`docs/usage-report.md`) |
+| What leaves the computer, and in which format | HeyGM's own usage report (`docs/usage-report.md`) |
 | The tab, its words and numbers | `src/renderer/src/settings/UsageTab.tsx`, `UsageCostPerTask.tsx`, `usageWords.ts`, `usage.css` |
 | The remembered unit | `appearance.usageUnit` (`src/shared/preferences.ts`), written through `setAppearance` |
 | The two commands | `settings.usage` and `usage.unit` (`src/shared/keyboardCommands.ts`, `docs/keyboard.md`) |
@@ -141,8 +141,8 @@ If live reporting is unavailable, the existing terminal report still records spe
 ## A company's Claude Code setup
 
 A company that reads Claude Code's own usage reports (OpenTelemetry) usually has each developer keep the setup in their own Claude settings file's `env` block or in their shell, as Claude Code's guide says.
-Infinitary reads that setup and passes Claude's own records on to the company's collector, so work done here counts there (`src/core/claude/claudeReporting.ts`).
-Every other provider's work reaches the same collector, and a managed setup's, in Claude Code's names through Infinitary's own usage report (`docs/usage-report.md`).
+HeyGM reads that setup and passes Claude's own records on to the company's collector, so work done here counts there (`src/core/claude/claudeReporting.ts`).
+Every other provider's work reaches the same collector, and a managed setup's, in Claude Code's names through HeyGM's own usage report (`docs/usage-report.md`).
 
 - **Where it is read.**
   The keys are `CLAUDE_CODE_ENABLE_TELEMETRY` and every `OTEL_*` key, from the app's launch environment, then the login shell, then the person's own settings file, a later place winning, as Claude Code lays its settings file over the environment it started in (`readClaudeCompanyReporting`).
@@ -162,7 +162,7 @@ Every other provider's work reaches the same collector, and a managed setup's, i
   The usage report's posts to the same collector go the same way (`docs/usage-report.md`, "Sending"), so every other provider's work reaches it too.
   A gRPC address with no scheme (`collector.example.com:4317`) is secure unless the setup's `OTEL_EXPORTER_OTLP_INSECURE` is `true`, as in Claude's gRPC exporter.
 - **A managed setup.**
-  An administrator's managed setup reaches Claude's client directly and cannot be overridden; there the receiver stays off as before and Infinitary passes nothing on, so nothing is counted twice.
+  An administrator's managed setup reaches Claude's client directly and cannot be overridden; there the receiver stays off as before and HeyGM passes nothing on, so nothing is counted twice.
 - **What a person sees.**
   Usage shows a line naming where usage is reported (`usage.reporting`, `companyDestination`'s `reporting`): the host the usage report sends every model's work to, over whichever protocol the setup names, an administrator's managed setup included; each computer that runs work follows its own setup for Claude work, which the line says.
   The read keeps `claudeOnly`, the mark an older build set for a setup over gRPC, so a window still words that build's line; this build never sets it.
@@ -498,11 +498,11 @@ Other tasks retain their saved kinds and labels, including past lookups; no kind
 Amazon Bedrock records usage per model and account using the built-in agent's listed prices.
 Its row in Intelligence says it is billed by use on the AWS account (`BEDROCK_BILLED`), and its month follows as every pay-per-use row's does ("A pay-per-use account's month").
 Requests refused before inference write no record, so they do not change the estimate.
-The estimate covers only work Infinitary records, not other AWS users, credits or charges; the AWS bill is final.
+The estimate covers only work HeyGM records, not other AWS users, credits or charges; the AWS bill is final.
 
 ## A pay-per-use account's month
 
-An account Infinitary reads no allowance for and that bills by use says on its row in Intelligence what it spent this calendar month (INF-9941's plan, part 1): OpenRouter, Amazon Bedrock and each custom connection without an allowance reader (`rowSaysMonth` and `spendParts`, `src/renderer/src/accounts/accountSpendWords.ts`, drawn by `SpendLine`).
+An account HeyGM reads no allowance for and that bills by use says on its row in Intelligence what it spent this calendar month (INF-9941's plan, part 1): OpenRouter, Amazon Bedrock and each custom connection without an allowance reader (`rowSaysMonth` and `spendParts`, `src/renderer/src/accounts/accountSpendWords.ts`, drawn by `SpendLine`).
 The phone's Intelligence page adds the same words to a signed-in row's state line (`phonePages.ts`); it draws no custom connection's month.
 `UsageStore.monthlySpend` reads every account's records from the first of the local month to now: the sum of the records `PRICED_RECORD` counts as priced, as Usage and the cost limit read them, null when none is priced, and how many records had no price and how many reported no token counts at all.
 Its store keeps the last read and adds to it only the records written since and the records it held, dated after that read, that have come due since, so an allowance refresh reads the new records, never the whole month again, since a whole month's read holds the main thread for as long as the month's records take to read from disk.

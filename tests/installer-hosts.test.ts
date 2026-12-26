@@ -22,7 +22,7 @@ const answering =
   };
 
 it("keeps a check waiting until the resolver answers every rerouted name with the hosts entry alone", async () => {
-  const name = "downloads.getinfinitary.com";
+  const name = "downloads.heygm.invalid";
   const routed = answeredHere([name]);
   expect(await resolverAnswers([name], answering({ [name]: realSite }))).not.toEqual(routed);
   expect(await resolverAnswers([name], answering({ [name]: [...entry, ...realSite] }))).not.toEqual(
@@ -45,7 +45,7 @@ it("keeps a check waiting until the resolver answers every rerouted name with th
 });
 
 it("names what the resolver answered while a rerouted name has not reached this Mac", async () => {
-  const name = "downloads.getinfinitary.com";
+  const name = "downloads.heygm.invalid";
   expect(await resolverAnswers([name], answering({ [name]: realSite }))).toEqual({
     [name]: realSite.map(({ address }) => address).sort(),
   });

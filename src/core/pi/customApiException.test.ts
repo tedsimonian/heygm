@@ -13,7 +13,7 @@ import { CustomApiError } from "./customApiPolicy";
 beforeEach(() => {
   const home = scratchDir("custom-api-exception-home-");
   vi.stubEnv("HOME", home);
-  vi.stubEnv("INFINITARY_LOCAL_CODESIGN_DIR", join(home, "signing"));
+  vi.stubEnv("HEYGM_LOCAL_CODESIGN_DIR", join(home, "signing"));
 });
 afterEach(() => vi.unstubAllEnvs());
 

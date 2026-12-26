@@ -19,14 +19,14 @@ export async function chooseSecretRecoveryPaths(
     const archive = await dialog.showSaveDialog(window, {
       title: m.secretsArchiveSaveTitle(),
       message: m.secretsArchiveSaveMessage(),
-      defaultPath: "Secrets.infinitary-recovery",
+      defaultPath: "Secrets.heygm-recovery",
       properties: ["createDirectory", "dontAddToRecent"],
     });
     if (archive.canceled || !archive.filePath) return "cancelled";
     const key = await dialog.showSaveDialog(window, {
       title: m.secretsKeySaveTitle(),
       message: m.secretsKeySaveMessage(),
-      defaultPath: "Secrets.infinitary-recovery-key",
+      defaultPath: "Secrets.heygm-recovery-key",
       properties: ["createDirectory", "dontAddToRecent"],
     });
     if (key.canceled || !key.filePath) return "cancelled";

@@ -20,7 +20,7 @@ import { type RunEnvironment, RunEnvironmentSchema } from "./runEnvironment";
 import { commandWords } from "./workCommand";
 
 /**
- * Infinitary started by a command (docs/run.md): `<app> run` starts the whole
+ * HeyGM started by a command (docs/run.md): `<app> run` starts the whole
  * app - its record, first mate, crew and scheduler - with no window, for
  * whatever started the command to keep running: a boot entry, a login, a
  * terminal. The app owns only what no starter can do: running with no window,
@@ -84,45 +84,42 @@ export function askLoginShellEarly(
 }
 
 export const RUN_WORDS = {
-  started: "Infinitary is running here with no window, started by a command.",
-  stopped: "Infinitary stopped.",
+  started: "HeyGM is running here with no window, started by a command.",
+  stopped: "HeyGM stopped.",
   movedAway: "Your first mate moved to another computer, so this run ends for good.",
   /** A reset this run took (docs/reset.md): nothing starts this run again, and the next start wipes the folder. */
   reset: () => m.resetRunEnded(),
   /** Why a run on Windows stopped: a stop asked through its data folder, where no signal can ask one. */
-  stopAsked: "Infinitary stopped when asked.",
+  stopAsked: "HeyGM stopped when asked.",
   usage: [
-    "Usage: infinitary run [--settings <file>]",
-    "Starts Infinitary here with no window, until it is stopped.",
+    "Usage: heygm run [--settings <file>]",
+    "Starts HeyGM here with no window, until it is stopped.",
     "With --settings, programs are found in the folders the file lists, and no login shell is asked:",
     '  { "path": ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"] }',
   ],
-  alreadyOpen: ["Infinitary is already open here, as this user.", "Quit it, then run this again."],
+  alreadyOpen: ["HeyGM is already open here, as this user.", "Quit it, then run this again."],
   handOver: [
-    `Infinitary has work from ${APP_IDENTITIES.fm.app.release} to bring over first.`,
-    "Open Infinitary with its window once to bring it over, then run this again.",
+    `HeyGM has work from ${APP_IDENTITIES.fm.app.release} to bring over first.`,
+    "Open HeyGM with its window once to bring it over, then run this again.",
   ],
   controls: [
-    `Infinitary here controls your first mate on another ${COMPUTER.one}, so there is nothing for a command to run here.`,
-    "Leave it from Infinitary's window here first, then run this again.",
+    `HeyGM here controls your first mate on another ${COMPUTER.one}, so there is nothing for a command to run here.`,
+    "Leave it from HeyGM's window here first, then run this again.",
   ],
   needsDisplay: [
-    `Infinitary needs Xvfb to run on a ${COMPUTER.one} with no screen.`,
+    `HeyGM needs Xvfb to run on a ${COMPUTER.one} with no screen.`,
     "Install Xvfb with your system's software, then run this again.",
   ],
   restart: [
     "Your first mate starts again here, so this run ends.",
     "Start it again if nothing starts it for you.",
   ],
-  updated: [
-    "Infinitary here was updated, so this run ends.",
-    "Start it again to run the new version.",
-  ],
+  updated: ["HeyGM here was updated, so this run ends.", "Start it again to run the new version."],
   settings: (file: string, reason: string) => [
-    `Infinitary could not use the settings file ${file}: ${reason}.`,
+    `HeyGM could not use the settings file ${file}: ${reason}.`,
     "Fix the file, then run this again.",
   ],
-  couldNotStart: (reason: string) => [`Infinitary could not start: ${reason}`],
+  couldNotStart: (reason: string) => [`HeyGM could not start: ${reason}`],
   /** A refusal the window would show as a page of its own, as two lines. */
   refusal: (refusal: Pick<DataRefusal, "title" | "message">) => [
     `${refusal.title}.`,
@@ -170,7 +167,7 @@ export const RUN_SETTINGS_EXIT = 78;
  */
 export const RUN_REFUSED_EXIT = 65;
 
-/** The file in the data folder that says a command runs Infinitary on it, and which process. */
+/** The file in the data folder that says a command runs HeyGM on it, and which process. */
 export const RUN_MARKER = RUN_RECORD_FILE;
 
 export const RUN_LAST_STOP = "run-last-stop.json";
@@ -306,7 +303,7 @@ function writeRunRecord(path: string, value: RunMarker | RunStop): void {
 }
 
 /**
- * Whether a command runs Infinitary on this data folder now: its note names
+ * Whether a command runs HeyGM on this data folder now: its note names
  * a process that is still alive and, where Chromium keeps its single-instance
  * lock as a link naming its holder (`SingletonLock`, `<host>-<pid>` on a Mac
  * and on Linux), holds that lock. The window asks before it asks for the lock
@@ -527,7 +524,7 @@ export function clearWindowAnswers(
  */
 export function commandPipe(dataDir: string): string {
   const key = createHash("sha256").update(resolve(dataDir).toLowerCase()).digest("hex");
-  return `\\\\.\\pipe\\infinitary-run-${key.slice(0, 32)}`;
+  return `\\\\.\\pipe\\heygm-run-${key.slice(0, 32)}`;
 }
 
 /**

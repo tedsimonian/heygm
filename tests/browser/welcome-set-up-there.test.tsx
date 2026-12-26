@@ -16,7 +16,7 @@ import { openSize, openWindow } from "./window";
  * person does. The first mate here answers each step of the setup in turn;
  * the steps follow its progress, a stop offers Ask again, Set it up with
  * commands and Back, and Join by its address offers to set it up from here
- * when Infinitary is not open there.
+ * when HeyGM is not open there.
  */
 
 const LINE = "ED25519 SHA256:Zm9yIGEgdGVzdCBvbmx5LCBub3QgYSByZWFsIGtleQ";
@@ -93,7 +93,7 @@ test("Another computer sets the first mate up there over SSH, step by step, from
       doing: "add",
       stage: "setting-up",
       name: "studio",
-      text: "Sending Infinitary to studio: 42 MB sent.",
+      text: "Sending HeyGM to studio: 42 MB sent.",
       tone: "info",
       copy: { state: "sending", sent: 42_000_000 },
     },

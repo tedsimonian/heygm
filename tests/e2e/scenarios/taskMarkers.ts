@@ -69,7 +69,7 @@ export function taskMarkers(heard: string[][]): Scenario {
 /**
  * The same, on the commands surface a release build serves a Pi crewmate
  * (docs/axi-commands.md, "The switch"): the crewmate of the task with this
- * title files through `infinitary-task-axi followup --markers` in its shell,
+ * title files through `heygm-task-axi followup --markers` in its shell,
  * then lists by `--marker`, whose page is one row, and by `--marker-prefix`,
  * and reads the follow-up by `--key`.
  */
@@ -88,7 +88,7 @@ export function taskMarkerCommands(heard: string[][]): Scenario {
               name: "bash",
               args: {
                 command:
-                  "infinitary-task-axi followup --title 'Grease the hatch hinges' --goal 'Every hinge turns freely.' --why 'Issue 2090 reports a stiff hinge.' --markers item:2090 --markers item:2091",
+                  "heygm-task-axi followup --title 'Grease the hatch hinges' --goal 'Every hinge turns freely.' --why 'Issue 2090 reports a stiff hinge.' --markers item:2090 --markers item:2091",
               },
             },
           ],
@@ -100,9 +100,9 @@ export function taskMarkerCommands(heard: string[][]): Scenario {
       // One read a step: each command is a process of its own that answers within the shell's
       // 3 seconds, and three started at once on a slow Mac all ran out of them.
       const command = [
-        "infinitary-task-axi tasks --marker item:2090",
-        "infinitary-task-axi tasks --marker-prefix item:209",
-        `infinitary-task-axi tasks --key ${key}`,
+        "heygm-task-axi tasks --marker item:2090",
+        "heygm-task-axi tasks --marker-prefix item:209",
+        `heygm-task-axi tasks --key ${key}`,
       ][shells - 1];
       if (command) return { calls: [{ name: "bash", args: { command } }] };
       if (shells === 4 && heard.length === 1) heard.push(results.slice(-3));

@@ -41,7 +41,7 @@ afterEach(async () => {
 });
 
 async function tracker() {
-  const root = scratchDir("infinitary-group-rules-");
+  const root = scratchDir("heygm-group-rules-");
   const changes = join(root, "changes.json");
   writeFileSync(changes, "{}");
   const db = openInMemoryDatabase();

@@ -32,7 +32,7 @@ The first mate's retired `emote` tool is neither: a recorded call to it plays as
 The dispatch extractor keeps its own class sets for the same tools (`docs/dispatch-extractor.md`, "Tests").
 The replayed first mate session reports each input it plays as read, as a live session does, since the host takes the captain's authority only from messages the turn read; a recorded call refused for leaving its source to a turn that holds the captain's message beside another source plays once more naming the message the refusal lists, as the live model does (`docs/task-capture.md`, "Mechanics").
 A crewmate turn plays back its recorded session through the crewmate's card, report, progress, and follow-up hooks; a Claude crewmate's copy under `crewmates/<task>/sessions/` is read through the same one reader, so it plays as a Pi crewmate holding the same turns (the session contract's step 6).
-A recorded bridged task-command shell call (`infinitary-task-axi`, `infinitary-card-axi`, etc.) is parsed through the bridge's own flag and parameter parser (`scripts/replay/commandCalls.ts`) and plays through those same hooks and withdrawal checks, so a recording with command calls replays identically to one with direct tool calls (`tests/replay-command-calls.test.ts`).
+A recorded bridged task-command shell call (`heygm-task-axi`, `heygm-card-axi`, etc.) is parsed through the bridge's own flag and parameter parser (`scripts/replay/commandCalls.ts`) and plays through those same hooks and withdrawal checks, so a recording with command calls replays identically to one with direct tool calls (`tests/replay-command-calls.test.ts`).
 Each input the host serves a crewmate plays the recorded turn that answered it ("Crewmate turns" below).
 A recorded `emit_card` call is from before cards/tasks/agents P1, so its actions carry reserved ids and no effects: the engine translates them with the same `migrateLegacyActions` that migration 29 ran over the captain's open cards (`merge-pr`/`land` become `settle merge`, `discard` a danger `settle discard`, `keep`/`later` drop), so a recorded card does under the current host what its button said.
 A recorded crewmate `emit_card` plays its `parts` through the same parse and check a live plan card meets, so a declaration today's host refuses keeps nothing, as a refused card shows nothing.
@@ -259,7 +259,7 @@ pnpm replay:gate
 replays every session under `tests/fixtures/replay/`, writes `replay-report.json`, and compares against `tests/fixtures/replay/baseline.json`.
 It then plays every session again with `--commands`, the first mate served commands in place of its tools ("The first mate's commands" in `docs/axi-commands.md`): each recorded call is written as its command's line and run through the command tool, and the same baseline judges it.
 A metric that moved in its bad direction, or became unmeasurable, exits 1 and names itself.
-It runs as a step of the `mac` lane in `.github/workflows/verify.yml` - inside every alpha, and on demand (crewmates use `github_write` for the ref their task needs; `docs/forge.md`, "Verification workflow requests"), never per PR since captain decision B (2026-09-15) - so a PR that touches any of these runs it locally before pushing:
+It runs as a step of the `mac` lane in `.github/upstream-workflows/verify.yml` - inside every alpha, and on demand (crewmates use `github_write` for the ref their task needs; `docs/forge.md`, "Verification workflow requests"), never per PR since captain decision B (2026-09-15) - so a PR that touches any of these runs it locally before pushing:
 
 - `piResources.ts`,
   `cardLint.ts`,
@@ -339,7 +339,7 @@ It runs as a step of the `mac` lane in `.github/workflows/verify.yml` - inside e
 - `src/renderer/src/cards/`
 - the harness, its fixtures, or the workflow
 
-On a computer in CI mode (`infinitary.checks = ci`, `docs/testing.md` "Where the heavy checks run") `pnpm replay:gate` refuses outside CI.
+On a computer in CI mode (`heygm.checks = ci`, `docs/testing.md` "Where the heavy checks run") `pnpm replay:gate` refuses outside CI.
 Its route there is `replay.yml` on request, which runs the gate alone on Linux (`LINUX_RUNNER`, hosted when unset) and keeps `replay-report.json` as the `replay-report` artifact: `POST /repos/{owner}/{repo}/actions/workflows/replay.yml/dispatches` with `{"ref":"<branch>"}`.
 
 **The baseline changes only in a PR that explains it.**
@@ -380,7 +380,7 @@ The window rule (`scripts/replay/window.ts`) is the trim that reproduced the rea
 Keep copies of private sessions and their reports outside the checkout; scrubbing alone does not make them public-safe.
 Committed fixtures use independently authored or hermetic inputs.
 `--db` takes `firstmate.db` or a scrubbed `tables.json`.
-It reads transcripts, so it sits behind Observe's development gate exactly like `pnpm export:corpus`: an unpackaged build, or an explicit `INFINITARY_DEV_OBSERVE=1` (`isDevObserveEnabled` over `detectPackaged`).
+It reads transcripts, so it sits behind Observe's development gate exactly like `pnpm export:corpus`: an unpackaged build, or an explicit `HEYGM_DEV_OBSERVE=1` (`isDevObserveEnabled` over `detectPackaged`).
 It never runs in the app.
 
 The engine loads through the shared offline Vite module runner (`scripts/moduleRunner.ts`), because core modules use path aliases that Node's type stripping cannot resolve.

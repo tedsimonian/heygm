@@ -10,13 +10,13 @@ import { scratchDir } from "./helpers/scratchDirs";
 // input to the program it starts nor keeps that program's exit code. The
 // stand-in `ssh` and `scp` here record each command line and copy files into
 // a folder standing in for the PC user's own.
-const LINK = "infinitary://pair?token=link-that-must-stay-off-command-lines";
+const LINK = "heygm://pair?token=link-that-must-stay-off-command-lines";
 
 function standIns(root: string) {
   const bin = join(root, "bin");
   const pc = join(root, "pc");
   mkdirSync(bin, { recursive: true });
-  mkdirSync(join(pc, "infinitary-wsl"), { recursive: true });
+  mkdirSync(join(pc, "heygm-wsl"), { recursive: true });
   const log = join(root, "commands.log");
   // ssh: the PC's answer to `sample` is SAMPLE_WORDS; `join` records the
   // link file the worker would read, as the PC holds it then.
@@ -26,8 +26,8 @@ function standIns(root: string) {
 printf 'ssh %s\\n' "$*" >> "${log}"
 case "$*" in
   *" sample") printf '%s\\n' "$SAMPLE_WORDS"; exit "\${SAMPLE_EXIT:-0}" ;;
-  *" join") cat "${pc}/infinitary-wsl/link" > "${root}/link-at-join" ;;
-  *"del /q infinitary-wsl\\\\link") rm -f "${pc}/infinitary-wsl/link" ;;
+  *" join") cat "${pc}/heygm-wsl/link" > "${root}/link-at-join" ;;
+  *"del /q heygm-wsl\\\\link") rm -f "${pc}/heygm-wsl/link" ;;
 esac
 `,
   );
@@ -62,10 +62,10 @@ it("hands the worker the link as a file and deletes it after the join", () => {
   // From root's session, which WSLg's mount over the worker's runtime
   // directory never reaches.
   expect(commands).toContain(
-    "wsl.exe -d infinitary-wsl -u root -- runuser -u worker -- env INF_WSL_LINK_FILE=infinitary-wsl/link bash /usr/local/lib/infinitary-wsl/wsl-computer.sh join",
+    "wsl.exe -d heygm-wsl -u root -- runuser -u worker -- env INF_WSL_LINK_FILE=heygm-wsl/link bash /usr/local/lib/heygm-wsl/wsl-computer.sh join",
   );
   expect(readFileSync(join(root, "link-at-join"), "utf8")).toBe(`${LINK}\n`);
-  expect(existsSync(join(root, "pc", "infinitary-wsl", "link"))).toBe(false);
+  expect(existsSync(join(root, "pc", "heygm-wsl", "link"))).toBe(false);
 });
 
 it("joins nothing without a link", () => {

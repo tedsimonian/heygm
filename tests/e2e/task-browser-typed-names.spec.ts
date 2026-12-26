@@ -43,7 +43,7 @@ test("no name reads back what was typed on a page the captain handed back, howev
 }, info) => {
   void browserName;
   test.setTimeout(180_000);
-  const dir = scratchDir("infinitary-typed-names-");
+  const dir = scratchDir("heygm-typed-names-");
   const require = createRequire(import.meta.url);
   const fromVite = createRequire(require.resolve("vite"));
   const { build } = fromVite("esbuild") as { build: (options: unknown) => Promise<unknown> };

@@ -52,7 +52,7 @@ const ORIGIN = "https://github.com/o/meterlab.git";
  */
 test("a chain of parts starts each part at the approval of the part under it and merges in order", async () => {
   test.setTimeout(6 * 60_000);
-  const userDataDir = scratchDir("infinitary-part-at-approval-");
+  const userDataDir = scratchDir("heygm-part-at-approval-");
   const { repoDir } = seedRepo(userDataDir);
   const github = await startGitHubStub();
   // GitHub's merge moves the default branch of its own repository, which each crewmate pushes to.
@@ -83,13 +83,13 @@ test("a chain of parts starts each part at the approval of the part under it and
   try {
     const { page } = launched;
     const meterlab = async () =>
-      (await page.evaluate(() => window.infinitary.repos.list())).find(
+      (await page.evaluate(() => window.heygm.repos.list())).find(
         (repo) => repo.id === "repo-meterlab",
       );
     const cardTitles = async () =>
-      (await page.evaluate(() => window.infinitary.cards.list())).map((card) => card.title);
+      (await page.evaluate(() => window.heygm.cards.list())).map((card) => card.title);
     const idOfTitle = async (title: string) =>
-      (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+      (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
         (task) => task.title === title,
       )?.id ?? "";
     const idOf = (part: Part) => idOfTitle(partTask("meterlab", part));

@@ -130,7 +130,7 @@ async function telemetryOn(computer: "home" | "work", settings: string) {
   return telemetry;
 }
 
-const SHELL_NAMES = new Set(["claude_code.tool_result", "infinitary.shell.job_end"]);
+const SHELL_NAMES = new Set(["claude_code.tool_result", "heygm.shell.job_end"]);
 const shellIn = (arrived: readonly Arrived[]) =>
   records(arrived).filter((record) => SHELL_NAMES.has(String(record.name)));
 
@@ -228,13 +228,13 @@ describe("a Pi crewmate's commands on the audit stream", () => {
       "event.name": "tool_result",
       tool_name: "Bash",
       success: "true",
-      "infinitary.shell.exit_code": "0",
-      "infinitary.shell.folder": ".",
-      "infinitary.harness": "pi",
-      "infinitary.role": "crewmate",
-      "infinitary.task.id": "t1",
-      "infinitary.task.key": "ACME-12",
-      "infinitary.computer": "home",
+      "heygm.shell.exit_code": "0",
+      "heygm.shell.folder": ".",
+      "heygm.harness": "pi",
+      "heygm.role": "crewmate",
+      "heygm.task.id": "t1",
+      "heygm.task.key": "ACME-12",
+      "heygm.computer": "home",
     });
     expect(Number(first?.duration_ms)).toBeGreaterThanOrEqual(0);
     const parameters = JSON.parse(String(first?.tool_parameters));
@@ -243,7 +243,7 @@ describe("a Pi crewmate's commands on the audit stream", () => {
     expect(JSON.stringify(sent)).not.toContain(TOKEN);
     expect(second).toMatchObject({
       success: "false",
-      "infinitary.shell.exit_code": "4",
+      "heygm.shell.exit_code": "4",
       tool_parameters: JSON.stringify({ bash_command: "exit", full_command: "exit 4" }),
     });
 
@@ -261,10 +261,10 @@ describe("a Pi crewmate's commands on the audit stream", () => {
     const [only] = await shellRecords(telemetry, org.arrived, 1);
     expect(only).toMatchObject({
       tool_parameters: JSON.stringify({ bash_command: "echo" }),
-      "infinitary.shell.exit_code": "0",
+      "heygm.shell.exit_code": "0",
     });
     expect(only).not.toHaveProperty("tool_input");
-    expect(only).not.toHaveProperty("infinitary.shell.folder");
+    expect(only).not.toHaveProperty("heygm.shell.folder");
     expect(JSON.stringify(org.arrived)).not.toContain(MARK);
 
     const quiet = await collector();
@@ -288,33 +288,33 @@ describe("a Pi crewmate's commands on the audit stream", () => {
     await session.prompt("Run the slow checks.");
     const sent = await shellRecords(telemetry, org.arrived, 3);
     const [command, stopped] = sent.filter((record) => record.name === "claude_code.tool_result");
-    const end = sent.find((record) => record.name === "infinitary.shell.job_end");
+    const end = sent.find((record) => record.name === "heygm.shell.job_end");
     expect(command).toMatchObject({
       name: "claude_code.tool_result",
       success: "true",
       tool_parameters: JSON.stringify({ bash_command: "sleep" }),
     });
-    expect(command).not.toHaveProperty("infinitary.shell.exit_code");
-    const jobId = command?.["infinitary.shell.job_id"];
+    expect(command).not.toHaveProperty("heygm.shell.exit_code");
+    const jobId = command?.["heygm.shell.job_id"];
     expect(typeof jobId).toBe("string");
     expect(end).toMatchObject({
-      name: "infinitary.shell.job_end",
+      name: "heygm.shell.job_end",
       "event.name": "shell.job_end",
       tool_use_id: command?.tool_use_id,
-      "infinitary.shell.job_id": jobId,
-      "infinitary.shell.exit_code": "3",
+      "heygm.shell.job_id": jobId,
+      "heygm.shell.exit_code": "3",
       success: "false",
-      "infinitary.task.key": "ACME-12",
+      "heygm.task.key": "ACME-12",
     });
     expect(Number(end?.duration_ms)).toBeGreaterThanOrEqual(1_000);
 
     // The task ends while its second job still runs: the job dies quietly.
-    expect(stopped?.["infinitary.shell.job_id"]).toEqual(expect.any(String));
+    expect(stopped?.["heygm.shell.job_id"]).toEqual(expect.any(String));
     manager.killForOwner("t1");
     await until(() => manager.runningCount() === 0, "the stopped job's exit");
     await telemetry.flush();
     expect(
-      shellIn(org.arrived).filter((record) => record.name === "infinitary.shell.job_end"),
+      shellIn(org.arrived).filter((record) => record.name === "heygm.shell.job_end"),
     ).toHaveLength(1);
   });
 });
@@ -389,16 +389,16 @@ describe("an Antigravity crewmate's commands on the audit stream", () => {
     expect(sent[0]).toMatchObject({
       name: "claude_code.tool_result",
       success: "true",
-      "infinitary.harness": "antigravity",
-      "infinitary.task.key": "ACME-12",
-      "infinitary.shell.folder": "packages/inventory",
+      "heygm.harness": "antigravity",
+      "heygm.task.key": "ACME-12",
+      "heygm.shell.folder": "packages/inventory",
     });
     expect(JSON.parse(String(sent[0]?.tool_parameters))).toMatchObject({
       bash_command: "echo",
       description: "Sync the inventory",
     });
     expect(JSON.parse(String(sent[0]?.tool_parameters)).full_command).toContain(`echo ${MARK}`);
-    expect(sent[1]).toMatchObject({ "infinitary.shell.folder": "." });
+    expect(sent[1]).toMatchObject({ "heygm.shell.folder": "." });
     expect(JSON.parse(String(sent[1]?.tool_parameters))).toEqual({
       bash_command: "git",
       full_command: "git status --short",
@@ -447,7 +447,7 @@ describe("a Claude crewmate's commands on the audit stream", () => {
     const stub = writeMockClaudeClient(home, {
       turns: { baseUrl: api.url, maxRetries: 0, ...(client ? { client } : {}) },
     });
-    const launch = { PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub };
+    const launch = { PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: stub };
     const factories = telemetry.factories({
       claude: createClaudeSessionFactory({
         configDir,
@@ -488,7 +488,7 @@ describe("a Claude crewmate's commands on the audit stream", () => {
       (record) => record["event.name"] === "tool_result" && record.tool_name === "Bash",
     );
     expect(bash, "one record of the command, from Claude's own client").toHaveLength(1);
-    expect(bash[0]).not.toHaveProperty("infinitary.harness");
+    expect(bash[0]).not.toHaveProperty("heygm.harness");
     expect(String(bash[0]?.tool_parameters)).toContain(MARK);
     console.log(
       "Claude's own tool_result",
@@ -582,18 +582,18 @@ describe("a crewmate's commands on a computer that runs work", () => {
     const [there] = await shellRecords(work, own.arrived, 1);
     expect(there).toMatchObject({
       tool_parameters: JSON.stringify({ bash_command: "echo" }),
-      "infinitary.computer": "work",
-      "infinitary.task.key": "ACME-12",
-      "infinitary.harness": "pi",
+      "heygm.computer": "work",
+      "heygm.task.key": "ACME-12",
+      "heygm.harness": "pi",
     });
     const [crossed] = await shellRecords(homeTelemetry, homeCollector.arrived, 1);
     expect(crossed).toMatchObject({
       name: "claude_code.tool_result",
-      "infinitary.computer": "work",
+      "heygm.computer": "work",
       "host.name": "build-pc-7",
-      "infinitary.harness": "pi",
-      "infinitary.task.key": "ACME-12",
-      "infinitary.audit.id": there?.["infinitary.audit.id"],
+      "heygm.harness": "pi",
+      "heygm.task.key": "ACME-12",
+      "heygm.audit.id": there?.["heygm.audit.id"],
     });
     expect(JSON.parse(String(crossed?.tool_parameters)).full_command).toContain(`echo ${MARK}`);
     expect(JSON.stringify(homeCollector.arrived)).not.toContain(TOKEN);

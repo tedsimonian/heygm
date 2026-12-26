@@ -10,7 +10,7 @@ import type { WorkDevices } from "./workDevices";
 // computer verifies the bytes it receives against that digest, not one read as it is sent.
 describe("a file sent to another computer's hand-over folder", () => {
   it("is verified there against the digest its sender names", async () => {
-    const file = join(scratchDir("infinitary-source-file-"), "screen.png");
+    const file = join(scratchDir("heygm-source-file-"), "screen.png");
     writeFileSync(file, "the picture as the message kept it");
     const recorded = createHash("sha256").update(readFileSync(file)).digest("hex");
     writeFileSync(file, "the picture changed since");

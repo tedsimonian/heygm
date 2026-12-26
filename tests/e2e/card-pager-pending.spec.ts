@@ -15,7 +15,7 @@ const booking = "Crane booking moved";
 const fees = "Harbour fees paid";
 
 function harbour() {
-  const userDataDir = scratchDir("infinitary-pending-pager-");
+  const userDataDir = scratchDir("heygm-pending-pager-");
   const db = openDatabase(userDataDir);
   try {
     const task = seedTask(new TaskService({ db, strict: true }), {
@@ -224,7 +224,7 @@ test("the New shortcut crossfades to the only unread pending note", async () => 
     await expect(page.locator("[data-card-new]")).toHaveText("1 new");
     await page.evaluate(() => {
       const delivered = new Promise<void>((resolve) => {
-        const off = window.infinitary.keyboard.onCommand(({ command }) => {
+        const off = window.heygm.keyboard.onCommand(({ command }) => {
           if (command !== "cards.next-new") return;
           off();
           resolve();

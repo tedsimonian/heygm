@@ -5,8 +5,8 @@ The project's own record showed four such places, and the captain chose "Build t
 
 What changed for the first mate:
 
-- `infinitary-task-axi tasks`'s call template also shows `[--text "<Substring over title and goal>"]`, since sessions guessed `--query` and `--search`.
-- `infinitary-task-axi sql`'s concise help names every view, in the first sentence of its `query` description.
+- `heygm-task-axi tasks`'s call template also shows `[--text "<Substring over title and goal>"]`, since sessions guessed `--query` and `--search`.
+- `heygm-task-axi sql`'s concise help names every view, in the first sentence of its `query` description.
 - An `sql` refusal for a column no view has names the columns of each view the query names.
 
 A crewmate reads the same, and also the short title's room in `followup`'s template and the length of a story's risk reason in `prepare`'s and `merge-card`'s help.

@@ -80,7 +80,7 @@ export const CLAUDE_SESSION_ENV = {
 /**
  * The client's documented attribution setting, handed to every coding
  * session as flag settings (the captain, 2026-10-15: "disable commit and PR
- * author attribution for all claude crewmates in infinitary (it's a claude
+ * author attribution for all claude crewmates in heygm (it's a claude
  * setting)"). Left to its default the client has the model end each commit
  * message with a `Co-Authored-By` trailer and each pull request description
  * with a "Generated with Claude Code" line; empty text hides both

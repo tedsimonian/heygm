@@ -28,7 +28,7 @@ for (const { input, selectedUnread } of cases) {
   const origin = selectedUnread ? "selected in List" : "behind the read card";
   // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
   test(`${input} from Conversation opens the unread card ${origin}`, async ({}) => {
-    const userDataDir = scratchDir("infinitary-conversation-new-card-");
+    const userDataDir = scratchDir("heygm-conversation-new-card-");
     const db = openDatabase(userDataDir);
     try {
       const cards = new CardStore(db);

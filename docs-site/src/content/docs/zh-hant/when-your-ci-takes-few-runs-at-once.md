@@ -1,14 +1,14 @@
 ---
 title: 當你的 CI 一次只能承受少量執行時
-description: 在專案自己的 CI 檔案中，把專案的檢查執行限制在它的執行器能承受的數量，以及 Infinitary 如何看待在那個佇列中等待的執行。
+description: 在專案自己的 CI 檔案中，把專案的檢查執行限制在它的執行器能承受的數量，以及 HeyGM 如何看待在那個佇列中等待的執行。
 ---
 
 每位船員推送一個分支，以及你核准的每個批次，都會啟動一次專案檢查的執行。
 當你的 CI 只有少量執行器時，這些執行可能會堆積起來，互相拖慢。
-Infinitary 自己不設限制：限制寫在專案的 CI 檔案中，由你的 CI 套用到所有人身上，人也包括在內。
+HeyGM 自己不設限制：限制寫在專案的 CI 檔案中，由你的 CI 套用到所有人身上，人也包括在內。
 本頁提供 GitHub Actions、GitLab CI 與 Bitbucket Pipelines 的設定行。
 
-## Infinitary 如何看待等待中的執行 {#how-infinitary-reads-a-waiting-run}
+## HeyGM 如何看待等待中的執行 {#how-heygm-reads-a-waiting-run}
 
 被你的 CI 扣住、要等另一次執行結束的執行，會顯示為在 CI 佇列中等待，而不是執行中。
 任務的檢查那一行、合併卡片的「檢查」、批次面板以及船員讀到的內容都會這樣說明，並附上已等待的時間，例如「已在 CI 佇列中等待 40 分鐘」。
@@ -24,7 +24,7 @@ Infinitary 自己不設限制：限制寫在專案的 CI 檔案中，由你的 C
 在執行檢查的工作流程中加入一個 `concurrency` 區塊。
 第一個群組會停止同一分支被取代的版本：船員再次推送時，舊版本上的執行會被取消。
 第二個群組設在 job 上，一次只放行一個繁重的執行，讓其他執行依序等待。
-批次使用名稱以 `infinitary-batch/` 開頭的分支，因此批次有自己的位置，永遠不會排在任務的執行後面。
+批次使用名稱以 `heygm-batch/` 開頭的分支，因此批次有自己的位置，永遠不會排在任務的執行後面。
 
 ```yaml
 concurrency:
@@ -35,7 +35,7 @@ jobs:
   test:
     concurrency:
       # one heavy run at a time; the batch in its own place
-      group: heavy-${{ startsWith(github.head_ref || github.ref_name, 'infinitary-batch/') && 'batch' || 'other' }}
+      group: heavy-${{ startsWith(github.head_ref || github.ref_name, 'heygm-batch/') && 'batch' || 'other' }}
       queue: max
 ```
 
@@ -48,7 +48,7 @@ jobs:
 ### 在共用群組上保留 queue: max {#keep-queue-max-on-a-shared-group}
 
 沒有 `queue: max` 時，GitHub 在一個群組中只保留一次等待中的執行：較新的等待執行會取消較舊的那一個。
-Infinitary 把被取消的檢查視為未通過，因此以這種方式被取消的批次執行會讓該批次暫緩，直到它再次執行。
+HeyGM 把被取消的檢查視為未通過，因此以這種方式被取消的批次執行會讓該批次暫緩，直到它再次執行。
 
 ## GitLab CI {#gitlab-ci}
 
@@ -61,7 +61,7 @@ workflow:
   auto_cancel:
     on_new_commit: interruptible
   rules:
-    - if: $CI_COMMIT_BRANCH =~ /^infinitary-batch\//
+    - if: $CI_COMMIT_BRANCH =~ /^heygm-batch\//
       variables:
         RUN_PLACE: batch
     - when: always
@@ -80,7 +80,7 @@ test:
 ## Bitbucket Pipelines {#bitbucket-pipelines}
 
 在 step 上設定 `concurrency-group`，可以讓群組中的 step 在整個存放庫中一次只執行一個，其他的則等待。
-給 `infinitary-batch/` 分支上的 step 一個專屬群組。
+給 `heygm-batch/` 分支上的 step 一個專屬群組。
 
 ```yaml
 pipelines:
@@ -91,7 +91,7 @@ pipelines:
         script:
           - ./run-tests
   branches:
-    "infinitary-batch/**":
+    "heygm-batch/**":
       - step:
           name: Test
           concurrency-group: heavy-batch

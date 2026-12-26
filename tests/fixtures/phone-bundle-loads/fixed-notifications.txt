@@ -1,4 +1,4 @@
-Infinitary.app/PlugIns/InfinitaryNotifications.appex/InfinitaryNotifications:
+HeyGM.app/PlugIns/HeyGMNotifications.appex/HeyGMNotifications:
 Load command 15
           cmd LC_LOAD_DYLIB
       cmdsize 88

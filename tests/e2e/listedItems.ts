@@ -11,7 +11,7 @@ import { scratchDir } from "../helpers/scratchDirs";
  * GitHub repository and the public index, both on this computer. The app
  * still names the author's https://github.com address everywhere; the
  * launch's own git settings send that address to the local copy
- * (`redirectGitClones`), and `INFINITARY_LISTINGS_URL` names the index.
+ * (`redirectGitClones`), and `HEYGM_LISTINGS_URL` names the index.
  */
 
 export const AUTHOR = "ana-r";
@@ -24,7 +24,7 @@ const git = (dir: string, ...args: string[]) =>
 
 /** The sample clock panel and a small runbook, each in a folder of one repository of its author's. */
 export function authorRepository() {
-  const local = scratchDir("infinitary-listed-author-");
+  const local = scratchDir("heygm-listed-author-");
   git(local, "init", "--quiet", "--initial-branch=main");
   git(local, "config", "user.name", "Ana");
   git(local, "config", "user.email", "ana@example.invalid");

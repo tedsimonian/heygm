@@ -7,7 +7,7 @@ import {
   type UsageRole,
 } from "./usageReportFormats";
 
-const SCOPE = { name: "infinitary.org-telemetry", version: "1" };
+const SCOPE = { name: "heygm.org-telemetry", version: "1" };
 
 /** OTLP's severity number for ERROR. */
 const SEVERITY_ERROR = 17;
@@ -47,14 +47,14 @@ export type OrgComputer = {
 
 function computerLabels(computer: OrgComputer): Record<string, string | undefined> {
   return {
-    "infinitary.computer": computer.kind,
+    "heygm.computer": computer.kind,
     "host.name": computer.name || undefined,
     "user.name": computer.account || undefined,
   };
 }
 
 /**
- * The errors as `infinitary.error` log events, in Claude Code's own event
+ * The errors as `heygm.error` log events, in Claude Code's own event
  * shape (a body naming the event, `event.name` and `event.timestamp`), so a
  * collector reading Claude Code's events reads these beside them.
  */
@@ -76,7 +76,7 @@ export function orgErrorBodies(
       observedTimeUnixNano: otlpNanos(at),
       severityNumber: SEVERITY_ERROR,
       severityText: "ERROR",
-      body: { stringValue: "infinitary.error" },
+      body: { stringValue: "heygm.error" },
       attributes: otlpAttributes({
         ...options.person,
         "event.name": "error",
@@ -84,11 +84,11 @@ export function orgErrorBodies(
         ...computerLabels(options.computer),
         "error.source": error.source,
         "error.kind": error.kind,
-        "infinitary.role": error.role,
-        "infinitary.work_kind": error.workKind,
-        "infinitary.task.id": error.task?.id,
-        "infinitary.task.key": error.task?.key,
-        "infinitary.harness": error.harness,
+        "heygm.role": error.role,
+        "heygm.work_kind": error.workKind,
+        "heygm.task.id": error.task?.id,
+        "heygm.task.key": error.task?.key,
+        "heygm.harness": error.harness,
         provider: error.provider,
         model: error.model,
         "process.type": error.process?.type,
@@ -115,9 +115,9 @@ export function orgErrorBodies(
 }
 
 /**
- * The heartbeat as two gauges: `infinitary.heartbeat`, always 1, carrying
+ * The heartbeat as two gauges: `heygm.heartbeat`, always 1, carrying
  * the app's version, the policy's digest and the switches it turns on, and
- * `infinitary.report.waiting`, the batches kept for the collector.
+ * `heygm.report.waiting`, the batches kept for the collector.
  */
 export function orgHeartbeatBodies(options: {
   at: number;
@@ -132,7 +132,7 @@ export function orgHeartbeatBodies(options: {
   const labels = {
     ...options.person,
     ...computerLabels(options.computer),
-    "infinitary.version": options.version,
+    "heygm.version": options.version,
   };
   const point = (value: number, extra: Record<string, string> = {}) => ({
     attributes: otlpAttributes({ ...labels, ...extra }),
@@ -149,21 +149,21 @@ export function orgHeartbeatBodies(options: {
               scope: SCOPE,
               metrics: [
                 {
-                  name: "infinitary.heartbeat",
+                  name: "heygm.heartbeat",
                   unit: "1",
                   // i18n-exempt: a metric description, stored by a collector
-                  description: "Infinitary is running on this computer",
+                  description: "HeyGM is running on this computer",
                   gauge: {
                     dataPoints: [
                       point(1, {
-                        "infinitary.policy.digest": options.policyDigest,
-                        "infinitary.policy.on": options.switchesOn.join(","),
+                        "heygm.policy.digest": options.policyDigest,
+                        "heygm.policy.on": options.switchesOn.join(","),
                       }),
                     ],
                   },
                 },
                 {
-                  name: "infinitary.report.waiting",
+                  name: "heygm.report.waiting",
                   unit: "{batch}",
                   // i18n-exempt: a metric description, stored by a collector
                   description: "Batches kept on this computer for the collector",

@@ -39,7 +39,7 @@ vi.setConfig({ testTimeout: 40_000 });
 
 describe("finding A: the actual background record reader", () => {
   it("answers placement and the agents' and window's searches on a long record while the parent's event loop continues", async () => {
-    const dir = scratchDir("infinitary-record-reader-");
+    const dir = scratchDir("heygm-record-reader-");
     const db = openDatabase(dir);
     const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
     let progress: ReturnType<typeof setImmediate> | undefined;
@@ -168,7 +168,7 @@ describe("finding A: the actual background record reader", () => {
   // stretch long: the statements the core's busiest turn runs and the rows they answer.
   it("reads a review window with no turn of the core that grows with its page or its window", async () => {
     const busiestTurn = async (count: number, limit: number) => {
-      const dir = scratchDir("infinitary-window-read-");
+      const dir = scratchDir("heygm-window-read-");
       const db = openDatabase(dir);
       const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
       const tasks = new TaskService({ db, now: () => AT });
@@ -225,7 +225,7 @@ describe("finding A: the actual background record reader", () => {
   // Folding every card's title waits seconds for the disk on a long record,
   // so none of the search may run on the core's thread.
   it("answers the first mate's card search slice by slice in the record process, as the core's own thread reads it", async () => {
-    const dir = scratchDir("infinitary-record-cards-");
+    const dir = scratchDir("heygm-record-cards-");
     const db = openDatabase(dir);
     const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
     let progress: ReturnType<typeof setImmediate> | undefined;
@@ -302,7 +302,7 @@ describe("finding A: the actual background record reader", () => {
   // every board update and model reply; on the core's thread each held the
   // window for 15 to 200 ms on a long record.
   it("answers Settings → Usage's reads in the record process, with usage the core recorded since the last read", async () => {
-    const dir = scratchDir("infinitary-record-usage-");
+    const dir = scratchDir("heygm-record-usage-");
     const db = openDatabase(dir);
     const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
     const now = vi.spyOn(Date, "now").mockReturnValue(AT);
@@ -377,7 +377,7 @@ describe("finding A: the actual background record reader", () => {
   // INF-17161: after a restart of the computer, the merge question's first pass over the approved
   // changes held the core's thread for each one's rows read from disk.
   it("reads what the merge question reads of each approved change in the record process", async () => {
-    const dir = scratchDir("infinitary-record-merge-");
+    const dir = scratchDir("heygm-record-merge-");
     const db = openDatabase(dir);
     const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
     try {
@@ -430,7 +430,7 @@ describe("finding A: the actual background record reader", () => {
   });
 
   it("orders Recent tasks by cost before the limit in the record process", async () => {
-    const dir = scratchDir("infinitary-record-usage-sort-");
+    const dir = scratchDir("heygm-record-usage-sort-");
     const db = openDatabase(dir);
     const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
     const now = vi.spyOn(Date, "now").mockReturnValue(AT);
@@ -526,7 +526,7 @@ describe("finding A: the actual background record reader", () => {
     }
 
     it("counts them in the record process, with usage the core recorded since the last read", async () => {
-      const dir = scratchDir("infinitary-record-cost-limit-");
+      const dir = scratchDir("heygm-record-cost-limit-");
       const { db, spend } = costLedger(dir);
       const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
       const now = vi.spyOn(Date, "now").mockReturnValue(AT);
@@ -572,7 +572,7 @@ describe("finding A: the actual background record reader", () => {
     });
 
     it("counts them on the core's thread when the record process cannot answer", async () => {
-      const dir = scratchDir("infinitary-record-cost-limit-failed-");
+      const dir = scratchDir("heygm-record-cost-limit-failed-");
       const { db } = costLedger(dir);
       // A record the process cannot open: its read fails as a stopped process's would.
       const reader = new RecordReader(forkChildProcess(entry), join(dir, "missing.db"));
@@ -597,7 +597,7 @@ describe("finding A: the actual background record reader", () => {
   // and allowance readings come five minutes apart, so each would otherwise
   // reach a fresh process that starts the cycle again and never learns a price.
   it("learns an allowance price across a reading that reaches a process started again after the idle spell", async () => {
-    const dir = scratchDir("infinitary-record-idle-");
+    const dir = scratchDir("heygm-record-idle-");
     const db = openDatabase(dir);
     const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"), {
       ...RECORD_READER_TIMEOUTS,
@@ -642,7 +642,7 @@ describe("finding A: the actual background record reader", () => {
   // INF-17246: an agent's by-key task read parsed the crewmate's sessions on
   // the core's thread; on the captain's record those run to hundreds of MB.
   it("answers a long session's turns in the record process, a step at a time, while the parent's event loop continues", async () => {
-    const dir = scratchDir("infinitary-record-turns-");
+    const dir = scratchDir("heygm-record-turns-");
     const db = openDatabase(dir);
     const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
     let progress: ReturnType<typeof setImmediate> | undefined;
@@ -694,7 +694,7 @@ describe("finding A: the actual background record reader", () => {
   });
 
   it("rejects pending reads on shutdown instead of running them on the parent's thread", async () => {
-    const dir = scratchDir("infinitary-record-shutdown-");
+    const dir = scratchDir("heygm-record-shutdown-");
     const db = openDatabase(dir);
     const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
     const read = reader.tasks({ limit: 1, skip: 0 });

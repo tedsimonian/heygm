@@ -473,7 +473,7 @@ const CASES: WordsCases<CrewmateForgeWakeKind> = {
         facts: {
           kind: "write-answered",
           ask: "w-13",
-          call: "POST /repos/infinitary-labs/infinitary/issues/1061/labels",
+          call: "POST /repos/tedsimonian/heygm/issues/1061/labels",
           place: "GitHub",
           outcome: "answered",
           status: 200,
@@ -481,7 +481,7 @@ const CASES: WordsCases<CrewmateForgeWakeKind> = {
         },
       },
       words:
-        '[fm-op] the captain sent ask w-13 (POST /repos/infinitary-labs/infinitary/issues/1061/labels) to GitHub, once. GitHub answered 200. It is never sent again; continue from this answer.\n[{"name":"fixes-main"}]',
+        '[fm-op] the captain sent ask w-13 (POST /repos/tedsimonian/heygm/issues/1061/labels) to GitHub, once. GitHub answered 200. It is never sent again; continue from this answer.\n[{"name":"fixes-main"}]',
     },
     {
       name: "unknown",
@@ -489,14 +489,14 @@ const CASES: WordsCases<CrewmateForgeWakeKind> = {
         facts: {
           kind: "write-answered",
           ask: "w-14",
-          call: "POST /repos/infinitary-labs/infinitary/releases",
+          call: "POST /repos/tedsimonian/heygm/releases",
           place: "GitHub",
           outcome: "unknown",
           why: "the connection closed before an answer",
         },
       },
       words:
-        "[fm-op] the captain sent ask w-14 (POST /repos/infinitary-labs/infinitary/releases) to GitHub, once, and what came of it is unknown: the connection closed before an answer. It is never sent again; read GitHub to see what happened before you do anything that depends on it.",
+        "[fm-op] the captain sent ask w-14 (POST /repos/tedsimonian/heygm/releases) to GitHub, once, and what came of it is unknown: the connection closed before an answer. It is never sent again; read GitHub to see what happened before you do anything that depends on it.",
     },
     {
       name: "unknown with no reason",
@@ -504,13 +504,13 @@ const CASES: WordsCases<CrewmateForgeWakeKind> = {
         facts: {
           kind: "write-answered",
           ask: "w-17",
-          call: "POST /repos/infinitary-labs/infinitary/releases",
+          call: "POST /repos/tedsimonian/heygm/releases",
           place: "GitHub",
           outcome: "unknown",
         },
       },
       words:
-        "[fm-op] the captain sent ask w-17 (POST /repos/infinitary-labs/infinitary/releases) to GitHub, once, and what came of it is unknown. It is never sent again; read GitHub to see what happened before you do anything that depends on it.",
+        "[fm-op] the captain sent ask w-17 (POST /repos/tedsimonian/heygm/releases) to GitHub, once, and what came of it is unknown. It is never sent again; read GitHub to see what happened before you do anything that depends on it.",
     },
     {
       name: "refused to the first mate",

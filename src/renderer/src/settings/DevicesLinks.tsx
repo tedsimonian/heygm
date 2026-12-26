@@ -682,7 +682,7 @@ function PhonePanel({
 const STORE_NAMES = { "app-store": "App Store", "google-play": "Google Play" } as const;
 
 /**
- * Get the app's codes, one per store that lists Infinitary (`phoneAppStores`):
+ * Get the app's codes, one per store that lists HeyGM (`phoneAppStores`):
  * the App Store's alone says it in the step's sentence, and with Google Play
  * beside it each code carries its store's name.
  */

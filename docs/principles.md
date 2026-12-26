@@ -5,7 +5,7 @@ The captain's standing product principles and build principles, in full.
 
 ## Standing product principle (captain, 2026-08-17)
 
-Infinitary is the most advanced agent harness, but it aggressively hides that complexity from the end user.
+HeyGM is the most advanced agent harness, but it aggressively hides that complexity from the end user.
 The user interacts with just the main first mate agent and a few settings - nothing else.
 The fewer concepts we expose, the better.
 Accounts, harnesses, crewmate transports, quota routing, and rebinding are machinery; the surfaces a person touches stay calm.
@@ -158,7 +158,7 @@ How a feature does this is `docs/helper.md`, "A new feature"; `node scripts/seco
 
 ## A new feature works in every setup (captain, 2026-12-07)
 
-The captain's words: "we should avoid building features that only work in a particular configuration. infinitary can be set up in many ways in terms of machine configuration, and new features need to support ALL permutations unless there's a clear reason why it can't."
+The captain's words: "we should avoid building features that only work in a particular configuration. heygm can be set up in many ways in terms of machine configuration, and new features need to support ALL permutations unless there's a clear reason why it can't."
 The captain added this rule to INF-10598's approved plan, which grew from an outside request where a secret's lasting yes worked only on the first mate's computer.
 A new feature works in every setup below, and every combination of them:
 
@@ -182,10 +182,10 @@ A plan or a change that leaves a setup out names the setup and its reason, and t
 
 ## A first mate's computer may be one nobody visits (captain, 2026-12-20)
 
-The captain's words: "we should assume the first mate machine may run on a headless machine no one visits. the user should be able to FULLY control the first mate from another machine's infinitary window"
+The captain's words: "we should assume the first mate machine may run on a headless machine no one visits. the user should be able to FULLY control the first mate from another machine's heygm window"
 
 The first mate's computer may have no screen and nobody at it.
-Every captain control - each choice, consent, sign-in, setting, upkeep step and move - works from an Infinitary window on any computer that controls the first mate, the same as from the window on its own computer.
+Every captain control - each choice, consent, sign-in, setting, upkeep step and move - works from an HeyGM window on any computer that controls the first mate, the same as from the window on its own computer.
 No captain step is offered only there, and no feature waits on a prompt or dialog on its screen.
 A consent that needs the person confirmed is confirmed on the computer they are at, under its own confirmation and a key the first mate's computer checks.
 A window's own look, keys, voice, frames and files stay its own.
@@ -226,7 +226,7 @@ An approved exception is recorded here with its decision, and each holds on both
 
 ## Accessibility on the phone apps waits for the captain (captain)
 
-VoiceOver and accessibility work on the Infinitary iOS app is out of scope for now, and so is TalkBack and accessibility work on the Android app (INF-10335's approved plan).
+VoiceOver and accessibility work on the HeyGM iOS app is out of scope for now, and so is TalkBack and accessibility work on the Android app (INF-10335's approved plan).
 Agents do not file, start or reopen this work until the captain asks for accessibility improvement.
 
 ## The center crew animation stays the same across platforms (captain)

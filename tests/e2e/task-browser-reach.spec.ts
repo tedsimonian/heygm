@@ -144,7 +144,7 @@ test("a sign-in's call to an authenticator app asks Allow once for the port wher
     withMockProvider: true,
     scenarios: [taskBrowserJourneys],
     env: {
-      INFINITARY_TASK_BROWSER_HOSTS: JSON.stringify({
+      HEYGM_TASK_BROWSER_HOSTS: JSON.stringify({
         [SIGN_IN_NAME]: [PRIVATE_ADDRESS],
         [PARTNER_NAME]: [PRIVATE_ADDRESS],
       }),
@@ -199,8 +199,8 @@ test("a sign-in's call to an authenticator app asks Allow once for the port wher
   const title = `${TASK_BROWSER_TAKE_MARKER}${start} open`;
   const detail = async (): Promise<TaskDetail> =>
     page.evaluate(async (wanted) => {
-      const row = (await window.infinitary.tasks.board()).tasks.find((t) => t.title === wanted);
-      return (row ? await window.infinitary.tasks.detail(row.id) : null) as TaskDetail;
+      const row = (await window.heygm.tasks.board()).tasks.find((t) => t.title === wanted);
+      return (row ? await window.heygm.tasks.detail(row.id) : null) as TaskDetail;
     }, title);
   await app.evaluate(({ shell }) => {
     const recorded: string[] = [];
@@ -232,7 +232,7 @@ test("a sign-in's call to an authenticator app asks Allow once for the port wher
           timeout: 30_000,
         });
         for (const name of [SIGN_IN_NAME, PARTNER_NAME]) {
-          await page.evaluate((each) => window.infinitary.browser.addPrivateSite(each), name);
+          await page.evaluate((each) => window.heygm.browser.addPrivateSite(each), name);
         }
         const chrome = view(page, shown.id).locator("[data-browser-chrome]");
         await pressWindowKey(app, "l", ["alt", "meta"]);

@@ -424,7 +424,7 @@ describe("the captain's click on a pull request the task did not open, while Git
         base: "main",
         branch: PR94.branch,
         title: PR94.title,
-        headRepo: "infinitary-labs/infinitary",
+        headRepo: "tedsimonian/heygm",
         readiness: answer?.readiness ?? "computing",
       };
     }
@@ -436,14 +436,14 @@ describe("the captain's click on a pull request the task did not open, while Git
     const harness = setup({ forge });
     await insertDirectPrTask(harness.tasks, harness.repos);
     harness.repos.configure(harness.tasks.get("ab12cd34")!.repoId!, {
-      origin: "https://github.com/infinitary-labs/infinitary.git",
+      origin: "https://github.com/tedsimonian/heygm.git",
     });
     const review: MergeReview = {
       id: "mrpr94clicked",
       kind: "github",
       host: "github.com",
-      owner: "infinitary-labs",
-      name: "infinitary",
+      owner: "tedsimonian",
+      name: "heygm",
       number: PR94.number,
       headSha: PR94.headSha,
       base: "main",
@@ -507,7 +507,7 @@ describe("the captain's click on a pull request the task did not open, while Git
       refused = true;
       forge.calls.push(`putIn ${change.branch} ${head}`);
       throw new ForgeBaseMoved(
-        "GitHub answered 405 to PUT /repos/infinitary-labs/infinitary/pulls/94/merge: Base branch was modified. Review and try the merge again.",
+        "GitHub answered 405 to PUT /repos/tedsimonian/heygm/pulls/94/merge: Base branch was modified. Review and try the merge again.",
       );
     };
     const outcome = await click({

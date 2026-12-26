@@ -7,7 +7,7 @@ plugins {
 // They run on a device or emulator joined to a disposable test home, whose join link and control address arrive as
 // instrumentation arguments; without them each journey is skipped.
 android {
-    namespace = "com.getinfinitary.benchmark"
+    namespace = "com.heygm.benchmark"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }

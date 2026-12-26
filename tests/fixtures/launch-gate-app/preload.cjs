@@ -1,5 +1,5 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
-contextBridge.exposeInMainWorld("infinitary", {
+contextBridge.exposeInMainWorld("heygm", {
   app: { healthcheck: () => ipcRenderer.invoke("healthcheck") },
 });

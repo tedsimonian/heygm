@@ -270,7 +270,7 @@ describe("a held batch's fix whose batch was combined again (INF-10603)", () => 
   // INF-10603: a batch held, one change went back, and the fix built on the held version
   // regenerated the card file that change had written; on the version combined without it the
   // fix clashed only in that generated file and was left out.
-  const BATCH = "infinitary-batch/5e1d";
+  const BATCH = "heygm-batch/5e1d";
 
   it("goes in on the recombined version with that version's copy of the generated file", async () => {
     const at = host();

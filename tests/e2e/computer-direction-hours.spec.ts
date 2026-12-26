@@ -46,7 +46,7 @@ const TITLE = `ledger footer ${DIRECTION_HOLD_MARKER}`;
 let launched: LaunchedApp;
 
 test.beforeEach(async () => {
-  const userDataDir = scratchDir("infinitary-direction-hold-");
+  const userDataDir = scratchDir("heygm-direction-hold-");
   const { repoDir } = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   seedProject(db, {
@@ -87,7 +87,7 @@ test.beforeEach(async () => {
   // The person's own model answers decisions, as the chat-model adapter.
   await launched.page.evaluate(
     (offering) =>
-      window.infinitary.models.setDecisions({
+      window.heygm.models.setDecisions({
         version: 1,
         answerer: { kind: "adapted", offering },
         egress: {},
@@ -111,11 +111,11 @@ test("a task the directions keep off the only computer for now waits, quoting th
   await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
   await input.press("Enter");
   const key = await taskKey(page, TITLE);
-  const id = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+  const id = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
     (task) => task.key === key,
   )?.id as string;
   const detail = () =>
-    page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id) as Promise<TaskDetail>;
+    page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id) as Promise<TaskDetail>;
 
   const held = placementDirectedHoldWait(null, DIRECTION).words;
   await expect.poll(async () => (await detail()).runsOn?.reason, { timeout: 60_000 }).toBe(held);

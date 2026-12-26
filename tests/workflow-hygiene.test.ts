@@ -9,7 +9,7 @@ import { loadYamlFile, workflowValue } from "./helpers/releaseWorkflows";
 // rules every workflow keeps, read from the files themselves.
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const workflows = readdirSync(join(root, ".github/workflows")).filter((file) =>
+const workflows = readdirSync(join(root, ".github/upstream-workflows")).filter((file) =>
   file.endsWith(".yml"),
 );
 const actions = readdirSync(join(root, ".github/actions"));
@@ -84,7 +84,7 @@ function permissionGaps(grant: Permissions | undefined, callee: Workflow): strin
   return gaps;
 }
 
-const load = (file: string) => loadYamlFile(`.github/workflows/${file}`) as Workflow;
+const load = (file: string) => loadYamlFile(`.github/upstream-workflows/${file}`) as Workflow;
 /**
  * Whether a shell script runs electron-builder to make more than an unpacked
  * folder - the targets whose tools it downloads (an AppImage, a package, a
@@ -107,7 +107,7 @@ function packagesBeyondFolder(script: string, seen = new Set<string>()): boolean
   return false;
 }
 
-const LOCAL = "./.github/workflows/";
+const LOCAL = "./.github/upstream-workflows/";
 const calls = workflows.flatMap((file) => {
   const workflow = load(file);
   return Object.entries(workflow.jobs).flatMap(([id, job]) =>
@@ -377,7 +377,7 @@ describe("every workflow", () => {
     // A script it runs, and a script that script runs.
     expect(packagesBeyondFolder("scripts/build-mac-dmg.sh app 1.0.0 out")).toBe(true);
     expect(packagesBeyondFolder("scripts/build-installer-fixtures.sh")).toBe(true);
-    expect(packagesBeyondFolder("scripts/check-user-data-dir.sh app infinitary-dev")).toBe(false);
+    expect(packagesBeyondFolder("scripts/check-user-data-dir.sh app heygm-dev")).toBe(false);
   });
 
   // Queue run 42464252348's merge batch failed its demo journeys in every

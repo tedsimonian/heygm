@@ -11,8 +11,8 @@ import { useFirstMateName } from "../devices/useFirstMatePlace";
 import { SettingRow } from "./settingRows";
 
 /**
- * The box of the captain's own command, `infinitary-axi`, in the inbox's
- * place (docs/axi-commands.md, "Infinitary from your terminal"; INF-1894),
+ * The box of the captain's own command, `heygm-axi`, in the inbox's
+ * place (docs/axi-commands.md, "HeyGM from your terminal"; INF-1894),
  * kept as the inbox's box was (docs/integrations.md, "The inbox"; the
  * captain's reply on INF-1214: "it should be its own section, and default
  * it's off, and we tell the user what it is, and that they can turn it

@@ -30,7 +30,7 @@ export type FolderWatchOptions = {
 /** A changed name inside the folder, or null when any name in it may have changed. */
 export type FolderChanged = (event: string, name: string | null) => void;
 
-export const FOLDER_WATCH_HELPER = "infinitary-folder-watch";
+export const FOLDER_WATCH_HELPER = "heygm-folder-watch";
 
 let shared: FolderWatchProgram | null = null;
 

@@ -245,7 +245,7 @@ export function LinkInputPanel({ cardId, onClose }: { cardId: string; onClose: (
     setRemoving(noteId);
     setFailed(false);
     try {
-      const answer = await window.infinitary.cardLinks.removeNote(cardId, noteId);
+      const answer = await window.heygm.cardLinks.removeNote(cardId, noteId);
       // The pressed Remove button leaves with its note; focus moves to the view first so it is not dropped onto the
       // page, where Escape and Tab would no longer reach this view.
       if (answer.ok) root.current?.focus();

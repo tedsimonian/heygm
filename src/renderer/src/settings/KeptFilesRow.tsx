@@ -40,7 +40,7 @@ type Asking = { kind: "shorter"; length: KeptFilesLength; count: number } | { ki
  * with the choice that keeps them focused so Enter never deletes.
  */
 export function KeptFilesRow({ remote, purges = 0 }: { remote: boolean; purges?: number }) {
-  const save = useSettingSave(() => window.infinitary.retention.keptFiles());
+  const save = useSettingSave(() => window.heygm.retention.keptFiles());
   const view = save.value;
   // Each computer's share, read beside the view; a home without
   // `kept-files-there` refuses it, and the row then shows this computer's alone.
@@ -60,7 +60,7 @@ export function KeptFilesRow({ remote, purges = 0 }: { remote: boolean; purges?:
   // biome-ignore lint/correctness/useExhaustiveDependencies: each new view (a save, Remove, a purge) reads the computers again
   useEffect(() => {
     let current = true;
-    window.infinitary.retention
+    window.heygm.retention
       .keptFilesComputers()
       .then((read) => current && setComputers(read))
       .catch(() => current && setComputers(null));
@@ -93,19 +93,19 @@ export function KeptFilesRow({ remote, purges = 0 }: { remote: boolean; purges?:
       setAsking({ kind: "shorter", length, count: goesNow });
       return;
     }
-    void save.save(() => window.infinitary.retention.setKeptFiles(length));
+    void save.save(() => window.heygm.retention.setKeptFiles(length));
   };
   const confirm = () => {
     if (!asking) return;
     const run =
       asking.kind === "remove"
-        ? () => window.infinitary.retention.removeKeptFiles()
-        : () => window.infinitary.retention.setKeptFiles(asking.length);
+        ? () => window.heygm.retention.removeKeptFiles()
+        : () => window.heygm.retention.setKeptFiles(asking.length);
     void save.save(run).finally(close);
   };
   const open = () => {
     setOpening(null);
-    void window.infinitary.retention
+    void window.heygm.retention
       .openKeptFiles()
       .catch((caught: unknown) =>
         setOpening(caught instanceof Error ? caught.message : String(caught)),

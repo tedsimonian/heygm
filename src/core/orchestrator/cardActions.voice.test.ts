@@ -172,7 +172,7 @@ async function askedStanding(sendWriteAsk: SetupExtras["sendWriteAsk"]) {
   seedProject(h.db, {
     id: "meter",
     name: "meter",
-    path: scratchDir("infinitary-meter-"),
+    path: scratchDir("heygm-meter-"),
     origin: "https://github.com/meter-co/meter.git",
     delivery: "direct-pr",
   });
@@ -282,7 +282,7 @@ async function startedTask(change = false) {
     seedProject(h.db, {
       id: "sign-in",
       name: "sign-in",
-      path: scratchDir("infinitary-sign-in-"),
+      path: scratchDir("heygm-sign-in-"),
       origin: "https://github.com/octo/sign-in.git",
       delivery: "direct-pr",
     });
@@ -551,7 +551,7 @@ describe("a call's voice pressing for the captain: the gates it passes", () => {
     h.supervisor.cards.hostCards.raiseHostCard({
       id: cardId,
       title: "Turn off fseventsd's automatic restart?",
-      body: "<p>Infinitary restarts fseventsd by itself when it uses too much processor time.</p>",
+      body: "<p>HeyGM restarts fseventsd by itself when it uses too much processor time.</p>",
       meta: FIRSTMATE_CARD_META,
       actions: [
         {

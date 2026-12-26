@@ -17,7 +17,7 @@ export function CommunityTab() {
   const [starred, setStarred] = useState(lastStarred);
   useEffect(() => {
     let live = true;
-    void window.infinitary.star
+    void window.heygm.star
       .get()
       .then((star) => {
         lastStarred = star.starred;
@@ -66,7 +66,7 @@ function OpenPage({ url, name }: { url: string; name: string }) {
       size="sm"
       variant="secondary"
       aria-label={name}
-      onClick={() => void window.infinitary.app.openExternal(url).catch(() => {})}
+      onClick={() => void window.heygm.app.openExternal(url).catch(() => {})}
     >
       {m.settingsCommunityOpen()}
     </Button>

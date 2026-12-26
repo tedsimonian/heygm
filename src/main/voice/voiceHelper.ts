@@ -50,7 +50,7 @@ const forkUtility = (
 ): VoiceHelperProcess =>
   stopsWithoutWaiting(
     utilityProcess.fork(entryPath, args, {
-      serviceName: "Infinitary Voice",
+      serviceName: "HeyGM Voice",
       stdio: "inherit",
       env,
     }),

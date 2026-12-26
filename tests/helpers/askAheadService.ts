@@ -13,7 +13,7 @@ import { scratchDir } from "./scratchDirs";
  * whose card went up. `reader` makes the task an unsafe data reader.
  */
 export function askingAhead(options: { reader?: boolean } = {}) {
-  const store = new IntegrationSettingsStore(scratchDir("infinitary-ask-ahead-"));
+  const store = new IntegrationSettingsStore(scratchDir("heygm-ask-ahead-"));
   const writes: string[] = [];
   const binding = githubIntegration({
     signIns: {

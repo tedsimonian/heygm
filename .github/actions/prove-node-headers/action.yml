@@ -11,7 +11,7 @@ runs:
       shell: bash
       working-directory: ${{ inputs.working-directory }}
       env:
-        NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
+        NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.HEYGM_NODE_HEADERS }}
       run: |
         # node-addon-api puts its absolute include path in a make argument.
         # Build a disposable copy outside the spaced checkout used by verify.

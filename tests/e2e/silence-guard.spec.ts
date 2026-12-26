@@ -42,11 +42,11 @@ import { MAC_ONLY_TAG } from "./tags";
  * stand-in, and the guard counts ten times as fast.
  */
 
-const SPEED = Number(process.env.INFINITARY_JOURNEY_GUARD_SPEED ?? 10);
+const SPEED = Number(process.env.HEYGM_JOURNEY_GUARD_SPEED ?? 10);
 const TIMES = silenceTimesAt(SPEED);
 /** Past the end of a paused server by half as long again. */
 const PAST_THE_END = 1.5 * TIMES.endAfter;
-const GUARD = { INFINITARY_SILENCE_GUARD: String(SPEED) };
+const GUARD = { HEYGM_SILENCE_GUARD: String(SPEED) };
 const LABEL = runLabelOf("dev");
 const COMPUTER = "Studio Mac";
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -109,7 +109,7 @@ const guardLog = (dataDir: string) => {
 };
 
 const silentLines = async (page: Page) =>
-  (await page.evaluate(() => window.infinitary.feed.recent()))
+  (await page.evaluate(() => window.heygm.feed.recent()))
     .map((line) => line.text)
     .filter((text) => text.includes("woken") || text.includes("so it was restarted"));
 
@@ -135,16 +135,16 @@ test("a first mate that stays paused is restarted once, and not again within the
   test.setTimeout(180_000 + 12 * TIMES.endAfter);
   const provider = await startMockProvider({ scenarios: [heldMoveTurn] });
   try {
-    const userDataDir = scratchDir("infinitary-silence-guard-");
+    const userDataDir = scratchDir("heygm-silence-guard-");
     guardedFolders.push(userDataDir);
     seedMockModelCatalog(userDataDir, mockModelsJson(provider.port));
-    const homeDir = scratchDir("infinitary-silence-guard-home-");
+    const homeDir = scratchDir("heygm-silence-guard-home-");
     standIn = serviceManagerStandIn(homeDir);
     standIn.switches(LABEL, ["--inspect=0"]);
     const opened = await launchApp({
       userDataDir,
       homeDir,
-      env: { ...standIn.env, ...GUARD, INFINITARY_WINDOW_STARTS_RUN: "1" },
+      env: { ...standIn.env, ...GUARD, HEYGM_WINDOW_STARTS_RUN: "1" },
     });
     const { page } = opened;
     const manager = standIn;
@@ -212,7 +212,7 @@ test("a first mate the system pauses once goes on in the same process with the t
   test.setTimeout(240_000 + 4 * TIMES.wakeAfter);
   const provider = await startMockProvider({ scenarios: [heldMoveTurn] });
   try {
-    const userDataDir = scratchDir("infinitary-silence-woken-");
+    const userDataDir = scratchDir("heygm-silence-woken-");
     seedMockModelCatalog(userDataDir, mockModelsJson(provider.port));
     const ran = run(await runEnv(userDataDir, GUARD), [], ["--inspect=0"]);
     await ran.started();
@@ -240,9 +240,9 @@ test("a first mate the system pauses once goes on in the same process with the t
       // refused until it has reached it again.
       await expect(async () => {
         const outcome = await page.evaluate(async (wanted) => {
-          const { tasks } = await window.infinitary.tasks.board();
+          const { tasks } = await window.heygm.tasks.board();
           const id = tasks.find((task) => task.title === wanted)?.id;
-          return id ? (await window.infinitary.tasks.detail(id))?.outcome : null;
+          return id ? (await window.heygm.tasks.detail(id))?.outcome : null;
         }, title);
         expect(outcome).toContain(HELD_MOVE_TURN_REPORT);
       }).toPass({ timeout: 60_000 });
@@ -265,13 +265,13 @@ const NOT_ANSWERING = {
 test("a first mate whose main thread is stuck or busy is never restarted, and one stopped with a signal is not even woken", async () => {
   test.setTimeout(180_000 + 2 * PAST_THE_END);
   const start = async () => {
-    const userDataDir = scratchDir("infinitary-silence-runs-");
+    const userDataDir = scratchDir("heygm-silence-runs-");
     // Marked as its service manager's own, so nothing but what the guard reads keeps it from an end.
     const manager = serviceManagerStandIn(userDataDir);
     const env = await runEnv(userDataDir, {
       ...manager.env,
       ...GUARD,
-      INFINITARY_RUN_AGENT: LABEL,
+      HEYGM_RUN_AGENT: LABEL,
     });
     const ran = run(env, [], ["--inspect=0"]);
     await ran.started();
@@ -315,7 +315,7 @@ test("a computer that runs work is restarted once by its background when it stay
     const { page } = launched;
     const me = user();
     guardedFolders.push(me.dataDir);
-    const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+    const { link } = await page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
     const joined = await joinHome({
       text: link,
       dataDir: me.dataDir,
@@ -329,7 +329,7 @@ test("a computer that runs work is restarted once by its background when it stay
       expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.devices.list())).find(
+            (await page.evaluate(() => window.heygm.devices.list())).find(
               (device) => device.name === COMPUTER,
             )?.inReach,
           { timeout: 60_000 },

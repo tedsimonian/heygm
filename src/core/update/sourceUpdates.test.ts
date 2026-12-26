@@ -34,7 +34,7 @@ const run = (cwd: string, ...args: string[]) =>
 
 /** A project where it lives (a bare repository) and the person's own clone of main. */
 function project() {
-  const base = scratchDir("infinitary-source-update-");
+  const base = scratchDir("heygm-source-update-");
   const seed = join(base, "seed");
   run(base, "init", "--quiet", "--initial-branch=main", seed);
   writeFileSync(join(seed, "README.md"), "one\n");
@@ -58,7 +58,7 @@ function checker(
   copy: string,
   options: { work?: CrewWorkForUpdate; last?: StarterSession["last"] } = {},
 ) {
-  const starterDir = scratchDir("infinitary-starter-");
+  const starterDir = scratchDir("heygm-starter-");
   const session: StarterSession = {
     root: copy,
     commit: run(copy, "rev-parse", "HEAD"),
@@ -162,7 +162,7 @@ describe("a copy run from source", () => {
     let hold: Promise<void> | undefined;
     let held = false;
     const updates = createSourceUpdateChecker({
-      starterDir: scratchDir("infinitary-starter-"),
+      starterDir: scratchDir("heygm-starter-"),
       session: {
         root: copy,
         commit: run(copy, "rev-parse", "HEAD"),

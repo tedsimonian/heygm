@@ -11,7 +11,7 @@ export const HOST_MODULES = "scripts/phone-card-modules.generated.json";
  * shared modules a card's own face is built from, as INF-16773 measured them. The catalog's words are not here: a
  * changed message reaches the parts whose code calls it (wordsReach).
  */
-const CARD_CODE = /^(?:ios\/Infinitary\/CardRuntime\/|src\/renderer\/src\/(?:cards|plugins|design)\/|src\/shared\/(?:plugins|share)\/|src\/shared\/i18n\/(?!messages|translations)|src\/shared\/(?:card[A-Za-z]*|cards|linkify|taskKeys|welcome|tradeoffChart)\.ts$)/;
+const CARD_CODE = /^(?:ios\/HeyGM\/CardRuntime\/|src\/renderer\/src\/(?:cards|plugins|design)\/|src\/shared\/(?:plugins|share)\/|src\/shared\/i18n\/(?!messages|translations)|src\/shared\/(?:card[A-Za-z]*|cards|linkify|taskKeys|welcome|tradeoffChart)\.ts$)/;
 
 export const cardCode = (path: string) => CARD_CODE.test(path);
 

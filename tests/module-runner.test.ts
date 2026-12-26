@@ -23,7 +23,7 @@ function offlineEnv(home: string): NodeJS.ProcessEnv {
     HOME: home,
     CFFIXED_USER_HOME: home,
     PI_OFFLINE: "1",
-    INFINITARY_LOCAL_CODESIGN_DIR: join(home, "codesign"),
+    HEYGM_LOCAL_CODESIGN_DIR: join(home, "codesign"),
   });
 }
 
@@ -46,7 +46,7 @@ describe("offline core module loading", () => {
   it("imports aliases and lazy core dependencies in concurrent runners without any listener", async ({
     signal,
   }) => {
-    const home = scratchDir("infinitary-module-runner-");
+    const home = scratchDir("heygm-module-runner-");
     const fixture = join(home, "lazy-core.ts");
     writeFileSync(
       fixture,
@@ -97,7 +97,7 @@ console.log(JSON.stringify({ runners: runners.length, tasks: 0, listeners: 0, cl
   it("exports and imports task records through the real command while the shared port is occupied", async ({
     signal,
   }) => {
-    const home = scratchDir("infinitary-module-command-");
+    const home = scratchDir("heygm-module-command-");
     const releasePort = await occupyWebSocketPort();
     const script = join(REPO_ROOT, "scripts/export-tasks.ts");
     const out = join(home, "tasks.jsonl");
@@ -110,7 +110,7 @@ console.log(JSON.stringify({ runners: runners.length, tasks: 0, listeners: 0, cl
       expect(exported.stdout).toMatch(/^wrote \d+ lines to /);
       expect(exported.stderr).toBe("");
       const lines = readFileSync(out, "utf8").trim().split("\n");
-      expect(JSON.parse(lines[0] as string)).toMatchObject({ format: "infinitary-tasks/1" });
+      expect(JSON.parse(lines[0] as string)).toMatchObject({ format: "heygm-tasks/1" });
       const imported = await run(
         process.execPath,
         [script, "--user-data", join(home, "target"), "--import", out],

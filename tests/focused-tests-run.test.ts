@@ -25,12 +25,12 @@ const COLD_VITEST_BUDGET_MS = 90_000;
 function focusedTest(shellEnv: NodeJS.ProcessEnv, clone: string) {
   const env: NodeJS.ProcessEnv = {
     ...shellEnv,
-    TMPDIR: scratchDir("infinitary-focused-tmp-"),
+    TMPDIR: scratchDir("heygm-focused-tmp-"),
     GIT_DIR: join(clone, ".git"),
     NO_COLOR: "1",
   };
   delete env.FORCE_COLOR;
-  delete env.INFINITARY_UNIT_TEMP_ROOT_OWNED;
+  delete env.HEYGM_UNIT_TEMP_ROOT_OWNED;
   return start(
     process.execPath,
     [join(repoRoot, "scripts", "vitest-run.ts"), "--focused", "tests/job-cores.test.ts"],
@@ -44,7 +44,7 @@ describe("a conflict repair's focused tests", () => {
   }, async () => {
     const { shell } = await computerLine();
     const { root, git, own, practice } = batchedProject();
-    git("fetch", "-q", "origin", "refs/infinitary/practice/p1");
+    git("fetch", "-q", "origin", "refs/heygm/practice/p1");
     git("checkout", "-q", "-b", "inf/rebuilt", "FETCH_HEAD");
     own("src/core/own.ts");
     const run = focusedTest(shell("rebuild"), join(root, "work"));

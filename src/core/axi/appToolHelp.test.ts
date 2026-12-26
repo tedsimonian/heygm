@@ -397,14 +397,12 @@ describe("task command help gives back what each typed tool's schema gives", () 
   });
 
   it("shows progress's plan states and the story's fields, the shapes the evaluation saw refused", async () => {
-    const progress = decode(
-      await helpText("infinitary-task-axi", ["progress", "--help"]),
-    ) as VerbHelp;
+    const progress = decode(await helpText("heygm-task-axi", ["progress", "--help"])) as VerbHelp;
     expect(rows(progress).find((row) => row.flag === "--plan")?.type).toBe(
       "{label: string; short: string; state: 'done'|'current'|'next'|'skipped'}[]",
     );
     for (const verb of ["prepare", "merge-card"]) {
-      const help = decode(await helpText("infinitary-change-axi", [verb, "--help"])) as VerbHelp;
+      const help = decode(await helpText("heygm-change-axi", [verb, "--help"])) as VerbHelp;
       const story = rows(help).find((row) => row.flag === "--story")?.type ?? "";
       for (const field of [
         "why: string[]",
@@ -421,7 +419,7 @@ describe("task command help gives back what each typed tool's schema gives", () 
   // length neither help stated.
   it("states how long a story's risk reason may be in prepare's and merge-card's concise help", async () => {
     for (const verb of ["prepare", "merge-card"]) {
-      const help = decode(await helpText("infinitary-change-axi", [verb, "--help"])) as {
+      const help = decode(await helpText("heygm-change-axi", [verb, "--help"])) as {
         fields?: { path: string; description: string }[];
       };
       expect(help.fields?.find((field) => field.path === "story.risk")?.description, verb).toBe(
@@ -432,14 +430,14 @@ describe("task command help gives back what each typed tool's schema gives", () 
 
   // Intent: outside issue #1521's fix: queries guessed table names, since only --full named the views.
   it("names every view a query may read in sql's concise help", async () => {
-    const help = decode(await helpText("infinitary-task-axi", ["sql", "--help"])) as VerbHelp;
+    const help = decode(await helpText("heygm-task-axi", ["sql", "--help"])) as VerbHelp;
     const query = rows(help).find((row) => row.flag === "--query")?.description ?? "";
     expect(query.match(/v_\w+_v\d+/g)).toEqual([...SQL_AGENT_VIEWS]);
   });
 
   it("gives merge-card's story the same shape as prepare's story", async () => {
     const shape = async (verb: string): Promise<string | undefined> =>
-      rows(decode(await helpText("infinitary-change-axi", [verb, "--help"])) as VerbHelp).find(
+      rows(decode(await helpText("heygm-change-axi", [verb, "--help"])) as VerbHelp).find(
         (row) => row.flag === "--story",
       )?.type;
     expect(await shape("merge-card")).toBe(await shape("prepare"));
@@ -525,10 +523,10 @@ describe("task command help gives back what each typed tool's schema gives", () 
    */
   it("keeps the example a description opens with, as forge read's --path does", async () => {
     const read = VERBS.find(
-      (entry) => entry.command === "infinitary-forge-axi" && entry.verb === "read",
+      (entry) => entry.command === "heygm-forge-axi" && entry.verb === "read",
     );
     const properties = read?.spec.parameters.properties as Record<string, { description?: string }>;
-    const concise = decode(await helpText("infinitary-forge-axi", ["read", "--help"])) as VerbHelp;
+    const concise = decode(await helpText("heygm-forge-axi", ["read", "--help"])) as VerbHelp;
     const path = rows(concise).find((row) => row.flag === "--path")?.description;
     expect(path).toMatch(/^e\.g\. \/repos\/owner\/repo\//);
     expect(path).toBe(properties.path?.description);
@@ -667,7 +665,7 @@ describe("task command help gives back what each typed tool's schema gives", () 
     process.exitCode = 0;
     try {
       await runTaskAxiCli(
-        appToolAxi("infinitary-task-axi", COMMAND_SPECS, "0.0.0-test", async () => connection),
+        appToolAxi("heygm-task-axi", COMMAND_SPECS, "0.0.0-test", async () => connection),
         ["progress", "--text", "Plan-json accepted", "--plan-json", JSON.stringify(plan)],
         { write: () => {} },
       );

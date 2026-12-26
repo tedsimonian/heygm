@@ -16,7 +16,7 @@ export function listPanelFolders(
 }
 
 /**
- * A panel from a repository's own `.infinitary` folder checked as an added
+ * A panel from a repository's own `.heygm` folder checked as an added
  * panel is (docs/project-files.md, "Panels"): its manifest, the imports the
  * compiler admits, the lint's refusals, its card views, and no server code.
  * What it asks for is what its add card names.

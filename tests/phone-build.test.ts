@@ -28,7 +28,7 @@ const OWN: PhoneBuildIdentity = {
 const PREVIOUS_COMMIT = "3bff13fba0b698741693f5a36b020c04aa8b4856";
 const shared = (over: Partial<PhoneBuildManifest> = {}): PhoneBuildManifest => ({
   ...OWN,
-  plan: "Infinitary_Infinitary_iphonesimulator27.0-arm64.xctestrun",
+  plan: "HeyGM_HeyGM_iphonesimulator27.0-arm64.xctestrun",
   sha256: "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
   ...over,
 });
@@ -100,7 +100,7 @@ describe("a shared phone build", () => {
     const folder = scratchDir("phone-build-");
     const products = join(folder, "Products");
     mkdirSync(products);
-    const plan = "Infinitary_Infinitary_iphonesimulator26.4-arm64.xctestrun";
+    const plan = "HeyGM_HeyGM_iphonesimulator26.4-arm64.xctestrun";
     copyFileSync(
       join(import.meta.dirname, "fixtures", "phone-test-plan", "xcode-26.4.json"),
       join(products, plan),
@@ -144,7 +144,7 @@ describe("the phone gate started from a task's shell", () => {
         "'url.http://127.0.0.1:61470/forge/github.com/.insteadOf=https://github.com/'",
         "'http.http://127.0.0.1:61470/.proxy='",
         "'credential.http://127.0.0.1:61470.helper='",
-        `'credential.http://127.0.0.1:61470.helper=!sh "/Applications/Infinitary.app/Contents/Resources/git-credential-infinitary"'`,
+        `'credential.http://127.0.0.1:61470.helper=!sh "/Applications/HeyGM.app/Contents/Resources/git-credential-heygm"'`,
       ].join(" "),
     );
     vi.stubEnv(GIT_KEY_ENV, key);
@@ -152,7 +152,7 @@ describe("the phone gate started from a task's shell", () => {
       { hostEnv, shellScriptEnv, GIT_KEY_ENV },
       scratchDir("phone-gate-home-"),
     );
-    expect(packageFetch).toEqual({ INFINITARY_GIT_KEY: key });
+    expect(packageFetch).toEqual({ HEYGM_GIT_KEY: key });
     expect(env).not.toHaveProperty(GIT_KEY_ENV);
   });
 });

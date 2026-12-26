@@ -3,7 +3,7 @@ title: Panels
 description: Panels sitzen links und rechts im Fenster und zeigen deine Aufgaben, die Aktivität deiner Crew und alles, was du deinen ersten Offizier bauen lässt.
 ---
 
-Ein Panel ist ein Kasten am Rand des Infinitary-Fensters.
+Ein Panel ist ein Kasten am Rand des HeyGM-Fensters.
 Panels sitzen auf zwei Leisten, einer links und einer rechts, rund um deine Unterhaltung mit deinem ersten Offizier.
 Eine Leiste, die nichts zu zeigen hat, nimmt keinen Platz ein.
 
@@ -13,7 +13,7 @@ Ein eingeklapptes Panel kann in wenigen Worten sagen, was es enthält, zum Beisp
 
 ## Die eigenen Panels der App {#the-apps-own-panels}
 
-Infinitary bringt diese Panels mit.
+HeyGM bringt diese Panels mit.
 
 - **Aktivität**, unten auf der linken Leiste.
   Es zeigt, woran dein erster Offizier und deine Crew gerade arbeiten, Zeile für Zeile.
@@ -79,7 +79,7 @@ Du kannst ein Panel entfernen, um das du gebeten hast, oder eines, das du hinzug
 - **Mit der Tastatur.**
   Drück ⌫ auf dem Pfeil in der Kopfzeile des Panels oder auf seiner Zeile unter **Einstellungen**, **Panels**.
 
-Infinitary fragt zuerst: **Entfernen** nimmt das Panel mit seinen gespeicherten Daten weg, und **Abbrechen** behält es.
+HeyGM fragt zuerst: **Entfernen** nimmt das Panel mit seinen gespeicherten Daten weg, und **Abbrechen** behält es.
 Solange ein Crewmitglied das Panel baut, bleibt es; entferne es, sobald die Runde dieser Aufgabe endet.
 Die eigenen Panels der App lassen sich nicht entfernen, nur ausblenden, und ein Panel, das mit einem Leitfaden kam, geht, wenn du den Leitfaden ausschaltest.
 
@@ -97,7 +97,7 @@ Siehe [Tastatur](/de/keyboard/).
 
 Du kannst ein eigenes Panel bestellen.
 Sag deinem ersten Offizier, was es zeigen soll, zum Beispiel „Bau mir ein Panel, das das Wetter in Tokio zeigt“.
-Ein Crewmitglied baut es aus den eigenen Bausteinen der App, sodass es aussieht wie der Rest von Infinitary.
+Ein Crewmitglied baut es aus den eigenen Bausteinen der App, sodass es aussieht wie der Rest von HeyGM.
 
 Vielleicht hat es schon jemand gebaut: Bitte deinen ersten Offizier, die Panels durchzusehen, die andere teilen.
 Die Karte für ein solches Panel nennt das GitHub-Konto des Autors und was das Panel liest, und nichts wird hinzugefügt, bevor du **Hinzufügen** drückst.
@@ -119,7 +119,7 @@ Wenn ein früher gebautes Panel noch nicht so sendet, bitte deinen ersten Offizi
 ## Dateien, die ein Panel zeigt {#files-a-panel-shows}
 
 Ein Panel, um das du gebeten hast, kann dir ein PDF, ein Video, ein Bild oder einen Ton zeigen, zum Beispiel einen Bericht, den es für dich geholt hat.
-Drück den Knopf des Panels dafür, etwa **Zeigen**, und die Datei öffnet sich im eigenen Betrachter von Infinitary über dem Fenster.
+Drück den Knopf des Panels dafür, etwa **Zeigen**, und die Datei öffnet sich im eigenen Betrachter von HeyGM über dem Fenster.
 Blättere und zoome in einem PDF mit den Pfeiltasten und + oder -, spiel ein Video mit der Leertaste ab und drück Esc, um zum Panel zurückzukehren.
 **Sichern** kopiert die Datei in deinen Ordner Downloads.
 Das Panel behält von jeder Datei eine eigene Kopie, bis zu 2 GB, und gibt die ältesten zuerst ab.
@@ -135,7 +135,7 @@ Ein Panel liest nie den ganzen Text einer Karte oder deine Einstellungen.
 
 ## Panels aus deinen Projekten {#panels-from-your-projects}
 
-Ein Repository kann eigene Panels mitbringen, in seinem Ordner `.infinitary/panels` (siehe [Projektdateien](/de/project-files/#panels)).
+Ein Repository kann eigene Panels mitbringen, in seinem Ordner `.heygm/panels` (siehe [Projektdateien](/de/project-files/#panels)).
 Ein solches Panel kommt ausgeschaltet an.
 Öffne **Einstellungen** und dann **Panels**, und finde es unter **Aus deinen Projekten** bei seinem Projekt.
 Schalte seinen Schalter ein und wähle **Hinzufügen** auf der Karte, die nennt, was es liest und tut.
@@ -143,7 +143,7 @@ Danach wird es nur in seinem eigenen Projekt angezeigt, mit dem Namen des Projek
 
 Wenn eine neuere Version mehr lesen oder tun will, wird weiter die Version angezeigt, die du hinzugefügt hast, und ein kleiner Punkt erscheint neben ihrem Namen.
 Drück den Punkt und dann **Erlauben**, um die neue Karte zu sehen; **Hinzufügen** zeigt die neuere Version.
-Wenn du das Repository aus Infinitary entfernst, verschwinden seine Panels mit ihren gespeicherten Daten.
+Wenn du das Repository aus HeyGM entfernst, verschwinden seine Panels mit ihren gespeicherten Daten.
 
 ## Deine Panels ausschalten {#turn-your-panels-off}
 
@@ -151,7 +151,7 @@ Mit **Einstellungen**, **Allgemein**, **Deine Panels** schaltest du alle Panels 
 Die eigenen Panels der App bleiben.
 Schalt den Schalter wieder ein, um deine Panels zurückzuholen.
 
-Wenn Infinitary kurz nach dem Start zweimal schließt, schaltet es deine Panels von selbst aus, falls eines davon die Ursache war.
+Wenn HeyGM kurz nach dem Start zweimal schließt, schaltet es deine Panels von selbst aus, falls eines davon die Ursache war.
 Der Schalter sagt es dann.
 Schalt sie wieder ein, wenn du so weit bist.
 
@@ -162,7 +162,7 @@ Der Punkt erscheint, wenn die Hintergrundarbeit des Panels gestoppt oder pausier
 Bleib mit dem Zeiger auf dem Punkt, oder erreiche ihn mit Tab, um eine Zeile dazu zu sehen.
 Drück den Punkt, oder drück Enter, um seine Details zu öffnen, und nutze dann die Schaltfläche dort: **Erneut versuchen**, **Panel aktualisieren**, **Erlauben**, **Erneut fragen** oder **Ersten Offizier fragen**.
 Drück Esc, um die Details zu schließen.
-Die Infinitary-App auf deinem iPhone oder iPad zeigt denselben Punkt; tipp darauf, um die Details zu lesen.
+Die HeyGM-App auf deinem iPhone oder iPad zeigt denselben Punkt; tipp darauf, um die Details zu lesen.
 
 Du kannst ein eigenes oder hinzugefügtes Panel direkt aus der Liste entfernen, ohne die Panels wieder einzuschalten, auch im abgesicherten Modus.
 Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in **Einstellungen → Allgemein**. Wähle neben dem Panel **Entfernen** und bestätige das Entfernen.

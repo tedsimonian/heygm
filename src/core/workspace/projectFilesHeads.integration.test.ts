@@ -45,14 +45,14 @@ describe("a project-files look that fetches nothing", () => {
   });
 
   function isolated() {
-    vi.stubEnv("HOME", scratchDir("infinitary-project-heads-home-"));
+    vi.stubEnv("HOME", scratchDir("heygm-project-heads-home-"));
     vi.stubEnv("GIT_CONFIG_GLOBAL", "/dev/null");
     vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
   }
 
   it("asks no git of a project with no origin while main stays, and reads main again once it moves", async () => {
     isolated();
-    const dir = scratchDir("infinitary-project-heads-local-");
+    const dir = scratchDir("heygm-project-heads-local-");
     run(dir, "init", "--quiet", "--initial-branch=main");
     const first = commit(dir, "first");
     const service = new WorkspaceService({} as never, { pool: false });
@@ -69,10 +69,10 @@ describe("a project-files look that fetches nothing", () => {
 
   it("asks no git of a clone while origin's main stays, and reads it again once a fetch moves it", async () => {
     isolated();
-    const upstream = scratchDir("infinitary-project-heads-upstream-");
+    const upstream = scratchDir("heygm-project-heads-upstream-");
     run(upstream, "init", "--quiet", "--initial-branch=main");
     const first = commit(upstream, "first");
-    const dir = scratchDir("infinitary-project-heads-clone-");
+    const dir = scratchDir("heygm-project-heads-clone-");
     run(dir, "clone", "--quiet", upstream, ".");
     const service = new WorkspaceService({} as never, { pool: false });
     expect(await service.projectFilesHead(dir, false)).toBe(first);
@@ -88,7 +88,7 @@ describe("a project-files look that fetches nothing", () => {
 
   it("asks one listing git after git packs its refs with none moving, then none again", async () => {
     isolated();
-    const dir = scratchDir("infinitary-project-heads-packed-");
+    const dir = scratchDir("heygm-project-heads-packed-");
     run(dir, "init", "--quiet", "--initial-branch=main");
     const first = commit(dir, "first");
     const service = new WorkspaceService({} as never, { pool: false });

@@ -27,7 +27,7 @@ Replay's `--supervision` option preserves these archives only when exporting a f
 
 ## The gate and redaction
 
-It moves transcripts, so it uses Observe's development gate (`isDevObserveEnabled` in `src/core/observe/gate.ts`, `docs/dev-observe.md` "Hard gate") exactly as C4 does, checked **before a single file is read**: an unpackaged build, or `INFINITARY_DEV_OBSERVE=1`.
+It moves transcripts, so it uses Observe's development gate (`isDevObserveEnabled` in `src/core/observe/gate.ts`, `docs/dev-observe.md` "Hard gate") exactly as C4 does, checked **before a single file is read**: an unpackaged build, or `HEYGM_DEV_OBSERVE=1`.
 A blocked run reads nothing and exits 3.
 Every record goes through `redactDeep` as a whole on the way out, so a key in a nested tool result or an argument never survives.
 

@@ -10,7 +10,7 @@ import type { FileReport } from "../../scripts/read-ledger.ts";
  * Records which project files each unit test file reads through node:fs, for
  * the ledger the unit test chooser selects by (scripts/read-ledger.ts,
  * docs/testing.md, "The read ledger"). It does nothing unless a run names a
- * folder in INFINITARY_READ_LEDGER_DIR, which only verify.yml's Linux unit
+ * folder in HEYGM_READ_LEDGER_DIR, which only verify.yml's Linux unit
  * groups do. Each test file writes one report there when it ends.
  *
  * The unit groups share a worker's modules between files (`isolate: false`),
@@ -21,8 +21,8 @@ import type { FileReport } from "../../scripts/read-ledger.ts";
  * A helper whose function the evaluated module called is recorded apart, as
  * called, which only a test no run records is chosen by.
  */
-const DIR = process.env.INFINITARY_READ_LEDGER_DIR;
-const KEY = Symbol.for("infinitary.tests.readRecorder");
+const DIR = process.env.HEYGM_READ_LEDGER_DIR;
+const KEY = Symbol.for("heygm.tests.readRecorder");
 const holder = globalThis as { [KEY]?: () => void };
 
 const root = process.cwd();

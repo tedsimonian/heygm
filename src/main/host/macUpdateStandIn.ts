@@ -6,14 +6,14 @@ import { settingFrom } from "@shared/envSettings";
 
 /**
  * A direct Mac copy's update, stood in for a development or test run that
- * names a version (`INFINITARY_MAC_UPDATE_STAND_IN`): the release feed offers
+ * names a version (`HEYGM_MAC_UPDATE_STAND_IN`): the release feed offers
  * it, the download finishes at once, after as many failed ones as
- * `INFINITARY_MAC_UPDATE_STAND_IN_FAILS` names, and the install, where a release would
+ * `HEYGM_MAC_UPDATE_STAND_IN_FAILS` names, and the install, where a release would
  * quit and replace the copy, replaces nothing and never answers, so the
  * real update controller, the crew's save and every request around them run
  * as a release's would (tests/e2e/home-update.spec.ts,
  * tests/e2e/app-follows-home.spec.ts). The copy carries a disk image's
- * receipt unless `INFINITARY_MAC_UPDATE_STAND_IN_RECEIPT` names another,
+ * receipt unless `HEYGM_MAC_UPDATE_STAND_IN_RECEIPT` names another,
  * which reads as a release copy with that receipt would, an unconfirmed one
  * for any word no receipt has. A packaged build always uses the real driver.
  */

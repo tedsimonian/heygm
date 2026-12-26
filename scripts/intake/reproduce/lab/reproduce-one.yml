@@ -46,7 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: infinitary-labs/infinitary-apps
+          repository: tedsimonian/heygm
           ref: ${{ inputs.scripts }}
           path: method
           persist-credentials: false
@@ -56,7 +56,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: infinitary-labs/infinitary-apps
+          repository: tedsimonian/heygm
           ref: refs/tags/${{ inputs.tag }}
           path: app
           persist-credentials: false
@@ -138,7 +138,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: infinitary-labs/infinitary-apps
+          repository: tedsimonian/heygm
           ref: ${{ inputs.scripts }}
           persist-credentials: false
           sparse-checkout: scripts/intake
@@ -179,14 +179,14 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: infinitary-labs/infinitary-apps
+          repository: tedsimonian/heygm
           ref: ${{ inputs.scripts }}
           path: method
           persist-credentials: false
           sparse-checkout: scripts/intake
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: infinitary-labs/infinitary-apps
+          repository: tedsimonian/heygm
           ref: refs/tags/${{ inputs.tag }}
           path: app
           persist-credentials: false

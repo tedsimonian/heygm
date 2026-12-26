@@ -177,7 +177,7 @@ it("refreshes the lists when the machine's own lists cannot plan the install", (
 });
 
 it("always installs a .deb file, over an older copy too", () => {
-  const deb = "dist/infinitary_1.0.0_amd64.deb";
+  const deb = "dist/heygm_1.0.0_amd64.deb";
   const result = install([deb], { output: ALL_THERE, status: 0 });
   expect(result.status).toBe(0);
   // The file names the build to install, so no plan can skip it.
@@ -190,7 +190,7 @@ it("always installs a .deb file, over an older copy too", () => {
 });
 
 it("refreshes only Ubuntu's own sources, so a source the image's maker added cannot fail the install", () => {
-  const deb = "/home/runner/work/_temp/linux-packages/infinitary-0.8.20-alpha.241-linux-amd64.deb";
+  const deb = "/home/runner/work/_temp/linux-packages/heygm-0.8.20-alpha.241-linux-amd64.deb";
   const result = install([deb], { output: ALL_THERE, status: 0 }, { microsoftRefuses: true });
   expect(result.status).toBe(0);
   expect(result.calls.slice(-3)).toEqual([

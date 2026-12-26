@@ -822,7 +822,7 @@ describe("a Bitbucket Cloud batch merge", () => {
   });
 
   it("reads only the signed-in account's own top comments that open with the marker", async () => {
-    const MARKER = "<!-- infinitary:batch-stories -->";
+    const MARKER = "<!-- heygm:batch-stories -->";
     const { forge, sent } = standIn({
       "GET /user?fields=account_id": () => Response.json({ account_id: "557058:crew" }),
       [`GET ${REPO}/pullrequests/7/comments?pagelen=100&sort=id&fields=next,values.id,values.deleted,values.user.account_id,values.content.raw,values.inline,values.parent.id`]:

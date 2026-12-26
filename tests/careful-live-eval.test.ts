@@ -430,11 +430,11 @@ try {
         const brief = await readFile(join(packet, name, "brief.md"), "utf8");
         // Every brief, the reviewer's included, names the merge card's tool.
         if (arm === "commands") {
-          expect(brief).toContain("infinitary-change-axi merge-card");
+          expect(brief).toContain("heygm-change-axi merge-card");
           expect(brief).not.toMatch(/show_merge_card|emit_card/);
         } else {
           expect(brief).toContain("show_merge_card");
-          expect(brief).not.toMatch(/infinitary-[a-z]+-axi/);
+          expect(brief).not.toMatch(/heygm-[a-z]+-axi/);
         }
       }
     }

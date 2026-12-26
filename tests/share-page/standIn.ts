@@ -4,7 +4,7 @@ import type { Duplex } from "node:stream";
 import { type WebSocket, WebSocketServer } from "ws";
 
 /**
- * A stand-in for the share service (the infinitary-infra repository's `docs/share-service.md` is the contract it
+ * A stand-in for the share service (the heygm-infra repository's `docs/share-service.md` is the contract it
  * follows), for the page's browser tests on computers that cannot run the service itself: GitHub's runners cannot
  * reach that private repository. It keeps links in memory and answers the routes the page and an author's app use,
  * with the service's own rules for what a viewer sees: a question's split only once that browser voted on it, a vote

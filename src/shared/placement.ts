@@ -663,7 +663,7 @@ export function placementFloorHold(
 const REJECTION_WORDS: Record<PlacementRejection, string> = {
   "requirements-invalid": "requirements could not be resolved",
   "out-of-reach": "out of reach",
-  "older-firstmate": "has an older Infinitary",
+  "older-firstmate": "has an older HeyGM",
   "work-disabled": "not taking work",
   // i18n-exempt: an English reason the record's candidate lines and the crew read, as this table's others are
   "outside-hours": "outside the hours it takes work the app sends it",

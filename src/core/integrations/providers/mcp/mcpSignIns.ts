@@ -461,7 +461,7 @@ export function mcpSignIns(
     const keys = options.keys;
     if (!open || !keys?.shown())
       throw new McpConnectError(
-        `${name} asks for a sign-in, which Infinitary keeps in Secrets. Secrets is not offered on this computer.`,
+        `${name} asks for a sign-in, which HeyGM keeps in Secrets. Secrets is not offered on this computer.`,
       );
     const choice = handle.app;
     // Another row's app, used again for a second account: only one this
@@ -532,7 +532,7 @@ export function mcpSignIns(
         issued.accessToken,
       );
       throw new McpConnectError(
-        "Infinitary keeps a server's sign-in in Secrets, which is locked, not set up or cannot open now. Unlock or set it up in Settings → Secrets.",
+        "HeyGM keeps a server's sign-in in Secrets, which is locked, not set up or cannot open now. Unlock or set it up in Settings → Secrets.",
       );
     }
     // An attempt whose wait ended while it kept its keys never takes the

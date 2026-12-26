@@ -1,14 +1,14 @@
 ---
 title: CI が一度に少しの実行しか受けられないとき
-description: プロジェクト自身の CI ファイルで、プロジェクトのチェックの実行をランナーが受けられる数に抑える方法と、そのキューで待つ実行を Infinitary がどう読むかを説明します。
+description: プロジェクト自身の CI ファイルで、プロジェクトのチェックの実行をランナーが受けられる数に抑える方法と、そのキューで待つ実行を HeyGM がどう読むかを説明します。
 ---
 
 乗組員がブランチをプッシュするたびに、またあなたが承認した変更の一括プルリクエストのたびに、プロジェクトのチェックの実行が始まります。
 CI のランナーが少ないと、こうした実行がたまり、互いを遅くすることがあります。
-Infinitary は独自の上限を持ちません。上限はプロジェクトの CI ファイルにあり、CI が人も含めた全員に適用します。
+HeyGM は独自の上限を持ちません。上限はプロジェクトの CI ファイルにあり、CI が人も含めた全員に適用します。
 このページでは、GitHub Actions、GitLab CI、Bitbucket Pipelines 用の行を紹介します。
 
-## Infinitary が待機中の実行をどう読むか {#how-infinitary-reads-a-waiting-run}
+## HeyGM が待機中の実行をどう読むか {#how-heygm-reads-a-waiting-run}
 
 別の実行が終わるまで CI が待たせている実行は、実行中ではなく、CI のキューで待機中として読まれます。
 タスクのチェックの行、マージカードのチェック、一括プルリクエスト パネル、そして乗組員が読む内容のすべてが、「CI のキューで 40分 待機中」のように、待った時間とともにそう伝えます。
@@ -25,7 +25,7 @@ Infinitary は独自の上限を持ちません。上限はプロジェクトの
 チェックを実行するワークフローに `concurrency` ブロックを追加します。
 1つ目のグループは、同じブランチの置き換えられたバージョンを止めます。乗組員がもう一度プッシュすると、古いバージョンの実行はキャンセルされます。
 2つ目のグループはジョブに付け、重い実行を一度に1つだけ通し、ほかは順番に待たせます。
-一括プルリクエストは名前が `infinitary-batch/` で始まるブランチを使うため、一括プルリクエストには専用の枠ができ、タスクの実行の後ろで待つことはありません。
+一括プルリクエストは名前が `heygm-batch/` で始まるブランチを使うため、一括プルリクエストには専用の枠ができ、タスクの実行の後ろで待つことはありません。
 
 ```yaml
 concurrency:
@@ -36,7 +36,7 @@ jobs:
   test:
     concurrency:
       # one heavy run at a time; the batch in its own place
-      group: heavy-${{ startsWith(github.head_ref || github.ref_name, 'infinitary-batch/') && 'batch' || 'other' }}
+      group: heavy-${{ startsWith(github.head_ref || github.ref_name, 'heygm-batch/') && 'batch' || 'other' }}
       queue: max
 ```
 
@@ -49,7 +49,7 @@ jobs:
 ### 共有のグループでは queue: max を残す {#keep-queue-max-on-a-shared-group}
 
 `queue: max` がないと、GitHub はグループ内で待つ実行を1つしか残しません。新しく待ち始めた実行が古いほうをキャンセルします。
-Infinitary はキャンセルされたチェックを失敗として読むため、こうしてキャンセルされた一括プルリクエストの実行は、もう一度実行されるまでその一括プルリクエストを保留にします。
+HeyGM はキャンセルされたチェックを失敗として読むため、こうしてキャンセルされた一括プルリクエストの実行は、もう一度実行されるまでその一括プルリクエストを保留にします。
 
 ## GitLab CI {#gitlab-ci}
 
@@ -62,7 +62,7 @@ workflow:
   auto_cancel:
     on_new_commit: interruptible
   rules:
-    - if: $CI_COMMIT_BRANCH =~ /^infinitary-batch\//
+    - if: $CI_COMMIT_BRANCH =~ /^heygm-batch\//
       variables:
         RUN_PLACE: batch
     - when: always
@@ -81,7 +81,7 @@ test:
 ## Bitbucket Pipelines {#bitbucket-pipelines}
 
 ステップに `concurrency-group` を付けると、リポジトリ全体でグループのステップが一度に1つだけ実行され、ほかは待ちます。
-`infinitary-batch/` ブランチのステップには、専用のグループを付けます。
+`heygm-batch/` ブランチのステップには、専用のグループを付けます。
 
 ```yaml
 pipelines:
@@ -92,7 +92,7 @@ pipelines:
         script:
           - ./run-tests
   branches:
-    "infinitary-batch/**":
+    "heygm-batch/**":
       - step:
           name: Test
           concurrency-group: heavy-batch

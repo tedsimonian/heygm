@@ -34,7 +34,7 @@ import { pressKey, untilFocused } from "./windowKeys";
  */
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires the fixture argument before testInfo.
 test("failed merge checks carry head-bound verdicts with keyboard-readable evidence", async ({}, testInfo) => {
-  const home = scratchDir("infinitary-check-verdict-picture-");
+  const home = scratchDir("heygm-check-verdict-picture-");
   const db = openDatabase(home);
   const tasks = new TaskService({ db });
   const worktreeDir = join(home, "worktree");
@@ -184,7 +184,7 @@ test("failed merge checks carry head-bound verdicts with keyboard-readable evide
     const laterAt = delivery.ciAt + 60_000;
     const later = checksRestWords(checksSpanOf(delivery), laterAt);
     expect(later).not.toBe(title);
-    const cards = await launched.page.evaluate(() => window.infinitary.cards.list());
+    const cards = await launched.page.evaluate(() => window.heygm.cards.list());
     const refreshed = cards.map((card) => ({
       ...card,
       body: readAgain(

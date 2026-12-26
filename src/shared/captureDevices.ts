@@ -3,7 +3,7 @@ import type { MessageName } from "./i18n/messages.generated";
 /**
  * What a crewmate's program on a Mac is stopped for opening
  * (docs/macos-privacy.md, "A crewmate's program and the microphone"): the
- * permission a person gave Infinitary for its own use, which macOS passes to
+ * permission a person gave HeyGM for its own use, which macOS passes to
  * every program the app starts. This is the one list the watch, the notice
  * and the wake read; an entry here is all another device needs, beside its
  * catalog lines. The key is what a computer sends its home, and `service` is

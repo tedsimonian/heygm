@@ -13,8 +13,9 @@ type Job = {
   uses?: string;
   with?: Record<string, unknown>;
 };
-const release = (loadYamlFile(".github/workflows/release.yml") as { jobs: Record<string, Job> })
-  .jobs;
+const release = (
+  loadYamlFile(".github/upstream-workflows/release.yml") as { jobs: Record<string, Job> }
+).jobs;
 const job = (id: string) => {
   const found = release[id];
   if (!found?.if) throw new Error(`release.yml must have a ${id} job with a condition`);
@@ -83,7 +84,7 @@ describe("an alpha cut's retry of a hosted Mac lane GitHub never placed", () => 
                     // A cut that reuses main's journeys names the run it reuses.
                     main_run:
                       reused === "true"
-                        ? "https://github.com/infinitary-labs/infinitary/actions/runs/41600000001"
+                        ? "https://github.com/tedsimonian/heygm/actions/runs/41600000001"
                         : "",
                     installer_source: "",
                   },

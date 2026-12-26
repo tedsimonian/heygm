@@ -81,12 +81,12 @@ export type ProjectSetupsOptions = {
   /** How long the folder check waits on a read macOS may hold for a person; `FOLDER_READ_LIMIT_MS` unless a test names one. */
   folderReadLimitMs?: number;
   /**
-   * How many runbooks a folder's own `.infinitary/runbooks/` brings at its
+   * How many runbooks a folder's own `.heygm/runbooks/` brings at its
    * default branch (docs/project-files.md, "Runbooks"), which arrive off;
    * absent or failing, the card counts none.
    */
   runbooksIn?: (path: string) => Promise<number>;
-  /** How many panels its `.infinitary/panels/` brings there (docs/project-files.md, "Panels"), which arrive off. */
+  /** How many panels its `.heygm/panels/` brings there (docs/project-files.md, "Panels"), which arrive off. */
   panelsIn?: (path: string) => Promise<number>;
 };
 
@@ -107,7 +107,7 @@ function specKey(spec: RepoSetupSpec): string {
 export type SetupFolderComputers = {
   /** Reads one now, or refuses in words that say what passes (`folderComputersOf`). */
   at: FolderComputers;
-  /** Those in reach whose Infinitary bundles a folder, asked for folders with a similar name. */
+  /** Those in reach whose HeyGM bundles a folder, asked for folders with a similar name. */
   reachable: () => readonly { id: string; name: string }[];
   /** The home as every place names it, which names no other computer. */
   homeName: () => string | undefined;

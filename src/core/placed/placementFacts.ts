@@ -81,7 +81,7 @@ export function windowsMachineIdentity(regAnswer: string): string | null {
   const guid = /^\s*MachineGuid\s+REG_SZ\s+(\S+)\s*$/im.exec(regAnswer)?.[1];
   if (!guid || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(guid)) return null;
   if (/^[0f-]+$/i.test(guid)) return null;
-  return identityHash(`infinitary-windows-machine-v1:${guid.toLowerCase()}`);
+  return identityHash(`heygm-windows-machine-v1:${guid.toLowerCase()}`);
 }
 
 /** A firmware UUID, refusing the placeholders unset firmware reports. */

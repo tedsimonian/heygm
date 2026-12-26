@@ -74,7 +74,7 @@ afterEach(() => {
 
 /** Two Claude accounts on each computer, `max` and `pro`, with one task mid-turn on each. */
 function world(here: Record<"max" | "pro", Standing>, there: Record<"max" | "pro", Standing>) {
-  const dir = scratchDir("infinitary-spent-look-");
+  const dir = scratchDir("heygm-spent-look-");
   const accountsDir = join(dir, "accounts");
   for (const id of ["max", "pro"]) {
     const folder = join(accountsDir, CLAUDE_PROVIDER_ID, id);

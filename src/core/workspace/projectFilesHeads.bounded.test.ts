@@ -250,7 +250,7 @@ function run(dir: string, args: string[], input?: string): Promise<string> {
 
 /** A folder whose commits A, B and D no branch holds yet, checked out on feature with no origin. */
 async function folder(): Promise<{ dir: string; sha: Record<Commit, string> }> {
-  const dir = scratchDir("infinitary-project-heads-");
+  const dir = scratchDir("heygm-project-heads-");
   await run(dir, ["init", "--quiet", "--initial-branch=feature"]);
   const tree = await run(dir, ["mktree"], "");
   const a = await run(dir, ["commit-tree", tree, "-m", "A"]);
@@ -305,7 +305,7 @@ describe("a project-files look over every one-step move", { timeout: 145_000 }, 
   // One test for each way of keeping refs, so each carries one budget's work (docs/test-cohorts.md, "Budgets").
   for (const refs of ["files", "packed"] as const)
     it(`answers what a full read of the default branch gives, from a look that read the start once or twice, with refs ${refs === "files" ? "in their own files" : "packed"}`, async () => {
-      vi.stubEnv("HOME", scratchDir("infinitary-project-heads-home-"));
+      vi.stubEnv("HOME", scratchDir("heygm-project-heads-home-"));
       vi.stubEnv("GIT_CONFIG_GLOBAL", "/dev/null");
       vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
       const wrong: string[] = [];

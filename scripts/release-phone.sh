@@ -19,7 +19,7 @@ VERSION="$PHONE_VERSION"
 BUILD_NUMBER="$(sed -n 's/^build_number=//p' <<< "$request")"
 : "${BUILD_NUMBER:?Missing resolved phone build number}"
 
-work="$(mktemp -d "$RUNNER_TEMP/infinitary-ios-release.XXXXXX")"
+work="$(mktemp -d "$RUNNER_TEMP/heygm-ios-release.XXXXXX")"
 if [[ -n "${GITHUB_ENV:-}" ]]; then printf 'PHONE_RELEASE_WORK=%s\n' "$work" >> "$GITHUB_ENV"; fi
 cleanup() { rm -rf "$work"; }
 trap cleanup EXIT
@@ -27,7 +27,7 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 umask 077
 key_path="$(node scripts/phone-release.ts prepare-key "$work/private-keys")"
-archive="$work/Infinitary.xcarchive"
+archive="$work/HeyGM.xcarchive"
 export_path="$work/export"
 
 # Build embedded libtailscale (BSD-3-Clause) for iOS with Tailscale log upload compiled out (INF-9620 part 2).
@@ -35,31 +35,31 @@ bash scripts/build-phone-tailscale.sh --out "$work/libtailscale" --target ios
 tailscale_args=(
   "LIBRARY_SEARCH_PATHS=\$(inherited) \"$work/libtailscale\""
   "OTHER_LDFLAGS=\$(inherited) -ltailscale_ios -lresolv"
-  "SWIFT_ACTIVE_COMPILATION_CONDITIONS=\$(inherited) INFINITARY_LIBTAILSCALE"
+  "SWIFT_ACTIVE_COMPILATION_CONDITIONS=\$(inherited) HEYGM_LIBTAILSCALE"
 )
 
 # Use the runner's selected Xcode, shared with the simulator gate; never change xcode-select.
 xcodebuild -version
 xcodebuild archive \
-  -project ios/Infinitary/Infinitary.xcodeproj -scheme Infinitary \
+  -project ios/HeyGM/HeyGM.xcodeproj -scheme HeyGM \
   -configuration Release -destination 'generic/platform=iOS' \
   -derivedDataPath "$work/DerivedData" -archivePath "$archive" \
   -disableAutomaticPackageResolution -onlyUsePackageVersionsFromResolvedFile \
   -allowProvisioningUpdates -authenticationKeyPath "$key_path" \
   -authenticationKeyID "$APP_STORE_CONNECT_KEY_ID" \
   -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID" \
-  DEVELOPMENT_TEAM=Y44V95NP6K \
+  DEVELOPMENT_TEAM=TEAMID0000 \
   CODE_SIGN_STYLE=Automatic MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
   "${tailscale_args[@]}" 2>&1 | tee "$work/archive.log"
 
 # Read the actual archive, not just the build settings passed above.
-python3 - "$archive/Products/Applications/Infinitary.app/Info.plist" "$VERSION" "$BUILD_NUMBER" <<'PY'
+python3 - "$archive/Products/Applications/HeyGM.app/Info.plist" "$VERSION" "$BUILD_NUMBER" <<'PY'
 import plistlib, sys
 with open(sys.argv[1], 'rb') as source:
     info = plistlib.load(source)
 expected = {
-    'CFBundleDisplayName': 'Infinitary',
-    'CFBundleIdentifier': 'com.getinfinitary.app',
+    'CFBundleDisplayName': 'HeyGM',
+    'CFBundleIdentifier': 'com.heygm.app',
     'CFBundleShortVersionString': sys.argv[2],
     'CFBundleVersion': sys.argv[3],
     'DTPlatformName': 'iphoneos',
@@ -79,18 +79,18 @@ if info.get('ITSAppUsesNonExemptEncryption') is not False:
     raise SystemExit('Archive is missing its authentication/TLS encryption declaration')
 # Each part the app embeds, with its own identifier and the app's version and build: INF-4794's notification part that
 # opens card pushes, and INF-7417's widget part that draws the Home Screen widget.
-for folder, identifier, label in [('InfinitaryNotifications', 'com.getinfinitary.app.notifications', 'Notification'),
-                                  ('InfinitaryWidget', 'com.getinfinitary.app.widget', 'Widget')]:
+for folder, identifier, label in [('HeyGMNotifications', 'com.heygm.app.notifications', 'Notification'),
+                                  ('HeyGMWidget', 'com.heygm.app.widget', 'Widget')]:
     with open(sys.argv[1].replace('/Info.plist', '/PlugIns/' + folder + '.appex/Info.plist'), 'rb') as source:
         part = plistlib.load(source)
     for name, value in {'CFBundleIdentifier': identifier,
                         'CFBundleShortVersionString': sys.argv[2], 'CFBundleVersion': sys.argv[3]}.items():
         if part.get(name) != value:
             raise SystemExit(label + ' part identity mismatch: ' + name)
-print('Archived Infinitary with the requested version, build and phone icon.')
+print('Archived HeyGM with the requested version, build and phone icon.')
 PY
 # Outside issue #1308: a required @rpath library only the bundle carries must be reachable on every iOS the app supports.
-node scripts/phone-bundle-loads.ts "$archive/Products/Applications/Infinitary.app"
+node scripts/phone-bundle-loads.ts "$archive/Products/Applications/HeyGM.app"
 
 xcodebuild -exportArchive -archivePath "$archive" -exportPath "$export_path" \
   -exportOptionsPlist ios/ExportOptions.plist -allowProvisioningUpdates \
@@ -113,7 +113,7 @@ if ! xcrun altool --upload-app --p8-file-path "$key_path" \
   exit 1
 fi
 node scripts/phone-release.ts receipt accepted
-printf 'Apple accepted Infinitary %s (%s) for processing. Internal TestFlight availability is checked separately.\n' "$VERSION" "$BUILD_NUMBER"
+printf 'Apple accepted HeyGM %s (%s) for processing. Internal TestFlight availability is checked separately.\n' "$VERSION" "$BUILD_NUMBER"
 
 # Keep this inside the release command, after confirmed upload.
 # A listing failure must not turn an accepted upload into a reason to upload again.

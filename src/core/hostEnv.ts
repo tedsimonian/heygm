@@ -246,8 +246,8 @@ function settingsSearchPath(
  *   - `http.<endpoint>/.proxy` empty, since a proxy the person set for git
  *     or in `http_proxy`/`HTTPS_PROXY` cannot reach this computer's loopback;
  *   - every credential helper emptied for the endpoint, then the shipped
- *     helper (`resources/git-credential-infinitary`), which prints only the
- *     key in the file `INFINITARY_GIT_KEY` names: a person's own helper
+ *     helper (`resources/git-credential-heygm`), which prints only the
+ *     key in the file `HEYGM_GIT_KEY` names: a person's own helper
  *     would otherwise save that key, or prompt;
  *   - the credential helpers emptied for each host git answers with the
  *     app's sign-in alone (`ForgeSignIns.gitHosts`), so neither the
@@ -301,11 +301,11 @@ export function clearGitRoute(endpoint: string): void {
   if (gitRoute?.endpoint === endpoint) gitRoute = undefined;
 }
 
-/** The variable naming a child's key file for the endpoint (`resources/git-credential-infinitary`). */
-export const GIT_KEY_ENV = "INFINITARY_GIT_KEY";
+/** The variable naming a child's key file for the endpoint (`resources/git-credential-heygm`). */
+export const GIT_KEY_ENV = "HEYGM_GIT_KEY";
 
 /** Variables an app started from another app's shell must not hand on: a route to that app's sign-in or key. */
-const INHERITED_GIT_ROUTE = ["INFINITARY_GIT_SIGNIN_DIR", GIT_KEY_ENV];
+const INHERITED_GIT_ROUTE = ["HEYGM_GIT_SIGNIN_DIR", GIT_KEY_ENV];
 
 /** One `GIT_CONFIG_PARAMETERS` entry, quoted as git reads them. */
 function configEntry(key: string, value: string): string {
@@ -502,7 +502,7 @@ function withWindowsGit(path: string): string {
  * app's own shell for a Pi session, `jobs/jobManager.ts`). A task command
  * answers within it (docs/axi-commands.md). Absent or 0: no limit.
  */
-export const SHELL_CAP_ENV = "INFINITARY_SHELL_CAP_MS";
+export const SHELL_CAP_ENV = "HEYGM_SHELL_CAP_MS";
 
 /**
  * When that shell started, epoch milliseconds from `Date.now()`, the clock
@@ -510,7 +510,7 @@ export const SHELL_CAP_ENV = "INFINITARY_SHELL_CAP_MS";
  * from this moment, so a task command does too (docs/axi-commands.md).
  * Absent: the channel counts from when the request arrives.
  */
-export const SHELL_STARTED_ENV = "INFINITARY_SHELL_STARTED_MS";
+export const SHELL_STARTED_ENV = "HEYGM_SHELL_STARTED_MS";
 
 /**
  * That shell's own id, which a task command passes on, so the channel can
@@ -518,7 +518,7 @@ export const SHELL_STARTED_ENV = "INFINITARY_SHELL_STARTED_MS";
  * way back (`JobManager.answering`, docs/axi-commands.md). Absent: no shell
  * is told.
  */
-export const SHELL_ID_ENV = "INFINITARY_SHELL_ID";
+export const SHELL_ID_ENV = "HEYGM_SHELL_ID";
 
 /**
  * An environment with a session's shell laid over it (`SessionSpec.shell`):
@@ -570,7 +570,7 @@ export const REPOSITORY_GIT_VARIABLES = [
 /**
  * The process environment with the git environment and `extra` laid over
  * it, and the host search path. Every spawn site in the core builds its
- * child's environment here. `INFINITARY_GIT_DIR` tells the app's `git` on the
+ * child's environment here. `HEYGM_GIT_DIR` tells the app's `git` on the
  * search path (`git-bin/git`, `scripts/git-launcher.c`) which tree to run.
  * Nothing that chooses a repository is inherited
  * (`REPOSITORY_GIT_VARIABLES`); a caller that wants one, such as a scratch
@@ -599,7 +599,7 @@ export function hostEnv(extra: NodeJS.ProcessEnv = {}): NodeJS.ProcessEnv {
     // the projects table at each call; `extra` naming its own replaces them,
     // so they are not read for nothing (the app's own git, `workspace/git.ts`).
     ...("GIT_CONFIG_PARAMETERS" in extra ? gitRouteVariables() : gitRouteEnv()),
-    ...(bundled ? { INFINITARY_GIT_DIR: bundled.dir } : {}),
+    ...(bundled ? { HEYGM_GIT_DIR: bundled.dir } : {}),
     ...extra,
     PATH: hostPath(),
   };

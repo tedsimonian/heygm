@@ -82,7 +82,7 @@ function grantFor(deviceId: string): DeviceGrant {
 
 describe("the work folder's record, held open by another program from the moment it appears", () => {
   it("keeps the window's grant with the home's name in the one write that puts it in place, and sets the work up", async () => {
-    const dataDir = join(scratchDir("infinitary-held-record-"), "work");
+    const dataDir = join(scratchDir("heygm-held-record-"), "work");
     const grant = grantFor("pc");
     // A background whose run takes the work folder, as a real one does.
     const background = vi.fn(async () => {
@@ -103,7 +103,7 @@ describe("the work folder's record, held open by another program from the moment
   });
 
   it("adopts the window's grant with its name in one write, for a join by a command", () => {
-    const userData = scratchDir("infinitary-held-adopt-");
+    const userData = scratchDir("heygm-held-adopt-");
     const dataDir = join(userData, "work");
     const grant = grantFor("pc");
     const window = new JoinedHome(join(userData, "joined"));
@@ -115,7 +115,7 @@ describe("the work folder's record, held open by another program from the moment
   });
 
   it("keeps the home's name and where this computer runs, heard in one welcome, in one write", () => {
-    const dataDir = join(scratchDir("infinitary-held-heard-"), "work");
+    const dataDir = join(scratchDir("heygm-held-heard-"), "work");
     const grant = grantFor("pc");
     const joinedHome = new JoinedHome(dataDir);
     joinedHome.join(grant, 1_000);
@@ -132,7 +132,7 @@ describe("the work folder's record, held open by another program from the moment
 
   it("keeps the address a run's home answers at, its name and where this computer runs, heard in one welcome, in one write", async () => {
     const at = await homeAt({ name: () => "MacBook Pro" });
-    const dataDir = join(scratchDir("infinitary-held-run-"), "work");
+    const dataDir = join(scratchDir("heygm-held-run-"), "work");
     const grant = await keptEarlier(at, dataDir);
     holdAsItAppears();
     const { run, said } = runFor(dataDir, at.at, []);
@@ -149,7 +149,7 @@ describe("the work folder's record, held open by another program from the moment
 
   it("says why a run could not save what a welcome said, stays in reach, and saves it when the home next answers", async () => {
     const at = await homeAt({ name: () => "MacBook Pro" });
-    const dataDir = join(scratchDir("infinitary-held-run-unsaved-"), "work");
+    const dataDir = join(scratchDir("heygm-held-run-unsaved-"), "work");
     // Held from the moment the earlier record is put in place, and still held.
     holdAsItAppears();
     const grant = await keptEarlier(at, dataDir);
@@ -176,7 +176,7 @@ describe("the work folder's record, held open by another program from the moment
   it("puts a command's fresh join in place once, with the grant and what the home's welcome said, and sets the work up", async () => {
     const at = await homeAt({ name: () => "MacBook Pro" });
     const link = await linkFrom(at);
-    const dataDir = join(scratchDir("infinitary-held-join-"), "work");
+    const dataDir = join(scratchDir("heygm-held-join-"), "work");
     const background = vi.fn(async () => {
       lockFolder(dataDir);
       return "running" as const;
@@ -194,7 +194,7 @@ describe("the work folder's record, held open by another program from the moment
   it("keeps the address a command finds its home at again with what that dial heard, in one write", async () => {
     let name = "MacBook Pro";
     const at = await homeAt({ name: () => name });
-    const dataDir = join(scratchDir("infinitary-held-again-"), "work");
+    const dataDir = join(scratchDir("heygm-held-again-"), "work");
     expect(await joinHome(command(await linkFrom(at), dataDir))).toMatchObject({ ok: true });
     const { deviceId } = new JoinedHome(dataDir).read()?.grant ?? {};
     // The home's computer is renamed and answers at another address.
@@ -215,7 +215,7 @@ describe("the work folder's record, held open by another program from the moment
   it("says why a found home's new address could not be saved, and starts the paused run again", async () => {
     let name = "MacBook Pro";
     const at = await homeAt({ name: () => name });
-    const dataDir = join(scratchDir("infinitary-held-unsaved-"), "work");
+    const dataDir = join(scratchDir("heygm-held-unsaved-"), "work");
     const link = await linkFrom(at);
     // Held from the moment the join put it in place, and still held.
     holdAsItAppears();

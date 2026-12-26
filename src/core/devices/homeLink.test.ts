@@ -1026,7 +1026,7 @@ describe("a device when the first mate moves to another computer", () => {
     from: Awaited<ReturnType<typeof home>>,
     { takeOver, name = "Mac mini" }: { takeOver?: string; name?: string } = {},
   ) {
-    const dir = join(scratchDir("infinitary-home-link-moved-"), "devices");
+    const dir = join(scratchDir("heygm-home-link-moved-"), "devices");
     cpSync(from.dir, dir, { recursive: true });
     writeHomeNumber(dir, 2);
     // As the takeover writes it in the record it starts from (src/core/standby/takeOver.ts).
@@ -1340,13 +1340,13 @@ describe("a computer that runs work, on its side of the connection", () => {
 });
 
 /**
- * Two spellings of channel names (the Infinitary rename, FI3-1780 step 2;
+ * Two spellings of channel names (the HeyGM rename, FI3-1780 step 2;
  * docs/connection.md "Two spellings"): each side writes its own spelling to
  * a side that says it reads it, and Firstmate 3000's otherwise, and reads
  * either as its own. The update order keeps its one name. A home and a
- * device stand in Infinitary's side with `speaks`.
+ * device stand in HeyGM's side with `speaks`.
  */
-describe("a home and a device on two sides of the Infinitary rename", () => {
+describe("a home and a device on two sides of the HeyGM rename", () => {
   it("reads a Firstmate 3000 home's pushes and orders as its own, and the update order keeps its one name", async () => {
     // A home that writes Firstmate 3000's names and reads both, as the bridge does.
     const at = await home({ speaks: "fm" });
@@ -1378,7 +1378,7 @@ describe("a home and a device on two sides of the Infinitary rename", () => {
     expect(channelsOf(mini.wire.sent, "invoke")).toEqual(["inf:work:progress"]);
   });
 
-  it("writes its pushes in Infinitary's names, and Firstmate 3000's to a device from before the rename", async () => {
+  it("writes its pushes in HeyGM's names, and Firstmate 3000's to a device from before the rename", async () => {
     const at = await home();
     const air = follow(await at.join());
     air.link.start();
@@ -1408,7 +1408,7 @@ describe("a home and a device on two sides of the Infinitary rename", () => {
       "inf:app:healthcheck",
       "inf:cards:close",
     ]);
-    // It said it reads both, so it is written Infinitary's.
+    // It said it reads both, so it is written HeyGM's.
     at.events.emit("inf:models:changed", { ok: true });
     await air.until(() => air.pushes.length === 1);
     expect(channelsOf(air.wire.heard, "push")).toEqual(["inf:models:changed"]);

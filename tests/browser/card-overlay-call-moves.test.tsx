@@ -27,7 +27,7 @@ test("a voice move the window passes on puts the panel's card aside and the pane
   const bridge = await openOverlay(TITLES, null);
   bridge.answer("inf:call:shown", { shown: true });
   bridge.answer("inf:call:moved", { ok: true });
-  const cards = (await window.infinitary.cards.list()) as Card[];
+  const cards = (await window.heygm.cards.list()) as Card[];
   await expect.poll(() => bridge.requests("inf:overlay:ready").length).toBe(1);
 
   bridge.push("inf:call:shared", LIVE);

@@ -18,13 +18,13 @@ export function looksForAnnouncement(
 
 /**
  * How this computer announces itself for a device to join or reconnect
- * (docs/devices.md, "Announcing to devices"): Bonjour's `_infinitary._tcp` in
+ * (docs/devices.md, "Announcing to devices"): Bonjour's `_heygm._tcp` in
  * the local domain, at the port the connection listens on, so a phone can
  * find this computer before joining, and a phone or another computer after
  * its address moved. It carries no key and no secret: the device proves this
  * computer by the invitation's or its saved public-key pin.
  */
-export const ANNOUNCE_SERVICE = "_infinitary._tcp";
+export const ANNOUNCE_SERVICE = "_heygm._tcp";
 
 /**
  * The paired devices the announcement is for: those the organization's

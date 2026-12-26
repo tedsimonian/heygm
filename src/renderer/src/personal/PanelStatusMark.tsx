@@ -315,7 +315,7 @@ function DetailsSection({ id, draft, section }: { id: string; draft: boolean; se
           <PressButton
             label={m.panelRetry()}
             press={() =>
-              window.infinitary.plugins.personal.retry(id, draft ? { draft: true } : undefined)
+              window.heygm.plugins.personal.retry(id, draft ? { draft: true } : undefined)
             }
           />
         </SectionRow>
@@ -330,7 +330,7 @@ function DetailsSection({ id, draft, section }: { id: string; draft: boolean; se
             <PressButton
               label={m.panelBackgroundUpdate()}
               disabled={section.asked}
-              press={() => window.infinitary.plugins.personal.update(id)}
+              press={() => window.heygm.plugins.personal.update(id)}
             />
           )}
         </SectionRow>
@@ -342,7 +342,7 @@ function DetailsSection({ id, draft, section }: { id: string; draft: boolean; se
           {!draft && (
             <PressButton
               label={m.panelAllow()}
-              press={() => window.infinitary.plugins.personal.allow(id)}
+              press={() => window.heygm.plugins.personal.allow(id)}
             />
           )}
         </SectionRow>
@@ -362,7 +362,7 @@ function DetailsSection({ id, draft, section }: { id: string; draft: boolean; se
               <PressButton
                 label={m.panelIntegrationAskAgain()}
                 press={() =>
-                  window.infinitary.plugins.personal.askAgain(id, ask.integration, ask.action)
+                  window.heygm.plugins.personal.askAgain(id, ask.integration, ask.action)
                 }
               />
             </div>
@@ -439,7 +439,7 @@ function FailingSection({
           <PressButton
             label={asked ? m.panelFailingAsked() : m.panelFailingAsk()}
             disabled={asked}
-            press={() => window.infinitary.plugins.personal.askFirstmate(id)}
+            press={() => window.heygm.plugins.personal.askFirstmate(id)}
           />
           {asked && (
             <span data-panel-failing-asked="" style={{ ...lineStyle, color: "var(--fg-3)" }}>

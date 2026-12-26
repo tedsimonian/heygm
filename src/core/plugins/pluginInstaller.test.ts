@@ -203,7 +203,7 @@ describe("PluginInstaller", () => {
         "the lint refused it",
         {
           "manifest.json": manifest(),
-          "panel.tsx": `${PANEL}export const bridge = window.infinitary;\n`,
+          "panel.tsx": `${PANEL}export const bridge = window.heygm;\n`,
         },
       ],
       [
@@ -532,7 +532,7 @@ describe("PluginInstaller", () => {
         source: "path",
         spec: book,
         pinned: "sha256:fixture-batches",
-        name: "Infinitary",
+        name: "HeyGM",
         title: "Batches",
         version: "1.0.0",
         capabilities: {},

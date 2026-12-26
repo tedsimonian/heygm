@@ -138,7 +138,7 @@ export class RootKeys {
     this.keys = new Map(
       purposes.map((purpose) => [
         purpose,
-        Buffer.from(hkdfSync("sha256", root, "infinitary-secrets", purpose, 32)),
+        Buffer.from(hkdfSync("sha256", root, "heygm-secrets", purpose, 32)),
       ]),
     );
     this.fingerprint = createHash("sha256").update(root).digest("hex").slice(0, 16);

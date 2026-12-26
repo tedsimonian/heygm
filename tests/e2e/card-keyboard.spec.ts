@@ -232,7 +232,7 @@ async function expectDraftKept(page: Page): Promise<void> {
 
 // INF-7877 part 1: page the card without taking the keys or draft away from the writer.
 test("page keys read the shown card from either draft, and keep their native job without it", async () => {
-  const userDataDir = scratchDir("infinitary-card-page-keys-");
+  const userDataDir = scratchDir("heygm-card-page-keys-");
   seed(userDataDir, (key) => [decisionCard(key)]);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -319,7 +319,7 @@ test("page keys read the shown card from either draft, and keep their native job
 
 test("a card is read, answered and chosen from the keyboard, through the click's own checks", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-card-keyboard-");
+  const userDataDir = scratchDir("heygm-card-keyboard-");
   seed(userDataDir, (key) => [decisionCard(key)]);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   let offerId = "";
@@ -330,7 +330,7 @@ test("a card is read, answered and chosen from the keyboard, through the click's
     await typeDraft(page);
     offerId = await page.evaluate(
       async (title) =>
-        (await window.infinitary.cards.list()).find((card) => card.title === title)?.offerId ?? "",
+        (await window.heygm.cards.list()).find((card) => card.title === title)?.offerId ?? "",
       TITLE,
     );
     expect(offerId).not.toBe("");
@@ -415,7 +415,7 @@ test("a card is read, answered and chosen from the keyboard, through the click's
 // should grow from the right to the left", so ⌘1 always takes the recommended step.
 test("⌘1 presses the recommended choice, and the other keys count leftward from it", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-card-keyboard-");
+  const userDataDir = scratchDir("heygm-card-keyboard-");
   seed(userDataDir, () => [planCard()]);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -457,7 +457,7 @@ test("⌘1 presses the recommended choice, and the other keys count leftward fro
 
 test("focus that leaves a card's field or picture comes back to it, caret and all", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-card-keyboard-");
+  const userDataDir = scratchDir("heygm-card-keyboard-");
   seed(userDataDir, (key) => [decisionCard(key)]);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -530,7 +530,7 @@ test("focus that leaves a card's field or picture comes back to it, caret and al
 
 test("a card's script cannot use its frame to open things or move focus", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-card-keyboard-");
+  const userDataDir = scratchDir("heygm-card-keyboard-");
   seed(userDataDir, (key) => [hostileCard(key)]);
   const launched = await launchApp({ userDataDir, withMockProvider: true, gpuBenchmarking: true });
   try {
@@ -580,7 +580,7 @@ test("a card's script cannot use its frame to open things or move focus", async 
 // here by a change inside the card, the moment a smooth scroll starts.
 test("a smooth scroll of a card's body survives the card's height check", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-card-scroll-");
+  const userDataDir = scratchDir("heygm-card-scroll-");
   seed(userDataDir, (key) => [decisionCard(key)]);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -620,7 +620,7 @@ test("a smooth scroll of a card's body survives the card's height check", async 
  */
 test("a task key the keyboard brings into view opens its summary when the window hears the scroll late", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-card-keyboard-");
+  const userDataDir = scratchDir("heygm-card-keyboard-");
   seed(userDataDir, (key) => [decisionCard(key)]);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {

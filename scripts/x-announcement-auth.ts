@@ -2,10 +2,10 @@ import { execFileSync } from "node:child_process";
 import type { Http } from "./release-announce.ts";
 
 export const X_API = "https://api.x.com";
-export const X_ACCOUNT = "getinfinitary";
+export const X_ACCOUNT = "heygm";
 export const X_SCOPES = "tweet.read tweet.write users.read media.write offline.access";
 export const RECONNECT = "node scripts/x-connect.ts";
-const TOKEN_NAME = "INFINITARY_X_REFRESH_TOKEN";
+const TOKEN_NAME = "HEYGM_X_REFRESH_TOKEN";
 
 export type XClient = { id: string; secret: string };
 export type XGrant = { access_token: string; refresh_token: string };

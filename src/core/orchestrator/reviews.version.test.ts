@@ -302,7 +302,7 @@ describe("the reviewed tier: the version a review reads (delivery rigor phase 2)
         status: "idle",
         repoId: view.id,
         branch: "inf/exports",
-        worktreeDir: scratchDir("infinitary-review-under-"),
+        worktreeDir: scratchDir("heygm-review-under-"),
       });
       seedDelivery(tasks, "exports", {
         headSha: approved,
@@ -522,7 +522,7 @@ describe("a review bound to the version it read (INF-3141)", () => {
       expect(prompt.indexOf("This work is grounded in ")).toBeLessThan(
         prompt.indexOf(REVIEW_BRIEF_OPENING),
       );
-      expect(prompt.includes("infinitary-task-axi report")).toBe(commands);
+      expect(prompt.includes("heygm-task-axi report")).toBe(commands);
     } finally {
       repo.dispose();
     }
@@ -830,7 +830,7 @@ describe("a review bound to the version it read (INF-3141)", () => {
     await reportTurn(reviewer, reviewId, "Findings: the queue is never drained.");
     const made = env.tasks.get(reviewId)?.worktreeDir;
     if (!made) throw new Error(`${reviewId} has no working copy yet.`);
-    const kept = join(scratchDir("infinitary-handed-over-review-"), reviewId);
+    const kept = join(scratchDir("heygm-handed-over-review-"), reviewId);
     git(repo.dir, "worktree", "move", made, kept);
     env.tasks.placement.takeOverHere(reviewId, { worktreeDir: kept });
     /** The builder commits again and its review is woken to read it, as the builder's report does. */

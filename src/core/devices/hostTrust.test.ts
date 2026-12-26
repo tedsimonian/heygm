@@ -71,10 +71,7 @@ describe("host trust", () => {
   // INF-4260 piece 9: Windows' own ssh.exe reads its settings' paths with forward slashes.
   it("names a Windows PC's remembered key with forward slashes, which Windows' own SSH reads", () => {
     expect(
-      sshPathWord(
-        "C:\\Users\\Kun Chen\\AppData\\Roaming\\infinitary\\devices\\known_hosts",
-        "win32",
-      ),
-    ).toBe('"C:/Users/Kun Chen/AppData/Roaming/infinitary/devices/known_hosts"');
+      sshPathWord("C:\\Users\\Kun Chen\\AppData\\Roaming\\heygm\\devices\\known_hosts", "win32"),
+    ).toBe('"C:/Users/Kun Chen/AppData/Roaming/heygm/devices/known_hosts"');
   });
 });

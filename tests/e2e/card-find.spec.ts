@@ -79,7 +79,7 @@ const RECORD_TITLE = "Map the keyboard";
 const RECORD_GOAL = "Map every key on the keyboard.";
 const RECORD_NOTE = "The keyboard rows are listed.";
 
-const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
 const cardSurface = (page: Page) => shownEntry(page).locator("[data-card-surface]");
 const findField = (page: Page) => shownEntry(page).locator("[data-card-find-field]");
 const findCount = (page: Page) => shownEntry(page).locator("[data-card-find-count]");
@@ -178,7 +178,7 @@ async function foldedWordsInSight(page: Page): Promise<boolean> {
 }
 
 test("⌘F finds words across a card's title, body, folded section and thread", async () => {
-  const userDataDir = scratchDir("infinitary-card-find-");
+  const userDataDir = scratchDir("heygm-card-find-");
   const db = openDatabase(userDataDir);
   try {
     const store = new CardStore(db);
@@ -337,7 +337,7 @@ test("⌘F finds words across a card's title, body, folded section and thread", 
       // A revision the host writes into the shown card is found again: the
       // strip, updated in place, now holds two matches, and the current one
       // keeps its place.
-      const cards = await page.evaluate(() => window.infinitary.cards.list());
+      const cards = await page.evaluate(() => window.heygm.cards.list());
       const revised = cards.map((card) =>
         card.id === "card-find-neighbor"
           ? { ...card, body: card.body.replace(NEIGHBOR_FACTS, `${NEIGHBOR_FACTS}, keyboard map`) }
@@ -401,7 +401,7 @@ async function findTotal(page: Page): Promise<number> {
 }
 
 test("a task record the host updates while Find is open is found again", async () => {
-  const userDataDir = scratchDir("infinitary-card-find-record-");
+  const userDataDir = scratchDir("heygm-card-find-record-");
   const db = openDatabase(userDataDir);
   let key = "";
   try {
@@ -485,7 +485,7 @@ async function pressEmacsKey(app: Parameters<typeof pressWindowKey>[0], id: AnyC
 }
 
 test("the Emacs preset's own keys open Find and step through the matches", async () => {
-  const userDataDir = scratchDir("infinitary-card-find-emacs-");
+  const userDataDir = scratchDir("heygm-card-find-emacs-");
   const db = openDatabase(userDataDir);
   try {
     const store = new CardStore(db);

@@ -124,7 +124,7 @@ type Case = { renewing: boolean; from: "file" | "seal"; tokenFirst: boolean };
 /** One case: a sign-in moved with the `cut`-th step interrupted, then moved again by a new start. */
 async function moveCutAt({ renewing, from, tokenFirst }: Case, cut: number | undefined) {
   const host = github(renewing);
-  const root = join(scratchDir("infinitary-forges-move-"), "forges");
+  const root = join(scratchDir("heygm-forges-move-"), "forges");
   mkdirSync(join(root, HOST), { recursive: true, mode: 0o700 });
   writeFileSync(
     join(root, HOST, "sign-in.json"),

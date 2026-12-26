@@ -47,7 +47,7 @@ import { pressKey } from "./windowKeys";
  * Requires desktop Electron and local git; no real sign-in or shared PR.
  */
 test("a continued pull request shows its checks and merges an unchanged conflict repair on the original click", async () => {
-  const userDataDir = scratchDir("infinitary-continued-merge-");
+  const userDataDir = scratchDir("heygm-continued-merge-");
   const repoDir = join(userDataDir, "shipyard");
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString().trim();
   git("init", "--initial-branch=main", repoDir);
@@ -192,7 +192,7 @@ test("a continued pull request shows its checks and merges an unchanged conflict
  * Requires desktop Electron and local git; no real sign-in or shared PR.
  */
 test("each pull request keeps its own saved story, and a kept approval republishes the second one's at its unchanged repair before merging it (INF-2546)", async () => {
-  const userDataDir = scratchDir("infinitary-storied-changes-");
+  const userDataDir = scratchDir("heygm-storied-changes-");
   const repoDir = join(userDataDir, "shipyard");
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString().trim();
   git("init", "--initial-branch=main", repoDir);
@@ -368,7 +368,7 @@ test("each pull request keeps its own saved story, and a kept approval republish
  */
 test("an outside pull request approved on its saved-story card merges at the crew's declared update on the original click", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = scratchDir("infinitary-outside-update-");
+  const userDataDir = scratchDir("heygm-outside-update-");
   const repoDir = join(userDataDir, "meterlab");
   const run = (dir: string, ...args: string[]) =>
     execFileSync("git", ["-C", dir, ...args], { stdio: "pipe" })
@@ -466,7 +466,7 @@ test("an outside pull request approved on its saved-story card merges at the cre
     await input.press("Enter");
     const card = shownCard(page, CONTRIBUTOR_STORY_TITLE);
     await expect(card).toBeVisible({ timeout: 60_000 });
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.heygm.tasks.board());
     const taskId = board.tasks.find((task) => task.title.includes(CONTRIBUTOR_STORY_MARKER))?.id;
     if (!taskId) throw new Error("The review task was not recorded");
     const saved = () => readSavedData(userDataDir, (savedDb) => new TaskStore(savedDb).get(taskId));

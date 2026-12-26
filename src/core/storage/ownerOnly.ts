@@ -351,7 +351,7 @@ export function readAnsweredList(sddl: string, answer: Pick<AccessAnswer, "local
 
 /**
  * The PowerShell that answers an `AccessAsk`, given as JSON in
- * `INFINITARY_ACCESS_ASK` so no path is ever quoted into the script. A set
+ * `HEYGM_ACCESS_ASK` so no path is ever quoted into the script. A set
  * writes only the access list (never the owner), and Windows hands the new
  * list down to what the folder already holds. Its answer is plain ASCII, every
  * other letter written as a JSON escape: Windows PowerShell prints in the
@@ -361,7 +361,7 @@ export function readAnsweredList(sddl: string, answer: Pick<AccessAnswer, "local
 const ACCESS_SCRIPT = String.raw`
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
-$ask = $env:INFINITARY_ACCESS_ASK | ConvertFrom-Json
+$ask = $env:HEYGM_ACCESS_ASK | ConvertFrom-Json
 $user = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 $local = @{}
 foreach ($name in @('LA', 'LG')) {
@@ -458,7 +458,7 @@ export const powerShellAccess: AccessRun = (ask) =>
         encodedCommand(ACCESS_SCRIPT),
       ],
       {
-        env: { ...windowsPowerShellEnv(hostEnv()), INFINITARY_ACCESS_ASK: JSON.stringify(ask) },
+        env: { ...windowsPowerShellEnv(hostEnv()), HEYGM_ACCESS_ASK: JSON.stringify(ask) },
         stdio: ["ignore", "pipe", "pipe"],
         windowsHide: true,
       },

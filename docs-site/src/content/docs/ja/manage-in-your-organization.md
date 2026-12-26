@@ -1,10 +1,10 @@
 ---
-title: 組織で Infinitary を管理する
+title: 組織で HeyGM を管理する
 description: 管理者向け。管理するコンピューターで、乗組員のブラウザ、リモートアクセス、診断、各自の使用量レポートを、Mac のプロファイル、Windows のグループ ポリシー、またはポリシーファイルでオフにし、乗組員のブラウザが開くサイトとサインインするアカウントを制限し、ほかのデバイスがコンピューターを操作する前に許可を求め、乗組員が自分だけで行える範囲を制限し、乗組員の各操作の前に自分のフックを実行し、乗組員が接続する MCP サーバー、読み込むスキル、ランブックとパネルの追加元を制限し、使用量、エラー、監査ログを自分のコレクターに送ります。
 ---
 
-このページは、Infinitary が動くコンピューターの管理者向けです。
-設定したポリシーは、管理するコンピューターで Infinitary の一部をオフにし、そのコンピューターを使う人も、そこで作業するプロジェクトも、それをオンに戻せません。
+このページは、HeyGM が動くコンピューターの管理者向けです。
+設定したポリシーは、管理するコンピューターで HeyGM の一部をオフにし、そのコンピューターを使う人も、そこで作業するプロジェクトも、それをオンに戻せません。
 そのために必要なアカウントや私たちのサーバーはありません。各コンピューターは、管理者だけが書き込める場所からポリシーを読み取ります。
 
 ## オフにできるもの {#what-you-can-turn-off}
@@ -15,7 +15,7 @@ description: 管理者向け。管理するコンピューターで、乗組員�
 | --- | --- |
 | `disableBrowser` | 乗組員のブラウザ。どのタスクも自分のブラウザで Web ページを開かず、タスクに **ブラウザ** タブはありません。すでに開いているブラウザは閉じます。 |
 | `disableRemoteAccess` | ほかのデバイスとのすべての接続。スマートフォン、タブレット、ほかのコンピューターはペアリングも接続もできず、内蔵の Tailscale、SSH での接続、別のコンピューターに置いた一等航海士のコピー、スマートフォンへの通知も止まります。一等航海士に届くのは、管理対象のコンピューター自身のウインドウとコマンドラインだけです。 |
-| `disableDiagnostics` | 診断。Infinitary は管理対象のコンピューターからも、ペアリングしたスマートフォンからも診断を保存も送信もせず、インストール ID と送信待ちのイベントを消去します。 |
+| `disableDiagnostics` | 診断。HeyGM は管理対象のコンピューターからも、ペアリングしたスマートフォンからも診断を保存も送信もせず、インストール ID と送信待ちのイベントを消去します。 |
 | `disableCardSharing` | カードのリンクでの共有。どのカードにも **共有** は表示されず、開いているリンクは設定に表示されたままで、コピーや終了ができます。 |
 | `disableUsageConnection` | その人自身の使用量レポート。設定でレポート接続を追加も編集もできず、保存済みの接続は何も送りませんが、**削除** は引き続き表示されます。Claude Code の管理対象設定にある会社のレポート設定はこの接続ではなく、引き続き報告します。 |
 | `disableSecretsWithoutAsking` | 保管したシークレットの **常に許可**。設定 → **シークレット** ではこの選択がオフで表示され、シークレットのカードには **常に許可** が表示されず、常に許可のシークレットはどれも使うたびにもう一度確認します。設定は保存されたまま残り、ポリシーが解除されるとまた適用されます。 |
@@ -25,7 +25,7 @@ description: 管理者向け。管理するコンピューターで、乗組員�
 診断、使用量レポートの接続、共有したカードは一等航海士がいるコンピューターからだけ送るので、`disableDiagnostics`、`disableUsageConnection`、`disableCardSharing` はそのコンピューターに適用されます。
 シークレットもそのコンピューターでのすべての使用を判断するので、`disableSecretsWithoutAsking` はそのコンピューターに適用されます。
 
-キーを知らないバージョンの Infinitary は、そのキーを設定に一覧表示し、それについては何もオフにしません。
+キーを知らないバージョンの HeyGM は、そのキーを設定に一覧表示し、それについては何もオフにしません。
 
 ## 一部の種類のリモート接続だけを許可する {#allow-only-some-kinds-of-remote-connection}
 
@@ -54,19 +54,19 @@ Windows では、このポリシーを **無効** にしても、行を入れず
 ## ほかのデバイスがコンピューターを操作する前に本人に確認する {#ask-the-person-before-another-device-drives-a-computer}
 
 スイッチがもう 1 つあります。`requireLocalApproval` は、リモートアクセスをオンのままにして、先に確認します。
-自身のポリシーでこれを `true` にしたコンピューターでは、そのコンピューターの前にいる人が許可するまで、ほかのデバイスはそこで次のように Infinitary を操作できません。
+自身のポリシーでこれを `true` にしたコンピューターでは、そのコンピューターの前にいる人が許可するまで、ほかのデバイスはそこで次のように HeyGM を操作できません。
 
-- 別のコンピューターの一等航海士が、そこで乗組員の会話を開く、メッセージを送る、そこからファイルをコピーする、またはそこで Infinitary をアップデートする。
+- 別のコンピューターの一等航海士が、そこで乗組員の会話を開く、メッセージを送る、そこからファイルをコピーする、またはそこで HeyGM をアップデートする。
 - 別のコンピューターのウインドウ、またはスマートフォンやタブレットが、そこにいる一等航海士を操作する。
 
-本人は、そのコンピューターの Infinitary のウインドウ、**許可** と **今はしない** のあるシステム通知、または画面のないコンピューターではターミナルの `work allow` と `work end` で答えます。
-画面のない一等航海士をウインドウやスマートフォンから操作できるようにするには、一等航海士のコンピューターのターミナルで `infinitary allow` を実行します。
+本人は、そのコンピューターの HeyGM のウインドウ、**許可** と **今はしない** のあるシステム通知、または画面のないコンピューターではターミナルの `work allow` と `work end` で答えます。
+画面のない一等航海士をウインドウやスマートフォンから操作できるようにするには、一等航海士のコンピューターのターミナルで `heygm allow` を実行します。
 乗組員が起動したプログラムは答えられません。
 許可には求めたデバイスの名前が示され、本人が設定または `work end` で先に終了しない限り 8 時間続きます。
 アップデートは毎回確認し、そこにあるバージョンとアップデート後のバージョンを示します。
 ターミナルでは、`work allow --update` でその1回のアップデートだけを許可します。
 コンピューターが待っている間、もう一方のデバイスのタスクには、そのコンピューターの名前とともに **許可待ち** と表示されます。
-**今はしない** の後、Infinitary が自動で配置したタスクは別のコンピューターに移り、あなたがそのコンピューターに置いたタスクは、あなたが開始するまでバックログで待ちます。
+**今はしない** の後、HeyGM が自動で配置したタスクは別のコンピューターに移り、あなたがそのコンピューターに置いたタスクは、あなたが開始するまでバックログで待ちます。
 
 ## 承認モードと自動レビュー {#approval-modes-and-automatic-review}
 
@@ -138,16 +138,16 @@ Windows では、このポリシーを **無効** にしても、行を入れず
 ```
 
 各イベントにはフックのグループが入り、各グループの `matcher` が、どのモデルでも対象とする操作を指定します。たとえば、シェルコマンドには `Bash`、編集と新しいファイルには `Edit|Write` を使います。
-どの乗組員も、報告やカードなど Infinitary 自身のツールを `infinitary-task-axi report` のようなシェルコマンドとして呼び出すため、`Bash` のフックはこれらの呼び出しも受け取ります。
+どの乗組員も、報告やカードなど HeyGM 自身のツールを `heygm-task-axi report` のようなシェルコマンドとして呼び出すため、`Bash` のフックはこれらの呼び出しも受け取ります。
 知らないコマンドを拒否するガードは、これらを通すようにしてください。
 通さないと乗組員は報告できません。
-Infinitary は、操作の前の `PreToolUse` と、操作の後の `PostToolUse` で `command` フックを実行します。ほかのイベントや種類のフックは、設定に実行されないものとして表示されます。
+HeyGM は、操作の前の `PreToolUse` と、操作の後の `PostToolUse` で `command` フックを実行します。ほかのイベントや種類のフックは、設定に実行されないものとして表示されます。
 フックは Claude Code と同じように答えます。操作の前では、終了コード 2 または `deny` で操作を止め、`ask` で本人の許可まで保留します。操作の後では、終了コード 2 または `block` でその結果を失敗にします。
 起動できないフックや、秒単位の `timeout`（省略時は 60）を超えて動くフックは、操作を止めるか、操作の後ならその結果を失敗にします。
 
 フックが実行するプログラムは、管理者だけが書き込めるフォルダーに、絶対パスでインストールしてください。プログラムを変更できる人が、フックの動作を決められるからです。
-Infinitary が書かれたとおりに実行できないフックは、対象となるすべての操作を止めるので、間違いがあっても操作が素通りすることはありません。たとえば、絶対パスなしで指定したプログラムやスクリプト、プロジェクトのフォルダー内のファイル、正規表現になっていない `matcher`、1 から 600 秒の範囲外の `timeout` です。
-Infinitary は Claude Code の `if` フィルターを読まないため、これを持つフックは、`matcher` が対象とするすべての操作で実行されます。
+HeyGM が書かれたとおりに実行できないフックは、対象となるすべての操作を止めるので、間違いがあっても操作が素通りすることはありません。たとえば、絶対パスなしで指定したプログラムやスクリプト、プロジェクトのフォルダー内のファイル、正規表現になっていない `matcher`、1 から 600 秒の範囲外の `timeout` です。
+HeyGM は Claude Code の `if` フィルターを読まないため、これを持つフックは、`matcher` が対象とするすべての操作で実行されます。
 
 すべての場所のフックは結合され、いくつの場所が同じフックを挙げても、各フックは 1 回だけ実行されます。
 読み取れない場所はフックを追加せず、`allowManagedHooksOnly` をオンにします。
@@ -185,11 +185,11 @@ Notion、Linear、Atlassian、Slack、Google のサービスも MCP サーバー
 一覧にないサーバーは追加できず、以前に追加したサーバーは停止して **組織がブロック中** と表示されます。キーとサインインは、本人が削除するかあなたが許可するまで保持されます。
 一覧が Google のサービスをどれも許可しないとき、Google の行は **組織がブロック中** と表示され、サインインは保持されます。一部を許可している間は、それ以外のサービスへのクルーの操作が拒否されます。
 Windows では、各エントリーを JSON テキストとして 1 行ずつ書きます（例: `{"serverUrl":"https://mcp.notion.com/*"}`）。
-Infinitary が読むのはこれらのキーだけです。Claude Code の管理設定にある `allowedMcpServers` と `deniedMcpServers` は Claude Code を制限するもので、Infinitary は制限しません。
+HeyGM が読むのはこれらのキーだけです。Claude Code の管理設定にある `allowedMcpServers` と `deniedMcpServers` は Claude Code を制限するもので、HeyGM は制限しません。
 各サンプルには両方の一覧が入っています。Mac のプロファイルでは、それらを囲むコメントの 2 行を削除します（各エントリーは `<array>` の中の `<dict>` です）。Windows では **Allow only some MCP servers** と **Block some MCP tools** を有効にします。ファイルの場合は `mcp-servers.json` を `managed-policy.d` に追加します。
 サンプルのエントリーは自分のものに置き換えてください。置き換えるまで、一覧はそこに書かれたサーバーだけを許可します。
 
-### Infinitary 自身の MCP 接続のアドレス {#the-addresses-of-infinitarys-own-mcp-connections}
+### HeyGM 自身の MCP 接続のアドレス {#the-addresses-of-heygms-own-mcp-connections}
 
 Slack、Google のサービス、設定で選べる Notion、Linear、Atlassian は次のアドレスで接続するので、一覧はエントリーがそのアドレスに一致するときにだけ、それぞれを許可します。
 
@@ -214,8 +214,8 @@ Drive のない Google のサインインが接続するのは Gmail と Calenda
 そのコンピューターのアドレスをそれ以外の書き方で書いたものは、接続する前に拒否されます。`[::1]`、ほかの `127.` のアドレス、`0.0.0.0`、そのコンピューターの別名、ポートのないアドレス、1024 未満のポートがこれにあたります。
 以前にそうしたアドレスで追加したサーバーは **削除** とともに一覧に残りますが起動せず、すでに実行中のものは停止します。本人が削除するか、キーがなくなるまでこの状態が続きます。
 サーバーが示す、そのコンピューター上のサインインページにも同じルールが適用されます。
-Infinitary がプログラムとして起動するサーバーはアドレスで接続しないので、このキーの影響を受けません。それを制限するのは `allowedMcpServers` です。
-サインインの戻り先など、そのコンピューター上で Infinitary 自身が待ち受けるものは MCP サーバーではなく、そのまま残ります。
+HeyGM がプログラムとして起動するサーバーはアドレスで接続しないので、このキーの影響を受けません。それを制限するのは `allowedMcpServers` です。
+サインインの戻り先など、そのコンピューター上で HeyGM 自身が待ち受けるものは MCP サーバーではなく、そのまま残ります。
 
 ## スキルと本人のリソースをオフにする {#turn-off-skills-and-the-persons-own-resources}
 
@@ -225,7 +225,7 @@ Infinitary がプログラムとして起動するサーバーはアドレスで
 | --- | --- |
 | `disablePersonalResources` | 本人の全体の指示とスキル、および本人のランブック（組み込みランブックのコピーを含む）。コピーで置き換えられていた組み込みランブックは再びその代わりに提供され、組み込みランブックのコピーは拒否されます。 |
 | `disableClaudePluginSkills` | 本人がオンにした Claude Code プラグインのスキル。 |
-| `disableRepositorySkills` | プロジェクト自身のフォルダーにあるスキル（どのモデルでも）。プロジェクトの `AGENTS.md`、それがない場合は `CLAUDE.md` は引き続き読み込まれ、Infinitary が提供するランブックも同様です。 |
+| `disableRepositorySkills` | プロジェクト自身のフォルダーにあるスキル（どのモデルでも）。プロジェクトの `AGENTS.md`、それがない場合は `CLAUDE.md` は引き続き読み込まれ、HeyGM が提供するランブックも同様です。 |
 
 乗組員の会話はこれらのキーを開いたときに読み取るので、変更はタスクの次の開始から適用され、すでに開いている会話は読み取った内容のままです。
 タスクは実行されるすべてのコンピューターでこれらに従い、`disablePersonalResources` のもとで作業を実行するコンピューターは、一等航海士のコンピューターから送られたコピーも自分のものも含め、本人のリソースを一切読み込みません。
@@ -323,7 +323,7 @@ Mac では各ルールを `<array>` の中の `<dict>` として、ファイル�
 
 空のリストはどの場所も許可せず、読み取れない場所も何も許可しません。
 複数の場所がリストを設定しているときは、取得元がそれぞれのリストのエントリーに一致する必要があります。
-Infinitary は何かを取得する前に取得元を確認し、本人が **追加** を押したときにもう一度確認します。
+HeyGM は何かを取得する前に取得元を確認し、本人が **追加** を押したときにもう一度確認します。
 リストに含まれない場所から以前に追加したランブックやパネルは動かなくなり、設定に **組織によりブロックされています** と **削除** が表示されます。
 組み込みのランブックはそのまま動き、本人が作ったランブックやパネルも同じです。
 各サンプルにこの一覧が含まれています。Mac のプロファイルでは、一覧を囲むコメントの 2 行を削除します。Windows では **Allow runbooks and panels only from some places**（一部の場所からだけランブックとパネルを許可する）を有効にし、1 行に 1 つずつエントリーを入力します。ファイルの場合は `install-sources.json` を `managed-policy.d` に追加します。
@@ -335,36 +335,36 @@ Infinitary は何かを取得する前に取得元を確認し、本人が **追
 その部分をオンのままにするにはキーを削除するかスイッチを `false` にし、例のルールは自分のルールに置き換えてください。
 各サンプルには組織のフック、MCP サーバーの一覧、ランブックとパネルを追加してよい場所の一覧の例も入っていますが、自分のものを書くまでは、ほかの部分と切り離されています（[組織のフックを実行する](#run-your-organizations-hooks)、[一部の MCP サーバーだけを許可する](#allow-only-some-mcp-servers)、[ランブックとパネルを選んだ場所からだけ許可する](#allow-runbooks-and-panels-only-from-places-you-choose)）。
 
-- [Mac の構成プロファイル](/policy/infinitary.mobileconfig)（`infinitary.mobileconfig`）
-- [Windows の管理用テンプレート](/policy/Infinitary.admx)（`Infinitary.admx`）と[その英語の言語ファイル](/policy/en-US/Infinitary.adml)（`en-US/Infinitary.adml`）
+- [Mac の構成プロファイル](/policy/heygm.mobileconfig)（`heygm.mobileconfig`）
+- [Windows の管理用テンプレート](/policy/HeyGM.admx)（`HeyGM.admx`）と[その英語の言語ファイル](/policy/en-US/HeyGM.adml)（`en-US/HeyGM.adml`）
 - [ポリシーファイル](/policy/managed-policy.json)（`managed-policy.json`）と、その `managed-policy.d` フォルダー用の[フックのファイル](/policy/managed-policy.d/hooks.json)、[ポリシーのアドレスのファイル](/policy/managed-policy.d/policy-address.json)、スマートフォンとほかのコンピューターでの作業を許可する[リモートアクセスの一覧のファイル](/policy/managed-policy.d/remote-access.json)、[MCP サーバーの一覧のファイル](/policy/managed-policy.d/mcp-servers.json)、および[インストール元のファイル](/policy/managed-policy.d/install-sources.json)
 
 ## ポリシーの置き場所 {#where-the-policy-lives}
 
-Infinitary は、以下のうちポリシーがある場所をすべて、起動のたびに、また変更から 30 秒以内に、再起動なしで読み取ります。
-その人のホームフォルダーや Infinitary 自身のデータにあるものが、ポリシーとして読まれることはありません。
+HeyGM は、以下のうちポリシーがある場所をすべて、起動のたびに、また変更から 30 秒以内に、再起動なしで読み取ります。
+その人のホームフォルダーや HeyGM 自身のデータにあるものが、ポリシーとして読まれることはありません。
 
 | コンピューター | 場所 | 書き込む人 |
 | --- | --- | --- |
-| Mac | `com.getinfinitary.infinitary` の設定ペイロードを持つ構成プロファイル。macOS が `/Library/Managed Preferences` に保管します | デバイス管理サービス、またはプロファイルをインストールする管理者 |
-| Windows | `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Infinitary` と `HKEY_CURRENT_USER\SOFTWARE\Policies\Infinitary` | グループ ポリシー、または管理用テンプレートを取り込むかレジストリ値を設定する管理ツール |
-| Mac | `/Library/Application Support/Infinitary` の `managed-policy.json` | 管理者 |
-| Windows | `C:\ProgramData\Infinitary` の `managed-policy.json` | 管理者 |
-| Linux | `/etc/infinitary` の `managed-policy.json` | 管理者 |
+| Mac | `com.heygm.heygm` の設定ペイロードを持つ構成プロファイル。macOS が `/Library/Managed Preferences` に保管します | デバイス管理サービス、またはプロファイルをインストールする管理者 |
+| Windows | `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\HeyGM` と `HKEY_CURRENT_USER\SOFTWARE\Policies\HeyGM` | グループ ポリシー、または管理用テンプレートを取り込むかレジストリ値を設定する管理ツール |
+| Mac | `/Library/Application Support/HeyGM` の `managed-policy.json` | 管理者 |
+| Windows | `C:\ProgramData\HeyGM` の `managed-policy.json` | 管理者 |
+| Linux | `/etc/heygm` の `managed-policy.json` | 管理者 |
 
 `managed-policy.json` と同じ場所にある `managed-policy.d` フォルダー内の `.json` ファイルもすべて読み取るので、ポリシーを分割して追加できます。
 
 ### Mac の場合 {#on-a-mac}
 
-`infinitary.mobileconfig` をカスタムプロファイルとしてデバイス管理サービスにアップロードし、管理する Mac に割り当てます。
-プロファイルの設定ペイロードのタイプは `com.getinfinitary.infinitary` で、キーは上記のもの、各スイッチは `<true/>` か `<false/>`、`allowedApprovalModes` はモードの `<string>` からなる `<array>`、`autoReview` はリスト名をキーとする `<dict>` で、その値はそれぞれルールの `<string>` からなる `<array>`、`hooks` はイベントをキーとする `<dict>` で、その値はそれぞれグループの `<dict>` からなる `<array>` です。
+`heygm.mobileconfig` をカスタムプロファイルとしてデバイス管理サービスにアップロードし、管理する Mac に割り当てます。
+プロファイルの設定ペイロードのタイプは `com.heygm.heygm` で、キーは上記のもの、各スイッチは `<true/>` か `<false/>`、`allowedApprovalModes` はモードの `<string>` からなる `<array>`、`autoReview` はリスト名をキーとする `<dict>` で、その値はそれぞれルールの `<string>` からなる `<array>`、`hooks` はイベントをキーとする `<dict>` で、その値はそれぞれグループの `<dict>` からなる `<array>` です。
 1 台の Mac で試すには、ファイルを開き、システム設定 → **一般** → **デバイス管理** で管理者のパスワードを入力して承認します。
 1 つのアカウントにインストールしたプロファイルは、そのアカウントにだけ適用されます。
 
 ### Windows の場合 {#on-windows}
 
-`Infinitary.admx` を `C:\Windows\PolicyDefinitions` に、`Infinitary.adml` を `C:\Windows\PolicyDefinitions\en-US` にコピーするか、ドメインのセントラル ストアにコピーします。
-するとポリシーが、コンピューターの構成とユーザーの構成の両方で **管理用テンプレート** → **Infinitary** の下に表示されます。
+`HeyGM.admx` を `C:\Windows\PolicyDefinitions` に、`HeyGM.adml` を `C:\Windows\PolicyDefinitions\en-US` にコピーするか、ドメインのセントラル ストアにコピーします。
+するとポリシーが、コンピューターの構成とユーザーの構成の両方で **管理用テンプレート** → **HeyGM** の下に表示されます。
 **有効** は値 `1` を書き込み、その部分をオフにします。**無効** は `0` を書き込み、何もオフにしません。
 **Limit the crew's approval modes**（乗組員の承認モードを制限する）には許可するモードを 1 行に 1 つ、**Automatic review rules**（自動レビューのルール）には各リストのルールを 1 行に 1 つ、**Run your organization's hooks**（組織のフックを実行する）にはその説明にあるとおりフックを 1 行の JSON テキストとして入力します。
 テンプレートを使わない場合は、どちらかのポリシーキーの下に、各スイッチを値 `1` の `REG_DWORD` として、`allowedApprovalModes` をモードの `REG_MULTI_SZ` として、`autoReview` を、リストごとにリスト名を付けたルールの `REG_MULTI_SZ` を 1 つずつ持つサブキーとして、`hooks` をフックの JSON テキストを入れた `REG_SZ` として、自分で設定します。
@@ -374,13 +374,13 @@ Infinitary は、以下のうちポリシーがある場所をすべて、起動
 `managed-policy.json` を、コンピューターのシステムに応じたフォルダーに置きます。たとえば Linux では次のとおりです。
 
 ```sh
-sudo mkdir -p /etc/infinitary
-sudo install -m 644 managed-policy.json /etc/infinitary/managed-policy.json
+sudo mkdir -p /etc/heygm
+sudo install -m 644 managed-policy.json /etc/heygm/managed-policy.json
 ```
 
 ファイルは上記のキーからなる JSON オブジェクトで、各スイッチは `true` か `false`、`allowedApprovalModes` はモードの配列、`autoReview` は 4 つのリストからなるオブジェクトで、各リストはルールの配列、`hooks` は Claude Code の設定と同じ書き方のイベントのオブジェクトです。
 ポリシーファイルを削除できる人はそのポリシーを解除できるので、フォルダーとそのファイルは管理者だけが書き込めるようにしてください。
-Windows では `C:\ProgramData\Infinitary` を自分で作成し、標準ユーザーには読み取りだけを許可してください。そうしないと、どのアカウントでもそのフォルダーを作成し、中身を所有できてしまいます。
+Windows では `C:\ProgramData\HeyGM` を自分で作成し、標準ユーザーには読み取りだけを許可してください。そうしないと、どのアカウントでもそのフォルダーを作成し、中身を所有できてしまいます。
 
 ## 最も厳しい値が優先される {#the-strictest-value-wins}
 
@@ -389,7 +389,7 @@ Windows では `C:\ProgramData\Infinitary` を自分で作成し、標準ユー�
 `allowedApprovalModes` では、そのキーを設定しているすべての場所が挙げるモードだけが許可されたままになり、`autoReview` はすべての場所のルールを、`hooks` はすべての場所のフックを結合します。
 
 Mac で、コンピューター全体のプロファイルと 1 つのアカウントのプロファイルの両方が設定するキーだけは例外です。
-macOS はそのアカウントに対して、より緩い値であってもコンピューターの値だけを残し、リストも結合しないので、Infinitary がアカウントの値を目にすることはありません。
+macOS はそのアカウントに対して、より緩い値であってもコンピューターの値だけを残し、リストも結合しないので、HeyGM がアカウントの値を目にすることはありません。
 より厳しい値はコンピューターのプロファイルに入れてください。アカウントのプロファイルだけが設定するキーは、引き続きそのアカウントに適用されます。
 
 ポリシーがあるのに全体を読み取れない場所、たとえば正しい JSON ではないファイルや型の違う値は、すべての部分をオフにし、**先に確認** だけを許可したものとして扱われます。
@@ -435,7 +435,7 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
 
 ### 各コンピューターの読み取り方 {#how-each-computer-reads-it}
 
-各コンピューターは、Infinitary の起動時と、その後 `policyRefreshMinutes` ごとにアドレスを読み取ります。リクエストには、コンピューターや人を特定するものは何も含まれません。
+各コンピューターは、HeyGM の起動時と、その後 `policyRefreshMinutes` ごとにアドレスを読み取ります。リクエストには、コンピューターや人を特定するものは何も含まれません。
 プロキシを使わずに直接接続し、リダイレクトはたどりません。
 コピーを適用するのは、固定した鍵で署名を検証でき、シリアルが最後に適用したものより小さくなく、有効期限が切れていない場合だけです。最後の正しいコピーは保持され、アドレスに届かない間も `expires` まで適用され続けます。
 最初の正しいコピーを得るまでと、応答の署名が正しくない、古い、または期限切れの場合は、アドレスは読み取れないものとして扱われ、すべての部分がオフになります。
@@ -450,8 +450,8 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
 読み取れない場所の行には、10 秒以内に応答がなかった、キーの値の型が違うなどの理由と、いつからかも表示されます。
 一度読み取れたプロファイルやレジストリキーが 10 秒以内に応答しないときは、最後に読み取った内容が最大 60 秒まで適用され、いつから応答がないか、その内容がいつまで適用されるかを示す行が表示されます。その後は読み取れない場所として扱われます。
 
-<img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="設定の一般で、Infinitary をリセットと共有の間に組織による設定がある画面。タスクのブラウザーとほかのデバイスからの接続はどちらもオフで、出どころは構成プロファイルです。" width="984" height="492" />
-<img class="picture-light" src="/pictures/organization-policy-light.webp" alt="設定の一般で、Infinitary をリセットと共有の間に組織による設定がある画面。タスクのブラウザーとほかのデバイスからの接続はどちらもオフで、出どころは構成プロファイルです。" width="984" height="492" />
+<img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="設定の一般で、HeyGM をリセットと共有の間に組織による設定がある画面。タスクのブラウザーとほかのデバイスからの接続はどちらもオフで、出どころは構成プロファイルです。" width="984" height="492" />
+<img class="picture-light" src="/pictures/organization-policy-light.webp" alt="設定の一般で、HeyGM をリセットと共有の間に組織による設定がある画面。タスクのブラウザーとほかのデバイスからの接続はどちらもオフで、出どころは構成プロファイルです。" width="984" height="492" />
 
 - 乗組員のブラウザがオフのときは、タスクに **ブラウザ** タブがなく、ブラウザを求めた乗組員には組織がオフにしたことが伝えられます。
   以前から保存されている Web サイトのサインインは設定に表示されたままで、**削除** も引き続き使えます。
@@ -486,15 +486,15 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
 - iPhone と iPad のアプリは独自のポリシーを読み取りません。リモートアクセスがオフのコンピューターは、ポリシーには触れずに、連絡がつかないと表示します。
 - リモートアクセスがオフでも、コンピューターは使用中の AI プロバイダーやプロジェクトのホストに引き続き接続し、アップデートも引き続き確認します。
 - `disableRepositorySkills` がオンでも、プロジェクトの `AGENTS.md` または `CLAUDE.md` はすべての乗組員にそのまま届き、乗組員のシェルはスキルのファイルを含め、プロジェクトのどのファイルも引き続き読み取れます。
-- `allowedMcpServers` と `deniedMcpTools` が制限するのは MCP 接続だけです。GitHub、GitLab、GitHub Enterprise、Bitbucket、Infinitary コマンドは MCP 接続ではなく、そのまま残ります。
+- `allowedMcpServers` と `deniedMcpTools` が制限するのは MCP 接続だけです。GitHub、GitLab、GitHub Enterprise、Bitbucket、HeyGM コマンドは MCP 接続ではなく、そのまま残ります。
 - 乗組員のシェルは、MCP クライアントやサーバー自身のプログラムを含め、承認モードが許すどのプログラムでも実行でき、MCP のキーはそれを把握しません。シェルが実行するものを制限するのは `allowedApprovalModes`、`autoReview`、`hooks` です。
 - Claude の乗組員は、ポリシーの内容にかかわらず、プロジェクトの `.mcp.json`、本人の claude.ai コネクター、本人の Claude Code プラグインの MCP サーバーを読み込みません。
 
 ## 使用量、エラー、監査ログをコレクターに送る {#send-usage-errors-and-an-audit-log-to-your-collector}
 
-Infinitary は、多くのコンピューターで運用するために必要なものを、組織の OpenTelemetry コレクターに送ります。すべての AI プロバイダーの使用量、エラー、ハートビート、そしてその人のプロジェクトの外で乗組員が行ったことの監査ログです。
+HeyGM は、多くのコンピューターで運用するために必要なものを、組織の OpenTelemetry コレクターに送ります。すべての AI プロバイダーの使用量、エラー、ハートビート、そしてその人のプロジェクトの外で乗組員が行ったことの監査ログです。
 このための独自の設定はありません。Claude Code の管理設定にあるレポートの設定を読み取ります。これは、管理者が Claude Code 自身のレポートを集めるためにすでに使っているファイルです。
-Infinitary はこのファイルを自分で読み取るため、だれも Claude Code を使っていない、またはサインインしていないコンピューターもレポートを送ります。
+HeyGM はこのファイルを自分で読み取るため、だれも Claude Code を使っていない、またはサインインしていないコンピューターもレポートを送ります。
 その人自身の設定でこれを上書きすることはできず、アプリで取り除くこともできません。
 
 各コンピューターは自分の管理設定を読み取り、自分のエラー、ハートビート、監査イベントを送ります。
@@ -511,7 +511,7 @@ Infinitary はこのファイルを自分で読み取るため、だれも Claud
 | Windows | `C:\Program Files\ClaudeCode\managed-settings.json` |
 | Linux | `/etc/claude-code/managed-settings.json` |
 
-デバイス管理サービスが、`com.anthropic.claudecode` 用の Mac のプロファイルや Windows のレジストリなど、Claude Code が読み取る別の方法で同じ設定を配布した場合も、Infinitary はそれを読み取ります。
+デバイス管理サービスが、`com.anthropic.claudecode` 用の Mac のプロファイルや Windows のレジストリなど、Claude Code が読み取る別の方法で同じ設定を配布した場合も、HeyGM はそれを読み取ります。
 まずはサンプルをダウンロードしてください。
 
 - [Mac または Linux 用の管理設定](/policy/claude-code/managed-settings.json)（`claude-code/managed-settings.json`）
@@ -544,24 +544,24 @@ Infinitary はこのファイルを自分で読み取るため、だれも Claud
 | `otelHeadersHelper` | トークンなど、コレクターが求めるヘッダーを出力するコマンド。 |
 
 Claude Code 自身のクライアントも同じファイルを読み取って自分のレポートを送るため、どのプロバイダーの作業も同じ名前で届きます。
-`policyHelper` を使う管理設定ファイルでは、Infinitary からは何も送られません。そのヘルパーが何を決めたかを Infinitary が知ることはないためです。
+`policyHelper` を使う管理設定ファイルでは、HeyGM からは何も送られません。そのヘルパーが何を決めたかを HeyGM が知ることはないためです。
 
 ### コレクターのトークンをファイルに書かない {#keep-the-collectors-token-out-of-the-file}
 
 管理設定ファイルは、そのコンピューターを使うすべてのアカウントから読み取れる必要があるため、`OTEL_EXPORTER_OTLP_HEADERS` などに書いたトークンは、すべてのローカルアカウントから読み取れてしまいます。
 代わりに `otelHeadersHelper` を使ってください。これは `{"Authorization": "Bearer …"}` のような、ヘッダーの JSON オブジェクトを出力するコマンドです。
-Infinitary は Claude Code と同じように、最初に送るときと、その後 29 分ごとにこれを実行するため、有効期間の短いトークンを渡せます。
+HeyGM は Claude Code と同じように、最初に送るときと、その後 29 分ごとにこれを実行するため、有効期間の短いトークンを渡せます。
 コマンドには、すべてのアカウントが読み取れるファイルからではなく、デバイス管理サービスやコンピューター自身の証明書など、正しいアカウントだけが読み取れる場所からトークンを取得させてください。
 Claude Code がコマンドのヘッダーを使うのは `http/protobuf` と `http/json` のときだけなので、コマンドを使う場合はサンプルのプロトコルのままにしてください。
 
 ### 届くもの {#what-arrives}
 
-すべての記録には、`infinitary.computer`（一等航海士がいるコンピューターは `home`、そのタスクを実行するコンピューターは `work`）、`host.name` としてコンピューターの名前、`user.name` として Infinitary を実行しているアカウント、そしてある場合は `user.email` としてその人の Claude Code のサインインのメールアドレスが付きます。
+すべての記録には、`heygm.computer`（一等航海士がいるコンピューターは `home`、そのタスクを実行するコンピューターは `work`）、`host.name` としてコンピューターの名前、`user.name` として HeyGM を実行しているアカウント、そしてある場合は `user.email` としてその人の Claude Code のサインインのメールアドレスが付きます。
 
 - **使用量**：メトリクス `claude_code.cost.usage` と `claude_code.token.usage`、そして AI の呼び出しごとの `claude_code.api_request` ログ記録。どれにも、Claude Code が自身の記録に付けるのと同じように `provider` が付きます。
-- **エラー**：一等航海士や乗組員の失敗した各ステップ、失敗で終わった各タスク、Infinitary 自身のプロセスの各クラッシュについての `infinitary.error` ログ記録。`error.source`、`error.kind`、役割、プロバイダー、モデルが付きます。
+- **エラー**：一等航海士や乗組員の失敗した各ステップ、失敗で終わった各タスク、HeyGM 自身のプロセスの各クラッシュについての `heygm.error` ログ記録。`error.source`、`error.kind`、役割、プロバイダー、モデルが付きます。
   `OTEL_LOG_TOOL_DETAILS` がオンのときは、キーを隠し 1,000 文字で切った、エラーの `message` が加わります。
-- **ハートビート**：5 分ごとのメトリクス `infinitary.heartbeat` と、`infinitary.report.waiting`（後述の「レポートが途絶えたコンピューターに気づく」を参照）。
+- **ハートビート**：5 分ごとのメトリクス `heygm.heartbeat` と、`heygm.report.waiting`（後述の「レポートが途絶えたコンピューターに気づく」を参照）。
 - **監査イベント**：後述の名前のログ記録。
 
 ### 監査イベント {#the-audit-events}
@@ -571,30 +571,30 @@ Claude Code がコマンドのヘッダーを使うのは `http/protobuf` と `h
 
 | フィールド | 内容 |
 | --- | --- |
-| `infinitary.audit.id` | イベントごとに 1 つの ID。届くどのコレクターでも同じなので、重複を捨てられます。 |
-| `infinitary.task.id`、`infinitary.task.key` | そのイベントが属するタスク。 |
-| `infinitary.role` | `firstmate` または `crewmate`。 |
-| `infinitary.harness` | `pi`、`claude`、`antigravity` のいずれか。 |
+| `heygm.audit.id` | イベントごとに 1 つの ID。届くどのコレクターでも同じなので、重複を捨てられます。 |
+| `heygm.task.id`、`heygm.task.key` | そのイベントが属するタスク。 |
+| `heygm.role` | `firstmate` または `crewmate`。 |
+| `heygm.harness` | `pi`、`claude`、`antigravity` のいずれか。 |
 
 イベントとそれぞれのフィールド、そして `OTEL_LOG_TOOL_DETAILS` がそれぞれに加えるものは次のとおりです。
 
-- `infinitary.browser.page`：乗組員のブラウザが開いた、または拒否された各ページ。
+- `heygm.browser.page`：乗組員のブラウザが開いた、または拒否された各ページ。
   `url.domain` としてサイト、`browser.outcome`（`opened` または `refused`）、拒否の場合は `browser.refusal` として理由が付きます。
   このスイッチで、`url.full` として完全なアドレスが加わります。
-- `infinitary.browser.download`：各ダウンロード。開始時と終了時に 1 回ずつ送られます（`download.phase`）。
+- `heygm.browser.download`：各ダウンロード。開始時と終了時に 1 回ずつ送られます（`download.phase`）。
   `url.domain`、`file.size`、`download.outcome`（`completed`、`cancelled`、`interrupted`、`not-saved` のいずれか）、完了したダウンロードの終了時には `file.hash.sha256` としてファイルの SHA-256 が付きます。
   このスイッチで、`url.full` と、`file.name` としてファイル名が加わります。
-- `infinitary.integration.call`：各連携の呼び出し。
+- `heygm.integration.call`：各連携の呼び出し。
   `integration.kind`、`integration.connection`、`integration.action`、`integration.effect`（`reads`、`changes`、`sends` のいずれか）、`integration.caller`、`integration.approval` として実行を許可した承認、`integration.outcome`（`ran`、`refused`、`unknown`、`asked` のいずれか）が付きます。
   このスイッチで、`integration.input` として 2,000 文字で切った呼び出しの入力が加わります。
 - `tool_name` が `Bash` の `claude_code.tool_result`：一等航海士や乗組員が求めた各シェルコマンド。Claude Code が自身のコマンドを送るのと同じ形です。
-  `tool_use_id`、`success`、`duration_ms`、`bash_command` としてプログラム名を含む `tool_parameters`、わかる場合は `infinitary.shell.exit_code` として終了コードが付きます。
-  このスイッチで、`tool_parameters` に `full_command` と `description` として完全なコマンドとその説明が（`tool_input` にも同じものが）、`infinitary.shell.folder` としてプロジェクトからの相対フォルダーが加わります。コマンドは 2,000 文字で切ります。
-- `infinitary.shell.job_end`：バックグラウンドで実行し続けたコマンドが終了したとき。
-  `tool_use_id`、`infinitary.shell.job_id`、`infinitary.shell.exit_code`、`success`、`duration_ms` が付きます。
+  `tool_use_id`、`success`、`duration_ms`、`bash_command` としてプログラム名を含む `tool_parameters`、わかる場合は `heygm.shell.exit_code` として終了コードが付きます。
+  このスイッチで、`tool_parameters` に `full_command` と `description` として完全なコマンドとその説明が（`tool_input` にも同じものが）、`heygm.shell.folder` としてプロジェクトからの相対フォルダーが加わります。コマンドは 2,000 文字で切ります。
+- `heygm.shell.job_end`：バックグラウンドで実行し続けたコマンドが終了したとき。
+  `tool_use_id`、`heygm.shell.job_id`、`heygm.shell.exit_code`、`success`、`duration_ms` が付きます。
 
-Infinitary が認識したキー、トークン、パスワードは、切る前に隠され、アドレスのユーザー名とパスワードは取り除かれます。
-Claude で動くタスクは、Infinitary の `claude_code.tool_result` を送りません。同じ `OTEL_LOG_TOOL_DETAILS` に従って、Claude Code 自身のクライアントが自分の各コマンドについて送ります。
+HeyGM が認識したキー、トークン、パスワードは、切る前に隠され、アドレスのユーザー名とパスワードは取り除かれます。
+Claude で動くタスクは、HeyGM の `claude_code.tool_result` を送りません。同じ `OTEL_LOG_TOOL_DETAILS` に従って、Claude Code 自身のクライアントが自分の各コマンドについて送ります。
 
 ### 監査イベントを SIEM に転送する {#forward-audit-events-to-your-siem}
 
@@ -608,11 +608,11 @@ processors:
     logs:
       log_record:
         - >-
-          not (body == "infinitary.browser.page"
-          or body == "infinitary.browser.download"
-          or body == "infinitary.integration.call"
+          not (body == "heygm.browser.page"
+          or body == "heygm.browser.download"
+          or body == "heygm.integration.call"
           or body == "claude_code.tool_result"
-          or body == "infinitary.shell.job_end")
+          or body == "heygm.shell.job_end")
 
 service:
   pipelines:
@@ -628,11 +628,11 @@ service:
 
 ### レポートが途絶えたコンピューターに気づく {#notice-a-computer-that-stops-reporting}
 
-各コンピューターは、Infinitary の起動時とその後 5 分ごとに `infinitary.heartbeat` を送ります。これには `host.name`、`user.name`、`infinitary.version` としてバージョン、`infinitary.policy.digest` として読み取ったポリシーのダイジェスト、`infinitary.policy.on` としてポリシーがオフにした部分が付きます。
+各コンピューターは、HeyGM の起動時とその後 5 分ごとに `heygm.heartbeat` を送ります。これには `host.name`、`user.name`、`heygm.version` としてバージョン、`heygm.policy.digest` として読み取ったポリシーのダイジェスト、`heygm.policy.on` としてポリシーがオフにした部分が付きます。
 コンピューターがスリープや電源オフで止まっていると考えられるよりも長くハートビートが途絶えたコンピューターと、ダイジェストが同じグループのほかと異なるコンピューターに、アラートを設定してください。後者は、だれかがポリシーを変更または削除したことを示します。
 
-コレクターに接続できないとき、Infinitary は送るはずのものを最大 7 日間または 100 MB までコンピューターに保持し、コレクターが応答したら送ります。その後、捨てざるをえなかったものの数を示す、`error.kind` が `report_dropped` の `infinitary.error` を送ります。
-`infinitary.report.waiting` は待機中のバッチを数えるため、途切れの後にまとまって届いた場合は、コンピューターが静かになったのではなく、障害があったことを意味します。
+コレクターに接続できないとき、HeyGM は送るはずのものを最大 7 日間または 100 MB までコンピューターに保持し、コレクターが応答したら送ります。その後、捨てざるをえなかったものの数を示す、`error.kind` が `report_dropped` の `heygm.error` を送ります。
+`heygm.report.waiting` は待機中のバッチを数えるため、途切れの後にまとまって届いた場合は、コンピューターが静かになったのではなく、障害があったことを意味します。
 送信の失敗が 1 分続くと、設定 → **使用量** で、レポートがコレクターに届いていないことがその人に伝えられます。
 
 ### 監査ログの対象外のもの {#what-the-audit-log-leaves-out}
@@ -646,10 +646,10 @@ service:
 - タスクの終了時に止められたバックグラウンドのコマンドの終了。
 - シークレットの使用とマージ。シークレットは使用の履歴を独自に保持します。
 
-## Infinitary は独自のハーネスです {#infinitary-is-its-own-harness}
+## HeyGM は独自のハーネスです {#heygm-is-its-own-harness}
 
-Infinitary は、一等航海士と乗組員が動くハーネスです。
-Infinitary はほかのプログラム（Infinitary 内の Pi と、その人がインストールした Claude Code と Antigravity のプログラム）を通してモデルを動かしますが、乗組員を各プログラム自身のポリシーに任せることはありません。
+HeyGM は、一等航海士と乗組員が動くハーネスです。
+HeyGM はほかのプログラム（HeyGM 内の Pi と、その人がインストールした Claude Code と Antigravity のプログラム）を通してモデルを動かしますが、乗組員を各プログラム自身のポリシーに任せることはありません。
 乗組員のルールは 1 か所、このページのポリシーで設定し、タスクがどのモデルやプロバイダーで動いても同じルールが適用されます。
 
 ### Claude Code や Codex のポリシーを移す {#carry-over-a-claude-code-or-codex-policy}
@@ -657,76 +657,76 @@ Infinitary はほかのプログラム（Infinitary 内の Pi と、その人が
 以下の各項目は、並べて示した Claude Code や Codex の設定に相当するので、既存のポリシーをここで書き直せます。
 
 - **ルールを設定する場所**
-  - Infinitary：このページのポリシーで、Mac の構成プロファイル、Windows のグループ ポリシー、ポリシーファイル、またはポリシーのアドレスとして設定します。
+  - HeyGM：このページのポリシーで、Mac の構成プロファイル、Windows のグループ ポリシー、ポリシーファイル、またはポリシーのアドレスとして設定します。
   - Claude Code：管理対象設定で、`managed-settings.json`、デバイス管理のプロファイル、Windows のレジストリ、またはサーバーで管理する設定として設定します。
   - Codex：`requirements.toml` と管理対象の構成。
 - **場所の組み合わせ方**
-  - Infinitary：すべての場所のうち最も厳しい値が優先され、読み取れない場所は最も厳しいものとして扱われます。
+  - HeyGM：すべての場所のうち最も厳しい値が優先され、読み取れない場所は最も厳しいものとして扱われます。
   - Claude Code：管理対象の階層が、ほかのすべての設定の階層より優先されます。
   - Codex：requirements が、構成で選べるものを制限します。
 - **許可する承認モード**
-  - Infinitary：`allowedApprovalModes`。
+  - HeyGM：`allowedApprovalModes`。
   - Claude Code：`permissions.disableBypassPermissionsMode` と `permissions.disableAutoMode`。
   - Codex：`allowed_approval_policies` と `allowed_approvals_reviewers`。
 - **乗組員が人に尋ねるとき**
-  - Infinitary：**フルアクセス**、**自動レビュー**、**先に確認** のいずれかを選ぶ **乗組員の操作**、慎重を要することや費用のかかることへのカード、そしてすべてのマージに必要なその人のクリック。
+  - HeyGM：**フルアクセス**、**自動レビュー**、**先に確認** のいずれかを選ぶ **乗組員の操作**、慎重を要することや費用のかかることへのカード、そしてすべてのマージに必要なその人のクリック。
   - Claude Code：権限モード（`defaultMode`）と `ask` ルール。
   - Codex：`approval_policy`。
 - **自動レビューのレビュー担当のルール**
-  - Infinitary：`autoReview`。
+  - HeyGM：`autoReview`。
   - Claude Code：同じ 4 つのリストを持つ `autoMode`。
   - Codex：Auto-review の `guardian_policy_config`。
 - **乗組員が行う各操作**
-  - Infinitary：すべてのモデルで操作のたびに先に行う 1 つのチェックで、乗組員自身のコピー内での読み取りと編集は実行され、それ以外は承認モードが決めます。
+  - HeyGM：すべてのモデルで操作のたびに先に行う 1 つのチェックで、乗組員自身のコピー内での読み取りと編集は実行され、それ以外は承認モードが決めます。
   - Claude Code：`PreToolUse` フックと権限ルール（`permissions.allow`、`ask`、`deny`）。
   - Codex：承認ポリシーとサンドボックス。
 - **各操作を確認するフック**
-  - Infinitary：Claude Code の形の `hooks` と `allowManagedHooksOnly`。どのモデルにも適用されます。
+  - HeyGM：Claude Code の形の `hooks` と `allowManagedHooksOnly`。どのモデルにも適用されます。
   - Claude Code：管理対象設定の `hooks` と `allowManagedHooksOnly`。
   - Codex：相当するものはありません。
 - **乗組員が触れられる範囲**
-  - Infinitary：各乗組員はプロジェクトの自分専用のコピーで作業し、Infinitary 自体にはサンドボックスがありません。
+  - HeyGM：各乗組員はプロジェクトの自分専用のコピーで作業し、HeyGM 自体にはサンドボックスがありません。
   - Claude Code：`sandbox` と権限ルール。
   - Codex：`allowed_permission_profiles` または `allowed_sandbox_modes`。
 - **接続する外部ツール**
-  - Infinitary：連携で、各操作を常に、1 つのタスクで、または 1 回だけ許可するか、毎回確認します。
+  - HeyGM：連携で、各操作を常に、1 つのタスクで、または 1 回だけ許可するか、毎回確認します。
   - Claude Code：`allowedMcpServers` と `deniedMcpServers`。
   - Codex：`mcp_servers`。
 - **乗組員のブラウザとほかのデバイスからの接続**
-  - Infinitary：`disableBrowser` と `disableRemoteAccess`。
+  - HeyGM：`disableBrowser` と `disableRemoteAccess`。
   - Claude Code と Codex：相当するものはありません。
 - **動かすモデル**
-  - Infinitary：その人が接続するアカウントと、その中から Infinitary が選ぶモデル。
+  - HeyGM：その人が接続するアカウントと、その中から HeyGM が選ぶモデル。
   - Claude Code：`model` と `availableModels`。
   - Codex：`model`。
 - **会社向けの使用量の記録**
-  - Infinitary：管理対象設定にある Claude Code のレポート設定は引き続き報告し、`disableUsageConnection` はその人自身のレポートをオフにします。
+  - HeyGM：管理対象設定にある Claude Code のレポート設定は引き続き報告し、`disableUsageConnection` はその人自身のレポートをオフにします。
   - Claude Code：`env` のレポート用キーと `otelHeadersHelper`。
   - Codex：`otel`。
 
-Codex の requirements は読み取られません。Codex のモデルは Pi を通して Infinitary の中で動き、そこではこのページのポリシーだけが適用されるからです。
+Codex の requirements は読み取られません。Codex のモデルは Pi を通して HeyGM の中で動き、そこではこのページのポリシーだけが適用されるからです。
 既存の Codex のポリシーはここで書き直してください。書き直すまで、Codex のモデルはこのページのポリシーだけに従います。
 
 ### Claude Code と Antigravity が引き続き適用するもの {#what-claude-code-and-antigravity-still-enforce}
 
-Infinitary がモデルを動かすプログラムのうち 2 つは、独自の会社向けポリシーを持つ完全なプログラムで、Infinitary が何を求めても、すべての会話の中でそのポリシーを適用します。
+HeyGM がモデルを動かすプログラムのうち 2 つは、独自の会社向けポリシーを持つ完全なプログラムで、HeyGM が何を求めても、すべての会話の中でそのポリシーを適用します。
 どちらかで動くモデルは、このページのポリシーとそのプログラムのポリシーの 2 つに従い、Pi を通るモデルは、このページのポリシーだけに従います。
 
 - **Claude Code** は、すべての会話で管理対象設定を読み取ります。対象は、`deny` と `ask` のルール、フック、サンドボックス、MCP サーバーのリスト、オートモードの `autoMode` ルール、受け付ける権限モードです。
-  Infinitary は、それらの設定が許可するモードだけを求めます。許可されていれば権限のバイパス、なければオートモード、それもなければ先に確認するモードで、このモードでは、読み取りと乗組員自身のコピー内での編集を除くすべての操作が、カードでのその人の承認を待ちます。
+  HeyGM は、それらの設定が許可するモードだけを求めます。許可されていれば権限のバイパス、なければオートモード、それもなければ先に確認するモードで、このモードでは、読み取りと乗組員自身のコピー内での編集を除くすべての操作が、カードでのその人の承認を待ちます。
   サーバーで管理する設定は、Claude Code の起動後に届くことがあります。その設定が権限のバイパスをオフにすると、乗組員の Claude Code はその設定が許可するモードに切り替わり、乗組員は作業を続けます。
   Claude Code が人の判断を待つ操作は、カードでその人が承認した後にだけ実行されます。
-  Claude Code のポリシーがオートモードを強制している場合は、Claude 自身のレビュー担当が各操作を判断し、`autoReview` のルールはその `autoMode` 設定として渡され、Infinitary のレビュー担当には重ねて尋ねないので、2 つのレビューが重なることはありません。
+  Claude Code のポリシーがオートモードを強制している場合は、Claude 自身のレビュー担当が各操作を判断し、`autoReview` のルールはその `autoMode` 設定として渡され、HeyGM のレビュー担当には重ねて尋ねないので、2 つのレビューが重なることはありません。
   設定 → **一般** には、権限のバイパスをオフにする Claude Code のポリシーが表示され、Claude の乗組員がどのモードで作業するかが示されます。
-  サンドボックスがどのコマンドも外に出さない場合（`allowUnsandboxedCommands` が `false`）、乗組員のコマンドは Infinitary に届かないため、Claude の乗組員は Infinitary 自身のコマンドを Infinitary のツール `mcp__infinitary__app_command` で実行し、それ以外のコマンドはサンドボックス内にとどまります。
-  Infinitary はこれらのコマンドを、どの乗組員の場合とも同じく、サンドボックスの外にある自身のプロセスで実行するため、サンドボックスのネットワークとファイルのルールはこれらに及びません。
-  乗組員のブラウザは[ブラウザ自身の制限](#limit-what-the-crews-browser-opens)の範囲でページを開き、連携はそれぞれのサービスに届き、Infinitary はカードの本文など、コマンドが指定するファイルを読みます。
-  そこでは、サンドボックスの外でプログラムを起動させるコマンドを Infinitary はすべて拒否します。
+  サンドボックスがどのコマンドも外に出さない場合（`allowUnsandboxedCommands` が `false`）、乗組員のコマンドは HeyGM に届かないため、Claude の乗組員は HeyGM 自身のコマンドを HeyGM のツール `mcp__heygm__app_command` で実行し、それ以外のコマンドはサンドボックス内にとどまります。
+  HeyGM はこれらのコマンドを、どの乗組員の場合とも同じく、サンドボックスの外にある自身のプロセスで実行するため、サンドボックスのネットワークとファイルのルールはこれらに及びません。
+  乗組員のブラウザは[ブラウザ自身の制限](#limit-what-the-crews-browser-opens)の範囲でページを開き、連携はそれぞれのサービスに届き、HeyGM はカードの本文など、コマンドが指定するファイルを読みます。
+  そこでは、サンドボックスの外でプログラムを起動させるコマンドを HeyGM はすべて拒否します。
   フックはこれらの呼び出しをそのツールの名前で受け取ります。
-  Claude のレビュー担当は Infinitary 自身のツールを Infinitary に任せるので、Infinitary は他のモデルでの操作と同じようにそれぞれを確認します。
-  ポリシーが自身の権限ルールだけを受け入れる場合（`allowManagedPermissionRulesOnly`）は、これらの呼び出しも Claude のレビュー担当が判断し、Infinitary のレビュー担当には尋ねません。
+  Claude のレビュー担当は HeyGM 自身のツールを HeyGM に任せるので、HeyGM は他のモデルでの操作と同じようにそれぞれを確認します。
+  ポリシーが自身の権限ルールだけを受け入れる場合（`allowManagedPermissionRulesOnly`）は、これらの呼び出しも Claude のレビュー担当が判断し、HeyGM のレビュー担当には尋ねません。
 - **Antigravity** は、その人の Google アカウントと Google の規約のもとで、独自のエージェントループを動かします。
-  すべての操作の前に Infinitary に確認し、Infinitary はそれぞれに、ほかのすべてのモデルと同じチェックで、**自動レビュー** では自身のレビュー担当を使って答えます。
+  すべての操作の前に HeyGM に確認し、HeyGM はそれぞれに、ほかのすべてのモデルと同じチェックで、**自動レビュー** では自身のレビュー担当を使って答えます。
   Antigravity が自分で拒否した操作は、拒否されたままです。
 
-Infinitary はどちらのプログラムのポリシーも緩めません。ポリシーを弱める設定は渡さず、拒否された操作を別の方法で実行することもありません。
+HeyGM はどちらのプログラムのポリシーも緩めません。ポリシーを弱める設定は渡さず、拒否された操作を別の方法で実行することもありません。

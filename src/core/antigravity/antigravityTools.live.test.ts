@@ -26,7 +26,7 @@ import { familyOf } from "./usageReport";
  * the app's tools first, so a call of the largest that the program runs
  * shows it cut none (docs/antigravity-client.md, "The tool budget").
  *
- * OPT-IN ONLY (`INFINITARY_ANTIGRAVITY_TOOLS_LIVE=1`), never in CI: it spends
+ * OPT-IN ONLY (`HEYGM_ANTIGRAVITY_TOOLS_LIVE=1`), never in CI: it spends
  * one turn of the person's Google AI plan, so a crewmate asks the person
  * first. The program runs in the crewmate's own folder beside its record,
  * as the app runs it (`--gemini-dir`), here inside a scratch folder, so none
@@ -35,27 +35,27 @@ import { familyOf } from "./usageReport";
  * tasks or project host. It never starts a sign-in: a signed-out program
  * fails with the signed-out words.
  *
- * With `INFINITARY_ANTIGRAVITY_LIVE_FAMILY` set, such as `claude`, the turn
+ * With `HEYGM_ANTIGRAVITY_LIVE_FAMILY` set, such as `claude`, the turn
  * runs on a model of that family the sign-in offers, as #982 asks of a
  * Claude crewmate; a sign-in that offers none fails naming what it offers.
  *
- * With `INFINITARY_ANTIGRAVITY_LIVE_ACCOUNT_DIR` set to an app account's
+ * With `HEYGM_ANTIGRAVITY_LIVE_ACCOUNT_DIR` set to an app account's
  * Antigravity folder (`accounts/google-antigravity/<id>/home/.gemini`), the
  * turn runs on that account's sign-in the way the app runs a crewmate on it,
  * in a crew folder of its own linked to the account's token, so the person
  * signs in from the app alone.
  */
 
-const LIVE = process.env.INFINITARY_ANTIGRAVITY_TOOLS_LIVE === "1";
-const FAMILY = process.env.INFINITARY_ANTIGRAVITY_LIVE_FAMILY;
-const ACCOUNT_DIR = process.env.INFINITARY_ANTIGRAVITY_LIVE_ACCOUNT_DIR;
+const LIVE = process.env.HEYGM_ANTIGRAVITY_TOOLS_LIVE === "1";
+const FAMILY = process.env.HEYGM_ANTIGRAVITY_LIVE_FAMILY;
+const ACCOUNT_DIR = process.env.HEYGM_ANTIGRAVITY_LIVE_ACCOUNT_DIR;
 
 // A cold program start, a model choice and one turn with two tool calls.
 vi.setConfig({ testTimeout: 300_000 });
 
 describe.runIf(LIVE)("Antigravity on this computer's own sign-in", () => {
   it("runs the largest of the app's crewmate tools and emit_card, cutting none", async () => {
-    const home = scratchDir("infinitary-antigravity-live-");
+    const home = scratchDir("heygm-antigravity-live-");
     const cwd = join(home, "project");
     mkdirSync(cwd, { recursive: true });
     const tools = bindTools(CREWMATE_TOOLS, crewmateToolDelegate());

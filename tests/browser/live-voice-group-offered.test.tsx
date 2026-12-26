@@ -37,7 +37,7 @@ test("a build without calls offers only Remove for a Gemini key kept on an alpha
   const bridge = fakeBridge(freshHome());
   bridge.answer("inf:settings:live-voice", KEPT);
   bridge.answer("inf:live-voice:key:remove", REMOVED);
-  Object.defineProperty(window, "infinitary", { value: bridge.api, configurable: true });
+  Object.defineProperty(window, "heygm", { value: bridge.api, configurable: true });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);

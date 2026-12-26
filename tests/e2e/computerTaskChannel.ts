@@ -38,7 +38,7 @@ export async function computerTaskChannel(): Promise<
  * computer `startHelper` starts with no reading keeps every heavy run in its
  * line waiting, as one whose reading failed (`ResourceSampler`). Node reads no
  * purgeable memory, so a Mac reading counts none of it as free. A Mac's
- * pressure is the run's stand-in (`INFINITARY_MEMORY_PRESSURE`, set normal in
+ * pressure is the run's stand-in (`HEYGM_MEMORY_PRESSURE`, set normal in
  * tests/e2e/globalSetup.ts), as a launched app's is, so a loaded runner does
  * not hold the run.
  */

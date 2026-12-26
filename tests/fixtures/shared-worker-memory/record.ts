@@ -21,7 +21,7 @@ export function runFile(file: string, keepBytes: number): void {
   afterAll(() => {
     const run: FileRun = { file, pid: process.pid, rss: process.memoryUsage.rss() };
     appendFileSync(
-      join(process.env.INFINITARY_SHARED_WORKER_RUNS ?? "", "runs.jsonl"),
+      join(process.env.HEYGM_SHARED_WORKER_RUNS ?? "", "runs.jsonl"),
       `${JSON.stringify(run)}\n`,
     );
   });

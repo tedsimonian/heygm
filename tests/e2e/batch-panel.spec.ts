@@ -98,7 +98,7 @@ async function launchHeld({
   /** The checks a rerun declaration at the held version names. */
   passed?: string[];
 }) {
-  const userDataDir = scratchDir("infinitary-batch-panel-");
+  const userDataDir = scratchDir("heygm-batch-panel-");
   const { repoDir } = seedRepo(userDataDir);
   const github = await startGitHubStub();
   github.serveNumbered({
@@ -466,7 +466,7 @@ test("the Batches panel shows a held batch, its line and its last day, and point
 test("a held batch whose repair is working names it and asks nothing of the captain", async () => {
   test.setTimeout(3 * 60_000);
   const evidence =
-    test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+    test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
   const { launched, github, keys } = await launchHeld({ repair: "working" });
   const { page } = launched;
   try {
@@ -554,7 +554,7 @@ test("a held batch whose repair is working names it and asks nothing of the capt
 test("a held batch that nothing moves reads stuck and leads with Try again", async () => {
   test.setTimeout(3 * 60_000);
   const evidence =
-    test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+    test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
   const { launched, github, keys } = await launchHeld({ repair: "stopped", passed: ["build"] });
   const { page } = launched;
   try {
@@ -630,7 +630,7 @@ test("a held batch that nothing moves reads stuck and leads with Try again", asy
 test("a held batch whose checks run with its fix before approval says so in the details card and Settings", async () => {
   test.setTimeout(3 * 60_000);
   const evidence =
-    test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+    test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
   const { launched, github, keys } = await launchHeld({ repair: "working", trial: true });
   const { page } = launched;
   try {
@@ -682,7 +682,7 @@ test("a held batch whose checks run with its fix before approval says so in the 
 // refusal line inside Settings → Projects' hold box.
 test("Settings hold box shows a repair-set refusal line when a fix could not be carried", async () => {
   test.setTimeout(3 * 60_000);
-  const evidence = process.env.INFINITARY_E2E_EVIDENCE;
+  const evidence = process.env.HEYGM_E2E_EVIDENCE;
   const reason = "it conflicts with the held batch";
   const { launched, github, keys } = await launchHeld({
     repair: "stopped",

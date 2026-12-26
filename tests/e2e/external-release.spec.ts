@@ -19,7 +19,7 @@ import { runFromSearch } from "./windowKeys";
 const RELEASE_NOTE_TITLE = "The release was published";
 
 test("a verified external release closes reported work, not a dismissed note, and saves its unlanded edit", async () => {
-  const userDataDir = scratchDir("infinitary-release-settle-");
+  const userDataDir = scratchDir("heygm-release-settle-");
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
   const branch = "fm/task-released";
@@ -80,7 +80,7 @@ test("a verified external release closes reported work, not a dismissed note, an
     // A note disappearing and a missing task-owned change are not a close.
     await noteDone(page).first().click();
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.tasks.detail("released")))
+      .poll(() => page.evaluate(() => window.heygm.tasks.detail("released")))
       .toMatchObject({ status: "active" });
 
     // e2e-fixture: input -- Author the real project files this journey commits, preserves or merges.
@@ -91,7 +91,7 @@ test("a verified external release closes reported work, not a dismissed note, an
     await input.fill(`${RELEASE_PROMPT_MARKER}Publish the build`);
     await input.press("Enter");
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.tasks.detail("released")))
+      .poll(() => page.evaluate(() => window.heygm.tasks.detail("released")))
       .toMatchObject({ status: "done", closedReason: "released" });
     await expect
       .poll(() =>

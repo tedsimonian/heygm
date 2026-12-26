@@ -1,6 +1,6 @@
 # Administrator policy
 
-An organization's administrator can turn parts of Infinitary off, or limit them to a list, on a computer they manage, with a policy that the person using it and the repositories it works in cannot loosen.
+An organization's administrator can turn parts of HeyGM off, or limit them to a list, on a computer they manage, with a policy that the person using it and the repositories it works in cannot loosen.
 Each computer reads its own policy, and the home reads every computer's through the computer port (`docs/helper.md`, "A new feature").
 The shape and the merge are `src/shared/managedPolicy.ts`; the reader is `src/core/policy/`.
 
@@ -19,7 +19,7 @@ The shape and the merge are `src/shared/managedPolicy.ts`; the reader is `src/co
 | `disableSecretsWithoutAsking` | switch | `true` turns off Always allowed for kept secrets: Settings > Secrets shows the choice off, the Secrets card offers no Always allow, and every secret set to Always allowed asks before each use again, while the setting stays saved for when the policy is lifted (`docs/secrets.md`, "Always allowed"). |
 | `disablePersonalResources` | switch | `true` turns off the person's own global instructions and skills, and their own runbooks, copies of built-ins included (`docs/personal-resources.md`, `docs/runbooks.md`). |
 | `disableClaudePluginSkills` | switch | `true` turns off skills from the person's turned-on Claude Code plugins (`docs/personal-resources.md`, "Claude Code plugins"). |
-| `disableRepositorySkills` | switch | `true` turns off skills from a working copy's own folders and runbooks and panels from a project's own `.infinitary` folder, panels its runbooks list included; its `AGENTS.md` or `CLAUDE.md` still loads (`docs/claude-client.md`, `docs/antigravity-client.md`, `docs/runbooks.md` "From a project", `docs/project-files.md` "Panels"). |
+| `disableRepositorySkills` | switch | `true` turns off skills from a working copy's own folders and runbooks and panels from a project's own `.heygm` folder, panels its runbooks list included; its `AGENTS.md` or `CLAUDE.md` still loads (`docs/claude-client.md`, `docs/antigravity-client.md`, `docs/runbooks.md` "From a project", `docs/project-files.md` "Panels"). |
 | `disableBuiltInBrowserEngine` | switch | `true` turns off the crew's browser's built-in engine: it opens only in an installed Chrome or Edge, each browser in a fresh profile, under that browser's own managed policy (`docs/task-browser.md`, "Installed browser engines"). `disableBrowser` wins when both are set. |
 | `disableBrowserDownloads` | switch | `true` keeps the crew's browser from saving any file a page offers ("The crew's browser", below). |
 | `disableBrowserHttpOverride` | switch | `true` removes Open over http, so the crew's browser never opens a public website over plain http ("The crew's browser", below). |
@@ -70,11 +70,11 @@ A source that is added can only turn more off, because the strictest value wins,
 
 | Computer | Source | Kind in the report |
 | --- | --- | --- |
-| Mac | A configuration profile for the preference domain `com.getinfinitary.infinitary`, read from `/Library/Managed Preferences/com.getinfinitary.infinitary.plist` | `mac-profile` |
-| Mac | The same profile installed for this account, read from `/Library/Managed Preferences/<account>/com.getinfinitary.infinitary.plist` | `mac-profile-user` |
-| Windows | Values under `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Infinitary` | `windows-machine` |
-| Windows | Values under `HKEY_CURRENT_USER\SOFTWARE\Policies\Infinitary` | `windows-user` |
-| Every system | `managed-policy.json` in `/Library/Application Support/Infinitary`, `C:\ProgramData\Infinitary` or `/etc/infinitary` | `file` |
+| Mac | A configuration profile for the preference domain `com.heygm.heygm`, read from `/Library/Managed Preferences/com.heygm.heygm.plist` | `mac-profile` |
+| Mac | The same profile installed for this account, read from `/Library/Managed Preferences/<account>/com.heygm.heygm.plist` | `mac-profile-user` |
+| Windows | Values under `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\HeyGM` | `windows-machine` |
+| Windows | Values under `HKEY_CURRENT_USER\SOFTWARE\Policies\HeyGM` | `windows-user` |
+| Every system | `managed-policy.json` in `/Library/Application Support/HeyGM`, `C:\ProgramData\HeyGM` or `/etc/heygm` | `file` |
 | Every system | Each `.json` file of `managed-policy.d` beside it, read in name order | `drop-in` |
 
 macOS writes an account's file as both profiles merged:
@@ -107,7 +107,7 @@ A source on the computer may also name a policy address, which is read and merge
 A list, and a key's locks, hold at most 256 items of at most 2,048 characters each, as does a choice; a longer list is not cut, since a shorter block list would loosen it, so the source is unreadable.
 A source's hooks hold at most 256 hooks in all, 256 events and 256 matcher groups per event, an event name of at most 64 characters, a matcher of at most 1,024 and a command of at most 8,192; past them, or a hook that is not an object with a string `type`, makes the source unreadable rather than dropping a hook.
 A hook keeps only `type`, `command`, `timeout`, `args` and `if`; other fields Claude Code knows, such as `statusMessage`, are left out.
-Infinitary does not read `if`, Claude Code's permission-rule filter: the hook runs on every call its matcher covers, and Settings shows the rule beside it saying so.
+HeyGM does not read `if`, Claude Code's permission-rule filter: the hook runs on every call its matcher covers, and Settings shows the rule beside it saying so.
 An item a list repeats counts once.
 A list whose items are entries (`allowedMcpServers`, `deniedMcpTools`) holds each as an object where the source can, a profile's `<dict>` or a JSON object, or as that object's JSON text in any source, the registry's one way; either is read as one canonical text (`policyEntryText`, `src/shared/mcpPolicy.ts`), so an entry written both ways counts once, and an entry of a shape the key does not know is listed as an unknown item.
 A Windows list item is read without the spaces around it, through `reg` and PowerShell alike; PowerShell expands an expandable string's `%NAME%` variables where `reg` keeps them as written, so a list item holds none.
@@ -138,8 +138,8 @@ It gets one line each time a source's state or reason changes, and one for each 
 It holds no policy value.
 Only the owner that keeps the data folder's policy address copies writes it, so each data folder has one writer, on the home and on every computer that runs work; an owner that only loads them, such as an update command's, writes nothing.
 
-On Windows, `C:\ProgramData\Infinitary` is always read; when `ProgramData` names another folder, that folder's `Infinitary` is read beside it, so a changed environment can only add a source.
-`C:\ProgramData` lets every account make a folder in it, and the account that makes a folder owns it and can delete what is put there, so the administrator creates `Infinitary` and its `managed-policy.d` themselves, with standard users allowed only to read.
+On Windows, `C:\ProgramData\HeyGM` is always read; when `ProgramData` names another folder, that folder's `HeyGM` is read beside it, so a changed environment can only add a source.
+`C:\ProgramData` lets every account make a folder in it, and the account that makes a folder owns it and can delete what is put there, so the administrator creates `HeyGM` and its `managed-policy.d` themselves, with standard users allowed only to read.
 
 ### When a read gets no answer
 
@@ -213,7 +213,7 @@ The signing key stays off every computer the policy manages; a second pinned key
 
 ### How it is read
 
-Each computer reads it at its start and every `policyRefreshMinutes` (`src/core/policy/policyAddress.ts`): one GET with no cookie, sign-in or anything else naming the computer or person, `Infinitary/<version>` as its User-Agent, certificates checked against the computer's trusted list (`computerRoots`, `src/core/trustedRoots.ts`), redirects refused, no conditional header such as `If-None-Match` (an ETag is a token the server chooses, which could tell computers apart), and the whole read held to 10 seconds and 1 MiB.
+Each computer reads it at its start and every `policyRefreshMinutes` (`src/core/policy/policyAddress.ts`): one GET with no cookie, sign-in or anything else naming the computer or person, `HeyGM/<version>` as its User-Agent, certificates checked against the computer's trusted list (`computerRoots`, `src/core/trustedRoots.ts`), redirects refused, no conditional header such as `If-None-Match` (an ETag is a token the server chooses, which could tell computers apart), and the whole read held to 10 seconds and 1 MiB.
 The read connects to the address directly and goes through no proxy, so on a network that only reaches the outside through a proxy the address gives no answer: the last good copy applies until its `expires`, and the address is unreadable after it or with none.
 While it has no good copy and gets no answer, it is tried again each minute.
 
@@ -273,8 +273,8 @@ On Windows, the Local Group Policy Editor keeps a disabled list policy as a lone
 A connection's kind is its device's and its role's: a phone's is `phones`, a computer's window `computer-windows`, and a computer's work `this-computer-users` when the home's list found it joined from this computer, otherwise `work-computers`.
 The home admits a device only while some role its kind has is allowed, and holds each connection's hello to its role (`allowListAdmits`, docs/connection.md, "Who gets in"); a phone is known by its kept system, or by its hello's where none is kept.
 While no network kind is allowed, the home listens on loopback alone and takes no Tailscale forward.
-The phone door and `infinitary link` stay while any network kind is allowed, since a computer's link comes from them too, and each link they make is refused unless its kind is allowed: a phone's link is `phones`, a computer's link the parts it gives (`computer-windows`, `work-computers`), a computer added by its address `work-computers`, and another account's command `this-computer-users` (`inviteKinds`).
-While no network kind is allowed, `infinitary link` refuses before asking and prints the kinds the organization still allows, as Settings names them (`remotePolicyLine`).
+The phone door and `heygm link` stay while any network kind is allowed, since a computer's link comes from them too, and each link they make is refused unless its kind is allowed: a phone's link is `phones`, a computer's link the parts it gives (`computer-windows`, `work-computers`), a computer added by its address `work-computers`, and another account's command `this-computer-users` (`inviteKinds`).
+While no network kind is allowed, `heygm link` refuses before asking and prints the kinds the organization still allows, as Settings names them (`remotePolicyLine`).
 The home announces itself on the local network for the paired devices the list still lets in over the network, and looks for computers nearby only while `work-computers` is allowed.
 A device's Can control and Can take work switches of a closed kind read off, fixed with the reason `policy`, and Settings → Devices names the allowed kinds and offers only their ways to pair.
 The first launch offers only the choices of where the first mate lives that the allowed kinds leave open, with the organization's line in place of the rest (`docs/first-launch.md`, "What a fresh install shows").
@@ -357,9 +357,9 @@ What waits for it:
   which asks through the running work's door with the version the home sent,
   on Ubuntu before the home saves the work there or installs the package,
   and refuses `local-yes-waiting` or `local-yes-refused` until its one update is allowed,
-  or `local-yes-no-run` while no Infinitary runs there to ask;
+  or `local-yes-no-run` while no HeyGM runs there to ask;
   the home says the same words as for an order,
-  or that Infinitary must be started there first (`remoteLoginSaid.localYes`);
+  or that HeyGM must be started there first (`remoteLoginSaid.localYes`);
   the question is asked by the program the home brings - the copy it sends a Mac,
   the `--ask` a home of this version runs on Ubuntu - so a home from before this rule updates such a computer,
   or puts an older version on it,
@@ -385,12 +385,12 @@ The home reads it as `LocalYesRefusal`:
 
 Only the person at that computer answers:
 
-- a sheet in Infinitary's window there, over everything, naming the device, what it asks and for how long, with Not now focused first and Allow a Tab away (`LocalYesSheet`); the home's own asks come over `inf:local-yes` and `inf:local-yes:get`, answered with `inf:local-yes:answer` and ended with `inf:local-yes:end`, which only this computer's own window asks (`reach: "home"`), a command never reaches (`PERSON_HERE_CHANNELS`) and the local door refuses to a program the crew started (`crewAtDoor`); a computer that runs work for another first mate shows that run's asks too, read from its file and answered through its door (`WorkLocalYes`, `src/main/localYesWork.ts`);
+- a sheet in HeyGM's window there, over everything, naming the device, what it asks and for how long, with Not now focused first and Allow a Tab away (`LocalYesSheet`); the home's own asks come over `inf:local-yes` and `inf:local-yes:get`, answered with `inf:local-yes:answer` and ended with `inf:local-yes:end`, which only this computer's own window asks (`reach: "home"`), a command never reaches (`PERSON_HERE_CHANNELS`) and the local door refuses to a program the crew started (`crewAtDoor`); a computer that runs work for another first mate shows that run's asks too, read from its file and answered through its door (`WorkLocalYes`, `src/main/localYesWork.ts`);
 - a system notification with Allow and Not now, posted by the process that keeps the yes and answered there (`localYesNotices`): Electron's on macOS and Windows, `notify-send --action` on a Linux desktop;
-- at the first mate’s computer, `infinitary allow [name]` in a terminal as the account running Infinitary, even when no window is open: the local door answers only while policy requires approval, and the command names the controlling device when more than one is waiting;
+- at the first mate’s computer, `heygm allow [name]` in a terminal as the account running HeyGM, even when no window is open: the local door answers only while policy requires approval, and the command names the controlling device when more than one is waiting;
 - on a computer that runs work, `work allow [name]`, `work allow --update [name]` for an update, and `work end [name]`, which answer through the running work's loopback door (`LocalYesDoorServer`, `src/core/policy/localYesDoor.ts`), and `work status`, which names each ask waiting and each yes standing.
 
-The door listens on a loopback port of its own and writes its port and a random key to `local-yes-door.json`, readable by this account alone, and like `infinitary-axi`'s (`docs/axi-commands.md`, "Never the crew's") it refuses a program the run started, directly or through programs it started, one in a crewmate shell's process group while its task is open, even once the run no longer counts it as its own (`ShellGroups`), and one whose caller it could not read.
+The door listens on a loopback port of its own and writes its port and a random key to `local-yes-door.json`, readable by this account alone, and like `heygm-axi`'s (`docs/axi-commands.md`, "Never the crew's") it refuses a program the run started, directly or through programs it started, one in a crewmate shell's process group while its task is open, even once the run no longer counts it as its own (`ShellGroups`), and one whose caller it could not read.
 
 ## A refused change
 
@@ -457,7 +457,7 @@ An entry names a server by `serverUrl`, a pattern whose scheme, host, port and p
 A `serverUrl` is matched apart so a host wildcard such as `https://*.googleapis.com/*` never reaches into the path, and one server's spellings match alike: scheme and host in any case, a host's trailing dot and its scheme's default port (`:443`, `:80`) left out, and a user part ignored, while the path keeps its case; a pattern with no path, such as `https://mcp.acme.com`, names every path on that server, a pattern with no port names only its scheme's default port, so `https://*` misses `https://host:8443` and `:*` names any port, and a pattern with no `://`, such as `*`, is matched against the whole address in that one spelling.
 A `deniedMcpTools` entry's `tools` are patterns too, matched against a tool's whole name, so `delete_*` denies every tool whose name starts with `delete_`.
 Every MCP connection is a server they match: one a person adds, the Notion, Linear and Atlassian picks, Slack (`https://mcp.slack.com/mcp`) and each of Google's five services by its MCP address, such as `https://gmailmcp.googleapis.com/mcp/v1`.
-Only these keys apply: Claude Code's own managed `allowedMcpServers` and `deniedMcpServers` limit Claude Code's servers, not Infinitary's.
+Only these keys apply: Claude Code's own managed `allowedMcpServers` and `deniedMcpServers` limit Claude Code's servers, not HeyGM's.
 
 - A server runs only when every list matches it; with no list it runs, and an empty list, or an unreadable source, allows none.
 - While any list holds, a program line that sets `PATH` or a variable that changes what the program loads (`NODE_OPTIONS`, `NODE_PATH`, `PYTHONPATH`, `PYTHONHOME`, `PYTHONSTARTUP`, `RUBYOPT`, `RUBYLIB`, `PERL5OPT`, `PERL5LIB`, `PERLLIB`, `JAVA_TOOL_OPTIONS`, `_JAVA_OPTIONS`, `JDK_JAVA_OPTIONS`, `CLASSPATH`, any `LD_`, `DYLD_`, `NPM_CONFIG_`, `PIP_` or `UV_` name, in any case) is refused, so a line that matches an entry runs that program's own code.
@@ -536,10 +536,10 @@ Settings > General's Crew actions row offers the three modes in a select, with a
 
 ## Samples
 
-The docs site serves an administrator's samples from `docs-site/public/policy/`, laid out as a policy folder, and its page "Manage Infinitary in your organization" (`manage-in-your-organization.md`) explains them:
+The docs site serves an administrator's samples from `docs-site/public/policy/`, laid out as a policy folder, and its page "Manage HeyGM in your organization" (`manage-in-your-organization.md`) explains them:
 
-- `infinitary.mobileconfig`, a Mac configuration profile whose settings payload has the type `com.getinfinitary.infinitary`, with the remote access list, the organization's hooks, the MCP server lists, the install sources and the policy address keys each in a note an administrator deletes to use them;
-- `Infinitary.admx` and `en-US/Infinitary.adml`, Group Policy templates for `Software\Policies\Infinitary`, each policy for the computer and for each account: `allowRemoteAccess` and `allowedApprovalModes` each as a list of numbered values in its own subkey, `autoReview` as a subkey of one `REG_MULTI_SZ` per list, `allowedMcpServers` and `deniedMcpTools` each as a list of numbered values holding one entry's JSON text, `allowedInstallSources` as a list of numbered values, and `hooks` as a text field Group Policy writes as one `REG_SZ` of JSON text, whose explanation gives the example hook as that text;
+- `heygm.mobileconfig`, a Mac configuration profile whose settings payload has the type `com.heygm.heygm`, with the remote access list, the organization's hooks, the MCP server lists, the install sources and the policy address keys each in a note an administrator deletes to use them;
+- `HeyGM.admx` and `en-US/HeyGM.adml`, Group Policy templates for `Software\Policies\HeyGM`, each policy for the computer and for each account: `allowRemoteAccess` and `allowedApprovalModes` each as a list of numbered values in its own subkey, `autoReview` as a subkey of one `REG_MULTI_SZ` per list, `allowedMcpServers` and `deniedMcpTools` each as a list of numbered values holding one entry's JSON text, `allowedInstallSources` as a list of numbered values, and `hooks` as a text field Group Policy writes as one `REG_SZ` of JSON text, whose explanation gives the example hook as that text;
 - `managed-policy.json`, `managed-policy.d/hooks.json` with the organization's hooks and `allowManagedHooksOnly`, `managed-policy.d/install-sources.json` with `allowedInstallSources`, `managed-policy.d/mcp-servers.json` with both MCP lists, `managed-policy.d/policy-address.json` with the policy address keys, and `managed-policy.d/remote-access.json` with a list of kinds of remote access;
 - `claude-code/managed-settings.json` (a Mac or Linux) and `claude-code/windows/managed-settings.json`, Claude Code managed settings naming the organization's collector over OTLP/HTTP with protobuf, the tool-details switch on and a header command, the two differing only in that command, for the usage report, errors, heartbeat and audit stream (`docs/usage-report.md`, `docs/audit-stream.md`), which the reader never reads;
 - `otel-collector.yaml`, an OpenTelemetry Collector configuration whose SIEM pipeline keeps only the audit stream's events, by the names they are sent under.
@@ -553,6 +553,6 @@ A key added to the samples is added to the page in every docs site language.
 
 ## In a journey
 
-An unpackaged run with `INFINITARY_MANAGED_POLICY_DIR` set reads every source from that folder instead of the system's places: its `Managed Preferences/` folder stands in for the Mac profiles, and the folder itself holds `managed-policy.json` and `managed-policy.d/` (`src/core/standIns.ts`).
+An unpackaged run with `HEYGM_MANAGED_POLICY_DIR` set reads every source from that folder instead of the system's places: its `Managed Preferences/` folder stands in for the Mac profiles, and the folder itself holds `managed-policy.json` and `managed-policy.d/` (`src/core/standIns.ts`).
 A packaged app never reads it.
 Every journey's launch (`tests/e2e/launch.ts`), every Vitest run (`tests/helpers/vitestGlobalSetup.ts`) and every phone test run (`scripts/test-phone.ts`, `scripts/phone-test-home.ts`) set it to a folder no source is in unless the test names its own, so no test reads the computer it runs on.

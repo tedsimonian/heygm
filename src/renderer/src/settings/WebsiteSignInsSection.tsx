@@ -308,18 +308,18 @@ export function WebsiteSignInsSection() {
   const [removing, setRemoving] = useState<(SignInPlace & { site: string }) | null>(null);
   const [error, setError] = useState<string | null>(null);
   const load = useCallback(async () => {
-    const next = await window.infinitary.browser.signIns().catch(() => null);
+    const next = await window.heygm.browser.signIns().catch(() => null);
     setView(next);
   }, []);
   useEffect(() => {
     void load();
-    return window.infinitary.policy?.onWorkerChange?.(() => void load());
+    return window.heygm.policy?.onWorkerChange?.(() => void load());
   }, [load]);
   const remove = async (site: string, where: SignInPlace) => {
     setRemoving({ site, ...where });
     setError(null);
     try {
-      const result = await window.infinitary.browser.removeSignIn(site, where.deviceId);
+      const result = await window.heygm.browser.removeSignIn(site, where.deviceId);
       if (!result.ok) setError(result.text);
     } catch {
       setError(m.settingsWebsiteSignInsRemoveFailed({ place: place.This }));
@@ -332,7 +332,7 @@ export function WebsiteSignInsSection() {
     setRemoving({ site: EVERY_SITE, ...where });
     setError(null);
     try {
-      const result = await window.infinitary.browser.removeAllSignIns(where.deviceId);
+      const result = await window.heygm.browser.removeAllSignIns(where.deviceId);
       if (!result.ok) setError(result.text);
     } catch {
       setError(m.settingsWebsiteSignInsRemoveAllFailed({ place: place.This }));
@@ -346,7 +346,7 @@ export function WebsiteSignInsSection() {
     setRemoving({ site: signIn.site, ...where });
     setError(null);
     try {
-      const result = await window.infinitary.browser.allowAutomaticSignIn(
+      const result = await window.heygm.browser.allowAutomaticSignIn(
         signIn.site,
         signIn.id,
         allowed,

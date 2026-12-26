@@ -1,17 +1,17 @@
 ---
 title: 프로젝트 파일
-description: 저장소의 자동화, 런북, 패널, 일부 설정을 .infinitary 폴더에 코드와 함께 두어, 그 저장소에서 일하는 모두가 함께 쓰게 해요.
+description: 저장소의 자동화, 런북, 패널, 일부 설정을 .heygm 폴더에 코드와 함께 두어, 그 저장소에서 일하는 모두가 함께 쓰게 해요.
 ---
 
-저장소는 자신의 설정 일부, 자동화, 런북, 패널을 맨 위의 `.infinitary` 폴더에 코드와 함께 둘 수 있어요.
-그 저장소를 Infinitary에 추가한 사람은 모두 같은 설정, 자동화, 런북, 패널을 함께 쓰고, 그 변경은 다른 변경처럼 검토하고 병합해요.
-Infinitary는 이 폴더를 저장소의 기본 브랜치에서만 읽어요. 그래서 다른 브랜치에서 한 편집이나 아직 커밋하지 않은 편집으로는 아무것도 바뀌지 않아요.
+저장소는 자신의 설정 일부, 자동화, 런북, 패널을 맨 위의 `.heygm` 폴더에 코드와 함께 둘 수 있어요.
+그 저장소를 HeyGM에 추가한 사람은 모두 같은 설정, 자동화, 런북, 패널을 함께 쓰고, 그 변경은 다른 변경처럼 검토하고 병합해요.
+HeyGM는 이 폴더를 저장소의 기본 브랜치에서만 읽어요. 그래서 다른 브랜치에서 한 편집이나 아직 커밋하지 않은 편집으로는 아무것도 바뀌지 않아요.
 파일은 설정, 자동화, 런북, 패널을 적을 수 있지만, 여러분 대신 무엇도 승인하지 않아요. 새 자동화, 런북, 패널은 여러분이 켤 때까지 기다려요.
 
 ## 폴더 {#the-folder}
 
 ```
-.infinitary/
+.heygm/
   settings.json
   rules/
     weekly-tidy.json
@@ -31,7 +31,7 @@ Infinitary는 이 폴더를 저장소의 기본 브랜치에서만 읽어요. �
 - `runbooks` 안의 폴더 하나는 프로젝트의 런북 하나예요.
 - `panels` 안의 폴더 하나는 프로젝트의 패널 하나예요.
 
-Infinitary는 폴더 안의 다른 파일은 읽지 않고, 다른 파일이 있으면 프로젝트 페이지에 그 이름을 보여 줘요.
+HeyGM는 폴더 안의 다른 파일은 읽지 않고, 다른 파일이 있으면 프로젝트 페이지에 그 이름을 보여 줘요.
 모든 파일은 없어도 되고, `runbooks`와 `panels` 밖의 파일 하나에는 텍스트를 최대 64 KB까지 담을 수 있어요.
 
 ## 설정 {#settings}
@@ -41,7 +41,7 @@ Infinitary는 폴더 안의 다른 파일은 읽지 않고, 다른 파일이 있
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-settings.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-settings.schema.json",
   "scope": "The website and its blog.",
   "rigor": "reviewed",
   "requireChecks": true,
@@ -69,7 +69,7 @@ Infinitary는 폴더 안의 다른 파일은 읽지 않고, 다른 파일이 있
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-rule.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-rule.schema.json",
   "name": "Weekly tidy",
   "when": {
     "kind": "weekly",
@@ -101,7 +101,7 @@ Say which ones to drop.
 - `timeZone`은 `"America/New_York"` 같은 이름이에요.
   없으면 매일이나 매주 실행되는 자동화는 일등항해사가 있는 컴퓨터의 시간대로 실행돼요.
 
-Infinitary는 각 자동화를 가져온 파일과 버전과 함께 **설정 → 자동화**에 보여 줘요.
+HeyGM는 각 자동화를 가져온 파일과 버전과 함께 **설정 → 자동화**에 보여 줘요.
 새 자동화는 초안으로 시작하고, 다른 자동화처럼 켜기 전에는 실행되지 않아요([켜기](/ko/automation/#turn-it-on) 참고).
 **설정**에는 이름, 시간, 메시지가 보이지만 거기서 편집할 수는 없어요. 대신 파일을 바꾸세요.
 일시 중지와 다시 시작은 그대로 할 수 있어요.
@@ -120,26 +120,26 @@ Infinitary는 각 자동화를 가져온 파일과 버전과 함께 **설정 →
 
 새 런북은 꺼진 채로 들어오고 아무도 안내하지 않아요.
 **설정 → 런북**의 **내 프로젝트에서** 아래에서 켜고, 저장소, 버전, 닿는 범위, 그리고 그 런북이 끄는 기본 제공 런북이 적힌 카드에서 **추가**를 고르세요.
-Infinitary는 그 버전의 사본을 보관하고, 그 사본만 일등항해사와 이 프로젝트 작업의 선원들을 안내해요.
+HeyGM는 그 버전의 사본을 보관하고, 그 사본만 일등항해사와 이 프로젝트 작업의 선원들을 안내해요.
 
 ## 패널 {#panels}
 
 `panels/deploys/`처럼 `panels` 안의 폴더 하나는 그 저장소가 속한 프로젝트의 패널 하나예요.
 추가한 패널처럼 `manifest.json`과 `panel.tsx`를 담지만, 저장소가 그 패널을 만든 쪽이고 커밋마다 버전이 되므로 `name`이나 `version`은 적지 않아요.
-패널 폴더에는 `server.ts`를 둘 수 없어요. 프로젝트에서 온 패널은 Infinitary에서 자신의 코드를 실행하지 않고, 그런 폴더는 프로젝트 페이지에 이름이 보여요.
+패널 폴더에는 `server.ts`를 둘 수 없어요. 프로젝트에서 온 패널은 HeyGM에서 자신의 코드를 실행하지 않고, 그런 폴더는 프로젝트 페이지에 이름이 보여요.
 저장소 하나에서는 패널을 최대 20개까지 가져오고, 폴더 이름은 소문자 단어를 하이픈으로 이은 것이에요.
 
 새 패널은 꺼진 채로 들어오고 어디에도 보이지 않아요.
 **설정 → 패널**의 **내 프로젝트에서** 아래에서 켜고, 저장소, 버전, 그리고 패널이 읽는 것, 닿는 서비스, 작업을 옮기는지, 바꾸는 설정이 적힌 카드에서 **추가**를 고르세요.
-Infinitary는 그 버전의 사본을 보관하고, 이 프로젝트에서만 보여 주며, 동의한 내용을 지켜요.
+HeyGM는 그 버전의 사본을 보관하고, 이 프로젝트에서만 보여 주며, 동의한 내용을 지켜요.
 어떻게 보이는지는 [내 프로젝트에서 온 패널](/ko/panels/#panels-from-your-projects)을 참고하세요.
 
 ## 변경이 적용되는 때 {#when-a-change-takes-effect}
 
-- Infinitary가 병합한 변경은 기본 브랜치에 들어가면 적용돼요. 병합 카드를 눌렀든, 프로젝트 설정이나 지침에 따라 알아서 병합됐든 같아요.
+- HeyGM가 병합한 변경은 기본 브랜치에 들어가면 적용돼요. 병합 카드를 눌렀든, 프로젝트 설정이나 지침에 따라 알아서 병합됐든 같아요.
   작업 브랜치에서 하나의 스쿼시 커밋으로 기본 브랜치에 들어가면 대신 **적용**을 기다려요.
   프로젝트의 호스트가 병합을 승인한 뒤에 푸시된 내용을 병합했을 때도 **적용**을 기다려요.
-- 다른 변경은 기다려요. 다른 사람이 Infinitary 밖에서 병합했거나, 기본 브랜치에 바로 푸시된 변경 같은 것이에요.
+- 다른 변경은 기다려요. 다른 사람이 HeyGM 밖에서 병합했거나, 기본 브랜치에 바로 푸시된 변경 같은 것이에요.
   프로젝트 페이지나 자동화 페이지에 **변경 전**, **변경 후**, **적용**이 보이고, **적용**을 고르기 전까지는 승인한 내용을 유지해요.
 - 폴더에서 이미 무언가를 정하고 있는 저장소를 추가하면, 그 설정은 **적용**을 기다리고, 자동화는 초안으로, 런북은 꺼진 채로 들어와요.
 - 런북도 같은 규칙을 따라요. 기다리는 변경은 **설정 → 런북**의 **내 프로젝트에서** 아래에 바뀐 파일마다 **변경 전**, **변경 후**, **적용**과 함께 보이고, **적용**을 고르기 전까지는 추가한 버전이 계속 안내해요.
@@ -157,7 +157,7 @@ Infinitary는 그 버전의 사본을 보관하고, 이 프로젝트에서만 �
 
 ## 파일에 문제가 있을 때 {#when-a-file-has-a-problem}
 
-Infinitary가 쓸 수 없는 파일은 **설정 → 프로젝트**의 프로젝트 페이지에 Infinitary가 읽은 버전과 함께 이름이 나와요. 예를 들어 올바른 JSON이 아닌 파일, 모르는 설정을 지정한 파일, 짝 파일이 없는 자동화 파일, 메시지가 빈 파일, 15분보다 자주 실행되는 파일이에요.
+HeyGM가 쓸 수 없는 파일은 **설정 → 프로젝트**의 프로젝트 페이지에 HeyGM가 읽은 버전과 함께 이름이 나와요. 예를 들어 올바른 JSON이 아닌 파일, 모르는 설정을 지정한 파일, 짝 파일이 없는 자동화 파일, 메시지가 빈 파일, 15분보다 자주 실행되는 파일이에요.
 일등항해사도 문제가 있는 버전마다 한 번씩 알림으로 알려 줘요.
 문제는 그 파일만 막아요. 자동화는 마지막으로 적용된 버전을, 설정도 마지막으로 적용된 값을 유지하고, 폴더의 나머지는 모두 계속 적용돼요.
 
@@ -165,9 +165,9 @@ Infinitary가 쓸 수 없는 파일은 **설정 → 프로젝트**의 프로젝�
 
 Visual Studio Code처럼 JSON Schema를 이해하는 편집기는, 파일이 `$schema`에 스키마를 적어 두면 그 파일을 확인하고 항목을 제안해요.
 
-- `settings.json`에는 `https://docs.getinfinitary.com/schemas/project-settings.schema.json`
-- 각 자동화의 `.json` 파일에는 `https://docs.getinfinitary.com/schemas/project-rule.schema.json`
-- 각 런북의 `runbook.json`에는 `https://docs.getinfinitary.com/schemas/project-runbook.schema.json`
+- `settings.json`에는 `https://docs.heygm.invalid/schemas/project-settings.schema.json`
+- 각 자동화의 `.json` 파일에는 `https://docs.heygm.invalid/schemas/project-rule.schema.json`
+- 각 런북의 `runbook.json`에는 `https://docs.heygm.invalid/schemas/project-runbook.schema.json`
 
 ## 다음 {#next}
 

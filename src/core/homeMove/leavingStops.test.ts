@@ -24,7 +24,7 @@ const BACKUP = {
 
 /** A data folder whose first mate moved away: its record aside, its work folder beside it. */
 function leftHome() {
-  const userData = scratchDir("infinitary-leaving-stops-");
+  const userData = scratchDir("heygm-leaving-stops-");
   const aside = join(userData, MOVED_AWAY_DIR, "move-1");
   const workDir = join(userData, "work");
   const task = join(aside, "crewmates", "task-1");

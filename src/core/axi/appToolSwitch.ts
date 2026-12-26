@@ -66,7 +66,7 @@ export const APP_TOOL_COMMANDS_SWITCH: Readonly<Record<AppToolSeat, AppToolSwitc
 };
 
 /**
- * `INFINITARY_APP_TOOL_COMMANDS`: a test or evaluation run turns commands on
+ * `HEYGM_APP_TOOL_COMMANDS`: a test or evaluation run turns commands on
  * whatever the build, for `all` runtimes or a comma-separated list of them
  * (`claude,pi`); `none` serves every runtime tools, for an evaluation's tools
  * arm and a journey's hermetic start, since a release build serves every

@@ -235,7 +235,7 @@ const shell: CardSearchState = {
 };
 const taskOf = new Map(STACK.map(([key, , task]) => [key, task]));
 const facts = (card: Card) => ({
-  project: "Infinitary",
+  project: "HeyGM",
   key: card.taskId,
   taskTitle: taskOf.get(card.taskId ?? ""),
 });

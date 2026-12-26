@@ -1294,7 +1294,7 @@ it("says to update an older home before sending further times, and sends one tim
       ["inf:automation:save", [save(several)]],
     ] as const)
       await expect(view.dispatch(channel, [...args] as never)).rejects.toThrow(
-        "Update Infinitary on the computer where your first mate lives before giving an automation several times a day.",
+        "Update HeyGM on the computer where your first mate lives before giving an automation several times a day.",
       );
   }
   expect(invoke).not.toHaveBeenCalled();
@@ -1332,7 +1332,7 @@ it("says to update an older home before a typed address goes there, and sends it
     const answer = await view.dispatch("inf:browser:input", [...typed] as never);
     expect(answer).toMatchObject({ ok: false });
     expect((answer as { text: string }).text).toMatch(
-      /^Update Infinitary on .+ before typing an address here\.$/,
+      /^Update HeyGM on .+ before typing an address here\.$/,
     );
   }
   expect(invoke).not.toHaveBeenCalled();
@@ -1374,7 +1374,7 @@ it("says to update an older home before Open over http goes there, and sends it 
     const answer = await view.dispatch("inf:browser:input", [...overHttp] as never);
     expect(answer).toMatchObject({ ok: false });
     expect((answer as { text: string }).text).toMatch(
-      /^Update Infinitary on .+ before opening a site over http here\.$/,
+      /^Update HeyGM on .+ before opening a site over http here\.$/,
     );
   }
   expect(invoke).not.toHaveBeenCalled();
@@ -1671,7 +1671,7 @@ it("keeps what it wears and plays through a switch to a first mate whose list la
   const back = await show(pro, join(top, "kept", "pro"));
   expect(await back.look()).toMatchObject({ colorTheme: "own-moss", ambientStyle: "own-rain" });
 
-  // Removed on MacBook Pro while Studio is shown: shown again, it wears Dark and plays Infinitary.
+  // Removed on MacBook Pro while Studio is shown: shown again, it wears Dark and plays HeyGM.
   await show(studio, top);
   pro.service.removeOwn({ kind: "theme", id: "own-moss" });
   pro.service.removeOwn({ kind: "style", id: "own-rain" });
@@ -1745,7 +1745,7 @@ it("says to update an older home before a work computer signs in with another ac
   );
   const another = ["acct-agy", { another: true, deviceId: "mini" }] as const;
   await expect(view.dispatch("inf:accounts:sign-in", [...another] as never)).rejects.toThrow(
-    /^Update Infinitary on .+ to switch another computer's Google account from here\.$/,
+    /^Update HeyGM on .+ to switch another computer's Google account from here\.$/,
   );
   expect(invoke).not.toHaveBeenCalled();
   changes = ["computer-sign-in-channels", "computer-sign-in-another"];

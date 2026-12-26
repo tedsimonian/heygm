@@ -71,7 +71,7 @@ async function reader(options: {
     projectVisibility: async () => visibility,
     presentAsk: (_taskId, ask) => shown.push(ask),
     network: webReadNetwork(false, {
-      INFINITARY_WEB_READ_HOSTS: JSON.stringify(
+      HEYGM_WEB_READ_HOSTS: JSON.stringify(
         Object.fromEntries(Object.keys(sites).map((name) => [name, origin])),
       ),
     }),

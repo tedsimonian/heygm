@@ -29,7 +29,7 @@ const LIVE: SharedCall = {
 
 test("during a window's call the overlay lights the button the voice got ready, stays up past its last card and opens the page the voice's press handed over", async () => {
   const bridge = await openOverlay(TITLES.slice(0, 1), null);
-  const [card] = (await window.infinitary.cards.list()) as Card[];
+  const [card] = (await window.heygm.cards.list()) as Card[];
   if (!card) throw new Error("The overlay's home holds no card");
   const approve = page.getByRole("button", { name: "Approve", exact: true });
   await expect.element(approve).toBeVisible();

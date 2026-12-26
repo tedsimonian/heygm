@@ -15,7 +15,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 
 /** A crewmate client's folder as Connect names an account's own (`ownFolderFor`), in a scratch home. */
 function crewFolder(): { home: string; folder: string } {
-  const home = scratchDir("infinitary-bench-home-");
+  const home = scratchDir("heygm-bench-home-");
   return { home, folder: ownFolderFor(join(home, ".claude"), "acct_5e1d93c2") };
 }
 
@@ -23,7 +23,7 @@ const underClient = (folder: string): CrewLogin => ({ folder, underClient: () =>
 
 describe("a live attempt's Claude login", () => {
   it("is the crewmate client's own folder, as a live evaluation's lease reads it", () => {
-    const state = scratchDir("infinitary-bench-state-");
+    const state = scratchDir("heygm-bench-state-");
     const { folder } = crewFolder();
     seedCrewLogin(state, underClient(folder));
     // The evaluations' own check: an enabled Claude account, no cut-off, whose folder the vault,
@@ -32,7 +32,7 @@ describe("a live attempt's Claude login", () => {
   });
 
   it("refuses a crewmate client on the Terminal's own login", () => {
-    const state = scratchDir("infinitary-bench-state-");
+    const state = scratchDir("heygm-bench-state-");
     const { home } = crewFolder();
     expect(() => seedCrewLogin(state, underClient(join(home, ".claude")))).toThrow(
       /not on an account's own folder/,
@@ -41,7 +41,7 @@ describe("a live attempt's Claude login", () => {
   });
 
   it("refuses outside a Claude crewmate's client, before any account is written", () => {
-    const state = scratchDir("infinitary-bench-state-");
+    const state = scratchDir("heygm-bench-state-");
     const { folder } = crewFolder();
     expect(() => seedCrewLogin(state, { folder, underClient: () => false })).toThrow(
       /runs under a Claude crewmate's own client/,

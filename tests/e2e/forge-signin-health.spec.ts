@@ -81,7 +81,7 @@ const PLAIN_LABELS = join(process.cwd(), "tests", "fixtures", "plain-language", 
 const SIGN_IN_AGAIN = forgeSignInTitle("GitHub");
 
 async function cardsTitled(page: Page, title: string): Promise<number> {
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.heygm.cards.list());
   return cards.filter((card) => card.title === title).length;
 }
 
@@ -99,7 +99,7 @@ async function servedLives(page: Page): Promise<string[]> {
   // latest-activity line still names the card it just dismissed.
   await expect
     .poll(() =>
-      page.evaluate(async () => (await window.infinitary.cards.list()).map((held) => held.title)),
+      page.evaluate(async () => (await window.heygm.cards.list()).map((held) => held.title)),
     )
     .not.toContain(MOCK_PROJECT_LIVES_CARD_TITLE);
   return lives;
@@ -128,7 +128,7 @@ let gitReadings = "";
 async function arrange(options: ArrangeOptions, gitRepository?: string): Promise<void> {
   if (gitRepository) {
     gitHost = await startSignInRecorder();
-    gitReadings = join(scratchDir("infinitary-forge-health-git-"), "readings.txt");
+    gitReadings = join(scratchDir("heygm-forge-health-git-"), "readings.txt");
   }
   ({ launched, github, userDataDir, bare } = await arrangeSignin(
     { ...options, ...(gitHost ? { gitUpstream: gitHost.origin } : {}) },
@@ -173,7 +173,7 @@ test("when GitHub stops accepting the sign-in: one card, gone once signed in aga
     // A request GitHub refuses - here the open-changes read a personal
     // panel makes - makes the app ask GitHub who the sign-in is; GitHub's
     // own refusal is the proof, and the card is raised once.
-    await page.evaluate(() => window.infinitary.forges.changes());
+    await page.evaluate(() => window.heygm.forges.changes());
   };
   const card = shownCard(page, SIGN_IN_AGAIN);
 
@@ -187,7 +187,7 @@ test("when GitHub stops accepting the sign-in: one card, gone once signed in aga
   // The card's words were read by hand in the plain-language sample (PR
   // 1.3): the row keyed by exactly these words must exist and say plain, so
   // a copy change here is read again before it ships.
-  const shown = (await page.evaluate(() => window.infinitary.cards.list())).find(
+  const shown = (await page.evaluate(() => window.heygm.cards.list())).find(
     (entry) => entry.id === "card-forge-github.com",
   );
   expect(shown).toBeDefined();
@@ -305,7 +305,7 @@ test("a sign-in GitHub makes short-lived renews itself when its eight hours run 
   // Eight hours on, GitHub stops accepting the access token. The next
   // request GitHub refuses renews it - the owner's "sign in again" never comes.
   github.endAccess();
-  await page.evaluate(() => window.infinitary.forges.changes());
+  await page.evaluate(() => window.heygm.forges.changes());
   await expect.poll(() => stored().token, { timeout: 15_000 }).toBe(stubRenewedToken(1));
   expect(stored().refreshToken).toBe(stubRefreshToken(2));
   expect(github.refreshes()).toEqual([stubRefreshToken(1)]);
@@ -358,7 +358,7 @@ test("a GitHub Enterprise host: signed in with a key made there, its projects ar
   await pressKey(key, "Enter");
   await expect(form).toHaveCount(0);
   await expect
-    .poll(() => page.evaluate(() => window.infinitary.forges.list()))
+    .poll(() => page.evaluate(() => window.heygm.forges.list()))
     .toMatchObject({
       signIns: [
         {
@@ -388,7 +388,7 @@ test("a GitHub Enterprise host: signed in with a key made there, its projects ar
     gitUser: "x-access-token",
   });
   expect(statSync(file).mode & 0o777).toBe(0o600);
-  expect(JSON.stringify(await page.evaluate(() => window.infinitary.forges.list()))).not.toContain(
+  expect(JSON.stringify(await page.evaluate(() => window.heygm.forges.list()))).not.toContain(
     ENTERPRISE_KEY,
   );
   expect(readFileSync(join(userDataDir, "forges", "health.log"), "utf8")).not.toContain(
@@ -419,7 +419,7 @@ test("a GitHub Enterprise host: signed in with a key made there, its projects ar
   await expect(shownCard(page, MOCK_GITHUB_CHANGE_CARD_TITLE)).toBeVisible({
     timeout: 45_000,
   });
-  const board = await page.evaluate(() => window.infinitary.tasks.board());
+  const board = await page.evaluate(() => window.heygm.tasks.board());
   const task = board.tasks.find((row) => row.title === title);
   expect(task).toBeDefined();
   const sentUp = git("-C", bare, "rev-parse", `refs/heads/${task?.repo?.branch}`);

@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { launchApp } from "./launch";
 import { launchSecrets } from "./secretsHarness";
 
-const BUSY_TURNS = "infinitary.e2e.busyTurns";
+const BUSY_TURNS = "heygm.e2e.busyTurns";
 const READS = 40;
 
 type WindowRequestsGlobal = typeof globalThis & {

@@ -755,7 +755,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     );
     // The batch's own run reads every change's note, and the phone contract
     // flag, which the check skips here, from the main version the batch left.
-    const notes = loadYamlFile(".github/workflows/batch-checks.yml") as {
+    const notes = loadYamlFile(".github/upstream-workflows/batch-checks.yml") as {
       jobs: Record<string, { steps?: Step[] }>;
     };
     expect(notes.jobs.notes?.steps?.flatMap((step) => (step.run ? [step.run] : []))).toEqual([
@@ -823,11 +823,11 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     const fixtures = (job: CiJob) =>
       job.steps.some((step) => step.uses === "./.github/actions/linux-startup");
     expect(Object.values(ci.jobs).filter(fixtures)).toEqual([]);
-    const main = loadYamlFile(".github/workflows/main.yml") as {
+    const main = loadYamlFile(".github/upstream-workflows/main.yml") as {
       jobs: Record<string, { uses?: string }>;
     };
     expect(Object.values(main.jobs).map((job) => job.uses)).toContain(
-      "./.github/workflows/linux-startup.yml",
+      "./.github/upstream-workflows/linux-startup.yml",
     );
   });
 
@@ -878,7 +878,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       expect(workflowValue(steps[desktop]?.if ?? "true", contexts), `${event} ${built}`).toBe(runs);
       expect(workflowValue(step?.if ?? "true", contexts), `${event} ${built}`).toBe(runs);
     }
-    const source = loadYamlFile(".github/workflows/source-journeys.yml") as {
+    const source = loadYamlFile(".github/upstream-workflows/source-journeys.yml") as {
       jobs: { "source-desktop": { steps: Step[] } };
     };
     expect(
@@ -931,10 +931,12 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     ["a LINUX_QUEUES queue", "self-hosted", { LINUX_QUEUES: '{"ci":"mini-linux"}' }, ""],
   ])("selects the pnpm cache for %s", (_name, environment, vars, expected) => {
     const installs: string[] = [];
-    for (const file of readdirSync(join(root, ".github/workflows")).filter((name) =>
+    for (const file of readdirSync(join(root, ".github/upstream-workflows")).filter((name) =>
       name.endsWith(".yml"),
     )) {
-      const { jobs } = loadYamlFile(`.github/workflows/${file}`) as { jobs: Record<string, CiJob> };
+      const { jobs } = loadYamlFile(`.github/upstream-workflows/${file}`) as {
+        jobs: Record<string, CiJob>;
+      };
       for (const [id, job] of Object.entries(jobs)) {
         if (!job.steps?.some((step) => step.run?.startsWith("pnpm install"))) continue;
         const setup = job.steps.find((step) => step.uses?.startsWith("actions/setup-node@"));
@@ -1089,8 +1091,9 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     expect(verifyLinuxTests({ part: "journeys" })).toEqual([]);
     expect(verifyLinuxTests({ installer_only: true })).toEqual([]);
     expect(verifyLinuxTests({ installer_reuse: "reviewed declaration" })).toEqual([]);
-    const job = (loadYamlFile(".github/workflows/verify.yml") as { jobs: Record<string, CiJob> })
-      .jobs["linux-tests"];
+    const job = (
+      loadYamlFile(".github/upstream-workflows/verify.yml") as { jobs: Record<string, CiJob> }
+    ).jobs["linux-tests"];
     expect(job?.strategy?.["fail-fast"]).toBe(false);
     // Each group's test step keeps the full check's 60-minute limit.
     const test = job?.steps.find((step) => step.run?.startsWith("pnpm test "));
@@ -1143,7 +1146,7 @@ process.exit(spawnSync(process.execPath, args, { stdio: "inherit" }).status ?? 1
 `;
 
   function scratch(rules = OLD_RULES, firstNote = "pages\n") {
-    const dir = scratchDir("infinitary-release-notes-step-");
+    const dir = scratchDir("heygm-release-notes-step-");
     // A linked temp folder, as macOS's own is.
     const linked = join(dir, "linked-temp");
     symlinkSync(dir, linked);
@@ -1268,7 +1271,7 @@ process.exit(spawnSync(process.execPath, args, { stdio: "inherit" }).status ?? 1
       moved ? OLD_RULES : REAL_RULES,
       exclusion("first", "Tests only."),
     );
-    git("checkout", "-q", "-b", "infinitary-batch/06100716");
+    git("checkout", "-q", "-b", "heygm-batch/06100716");
     commit({
       "carried.txt": "a held change\n",
       "release-notes/changes/carry-on-moves.json": exclusion("carry-on-moves", "Tests only."),
@@ -1306,7 +1309,7 @@ process.exit(spawnSync(process.execPath, args, { stdio: "inherit" }).status ?? 1
 
   it("reads a fix as it stands when its batch's version does not merge onto main, and says why", () => {
     const { git, commit, step } = scratch();
-    git("checkout", "-q", "-b", "infinitary-batch/06100716");
+    git("checkout", "-q", "-b", "heygm-batch/06100716");
     commit({ "shared.txt": "a held change\n" });
     const held = git("rev-parse", "HEAD");
     git("checkout", "-q", "main");
@@ -1360,7 +1363,7 @@ console.log("keyboard read " + (existsSync("node_modules/borrowed") ? "the worki
   const RECORDS_CHECK = `console.log("records read " + process.argv.slice(2).join(" "));\n`;
 
   function scratch() {
-    const dir = scratchDir("infinitary-languages-step-");
+    const dir = scratchDir("heygm-languages-step-");
     const env = {
       PATH: process.env.PATH,
       HOME: dir,
@@ -1482,7 +1485,7 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
     permissions?: Record<string, string>;
     steps?: Step[];
   };
-  const journeys = loadYamlFile(".github/workflows/journeys.yml") as {
+  const journeys = loadYamlFile(".github/upstream-workflows/journeys.yml") as {
     jobs: Record<string, Job>;
   };
 
@@ -1515,11 +1518,11 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
       with?: Record<string, string>;
       concurrency?: string | { group: string; "cancel-in-progress"?: boolean };
     };
-    const ci = loadYamlFile(".github/workflows/ci.yml") as {
+    const ci = loadYamlFile(".github/upstream-workflows/ci.yml") as {
       jobs: Record<string, CallJob>;
     };
     const call = ci.jobs.journeys;
-    expect(call?.uses).toBe("./.github/workflows/journeys.yml");
+    expect(call?.uses).toBe("./.github/upstream-workflows/journeys.yml");
     // Only journeys-list, which reads the list, comes first: code-checks and the other jobs run beside it.
     expect(call?.needs).toBe("journeys-list");
     const runs = (journeys: string, result = "success") =>
@@ -1567,7 +1570,7 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
     const practice = "548b360b43fb7e9e633f70622fd63251e6e9aa3c";
     const listBase = workflowValue(
       (
-        loadYamlFile(".github/workflows/ci.yml") as {
+        loadYamlFile(".github/upstream-workflows/ci.yml") as {
           jobs: Record<string, { outputs?: Record<string, string> }>;
         }
       ).jobs["journeys-list"]?.outputs?.["journeys-base"] ?? "",
@@ -1598,7 +1601,7 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
   });
 
   it("lets only the jobs that post the status write statuses", () => {
-    const ci = loadYamlFile(".github/workflows/ci.yml") as {
+    const ci = loadYamlFile(".github/upstream-workflows/ci.yml") as {
       permissions: Record<string, string>;
       jobs: Record<string, Job>;
     };
@@ -1627,7 +1630,7 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
   });
 
   it("holds the change only after every other branch check job passed", () => {
-    const ci = loadYamlFile(".github/workflows/ci.yml") as { jobs: Record<string, Job> };
+    const ci = loadYamlFile(".github/upstream-workflows/ci.yml") as { jobs: Record<string, Job> };
     const hold = ci.jobs["hold-for-journeys"];
     const branchCheck = [
       "code-checks",

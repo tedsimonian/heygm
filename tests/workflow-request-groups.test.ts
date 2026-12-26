@@ -75,7 +75,7 @@ const yaml = (path: string) => {
   if (!parsed.has(path)) parsed.set(path, loadYamlFile(path));
   return parsed.get(path) as Record<string, unknown>;
 };
-const workflow = (file: string) => yaml(`.github/workflows/${file}`) as Workflow;
+const workflow = (file: string) => yaml(`.github/upstream-workflows/${file}`) as Workflow;
 
 /** A request's inputs as GitHub reads a dispatch: each input with a default filled in, one without left out. */
 const dispatched = (file: string, sent: Record<string, unknown>) => ({
@@ -256,7 +256,7 @@ describe("phone.yml's request replacement", () => {
     };
     const mark = (await markOf(FILE, line)).name;
     expect((await markOf(FILE, again)).name).toBe(mark);
-    const stacked = request({ affected: true, base: "origin/infinitary-batch/1310" });
+    const stacked = request({ affected: true, base: "origin/heygm-batch/1310" });
     expect((await markOf(FILE, { ...again, inputs: stacked })).name).not.toBe(mark);
   });
 
@@ -372,7 +372,7 @@ describe("android.yml's request replacement", () => {
       { journeys: false },
       { parts: "words scene-pen" },
       // An affected request measured from another base reaches other parts.
-      { base: "origin/infinitary-batch/1310" },
+      { base: "origin/heygm-batch/1310" },
     ])
       expect((await markOf(FILE, { ...long, inputs: { ...long.inputs, ...other } })).name).not.toBe(
         older,
@@ -388,7 +388,7 @@ describe("android.yml's request replacement", () => {
     // The swept batch's call, as batch-checks.yml passes its version.
     const call: Run = {
       workflow: "batch pull request",
-      ref: "refs/heads/infinitary-batch/1310",
+      ref: "refs/heads/heygm-batch/1310",
       run_id: "48409139967",
       inputs: { trigger: "Merge batch", ref: "e".repeat(40), journeys: false, fill: false },
     };
@@ -534,7 +534,7 @@ describe("a request's mark", () => {
     base: [
       "origin/main",
       "main",
-      "origin/infinitary-batch/1310",
+      "origin/heygm-batch/1310",
       "e428b8647eae56b4bbf3d0e7becd17a9025c63c5",
     ],
     last_pass: ["", "481a5bb3fd7f6c5dc4a1715ad7ea8b7cc11115bc"],
@@ -652,8 +652,8 @@ describe("a request's mark", () => {
 });
 
 describe("verify.yml's request group", () => {
-  const group = groupOf(".github/workflows/verify.yml");
-  const cancels = cancelsIn(".github/workflows/verify.yml");
+  const group = groupOf(".github/upstream-workflows/verify.yml");
+  const cancels = cancelsIn(".github/upstream-workflows/verify.yml");
   const request = (ref: string, inputs: Record<string, unknown>) => ({
     full_system: false,
     mac_only: false,

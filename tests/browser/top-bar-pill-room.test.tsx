@@ -16,7 +16,7 @@ import { openWindow } from "./window";
  */
 
 const PROJECTS = [
-  { repoId: "repo-inf", name: "infinitary", key: "INF" },
+  { repoId: "repo-inf", name: "heygm", key: "INF" },
   { repoId: "repo-web", name: "website", key: "WEB" },
   { repoId: "repo-lab", name: "quota-lab", key: "LAB" },
 ];

@@ -41,7 +41,7 @@ export function pullRequestPaths(workflow: string): string[] {
 /** Whether the change since `base` touches the check's list; true when unknown. */
 export function startsCheck(check: string, base: string, root = process.cwd()): boolean {
   try {
-    const paths = pullRequestPaths(readFileSync(`${root}/.github/workflows/${check}.yml`, "utf8"));
+    const paths = pullRequestPaths(readFileSync(`${root}/.github/upstream-workflows/${check}.yml`, "utf8"));
     const changed = execFileSync(
       "git",
       ["diff", "--name-only", base, "HEAD", "--", ...paths.map((path) => `:(glob)${path}`)],

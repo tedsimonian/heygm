@@ -40,7 +40,7 @@ const evidence = process.env.MINIMIZE_EVIDENCE;
 /** INF-476: minimizing preserves the open decision and its drafts; its task row brings it back. */
 test("minimize preserves the decision and restores it from its own task row", async () => {
   test.setTimeout(150_000);
-  const userDataDir = scratchDir("infinitary-minimize-");
+  const userDataDir = scratchDir("heygm-minimize-");
   const db = openDatabase(userDataDir);
   let key = "";
   try {
@@ -86,7 +86,7 @@ test("minimize preserves the decision and restores it from its own task row", as
       await pressWindowKey(app, "m", ["meta", "shift"]);
 
       await expect(shownCard(page, TITLE)).toBeHidden();
-      const saved = await page.evaluate(() => window.infinitary.cards.list());
+      const saved = await page.evaluate(() => window.heygm.cards.list());
       expect(saved.find((card) => card.id === "minimize-choice")).toMatchObject({
         status: "ready",
         minimized: true,
@@ -112,9 +112,7 @@ test("minimize preserves the decision and restores it from its own task row", as
     await expect(answer()).toBeChecked();
     await expect(cardReply(page).field).toHaveValue("Keep the review beside it.");
     await shownEntry(page).getByRole("button", { name: PUT_ASIDE_LABEL, exact: true }).click();
-    expect(
-      await page.evaluate(() => window.infinitary.tasks.detail("minimize-launch")),
-    ).toMatchObject({
+    expect(await page.evaluate(() => window.heygm.tasks.detail("minimize-launch"))).toMatchObject({
       key,
       title: "Prepare the launch checklist",
       cards: [{ id: "minimize-choice", state: "open", minimized: true }],
@@ -147,7 +145,7 @@ test("minimize preserves the decision and restores it from its own task row", as
 
 /** INF-476: notes on finished tasks and taskless cards have a way back; first mate restores only when asked. */
 test("legacy note-minimize requests keep the task or title row and retain visibility after restart", async () => {
-  const userDataDir = scratchDir("infinitary-minimized-notes-");
+  const userDataDir = scratchDir("heygm-minimized-notes-");
   const db = openDatabase(userDataDir);
   let key = "";
   try {
@@ -201,14 +199,14 @@ test("legacy note-minimize requests keep the task or title row and retain visibi
         join(evidence, "notes-minimized-after.png"),
       );
     await expect(row).not.toContainText("minimized");
-    expect(
-      (await page.evaluate(() => window.infinitary.tasks.detail("finished-review"))).status,
-    ).toBe("done");
+    expect((await page.evaluate(() => window.heygm.tasks.detail("finished-review"))).status).toBe(
+      "done",
+    );
     await pressRow(page, key);
     // Restoring both notes uses the newest card, not their stack order.
     await expect(shownCard(page, "Keep Friday for the launch")).toBeVisible();
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).filter((card) => card.minimized),
+      (await page.evaluate(() => window.heygm.cards.list())).filter((card) => card.minimized),
     ).toEqual([]);
     await showCard(page, "Your weekly overview");
     await minimizeForLegacyView(page, "Your weekly overview");
@@ -221,9 +219,8 @@ test("legacy note-minimize requests keep the task or title row and retain visibi
     launched = await launchApp({ userDataDir, withMockProvider: true });
     page = launched.page;
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).find(
-        (card) => card.id === "week-note",
-      )?.minimized,
+      (await page.evaluate(() => window.heygm.cards.list())).find((card) => card.id === "week-note")
+        ?.minimized,
     ).toBe(true);
     // The ask ends on the first mate's answer, never on the character looking idle,
     // which a relaunched first mate does before its turn starts.
@@ -245,7 +242,7 @@ test("legacy note-minimize requests keep the task or title row and retain visibi
 
 /** INF-476 answer where=A: minimizing in a viewing Mac is shared, and restoring at home updates that view. */
 test("legacy minimized-note visibility is shared by Macs that show the same first mate", async () => {
-  const userDataDir = scratchDir("infinitary-minimize-home-");
+  const userDataDir = scratchDir("heygm-minimize-home-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: "shared-note",
@@ -262,13 +259,11 @@ test("legacy minimized-note visibility is shared by Macs that show the same firs
   const home = await launchApp({ userDataDir, withMockProvider: true });
   let view: Awaited<ReturnType<typeof launchApp>> | undefined;
   try {
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
     view = await launchApp();
     const viewing = view.page;
     await view.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     await expect(view.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
@@ -279,7 +274,7 @@ test("legacy minimized-note visibility is shared by Macs that show the same firs
     await expect
       .poll(
         async () =>
-          (await home.page.evaluate(() => window.infinitary.cards.list())).find(
+          (await home.page.evaluate(() => window.heygm.cards.list())).find(
             (card) => card.id === "shared-note",
           )?.minimized,
       )
@@ -292,7 +287,7 @@ test("legacy minimized-note visibility is shared by Macs that show the same firs
     await expect
       .poll(
         async () =>
-          (await viewing.evaluate(() => window.infinitary.cards.list())).find(
+          (await viewing.evaluate(() => window.heygm.cards.list())).find(
             (card) => card.id === "shared-note",
           )?.minimized,
       )
@@ -307,7 +302,7 @@ test("legacy minimized-note visibility is shared by Macs that show the same firs
 
 /** INF-476 assumption 5: the reading place survives a minimized card's in-session remount. */
 test("a legacy minimized-note request retains the review's reading place", async () => {
-  const userDataDir = scratchDir("infinitary-minimize-reading-");
+  const userDataDir = scratchDir("heygm-minimize-reading-");
   const db = openDatabase(userDataDir);
   const checks = [
     "Read the release notes against the changes people will see.",
@@ -359,7 +354,7 @@ test("a legacy minimized-note request retains the review's reading place", async
 });
 
 test("INF-1879: one minus keeps an unanswered reply open without a warning", async () => {
-  const userDataDir = scratchDir("infinitary-card-exits-");
+  const userDataDir = scratchDir("heygm-card-exits-");
   const db = openDatabase(userDataDir);
   let key = "";
   try {
@@ -399,7 +394,7 @@ test("INF-1879: one minus keeps an unanswered reply open without a warning", asy
       await putAside.click();
       await expect(shownCard(page, TITLE)).toBeHidden();
       expect(
-        (await page.evaluate(() => window.infinitary.cards.list())).find(
+        (await page.evaluate(() => window.heygm.cards.list())).find(
           (card) => card.id === "exits-choice",
         )?.minimized,
       ).toBe(true);
@@ -408,7 +403,7 @@ test("INF-1879: one minus keeps an unanswered reply open without a warning", asy
       await expect(shownCard(page, TITLE)).toBeVisible();
       await putAside.click();
       expect(
-        (await page.evaluate(() => window.infinitary.cards.list())).find(
+        (await page.evaluate(() => window.heygm.cards.list())).find(
           (card) => card.id === "exits-choice",
         )?.minimized,
       ).toBe(true);
@@ -438,7 +433,7 @@ const PLAN_BODY = `<p>Thirty files are over 2,000 lines. I would split each one 
 /** INF-2710 (the captain: "Keep picks across restarts"): a card put aside keeps its picks when the app starts again. */
 test("INF-2710: a put-aside decision keeps its picks across a restart", async () => {
   test.setTimeout(150_000);
-  const userDataDir = scratchDir("infinitary-minimize-restart-");
+  const userDataDir = scratchDir("heygm-minimize-restart-");
   const db = openDatabase(userDataDir);
   let key = "";
   try {

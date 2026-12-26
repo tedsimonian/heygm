@@ -46,7 +46,7 @@ export function macPressureFromSysctl(text: string): MacMemoryPressure | null {
 
 /**
  * The pressure level a development or end-to-end run stands in for macOS's
- * with INFINITARY_MEMORY_PRESSURE (`normal`, `warning` or `critical`), as it
+ * with HEYGM_MEMORY_PRESSURE (`normal`, `warning` or `critical`), as it
  * does the microphone's answer: the computer running a test is not the one
  * the test describes, and its own load would otherwise wake the app's first
  * mate partway through. A packaged build always reads macOS.
@@ -304,7 +304,7 @@ export async function readMacMemoryFacts(
 
 /**
  * Electron's memory facts on `platform` as a reading in bytes, or nothing
- * for a platform Infinitary reads none on or a reading out of bounds.
+ * for a platform HeyGM reads none on or a reading out of bounds.
  * Electron reports KiB. Keep unlike OS estimates unlike: Linux's
  * `MemAvailable` beside its free memory, a Mac's purgeable and file-backed
  * memory. On Windows Electron's free memory is Windows' available physical

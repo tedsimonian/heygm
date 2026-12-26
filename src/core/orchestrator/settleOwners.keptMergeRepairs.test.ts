@@ -1449,7 +1449,7 @@ describe("CrewSupervisor", () => {
         expect(firstmateCard).toBeDefined();
         expect(h.authorization()).toMatchObject({ id: approvedId, status: "consumed" });
         expect(h.tasks.get(h.taskId)).toMatchObject({ status: "done", closedReason: "merged" });
-        const evidence = process.env.INFINITARY_MERGE_OFFER_EVIDENCE;
+        const evidence = process.env.HEYGM_MERGE_OFFER_EVIDENCE;
         if (evidence)
           writeFileSync(
             join(evidence, `${arrival}.json`),

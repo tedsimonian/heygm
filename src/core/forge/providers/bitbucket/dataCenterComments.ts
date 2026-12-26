@@ -20,7 +20,7 @@ const PAGE = 100;
 const PAGES = 10;
 
 /** The marker the app's own story comment opens with (`presentationRegionMarkers`). */
-const STORY_MARKER = "<!-- infinitary-story:";
+const STORY_MARKER = "<!-- heygm-story:";
 
 /** The permissions that can push, on the repository or its project. */
 const WRITE_PERMISSIONS = new Set(["REPO_WRITE", "REPO_ADMIN", "PROJECT_WRITE", "PROJECT_ADMIN"]);

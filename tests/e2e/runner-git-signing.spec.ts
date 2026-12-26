@@ -12,7 +12,7 @@ import { signingOnHome } from "../helpers/signingOnHome";
 test("a journey's seed commit and tag ignore the person's global signing", () => {
   const home = signingOnHome();
   const env = home.env();
-  const repo = join(scratchDir("infinitary-signing-journey-"), "project");
+  const repo = join(scratchDir("heygm-signing-journey-"), "project");
   const git = (...args: string[]) => execFileSync("git", args, { env, stdio: "pipe" });
   git("init", "--initial-branch=main", repo);
   const commit = spawnSync("git", ["-C", repo, "commit", "--allow-empty", "-m", "init"], {

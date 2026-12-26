@@ -58,7 +58,7 @@ function mountTabs() {
     "inf:devices:sign-ins": [PRO, STUDIO],
     "inf:accounts:sign-in": () => ({ signInId: "pro-sign-in" }),
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);
@@ -162,7 +162,7 @@ test("with no computer that runs work there is no strip and the first mate's com
     "inf:projects:list": [],
     "inf:devices:sign-ins": [],
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);

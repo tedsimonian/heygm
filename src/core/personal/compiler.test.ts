@@ -36,12 +36,12 @@ afterEach(() => {
 
 function workspace(files: Record<string, string>): { root: string; cache: string } {
   // realpath: macOS hands out /var, which is /private/var.
-  const root = realpathSync(scratchDir("infinitary-personal-"));
+  const root = realpathSync(scratchDir("heygm-personal-"));
   for (const [path, content] of Object.entries(files)) {
     mkdirSync(join(root, path, ".."), { recursive: true });
     writeFileSync(join(root, path), content);
   }
-  const cache = scratchDir("infinitary-personal-cache-");
+  const cache = scratchDir("heygm-personal-cache-");
   return { root, cache };
 }
 
@@ -98,17 +98,17 @@ describe("compilePersonalModule", () => {
     expect(readFileSync(join(compiled.outputDir, "lib", "index.mjs"), "utf8")).toContain("deep");
   });
 
-  it("compiles a panel written with Infinitary's names for the host modules as the same modules", async () => {
+  it("compiles a panel written with HeyGM's names for the host modules as the same modules", async () => {
     const { root, cache } = workspace({
       "clock/panel.tsx": [
-        'import { Badge } from "@infinitary/ui";',
-        'import type { PanelProps } from "@infinitary/contracts";',
+        'import { Badge } from "@heygm/ui";',
+        'import type { PanelProps } from "@heygm/contracts";',
         "export default function Panel(_props: PanelProps) {",
         "  return <Badge>On</Badge>;",
         "}",
       ].join("\n"),
       "values/panel.tsx": [
-        'import { PanelProps } from "@infinitary/contracts";',
+        'import { PanelProps } from "@heygm/contracts";',
         "export default function Panel() { return PanelProps; }",
       ].join("\n"),
     });
@@ -122,7 +122,7 @@ describe("compilePersonalModule", () => {
     expect(panel).toMatch(
       /import (__fm_host\d) from "app-frame:\/\/lib\/ui\.mjs";\nconst \{ Badge \} = \1;/,
     );
-    expect(panel).not.toContain("@infinitary/");
+    expect(panel).not.toContain("@heygm/");
     // Still type-only under its other name.
     await expect(
       compilePersonalModule({
@@ -131,7 +131,7 @@ describe("compilePersonalModule", () => {
         kind: "panel",
         cacheRoot: cache,
       }),
-    ).rejects.toThrow('imports "@infinitary/contracts" as a value');
+    ).rejects.toThrow('imports "@heygm/contracts" as a value');
   });
 
   it("compiles every panel against the served frame lib, never the window", async () => {
@@ -227,7 +227,7 @@ describe("compilePersonalModule", () => {
         "npm in a panel",
         'import _ from "lodash"; _;',
         "panel",
-        'bad/panel.tsx imports "lodash", which a panel cannot use (react, @infinitary/ui, and files inside bad/)',
+        'bad/panel.tsx imports "lodash", which a panel cannot use (react, @heygm/ui, and files inside bad/)',
       ],
       [
         "node in a panel",

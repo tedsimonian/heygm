@@ -16,5 +16,5 @@ With the switch on, and in a shell with no load command, a crewmate is served th
 With the switch off:
 
 - Not served: every sentence of `CREWMATE_LOAD_LINE`.
-- Altered, before: A protected run starts outside your shell, from private copies with only a few variables, so never put `infinitary-load-axi` or another Infinitary command inside it; run a heavy one without the load wrapper.
-- Altered, after: A protected run starts outside your shell, from private copies with only a few variables, so never put an Infinitary command inside it.
+- Altered, before: A protected run starts outside your shell, from private copies with only a few variables, so never put `heygm-load-axi` or another HeyGM command inside it; run a heavy one without the load wrapper.
+- Altered, after: A protected run starts outside your shell, from private copies with only a few variables, so never put an HeyGM command inside it.

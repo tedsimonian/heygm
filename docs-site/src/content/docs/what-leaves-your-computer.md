@@ -1,9 +1,9 @@
 ---
 title: What leaves your computer
-description: What Infinitary sends, where it goes, and the one switch that sends anything to us.
+description: What HeyGM sends, where it goes, and the one switch that sends anything to us.
 ---
 
-Infinitary runs on your computer, through the subscriptions you already have.
+HeyGM runs on your computer, through the subscriptions you already have.
 It needs no account with us, and your work does not pass through us.
 This page lists what the app sends, and where.
 
@@ -11,7 +11,7 @@ This page lists what the app sends, and where.
 
 Your first mate and your crew think through the AI subscriptions you signed in to.
 Your messages, and what a crewmate reads of your project to do its task, go to that provider through your subscription.
-With Claude, Infinitary uses the Claude Code you installed, signed in to your own account.
+With Claude, HeyGM uses the Claude Code you installed, signed in to your own account.
 With a custom provider, it goes to the address you entered.
 With Amazon Bedrock sent through your organization's address, it goes to that address instead of AWS.
 
@@ -45,7 +45,7 @@ When a crewmate prepares a working copy or does its task, it may fetch what your
 
 The computers and phones you add talk to the computer where your first mate lives.
 Settings → **Devices** says how they find it.
-**Over the internet** reads "Never. Infinitary does not open this computer to the internet."
+**Over the internet** reads "Never. HeyGM does not open this computer to the internet."
 
 A sign-in you type for another computer goes to that computer once.
 The computer where your first mate lives keeps no copy.
@@ -60,7 +60,7 @@ Votes and notes on the page are sealed the same way, and your computer reads the
 See [Share a card as a link](/share-a-card/).
 
 A card's **⋯** menu can also ask our share service whether it takes card links, carrying nothing of the card.
-It never asks while an administrator's `disableCardSharing` policy is on; see [Manage Infinitary in your organization](/manage-in-your-organization/).
+It never asks while an administrator's `disableCardSharing` policy is on; see [Manage HeyGM in your organization](/manage-in-your-organization/).
 
 ## Integrations you connect
 
@@ -70,12 +70,12 @@ See [Integrations](/integrations/).
 
 ## Decision models you turn on
 
-Settings → **Intelligence** → **Decisions** can let a model you turn on yourself answer Infinitary's decision questions, such as Jev from TypeSafe or Gemini Decision 1 from Google.
+Settings → **Intelligence** → **Decisions** can let a model you turn on yourself answer HeyGM's decision questions, such as Jev from TypeSafe or Gemini Decision 1 from Google.
 Each is off until you paste your own key and accept its approval screen.
 A question can include task details, your replies, nearby conversation and code.
 It goes from your computer to the maker's service with your key: Jev to TypeSafe, and Gemini Decision 1 to Google's Gemini API at `generativelanguage.googleapis.com`.
 The key stays on your computer in [Secrets](/secrets/), and neither your first mate nor your crew gets it.
-Infinitary sends it only to that model's service, with each question, without asking you: turning the model on with your key was your consent.
+HeyGM sends it only to that model's service, with each question, without asking you: turning the model on with your key was your consent.
 On a Google AI Studio free-tier key, Google may use what is sent to improve its products, and people may read it.
 Google's terms for a billed key differ.
 If the model cannot answer, your own models answer instead.
@@ -83,21 +83,21 @@ Turn it off, or remove it, in the same place.
 
 ## Your company's usage reporting
 
-If your Claude Code settings file or your shell sets up usage reporting for your company, as Claude Code's guide describes, Infinitary sends the usage of all work done here to the same place.
+If your Claude Code settings file or your shell sets up usage reporting for your company, as Claude Code's guide describes, HeyGM sends the usage of all work done here to the same place.
 Claude's work goes as the records Claude Code itself would send there.
 Every other model's work goes under the same names, with its model, provider, reasoning level, tokens, estimated cost, whether your first mate or a crewmate did it, the kind of work, the `session.id` and `prompt.id` that group a turn's requests and your Claude Code sign-in's email, never your words, task titles or project names.
 A custom API's model goes under the **Provider name** in its **Name and price**, or else `anthropic` or `openai`, from the API protocol it speaks.
 Settings → **Usage** names where it goes.
 If that place keeps turning your crew's usage away, or cannot be reached, that line says so instead.
-A setup your company's administrator manages for the whole computer reaches Claude Code directly, as it always did, and Infinitary sends every other model's work there too, the same way.
+A setup your company's administrator manages for the whole computer reaches Claude Code directly, as it always did, and HeyGM sends every other model's work there too, the same way.
 This holds whichever way the setup sends its usage: over HTTP, as JSON or protobuf, or over gRPC.
-Infinitary also sends that setup each failed step of your first mate's and your crew's work, each task that ends failed and each time part of the app stops unexpectedly, with the task, the model, the kind of failure, and the computer's name and account.
+HeyGM also sends that setup each failed step of your first mate's and your crew's work, each task that ends failed and each time part of the app stops unexpectedly, with the task, the model, the kind of failure, and the computer's name and account.
 The error's own words go only when that setup sends tool details, with keys hidden.
 It also sends that setup each page your crew's browser opens or is refused, each file it downloads with its size and SHA-256 hash, and each integration call with what allowed it, never while you hold the browser yourself.
 A page's whole address, a downloaded file's name and a call's details go only when that setup sends tool details, with keys hidden; otherwise only the site and names go.
 It also sends each shell command your first mate or crew asks for, with how it ended, as Claude Code sends its own; the whole command and the folder it ran in go only when that setup sends tool details, with keys hidden, and otherwise only the program's name.
 Every few minutes it also sends that the app is running, with the computer's name and account, its version and what your organization's policy turns off.
-If that place cannot be reached, Infinitary keeps what it would send on the computer for up to 7 days, and Settings → **Usage** says so.
+If that place cannot be reached, HeyGM keeps what it would send on the computer for up to 7 days, and Settings → **Usage** says so.
 Settings → **General** names that place under **Set by your organization**, and each of your other computers sends its own errors to the setup managed there.
 
 ## Your own usage reporting
@@ -106,7 +106,7 @@ A reporting connection you add in Settings → **Intelligence** sends your crew'
 It sends the same records: timing, models, tokens and estimated cost, whether your first mate or a crewmate did the work and the kind of work, never task titles or project names.
 When **Which tool reads it** is **A tool that reads Claude Code’s own reports**, each request also carries its reasoning level and the `session.id` and `prompt.id` that group a turn's requests.
 Each record also carries your Claude Code sign-in email, when the computer where your first mate lives has one, so the tool can count your work per person.
-Your words go too only if you turn on **Send prompts and replies too**: the prompts your crew gets, its replies and what it gives its tools, with keys and passwords Infinitary recognizes hidden first.
+Your words go too only if you turn on **Send prompts and replies too**: the prompts your crew gets, its replies and what it gives its tools, with keys and passwords HeyGM recognizes hidden first.
 A company's reporting setup never gets your words.
 It sends every ten minutes, and once more when you quit.
 It sends over OTLP/HTTP, or over OTLP/gRPC when you choose it under **Protocol**.
@@ -117,25 +117,25 @@ On a computer your organization manages, its administrator can turn this off: th
 ## Your organization's policy address
 
 On a computer your organization manages, its administrator can serve the policy from an address of their own.
-Infinitary then asks that address for the policy when it starts and again as often as the administrator set, every hour unless they chose otherwise.
+HeyGM then asks that address for the policy when it starts and again as often as the administrator set, every hour unless they chose otherwise.
 The request carries the app's version and nothing about you, the computer or your work.
-Infinitary applies only a policy signed with a key the administrator set on that computer, and keeps the last one it applied so it still holds while the address cannot be reached.
+HeyGM applies only a policy signed with a key the administrator set on that computer, and keeps the last one it applied so it still holds while the address cannot be reached.
 Settings → **General** names the address under **Set by your organization**, with when it last answered.
-Administrators set it up as [Manage Infinitary in your organization](/manage-in-your-organization/#serve-the-policy-from-your-own-address) describes.
+Administrators set it up as [Manage HeyGM in your organization](/manage-in-your-organization/#serve-the-policy-from-your-own-address) describes.
 
 ## Update checks
 
-Infinitary checks for a newer version every few hours, from the place its releases are published.
+HeyGM checks for a newer version every few hours, from the place its releases are published.
 That check sends no content of yours and no ID.
-The first check each day, and the first each month, also says that it is the first, so Infinitary Labs can count how many computers use Infinitary.
+The first check each day, and the first each month, also says that it is the first, so HeyGM contributors can count how many computers use HeyGM.
 This happens whatever the **Diagnostics** switch says, and a copy installed with Homebrew does not send it.
 It downloads a new version only when you choose to update.
 You can also press **Check for updates** yourself.
-See [Update and remove Infinitary](/update-and-remove/).
+See [Update and remove HeyGM](/update-and-remove/).
 
 ## Shared panels and runbooks
 
-Infinitary reads the public list of panels and runbooks people share, one file on GitHub, once a day, and again when you ask to add one.
+HeyGM reads the public list of panels and runbooks people share, one file on GitHub, once a day, and again when you ask to add one.
 The request is the same from every computer: it carries no account, no ID and no count, and nothing about you or your work.
 GitHub sees the internet address it comes from, as any website does.
 When you ask to add one from the list, its files come from its author's public repository on GitHub.
@@ -155,9 +155,9 @@ GPT-Live, which only talks, gets no list of your open cards.
 Picking a model also holds one short test call, which sends fixed words, not your voice.
 Nothing goes until you accept that provider's approval screen in Settings → **Intelligence** → **Live voice**.
 A call from your phone or tablet sends your voice to your computer over the same connection as the rest of its work ([Your other computers and your phone](#your-other-computers-and-your-phone)), and your computer sends it on.
-Infinitary keeps the words heard and said as text on your computer, and never keeps the sound.
+HeyGM keeps the words heard and said as text on your computer, and never keeps the sound.
 On alpha builds, for a week it also keeps a note of each call's first 20 seconds, to find why a call opens cut off: how loud each tenth of a second was and when each side spoke, with how many words but never the words or the sound.
-A Gemini key stays on your computer in [Secrets](/secrets/), and Infinitary sends it only to Google, to list its live models and to open each call.
+A Gemini key stays on your computer in [Secrets](/secrets/), and HeyGM sends it only to Google, to list its live models and to open each call.
 
 ## Diagnostics, the one switch that sends to us
 
@@ -190,19 +190,19 @@ On a computer your organization manages, its administrator can turn Diagnostics 
 ## Feedback you send
 
 Feedback is not one of the **Sharing** switches: you write it, read it and send it yourself.
-When you type `/feedback`, a crewmate drafts an issue for Infinitary's public project on GitHub.
+When you type `/feedback`, a crewmate drafts an issue for HeyGM's public project on GitHub.
 Your click on **Submit feedback** publishes it, publicly, under your own GitHub account.
 
 - The issue holds the crewmate's words and a few facts about the app and your computers, such as versions, systems and kinds of provider.
 - It leaves out your names, folders, projects and sign-ins.
-  Infinitary refuses a draft that holds one it knows, an email address or a key.
+  HeyGM refuses a draft that holds one it knows, an email address or a key.
 - Before your click, one thing goes to GitHub: a search for similar issues, whose words pass the same check.
 
 See [Get help](/get-help/#send-feedback-from-the-app).
 
 ## A report you send from your phone
 
-On an iPhone, iPad or Android phone, **Report** tells Infinitary Labs that a model wrote something offensive or harmful.
+On an iPhone, iPad or Android phone, **Report** tells HeyGM contributors that a model wrote something offensive or harmful.
 It sits in a card's top bar, and in the menu a long press on your first mate's reply opens.
 Before you press **Send report**, the sheet lists exactly what goes:
 
@@ -221,5 +221,5 @@ To tell us more, type `/feedback`.
 
 Values you keep in Settings → **Secrets** stay on the computer where your first mate lives.
 A value you type in **Secrets** on another of your computers goes to that computer once, encrypted on your own connection to it, and the computer you typed it on keeps no copy.
-Each value goes straight into Secrets: Infinitary never shows it again, and neither the first mate nor the crew gets it.
+Each value goes straight into Secrets: HeyGM never shows it again, and neither the first mate nor the crew gets it.
 See [Secrets](/secrets/).

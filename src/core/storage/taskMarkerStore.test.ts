@@ -15,7 +15,7 @@ import { MIGRATIONS } from "./migrations";
  */
 describe("the task markers table", () => {
   it("is added to a record saved before it, whose tasks carry no markers until one is set", () => {
-    const dir = scratchDir("infinitary-task-markers-migration-");
+    const dir = scratchDir("heygm-task-markers-migration-");
     const old = openDatabase(dir, MIGRATIONS.indexOf(addTaskMarkers));
     const table = "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'task_markers'";
     expect(old.prepare(table).all()).toEqual([]);

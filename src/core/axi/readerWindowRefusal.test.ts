@@ -43,19 +43,19 @@ describe("an unsafe data reader's review window reads", () => {
       scratchDir("inf-reader-window-"),
     );
     for (const command of [
-      "infinitary-task-axi tasks --since 7",
-      "infinitary-task-axi tasks --since 2026-12-14 --until 2026-12-21",
-      "infinitary-task-axi tasks --key INF-1",
-      "infinitary-task-axi conversation --since 7",
-      'infinitary-task-axi conversation --next "e30"',
+      "heygm-task-axi tasks --since 7",
+      "heygm-task-axi tasks --since 2026-12-14 --until 2026-12-21",
+      "heygm-task-axi tasks --key INF-1",
+      "heygm-task-axi conversation --since 7",
+      'heygm-task-axi conversation --next "e30"',
     ]) {
       const answer = await run(reader, command);
       expect(answer, command).toContain(READER_RECORD_REFUSAL);
       expect(answer, command).toContain("code: REFUSED");
     }
-    expect(READER_RECORD_REFUSAL).toContain("infinitary-task-axi report --needs-firstmate");
+    expect(READER_RECORD_REFUSAL).toContain("heygm-task-axi report --needs-firstmate");
     expect(calls).toEqual([]);
-    await run(reader, 'infinitary-task-axi report --text "Read the issues." --summary "Read"');
+    await run(reader, 'heygm-task-axi report --text "Read the issues." --summary "Read"');
     expect(calls.map((call) => call.tool)).toEqual(["report"]);
   });
 
@@ -65,8 +65,8 @@ describe("an unsafe data reader's review window reads", () => {
       { tools: recording(calls), files: false, shell: false },
       scratchDir("inf-crew-window-"),
     );
-    await run(crewmate, "infinitary-task-axi tasks --since 7");
-    await run(crewmate, "infinitary-task-axi conversation --since 7 --limit 5");
+    await run(crewmate, "heygm-task-axi tasks --since 7");
+    await run(crewmate, "heygm-task-axi conversation --since 7 --limit 5");
     expect(calls).toEqual([
       { tool: "tasks", params: { since: "7" } },
       { tool: "conversation", params: { since: "7", limit: 5 } },

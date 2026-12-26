@@ -131,7 +131,7 @@ function CommitIdentityForm({
     setBusy(true);
     setError(false);
     try {
-      await window.infinitary.forges.setCommitIdentity(host, value, revision, deviceId);
+      await window.heygm.forges.setCommitIdentity(host, value, revision, deviceId);
       onClose();
     } catch {
       setError(true);

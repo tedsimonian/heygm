@@ -13,7 +13,7 @@ vi.setConfig({ testTimeout: 15_000 });
 
 describe("a command line read without a shell", () => {
   it("splits into the commands and words bash splits it into, or is refused", () => {
-    const cwd = scratchDir("infinitary-seat-line-");
+    const cwd = scratchDir("heygm-seat-line-");
     const rng = mulberry32(0x1009_9002);
     const PIECES = [
       ..."ab \t'\"\\$`|&;<>()#\n=-",

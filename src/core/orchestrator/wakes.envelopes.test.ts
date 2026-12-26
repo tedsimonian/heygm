@@ -160,7 +160,7 @@ describe("the wakes the host builds", () => {
   });
 
   it("builds a left-out computer's wake with only the facts it has", () => {
-    const project = { id: "b3483155", name: "infinitary" };
+    const project = { id: "b3483155", name: "heygm" };
     expect(
       computerLeftOutWake(TASK, project, {
         computerId: "dev-7",
@@ -304,7 +304,7 @@ describe("the wakes the host builds", () => {
           outcome_summary: "Split along owners.",
           change: {
             label: "#1064",
-            url: "https://github.com/infinitary-labs/infinitary/pull/1064",
+            url: "https://github.com/tedsimonian/heygm/pull/1064",
           },
         },
         {

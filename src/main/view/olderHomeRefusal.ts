@@ -64,21 +64,19 @@ export function refusedForOlderHome(
     "tokenCommand" in commandInput &&
     !hasSince16(homeVersion, homeChanges, "custom-token-command")
   )
-    throw new Error(`Update Infinitary on ${HOME.the} before saving a token command.`);
+    throw new Error(`Update HeyGM on ${HOME.the} before saving a token command.`);
   if (
     commandInput &&
     typeof commandInput === "object" &&
     "allowanceReader" in commandInput &&
     !listsChange(homeChanges, CUSTOM_ALLOWANCE_READER)
   )
-    throw new Error(`Update Infinitary on ${HOME.the} before saving an allowance reader.`);
+    throw new Error(`Update HeyGM on ${HOME.the} before saving an allowance reader.`);
   if (
     (channel === "inf:projects:rename" || channel === "inf:projects:tags") &&
     !listsChange(homeChanges, PAIRED_PROJECT_EDITS)
   )
-    throw new Error(
-      `Update Infinitary on ${HOME.the} before changing a project's name or tags here.`,
-    );
+    throw new Error(`Update HeyGM on ${HOME.the} before changing a project's name or tags here.`);
   // An older home reads a schedule strictly, and would refuse further times in its own words.
   if (timesSent(channel, rawArgs) && !listsChange(homeChanges, AUTOMATION_SEVERAL_TIMES))
     throw new Error(m.settingsAutomationUpdateHomeForTimes());
@@ -128,11 +126,11 @@ export function refusedForOlderHome(
     throw new Error(m.viewSignInAnotherUpdateThere({ mac: homeName() }));
   if (noteWordsUnheard(channel, rawArgs, homeChanges))
     throw new Error(
-      `Update Infinitary on ${HOME.the} before words go with this button. Send them with Chat first.`,
+      `Update HeyGM on ${HOME.the} before words go with this button. Send them with Chat first.`,
     );
   if (crewmateFilesUnheard(channel, rawArgs, homeChanges))
     throw new Error(
-      `Update Infinitary on ${HOME.the} before pictures or files go from the Crewmate tab.`,
+      `Update HeyGM on ${HOME.the} before pictures or files go from the Crewmate tab.`,
     );
   if (crewmateLineTooLong(channel, rawArgs, homeChanges))
     throw new Error(

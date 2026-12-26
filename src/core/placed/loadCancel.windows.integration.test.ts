@@ -42,7 +42,7 @@ vi.setConfig({ testTimeout: START_MS + 30_000 });
  */
 const windows = process.platform === "win32";
 const AXI_BIN = resolve(__dirname, "../../../resources/axi-bin");
-const LAUNCHER = join(AXI_BIN, "infinitary-load-axi").replace(/\\/g, "/");
+const LAUNCHER = join(AXI_BIN, "heygm-load-axi").replace(/\\/g, "/");
 const ENDED =
   "ended: signal TERM from outside the program ended this run after its program started\n";
 
@@ -79,7 +79,7 @@ afterEach(async () => {
 async function started(file: string, text: string, command: (file: string) => string[]) {
   const bash = windowsBash();
   if (!bash) throw new Error("this Windows has no Git Bash");
-  const dir = scratchDir("infinitary-windows-cancel-");
+  const dir = scratchDir("heygm-windows-cancel-");
   const line = new LoadLine({ stateFile: join(dir, "load.json") });
   // The line refuses a reading older than its limit, and opening the channel and starting
   // Git Bash on a busy computer can take longer than that.

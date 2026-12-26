@@ -166,7 +166,7 @@ export async function otherMac(
   const port = await claimedPort();
   const at = `127.0.0.1:${port}`;
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-shell-other-"), "devices"),
+    dir: join(scratchDir("heygm-shell-other-"), "devices"),
     onProblem: () => {},
     // It offers only its own loopback port, never this computer's network:
     // its welcome's addresses are what a view dials again once it quits, and a

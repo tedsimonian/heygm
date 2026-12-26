@@ -839,7 +839,7 @@ describe("shared story delivery boundaries", () => {
     expect(at.forge.calls).toContain("openChange fm/task-ab12cd34 feat: share the story");
     const delivery = at.tasks.get("ab12cd34")?.delivery;
     expect(body).toContain("Keep the approved explanation");
-    expect(body).not.toContain("infinitary-story");
+    expect(body).not.toContain("heygm-story");
     expect(delivery?.prNumber).toBe(at.forge.opened.number);
     expect(delivery?.prNumber).not.toBe(23);
     expect(delivery?.changeLabel).not.toContain("23");
@@ -1118,7 +1118,7 @@ describe("shared story delivery boundaries", () => {
       expect(at.forge.calls.filter((call) => call.startsWith("openChange"))).toEqual([
         `openChange ${named} ${title}`,
       ]);
-      expect(at.forge.change?.body).not.toContain("infinitary-story");
+      expect(at.forge.change?.body).not.toContain("heygm-story");
       expect(at.forge.change?.body).toContain("Keep the approved explanation");
       expect(at.tasks.delivery.changePresentation("ab12cd34", named)).toMatchObject({
         branch: named,
@@ -1629,9 +1629,9 @@ describe("shared story delivery boundaries", () => {
     writeFileSync(join(dir, "tracked.txt"), "Recorded fixture\n");
     run("add", "tracked.txt");
     run("commit", "-m", "test: record a fixture");
-    mkdirSync(join(dir, ".infinitary-artifacts"));
+    mkdirSync(join(dir, ".heygm-artifacts"));
     writeFileSync(
-      join(dir, ".infinitary-artifacts", "empty.zip"),
+      join(dir, ".heygm-artifacts", "empty.zip"),
       Buffer.from("504b05060000000000000000000000000000000000000000", "hex"),
     );
     expect(await at.service.publication.presentationHead("ab12cd34")).toBe(

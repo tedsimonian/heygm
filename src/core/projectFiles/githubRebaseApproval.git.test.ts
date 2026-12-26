@@ -45,7 +45,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-const SETTINGS = ".infinitary/settings.json";
+const SETTINGS = ".heygm/settings.json";
 const BASE_SCOPE = "The harbour tide tables.";
 const NOW = Date.parse("2026-12-01T12:00:00Z");
 const MERGE_ASYNC = "/repos/octo/meter/pulls/23/merge-async";
@@ -77,15 +77,15 @@ let template: string | undefined;
 /** The project's folder on main, its first commit holding the settings file; made once, copied per case. */
 function project(): string {
   if (!template) {
-    template = scratchDir("infinitary-github-rebase-template-");
+    template = scratchDir("heygm-github-rebase-template-");
     git(template, "init", "--initial-branch=main");
     git(template, "config", "maintenance.auto", "false");
-    mkdirSync(join(template, ".infinitary"));
+    mkdirSync(join(template, ".heygm"));
     writeFileSync(join(template, SETTINGS), settingsFile(BASE_SCOPE, "quick"));
     git(template, "add", "-A");
     git(template, "commit", "-m", "init");
   }
-  const dir = scratchDir("infinitary-github-rebase-");
+  const dir = scratchDir("heygm-github-rebase-");
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
   cpSync(template, dir, { recursive: true });
   return dir;
@@ -98,7 +98,7 @@ function project(): string {
 async function world(dir: string) {
   const db = freshDatabase();
   cleanups.push(() => db.close());
-  const registry = new RepoRegistry(db, scratchDir("infinitary-fleet-"));
+  const registry = new RepoRegistry(db, scratchDir("heygm-fleet-"));
   seedProject(db, {
     id: "harbour",
     name: "harbour",

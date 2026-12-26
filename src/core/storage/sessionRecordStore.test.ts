@@ -8,7 +8,7 @@ import { SessionRecordStore } from "./sessionRecordStore";
 const SESSION = "11111111-2222-4333-8444-555555555555";
 
 function setup(): { transcripts: SessionRecordStore; source: string } {
-  const dir = scratchDir("infinitary-session-record-");
+  const dir = scratchDir("heygm-session-record-");
   const clientDir = join(dir, "client", "projects", "-firstmate-home");
   mkdirSync(clientDir, { recursive: true });
   return {
@@ -366,7 +366,7 @@ describe("the Claude seat's transcript copy", () => {
             throw new Error("not asked here");
           },
         };
-        const transcripts = new SessionRecordStore(scratchDir("infinitary-copy-queue-"), copier);
+        const transcripts = new SessionRecordStore(scratchDir("heygm-copy-queue-"), copier);
         const asks: { at: number; answer: SessionMirrorOutcome | undefined }[] = [];
         for (const next of order) {
           step += 1;

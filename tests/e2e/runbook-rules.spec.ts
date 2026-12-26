@@ -53,7 +53,7 @@ test("a runbook's rule comes with its switch, stays paused across a restart and 
       sheet.getByRole("button", { name: m.settingsAutomationDelete(), exact: true }),
     ).toHaveCount(0);
     const evidence =
-      test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+      test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
     if (evidence) {
       const tab = at.page.locator('[data-settings-section="automation"]');
       // The row says which runbook it comes with while the pointer rests on it.
@@ -74,22 +74,22 @@ test("a runbook's rule comes with its switch, stays paused across a restart and 
       await at.page.waitForFunction((before) => window.innerWidth !== before, wide);
       await heroShot(at.app, at.page, { region: tab, name: "runbook-rules" });
     }
-    const rules = await at.page.evaluate(() => window.infinitary.automation.list());
+    const rules = await at.page.evaluate(() => window.heygm.automation.list());
     const heartbeat = rules.rules.find((rule) => rule.id === "heartbeat");
     expect(heartbeat?.state).toBe("enabled");
     expect(heartbeat?.spec).toEqual({ kind: "every", minutes: 55 });
-    await at.page.evaluate(() => window.infinitary.automation.setState("heartbeat", "pause"));
+    await at.page.evaluate(() => window.heygm.automation.setState("heartbeat", "pause"));
     await at.page.keyboard.press("Escape");
     await at.close();
 
     at = await launchApp({ withMockProvider: true, userDataDir, homeDir });
-    const after = await at.page.evaluate(() => window.infinitary.automation.list());
+    const after = await at.page.evaluate(() => window.heygm.automation.list());
     expect(after.rules.filter((rule) => rule.id === "heartbeat").map((rule) => rule.state)).toEqual(
       ["paused"],
     );
 
     await setHeartbeat(at.page, false);
-    const off = await at.page.evaluate(() => window.infinitary.automation.list());
+    const off = await at.page.evaluate(() => window.heygm.automation.list());
     expect(off.rules.some((rule) => rule.id === "heartbeat")).toBe(false);
   } finally {
     await at.close();

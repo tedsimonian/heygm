@@ -17,7 +17,7 @@ export async function followCrewWatches(): Promise<{
   started: () => number;
   running: () => number;
 }> {
-  vi.stubEnv("INFINITARY_MEMORY_PRESSURE", undefined);
+  vi.stubEnv("HEYGM_MEMORY_PRESSURE", undefined);
   resetCrewGroups();
   await startCrewGroups({
     platform: "darwin",

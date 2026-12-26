@@ -240,7 +240,7 @@ describe("a page the captain hid at Return control", () => {
   // kept profile opens in new pages, and the key page after it in new ones again.
   it("stays hidden when the crewmate comes back in new pages, after leaving the kept profile", async () => {
     const account = "http://localhost:5173/account";
-    const signIns = new WebSignIns(scratchDir("infinitary-hidden-sign-ins-"), () => 1_000);
+    const signIns = new WebSignIns(scratchDir("heygm-hidden-sign-ins-"), () => 1_000);
     const h = harness({ signIns, now: () => 1_000 });
     const browser = h.browsers.forTask("t1");
     await browser.navigate({ url: account });

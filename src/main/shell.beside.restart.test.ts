@@ -915,7 +915,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
 
   // INF-1827 offers Join by its address at first launch, and an installed app's first launch
   // stands beside the command its window started: the command's first mate, which keeps this
-  // computer's SSH trust and Infinitary's own key, asks the other computer for the link.
+  // computer's SSH trust and HeyGM's own key, asks the other computer for the link.
   it("joins another computer by its address, asking the command's first mate for the link", async () => {
     const pro = await otherMac();
     const command = commandRun();
@@ -951,7 +951,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
     for (const owned of [null, { pid: 4321, startedAt: "2026-11-20T18:00:00.000Z" }]) {
       const command = untouchedCommand();
       await command.open().settled();
-      const workDir = join(scratchDir("infinitary-shell-beside-work-"), "work");
+      const workDir = join(scratchDir("heygm-shell-beside-work-"), "work");
       const at = besideShell(command.doorDir, { starts: true, ownedRun: () => owned, workDir });
       await at.start();
       // Beside one started by hand it neither follows nor offers a join that would stop it.
@@ -987,7 +987,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
       running = null;
     });
     await command.open().settled();
-    const workDir = join(scratchDir("infinitary-shell-beside-work-"), "work");
+    const workDir = join(scratchDir("heygm-shell-beside-work-"), "work");
     const at = besideShell(command.doorDir, { starts: true, ownedRun: () => running, workDir });
     await at.start();
     await grantFrom(pro, workDir);

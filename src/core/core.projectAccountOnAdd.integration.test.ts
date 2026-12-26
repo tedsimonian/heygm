@@ -34,12 +34,12 @@ afterEach(() => {
 });
 
 test("an adopted folder and a moved address take the account the person chose when both could serve it", async () => {
-  const home = scratchDir("infinitary-project-account-on-add-");
+  const home = scratchDir("heygm-project-account-on-add-");
   vi.stubEnv("HOME", home);
   vi.stubEnv("CFFIXED_USER_HOME", home);
-  vi.stubEnv("INFINITARY_CLAUDE_CLI", "/nonexistent-test-claude");
+  vi.stubEnv("HEYGM_CLAUDE_CLI", "/nonexistent-test-claude");
   vi.stubEnv("PI_OFFLINE", "1");
-  vi.stubEnv("INFINITARY_BITBUCKET_API_URL", API);
+  vi.stubEnv("HEYGM_BITBUCKET_API_URL", API);
   vi.stubGlobal(
     "fetch",
     vi.fn<typeof fetch>(async (input, init) => {
@@ -65,7 +65,7 @@ test("an adopted folder and a moved address take the account the person chose wh
     const first = USERS[FIRST_KEY]?.uuid;
 
     // A folder whose git names a project both accounts can open, neither able to push.
-    const folder = join(scratchDir("infinitary-adopted-"), "field-notes");
+    const folder = join(scratchDir("heygm-adopted-"), "field-notes");
     mkdirSync(folder, { recursive: true });
     await git(folder, ["init", "--quiet", "--initial-branch=main"]);
     await git(folder, ["remote", "add", "origin", `https://${HOST}/field-team/field-notes.git`]);

@@ -5,7 +5,7 @@ import { shellWord } from "../../src/core/devices/shellWord";
 import { scratchDir } from "./scratchDirs";
 
 /**
- * A stand-in for macOS's dns-sd (`INFINITARY_DNS_SD`, docs/devices.md, "Macs
+ * A stand-in for macOS's dns-sd (`HEYGM_DNS_SD`, docs/devices.md, "Macs
  * nearby"), so a test never listens on the Mac's own network: `-B`
  * announces each Mac given as dns-sd prints it, and `-L <name>` answers
  * that Mac's name on this network; both then wait until stopped, or until
@@ -24,7 +24,7 @@ export function standInDnsSd(
   // `inDir` is for a run's own setup, before any worker exists to clean a scratch directory up.
   const folder = options.inDir
     ? mkdtempSync(join(options.inDir, "dns-sd-"))
-    : scratchDir("infinitary-dns-sd-");
+    : scratchDir("heygm-dns-sd-");
   const path = join(folder, "dns-sd");
   const announced = options.denied
     ? [`12:00:00.000  Error code ${POLICY_DENIED}`]
@@ -76,8 +76,8 @@ export function standInDnsSd(
 }
 
 /**
- * A stand-in for dns-sd that hears homes announcing Infinitary
- * (`_infinitary._tcp`, docs/devices.md, "Finding the home again"), so a test
+ * A stand-in for dns-sd that hears homes announcing HeyGM
+ * (`_heygm._tcp`, docs/devices.md, "Finding the home again"), so a test
  * moves a home's address without this Mac's own network: `-B` for that
  * service lists the names `announce` last wrote, read again on every run,
  * and `-L <name>` answers the address it named; any other service, and every
@@ -88,7 +88,7 @@ export function standInHomeAnnouncements(): {
   program: string;
   announce: (homes: readonly { name: string; at: string }[]) => void;
 } {
-  const dir = scratchDir("infinitary-dns-sd-homes-");
+  const dir = scratchDir("heygm-dns-sd-homes-");
   const path = join(dir, "dns-sd");
   const names = join(dir, "names");
   writeFileSync(names, "");
@@ -101,13 +101,13 @@ export function standInHomeAnnouncements(): {
       `d=${shellWord(dir)}`,
       'case "$1" in',
       "-B)",
-      '  if [ "$2" = "_infinitary._tcp" ]; then',
-      '    while IFS= read -r name; do [ -n "$name" ] && printf \'12:00:00.000  Add        2  14 local.               _infinitary._tcp.    %s\\n\' "$name"; done < "$d/names"',
+      '  if [ "$2" = "_heygm._tcp" ]; then',
+      '    while IFS= read -r name; do [ -n "$name" ] && printf \'12:00:00.000  Add        2  14 local.               _heygm._tcp.    %s\\n\' "$name"; done < "$d/names"',
       "  fi",
       "  ;;",
       "-L)",
-      '  if [ "$3" = "_infinitary._tcp" ] && [ -f "$d/at-$2" ]; then',
-      '    printf \'12:00:00.000  %s._infinitary._tcp.local. can be reached at %s (interface 14)\\n\' "$2" "$(cat "$d/at-$2")"',
+      '  if [ "$3" = "_heygm._tcp" ] && [ -f "$d/at-$2" ]; then',
+      '    printf \'12:00:00.000  %s._heygm._tcp.local. can be reached at %s (interface 14)\\n\' "$2" "$(cat "$d/at-$2")"',
       "  fi",
       "  ;;",
       "esac",

@@ -38,10 +38,10 @@ import { runFromSearch } from "./windowKeys";
  * "there's no need to show the user what we told first mate behind the
  * scenes"). Each test drives the real message box or card field and reads
  * the real conversation, thread and past card; pictures of each land in
- * INFINITARY_SENT_ROWS_EVIDENCE when it is set.
+ * HEYGM_SENT_ROWS_EVIDENCE when it is set.
  */
 
-const evidence = process.env.INFINITARY_SENT_ROWS_EVIDENCE;
+const evidence = process.env.HEYGM_SENT_ROWS_EVIDENCE;
 const shoot = async (region: Locator, name: string) =>
   regionShot(region, evidence ? join(evidence, name) : test.info().outputPath(name));
 
@@ -181,7 +181,7 @@ test("a reply under a card shows its pictures small, opens and pages them by key
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
   await askFirstmate(page, BACKLOG_ASK);
   await expect(shownCard(page, BACKLOG_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
-  const cardId = (await page.evaluate(() => window.infinitary.cards.list())).find(
+  const cardId = (await page.evaluate(() => window.heygm.cards.list())).find(
     (card) => card.title === BACKLOG_CARD_TITLE,
   )?.id as string;
   const words = "make the bars these two colors";
@@ -264,7 +264,7 @@ test("a picture and a paste sent with Got it on a note show on its past card and
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
   await askFirstmate(page, BACKLOG_ASK);
   await expect(shownCard(page, BACKLOG_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
-  const card = (await page.evaluate(() => window.infinitary.cards.list())).find(
+  const card = (await page.evaluate(() => window.heygm.cards.list())).find(
     (each) => each.title === BACKLOG_CARD_TITLE,
   );
   const reply = cardReply(page);
@@ -274,7 +274,7 @@ test("a picture and a paste sent with Got it on a note show on its past card and
   await noteDone(page).click();
   await expect(shownCard(page, BACKLOG_CARD_TITLE)).toHaveCount(0);
 
-  await page.evaluate((id) => window.infinitary.cards.showPast(id), card?.id as string);
+  await page.evaluate((id) => window.heygm.cards.showPast(id), card?.id as string);
   const past = shownEntry(page).locator(`[data-past-card="${card?.id}"]`);
   await test.step("the past card draws the picture small and the paste as a sized row", async () => {
     await expect(past).toBeVisible();
@@ -334,7 +334,7 @@ test("a reply under a crewmate's card shows its words, picture and paste row in 
   await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${CREW_ASK}`);
   await promptInput(page).press("Enter");
   await expect(shownCard(page, CREW_CARD_TITLE)).toBeVisible({ timeout: 60_000 });
-  const card = (await page.evaluate(() => window.infinitary.cards.list())).find(
+  const card = (await page.evaluate(() => window.heygm.cards.list())).find(
     (each) => each.title === CREW_CARD_TITLE,
   );
   const words = "keep the security notes first";
@@ -358,8 +358,7 @@ test("a reply under a crewmate's card shows its words, picture and paste row in 
   await test.step("the Crewmate tab's sent line shows the same, and its picture opens the viewer", async () => {
     const key = await taskKey(page, CREW_ASK);
     const id = await page.evaluate(
-      async (wanted) =>
-        (await window.infinitary.tasks.board()).tasks.find((t) => t.key === wanted)?.id,
+      async (wanted) => (await window.heygm.tasks.board()).tasks.find((t) => t.key === wanted)?.id,
       key,
     );
     await expect(shownCard(page, CREW_CARD_TITLE)).toBeVisible();

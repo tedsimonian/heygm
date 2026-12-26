@@ -743,8 +743,8 @@ it("reads a placed Claude record's own files once per check however many calls i
   const { tasks, paths, devices } = world.placement;
   // The working copy's own skills, which the session stages beside its record there.
   cpSync(
-    join(process.cwd(), ".claude", "skills", "infinitary-design"),
-    join(world.homeDir, ".claude", "skills", "infinitary-design"),
+    join(process.cwd(), ".claude", "skills", "heygm-design"),
+    join(world.homeDir, ".claude", "skills", "heygm-design"),
     { recursive: true },
   );
   const recordDir = crewmateSessionsDir(paths, CREWMATE_TASK);
@@ -874,8 +874,8 @@ async function homeReadsOverOneStep(calls: number) {
   const { tasks, paths, devices } = world.placement;
   // The working copy's own skills, which the session stages beside its record there.
   cpSync(
-    join(process.cwd(), ".claude", "skills", "infinitary-design"),
-    join(world.homeDir, ".claude", "skills", "infinitary-design"),
+    join(process.cwd(), ".claude", "skills", "heygm-design"),
+    join(world.homeDir, ".claude", "skills", "heygm-design"),
     { recursive: true },
   );
   const recordDir = crewmateSessionsDir(paths, CREWMATE_TASK);
@@ -1075,8 +1075,8 @@ it("keeps a placed record's copy home up to date however many files the home's c
   const { tasks, paths, devices } = world.placement;
   // The working copy's own skills, which each session stages beside its record there.
   cpSync(
-    join(process.cwd(), ".claude", "skills", "infinitary-design"),
-    join(world.homeDir, ".claude", "skills", "infinitary-design"),
+    join(process.cwd(), ".claude", "skills", "heygm-design"),
+    join(world.homeDir, ".claude", "skills", "heygm-design"),
     { recursive: true },
   );
   const recordDir = crewmateSessionsDir(paths, CREWMATE_TASK);
@@ -1204,26 +1204,20 @@ it("brings a placed record home without the skills its session staged there", as
   const { tasks, paths, devices } = world.placement;
   // The working copy's own skills, which the session stages beside its record there.
   cpSync(
-    join(process.cwd(), ".claude", "skills", "infinitary-design"),
-    join(world.homeDir, ".claude", "skills", "infinitary-design"),
+    join(process.cwd(), ".claude", "skills", "heygm-design"),
+    join(world.homeDir, ".claude", "skills", "heygm-design"),
     { recursive: true },
   );
   const recordDir = crewmateSessionsDir(paths, CREWMATE_TASK);
   const theirs = placedTaskFolders(join(world.computerDir, "tasks"), CREWMATE_TASK).sessions;
   // What an earlier version's copies left here: a session's staged skills and the shared folder before those.
-  const leftSession = join(
-    recordDir,
-    "staged",
-    randomUUID(),
-    "project-skills",
-    "infinitary-design",
-  );
-  cpSync(join(process.cwd(), ".claude", "skills", "infinitary-design"), leftSession, {
+  const leftSession = join(recordDir, "staged", randomUUID(), "project-skills", "heygm-design");
+  cpSync(join(process.cwd(), ".claude", "skills", "heygm-design"), leftSession, {
     recursive: true,
   });
   cpSync(
-    join(process.cwd(), ".claude", "skills", "infinitary-design"),
-    join(recordDir, "project-skills", "infinitary-design"),
+    join(process.cwd(), ".claude", "skills", "heygm-design"),
+    join(recordDir, "project-skills", "heygm-design"),
     { recursive: true },
   );
   const ask = devices.ask.bind(devices);
@@ -1274,7 +1268,7 @@ it("brings a placed record home without the skills its session staged there", as
     // The session staged its skills there, as links, and they stayed there.
     const skill = Object.keys(filesOf(theirs))
       .find((name) => /^staged\/[^/]+\/project-skills\/\.claude-plugin\/plugin\.json$/.test(name))
-      ?.replace(".claude-plugin/plugin.json", "skills/infinitary-design");
+      ?.replace(".claude-plugin/plugin.json", "skills/heygm-design");
     expect(skill && lstatSync(join(theirs, skill)).isSymbolicLink()).toBe(true);
     expect(copied.filter((name) => !(name in record(filesOf(theirs))))).toEqual([]);
     // Here the record is whole, and no staged skills are left, earlier versions' included.
@@ -1324,8 +1318,8 @@ it.skipIf(process.getuid?.() === 0)(
     const { tasks, paths, devices } = world.placement;
     // The working copy's own skills, which the session stages beside its record there.
     cpSync(
-      join(process.cwd(), ".claude", "skills", "infinitary-design"),
-      join(world.homeDir, ".claude", "skills", "infinitary-design"),
+      join(process.cwd(), ".claude", "skills", "heygm-design"),
+      join(world.homeDir, ".claude", "skills", "heygm-design"),
       { recursive: true },
     );
     const theirs = placedTaskFolders(join(world.computerDir, "tasks"), CREWMATE_TASK).sessions;

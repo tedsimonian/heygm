@@ -70,9 +70,9 @@ Leia o cartão e escolha:
   Seu trabalho fica salvo.
 
 Se as verificações ainda estiverem em execução, o botão diz **Mesclar quando as verificações passarem**.
-Clique nele, e o Infinitary mescla assim que elas passarem.
+Clique nele, e o HeyGM mescla assim que elas passarem.
 Se as verificações falharam, o botão diz **Mesclar depois de corrigir os erros**.
-Clique nele, e o Infinitary mescla quando os erros forem corrigidos e as verificações passarem.
+Clique nele, e o HeyGM mescla quando os erros forem corrigidos e as verificações passarem.
 
 Se a alteração vai entrar em um lote, **Mesclar mesmo assim** permite aceitar as verificações com falha listadas no cartão apenas para essa versão da branch.
 O lote continua executando suas próprias verificações.

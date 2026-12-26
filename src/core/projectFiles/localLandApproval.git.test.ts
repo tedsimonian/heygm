@@ -44,7 +44,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-const SETTINGS = ".infinitary/settings.json";
+const SETTINGS = ".heygm/settings.json";
 const BASE_SCOPE = "The harbour tide tables.";
 const NOW = Date.parse("2026-12-01T12:00:00Z");
 const cleanups: (() => void)[] = [];
@@ -74,7 +74,7 @@ let template: string | undefined;
 /** A project folder on main whose first commit holds the settings file; one made per file, copied per case. */
 function project(): string {
   if (!template) {
-    template = scratchDir("infinitary-local-land-template-");
+    template = scratchDir("heygm-local-land-template-");
     git(template, "init", "--initial-branch=main");
     git(template, "config", "maintenance.auto", "false");
     // The land's merge commit is the app's own git call, with no identity
@@ -82,18 +82,18 @@ function project(): string {
     // CI runner has none to lend it.
     git(template, "config", "user.name", "Test");
     git(template, "config", "user.email", "test@localhost");
-    mkdirSync(join(template, ".infinitary"));
+    mkdirSync(join(template, ".heygm"));
     writeFileSync(join(template, SETTINGS), settingsFile(BASE_SCOPE, "quick"));
     git(template, "add", "-A");
     git(template, "commit", "-m", "init");
   }
-  const dir = scratchDir("infinitary-local-land-");
+  const dir = scratchDir("heygm-local-land-");
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
   cpSync(template, dir, { recursive: true });
   return dir;
 }
 
-const workspace = new WorkspaceService(appPathsFor(scratchDir("infinitary-local-land-data-")));
+const workspace = new WorkspaceService(appPathsFor(scratchDir("heygm-local-land-data-")));
 
 /**
  * The registry, task record and reader over one project folder, its first
@@ -102,7 +102,7 @@ const workspace = new WorkspaceService(appPathsFor(scratchDir("infinitary-local-
 async function world(dir: string) {
   const db = freshDatabase();
   cleanups.push(() => db.close());
-  const registry = new RepoRegistry(db, scratchDir("infinitary-fleet-"));
+  const registry = new RepoRegistry(db, scratchDir("heygm-fleet-"));
   seedProject(db, { id: "harbour", name: "harbour", path: dir, setupKind: "adopt", key: "HAR" });
   const tasks = new TaskService({ db, strict: true, now: () => NOW });
   // A reader over the change records, whose one writer is the task records.

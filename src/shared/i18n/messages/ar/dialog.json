@@ -5,9 +5,9 @@
   "dialogChoose": "اختيار",
   "dialogExport": "تصدير",
   "dialogLeaveIt": "اتركه كما هو",
-  "dialogOnceClosedDetail": "استخدم نافذته. إذا لم تظهر أي نافذة، فقد يكون لا يزال ينهي عمله، ويمكنك فتح Infinitary هنا بعد إغلاقه.",
-  "dialogOpenInDock": "Infinitary مفتوح بالفعل.",
-  "dialogOpenInDockDetail": "انقر على Infinitary في شريط Dock لإظهار نافذته.",
+  "dialogOnceClosedDetail": "استخدم نافذته. إذا لم تظهر أي نافذة، فقد يكون لا يزال ينهي عمله، ويمكنك فتح HeyGM هنا بعد إغلاقه.",
+  "dialogOpenInDock": "HeyGM مفتوح بالفعل.",
+  "dialogOpenInDockDetail": "انقر على HeyGM في شريط Dock لإظهار نافذته.",
   "dialogOpenOnceClosed": "افتحه هنا بعد إغلاقه",
-  "dialogSandboxOffPackageDetail": "يفصل وضع الحماية صفحات الويب والبطاقات عن بقية حاسوبك. لا يسمح هذا النظام لـ Infinitary بإنشائه، كما في الحاوية، لذا يعمل Infinitary بدونه."
+  "dialogSandboxOffPackageDetail": "يفصل وضع الحماية صفحات الويب والبطاقات عن بقية حاسوبك. لا يسمح هذا النظام لـ HeyGM بإنشائه، كما في الحاوية، لذا يعمل HeyGM بدونه."
 }

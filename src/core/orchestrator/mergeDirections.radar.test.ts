@@ -38,7 +38,7 @@ it("serves the declared risk radar to the merge question, says none declared wit
   const project = seedProject(h.db, {
     id: "meter",
     name: "meter",
-    path: scratchDir("infinitary-meter-"),
+    path: scratchDir("heygm-meter-"),
     origin: "https://github.com/octo/meter.git",
     delivery: "queue-pr",
   });
@@ -174,7 +174,7 @@ it("asks again at the same version when the direction's reading failed", async (
   const project = seedProject(h.db, {
     id: "meter",
     name: "meter",
-    path: scratchDir("infinitary-meter-"),
+    path: scratchDir("heygm-meter-"),
     origin: "https://github.com/octo/meter.git",
     delivery: "queue-pr",
   });

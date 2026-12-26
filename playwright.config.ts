@@ -84,7 +84,7 @@ if (process.argv[2] === "test" && !process.env.CI) {
 /** The tag, such as MAC_ONLY_TAG, every lane keeps to; none keeps every test. */
 function laneTag(tag: string | undefined): RegExp | undefined {
   if (!tag) return undefined;
-  if (!/^@[\w-]+$/.test(tag)) throw new Error(`INFINITARY_E2E_TAG is not a tag: ${tag}`);
+  if (!/^@[\w-]+$/.test(tag)) throw new Error(`HEYGM_E2E_TAG is not a tag: ${tag}`);
   return new RegExp(`${tag}(?![\\w-])`);
 }
 
@@ -108,7 +108,7 @@ export default defineConfig({
   timeout: 60_000,
   // The whole run's limit, which the workflow names (docs/testing.md,
   // "Journey waits and check limits"); none on a run that names none.
-  globalTimeout: Number(process.env.INFINITARY_E2E_RUN_MINUTES ?? 0) * 60_000,
+  globalTimeout: Number(process.env.HEYGM_E2E_RUN_MINUTES ?? 0) * 60_000,
   // One private TMPDIR per run, required empty at the end (runTempRoot.ts).
   globalSetup: "./tests/e2e/globalSetup.ts",
   outputDir: run,
@@ -121,7 +121,7 @@ export default defineConfig({
   // A tag every lane honors, the desktop teardown included: the command line's
   // --grep filters only the lanes a run names, so a teardown lane would still
   // run all its tests (docs/testing.md, "E2E scheduling and launch diagnostics").
-  grep: laneTag(process.env.INFINITARY_E2E_TAG),
+  grep: laneTag(process.env.HEYGM_E2E_TAG),
   projects: E2E_PROJECTS,
   reporter: [
     // The console reporter Playwright picks on its own: dots on CI, a line per test here.

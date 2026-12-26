@@ -29,7 +29,7 @@ export function WatchPreview({
   const readOnce = async () => {
     setBusy(true);
     try {
-      const answer = await window.infinitary.automation.watchPreview(
+      const answer = await window.heygm.automation.watchPreview(
         spec,
         projectId ? { projectId } : undefined,
       );

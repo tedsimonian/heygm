@@ -117,7 +117,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         facts: {
           kind: "project-setup",
           outcome: "added",
-          name: "infinitary",
+          name: "heygm",
           repoId: "b3483155",
           settings: "delivery direct-pr, care standard",
           work: "the large-file audit",
@@ -125,12 +125,12 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        "[fm-op] the captain added infinitary (repo_id b3483155) on its setup card: delivery direct-pr, care standard. Its care could not be saved. The card said you start this once it is added: the large-file audit. Start it now.",
+        "[fm-op] the captain added heygm (repo_id b3483155) on its setup card: delivery direct-pr, care standard. Its care could not be saved. The card said you start this once it is added: the large-file audit. Start it now.",
     },
     {
       name: "added bare",
-      wake: { facts: { kind: "project-setup", outcome: "added", name: "infinitary" } },
-      words: "[fm-op] the captain added infinitary (repo_id unknown) on its setup card.",
+      wake: { facts: { kind: "project-setup", outcome: "added", name: "heygm" } },
+      words: "[fm-op] the captain added heygm (repo_id unknown) on its setup card.",
     },
     {
       name: "already there, with work",
@@ -138,25 +138,25 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         facts: {
           kind: "project-setup",
           outcome: "already",
-          name: "infinitary",
+          name: "heygm",
           repoId: "b3483155",
           work: "the large-file audit",
         },
       },
       words:
-        "[fm-op] infinitary (repo_id b3483155) was already on the captain's list when they confirmed its setup card, so nothing changed. The card said you start this once it is added: the large-file audit. Start it now.",
+        "[fm-op] heygm (repo_id b3483155) was already on the captain's list when they confirmed its setup card, so nothing changed. The card said you start this once it is added: the large-file audit. Start it now.",
     },
     {
       name: "already there, bare",
-      wake: { facts: { kind: "project-setup", outcome: "already", name: "infinitary" } },
+      wake: { facts: { kind: "project-setup", outcome: "already", name: "heygm" } },
       words:
-        "[fm-op] infinitary (repo_id unknown) was already on the captain's list when they confirmed its setup card, so nothing changed.",
+        "[fm-op] heygm (repo_id unknown) was already on the captain's list when they confirmed its setup card, so nothing changed.",
     },
     {
       name: "not now",
-      wake: { facts: { kind: "project-setup", outcome: "not-now", name: "infinitary" } },
+      wake: { facts: { kind: "project-setup", outcome: "not-now", name: "heygm" } },
       words:
-        "[fm-op] the captain did not add infinitary: they chose Not now on its setup card, or closed it. Nothing was added, so do not start work that needs it; ask again only if they do.",
+        "[fm-op] the captain did not add heygm: they chose Not now on its setup card, or closed it. Nothing was added, so do not start work that needs it; ask again only if they do.",
     },
     {
       name: "failed with a reason",
@@ -164,18 +164,18 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         facts: {
           kind: "project-setup",
           outcome: "failed",
-          name: "infinitary",
+          name: "heygm",
           reason: "the clone was refused",
         },
       },
       words:
-        "[fm-op] the captain confirmed the setup card for infinitary, and it could not be added: the clone was refused. Nothing was added.",
+        "[fm-op] the captain confirmed the setup card for heygm, and it could not be added: the clone was refused. Nothing was added.",
     },
     {
       name: "failed with none",
-      wake: { facts: { kind: "project-setup", outcome: "failed", name: "infinitary" } },
+      wake: { facts: { kind: "project-setup", outcome: "failed", name: "heygm" } },
       words:
-        "[fm-op] the captain confirmed the setup card for infinitary, and it could not be added: no reason was given. Nothing was added.",
+        "[fm-op] the captain confirmed the setup card for heygm, and it could not be added: no reason was given. Nothing was added.",
     },
     {
       name: "batch answered with mixed row outcomes and work",
@@ -308,20 +308,20 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         facts: {
           kind: "project-change",
           outcome: "applied",
-          title: "Run infinitary on Builder",
+          title: "Run heygm on Builder",
           reason: "Builder now runs its tasks.",
         },
       },
       words:
-        "The captain answered the app’s project change card “Run infinitary on Builder”: applied. Builder now runs its tasks. Read the current project values before starting work. This is an outcome, not permission for another change.",
+        "The captain answered the app’s project change card “Run heygm on Builder”: applied. Builder now runs its tasks. Read the current project values before starting work. This is an outcome, not permission for another change.",
     },
     {
       name: "not now",
       wake: {
-        facts: { kind: "project-change", outcome: "not-now", title: "Run infinitary on Builder" },
+        facts: { kind: "project-change", outcome: "not-now", title: "Run heygm on Builder" },
       },
       words:
-        "The captain answered the app’s project change card “Run infinitary on Builder”: not-now. Read the current project values before starting work. This is an outcome, not permission for another change.",
+        "The captain answered the app’s project change card “Run heygm on Builder”: not-now. Read the current project values before starting work. This is an outcome, not permission for another change.",
     },
   ],
   "setting-change": [

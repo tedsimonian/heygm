@@ -1,7 +1,7 @@
 /** A batch pull request's run (docs/testing.md, "A batch pull request").
  *
  * A batch of your own is one pull request from a branch of this repository
- * whose name starts with infinitary-batch/, one commit per change.
+ * whose name starts with heygm-batch/, one commit per change.
  * batch-pull-request.yml runs the swept batch on its version, and its last
  * job names the tree it passed. This module holds what the readers of that
  * run share: main's sort (scripts/batch.mjs), the alpha's proof
@@ -9,10 +9,10 @@
  * (scripts/batch-failures.mjs).
  */
 
-export const BATCH_BRANCH = "infinitary-batch/";
+export const BATCH_BRANCH = "heygm-batch/";
 
 /** The workflow a batch pull request starts, as GitHub names a run's file. */
-export const BATCH_PULL_RUN = ".github/workflows/batch-pull-request.yml";
+export const BATCH_PULL_RUN = ".github/upstream-workflows/batch-pull-request.yml";
 
 /** What every job of the batch's checks starts with: the one job that calls batch-checks.yml. */
 export const BATCH_PULL_CHECKS = "Merge batch · Batch checks / ";
@@ -73,7 +73,7 @@ export function batchMacReplacements(jobs, attempt) {
   if (!verdict) return new Set();
   const proof = current.find((job) => passed(job) && job.name.startsWith(`${BATCH_PULL_CHECKS}Merge batch · Hosted Mac allocation recovered `));
   const ids =
-    / recovered \[([0-9]+(?:,[0-9]+)*)\](?: \[infinitary-recovery\])?$/.exec(proof?.name ?? "")?.[1]?.split(",") ?? [];
+    / recovered \[([0-9]+(?:,[0-9]+)*)\](?: \[heygm-recovery\])?$/.exec(proof?.name ?? "")?.[1]?.split(",") ?? [];
   const sweep = `${BATCH_PULL_CHECKS}Merge batch · Desktop checks / Merge batch · `;
   const retry = `${BATCH_PULL_CHECKS}Merge batch · Hosted Mac allocation retry / Merge batch · `;
   const replaced = current.filter((job) => job.status === "completed" &&
@@ -133,7 +133,7 @@ export function batchRunCheckFiles(checkFiles, without) {
 // The Windows check's workflow: the batch's run starts it whenever the batch
 // touches a file it is made of (scripts/windows-paths.ts), and nothing else of
 // the run reads it.
-const WINDOWS_CHECK = ".github/workflows/windows.yml";
+const WINDOWS_CHECK = ".github/upstream-workflows/windows.yml";
 const WINDOWS_TEST_ENTRIES = ".github/windows-tests/";
 
 /**

@@ -26,9 +26,7 @@ const status = (currentVersion: string, more: Partial<UpdateStatus> = {}): Updat
 const STABLE_LOCK: Pick<UpdateStatus, "channel" | "channelLock"> = {
   channel: "stable",
   channelLock: {
-    sources: [
-      { kind: "file", location: "/Library/Application Support/Infinitary/managed-policy.json" },
-    ],
+    sources: [{ kind: "file", location: "/Library/Application Support/HeyGM/managed-policy.json" }],
   },
 };
 
@@ -427,7 +425,7 @@ describe("an app following the version of the computer it controls", () => {
       a.follows.connected();
       await a.settle();
       await a.ready({ ok: false, reason: "installation", problem: UPDATE_PROBLEMS.unwritable });
-      expect(a.told.at(-1)?.problem).toMatch(/^Infinitary kann diese Kopie nicht ersetzen\./);
+      expect(a.told.at(-1)?.problem).toMatch(/^HeyGM kann diese Kopie nicht ersetzen\./);
     } finally {
       setCurrentLanguage("en");
     }

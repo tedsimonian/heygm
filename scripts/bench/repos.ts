@@ -167,7 +167,7 @@ export async function openMirror(task: BenchTask, owner?: string): Promise<Mirro
 
   const protocol = spawnSync("gh", ["config", "get", "git_protocol"], { encoding: "utf8" });
   const remote = protocol.stdout.trim() === "ssh" ? repo.ssh_url : repo.clone_url;
-  const scratch = mkdtempSync(join(tmpdir(), "infinitary-bench-mirror-"));
+  const scratch = mkdtempSync(join(tmpdir(), "heygm-bench-mirror-"));
   try {
     const clone = join(scratch, "repo");
     git(scratch, ["clone", "--quiet", "--bare", bundle, clone]);

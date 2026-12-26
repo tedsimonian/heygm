@@ -251,7 +251,7 @@ export function ProjectPage({
                     description={m.settingsProjectsGroupNameDescription({ key: project.key })}
                     surface="project-name"
                     save={async (next) => {
-                      const renamed = await window.infinitary.projects.rename(project.id, next);
+                      const renamed = await window.heygm.projects.rename(project.id, next);
                       actions.onRenamed(project.id, renamed.name);
                     }}
                   />
@@ -992,11 +992,11 @@ function ProjectDetails({ repo, withName }: { repo: RepoView; withName: boolean 
   const [saving, setSaving] = useState(false);
   const [forges, setForges] = useState<ForgesView | null>(null);
   useEffect(() => {
-    void window.infinitary.forges
+    void window.heygm.forges
       .list()
       .then(setForges)
       .catch(() => undefined);
-    return window.infinitary.forges.onChange(setForges);
+    return window.heygm.forges.onChange(setForges);
   }, []);
   // An address moved onto another host with several accounts offers the Account choice, which
   // decides only when more than one of them could serve the project.
@@ -1022,7 +1022,7 @@ function ProjectDetails({ repo, withName }: { repo: RepoView; withName: boolean 
     setSaving(true);
     setError(null);
     try {
-      await window.infinitary.repos.configure(repo.id, {
+      await window.heygm.repos.configure(repo.id, {
         ...(withName && name !== repo.name ? { name } : {}),
         ...(!scopeFromFile && (scope || null) !== (repo.scope ?? null)
           ? { scope: scope || null }
@@ -1293,11 +1293,11 @@ function ForgeAccountField({
 }) {
   const [forges, setForges] = useState<ForgesView | null>(null);
   useEffect(() => {
-    void window.infinitary.forges
+    void window.heygm.forges
       .list()
       .then(setForges)
       .catch(() => undefined);
-    return window.infinitary.forges.onChange(setForges);
+    return window.heygm.forges.onChange(setForges);
   }, []);
   const host = repo.host?.name;
   const accounts = (forges?.signIns ?? []).filter(

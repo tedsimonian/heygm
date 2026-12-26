@@ -459,7 +459,7 @@ async function world(options: { api?: boolean } = {}) {
   const api = await startStubApi(() => true);
   stops.push(() => api.close());
   const piRuntime = await piStubRuntime(api.url, { provider: "fm-placed", id: "stub-1" });
-  const userData = scratchDir("infinitary-placed-cutoff-home-");
+  const userData = scratchDir("heygm-placed-cutoff-home-");
   let pairing: DevicePairing | undefined;
   const pairingNow = () => {
     pairing ??= new DevicePairing({
@@ -481,7 +481,7 @@ async function world(options: { api?: boolean } = {}) {
     { locality: "elsewhere" },
   );
   await home.settled();
-  const dataDir = scratchDir("infinitary-placed-cutoff-computer-");
+  const dataDir = scratchDir("heygm-placed-cutoff-computer-");
   const joined = await joinHome({
     text: link,
     dataDir,

@@ -34,7 +34,7 @@ const soundings = (count: number, bytes: number, from = 0) =>
   Array.from({ length: count }, (_, index) => sounding(from + index, bytes));
 
 function session(name: string, lines: readonly Line[]): string {
-  const path = join(scratchDir("infinitary-read-ahead-"), `${name}.jsonl`);
+  const path = join(scratchDir("heygm-read-ahead-"), `${name}.jsonl`);
   writeFileSync(path, text([header(name), ...lines]));
   return path;
 }
@@ -126,7 +126,7 @@ describe("a session read ahead of the read that needs it", () => {
   });
 
   it("leaves a file that is not there to the read", async () => {
-    const path = join(scratchDir("infinitary-read-ahead-"), "gone.jsonl");
+    const path = join(scratchDir("heygm-read-ahead-"), "gone.jsonl");
     const follower = new SessionFollower(path);
     await expect(follower.readAhead()).resolves.toBeUndefined();
     expect(follower.read()).toMatchObject({ entries: [], file: null });
@@ -152,7 +152,7 @@ function generator(seed: number) {
 // to run every one. The expected answer is each whole line parsed alone.
 describe("a session read ahead gives back what its file holds", () => {
   it("for 300 generated sessions written, read and replaced meanwhile", async () => {
-    const dir = scratchDir("infinitary-read-ahead-cases-");
+    const dir = scratchDir("heygm-read-ahead-cases-");
     const letters = ["a", "é", "≈", "🌊", '"', "\\"];
     const wholeLines = (path: string) =>
       readFileSync(path, "utf8")

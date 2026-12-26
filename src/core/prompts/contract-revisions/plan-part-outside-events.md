@@ -1,6 +1,6 @@
 # A plan part can wait for an outside event
 
-INF-7341's plan, part 4, which the captain added with the words "Build it now, as a fourth part", under the plan's ask "this should be baked into the infinitary app logic, not written as direction".
+INF-7341's plan, part 4, which the captain added with the words "Build it now, as a fourth part", under the plan's ask "this should be baked into the heygm app logic, not written as direction".
 Before it, a part that could only start after something outside the app, such as another project's release, was filed as a plain part, and its start rested on the first mate remembering to set up an Automation rule and hold the part by hand.
 
 What a planner is now told: a part that also waits for an outside event names it in `waits_for`, as an Automation rule names an event: `{integration, event, filter?, why}`, where `why` is a few words read after Waiting for, such as the runtime library's 1.8.0 release; a live planner run wrote a whole sentence there before the shape was given. The `emit_card parts` description gives the shape, and the card contract's planner sentence says when to use it.

@@ -151,7 +151,7 @@ export type SettleFactsReading = {
  */
 export type MergeBehind = {
   /**
-   * `earlier`: an earlier version of Infinitary saved the card's offer
+   * `earlier`: an earlier version of HeyGM saved the card's offer
    * without where its change lives, so its click approves nothing until the
    * card is shown again, though the change itself did not move.
    * `unpushed`: the task's working copy holds commits newer than the card's
@@ -705,7 +705,7 @@ export class SettleFacts {
     // review stands while it is live; only a Careful task awaits one.
     const offered = factsDelivery?.headSha;
     // Someone else's pull request reads like the captain's own: its author's
-    // Infinitary record fills the slot the crew's own review leaves empty,
+    // HeyGM record fills the slot the crew's own review leaves empty,
     // and a missing review shows instead of hiding (docs/delivery-rigor.md,
     // "Someone else's pull request"). The record is display only.
     const their = this.theirChange(record.delivery, target?.reviewId, offered);
@@ -1149,7 +1149,7 @@ export class SettleFacts {
     return said("projectFilesMergePanelChange", { panel });
   }
 
-  /** One sentence per rule or file the change reaches under `.infinitary/`, or nothing. */
+  /** One sentence per rule or file the change reaches under `.heygm/`, or nothing. */
   private projectFilesLine(
     repoId: string | undefined,
     changes: readonly ProjectFileChange[],

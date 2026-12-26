@@ -10,7 +10,7 @@ import { pathInEnvironment } from "./windowsSavedPath";
  * On Windows a program keeps the PATH it started with, and an installer that
  * saves a new folder to the person's or the machine's Path (WinGet, Scoop,
  * Chocolatey, the Path editor) reaches only programs started later, while
- * closing Infinitary's window leaves it running. Every case here runs as
+ * closing HeyGM's window leaves it running. Every case here runs as
  * Windows, with Windows' saved Path stood in for: the Claude locator picks
  * claude.exe as it loads, and hostPath merges what the case saves.
  */
@@ -51,7 +51,7 @@ const started = Object.fromEntries(
  * joined with this system's separator, as `hostPath` joins it.
  */
 function windowsProfile() {
-  const root = scratchDir("infinitary-saved-path-");
+  const root = scratchDir("heygm-saved-path-");
   const system = [join(root, "Windows", "System32"), join(root, "Windows")];
   process.env.HOME = join(root, "Users", "sam");
   process.env.PATH = system.join(delimiter);

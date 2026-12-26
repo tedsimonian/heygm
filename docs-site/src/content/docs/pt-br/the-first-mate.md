@@ -3,7 +3,7 @@ title: O imediato
 description: Quem é o seu imediato, o que ele faz e o que não faz, como falar com ele e como escolher o modelo com que ele responde.
 ---
 
-Seu imediato é com quem você fala no Infinitary.
+Seu imediato é com quem você fala no HeyGM.
 Ele aparece no meio da janela e comanda a sua tripulação.
 
 ## O que o seu imediato faz {#what-your-first-mate-does}
@@ -74,7 +74,7 @@ Pressione ou segure a tecla de ditado para falar.
 A dica na caixa de mensagem diz qual é: “digite, ou pressione/segure o ⌥ direito para falar”.
 No Linux e no Windows, a tecla é o Ctrl direito.
 O que você diz vira texto no seu próprio computador, e você pode editá-lo antes de enviar.
-Você pode falar o quanto precisar: a cada dois minutos, mais ou menos, as palavras até ali entram na mensagem enquanto o Infinitary continua ouvindo. Depois de 20 minutos ele para de ouvir, mantém cada palavra e avisa abaixo da caixa de mensagem; o toque que você quis dar para parar não começa nada novo.
+Você pode falar o quanto precisar: a cada dois minutos, mais ou menos, as palavras até ali entram na mensagem enquanto o HeyGM continua ouvindo. Depois de 20 minutos ele para de ouvir, mantém cada palavra e avisa abaixo da caixa de mensagem; o toque que você quis dar para parar não começa nada novo.
 Para trocar a tecla ou desativar o ditado, use **Ditado** em [Ajustes → Geral](/pt-br/settings/#general).
 
 ### Ligar para o seu imediato {#call-your-first-mate}
@@ -98,7 +98,7 @@ Em uma chamada pelo computador, peça para ver os cartões em lista ou em pilha,
 Isso funciona com todo modelo de voz ao vivo, menos o GPT-Live, que só conversa.
 
 Primeiro escolha um modelo de voz ao vivo em Ajustes → **Inteligência** → **Voz ao vivo**.
-A lista mostra todos os provedores pelos quais o Infinitary consegue manter uma ligação, tenha você feito login neles ou não:
+A lista mostra todos os provedores pelos quais o HeyGM consegue manter uma ligação, tenha você feito login neles ou não:
 
 - **Grok**: o Grok Voice, com uma assinatura do Grok. Uma chave de API do Grok não o inclui.
 - **Google**: os modelos ao vivo do Gemini, com uma chave do Gemini que você adiciona ali. Ela fica separada da chave do Gemini para Decisões.
@@ -136,7 +136,7 @@ Durante a ligação:
 Pressione **Encerrar ligação**, ou ⌥⌘C de novo, para desligar; Esc nunca encerra uma ligação.
 Se uma ligação cair ou não conseguir começar, uma linha abaixo da caixa de mensagem diz o porquê, com um botão para o que fazer em seguida.
 Toque em **Dispensar** para tirar a linha.
-Com **Mostrar cartões sobre outros apps** ligado em Ajustes → Teclado, você também pode ligar pela caixa de mensagem sob os cartões, até sobre um jogo em tela cheia. Essa chamada termina quando os cartões somem. Uma chamada da janela do Infinitary continua, e um pequeno selo no topo da tela a mostra enquanto outro app está na frente. Durante uma chamada, ⌃⇧M (Ctrl+Shift+M no Windows) silencia e reativa o microfone de qualquer app.
+Com **Mostrar cartões sobre outros apps** ligado em Ajustes → Teclado, você também pode ligar pela caixa de mensagem sob os cartões, até sobre um jogo em tela cheia. Essa chamada termina quando os cartões somem. Uma chamada da janela do HeyGM continua, e um pequeno selo no topo da tela a mostra enquanto outro app está na frente. Durante uma chamada, ⌃⇧M (Ctrl+Shift+M no Windows) silencia e reativa o microfone de qualquer app.
 Os apps de iPhone, iPad e Android ligam para o seu imediato do mesmo jeito, pelo seu computador ([iPhone e iPad](/pt-br/iphone-and-ipad/#talk-to-your-first-mate)).
 O que uma ligação envia, e para quem, está em [O que sai do seu computador](/pt-br/what-leaves-your-computer/#calls-with-your-first-mate).
 
@@ -173,7 +173,7 @@ Abrir e ler a conversa não diz nada ao seu imediato.
 
 Seu imediato responde por meio de uma das suas assinaturas.
 Para escolher o modelo, abra Ajustes → Inteligência e use **Modelo do imediato**.
-**Automático (pelas assinaturas)** deixa o Infinitary escolher entre o que as suas assinaturas oferecem.
+**Automático (pelas assinaturas)** deixa o HeyGM escolher entre o que as suas assinaturas oferecem.
 Uma mudança vale a partir da próxima vez que o seu imediato estiver ocioso.
 Passar entre dois modelos da sua assinatura do Claude, ou entre duas das suas outras assinaturas, como Codex e GitHub Copilot, mantém a conversa.
 Passar entre a sua assinatura do Claude e outra começa uma nova conversa lá: o seu imediato recebe um breve resumo dos últimos turnos, e a Atividade diz que ele começa uma nova conversa.
@@ -191,7 +191,7 @@ Seu imediato vive em um computador.
 Seu celular e seus outros computadores o alcançam ali.
 Configure-o em um computador que fique ligado o máximo possível.
 
-Quando esse computador está em repouso ou o Infinitary está fechado nele, seu imediato não consegue responder.
-Para abrir o Infinitary quando você faz login, ative **Abrir ao fazer login** em Ajustes → Geral.
+Quando esse computador está em repouso ou o HeyGM está fechado nele, seu imediato não consegue responder.
+Para abrir o HeyGM quando você faz login, ative **Abrir ao fazer login** em Ajustes → Geral.
 
 Para alcançar seu imediato de outro lugar, veja [Seus outros computadores](/pt-br/your-other-computers/) e [iPhone e iPad](/pt-br/iphone-and-ipad/).

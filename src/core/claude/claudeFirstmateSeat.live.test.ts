@@ -18,21 +18,21 @@ import { createClaudeSessionFactory } from "./session";
  * installed client, the default login (CLAUDE_CONFIG_DIR unset), the real
  * prompt and the Firstmate's 26 tools, against Anthropic.
  *
- * OPT-IN ONLY (`INFINITARY_CLAUDE_SEAT_LIVE=1`), never in CI: it spends a few
+ * OPT-IN ONLY (`HEYGM_CLAUDE_SEAT_LIVE=1`), never in CI: it spends a few
  * turns of the person's plan. It never starts a sign-in - the seat has no
  * way to - so on a machine that is not signed in it fails with a typed
  * `signed_out` instead. The hermetic twin of every behaviour here is
  * `claudeFirstmateSession.integration.test.ts`, which runs in CI.
  */
 
-const LIVE = process.env.INFINITARY_CLAUDE_SEAT_LIVE === "1";
+const LIVE = process.env.HEYGM_CLAUDE_SEAT_LIVE === "1";
 
 // A cold client start plus a few real turns on the person's plan.
 vi.setConfig({ testTimeout: 180_000 });
 
 describe.runIf(LIVE)("the Claude seat on this machine's own login", () => {
   it("answers, steers, resumes and records a real session", async () => {
-    const home = scratchDir("infinitary-claude-seat-live-");
+    const home = scratchDir("heygm-claude-seat-live-");
     const cwd = join(home, "firstmate", "home");
     const claudeDir = appPathsFor(home).firstmateClaudeDir;
     const store = new SessionRecordStore(claudeDir);

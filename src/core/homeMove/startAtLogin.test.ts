@@ -28,12 +28,12 @@ vi.setConfig({ testTimeout: 10_000 });
 /** A Mac's Start at login for a first mate on `homeData`: the agent file's own place. */
 function macLogin(homeData: string, homeDir: string): HomeAtLogin {
   const context: RunAgentContext = {
-    label: "com.example.infinitary.run",
+    label: "com.example.heygm.run",
     dataDir: homeData,
     homeDir,
     uid: 501,
     unitsDir: join(homeDir, "units"),
-    launcher: { executable: "/Applications/Infinitary.app/Contents/MacOS/Infinitary", args: [] },
+    launcher: { executable: "/Applications/HeyGM.app/Contents/MacOS/HeyGM", args: [] },
     env: {},
     launchctl: async () => ({ ok: true, output: "" }),
   };

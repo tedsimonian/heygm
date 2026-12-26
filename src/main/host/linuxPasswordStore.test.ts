@@ -29,7 +29,7 @@ import { KEYRING_READ_LIMIT_MS } from "./linuxPasswordStore";
  * GitHub-hosted runner it installs gnome-keyring itself first.
  */
 const MODULE = join(import.meta.dirname, "linuxPasswordStore.ts");
-const KEYRING_PASSWORD = "infinitary-scratch-keyring";
+const KEYRING_PASSWORD = "heygm-scratch-keyring";
 
 const PACKAGES = ["gnome-keyring", "dbus-daemon", "libglib2.0-bin"];
 const daemons = () => installed("gnome-keyring-daemon") && installed("dbus-daemon");

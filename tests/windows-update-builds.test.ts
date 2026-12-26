@@ -17,7 +17,7 @@ import {
 // app code."
 
 const ROOT = join(import.meta.dirname, "..");
-const WORKFLOW = readFileSync(join(ROOT, ".github/workflows/windows.yml"), "utf8");
+const WORKFLOW = readFileSync(join(ROOT, ".github/upstream-workflows/windows.yml"), "utf8");
 
 // Real files of this checkout, each named by its content, as git names them.
 const PATHS = [
@@ -147,7 +147,7 @@ describe("which earlier run's test installers a run takes", () => {
   function run(id: number, options: Partial<ReadRun> = {}): void {
     runs.set(id, {
       id,
-      path: ".github/workflows/windows.yml",
+      path: ".github/upstream-workflows/windows.yml",
       event: "workflow_dispatch",
       repository: { id: repository },
       ...options,
@@ -157,7 +157,7 @@ describe("which earlier run's test installers a run takes", () => {
   run(101);
   run(102);
   run(103, { event: "pull_request" });
-  run(104, { path: ".github/workflows/contributors.yml" });
+  run(104, { path: ".github/upstream-workflows/contributors.yml" });
   run(105);
 
   it("takes the newest dispatched run of this project's windows.yml", async () => {

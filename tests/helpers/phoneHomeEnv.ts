@@ -9,7 +9,7 @@ import { standInDnsSd } from "./dnsSdStandIn";
  * report as tools, so on commands their cards never reach the home.
  */
 export function setPhoneHomeEnv(port: number): void {
-  process.env.INFINITARY_CONNECTION_LOOPBACK_PORT = String(port);
-  process.env.INFINITARY_DNS_SD = standInDnsSd([]);
-  process.env.INFINITARY_APP_TOOL_COMMANDS = "none";
+  process.env.HEYGM_CONNECTION_LOOPBACK_PORT = String(port);
+  process.env.HEYGM_DNS_SD = standInDnsSd([]);
+  process.env.HEYGM_APP_TOOL_COMMANDS = "none";
 }

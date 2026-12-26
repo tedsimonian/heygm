@@ -16,14 +16,14 @@ import type { ShellGroup } from "../placed/shellGroups";
 import type { LocalYes, LocalYesVerdict } from "./localYes";
 
 /** The header a request carries the door's key in. */
-export const LOCAL_YES_KEY_HEADER = "x-infinitary-local-yes";
+export const LOCAL_YES_KEY_HEADER = "x-heygm-local-yes";
 
 // i18n-exempt: command output; the window words its own refusals from the catalog.
 export const LOCAL_YES_CREW_REFUSED =
-  "A yes on this computer is for the person here, never for the crew, and a program Infinitary started asked, so nothing changed.";
+  "A yes on this computer is for the person here, never for the crew, and a program HeyGM started asked, so nothing changed.";
 // i18n-exempt: command output.
 export const LOCAL_YES_CALLER_UNREAD =
-  "Infinitary could not tell which program asked, so nothing changed.";
+  "HeyGM could not tell which program asked, so nothing changed.";
 
 const BODY_MAX = 4096;
 
@@ -50,7 +50,7 @@ export type LocalYesDoorOptions = {
  * account alone. A first mate’s `allow` and a work computer’s window,
  * notification, `work allow`, `work end` and `work status` reach it there.
  * The home's update over Remote Login (`work update --from-home`) asks
- * through it. Like `infinitary-axi`'s
+ * through it. Like `heygm-axi`'s
  * door (docs/axi-commands.md, "Never the crew's"), it reads which program
  * holds the other end of each request from the system's process table, and
  * refuses a program this run started, directly or through programs it

@@ -1,17 +1,17 @@
 ---
 title: 项目文件
-description: 把仓库的自动化、操作手册、面板和部分设置放在代码旁边的 .infinitary 文件夹里，让参与这个仓库的每个人共用它们。
+description: 把仓库的自动化、操作手册、面板和部分设置放在代码旁边的 .heygm 文件夹里，让参与这个仓库的每个人共用它们。
 ---
 
-仓库可以把自己的部分设置、自动化、操作手册和面板放在代码旁边，放在顶层的 `.infinitary` 文件夹里。
-把这个仓库添加到 Infinitary 的每个人都会共用这些设置、自动化、操作手册和面板，对它们的更改也像其他更改一样经过审查和合并。
-Infinitary 只从仓库的默认分支读取这个文件夹，所以在其他分支上的修改，或尚未提交的修改，都不会改变任何东西。
+仓库可以把自己的部分设置、自动化、操作手册和面板放在代码旁边，放在顶层的 `.heygm` 文件夹里。
+把这个仓库添加到 HeyGM 的每个人都会共用这些设置、自动化、操作手册和面板，对它们的更改也像其他更改一样经过审查和合并。
+HeyGM 只从仓库的默认分支读取这个文件夹，所以在其他分支上的修改，或尚未提交的修改，都不会改变任何东西。
 文件可以描述一项设置、一个自动化、一本操作手册或一个面板，但永远不会替你批准任何事：新的自动化、操作手册或面板会等你把它打开。
 
 ## 文件夹 {#the-folder}
 
 ```
-.infinitary/
+.heygm/
   settings.json
   rules/
     weekly-tidy.json
@@ -31,7 +31,7 @@ Infinitary 只从仓库的默认分支读取这个文件夹，所以在其他分
 - `runbooks` 里的每个文件夹是项目的一本操作手册。
 - `panels` 里的每个文件夹是项目的一个面板。
 
-Infinitary 不读取文件夹里的其他文件，并会在项目页面上列出它在那里找到的其他文件。
+HeyGM 不读取文件夹里的其他文件，并会在项目页面上列出它在那里找到的其他文件。
 每个文件都是可选的，`runbooks` 和 `panels` 之外的每个文件最多容纳 64 KB 文本。
 
 ## 设置 {#settings}
@@ -41,7 +41,7 @@ Infinitary 不读取文件夹里的其他文件，并会在项目页面上列出
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-settings.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-settings.schema.json",
   "scope": "The website and its blog.",
   "rigor": "reviewed",
   "requireChecks": true,
@@ -69,7 +69,7 @@ Infinitary 不读取文件夹里的其他文件，并会在项目页面上列出
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-rule.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-rule.schema.json",
   "name": "Weekly tidy",
   "when": {
     "kind": "weekly",
@@ -101,7 +101,7 @@ Say which ones to drop.
 - `timeZone` 是一个名称，例如 `"America/New_York"`。
   没有时区时，每天或每周的自动化按你的大副所在的电脑的时区运行。
 
-Infinitary 会在“**设置 → 自动化**”中列出每个自动化，并注明它来自的文件和版本。
+HeyGM 会在“**设置 → 自动化**”中列出每个自动化，并注明它来自的文件和版本。
 新的自动化以草稿开始，只有你打开后才会运行，与其他自动化一样（请参阅[打开它](/zh-hans/automation/#turn-it-on)）。
 “**设置**”页会显示它的名称、时间和提示，但不能编辑它们：请改为修改它的文件。
 你仍然可以暂停和恢复它。
@@ -120,26 +120,26 @@ Infinitary 会在“**设置 → 自动化**”中列出每个自动化，并注
 
 新的操作手册到来时是关闭的，不会指导任何人。
 在“**设置 → 操作手册**”的“**来自你的项目**”下开启它，然后在卡片上选择“**添加**”；卡片会写明仓库、版本、它能访问什么，以及它会关闭哪本内置操作手册。
-Infinitary 会保存那个版本的副本，只有这个副本会指导别人：你的大副，以及这个项目中任务的船员。
+HeyGM 会保存那个版本的副本，只有这个副本会指导别人：你的大副，以及这个项目中任务的船员。
 
 ## 面板 {#panels}
 
 `panels` 里的每个文件夹，例如 `panels/deploys/`，都是这个仓库所在项目的一个面板。
 它和任何添加的面板一样，包含一个 `manifest.json` 和一个 `panel.tsx`，但没有 `name` 或 `version`，因为仓库就是它的制作者，每次提交就是一个版本。
-面板文件夹不能包含 `server.ts`：来自项目的面板不会在 Infinitary 中运行自己的代码，这样的文件夹会在项目页面上列出。
+面板文件夹不能包含 `server.ts`：来自项目的面板不会在 HeyGM 中运行自己的代码，这样的文件夹会在项目页面上列出。
 一个仓库最多带入 20 个面板，文件夹名称是用连字符连接的小写单词。
 
 新的面板到来时是关闭的，不会在任何地方显示。
 在“**设置 → 面板**”的“**来自你的项目**”下开启它，然后在卡片上选择“**添加**”；卡片会写明仓库、版本，以及面板读取什么、访问哪些服务、是否移动任务、更改哪些设置。
-Infinitary 会保存那个版本的副本，只在这个项目中显示它，并保留你同意过的内容。
+HeyGM 会保存那个版本的副本，只在这个项目中显示它，并保留你同意过的内容。
 它如何显示，请参阅[来自你的项目的面板](/zh-hans/panels/#panels-from-your-projects)。
 
 ## 更改何时生效 {#when-a-change-takes-effect}
 
-- Infinitary 合并的更改在进入默认分支后生效，无论是你点击了它的合并卡片，还是按项目设置或指引自动合并。
+- HeyGM 合并的更改在进入默认分支后生效，无论是你点击了它的合并卡片，还是按项目设置或指引自动合并。
   如果它从你的工作分支以一个压缩提交进入默认分支，则改为等待“**应用**”。
   如果项目的托管服务合并了在批准合并之后推送的内容，它也会等待“**应用**”。
-- 其他更改都会等待，例如由别人在 Infinitary 之外合并的，或直接推送到默认分支的更改。
+- 其他更改都会等待，例如由别人在 HeyGM 之外合并的，或直接推送到默认分支的更改。
   项目页面或自动化页面会显示“**之前**”、“**之后**”和“**应用**”，并保留你批准过的内容，直到你选择“**应用**”。
 - 当你添加一个文件夹里已经设置了内容的仓库时，它的设置会等待“**应用**”，它的自动化会以草稿形式到来，它的操作手册到来时是关闭的。
 - 操作手册遵循同样的规则：等待你处理的更改会在“**设置 → 操作手册**”的“**来自你的项目**”下显示每个更改的文件，附带“**之前**”、“**之后**”和“**应用**”，你添加的版本会继续指导，直到你选择“**应用**”。
@@ -157,7 +157,7 @@ Infinitary 会保存那个版本的副本，只在这个项目中显示它，并
 
 ## 文件有问题时 {#when-a-file-has-a-problem}
 
-Infinitary 无法使用的文件，例如不是有效 JSON 的文件、指定了未知设置的文件、缺少配对文件的自动化文件、提示为空的文件，或运行频率高于每 15 分钟一次的文件，会在“**设置 → 项目**”的项目页面上列出，并附上 Infinitary 读取的版本。
+HeyGM 无法使用的文件，例如不是有效 JSON 的文件、指定了未知设置的文件、缺少配对文件的自动化文件、提示为空的文件，或运行频率高于每 15 分钟一次的文件，会在“**设置 → 项目**”的项目页面上列出，并附上 HeyGM 读取的版本。
 你的大副也会用一张便笺告诉你，每个有问题的版本告诉一次。
 问题只会挡住它自己的文件：自动化保留上次应用的版本，设置保留它们的版本，文件夹里的其他内容照常生效。
 
@@ -165,9 +165,9 @@ Infinitary 无法使用的文件，例如不是有效 JSON 的文件、指定了
 
 能理解 JSON Schema 的编辑器（例如 Visual Studio Code）会在文件通过 `$schema` 指定其架构时检查文件，并提示它的字段：
 
-- `https://docs.getinfinitary.com/schemas/project-settings.schema.json` 用于 `settings.json`
-- `https://docs.getinfinitary.com/schemas/project-rule.schema.json` 用于每个自动化的 `.json` 文件
-- `https://docs.getinfinitary.com/schemas/project-runbook.schema.json` 用于每本操作手册的 `runbook.json`
+- `https://docs.heygm.invalid/schemas/project-settings.schema.json` 用于 `settings.json`
+- `https://docs.heygm.invalid/schemas/project-rule.schema.json` 用于每个自动化的 `.json` 文件
+- `https://docs.heygm.invalid/schemas/project-runbook.schema.json` 用于每本操作手册的 `runbook.json`
 
 ## 下一步 {#next}
 

@@ -27,8 +27,8 @@ it("resumes the best surviving conversation after a Claude account disconnect", 
       const home = scratchDir("claude-disconnect-");
       const cwd = join(home, "project");
       const recordDir = join(home, "crewmates", "task", "sessions");
-      const old = join(home, ".claude-infinitary-max");
-      const target = join(home, ".claude-infinitary-pro");
+      const old = join(home, ".claude-heygm-max");
+      const target = join(home, ".claude-heygm-pro");
       const sessionId = "0b7e3a52-5f1c-4c7e-9d3a-2f6b8e1c4a90";
       const line = `${JSON.stringify({
         type: "user",

@@ -67,7 +67,7 @@ async function prepare(bundle: string, addresses: ShareAddresses): Promise<void>
         readFileSync(join(import.meta.dirname, "cards", card.file), "utf8"),
       ).body;
       return {
-        format: "infinitary-shared-card",
+        format: "heygm-shared-card",
         version: 1,
         title: card.title,
         ...(card.author ? { author: card.author } : {}),

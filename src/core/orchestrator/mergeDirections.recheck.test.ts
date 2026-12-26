@@ -29,7 +29,7 @@ it("keeps a direction approval through changed facts only on a heard direction's
   const project = seedProject(h.db, {
     id: "meter",
     name: "meter",
-    path: scratchDir("infinitary-meter-"),
+    path: scratchDir("heygm-meter-"),
     origin: "https://github.com/octo/meter.git",
     delivery: "queue-pr",
   });

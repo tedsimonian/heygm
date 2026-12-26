@@ -11,9 +11,9 @@ import type { Scenario } from "./mockProvider";
 
 /** One isolated contributor, a public-looking upstream and a real local fork, with no real sign-ins. */
 export async function startContributionWorld(imported = false, scenarios: Scenario[] = []) {
-  const root = scratchDir("infinitary-fork-journey-");
-  const homeDir = scratchDir("infinitary-fork-home-");
-  const userDataDir = scratchDir("infinitary-fork-app-");
+  const root = scratchDir("heygm-fork-journey-");
+  const homeDir = scratchDir("heygm-fork-home-");
+  const userDataDir = scratchDir("heygm-fork-app-");
   const seed = seedRepo(root);
   const upstreamDir = join(root, "upstream.git");
   const forkDir = join(root, "fork.git");
@@ -49,7 +49,7 @@ export async function startContributionWorld(imported = false, scenarios: Scenar
   });
   const repo = await app.page.evaluate(
     async ({ origin }) => {
-      const { repo } = await window.infinitary.repos.setup({
+      const { repo } = await window.heygm.repos.setup({
         kind: "clone",
         origin,
         name: "sample-project",
@@ -57,7 +57,7 @@ export async function startContributionWorld(imported = false, scenarios: Scenar
       // Its tasks start here. A cloned project starts on Automatic, which waits
       // for room the runner's live processor and memory readings show and looks
       // again only at the next one-minute sweep, past the journey's card wait.
-      return window.infinitary.devices.runsOn(repo.id, null);
+      return window.heygm.devices.runsOn(repo.id, null);
     },
     { origin: imported ? forge.fork.clone_url : forge.upstream.clone_url },
   );

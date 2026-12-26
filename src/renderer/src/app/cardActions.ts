@@ -223,8 +223,8 @@ export function leaveCard(
   mounted?: CardMount,
 ): Promise<unknown> {
   return card?.corner
-    ? window.infinitary.cards.close(cardId, submissionFor(mounted))
-    : window.infinitary.cards.minimize(cardId, true);
+    ? window.heygm.cards.close(cardId, submissionFor(mounted))
+    : window.heygm.cards.minimize(cardId, true);
 }
 
 /** What waits in a card's field besides its words: its queued notes, pasted files, attached files and pictures. */
@@ -331,13 +331,13 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
   };
   /**
    * Keep on an ask card: reads its masked fields now and sends them with the
-   * button's one-time pass. Infinitary withdraws the card once everything is
+   * button's one-time pass. HeyGM withdraws the card once everything is
    * kept; otherwise the card stays and shows why, with what was typed still
    * in its fields for another Keep.
    */
   const keepSecrets = (cardId: string, pass: string): Promise<void> =>
     secretsPress(cardId, pass, async () => {
-      const answer = await window.infinitary.secrets.keep({
+      const answer = await window.heygm.secrets.keep({
         pass,
         values: readSecretValues(cardId) ?? [],
       });
@@ -347,12 +347,12 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
   /**
    * Bring into Secrets on a bring card: sends the ids of the ticked rows
    * with the button's one-time pass, never a value (docs/secrets.md,
-   * "Bringing secrets from another tool"). Infinitary withdraws the card once
+   * "Bringing secrets from another tool"). HeyGM withdraws the card once
    * the bring ends; otherwise the card stays and shows why.
    */
   const bringSecrets = (cardId: string, pass: string): Promise<void> =>
     secretsPress(cardId, pass, async () => {
-      const answer = await window.infinitary.secrets.bring({
+      const answer = await window.heygm.secrets.bring({
         pass,
         picked: readBringPicks(cardId) ?? [],
       });
@@ -529,7 +529,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
           }
           if (pick.kind === "refused") throw new Error(pick.text);
         }
-        const { effect, refusal } = await window.infinitary.cards.act(
+        const { effect, refusal } = await window.heygm.cards.act(
           cardId,
           actionId,
           source,
@@ -715,7 +715,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
         }
         const carried = held && marked ? await carriedOf(marked, held) : undefined;
         const words = answers.length > 0 || carried ? { answers, ...carried } : undefined;
-        await window.infinitary.cards.noteDone(cardId, submissionFor(mounted, input), words);
+        await window.heygm.cards.noteDone(cardId, submissionFor(mounted, input), words);
         if (held) forgetMarked(cardId, []);
         if (answers.length > 0) set((s) => ({ replyDrafts: withoutKey(s.replyDrafts, cardId) }));
       } catch (caught) {
@@ -732,7 +732,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       // Claim the slot before the round trip so a re-render mid-flight does
       // not fire a second read for the same card.
       set((s) => ({ threads: { ...s.threads, [cardId]: [] } }));
-      void askThread(get, cardId, () => window.infinitary.cards.thread(cardId)).catch(() => {
+      void askThread(get, cardId, () => window.heygm.cards.thread(cardId)).catch(() => {
         // An unreadable thread still releases the current card body.
         set((s) => ({ threadsLoaded: { ...s.threadsLoaded, [cardId]: true } }));
       });
@@ -932,9 +932,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
                 ],
               }
             : text;
-        await askThread(get, cardId, () =>
-          window.infinitary.cards.reply(cardId, payload, submission),
-        );
+        await askThread(get, cardId, () => window.heygm.cards.reply(cardId, payload, submission));
         // The reply left with its marked pictures: this window keeps none of them.
         forgetMarked(cardId, []);
         // A Firstmate-thread reply is also a first accepted captain turn.
@@ -957,8 +955,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
           sendingReplies: withoutKey(s.sendingReplies, cardId),
         }));
         // A core with no list leaves the stack as it is.
-        if (typeof window.infinitary.cards.list === "function")
-          void readCardsAgain(get).catch(() => {});
+        if (typeof window.heygm.cards.list === "function") void readCardsAgain(get).catch(() => {});
       }
     },
     closeThread: (cardId) =>
@@ -985,7 +982,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       try {
         if (changesOff(mac) && isView(mac)) throw new Error(changesOffWords(mac));
         noteCardPress([cardId]);
-        await window.infinitary.cards.minimize(cardId, true);
+        await window.heygm.cards.minimize(cardId, true);
       } catch (error) {
         set((s) => ({
           cardActionErrors: {

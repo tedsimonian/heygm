@@ -16,7 +16,7 @@ Added to `bring`'s help: "A key a website shows, which your page answers hide as
 The altered sentences, each marked:
 
 - Before: "If the task needs it, ask the captain on a card to put it where it goes."
-  After: "If the task needs it, keep it in Secrets without reading it: run `infinitary-secrets-axi bring` ..., and the captain's press moves it. A page that gives its key only through its own Copy button cannot be moved this way: ask the captain on a card."
+  After: "If the task needs it, keep it in Secrets without reading it: run `heygm-secrets-axi bring` ..., and the captain's press moves it. A page that gives its key only through its own Copy button cannot be moved this way: ask the captain on a card."
   Dropped as the first step, since the captain no longer carries the key; kept for the Copy button.
 - Before: "Read the page with `snapshot` instead, or ask the captain on a card."
   After: "Read the page with `snapshot` instead, which says how to keep that key in Secrets, or ask the captain on a card."

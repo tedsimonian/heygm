@@ -19,7 +19,7 @@ Se o computador de trabalho estiver desconectado quando o computador principal d
 
 O navegador roda no computador onde a tarefa roda e pertence só a essa tarefa.
 Ele começa vazio e sem login em nada, separado do seu próprio navegador, então nunca usa os logins, o histórico ou as senhas salvas do seu navegador.
-Quando o Google Chrome ou o Microsoft Edge está instalado nesse computador, o navegador da tarefa roda nele, separado da mesma forma; caso contrário, usa o do próprio Infinitary.
+Quando o Google Chrome ou o Microsoft Edge está instalado nesse computador, o navegador da tarefa roda nele, separado da mesma forma; caso contrário, usa o do próprio HeyGM.
 O Google recusa o login em um navegador embutido em um app, então entrar no Google no navegador de uma tarefa precisa do Google Chrome nesse computador; sem ele, a linha abaixo do campo de endereço diz isso.
 Em um computador que sua organização gerencia, o administrador pode exigir o Chrome ou o Edge: então cada navegador começa com um perfil novo sob a política de navegador da organização e, se nenhum puder ser usado, o navegador não abre, e o tripulante e a aba Navegador dizem por quê.
 A janela dele continua minimizada, e as imagens que o tripulante tira da página nunca a trazem para a sua tela.
@@ -38,7 +38,7 @@ Enquanto o tripulante conduz, o navegador recusa uma página que peça sua câme
 Um site que pede uma chave de acesso fica sabendo que não há nenhuma, então oferece outro caminho, como uma senha ou um código.
 Quando uma página precisa de um login, um código ou um pagamento, o tripulante pede a você ([veja abaixo](#when-a-page-needs-you)).
 
-O navegador para quando o tripulante o fecha, quando você aperta **Parar o navegador**, quando a tarefa dele é encerrada, depois de 30 minutos sem uso enquanto ninguém acompanha, ou quando o Infinitary é fechado.
+O navegador para quando o tripulante o fecha, quando você aperta **Parar o navegador**, quando a tarefa dele é encerrada, depois de 30 minutos sem uso enquanto ninguém acompanha, ou quando o HeyGM é fechado.
 Cada computador roda ao mesmo tempo tantos navegadores de tarefa quanto a memória dele permite: um a cada 4 GB, no máximo um por processador, e nunca mais de 16.
 Um computador de 16 GB roda quatro, e um de 8 GB roda dois.
 
@@ -90,7 +90,7 @@ Enquanto você tem o controle:
 - um site que não responde por https, ou um link que leva a http simples, oferece **Abrir por http** na linha abaixo do campo de endereço; seu clique abre esse site por http até você devolver o controle, o campo diz **Não seguro** enquanto você estiver lá, e o tripulante continua abrindo sites só por https;
 - uma página que pede sua câmera, seu microfone, sua área de transferência ou notificações pergunta a você em uma linha acima da página, com **Permitir uma vez** e **Agora não**, e Devolver o controle retira o que você permitiu;
 - um login que tenta chegar a um app desse computador, como um autenticador, pergunta a você na mesma linha, com **Permitir uma vez** e **Agora não**: se o app escuta numa porta, comece o login de novo depois de permitir, e se é o link próprio de um autenticador, como o do Okta Verify ou do Microsoft Authenticator, Permitir uma vez abre o app nesse computador, onde ele pode pedir que você confirme; um link que executa um comando, pesquisa o computador ou abre um compartilhamento de rede, e qualquer link de app num computador que executa trabalho para outro, só recebe uma linha dizendo que a página tentou abrir outro app; Devolver o controle retira a porta que você permitiu;
-- uma página que pede um arquivo abre para você o seletor de arquivos do próprio Infinitary.
+- uma página que pede um arquivo abre para você o seletor de arquivos do próprio HeyGM.
   Para uma página no computador do seu imediato, escolha o arquivo no computador que você está usando.
 
 Depois que você devolve o controle, o tripulante olha a página de novo.
@@ -199,7 +199,7 @@ O botão dele diz qual é a sua parte, como “Abrir o navegador e pagar”, ao 
 
 Um arquivo que uma página baixa, incluindo um que você baixa enquanto tem o controle, é salvo com as evidências da tarefa, e a Atividade da tarefa registra cada um.
 Se um arquivo assim contiver uma chave, como uma que você acabou de criar enquanto tinha o controle, o tripulante recebe uma cópia com a chave oculta e coloca o arquivo inteiro em um cartão para você salvar.
-Isso vale para arquivos de texto, como uma tabela de chaves ou um arquivo de configurações, e para arquivos que só contêm chaves; o Infinitary não olha dentro de um PDF, de um arquivo compactado ou de uma imagem.
+Isso vale para arquivos de texto, como uma tabela de chaves ou um arquivo de configurações, e para arquivos que só contêm chaves; o HeyGM não olha dentro de um PDF, de um arquivo compactado ou de uma imagem.
 Quando uma página pede um arquivo, o tripulante só pode entregar um arquivo da cópia de trabalho da tarefa.
 Um arquivo que ele não tem é você quem entrega: ele pergunta a você em um cartão que passa o navegador para você.
 
@@ -208,5 +208,5 @@ Um arquivo que ele não tem é você quem entrega: ele pergunta a você em um ca
 Uma tarefa que roda em outro dos seus computadores tem o navegador dela lá.
 Você a acompanha e assume o controle de qualquer janela, como faria com um navegador no computador que você está usando.
 Aquele computador guarda os próprios sites com login feito, e a lista de [sites privados](#private-sites) também vale lá.
-Uma página de lá que pede um arquivo enquanto você tem o controle espera pelo tripulante, já que o seletor de arquivos do Infinitary não alcança aquele computador.
+Uma página de lá que pede um arquivo enquanto você tem o controle espera pelo tripulante, já que o seletor de arquivos do HeyGM não alcança aquele computador.
 Veja [Seus outros computadores](/pt-br/your-other-computers/).

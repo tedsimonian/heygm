@@ -1,5 +1,5 @@
 {
-  "title": "Infinitary client contract",
+  "title": "HeyGM client contract",
   "generated": "Generated from src/shared/ipc.ts, src/shared/work.ts and src/shared/connection.ts by scripts/generate-contract.ts. Do not edit; run pnpm generate:contract.",
   "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
   "protocolVersion": "16.0.0",
@@ -21166,7 +21166,7 @@
           "link": {
             "type": "string",
             "format": "starts_with",
-            "pattern": "^infinitary:\\/\\/join\\?.*"
+            "pattern": "^heygm:\\/\\/join\\?.*"
           },
           "kind": {
             "type": "string",
@@ -220076,11 +220076,11 @@
                 },
                 "from": {
                   "type": "string",
-                  "pattern": "^refs\\/(heads|infinitary\\/kept|fm3000\\/kept)\\/[A-Za-z0-9_/-]+$"
+                  "pattern": "^refs\\/(heads|heygm\\/kept|fm3000\\/kept)\\/[A-Za-z0-9_/-]+$"
                 },
                 "to": {
                   "type": "string",
-                  "pattern": "^refs\\/(infinitary|fm3000)\\/sources\\/[A-Za-z0-9_-]+$"
+                  "pattern": "^refs\\/(heygm|fm3000)\\/sources\\/[A-Za-z0-9_-]+$"
                 },
                 "sha": {
                   "type": "string",

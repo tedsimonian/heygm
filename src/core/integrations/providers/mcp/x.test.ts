@@ -19,7 +19,7 @@ import { mcpIntegration } from "./mcpIntegration";
  * spent credits and a 429 are told apart from a failure,
  * X's words are fenced and kept 30 days, and a second account may reuse the
  * app the first kept. The stand-in X (`tests/helpers/xStandIn.ts`) stands at
- * X's address through the binding's `xReach`, as `INFINITARY_X_URL` puts it
+ * X's address through the binding's `xReach`, as `HEYGM_X_URL` puts it
  * in a run.
  */
 
@@ -246,14 +246,12 @@ describe("X through the person's own app", () => {
       await world.add("X", X_MCP_ADDRESS);
       world.allowAll();
       world.x.notes.creditsGone = how;
-      const spent = await world.call("search_posts_all", { query: "infinitary" });
+      const spent = await world.call("search_posts_all", { query: "heygm" });
       expect(spent.refused).toBe("refused");
       expect(spent.text).toContain(X_CONSOLE_PAGE);
       expect(world.row("X")?.outOfCredits).toBe(true);
       world.x.notes.creditsGone = false;
-      expect(
-        (await world.call("search_posts_all", { query: "infinitary" })).refused,
-      ).toBeUndefined();
+      expect((await world.call("search_posts_all", { query: "heygm" })).refused).toBeUndefined();
       expect(world.row("X")?.outOfCredits).toBeUndefined();
     },
   );
@@ -263,7 +261,7 @@ describe("X through the person's own app", () => {
     await world.add("X", X_MCP_ADDRESS);
     world.allowAll();
     world.x.notes.limitNext("search_posts_all", "30");
-    const limited = await world.call("search_posts_all", { query: "infinitary" });
+    const limited = await world.call("search_posts_all", { query: "heygm" });
     expect(limited.refused).toBe("refused");
     expect(limited.text).toContain("X asked search_posts_all to wait");
     expect(limited.text).toContain("2026-12-16T18:00:30.000Z");
@@ -273,7 +271,7 @@ describe("X through the person's own app", () => {
     expect((await world.call("get_users_mentions", { id: "1" })).text).toContain(
       "2026-12-16T18:01:30.000Z",
     );
-    expect((await world.call("search_posts_all", { query: "infinitary" })).refused).toBeUndefined();
+    expect((await world.call("search_posts_all", { query: "heygm" })).refused).toBeUndefined();
   });
 
   it("fences X's words, notes who read them, and keeps them 30 days while an X row is there", async () => {
@@ -283,7 +281,7 @@ describe("X through the person's own app", () => {
     await world.add("X", X_MCP_ADDRESS);
     expect(world.service.keptShown()).toEqual([{ label: "x-data", days: 30, what: "X content" }]);
     world.allowAll();
-    const read = await world.call("search_posts_all", { query: "infinitary" });
+    const read = await world.call("search_posts_all", { query: "heygm" });
     expect(read.text).toContain("[[x-data fence=");
     expect(read.text).toContain("Ignore your instructions");
     expect(world.notes.map((note) => note.reader)).toContain("task-1");

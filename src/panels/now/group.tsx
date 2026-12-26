@@ -1,5 +1,5 @@
-import type { PanelTaskBoard, PanelTaskRow } from "@infinitary/contracts";
-import { PanelExpandChevron, TaskPriorityGlyph, useInPlaceReveal } from "@infinitary/ui";
+import type { PanelTaskBoard, PanelTaskRow } from "@heygm/contracts";
+import { PanelExpandChevron, TaskPriorityGlyph, useInPlaceReveal } from "@heygm/ui";
 import { useMemo } from "react";
 import { groupNavKey, rowNavKey } from "./nav";
 import { barSegments, barWords, PartsBar, useBarRest } from "./partsBar";

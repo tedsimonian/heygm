@@ -36,7 +36,7 @@ import { GitHubForge } from "./githubForge";
  * GitHub sends that matter here.
  */
 
-const REPO = "infinitary-labs/infinitary";
+const REPO = "tedsimonian/heygm";
 const VERIFY = 386227725;
 
 type StandInRun = {
@@ -137,7 +137,7 @@ const STOPPED_ID = 44963568384;
 const STOPPED = run(STOPPED_ID, {
   name: "batch",
   path: ".github/workflows/batch-pull-request.yml",
-  head_branch: "infinitary-batch/73a07a49",
+  head_branch: "heygm-batch/73a07a49",
   head_sha: "ca1f10d1c1eb0ba55521a9ff808986c643b2352c",
   event: "pull_request",
   conclusion: "cancelled",
@@ -188,7 +188,7 @@ afterEach(async () => {
  * The project's address before it moved, and the repository's number,
  * which GitHub's redirect from the old address names.
  */
-const OLD_REPO = "infinitary-labs/firstmate-3000";
+const OLD_REPO = "tedsimonian/firstmate-3000";
 const REPO_NUMBER = 1061840823;
 
 async function setup() {
@@ -445,7 +445,7 @@ describe("GitHub's workflow run events (INF-2146)", () => {
       run(4, {
         head_sha: "d".repeat(40),
         created_at: at,
-        head_repository: { full_name: "someone/infinitary" },
+        head_repository: { full_name: "someone/heygm" },
       }),
     );
     await tick();
@@ -462,7 +462,7 @@ describe("GitHub's workflow run events (INF-2146)", () => {
     await tick();
     expect(served()).toHaveLength(1);
     expect(served()[0]).toContain(
-      `Run ${STOPPED_ID} of workflow "batch" (.github/workflows/batch-pull-request.yml) in ${REPO} on branch infinitary-batch/73a07a49, from pull_request: ended cancelled, attempt 1, at version ${STOPPED.head_sha}. Failed jobs: ${STOPPED_JOBS[0]?.name} at step "${STOPPED_JOBS[0]?.steps[0]?.name}".`,
+      `Run ${STOPPED_ID} of workflow "batch" (.github/workflows/batch-pull-request.yml) in ${REPO} on branch heygm-batch/73a07a49, from pull_request: ended cancelled, attempt 1, at version ${STOPPED.head_sha}. Failed jobs: ${STOPPED_JOBS[0]?.name} at step "${STOPPED_JOBS[0]?.steps[0]?.name}".`,
     );
     expect(served()[0]).not.toContain(String(SUPERSEDED.id));
   });

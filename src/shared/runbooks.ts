@@ -195,7 +195,7 @@ function projectRunbookViewSchema() {
     id: z.string(),
     name: z.string(),
     repository: z.strictObject({ id: z.string(), name: z.string() }),
-    /** Its folder's name under `.infinitary/runbooks/`. */
+    /** Its folder's name under `.heygm/runbooks/`. */
     folder: z.string(),
     /** The commit it serves, once added, or the one its folder was last read at. */
     commit: z.string().optional(),
@@ -280,7 +280,7 @@ export const runbookViewSchema = z.strictObject({
    */
   panels: z.array(z.strictObject({ id: z.string(), title: z.string() })).optional(),
   /**
-   * A runbook from a repository's own `.infinitary/runbooks/` folder
+   * A runbook from a repository's own `.heygm/runbooks/` folder
    * (docs/project-files.md, "Runbooks"), which carries no `source`, so a
    * side from before lists it with yours: the project it serves, the
    * repository and commit it comes from, and what waits on the captain.

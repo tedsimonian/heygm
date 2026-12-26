@@ -8,7 +8,7 @@ import type { CardLinkStore } from "./cardLinkStore";
  * half. The salt names the scheme, so another use of the same key derives other bytes.
  */
 // i18n-exempt: key derivation bytes, never shown as words
-const SALT = "infinitary share fingerprint v1";
+const SALT = "heygm share fingerprint v1";
 // i18n-exempt: key derivation bytes, never shown as words
 const INFO = "share fingerprint";
 

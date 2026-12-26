@@ -1,6 +1,6 @@
 # Rules from a repository's own files
 
-INF-8221's approved plan, its project-file-rules part: a repository may declare automation rules in a `.infinitary` folder on its default branch, and the first mate meets them as rules of the project the repository is in (`docs/project-files.md`).
+INF-8221's approved plan, its project-file-rules part: a repository may declare automation rules in a `.heygm` folder on its default branch, and the first mate meets them as rules of the project the repository is in (`docs/project-files.md`).
 
 - The `automation-edit` catalog line adds one passage, its home: a rule with `source` comes from a file in its project's repository, its name, spec, prompt and projectId change only in that file, so the first mate proposes a change to the file instead; `enable` and `standingStarts` still work, and `pending` is a change to its file that runs only after the captain's Apply.
 - A new catalog line, `automation-apply`, of the captain's own tier: it says such a change runs only after the captain's Apply in Settings.

@@ -7,7 +7,7 @@ import { type FakePage, harness } from "../../../tests/helpers/taskBrowserStandI
  * "Google's sign-in"), against the stand-in host. Outside request #1047: a
  * person who took control of a task's browser to sign in to Google met
  * Google's "This browser or app may not be secure" page, and the step stayed
- * blocked with nothing from Infinitary saying why or what to do. INF-12544
+ * blocked with nothing from HeyGM saying why or what to do. INF-12544
  * reproduced it on the built-in engine only; Google accepts the installed
  * Google Chrome. The addresses are the ones Google served in that run.
  */

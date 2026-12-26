@@ -3,11 +3,11 @@ import { join, resolve } from "node:path";
 import { hostPlatform } from "../platform";
 
 /**
- * Resolves the bundled `infinitary-tailscale` helper binary, which ships
+ * Resolves the bundled `heygm-tailscale` helper binary, which ships
  * outside `app.asar` beside bundled git (`Contents/Resources/tailscale/` in a
  * packaged app, `vendor/tailscale/` in a development checkout).
  *
- * In an unpackaged development or test run, `INFINITARY_TAILSCALE_BIN` may
+ * In an unpackaged development or test run, `HEYGM_TAILSCALE_BIN` may
  * point to a stand-in program; packaged builds ignore it.
  */
 export interface TailscaleBinaryLocation {
@@ -34,14 +34,14 @@ export function resolveTailscaleBinary(
   arch: string = process.arch,
 ): string | null {
   if (!app.packaged) {
-    const override = env.INFINITARY_TAILSCALE_BIN?.trim();
+    const override = env.HEYGM_TAILSCALE_BIN?.trim();
     if (override) {
       if (override === "none") return null;
       const resolved = resolve(override);
       return isExecutable(resolved, platform) ? resolved : null;
     }
   }
-  const binaryName = platform === "win32" ? "infinitary-tailscale.exe" : "infinitary-tailscale";
+  const binaryName = platform === "win32" ? "heygm-tailscale.exe" : "heygm-tailscale";
   const normalizedArch = arch === "arm64" ? "arm64" : "x64";
   const base = app.packaged
     ? join(app.resourcesDir, "tailscale")

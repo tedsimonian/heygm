@@ -8,7 +8,7 @@ if (!file) throw new Error("Missing disposable storage file");
 globalThis.fetch = async (input, init = {}) => {
   const url = new URL(String(input));
   const signed = url.hostname === "r2.example.test";
-  if (!signed && url.hostname !== "downloads.getinfinitary.com")
+  if (!signed && url.hostname !== "downloads.heygm.invalid")
     throw new Error("Fixture refuses real network");
   const key = decodeURIComponent(
     signed ? url.pathname.replace(/^\/installers\//, "") : url.pathname.slice(1),

@@ -1,6 +1,6 @@
 /**
  * Fills in the Ubuntu and Fedora packages' own updater
- * (packaging/linux/updater/infinitary-update): the package's version, the
+ * (packaging/linux/updater/heygm-update): the package's version, the
  * release source's download base and the one root install. Each goes in as a
  * JSON string, which Python reads as the same string, so nothing in a value
  * can end its quotes. The package build (prepare-policy.mjs) and the checks

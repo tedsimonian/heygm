@@ -17,7 +17,7 @@ export default defineConfig({
     pool: "forks",
     isolate: false,
     maxWorkers: 2,
-    vmMemoryLimit: Number(process.env.INFINITARY_SHARED_WORKER_LIMIT),
+    vmMemoryLimit: Number(process.env.HEYGM_SHARED_WORKER_LIMIT),
     sequence: { sequencer: ByName },
   },
 });

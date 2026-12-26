@@ -257,7 +257,7 @@ describe("a conversation held on a computer that runs work", () => {
     expect(toolEnd?.event).toMatchObject({ isError: true });
     // The crewmate reads why, and what to do instead, in the tool's answer.
     expect(JSON.stringify(api.requests.at(-1)?.body?.messages)).toContain(
-      "runs an older Infinitary that cannot show a project's fonts",
+      "runs an older HeyGM that cannot show a project's fonts",
     );
   });
 
@@ -302,7 +302,7 @@ describe("a conversation held on a computer that runs work", () => {
       if (!keeps) {
         expect(at.home.effects.map((effect) => effect.channel)).toEqual([]);
         expect(JSON.stringify(api.requests.at(-1)?.body?.messages)).toContain(
-          "runs an older Infinitary that cannot play a card's sound clips",
+          "runs an older HeyGM that cannot play a card's sound clips",
         );
         return;
       }
@@ -355,7 +355,7 @@ describe("a conversation held on a computer that runs work", () => {
       if (!keeps) {
         expect(at.home.effects.map((effect) => effect.channel)).toEqual([]);
         expect(JSON.stringify(api.requests.at(-1)?.body?.messages)).toContain(
-          "runs an older Infinitary that cannot keep a card's code library or binary file",
+          "runs an older HeyGM that cannot keep a card's code library or binary file",
         );
         return;
       }

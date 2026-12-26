@@ -24,7 +24,7 @@ import { devicePartNames, PHONE_PARTS } from "../scripts/phone-test-plan";
 describe("the parts near a change", () => {
   const { tests, production } = phoneSwiftFiles(fileURLToPath(new URL("..", import.meta.url)));
   const every = PHONE_PARTS.map(({ name }) => name);
-  const app = "ios/Infinitary/InfinitaryApp/";
+  const app = "ios/HeyGM/HeyGMApp/";
   const shared = `${app}PhoneStyle.swift`;
   const requested = (paths: string[], generated?: Parameters<typeof partReach>[5]) =>
     requestedParts(
@@ -50,7 +50,7 @@ describe("the parts near a change", () => {
     // PhoneTakeOver.swift belongs to the take-over part alone.
     const parts = requested([
       shared,
-      "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneTakeOver.swift",
+      "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneTakeOver.swift",
     ]).map(({ part }) => part);
     expect(parts).toContain("take-over");
     expect(parts).toHaveLength(9);
@@ -103,7 +103,7 @@ describe("the parts near a change", () => {
   // beside each of four sets of changed files, through the chooser's real steps to the dealt passes.
   it("never leaves out a part whose test the change edits, on any device its row names", () => {
     // Alone, beside a shared screen, beside a shared file that is no screen, and beside every production file at once.
-    const transport = "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PinnedTransport.swift";
+    const transport = "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PinnedTransport.swift";
     const beside = [[], [shared], [transport], [...production.keys()]];
     for (const row of PHONE_PARTS) {
       const { path, diff, source } = editTest(row);

@@ -108,11 +108,11 @@ export interface TailscaleServiceOptions {
   readonly remoteAccessDisabled?: () => boolean;
   /** App userData directory; private Tailscale state lives under `<userDataDir>/tailscale` (0700). */
   readonly userDataDir: string;
-  /** Path to the `infinitary-tailscale` binary, or null when unavailable. */
+  /** Path to the `heygm-tailscale` binary, or null when unavailable. */
   readonly binaryPath: string | null;
   /** Port the built-in Tailscale device listens on (0 for dial-only mode). */
   readonly listenPort: number;
-  /** Returns this computer's display name (used for `infinitary-<name>`). */
+  /** Returns this computer's display name (used for `heygm-<name>`). */
   readonly computerName: () => string;
   /** Owner role for single-helper coordination on `<userDataDir>/tailscale`. */
   readonly role?: TailscaleOwnerRole;
@@ -233,7 +233,7 @@ function readHeaderLine(socket: Socket, timeoutMs = HEADER_TIMEOUT_MS): Promise<
 }
 
 /**
- * Owns this computer's built-in Tailscale device (`infinitary-tailscale` on tsnet).
+ * Owns this computer's built-in Tailscale device (`heygm-tailscale` on tsnet).
  *
  * - Off by default; starts only when enabled in Settings -> Devices or via the
  *   first mate's consent card.
@@ -247,7 +247,7 @@ function readHeaderLine(socket: Socket, timeoutMs = HEADER_TIMEOUT_MS): Promise<
 export const TAILSCALE_DIAL_PROXY_FILE = "dial-proxy.json";
 
 /**
- * Dials `target` (`host:port`) through a running `infinitary-tailscale` helper's
+ * Dials `target` (`host:port`) through a running `heygm-tailscale` helper's
  * token-authenticated loopback dial proxy.
  */
 export async function dialTailscaleProxy(

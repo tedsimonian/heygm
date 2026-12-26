@@ -20,7 +20,7 @@ import type {
  * reads how many items the file holds, so a run can ask for and approve a
  * call (docs/integrations.md, "Panels"). It has no sign-in.
  * The composition root connects it only in an unpackaged run that names
- * the folder in `INFINITARY_STAND_IN_INTEGRATION`.
+ * the folder in `HEYGM_STAND_IN_INTEGRATION`.
  */
 
 const STAND_IN_ID = "stand-in";

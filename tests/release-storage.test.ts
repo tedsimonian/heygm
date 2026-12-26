@@ -42,7 +42,7 @@ describe("R2 release object interface", () => {
     for (const use of [
       (storage: ReleaseStorage) => storage.read("feeds/current.json"),
       (storage: ReleaseStorage) =>
-        storage.immutable("releases/v0.6.1/Infinitary-0.6.1-universal.zip.sha256", bytes),
+        storage.immutable("releases/v0.6.1/HeyGM-0.6.1-universal.zip.sha256", bytes),
     ]) {
       // A stand-in clock that moves only when the request pauses, so its whole patience passes at once.
       let clock = 0;
@@ -80,7 +80,7 @@ describe("R2 release object interface", () => {
       unavailableWrites: 1,
       waiting: { pause: async (ms) => void waits.push(ms), log: (line) => void logged.push(line) },
     });
-    const key = "releases/v0.6.1/Infinitary-0.6.1-universal.zip";
+    const key = "releases/v0.6.1/HeyGM-0.6.1-universal.zip";
     expect(await f.storage.immutableFile(key, picture)).toBe(sha256);
     expect(f.calls.map((call) => [call.method, call.condition])).toEqual([
       ["PUT", "*"],
@@ -102,7 +102,7 @@ describe("R2 release object interface", () => {
       keptBeforeError: true,
       waiting: { pause: async (ms) => void waits.push(ms), log: () => {} },
     });
-    const key = "releases/v0.6.1/Infinitary-0.6.1-universal.zip";
+    const key = "releases/v0.6.1/HeyGM-0.6.1-universal.zip";
     expect(await f.storage.immutableFile(key, picture)).toBe(sha256);
     expect(f.calls.map((call) => call.method)).toEqual(["PUT", "PUT", "GET"]);
     expect(f.calls[1]?.condition).toBe("*");
@@ -129,7 +129,7 @@ describe("R2 release object interface", () => {
   });
   it("accepts identical retries, refuses changed published bytes, and signs the content digest", async () => {
     const f = releaseStorageFixture();
-    const key = "releases/v0.6.1/Infinitary-0.6.1-universal.zip";
+    const key = "releases/v0.6.1/HeyGM-0.6.1-universal.zip";
     await f.storage.immutable(key, bytes);
     await f.storage.immutable(key, bytes);
     await expect(
@@ -444,10 +444,10 @@ describe("publishing a release's downloads", () => {
   const version = "0.8.15-alpha.130";
   const downloadBase = "https://downloads.example.test/";
   const [zip, ...rest] = [
-    "Infinitary-0.8.15-alpha.130-universal.zip",
-    "Infinitary-0.8.15-alpha.130-universal.dmg",
-    "Infinitary-0.8.15-alpha.130-x64-setup.exe",
-    "infinitary_0.8.15-alpha.130_amd64.deb",
+    "HeyGM-0.8.15-alpha.130-universal.zip",
+    "HeyGM-0.8.15-alpha.130-universal.dmg",
+    "HeyGM-0.8.15-alpha.130-x64-setup.exe",
+    "heygm_0.8.15-alpha.130_amd64.deb",
   ] as const;
   const names = [zip, ...rest];
   const keyOf = (name: string) => `releases/v${version}/${name}`;

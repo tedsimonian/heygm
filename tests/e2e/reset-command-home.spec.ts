@@ -16,7 +16,7 @@ import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingRow } from "./settings";
 
 /**
- * Reset Infinitary from a computer that controls a first mate started by a
+ * Reset HeyGM from a computer that controls a first mate started by a
  * command, with no window of its own (docs/reset.md, "A first mate with no
  * window"; the captain's ask that a reset "should make the app go back to the
  * initial installed state no matter what", and their answer on its review,
@@ -58,28 +58,28 @@ test("a computer that controls a first mate started by a command resets it, and 
     const userDataDir = scratchDir("reset-command-home-");
     seedMockModelCatalog(userDataDir, mockModelsJson(provider.port));
     const env = await runEnv(userDataDir, {
-      INFINITARY_DEVICE_NAME: HOME,
-      INFINITARY_RELAUNCH_NOTE: relaunchNote,
+      HEYGM_DEVICE_NAME: HOME,
+      HEYGM_RELAUNCH_NOTE: relaunchNote,
     });
     const ran = run(env);
     await ran.started();
     const beside = await launchApp({
       userDataDir,
-      env: { INFINITARY_RELAUNCH_NOTE: relaunchNote },
+      env: { HEYGM_RELAUNCH_NOTE: relaunchNote },
     });
     opened.push(beside);
-    expect(await beside.page.evaluate(() => window.infinitary.devices.thisMac())).toEqual({
+    expect(await beside.page.evaluate(() => window.heygm.devices.thisMac())).toEqual({
       role: "home",
       left: null,
       byCommand: true,
     });
 
-    const studio = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: "Studio" } });
+    const studio = await launchSecrets({ env: { HEYGM_DEVICE_NAME: "Studio" } });
     opened.push(studio);
     const link = linkOf(env);
     // Joining starts the window over, so its answer may never return to this page.
     await studio.page.evaluate((joined) => {
-      void window.infinitary.devices.join(joined);
+      void window.heygm.devices.join(joined);
     }, link);
     await expect(studio.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
@@ -99,7 +99,7 @@ test("a computer that controls a first mate started by a command resets it, and 
         (globalThis as SecretsJourneyGlobal).secretsJourney.confirmation = true;
       });
       await studio.page.getByRole("button", { name: "Settings" }).click();
-      const row = settingRow(studio.page, "reset-infinitary");
+      const row = settingRow(studio.page, "reset-heygm");
       await row.getByRole("button", { name: m.settingsGeneralResetButton(), exact: true }).click();
       await expect(row.locator("[data-reset-question]")).toContainText(
         m.settingsGeneralResetQuestionBoth({ home: HOME }),
@@ -124,7 +124,7 @@ test("a computer that controls a first mate started by a command resets it, and 
         timeout: 30_000,
       });
       expect(existsSync(marks[0] as string)).toBe(false);
-      expect(await again.page.evaluate(() => window.infinitary.devices.thisMac())).toMatchObject({
+      expect(await again.page.evaluate(() => window.heygm.devices.thisMac())).toMatchObject({
         role: "home",
       });
     });

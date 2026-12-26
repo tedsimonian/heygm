@@ -48,7 +48,7 @@ function job(index: number, kind: (typeof KINDS)[number]): KeptJob {
     label: `nightly backup ${index}`,
     check: `launchctl print gui/501/com.example.backup-${index}`,
     remove: `launchctl bootout gui/501/com.example.backup-${index}`,
-    folder: `/Users/someone/Library/Application Support/Infinitary/kept/task-${index}-s1-${where}`,
+    folder: `/Users/someone/Library/Application Support/HeyGM/kept/task-${index}-s1-${where}`,
     task: `task-${index}`,
     key: `INF-${index}`,
     at: 1_700_000_000_000 + index,
@@ -84,7 +84,7 @@ const BOUND = 3;
 
 describe("the kept jobs a first mate's move carries", () => {
   it(`lists each job under the computer it runs on, and gives the list back when the move does not finish, for every list of up to ${BOUND} jobs`, () => {
-    const root = scratchDir("infinitary-kept-jobs-move-");
+    const root = scratchDir("heygm-kept-jobs-move-");
     const oldFile = keptJobsFile(join(root, "old", "crewmates"));
     const destinationHome = join(root, "destination");
     const arrived = keptJobsFile(join(destinationHome, "crewmates"));

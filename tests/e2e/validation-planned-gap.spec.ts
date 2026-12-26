@@ -44,7 +44,7 @@ let launched: LaunchedApp;
 let github: GitHubStub;
 
 test.beforeAll(async () => {
-  const userDataDir = scratchDir("infinitary-validation-planned-gap-");
+  const userDataDir = scratchDir("heygm-validation-planned-gap-");
   const repo = seedRepo(userDataDir);
   github = await startGitHubStub();
   seedGitHubSignIn(userDataDir);
@@ -82,11 +82,11 @@ test("a gap no check reaches is asked with the plan, and an unobserved run waits
   await input.press("Enter");
 
   await expect(shownCard(page, PLANNED_GAP_TITLE)).toBeVisible({ timeout: 60_000 });
-  const taskId = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+  const taskId = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
     (item: TaskView) => item.title.includes(PLANNED_GAP_MARKER),
   )?.id;
   expect(taskId).toBeDefined();
-  const detail = () => page.evaluate((id) => window.infinitary.tasks.detail(id), String(taskId));
+  const detail = () => page.evaluate((id) => window.heygm.tasks.detail(id), String(taskId));
 
   // The first run's receipt names the unobserved screen check and what passes;
   // the device check's gap was already asked, so it holds nothing.
@@ -133,13 +133,13 @@ test("a planned gap's waiting card accepts nothing once a run sees its check fai
   await input.press("Enter");
 
   await expect(shownCard(page, PLANNED_GAP_FAIL_TITLE)).toBeVisible({ timeout: 60_000 });
-  const taskId = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+  const taskId = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
     (item: TaskView) => item.title.includes(PLANNED_GAP_FAIL_MARKER),
   )?.id;
   expect(taskId).toBeDefined();
   const rows = async () =>
     (
-      await page.evaluate((id) => window.infinitary.tasks.detail(id), String(taskId))
+      await page.evaluate((id) => window.heygm.tasks.detail(id), String(taskId))
     ).liveValidation?.rows.map((row) => [
       row.id,
       row.result,

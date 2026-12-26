@@ -5,14 +5,14 @@
       "head_branch": "inf/take-over-open-the-android-pr-from-the-fork-97ab",
       "conclusion": "action_required",
       "run_attempt": 1,
-      "head_repository": { "full_name": "contributor/infinitary-apps" }
+      "head_repository": { "full_name": "contributor/heygm-apps" }
     },
     {
       "id": 47123185073,
-      "head_branch": "infinitary-batch/7d874170",
+      "head_branch": "heygm-batch/7d874170",
       "conclusion": "success",
       "run_attempt": 1,
-      "head_repository": { "full_name": "infinitary-labs/infinitary-apps" }
+      "head_repository": { "full_name": "tedsimonian/heygm" }
     }
   ],
   "artifacts": [
@@ -297,7 +297,7 @@
         "tests/e2e/record-info-tab.spec.ts",
         "tests/e2e/record-replacement.spec.ts",
         "tests/e2e/repro-voice-press.spec.ts",
-        "tests/e2e/reset-infinitary.spec.ts",
+        "tests/e2e/reset-heygm.spec.ts",
         "tests/e2e/review-model-direction.spec.ts",
         "tests/e2e/runbook-panel.spec.ts",
         "tests/e2e/runbooks.spec.ts",
@@ -1993,7 +1993,7 @@
           "skipped": 0
         },
         {
-          "file": "tests/e2e/reset-infinitary.spec.ts",
+          "file": "tests/e2e/reset-heygm.spec.ts",
           "project": "desktop",
           "outcomes": { "expected": 1 },
           "tests": 1,

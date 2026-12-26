@@ -174,7 +174,7 @@ export const proposerCases: IntakeCase[] = [
               {
                 author: "maintainer-1",
                 createdAt: "2026-11-22T10:00:00Z",
-                body: `${CREW_LINE}\n\nThank you, @contributor-210. This aligns with STRATEGY.md ("${STRATEGY_LINE}") and is kept for review.\n\n<!-- infinitary-triage v1 disposition=accepted -->`,
+                body: `${CREW_LINE}\n\nThank you, @contributor-210. This aligns with STRATEGY.md ("${STRATEGY_LINE}") and is kept for review.\n\n<!-- heygm-triage v1 disposition=accepted -->`,
               },
             ],
             pullRequest: {

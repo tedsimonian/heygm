@@ -72,9 +72,9 @@ afterEach(() => vi.restoreAllMocks());
 
 describe("the folder move's rewrite of a task's folders", () => {
   it("rewrites a placed task's project folder and working copy, and keeps its conversation file", () => {
-    const from = scratchDir("infinitary-rewrite-from-");
-    const staged = scratchDir("infinitary-rewrite-staged-");
-    const to = join(scratchDir("infinitary-rewrite-to-"), "home");
+    const from = scratchDir("heygm-rewrite-from-");
+    const staged = scratchDir("heygm-rewrite-staged-");
+    const to = join(scratchDir("heygm-rewrite-to-"), "home");
     seedMovedHome(staged, from, from);
     rewriteDatabases(staged, [from], to);
 
@@ -95,9 +95,9 @@ describe("the folder move's rewrite of a task's folders", () => {
   });
 
   it("repairs a home that already moved, and leaves a folder the person kept", () => {
-    const from = scratchDir("infinitary-rewrite-older-");
-    const kept = scratchDir("infinitary-rewrite-kept-");
-    const home = scratchDir("infinitary-rewrite-home-");
+    const from = scratchDir("heygm-rewrite-older-");
+    const kept = scratchDir("heygm-rewrite-kept-");
+    const home = scratchDir("heygm-rewrite-home-");
     seedMovedHome(home, from, home);
     seedMovedHome(kept, from, kept);
     const at = "2026-08-01T00:00:00.000Z";
@@ -141,8 +141,8 @@ describe("the folder move's rewrite of a task's folders", () => {
   // when the system's file cache holds none of its pages. The repair reads every task's row, so the
   // main thread never makes it, and each move is repaired once.
   it("repairs a moved home once per move at a start, on the database thread", async () => {
-    const from = scratchDir("infinitary-rewrite-start-older-");
-    const home = scratchDir("infinitary-rewrite-start-home-");
+    const from = scratchDir("heygm-rewrite-start-older-");
+    const home = scratchDir("heygm-rewrite-start-home-");
     seedMovedHome(home, from, home);
     const moved = (at: string) =>
       writeMoveRecord(home, { schemaVersion: 1, state: "done", from, to: home, at });
@@ -192,8 +192,8 @@ describe("the folder move's rewrite of a task's folders", () => {
   });
 
   it("repairs a moved home at a start whose database thread fails", async () => {
-    const from = scratchDir("infinitary-rewrite-lost-older-");
-    const home = scratchDir("infinitary-rewrite-lost-home-");
+    const from = scratchDir("heygm-rewrite-lost-older-");
+    const home = scratchDir("heygm-rewrite-lost-home-");
     seedMovedHome(home, from, home);
     const at = "2026-08-01T00:00:00.000Z";
     writeMoveRecord(home, { schemaVersion: 1, state: "done", from, to: home, at });
@@ -218,10 +218,8 @@ describe("the folder move's rewrite of a task's folders", () => {
   it("rewrites paths another kind of computer wrote, by that computer's separator, into this computer's form", () => {
     const other = sep === "\\" ? posix : win32;
     const from =
-      other === win32
-        ? "C:\\Users\\Ada\\AppData\\Roaming\\Infinitary"
-        : "/home/ada/.config/Infinitary";
-    const staged = scratchDir("infinitary-rewrite-foreign-");
+      other === win32 ? "C:\\Users\\Ada\\AppData\\Roaming\\HeyGM" : "/home/ada/.config/HeyGM";
+    const staged = scratchDir("heygm-rewrite-foreign-");
     const db = openDatabase(staged);
     try {
       seedTask(new TaskService({ db }), {

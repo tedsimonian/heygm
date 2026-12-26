@@ -35,7 +35,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 /**
  * The warm worktree pool (captain's board answer 2026-09-23: "Hybrid -
- * Infinitary code, treehouse design / fetch the default branch at dispatch /
+ * HeyGM code, treehouse design / fetch the default branch at dispatch /
  * after the always-clean work"), exercised end to end through the public
  * WorkspaceService surface the supervisor uses - dispatch
  * (`createTaskWorktree`), close (`retireTaskWorktree`, #270's save first),
@@ -56,7 +56,7 @@ function service(options: WorkspaceServiceOptions = {}): {
   paths: AppPaths;
   workspace: WorkspaceService;
 } {
-  const paths = appPathsFor(tmp("infinitary-pool-"));
+  const paths = appPathsFor(tmp("heygm-pool-"));
   return { paths, workspace: new WorkspaceService(paths, options) };
 }
 
@@ -76,7 +76,7 @@ function once<T>(build: () => Promise<T>): () => Promise<T> {
 }
 
 const projectTemplate = once(async () => {
-  const dir = tmp("infinitary-pool-template-");
+  const dir = tmp("heygm-pool-template-");
   await git(dir, ["init", "--quiet", "--initial-branch=main"]);
   await git(dir, ["config", "user.name", "Pool Test"]);
   await git(dir, ["config", "user.email", "pool@test"]);
@@ -94,7 +94,7 @@ const projectTemplate = once(async () => {
 
 /** A repository with an ignore file like a real project's, one commit on main. */
 async function project(): Promise<string> {
-  const dir = tmp("infinitary-pool-repo-");
+  const dir = tmp("heygm-pool-repo-");
   cpSync(await projectTemplate(), dir, { recursive: true });
   return dir;
 }
@@ -279,7 +279,7 @@ describe("a start interrupted before a working copy write", () => {
     expect(next.cwd).toBe(target);
     expect(next.branch).toBe(branch);
     expect(await git(target, ["symbolic-ref", "--short", "HEAD"])).toBe(branch);
-    expect(await git(repo, ["config", "--get", `branch.${branch}.infinitaryTask`])).toBe(id);
+    expect(await git(repo, ["config", "--get", `branch.${branch}.heygmTask`])).toBe(id);
     expect(await git(target, ["rev-parse", "HEAD"])).toBe(await git(repo, ["rev-parse", "main"]));
     expect(await git(target, ["for-each-ref", "refs/worktree/"])).toBe("");
     if (pooled) {
@@ -350,7 +350,7 @@ describe("a slot is handed out only when it is pristine", () => {
 describe("dispatch base: fetch the default branch at dispatch (captain's board answer)", () => {
   /** The three repositories under one root, so a copy of the root is a copy of all three. */
   const originTemplate = once(async () => {
-    const root = tmp("infinitary-pool-origin-template-");
+    const root = tmp("heygm-pool-origin-template-");
     const seed = join(root, "seed");
     cpSync(await projectTemplate(), seed, { recursive: true });
     const origin = join(root, "origin.git");
@@ -368,7 +368,7 @@ describe("dispatch base: fetch the default branch at dispatch (captain's board a
   /** A bare origin with main, a registered clone of it, and a second clone that pushes. */
   async function withOrigin() {
     const template = await originTemplate();
-    const root = tmp("infinitary-pool-origin-");
+    const root = tmp("heygm-pool-origin-");
     cpSync(template, root, { recursive: true });
     const seed = join(root, "seed");
     const origin = join(root, "origin.git");
@@ -408,12 +408,7 @@ describe("dispatch base: fetch the default branch at dispatch (captain's board a
   it("still dispatches when the fetch fails, from what this machine last saw, and says so", async () => {
     const { clone } = await withOrigin();
     const lastSeen = await git(clone, ["rev-parse", "origin/main"]);
-    await git(clone, [
-      "remote",
-      "set-url",
-      "origin",
-      join(tmp("infinitary-pool-gone-"), "missing.git"),
-    ]);
+    await git(clone, ["remote", "set-url", "origin", join(tmp("heygm-pool-gone-"), "missing.git")]);
     const { workspace } = service();
     const ws = await workspace.createTaskWorktree("dede1111", clone);
     expect(ws.acquired?.base).toMatchObject({ sha: lastSeen, ref: "origin/main", fetch: "failed" });
@@ -453,7 +448,7 @@ describe("dispatch base: fetch the default branch at dispatch (captain's board a
  * incremental install), with the real pnpm and a project whose dependency
  * resolves locally, so no network is involved. The numbers are printed,
  * never asserted: CI hosts vary too much for a timing gate. Point
- * INFINITARY_POOL_MEASURE_REPO at a real checkout (this repository, say) to
+ * HEYGM_POOL_MEASURE_REPO at a real checkout (this repository, say) to
  * measure what a real project saves; the scout's numbers for firstmate-3000
  * were 4.7 s cold vs 0.7 s warm.
  */
@@ -506,10 +501,10 @@ describe("cold dispatch vs warm acquire, with the real pnpm", { timeout: 25_000 
   it.skipIf(!hasPnpm())(
     "a warm acquire leaves dependencies usable on a clean tree at the fresh default-branch head",
     async () => {
-      const measured = process.env.INFINITARY_POOL_MEASURE_REPO;
+      const measured = process.env.HEYGM_POOL_MEASURE_REPO;
       const repo = measured ?? (await localDependencyProject());
       const { workspace } = service();
-      const rounds = measured ? Number(process.env.INFINITARY_POOL_MEASURE_ROUNDS ?? 3) : 1;
+      const rounds = measured ? Number(process.env.HEYGM_POOL_MEASURE_ROUNDS ?? 3) : 1;
       const cold: number[] = [];
       const warm: number[] = [];
       // Unique per run: a measured repository outlives the test.
@@ -518,7 +513,7 @@ describe("cold dispatch vs warm acquire, with the real pnpm", { timeout: 25_000 
       const id = () => `meas-${run}-${seq++}`;
 
       for (let round = 0; round < rounds; round++) {
-        const coldService = new WorkspaceService(appPathsFor(tmp("infinitary-cold-")), {
+        const coldService = new WorkspaceService(appPathsFor(tmp("heygm-cold-")), {
           pool: false,
         });
         const fresh = await dispatch(coldService, id(), repo);
@@ -556,7 +551,7 @@ describe("cold dispatch vs warm acquire, with the real pnpm", { timeout: 25_000 
       }
       const median = (values: number[]) =>
         [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)] ?? 0;
-      const out = process.env.INFINITARY_POOL_MEASURE_OUT;
+      const out = process.env.HEYGM_POOL_MEASURE_OUT;
       if (out)
         writeFileSync(out, `${JSON.stringify({ repo: measured ?? "fixture", cold, warm })}\n`);
       console.info(

@@ -50,7 +50,7 @@ This document is what keeps that durable record honest at scale: what is bounded
 
 ## Export (JSONL)
 
-`pnpm export:tasks --out tasks.jsonl` writes the record - projects, tasks, timeline events, links, captain asks - as one JSONL file: a header line (`format: infinitary-tasks/1`, counts; an export with Firstmate 3000's `fm3000-tasks/1` still imports) and one line per row in the stores' own field vocabulary, keys in one canonical order (`src/core/tasks/taskExport.ts`).
+`pnpm export:tasks --out tasks.jsonl` writes the record - projects, tasks, timeline events, links, captain asks - as one JSONL file: a header line (`format: heygm-tasks/1`, counts; an export with Firstmate 3000's `fm3000-tasks/1` still imports) and one line per row in the stores' own field vocabulary, keys in one canonical order (`src/core/tasks/taskExport.ts`).
 Nothing derived rides along (no flags, views or feed lines) and nothing from outside the record does either: session JSONL stays where it is, knowledge (`docs/knowledge.md`) is not exported, kept working files ("Keeping working files longer") are not exported, and worktree and session paths are exported as the machine-local strings they are.
 Timeline event ids are storage-local and left out.
 
@@ -124,7 +124,7 @@ Bulk downloads, unpacked copies, throwaway environments and test-run output go i
 ## A task's temporary folder
 
 Each task the app starts a crewmate for gets `crewmates/<taskId>/temp/`, beside `evidence/`, on the computer the task runs on (`crewmateTempDir`, `placedTaskFolders`).
-The app creates that folder and writes an ownership marker beside it, `.infinitary-temp` (a folder Firstmate 3000 provisioned keeps its `.fm3000-temp`, which still counts), before the crewmate is told the path.
+The app creates that folder and writes an ownership marker beside it, `.heygm-temp` (a folder Firstmate 3000 provisioned keeps its `.fm3000-temp`, which still counts), before the crewmate is told the path.
 A folder named `temp` that already holds files, and has no marker, is not adopted: it stays on the week-long leftover policy above.
 The marker is not inside the folder, so emptying the folder does not drop the contract.
 
@@ -352,7 +352,7 @@ in the Claude client's own transcripts of them with the outputs it saved beside 
 and in every crewmate's `sessions/`.
 Anything it cannot read, other than a file that is gone, ends the pass with nothing removed, and the next run tries again.
 The database is read first, since a waiting message moves from it into a conversation and no conversation is ever pruned.
-It never goes by a conversation's age: moving Infinitary to another computer dates every file anew.
+It never goes by a conversation's age: moving HeyGM to another computer dates every file anew.
 The pass rests as long as it works, so it uses at most half of one processor core, and one a quit ends starts over in the next run.
 A finished pass keeps its start time in the settings table (`crew-reports-judged-at`),
 and later runs judge only files written after it,
@@ -387,7 +387,7 @@ On a computer that runs work, a command's long output goes to `command-output/` 
 It goes with that folder when the home purges the task, at once or when the computer is next in reach, and with the task's other leftovers a week after a close.
 It is never kept apart with working files kept longer than a week.
 A folder that stays because its unmerged work has nowhere to go at home keeps its output too (`docs/helper.md`, "Leftovers").
-Earlier versions wrote it to `infinitary-overflow` in the system's temporary folder,
+Earlier versions wrote it to `heygm-overflow` in the system's temporary folder,
 under names that say no task,
 so each start of the work there removes what they left (`removeEarlierCommandOutput`).
 
@@ -402,7 +402,7 @@ Google keeps 30, the same as the Claude client's own sweep (`GOOGLE_DATA_KEPT`, 
 Once they pass, a note, `[Google content deleted]`, takes the place of each passage (`[Gmail and Calendar content deleted]` in a passage an earlier version replaced), and the conversation stays (the captain's INF-952 answer: "Yes, replace the passage and keep the conversation").
 Delete Google content, in Settings → Integrations' Data section, does the same at once for Google's words read so far, and only Google's (`inf:retention:delete-outside` with the kind's label), and the captain can ask the first mate to delete one kind's, Google's or X's, or every kind's (`delete-outside` with its `kind`, or none for every kind); a home without the `x-integration` change offers one row that deletes every kind's.
 Removing Google from Settings → Integrations deletes at once Google's words read so far, and only Google's, since Google's user data policy keeps nothing a tool read once it is disconnected (`IntegrationsServiceOptions.deleteOutside`, by the kind's label).
-Its answer says how many conversations changed, how many are cleaned once their work pauses, and how many on each computer that runs work follow once it is back in reach or Infinitary there is updated (`elsewhere`).
+Its answer says how many conversations changed, how many are cleaned once their work pauses, and how many on each computer that runs work follow once it is back in reach or HeyGM there is updated (`elsewhere`).
 
 X's words (`x-data`) follow the same clock under X's own label: 30 days (`X_DATA_KEPT_DAYS`, the captain's answer on the X plan), a note naming X content in their place, the Data section's own Delete X content row, shown while an X row is there, which deletes only X's words, and, when an X row is removed, a delete of X's words read so far, and only X's, which leaves Google's to their days ([Integrations](integrations.md#x)).
 
@@ -415,7 +415,7 @@ it keeps its name in the ledger,
 each later sweep tries that file alone without reading the conversation again,
 and a delete counts the conversation among those that follow.
 A computer that does not list `outside-files-stay` fails the whole order at such a file,
-so the words there wait with it until Infinitary there is updated.
+so the words there wait with it until HeyGM there is updated.
 Files saved on a computer no longer on the list leave the ledger,
 since nothing here can reach them.
 While the list, or what each computer on it may do, cannot be read (`DevicePairing.knowsComputers`),
@@ -428,7 +428,7 @@ Words a crewmate read inside such a file are not fenced, so no pass finds them; 
 `IntegrationsService` reads the kinds, retention periods and names of older calls through `src/core/integrations/outsideDataInventory.ts`.
 A passage is one fenced span with the reminder lines before and after it that name its fence; a span a shell cut short goes from its opening mark to the end of that text, or from its start to its closing mark (`src/core/storage/outsideDataScrub.ts`).
 Each span is dated by the moment in its own opening mark, so an older answer goes and a newer one beside it stays.
-An answer saved before the fence existed carries no marks: a delete finds it by the call that fetched it, the first mate's `use_integration` or a crewmate's `infinitary-integrations-axi call` naming that integration, and replaces the whole answer.
+An answer saved before the fence existed carries no marks: a delete finds it by the call that fetched it, the first mate's `use_integration` or a crewmate's `heygm-integrations-axi call` naming that integration, and replaces the whole answer.
 An answer an earlier pass cleaned is left as it is,
 so a later delete neither lets go of its conversation nor counts it:
 one that is empty, that is a note and nothing else, or that holds a note on a line of its own for each time its command called the integration (`JsonLineScrub.cleaned`).
@@ -577,7 +577,7 @@ at most once an hour (`inf:computer:set-aside-words`;
 and all of them at once on a delete,
 whose answer counts a conversation once however many copies of it changed.
 A computer out of reach at a delete is asked at the first sweep after it is back.
-A computer that does not list `set-aside-words` keeps those words until Infinitary there is updated,
+A computer that does not list `set-aside-words` keeps those words until HeyGM there is updated,
 and one that only controls this Mac,
 or whose first mate ran by a command that ended for good,
 runs nothing that could remove them.
@@ -615,7 +615,7 @@ and `src/core/homeMove/setAsidePanels.bounded.test.ts` holds it over what panels
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
 - Scale, polish and retention (task-system P5, the final phase; `docs/task-retention.md`, architecture §19): the board push switches to `inf:tasks:delta` after the first push, at any board size - the delta is a DIFF of the snapshot just rebuilt against the one last pushed (`diffTaskBoards`), so `applyTaskBoardDelta(prev, delta)` equals the fresh read by construction and a derived-flag change travels like a written one; the read executor folds it (`deltaFromPush`) and re-reads on a gap; the first push, and the first after rows vanish, is a snapshot.
-  `PROTOCOL_VERSION` 1.3.0; `tasks.onBoardDelta` is a sub-key, no new top-level `window.infinitary` key, no new tool.
+  `PROTOCOL_VERSION` 1.3.0; `tasks.onBoardDelta` is a sub-key, no new top-level `window.heygm` key, no new tool.
   Ordinary timeline events fold past `TIMELINE_CAP` (500) toward `TIMELINE_KEEP` (400) into one `compacted` head that absorbs an earlier fold's counts (counts only, never content; inside the write that crossed the target); R2 provenance events are exempt, so evidence-heavy timelines may exceed the target.
   `task_changed` carries `kind`, `closedReason` and `from` (the status the emitter last saw): the character celebrates a landed/merged transition and is confused by a failed one, keyed on `from !== status` so a later write on a closed row never re-fires (`store.ts`; `task_landed` still flows for the feed and Observe).
   The JSONL export (`pnpm export:tasks`, `src/core/tasks/taskExport.ts`) is the five record tables verbatim, keys in schema order, event ids omitted; `TaskService.archive.importRecords` reloads it through the one writer and refuses before writing on any collision - round-trip tested.

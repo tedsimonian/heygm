@@ -72,7 +72,7 @@ const thisMac = { thisMac: true, host: "127.0.0.1" };
 describe("joining a home as a computer that runs work", () => {
   it("refuses text that is not a link, and a link for the app on another Mac, asking nothing", async () => {
     const at = await home();
-    const dataDir = scratchDir("infinitary-helper-");
+    const dataDir = scratchDir("heygm-helper-");
     for (const [text, words] of [
       ["firstmate3000://join?as=work", helperWords.notALink],
       ["hello", helperWords.notALink],
@@ -89,7 +89,7 @@ describe("joining a home as a computer that runs work", () => {
   it("asks nothing when the Mac a link names is out of reach, or is not that Mac", async () => {
     const at = await home();
     const link = parsePairingLink(await at.link());
-    const dataDir = scratchDir("infinitary-helper-");
+    const dataDir = scratchDir("heygm-helper-");
     const nobody = buildPairingLink({ ...link, at: `127.0.0.1:${await claimedPort()}` });
     const impostor = buildPairingLink({ ...link, key: createKeyIdentity("x").pin });
     for (const [text, words] of [
@@ -107,7 +107,7 @@ describe("joining a home as a computer that runs work", () => {
   it("joins only on a typed yes, as its user, keeping the grant private to it", async () => {
     const at = await home();
     const link = await at.link();
-    const dataDir = join(scratchDir("infinitary-helper-"), "helper");
+    const dataDir = join(scratchDir("heygm-helper-"), "helper");
 
     const no = person("no");
     expect(await join_(link, dataDir, no.io)).toMatchObject({ ok: false, reason: "declined" });
@@ -139,7 +139,7 @@ describe("joining a home as a computer that runs work", () => {
 
   it("joins with a link for a Mac as a Mac, which its window may control the home from, and as another user from the home's own Mac", async () => {
     const elsewhere = await home({ joinsFromAnotherMac: true });
-    const dataDir = join(scratchDir("infinitary-helper-"), "helper");
+    const dataDir = join(scratchDir("heygm-helper-"), "helper");
     expect(await join_(await elsewhere.link("mac"), dataDir, person().io)).toMatchObject({
       ok: true,
       grant: { kind: "mac" },
@@ -151,7 +151,7 @@ describe("joining a home as a computer that runs work", () => {
 
     // The same link on the home's own Mac is another user there, which only runs work.
     const here = await home();
-    const userDir = join(scratchDir("infinitary-helper-"), "helper");
+    const userDir = join(scratchDir("heygm-helper-"), "helper");
     expect(await join_(await here.link("mac"), userDir, person().io)).toMatchObject({
       ok: true,
       grant: { kind: "work" },
@@ -167,7 +167,7 @@ describe("joining a home as a computer that runs work", () => {
     const versions: string[] = [];
     at.connection().onWorkDevice((contact) => contacts.push(contact));
     at.connection().onWorkVersion((deviceId) => versions.push(deviceId));
-    const dataDir = join(scratchDir("infinitary-helper-"), "helper");
+    const dataDir = join(scratchDir("heygm-helper-"), "helper");
     expect(await join_(await at.link(), dataDir, person().io)).toMatchObject({
       ok: true,
       name: "MacBook Pro",
@@ -181,7 +181,7 @@ describe("joining a home as a computer that runs work", () => {
   it("refuses to run as the user Firstmate itself runs as, and keeps the link for another", async () => {
     const at = await home({ ownUid: BUILDER.uid });
     const link = await at.link();
-    const dataDir = scratchDir("infinitary-helper-");
+    const dataDir = scratchDir("heygm-helper-");
     const { io, said } = person();
     expect(await join_(link, dataDir, io)).toMatchObject({ ok: false, reason: "same-user" });
     expect(said).toEqual(helperWords.sameUser);
@@ -193,23 +193,23 @@ describe("joining a home as a computer that runs work", () => {
     let now = 1_000_000;
     const at = await home({ now: () => now });
     const link = await at.link();
-    const first = scratchDir("infinitary-helper-");
+    const first = scratchDir("heygm-helper-");
     expect(await join_(link, first, person().io)).toMatchObject({ ok: true });
 
     const other = await home();
     const again = person();
     expect(await join_(await other.link(), first, again.io)).toMatchObject({ reason: "joined" });
-    expect(again.said).toEqual(helperWords.alreadyJoined("Infinitary on this computer"));
+    expect(again.said).toEqual(helperWords.alreadyJoined("HeyGM on this computer"));
     expect(again.asked).toEqual([]);
     expect(other.pairing.list()).toEqual([]);
     // Said so even while its run works from the folder.
     writeFileSync(join(first, "running.lock"), `${process.ppid}\n`);
     const running = person();
     expect(await join_(await other.link(), first, running.io)).toMatchObject({ reason: "joined" });
-    expect(running.said).toEqual(helperWords.alreadyJoined("Infinitary on this computer"));
+    expect(running.said).toEqual(helperWords.alreadyJoined("HeyGM on this computer"));
 
     const used = person();
-    expect(await join_(link, scratchDir("infinitary-helper-"), used.io)).toMatchObject({
+    expect(await join_(link, scratchDir("heygm-helper-"), used.io)).toMatchObject({
       reason: "used",
     });
     expect(used.said).toEqual(helperWords.used(thisMac));
@@ -217,7 +217,7 @@ describe("joining a home as a computer that runs work", () => {
     const late = await at.link();
     now += 10 * 60 * 1000;
     const expired = person();
-    expect(await join_(late, scratchDir("infinitary-helper-"), expired.io)).toMatchObject({
+    expect(await join_(late, scratchDir("heygm-helper-"), expired.io)).toMatchObject({
       reason: "expired",
     });
     expect(expired.said).toEqual(helperWords.expired(thisMac));
@@ -225,16 +225,16 @@ describe("joining a home as a computer that runs work", () => {
 
   // Review INF-1241 R3: after the command installed the Ubuntu package, a stop leaves it
   // installed, whichever way the join stops; INF-1194's live run stopped it as unreachable.
-  it("says Infinitary stays installed where a join the command installed it for stops", async () => {
+  it("says HeyGM stays installed where a join the command installed it for stops", async () => {
     const at = await home();
     const link = await at.link();
-    expect(await join_(link, scratchDir("infinitary-helper-"), person().io)).toMatchObject({
+    expect(await join_(link, scratchDir("heygm-helper-"), person().io)).toMatchObject({
       ok: true,
     });
     const installed = (text: string, io: HelperIO) =>
       joinHome({
         text,
-        dataDir: scratchDir("infinitary-helper-"),
+        dataDir: scratchDir("heygm-helper-"),
         io,
         device: { name: "MacBook Pro", user: BUILDER },
         timeoutMs: 2_000,
@@ -256,7 +256,7 @@ describe("joining a home as a computer that runs work", () => {
   for (const startup of ["unavailable", "unknown"] as const) {
     it(`keeps the command join and tells the home startup is ${startup}, without claiming work is reachable`, async () => {
       const at = await home();
-      const dataDir = scratchDir("infinitary-helper-startup-");
+      const dataDir = scratchDir("heygm-helper-startup-");
       const { io, said } = person();
       const outcome = await joinHome({
         text: await at.link(),
@@ -271,7 +271,7 @@ describe("joining a home as a computer that runs work", () => {
         at.pairing.list()[0]?.id,
       );
       expect(at.pairing.list()[0]).toMatchObject({ automaticStartup: startup });
-      expect(said.join(" ")).not.toContain("runs work for Infinitary on this computer now");
+      expect(said.join(" ")).not.toContain("runs work for HeyGM on this computer now");
       expect(said.join(" ")).not.toContain("the next time");
       expect(said.join(" ")).toContain("The join remains.");
     });
@@ -285,7 +285,7 @@ describe("joining a home as a computer that runs work", () => {
       const outcome = await joinHome({
         text: await at.link(),
         platform: "linux",
-        dataDir: scratchDir("infinitary-linux-join-outcome-"),
+        dataDir: scratchDir("heygm-linux-join-outcome-"),
         io: person().io,
         device: { name: "ubuntu-box", user: BUILDER },
         timeoutMs: 2_000,
@@ -301,7 +301,7 @@ describe("joining a home as a computer that runs work", () => {
   it("sets itself up in the background once joined, out of the folder's lock, and tells the home what it found", async () => {
     const found: unknown[] = [];
     const at = await home({ onJoined: (_device, tools) => found.push(tools) });
-    const dataDir = scratchDir("infinitary-helper-");
+    const dataDir = scratchDir("heygm-helper-");
     const asked: { locked: boolean; launcher: unknown; app: unknown }[] = [];
     const { io, said } = person();
     const outcome = await joinHome({
@@ -325,12 +325,12 @@ describe("joining a home as a computer that runs work", () => {
 
   it("joins with the copy a command fetched without asking again, and keeps that copy", async () => {
     const at = await home();
-    const fetched = join(scratchDir("infinitary-helper-fetched-"), "Firstmate 3000.app");
+    const fetched = join(scratchDir("heygm-helper-fetched-"), "Firstmate 3000.app");
     mkdirSync(join(fetched, "Contents", "MacOS"), { recursive: true });
     writeFileSync(join(fetched, "Contents", "MacOS", "Firstmate 3000"), "#!/bin/sh\n", {
       mode: 0o755,
     });
-    const dataDir = scratchDir("infinitary-helper-");
+    const dataDir = scratchDir("heygm-helper-");
     const launchers: unknown[] = [];
     const join2 = (text: string, folder: string) => {
       const { io, said, asked } = person();
@@ -363,7 +363,7 @@ describe("joining a home as a computer that runs work", () => {
       },
     ]);
 
-    const other = scratchDir("infinitary-helper-");
+    const other = scratchDir("heygm-helper-");
     const used = await join2(link, other);
     expect(used.outcome).toMatchObject({ ok: false, reason: "used" });
     expect(existsSync(join(other, "app", "Firstmate 3000.app"))).toBe(false);
@@ -371,7 +371,7 @@ describe("joining a home as a computer that runs work", () => {
 
   it("refuses while another process works from the same folder", async () => {
     const at = await home();
-    const dataDir = scratchDir("infinitary-helper-");
+    const dataDir = scratchDir("heygm-helper-");
     // The process that started this one is running.
     writeFileSync(join(dataDir, "running.lock"), `${process.ppid}\n`);
     const { io, said, asked } = person();
@@ -384,7 +384,7 @@ describe("joining a home as a computer that runs work", () => {
 describe("finding the home again after its address changes", () => {
   /** A user that joined `at`, with something of its own kept here: a sign-in's folder. */
   async function joinedAt(at: Awaited<ReturnType<typeof home>>) {
-    const dataDir = scratchDir("infinitary-helper-");
+    const dataDir = scratchDir("heygm-helper-");
     const outcome = await join_(await at.link(), dataDir, person().io);
     if (!outcome.ok) throw new Error(outcome.reason);
     mkdirSync(join(dataDir, "accounts"), { recursive: true });
@@ -405,7 +405,7 @@ describe("finding the home again after its address changes", () => {
     async (kind) => {
       const at = await home();
       const before = kind === "rejoin" ? await joinedAt(at) : null;
-      const dataDir = before?.dataDir ?? scratchDir("infinitary-helper-");
+      const dataDir = before?.dataDir ?? scratchDir("heygm-helper-");
       if (before) await at.move();
       const policy = new AbortController();
       const find = dial.findHomeAgain;
@@ -506,7 +506,7 @@ describe("finding the home again after its address changes", () => {
       onJoined: (_device, _found, again) => joinedNames.push({ again }),
     });
     // Its window pasted a Mac's link at first launch; its work never kept the grant.
-    const userData = scratchDir("infinitary-helper-mac-");
+    const userData = scratchDir("heygm-helper-mac-");
     const windowGrant = await claimLink(await at.link("mac"), {
       kind: "mac",
       name: "MacBook Air",
@@ -546,12 +546,12 @@ describe("finding the home again after its address changes", () => {
   it("keeps the copy of Firstmate a new command got in place of the one kept here", async () => {
     const at = await home();
     const bundle = (text: string) => {
-      const app = join(scratchDir("infinitary-helper-fetched-"), "Firstmate 3000.app");
+      const app = join(scratchDir("heygm-helper-fetched-"), "Firstmate 3000.app");
       mkdirSync(join(app, "Contents", "MacOS"), { recursive: true });
       writeFileSync(join(app, "Contents", "MacOS", "Firstmate 3000"), text, { mode: 0o755 });
       return app;
     };
-    const dataDir = scratchDir("infinitary-helper-");
+    const dataDir = scratchDir("heygm-helper-");
     const started: unknown[] = [];
     const joinWith = async (app: string) =>
       joinHome({
@@ -670,7 +670,7 @@ describe("finding the home again after its address changes", () => {
     runs.push(started.run);
     await expect.poll(() => loadedWhileSignedIn).toEqual([false]);
     expect(ran).toContain(helperWords.claudeLogin("signed-out")[0]);
-    expect(claude.seen.logouts).toEqual([".claude-infinitary-claude"]);
+    expect(claude.seen.logouts).toEqual([".claude-heygm-claude"]);
     expect(existsSync(join(dataDir, LEFT_CLAUDE_ACCOUNTS))).toBe(false);
   });
 
@@ -765,7 +765,7 @@ describe("leaving a home that is gone for a new one", () => {
   /** A user that joined a home which then quit for good, with a sign-in of its own kept here. */
   async function joinedToGone() {
     const gone = await home();
-    const dataDir = scratchDir("infinitary-helper-");
+    const dataDir = scratchDir("heygm-helper-");
     const outcome = await join_(await gone.link(), dataDir, person().io);
     if (!outcome.ok) throw new Error(outcome.reason);
     mkdirSync(join(dataDir, "accounts"), { recursive: true });
@@ -775,7 +775,7 @@ describe("leaving a home that is gone for a new one", () => {
   }
 
   /** Both homes listen on this Mac, so the one it leaves is named as an earlier Firstmate here. */
-  const from = "an earlier Infinitary on this computer";
+  const from = "an earlier HeyGM on this computer";
 
   it("asks first, and on its yes leaves the old home as a removal would, keeping unmerged work, then joins the new one", async () => {
     const { gone, dataDir } = await joinedToGone();
@@ -833,7 +833,7 @@ describe("leaving a home that is gone for a new one", () => {
   it("asks only about leaving when a command fetched this copy after its own question", async () => {
     const { dataDir } = await joinedToGone();
     const at = await home();
-    const app = join(scratchDir("infinitary-helper-fetched-"), "Firstmate 3000.app");
+    const app = join(scratchDir("heygm-helper-fetched-"), "Firstmate 3000.app");
     mkdirSync(join(app, "Contents", "MacOS"), { recursive: true });
     writeFileSync(join(app, "Contents", "MacOS", "Firstmate 3000"), "#!/bin/sh\n", {
       mode: 0o755,
@@ -922,7 +922,7 @@ describe("leaving a home that is gone for a new one", () => {
 describe("running work for a home", () => {
   async function joined(options: Parameters<typeof home>[0] = {}) {
     const at = await home(options);
-    const dataDir = scratchDir("infinitary-helper-");
+    const dataDir = scratchDir("heygm-helper-");
     const outcome = await join_(await at.link(), dataDir, person().io);
     if (!outcome.ok) throw new Error(outcome.reason);
     return { ...at, dataDir, deviceId: outcome.grant.deviceId };
@@ -961,7 +961,7 @@ describe("running work for a home", () => {
 
   it("closes the work socket under managed policy and finishes an admitted local update", async () => {
     const at = await joined();
-    const dir = scratchDir("infinitary-worker-policy-");
+    const dir = scratchDir("heygm-worker-policy-");
     const owner = await createManagedPolicy({ standIns: { policyDir: dir } });
     const entered = deferred<void>();
     const proceed = deferred<void>();
@@ -1006,7 +1006,7 @@ describe("running work for a home", () => {
   // its kind - here another account's on the home's computer, joined over loopback.
   it("ends the work run when the organization's list drops this work's kind", async () => {
     const at = await joined();
-    const dir = scratchDir("infinitary-worker-policy-");
+    const dir = scratchDir("heygm-worker-policy-");
     const file = join(dir, "managed-policy.json");
     writeFileSync(file, '{"allowRemoteAccess":["this-computer-users"]}');
     const owner = await createManagedPolicy({ standIns: { policyDir: dir } });
@@ -1025,10 +1025,10 @@ describe("running work for a home", () => {
 
   // INF-10846's approved plan: where this computer's own policy asks for a
   // yes, its home's orders to open or speak to a conversation, reach a file
-  // or update Infinitary wait for the person here, who alone answers.
+  // or update HeyGM wait for the person here, who alone answers.
   it("refuses each order that drives this computer until the person here allows it", async () => {
     const at = await joined();
-    const dir = scratchDir("infinitary-worker-local-yes-");
+    const dir = scratchDir("heygm-worker-local-yes-");
     writeFileSync(join(dir, "managed-policy.json"), '{"requireLocalApproval":true}');
     const owner = await createManagedPolicy({ standIns: { policyDir: dir } });
     try {
@@ -1086,16 +1086,16 @@ describe("running work for a home", () => {
   });
 
   it("says nothing was joined when nothing was", () => {
-    const { started, said } = start(scratchDir("infinitary-helper-"));
+    const { started, said } = start(scratchDir("heygm-helper-"));
     expect(started).toEqual({ ok: false, reason: "not-joined" });
     expect(said).toEqual(helperWords.notJoined);
   });
 
   // The Mac Studio report (INF-5468): an older copy started on a folder a
   // newer one wrote read its grant as none and was started again forever.
-  it("names work a newer Infinitary saved, never as not joined, and leaves it as it is", () => {
-    const dataDir = scratchDir("infinitary-helper-");
-    const own = createKeyIdentity("Infinitary device");
+  it("names work a newer HeyGM saved, never as not joined, and leaves it as it is", () => {
+    const dataDir = scratchDir("heygm-helper-");
+    const own = createKeyIdentity("HeyGM device");
     new JoinedHome(dataDir).join(
       {
         at: "192.168.1.20:47623",
@@ -1166,12 +1166,12 @@ describe("running work for a home", () => {
     expect(await started.run.ended).toBe("removed");
     expect(said.slice(-2)).toEqual(helperWords.removed(thisMac, "MacBook Pro"));
     expect(new JoinedHome(at.dataDir).read()).toBeNull();
-    expect(helperStatus(at.dataDir)).toEqual(helperWords.left("Infinitary on this computer"));
+    expect(helperStatus(at.dataDir)).toEqual(helperWords.left("HeyGM on this computer"));
     expect(existsSync(join(at.dataDir, "running.lock"))).toBe(false);
   });
 
   it("says what it joined, where and since when, without dialing", async () => {
-    expect(helperStatus(scratchDir("infinitary-helper-"))).toEqual(helperWords.notJoined);
+    expect(helperStatus(scratchDir("heygm-helper-"))).toEqual(helperWords.notJoined);
     const at = await joined();
     expect(helperStatus(at.dataDir, { formatTime: () => "3 Oct 2026 14:06" })).toEqual(
       helperWords.status(thisMac, "MacBook Pro", at.at, "3 Oct 2026 14:06", false),
@@ -1202,7 +1202,7 @@ describe("a home on this Mac while this Mac's network address changes", () => {
     const link = await at.command();
     // That user dials from this Mac itself, so the command names loopback, not 192.168.65.2.
     expect(parsePairingLink(link).at).toBe(at.at);
-    const dataDir = scratchDir("infinitary-helper-");
+    const dataDir = scratchDir("heygm-helper-");
     const outcome = await join_(link, dataDir, person().io);
     if (!outcome.ok) throw new Error(outcome.reason);
     const { said } = start(dataDir, () => address);
@@ -1221,7 +1221,7 @@ describe("a home on this Mac while this Mac's network address changes", () => {
   it("dials loopback from its next run when its grant names this Mac's own network address", async () => {
     let address = network("192.168.65.2");
     const at = await home({ network: () => address });
-    const dataDir = scratchDir("infinitary-helper-");
+    const dataDir = scratchDir("heygm-helper-");
     const outcome = await join_(await at.link(), dataDir, person().io);
     if (!outcome.ok) throw new Error(outcome.reason);
     // As an earlier version kept it, from a link that named this Mac's network address.
@@ -1267,7 +1267,7 @@ describe("a home on this Mac while this Mac's network address changes", () => {
       );
     onTestFinished(() => throughForward.mockRestore());
 
-    const dataDir = scratchDir("infinitary-helper-");
+    const dataDir = scratchDir("heygm-helper-");
     const outcome = await join_(await at.link(), dataDir, person().io);
     if (!outcome.ok) throw new Error(outcome.reason);
     expect(outcome.grant.onHomeMac).toBe(false);
@@ -1335,7 +1335,7 @@ describe("whose work stays below the UI", () => {
       [{ joinsFromAnotherMac: true }, false],
     ] as const) {
       const at = await home(options);
-      const dataDir = join(scratchDir("infinitary-helper-"), "helper");
+      const dataDir = join(scratchDir("heygm-helper-"), "helper");
       expect(await join_(await at.link(), dataDir, person().io)).toMatchObject({ ok: true });
       const joined = new JoinedHome(dataDir).read();
       if (!joined) throw new Error("not joined");
@@ -1359,7 +1359,7 @@ describe("a computer that runs work, asked for its sign-ins after its stop", () 
   // once the run had stopped, with nothing left to close them.
   it("loads no sign-ins once stopped, so nothing they write comes back after the stop", async () => {
     const at = await home();
-    const dataDir = scratchDir("infinitary-helper-");
+    const dataDir = scratchDir("heygm-helper-");
     const joined = await join_(await at.link(), dataDir, person().io);
     if (!joined.ok) throw new Error(joined.reason);
     // A conversation an earlier run left here, so the conversations load at start.
@@ -1402,7 +1402,7 @@ describe("a work service beside the first mate that joins its work", () => {
   it("stops each conversation as a hand-over does before letting go once a join is noted beside it, and only then", async () => {
     const at = await home();
     for (const joining of [true, false]) {
-      const homeData = scratchDir("infinitary-joined-home-");
+      const homeData = scratchDir("heygm-joined-home-");
       const dataDir = join(homeData, "work");
       mkdirSync(dataDir);
       const joined = await join_(await at.link(), dataDir, person().io);
@@ -1448,14 +1448,14 @@ describe("a work service whose work a move handed to the first mate beside it", 
   // #2066: the old home slept through the arrival, and asks for it again when it wakes.
   it("keeps answering the move's arrive, starting the first mate again, until the old home says it moved, and only then ends with its grant and background start set aside", async () => {
     const at = await home();
-    const homeData = scratchDir("infinitary-handed-over-home-");
+    const homeData = scratchDir("heygm-handed-over-home-");
     const dataDir = join(homeData, "work");
     mkdirSync(dataDir);
     const joined = await join_(await at.link(), dataDir, person().io);
     if (!joined.ok) throw new Error(joined.reason);
-    const unit = join(scratchDir("infinitary-handed-over-unit-"), "infinitary-run.service");
+    const unit = join(scratchDir("heygm-handed-over-unit-"), "heygm-run.service");
     writeFileSync(unit, "[Service]\n");
-    writeInstalled(dataDir, { service: { label: "infinitary-run", file: unit }, app: null });
+    writeInstalled(dataDir, { service: { label: "heygm-run", file: unit }, app: null });
     // The move arrived as the old home slept: the first mate started, and the old home never heard.
     const move = randomUUID();
     const folder = join(dataDir, HOME_ARRIVING_DIR, move);

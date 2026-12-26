@@ -31,7 +31,7 @@ const MINI: DeviceView = {
   carriesOn: 2,
   runs: ["website"],
 };
-const LINK = `infinitary://join?as=view&at=192.168.1.20%3A47623&key=${"K".repeat(43)}&code=${"C".repeat(43)}`;
+const LINK = `heygm://join?as=view&at=192.168.1.20%3A47623&key=${"K".repeat(43)}&code=${"C".repeat(43)}`;
 const ADDRESSES: DeviceAddresses = {
   addresses: [{ address: "192.168.1.20", network: "local" }],
   chosen: null,
@@ -118,43 +118,43 @@ const STATES: [string, TabState][] = [
   ],
   ["Moving its tasks to this computer", onMini({ carrying: RUNS_ON_THIS_MAC })],
   [
-    "Has Infinitary 0.8.3, older than this computer",
+    "Has HeyGM 0.8.3, older than this computer",
     onMini({
       otherVersion: { app: "0.8.3", than: "older", takesWork: true, updateBy: "connection" },
     }),
   ],
   [
-    "Has Infinitary 0.8.9, newer than this computer",
+    "Has HeyGM 0.8.9, newer than this computer",
     onMini({
       otherVersion: { app: "0.8.9", than: "newer", takesWork: false, updateBy: "connection" },
     }),
   ],
   [
-    "Has Infinitary 0.8.9, another version than this computer",
+    "Has HeyGM 0.8.9, another version than this computer",
     onMini({ otherVersion: { app: "0.8.9", takesWork: true, updateBy: "connection" } }),
   ],
   [
-    "Has an older Infinitary than this computer",
+    "Has an older HeyGM than this computer",
     onMini({ otherVersion: { than: "older", takesWork: true, updateBy: "command" } }),
   ],
   [
-    "Has a newer Infinitary than this computer",
+    "Has a newer HeyGM than this computer",
     onMini({ otherVersion: { than: "newer", takesWork: true, updateBy: "command" } }),
   ],
   [
-    "Has another version of Infinitary than this computer",
+    "Has another version of HeyGM than this computer",
     onMini({ otherVersion: { takesWork: true, updateBy: "command" } }),
   ],
   [
-    "Its app has Infinitary 0.8.3, older than this computer",
+    "Its app has HeyGM 0.8.3, older than this computer",
     onMini({ appVersion: { app: "0.8.3", than: "older" } }),
   ],
   [
-    "Its app has Infinitary 0.8.9, newer than this computer",
+    "Its app has HeyGM 0.8.9, newer than this computer",
     onMini({ appVersion: { app: "0.8.9", than: "newer" } }),
   ],
   [
-    "Its work runs Infinitary 0.8.5, as this computer does",
+    "Its work runs HeyGM 0.8.5, as this computer does",
     onMini({ appVersion: { app: "0.8.4", same: true }, workVersion: "0.8.5" }),
   ],
   ["Your first mate stays on this computer. Your other computer", opened("link")],

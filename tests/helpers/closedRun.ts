@@ -30,9 +30,9 @@ export const CLOSED_ORIGIN = "http://127.0.0.1:9";
  * never in CI (docs/test-cohorts.md, "Live tests").
  */
 export const LIVE_LANES = [
-  "INFINITARY_CLAUDE_SEAT_LIVE",
-  "INFINITARY_CLAUDE_TIMED_WAIT_LIVE",
-  "INFINITARY_LIVE_PUSH_RELAY",
+  "HEYGM_CLAUDE_SEAT_LIVE",
+  "HEYGM_CLAUDE_TIMED_WAIT_LIVE",
+  "HEYGM_LIVE_PUSH_RELAY",
 ] as const;
 
 export function liveLane(env: NodeJS.ProcessEnv): string | undefined {
@@ -69,7 +69,7 @@ const QUOTA_ENDPOINTS: Record<
 };
 
 const setting = (name: string, value: string): Closed => ({
-  env: () => ({ [`INFINITARY_${name}`]: value }),
+  env: () => ({ [`HEYGM_${name}`]: value }),
 });
 
 export const CLOSED_STAND_INS: { [K in keyof StandIns]-?: Closed } = {
@@ -78,15 +78,15 @@ export const CLOSED_STAND_INS: { [K in keyof StandIns]-?: Closed } = {
   quotaEndpoints: {
     env: () =>
       Object.fromEntries(
-        Object.values(QUOTA_ENDPOINTS).map(({ name, path }) => [`INFINITARY_${name}`, at(path)]),
+        Object.values(QUOTA_ENDPOINTS).map(({ name, path }) => [`HEYGM_${name}`, at(path)]),
       ),
   },
   bedrockUrl: setting("BEDROCK_TEST_URL", CLOSED_ORIGIN),
-  awsCli: { env: ({ dir }) => ({ INFINITARY_AWS_CLI: join(dir, "no-aws-cli") }) },
+  awsCli: { env: ({ dir }) => ({ HEYGM_AWS_CLI: join(dir, "no-aws-cli") }) },
   policyDir: {
-    env: ({ dir }) => ({ INFINITARY_MANAGED_POLICY_DIR: join(dir, "no-managed-policy") }),
+    env: ({ dir }) => ({ HEYGM_MANAGED_POLICY_DIR: join(dir, "no-managed-policy") }),
   },
-  startersUrl: setting("STARTERS_URL", at("/infinitary-starters.json")),
+  startersUrl: setting("STARTERS_URL", at("/heygm-starters.json")),
   listingsUrl: setting("LISTINGS_URL", at("/listings/index.json")),
   piCatalogUrl: setting("PI_CATALOG_URL", at("/pi-dev")),
   pushRelayUrl: setting("PUSH_RELAY_URL", at("/v1/push")),
@@ -105,12 +105,12 @@ export const CLOSED_STAND_INS: { [K in keyof StandIns]-?: Closed } = {
     // A launch names its data folder before the app makes it (`hermeticEnv`), so
     // its stand-in goes in the worker's scratch folder, which the worker removes.
     env: ({ dir }) => ({
-      INFINITARY_DNS_SD: standInDnsSd([], existsSync(dir) ? { inDir: dir } : {}),
+      HEYGM_DNS_SD: standInDnsSd([], existsSync(dir) ? { inDir: dir } : {}),
     }),
   },
   privacyLog: setting("PRIVACY_LOG", "/usr/bin/true"),
   terminalOpener: setting("TERMINAL_OPENER", "/usr/bin/true"),
-  inboxLinkDir: { env: ({ dir }) => ({ INFINITARY_INBOX_LINK_DIR: join(dir, "inbox-link") }) },
+  inboxLinkDir: { env: ({ dir }) => ({ HEYGM_INBOX_LINK_DIR: join(dir, "inbox-link") }) },
 
   fseventsdFixture: { open: "a fixture file a journey names; read only under isolatedResources" },
   fseventsdFixturePrompt: { open: "a switch on that fixture" },
@@ -145,15 +145,15 @@ export const CLOSED_STAND_INS: { [K in keyof StandIns]-?: Closed } = {
  * the computer's own), closed the same way.
  */
 const CLOSED_OWNER_READS = (where: Where): Record<string, string> => ({
-  INFINITARY_TASK_BROWSER_HOSTS: "{}",
-  INFINITARY_WEB_READ_HOSTS: "{}",
-  INFINITARY_EXA_URL: at("/mcp?tools=web_search_exa"),
-  INFINITARY_BRAVE_SEARCH_URL: at("/res/v1/web/search"),
-  INFINITARY_EXA_SEARCH_URL: at("/search"),
-  INFINITARY_GIT_UPSTREAM_URL: CLOSED_ORIGIN,
-  INFINITARY_GITHUB_CLI: "none",
-  INFINITARY_TAILSCALE_BIN: "none",
-  INFINITARY_RUN_START_ENTRY: join(where.dir, "no-start-entry"),
+  HEYGM_TASK_BROWSER_HOSTS: "{}",
+  HEYGM_WEB_READ_HOSTS: "{}",
+  HEYGM_EXA_URL: at("/mcp?tools=web_search_exa"),
+  HEYGM_BRAVE_SEARCH_URL: at("/res/v1/web/search"),
+  HEYGM_EXA_SEARCH_URL: at("/search"),
+  HEYGM_GIT_UPSTREAM_URL: CLOSED_ORIGIN,
+  HEYGM_GITHUB_CLI: "none",
+  HEYGM_TAILSCALE_BIN: "none",
+  HEYGM_RUN_START_ENTRY: join(where.dir, "no-start-entry"),
 });
 
 const FENCE = fileURLToPath(new URL("./networkFence.cjs", import.meta.url));
@@ -247,8 +247,8 @@ export function closeRun(where: Where, env: NodeJS.ProcessEnv = process.env): ()
   }
   // This process's own `NODE_OPTIONS` came too late for it, and the fence goes in once.
   if (!liveLane(env)) createRequire(import.meta.url)(NETWORK_FENCE);
-  const dnsSd = closed.INFINITARY_DNS_SD;
-  const ownDnsSd = before.has("INFINITARY_DNS_SD");
+  const dnsSd = closed.HEYGM_DNS_SD;
+  const ownDnsSd = before.has("HEYGM_DNS_SD");
   // A stand-in the person named replaces the one made here, which goes at once.
   if (dnsSd && !ownDnsSd) rmSync(dirname(dnsSd), { recursive: true, force: true });
   return () => {

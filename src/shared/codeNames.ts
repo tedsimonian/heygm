@@ -1,17 +1,17 @@
 import type { BuildFlavor } from "./userDataFolders";
 
 /**
- * Code names in both spellings (the Infinitary rename, FI3-1780's plan; the
+ * Code names in both spellings (the HeyGM rename, FI3-1780's plan; the
  * captain's answer there: every code name is renamed, and the old names stay
  * as aliases). Step 2 taught Firstmate 3000 to read both while it writes its
- * own; step 8 made this build write Infinitary's and read both, so a
+ * own; step 8 made this build write HeyGM's and read both, so a
  * Firstmate 3000 computer paired with it, or a profile that comes back to
  * it, keeps working. No person reads either: they name channels on the
  * connection, card hooks, panel imports and the background service a system
  * keeps.
  *
- * `fm` is Firstmate 3000's spelling and `inf` Infinitary's. A name spelled
- * out in full takes the long form: `window.infinitary`, `@infinitary/ui`.
+ * `fm` is Firstmate 3000's spelling and `inf` HeyGM's. A name spelled
+ * out in full takes the long form: `window.heygm`, `@heygm/ui`.
  */
 export const SPELLINGS = ["fm", "inf"] as const;
 export type Spelling = (typeof SPELLINGS)[number];
@@ -23,7 +23,7 @@ export const OWN_SPELLING: Spelling = "inf";
  * The spelling of this build's identity as a system knows it: its data
  * folders, the folder a computer keeps its work in, and its background
  * service's label (`APP_IDENTITIES`). It moved apart from the code names:
- * step 10 of the rename made the app Infinitary, with its bundle id and its
+ * step 10 of the rename made the app HeyGM, with its bundle id and its
  * name, and so switched the one-time move on (src/core/folderMove/).
  */
 export const OWN_IDENTITY: Spelling = "inf";
@@ -33,7 +33,7 @@ export const FIRST_SPELLING: Spelling = "fm";
 
 export const LONG_SPELLING: Readonly<Record<Spelling, string>> = {
   fm: "firstmate",
-  inf: "infinitary",
+  inf: "heygm",
 };
 
 /**
@@ -128,7 +128,7 @@ export function hasHookClass(classes: string | undefined, name: string): boolean
 
 /**
  * A host module a panel imports, as this build names it: `@firstmate/ui`
- * is `@infinitary/ui`. A module in no known spelling is returned as it is.
+ * is `@heygm/ui`. A module in no known spelling is returned as it is.
  */
 export function ownHostModule(specifier: string): string {
   for (const spelling of SPELLINGS) {
@@ -141,8 +141,8 @@ export function ownHostModule(specifier: string): string {
 
 /**
  * Each spelling's app as a system knows it: its Mac bundle id, and its Mac
- * app's name for each flavor. Infinitary's are the
- * captain's (FI3-1720's answers: `com.getinfinitary.infinitary`, with `.dev`
+ * app's name for each flavor. HeyGM's are the
+ * captain's (FI3-1720's answers: `com.heygm.heygm`, with `.dev`
  * for development), which this build takes (`OWN_IDENTITY`).
  */
 export const APP_IDENTITIES: Readonly<
@@ -153,8 +153,8 @@ export const APP_IDENTITIES: Readonly<
     app: { release: "Firstmate 3000", dev: "Firstmate 3000 Dev" },
   },
   inf: {
-    bundleId: "com.getinfinitary.infinitary",
-    app: { release: "Infinitary", dev: "Infinitary Dev" },
+    bundleId: "com.heygm.heygm",
+    app: { release: "HeyGM", dev: "HeyGM Dev" },
   },
 };
 
@@ -180,7 +180,7 @@ export function appIdOf(flavor: BuildFlavor): string {
 }
 
 /**
- * The label of the service `infinitary start-at-boot` sets up (docs/run.md,
+ * The label of the service `heygm start-at-boot` sets up (docs/run.md,
  * "Starting at boot"): this app's bundle id, `.dev` for the development
  * flavor, then `.run`, beside the work's `.work`.
  */

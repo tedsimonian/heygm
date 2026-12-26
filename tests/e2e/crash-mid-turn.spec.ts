@@ -43,7 +43,7 @@ test("a crewmate turn the app stops under twice in a row is held with its messag
   const mockProvider = await startMockProvider({ scenarios: [crashReplay] });
   // A short grace, so the cut message is due again by the next launch's
   // sweep, and a short tick, so that sweep comes seconds after the launch.
-  const env = { ...SHORT_TICK, INFINITARY_INBOX_GRACE_MS: "2000" };
+  const env = { ...SHORT_TICK, HEYGM_INBOX_GRACE_MS: "2000" };
   let app: LaunchedApp = await launchApp({ reuseMockProvider: mockProvider, env });
   /** Each time the crewmate was handed its message: a model call opening on words for it. */
   const deliveries = () =>
@@ -78,7 +78,7 @@ test("a crewmate turn the app stops under twice in a row is held with its messag
       await expect.poll(() => deliveries().length, { timeout: 60_000 }).toBe(1);
       await expect.poll(() => mockProvider.heldRequests()).toBe(1);
       task = await app.page.evaluate(async (title) => {
-        const found = (await window.infinitary.tasks.board()).tasks.find((t) => t.title === title);
+        const found = (await window.heygm.tasks.board()).tasks.find((t) => t.title === title);
         return { id: found?.id ?? "", key: found?.key ?? "" };
       }, TITLE);
     });
@@ -130,7 +130,7 @@ test("a crewmate turn the app stops under twice in a row is held with its messag
         recordCard(app.page).getByRole("button", { name: m.recordContinue(), exact: true }),
       ).toHaveCount(0);
       // The release note's hero pair, taken once, on a run that keeps a task's evidence.
-      if (test.info().repeatEachIndex === 0 && process.env.INFINITARY_TASK_EVIDENCE_DIR)
+      if (test.info().repeatEachIndex === 0 && process.env.HEYGM_TASK_EVIDENCE_DIR)
         await heroShot(app.app, app.page, {
           region: recordCard(app.page),
           name: "crash-held-turn",

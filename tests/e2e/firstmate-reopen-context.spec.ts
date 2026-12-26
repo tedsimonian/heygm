@@ -47,7 +47,7 @@ async function servedFor(
 }
 
 test("the first mate's context carries only changes across a reopen of the same conversation, and is whole after a restart", async () => {
-  const userDataDir = scratchDir("infinitary-reopen-context-");
+  const userDataDir = scratchDir("heygm-reopen-context-");
   const provider = await startMockProvider();
   const modelsJson = (port: number) => {
     const config = JSON.parse(mockModelsJson(port));
@@ -75,14 +75,14 @@ test("the first mate's context carries only changes across a reopen of the same 
     launched = await launchApp({ reuseMockProvider: provider, userDataDir, modelsJson });
     const page = launched.page;
     await page.evaluate(
-      ({ provider, id }) => window.infinitary.settings.setFirstmateModel({ provider, id }),
+      ({ provider, id }) => window.heygm.settings.setFirstmateModel({ provider, id }),
       { provider: MOCK_PROVIDER_ID, id: MOCK_MODEL_ID },
     );
     expect((await record(page, "first", firstWords)).delivery).toBe(DELIVERY_COMPLETE);
     expect((await record(page, "second", "anything new?")).delivery).toBe(DELIVERY_CHANGES);
 
     await page.evaluate(
-      ({ provider, id }) => window.infinitary.settings.setFirstmateModel({ provider, id }),
+      ({ provider, id }) => window.heygm.settings.setFirstmateModel({ provider, id }),
       { provider: MOCK_PROVIDER_ID, id: NEXT_MODEL },
     );
     const reopened = await record(page, "after the reopen", "still with me after the switch?");

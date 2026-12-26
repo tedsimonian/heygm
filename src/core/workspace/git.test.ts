@@ -20,7 +20,7 @@ import { git } from "./git";
 const REPO_ROOT = join(__dirname, "../../..");
 let SHIM = "";
 beforeAll(() => {
-  SHIM = join(scratchDir("infinitary-git-launcher-"), "git");
+  SHIM = join(scratchDir("heygm-git-launcher-"), "git");
   compileGitLauncher(SHIM, { universal: false });
 });
 /** The three variables the app's git is told where its parts are with. */
@@ -32,7 +32,7 @@ const PARTS = ["GIT_EXEC_PATH", "GIT_TEMPLATE_DIR", "GIT_CONFIG_SYSTEM"] as cons
  * git ran and what it was told.
  */
 function standInApp(): BundledGitApp & { dir: string } {
-  const appDir = scratchDir("infinitary-app-git-");
+  const appDir = scratchDir("heygm-app-git-");
   const { dir, shimDir } = bundledGitLocation({ packaged: false, appDir, resourcesDir: "" });
   mkdirSync(join(dir, "bin"), { recursive: true });
   const binary = join(dir, "bin", "git");
@@ -71,12 +71,12 @@ describe("resolving the app's git", () => {
   });
 
   it("is nothing for a checkout that has not vendored it, or when a test asks for the system git", () => {
-    const bare = scratchDir("infinitary-app-nogit-");
+    const bare = scratchDir("heygm-app-nogit-");
     expect(resolveBundledGit({ packaged: false, appDir: bare, resourcesDir: "" }, {})).toBe(
       undefined,
     );
     const app = standInApp();
-    expect(resolveBundledGit(app, { INFINITARY_SYSTEM_GIT: "1" })).toBeUndefined();
+    expect(resolveBundledGit(app, { HEYGM_SYSTEM_GIT: "1" })).toBeUndefined();
   });
 
   it("ignores the system-git switch in a packaged app", () => {
@@ -90,7 +90,7 @@ describe("resolving the app's git", () => {
     writeFileSync(join(shimDir, "git"), readFileSync(SHIM));
     chmodSync(join(shimDir, "git"), 0o755);
     const packaged = { ...app, packaged: true, resourcesDir };
-    expect(resolveBundledGit(packaged, { INFINITARY_SYSTEM_GIT: "1" })?.dir).toBe(dir);
+    expect(resolveBundledGit(packaged, { HEYGM_SYSTEM_GIT: "1" })?.dir).toBe(dir);
   });
 });
 
@@ -99,7 +99,7 @@ describe("the host's git calls", () => {
     const app = standInApp();
     const resolved = resolveBundledGit(app, {});
     configureBundledGit(resolved);
-    const out = await git(scratchDir("infinitary-repo-"), ["status", "--short"], {
+    const out = await git(scratchDir("heygm-repo-"), ["status", "--short"], {
       env: { GIT_EXEC_PATH: "/somewhere/else" },
     });
     const [ran, parts] = out.split("\n");
@@ -109,7 +109,7 @@ describe("the host's git calls", () => {
 
   it("run the git on the search path when the build carries none", async () => {
     configureBundledGit(undefined);
-    const repo = scratchDir("infinitary-repo-");
+    const repo = scratchDir("heygm-repo-");
     await git(repo, ["init", "--quiet", "--initial-branch=main"]);
     expect(await git(repo, ["rev-parse", "--is-inside-work-tree"])).toBe("true");
   });
@@ -117,7 +117,7 @@ describe("the host's git calls", () => {
   // INF-14066: git saves a refreshed index only while it holds index.lock,
   // and a person's commit made at that moment failed on the lock.
   it("read a folder's status without taking the lock a commit there needs", async () => {
-    const repo = scratchDir("infinitary-repo-");
+    const repo = scratchDir("heygm-repo-");
     const file = join(repo, "notes.txt");
     const index = () => readFileSync(join(repo, ".git", "index"));
     await git(repo, ["init", "--quiet", "--initial-branch=main"]);
@@ -181,7 +181,7 @@ describe("a git that is stopped", () => {
       vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
       const controller = new AbortController();
       const run = git(
-        scratchDir("infinitary-repo-"),
+        scratchDir("heygm-repo-"),
         ["ls-remote", "--", `http://127.0.0.1:${port}/project.git`, "HEAD"],
         {
           env: { GIT_TERMINAL_PROMPT: "0" },
@@ -225,7 +225,7 @@ describe("a crewmate's shell", () => {
     const app = standInApp();
     const resolved = resolveBundledGit(app, {});
     const run = spawnSync(SHIM, ["--version"], {
-      env: { INFINITARY_GIT_DIR: app.dir, PATH: "/nowhere" },
+      env: { HEYGM_GIT_DIR: app.dir, PATH: "/nowhere" },
       encoding: "utf8",
     });
     expect(run.status).toBe(0);
@@ -241,7 +241,7 @@ describe("a crewmate's shell", () => {
   it("steps aside for the next git on the search path when no app git is named", () => {
     const app = standInApp();
     const { shimDir } = bundledGitLocation(app);
-    const other = scratchDir("infinitary-other-git-");
+    const other = scratchDir("heygm-other-git-");
     writeFileSync(join(other, "git"), '#!/bin/sh\necho "other-git $*"\n');
     chmodSync(join(other, "git"), 0o755);
     const run = spawnSync(join(shimDir, "git"), ["status"], {
@@ -275,7 +275,7 @@ describe.skipIf(!existsSync(join(vendored.dir, "bin", "git")))("the vendored git
     );
     configureBundledGit(resolved);
     expect(await git(REPO_ROOT, ["--version"])).toMatch(/^git version \d+\.\d+\.\d+/);
-    const repo = scratchDir("infinitary-vendored-");
+    const repo = scratchDir("heygm-vendored-");
     await git(repo, ["init", "--quiet", "--initial-branch=main"]);
     // The template tree the app's git was pointed at is what `init` laid down.
     expect(existsSync(join(repo, ".git", "info", "exclude"))).toBe(true);
@@ -300,7 +300,7 @@ describe.skipIf(!existsSync(join(vendored.dir, "bin", "git")))("the vendored git
       {},
     );
     configureBundledGit(resolved);
-    const repo = scratchDir("infinitary-vendored-shell-");
+    const repo = scratchDir("heygm-vendored-shell-");
     const env = { ...hostEnv(), PATH: `${resolved?.shimDir}${delimiter}/bin` };
     const run = spawnSync(
       "/bin/sh",

@@ -28,7 +28,7 @@ function trackerActions(): IntegrationActionSpec[] {
 }
 
 function tracker(signIn = false) {
-  const store = new IntegrationSettingsStore(scratchDir("infinitary-rule-reads-"));
+  const store = new IntegrationSettingsStore(scratchDir("heygm-rule-reads-"));
   const actions = trackerActions();
   const binding: IntegrationBinding = {
     kind: "mcp",

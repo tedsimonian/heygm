@@ -119,7 +119,7 @@ export async function measureLogins(
   large: boolean,
 ) {
   const logins = Array.from({ length: large ? 3 : 1 }, (_, n) =>
-    join(paths.userData, `.claude-infinitary-${n}`),
+    join(paths.userData, `.claude-heygm-${n}`),
   );
   const uuid = (n: number) => `${n.toString(16).padStart(8, "0")}-1ae0-4fc3-b4e1-3c8a17807411`;
   const sessions = Array.from({ length: large ? 61 : 2 }, (_, i) => uuid(i));

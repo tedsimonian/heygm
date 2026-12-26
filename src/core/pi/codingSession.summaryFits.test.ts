@@ -70,7 +70,7 @@ async function open(
   model = LARGE,
 ): Promise<{ session: ModelSession; events: SessionEvent[] }> {
   service = await startCodexStandIn(answer);
-  const root = scratchDir("infinitary-pi-summary-fits-");
+  const root = scratchDir("heygm-pi-summary-fits-");
   const runtime = await codexStandInRuntime(service.url, join(root, "store"), PROVIDER, model);
   const chosen = { provider: PROVIDER, id: model };
   const compaction = () => summaryCompaction(point);

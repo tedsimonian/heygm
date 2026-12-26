@@ -124,7 +124,7 @@ export function AmbientSoundControl() {
       ? s.appearanceError.message
       : undefined,
   );
-  // A style a newer Infinitary saved shows, and plays, as the default.
+  // A style a newer HeyGM saved shows, and plays, as the default.
   const own = useShellStore((s) => s.ambientOwnStyles);
   const style = ambientStyleIn(
     useShellStore((s) => s.ambientStyle),

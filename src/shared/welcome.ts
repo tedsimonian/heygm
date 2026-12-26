@@ -41,15 +41,6 @@ function starters() {
   ] as const;
 }
 
-/** The quieter starter under the three, for people moving from kunchenguid/firstmate. */
-function firstmateStarter() {
-  return {
-    lead: m.welcomeStarterFirstmateLead(),
-    label: m.welcomeStarterFirstmate(),
-    words: m.welcomeStarterFirstmateWords(),
-  };
-}
-
 /** The picture's own labels: its columns and the box. */
 function labels() {
   return {
@@ -62,7 +53,6 @@ function labels() {
 export const WELCOME_WORDS = english(chapterWords);
 export const WELCOME_STARTERS_LEAD = english(() => m.welcomeStartersLead());
 export const WELCOME_STARTERS = english(starters);
-export const WELCOME_FIRSTMATE_STARTER = english(firstmateStarter);
 export const WELCOME_LABELS = english(labels);
 
 /**
@@ -74,7 +64,7 @@ export const WELCOME_LABELS = english(labels);
  */
 export const WELCOME_FOLDER_STARTER = WELCOME_STARTERS[2];
 
-export type WelcomeStarter = "folder" | "firstmate";
+export type WelcomeStarter = "folder";
 
 /** Only the app's own welcome may route a draft press to the local picker. */
 export function welcomeStarter(
@@ -331,15 +321,13 @@ const PRESENTATION_SCRIPT = `<script>
 
 /** Each starter is a button the frame bridge carries to the message box (`data-inf-draft`). */
 const startersHtml = () => {
-  const firstmate = firstmateStarter();
   return `<p>${m.welcomeStartersLead()}</p>
 <div style="display:flex;flex-wrap:wrap;gap:var(--space-2)">${starters()
     .map(
       (starter) =>
         `<button type="button" data-inf-draft="${starter.words}"${"starter" in starter ? ` data-welcome-starter="${starter.starter}"` : ""}>${starter.label}</button>`,
     )
-    .join("")}</div>
-<div data-welcome-firstmate style="display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-3);padding-top:var(--space-2);border-top:1px solid var(--line-1);color:var(--fg-3);font-size:var(--text-sm)"><span>${firstmate.lead}</span><button type="button" data-inf-draft="${firstmate.words}" data-welcome-starter="firstmate" style="color:var(--fg-2);border-color:var(--line-1)">${firstmate.label}</button></div>`;
+    .join("")}</div>`;
 };
 
 /** The mark a saved welcome body carries, so a window draws it again in its own language. */

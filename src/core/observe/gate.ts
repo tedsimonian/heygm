@@ -9,7 +9,7 @@ export type DevObserveGateInput = {
 /**
  * Observe's development half (docs/dev-observe.md, "Hard gate"), which the
  * offline transcript tools reuse as their whole gate. Unpackaged builds
- * always get it; a packaged build needs an explicit INFINITARY_DEV_OBSERVE=1,
+ * always get it; a packaged build needs an explicit HEYGM_DEV_OBSERVE=1,
  * under either of its names (`settingFrom`).
  */
 export function isDevObserveEnabled(input: DevObserveGateInput): boolean {
@@ -19,7 +19,7 @@ export function isDevObserveEnabled(input: DevObserveGateInput): boolean {
 
 /**
  * The app's Observe gate (docs/dev-observe.md, "Hard gate"): development and
- * alpha builds, and a stable build only with INFINITARY_DEV_OBSERVE=1, so a
+ * alpha builds, and a stable build only with HEYGM_DEV_OBSERVE=1, so a
  * stable release cannot grow a transcript pane. It reads the running
  * build's own version, never the update channel it
  * follows, and a version that is not exactly `X.Y.Z-alpha.N` counts as

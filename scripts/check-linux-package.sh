@@ -51,8 +51,8 @@ SYSTEM="${1:-}"
 PACKAGES="$(cd "${2:-}" && pwd)"
 EVIDENCE="${3:-}"
 WORKSPACE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-NAME="infinitary-check-$SYSTEM"
-SECRET_POLICY=/usr/share/polkit-1/actions/app.infinitary.secrets.approve.policy
+NAME="heygm-check-$SYSTEM"
+SECRET_POLICY=/usr/share/polkit-1/actions/app.heygm.secrets.approve.policy
 
 fail() {
   echo "check-linux-package: FAIL: $1" >&2
@@ -92,18 +92,18 @@ on_screen() {
 # shellcheck disable=SC2016 # the shell in the box expands it
 OLD_PATH='for old in /opt/firstmate-3000/firstmate-3000 /usr/bin/firstmate-3000; do
   to="$(readlink -f "$old" || true)"
-  [ "$to" = /opt/infinitary/infinitary ] || { echo "$old leads to ${to:-nothing}, not /opt/infinitary/infinitary" >&2; exit 1; }
+  [ "$to" = /opt/heygm/heygm ] || { echo "$old leads to ${to:-nothing}, not /opt/heygm/heygm" >&2; exit 1; }
 done'
 
-# The menu entry starts the package's launcher, as /usr/bin/infinitary
+# The menu entry starts the package's launcher, as /usr/bin/heygm
 # does, so a start from the menu turns the sandbox off only where it cannot
 # start (docs/linux-packages.md, "The sandbox"). Only the program is judged:
 # electron-builder writes the empty argument list as a second space before
 # %U.
 # shellcheck disable=SC2016 # the shell in the box expands it
-MENU_ENTRY='exec="$(grep "^Exec=" /usr/share/applications/infinitary.desktop || true)"
+MENU_ENTRY='exec="$(grep "^Exec=" /usr/share/applications/heygm.desktop || true)"
 case "$exec" in
-  "Exec=/opt/infinitary/resources/launcher/infinitary "*) ;;
+  "Exec=/opt/heygm/resources/launcher/heygm "*) ;;
   *) echo "the menu entry has ${exec:-no Exec line}, not the launcher" >&2; exit 1 ;;
 esac'
 
@@ -114,7 +114,7 @@ esac'
 # icon must sit in a listed folder, and the 48px one, the size the icon theme
 # specification asks every application to install, must be there.
 # shellcheck disable=SC2016 # the shell in the box expands it
-MENU_ICON='icon="$(sed -n "s/^Icon=//p" /usr/share/applications/infinitary.desktop)"
+MENU_ICON='icon="$(sed -n "s/^Icon=//p" /usr/share/applications/heygm.desktop)"
 [ -n "$icon" ] || { echo "the menu entry names no icon" >&2; exit 1; }
 index=/usr/share/icons/hicolor/index.theme
 [ -f "$index" ] || { echo "this system has no hicolor index at $index" >&2; exit 1; }
@@ -184,8 +184,8 @@ store_case() {
 journey_in_box() {
   docker exec -u "$(id -u):$(id -g)" -w "$WORKSPACE" \
     -e HOME=/tmp/person -e DISPLAY="$DISPLAY" -e CI=1 \
-    -e INFINITARY_INSTALLED_APP="$1" -e INFINITARY_INSTALLED_VERSION="$VERSION" \
-    -e INFINITARY_INSTALLED_EVIDENCE="$EVIDENCE" -e INFINITARY_INSTALLED_SECRET_POLICY="$SECRET_POLICY" \
+    -e HEYGM_INSTALLED_APP="$1" -e HEYGM_INSTALLED_VERSION="$VERSION" \
+    -e HEYGM_INSTALLED_EVIDENCE="$EVIDENCE" -e HEYGM_INSTALLED_SECRET_POLICY="$SECRET_POLICY" \
     "$NAME" "${JOURNEY[@]}"
 }
 
@@ -218,15 +218,15 @@ start_box() {
 # GPU process cannot start again, and Chromium aborts with "GPU process
 # isn't usable", sometimes before the app writes its stop line, where it
 # reads as an abort at start.
-SANDBOX_OFF_WORDS="Infinitary cannot turn its sandbox on here."
-RUNNING_WORDS="Infinitary is running here with no window, started by a command."
+SANDBOX_OFF_WORDS="HeyGM cannot turn its sandbox on here."
+RUNNING_WORDS="HeyGM is running here with no window, started by a command."
 judge_container_without_sandbox() {
   local out="$1" before_stop
   grep -qx "unshare: none" "$out" || fail "the container with Docker's defaults made a user namespace, so it checks nothing"
-  ! grep -qx "version exit: 133" "$out" || fail "infinitary --version aborted in a container with Docker's defaults: $(grep -m1 FATAL "$out")"
-  grep -qx "version exit: 0" "$out" || fail "infinitary --version did not exit 0"
-  grep -qxF "Infinitary $VERSION" "$out" || fail "infinitary --version did not answer Infinitary $VERSION"
-  before_stop="$(sed '/^Infinitary stopped\.$/q' "$out")"
+  ! grep -qx "version exit: 133" "$out" || fail "heygm --version aborted in a container with Docker's defaults: $(grep -m1 FATAL "$out")"
+  grep -qx "version exit: 0" "$out" || fail "heygm --version did not exit 0"
+  grep -qxF "HeyGM $VERSION" "$out" || fail "heygm --version did not answer HeyGM $VERSION"
+  before_stop="$(sed '/^HeyGM stopped\.$/q' "$out")"
   ! grep -q "FATAL" <<< "$before_stop" || fail "Chromium aborted in a container with Docker's defaults: $(grep -m1 FATAL <<< "$before_stop")"
   grep -qxF "$SANDBOX_OFF_WORDS" <<< "$before_stop" || fail "the run in a container with Docker's defaults did not say its sandbox is off"
   grep -qxF "$RUNNING_WORDS" <<< "$before_stop" || fail "the run in a container with Docker's defaults did not start"
@@ -238,9 +238,9 @@ container_without_sandbox() {
   docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp/person "$snapshot" bash -c '
     cd /tmp/person
     if unshare -Ur true 2>/dev/null; then echo "unshare: a user namespace"; else echo "unshare: none"; fi
-    stat -c "helper: %a %U" /opt/infinitary/chrome-sandbox
-    timeout 60 infinitary --version > version.log 2>&1; echo "version exit: $?"; cat version.log
-    timeout --foreground --kill-after=30 30 infinitary run > run.log 2>&1; echo "run exit: $?"; cat run.log' | tee "$out" || true
+    stat -c "helper: %a %U" /opt/heygm/chrome-sandbox
+    timeout 60 heygm --version > version.log 2>&1; echo "version exit: $?"; cat version.log
+    timeout --foreground --kill-after=30 30 heygm run > run.log 2>&1; echo "run exit: $?"; cat run.log' | tee "$out" || true
   docker rmi -f "$snapshot" >/dev/null
   judge_container_without_sandbox "$out"
 }
@@ -263,14 +263,14 @@ container_without_sandbox() {
 # replaces this one, and one published before this change has no updater.
 # The account is a test one, tester. It runs after the journey, as the
 # updater may replace the package with a published one.
-UPDATER_DIR=/opt/infinitary/resources/updater
+UPDATER_DIR=/opt/heygm/resources/updater
 # shellcheck disable=SC2016 # the shell in the box expands it
-UPDATER_FILES='for path in '"$UPDATER_DIR"' '"$UPDATER_DIR"'/infinitary-update '"$UPDATER_DIR"'/infinitary-allow-updates; do
+UPDATER_FILES='for path in '"$UPDATER_DIR"' '"$UPDATER_DIR"'/heygm-update '"$UPDATER_DIR"'/heygm-allow-updates; do
   echo "$path $(stat -c "%U:%G %a" "$path")"
 done'
 # shellcheck disable=SC2016 # the shell in the box expands it
-AS_TESTER='updater='"$UPDATER_DIR"'/infinitary-update
-allow='"$UPDATER_DIR"'/infinitary-allow-updates
+AS_TESTER='updater='"$UPDATER_DIR"'/heygm-update
+allow='"$UPDATER_DIR"'/heygm-allow-updates
 channel=stable; case "$VERSION" in *-alpha.*) channel=alpha ;; esac
 id tester >/dev/null 2>&1 || useradd -m tester
 uid="$(id -u tester)"
@@ -292,10 +292,10 @@ echo "bad,name:x:4242:4242::/nonexistent:/usr/sbin/nologin" >> /etc/passwd
 code=0; env PKEXEC_UID=4242 "$allow" on || code=$?
 sed -i "/^bad,name:/d" /etc/passwd
 [ "$code" = 2 ] || { echo "the yes wrote a rule for an account sudoers cannot name, exit $code" >&2; exit 1; }
-! ls /etc/sudoers.d/ | grep -q "^infinitary-bad" || { echo "the yes left a rule for an account sudoers cannot name" >&2; exit 1; }
+! ls /etc/sudoers.d/ | grep -q "^heygm-bad" || { echo "the yes left a rule for an account sudoers cannot name" >&2; exit 1; }
 env PKEXEC_UID="$uid" "$allow" on
-echo "rule: $(stat -c "%U:%G %a" /etc/sudoers.d/infinitary-tester)"
-if grep -q "requiretty" /etc/sudoers.d/infinitary-tester; then echo "requiretty line: kept"; else echo "requiretty line: none"; fi
+echo "rule: $(stat -c "%U:%G %a" /etc/sudoers.d/heygm-tester)"
+if grep -q "requiretty" /etc/sudoers.d/heygm-tester; then echo "requiretty line: kept"; else echo "requiretty line: none"; fi
 # Named with -f, as the yes reads it: visudo-rs otherwise also refuses the
 # 0644 /etc/sudoers that sudo-common installs on Ubuntu 26.04, which sudo-rs reads.
 visudo -c -q -f /etc/sudoers || { echo "visudo refuses the rule" >&2; exit 1; }
@@ -310,7 +310,7 @@ code=0; as_tester "sudo -n $updater $channel 0.0.1 --base https://elsewhere.inva
 code=0; "$updater" beta 0.0.1 || code=$?
 [ "$code" = 2 ] || { echo "the updater took another word, exit $code" >&2; exit 1; }
 as_tester "sudo -n $allow off"
-[ ! -e /etc/sudoers.d/infinitary-tester ] || { echo "Turn off left the rule" >&2; exit 1; }
+[ ! -e /etc/sudoers.d/heygm-tester ] || { echo "Turn off left the rule" >&2; exit 1; }
 ! allowed || { echo "the updater runs with no password after Turn off" >&2; exit 1; }
 env PKEXEC_UID="$uid" "$allow" on >/dev/null
 echo "rule checks: passed"'
@@ -320,7 +320,7 @@ env PKEXEC_UID="$uid" "$allow" on >/dev/null
 # A version not newer than the installed one installs nothing and reads nothing.
 code=0; as_tester "sudo -n $updater $channel 0.0.1" > /tmp/updater.log 2>&1 || code=$?
 cat /tmp/updater.log; echo "updater exit: $code"
-[ "$code" = 3 ] && grep -q "^infinitary:current=" /tmp/updater.log || { echo "the updater did not refuse an older version" >&2; exit 1; }
+[ "$code" = 3 ] && grep -q "^heygm:current=" /tmp/updater.log || { echo "the updater did not refuse an older version" >&2; exit 1; }
 # A newer version the release source does not publish installs nothing.
 code=0; as_tester "sudo -n $updater $channel 999.0.0" > /tmp/updater.log 2>&1 || code=$?
 cat /tmp/updater.log; echo "updater exit: $code"
@@ -328,15 +328,15 @@ cat /tmp/updater.log; echo "updater exit: $code"
 # The newest version on the channel, read from the release source the updater names.
 base="$(sed -n "s/^DOWNLOAD_BASE = \"\(https:[^\"]*\)\"$/\1/p" "$updater")"
 # The release source refuses the user agent Python names by default, so each read names this check.
-newest="$(python3 -I -c "import json, sys, urllib.request; print(json.load(urllib.request.urlopen(urllib.request.Request(sys.argv[1], headers={\"User-Agent\": \"infinitary-package-check\"}), timeout=60))[\"channels\"][sys.argv[2]][\"version\"])" "${base}feeds/infinitary-builds.json" "$channel")"
+newest="$(python3 -I -c "import json, sys, urllib.request; print(json.load(urllib.request.urlopen(urllib.request.Request(sys.argv[1], headers={\"User-Agent\": \"heygm-package-check\"}), timeout=60))[\"channels\"][sys.argv[2]][\"version\"])" "${base}feeds/heygm-builds.json" "$channel")"
 [ -n "$newest" ] || { echo "the release source named no newest version" >&2; exit 1; }
-# The version the package database holds for infinitary, X.Y.Z with any alpha number after it.
-installed_version() { { dpkg-query -W -f="\${Version}" infinitary 2>/dev/null || rpm -q --qf "%{VERSION}" infinitary; } | sed "s/[~-].*//"; }
+# The version the package database holds for heygm, X.Y.Z with any alpha number after it.
+installed_version() { { dpkg-query -W -f="\${Version}" heygm 2>/dev/null || rpm -q --qf "%{VERSION}" heygm; } | sed "s/[~-].*//"; }
 # A version published before the newest and newer than this package: the newest X.Y.Z or alpha number before it whose package the release published beside its SHA-256.
 earlier="$(python3 -I - "$base" "$newest" "$VERSION" <<"PY"
 import os, re, sys, urllib.request
 base, newest, own = sys.argv[1:]
-kind = open("/opt/infinitary/resources/package-type").read().strip()
+kind = open("/opt/heygm/resources/package-type").read().strip()
 chip = {"x86_64": "x64", "aarch64": "arm64"}[os.uname().machine]
 ending = {("x64", "deb"): "-amd64.deb", ("x64", "rpm"): "-x86_64.rpm", ("arm64", "deb"): "-arm64.deb", ("arm64", "rpm"): "-aarch64.rpm"}[(chip, kind)]
 key = lambda v: [int(n) for n in re.findall(r"[0-9]+", v)] + ([] if "-alpha." in v else [1 << 30])
@@ -346,9 +346,9 @@ tries = [f"{x}.{y}.{z}-alpha.{a}" for a in range(int(n) - 1, max(int(n) - 20, -1
 for version in tries:
     if key(version) <= key(own):
         break
-    name = f"infinitary-{version}-linux{ending}"
+    name = f"heygm-{version}-linux{ending}"
     try:
-        urllib.request.urlopen(urllib.request.Request(f"{base}releases/v{version}/{name}.sha256", headers={"User-Agent": "infinitary-package-check"}), timeout=60).read()
+        urllib.request.urlopen(urllib.request.Request(f"{base}releases/v{version}/{name}.sha256", headers={"User-Agent": "heygm-package-check"}), timeout=60).read()
     except Exception:
         continue
     print(version)
@@ -358,7 +358,7 @@ PY
 if [ -n "$earlier" ]; then
   code=0; as_tester "sudo -n $updater $channel $earlier" > /tmp/updater.log 2>&1 || code=$?
   cat /tmp/updater.log; echo "updater exit: $code"
-  [ "$code" = 0 ] && grep -qx "infinitary:installed=$earlier" /tmp/updater.log || { echo "the updater did not install $earlier, which its channel no longer names as newest" >&2; exit 1; }
+  [ "$code" = 0 ] && grep -qx "heygm:installed=$earlier" /tmp/updater.log || { echo "the updater did not install $earlier, which its channel no longer names as newest" >&2; exit 1; }
   echo "package database: $(installed_version)"
   [ "$(installed_version)" = "${earlier%%-*}" ] || { echo "the package database does not hold $earlier" >&2; exit 1; }
   echo "catch-up to $earlier: passed"
@@ -368,8 +368,8 @@ else
   code=0; as_tester "sudo -n $updater $channel $newest" > /tmp/updater.log 2>&1 || code=$?
   cat /tmp/updater.log; echo "updater exit: $code"
   case "$code" in
-    0) grep -qx "infinitary:installed=$newest" /tmp/updater.log && echo "package database: $(installed_version)" ;;
-    3) grep -q "^infinitary:current=" /tmp/updater.log ;;
+    0) grep -qx "heygm:installed=$newest" /tmp/updater.log && echo "package database: $(installed_version)" ;;
+    3) grep -q "^heygm:current=" /tmp/updater.log ;;
     *) echo "the updater neither installed nor found nothing newer" >&2; exit 1 ;;
   esac
 fi
@@ -382,10 +382,10 @@ password_free() {
   grep -qx 'rule: root:root 440' "$out" || fail "the rule is not root's with mode 440"
   grep -qx "requiretty line: $requiretty" "$out" || fail "the rule's requiretty line is not $requiretty for this sudo: $(in_box 'sudo -V | head -n 1')"
   package_in_box "$upgrade" >/dev/null || fail "the package did not install over itself"
-  in_box '[ -e /etc/sudoers.d/infinitary-tester ] && visudo -c -q -f /etc/sudoers' || fail "installing the package over itself took the rule"
+  in_box '[ -e /etc/sudoers.d/heygm-tester ] && visudo -c -q -f /etc/sudoers' || fail "installing the package over itself took the rule"
   echo "upgrade kept the rule: passed" | tee -a "$out"
   package_in_box "$remove" >/dev/null || fail "the package did not remove"
-  in_box '[ ! -e /etc/sudoers.d/infinitary-tester ]' || fail "removing the package left the rule"
+  in_box '[ ! -e /etc/sudoers.d/heygm-tester ]' || fail "removing the package left the rule"
   echo "removal took the rule: passed" | tee -a "$out"
   package_in_box "$reinstall" >/dev/null || fail "the package did not install again"
   in_box "export VERSION='$VERSION'; $UPDATER_RUN" | tee -a "$out" || fail "the updater did not run with no password: $(tail -n 1 "$out")"
@@ -395,13 +395,13 @@ case "$SYSTEM" in
   ubuntu-host)
     deb_recommends_store
     "$WORKSPACE/scripts/apt-install.sh" "$DEB"
-    [[ -f /etc/apparmor.d/infinitary ]] || fail "the package loaded no AppArmor profile"
+    [[ -f /etc/apparmor.d/heygm ]] || fail "the package loaded no AppArmor profile"
     bash -euo pipefail -c "$OLD_PATH" || fail "the package left no link at Firstmate 3000's program path"
     bash -euo pipefail -c "$MENU_ENTRY" || fail "the menu entry does not start the package's launcher"
     bash -euo pipefail -c "$MENU_ICON" | tee "$EVIDENCE/menu-icon.txt" || fail "a desktop finds no picture of the menu entry's icon"
     cat /etc/os-release > "$EVIDENCE/os-release.txt"
-    INFINITARY_INSTALLED_APP=/usr/bin/infinitary INFINITARY_INSTALLED_VERSION="$VERSION" \
-      INFINITARY_INSTALLED_EVIDENCE="$EVIDENCE" INFINITARY_INSTALLED_SECRET_POLICY="$SECRET_POLICY" \
+    HEYGM_INSTALLED_APP=/usr/bin/heygm HEYGM_INSTALLED_VERSION="$VERSION" \
+      HEYGM_INSTALLED_EVIDENCE="$EVIDENCE" HEYGM_INSTALLED_SECRET_POLICY="$SECRET_POLICY" \
       CI=1 "${JOURNEY[@]}"
     ;;
   ubuntu)
@@ -428,7 +428,7 @@ case "$SYSTEM" in
     judge_store_case keepassxc-minimal keepassxc-minimal gnome-keyring "$minimal_may_be_missing"
     container_without_sandbox
     in_box "command -v git"
-    journey_in_box /usr/bin/infinitary
+    journey_in_box /usr/bin/heygm
     # Ubuntu 24.04's sudo is the classic one, which keeps the rule's
     # requiretty line; every later release's is sudo-rs, which has no such
     # setting, so the rule stands there without it (issue #1464). The image
@@ -443,7 +443,7 @@ case "$SYSTEM" in
     # The install again takes the package from apt's archives folder, where
     # the no-store case's install in this container put it under apt's name
     # (scripts/linux-store-case.sh).
-    password_free "apt-get remove -y infinitary" "apt-get install -y --no-download '$DEB'" "dpkg -i '$DEB'" "$requiretty"
+    password_free "apt-get remove -y heygm" "apt-get install -y --no-download '$DEB'" "dpkg -i '$DEB'" "$requiretty"
     ;;
   fedora)
     start_box
@@ -462,9 +462,9 @@ case "$SYSTEM" in
     in_box "$MENU_ENTRY" || fail "the menu entry does not start the package's launcher"
     in_box "$MENU_ICON" | tee "$EVIDENCE/menu-icon.txt" || fail "a desktop finds no picture of the menu entry's icon"
     in_box "command -v git"
-    journey_in_box /usr/bin/infinitary
+    journey_in_box /usr/bin/heygm
     package_in_box "dnf install --cacheonly -y sudo shadow-utils util-linux"
-    password_free "dnf remove -y infinitary" "dnf install --cacheonly -y '$RPM'" "rpm -U --replacepkgs --nosignature '$RPM'" kept
+    password_free "dnf remove -y heygm" "dnf install --cacheonly -y '$RPM'" "rpm -U --replacepkgs --nosignature '$RPM'" kept
     ;;
   opensuse)
     start_box
@@ -474,12 +474,12 @@ case "$SYSTEM" in
     # repositories. The package carries no signature, which zypper asks about
     # from a local file unless told.
     package_in_box "zypper --non-interactive --no-refresh install --allow-unsigned-rpm '$RPM'" | tee "$EVIDENCE/zypper-install.txt"
-    in_box "rpm -q infinitary" | tee "$EVIDENCE/rpm-installed.txt"
+    in_box "rpm -q heygm" | tee "$EVIDENCE/rpm-installed.txt"
     in_box "$OLD_PATH" || fail "the package left no link at Firstmate 3000's program path"
     in_box "$MENU_ENTRY" || fail "the menu entry does not start the package's launcher"
     in_box "$MENU_ICON" | tee "$EVIDENCE/menu-icon.txt" || fail "a desktop finds no picture of the menu entry's icon"
     in_box "command -v git"
-    journey_in_box /usr/bin/infinitary
+    journey_in_box /usr/bin/heygm
     ;;
   arch)
     start_box
@@ -490,7 +490,7 @@ case "$SYSTEM" in
     package_in_box "pacman -U --noconfirm /tmp/build/*.pkg.tar.*"
     in_box "$MENU_ENTRY" || fail "the menu entry does not start the package's launcher"
     in_box "$MENU_ICON" | tee "$EVIDENCE/menu-icon.txt" || fail "a desktop finds no picture of the menu entry's icon"
-    arch_packages="$(package_in_box 'pacman -Qq' | grep '^infinitary' | sort -u)"
+    arch_packages="$(package_in_box 'pacman -Qq' | grep '^heygm' | sort -u)"
     mapfile -t arch_names <<< "$arch_packages"
     package_in_box "pacman -Qi $(printf '%q ' "${arch_names[@]}")" | tee "$EVIDENCE/pacman.txt"
     # Each optional dependency's name, in order, from the field and its
@@ -500,7 +500,7 @@ case "$SYSTEM" in
     [[ "$(grep -xE 'gnome-keyring|kwallet|keepassxc' "$EVIDENCE/arch-optional.txt" | xargs)" == "gnome-keyring kwallet keepassxc" ]] \
       || fail "the Arch package's optional dependencies are '$(xargs < "$EVIDENCE/arch-optional.txt")', not gnome-keyring, kwallet and keepassxc in that order"
     in_box "command -v git"
-    journey_in_box /usr/bin/infinitary
+    journey_in_box /usr/bin/heygm
     ;;
   appimage)
     start_box
@@ -510,18 +510,18 @@ case "$SYSTEM" in
     # libraries do, so nothing here downloads from the runner's own mirrors.
     package_in_box "dnf install --cacheonly -y --setopt=install_weak_deps=False xdotool ImageMagick"
     in_box "! command -v git" || fail "the container already has git"
-    in_box "cp '$APPIMAGE' /tmp/person/infinitary.AppImage && chmod 0755 /tmp/person/infinitary.AppImage && chown $(id -u) /tmp/person/infinitary.AppImage"
+    in_box "cp '$APPIMAGE' /tmp/person/heygm.AppImage && chmod 0755 /tmp/person/heygm.AppImage && chown $(id -u) /tmp/person/heygm.AppImage"
     # A container has no FUSE: the AppImage's own runtime unpacks and runs it.
     docker exec -d -u "$(id -u):$(id -g)" -e HOME=/tmp/person -e DISPLAY="$DISPLAY" -e APPIMAGE_EXTRACT_AND_RUN=1 \
-      "$NAME" bash -c '/tmp/person/infinitary.AppImage > /tmp/person/no-git.log 2>&1; echo $? > /tmp/person/no-git.exit'
+      "$NAME" bash -c '/tmp/person/heygm.AppImage > /tmp/person/no-git.log 2>&1; echo $? > /tmp/person/no-git.exit'
     # Only a window on the screen: xdotool matches names without case, and
-    # GTK's hidden leader window carries the app's name, "infinitary".
+    # GTK's hidden leader window carries the app's name, "heygm".
     for _ in $(seq 1 60); do
-      on_screen xdotool search --onlyvisible --name '^Infinitary$' >/dev/null 2>&1 && break
+      on_screen xdotool search --onlyvisible --name '^HeyGM$' >/dev/null 2>&1 && break
       in_box "test -f /tmp/person/no-git.exit" && break
       sleep 1
     done
-    WINDOW="$(on_screen xdotool search --onlyvisible --name '^Infinitary$' | head -n 1 || true)"
+    WINDOW="$(on_screen xdotool search --onlyvisible --name '^HeyGM$' | head -n 1 || true)"
     if [[ -z "$WINDOW" ]]; then
       in_box "cat /tmp/person/no-git.log" > "$EVIDENCE/no-git.log" 2>/dev/null || true
       cat "$EVIDENCE/no-git.log" >&2 || true
@@ -544,8 +544,8 @@ case "$SYSTEM" in
     package_in_box "dnf install --cacheonly -y git"
     docker exec -u "$(id -u):$(id -g)" -w "$WORKSPACE" \
       -e HOME=/tmp/person -e DISPLAY="$DISPLAY" -e CI=1 -e APPIMAGE_EXTRACT_AND_RUN=1 \
-      -e INFINITARY_INSTALLED_APP=/tmp/person/infinitary.AppImage -e INFINITARY_INSTALLED_VERSION="$VERSION" \
-      -e INFINITARY_INSTALLED_EVIDENCE="$EVIDENCE" \
+      -e HEYGM_INSTALLED_APP=/tmp/person/heygm.AppImage -e HEYGM_INSTALLED_VERSION="$VERSION" \
+      -e HEYGM_INSTALLED_EVIDENCE="$EVIDENCE" \
       "$NAME" "${JOURNEY[@]}"
     ;;
   nix)
@@ -566,23 +566,23 @@ case "$SYSTEM" in
       -E "with import <nixpkgs> {}; callPackage ./package.nix {}")
     NATIVE_NODE="$(nix-build --no-out-link -I "nixpkgs=$NIX_SOURCE" '<nixpkgs>' -A nodejs)/bin/node"
     printf '%s\n' "$NIX_SOURCE" "$NATIVE_NODE" > "$EVIDENCE/nix-native-runtime.txt"
-    APP="$(readlink -f "$RUNNER_TEMP/nix/result")/bin/infinitary"
+    APP="$(readlink -f "$RUNNER_TEMP/nix/result")/bin/heygm"
     echo "$APP" > "$EVIDENCE/nix-store-path.txt"
     # The wrapper's git comes from the store, whatever this runner has.
     grep -q '/nix/store/[^/]*-git-[^/]*/bin' "$APP" || fail "the Nix package does not put its git on the search path"
     # The voice helper opens the loader beside the executable first; only
     # nixpkgs' finds NixOS's drivers under /run/opengl-driver (#1614).
-    VULKAN="$(readlink -f "$(dirname "$(dirname "$APP")")/lib/infinitary/libvulkan.so.1")"
+    VULKAN="$(readlink -f "$(dirname "$(dirname "$APP")")/lib/heygm/libvulkan.so.1")"
     echo "$VULKAN" > "$EVIDENCE/nix-libvulkan.txt"
     case "$VULKAN" in
       /nix/store/*-vulkan-loader-*/lib/libvulkan.so.1*) ;;
       *) fail "the Nix package's libvulkan.so.1 is $VULKAN, not nixpkgs' vulkan-loader" ;;
     esac
-    INFINITARY_INSTALLED_APP="$APP" INFINITARY_INSTALLED_VERSION="$VERSION" \
-      INFINITARY_INSTALLED_EVIDENCE="$EVIDENCE" \
-      INFINITARY_INSTALLED_SECRET_POLICY="$(dirname "$(dirname "$APP")")/share/polkit-1/actions/$(basename "$SECRET_POLICY")" \
-      INFINITARY_INSTALLED_SECRET_MODULE="$(dirname "$(dirname "$APP")")/lib/infinitary/resources/app.asar.unpacked/node_modules/koffi" \
-      INFINITARY_INSTALLED_SECRET_NODE="$NATIVE_NODE" \
+    HEYGM_INSTALLED_APP="$APP" HEYGM_INSTALLED_VERSION="$VERSION" \
+      HEYGM_INSTALLED_EVIDENCE="$EVIDENCE" \
+      HEYGM_INSTALLED_SECRET_POLICY="$(dirname "$(dirname "$APP")")/share/polkit-1/actions/$(basename "$SECRET_POLICY")" \
+      HEYGM_INSTALLED_SECRET_MODULE="$(dirname "$(dirname "$APP")")/lib/heygm/resources/app.asar.unpacked/node_modules/koffi" \
+      HEYGM_INSTALLED_SECRET_NODE="$NATIVE_NODE" \
       CI=1 "${JOURNEY[@]}"
     ;;
   *)

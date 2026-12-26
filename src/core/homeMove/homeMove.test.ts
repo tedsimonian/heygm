@@ -760,7 +760,7 @@ describe("moving the first mate to a computer that runs work", () => {
   it("leaves no git cleanup running in a project it copied, which an undo may remove at once", async () => {
     const old = oldHome();
     const to = destination();
-    const trace = join(scratchDir("infinitary-git-trace-"), "trace.json");
+    const trace = join(scratchDir("heygm-git-trace-"), "trace.json");
     vi.stubEnv("GIT_TRACE2_EVENT", trace);
     onTestFinished(() => void vi.unstubAllEnvs());
     const { outgoing, progress } = move(old, to);
@@ -1068,8 +1068,8 @@ describe("moving the first mate to a computer that runs work", () => {
     const other = sep === "\\" ? posix : win32;
     const [oldData, oldHomeDir, elsewhere] =
       other === win32
-        ? ["C:\\Users\\Ada\\AppData\\Roaming\\Infinitary", "C:\\Users\\Ada", "D:\\work\\api"]
-        : ["/home/ada/.config/Infinitary", "/home/ada", "/srv/work/api"];
+        ? ["C:\\Users\\Ada\\AppData\\Roaming\\HeyGM", "C:\\Users\\Ada", "D:\\work\\api"]
+        : ["/home/ada/.config/HeyGM", "/home/ada", "/srv/work/api"];
     const old = oldHome();
     const api = join(old.homeDir, "..", "elsewhere", "api");
     mkdirSync(api, { recursive: true });
@@ -1242,7 +1242,7 @@ describe("moving the first mate to a computer that runs work", () => {
   it("names a destination that stopped answering once, as its own line, and never a task", async () => {
     const old = oldHome();
     const refusal = (key: string) =>
-      `${key} "Fix the footer" cannot move: Infinitary could not read what Mac mini runs.`;
+      `${key} "Fix the footer" cannot move: HeyGM could not read what Mac mini runs.`;
     const { outgoing } = move(old, destination(), {
       localTasks: async () => [
         {
@@ -1264,7 +1264,7 @@ describe("moving the first mate to a computer that runs work", () => {
     const stopped = {
       id: "stopped-answering",
       level: "blocks",
-      text: "Mac mini stopped answering while Infinitary checked it. Try again in a moment.",
+      text: "Mac mini stopped answering while HeyGM checked it. Try again in a moment.",
     };
     const gaps = (await outgoing.ready("mini")).gaps;
     expect(gaps.filter((gap) => gap.level === "blocks")).toEqual([stopped]);
@@ -1294,7 +1294,7 @@ describe("moving the first mate to a computer that runs work", () => {
       stage: "failed",
       text: HOME_MOVE_WORDS.failed(
         "Mac mini",
-        "Mac mini stopped answering while Infinitary checked it. Try again in a moment.",
+        "Mac mini stopped answering while HeyGM checked it. Try again in a moment.",
       ),
     });
     expect(held).toEqual([]);
@@ -1671,7 +1671,7 @@ describe("moving the first mate to a computer that runs work", () => {
 describe("the Ready list's local server programs", () => {
   /** A folder holding one program the destination has, as nvm keeps one Node. */
   function installed() {
-    const bin = join(scratchDir("infinitary-move-programs-"), "v24.13.1", "bin");
+    const bin = join(scratchDir("heygm-move-programs-"), "v24.13.1", "bin");
     mkdirSync(bin, { recursive: true });
     const node = join(bin, "node");
     writeFileSync(node, "#!/bin/sh\n");

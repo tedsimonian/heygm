@@ -56,7 +56,7 @@ export function initAttachmentsDir(dir: string): void {
 }
 
 function rootDir(): string {
-  return attachmentsDir ?? join(tmpdir(), "infinitary-attachments");
+  return attachmentsDir ?? join(tmpdir(), "heygm-attachments");
 }
 
 /** Why a kept copy cannot be read: no file there, or not the bytes recorded when it was kept. */

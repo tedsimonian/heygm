@@ -277,7 +277,7 @@ function seedCodexAccount(userDataDir: string): void {
 /** That account's allowance and its one model, the reading the Models board draws from. */
 function codexQuotaFixture(): string {
   return seedQuotaFixture(
-    scratchDir("infinitary-decisions-quota-"),
+    scratchDir("heygm-decisions-quota-"),
     {
       generatedAt: new Date().toISOString(),
       fetchedAt: Date.now(),
@@ -326,11 +326,11 @@ test.describe("the surface", () => {
 
   test.beforeAll(async () => {
     const fixtureDir = codexQuotaFixture();
-    const userDataDir = scratchDir("infinitary-e2e-decisions-ui-");
+    const userDataDir = scratchDir("heygm-e2e-decisions-ui-");
     seedCodexAccount(userDataDir);
     launched = await launchApp({
       userDataDir,
-      env: { INFINITARY_JEV_URL: stub.url, INFINITARY_QUOTA_FIXTURE_DIR: fixtureDir },
+      env: { HEYGM_JEV_URL: stub.url, HEYGM_QUOTA_FIXTURE_DIR: fixtureDir },
     });
   });
 
@@ -420,7 +420,7 @@ test.describe("the surface", () => {
       await expect(dialog).toHaveCount(0);
 
       await expect
-        .poll(() => page.evaluate(() => window.infinitary.models.decisions()))
+        .poll(() => page.evaluate(() => window.heygm.models.decisions()))
         .toMatchObject({ settings: { answerer: { kind: "native", id: "jev" } } });
 
       // The key is its own 0600 file in its own 0700 directory - never the
@@ -453,7 +453,7 @@ test.describe("the surface", () => {
         .getByRole("menuitem", { name: m.settingsDecisionsRemove({ model: "Jev" }) })
         .click();
       await expect
-        .poll(() => page.evaluate(() => window.infinitary.models.decisions()))
+        .poll(() => page.evaluate(() => window.heygm.models.decisions()))
         .toMatchObject({ settings: { answerer: { kind: "adapted", offering: "auto" } } });
       await closeSettings(page);
 
@@ -482,7 +482,7 @@ test.describe("the surface", () => {
     await expect(dialog).toHaveCount(0);
 
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.models.decisions()))
+      .poll(() => page.evaluate(() => window.heygm.models.decisions()))
       .toMatchObject({ settings: { answerer: { kind: "native", id: "gemini" } } });
     // Its own approval: turning Gemini on never approves Jev.
     const row = readSavedData(
@@ -514,7 +514,7 @@ test.describe("the surface", () => {
   test("a saved choice that cannot answer yet says so, and who answers until when", async () => {
     const { page } = launched;
     await page.evaluate(() =>
-      window.infinitary.models.setDecisions({
+      window.heygm.models.setDecisions({
         version: 1,
         answerer: { kind: "native", id: "jev" },
         egress: {},
@@ -534,7 +534,7 @@ test.describe("the surface", () => {
     await expect(page.getByRole("dialog", { name: "Turn on Jev" })).toBeVisible();
     await page.keyboard.press("Escape");
     await page.evaluate(() =>
-      window.infinitary.models.setDecisions({
+      window.heygm.models.setDecisions({
         version: 1,
         answerer: { kind: "adapted", offering: "auto" },
         egress: {},
@@ -556,12 +556,12 @@ test.describe("the calls", () => {
   async function turnOnJev(): Promise<void> {
     const { page } = launched;
     const view = await page.evaluate(
-      (key) => window.infinitary.models.setDecisionKey("jev", key),
+      (key) => window.heygm.models.setDecisionKey("jev", key),
       STUB_KEY,
     );
     expect(view.natives[0]).toMatchObject({ keyStored: true, consented: true });
     await page.evaluate(() =>
-      window.infinitary.models.setDecisions({
+      window.heygm.models.setDecisions({
         version: 1,
         answerer: { kind: "native", id: "jev" },
         egress: { jev: { enabled: true, consentedVersion: 1 } },
@@ -572,7 +572,7 @@ test.describe("the calls", () => {
   test.beforeAll(async () => {
     launched = await launchApp({
       withMockProvider: true,
-      env: { INFINITARY_JEV_URL: stub.url },
+      env: { HEYGM_JEV_URL: stub.url },
     });
   });
 
@@ -660,14 +660,14 @@ test.describe("the calls", () => {
         timeout: 20_000,
       },
     );
-    const view = await page.evaluate(() => window.infinitary.models.decisions());
+    const view = await page.evaluate(() => window.heygm.models.decisions());
     expect(view.natives[0]?.state).toBe("key-rejected");
   });
 
   test("removing it stops the requests where they stand", async () => {
     const { page, userDataDir } = launched;
     await turnOnJev();
-    await page.evaluate(() => window.infinitary.models.removeDecisionKey("jev"));
+    await page.evaluate(() => window.heygm.models.removeDecisionKey("jev"));
     await expect
       .poll(() => existsSync(join(userDataDir, "decisions", "jev")), { timeout: 10_000 })
       .toBe(false);
@@ -687,15 +687,12 @@ test.describe("the calls", () => {
  * key was the consent.
  */
 test("with Secrets, Jev's key moves in from its file, answers with no question, and is listed as kept for a decision model", async () => {
-  const userDataDir = scratchDir("infinitary-decisions-secrets-");
+  const userDataDir = scratchDir("heygm-decisions-secrets-");
   const keyDir = join(userDataDir, "decisions", "jev");
   // A run without Secrets keeps the key in its file, as every earlier version did.
   const earlier = await launchApp({ userDataDir, withMockProvider: true });
   try {
-    await earlier.page.evaluate(
-      (key) => window.infinitary.models.setDecisionKey("jev", key),
-      STUB_KEY,
-    );
+    await earlier.page.evaluate((key) => window.heygm.models.setDecisionKey("jev", key), STUB_KEY);
     expect(existsSync(join(keyDir, "key"))).toBe(true);
   } finally {
     await earlier.close();
@@ -703,14 +700,14 @@ test("with Secrets, Jev's key moves in from its file, answers with no question, 
   let launched: LaunchedApp | undefined = await launchSecrets({
     userDataDir,
     withMockProvider: true,
-    env: { INFINITARY_JEV_URL: stub.url },
+    env: { HEYGM_JEV_URL: stub.url },
   });
   const savedText = () =>
     readSavedData(userDataDir, (db) =>
       JSON.stringify(db.prepare("SELECT key, value FROM settings").all()),
     );
   const jevKeys = async (page: Page) =>
-    (await page.evaluate(() => window.infinitary.secrets.view())).entries.filter(
+    (await page.evaluate(() => window.heygm.secrets.view())).entries.filter(
       (entry) => entry.consumer === "decision-models",
     );
   try {
@@ -719,7 +716,7 @@ test("with Secrets, Jev's key moves in from its file, answers with no question, 
     await test.step("the earlier file moves into Secrets at start", async () => {
       await expect.poll(() => existsSync(keyDir), { timeout: 20_000 }).toBe(false);
       expect(await jevKeys(page)).toMatchObject([{ label: "Jev key", kept: true }]);
-      const view = await page.evaluate(() => window.infinitary.models.decisions());
+      const view = await page.evaluate(() => window.heygm.models.decisions());
       expect(view.natives[0]).toMatchObject({ id: "jev", keyStored: true });
       expect(savedText()).not.toContain(STUB_KEY);
     });
@@ -731,7 +728,7 @@ test("with Secrets, Jev's key moves in from its file, answers with no question, 
       // default-on uses, and one of them can ask Jev again in the same spawn.
       await page.evaluate(
         (version) =>
-          window.infinitary.models.setDecisions({
+          window.heygm.models.setDecisions({
             version: 1,
             answerer: { kind: "native", id: "jev" },
             egress: { jev: { enabled: true, consentedVersion: version } },
@@ -742,7 +739,7 @@ test("with Secrets, Jev's key moves in from its file, answers with no question, 
       const task = await spawnIn(first, "Sweep the porch");
       expect(stub.seen.slice(before).map((call) => call.bearer)).toEqual([STUB_KEY]);
       expect(shapeOf(task).kind_source).toBe("classifier:jev/jev-1.13.0");
-      const { history } = await page.evaluate(() => window.infinitary.secrets.view());
+      const { history } = await page.evaluate(() => window.heygm.secrets.view());
       expect(history.find((line) => line.state === "completed")).toMatchObject({ signIn: true });
       expect(
         await first.app.evaluate(
@@ -753,7 +750,7 @@ test("with Secrets, Jev's key moves in from its file, answers with no question, 
 
     await test.step("a key given in Settings replaces it in Secrets", async () => {
       const replaced = "ts-live-e2e-1111111111";
-      await page.evaluate((key) => window.infinitary.models.setDecisionKey("jev", key), replaced);
+      await page.evaluate((key) => window.heygm.models.setDecisionKey("jev", key), replaced);
       expect(await jevKeys(page)).toHaveLength(1);
       expect(existsSync(keyDir)).toBe(false);
       expect(savedText()).not.toContain(replaced);
@@ -779,7 +776,7 @@ test("with Secrets, Jev's key moves in from its file, answers with no question, 
       userDataDir,
       withMockProvider: true,
       leftCustody: new Map(slots.map(([slot, bytes]) => [slot, Buffer.from(bytes, "base64")])),
-      env: { INFINITARY_JEV_URL: stub.url, INFINITARY_QUOTA_FIXTURE_DIR: codexQuotaFixture() },
+      env: { HEYGM_JEV_URL: stub.url, HEYGM_QUOTA_FIXTURE_DIR: codexQuotaFixture() },
     });
     launched = second;
 
@@ -807,9 +804,7 @@ test("with Secrets, Jev's key moves in from its file, answers with no question, 
     });
 
     await test.step("Remove forgets it", async () => {
-      const view = await second.page.evaluate(() =>
-        window.infinitary.models.removeDecisionKey("jev"),
-      );
+      const view = await second.page.evaluate(() => window.heygm.models.removeDecisionKey("jev"));
       expect(view.natives[0]).toMatchObject({ keyStored: false });
       expect(await jevKeys(second.page)).toEqual([]);
     });
@@ -827,7 +822,7 @@ test("with Secrets, Jev's key moves in from its file, answers with no question, 
 function claudeQuotaFixture(withCatalog: boolean): string {
   const now = Date.now();
   return seedQuotaFixture(
-    scratchDir("infinitary-decisions-claude-quota-"),
+    scratchDir("heygm-decisions-claude-quota-"),
     {
       generatedAt: new Date(now).toISOString(),
       fetchedAt: now,
@@ -868,7 +863,7 @@ for (const world of [
       mockProvider = await startMockProvider();
       launched = await launchClaudeSeat({
         mockProvider,
-        env: { INFINITARY_QUOTA_FIXTURE_DIR: claudeQuotaFixture(world.withCatalog) },
+        env: { HEYGM_QUOTA_FIXTURE_DIR: claudeQuotaFixture(world.withCatalog) },
       });
     });
 
@@ -924,7 +919,7 @@ test("a chosen model answers decisions in use or not, and a chosen model that is
   const mockProvider = await startMockProvider();
   const launched = await launchClaudeSeat({
     mockProvider,
-    env: { INFINITARY_QUOTA_FIXTURE_DIR: claudeQuotaFixture(true) },
+    env: { HEYGM_QUOTA_FIXTURE_DIR: claudeQuotaFixture(true) },
   });
   const { page, userDataDir } = launched;
   const askedModels = () =>
@@ -948,7 +943,7 @@ test("a chosen model answers decisions in use or not, and a chosen model that is
   };
   try {
     const chosen = "claude-sonnet-5-5";
-    const before = await page.evaluate(() => window.infinitary.models.slots());
+    const before = await page.evaluate(() => window.heygm.models.slots());
     const row = before.models.find(
       (model) => model.provider === "anthropic-claude" && model.id === chosen,
     );
@@ -956,7 +951,7 @@ test("a chosen model answers decisions in use or not, and a chosen model that is
     for (const slot of row.slots) {
       await page.evaluate(
         ([key, level]) =>
-          window.infinitary.models.setSlotMembership(key as string, level as "medium", false),
+          window.heygm.models.setSlotMembership(key as string, level as "medium", false),
         [`anthropic-claude/${chosen}`, slot],
       );
     }
@@ -966,7 +961,7 @@ test("a chosen model answers decisions in use or not, and a chosen model that is
       .getByRole("button", { name: `Answer decisions with ${row.label}`, exact: true })
       .click();
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.models.decisions())).pinned)
+      .poll(async () => (await page.evaluate(() => window.heygm.models.decisions())).pinned)
       .toBe("ready");
     await expect(group).toContainText(row.label);
     await page.keyboard.press("Escape");
@@ -978,16 +973,14 @@ test("a chosen model answers decisions in use or not, and a chosen model that is
     const gone = "claude-sonnet-4-5";
     await page.evaluate(
       (offering) =>
-        window.infinitary.models.setDecisions({
+        window.heygm.models.setDecisions({
           version: 1,
           answerer: { kind: "adapted", offering },
           egress: {},
         }),
       `anthropic-claude/${gone}`,
     );
-    expect((await page.evaluate(() => window.infinitary.models.decisions())).pinned).toBe(
-      "fallback",
-    );
+    expect((await page.evaluate(() => window.heygm.models.decisions())).pinned).toBe("fallback");
     const reopened = await openDecisions();
     await expect(reopened.locator('[data-decision-row="answerer"]')).toBeVisible();
     await expect(reopened).not.toContainText(gone);
@@ -1007,7 +1000,7 @@ test("OpenRouter selection uses its account, records what served it, remembers c
   // the call, which is not Pi's catalog price for the same tokens.
   local.served = "typesafe/jev-1.13-20260917";
   local.cost = 0.0000317;
-  const userDataDir = scratchDir("infinitary-e2e-openrouter-decisions-");
+  const userDataDir = scratchDir("heygm-e2e-openrouter-decisions-");
   const accountId = "acct_openrouter_decisions";
 
   seedAccountStore(userDataDir, "openrouter", accountId, { recursive: true, mode: 0o700 });
@@ -1034,7 +1027,7 @@ test("OpenRouter selection uses its account, records what served it, remembers c
     { mode: 0o600 },
   );
   const fixtureDir = seedQuotaFixture(
-    scratchDir("infinitary-openrouter-decisions-quota-"),
+    scratchDir("heygm-openrouter-decisions-quota-"),
     {
       generatedAt: new Date().toISOString(),
       fetchedAt: Date.now(),
@@ -1056,8 +1049,8 @@ test("OpenRouter selection uses its account, records what served it, remembers c
     },
   );
   const env = {
-    INFINITARY_QUOTA_FIXTURE_DIR: fixtureDir,
-    INFINITARY_OPENROUTER_DECISIONS_BASE_URL: local.url.replace(/\/systemone$/, ""),
+    HEYGM_QUOTA_FIXTURE_DIR: fixtureDir,
+    HEYGM_OPENROUTER_DECISIONS_BASE_URL: local.url.replace(/\/systemone$/, ""),
   };
   const modelsJson = (port: number) => {
     const config = JSON.parse(mockModelsJson(port));
@@ -1066,7 +1059,7 @@ test("OpenRouter selection uses its account, records what served it, remembers c
   };
   let launched = await launchApp({ userDataDir, withMockProvider: true, modelsJson, env });
   await launched.page.evaluate(() =>
-    window.infinitary.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
+    window.heygm.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
   );
   const open = async () => {
     const page = launched.page;
@@ -1086,7 +1079,7 @@ test("OpenRouter selection uses its account, records what served it, remembers c
   try {
     let group = await open();
     const offered = (
-      await launched.page.evaluate(() => window.infinitary.models.decisions())
+      await launched.page.evaluate(() => window.heygm.models.decisions())
     ).providers?.find((entry) => entry.provider === "openrouter")?.models;
     expect(offered).toBeDefined();
     expect(offered?.length).toBeGreaterThan(0);
@@ -1138,7 +1131,7 @@ test("OpenRouter selection uses its account, records what served it, remembers c
       m.settingsDecisionsCannotAnswer(),
     );
     expect(
-      (await launched.page.evaluate(() => window.infinitary.models.decisions())).settings.answerer,
+      (await launched.page.evaluate(() => window.heygm.models.decisions())).settings.answerer,
     ).toEqual({ kind: "provider", provider: "openrouter", model: "typesafe/jev-1.13" });
     await expectProviderPick(group, "openrouter", jev.name);
     await launched.page.keyboard.press("Escape");
@@ -1189,14 +1182,14 @@ test("OpenRouter selection uses its account, records what served it, remembers c
     });
     // The row's last answer belongs to the pick, whichever model served it.
     expect(
-      (await launched.page.evaluate(() => window.infinitary.models.decisions())).providers?.find(
+      (await launched.page.evaluate(() => window.heygm.models.decisions())).providers?.find(
         (entry) => entry.provider === "openrouter",
       )?.last,
     ).toMatchObject({ value: "chore", tokens: 412 });
     await launched.close();
     launched = await launchApp({ userDataDir, withMockProvider: true, modelsJson, env });
     await launched.page.evaluate(() =>
-      window.infinitary.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
+      window.heygm.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
     );
     group = await open();
     await expectProviderPick(group, "openrouter", jev.name);
@@ -1225,8 +1218,8 @@ test("OpenRouter selection uses its account, records what served it, remembers c
       .info()
       .attach("OpenRouter decision journey", { path: journey, contentType: "application/json" });
     // Signing out removes the choice without removing the stored pick.
-    await launched.page.evaluate((id) => window.infinitary.accounts.remove(id), accountId);
-    const signedOut = await launched.page.evaluate(() => window.infinitary.models.decisions());
+    await launched.page.evaluate((id) => window.heygm.accounts.remove(id), accountId);
+    const signedOut = await launched.page.evaluate(() => window.heygm.models.decisions());
     expect(signedOut.providers).toEqual([]);
     expect(signedOut.settings.answerer).toEqual({
       kind: "provider",
@@ -1249,7 +1242,7 @@ test("OpenRouter selection uses its account, records what served it, remembers c
 // in to the right providers". A provider turned on with Settings open turns ready in place.
 test("an OpenRouter sign-in turned on with Settings open turns its decision models ready in place", async () => {
   const local = await startStubJev();
-  const userDataDir = scratchDir("infinitary-e2e-openrouter-turns-ready-");
+  const userDataDir = scratchDir("heygm-e2e-openrouter-turns-ready-");
   const accountId = "acct_openrouter_turns_ready";
   seedCodexAccount(userDataDir);
   seedAccountStore(userDataDir, "openrouter", accountId, { recursive: true, mode: 0o700 });
@@ -1294,8 +1287,8 @@ test("an OpenRouter sign-in turned on with Settings open turns its decision mode
     withMockProvider: true,
     modelsJson,
     env: {
-      INFINITARY_QUOTA_FIXTURE_DIR: codexQuotaFixture(),
-      INFINITARY_OPENROUTER_DECISIONS_BASE_URL: local.url.replace(/\/systemone$/, ""),
+      HEYGM_QUOTA_FIXTURE_DIR: codexQuotaFixture(),
+      HEYGM_OPENROUTER_DECISIONS_BASE_URL: local.url.replace(/\/systemone$/, ""),
     },
   });
   const { page } = launched;
@@ -1314,7 +1307,7 @@ test("an OpenRouter sign-in turned on with Settings open turns its decision mode
     });
 
     await test.step("turning the sign-in on lists its decision models without reopening Settings", async () => {
-      await page.evaluate((id) => window.infinitary.accounts.setEnabled(id, true), accountId);
+      await page.evaluate((id) => window.heygm.accounts.setEnabled(id, true), accountId);
       await expect(openrouter).toHaveAttribute("data-state", "ready", { timeout: 20_000 });
       await regionShot(openrouter, test.info().outputPath("decisions-openrouter-ready.png"));
     });
@@ -1327,7 +1320,7 @@ test("an OpenRouter sign-in turned on with Settings open turns its decision mode
       const dialog = page.getByRole("dialog", { name: "Turn on Jev 1.13 through OpenRouter" });
       await dialog.getByRole("button", { name: "Turn on", exact: true }).click();
       await expect
-        .poll(() => page.evaluate(() => window.infinitary.models.decisions()))
+        .poll(() => page.evaluate(() => window.heygm.models.decisions()))
         .toMatchObject({
           settings: {
             answerer: { kind: "provider", provider: "openrouter", model: "typesafe/jev-1.13" },
@@ -1354,7 +1347,7 @@ test("OpenCode Go's decision model is chosen from its own row, named with its co
   test.setTimeout(180_000);
   const local = await startStubJev();
   local.served = "jev-1.14.0";
-  const userDataDir = scratchDir("infinitary-e2e-opencode-go-decisions-");
+  const userDataDir = scratchDir("heygm-e2e-opencode-go-decisions-");
   const accountId = "acct_opencode_go_decisions";
   const goKey = "fake-opencode-go-decisions";
   seedAccountStore(userDataDir, OPENCODE_GO_PROVIDER_ID, accountId, {
@@ -1384,7 +1377,7 @@ test("OpenCode Go's decision model is chosen from its own row, named with its co
     { mode: 0o600 },
   );
   const fixtureDir = seedQuotaFixture(
-    scratchDir("infinitary-opencode-go-decisions-quota-"),
+    scratchDir("heygm-opencode-go-decisions-quota-"),
     {
       generatedAt: new Date().toISOString(),
       fetchedAt: Date.now(),
@@ -1416,18 +1409,18 @@ test("OpenCode Go's decision model is chosen from its own row, named with its co
     withMockProvider: true,
     modelsJson,
     env: {
-      INFINITARY_QUOTA_FIXTURE_DIR: fixtureDir,
-      INFINITARY_OPENCODE_GO_DECISIONS_BASE_URL: local.url.replace(/\/systemone$/, ""),
+      HEYGM_QUOTA_FIXTURE_DIR: fixtureDir,
+      HEYGM_OPENCODE_GO_DECISIONS_BASE_URL: local.url.replace(/\/systemone$/, ""),
     },
   });
   try {
     const { page } = launched;
     await page.evaluate(() =>
-      window.infinitary.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
+      window.heygm.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
     );
-    const offered = (
-      await page.evaluate(() => window.infinitary.models.decisions())
-    ).providers?.find((entry) => entry.provider === OPENCODE_GO_PROVIDER_ID)?.models;
+    const offered = (await page.evaluate(() => window.heygm.models.decisions())).providers?.find(
+      (entry) => entry.provider === OPENCODE_GO_PROVIDER_ID,
+    )?.models;
     // The captain chose to offer all three of Go's decision models, with no scoring run first,
     // in the order Pi 1.8.0's opencode-go catalog lists them.
     expect(offered?.map((model) => model.id)).toEqual([
@@ -1486,8 +1479,8 @@ test("OpenCode Go's decision model is chosen from its own row, named with its co
     expect(shapeOf(failed).kind_detail).toContain("decision model opencode-go failed: no-credit");
     expect(String(shapeOf(failed).kind_source)).not.toMatch(/^classifier:opencode-go\/jev/);
     // Signing out of Go hides its choice and keeps the stored pick.
-    await page.evaluate((id) => window.infinitary.accounts.remove(id), accountId);
-    const signedOut = await page.evaluate(() => window.infinitary.models.decisions());
+    await page.evaluate((id) => window.heygm.accounts.remove(id), accountId);
+    const signedOut = await page.evaluate(() => window.heygm.models.decisions());
     expect(signedOut.providers).toEqual([]);
     expect(signedOut.settings.answerer).toEqual({
       kind: "provider",
@@ -1592,7 +1585,7 @@ test.describe("Gemini Decision 1", () => {
   async function turnOnGemini(): Promise<void> {
     const { page } = launched;
     const view = await page.evaluate(
-      (key) => window.infinitary.models.setDecisionKey("gemini", key),
+      (key) => window.heygm.models.setDecisionKey("gemini", key),
       GEMINI_KEY,
     );
     expect(view.natives.find((native) => native.id === "gemini")).toMatchObject({
@@ -1600,7 +1593,7 @@ test.describe("Gemini Decision 1", () => {
       consented: true,
     });
     await page.evaluate(() =>
-      window.infinitary.models.setDecisions({
+      window.heygm.models.setDecisions({
         version: 1,
         answerer: { kind: "native", id: "gemini" },
         egress: { gemini: { enabled: true, consentedVersion: 1 } },
@@ -1612,7 +1605,7 @@ test.describe("Gemini Decision 1", () => {
     gemini = await startStubGemini();
     launched = await launchApp({
       withMockProvider: true,
-      env: { INFINITARY_GEMINI_DECISIONS_URL: gemini.url },
+      env: { HEYGM_GEMINI_DECISIONS_URL: gemini.url },
     });
   });
 
@@ -1670,7 +1663,7 @@ test.describe("Gemini Decision 1", () => {
       "decision model gemini failed: http-403",
     );
     expect(readReasons(userDataDir, task.id).join("\n")).toContain("decision model gemini failed");
-    const view = await page.evaluate(() => window.infinitary.models.decisions());
+    const view = await page.evaluate(() => window.heygm.models.decisions());
     expect(view.natives.find((native) => native.id === "gemini")?.state).toBe("ready");
   });
 
@@ -1682,7 +1675,7 @@ test.describe("Gemini Decision 1", () => {
     await expect(
       feedLine(page, decisionKeyRejectedNote(decisionModelRow("gemini").name)),
     ).toBeVisible({ timeout: 20_000 });
-    const view = await page.evaluate(() => window.infinitary.models.decisions());
+    const view = await page.evaluate(() => window.heygm.models.decisions());
     expect(view.natives.find((native) => native.id === "gemini")?.state).toBe("key-rejected");
   });
 
@@ -1690,7 +1683,7 @@ test.describe("Gemini Decision 1", () => {
     const { page, userDataDir } = launched;
     await turnOnGemini();
     expect(existsSync(join(userDataDir, "decisions", "gemini"))).toBe(true);
-    await page.evaluate(() => window.infinitary.models.removeDecisionKey("gemini"));
+    await page.evaluate(() => window.heygm.models.removeDecisionKey("gemini"));
     await expect
       .poll(() => existsSync(join(userDataDir, "decisions", "gemini")), { timeout: 10_000 })
       .toBe(false);

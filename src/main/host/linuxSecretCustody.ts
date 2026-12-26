@@ -152,12 +152,12 @@ export type LinuxSecretCustody = SecretCustody & {
 };
 
 const LABEL: Record<CustodySlot, string> = {
-  root: "Infinitary Secrets root key",
-  "authority-head": "Infinitary Secrets rules check",
+  root: "HeyGM Secrets root key",
+  "authority-head": "HeyGM Secrets rules check",
   // i18n-exempt: an item's name in the person's keyring, kept beside its English siblings' names
-  "task-uses-head": "Infinitary Secrets task access check",
-  "post-quantum": "Infinitary Standby Secrets post-quantum lock",
-  "forge-sign-ins": "Infinitary sign-ins where projects live",
+  "task-uses-head": "HeyGM Secrets task access check",
+  "post-quantum": "HeyGM Standby Secrets post-quantum lock",
+  "forge-sign-ins": "HeyGM sign-ins where projects live",
 };
 /**
  * What Unlock and setup wait on. `task-uses-head` is left out: it is missing
@@ -552,7 +552,7 @@ function bindLibsecret(): LibsecretService {
   const glib = koffi.load("libglib-2.0.so.0");
   const gio = koffi.load("libgio-2.0.so.0");
   const objects = koffi.load("libgobject-2.0.so.0");
-  const GError = koffi.struct("InfinitarySecretsGError", {
+  const GError = koffi.struct("HeyGMSecretsGError", {
     domain: "uint32",
     code: "int",
     message: "void *",
@@ -667,7 +667,7 @@ function bindLibsecret(): LibsecretService {
   // This call runs on the main thread and completes on the default GLib main
   // context, which Electron's main thread runs; nothing waits on it.
   // i18n-exempt: a C function type, GIO's GAsyncReadyCallback
-  const asyncReadyType = "void InfinitarySecretsAsyncReady(void *source, void *result, void *data)";
+  const asyncReadyType = "void HeyGMSecretsAsyncReady(void *source, void *result, void *data)";
   const asyncReady = koffi.proto(asyncReadyType);
   const createCollection = secret.func("secret_collection_create", "void", [
     "void *",
@@ -683,7 +683,7 @@ function bindLibsecret(): LibsecretService {
     outPointer,
   ]);
 
-  const schemaName = "app.infinitary.Secrets";
+  const schemaName = "app.heygm.Secrets";
   // SECRET_SCHEMA_DONT_MATCH_NAME: searches match store and slot alone. GNOME
   // Keyring loads a keyring that is locked at its start without each item's
   // plain xdg:schema, so a search naming the schema finds nothing there and a

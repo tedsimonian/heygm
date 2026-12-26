@@ -27,8 +27,8 @@ import { gitStarts } from "./gitStarts";
  * account on any forge behind it, so where a project lives links these
  * commits to nobody.
  */
-export const APP_GIT_NAME = "Infinitary";
-export const APP_GIT_EMAIL = "infinitary@localhost";
+export const APP_GIT_NAME = "HeyGM";
+export const APP_GIT_EMAIL = "heygm@localhost";
 
 export const APP_GIT_IDENTITY = [
   "-c",
@@ -206,7 +206,7 @@ export async function withWorktreeFiles<T>(
 }
 
 /** Only app-owned task branches get a saved native remote; no repository format changes. */
-export const taskRemoteName = (branch: string): string => `infinitary-${branch}`;
+export const taskRemoteName = (branch: string): string => `heygm-${branch}`;
 
 /**
  * Pin each live working copy to its own task remote. A copy given `remote` is
@@ -307,7 +307,7 @@ export function setManagedOriginPush(repo: string, push: string): Promise<void> 
         await unsetConfig(repo, ["config", "--file", lock, "--unset-all", "remote.origin.pushurl"]);
         await appendFile(
           lock,
-          `\n[remote "origin"]\n\tpushurl = ${gitConfigValue(push)}\n[infinitary]\n\tcontributionPush = ${gitConfigValue(push)}\n\tcontributionPushPrevious = ${gitConfigValue(JSON.stringify(previous))}\n`,
+          `\n[remote "origin"]\n\tpushurl = ${gitConfigValue(push)}\n[heygm]\n\tcontributionPush = ${gitConfigValue(push)}\n\tcontributionPushPrevious = ${gitConfigValue(JSON.stringify(previous))}\n`,
         );
       },
       true,
@@ -320,11 +320,11 @@ export function clearManagedOriginPush(repo: string): Promise<void> {
     const file = await git(repo, ["rev-parse", "--path-format=absolute", "--git-path", "config"]);
     await editGitConfig(file, async (lock) => {
       const scope = ["--file", lock];
-      const managed = (await configValues(repo, scope, "infinitary.contributionPush"))[0];
+      const managed = (await configValues(repo, scope, "heygm.contributionPush"))[0];
       if (managed === undefined) return;
       const pushes = await configValues(repo, scope, "remote.origin.pushurl");
       const saved: unknown = JSON.parse(
-        (await configValues(repo, scope, "infinitary.contributionPushPrevious"))[0] ?? "[]",
+        (await configValues(repo, scope, "heygm.contributionPushPrevious"))[0] ?? "[]",
       );
       if (!Array.isArray(saved) || saved.some((value) => typeof value !== "string"))
         throw new Error("The saved project push configuration is unreadable.");
@@ -334,8 +334,8 @@ export function clearManagedOriginPush(repo: string): Promise<void> {
           : pushes.filter((value) => value !== managed);
       for (const key of [
         "remote.origin.pushurl",
-        "infinitary.contributionPush",
-        "infinitary.contributionPushPrevious",
+        "heygm.contributionPush",
+        "heygm.contributionPushPrevious",
       ])
         await unsetConfig(repo, ["config", "--file", lock, "--unset-all", key]);
       if (retained.length)
@@ -372,7 +372,7 @@ export function placeMovedPushes(
   const managed = remotes.find(({ name }) => name === "origin")?.managedPush;
   if (managed)
     lines.push(
-      "[infinitary]",
+      "[heygm]",
       `\tcontributionPush = ${gitConfigValue(managed.push)}`,
       `\tcontributionPushPrevious = ${gitConfigValue(JSON.stringify(managed.previous))}`,
     );
@@ -683,7 +683,7 @@ export async function generatedPaths(
     await git(repoDir, [
       "rev-parse",
       "--git-path",
-      `infinitary-generated-${randomUUID().slice(0, 8)}.index`,
+      `heygm-generated-${randomUUID().slice(0, 8)}.index`,
     ]),
   );
   const env = { GIT_INDEX_FILE: index };

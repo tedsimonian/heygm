@@ -36,7 +36,7 @@ async function holdAndSpeak(page: Page): Promise<void> {
 }
 
 test("Dictation off ends a voice helper stuck on a recording, and the next hold answers in a fresh one", async () => {
-  const stuck = scratchDir("infinitary-voice-stuck-");
+  const stuck = scratchDir("heygm-voice-stuck-");
   const app = await launchApp({
     withMockProvider: true,
     voiceTranscript: TRANSCRIPT,
@@ -58,13 +58,13 @@ test("Dictation off ends a voice helper stuck on a recording, and the next hold 
     const dictation = page.getByRole("switch", { name: "Dictation", exact: true });
     await dictation.click();
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.settings.getDictation()))
+      .poll(() => page.evaluate(() => window.heygm.settings.getDictation()))
       .toMatchObject({ enabled: false });
     await expect.poll(() => running(stuckHelper), { timeout: 20_000 }).toBe(false);
 
     await dictation.click();
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.settings.getDictation()))
+      .poll(() => page.evaluate(() => window.heygm.settings.getDictation()))
       .toMatchObject({ enabled: true });
     await page.keyboard.press("Escape");
     await expect(input).toBeVisible();
@@ -72,9 +72,9 @@ test("Dictation off ends a voice helper stuck on a recording, and the next hold 
     await expect(input).toHaveValue(`${TRANSCRIPT} `);
     const freshHelper = helperPids(stuck).at(-1) ?? 0;
     expect(freshHelper).not.toBe(stuckHelper);
-    if (process.env.INFINITARY_TASK_EVIDENCE_DIR) {
+    if (process.env.HEYGM_TASK_EVIDENCE_DIR) {
       await page.screenshot({
-        path: join(process.env.INFINITARY_TASK_EVIDENCE_DIR, "fresh-helper-transcript.png"),
+        path: join(process.env.HEYGM_TASK_EVIDENCE_DIR, "fresh-helper-transcript.png"),
         animations: "disabled",
       });
     }

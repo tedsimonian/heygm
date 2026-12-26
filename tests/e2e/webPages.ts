@@ -12,7 +12,7 @@ export type PageRequest = {
 /**
  * Stand-in public web pages on this computer, for an unsafe data reader's
  * web_read (docs/agents-reach.md, "Web pages"): the app reaches them through
- * `INFINITARY_WEB_READ_HOSTS`, naming each by the origin this answers with.
+ * `HEYGM_WEB_READ_HOSTS`, naming each by the origin this answers with.
  * `pages` maps a name to its paths and each path's HTML; any other answers 404.
  */
 export async function startPageStandIn(

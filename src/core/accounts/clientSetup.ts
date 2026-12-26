@@ -46,8 +46,8 @@ export async function runClientInstaller(
 ): Promise<void> {
   const windows = platform === "win32";
   const file = windows ? "install.ps1" : "install.sh";
-  const cwd = await mkdtemp(join(tmpdir(), "infinitary-setup-"));
-  // Codex also reads /dev/tty when Infinitary runs from a terminal, even with stdin closed.
+  const cwd = await mkdtemp(join(tmpdir(), "heygm-setup-"));
+  // Codex also reads /dev/tty when HeyGM runs from a terminal, even with stdin closed.
   const env = hostEnv(client === "codex" ? { CODEX_NON_INTERACTIVE: "1" } : {});
   const options = { cwd, env, windowsHide: true, timeout: 5 * 60_000 };
   try {

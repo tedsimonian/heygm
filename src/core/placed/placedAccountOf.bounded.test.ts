@@ -121,7 +121,7 @@ async function settle(): Promise<void> {
 /** Each read, after the order's steps so far, that named another account than the conversation is bound to there. */
 async function misreads(order: readonly Step[], startsOpen: boolean): Promise<string[]> {
   const task = "t-skill-packs";
-  const paths = appPathsFor("/nowhere/infinitary-placed-account-of");
+  const paths = appPathsFor("/nowhere/heygm-placed-account-of");
   const db = freshDatabase();
   const tasks = new TaskService({ db, now: () => Date.now() });
   seedTask(tasks, { id: task, title: "Skill packs", status: "running", deviceId: THERE });

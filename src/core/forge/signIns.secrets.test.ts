@@ -100,7 +100,7 @@ function keyHost(token: string): ForgeSignInProvider {
 }
 
 function setup(provider: ForgeSignInProvider, servers: ForgeServer[] = []) {
-  const root = join(scratchDir("infinitary-forges-secrets-"), "forges");
+  const root = join(scratchDir("heygm-forges-secrets-"), "forges");
   const store = new WatchedStore(root);
   const secrets = integrationKeys();
   let clock = START;

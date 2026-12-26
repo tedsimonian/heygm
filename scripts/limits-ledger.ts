@@ -694,7 +694,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   // A home built before plan-parts-uncapped reads at most 12 parts; this build declares no count of its own.
   "src/core/helper/toolCallbacks.ts": {
     OLDER_HOME_PLAN_PARTS_MAX: outside(
-      "refused in words naming 12 and the older home: declare the rest on a later plan card, or update Infinitary on the home",
+      "refused in words naming 12 and the older home: declare the rest on a later plan card, or update HeyGM on the home",
     ),
   },
   "src/core/hostEnv.ts": {
@@ -771,7 +771,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/core/phonePush.ts": {
     APPLE_PAYLOAD_LIMIT: outside(
-      "a withdrawal names the pushes that fit, still-to-go ones first and the rest in the next; when Infinitary opens, the phone removes notifications for cards no longer on the stage or already seen; the widget's facts keep their counts and name the rows that fit, and the app's own record names the rest once it opens",
+      "a withdrawal names the pushes that fit, still-to-go ones first and the rest in the next; when HeyGM opens, the phone removes notifications for cards no longer on the stage or already seen; the widget's facts keep their counts and name the rows that fit, and the app's own record names the rest once it opens",
     ),
   },
   "src/core/observe/liveBuffer.ts": {

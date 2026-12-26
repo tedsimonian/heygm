@@ -8,7 +8,7 @@ import { MAC_ONLY_TAG } from "./tags";
 
 /**
  * Microphone access is a line under the input, never a card
- * (docs/composer.md, "Voice"). INFINITARY_MIC_ACCESS stands in for macOS's
+ * (docs/composer.md, "Voice"). HEYGM_MIC_ACCESS stands in for macOS's
  * answer, and a getUserMedia held open stands in for its prompt.
  */
 
@@ -44,7 +44,7 @@ async function standInForMac(page: Page, ask: boolean): Promise<void> {
 
 function setMacAnswer(launched: LaunchedApp, access: MicAccess): Promise<void> {
   return launched.app.evaluate((_electron, value) => {
-    process.env.INFINITARY_MIC_ACCESS = value;
+    process.env.HEYGM_MIC_ACCESS = value;
   }, access);
 }
 
@@ -92,12 +92,12 @@ test("while macOS asks, a line under the input explains, no card covers the Firs
 }, async () => {
   const launched = await launchApp({
     withMockProvider: true,
-    env: { INFINITARY_MIC_ACCESS: "not-determined" },
+    env: { HEYGM_MIC_ACCESS: "not-determined" },
   });
   try {
     const { page } = launched;
     await expect(page.getByPlaceholder(hintOnThisComputer(m.shellPromptVoice))).toBeVisible();
-    const cardsBefore = await page.evaluate(() => window.infinitary.cards.list());
+    const cardsBefore = await page.evaluate(() => window.heygm.cards.list());
     await standInForMac(page, true);
     const asking = page.locator('[data-voice-notice="mic-asking"]');
 
@@ -107,7 +107,7 @@ test("while macOS asks, a line under the input explains, no card covers the Firs
       "data-screen-label",
       "Listening",
     );
-    expect(await page.evaluate(() => window.infinitary.cards.list())).toEqual(cardsBefore);
+    expect(await page.evaluate(() => window.heygm.cards.list())).toEqual(cardsBefore);
 
     // Allow: the line goes by itself and listening goes on.
     await answerMac(launched, true);
@@ -116,7 +116,7 @@ test("while macOS asks, a line under the input explains, no card covers the Firs
     await page.keyboard.press("Escape");
     await page.keyboard.up("AltRight");
     await expect(page.getByRole("button", { name: "Abandon" })).toHaveCount(0);
-    expect(await page.evaluate(() => window.infinitary.cards.list())).toEqual(cardsBefore);
+    expect(await page.evaluate(() => window.heygm.cards.list())).toEqual(cardsBefore);
   } finally {
     await launched.close();
   }
@@ -127,7 +127,7 @@ test("Don't Allow leaves a line that leads to System Settings, and access turned
 }, async () => {
   const launched = await launchApp({
     withMockProvider: true,
-    env: { INFINITARY_MIC_ACCESS: "not-determined" },
+    env: { HEYGM_MIC_ACCESS: "not-determined" },
   });
   try {
     const { page } = launched;

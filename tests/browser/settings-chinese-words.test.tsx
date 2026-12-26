@@ -66,7 +66,7 @@ const ENGLISH_LEFT: Record<Tab, readonly string[]> = {
     "Where your projects live",
     "Connections",
     "MCP server",
-    "Infinitary command",
+    "HeyGM command",
     "Lets your own programs and AI agents",
     "Private sites",
     "Sites on your office, home or VPN network",

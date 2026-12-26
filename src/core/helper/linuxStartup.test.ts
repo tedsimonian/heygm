@@ -59,7 +59,7 @@ describe("Linux automatic startup facts", () => {
     ).toBe("unknown");
   });
   it("reads the runtime marker and keeps unreadable facts unknown", () => {
-    const dir = scratchDir("infinitary-systemd-runtime-");
+    const dir = scratchDir("heygm-systemd-runtime-");
     expect(systemdRuntime(join(dir, "absent"))).toBe("unavailable");
     mkdirSync(join(dir, "system"));
     expect(systemdRuntime(join(dir, "system"))).toBe("systemd");
@@ -76,7 +76,7 @@ describe("Linux worker setup and reconnect classification", () => {
     user: boolean;
     restart?: boolean;
   }) {
-    const homeDir = scratchDir("infinitary-linux-background-");
+    const homeDir = scratchDir("heygm-linux-background-");
     const calls: string[][] = [];
     const context: BackgroundContext = {
       homeDir,
@@ -119,11 +119,8 @@ describe("Linux worker setup and reconnect classification", () => {
       writeInstalled(context.dataDir, {
         app: null,
         service: {
-          label: "com.getinfinitary.infinitary.dev.work.service",
-          file: join(
-            context.homeDir,
-            ".config/systemd/user/com.getinfinitary.infinitary.dev.work.service",
-          ),
+          label: "com.heygm.heygm.dev.work.service",
+          file: join(context.homeDir, ".config/systemd/user/com.heygm.heygm.dev.work.service"),
         },
       });
       expect(
@@ -139,7 +136,7 @@ describe("Linux worker setup and reconnect classification", () => {
       });
       expect(
         await startInBackground(context, {
-          launcher: { executable: "/opt/infinitary/infinitary", args: [] },
+          launcher: { executable: "/opt/heygm/heygm", args: [] },
           env: {},
           app: null,
         }),
@@ -166,7 +163,7 @@ describe("Linux worker setup and reconnect classification", () => {
         user: expected === "running" || expected === "failed",
         restart: expected !== "failed",
       });
-      const label = "com.getinfinitary.infinitary.dev.work.service";
+      const label = "com.heygm.heygm.dev.work.service";
       const service = { label, file: join(context.homeDir, ".config/systemd/user", label) };
       expect(await restartInBackground(context, service)).toBe(expected);
       const restarted = calls.filter((args) => args.includes("restart"));

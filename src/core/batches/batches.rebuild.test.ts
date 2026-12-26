@@ -547,7 +547,7 @@ describe("a change rebuilt while it waits", () => {
         members: [{ ...PARSER, commit: "1".repeat(40) }],
         leftOut: [],
       } satisfies Combined,
-      { branch: "infinitary-batch/31", at: 5_000 },
+      { branch: "heygm-batch/31", at: 5_000 },
     );
     let record: BatchRecord = {
       ...line.reduce(enqueue, pushed),
@@ -712,7 +712,7 @@ describe("a change rebuilt while it waits", () => {
       taskId: LEGEND.taskId,
       head: LEGEND.head,
       on: PRACTICE,
-      branch: "refs/infinitary/practice/0a1b2c3d",
+      branch: "refs/heygm/practice/0a1b2c3d",
       members: stacked.onBatch.members,
       at: 6_000,
       practice: true as const,

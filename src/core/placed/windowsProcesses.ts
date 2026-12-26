@@ -333,7 +333,7 @@ export function jobProcessIds(buffer: Buffer): number[] | null {
 
 /** The job's name: its leader's number and birth, so a later program with that number gets its own. */
 export function jobName(pid: number, started: string): string {
-  return `Local\\Infinitary-group-${pid}-${started.replace(/^win:/, "")}`;
+  return `Local\\HeyGM-group-${pid}-${started.replace(/^win:/, "")}`;
 }
 
 /**
@@ -341,7 +341,7 @@ export function jobName(pid: number, started: string): string {
  * restarts reopens the crew job a program it left running is still held in.
  */
 export function crewJobName(key: string): string {
-  return `Local\\Infinitary-crew-${createHash("sha256").update(key).digest("hex").slice(0, 16)}`;
+  return `Local\\HeyGM-crew-${createHash("sha256").update(key).digest("hex").slice(0, 16)}`;
 }
 
 /** A task program's job, as the app saves it to find again after a restart. */

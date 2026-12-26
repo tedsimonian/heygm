@@ -68,7 +68,7 @@ async function hold(
   words: string[],
   options: { stubborn?: boolean } = {},
 ): Promise<Holder> {
-  const dir = scratchDir("infinitary-take-over-holder-");
+  const dir = scratchDir("heygm-take-over-holder-");
   const script = join(dir, "holder.cjs");
   const log = join(dir, "holder.log");
   writeFileSync(script, HOLDER);
@@ -94,8 +94,8 @@ function stillRunning(holder: Holder): boolean {
 }
 
 function olderFolder() {
-  const appData = scratchDir("infinitary-take-over-");
-  const homeDir = scratchDir("infinitary-take-over-home-");
+  const appData = scratchDir("heygm-take-over-");
+  const homeDir = scratchDir("heygm-take-over-home-");
   const from = join(appData, "firstmate-3000");
   const work = join(from, "work");
   mkdirSync(work, { recursive: true });
@@ -167,9 +167,10 @@ describe("taking over from the older copy that holds the saved work", () => {
   it("never stops a process that is not ours", async () => {
     const at = olderFolder();
     const holder = await started(at.from, ["work", "run"]);
-    expect(
-      await takeOverOlderCopy(at.from, { ...at.deps, programs: ["Infinitary", "infinitary"] }),
-    ).toEqual({ kind: "left", why: "not-ours" });
+    expect(await takeOverOlderCopy(at.from, { ...at.deps, programs: ["HeyGM", "heygm"] })).toEqual({
+      kind: "left",
+      why: "not-ours",
+    });
     expect(stillRunning(holder)).toBe(true);
     expect(holder.said()).toEqual(["holding"]);
     expect(at.asked).toEqual([]);
@@ -263,11 +264,11 @@ describe("taking over from the older copy that holds the saved work", () => {
           return { ok: true, output: "" };
         },
       }),
-      launcher: { executable: "/opt/infinitary/infinitary", args: [] },
+      launcher: { executable: "/opt/heygm/heygm", args: [] },
       env: {},
       deps: {
         platform: "linux",
-        claudeConfigDir: scratchDir("infinitary-take-over-claude-"),
+        claudeConfigDir: scratchDir("heygm-take-over-claude-"),
         hostname: HOSTNAME,
       },
       takeOver: {
@@ -313,11 +314,11 @@ describe("taking over from the older copy that holds the saved work", () => {
           return { ok: true, output: "" };
         },
       }),
-      launcher: { executable: "/opt/infinitary/infinitary", args: [] },
+      launcher: { executable: "/opt/heygm/heygm", args: [] },
       env: {},
       deps: {
         platform: "linux",
-        claudeConfigDir: scratchDir("infinitary-take-over-claude-"),
+        claudeConfigDir: scratchDir("heygm-take-over-claude-"),
         hostname: HOSTNAME,
       },
       takeOver: { platform: process.platform, programs: PROGRAMS, runsUnder: () => false },
@@ -327,7 +328,7 @@ describe("taking over from the older copy that holds the saved work", () => {
     expect(await holder.ended).toEqual({ code: 0, signal: null });
     expect(at.asked[0]).toEqual(["bootout", `gui/502/${OLDER_LABEL}`]);
     expect(isProfileRetired(at.from)).toBe(true);
-    expect(existsSync(join(at.appData, "infinitary", "work", "home.json"))).toBe(true);
+    expect(existsSync(join(at.appData, "heygm", "work", "home.json"))).toBe(true);
     expect(notes[0]).toContain(`after letting its agent ${OLDER_LABEL} go`);
   });
   // The captain's choice on the review: background work, which nobody watches, stops only an older work run.
@@ -355,11 +356,11 @@ describe("taking over from the older copy that holds the saved work", () => {
           return { ok: true, output: "" };
         },
       }),
-      launcher: { executable: "/opt/infinitary/infinitary", args: [] },
+      launcher: { executable: "/opt/heygm/heygm", args: [] },
       env: {},
       deps: {
         platform: "linux",
-        claudeConfigDir: scratchDir("infinitary-take-over-claude-"),
+        claudeConfigDir: scratchDir("heygm-take-over-claude-"),
         hostname: HOSTNAME,
       },
       takeOver: { platform: process.platform, programs: PROGRAMS, runsUnder: () => false },
@@ -373,7 +374,7 @@ describe("taking over from the older copy that holds the saved work", () => {
   });
 
   // The captain's choice on the review: after the window's move the background goes to the new label, as the work run's does.
-  it("hands the older background to Infinitary's label after the window's take-over and move", async () => {
+  it("hands the older background to HeyGM's label after the window's take-over and move", async () => {
     const at = olderFolder();
     writeFileSync(join(at.work, "home.json"), '{"grant":"the home it joined"}\n', { mode: 0o600 });
     mkdirSync(join(at.homeDir, "Library", "LaunchAgents"), { recursive: true });
@@ -392,7 +393,7 @@ describe("taking over from the older copy that holds the saved work", () => {
     expect(await holder.ended).toEqual({ code: 0, signal: null });
     const deps = {
       platform: process.platform,
-      claudeConfigDir: scratchDir("infinitary-take-over-claude-"),
+      claudeConfigDir: scratchDir("heygm-take-over-claude-"),
       hostname: HOSTNAME,
     };
     expect((await runMove(move, deps)).kind).toBe("moved");
@@ -412,7 +413,7 @@ describe("taking over from the older copy that holds the saved work", () => {
           return { ok: true, output: "" };
         },
       }),
-      launcher: { executable: "/Applications/Infinitary.app/Contents/MacOS/Infinitary", args: [] },
+      launcher: { executable: "/Applications/HeyGM.app/Contents/MacOS/HeyGM", args: [] },
       env: {},
       log: () => {},
     });

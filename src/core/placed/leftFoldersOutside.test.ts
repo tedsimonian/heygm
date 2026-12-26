@@ -94,7 +94,7 @@ async function answeredLena(where: "here" | "there") {
   allowIntegrationReads(integrations);
   const { repo } = await adoptHere(home.repos, project.home);
 
-  const printed = join(scratchDir("infinitary-left-folders-"), "answer.txt");
+  const printed = join(scratchDir("heygm-left-folders-"), "answer.txt");
   const read = gate();
   model([
     {

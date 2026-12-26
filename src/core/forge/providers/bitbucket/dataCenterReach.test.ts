@@ -146,7 +146,7 @@ const activities = [
     comment: {
       id: 17,
       version: 2,
-      text: "<!-- infinitary-story: batch -->\n## Why",
+      text: "<!-- heygm-story: batch -->\n## Why",
       author: person("jane.doe"),
       createdDate: 2_000,
     },
@@ -227,14 +227,14 @@ describe("comments on a Data Center pull request", () => {
   it("finds the app's own story comments by their opening words, and replaces one at the version read", async () => {
     const { fetcher, calls } = commentServer();
     const forge = forgeWith(fetcher);
-    expect(await forge.ownComments?.(7, "<!-- infinitary-story:")).toEqual([
-      { id: 17, body: "<!-- infinitary-story: batch -->\n## Why" },
+    expect(await forge.ownComments?.(7, "<!-- heygm-story:")).toEqual([
+      { id: 17, body: "<!-- heygm-story: batch -->\n## Why" },
     ]);
-    await forge.writeComment?.(7, "<!-- infinitary-story: batch -->\n## Why, again", 17);
+    await forge.writeComment?.(7, "<!-- heygm-story: batch -->\n## Why, again", 17);
     expect(calls.find((call) => call.method === "PUT")).toEqual({
       method: "PUT",
       path: `${PULL}/comments/17`,
-      body: { text: "<!-- infinitary-story: batch -->\n## Why, again", version: 2 },
+      body: { text: "<!-- heygm-story: batch -->\n## Why, again", version: 2 },
     });
     await forge.writeComment?.(7, "A new story");
     expect(calls.find((call) => call.method === "POST")).toMatchObject({

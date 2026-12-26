@@ -27,10 +27,9 @@ vi.setConfig({ testTimeout: 10_000 });
 // with only the proven edits applied, each removed line at its hunk's old start. Each case is diffed by git, as the
 // chooser reads it.
 describe("a diff read after a pass, over generated edits", () => {
-  const original = readFileSync(
-    "ios/Infinitary/InfinitaryUITests/PhoneJourney+Sample.swift",
-    "utf8",
-  ).split("\n");
+  const original = readFileSync("ios/HeyGM/HeyGMUITests/PhoneJourney+Sample.swift", "utf8").split(
+    "\n",
+  );
   // Lines whose text appears once in the file, so a removal git reports is the one the case made.
   const once = original
     .map((line, at) => ({ line, at }))
@@ -44,7 +43,7 @@ describe("a diff read after a pass, over generated edits", () => {
     return lines.join("\n");
   };
   let folder = "";
-  const path = "ios/Infinitary/InfinitaryUITests/PhoneJourney+Sample.swift";
+  const path = "ios/HeyGM/HeyGMUITests/PhoneJourney+Sample.swift";
   const diff = (from: string, to: string, fullIndex = false) => {
     writeFileSync(join(folder, "from"), from);
     writeFileSync(join(folder, "to"), to);
@@ -484,7 +483,7 @@ describe("the edits a change made since its pass, wherever they stand", () => {
   });
 
   it.each([
-    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/en.lproj/Localizable.strings",
+    "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/en.lproj/Localizable.strings",
     GENERATED_CONTRACT,
   ])("reads the line an edit was undone at beside one that stays, in %s", (path) => {
     const main = readFileSync(path, "utf8").split("\n");

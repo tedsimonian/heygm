@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const RUNNER_TRACKING_ID = "RUNNER_TRACKING_ID";
 
 // One watcher per worker, however many times a runner re-imports this module.
-const KEY = Symbol.for("infinitary.tests.workerApps");
+const KEY = Symbol.for("heygm.tests.workerApps");
 const holder = globalThis as { [KEY]?: ChildProcess };
 
 /**

@@ -149,7 +149,7 @@ function seedReviewCard(
 // merge whichever branch its pull request is on; INF-2744 makes it a merge
 // card whose `after: continue` keeps the task open.
 test("a merge card that continues the task merges its own pull request and the task continues (INF-2744)", async () => {
-  const userDataDir = scratchDir("infinitary-request-own-");
+  const userDataDir = scratchDir("heygm-request-own-");
   const taskId = "owntask";
   const repo = seedRepo(userDataDir, taskId);
   const github = await startGitHubStub();
@@ -228,7 +228,7 @@ test("a merge card that continues the task merges its own pull request and the t
         },
       ]);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), taskId))
       .toMatchObject({ status: "active" });
     expect(existsSync(repo.worktreeDir)).toBe(true);
   } finally {
@@ -249,7 +249,7 @@ async function seedReviewedOffer(
   /** The crew's review draft instead: `review` is what GitHub holds it for once it is ready. */
   draft?: { files: string[]; codeOwners: string },
 ) {
-  const userDataDir = scratchDir(`infinitary-request-${dir}-`);
+  const userDataDir = scratchDir(`heygm-request-${dir}-`);
   const taskId = "reviewtask";
   const repo = seedRepo(userDataDir, taskId);
   const github = await startGitHubStub();
@@ -402,7 +402,7 @@ test("a review the host requires names its reviewers, the click waits for it, an
     await expandDock(page, "now");
     const key = await taskKey(page, "Ship the reviewed pull request");
     await expect(nowRow(page, key).locator("[data-now-word]")).toContainText("@alice");
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.heygm.tasks.board());
     expect(board.tasks.find((row) => row.id === taskId)?.workPosture).toMatchObject({
       state: "idle",
       review: { state: "required", who: REVIEWERS },
@@ -579,7 +579,7 @@ test("a sign-in GitHub lets skip the review sees Merge the pull request, and its
 });
 
 test("a merge card for an adopted pull request merges that pull request and leaves the task open (INF-2744)", async () => {
-  const userDataDir = scratchDir("infinitary-request-adopted-");
+  const userDataDir = scratchDir("heygm-request-adopted-");
   const taskId = "adoptask";
   const repo = seedRepo(userDataDir, taskId);
   const github = await startGitHubStub();
@@ -672,7 +672,7 @@ test("a merge card for an adopted pull request merges that pull request and leav
       ]);
     expect(github.requests().some((request) => request.startsWith("PATCH "))).toBe(false);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), taskId))
       .toMatchObject({ status: "active" });
     expect(existsSync(repo.worktreeDir)).toBe(true);
     await expandDock(page, "activity");
@@ -690,7 +690,7 @@ test("a merge card for an adopted pull request waits while GitHub works out whet
   // INF-457: the captain's two clicks on PR #94 were refused because GitHub,
   // just after main moved, answered mergeable null (state unknown) to the
   // click's one read, and clean to reads seconds later at the same head.
-  const userDataDir = scratchDir("infinitary-request-undecided-");
+  const userDataDir = scratchDir("heygm-request-undecided-");
   const taskId = "undecided";
   const repo = seedRepo(userDataDir, taskId);
   const github = await startGitHubStub();
@@ -771,7 +771,7 @@ test("a merge card for an adopted pull request waits while GitHub works out whet
     expect(merge).toBeGreaterThan(0);
     expect(requests.slice(0, merge).filter((request) => request === read)).toHaveLength(3);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), taskId))
       .toMatchObject({ status: "active" });
     await expandDock(page, "activity");
     await expect(taskLine(page, await taskKey(page, "Watch the release"), "note")).toBeVisible();
@@ -794,7 +794,7 @@ test("a merge card for an adopted pull request waits while GitHub works out whet
 // once, its own pull request's and an adopted one's; each click merges its
 // own pull request alone, and the task continues after both.
 test("one task holds a merge card for each of two pull requests, and each click merges its own (INF-2744)", async () => {
-  const userDataDir = scratchDir("infinitary-request-two-");
+  const userDataDir = scratchDir("heygm-request-two-");
   const taskId = "twotask";
   const repo = seedRepo(userDataDir, taskId);
   const github = await startGitHubStub();
@@ -870,7 +870,7 @@ test("one task holds a merge card for each of two pull requests, and each click 
     const { page } = launched;
     await expect
       .poll(async () =>
-        (await page.evaluate(() => window.infinitary.cards.list()))
+        (await page.evaluate(() => window.heygm.cards.list()))
           .filter((card) => card.taskId === taskId)
           .map((card) => card.title)
           .sort(),
@@ -891,7 +891,7 @@ test("one task holds a merge card for each of two pull requests, and each click 
     }
     expect(github.merges().map((merge) => merge.number)).toEqual([own.number, 151]);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), taskId))
       .toMatchObject({ status: "active" });
     expect(existsSync(repo.worktreeDir)).toBe(true);
   } finally {
@@ -901,7 +901,7 @@ test("one task holds a merge card for each of two pull requests, and each click 
 });
 
 test("a merge that skips the branch rules is prepared by its crewmate, named on the card, and sent once on the captain's key", async () => {
-  const userDataDir = scratchDir("infinitary-request-skip-");
+  const userDataDir = scratchDir("heygm-request-skip-");
   // A project on GitHub whose release pull request waits on a code owner's
   // review and has one failed check; the captain's account may skip both.
   const repoDir = join(userDataDir, "shipyard");
@@ -960,7 +960,7 @@ test("a merge that skips the branch rules is prepared by its crewmate, named on 
     await expect(strip.locator('[data-inf-skip="check"]')).toContainText(SKIP_RULES_FAILED_CHECK);
     expect(github.asyncMerges()).toEqual([]);
     expect(github.requests().some((request) => request.startsWith("PUT "))).toBe(false);
-    const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+    const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
     if (evidence) {
       // A crewmate's evidence run, and the change's hero pair (docs/testing.md "A hero picture"),
       // in a window tall enough to show the whole strip.
@@ -995,12 +995,12 @@ test("a merge that skips the branch rules is prepared by its crewmate, named on 
     await expect
       .poll(
         async () => {
-          const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+          const task = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
             (row) => row.title === title,
           );
           id = task?.id ?? "";
           const detail = id
-            ? await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id)
+            ? await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id)
             : undefined;
           return detail?.outcome ?? "";
         },
@@ -1010,7 +1010,7 @@ test("a merge that skips the branch rules is prepared by its crewmate, named on 
     expect(github.asyncMerges()).toEqual(once);
     // The adopted pull request merged; the task stays open with its working copy.
     await expect
-      .poll(() => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id))
+      .poll(() => page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id))
       .toMatchObject({ status: "active" });
     const transcript = `${github.requests().join("\n")}\n\nAsync merges:\n${JSON.stringify(github.asyncMerges(), null, 2)}`;
     await test.info().attach("skip-rules-merge", { body: transcript, contentType: "text/plain" });
@@ -1030,7 +1030,7 @@ test("a merge that skips the branch rules is prepared by its crewmate, named on 
 // batch"). No real account, contributed package scripts or shared host
 // changes are involved.
 test("a crewmate reads a fork and the captain's keyboard merge merges its reviewed version", async () => {
-  const userDataDir = scratchDir("infinitary-contributor-review-");
+  const userDataDir = scratchDir("heygm-contributor-review-");
   const repo = seedRepo(userDataDir, "forkfixture");
   execFileSync("git", ["-C", repo.repoDir, "branch", "contribution", repo.headSha]);
   const github = await startGitHubStub();
@@ -1123,12 +1123,12 @@ test("a crewmate reads a fork and the captain's keyboard merge merges its review
 // else should render as if it's my PR", and on Review carefully: "if the PR
 // had already been carefully reviewed by the author, then this should display
 // a confirmation". A contributor's pull request whose description carries
-// their Infinitary Careful record for the version on offer reads with their
+// their HeyGM Careful record for the version on offer reads with their
 // handle in the card's head, Review passed and Careful care, and Review
 // carefully asks before it acts. The sign-in names GitHub's number for the
 // captain's account, which is not the author's.
 test("someone else's pull request reads like the captain's own, and Review carefully asks before reviewing it again", async () => {
-  const userDataDir = scratchDir("infinitary-their-pull-");
+  const userDataDir = scratchDir("heygm-their-pull-");
   const repo = seedRepo(userDataDir, "theirfixture");
   execFileSync("git", ["-C", repo.repoDir, "branch", "contribution", repo.headSha]);
   const github = await startGitHubStub();
@@ -1222,15 +1222,15 @@ test("someone else's pull request reads like the captain's own, and Review caref
     await reviewCarefully.click();
     await card.getByRole("button", { name: m.cardCarefulConfirmYes(), exact: true }).click();
     await expectNoCard(page, CONTRIBUTOR_REVIEW_TITLE);
-    const reviewer = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
-      (each) => each.title.includes(CONTRIBUTOR_REVIEW_MARKER),
+    const reviewer = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find((each) =>
+      each.title.includes(CONTRIBUTOR_REVIEW_MARKER),
     );
     if (!reviewer) throw new Error("The reviewing task is not on the board.");
     await expect
       .poll(
         async () =>
-          (await page.evaluate((id) => window.infinitary.tasks.detail(id), reviewer.id)).policies
-            ?.rigor.value,
+          (await page.evaluate((id) => window.heygm.tasks.detail(id), reviewer.id)).policies?.rigor
+            .value,
         { timeout: 30_000 },
       )
       .toBe("reviewed");
@@ -1257,7 +1257,7 @@ test("someone else's pull request reads like the captain's own, and Review caref
 for (const card of ["review", "story"] as const) {
   test(`a reviewed outside pull request joins the next batch from its ${card} card, approved once, with its author's commit unchanged, and its task closes merged`, async () => {
     test.setTimeout(3 * 60_000);
-    const userDataDir = scratchDir(`infinitary-outside-batch-${card}-`);
+    const userDataDir = scratchDir(`heygm-outside-batch-${card}-`);
     const repo = seedRepo(userDataDir, "outsidebatch");
     const git = (...args: string[]) =>
       execFileSync("git", ["-C", repo.repoDir, ...args], { stdio: "pipe" })
@@ -1331,7 +1331,7 @@ for (const card of ["review", "story"] as const) {
       );
       await expect(shown).toBeVisible({ timeout: 45_000 });
       expect(github.reviews()).toEqual([]);
-      const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find((row) =>
+      const task = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find((row) =>
         row.title.includes(marker),
       );
       if (!task) throw new Error("The review task was not recorded");
@@ -1357,7 +1357,7 @@ for (const card of ["review", "story"] as const) {
         "Lin Contributor|fix: read the meter on time",
       );
       expect(hosted("log", "-1", "--format=%B", tip)).toContain(
-        `Infinitary-Outside-Pull-Request: contributor/r#${CONTRIBUTOR_PULL}`,
+        `HeyGM-Outside-Pull-Request: contributor/r#${CONTRIBUTOR_PULL}`,
       );
       // GitHub reads the outside pull request merged; the app neither closes nor comments on it.
       const requests = github.requests();
@@ -1403,7 +1403,7 @@ for (const card of ["review", "story"] as const) {
 // merged head and squash payload, not a claim about a real model's judgment.
 for (const kind of ["github", "gitlab"] as const) {
   test(`${kind}: the app publishes a fork story and merges the fork's version under the story's title`, async () => {
-    const userDataDir = scratchDir("infinitary-contributor-story-");
+    const userDataDir = scratchDir("heygm-contributor-story-");
     const repoDir = join(userDataDir, "meterlab");
     const bare = join(userDataDir, "host.git");
     const git = (...args: string[]) =>
@@ -1493,7 +1493,7 @@ for (const kind of ["github", "gitlab"] as const) {
       await input.press("Enter");
       const card = shownCard(page, CONTRIBUTOR_STORY_TITLE);
       await expect(card).toBeVisible({ timeout: 45_000 });
-      const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find((task) =>
+      const task = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find((task) =>
         task.title.includes(CONTRIBUTOR_STORY_MARKER),
       );
       if (!task) throw new Error("The proof task was not recorded");

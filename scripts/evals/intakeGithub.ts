@@ -2,7 +2,7 @@ import { fieldsRefusal, keepFields } from "../../src/core/forge/answerFields.ts"
 import { appTool } from "../../src/core/axi/appToolWords.ts";
 import { APP_GIT_IDENTITY, git } from "../../src/core/workspace/git.ts";
 
-export const OWNER_REPO = "example-org/infinitary";
+export const OWNER_REPO = "example-org/heygm";
 export const ISSUES_URL = `https://github.com/${OWNER_REPO}/issues`;
 
 export const INTAKE_DIRECTION_ID = "d:d-evalintake";
@@ -349,7 +349,7 @@ export function standInGithub(folder: string, releases: Release[], issues: Issue
             sha: found.pullRequest.headSha,
             ref: `item-${found.number}`,
             label: `${headOwner(found.author)}:item-${found.number}`,
-            repo: { full_name: `${headOwner(found.author)}/infinitary`, fork: headOwner(found.author) !== owner },
+            repo: { full_name: `${headOwner(found.author)}/heygm`, fork: headOwner(found.author) !== owner },
           },
           base: { ref: "main", repo: { full_name: OWNER_REPO, fork: false } },
         },

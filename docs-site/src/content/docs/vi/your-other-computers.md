@@ -4,7 +4,7 @@ description: Thêm các máy tính khác của bạn để điều khiển thuy�
 ---
 
 Nếu tổ chức tắt quyền truy cập từ xa trên máy tính được quản lý, chỉ cửa sổ và dòng lệnh trên máy đó mới truy cập được thuyền phó và thủy thủ đoàn. Các thiết bị đã ghép đôi vẫn nằm trong danh sách và có thể kết nối lại khi hạn chế được gỡ bỏ.
-Trên một máy tính như vậy, lần mở Infinitary đầu tiên chỉ đưa ra **Máy tính này**.
+Trên một máy tính như vậy, lần mở HeyGM đầu tiên chỉ đưa ra **Máy tính này**.
 
 Thuyền phó của bạn sống trên một máy tính.
 Các tác vụ, thẻ và cuộc trò chuyện của thuyền phó được giữ ở đó.
@@ -16,15 +16,15 @@ Mở Cài đặt bằng ⌘, (Ctrl+, trên Linux và Windows).
 ## Máy tính nơi thuyền phó của bạn sống {#the-computer-where-your-first-mate-lives}
 
 Hãy chọn một máy tính luôn bật càng nhiều càng tốt.
-Các máy tính khác và điện thoại của bạn cần máy đó thức, với Infinitary đang mở.
-Lần mở Infinitary đầu tiên hỏi thuyền phó của bạn nên hoạt động ở đâu: **Máy tính này**, **Máy tính khác** hoặc **Máy đang chạy sẵn** (xem [Lần mở đầu tiên](/vi/first-launch/)).
+Các máy tính khác và điện thoại của bạn cần máy đó thức, với HeyGM đang mở.
+Lần mở HeyGM đầu tiên hỏi thuyền phó của bạn nên hoạt động ở đâu: **Máy tính này**, **Máy tính khác** hoặc **Máy đang chạy sẵn** (xem [Lần mở đầu tiên](/vi/first-launch/)).
 Bạn có thể [chuyển thuyền phó của bạn](#move-your-first-mate) sau này.
 
 Khi máy đó ngủ hoặc ở ngoài tầm với:
 
 - Máy tính khác hiển thị những gì nó thấy lần cuối, và ghi “Đã tắt thay đổi”.
   Tin nhắn bạn gõ ở đó không được gửi, và lời của bạn vẫn nằm trong ô tin nhắn cho đến khi máy tính kia trở lại.
-- Tự động hóa chỉ chạy khi Infinitary đang mở ở đó và máy tính đang thức.
+- Tự động hóa chỉ chạy khi HeyGM đang mở ở đó và máy tính đang thức.
   Một lần chạy bị lỡ trong lúc đó sẽ diễn ra một lần khi máy trở lại.
 
 ## Sơ đồ thiết bị của bạn {#the-map-of-your-devices}
@@ -44,7 +44,7 @@ Một đường nối nối mỗi thiết bị với máy ở giữa, và chữ 
 - **Đang đăng nhập**, trong khi thiết bị đó đăng nhập vào Tailscale.
 - **Không có Tailscale**, màu cam, khi kết nối đó không thể dùng Tailscale (xem [Tailscale tích hợp](#built-in-tailscale)).
 
-Một thiết bị có thể ghi thêm dưới tên của nó, chẳng hạn **Đang cập nhật**, **Đang khởi động lại**, **Đã kết nối · không nhận việc mới** khi nó cần một bản cập nhật trước khi nhận việc mới, hoặc **Cửa sổ đã kết nối · phần chạy việc chưa sẵn sàng** trong khi Infinitary đang mở ở đó và phần chạy việc của nó chưa khởi động.
+Một thiết bị có thể ghi thêm dưới tên của nó, chẳng hạn **Đang cập nhật**, **Đang khởi động lại**, **Đã kết nối · không nhận việc mới** khi nó cần một bản cập nhật trước khi nhận việc mới, hoặc **Cửa sổ đã kết nối · phần chạy việc chưa sẵn sàng** trong khi HeyGM đang mở ở đó và phần chạy việc của nó chưa khởi động.
 Thanh phía trên sơ đồ đếm các thiết bị của bạn, chẳng hạn “Đã kết nối 3 trên 4” và “2 trên 5 dùng Tailscale”; số đếm thứ hai tính cả máy tính nơi thuyền phó của bạn sống.
 
 Chọn một thiết bị để hiện hàng của nó bên dưới sơ đồ, với các chi tiết, các công tắc và trình đơn của nó.
@@ -67,25 +67,25 @@ Hãy gõ địa chỉ bạn dùng với SSH cho máy tính kia, chẳng hạn `y
 Các máy tính trên cùng mạng được liệt kê dưới **Trên mạng này**, để bạn có thể chọn một máy.
 Bạn cũng có thể nhờ thuyền phó thêm một máy tính, và thuyền phó sẽ đề xuất địa chỉ.
 
-Trên một máy Mac hoặc máy tính Linux x64 hoặc ARM64 mới, lần mở Infinitary đầu tiên hiển thị địa chỉ cần gõ: hãy chọn **Máy đang chạy sẵn**, rồi **Thiết lập từ máy tính của thuyền phó**.
+Trên một máy Mac hoặc máy tính Linux x64 hoặc ARM64 mới, lần mở HeyGM đầu tiên hiển thị địa chỉ cần gõ: hãy chọn **Máy đang chạy sẵn**, rồi **Thiết lập từ máy tính của thuyền phó**.
 Nó hiển thị trước tiên địa chỉ mạng riêng của máy tính bạn đang dùng, chẳng hạn của Tailscale, rồi đến địa chỉ trên mạng cục bộ, mỗi địa chỉ kèm **Sao chép**.
 Khi máy tính nơi thuyền phó của bạn sống thêm máy này, cửa sổ đó tự mở thuyền phó của bạn, miễn là trong đó chưa có gì được thiết lập.
-Một cửa sổ mà bạn đã đăng nhập, đã thêm một dự án hoặc đã trò chuyện với thuyền phó của nó thì giữ thuyền phó riêng của nó, và một cửa sổ cạnh một Infinitary mà bạn tự khởi động từ Terminal cũng vậy.
-Nếu Infinitary đang đóng trên máy tính đó khi nó được thêm, Infinitary sẽ mở thuyền phó của bạn vào lần khởi động tiếp theo, bất kể trong đó đã thiết lập gì.
+Một cửa sổ mà bạn đã đăng nhập, đã thêm một dự án hoặc đã trò chuyện với thuyền phó của nó thì giữ thuyền phó riêng của nó, và một cửa sổ cạnh một HeyGM mà bạn tự khởi động từ Terminal cũng vậy.
+Nếu HeyGM đang đóng trên máy tính đó khi nó được thêm, HeyGM sẽ mở thuyền phó của bạn vào lần khởi động tiếp theo, bất kể trong đó đã thiết lập gì.
 Một PC Windows thì tham gia bằng **Dán liên kết**, cũng dưới **Máy đang chạy sẵn**.
 
 Dưới ô địa chỉ, **Không thể bật Đăng nhập từ xa ở máy đó?** đưa ra hai cách khác.
 Mỗi cách thêm một máy tính làm được những gì các công tắc phía trên chúng cho biết (xem [Thêm một máy tính chỉ nhận công việc](#add-a-computer-that-only-takes-work)).
 
-**Dán một liên kết vào Infinitary ở máy đó**, khi bạn đang ngồi ở máy tính đó, hoặc đó là một PC Windows.
-Sao chép liên kết, rồi mở Infinitary trên máy tính kia lần đầu tiên.
+**Dán một liên kết vào HeyGM ở máy đó**, khi bạn đang ngồi ở máy tính đó, hoặc đó là một PC Windows.
+Sao chép liên kết, rồi mở HeyGM trên máy tính kia lần đầu tiên.
 Khi thuyền phó của bạn hỏi nên hoạt động ở đâu, chọn **Máy đang chạy sẵn**.
 Sau đó, dưới **Thuyền phó của bạn đang ở trên máy tính khác**, chọn **Dán liên kết**, dán vào và nhấn **Tiếp tục**.
-Infinitary hỏi một lần có điều khiển thuyền phó của bạn từ đó không; hãy nhấn **Điều khiển từ đây**.
+HeyGM hỏi một lần có điều khiển thuyền phó của bạn từ đó không; hãy nhấn **Điều khiển từ đây**.
 
 **Chạy một lệnh ở máy đó**, khi bạn có thể gõ trong Terminal ở máy đó nhưng Đăng nhập từ xa đang tắt.
 Sao chép lệnh và chạy nó một lần trong Terminal trên máy tính kia, dưới tên người dùng sẽ chạy công việc của máy đó.
-Lệnh này lấy Infinitary từ máy tính nơi thuyền phó của bạn sống, nên cả hai cần cùng một mạng.
+Lệnh này lấy HeyGM từ máy tính nơi thuyền phó của bạn sống, nên cả hai cần cùng một mạng.
 
 Khi thuyền phó của bạn sống trên một PC Windows, **+ Một máy tính** chỉ đưa ra liên kết và lệnh.
 
@@ -94,7 +94,7 @@ Bạn cũng có thể tham gia từ máy tính kia: ở lần mở đầu tiên,
 
 ## Điều khiển thuyền phó từ một máy tính khác {#control-your-first-mate-from-another-computer}
 
-Khi một máy tính đã tham gia, mở Infinitary ở đó sẽ hiển thị thuyền phó của bạn.
+Khi một máy tính đã tham gia, mở HeyGM ở đó sẽ hiển thị thuyền phó của bạn.
 Phía trên cửa sổ hiện tên của máy tính đó sau một chấm; đặt con trỏ lên chấm, hoặc di chuyển tới nó bằng Tab, để đọc “Đang điều khiển” kèm tên đó.
 Các thẻ, tác vụ và cuộc trò chuyện của bạn vẫn ở trên máy tính nơi thuyền phó của bạn sống.
 
@@ -128,14 +128,14 @@ Rời khỏi thuyền phó đang hiển thị thì cửa sổ hiển thị thuy�
 
 Mọi máy tính bạn thêm, điện thoại của bạn và máy tính nơi thuyền phó của bạn sống đều có thể mang một tên do bạn chọn.
 Mở menu trên hàng của nó, ba dấu chấm, và chọn **Đổi tên**, hoặc nhờ thuyền phó đổi tên.
-Gõ tên và nhấn Enter: mọi nơi trong Infinitary sau đó hiển thị tên này, và tên gốc của nó vẫn chọn được nó khi bạn yêu cầu.
+Gõ tên và nhấn Enter: mọi nơi trong HeyGM sau đó hiển thị tên này, và tên gốc của nó vẫn chọn được nó khi bạn yêu cầu.
 Để trống tên để quay lại tên gốc.
 Một tên mà thiết bị khác của bạn đang dùng sẽ bị từ chối.
 
 ## Chọn những gì một máy tính có thể làm {#choose-what-a-computer-can-do}
 
 Mỗi máy tính trong danh sách có các công tắc dưới **Máy này làm được gì** trên hàng của nó trong Cài đặt → Thiết bị.
-**Có thể điều khiển thuyền phó của bạn**: Infinitary mở ở đó hiện thuyền phó và các thẻ của nó.
+**Có thể điều khiển thuyền phó của bạn**: HeyGM mở ở đó hiện thuyền phó và các thẻ của nó.
 Tắt nó, các cửa sổ của máy tính đó bị ngắt ngay; nó vẫn ở trong danh sách và vẫn chạy công việc.
 **Có thể nhận công việc**: các tác vụ mới có thể bắt đầu ở đó.
 Tắt nó, các tác vụ đã ở đó sẽ hoàn thành ở đó, không tác vụ mới nào bắt đầu ở đó, và các dự án của nó chạy trên máy tính nơi thuyền phó của bạn ở.
@@ -187,7 +187,7 @@ Trong Cài đặt → **Dự án**, mở một dự án và đặt **Chạy trê
 Khi máy tính đó ở ngoài tầm với, các tác vụ của dự án sẽ chờ, và không bao giờ chạy trên máy tính nơi thuyền phó của bạn sống thay thế.
 
 Một dự án chỉ có trên máy tính nơi thuyền phó của bạn sống cũng có thể chạy trên các máy tính khác của bạn.
-Infinitary gửi cho máy tính đó lịch sử của dự án, và công việc của mỗi tác vụ quay về để hợp nhất vào thư mục của dự án.
+HeyGM gửi cho máy tính đó lịch sử của dự án, và công việc của mỗi tác vụ quay về để hợp nhất vào thư mục của dự án.
 
 Khi ứng dụng chọn máy tính cho một tác vụ, các chỉ dẫn cố định của bạn có thể nói máy nào nhận công việc, chẳng hạn “chạy công việc hóa đơn trên iMac” hoặc “đừng dùng khi tôi đang dùng nó”.
 Ứng dụng đọc chúng khi tác vụ bắt đầu, và tác vụ sẽ chờ trong lúc một chỉ dẫn tạm thời không cho công việc mới chạy trên một máy tính.
@@ -206,24 +206,24 @@ Nhấn **+ Chạy dưới tên người dùng khác** để tạo lệnh của n
 
 Gỡ bỏ một máy tính chạy công việc sẽ mang công việc chưa gộp của nó về trước.
 
-Một máy tính Linux đã tham gia chạy Infinitary từ một gói cài đặt có thể tự cập nhật nếu nó chạy được một bản sao mà không cần tắt sandbox.
-Khi đó Thiết bị ghi rằng máy chạy một bản sao Infinitary riêng.
-Gói cài đặt và lệnh `infinitary` vẫn ở phiên bản đã cài; gỡ bỏ máy tính sẽ xóa bản sao và để lại gói cài đặt.
+Một máy tính Linux đã tham gia chạy HeyGM từ một gói cài đặt có thể tự cập nhật nếu nó chạy được một bản sao mà không cần tắt sandbox.
+Khi đó Thiết bị ghi rằng máy chạy một bản sao HeyGM riêng.
+Gói cài đặt và lệnh `heygm` vẫn ở phiên bản đã cài; gỡ bỏ máy tính sẽ xóa bản sao và để lại gói cài đặt.
 Một máy tính không giữ được bản sao riêng vẫn cần một cú nhấp và mật khẩu tài khoản để cập nhật gói Ubuntu.
 
-**Khởi động lại Infinitary** trên hàng của một máy tính sẽ khởi động lại Infinitary ở đó, như khi thoát rồi mở lại, mà không thay đổi gì ở đó.
+**Khởi động lại HeyGM** trên hàng của một máy tính sẽ khởi động lại HeyGM ở đó, như khi thoát rồi mở lại, mà không thay đổi gì ở đó.
 Công việc của thủy thủ đoàn máy đó được lưu trước, tối đa một phút, và **Khởi động lại sau** để việc khởi động lại diễn ra trong lúc lưu.
-Một máy tính bạn đã thêm bằng địa chỉ sẽ khởi động lại qua SSH của bạn, cách này vẫn hoạt động ngay cả khi Infinitary ở đó bị treo.
+Một máy tính bạn đã thêm bằng địa chỉ sẽ khởi động lại qua SSH của bạn, cách này vẫn hoạt động ngay cả khi HeyGM ở đó bị treo.
 Thuyền phó cũng có thể khởi động lại một máy khi bạn yêu cầu.
 
 Thuyền phó biết những máy tính nào của bạn nó liên lạc được bằng khóa SSH của bạn: những máy bạn đã thêm bằng địa chỉ.
-Một máy tính mà Infinitary phải tự cho khóa của mình vào bằng mật khẩu thì không nằm trong số đó.
+Một máy tính mà HeyGM phải tự cho khóa của mình vào bằng mật khẩu thì không nằm trong số đó.
 Trên một trong các máy đó, thuyền phó dùng trước các thao tác trong Cài đặt như cập nhật hoặc khởi động lại.
 Với một bước không có thao tác nào đảm nhận, chẳng hạn đọc một nhật ký ở đó, thuyền phó bắt đầu một tác vụ trên máy tính nơi nó sống, tác vụ này làm đúng bước đó qua SSH của bạn và không động đến mọi thứ khác ở đó.
 
 ## Giữ máy tính thức khi đang làm việc {#keep-a-computer-awake-while-it-works}
 
-Khi đội của bạn làm việc trên một máy tính, Infinitary giữ máy tính đó không ngủ khi rảnh, miễn là nó đang cắm sạc.
+Khi đội của bạn làm việc trên một máy tính, HeyGM giữ máy tính đó không ngủ khi rảnh, miễn là nó đang cắm sạc.
 Điều này gồm cả một lệnh mà đội của bạn để chạy nền, cho đến khi lệnh đó kết thúc.
 Khi chạy pin, nó ngủ như thường lệ.
 Màn hình vẫn có thể tắt, và gập nắp máy xách tay vẫn khiến nó ngủ.
@@ -251,9 +251,9 @@ Thuyền phó liên hệ với thủy thủ có tác vụ đang ghi tệp đó, 
 Một cảnh báo không ngăn các tác vụ mới bắt đầu.
 Khi đĩa chứa công việc của một tác vụ còn trống dưới 10 GiB, máy tính của nó, nếu đã bật Bộ điều phối tài nguyên hệ thống, chỉ chạy một lượt chạy nặng mỗi lần trên đĩa đó, như cài đặt, build hoặc kiểm tra, để đĩa nhỏ vẫn làm xong việc; các lượt đang chạy vẫn tiếp tục.
 Hồ sơ tác vụ cho thấy lượt chạy đang chờ đến lượt là đang chờ dung lượng đĩa, kèm dung lượng trống, và nó tự bắt đầu khi lượt chạy trước kết thúc hoặc đĩa có thêm chỗ.
-Nếu dung lượng trống xuống dưới 10 GiB trên máy Mac, Infinitary có thể tạm dừng một chương trình của tác vụ có tệp cứ lớn dần và sẽ làm đầy đĩa trong vòng 30 phút.
+Nếu dung lượng trống xuống dưới 10 GiB trên máy Mac, HeyGM có thể tạm dừng một chương trình của tác vụ có tệp cứ lớn dần và sẽ làm đầy đĩa trong vòng 30 phút.
 Hoạt động và hồ sơ tác vụ cho bạn biết chương trình nào đã tạm dừng. Các tác vụ khác vẫn tiếp tục chạy, và một ổ đĩa sắp đầy nhưng ổn định thì không làm tạm dừng gì cả.
-Thủy thủ có thể kết thúc hoặc tiếp tục chương trình đã tạm dừng. Infinitary không bao giờ tự động cho nó chạy tiếp.
+Thủy thủ có thể kết thúc hoặc tiếp tục chương trình đã tạm dừng. HeyGM không bao giờ tự động cho nó chạy tiếp.
 
 ## Chuyển một tác vụ sang máy tính khác {#move-a-task-to-another-computer}
 
@@ -286,7 +286,7 @@ Khi Tailscale tích hợp đang bật ở đó, máy đó cũng lắng nghe trê
 Khi không địa chỉ nào phản hồi, danh sách nêu từng địa chỉ và lý do, và **Chuyển ngay** vẫn tắt; nếu tường lửa của máy tính đó có thể chặn thiết bị của bạn, danh sách hiển thị lệnh cho phép chúng vào.
 Nếu bạn biết một địa chỉ khác của máy tính đó, chẳng hạn như một cổng được chuyển tiếp, hãy chọn **Nhập địa chỉ khác**, nhập địa chỉ rồi chọn **Kiểm tra**.
 Nếu máy tính mới phản hồi tại địa chỉ đó, các thiết bị của bạn sẽ thử địa chỉ này trước sau khi chuyển.
-Trên máy Mac mà macOS chưa cho phép Infinitary dùng mạng cục bộ của bạn, danh sách nói điều đó và chỉ nơi cho phép: Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Mạng cục bộ.
+Trên máy Mac mà macOS chưa cho phép HeyGM dùng mạng cục bộ của bạn, danh sách nói điều đó và chỉ nơi cho phép: Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Mạng cục bộ.
 Các máy tính, cửa sổ và điện thoại khác đang kết nối của bạn cũng gọi tới đó, mỗi thiết bị qua Tailscale tích hợp của chính nó khi đang bật, và danh sách nêu tên những thiết bị đã tới được; thiết bị không tới được hiện dưới dạng cảnh báo kèm từng địa chỉ nó đã thử, và **Chuyển ngay** vẫn dùng được, vì sau khi chuyển bạn có thể tới thuyền phó bằng đường khác.
 Danh sách cũng có **Khởi chạy thuyền phó khi đăng nhập vào Mac mini**, với tên của máy tính đó, và mục này bật sẵn trừ khi bạn bỏ chọn.
 Khi thuyền phó đến nơi, Hoạt động cho biết nó có khởi chạy khi đăng nhập ở đó hay không; bạn có thể đổi sau bằng **Khởi chạy khi đăng nhập** trong Cài đặt → **Chung** trong bất kỳ cửa sổ nào điều khiển thuyền phó.
@@ -331,10 +331,10 @@ Nhờ vậy một máy tính tiếp quản biết những gì đã được làm
 Khi máy tính đang chạy thuyền phó của bạn ở ngoài tầm với, một máy tính có thể chạy thuyền phó của bạn có thể tiếp quản: thuyền phó của bạn khởi động ở đó từ bản sao của máy.
 Không có gì tự tiếp quản, và không có bộ hẹn giờ nào quyết định: chỉ cú nhấp của bạn mới quyết định.
 
-Mở Infinitary trên một máy tính có thể chạy thuyền phó của bạn, và mở Cài đặt → **Thiết bị**.
+Mở HeyGM trên một máy tính có thể chạy thuyền phó của bạn, và mở Cài đặt → **Thiết bị**.
 Nếu máy tính đó không thể điều khiển thuyền phó của bạn, **Tiếp quản** sẽ hiện ở giữa cửa sổ của nó.
 Nếu cửa sổ của nó đang hiện một thuyền phó khác, **Tiếp quản** sẽ hiện trên dòng của thuyền phó mà nó không thể điều khiển, trong menu ở đầu cửa sổ và trong Cài đặt → **Thiết bị**.
-Dưới **Đang điều khiển**, **Tiếp quản** cho biết bản sao này từ lúc nào, và liệu máy tính của thuyền phó có báo rằng nó sắp ngủ hoặc rằng Infinitary đã thoát ở đó hay không.
+Dưới **Đang điều khiển**, **Tiếp quản** cho biết bản sao này từ lúc nào, và liệu máy tính của thuyền phó có báo rằng nó sắp ngủ hoặc rằng HeyGM đã thoát ở đó hay không.
 Nó cũng liệt kê từng bản sao khác, đánh dấu **có thể mới hơn** khi bản sao đó có thể chứa nhiều thay đổi hơn.
 Nếu có một bản sao mới hơn trong tầm với, máy tính bạn đang dùng lấy bản sao đó về trước.
 
@@ -363,7 +363,7 @@ Các lần gộp, lần đẩy lên và lần dùng bí mật sẽ chờ cho đ�
 ## Cách các máy tính tìm thấy nhau {#how-computers-find-each-other}
 
 Trên máy tính nơi thuyền phó của bạn sống, Cài đặt → **Thiết bị** hiển thị **Cách các thiết bị khác tìm thấy máy tính này**: **Trên mạng này** và **Trên mạng riêng của bạn**.
-**Qua internet** ghi “Không bao giờ. Infinitary không mở máy tính này ra internet.”
+**Qua internet** ghi “Không bao giờ. HeyGM không mở máy tính này ra internet.”
 Để điều khiển thuyền phó từ nơi khác, hãy đặt cả hai máy tính trên cùng một mạng riêng.
 
 ### Kết nối thuyền phó ở địa chỉ khác {#reach-your-first-mate-at-another-address}
@@ -372,17 +372,17 @@ Một máy tính có thể chuyển một cổng của nó sang máy khác, như
 Khi đó thuyền phó trả lời ở một địa chỉ mà chính máy tính của nó không biết.
 Trên máy tính điều khiển nó, khi nó ngoài tầm với, mở Cài đặt → **Thiết bị** và nhấn **Kết nối … ở địa chỉ khác** dưới hàng của nó.
 Nhập địa chỉ, hoặc địa chỉ và cổng, rồi nhấn **Thử**.
-Infinitary chỉ giữ địa chỉ nếu thuyền phó trả lời ở đó bằng khóa của chính nó, rồi kết nối ở đó.
+HeyGM chỉ giữ địa chỉ nếu thuyền phó trả lời ở đó bằng khóa của chính nó, rồi kết nối ở đó.
 Sau đó thuyền phó đưa địa chỉ này cho các thiết bị khác của bạn sau địa chỉ của chính nó, trong **Địa chỉ thiết bị của bạn đã đưa**, nơi **Gỡ bỏ** bỏ nó đi.
 
 ## Tailscale tích hợp {#built-in-tailscale}
 
-Bạn cũng có thể đưa một máy tính chạy Infinitary tham gia trực tiếp vào mạng Tailscale của mình mà không cần cài ứng dụng Tailscale riêng trên máy đó. Mở **Cài đặt → Thiết bị** và bật **Tailscale**, rồi đăng nhập trên trang của Tailscale. Từ máy tính nơi thuyền phó của bạn sống hoặc bất kỳ máy tính điều khiển nào, bạn cũng có thể bật, đăng nhập và đăng xuất Tailscale tích hợp ngay trên hàng riêng của từng máy tính đã kết nối trong **Cài đặt → Thiết bị**.
+Bạn cũng có thể đưa một máy tính chạy HeyGM tham gia trực tiếp vào mạng Tailscale của mình mà không cần cài ứng dụng Tailscale riêng trên máy đó. Mở **Cài đặt → Thiết bị** và bật **Tailscale**, rồi đăng nhập trên trang của Tailscale. Từ máy tính nơi thuyền phó của bạn sống hoặc bất kỳ máy tính điều khiển nào, bạn cũng có thể bật, đăng nhập và đăng xuất Tailscale tích hợp ngay trên hàng riêng của từng máy tính đã kết nối trong **Cài đặt → Thiết bị**.
 Trên máy tính điều khiển thuyền phó của bạn, công tắc của máy tính bạn đang dùng nằm trên hàng riêng của nó trong **Thiết bị của bạn**, với tiêu đề **Tailscale trên máy tính này**. Nó vẫn ở đó khi máy tính nơi thuyền phó của bạn sống ngoài tầm với, trên riêng hàng đó.
 
-**Thiết bị của bạn** cho biết thiết bị nào của bạn đang dùng Tailscale. Mỗi đường nối giữa hai thiết bị hiện **Không có Tailscale** màu cam khi một trong hai đầu không dùng Tailscale, và thanh trên cùng đếm số thiết bị đang dùng. Một máy tính không dùng Tailscale cho biết trên hàng của nó rằng, ở mạng khác, nó không thể kết nối tới máy tính nơi thuyền phó của bạn ở. Một máy tính dùng ứng dụng Tailscale riêng được tính là đang dùng. iPhone hoặc iPad cho biết nó có đang dùng Tailscale không, trong Infinitary hay qua ứng dụng Tailscale, và thiết bị chưa dùng sẽ ghi trên hàng của nó là hãy bật trong Infinitary ở đó, tại **Cài đặt → Thiết bị**. Điện thoại dùng Infinitary cũ hơn không bao giờ tự cảnh báo.
+**Thiết bị của bạn** cho biết thiết bị nào của bạn đang dùng Tailscale. Mỗi đường nối giữa hai thiết bị hiện **Không có Tailscale** màu cam khi một trong hai đầu không dùng Tailscale, và thanh trên cùng đếm số thiết bị đang dùng. Một máy tính không dùng Tailscale cho biết trên hàng của nó rằng, ở mạng khác, nó không thể kết nối tới máy tính nơi thuyền phó của bạn ở. Một máy tính dùng ứng dụng Tailscale riêng được tính là đang dùng. iPhone hoặc iPad cho biết nó có đang dùng Tailscale không, trong HeyGM hay qua ứng dụng Tailscale, và thiết bị chưa dùng sẽ ghi trên hàng của nó là hãy bật trong HeyGM ở đó, tại **Cài đặt → Thiết bị**. Điện thoại dùng HeyGM cũ hơn không bao giờ tự cảnh báo.
 
-Khi Tailscale tích hợp đang bật, máy tính xuất hiện trong tailnet của bạn với tên `infinitary-<computer>`, các liên kết ghép nối mới kèm theo địa chỉ Tailscale của máy, và máy tính điều khiển hoặc máy chạy công việc có bật Tailscale tích hợp sẽ gọi trực tiếp qua thiết bị riêng của nó khi các địa chỉ cục bộ không phản hồi. Quyền truy cập vẫn yêu cầu ghép nối riêng của Infinitary và khóa thiết bị đã ghim; tên người gọi Tailscale chỉ hiển thị để làm ngữ cảnh.
+Khi Tailscale tích hợp đang bật, máy tính xuất hiện trong tailnet của bạn với tên `heygm-<computer>`, các liên kết ghép nối mới kèm theo địa chỉ Tailscale của máy, và máy tính điều khiển hoặc máy chạy công việc có bật Tailscale tích hợp sẽ gọi trực tiếp qua thiết bị riêng của nó khi các địa chỉ cục bộ không phản hồi. Quyền truy cập vẫn yêu cầu ghép nối riêng của HeyGM và khóa thiết bị đã ghim; tên người gọi Tailscale chỉ hiển thị để làm ngữ cảnh.
 
 Tailscale chỉ thấy máy tính đang trực tuyến trên tailnet của bạn và chuyển tiếp các gói WireGuard đã mã hóa khi kết nối ngang hàng trực tiếp không thực hiện được; Tailscale không bao giờ thấy tác vụ, tin nhắn, tệp hay khóa của bạn, và tính năng tải nhật ký của Tailscale đã được biên dịch bỏ.
 

@@ -51,7 +51,7 @@ const onNeon = (): AgyScenario => ({
 });
 
 function program(scenario: AgyScenario) {
-  const home = scratchDir("infinitary-agy-thinking-");
+  const home = scratchDir("heygm-agy-thinking-");
   const scenarioPath = join(home, "scenario.json");
   const logPath = join(home, "agy-log.jsonl");
   writeFileSync(scenarioPath, JSON.stringify(scenario));

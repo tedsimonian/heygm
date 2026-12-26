@@ -32,7 +32,7 @@ import { printErrors } from "./github-errors.ts";
 
 const REPO_ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 
-export const SENTENCE_LINE_ROOTS = ["docs", "primitives", ".claude/skills/infinitary-design"] as const;
+export const SENTENCE_LINE_ROOTS = ["docs", "primitives", ".claude/skills/heygm-design"] as const;
 
 const LONG_LINE_ROOTS = ["docs", "primitives"] as const;
 
@@ -422,7 +422,7 @@ export function unfinishedFiles(
 function main(args: string[]): number {
   const write = args.includes("--write");
   const root = process.cwd();
-  const batch = process.env.GITHUB_HEAD_REF?.startsWith("infinitary-batch/");
+  const batch = process.env.GITHUB_HEAD_REF?.startsWith("heygm-batch/");
   const unfinished = unfinishedFiles(
     root,
     batch ? new Map() : changedLines(root, process.env.CHANGE_BASE || changeBase(root).base),

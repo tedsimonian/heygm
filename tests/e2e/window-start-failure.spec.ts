@@ -23,7 +23,7 @@ test.afterEach(async () => {
  */
 function appWithoutItsCode(): { dir: string; missing: string } {
   const built = builtAppDir();
-  const dir = scratchDir("infinitary-window-start-app-");
+  const dir = scratchDir("heygm-window-start-app-");
   const linkAllBut = (from: string, to: string, kept: string) => {
     for (const name of readdirSync(from))
       if (name !== kept) symlinkSync(join(from, name), join(to, name));
@@ -51,10 +51,10 @@ function appWithoutItsCode(): { dir: string; missing: string } {
  */
 test("a window start whose app code cannot load says why and ends with exit code 1", async () => {
   const app = appWithoutItsCode();
-  const cwd = scratchDir("infinitary-window-start-cwd-");
+  const cwd = scratchDir("heygm-window-start-cwd-");
   const env = hermeticEnv({
-    userDataDir: scratchDir("infinitary-window-start-data-"),
-    homeDir: scratchDir("infinitary-window-start-home-"),
+    userDataDir: scratchDir("heygm-window-start-data-"),
+    homeDir: scratchDir("heygm-window-start-home-"),
     loopbackPort: String(await claimedPort()),
   });
   const child = spawn(electronPath as unknown as string, [app.dir], { env, cwd });

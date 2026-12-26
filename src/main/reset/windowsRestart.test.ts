@@ -17,7 +17,7 @@ function windows(exitCode: number) {
     args: readonly string[],
     options: { env: NodeJS.ProcessEnv },
   ) => {
-    const encoded = options.env.INFINITARY_UPDATE_HAND_OVER ?? "";
+    const encoded = options.env.HEYGM_UPDATE_HAND_OVER ?? "";
     asked.push({ command: args, script: Buffer.from(encoded, "base64").toString("utf16le") });
     const child = new EventEmitter();
     setImmediate(() => child.emit("exit", exitCode));
@@ -32,7 +32,7 @@ describe("restarting after a reset on Windows", () => {
     const started = await restartOnWindows(
       {
         pid: 4242,
-        executable: "C:\\Users\\someone\\AppData\\Local\\Programs\\Infinitary\\Infinitary.exe",
+        executable: "C:\\Users\\someone\\AppData\\Local\\Programs\\HeyGM\\HeyGM.exe",
         args: ["--user-data-dir=C:\\Data Folder"],
       },
       at.fake,
@@ -44,16 +44,13 @@ describe("restarting after a reset on Windows", () => {
     expect(lines[0]).toContain("Get-Process -Id 4242");
     expect(lines[1]).toContain("WaitForExit");
     expect(lines[2]).toBe(
-      "Start-Process -FilePath 'C:\\Users\\someone\\AppData\\Local\\Programs\\Infinitary\\Infinitary.exe' -ArgumentList @('\"--user-data-dir=C:\\Data Folder\"')",
+      "Start-Process -FilePath 'C:\\Users\\someone\\AppData\\Local\\Programs\\HeyGM\\HeyGM.exe' -ArgumentList @('\"--user-data-dir=C:\\Data Folder\"')",
     );
   });
 
   it("answers false when Windows refused to start it, so the app relaunches itself", async () => {
     expect(
-      await restartOnWindows(
-        { pid: 1, executable: "C:\\Infinitary.exe", args: [] },
-        windows(1).fake,
-      ),
+      await restartOnWindows({ pid: 1, executable: "C:\\HeyGM.exe", args: [] }, windows(1).fake),
     ).toBe(false);
   });
 });

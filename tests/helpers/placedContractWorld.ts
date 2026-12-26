@@ -132,7 +132,7 @@ export async function placedContractWorld<T extends Pick<ContractWorld, "factory
   started.closes.push(() => db.close());
   const now = options.now ?? (() => Date.now());
   const tasks = new TaskService({ db, now });
-  const homeRoot = scratchDir("infinitary-placed-contract-home-");
+  const homeRoot = scratchDir("heygm-placed-contract-home-");
   const pairing = new DevicePairing({
     dir: join(homeRoot, "devices"),
     onProblem: () => {},
@@ -203,7 +203,7 @@ export async function placedContractWorld<T extends Pick<ContractWorld, "factory
   await connection.settled();
 
   // The computer, joined as another user, whose working copy for the task is its own folder.
-  const dataDir = scratchDir("infinitary-placed-contract-computer-");
+  const dataDir = scratchDir("heygm-placed-contract-computer-");
   const joined = await joinHome({
     text: link,
     dataDir,

@@ -100,7 +100,7 @@ export type ProtectedSecretsOptions = {
   workingCopy?: (task: string) => WorkingCopy | undefined;
   placedCopy?: (task: string, computer: string) => WorkingCopy | undefined;
   /**
-   * Infinitary's own command folders (`axi-bin`, `load-bin`), which a crew
+   * HeyGM's own command folders (`axi-bin`, `load-bin`), which a crew
    * use may never run (`task-command`, docs/secrets.md, "The crew's pre-check").
    */
   commandFolders?: () => readonly string[];
@@ -337,7 +337,7 @@ export class ProtectedSecrets implements SecretsBackend {
     return this.ready?.journal.restored() ?? [];
   }
 
-  /** The uses this opening ended because Infinitary stopped while they waited or ran (`UseJournal.cutOff`). */
+  /** The uses this opening ended because HeyGM stopped while they waited or ran (`UseJournal.cutOff`). */
   cutOff(): { intent: string; receipt: EndedUseReceipt }[] {
     return this.ready?.journal.cutOff() ?? [];
   }
@@ -950,7 +950,7 @@ export class ProtectedSecrets implements SecretsBackend {
         program: program.path,
         secrets: records,
       });
-      // A yes that could not be saved still holds until Infinitary stops.
+      // A yes that could not be saved still holds until HeyGM stops.
       await this.saveTaskUses();
       // The captain's choice on INF-7917's plan: the run on the card starts
       // where it is too, as the later runs this allowance covers do.
@@ -1068,7 +1068,7 @@ export class ProtectedSecrets implements SecretsBackend {
   /**
    * Whether a native authority write whose outcome is unknown retired this
    * owner (docs/secrets.md, "Protected rules"): unlocking cannot bring it
-   * back, and only Infinitary's next start reconciles the write.
+   * back, and only HeyGM's next start reconciles the write.
    */
   needsRestart(): boolean {
     return this.unsettled;

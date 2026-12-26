@@ -233,7 +233,7 @@ export type ConnectionOptions = {
   /**
    * The spelling of channel names this home writes to a device that reads
    * it (docs/connection.md, "Two spellings"). Defaults to this build's own;
-   * a test stands in Infinitary's with it.
+   * a test stands in HeyGM's with it.
    */
   speaks?: Spelling;
   journal?: JournalLimits;
@@ -298,7 +298,7 @@ export type ConnectionOptions = {
   localDoorOpened?: () => void;
   /**
    * The captain's own command at the local door (docs/axi-commands.md,
-   * "Infinitary from your terminal"): a POST on `COMMAND_PATH` carrying the
+   * "HeyGM from your terminal"): a POST on `COMMAND_PATH` carrying the
    * door's key goes to it, answered as the command prints it. Absent, that
    * path is 404 as any other.
    */
@@ -331,7 +331,7 @@ export type ConnectionOptions = {
   app?: () => string | null;
   /**
    * The Firstmate for a computer that names its system and chip at
-   * `FETCH_APP_PATH` (docs/devices.md, "Infinitary for another system"): this
+   * `FETCH_APP_PATH` (docs/devices.md, "HeyGM for another system"): this
    * home's own when it suits, else the one published for them, got and
    * checked; null when there is none to send.
    */

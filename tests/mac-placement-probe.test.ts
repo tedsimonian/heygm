@@ -56,7 +56,7 @@ const refused = batch91.jobs.find((job) => job.id === UNPLACED_91) as Job;
 const refusedWords = batch91.annotations[String(UNPLACED_91)] ?? [];
 const placed = batch91.jobs.find((job) => (job.runner_id ?? 0) > 0) as Job;
 
-const project = { owner: "infinitary-labs", repo: "infinitary-apps" };
+const project = { owner: "tedsimonian", repo: "heygm-apps" };
 const RUN = 46700000001;
 const SHA = "5".repeat(40);
 const SUITE = 70001;
@@ -176,10 +176,10 @@ type WorkflowJob = {
   with?: Record<string, string>;
   steps?: Step[];
 };
-const workflow = loadYamlFile(".github/workflows/mac-placement-probe.yml") as {
+const workflow = loadYamlFile(".github/upstream-workflows/mac-placement-probe.yml") as {
   jobs: Record<string, WorkflowJob>;
 };
-const leg = loadYamlFile(".github/workflows/mac-placement-probe-leg.yml") as {
+const leg = loadYamlFile(".github/upstream-workflows/mac-placement-probe-leg.yml") as {
   jobs: Record<string, WorkflowJob>;
 };
 const scriptOf = (key: string) =>

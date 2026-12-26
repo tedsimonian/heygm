@@ -169,7 +169,7 @@ said.previousElementSibling.addEventListener("click", () => {
  */
 export const APP = "dict://word";
 /** An address of a scheme no app on any computer claims. */
-export const UNCLAIMED = "infinitary-unclaimed-probe://word";
+export const UNCLAIMED = "heygm-unclaimed-probe://word";
 /** A button whose presses the page counts, which only reach it while the page takes input. */
 const PROBE = `<button id="probe" onclick="window.pressed=(window.pressed||0)+1;document.getElementById('presses').textContent='presses '+window.pressed">Probe</button><p id="presses">presses 0</p>`;
 /** A page with every way it can move itself, or a frame of its own, to another app (INF-10590's lab). */

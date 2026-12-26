@@ -32,7 +32,7 @@ vi.mock("node:fs", async (importOriginal) => {
  */
 describe("the hand-over's undo", () => {
   it("puts a moved file back where something was made again meanwhile, keeping what was made aside", () => {
-    const root = scratchDir("infinitary-hand-over-journal-");
+    const root = scratchDir("heygm-hand-over-journal-");
     const from = join(root, "work", "accounts", "registry.json");
     const to = join(root, "userData", "accounts", "registry.json");
     mkdirSync(join(root, "work", "accounts"), { recursive: true });
@@ -53,7 +53,7 @@ describe("the hand-over's undo", () => {
   });
 
   it("numbers what it keeps aside by the step's place in the whole journal, for a piece undone alone", () => {
-    const root = scratchDir("infinitary-hand-over-journal-");
+    const root = scratchDir("heygm-hand-over-journal-");
     const aside = join(root, "made-since");
     const journal = new HandOverJournal([], () => {}, aside);
     mkdirSync(join(root, "a"), { recursive: true });
@@ -74,7 +74,7 @@ describe("the hand-over's undo", () => {
   });
 
   it("keeps in the journal a step it could not take back, for the next undo", () => {
-    const root = scratchDir("infinitary-hand-over-journal-");
+    const root = scratchDir("heygm-hand-over-journal-");
     const journal = new HandOverJournal([], () => {}, join(root, "made-since"));
     mkdirSync(join(root, "a"), { recursive: true });
     writeFileSync(join(root, "a", "one.txt"), "first\n");
@@ -97,7 +97,7 @@ describe("the hand-over's undo", () => {
 
   // INF-13332: an undo run again deletes nothing, though it numbers the steps left anew.
   it("keeps aside whatever an earlier undo kept, when the next undo of a step it held names what it keeps the same", () => {
-    const root = scratchDir("infinitary-hand-over-journal-");
+    const root = scratchDir("heygm-hand-over-journal-");
     const aside = join(root, "made-since");
     const journal = new HandOverJournal([], () => {}, aside);
     for (const host of ["github.com", "gitlab.com"]) {
@@ -136,7 +136,7 @@ describe("the hand-over's undo", () => {
 
 describe("a hand-over's step log", () => {
   it("keeps every step left readable when a write of a step failed part way and the same run's undo marked steps after it", () => {
-    const root = scratchDir("infinitary-hand-over-step-log-");
+    const root = scratchDir("heygm-hand-over-step-log-");
     const log = new HandOverStepLog(join(root, "steps.jsonl"));
     const journal = new HandOverJournal([], log, join(root, "made-since"));
     mkdirSync(join(root, "a"), { recursive: true });

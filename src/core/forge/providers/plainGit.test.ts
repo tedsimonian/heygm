@@ -24,7 +24,7 @@ const run = (cwd: string, ...args: string[]) =>
     .trim();
 
 function plainHost() {
-  const root = scratchDir("infinitary-plain-host-");
+  const root = scratchDir("heygm-plain-host-");
   const bare = join(root, "host.git");
   const repo = join(root, "repo");
   execFileSync("git", ["init", "--bare", "--initial-branch=main", bare], { stdio: "pipe" });
@@ -236,7 +236,7 @@ describe("PlainGitForge", () => {
     run(repo, "config", "--unset-all", "remote.origin.pushurl");
     await forge.putIn(sent, head, undefined);
     const result = { approvedMain: readMain(bare), formerMain: readMain(former) };
-    if (process.env.INFINITARY_CUTOVER_PROOF === "1")
+    if (process.env.HEYGM_CUTOVER_PROOF === "1")
       console.info(
         JSON.stringify({
           action: "plain Git writes with split then matching routes",

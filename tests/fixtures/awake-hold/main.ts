@@ -17,7 +17,7 @@ void electron.app.whenReady().then(() => {
       electron,
       platform: process.platform,
       packaged: false,
-      env: { INFINITARY_STAND_IN_POWER: "plugged" },
+      env: { HEYGM_STAND_IN_POWER: "plugged" },
       childEnv: () => ({}),
     }),
   );

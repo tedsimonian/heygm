@@ -107,11 +107,11 @@ export const HomeMate = memo(function HomeMate() {
   useSyncExternalStore(orbit.subscribe, () => orbit.version);
   useEffect(() => {
     let heard = false;
-    const off = window.infinitary.devices.onDevices((devices) => {
+    const off = window.heygm.devices.onDevices((devices) => {
       heard = true;
       orbit.configure(devices, homeName);
     });
-    void window.infinitary.devices.list().then(
+    void window.heygm.devices.list().then(
       (devices) => {
         if (!heard) orbit.configure(devices, homeName);
       },

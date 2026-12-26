@@ -10,7 +10,7 @@ import { renderWake } from "../../orchestrator/wakes";
 import { openInMemoryDatabase } from "../../storage/db";
 import { FIRSTMATE_RECIPIENT, InboxStore } from "../../storage/inboxStore";
 import { ScheduleStore } from "../../storage/scheduleStore";
-import { INFINITARY_COMMAND } from "../commandWords";
+import { HEYGM_COMMAND } from "../commandWords";
 import { IntegrationSettingsStore, IntegrationsService } from "../index";
 import { INBOX_ID, Inbox, type OldNameWarning } from "./inbox";
 
@@ -19,7 +19,7 @@ import { INBOX_ID, Inbox, type OldNameWarning } from "./inbox";
  * recommended answers): a program on this computer drops a freeform event
  * into the inbox, gets a receipt at once, and the first mate wakes on it as
  * evidence from outside. Since INF-1894 a program drops it with
- * `infinitary-axi note`, whose way in through the local door
+ * `heygm-axi note`, whose way in through the local door
  * `src/core/axi/captainCommands.test.ts` runs for real; these drive the
  * inbox's door as that command does, with the integrations service and the
  * Scheduler delivering into the durable inbox.
@@ -28,13 +28,13 @@ import { INBOX_ID, Inbox, type OldNameWarning } from "./inbox";
 const BIN_DIR = resolve(__dirname, "../../../../resources/axi-bin");
 
 async function setup() {
-  const root = scratchDir("infinitary-inbox-");
+  const root = scratchDir("heygm-inbox-");
   const dir = join(root, "integrations", INBOX_ID);
   const linkDir = join(root, "bin");
   const inbox = new Inbox({
     dir,
     dataDir: root,
-    command: join(BIN_DIR, INFINITARY_COMMAND),
+    command: join(BIN_DIR, HEYGM_COMMAND),
     defaultDataDir: join(root, "elsewhere"),
     linkDir,
   });
@@ -148,7 +148,7 @@ describe("the inbox", () => {
 
     const off = run(["note", "Too early"]);
     expect(off.exitCode).toBe(1);
-    expect(off.error).toContain(`${INFINITARY_COMMAND} is off`);
+    expect(off.error).toContain(`${HEYGM_COMMAND} is off`);
 
     await integrations.signIn("inbox");
     // The key is the person's alone: the file 0600 in a 0700 folder.
@@ -237,7 +237,7 @@ describe("the inbox", () => {
     expect(existsSync(dir)).toBe(false);
     const closed = run(["note", "After"]);
     expect(closed.exitCode).toBe(1);
-    expect(closed.error).toContain(`${INFINITARY_COMMAND} is off`);
+    expect(closed.error).toContain(`${HEYGM_COMMAND} is off`);
   });
 
   // INF-3898, the captain's "Yes" to one line in the box saying when, and from which folder, the old name last ran.
@@ -282,7 +282,7 @@ describe("the inbox", () => {
     expect(card && cardPresentation({ author: "host", actions: card.actions })).toBe("attention");
     expect(card?.title).toBe(INBOX_WORDS.oldNameWarning.title);
     expect(card?.body).toContain("/scripts/deploy");
-    expect(card?.body).toContain(INFINITARY_COMMAND);
+    expect(card?.body).toContain(HEYGM_COMMAND);
     inbox.door.oldNameRan("/scripts/<backup>");
     expect(raised).toHaveLength(2);
     expect(raised[1]?.id).not.toBe(card?.id);
@@ -295,7 +295,7 @@ describe("the inbox", () => {
       new Inbox({
         dir,
         dataDir: root,
-        command: join(BIN_DIR, INFINITARY_COMMAND),
+        command: join(BIN_DIR, HEYGM_COMMAND),
         defaultDataDir: join(root, "elsewhere"),
         linkDir,
       });
@@ -333,7 +333,7 @@ describe("the inbox", () => {
     integrations.configure(INBOX_ID, { paused: true });
     const refused = run(["note", "While off"]);
     expect(refused.exitCode).not.toBe(0);
-    expect(refused.error).toContain(`${INFINITARY_COMMAND} is off`);
+    expect(refused.error).toContain(`${HEYGM_COMMAND} is off`);
     expect(run(["receipts"]).exitCode).not.toBe(0);
     // The connection stays, paused, so Settings can switch it back on.
     expect(integrations.view().integrations).toMatchObject([{ id: INBOX_ID, paused: true }]);

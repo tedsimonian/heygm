@@ -68,8 +68,8 @@ import { pressKey } from "./windowKeys";
  * Shared resources: the loopback ports this journey claims.
  */
 
-const MACBOOK = { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" };
-const STUDIO = { INFINITARY_DEVICE_NAME: "Mac Studio" };
+const MACBOOK = { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" };
+const STUDIO = { HEYGM_DEVICE_NAME: "Mac Studio" };
 
 const apps: LaunchedApp[] = [];
 const runs: HelperRun[] = [];
@@ -89,7 +89,7 @@ function appVersion(): string {
 async function saves(page: Page, count: number): Promise<void> {
   await page.evaluate(async (count) => {
     for (let index = 0; index < count; index++)
-      await window.infinitary.settings.setNotifications(index % 2 === 0);
+      await window.heygm.settings.setNotifications(index % 2 === 0);
   }, count);
 }
 
@@ -118,7 +118,7 @@ async function startsAndEnds(userDataDir: string, env: Record<string, string>): 
           loopbackPort: String(await claimedPort()),
         }),
         // Never this computer's own Claude client.
-        INFINITARY_CLAUDE_CLI: writeMockClaudeClient(defaultClaudeStubDir(userDataDir)),
+        HEYGM_CLAUDE_CLI: writeMockClaudeClient(defaultClaudeStubDir(userDataDir)),
         ...env,
       },
       cwd: scratchDir("standby-old-home-cwd-"),
@@ -139,10 +139,7 @@ async function startsAndEnds(userDataDir: string, env: Record<string, string>): 
  * that only runs work.
  */
 async function joinHomeAs(home: LaunchedApp, dataDir: string, name: string, kind: "mac" | "work") {
-  const invite = await home.page.evaluate(
-    (kind) => window.infinitary.devices.invite({ kind }),
-    kind,
-  );
+  const invite = await home.page.evaluate((kind) => window.heygm.devices.invite({ kind }), kind);
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -156,12 +153,12 @@ async function joinHomeAs(home: LaunchedApp, dataDir: string, name: string, kind
 
 test("a copy's window takes over once the home is gone, bringing in the newer copy first, and the old home that returns steps down to it by itself", async () => {
   test.setTimeout(420_000);
-  const proDir = scratchDir("infinitary-take-over-pro-");
+  const proDir = scratchDir("heygm-take-over-pro-");
   const pro = await launchApp({ userDataDir: proDir, env: MACBOOK });
   apps.push(pro);
 
   // Mac Studio: its app's data folder, with the work folder inside it.
-  const studioRoot = scratchDir("infinitary-take-over-studio-");
+  const studioRoot = scratchDir("heygm-take-over-studio-");
   const dataDir = join(studioRoot, "work");
   const studioPort = await claimedPort();
   const studioCopies = await claimedPort();
@@ -182,7 +179,7 @@ test("a copy's window takes over once the home is gone, bringing in the newer co
       startHome: async () => {
         studio = launchApp({
           userDataDir: studioRoot,
-          env: { ...STUDIO, INFINITARY_CONNECTION_LOOPBACK_PORT: String(studioPort) },
+          env: { ...STUDIO, HEYGM_CONNECTION_LOOPBACK_PORT: String(studioPort) },
         });
         void studio.then((app) => apps.push(app));
         return true;
@@ -195,7 +192,7 @@ test("a copy's window takes over once the home is gone, bringing in the newer co
   let studioRun = startStudio();
 
   // Mac mini: another computer that keeps a copy.
-  const miniDir = join(scratchDir("infinitary-take-over-mini-"), "work");
+  const miniDir = join(scratchDir("heygm-take-over-mini-"), "work");
   const miniId = await joinHomeAs(pro, miniDir, "Mac mini", "work");
   const mini = startHelper({
     dataDir: miniDir,
@@ -307,7 +304,7 @@ test("a copy's window takes over once the home is gone, bringing in the newer co
     });
     await expect.poll(() => ended, { timeout: 90_000 }).toBe("stopped");
     // The first mate there knows Mac Studio as itself, never as a copy of its own.
-    const list = await home.page.evaluate(() => window.infinitary.devices.standby.list());
+    const list = await home.page.evaluate(() => window.heygm.devices.standby.list());
     expect(list.standbys.map((each) => each.deviceId)).not.toContain(deviceId);
   });
 
@@ -337,7 +334,7 @@ test("a copy's window takes over once the home is gone, bringing in the newer co
     await expect(note).toBeVisible();
     await expect(note).toContainText(m.settingsSteppedDownLabel());
     await expect(note).toContainText("Mac Studio");
-    if (test.info().repeatEachIndex === 0 && process.env.INFINITARY_TASK_EVIDENCE_DIR)
+    if (test.info().repeatEachIndex === 0 && process.env.HEYGM_TASK_EVIDENCE_DIR)
       await heroShot(window.app, window.page, { region: note, name: "standby-take-over" });
     await regionShot(note, test.info().outputPath("stepped-down.png"));
   });

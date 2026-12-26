@@ -265,8 +265,7 @@ html:has(.fm-gate[data-open="true"]) [data-prompt-dock] > :not([data-last-turn-s
 }
 
 /* The empty-stage greeting (INF-9573; docs/first-launch.md): sits in the
-   gate caption's band under the first mate, with four outcome starters and
-   the quieter kunchenguid/firstmate line behind a thin divider. No last
+   gate caption's band under the first mate, with four outcome starters. No last
    turn exists while firstTurnAt is null, so the band uses that room too. */
 .fm-stage-greeting {
   bottom: calc(var(--prompt-floor) + var(--prompt-height) + var(--space-3));
@@ -311,47 +310,9 @@ html:has(.fm-gate[data-open="true"]) [data-prompt-dock] > :not([data-last-turn-s
 }
 
 .fm-stage-greeting-starter:disabled,
-.fm-stage-greeting-firstmate-btn:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
 
-.fm-stage-greeting-firstmate {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  margin-block-start: var(--space-2);
-  padding-block-start: var(--space-2);
-  border-block-start: 1px solid var(--line-1);
-  max-width: 560px;
-  width: 100%;
-  font-size: var(--text-sm);
-  color: var(--fg-3);
-}
 
-.fm-stage-greeting-firstmate-btn {
-  padding: 2px var(--space-2);
-  font: inherit;
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--fg-2);
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--radius-s);
-  cursor: pointer;
-  transition:
-    color var(--dur-fast) var(--ease-out),
-    background var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out);
-}
 
-.fm-stage-greeting-firstmate-btn:hover:not(:disabled) {
-  color: var(--fg-1);
-  background: var(--bg-1);
-  border-color: var(--line-1);
-}
 
 @media (max-height: 719px) {
   .fm-stage-greeting-inner {
@@ -365,11 +326,6 @@ html:has(.fm-gate[data-open="true"]) [data-prompt-dock] > :not([data-last-turn-s
   }
   .fm-stage-greeting-starter {
     padding: var(--space-1) var(--space-2);
-    font-size: var(--text-xs);
-  }
-  .fm-stage-greeting-firstmate {
-    margin-block-start: var(--space-1);
-    padding-block-start: var(--space-1);
     font-size: var(--text-xs);
   }
   .fm-stage-greeting-firstmate-btn {

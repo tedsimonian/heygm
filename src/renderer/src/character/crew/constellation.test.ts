@@ -30,7 +30,7 @@ import { crewFacts } from "./useCrewBoard";
 function view(patch: Partial<TaskView> & { id: string }): TaskView {
   return {
     key: `INF-${patch.id}`,
-    projectId: "infinitary",
+    projectId: "heygm",
     parentId: "review",
     kind: "work",
     title: patch.id,

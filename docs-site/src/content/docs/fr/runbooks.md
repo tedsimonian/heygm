@@ -5,7 +5,7 @@ description: Les consignes écrites que suivent votre second et votre équipage 
 
 Une procédure est une consigne écrite que suivent votre second et votre équipage pour un type de travail, comme planifier une modification, donner une leçon ou nommer les commits.
 Elle contient des mots, des exemples et des images, et n’exécute rien sur votre ordinateur.
-Infinitary est fourni avec ses propres procédures, et vous pouvez en créer ou en ajouter d’autres.
+HeyGM est fourni avec ses propres procédures, et vous pouvez en créer ou en ajouter d’autres.
 
 <img class="picture-dark" src="/pictures/runbooks-dark.webp" alt="Réglages, section Procédures : la liste Intégrées avec Flux de travail courants, Jugement de livraison, Règles de test, Niveaux de soin, Nommage des commits et des demandes de tirage, Interface épurée et Programmes, chacune avec une courte description, un bouton Voir et un interrupteur activé." width="1264" height="642" />
 <img class="picture-light" src="/pictures/runbooks-light.webp" alt="Réglages, section Procédures : la liste Intégrées avec Flux de travail courants, Jugement de livraison, Règles de test, Niveaux de soin, Nommage des commits et des demandes de tirage, Interface épurée et Programmes, chacune avec une courte description, un bouton Voir et un interrupteur activé." width="1264" height="642" />
@@ -17,7 +17,7 @@ Vous pouvez aussi chercher **Ouvrir Procédures** dans la recherche de commandes
 
 La section comporte ces groupes :
 
-- **Intégrées** liste les procédures fournies avec Infinitary.
+- **Intégrées** liste les procédures fournies avec HeyGM.
 - **Les vôtres** liste les procédures que vous avez ajoutées ou créées avec votre second.
 - **De vos projets** liste les procédures que vos projets gardent dans leurs propres fichiers, par projet, quand il y en a.
 - **Créer les vôtres** contient **Votre dossier de procédures** et des exemples de ce que vous pouvez demander.
@@ -38,7 +38,7 @@ Une procédure désactivée ne guide personne, mais elle reste dans la liste, po
 
 La plupart des procédures intégrées sont activées au départ.
 Sept restent désactivées jusqu’à ce que vous les activiez : **Demandes de tirage groupées**, **Commentaires de demande de tirage**, **Battement de cœur**, **Auto-amélioration**, **Nettoyage de l’ordinateur**, **Architecture avancée** et **Vérification formelle**.
-**Nettoyage de l’ordinateur** n’est désactivée au départ que sur une nouvelle installation : si vous utilisiez déjà Infinitary, elle garde le réglage que vous aviez.
+**Nettoyage de l’ordinateur** n’est désactivée au départ que sur une nouvelle installation : si vous utilisiez déjà HeyGM, elle garde le réglage que vous aviez.
 
 - **Flux de travail courants** : la façon dont votre second aborde la planification, la construction, les corrections et les recherches.
 - **Jugement de livraison** : la façon dont les équipiers jugent les vérifications, les réparations et le moment où une modification est prête à fusionner, pour le travail qui passe par une demande de tirage.
@@ -61,7 +61,7 @@ Sept restent désactivées jusqu’à ce que vous les activiez : **Demandes de 
   Voir [Projets](/fr/projects/#how-changes-reach-your-project).
 - **Commentaires de demande de tirage** : un équipier répond aux commentaires sur sa demande de tirage jusqu’à sa fusion.
   Il fait seul les corrections claires, et vous soumet les moins claires sous forme de choix.
-- **Éléments de travail externes** : quand un travail répond à un ticket, une issue ou une demande gardée hors d’Infinitary, une tâche dédiée répond à cet élément et le ferme une fois le travail livré.
+- **Éléments de travail externes** : quand un travail répond à un ticket, une issue ou une demande gardée hors d’HeyGM, une tâche dédiée répond à cet élément et le ferme une fois le travail livré.
   Chaque réponse ou fermeture attend votre clic, sauf si vous l’avez autorisée.
   Elle fixe aussi ce qu’un équipier qui lit un ticket peut proposer et les choix que vous donne sa carte, comme **Accueillir une demande de tirage** sur une idée : rien n’est classé, et l’équipier demande à répondre, à la manière du projet, qu’une demande de tirage est la bienvenue.
   Voir [Une étape qui attend du travail](/fr/tasks-and-crewmates/#a-step-that-waits-on-work).
@@ -72,14 +72,12 @@ Sept restent désactivées jusqu’à ce que vous les activiez : **Demandes de 
   Une revue ne fait que lire et ne change rien tant que vous n’avez pas choisi ; désactiver la procédure retire ses automatisations.
 - **Nettoyage de l’ordinateur** : un examen qui ne fait que lire, après votre accord, et une carte pour choisir quels restes arrêter.
   Voir [Ce que vous pouvez demander](/fr/what-you-can-ask-for/#a-look-at-a-computer-under-strain).
-  Tant qu’il est activé, Infinitary surveille aussi le service de suivi des fichiers de macOS sur chaque Mac et affiche une carte quand il utilise trop de mémoire, qui propose **Redémarrer et garder sous contrôle** ; tant qu’il est désactivé, Infinitary ne vérifie pas du tout ce service.
+  Tant qu’il est activé, HeyGM surveille aussi le service de suivi des fichiers de macOS sur chaque Mac et affiche une carte quand il utilise trop de mémoire, qui propose **Redémarrer et garder sous contrôle** ; tant qu’il est désactivé, HeyGM ne vérifie pas du tout ce service.
   Le désactiver affiche une carte qui propose de retirer le redémarrage automatique de chaque Mac où il est activé.
 - **Importer des secrets** : la façon dont un équipier déplace des secrets d’un autre outil vers **Secrets** sans qu’aucun agent ne voie une valeur.
   Un équipier ne la lit que pendant un tel déplacement.
   Voir [Secrets](/fr/secrets/).
-- **Migrer depuis kunchenguid/firstmate** : comment votre second et un équipier migrent les projets, le travail en attente, les préférences permanentes et les fichiers de secrets depuis un dossier `kunchenguid/firstmate` vers Infinitary sans modifier ce dossier.
-  Voir [Migrer depuis kunchenguid/firstmate](/fr/from-firstmate/).
-- **Avis** : tapez `/feedback` et quelques mots dans n’importe quelle zone de message, et un équipier rédige un ticket pour le créateur d’Infinitary, que vous lisez et publiez vous-même.
+- **Avis** : tapez `/feedback` et quelques mots dans n’importe quelle zone de message, et un équipier rédige un ticket pour le créateur d’HeyGM, que vous lisez et publiez vous-même.
   Il contient des faits sur l’app et votre système, jamais vos noms, chemins ou projets.
 - **Architecture avancée** : cartographie les parties d’un projet et leurs liens, et montre ce qu’une modification déplace sur cette carte.
   C’est une expérimentation.
@@ -88,7 +86,7 @@ Sept restent désactivées jusqu’à ce que vous les activiez : **Demandes de 
   Une modification sans règle de ce genre ne coûte qu’une ligne dans son rapport.
   C’est une expérimentation.
 
-Infinitary ne vous laisse pas désactiver **Demandes de tirage groupées** tant qu’un projet utilise les demandes de tirage groupées, et nomme ce projet.
+HeyGM ne vous laisse pas désactiver **Demandes de tirage groupées** tant qu’un projet utilise les demandes de tirage groupées, et nomme ce projet.
 
 ## Lire une procédure {#read-a-runbook}
 
@@ -119,11 +117,11 @@ Une procédure sur un type de fichier peut se limiter aux projets qui en ont, pa
 Une procédure peut aussi ajouter sa propre section aux cartes de fusion.
 Elle garde dans son propre dossier un schéma de ce que donne le membre d’équipage, et un modèle pour la carte et un autre pour la pull request.
 Demandez-en une à votre second, par exemple : « Crée une procédure qui ajoute une section Lecteur d’écran aux cartes de fusion, listant chaque page lue à voix haute. »
-La carte de fusion suivante affiche la section, sans mise à jour d’Infinitary.
+La carte de fusion suivante affiche la section, sans mise à jour d’HeyGM.
 Une procédure peut redessiner de la même façon le tableau Live validation de la carte de fusion, par exemple : « Crée une procédure qui affiche Live validation en une ligne par scénario. »
-Infinitary le remplit à partir de son propre relevé de ce qui a été vérifié en direct, si bien que le membre d’équipage ne l’écrit jamais.
+HeyGM le remplit à partir de son propre relevé de ce qui a été vérifié en direct, si bien que le membre d’équipage ne l’écrit jamais.
 Elle peut aussi redessiner la liste des vérifications sous Checked et le volet How it was checked, par exemple : « Crée une procédure qui affiche les vérifications sous forme de tableau. »
-L’équipier écrit toujours les vérifications qu’il a faites, et Infinitary les dessine avec les modèles de la procédure.
+L’équipier écrit toujours les vérifications qu’il a faites, et HeyGM les dessine avec les modèles de la procédure.
 
 ## Faire d’une procédure intégrée la vôtre {#make-a-built-in-runbook-yours}
 
@@ -159,11 +157,11 @@ Une procédure intégrée qu’elle a désactivée reste désactivée jusqu’à
 
 Seule une procédure intégrée ou l’une des vôtres apporte des automatisations : une procédure ajoutée ou une procédure venue d’un projet qui en contient en indique donc la raison, sans interrupteur, et ne guide personne.
 
-Une procédure de **Les vôtres** qu’Infinitary ne peut pas lire en indique la raison, sans interrupteur, et ne guide personne tant qu’elle n’est pas corrigée.
+Une procédure de **Les vôtres** qu’HeyGM ne peut pas lire en indique la raison, sans interrupteur, et ne guide personne tant qu’elle n’est pas corrigée.
 
 ## Une procédure venue d’un projet {#a-runbook-from-a-project}
 
-Un dépôt peut garder des procédures pour son propre projet dans son dossier `.infinitary` (voir [Fichiers du projet](/fr/project-files/#runbooks)).
+Un dépôt peut garder des procédures pour son propre projet dans son dossier `.heygm` (voir [Fichiers du projet](/fr/project-files/#runbooks)).
 Chacune est listée sous **De vos projets**, avec le dépôt et la version d’où elle vient, et commence désactivée.
 
 Activez-la et une carte vous demande d’abord, comme « Ajouter Release ? ».

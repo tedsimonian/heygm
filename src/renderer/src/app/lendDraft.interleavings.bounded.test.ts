@@ -72,7 +72,7 @@ async function run(variant: Variant, path: readonly Step[]) {
     },
   });
   vi.stubGlobal("window", {
-    infinitary: {
+    heygm: {
       cardOverlay: {
         onLendAsk: (listener: (ask: number) => void) => {
           heard.lendAsk = listener;

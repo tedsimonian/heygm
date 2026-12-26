@@ -9,14 +9,14 @@ As setas para cima e para baixo passam de uma para outra, e Escape ou **Voltar**
 
 Você também pode pedir ao seu imediato para mudar um ajuste por você, como “mude para o tema claro” ou “ative a música ambiente”.
 
-Quando um cartão pede que você mude um ajuste, o botão dele diz onde esse ajuste fica, como **Ajustes › Integrações › Comando do Infinitary**, quando você para o ponteiro sobre ele ou chega a ele com Tab.
+Quando um cartão pede que você mude um ajuste, o botão dele diz onde esse ajuste fica, como **Ajustes › Integrações › Comando do HeyGM**, quando você para o ponteiro sobre ele ou chega a ele com Tab.
 Ao pressioná-lo, a seção abre com o ajuste à vista e o controle pronto, e mudá-lo continua sendo escolha sua.
 
 Para encontrar um ajuste pelas palavras dele, digite em **Encontrar um ajuste**, no alto da lista de seções, ou pressione ⌘K (Ctrl+K no Linux e no Windows) e digite ali.
 Palavras como caixa de entrada, tema ou gastos encontram o ajuste mesmo quando o nome dele não as tem; escolha um com as setas e pressione Enter para abri-lo como faz o botão de um cartão.
 
-<img class="picture-dark" src="/pictures/command-search-settings-dark.webp" alt="A busca de comandos depois de digitar inbox: um grupo Ajustes mostra Comando do Infinitary, com a seção dele, Integrações, na linha de baixo. Acima aparece um comando da janela cujas palavras incluem inbox." width="600" height="300" />
-<img class="picture-light" src="/pictures/command-search-settings-light.webp" alt="A busca de comandos depois de digitar inbox: um grupo Ajustes mostra Comando do Infinitary, com a seção dele, Integrações, na linha de baixo. Acima aparece um comando da janela cujas palavras incluem inbox." width="600" height="300" />
+<img class="picture-dark" src="/pictures/command-search-settings-dark.webp" alt="A busca de comandos depois de digitar inbox: um grupo Ajustes mostra Comando do HeyGM, com a seção dele, Integrações, na linha de baixo. Acima aparece um comando da janela cujas palavras incluem inbox." width="600" height="300" />
+<img class="picture-light" src="/pictures/command-search-settings-light.webp" alt="A busca de comandos depois de digitar inbox: um grupo Ajustes mostra Comando do HeyGM, com a seção dele, Integrações, na linha de baixo. Acima aparece um comando da janela cujas palavras incluem inbox." width="600" height="300" />
 
 <img class="picture-dark" src="/pictures/settings-dark.webp" alt="Ajustes abertos em Geral: as seções à esquerda em três grupos, de Geral a Observar, com o campo Encontrar um ajuste acima delas, e ao lado os ajustes de Geral em linhas curtas." width="1280" height="920" />
 <img class="picture-light" src="/pictures/settings-light.webp" alt="Ajustes abertos em Geral: as seções à esquerda em três grupos, de Geral a Observar, com o campo Encontrar um ajuste acima delas, e ao lado os ajustes de Geral em linhas curtas." width="1280" height="920" />
@@ -48,7 +48,7 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/).
 - **Mostrar no Dock**, no Mac, esconde o ícone do Dock quando está desligado, e a janela continua.
 - **Avisar quando meu imediato precisar de mim** manda um aviso discreto para decisões e relatórios enquanto a janela está em segundo plano.
   Vale só para seus computadores: celulares e tablets seguem os próprios ajustes de notificação.
-  As notas do próprio Infinitary, como as novidades depois de uma atualização, nunca mandam aviso em nenhum aparelho quando chegam; a resposta ao que você escrever embaixo de uma delas manda.
+  As notas do próprio HeyGM, como as novidades depois de uma atualização, nunca mandam aviso em nenhum aparelho quando chegam; a resposta ao que você escrever embaixo de uma delas manda.
 - **Mostrar dados pessoais** fica desligado desde o início, então e-mails, endereços de rede e chaves aparecem como barras cinza, e você pode compartilhar, gravar ou transmitir a tela sem mostrá-los.
   Aponte para uma barra para ver o que ela oculta e clique nela, ou pressione Return sobre ela, para mostrá-la; Esc a oculta de novo.
   ⌥⌘S (Ctrl+Alt+S no Linux e no Windows) liga ou desliga a chave.
@@ -71,27 +71,27 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/).
   **Abrir pasta** mostra os arquivos, e **Remover** exclui todos depois de uma pergunta; um tempo menor diz de quantas tarefas exclui arquivos e pergunta antes.
   Em um computador que executa o trabalho, eles vão para uma pasta de arquivos de trabalho mantidos nesse computador, e a linha mostra quanto cada computador mantém.
   Um computador com uma versão mais antiga continua apagando a pasta temporária de uma tarefa quando ela fecha, e deixa os outros arquivos onde estão até o tempo acabar.
-  Alguns arquivos saem pela própria regra, seja qual for a escolha: arquivos do Google depois de 30 dias, a cópia de trabalho de uma tarefa quando ela fecha e os arquivos que o Infinitary cria para si.
-  Outros estão fora do alcance do Infinitary: os arquivos dos próprios programas de IA, os rascunhos que eles deixam na pasta temporária do seu computador, o que os provedores de IA guardam, os logs no host do seu projeto e seus backups.
+  Alguns arquivos saem pela própria regra, seja qual for a escolha: arquivos do Google depois de 30 dias, a cópia de trabalho de uma tarefa quando ela fecha e os arquivos que o HeyGM cria para si.
+  Outros estão fora do alcance do HeyGM: os arquivos dos próprios programas de IA, os rascunhos que eles deixam na pasta temporária do seu computador, o que os provedores de IA guardam, os logs no host do seu projeto e seus backups.
 - **Excluir dados das tarefas** remove todas as tarefas, com a cópia de trabalho, as notas, os cartões e os arquivos de trabalho mantidos de cada uma, e o conhecimento que sua tripulação registrou.
   Seus projetos, logins e ajustes ficam.
   Pressione **Excluir** e depois **Confirmar exclusão**.
-- **Redefinir o Infinitary** deixa o Infinitary no computador que você está usando como estava logo depois de instalado, e, em um computador que controla seu imediato, também no computador onde seu imediato mora.
-  Ele apaga tudo o que o Infinitary guarda lá, incluindo tarefas, logins, Segredos, ajustes e dispositivos pareados, enquanto os projetos nas suas próprias pastas mantêm todos os arquivos e commits.
-  Pressione **Redefinir**, depois **Redefinir o Infinitary**, e confirme que é você do jeito que seu computador pedir.
-  Veja [Redefinir o Infinitary](/pt-br/update-and-remove/#reset-infinitary).
+- **Redefinir o HeyGM** deixa o HeyGM no computador que você está usando como estava logo depois de instalado, e, em um computador que controla seu imediato, também no computador onde seu imediato mora.
+  Ele apaga tudo o que o HeyGM guarda lá, incluindo tarefas, logins, Segredos, ajustes e dispositivos pareados, enquanto os projetos nas suas próprias pastas mantêm todos os arquivos e commits.
+  Pressione **Redefinir**, depois **Redefinir o HeyGM**, e confirme que é você do jeito que seu computador pedir.
+  Veja [Redefinir o HeyGM](/pt-br/update-and-remove/#reset-heygm).
 - **Compartilhamento** contém o interruptor **Diagnóstico**, uma linha sobre o que a verificação de atualizações nos informa seja qual for a posição desse interruptor, e **O que sairia deste computador**.
   **Política de privacidade** abre nossa política de privacidade, que está em inglês, no seu navegador; os Ajustes do celular → **Este celular** → **Sobre** também a têm.
   Veja [O que sai do seu computador](/pt-br/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
-- **Links de cartões** lista cada cartão que você compartilhou como link, com **Copiar link** e **Encerrar link**; **Redefinir o Infinitary** encerra todos eles antes.
+- **Links de cartões** lista cada cartão que você compartilhou como link, com **Copiar link** e **Encerrar link**; **Redefinir o HeyGM** encerra todos eles antes.
   Veja [Compartilhar um cartão como link](/pt-br/share-a-card/).
 - **Versão** diz a versão que você usa e abre de novo cada nota de versão que já foi mostrada a você.
-  Embaixo dela, o Infinitary diz se você está com a versão mais recente, com um botão como **Verificar atualizações**.
+  Embaixo dela, o HeyGM diz se você está com a versão mais recente, com um botão como **Verificar atualizações**.
   Em um computador que controla o seu imediato, a área de atualização abre com o computador onde fica o seu imediato, e depois com cada computador que segue a versão dele.
-  Veja [Atualizar e remover o Infinitary](/pt-br/update-and-remove/).
+  Veja [Atualizar e remover o HeyGM](/pt-br/update-and-remove/).
 
 Em um computador que sua organização gerencia, Geral também mostra **Definido pela sua organização**: o que a política dela desativa e de onde vem cada ajuste.
-Nada ali pode ser alterado no app; veja [Gerenciar o Infinitary na sua organização](/pt-br/manage-in-your-organization/).
+Nada ali pode ser alterado no app; veja [Gerenciar o HeyGM na sua organização](/pt-br/manage-in-your-organization/).
 
 Você pode remover um painel seu ou adicionado pela lista sem reativar os painéis, mesmo no modo de segurança.
 Com **Seus painéis** desativado, a lista aparece abaixo do interruptor em **Ajustes → Geral**. Escolha **Remover** ao lado do painel e confirme.
@@ -113,27 +113,27 @@ Com **Seus painéis** desativado, a lista aparece abaixo do interruptor em **Aju
 - **Tema** é **Escuro**, **Claro** ou um de treze temas com o nome que o autor deu, como **Dracula**, **Catppuccin Mocha** ou **Rosé Pine Dawn**.
   A linha mostra alguns deles; pressione **Mostrar todos os 15 temas** para ver os demais.
   A escolha muda na hora as cores da janela, dos cartões e dos painéis, e as setas do teclado passam de uma opção para outra.
-  Para ter um tema seu, descreva-o ao seu imediato, como "um terminal verde antigo": ele salva o tema em **Seus** e o aplica na hora, e o Infinitary mantém todas as cores fáceis de ler.
+  Para ter um tema seu, descreva-o ao seu imediato, como "um terminal verde antigo": ele salva o tema em **Seus** e o aplica na hora, e o HeyGM mantém todas as cores fáceis de ler.
   **Descrever o seu** começa essa mensagem, e **Remover** apaga o tema seu que está em uso.
   Seus temas estão em todos os seus computadores, então **Remover** tira um de todos, e um computador que o usava volta para **Escuro** ou **Claro**.
 
 ### Fontes {#fonts}
 
-O Infinitary tem três fontes que você pode escolher:
+O HeyGM tem três fontes que você pode escolher:
 
 - **Fonte do app**: as palavras da janela, dos painéis, dos botões e dos Ajustes.
 - **Fonte de leitura**: o que a tripulação escreve nos cartões.
   Ela fica como **A mesma do app** até você escolher outra.
 - **Fonte de código**: código, teclas e chaves de tarefa.
 
-Cada uma oferece a fonte própria do Infinitary, **Fonte deste computador** ou uma das suas **Fontes instaladas**.
+Cada uma oferece a fonte própria do HeyGM, **Fonte deste computador** ou uma das suas **Fontes instaladas**.
 
 ### Idioma {#language}
 
-**Idioma** define as palavras que o Infinitary mostra e o idioma em que seu imediato e sua tripulação escrevem para você.
+**Idioma** define as palavras que o HeyGM mostra e o idioma em que seu imediato e sua tripulação escrevem para você.
 Inglês é o padrão.
 Os outros são chinês simplificado, chinês tradicional, japonês, coreano, espanhol, francês, alemão, português do Brasil, vietnamita, árabe, russo, polonês e tcheco, cada um com o nome no próprio idioma.
-Algumas partes do Infinitary ainda aparecem em inglês.
+Algumas partes do HeyGM ainda aparecem em inglês.
 
 ### Som {#sound}
 
@@ -142,11 +142,11 @@ Ela acompanha a tripulação e soa um sininho quando algo espera por você.
 Ela fica desligada até você ligá-la.
 
 - **Estilo** escolhe a música, entre dez estilos de quatro tipos: **Espaço**, **Piratas**, **Náutico** e **Ilha**.
-  Ele começa em **Infinitary**.
+  Ele começa em **HeyGM**.
 - **Sua própria música** tem **Descrever a sua**, que começa uma mensagem para o seu imediato.
   Descreva a música que você quer, e seu imediato a escreve como um estilo, listado em **Seus**, em **Estilo**.
   **Remover** aparece enquanto um dos seus próprios estilos está escolhido, e o tira da lista.
-  Seus estilos também estão em todos os seus computadores, então **Remover** tira um de todos, e um computador que o tocava passa a tocar **Infinitary**.
+  Seus estilos também estão em todos os seus computadores, então **Remover** tira um de todos, e um computador que o tocava passa a tocar **HeyGM**.
 - **Volume** define o quanto a música toca alto.
 - **Pausar quando você sair**, em um Mac ou um PC com Windows, pausa a música enquanto sua tela está desligada ou bloqueada, para que ela não mantenha seu computador acordado.
   Ela volta a tocar quando você retorna, e essa chave fica ligada até você desligá-la.
@@ -160,7 +160,7 @@ A busca de comandos também tem **Tocar ou parar a música ambiente** e **Escolh
 
 Um manual é uma orientação escrita que seu imediato e sua tripulação seguem em um tipo de trabalho.
 
-- **Incluídos** lista os que vêm com o Infinitary.
+- **Incluídos** lista os que vêm com o HeyGM.
   **Ver** lê um deles, e o interruptor dele o ativa ou desativa.
 - **Seus** lista os manuais que você adicionou ou criou com seu imediato.
 - **Crie os seus** tem **Sua pasta de manuais**, onde eles ficam, com **Abrir pasta**.
@@ -171,11 +171,11 @@ Veja [Manuais](/pt-br/runbooks/).
 
 ## Comunidade {#community}
 
-Comunidade reúne os lugares onde se encontra quem usa o Infinitary.
+Comunidade reúne os lugares onde se encontra quem usa o HeyGM.
 Cada botão abre uma página no seu navegador.
 
-- **Infinitary no GitHub** abre a página do projeto, onde você mesmo pode dar a estrela.
-  O Infinitary nunca dá estrelas por você.
-  Se você entrou no GitHub pelo Infinitary, ele pergunta ao GitHub, no máximo uma vez por dia, se você deu uma estrela ao projeto, e avisa aqui quando for o caso.
+- **HeyGM no GitHub** abre a página do projeto, onde você mesmo pode dar a estrela.
+  O HeyGM nunca dá estrelas por você.
+  Se você entrou no GitHub pelo HeyGM, ele pergunta ao GitHub, no máximo uma vez por dia, se você deu uma estrela ao projeto, e avisa aqui quando for o caso.
 - **Discord** abre um convite para o Discord do projeto, para perguntas e o que as pessoas criam.
 - **X** abre a conta do projeto no X, para novidades e novas versões.

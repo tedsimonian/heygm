@@ -310,7 +310,7 @@ describe("the row on the card", () => {
         more,
       ),
     ).toBe(
-      "Infinitary 0.8.18: 293 changes shipped, 3 days since 0.8.17. Thanks to 40 contributors: tschuehly, jtorkkola, " +
+      "HeyGM 0.8.18: 293 changes shipped, 3 days since 0.8.17. Thanks to 40 contributors: tschuehly, jtorkkola, " +
         "Arobotmaster, intelligentrascal, ninjz, kenfdev, zachlandes, AndoNorth, ben-trainer, haroarthur, acklabsio, " +
         "adryanmiranda, albertc71, ashrithr, autrera, baileyjin, benitotrm, clydefrogtech, coygeek, CruxLabs-Org, " +
         "darrentmorgan, davekilleen, DeepFlowCoder, haohuanghh, hrbuilds, insidejob18, KevinWuWon, kiatng, lakshyads, and 11 more.",
@@ -331,7 +331,7 @@ describe("the row on the card", () => {
 
   it("keeps today's card when no one outside contributed", () => {
     expect(cardAlt("0.8.19", 237, "2 days since 0.8.18", 0, [], 0)).toBe(
-      "Infinitary 0.8.19: 237 changes shipped, 2 days since 0.8.18",
+      "HeyGM 0.8.19: 237 changes shipped, 2 days since 0.8.18",
     );
     const page = cardPage("0.8.19", 237, "2 days since 0.8.18", 0, [], 0, () => "");
     expect(page).not.toContain("<section>");

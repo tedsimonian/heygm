@@ -51,8 +51,8 @@ import { stackRefsStand } from "./stackReplay";
 import { BATCH_WORDS } from "./words";
 
 /** Where a practice combine keeps the default branch it read and the version it wrote. */
-const PRACTICE_BASE_REF = "refs/infinitary/practice/base";
-const PRACTICE_HEAD_REF = "refs/infinitary/practice/head";
+const PRACTICE_BASE_REF = "refs/heygm/practice/base";
+const PRACTICE_HEAD_REF = "refs/heygm/practice/head";
 
 /**
  * How many clash answers `BatchPractice` keeps: about twice the reads one practice of a

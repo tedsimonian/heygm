@@ -5,5 +5,5 @@ Adds the optional `project` field to a placed spec's binding, the task's project
 Adds the optional `leftOut` field to `inf:session:open`'s answer: an open whose `notOpened` refusal is that every account there that could serve it leaves the task's project out says `leftOut`, so the home says its own Use on wait; a home without the change ignores it.
 Adds the optional `leftOut` field to `turn_ended`: a computer ends a turn it refuses because the conversation's account there now leaves its project out as failed, unstarted and `leftOut`, its words unread, and only a home that sent `project` hears it.
 A side with this change no longer sends or reads `planSide`, which stays in the schema as a retired optional field; a home keeps no project's work apart by plan type.
-A computer without the change is never sent the order, and the home shows the item dim, saying to update Infinitary there; its accounts serve every project.
+A computer without the change is never sent the order, and the home shows the item dim, saying to update HeyGM there; its accounts serve every project.
 A view without the change ignores the field and never sends the request.

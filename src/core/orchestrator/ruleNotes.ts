@@ -319,7 +319,7 @@ export class RuleNotes {
     text: string,
     name: string = RULE_NOTES_FILE,
   ): Promise<string | undefined> {
-    const staging = await mkdtemp(join(tmpdir(), "infinitary-notes-"));
+    const staging = await mkdtemp(join(tmpdir(), "heygm-notes-"));
     try {
       const path = join(staging, name);
       await writeFile(path, text, { mode: 0o600 });

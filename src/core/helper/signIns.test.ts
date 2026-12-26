@@ -602,7 +602,7 @@ describe("a computer that runs work signs in to its own subscriptions from its h
 
   it("serves only the Codex models the account's own list names there, behind the home's rail", async () => {
     // Pi stays offline; the list is read at Codex's own address, which the stand-in answers.
-    vi.stubEnv("INFINITARY_CODEX_MODELS_URL", CODEX_MODELS_URL);
+    vi.stubEnv("HEYGM_CODEX_MODELS_URL", CODEX_MODELS_URL);
     standInProviders();
     // The account's list names every starter row, and a model Pi has no definition for.
     const starters = Object.keys(STARTER_SLOTS["openai-codex"] ?? {});
@@ -613,7 +613,7 @@ describe("a computer that runs work signs in to its own subscriptions from its h
 
   // INF-84's review of FI3-1806: the rail protects what the captain kept, there as here.
   it("keeps a Codex model the captain pinned listed there when the account's own list leaves it out", async () => {
-    vi.stubEnv("INFINITARY_CODEX_MODELS_URL", CODEX_MODELS_URL);
+    vi.stubEnv("HEYGM_CODEX_MODELS_URL", CODEX_MODELS_URL);
     standInProviders();
     const starters = Object.keys(STARTER_SLOTS["openai-codex"] ?? {});
     const world = await joined({ codexModels: starters });
@@ -638,7 +638,7 @@ describe("a computer that runs work signs in to its own subscriptions from its h
   // INF-8664's approved plan, part 2: a reading naming a different plan than
   // the account's previous one reads its list there once.
   it("reads a Codex account's own list there once when its allowance reading names a new plan", async () => {
-    vi.stubEnv("INFINITARY_CODEX_MODELS_URL", CODEX_MODELS_URL);
+    vi.stubEnv("HEYGM_CODEX_MODELS_URL", CODEX_MODELS_URL);
     standInProviders();
     const starters = Object.keys(STARTER_SLOTS["openai-codex"] ?? {});
     const world = await joined({ codexModels: starters });

@@ -17,7 +17,7 @@ import { scratchDir } from "./helpers/scratchDirs";
  */
 
 type Step = { id?: string; name?: string; env?: Record<string, string>; run?: string };
-const release = loadYamlFile(".github/workflows/release.yml") as {
+const release = loadYamlFile(".github/upstream-workflows/release.yml") as {
   jobs: Record<string, { steps: Step[] }>;
 };
 const firstCheckout = (job: string) => {
@@ -53,7 +53,7 @@ describe("the release's narrowed checkouts", () => {
     "the %s job fetches main, the release tags and its commits alone",
     (job) => {
       const step = firstCheckout(job);
-      const folder = scratchDir("infinitary-release-checkout-");
+      const folder = scratchDir("heygm-release-checkout-");
       try {
         const work = join(folder, "work");
         const checked = join(folder, "checked");

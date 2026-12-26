@@ -266,7 +266,7 @@ import type {
 import type { SearchService, WebSearchAdded, WebSearchRow, WebSearchView } from "./webSearch";
 import type { WorkHours } from "./workHours";
 
-/** The one frozen API surface the preload exposes as `window.infinitary`. */
+/** The one frozen API surface the preload exposes as `window.heygm`. */
 export type FirstmateApi = {
   secrets: {
     /**
@@ -326,18 +326,18 @@ export type FirstmateApi = {
      */
     restartCommand: () => Promise<boolean>;
     /**
-     * Stop, beside Infinitary started by a command (`ThisMac.byCommand`):
-     * its first mate and crew stop until the person starts Infinitary again.
+     * Stop, beside HeyGM started by a command (`ThisMac.byCommand`):
+     * its first mate and crew stop until the person starts HeyGM again.
      * False where none runs beside this window.
      */
     stopCommand: () => Promise<boolean>;
     /** Quits this window's program. */
     quit: () => Promise<{ ok: true }>;
-    /** What Reset Infinitary's question counts: the open tasks it stops (docs/reset.md). */
+    /** What Reset HeyGM's question counts: the open tasks it stops (docs/reset.md). */
     resetScope: () => Promise<ResetScope>;
     /**
-     * Reset Infinitary, once the person confirmed it: the app quits and its
-     * next start wipes this computer's Infinitary and opens on the welcome screen.
+     * Reset HeyGM, once the person confirmed it: the app quits and its
+     * next start wipes this computer's HeyGM and opens on the welcome screen.
      */
     reset: () => Promise<ResetAnswer>;
     /** One of the window's own buttons where the app draws them; answers the window's state after it. */
@@ -693,7 +693,7 @@ export type FirstmateApi = {
      */
     updateLater: (deviceId: string) => Promise<boolean>;
     /**
-     * Restart Infinitary (docs/devices.md, "Restarting") on a computer that
+     * Restart HeyGM (docs/devices.md, "Restarting") on a computer that
      * runs work; answers once it is back or the wait ran out, or why not.
      */
     restart: (deviceId: string) => Promise<DeviceRestartResult>;

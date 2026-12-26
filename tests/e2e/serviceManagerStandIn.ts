@@ -297,7 +297,7 @@ if (args[0] !== "__supervise") process.exit(code);
 export type ServiceManagerStandIn = {
   /** Its folder: the stand-in, its records and each job's output. */
   dir: string;
-  /** The settings that name it to the app: `INFINITARY_LAUNCHCTL` or `INFINITARY_SYSTEMCTL`. */
+  /** The settings that name it to the app: `HEYGM_LAUNCHCTL` or `HEYGM_SYSTEMCTL`. */
   env: Record<string, string>;
   /** Each run of the job it started, by process number, in order. */
   runs: (label: string) => number[];
@@ -338,7 +338,7 @@ export type SupervisorAnswer = "sent" | "gone" | "timeout" | "stopped" | "runnin
 
 /** The stand-in, for a window whose HOME is `homeDir` (its systemd units sit under its `.config`). */
 export function serviceManagerStandIn(homeDir: string): ServiceManagerStandIn {
-  const dir = scratchDir("infinitary-service-manager-");
+  const dir = scratchDir("heygm-service-manager-");
   const program = join(dir, process.platform === "linux" ? "systemctl" : "launchctl");
   const state = join(dir, "state");
   mkdirSync(state, { recursive: true });
@@ -410,7 +410,7 @@ export function serviceManagerStandIn(homeDir: string): ServiceManagerStandIn {
   return {
     dir,
     env: {
-      [process.platform === "linux" ? "INFINITARY_SYSTEMCTL" : "INFINITARY_LAUNCHCTL"]: program,
+      [process.platform === "linux" ? "HEYGM_SYSTEMCTL" : "HEYGM_LAUNCHCTL"]: program,
     },
     runs: (label) => lines(label, "runs").map(Number),
     exits: (label) => lines(label, "exits").map((code) => (code === "null" ? null : Number(code))),

@@ -16,7 +16,7 @@ import { git } from "../workspace/git";
 import { rewrittenRange } from "../workspace/landedRange";
 
 /**
- * A repository's `.infinitary` folder as committed at one version
+ * A repository's `.heygm` folder as committed at one version
  * (docs/project-files.md, "Reading the files"): every file under it by
  * path, with its text, or why its text is not taken. Only git's object
  * store is read, never the checked-out folder, so uncommitted edits and
@@ -109,7 +109,7 @@ export async function commitsLanded(
 }
 
 /**
- * What a change does under `.infinitary/` between two versions, for its
+ * What a change does under `.heygm/` between two versions, for its
  * merge card's line (docs/project-files.md, "On a merge card"). A rename
  * reads as a removal and an addition, since the file name is the rule's key.
  */
@@ -135,7 +135,7 @@ export async function projectFileChanges(
 }
 
 /**
- * What a change does under `.infinitary/` between two versions, for its
+ * What a change does under `.heygm/` between two versions, for its
  * merge card's line (docs/project-files.md, "On a merge card"): each file it
  * touches, and each setting it changes when it touches `settings.json`.
  */

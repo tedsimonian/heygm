@@ -61,7 +61,7 @@ async function commission(page: Page, marker: string): Promise<string> {
   await expect
     .poll(
       async () => {
-        const board = await page.evaluate(() => window.infinitary.tasks.board());
+        const board = await page.evaluate(() => window.heygm.tasks.board());
         id = board.tasks.find((row) => row.title.includes(marker))?.id ?? "";
         return id;
       },
@@ -72,7 +72,7 @@ async function commission(page: Page, marker: string): Promise<string> {
 }
 
 async function verdicts(page: Page, taskId: string): Promise<GateRecord[]> {
-  const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+  const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), taskId);
   return (detail?.events ?? []).flatMap((event) =>
     event.data?.actionGate ? [event.data.actionGate as GateRecord] : [],
   );
@@ -95,7 +95,7 @@ function neverStoppedRefusal(key: string): string {
 const lines = (file: string) => readFileSync(file, "utf8").split("\n").filter(Boolean);
 
 async function cardBody(page: Page, title: string): Promise<string> {
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.heygm.cards.list());
   return cards.find((card) => card.title === title)?.body ?? "";
 }
 
@@ -105,11 +105,11 @@ function keep(name: string, text: string): void {
 
 test("under Ask first a stopped command runs once on the captain's yes, on a card showing that exact command", async () => {
   test.setTimeout(180_000);
-  const proof = join(scratchDir("infinitary-action-gate-ask-"), "ran.txt");
+  const proof = join(scratchDir("heygm-action-gate-ask-"), "ran.txt");
   writeFileSync(proof, "");
   launched = await launchApp({ withMockProvider: true, scenarios: [actionGate(proof)] });
   const { page } = launched;
-  await page.evaluate(() => window.infinitary.settings.setCrewActions("ask"));
+  await page.evaluate(() => window.heygm.settings.setCrewActions("ask"));
   const taskId = await commission(page, GATE_ASK_MARKER);
 
   await test.step("the command is stopped, and the card shows it beside the crewmate's own words", async () => {
@@ -160,7 +160,7 @@ test("under Ask first a stopped command runs once on the captain's yes, on a car
 
 test("under Automatic review the picked decision model reviews each command, and a call too long to read waits for the captain's yes", async () => {
   test.setTimeout(240_000);
-  const proof = join(scratchDir("infinitary-action-gate-review-"), "ran.txt");
+  const proof = join(scratchDir("heygm-action-gate-review-"), "ran.txt");
   writeFileSync(proof, "");
   const commands = reviewCommands(proof);
   jev = await startJevStandIn((id, _options, state) => {
@@ -173,11 +173,11 @@ test("under Automatic review the picked decision model reviews each command, and
   launched = await launchApp({
     withMockProvider: true,
     scenarios: [actionGate(proof)],
-    env: { INFINITARY_JEV_URL: jev.url },
+    env: { HEYGM_JEV_URL: jev.url },
   });
   const { page } = launched;
   await answerDecisionsWithJev(page);
-  await page.evaluate(() => window.infinitary.settings.setCrewActions("auto"));
+  await page.evaluate(() => window.heygm.settings.setCrewActions("auto"));
   const taskId = await commission(page, GATE_REVIEW_MARKER);
   const asked = () =>
     (jev?.asked ?? []).flatMap((one) =>
@@ -235,7 +235,7 @@ test("under Automatic review the picked decision model reviews each command, and
 
   await test.step("turned off, the review use stops a command the picked model would allow", async () => {
     await page.evaluate(() =>
-      window.infinitary.models.setDecisionUse({ id: "action-review", on: false }),
+      window.heygm.models.setDecisionUse({ id: "action-review", on: false }),
     );
     await shownCard(page, LONG_CARD_TITLE).getByRole("button", { name: GATE_YES.label }).click();
     await expect
@@ -307,15 +307,15 @@ test("an Antigravity crewmate's commands are reviewed by the picked decision mod
     withMockProvider: true,
     prepareHome: agyHome(agy),
     // Records any review question that reaches the person's own model instead of Jev.
-    scenarios: [actionGate(join(scratchDir("infinitary-action-gate-agy-"), "ran.txt"))],
-    env: { ...ANTIGRAVITY_ON, INFINITARY_JEV_URL: jev.url },
+    scenarios: [actionGate(join(scratchDir("heygm-action-gate-agy-"), "ran.txt"))],
+    env: { ...ANTIGRAVITY_ON, HEYGM_JEV_URL: jev.url },
   });
   const { app, page } = launched;
   await app.evaluate(({ shell }) => {
     shell.openExternal = async () => {};
   });
   await answerDecisionsWithJev(page);
-  await page.evaluate(() => window.infinitary.settings.setCrewActions("auto"));
+  await page.evaluate(() => window.heygm.settings.setCrewActions("auto"));
 
   await page.getByRole("button", { name: "Settings", exact: true }).click();
   await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
@@ -335,7 +335,7 @@ test("an Antigravity crewmate's commands are reviewed by the picked decision mod
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.accounts.list())).some(
+        (await page.evaluate(() => window.heygm.accounts.list())).some(
           (account) => account.providerId === ANTIGRAVITY_PROVIDER_ID,
         ),
       { timeout: 20_000 },
@@ -343,8 +343,8 @@ test("an Antigravity crewmate's commands are reviewed by the picked decision mod
     .toBe(true);
   await page.evaluate(
     async ([fmProvider, fmModel, modelId]) => {
-      await window.infinitary.settings.setFirstmateModel({ provider: fmProvider, id: fmModel });
-      await window.infinitary.settings.setRouting({
+      await window.heygm.settings.setFirstmateModel({ provider: fmProvider, id: fmModel });
+      await window.heygm.settings.setRouting({
         dynamicRouting: true,
         pins: [{ provider: "antigravity", id: modelId }],
       });

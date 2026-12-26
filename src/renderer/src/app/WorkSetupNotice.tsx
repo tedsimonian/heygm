@@ -126,7 +126,7 @@ export function WorkSetupNotice({ width }: { width: string }) {
       onNotNow={() => useFolded.setState({ reason })}
       onTryAgain={() => {
         setTrying(true);
-        void window.infinitary.devices
+        void window.heygm.devices
           .setUpWork()
           .catch(() => {})
           .finally(() => setTrying(false));

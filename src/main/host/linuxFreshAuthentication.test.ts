@@ -208,7 +208,7 @@ describe.skipIf(process.platform !== "linux")("Linux fresh authentication", () =
         "s",
         "7",
         "C",
-        "/app/infinitary/AgentProbe",
+        "/app/heygm/AgentProbe",
       ]);
       expect(readFileSync(`${withBus.busctl}.env`, "utf8")).not.toContain(
         "DBUS_SYSTEM_BUS_ADDRESS",

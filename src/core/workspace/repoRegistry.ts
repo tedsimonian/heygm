@@ -233,7 +233,7 @@ export class RepoRegistry {
     (repo: RepoView, change: FileSettingsChange) => void
   >();
   /**
-   * Each repository's change to `.infinitary/settings.json` waiting for the
+   * Each repository's change to `.heygm/settings.json` waiting for the
    * captain's Apply, as the reader last found it; never saved, since the
    * next read finds it again.
    */
@@ -273,7 +273,7 @@ export class RepoRegistry {
    */
   setProjectsFolder(raw: string | null): ProjectsFolderView {
     const settings = this.options.settings;
-    if (!settings) throw new Error("New projects can only go in Infinitary's own folder here.");
+    if (!settings) throw new Error("New projects can only go in HeyGM's own folder here.");
     if (raw === null) {
       settings.setProjectsFolder(null);
       return this.projectsFolder();
@@ -298,7 +298,7 @@ export class RepoRegistry {
     }
     const appData = this.options.appDataDir ? realPath(this.options.appDataDir) : null;
     if (sameOrInside(real, fleetRoot) || (appData && sameOrInside(real, appData))) {
-      throw new Error(`${path} is inside Infinitary's own data. Choose a folder outside it.`);
+      throw new Error(`${path} is inside HeyGM's own data. Choose a folder outside it.`);
     }
     const project = this.list().find((repo) => sameOrInside(real, realPath(repo.path)));
     if (project) {
@@ -309,9 +309,7 @@ export class RepoRegistry {
     try {
       accessSync(path, constants.W_OK);
     } catch {
-      throw new Error(
-        `Infinitary cannot add anything to ${path}. Choose a folder it can write to.`,
-      );
+      throw new Error(`HeyGM cannot add anything to ${path}. Choose a folder it can write to.`);
     }
     settings.setProjectsFolder(path);
     return this.projectsFolder();
@@ -468,7 +466,7 @@ export class RepoRegistry {
   }
 
   /**
-   * Apply what a repository's `.infinitary/settings.json` sets at `commit`
+   * Apply what a repository's `.heygm/settings.json` sets at `commit`
    * (docs/project-files.md, "Which settings apply"), the reader's alone to
    * call. The app's own saved values stay as they are beneath it. A change
    * that left `requireChecks` as it was keeps when it applied.

@@ -81,7 +81,7 @@ vi.setConfig({ testTimeout: 60_000 });
 
 const REPORT = "src/report.ts";
 const TITLE = "src/title.ts";
-const BRANCH = "infinitary-batch/1";
+const BRANCH = "heygm-batch/1";
 
 /**
  * An open batch of `task-member`, and four changes waiting for the next one: `task-legend`

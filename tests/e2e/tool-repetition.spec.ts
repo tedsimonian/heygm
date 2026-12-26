@@ -79,7 +79,7 @@ test("the first mate wakes at the tenth successful read without stopping prescri
       null,
       2,
     );
-    const evidence = process.env.INFINITARY_REPETITION_EVIDENCE_DIR;
+    const evidence = process.env.HEYGM_REPETITION_EVIDENCE_DIR;
     if (evidence) {
       mkdirSync(evidence, { recursive: true });
       writeFileSync(join(evidence, "notice-delivery.json"), proof);

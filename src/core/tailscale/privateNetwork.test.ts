@@ -49,16 +49,16 @@ describe("tailscaleReport", () => {
 
 describe("standInPrivateNetwork", () => {
   it("reads a test run's stand-in addresses in place of this computer's network", () => {
-    const loopback = readStandIns(false, { INFINITARY_CONNECTION_LOOPBACK_PORT: "50123" });
+    const loopback = readStandIns(false, { HEYGM_CONNECTION_LOOPBACK_PORT: "50123" });
     expect(standInPrivateNetwork(loopback)?.()).toBe(false);
     const onApp = readStandIns(false, {
-      INFINITARY_CONNECTION_LOOPBACK_PORT: "50123",
-      INFINITARY_STAND_IN_ADDRESSES: "192.168.1.24,100.101.12.7",
+      HEYGM_CONNECTION_LOOPBACK_PORT: "50123",
+      HEYGM_STAND_IN_ADDRESSES: "192.168.1.24,100.101.12.7",
     });
     expect(standInPrivateNetwork(onApp)?.()).toBe(true);
     expect(standInPrivateNetwork(readStandIns(false, {}))).toBeUndefined();
     expect(
-      standInPrivateNetwork(readStandIns(true, { INFINITARY_CONNECTION_LOOPBACK_PORT: "50123" })),
+      standInPrivateNetwork(readStandIns(true, { HEYGM_CONNECTION_LOOPBACK_PORT: "50123" })),
     ).toBeUndefined();
   });
 });

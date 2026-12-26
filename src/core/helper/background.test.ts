@@ -56,10 +56,10 @@ const REFUSED = "Bootstrap failed: 122: Path had bad ownership/permissions";
  */
 function context(answers: { bootstrap?: boolean; session?: boolean } = {}) {
   const asked: string[][] = [];
-  const homeDir = scratchDir("infinitary-background-home-");
+  const homeDir = scratchDir("heygm-background-home-");
   const ctx: BackgroundContext = {
     flavor: "dev",
-    dataDir: join(scratchDir("infinitary-background-"), "work"),
+    dataDir: join(scratchDir("heygm-background-"), "work"),
     homeDir,
     uid: 502,
     launchctl: async (args) => {
@@ -75,7 +75,7 @@ function context(answers: { bootstrap?: boolean; session?: boolean } = {}) {
 }
 
 const LAUNCHER = {
-  executable: "/Applications/Infinitary.app/Contents/MacOS/Infinitary",
+  executable: "/Applications/HeyGM.app/Contents/MacOS/HeyGM",
   args: [],
 };
 
@@ -97,7 +97,7 @@ describe("running in the background", () => {
     const plist = readFileSync(file, "utf8");
     expect(plist).toContain(`<string>${label}</string>`);
     expect(plist).toContain(
-      "<string>/Applications/Infinitary.app/Contents/MacOS/Infinitary</string>\n\t\t<string>work</string>\n\t\t<string>run</string>\n\t\t<string>--background</string>",
+      "<string>/Applications/HeyGM.app/Contents/MacOS/HeyGM</string>\n\t\t<string>work</string>\n\t\t<string>run</string>\n\t\t<string>--background</string>",
     );
     // Kept alive only while its grant is there: a removal is its last stop.
     expect(plist).toContain(`<key>${join(ctx.dataDir, "home.json")}</key>`);
@@ -205,17 +205,17 @@ describe("running in the background", () => {
 
   it("carries a development run's stand-ins, and the copy a command fetched", async () => {
     const { ctx } = context();
-    const app = join(ctx.dataDir, "app", "Infinitary.app");
+    const app = join(ctx.dataDir, "app", "HeyGM.app");
     await startInBackground(ctx, {
       launcher: { executable: "/x/Electron", args: ["/x/checkout & co"] },
-      env: { INFINITARY_HELPER_DATA_DIR: ctx.dataDir },
+      env: { HEYGM_HELPER_DATA_DIR: ctx.dataDir },
       app,
     });
     const { service } = readInstalled(ctx.dataDir);
     const plist = readFileSync(service?.file ?? "", "utf8");
     expect(plist).toContain("<string>/x/checkout &amp; co</string>");
     expect(plist).toContain(
-      `<key>INFINITARY_HELPER_DATA_DIR</key>\n\t\t<string>${ctx.dataDir}</string>`,
+      `<key>HEYGM_HELPER_DATA_DIR</key>\n\t\t<string>${ctx.dataDir}</string>`,
     );
     expect(readInstalled(ctx.dataDir).app).toBe(app);
   });
@@ -231,9 +231,9 @@ describe("running in the background", () => {
     expect(asked).toEqual([["bootout", `gui/502/${service.label}`]]);
   });
 
-  // Work a newer Infinitary saved (INF-5468's plan, piece 2): its run pauses
+  // Work a newer HeyGM saved (INF-5468's plan, piece 2): its run pauses
   // the agent, so launchd does not start this version on it again and again.
-  it("pauses the agent on work a newer Infinitary saved, keeping its file, unless a live run holds the folder or an update's trial is open", async () => {
+  it("pauses the agent on work a newer HeyGM saved, keeping its file, unless a live run holds the folder or an update's trial is open", async () => {
     const { ctx, asked } = context();
     await startInBackground(ctx, { launcher: LAUNCHER, env: {}, app: null });
     const { service } = readInstalled(ctx.dataDir);
@@ -262,8 +262,8 @@ describe("running in the background", () => {
   });
 
   it("names one agent per flavor", () => {
-    expect(serviceLabel("release")).toBe("com.getinfinitary.infinitary.work");
-    expect(serviceLabel("dev")).toBe("com.getinfinitary.infinitary.dev.work");
+    expect(serviceLabel("release")).toBe("com.heygm.heygm.work");
+    expect(serviceLabel("dev")).toBe("com.heygm.heygm.dev.work");
     expect(
       servicePlist({ label: "x", launcher: LAUNCHER, dataDir: "/d", env: {} }).startsWith(
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -311,7 +311,7 @@ describe("the code a run its own agent started exits with", () => {
 });
 
 /**
- * The Infinitary rename (FI3-1780 step 2): an agent kept under the other
+ * The HeyGM rename (FI3-1780 step 2): an agent kept under the other
  * app's label moves to this app's own in one step. The new one is set up and
  * started before the old one goes, and one the service manager refuses
  * leaves the old one as it was.
@@ -323,7 +323,7 @@ describe("the code a run its own agent started exits with", () => {
 // stand-in that writes down what it was asked: no test registers a task.
 describe("running in the background on Windows", () => {
   const PC_LAUNCHER = {
-    executable: "C:\\Users\\Ada Lovelace\\AppData\\Local\\Programs\\Infinitary\\Infinitary.exe",
+    executable: "C:\\Users\\Ada Lovelace\\AppData\\Local\\Programs\\HeyGM\\HeyGM.exe",
     args: [],
   };
 
@@ -331,8 +331,8 @@ describe("running in the background on Windows", () => {
     const asked: string[][] = [];
     const ctx: BackgroundContext = {
       flavor: "dev",
-      dataDir: join(scratchDir("infinitary-background-"), "work"),
-      homeDir: scratchDir("infinitary-background-home-"),
+      dataDir: join(scratchDir("heygm-background-"), "work"),
+      homeDir: scratchDir("heygm-background-home-"),
       uid: -1,
       account: "DESKTOP-7Q2\\ada",
       schtasks: async (args) => {
@@ -438,7 +438,7 @@ describe("moving the background between the app's two names", () => {
 
   it("takes away what a move left: another label's agent for this folder, and another kept copy", async () => {
     const { ctx, asked } = context();
-    const app = join(ctx.dataDir, "app", "Infinitary Dev.app");
+    const app = join(ctx.dataDir, "app", "HeyGM Dev.app");
     const left = join(ctx.dataDir, "app", "Firstmate 3000 Dev.app");
     mkdirSync(app, { recursive: true });
     mkdirSync(left, { recursive: true });
@@ -460,7 +460,7 @@ describe("moving the background between the app's two names", () => {
 
   it("takes away an agent a move left that names the folder this one moved from", async () => {
     const { ctx, asked } = context();
-    const older = scratchDir("infinitary-background-older-");
+    const older = scratchDir("heygm-background-older-");
     writeMoveRecord(dirname(ctx.dataDir), {
       schemaVersion: 1,
       state: "done",

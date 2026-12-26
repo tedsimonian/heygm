@@ -49,8 +49,8 @@ const digest = `${createHash("sha256").update(archive).digest("hex")}  -\n`;
 const cutShort = archive.subarray(0, 2048);
 
 const listed = {
-  "shell run-as com.getinfinitary.app sh -c 'if [ -d": [answer("yes\n")],
-  "shell run-as com.getinfinitary.app sh -c 'tar": [answer(digest)],
+  "shell run-as com.heygm.app sh -c 'if [ -d": [answer("yes\n")],
+  "shell run-as com.heygm.app sh -c 'tar": [answer(digest)],
 };
 
 describe("the Play capture's pictures through the adb link", () => {
@@ -87,7 +87,7 @@ describe("the Play capture's pictures through the adb link", () => {
 
   it("answers none when the capture left no pictures", async () => {
     const { link, asked } = emulator(
-      { "shell run-as com.getinfinitary.app sh -c 'if [ -d": [answer("no\n")] },
+      { "shell run-as com.heygm.app sh -c 'if [ -d": [answer("no\n")] },
       false,
     );
     expect(await readPictures(link)).toBeUndefined();

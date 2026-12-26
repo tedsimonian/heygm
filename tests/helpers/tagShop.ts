@@ -29,13 +29,13 @@ export const git = (dir: string, ...args: string[]) =>
 export function shop(classifier?: KindClassifier) {
   const crewmate = fakeCrewmate();
   const h = setup(crewmate, { realWorkspace: true, ...(classifier ? { classifier } : {}) });
-  const origin = scratchDir("infinitary-tag-origin-");
+  const origin = scratchDir("heygm-tag-origin-");
   git(origin, "init", "--bare", "--initial-branch=main");
-  const upstream = scratchDir("infinitary-tag-upstream-");
+  const upstream = scratchDir("heygm-tag-upstream-");
   git(upstream, "clone", "--quiet", origin, ".");
   git(upstream, "commit", "--allow-empty", "-m", "init");
   git(upstream, "push", "--quiet", "origin", "HEAD:main");
-  const folder = scratchDir("infinitary-tag-folder-");
+  const folder = scratchDir("heygm-tag-folder-");
   git(folder, "clone", "--quiet", "--no-tags", origin, ".");
   seedProject(h.db, { id: "shop", name: "shop", path: folder, origin, delivery: "direct-pr" });
 

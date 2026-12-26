@@ -54,7 +54,7 @@ function reachOver(home: string, userData: string) {
   const reach = new FileReach({
     home,
     protectedPlaces: places,
-    stagingDir: join(scratchDir("infinitary-kept-profiles-staging-"), "set-aside"),
+    stagingDir: join(scratchDir("heygm-kept-profiles-staging-"), "set-aside"),
   });
   return { places, reach };
 }
@@ -100,7 +100,7 @@ describe("the files command and the kept browser profiles in an app data folder"
   it("refuses every kept profile file a hand-over moves out of the work folder, for every mix of what each half holds", async () => {
     // The first mate's record and its devices folder with the home's key, made once so the
     // cases share one migration, and copied into each case's data folder.
-    const record = realpathSync(scratchDir("infinitary-kept-profiles-record-"));
+    const record = realpathSync(scratchDir("heygm-kept-profiles-record-"));
     openDatabase(record).close();
     loadOrCreateHomeIdentity(join(record, "devices"));
     writeFileSync(join(record, "devices", "devices.json"), '{"devices":[]}\n');
@@ -109,7 +109,7 @@ describe("the files command and the kept browser profiles in an app data folder"
     const expectedMoves: Record<string, string[]> = {};
     for (const mix of everyMix()) {
       const label = PROFILES.map((profile) => `${profile}: ${mix[profile]}`).join("; ");
-      const root = realpathSync(scratchDir("infinitary-kept-profiles-handover-"));
+      const root = realpathSync(scratchDir("heygm-kept-profiles-handover-"));
       const homeData = join(root, "userData");
       const workDir = join(homeData, "work");
       const chromium = join(workDir, "chromium");

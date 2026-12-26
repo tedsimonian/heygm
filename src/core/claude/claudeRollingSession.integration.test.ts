@@ -23,7 +23,7 @@ import { createClaudeSessionFactory } from "./session";
 it("delivers a startup stop through the real client and records the next answer", async () => {
   const instruction = "You are checking startup stop delivery.";
   const api = await startStubApi((body) => JSON.stringify(body.system).includes(instruction));
-  const home = scratchDir("infinitary-startup-stop-");
+  const home = scratchDir("heygm-startup-stop-");
   const cwd = join(home, "project");
   mkdirSync(cwd);
   const executable = writeMockClaudeClient(home, {
@@ -36,7 +36,7 @@ it("delivers a startup stop through the real client and records the next answer"
   const events: SessionEvent[] = [];
   const session = await createClaudeSessionFactory({
     configDir,
-    env: () => ({ PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: executable }),
+    env: () => ({ PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: executable }),
     clock: manualClock(),
     records: () => store,
     query: (params) => {

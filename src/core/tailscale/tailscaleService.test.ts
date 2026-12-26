@@ -38,36 +38,36 @@ describe("built-in Tailscale helpers and service", () => {
   });
 
   it("normalizes computer hostnames and caller labels", () => {
-    expect(tailscaleHostname("Alex's Mac Studio")).toBe("infinitary-alex-s-mac-studio");
-    expect(tailscaleHostname("   ")).toBe("infinitary-computer");
+    expect(tailscaleHostname("Alex's Mac Studio")).toBe("heygm-alex-s-mac-studio");
+    expect(tailscaleHostname("   ")).toBe("heygm-computer");
     expect(tailscaleCallerLabel({ nodeName: "alex-iphone" })).toBe("alex-iphone");
     expect(tailscaleCallerLabel({ dnsName: "alex-ipad.tail1234.ts.net." })).toBe("alex-ipad");
     expect(tailscaleCallerLabel({ tailscaleIP: "100.64.0.99" })).toBe("100.64.0.99");
     expect(isTailscaleDialTarget("100.64.1.2:47623")).toBe(true);
-    expect(isTailscaleDialTarget("infinitary-mac.tail1234.ts.net:47623")).toBe(true);
+    expect(isTailscaleDialTarget("heygm-mac.tail1234.ts.net:47623")).toBe(true);
     expect(isTailscaleDialTarget("192.168.1.20:47623")).toBe(false);
   });
 
-  it("honors INFINITARY_TAILSCALE_BIN only in unpackaged builds", () => {
+  it("honors HEYGM_TAILSCALE_BIN only in unpackaged builds", () => {
     const dir = mkdtempSync(join(tmpdir(), "inf-ts-bin-"));
     dirs.push(dir);
     const bin = writeTailscaleStandIn(dir);
     expect(
       resolveTailscaleBinary(
         { packaged: false, resourcesDir: dir, projectRoot: dir },
-        { INFINITARY_TAILSCALE_BIN: bin },
+        { HEYGM_TAILSCALE_BIN: bin },
       ),
     ).toBe(bin);
     expect(
       resolveTailscaleBinary(
         { packaged: false, resourcesDir: dir, projectRoot: dir },
-        { INFINITARY_TAILSCALE_BIN: "none" },
+        { HEYGM_TAILSCALE_BIN: "none" },
       ),
     ).toBeNull();
     expect(
       resolveTailscaleBinary(
         { packaged: true, resourcesDir: dir, projectRoot: dir },
-        { INFINITARY_TAILSCALE_BIN: bin },
+        { HEYGM_TAILSCALE_BIN: bin },
       ),
     ).toBeNull();
   });
@@ -154,17 +154,17 @@ describe("built-in Tailscale helpers and service", () => {
 
       const st = svc.status();
       expect(st.account).toBe("alex@example.com");
-      expect(st.dnsName).toBe("infinitary-studio.tail1234.ts.net");
+      expect(st.dnsName).toBe("heygm-studio.tail1234.ts.net");
       expect(st.magicDnsEnabled).toBe(false);
       expect(st.httpsEnabled).toBe(true);
       expect(svc.targets(47623)).toEqual([
         "100.64.0.42:47623",
-        "infinitary-studio.tail1234.ts.net:47623",
+        "heygm-studio.tail1234.ts.net:47623",
       ]);
 
       // Fetch HTTPS cert for INF-9492 browser door
       const cert = await svc.getCertificate();
-      expect(cert.domain).toBe("infinitary-studio.tail1234.ts.net");
+      expect(cert.domain).toBe("heygm-studio.tail1234.ts.net");
       expect(cert.certPem).toContain("BEGIN CERTIFICATE");
 
       // Outgoing dial through stand-in dial proxy

@@ -14,16 +14,16 @@ export function useDeviceSignIns(): DeviceSignIns[] {
     };
     const read = () => {
       const started = ++generation;
-      void window.infinitary.devices
+      void window.heygm.devices
         .signIns()
         .then((next) => {
           if (live && started === generation) apply(next);
         })
         .catch(() => {});
     };
-    const offDevices = window.infinitary.devices.onSignIns(apply);
-    const offStep = window.infinitary.devices.onSignIn(read);
-    void window.infinitary.devices
+    const offDevices = window.heygm.devices.onSignIns(apply);
+    const offStep = window.heygm.devices.onSignIn(read);
+    void window.heygm.devices
       .shown()
       .then(({ shown: offered }) => {
         if (!live) return;

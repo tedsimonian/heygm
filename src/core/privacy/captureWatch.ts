@@ -18,7 +18,7 @@ import {
 /**
  * Stops a crewmate's program that opens the microphone on a Mac, or asks macOS for it
  * (docs/macos-privacy.md, "A crewmate's program and the microphone"). macOS
- * gives a permission to a whole app and holds Infinitary responsible for
+ * gives a permission to a whole app and holds HeyGM responsible for
  * every program it starts, so the yes a person gave for dictation and calls
  * would let any of them record without a question.
  *
@@ -273,7 +273,7 @@ async function within<T>(answer: Promise<T>, ms: number): Promise<T | undefined>
   }
 }
 
-/** `/Applications/Infinitary.app/` for a program inside that app, or undefined for one in no app. */
+/** `/Applications/HeyGM.app/` for a program inside that app, or undefined for one in no app. */
 export function bundleOf(program: string): string | undefined {
   return /^.*?\.app\//.exec(program)?.[0];
 }

@@ -21,7 +21,7 @@ function recorded(count: number, from: string | null = null, start = 0): Session
       parentUuid,
       isSidechain: false,
       userType: "external",
-      cwd: "/Users/captain/infinitary",
+      cwd: "/Users/captain/heygm",
       sessionId: SESSION,
       version: "2.1.31",
       gitBranch: "main",

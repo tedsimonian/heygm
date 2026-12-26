@@ -14,12 +14,12 @@ import { MAC_ONLY_TAG } from "./tags";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * INF-15581's approved plan, item 5: during a call held in Infinitary's
+ * INF-15581's approved plan, item 5: during a call held in HeyGM's
  * window, with cards over other apps on, a small chip shows the call over
  * the app in front - its state and time, display only - and goes when
- * Infinitary comes to the front, while the screen is locked, and at the
+ * HeyGM comes to the front, while the screen is locked, and at the
  * call's end.
- * Infinitary coming to the front is `src/main/callChip.test.ts`'s: macOS
+ * HeyGM coming to the front is `src/main/callChip.test.ts`'s: macOS
  * refuses to make an app it did not see the person choose the active one,
  * so a journey cannot bring it there.
  *
@@ -81,7 +81,7 @@ test("a window's call shows a chip over other apps, which goes while the screen 
   standIn = new VoiceStandIn();
   const voice = standIn;
   const url = await voice.start();
-  const userDataDir = scratchDir("infinitary-call-chip-");
+  const userDataDir = scratchDir("heygm-call-chip-");
   seedAccountRegistry(userDataDir, [seedGrokSubscription(userDataDir)]);
   const db = openDatabase(userDataDir);
   try {
@@ -96,15 +96,15 @@ test("a window's call shows a chip over other apps, which goes while the screen 
   launched = await launchApp({
     userDataDir,
     withMockProvider: true,
-    env: { INFINITARY_LIVE_VOICE_GROK_URL: url },
+    env: { HEYGM_LIVE_VOICE_GROK_URL: url },
   });
   const app = launched;
   const { page } = app;
   await page.evaluate(() =>
-    window.infinitary.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
+    window.heygm.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
   );
   const set = await page.evaluate(
-    ([key, muteKey]) => window.infinitary.cardOverlay.set({ on: true, key, muteKey }),
+    ([key, muteKey]) => window.heygm.cardOverlay.set({ on: true, key, muteKey }),
     [OVERLAY_KEY, MUTE_KEY] as const,
   );
   expect(set.refused).toBe(null);
@@ -112,7 +112,7 @@ test("a window's call shows a chip over other apps, which goes while the screen 
   const row = box.locator("[data-call-row]");
 
   await test.step("a call in the window while another app is in front shows the chip with the call's time and state, taking no clicks", async () => {
-    // The launcher keeps a Mac journey's window hidden and Infinitary not the active app, as when a
+    // The launcher keeps a Mac journey's window hidden and HeyGM not the active app, as when a
     // person started the call and then clicked a game.
     expect(await app.app.evaluate(({ BrowserWindow }) => BrowserWindow.getFocusedWindow())).toBe(
       null,

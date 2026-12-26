@@ -130,7 +130,7 @@ describe("a connection file in Pi's models.json format", () => {
         authHeader: true,
         modelOverrides: {},
         headers: { "X-From-Env": "$TENANT", "X-From-Command": "!print-tenant", "X-Plain": "a" },
-        infinitary: { defaultLevel: "high" },
+        heygm: { defaultLevel: "high" },
         models: [
           {
             id: "own-address",
@@ -147,7 +147,7 @@ describe("a connection file in Pi's models.json format", () => {
       { kind: "oauth", key: "oauth" },
       { kind: "auth-header", key: "authHeader" },
       { kind: "model-overrides", key: "modelOverrides" },
-      { kind: "unused", key: "infinitary.defaultLevel" },
+      { kind: "unused", key: "heygm.defaultLevel" },
       { kind: "header-reference", key: "X-From-Env" },
       { kind: "header-reference", key: "X-From-Command" },
       { kind: "unused", key: "promptCache", model: "own-address" },
@@ -184,7 +184,7 @@ describe("a connection file in Pi's models.json format", () => {
       statedReasoning: {},
       unused: [],
     });
-    expect(line({}, { ...marks, infinitary: { cacheRetention: "none" } })).toEqual({
+    expect(line({}, { ...marks, heygm: { cacheRetention: "none" } })).toEqual({
       ...none,
       cacheRetention: "none",
     });
@@ -193,7 +193,7 @@ describe("a connection file in Pi's models.json format", () => {
     expect(line({ api: "anthropic-messages" }, marks)).toMatchObject(unused);
     expect(line({}, { compat: { cacheControlFormat: "other" } })).toMatchObject(unused);
     const profile = { reasoningProfile: "openrouter/anthropic/claude-opus-5.5:batch" };
-    expect(line({}, { ...marks, infinitary: profile })).toMatchObject(unused);
+    expect(line({}, { ...marks, heygm: profile })).toMatchObject(unused);
     expect(line({}, {})).toMatchObject({ cacheRetention: undefined, unused: [] });
   });
 
@@ -210,7 +210,7 @@ describe("a connection file in Pi's models.json format", () => {
           "X-Odd": "${not a name} costs $ 5",
           "X-Gateway-Token": "$GATEWAY_TOKEN",
         },
-        infinitary: { secretHeaders: ["X-Gateway-Token"] },
+        heygm: { secretHeaders: ["X-Gateway-Token"] },
       },
     }).connections;
     expect(connection?.warnings).toEqual([
@@ -229,7 +229,7 @@ describe("a connection file in Pi's models.json format", () => {
     const [connection] = read({
       gateway: {
         ...base,
-        infinitary: { compaction: { keepRecentTokens: 20000, reserveTokens: 16384 } },
+        heygm: { compaction: { keepRecentTokens: 20000, reserveTokens: 16384 } },
         models: [
           { id: "fits", contextWindow: 200000, maxTokens: 8000 },
           { id: "small", contextWindow: 32000, maxTokens: 8000 },
@@ -242,18 +242,18 @@ describe("a connection file in Pi's models.json format", () => {
   });
 
   // The usage report names who serves each model: `provider` in a model's own
-  // `infinitary` object, as Settings' provider name field sets it.
+  // `heygm` object, as Settings' provider name field sets it.
   it("reads a model's provider name, and refuses one that is not text", () => {
     const reading = read({
       gateway: {
         baseUrl: "https://llm-gateway.example.com/anthropic",
         api: "anthropic-messages",
         models: [
-          { id: "claude-opus-5-5", infinitary: { provider: " vertex " } },
+          { id: "claude-opus-5-5", heygm: { provider: " vertex " } },
           { id: "claude-sonnet-5-5" },
         ],
       },
-      numbered: { ...base, models: [{ id: "deepseek-v4", infinitary: { provider: 7 } }] },
+      numbered: { ...base, models: [{ id: "deepseek-v4", heygm: { provider: 7 } }] },
     });
     expect(reading.connections[0]?.warnings).toEqual([]);
     expect(reading.connections[0]?.definition?.models).toEqual([

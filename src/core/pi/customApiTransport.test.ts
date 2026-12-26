@@ -17,7 +17,7 @@ const servers: Server[] = [];
 beforeEach(() => {
   const home = scratchDir("custom-api-home-");
   vi.stubEnv("HOME", home);
-  vi.stubEnv("INFINITARY_LOCAL_CODESIGN_DIR", join(home, "signing"));
+  vi.stubEnv("HEYGM_LOCAL_CODESIGN_DIR", join(home, "signing"));
 });
 afterEach(async () => {
   for (const transport of transports.splice(0)) transport.close();

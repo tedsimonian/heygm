@@ -53,7 +53,7 @@ function startFor(port: number, command: string, withinMs: number, folder: strin
 
 describe("a page's saved start", () => {
   it("is kept owner-only in its task's folder, the newest replacing the last, and read again after a restart", () => {
-    const folders = scratchDir("infinitary-page-starts-");
+    const folders = scratchDir("heygm-page-starts-");
     const starts = startsIn(folders);
     const first = startFor(5173, "pnpm dev", 30_000, folders);
     starts.keep("t1", first);
@@ -73,7 +73,7 @@ describe("a page's saved start", () => {
     "starts at a task program's out-of-memory score",
     async () => {
       belowTaskScore();
-      const folders = scratchDir("infinitary-page-starts-");
+      const folders = scratchDir("heygm-page-starts-");
       const starts = startsIn(folders);
       const port = await freePort();
       const target = answerTarget(`http://127.0.0.1:${port}/`);
@@ -90,7 +90,7 @@ describe("a page's saved start", () => {
   );
 
   it("starts the server in the saved folder, answers once it listens, and stops it on request", async () => {
-    const folders = scratchDir("infinitary-page-starts-");
+    const folders = scratchDir("heygm-page-starts-");
     const starts = startsIn(folders);
     const port = await freePort();
     const target = answerTarget(`http://127.0.0.1:${port}/`);
@@ -112,7 +112,7 @@ describe("a page's saved start", () => {
   });
 
   it("lives through its crewmate's turn when its browser stops, and stops at the turn's end", async () => {
-    const folders = scratchDir("infinitary-page-starts-");
+    const folders = scratchDir("heygm-page-starts-");
     const starts = startsIn(folders);
     const port = await freePort();
     const target = answerTarget(`http://127.0.0.1:${port}/`);
@@ -135,7 +135,7 @@ describe("a page's saved start", () => {
   });
 
   it("stops at once when its browser stops with no turn running, or when its task closes mid-turn", async () => {
-    const folders = scratchDir("infinitary-page-starts-");
+    const folders = scratchDir("heygm-page-starts-");
     const starts = startsIn(folders);
     const port = await freePort();
     const target = answerTarget(`http://127.0.0.1:${port}/`);
@@ -151,7 +151,7 @@ describe("a page's saved start", () => {
   });
 
   it("fails with the exit code when the program ends before anything answers", async () => {
-    const folders = scratchDir("infinitary-page-starts-");
+    const folders = scratchDir("heygm-page-starts-");
     const starts = startsIn(folders);
     const port = await freePort();
     const target = answerTarget(`http://127.0.0.1:${port}/`);
@@ -170,7 +170,7 @@ describe("a page's saved start", () => {
   });
 
   it("fails at once, saying why, when its folder is gone, and starts again once it is fixed", async () => {
-    const folders = scratchDir("infinitary-page-starts-");
+    const folders = scratchDir("heygm-page-starts-");
     const starts = startsIn(folders);
     const port = await freePort();
     const target = answerTarget(`http://127.0.0.1:${port}/`);
@@ -190,7 +190,7 @@ describe("a page's saved start", () => {
   });
 
   it("stops the program and fails when its wait runs out", async () => {
-    const folders = scratchDir("infinitary-page-starts-");
+    const folders = scratchDir("heygm-page-starts-");
     const starts = startsIn(folders);
     const port = await freePort();
     const target = answerTarget(`http://127.0.0.1:${port}/`);

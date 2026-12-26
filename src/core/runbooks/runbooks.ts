@@ -137,6 +137,7 @@ export const BUILTIN_RUNBOOK_ORDER = [
   "clean-ui",
   "programs",
   "casual-projects",
+  "game-craft",
   "lessons",
   "batches",
   "pull-comments",
@@ -145,7 +146,6 @@ export const BUILTIN_RUNBOOK_ORDER = [
   "self-improvement",
   "computer-cleanup",
   "bring-secrets",
-  "from-firstmate",
   "feedback",
   "architecture",
   "formal-verification",
@@ -488,7 +488,7 @@ export class Runbooks {
   /** View immutable built-ins without exposing the signed bundle to an editor. */
   view(id: string, temporaryRoot: string): string {
     const source = this.folderToRead(id);
-    const parent = mkdtempSync(join(temporaryRoot, "infinitary-runbook-"));
+    const parent = mkdtempSync(join(temporaryRoot, "heygm-runbook-"));
     chmodSync(parent, 0o700);
     const dir = join(parent, id);
     const copy = (from: string, to: string) => {

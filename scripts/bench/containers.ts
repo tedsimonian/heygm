@@ -15,7 +15,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { withLock } from "./lock.ts";
 import { type BenchTask, benchDir, freeDiskGb } from "./pool.ts";
 
-export const BENCH_LABEL = "infinitary-bench";
+export const BENCH_LABEL = "heygm-bench";
 export const MAX_TASK_CONTAINERS = 3;
 const PLATFORM = "linux/amd64";
 
@@ -88,7 +88,7 @@ export async function startTaskContainer(opts: {
         "--label",
         `${BENCH_LABEL}=${opts.role}`,
         "--label",
-        `infinitary-bench-task=${task.id}`,
+        `heygm-bench-task=${task.id}`,
         "--platform",
         PLATFORM,
         "--network",

@@ -87,7 +87,7 @@ export function seedSharedBedrockRows(userDataDir: string): void {
         env: {
           AWS_PROFILE: BEDROCK_PROFILE,
           AWS_REGION: region,
-          INFINITARY_BEDROCK_MODELS: region === "us-east-2" ? DENIED_BEDROCK_MODEL : BEDROCK_MODEL,
+          HEYGM_BEDROCK_MODELS: region === "us-east-2" ? DENIED_BEDROCK_MODEL : BEDROCK_MODEL,
         },
       },
     });
@@ -150,8 +150,8 @@ child.on('exit', code => process.exit(code ?? 1));
   setManaged("off");
   return {
     env: {
-      INFINITARY_CLAUDE_CLI: wrapper,
-      INFINITARY_PLACED_CLAUDE_POLICY_FIXTURE: policy,
+      HEYGM_CLAUDE_CLI: wrapper,
+      HEYGM_PLACED_CLAUDE_POLICY_FIXTURE: policy,
       CLAUDE_CODE_USE_BEDROCK: "1",
       AWS_PROFILE: "ambient",
       AWS_BEARER_TOKEN_BEDROCK: "disposable-ambient",

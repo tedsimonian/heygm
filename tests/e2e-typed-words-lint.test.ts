@@ -12,7 +12,7 @@ import { lintTypedWords, productWords, standInWords } from "./lint/e2eTypedWords
 
 /** The product's typed words, as `productWords` reads them from a scratch src/. */
 function product(): string[] {
-  const src = join(scratchDir("infinitary-e2e-typed-words-src-"), "src");
+  const src = join(scratchDir("heygm-e2e-typed-words-src-"), "src");
   mkdirSync(join(src, "renderer"), { recursive: true });
   writeFileSync(
     join(src, "devices.ts"),
@@ -37,7 +37,7 @@ function lint(
   words: readonly string[] = product(),
   name = "journey.spec.ts",
 ): number[] {
-  const dir = join(scratchDir("infinitary-e2e-typed-words-"), "tests/e2e");
+  const dir = join(scratchDir("heygm-e2e-typed-words-"), "tests/e2e");
   mkdirSync(dir, { recursive: true });
   const file = join(dir, name);
   writeFileSync(file, source);
@@ -100,10 +100,10 @@ describe("the e2e typed-words lint", () => {
   it("refuses a contract version typed as a number, and keeps a derived one and app versions", () => {
     const versions = [
       'run({ appVersion: "0.0.1", protocolVersion: "1.40.0" });',
-      'const env = { INFINITARY_CONTRACT_VERSION: "3.0.0" };',
+      'const env = { HEYGM_CONTRACT_VERSION: "3.0.0" };',
       'const CONTRACT_VERSION = "2.3.0";',
       // biome-ignore lint/suspicious/noTemplateCurlyInString: the fixture's own template literal, as source text.
-      "const env2 = { INFINITARY_CONTRACT_VERSION: `${newerMajor}.0.0` };",
+      "const env2 = { HEYGM_CONTRACT_VERSION: `${newerMajor}.0.0` };",
       'const STABLE = "0.1.30";',
       'run({ appVersion: "0.0.1" });',
     ];
@@ -138,7 +138,7 @@ describe("the e2e typed-words lint", () => {
   // scenario authors (the spawn marker, a scenario's card title), so a rewording in the
   // stand-in left the journey asserting or sending the old words.
   it("refuses a spec's literal that copies a stand-in's exported words, wherever it stands", () => {
-    const dir = join(scratchDir("infinitary-e2e-stand-in-words-"), "tests/e2e");
+    const dir = join(scratchDir("heygm-e2e-stand-in-words-"), "tests/e2e");
     mkdirSync(join(dir, "scenarios"), { recursive: true });
     const mock = join(dir, "mockProvider.ts");
     const scenario = join(dir, "scenarios/releaseCard.ts");
@@ -187,7 +187,7 @@ describe("the e2e typed-words lint", () => {
   });
 
   it("sees no product words where there is no src/", () => {
-    expect(productWords(join(scratchDir("infinitary-e2e-typed-words-none-"), "src"))).toEqual([]);
+    expect(productWords(join(scratchDir("heygm-e2e-typed-words-none-"), "src"))).toEqual([]);
     expect(lint('const title = "Firstmate has used up its allowance";', [])).toEqual([]);
   });
 });

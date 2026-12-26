@@ -28,7 +28,7 @@ const SETTLE_MERGE = { kind: "merge", after: "close" } as const;
 const CARD_TITLE = "The work is ready";
 
 test("a card script calling inf.action for a settle at mount does not settle the task", async () => {
-  const userDataDir = scratchDir("infinitary-effect-gate-");
+  const userDataDir = scratchDir("heygm-effect-gate-");
   const taskId = "gatetask";
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
@@ -95,13 +95,13 @@ test("a card script calling inf.action for a settle at mount does not settle the
     expect(existsSync(join(worktreeDir, "feature.txt"))).toBe(true);
     await expect(shownCard(page, CARD_TITLE)).toBeVisible();
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), taskId))
       .toMatchObject({ status: "active", closedReason: null });
 
     // The captain's own click, on the host's chrome, still settles it.
     await page.getByRole("button", { name: "Merge the branch", exact: true }).click();
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId), {
+      .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), taskId), {
         timeout: 30_000,
       })
       .toMatchObject({ status: "done", closedReason: "landed" });

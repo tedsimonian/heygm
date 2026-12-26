@@ -68,7 +68,7 @@ let root: Root;
 beforeEach(() => {
   bridge = fakeBridge(freshHome());
   bridge.answer("inf:settings:live-voice", GROK_ONLY);
-  Object.defineProperty(window, "infinitary", { value: bridge.api, configurable: true });
+  Object.defineProperty(window, "heygm", { value: bridge.api, configurable: true });
   mount = document.createElement("div");
   document.body.append(mount);
   root = createRoot(mount);

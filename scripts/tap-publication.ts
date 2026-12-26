@@ -7,13 +7,13 @@
  *
  *   node scripts/tap-publication.ts cask
  *     One channel's cask on stdout, from the environment: CHANNEL (stable
- *     when unset), VERSION, SHA256, DOWNLOAD_URL, and NAMES (`infinitary`
+ *     when unset), VERSION, SHA256, DOWNLOAD_URL, and NAMES (`heygm`
  *     when unset, or `firstmate` for the old-cask switch).
  *     `scripts/generate-cask.sh` runs this.
  *
  *   node scripts/tap-publication.ts advance --tap <dir> --channel <stable|alpha>
  *       --version <version> --asset <zip name> --sha256 <hex> --source-commit <sha>
- *       [--linux <manifest>] [--names infinitary|firstmate] [--rehearsal]
+ *       [--linux <manifest>] [--names heygm|firstmate] [--rehearsal]
  *     Reads the tap's targets file in <dir> (absent on a tap that has none
  *     yet - then the stable cask's version is the floor), writes the next
  *     targets file and the cask of every channel whose target moved into
@@ -36,12 +36,12 @@
  *     anything but its target, or a tap with no valid targets file, is
  *     refused: nothing is written and it exits 1 with the reason.
  *
- * `--names` says whose tap <dir> is: Infinitary's own (`infinitary`, the
+ * `--names` says whose tap <dir> is: HeyGM's own (`heygm`, the
  * default), or Firstmate 3000's (`firstmate`), where the old-cask switch
- * publishes Infinitary under Firstmate 3000's casks, tags and update files
+ * publishes HeyGM under Firstmate 3000's casks, tags and update files
  * (docs/alpha.md "The old-cask switch").
  *
- * On Infinitary's own tap, the newest stable in the record of past releases
+ * On HeyGM's own tap, the newest stable in the record of past releases
  * (`release-notes/archive.json`, or the file RELEASE_ARCHIVE names) stands
  * in for a stable target the tap does not carry yet (`alphaActivationProblem`).
  *
@@ -73,7 +73,7 @@ const USAGE = `tap-publication: the tap's casks and update targets
               --sha256 <hex> --source-commit <sha> [--linux <manifest>] [--rehearsal]
   activation  --tap <dir>
   republish   --tap <dir>
-  --names infinitary|firstmate   whose tap <dir> is (infinitary when unset)
+  --names heygm|firstmate   whose tap <dir> is (heygm when unset)
 `;
 
 const SWITCHES = new Set(["rehearsal"]);
@@ -97,9 +97,9 @@ function parseFlags(argv: string[]): Record<string, string> {
 type TapNames = TapPublicationModule["TAP"];
 
 function namesOf(module: TapPublicationModule, value: string | undefined): TapNames {
-  if (value === undefined || value === "infinitary") return module.INFINITARY_TAP;
+  if (value === undefined || value === "heygm") return module.HEYGM_TAP;
   if (value === "firstmate") return module.FIRSTMATE_TAP;
-  throw new Error(`--names ${value} is not infinitary or firstmate`);
+  throw new Error(`--names ${value} is not heygm or firstmate`);
 }
 
 function readTargets(names: TapNames, tap: string): unknown | undefined {
@@ -113,7 +113,7 @@ function readBuilds(names: TapNames, tap: string): unknown | undefined {
 }
 
 /**
- * The newest stable the record of past releases names, for Infinitary's own
+ * The newest stable the record of past releases names, for HeyGM's own
  * tap, which starts empty after Firstmate 3000's stables
  * (`alphaActivationProblem`); undefined on Firstmate 3000's tap or without a record.
  */

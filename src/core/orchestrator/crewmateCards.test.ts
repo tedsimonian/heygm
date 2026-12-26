@@ -105,7 +105,7 @@ async function crewmateOn(
 }
 
 function projectWithPage(): string {
-  const folder = scratchDir("infinitary-page-project-");
+  const folder = scratchDir("heygm-page-project-");
   mkdirSync(join(folder, "game"));
   writeFileSync(join(folder, "game", "index.html"), "<!doctype html><title>Game</title>");
   return folder;
@@ -300,7 +300,7 @@ describe("a crewmate's card that asks to send a kept write", () => {
     const title = "Merge card keeps showing checks that already finished";
     const ask: ForgeWriteAsk = {
       ...keptWrite("wa000000000002"),
-      path: "/repos/infinitary-labs/infinitary-apps/issues",
+      path: "/repos/tedsimonian/heygm/issues",
       body: JSON.stringify({
         title,
         body: "## What happened\n\nThe merge card kept showing its checks as running.",
@@ -396,7 +396,7 @@ describe("a crewmate's write on a card", () => {
     expect(h.supervisor.cards.cardRead(theirs)).toEqual(before);
   });
 
-  it("refuses a write on another writer's card from a computer on an older Infinitary, writing nothing", async () => {
+  it("refuses a write on another writer's card from a computer on an older HeyGM, writing nothing", async () => {
     const machines = {
       computers: () => ["mini"],
       ready: () => true,
@@ -421,7 +421,7 @@ describe("a crewmate's write on a card", () => {
     await expect(
       h.emitCard.run({ id: theirs, title: "Which level", body: "<p>The sea.</p>", actions: [] }),
     ).rejects.toThrow(
-      `Card refused: card ${theirs} is not this task's, and Mac mini runs an older Infinitary that cannot write on someone else's card. Nothing was written; reply on it or report the gap to the first mate.`,
+      `Card refused: card ${theirs} is not this task's, and Mac mini runs an older HeyGM that cannot write on someone else's card. Nothing was written; reply on it or report the gap to the first mate.`,
     );
     expect(h.supervisor.cards.cardRead(theirs)).toEqual(before);
   });
@@ -794,7 +794,7 @@ async function reviewedWithProof() {
   mkdirSync(cards, { recursive: true });
 
   // The builder's selected proof, kept the way its report tool keeps a run's.
-  const evidenceDir = scratchDir("infinitary-proof-evidence-");
+  const evidenceDir = scratchDir("heygm-proof-evidence-");
   writeFileSync(join(evidenceDir, "popover.png"), poster);
   const run = await keepValidationEvidence(
     {
@@ -825,7 +825,7 @@ async function reviewedWithProof() {
         },
       ],
     },
-    { taskId: h.taskId, worktree: scratchDir("infinitary-proof-work-"), dir: cards, evidenceDir },
+    { taskId: h.taskId, worktree: scratchDir("heygm-proof-work-"), dir: cards, evidenceDir },
   );
   if (run.kind !== "run") throw new Error("Expected a kept run");
   let proof = recordValidation(
@@ -1227,7 +1227,7 @@ describe('a crewmate\'s standing yes beside a kept write (docs/forge.md, "A yes 
     seedProject(h.db, {
       id: "meter",
       name: "meter",
-      path: scratchDir("infinitary-meter-"),
+      path: scratchDir("heygm-meter-"),
       origin: "https://github.com/meter-co/meter.git",
       delivery: "direct-pr",
     });

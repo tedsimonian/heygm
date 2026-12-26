@@ -85,7 +85,7 @@ export async function googleWorld(
   /**
    * False is a released build, which names no client: a new sign-in needs
    * the person's own, and nothing renews an earlier sign-in made with
-   * Infinitary's retired client.
+   * HeyGM's retired client.
    */
   runClient = true,
 ): Promise<GoogleWorld> {
@@ -111,9 +111,9 @@ export async function googleWorld(
   const setup = googleSetup({
     packaged: false,
     env: {
-      INFINITARY_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
-      INFINITARY_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
-      INFINITARY_GOOGLE_URL: google.base,
+      HEYGM_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
+      HEYGM_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
+      HEYGM_GOOGLE_URL: google.base,
     },
   });
   if (!setup) throw new Error("a run that names a client has a Google setup");

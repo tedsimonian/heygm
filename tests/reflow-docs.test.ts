@@ -12,7 +12,7 @@ describe("one sentence per line", () => {
     const files = sentenceLineFiles(REPO_ROOT);
     expect(files).toContain("docs/testing.md");
     expect(files).toContain("primitives/README.md");
-    expect(files).toContain(".claude/skills/infinitary-design/readme.md");
+    expect(files).toContain(".claude/skills/heygm-design/readme.md");
     expect(files.some((file) => file.includes("/vendor/"))).toBe(false);
     const unfinished = files.filter((file) => {
       const text = readFileSync(join(REPO_ROOT, file), "utf8");

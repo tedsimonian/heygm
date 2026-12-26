@@ -22,7 +22,7 @@
       // The personal fixtures' server halves are extension code: they import
       // the authoring types by the specifier the workspace serves, under
       // either name.
-      "@infinitary/contracts": ["./src/shared/personal/contracts.ts"],
+      "@heygm/contracts": ["./src/shared/personal/contracts.ts"],
       "@firstmate/contracts": ["./src/shared/personal/contracts.ts"]
     }
   },
@@ -48,7 +48,7 @@
     // The Activity panel's project focus rule, which the phone's parity fixtures run (scripts/generate-phone-scene.ts).
     "src/panels/activity/feedRows.ts",
     // The phone card page's own hash, pure arithmetic a unit test holds to the platform's.
-    "ios/Infinitary/CardRuntime/sha256.ts",
+    "ios/HeyGM/CardRuntime/sha256.ts",
     "src/renderer/src/cards/recordFooter.ts",
     "src/renderer/src/cards/cardFileWords.ts",
     "src/renderer/src/cards/taskTimeWords.ts",

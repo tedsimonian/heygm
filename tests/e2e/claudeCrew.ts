@@ -115,7 +115,7 @@ function writeQuotaFixture(
   allowance: ClaudeAllowance = { percentRemaining: 80 },
   other?: OtherClaude,
 ): string {
-  const dir = scratchDir("infinitary-quota-fixture-");
+  const dir = scratchDir("heygm-quota-fixture-");
   if (catalog)
     writeFileSync(
       join(dir, "models.json"),
@@ -202,7 +202,7 @@ export async function launchClaudeCrew(
     otherClaude?: OtherClaude;
   } = {},
 ): Promise<LaunchedApp> {
-  const userDataDir = options.userDataDir ?? scratchDir("infinitary-e2e-");
+  const userDataDir = options.userDataDir ?? scratchDir("heygm-e2e-");
   const relaunch = existsSync(join(userDataDir, "accounts", "registry.json"));
   if (!relaunch) seedAccounts(userDataDir, options.otherClaude);
   const launched = await launchSignedInClaude(CLAUDE_CREW_ACCOUNT, {
@@ -220,7 +220,7 @@ export async function launchClaudeCrew(
     env: {
       USER: NO_CLAUDE_LOGIN_USER,
       ...options.env,
-      INFINITARY_QUOTA_FIXTURE_DIR: writeQuotaFixture(
+      HEYGM_QUOTA_FIXTURE_DIR: writeQuotaFixture(
         Date.now(),
         options.catalog,
         options.allowance,
@@ -239,26 +239,26 @@ export async function launchClaudeCrew(
   const { page } = launched;
   const slotted = () =>
     page.evaluate(async (key) => {
-      const view = await window.infinitary.models.slots();
+      const view = await window.heygm.models.slots();
       return view.models.find((model) => `${model.provider}/${model.id}` === key)?.slots ?? null;
     }, FIRSTMATE_MODEL_KEY);
   // The model has to be in the pool before it can take a slot.
   await expect.poll(slotted, { timeout: 30_000 }).not.toBeNull();
   await page.evaluate(
-    (key) => window.infinitary.models.setSlotMembership(key, "medium", true),
+    (key) => window.heygm.models.setSlotMembership(key, "medium", true),
     FIRSTMATE_MODEL_KEY,
   );
   await expect.poll(slotted).toEqual(["medium"]);
   await page.evaluate((key) => {
     const [provider, ...rest] = key.split("/");
-    return window.infinitary.settings.setFirstmateModel({
+    return window.heygm.settings.setFirstmateModel({
       provider: provider as string,
       id: rest.join("/"),
     });
   }, FIRSTMATE_MODEL_KEY);
   // The window re-reads the first-run gate on each quota push (it follows
   // every account change); a slot change pushes none, so ask for one.
-  await page.evaluate(() => window.infinitary.quota.refresh());
+  await page.evaluate(() => window.heygm.quota.refresh());
   await mainProcessSettled(launched.app);
   return launched;
 }

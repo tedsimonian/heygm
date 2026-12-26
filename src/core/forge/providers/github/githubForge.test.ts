@@ -110,16 +110,12 @@ describe("GitHubForge", () => {
     const queueFiles = {
       "GET /repos/octo/meter": () => ({ json: { default_branch: "main" } }),
       "GET /repos/octo/meter/contents/.github/workflows": () => ({
-        json: [
-          entry("ci.yml"),
-          entry("infinitary-queue.yml"),
-          entry("infinitary-batch-checks.yml"),
-        ],
+        json: [entry("ci.yml"), entry("heygm-queue.yml"), entry("heygm-batch-checks.yml")],
       }),
-      "GET /repos/octo/meter/contents/.github/actions/infinitary-batch": () => ({
+      "GET /repos/octo/meter/contents/.github/actions/heygm-batch": () => ({
         json: [entry("action.yml"), entry("compose.sh")],
       }),
-      "GET /repos/octo/meter/contents/.github/infinitary": () => ({
+      "GET /repos/octo/meter/contents/.github/heygm": () => ({
         json: [
           entry("rules.mjs"),
           entry("message.mjs"),
@@ -129,13 +125,13 @@ describe("GitHubForge", () => {
       }),
     } satisfies Record<string, Route>;
     const FILES = [
-      ".github/workflows/infinitary-queue.yml",
-      ".github/workflows/infinitary-batch-checks.yml",
-      ".github/actions/infinitary-batch/action.yml",
-      ".github/actions/infinitary-batch/compose.sh",
-      ".github/infinitary/rules.mjs",
-      ".github/infinitary/message.mjs",
-      ".github/infinitary/github.mjs",
+      ".github/workflows/heygm-queue.yml",
+      ".github/workflows/heygm-batch-checks.yml",
+      ".github/actions/heygm-batch/action.yml",
+      ".github/actions/heygm-batch/compose.sh",
+      ".github/heygm/rules.mjs",
+      ".github/heygm/message.mjs",
+      ".github/heygm/github.mjs",
     ];
 
     it("names each file on the default branch and the rule set that still requires the queue's status", async () => {
@@ -167,8 +163,8 @@ describe("GitHubForge", () => {
         seen.filter((request) => request.url.includes("/contents/")).map((request) => request.url),
       ).toEqual([
         "/repos/octo/meter/contents/.github/workflows?ref=main",
-        "/repos/octo/meter/contents/.github/actions/infinitary-batch?ref=main",
-        "/repos/octo/meter/contents/.github/infinitary?ref=main",
+        "/repos/octo/meter/contents/.github/actions/heygm-batch?ref=main",
+        "/repos/octo/meter/contents/.github/heygm?ref=main",
       ]);
     });
 
@@ -193,7 +189,7 @@ describe("GitHubForge", () => {
     it("names the files alone when no rule requires the status or the sign-in may not read the rules", async () => {
       const { forge } = await stub({
         ...queueFiles,
-        "GET /repos/octo/meter/contents/.github/actions/infinitary-batch": () => ({
+        "GET /repos/octo/meter/contents/.github/actions/heygm-batch": () => ({
           status: 404,
           json: { message: "Not Found" },
         }),
@@ -238,7 +234,7 @@ describe("GitHubForge", () => {
       branch: PULL.head.ref,
       headSha: PULL.head.sha,
       title: PULL.title,
-      body: "<!-- infinitary-story:sample:start -->\n## What changed\nKeep upload\\_receipts on restart\\.\n### Risk\n| Dimension | Level | Why |",
+      body: "<!-- heygm-story:sample:start -->\n## What changed\nKeep upload\\_receipts on restart\\.\n### Risk\n| Dimension | Level | Why |",
       squashSubject: "APP-42 Keep upload receipts",
       squashMessage,
     };
@@ -802,7 +798,7 @@ describe("a GitHub Enterprise host", () => {
     expect(githubGraphqlUrl("https://api.octo.ghe.com")).toBe("https://api.octo.ghe.com/graphql");
     expect(githubGraphqlUrl(GITHUB_API_URL)).toBe(`${GITHUB_API_URL}/graphql`);
     // The stand-in override reaches every enterprise host, and only off a packaged app.
-    const env = { INFINITARY_GITHUB_ENTERPRISE_API_URL: "http://127.0.0.1:7777/api/v3/" };
+    const env = { HEYGM_GITHUB_ENTERPRISE_API_URL: "http://127.0.0.1:7777/api/v3/" };
     expect(githubApiBaseFor("github.corp.example", { packaged: false, env })).toBe(
       "http://127.0.0.1:7777/api/v3",
     );
@@ -857,16 +853,16 @@ describe("a GitHub Enterprise host", () => {
 
 describe("githubApiBaseUrl", () => {
   it("honours the dev override only in an unpackaged app", () => {
-    const env = { INFINITARY_GITHUB_API_URL: "http://127.0.0.1:7777/" };
+    const env = { HEYGM_GITHUB_API_URL: "http://127.0.0.1:7777/" };
     expect(githubApiBaseUrl({ packaged: false, env })).toBe("http://127.0.0.1:7777");
     expect(githubApiBaseUrl({ packaged: true, env })).toBe(GITHUB_API_URL);
     expect(githubApiBaseUrl({ packaged: false, env: {} })).toBe(GITHUB_API_URL);
   });
 
-  it("reads the override under the older FM3000_ name too; Infinitary's wins", () => {
+  it("reads the override under the older FM3000_ name too; HeyGM's wins", () => {
     const older = { FM3000_GITHUB_API_URL: "http://127.0.0.1:7777/" };
     expect(githubApiBaseUrl({ packaged: false, env: older })).toBe("http://127.0.0.1:7777");
-    const env = { ...older, INFINITARY_GITHUB_API_URL: "http://127.0.0.1:8888/" };
+    const env = { ...older, HEYGM_GITHUB_API_URL: "http://127.0.0.1:8888/" };
     expect(githubApiBaseUrl({ packaged: false, env })).toBe("http://127.0.0.1:8888");
     expect(githubApiBaseUrl({ packaged: true, env })).toBe(GITHUB_API_URL);
   });

@@ -1,17 +1,17 @@
 ---
 title: Arquivos do projeto
-description: Guarde as automações, os manuais, os painéis e alguns dos ajustes de um repositório ao lado do código, numa pasta .infinitary, para que todos que trabalham nele os compartilhem.
+description: Guarde as automações, os manuais, os painéis e alguns dos ajustes de um repositório ao lado do código, numa pasta .heygm, para que todos que trabalham nele os compartilhem.
 ---
 
-Um repositório pode guardar alguns dos próprios ajustes, as suas automações, os seus manuais e os seus painéis ao lado do código, numa pasta `.infinitary` na raiz.
-Todos que adicionam o repositório ao Infinitary passam a compartilhar esses ajustes, automações, manuais e painéis, e uma mudança neles é revisada e mesclada como qualquer outra.
-O Infinitary lê a pasta só do branch padrão do repositório, então uma edição em outro branch, ou ainda sem commit, não muda nada.
+Um repositório pode guardar alguns dos próprios ajustes, as suas automações, os seus manuais e os seus painéis ao lado do código, numa pasta `.heygm` na raiz.
+Todos que adicionam o repositório ao HeyGM passam a compartilhar esses ajustes, automações, manuais e painéis, e uma mudança neles é revisada e mesclada como qualquer outra.
+O HeyGM lê a pasta só do branch padrão do repositório, então uma edição em outro branch, ou ainda sem commit, não muda nada.
 Um arquivo pode descrever um ajuste, uma automação, um manual ou um painel, mas nunca aprova nada por você: uma automação, um manual ou um painel novo espera você ativá-lo.
 
 ## A pasta {#the-folder}
 
 ```
-.infinitary/
+.heygm/
   settings.json
   rules/
     weekly-tidy.json
@@ -31,7 +31,7 @@ Um arquivo pode descrever um ajuste, uma automação, um manual ou um painel, ma
 - Cada pasta em `runbooks` é um manual do projeto.
 - Cada pasta em `panels` é um painel do projeto.
 
-O Infinitary não lê nenhum outro arquivo da pasta e mostra o nome de qualquer outro arquivo que encontrar ali na página do projeto.
+O HeyGM não lê nenhum outro arquivo da pasta e mostra o nome de qualquer outro arquivo que encontrar ali na página do projeto.
 Todo arquivo é opcional, e cada um fora de `runbooks` e `panels` guarda no máximo 64 KB de texto.
 
 ## Ajustes {#settings}
@@ -41,7 +41,7 @@ Cada um é opcional:
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-settings.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-settings.schema.json",
   "scope": "The website and its blog.",
   "rigor": "reviewed",
   "requireChecks": true,
@@ -69,7 +69,7 @@ Cada automação são dois arquivos com o mesmo nome, a sua chave: letras minús
 
 ```json
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-rule.schema.json",
+  "$schema": "https://docs.heygm.invalid/schemas/project-rule.schema.json",
   "name": "Weekly tidy",
   "when": {
     "kind": "weekly",
@@ -101,7 +101,7 @@ Say which ones to drop.
 - `timeZone` é um nome como `"America/New_York"`.
   Sem ele, uma automação diária ou semanal roda no fuso horário do computador onde o seu imediato vive.
 
-O Infinitary lista cada automação em **Ajustes → Automação** com o arquivo e a versão de onde ela veio.
+O HeyGM lista cada automação em **Ajustes → Automação** com o arquivo e a versão de onde ela veio.
 Uma nova começa como rascunho e só roda depois que você a ativa, como qualquer automação (veja [Ativar](/pt-br/automation/#turn-it-on)).
 **Configuração** mostra o nome, os horários e a mensagem, mas não os edita: mude os arquivos.
 Você ainda pode pausá-la e retomá-la.
@@ -120,26 +120,26 @@ Os painéis que ele nomeia aparecem neste projeto enquanto o manual estiver ativ
 
 Um manual novo chega desativado e não orienta ninguém.
 Ative-o em **Ajustes → Manuais**, em **Dos seus projetos**, e escolha **Adicionar** no cartão que nomeia o repositório, a versão, o que ele alcança e qualquer manual incluído que ele desativa.
-O Infinitary guarda uma cópia dessa versão, e só a cópia orienta alguém: o seu imediato e a tripulação das tarefas deste projeto.
+O HeyGM guarda uma cópia dessa versão, e só a cópia orienta alguém: o seu imediato e a tripulação das tarefas deste projeto.
 
 ## Painéis {#panels}
 
 Cada pasta em `panels`, como `panels/deploys/`, é um painel do projeto em que o repositório está.
 Ela guarda um `manifest.json` e um `panel.tsx`, como qualquer painel adicionado, sem `name` nem `version`, já que o repositório é o autor dele e cada commit é uma versão.
-Uma pasta de painel não pode guardar um `server.ts`: um painel de um projeto não roda código próprio no Infinitary, e a pasta é nomeada na página do projeto.
+Uma pasta de painel não pode guardar um `server.ts`: um painel de um projeto não roda código próprio no HeyGM, e a pasta é nomeada na página do projeto.
 Um repositório traz no máximo 20 painéis, e o nome de uma pasta é feito de palavras em minúsculas unidas por hífens.
 
 Um painel novo chega desativado e não aparece em lugar nenhum.
 Ative-o em **Ajustes → Painéis**, em **Dos seus projetos**, e escolha **Adicionar** no cartão que nomeia o repositório, a versão e o que o painel lê, quais serviços ele alcança, se ele move tarefas e quais ajustes ele muda.
-O Infinitary guarda uma cópia dessa versão, mostra-a só neste projeto e mantém o que você aceitou.
+O HeyGM guarda uma cópia dessa versão, mostra-a só neste projeto e mantém o que você aceitou.
 Veja [Painéis dos seus projetos](/pt-br/panels/#panels-from-your-projects) para saber como ele aparece.
 
 ## Quando uma mudança vale {#when-a-change-takes-effect}
 
-- Uma mudança que o Infinitary mesclou vale assim que está no branch padrão, seja porque você clicou no cartão de mesclagem, seja porque ela foi mesclada sozinha, como permitem as configurações do seu projeto ou uma diretriz.
+- Uma mudança que o HeyGM mesclou vale assim que está no branch padrão, seja porque você clicou no cartão de mesclagem, seja porque ela foi mesclada sozinha, como permitem as configurações do seu projeto ou uma diretriz.
   Se ela chega ao branch padrão a partir do branch de trabalho em um único commit combinado, espera por **Aplicar**.
   Ela também espera por **Aplicar** se o serviço do projeto mesclou um envio feito depois que a mesclagem foi aprovada.
-- Qualquer outra mudança espera, como uma mesclada por outra pessoa fora do Infinitary, ou enviada direto para o branch padrão.
+- Qualquer outra mudança espera, como uma mesclada por outra pessoa fora do HeyGM, ou enviada direto para o branch padrão.
   A página do projeto, ou a da automação, mostra **Antes**, **Depois** e **Aplicar**, e mantém o que você aprovou até você escolher **Aplicar**.
 - Quando você adiciona um repositório cuja pasta já define algo, os ajustes dele esperam por **Aplicar**, as automações chegam como rascunhos e os manuais chegam desativados.
 - Um manual segue a mesma regra: uma mudança esperando por você mostra cada arquivo alterado em **Dos seus projetos**, em **Ajustes → Manuais**, com **Antes**, **Depois** e **Aplicar**, e a versão que você adicionou continua orientando até você escolher **Aplicar**.
@@ -157,7 +157,7 @@ Um arquivo que nomeia um desses não é usado, e a página do projeto mostra o a
 
 ## Quando um arquivo tem um problema {#when-a-file-has-a-problem}
 
-Um arquivo que o Infinitary não consegue usar, como um que não é JSON válido, nomeia um ajuste que ele não conhece, tem um arquivo de automação sem o seu par, tem uma mensagem vazia ou roda com mais frequência do que a cada 15 minutos, aparece na página do projeto em **Ajustes → Projetos**, com a versão que o Infinitary leu.
+Um arquivo que o HeyGM não consegue usar, como um que não é JSON válido, nomeia um ajuste que ele não conhece, tem um arquivo de automação sem o seu par, tem uma mensagem vazia ou roda com mais frequência do que a cada 15 minutos, aparece na página do projeto em **Ajustes → Projetos**, com a versão que o HeyGM leu.
 O seu imediato também avisa você numa nota, uma vez para cada versão com problema.
 Um problema segura só o próprio arquivo: uma automação mantém a última versão aplicada, os ajustes mantêm os deles, e todo o resto da pasta continua valendo.
 
@@ -165,9 +165,9 @@ Um problema segura só o próprio arquivo: uma automação mantém a última ver
 
 Um editor que entende JSON Schema, como o Visual Studio Code, confere um arquivo e sugere os seus campos quando o arquivo nomeia o seu esquema em `$schema`:
 
-- `https://docs.getinfinitary.com/schemas/project-settings.schema.json` para `settings.json`
-- `https://docs.getinfinitary.com/schemas/project-rule.schema.json` para o arquivo `.json` de cada automação
-- `https://docs.getinfinitary.com/schemas/project-runbook.schema.json` para o `runbook.json` de cada manual
+- `https://docs.heygm.invalid/schemas/project-settings.schema.json` para `settings.json`
+- `https://docs.heygm.invalid/schemas/project-rule.schema.json` para o arquivo `.json` de cada automação
+- `https://docs.heygm.invalid/schemas/project-runbook.schema.json` para o `runbook.json` de cada manual
 
 ## Próximos passos {#next}
 

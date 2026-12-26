@@ -77,7 +77,7 @@ export function encoderCache(): { dir: string; binary: string; key: string } | u
     process.platform === "darwin"
       ? join(homedir(), "Library", "Caches")
       : (process.env.XDG_CACHE_HOME ?? join(homedir(), ".cache"));
-  const dir = join(base, "infinitary-dev", `ffmpeg-${RELEASE}`);
+  const dir = join(base, "heygm-dev", `ffmpeg-${RELEASE}`);
   return {
     dir,
     binary: join(dir, `ffmpeg-${platform}`),

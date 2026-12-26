@@ -102,7 +102,7 @@ function homePinned(env: NodeJS.ProcessEnv): boolean {
  * Who keeps the run: the work's own service manager on a Mac and Linux, and
  * on Windows this user's Task Scheduler (@core/helper/windowsTask), which
  * keeps the work's own task there too. A development run stands in schtasks with
- * `INFINITARY_SCHTASKS`; one whose data a test isolated names a stand-in or
+ * `HEYGM_SCHTASKS`; one whose data a test isolated names a stand-in or
  * sets up nothing, as a Mac's and Linux's do.
  */
 function runManagerOf(options: {

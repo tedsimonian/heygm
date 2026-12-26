@@ -632,7 +632,7 @@ export async function startSignIns(options: {
   log: (line: string) => void;
   /** This Mac's saved passwords, read only without asking (`ComputerAccountsOptions.keychain`). */
   keychain?: HostKeychain;
-  /** The version of Infinitary it runs, as it greets the Codex CLI. */
+  /** The version of HeyGM it runs, as it greets the Codex CLI. */
   appVersion?: string;
   /** The Codex CLI it finds and starts (`savedResetReach`); a test hands in a stand-in. */
   codex?: Parameters<typeof savedResetReach>[2];

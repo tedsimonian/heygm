@@ -18,7 +18,7 @@ const git = (cwd: string, ...args: string[]) =>
 
 /** A project cloned from an origin holding main, staging and hotfix. */
 function project(workingBranch?: string): RepoView {
-  const root = scratchDir("infinitary-task-into-");
+  const root = scratchDir("heygm-task-into-");
   const bare = join(root, "origin.git");
   const folder = join(root, "meter");
   execFileSync("git", ["init", "--bare", "--initial-branch=main", bare], { stdio: "pipe" });
@@ -39,7 +39,7 @@ function project(workingBranch?: string): RepoView {
 
 // Part 2 of the working-branch plan: the first mate's create_task,
 // spawn_crewmate and update_task refuse a branch missing where the project
-// lives, one under infinitary-batch/, the task's own branch, and any branch on
+// lives, one under heygm-batch/, the task's own branch, and any branch on
 // the personal workspace.
 describe("checkTaskInto", () => {
   it("keeps a branch that is where the project lives", async () => {
@@ -53,10 +53,10 @@ describe("checkTaskInto", () => {
     expect(answer).toEqual({ refused: expect.stringContaining('into "release" is not a branch') });
   });
 
-  it("refuses a branch under infinitary-batch/, even where the project lives", async () => {
+  it("refuses a branch under heygm-batch/, even where the project lives", async () => {
     const repo = project();
-    git(repo.path, "push", "origin", "HEAD:refs/heads/infinitary-batch/x");
-    const answer = await checkTaskInto({ into: "infinitary-batch/x", repo });
+    git(repo.path, "push", "origin", "HEAD:refs/heads/heygm-batch/x");
+    const answer = await checkTaskInto({ into: "heygm-batch/x", repo });
     expect(answer).toEqual({ refused: expect.stringContaining("keeps for its batches") });
   });
 

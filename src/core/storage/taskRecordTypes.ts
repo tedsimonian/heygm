@@ -717,7 +717,7 @@ export type TaskDelivery = {
      */
     generated?: { added: number; deleted: number };
     at: number;
-    /** What the change does under `.infinitary/`, read with the lines (docs/project-files.md). */
+    /** What the change does under `.heygm/`, read with the lines (docs/project-files.md). */
     projectFiles?: ProjectFileChange[];
     /** What it does to each setting `settings.json` sets, read with the lines. */
     projectSettings?: ProjectSettingChange[];

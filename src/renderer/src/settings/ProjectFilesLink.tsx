@@ -2,7 +2,7 @@ import { currentLanguage } from "@shared/i18n/current";
 import * as m from "@shared/i18n/messages.generated";
 import { docsPage } from "@shared/sitePages";
 
-/** Where a person reads how a repository's `.infinitary` folder works, in their language. */
+/** Where a person reads how a repository's `.heygm` folder works, in their language. */
 export function projectFilesPage(section: "settings" | "automations", language: string): string {
   return docsPage("project-files", section, language);
 }
@@ -21,7 +21,7 @@ export function ProjectFilesLink({ section }: { section: "settings" | "automatio
       data-project-files-link={section}
       onClick={(event) => {
         event.preventDefault();
-        void window.infinitary.app.openExternal(page).catch(() => {});
+        void window.heygm.app.openExternal(page).catch(() => {});
       }}
       style={{ color: "var(--accent)", textDecoration: "underline", textUnderlineOffset: 2 }}
     >

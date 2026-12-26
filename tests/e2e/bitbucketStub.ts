@@ -11,7 +11,7 @@ import { join } from "node:path";
 /**
  * A local stand-in for Bitbucket Cloud's REST API (`/2.0`), over real HTTP
  * so the app runs its real token sign-in and project listing against it.
- * The app finds it through `INFINITARY_BITBUCKET_API_URL`, which only an
+ * The app finds it through `HEYGM_BITBUCKET_API_URL`, which only an
  * unpackaged app reads; no real account is ever asked.
  *
  * It answers the way Bitbucket does (docs/e2e-contracts.md, "Keep
@@ -581,7 +581,7 @@ export async function startBitbucketStub() {
   const port = (server.address() as AddressInfo).port;
   base = `http://127.0.0.1:${port}/2.0`;
   return {
-    env: { INFINITARY_BITBUCKET_API_URL: base },
+    env: { HEYGM_BITBUCKET_API_URL: base },
     /** Every request, `METHOD /path` (query dropped). */
     requests: () => [...requests],
     /** Every merge Bitbucket made, in order; a refused one is only a request. */

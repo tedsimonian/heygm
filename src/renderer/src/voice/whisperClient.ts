@@ -11,7 +11,7 @@ import { RecognizerClient, RecognizerError, type RecognizerPlace } from "@shared
 let place: Promise<RecognizerPlace> | null = null;
 
 export function recognizerPlace(): Promise<RecognizerPlace> {
-  place ??= window.infinitary.voice.recognizer().then(
+  place ??= window.heygm.voice.recognizer().then(
     ({ where }) => where,
     () => "window" as const,
   );
@@ -43,14 +43,14 @@ const loggedInWindow =
   (error: unknown): never => {
     // The channel takes 4,000 characters; a library's error is far shorter.
     const message = (error instanceof Error ? error.message : String(error)).slice(0, 4000);
-    void window.infinitary.voice.windowFailure({ request, message }).catch(() => {});
+    void window.heygm.voice.windowFailure({ request, message }).catch(() => {});
     throw error;
   };
 
 /** Loads the model and primes WebGPU once per recognizer. Safe to call repeatedly. */
 export async function warmUpWhisper(): Promise<void> {
   if ((await recognizerPlace()) === "helper") {
-    await window.infinitary.voice.warmUp();
+    await window.heygm.voice.warmUp();
     return;
   }
   await inWindow.warmUp().catch(loggedInWindow("warm-up"));
@@ -59,7 +59,7 @@ export async function warmUpWhisper(): Promise<void> {
 /** Transcribes 16kHz mono PCM to text; a failure the window words itself is a `RecognizerError` with its reason. */
 export async function transcribeAudio(audio: Float32Array): Promise<string> {
   if ((await recognizerPlace()) === "helper") {
-    const answer = await window.infinitary.voice.transcribe(audio);
+    const answer = await window.heygm.voice.transcribe(audio);
     if ("failure" in answer) throw new RecognizerError(answer.failure, answer.failure);
     return answer.text;
   }

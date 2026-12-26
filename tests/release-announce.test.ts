@@ -46,7 +46,7 @@ const STABLE = fixture<Release>("release-v0.8.7.json");
 const PREVIOUS_STABLE = fixture<Release>("release-v0.8.6.json");
 const ALPHA = fixture<Release>("release-v0.8.7-alpha.31.json");
 const LEDGER = readLedger(FIXTURES);
-const REPOSITORY = "infinitary-labs/infinitary-apps";
+const REPOSITORY = "tedsimonian/heygm";
 const API = "https://api.github.test";
 const WEBHOOK = "https://discord.test/api/webhooks/1/secret";
 const TAG_COMMIT = "aa091719c3b5e9cd99652ef0bd8f3bd9b8391110";
@@ -79,7 +79,7 @@ function network(discord: DiscordAnswer, { claimRule = false } = {}) {
       } else posts.push(JSON.parse(String(body)) as WebhookMessage);
       return discord();
     }
-    if (url.startsWith("https://docs.getinfinitary.com/whats-new/"))
+    if (url.startsWith("https://docs.heygm.invalid/whats-new/"))
       return new URL(url).pathname === `/whats-new/${releaseSlug("0.8.7")}/`
         ? new Response("<h1>What's new in 0.8.7</h1>")
         : new Response("<h1>Not found</h1>", { status: 404 });
@@ -190,7 +190,7 @@ describe("which release runs post", () => {
 describe("the release card on Discord", () => {
   const CARD: CardPicture = {
     name: "release-card.png",
-    alt: "Infinitary 0.8.7: 34 changes shipped, 1 day since 0.8.6. Thanks to 1 contributor: ysgdepaula.",
+    alt: "HeyGM 0.8.7: 34 changes shipped, 1 day since 0.8.6. Thanks to 1 contributor: ysgdepaula.",
     mime: "image/png",
     bytes: readFileSync(join(import.meta.dirname, "..", "packaging/build/icon.png")),
   };
@@ -317,13 +317,13 @@ describe("the X draft", () => {
       "0.8.8",
       { previous: "0.8.7", total: 41 },
       titles,
-      "https://docs.getinfinitary.com/whats-new/0-8-8/",
+      "https://docs.heygm.invalid/whats-new/0-8-8/",
     );
     expect(draft).toEqual({
       text: [
-        "Infinitary 0.8.8: 41 changes since 0.8.7.",
+        "HeyGM 0.8.8: 41 changes since 0.8.7.",
         titles.map((title) => `– ${title}`).join("\n"),
-        "https://docs.getinfinitary.com/whats-new/0-8-8/",
+        "https://docs.heygm.invalid/whats-new/0-8-8/",
       ].join("\n\n"),
       weight: 267,
     });
@@ -333,11 +333,11 @@ describe("the X draft", () => {
       "0.8.8",
       { previous: "0.8.7", total: 41 },
       ["Open settings.json with 👩‍💻"],
-      "https://docs.getinfinitary.com/whats-new/0-8-8/",
+      "https://docs.heygm.invalid/whats-new/0-8-8/",
     );
     // The approved release post labels its link “Full release notes” when it fits.
     expect(draft.text.split("\n").at(-1)).toBe(
-      "Full release notes: https://docs.getinfinitary.com/whats-new/0-8-8/",
+      "Full release notes: https://docs.heygm.invalid/whats-new/0-8-8/",
     );
     expect(draft.weight).toBe(131);
   });
@@ -483,7 +483,7 @@ describe("the X announcement", () => {
     ]);
     expect(postBodies).toEqual([
       {
-        text: expect.stringContaining("https://docs.getinfinitary.com/whats-new/0-8-7/"),
+        text: expect.stringContaining("https://docs.heygm.invalid/whats-new/0-8-7/"),
         media: { media_ids: ["1895000000000000000"] },
       },
     ]);
@@ -564,7 +564,7 @@ describe("the X announcement", () => {
     settings.postStatus = 403;
     expect(await announce(opts("replay"), deps)).toMatchObject({
       result: "refused",
-      message: expect.stringContaining("Check @getinfinitary first"),
+      message: expect.stringContaining("Check @heygm first"),
     });
     expect([...refs.keys()]).toEqual(["refs/announcements/x/v0.8.7"]);
     settings.postStatus = 201;
@@ -575,7 +575,7 @@ describe("the X announcement", () => {
   it("previews without reading X credentials or writing a claim", async () => {
     const { deps, refs, opts, traffic, preview } = xNetwork();
     expect((await announce(opts("preview"), deps)).result).toBe("preview");
-    expect(preview()?.text).toContain("https://docs.getinfinitary.com/whats-new/0-8-7/");
+    expect(preview()?.text).toContain("https://docs.heygm.invalid/whats-new/0-8-7/");
     expect(traffic).toEqual(["listing"]);
     expect(refs.size).toBe(0);
   });
@@ -590,7 +590,7 @@ describe("the X announcement", () => {
 });
 
 // INF-8001, approved loopback safeguard and verified account before storing the refresh token.
-it.each(["getinfinitary", "another-account"])(
+it.each(["heygm", "another-account"])(
   "checks PKCE state and the X account before saving (%s)",
   async (username) => {
     let consentUrl!: (url: string) => void;
@@ -635,7 +635,7 @@ it.each(["getinfinitary", "another-account"])(
     expect(createHash("sha256").update(verifier).digest("base64url")).toBe(
       authorize.searchParams.get("code_challenge"),
     );
-    const rightAccount = username === "getinfinitary";
+    const rightAccount = username === "heygm";
     expect(await flow).toBe(rightAccount ? "connected" : "refused");
     expect(response.status).toBe(rightAccount ? 200 : 502);
     expect(seen).toEqual([
@@ -648,7 +648,7 @@ it.each(["getinfinitary", "another-account"])(
 
 // INF-8001: automatic stables use both channels; replay and preview stay isolated.
 describe("the announcement workflow", () => {
-  const workflow = loadYamlFile(".github/workflows/release-announce.yml") as {
+  const workflow = loadYamlFile(".github/upstream-workflows/release-announce.yml") as {
     on: { workflow_dispatch: { inputs: { channel: { default: string } } } };
     jobs: Record<string, { if: string; steps: WorkflowStep[] }>;
   };
@@ -681,7 +681,7 @@ describe("the announcement workflow", () => {
   // INF-16007's approved plan: the card reads pull requests, issues and their comments, and writes no issue.
   it("reads issues and pull requests and writes only refs", () => {
     const permissions = (
-      loadYamlFile(".github/workflows/release-announce.yml") as {
+      loadYamlFile(".github/upstream-workflows/release-announce.yml") as {
         permissions: Record<string, string>;
       }
     ).permissions;
@@ -699,13 +699,13 @@ describe("the announcement workflow", () => {
     const jobs = workflow.jobs["announce-x"]?.steps ?? [];
     const step = jobs.find((candidate) => candidate.env?.MODE);
     const expressions = Object.entries(step?.env ?? {}).filter(([name]) =>
-      name.startsWith("INFINITARY_X_"),
+      name.startsWith("HEYGM_X_"),
     );
     expect(expressions.map(([name]) => name).sort()).toEqual([
-      "INFINITARY_X_CLIENT_ID",
-      "INFINITARY_X_CLIENT_SECRET",
-      "INFINITARY_X_GRANT_WRITER",
-      "INFINITARY_X_REFRESH_TOKEN",
+      "HEYGM_X_CLIENT_ID",
+      "HEYGM_X_CLIENT_SECRET",
+      "HEYGM_X_GRANT_WRITER",
+      "HEYGM_X_REFRESH_TOKEN",
     ]);
     const secrets = Object.fromEntries(expressions.map(([name]) => [name, "disposable-secret"]));
     expect(

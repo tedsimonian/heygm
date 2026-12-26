@@ -66,7 +66,7 @@ A personal-workspace task has no worktree (its directory is the workspace), take
 
 Verified operations close `done/finished` from reported evidence through the existing settle owner, retiring an isolated working copy when one exists.
 Verified folder work can close `done/finished` through the existing settle owner with completion evidence; it has no task working copy to retire and its project folder stays untouched.
-A done/dropped close always retires the task's worktree and branch (captain: "cleaned up period. no exceptions"), saving unlanded work to `refs/infinitary/kept/<task-id>` first.
+A done/dropped close always retires the task's worktree and branch (captain: "cleaned up period. no exceptions"), saving unlanded work to `refs/heygm/kept/<task-id>` first.
 Git ancestry decides only whether a save is needed, never whether the tree goes, because a squash-merged change reads as unlanded forever.
 The one exception is a save that fails, which keeps the tree exactly as it was and says so in the feed.
 Retiring a worktree never happens on the settle path: `removeTaskWorktree` moves the tree aside by rename (into the warm pool, or the trash) and returns, and deleting its files runs in the background and at boot (`sweepPool`, `sweepTrash`).

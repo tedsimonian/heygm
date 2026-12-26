@@ -129,19 +129,19 @@ it.each([
  */
 function journeyRun(shellEnv: NodeJS.ProcessEnv, args: string[] = []) {
   const fixtures = join(__dirname, "fixtures", "run-evidence");
-  const log = join(scratchDir("infinitary-heavy-journey-"), "started.log");
+  const log = join(scratchDir("heygm-heavy-journey-"), "started.log");
   writeFileSync(log, "");
-  const release = join(scratchDir("infinitary-heavy-release-"), "go");
+  const release = join(scratchDir("heygm-heavy-release-"), "go");
   const env: NodeJS.ProcessEnv = {
     ...shellEnv,
-    TMPDIR: scratchDir("infinitary-heavy-tmp-"),
-    INFINITARY_FIXTURE_LOG: log,
-    INFINITARY_FIXTURE_RELEASE: release,
+    TMPDIR: scratchDir("heygm-heavy-tmp-"),
+    HEYGM_FIXTURE_LOG: log,
+    HEYGM_FIXTURE_RELEASE: release,
     // Its specs open no microphone (tests/run-evidence-playwright.test.ts).
     [MIC_PREFLIGHT]: "0",
   };
-  delete env.INFINITARY_UNIT_TEMP_ROOT_OWNED;
-  delete env.INFINITARY_E2E_RUN;
+  delete env.HEYGM_UNIT_TEMP_ROOT_OWNED;
+  delete env.HEYGM_E2E_RUN;
   delete env.PLAYWRIGHT_LAST_RUN_OUTPUT_FILE;
   const cli = join(repoRoot, "node_modules", "@playwright", "test", "cli.js");
   const run = start(
@@ -378,7 +378,7 @@ describe("a local heavy run whose shell has no load line", () => {
 
 /** Scratch git repository shaped for `scripts/check-changed.ts` scope tests (none, typecheck, full). */
 function checkChangedRepo() {
-  const dir = scratchDir("infinitary-heavy-check-changed-");
+  const dir = scratchDir("heygm-heavy-check-changed-");
   const git = (...args: string[]) =>
     execFileSync("git", args, {
       cwd: dir,
@@ -440,7 +440,7 @@ function waitingProcess(pid: number): { waiter: boolean; esbuild: boolean } {
  * `vitest.config.ts.timestamp-*` file. The options go in the environment, which each start inherits.
  */
 function configRunCounter() {
-  const dir = scratchDir("infinitary-heavy-config-runs-");
+  const dir = scratchDir("heygm-heavy-config-runs-");
   const log = join(dir, "runs.log");
   writeFileSync(log, "");
   const hook = join(dir, "count.mjs");
@@ -642,7 +642,7 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
     // INF-17598: new test files that start the whole core arrive with other changes (INF-17229's among them), so the
     // sizing has to pick one up without being edited.
     it("counts a new test file that starts the whole core, itself or through its helper, and none that only names its type or stands in for it", () => {
-      const folder = scratchDir("infinitary-heavy-vitest-file-");
+      const folder = scratchDir("heygm-heavy-vitest-file-");
       const sourceOf = (path: string) => readFileSync(join(repoRoot, path), "utf8");
       const counted = (like: string, named: string, form: string) => {
         const source = sourceOf(like);
@@ -858,10 +858,10 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
     const configRuns = configRunCounter();
     const env: NodeJS.ProcessEnv = {
       ...shell("vitest-one"),
-      TMPDIR: scratchDir("infinitary-heavy-vitest-tmp-"),
+      TMPDIR: scratchDir("heygm-heavy-vitest-tmp-"),
       NODE_OPTIONS: configRuns.NODE_OPTIONS,
     };
-    delete env.INFINITARY_UNIT_TEMP_ROOT_OWNED;
+    delete env.HEYGM_UNIT_TEMP_ROOT_OWNED;
     const run = start(
       process.execPath,
       [join(repoRoot, "node_modules", "vitest", "vitest.mjs"), "run", "tests/job-cores.test.ts"],
@@ -907,9 +907,9 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
       const { shell, runs } = await computerLine();
       const env: NodeJS.ProcessEnv = {
         ...shell("whole-cores"),
-        TMPDIR: scratchDir("infinitary-heavy-vitest-tmp-"),
+        TMPDIR: scratchDir("heygm-heavy-vitest-tmp-"),
       };
-      delete env.INFINITARY_UNIT_TEMP_ROOT_OWNED;
+      delete env.HEYGM_UNIT_TEMP_ROOT_OWNED;
       const run = start(
         process.execPath,
         [
@@ -1019,9 +1019,9 @@ console.log("ran with", selection.length);
     const needs = vitestRunNeeds(1).needs;
     const env: NodeJS.ProcessEnv = {
       ...shell("pnpm-test"),
-      TMPDIR: scratchDir("infinitary-heavy-vitest-tmp-"),
+      TMPDIR: scratchDir("heygm-heavy-vitest-tmp-"),
     };
-    delete env.INFINITARY_UNIT_TEMP_ROOT_OWNED;
+    delete env.HEYGM_UNIT_TEMP_ROOT_OWNED;
     const vitestIn = (group: number) =>
       processTable().some(
         (row) =>
@@ -1096,7 +1096,7 @@ console.log("ran with", selection.length);
     ).toEqual({ files: 2, wholeCores: 1 });
   });
 
-  it("a nested repo check or vitest run rides INFINITARY_LOAD_HOLD without asking the line, saying when an outside wrapper holds it", async () => {
+  it("a nested repo check or vitest run rides HEYGM_LOAD_HOLD without asking the line, saying when an outside wrapper holds it", async () => {
     const { line, shell, runs } = await computerLine();
     line.observe(reading, null);
     const program = `
@@ -1106,11 +1106,11 @@ const log = (line) => told.push(line);
 const check = await takeHeavyRunPlace("check-changed", { log });
 const repeats = await takeHeavyRunPlace("unit-repeats", { log });
 const vitest = await takeHeavyRunPlace("vitest", { log });
-Object.assign(process.env, passHold(process.env.INFINITARY_LOAD_HOLD));
+Object.assign(process.env, passHold(process.env.HEYGM_LOAD_HOLD));
 const passed = await takeHeavyRunPlace("vitest", { log });
 passed.close();
 console.log(JSON.stringify({
-  hold: process.env.INFINITARY_LOAD_HOLD,
+  hold: process.env.HEYGM_LOAD_HOLD,
   holds: [check.hold, repeats.hold, vitest.hold],
   needs: [check.needs ?? null, repeats.needs ?? null, vitest.needs ?? null],
   told,
@@ -1161,7 +1161,7 @@ vitest.close();
   // INF-9323's approved plan, part repo-checks-unwrapped: a crewmate who wraps
   // check:changed in a larger declaration sees in its output that the check
   // takes its own, smaller place.
-  it("a check:changed wrapped in infinitary-load-axi run says it takes its own place and names its size", async () => {
+  it("a check:changed wrapped in heygm-load-axi run says it takes its own place and names its size", async () => {
     const { line, shell, runs } = await computerLine();
     line.observe(reading, null);
     const repo = checkChangedRepo();
@@ -1244,7 +1244,7 @@ const pidsOf = (output: string) =>
  * place-keeping program it held was all the cancel stopped.
  * Fixture: the real task channel, native wrappers and supervisor over a
  * disposable line, a runner blocked on a child with a child of its own, and
- * the crewmate's own `infinitary-load-axi cancel`.
+ * the crewmate's own `heygm-load-axi cancel`.
  * Failure: a runner, child or grandchild still running when the line finds the
  * place's group ended, a cancel needing the kill, or a place closed by its run
  * stopping the run that closed it.

@@ -18,8 +18,8 @@ import { contextBridge, ipcRenderer, webFrame, webUtils } from "electron";
 import { createApi } from "./api";
 
 /**
- * The one frozen `window.infinitary` API (docs/architecture.md section 4), also
- * `window.firstmate`, its name before the Infinitary rename, built over
+ * The one frozen `window.heygm` API (docs/architecture.md section 4), also
+ * `window.firstmate`, its name before the HeyGM rename, built over
  * Electron's IPC (./api.ts).
  * Responses and pushed payloads from main are zod-validated before the
  * renderer sees them, completing the both-directions validation the
@@ -57,11 +57,11 @@ function deepFreeze<T extends object>(value: T): T {
 // every other frame its ancestors' presses.
 void webFrame.executeJavaScript("navigator.share({}).catch(() => {})", true).catch(() => {});
 
-// The one API under Infinitary's name, and under Firstmate 3000's beside it
-// (the Infinitary rename keeps the old names readable): the same frozen
+// The one API under HeyGM's name, and under Firstmate 3000's beside it
+// (the HeyGM rename keeps the old names readable): the same frozen
 // surface twice, never a second one.
 const frozen = deepFreeze(api);
-contextBridge.exposeInMainWorld("infinitary", frozen);
+contextBridge.exposeInMainWorld("heygm", frozen);
 contextBridge.exposeInMainWorld("firstmate", frozen);
 
 // What the window is made of, on the document before the app's first

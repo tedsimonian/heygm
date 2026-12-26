@@ -168,7 +168,7 @@ function fixture() {
     sweep: async () => {
       const supervisor = new CrewSupervisor({
         now: () => now,
-        paths: appPathsFor(scratchDir("infinitary-merge-inbox-")),
+        paths: appPathsFor(scratchDir("heygm-merge-inbox-")),
         tasks,
         inbox,
         repos,

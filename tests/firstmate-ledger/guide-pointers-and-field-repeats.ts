@@ -95,7 +95,7 @@ export default [
   {
     rule: "a rule that should hear sooner than a clock is an event, an answer_changed watch or a crewmate's kept job",
     home: { guide: "schedules" },
-    says: "To hear sooner: on_event for an event an integration announces; on_event <integration>/answer_changed to watch a read, which the app makes every minute, waking you only when its answer changes; for what only a program on this computer sees, a crewmate's kept job running infinitary-axi note, heard on inbox/event_arrived.",
+    says: "To hear sooner: on_event for an event an integration announces; on_event <integration>/answer_changed to watch a read, which the app makes every minute, waking you only when its answer changes; for what only a program on this computer sees, a crewmate's kept job running heygm-axi note, heard on inbox/event_arrived.",
   },
   {
     rule: "a started task's wait on a time is a hold, never a schedule",

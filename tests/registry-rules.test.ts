@@ -217,7 +217,7 @@ describe("a listing change", () => {
       "listings/a/b.json",
       "listings/Tokyo.json",
       "index.json",
-      ".github/workflows/x.yml",
+      ".github/upstream-workflows/x.yml",
     ];
     const statuses = ["added", "modified", "removed", "renamed"];
     const one = paths.flatMap((filename) => statuses.map((status) => ({ filename, status })));

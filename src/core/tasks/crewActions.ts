@@ -340,7 +340,7 @@ function textsOf(parts: unknown[]): string[] {
 
 /**
  * A shell call that runs one of the app's own task commands, such as
- * `infinitary-browser-axi`, or a call of the tool that carries them where no
+ * `heygm-browser-axi`, or a call of the tool that carries them where no
  * shell reaches the app (`crewCommandTool.ts`).
  */
 function isAppCommand(call: SessionToolCall): boolean {

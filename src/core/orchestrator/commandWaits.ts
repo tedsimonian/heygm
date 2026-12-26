@@ -116,7 +116,7 @@ function keptAnswer(facts: CommandAnsweredFacts): ToolOutput {
   if (facts.outcome === "lost")
     throw new Error(
       // i18n-exempt: served to the first mate in English
-      "Nothing was run: this same command was running when Infinitary closed, so its answer is lost and it may have taken effect whole, in part or not at all. Check what took effect; run it again only if that shows it did not.",
+      "Nothing was run: this same command was running when HeyGM closed, so its answer is lost and it may have taken effect whole, in part or not at all. Check what took effect; run it again only if that shows it did not.",
     );
   if (facts.outcome === "refused") throw new Error(facts.answer ?? "");
   return {

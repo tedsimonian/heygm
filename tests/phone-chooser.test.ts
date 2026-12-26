@@ -178,7 +178,7 @@ describe("affected phone requests", () => {
   function request(commit: string, unreadable = false, uiOnly = false) {
     const { paths, testDiff, testFiles } = change(commit);
     const reasons = phoneDecision(
-      uiOnly ? paths.filter((path) => path.includes("InfinitaryUITests/")) : paths,
+      uiOnly ? paths.filter((path) => path.includes("HeyGMUITests/")) : paths,
     ).reasons;
     return requestedParts(
       reasons,
@@ -334,13 +334,11 @@ describe("the Duo and iPad passes of a branch request", () => {
   }
   it("counts a hand-written Swift file in the app's folder, never a regenerated file or translated words", () => {
     // A card's web view beside the regenerated card words and card host.
-    expect(appScreenEdits(pathsOf("a6c8f4334a"))).toEqual([
-      "ios/Infinitary/InfinitaryApp/CardWebView.swift",
-    ]);
+    expect(appScreenEdits(pathsOf("a6c8f4334a"))).toEqual(["ios/HeyGM/HeyGMApp/CardWebView.swift"]);
     // The scene's stars, beside their regenerated scene data and an app-hosted test.
     expect(appScreenEdits(pathsOf("4d8b7b20e6"))).toEqual([
-      "ios/Infinitary/InfinitaryApp/CharacterCatalog.swift",
-      "ios/Infinitary/InfinitaryApp/PhoneFixedStars.swift",
+      "ios/HeyGM/HeyGMApp/CharacterCatalog.swift",
+      "ios/HeyGM/HeyGMApp/PhoneFixedStars.swift",
     ]);
     // Translated words and the package's regenerated messages; regenerated hosts and Settings words alone.
     expect(appScreenEdits(pathsOf("c6212e4851"))).toEqual([]);
@@ -356,7 +354,7 @@ describe("the Duo and iPad passes of a branch request", () => {
     expect(stars.devices).toEqual(["ipad", "iphone"]);
     expect([stars.ipad, stars.duo]).toEqual([["rest"], []]);
     // Settings' sheet, which 18 parts open, the fold part among them.
-    const sheet = "ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift";
+    const sheet = "ios/HeyGM/HeyGMApp/PhoneSettingsSheet.swift";
     const reach = partReach([sheet], "", [], () => undefined);
     const parts = requestedParts([sheet], reach).map(({ part }) => part);
     const plan = chooseRequest(parts, reach, { screens: true });
@@ -504,8 +502,8 @@ describe("declaration-aware phone selection", () => {
     testFiles: Record<string, string>;
     parts: PartTable;
   };
-  const waits = "ios/Infinitary/InfinitaryUITests/PhoneWaits.swift";
-  const keys = "ios/Infinitary/InfinitaryUITests/PhoneKeys.swift";
+  const waits = "ios/HeyGM/HeyGMUITests/PhoneWaits.swift";
+  const keys = "ios/HeyGM/HeyGMUITests/PhoneKeys.swift";
   const all = fixture.parts.map((part) => part.name);
   const patternParts = fixture.parts
     .filter((part) => part.name === "cards" || part.name === "rest")
@@ -574,7 +572,7 @@ describe("declaration-aware phone selection", () => {
   });
 
   it("narrows real photo enum and struct declarations to their Talk and Rest consumers", () => {
-    const path = "ios/Infinitary/InfinitaryUITests/PhoneComposerJourney.swift";
+    const path = "ios/HeyGM/HeyGMUITests/PhoneComposerJourney.swift";
     const parts = fixture.parts
       .filter((part) => part.name === "talk" || part.name === "rest")
       .map((part) => part.name);
@@ -714,7 +712,7 @@ describe("declaration-aware phone selection", () => {
   });
 
   it("keeps edited tests unconditional even when their names have no named part", () => {
-    const path = "ios/Infinitary/InfinitaryUITests/PhoneWaitsTests.swift";
+    const path = "ios/HeyGM/HeyGMUITests/PhoneWaitsTests.swift";
     const test = fixture.testFiles[path]!.split("\n").find((line) => line.includes("func test"))!;
     expect(selection([{ path, old: test, next: `${test} ` }])).toEqual(["rest"]);
   });
@@ -735,7 +733,7 @@ describe("app-hosted test changes", () => {
     const paths = [
       "docs/connection.md",
       "docs/ios.md",
-      "ios/Infinitary/InfinitaryKit/Tests/PhoneWeakLinkTests/PhoneWeakLinkTests.swift",
+      "ios/HeyGM/HeyGMKit/Tests/PhoneWeakLinkTests/PhoneWeakLinkTests.swift",
       "release-notes/changes/phone-slow-catch-up.json",
       "src/core/connection/connection.test.ts",
       "src/core/connection/connection.ts",
@@ -750,10 +748,10 @@ describe("app-hosted test changes", () => {
     // 9687d5ac4: catch up in one step when the app reopens.
     const paths = [
       "docs/ios.md",
-      "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneWork.swift",
-      "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession.swift",
-      "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhoneBoardTests.swift",
-      "ios/Infinitary/InfinitaryTests/PhoneCatchUpTests.swift",
+      "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneWork.swift",
+      "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/ReadOnlySession.swift",
+      "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/PhoneBoardTests.swift",
+      "ios/HeyGM/HeyGMTests/PhoneCatchUpTests.swift",
       "release-notes/changes/phone-reopen-one-step-catch-up.json",
       "tests/helpers/phoneHome.ts",
     ];
@@ -766,22 +764,22 @@ describe("app-hosted test changes", () => {
     // 0fb8df67c: draw the crew scene on its own render thread, which edited the shared SceneCanvas.swift.
     const paths = [
       "docs/ios.md",
-      "ios/Infinitary/InfinitaryApp/CharacterGarnish.swift",
-      "ios/Infinitary/InfinitaryApp/CharacterSky.swift",
-      "ios/Infinitary/InfinitaryApp/CharacterWarp.swift",
-      "ios/Infinitary/InfinitaryApp/PhoneCharacter.swift",
-      "ios/Infinitary/InfinitaryApp/PhoneCrewPainter.swift",
-      "ios/Infinitary/InfinitaryApp/PhoneCrewScene.swift",
-      "ios/Infinitary/InfinitaryApp/PhoneSceneRenderer.swift",
-      "ios/Infinitary/InfinitaryApp/PhoneSceneRoster.swift",
-      "ios/Infinitary/InfinitaryApp/PhoneSceneTouches.swift",
-      "ios/Infinitary/InfinitaryApp/ScenePen.swift",
-      "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneFrame.swift",
-      "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession.swift",
-      "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhoneFrameTests.swift",
-      "ios/Infinitary/InfinitaryTests/PhoneOrbitSeatsTests.swift",
-      "ios/Infinitary/InfinitaryTests/PhoneSceneRosterTests.swift",
-      "ios/Infinitary/InfinitaryTests/SceneCanvas.swift",
+      "ios/HeyGM/HeyGMApp/CharacterGarnish.swift",
+      "ios/HeyGM/HeyGMApp/CharacterSky.swift",
+      "ios/HeyGM/HeyGMApp/CharacterWarp.swift",
+      "ios/HeyGM/HeyGMApp/PhoneCharacter.swift",
+      "ios/HeyGM/HeyGMApp/PhoneCrewPainter.swift",
+      "ios/HeyGM/HeyGMApp/PhoneCrewScene.swift",
+      "ios/HeyGM/HeyGMApp/PhoneSceneRenderer.swift",
+      "ios/HeyGM/HeyGMApp/PhoneSceneRoster.swift",
+      "ios/HeyGM/HeyGMApp/PhoneSceneTouches.swift",
+      "ios/HeyGM/HeyGMApp/ScenePen.swift",
+      "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneFrame.swift",
+      "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/ReadOnlySession.swift",
+      "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/PhoneFrameTests.swift",
+      "ios/HeyGM/HeyGMTests/PhoneOrbitSeatsTests.swift",
+      "ios/HeyGM/HeyGMTests/PhoneSceneRosterTests.swift",
+      "ios/HeyGM/HeyGMTests/SceneCanvas.swift",
       "release-notes/changes/phone-scene-own-thread.json",
     ];
     expect(distanceZero(paths).sort()).toEqual(["rest"]);
@@ -793,8 +791,8 @@ describe("the approved phone-check cuts", () => {
   // Secrets staging: its native approval and key-recovery checks belong to rest.
   // Regression: the new owner registry treated these real production files as unknown.
   it.for([
-    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ApprovalKey.swift",
-    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneSecrets.swift",
+    "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/ApprovalKey.swift",
+    "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneSecrets.swift",
   ])("selects the existing Secrets checks without inventing edited tests for %s", (path) => {
     const reach = partReach([path], "", [], () => undefined);
     const parts = requestedParts([path], reach).map(({ part }) => part);
@@ -815,7 +813,7 @@ describe("the approved phone-check cuts", () => {
   });
 
   it("runs the core set for a shared production file and refuses missing ownership", () => {
-    const shared = "ios/Infinitary/InfinitaryApp/PhoneStyle.swift";
+    const shared = "ios/HeyGM/HeyGMApp/PhoneStyle.swift";
     const file = readFileSync(shared, "utf8");
     expect(file.length).toBeGreaterThan(0);
     const reach = partReach([shared], "", [], () => undefined);
@@ -850,7 +848,7 @@ describe("the approved phone-check cuts", () => {
     const reach = partReach(recorded.paths, "", [], () => undefined);
     const parts = requestedParts(recorded.paths, reach).map(({ part }) => part);
     expect(parts).toEqual(["join-read"]);
-    const packageTest = "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/TrustTests.swift";
+    const packageTest = "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/TrustTests.swift";
     const packageReach = partReach([packageTest], "", [], () => undefined);
     expect(requestedParts([packageTest], packageReach).map(({ part }) => part)).toEqual([
       "join-read",
@@ -861,7 +859,7 @@ describe("the approved phone-check cuts", () => {
     const recorded = JSON.parse(
       readFileSync("tests/fixtures/phone-changes/declaration-consumers.json", "utf8"),
     ) as Change & { parts: PartTable };
-    const shared = "ios/Infinitary/InfinitaryUITests/PhoneWaits.swift";
+    const shared = "ios/HeyGM/HeyGMUITests/PhoneWaits.swift";
     const source = recorded.testFiles[shared]!;
     const line =
       source.split("\n").findIndex((line) => line.startsWith("let phoneAnsweredFormPattern")) + 1;
@@ -934,7 +932,7 @@ describe("the approved phone-check cuts", () => {
 
 // Approved cut 2 also covers suite-owning parts, which contain more than one XCTest method.
 it("repeats only the edited app-hosted test within the weak-link suite", () => {
-  const path = "ios/Infinitary/InfinitaryKit/Tests/PhoneWeakLinkTests/PhoneWeakLinkTests.swift";
+  const path = "ios/HeyGM/HeyGMKit/Tests/PhoneWeakLinkTests/PhoneWeakLinkTests.swift";
   const text = readFileSync(path, "utf8");
   const own = swiftFunctions(text)!.find(({ name }) => name.startsWith("test"))!;
   const line = text.split("\n")[own.start - 1]!;
@@ -970,7 +968,7 @@ describe("an edited tool test of the phone check", () => {
   const tests = `${UI_TESTS}PhoneWaitsTests.swift`;
   const waits = `${UI_TESTS}PhoneWaits.swift`;
   const name = "testSteadyTargetHoldsStillOnOnePictureOrTheSameTwoInTurn";
-  const tool = `InfinitaryUITests/PhoneWaitsTests/${name}`;
+  const tool = `HeyGMUITests/PhoneWaitsTests/${name}`;
   const added = swiftFunctions(files[tests]!)!.find((fn) => fn.name === name)!;
   const lines = files[tests]!.split("\n");
   // The test file before the change: without the test and the blank line after it.
@@ -1057,8 +1055,8 @@ describe("an edited tool test of the phone check", () => {
   });
 
   it("runs an edited app-hosted tool test in every rest pass too", () => {
-    const hosted = PHONE_TOOL_TESTS.find((test) => test.startsWith("InfinitaryTests/"))!;
-    const path = `ios/Infinitary/InfinitaryTests/${hosted.split("/")[1]}.swift`;
+    const hosted = PHONE_TOOL_TESTS.find((test) => test.startsWith("HeyGMTests/"))!;
+    const path = `ios/HeyGM/HeyGMTests/${hosted.split("/")[1]}.swift`;
     const text = readFileSync(path, "utf8");
     const own = swiftFunctions(text)!.find((fn) => fn.name === hosted.split("/")[2])!;
     const line = text.split("\n")[own.start - 1]!;
@@ -1134,12 +1132,12 @@ describe("INF-3379's recorded phone requests", () => {
     expect(own("cards-place")).toMatchObject({
       distance: 0,
       repeat: true,
-      repeatTests: ["InfinitaryUITests/PhoneJourney/testThreadKeepsItsPlace"],
+      repeatTests: ["HeyGMUITests/PhoneJourney/testThreadKeepsItsPlace"],
     });
     expect(own("keyboard-ways-out")).toMatchObject({
       distance: 0,
       repeat: true,
-      repeatTests: ["InfinitaryUITests/PhoneJourney/testKeyboardWaysOut"],
+      repeatTests: ["HeyGMUITests/PhoneJourney/testKeyboardWaysOut"],
     });
     // Only shared files reach these, outside the core set, so they wait for the full run.
     const kept = parts.map(({ part }) => part);
@@ -1230,7 +1228,7 @@ describe("INF-3379's recorded phone requests", () => {
     const otherBatch = "f841fa832ff70df09f83060bf5daeb890fc3b86d";
     // git's own answers for these commits; an --is-ancestor git answered no with is absent, and fails.
     const answers: Record<string, string> = {
-      "for-each-ref --format=%(objectname) refs/remotes/origin/infinitary-batch/": `${batch}\n${otherBatch}`,
+      "for-each-ref --format=%(objectname) refs/remotes/origin/heygm-batch/": `${batch}\n${otherBatch}`,
       [`merge-base origin/main ${head}`]: point,
       [`merge-base --is-ancestor ${point} ${batch}`]: "",
       [`merge-base --is-ancestor ${batch} ${head}`]: "",
@@ -1242,8 +1240,7 @@ describe("INF-3379's recorded phone requests", () => {
     };
     expect(batchBase("origin/main", head, git)).toEqual({ base: batch, batch });
     // A branch no batch version is under keeps its base, as does one whose clone cannot list batch branches.
-    answers["for-each-ref --format=%(objectname) refs/remotes/origin/infinitary-batch/"] =
-      otherBatch;
+    answers["for-each-ref --format=%(objectname) refs/remotes/origin/heygm-batch/"] = otherBatch;
     expect(batchBase("origin/main", head, git)).toEqual({ base: "origin/main" });
     expect(
       batchBase("origin/main", head, () => {
@@ -1287,7 +1284,7 @@ describe("INF-10719's recorded phone requests", () => {
     expect(repeats).toEqual(["cards-swipe"]);
     expect(reach.find(({ part }) => part === "cards-swipe")).toMatchObject({
       repeat: true,
-      repeatTests: ["InfinitaryUITests/PhoneJourney/testCardsSwipeToDecide"],
+      repeatTests: ["HeyGMUITests/PhoneJourney/testCardsSwipeToDecide"],
     });
   });
 
@@ -1320,18 +1317,18 @@ describe("the generated contract and card words", () => {
     // ee8f49c1d added PhoneCardWords.contributor, read only by PhoneCardParts.swift.
     const { reaches, parts } = generated("ee8f49c1d");
     expect(reaches.get(GENERATED_CARD_WORDS)).toEqual(
-      phoneFileOwners(`ios/Infinitary/InfinitaryApp/PhoneCardParts.swift`),
+      phoneFileOwners(`ios/HeyGM/HeyGMApp/PhoneCardParts.swift`),
     );
-    expect(parts).toEqual(phoneFileOwners(`ios/Infinitary/InfinitaryApp/PhoneCardParts.swift`));
+    expect(parts).toEqual(phoneFileOwners(`ios/HeyGM/HeyGMApp/PhoneCardParts.swift`));
   });
 
   it("reaches the readers of a contract's new words and new type, and the package tests' part", () => {
     // e29423b30 added two PhoneTaskRowWords entries and the PhoneRowMoveWords type.
     const { reaches, parts } = generated("e29423b30");
     const readers = [
-      "ios/Infinitary/InfinitaryApp/PhoneTasks.swift",
-      "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneRowMoves.swift",
-      "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhoneTaskListTests.swift",
+      "ios/HeyGM/HeyGMApp/PhoneTasks.swift",
+      "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneRowMoves.swift",
+      "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/PhoneTaskListTests.swift",
     ];
     const owners = [...new Set(readers.flatMap(phoneFileOwners))];
     expect([...reaches.get(GENERATED_CONTRACT)!].sort()).toEqual([...owners].sort());
@@ -1382,13 +1379,13 @@ describe("the phone's generated words", () => {
     expect([...reaches.values()].every((reach) => reach?.length === 0)).toBe(true);
     const { partInputs, packageTests } = packageTestInputs(phoneDecision(each.paths).reasons);
     expect(partInputs.filter((path) => !reaches.has(path))).toEqual([]);
-    expect(packageTests).toEqual(["InfinitaryKitTests/PhoneWordsTests"]);
+    expect(packageTests).toEqual(["HeyGMKitTests/PhoneWordsTests"]);
     expect(packageTestsAlone(packageTests, partInputs, reaches)).toBe(true);
     expect(packageTestJob(packageTests)).toEqual({
       key: "job-1",
       label: "Swift package tests on the Mac",
       passes: [],
-      packageTests: ["InfinitaryKitTests/PhoneWordsTests"],
+      packageTests: ["HeyGMKitTests/PhoneWordsTests"],
     });
     expect(phoneFileOwners(PHONE_WORDS_FIXTURE)).toEqual([]);
   });
@@ -1397,9 +1394,9 @@ describe("the phone's generated words", () => {
     // 6719eaa70 also changed the words fixture and the test home (tests/helpers/phoneHome.ts), which every part runs.
     const { each, reaches } = words("6719eaa70");
     const { partInputs, packageTests } = packageTestInputs(phoneDecision(each.paths).reasons);
-    expect(packageTests).toEqual(["InfinitaryKitTests/PhoneWordsTests"]);
+    expect(packageTests).toEqual(["HeyGMKitTests/PhoneWordsTests"]);
     expect(packageTestsAlone(packageTests, partInputs, reaches)).toBe(false);
-    const cards = phoneFileOwners("ios/Infinitary/InfinitaryApp/PhoneCards.swift");
+    const cards = phoneFileOwners("ios/HeyGM/HeyGMApp/PhoneCards.swift");
     const reach = partReach(partInputs, "", [], () => undefined, PHONE_PARTS, reaches);
     expect(reach.filter((each) => each.why.includes(PHONE_WORDS_FIXTURE))).toEqual([]);
     expect(requestedParts(partInputs, reach).map(({ part }) => part)).toEqual(
@@ -1420,9 +1417,8 @@ describe("the phone's generated words", () => {
     // 6719eaa70 changed the secret ask card's words, which PhoneCards.swift calls through PhoneMessages; no Swift file
     // calls its new plural messages.
     const { reaches } = words("6719eaa70");
-    const owners = phoneFileOwners("ios/Infinitary/InfinitaryApp/PhoneCards.swift");
-    const strings =
-      "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/en.lproj/Localizable.strings";
+    const owners = phoneFileOwners("ios/HeyGM/HeyGMApp/PhoneCards.swift");
+    const strings = "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/en.lproj/Localizable.strings";
     expect(reaches.get(GENERATED_WORDS)).toEqual(owners);
     expect(reaches.get(strings)).toEqual(owners);
     expect(reaches.get(`${strings}dict`)).toEqual([]);
@@ -1431,7 +1427,7 @@ describe("the phone's generated words", () => {
   it("keeps every part for a host change outside the catalog's messages, or a change it cannot read", () => {
     // One hunk of 6b3f5ff11, which added the build identity's schema to the card host.
     const { each, reaches } = words("6b3f5ff11");
-    const host = "ios/Infinitary/InfinitaryApp/CardAssets/CardHost.generated.js";
+    const host = "ios/HeyGM/HeyGMApp/CardAssets/CardHost.generated.js";
     expect(reaches.has(host) && reaches.get(host)).toBeUndefined();
     const { texts } = recorded("words", "inf-6223");
     expect(
@@ -1447,8 +1443,8 @@ describe("a card or panel host's own code", () => {
   const { modules, cases } = JSON.parse(
     readFileSync("tests/fixtures/phone-changes/inf-16773-host-modules.json", "utf8"),
   ) as { modules: Record<string, string[]>; cases: Record<string, { paths: string[] }> };
-  const card = "ios/Infinitary/InfinitaryApp/CardAssets/CardHost.generated.js";
-  const panel = "ios/Infinitary/InfinitaryApp/CardAssets/PanelHost.generated.js";
+  const card = "ios/HeyGM/HeyGMApp/CardAssets/CardHost.generated.js";
+  const panel = "ios/HeyGM/HeyGMApp/CardAssets/PanelHost.generated.js";
 
   it("reaches no part when the change edits only carried modules that are not card code", () => {
     // 4fedcdf7cbd worded Activity's card lines in src/shared/timeline.ts, which both hosts carry through the shared
@@ -1506,14 +1502,14 @@ describe("a phone re-run after a pass", () => {
       partReach(reasons, "", [], () => undefined),
     ).map(({ part }) => part);
   };
-  const app = "ios/Infinitary/InfinitaryApp";
-  const kit = "ios/Infinitary/InfinitaryKit";
+  const app = "ios/HeyGM/HeyGMApp";
+  const kit = "ios/HeyGM/HeyGMKit";
 
   it("reads an edit on the same base as the files it changed", () => {
     const [first, second, third] = pullRequest1598;
     expect(since(first!, second!)).toEqual([
       `${app}/CardLogView.swift`,
-      "ios/Infinitary/InfinitaryUITests/PhoneJourney+CardsMedia.swift",
+      "ios/HeyGM/HeyGMUITests/PhoneJourney+CardsMedia.swift",
     ]);
     expect(since(second!, third!)).toEqual([`${app}/CardLogView.swift`]);
     expect(reached(since(second!, third!))).toEqual(phoneFileOwners(`${app}/CardLogView.swift`));
@@ -1527,7 +1523,7 @@ describe("a phone re-run after a pass", () => {
     expect(at(3)).toEqual([`${app}/CardAssets/CardHost.generated.js`]);
     expect(at(4)).toEqual([`${app}/CardAssets/CardHost.generated.js`]);
     expect(at(5)).toEqual([
-      "ios/Infinitary/CardRuntime/cardHost.ts",
+      "ios/HeyGM/CardRuntime/cardHost.ts",
       `${app}/CardAssets/CardHost.generated.js`,
     ]);
     expect(at(7)).toEqual([`${app}/CardAssets/CardHost.generated.js`]);
@@ -1547,9 +1543,9 @@ describe("a phone re-run after a pass", () => {
     const files = since(pullRequest1598[5]!, pullRequest1598[6]!);
     expect(files).toEqual([
       `${app}/CardLogView.swift`,
-      `${kit}/Sources/InfinitaryKit/PhoneMessages.generated.swift`,
-      `${kit}/Sources/InfinitaryKit/Resources/en.lproj/Localizable.strings`,
-      `${kit}/Tests/InfinitaryKitTests/Fixtures/PhoneWords.generated.json`,
+      `${kit}/Sources/HeyGMKit/PhoneMessages.generated.swift`,
+      `${kit}/Sources/HeyGMKit/Resources/en.lproj/Localizable.strings`,
+      `${kit}/Tests/HeyGMKitTests/Fixtures/PhoneWords.generated.json`,
     ]);
     expect(reached(files)).toEqual(EVERY_PART);
   });
@@ -1569,7 +1565,7 @@ describe("a phone re-run after a pass", () => {
       each.includes("Localizable.strings"),
     )!;
     expect(ownEdits(texts[last!.ios]!, texts[now!.ios]!.replace(dropped, ""))).toEqual([
-      `${kit}/Sources/InfinitaryKit/Resources/en.lproj/Localizable.strings`,
+      `${kit}/Sources/HeyGMKit/Resources/en.lproj/Localizable.strings`,
     ]);
   });
 });
@@ -1629,7 +1625,7 @@ describe("a last pass built on an earlier batch version", () => {
   const reader = (api: string) =>
     recordedBatchVersions(root, {
       PATH: process.env.PATH,
-      GITHUB_REPOSITORY: "infinitary-labs/infinitary-apps",
+      GITHUB_REPOSITORY: "tedsimonian/heygm",
       GITHUB_API_URL: api,
       BATCH_RUNS_TOKEN: "token-of-this-run",
     });

@@ -146,7 +146,7 @@ export const settingsActs = {
     current: "inf:accounts:list",
     value: z.strictObject({ accountId: idSchema, deviceId: idSchema.optional() }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Check one account for new models now, as its row's Check for new models does, when asked: reads that account's model list with no model turn and answers how it ended (checked, busy, signed-out, timed-out, missing, failed, or none when the account offers no check). For an account on a computer that runs work, also pass its deviceId; device-sign-in's state lists its accounts by id, and that computer reads the list there. A checked answer may also carry newModels: each model of the account's provider the Models board marks new, with the levels it takes (none means not in use until given a level), empty when none is new; client and clientVersion: the program whose version the list was asked as (codex: Codex leaves out models a newer client needs; claude-code: Claude Code lists only the models its installed version knows); when the model catalog Infinitary runs from was published (catalogAt), cannotRun: models a Codex account offers that this catalog cannot run yet, and failsWithChatGpt: models a Codex account offers that never run with a ChatGPT account, so no newer catalog brings them. When a model is missing, name the one of these that holds it back. If none does and the answer carries catalogAt without cannotRun, the check did not compare the list with the catalog, so say it cannot tell whether the account's list or the catalog (published catalogAt) leaves the model out; otherwise say the account's list does not offer it.",
+    line: "Check one account for new models now, as its row's Check for new models does, when asked: reads that account's model list with no model turn and answers how it ended (checked, busy, signed-out, timed-out, missing, failed, or none when the account offers no check). For an account on a computer that runs work, also pass its deviceId; device-sign-in's state lists its accounts by id, and that computer reads the list there. A checked answer may also carry newModels: each model of the account's provider the Models board marks new, with the levels it takes (none means not in use until given a level), empty when none is new; client and clientVersion: the program whose version the list was asked as (codex: Codex leaves out models a newer client needs; claude-code: Claude Code lists only the models its installed version knows); when the model catalog HeyGM runs from was published (catalogAt), cannotRun: models a Codex account offers that this catalog cannot run yet, and failsWithChatGpt: models a Codex account offers that never run with a ChatGPT account, so no newer catalog brings them. When a model is missing, name the one of these that holds it back. If none does and the answer carries catalogAt without cannotRun, the check did not compare the list with the catalog, so say it cannot tell whether the account's list or the catalog (published catalogAt) leaves the model out; otherwise say the account's list does not offer it.",
     toRequest: (v) => withOptional([v.accountId], v.deviceId),
     readValue: (current) => ({
       accounts: (current as AccountView[]).map((a) => ({
@@ -197,14 +197,14 @@ export const settingsActs = {
     current: "inf:integrations:list",
     value: z.strictObject({}),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Make the Infinitary command's short name, as Settings → Integrations' link button does, when asked: only while its link is offered.",
+    line: "Make the HeyGM command's short name, as Settings → Integrations' link button does, when asked: only while its link is offered.",
     toRequest: () => [],
     readValue: (current) => ({
       link:
         (current as IntegrationsView).integrations.find((entry) => entry.door)?.door?.link.state ??
         null,
     }),
-    done: (v) => `Infinitary command link ${v.link ?? "not offered"}`,
+    done: (v) => `HeyGM command link ${v.link ?? "not offered"}`,
   },
   "panel-retry": {
     area: "panels",
@@ -539,7 +539,7 @@ export const settingsActs = {
     current: "inf:devices:list",
     value: z.strictObject({ deviceId: idSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Restart Infinitary on a computer that runs work, as its Restart Infinitary does, when asked: its crew's work is saved first for at most a minute, then it restarts over this computer's SSH (restartBy ssh) or by an order over its connection (restartBy connection), and the answer comes once it is back or three minutes pass. restartNot says why one cannot be restarted now: busy (an update, a move, a removal or a restart settles it), other-firstmate, out-of-reach, or no-work (it runs no work). An Infinitary too old to restart this way is refused as update-instead: updating starts it again.",
+    line: "Restart HeyGM on a computer that runs work, as its Restart HeyGM does, when asked: its crew's work is saved first for at most a minute, then it restarts over this computer's SSH (restartBy ssh) or by an order over its connection (restartBy connection), and the answer comes once it is back or three minutes pass. restartNot says why one cannot be restarted now: busy (an update, a move, a removal or a restart settles it), other-firstmate, out-of-reach, or no-work (it runs no work). An HeyGM too old to restart this way is refused as update-instead: updating starts it again.",
     toRequest: (v) => [v.deviceId],
     readValue: (current) => ({
       devices: (current as DeviceView[]).map((device) => {

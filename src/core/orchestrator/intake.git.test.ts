@@ -144,7 +144,7 @@ describe("the task graph (task-system P2)", () => {
 
   it("crew_status names where each change goes in the person's word for the host, and nothing for work kept here (git integration PR 1.3)", async () => {
     const hosted = (name: string, origin?: string) => {
-      const dir = scratchDir(`infinitary-goes-in-${name}-`);
+      const dir = scratchDir(`heygm-goes-in-${name}-`);
       execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
       if (origin) execFileSync("git", ["-C", dir, "remote", "add", "origin", origin]);
       return dir;
@@ -756,7 +756,7 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
         text: "The host record refused further work; the committed meter change can continue in a fresh task.",
       });
       const original = h.tasks.get(h.first.id)!;
-      const artifact = join(scratchDir("infinitary-takeover-reading-"), "host-reading.txt");
+      const artifact = join(scratchDir("heygm-takeover-reading-"), "host-reading.txt");
       writeFileSync(
         artifact,
         "The host record refused further work; the committed meter change is retained.\n",

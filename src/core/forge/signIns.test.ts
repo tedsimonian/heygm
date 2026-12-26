@@ -50,7 +50,7 @@ function scripted(options: {
 }
 
 function harness(provider: ForgeSignInProvider, now: () => number = () => 1_000) {
-  const root = join(scratchDir("infinitary-forges-"), "forges");
+  const root = join(scratchDir("heygm-forges-"), "forges");
   const store = new ForgeSignInStore(root);
   const pushed: ForgesView[] = [];
   const changes: ForgeHealthChange[] = [];
@@ -623,7 +623,7 @@ describe("a short-lived sign-in renews itself (the owner's sign-in, dead eight h
   function setup() {
     let clock = at("2026-09-24T19:16:00.000Z");
     const github = shortLivedGitHub(() => clock);
-    const root = join(scratchDir("infinitary-forges-"), "forges");
+    const root = join(scratchDir("heygm-forges-"), "forges");
     const store = new ForgeSignInStore(root);
     const changes: ForgeHealthChange[] = [];
     const renewed: string[] = [];
@@ -891,7 +891,7 @@ describe("a key sign-in to a host on the person's own server", () => {
         },
       }),
     };
-    const root = join(scratchDir("infinitary-forges-"), "forges");
+    const root = join(scratchDir("heygm-forges-"), "forges");
     const store = new ForgeSignInStore(root);
     const pushed: ForgesView[] = [];
     const changes: ForgeHealthChange[] = [];
@@ -1115,7 +1115,7 @@ describe("a key sign-in to a host on the person's own server", () => {
     await expect(
       signIns.signInWithKey({ kind: "github", address: "github.corp.example", key: SECOND }),
     ).rejects.toThrow(
-      "Infinitary could not confirm which github.corp.example account your projects use now, so nothing changed. Try again in a moment.",
+      "HeyGM could not confirm which github.corp.example account your projects use now, so nothing changed. Try again in a moment.",
     );
     expect(stamped).toEqual([]);
     expect(signIns.view().signIns.map((signIn) => signIn.login)).toEqual(["mona"]);
@@ -1212,7 +1212,7 @@ describe("the account's private commit address", () => {
 
 /**
  * GitHub through GitHub CLI's own sign-in (INF-1775, the captain: "provide an
- * alternative way for them to connect infinitary with their github, which is
+ * alternative way for them to connect heygm with their github, which is
  * through gh cli which they have already setup on their machine"): the file
  * names the way and the program, never the token; `token` asks GitHub CLI
  * and keeps its answer a minute; health asks it afresh. Over a scripted
@@ -1266,7 +1266,7 @@ describe("a sign-in through GitHub CLI", () => {
         );
       },
     });
-    const root = join(scratchDir("infinitary-forges-"), "forges");
+    const root = join(scratchDir("heygm-forges-"), "forges");
     const store = new ForgeSignInStore(root);
     const pushed: ForgesView[] = [];
     const changes: ForgeHealthChange[] = [];
@@ -1342,7 +1342,7 @@ describe("a sign-in through GitHub CLI", () => {
   });
 
   // SCR-2867's approved plan, part account-address: a GitHub CLI sign-in
-  // keeps Infinitary, even when GitHub answers the account's address.
+  // keeps HeyGM, even when GitHub answers the account's address.
   it("keeps no private commit address, whatever GitHub answers or the file holds", async () => {
     const h = cliHarness({
       whoAmI: async () => ({
@@ -1540,7 +1540,7 @@ describe("a sign-in through GitHub CLI", () => {
   describe("over a real program", () => {
     /** A stand-in GitHub CLI: answers `auth token --hostname github.com`, and nothing else. */
     function program(): string {
-      const dir = scratchDir("infinitary-gh-");
+      const dir = scratchDir("heygm-gh-");
       const path = join(dir, "gh");
       writeFileSync(
         path,
@@ -1564,7 +1564,7 @@ describe("a sign-in through GitHub CLI", () => {
 
     // Several accounts on one host (docs/forge.md): GitHub CLI is asked for the account by its login.
     it("asks GitHub CLI for one of several accounts by its login, and names a version too old to", async () => {
-      const dir = scratchDir("infinitary-gh-users-");
+      const dir = scratchDir("heygm-gh-users-");
       const gh = join(dir, "gh");
       writeFileSync(
         gh,

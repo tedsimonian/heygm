@@ -12,7 +12,7 @@ import { motionEase, motionToken } from "../design/motion";
 /**
  * The notice over a window whose command stopped (design skill
  * `components/devices/CommandStopped.prompt.md`; docs/run.md, "When the
- * command stops"). The window was opened beside Infinitary started by a
+ * command stops"). The window was opened beside HeyGM started by a
  * command and holds no first mate of its own, so it says what happened
  * over the whole window: it waits where the command will be started
  * again, and otherwise offers Start it here beside Quit. Over the program
@@ -36,7 +36,7 @@ export function CommandStopped({
   const diagnostics = notice.ending === "not-answering";
   const [result, setResult] = useState<string>();
   const details = async (action: "copy" | "report") => {
-    const ok = await window.infinitary.app.startDetails(action).catch(() => false);
+    const ok = await window.heygm.app.startDetails(action).catch(() => false);
     setResult(!ok ? m.shellCallTryAgain() : action === "copy" ? m.cardNoteCopied() : undefined);
   };
   const root = useRef<HTMLDivElement>(null);
@@ -207,9 +207,9 @@ export function CommandStoppedNotice() {
       // A notice that changes what it offers is drawn anew, so its keys follow its buttons.
       key={`${notice.state}-${notice.ending}`}
       notice={notice}
-      onStartHere={() => void window.infinitary.app.startHere().catch(() => {})}
-      onRestart={() => void window.infinitary.app.restartCommand().catch(() => {})}
-      onQuit={() => void window.infinitary.app.quit().catch(() => {})}
+      onStartHere={() => void window.heygm.app.startHere().catch(() => {})}
+      onRestart={() => void window.heygm.app.restartCommand().catch(() => {})}
+      onQuit={() => void window.heygm.app.quit().catch(() => {})}
     />
   );
 }

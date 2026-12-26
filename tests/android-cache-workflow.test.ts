@@ -159,7 +159,7 @@ function tasksAfterBuild(run: RunJob, outcome: "success" | "failure"): string[] 
 }
 
 describe("the Android check's caches", () => {
-  const workflow = loadYamlFile(`.github/workflows/${FILE}`) as Workflow;
+  const workflow = loadYamlFile(`.github/upstream-workflows/${FILE}`) as Workflow;
 
   it("are written by the build job alone on a push to main, with no emulator journey", () => {
     const jobs = runJobs(FILE, {
@@ -228,7 +228,7 @@ describe("the Android check's caches", () => {
           {
             number: 1,
             parts: "words",
-            classes: "com.getinfinitary.app.journeys.WordsOnDeviceJourney",
+            classes: "com.heygm.app.journeys.WordsOnDeviceJourney",
           },
         ]),
       },
@@ -305,11 +305,11 @@ describe("the Android check's caches", () => {
   });
 
   it("leave no workflow job that sets Gradle up without that patience", () => {
-    const workflows = readdirSync(join(root, ".github/workflows")).filter((file) =>
+    const workflows = readdirSync(join(root, ".github/upstream-workflows")).filter((file) =>
       file.endsWith(".yml"),
     );
     const unpatient = workflows.flatMap((file) => {
-      const { jobs } = loadYamlFile(`.github/workflows/${file}`) as {
+      const { jobs } = loadYamlFile(`.github/upstream-workflows/${file}`) as {
         jobs: Record<string, { steps?: Step[] }>;
       };
       return Object.entries(jobs)
@@ -349,14 +349,14 @@ describe("the Android check's caches", () => {
   // Formal verification, a bounded check: every result each of this workflow's jobs can end with, and a newer push
   // cancelling the run before or during any of them, run through the workflow's own conditions as GitHub reads them.
   it("fill again only once a failed fill's entry is gone, never after a cancel, and keep no failed entry", () => {
-    const workflow = loadYamlFile(`.github/workflows/${FILE}`) as {
+    const workflow = loadYamlFile(`.github/upstream-workflows/${FILE}`) as {
       jobs: Record<string, { needs?: string | string[]; if?: string; uses?: string }>;
     };
     const jobs = Object.entries(workflow.jobs).map(([id, job]) => ({
       id,
       needs: [job.needs ?? []].flat(),
       condition: job.if ?? "true",
-      fills: job.uses === "./.github/workflows/android.yml",
+      fills: job.uses === "./.github/upstream-workflows/android.yml",
     }));
     // Each job needs only jobs above it, so the file's order is an order GitHub can run them in.
     for (const [index, job] of jobs.entries()) {
@@ -575,7 +575,7 @@ describe("the Android check's caches", () => {
         },
       };
       const context = {
-        repo: { owner: "infinitary-labs", repo: "infinitary-apps" },
+        repo: { owner: "tedsimonian", repo: "heygm-apps" },
         runId: 48239145582,
         ref: "refs/heads/main",
         sha: SHA,
@@ -626,7 +626,7 @@ describe("the Android check's caches", () => {
               {
                 number: 1,
                 parts: "words",
-                classes: "com.getinfinitary.app.journeys.WordsOnDeviceJourney",
+                classes: "com.heygm.app.journeys.WordsOnDeviceJourney",
               },
             ]),
           },
@@ -666,7 +666,7 @@ describe("the Android check's caches", () => {
           {
             number: 1,
             parts: "words",
-            classes: "com.getinfinitary.app.journeys.WordsOnDeviceJourney",
+            classes: "com.heygm.app.journeys.WordsOnDeviceJourney",
           },
         ]),
       },
@@ -728,7 +728,7 @@ describe("the Android check's caches", () => {
       "android/app/build.gradle.kts",
       "android/kit/build.gradle.kts",
       "android/gradle.properties",
-      ".github/workflows/android.yml",
+      ".github/upstream-workflows/android.yml",
       // The Tailscale library's cache is keyed by its sources and build script, so a change to them builds anew.
       "android/tailscale/go.mod",
       "android/tailscale/tailscale.go",

@@ -50,7 +50,7 @@ import { mergesInOwnBatch } from "./workShape";
  * `refs/heads`, so no branch listing or push shows it, and one per pull
  * request, which the next fetch of it moves.
  */
-const REQUEST_HEAD_REF = "refs/infinitary/request-head/";
+const REQUEST_HEAD_REF = "refs/heygm/request-head/";
 
 /**
  * The ref each kind of host keeps in the project's own repository at a
@@ -696,14 +696,14 @@ export class ChangeContext {
     // settings and give its cache a separate ref; origin/main belongs to the checkout.
     const pin =
       origin !== registry?.origin ? createHash("sha256").update(origin).digest("hex") : undefined;
-    const remote = pin ? `infinitary-range-${pin}` : "origin";
-    const config = pin ? [`--config-env=remote.${remote}.url=INFINITARY_RANGE_ORIGIN`] : [];
+    const remote = pin ? `heygm-range-${pin}` : "origin";
+    const config = pin ? [`--config-env=remote.${remote}.url=HEYGM_RANGE_ORIGIN`] : [];
     const assertOrigin = async () => {
       const configured = await git(
         dir,
         [...config, "config", "--get-all", `remote.${remote}.url`],
         {
-          ...(pin ? { env: { INFINITARY_RANGE_ORIGIN: origin } } : {}),
+          ...(pin ? { env: { HEYGM_RANGE_ORIGIN: origin } } : {}),
         },
       ).catch(() => undefined);
       if (configured !== origin || this.approvedOrigin(task.id) !== origin)
@@ -713,7 +713,7 @@ export class ChangeContext {
     };
     const readOrigin = (args: string[]) =>
       git(dir, [...config, ...args], {
-        env: { GIT_TERMINAL_PROMPT: "0", ...(pin ? { INFINITARY_RANGE_ORIGIN: origin } : {}) },
+        env: { GIT_TERMINAL_PROMPT: "0", ...(pin ? { HEYGM_RANGE_ORIGIN: origin } : {}) },
         timeoutMs: 30_000,
       }).catch(() => {
         // Transport diagnostics may contain the configured URL and its sign-in.
@@ -748,7 +748,7 @@ export class ChangeContext {
           ? `Could not read ${work}, the branch this change goes onto, from origin.`
           : "Could not read the approved project's default branch from origin.",
       );
-    const tracked = pin ? `refs/infinitary/range/${pin}/${name}` : `refs/remotes/origin/${name}`;
+    const tracked = pin ? `refs/heygm/range/${pin}/${name}` : `refs/remotes/origin/${name}`;
     const cached = await trackedTip(tracked);
     await assertOrigin();
     if (cached !== tip) {

@@ -374,7 +374,7 @@ export function ownAllowance(
   // A Claude account's usage credential is the login in its own config
   // folder. A remote or unattended Mac read must reach the installed client
   // before any request to read that folder’s Keychain item.
-  // Every other sensed account resolves through its Pi runtime. Infinitary
+  // Every other sensed account resolves through its Pi runtime. HeyGM
   // never mints Anthropic OAuth.
   const resolve = async (
     accountId: string,

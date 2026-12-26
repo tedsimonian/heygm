@@ -21,7 +21,7 @@ import { RUN_ROOT_ENV, readScratchFolders, SCRATCH_FOLDERS_FILE } from "./runScr
  */
 
 /** The one shared-temp entry every run root lives under. */
-const RUNS_DIR_NAME = "infinitary-runs";
+const RUNS_DIR_NAME = "heygm-runs";
 
 /** Where Playwright keeps the JavaScript it compiles from this checkout's TypeScript. */
 const PLAYWRIGHT_TRANSFORM_CACHE = join(
@@ -151,7 +151,7 @@ function remaining(root: string): string[] {
  * or an unreadable check keeps the root for the next sweep. An unreadable
  * check is printed here and fails no run: a busy computer can cause it, and
  * the sweep still ends and names a program left in the kept root. The shared
- * `infinitary-runs` directory goes once no other run is using it.
+ * `heygm-runs` directory goes once no other run is using it.
  *
  * `graceMs` is how long entries may still be disappearing: Playwright runs
  * the global teardown while its last workers are still exiting, and a

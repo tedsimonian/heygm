@@ -64,7 +64,7 @@ exit ${onlineExit}
 
 describe("dependency install at commission (interaction P0, WI-7)", () => {
   async function worktreeWithLockfile(pnpm: string) {
-    const userData = scratchDir("infinitary-ws-");
+    const userData = scratchDir("heygm-ws-");
     const workspace = new WorkspaceService(appPathsFor(userData), { pnpm });
     const ws = await workspace.createTaskWorktree("abcd1234");
     writeFileSync(join(ws.cwd, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
@@ -72,7 +72,7 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
   }
 
   it("installs from the shared store offline with a frozen lockfile, in the worktree", async () => {
-    const stub = stubPnpm(scratchDir("infinitary-pnpm-"), 0, 0);
+    const stub = stubPnpm(scratchDir("heygm-pnpm-"), 0, 0);
     const { workspace, ws } = await worktreeWithLockfile(stub.bin);
     const result = await workspace.installDependencies(ws.cwd);
     expect(result.outcome).toBe("offline");
@@ -82,13 +82,13 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
   function directoryWithLockfile(pnpm: string) {
     const { paths } = emptyService();
     const workspace = new WorkspaceService(paths, { pnpm });
-    const cwd = scratchDir("infinitary-install-policy-");
+    const cwd = scratchDir("heygm-install-policy-");
     writeFileSync(join(cwd, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
     return { workspace, cwd };
   }
 
   it("falls back to an online frozen install when the store misses a package", async () => {
-    const stub = stubPnpm(scratchDir("infinitary-pnpm-"), 1, 0);
+    const stub = stubPnpm(scratchDir("heygm-pnpm-"), 1, 0);
     const { workspace, cwd } = directoryWithLockfile(stub.bin);
     const result = await workspace.installDependencies(cwd);
     expect(result.outcome).toBe("online");
@@ -99,7 +99,7 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
   });
 
   it("reports a failed install with the reason instead of throwing", async () => {
-    const stub = stubPnpm(scratchDir("infinitary-pnpm-"), 1, 1);
+    const stub = stubPnpm(scratchDir("heygm-pnpm-"), 1, 1);
     const { workspace, cwd } = directoryWithLockfile(stub.bin);
     const result = await workspace.installDependencies(cwd);
     expect(result).toMatchObject({ outcome: "failed", error: "ERR_PNPM_FETCH_404 not found" });
@@ -107,7 +107,7 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
 
   it("finds the pnpm the person's shell puts on the path, though the app's own path is the system folders", async () => {
     const saved = { PATH: process.env.PATH, SHELL: process.env.SHELL };
-    const dir = scratchDir("infinitary-pnpm-path-");
+    const dir = scratchDir("heygm-pnpm-path-");
     const nvm = join(dir, "nvm", "bin");
     const stub = stubPnpm(dir, 0, 0);
     // The planted program is named pnpm and lives only on the shell's path.
@@ -121,9 +121,9 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
       }).shell;
       resetLoginPathForTests();
       await captureLoginPath();
-      const userData = scratchDir("infinitary-ws-");
+      const userData = scratchDir("heygm-ws-");
       const workspace = new WorkspaceService(appPathsFor(userData));
-      const cwd = scratchDir("infinitary-install-path-");
+      const cwd = scratchDir("heygm-install-path-");
       writeFileSync(join(cwd, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
       expect(await workspace.installDependencies(cwd)).toMatchObject({ outcome: "offline" });
       expect(stub.calls()).toEqual([[realpathSync(cwd), "install --frozen-lockfile --offline"]]);
@@ -137,7 +137,7 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
   // The bug fixed: a Node with corepack and no pnpm on the path failed every
   // install with `taskpolicy: posix_spawn: No such file or directory`.
   it("installs through corepack when the search path holds corepack and no pnpm, leaving package.json alone", async () => {
-    const dir = scratchDir("infinitary-corepack-");
+    const dir = scratchDir("heygm-corepack-");
     const stub = stubPnpm(dir, 0, 0);
     const node = join(dir, "node", "bin");
     mkdirSync(node, { recursive: true });
@@ -147,10 +147,10 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
       `#!/bin/sh\necho "$COREPACK_ENABLE_AUTO_PIN" > '${join(dir, "auto-pin")}'\nexec '${stub.bin}' "$@"\n`,
     );
     chmodSync(join(node, "corepack"), 0o755);
-    const workspace = new WorkspaceService(appPathsFor(scratchDir("infinitary-ws-")), {
+    const workspace = new WorkspaceService(appPathsFor(scratchDir("heygm-ws-")), {
       searchPath: node,
     });
-    const cwd = scratchDir("infinitary-install-corepack-");
+    const cwd = scratchDir("heygm-install-corepack-");
     writeFileSync(join(cwd, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
     // The app's own environment says nothing about pinning, as a Dock launch's does not.
     const saved = process.env.COREPACK_ENABLE_AUTO_PIN;
@@ -165,10 +165,10 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
   });
 
   it("says pnpm is not found when the search path holds neither pnpm nor corepack", async () => {
-    const workspace = new WorkspaceService(appPathsFor(scratchDir("infinitary-ws-")), {
-      searchPath: scratchDir("infinitary-empty-bin-"),
+    const workspace = new WorkspaceService(appPathsFor(scratchDir("heygm-ws-")), {
+      searchPath: scratchDir("heygm-empty-bin-"),
     });
-    const cwd = scratchDir("infinitary-install-none-");
+    const cwd = scratchDir("heygm-install-none-");
     writeFileSync(join(cwd, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
     expect(await workspace.installDependencies(cwd)).toMatchObject({
       outcome: "failed",
@@ -177,10 +177,10 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
   });
 
   it("skips a directory with no pnpm lockfile without running anything", async () => {
-    const stub = stubPnpm(scratchDir("infinitary-pnpm-"), 0, 0);
-    const userData = scratchDir("infinitary-ws-");
+    const stub = stubPnpm(scratchDir("heygm-pnpm-"), 0, 0);
+    const userData = scratchDir("heygm-ws-");
     const workspace = new WorkspaceService(appPathsFor(userData), { pnpm: stub.bin });
-    const cwd = scratchDir("infinitary-no-lockfile-");
+    const cwd = scratchDir("heygm-no-lockfile-");
     expect(await workspace.installDependencies(cwd)).toEqual({ outcome: "skipped" });
     expect(stub.calls()).toEqual([]);
   });
@@ -224,7 +224,7 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
 
     await workspace.removeTaskWorktree({ ...made, branch: "inf/tidy-docs-renamed" });
     expect(await workspace.listTaskBranches(repo)).toEqual([]);
-    expect(await git(repo, ["config", "--get-regexp", "infinitarytask"]).catch(() => "")).toBe("");
+    expect(await git(repo, ["config", "--get-regexp", "heygmtask"]).catch(() => "")).toBe("");
   });
 });
 
@@ -440,7 +440,7 @@ describe("WorkspaceService", () => {
     const repo = paths.defaultWorkspaceDir;
     mkdirSync(repo, { recursive: true });
     await git(repo, ["init", "--initial-branch=main"]);
-    writeFileSync(join(repo, "README.md"), "# Infinitary workspace\n");
+    writeFileSync(join(repo, "README.md"), "# HeyGM workspace\n");
     const ws = await workspace.createTaskWorktree("cccc3333");
     expect(await git(ws.cwd, ["rev-parse", "--abbrev-ref", "HEAD"])).toBe("fm/task-cccc3333");
     expect(await git(repo, ["log", "--oneline"])).toContain("initialize default workspace");
@@ -822,7 +822,7 @@ describe("worktree deletion off the settle path (character-jank scout)", () => {
   }
 
   it("returns before the tree is deleted, with the worktree and branch already gone", async () => {
-    const userData = scratchDir("infinitary-ws-");
+    const userData = scratchDir("heygm-ws-");
     const paths = appPathsFor(userData);
     const held = heldDeletion();
     const workspace = new WorkspaceService(paths, { deleteTree: held.deleteTree, pool: false });
@@ -847,7 +847,7 @@ describe("worktree deletion off the settle path (character-jank scout)", () => {
   });
 
   it("deletes the tree for real in the background and leaves the trash empty", async () => {
-    const paths = appPathsFor(scratchDir("infinitary-ws-"));
+    const paths = appPathsFor(scratchDir("heygm-ws-"));
     const workspace = new WorkspaceService(paths, { pool: false });
     const ws = await workspace.createTaskWorktree("eeee5555");
     writeFileSync(join(ws.cwd, "big.txt"), "x".repeat(100_000));
@@ -859,7 +859,7 @@ describe("worktree deletion off the settle path (character-jank scout)", () => {
   });
 
   it("finishes at boot what a quit left half-deleted", async () => {
-    const userData = scratchDir("infinitary-ws-");
+    const userData = scratchDir("heygm-ws-");
     const paths = appPathsFor(userData);
     mkdirSync(join(paths.worktreeTrashDir, "ffff6666-left", "node_modules"), { recursive: true });
     writeFileSync(join(paths.worktreeTrashDir, "ffff6666-left", "node_modules", "a.js"), "1");
@@ -868,11 +868,11 @@ describe("worktree deletion off the settle path (character-jank scout)", () => {
     await workspace.deletionsSettled();
     expect(readdirSync(paths.worktreeTrashDir)).toEqual([]);
     // No trash dir at all is nothing to do.
-    new WorkspaceService(appPathsFor(scratchDir("infinitary-ws-"))).sweepTrash();
+    new WorkspaceService(appPathsFor(scratchDir("heygm-ws-"))).sweepTrash();
   });
 
   it("never moves aside a tree outside the app's worktrees area", async () => {
-    const userData = scratchDir("infinitary-ws-");
+    const userData = scratchDir("heygm-ws-");
     const paths = appPathsFor(userData);
     const held = heldDeletion();
     const workspace = new WorkspaceService(paths, { deleteTree: held.deleteTree, pool: false });
@@ -892,7 +892,7 @@ describe("worktree deletion off the settle path (character-jank scout)", () => {
   });
 
   it("removes a tree it cannot move aside in place, as before", async () => {
-    const userData = scratchDir("infinitary-ws-");
+    const userData = scratchDir("heygm-ws-");
     const paths = appPathsFor(userData);
     const held = heldDeletion();
     const workspace = new WorkspaceService(paths, { deleteTree: held.deleteTree, pool: false });
@@ -909,7 +909,7 @@ describe("taskWorkStatus (P1: what a discard would destroy)", () => {
   async function serviceWithRemote() {
     const result = await service();
     await result.workspace.ensureDefaultRepo();
-    const remote = scratchDir("infinitary-remote-");
+    const remote = scratchDir("heygm-remote-");
     await git(remote, ["init", "--bare", "--initial-branch=main"]);
     await git(result.paths.defaultWorkspaceDir, ["remote", "add", "origin", remote]);
     await git(result.paths.defaultWorkspaceDir, ["push", "--set-upstream", "origin", "main"]);
@@ -1036,7 +1036,7 @@ describe("retireTaskWorktree (always clean, work saved first)", () => {
 
     expect(await workspace.retireTaskWorktree(task)).toEqual({ outcome: "removed", kept: null });
     expect(existsSync(task.cwd)).toBe(false);
-    expect(await git(paths.defaultWorkspaceDir, ["for-each-ref", "refs/infinitary"])).toBe("");
+    expect(await git(paths.defaultWorkspaceDir, ["for-each-ref", "refs/heygm"])).toBe("");
     expect(await workspace.branchHead(paths.defaultWorkspaceDir, task.branch)).toBeNull();
   });
 

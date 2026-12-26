@@ -52,13 +52,13 @@ async function addByKeys(tab: Locator, name: string, runs: string): Promise<Loca
 }
 
 test("an MCP allowlist blocks a saved server it leaves out, refuses one as it is added, marks a denied tool, and shows in Settings", async () => {
-  const policyDir = scratchDir("infinitary-mcp-server-policy-");
+  const policyDir = scratchDir("heygm-mcp-server-policy-");
   const policyFile = join(policyDir, "managed-policy.json");
   const notes = await serveNotesHttp("modern");
   const local = `http://127.0.0.1:${new URL(notes.url).port}/*`;
   const elsewhere = "https://mcp.example.com/*";
   try {
-    launched = await launchApp({ env: { INFINITARY_MANAGED_POLICY_DIR: policyDir } });
+    launched = await launchApp({ env: { HEYGM_MANAGED_POLICY_DIR: policyDir } });
     const { app, page } = launched;
     await runFromSearch(app, page, "settings.integrations");
     const tab = settingsSection(page, "integrations");
@@ -75,9 +75,7 @@ test("an MCP allowlist blocks a saved server it leaves out, refuses one as it is
       await expect(tab.locator('[data-integration-held="mcp-team-notes"]')).toHaveText(
         m.integrationsMcpBlockedDetail(),
       );
-      const check = await page.evaluate(() =>
-        window.infinitary.integrations.check("mcp-team-notes"),
-      );
+      const check = await page.evaluate(() => window.heygm.integrations.check("mcp-team-notes"));
       const view = check.integrations.find((entry) => entry.id === "mcp-team-notes");
       expect(view?.blocked).toBe(true);
       expect(view?.held).toBeUndefined();
@@ -161,18 +159,18 @@ test("an MCP allowlist blocks a saved server it leaves out, refuses one as it is
  * (`tests/helpers/googleStandIn.ts`) is reached in Google's place.
  */
 test("an MCP allowlist that leaves out every Google service blocks the Google row, keeping its sign-in", async () => {
-  const policyDir = scratchDir("infinitary-mcp-google-policy-");
+  const policyDir = scratchDir("heygm-mcp-google-policy-");
   const policyFile = join(policyDir, "managed-policy.json");
   google = await startGoogleStandIn();
   const stand = google;
   // The sign-in's lasting key is kept in Secrets, here on disposable custody.
   launched = await launchSecrets({
-    userDataDir: scratchDir("infinitary-mcp-google-"),
+    userDataDir: scratchDir("heygm-mcp-google-"),
     env: {
-      INFINITARY_MANAGED_POLICY_DIR: policyDir,
-      INFINITARY_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
-      INFINITARY_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
-      INFINITARY_GOOGLE_URL: stand.base,
+      HEYGM_MANAGED_POLICY_DIR: policyDir,
+      HEYGM_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
+      HEYGM_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
+      HEYGM_GOOGLE_URL: stand.base,
     },
   });
   const { app, page } = launched;
@@ -215,7 +213,7 @@ test("an MCP allowlist that leaves out every Google service blocks the Google ro
       m.integrationsGoogleBlockedDetail(),
     );
     await expect(row).toContainText(`as ${STAND_IN_ACCOUNT}`);
-    const view = await page.evaluate(() => window.infinitary.integrations.list());
+    const view = await page.evaluate(() => window.heygm.integrations.list());
     expect(view.integrations.find((entry) => entry.kind === "google")?.blocked).toBe(true);
   });
 

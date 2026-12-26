@@ -7,8 +7,8 @@ import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 // Intent: after a protected write whose outcome is unknown stopped Secrets
-// until Infinitary restarts, Settings -> Secrets stopped offering Unlock or
-// check again as if it could help, and names only restarting Infinitary. A
+// until HeyGM restarts, Settings -> Secrets stopped offering Unlock or
+// check again as if it could help, and names only restarting HeyGM. A
 // store that is merely locked keeps its Unlock or check again.
 test("Secrets stopped by an unconfirmed save names only the restart", async () => {
   await openSize();

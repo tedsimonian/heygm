@@ -80,10 +80,10 @@ type SuiteRunJson = {
 const CANCELLED_EVENTS = new Set(["push", "pull_request", "pull_request_target"]);
 
 // i18n-exempt: generic GitHub Actions same-attempt allocation-recovery protocol
-const ALLOCATION_RECOVERY_MARKER = "[infinitary-recovery]";
+const ALLOCATION_RECOVERY_MARKER = "[heygm-recovery]";
 // i18n-exempt: generic GitHub Actions same-attempt allocation-recovery annotation format
 const ALLOCATION_RECOVERY_NOTICE =
-  /^infinitary-recovered:\s*([0-9]+->[0-9]+(?:\s*,\s*[0-9]+->[0-9]+)*)$/;
+  /^heygm-recovered:\s*([0-9]+->[0-9]+(?:\s*,\s*[0-9]+->[0-9]+)*)$/;
 // i18n-exempt: matches GitHub's own annotation for an unplaced hosted runner, never drawn
 const HOSTED_RUNNER_NOT_ACQUIRED = "The job was not acquired by Runner of type hosted";
 
@@ -480,8 +480,8 @@ export class GitHubChecks {
    * Same-attempt hosted-runner allocation recovery (docs/forge.md, "A held batch").
    * Any project's same-repository batch pull request workflow can retry an unplaced
    * hosted job in the same attempt and declare each replacement from a passing job
-   * whose name contains `[infinitary-recovery]` via an annotation
-   * `infinitary-recovered: <originalId>-><replacementId>[,...]`.
+   * whose name contains `[heygm-recovery]` via an annotation
+   * `heygm-recovered: <originalId>-><replacementId>[,...]`.
    */
   private async readAllocationRecovery(jobs: CheckRunJson[], workflows: SuiteRunJson[]) {
     const states = new Map<number, ForgeCheckState>();

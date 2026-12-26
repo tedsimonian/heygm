@@ -6,7 +6,7 @@ const { AuthStorage } = await import(
 import { createModels } from "@earendil-works/pi-ai";
 
 const [authPath, endpoint, providerId] = process.argv.slice(2);
-if (process.env.INFINITARY_AUTH_PROOF !== "scratch-only") throw new Error("Scratch proof only");
+if (process.env.HEYGM_AUTH_PROOF !== "scratch-only") throw new Error("Scratch proof only");
 const credentials = AuthStorage.create(authPath);
 await credentials.read(providerId);
 await fetch(`${endpoint}/ready`, { method: "POST" });

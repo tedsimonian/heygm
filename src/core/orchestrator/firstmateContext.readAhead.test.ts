@@ -539,7 +539,7 @@ describe("the crew rows, read before the turn that serves them (INF-17270)", () 
   it("writes no file for a long report, which the context never shows", () => {
     const f = realShaped();
     f.tasks.turns.recordReport("active-1", { text: "r".repeat(MESSAGE_EXCERPT_LIMIT + 1) });
-    const files = scratchDir("infinitary-context-overflow-");
+    const files = scratchDir("heygm-context-overflow-");
     initOverflowDir(files);
     expect(f.agent.buildContextBlock()).toContain("Running work 1");
     expect(readdirSync(files)).toEqual([]);

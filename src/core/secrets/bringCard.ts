@@ -26,7 +26,7 @@ export function commandLine(program: string, args: readonly string[]): string {
  * The bring card's body (docs/secrets.md, "Bringing secrets from another
  * tool"): the tool in the asker's word, the exact program by its real path
  * with its arguments and folder, or the exact file, or the website, page and
- * words beside a key as Infinitary read them, the asker's reason in
+ * words beside a key as HeyGM read them, the asker's reason in
  * quotes, and what the press does and never does. The rows the captain
  * ticks are not here: the window draws them outside the card's page, from
  * its Bring into Secrets button (`secretBringRows`), and before a read the

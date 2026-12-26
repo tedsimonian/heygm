@@ -53,7 +53,7 @@ const STARTS: { name: string; record: BatchRecord; mine: Joined }[] = [
       ...EMPTY,
       formed: APPROVED + 2 * HOUR,
       open: {
-        branch: "infinitary-batch/c711455c",
+        branch: "heygm-batch/c711455c",
         head: "e1792f0241".padEnd(40, "0"),
         base: "8fdc641c39".padEnd(40, "0"),
         number: 2212,
@@ -80,7 +80,7 @@ const STARTS: { name: string; record: BatchRecord; mine: Joined }[] = [
           taskId: MINE.taskId,
           head: STACKED,
           on: "c0d23e8e99".padEnd(40, "0"),
-          branch: "infinitary-batch/b0a1c2d3",
+          branch: "heygm-batch/b0a1c2d3",
           members: [{ taskId: OTHER.taskId, head: OTHER.head }],
           at: APPROVED + 2 * HOUR,
           merged: true as const,

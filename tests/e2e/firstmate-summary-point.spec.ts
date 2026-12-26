@@ -97,7 +97,7 @@ async function seat(backend: "claude" | "pi"): Promise<Seat> {
         });
   let app = await open();
   await app.page.evaluate(
-    (model) => window.infinitary.settings.setFirstmateModel(model),
+    (model) => window.heygm.settings.setFirstmateModel(model),
     backend === "claude"
       ? { provider: "anthropic-claude", id: starterFor("anthropic-claude", "high") }
       : { provider: MOCK_PROVIDER_ID, id: MOCK_MODEL_ID },
@@ -143,7 +143,7 @@ async function seat(backend: "claude" | "pi"): Promise<Seat> {
 }
 
 function setPoint(page: Page, point: SummaryPoint) {
-  return page.evaluate((value) => window.infinitary.settings.setSummaryPoint(value), point);
+  return page.evaluate((value) => window.heygm.settings.setSummaryPoint(value), point);
 }
 
 // Pi takes up to 27 whole turns. Claude's client takes about 20 s at each

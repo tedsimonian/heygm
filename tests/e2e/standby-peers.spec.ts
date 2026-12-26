@@ -45,7 +45,7 @@ import { pressKey } from "./windowKeys";
  * loopback listener each opens for the other copy on a claimed port.
  */
 
-const MACBOOK = { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" };
+const MACBOOK = { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" };
 
 const apps: LaunchedApp[] = [];
 const runs: HelperRun[] = [];
@@ -66,8 +66,8 @@ type Computer = {
 
 /** A computer that runs work for the home, joined as another Mac and running. */
 async function computer(home: LaunchedApp, name: string): Promise<Computer> {
-  const dataDir = join(scratchDir("infinitary-standby-peer-"), "work");
-  const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const dataDir = join(scratchDir("heygm-standby-peer-"), "work");
+  const invite = await home.page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -102,8 +102,8 @@ async function computer(home: LaunchedApp, name: string): Promise<Computer> {
 test("computers that keep a copy reach each other, refuse a stranger, and still ask each other with the home gone", async () => {
   test.setTimeout(240_000);
   const pro = await launchApp({
-    userDataDir: scratchDir("infinitary-standby-peers-pro-"),
-    env: { ...MACBOOK, INFINITARY_CONNECTION_LOOPBACK_PORT: String(await claimedPort()) },
+    userDataDir: scratchDir("heygm-standby-peers-pro-"),
+    env: { ...MACBOOK, HEYGM_CONNECTION_LOOPBACK_PORT: String(await claimedPort()) },
   });
   apps.push(pro);
   const mini = await computer(pro, "Mac mini");

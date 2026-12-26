@@ -60,14 +60,12 @@ function writeQuotaFixture(
 }
 
 async function cardTitles(page: { evaluate: (fn: () => Promise<string[]>) => Promise<string[]> }) {
-  return page.evaluate(async () =>
-    (await window.infinitary.cards.list()).map((card) => card.title),
-  );
+  return page.evaluate(async () => (await window.heygm.cards.list()).map((card) => card.title));
 }
 
 test("a locked store says so, offers Retry, and never asks for Always Allow", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
-  const fixtureDir = scratchDir("infinitary-quota-fixture-");
+  const userDataDir = scratchDir("heygm-e2e-");
+  const fixtureDir = scratchDir("heygm-quota-fixture-");
   seedClaudeAccount(userDataDir);
   writeQuotaFixture(fixtureDir, {
     status: "unavailable",
@@ -77,8 +75,8 @@ test("a locked store says so, offers Retry, and never asks for Always Allow", as
   const app = await launchSignedInClaude(CLAUDE_PERSONAL, {
     userDataDir,
     env: {
-      INFINITARY_QUOTA_FIXTURE_DIR: fixtureDir,
-      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(join(userDataDir, "bin")),
+      HEYGM_QUOTA_FIXTURE_DIR: fixtureDir,
+      HEYGM_CLAUDE_CLI: writeMockClaudeClient(join(userDataDir, "bin")),
     },
   });
   try {

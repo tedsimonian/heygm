@@ -13,10 +13,10 @@ export const plainWords = (words: string) => `${words}\n\n${COMMIT}`;
  */
 const CLAUDE_AI_SYNC_OFF = { syncClaudeAiSkills: false, syncClaudeAiPlugins: false };
 
-/** An Infinitary seat is the production session with claude.ai syncing off, and nothing else changed. */
-export const infinitaryClaudeQuery: ClaudeQueryFactory = ({ prompt, options }) => {
+/** An HeyGM seat is the production session with claude.ai syncing off, and nothing else changed. */
+export const heygmClaudeQuery: ClaudeQueryFactory = ({ prompt, options }) => {
   if (typeof options.settings === "string")
-    throw new Error("An Infinitary seat's settings must be inline to turn claude.ai syncing off");
+    throw new Error("An HeyGM seat's settings must be inline to turn claude.ai syncing off");
   return query({ prompt, options: { ...options, settings: { ...options.settings, ...CLAUDE_AI_SYNC_OFF } } });
 };
 

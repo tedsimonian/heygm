@@ -170,7 +170,7 @@ export type DecisionFields = {
 };
 
 /** The first line of every decision a device signs; a new layout is a new number. */
-export const DECISION_FORMAT = "infinitary-secrets-decision/1";
+export const DECISION_FORMAT = "heygm-secrets-decision/1";
 /**
  * The bindings a decision names, in the order they are signed. The phone builds
  * the same bytes from this list (scripts/generate-phone-contract.ts), so the
@@ -209,7 +209,7 @@ export function decisionMessage(fields: DecisionFields): string {
  * The first line of one decision over a shared card's ticked rows
  * (docs/secrets.md, "Remote decisions"; INF-10968's plan, part 2).
  */
-export const ROWS_DECISION_FORMAT = "infinitary-secrets-decision/2";
+export const ROWS_DECISION_FORMAT = "heygm-secrets-decision/2";
 /** What a rows decision names once, in the order signed, before its uses. */
 export const ROWS_DECISION_HEAD = [
   "home",
@@ -313,7 +313,7 @@ export function approvalKey(publicKey: string): KeyObject | undefined {
  * (`KeyCredential.RequestSignAsync`), for an RSA-2048 key.
  * `RemoteApprovals.consume` calls it with the challenge it kept; it is
  * exported so the phone's signer is checked against this same code
- * (InfinitaryKit's Fixtures/secrets.json).
+ * (HeyGMKit's Fixtures/secrets.json).
  */
 export function verifyDecision(
   publicKey: string,
@@ -354,7 +354,7 @@ function verifyMessage(publicKey: string, message: string, signature: string): b
  * eight digits from SHA-256 of the offered key's SPKI, computed by each side
  * from the key it holds. A different device offering its own key shows a
  * different code. The phone computes it the same way (checked by
- * InfinitaryKit's Fixtures/secrets.json).
+ * HeyGMKit's Fixtures/secrets.json).
  */
 export function approvalCode(publicKey: string): string {
   const digest = createHash("sha256").update(Buffer.from(publicKey, "base64")).digest();

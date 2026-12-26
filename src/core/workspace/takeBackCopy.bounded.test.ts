@@ -74,7 +74,7 @@ function named(c: Case): string {
 
 /** A project with an ignore file like a real one's and one commit on main. */
 async function project(): Promise<string> {
-  const dir = scratchDir("infinitary-take-back-repo-");
+  const dir = scratchDir("heygm-take-back-repo-");
   await git(dir, ["init", "--quiet", "--initial-branch=main"]);
   await git(dir, ["config", "user.name", "Take Back Test"]);
   await git(dir, ["config", "user.email", "take-back@test"]);
@@ -139,10 +139,10 @@ describe("a start takes back a copy at its task's path only when switching it lo
     const template = await project();
     await Promise.all(
       Array.from({ length: LANES }, async (_, lane) => {
-        const repo = scratchDir("infinitary-take-back-lane-");
+        const repo = scratchDir("heygm-take-back-lane-");
         cpSync(template, repo, { recursive: true });
         const main = await git(repo, ["rev-parse", "main"]);
-        const paths = appPathsFor(scratchDir("infinitary-take-back-home-"));
+        const paths = appPathsFor(scratchDir("heygm-take-back-home-"));
         const workspace = new WorkspaceService(paths, { pool: false });
         const lanes = all.filter((_, at) => at % LANES === lane);
         for (const [n, c] of lanes.entries()) {

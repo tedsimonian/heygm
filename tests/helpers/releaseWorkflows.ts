@@ -103,7 +103,7 @@ export function sourceJourneyJobs(
   vars: Record<string, string>,
 ): { matrix: Record<string, unknown>; runner: unknown }[] {
   const job = (
-    loadYamlFile(".github/workflows/source-journeys.yml") as {
+    loadYamlFile(".github/upstream-workflows/source-journeys.yml") as {
       jobs: Record<string, { "runs-on": string; strategy: { matrix: { include: string } } }>;
     }
   ).jobs["source-desktop"];
@@ -186,7 +186,7 @@ export function recordedWorkflowCall(
   command: string,
   environment: Record<string, string>,
 ): string[] {
-  const folder = scratchDir("infinitary-workflow-call-");
+  const folder = scratchDir("heygm-workflow-call-");
   const home = join(folder, "home");
   const bin = join(folder, "bin");
   const log = join(folder, "command");
@@ -275,7 +275,7 @@ export function loadCi(): {
   jobs: Record<string, CiJob>;
   calls: Record<string, CiCall>;
 } {
-  const ci = loadYamlFile(".github/workflows/ci.yml") as {
+  const ci = loadYamlFile(".github/upstream-workflows/ci.yml") as {
     on: Record<string, unknown>;
     jobs: Record<string, CiJob | CiCall>;
   };
@@ -334,7 +334,7 @@ export function ciJobs(
   branchCheck = false,
 ): { id: string; name: string; runs: string[] }[] {
   const ci = loadCi();
-  const repository = "infinitary-labs/infinitary-apps";
+  const repository = "tedsimonian/heygm";
   const github = {
     event_name: eventName,
     repository,
@@ -492,7 +492,7 @@ export function verifyLinuxTests(given: Record<string, unknown>): {
   steps: { uses?: string; run?: string }[];
   runs: string[];
 }[] {
-  const verify = loadYamlFile(".github/workflows/verify.yml") as {
+  const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as {
     on: { workflow_call: { inputs: Record<string, { default?: unknown }> } };
     jobs: Record<string, CiJob>;
   };
@@ -705,11 +705,11 @@ export function journeysRun(
     part?: string;
   },
 ): string {
-  const verify = loadYamlFile(".github/workflows/verify.yml") as {
+  const verify = loadYamlFile(".github/upstream-workflows/verify.yml") as {
     jobs: Record<string, { steps?: { id?: string; run?: string }[] }>;
   };
   const run = verify.jobs.lane?.steps?.find((step) => step.id === "e2e")?.run ?? "";
-  const dir = scratchDir("infinitary-job-cores-");
+  const dir = scratchDir("heygm-job-cores-");
   const bin = join(dir, "bin");
   mkdirSync(bin);
   const log = join(dir, "pnpm.log");
@@ -723,7 +723,7 @@ export function journeysRun(
       ...env,
       PATH: `${bin}:${env.PATH}`,
       COMMAND_LOG: log,
-      INFINITARY_E2E_TAG: "",
+      HEYGM_E2E_TAG: "",
       // The runner's own temporary folder, where the step keeps its log.
       RUNNER_TEMP: dir,
       LANE: lane,

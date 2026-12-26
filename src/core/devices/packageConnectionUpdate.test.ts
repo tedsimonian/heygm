@@ -28,7 +28,7 @@ import * as dial from "./dial";
 import { RemoteLoginRefusedError } from "./remoteLogin";
 
 /**
- * A joined Linux computer that runs Infinitary from its Ubuntu package, with
+ * A joined Linux computer that runs HeyGM from its Ubuntu package, with
  * no SSH server there, updated from this Mac over its own connection
  * (docs/devices.md, "Updating a package over the connection"). INF-7875's
  * report: such a computer under WSL stayed on its old version after Update,
@@ -46,9 +46,9 @@ afterEach(async () => {
 
 const OLD = "0.1.20";
 const LINE =
-  "curl -fsSL https://example.invalid/infinitary.deb -o /tmp/i.deb && sudo apt install /tmp/i.deb";
+  "curl -fsSL https://example.invalid/heygm.deb -o /tmp/i.deb && sudo apt install /tmp/i.deb";
 const RPM_LINE =
-  "curl -fsSL https://example.invalid/infinitary.rpm -o /tmp/i.rpm && sudo dnf install /tmp/i.rpm";
+  "curl -fsSL https://example.invalid/heygm.rpm -o /tmp/i.rpm && sudo dnf install /tmp/i.rpm";
 
 /** Every file under these folders that holds these bytes. */
 function filesHolding(text: string, ...folders: string[]): string[] {
@@ -90,7 +90,7 @@ async function ubuntuComputer(
 ) {
   vi.spyOn(platform, "hostPlatform").mockReturnValue("linux");
   vi.spyOn(platform, "thisDeviceSystem").mockReturnValue({ system: "linux", chip: "x64" });
-  const bytes = debFile(scratchDir("infinitary-package-order-deb-"), options.extra);
+  const bytes = debFile(scratchDir("heygm-package-order-deb-"), options.extra);
   let started: { stop: () => Promise<void>; runOn: (app: string) => unknown } | undefined;
   // Without an SSH server, no Remote Login reaches it. With one, Remote
   // Login installs this Mac's package there (remoteLoginUbuntu.test.ts) and
@@ -331,7 +331,7 @@ describe("a joined Ubuntu package computer with no SSH server", () => {
     expect(there.asked()).toBe("");
   });
 
-  it("names the line for an rpm package on a computer that runs Infinitary from one, and sends it no order", async () => {
+  it("names the line for an rpm package on a computer that runs HeyGM from one, and sends it no order", async () => {
     const { at, there } = await ubuntuComputer("password", { packageKind: "rpm" });
     expect(at.view()?.packageOrder).toBeUndefined();
     await expect.poll(() => at.view()?.packageLine).toBe(RPM_LINE);
@@ -441,7 +441,7 @@ describe("a joined Ubuntu package computer with no SSH server", () => {
 
 describe("the computer's own side of the package install order", () => {
   it("reads which package it runs from the file its package keeps in its resources", () => {
-    const resources = scratchDir("infinitary-package-kind-");
+    const resources = scratchDir("heygm-package-kind-");
     expect(packageKindHere(resources)).toBeNull();
     writeFileSync(join(resources, PACKAGE_TYPE_FILE), "deb\n");
     expect(packageKindHere(resources)).toBe("deb");
@@ -451,7 +451,7 @@ describe("the computer's own side of the package install order", () => {
     const there = standInSudo("held");
     const password = Buffer.from(PASSWORD, "utf8");
     const installing = installPackageHere({
-      dataDir: scratchDir("infinitary-package-zeroed-"),
+      dataDir: scratchDir("heygm-package-zeroed-"),
       grant: {} as DeviceGrant,
       order: { size: 10, sha256: "0".repeat(64) },
       password,

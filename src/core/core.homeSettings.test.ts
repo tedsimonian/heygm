@@ -35,15 +35,15 @@ describe("a paired window controls the first mate's settings after a safe-mode b
 
   beforeAll(async () => {
     process.env.PI_OFFLINE = "1";
-    const dataDir = scratchDir("infinitary-command-settings-");
-    const homeDir = scratchDir("infinitary-command-user-");
+    const dataDir = scratchDir("heygm-command-settings-");
+    const homeDir = scratchDir("heygm-command-user-");
     entry = {
-      label: "com.infinitary.app.dev.run",
+      label: "com.heygm.app.dev.run",
       dataDir,
       homeDir,
       uid: 501,
       unitsDir: join(homeDir, "units"),
-      launcher: { executable: "/Applications/Infinitary.app/Contents/MacOS/Infinitary", args: [] },
+      launcher: { executable: "/Applications/HeyGM.app/Contents/MacOS/HeyGM", args: [] },
       env: {},
       launchctl: async () => {
         throw new Error("Changing the entry must not start the command.");
@@ -159,7 +159,7 @@ describe("a paired window controls the first mate's settings after a safe-mode b
     const notes = join(root, "field-notes", "guides");
     mkdirSync(notes, { recursive: true });
     const inside = join(notes, "notes.md");
-    const other = scratchDir("infinitary-private-");
+    const other = scratchDir("heygm-private-");
     const outside = join(core.paths.personalWorkspaceDir, "notes.md");
     writeFileSync(join(other, "notes.md"), "Another folder");
     writeFileSync(inside, "Group observations by date.\n");

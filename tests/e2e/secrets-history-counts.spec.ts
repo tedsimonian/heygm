@@ -82,7 +82,7 @@ async function search(app: LaunchedApp, from: number, count: number): Promise<vo
 }
 
 async function history(page: Page) {
-  return (await page.evaluate(() => window.infinitary.secrets.view())).history;
+  return (await page.evaluate(() => window.heygm.secrets.view())).history;
 }
 
 /** The journal's requested lines, one for each use it still holds whole. */
@@ -99,8 +99,8 @@ function journaledUses(userDataDir: string): number {
 test("Use history lists an added key's newest ten searches and counts the rest by day, the same after the journal folds, a restore and a restart", async () => {
   test.setTimeout(4 * 60_000);
   const url = await exaStandIn();
-  const userDataDir = scratchDir("infinitary-history-counts-");
-  launched = await launchSecrets({ userDataDir, env: { INFINITARY_EXA_SEARCH_URL: url } });
+  const userDataDir = scratchDir("heygm-history-counts-");
+  launched = await launchSecrets({ userDataDir, env: { HEYGM_EXA_SEARCH_URL: url } });
   const first = launched;
   expect(
     await first.app.evaluate(
@@ -146,7 +146,7 @@ test("Use history lists an added key's newest ten searches and counts the rest b
     expect(journaledUses(userDataDir)).toBe(13);
     // A recovery backup now holds the ten newest searches whole.
     const saved = await first.page.evaluate(() =>
-      window.infinitary.secrets.action({ kind: "backup-recovery" }),
+      window.heygm.secrets.action({ kind: "backup-recovery" }),
     );
     expect(saved.message).toBe(SECRETS_RECOVERY_WORDS.save.saved);
   });
@@ -164,7 +164,7 @@ test("Use history lists an added key's newest ten searches and counts the rest b
 
   await test.step("the backup saved before the fold, restored here, lists no search again", async () => {
     const restored = await first.page.evaluate(() =>
-      window.infinitary.secrets.action({ kind: "restore-recovery" }),
+      window.heygm.secrets.action({ kind: "restore-recovery" }),
     );
     expect(restored.message).toBe(SECRETS_RECOVERY_WORDS.restore.restored);
     // Its ten searches are on the journal's counted line, so each still counts once there.
@@ -190,7 +190,7 @@ test("Use history lists an added key's newest ten searches and counts the rest b
     launched = await launchSecrets({
       userDataDir,
       leftCustody: new Map(slots.map(([slot, bytes]) => [slot, Buffer.from(bytes, "base64")])),
-      env: { INFINITARY_EXA_SEARCH_URL: url },
+      env: { HEYGM_EXA_SEARCH_URL: url },
     });
     const second = launched;
     expect(await history(second.page)).toEqual(before);

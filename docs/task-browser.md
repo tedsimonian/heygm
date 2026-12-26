@@ -18,7 +18,7 @@ A step only the captain can finish on a website, such as a purchase, can name it
 
 ## What a crewmate has
 
-One command in its shell, `infinitary-browser-axi`, on Pi and the Claude client alike, and one line in its instructions that says to run it (`docs/axi-commands.md` has the command, its channel and its table):
+One command in its shell, `heygm-browser-axi`, on Pi and the Claude client alike, and one line in its instructions that says to run it (`docs/axi-commands.md` has the command, its channel and its table):
 
 - `open`, `back`, `forward` and `reload` open the task's browser at an address or move it, and `selectpage` switches to its other page ("A second page").
 - `snapshot` reads the page again: from its top, from a line with `--from`, around some words with `--find`, or every line with `--full`; with a ref it reads a cut passage in full, and `wait` waits up to ten seconds for some words to appear first ("Reading a long page").
@@ -33,13 +33,13 @@ Beside it, that crewmate's `emit_card` takes `browser_button`, the label of a ca
 The command is granted where the browser binds (`CrewSupervisor.browserHooks`): on this Mac when the host has a browser, and on a computer that runs work when that computer keeps task browsers ("On another computer").
 
 The browser stays open across the crewmate's turns.
-It stops on `infinitary-browser-axi stop`, on the captain's Stop browser, when its task closes done or dropped (except a browser the captain's own click on a page from the project started, which is the captain's, below), after half an hour with no command while nobody watches it and the captain does not hold it, when its page stops working, or when the app quits.
+It stops on `heygm-browser-axi stop`, on the captain's Stop browser, when its task closes done or dropped (except a browser the captain's own click on a page from the project started, which is the captain's, below), after half an hour with no command while nobody watches it and the captain does not hold it, when its page stops working, or when the app quits.
 Whatever stopped it is told to the crewmate once, and the next open is a fresh browser, signed in only where the task may still use a kept sign-in ("What a task keeps").
 Each computer runs at most its own number of task browsers at once, which it works out from itself as the app starts (`taskBrowserLimit`, `src/core/browser/browserLimit.ts`): one per 4 GB of memory, the installed memory rounded to the nearest whole GB (a Linux container's memory cap where one is set), at most one per logical processor, and from 1 to 16.
 A 16 GB computer runs four, an 8 GB one two and a 64 GB, 14-processor one fourteen; the 4 GB step keeps four on the common 16 GB computer, and beside a browser's own memory, under 2 GB on ordinary pages with a second page open, it leaves room for the crewmate that drives it.
 The home and each computer that runs work pass their own limit to their `TaskBrowsers`, so a refusal names the computer's own number, in words: the captain's in their language from the catalog (`cardBrowserFullPress`, `cardBrowserFullOpen`), the crewmate's in English; an older computer that runs work keeps four until it updates.
 The next one past the limit is refused in words, and none is stopped to make room.
-A development or end-to-end run stands in a size with `INFINITARY_COMPUTER_SIZE` (such as `16gb/8`); a packaged build always reads the computer.
+A development or end-to-end run stands in a size with `HEYGM_COMPUTER_SIZE` (such as `16gb/8`); a packaged build always reads the computer.
 The refused task is remembered on that computer until it opens a browser or closes: when any browser there stops for a reason (its crewmate's `stop`, the captain's Stop browser or Close page, its task's close, the idle half hour, or its page crashing), every crewmate waiting there is woken once (`browser-slot-free`, `docs/inbox.md`) to run its refused open again, the first to open takes the room, and one refused again waits for the next stop.
 A browser still starting holds its room, so two opens racing for the last one never both get it, and a start that fails gives its room back and wakes the waiting crewmates as a stop does.
 The app's quit wakes nobody, and a task that moved to another computer forgets its refusal on this one, so it is not woken for room here, even after it moves back.
@@ -111,9 +111,9 @@ WebRTC reaches its peers only through the guard (`disable_non_proxied_udp`), so 
 The guard listens on loopback alone, starts when its browser opens and stops when it does, and answers only its own browser: the session signs in with a secret made for that guard, and any other caller is refused before anything is resolved.
 The one exception is the open of an installed browser under the organization's policy key ("Under the organization's policy"): its Chrome's extension installer never answers the guard's sign-in challenge, so the core opens the guard to callers without the sign-in until that open settles, for at most 30 seconds (`admitUnsigned`, `UNSIGNED_INSTALL_MS`), every address check still holding and its sign-in host still asking for the sign-in.
 The browser never answers a sign-in challenge for a page's cross-origin picture, so the host signs the session in once before the page loads, by asking the guard for `GUARD_SIGN_IN_HOST`, which it answers at once and never resolves; every connection after carries the sign-in.
-An unpackaged run may stand in its own resolver with `INFINITARY_TASK_BROWSER_HOSTS`, a JSON map of names to addresses (`hostsLookup`); the guard still checks every answer, so the map can only narrow what a page reaches, and the end-to-end launcher gives every run an empty one, so no page reaches a real network.
+An unpackaged run may stand in its own resolver with `HEYGM_TASK_BROWSER_HOSTS`, a JSON map of names to addresses (`hostsLookup`); the guard still checks every answer, so the map can only narrow what a page reaches, and the end-to-end launcher gives every run an empty one, so no page reaches a real network.
 
-The next answer names what was refused, by host and by why: a private network, plain http, another server on this Mac (open it with `infinitary-browser-axi open` to let the page reach it), or not a web address.
+The next answer names what was refused, by host and by why: a private network, plain http, another server on this Mac (open it with `heygm-browser-axi open` to let the page reach it), or not a web address.
 A name the guard could not find, or whose server did not answer, is named too, with a line saying the page itself loaded and only these parts it asked for are missing, since a page often works without them.
 A name this computer's network has no route to - every address it dialed answered at once that there is no way there, as when a name has only IPv6 addresses and the network has no IPv6 - is named apart (`GuardRefusal.noRoute`), saying no server was asked.
 A load of the crewmate's own that the guard refused says why in its lead (`guardRefusalLead`, `src/core/browser/pageNotices.ts`): the name was not found, did not answer, had no route from this computer's network, or leads to the addresses it names, each with its kind.
@@ -168,10 +168,10 @@ Each engine tells the core such a page with `onLoadFailed` (`HostPageEvents`, `s
 The error page takes the whole address as its title, so the view's tab names only its host and port, and the crewmate reads it as it reads the address (`titleOf`, `src/core/browser/browserRecord.ts`).
 Whether the page is on one is read off its address as it is now (`pageBlock`, `src/core/browser/destinations.ts`), never off what the page said, so it holds whoever drives and goes once the page moves on.
 The browser's open fact carries it as `blocked`: `local` for another server on its computer, `private` for a private network, `insecure` for a website over plain http.
-The view says so in Infinitary's words in the line under its row (`blockedWords`, `src/shared/taskBrowser.ts`), after a line that nothing answers and before a stale card's words: for a program on the browser's computer, while the captain holds the page, `Infinitary blocked <site>, a program on the browser's computer. Return control, and the crewmate can let the page reach it.` When the captain returns control on such a page, the crewmate's first look names it after the line saying control came back (`blockedPageWords`, `src/core/browser/pageNotices.ts`): its host and port alone, since the rest of the address may carry a sign-in's code, why it is refused, and what to do.
-For a program on this computer that is to open the program's address with `infinitary-browser-axi open`, which lets the task's pages reach it, then go `back`, which loads the refused page again with its whole address; if that does not finish, the crewmate asks the captain to sign in again.
+The view says so in HeyGM's words in the line under its row (`blockedWords`, `src/shared/taskBrowser.ts`), after a line that nothing answers and before a stale card's words: for a program on the browser's computer, while the captain holds the page, `HeyGM blocked <site>, a program on the browser's computer. Return control, and the crewmate can let the page reach it.` When the captain returns control on such a page, the crewmate's first look names it after the line saying control came back (`blockedPageWords`, `src/core/browser/pageNotices.ts`): its host and port alone, since the rest of the address may carry a sign-in's code, why it is refused, and what to do.
+For a program on this computer that is to open the program's address with `heygm-browser-axi open`, which lets the task's pages reach it, then go `back`, which loads the refused page again with its whole address; if that does not finish, the crewmate asks the captain to sign in again.
 What the page asked for while the captain held it stays his ("Taking control"); only the page it rests on is told.
-While the captain holds a page that rests on a website over plain http, the line reads `Infinitary blocked <site>, a website over plain http, which anyone on the network between can read or change.` and offers Open over http ("Open over http" below).
+While the captain holds a page that rests on a website over plain http, the line reads `HeyGM blocked <site>, a website over plain http, which anyone on the network between can read or change.` and offers Open over http ("Open over http" below).
 
 ## An organization's rules
 
@@ -193,7 +193,7 @@ A certificate that does not verify is refused under every policy ("Where a page 
 ## Private sites
 
 A site on an office, home or VPN network has a private address, so a task browser reaches it only once the captain lists it.
-Settings › Integrations › Private sites holds the list (`PrivateSitesSection`), one box after the Infinitary command box: one row per entry with Remove, a suffix's row saying it covers every name under it, and a "+ Site" button that opens the field in its place, which adds one with Enter or Add and closes with Escape or Cancel.
+Settings › Integrations › Private sites holds the list (`PrivateSitesSection`), one box after the HeyGM command box: one row per entry with Remove, a suffix's row saying it covers every name under it, and a "+ Site" button that opens the field in its place, which adds one with Enter or Add and closes with Escape or Cancel.
 An entry is a name (`wiki.corp.example`) or a suffix of two or more parts (`.corp.example.com`, typed with or without `*`) that covers every name under it but not its own bare name (`normalizePrivateSite`, `listsPrivateSite`, `src/shared/privateSites.ts`).
 An entry is never an address, `localhost` or a top-level domain alone, and a pasted address adds its host.
 The first mate never adds one: when a crewmate's report names a private site the task needs, it puts up the app's own Allow card (`private-site-allow` in `src/shared/actions.ts`), and only the captain's click on Allow adds the site, landing on Settings › Integrations with the box in view and the site listed.
@@ -226,8 +226,8 @@ A ref is used only on the page whose book gave it, so an old ref never lands on 
 One from a page that moved or closed, from the other page, from before the captain handed the browser back, or from a browser the task had before is refused in words saying which, and so is a bare `e5` (`refusedRefWords`); nothing reaches the page.
 A label read just before its control folds into the control's line, a field's value is shown, and a password field's value never is; once the captain has handed the page back, neither is text the crewmate did not type, nor a key in a format a service issues, nor words shaped like a key ("A signed-in page").
 A line shows up to 2,000 characters.
-Outside a control, a line whose own words read `[key hidden]` names a ref too, so the crewmate can point `infinitary-secrets-axi bring` at the key ("A signed-in page").
-A longer passage is marked cut short and names a ref, and `infinitary-browser-axi snapshot` with that ref reads it in full, up to 80,000 characters, still hiding a password and, once the captain has held the page, text the crewmate did not type and a key, in a known format or shaped like one.
+Outside a control, a line whose own words read `[key hidden]` names a ref too, so the crewmate can point `heygm-secrets-axi bring` at the key ("A signed-in page").
+A longer passage is marked cut short and names a ref, and `heygm-browser-axi snapshot` with that ref reads it in full, up to 80,000 characters, still hiding a password and, once the captain has held the page, text the crewmate did not type and a key, in a known format or shaped like one.
 A wait for words, and a search, read the whole passage, not only the cut line.
 A `time` or `relative-time` element shows its machine-readable `datetime`, and a title tooltip is named on its line.
 
@@ -449,7 +449,7 @@ A load that found nothing listening says to start the project's server first, an
 
 ## Console and network lists
 
-`infinitary-browser-axi console` and `infinitary-browser-axi network` read diagnostics alone, without an outline or an action suggestion, as compact rows with their totals (`PageDiagnostics.list`).
+`heygm-browser-axi console` and `heygm-browser-axi network` read diagnostics alone, without an outline or an action suggestion, as compact rows with their totals (`PageDiagnostics.list`).
 The browser refuses a combined request for a list and an outline read.
 Each page keeps its own history from opening or the last control handoff, across navigation; switching pages reads only the current page's list.
 The lists are in-memory and bounded to the latest 100 console messages and 100 network requests, with total counts and omitted counts.
@@ -509,7 +509,7 @@ A task's page never appears on the desktop, so no picker of the Mac's ever opens
 The host takes every request a page makes for a file over the page's protocol (`Page.setInterceptFileChooserDialog`), so the page's own file button or field opens no picker, and the core is told which file field asked and whether it takes several files (`HostPageEvents.onFileChooser`).
 While the captain holds the page, the app's own picker opens as a sheet over the app's window (`HostTaskBrowser.chooseFiles`), and the page gets the files the captain picks there, as it would from its own picker; cancelling gives it nothing.
 While the crewmate drives, its answers say the page asks for a file until it attaches one or the page moves to a new document.
-`infinitary-browser-axi upload <path>...` then gives the page files from the task's working copy, by their paths there (`action: "upload"`), which is the captain's choice on INF-1454, a change to rev-10's design: each must be a regular file inside the working copy, never through a link out of it and never under `.git`, and a field that takes one file takes one.
+`heygm-browser-axi upload <path>...` then gives the page files from the task's working copy, by their paths there (`action: "upload"`), which is the captain's choice on INF-1454, a change to rev-10's design: each must be a regular file inside the working copy, never through a link out of it and never under `.git`, and a field that takes one file takes one.
 Without the page's request, `upload` is refused in words that say to click the page's file button first.
 A file the crewmate does not have is the captain's to give, on a card that hands the browser over.
 For a page on the first mate’s computer held from a paired window, the picker opens in the window that took control or last drove the page.
@@ -611,8 +611,8 @@ A crewmate's shell runs as the captain's own user, so the folder keeps a key out
 A page may open another window - a sign-in, a bank's check - and it opens inside the same browser as its second page, with the same site data, so its opener and a sign-in carry between them.
 A browser holds at most two pages (`TASK_BROWSER_PAGES_MAX`); a window a page opens past that, or at an address a page may not reach, is refused and named in the next answer.
 The new page becomes the current one: the crewmate's next answer says the page opened a second page and at which site, and its commands act on it.
-With two pages every answer says which page it reads (`page: 2 of 2`) and names the other; `infinitary-browser-axi selectpage` switches, and each page keeps its own refs, refused on the other page with words saying to switch.
-A second page that closes itself, as a bank's check does once answered, or stops working, goes, and the crewmate's commands return to the first; `infinitary-browser-axi closepage 2` closes it, and the first page goes only with the browser.
+With two pages every answer says which page it reads (`page: 2 of 2`) and names the other; `heygm-browser-axi selectpage` switches, and each page keeps its own refs, refused on the other page with words saying to switch.
+A second page that closes itself, as a bank's check does once answered, or stops working, goes, and the crewmate's commands return to the first; `heygm-browser-axi closepage 2` closes it, and the first page goes only with the browser.
 A page another page opened is its own hidden window, made the same way as the first (`drivePage`, `src/main/host/taskBrowser.ts`).
 
 The captain's view watches the current page, and the card's tab strip names each page Browser and its title ("The view").
@@ -687,7 +687,7 @@ The host reads that from typed facts - the captain returned control, the browser
   A dialog's message and the page's title are read alone, so a code there reads hidden only when their own words name it.
   Recovery codes that nothing on the page names in English still read, so this is a floor too.
 - A page the captain ticked to hide at Return control reads as nothing at all until the crewmate reloads it ("Hiding the page").
-- A picture is taken only for a reason the crewmate gives: `infinitary-browser-axi screenshot` without `--reason` is refused in words, and with one the task's timeline gets one line naming the site and the reason.
+- A picture is taken only for a reason the crewmate gives: `heygm-browser-axi screenshot` without `--reason` is refused in words, and with one the task's timeline gets one line naming the site and the reason.
   A page that holds hidden typed text is not photographed at all,
   since the picture would show it:
   the refusal names each such field,
@@ -812,7 +812,7 @@ Each stop with a reason writes it; the app's quit writes each open browser's pag
 After a restart the first read of the task's browser reads the file as its stopped browser (`TaskBrowsers.endedOf`), with the session and generation it had, so a card from before the restart still names it and Open again, or a card's press, starts it there.
 The task channel's watch of the board reads a task's browser only at its close (`openTaskChannel`), so the first pass over every live task after a start opens no file.
 A computer that runs work answers the home's facts for each task it holds, not only the browsers that spoke since its start (`heldTasks`, `src/core/helper/browsers.ts`), so its restart keeps the page too.
-The view then reads `This browser stopped when Infinitary quit.` or its earlier reason, with Open again, instead of `This task has no browser on this computer.`
+The view then reads `This browser stopped when HeyGM quit.` or its earlier reason, with Open again, instead of `This task has no browser on this computer.`
 
 ### When nothing answers
 
@@ -836,12 +836,12 @@ That wait for the build is outside the task's command queue, so the captain's mo
 The host runs it with the person's environment (`hostEnv`), below the window's priority (`atUtilityQos`), in the kept folder, in a process group of its own that counts to the task, with its output in `temp/page-start.log` in the task's folder.
 It is not a crewmate's job: its exit wakes nobody by itself, and it is no proof of life for the idle ladder.
 The task's shell is not laid over it, since that shell is lent to a crewmate's conversation and a restart may have none, so a start command cannot reach the task's own commands.
-When a check during an outage finds a start kept for that origin, the host runs it instead of waking the crewmate: the open fact carries `starting` beside `unanswered`, the view's line reads `Nothing answers at <site>, so Infinitary is starting it again. The page shows here once it answers.`, and the page loads once the address answers, with no model asked; the check that started it loads it, once, and only while the page is still on that origin, so a page moved on meanwhile stays where it is.
+When a check during an outage finds a start kept for that origin, the host runs it instead of waking the crewmate: the open fact carries `starting` beside `unanswered`, the view's line reads `Nothing answers at <site>, so HeyGM is starting it again. The page shows here once it answers.`, and the page loads once the address answers, with no model asked; the check that started it loads it, once, and only while the page is still on that origin, so a page moved on meanwhile stays where it is.
 When the program exits before the address answers, or the wait runs out (the host then stops it), the outage's one wake goes to the crewmate with the command, its exit code or that the wait ran out, and the log's path, and the view says the crewmate was asked; the same outage runs it no more.
 A build the host started stops when its task's browser stops, for any reason (the captain's Stop browser, the crewmate's stop, or 30 minutes unused), unless a turn of its crewmate is running: then it is left alone, and it stops at that turn's end if the browser is still stopped (`PageStarts.stopWithBrowser`, `PageStarts.turn`).
 The crew's turn owner tells the task's browsers when each turn begins and wherever it goes idle, an ongoing personal turn included (`CrewTurns`, through the supervisor's `browsers.turn`).
-It always stops at the task's close and when Infinitary quits, whatever turn runs; the host never stops a program it did not start, and it cannot tell whose program answers at an address, so if anything answers, the page loads and nothing is started.
-A crewmate's `emit_card` with `browser_button` on a page this computer serves, with no start saved for that page's origin, goes up as asked, and its answer adds one line saying a stopped server will wake the crewmate and how to save a start instead (`startWords.missing`); a page Infinitary serves from the project and every other address add nothing.
+It always stops at the task's close and when HeyGM quits, whatever turn runs; the host never stops a program it did not start, and it cannot tell whose program answers at an address, so if anything answers, the page loads and nothing is started.
+A crewmate's `emit_card` with `browser_button` on a page this computer serves, with no start saved for that page's origin, goes up as asked, and its answer adds one line saying a stopped server will wake the crewmate and how to save a start instead (`startWords.missing`); a page HeyGM serves from the project and every other address add nothing.
 For a task on a computer that runs work, that computer says so beside each browser fact it sends (`unstarted`, never part of the fact a view reads), and the home reads it there.
 On a computer that runs work the start is kept and run there, the failure travels with the `unanswered` event, and the home tells it of each turn with `inf:task-browser:turn` (`page-start.md`): a turn's end is always sent, even when the home forgot the turn across a restart, and each time that computer comes back in reach the home says again whether each of its tasks' turns runs; a computer on an older build refuses the flag, and its crewmate starts its server itself.
 
@@ -996,7 +996,7 @@ For a page another computer runs, the home sends it on only to a computer with t
 `captainAddress` (`src/core/browser/destinations.ts`) reads what was typed as a person's browser reads it: a name on this computer (`localhost:5173`, `127.0.0.1:8080/app`) gets http, a name with a dot or a listed private site's name gets https, and a public website written with http is tried over https.
 Words with a space, a single word that names nothing, and an address of another scheme (`javascript:`, `file:`) open nothing: the line under the row says to type a web address, and no search service sees them.
 What it reads is judged by the crew's own open check (`checkOpenable`) with the private sites list as it stands, so the captain's address reaches exactly what a crewmate's open reaches ("Where a page may go").
-A refusal is the line under the row in Infinitary's words, naming the host alone, never the rest of the address, which may carry a sign-in's code.
+A refusal is the line under the row in HeyGM's words, naming the host alone, never the rest of the address, which may carry a sign-in's code.
 An address on this computer joins the browser's `reached` origins, as a page's own move there would, so only a page at that origin reaches it; it never joins the origins a crewmate opened, which every later page reaches.
 The page then loads in the current page, and the field shows its address once the page moves.
 When the field read a public website as https - written with http or with no scheme - and that load fails, the line says the site did not answer over https and offers Open over http for the address as typed (`upgraded` from `captainAddress`; an address written with https is offered nothing).
@@ -1058,14 +1058,14 @@ A browser in the kept profile asks the site's rule for later tasks beside it, an
 `BrowserControl.returnControl` waits, at most ten seconds, for a load the captain started to finish, so a return during a reload hands back the loaded page; then every page starts a new book, so every older ref is refused, nothing from the captain's time is kept, the crewmate's next answer leads with a line saying control came back, followed by why when the page rests on a refused address ("A page on a refused address"), and its fact carries `returned`, which the view's caption reads as `temporary · keeps what you signed in to until it stops`, or, in the kept profile, `what you signed in to here stays on this computer` until a listed site names it (`signInCaption`).
 While the captain holds a browser in the kept profile, the caption reads `what you sign in to here stays on this computer`.
 The crewmate is woken once through its task's durable lane: `CardActions.browserReturned` steers the typed `browser-returned` wake (`docs/inbox.md`), named by the run, the browser and its count of returns, so the inbox queues each return once.
-The wake names the site, says the old refs are gone and to take a fresh look with `infinitary-browser-axi`, the command's home view, repeats what the crewmate said it would do next, says returning gives the task the signed-in site, never permission to buy, pay or submit anything that matters, and says a browser outside the kept profile keeps nothing past its stop, so the crewmate tells the captain a sign-in stays only when its browser said it opened the site in the kept profile.
+The wake names the site, says the old refs are gone and to take a fresh look with `heygm-browser-axi`, the command's home view, repeats what the crewmate said it would do next, says returning gives the task the signed-in site, never permission to buy, pay or submit anything that matters, and says a browser outside the kept profile keeps nothing past its stop, so the crewmate tells the captain a sign-in stays only when its browser said it opened the site in the kept profile.
 It carries none of the page itself, so nothing the captain signed in to is written to the inbox or the timeline; the crewmate reads the page in its own turn.
 Until its first command after the return, and through its first read, the view's row reads `fresh look at the page`, or `did not read the page` on a page the captain hid.
 
 A browser in the captain's hands - paused for the captain's help, being taken, or the captain's - is the captain's turn: the idle ladder reads it as a witness (`browserWithCaptain`, `docs/report-sort.md`), so the crewmate is never nudged while the captain signs in, and its work posture reads as waiting for the captain.
 
 A page that crashes while the captain holds it stops as any crashed page does (`its page stopped working`), and its crewmate hears it on its next command; nothing is returned and its own crewmate is not woken, though a crewmate waiting for room under the limit is ("What a crewmate has").
-When the app quits or crashes while the captain holds it, the browser is not kept: the next run has no browser, and a request card's strip says its browser stopped when Infinitary quit.
+When the app quits or crashes while the captain holds it, the browser is not kept: the next run has no browser, and a request card's strip says its browser stopped when HeyGM quit.
 What the captain signed in to in the kept profile stays there, listed or not, until Remove all; nothing else is kept, and the stopped view and the strip say so.
 Open again starts a fresh browser that is the crewmate's.
 
@@ -1099,7 +1099,7 @@ The card's live attachment carries `handoff`, and its strip is drawn as attentio
 Its open-browser action is the card's one way into the browser, since a door beside it would show the page without answering the card.
 The record's Browser line reads `paused for your help`, and the view's row tints ember with the crewmate's reason and Take control.
 Waiting on the captain, the browser never stops for being unused.
-The crewmate may take its request back with `infinitary-browser-axi withdraw`, which keeps the browser, its pages, history and sign-ins as they were, writes one timeline line, `withdrew its request for you to take over its browser at <site>`, and tells the crewmate to close its request card; `infinitary-browser-axi stop` takes it back and stops the browser.
+The crewmate may take its request back with `heygm-browser-axi withdraw`, which keeps the browser, its pages, history and sign-ins as they were, writes one timeline line, `withdrew its request for you to take over its browser at <site>`, and tells the crewmate to close its request card; `heygm-browser-axi stop` takes it back and stops the browser.
 Once the captain has taken control, both are refused like every other command.
 
 The open-browser action is the captain's own click on the card's chrome, or their spoken yes on a call (`docs/live-voice.md`, "Buttons held for the click"): `CardActions.act` refuses it from a body's frame, takes control of the browser the card's attachment names - a newer or older one is never taken - and hands the shell an effect that opens the view, where the row reads `finishing the crewmate's current action…` and then the captain's control.
@@ -1281,7 +1281,7 @@ The host page knows whether its document is the answer to a form that was sent -
 Tracking starts in the session's first document-request callback, before the request continues: a second page without an opener can commit its document before its window reaches `drivePage`.
 The same refusal reaches every caller:
 
-- the crewmate's `infinitary-browser-axi reload` answers in words that it did not reload, and its line in the view reads `did not resend a form`;
+- the crewmate's `heygm-browser-axi reload` answers in words that it did not reload, and its line in the view reads `did not resend a form`;
 - the captain's Reload says why in one line under the view's foot line;
 - a signed-in site's grant on a page already in the kept profile leaves a form's answer as it is, and the crewmate's next answer says so.
 
@@ -1368,7 +1368,7 @@ The host makes each page (`src/main/host/taskBrowser.ts`, behind `HostTaskBrowse
   Electron replaces the main frame's `prompt` with one that throws, in the page's world and its own, so the host gives each new document a `prompt` of its own after Electron's (`givePagePrompt`, `src/main/host/pagePrompt.ts`).
   It calls Chromium's own `prompt` in a world the protocol makes, which Electron leaves alone, through an event the page dispatches and that world hears in the same call, so the page's script stays stopped on the dialog; the event's name is new for each page.
 - Every page and frame believes it is in front (`Emulation.setFocusEmulationEnabled`), since its hidden window never is: a site that waits until it is looked at, or reads the clipboard only in front, works as it does in a person's browser.
-- Every page uses an ordinary Chrome user agent, without Infinitary's name and version or Electron's token; reloading and navigating keep it.
+- Every page uses an ordinary Chrome user agent, without HeyGM's name and version or Electron's token; reloading and navigating keep it.
   The host sets it on each page through Electron, and makes it Electron's fallback (`app.userAgentFallback`) when the task browser is made, before any page opens.
   A page a website opens loads its first document with the identity its renderer and session start from, since native popup navigation ignores Electron's per-page override (`electron/electron#45897`), so the fallback is what that page shows.
   The page's protocol does not carry the identity: a command to a page opened without an opener reaches its renderer only after the first document commits, when its first script may already have run.
@@ -1391,7 +1391,7 @@ These windows are not the app's.
 ## Installed browser engines
 
 When a task opens a browser, the computer running the task tries its own Google Chrome first, then Microsoft Edge, then the built-in engine.
-Neither browser is downloaded by Infinitary, and no app setting chooses one.
+Neither browser is downloaded by HeyGM, and no app setting chooses one.
 An installed browser is skipped if it is missing, too old, or cannot start or answer, including when a company policy prevents it.
 Too old is older than 135, the first version that draws the in-page dropdown, and on a Mac older than 156, the first version that draws a window created minimized, as every task browser's window is: an older one there runs the page but answers no picture and streams no frame.
 The app logs each refusal and the built-in page records the last reason as a typed fact (`HostBrowserEngine`, `src/core/host.ts`).
@@ -1590,7 +1590,7 @@ It covers every way up to four nest and every set answered first.
 `pageProtocol.aim.test.ts` holds where a press lands: in the page, a frame, a frame inside it or one beside.
 `pageProtocol.layout.test.ts` holds where a drag presses once its first pointer move closed a menu: on the page, in a frame, and in a frame below the menu.
 It covers a crewmate's click and the captain's press, however many of the pointer's moves went astray first.
-The task browser journeys run on either engine, chosen by `journeys.yml`'s `browser_engine` input: they read a task's page through `tests/e2e/taskBrowser.ts`, which asks Electron for a built-in page and, for a Chrome one, the Chrome engine's own list of its pages (`ChromeEngine.pages`), which a source build keeps on `globalThis` under `infinitary.taskBrowser.chromeEngines` and a packaged app never publishes.
+The task browser journeys run on either engine, chosen by `journeys.yml`'s `browser_engine` input: they read a task's page through `tests/e2e/taskBrowser.ts`, which asks Electron for a built-in page and, for a Chrome one, the Chrome engine's own list of its pages (`ChromeEngine.pages`), which a source build keeps on `globalThis` under `heygm.taskBrowser.chromeEngines` and a packaged app never publishes.
 `addresses.test.ts` holds which addresses are public, however they are written, and each address's kind, and `connectionGuard.test.ts` the guard against a stand-in site on loopback: only its own browser's sign-in is answered, a public name tunnels to the one address it checked and is resolved once, a name that leads only to this Mac or a private network is refused before any connection with each answer's kind, a name with public and private answers tunnels to its public one alone, and one whose public answer does not respond reports what it skipped, a private address written out is refused unresolved, this Mac's loopback is carried, unresolved, only to a host and port its browser registered, and a request to a registered port with nothing listening dropped, a server that drops the connection dropping the browser's request too, a name not found and a server that does not answer are told apart, and closing ends its tunnels.
 For Open over http, `destinations.test.ts` holds which typed addresses are offered it, what `captainHttp` reads, and every request in a grid of pages and allowances changing only an allowed origin's own top-level move and its same-origin requests; `connectionGuard.test.ts` holds an allowed host and port carried to its public answer alone, a name with only private answers refused before any connection, every answer list up to three long never dialing a private one, and Return control ending a connection it carried; `taskBrowsers.handoff.test.ts` holds the offer and the allowance ending at Return control, and `tests/e2e/task-browser-handoff.spec.ts` the captain's click letting a held page through while a name that leads only to this computer is never dialed, and the same link stopping again after Return control.
 It also holds a name whose every address the network has no route to told apart from one whose server refused.
@@ -1660,7 +1660,7 @@ It also holds a page kept with its task: a page open at the quit read as stopped
 `cardActions.browser.test.ts` holds that the crew's turn owner tells the task's browsers when a turn begins and ends, and that `emit_card` puts the card up with that one line.
 `pageStarts.integration.test.ts` runs a start through a real shell: the owner-only kept file read again by a new run, a loopback server in the saved folder answering and stopped on request, a start that exits first with its code, and a wait that runs out stopping its group, and a start whose folder is gone failing at once with the reason in its log, the corrected start then running; a build left alone when its browser stops during a turn, kept when the browser opened again by the turn's end and stopped at the end of a turn it is still stopped at, and one stopped at once with no turn running or at a close mid-turn.
 `browsers.starts.integration.test.ts` runs a start on a computer that runs work, heard at the home: the crewmate's open running it there, the captain's Stop browser stopping it, Try it starting it again with the home's view reading it as starting, a stop during the crewmate's turn at the home leaving the build until that turn ends, a turn's end reaching that computer after the home forgot the turn and when it comes back in reach, the home reading that a page served there has no saved start, and a start that fails reaching the crewmate's wake at the home with its exit code.
-`tests/e2e/task-browser-start.spec.ts` has a crewmate open its build's page with `--start` while nothing answers, the captain's Stop browser stop the build, and the captain's Try it start it again by keys, the view saying Infinitary is starting it until the page loads, with no wake reaching the crewmate.
+`tests/e2e/task-browser-start.spec.ts` has a crewmate open its build's page with `--start` while nothing answers, the captain's Stop browser stop the build, and the captain's Try it start it again by keys, the view saying HeyGM is starting it until the page loads, with no wake reaching the crewmate.
 `cardActions.browser.test.ts` holds the `page-unanswered` wake,
 once for an outage and queued while a turn runs,
 `wakes.words.crewmate.captain.test.ts` its words,
@@ -1720,13 +1720,13 @@ Its lost-answer journey has the captain pay on a page whose confirmation never c
 
 ## When an administrator turns task browsers off
 
-If either the home or the computer running a task sets `disableBrowser`, the task cannot use Infinitary's built-in browser, Chrome or Edge.
+If either the home or the computer running a task sets `disableBrowser`, the task cannot use HeyGM's built-in browser, Chrome or Edge.
 The browser view, shortcuts, card controls and page starts are unavailable.
 A browser on the computer enforcing the restriction closes, and any pending handoff is cancelled.
 A previously granted browser command refuses with the policy's name; integrations, files, stops and Secrets keep working where granted.
 Saved site sign-ins and private sites remain unused and can still be removed in Settings.
 Links a person clicks and account sign-ins still open in the default browser.
-The policy controls only Infinitary’s task browser, not browser tools a model provider supplies independently.
+The policy controls only HeyGM’s task browser, not browser tools a model provider supplies independently.
 An older worker with an existing browser grant must update to keep receiving work while the restriction applies.
 A new task without a browser grant can still start.
 If a worker supports policy reporting but not enforcement, a missing current report alone does not close a browser or invalidate its existing grant.

@@ -39,7 +39,7 @@ export function bundleNodePath(): string {
 export async function bundleForElectron(
   entry: string,
 ): Promise<(...args: string[]) => SpawnSyncReturns<string>> {
-  const outDir = scratchDir("infinitary-electron-bundle-");
+  const outDir = scratchDir("heygm-electron-bundle-");
   const name = `${basename(entry, ".ts")}.mjs`;
   await build({
     configFile: false,

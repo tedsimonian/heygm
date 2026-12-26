@@ -11,7 +11,7 @@ import { openSize, openWindow } from "./window";
 
 export const EU = { name: "Acme EU", runs: "https://eu.mcp.acme.example/mcp" };
 export const US = { name: "Acme US", runs: "https://us.mcp.acme.example/mcp" };
-const EU_PAGE = "https://eu.auth.acme.example/authorize?client_id=infinitary";
+const EU_PAGE = "https://eu.auth.acme.example/authorize?client_id=heygm";
 /** The first server's row, as Settings lists it once its sign-in came back. */
 export const EU_ROW: IntegrationView = {
   id: "mcp-acme-eu",

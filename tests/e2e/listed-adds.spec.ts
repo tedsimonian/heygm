@@ -68,7 +68,7 @@ async function desk() {
     }),
   ];
   const index = await standInIndex(listings);
-  const homeDir = scratchDir("infinitary-listed-home-");
+  const homeDir = scratchDir("heygm-listed-home-");
   redirectGitClones(homeDir, [{ origin: repo.address, local: repo.local }]);
   const launch = (env: Record<string, string> = {}) =>
     launchApp({
@@ -76,7 +76,7 @@ async function desk() {
       scenarios: [listedAdds],
       homeDir,
       env: {
-        INFINITARY_LISTINGS_URL: index.url,
+        HEYGM_LISTINGS_URL: index.url,
         GIT_CONFIG_GLOBAL: join(homeDir, ".gitconfig"),
         GIT_CONFIG_NOSYSTEM: "1",
         ...env,
@@ -266,7 +266,7 @@ test("asking for a shared panel and runbook raises the consent card, and only wh
           JSON.stringify([one.method, one.url, one.headers["user-agent"]]),
         ),
       ),
-    ).toEqual(new Set([JSON.stringify(["GET", "/index.json", "infinitary"])]));
+    ).toEqual(new Set([JSON.stringify(["GET", "/index.json", "heygm"])]));
   } finally {
     await at.close();
     await index.close();
@@ -277,26 +277,24 @@ test("a window on another computer adds a shared panel at the first mate's compu
   test.setTimeout(120_000);
   const { repo, index, launch } = await desk();
   const home = await launch({
-    INFINITARY_DEVICE_NAME: "Mac mini",
-    INFINITARY_JOINS_FROM_ANOTHER_MAC: "1",
+    HEYGM_DEVICE_NAME: "Mac mini",
+    HEYGM_JOINS_FROM_ANOTHER_MAC: "1",
   });
   let air: LaunchedApp | undefined;
   try {
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
     // Its own list address answers nothing, so what it shows is the home's.
-    air = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Air" } });
+    air = await launchApp({ env: { HEYGM_DEVICE_NAME: "MacBook Air" } });
     const { page } = air;
     // Joining starts the window over as the other computer's, so the call is not awaited in it.
     await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
       "in-reach",
     );
-    const view = await page.evaluate(() => window.infinitary.listings.get());
+    const view = await page.evaluate(() => window.heygm.listings.get());
     expect(view.state).toBe("ready");
     expect(view.listings.map((one) => one.id)).toContain(PANEL_ID);
 
@@ -319,15 +317,15 @@ test("a window on another computer adds a shared panel at the first mate's compu
 test("an organization's sources judge a shared panel as its author's GitHub repository", async () => {
   test.setTimeout(120_000);
   const { repo, index, launch } = await desk();
-  const policyDir = scratchDir("infinitary-listed-policy-");
+  const policyDir = scratchDir("heygm-listed-policy-");
   const allow = (...allowedInstallSources: string[]) =>
     writeFileSync(
       join(policyDir, "managed-policy.json"),
       JSON.stringify({ allowedInstallSources }),
     );
-  // The list lives under infinitary-labs: allowing that allows nothing it lists.
-  allow("git:github.com/infinitary-labs");
-  const at = await launch({ INFINITARY_MANAGED_POLICY_DIR: policyDir });
+  // The list lives under tedsimonian: allowing that allows nothing it lists.
+  allow("git:github.com/tedsimonian");
+  const at = await launch({ HEYGM_MANAGED_POLICY_DIR: policyDir });
   try {
     await say(at.page, ADD_LISTED_MARKER + PANEL_ID);
     expect(await answered(at, "allowedInstallSources")).toContain("Not added");
@@ -337,9 +335,7 @@ test("an organization's sources judge a shared panel as its author's GitHub repo
     // This run's git settings send the author's address to a folder here, which is judged too.
     allow(`git:github.com/${AUTHOR}`, `folder:${repo.local}`);
     await expect
-      .poll(async () =>
-        JSON.stringify(await at.page.evaluate(() => window.infinitary.policy.get())),
-      )
+      .poll(async () => JSON.stringify(await at.page.evaluate(() => window.heygm.policy.get())))
       .toContain(`git:github.com/${AUTHOR}`);
     await say(at.page, ADD_LISTED_MARKER + PANEL_ID);
     await expect(shownCard(at.page, CLOCK_TITLE)).toBeVisible({ timeout: 30_000 });

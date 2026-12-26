@@ -30,7 +30,7 @@ const cookie = (domain: string, name: string, extra: Partial<HostCookie> = {}): 
   ...extra,
 });
 
-const folder = () => join(scratchDir("infinitary-web-sign-ins-"), "web-sign-ins");
+const folder = () => join(scratchDir("heygm-web-sign-ins-"), "web-sign-ins");
 
 describe("the list of signed-in sites", () => {
   it("keeps one entry per site in a folder only the person can read, with no part of the sign-in in it", () => {

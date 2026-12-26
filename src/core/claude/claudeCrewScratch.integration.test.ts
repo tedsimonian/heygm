@@ -56,7 +56,7 @@ afterEach(async () => {
 });
 
 async function crewmateTurn(sdkQuery?: ClaudeQueryFactory) {
-  const home = scratchDir("infinitary-claude-crew-scratch-");
+  const home = scratchDir("heygm-claude-crew-scratch-");
   const client = resolveClaudeExecutable();
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, maxRetries: 0, ...(client ? { client } : {}) },
@@ -66,7 +66,7 @@ async function crewmateTurn(sdkQuery?: ClaudeQueryFactory) {
   const paths = appPathsFor(join(home, "app"));
   const temp = crewmateTempDir(paths, TASK);
   mkdirSync(temp, { recursive: true });
-  const env = { PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub };
+  const env = { PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: stub };
   const factory = createClaudeSessionFactory({
     configDir: join(home, ".claude"),
     env: () => env,

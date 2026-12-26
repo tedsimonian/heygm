@@ -266,7 +266,7 @@ export function readWindowsFirewall(output: string): WindowsFirewallReading | nu
 export const WINDOWS_FIREWALL_SCRIPT = `$ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false } catch {}
-$program = ($env:INFINITARY_FIREWALL_PROGRAM).ToLowerInvariant()
+$program = ($env:HEYGM_FIREWALL_PROGRAM).ToLowerInvariant()
 $policy = New-Object -ComObject HNetCfg.FwPolicy2
 $current = $policy.CurrentProfileTypes
 $profiles = @()
@@ -305,7 +305,7 @@ ConvertTo-Json -Compress -Depth 4 -InputObject ([pscustomobject]@{ profiles = $p
 export async function windowsFirewallKeepsOut(
   port: number,
   program: string,
-  run: FirewallRun = runProgramWith({ INFINITARY_FIREWALL_PROGRAM: program }),
+  run: FirewallRun = runProgramWith({ HEYGM_FIREWALL_PROGRAM: program }),
 ): Promise<WindowsFirewall | null> {
   const ran = await run(windowsPowerShell(), [
     "-NoLogo",

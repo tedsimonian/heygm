@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import Database from "better-sqlite3";
 import { Value } from "typebox/value";
 import { hostEnv } from "../../src/core/hostEnv.ts";
-import { checkClaudeClient, INFINITARY_ENTRYPOINT } from "../../src/core/claude/claudeCli.ts";
+import { checkClaudeClient, HEYGM_ENTRYPOINT } from "../../src/core/claude/claudeCli.ts";
 import { defaultClaudeConfigDir } from "../../src/core/claude/claudeQuota.ts";
 import { createClaudeSessionFactory } from "../../src/core/claude/session.ts";
 import { encodeClaudeProjectDir } from "../../src/core/claude/claudeTranscript.ts";
@@ -58,7 +58,7 @@ import {
 import type { ComparisonReceipt } from "./claudeCodeCompareRecords.ts";
 import { type CompareCase, type MeteredPhase, checkCompareRoles, comparedSignIn, comparisonMeter } from "./claudeCodeCompareRuntime.ts";
 import { COMPARE_CLIENT_CHANGED, COMPARE_LIMITS } from "./claudeCodeCompareScore.ts";
-import { infinitaryClaudeQuery, plainClaudeQuery, refusePlainAccount, stoppableClient } from "./claudeCodeCompareClient.ts";
+import { heygmClaudeQuery, plainClaudeQuery, refusePlainAccount, stoppableClient } from "./claudeCodeCompareClient.ts";
 import { BackgroundWork } from "./backgroundWork.ts";
 import { query as sdkQuery } from "@anthropic-ai/claude-agent-sdk";
 import { sumUsage, type TokenUsage, tokenUsage, turnUsage } from "./usage.ts";
@@ -298,7 +298,7 @@ function processParents(): Map<number, number> {
  * app holds the machine's Claude store for that client's whole life, so the evaluation's own Claude
  * clients never race the app's renewal over a single-use refresh token. The client names itself to
  * every command it runs (`CLAUDE_PID`), and the app labels every client it starts with its own
- * entrypoint (`INFINITARY_ENTRYPOINT`), unlike a person's terminal session or another program's
+ * entrypoint (`HEYGM_ENTRYPOINT`), unlike a person's terminal session or another program's
  * SDK client; a Pi crewmate's shell carries neither. A process whose parent ends is adopted by
  * another, so a run detached from the client (`nohup`, `setsid`, a shell that exited) or outliving
  * it no longer finds the client among its ancestors. A process table that cannot be read holds
@@ -310,7 +310,7 @@ export function claudeCrewClient(
 ): () => boolean {
   const client = Number(env.CLAUDE_PID);
   if (
-    env.CLAUDE_CODE_ENTRYPOINT !== INFINITARY_ENTRYPOINT ||
+    env.CLAUDE_CODE_ENTRYPOINT !== HEYGM_ENTRYPOINT ||
     !Number.isInteger(client) ||
     client <= 1
   )
@@ -665,7 +665,7 @@ export function inputSpent(rows: readonly TokenUsage[]): { spent: number; last: 
  */
 export function workspaceClaudeEnv(base: NodeJS.ProcessEnv = hostEnv()): NodeJS.ProcessEnv {
   const env = Object.fromEntries(
-    Object.entries(base).filter(([key]) => !/^(CLAUDE|INFINITARY_)/.test(key)),
+    Object.entries(base).filter(([key]) => !/^(CLAUDE|HEYGM_)/.test(key)),
   );
   return { ...env, CLAUDE_CODE_MAX_RETRIES: String(LIMITS.retries) };
 }
@@ -674,7 +674,7 @@ export function workspaceClaudeEnv(base: NodeJS.ProcessEnv = hostEnv()): NodeJS.
  * HOME: on a Mac an account folder's sign-in sits in that home's Keychain, and under the case home
  * the client cannot reach it and answers "Not logged in" before any request. The case home is the HOME
  * of each command the client runs, through the case's shell prefix (`shellPrograms`), and the
- * Infinitary builder's personal folder (`personalRoot`).
+ * HeyGM builder's personal folder (`personalRoot`).
  *
  * Every seat runs the manifest's client: unnamed, each would resolve the newest one installed, and the
  * client updates itself. Every seat turns the client's advisor off: Claude Code 2.1.356 adds it to
@@ -690,8 +690,8 @@ export function comparisonClientEnv(
   return {
     ...workspaceClaudeEnv(base),
     ...gate,
-    INFINITARY_DATA: join(out, ".no-app"),
-    INFINITARY_CLAUDE_CLI: client,
+    HEYGM_DATA: join(out, ".no-app"),
+    HEYGM_CLAUDE_CLI: client,
     CLAUDE_CODE_DISABLE_ADVISOR_TOOL: "1",
   };
 }
@@ -704,7 +704,7 @@ export async function comparisonClientHolds(
   client: ComparisonClient,
   base: NodeJS.ProcessEnv = hostEnv(),
 ): Promise<boolean> {
-  const check = await checkClaudeClient({ ...workspaceClaudeEnv(base), INFINITARY_CLAUDE_CLI: client.executable });
+  const check = await checkClaudeClient({ ...workspaceClaudeEnv(base), HEYGM_CLAUDE_CLI: client.executable });
   return check.state === "ready" && check.version === client.version;
 }
 export function evaluationLimits(evaluation: EvaluationModule): Limits {
@@ -1625,7 +1625,7 @@ export function claudeConnection(
   plain = false,
   comparison = false,
 ): SeatConnection {
-  const seat = stoppableClient(plain ? plainClaudeQuery : comparison ? infinitaryClaudeQuery : sdkQuery);
+  const seat = stoppableClient(plain ? plainClaudeQuery : comparison ? heygmClaudeQuery : sdkQuery);
   return {
     factory: createClaudeSessionFactory({ configDir: folder, clock, env, query: seat.query, ...(comparison ? { log: () => {} } : {}) }),
     binding: { backend: "claude", accountId: role.accountId },

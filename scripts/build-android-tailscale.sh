@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds the Android app's Tailscale device (android/tailscale, a tsnet wrapper; docs/android-build.md, "Tailscale")
-# as libinfinitary_tailscale.so for arm64-v8a, armeabi-v7a and x86_64, laid out as a jniLibs folder.
+# as libheygm_tailscale.so for arm64-v8a, armeabi-v7a and x86_64, laid out as a jniLibs folder.
 #
 # Every library is linked for 16 KB pages, which Play requires of apps targeting Android 15 and later, and Tailscale's
 # log upload is compiled out (-tags ts_omit_logtail), as the iPhone's build does. Go comes from android/tailscale/go.mod,
@@ -14,7 +14,7 @@ set -euo pipefail
 NDK_VERSION="28.2.13676358"
 MIN_API=29
 ABIS=(arm64-v8a armeabi-v7a x86_64)
-LIBRARY="libinfinitary_tailscale.so"
+LIBRARY="libheygm_tailscale.so"
 
 OUT_DIR=""
 SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"

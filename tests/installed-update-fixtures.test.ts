@@ -66,7 +66,7 @@ async function archiveAt(root: string, version: string, corrupt = false): Promis
 // stderr. Exercise the fixture's actual command runner without invoking Apple,
 // a signature tool, or any keychain; the child only replays that observed result.
 it("retains stdout, status and signal when a verification command fails", () => {
-  const reason = "Infinitary.app does not have a ticket stapled to it.";
+  const reason = "HeyGM.app does not have a ticket stapled to it.";
   expect(() =>
     runInstallerCommand(
       process.execPath,
@@ -100,7 +100,7 @@ it("retains stdout, status and signal when a verification command fails", () => 
 // build validated, offline, and must fail on a missing, changed or unreadable one.
 it("requires the installed stapled ticket to match the build-validated ticket without a live lookup", () => {
   const root = scratchDir("inf-installed-ticket-");
-  const app = join(root, "Infinitary.app");
+  const app = join(root, "HeyGM.app");
   const ticket = join(app, "Contents/CodeResources");
   const archive = join(root, "fixture.zip");
   mkdirSync(dirname(ticket), { recursive: true });
@@ -114,7 +114,7 @@ it("requires the installed stapled ticket to match the build-validated ticket wi
       `
 import sys, zipfile
 with zipfile.ZipFile(sys.argv[1], "w") as archive:
-    archive.write(sys.argv[2], "Infinitary.app/Contents/CodeResources")
+    archive.write(sys.argv[2], "HeyGM.app/Contents/CodeResources")
 `,
       archive,
       ticket,
@@ -200,7 +200,7 @@ it("resets the configured download cache without deleting another cache owner's 
     copyFileSync(archive, downloaded);
     const fileInfo = {
       url: new URL(
-        `https://github.com/infinitary-labs/infinitary/releases/download/v${versions.alphaAfter}/${name}`,
+        `https://github.com/tedsimonian/heygm/releases/download/v${versions.alphaAfter}/${name}`,
       ),
       info: {
         url: name,
@@ -260,7 +260,7 @@ describe("installed-update observations", () => {
   it("keeps ShipIt's logs from the scratch home and records each install stage once", () => {
     const home = scratchDir("shipit-home-");
     const evidence = scratchDir("shipit-evidence-");
-    const appId = "com.getinfinitary.infinitary";
+    const appId = "com.heygm.heygm";
     const cache = shipItCache(home, appId);
     // The layout Squirrel.Mac left in run 40463274324: a staged update folder beside its logs.
     mkdirSync(join(cache, "update.apD0xjr"), { recursive: true });
@@ -304,7 +304,7 @@ describe("installed-update observations", () => {
 
   it("reads one archive when replacement occurs between the ASAR reader's opens", async () => {
     const root = scratchDir("inf-installed-version-");
-    const app = join(root, "Infinitary.app");
+    const app = join(root, "HeyGM.app");
     const live = join(app, "Contents/Resources/app.asar");
     const snapshot = join(root, "observation.asar");
     mkdirSync(dirname(live), { recursive: true });
@@ -334,7 +334,7 @@ describe("installed-update observations", () => {
 
   it("reports a missing replacement as unobserved and still rejects malformed content", async () => {
     const root = scratchDir("inf-installed-version-refusal-");
-    const app = join(root, "Infinitary.app");
+    const app = join(root, "HeyGM.app");
     const live = join(app, "Contents/Resources/app.asar");
     const snapshot = join(root, "observation.asar");
     expect(readInstalledVersion(app, snapshot)).toBeUndefined();
@@ -349,7 +349,7 @@ describe("installed-update observations", () => {
   it("checks the real handover and refuses a missing or reopened recovery copy", async () => {
     const root = realpathSync(scratchDir("inf-installed-handover-"));
     const from = join(root, "firstmate-3000");
-    const to = join(root, "infinitary");
+    const to = join(root, "heygm");
     seedSavedWork(from);
     const result = await runMove(
       { from, to },

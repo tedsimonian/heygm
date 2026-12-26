@@ -27,7 +27,7 @@ runs:
         left=$(git merge-base "$FROM" HEAD)
         base=$left
         # A practice version, the app's rehearsal of the next batch, is
-        # published at refs/infinitary/practice/<id> only for a change told to
+        # published at refs/heygm/practice/<id> only for a change told to
         # rebuild on it, and goes into the batch behind the changes it carries
         # (docs/forge.md, "A change rebuilt while it waits"). No checkout
         # fetches that ref, so the remote lists it; its commit is already here
@@ -42,7 +42,7 @@ runs:
           echo "::add-mask::$auth"
           for try in 1 2 3; do
             if listed=$(GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.${GITHUB_SERVER_URL:-https://github.com}/.extraheader" \
-              GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" git ls-remote origin 'refs/infinitary/practice/*'); then
+              GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" git ls-remote origin 'refs/heygm/practice/*'); then
               practice=$(printf '%s\n' "$listed" | cut -f1)
               break
             fi
@@ -53,7 +53,7 @@ runs:
             sleep $((try * ${PRACTICE_LIST_PAUSE_SECONDS:-10}))
           done
         fi
-        for batch in $(git for-each-ref --format='%(objectname)' refs/remotes/origin/infinitary-batch/) $practice; do
+        for batch in $(git for-each-ref --format='%(objectname)' refs/remotes/origin/heygm-batch/) $practice; do
           if [ "$batch" != "$base" ] && git merge-base --is-ancestor "$base" "$batch" 2>/dev/null && git merge-base --is-ancestor "$batch" HEAD 2>/dev/null; then
             base=$batch
           fi

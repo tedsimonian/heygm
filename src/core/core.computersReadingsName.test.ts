@@ -22,8 +22,8 @@ afterEach(async () => {
 // computer goes by its name there, and its id stays null.
 it("labels the first mate's own computer in the computers readings by its name", async () => {
   vi.stubEnv("PI_OFFLINE", "1");
-  vi.stubEnv("INFINITARY_DEVICE_NAME", "Mac mini");
-  core = await startCore(fakeHost(scratchDir("infinitary-readings-name-")).host);
+  vi.stubEnv("HEYGM_DEVICE_NAME", "Mac mini");
+  core = await startCore(fakeHost(scratchDir("heygm-readings-name-")).host);
   core.services.ticker.stop();
   const view = await core.dispatch("inf:computers:resources", []);
   expect(view.computers.map(({ computerId, label }) => ({ computerId, label }))).toEqual([

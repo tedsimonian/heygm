@@ -32,24 +32,22 @@ test("a computer closed during a reset hears it was removed once it opens again"
   let leftover: string[] = [];
   try {
     // Each system confirmation is a stand-in here, never a real prompt.
-    const home = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: HOME } });
+    const home = await launchSecrets({ env: { HEYGM_DEVICE_NAME: HOME } });
     opened.push(home);
     const record = `${home.userDataDir}${RESET_REMOVALS_SUFFIX}`;
     leftover = [`${home.userDataDir}${RESET_MARK_SUFFIX}`, record];
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
-    const studio = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: STUDIO } });
+    const invite = await home.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
+    const studio = await launchSecrets({ env: { HEYGM_DEVICE_NAME: STUDIO } });
     opened.push(studio);
     // Joining starts the window over, so its answer may never return to this page.
     await studio.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.heygm.devices.join(link);
     }, invite.link);
     await expect(studio.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
       "in-reach",
     );
-    const studioId = (await home.page.evaluate(() => window.infinitary.devices.list())).find(
+    const studioId = (await home.page.evaluate(() => window.heygm.devices.list())).find(
       (device) => device.name === STUDIO,
     )?.id;
     expect(studioId).toBeDefined();
@@ -58,7 +56,7 @@ test("a computer closed during a reset hears it was removed once it opens again"
       await studio.close();
       await expect
         .poll(async () =>
-          (await home.page.evaluate(() => window.infinitary.devices.list())).some(
+          (await home.page.evaluate(() => window.heygm.devices.list())).some(
             (device) => device.name === STUDIO && device.controlling,
           ),
         )
@@ -68,7 +66,7 @@ test("a computer closed during a reset hears it was removed once it opens again"
       });
       const exited = new Promise<void>((done) => home.app.process().once("exit", () => done()));
       await home.page.getByRole("button", { name: "Settings" }).click();
-      const row = settingRow(home.page, "reset-infinitary");
+      const row = settingRow(home.page, "reset-heygm");
       await row.getByRole("button", { name: m.settingsGeneralResetButton(), exact: true }).click();
       await row.getByRole("button", { name: m.settingsGeneralReset(), exact: true }).click();
       await exited;
@@ -89,7 +87,7 @@ test("a computer closed during a reset hears it was removed once it opens again"
       const back = await launchSecrets({
         userDataDir: studio.userDataDir,
         homeDir: studio.homeDir,
-        env: { INFINITARY_DEVICE_NAME: STUDIO },
+        env: { HEYGM_DEVICE_NAME: STUDIO },
         startsOver: true,
       });
       opened.push(back);
@@ -99,7 +97,7 @@ test("a computer closed during a reset hears it was removed once it opens again"
         .poll(
           () =>
             unlessReplaced(
-              back.page.evaluate(() => window.infinitary.devices.thisMac()),
+              back.page.evaluate(() => window.heygm.devices.thisMac()),
               "the page was replaced",
             ),
           { timeout: 60_000 },
@@ -116,7 +114,7 @@ test("a computer closed during a reset hears it was removed once it opens again"
       })?.text;
       expect(said).toBeDefined();
       const lines = async () =>
-        (await fresh.page.evaluate(() => window.infinitary.feed.recent())).map((line) => line.text);
+        (await fresh.page.evaluate(() => window.heygm.feed.recent())).map((line) => line.text);
       await expect.poll(lines, { timeout: 90_000 }).toContain(said);
       expect((await lines()).filter((line) => line === said)).toHaveLength(1);
       expect(existsSync(record)).toBe(false);

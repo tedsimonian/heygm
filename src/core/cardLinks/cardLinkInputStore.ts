@@ -8,7 +8,7 @@ import type { Ballot } from "./voteQuestions";
  * share service held at the last owner read, and what each link's copy offered votes on. Strangers' words live here
  * and nowhere else: `CardLinkInputStore` is the only writer, `CardLinkInput` the only reader, and no published view,
  * prompt, search or report reads these tables. Rows outlive their link, so the author keeps what came in after the link
- * ends; they go with their card when Purge task data removes it, and with the database on Reset Infinitary. Empty on
+ * ends; they go with their card when Purge task data removes it, and with the database on Reset HeyGM. Empty on
  * every existing install; dropping the three tables reverses it (docs/saved-data-compatibility.md, "Card links").
  */
 export function addCardLinkInput(db: AppDatabase): void {

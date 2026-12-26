@@ -71,9 +71,9 @@ mkdir -p "$SIGNING_HOME"
 # Even inside this disposable guest, signing tools get an explicit scratch
 # home and material folder, never the provisioning user's own home.
 signing_tool() {
-  /usr/bin/env HOME="$SIGNING_HOME" INFINITARY_LOCAL_CODESIGN_DIR="$SIGNING_HOME/material" "$@"
+  /usr/bin/env HOME="$SIGNING_HOME" HEYGM_LOCAL_CODESIGN_DIR="$SIGNING_HOME/material" "$@"
 }
-sudo -n /usr/bin/env HOME="$SIGNING_HOME" INFINITARY_LOCAL_CODESIGN_DIR="$SIGNING_HOME/material" codesign -f -s - "$AGENT"
+sudo -n /usr/bin/env HOME="$SIGNING_HOME" HEYGM_LOCAL_CODESIGN_DIR="$SIGNING_HOME/material" codesign -f -s - "$AGENT"
 signing_tool codesign -v "$AGENT"
 REQUIREMENT="$(signing_tool codesign -d -r- "$AGENT" 2>&1 | sed -n 's/^# designated => //p')"
 [[ "$REQUIREMENT" == cdhash* ]]
@@ -114,7 +114,7 @@ signing_tool security find-identity -v -p codesigning | grep '^ *0 valid identit
 
 # A warm pnpm store and Playwright's window recorder, from the working copy
 # image.sh bundled, so each job's install only links.
-WARM="$HOME/warm/Application Support/infinitary"
+WARM="$HOME/warm/Application Support/heygm"
 mkdir -p "$WARM"
 git -C "$WARM" init -q
 git -C "$WARM" fetch -q "$SHARE/repo.bundle" HEAD

@@ -96,7 +96,7 @@ const versionTold = (voice: VoiceStandIn) =>
 
 async function keepFirstmateOnStandIn(page: Page): Promise<void> {
   await page.evaluate(() =>
-    window.infinitary.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
+    window.heygm.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
   );
 }
 
@@ -105,7 +105,7 @@ test("a call's voice picks, types and presses on the card in front, and presses 
   standIn = new VoiceStandIn();
   const voice = standIn;
   const url = await voice.start();
-  const userDataDir = scratchDir("infinitary-call-presses-");
+  const userDataDir = scratchDir("heygm-call-presses-");
   seedAccountRegistry(userDataDir, [seedGrokSubscription(userDataDir)]);
   const db = openDatabase(userDataDir);
   try {
@@ -155,7 +155,7 @@ test("a call's voice picks, types and presses on the card in front, and presses 
   launched = await launchApp({
     userDataDir,
     withMockProvider: true,
-    env: { INFINITARY_LIVE_VOICE_GROK_URL: url },
+    env: { HEYGM_LIVE_VOICE_GROK_URL: url },
   });
   const { page } = launched;
   await keepFirstmateOnStandIn(page);

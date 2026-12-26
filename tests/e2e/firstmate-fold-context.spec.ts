@@ -148,7 +148,7 @@ const rowsOf = (context: Context, name: string) => (context[name] ?? []) as Row[
 const toolsOf = (body: string) => (JSON.parse(body) as { tools?: unknown }).tools;
 
 test("a fold is followed by one compact context that keeps every instruction, and a new conversation gets it whole", async () => {
-  const userDataDir = scratchDir("infinitary-fold-context-");
+  const userDataDir = scratchDir("heygm-fold-context-");
   seed(userDataDir);
   const provider = await startMockProvider({
     scenarios: [contextOverflow, renameTask, keepsWorking],

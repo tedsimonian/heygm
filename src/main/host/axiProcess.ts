@@ -3,7 +3,7 @@ import { utilityProcess } from "electron";
 import { stopsWithoutWaiting } from "./stopWithoutWaiting";
 
 /**
- * The process that runs one task command (`infinitary-browser-axi`,
+ * The process that runs one task command (`heygm-browser-axi`,
  * docs/axi-commands.md "The channel"), as a utility process: axi-sdk-js
  * writes `process.exitCode`, so it never runs in the app's own process, and
  * the packaged app's run-as-node fuse is off, so Node's own `fork` would
@@ -16,7 +16,7 @@ export function createAxiProcessSpawner(entryPath: string): HostChildSpawner {
     spawn: (): HostChildProcess => {
       const child = stopsWithoutWaiting(
         utilityProcess.fork(entryPath, [], {
-          serviceName: "Infinitary Task Command",
+          serviceName: "HeyGM Task Command",
           stdio: "ignore",
         }),
       );

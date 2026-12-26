@@ -69,7 +69,7 @@ export async function sweep({ gh, day, agreed = false }) {
  */
 export async function commitServed(address, commit) {
   const run = promisify(execFile);
-  const dir = await mkdtemp(join(tmpdir(), "infinitary-registry-"));
+  const dir = await mkdtemp(join(tmpdir(), "heygm-registry-"));
   // A partial clone would otherwise fetch a missing commit from the server by its id.
   const env = { ...process.env, GIT_NO_LAZY_FETCH: "1", GIT_TERMINAL_PROMPT: "0" };
   try {

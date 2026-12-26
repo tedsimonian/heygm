@@ -119,6 +119,6 @@ export const SAMPLE_WINDOWS_HOOKS = {
  */
 export const SAMPLE_SIGNING_KEY = "MCowBQYDK2VwAyEA+vpUobFW79V6TujW69DAlIu1UCCpmFq+V35Huy9OOGA=";
 export const SAMPLE_ADDRESS = {
-  address: "https://policy.example.com/infinitary/policy.json",
+  address: "https://policy.example.com/heygm/policy.json",
   refreshMinutes: 60,
 };
