@@ -477,6 +477,7 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/gameAssets/engines.ts": 27,
   "src/core/gameAssets/importAssets.ts": 12,
   "src/core/gameAssets/licenses.ts": 8,
+  "src/core/gameAssets/lineup.ts": 6,
   "src/core/gameAssets/packs.ts": 45,
   "src/core/gameAssets/records.ts": 12,
   "src/core/gameAssets/work.ts": 9,
