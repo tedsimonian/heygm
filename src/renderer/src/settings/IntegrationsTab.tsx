@@ -3,6 +3,7 @@ import { DISCORD_APPLICATIONS_PAGE, DISCORD_NAME } from "@shared/discord";
 import { hostOfSignInKey } from "@shared/forgeAccounts";
 import { isServerIntegration } from "@shared/forgeKinds";
 import type { ForgeSignInView, ForgesView } from "@shared/forges";
+import { GAME_TOOLS } from "@shared/gameTools";
 import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import {
@@ -60,7 +61,13 @@ import {
   needsSetup,
   useGoogleAim,
 } from "./GoogleRowAsides";
-import { McpAddForm, type McpFormWait, McpSignInWait, takeMcpFormAttempt } from "./McpAddForm";
+import {
+  McpAddForm,
+  type McpFormPreset,
+  type McpFormWait,
+  McpSignInWait,
+  takeMcpFormAttempt,
+} from "./McpAddForm";
 import { McpCommandEditor } from "./McpCommandEditor";
 import { OutsideDataRow } from "./OutsideDataRow";
 import { PrivateSitesSection } from "./PrivateSitesSection";
@@ -138,10 +145,9 @@ export function IntegrationsTab() {
   const xChip = useRef<HTMLButtonElement>(null);
   const discordChip = useRef<HTMLButtonElement>(null);
   /** What the MCP form opens with - a pick, or a card's server - and whether it connects at once. */
-  const [mcpPreset, setMcpPreset] = useState<{ server: IntegrationMcpAdd; go: boolean } | null>(
-    null,
-  );
+  const [mcpPreset, setMcpPreset] = useState<McpFormPreset | null>(null);
   const mcpForm = useRef(0);
+  const gameChip = useRef<HTMLButtonElement | null>(null);
   /** Slack's setup takes the MCP form's place, with the name a card asked for (docs/integrations.md, "Slack"). */
   const [slackSetup, setSlackSetup] = useState<{ name?: string } | null>(null);
   /** X's setup, in the form's place as Slack's is (docs/integrations.md, "X"). */
@@ -384,7 +390,7 @@ export function IntegrationsTab() {
     setBrowser(null);
     void window.heygm.integrations.cancelSignIn().then(setView);
   };
-  const openMcpForm = useCallback((preset: { server: IntegrationMcpAdd; go: boolean } | null) => {
+  const openMcpForm = useCallback((preset: McpFormPreset | null) => {
     setError(null);
     // The form it replaces may still wait on its own sign-in, whose page
     // names another server: the new form offers Connect rather than the old
@@ -487,7 +493,9 @@ export function IntegrationsTab() {
         ? xChip
         : discordSetup
           ? discordChip
-          : addChip
+          : mcpPreset?.tool
+            ? gameChip
+            : addChip
     ).current?.focus();
   };
 
@@ -1258,6 +1266,39 @@ export function IntegrationsTab() {
                     <span>{m.integrationsDiscordChip()}</span>
                   </button>
                 )}
+              </div>
+            )}
+            {mcpAddable && (
+              <div className="fm-connect-chips" data-connect-chips="game-tools">
+                <span className="fm-connect-chips-name">{m.settingsIntegrationsGameTools()}</span>
+                {GAME_TOOLS.filter(
+                  (tool) =>
+                    tool.setup !== "key" ||
+                    tool.keyVariable !== undefined ||
+                    !isView(thisMac) ||
+                    thisMac.mcpWebKeys === true,
+                ).map((tool) => (
+                  <button
+                    key={tool.id}
+                    type="button"
+                    className="fm-connect-chip"
+                    data-integration-game-tool={tool.id}
+                    aria-label={m.integrationsMcpAdd({ name: tool.name })}
+                    onClick={(event) => {
+                      gameChip.current = event.currentTarget;
+                      // Another account, or another project, asks for its own name first.
+                      const again = view.integrations.some((row) => row.name === tool.name);
+                      openMcpForm({
+                        server: { name: again ? "" : tool.name, runs: tool.runs },
+                        go: tool.setup === "connect" && !again,
+                        tool,
+                      });
+                    }}
+                  >
+                    <ChipLead name={tool.name} plus={plusIcon} />
+                    <span>{tool.name}</span>
+                  </button>
+                ))}
               </div>
             )}
             {adding && slackSetup && (

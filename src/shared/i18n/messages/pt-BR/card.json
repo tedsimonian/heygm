@@ -403,6 +403,7 @@
   "cardHeadingWhatChanged": "O que mudou",
   "cardHeadingWhy": "Por quê",
   "cardIntegrationAskAccount": "Conectado como {account}.",
+  "cardIntegrationAskPaid": "Isto pode usar seus créditos de {place} ou custar dinheiro, então pergunta toda vez.",
   "cardKnowledgeConceptRef": "Conceito {id}: {title}",
   "cardKnowledgeFindingRef": "Constatação {id}: {title}",
   "cardKnowledgeRetired": "Desativado",

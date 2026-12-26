@@ -424,6 +424,7 @@
   "cardHeadingWhatChanged": "Co się zmieniło",
   "cardHeadingWhy": "Dlaczego",
   "cardIntegrationAskAccount": "Zalogowano jako {account}.",
+  "cardIntegrationAskPaid": "To może zużyć twoje kredyty {place} albo kosztować, dlatego pyta za każdym razem.",
   "cardKnowledgeConceptRef": "Pojęcie {id}: {title}",
   "cardKnowledgeFindingRef": "Ustalenie {id}: {title}",
   "cardKnowledgeRetired": "Wycofane",

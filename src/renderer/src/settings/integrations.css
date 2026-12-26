@@ -66,8 +66,9 @@
   color: var(--fg-1);
 }
 
-/* A tool the place marks destructive: no group press sets it. */
-.fm-integrations-action-destructive {
+/* A tool the place marks destructive, or one that costs money: no group press sets either. */
+.fm-integrations-action-destructive,
+.fm-integrations-action-paid {
   display: inline-flex;
   margin-inline-start: var(--space-2);
   vertical-align: middle;

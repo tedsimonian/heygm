@@ -1247,6 +1247,7 @@
     <string name="cardHeadingWhatChanged">Co se změnilo</string>
     <string name="cardHeadingWhy">Proč</string>
     <string name="cardIntegrationAskAccount">Přihlášeno jako %1$s.</string>
+    <string name="cardIntegrationAskPaid">Může to spotřebovat vaše kredity %1$s nebo vás stát peníze, proto se to pokaždé zeptá.</string>
     <string name="cardKnowledgeConceptRef">Pojem %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">Zjištění %1$s: %2$s</string>
     <string name="cardKnowledgeRetired">Vyřazeno</string>
@@ -3300,6 +3301,11 @@
     <string name="integrationsForgeSignInUseReason">Aplikace HeyGM používá vaše přihlášení ke službě %1$s pro vaše tamní projekty.</string>
     <string name="integrationsForgeSignInUseResult">Token uložený jen v paměti aplikace HeyGM</string>
     <string name="integrationsForgeSignedIn">Přihlášeno ke službě %1$s.</string>
+    <string name="integrationsGameBlender">Vyžaduje Blender 5.1 nebo novější s doplňkem MCP od Blender Lab a program uv. Místo &lt;mcp folder&gt; zadejte složku mcp ze své kopie jeho serveru. Může v Blenderu spouštět kód, proto pracujte s kopií souboru.</string>
+    <string name="integrationsGameElevenLabs">Vyžaduje program uv. Vytvořené zvuky se ukládají na plochu, pokud úkol neurčí jinou složku.</string>
+    <string name="integrationsGameGodot">Vyžaduje Godot 4.7 nebo novější, program uv a doplněk Godot AI 4.6.4 zapnutý ve vašem projektu. Otevřete projekt a pak se připojte.</string>
+    <string name="integrationsGameUnity">Vyžaduje Unity 6 nebo novější, Unity CLI a jeho balíček Pipeline ve vašem projektu. Místo &lt;project folder&gt; zadejte složku svého projektu.</string>
+    <string name="integrationsGameUnreal">Vyžaduje Unreal Engine 5.8 nebo novější se zapnutým pluginem Unreal MCP. Otevřete projekt, spusťte jeho server MCP a pak se připojte.</string>
     <string name="integrationsGoogleAccountGone">Tento účet Google už není připojený.</string>
     <string name="integrationsGoogleAccountTaken">Účet %1$s už je připojený. Na stránce Google vyberte účet, který chcete přidat.</string>
     <string name="integrationsGoogleAgentOn">Google teď váš klient přijímá.</string>
@@ -3399,11 +3405,19 @@
     <string name="integrationsMcpGrantUpdateView">Než schválíte místní příkaz MCP, aktualizujte aplikaci, ve které je otevřené Nastavení.</string>
     <string name="integrationsMcpHeld">Zadrženo vaší organizací</string>
     <string name="integrationsMcpHeldDetail">Podle politiky vaší organizace lze server MCP na tomto počítači používat jen na adrese localhost nebo 127.0.0.1 s portem od 1024 do 65535, takže se tento server nespustí. Odeberte ho, nebo ho přidejte znovu s takovou adresou.</string>
+    <string name="integrationsMcpKey">Klíč</string>
     <string name="integrationsMcpKeyGoneRemove">Klíč, který potřebuje, už v Tajných údajích není. Odeberte %1$s a přidejte ho znovu i s klíči.</string>
     <string name="integrationsMcpKeyGoneSignIn">Klíč, který potřebuje, už v Tajných údajích není. Přihlaste se k %1$s znovu.</string>
+    <string name="integrationsMcpKeyHint">Zkopírujte ho ze svého účtu na webu %1$s. HeyGM ho uchová v Tajných údajích a použije jen pro %1$s.</string>
     <string name="integrationsMcpKeyLocked">Tajné údaje jsou zamčené. Odemkněte je v Nastavení → Tajné údaje.</string>
+    <string name="integrationsMcpKeyNoSecrets">%1$s má klíč uložený v Tajných údajích, které tento počítač nenabízí, takže se tu nemůže připojit.</string>
     <string name="integrationsMcpKeyNotReady">HeyGM se ještě nedokončil spouštění. Zkuste to znovu.</string>
+    <string name="integrationsMcpKeyOperation">Odeslat jeden požadavek do %1$s s vaším klíčem</string>
+    <string name="integrationsMcpKeyReason">%1$s odpovídá na volání nástroje</string>
+    <string name="integrationsMcpKeyRefused">%1$s tento klíč nepřijal. Zkopírujte ho znovu ze svého účtu a zkuste to ještě jednou.</string>
+    <string name="integrationsMcpKeyResult">Odpověď %1$s</string>
     <string name="integrationsMcpKeyUnreadable">Tajné údaje teď nešlo přečíst. Zkuste to znovu, a pokud se to opakuje, otevřete Nastavení → Tajné údaje.</string>
+    <string name="integrationsMcpKeysUnreadable">Aplikace HeyGM nemohla přečíst, který klíč používá který server, takže nic nezměnila.</string>
     <string name="integrationsMcpLoopbackRule">Podle politiky vaší organizace lze server MCP na tomto počítači používat jen na adrese localhost nebo 127.0.0.1 s portem od 1024 do 65535 uvedeným v adrese.</string>
     <string name="integrationsMcpLoopbackSignIn">Přihlášení serveru na adrese %1$s je na tomto počítači a podle politiky vaší organizace je dostupné jen na adrese localhost nebo 127.0.0.1 s portem od 1024 do 65535 uvedeným v adrese.</string>
     <string name="integrationsMcpNameTooLong">Nejvyšší počet znaků názvu: %1$s.</string>
@@ -8810,8 +8824,10 @@
     <string name="settingsIntegrationsFind">Najít akci</string>
     <string name="settingsIntegrationsFindNone">Žádná akce neodpovídá.</string>
     <string name="settingsIntegrationsFindPlaceholder">Název nebo slova</string>
+    <string name="settingsIntegrationsGameTools">Herní nástroje</string>
     <string name="settingsIntegrationsGroupAddedLater">Přidané později: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">Každá destruktivní akce má vlastní pravidlo; nastavte ho na jejím řádku</string>
+    <string name="settingsIntegrationsGroupAllPaid">Placené akce se vás vždy zeptají</string>
     <string name="settingsIntegrationsGroupChanges">Změny</string>
     <plurals name="settingsIntegrationsGroupDestructive">
         <item quantity="one">%1$s destruktivní akce má vlastní pravidlo</item>
@@ -8822,6 +8838,7 @@
     <string name="settingsIntegrationsGroupMixed">Smíšené: povoleno %1$s z %2$s</string>
     <string name="settingsIntegrationsGroupNoneOn">Chcete-li změnit schvalování této skupiny, zapněte některou akci</string>
     <string name="settingsIntegrationsGroupNote">Nastaví všechny akce v této skupině kromě destruktivních</string>
+    <string name="settingsIntegrationsGroupNotePaid">Nastaví všechny akce v této skupině kromě destruktivních a placených</string>
     <string name="settingsIntegrationsGroupNoteSends">Odesílání se dostane k jiným lidem, proto se tím všechna nastaví na „Zeptá se vás“; jednotlivé odesílání povolte na jeho vlastním řádku</string>
     <string name="settingsIntegrationsGroupReads">Čtení</string>
     <string name="settingsIntegrationsGroupRuleLabel">%1$s: %2$s</string>
@@ -8838,6 +8855,8 @@
     <string name="settingsIntegrationsLeaveProjectsWaiting">Nechat je čekat a odebrat</string>
     <string name="settingsIntegrationsMcpAdd">Server MCP</string>
     <string name="settingsIntegrationsMoveProjects">Přesunout je na účet %1$s a odebrat</string>
+    <string name="settingsIntegrationsPaid">Stojí kredity</string>
+    <string name="settingsIntegrationsPaidNote">Může vás to stát peníze, proto se vás to vždy zeptá</string>
     <string name="settingsIntegrationsPauseDetail">Nikdo k němu nemá přístup, dokud ho neobnovíte</string>
     <string name="settingsIntegrationsPaused">pozastaveno</string>
     <string name="settingsIntegrationsPlace">Zde vždy povoleno</string>

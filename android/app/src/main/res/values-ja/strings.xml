@@ -1085,6 +1085,7 @@
     <string name="cardHeadingWhatChanged">変更内容</string>
     <string name="cardHeadingWhy">理由</string>
     <string name="cardIntegrationAskAccount">%1$sとしてサインイン済みです。</string>
+    <string name="cardIntegrationAskPaid">%1$s のクレジットを使うか、料金がかかることがあるため、毎回確認します。</string>
     <string name="cardKnowledgeConceptRef">概念 %1$s：%2$s</string>
     <string name="cardKnowledgeFindingRef">知見 %1$s：%2$s</string>
     <string name="cardKnowledgeRetired">廃止</string>
@@ -2988,6 +2989,11 @@
     <string name="integrationsForgeSignInUseReason">HeyGM は %1$s のプロジェクトのために %1$s のサインインを使います。</string>
     <string name="integrationsForgeSignInUseResult">HeyGM のメモリにだけ置かれるトークン</string>
     <string name="integrationsForgeSignedIn">%1$s にサインインしました。</string>
+    <string name="integrationsGameBlender">Blender Lab の MCP アドオンを入れた Blender 5.1 以降と uv プログラムが必要です。&lt;mcp folder&gt; を、手元のサーバーのコピーにある mcp フォルダーに置き換えてください。Blender でコードを実行できるため、ファイルのコピーで作業してください。</string>
+    <string name="integrationsGameElevenLabs">uv プログラムが必要です。作成した音声は、タスクで別のフォルダーを指定しない限りデスクトップに保存されます。</string>
+    <string name="integrationsGameGodot">Godot 4.7 以降、uv プログラム、プロジェクトでオンにした Godot AI アドオン 4.6.4 が必要です。プロジェクトを開いてから接続してください。</string>
+    <string name="integrationsGameUnity">Unity 6 以降、Unity CLI、プロジェクト内の Pipeline パッケージが必要です。&lt;project folder&gt; をプロジェクトのフォルダーに置き換えてください。</string>
+    <string name="integrationsGameUnreal">Unreal MCP プラグインをオンにした Unreal Engine 5.8 以降が必要です。プロジェクトを開いて MCP サーバーを起動してから接続してください。</string>
     <string name="integrationsGoogleAccountGone">その Google アカウントは接続されていません。</string>
     <string name="integrationsGoogleAccountTaken">%1$s はすでに接続されています。Google のページで追加したいアカウントを選んでください。</string>
     <string name="integrationsGoogleAgentOn">Google がクライアントを受け付けるようになりました。</string>
@@ -3075,11 +3081,19 @@
     <string name="integrationsMcpGrantUpdateView">ローカル MCP コマンドを承認する前に、設定を表示しているアプリを更新してください。</string>
     <string name="integrationsMcpHeld">組織が停止中</string>
     <string name="integrationsMcpHeldDetail">組織のポリシーでは、このコンピューター上の MCP サーバーには localhost または 127.0.0.1 の、1024 から 65535 までのポートでしか接続しません。そのため、このサーバーは起動しません。削除するか、そのようなアドレスで追加し直してください。</string>
+    <string name="integrationsMcpKey">キー</string>
     <string name="integrationsMcpKeyGoneRemove">必要なキーがシークレットに保管されていません。%1$s を削除し、キーと一緒にもう一度追加してください。</string>
     <string name="integrationsMcpKeyGoneSignIn">必要なキーがシークレットに保管されていません。%1$s にもう一度サインインしてください。</string>
+    <string name="integrationsMcpKeyHint">%1$s のウェブサイトのアカウントからコピーしてください。HeyGM はシークレットに保管し、%1$s にだけ使います。</string>
     <string name="integrationsMcpKeyLocked">シークレットがロックされています。設定 → シークレットでロックを解除してください。</string>
+    <string name="integrationsMcpKeyNoSecrets">%1$s のキーはシークレットに保管されますが、このコンピュータではシークレットを使えないため、ここでは接続できません。</string>
     <string name="integrationsMcpKeyNotReady">HeyGM の起動がまだ終わっていませんでした。もう一度お試しください。</string>
+    <string name="integrationsMcpKeyOperation">あなたのキーで %1$s にリクエストを 1 件送信</string>
+    <string name="integrationsMcpKeyReason">%1$s がツールの呼び出しに応答</string>
+    <string name="integrationsMcpKeyRefused">%1$s がそのキーを受け付けませんでした。アカウントからもう一度コピーして、やり直してください。</string>
+    <string name="integrationsMcpKeyResult">%1$s の応答</string>
     <string name="integrationsMcpKeyUnreadable">今はシークレットを読み取れませんでした。もう一度お試しください。繰り返し起きる場合は、設定 → シークレットを開いてください。</string>
+    <string name="integrationsMcpKeysUnreadable">HeyGM は各サーバーが使うキーの記録を読み込めなかったため、何も変更しませんでした。</string>
     <string name="integrationsMcpLoopbackRule">組織のポリシーでは、このコンピューター上の MCP サーバーには、アドレスに 1024 から 65535 までのポートを書いた localhost または 127.0.0.1 でしか接続しません。</string>
     <string name="integrationsMcpLoopbackSignIn">%1$s にあるサーバーのサインインはこのコンピューター上にあります。組織のポリシーでは、アドレスに 1024 から 65535 までのポートを書いた localhost または 127.0.0.1 でしか接続しません。</string>
     <string name="integrationsMcpNameTooLong">名前は %1$s 文字以内にしてください。</string>
@@ -7976,8 +7990,10 @@
     <string name="settingsIntegrationsFind">操作を検索</string>
     <string name="settingsIntegrationsFindNone">一致する操作はありません。</string>
     <string name="settingsIntegrationsFindPlaceholder">名前または語句</string>
+    <string name="settingsIntegrationsGameTools">ゲーム制作ツール</string>
     <string name="settingsIntegrationsGroupAddedLater">後から追加: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">破壊的な操作はそれぞれ個別のルールのままです。各行で設定してください</string>
+    <string name="settingsIntegrationsGroupAllPaid">有料の操作は常に確認します</string>
     <string name="settingsIntegrationsGroupChanges">変更</string>
     <plurals name="settingsIntegrationsGroupDestructive">
         <item quantity="other">破壊的な%1$s件は個別のルールのまま</item>
@@ -7985,6 +8001,7 @@
     <string name="settingsIntegrationsGroupMixed">混在：%2$s件中%1$s件を許可</string>
     <string name="settingsIntegrationsGroupNoneOn">このグループの承認方法を変更するには、操作をオンにしてください</string>
     <string name="settingsIntegrationsGroupNote">このグループのすべての操作を設定します（破壊的な操作を除く）</string>
+    <string name="settingsIntegrationsGroupNotePaid">このグループのすべての操作を設定します（破壊的な操作と有料の操作を除く）</string>
     <string name="settingsIntegrationsGroupNoteSends">送信はほかの人に届くため、すべて「確認する」に設定します。許可するときは各行で個別に設定してください</string>
     <string name="settingsIntegrationsGroupReads">読み取り</string>
     <string name="settingsIntegrationsGroupRuleLabel">%1$s：%2$s</string>
@@ -7998,6 +8015,8 @@
     <string name="settingsIntegrationsLeaveProjectsWaiting">待たせたまま削除</string>
     <string name="settingsIntegrationsMcpAdd">MCP サーバー</string>
     <string name="settingsIntegrationsMoveProjects">%1$s に移して削除</string>
+    <string name="settingsIntegrationsPaid">クレジットを消費</string>
+    <string name="settingsIntegrationsPaidNote">料金がかかることがあるため、常に確認します</string>
     <string name="settingsIntegrationsPauseDetail">再開するまで誰もアクセスできません</string>
     <string name="settingsIntegrationsPaused">一時停止中</string>
     <string name="settingsIntegrationsPlace">ここでは常に許可</string>

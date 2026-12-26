@@ -17,6 +17,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Game checks.** HeyGM builds, tests and plays a game with a map before it asks the person to accept a version (`docs/game-map.md`).
 - **The GM.** The agent the person talks to is called the GM in every language.
 - **Game languages.** Added our own skill, `game-languages`, with a checker for a game's translation files.
+- **Game tools.** Settings → Integrations has buttons for Unity, Unreal Engine, Godot, Blender, PixelLab, Tripo, ElevenLabs and Meshy. Actions that may cost money always ask first (`docs/integrations.md`, "Game tools" and "Paid actions").
 
 ## Not changed yet
 

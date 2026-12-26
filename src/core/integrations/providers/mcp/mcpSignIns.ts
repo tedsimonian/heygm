@@ -52,6 +52,8 @@ type SignInWays = {
   restrict: () => boolean;
   now: () => number;
   ownAppPort: number;
+  /** Whether a server at an address takes a key the person typed in place of a sign-in (`webKeys.ts`). */
+  keyed: (id: string) => boolean;
 };
 
 /**
@@ -62,7 +64,7 @@ type SignInWays = {
  */
 export function mcpSignIns(
   options: Pick<McpIntegrationOptions, "root" | "keys" | "open" | "resolve">,
-  { servers, nameOf, networkOf, setHealth, reachOf, restrict, now, ownAppPort }: SignInWays,
+  { servers, nameOf, networkOf, setHealth, reachOf, restrict, now, ownAppPort, keyed }: SignInWays,
 ) {
   const signInStore = new McpSignInStore(options.root);
   // Undefined when the file is there but not a list of sign-ins: then no
@@ -114,6 +116,13 @@ export function mcpSignIns(
    * the row says so, and every request refuses until the person signs in.
    */
   const signedOut = (id: string): McpSignedOutError => {
+    // A kept key has no sign-in to make again; a later call or Check now tries it once more.
+    if (keyed(id)) {
+      setHealth(id, "unavailable");
+      return new McpSignedOutError(
+        `${nameOf(id)} did not accept its key. Remove it in Settings → Integrations and add it again with a new key.`,
+      );
+    }
     access.delete(id);
     setHealth(id, "needs_reauth");
     return new McpSignedOutError(

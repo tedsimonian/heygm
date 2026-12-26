@@ -382,6 +382,7 @@
   "cardHeadingWhatChanged": "Was sich geändert hat",
   "cardHeadingWhy": "Warum",
   "cardIntegrationAskAccount": "Angemeldet als {account}.",
+  "cardIntegrationAskPaid": "Das kann dein Guthaben bei {place} verbrauchen oder dich Geld kosten, daher fragt es jedes Mal.",
   "cardKnowledgeConceptRef": "Begriff {id}: {title}",
   "cardKnowledgeFindingRef": "Erkenntnis {id}: {title}",
   "cardKnowledgeRetired": "Zurückgezogen",

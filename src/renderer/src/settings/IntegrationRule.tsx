@@ -27,13 +27,13 @@ export function AskerLine({ integration }: { integration: IntegrationView }) {
   );
 }
 
-/** An action's rule button: a press moves it between Asks you and Always allowed. */
+/** An action's rule button: a press moves it between Asks you and Always allowed; a paid one only asks. */
 export function ActionRule({
   action,
   asker,
   onRule,
 }: {
-  action: Pick<IntegrationActionView, "name" | "label" | "rule" | "enabled">;
+  action: Pick<IntegrationActionView, "name" | "label" | "rule" | "enabled" | "paid">;
   asker?: string;
   onRule: (name: string, allowed: boolean) => void;
 }) {
@@ -45,15 +45,17 @@ export function ActionRule({
       className="fm-forges-state fm-integration-rule"
       data-integration-rule={action.rule}
       aria-label={`${action.label}: ${words}`}
-      off={!action.enabled}
+      off={!action.enabled || action.paid === true}
       note={
         !action.enabled
           ? m.settingsIntegrationsRuleOff()
-          : asker
-            ? m.settingsIntegrationsRuleNoteAsker({ asker })
-            : m.settingsIntegrationsRuleNote()
+          : action.paid
+            ? m.settingsIntegrationsPaidNote()
+            : asker
+              ? m.settingsIntegrationsRuleNoteAsker({ asker })
+              : m.settingsIntegrationsRuleNote()
       }
-      onClick={() => action.enabled && onRule(action.name, action.rule !== "allow")}
+      onClick={() => action.enabled && !action.paid && onRule(action.name, action.rule !== "allow")}
     >
       {words}
     </Button>

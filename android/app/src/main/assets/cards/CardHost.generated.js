@@ -37785,6 +37785,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Signed in as ${account}.`;
   }
+  function cardIntegrationAskPaid(input2) {
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قد يستخدم هذا اعتماداتك في ${place} أو يكلّفك مالًا، لذا يسألك في كل مرة.`;
+      case "cs":
+        return `Může to spotřebovat vaše kredity ${place} nebo vás stát peníze, proto se to pokaždé zeptá.`;
+      case "de":
+        return `Das kann dein Guthaben bei ${place} verbrauchen oder dich Geld kosten, daher fragt es jedes Mal.`;
+      case "es":
+        return `Esto puede gastar tus créditos de ${place} o costarte dinero, así que pregunta cada vez.`;
+      case "fr":
+        return `Ceci peut consommer vos crédits ${place} ou vous coûter de l’argent : une demande vous est faite à chaque fois.`;
+      case "ja":
+        return `${place} のクレジットを使うか、料金がかかることがあるため、毎回確認します。`;
+      case "ko":
+        return `${place} 크레딧을 쓰거나 비용이 들 수 있어서 매번 물어봐요.`;
+      case "pl":
+        return `To może zużyć twoje kredyty ${place} albo kosztować, dlatego pyta za każdym razem.`;
+      case "pt-BR":
+        return `Isto pode usar seus créditos de ${place} ou custar dinheiro, então pergunta toda vez.`;
+      case "ru":
+        return `Это может потратить ваши кредиты ${place} или стоить денег, поэтому спрашивает каждый раз.`;
+      case "vi":
+        return `Việc này có thể dùng tín dụng ${place} của bạn hoặc khiến bạn mất tiền, nên lần nào cũng hỏi.`;
+      case "zh-Hans":
+        return `这可能会使用你的 ${place} 点数或花费你的钱，因此每次都会询问。`;
+      case "zh-Hant":
+        return `這可能會使用你的 ${place} 點數或花費你的錢，因此每次都會詢問。`;
+      case "en-XA":
+        return `[Ţĥîš çáñ ûšé ýöûŕ ${place} çŕéðîţš öŕ çöšţ ýöû ɱöñéý, šö îţ ášķš éáçĥ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This can use your ‬${place}‮ credits or cost you money, so it asks each time.‬`;
+    }
+    return `This can use your ${place} credits or cost you money, so it asks each time.`;
+  }
   function cardKnowledgeConceptRef(input2) {
     const id2 = input2.id;
     const title = input2.title;
@@ -106757,6 +106793,181 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Signed in to ${name}.`;
   }
+  function integrationsGameBlender() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج إلى Blender 5.1 أو أحدث مع إضافة MCP من Blender Lab، وبرنامج uv. ضع مجلد mcp من نسختك من خادمها مكان <mcp folder>. يمكنه تشغيل تعليمات برمجية في Blender، لذا اعمل على نسخة من ملفك.`;
+      case "cs":
+        return `Vyžaduje Blender 5.1 nebo novější s doplňkem MCP od Blender Lab a program uv. Místo <mcp folder> zadejte složku mcp ze své kopie jeho serveru. Může v Blenderu spouštět kód, proto pracujte s kopií souboru.`;
+      case "de":
+        return `Braucht Blender 5.1 oder neuer mit dem MCP-Add-on von Blender Lab und das Programm uv. Setze den Ordner mcp deiner Kopie des Servers anstelle von <mcp folder> ein. Es kann in Blender Code ausführen, arbeite also mit einer Kopie deiner Datei.`;
+      case "es":
+        return `Necesita Blender 5.1 o posterior con el complemento MCP de Blender Lab, y el programa uv. Pon la carpeta mcp de tu copia de su servidor en lugar de <mcp folder>. Puede ejecutar código en Blender, así que trabaja con una copia de tu archivo.`;
+      case "fr":
+        return `Nécessite Blender 5.1 ou plus récent avec l’extension MCP de Blender Lab, et le programme uv. Mettez le dossier mcp de votre copie de son serveur à la place de <mcp folder>. Il peut exécuter du code dans Blender : travaillez sur une copie de votre fichier.`;
+      case "ja":
+        return `Blender Lab の MCP アドオンを入れた Blender 5.1 以降と uv プログラムが必要です。<mcp folder> を、手元のサーバーのコピーにある mcp フォルダーに置き換えてください。Blender でコードを実行できるため、ファイルのコピーで作業してください。`;
+      case "ko":
+        return `Blender Lab의 MCP 애드온을 설치한 Blender 5.1 이상과 uv 프로그램이 필요해요. <mcp folder> 자리에 서버 사본의 mcp 폴더를 넣으세요. Blender에서 코드를 실행할 수 있으니 파일 사본으로 작업하세요.`;
+      case "pl":
+        return `Wymaga Blendera 5.1 lub nowszego z dodatkiem MCP od Blender Lab oraz programu uv. Wpisz folder mcp ze swojej kopii serwera w miejsce <mcp folder>. Może uruchamiać kod w Blenderze, więc pracuj na kopii pliku.`;
+      case "pt-BR":
+        return `Precisa do Blender 5.1 ou mais novo com o complemento MCP do Blender Lab, e do programa uv. Coloque a pasta mcp da sua cópia do servidor no lugar de <mcp folder>. Ele pode executar código no Blender, então trabalhe em uma cópia do seu arquivo.`;
+      case "ru":
+        return `Нужны Blender 5.1 или новее с дополнением MCP от Blender Lab и программа uv. Укажите папку mcp из вашей копии сервера вместо <mcp folder>. Он может выполнять код в Blender, поэтому работайте с копией файла.`;
+      case "vi":
+        return `Cần Blender 5.1 trở lên có tiện ích MCP của Blender Lab, và chương trình uv. Hãy thay <mcp folder> bằng thư mục mcp trong bản sao máy chủ của bạn. Nó có thể chạy mã trong Blender, nên hãy làm việc trên bản sao của tệp.`;
+      case "zh-Hans":
+        return `需要装有 Blender Lab 的 MCP 插件的 Blender 5.1 或更高版本，以及 uv 程序。请把 <mcp folder> 换成你的服务器副本中的 mcp 文件夹。它可以在 Blender 中运行代码，因此请使用文件的副本。`;
+      case "zh-Hant":
+        return `需要裝有 Blender Lab 的 MCP 附加元件的 Blender 5.1 或更新版本，以及 uv 程式。請把 <mcp folder> 換成你的伺服器副本中的 mcp 資料夾。它可以在 Blender 中執行程式碼，因此請使用檔案的副本。`;
+      case "en-XA":
+        return `[Ñééðš Ɓļéñðéŕ 5.1 öŕ ñéŵéŕ ŵîţĥ Ɓļéñðéŕ Ļáƀ’š ṀÇÞ áðð-öñ, áñð ţĥé ûṽ þŕöĝŕáɱ. Þûţ ţĥé ɱçþ ƒöļðéŕ öƒ ýöûŕ çöþý öƒ îţš šéŕṽéŕ îñ þļáçé öƒ <ɱçþ ƒöļðéŕ>. Îţ çáñ ŕûñ çöðé îñ Ɓļéñðéŕ, šö ŵöŕķ öñ á çöþý öƒ ýöûŕ ƒîļé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Needs Blender 5.1 or newer with Blender Lab’s MCP add-on, and the uv program. Put the mcp folder of your copy of its server in place of <mcp folder>. It can run code in Blender, so work on a copy of your file.‬`;
+    }
+    return `Needs Blender 5.1 or newer with Blender Lab’s MCP add-on, and the uv program. Put the mcp folder of your copy of its server in place of <mcp folder>. It can run code in Blender, so work on a copy of your file.`;
+  }
+  function integrationsGameElevenLabs() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج إلى برنامج uv. تُحفظ الأصوات التي ينشئها على سطح المكتب ما لم تحدد المهمة مجلدًا آخر.`;
+      case "cs":
+        return `Vyžaduje program uv. Vytvořené zvuky se ukládají na plochu, pokud úkol neurčí jinou složku.`;
+      case "de":
+        return `Braucht das Programm uv. Erzeugte Klänge werden auf deinem Schreibtisch gespeichert, wenn eine Aufgabe keinen anderen Ordner nennt.`;
+      case "es":
+        return `Necesita el programa uv. Los sonidos que crea se guardan en tu escritorio, salvo que una tarea indique otra carpeta.`;
+      case "fr":
+        return `Nécessite le programme uv. Les sons créés sont enregistrés sur votre bureau, sauf si une tâche indique un autre dossier.`;
+      case "ja":
+        return `uv プログラムが必要です。作成した音声は、タスクで別のフォルダーを指定しない限りデスクトップに保存されます。`;
+      case "ko":
+        return `uv 프로그램이 필요해요. 만든 소리는 작업에서 다른 폴더를 지정하지 않으면 바탕화면에 저장돼요.`;
+      case "pl":
+        return `Wymaga programu uv. Utworzone dźwięki są zapisywane na pulpicie, chyba że zadanie wskaże inny folder.`;
+      case "pt-BR":
+        return `Precisa do programa uv. Os sons criados são salvos na sua área de trabalho, a menos que uma tarefa indique outra pasta.`;
+      case "ru":
+        return `Нужна программа uv. Созданные звуки сохраняются на рабочем столе, если задача не указывает другую папку.`;
+      case "vi":
+        return `Cần chương trình uv. Âm thanh tạo ra được lưu trên màn hình nền, trừ khi tác vụ chỉ định thư mục khác.`;
+      case "zh-Hans":
+        return `需要 uv 程序。除非任务指定其他文件夹，否则生成的声音会保存在桌面上。`;
+      case "zh-Hant":
+        return `需要 uv 程式。除非任務指定其他資料夾，否則產生的聲音會儲存在桌面上。`;
+      case "en-XA":
+        return `[Ñééðš ţĥé ûṽ þŕöĝŕáɱ. Ţĥé šöûñðš îţ ɱáķéš áŕé šáṽéð öñ ýöûŕ Ðéšķţöþ ûñļéšš á ţášķ ñáɱéš áñöţĥéŕ ƒöļðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Needs the uv program. The sounds it makes are saved on your Desktop unless a task names another folder.‬`;
+    }
+    return `Needs the uv program. The sounds it makes are saved on your Desktop unless a task names another folder.`;
+  }
+  function integrationsGameGodot() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج إلى Godot 4.7 أو أحدث، وبرنامج uv، وإضافة Godot AI 4.6.4 مشغّلة في مشروعك. افتح مشروعك، ثم اتصل.`;
+      case "cs":
+        return `Vyžaduje Godot 4.7 nebo novější, program uv a doplněk Godot AI 4.6.4 zapnutý ve vašem projektu. Otevřete projekt a pak se připojte.`;
+      case "de":
+        return `Braucht Godot 4.7 oder neuer, das Programm uv und das Add-on Godot AI 4.6.4, eingeschaltet in deinem Projekt. Öffne dein Projekt und verbinde dann.`;
+      case "es":
+        return `Necesita Godot 4.7 o posterior, el programa uv y el complemento Godot AI 4.6.4 activado en tu proyecto. Abre tu proyecto y luego conecta.`;
+      case "fr":
+        return `Nécessite Godot 4.7 ou plus récent, le programme uv et l’extension Godot AI 4.6.4 activée dans votre projet. Ouvrez votre projet, puis connectez.`;
+      case "ja":
+        return `Godot 4.7 以降、uv プログラム、プロジェクトでオンにした Godot AI アドオン 4.6.4 が必要です。プロジェクトを開いてから接続してください。`;
+      case "ko":
+        return `Godot 4.7 이상, uv 프로그램, 프로젝트에서 켠 Godot AI 애드온 4.6.4가 필요해요. 프로젝트를 연 다음 연결하세요.`;
+      case "pl":
+        return `Wymaga Godota 4.7 lub nowszego, programu uv i dodatku Godot AI 4.6.4 włączonego w projekcie. Otwórz projekt, a potem połącz.`;
+      case "pt-BR":
+        return `Precisa do Godot 4.7 ou mais novo, do programa uv e do complemento Godot AI 4.6.4 ativado no seu projeto. Abra seu projeto e depois conecte.`;
+      case "ru":
+        return `Нужны Godot 4.7 или новее, программа uv и дополнение Godot AI 4.6.4, включённое в вашем проекте. Откройте проект, затем подключите.`;
+      case "vi":
+        return `Cần Godot 4.7 trở lên, chương trình uv và tiện ích Godot AI 4.6.4 đã bật trong dự án của bạn. Hãy mở dự án rồi kết nối.`;
+      case "zh-Hans":
+        return `需要 Godot 4.7 或更高版本、uv 程序，以及在项目中启用的 Godot AI 插件 4.6.4。打开你的项目，然后连接。`;
+      case "zh-Hant":
+        return `需要 Godot 4.7 或更新版本、uv 程式，以及在專案中啟用的 Godot AI 附加元件 4.6.4。開啟你的專案，然後連接。`;
+      case "en-XA":
+        return `[Ñééðš Ĝöðöţ 4.7 öŕ ñéŵéŕ, ţĥé ûṽ þŕöĝŕáɱ áñð ţĥé Ĝöðöţ ÅÎ áðð-öñ 4.6.4 ţûŕñéð öñ îñ ýöûŕ þŕöĵéçţ. Öþéñ ýöûŕ þŕöĵéçţ, ţĥéñ çöññéçţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Needs Godot 4.7 or newer, the uv program and the Godot AI add-on 4.6.4 turned on in your project. Open your project, then connect.‬`;
+    }
+    return `Needs Godot 4.7 or newer, the uv program and the Godot AI add-on 4.6.4 turned on in your project. Open your project, then connect.`;
+  }
+  function integrationsGameUnity() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج إلى Unity 6 أو أحدث، وUnity CLI، وحزمة Pipeline في مشروعك. ضع مجلد مشروعك مكان <project folder>.`;
+      case "cs":
+        return `Vyžaduje Unity 6 nebo novější, Unity CLI a jeho balíček Pipeline ve vašem projektu. Místo <project folder> zadejte složku svého projektu.`;
+      case "de":
+        return `Braucht Unity 6 oder neuer, die Unity CLI und ihr Pipeline-Paket in deinem Projekt. Setze den Ordner deines Projekts anstelle von <project folder> ein.`;
+      case "es":
+        return `Necesita Unity 6 o posterior, Unity CLI y su paquete Pipeline en tu proyecto. Pon la carpeta de tu proyecto en lugar de <project folder>.`;
+      case "fr":
+        return `Nécessite Unity 6 ou plus récent, Unity CLI et son paquet Pipeline dans votre projet. Mettez le dossier de votre projet à la place de <project folder>.`;
+      case "ja":
+        return `Unity 6 以降、Unity CLI、プロジェクト内の Pipeline パッケージが必要です。<project folder> をプロジェクトのフォルダーに置き換えてください。`;
+      case "ko":
+        return `Unity 6 이상, Unity CLI, 프로젝트의 Pipeline 패키지가 필요해요. <project folder> 자리에 프로젝트 폴더를 넣으세요.`;
+      case "pl":
+        return `Wymaga Unity 6 lub nowszego, Unity CLI i pakietu Pipeline w projekcie. Wpisz folder projektu w miejsce <project folder>.`;
+      case "pt-BR":
+        return `Precisa do Unity 6 ou mais novo, da Unity CLI e do pacote Pipeline no seu projeto. Coloque a pasta do seu projeto no lugar de <project folder>.`;
+      case "ru":
+        return `Нужны Unity 6 или новее, Unity CLI и пакет Pipeline в вашем проекте. Укажите папку проекта вместо <project folder>.`;
+      case "vi":
+        return `Cần Unity 6 trở lên, Unity CLI và gói Pipeline trong dự án của bạn. Hãy thay <project folder> bằng thư mục dự án của bạn.`;
+      case "zh-Hans":
+        return `需要 Unity 6 或更高版本、Unity CLI，以及项目中的 Pipeline 包。请把 <project folder> 换成你的项目文件夹。`;
+      case "zh-Hant":
+        return `需要 Unity 6 或更新版本、Unity CLI，以及專案中的 Pipeline 套件。請把 <project folder> 換成你的專案資料夾。`;
+      case "en-XA":
+        return `[Ñééðš Ûñîţý 6 öŕ ñéŵéŕ, ţĥé Ûñîţý ÇĻÎ áñð îţš Þîþéļîñé þáçķáĝé îñ ýöûŕ þŕöĵéçţ. Þûţ ýöûŕ þŕöĵéçţ’š ƒöļðéŕ îñ þļáçé öƒ <þŕöĵéçţ ƒöļðéŕ>. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Needs Unity 6 or newer, the Unity CLI and its Pipeline package in your project. Put your project’s folder in place of <project folder>.‬`;
+    }
+    return `Needs Unity 6 or newer, the Unity CLI and its Pipeline package in your project. Put your project’s folder in place of <project folder>.`;
+  }
+  function integrationsGameUnreal() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج إلى Unreal Engine 5.8 أو أحدث مع تشغيل إضافة Unreal MCP. افتح مشروعك وشغّل خادم MCP فيه، ثم اتصل.`;
+      case "cs":
+        return `Vyžaduje Unreal Engine 5.8 nebo novější se zapnutým pluginem Unreal MCP. Otevřete projekt, spusťte jeho server MCP a pak se připojte.`;
+      case "de":
+        return `Braucht Unreal Engine 5.8 oder neuer mit eingeschaltetem Plugin Unreal MCP. Öffne dein Projekt, starte seinen MCP-Server und verbinde dann.`;
+      case "es":
+        return `Necesita Unreal Engine 5.8 o posterior con el plugin Unreal MCP activado. Abre tu proyecto, inicia su servidor MCP y luego conecta.`;
+      case "fr":
+        return `Nécessite Unreal Engine 5.8 ou plus récent avec le plugin Unreal MCP activé. Ouvrez votre projet, démarrez son serveur MCP, puis connectez.`;
+      case "ja":
+        return `Unreal MCP プラグインをオンにした Unreal Engine 5.8 以降が必要です。プロジェクトを開いて MCP サーバーを起動してから接続してください。`;
+      case "ko":
+        return `Unreal MCP 플러그인을 켠 Unreal Engine 5.8 이상이 필요해요. 프로젝트를 열고 MCP 서버를 시작한 다음 연결하세요.`;
+      case "pl":
+        return `Wymaga Unreal Engine 5.8 lub nowszego z włączoną wtyczką Unreal MCP. Otwórz projekt, uruchom jego serwer MCP, a potem połącz.`;
+      case "pt-BR":
+        return `Precisa do Unreal Engine 5.8 ou mais novo com o plugin Unreal MCP ativado. Abra seu projeto, inicie o servidor MCP dele e depois conecte.`;
+      case "ru":
+        return `Нужен Unreal Engine 5.8 или новее с включённым плагином Unreal MCP. Откройте проект, запустите его сервер MCP, затем подключите.`;
+      case "vi":
+        return `Cần Unreal Engine 5.8 trở lên đã bật plugin Unreal MCP. Hãy mở dự án, khởi động máy chủ MCP của nó rồi kết nối.`;
+      case "zh-Hans":
+        return `需要 Unreal Engine 5.8 或更高版本，并启用 Unreal MCP 插件。打开你的项目并启动它的 MCP 服务器，然后连接。`;
+      case "zh-Hant":
+        return `需要 Unreal Engine 5.8 或更新版本，並啟用 Unreal MCP 外掛程式。開啟你的專案並啟動它的 MCP 伺服器，然後連接。`;
+      case "en-XA":
+        return `[Ñééðš Ûñŕéáļ Éñĝîñé 5.8 öŕ ñéŵéŕ ŵîţĥ ţĥé Ûñŕéáļ ṀÇÞ þļûĝîñ öñ. Öþéñ ýöûŕ þŕöĵéçţ áñð šţáŕţ îţš ṀÇÞ šéŕṽéŕ, ţĥéñ çöññéçţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Needs Unreal Engine 5.8 or newer with the Unreal MCP plugin on. Open your project and start its MCP server, then connect.‬`;
+    }
+    return `Needs Unreal Engine 5.8 or newer with the Unreal MCP plugin on. Open your project and start its MCP server, then connect.`;
+  }
   function integrationsGoogleAccountGone() {
     switch (currentLanguage()) {
       case "ar":
@@ -109924,6 +110135,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your organization's policy reaches an MCP server on this computer only at localhost or 127.0.0.1, with a port from 1024 to 65535, so this one does not start. Remove it, or add it again at such an address.`;
   }
+  function integrationsMcpKey() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المفتاح`;
+      case "cs":
+        return `Klíč`;
+      case "de":
+        return `Schlüssel`;
+      case "es":
+        return `Clave`;
+      case "fr":
+        return `Clé`;
+      case "ja":
+        return `キー`;
+      case "ko":
+        return `키`;
+      case "pl":
+        return `Klucz`;
+      case "pt-BR":
+        return `Chave`;
+      case "ru":
+        return `Ключ`;
+      case "vi":
+        return `Khóa`;
+      case "zh-Hans":
+        return `密钥`;
+      case "zh-Hant":
+        return `金鑰`;
+      case "en-XA":
+        return `[Ķéý ~]`;
+      case "ar-XB":
+        return `‮Key‬`;
+    }
+    return `Key`;
+  }
   function integrationsMcpKeyGoneRemove(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -109996,6 +110242,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A key it needs is no longer kept in Secrets. Sign in to ${name} again.`;
   }
+  function integrationsMcpKeyHint(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انسخه من حسابك على موقع ${name}. يحفظه HeyGM في الأسرار ولا يستخدمه إلا مع ${name}.`;
+      case "cs":
+        return `Zkopírujte ho ze svého účtu na webu ${name}. HeyGM ho uchová v Tajných údajích a použije jen pro ${name}.`;
+      case "de":
+        return `Kopiere ihn aus deinem Konto auf der Website von ${name}. HeyGM bewahrt ihn in Geheimnisse auf und verwendet ihn nur für ${name}.`;
+      case "es":
+        return `Cópiala de tu cuenta en el sitio web de ${name}. HeyGM la guarda en Secretos y solo la usa para ${name}.`;
+      case "fr":
+        return `Copiez-la depuis votre compte sur le site de ${name}. HeyGM la garde dans Secrets et ne l’utilise que pour ${name}.`;
+      case "ja":
+        return `${name} のウェブサイトのアカウントからコピーしてください。HeyGM はシークレットに保管し、${name} にだけ使います。`;
+      case "ko":
+        return `${name} 웹사이트의 계정에서 복사하세요. HeyGM는 키를 비밀 정보에 보관하고 ${name}에만 사용해요.`;
+      case "pl":
+        return `Skopiuj go ze swojego konta na stronie ${name}. HeyGM przechowuje go w Sekretach i używa tylko do ${name}.`;
+      case "pt-BR":
+        return `Copie da sua conta no site de ${name}. O HeyGM guarda a chave em Segredos e só a usa para ${name}.`;
+      case "ru":
+        return `Скопируйте его из своего аккаунта на сайте ${name}. HeyGM хранит его в Секретах и использует только для ${name}.`;
+      case "vi":
+        return `Sao chép khóa từ tài khoản của bạn trên trang web của ${name}. HeyGM giữ khóa trong Bí mật và chỉ dùng cho ${name}.`;
+      case "zh-Hans":
+        return `从你在 ${name} 网站上的账户中复制。HeyGM 会把它保存在机密中，只用于 ${name}。`;
+      case "zh-Hant":
+        return `從你在 ${name} 網站上的帳號中複製。HeyGM 會把它保存在機密中，只用於 ${name}。`;
+      case "en-XA":
+        return `[Çöþý îţ ƒŕöɱ ýöûŕ áççöûñţ öñ ${name}’š ŵéƀšîţé. ĤéýĜṀ ķééþš îţ îñ Šéçŕéţš áñð ûšéš îţ öñļý ƒöŕ ${name}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Copy it from your account on ‬${name}‮’s website. HeyGM keeps it in Secrets and uses it only for ‬${name}‮.‬`;
+    }
+    return `Copy it from your account on ${name}’s website. HeyGM keeps it in Secrets and uses it only for ${name}.`;
+  }
   function integrationsMcpKeyLocked() {
     switch (currentLanguage()) {
       case "ar":
@@ -110030,6 +110312,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Secrets is locked. Unlock it in Settings → Secrets.‬`;
     }
     return `Secrets is locked. Unlock it in Settings → Secrets.`;
+  }
+  function integrationsMcpKeyNoSecrets(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يُحفظ مفتاح ${name} في الأسرار، وهي غير متاحة على هذا الكمبيوتر، لذا لا يمكنه الاتصال هنا.`;
+      case "cs":
+        return `${name} má klíč uložený v Tajných údajích, které tento počítač nenabízí, takže se tu nemůže připojit.`;
+      case "de":
+        return `Der Schlüssel für ${name} liegt in Geheimnisse. Das gibt es auf diesem Computer nicht, daher ist hier keine Verbindung möglich.`;
+      case "es":
+        return `${name} guarda su clave en Secretos, que este ordenador no ofrece, así que no puede conectarse aquí.`;
+      case "fr":
+        return `La clé de ${name} est gardée dans Secrets, que cet ordinateur ne propose pas. La connexion est donc impossible ici.`;
+      case "ja":
+        return `${name} のキーはシークレットに保管されますが、このコンピュータではシークレットを使えないため、ここでは接続できません。`;
+      case "ko":
+        return `${name}의 키는 비밀 정보에 보관되는데, 이 컴퓨터에서는 비밀 정보를 쓸 수 없어서 여기서는 연결할 수 없어요.`;
+      case "pl":
+        return `Klucz do ${name} jest w Sekretach, których ten komputer nie oferuje, więc nie można się tu połączyć.`;
+      case "pt-BR":
+        return `A chave de ${name} fica em Segredos, que este computador não oferece, então não dá para conectar aqui.`;
+      case "ru":
+        return `Ключ для ${name} хранится в Секретах, которых нет на этом компьютере, поэтому подключиться здесь нельзя.`;
+      case "vi":
+        return `Khóa của ${name} được giữ trong Bí mật, mà máy tính này không có, nên không thể kết nối ở đây.`;
+      case "zh-Hans":
+        return `${name} 的密钥保存在机密中，而这台电脑不提供机密，因此无法在这里连接。`;
+      case "zh-Hant":
+        return `${name} 的金鑰保存在機密中，而這台電腦不提供機密，因此無法在這裡連接。`;
+      case "en-XA":
+        return `[${name} ķééþš îţš ķéý îñ Šéçŕéţš, ŵĥîçĥ ţĥîš çöɱþûţéŕ ðöéš ñöţ öƒƒéŕ, šö îţ çáññöţ çöññéçţ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ keeps its key in Secrets, which this computer does not offer, so it cannot connect here.‬`;
+    }
+    return `${name} keeps its key in Secrets, which this computer does not offer, so it cannot connect here.`;
   }
   function integrationsMcpKeyNotReady() {
     switch (currentLanguage()) {
@@ -110066,6 +110384,150 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `HeyGM had not finished starting. Try again.`;
   }
+  function integrationsMcpKeyOperation(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إرسال طلب واحد إلى ${name} بمفتاحك`;
+      case "cs":
+        return `Odeslat jeden požadavek do ${name} s vaším klíčem`;
+      case "de":
+        return `Eine Anfrage mit deinem Schlüssel an ${name} senden`;
+      case "es":
+        return `Enviar una solicitud a ${name} con tu clave`;
+      case "fr":
+        return `Envoyer une requête à ${name} avec votre clé`;
+      case "ja":
+        return `あなたのキーで ${name} にリクエストを 1 件送信`;
+      case "ko":
+        return `내 키로 ${name}에 요청 1건 보내기`;
+      case "pl":
+        return `Wyślij jedno żądanie do ${name} z twoim kluczem`;
+      case "pt-BR":
+        return `Enviar uma solicitação a ${name} com sua chave`;
+      case "ru":
+        return `Отправить один запрос в ${name} с вашим ключом`;
+      case "vi":
+        return `Gửi một yêu cầu tới ${name} bằng khóa của bạn`;
+      case "zh-Hans":
+        return `用你的密钥向 ${name} 发送一个请求`;
+      case "zh-Hant":
+        return `用你的金鑰向 ${name} 傳送一個請求`;
+      case "en-XA":
+        return `[Šéñð öñé ŕéǫûéšţ ţö ${name} ŵîţĥ ýöûŕ ķéý ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Send one request to ‬${name}‮ with your key‬`;
+    }
+    return `Send one request to ${name} with your key`;
+  }
+  function integrationsMcpKeyReason(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجيب ${name} عن استدعاء أداة`;
+      case "cs":
+        return `${name} odpovídá na volání nástroje`;
+      case "de":
+        return `${name} beantwortet einen Tool-Aufruf`;
+      case "es":
+        return `${name} responde a una llamada de herramienta`;
+      case "fr":
+        return `${name} répond à un appel d’outil`;
+      case "ja":
+        return `${name} がツールの呼び出しに応答`;
+      case "ko":
+        return `${name}이(가) 도구 호출에 응답`;
+      case "pl":
+        return `${name} odpowiada na wywołanie narzędzia`;
+      case "pt-BR":
+        return `${name} responde a uma chamada de ferramenta`;
+      case "ru":
+        return `${name} отвечает на вызов инструмента`;
+      case "vi":
+        return `${name} trả lời một lệnh gọi công cụ`;
+      case "zh-Hans":
+        return `${name} 回应一次工具调用`;
+      case "zh-Hant":
+        return `${name} 回應一次工具呼叫`;
+      case "en-XA":
+        return `[${name} áñšŵéŕš á ţööļ çáļļ ~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ answers a tool call‬`;
+    }
+    return `${name} answers a tool call`;
+  }
+  function integrationsMcpKeyRefused(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يقبل ${name} هذا المفتاح. انسخه من جديد من حسابك هناك، ثم أعد المحاولة.`;
+      case "cs":
+        return `${name} tento klíč nepřijal. Zkopírujte ho znovu ze svého účtu a zkuste to ještě jednou.`;
+      case "de":
+        return `${name} hat diesen Schlüssel nicht angenommen. Kopiere ihn dort noch einmal aus deinem Konto und versuche es erneut.`;
+      case "es":
+        return `${name} no aceptó esa clave. Cópiala otra vez de tu cuenta ahí e inténtalo de nuevo.`;
+      case "fr":
+        return `${name} n’a pas accepté cette clé. Copiez-la à nouveau depuis votre compte, puis réessayez.`;
+      case "ja":
+        return `${name} がそのキーを受け付けませんでした。アカウントからもう一度コピーして、やり直してください。`;
+      case "ko":
+        return `${name}에서 그 키를 받아들이지 않았어요. 계정에서 다시 복사한 뒤 한 번 더 시도하세요.`;
+      case "pl":
+        return `${name} nie przyjmuje tego klucza. Skopiuj go ponownie ze swojego konta i spróbuj jeszcze raz.`;
+      case "pt-BR":
+        return `${name} não aceitou essa chave. Copie de novo da sua conta e tente mais uma vez.`;
+      case "ru":
+        return `${name} не принимает этот ключ. Скопируйте его из своего аккаунта ещё раз и повторите попытку.`;
+      case "vi":
+        return `${name} không chấp nhận khóa đó. Hãy sao chép lại từ tài khoản của bạn ở đó rồi thử lại.`;
+      case "zh-Hans":
+        return `${name} 不接受该密钥。请从你在那里的账户中重新复制，然后再试一次。`;
+      case "zh-Hant":
+        return `${name} 不接受該金鑰。請從你在那裡的帳號中重新複製，然後再試一次。`;
+      case "en-XA":
+        return `[${name} ðîð ñöţ áççéþţ ţĥáţ ķéý. Çöþý îţ áĝáîñ ƒŕöɱ ýöûŕ áççöûñţ ţĥéŕé, ţĥéñ ţŕý öñçé ɱöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ did not accept that key. Copy it again from your account there, then try once more.‬`;
+    }
+    return `${name} did not accept that key. Copy it again from your account there, then try once more.`;
+  }
+  function integrationsMcpKeyResult(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إجابة ${name}`;
+      case "cs":
+        return `Odpověď ${name}`;
+      case "de":
+        return `Antwort von ${name}`;
+      case "es":
+        return `La respuesta de ${name}`;
+      case "fr":
+        return `La réponse de ${name}`;
+      case "ja":
+        return `${name} の応答`;
+      case "ko":
+        return `${name}의 응답`;
+      case "pl":
+        return `Odpowiedź ${name}`;
+      case "pt-BR":
+        return `A resposta de ${name}`;
+      case "ru":
+        return `Ответ ${name}`;
+      case "vi":
+        return `Câu trả lời của ${name}`;
+      case "zh-Hans":
+        return `${name} 的回应`;
+      case "zh-Hant":
+        return `${name} 的回應`;
+      case "en-XA":
+        return `[${name}’š áñšŵéŕ ~~~]`;
+      case "ar-XB":
+        return `${name}‮’s answer‬`;
+    }
+    return `${name}’s answer`;
+  }
   function integrationsMcpKeyUnreadable() {
     switch (currentLanguage()) {
       case "ar":
@@ -110100,6 +110562,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Secrets could not be read just now. Try again, and if this keeps happening, open Settings → Secrets.‬`;
     }
     return `Secrets could not be read just now. Try again, and if this keeps happening, open Settings → Secrets.`;
+  }
+  function integrationsMcpKeysUnreadable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على HeyGM قراءة المفتاح الذي يستخدمه كل خادم، لذا لم يغيّر شيئًا.`;
+      case "cs":
+        return `Aplikace HeyGM nemohla přečíst, který klíč používá který server, takže nic nezměnila.`;
+      case "de":
+        return `HeyGM konnte nicht lesen, welchen Schlüssel welcher Server verwendet, und hat daher nichts geändert.`;
+      case "es":
+        return `HeyGM no pudo leer qué clave usa cada servidor, así que no cambió nada.`;
+      case "fr":
+        return `HeyGM n’a pas pu lire quelle clé utilise chaque serveur, donc il n’a rien changé.`;
+      case "ja":
+        return `HeyGM は各サーバーが使うキーの記録を読み込めなかったため、何も変更しませんでした。`;
+      case "ko":
+        return `HeyGM가 각 서버가 어떤 키를 쓰는지 읽지 못해서 아무것도 바꾸지 않았어요.`;
+      case "pl":
+        return `HeyGM nie mógł odczytać, którego klucza używa każdy serwer, więc niczego nie zmienił.`;
+      case "pt-BR":
+        return `O HeyGM não conseguiu ler qual chave cada servidor usa, então não mudou nada.`;
+      case "ru":
+        return `HeyGM не смог прочитать, какой ключ использует каждый сервер, поэтому ничего не изменил.`;
+      case "vi":
+        return `HeyGM không đọc được máy chủ nào dùng khóa nào, nên không thay đổi gì.`;
+      case "zh-Hans":
+        return `HeyGM 无法读取每个服务器使用哪个密钥，所以没有做任何更改。`;
+      case "zh-Hant":
+        return `HeyGM 無法讀取每個伺服器使用哪個金鑰，所以沒有做任何變更。`;
+      case "en-XA":
+        return `[ĤéýĜṀ çöûļð ñöţ ŕéáð ŵĥîçĥ ķéý éáçĥ šéŕṽéŕ ûšéš, šö îţ çĥáñĝéð ñöţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM could not read which key each server uses, so it changed nothing.‬`;
+    }
+    return `HeyGM could not read which key each server uses, so it changed nothing.`;
   }
   function integrationsMcpLoopbackRule() {
     switch (currentLanguage()) {
@@ -238961,6 +239458,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Name or words`;
   }
+  function settingsIntegrationsGameTools() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدوات الألعاب`;
+      case "cs":
+        return `Herní nástroje`;
+      case "de":
+        return `Spieletools`;
+      case "es":
+        return `Herramientas para juegos`;
+      case "fr":
+        return `Outils de jeu`;
+      case "ja":
+        return `ゲーム制作ツール`;
+      case "ko":
+        return `게임 도구`;
+      case "pl":
+        return `Narzędzia do gier`;
+      case "pt-BR":
+        return `Ferramentas de jogos`;
+      case "ru":
+        return `Инструменты для игр`;
+      case "vi":
+        return `Công cụ làm game`;
+      case "zh-Hans":
+        return `游戏工具`;
+      case "zh-Hant":
+        return `遊戲工具`;
+      case "en-XA":
+        return `[Ĝáɱé ţööļš ~~~~]`;
+      case "ar-XB":
+        return `‮Game tools‬`;
+    }
+    return `Game tools`;
+  }
   function settingsIntegrationsGroupAddedLater(input2) {
     const rule = input2.rule;
     switch (currentLanguage()) {
@@ -239031,6 +239563,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Each destructive action keeps its own rule; set it on its own line‬`;
     }
     return `Each destructive action keeps its own rule; set it on its own line`;
+  }
+  function settingsIntegrationsGroupAllPaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإجراءات المدفوعة تسألك دائمًا`;
+      case "cs":
+        return `Placené akce se vás vždy zeptají`;
+      case "de":
+        return `Kostenpflichtige Aktionen fragen dich immer`;
+      case "es":
+        return `Las acciones de pago siempre te preguntan`;
+      case "fr":
+        return `Les actions payantes vous demandent toujours`;
+      case "ja":
+        return `有料の操作は常に確認します`;
+      case "ko":
+        return `유료 동작은 항상 물어봐요`;
+      case "pl":
+        return `Płatne działania zawsze cię pytają`;
+      case "pt-BR":
+        return `Ações pagas sempre perguntam a você`;
+      case "ru":
+        return `Платные действия всегда спрашивают вас`;
+      case "vi":
+        return `Thao tác trả phí luôn hỏi bạn`;
+      case "zh-Hans":
+        return `付费操作始终询问你`;
+      case "zh-Hant":
+        return `付費動作一律詢問你`;
+      case "en-XA":
+        return `[Þáîð áçţîöñš áļŵáýš ášķ ýöû ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Paid actions always ask you‬`;
+    }
+    return `Paid actions always ask you`;
   }
   function settingsIntegrationsGroupChanges() {
     switch (currentLanguage()) {
@@ -239305,6 +239872,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Sets every action in this group, except destructive ones‬`;
     }
     return `Sets every action in this group, except destructive ones`;
+  }
+  function settingsIntegrationsGroupNotePaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يضبط كل إجراء في هذه المجموعة، عدا الإجراءات المدمّرة والمدفوعة`;
+      case "cs":
+        return `Nastaví všechny akce v této skupině kromě destruktivních a placených`;
+      case "de":
+        return `Setzt jede Aktion dieser Gruppe, außer zerstörenden und kostenpflichtigen`;
+      case "es":
+        return `Fija cada acción de este grupo, salvo las destructivas y las de pago`;
+      case "fr":
+        return `Règle chaque action de ce groupe, sauf les destructives et les payantes`;
+      case "ja":
+        return `このグループのすべての操作を設定します（破壊的な操作と有料の操作を除く）`;
+      case "ko":
+        return `이 그룹의 모든 동작을 설정해요. 파괴적인 동작과 유료 동작은 제외해요`;
+      case "pl":
+        return `Ustawia każde działanie w tej grupie oprócz niszczących i płatnych`;
+      case "pt-BR":
+        return `Define todas as ações deste grupo, exceto as destrutivas e as pagas`;
+      case "ru":
+        return `Задаёт каждое действие этой группы, кроме разрушительных и платных`;
+      case "vi":
+        return `Đặt mọi thao tác trong nhóm này, trừ thao tác phá hủy và trả phí`;
+      case "zh-Hans":
+        return `设置此组中的每个操作，破坏性操作和付费操作除外`;
+      case "zh-Hant":
+        return `設定這個群組中的每個動作，破壞性動作和付費動作除外`;
+      case "en-XA":
+        return `[Šéţš éṽéŕý áçţîöñ îñ ţĥîš ĝŕöûþ, éẋçéþţ ðéšţŕûçţîṽé áñð þáîð öñéš ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sets every action in this group, except destructive and paid ones‬`;
+    }
+    return `Sets every action in this group, except destructive and paid ones`;
   }
   function settingsIntegrationsGroupNoteSends() {
     switch (currentLanguage()) {
@@ -239791,6 +240393,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Move them to ‬${account}‮ and remove‬`;
     }
     return `Move them to ${account} and remove`;
+  }
+  function settingsIntegrationsPaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستهلك الاعتمادات`;
+      case "cs":
+        return `Stojí kredity`;
+      case "de":
+        return `Kostet Guthaben`;
+      case "es":
+        return `Gasta créditos`;
+      case "fr":
+        return `Consomme des crédits`;
+      case "ja":
+        return `クレジットを消費`;
+      case "ko":
+        return `크레딧 사용`;
+      case "pl":
+        return `Zużywa kredyty`;
+      case "pt-BR":
+        return `Gasta créditos`;
+      case "ru":
+        return `Тратит кредиты`;
+      case "vi":
+        return `Tốn tín dụng`;
+      case "zh-Hans":
+        return `消耗点数`;
+      case "zh-Hant":
+        return `消耗點數`;
+      case "en-XA":
+        return `[Çöšţš çŕéðîţš ~~~~~]`;
+      case "ar-XB":
+        return `‮Costs credits‬`;
+    }
+    return `Costs credits`;
+  }
+  function settingsIntegrationsPaidNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قد يكلّفك هذا مالًا، لذا يسألك دائمًا`;
+      case "cs":
+        return `Může vás to stát peníze, proto se vás to vždy zeptá`;
+      case "de":
+        return `Das kann dich Geld kosten, daher fragt es dich immer`;
+      case "es":
+        return `Esto puede costarte dinero, así que siempre te pregunta`;
+      case "fr":
+        return `Ceci peut vous coûter de l’argent : une demande vous est toujours faite`;
+      case "ja":
+        return `料金がかかることがあるため、常に確認します`;
+      case "ko":
+        return `비용이 들 수 있어서 항상 물어봐요`;
+      case "pl":
+        return `To może kosztować, dlatego zawsze cię pyta`;
+      case "pt-BR":
+        return `Isto pode custar dinheiro, então sempre pergunta a você`;
+      case "ru":
+        return `Это может стоить денег, поэтому всегда спрашивает вас`;
+      case "vi":
+        return `Việc này có thể khiến bạn mất tiền, nên luôn hỏi bạn`;
+      case "zh-Hans":
+        return `这可能会花费你的钱，因此始终询问你`;
+      case "zh-Hant":
+        return `這可能會花費你的錢，因此一律詢問你`;
+      case "en-XA":
+        return `[Ţĥîš çáñ çöšţ ýöû ɱöñéý, šö îţ áļŵáýš ášķš ýöû ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This can cost you money, so it always asks you‬`;
+    }
+    return `This can cost you money, so it always asks you`;
   }
   function settingsIntegrationsPauseDetail() {
     switch (currentLanguage()) {
@@ -347943,6 +348615,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardHeadingWhatChanged,
     cardHeadingWhy,
     cardIntegrationAskAccount,
+    cardIntegrationAskPaid,
     cardKnowledgeConceptRef,
     cardKnowledgeFindingRef,
     cardKnowledgeRetired,
@@ -349746,6 +350419,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsForgeSignInUseReason,
     integrationsForgeSignInUseResult,
     integrationsForgeSignedIn,
+    integrationsGameBlender,
+    integrationsGameElevenLabs,
+    integrationsGameGodot,
+    integrationsGameUnity,
+    integrationsGameUnreal,
     integrationsGoogleAccountGone,
     integrationsGoogleAccountTaken,
     integrationsGoogleAgentOn,
@@ -349825,11 +350503,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsMcpGrantUpdateView,
     integrationsMcpHeld,
     integrationsMcpHeldDetail,
+    integrationsMcpKey,
     integrationsMcpKeyGoneRemove,
     integrationsMcpKeyGoneSignIn,
+    integrationsMcpKeyHint,
     integrationsMcpKeyLocked,
+    integrationsMcpKeyNoSecrets,
     integrationsMcpKeyNotReady,
+    integrationsMcpKeyOperation,
+    integrationsMcpKeyReason,
+    integrationsMcpKeyRefused,
+    integrationsMcpKeyResult,
     integrationsMcpKeyUnreadable,
+    integrationsMcpKeysUnreadable,
     integrationsMcpLoopbackRule,
     integrationsMcpLoopbackSignIn,
     integrationsMcpNameTooLong,
@@ -353154,13 +353840,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsFind,
     settingsIntegrationsFindNone,
     settingsIntegrationsFindPlaceholder,
+    settingsIntegrationsGameTools,
     settingsIntegrationsGroupAddedLater,
     settingsIntegrationsGroupAllDestructive,
+    settingsIntegrationsGroupAllPaid,
     settingsIntegrationsGroupChanges,
     settingsIntegrationsGroupDestructive,
     settingsIntegrationsGroupMixed,
     settingsIntegrationsGroupNoneOn,
     settingsIntegrationsGroupNote,
+    settingsIntegrationsGroupNotePaid,
     settingsIntegrationsGroupNoteSends,
     settingsIntegrationsGroupReads,
     settingsIntegrationsGroupRuleLabel,
@@ -353172,6 +353861,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsLeaveProjectsWaiting,
     settingsIntegrationsMcpAdd,
     settingsIntegrationsMoveProjects,
+    settingsIntegrationsPaid,
+    settingsIntegrationsPaidNote,
     settingsIntegrationsPauseDetail,
     settingsIntegrationsPaused,
     settingsIntegrationsPlace,
@@ -356783,6 +357474,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardHeadingWhatChanged": [],
     "cardHeadingWhy": [],
     "cardIntegrationAskAccount": ["account"],
+    "cardIntegrationAskPaid": ["place"],
     "cardKnowledgeConceptRef": ["id", "title"],
     "cardKnowledgeFindingRef": ["id", "title"],
     "cardKnowledgeRetired": [],
@@ -358586,6 +359278,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsForgeSignInUseReason": ["name"],
     "integrationsForgeSignInUseResult": [],
     "integrationsForgeSignedIn": ["name"],
+    "integrationsGameBlender": [],
+    "integrationsGameElevenLabs": [],
+    "integrationsGameGodot": [],
+    "integrationsGameUnity": [],
+    "integrationsGameUnreal": [],
     "integrationsGoogleAccountGone": [],
     "integrationsGoogleAccountTaken": ["account"],
     "integrationsGoogleAgentOn": [],
@@ -358665,11 +359362,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsMcpGrantUpdateView": [],
     "integrationsMcpHeld": [],
     "integrationsMcpHeldDetail": [],
+    "integrationsMcpKey": [],
     "integrationsMcpKeyGoneRemove": ["name"],
     "integrationsMcpKeyGoneSignIn": ["name"],
+    "integrationsMcpKeyHint": ["name"],
     "integrationsMcpKeyLocked": [],
+    "integrationsMcpKeyNoSecrets": ["name"],
     "integrationsMcpKeyNotReady": [],
+    "integrationsMcpKeyOperation": ["name"],
+    "integrationsMcpKeyReason": ["name"],
+    "integrationsMcpKeyRefused": ["name"],
+    "integrationsMcpKeyResult": ["name"],
     "integrationsMcpKeyUnreadable": [],
+    "integrationsMcpKeysUnreadable": [],
     "integrationsMcpLoopbackRule": [],
     "integrationsMcpLoopbackSignIn": ["host"],
     "integrationsMcpNameTooLong": ["max"],
@@ -361994,13 +362699,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsFind": [],
     "settingsIntegrationsFindNone": [],
     "settingsIntegrationsFindPlaceholder": [],
+    "settingsIntegrationsGameTools": [],
     "settingsIntegrationsGroupAddedLater": ["rule"],
     "settingsIntegrationsGroupAllDestructive": [],
+    "settingsIntegrationsGroupAllPaid": [],
     "settingsIntegrationsGroupChanges": [],
     "settingsIntegrationsGroupDestructive": ["count"],
     "settingsIntegrationsGroupMixed": ["allowed", "count"],
     "settingsIntegrationsGroupNoneOn": [],
     "settingsIntegrationsGroupNote": [],
+    "settingsIntegrationsGroupNotePaid": [],
     "settingsIntegrationsGroupNoteSends": [],
     "settingsIntegrationsGroupReads": [],
     "settingsIntegrationsGroupRuleLabel": ["group", "rule"],
@@ -362012,6 +362720,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsLeaveProjectsWaiting": [],
     "settingsIntegrationsMcpAdd": [],
     "settingsIntegrationsMoveProjects": ["account"],
+    "settingsIntegrationsPaid": [],
+    "settingsIntegrationsPaidNote": [],
     "settingsIntegrationsPauseDetail": [],
     "settingsIntegrationsPaused": [],
     "settingsIntegrationsPlace": [],
@@ -372698,7 +373408,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-IBeE8e+xoUQ2wwVB/cXMPYKA7OpPbx2qLTfCBXoK1m0=";
+  const FRAME_BRIDGE_SHA256 = "sha256-UPlfr2K2pdW7cuR5C6f+Sk/vyJfN/FXzhFLPqG+Xkpk=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -381400,6 +382110,12 @@ ${startersHtml()}`;
        * Integrations offers its fields (docs/integrations.md, "An app of your own").
        */
       mcpOwnApps: literal(true).optional(),
+      /**
+       * The first mate's computer takes a key for an MCP server at an address
+       * (the `mcp-web-key` contract change), so Settings → Integrations offers
+       * the game tools that need one (docs/integrations.md, "Game tools").
+       */
+      mcpWebKeys: literal(true).optional(),
       /**
        * The first mate's computer knows X's row (the `x-integration` contract
        * change), so Settings → Integrations offers X's setup and a kept app
