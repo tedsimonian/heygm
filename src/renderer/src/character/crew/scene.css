@@ -1,5 +1,5 @@
 /* The room the open side panels leave the crew scene, and how far the
-   scene reaches (./sceneFrame.ts, docs/crew-orbits.md, "The room the panels
+   scene reaches (./sceneFrame.ts, docs/crew-stage.md, "The room the panels
    leave"). Registered as lengths so a rail opening or folding, or a crewmate
    going out or coming home, glides the scene's fit and slide with it over
    the rails' own motion token; under reduced motion the token is zero and

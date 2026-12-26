@@ -284,8 +284,8 @@ describe("which theme a look shows", () => {
 
   it("gives a frame the theme's accent, or the base's own", () => {
     expect(frameThemeRule("dark", "dracula")).toContain("--accent: #bd93f9;");
-    expect(frameThemeRule("light", "dracula")).toContain("--accent: #0e8fd0;");
-    expect(frameThemeRule("dark", null)).toContain("--accent: #7fdcff;");
+    expect(frameThemeRule("light", "dracula")).toContain("--accent: #0f6b4c;");
+    expect(frameThemeRule("dark", null)).toContain("--accent: #7fd8b5;");
     expect(frameThemeRule("dark", null)).toMatch(
       /^:root, \[data-theme="light"\], \[data-theme="dark"\] \{/,
     );

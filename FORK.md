@@ -13,6 +13,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Contributor agreement.** Removed, because it was an agreement with Infinitary Labs.
 - **Automatic GitHub jobs.** The original jobs moved from `.github/workflows/` to `.github/upstream-workflows/`, where GitHub does not run them. They need the original project's own machines and keys. Move one back when we want it. Our own checks for pull requests are new: `docs/contributions.md`.
 - **Docs website.** `website/` is new and belongs to HeyGM. `docs-site/` is the original one and is not published.
+- **Look.** Our own: colors, fonts, buttons and the Home table with the GM's console and its cartridges (`rebrand/looks/cartridge.json`, `docs/crew-stage.md`, "The cartridge table"). All of its pictures come from our own Blender scenes.
 - **Game craft.** Added a runbook with 19 game skills from gamedev-craft.
 - **Story.** Added a Story screen where people write and approve their game's story, a tool the AI helpers read it with, and a setting for the model that writes (`docs/story.md`). Parts are adapted from Story Boarder.
 - **Game code.** Added our own skill, `game-code`, a page of facts for choosing a coding language.
@@ -51,6 +52,10 @@ These fail the same way on the original in our Linux container:
 - `tests/e2e/card-minimize.spec.ts`, which never finishes there.
 
 The quick tests and the `tests/browser/` tests have each run once in full. Of the real-window tests in `tests/e2e/`, 12 of about 600 files have run.
+
+## How to change the look
+
+One file sets the colors, fonts, text sizes, corners and buttons for the whole app. See [rebrand/looks/README.md](rebrand/looks/README.md).
 
 ## How to rename it
 

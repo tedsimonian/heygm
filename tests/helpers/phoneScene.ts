@@ -13,15 +13,11 @@ import { DEVICE_SETUP_ACTIONS, deviceSetupCardId } from "@shared/deviceSetup";
 import { reasoningWord } from "@shared/reasoning";
 import { taskFactsOf } from "@shared/taskFacts";
 import { taskStatusLabel } from "@shared/taskPresentation";
-import {
-  layoutProgram,
-  programProgress,
-  programsOf,
-  runningParts,
-} from "../../src/renderer/src/character/crew/constellation";
-import { CROWDED_PLANES } from "../../src/renderer/src/character/crew/orbitalPlanes";
+import scene from "../../ios/HeyGM/HeyGMApp/PhoneSceneData.generated.json";
+import { programProgress } from "../../src/renderer/src/character/crew/programProgress";
 import { partsCountWords } from "../../src/renderer/src/character/crew/programWords";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "../e2e/mockModels";
+import { layoutProgram, programsOf, runningParts } from "./phoneMoons";
 import { seedDelivery } from "./taskDelivery";
 
 /** INF-1066: actual task, routing, graph and pairing readings for the native scene.
@@ -350,7 +346,7 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
           programWords: partsCountWords(progress.finished, liveParts.length, progress.waiting),
           orbiting,
           // INF-2039: the orbits' own turns, tilts and nodes, from which an orbiting crewmate's tap reads its pace.
-          orbitPlanes: CROWDED_PLANES.map(({ speedDegPerSec, inclination, node }) => ({
+          orbitPlanes: scene.planes.map(({ speedDegPerSec, inclination, node }) => ({
             speedDegPerSec,
             inclination,
             node,

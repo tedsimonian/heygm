@@ -246,6 +246,8 @@ test("pointing at a crewmate opens its summary, Escape closes it and clicking op
     });
 
     await test.step("a click on the crewmate opens its task record, and nothing opens under it", async () => {
+      await page.mouse.move(inside.x, inside.y);
+      await nextFrame(page);
       await pointAtCrewmate(page, task.id);
       await expect(crewSummary(page)).toBeVisible();
       await page.mouse.down();
@@ -557,7 +559,6 @@ test("a crewmate and its Tasks row light each other, and the stage keeps its spe
     const second = byId("hover-crew-1");
     await expandDock(page, "now");
     const formation = page.locator("[data-crew-formation]");
-    const stage = page.locator('canvas[data-crew-layer="near"]');
 
     await test.step("pointing at a crewmate lights its row at once, and moving off clears it", async () => {
       await pointAtCrewmate(page, second.id);

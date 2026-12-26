@@ -15,6 +15,22 @@ export function speak(tag: string) {
   setCurrentLanguage(tag);
 }
 
+/**
+ * How tall an element's content is without the next card, which the slot draws unseen behind the
+ * shown one whenever it is ready: counting it made a screen's findings depend on the moment.
+ */
+function seenHeight(el: Element): number {
+  const next = el.closest("[data-card-slot]")
+    ? el.querySelector<HTMLElement>('[data-stage-entry="warm"]')
+    : null;
+  if (!next) return el.scrollHeight;
+  const { display } = next.style;
+  next.style.display = "none";
+  const height = el.scrollHeight;
+  next.style.display = display;
+  return height;
+}
+
 /** Mark the author's words, never the whole row that also carries app labels. */
 export function inspectScreen(root: Element, authored: ReadonlySet<string> = new Set()) {
   const failures: string[] = [];
@@ -65,7 +81,7 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
       failures.push(`${key} horizontal overflow`);
     if (
       el.clientHeight &&
-      el.scrollHeight > el.clientHeight &&
+      seenHeight(el) > el.clientHeight &&
       !["scroll", "auto"].includes(style.overflowY)
     )
       failures.push(`${key} vertical overflow`);

@@ -230,7 +230,7 @@ export function CardList({
           // the pager under it.
           maxHeight: `min(60vh, 528px, ${CARD_MAX_HEIGHT})`,
           background: "var(--acrylic-bg)",
-          border: "1px solid var(--acrylic-border)",
+          border: "var(--acrylic-line) solid var(--acrylic-border)",
           borderRadius: "var(--radius-l)",
           boxShadow: "var(--acrylic-shadow)",
           overflow: "hidden",

@@ -8,8 +8,7 @@ import { characterRequested } from "./requests";
 
 const pending: FirstmateEmote[] = [];
 let noticePending = false;
-let sendoffPending: { dx: number; dy: number; strength: number } | null = null;
-let receivePending = false;
+let movePending = false;
 let stageClearedPending = false;
 
 /** A moment the ambient music answers (../ambient/ambient.ts): a notice pulse, or a celebrate emote. */
@@ -62,38 +61,15 @@ export function takeCharacterNotice(): boolean {
   return requested;
 }
 
-/**
- * A crewmate is being sent out (or steered) in direction (dx, dy), screen
- * axes from the character's center: the eyes glance that way and the glow
- * lifts (./crew/cues.ts). Like the notice, an overlay and never a state.
- * Several before the next frame keep the latest direction and the
- * strongest pull.
- */
-export function requestCharacterSendoff(dx: number, dy: number, strength = 1): void {
-  const len = Math.hypot(dx, dy) || 1;
-  sendoffPending = {
-    dx: dx / len,
-    dy: dy / len,
-    strength: Math.max(strength, sendoffPending?.strength ?? 0),
-  };
+/** A cartridge left the console, or came back to it: the console gives a little. */
+export function requestCharacterMove(): void {
+  movePending = true;
   characterRequested();
 }
 
-export function takeCharacterSendoff(): { dx: number; dy: number; strength: number } | null {
-  const requested = sendoffPending;
-  sendoffPending = null;
-  return requested;
-}
-
-/** A report (or a finished crewmate) came home: one quick lift of the glow. */
-export function requestCharacterReceive(): void {
-  receivePending = true;
-  characterRequested();
-}
-
-export function takeCharacterReceive(): boolean {
-  const requested = receivePending;
-  receivePending = false;
+export function takeCharacterMove(): boolean {
+  const requested = movePending;
+  movePending = false;
   return requested;
 }
 

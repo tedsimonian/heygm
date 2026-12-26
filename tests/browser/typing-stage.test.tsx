@@ -8,7 +8,7 @@ import { openWindow } from "./window";
 /**
  * INF-1073: the captain still saw keystrokes lag in the message box, and
  * the study found each key rendering the whole stage behind it - the
- * character, its crew and their orbit - once per key. The captain asked for
+ * character and its crew - once per key. The captain asked for
  * a guard "that doesn't create a flaky test that would fail on busy mac".
  *
  * So this test counts, and never times: the browser's own call counters
@@ -20,7 +20,7 @@ import { openWindow } from "./window";
  */
 
 /** The stage's components, by the names they render under. */
-const STAGE = ["HomeMate", "Firstmate"] as const;
+const STAGE = ["HomeMate", "CartridgeGm"] as const;
 type Runs = Record<(typeof STAGE)[number], number>;
 
 type Coverage = {
@@ -76,7 +76,7 @@ test("typing a sentence in the message box does not render the stage again for e
     await expect.poll(() => messageBox()?.value).toBe("p");
   });
   expect(draft.HomeMate).toBeGreaterThan(0);
-  expect(draft.Firstmate).toBeGreaterThan(0);
+  expect(draft.CartridgeGm).toBeGreaterThan(0);
 
   // The rest of the sentence only reaches the character's own frames, as each key's count.
   const rest = "lease inspect the current desktop while I type this sentence";

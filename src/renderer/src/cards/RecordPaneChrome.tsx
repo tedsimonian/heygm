@@ -124,8 +124,9 @@ export function RecordPaneChrome({
         data-task-fact="task"
         style={{
           padding: "8px 20px 0",
+          fontFamily: "var(--font-title)",
           fontSize: "var(--text-lg)",
-          fontWeight: 500,
+          fontWeight: "var(--weight-title)",
           letterSpacing: "var(--tracking-display)",
           color: "var(--fg-1)",
           lineHeight: "var(--leading-tight)",

@@ -1747,6 +1747,12 @@ crewNextProjects
 crewOrbitLabel	idle,working	
 crewOutOfReach		
 crewPartsCount	finished,running,waiting	
+crewPlaceArt		
+crewPlaceCode		
+crewPlaceLevels		
+crewPlaceSound		
+crewPlaceStory		
+crewPlaceTests		
 crewPreviousComputers		
 crewPreviousProjects		
 crewProgramsAndParts		
@@ -4051,6 +4057,8 @@ panelMountOutOfReach
 panelMountTooLarge		
 panelMountTooMany		
 panelMoveNotAsked		
+panelOwnHint		
+panelOwnTitle		
 panelRailFolded		
 panelRailMore	count	
 panelReadsSettings		
@@ -6532,7 +6540,7 @@ settingsAppearanceCrewGroupingDescription
 settingsAppearanceCrewGroupingNone		
 settingsAppearanceCrewGroupingProject		
 settingsAppearanceCrewLabels		
-settingsAppearanceCrewLabelsDescription	count	
+settingsAppearanceCrewLabelsDescription		
 settingsAppearanceCrewLabelsKey		
 settingsAppearanceCrewLabelsModel		
 settingsAppearanceCrewLabelsOff		

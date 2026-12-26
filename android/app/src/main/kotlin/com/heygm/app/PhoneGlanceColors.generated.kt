@@ -5,6 +5,6 @@ package com.heygm.app
 object PhoneGlanceColors {
     data class Palette(val background: String, val surface: String, val line: String, val text: String, val secondary: String, val muted: String, val accent: String, val hot: String, val wire: String, val wireDim: String)
 
-    val dark = Palette(background = "#05070dff", surface = "#0f1424ff", line = "#96b4ff33", text = "#e9eef8ff", secondary = "#98a4bdff", muted = "#7a86a0ff", accent = "#7fdcffff", hot = "#ffa257ff", wire = "#7fdcffff", wireDim = "#2e6a8cff")
-    val light = Palette(background = "#eef1f7ff", surface = "#ffffffff", line = "#1e325a2e", text = "#151b2bff", secondary = "#4d5a75ff", muted = "#6c7891ff", accent = "#0e8fd0ff", hot = "#d97a1fff", wire = "#0a72a8ff", wireDim = "#82b4cfff")
+    val dark = Palette(background = "#1a171dff", surface = "#2c2830ff", line = "#f6f0ea29", text = "#f6f0eaff", secondary = "#c8bfc9ff", muted = "#a297a6ff", accent = "#7fd8b5ff", hot = "#a3c2ffff", wire = "#7fd8b5ff", wireDim = "#5f5668ff")
+    val light = Palette(background = "#f3efeeff", surface = "#fffdf8ff", line = "#2f26302e", text = "#2a212cff", secondary = "#5e525fff", muted = "#776a78ff", accent = "#0f6b4cff", hot = "#2557a8ff", wire = "#0f6b4cff", wireDim = "#c4b9c2ff")
 }

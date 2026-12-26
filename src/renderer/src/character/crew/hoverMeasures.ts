@@ -9,7 +9,7 @@ export const CREW_HOVER = {
   /** It stays on that crewmate out to this many times the acquire radius. */
   release: 1.6,
   /**
-   * The stage slows this far outside an occupied orbit or from a crewmate,
+   * The stage slows this far from a crewmate,
    * px: past the reach of the largest glyph, so it slows just before the
    * pointer lands.
    */
