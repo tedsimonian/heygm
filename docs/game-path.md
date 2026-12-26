@@ -6,8 +6,8 @@ Escape leaves it, and everything answered so far stays.
 
 The path guides and never gates:
 every question can be skipped, every step can be opened again, and a person who prefers to talk uses the message box instead.
-**Ask the GM** on any question puts it in the message box as a draft, and nothing is sent until the person sends it.
-The GM is the first mate by the name people making games see.
+**Help me choose** on any question puts it in the message box as a draft for the GM, and nothing is sent until the person sends it.
+The GM is the one agent people talk to; code and older text say first mate.
 
 ## The steps
 

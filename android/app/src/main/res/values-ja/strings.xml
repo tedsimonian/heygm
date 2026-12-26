@@ -2850,7 +2850,7 @@
     <string name="gameArtistMe">自分で作る</string>
     <string name="gameArtistTitle">仕上げのアートは誰が作りますか？</string>
     <string name="gameArtistWhy">3D モデルの作成など費用のかかる作業の前には、必ず確認します。</string>
-    <string name="gameAskHelp">GM に聞く</string>
+    <string name="gameAskHelp">選ぶのを手伝ってもらう</string>
     <string name="gameBack">戻る</string>
     <string name="gameChangeAnswers">答えを変える</string>
     <string name="gameCheckEngineChosen">作り方を選びました</string>

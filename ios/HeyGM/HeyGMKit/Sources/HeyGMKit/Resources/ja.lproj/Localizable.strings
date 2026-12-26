@@ -2535,7 +2535,7 @@
 "gameArtistMe" = "自分で作る";
 "gameArtistTitle" = "仕上げのアートは誰が作りますか？";
 "gameArtistWhy" = "3D モデルの作成など費用のかかる作業の前には、必ず確認します。";
-"gameAskHelp" = "GM に聞く";
+"gameAskHelp" = "選ぶのを手伝ってもらう";
 "gameBack" = "戻る";
 "gameChangeAnswers" = "答えを変える";
 "gameCheckEngineChosen" = "作り方を選びました";

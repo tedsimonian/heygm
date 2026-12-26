@@ -2850,7 +2850,7 @@
     <string name="gameArtistMe">我自己制作</string>
     <string name="gameArtistTitle">最终的美术由谁来做？</string>
     <string name="gameArtistWhy">在做任何花费较大的工作（例如制作 3D 模型）之前，我都会先问你。</string>
-    <string name="gameAskHelp">问问 GM</string>
+    <string name="gameAskHelp">帮我选择</string>
     <string name="gameBack">返回</string>
     <string name="gameChangeAnswers">修改答案</string>
     <string name="gameCheckEngineChosen">你已选好用什么来做</string>

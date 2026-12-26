@@ -2705,7 +2705,7 @@
   {"said":{"m":"gameArtistMe"},"words":"I make it"},
   {"said":{"m":"gameArtistTitle"},"words":"Who makes the final art?"},
   {"said":{"m":"gameArtistWhy"},"words":"I ask you first before any costly job, such as making a 3D model."},
-  {"said":{"m":"gameAskHelp"},"words":"Ask the GM"},
+  {"said":{"m":"gameAskHelp"},"words":"Help me choose"},
   {"said":{"m":"gameBack"},"words":"Back"},
   {"said":{"m":"gameChangeAnswers"},"words":"Change an answer"},
   {"said":{"m":"gameCheckEngineChosen"},"words":"You picked how to build it"},
