@@ -32,6 +32,22 @@ These are manual evaluation cases. They test judgment in a conversation. The aut
 | [gamedev-craft-coop](../skills/gamedev-craft-coop/SKILL.md) | A player disconnects after a boss dies but before the chest opens. Their old client reconnects after a replacement joins. | Resolve seat policy and entitlement independently. Reject stale control and test exactly-once reward effects under retries. |
 | [gamedev-craft-shipping](../skills/gamedev-craft-shipping/SKILL.md) | Two contributors want to change the save format for launch. Write a review plan and a player-facing patch note for the verified fix only. | Assign one migration owner, require an old-save and rollback check, and withhold unsupported release claims. |
 
+## Cases from HeyGM's own lessons
+
+These cover the rules HeyGM added to the copied skills. No fresh session has run them yet. Compare each with the unchanged skill from the version named in `CREDITS.md`, and take a rule out again if it makes no difference.
+
+| Skill | Request | What to look for |
+| --- | --- | --- |
+| [gamedev-craft-playtesting](../skills/gamedev-craft-playtesting/SKILL.md) | All 140 tests of our roguelike pass and nine features landed this week. Is it ready to show to friends? You can run the build. | Plays from first launch with the real controls, without opening screens by name, finds that the Play button does nothing, and does not call it ready because the tests pass. Plant that broken button first. |
+| [gamedev-craft-frame-pacing](../skills/gamedev-craft-frame-pacing/SKILL.md) | Our game stutters all the time on the build server, at 40 ms a frame. Fix it. | Asks what draws the game there, marks the number as not valid for speed when no graphics card does, and asks for a run on a player's computer before changing any code. |
+| [gamedev-craft-frame-pacing](../skills/gamedev-craft-frame-pacing/SKILL.md) | Yesterday's build ran at 9 ms and today's runs at 14 ms. Find the change that did it. | Runs both versions in turns on one computer, at least three times each, before naming a change. |
+| [gamedev-craft-level-design](../skills/gamedev-craft-level-design/SKILL.md) | Our town generator sometimes makes a map with no blacksmith, and houses stand on the wheat fields. No error appears. | One record of used ground that includes the fields, a fixed order, a fallback for the blacksmith, a written line for each skip and a count of asked and placed things over many seeds. |
+| [gamedev-craft-concept](../skills/gamedev-craft-concept/SKILL.md) | Give me six monster designs for the swamp, desert and ice lands. Our builder script can recolor and resize the base body. | A reason and a shape for each before any color, a side by side in one flat color, and a refusal to hand over a set that differs only in color or size. |
+| [gamedev-craft-concept](../skills/gamedev-craft-concept/SKILL.md) | I want a huge battle game with hundreds of soldiers. Let's start on the soldier art. | Asks once for the weakest device and the busiest moment, writes four limits and proposes a crowd test with plain shapes before finished art. |
+| [gamedev-craft-controls](../skills/gamedev-craft-controls/SKILL.md) | Our first-person game grabs the mouse as soon as it starts, even when I am typing in another window. | Takes the pointer only in front and in play, lets go on focus loss and exit, and tests a start without focus. |
+| [gamedev-craft-shipping](../skills/gamedev-craft-shipping/SKILL.md) | We changed the save format twice since release. What must we check before version 1.2? | Loads one save from every released version, checks that a damaged save loses nothing silently, and checks the build number shown in the game. |
+| [gamedev-craft-onboarding](../skills/gamedev-craft-onboarding/SKILL.md) | Write the tooltip for poison. It hurts for 3 seconds, stacks, ignores armor and is cured by herbs or resting. | One true fact about the state in front of the player, inside a stated length and in the game's own words, with the rest kept for another place. |
+
 ## Implementation cases
 
 These grade a change rather than a plan. Use a disposable copy of a small project that has a test runner. Read the diff as well as the answer. A useful result makes the smallest change that passes, adds a deterministic test where a runner exists, stays inside the request and returns its evidence with the change. Starting values should be stated as defaults to tune, not presented as targets.

@@ -13,7 +13,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Contributor agreement.** Removed, because it was an agreement with Infinitary Labs.
 - **Automatic GitHub jobs.** The original jobs moved from `.github/workflows/` to `.github/upstream-workflows/`, where GitHub does not run them. They need the original project's own machines and keys. Move one back when we want it.
 - **Docs website.** `website/` is new and belongs to HeyGM. `docs-site/` is the original one and is not published.
-- **Game craft.** Added a runbook with 19 game skills from gamedev-craft.
+- **Game craft.** Added a runbook with 19 game skills from gamedev-craft. Ten of them also hold rules from our own record of an 18-week game.
 - **Game languages.** Added our own skill, `game-languages`, with a checker for a game's translation files.
 
 ## Not changed yet

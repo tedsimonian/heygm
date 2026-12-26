@@ -17,6 +17,7 @@ The starting points below come from released games. Treat each number as a defau
 
 - **First picture without a fetch.** Make the first screen depend on nothing beyond the executable or entry document. In a browser, inline the loading art and font and keep the game script inert until it starts.
 - **Byte budgets.** Budget the first playable moment, each later chapter and the total, and measure each with an empty cache. One browser action game set 15 MB for first play, 8 per later chapter and about 50 in total, and still came in over its first-play budget, so measure rather than assume. Compressed geometry, compressed textures and dropping unused maps took one game from 39 MB to 7.6 MB.
+- **A time limit too.** Agree on the longest wait a player will accept for the largest world or level, on the weakest device, and fail a check above it. Take the limit from the player, not from today's figure. Move work to the moment the game is built when its result is always the same, such as painting a picture set, and prove that the output did not change.
 - **Behind the title.** Prefetch the rest at low priority over a couple of lanes, smallest first. Stream music. Show a placeholder until a heavy model arrives. Upload textures as they arrive, not on first view, and report a failed load on the title screen.
 - **Build identity.** Derive the build id from a hash of the code and tell a player on another build. Strip development-only assets and records from the output with an allowlist.
 
