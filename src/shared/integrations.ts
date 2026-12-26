@@ -138,6 +138,8 @@ export const integrationActionViewSchema = z
      * press sets it and no group rule covers it. Absent otherwise.
      */
     destructive: z.literal(true).optional(),
+    /** A call may cost the person money, so every call asks and no rule changes that. Absent otherwise. */
+    paid: z.literal(true).optional(),
   })
   .strict();
 export type IntegrationActionView = z.infer<typeof integrationActionViewSchema>;
@@ -816,6 +818,8 @@ export const integrationAddHowSchema = z
     signIn: z.literal(true),
     attempt: integrationSignInAttemptSchema.optional(),
     app: z.union([integrationOwnAppSchema, integrationKeptAppSchema]).optional(),
+    /** The key of the person's own account, for a server at an address that takes one (the `mcp-web-key` contract change). */
+    key: z.string().trim().min(1).max(4096).optional(),
   })
   .strict();
 export type IntegrationAddHow = z.infer<typeof integrationAddHowSchema>;

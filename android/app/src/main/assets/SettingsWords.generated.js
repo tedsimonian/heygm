@@ -27759,6 +27759,12 @@ ${events}` : prompt;
        */
       mcpOwnApps: literal(true).optional(),
       /**
+       * The first mate's computer takes a key for an MCP server at an address
+       * (the `mcp-web-key` contract change), so Settings → Integrations offers
+       * the game tools that need one (docs/integrations.md, "Game tools").
+       */
+      mcpWebKeys: literal(true).optional(),
+      /**
        * The first mate's computer knows X's row (the `x-integration` contract
        * change), so Settings → Integrations offers X's setup and a kept app
        * (docs/integrations.md, "X").

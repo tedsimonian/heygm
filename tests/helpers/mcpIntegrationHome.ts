@@ -80,6 +80,7 @@ export function serviceIn(
       take: (taskId, askId) => tasks.delivery.takeWriteAsk(taskId, askId),
       record: (taskId, askId, outcome) =>
         tasks.delivery.recordWriteAskOutcome(taskId, askId, outcome),
+      allow: (taskId, allowance) => tasks.delivery.allowIntegration(taskId, allowance),
     },
     ...reads,
   });

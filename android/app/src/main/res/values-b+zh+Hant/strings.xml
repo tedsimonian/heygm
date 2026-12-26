@@ -1085,6 +1085,7 @@
     <string name="cardHeadingWhatChanged">變更內容</string>
     <string name="cardHeadingWhy">原因</string>
     <string name="cardIntegrationAskAccount">已作為 %1$s 登入。</string>
+    <string name="cardIntegrationAskPaid">這可能會使用你的 %1$s 點數或花費你的錢，因此每次都會詢問。</string>
     <string name="cardKnowledgeConceptRef">概念 %1$s：%2$s</string>
     <string name="cardKnowledgeFindingRef">發現 %1$s：%2$s</string>
     <string name="cardKnowledgeRetired">已停用</string>
@@ -2988,6 +2989,11 @@
     <string name="integrationsForgeSignInUseReason">HeyGM 為你在 %1$s 上的專案使用你的 %1$s 登入。</string>
     <string name="integrationsForgeSignInUseResult">只保存在 HeyGM 記憶體中的權杖</string>
     <string name="integrationsForgeSignedIn">已登入 %1$s。</string>
+    <string name="integrationsGameBlender">需要裝有 Blender Lab 的 MCP 附加元件的 Blender 5.1 或更新版本，以及 uv 程式。請把 &lt;mcp folder&gt; 換成你的伺服器副本中的 mcp 資料夾。它可以在 Blender 中執行程式碼，因此請使用檔案的副本。</string>
+    <string name="integrationsGameElevenLabs">需要 uv 程式。除非任務指定其他資料夾，否則產生的聲音會儲存在桌面上。</string>
+    <string name="integrationsGameGodot">需要 Godot 4.7 或更新版本、uv 程式，以及在專案中啟用的 Godot AI 附加元件 4.6.4。開啟你的專案，然後連接。</string>
+    <string name="integrationsGameUnity">需要 Unity 6 或更新版本、Unity CLI，以及專案中的 Pipeline 套件。請把 &lt;project folder&gt; 換成你的專案資料夾。</string>
+    <string name="integrationsGameUnreal">需要 Unreal Engine 5.8 或更新版本，並啟用 Unreal MCP 外掛程式。開啟你的專案並啟動它的 MCP 伺服器，然後連接。</string>
     <string name="integrationsGoogleAccountGone">該 Google 帳號已不再連線。</string>
     <string name="integrationsGoogleAccountTaken">%1$s 已連線。請在 Google 頁面上選擇你要新增的帳號。</string>
     <string name="integrationsGoogleAgentOn">Google 現在接受你的用戶端了。</string>
@@ -3075,11 +3081,19 @@
     <string name="integrationsMcpGrantUpdateView">請先更新顯示「設定」的應用程式，再核准本機 MCP 指令。</string>
     <string name="integrationsMcpHeld">已被你的組織暫停</string>
     <string name="integrationsMcpHeldDetail">你的組織的政策只透過 localhost 或 127.0.0.1、連接埠 1024 到 65535 連線這台電腦上的 MCP 伺服器，所以這個伺服器不會啟動。請移除它，或用這樣的位址重新加入。</string>
+    <string name="integrationsMcpKey">金鑰</string>
     <string name="integrationsMcpKeyGoneRemove">它需要的一個金鑰已不在機密中。請移除 %1$s，然後連同金鑰重新新增。</string>
     <string name="integrationsMcpKeyGoneSignIn">它需要的一個金鑰已不在機密中。請重新登入 %1$s。</string>
+    <string name="integrationsMcpKeyHint">從你在 %1$s 網站上的帳號中複製。HeyGM 會把它保存在機密中，只用於 %1$s。</string>
     <string name="integrationsMcpKeyLocked">機密已鎖定。請在設定 → 機密中解鎖。</string>
+    <string name="integrationsMcpKeyNoSecrets">%1$s 的金鑰保存在機密中，而這台電腦不提供機密，因此無法在這裡連接。</string>
     <string name="integrationsMcpKeyNotReady">HeyGM 尚未完成啟動。請再試一次。</string>
+    <string name="integrationsMcpKeyOperation">用你的金鑰向 %1$s 傳送一個請求</string>
+    <string name="integrationsMcpKeyReason">%1$s 回應一次工具呼叫</string>
+    <string name="integrationsMcpKeyRefused">%1$s 不接受該金鑰。請從你在那裡的帳號中重新複製，然後再試一次。</string>
+    <string name="integrationsMcpKeyResult">%1$s 的回應</string>
     <string name="integrationsMcpKeyUnreadable">暫時無法讀取機密。請再試一次；如果一直發生，請開啟設定 → 機密。</string>
+    <string name="integrationsMcpKeysUnreadable">HeyGM 無法讀取每個伺服器使用哪個金鑰，所以沒有做任何變更。</string>
     <string name="integrationsMcpLoopbackRule">你的組織的政策只透過 localhost 或 127.0.0.1 連線這台電腦上的 MCP 伺服器，而且位址裡要寫明 1024 到 65535 之間的連接埠。</string>
     <string name="integrationsMcpLoopbackSignIn">伺服器在 %1$s 的登入位於這台電腦上，你的組織的政策只透過 localhost 或 127.0.0.1 連線它，而且位址裡要寫明 1024 到 65535 之間的連接埠。</string>
     <string name="integrationsMcpNameTooLong">名稱最多 %1$s 個字元。</string>
@@ -7976,8 +7990,10 @@
     <string name="settingsIntegrationsFind">尋找動作</string>
     <string name="settingsIntegrationsFindNone">沒有相符的動作。</string>
     <string name="settingsIntegrationsFindPlaceholder">名稱或字詞</string>
+    <string name="settingsIntegrationsGameTools">遊戲工具</string>
     <string name="settingsIntegrationsGroupAddedLater">之後新增的：%1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">每個破壞性動作保留各自的規則；請在它自己的那一列設定</string>
+    <string name="settingsIntegrationsGroupAllPaid">付費動作一律詢問你</string>
     <string name="settingsIntegrationsGroupChanges">變更</string>
     <plurals name="settingsIntegrationsGroupDestructive">
         <item quantity="other">%1$s 個破壞性動作保留各自的規則</item>
@@ -7985,6 +8001,7 @@
     <string name="settingsIntegrationsGroupMixed">混合：%2$s 個中允許 %1$s 個</string>
     <string name="settingsIntegrationsGroupNoneOn">開啟一個動作後才能變更這個群組的核准方式</string>
     <string name="settingsIntegrationsGroupNote">設定這個群組中的每個動作，破壞性動作除外</string>
+    <string name="settingsIntegrationsGroupNotePaid">設定這個群組中的每個動作，破壞性動作和付費動作除外</string>
     <string name="settingsIntegrationsGroupNoteSends">傳送會送達他人，因此這裡會把它們全部設為「詢問你」；要允許某個傳送，請在它自己的那一列設定</string>
     <string name="settingsIntegrationsGroupReads">讀取</string>
     <string name="settingsIntegrationsGroupRuleLabel">%1$s：%2$s</string>
@@ -7998,6 +8015,8 @@
     <string name="settingsIntegrationsLeaveProjectsWaiting">讓它們等待並移除</string>
     <string name="settingsIntegrationsMcpAdd">MCP 伺服器</string>
     <string name="settingsIntegrationsMoveProjects">移到 %1$s 並移除</string>
+    <string name="settingsIntegrationsPaid">消耗點數</string>
+    <string name="settingsIntegrationsPaidNote">這可能會花費你的錢，因此一律詢問你</string>
     <string name="settingsIntegrationsPauseDetail">在你繼續之前，誰都無法使用它</string>
     <string name="settingsIntegrationsPaused">已暫停</string>
     <string name="settingsIntegrationsPlace">在這裡一律允許</string>

@@ -3,6 +3,7 @@ import { previewArgsFor } from "@core/connection/automationCompatibility";
 import {
   HOME_ADDED_ADDRESSES,
   MCP_OWN_APPS,
+  MCP_WEB_KEYS,
   SIGN_IN_ATTEMPTS,
   X_INTEGRATION,
 } from "@core/connection/cardCompatibility";
@@ -861,6 +862,7 @@ export class ViewBackend {
         ? { signInAttempts: true as const }
         : {}),
       ...(listsChange(state.homeChanges, MCP_OWN_APPS) ? { mcpOwnApps: true as const } : {}),
+      ...(listsChange(state.homeChanges, MCP_WEB_KEYS) ? { mcpWebKeys: true as const } : {}),
       ...(listsChange(state.homeChanges, X_INTEGRATION) ? { xIntegration: true as const } : {}),
       ...(listsChange(state.homeChanges, USAGE_TASK_SORT)
         ? { homeUsageTaskSort: true as const }

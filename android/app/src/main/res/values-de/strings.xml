@@ -1139,6 +1139,7 @@
     <string name="cardHeadingWhatChanged">Was sich geändert hat</string>
     <string name="cardHeadingWhy">Warum</string>
     <string name="cardIntegrationAskAccount">Angemeldet als %1$s.</string>
+    <string name="cardIntegrationAskPaid">Das kann dein Guthaben bei %1$s verbrauchen oder dich Geld kosten, daher fragt es jedes Mal.</string>
     <string name="cardKnowledgeConceptRef">Begriff %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">Erkenntnis %1$s: %2$s</string>
     <string name="cardKnowledgeRetired">Zurückgezogen</string>
@@ -3092,6 +3093,11 @@
     <string name="integrationsForgeSignInUseReason">HeyGM nutzt deine %1$s-Anmeldung für deine Projekte dort.</string>
     <string name="integrationsForgeSignInUseResult">Ein Token, das nur in HeyGMs Speicher bleibt</string>
     <string name="integrationsForgeSignedIn">Bei %1$s angemeldet.</string>
+    <string name="integrationsGameBlender">Braucht Blender 5.1 oder neuer mit dem MCP-Add-on von Blender Lab und das Programm uv. Setze den Ordner mcp deiner Kopie des Servers anstelle von &lt;mcp folder&gt; ein. Es kann in Blender Code ausführen, arbeite also mit einer Kopie deiner Datei.</string>
+    <string name="integrationsGameElevenLabs">Braucht das Programm uv. Erzeugte Klänge werden auf deinem Schreibtisch gespeichert, wenn eine Aufgabe keinen anderen Ordner nennt.</string>
+    <string name="integrationsGameGodot">Braucht Godot 4.7 oder neuer, das Programm uv und das Add-on Godot AI 4.6.4, eingeschaltet in deinem Projekt. Öffne dein Projekt und verbinde dann.</string>
+    <string name="integrationsGameUnity">Braucht Unity 6 oder neuer, die Unity CLI und ihr Pipeline-Paket in deinem Projekt. Setze den Ordner deines Projekts anstelle von &lt;project folder&gt; ein.</string>
+    <string name="integrationsGameUnreal">Braucht Unreal Engine 5.8 oder neuer mit eingeschaltetem Plugin Unreal MCP. Öffne dein Projekt, starte seinen MCP-Server und verbinde dann.</string>
     <string name="integrationsGoogleAccountGone">Dieses Google-Konto ist nicht mehr verbunden.</string>
     <string name="integrationsGoogleAccountTaken">%1$s ist bereits verbunden. Wähle auf der Google-Seite das Konto, das du hinzufügen möchtest.</string>
     <string name="integrationsGoogleAgentOn">Google nimmt deinen Client jetzt an.</string>
@@ -3183,11 +3189,19 @@
     <string name="integrationsMcpGrantUpdateView">Aktualisiere die App, die die Einstellungen anzeigt, bevor du einen lokalen MCP-Befehl freigibst.</string>
     <string name="integrationsMcpHeld">Von deiner Organisation angehalten</string>
     <string name="integrationsMcpHeldDetail">Die Richtlinie deiner Organisation erreicht einen MCP-Server auf diesem Computer nur unter localhost oder 127.0.0.1 mit einem Port von 1024 bis 65535, deshalb startet dieser nicht. Entferne ihn oder füge ihn unter einer solchen Adresse neu hinzu.</string>
+    <string name="integrationsMcpKey">Schlüssel</string>
     <string name="integrationsMcpKeyGoneRemove">Ein Schlüssel, den es braucht, ist nicht mehr in Geheimnisse aufbewahrt. Entferne %1$s und füge es mit seinen Schlüsseln erneut hinzu.</string>
     <string name="integrationsMcpKeyGoneSignIn">Ein Schlüssel, den es braucht, ist nicht mehr in Geheimnisse aufbewahrt. Melde dich erneut bei %1$s an.</string>
+    <string name="integrationsMcpKeyHint">Kopiere ihn aus deinem Konto auf der Website von %1$s. HeyGM bewahrt ihn in Geheimnisse auf und verwendet ihn nur für %1$s.</string>
     <string name="integrationsMcpKeyLocked">Geheimnisse ist gesperrt. Entsperre es unter Einstellungen → Geheimnisse.</string>
+    <string name="integrationsMcpKeyNoSecrets">Der Schlüssel für %1$s liegt in Geheimnisse. Das gibt es auf diesem Computer nicht, daher ist hier keine Verbindung möglich.</string>
     <string name="integrationsMcpKeyNotReady">HeyGM war noch nicht fertig gestartet. Versuche es erneut.</string>
+    <string name="integrationsMcpKeyOperation">Eine Anfrage mit deinem Schlüssel an %1$s senden</string>
+    <string name="integrationsMcpKeyReason">%1$s beantwortet einen Tool-Aufruf</string>
+    <string name="integrationsMcpKeyRefused">%1$s hat diesen Schlüssel nicht angenommen. Kopiere ihn dort noch einmal aus deinem Konto und versuche es erneut.</string>
+    <string name="integrationsMcpKeyResult">Antwort von %1$s</string>
     <string name="integrationsMcpKeyUnreadable">Geheimnisse konnte gerade nicht gelesen werden. Versuche es erneut, und wenn das weiter passiert, öffne Einstellungen → Geheimnisse.</string>
+    <string name="integrationsMcpKeysUnreadable">HeyGM konnte nicht lesen, welchen Schlüssel welcher Server verwendet, und hat daher nichts geändert.</string>
     <string name="integrationsMcpLoopbackRule">Die Richtlinie deiner Organisation erreicht einen MCP-Server auf diesem Computer nur unter localhost oder 127.0.0.1, mit einem Port von 1024 bis 65535 in der Adresse.</string>
     <string name="integrationsMcpLoopbackSignIn">Die Anmeldung des Servers unter %1$s liegt auf diesem Computer, und die Richtlinie deiner Organisation erreicht sie nur unter localhost oder 127.0.0.1, mit einem Port von 1024 bis 65535 in der Adresse.</string>
     <string name="integrationsMcpNameTooLong">Der Name darf höchstens %1$s Zeichen lang sein.</string>
@@ -8254,8 +8268,10 @@
     <string name="settingsIntegrationsFind">Aktion finden</string>
     <string name="settingsIntegrationsFindNone">Keine Aktion passt.</string>
     <string name="settingsIntegrationsFindPlaceholder">Name oder Wörter</string>
+    <string name="settingsIntegrationsGameTools">Spieletools</string>
     <string name="settingsIntegrationsGroupAddedLater">Später hinzugefügte: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">Jede zerstörende Aktion behält ihre eigene Regel; setze sie in ihrer eigenen Zeile</string>
+    <string name="settingsIntegrationsGroupAllPaid">Kostenpflichtige Aktionen fragen dich immer</string>
     <string name="settingsIntegrationsGroupChanges">Ändern</string>
     <plurals name="settingsIntegrationsGroupDestructive">
         <item quantity="one">%1$s zerstörende behält ihre eigene Regel</item>
@@ -8264,6 +8280,7 @@
     <string name="settingsIntegrationsGroupMixed">Gemischt: %1$s von %2$s erlaubt</string>
     <string name="settingsIntegrationsGroupNoneOn">Schalte eine Aktion ein, um die Freigabe dieser Gruppe zu ändern</string>
     <string name="settingsIntegrationsGroupNote">Setzt jede Aktion dieser Gruppe, außer zerstörenden</string>
+    <string name="settingsIntegrationsGroupNotePaid">Setzt jede Aktion dieser Gruppe, außer zerstörenden und kostenpflichtigen</string>
     <string name="settingsIntegrationsGroupNoteSends">Senden erreicht andere Menschen, daher setzt dies alle auf „Fragt dich“; erlaube eine in ihrer eigenen Zeile</string>
     <string name="settingsIntegrationsGroupReads">Lesen</string>
     <string name="settingsIntegrationsGroupRuleLabel">%1$s: %2$s</string>
@@ -8278,6 +8295,8 @@
     <string name="settingsIntegrationsLeaveProjectsWaiting">Warten lassen und entfernen</string>
     <string name="settingsIntegrationsMcpAdd">MCP-Server</string>
     <string name="settingsIntegrationsMoveProjects">Zu %1$s verschieben und entfernen</string>
+    <string name="settingsIntegrationsPaid">Kostet Guthaben</string>
+    <string name="settingsIntegrationsPaidNote">Das kann dich Geld kosten, daher fragt es dich immer</string>
     <string name="settingsIntegrationsPauseDetail">Niemand erreicht es, bis du es fortsetzt</string>
     <string name="settingsIntegrationsPaused">pausiert</string>
     <string name="settingsIntegrationsPlace">Hier immer erlaubt</string>
