@@ -52,6 +52,8 @@ Ask once which languages the game should speak, before the look and the engine a
 | Prepare a release | Start from a clean copy. Build, install, play from the start, save and load | Every check passed on the build the person will send out |
 
 ## Brief the helper
+The first rule is: do not overengineer. Ask for the plainest build that does the job, and think about more structure only when a feature needs it or a real problem shows up.
+
 1. Say the recipe, what the player should notice, what must not change, the files it may touch and which checks prove it.
 2. Name the pillar the job serves. If it serves none, ask once whether to change it, keep it for later or do it anyway. If it fights one, say so once, before work starts. Then do what the person picks and do not raise it again. Pause, saving, settings, accessibility and bug fixes need no pillar.
 3. Let one helper at a time change a scene, a prefab or an art file.
