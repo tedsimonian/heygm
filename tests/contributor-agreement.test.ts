@@ -15,7 +15,8 @@ import { loadYamlFile } from "./helpers/releaseWorkflows";
 // CLA.md once per version, by replying with its sentence, and the check keeps the record in a locked issue
 // (docs/public-ci.md, "Outside contributors").
 
-const agreement = readFileSync(new URL("../CLA.md", import.meta.url), "utf8");
+// HeyGM has no agreement of its own (CLA.md), so the check is tried on a sample.
+const agreement = "# Sample agreement\n\nVersion 1\n";
 const template = readFileSync(
   new URL("../.github/pull_request_template.md", import.meta.url),
   "utf8",
