@@ -30,6 +30,7 @@ import { type CrewServing, crewServing } from "../runbooks/runbooks";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { currentReceipt } from "../storage/changeProjection";
 import type { TaskRecord } from "../storage/taskRecords";
+import { renderBriefStory } from "../story/storyTool";
 import { alreadyAllowed, inheritedOverride } from "../tasks/alreadyAllowed";
 import { sha256OfFile } from "../tasks/handoverFiles";
 import { TaskGraph } from "../tasks/taskGraph";
@@ -170,6 +171,8 @@ export type CrewBriefHost = {
   ): Promise<{ file: string; path: string }>;
   /** This Mac's knowledge for a task, when the computer it runs on reads it. */
   knowledgeFor(taskId: string): KnowledgeService | undefined;
+  /** How many approved story pages its crewmate can read (docs/story.md). */
+  approvedStoryPages?(taskId: string): number;
   backendOf(taskId: string): string | undefined;
   /** The notes section of a crewmate an automation's run started (docs/automation.md, "A rule's notes"). */
   ruleNotesSection?(taskId: string): Promise<string | undefined>;
@@ -706,6 +709,9 @@ export class CrewBrief {
       if (line) sections.push([line]);
       sections.push([renderReferenceImport()]);
     }
+    const storyPages = this.host.approvedStoryPages?.(taskId) ?? 0;
+    // Only that there is a story, never its words: the crewmate reads the pages its work touches.
+    if (storyPages > 0) sections.push([renderBriefStory(storyPages)]);
     return joinParts([[base], ...sections], "\n\n");
   }
 

@@ -70,6 +70,7 @@ import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
 import { starHandlers } from "./dispatcher/starHandlers";
+import { storyHandlers } from "./dispatcher/storyHandlers";
 import type { CoreEventSink } from "./events";
 import { SignInRequiredError, signInRefusal } from "./forge";
 import {
@@ -1062,6 +1063,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:retention:kept-files:computers": () => services.keptFiles.computers(),
 
     ...knowledgeHandlers(services),
+    ...storyHandlers(services),
 
     // The feed is a view (task-system P3): the record's own feed-worthy
     // timeline events merged with the few task-less activity lines.

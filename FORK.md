@@ -15,6 +15,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Docs website.** `website/` is new and belongs to HeyGM. `docs-site/` is the original one and is not published.
 - **App icon and logo.** Our own: the GM's console (`scripts/render-app-icon.mjs`).
 - **Game craft.** Added a runbook with 19 game skills from gamedev-craft.
+- **Story.** Added a Story screen where people write and approve their game's story, a tool the AI helpers read it with, and a setting for the model that writes (`docs/story.md`). Parts are adapted from Story Boarder.
 - **Game art and sound.** Added the asset folder, its checks and license records, the limit for paid jobs, and the import into engines (`docs/game-assets.md`).
 - **Game languages.** Added our own skill, `game-languages`, with a checker for a game's translation files.
 - **Multiplayer and balance.** Added our own skills, `game-multiplayer` with a bad internet tester and `game-balance` with a match results checker.

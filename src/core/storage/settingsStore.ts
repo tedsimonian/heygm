@@ -100,6 +100,7 @@ import {
   UNKNOWN_RELEASE_TRACKING,
 } from "@shared/releaseTracking";
 import { DEFAULT_SHARING, type Sharing, sharingSchema } from "@shared/sharing";
+import { type StoryModelRef, storyModelRefSchema } from "@shared/story/types";
 import { DEFAULT_SUMMARY_POINT, type SummaryPoint, summaryPointSchema } from "@shared/summaryPoint";
 import { tagCheckReachSchema } from "@shared/tagCheck";
 import {
@@ -1155,6 +1156,16 @@ export class SettingsStore {
       ...(saved.codex !== undefined ? { codex: saved.codex } : {}),
       ...(saved.grok !== undefined ? { grok: saved.grok } : {}),
     };
+  }
+
+  /** The model the person picked to write stories (docs/story.md); null lets HeyGM pick, as does a value this build cannot read. */
+  getStoryWriter(): StoryModelRef | null {
+    const parsed = storyModelRefSchema.safeParse(this.get("story-writer"));
+    return parsed.success ? parsed.data : null;
+  }
+
+  setStoryWriter(model: StoryModelRef | null): void {
+    this.set("story-writer", model);
   }
 
   setImageGenerationRow(row: ImageGenerationRow, allowed: boolean): ImageGenerationChoice {
