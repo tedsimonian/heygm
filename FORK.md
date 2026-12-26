@@ -14,6 +14,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Automatic GitHub jobs.** The original jobs moved from `.github/workflows/` to `.github/upstream-workflows/`, where GitHub does not run them. They need the original project's own machines and keys. Move one back when we want it.
 - **Docs website.** `website/` is new and belongs to HeyGM. `docs-site/` is the original one and is not published.
 - **Game craft.** Added a runbook with 19 game skills from gamedev-craft.
+- **Game languages.** Added our own skill, `game-languages`, with a checker for a game's translation files.
 
 ## Not changed yet
 

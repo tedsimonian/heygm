@@ -10,3 +10,12 @@ export const tagline = 'From first idea to a released game, one step at a time.'
 export const repoUrl = `https://github.com/${process.env.GITHUB_REPOSITORY ?? 'tedsimonian/heygm'}`;
 export const site = `https://${process.env.PAGES_HOST ?? 'heygm.dev'}`;
 export const base = process.env.PAGES_BASE_PATH ?? '';
+
+// Put the address of a finished download here and its button appears on the home page.
+// Leave it empty while there is nothing to download, so no button leads nowhere.
+export const downloads = { windows: '', linux: '' };
+
+// The languages of this site. English lives at the root. README.md says how to add one.
+export const languages = {
+	root: { label: 'English', lang: 'en' },
+};

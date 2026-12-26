@@ -2,91 +2,103 @@
 
 ## Vision
 
-<!-- vision: author-approved 2026-11-22 -->
+<!-- vision: maintainer-approved 2026-12-26 -->
 
-`HeyGM` exists to enable every individual to easily leverage the full power of AI to achieve their ambition, with a studio of their own.
-It serves the captain: one person with more to do than attention to give, who may or may not have a professional technical background.
-It turns what they ask once into work that is made with care, shown with its evidence and kept on record.
-The feeling it aims for is calm: confidence that the work is in hand, yet they remain in control of their vision and important decisions.
-It owns exactly one thing: what the captain sees, decides and keeps between their words and the crew's work.
+HeyGM exists so that anyone can make a game and finish it, from the first idea to a release people can play.
+It serves one person with a game in mind, whether they have never opened a game engine or have shipped ten games.
+It gives them a studio of their own: one GM (game master) to talk to, and helpers who do the work.
+The feeling it aims for is "I can do this": the next step is always clear, and the game always stays theirs.
+It owns the path between what the person imagines and a game that runs.
 
-### One first mate, and the machinery stays hidden
+### The five pillars
 
-The captain talks to one first mate, by typing or by speaking; a crewmate asks for them only through a card.
-One first mate serves one captain, also when that captain works within a team: what the team shares reaches each person through their own first mate.
-Crewmates are never a focal point: how they work is one click deeper, never in the way.
-Harnesses, transports, routing and sessions are machinery; the app speaks of providers, accounts and allowances and nothing below them.
-The app's own words speak plainly, so that someone who has never opened a terminal can follow them; there a technical name appears where the captain chose it, where it is the thing itself, or one click deeper.
-The first mate and crew write in the words they judge clearest for this captain, technical terms included, so a technical person never feels talked down to.
-Nothing the captain may need is deliberately kept from them: what is not on the surface - how a crewmate worked, the changed code, what a task cost - can be one click deeper, never deliberately kept absent.
-The fewer concepts the captain must learn, the better: a capability is first something to ask the first mate for, and a control only where the captain's standing choice is the point.
-The app does not teach itself with a tour: each feature is discoverable at the right moment and in the right place, and anything can also be found by asking.
-The main window is mostly empty when nothing needs the captain, with no cheering, no token counts, no cost figures and no finish estimates: more on the surface is information overload, and overload ends the calm.
-The first mate and crew are drawn as figures whose light and motion report real state - hot while a turn runs, cool when idle, frozen when out of reach - and never guessed activity.
+<!-- pillars: chosen by the maintainer 2026-12-26 -->
 
-### Cards are the default
+A pillar is a promise that all of HeyGM must keep.
 
-Work comes back as cards: a decision to make, or a result to see.
-A card exists only when work cannot move without the captain's decision, or the captain cannot move without a fact; progress, retries and waits belong to Activity, never to a card.
-A card first names what it serves and where that stands, then gives its answer and draws what it can; long text folds behind it.
-A new card never takes the place of the one being read, and no card goes unseen.
-Every card is a thread with its author: the captain replies in place, and a reply decides nothing by itself.
-A conversation view may exist for looking back, but it is never the default way to work: a stream does not scale when much work is happening, and the card stack is designed for exactly that.
+| Pillar | It says yes to | It says no to |
+| --- | --- | --- |
+| Anyone can finish a game | A "help me choose" button on every question | A step that only a programmer can pass |
+| You are the boss | A warning you can skip | Changing your story without your yes |
+| Play early, prove it works | A rough game before finished art | Saying "done" without running the game |
+| Every part fits your game | Music picked to match your game's pillars | A pretty dragon in the wrong style |
+| Your engine, your tools | Any engine you name, on your own computer | A feature that forces you to use one engine or service |
 
-### The captain decides, the fleet does the work
+Each new HeyGM feature names the pillar it serves, and whoever works on it speaks up when it fights one.
+Basics such as saving, settings, accessibility and bug fixes never need a pillar.
+The maintainer can still say yes to an exception.
 
-Whatever reaches the captain leaves them only what the fleet cannot do: choose what they want, give a consent, sign in, or reach a device.
-The state it aims for is high velocity: the captain says what they want and decides what comes back, and the first mate arranges the work, so tending tasks by hand is never their part.
-Their part is one click wherever one click can carry it, and every option offered is one they would seriously consider.
-A choice arrives unpicked: the app marks what it recommends and never picks for them, unless they turned that on for a project; a consent always waits for them.
-Nothing merges, spends past a limit, uses a secret, moves the first mate or submits the final step on a web page without the captain's yes.
-A standing yes - autonomy for a project, choosing for a project, an action always allowed, a key always allowed - is a grant the captain makes; it is never a default and never widens by itself.
-A grant names the action it allows: nothing grants a project or a crew trust in general, because that would be trust in whichever model runs there.
-The first mate starts no work the captain did not ask for unless they turned that on: unasked work spends their allowance, and that trade is theirs alone.
-A yes is kept and served to the same work, so the captain is asked once.
-Evidence is not consent: passing checks, a review or a recommendation authorize nothing.
+### One GM, and the machinery stays hidden
 
-### Made with care, shown and recorded
+The person talks to one GM, by typing or by speaking.
+The GM plans the work, hands it to helpers and brings back what matters.
+Helpers stay in the background, and one click shows what any of them is doing.
+Words on screen are plain, so someone who has never written code can follow them; a technical name appears where the person chose it or one click deeper.
+Nothing the person may need is kept from them: how a helper worked, what changed and what it cost can always be opened.
 
-Each task belongs to one crewmate in its own working copy, so work never collides.
-A result arrives with its evidence: what changed, a picture of each changed view before and after, and the checks that ran.
-A claim that was not checked says so, and a failed read never shows as an empty or a passing one.
-Every task keeps a record: the captain's words verbatim, the plan, each report, each card and what was pressed on it, the change and its checks.
-The record is durable and the captain's to read; only their own act deletes it.
+### A guided path that anyone can leave
+
+A step-by-step wizard leads from idea and look, to a rough playable version, a demo, a full game and a release.
+Every step offers a recommendation and says why, and "help me choose" is always an answer.
+People can skip a step, go back or go their own way; HeyGM warns once, remembers the choice and does not nag.
+It learns how a person likes to work and offers that first in the next game, but it asks fresh about the idea, the style, the engine and the platforms.
+A person who knows what they want can skip the guide and simply ask.
+
+### The game comes first
+
+Each game has a few pillars: specific promises that it must keep.
+Every task says which pillar it serves, and the GM speaks up once when work fights one.
+Fun is tested with plain shapes before finished art is made.
+Art, music, sound, animation and story are chosen to fit the game, never only because they look or sound good alone.
+Real people play the game before it grows.
+
+### Any engine, any tool, or none
+
+HeyGM first asks whether the game needs an engine at all.
+It suggests an engine by the game's vision, features, players and platforms, never by price or license.
+Any engine the person names must work, listed or not.
+Knowledge about design, story, art, sound and animation lives outside the engine, because the engine is only how the game is built and run.
+When another tool does a job better, HeyGM recommends that tool.
+The person brings their own engine and tools, and HeyGM checks for them and teaches the setup.
+
+### The person decides, the helpers do the work
+
+The person is asked for only what helpers cannot do: choose, give a yes, sign in, or try the game with their own hands.
+A choice arrives with a recommendation and is never made for them, unless they turned that on.
+Nothing costly starts, nothing uses a secret and nothing merges without a yes or a named permission the person gave.
+Before a costly job, such as making a 3D model, HeyGM says the likely cost and asks.
+HeyGM guides a store launch step by step, and the person launches the game themselves.
+
+### Proven, not promised
+
+A result arrives with its proof: the game was run, and here is a picture, a recording or a test.
+Work that nobody ran says "not tested", and that never counts as a pass.
+A separate review agent checks risky work, and reports only problems it can show.
+Every asset in a release has a recorded source and license.
+Every task keeps a record of what was asked, what changed and what was checked.
 
 ### Yours
 
-The first mate lives on a computer the captain chooses: one they own, or one run for them.
-Either way it stays theirs: their own computers can keep a copy of everything, and the first mate moves to any computer they own whenever they choose.
-On the captain's own computers the app needs no account of ours, and no feature there waits on sending us anything, except a card the captain chooses to share as a link: it leaves only on their press, sealed so we cannot read it, and ending the link deletes it.
-Model use runs on the captain's own account with the provider they chose and goes straight there; the app never sits between, meters or resells it.
-The captain's other computers and phone join the first mate's computer directly, and between the captain's own devices a service of ours carries only what it cannot read.
-What a build reports about itself is anonymous and never the captain's words, is told at first launch and in Settings, and a build made from this source reports nothing.
+HeyGM runs on the person's own computer, and so do the tests of their game, after asking.
+It needs no account of ours.
+It uses the AI subscriptions, keys or local AI the person already has, and never resells or sits between them.
+The person's other computers can join in, directly and privately.
+The game, its files and its record belong to the person, and only they delete them.
 An agent never sees a secret's value.
-Directions, knowledge, runbooks and panels are the captain's to read and change.
 
-### One first mate's computer, every other surface a view of it
+### Built from parts, without waste
 
-A first mate lives on one computer; every other computer and mobile device is a view of it or a place its crew works, and none becomes a second first mate for the same work.
-One person may be part of many unrelated projects or businesses, so the app on any device can switch between several first mates, each with its own record, knowledge and secrets.
-HeyGM on mobile devices adds no feature the desktop app lacks: it may adapt how things work and where they sit, and anything new there needs the captain's deliberate decision first.
-What one surface can do, every surface does the same way: every feature works from the keyboard, every word ships in every language the app speaks, the first mate and crew look and move the same everywhere, and an integration serves the first mate, a crewmate, a schedule and a panel alike.
-Closing the window ends nothing: the first mate and crew keep working while their computer is awake.
-
-### Arranged before built
-
-A new capability is arranged from what the app already has - tasks, cards, the record, runbooks, panels, schedules, integrations - before anything new is built.
-What a feature knows lives in words the captain can read and rewrite, so a variation is a sentence to the first mate, not a release.
-The app has no modes: people with different work start with a different set of built-in runbooks turned on, and the runbooks shape the rest of the experience.
-Runbooks may be written by other people and gathered in one central place; the captain adds each one by choice, knowing who wrote it and what it reaches, and every update asks again.
-The app builds the agents' reach and never their verdicts: it holds typed facts, consents and physical limits, and leaves judgment to the agent and the choice to the captain.
-Work beyond code - a question answered, a web page driven while the captain watches, a schedule, a lesson, a panel - travels through the same first mate, cards and record, never through a second product inside the app.
+A new ability is first made from what the app already has: tasks, cards, skills, checks, schedules and connections.
+A skill or a check stays only when a test shows that it helps.
+Each helper gets only what its job needs, so allowances are not wasted.
+Cheap checks run before costly ones.
 
 ### Scope
 
-HeyGM is not a chat app, not a code editor, not a terminal or session manager, not a dashboard for watching agents, and not a model provider.
-This vision covers what the apps do for the person using them, on the desktop and on mobile devices; pricing and the company are not decided here.
-The project holds itself to its own standard: a change to it arrives with its evidence and merges on the captain's yes or a grant they made.
+HeyGM is for making games of every kind: small and large, 2D and 3D, for computers, the web and phones.
+The app itself runs on Windows and Linux first.
+It is not a game engine, not a store, not an art program, not a general office helper and not a model provider.
+It gives no tax or legal advice; it says when to ask a professional.
 
-A change aligns when it gives the captain more finished, proven work for the same attention; lets them move faster; removes a concept, a click or a word they must handle; makes a decision clearer or a result more visible; keeps their words and work theirs to copy, move and delete; or reaches every surface at once.
-A change should be resisted when it adds a concept or a mode the captain must learn, puts on the surface what they need not act on or deliberately keeps from them what they may need, asks them to arrange work by hand, makes a stream the default way to work, reports progress as news, decides, starts or spends for the captain without a grant, grants trust in general instead of a named action, shows a result without evidence or closes work without a record, sends the captain's words anywhere they did not choose, gives one surface a feature the others lack, or builds a second way to do what a primitive already does.
+A change fits when it helps someone get closer to a finished game, makes the next step clearer, removes a word or a click, proves more of the work, or helps every kind of game or engine at once.
+A change should be resisted when it needs coding knowledge to get past, decides or spends for the person without a yes, ties people to one engine or service, shows a result without proof, adds something the person must learn but does not need, or helps only work that is not about games.
