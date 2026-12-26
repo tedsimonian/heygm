@@ -5,6 +5,7 @@ import { SERVER_INTEGRATION_KINDS } from "@shared/forgeKinds";
 import type { IntegrationPlacesView } from "@shared/integrations";
 import type { EffectivePolicy } from "@shared/managedPolicy";
 import type { McpPolicy } from "@shared/mcpPolicy";
+import type { PaidJobLimit } from "@shared/paidJobs";
 import type { ComputerPort } from "../computers/computers";
 import { contractChange } from "../connection/contractChanges";
 import type { CoreEventSink } from "../events";
@@ -107,6 +108,8 @@ export function startHomeIntegrations(options: {
      */
     on: (deviceId: string | null) => EffectivePolicy;
   };
+  /** The person's limit for paid jobs, which a priced paid action is held to. */
+  paidJobLimit: () => PaidJobLimit;
   now: () => number;
   emit: CoreEventSink;
   /** Where heard directions can let a write go, for Settings (`directionYeses`). */
@@ -232,6 +235,7 @@ export function startHomeIntegrations(options: {
       ...(standIns.integrationDir ? [standInIntegration({ dir: standIns.integrationDir })] : []),
     ],
     store: integrationSettings,
+    paidJobLimit: options.paidJobLimit,
     ...(options.keysReady ? { keysReady: options.keysReady } : {}),
     mcpPolicy,
     // The first mate's calls are its own, a task's its task's, and a panel's by the panel's key.

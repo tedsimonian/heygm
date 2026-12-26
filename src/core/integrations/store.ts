@@ -48,6 +48,9 @@ const groupRuleSchema = z.strictObject({
 export type IntegrationGroupRule = z.infer<typeof groupRuleSchema>;
 
 const USE_ON_FILE = "use-on.json";
+const paidSpendSchema = z.record(z.string(), z.number().nonnegative());
+/** What each task spent on paid actions under the limit since the person's last yes (`./paidLimit.ts`). */
+const PAID_SPEND_FILE = "paid-spend.json";
 
 /** A connection's saved Use on: its projects, or `unread` (`useOn`). */
 export type SavedUseOn = UseOn | "unread";
@@ -456,6 +459,26 @@ export class IntegrationSettingsStore {
 
   writeUseOn(value: Record<string, SavedUseOn>): void {
     this.writeFile(USE_ON_FILE, value);
+  }
+
+  /**
+   * What each task spent on paid actions under the person's limit since
+   * their last yes, in dollars by task id. A missing file is nothing spent;
+   * one that is there but unreadable answers undefined, and every paid call
+   * then asks until a yes starts it again.
+   */
+  paidSpend(): Record<string, number> | undefined {
+    try {
+      return paidSpendSchema.parse(
+        JSON.parse(readFileSync(join(this.root, PAID_SPEND_FILE), "utf8")),
+      );
+    } catch (error) {
+      return error instanceof Error && "code" in error && error.code === "ENOENT" ? {} : undefined;
+    }
+  }
+
+  writePaidSpend(value: Record<string, number>): void {
+    this.writeFile(PAID_SPEND_FILE, value);
   }
 
   /** Write whole, never readable by anyone else even mid-write. */

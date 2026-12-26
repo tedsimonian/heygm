@@ -920,7 +920,7 @@
 "cardHeadingWhatChanged" = "Co se změnilo";
 "cardHeadingWhy" = "Proč";
 "cardIntegrationAskAccount" = "Přihlášeno jako %1$@.";
-"cardIntegrationAskPaid" = "Může to spotřebovat vaše kredity %1$@ nebo vás stát peníze, proto se to pokaždé zeptá.";
+"cardIntegrationAskPaid" = "Může to spotřebovat vaše kredity %1$@ nebo vás stát peníze.";
 "cardKnowledgeConceptRef" = "Pojem %1$@: %2$@";
 "cardKnowledgeFindingRef" = "Zjištění %1$@: %2$@";
 "cardKnowledgeRetired" = "Vyřazeno";
@@ -7418,7 +7418,7 @@
 "settingsIntegrationsGameTools" = "Herní nástroje";
 "settingsIntegrationsGroupAddedLater" = "Přidané později: %1$@";
 "settingsIntegrationsGroupAllDestructive" = "Každá destruktivní akce má vlastní pravidlo; nastavte ho na jejím řádku";
-"settingsIntegrationsGroupAllPaid" = "Placené akce se vás vždy zeptají";
+"settingsIntegrationsGroupAllPaid" = "O tom, kdy se vás placené akce zeptají, rozhoduje váš limit pro placené úlohy";
 "settingsIntegrationsGroupChanges" = "Změny";
 "settingsIntegrationsGroupMixed" = "Smíšené: povoleno %1$@ z %2$@";
 "settingsIntegrationsGroupNoneOn" = "Chcete-li změnit schvalování této skupiny, zapněte některou akci";
@@ -7435,7 +7435,7 @@
 "settingsIntegrationsMcpAdd" = "Server MCP";
 "settingsIntegrationsMoveProjects" = "Přesunout je na účet %1$@ a odebrat";
 "settingsIntegrationsPaid" = "Stojí kredity";
-"settingsIntegrationsPaidNote" = "Může vás to stát peníze, proto se vás to vždy zeptá";
+"settingsIntegrationsPaidNote" = "Může vás to stát peníze, proto o tom, kdy se vás to zeptá, rozhoduje váš limit pro placené úlohy";
 "settingsIntegrationsPauseDetail" = "Nikdo k němu nemá přístup, dokud ho neobnovíte";
 "settingsIntegrationsPaused" = "pozastaveno";
 "settingsIntegrationsPlace" = "Zde vždy povoleno";

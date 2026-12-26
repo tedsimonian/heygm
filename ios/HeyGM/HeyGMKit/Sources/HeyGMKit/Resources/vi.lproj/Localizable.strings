@@ -920,7 +920,7 @@
 "cardHeadingWhatChanged" = "Những gì đã thay đổi";
 "cardHeadingWhy" = "Lý do";
 "cardIntegrationAskAccount" = "Đã đăng nhập với tên %1$@.";
-"cardIntegrationAskPaid" = "Việc này có thể dùng tín dụng %1$@ của bạn hoặc khiến bạn mất tiền, nên lần nào cũng hỏi.";
+"cardIntegrationAskPaid" = "Việc này có thể dùng tín dụng %1$@ của bạn hoặc khiến bạn mất tiền.";
 "cardKnowledgeConceptRef" = "Khái niệm %1$@: %2$@";
 "cardKnowledgeFindingRef" = "Phát hiện %1$@: %2$@";
 "cardKnowledgeRetired" = "Không còn dùng";
@@ -7418,7 +7418,7 @@
 "settingsIntegrationsGameTools" = "Công cụ làm game";
 "settingsIntegrationsGroupAddedLater" = "Thêm sau: %1$@";
 "settingsIntegrationsGroupAllDestructive" = "Mỗi thao tác phá hủy giữ quy tắc riêng; hãy đặt trên dòng riêng của nó";
-"settingsIntegrationsGroupAllPaid" = "Thao tác trả phí luôn hỏi bạn";
+"settingsIntegrationsGroupAllPaid" = "Giới hạn việc trả phí của bạn quyết định khi nào thao tác trả phí hỏi bạn";
 "settingsIntegrationsGroupChanges" = "Thay đổi";
 "settingsIntegrationsGroupMixed" = "Hỗn hợp: cho phép %1$@ trên %2$@";
 "settingsIntegrationsGroupNoneOn" = "Bật một thao tác để thay đổi chế độ duyệt của nhóm này";
@@ -7435,7 +7435,7 @@
 "settingsIntegrationsMcpAdd" = "Máy chủ MCP";
 "settingsIntegrationsMoveProjects" = "Chuyển sang %1$@ và gỡ bỏ";
 "settingsIntegrationsPaid" = "Tốn tín dụng";
-"settingsIntegrationsPaidNote" = "Việc này có thể khiến bạn mất tiền, nên luôn hỏi bạn";
+"settingsIntegrationsPaidNote" = "Việc này có thể khiến bạn mất tiền, nên giới hạn việc trả phí của bạn quyết định khi nào hỏi bạn";
 "settingsIntegrationsPauseDetail" = "Không ai truy cập được cho đến khi bạn tiếp tục";
 "settingsIntegrationsPaused" = "đang tạm dừng";
 "settingsIntegrationsPlace" = "Luôn cho phép tại đây";

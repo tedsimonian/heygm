@@ -920,7 +920,7 @@
 "cardHeadingWhatChanged" = "ما الذي تغيّر";
 "cardHeadingWhy" = "السبب";
 "cardIntegrationAskAccount" = "تم تسجيل الدخول باسم %1$@.";
-"cardIntegrationAskPaid" = "قد يستخدم هذا اعتماداتك في %1$@ أو يكلّفك مالًا، لذا يسألك في كل مرة.";
+"cardIntegrationAskPaid" = "قد يستخدم هذا اعتماداتك في %1$@ أو يكلّفك مالًا.";
 "cardKnowledgeConceptRef" = "مفهوم %1$@: %2$@";
 "cardKnowledgeFindingRef" = "نتيجة %1$@: %2$@";
 "cardKnowledgeRetired" = "مُستبعَد";
@@ -7418,7 +7418,7 @@
 "settingsIntegrationsGameTools" = "أدوات الألعاب";
 "settingsIntegrationsGroupAddedLater" = "ما يُضاف لاحقًا: %1$@";
 "settingsIntegrationsGroupAllDestructive" = "كل إجراء مدمّر يحتفظ بقاعدته؛ اضبطه في سطره الخاص";
-"settingsIntegrationsGroupAllPaid" = "الإجراءات المدفوعة تسألك دائمًا";
+"settingsIntegrationsGroupAllPaid" = "يحدد حدّك للمهام المدفوعة متى تسألك الإجراءات المدفوعة";
 "settingsIntegrationsGroupChanges" = "التغييرات";
 "settingsIntegrationsGroupMixed" = "مختلط: %1$@ من %2$@ مسموح";
 "settingsIntegrationsGroupNoneOn" = "شغّل إجراءً لتغيير موافقة هذه المجموعة";
@@ -7435,7 +7435,7 @@
 "settingsIntegrationsMcpAdd" = "خادم MCP";
 "settingsIntegrationsMoveProjects" = "نقلها إلى %1$@ والإزالة";
 "settingsIntegrationsPaid" = "يستهلك الاعتمادات";
-"settingsIntegrationsPaidNote" = "قد يكلّفك هذا مالًا، لذا يسألك دائمًا";
+"settingsIntegrationsPaidNote" = "قد يكلّفك هذا مالًا، لذا يحدد حدّك للمهام المدفوعة متى يسألك";
 "settingsIntegrationsPauseDetail" = "لا يصل إليه أحد حتى تستأنفه";
 "settingsIntegrationsPaused" = "متوقف مؤقتًا";
 "settingsIntegrationsPlace" = "مسموح دائمًا هنا";
