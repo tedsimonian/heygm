@@ -45,4 +45,11 @@ function step() {
   }
   requestAnimationFrame(step);
 }
-requestAnimationFrame(step);
+// A splash screen that stands still while the world "loads".
+if (fault === "loads" || fault === "never-loads") {
+  draw.fillStyle = "#223344";
+  draw.fillRect(0, 0, 640, 360);
+  draw.fillStyle = "#ffffff";
+  draw.fillRect(220, 160, 200, 40);
+  if (fault === "loads") setTimeout(() => requestAnimationFrame(step), 2_500);
+} else requestAnimationFrame(step);

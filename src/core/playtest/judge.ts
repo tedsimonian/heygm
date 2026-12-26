@@ -18,6 +18,8 @@ export type Measured = {
   /** The game stopped answering the runner. */
   unanswered: boolean;
   stepsDone: number;
+  /** Each wait for something to show, such as a world that loads. */
+  waits: { id: string; from: number; to: number; found: boolean }[];
   frames: number[] | null;
   memory: { at: number; mb: number }[];
   pictures: ReadonlyMap<string, Picture>;
@@ -136,7 +138,11 @@ export function judge(
       else add("steps-done", "failed", played);
     }
 
-    const played = run.endedAt - run.firstPictureAt;
+    waitChecks(plan, run, add);
+
+    // Loading is neither play nor a freeze: its time is taken out of what follows.
+    const { frames, from, until } = playOnly(run, run.firstPictureAt);
+    const played = until - from;
     if (run.unanswered)
       add("no-freeze", "failed", "The game froze: it stopped answering.", {
         limit: limits.frozenMs,
@@ -147,9 +153,8 @@ export function judge(
         add("frame-rate", "could-not-tell", "This game's frames could not be counted.");
       }
     }
-    if (run.frames !== null && plan.animated) {
-      const until = run.end ? Math.min(run.end.at, run.endedAt) : run.endedAt;
-      const seen = frameNumbers(run.frames, run.firstPictureAt, until);
+    if (frames !== null && plan.animated && played > 0) {
+      const seen = frameNumbers(frames, from, until);
       numbers.fps = round(seen.fps);
       numbers.frameMsMedian = round(seen.median);
       numbers.frameMsP99 = round(seen.p99);
@@ -267,9 +272,9 @@ function memoryChecks(
     `The game used up to ${Math.round(peak)} MB of memory.`,
     { measured: round(peak), limit: limits.maxMemoryMb },
   );
-  const settled = run.memory.filter(
-    (each) => each.at >= (run.firstPictureAt ?? run.startedAt) + MEMORY_SETTLES_MS,
-  );
+  // A world that loads fills memory, which is no leak: count from the last one on.
+  const loaded = run.waits.at(-1)?.to ?? run.firstPictureAt ?? run.startedAt;
+  const settled = run.memory.filter((each) => each.at >= loaded + MEMORY_SETTLES_MS);
   const span = (settled.at(-1)?.at ?? 0) - (settled[0]?.at ?? 0);
   if (settled.length < 5 || span < GROWTH_NEEDS_MS) {
     add("memory-growth", "could-not-tell", "The game was not played long enough to tell.");
@@ -287,6 +292,43 @@ function memoryChecks(
       `Memory kept growing, by ${round(growth)} MB every second.`,
       values,
     );
+}
+
+// i18n-exempt: the report, served to the crew (docs/playtest.md)
+function waitChecks(plan: PlaytestPlan, run: Measured, add: Add): void {
+  for (const step of plan.steps) {
+    if (!step.waitFor) continue;
+    const { id, withinMs } = step.waitFor;
+    const wait = run.waits.find((each) => each.id === id);
+    if (!wait) {
+      add(id, "could-not-tell", "The game never got as far as this wait.");
+      continue;
+    }
+    const took = wait.to - wait.from;
+    const values = { measured: Math.round(took), limit: withinMs };
+    if (wait.found) add(id, "passed", `It showed after ${seconds(took)}.`, values);
+    else if (run.doubt && !run.end) add(id, "could-not-tell", run.doubt, values);
+    else add(id, "failed", `It had not shown after ${seconds(took)}.`, values);
+  }
+}
+
+/** The run's frames and span with every wait cut out, as if play had gone straight on. */
+function playOnly(
+  run: Measured,
+  from: number,
+): { frames: number[] | null; from: number; until: number } {
+  const without = (at: number) =>
+    run.waits.reduce(
+      (left, wait) => left - Math.max(0, Math.min(at, wait.to) - Math.min(at, wait.from)),
+      at,
+    );
+  const waiting = (at: number) => run.waits.some((wait) => at > wait.from && at < wait.to);
+  const until = run.end ? Math.min(run.end.at, run.endedAt) : run.endedAt;
+  return {
+    frames: run.frames?.filter((at) => !waiting(at)).map(without) ?? null,
+    from,
+    until: without(until),
+  };
 }
 
 function planCheck(check: PlaytestPlan["checks"][number], run: Measured, add: Add): void {

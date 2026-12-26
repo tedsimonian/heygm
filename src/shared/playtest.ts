@@ -55,12 +55,36 @@ const startSchema = z.union([
   }),
 ]);
 
+const lookShape = {
+  color: z.tuple([
+    z.number().int().min(0).max(255),
+    z.number().int().min(0).max(255),
+    z.number().int().min(0).max(255),
+  ]),
+  /** How far one pixel may be from the color, added over red, green and blue. */
+  tolerance: z.number().int().min(0).max(300).default(40),
+  /** Look only between these two parts of the picture's height. */
+  rows: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]).default([0, 1]),
+};
+
 const stepSchema = z.strictObject({
   /** Hold this key for the whole step. */
   key: playtestKeySchema.optional(),
   /** Press here for the whole step, as parts of the picture's width and height from its top left. */
   press: z.strictObject({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) }).optional(),
   forMs: z.number().int().min(0).max(60_000).default(0),
+  /**
+   * Then wait until this color shows, such as the player's own: how a plan
+   * says a world has loaded. It is a check of its own, with its own limit,
+   * and a loading screen counts neither as play nor as a freeze.
+   */
+  waitFor: z
+    .strictObject({
+      id: nameSchema,
+      ...lookShape,
+      withinMs: z.number().int().min(100).max(600_000).default(60_000),
+    })
+    .optional(),
   /** Take a picture under this name when the step ends. */
   picture: nameSchema.optional(),
 });
@@ -72,15 +96,7 @@ const planCheckSchema = z.discriminatedUnion("kind", [
   z.strictObject({
     kind: z.literal("moves"),
     ...between,
-    color: z.tuple([
-      z.number().int().min(0).max(255),
-      z.number().int().min(0).max(255),
-      z.number().int().min(0).max(255),
-    ]),
-    /** How far one pixel may be from the color, added over red, green and blue. */
-    tolerance: z.number().int().min(0).max(300).default(40),
-    /** Look only between these two parts of the picture's height. */
-    rows: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]).default([0, 1]),
+    ...lookShape,
     direction: z.enum(["left", "right", "up", "down"]),
     atLeastPx: z.number().int().min(1).max(10_000),
   }),
@@ -142,7 +158,10 @@ export const playtestPlanSchema = z
     if (new Set(pictures).size !== pictures.length) say("Each picture needs a name of its own.");
     // i18n-exempt: served to the crew, who write the plan
     if (pictures.includes("last")) say('"last" is the runner\'s own picture name.');
-    const ids = plan.checks.map((check) => check.id);
+    const ids = [
+      ...plan.checks.map((check) => check.id),
+      ...plan.steps.flatMap((step) => (step.waitFor ? [step.waitFor.id] : [])),
+    ];
     // i18n-exempt: served to the crew, who write the plan
     if (new Set(ids).size !== ids.length) say("Each check needs an id of its own.");
     for (const id of ids)
@@ -156,7 +175,10 @@ export const playtestPlanSchema = z
     if (!plan.animated && plan.checks.length === 0)
       // i18n-exempt: served to the crew, who write the plan
       say("A game that stands still needs at least one check, or a frozen game would pass.");
-    const total = plan.steps.reduce((sum, step) => sum + step.forMs, 0);
+    const total = plan.steps.reduce(
+      (sum, step) => sum + step.forMs + (step.waitFor?.withinMs ?? 0),
+      0,
+    );
     // i18n-exempt: served to the crew, who write the plan
     if (total > PLAY_MAX_MS) say("The steps last longer than 10 minutes together.");
   });
@@ -210,7 +232,7 @@ export const playtestReportSchema = z.strictObject({
   result: playtestResultSchema,
   /** One plain sentence. */
   reason: z.string().max(1_000),
-  checks: z.array(playtestCheckSchema).max(80),
+  checks: z.array(playtestCheckSchema).max(300),
   numbers: z.strictObject({
     /** The build's first run here: a first start is often much slower than the next. */
     firstStart: z.boolean().optional(),

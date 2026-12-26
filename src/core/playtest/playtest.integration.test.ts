@@ -100,6 +100,20 @@ describe.skipIf(!chrome)("a web game", () => {
     expect((await result(start, plan, gameDir(""), true)).failed).toEqual(["reacts"]);
   });
 
+  it.concurrent("does not take a splash screen for a loaded game", async () => {
+    const waiting = (withinMs: number) =>
+      playtestPlanSchema.parse({
+        ...web,
+        steps: [{ waitFor: { id: "world-loads", color: [0, 255, 0], withinMs } }, ...steps],
+      });
+    // Its still splash lasts longer than a freeze may, and is not one.
+    const loads = await result(start, waiting(8_000), gameDir("loads"));
+    expect({ failed: loads.failed, unsure: loads.unsure }).toEqual({ failed: [], unsure: [] });
+    expect(loads.run.waits[0]).toMatchObject({ found: true });
+    const never = await result(start, waiting(2_000), gameDir("never-loads"));
+    expect(never.failed).toEqual(["steps-done", "world-loads"]);
+  });
+
   it.concurrent.each([
     ["throw", ["no-freeze", "clean-log"], []],
     ["freeze", ["no-freeze"], []],

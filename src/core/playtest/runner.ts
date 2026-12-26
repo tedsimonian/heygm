@@ -1,7 +1,7 @@
 import type { PlaytestPlan } from "@shared/playtest";
 import { CouldNotTell, now, pause, type RunningGame, type StartGame, within } from "./game";
 import type { Measured } from "./judge";
-import { isBlank, type Picture } from "./picture";
+import { findColor, isBlank, type Picture } from "./picture";
 
 /**
  * Plays one plan against one started game and measures it (docs/playtest.md,
@@ -26,6 +26,7 @@ export async function play(
   const game = await start({ plan, gameDir: input.gameDir, signal });
   const pictures = new Map<string, Picture>();
   const memory: Measured["memory"] = [];
+  const waits: Measured["waits"] = [];
   let firstPictureAt: number | null = null;
   let stepsDone = 0;
   let doubt: string | null = null;
@@ -55,6 +56,20 @@ export async function play(
         if (!open()) break;
         await playStep(game, step, { withoutInput, open, sample });
         if (!open()) break;
+        if (step.waitFor) {
+          const { waitFor } = step;
+          const from = now();
+          let found = false;
+          while (!found && open() && now() < from + waitFor.withinMs) {
+            // A game may answer nothing while it loads; its limit decides, not one silence.
+            await sample().catch(() => {});
+            const picture = await look(game).catch(() => null);
+            found = picture !== null && findColor(picture, waitFor) !== null;
+            if (!found) await pause(LOOK_EVERY_MS);
+          }
+          waits.push({ id: waitFor.id, from, to: now(), found });
+          if (!found) break;
+        }
         if (step.picture)
           // i18n-exempt: the report, served to the crew (docs/playtest.md)
           pictures.set(step.picture, await within(game.picture(), ANSWER_MS, "The game"));
@@ -99,6 +114,7 @@ export async function play(
     doubt,
     unanswered,
     stepsDone,
+    waits,
     frames: frames === null ? null : [...frames],
     memory,
     pictures,

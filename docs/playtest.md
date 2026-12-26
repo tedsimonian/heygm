@@ -48,6 +48,8 @@ the log names no error,
 a web game uses only its own files,
 and a game with a quit key closes.
 A plan adds its own: `moves`, a color moved far enough one way between two pictures, and `changes`, enough of the picture is different.
+A step's `waitFor` waits until a color shows, such as the player's own, and is a check with its own limit.
+It is how a plan says a world has loaded: the first picture may be a splash screen, and time spent waiting counts neither as play nor as a freeze nor as a leak.
 A plan's `seed` reaches a web game as `?seed=` and a seeded `Math.random`, and a program as `HEYGM_SEED`, so the same plan plays the same game.
 
 ## The limits

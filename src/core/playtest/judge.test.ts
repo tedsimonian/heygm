@@ -22,6 +22,7 @@ function measured(more: Partial<Measured> = {}): Measured {
     doubt: null,
     unanswered: false,
     stepsDone: 1,
+    waits: [],
     frames: Array.from({ length: 210 }, (_, index) => index * (1_000 / 60)),
     memory: Array.from({ length: 9 }, (_, index) => ({ at: index * 500, mb: 100 })),
     pictures: new Map([["one", picture]]),
@@ -82,6 +83,34 @@ describe("judging a run", () => {
   it("fails on an error in the log, and not on a line that says there were none", () => {
     expect(result({ log: ["Uncaught TypeError: x is null"] }, "clean-log")).toBe("failed");
     expect(result({ log: ["Build finished: 0 errors"] }, "clean-log")).toBe("passed");
+  });
+
+  it("counts a loading screen neither as a freeze nor as slow play, and holds it to its own limit", () => {
+    const loads = playtestPlanSchema.parse({
+      ...plan,
+      steps: [
+        { waitFor: { id: "world-loads", color: [0, 255, 0], withinMs: 10_000 } },
+        { picture: "one", forMs: 3_000 },
+      ],
+    });
+    const run = (found: boolean) =>
+      judge(
+        loads,
+        measured({
+          stepsDone: found ? 2 : 0,
+          endedAt: 13_500,
+          waits: [{ id: "world-loads", from: 500, to: 10_500, found }],
+          frames: Array.from({ length: 181 }, (_, index) => 10_500 + index * (1_000 / 60)),
+          memory: Array.from({ length: 27 }, (_, index) => ({
+            at: index * 500 + 500,
+            mb: Math.min(400, 100 + index * 15),
+          })),
+        }),
+      );
+    const passed = run(true);
+    expect(passed.checks.filter((check) => check.result === "failed")).toEqual([]);
+    expect(passed.numbers.fps).toBeGreaterThan(55);
+    expect(run(false).checks.find((check) => check.id === "world-loads")?.result).toBe("failed");
   });
 
   it("measures growth as a line through every reading", () => {
