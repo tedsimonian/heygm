@@ -184,7 +184,7 @@ export async function finishStep(id: OpenStepId, to: "passed" | "skipped"): Prom
   goTo(step, fresh ? (questionsOf(step, answers)[0] ?? null) : firstQuestion(step, game));
 }
 
-/** After a demo: the next round, back in Build. */
+/** After a demo or a release: the next round, back in Build. */
 export async function buildNextPart(): Promise<void> {
   if (!(await changeGame({ again: true }))) return;
   const { game } = read();
