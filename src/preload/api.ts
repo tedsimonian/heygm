@@ -706,6 +706,8 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       readHookFile: (id, sha256) => invoke("inf:settings:hooks:file", id, sha256),
       getSummaryPoint: () => invoke("inf:settings:summary-point:get"),
       setSummaryPoint: (point) => invoke("inf:settings:summary-point:set", point),
+      getPaidJobLimit: () => invoke("inf:settings:paid-job-limit:get"),
+      setPaidJobLimit: (limit) => invoke("inf:settings:paid-job-limit:set", limit),
       getImageGeneration: () => invoke("inf:settings:image-generation:get"),
       setImageGeneration: (row, allowed) =>
         invoke("inf:settings:image-generation:set", row, allowed),

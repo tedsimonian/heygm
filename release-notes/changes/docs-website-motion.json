@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-motion",
+      "reason": "Docs website only: a moving 3D scene on the home page and small motion on the docs pages; app behavior is unchanged."
+    }
+  ]
+}

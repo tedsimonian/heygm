@@ -9235,6 +9235,13 @@
     <string name="settingsOutsideDataDescription">Reemplaza por una nota el %3$s que leyeron tu primer oficial y tu tripulación, en cada conversación guardada, en %1$s y en las computadoras que ejecutan tu trabajo. También se borra solo %2$s días después de leerse.</string>
     <string name="settingsOutsideDataGoogleContent">contenido de Google</string>
     <string name="settingsOutsideDataXContent">contenido de X</string>
+    <string name="settingsPaidJobLimitAmountLabel">Lo máximo que cuesta un trabajo de pago antes de preguntarte, en dólares</string>
+    <string name="settingsPaidJobLimitDescription">Para servicios que cobran por cada imagen, sonido o voz. Siempre sabrás el costo probable, y se te preguntará antes si supera %1$s o si no se conoce el precio.</string>
+    <string name="settingsPaidJobLimitDescriptionOff">Para servicios que cobran por cada imagen, sonido o voz. Siempre sabrás el costo probable, pero solo se te preguntará antes si no se conoce el precio.</string>
+    <string name="settingsPaidJobLimitSwitchLabel">Preguntar antes de que el arte o el sonido de pago cueste más</string>
+    <string name="settingsPaidJobLimitTitle">Preguntar antes de que el arte o el sonido de pago cueste más de</string>
+    <string name="settingsPaidJobModelsDescription">También cuando cuesta menos que tu límite.</string>
+    <string name="settingsPaidJobModelsTitle">Preguntar antes de cada modelo 3D nuevo</string>
     <string name="settingsPanelsAppOnlyHides">Los paneles propios de la app solo se pueden ocultar</string>
     <string name="settingsPanelsBottom">Abajo</string>
     <string name="settingsPanelsCollapsed">Contraído</string>
@@ -9330,6 +9337,7 @@
     <string name="settingsPlaceWordsInbox">bandeja de entrada, notas, línea de comandos, terminal</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, atajos, teclas</string>
     <string name="settingsPlaceWordsNotifications">notificaciones, alertas, avisos</string>
+    <string name="settingsPlaceWordsPaidJobLimit">arte, sonido, música, voz, modelo 3D, precio, de pago, gasto, juego</string>
     <string name="settingsPlaceWordsPrivateDetails">privacidad, correo, dirección IP, clave, compartir pantalla, streaming, grabación, ocultar</string>
     <string name="settingsPlaceWordsPurge">eliminar, borrar, limpiar, espacio en disco</string>
     <string name="settingsPlaceWordsReset">empezar de nuevo, borrar, fábrica</string>
@@ -9785,6 +9793,8 @@
     <string name="settingsRunbookFeedbackName">Comentarios</string>
     <string name="settingsRunbookFormalVerificationDescription">Comprueba a máquina, en muchos casos, cada regla que crea un cambio y que debe cumplirse en todos los casos. Experimental.</string>
     <string name="settingsRunbookFormalVerificationName">Verificación formal</string>
+    <string name="settingsRunbookGameAssetsDescription">Cómo encontrar, crear, revisar y acreditar el arte y el sonido de un juego, y decir el precio antes de un trabajo de pago.</string>
+    <string name="settingsRunbookGameAssetsName">Arte y sonido del juego</string>
     <string name="settingsRunbookGameCraftDescription">Cómo planear, crear, probar y pulir un juego, con una skill para cada parte del trabajo.</string>
     <string name="settingsRunbookGameCraftName">Creación de juegos</string>
     <string name="settingsRunbookHeartbeatDescription">Cuando un trabajo empieza a esperar sin nada que lo retome, o tras 55 minutos sin actividad, tu primer oficial lo revisa, lo hace avanzar o te pregunta una vez.</string>

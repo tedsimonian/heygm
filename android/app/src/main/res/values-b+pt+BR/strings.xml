@@ -9235,6 +9235,13 @@
     <string name="settingsOutsideDataDescription">Substitui por uma nota o %3$s que seu imediato e sua tripulação leram, em cada conversa salva, em %1$s e nos computadores que executam seu trabalho. Ele também some sozinho %2$s dias depois de ser lido.</string>
     <string name="settingsOutsideDataGoogleContent">conteúdo do Google</string>
     <string name="settingsOutsideDataXContent">conteúdo do X</string>
+    <string name="settingsPaidJobLimitAmountLabel">O máximo que um trabalho pago custa antes de perguntar a você, em dólares</string>
+    <string name="settingsPaidJobLimitDescription">Para serviços que cobram por cada imagem, som ou voz. Você sempre fica sabendo o custo provável, e perguntamos antes acima de %1$s ou quando o preço é desconhecido.</string>
+    <string name="settingsPaidJobLimitDescriptionOff">Para serviços que cobram por cada imagem, som ou voz. Você sempre fica sabendo o custo provável, mas só perguntamos antes quando o preço é desconhecido.</string>
+    <string name="settingsPaidJobLimitSwitchLabel">Perguntar antes que arte ou som pago custe mais</string>
+    <string name="settingsPaidJobLimitTitle">Perguntar antes que arte ou som pago custe mais de</string>
+    <string name="settingsPaidJobModelsDescription">Mesmo quando custa menos que o seu limite.</string>
+    <string name="settingsPaidJobModelsTitle">Perguntar antes de cada novo modelo 3D</string>
     <string name="settingsPanelsAppOnlyHides">Os painéis do próprio app só podem ser ocultados</string>
     <string name="settingsPanelsBottom">Embaixo</string>
     <string name="settingsPanelsCollapsed">Recolhido</string>
@@ -9330,6 +9337,7 @@
     <string name="settingsPlaceWordsInbox">caixa de entrada, notas, linha de comando, terminal</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, atalhos, teclas</string>
     <string name="settingsPlaceWordsNotifications">notificações, alertas, avisos</string>
+    <string name="settingsPlaceWordsPaidJobLimit">arte, som, música, voz, modelo 3D, preço, pago, gastos, jogo</string>
     <string name="settingsPlaceWordsPrivateDetails">privacidade, e-mail, endereço IP, chave, compartilhar tela, transmissão, gravação, ocultar</string>
     <string name="settingsPlaceWordsPurge">apagar, excluir, limpar, espaço em disco</string>
     <string name="settingsPlaceWordsReset">começar de novo, apagar, fábrica</string>
@@ -9785,6 +9793,8 @@
     <string name="settingsRunbookFeedbackName">Feedback</string>
     <string name="settingsRunbookFormalVerificationDescription">Verifique por máquina, em muitos casos, cada regra que uma mudança cria e que precisa valer em todos os casos. Experimental.</string>
     <string name="settingsRunbookFormalVerificationName">Verificação formal</string>
+    <string name="settingsRunbookGameAssetsDescription">Como encontrar, criar, verificar e creditar a arte e o som de um jogo, e dizer o preço antes de um trabalho pago.</string>
+    <string name="settingsRunbookGameAssetsName">Arte e som do jogo</string>
     <string name="settingsRunbookGameCraftDescription">Como planejar, criar, testar e refinar um jogo, com uma skill para cada parte do trabalho.</string>
     <string name="settingsRunbookGameCraftName">Criação de jogos</string>
     <string name="settingsRunbookHeartbeatDescription">Quando um trabalho começa a esperar sem nada que o retome, ou depois de 55 minutos sem atividade, seu imediato dá uma olhada, faz ele andar ou pergunta a você uma vez.</string>

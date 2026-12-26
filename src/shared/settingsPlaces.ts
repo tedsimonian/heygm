@@ -300,6 +300,12 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsCostLimitTitle,
     words: m.settingsPlaceWordsCostLimit,
   },
+  {
+    section: "subscriptions",
+    item: "paid-job-limit",
+    title: m.settingsPaidJobLimitTitle,
+    words: m.settingsPlaceWordsPaidJobLimit,
+  },
   { section: "subscriptions", item: "usage-connection", title: m.settingsUsageConnectionTitle },
   { section: "subscriptions", item: "summary-point", title: m.settingsSummaryPointTitle },
   { section: "runbooks", item: "runbooks-folder", title: m.settingsRunbooksFolder },

@@ -7827,6 +7827,13 @@
 "settingsOutsideDataDescription" = "يستبدل بملاحظة %3$@ الذي قرأه نائب القبطان وطاقمك، في كل محادثة محفوظة، على %1$@ وعلى الحواسيب التي تشغّل عملك. ويُزال أيضًا من تلقاء نفسه بعد %2$@ يومًا من قراءته.";
 "settingsOutsideDataGoogleContent" = "محتوى Google";
 "settingsOutsideDataXContent" = "محتوى X";
+"settingsPaidJobLimitAmountLabel" = "أقصى تكلفة لعمل مدفوع قبل أن تُسأل، بالدولار";
+"settingsPaidJobLimitDescription" = "للخدمات التي تحاسب على كل صورة أو صوت أو تعليق صوتي. ستعرف التكلفة المتوقعة في كل مرة، وستُسأل أولًا إذا تجاوزت %1$@ أو كان السعر غير معروف.";
+"settingsPaidJobLimitDescriptionOff" = "للخدمات التي تحاسب على كل صورة أو صوت أو تعليق صوتي. ستعرف التكلفة المتوقعة في كل مرة، لكنك لن تُسأل أولًا إلا إذا كان السعر غير معروف.";
+"settingsPaidJobLimitSwitchLabel" = "السؤال قبل زيادة تكلفة الرسوم أو الأصوات المدفوعة";
+"settingsPaidJobLimitTitle" = "السؤال قبل أن تتجاوز تكلفة الرسوم أو الأصوات المدفوعة";
+"settingsPaidJobModelsDescription" = "حتى إذا كانت تكلفته أقل من حدّك.";
+"settingsPaidJobModelsTitle" = "السؤال قبل كل نموذج ثلاثي الأبعاد جديد";
 "settingsPanelsAppOnlyHides" = "لوحات التطبيق نفسه يمكن إخفاؤها فقط";
 "settingsPanelsBottom" = "أسفل";
 "settingsPanelsCollapsed" = "مطوية";
@@ -7897,6 +7904,7 @@
 "settingsPlaceWordsInbox" = "صندوق الوارد, ملاحظات, سطر الأوامر, الطرفية";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, اختصارات, مفاتيح";
 "settingsPlaceWordsNotifications" = "إشعارات, تنبيهات, لافتات";
+"settingsPlaceWordsPaidJobLimit" = "رسوم, صوت, موسيقى, تعليق صوتي, نموذج ثلاثي الأبعاد, سعر, مدفوع, إنفاق, لعبة";
 "settingsPlaceWordsPrivateDetails" = "الخصوصية, بريد إلكتروني, عنوان IP, مفتاح, مشاركة الشاشة, بث, تسجيل, إخفاء";
 "settingsPlaceWordsPurge" = "حذف, مسح, تنظيف, مساحة القرص";
 "settingsPlaceWordsReset" = "البدء من جديد, مسح, ضبط المصنع";
@@ -8287,6 +8295,8 @@
 "settingsRunbookFeedbackName" = "الملاحظات";
 "settingsRunbookFormalVerificationDescription" = "افحص آليًا، عبر حالات كثيرة، كل قاعدة يضعها التغيير ويجب أن تصح في كل حالة. تجريبي.";
 "settingsRunbookFormalVerificationName" = "التحقق الرسمي";
+"settingsRunbookGameAssetsDescription" = "كيفية العثور على رسوم اللعبة وأصواتها وإنشائها وفحصها ونسبها إلى أصحابها، وذكر السعر قبل أي عمل مدفوع.";
+"settingsRunbookGameAssetsName" = "رسوم اللعبة وأصواتها";
 "settingsRunbookGameCraftDescription" = "كيفية تخطيط لعبة وبنائها واختبارها وصقلها، مع مهارة لكل جزء من العمل.";
 "settingsRunbookGameCraftName" = "صناعة الألعاب";
 "settingsRunbookHeartbeatDescription" = "حين يبدأ العمل بالانتظار دون ما يعيده إلى الواجهة، أو بعد 55 دقيقة هادئة، يراجعه نائب القبطان، أو يدفعه إلى الأمام، أو يسألك مرة واحدة.";

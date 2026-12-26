@@ -7827,6 +7827,13 @@
 "settingsOutsideDataDescription" = "Substitui por uma nota o %3$@ que seu imediato e sua tripulação leram, em cada conversa salva, em %1$@ e nos computadores que executam seu trabalho. Ele também some sozinho %2$@ dias depois de ser lido.";
 "settingsOutsideDataGoogleContent" = "conteúdo do Google";
 "settingsOutsideDataXContent" = "conteúdo do X";
+"settingsPaidJobLimitAmountLabel" = "O máximo que um trabalho pago custa antes de perguntar a você, em dólares";
+"settingsPaidJobLimitDescription" = "Para serviços que cobram por cada imagem, som ou voz. Você sempre fica sabendo o custo provável, e perguntamos antes acima de %1$@ ou quando o preço é desconhecido.";
+"settingsPaidJobLimitDescriptionOff" = "Para serviços que cobram por cada imagem, som ou voz. Você sempre fica sabendo o custo provável, mas só perguntamos antes quando o preço é desconhecido.";
+"settingsPaidJobLimitSwitchLabel" = "Perguntar antes que arte ou som pago custe mais";
+"settingsPaidJobLimitTitle" = "Perguntar antes que arte ou som pago custe mais de";
+"settingsPaidJobModelsDescription" = "Mesmo quando custa menos que o seu limite.";
+"settingsPaidJobModelsTitle" = "Perguntar antes de cada novo modelo 3D";
 "settingsPanelsAppOnlyHides" = "Os painéis do próprio app só podem ser ocultados";
 "settingsPanelsBottom" = "Embaixo";
 "settingsPanelsCollapsed" = "Recolhido";
@@ -7897,6 +7904,7 @@
 "settingsPlaceWordsInbox" = "caixa de entrada, notas, linha de comando, terminal";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, atalhos, teclas";
 "settingsPlaceWordsNotifications" = "notificações, alertas, avisos";
+"settingsPlaceWordsPaidJobLimit" = "arte, som, música, voz, modelo 3D, preço, pago, gastos, jogo";
 "settingsPlaceWordsPrivateDetails" = "privacidade, e-mail, endereço IP, chave, compartilhar tela, transmissão, gravação, ocultar";
 "settingsPlaceWordsPurge" = "apagar, excluir, limpar, espaço em disco";
 "settingsPlaceWordsReset" = "começar de novo, apagar, fábrica";
@@ -8287,6 +8295,8 @@
 "settingsRunbookFeedbackName" = "Feedback";
 "settingsRunbookFormalVerificationDescription" = "Verifique por máquina, em muitos casos, cada regra que uma mudança cria e que precisa valer em todos os casos. Experimental.";
 "settingsRunbookFormalVerificationName" = "Verificação formal";
+"settingsRunbookGameAssetsDescription" = "Como encontrar, criar, verificar e creditar a arte e o som de um jogo, e dizer o preço antes de um trabalho pago.";
+"settingsRunbookGameAssetsName" = "Arte e som do jogo";
 "settingsRunbookGameCraftDescription" = "Como planejar, criar, testar e refinar um jogo, com uma skill para cada parte do trabalho.";
 "settingsRunbookGameCraftName" = "Criação de jogos";
 "settingsRunbookHeartbeatDescription" = "Quando um trabalho começa a esperar sem nada que o retome, ou depois de 55 minutos sem atividade, seu imediato dá uma olhada, faz ele andar ou pergunta a você uma vez.";

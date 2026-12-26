@@ -8673,6 +8673,13 @@
     <string name="settingsOutsideDataDescription">%1$s와 작업을 실행하는 컴퓨터의 저장된 모든 대화에서 일등항해사와 선원들이 읽은 %3$s를 메모로 바꿔요. 읽은 지 %2$s일이 지나면 저절로 지워지기도 해요.</string>
     <string name="settingsOutsideDataGoogleContent">Google 콘텐츠</string>
     <string name="settingsOutsideDataXContent">X 콘텐츠</string>
+    <string name="settingsPaidJobLimitAmountLabel">묻지 않고 쓸 수 있는 유료 작업의 최대 금액(달러)</string>
+    <string name="settingsPaidJobLimitDescription">그림, 소리, 목소리마다 요금을 받는 서비스에 적용돼요. 예상 비용은 항상 알려 드리고, %1$s를 넘거나 가격을 모르면 먼저 물어요.</string>
+    <string name="settingsPaidJobLimitDescriptionOff">그림, 소리, 목소리마다 요금을 받는 서비스에 적용돼요. 예상 비용은 항상 알려 드리지만, 가격을 모를 때만 먼저 물어요.</string>
+    <string name="settingsPaidJobLimitSwitchLabel">유료 그림이나 소리에 더 쓰기 전에 묻기</string>
+    <string name="settingsPaidJobLimitTitle">유료 그림이나 소리가 이 금액을 넘기 전에 묻기</string>
+    <string name="settingsPaidJobModelsDescription">한도보다 적게 들어도 물어요.</string>
+    <string name="settingsPaidJobModelsTitle">새 3D 모델을 만들 때마다 먼저 묻기</string>
     <string name="settingsPanelsAppOnlyHides">앱 자체 패널은 숨기기만 할 수 있습니다</string>
     <string name="settingsPanelsBottom">아래</string>
     <string name="settingsPanelsCollapsed">접힘</string>
@@ -8758,6 +8765,7 @@
     <string name="settingsPlaceWordsInbox">받은편지함, 메모, 명령줄, 터미널</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, 단축키, 키</string>
     <string name="settingsPlaceWordsNotifications">알림, 경고, 배너</string>
+    <string name="settingsPlaceWordsPaidJobLimit">그림, 소리, 음악, 목소리, 3D 모델, 가격, 유료, 지출, 게임</string>
     <string name="settingsPlaceWordsPrivateDetails">개인정보, 이메일, IP 주소, 키, 화면 공유, 스트리밍, 녹화, 숨기기</string>
     <string name="settingsPlaceWordsPurge">삭제, 지우기, 정리, 디스크 공간</string>
     <string name="settingsPlaceWordsReset">처음부터, 지우기, 초기화</string>
@@ -9187,6 +9195,8 @@
     <string name="settingsRunbookFeedbackName">피드백</string>
     <string name="settingsRunbookFormalVerificationDescription">변경이 만드는, 모든 경우에 성립해야 하는 규칙을 기계로 여러 경우에 걸쳐 확인해요. 실험적 기능이에요.</string>
     <string name="settingsRunbookFormalVerificationName">형식 검증</string>
+    <string name="settingsRunbookGameAssetsDescription">게임의 아트와 사운드를 찾고, 만들고, 확인하고, 출처를 밝히는 방법이에요. 유료 작업 전에 가격을 알려요.</string>
+    <string name="settingsRunbookGameAssetsName">게임 아트와 사운드</string>
     <string name="settingsRunbookGameCraftDescription">게임을 계획하고 만들고 테스트하고 다듬는 방법이에요. 작업마다 스킬이 있어요.</string>
     <string name="settingsRunbookGameCraftName">게임 제작</string>
     <string name="settingsRunbookHeartbeatDescription">작업이 기다리기 시작했는데 다시 꺼낼 계기가 없거나 55분 동안 조용하면, 일등항해사가 살펴보고 진행시키거나 한 번 물어봐요.</string>
