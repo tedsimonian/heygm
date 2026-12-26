@@ -52,7 +52,7 @@ Once it is built, show a real screenshot beside the approved preview.
 
 Build with stand-ins first, so the game is playable before the art is made. A stand-in keeps its name when the real piece replaces it, so nothing breaks.
 When the person says no to a piece, have their reason kept in its record, and start the next try from it.
-For a set of alike things, such as houses, enemies or items, settle why each one exists, then its shape, then its color. The gamedev-craft-concept skill has the steps. Show the whole set side by side in one flat color at play size before any is finished.
+For a set of alike things, such as houses, enemies or items, settle why each one exists, then its shape, then its color. The gamedev-craft-concept skill has the steps. Show the whole set side by side in one flat color at play size before any is finished. A helper draws that sheet for free with `heygm-assets-axi lineup`.
 If the game needs a character seen from several sides, have one character tried in every direction before the person approves a style that depends on it. Picture tools often return the front view again.
 After two failed tries at one piece, stop and offer a library piece, another tool or a hand edit.
 Judge a batch once, in the running game beside the key picture, not file by file.

@@ -4,7 +4,7 @@
 `init`,
 `add`,
 `scan`,
-`bring`,
+`bring`, `lineup`,
 `set`,
 `check`,
 `price`,
