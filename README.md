@@ -9,7 +9,8 @@
 <p align="center">
   <a href="https://heygm.dev">Website</a> ·
   <a href="https://heygm.dev/start/what-it-is/">What it is</a> ·
-  <a href="https://heygm.dev/start/what-works-today/">What works today</a>
+  <a href="#install-it">Install</a> ·
+  <a href="#contribute">Contribute</a>
 </p>
 
 HeyGM is a free, open source desktop app for making games. You bring the AI subscription you already have and describe the game you want. HeyGM guides you from the first idea to release.
@@ -69,7 +70,7 @@ The path has eight steps:
 
 ## Where it stands
 
-HeyGM is an early version, last checked on 26 December 2026.
+HeyGM is an early version, last checked on 26 December 2026. The website has [the full list](https://heygm.dev/start/what-works-today/).
 
 - **In the code now:** a first version of the guided path, with questions for Idea, Prototype and Demo. The first game skills. The art and sound folder. Buttons to connect tools such as Unity, Unreal Engine, Godot and Blender.
 - **Not proven yet:** giving it real work through a connected AI, and making a whole game from idea to release.
@@ -79,22 +80,53 @@ HeyGM is an early version, last checked on 26 December 2026.
 
 Windows and Linux come first, then macOS. So far it has only been tried on Linux.
 
-## Run it from source
+## Install it
 
-You need Git, [Node.js](https://nodejs.org) 24 or newer and [pnpm](https://pnpm.io) 11.
+There is no download yet. For now you build HeyGM from its source code, which means typing a few commands. If that is new to you, it's easier to wait for the download.
+
+You need a Linux computer, Git, [Node.js](https://nodejs.org) 24 or newer and [pnpm](https://pnpm.io) 11. Windows is planned for the first release, but these steps have not been tried on it.
 
 ```sh
 git clone https://github.com/tedsimonian/heygm.git
 cd heygm
 pnpm install
-pnpm dev
+pnpm build
+pnpm start --skipBuild
 ```
 
-To run on throwaway data, set `HEYGM_USER_DATA_DIR` to an empty folder first.
+The build takes a few minutes. Then the HeyGM window opens. Use your normal account, because the app does not run as root.
+
+Next time, only the last command is needed. To update, run `git pull`, then `pnpm install` and `pnpm build` again.
+
+## Use it
+
+1. **Choose where it runs.** Pick **This computer** on the first screen.
+2. **Connect your AI.** Sign in to a subscription you already have, or add a key.
+3. **Start a game.** Click the flag at the top of the window. HeyGM asks one question at a time, and you can skip any of them. **Help me choose** hands the question to the GM.
+4. **Or just talk.** Type what you want to make in the message box.
+
+HeyGM does not install game engines. If your game needs one, you install it yourself, and the path links to its download page.
+
+These steps show how the app is meant to work. Connecting an AI and making a real game with it has not been tested yet.
+
+## Contribute
+
+Ideas and bug reports are welcome. HeyGM is public, so anyone can suggest a change, but **nothing merges without Ted's approval**.
+
+1. **Open an issue first.** Say what is wrong or what you want to add.
+2. **Wait for a yes.** Send a pull request only after Ted has marked the issue as accepted.
+3. **Prove it.** A fix needs a test that fails before the change and passes after it. A change to a skill or guide must give better results than before, at a fair token cost.
+4. **Say if AI helped.** AI help is allowed if you say so and understand every line you send.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the full rules.
+
+## Support HeyGM
+
+HeyGM is free. Soon you'll be able to buy Ted a coffee, and the link will go here. Until then, you can help by starring the project, telling a friend who wants to make a game, or [reporting a problem](https://github.com/tedsimonian/heygm/issues).
 
 ## Credits
 
-This app is based on [Infinitary](https://github.com/infinitary-labs/infinitary-apps) by Infinitary Labs, Inc., used under the MIT License. It is a separate project. Infinitary Labs does not make, support or endorse it. [FORK.md](FORK.md) says what was changed.
+HeyGM would not exist without the project it started from. It is based on [Infinitary](https://github.com/infinitary-labs/infinitary-apps) by Infinitary Labs, Inc., used under the MIT License. It is a separate project. Infinitary Labs does not make, support or endorse it. [FORK.md](FORK.md) says what was changed.
 
 The game skills include work from [gamedev-craft](https://github.com/ndragun92/gamedev-craft) by Nemanja Dragun, used under the MIT License.
 
