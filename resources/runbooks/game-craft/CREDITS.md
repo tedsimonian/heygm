@@ -1,6 +1,6 @@
 # Credits
 
-The files under `skills` and `reference` are copied from gamedev-craft by Nemanja Dragun, except `skills/game-consoles` and `skills/game-languages`, which are HeyGM's own.
+The files under `skills` and `reference` are copied from gamedev-craft by Nemanja Dragun, except `skills/game-balance`, `skills/game-consoles`, `skills/game-languages` and `skills/game-multiplayer`, which are HeyGM's own.
 
 - Source: https://github.com/ndragun92/gamedev-craft
 - Version: commit 7a85bc1, 23 December 2026
