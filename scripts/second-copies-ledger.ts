@@ -543,6 +543,7 @@ export const LEDGER: Ledger = {
         "src/core/orchestrator/crewWatch.ts": [merges("copy-shape", 3)],
         "src/core/orchestrator/crewmateCards.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/orchestrator/doneClose.ts": [merges("copy-shape", 1)],
+        "src/core/orchestrator/homeCrew.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/orchestrator/githubGateway.ts": [stands("one record", FOLDER_RECORD, 3)],
         "src/core/orchestrator/homeChangeDelivery.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/dispatcher/projectFolder.ts": [stands("one record", FOLDER_RECORD, 1)],

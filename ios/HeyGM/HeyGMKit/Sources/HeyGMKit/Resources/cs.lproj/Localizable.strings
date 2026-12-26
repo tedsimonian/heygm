@@ -7568,6 +7568,13 @@
 "settingsOutsideDataDescription" = "Ve všech uložených konverzacích nahradí poznámkou data, která četli váš první důstojník a posádka: %3$@. Platí to pro %1$@ i pro počítače, na kterých běží vaše práce. Data se navíc smažou sama po uplynutí lhůty od přečtení (počet dní: %2$@).";
 "settingsOutsideDataGoogleContent" = "obsah z Googlu";
 "settingsOutsideDataXContent" = "obsah z X";
+"settingsPaidJobLimitAmountLabel" = "Kolik smí placená práce nejvýš stát bez zeptání, v dolarech";
+"settingsPaidJobLimitDescription" = "Pro služby, které účtují každý obrázek, zvuk nebo hlas. Pravděpodobnou cenu se dozvíte vždy a předem se zeptáme nad %1$@ nebo když cena není známá.";
+"settingsPaidJobLimitDescriptionOff" = "Pro služby, které účtují každý obrázek, zvuk nebo hlas. Pravděpodobnou cenu se dozvíte vždy, ale předem se zeptáme jen tehdy, když cena není známá.";
+"settingsPaidJobLimitSwitchLabel" = "Zeptat se, než placená grafika nebo zvuk bude stát víc";
+"settingsPaidJobLimitTitle" = "Zeptat se, než placená grafika nebo zvuk bude stát víc než";
+"settingsPaidJobModelsDescription" = "I když stojí méně než váš limit.";
+"settingsPaidJobModelsTitle" = "Zeptat se před každým novým 3D modelem";
 "settingsPanelsAppOnlyHides" = "Vlastní panely aplikace lze jen skrýt";
 "settingsPanelsBottom" = "Dole";
 "settingsPanelsCollapsed" = "Sbalený";
@@ -7638,6 +7645,7 @@
 "settingsPlaceWordsInbox" = "doručená pošta, inbox, poznámky, příkazový řádek, terminál";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, zkratky, klávesy";
 "settingsPlaceWordsNotifications" = "upozornění, oznámení, výstrahy, bannery";
+"settingsPlaceWordsPaidJobLimit" = "grafika, zvuk, hudba, hlas, 3D model, cena, placené, výdaje, hra";
 "settingsPlaceWordsPrivateDetails" = "soukromí, e-mail, IP adresa, klíč, sdílení obrazovky, streamování, nahrávání, skrýt";
 "settingsPlaceWordsPurge" = "smazat, vymazat, uklidit, místo na disku";
 "settingsPlaceWordsReset" = "začít znovu, vymazat, tovární nastavení";
@@ -8028,6 +8036,8 @@
 "settingsRunbookFeedbackName" = "Zpětná vazba";
 "settingsRunbookFormalVerificationDescription" = "Strojově ověří na mnoha případech každé pravidlo, které změna zavádí a které musí platit vždy. Experimentální.";
 "settingsRunbookFormalVerificationName" = "Formální verifikace";
+"settingsRunbookGameAssetsDescription" = "Jak najít, vytvořit, zkontrolovat a uvést autory grafiky a zvuku hry a říct cenu před placenou prací.";
+"settingsRunbookGameAssetsName" = "Grafika a zvuk hry";
 "settingsRunbookGameCraftDescription" = "Jak hru naplánovat, vytvořit, otestovat a vyladit, se skillem pro každou část práce.";
 "settingsRunbookGameCraftName" = "Tvorba her";
 "settingsRunbookHeartbeatDescription" = "Když práce začne čekat a nic ji znovu nepřipomene, nebo po 55 minutách klidu ji váš první důstojník projde, posune dál, nebo se vás jednou zeptá.";

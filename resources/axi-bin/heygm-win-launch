@@ -18,7 +18,7 @@ win_cmdline=${HEYGM_WIN_CMDLINE:-}
 unset HEYGM_WIN_TOOL HEYGM_WIN_DIR HEYGM_WIN_SELF HEYGM_WIN_CMDLINE
 
 case $tool in
-  heygm-browser-axi | heygm-card-axi | heygm-change-axi | heygm-feedback-axi | heygm-files-axi | heygm-forge-axi | heygm-integrations-axi | heygm-knowledge-axi | heygm-load-axi | heygm-panel-axi | heygm-secrets-axi | heygm-stops-axi | heygm-task-axi) ;;
+  heygm-assets-axi | heygm-browser-axi | heygm-card-axi | heygm-change-axi | heygm-feedback-axi | heygm-files-axi | heygm-forge-axi | heygm-integrations-axi | heygm-knowledge-axi | heygm-load-axi | heygm-panel-axi | heygm-secrets-axi | heygm-stops-axi | heygm-task-axi) ;;
   *)
     printf 'error: %s is not a Windows crew task command\ncode: REFUSED\n' "${tool:-unknown}" >&2
     exit 1
