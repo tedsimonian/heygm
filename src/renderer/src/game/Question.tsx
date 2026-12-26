@@ -13,6 +13,7 @@ import {
   PLATFORMS,
   PLAYED,
   PURPOSES,
+  READY,
   SIZES,
   SKILL_LEVELS,
   SKILLS,
@@ -32,6 +33,7 @@ import type { HeadingRef } from "./GamePath";
 import { addPicture, askAbout, changeGame, step as stepBy, useGamePath } from "./gamePathStore";
 import {
   ARTIST_WORDS,
+  ASKS,
   FEATURE_WORDS,
   FEELING_WORDS,
   GENRE_WORDS,
@@ -45,6 +47,7 @@ import {
   PLAYED_WORDS,
   PURPOSE_WORDS,
   QUESTION_WORDS,
+  READY_WORDS,
   SIZE_WORDS,
   SKILL_WORDS,
   STYLE_WORDS,
@@ -154,6 +157,33 @@ export function QuestionHead({
       </h1>
       {why && <p className="fm-game-why">{why}</p>}
     </>
+  );
+}
+
+/** The work comes before the answer, so its ask to the GM comes first. */
+function AskFirst({
+  question,
+  game,
+  done,
+}: {
+  question: keyof typeof ASKS;
+  game: GameView;
+  done: boolean;
+}) {
+  if (done) return null;
+  const { button, draft } = ASKS[question];
+  const { journey, folder } = game;
+  return (
+    <div>
+      <Button
+        type="button"
+        size="lg"
+        data-game-ask={question}
+        onClick={() => askAbout(draft({ name: journey.name, folder }))}
+      >
+        {button()}
+      </Button>
+    </div>
   );
 }
 
@@ -291,28 +321,10 @@ function Body({ question, game, value, onReady }: BodyProps) {
         />
       );
     case "roughGame":
-    case "demoGame": {
-      const { name } = game.journey;
-      const { folder } = game;
-      const rough = question === "roughGame";
+    case "demoGame":
       return (
         <>
-          {value[question] !== "yes" && (
-            <div>
-              <Button
-                type="button"
-                size="lg"
-                data-game-ask={question}
-                onClick={() =>
-                  askAbout(
-                    rough ? m.gameDraftRough({ name, folder }) : m.gameDraftDemo({ name, folder }),
-                  )
-                }
-              >
-                {rough ? m.gameRoughBuild() : m.gamePlanDemo()}
-              </Button>
-            </div>
-          )}
+          <AskFirst question={question} game={game} done={value[question] === "yes"} />
           <Choices
             name={question}
             columns={3}
@@ -323,7 +335,20 @@ function Body({ question, game, value, onReady }: BodyProps) {
           />
         </>
       );
-    }
+    case "gamePlan":
+    case "gamePart":
+      return (
+        <>
+          <AskFirst question={question} game={game} done={value[question] === "yes"} />
+          <Choices
+            name={question}
+            options={READY}
+            value={value[question]}
+            words={(id) => READY_WORDS[id]()}
+            onPick={(id) => one(question, id)}
+          />
+        </>
+      );
     case "style": {
       const styles = stylesFor(value);
       const newToArt = value.levels?.art === "never" || value.levels?.art === "little";

@@ -12,9 +12,9 @@ const NEW_GAME_PLUS = () => "New Game+";
 export const STEP_WORDS: Words<PathStepId> = {
   idea: m.gameStepIdea,
   prototype: m.gameStepPrototype,
-  demo: m.gameStepDemo,
   plan: m.gameStepPlan,
   build: m.gameStepBuild,
+  demo: m.gameStepDemo,
   polish: m.gameStepPolish,
   release: m.gameStepRelease,
   live: NEW_GAME_PLUS,
@@ -27,6 +27,8 @@ export const PART_WORDS: Words<PathPartId> = {
   engine: m.gamePartEngine,
   rough: m.gamePartRough,
   look: m.gamePartLook,
+  plan: m.gameStepPlan,
+  build: m.gameStepBuild,
   demo: m.gameStepDemo,
 };
 
@@ -137,6 +139,10 @@ export const PLAYED_WORDS: Words<One<"roughGame">> = {
   change: m.gamePlayedChange,
   not_yet: m.gamePlayedNot,
 };
+export const READY_WORDS: Words<One<"gamePlan">> = {
+  yes: m.gamePlayedYes,
+  not_yet: m.gameDoneMissing,
+};
 export const WORK_WORDS: Words<One<"work">> = {
   agent: m.gameWorkAgent,
   visual: m.gameWorkVisual,
@@ -178,6 +184,8 @@ export const QUESTION_WORDS: Record<QuestionId, { title: () => string; why: () =
   engine: { title: m.gameEngineTitle, why: m.gameEngineWhy },
   engineReady: { title: () => m.gameReadyTitle({ engine: "" }), why: () => "" },
   roughGame: { title: m.gameRoughTitle, why: m.gameRoughWhy },
+  gamePlan: { title: m.gamePlanTitle, why: m.gamePlanWhy },
+  gamePart: { title: m.gameBuildTitle, why: m.gameBuildWhy },
   demoGame: { title: m.gameDemoTitle, why: m.gameDemoWhy },
 };
 
@@ -193,6 +201,8 @@ export const CHECK_WORDS: Words<StepCheckId> = {
   engineReady: m.gameCheckEngineReady,
   engineRuns: m.gameCheckEngineRuns,
   roughGame: m.gameCheckRough,
+  gamePlan: m.gameCheckPlan,
+  gamePart: m.gameCheckPart,
   demoGame: m.gameCheckDemo,
 };
 
@@ -231,3 +241,11 @@ export const IDEAS = [
   { words: m.gameIdea5, genre: "rpg2d" },
   { words: m.gameIdea9, genre: "action3d" },
 ] as const satisfies readonly { words: () => string; genre: One<"genre"> }[];
+
+/** What each of these questions asks the GM for, since work has to happen before the answer. */
+export const ASKS = {
+  roughGame: { button: m.gameRoughBuild, draft: m.gameDraftRough },
+  gamePlan: { button: m.gamePlanWhole, draft: m.gameDraftPlan },
+  gamePart: { button: m.gameBuildPart, draft: m.gameDraftBuild },
+  demoGame: { button: m.gamePlanDemo, draft: m.gameDraftDemo },
+};

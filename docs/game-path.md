@@ -12,27 +12,35 @@ The GM is the one agent people talk to; code and older text say first mate.
 ## The steps
 
 `PATH_STEPS` in `src/shared/game/path.ts` names eight big steps:
-idea, prototype, demo, plan, build, polish, release and New Game+ (`live`).
+idea, prototype, plan, build, demo, polish, release and New Game+ (`live`).
 New Game+ is the time after release: listen to players, fix and add more.
 The name stays the same in every language, and the screen explains it.
-The first three have questions (`OPEN_STEPS`), in smaller steps that `partsOf` lists and the screen names above each question.
+The first five have questions (`OPEN_STEPS`), in smaller steps that `partsOf` lists and the screen names above each question.
 
 | Step | Smaller steps |
 | --- | --- |
 | Idea | About you, the idea, a mood picture, the size |
-| Prototype | The engine, the rough game |
-| Demo | The look, the demo |
+| Prototype | The engine, the core game |
+| Plan | The size again, the look, the plan |
+| Build | This round's part |
+| Demo | This round's demo |
 
-The engine comes when building starts, and the look only after the rough game, so nobody spends work on art before the game is fun.
+Prototype builds only the core game loop: what the player does again and again, and what makes the game special.
+The engine comes when building starts, and the look only after the core, so nobody spends work on art before the game is fun.
 Whether the game is flat is asked with the idea, because the engine depends on it.
 Someone who starts from a picture is asked for it before the idea.
 
-Prototype and Demo end with the one question nobody can answer at a desk: did someone want to play it again?
-That screen drafts the ask to build it in the message box, and the path waits at the same question until the person comes back.
-A step whose game nobody has enjoyed yet is saved as skipped, never as done.
+Build and Demo are a loop.
+Each round builds one small finished part and shows it to people, and after the demo **Build the next part** goes back to Build.
+That adds one to `round`, clears the answers about the part and the demo, and marks Plan as needing a look, because what people said may change it.
+When the whole game is built, the person goes on to Polish.
 
-The step bar shows the other five so the whole way is in sight, and they cannot be opened yet: after the demo, **Plan the whole game with the GM** drafts that ask.
-New Game+ is a loop, so it never shows as done.
+Prototype, Plan, Build and Demo end with a question that only work can answer, such as whether the core is fun.
+That screen drafts the ask to the GM in the message box (`ASKS`), and the path waits at the same question until the person comes back.
+A step without a yes is saved as skipped, never as done.
+
+The step bar shows the other three so the whole way is in sight, and they cannot be opened yet: after the last demo, **Polish the game with the GM** drafts that ask.
+New Game+ is a loop too, so it never shows as done.
 
 A step ends with its checks (`stepChecks`).
 A check is done, missing, or not tested: what nobody tried is never called done.
@@ -80,7 +88,8 @@ The page links to the makers' own download page, and the GM can teach the setup.
 
 `GamePaths` (`src/core/game/gamePaths.ts`) is the one writer of a game's `game/` folder, in the game's own project:
 
-- `journey.json` holds the answers, each step's state and the pictures, with a version.
+- `journey.json` holds the answers, each step's state, the round and the pictures, with a version.
+  Version 1 had Demo before Plan and no rounds; it opens as it is and is saved as version 2.
 - `setup.md`, `concept.md`, `look.md` and `engine.md` say the same for helpers, in English, and are written once their step ends.
   `engine.md` and `look.md` are also written as soon as the engine or the style is chosen, because the GM builds from them before the step ends.
 - `art/` holds copies of the pictures the person added.
