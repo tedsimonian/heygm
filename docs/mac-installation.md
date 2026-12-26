@@ -87,7 +87,7 @@ Do not manually replace a newer Alpha with an older Stable: choose Stable inside
 
 `packaging/release-source.json` selects `downloads.heygm.invalid` and the `heygm.invalid/alpha-downloads/` address at build time.
 The site forwards that address to its official downloads page, `heygm.invalid/downloads/`; the app keeps naming it, since older copies refuse a builds file that names another release page.
-The public source moves to `heygm-apps` at cutover.
+The public source moves to `heygm` at cutover.
 Direct installers and update metadata still live in Cloudflare R2, served through the download Worker.
 Until storage is configured, releases keep publishing Homebrew and Linux through the public taps and skip direct disk-image publication.
 Partial storage configuration fails rather than silently skipping a configured download path.

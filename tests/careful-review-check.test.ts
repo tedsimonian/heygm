@@ -9,13 +9,13 @@ import { presentationRegionMarkers } from "../src/core/forge/presentation";
 import { loadYamlFile } from "./helpers/releaseWorkflows";
 
 // INF-6302 builds piece 1 of INF-6297's approved plan (the captain: "for
-// heygm-apps' repo, i want to enforce outside PRs must be raised with
+// heygm' repo, i want to enforce outside PRs must be raised with
 // heygm's careful review"; picks "(a) contributor" and "Only HeyGM's
 // Careful record"): an outside pull request passes only when its description
 // carries the record HeyGM writes for its newest version
 // (docs/public-ci.md, "The Careful review check").
 
-const project = { owner: "tedsimonian", repo: "heygm-apps" };
+const project = { owner: "tedsimonian", repo: "heygm" };
 const bot = { login: "github-actions[bot]", type: "Bot" };
 const contributor = { login: "octo-contributor", id: 98765432, type: "User" };
 // Two consecutive versions of this project's main line.
@@ -74,7 +74,7 @@ function pullRequest({
       ref: own ? "heygm-batch/3f81080a" : "fix-typo",
       sha: head,
       repo: {
-        full_name: own ? "tedsimonian/heygm" : `${contributor.login}/heygm-apps`,
+        full_name: own ? "tedsimonian/heygm" : `${contributor.login}/heygm`,
       },
     },
     base: { ref: "main", repo: { full_name: "tedsimonian/heygm" } },

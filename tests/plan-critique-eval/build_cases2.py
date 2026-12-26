@@ -11,7 +11,7 @@ import json, os, sqlite3, subprocess, sys, shutil
 APP = os.environ["HEYGM_HOME"]
 TEMP = os.environ["PLAN_CRITIQUE_EVAL_DIR"]
 REPO = os.environ["PLAN_CRITIQUE_EVAL_REPO"]
-OLD_MAIN = "backup/main-before-heygm-apps-sync"
+OLD_MAIN = "backup/main-before-heygm-sync"
 
 CORRECTIONS = {  # case id: captain message id
     "k01": 9124, "k02": 8904, "k03": 8155, "k04": 8098, "k05": 8076, "k06": 7260, "k07": 6811,
