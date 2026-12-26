@@ -1668,6 +1668,8 @@ commandSettingsUsageWords
 commandSizeLarger		
 commandSizeReset		
 commandSizeSmaller		
+commandStoryOpen		
+commandStoryOpenWords		
 commandTaskCloseDone		
 commandTaskCloseDoneWords		
 commandTaskEditTags		
@@ -9914,6 +9916,164 @@ shellVoiceOpenWindowsSettings
 starAskButton		
 starAskLabel		
 starAskWords		
+storyAddChapter		
+storyAddChoice		
+storyAddFact		
+storyAddPage		
+storyAddScene		
+storyAddVariable		
+storyAliases		
+storyAliasesHint		
+storyApprove		
+storyApproved		
+storyAskPlaceholder		
+storyBeats		
+storyBeatsHint		
+storyBelieved		
+storyBody		
+storyCardAlso	names	
+storyCardConnected		
+storyCardEmpty		
+storyCardFirst		
+storyCardFix		
+storyCardHere		
+storyCardHereHint		
+storyCardLess		
+storyCardMeant	name	
+storyCardMore		
+storyCardNowhere		
+storyChanged		
+storyChapterTitle		
+storyChapters		
+storyChaptersHint		
+storyCheck		
+storyCheckAbout		
+storyCheckClean	count	count
+storyCheckNothing		
+storyChoiceEffects		
+storyChoiceLabel		
+storyChoiceNoticed		
+storyChoiceTo		
+storyChoiceWhen		
+storyChoices		
+storyClashOther	page	
+storyClashPurpose		
+storyClashThis		
+storyClues		
+storyCluesHint		
+storyConnect		
+storyConnectHow		
+storyConnections		
+storyDraft		
+storyEffects		
+storyEffectsHint		
+storyEmptyBody		
+storyEmptyTitle		
+storyFactText		
+storyFacts		
+storyFactsHint		
+storyFailedModelGone		
+storyFailedNoModel		
+storyFailedProvider		
+storyFailedTimeout		
+storyFailedUnreadable		
+storyFind		
+storyFromHelper		
+storyFromWriter	model	
+storyHere		
+storyKindCharacter		
+storyKindGroup		
+storyKindItem		
+storyKindLore		
+storyKindNote		
+storyKindPlace		
+storyKindRules		
+storyKindScene		
+storyKindSecret		
+storyKindTerm		
+storyMissing	words	
+storyMoveDown	name	
+storyMoveUp	name	
+storyMoved		
+storyMovedKeep		
+storyMovedTake		
+storyNamedIn		
+storyNewTitle	title	
+storyNo		
+storyNoProject		
+storyNote		
+storyOutline		
+storyPageTitle		
+storyPagesSection		
+storyProblemChoiceOpen	choice	
+storyProblemLinkGone		
+storyProblemMismatch	expression	
+storyProblemMisspelled	name,word	
+storyProblemNeverChanges	name	
+storyProblemNeverUsed	name	
+storyProblemSecretOpen		
+storyProblemTwoNames		
+storyProblemUnknownName	expression,name	
+storyProblemUnreachable		
+storyProblemUnreadable	expression	
+storyProblems		
+storyProject		
+storyRemove		
+storyRemoveNamed	name	
+storyRemoved	name	
+storyRevealedIn		
+storyRevealedNever		
+storySaveFailed		
+storyScenesLoose		
+storyScript		
+storyScriptHint		
+storyStart		
+storyStartChapterBegin		
+storyStartChapterEnd		
+storyStartChapterMiddle		
+storyStartHero		
+storyStartPlace		
+storyStartRules		
+storyStartSceneBegin		
+storyStartSceneEnd		
+storyStartSceneMiddle		
+storyStateApproved		
+storyStateChanged		
+storyStateDraft		
+storySuggestedNow		
+storySuggestion		
+storySuggestionDecline		
+storySuggestionUse		
+storySuggestionUseHint		
+storySuggestions		
+storySynopsis		
+storyTitle		
+storyTrue		
+storyUndo		
+storyUntitled	kind	
+storyUsedOld	task	
+storyVariableAbout		
+storyVariableKindBoolean		
+storyVariableKindEnum		
+storyVariableKindNumber		
+storyVariableName		
+storyVariableStart		
+storyVariableValues		
+storyVariables		
+storyVariablesHint		
+storyWaiting	count	count
+storyWhen		
+storyWhenHint		
+storyWrite		
+storyWriteHelp		
+storyWriterAuto		
+storyWriterAutoNow	model	
+storyWriterDescription		
+storyWriterGone	model	
+storyWriterNow	model	
+storyWriterSaveFailed		
+storyWriterTitle		
+storyYes		
 taskBacklogCrewStopped	until,why	
 taskBacklogReviewStopped	review,until,why	
 taskBacklogStartedOnReason	reason	

@@ -221,6 +221,7 @@ import type {
 import type { SharingAskAnswer, SharingChannel, SharingPreview, SharingView } from "./sharing";
 import type { DeviceSignInEvent, DeviceSignIns } from "./signIns";
 import type { StandbyReady, StandbyViews } from "./standby";
+import type { StoryApi } from "./story/storyApi";
 import type { SummaryPoint, SummaryPointView } from "./summaryPoint";
 import type { TagCheckChange, TagCheckRead, TagCheckView } from "./tagCheck";
 import type { TagSuggestionRequest, TagSuggestionResult } from "./tagSuggestion";
@@ -1412,6 +1413,7 @@ export type FirstmateApi = {
      */
     enabled: () => Promise<{ enabled: boolean; held: boolean }>;
   };
+  story: StoryApi;
   voice: {
     status: () => Promise<VoiceStatus>;
     ensureModel: () => Promise<{ ok: true }>;

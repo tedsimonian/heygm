@@ -273,6 +273,8 @@
   "commandSizeLarger": "すべてを大きく表示",
   "commandSizeReset": "通常のサイズに戻す",
   "commandSizeSmaller": "すべてを小さく表示",
+  "commandStoryOpen": "物語を開く",
+  "commandStoryOpenWords": "世界設定, キャラクター, 場所, 章, シーン, 脚本, あらすじ",
   "commandTaskCloseDone": "タスクを完了として閉じる",
   "commandTaskCloseDoneWords": "完了, 終了, 済み, 閉じる, 記録, タスク",
   "commandTaskEditTags": "タスクのタグを編集",

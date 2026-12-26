@@ -1674,6 +1674,8 @@ public enum PhoneMessages {
     public static func `commandSizeLarger`() -> String { PhoneWords.format("commandSizeLarger", []) }
     public static func `commandSizeReset`() -> String { PhoneWords.format("commandSizeReset", []) }
     public static func `commandSizeSmaller`() -> String { PhoneWords.format("commandSizeSmaller", []) }
+    public static func `commandStoryOpen`() -> String { PhoneWords.format("commandStoryOpen", []) }
+    public static func `commandStoryOpenWords`() -> String { PhoneWords.format("commandStoryOpenWords", []) }
     public static func `commandTaskCloseDone`() -> String { PhoneWords.format("commandTaskCloseDone", []) }
     public static func `commandTaskCloseDoneWords`() -> String { PhoneWords.format("commandTaskCloseDoneWords", []) }
     public static func `commandTaskEditTags`() -> String { PhoneWords.format("commandTaskEditTags", []) }
@@ -9920,6 +9922,164 @@ public enum PhoneMessages {
     public static func `starAskButton`() -> String { PhoneWords.format("starAskButton", []) }
     public static func `starAskLabel`() -> String { PhoneWords.format("starAskLabel", []) }
     public static func `starAskWords`() -> String { PhoneWords.format("starAskWords", []) }
+    public static func `storyAddChapter`() -> String { PhoneWords.format("storyAddChapter", []) }
+    public static func `storyAddChoice`() -> String { PhoneWords.format("storyAddChoice", []) }
+    public static func `storyAddFact`() -> String { PhoneWords.format("storyAddFact", []) }
+    public static func `storyAddPage`() -> String { PhoneWords.format("storyAddPage", []) }
+    public static func `storyAddScene`() -> String { PhoneWords.format("storyAddScene", []) }
+    public static func `storyAddVariable`() -> String { PhoneWords.format("storyAddVariable", []) }
+    public static func `storyAliases`() -> String { PhoneWords.format("storyAliases", []) }
+    public static func `storyAliasesHint`() -> String { PhoneWords.format("storyAliasesHint", []) }
+    public static func `storyApprove`() -> String { PhoneWords.format("storyApprove", []) }
+    public static func `storyApproved`() -> String { PhoneWords.format("storyApproved", []) }
+    public static func `storyAskPlaceholder`() -> String { PhoneWords.format("storyAskPlaceholder", []) }
+    public static func `storyBeats`() -> String { PhoneWords.format("storyBeats", []) }
+    public static func `storyBeatsHint`() -> String { PhoneWords.format("storyBeatsHint", []) }
+    public static func `storyBelieved`() -> String { PhoneWords.format("storyBelieved", []) }
+    public static func `storyBody`() -> String { PhoneWords.format("storyBody", []) }
+    public static func `storyCardAlso`(`names`: String) -> String { PhoneWords.format("storyCardAlso", [`names`]) }
+    public static func `storyCardConnected`() -> String { PhoneWords.format("storyCardConnected", []) }
+    public static func `storyCardEmpty`() -> String { PhoneWords.format("storyCardEmpty", []) }
+    public static func `storyCardFirst`() -> String { PhoneWords.format("storyCardFirst", []) }
+    public static func `storyCardFix`() -> String { PhoneWords.format("storyCardFix", []) }
+    public static func `storyCardHere`() -> String { PhoneWords.format("storyCardHere", []) }
+    public static func `storyCardHereHint`() -> String { PhoneWords.format("storyCardHereHint", []) }
+    public static func `storyCardLess`() -> String { PhoneWords.format("storyCardLess", []) }
+    public static func `storyCardMeant`(`name`: String) -> String { PhoneWords.format("storyCardMeant", [`name`]) }
+    public static func `storyCardMore`() -> String { PhoneWords.format("storyCardMore", []) }
+    public static func `storyCardNowhere`() -> String { PhoneWords.format("storyCardNowhere", []) }
+    public static func `storyChanged`() -> String { PhoneWords.format("storyChanged", []) }
+    public static func `storyChapterTitle`() -> String { PhoneWords.format("storyChapterTitle", []) }
+    public static func `storyChapters`() -> String { PhoneWords.format("storyChapters", []) }
+    public static func `storyChaptersHint`() -> String { PhoneWords.format("storyChaptersHint", []) }
+    public static func `storyCheck`() -> String { PhoneWords.format("storyCheck", []) }
+    public static func `storyCheckAbout`() -> String { PhoneWords.format("storyCheckAbout", []) }
+    public static func `storyCheckClean`(`count`: Int) -> String { PhoneWords.format("storyCheckClean", [`count`]) }
+    public static func `storyCheckNothing`() -> String { PhoneWords.format("storyCheckNothing", []) }
+    public static func `storyChoiceEffects`() -> String { PhoneWords.format("storyChoiceEffects", []) }
+    public static func `storyChoiceLabel`() -> String { PhoneWords.format("storyChoiceLabel", []) }
+    public static func `storyChoiceNoticed`() -> String { PhoneWords.format("storyChoiceNoticed", []) }
+    public static func `storyChoiceTo`() -> String { PhoneWords.format("storyChoiceTo", []) }
+    public static func `storyChoiceWhen`() -> String { PhoneWords.format("storyChoiceWhen", []) }
+    public static func `storyChoices`() -> String { PhoneWords.format("storyChoices", []) }
+    public static func `storyClashOther`(`page`: String) -> String { PhoneWords.format("storyClashOther", [`page`]) }
+    public static func `storyClashPurpose`() -> String { PhoneWords.format("storyClashPurpose", []) }
+    public static func `storyClashThis`() -> String { PhoneWords.format("storyClashThis", []) }
+    public static func `storyClues`() -> String { PhoneWords.format("storyClues", []) }
+    public static func `storyCluesHint`() -> String { PhoneWords.format("storyCluesHint", []) }
+    public static func `storyConnect`() -> String { PhoneWords.format("storyConnect", []) }
+    public static func `storyConnectHow`() -> String { PhoneWords.format("storyConnectHow", []) }
+    public static func `storyConnections`() -> String { PhoneWords.format("storyConnections", []) }
+    public static func `storyDraft`() -> String { PhoneWords.format("storyDraft", []) }
+    public static func `storyEffects`() -> String { PhoneWords.format("storyEffects", []) }
+    public static func `storyEffectsHint`() -> String { PhoneWords.format("storyEffectsHint", []) }
+    public static func `storyEmptyBody`() -> String { PhoneWords.format("storyEmptyBody", []) }
+    public static func `storyEmptyTitle`() -> String { PhoneWords.format("storyEmptyTitle", []) }
+    public static func `storyFactText`() -> String { PhoneWords.format("storyFactText", []) }
+    public static func `storyFacts`() -> String { PhoneWords.format("storyFacts", []) }
+    public static func `storyFactsHint`() -> String { PhoneWords.format("storyFactsHint", []) }
+    public static func `storyFailedModelGone`() -> String { PhoneWords.format("storyFailedModelGone", []) }
+    public static func `storyFailedNoModel`() -> String { PhoneWords.format("storyFailedNoModel", []) }
+    public static func `storyFailedProvider`() -> String { PhoneWords.format("storyFailedProvider", []) }
+    public static func `storyFailedTimeout`() -> String { PhoneWords.format("storyFailedTimeout", []) }
+    public static func `storyFailedUnreadable`() -> String { PhoneWords.format("storyFailedUnreadable", []) }
+    public static func `storyFind`() -> String { PhoneWords.format("storyFind", []) }
+    public static func `storyFromHelper`() -> String { PhoneWords.format("storyFromHelper", []) }
+    public static func `storyFromWriter`(`model`: String) -> String { PhoneWords.format("storyFromWriter", [`model`]) }
+    public static func `storyHere`() -> String { PhoneWords.format("storyHere", []) }
+    public static func `storyKindCharacter`() -> String { PhoneWords.format("storyKindCharacter", []) }
+    public static func `storyKindGroup`() -> String { PhoneWords.format("storyKindGroup", []) }
+    public static func `storyKindItem`() -> String { PhoneWords.format("storyKindItem", []) }
+    public static func `storyKindLore`() -> String { PhoneWords.format("storyKindLore", []) }
+    public static func `storyKindNote`() -> String { PhoneWords.format("storyKindNote", []) }
+    public static func `storyKindPlace`() -> String { PhoneWords.format("storyKindPlace", []) }
+    public static func `storyKindRules`() -> String { PhoneWords.format("storyKindRules", []) }
+    public static func `storyKindScene`() -> String { PhoneWords.format("storyKindScene", []) }
+    public static func `storyKindSecret`() -> String { PhoneWords.format("storyKindSecret", []) }
+    public static func `storyKindTerm`() -> String { PhoneWords.format("storyKindTerm", []) }
+    public static func `storyMissing`(`words`: String) -> String { PhoneWords.format("storyMissing", [`words`]) }
+    public static func `storyMoveDown`(`name`: String) -> String { PhoneWords.format("storyMoveDown", [`name`]) }
+    public static func `storyMoveUp`(`name`: String) -> String { PhoneWords.format("storyMoveUp", [`name`]) }
+    public static func `storyMoved`() -> String { PhoneWords.format("storyMoved", []) }
+    public static func `storyMovedKeep`() -> String { PhoneWords.format("storyMovedKeep", []) }
+    public static func `storyMovedTake`() -> String { PhoneWords.format("storyMovedTake", []) }
+    public static func `storyNamedIn`() -> String { PhoneWords.format("storyNamedIn", []) }
+    public static func `storyNewTitle`(`title`: String) -> String { PhoneWords.format("storyNewTitle", [`title`]) }
+    public static func `storyNo`() -> String { PhoneWords.format("storyNo", []) }
+    public static func `storyNoProject`() -> String { PhoneWords.format("storyNoProject", []) }
+    public static func `storyNote`() -> String { PhoneWords.format("storyNote", []) }
+    public static func `storyOutline`() -> String { PhoneWords.format("storyOutline", []) }
+    public static func `storyPageTitle`() -> String { PhoneWords.format("storyPageTitle", []) }
+    public static func `storyPagesSection`() -> String { PhoneWords.format("storyPagesSection", []) }
+    public static func `storyProblemChoiceOpen`(`choice`: String) -> String { PhoneWords.format("storyProblemChoiceOpen", [`choice`]) }
+    public static func `storyProblemLinkGone`() -> String { PhoneWords.format("storyProblemLinkGone", []) }
+    public static func `storyProblemMismatch`(`expression`: String) -> String { PhoneWords.format("storyProblemMismatch", [`expression`]) }
+    public static func `storyProblemMisspelled`(`name`: String, `word`: String) -> String { PhoneWords.format("storyProblemMisspelled", [`name`, `word`]) }
+    public static func `storyProblemNeverChanges`(`name`: String) -> String { PhoneWords.format("storyProblemNeverChanges", [`name`]) }
+    public static func `storyProblemNeverUsed`(`name`: String) -> String { PhoneWords.format("storyProblemNeverUsed", [`name`]) }
+    public static func `storyProblemSecretOpen`() -> String { PhoneWords.format("storyProblemSecretOpen", []) }
+    public static func `storyProblemTwoNames`() -> String { PhoneWords.format("storyProblemTwoNames", []) }
+    public static func `storyProblemUnknownName`(`expression`: String, `name`: String) -> String { PhoneWords.format("storyProblemUnknownName", [`expression`, `name`]) }
+    public static func `storyProblemUnreachable`() -> String { PhoneWords.format("storyProblemUnreachable", []) }
+    public static func `storyProblemUnreadable`(`expression`: String) -> String { PhoneWords.format("storyProblemUnreadable", [`expression`]) }
+    public static func `storyProblems`() -> String { PhoneWords.format("storyProblems", []) }
+    public static func `storyProject`() -> String { PhoneWords.format("storyProject", []) }
+    public static func `storyRemove`() -> String { PhoneWords.format("storyRemove", []) }
+    public static func `storyRemoveNamed`(`name`: String) -> String { PhoneWords.format("storyRemoveNamed", [`name`]) }
+    public static func `storyRemoved`(`name`: String) -> String { PhoneWords.format("storyRemoved", [`name`]) }
+    public static func `storyRevealedIn`() -> String { PhoneWords.format("storyRevealedIn", []) }
+    public static func `storyRevealedNever`() -> String { PhoneWords.format("storyRevealedNever", []) }
+    public static func `storySaveFailed`() -> String { PhoneWords.format("storySaveFailed", []) }
+    public static func `storyScenesLoose`() -> String { PhoneWords.format("storyScenesLoose", []) }
+    public static func `storyScript`() -> String { PhoneWords.format("storyScript", []) }
+    public static func `storyScriptHint`() -> String { PhoneWords.format("storyScriptHint", []) }
+    public static func `storyStart`() -> String { PhoneWords.format("storyStart", []) }
+    public static func `storyStartChapterBegin`() -> String { PhoneWords.format("storyStartChapterBegin", []) }
+    public static func `storyStartChapterEnd`() -> String { PhoneWords.format("storyStartChapterEnd", []) }
+    public static func `storyStartChapterMiddle`() -> String { PhoneWords.format("storyStartChapterMiddle", []) }
+    public static func `storyStartHero`() -> String { PhoneWords.format("storyStartHero", []) }
+    public static func `storyStartPlace`() -> String { PhoneWords.format("storyStartPlace", []) }
+    public static func `storyStartRules`() -> String { PhoneWords.format("storyStartRules", []) }
+    public static func `storyStartSceneBegin`() -> String { PhoneWords.format("storyStartSceneBegin", []) }
+    public static func `storyStartSceneEnd`() -> String { PhoneWords.format("storyStartSceneEnd", []) }
+    public static func `storyStartSceneMiddle`() -> String { PhoneWords.format("storyStartSceneMiddle", []) }
+    public static func `storyStateApproved`() -> String { PhoneWords.format("storyStateApproved", []) }
+    public static func `storyStateChanged`() -> String { PhoneWords.format("storyStateChanged", []) }
+    public static func `storyStateDraft`() -> String { PhoneWords.format("storyStateDraft", []) }
+    public static func `storySuggestedNow`() -> String { PhoneWords.format("storySuggestedNow", []) }
+    public static func `storySuggestion`() -> String { PhoneWords.format("storySuggestion", []) }
+    public static func `storySuggestionDecline`() -> String { PhoneWords.format("storySuggestionDecline", []) }
+    public static func `storySuggestionUse`() -> String { PhoneWords.format("storySuggestionUse", []) }
+    public static func `storySuggestionUseHint`() -> String { PhoneWords.format("storySuggestionUseHint", []) }
+    public static func `storySuggestions`() -> String { PhoneWords.format("storySuggestions", []) }
+    public static func `storySynopsis`() -> String { PhoneWords.format("storySynopsis", []) }
+    public static func `storyTitle`() -> String { PhoneWords.format("storyTitle", []) }
+    public static func `storyTrue`() -> String { PhoneWords.format("storyTrue", []) }
+    public static func `storyUndo`() -> String { PhoneWords.format("storyUndo", []) }
+    public static func `storyUntitled`(`kind`: String) -> String { PhoneWords.format("storyUntitled", [`kind`]) }
+    public static func `storyUsedOld`(`task`: String) -> String { PhoneWords.format("storyUsedOld", [`task`]) }
+    public static func `storyVariableAbout`() -> String { PhoneWords.format("storyVariableAbout", []) }
+    public static func `storyVariableKindBoolean`() -> String { PhoneWords.format("storyVariableKindBoolean", []) }
+    public static func `storyVariableKindEnum`() -> String { PhoneWords.format("storyVariableKindEnum", []) }
+    public static func `storyVariableKindNumber`() -> String { PhoneWords.format("storyVariableKindNumber", []) }
+    public static func `storyVariableName`() -> String { PhoneWords.format("storyVariableName", []) }
+    public static func `storyVariableStart`() -> String { PhoneWords.format("storyVariableStart", []) }
+    public static func `storyVariableValues`() -> String { PhoneWords.format("storyVariableValues", []) }
+    public static func `storyVariables`() -> String { PhoneWords.format("storyVariables", []) }
+    public static func `storyVariablesHint`() -> String { PhoneWords.format("storyVariablesHint", []) }
+    public static func `storyWaiting`(`count`: Int) -> String { PhoneWords.format("storyWaiting", [`count`]) }
+    public static func `storyWhen`() -> String { PhoneWords.format("storyWhen", []) }
+    public static func `storyWhenHint`() -> String { PhoneWords.format("storyWhenHint", []) }
+    public static func `storyWrite`() -> String { PhoneWords.format("storyWrite", []) }
+    public static func `storyWriteHelp`() -> String { PhoneWords.format("storyWriteHelp", []) }
+    public static func `storyWriterAuto`() -> String { PhoneWords.format("storyWriterAuto", []) }
+    public static func `storyWriterAutoNow`(`model`: String) -> String { PhoneWords.format("storyWriterAutoNow", [`model`]) }
+    public static func `storyWriterDescription`() -> String { PhoneWords.format("storyWriterDescription", []) }
+    public static func `storyWriterGone`(`model`: String) -> String { PhoneWords.format("storyWriterGone", [`model`]) }
+    public static func `storyWriterNow`(`model`: String) -> String { PhoneWords.format("storyWriterNow", [`model`]) }
+    public static func `storyWriterSaveFailed`() -> String { PhoneWords.format("storyWriterSaveFailed", []) }
+    public static func `storyWriterTitle`() -> String { PhoneWords.format("storyWriterTitle", []) }
+    public static func `storyYes`() -> String { PhoneWords.format("storyYes", []) }
     public static func `taskBacklogCrewStopped`(`until`: String, `why`: String) -> String { PhoneWords.format("taskBacklogCrewStopped", [`until`, `why`]) }
     public static func `taskBacklogReviewStopped`(`review`: String, `until`: String, `why`: String) -> String { PhoneWords.format("taskBacklogReviewStopped", [`review`, `until`, `why`]) }
     public static func `taskBacklogStartedOnReason`(`reason`: String) -> String { PhoneWords.format("taskBacklogStartedOnReason", [`reason`]) }
@@ -12252,6 +12412,8 @@ extension PhoneWords {
         "commandSizeLarger": [],
         "commandSizeReset": [],
         "commandSizeSmaller": [],
+        "commandStoryOpen": [],
+        "commandStoryOpenWords": [],
         "commandTaskCloseDone": [],
         "commandTaskCloseDoneWords": [],
         "commandTaskEditTags": [],
@@ -20498,6 +20660,164 @@ extension PhoneWords {
         "starAskButton": [],
         "starAskLabel": [],
         "starAskWords": [],
+        "storyAddChapter": [],
+        "storyAddChoice": [],
+        "storyAddFact": [],
+        "storyAddPage": [],
+        "storyAddScene": [],
+        "storyAddVariable": [],
+        "storyAliases": [],
+        "storyAliasesHint": [],
+        "storyApprove": [],
+        "storyApproved": [],
+        "storyAskPlaceholder": [],
+        "storyBeats": [],
+        "storyBeatsHint": [],
+        "storyBelieved": [],
+        "storyBody": [],
+        "storyCardAlso": ["names"],
+        "storyCardConnected": [],
+        "storyCardEmpty": [],
+        "storyCardFirst": [],
+        "storyCardFix": [],
+        "storyCardHere": [],
+        "storyCardHereHint": [],
+        "storyCardLess": [],
+        "storyCardMeant": ["name"],
+        "storyCardMore": [],
+        "storyCardNowhere": [],
+        "storyChanged": [],
+        "storyChapterTitle": [],
+        "storyChapters": [],
+        "storyChaptersHint": [],
+        "storyCheck": [],
+        "storyCheckAbout": [],
+        "storyCheckClean": ["count"],
+        "storyCheckNothing": [],
+        "storyChoiceEffects": [],
+        "storyChoiceLabel": [],
+        "storyChoiceNoticed": [],
+        "storyChoiceTo": [],
+        "storyChoiceWhen": [],
+        "storyChoices": [],
+        "storyClashOther": ["page"],
+        "storyClashPurpose": [],
+        "storyClashThis": [],
+        "storyClues": [],
+        "storyCluesHint": [],
+        "storyConnect": [],
+        "storyConnectHow": [],
+        "storyConnections": [],
+        "storyDraft": [],
+        "storyEffects": [],
+        "storyEffectsHint": [],
+        "storyEmptyBody": [],
+        "storyEmptyTitle": [],
+        "storyFactText": [],
+        "storyFacts": [],
+        "storyFactsHint": [],
+        "storyFailedModelGone": [],
+        "storyFailedNoModel": [],
+        "storyFailedProvider": [],
+        "storyFailedTimeout": [],
+        "storyFailedUnreadable": [],
+        "storyFind": [],
+        "storyFromHelper": [],
+        "storyFromWriter": ["model"],
+        "storyHere": [],
+        "storyKindCharacter": [],
+        "storyKindGroup": [],
+        "storyKindItem": [],
+        "storyKindLore": [],
+        "storyKindNote": [],
+        "storyKindPlace": [],
+        "storyKindRules": [],
+        "storyKindScene": [],
+        "storyKindSecret": [],
+        "storyKindTerm": [],
+        "storyMissing": ["words"],
+        "storyMoveDown": ["name"],
+        "storyMoveUp": ["name"],
+        "storyMoved": [],
+        "storyMovedKeep": [],
+        "storyMovedTake": [],
+        "storyNamedIn": [],
+        "storyNewTitle": ["title"],
+        "storyNo": [],
+        "storyNoProject": [],
+        "storyNote": [],
+        "storyOutline": [],
+        "storyPageTitle": [],
+        "storyPagesSection": [],
+        "storyProblemChoiceOpen": ["choice"],
+        "storyProblemLinkGone": [],
+        "storyProblemMismatch": ["expression"],
+        "storyProblemMisspelled": ["name", "word"],
+        "storyProblemNeverChanges": ["name"],
+        "storyProblemNeverUsed": ["name"],
+        "storyProblemSecretOpen": [],
+        "storyProblemTwoNames": [],
+        "storyProblemUnknownName": ["expression", "name"],
+        "storyProblemUnreachable": [],
+        "storyProblemUnreadable": ["expression"],
+        "storyProblems": [],
+        "storyProject": [],
+        "storyRemove": [],
+        "storyRemoveNamed": ["name"],
+        "storyRemoved": ["name"],
+        "storyRevealedIn": [],
+        "storyRevealedNever": [],
+        "storySaveFailed": [],
+        "storyScenesLoose": [],
+        "storyScript": [],
+        "storyScriptHint": [],
+        "storyStart": [],
+        "storyStartChapterBegin": [],
+        "storyStartChapterEnd": [],
+        "storyStartChapterMiddle": [],
+        "storyStartHero": [],
+        "storyStartPlace": [],
+        "storyStartRules": [],
+        "storyStartSceneBegin": [],
+        "storyStartSceneEnd": [],
+        "storyStartSceneMiddle": [],
+        "storyStateApproved": [],
+        "storyStateChanged": [],
+        "storyStateDraft": [],
+        "storySuggestedNow": [],
+        "storySuggestion": [],
+        "storySuggestionDecline": [],
+        "storySuggestionUse": [],
+        "storySuggestionUseHint": [],
+        "storySuggestions": [],
+        "storySynopsis": [],
+        "storyTitle": [],
+        "storyTrue": [],
+        "storyUndo": [],
+        "storyUntitled": ["kind"],
+        "storyUsedOld": ["task"],
+        "storyVariableAbout": [],
+        "storyVariableKindBoolean": [],
+        "storyVariableKindEnum": [],
+        "storyVariableKindNumber": [],
+        "storyVariableName": [],
+        "storyVariableStart": [],
+        "storyVariableValues": [],
+        "storyVariables": [],
+        "storyVariablesHint": [],
+        "storyWaiting": ["count"],
+        "storyWhen": [],
+        "storyWhenHint": [],
+        "storyWrite": [],
+        "storyWriteHelp": [],
+        "storyWriterAuto": [],
+        "storyWriterAutoNow": ["model"],
+        "storyWriterDescription": [],
+        "storyWriterGone": ["model"],
+        "storyWriterNow": ["model"],
+        "storyWriterSaveFailed": [],
+        "storyWriterTitle": [],
+        "storyYes": [],
         "taskBacklogCrewStopped": ["until", "why"],
         "taskBacklogReviewStopped": ["review", "until", "why"],
         "taskBacklogStartedOnReason": ["reason"],
@@ -21486,6 +21806,8 @@ extension PhoneWords {
         "shellGateFreshCheckLine": "count",
         "shellProjectMoreCount": "count",
         "shellProjectWaitingElsewhere": "count",
+        "storyCheckClean": "count",
+        "storyWaiting": "count",
         "taskChecksAllowedToFailCount": "count",
         "taskChecksCancelledCount": "count",
         "taskChecksDidNotStartCount": "count",

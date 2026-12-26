@@ -6543,6 +6543,46 @@
       <string>%1$ld czeka gdzie indziej</string>
     </dict>
   </dict>
+  <key>storyCheckClean</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Brak sprzeczności. Przeczytano %1$ld zatwierdzoną stronę.</string>
+      <key>few</key>
+      <string>Brak sprzeczności. Przeczytano %1$ld zatwierdzone strony.</string>
+      <key>many</key>
+      <string>Brak sprzeczności. Przeczytano %1$ld zatwierdzonych stron.</string>
+      <key>other</key>
+      <string>Brak sprzeczności. Przeczytano %1$ld zatwierdzonej strony.</string>
+    </dict>
+  </dict>
+  <key>storyWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld rzecz czeka na twoją zgodę</string>
+      <key>few</key>
+      <string>%1$ld rzeczy czekają na twoją zgodę</string>
+      <key>many</key>
+      <string>%1$ld rzeczy czeka na twoją zgodę</string>
+      <key>other</key>
+      <string>%1$ld rzeczy czeka na twoją zgodę</string>
+    </dict>
+  </dict>
   <key>taskChecksAllowedToFailCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
