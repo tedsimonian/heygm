@@ -42,6 +42,7 @@ export function firstVersionTask(game: { name: string; folder: string }): {
       // i18n-exempt: served to a crewmate model, not shown to a person
       userWords: "Build the first version of my game.",
       constraints: [
+        // i18n-exempt: served to a crewmate model, not shown to a person
         { kind: "free", text: `${FIRST_VERSION_PAGE}\nTheir answers are in ${game.folder}.` },
       ],
     },
