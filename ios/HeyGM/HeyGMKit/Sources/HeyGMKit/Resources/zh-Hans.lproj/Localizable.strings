@@ -2737,12 +2737,15 @@
 "gamePurposeWhy" = "给朋友玩的游戏，比拿来卖的游戏工作量小。";
 "gameQuestionOf" = "第 %1$@ 个问题，共 %2$@ 个";
 "gameReadyAgain" = "再找一次";
+"gameReadyAsk" = "我可以找一下吗？我只看这台电脑上的常见位置，不会安装任何东西。";
 "gameReadyBrowser" = "不用安装。它在浏览器里运行，或随项目一起提供。";
 "gameReadyFound" = "我在这台电脑上找到了它。";
 "gameReadyGet" = "从官方获取";
 "gameReadyHave" = "我有";
+"gameReadyLook" = "找一下";
 "gameReadyLooking" = "正在查找...";
 "gameReadyMissing" = "我在常见的位置没有找到它。它可能在别的地方。";
+"gameReadyNeeds" = "%1$@ 需要 %2$@，所以我会找 %2$@。";
 "gameReadyOther" = "我还没有这个引擎的指南。我会先读它的手册，再做一个很小的测试。你的剧情、美术和声音计划适用于任何引擎。";
 "gameReadyTeach" = "教我怎么安装";
 "gameReadyTitle" = "你的电脑上有 %1$@ 吗？";

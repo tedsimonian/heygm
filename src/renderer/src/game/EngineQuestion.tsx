@@ -1,10 +1,9 @@
+import { ENGINE_IDS, type EngineId, engineNameOf, isEngineId } from "@shared/engines";
 import type { PathAnswers } from "@shared/game/answers";
-import { ENGINE_IDS, ENGINES, type EngineId } from "@shared/game/engineFacts";
 import {
   engineNamed,
   engineNotes,
   engineStrengths,
-  isEngineId,
   suggestEngines,
 } from "@shared/game/engineRules";
 import type { GameView } from "@shared/game/path";
@@ -65,7 +64,7 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
           <span className="fm-game-small">{m.gameEngineAlso()}</span>
           {also.map((id) => (
             <Button key={id} variant="secondary" size="sm" disabled={busy} onClick={() => use(id)}>
-              {ENGINES[id].name}
+              {engineNameOf(id)}
             </Button>
           ))}
         </div>
@@ -123,7 +122,7 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
                 disabled={busy}
                 onClick={() => use(id)}
               >
-                <span>{ENGINES[id].name}</span>
+                <span>{engineNameOf(id)}</span>
                 {worst && <span className="fm-game-small">{noteWords(worst)}</span>}
               </button>
             );
@@ -207,7 +206,7 @@ function EngineCard({
       data-game-suggested={id}
     >
       <header>
-        <h2>{ENGINES[id].name}</h2>
+        <h2>{engineNameOf(id)}</h2>
         {(chosen || first) && (
           <span className="fm-game-pick">{chosen ? m.gameEngineChosen() : m.gameMyPick()}</span>
         )}
@@ -227,7 +226,7 @@ function EngineCard({
         ))}
       </ul>
       <Button variant={first ? "primary" : "secondary"} size="lg" disabled={busy} onClick={onUse}>
-        {m.gameEngineUse({ engine: ENGINES[id].name })}
+        {m.gameEngineUse({ engine: engineNameOf(id) })}
       </Button>
     </article>
   );

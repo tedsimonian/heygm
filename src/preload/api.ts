@@ -263,7 +263,6 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:game:add-picture", () =>
           invoke("inf:game:add-picture", repoId, path, mine),
         ),
-      engineHere: (choice) => invoke("inf:game:engine-here", choice),
     },
     repos: {
       setup: (spec, accounts) =>

@@ -1,12 +1,6 @@
 import { z } from "zod";
-import { engineChoiceSchema, GAME_WAYS } from "../game/answers";
-import {
-  engineHereSchema,
-  gameListingSchema,
-  gameNameSchema,
-  gameViewSchema,
-  pathChangeSchema,
-} from "../game/path";
+import { GAME_WAYS } from "../game/answers";
+import { gameListingSchema, gameNameSchema, gameViewSchema, pathChangeSchema } from "../game/path";
 import type { ChannelDeclaration } from "./common";
 
 const repoId = z.string().min(1).max(64);
@@ -48,12 +42,5 @@ export const gameChannels = {
     reach: "home",
     request: z.tuple([repoId, z.string().min(1).max(4096), z.boolean()]),
     response: gameViewSchema,
-  },
-  "inf:game:engine-here": {
-    effect: "read",
-    surface: "core",
-    reach: "views",
-    request: z.tuple([engineChoiceSchema]),
-    response: engineHereSchema,
   },
 } as const satisfies Record<string, ChannelDeclaration>;

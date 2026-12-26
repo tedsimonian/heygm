@@ -3052,12 +3052,15 @@
     <string name="gamePurposeWhy">给朋友玩的游戏，比拿来卖的游戏工作量小。</string>
     <string name="gameQuestionOf">第 %1$s 个问题，共 %2$s 个</string>
     <string name="gameReadyAgain">再找一次</string>
+    <string name="gameReadyAsk">我可以找一下吗？我只看这台电脑上的常见位置，不会安装任何东西。</string>
     <string name="gameReadyBrowser">不用安装。它在浏览器里运行，或随项目一起提供。</string>
     <string name="gameReadyFound">我在这台电脑上找到了它。</string>
     <string name="gameReadyGet">从官方获取</string>
     <string name="gameReadyHave">我有</string>
+    <string name="gameReadyLook">找一下</string>
     <string name="gameReadyLooking">正在查找...</string>
     <string name="gameReadyMissing">我在常见的位置没有找到它。它可能在别的地方。</string>
+    <string name="gameReadyNeeds">%1$s 需要 %2$s，所以我会找 %2$s。</string>
     <string name="gameReadyOther">我还没有这个引擎的指南。我会先读它的手册，再做一个很小的测试。你的剧情、美术和声音计划适用于任何引擎。</string>
     <string name="gameReadyTeach">教我怎么安装</string>
     <string name="gameReadyTitle">你的电脑上有 %1$s 吗？</string>

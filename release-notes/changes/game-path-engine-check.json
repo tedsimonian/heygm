@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "game-path-engine-check",
+      "reason": "The game path has had no release yet and its own note covers the engine screen; this makes that screen use the one engine check the playtester brought."
+    }
+  ]
+}
