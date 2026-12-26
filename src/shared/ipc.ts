@@ -10,6 +10,7 @@ import { callChannels } from "./channels/call";
 import { cardChannels } from "./channels/cards";
 import { type ChannelDeclaration, okSchema } from "./channels/common";
 import { deviceChannels } from "./channels/devices";
+import { gameChannels } from "./channels/game";
 import { knowledgeChannels } from "./channels/knowledge";
 import { modelChannels } from "./channels/models";
 import { ownWindowChannels, ownWindowPushes } from "./channels/ownWindow";
@@ -153,6 +154,7 @@ type InvokeContract = typeof healthcheckChannels &
   typeof activityChannels &
   typeof panelChannels &
   typeof ownWindowChannels &
+  typeof gameChannels &
   typeof workChannels;
 
 export const invokeContract: InvokeContract = {
@@ -172,6 +174,7 @@ export const invokeContract: InvokeContract = {
   ...activityChannels,
   ...panelChannels,
   ...ownWindowChannels,
+  ...gameChannels,
   ...workChannels,
 } as const satisfies Record<string, ChannelDeclaration>;
 

@@ -1,0 +1,73 @@
+# The path from an idea to a finished game
+
+The path leads a person from a first idea to a released game, one question at a time.
+It opens from the flag button in the top bar, the button under the greeting, or the command "Make a game", and it is a view of its own over the stage.
+Escape leaves it, and everything answered so far stays.
+
+The path guides and never gates:
+every question can be skipped, every step can be opened again, and a person who prefers to talk uses the message box instead.
+**Ask the GM** on any question puts it in the message box as a draft, and nothing is sent until the person sends it.
+The GM is the first mate by the name people making games see.
+
+## The steps
+
+`PATH_STEPS` in `src/shared/game/path.ts` names twelve steps:
+start, idea, look, engine, demo plan, first playable, demo, player test, full game plan, build, finish and release.
+The first four have questions (`OPEN_STEPS`).
+The step bar shows the other eight so the whole way is in sight, and they cannot be opened yet: after the engine, **Plan the demo with the GM** drafts that ask in the message box.
+
+A step ends with its checks (`stepChecks`).
+A check is done, missing, or not tested: what nobody tried is never called done.
+A step with something missing can still be left, is saved as skipped and stays marked in the bar.
+Changing an answer that a later finished step rests on marks that step as needing a look, and changes nothing in it (`RESTS_ON`).
+
+## The questions
+
+`questionsOf` lists a step's questions and leaves out the ones the answers already settle: a flat kind of game is not asked whether it is flat.
+Every answer is optional and comes from a closed list, except the idea, what happens when the player fails, and the name of an engine the app does not list (`src/shared/game/answers.ts`).
+
+- A mark such as "My pick" shows the choice the app would make, and never makes it.
+- The game's languages keep the order they were picked in, and the first is the language the game is written in.
+  The screen offers the common ones, and the file may name any language tag.
+- A picture the person did not make is kept as a reference for the mood only, and the look page says never to ship or copy it.
+- No question is about money, tax or law.
+
+## The engine step
+
+`suggestEngines` in `src/shared/game/engineRules.ts` offers two engines with reasons, and names any other that is almost as good.
+Only the game decides: its type, look, features and platforms.
+Cost, license, payment and how well an agent controls an engine never count.
+What the person knows, and the engines of their other games, only settle a call within five points of a hundred.
+Two engines of one family are never offered side by side, and a game only for the browser always gets one engine built for it.
+
+Below the two suggestions the person can always pick any listed engine, use another engine by typing its name, or use none.
+A typed name is matched whole (`engineNamed`): a near match could be a different engine, so it stays what the person typed.
+A tiny browser story or puzzle is told that it may need no engine.
+
+The facts are in `src/shared/game/engineFacts.ts`, read from each engine's own pages on the date in `ENGINE_FACTS_AS_OF`.
+An id there is the engine's skill folder in the Game craft runbook without `engine-`.
+The scores are judgments, not measurements.
+
+## Is the engine here?
+
+People bring their own engine, and HeyGM never installs one.
+`engineHere` (`src/core/game/engineHere.ts`) looks for the chosen engine's program by name and in the folders its installer uses, and starts nothing.
+It answers found, in the browser, missing or unknown.
+Missing means only that it is not in the usual places, so the person can say that they have it.
+The page links to the makers' own download page, and the GM can teach the setup.
+
+## The files
+
+`GamePaths` (`src/core/game/gamePaths.ts`) is the one writer of a game's `game/` folder, in the game's own project:
+
+- `journey.json` holds the answers, each step's state and the pictures, with a version.
+- `setup.md`, `concept.md`, `look.md` and `engine.md` say the same for helpers, in English, and are written once their step ends.
+- `art/` holds copies of the pictures the person added.
+
+Each change reads the file again and changes for one game run one after another, so two windows never lose an answer.
+A file that cannot be read, or that a newer HeyGM wrote, is never written over, and the list says which it is.
+A page changed by hand since the app wrote it is the person's: the app leaves it alone and says so.
+The folder may not be a link.
+
+In a project the app made, the folder is committed when a step ends or the person leaves the path, on its own and with nothing else, so a crewmate's working copy has it.
+In a folder the person brought, their history is theirs: the files are written and the last page says that they are not committed.

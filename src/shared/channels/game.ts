@@ -1,0 +1,59 @@
+import { z } from "zod";
+import { engineChoiceSchema, GAME_WAYS } from "../game/answers";
+import {
+  engineHereSchema,
+  gameListingSchema,
+  gameNameSchema,
+  gameViewSchema,
+  pathChangeSchema,
+} from "../game/path";
+import type { ChannelDeclaration } from "./common";
+
+const repoId = z.string().min(1).max(64);
+
+/** The path from an idea to a finished game (docs/game-path.md). */
+export const gameChannels = {
+  "inf:game:list": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.array(gameListingSchema),
+  },
+  "inf:game:open": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([repoId]),
+    response: gameViewSchema,
+  },
+  "inf:game:start": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([repoId, z.strictObject({ name: gameNameSchema, way: z.enum(GAME_WAYS) })]),
+    response: gameViewSchema,
+  },
+  "inf:game:change": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([repoId, pathChangeSchema]),
+    response: gameViewSchema,
+  },
+  // The path is on the first mate's own computer, so only its own window asks.
+  "inf:game:add-picture": {
+    effect: "change",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([repoId, z.string().min(1).max(4096), z.boolean()]),
+    response: gameViewSchema,
+  },
+  "inf:game:engine-here": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([engineChoiceSchema]),
+    response: engineHereSchema,
+  },
+} as const satisfies Record<string, ChannelDeclaration>;

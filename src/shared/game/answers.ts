@@ -1,0 +1,177 @@
+import { z } from "zod";
+
+/** The closed answers of the path's first four steps (docs/game-path.md, "The questions"). */
+export const GAME_WAYS = ["idea", "help", "picture", "existing"] as const;
+export const SKILLS = ["design", "code", "art", "release"] as const;
+export const SKILL_LEVELS = ["never", "little", "comfortable", "professional"] as const;
+export const PURPOSES = ["fun", "learn", "show", "sell"] as const;
+export const HOURS = ["few", "some", "many"] as const;
+export const PLATFORMS = ["web", "windows", "linux", "android"] as const;
+export const GENRES = [
+  "action2d",
+  "roguelike_survival2d",
+  "puzzle_strategy2d",
+  "rpg2d",
+  "story",
+  "small3d",
+  "action3d",
+  "strategy3d",
+  "not_sure",
+] as const;
+export const FEELINGS = ["calm", "tense", "powerful", "curious", "silly", "moved"] as const;
+/** What the game needs from an engine; `level_tools` and `fast_web` are never asked. */
+export const FEATURES = [
+  "physics",
+  "big_world",
+  "multiplayer",
+  "many_units",
+  "story_choices",
+  "top_graphics",
+] as const;
+export const SIZES = ["tiny", "small", "medium", "large"] as const;
+export const LOOKS = ["2d", "3d", "realistic3d"] as const;
+export const STYLES = [
+  "pixel",
+  "drawn",
+  "shapes",
+  "paper",
+  "lowpoly",
+  "toon",
+  "clay",
+  "realistic",
+] as const;
+export const PALETTES = ["dusk", "forest", "candy", "ink"] as const;
+export const ARTISTS = ["helpers", "me", "free"] as const;
+export const WORK_WAYS = ["agent", "visual", "code"] as const;
+export const LANGUAGES_KNOWN = [
+  "none",
+  "javascript",
+  "csharp",
+  "cpp",
+  "python",
+  "lua",
+  "rust",
+  "gdscript",
+] as const;
+
+/** The languages offered first for the game's own words; the app speaks the same ones. */
+export const GAME_LANGUAGES = [
+  "en",
+  "zh-Hans",
+  "es",
+  "ja",
+  "de",
+  "fr",
+  "pt-BR",
+  "ru",
+  "ko",
+  "pl",
+  "zh-Hant",
+  "cs",
+  "vi",
+  "ar",
+] as const;
+/** More to pick from a menu. A game's file may name any language besides. */
+export const MORE_GAME_LANGUAGES = [
+  "it",
+  "tr",
+  "th",
+  "id",
+  "uk",
+  "nl",
+  "sv",
+  "da",
+  "nb",
+  "fi",
+  "el",
+  "hu",
+  "ro",
+  "bg",
+  "sk",
+  "hr",
+  "sr",
+  "lt",
+  "lv",
+  "et",
+  "he",
+  "fa",
+  "ur",
+  "hi",
+  "bn",
+  "ta",
+  "ms",
+  "fil",
+  "sw",
+  "ca",
+  "pt-PT",
+  "es-419",
+] as const;
+const GAME_LANGUAGES_MAX = 60;
+const languageTag = z
+  .string()
+  .max(35)
+  .refine((tag) => {
+    try {
+      return Intl.getCanonicalLocales(tag)[0] === tag;
+    } catch {
+      return false;
+    }
+  });
+
+export type GameWay = (typeof GAME_WAYS)[number];
+export type Skill = (typeof SKILLS)[number];
+export type SkillLevel = (typeof SKILL_LEVELS)[number];
+export type GamePlatform = (typeof PLATFORMS)[number];
+export type GameGenre = (typeof GENRES)[number];
+export type EngineFeature = (typeof FEATURES)[number];
+export type GameLook = (typeof LOOKS)[number];
+export type GameStyle = (typeof STYLES)[number];
+export type GamePalette = (typeof PALETTES)[number];
+
+const words = (max: number) => z.string().trim().min(1).max(max);
+
+/** The engine the person chose: one the app lists, one they typed, or none. */
+export const engineChoiceSchema = z.discriminatedUnion("kind", [
+  z.strictObject({ kind: z.literal("listed"), id: z.string().min(1).max(40) }),
+  z.strictObject({ kind: z.literal("other"), name: words(80) }),
+  z.strictObject({ kind: z.literal("none") }),
+]);
+export type EngineChoice = z.infer<typeof engineChoiceSchema>;
+
+export const GAME_PITCH_MAX = 400;
+
+/** Every answer is optional: a question can be skipped, and answered later. */
+export const pathAnswersSchema = z
+  .strictObject({
+    way: z.enum(GAME_WAYS),
+    levels: z.strictObject({
+      design: z.enum(SKILL_LEVELS),
+      code: z.enum(SKILL_LEVELS),
+      art: z.enum(SKILL_LEVELS),
+      release: z.enum(SKILL_LEVELS),
+    }),
+    purpose: z.enum(PURPOSES),
+    hours: z.enum(HOURS),
+    /** Empty means the person is not sure yet. */
+    platforms: z.array(z.enum(PLATFORMS)).max(PLATFORMS.length),
+    /** The languages the game's own words come in, the one it is written in first; empty means not sure yet. */
+    gameLanguages: z.array(languageTag).max(GAME_LANGUAGES_MAX),
+    pitch: words(GAME_PITCH_MAX),
+    genre: z.enum(GENRES),
+    feelings: z.array(z.enum(FEELINGS)).max(FEELINGS.length),
+    features: z.array(z.enum(FEATURES)).max(FEATURES.length),
+    retry: words(GAME_PITCH_MAX),
+    size: z.enum(SIZES),
+    look: z.enum(LOOKS),
+    style: z.enum(STYLES),
+    palette: z.enum(PALETTES),
+    artist: z.enum(ARTISTS),
+    work: z.enum(WORK_WAYS),
+    language: z.enum(LANGUAGES_KNOWN),
+    engine: engineChoiceSchema,
+    /** The person says the engine is on their computer, or the app found it there. */
+    engineReady: z.boolean(),
+  })
+  .partial();
+export type PathAnswers = z.infer<typeof pathAnswersSchema>;
+export type AnswerId = keyof PathAnswers;

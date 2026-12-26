@@ -106,6 +106,8 @@ import type {
   ForgeSignInFlow,
   ForgesView,
 } from "./forges";
+import type { EngineChoice, GameWay } from "./game/answers";
+import type { EngineHere, GameListing, GameView, PathChange } from "./game/path";
 import type { HomeAtAnswer, HomeAtOptions } from "./homeAt";
 import type { HomeMoveProgress, HomeMoveReady } from "./homeMove";
 import type { HomeUpdate } from "./homeUpdate";
@@ -503,6 +505,17 @@ export type FirstmateApi = {
     removeKept: (id: string) => Promise<KeptRemoveResult>;
     /** Takes a kept job off the list without running its remove; it may still run there. */
     forgetKept: (id: string) => Promise<{ id: string }>;
+  };
+  /** The path from an idea to a finished game (docs/game-path.md). */
+  game: {
+    list: () => Promise<GameListing[]>;
+    open: (repoId: string) => Promise<GameView>;
+    start: (repoId: string, spec: { name: string; way: GameWay }) => Promise<GameView>;
+    change: (repoId: string, change: PathChange) => Promise<GameView>;
+    /** Copies a picture on this computer into the game; `mine` when it is the person's own work. */
+    addPicture: (repoId: string, path: string, mine: boolean) => Promise<GameView>;
+    /** Whether an engine is on the first mate's computer; it starts nothing. */
+    engineHere: (choice: EngineChoice) => Promise<EngineHere>;
   };
   repos: {
     setup: (spec: RepoSetupSpec, accounts?: ProjectAccountRef[]) => Promise<RepoSetupResult>;
