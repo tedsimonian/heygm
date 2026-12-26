@@ -169,7 +169,7 @@ describe("the race for words an AI reads", () => {
 
   it("is asked for skills, guides and prompts, whatever the title says", () => {
     for (const path of [
-      skill[0].filename,
+      "resources/runbooks/game-craft/skills/game-balance/SKILL.md",
       "src/core/prompts/captainWait.ts",
       ".claude/skills/new/SKILL.md",
     ])
@@ -288,8 +288,8 @@ describe("the GitHub jobs that meet a stranger's code", () => {
   );
 
   it("the trusted job reads only main's copy, and the job that runs a change is not trusted", () => {
-    const [checkout, ...rest] = read("contribution-rules").jobs.rules.steps;
-    expect(checkout.with?.ref).toBe("${{ github.event.repository.default_branch }}");
+    const [checkout, ...rest] = read("contribution-rules").jobs.rules?.steps ?? [];
+    expect(checkout?.with?.ref).toBe("${{ github.event.repository.default_branch }}");
     expect(rest).toHaveLength(1);
     expect(Object.keys(read("checks").on)).not.toContain("pull_request_target");
   });
