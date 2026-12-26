@@ -28,7 +28,8 @@ Each package names itself in the app's resources folder, `resources/package-type
 The install folder takes the package's name rather than the app's because Chromium splits a sandbox-helper path that holds a space; people read "HeyGM" in the desktop entry.
 The desktop entry's icon, `heygm`, is one picture for each application size the hicolor icon theme's index lists, 16 to 512 pixels, from `packaging/build/linux-icons/`, which electron-builder installs as `/usr/share/icons/hicolor/<size>x<size>/apps/heygm.png`.
 A desktop looks for an icon only in the size folders that index lists, and none lists 1024x1024, so a lone 1024-pixel picture leaves the dock and search with a generic icon (issue #1169).
-`scripts/render-app-linux-icons.mjs` makes the set from `packaging/build/icon.png`, and `tests/app-icon.test.ts` holds what electron-builder resolves from `linux.icon` to those sizes and to the app's own picture.
+`scripts/render-app-icon.mjs` draws the set and `packaging/build/icon.png` from the logo,
+and `tests/app-icon.test.ts` holds what electron-builder resolves from `linux.icon` to those sizes and to the app's own picture.
 Each package carries only Linux's own speech library and koffi's Linux addon, unpacked from the archive.
 The electron fuses are the Mac's (`docs/architecture.md` section 4).
 The build rebuilds no native module for Electron (`npmRebuild: false` in `electron-builder.linux.yml`).

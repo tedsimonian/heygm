@@ -13,13 +13,14 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Contributor agreement.** Removed, because it was an agreement with Infinitary Labs.
 - **Automatic GitHub jobs.** The original jobs moved from `.github/workflows/` to `.github/upstream-workflows/`, where GitHub does not run them. They need the original project's own machines and keys. Move one back when we want it.
 - **Docs website.** `website/` is new and belongs to HeyGM. `docs-site/` is the original one and is not published.
+- **App icon and logo.** Our own: the GM's console (`scripts/render-app-icon.mjs`).
 - **Game craft.** Added a runbook with 19 game skills from gamedev-craft.
 - **Game languages.** Added our own skill, `game-languages`, with a checker for a game's translation files.
 - **Game tools.** Settings → Integrations has buttons for Unity, Unreal Engine, Godot, Blender, PixelLab, Tripo, ElevenLabs and Meshy. Actions that may cost money always ask first (`docs/integrations.md`, "Game tools" and "Paid actions").
 
 ## Not changed yet
 
-- The app icon and logo, and the pictures in `docs-site/` and `resources/readme/`, are still the original ones. They must be replaced before any public download.
+- The pictures in `docs-site/` and `resources/readme/`, the picture behind the Mac installer and the phone apps' icons are still the original ones. They must be replaced before any public download.
 - The words "first mate", "crewmate" and "captain".
 - Short code names such as `inf:` and `fm:`, and task numbers such as `INF-1` in comments.
 
