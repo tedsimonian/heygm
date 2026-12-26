@@ -57,6 +57,28 @@ describe("judging a run", () => {
     expect(result({ frames, graphicsCard: false }, "frame-rate")).toBe("could-not-tell");
   });
 
+  it("does not blame a game for what it could not do in time without a graphics card", () => {
+    const reacts = playtestPlanSchema.parse({
+      ...plan,
+      steps: [{ picture: "one", forMs: 3_000 }, { picture: "two" }],
+      checks: [{ kind: "changes", id: "reacts", before: "one", after: "two", atLeast: 0.5 }],
+    });
+    const same = [...measured().pictures.values()][0];
+    if (!same) throw new Error("The stand-in run has no picture.");
+    const pictures = new Map([
+      ["one", same],
+      ["two", same],
+    ]);
+    const frames = Array.from({ length: 35 }, (_, index) => index * 100);
+    const reactsIn = (more: Partial<Measured>) =>
+      judge(reacts, measured({ pictures, stepsDone: 2, ...more })).checks.find(
+        (check) => check.id === "reacts",
+      )?.result;
+    expect(reactsIn({ graphicsCard: false })).toBe("failed");
+    expect(reactsIn({ graphicsCard: true, frames })).toBe("failed");
+    expect(reactsIn({ graphicsCard: false, frames })).toBe("could-not-tell");
+  });
+
   it("fails on an error in the log, and not on a line that says there were none", () => {
     expect(result({ log: ["Uncaught TypeError: x is null"] }, "clean-log")).toBe("failed");
     expect(result({ log: ["Build finished: 0 errors"] }, "clean-log")).toBe("passed");

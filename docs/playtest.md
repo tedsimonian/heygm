@@ -55,6 +55,7 @@ A plan's `seed` reaches a web game as `?seed=` and a seeded `Math.random`, and a
 The first picture comes within 20 seconds, no still picture lasts 2 seconds, the game draws 30 frames a second, and it uses at most 2,000 MB and grows at most 5 MB a second.
 They are starting points and a plan may set its own.
 A slow game on a computer without a graphics card is `could-not-tell`, since the computer may be the reason.
+A plan's own check that fails in such a run is `could-not-tell` too, since a slow game gets less far in the same time.
 
 ## Web games
 

@@ -212,9 +212,10 @@ export function webGames(host: HostPlaytestPages): StartGame {
             returnByValue: true,
           })) as { result?: RemoteObject };
           const name = String(answer.result?.value ?? "");
+          // A browser that offers no 3D drawing at all has no graphics card to use.
           return name === ""
             ? // i18n-exempt: the report, served to the crew (docs/playtest.md)
-              { name: "a hidden browser page", graphicsCard: null }
+              { name: "a hidden page without 3D drawing", graphicsCard: false }
             : { name, graphicsCard: !DRAWN_BY_PROCESSOR.test(name) };
         },
         stop,

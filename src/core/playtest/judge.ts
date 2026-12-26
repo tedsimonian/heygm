@@ -195,7 +195,19 @@ export function judge(
     else add("not-blank", "passed", "Every picture shows something.");
 
     memoryChecks(run, limits, add, numbers);
-    for (const check of plan.checks) planCheck(check, run, add);
+    // A game this computer draws too slowly may not get far enough in a step, which is no proof against it.
+    const slowHere = checks.some(
+      (check) =>
+        check.id === "frame-rate" &&
+        check.result === "could-not-tell" &&
+        check.measured !== undefined,
+    );
+    for (const check of plan.checks)
+      planCheck(check, run, (id, result, detail, values) =>
+        slowHere && result === "failed"
+          ? add(id, "could-not-tell", `${detail} The game ran too slowly here to be sure.`, values)
+          : add(id, result, detail, values),
+      );
   }
 
   // An address refused by the test, and what the game printed about it, is no fault of the game's own files.
