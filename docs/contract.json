@@ -173186,18 +173186,14 @@
                 {
                   "type": "string",
                   "enum": [
-                    "start",
                     "idea",
-                    "look",
-                    "engine",
-                    "demo-plan",
-                    "first-playable",
+                    "prototype",
                     "demo",
-                    "player-test",
-                    "full-plan",
+                    "plan",
                     "build",
-                    "finish",
-                    "release"
+                    "polish",
+                    "release",
+                    "live"
                   ]
                 },
                 {
@@ -173284,18 +173280,14 @@
               "step": {
                 "type": "string",
                 "enum": [
-                  "start",
                   "idea",
-                  "look",
-                  "engine",
-                  "demo-plan",
-                  "first-playable",
+                  "prototype",
                   "demo",
-                  "player-test",
-                  "full-plan",
+                  "plan",
                   "build",
-                  "finish",
-                  "release"
+                  "polish",
+                  "release",
+                  "live"
                 ]
               },
               "steps": {
@@ -173303,18 +173295,14 @@
                 "propertyNames": {
                   "type": "string",
                   "enum": [
-                    "start",
                     "idea",
-                    "look",
-                    "engine",
-                    "demo-plan",
-                    "first-playable",
+                    "prototype",
                     "demo",
-                    "player-test",
-                    "full-plan",
+                    "plan",
                     "build",
-                    "finish",
-                    "release"
+                    "polish",
+                    "release",
+                    "live"
                   ]
                 },
                 "additionalProperties": {
@@ -173417,7 +173405,7 @@
                     ]
                   },
                   "platforms": {
-                    "maxItems": 4,
+                    "maxItems": 5,
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -173425,7 +173413,8 @@
                         "web",
                         "windows",
                         "linux",
-                        "android"
+                        "android",
+                        "console"
                       ]
                     }
                   },
@@ -173613,6 +173602,22 @@
                   },
                   "engineReady": {
                     "type": "boolean"
+                  },
+                  "roughGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "demoGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
                   }
                 }
               },
@@ -173752,18 +173757,14 @@
               "step": {
                 "type": "string",
                 "enum": [
-                  "start",
                   "idea",
-                  "look",
-                  "engine",
-                  "demo-plan",
-                  "first-playable",
+                  "prototype",
                   "demo",
-                  "player-test",
-                  "full-plan",
+                  "plan",
                   "build",
-                  "finish",
-                  "release"
+                  "polish",
+                  "release",
+                  "live"
                 ]
               },
               "steps": {
@@ -173771,18 +173772,14 @@
                 "propertyNames": {
                   "type": "string",
                   "enum": [
-                    "start",
                     "idea",
-                    "look",
-                    "engine",
-                    "demo-plan",
-                    "first-playable",
+                    "prototype",
                     "demo",
-                    "player-test",
-                    "full-plan",
+                    "plan",
                     "build",
-                    "finish",
-                    "release"
+                    "polish",
+                    "release",
+                    "live"
                   ]
                 },
                 "additionalProperties": {
@@ -173885,7 +173882,7 @@
                     ]
                   },
                   "platforms": {
-                    "maxItems": 4,
+                    "maxItems": 5,
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -173893,7 +173890,8 @@
                         "web",
                         "windows",
                         "linux",
-                        "android"
+                        "android",
+                        "console"
                       ]
                     }
                   },
@@ -174081,6 +174079,22 @@
                   },
                   "engineReady": {
                     "type": "boolean"
+                  },
+                  "roughGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "demoGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
                   }
                 }
               },
@@ -174244,7 +174258,7 @@
                     ]
                   },
                   "platforms": {
-                    "maxItems": 4,
+                    "maxItems": 5,
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -174252,7 +174266,8 @@
                         "web",
                         "windows",
                         "linux",
-                        "android"
+                        "android",
+                        "console"
                       ]
                     }
                   },
@@ -174443,6 +174458,22 @@
                   },
                   "engineReady": {
                     "type": "boolean"
+                  },
+                  "roughGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "demoGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
                   }
                 },
                 "additionalProperties": false
@@ -174471,7 +174502,9 @@
                     "work",
                     "language",
                     "engine",
-                    "engineReady"
+                    "engineReady",
+                    "roughGame",
+                    "demoGame"
                   ]
                 }
               },
@@ -174486,18 +174519,14 @@
                   "id": {
                     "type": "string",
                     "enum": [
-                      "start",
                       "idea",
-                      "look",
-                      "engine",
-                      "demo-plan",
-                      "first-playable",
+                      "prototype",
                       "demo",
-                      "player-test",
-                      "full-plan",
+                      "plan",
                       "build",
-                      "finish",
-                      "release"
+                      "polish",
+                      "release",
+                      "live"
                     ]
                   },
                   "to": {
@@ -174555,18 +174584,14 @@
               "step": {
                 "type": "string",
                 "enum": [
-                  "start",
                   "idea",
-                  "look",
-                  "engine",
-                  "demo-plan",
-                  "first-playable",
+                  "prototype",
                   "demo",
-                  "player-test",
-                  "full-plan",
+                  "plan",
                   "build",
-                  "finish",
-                  "release"
+                  "polish",
+                  "release",
+                  "live"
                 ]
               },
               "steps": {
@@ -174574,18 +174599,14 @@
                 "propertyNames": {
                   "type": "string",
                   "enum": [
-                    "start",
                     "idea",
-                    "look",
-                    "engine",
-                    "demo-plan",
-                    "first-playable",
+                    "prototype",
                     "demo",
-                    "player-test",
-                    "full-plan",
+                    "plan",
                     "build",
-                    "finish",
-                    "release"
+                    "polish",
+                    "release",
+                    "live"
                   ]
                 },
                 "additionalProperties": {
@@ -174688,7 +174709,7 @@
                     ]
                   },
                   "platforms": {
-                    "maxItems": 4,
+                    "maxItems": 5,
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -174696,7 +174717,8 @@
                         "web",
                         "windows",
                         "linux",
-                        "android"
+                        "android",
+                        "console"
                       ]
                     }
                   },
@@ -174884,6 +174906,22 @@
                   },
                   "engineReady": {
                     "type": "boolean"
+                  },
+                  "roughGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "demoGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
                   }
                 }
               },
@@ -175007,18 +175045,14 @@
               "step": {
                 "type": "string",
                 "enum": [
-                  "start",
                   "idea",
-                  "look",
-                  "engine",
-                  "demo-plan",
-                  "first-playable",
+                  "prototype",
                   "demo",
-                  "player-test",
-                  "full-plan",
+                  "plan",
                   "build",
-                  "finish",
-                  "release"
+                  "polish",
+                  "release",
+                  "live"
                 ]
               },
               "steps": {
@@ -175026,18 +175060,14 @@
                 "propertyNames": {
                   "type": "string",
                   "enum": [
-                    "start",
                     "idea",
-                    "look",
-                    "engine",
-                    "demo-plan",
-                    "first-playable",
+                    "prototype",
                     "demo",
-                    "player-test",
-                    "full-plan",
+                    "plan",
                     "build",
-                    "finish",
-                    "release"
+                    "polish",
+                    "release",
+                    "live"
                   ]
                 },
                 "additionalProperties": {
@@ -175140,7 +175170,7 @@
                     ]
                   },
                   "platforms": {
-                    "maxItems": 4,
+                    "maxItems": 5,
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -175148,7 +175178,8 @@
                         "web",
                         "windows",
                         "linux",
-                        "android"
+                        "android",
+                        "console"
                       ]
                     }
                   },
@@ -175336,6 +175367,22 @@
                   },
                   "engineReady": {
                     "type": "boolean"
+                  },
+                  "roughGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "demoGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
                   }
                 }
               },
