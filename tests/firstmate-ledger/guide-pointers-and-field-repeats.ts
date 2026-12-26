@@ -25,9 +25,9 @@ export default [
     says: "into, when the captain names a branch for one piece of work (spawn_crewmate, create_task or update_task), wins over the project's working branch",
   },
   {
-    rule: "an offer's reach is a project's id, everywhere or captain (GM only)",
+    rule: "an offer's reach is a project's id, everywhere or captain (First mate only)",
     home: { wake: "flagged correction" },
-    says: "is for that project (inspect's sourceProject); a rule about how any work is done is everywhere; a rule about how you run the work, such as routing, merges and starts, is captain (GM only).",
+    says: "is for that project (inspect's sourceProject); a rule about how any work is done is everywhere; a rule about how you run the work, such as routing, merges and starts, is captain (First mate only).",
   },
   {
     rule: "when-ready work starts once its blocks and holds clear",
