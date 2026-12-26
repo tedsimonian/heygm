@@ -88,7 +88,7 @@ export class ComputerRestarts {
       return { refused, lines: restartRefusalLines(refused, named) };
     };
     if (!deviceRunsWork(device.kind))
-      throw new Error(`${label} controls your first mate, and runs no work to restart.`);
+      throw new Error(`${label} controls your GM, and runs no work to restart.`);
     if (runsForAnotherFirstmate(view.ssh)) return refuse("other-firstmate");
     if (this.restarting.has(deviceId) || host.settling(deviceId)) return refuse("busy");
     const route = restartRoute(view);

@@ -146,7 +146,7 @@ function approve(
   });
 }
 
-/** The captain's click on the merge card of pull request `number` at `head`, which merges it at `sha`. */
+/** The user's click on the merge card of pull request `number` at `head`, which merges it at `sha`. */
 async function clickMerge(world: SettleWorld, number: number, head: string, sha: string) {
   world.live.pull = {
     number,

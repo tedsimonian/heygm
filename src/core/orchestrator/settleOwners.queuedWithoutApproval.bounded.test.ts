@@ -34,7 +34,7 @@ async function settle(times = 5): Promise<void> {
   for (let i = 0; i < times; i += 1) await tick();
 }
 
-/** The captain's click on a merge card of the first mate's, and its settle run to its end. */
+/** The user's click on a merge card of the first mate's, and its settle run to its end. */
 async function clickFirstmateMerge(h: Harness): Promise<void> {
   const before = settleLines(h.tasks, h.taskId).length;
   const card = h.supervisor.addFirstmateCard({
@@ -170,7 +170,7 @@ describe("a merge with no kept approval that the host's merge queue took (INF-15
       h.crewmate.finishPrompt();
       await tick();
       if (found.includes("kept approval")) {
-        // The captain's click on the crewmate's own card: a kept approval of
+        // The user's click on the crewmate's own card: a kept approval of
         // the same version, which the queue takes once more.
         h.supervisor.cardActions.act(h.card.id, "merge");
         await vi.waitFor(() =>

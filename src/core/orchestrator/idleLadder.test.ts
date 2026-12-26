@@ -358,10 +358,10 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         await h.at(h.base + minutes(80));
         const body = backstop(h)?.body;
         expect(body).toContain(
-          "<p>It stopped with nothing running and no question for you. It was nudged once, and your first mate was told twice, and nothing has moved since.</p>",
+          "<p>It stopped with nothing running and no question for you. It was nudged once, and your GM was told twice, and nothing has moved since.</p>",
         );
         expect(body).toContain(
-          "<p>It is still waiting: No alpha is being cut</p><p>Your first mate recorded one attempt to get around it since then; the latest: Started the takeover check; the wait did not move.</p>",
+          "<p>It is still waiting: No alpha is being cut</p><p>Your GM recorded one attempt to get around it since then; the latest: Started the takeover check; the wait did not move.</p>",
         );
         expect(body).not.toContain("Let the crewmate finish step one.");
         expect(backstop(h)?.actions.map((action) => action.label)).toEqual([
@@ -703,9 +703,9 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       "Discard",
     ]);
     expect(card?.body).toBe(
-      "<p>It stopped with nothing running and no question for you. It was nudged once, and your first mate was told twice, and nothing has moved since.</p>" +
+      "<p>It stopped with nothing running and no question for you. It was nudged once, and your GM was told twice, and nothing has moved since.</p>" +
         "<p>What it last said: Done with step one.</p>" +
-        "<p>Nudge tells it to finish or say what is in its way. Back to backlog parks it with its work kept until you start it, and your first mate hears once if news reaches it. Discard ends it and throws its work away. For anything else, reply here.</p>",
+        "<p>Nudge tells it to finish or say what is in its way. Back to backlog parks it with its work kept until you start it, and your GM hears once if news reaches it. Discard ends it and throws its work away. For anything else, reply here.</p>",
     );
     expect(sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "idle-card" });
     // The card's row records what went up, a line with no wake to type.
@@ -740,7 +740,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       ["Discard", false],
     ]);
     expect(card?.body).toContain(
-      "<p>It stopped with nothing running and no question for you. Your first mate was told twice, and nothing has moved since.</p>",
+      "<p>It stopped with nothing running and no question for you. Your GM was told twice, and nothing has moved since.</p>",
     );
     expect(card?.body).toContain("there is no Nudge");
 

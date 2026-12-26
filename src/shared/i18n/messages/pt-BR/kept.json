@@ -35,7 +35,7 @@
   "keptRepairBuilderBack": "A conversa do próprio tripulante dela recomeçou para as suas palavras.",
   "keptRepairOpenedBuilder": "Foi preciso uma correção enquanto sua alteração aprovada aguardava a mesclagem, então uma nova conversa de tripulante começou no nível em que o tripulante dela trabalhava.",
   "keptRepairOpenedNormal": "Foi preciso uma correção enquanto sua alteração aprovada aguardava a mesclagem, então uma nova conversa de tripulante começou no nível Normal.",
-  "keptRestingEnded": "Sua alteração aprovada aguarda a mesclagem, então o tripulante parou por enquanto. Ele volta quando for preciso uma correção ou quando você ou seu imediato escreverem para ele.",
+  "keptRestingEnded": "Sua alteração aprovada aguarda a mesclagem, então o tripulante parou por enquanto. Ele volta quando for preciso uma correção ou quando você ou seu GM escreverem para ele.",
   "keptRestingNewsBaseEnded": "a aprovação da alteração em que ela se baseia terminou",
   "keptRestingNewsChecks": "as verificações ainda estão em andamento",
   "keptRestingNewsDependencyClosed": "{task}, que ela aguardava, foi encerrada",

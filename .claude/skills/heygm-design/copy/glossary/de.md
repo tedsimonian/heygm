@@ -59,7 +59,6 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | call (one request an integration action sends) | Aufruf | Masculine; "{place} hat den Aufruf gestoppt". |
 | Can run your first mate, Runs your first mate (a computer's switches) | Kann deinen ersten Offizier ausführen; Führt deinen ersten Offizier aus | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Umzug abbrechen | The record's button while the move waits. |
-| captain | Kapitän | The usual word a ship's crew uses; masculine default form, see Register. |
 | card | Karte | |
 | certificate | Zertifikat | "CA-Zertifikat" for an organization certificate. |
 | Chat (card button) | Chat | The established German word (der Chat); pages name it as the button shows. |
@@ -118,8 +117,6 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | file (to the backlog) | im Backlog ablegen | "Warum sie abgelegt wurde". |
 | file picker (the computer's own) | Dateiauswahl | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | Fingerabdruck |  |
-| first mate | erster Offizier | The German merchant-navy rank for a ship's second-in-command; a common noun with a lowercase adjective mid-sentence ("dein erster Offizier"), "Erster Offizier" only at a sentence start or as a short label. |
-| first mate (thread author tag) | Offizier | The very short author label in a card's thread. |
 | first-mate guide (a runbook's guidance for the first mate) | Anleitung für den ersten Offizier | Feminine; "Anleitungen" as the card's consent rows already say. |
 | fold (where an iPhone Duo folds) | die Falz | |
 | folder picker (the computer's own) | Ordnerauswahl | What Work in a folder on my computer opens: "die Ordnerauswahl deines Computers". |
@@ -128,6 +125,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | frame (a frame inside a web page) | Frame | Masculine, plural "Frames", as German web docs say it; in the administrator guide's section on the crew's browser. |
 | Full access | Voller Zugriff | a Crew actions mode |
 | gate (what work passes before it merges) | Kontrolle | Kept apart from "Überprüfungen" and "Review". |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
 | Group Policy (Windows) | Gruppenrichtlinie | Windows' own German word. |
 | guest (an anonymous viewer of a shared card) | Gast | "Gast 3". |
 | guidance (words held for a crewmate) | Hinweise |  |

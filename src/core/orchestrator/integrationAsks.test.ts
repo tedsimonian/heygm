@@ -126,7 +126,7 @@ describe("the first mate's integration approval card (INF-1108)", () => {
     const card = supervisor.cards.snapshot().find((shown) => shown.id === cardId);
     expect(card).toMatchObject({ author: "host", title: "Allow Add a note on Notes?" });
     expect(card?.taskId).toBeUndefined();
-    expect(card?.body).toContain("Your first mate wants to use this action.");
+    expect(card?.body).toContain("Your GM wants to use this action.");
     expect(card?.body).toContain(ask.reason);
     expect(card?.actions.find((action) => action.default)?.label).toBe(
       INTEGRATION_APPROVAL_WORDS.once,

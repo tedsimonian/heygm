@@ -166,7 +166,7 @@ describe("when the destination's app stops while git copies a project", () => {
       if (takeOver) expect(await restarted.recover(arrive.move)).toBe(null);
       else
         await expect(restarted.answer("inf:home:arrive", [arrive])).rejects.toThrow(
-          "The move was cut short here and is undone. Move your first mate again.",
+          "The move was cut short here and is undone. Move your GM again.",
         );
       expect(groupOf()).toEqual([]);
       expect(existsSync(clone)).toBe(false);

@@ -203,7 +203,7 @@ function problem(world: World): string | null {
   return null;
 }
 
-describe("Runs your first mate is on for exactly one computer", () => {
+describe("Runs your GM is on for exactly one computer", () => {
   it("holds in every state three computers reach, with Can run and Can control on there", () => {
     const seen = new Map<string, string[]>();
     const queue: { world: World; path: string[] }[] = starts().map((world) => ({

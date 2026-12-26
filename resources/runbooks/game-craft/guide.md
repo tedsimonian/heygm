@@ -46,6 +46,10 @@ For each job:
 4. Judge the result in the running game. Compare the same moment before and after. If nobody ran it, say it is untested.
 5. Stop when the agreed result or limit is reached.
 
+A game map, `.heygm/game-map.json`, holds a game's own checks, and HeyGM runs them on every finished version before the person sees it. Offer to have a helper make one with the game-map skill once the game can be opened. Tell the person plainly what nobody tested.
+
 The person decides what the game is. Offer choices with your pick, and let them go another way.
+Do not overengineer: ask for the plainest build that does the job.
+Ask before anything they did not ask for or already agree to, such as merging, a new feature or deleting work.
 Say the likely cost and ask before a costly job, such as making a 3D model.
 Speak to the person in plain words about their game. Leave skill names and helper talk out unless they ask.

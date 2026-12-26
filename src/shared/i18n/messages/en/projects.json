@@ -24,8 +24,8 @@
   "projectsMoveApply": "Apply move",
   "projectsMoveAsks": {
     "plural": "count",
-    "one": "Your first mate asks to move this repository. Nothing moves until you click Apply move.",
-    "other": "Your first mate asks to move these repositories. Nothing moves until you click Apply move."
+    "one": "Your GM asks to move this repository. Nothing moves until you click Apply move.",
+    "other": "Your GM asks to move these repositories. Nothing moves until you click Apply move."
   },
   "projectsMoveAutomations": {
     "plural": "count",
@@ -94,7 +94,7 @@
   "projectsPickerSelectShown": "Select all shown",
   "projectsPickerSelected": "Selected projects",
   "projectsSetupBatchAdd": "Add projects",
-  "projectsSetupBatchLead": "Your first mate asks to add these projects. Untick any you want to skip, or open a row to change its settings. Nothing changes until you click Add projects.",
+  "projectsSetupBatchLead": "Your GM asks to add these projects. Untick any you want to skip, or open a row to change its settings. Nothing changes until you click Add projects.",
   "projectsSetupBatchListLegend": "Projects to add",
   "projectsSetupBatchSuggested": "Suggested",
   "projectsSetupBatchTitle": {
@@ -102,7 +102,7 @@
     "one": "Add {count} project?",
     "other": "Add {count} projects?"
   },
-  "projectsSetupBatchWork": "Once they are added, your first mate starts this work: {work}",
+  "projectsSetupBatchWork": "Once they are added, your GM starts this work: {work}",
   "projectsSetupDeliveryDirectPr": "Pull requests",
   "projectsSetupDeliveryLocalOnly": "Local merge",
   "projectsSetupDeliveryQueuePr": "Batched pull requests",

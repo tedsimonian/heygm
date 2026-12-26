@@ -95,7 +95,7 @@ describe("the feed and a task's record as a panel reads them", () => {
       data: { said: moved.said },
     });
     const activity = new ActivityStore(db);
-    activity.record({ kind: "info", text: `Your first mate is answering again on ${WORK}.` });
+    activity.record({ kind: "info", text: `Your GM is answering again on ${WORK}.` });
     activity.record({
       kind: "you",
       ...saidLine(said("feedCaptainSaid", { preview: "Send the summary to alex@example.net" })),
@@ -112,7 +112,7 @@ describe("the feed and a task's record as a panel reads them", () => {
     expect(addresses(panelFeed)).toEqual(["alex@example.net"]);
     expect(panelFeed.map((line) => line.text)).toEqual(
       expect.arrayContaining([
-        "Your first mate is answering again on Account 2.",
+        "Your GM is answering again on Account 2.",
         expect.stringMatching(
           /^Noted: Account 1 ran out of allowance, so this task moved by itself to the Claude account Account 2;/,
         ),

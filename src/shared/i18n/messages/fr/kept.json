@@ -35,7 +35,7 @@
   "keptRepairBuilderBack": "La conversation de son propre équipier a repris pour vos mots.",
   "keptRepairOpenedBuilder": "Une correction était nécessaire pendant que votre modification approuvée attendait sa fusion, une nouvelle conversation d’équipier a donc commencé au niveau où travaillait son équipier.",
   "keptRepairOpenedNormal": "Une correction était nécessaire pendant que votre modification approuvée attendait sa fusion, une nouvelle conversation d’équipier a donc commencé au niveau Normale.",
-  "keptRestingEnded": "Votre modification approuvée attend sa fusion, son équipier s’est donc arrêté pour l’instant. Il reprend pour une correction, ou quand vous ou votre second lui écrivez.",
+  "keptRestingEnded": "Votre modification approuvée attend sa fusion, son équipier s’est donc arrêté pour l’instant. Il reprend pour une correction, ou quand vous ou votre GM lui écrivez.",
   "keptRestingNewsBaseEnded": "l’approbation de la modification sur laquelle elle s’appuie a pris fin",
   "keptRestingNewsChecks": "ses vérifications sont toujours en cours",
   "keptRestingNewsDependencyClosed": "{task}, qu’elle attendait, est terminée",

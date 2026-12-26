@@ -9524,6 +9524,17 @@ settleDurationUnderMinute
 settleFollowupDeferred		
 settleFollowupDeferredSentence		
 settleFollowupFilingVerdict	verdict	
+settleGameCheckCouldNotTell		
+settleGameCheckEarlier		
+settleGameCheckFailed		
+settleGameCheckLabel		
+settleGameCheckNotPlayed		
+settleGameCheckPartlyTested		
+settleGameCheckPassed		
+settleGameCheckRowCouldNotTell	what	
+settleGameCheckRowFailed	what	
+settleGameCheckRowNotTested	what	
+settleGameCheckRowPassed	what	
 settleHoldAllowance		
 settleHoldAlreadyMerged		
 settleHoldAnswerTask		
@@ -10149,6 +10160,7 @@ taskHoldAsksFirst
 taskHoldChecks		
 taskHoldCostLimit		
 taskHoldDecisions		
+taskHoldGameCheck		
 taskHoldLoadLine		
 taskHoldParts		
 taskHoldProof		

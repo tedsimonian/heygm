@@ -342,7 +342,7 @@ describe("the host's own operations, as HostOps runs them", () => {
         .timeline("t1")
         .filter((event) => event.kind === "note")
         .map((event) => event.text),
-    ).toContain("started without applying your standing directions: your first mate's turn failed");
+    ).toContain("started without applying your standing directions: your GM's turn failed");
     expect(h.supervisor.hostOps.firstmateTurnEnded([row], "clean")).toEqual([]);
   });
 

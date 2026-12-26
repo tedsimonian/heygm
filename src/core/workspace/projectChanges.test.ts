@@ -199,7 +199,7 @@ describe("the card the app's own address look raises", () => {
     const body = raised[0]?.body ?? "";
     expect(body.startsWith(saidMark(said("projectsAddressDiffers"), "p"))).toBe(true);
     expect(body.endsWith(saidMark(said("projectsAddressKept"), "p"))).toBe(true);
-    expect(body).not.toContain("Your first mate asks");
+    expect(body).not.toContain("Your GM asks");
   });
 });
 

@@ -10,7 +10,7 @@ import { COMPUTER, HERE } from "@shared/deviceNames";
  */
 export const NO_SCREEN_WORDS = [
   `HeyGM's window needs a screen, and ${HERE.this} has none.`,
-  `To run your first mate's work here, use Run a command there in Devices on your other ${COMPUTER.one}, then run that command here.`,
+  `To run your GM's work here, use Run a command there in Devices on your other ${COMPUTER.one}, then run that command here.`,
 ] as const;
 
 /**

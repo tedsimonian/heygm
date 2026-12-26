@@ -8,7 +8,7 @@
   "mergedChangeSkippingRules": "已在 {place} 上跳过分支规则合并 {change}",
   "mergedChangeWhereItLives": "已在项目托管处合并 {change}",
   "mergedChangeWithFailedChecks": "已在 {place} 上合并 {change}，有检查未通过",
-  "mergedFiledNoShownStep": "你点击的合并卡片列出了合并后的步骤，但合并没有登记其中任何一项：{steps}。已告知你的大副。",
+  "mergedFiledNoShownStep": "你点击的合并卡片列出了合并后的步骤，但合并没有登记其中任何一项：{steps}。已告知你的 GM。",
   "mergedInCommit": "已通过提交 {commit} 合并",
   "mergedInPull": "已通过拉取请求 {change} 合并",
   "mergedOn": "已在 {place} 上合并",

@@ -39,7 +39,7 @@ function waitOnAnother(h: Harness): string {
   return h.tasks.get("settings-copy")?.key ?? "";
 }
 
-/** The captain's click on the merge card, once the attempt it starts has ended. */
+/** The user's click on the merge card, once the attempt it starts has ended. */
 async function click(h: Harness): Promise<void> {
   h.supervisor.cardActions.act(h.card.id, "merge");
   await vi.waitFor(() => expect(h.authorization()?.waiting).toBeDefined());

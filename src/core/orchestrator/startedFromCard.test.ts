@@ -54,7 +54,7 @@ describe("the line naming the work a reply started", () => {
     h.supervisor.cardActions.replyToCard(card.id, "start a planning crewmate for this");
     spec.onReply({
       cardId: card.id,
-      text: "That is your first mate's job; I passed your words on.",
+      text: "That is your GM's job; I passed your words on.",
     });
     await spec.onCloseCard({ cardId: card.id, reason: "Your words went to the first mate." });
 

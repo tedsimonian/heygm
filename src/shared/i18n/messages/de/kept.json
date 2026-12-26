@@ -34,7 +34,7 @@
   "keptRepairBuilderBack": "Das eigene Gespräch ihres Crewmitglieds hat für deine Worte wieder begonnen.",
   "keptRepairOpenedBuilder": "Während deine bestätigte Änderung aufs Zusammenführen wartete, war eine Korrektur nötig, darum hat ein neues Gespräch mit einem Crewmitglied auf der Stufe ihres Crewmitglieds begonnen.",
   "keptRepairOpenedNormal": "Während deine bestätigte Änderung aufs Zusammenführen wartete, war eine Korrektur nötig, darum hat ein neues Gespräch mit einem Crewmitglied auf der Stufe Normal begonnen.",
-  "keptRestingEnded": "Deine bestätigte Änderung wartet aufs Zusammenführen, darum pausiert ihr Crewmitglied vorerst. Es macht weiter, wenn eine Korrektur nötig ist oder wenn du oder dein erster Offizier ihm schreibt.",
+  "keptRestingEnded": "Deine bestätigte Änderung wartet aufs Zusammenführen, darum pausiert ihr Crewmitglied vorerst. Es macht weiter, wenn eine Korrektur nötig ist oder wenn du oder dein GM ihm schreibt.",
   "keptRestingNewsBaseEnded": "die Bestätigung der Änderung, auf der sie aufbaut, ist beendet",
   "keptRestingNewsChecks": "ihre Überprüfungen laufen noch",
   "keptRestingNewsDependencyClosed": "{task}, worauf sie gewartet hat, ist abgeschlossen",

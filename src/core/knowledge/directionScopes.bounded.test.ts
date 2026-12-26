@@ -8,7 +8,7 @@
  * The rules, from the plan and the captain's answers, never from the code:
  * 1. The first mate reads every direction. A crewmate reads an Everywhere
  *    direction whatever its project, one added after the direction was
- *    kept included, and its own project's; never a First mate only one or
+ *    kept included, and its own project's; never a GM only one or
  *    another project's. A crewmate on a task with no project reads the
  *    Everywhere directions alone.
  * 2. A direction is a yes on a task - a kept yes and a cited override alike -
@@ -20,7 +20,7 @@
  *    widening it to Everywhere needs the captain's words cited, and without
  *    them nothing is saved.
  *
- * Bound: the scopes Everywhere, First mate only and two projects; heard or
+ * Bound: the scopes Everywhere, GM only and two projects; heard or
  * not; crewmates of those two projects, of a third registered before or
  * after the directions were kept, and of a task with no project; and every
  * move between the four scopes, cited or not.

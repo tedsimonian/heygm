@@ -117,12 +117,12 @@ export async function prepareOllama(
     }
     if (!base.capabilities?.includes("tools")) {
       throw new Error(
-        "This local model cannot use the actions your first mate needs. Choose a model that supports tools.",
+        "This local model cannot use the actions your GM needs. Choose a model that supports tools.",
       );
     }
     if (trained < OLLAMA_MIN_CONTEXT) {
       throw new Error(
-        "This local model cannot hold your first mate's instructions and an answer. Choose a model with a larger context window.",
+        "This local model cannot hold your GM's instructions and an answer. Choose a model with a larger context window.",
       );
     }
     const desired = Math.min(trained, OLLAMA_TARGET_CONTEXT);
@@ -155,7 +155,7 @@ export async function prepareOllama(
         created = true;
       } else if (!existing.ok) {
         throw new Error(
-          "Your first mate could not prepare the local model. Check that Ollama allows model creation and try again.",
+          "Your GM could not prepare the local model. Check that Ollama allows model creation and try again.",
         );
       }
       const configured = await json<Show>("show", { model: alias });
@@ -164,7 +164,7 @@ export async function prepareOllama(
         sourceOf(configured) !== sourceOf(base)
       ) {
         throw new Error(
-          "The local model's saved configuration does not match. Your first mate left it unchanged; choose another model or update Ollama.",
+          "The local model's saved configuration does not match. Your GM left it unchanged; choose another model or update Ollama.",
         );
       }
       try {
@@ -210,18 +210,18 @@ export async function prepareOllama(
       }
     }
     throw new Error(
-      "The local model does not fit in the server's available graphics memory with enough room for your first mate. Close other models or choose a smaller model, then retry.",
+      "The local model does not fit in the server's available graphics memory with enough room for your GM. Close other models or choose a smaller model, then retry.",
     );
   } catch (error) {
     // Native errors can contain the private alias or filesystem paths. Those
     // are implementation details, never the user's model name or instructions.
     if (
       error instanceof Error &&
-      /^(This local model|The local model|Your first mate could not prepare)/.test(error.message)
+      /^(This local model|The local model|Your GM could not prepare)/.test(error.message)
     )
       throw error;
     throw new Error(
-      "Your first mate could not reach or prepare the local model. Check that Ollama is running and the selected model is installed, then retry.",
+      "Your GM could not reach or prepare the local model. Check that Ollama is running and the selected model is installed, then retry.",
     );
   }
 }

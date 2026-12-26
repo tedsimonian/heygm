@@ -1252,7 +1252,7 @@ describe("taking over from a copy", () => {
     expect(arrived).toEqual([]);
 
     // The home went quiet, but a first mate of its own answers here: taking
-    // over would start a second one (docs/devices.md, "Runs your first mate"
+    // over would start a second one (docs/devices.md, "Runs your GM"
     // is on for exactly one computer).
     homeAnswers = false;
     firstMateHere = true;
@@ -1265,7 +1265,7 @@ describe("taking over from a copy", () => {
       "refused for the first mate here",
     );
     expect(readTakeOverAnswer(one.workDir)?.text).toBe(
-      "A first mate of its own already runs on this computer, so nothing is taken over. Quit HeyGM here first, then take over again.",
+      "A GM of its own already runs on this computer, so nothing is taken over. Quit HeyGM here first, then take over again.",
     );
     expect(arrived).toEqual([]);
 
@@ -1617,7 +1617,7 @@ describe("taking over from a copy", () => {
 });
 
 /**
- * #1970: turning Can run your first mate off while a full copy crossed went
+ * #1970: turning Can run your GM off while a full copy crossed went
  * on sending the record for minutes. The drop crossed at once, ahead of the
  * orders still on their way, so what landed after it filled the emptied
  * folder again, and with another computer named the whole copy was put back

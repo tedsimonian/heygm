@@ -33,7 +33,7 @@ import { UNHEARD_FILE } from "./handOver";
  *    service, its grant and background start go aside and it ends.
  *
  * Bounded check: every order of up to `LONGEST` events - the old home
- * sleeping, waking, giving up (Start my first mate here again), asking the
+ * sleeping, waking, giving up (Start my GM here again), asking the
  * arrive and losing the answer, hearing it, or hearing it while its
  * `inf:home:moved` is lost, and this computer shutting down and starting
  * again - from an arrival
@@ -48,7 +48,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 const LONGEST = 6;
 /** The move's number, which its `inf:home:moved` tells; the old home's own is one less. */
 const MOVED_NUMBER = 2;
-/** The old home's number after Start my first mate here again. */
+/** The old home's number after Start my GM here again. */
 const STARTED_AGAIN_NUMBER = 3;
 /** No ten-minute linger of `HandOverEnd` ends a run inside one check. */
 const NO_LINGER = 2 ** 31 - 1;

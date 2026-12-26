@@ -262,7 +262,7 @@
   "batchesPanelWhoFixRunningFailed": "Les vérifications tournent à nouveau avec le correctif de {key}, et certaines ont déjà échoué.",
   "batchesPanelWhoFixing": "{key} a préparé un correctif. Il rejoint ce lot et les vérifications repartent.",
   "batchesPanelWhoNoWay": "Les réglages de fusion de votre projet refusent ce mode de fusion.",
-  "batchesPanelWhoNone": "Personne ne corrige ce lot. Votre second a été prévenu lors de la mise en attente.",
+  "batchesPanelWhoNone": "Personne ne corrige ce lot. Votre GM a été prévenu lors de la mise en attente.",
   "batchesPanelWhoOwn": "{key} corrige son propre changement. Rien n’est attendu de vous.",
   "batchesPanelWhoPassed": "La vérification en échec a réussi en étant relancée. Le lot fusionne au prochain passage de l’app. Rien n’est attendu de vous.",
   "batchesPanelWhoPassedRunning": {

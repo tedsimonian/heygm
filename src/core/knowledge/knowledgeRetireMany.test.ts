@@ -113,9 +113,7 @@ describe("retiring an approved list", () => {
       committed: true,
       ids: [article, claim, servers],
     });
-    expect(f.announced).toEqual([
-      "First mate · retired 3 knowledge entries the captain approved (INF-9)",
-    ]);
+    expect(f.announced).toEqual(["GM · retired 3 knowledge entries you approved (INF-9)"]);
     expect(f.changes()).toBe(before + 1);
     for (const id of [article, claim, servers]) {
       const history = f.service.history({ id });
@@ -164,9 +162,7 @@ describe("retiring an approved list", () => {
       committed: true,
       ids: [article],
     });
-    expect(f.announced).toEqual([
-      "First mate · retired 1 knowledge entry the captain approved (INF-9)",
-    ]);
+    expect(f.announced).toEqual(["GM · retired 1 knowledge entry you approved (INF-9)"]);
     expect(f.service.get(CAPTAIN, servers).summary.retired).toBe(false);
     expect(f.service.get(CAPTAIN, review).summary.retired).toBe(false);
   });

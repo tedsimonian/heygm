@@ -46,6 +46,9 @@ export const LEDGER: Ledger = {
     "src/core/dispatcher/projectFolder.ts": [
       stands("owns", "a project's folder moves on the home, so a copy on another computer, which has its own link to that computer's clone, has nothing to follow", 1),
     ],
+    "src/core/factory/gameChecks.ts": [
+      stands("owns", "a game's checks run on the computer that holds its files, and HeyGM runs them only on this one so far", 1),
+    ],
     "src/core/files/fileRouter.ts": [stands("owns", FILES_THERE, 4)],
     "src/core/homeMove/arriving.ts": [stands("link", HAND_OVER, 1)],
     "src/core/homeMove/wiring.ts": [stands("link", "moving the home finds the tasks that run on the home itself", 1)],
@@ -528,6 +531,7 @@ export const LEDGER: Ledger = {
       },
       reads: {
         "src/core/browser/homeTaskBrowsers.ts": [stands("one record", FOLDER_RECORD, 1)],
+        "src/core/factory/gameChecks.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/homeProjects.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/integrations/savedOutsideData.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/observe/transcriptSource.ts": [stands("one record", FOLDER_RECORD, 1)],

@@ -5,7 +5,7 @@
   "pastEndingCrewmateChose": "担当の乗組員が「{label}」を選びました",
   "pastEndingDismissed": "選ばずに閉じました",
   "pastEndingDuplicate": "重複として閉じました",
-  "pastEndingFirstmateChose": "一等航海士が「{label}」を選びました",
+  "pastEndingFirstmateChose": "GMが「{label}」を選びました",
   "pastEndingHostWithdrawal": "アプリが取り下げました",
   "pastEndingPutOffByReply": "あなたの返信で後回し",
   "pastEndingSettledByReply": "あなたの返信で決まりました",

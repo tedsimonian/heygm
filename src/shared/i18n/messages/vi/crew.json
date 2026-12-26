@@ -1,6 +1,6 @@
 {
   "crewAPart": "Một phần",
-  "crewFirstmateLabel": "Thuyền phó - {state}",
+  "crewFirstmateLabel": "GM - {state}",
   "crewLabelReview": "Rà soát: {name}",
   "crewLabels": "Nhãn thủy thủ đoàn",
   "crewNextComputers": "Các máy tính tiếp theo",
@@ -16,7 +16,7 @@
   "crewStateWorking": "Đang làm",
   "crewSummaryAnotherTask": "một tác vụ khác",
   "crewSummaryBlockedBy": "Bị chặn bởi",
-  "crewSummaryFirstmate": "Thuyền phó",
+  "crewSummaryFirstmate": "GM",
   "crewSummaryPartOf": "Một phần của",
   "crewSummaryParts": "Các phần",
   "crewSummaryReviewing": "Đang rà soát",

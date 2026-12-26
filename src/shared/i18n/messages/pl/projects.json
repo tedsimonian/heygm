@@ -28,10 +28,10 @@
   "projectsMoveApply": "Zastosuj przeniesienie",
   "projectsMoveAsks": {
     "plural": "count",
-    "one": "Twój pierwszy oficer prosi o przeniesienie tego repozytorium. Nic nie zostanie przeniesione, dopóki nie klikniesz „Zastosuj przeniesienie”.",
-    "few": "Twój pierwszy oficer prosi o przeniesienie tych repozytoriów. Nic nie zostanie przeniesione, dopóki nie klikniesz „Zastosuj przeniesienie”.",
-    "many": "Twój pierwszy oficer prosi o przeniesienie tych repozytoriów. Nic nie zostanie przeniesione, dopóki nie klikniesz „Zastosuj przeniesienie”.",
-    "other": "Twój pierwszy oficer prosi o przeniesienie tych repozytoriów. Nic nie zostanie przeniesione, dopóki nie klikniesz „Zastosuj przeniesienie”."
+    "one": "Twój GM prosi o przeniesienie tego repozytorium. Nic nie zostanie przeniesione, dopóki nie klikniesz „Zastosuj przeniesienie”.",
+    "few": "Twój GM prosi o przeniesienie tych repozytoriów. Nic nie zostanie przeniesione, dopóki nie klikniesz „Zastosuj przeniesienie”.",
+    "many": "Twój GM prosi o przeniesienie tych repozytoriów. Nic nie zostanie przeniesione, dopóki nie klikniesz „Zastosuj przeniesienie”.",
+    "other": "Twój GM prosi o przeniesienie tych repozytoriów. Nic nie zostanie przeniesione, dopóki nie klikniesz „Zastosuj przeniesienie”."
   },
   "projectsMoveAutomations": {
     "plural": "count",
@@ -118,7 +118,7 @@
   "projectsPickerSelectShown": "Zaznacz wszystkie pokazane",
   "projectsPickerSelected": "Wybrane projekty",
   "projectsSetupBatchAdd": "Dodaj projekty",
-  "projectsSetupBatchLead": "Twój pierwszy oficer prosi o dodanie tych projektów. Odznacz te, które chcesz pominąć, albo otwórz wiersz, aby zmienić jego ustawienia. Nic się nie zmieni, dopóki nie klikniesz „Dodaj projekty”.",
+  "projectsSetupBatchLead": "Twój GM prosi o dodanie tych projektów. Odznacz te, które chcesz pominąć, albo otwórz wiersz, aby zmienić jego ustawienia. Nic się nie zmieni, dopóki nie klikniesz „Dodaj projekty”.",
   "projectsSetupBatchListLegend": "Projekty do dodania",
   "projectsSetupBatchSuggested": "Sugerowane",
   "projectsSetupBatchTitle": {
@@ -128,7 +128,7 @@
     "many": "Dodać {count} projektów?",
     "other": "Dodać {count} projektu?"
   },
-  "projectsSetupBatchWork": "Po ich dodaniu twój pierwszy oficer uruchomi tę pracę: {work}",
+  "projectsSetupBatchWork": "Po ich dodaniu twój GM uruchomi tę pracę: {work}",
   "projectsSetupDeliveryDirectPr": "Pull requesty",
   "projectsSetupDeliveryLocalOnly": "Scalenie lokalne",
   "projectsSetupDeliveryQueuePr": "Zbiorcze pull requesty",

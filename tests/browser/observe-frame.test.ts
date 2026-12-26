@@ -35,7 +35,7 @@ const tokens = [colors, typography, spacing, effects].join("\n");
 const main: ObserveSessionSummary = {
   id: FIRSTMATE_SESSION_ID,
   kind: "orchestrator",
-  title: "First mate",
+  title: "GM",
   taskId: "firstmate",
   repo: null,
   model: null,

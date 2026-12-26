@@ -79,7 +79,7 @@ function whereTyped(at: FeedbackTypedAt): string {
 const STUCK_WORDS: Record<FirstmateStuck, string> = {
   "turn-failed": "the first mate's latest turn had failed",
   "answer-missing":
-    "the first mate's answer to the captain's newest message had gone missing after its one retry, and the app showed the notice 'Your first mate may have missed your message'",
+    "the first mate's answer to the captain's newest message had gone missing after its one retry, and the app showed the notice 'Your GM may have missed your message'",
 };
 
 /** The goal of the feedback task the app starts, served to its crewmate. */
