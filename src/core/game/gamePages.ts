@@ -138,7 +138,7 @@ export function gamePages(journey: Journey): Record<string, string> {
       ["Also comes in", list(a.gameLanguages?.slice(1), "no other language yet")],
       [
         "Words players see",
-        "keep them all in one language file from the first day, never in the code; the game-languages skill says how",
+        "keep them all in one language file from the first day, never mixed into the code",
       ],
     ]);
     // i18n-exempt: a page the crew reads, written in English
