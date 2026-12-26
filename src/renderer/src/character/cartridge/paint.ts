@@ -143,7 +143,7 @@ function drawCartridge(
     for (let i = 0; i < 4; i++) {
       const lampX = cart.x + (i - 1.5) * 9.5;
       const on = i < cart.lamps;
-      const fresh = i === cart.lamps - 1 ? 1 - clamp01(cart.lampFor / 0.5) : 0;
+      const fresh = !still && i === cart.lamps - 1 ? 1 - clamp01(cart.lampFor / 0.5) : 0;
       if (on) glow(ctx, lampX, row, 11 + 16 * fresh, LAMP, 0.8 * cart.alpha);
       ctx.fillStyle = on ? LAMP : "#1d1820";
       ctx.globalAlpha = cart.alpha;
