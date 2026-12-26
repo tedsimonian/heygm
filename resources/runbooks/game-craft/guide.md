@@ -24,12 +24,15 @@ Work out where the game is, then name the skill to open in the helper's brief. N
   - Stutter, frame rate: gamedev-craft-frame-pacing.
   - Choosing languages, translating, text shown as boxes or cut off: game-languages.
   - Test tools, tester reports, where players quit: gamedev-craft-playtesting.
+  - Xbox, PlayStation, Nintendo Switch, Steam Deck, dev kits, a console maker's check: game-consoles.
   - Milestones, asset records, release checks, patch notes: gamedev-craft-shipping.
 
 A skill suits any engine. Tell the helper which engine the project uses, or that it uses none. Skip browser advice unless the game runs in a browser. Skip a skill the game does not need: a puzzle game may have no use for loot or encounters.
 The numbers in a skill are starting points. Tune them to this game, and never call one a target.
 
 Ask once which languages the game should speak, before the look and the engine are settled, unless `answers.gameLanguages` in `game/journey.json` says. "Not sure yet" is a fine answer. Either way, the first helper that puts words on screen opens game-languages and keeps every word in language files, because adding that late is slow.
+
+A game is planned the same way for the web, a computer, a phone or a console. Only building, testing and launching differ. If a console is wanted, even later, open game-consoles before the engine is settled. Never ask for a console maker's secret papers, and never call a game tested on a console that it did not run on.
 
 For each job:
 1. Brief the helper with what the player should notice, what must not change, the files it may touch and how you will know it worked.
