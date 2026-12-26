@@ -67,6 +67,7 @@ export async function engineHere(
   for (const program of places.programs ?? []) {
     if (await onSearchPathLater(program, env, platform)) return { state: "found" };
   }
+  // i18n-exempt: folder names, the same in every language
   const roots: Record<string, string | undefined> = {
     home,
     programs: env.ProgramFiles ?? "C:\\Program Files",

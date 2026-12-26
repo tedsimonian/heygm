@@ -106378,6 +106378,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Make a game`;
   }
+  function gameOpenPathWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبة, معالج, فكرة, محرك`;
+      case "cs":
+        return `hra, průvodce, nápad, engine`;
+      case "de":
+        return `spiel, assistent, idee, engine`;
+      case "es":
+        return `juego, asistente, idea, motor`;
+      case "fr":
+        return `jeu, assistant, idée, moteur`;
+      case "ja":
+        return `ゲーム, ウィザード, アイデア, エンジン`;
+      case "ko":
+        return `게임, 마법사, 아이디어, 엔진`;
+      case "pl":
+        return `gra, kreator, pomysł, silnik`;
+      case "pt-BR":
+        return `jogo, assistente, ideia, motor`;
+      case "ru":
+        return `игра, мастер, идея, движок`;
+      case "vi":
+        return `trò chơi, hướng dẫn, ý tưởng, engine`;
+      case "zh-Hans":
+        return `游戏, 向导, 想法, 引擎`;
+      case "zh-Hant":
+        return `遊戲, 精靈, 點子, 引擎`;
+      case "en-XA":
+        return `[ĝáɱé, ŵîžáŕð, îðéá, éñĝîñé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮game, wizard, idea, engine‬`;
+    }
+    return `game, wizard, idea, engine`;
+  }
   function gameOwnPages(input2) {
     const pages = input2.pages;
     switch (currentLanguage()) {
@@ -357998,6 +358033,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameNoteUsed,
     gameNoteWrapper,
     gameOpenPath,
+    gameOpenPathWords,
     gameOwnPages,
     gamePaletteCandy,
     gamePaletteDusk,
@@ -367066,6 +367102,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameNoteUsed": [],
     "gameNoteWrapper": ["place"],
     "gameOpenPath": [],
+    "gameOpenPathWords": [],
     "gameOwnPages": ["pages"],
     "gamePaletteCandy": [],
     "gamePaletteDusk": [],
@@ -374704,7 +374741,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       runs: "shell",
       repeat: false,
       risk: "navigate",
-      keys: []
+      keys: [],
+      get searchWords() {
+        return searchWords(gameOpenPathWords());
+      }
     },
     // Chosen by name, and from the app menu's Keyboard Settings…, which no
     // change of keys can take away.
