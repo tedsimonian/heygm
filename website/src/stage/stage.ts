@@ -93,6 +93,7 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 	const talk = find('.talk');
 	const map = find('.map');
 	const list = find('.map nav');
+	const tell = [...find('.map .tell').children]; // the opening words, then the words of each step
 	const pay = find('.pay');
 	const end = find('.end');
 	const stops = [...home.querySelectorAll<HTMLElement>('[data-console]')].map((el) => ({
@@ -273,6 +274,7 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 			});
 			layTrack(track, places);
 			const steps = done * places.length;
+			let told = clamp(Math.floor(steps + 0.75), 0, places.length); // the step that the words are about
 			places.forEach((p, i) => {
 				sockets[i].position.set(p.x, p.y, -0.42);
 				sockets[i].scale.setScalar(p.s);
@@ -283,15 +285,17 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 				o.userData.up = mix(o.userData.up ?? 0, over, Math.min(1, dt * 12));
 				const up = o.userData.up as number;
 				travel(o, { x: p.x, y: p.y + up * 0.16, z: -0.2 + up * 0.5, s: p.s * (1 + up * 0.1), rx: -0.16 + up * 0.1, ry: up * Math.sin(t * 5) * 0.16, rz: 0 }, pose, k * 0.72);
-				cells[i].parentElement!.classList.toggle('on', k < 0.12);
+				if (over) told = i + 1;
 			});
+			tell.forEach((el, i) => el.classList.toggle('on', i === told));
+			cells.forEach((c, i) => c.parentElement!.classList.toggle('now', i === told - 1));
 			// A light runs along the steps that are done.
 			const reach = clamp(steps, 0, places.length - 1);
 			const s = (t * 2.2) % Math.max(1, reach + 1);
 			const a = places[Math.min(Math.floor(s), places.length - 2)];
 			const b = places[Math.min(Math.floor(s), places.length - 2) + 1];
 			const along = ease(s % 1);
-			spark.visible = reach > 0.9 && s < reach && Math.abs(a.y - b.y) < 0.2;
+			spark.visible = reach > 0.9 && s < reach && (Math.abs(a.y - b.y) < 0.2 || Math.abs(a.x - b.x) < 0.2);
 			spark.position.set(mix(a.x, b.x, along), mix(a.y, b.y, along), -0.36);
 		}
 
@@ -430,6 +434,7 @@ function layTrack(track: THREE.Mesh, places: { x: number; y: number; s: number }
 		const b = places[i + 1];
 		for (const o of [-0.09, 0, 0.09]) {
 			if (Math.abs(a.y - b.y) < 0.2) bar(a.x, a.y + o, b.x, b.y + o);
+			else if (Math.abs(a.x - b.x) < 0.2) bar(a.x + o, a.y, b.x + o, b.y);
 			else {
 				const right = a.x + a.s * 1.15 + o;
 				const left = b.x - b.s * 1.15 + o;
