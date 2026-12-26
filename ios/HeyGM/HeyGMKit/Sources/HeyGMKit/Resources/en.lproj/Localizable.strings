@@ -2564,9 +2564,9 @@
 "integrationsAskAddOrChange" = "Add or change %1$@";
 "integrationsAskAlways" = "Always allow";
 "integrationsAskAlwaysHere" = "Always allow here";
-"integrationsAskAlwaysHereLine" = "The same, from any task, until removed in Settings";
-"integrationsAskAlwaysLine" = "Every use of this action, from any task, until removed in Settings";
-"integrationsAskAlwaysPlaceLine" = "%1$@, from any task, until removed in Settings";
+"integrationsAskAlwaysHereLine" = "The same, from any task, until removed in Settings. A task that only answers still asks before a change";
+"integrationsAskAlwaysLine" = "Every use of this action, from any task, until removed in Settings. A task that only answers still asks before a change";
+"integrationsAskAlwaysPlaceLine" = "%1$@, from any task, until removed in Settings. A task that only answers still asks before a change";
 "integrationsAskChangeProject" = "Change the project’s own settings";
 "integrationsAskChangeTitle" = "Allow a change on %1$@?";
 "integrationsAskDeny" = "Not now";
@@ -2591,7 +2591,7 @@
 "integrationsAskTaskRemovals" = "Any removal in this project";
 "integrationsAskTaskWhole" = "Every use of this action";
 "integrationsAskWhole" = "The whole request";
-"integrationsAsksAlwaysHereLine" = "The same, and later calls in these same places run from any task without asking until you remove them in Settings.";
+"integrationsAsksAlwaysHereLine" = "The same, and later calls in these same places run from any task without asking until you remove them in Settings. A task that only answers still asks before a change.";
 "integrationsClientFileNotTaken" = "%1$@ takes no client file in this version of HeyGM.";
 "integrationsConfirmKeeps" = "An Always choice is kept by %1$@, not by HeyGM.";
 "integrationsConfirmNotNow" = "Not now";

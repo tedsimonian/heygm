@@ -2879,9 +2879,9 @@
     <string name="integrationsAskAddOrChange">%1$s 추가 또는 변경</string>
     <string name="integrationsAskAlways">항상 허용</string>
     <string name="integrationsAskAlwaysHere">여기서 항상 허용</string>
-    <string name="integrationsAskAlwaysHereLine">같은 범위를, 어느 작업에서든, 설정에서 제거할 때까지</string>
-    <string name="integrationsAskAlwaysLine">이 작업의 모든 사용. 어느 작업에서든, 설정에서 제거할 때까지</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s. 어느 작업에서든, 설정에서 제거할 때까지</string>
+    <string name="integrationsAskAlwaysHereLine">같은 범위를, 어느 작업에서든, 설정에서 제거할 때까지. 답변만 하는 작업은 변경하기 전에 계속 묻습니다</string>
+    <string name="integrationsAskAlwaysLine">이 작업의 모든 사용. 어느 작업에서든, 설정에서 제거할 때까지. 답변만 하는 작업은 변경하기 전에 계속 묻습니다</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s. 어느 작업에서든, 설정에서 제거할 때까지. 답변만 하는 작업은 변경하기 전에 계속 묻습니다</string>
     <string name="integrationsAskChangeProject">프로젝트 자체의 설정 변경</string>
     <string name="integrationsAskChangeTitle">%1$s에서 변경을 허용할까요?</string>
     <string name="integrationsAskDeny">나중에</string>
@@ -2906,7 +2906,7 @@
     <string name="integrationsAskTaskRemovals">이 프로젝트의 모든 삭제</string>
     <string name="integrationsAskTaskWhole">이 작업의 모든 사용</string>
     <string name="integrationsAskWhole">요청 전체</string>
-    <string name="integrationsAsksAlwaysHereLine">같은 내용에 더해, 이 같은 위치에 대한 이후 호출은 설정에서 제거할 때까지 어느 작업에서든 묻지 않고 실행됩니다.</string>
+    <string name="integrationsAsksAlwaysHereLine">같은 내용에 더해, 이 같은 위치에 대한 이후 호출은 설정에서 제거할 때까지 어느 작업에서든 묻지 않고 실행됩니다. 답변만 하는 작업은 변경하기 전에 계속 묻습니다.</string>
     <string name="integrationsClientFileNotTaken">이 버전의 HeyGM에서는 %1$s이(가) 클라이언트 파일을 받지 않습니다.</string>
     <string name="integrationsConfirmKeeps">‘항상’ 선택은 HeyGM가 아니라 %1$s에서 보관해요.</string>
     <string name="integrationsConfirmNotNow">나중에</string>

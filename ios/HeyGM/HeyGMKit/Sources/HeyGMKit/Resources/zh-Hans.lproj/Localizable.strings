@@ -2564,9 +2564,9 @@
 "integrationsAskAddOrChange" = "添加或更改 %1$@";
 "integrationsAskAlways" = "始终允许";
 "integrationsAskAlwaysHere" = "在这里始终允许";
-"integrationsAskAlwaysHereLine" = "同样的范围，来自任何任务，直到在设置中移除";
-"integrationsAskAlwaysLine" = "此操作的每次使用，来自任何任务，直到在设置中移除";
-"integrationsAskAlwaysPlaceLine" = "%1$@，来自任何任务，直到在设置中移除";
+"integrationsAskAlwaysHereLine" = "同样的范围，来自任何任务，直到在设置中移除。只负责回答的任务在更改前仍会询问";
+"integrationsAskAlwaysLine" = "此操作的每次使用，来自任何任务，直到在设置中移除。只负责回答的任务在更改前仍会询问";
+"integrationsAskAlwaysPlaceLine" = "%1$@，来自任何任务，直到在设置中移除。只负责回答的任务在更改前仍会询问";
 "integrationsAskChangeProject" = "更改项目本身的设置";
 "integrationsAskChangeTitle" = "允许在 %1$@ 上进行更改吗？";
 "integrationsAskDeny" = "暂不";
@@ -2591,7 +2591,7 @@
 "integrationsAskTaskRemovals" = "此项目中的任何删除";
 "integrationsAskTaskWhole" = "此操作的每次使用";
 "integrationsAskWhole" = "完整请求";
-"integrationsAsksAlwaysHereLine" = "同样如此，之后在这些相同位置的调用会在任何任务中直接运行，不再询问，直到你在设置中移除它们。";
+"integrationsAsksAlwaysHereLine" = "同样如此，之后在这些相同位置的调用会在任何任务中直接运行，不再询问，直到你在设置中移除它们。只负责回答的任务在更改前仍会询问。";
 "integrationsClientFileNotTaken" = "此版本的 HeyGM 中，%1$@ 不接受客户端文件。";
 "integrationsConfirmKeeps" = "“始终”类选择由 %1$@ 保存，而不是 HeyGM。";
 "integrationsConfirmNotNow" = "暂不";

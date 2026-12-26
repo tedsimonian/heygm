@@ -2564,9 +2564,9 @@
 "integrationsAskAddOrChange" = "Přidat nebo změnit %1$@";
 "integrationsAskAlways" = "Vždy povolit";
 "integrationsAskAlwaysHere" = "Vždy povolit tady";
-"integrationsAskAlwaysHereLine" = "Totéž, z jakéhokoli úkolu, dokud to neodeberete v Nastavení";
-"integrationsAskAlwaysLine" = "Každé použití této akce, z jakéhokoli úkolu, dokud to neodeberete v Nastavení";
-"integrationsAskAlwaysPlaceLine" = "%1$@, z jakéhokoli úkolu, dokud to neodeberete v Nastavení";
+"integrationsAskAlwaysHereLine" = "Totéž, z jakéhokoli úkolu, dokud to neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá";
+"integrationsAskAlwaysLine" = "Každé použití této akce, z jakéhokoli úkolu, dokud to neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá";
+"integrationsAskAlwaysPlaceLine" = "%1$@, z jakéhokoli úkolu, dokud to neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá";
 "integrationsAskChangeProject" = "Změnit vlastní nastavení projektu";
 "integrationsAskChangeTitle" = "Povolit změnu ve službě %1$@?";
 "integrationsAskDeny" = "Teď ne";
@@ -2591,7 +2591,7 @@
 "integrationsAskTaskRemovals" = "Jakékoli odebrání v tomto projektu";
 "integrationsAskTaskWhole" = "Každé použití této akce";
 "integrationsAskWhole" = "Celý požadavek";
-"integrationsAsksAlwaysHereLine" = "Totéž a pozdější volání na stejných místech poběží z jakéhokoli úkolu bez ptaní, dokud je neodeberete v Nastavení.";
+"integrationsAsksAlwaysHereLine" = "Totéž a pozdější volání na stejných místech poběží z jakéhokoli úkolu bez ptaní, dokud je neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá.";
 "integrationsClientFileNotTaken" = "%1$@ v této verzi aplikace HeyGM nepřijímá soubor klienta.";
 "integrationsConfirmKeeps" = "Volbu „Vždy“ si pamatuje %1$@, ne aplikace HeyGM.";
 "integrationsConfirmNotNow" = "Teď ne";

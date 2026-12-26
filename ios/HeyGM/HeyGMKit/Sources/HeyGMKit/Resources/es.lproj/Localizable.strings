@@ -2564,9 +2564,9 @@
 "integrationsAskAddOrChange" = "Añadir o cambiar %1$@";
 "integrationsAskAlways" = "Permitir siempre";
 "integrationsAskAlwaysHere" = "Permitir siempre aquí";
-"integrationsAskAlwaysHereLine" = "Lo mismo, desde cualquier tarea, hasta que lo quites en Ajustes";
-"integrationsAskAlwaysLine" = "Cada uso de esta acción, desde cualquier tarea, hasta que lo quites en Ajustes";
-"integrationsAskAlwaysPlaceLine" = "%1$@, desde cualquier tarea, hasta que lo quites en Ajustes";
+"integrationsAskAlwaysHereLine" = "Lo mismo, desde cualquier tarea, hasta que lo quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio";
+"integrationsAskAlwaysLine" = "Cada uso de esta acción, desde cualquier tarea, hasta que lo quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio";
+"integrationsAskAlwaysPlaceLine" = "%1$@, desde cualquier tarea, hasta que lo quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio";
 "integrationsAskChangeProject" = "Cambiar la configuración del propio proyecto";
 "integrationsAskChangeTitle" = "¿Permitir un cambio en %1$@?";
 "integrationsAskDeny" = "Ahora no";
@@ -2591,7 +2591,7 @@
 "integrationsAskTaskRemovals" = "Cualquier eliminación en este proyecto";
 "integrationsAskTaskWhole" = "Cada uso de esta acción";
 "integrationsAskWhole" = "La solicitud completa";
-"integrationsAsksAlwaysHereLine" = "Lo mismo, y las llamadas posteriores en estos mismos lugares se ejecutan desde cualquier tarea sin preguntar hasta que las quites en Ajustes.";
+"integrationsAsksAlwaysHereLine" = "Lo mismo, y las llamadas posteriores en estos mismos lugares se ejecutan desde cualquier tarea sin preguntar hasta que las quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio.";
 "integrationsClientFileNotTaken" = "%1$@ no acepta archivos de cliente en esta versión de HeyGM.";
 "integrationsConfirmKeeps" = "Una opción de «siempre» la guarda %1$@, no HeyGM.";
 "integrationsConfirmNotNow" = "Ahora no";

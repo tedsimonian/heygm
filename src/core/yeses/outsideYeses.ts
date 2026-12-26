@@ -28,7 +28,9 @@ import type { TaskService } from "../tasks/taskService";
  * 4. a paid action asks, for each call, whatever yes is kept;
  * 5. a typed yes goes: the action's Settings rule, its group's standing
  *    rule for a tool added since the group press, a place that asks the
- *    captain itself, Always allow here, then Allow for this task;
+ *    captain itself, Always allow here, then Allow for this task. A change
+ *    or send from a task that only answers goes on two of them alone: a
+ *    place that asks the captain itself, and Allow for this task;
  * 6. a yes of the captain's in words, which the crewmate names, goes where
  *    the write would be kept softly: on the task's own project or through
  *    the github.com sign-in; a yes from the action gate passes none;
@@ -334,7 +336,9 @@ function modeKeeps(
  * itself starts its reads at allow with no choice of the captain's, and
  * that start never runs a reader's read. Every other caller goes on its
  * first typed yes, and a task's Allow for this task covers only its own
- * crewmate.
+ * crewmate. A change or send from a task that only answers skips the yeses
+ * kept for any task (the Settings rule, the group rule, Always allow here)
+ * and the model screen.
  */
 function coverAction(
   request: ActionWrite,
@@ -353,12 +357,16 @@ function coverAction(
   if (mode) return { asks: true, screen: false, ...mode };
   // Nor does any yes or model screen pass a call that may cost money.
   if (request.paid) return { asks: true, screen: false };
-  if (request.yeses.rule()) return { goes: "always" };
-  if (request.yeses.group()) return { goes: "group" };
+  // A task that only answers was asked to change nothing, so a yes given for
+  // other work passes none of its changes, and no model places one in a job.
+  const onlyAnswers =
+    caller.kind === "task" && caller.answers === true && request.effect !== "reads";
+  if (!onlyAnswers && request.yeses.rule()) return { goes: "always" };
+  if (!onlyAnswers && request.yeses.group()) return { goes: "group" };
   if (request.yeses.placeAsks()) return { goes: "place-asks" };
-  if (request.yeses.place()) return { goes: "place" };
+  if (!onlyAnswers && request.yeses.place()) return { goes: "place" };
   if (caller.kind === "task" && request.yeses.task(caller.taskId)) return { goes: "task" };
-  return { asks: true, screen: caller.kind === "task" };
+  return { asks: true, screen: caller.kind === "task" && !onlyAnswers };
 }
 
 /**

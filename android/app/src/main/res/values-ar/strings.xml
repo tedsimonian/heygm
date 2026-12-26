@@ -3399,9 +3399,9 @@
     <string name="integrationsAskAddOrChange">إضافة %1$s أو تغييره</string>
     <string name="integrationsAskAlways">السماح دائمًا</string>
     <string name="integrationsAskAlwaysHere">السماح دائمًا هنا</string>
-    <string name="integrationsAskAlwaysHereLine">الشيء نفسه، من أي مهمة، حتى تزيله من الإعدادات</string>
-    <string name="integrationsAskAlwaysLine">كل استخدام لهذا الإجراء، من أي مهمة، حتى تزيله من الإعدادات</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s، من أي مهمة، حتى تزيله من الإعدادات</string>
+    <string name="integrationsAskAlwaysHereLine">الشيء نفسه، من أي مهمة، حتى تزيله من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير</string>
+    <string name="integrationsAskAlwaysLine">كل استخدام لهذا الإجراء، من أي مهمة، حتى تزيله من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s، من أي مهمة، حتى تزيله من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير</string>
     <string name="integrationsAskChangeProject">تغيير إعدادات المشروع نفسه</string>
     <string name="integrationsAskChangeTitle">هل تسمح بتغيير على %1$s؟</string>
     <string name="integrationsAskDeny">ليس الآن</string>
@@ -3426,7 +3426,7 @@
     <string name="integrationsAskTaskRemovals">أي حذف في هذا المشروع</string>
     <string name="integrationsAskTaskWhole">كل استخدام لهذا الإجراء</string>
     <string name="integrationsAskWhole">الطلب كاملًا</string>
-    <string name="integrationsAsksAlwaysHereLine">الشيء نفسه، وتعمل الطلبات اللاحقة في هذه الأماكن نفسها من أي مهمة دون سؤال حتى تزيلها من الإعدادات.</string>
+    <string name="integrationsAsksAlwaysHereLine">الشيء نفسه، وتعمل الطلبات اللاحقة في هذه الأماكن نفسها من أي مهمة دون سؤال حتى تزيلها من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير.</string>
     <string name="integrationsClientFileNotTaken">لا يقبل %1$s ملف عميل في هذا الإصدار من HeyGM.</string>
     <string name="integrationsConfirmKeeps">يحتفظ %1$s بأي خيار «دائمًا»، لا HeyGM.</string>
     <string name="integrationsConfirmNotNow">ليس الآن</string>

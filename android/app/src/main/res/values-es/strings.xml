@@ -3087,9 +3087,9 @@
     <string name="integrationsAskAddOrChange">Añadir o cambiar %1$s</string>
     <string name="integrationsAskAlways">Permitir siempre</string>
     <string name="integrationsAskAlwaysHere">Permitir siempre aquí</string>
-    <string name="integrationsAskAlwaysHereLine">Lo mismo, desde cualquier tarea, hasta que lo quites en Ajustes</string>
-    <string name="integrationsAskAlwaysLine">Cada uso de esta acción, desde cualquier tarea, hasta que lo quites en Ajustes</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s, desde cualquier tarea, hasta que lo quites en Ajustes</string>
+    <string name="integrationsAskAlwaysHereLine">Lo mismo, desde cualquier tarea, hasta que lo quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio</string>
+    <string name="integrationsAskAlwaysLine">Cada uso de esta acción, desde cualquier tarea, hasta que lo quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s, desde cualquier tarea, hasta que lo quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio</string>
     <string name="integrationsAskChangeProject">Cambiar la configuración del propio proyecto</string>
     <string name="integrationsAskChangeTitle">¿Permitir un cambio en %1$s?</string>
     <string name="integrationsAskDeny">Ahora no</string>
@@ -3114,7 +3114,7 @@
     <string name="integrationsAskTaskRemovals">Cualquier eliminación en este proyecto</string>
     <string name="integrationsAskTaskWhole">Cada uso de esta acción</string>
     <string name="integrationsAskWhole">La solicitud completa</string>
-    <string name="integrationsAsksAlwaysHereLine">Lo mismo, y las llamadas posteriores en estos mismos lugares se ejecutan desde cualquier tarea sin preguntar hasta que las quites en Ajustes.</string>
+    <string name="integrationsAsksAlwaysHereLine">Lo mismo, y las llamadas posteriores en estos mismos lugares se ejecutan desde cualquier tarea sin preguntar hasta que las quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio.</string>
     <string name="integrationsClientFileNotTaken">%1$s no acepta archivos de cliente en esta versión de HeyGM.</string>
     <string name="integrationsConfirmKeeps">Una opción de «siempre» la guarda %1$s, no HeyGM.</string>
     <string name="integrationsConfirmNotNow">Ahora no</string>

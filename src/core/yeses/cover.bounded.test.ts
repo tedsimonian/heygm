@@ -26,6 +26,10 @@ import { type ActionWrite, type ApiWrite, cover, type OutsideCaller } from "./ou
  *     Settings rule covers the whole action, so its place does not matter.
  * R5: a yes in words passes only the writes the captain's answer A allows:
  *     on the task's own project or through the github.com sign-in.
+ * Ask first for answers: a task that only answers sends no change on a yes
+ *     kept for any task (the Settings rule, the group rule, Always allow
+ *     here), and no model may place it in a job; its reads, a place that
+ *     asks the captain itself and Allow for this task are unchanged.
  * R8 (part 3): a yes from the action gate passes no write named with it.
  * And the split part 3 closes: one write to another repository that goes
  * on a place yes as an action call now asks through that same connection
@@ -37,11 +41,12 @@ import { type ActionWrite, type ApiWrite, cover, type OutsideCaller } from "./ou
 const EFFECTS = ["reads", "changes", "sends"] as const;
 const BOOLS = [false, true] as const;
 
-/** Every caller of an action call: the first mate, a panel, a crewmate, a reader's crewmate. */
+/** Every caller of an action call: the first mate, a panel, a crewmate, one that only answers, a reader's crewmate. */
 const ACTION_CALLERS: OutsideCaller[] = [
   { kind: "firstmate" },
   { kind: "panel" },
   { kind: "task", taskId: "t-1", reader: false, mode: "full" },
+  { kind: "task", taskId: "t-1", reader: false, mode: "full", answers: true },
   { kind: "task", taskId: "t-1", reader: true, mode: "full" },
 ];
 
@@ -106,11 +111,19 @@ describe("one check for an action call", () => {
                       continue;
                     }
                     // Allow for this task covers only its own task's crewmate.
-                    const first = TYPED_ORDER.find(
+                    // A change from a task that only answers never goes on a yes kept for any task.
+                    const askFirst =
+                      caller.kind === "task" && caller.answers === true && effect !== "reads";
+                    const open = TYPED_ORDER.filter(
+                      (source) => !askFirst || source === "place-asks" || source === "task",
+                    );
+                    const first = open.find(
                       (source) => held[source] && (source !== "task" || caller.kind === "task"),
                     );
                     expect(answer, label).toEqual(
-                      first ? { goes: first } : { asks: true, screen: caller.kind === "task" },
+                      first
+                        ? { goes: first }
+                        : { asks: true, screen: caller.kind === "task" && !askFirst },
                     );
                     if (first) {
                       // The one source named is a yes that held, and none after it was read.
@@ -118,7 +131,7 @@ describe("one check for an action call", () => {
                       expect(read.at(-1), label).toBe(named);
                     }
                   }
-    expect(cases).toBe(4 * 3 * 2 * 2 * 2 * 2 * 2 * 2);
+    expect(cases).toBe(5 * 3 * 2 * 2 * 2 * 2 * 2 * 2);
   });
 });
 

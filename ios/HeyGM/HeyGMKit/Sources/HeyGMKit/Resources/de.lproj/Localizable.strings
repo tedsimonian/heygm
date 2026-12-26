@@ -2564,9 +2564,9 @@
 "integrationsAskAddOrChange" = "%1$@ hinzufügen oder ändern";
 "integrationsAskAlways" = "Immer erlauben";
 "integrationsAskAlwaysHere" = "Hier immer erlauben";
-"integrationsAskAlwaysHereLine" = "Dasselbe, aus jeder Aufgabe, bis du es in den Einstellungen entfernst";
-"integrationsAskAlwaysLine" = "Jede Nutzung dieser Aktion, aus jeder Aufgabe, bis du es in den Einstellungen entfernst";
-"integrationsAskAlwaysPlaceLine" = "%1$@, aus jeder Aufgabe, bis du es in den Einstellungen entfernst";
+"integrationsAskAlwaysHereLine" = "Dasselbe, aus jeder Aufgabe, bis du es in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung";
+"integrationsAskAlwaysLine" = "Jede Nutzung dieser Aktion, aus jeder Aufgabe, bis du es in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung";
+"integrationsAskAlwaysPlaceLine" = "%1$@, aus jeder Aufgabe, bis du es in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung";
 "integrationsAskChangeProject" = "Die Einstellungen des Projekts selbst ändern";
 "integrationsAskChangeTitle" = "Eine Änderung auf %1$@ erlauben?";
 "integrationsAskDeny" = "Nicht jetzt";
@@ -2591,7 +2591,7 @@
 "integrationsAskTaskRemovals" = "Jedes Entfernen in diesem Projekt";
 "integrationsAskTaskWhole" = "Jede Nutzung dieser Aktion";
 "integrationsAskWhole" = "Die ganze Anfrage";
-"integrationsAsksAlwaysHereLine" = "Dasselbe, und spätere Aufrufe an genau diesen Orten laufen aus jeder Aufgabe ohne Nachfrage, bis du sie in den Einstellungen entfernst.";
+"integrationsAsksAlwaysHereLine" = "Dasselbe, und spätere Aufrufe an genau diesen Orten laufen aus jeder Aufgabe ohne Nachfrage, bis du sie in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung.";
 "integrationsClientFileNotTaken" = "%1$@ nimmt in dieser Version von HeyGM keine Client-Datei an.";
 "integrationsConfirmKeeps" = "Eine Immer-Auswahl speichert %1$@, nicht HeyGM.";
 "integrationsConfirmNotNow" = "Nicht jetzt";

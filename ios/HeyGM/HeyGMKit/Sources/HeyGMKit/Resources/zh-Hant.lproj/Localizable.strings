@@ -2564,9 +2564,9 @@
 "integrationsAskAddOrChange" = "新增或變更 %1$@";
 "integrationsAskAlways" = "一律允許";
 "integrationsAskAlwaysHere" = "在這裡一律允許";
-"integrationsAskAlwaysHereLine" = "同樣的範圍，來自任何任務，直到在設定中移除";
-"integrationsAskAlwaysLine" = "此動作的每次使用，來自任何任務，直到在設定中移除";
-"integrationsAskAlwaysPlaceLine" = "%1$@，來自任何任務，直到在設定中移除";
+"integrationsAskAlwaysHereLine" = "同樣的範圍，來自任何任務，直到在設定中移除。只負責回答的任務在變更前仍會詢問";
+"integrationsAskAlwaysLine" = "此動作的每次使用，來自任何任務，直到在設定中移除。只負責回答的任務在變更前仍會詢問";
+"integrationsAskAlwaysPlaceLine" = "%1$@，來自任何任務，直到在設定中移除。只負責回答的任務在變更前仍會詢問";
 "integrationsAskChangeProject" = "變更專案本身的設定";
 "integrationsAskChangeTitle" = "允許在 %1$@ 上進行變更嗎？";
 "integrationsAskDeny" = "暫時不要";
@@ -2591,7 +2591,7 @@
 "integrationsAskTaskRemovals" = "此專案中的任何刪除";
 "integrationsAskTaskWhole" = "此動作的每次使用";
 "integrationsAskWhole" = "完整請求";
-"integrationsAsksAlwaysHereLine" = "同樣如此，之後在這些相同位置的呼叫會在任何任務中直接執行，不再詢問，直到你在設定中移除它們。";
+"integrationsAsksAlwaysHereLine" = "同樣如此，之後在這些相同位置的呼叫會在任何任務中直接執行，不再詢問，直到你在設定中移除它們。只負責回答的任務在變更前仍會詢問。";
 "integrationsClientFileNotTaken" = "此版本的 HeyGM 中，%1$@ 不接受用戶端檔案。";
 "integrationsConfirmKeeps" = "「一律」類選擇由 %1$@ 保存，而不是 HeyGM。";
 "integrationsConfirmNotNow" = "暫時不要";

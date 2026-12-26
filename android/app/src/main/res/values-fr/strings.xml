@@ -3087,9 +3087,9 @@
     <string name="integrationsAskAddOrChange">Ajouter ou modifier %1$s</string>
     <string name="integrationsAskAlways">Toujours autoriser</string>
     <string name="integrationsAskAlwaysHere">Toujours autoriser ici</string>
-    <string name="integrationsAskAlwaysHereLine">La même chose, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages</string>
-    <string name="integrationsAskAlwaysLine">Chaque utilisation de cette action, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages</string>
+    <string name="integrationsAskAlwaysHereLine">La même chose, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification</string>
+    <string name="integrationsAskAlwaysLine">Chaque utilisation de cette action, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification</string>
     <string name="integrationsAskChangeProject">Modifier les réglages du projet lui-même</string>
     <string name="integrationsAskChangeTitle">Autoriser une modification sur %1$s ?</string>
     <string name="integrationsAskDeny">Pas maintenant</string>
@@ -3114,7 +3114,7 @@
     <string name="integrationsAskTaskRemovals">Toute suppression dans ce projet</string>
     <string name="integrationsAskTaskWhole">Chaque utilisation de cette action</string>
     <string name="integrationsAskWhole">La requête complète</string>
-    <string name="integrationsAsksAlwaysHereLine">La même chose, et les appels suivants dans ces mêmes endroits s’exécutent depuis n’importe quelle tâche sans demander, jusqu’à leur retrait dans les Réglages.</string>
+    <string name="integrationsAsksAlwaysHereLine">La même chose, et les appels suivants dans ces mêmes endroits s’exécutent depuis n’importe quelle tâche sans demander, jusqu’à leur retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification.</string>
     <string name="integrationsClientFileNotTaken">%1$s n’accepte pas de fichier de client dans cette version d’HeyGM.</string>
     <string name="integrationsConfirmKeeps">Un choix « toujours » est gardé par %1$s, pas par HeyGM.</string>
     <string name="integrationsConfirmNotNow">Pas maintenant</string>

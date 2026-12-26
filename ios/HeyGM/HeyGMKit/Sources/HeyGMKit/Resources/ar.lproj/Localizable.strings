@@ -2564,9 +2564,9 @@
 "integrationsAskAddOrChange" = "إضافة %1$@ أو تغييره";
 "integrationsAskAlways" = "السماح دائمًا";
 "integrationsAskAlwaysHere" = "السماح دائمًا هنا";
-"integrationsAskAlwaysHereLine" = "الشيء نفسه، من أي مهمة، حتى تزيله من الإعدادات";
-"integrationsAskAlwaysLine" = "كل استخدام لهذا الإجراء، من أي مهمة، حتى تزيله من الإعدادات";
-"integrationsAskAlwaysPlaceLine" = "%1$@، من أي مهمة، حتى تزيله من الإعدادات";
+"integrationsAskAlwaysHereLine" = "الشيء نفسه، من أي مهمة، حتى تزيله من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير";
+"integrationsAskAlwaysLine" = "كل استخدام لهذا الإجراء، من أي مهمة، حتى تزيله من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير";
+"integrationsAskAlwaysPlaceLine" = "%1$@، من أي مهمة، حتى تزيله من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير";
 "integrationsAskChangeProject" = "تغيير إعدادات المشروع نفسه";
 "integrationsAskChangeTitle" = "هل تسمح بتغيير على %1$@؟";
 "integrationsAskDeny" = "ليس الآن";
@@ -2591,7 +2591,7 @@
 "integrationsAskTaskRemovals" = "أي حذف في هذا المشروع";
 "integrationsAskTaskWhole" = "كل استخدام لهذا الإجراء";
 "integrationsAskWhole" = "الطلب كاملًا";
-"integrationsAsksAlwaysHereLine" = "الشيء نفسه، وتعمل الطلبات اللاحقة في هذه الأماكن نفسها من أي مهمة دون سؤال حتى تزيلها من الإعدادات.";
+"integrationsAsksAlwaysHereLine" = "الشيء نفسه، وتعمل الطلبات اللاحقة في هذه الأماكن نفسها من أي مهمة دون سؤال حتى تزيلها من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير.";
 "integrationsClientFileNotTaken" = "لا يقبل %1$@ ملف عميل في هذا الإصدار من HeyGM.";
 "integrationsConfirmKeeps" = "يحتفظ %1$@ بأي خيار «دائمًا»، لا HeyGM.";
 "integrationsConfirmNotNow" = "ليس الآن";

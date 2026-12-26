@@ -2564,9 +2564,9 @@
 "integrationsAskAddOrChange" = "Dodanie lub zmiana %1$@";
 "integrationsAskAlways" = "Zawsze zezwalaj";
 "integrationsAskAlwaysHere" = "Zawsze zezwalaj tutaj";
-"integrationsAskAlwaysHereLine" = "To samo, z dowolnego zadania, do czasu usunięcia w Ustawieniach";
-"integrationsAskAlwaysLine" = "Każde użycie tego działania, z dowolnego zadania, do czasu usunięcia w Ustawieniach";
-"integrationsAskAlwaysPlaceLine" = "%1$@, z dowolnego zadania, do czasu usunięcia w Ustawieniach";
+"integrationsAskAlwaysHereLine" = "To samo, z dowolnego zadania, do czasu usunięcia w Ustawieniach. Zadanie, które tylko odpowiada, nadal pyta przed każdą zmianą";
+"integrationsAskAlwaysLine" = "Każde użycie tego działania, z dowolnego zadania, do czasu usunięcia w Ustawieniach. Zadanie, które tylko odpowiada, nadal pyta przed każdą zmianą";
+"integrationsAskAlwaysPlaceLine" = "%1$@, z dowolnego zadania, do czasu usunięcia w Ustawieniach. Zadanie, które tylko odpowiada, nadal pyta przed każdą zmianą";
 "integrationsAskChangeProject" = "Zmiana ustawień samego projektu";
 "integrationsAskChangeTitle" = "Zezwolić na zmianę w %1$@?";
 "integrationsAskDeny" = "Nie teraz";
@@ -2591,7 +2591,7 @@
 "integrationsAskTaskRemovals" = "Każde usunięcie w tym projekcie";
 "integrationsAskTaskWhole" = "Każde użycie tego działania";
 "integrationsAskWhole" = "Całe żądanie";
-"integrationsAsksAlwaysHereLine" = "To samo, a późniejsze wywołania w tych samych miejscach będą wykonywane z dowolnego zadania bez pytania, dopóki nie usuniesz ich w Ustawieniach.";
+"integrationsAsksAlwaysHereLine" = "To samo, a późniejsze wywołania w tych samych miejscach będą wykonywane z dowolnego zadania bez pytania, dopóki nie usuniesz ich w Ustawieniach. Zadanie, które tylko odpowiada, nadal pyta przed każdą zmianą.";
 "integrationsClientFileNotTaken" = "%1$@ nie przyjmuje pliku klienta w tej wersji HeyGM.";
 "integrationsConfirmKeeps" = "Wybór „Zawsze” przechowuje %1$@, a nie HeyGM.";
 "integrationsConfirmNotNow" = "Nie teraz";

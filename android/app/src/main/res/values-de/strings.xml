@@ -2983,9 +2983,9 @@
     <string name="integrationsAskAddOrChange">%1$s hinzufügen oder ändern</string>
     <string name="integrationsAskAlways">Immer erlauben</string>
     <string name="integrationsAskAlwaysHere">Hier immer erlauben</string>
-    <string name="integrationsAskAlwaysHereLine">Dasselbe, aus jeder Aufgabe, bis du es in den Einstellungen entfernst</string>
-    <string name="integrationsAskAlwaysLine">Jede Nutzung dieser Aktion, aus jeder Aufgabe, bis du es in den Einstellungen entfernst</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s, aus jeder Aufgabe, bis du es in den Einstellungen entfernst</string>
+    <string name="integrationsAskAlwaysHereLine">Dasselbe, aus jeder Aufgabe, bis du es in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung</string>
+    <string name="integrationsAskAlwaysLine">Jede Nutzung dieser Aktion, aus jeder Aufgabe, bis du es in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s, aus jeder Aufgabe, bis du es in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung</string>
     <string name="integrationsAskChangeProject">Die Einstellungen des Projekts selbst ändern</string>
     <string name="integrationsAskChangeTitle">Eine Änderung auf %1$s erlauben?</string>
     <string name="integrationsAskDeny">Nicht jetzt</string>
@@ -3010,7 +3010,7 @@
     <string name="integrationsAskTaskRemovals">Jedes Entfernen in diesem Projekt</string>
     <string name="integrationsAskTaskWhole">Jede Nutzung dieser Aktion</string>
     <string name="integrationsAskWhole">Die ganze Anfrage</string>
-    <string name="integrationsAsksAlwaysHereLine">Dasselbe, und spätere Aufrufe an genau diesen Orten laufen aus jeder Aufgabe ohne Nachfrage, bis du sie in den Einstellungen entfernst.</string>
+    <string name="integrationsAsksAlwaysHereLine">Dasselbe, und spätere Aufrufe an genau diesen Orten laufen aus jeder Aufgabe ohne Nachfrage, bis du sie in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung.</string>
     <string name="integrationsClientFileNotTaken">%1$s nimmt in dieser Version von HeyGM keine Client-Datei an.</string>
     <string name="integrationsConfirmKeeps">Eine Immer-Auswahl speichert %1$s, nicht HeyGM.</string>
     <string name="integrationsConfirmNotNow">Nicht jetzt</string>

@@ -2879,9 +2879,9 @@
     <string name="integrationsAskAddOrChange">新增或變更 %1$s</string>
     <string name="integrationsAskAlways">一律允許</string>
     <string name="integrationsAskAlwaysHere">在這裡一律允許</string>
-    <string name="integrationsAskAlwaysHereLine">同樣的範圍，來自任何任務，直到在設定中移除</string>
-    <string name="integrationsAskAlwaysLine">此動作的每次使用，來自任何任務，直到在設定中移除</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s，來自任何任務，直到在設定中移除</string>
+    <string name="integrationsAskAlwaysHereLine">同樣的範圍，來自任何任務，直到在設定中移除。只負責回答的任務在變更前仍會詢問</string>
+    <string name="integrationsAskAlwaysLine">此動作的每次使用，來自任何任務，直到在設定中移除。只負責回答的任務在變更前仍會詢問</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s，來自任何任務，直到在設定中移除。只負責回答的任務在變更前仍會詢問</string>
     <string name="integrationsAskChangeProject">變更專案本身的設定</string>
     <string name="integrationsAskChangeTitle">允許在 %1$s 上進行變更嗎？</string>
     <string name="integrationsAskDeny">暫時不要</string>
@@ -2906,7 +2906,7 @@
     <string name="integrationsAskTaskRemovals">此專案中的任何刪除</string>
     <string name="integrationsAskTaskWhole">此動作的每次使用</string>
     <string name="integrationsAskWhole">完整請求</string>
-    <string name="integrationsAsksAlwaysHereLine">同樣如此，之後在這些相同位置的呼叫會在任何任務中直接執行，不再詢問，直到你在設定中移除它們。</string>
+    <string name="integrationsAsksAlwaysHereLine">同樣如此，之後在這些相同位置的呼叫會在任何任務中直接執行，不再詢問，直到你在設定中移除它們。只負責回答的任務在變更前仍會詢問。</string>
     <string name="integrationsClientFileNotTaken">此版本的 HeyGM 中，%1$s 不接受用戶端檔案。</string>
     <string name="integrationsConfirmKeeps">「一律」類選擇由 %1$s 保存，而不是 HeyGM。</string>
     <string name="integrationsConfirmNotNow">暫時不要</string>

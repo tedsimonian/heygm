@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "answer-tasks-ask-first",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A task that only answers asks before it changes anything",
+      "body": "When you ask a question, the task that looks for the answer now asks you before it changes or sends anything through a connected service, even where you chose Always allow for other work. Allow for this task still lets that one task go on. Before, a saved Always allow let it act without asking.",
+      "noPicture": "The card looks the same; one line on it says that such a task still asks.",
+      "noDocsSite": "The integrations page of the published site does not describe tasks that only answer.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

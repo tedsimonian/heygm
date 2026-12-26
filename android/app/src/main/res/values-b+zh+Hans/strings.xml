@@ -2879,9 +2879,9 @@
     <string name="integrationsAskAddOrChange">添加或更改 %1$s</string>
     <string name="integrationsAskAlways">始终允许</string>
     <string name="integrationsAskAlwaysHere">在这里始终允许</string>
-    <string name="integrationsAskAlwaysHereLine">同样的范围，来自任何任务，直到在设置中移除</string>
-    <string name="integrationsAskAlwaysLine">此操作的每次使用，来自任何任务，直到在设置中移除</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s，来自任何任务，直到在设置中移除</string>
+    <string name="integrationsAskAlwaysHereLine">同样的范围，来自任何任务，直到在设置中移除。只负责回答的任务在更改前仍会询问</string>
+    <string name="integrationsAskAlwaysLine">此操作的每次使用，来自任何任务，直到在设置中移除。只负责回答的任务在更改前仍会询问</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s，来自任何任务，直到在设置中移除。只负责回答的任务在更改前仍会询问</string>
     <string name="integrationsAskChangeProject">更改项目本身的设置</string>
     <string name="integrationsAskChangeTitle">允许在 %1$s 上进行更改吗？</string>
     <string name="integrationsAskDeny">暂不</string>
@@ -2906,7 +2906,7 @@
     <string name="integrationsAskTaskRemovals">此项目中的任何删除</string>
     <string name="integrationsAskTaskWhole">此操作的每次使用</string>
     <string name="integrationsAskWhole">完整请求</string>
-    <string name="integrationsAsksAlwaysHereLine">同样如此，之后在这些相同位置的调用会在任何任务中直接运行，不再询问，直到你在设置中移除它们。</string>
+    <string name="integrationsAsksAlwaysHereLine">同样如此，之后在这些相同位置的调用会在任何任务中直接运行，不再询问，直到你在设置中移除它们。只负责回答的任务在更改前仍会询问。</string>
     <string name="integrationsClientFileNotTaken">此版本的 HeyGM 中，%1$s 不接受客户端文件。</string>
     <string name="integrationsConfirmKeeps">“始终”类选择由 %1$s 保存，而不是 HeyGM。</string>
     <string name="integrationsConfirmNotNow">暂不</string>

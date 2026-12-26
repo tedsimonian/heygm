@@ -2564,9 +2564,9 @@
 "integrationsAskAddOrChange" = "%1$@ を追加または変更";
 "integrationsAskAlways" = "常に許可";
 "integrationsAskAlwaysHere" = "ここでは常に許可";
-"integrationsAskAlwaysHereLine" = "同じ範囲を、どのタスクからでも、設定で削除するまで";
-"integrationsAskAlwaysLine" = "このアクションのすべての使用。どのタスクからでも、設定で削除するまで";
-"integrationsAskAlwaysPlaceLine" = "%1$@。どのタスクからでも、設定で削除するまで";
+"integrationsAskAlwaysHereLine" = "同じ範囲を、どのタスクからでも、設定で削除するまで。回答だけのタスクは、変更の前に引き続き確認します";
+"integrationsAskAlwaysLine" = "このアクションのすべての使用。どのタスクからでも、設定で削除するまで。回答だけのタスクは、変更の前に引き続き確認します";
+"integrationsAskAlwaysPlaceLine" = "%1$@。どのタスクからでも、設定で削除するまで。回答だけのタスクは、変更の前に引き続き確認します";
 "integrationsAskChangeProject" = "プロジェクト自体の設定を変更";
 "integrationsAskChangeTitle" = "%1$@ での変更を許可しますか？";
 "integrationsAskDeny" = "今はしない";
@@ -2591,7 +2591,7 @@
 "integrationsAskTaskRemovals" = "このプロジェクト内の削除すべて";
 "integrationsAskTaskWhole" = "このアクションのすべての使用";
 "integrationsAskWhole" = "リクエスト全体";
-"integrationsAsksAlwaysHereLine" = "同じ内容に加え、これらと同じ場所への以降の呼び出しは、設定で削除するまで、どのタスクからでも確認なしで実行されます。";
+"integrationsAsksAlwaysHereLine" = "同じ内容に加え、これらと同じ場所への以降の呼び出しは、設定で削除するまで、どのタスクからでも確認なしで実行されます。回答だけのタスクは、変更の前に引き続き確認します。";
 "integrationsClientFileNotTaken" = "このバージョンの HeyGM では、%1$@ はクライアント ファイルを受け付けません。";
 "integrationsConfirmKeeps" = "「常に」の選択は HeyGM ではなく %1$@ が保持します。";
 "integrationsConfirmNotNow" = "今はしない";

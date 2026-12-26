@@ -87,6 +87,12 @@ export type IntegrationsServiceOptions = {
     holds: (taskId: string, what: string) => void;
   };
   /**
+   * The task only answers (`shape.deliverable === "answer"`), so a yes kept
+   * for any task passes none of its changes or sends (`cover`,
+   * src/core/yeses/outsideYeses.ts). Absent, no task is one.
+   */
+  onlyAnswers?: (taskId: string) => boolean;
+  /**
    * The captain's delete of words from outside (`SavedOutsideData.deleteNow`),
    * which a removed connection whose kind keeps them for days starts: what
    * agents read through it may not outlive the connection (docs/integrations.md,

@@ -3191,9 +3191,9 @@
     <string name="integrationsAskAddOrChange">Přidat nebo změnit %1$s</string>
     <string name="integrationsAskAlways">Vždy povolit</string>
     <string name="integrationsAskAlwaysHere">Vždy povolit tady</string>
-    <string name="integrationsAskAlwaysHereLine">Totéž, z jakéhokoli úkolu, dokud to neodeberete v Nastavení</string>
-    <string name="integrationsAskAlwaysLine">Každé použití této akce, z jakéhokoli úkolu, dokud to neodeberete v Nastavení</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s, z jakéhokoli úkolu, dokud to neodeberete v Nastavení</string>
+    <string name="integrationsAskAlwaysHereLine">Totéž, z jakéhokoli úkolu, dokud to neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá</string>
+    <string name="integrationsAskAlwaysLine">Každé použití této akce, z jakéhokoli úkolu, dokud to neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s, z jakéhokoli úkolu, dokud to neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá</string>
     <string name="integrationsAskChangeProject">Změnit vlastní nastavení projektu</string>
     <string name="integrationsAskChangeTitle">Povolit změnu ve službě %1$s?</string>
     <string name="integrationsAskDeny">Teď ne</string>
@@ -3218,7 +3218,7 @@
     <string name="integrationsAskTaskRemovals">Jakékoli odebrání v tomto projektu</string>
     <string name="integrationsAskTaskWhole">Každé použití této akce</string>
     <string name="integrationsAskWhole">Celý požadavek</string>
-    <string name="integrationsAsksAlwaysHereLine">Totéž a pozdější volání na stejných místech poběží z jakéhokoli úkolu bez ptaní, dokud je neodeberete v Nastavení.</string>
+    <string name="integrationsAsksAlwaysHereLine">Totéž a pozdější volání na stejných místech poběží z jakéhokoli úkolu bez ptaní, dokud je neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá.</string>
     <string name="integrationsClientFileNotTaken">%1$s v této verzi aplikace HeyGM nepřijímá soubor klienta.</string>
     <string name="integrationsConfirmKeeps">Volbu „Vždy“ si pamatuje %1$s, ne aplikace HeyGM.</string>
     <string name="integrationsConfirmNotNow">Teď ne</string>

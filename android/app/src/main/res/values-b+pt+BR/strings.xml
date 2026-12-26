@@ -3087,9 +3087,9 @@
     <string name="integrationsAskAddOrChange">Adicionar ou alterar %1$s</string>
     <string name="integrationsAskAlways">Sempre permitir</string>
     <string name="integrationsAskAlwaysHere">Sempre permitir aqui</string>
-    <string name="integrationsAskAlwaysHereLine">O mesmo, de qualquer tarefa, até ser removido em Ajustes</string>
-    <string name="integrationsAskAlwaysLine">Todo uso desta ação, de qualquer tarefa, até ser removido em Ajustes</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s, de qualquer tarefa, até ser removido em Ajustes</string>
+    <string name="integrationsAskAlwaysHereLine">O mesmo, de qualquer tarefa, até ser removido em Ajustes. Uma tarefa que só responde ainda pergunta antes de cada mudança</string>
+    <string name="integrationsAskAlwaysLine">Todo uso desta ação, de qualquer tarefa, até ser removido em Ajustes. Uma tarefa que só responde ainda pergunta antes de cada mudança</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s, de qualquer tarefa, até ser removido em Ajustes. Uma tarefa que só responde ainda pergunta antes de cada mudança</string>
     <string name="integrationsAskChangeProject">Alterar as configurações do próprio projeto</string>
     <string name="integrationsAskChangeTitle">Permitir uma alteração no %1$s?</string>
     <string name="integrationsAskDeny">Agora não</string>
@@ -3114,7 +3114,7 @@
     <string name="integrationsAskTaskRemovals">Qualquer remoção neste projeto</string>
     <string name="integrationsAskTaskWhole">Todo uso desta ação</string>
     <string name="integrationsAskWhole">A solicitação completa</string>
-    <string name="integrationsAsksAlwaysHereLine">O mesmo, e as chamadas seguintes nestes mesmos lugares rodam de qualquer tarefa sem perguntar até você removê-las em Ajustes.</string>
+    <string name="integrationsAsksAlwaysHereLine">O mesmo, e as chamadas seguintes nestes mesmos lugares rodam de qualquer tarefa sem perguntar até você removê-las em Ajustes. Uma tarefa que só responde ainda pergunta antes de cada mudança.</string>
     <string name="integrationsClientFileNotTaken">%1$s não aceita arquivo de cliente nesta versão do HeyGM.</string>
     <string name="integrationsConfirmKeeps">Uma escolha “sempre” é guardada pelo %1$s, não pelo HeyGM.</string>
     <string name="integrationsConfirmNotNow">Agora não</string>

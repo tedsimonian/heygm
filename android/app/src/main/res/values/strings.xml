@@ -2983,9 +2983,9 @@
     <string name="integrationsAskAddOrChange">Add or change %1$s</string>
     <string name="integrationsAskAlways">Always allow</string>
     <string name="integrationsAskAlwaysHere">Always allow here</string>
-    <string name="integrationsAskAlwaysHereLine">The same, from any task, until removed in Settings</string>
-    <string name="integrationsAskAlwaysLine">Every use of this action, from any task, until removed in Settings</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s, from any task, until removed in Settings</string>
+    <string name="integrationsAskAlwaysHereLine">The same, from any task, until removed in Settings. A task that only answers still asks before a change</string>
+    <string name="integrationsAskAlwaysLine">Every use of this action, from any task, until removed in Settings. A task that only answers still asks before a change</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s, from any task, until removed in Settings. A task that only answers still asks before a change</string>
     <string name="integrationsAskChangeProject">Change the project’s own settings</string>
     <string name="integrationsAskChangeTitle">Allow a change on %1$s?</string>
     <string name="integrationsAskDeny">Not now</string>
@@ -3010,7 +3010,7 @@
     <string name="integrationsAskTaskRemovals">Any removal in this project</string>
     <string name="integrationsAskTaskWhole">Every use of this action</string>
     <string name="integrationsAskWhole">The whole request</string>
-    <string name="integrationsAsksAlwaysHereLine">The same, and later calls in these same places run from any task without asking until you remove them in Settings.</string>
+    <string name="integrationsAsksAlwaysHereLine">The same, and later calls in these same places run from any task without asking until you remove them in Settings. A task that only answers still asks before a change.</string>
     <string name="integrationsClientFileNotTaken">%1$s takes no client file in this version of HeyGM.</string>
     <string name="integrationsConfirmKeeps">An Always choice is kept by %1$s, not by HeyGM.</string>
     <string name="integrationsConfirmNotNow">Not now</string>

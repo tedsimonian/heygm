@@ -2879,9 +2879,9 @@
     <string name="integrationsAskAddOrChange">%1$s を追加または変更</string>
     <string name="integrationsAskAlways">常に許可</string>
     <string name="integrationsAskAlwaysHere">ここでは常に許可</string>
-    <string name="integrationsAskAlwaysHereLine">同じ範囲を、どのタスクからでも、設定で削除するまで</string>
-    <string name="integrationsAskAlwaysLine">このアクションのすべての使用。どのタスクからでも、設定で削除するまで</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s。どのタスクからでも、設定で削除するまで</string>
+    <string name="integrationsAskAlwaysHereLine">同じ範囲を、どのタスクからでも、設定で削除するまで。回答だけのタスクは、変更の前に引き続き確認します</string>
+    <string name="integrationsAskAlwaysLine">このアクションのすべての使用。どのタスクからでも、設定で削除するまで。回答だけのタスクは、変更の前に引き続き確認します</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s。どのタスクからでも、設定で削除するまで。回答だけのタスクは、変更の前に引き続き確認します</string>
     <string name="integrationsAskChangeProject">プロジェクト自体の設定を変更</string>
     <string name="integrationsAskChangeTitle">%1$s での変更を許可しますか？</string>
     <string name="integrationsAskDeny">今はしない</string>
@@ -2906,7 +2906,7 @@
     <string name="integrationsAskTaskRemovals">このプロジェクト内の削除すべて</string>
     <string name="integrationsAskTaskWhole">このアクションのすべての使用</string>
     <string name="integrationsAskWhole">リクエスト全体</string>
-    <string name="integrationsAsksAlwaysHereLine">同じ内容に加え、これらと同じ場所への以降の呼び出しは、設定で削除するまで、どのタスクからでも確認なしで実行されます。</string>
+    <string name="integrationsAsksAlwaysHereLine">同じ内容に加え、これらと同じ場所への以降の呼び出しは、設定で削除するまで、どのタスクからでも確認なしで実行されます。回答だけのタスクは、変更の前に引き続き確認します。</string>
     <string name="integrationsClientFileNotTaken">このバージョンの HeyGM では、%1$s はクライアント ファイルを受け付けません。</string>
     <string name="integrationsConfirmKeeps">「常に」の選択は HeyGM ではなく %1$s が保持します。</string>
     <string name="integrationsConfirmNotNow">今はしない</string>

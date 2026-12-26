@@ -2879,9 +2879,9 @@
     <string name="integrationsAskAddOrChange">Thêm hoặc thay đổi %1$s</string>
     <string name="integrationsAskAlways">Luôn cho phép</string>
     <string name="integrationsAskAlwaysHere">Luôn cho phép tại đây</string>
-    <string name="integrationsAskAlwaysHereLine">Tương tự, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt</string>
-    <string name="integrationsAskAlwaysLine">Mọi lần dùng hành động này, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt</string>
-    <string name="integrationsAskAlwaysPlaceLine">%1$s, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt</string>
+    <string name="integrationsAskAlwaysHereLine">Tương tự, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt. Tác vụ chỉ trả lời vẫn hỏi trước khi thay đổi</string>
+    <string name="integrationsAskAlwaysLine">Mọi lần dùng hành động này, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt. Tác vụ chỉ trả lời vẫn hỏi trước khi thay đổi</string>
+    <string name="integrationsAskAlwaysPlaceLine">%1$s, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt. Tác vụ chỉ trả lời vẫn hỏi trước khi thay đổi</string>
     <string name="integrationsAskChangeProject">Thay đổi cài đặt riêng của dự án</string>
     <string name="integrationsAskChangeTitle">Cho phép thay đổi trên %1$s?</string>
     <string name="integrationsAskDeny">Để sau</string>
@@ -2906,7 +2906,7 @@
     <string name="integrationsAskTaskRemovals">Mọi thao tác xóa trong dự án này</string>
     <string name="integrationsAskTaskWhole">Mọi lần dùng hành động này</string>
     <string name="integrationsAskWhole">Toàn bộ yêu cầu</string>
-    <string name="integrationsAsksAlwaysHereLine">Tương tự, và các lệnh gọi sau đó tại cùng những nơi này sẽ chạy từ bất kỳ tác vụ nào mà không hỏi cho đến khi bạn gỡ bỏ trong Cài đặt.</string>
+    <string name="integrationsAsksAlwaysHereLine">Tương tự, và các lệnh gọi sau đó tại cùng những nơi này sẽ chạy từ bất kỳ tác vụ nào mà không hỏi cho đến khi bạn gỡ bỏ trong Cài đặt. Tác vụ chỉ trả lời vẫn hỏi trước khi thay đổi.</string>
     <string name="integrationsClientFileNotTaken">%1$s không nhận tệp ứng dụng khách trong phiên bản HeyGM này.</string>
     <string name="integrationsConfirmKeeps">Lựa chọn Luôn cho phép do %1$s lưu giữ, không phải HeyGM.</string>
     <string name="integrationsConfirmNotNow">Để sau</string>

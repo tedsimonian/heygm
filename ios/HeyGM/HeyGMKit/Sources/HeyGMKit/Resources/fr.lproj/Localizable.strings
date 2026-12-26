@@ -2564,9 +2564,9 @@
 "integrationsAskAddOrChange" = "Ajouter ou modifier %1$@";
 "integrationsAskAlways" = "Toujours autoriser";
 "integrationsAskAlwaysHere" = "Toujours autoriser ici";
-"integrationsAskAlwaysHereLine" = "La même chose, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages";
-"integrationsAskAlwaysLine" = "Chaque utilisation de cette action, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages";
-"integrationsAskAlwaysPlaceLine" = "%1$@, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages";
+"integrationsAskAlwaysHereLine" = "La même chose, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification";
+"integrationsAskAlwaysLine" = "Chaque utilisation de cette action, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification";
+"integrationsAskAlwaysPlaceLine" = "%1$@, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification";
 "integrationsAskChangeProject" = "Modifier les réglages du projet lui-même";
 "integrationsAskChangeTitle" = "Autoriser une modification sur %1$@ ?";
 "integrationsAskDeny" = "Pas maintenant";
@@ -2591,7 +2591,7 @@
 "integrationsAskTaskRemovals" = "Toute suppression dans ce projet";
 "integrationsAskTaskWhole" = "Chaque utilisation de cette action";
 "integrationsAskWhole" = "La requête complète";
-"integrationsAsksAlwaysHereLine" = "La même chose, et les appels suivants dans ces mêmes endroits s’exécutent depuis n’importe quelle tâche sans demander, jusqu’à leur retrait dans les Réglages.";
+"integrationsAsksAlwaysHereLine" = "La même chose, et les appels suivants dans ces mêmes endroits s’exécutent depuis n’importe quelle tâche sans demander, jusqu’à leur retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification.";
 "integrationsClientFileNotTaken" = "%1$@ n’accepte pas de fichier de client dans cette version d’HeyGM.";
 "integrationsConfirmKeeps" = "Un choix « toujours » est gardé par %1$@, pas par HeyGM.";
 "integrationsConfirmNotNow" = "Pas maintenant";
