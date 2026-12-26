@@ -140,4 +140,36 @@ describe("the crew's watch between turns, as CrewWatch keeps it", () => {
     await tick();
     expect(h.inbox.allFor(taskId)).toMatchObject([{ deliveredAt: null }]);
   });
+
+  // With the sweep not waiting, the next minute's look sent a newer line past one still unanswered.
+  it("sends a newer line only after an older one whose steer is unanswered, and together once it failed", async () => {
+    const crewmate = fakeCrewmate();
+    const h = setup(crewmate);
+    const { taskId } = await h.supervisor.intake.commission({
+      title: "Count presses",
+      intent: intentOf("make the meter count every press"),
+    });
+    await tick();
+    let fail: (error: Error) => void = () => {};
+    crewmate.steer.mockImplementationOnce(
+      () =>
+        new Promise((_, reject) => {
+          fail = reject;
+        }),
+    );
+    const sweep = (minutes: number) => h.supervisor.watch.sweepInbox(Date.now() + minutes * 60_000);
+    h.inbox.enqueueWake(taskId, "paint the button red", "agent", "j1");
+    await sweep(1);
+    h.inbox.enqueueWake(taskId, "no, paint it blue", "agent", "j2");
+    await sweep(2);
+    expect(crewmate.steer).toHaveBeenCalledTimes(1);
+
+    fail(new Error("the computer could not answer"));
+    await tick();
+    await sweep(60);
+    expect(crewmate.steer).toHaveBeenCalledTimes(2);
+    const told = String(crewmate.steer.mock.calls[1]?.[0]);
+    expect(told).toContain("paint the button red");
+    expect(told.indexOf("paint the button red")).toBeLessThan(told.indexOf("no, paint it blue"));
+  });
 });
