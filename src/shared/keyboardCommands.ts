@@ -1091,6 +1091,20 @@ export const KEYBOARD_COMMANDS = {
     risk: "navigate",
     keys: [{ key: ",", meta: true }],
   },
+  // The path from an idea to a finished game (docs/game-path.md): chosen by name, no default key.
+  "game.open": {
+    get label() {
+      return m.gameOpenPath();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.gameOpenPathWords());
+    },
+  },
   // Chosen by name, and from the app menu's Keyboard Settings…, which no
   // change of keys can take away.
   "settings.keyboard": {

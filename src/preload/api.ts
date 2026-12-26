@@ -252,6 +252,19 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       removeKept: (id) => invoke("inf:automation:kept-remove", id),
       forgetKept: (id) => invoke("inf:automation:kept-forget", id),
     },
+    game: {
+      list: () => invoke("inf:game:list"),
+      open: (repoId) => readableRequest("inf:game:open", () => invoke("inf:game:open", repoId)),
+      start: (repoId, spec) =>
+        readableRequest("inf:game:start", () => invoke("inf:game:start", repoId, spec)),
+      change: (repoId, change) =>
+        readableRequest("inf:game:change", () => invoke("inf:game:change", repoId, change)),
+      addPicture: (repoId, path, mine) =>
+        readableRequest("inf:game:add-picture", () =>
+          invoke("inf:game:add-picture", repoId, path, mine),
+        ),
+      engineHere: (choice) => invoke("inf:game:engine-here", choice),
+    },
     repos: {
       setup: (spec, accounts) =>
         readableRequest("inf:repos:setup", () =>
