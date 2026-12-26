@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-words",
+      "reason": "Docs website only: the approved home page wording and grouped links at the bottom; app behavior is unchanged."
+    }
+  ]
+}

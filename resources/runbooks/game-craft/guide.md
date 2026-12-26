@@ -22,6 +22,7 @@ Work out where the game is, then name the skill to open in the helper's brief. N
   - Weak hits, screen shake, low health warning: gamedev-craft-feedback.
   - Light, glow, colors, HUD size: gamedev-craft-visual-readability.
   - Stutter, frame rate: gamedev-craft-frame-pacing.
+  - Choosing languages, translating, text shown as boxes or cut off: game-languages.
   - Test tools, tester reports, where players quit: gamedev-craft-playtesting.
   - Milestones, asset records, release checks, patch notes: gamedev-craft-shipping.
 
@@ -35,6 +36,8 @@ These skills say what makes a game good. Open them the same way, still never mor
 - Voices and recording: game-voice.
 - Memory, long pauses, crashes on small computers: game-memory-and-stutter.
 - A build that feels wrong and nobody knows why: read the game-fun guide yourself first.
+
+Ask once which languages the game should speak, before the look and the engine are settled, unless `answers.gameLanguages` in `game/journey.json` says. "Not sure yet" is a fine answer. Either way, the first helper that puts words on screen opens game-languages and keeps every word in language files, because adding that late is slow.
 
 ## Pick one recipe for each job
 

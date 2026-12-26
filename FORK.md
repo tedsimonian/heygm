@@ -16,6 +16,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Game craft.** Added a runbook with 19 game skills from gamedev-craft and our own job recipes and design lessons, and a second one for "this is not fun".
 - **Game checks.** HeyGM builds, tests and plays a game with a map before it asks the person to accept a version (`docs/game-map.md`).
 - **The GM.** The agent the person talks to is called the GM in every language.
+- **Game languages.** Added our own skill, `game-languages`, with a checker for a game's translation files.
 
 ## Not changed yet
 
