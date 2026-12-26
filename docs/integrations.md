@@ -498,8 +498,21 @@ and every other tool of that server counts as paid,
 one the server adds later included,
 since a server's own marks do not say what costs money:
 ElevenLabs marks its paid tools read-only.
-A paid action always asks, and its card says it may cost credits or money.
-The one place that decides it is `cover` (`src/core/yeses/outsideYeses.ts`), before any saved yes, group rule or screen, and after the crew's mode.
+A paid action asks unless the person's limit for paid jobs lets it go, and its card says it may use credits or cost money.
+The one place that decides it is `cover` (`src/core/yeses/outsideYeses.ts`), before any saved yes, group rule or screen, and after the crew's mode, so under Ask first every paid call asks.
+
+A crewmate's paid call goes without a card where the app knows its price and `paidJobAsks` lets that price go (`src/shared/paidJobs.ts`; `docs/game-assets.md`, "Paid jobs").
+`paid.jobs` on the entry reads what a call buys from its input: ElevenLabs' speech by its characters, its sound effects by their seconds, and its music by the length the call names.
+Every other paid tool, and a call whose input leaves the amount open, has no known price and asks.
+What a task spends that way since the person's last yes adds up in `paid-spend.json`,
+0600 beside `mcp.json` (`PaidLimit`,
+`src/core/integrations/paidLimit.ts`),
+so many small calls ask once they pass the limit together,
+and an unreadable file asks.
+A call counts before it runs, whatever it then answers.
+The first mate's and a panel's paid calls always ask, since neither has a task to add them up in.
+The answer tells the crewmate the price to report, and the audit stream names the approval `none` for such a call, since no yes let it go.
+
 Its card offers only Only this time and Not now,
 Settings shows a Costs credits badge with a rule that cannot be pressed,
 a group press leaves it out,

@@ -1416,7 +1416,7 @@
   "settingsIntegrationsGameTools": "게임 도구",
   "settingsIntegrationsGroupAddedLater": "나중에 추가됨: {rule}",
   "settingsIntegrationsGroupAllDestructive": "파괴적인 동작은 각자의 규칙을 유지해요. 각 줄에서 설정하세요",
-  "settingsIntegrationsGroupAllPaid": "유료 동작은 항상 물어봐요",
+  "settingsIntegrationsGroupAllPaid": "유료 동작은 유료 작업 한도에 따라 물어봐요",
   "settingsIntegrationsGroupChanges": "변경",
   "settingsIntegrationsGroupDestructive": {
     "plural": "count",
@@ -1441,7 +1441,7 @@
   "settingsIntegrationsMcpAdd": "MCP 서버",
   "settingsIntegrationsMoveProjects": "{account} 계정으로 옮기고 제거",
   "settingsIntegrationsPaid": "크레딧 사용",
-  "settingsIntegrationsPaidNote": "비용이 들 수 있어서 항상 물어봐요",
+  "settingsIntegrationsPaidNote": "비용이 들 수 있어서 유료 작업 한도에 따라 물어봐요",
   "settingsIntegrationsPauseDetail": "다시 시작할 때까지 아무도 쓸 수 없어요",
   "settingsIntegrationsPaused": "일시 정지됨",
   "settingsIntegrationsPlace": "여기서 항상 허용",

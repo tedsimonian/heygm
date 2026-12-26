@@ -1521,7 +1521,7 @@
   "settingsIntegrationsGameTools": "Инструменты для игр",
   "settingsIntegrationsGroupAddedLater": "Добавленные позже: {rule}",
   "settingsIntegrationsGroupAllDestructive": "Каждое разрушительное действие сохраняет своё правило; задайте его в его собственной строке",
-  "settingsIntegrationsGroupAllPaid": "Платные действия всегда спрашивают вас",
+  "settingsIntegrationsGroupAllPaid": "Ваш лимит на платные работы решает, когда платные действия спрашивают вас",
   "settingsIntegrationsGroupChanges": "Изменения",
   "settingsIntegrationsGroupDestructive": {
     "plural": "count",
@@ -1552,7 +1552,7 @@
   "settingsIntegrationsMcpAdd": "Сервер MCP",
   "settingsIntegrationsMoveProjects": "Перенести на аккаунт {account} и удалить",
   "settingsIntegrationsPaid": "Тратит кредиты",
-  "settingsIntegrationsPaidNote": "Это может стоить денег, поэтому всегда спрашивает вас",
+  "settingsIntegrationsPaidNote": "Это может стоить денег, поэтому ваш лимит на платные работы решает, когда спрашивать вас",
   "settingsIntegrationsPauseDetail": "Никто не обращается к ней, пока вы её не возобновите",
   "settingsIntegrationsPaused": "на паузе",
   "settingsIntegrationsPlace": "Всегда разрешено здесь",

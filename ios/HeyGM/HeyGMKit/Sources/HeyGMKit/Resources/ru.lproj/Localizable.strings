@@ -920,7 +920,7 @@
 "cardHeadingWhatChanged" = "Что изменилось";
 "cardHeadingWhy" = "Зачем";
 "cardIntegrationAskAccount" = "Выполнен вход как %1$@.";
-"cardIntegrationAskPaid" = "Это может потратить ваши кредиты %1$@ или стоить денег, поэтому спрашивает каждый раз.";
+"cardIntegrationAskPaid" = "Это может потратить ваши кредиты %1$@ или стоить денег.";
 "cardKnowledgeConceptRef" = "Понятие %1$@: %2$@";
 "cardKnowledgeFindingRef" = "Вывод %1$@: %2$@";
 "cardKnowledgeRetired" = "Отозвано";
@@ -7156,7 +7156,7 @@
 "settingsIntegrationsGameTools" = "Инструменты для игр";
 "settingsIntegrationsGroupAddedLater" = "Добавленные позже: %1$@";
 "settingsIntegrationsGroupAllDestructive" = "Каждое разрушительное действие сохраняет своё правило; задайте его в его собственной строке";
-"settingsIntegrationsGroupAllPaid" = "Платные действия всегда спрашивают вас";
+"settingsIntegrationsGroupAllPaid" = "Ваш лимит на платные работы решает, когда платные действия спрашивают вас";
 "settingsIntegrationsGroupChanges" = "Изменения";
 "settingsIntegrationsGroupMixed" = "Смешанно: разрешено %1$@ из %2$@";
 "settingsIntegrationsGroupNoneOn" = "Включите действие, чтобы изменить одобрение этой группы";
@@ -7173,7 +7173,7 @@
 "settingsIntegrationsMcpAdd" = "Сервер MCP";
 "settingsIntegrationsMoveProjects" = "Перенести на аккаунт %1$@ и удалить";
 "settingsIntegrationsPaid" = "Тратит кредиты";
-"settingsIntegrationsPaidNote" = "Это может стоить денег, поэтому всегда спрашивает вас";
+"settingsIntegrationsPaidNote" = "Это может стоить денег, поэтому ваш лимит на платные работы решает, когда спрашивать вас";
 "settingsIntegrationsPauseDetail" = "Никто не обращается к ней, пока вы её не возобновите";
 "settingsIntegrationsPaused" = "на паузе";
 "settingsIntegrationsPlace" = "Всегда разрешено здесь";
