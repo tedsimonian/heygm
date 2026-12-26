@@ -369,7 +369,8 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 			slow = 0;
 			detail--;
 			if (detail === 0) sun.castShadow = false;
-			w = 0;
+			w = 0; // Makes resize() set the new number of pixels
+			resize();
 		}
 		frame(paused ? 0 : dt);
 	};
