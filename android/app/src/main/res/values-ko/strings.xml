@@ -1085,7 +1085,7 @@
     <string name="cardHeadingWhatChanged">바뀐 점</string>
     <string name="cardHeadingWhy">이유</string>
     <string name="cardIntegrationAskAccount">%1$s(으)로 로그인됨.</string>
-    <string name="cardIntegrationAskPaid">%1$s 크레딧을 쓰거나 비용이 들 수 있어서 매번 물어봐요.</string>
+    <string name="cardIntegrationAskPaid">%1$s 크레딧을 쓰거나 비용이 들 수 있어요.</string>
     <string name="cardKnowledgeConceptRef">개념 %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">발견 %1$s: %2$s</string>
     <string name="cardKnowledgeRetired">폐기됨</string>
@@ -7993,7 +7993,7 @@
     <string name="settingsIntegrationsGameTools">게임 도구</string>
     <string name="settingsIntegrationsGroupAddedLater">나중에 추가됨: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">파괴적인 동작은 각자의 규칙을 유지해요. 각 줄에서 설정하세요</string>
-    <string name="settingsIntegrationsGroupAllPaid">유료 동작은 항상 물어봐요</string>
+    <string name="settingsIntegrationsGroupAllPaid">유료 동작은 유료 작업 한도에 따라 물어봐요</string>
     <string name="settingsIntegrationsGroupChanges">변경</string>
     <plurals name="settingsIntegrationsGroupDestructive">
         <item quantity="other">파괴적인 동작 %1$s개는 각자의 규칙을 유지해요</item>
@@ -8016,7 +8016,7 @@
     <string name="settingsIntegrationsMcpAdd">MCP 서버</string>
     <string name="settingsIntegrationsMoveProjects">%1$s 계정으로 옮기고 제거</string>
     <string name="settingsIntegrationsPaid">크레딧 사용</string>
-    <string name="settingsIntegrationsPaidNote">비용이 들 수 있어서 항상 물어봐요</string>
+    <string name="settingsIntegrationsPaidNote">비용이 들 수 있어서 유료 작업 한도에 따라 물어봐요</string>
     <string name="settingsIntegrationsPauseDetail">다시 시작할 때까지 아무도 쓸 수 없어요</string>
     <string name="settingsIntegrationsPaused">일시 정지됨</string>
     <string name="settingsIntegrationsPlace">여기서 항상 허용</string>
