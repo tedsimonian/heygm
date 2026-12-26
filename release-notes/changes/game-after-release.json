@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "game-after-release",
+      "kind": "feature",
+      "title": "Look after your game once people play it",
+      "body": "Ask for help with crashes, reviews or an update. The crew adds crash reports that ask the player first, joins reports of the same crash, lists what to fix first, and writes patch notes that fit your store. You send the update yourself.",
+      "area": "crewmates",
+      "noPicture": "The help is in how the crew builds a game, so no screen of the app changes.",
+      "noDocsSite": "The docs site here is the original app's and is not published.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

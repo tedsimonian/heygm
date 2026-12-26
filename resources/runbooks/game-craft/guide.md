@@ -25,6 +25,9 @@ Work out where the game is, then name the skill to open in the helper's brief. N
   - Choosing languages, translating, text shown as boxes or cut off: game-languages.
   - Test tools, tester reports, where players quit: gamedev-craft-playtesting.
   - Milestones, asset records, release checks, patch notes: gamedev-craft-shipping.
+  - Before the first public build, and when the game crashes for players: game-crash-reports.
+  - Reviews, players' messages, what to fix first after release: game-player-feedback.
+  - Sending out an update, going back to the version before, patch notes for a store: game-updates.
 
 A skill suits any engine. Tell the helper which engine the project uses, or that it uses none. Skip browser advice unless the game runs in a browser. Skip a skill the game does not need: a puzzle game may have no use for loot or encounters.
 The numbers in a skill are starting points. Tune them to this game, and never call one a target.
