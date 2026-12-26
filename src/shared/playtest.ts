@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { EngineId } from "./engines";
 import { engineHereSchema } from "./engines";
 
 /**
@@ -298,3 +299,16 @@ export const playtestViewSchema = z.strictObject({
   ),
 });
 export type PlaytestView = z.infer<typeof playtestViewSchema>;
+
+/** Game tests as the window asks for them (`FirstmateApi`): each answer is the whole view. */
+export type PlaytestApi = {
+  get: () => Promise<PlaytestView>;
+  /** The person's yes or no to looking for engines; yes looks again. */
+  look: (may: boolean) => Promise<PlaytestView>;
+  /** The folder an engine is in; null forgets it. */
+  place: (engine: EngineId, folder: string | null) => Promise<PlaytestView>;
+  answer: (ask: string, answer: PlaytestAnswer) => Promise<PlaytestView>;
+  /** Asks again before the next test of this game. */
+  forget: (game: string) => Promise<PlaytestView>;
+  onChanged: (listener: (view: PlaytestView) => void) => () => void;
+};
