@@ -112,7 +112,7 @@ describe("suggestEngines", () => {
   });
 
   it("never suggests an engine that cannot make a version the game needs", () => {
-    for (const platform of ["web", "windows", "linux", "android"] as const)
+    for (const platform of ["web", "windows", "linux", "android", "console"] as const)
       for (const genre of ["action2d", "rpg2d", "story", "action3d"] as const) {
         const answers: PathAnswers = { genre, platforms: [platform] };
         const { top: first, second, also } = suggestEngines({ answers });
@@ -120,6 +120,27 @@ describe("suggestEngines", () => {
           if (id)
             expect(engineNotes(id, { answers }).map((n) => n.kind)).not.toContain("no-target");
       }
+  });
+});
+
+describe("a console game", () => {
+  it("gets an engine whose makers support consoles before one that needs outside help", () => {
+    const answers: PathAnswers = {
+      genre: "action2d",
+      look: "2d",
+      platforms: ["windows", "console"],
+    };
+    const { top: first, second } = suggestEngines({ answers });
+    for (const id of [first, second]) expect(id && ENGINES[id].targets.console).toBe(2);
+  });
+
+  it("is told when an engine needs outside help for it, and when it cannot be made", () => {
+    const kinds = (id: "godot" | "renpy" | "unity" | "twine") =>
+      engineNotes(id, { answers: { platforms: ["console"] } }).map((note) => note.kind);
+    expect(kinds("godot")).toEqual(["console-help"]);
+    expect(kinds("renpy")).toEqual(["console-help"]);
+    expect(kinds("unity")).not.toContain("console-help");
+    expect(kinds("twine")).toContain("no-target");
   });
 });
 

@@ -2970,6 +2970,7 @@
     <string name="gameCheckPlatforms">We know where people will play</string>
     <string name="gameCheckRough">Someone wants to play the rough game again</string>
     <string name="gameCheckStyle">You picked a style</string>
+    <string name="gameConsoleNote">A console maker, such as Nintendo, Sony or Microsoft, must accept you first. Make the computer version first, so you can play and test while you wait.</string>
     <string name="gameContinue">Continue</string>
     <string name="gameCreate">Start</string>
     <string name="gameDemoTitle">Do new people enjoy your demo?</string>
@@ -3073,6 +3074,7 @@
     <string name="gameNewWhy">We go one small step at a time. You can change any answer later.</string>
     <string name="gameNotKept">These files are not in your project\'s history yet. Commit them so helpers can read them.</string>
     <string name="gameNotSure">Not sure yet</string>
+    <string name="gameNoteConsole">A console version needs help from outside.</string>
     <string name="gameNoteExperimental">Test this version early, support is new: %1$s</string>
     <string name="gameNoteGenre">It is not made for this kind of game.</string>
     <string name="gameNoteGodotWeb">For the web, use its own language GDScript, not C#.</string>
@@ -3120,6 +3122,7 @@
     <string name="gamePlanWhole">Plan the whole game with the GM</string>
     <string name="gamePlanWhy">Now you decide how big the whole game is, and what to leave out if time runs out.</string>
     <string name="gamePlatformAndroid">Android phone</string>
+    <string name="gamePlatformConsole">Console</string>
     <string name="gamePlatformWeb">Web link</string>
     <string name="gamePlatformsTitle">Where should people play it?</string>
     <string name="gamePlatformsWhy">Pick none if you are not sure yet. A web link is the easiest to share.</string>

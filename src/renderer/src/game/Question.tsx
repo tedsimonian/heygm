@@ -205,6 +205,9 @@ function Body({ question, game, value, onReady }: BodyProps) {
           {value.platforms?.includes("android") && (
             <p className="fm-game-note">{m.gameAndroidNote()}</p>
           )}
+          {value.platforms?.includes("console") && (
+            <p className="fm-game-note">{m.gameConsoleNote()}</p>
+          )}
         </>
       );
     case "gameLanguages":

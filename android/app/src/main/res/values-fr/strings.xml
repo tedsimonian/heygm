@@ -3074,6 +3074,7 @@
     <string name="gameCheckPlatforms">Nous savons où l’on y jouera</string>
     <string name="gameCheckRough">Quelqu’un veut rejouer au jeu brut</string>
     <string name="gameCheckStyle">Vous avez choisi un style</string>
+    <string name="gameConsoleNote">Un fabricant de consoles, comme Nintendo, Sony ou Microsoft, doit d’abord vous accepter. Faites d’abord la version ordinateur, pour jouer et tester en attendant.</string>
     <string name="gameContinue">Continuer</string>
     <string name="gameCreate">Commencer</string>
     <string name="gameDemoTitle">Les nouveaux joueurs aiment-ils votre démo ?</string>
@@ -3177,6 +3178,7 @@
     <string name="gameNewWhy">Nous avançons par petites étapes. Vous pourrez changer chaque réponse plus tard.</string>
     <string name="gameNotKept">Ces fichiers ne sont pas encore dans l’historique de votre projet. Faites un commit pour que les assistants puissent les lire.</string>
     <string name="gameNotSure">Je ne sais pas encore</string>
+    <string name="gameNoteConsole">Une version console demande une aide extérieure.</string>
     <string name="gameNoteExperimental">Testez cette version tôt, sa prise en charge est récente : %1$s</string>
     <string name="gameNoteGenre">Il n’est pas conçu pour ce genre de jeu.</string>
     <string name="gameNoteGodotWeb">Pour le web, utilisez son propre langage GDScript, pas C#.</string>
@@ -3224,6 +3226,7 @@
     <string name="gamePlanWhole">Planifier le jeu entier avec le GM</string>
     <string name="gamePlanWhy">Vous décidez maintenant de la taille du jeu entier et de ce qu’on enlève si le temps manque.</string>
     <string name="gamePlatformAndroid">Téléphone Android</string>
+    <string name="gamePlatformConsole">Console</string>
     <string name="gamePlatformWeb">Lien web</string>
     <string name="gamePlatformsTitle">Où doit-on pouvoir y jouer ?</string>
     <string name="gamePlatformsWhy">Ne choisissez rien si vous ne savez pas encore. Un lien web est le plus facile à partager.</string>

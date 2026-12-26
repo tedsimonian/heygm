@@ -2654,6 +2654,7 @@ gameCheckPitch
 gameCheckPlatforms		
 gameCheckRough		
 gameCheckStyle		
+gameConsoleNote		
 gameContinue		
 gameCreate		
 gameDemoTitle		
@@ -2757,6 +2758,7 @@ gameNewTitle
 gameNewWhy		
 gameNotKept		
 gameNotSure		
+gameNoteConsole		
 gameNoteExperimental	place	
 gameNoteGenre		
 gameNoteGodotWeb		
@@ -2804,6 +2806,7 @@ gamePlanTitle
 gamePlanWhole		
 gamePlanWhy		
 gamePlatformAndroid		
+gamePlatformConsole		
 gamePlatformWeb		
 gamePlatformsTitle		
 gamePlatformsWhy		

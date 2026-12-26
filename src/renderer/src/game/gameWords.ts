@@ -60,12 +60,14 @@ export const PLATFORM_WORDS = {
   windows: WINDOWS,
   linux: LINUX,
   android: m.gamePlatformAndroid,
+  console: m.gamePlatformConsole,
 };
 export const TARGET_WORDS: Partial<Words<EngineTarget>> = {
   web: m.gamePlatformWeb,
   windows: WINDOWS,
   linux: LINUX,
   mobile: m.gamePlatformAndroid,
+  console: m.gamePlatformConsole,
 };
 export const targetWord = (target: EngineTarget) => TARGET_WORDS[target]?.() ?? target;
 
@@ -208,6 +210,8 @@ export function noteWords(note: EngineNote): string {
       return m.gameNoteHeavy();
     case "gdscript-web":
       return m.gameNoteGodotWeb();
+    case "console-help":
+      return m.gameNoteConsole();
     case "used-before":
       return m.gameNoteUsed();
   }

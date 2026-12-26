@@ -3386,6 +3386,7 @@
     <string name="gameCheckPlatforms">نعرف أين سيلعب الناس</string>
     <string name="gameCheckRough">هناك من يريد أن يلعب اللعبة الأولية مرة أخرى</string>
     <string name="gameCheckStyle">تم اختيار الأسلوب</string>
+    <string name="gameConsoleNote">يجب أن توافق عليك أولًا الشركة المصنّعة للجهاز، مثل Nintendo أو Sony أو Microsoft. اصنع نسخة الحاسوب أولًا لتلعب وتختبر أثناء الانتظار.</string>
     <string name="gameContinue">متابعة</string>
     <string name="gameCreate">بدء</string>
     <string name="gameDemoTitle">هل يستمتع اللاعبون الجدد بالعرض التجريبي؟</string>
@@ -3489,6 +3490,7 @@
     <string name="gameNewWhy">نمضي خطوة صغيرة في كل مرة. يمكنك تغيير أي إجابة لاحقًا.</string>
     <string name="gameNotKept">هذه الملفات ليست في سجل مشروعك بعد. نفّذ commit لها كي يتمكن المساعدون من قراءتها.</string>
     <string name="gameNotSure">لست متأكدًا بعد</string>
+    <string name="gameNoteConsole">تحتاج نسخة أجهزة الألعاب إلى مساعدة خارجية.</string>
     <string name="gameNoteExperimental">اختبر هذه النسخة مبكرًا، فدعمها جديد: %1$s</string>
     <string name="gameNoteGenre">ليس مصممًا لهذا النوع من الألعاب.</string>
     <string name="gameNoteGodotWeb">للويب، استخدم لغته الخاصة GDScript وليس C#.</string>
@@ -3536,6 +3538,7 @@
     <string name="gamePlanWhole">التخطيط للعبة كاملة مع GM</string>
     <string name="gamePlanWhy">الآن تقرر حجم اللعبة كاملة، وما الذي نحذفه إن ضاق الوقت.</string>
     <string name="gamePlatformAndroid">هاتف Android</string>
+    <string name="gamePlatformConsole">جهاز ألعاب منزلي</string>
     <string name="gamePlatformWeb">رابط ويب</string>
     <string name="gamePlatformsTitle">أين يجب أن يلعبها الناس؟</string>
     <string name="gamePlatformsWhy">لا تختر شيئًا إن لم تكن متأكدًا بعد. رابط الويب هو الأسهل في المشاركة.</string>

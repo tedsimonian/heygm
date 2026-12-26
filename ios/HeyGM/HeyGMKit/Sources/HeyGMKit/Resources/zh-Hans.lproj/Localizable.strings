@@ -2551,6 +2551,7 @@
 "gameCheckPlatforms" = "我们知道大家会在哪里玩";
 "gameCheckRough" = "有人想再玩一次粗略版";
 "gameCheckStyle" = "你已选好风格";
+"gameConsoleNote" = "任天堂、索尼、微软等主机厂商要先批准你。先做电脑版，等待期间就可以边玩边测试。";
 "gameContinue" = "继续";
 "gameCreate" = "开始";
 "gameDemoTitle" = "新玩家喜欢你的演示版吗？";
@@ -2654,6 +2655,7 @@
 "gameNewWhy" = "我们一小步一小步来。每个答案以后都能改。";
 "gameNotKept" = "这些文件还没有进入项目的历史记录。请提交它们，帮手才能读到。";
 "gameNotSure" = "还不确定";
+"gameNoteConsole" = "主机版需要外部的帮助。";
 "gameNoteExperimental" = "请尽早测试这个版本，对它的支持还很新：%1$@";
 "gameNoteGenre" = "它不是为这类游戏设计的。";
 "gameNoteGodotWeb" = "做网页版时，请用它自己的语言 GDScript，不要用 C#。";
@@ -2701,6 +2703,7 @@
 "gamePlanWhole" = "和 GM 一起规划整个游戏";
 "gamePlanWhy" = "现在由你决定整个游戏有多大，时间不够时先去掉什么。";
 "gamePlatformAndroid" = "Android 手机";
+"gamePlatformConsole" = "游戏主机";
 "gamePlatformWeb" = "网页链接";
 "gamePlatformsTitle" = "大家应该在哪里玩？";
 "gamePlatformsWhy" = "还不确定就什么都不选。网页链接最容易分享。";

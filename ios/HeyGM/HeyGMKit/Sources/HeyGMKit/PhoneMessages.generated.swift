@@ -2660,6 +2660,7 @@ public enum PhoneMessages {
     public static func `gameCheckPlatforms`() -> String { PhoneWords.format("gameCheckPlatforms", []) }
     public static func `gameCheckRough`() -> String { PhoneWords.format("gameCheckRough", []) }
     public static func `gameCheckStyle`() -> String { PhoneWords.format("gameCheckStyle", []) }
+    public static func `gameConsoleNote`() -> String { PhoneWords.format("gameConsoleNote", []) }
     public static func `gameContinue`() -> String { PhoneWords.format("gameContinue", []) }
     public static func `gameCreate`() -> String { PhoneWords.format("gameCreate", []) }
     public static func `gameDemoTitle`() -> String { PhoneWords.format("gameDemoTitle", []) }
@@ -2763,6 +2764,7 @@ public enum PhoneMessages {
     public static func `gameNewWhy`() -> String { PhoneWords.format("gameNewWhy", []) }
     public static func `gameNotKept`() -> String { PhoneWords.format("gameNotKept", []) }
     public static func `gameNotSure`() -> String { PhoneWords.format("gameNotSure", []) }
+    public static func `gameNoteConsole`() -> String { PhoneWords.format("gameNoteConsole", []) }
     public static func `gameNoteExperimental`(`place`: String) -> String { PhoneWords.format("gameNoteExperimental", [`place`]) }
     public static func `gameNoteGenre`() -> String { PhoneWords.format("gameNoteGenre", []) }
     public static func `gameNoteGodotWeb`() -> String { PhoneWords.format("gameNoteGodotWeb", []) }
@@ -2810,6 +2812,7 @@ public enum PhoneMessages {
     public static func `gamePlanWhole`() -> String { PhoneWords.format("gamePlanWhole", []) }
     public static func `gamePlanWhy`() -> String { PhoneWords.format("gamePlanWhy", []) }
     public static func `gamePlatformAndroid`() -> String { PhoneWords.format("gamePlatformAndroid", []) }
+    public static func `gamePlatformConsole`() -> String { PhoneWords.format("gamePlatformConsole", []) }
     public static func `gamePlatformWeb`() -> String { PhoneWords.format("gamePlatformWeb", []) }
     public static func `gamePlatformsTitle`() -> String { PhoneWords.format("gamePlatformsTitle", []) }
     public static func `gamePlatformsWhy`() -> String { PhoneWords.format("gamePlatformsWhy", []) }
@@ -13189,6 +13192,7 @@ extension PhoneWords {
         "gameCheckPlatforms": [],
         "gameCheckRough": [],
         "gameCheckStyle": [],
+        "gameConsoleNote": [],
         "gameContinue": [],
         "gameCreate": [],
         "gameDemoTitle": [],
@@ -13292,6 +13296,7 @@ extension PhoneWords {
         "gameNewWhy": [],
         "gameNotKept": [],
         "gameNotSure": [],
+        "gameNoteConsole": [],
         "gameNoteExperimental": ["place"],
         "gameNoteGenre": [],
         "gameNoteGodotWeb": [],
@@ -13339,6 +13344,7 @@ extension PhoneWords {
         "gamePlanWhole": [],
         "gamePlanWhy": [],
         "gamePlatformAndroid": [],
+        "gamePlatformConsole": [],
         "gamePlatformWeb": [],
         "gamePlatformsTitle": [],
         "gamePlatformsWhy": [],

@@ -2551,6 +2551,7 @@
 "gameCheckPlatforms" = "Wir wissen, wo man es spielen wird";
 "gameCheckRough" = "Jemand will das rohe Spiel noch einmal spielen";
 "gameCheckStyle" = "Du hast einen Stil gewählt";
+"gameConsoleNote" = "Ein Konsolenhersteller wie Nintendo, Sony oder Microsoft muss dich zuerst zulassen. Mach zuerst die Computerversion, dann kannst du spielen und testen, während du wartest.";
 "gameContinue" = "Weiter";
 "gameCreate" = "Starten";
 "gameDemoTitle" = "Haben neue Leute Spaß an deiner Demo?";
@@ -2654,6 +2655,7 @@
 "gameNewWhy" = "Wir gehen einen kleinen Schritt nach dem anderen. Jede Antwort kannst du später ändern.";
 "gameNotKept" = "Diese Dateien sind noch nicht im Verlauf deines Projekts. Committe sie, damit Helfer sie lesen können.";
 "gameNotSure" = "Noch nicht sicher";
+"gameNoteConsole" = "Für eine Konsolenversion brauchst du Hilfe von außen.";
 "gameNoteExperimental" = "Teste diese Version früh, die Unterstützung ist neu: %1$@";
 "gameNoteGenre" = "Sie ist nicht für diese Art Spiel gemacht.";
 "gameNoteGodotWeb" = "Nimm fürs Web ihre eigene Sprache GDScript, nicht C#.";
@@ -2701,6 +2703,7 @@
 "gamePlanWhole" = "Das ganze Spiel mit dem GM planen";
 "gamePlanWhy" = "Jetzt entscheidest du, wie groß das ganze Spiel wird und was wegfällt, wenn die Zeit knapp wird.";
 "gamePlatformAndroid" = "Android-Handy";
+"gamePlatformConsole" = "Konsole";
 "gamePlatformWeb" = "Weblink";
 "gamePlatformsTitle" = "Wo soll man es spielen können?";
 "gamePlatformsWhy" = "Wähl nichts, wenn du noch nicht sicher bist. Ein Weblink lässt sich am leichtesten teilen.";

@@ -3178,6 +3178,7 @@
     <string name="gameCheckPlatforms">Мы знаем, где в неё будут играть</string>
     <string name="gameCheckRough">Кто-то хочет сыграть в черновую игру ещё раз</string>
     <string name="gameCheckStyle">Вы выбрали стиль</string>
+    <string name="gameConsoleNote">Производитель консоли, например Nintendo, Sony или Microsoft, должен сначала вас принять. Сделайте сначала версию для компьютера, чтобы играть и проверять, пока ждёте.</string>
     <string name="gameContinue">Продолжить</string>
     <string name="gameCreate">Начать</string>
     <string name="gameDemoTitle">Нравится ли демо новым людям?</string>
@@ -3281,6 +3282,7 @@
     <string name="gameNewWhy">Мы идём маленькими шагами. Любой ответ можно изменить позже.</string>
     <string name="gameNotKept">Этих файлов ещё нет в истории проекта. Сделайте коммит, чтобы помощники могли их прочитать.</string>
     <string name="gameNotSure">Пока не знаю</string>
+    <string name="gameNoteConsole">Для консольной версии нужна помощь со стороны.</string>
     <string name="gameNoteExperimental">Проверьте эту версию заранее, её поддержка появилась недавно: %1$s</string>
     <string name="gameNoteGenre">Он не создан для таких игр.</string>
     <string name="gameNoteGodotWeb">Для веба берите его собственный язык GDScript, а не C#.</string>
@@ -3328,6 +3330,7 @@
     <string name="gamePlanWhole">Спланировать всю игру с GM</string>
     <string name="gamePlanWhy">Теперь вы решаете, какой большой будет вся игра и что убрать, если не хватит времени.</string>
     <string name="gamePlatformAndroid">Телефон Android</string>
+    <string name="gamePlatformConsole">Консоль</string>
     <string name="gamePlatformWeb">Веб-ссылка</string>
     <string name="gamePlatformsTitle">Где в неё можно будет играть?</string>
     <string name="gamePlatformsWhy">Не выбирайте ничего, если пока не знаете. Веб-ссылкой делиться проще всего.</string>

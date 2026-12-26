@@ -46,6 +46,8 @@ Every answer is optional and comes from a closed list, except the idea, what hap
 - The game's languages keep the order they were picked in, and the first is the language the game is written in.
   The screen offers the common ones, and the file may name any language tag.
 - A picture the person did not make is kept as a reference for the mood only, and the look page says never to ship or copy it.
+- Console is one choice, and a note says that the console maker must accept the person first and that the computer version comes before it.
+  An engine that reaches consoles only with outside help says so.
 - No question is about money, tax or law.
 
 ## The engine step

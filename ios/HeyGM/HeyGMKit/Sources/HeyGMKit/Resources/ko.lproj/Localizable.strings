@@ -2551,6 +2551,7 @@
 "gameCheckPlatforms" = "사람들이 어디서 플레이할지 알아요";
 "gameCheckRough" = "누군가 초벌 게임을 다시 하고 싶어 해요";
 "gameCheckStyle" = "스타일을 골랐어요";
+"gameConsoleNote" = "Nintendo, Sony, Microsoft 같은 콘솔 제조사의 승인을 먼저 받아야 해요. 컴퓨터 버전을 먼저 만들면 기다리는 동안 해 보고 시험할 수 있어요.";
 "gameContinue" = "계속";
 "gameCreate" = "시작";
 "gameDemoTitle" = "처음 하는 사람도 데모를 즐기나요?";
@@ -2654,6 +2655,7 @@
 "gameNewWhy" = "작은 단계를 하나씩 밟아요. 답은 언제든 나중에 바꿀 수 있어요.";
 "gameNotKept" = "이 파일들은 아직 프로젝트 기록에 없어요. 도우미가 읽을 수 있도록 커밋하세요.";
 "gameNotSure" = "아직 모르겠어요";
+"gameNoteConsole" = "콘솔 버전은 외부의 도움이 필요해요.";
 "gameNoteExperimental" = "지원이 새로 생겼으니 이 버전은 일찍 시험하세요: %1$@";
 "gameNoteGenre" = "이런 종류의 게임용이 아니에요.";
 "gameNoteGodotWeb" = "웹용으로는 C# 말고 자체 언어인 GDScript를 사용하세요.";
@@ -2701,6 +2703,7 @@
 "gamePlanWhole" = "GM과 게임 전체 계획하기";
 "gamePlanWhy" = "이제 게임 전체의 크기와 시간이 모자랄 때 뺄 것을 정해요.";
 "gamePlatformAndroid" = "Android 휴대폰";
+"gamePlatformConsole" = "콘솔 게임기";
 "gamePlatformWeb" = "웹 링크";
 "gamePlatformsTitle" = "어디에서 플레이하면 좋을까요?";
 "gamePlatformsWhy" = "아직 모르겠으면 아무것도 고르지 마세요. 웹 링크가 가장 공유하기 쉬워요.";

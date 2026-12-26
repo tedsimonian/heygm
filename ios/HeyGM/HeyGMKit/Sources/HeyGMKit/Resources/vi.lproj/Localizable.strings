@@ -2551,6 +2551,7 @@
 "gameCheckPlatforms" = "Chúng ta biết mọi người sẽ chơi ở đâu";
 "gameCheckRough" = "Có người muốn chơi lại bản thô";
 "gameCheckStyle" = "Bạn đã chọn phong cách";
+"gameConsoleNote" = "Hãng làm máy chơi game như Nintendo, Sony hay Microsoft phải chấp nhận bạn trước. Hãy làm bản máy tính trước để chơi và thử trong lúc chờ.";
 "gameContinue" = "Tiếp tục";
 "gameCreate" = "Bắt đầu";
 "gameDemoTitle" = "Người chơi mới có thích bản demo không?";
@@ -2654,6 +2655,7 @@
 "gameNewWhy" = "Chúng ta đi từng bước nhỏ. Bạn có thể đổi mọi câu trả lời sau.";
 "gameNotKept" = "Những tệp này chưa có trong lịch sử dự án của bạn. Hãy commit để các trợ lý đọc được.";
 "gameNotSure" = "Chưa chắc";
+"gameNoteConsole" = "Bản cho máy chơi game cần trợ giúp từ bên ngoài.";
 "gameNoteExperimental" = "Hãy thử sớm phiên bản này, hỗ trợ còn mới: %1$@";
 "gameNoteGenre" = "Nó không dành cho loại trò chơi này.";
 "gameNoteGodotWeb" = "Với web, hãy dùng ngôn ngữ riêng của nó là GDScript, không phải C#.";
@@ -2701,6 +2703,7 @@
 "gamePlanWhole" = "Lên kế hoạch cả trò chơi cùng GM";
 "gamePlanWhy" = "Giờ bạn quyết định cả trò chơi lớn đến đâu và bỏ gì nếu hết thời gian.";
 "gamePlatformAndroid" = "Điện thoại Android";
+"gamePlatformConsole" = "Máy chơi game";
 "gamePlatformWeb" = "Liên kết web";
 "gamePlatformsTitle" = "Mọi người nên chơi ở đâu?";
 "gamePlatformsWhy" = "Đừng chọn gì nếu bạn chưa chắc. Liên kết web dễ chia sẻ nhất.";

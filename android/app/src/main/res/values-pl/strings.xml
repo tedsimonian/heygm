@@ -3178,6 +3178,7 @@
     <string name="gameCheckPlatforms">Wiemy, gdzie ludzie będą grać</string>
     <string name="gameCheckRough">Ktoś chce znowu zagrać w surową grę</string>
     <string name="gameCheckStyle">Styl jest wybrany</string>
+    <string name="gameConsoleNote">Producent konsoli, na przykład Nintendo, Sony lub Microsoft, musi cię najpierw przyjąć. Zrób najpierw wersję na komputer, żeby grać i testować w czasie czekania.</string>
     <string name="gameContinue">Dalej</string>
     <string name="gameCreate">Zacznij</string>
     <string name="gameDemoTitle">Czy nowym osobom podoba się twoje demo?</string>
@@ -3281,6 +3282,7 @@
     <string name="gameNewWhy">Idziemy małymi krokami. Każdą odpowiedź możesz później zmienić.</string>
     <string name="gameNotKept">Tych plików nie ma jeszcze w historii projektu. Zrób commit, żeby pomocnicy mogli je przeczytać.</string>
     <string name="gameNotSure">Jeszcze nie wiem</string>
+    <string name="gameNoteConsole">Wersja na konsolę wymaga pomocy z zewnątrz.</string>
     <string name="gameNoteExperimental">Przetestuj tę wersję wcześnie, jej obsługa jest nowa: %1$s</string>
     <string name="gameNoteGenre">Nie jest stworzony do takich gier.</string>
     <string name="gameNoteGodotWeb">W wersji internetowej użyj jego własnego języka GDScript, a nie C#.</string>
@@ -3328,6 +3330,7 @@
     <string name="gamePlanWhole">Zaplanuj całą grę z GM</string>
     <string name="gamePlanWhy">Teraz decydujesz, jak duża będzie cała gra i co odpadnie, gdy zabraknie czasu.</string>
     <string name="gamePlatformAndroid">Telefon z Androidem</string>
+    <string name="gamePlatformConsole">Konsola</string>
     <string name="gamePlatformWeb">Link internetowy</string>
     <string name="gamePlatformsTitle">Gdzie ludzie mają w nią grać?</string>
     <string name="gamePlatformsWhy">Nie wybieraj nic, jeśli jeszcze nie wiesz. Link internetowy najłatwiej udostępnić.</string>

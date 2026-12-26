@@ -6,7 +6,7 @@ export const SKILLS = ["design", "code", "art", "release"] as const;
 export const SKILL_LEVELS = ["never", "little", "comfortable", "professional"] as const;
 export const PURPOSES = ["fun", "learn", "show", "sell"] as const;
 export const HOURS = ["few", "some", "many"] as const;
-export const PLATFORMS = ["web", "windows", "linux", "android"] as const;
+export const PLATFORMS = ["web", "windows", "linux", "android", "console"] as const;
 export const GENRES = [
   "action2d",
   "roguelike_survival2d",

@@ -26,7 +26,15 @@ export type EngineQuestion = {
 
 /** Something the person should know about an engine for this game; none changes the suggestion. */
 export type EngineNote =
-  | { kind: "wrong-look" | "wrong-genre" | "heavy" | "gdscript-web" | "used-before" }
+  | {
+      kind:
+        | "wrong-look"
+        | "wrong-genre"
+        | "heavy"
+        | "gdscript-web"
+        | "console-help"
+        | "used-before";
+    }
   | { kind: "no-target" | "experimental" | "wrapper"; target: EngineTarget };
 
 export type EngineSuggestion = {
@@ -158,7 +166,8 @@ export function engineNotes(id: EngineId, { answers, past = [] }: EngineQuestion
   const notes = misfits(facts, answers);
   const targets = targetsOf(answers);
   for (const target of targets) {
-    if (facts.targets[target] === 1) notes.push({ kind: "experimental", target });
+    if (facts.targets[target] === 1 && target === "console") notes.push({ kind: "console-help" });
+    else if (facts.targets[target] === 1) notes.push({ kind: "experimental", target });
     if (facts.targets[target] === 1.5) notes.push({ kind: "wrapper", target });
   }
   if (facts.heavy) notes.push({ kind: "heavy" });

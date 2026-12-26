@@ -50,6 +50,10 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       await page.locator("[data-game-skip]").click();
       await at(page, "idea/platforms");
       for (const id of ["web", "windows", "linux"]) await answer(page, id).check();
+      await answer(page, "console").check();
+      await expect(page.getByText(m.gameConsoleNote())).toBeVisible();
+      await picture(page, "2c-platforms");
+      await answer(page, "console").uncheck();
       await goOn(page);
       await at(page, "idea/gameLanguages");
       for (const id of ["ja", "en"]) await answer(page, id).check();

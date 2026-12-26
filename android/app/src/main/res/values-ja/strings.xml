@@ -2866,6 +2866,7 @@
     <string name="gameCheckPlatforms">どこで遊んでもらうか決まっています</string>
     <string name="gameCheckRough">ラフ版をもう一度遊びたい人がいます</string>
     <string name="gameCheckStyle">スタイルを選びました</string>
+    <string name="gameConsoleNote">任天堂、ソニー、マイクロソフトなどのゲーム機メーカーに、まず承認してもらう必要があります。先にパソコン版を作れば、待つ間も遊んで試せます。</string>
     <string name="gameContinue">続ける</string>
     <string name="gameCreate">始める</string>
     <string name="gameDemoTitle">初めての人はデモを楽しんでいますか？</string>
@@ -2969,6 +2970,7 @@
     <string name="gameNewWhy">小さな一歩ずつ進みます。どの答えもあとで変えられます。</string>
     <string name="gameNotKept">これらのファイルはまだプロジェクトの履歴にありません。ヘルパーが読めるようにコミットしてください。</string>
     <string name="gameNotSure">まだ分からない</string>
+    <string name="gameNoteConsole">家庭用ゲーム機版には外部の助けが必要です。</string>
     <string name="gameNoteExperimental">対応が新しいので、早めに試してください：%1$s</string>
     <string name="gameNoteGenre">この種類のゲーム向けではありません。</string>
     <string name="gameNoteGodotWeb">ウェブ向けには C# ではなく、独自の言語 GDScript を使ってください。</string>
@@ -3016,6 +3018,7 @@
     <string name="gamePlanWhole">GM とゲーム全体を計画する</string>
     <string name="gamePlanWhy">ゲーム全体の大きさと、時間が足りないときに削るものを決めます。</string>
     <string name="gamePlatformAndroid">Android スマートフォン</string>
+    <string name="gamePlatformConsole">家庭用ゲーム機</string>
     <string name="gamePlatformWeb">ウェブリンク</string>
     <string name="gamePlatformsTitle">どこで遊んでもらいますか？</string>
     <string name="gamePlatformsWhy">まだ分からなければ、何も選ばなくて大丈夫です。いちばん共有しやすいのはウェブリンクです。</string>
