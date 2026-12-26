@@ -1301,6 +1301,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the command reads each file whole in one process; past 256 MB it refuses, saying so, and the crewmate shrinks or splits the file",
     ),
   },
+  "src/core/gameAssets/packs.ts": {
+    PACK_FILES_MAX: physical(
+      "past 20,000 files one scan would run out of the command's time; it refuses, saying so, and the crewmate scans one folder inside at a time",
+    ),
+  },
   "src/shared/paidJobs.ts": {
     PAID_JOB_LIMIT_DEFAULT_USD: {
       rests: "consent",

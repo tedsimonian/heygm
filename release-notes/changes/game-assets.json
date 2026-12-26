@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "crewmates",
       "title": "Your crew keeps your game's art and sound in order",
-      "body": "Crewmates now keep every picture, 3D model, sound, song, voice and font in one art folder that suits any engine, with a record of where each came from and what its license allows. Files are checked before they are used, copied into your engine's project, and checked again before a release, and the game's credits are written for you. Settings → Intelligence has two new rows: ask before paid art or sound costs more than an amount, which starts at $1, and ask before every new 3D model. You also see a quick picture of a change before you approve it. Tasks on your other computers do not have this yet.",
+      "body": "Crewmates now keep every picture, 3D model, sound, song, voice, video and font in one art folder that suits any engine, with a record of where each came from and what its license allows. Files are checked before they are used, copied into your engine's project, and checked again before a release, and the game's credits are written for you. Point them at a folder of assets you bought, and they sort it, show what fits and bring in what you pick. Settings → Intelligence has two new rows: ask before paid art or sound costs more than an amount, which starts at $1, and ask before every new 3D model. You also see a quick picture of a change before you approve it. Tasks on your other computers do not have this yet.",
       "picture": {
         "dark": "game-assets-dark.webp",
         "light": "game-assets-light.webp",

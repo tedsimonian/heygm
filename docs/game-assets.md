@@ -5,7 +5,7 @@ How HeyGM keeps a game's art,
 animation,
 sound,
 music,
-voices and fonts:
+voices, video and fonts:
 one folder that suits any engine,
 a record of where each file came from,
 checks that need no model,
@@ -43,6 +43,7 @@ The app answers one thing: where the game's folder is, and the person's limit.
 | `art/ready/` | Checked files, one folder for each kind. Only the command writes here. |
 | `art/LICENSES/` | The full text of each license that asks for it. |
 | `art/assets.json` | One record for each asset. |
+| `art/.gdignore` | Nothing. It keeps Godot from loading the art folder a second time. |
 | `art/imports.json` | What the last import wrote in each engine folder. |
 
 The layout names no engine, so a game can change engines and keep its art.
@@ -51,7 +52,28 @@ A record this build cannot read is named and never dropped, and the command writ
 A record also keeps fields it does not know, so a newer build's fields survive an older build.
 
 An animated move's record can hold `timing`: when it starts, when it hits and when the player may act again, in milliseconds.
+A record keeps `refusals`, each reason the person said no to a try at that piece, and a new file under the same name keeps them.
 A music track's record can hold `mood`, one of the moods in `sound.md`.
+
+## Bringing in a pack
+
+A person can hand over files they already have, such as a folder of packs they bought.
+
+1. `scan <folder> --pack <name>` measures every file and writes a plan in the task's folder, outside the game, because it holds the folder's full path.
+   Each row has a suggested kind and name, read from the words in the file's path, and none is marked.
+2. The crewmate marks and corrects the rows the game needs.
+3. `bring <plan>` adds the marked rows, or with `--all` every file that passed, through the same check as `add`, and each record says which `pack` it came from.
+
+- The pack is only read, and so is the game until `bring`.
+- Both work on any folder the person named, on the computer the task runs on.
+  They refuse a whole home folder or drive, pass over links and hidden files, and stop past 20,000 files.
+- Packed files such as `.zip` are not opened; the answer says to unpack them into a new folder outside the game.
+- Formats `art/ready` does not take, such as `.psd`, `.blend` and `.gltf`, are counted with what to convert each to.
+- Files with the same content are counted once, and files the game already has are left out.
+- Each command stops after 40 seconds and says what is left, and running `bring` again goes on from there.
+- A bought file (`--origin purchased`) is recorded as not for AI tools unless `--no-ai false` is given, because Unity's Asset Store terms forbid its assets as AI input without consent.
+  The answer also says to keep bought files out of a public repository: Fab's license summary names a private one for sharing with collaborators.
+- Assets that an engine's own store window already put in the project have no record here, so `check --release` does not cover them.
 
 ## The checks
 
@@ -62,6 +84,7 @@ A music track's record can hold `mood`, one of the moods in `sound.md`.
 | Pictures | Whether the file is whole, its size against `max_picture_px`, whether frames divide it evenly, and for pixel art whether every solid pixel is in the palette. |
 | 3D models | Whether a GLB is whole and holds everything it needs, and its triangles against `max_triangles`. An FBX is only recognized, not measured. |
 | Sound | Whether the file is what its name says, and for WAV its length, loudest point and silence. |
+| Video | Whether the file is the MP4, WebM or Ogg Theora its name says. Its pictures and length are not measured. |
 | Fonts | Whether the file is a font. |
 | Every asset | Its name, its folder, its record, and whether it changed since it was recorded. |
 

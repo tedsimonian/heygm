@@ -20,6 +20,7 @@ import {
   type AssetRecord,
   AssetRefusal,
   CREDITS_FILE,
+  GODOT_IGNORE_FILE,
   nameProblem,
   parseRecord,
   RECORDS_FILE,
@@ -90,6 +91,8 @@ export async function initAssets(root: string): Promise<string[]> {
       await replaceFile(join(root, SOUND_STYLE_FILE), SOUND_STYLE_START);
       made.push(SOUND_STYLE_FILE);
     }
+    if (!(await there(join(root, GODOT_IGNORE_FILE))))
+      await replaceFile(join(root, GODOT_IGNORE_FILE), "");
     if (!(await readRecords(root))) {
       await writeRecords(root, NONE);
       made.push(RECORDS_FILE);
@@ -123,7 +126,8 @@ export async function addAsset(root: string, input: AddAsset): Promise<Added> {
   const source = await readInside(root, input.from, [root, ...input.roots], input.cwd);
   if ("problem" in source) throw new AssetRefusal(`${input.from} ${source.problem}.`);
   const file = readyPlace(input.record, ending);
-  const record = parseRecord({ ...input.record, file, checksum: checksumOf(source.bytes) });
+  const checksum = checksumOf(source.bytes);
+  const record = parseRecord({ ...input.record, file, checksum });
   const report = fileReport(source.bytes, ending, record, await readRules(root));
   if (report.errors.length > 0)
     throw new AssetRefusal(`${input.from} ${report.errors.join("; and ")}. Nothing was added.`);
@@ -148,6 +152,8 @@ export async function addAsset(root: string, input: AddAsset): Promise<Added> {
     if (records.bad.length > 0) await writeRecords(root, records);
     if (!("bytes" in standing) || checksumOf(standing.bytes) !== record.checksum)
       await replaceFile(place.path, source.bytes);
+    // The next try keeps why the earlier ones were refused.
+    if (before?.refusals) record.refusals = before.refusals;
     await writeRecords(root, {
       ...records,
       assets: [...records.assets.filter((asset) => asset.id !== id), record],
@@ -178,7 +184,13 @@ export async function updateAsset(
       if ("problem" in read) throw new AssetRefusal(`${before.file} ${read.problem}.`);
       checksum = checksumOf(read.bytes);
     }
-    const record = parseRecord({ ...before, ...changes, checksum });
+    // Each no is kept beside the ones before it, and a refused piece is a draft again.
+    const { refused, ...rest } = changes;
+    const refusals =
+      refused === undefined
+        ? {}
+        : { refusals: [...(before.refusals ?? []), refused], status: "draft" };
+    const record = parseRecord({ ...before, ...refusals, ...rest, checksum });
     await writeRecords(root, {
       ...records,
       assets: records.assets.map((asset) => (asset.id === id ? record : asset)),

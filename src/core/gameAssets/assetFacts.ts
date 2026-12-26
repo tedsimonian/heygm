@@ -41,6 +41,8 @@ export function fileReport(
   else if (ending === "fbx") fbxReport(bytes, report);
   else if (ending === "wav" || ending === "mp3" || ending === "ogg")
     soundReport(bytes, ending, wanted, report);
+  else if (ending === "mp4" || ending === "webm" || ending === "ogv")
+    videoReport(bytes, ending, report);
   else fontReport(bytes, ending, report);
   return report;
 }
@@ -373,6 +375,21 @@ const FONT_STARTS: Record<string, readonly string[]> = {
   otf: ["OTTO"],
   woff2: ["wOF2"],
 };
+
+/** Only what kind of file it is: its pictures and length are not measured. */
+function videoReport(bytes: Buffer, ending: "mp4" | "webm" | "ogv", report: FileReport): void {
+  const start = bytes.subarray(0, 4096);
+  const is = {
+    mp4: start.toString("latin1", 4, 8) === "ftyp" && start.toString("latin1", 8, 10) !== "qt",
+    webm: start.length > 4 && start.readUInt32BE(0) === 0x1a45dfa3 && start.includes("webm"),
+    ogv: start.toString("latin1", 0, 4) === "OggS" && start.includes("\x80theora", 0, "latin1"),
+  };
+  if (!is[ending])
+    report.errors.push(
+      ending === "ogv" ? "is not an Ogg Theora video" : `is not a .${ending} video`,
+    );
+  report.facts.megabytes = Math.round(bytes.length / 104_857.6) / 10;
+}
 
 function fontReport(bytes: Buffer, ending: string, report: FileReport): void {
   if (!FONT_STARTS[ending]?.includes(bytes.toString("latin1", 0, 4)))

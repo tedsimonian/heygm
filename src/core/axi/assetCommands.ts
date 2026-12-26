@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import {
   ASSETS_COMMAND,
   PAID_JOB_KINDS,
@@ -14,6 +15,7 @@ import { AxiError } from "axi-sdk-js";
 import type { Finding } from "../gameAssets/checks";
 import { ENGINE_IDS } from "../gameAssets/engines";
 import { LICENSE_IDS } from "../gameAssets/licenses";
+import { bringPack, scanPack } from "../gameAssets/packs";
 import {
   ASSET_KIND_NAMES,
   type AssetKind,
@@ -72,6 +74,7 @@ const DESCRIPTION =
 const HELP = [
   `Run \`${ASSETS_COMMAND} init\` in the game's folder to make its art folder`,
   `Run \`${ASSETS_COMMAND} add <file> --name <name> --kind <kind> --origin <origin> --license <license>\` for each new file`,
+  `Run \`${ASSETS_COMMAND} scan <folder> --pack <name>\` for a folder of files the person already has, such as a pack they bought`,
   `Run \`${ASSETS_COMMAND} price --job <service>:<kind>:<amount>\` before any paid job`,
   `Run \`${ASSETS_COMMAND} check\`, then \`${ASSETS_COMMAND} import\` to copy the good ones into the engine`,
   `Run \`${ASSETS_COMMAND} <command> --help\` for a command's flags`,
@@ -140,6 +143,7 @@ const FACT_FLAGS = {
   "--license": "value",
   "--license-url": "value",
   "--source-url": "value",
+  "--pack": "value",
   "--credit": "value",
   "--tool": "value",
   "--plan": "value",
@@ -164,6 +168,7 @@ function factsFrom(args: AxiArguments): Record<string, unknown> {
   put("license", text(args, "--license"));
   put("license_url", text(args, "--license-url"));
   put("source_url", text(args, "--source-url"));
+  put("pack", text(args, "--pack"));
   put("credit", text(args, "--credit"));
   put("tool", text(args, "--tool"));
   put("plan_when_made", oneOf(args, "--plan", PLANS));
@@ -202,10 +207,12 @@ function factsFrom(args: AxiArguments): Record<string, unknown> {
   return facts;
 }
 
-const listed = (findings: readonly Finding[]) =>
-  findings.length > LISTED
-    ? { shown: `${LISTED} of ${findings.length}`, rows: findings.slice(0, LISTED) }
-    : findings;
+function listedRows<T>(rows: readonly T[]) {
+  return rows.length > LISTED
+    ? { shown: `${LISTED} of ${rows.length}`, rows: rows.slice(0, LISTED) }
+    : rows;
+}
+const listed = (findings: readonly Finding[]) => listedRows(findings);
 
 function jobPart(value: string): PaidJobPart {
   const [service = "", kind = "", amount = "1", extra] = value.split(":");
@@ -272,17 +279,88 @@ function commands(cwd: string): Record<string, AxiCommand<AssetsConnection>> {
         };
       },
     },
+    scan: {
+      usage: "scan <folder> --pack <name>",
+      description:
+        "Measure every file in a folder the person named, anywhere on this computer, and write a plan outside the game: a suggested kind and name for each, with nothing marked to bring. Changes neither the pack nor the game.",
+      flags: { "--pack": "value" },
+      run: async (args, connection) => {
+        const folder = onePositional(args, "scan <folder> --pack <name>");
+        const pack = text(args, "--pack");
+        if (!pack) invalid("Name the pack with --pack, as its store names it.");
+        const scan = await inGame(connection, "scan", cwd, (root, place) =>
+          scanPack(root, folder, pack, cwd, place.taskFolder),
+        );
+        return {
+          plan: scan.plan,
+          files: scan.files,
+          ready: scan.ready,
+          ...(scan.problems.length ? { problems: listedRows(scan.problems) } : {}),
+          ...(scan.duplicates ? { duplicates: scan.duplicates } : {}),
+          ...(scan.alreadyInGame ? { alreadyInGame: scan.alreadyInGame } : {}),
+          ...(scan.unmeasured ? { notMeasuredInTime: scan.unmeasured } : {}),
+          ...(scan.notTaken.length ? { notTaken: listedRows(scan.notTaken) } : {}),
+          ...(scan.terms.length ? { readTheseTerms: scan.terms.slice(0, LISTED) } : {}),
+          help: [
+            'Set "bring": true in the plan on the files the game needs, and fix their kind, name and frame',
+            `Run \`${ASSETS_COMMAND} bring <plan> --origin purchased --license store-terms --license-url <terms> --source-url <store page>\``,
+          ],
+        };
+      },
+    },
+    bring: {
+      usage: "bring <plan> --origin <origin> --license <license> [--all] [facts]",
+      description:
+        "Add the files a scan's plan marks, each checked, copied and recorded with the pack's name and these facts. --all takes every file that passed. What is bought is recorded as not for AI tools unless --no-ai false.",
+      flags: { "--origin": "value", "--all": "switch", ...FACT_FLAGS },
+      run: async (args, connection) => {
+        const plan = onePositional(args, "bring <plan> --origin <origin> --license <license>");
+        const origin = oneOf(args, "--origin", ORIGINS);
+        const facts = factsFrom(args);
+        if (!origin || !facts.license) invalid("bring needs --origin and --license.");
+        const purchased = origin === "purchased";
+        const done = await inGame(connection, "bring", cwd, (root) =>
+          bringPack(
+            root,
+            resolve(cwd, plan),
+            { ...(purchased ? { no_ai: true } : {}), ...facts, origin },
+            args.flags["--all"] === true,
+          ),
+        );
+        if (done.skipped.length > 0 || done.left > 0) process.exitCode = 1;
+        return {
+          added: done.added.length,
+          names: done.added.slice(0, LISTED),
+          ...(done.already ? { alreadyThere: done.already } : {}),
+          ...(done.skipped.length ? { skipped: listedRows(done.skipped) } : {}),
+          ...(done.left ? { left: `${done.left}; run the same command again to go on` } : {}),
+          ...(purchased
+            ? {
+                keepPrivate:
+                  "Most stores do not let bought files be shared on their own. Before you push, make sure the game's repository is private, or keep art/ready, art/source and the engine's copies out of Git.",
+              }
+            : {}),
+        };
+      },
+    },
     set: {
       usage: "set <name> [facts]",
       description:
-        "Change an asset's record, such as --status approved once the person picks it. After its file was edited by hand, say what changed with --human-edits, which records the new file.",
-      flags: FACT_FLAGS,
+        "Change an asset's record, such as --status approved once the person picks it. After its file was edited by hand, say what changed with --human-edits, which records the new file. When the person says no to it, keep their reason with --refused; later tries keep it too.",
+      flags: { ...FACT_FLAGS, "--refused": "value" },
       run: async (args, connection) => {
         const id = onePositional(args, "set <name> [facts]");
         const facts = factsFrom(args);
+        const refused = text(args, "--refused");
+        if (refused !== undefined) facts.refused = refused;
         if (Object.keys(facts).length === 0) invalid("Name at least one fact to change.");
         const record = await inGame(connection, "set", cwd, (root) => updateAsset(root, id, facts));
-        return { updated: id, changed: Object.keys(facts), status: record.status };
+        return {
+          updated: id,
+          changed: Object.keys(facts),
+          status: record.status,
+          ...(record.refusals ? { refusals: record.refusals } : {}),
+        };
       },
     },
     check: {
@@ -368,10 +446,10 @@ function commands(cwd: string): Record<string, AxiCommand<AssetsConnection>> {
         if (done.skipped.length > 0) process.exitCode = 1;
         return {
           engine: done.engine,
-          [dryRun ? "wouldCopy" : done.staged ? "laidReady" : "copied"]: done.copied,
+          [dryRun ? "wouldCopy" : done.staged ? "laidReady" : "copied"]: listedRows(done.copied),
           unchanged: done.unchanged,
           ...(done.skipped.length ? { skipped: listed(done.skipped) } : {}),
-          ...(done.left.length ? { leftFromAssetsNowGone: done.left } : {}),
+          ...(done.left.length ? { leftFromAssetsNowGone: listedRows(done.left) } : {}),
           ...(done.next.length ? { next: done.next } : {}),
         };
       },

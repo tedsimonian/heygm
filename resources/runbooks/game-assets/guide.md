@@ -21,6 +21,17 @@ Money:
 - One yes covers that batch alone. Never move from a subscription to a paid-per-use service without asking.
 - The person sets the limit in Settings, Intelligence. You cannot change it for them.
 
+## When they already have assets
+
+The person may hand you files, a zip, or a folder full of packs they bought. Use what they paid for before you look for anything else.
+1. **Ask where it is and where it came from**: the folder, the store page, and which license they bought, one question at a time. Never ask for a whole home folder or drive.
+2. **Have a helper scan it.** Scanning only reads. Give them the count in plain words, such as: "Your pack has 212 trees and rocks, 14 sounds and 3 songs. 6 files need converting first."
+3. **Suggest what the game needs**, with pictures to choose from. A game rarely needs a whole pack, and every extra file makes it larger and slower. If they want all of it, bring all of it.
+4. **Check that it fits.** Packs from different makers can look odd together. Show two pieces side by side with the key picture, and offer a color change or another piece if they clash.
+5. **Keep bought files private.** Most stores let them ship inside the finished game and do not let them be shared as loose files. If the game's code is public, or will be, say so before anything is added, and offer a private repository or keeping those files out of it.
+
+Their own folder is never changed. If assets are already inside the engine's project, leave them where they are and do not copy them twice.
+
 ## Show it before you ask
 
 Most people choose better with their eyes. When you offer a fix, a look or a layout that changes what the player sees, show each choice as a picture on the card, beside how it is now. It does not have to be built in the game. Use the cheapest way that makes the choice clear:
@@ -40,6 +51,9 @@ Once it is built, show a real screenshot beside the approved preview.
 ## While it is made
 
 Build with stand-ins first, so the game is playable before the art is made. A stand-in keeps its name when the real piece replaces it, so nothing breaks.
+When the person says no to a piece, have their reason kept in its record, and start the next try from it.
+For a set of alike things, such as houses, enemies or items, settle why each one exists, then its shape, then its color. The gamedev-craft-concept skill has the steps. Show the whole set side by side in one flat color at play size before any is finished.
+If the game needs a character seen from several sides, have one character tried in every direction before the person approves a style that depends on it. Picture tools often return the front view again.
 After two failed tries at one piece, stop and offer a library piece, another tool or a hand edit.
 Judge a batch once, in the running game beside the key picture, not file by file.
 Before a release, have the helper run the release check. Do not call the game ready while it finds an unknown license or a stand-in.

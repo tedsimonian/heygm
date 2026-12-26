@@ -37,7 +37,7 @@ export const ENGINES: Readonly<Record<string, EngineRow>> = {
     name: "Godot",
     marks: ["project.godot"],
     to: "assets",
-    takes: ["png", "jpg", "glb", "fbx", "wav", "ogg", "mp3", "ttf", "otf", "woff2"],
+    takes: ["png", "jpg", "glb", "fbx", "wav", "ogg", "mp3", "ttf", "otf", "woff2", "ogv"],
     next: (assets) => [
       "Run `godot --headless --path <project> --import`, and commit the .import files it writes",
       ...(loops(assets).length
@@ -50,13 +50,16 @@ export const ENGINES: Readonly<Record<string, EngineRow>> = {
     name: "Unity",
     marks: ["ProjectSettings/ProjectVersion.txt"],
     to: "Assets/Art",
-    takes: ["png", "jpg", "glb", "fbx", "wav", "ogg", "mp3", "ttf", "otf"],
+    takes: ["png", "jpg", "glb", "fbx", "wav", "ogg", "mp3", "ttf", "otf", "mp4", "webm", "ogv"],
     next: async (assets, project) => {
       const packages = await readFile(join(project, "Packages/manifest.json"), "utf8").catch(
         () => "",
       );
       return [
         "Open the project so Unity writes a .meta file beside each asset, and commit those",
+        ...(some(assets, "mp4")
+          ? ["Unity's editor on Linux plays no .mp4: use .webm if anyone works there"]
+          : []),
         ...(some(assets, "glb") && !packages.includes("com.unity.cloud.gltfast")
           ? ["Unity reads no GLB until the glTFast package (com.unity.cloud.gltfast) is added"]
           : []),
@@ -73,7 +76,7 @@ export const ENGINES: Readonly<Record<string, EngineRow>> = {
     name: "Unreal Engine",
     marks: ["*.uproject"],
     to: "ImportReady",
-    takes: ["png", "jpg", "glb", "fbx", "wav", "ogg", "ttf", "otf"],
+    takes: ["png", "jpg", "glb", "fbx", "wav", "ogg", "ttf", "otf", "mp4"],
     staged: true,
     next: () => [
       "Import the ImportReady folder in the editor or with editor Python (Interchange); never write .uasset files by hand",
@@ -83,7 +86,7 @@ export const ENGINES: Readonly<Record<string, EngineRow>> = {
     name: "GameMaker",
     marks: ["*.yyp"],
     to: "ImportReady",
-    takes: ["png", "jpg", "wav", "ogg", "mp3", "ttf", "otf"],
+    takes: ["png", "jpg", "wav", "ogg", "mp3", "ttf", "otf", "mp4"],
     staged: true,
     next: () => ["Add each file with GameMaker's editor or gm-cli; never edit .yyp or .yy files"],
   },
@@ -98,9 +101,10 @@ export const ENGINES: Readonly<Record<string, EngineRow>> = {
       sound: "audio/se",
       voice: "audio/se",
       music: "audio/bgm",
+      video: "movies",
       font: "fonts",
     },
-    takes: ["png", "ogg", "ttf", "otf", "woff2"],
+    takes: ["png", "ogg", "ttf", "otf", "woff2", "webm", "mp4"],
     next: (assets) => [
       ...(assets.some((asset) => asset.kind === "sprite")
         ? ["Move walking characters to img/characters, in RPG Maker's own sheet layout"]
@@ -118,9 +122,10 @@ export const ENGINES: Readonly<Record<string, EngineRow>> = {
       sound: "game/audio",
       voice: "game/audio",
       music: "game/audio",
+      video: "game/images",
       font: "game/fonts",
     },
-    takes: ["png", "jpg", "ogg", "mp3", "wav", "ttf", "otf"],
+    takes: ["png", "jpg", "ogg", "mp3", "wav", "ttf", "otf", "webm", "ogv"],
     next: () => [],
   },
   defold: {
@@ -134,7 +139,7 @@ export const ENGINES: Readonly<Record<string, EngineRow>> = {
     name: "LÖVE",
     marks: ["conf.lua"],
     to: "assets",
-    takes: ["png", "jpg", "wav", "ogg", "mp3", "ttf", "otf"],
+    takes: ["png", "jpg", "wav", "ogg", "mp3", "ttf", "otf", "ogv"],
     next: () => [],
   },
   bevy: {
@@ -153,7 +158,7 @@ export const ENGINES: Readonly<Record<string, EngineRow>> = {
     name: "MonoGame",
     marks: ["Content/Assets", "*.mgcb", "Content/Content.mgcb"],
     to: "Content/Assets",
-    takes: ["png", "jpg", "fbx", "wav", "ogg", "mp3", "ttf", "otf"],
+    takes: ["png", "jpg", "fbx", "wav", "ogg", "mp3", "ttf", "otf", "mp4"],
     next: () => [
       "Add the new files to the project's Content build, or the game will not find them",
     ],
@@ -162,14 +167,14 @@ export const ENGINES: Readonly<Record<string, EngineRow>> = {
     name: "Construct 3",
     marks: ["project.c3proj"],
     to: "ImportReady",
-    takes: ["png", "jpg", "glb", "wav", "ogg", "ttf", "otf", "woff2"],
+    takes: ["png", "jpg", "glb", "wav", "ogg", "ttf", "otf", "woff2", "webm", "mp4"],
     staged: true,
     next: () => ["Only the person can add these: ask them to import the ImportReady folder"],
   },
   gdevelop: {
     name: "GDevelop",
     to: "assets",
-    takes: ["png", "jpg", "glb", "wav", "ogg", "mp3", "ttf", "otf"],
+    takes: ["png", "jpg", "glb", "wav", "ogg", "mp3", "ttf", "otf", "mp4", "webm"],
     staged: true,
     next: () => ["Add each file as a resource in GDevelop's editor"],
   },
@@ -177,7 +182,7 @@ export const ENGINES: Readonly<Record<string, EngineRow>> = {
     name: "a web game (Phaser, Three.js, Babylon.js, PlayCanvas, Twine or none)",
     marks: ["package.json", "index.html"],
     to: "assets",
-    takes: ["png", "jpg", "glb", "wav", "ogg", "mp3", "ttf", "otf", "woff2"],
+    takes: ["png", "jpg", "glb", "wav", "ogg", "mp3", "ttf", "otf", "woff2", "mp4", "webm"],
     next: (assets) => [
       "Load the files from assets/assets.json, which lists each one with its frame size and loop",
       ...(some(assets, "wav") ? ["Ship long sounds as Ogg or MP3: a WAV is a large download"] : []),

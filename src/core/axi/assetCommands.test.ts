@@ -86,6 +86,8 @@ describe("the assets command", () => {
     const { run, put, read } = game();
     expect((await run(["init"])).text).toContain("art/assets.json");
     expect(read("art/style/sound.md")).toContain("Music moods");
+    // Without it Godot loads every asset twice, from art/ and from its own copy.
+    expect(read("art/.gdignore")).toBe("");
     put("art/style/rules.json", '{"max_picture_px": 32}');
     expect((await run(["init"])).data.made).toContain("nothing");
     expect(read("art/style/rules.json")).toBe('{"max_picture_px": 32}');
@@ -258,6 +260,45 @@ describe("the assets command", () => {
     expect((await run(["price", "--job", "tripo:model:0"])).code).toBe(2);
     const open = game({ usd: null, everyModel: false });
     expect((await open.run(["price", "--job", "tripo:model:90"])).data.ask).toBe(false);
+  });
+});
+
+it("keeps why the person said no, through the next try", async () => {
+  const { run, put, records } = game();
+  await run(["init"]);
+  put("a.png", sprite(RED));
+  put("b.png", sprite(BLUE));
+  await run(add("a.png", "spr_orc", "sprite", "--status", "approved"));
+  await run(["set", "spr_orc", "--refused", "same shape as the goblin"]);
+  expect(records()).toMatchObject([{ status: "draft", refusals: ["same shape as the goblin"] }]);
+  await run(add("b.png", "spr_orc", "sprite", "--replace"));
+  const second = await run(["set", "spr_orc", "--refused", "too thin"]);
+  expect(second.data.refusals).toEqual(["same shape as the goblin", "too thin"]);
+});
+
+describe("bringing in a pack", () => {
+  it("scans a folder outside the game and brings it in as bought", async () => {
+    const { run, records, taskFolder } = game();
+    await run(["init"]);
+    const pack = realpathSync(scratchDir("heygm-game-pack-"));
+    writeFileSync(join(pack, "Orc.png"), sprite(RED));
+    const scan = await run(["scan", pack, "--pack", "Orc Pack"]);
+    expect(scan.code, scan.text).toBe(0);
+    expect(scan.data).toMatchObject({
+      plan: join(taskFolder, "orc_pack-plan.json"),
+      ready: { sprite: 1 },
+    });
+    expect(records()).toEqual([]);
+    const brought = await run([
+      ...["bring", String(scan.data.plan), "--all", "--origin", "purchased"],
+      ...["--license", "store-terms", "--license-url", "https://store.example/terms"],
+    ]);
+    expect(brought.code, brought.text).toBe(0);
+    expect(brought.text).toContain("private");
+    expect(records()).toMatchObject([{ id: "spr_orc", pack: "Orc Pack", no_ai: true }]);
+    expect((await run(["scan", join(pack, "Orc.png"), "--pack", "x"])).text).toContain(
+      "not a folder",
+    );
   });
 });
 

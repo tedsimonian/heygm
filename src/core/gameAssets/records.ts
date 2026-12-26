@@ -13,6 +13,8 @@ export const ART = "art";
 export const RECORDS_FILE = "art/assets.json";
 export const RULES_FILE = "art/style/rules.json";
 export const SOUND_STYLE_FILE = "art/style/sound.md";
+/** Its presence keeps Godot from loading `art/` beside the copies an import makes; other engines pass over it. */
+export const GODOT_IGNORE_FILE = "art/.gdignore";
 export const LICENSES_DIR = "art/LICENSES";
 export const CREDITS_FILE = "art/CREDITS.md";
 
@@ -34,12 +36,19 @@ export const ASSET_KINDS = {
   sound: { prefix: "sfx", folder: "audio", files: ["wav", "ogg", "mp3"] },
   music: { prefix: "mus", folder: "audio", files: ["wav", "ogg", "mp3"] },
   voice: { prefix: "vo", folder: "voice", files: ["wav", "ogg", "mp3"] },
+  video: { prefix: "vid", folder: "videos", files: ["mp4", "webm", "ogv"] },
   font: { prefix: "fnt", folder: "fonts", files: ["ttf", "otf", "woff2"] },
 } as const satisfies Record<string, { prefix: string; folder: string; files: readonly string[] }>;
 export type AssetKind = keyof typeof ASSET_KINDS;
 export const ASSET_KIND_NAMES = Object.keys(ASSET_KINDS) as AssetKind[];
 
-export const ORIGINS = ["library", "ai-generated", "own-work", "commissioned"] as const;
+export const ORIGINS = [
+  "library",
+  "purchased",
+  "ai-generated",
+  "own-work",
+  "commissioned",
+] as const;
 export const STATUSES = ["placeholder", "draft", "approved"] as const;
 /** What the person's account with the tool was when it made the asset; free plans often grant less. */
 export const PLANS = ["free", "paid", "local"] as const;
@@ -64,6 +73,8 @@ export const assetRecordSchema = z.looseObject({
   license: line(80),
   license_url: link.optional(),
   source_url: link.optional(),
+  /** The pack or bundle it came in, as its store names it. */
+  pack: line(200).optional(),
   /** Who to credit, as the license asks for it. */
   credit: line(500).optional(),
   tool: line(80).optional(),
@@ -71,6 +82,8 @@ export const assetRecordSchema = z.looseObject({
   prompt: z.string().max(4000).optional(),
   references: z.array(line(300)).max(50).optional(),
   human_edits: line(1000).optional(),
+  /** Why the person said no to earlier tries at this piece, oldest first. */
+  refusals: z.array(line(500)).max(50).optional(),
   cost_usd: z.number().nonnegative().optional(),
   /** Its own terms bar sending it to an AI tool. */
   no_ai: z.boolean().optional(),
