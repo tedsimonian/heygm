@@ -149,8 +149,8 @@ export const playtestPlanSchema = z
       if ((OWN_CHECKS as readonly string[]).includes(id))
         // i18n-exempt: served to the crew, who write the plan
         say(`"${id}" is one of the runner's checks.`);
+    // i18n-exempt: served to the crew, who write the plan
     for (const check of plan.checks)
-      // i18n-exempt: served to the crew, who write the plan
       for (const name of [check.before, check.after])
         if (!pictures.includes(name)) say(`No step takes the picture "${name}".`);
     if (!plan.animated && plan.checks.length === 0)
