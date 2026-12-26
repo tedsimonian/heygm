@@ -1051,7 +1051,8 @@ export class CrewmateCards {
             ? this.host.taskAutonomy(task.id)
               ? saidPart("mergeUnsureAsks")
               : undefined
-            : decision && (decision.start ? answerAsks(decision) : !decision.choice.startsWith("merge:"))
+            : decision &&
+                (decision.start ? answerAsks(decision) : !decision.choice.startsWith("merge:"))
               ? mergeAnswerWords(decision)
               : undefined;
       const withReason = reason

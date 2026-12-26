@@ -120034,6 +120034,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Set by your first mate at the start, from item ${item} of your direction ${id2}.`;
   }
+  function mergeUnsureAsks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يتمكن HeyGM من معرفة ما إذا كنت قد سمحت بهذا الدمج، لذلك يسألك.`;
+      case "cs":
+        return `HeyGM nedokázal určit, zda jste toto sloučení povolili, takže se vás zeptá.`;
+      case "de":
+        return `HeyGM konnte nicht erkennen, ob du diese Zusammenführung erlaubt hast, daher fragt es dich.`;
+      case "es":
+        return `HeyGM no pudo saber si permitiste esta fusión, así que te pregunta.`;
+      case "fr":
+        return `HeyGM n’a pas pu déterminer si vous avez autorisé cette fusion : elle vous est donc demandée.`;
+      case "ja":
+        return `このマージが許可されているか HeyGM には判断できなかったため、あなたに確認します。`;
+      case "ko":
+        return `HeyGM이 이 병합이 허용되었는지 판단하지 못해 직접 확인을 요청합니다.`;
+      case "pl":
+        return `HeyGM nie potrafi ustalić, czy to scalenie zostało przez ciebie dozwolone, więc pyta ciebie.`;
+      case "pt-BR":
+        return `O HeyGM não conseguiu saber se você permitiu esta mesclagem, então pergunta a você.`;
+      case "ru":
+        return `HeyGM не смог определить, разрешили ли вы это слияние, поэтому спрашивает вас.`;
+      case "vi":
+        return `HeyGM không xác định được bạn đã cho phép lần hợp nhất này hay chưa, nên hỏi bạn.`;
+      case "zh-Hans":
+        return `HeyGM 无法判断你是否允许了此次合并，因此需要询问你。`;
+      case "zh-Hant":
+        return `HeyGM 無法判斷你是否允許了這次合併，因此需要詢問你。`;
+      case "en-XA":
+        return `[ĤéýĜṀ çöûļð ñöţ ţéļļ ŵĥéţĥéŕ ýöû áļļöŵéð ţĥîš ɱéŕĝé, šö îţ ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM could not tell whether you allowed this merge, so it asks you.‬`;
+    }
+    return `HeyGM could not tell whether you allowed this merge, so it asks you.`;
+  }
   function mergeWaitsForReview() {
     switch (currentLanguage()) {
       case "ar":
@@ -350670,6 +350705,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeStartHoldUnread,
     mergeStartSet,
     mergeStartSetItem,
+    mergeUnsureAsks,
     mergeWaitsForReview,
     mergedAt,
     mergedChangeNewerOn,
@@ -359526,6 +359562,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeStartHoldUnread": ["id"],
     "mergeStartSet": ["id"],
     "mergeStartSetItem": ["id", "item"],
+    "mergeUnsureAsks": [],
     "mergeWaitsForReview": [],
     "mergedAt": ["at"],
     "mergedChangeNewerOn": ["change", "place"],

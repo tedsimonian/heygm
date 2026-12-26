@@ -15,7 +15,12 @@
  */
 import { RISK_DIMENSIONS, type RiskDeclaration, type RiskLevel } from "@shared/cards";
 import { expect, it } from "vitest";
-import { type MergeChoice, type MergeDirection, type RadarReading, startHold } from "./mergeQuestion";
+import {
+  type MergeChoice,
+  type MergeDirection,
+  type RadarReading,
+  startHold,
+} from "./mergeQuestion";
 
 const CITED = { id: "d-meter-fixes", revision: 3 };
 const WORDS =

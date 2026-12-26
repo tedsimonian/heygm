@@ -72,7 +72,8 @@ async function offered(
         fileStats: async () => [{ path: "src/meter/batch.ts", status: "M", added: 6, deleted: 2 }],
       }) as unknown as ComputerCopiesSide,
   });
-  if (setBy === "project") h.repos.configure(h.tasks.get(h.taskId)?.repoId ?? "", { autonomy: true });
+  if (setBy === "project")
+    h.repos.configure(h.tasks.get(h.taskId)?.repoId ?? "", { autonomy: true });
   else
     h.tasks.updateFields(
       h.taskId,
@@ -114,7 +115,10 @@ describe("a task set at its start to merge by itself under a direction", () => {
     ["cannot tell", { value: "unsure", outcome: "abstained" as const }],
     ["fails", { value: "unsure", outcome: "failed" as const }],
     ["finds no direction covering it", { value: "none", outcome: "answered" as const }],
-    ["answers ask naming another direction", { value: `ask:d:${DOCS.id}`, outcome: "answered" as const }],
+    [
+      "answers ask naming another direction",
+      { value: `ask:d:${DOCS.id}`, outcome: "answered" as const },
+    ],
   ])("keeps the card for the captain when the merge question %s", async (_when, answer) => {
     const { h, card } = await offered("none", answer);
     await vi.waitFor(() => expect(card()?.actions.length).toBeGreaterThan(0));
@@ -148,16 +152,19 @@ describe("a task in a project set to merge on its own, with standing directions"
   it.each([
     ["cannot tell", "abstained" as const],
     ["fails", "failed" as const],
-  ])("asks the captain when the merge question %s, and their click merges it", async (_when, outcome) => {
-    const { h, card } = await offered("none", { value: "unsure", outcome }, "project");
-    await vi.waitFor(() => expect(card()?.actions.length).toBeGreaterThan(0));
-    expect(card()?.body).toContain(
-      "HeyGM could not tell whether you allowed this merge, so it asks you.",
-    );
-    expect(h.forge.merges).toEqual([]);
-    h.supervisor.cardActions.act(card()?.id ?? "", "merge");
-    await vi.waitFor(() => expect(h.forge.merges).toEqual([APPROVED]));
-  });
+  ])(
+    "asks the captain when the merge question %s, and their click merges it",
+    async (_when, outcome) => {
+      const { h, card } = await offered("none", { value: "unsure", outcome }, "project");
+      await vi.waitFor(() => expect(card()?.actions.length).toBeGreaterThan(0));
+      expect(card()?.body).toContain(
+        "HeyGM could not tell whether you allowed this merge, so it asks you.",
+      );
+      expect(h.forge.merges).toEqual([]);
+      h.supervisor.cardActions.act(card()?.id ?? "", "merge");
+      await vi.waitFor(() => expect(h.forge.merges).toEqual([APPROVED]));
+    },
+  );
 
   it("merges on the project's setting when no direction covers the change", async () => {
     const { h } = await offered("none", { value: "none", outcome: "answered" }, "project");
