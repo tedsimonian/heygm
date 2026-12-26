@@ -6543,6 +6543,46 @@
       <string>%1$ld čeká jinde</string>
     </dict>
   </dict>
+  <key>storyCheckClean</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Žádný rozpor nenalezen. Přečtena %1$ld schválená stránka.</string>
+      <key>few</key>
+      <string>Žádný rozpor nenalezen. Přečteny %1$ld schválené stránky.</string>
+      <key>many</key>
+      <string>Žádný rozpor nenalezen. Přečteno %1$ld schválené stránky.</string>
+      <key>other</key>
+      <string>Žádný rozpor nenalezen. Přečteno %1$ld schválených stránek.</string>
+    </dict>
+  </dict>
+  <key>storyWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld věc čeká na vaše schválení</string>
+      <key>few</key>
+      <string>%1$ld věci čekají na vaše schválení</string>
+      <key>many</key>
+      <string>%1$ld věci čeká na vaše schválení</string>
+      <key>other</key>
+      <string>%1$ld věcí čeká na vaše schválení</string>
+    </dict>
+  </dict>
   <key>taskChecksAllowedToFailCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

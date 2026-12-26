@@ -273,6 +273,8 @@
   "commandSizeLarger": "모두 크게",
   "commandSizeReset": "원래 크기로",
   "commandSizeSmaller": "모두 작게",
+  "commandStoryOpen": "이야기 열기",
+  "commandStoryOpenWords": "세계 설정, 등장인물, 장소, 장, 장면, 대본, 줄거리",
   "commandTaskCloseDone": "작업을 완료로 닫기",
   "commandTaskCloseDoneWords": "완료, 마치기, 끝남, 종료, 닫기, 기록, 작업",
   "commandTaskEditTags": "작업의 태그 편집",

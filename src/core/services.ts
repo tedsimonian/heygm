@@ -124,6 +124,7 @@ import { DecisionStore } from "./storage/decisionStore";
 import { usageReads } from "./storage/homeUsage";
 import { readLiveTasksAhead } from "./storage/liveTasksAhead";
 import { startReadsAhead } from "./storage/startReads";
+import { startHomeStory } from "./story/homeStory";
 import { startHomeTailscale } from "./tailscale/homeTailscale";
 import { CrewLiveText } from "./tasks/crewTranscript";
 import { startHomeCrewRecords } from "./tasks/homeCrewRecords";
@@ -741,20 +742,36 @@ async function buildServices(
   });
   const { personal, panelMounts } = homePersonal;
   startTimings.mark("personal-workspace");
-  const { decisions, moveDecisionKeys, programQuestions, classifier } = startHomeQuestions({
-    mergeUseOff: () => ledger.endMergeDecisions(ticker.now()),
+  const { decisions, moveDecisionKeys, programQuestions, classifier, questionModels } =
+    startHomeQuestions({
+      mergeUseOff: () => ledger.endMergeDecisions(ticker.now()),
+      paths,
+      standIns,
+      settings,
+      secrets: integrationKeys,
+      vault,
+      auth,
+      routing: homeRouting,
+      quota,
+      sessionFactories,
+      noteCutOff,
+      recordUsage,
+      broadcastEvent,
+    });
+  const story = startHomeStory({
+    db,
     paths,
-    standIns,
     settings,
-    secrets: integrationKeys,
+    repos,
+    tasks,
     vault,
-    auth,
-    routing: homeRouting,
-    quota,
-    sessionFactories,
-    noteCutOff,
+    baseRuntime: auth.modelRuntime,
+    models: questionModels,
+    nameOf: (model) => slots.labelOf(model) ?? model.id,
+    selectAccount: (taskId, provider) => homeRouting.accounts.selectForSpawn(taskId, provider),
     recordUsage,
-    broadcastEvent,
+    emit,
+    now: ticker.now,
   });
   const { browserData, readBrowsers, browserDisabled } = startHomeBrowsers({
     host,
@@ -928,6 +945,7 @@ async function buildServices(
     ...taskReads,
     cardStore,
     knowledge,
+    story,
     inbox,
     router,
     auth,
@@ -1231,6 +1249,7 @@ async function buildServices(
     tasks,
     batches,
     knowledge,
+    story,
     scheduler,
     keptJobs: placed.keptJobs,
     selfSourceDir,
@@ -1697,6 +1716,7 @@ async function buildServices(
     cardLinkInput,
     activity,
     knowledge,
+    story,
     updateChecker,
     adminSteps: new HomeAdminSteps({
       host,

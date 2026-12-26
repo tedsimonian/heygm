@@ -114,6 +114,7 @@ import type { ActivityStore } from "./storage/activityStore";
 import type { ComputerDictation } from "./storage/computerDictation";
 import type { AppDatabase } from "./storage/db";
 import type { SettingsStore } from "./storage/settingsStore";
+import type { StoryService } from "./story/storyService";
 import type { TailscaleService } from "./tailscale/tailscaleService";
 import type { CrewLiveText } from "./tasks/crewTranscript";
 import type { KeptFilesControl } from "./tasks/homeTaskFiles";
@@ -560,6 +561,8 @@ export type CoreServices = {
   activity: ActivityStore;
   /** Knowledge (docs/knowledge.md); present in every home, absent only in a helper or test. */
   knowledge?: KnowledgeService;
+  /** Each project's story (docs/story.md); absent only in a helper or test. */
+  story?: StoryService;
   updateChecker: UpdateChecker;
   adminSteps: HomeAdminSteps;
 };

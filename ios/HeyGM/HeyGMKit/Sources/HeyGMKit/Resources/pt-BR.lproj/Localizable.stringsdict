@@ -5889,6 +5889,42 @@
       <string>%1$ld esperando em outros projetos</string>
     </dict>
   </dict>
+  <key>storyCheckClean</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Nenhuma contradição encontrada. %1$ld página aprovada foi lida.</string>
+      <key>many</key>
+      <string>Nenhuma contradição encontrada. %1$ld páginas aprovadas foram lidas.</string>
+      <key>other</key>
+      <string>Nenhuma contradição encontrada. %1$ld páginas aprovadas foram lidas.</string>
+    </dict>
+  </dict>
+  <key>storyWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld coisa espera seu OK</string>
+      <key>many</key>
+      <string>%1$ld coisas esperam seu OK</string>
+      <key>other</key>
+      <string>%1$ld coisas esperam seu OK</string>
+    </dict>
+  </dict>
   <key>taskChecksAllowedToFailCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

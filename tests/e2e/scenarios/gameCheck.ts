@@ -13,6 +13,9 @@ import { mergeShellCall, mergeShellTurn } from "./mergeShell";
 export const GAME_CHECK_MARKER = "make the moth reach the lamp";
 export const GAME_CHECK_TITLE = "feat: the moth reaches the lamp";
 
+/** What the game map calls the check that plays the game. */
+export const MOTH_LAMP_CHECK = "Four flaps reach the lamp";
+
 /** A game played with real key input: a space flaps, a dot waits. */
 export const MOTH_GAME = {
   "lift.txt": "1\n",
@@ -38,7 +41,7 @@ export const MOTH_GAME = {
       start: "node game.js",
       checks: [
         { id: "opens", kind: "build", what: "The game opens", run: "node --check game.js" },
-        { id: "lamp", kind: "play", what: "Four flaps reach the lamp", run: "node play.js" },
+        { id: "lamp", kind: "play", what: MOTH_LAMP_CHECK, run: "node play.js" },
       ],
       actions: [{ id: "flap", does: "Press Space to flap", checks: ["lamp"] }],
     },

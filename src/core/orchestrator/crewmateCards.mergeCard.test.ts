@@ -88,7 +88,7 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
 
   // Ted's go on the factory's first slice: the result is checked before the user sees it.
   it("holds a game's merge card until HeyGM passed that exact version, or the user's words let it go", async () => {
-    const at = await ready("green", false, { gameChecks: { applies: () => true } });
+    const at = await ready("green", false, { gameChecks: { applies: async () => true } });
     const checked = (head: string, result: "passed" | "failed") =>
       seedDelivery(at.tasks, at.taskId, {
         gameCheck: {
@@ -118,7 +118,7 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
   it("refuses at the click to merge a version of the game HeyGM did not check", async () => {
     const asked: (string | undefined)[] = [];
     const at = await ready("green", true, {
-      gameChecks: { applies: () => true },
+      gameChecks: { applies: async () => true },
       mergePullRequest: async (_taskId, _guard, boundary) => {
         const refusal = boundary?.beforeDispatch(PUSHED);
         const withdrawn = typeof refusal === "string" ? refusal : refusal?.text;

@@ -124,6 +124,8 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
   // Integrations (docs/integrations.md): no read names it; Settings ->
   // Integrations subscribes directly.
   "inf:integrations": (_channel, listener) => window.heygm.integrations.onChange(listener),
+  // The Story screen subscribes directly; no read names it.
+  "inf:story:changed": (_channel, listener) => window.heygm.story.onChange(() => listener({})),
   "inf:secrets:changed": (_channel, listener) => window.heygm.secrets.onChange(() => listener({})),
   // A computer's own sign-ins (docs/helper.md, "Its own sign-ins"): no read
   // names these; Settings -> Intelligence subscribes directly.

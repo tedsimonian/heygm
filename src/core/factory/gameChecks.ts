@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { existsSync } from "node:fs";
+import { access } from "node:fs/promises";
 import { join } from "node:path";
 import {
   type GameCheck,
@@ -70,12 +70,13 @@ export class GameChecks {
   constructor(private readonly host: GameChecksHost) {}
 
   /** Whether the task's project is a game with a map, in its working copy or its own folder. */
-  applies(taskId: string): boolean {
+  async applies(taskId: string): Promise<boolean> {
     const record = this.host.tasks.get(taskId);
     if (!record?.repoId) return false;
-    if (record.worktreeDir && existsSync(join(record.worktreeDir, GAME_MAP_FILE))) return true;
+    const copy = copyHere(record);
+    if (copy && (await hasMap(copy))) return true;
     try {
-      return existsSync(join(this.host.projectDir(record), GAME_MAP_FILE));
+      return await hasMap(this.host.projectDir(record));
     } catch {
       return false;
     }
@@ -96,7 +97,8 @@ export class GameChecks {
   /** Checks version `head`, or answers from the check it already had. */
   async step(taskId: string, head: string): Promise<GameCheckStep> {
     const record = this.host.tasks.get(taskId);
-    if (!record || !this.applies(taskId) || !gameCheckRefusal(record, head, "crewmate")) return {};
+    if (!record || !(await this.applies(taskId)) || !gameCheckRefusal(record, head, "crewmate"))
+      return {};
     const read = await this.mapAt(record, head);
     if ("missing" in read) return { missing: read.missing, by: "crewmate" };
     let run = this.runs.get(taskId);
@@ -201,11 +203,11 @@ export class GameChecks {
     signal: AbortSignal,
   ): Promise<GameCheck> {
     const record = this.host.tasks.get(taskId);
-    const elsewhere = !record?.worktreeDir || Boolean(record.deviceId);
+    const copy = record ? copyHere(record) : undefined;
     // A task that only reads untrusted data holds no shell, and its files never become one.
     const reader = record?.shape?.unsafe_data_reader === true;
     const rows: GameCheckRow[] = [];
-    let skip = elsewhere
+    let skip = !copy
       ? // i18n-exempt: served to the crewmate as a tool answer
         "its files are on another computer, where HeyGM does not check games yet"
       : reader
@@ -215,11 +217,11 @@ export class GameChecks {
     for (const check of orderedChecks(map)) {
       signal.throwIfAborted();
       const row = { id: check.id, kind: check.kind, what: check.what };
-      if (skip) {
+      if (skip || !copy) {
         rows.push({ ...row, result: "not-tested", why: skip });
         continue;
       }
-      const found = await this.one(check, record?.worktreeDir ?? "", signal);
+      const found = await this.one(check, copy, signal);
       signal.throwIfAborted();
       rows.push({ ...row, ...found });
       // i18n-exempt: served to the crewmate as a tool answer
@@ -236,7 +238,7 @@ export class GameChecks {
         why: "the game map has no check that plays the game",
       });
     // A result is about one version: files that moved meanwhile make it about none.
-    if (!elsewhere && (await this.head(taskId)) !== head)
+    if (copy && (await this.head(taskId)) !== head)
       throw new Error(
         // i18n-exempt: served to the crewmate as a tool answer
         "The game's files changed while HeyGM checked it, so the result was thrown away. Commit what belongs to the change, or have the checks write only to files git ignores.",
@@ -317,6 +319,18 @@ export class GameChecks {
       };
     return { result: "passed" };
   }
+}
+
+/** The task's working copy on this computer; none while its files live on another. */
+function copyHere(record: TaskRecord): string | undefined {
+  return record.deviceId ? undefined : (record.worktreeDir ?? undefined);
+}
+
+function hasMap(dir: string): Promise<boolean> {
+  return access(join(dir, GAME_MAP_FILE)).then(
+    () => true,
+    () => false,
+  );
 }
 
 function endWords(outcome: Exclude<BoundedOutcome, { kind: "exited" }>, seconds: number): string {

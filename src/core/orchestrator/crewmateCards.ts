@@ -592,6 +592,7 @@ export class CrewmateCards {
     input: DeclaredCardInput & { selectedRequest?: number },
     checkedHead?: string,
     presentationChecked?: { revision: number; head: string },
+    gameMapped?: boolean,
   ): string | Promise<string> {
     const stopped = allowsStop(input, () => this.options.tasks.timeline(task.id));
     const asked = mergeOf(input.actions);
@@ -787,6 +788,23 @@ export class CrewmateCards {
         return this.addCrewmateCard(task, input, head, presentationChecked);
       });
     }
+    // A game with a map is offered only at a version HeyGM checked itself
+    // (docs/game-map.md); show_merge_card runs those checks. Reading whether
+    // the project has a map waits on the disk, so the card comes back here with it.
+    const gameUnchecked =
+      mergesOwn(input.actions) && before?.delivery?.ci !== "merged"
+        ? gameCheckRefusal(
+            before,
+            presentationChecked?.head ?? checkedHead ?? before?.delivery?.headSha ?? "",
+            "crewmate",
+          )
+        : undefined;
+    if (gameUnchecked && gameMapped === undefined && this.options.gameChecks)
+      return this.options.gameChecks
+        .applies(task.id)
+        .then((mapped) =>
+          this.addCrewmateCard(task, input, checkedHead, presentationChecked, mapped),
+        );
     // The task's holds speak before the card's shape: a card the task
     // cannot take at all is refused for that, not for its headings.
     if (this.host.isPersonalTask(task.id) && settles(input.actions)) {
@@ -852,22 +870,12 @@ export class CrewmateCards {
         );
       }
     }
-    // A game with a map is offered only at a version HeyGM checked itself
-    // (docs/game-map.md); show_merge_card runs those checks.
-    if (
-      mergesOwn(input.actions) &&
-      record?.delivery?.ci !== "merged" &&
-      this.options.gameChecks?.applies(task.id)
-    ) {
-      const offeredHead = presentationChecked?.head ?? checkedHead ?? record?.delivery?.headSha;
-      const unchecked = gameCheckRefusal(record, offeredHead ?? "", "crewmate");
-      if (unchecked)
-        throw new CardRefusedError(
-          `Card refused: ${unchecked}`,
-          "shape",
-          "HeyGM has not passed the game at this version",
-        );
-    }
+    if (gameUnchecked && gameMapped)
+      throw new CardRefusedError(
+        `Card refused: ${gameUnchecked}`,
+        "shape",
+        "HeyGM has not passed the game at this version",
+      );
     // A card that asks to send a kept write asks for exactly one, and
     // nothing else that sends (FI3-1571 piece 4); the ask must be this
     // task's and never sent.

@@ -273,6 +273,8 @@
   "commandSizeLarger": "Tout agrandir",
   "commandSizeReset": "Revenir à la taille habituelle",
   "commandSizeSmaller": "Tout réduire",
+  "commandStoryOpen": "Ouvrir l’histoire",
+  "commandStoryOpenWords": "univers, personnages, lieux, chapitres, scènes, script, intrigue",
   "commandTaskCloseDone": "Clore la tâche comme terminée",
   "commandTaskCloseDoneWords": "terminé, finir, fini, achevé, clore, fermer, fiche, tâche",
   "commandTaskEditTags": "Modifier les étiquettes de la tâche",

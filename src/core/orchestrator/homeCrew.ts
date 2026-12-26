@@ -64,6 +64,7 @@ import type { HomeUsage } from "../storage/homeUsage";
 import type { InboxStore } from "../storage/inboxStore";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { UsageStore } from "../storage/usageStore";
+import type { StoryService } from "../story/storyService";
 import { TRANSCRIPT_EVENT_KINDS } from "../tasks/crewTranscript";
 import type { startHomeCrewRecords } from "../tasks/homeCrewRecords";
 import type { startHomeTaskProtocol } from "../tasks/homeTaskProtocol";
@@ -125,6 +126,7 @@ export function startHomeCrew({
   taskAhead,
   cardStore,
   knowledge,
+  story,
   inbox,
   router,
   auth,
@@ -207,6 +209,7 @@ export function startHomeCrew({
   taskAhead: ReturnType<typeof startHomeTaskProtocol>["taskReads"]["taskAhead"];
   cardStore: CardStore;
   knowledge: KnowledgeService;
+  story: StoryService;
   agentSql: AgentSql;
   inbox: InboxStore;
   router: HomeRouting["router"];
@@ -424,6 +427,7 @@ export function startHomeCrew({
     taskAhead,
     cardStore,
     knowledge,
+    story,
     agentSql,
     inbox,
     router,

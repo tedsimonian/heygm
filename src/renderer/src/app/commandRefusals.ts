@@ -159,8 +159,12 @@ export type WindowFacts = {
   panelCommand?: (id: PanelCommandId, recording: boolean) => string | null;
 };
 
+/** What stands where the home screen would. */
+const awayWords = (s: RefusalState): string =>
+  s.view === "story" ? m.storyHere() : m.refuseSettingsIsOpen();
+
 function cardRefusal(s: RefusalState): string | null {
-  if (s.view !== "home") return m.refuseSettingsIsOpen();
+  if (s.view !== "home") return awayWords(s);
   return shownEntry(s) ? null : m.refuseNoCardIsShown();
 }
 
@@ -247,7 +251,7 @@ function questionRefusal(s: RefusalState): string | null {
 }
 
 function choiceRefusal(s: RefusalState, index: number): string | null {
-  if (s.view !== "home") return m.refuseSettingsIsOpen();
+  if (s.view !== "home") return awayWords(s);
   if (s.recording) return m.refuseARecordingIsRunning();
   const entry = shownEntry(s);
   if (!entry) return m.refuseNoCardIsShown();
@@ -341,14 +345,10 @@ const REFUSALS: Readonly<
   "regions.up": (s) => (s.recording ? m.refuseARecordingIsRunning() : null),
   "regions.right": (s) => (s.recording ? m.refuseARecordingIsRunning() : null),
   "crew.browse": (s) =>
-    s.view !== "home"
-      ? m.refuseSettingsIsOpen()
-      : shownEntry(s)
-        ? m.refuseACardCoversTheComputers()
-        : null,
+    s.view !== "home" ? awayWords(s) : shownEntry(s) ? m.refuseACardCoversTheComputers() : null,
   "computers.previous": (s, facts) =>
     s.view !== "home"
-      ? m.refuseSettingsIsOpen()
+      ? awayWords(s)
       : shownEntry(s)
         ? facts.computers?.byProject
           ? m.refuseACardCoversTheProjects()
@@ -360,7 +360,7 @@ const REFUSALS: Readonly<
           : null,
   "computers.next": (s, facts) =>
     s.view !== "home"
-      ? m.refuseSettingsIsOpen()
+      ? awayWords(s)
       : shownEntry(s)
         ? facts.computers?.byProject
           ? m.refuseACardCoversTheProjects()
@@ -372,13 +372,13 @@ const REFUSALS: Readonly<
           : null,
   "first-mates.open": (s) =>
     s.view !== "home"
-      ? m.refuseSettingsIsOpen()
+      ? awayWords(s)
       : !switches(s.firstMates ?? null)
         ? m.refuseOnlyOneFirstMate()
         : null,
   "project-focus.open": (s, facts) =>
     s.view !== "home"
-      ? m.refuseSettingsIsOpen()
+      ? awayWords(s)
       : !facts.projectFocus?.shown
         ? m.refuseThereIsOnlyOneProject()
         : null,
@@ -413,7 +413,7 @@ const REFUSALS: Readonly<
   // Every entry aside, or on an empty stage every card put aside back
   // (INF-4002); each is a change on the first mate's computer.
   "cards.minimize-all": (s) => {
-    if (s.view !== "home") return m.refuseSettingsIsOpen();
+    if (s.view !== "home") return awayWords(s);
     if (changesOff(s.thisMac) && isView(s.thisMac)) return changesOffWords(s.thisMac);
     if (shownEntry(s) || cardsPutAside(s).length > 0) return null;
     const held = cardsHeldAside(s).length;
@@ -539,6 +539,7 @@ const REFUSALS: Readonly<
   },
   "cards.sound": (s, facts) =>
     cardRefusal(s) ?? (facts.soundStrip ? null : m.refuseThisCardIsPlayingNoSound()),
+  "story.open": (s) => (s.view === "story" ? m.storyHere() : null),
   "settings.open": (s) => (s.view === "settings" ? m.refuseSettingsIsAlreadyOpen() : null),
   // From anywhere, Settings included: it goes to the Keyboard tab.
   "settings.keyboard": () => null,

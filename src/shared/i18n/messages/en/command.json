@@ -273,6 +273,8 @@
   "commandSizeLarger": "Make everything larger",
   "commandSizeReset": "Return to the usual size",
   "commandSizeSmaller": "Make everything smaller",
+  "commandStoryOpen": "Open the story",
+  "commandStoryOpenWords": "lore, characters, places, chapters, scenes, script, plot",
   "commandTaskCloseDone": "Close the task as done",
   "commandTaskCloseDoneWords": "done, finish, finished, complete, close, record, task",
   "commandTaskEditTags": "Edit the task's tags",

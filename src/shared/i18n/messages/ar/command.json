@@ -273,6 +273,8 @@
   "commandSizeLarger": "تكبير كل شيء",
   "commandSizeReset": "العودة إلى الحجم المعتاد",
   "commandSizeSmaller": "تصغير كل شيء",
+  "commandStoryOpen": "فتح القصة",
+  "commandStoryOpenWords": "خلفية العالم, شخصيات, أماكن, فصول, مشاهد, نص حواري, حبكة",
   "commandTaskCloseDone": "إغلاق المهمة كمنجزة",
   "commandTaskCloseDoneWords": "تم, إنهاء, منتهية, مكتملة, إغلاق, سجل, مهمة",
   "commandTaskEditTags": "تعديل وسوم المهمة",

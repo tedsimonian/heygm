@@ -46,6 +46,9 @@ export const LEDGER: Ledger = {
     "src/core/dispatcher/projectFolder.ts": [
       stands("owns", "a project's folder moves on the home, so a copy on another computer, which has its own link to that computer's clone, has nothing to follow", 1),
     ],
+    "src/core/factory/gameChecks.ts": [
+      stands("owns", "a game's checks run on the computer that holds its files, and HeyGM runs them only on this one so far", 1),
+    ],
     "src/core/files/fileRouter.ts": [stands("owns", FILES_THERE, 4)],
     "src/core/homeMove/arriving.ts": [stands("link", HAND_OVER, 1)],
     "src/core/homeMove/wiring.ts": [stands("link", "moving the home finds the tasks that run on the home itself", 1)],
@@ -114,6 +117,7 @@ export const LEDGER: Ledger = {
       stands("older", "a computer takes knowledge tools, merge-card calls and record queries only where its contract lists the change that adds them", 3),
       stands("one record", "the first mate runs only at the home, so a policy met there names the first mate, and one met on another computer names that computer", 1),
       stands("owns", FILES_THERE, 1),
+      stands("older", "no contract change lets a computer that runs work ask the home for the story yet, so its crewmates hold no story tool", 1),
     ],
     "src/core/orchestrator/crewTurns.ts": [
       stands("owns", "a computer that runs a task installs its dependencies in the working copy it holds", 1),
@@ -527,6 +531,7 @@ export const LEDGER: Ledger = {
       },
       reads: {
         "src/core/browser/homeTaskBrowsers.ts": [stands("one record", FOLDER_RECORD, 1)],
+        "src/core/factory/gameChecks.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/homeProjects.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/integrations/savedOutsideData.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/observe/transcriptSource.ts": [stands("one record", FOLDER_RECORD, 1)],

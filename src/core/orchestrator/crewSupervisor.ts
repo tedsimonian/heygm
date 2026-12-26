@@ -749,6 +749,7 @@ export class CrewSupervisor {
       deliverHandover: (taskId, path, name, sha256) =>
         this.sessions.deliverHandover(taskId, path, name, sha256),
       knowledgeFor: (taskId) => this.toolHooks.knowledgeFor(taskId),
+      approvedStoryPages: (taskId) => this.toolHooks.approvedStoryPages(taskId),
       backendOf: (taskId) => this.tasks.get(taskId)?.backend,
       wordsOf: (taskId) => this.appToolWordsOf(taskId),
       ruleNotesSection: (taskId) =>

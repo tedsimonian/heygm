@@ -200,7 +200,7 @@ describe("HeyGM's own check of a game", () => {
   it("leaves a project with no map alone", async () => {
     const at = game([rules]);
     rmSync(join(at.dir, ".heygm"), { recursive: true });
-    expect(at.checksOf().applies(TASK)).toBe(false);
+    expect(await at.checksOf().applies(TASK)).toBe(false);
     expect(await at.checksOf().step(TASK, at.head())).toEqual({});
   });
 });

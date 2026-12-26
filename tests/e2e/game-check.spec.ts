@@ -17,6 +17,7 @@ import {
   gameCheck,
   gameCheckAnswers,
   MOTH_GAME,
+  MOTH_LAMP_CHECK,
 } from "./scenarios/gameCheck";
 import { factsStrip, shownCard, stageAtRest } from "./stack";
 
@@ -36,7 +37,9 @@ test("a game's merge card waits for HeyGM's own check to pass", async () => {
   git("-C", dir, "config", "user.name", "Test");
   git("-C", dir, "config", "user.email", "test@localhost");
   for (const [name, text] of Object.entries(MOTH_GAME)) {
+    // e2e-fixture: input -- Author the real game files this journey checks and merges.
     mkdirSync(dirname(join(dir, name)), { recursive: true });
+    // e2e-fixture: input -- The same game files, written into their folders.
     writeFileSync(join(dir, name), text);
   }
   git("-C", dir, "add", "-A");
@@ -67,7 +70,7 @@ test("a game's merge card waits for HeyGM's own check to pass", async () => {
     const facts = factsStrip(cardBody(page, GAME_CHECK_TITLE));
     await expect(facts["game-check"]).toHaveText("passed");
     await facts.cell("game-check").hover();
-    await expect(facts.rest("game-check")).toContainText("Four flaps reach the lamp");
+    await expect(facts.rest("game-check")).toContainText(MOTH_LAMP_CHECK);
     // The first version went back with what the game printed; only the second made the card.
     expect(gameCheckAnswers[1]).toContain("it failed");
     expect(gameCheckAnswers[1]).toContain("fell at 5");
