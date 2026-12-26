@@ -1,4 +1,5 @@
 import type { EngineHere } from "@shared/engines";
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { PlaytestResult, PlaytestView } from "@shared/playtest";
 import { useState } from "react";
@@ -126,7 +127,7 @@ export function PlaytestSection() {
         {missing.length > 0 && (
           <details>
             <summary style={{ cursor: "pointer", color: "var(--fg-2)", padding: "var(--space-1)" }}>
-              {m.playtestMissingCount({ count: String(missing.length) })}
+              {m.playtestMissingCount({ count: formatNumber(missing.length) })}
             </summary>
             <div style={{ display: "grid", gap: ROW_GAP, marginTop: ROW_GAP }}>
               {missing.map((engine) => (
