@@ -1,7 +1,6 @@
 ---
 // The home page. All its words are in src/content/i18n/, one file per language.
 import { Image } from 'astro:assets';
-import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro';
 import islands from '../assets/islands.jpg';
 import jumpAfter from '../assets/jump-after.jpg';
 import jumpBefore from '../assets/jump-before.jpg';
@@ -13,6 +12,9 @@ import Status from './Status.astro';
 const { locale } = Astro.locals.starlightRoute;
 const t = (key: string) => Astro.locals.t(key, { name });
 const to = (page: string) => pageUrl(locale, page);
+
+// Each sentence of the headline stays whole, on its own line when space is short.
+const sentences = t('home.title').split(/(?<=[.!?。！？؟])\s*/).filter(Boolean);
 
 const downloadButtons = [
 	{ href: downloads.windows, label: t('home.downloadWindows') },
@@ -55,7 +57,7 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	<header class="top">
 		<Image src={sea} alt="" widths={[800, 1440, 2160, 2880]} sizes="100vw" loading="eager" fetchpriority="high" class="sea" />
 		<div class="lead">
-			<h1 id="_top" data-page-title>{t('home.title')}</h1>
+			<h1 id="_top" data-page-title>{sentences.map((s) => <><span>{s}</span>{' '}</>)}</h1>
 			<p>{t('home.text')}</p>
 			<div class="actions" id="download">
 				{downloadButtons.map((d) => <a class="button go" href={d.href}>{d.label}</a>)}
@@ -169,7 +171,6 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 			<a href={to('about/help-out/')}>{t('end.help')}</a>
 			<a href={to('about/credits/')}>{t('end.credits')}</a>
 		</p>
-		<div class="md:sl-hidden"><MobileMenuFooter /></div>
 	</section>
 </div>
 
@@ -223,7 +224,12 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	.lead h1 {
 		margin: 0;
 		color: #fff8ec;
-		font: 700 clamp(2.7rem, 6.4vw, 5.6rem) / 1 var(--ow-display);
+		max-width: 14em;
+		margin-inline: auto;
+		font: 700 min(8.6vw, max(2.75rem, 5vw), 4.5rem) / 1.05 var(--ow-display);
+	}
+	.lead h1 span {
+		display: inline-block;
 	}
 	.lead p {
 		margin: 1.1rem auto 0;

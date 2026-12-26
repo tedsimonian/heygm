@@ -90,3 +90,36 @@ h4,
 [data-has-hero] body {
 	overflow-x: clip;
 }
+
+/* The home header: links on every screen size, and search as a small button instead of a wide box. */
+[data-has-hero] div.header {
+	display: flex;
+}
+[data-has-hero] div.header .title-wrapper {
+	margin-inline-end: auto;
+}
+[data-has-hero] div.header .right-group {
+	display: flex;
+}
+[data-has-hero] site-search > button {
+	order: 1;
+	width: 2.5rem;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	justify-content: center;
+}
+[data-has-hero] site-search > button > :is(span, kbd) {
+	display: none !important;
+}
+@media (max-width: 50rem) {
+	[data-has-hero] div.header {
+		gap: 0.75rem;
+	}
+	[data-has-hero] div.header :is(.right-group, .social-icons) {
+		gap: 0.75rem;
+	}
+	[data-has-hero] div.header .social-icons::after {
+		display: none;
+	}
+}
