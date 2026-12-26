@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-product-copy",
+      "reason": "Docs website only: product copy for the home page, planned console help in the docs and the maker's name in the footer; app behavior is unchanged."
+    }
+  ]
+}
