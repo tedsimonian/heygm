@@ -133,46 +133,49 @@ describe.skipIf(!chrome)("a web game", () => {
   });
 });
 
-describe.skipIf(process.platform !== "linux" || !findProgram("Xvfb"))("a Linux game", () => {
-  const linux = (fault: string) =>
-    playtestPlanSchema.parse({
-      name: "Square",
-      target: "linux",
-      start: { program: "build/game.mjs", env: { FAULT: fault } },
-      seed: 7,
-      screen: { width: 640, height: 480 },
-      steps,
-      checks,
-      quitKey: "Escape",
-      limits: { firstPictureMs: 4_000, frozenMs: 1_500, maxMemoryMb: 500 },
+describe.skipIf(process.platform !== "linux" || !(await findProgram("Xvfb")))(
+  "a Linux game",
+  () => {
+    const linux = (fault: string) =>
+      playtestPlanSchema.parse({
+        name: "Square",
+        target: "linux",
+        start: { program: "build/game.mjs", env: { FAULT: fault } },
+        seed: 7,
+        screen: { width: 640, height: 480 },
+        steps,
+        checks,
+        quitKey: "Escape",
+        limits: { firstPictureMs: 4_000, frozenMs: 1_500, maxMemoryMb: 500 },
+      });
+    const gameDir = scratchDir("heygm-playtest-linux-");
+    mkdirSync(join(gameDir, "build"));
+    cpSync(join(fixtures, "x11-game.mjs"), join(gameDir, "build/game.mjs"));
+    chmodSync(join(gameDir, "build/game.mjs"), 0o755);
+
+    it.concurrent("passes when it works, and closes with its key", async () => {
+      const { failed, unsure, run } = await result(startLinuxGame, linux(""), gameDir);
+      expect({ failed, unsure, log: run.log }).toEqual({ failed: [], unsure: [], log: ["seed 7"] });
     });
-  const gameDir = scratchDir("heygm-playtest-linux-");
-  mkdirSync(join(gameDir, "build"));
-  cpSync(join(fixtures, "x11-game.mjs"), join(gameDir, "build/game.mjs"));
-  chmodSync(join(gameDir, "build/game.mjs"), 0o755);
 
-  it.concurrent("passes when it works, and closes with its key", async () => {
-    const { failed, unsure, run } = await result(startLinuxGame, linux(""), gameDir);
-    expect({ failed, unsure, log: run.log }).toEqual({ failed: [], unsure: [], log: ["seed 7"] });
-  });
+    it.concurrent("fails its own checks when the keys are left out", async () => {
+      const { failed } = await result(startLinuxGame, linux(""), gameDir, true);
+      expect(failed).toEqual(["moves-left", "moves-right"]);
+    });
 
-  it.concurrent("fails its own checks when the keys are left out", async () => {
-    const { failed } = await result(startLinuxGame, linux(""), gameDir, true);
-    expect(failed).toEqual(["moves-left", "moves-right"]);
-  });
-
-  it.concurrent.each([
-    ["crash", ["stays-open"], []],
-    ["exception", ["stays-open", "clean-log"], []],
-    ["freeze", ["no-freeze"], []],
-    ["blank", ["first-picture"], []],
-    ["deaf", ["moves-left", "moves-right"], []],
-    ["leak", ["memory-growth"], []],
-    // Drawn without a graphics card, a slow game is a doubt, never a pass.
-    ["slow", [], ["frame-rate"]],
-  ] as const)("catches %s", async (fault, failed, unsure) => {
-    const seen = await result(startLinuxGame, linux(fault), gameDir);
-    expect(seen.failed).toEqual(expect.arrayContaining([...failed]));
-    expect(seen.unsure).toEqual(expect.arrayContaining([...unsure]));
-  });
-});
+    it.concurrent.each([
+      ["crash", ["stays-open"], []],
+      ["exception", ["stays-open", "clean-log"], []],
+      ["freeze", ["no-freeze"], []],
+      ["blank", ["first-picture"], []],
+      ["deaf", ["moves-left", "moves-right"], []],
+      ["leak", ["memory-growth"], []],
+      // Drawn without a graphics card, a slow game is a doubt, never a pass.
+      ["slow", [], ["frame-rate"]],
+    ] as const)("catches %s", async (fault, failed, unsure) => {
+      const seen = await result(startLinuxGame, linux(fault), gameDir);
+      expect(seen.failed).toEqual(expect.arrayContaining([...failed]));
+      expect(seen.unsure).toEqual(expect.arrayContaining([...unsure]));
+    });
+  },
+);

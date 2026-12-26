@@ -1,5 +1,6 @@
 import { type ChildProcess, spawn } from "node:child_process";
-import { accessSync, constants, readdirSync, readFileSync, realpathSync } from "node:fs";
+import { constants } from "node:fs";
+import { access, readdir, readFile } from "node:fs/promises";
 import { delimiter, dirname, join } from "node:path";
 import type { Readable } from "node:stream";
 import type { PlaytestKey } from "@shared/playtest";
@@ -29,12 +30,15 @@ const KEY_SYMBOLS: Partial<Record<PlaytestKey, number>> = {
   Backspace: 0xff08,
 };
 
-export function findProgram(name: string, path = hostEnv().PATH ?? ""): string | null {
+export async function findProgram(
+  name: string,
+  path = hostEnv().PATH ?? "",
+): Promise<string | null> {
   for (const folder of path.split(delimiter)) {
     if (!folder) continue;
     const file = join(folder, name);
     try {
-      accessSync(file, constants.X_OK);
+      await access(file, constants.X_OK);
       return file;
     } catch {}
   }
@@ -42,21 +46,23 @@ export function findProgram(name: string, path = hostEnv().PATH ?? ""): string |
 }
 
 /** Resident memory of every program in one process group, in MB. */
-function groupMemory(group: number): number | null {
-  let pages = 0;
-  let found = false;
-  for (const name of readdirSync("/proc")) {
-    if (!/^\d+$/.test(name)) continue;
-    try {
-      const stat = readFileSync(`/proc/${name}/stat`, "utf8");
-      // The name may hold spaces and brackets, so the fields count from its last bracket.
-      const fields = stat.slice(stat.lastIndexOf(")") + 2).split(" ");
-      if (Number(fields[2]) !== group) continue;
-      pages += Number(readFileSync(`/proc/${name}/statm`, "utf8").split(" ")[1]);
-      found = true;
-    } catch {}
-  }
-  return found ? (pages * 4_096) / 1e6 : null;
+async function groupMemory(group: number): Promise<number | null> {
+  const names = (await readdir("/proc")).filter((name) => /^\d+$/.test(name));
+  const pages = await Promise.all(
+    names.map(async (name) => {
+      try {
+        const stat = await readFile(`/proc/${name}/stat`, "utf8");
+        // The name may hold spaces and brackets, so the fields count from its last bracket.
+        const fields = stat.slice(stat.lastIndexOf(")") + 2).split(" ");
+        if (Number(fields[2]) !== group) return null;
+        return Number((await readFile(`/proc/${name}/statm`, "utf8")).split(" ")[1]);
+      } catch {
+        return null; // The program ended while it was read.
+      }
+    }),
+  );
+  const own = pages.filter((each) => each !== null);
+  return own.length === 0 ? null : (own.reduce((sum, each) => sum + each, 0) * 4_096) / 1e6;
 }
 
 const gone = (child: ChildProcess): boolean =>
@@ -75,7 +81,7 @@ function ended(child: ChildProcess, ms: number): Promise<void> {
 
 async function openScreen(size: { width: number; height: number }) {
   // i18n-exempt: the report, served to the crew (docs/playtest.md)
-  const program = findProgram("Xvfb");
+  const program = await findProgram("Xvfb");
   if (!program)
     throw new NotTested(
       // i18n-exempt: the report, served to the crew (docs/playtest.md)
@@ -111,7 +117,7 @@ async function openScreen(size: { width: number; height: number }) {
 export const startLinuxGame: StartGame = async ({ plan, gameDir }) => {
   // i18n-exempt: the report, served to the crew (docs/playtest.md)
   if (!("program" in plan.start)) throw new NotTested("The plan names no program to start.");
-  const program = gameFile(gameDir, plan.start.program);
+  const program = await gameFile(gameDir, plan.start.program);
   const screen = await openScreen(plan.screen);
   const log = new LogLines();
   let x: X11 | undefined;
@@ -217,8 +223,5 @@ export const startLinuxGame: StartGame = async ({ plan, gameDir }) => {
 };
 
 /** Used by the engine check, which names what a Linux test needs. */
-export const linuxScreenProgram = (): string | null => {
-  // i18n-exempt: the report, served to the crew (docs/playtest.md)
-  const found = findProgram("Xvfb");
-  return found && realpathSync(found);
-};
+// i18n-exempt: a program's name
+export const linuxScreenProgram = (): Promise<string | null> => findProgram("Xvfb");

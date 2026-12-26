@@ -90,8 +90,8 @@ export function webGames(host: HostPlaytestPages): StartGame {
   return async ({ plan, gameDir }) => {
     // i18n-exempt: the report, served to the crew (docs/playtest.md)
     if (!("page" in plan.start)) throw new NotTested("The plan names no page to open.");
-    const folder = gameFile(gameDir, plan.start.folder);
-    gameFile(folder, plan.start.page);
+    const folder = await gameFile(gameDir, plan.start.folder);
+    await gameFile(folder, plan.start.page);
     const server = await serveProjectFolder(folder, { forGame: true });
     const log = new LogLines();
     const outside = new Set<string>();

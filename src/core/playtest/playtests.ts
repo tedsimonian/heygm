@@ -1,6 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises";
 import { release, type } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { type EngineHere, type EngineId, engineIdSchema } from "@shared/engines";
@@ -74,7 +73,11 @@ type Ask = {
 };
 
 export class Playtests {
-  private kept: Kept;
+  // Nothing is allowed until the person's kept answers are read.
+  private kept: Kept = { version: 1, mayLook: false, games: [], places: {} };
+  private readonly loaded: Promise<void>;
+  private saved: Promise<void> = Promise.resolve();
+  private linuxScreen: PlaytestView["linuxScreen"] = null;
   private engines: EngineHere[] = enginesNotChecked();
   private readonly asks: Ask[] = [];
   private playing: Game | null = null;
@@ -86,19 +89,14 @@ export class Playtests {
 
   constructor(private readonly options: PlaytestsOptions) {
     this.platform = options.platform ?? hostPlatform();
-    this.kept = this.read();
+    this.loaded = this.read();
   }
 
   view(): PlaytestView {
     return {
       mayLook: this.kept.mayLook,
       engines: this.engines,
-      linuxScreen:
-        this.platform === "linux" && this.kept.mayLook
-          ? linuxScreenProgram()
-            ? "found"
-            : "missing"
-          : null,
+      linuxScreen: this.linuxScreen,
       asks: this.asks.map(({ id, game, target }) => ({ id, game, target })),
       games: this.kept.games,
       playing: this.playing,
@@ -106,27 +104,36 @@ export class Playtests {
     };
   }
 
-  /** Looks for engines once in each run of the app, where the person already said yes. */
+  /** Reads what was kept, then looks for engines once in each run of the app, where the person already said yes. */
   ready(): Promise<unknown> {
-    this.firstLook ??= this.kept.mayLook ? this.look(true) : Promise.resolve();
+    this.firstLook ??= this.loaded.then(() => (this.kept.mayLook ? this.look(true) : undefined));
     return this.firstLook;
   }
 
   /** The person's yes or no to looking for engines; yes looks again each time. */
   async look(may: boolean): Promise<PlaytestView> {
-    if (may !== this.kept.mayLook) this.keep({ mayLook: may });
-    this.engines = may
-      ? await (this.options.look ?? findEngines)({ pointed: this.kept.places })
-      : enginesNotChecked();
+    await this.loaded;
+    if (may !== this.kept.mayLook) await this.keep({ mayLook: may });
+    const [engines, screen] = may
+      ? await Promise.all([
+          (this.options.look ?? findEngines)({ pointed: this.kept.places }),
+          this.platform === "linux" ? linuxScreenProgram() : undefined,
+        ])
+      : [enginesNotChecked(), undefined];
+    // The person may have said no while it looked: then nothing found is shown.
+    if (may && !this.kept.mayLook) return this.view();
+    this.engines = engines;
+    this.linuxScreen = screen === undefined ? null : screen ? "found" : "missing";
     return this.tell();
   }
 
   /** The folder an engine is in, from the person; null forgets it. */
   async place(engine: EngineId, folder: string | null): Promise<PlaytestView> {
-    if (folder !== null && !programIn(engine, folder))
+    await this.loaded;
+    if (folder !== null && !(await programIn(engine, folder)))
       throw new Error("That engine's program is not in this folder.");
     const { [engine]: _old, ...others } = this.kept.places;
-    this.keep({ places: folder === null ? others : { ...others, [engine]: folder } });
+    await this.keep({ places: folder === null ? others : { ...others, [engine]: folder } });
     // Pointing to an engine is the person's yes to looking for it.
     return this.look(true);
   }
@@ -137,8 +144,9 @@ export class Playtests {
   }
 
   /** Asks again before the next test of a game the person once said "always" to. */
-  forget(game: string): PlaytestView {
-    this.keep({ games: this.kept.games.filter((each) => each.id !== game) });
+  async forget(game: string): Promise<PlaytestView> {
+    await this.loaded;
+    await this.keep({ games: this.kept.games.filter((each) => each.id !== game) });
     return this.tell();
   }
 
@@ -249,6 +257,7 @@ export class Playtests {
 
   /** Waits for the person's yes to playing this game here. */
   private async permit(game: Game, target: PlaytestTarget, signal: AbortSignal): Promise<void> {
+    await this.loaded;
     if (this.kept.games.some((each) => each.id === game.id)) return;
     // i18n-exempt: the report, served to the crew (docs/playtest.md)
     if (signal.aborted) throw new NotTested("The test was stopped before it began.");
@@ -269,7 +278,7 @@ export class Playtests {
       this.asks.push(ask);
       this.tell();
     });
-    if (answer === "always") this.keep({ games: [...this.kept.games, game] });
+    if (answer === "always") await this.keep({ games: [...this.kept.games, game] });
     this.tell();
     // i18n-exempt: the report, served to the crew (docs/playtest.md)
     if (answer === "no") throw new NotTested("The person said no to playing the game here.");
@@ -299,21 +308,26 @@ export class Playtests {
     return view;
   }
 
-  private read(): Kept {
+  private async read(): Promise<void> {
     try {
-      return keptSchema.parse(JSON.parse(readFileSync(this.options.file, "utf8")));
+      this.kept = keptSchema.parse(JSON.parse(await readFile(this.options.file, "utf8")));
     } catch {
       // Nothing kept, or nothing readable: ask again rather than guess a yes.
-      return { version: 1, mayLook: false, games: [], places: {} };
     }
   }
 
-  private keep(change: Partial<Omit<Kept, "version">>): void {
+  /** Holds a change at once and saves it, one write at a time, each with everything held by then. */
+  private keep(change: Partial<Omit<Kept, "version">>): Promise<void> {
     this.kept = { ...this.kept, ...change };
-    mkdirSync(dirname(this.options.file), { recursive: true });
-    const temp = `${this.options.file}.${process.pid}.tmp`;
-    writeFileSync(temp, `${JSON.stringify(this.kept)}\n`, { mode: 0o600 });
-    renameSync(temp, this.options.file);
+    const save = async (): Promise<void> => {
+      await mkdir(dirname(this.options.file), { recursive: true });
+      const temp = `${this.options.file}.${process.pid}.tmp`;
+      await writeFile(temp, `${JSON.stringify(this.kept)}\n`, { mode: 0o600 });
+      await rename(temp, this.options.file);
+    };
+    const saved = this.saved.then(save);
+    this.saved = saved.catch(() => {});
+    return saved;
   }
 }
 

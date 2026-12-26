@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
-import { accessSync, constants, readdirSync, statSync } from "node:fs";
+import { constants, type Dirent } from "node:fs";
+import { access, readdir, stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import { delimiter, join } from "node:path";
 import { ENGINES, type EngineHere, type EngineId } from "@shared/engines";
@@ -111,7 +112,7 @@ const PLACES: Record<EngineId, Place> = {
 const NEWEST_FIRST = new Intl.Collator("en", { numeric: true });
 
 /** The files a pattern names, newest version first; a part with `*` reads one folder, and no more. */
-export function placesMatching(pattern: string): string[] {
+export async function placesMatching(pattern: string): Promise<string[]> {
   const [first = "", ...parts] = pattern.split("/");
   let found = [first === "" ? "/" : first];
   for (const part of parts) {
@@ -126,24 +127,24 @@ export function placesMatching(pattern: string): string[] {
         .join(".*")}$`,
       "i",
     );
-    found = found.flatMap((folder) => {
-      try {
-        return readdirSync(folder)
+    const inside = await Promise.all(
+      found.map(async (folder) =>
+        (await readdir(folder).catch(() => [] as string[]))
           .filter((entry) => name.test(entry))
           .sort((a, b) => NEWEST_FIRST.compare(b, a))
-          .map((entry) => join(folder, entry));
-      } catch {
-        return [];
-      }
-    });
+          .map((entry) => join(folder, entry)),
+      ),
+    );
+    found = inside.flat();
   }
-  return found.filter(isProgram);
+  const runs = await Promise.all(found.map(isProgram));
+  return found.filter((_file, index) => runs[index]);
 }
 
-function isProgram(file: string): boolean {
+async function isProgram(file: string): Promise<boolean> {
   try {
-    if (!statSync(file).isFile()) return false;
-    accessSync(file, constants.X_OK);
+    if (!(await stat(file)).isFile()) return false;
+    await access(file, constants.X_OK);
     return true;
   } catch {
     return false;
@@ -161,42 +162,37 @@ function filled(pattern: string, env: NodeJS.ProcessEnv, home: string): string |
   return missing ? null : text.replaceAll("\\", "/");
 }
 
-export function onSearchPath(
+export async function onSearchPath(
   names: readonly string[],
   env: NodeJS.ProcessEnv,
   platform: NodeJS.Platform = hostPlatform(),
-): string | null {
+): Promise<string | null> {
   const windows = platform === "win32";
   const path = Object.entries(env).find(([name]) => name.toUpperCase() === "PATH")?.[1] ?? "";
   for (const folder of path.split(delimiter)) {
     if (!folder) continue;
     for (const name of names) {
       const file = join(folder, windows ? `${name}.exe` : name);
-      if (isProgram(file)) return file;
+      if (await isProgram(file)) return file;
     }
   }
   return null;
 }
 
 /** The engine's program in a folder the person pointed to, or in a folder just inside it. */
-export function programIn(id: EngineId, folder: string): string | null {
+export async function programIn(id: EngineId, folder: string): Promise<string | null> {
   const { inside } = PLACES[id];
-  const read = (at: string) => {
-    try {
-      return readdirSync(at, { withFileTypes: true });
-    } catch {
-      return [];
-    }
-  };
-  const entries = read(folder);
+  const read = (at: string): Promise<Dirent[]> =>
+    readdir(at, { withFileTypes: true }).catch(() => []);
+  const entries = await read(folder);
   const levels = [
     folder,
     ...entries.filter((entry) => entry.isDirectory()).map((entry) => join(folder, entry.name)),
   ];
   for (const at of levels)
-    for (const entry of read(at)) {
+    for (const entry of await read(at)) {
       const file = join(at, entry.name);
-      if (inside.test(entry.name) && isProgram(file)) return file;
+      if (inside.test(entry.name) && (await isProgram(file))) return file;
     }
   return null;
 }
@@ -235,15 +231,14 @@ export async function findEngine(id: EngineId, look: EngineLook = {}): Promise<E
   const platform = look.platform ?? hostPlatform();
   const place = PLACES[id];
   const folder = look.pointed?.[id];
-  const own = folder ? programIn(id, folder) : null;
+  const own = folder ? await programIn(id, folder) : null;
   const usual = (platform === "win32" ? place.windows : place.linux) ?? [];
-  const path =
-    own ??
-    (place.names ? onSearchPath(place.names, env, platform) : null) ??
-    usual
-      .map((pattern) => filled(pattern, env, look.home ?? homedir()))
-      .flatMap((pattern) => (pattern ? placesMatching(pattern) : []))[0] ??
-    null;
+  let path = own ?? (place.names ? await onSearchPath(place.names, env, platform) : null);
+  for (const pattern of usual) {
+    if (path) break;
+    const at = filled(pattern, env, look.home ?? homedir());
+    path = (at && (await placesMatching(at))[0]) || null;
+  }
   if (!path) return { ...row, state: "missing" };
   const version =
     (place.version ? await (look.version ?? askVersion)(path, place.version) : null) ??

@@ -70,12 +70,15 @@ describe("permission to play a game", () => {
     playtests.answer((await asked()).id, "always");
     await first;
     const later = new Playtests(options);
+    await later.ready();
     expect(later.view().games).toEqual([game]);
     const copy = scratchDir("playtests-copy-");
     await later.run({ gameDir: copy, plan, game });
     expect(start).toHaveBeenCalledTimes(2);
-    expect(later.forget("project-1").games).toEqual([]);
-    expect(new Playtests(options).view().games).toEqual([]);
+    expect((await later.forget("project-1")).games).toEqual([]);
+    const last = new Playtests(options);
+    await last.ready();
+    expect(last.view().games).toEqual([]);
   });
 
   it("does not test when nobody answers or the test is stopped", async () => {
@@ -87,11 +90,13 @@ describe("permission to play a game", () => {
     expect(start).not.toHaveBeenCalled();
   });
 
-  it("asks again when what was kept cannot be read", () => {
+  it("asks again when what was kept cannot be read", async () => {
     const { options } = setUp();
     mkdirSync(join(options.file, ".."), { recursive: true });
     writeFileSync(options.file, "{ broken");
-    expect(new Playtests(options).view()).toMatchObject({ mayLook: false, games: [] });
+    const later = new Playtests(options);
+    await later.ready();
+    expect(later.view()).toMatchObject({ mayLook: false, games: [] });
   });
 });
 
@@ -155,6 +160,27 @@ describe("looking for engines", () => {
     expect(look).toHaveBeenCalledTimes(2);
     expect((await later.look(false)).mayLook).toBe(false);
     expect(look).toHaveBeenCalledTimes(2);
+  });
+
+  it("shows nothing found when the person said no while it looked", async () => {
+    let finish = () => {};
+    const looked = new Promise<void>((resolve) => {
+      finish = resolve;
+    });
+    const look = vi.fn(async () => {
+      await looked;
+      return enginesNotChecked().map((engine) => ({ ...engine, state: "found" as const }));
+    });
+    const { playtests, options } = setUp({ look });
+    const looking = playtests.look(true);
+    await vi.waitFor(() => expect(look).toHaveBeenCalled());
+    await playtests.look(false);
+    finish();
+    await looking;
+    expect(playtests.view().engines).toEqual(enginesNotChecked());
+    const later = new Playtests(options);
+    await later.ready();
+    expect(later.view().mayLook).toBe(false);
   });
 
   it("refuses a folder without the engine's program", async () => {

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { createReadStream, realpathSync } from "node:fs";
-import { appendFile, mkdir, readdir, readFile, stat } from "node:fs/promises";
+import { createReadStream } from "node:fs";
+import { appendFile, mkdir, readdir, readFile, realpath, stat } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import type { PlaytestReport } from "@shared/playtest";
 import { git } from "../workspace/git";
@@ -10,12 +10,12 @@ import { NotTested } from "./game";
 export const RUNS_FOLDER = ".heygm/playtests";
 
 /** The real path of something inside the game folder; a path or a link out of it is refused. */
-export function gameFile(gameDir: string, path: string): string {
+export async function gameFile(gameDir: string, path: string): Promise<string> {
   let root: string;
   let file: string;
   try {
-    root = realpathSync(gameDir);
-    file = realpathSync(resolve(root, path));
+    root = await realpath(gameDir);
+    file = await realpath(resolve(root, path));
   } catch {
     // i18n-exempt: the report, served to the crew (docs/playtest.md)
     throw new NotTested(`There is no ${path} in the game folder. Build the game first.`);
@@ -29,7 +29,7 @@ export function gameFile(gameDir: string, path: string): string {
 
 /** One fingerprint for a build: every file's path and bytes, in one order on every system. */
 export async function fingerprint(gameDir: string, path: string): Promise<PlaytestReport["build"]> {
-  const root = gameFile(gameDir, path);
+  const root = await gameFile(gameDir, path);
   const files: string[] = [];
   const walk = async (folder: string): Promise<void> => {
     for (const entry of await readdir(folder, { withFileTypes: true })) {
