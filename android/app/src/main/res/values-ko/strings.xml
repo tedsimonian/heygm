@@ -5351,6 +5351,10 @@
     <string name="playtestAskAgain">다시 묻기</string>
     <string name="playtestAskAgainLabel">%1$s: 테스트 전에 다시 묻기</string>
     <string name="playtestAskAlways">이 게임은 다시 묻지 않기</string>
+    <string name="playtestAskFrontText">HeyGM이 다른 창 앞에 게임을 열고, 실제로 키를 누르고 마우스를 움직입니다. 사진을 찍고 속도를 확인합니다.</string>
+    <string name="playtestAskFrontWorkText">게임이 닫힐 때까지 키보드와 마우스를 만지지 마세요. 테스트를 멈추려면 다른 창으로 전환하세요. 마우스는 항상 돌려받습니다.</string>
+    <string name="playtestAskLongest">최대 시간</string>
+    <string name="playtestAskLongestText">%1$s분</string>
     <string name="playtestAskTitle">이 컴퓨터에서 %1$s을(를) 테스트할까요?</string>
     <string name="playtestAskWhat">하는 일</string>
     <string name="playtestAskWhatText">HeyGM이 보이지 않게 게임을 열고, 키를 누르고, 사진을 찍고, 속도를 확인합니다.</string>

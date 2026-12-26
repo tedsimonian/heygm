@@ -4832,6 +4832,10 @@
 "playtestAskAgain" = "恢復詢問";
 "playtestAskAgainLabel" = "%1$@：測試前恢復詢問";
 "playtestAskAlways" = "這個遊戲不再詢問";
+"playtestAskFrontText" = "HeyGM 會在其他視窗前面開啟遊戲，真實按下按鍵並移動滑鼠，拍下畫面，並檢查速度。";
+"playtestAskFrontWorkText" = "遊戲關閉之前，請不要碰鍵盤和滑鼠。想停止測試，切換到另一個視窗即可。滑鼠一定會還給你。";
+"playtestAskLongest" = "最長時間";
+"playtestAskLongestText" = "%1$@ 分鐘";
 "playtestAskTitle" = "在這部電腦上測試 %1$@？";
 "playtestAskWhat" = "會發生什麼";
 "playtestAskWhatText" = "HeyGM 會在背景開啟遊戲，按下按鍵，拍下畫面，並檢查速度。";

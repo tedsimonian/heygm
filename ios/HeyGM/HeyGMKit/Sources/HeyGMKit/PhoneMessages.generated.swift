@@ -5009,6 +5009,10 @@ public enum PhoneMessages {
     public static func `playtestAskAgain`() -> String { PhoneWords.format("playtestAskAgain", []) }
     public static func `playtestAskAgainLabel`(`game`: String) -> String { PhoneWords.format("playtestAskAgainLabel", [`game`]) }
     public static func `playtestAskAlways`() -> String { PhoneWords.format("playtestAskAlways", []) }
+    public static func `playtestAskFrontText`() -> String { PhoneWords.format("playtestAskFrontText", []) }
+    public static func `playtestAskFrontWorkText`() -> String { PhoneWords.format("playtestAskFrontWorkText", []) }
+    public static func `playtestAskLongest`() -> String { PhoneWords.format("playtestAskLongest", []) }
+    public static func `playtestAskLongestText`(`minutes`: String) -> String { PhoneWords.format("playtestAskLongestText", [`minutes`]) }
     public static func `playtestAskTitle`(`game`: String) -> String { PhoneWords.format("playtestAskTitle", [`game`]) }
     public static func `playtestAskWhat`() -> String { PhoneWords.format("playtestAskWhat", []) }
     public static func `playtestAskWhatText`() -> String { PhoneWords.format("playtestAskWhatText", []) }
@@ -15571,6 +15575,10 @@ extension PhoneWords {
         "playtestAskAgain": [],
         "playtestAskAgainLabel": ["game"],
         "playtestAskAlways": [],
+        "playtestAskFrontText": [],
+        "playtestAskFrontWorkText": [],
+        "playtestAskLongest": [],
+        "playtestAskLongestText": ["minutes"],
         "playtestAskTitle": ["game"],
         "playtestAskWhat": [],
         "playtestAskWhatText": [],

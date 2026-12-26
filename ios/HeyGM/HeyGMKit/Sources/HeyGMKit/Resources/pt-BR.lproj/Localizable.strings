@@ -4832,6 +4832,10 @@
 "playtestAskAgain" = "Perguntar de novo";
 "playtestAskAgainLabel" = "%1$@: perguntar de novo antes de testar";
 "playtestAskAlways" = "Não perguntar de novo para este jogo";
+"playtestAskFrontText" = "O HeyGM abre o jogo na frente das suas outras janelas, pressiona teclas de verdade e move o mouse. Ele tira fotos e verifica a velocidade.";
+"playtestAskFrontWorkText" = "Não mexa no teclado nem no mouse até o jogo fechar. Para parar o teste, mude para outra janela. Você sempre recebe o mouse de volta.";
+"playtestAskLongest" = "Tempo máximo";
+"playtestAskLongestText" = "%1$@ min";
 "playtestAskTitle" = "Testar %1$@ neste computador?";
 "playtestAskWhat" = "O que acontece";
 "playtestAskWhatText" = "O HeyGM abre o jogo fora da tela, pressiona as teclas, tira fotos e verifica a velocidade.";

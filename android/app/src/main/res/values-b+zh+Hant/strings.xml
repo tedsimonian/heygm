@@ -5351,6 +5351,10 @@
     <string name="playtestAskAgain">恢復詢問</string>
     <string name="playtestAskAgainLabel">%1$s：測試前恢復詢問</string>
     <string name="playtestAskAlways">這個遊戲不再詢問</string>
+    <string name="playtestAskFrontText">HeyGM 會在其他視窗前面開啟遊戲，真實按下按鍵並移動滑鼠，拍下畫面，並檢查速度。</string>
+    <string name="playtestAskFrontWorkText">遊戲關閉之前，請不要碰鍵盤和滑鼠。想停止測試，切換到另一個視窗即可。滑鼠一定會還給你。</string>
+    <string name="playtestAskLongest">最長時間</string>
+    <string name="playtestAskLongestText">%1$s 分鐘</string>
     <string name="playtestAskTitle">在這部電腦上測試 %1$s？</string>
     <string name="playtestAskWhat">會發生什麼</string>
     <string name="playtestAskWhatText">HeyGM 會在背景開啟遊戲，按下按鍵，拍下畫面，並檢查速度。</string>

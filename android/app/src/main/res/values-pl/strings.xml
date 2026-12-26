@@ -5867,6 +5867,10 @@
     <string name="playtestAskAgain">Pytaj ponownie</string>
     <string name="playtestAskAgainLabel">%1$s: pytaj ponownie przed testem</string>
     <string name="playtestAskAlways">Nie pytaj ponownie o tę grę</string>
+    <string name="playtestAskFrontText">HeyGM otworzy grę przed innymi oknami, będzie naprawdę naciskać klawisze i poruszać myszą. Zrobi zdjęcia i sprawdzi szybkość.</string>
+    <string name="playtestAskFrontWorkText">Nie dotykaj klawiatury ani myszy, dopóki gra się nie zamknie. Aby zatrzymać test, przejdź do innego okna. Zawsze odzyskasz mysz.</string>
+    <string name="playtestAskLongest">Najdłuższy czas</string>
+    <string name="playtestAskLongestText">%1$s min</string>
     <string name="playtestAskTitle">Przetestować %1$s na tym komputerze?</string>
     <string name="playtestAskWhat">Co się stanie</string>
     <string name="playtestAskWhatText">HeyGM otworzy grę w ukryciu, naciśnie jej klawisze, zrobi zdjęcia i sprawdzi szybkość.</string>

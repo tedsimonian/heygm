@@ -24,6 +24,7 @@ function measured(more: Partial<Measured> = {}): Measured {
     stepsDone: 1,
     waits: [],
     frames: Array.from({ length: 210 }, (_, index) => index * (1_000 / 60)),
+    looksPerSecond: null,
     memory: Array.from({ length: 9 }, (_, index) => ({ at: index * 500, mb: 100 })),
     pictures: new Map([["one", picture]]),
     log: [],

@@ -87421,12 +87421,23 @@
                     "linux",
                     "windows"
                   ]
+                },
+                "holdsMs": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
                 "id",
                 "game",
-                "target"
+                "target",
+                "holdsMs"
               ]
             }
           },
@@ -87695,12 +87706,23 @@
                     "linux",
                     "windows"
                   ]
+                },
+                "holdsMs": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
                 "id",
                 "game",
-                "target"
+                "target",
+                "holdsMs"
               ]
             }
           },
@@ -87999,12 +88021,23 @@
                     "linux",
                     "windows"
                   ]
+                },
+                "holdsMs": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
                 "id",
                 "game",
-                "target"
+                "target",
+                "holdsMs"
               ]
             }
           },
@@ -88283,12 +88316,23 @@
                     "linux",
                     "windows"
                   ]
+                },
+                "holdsMs": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
                 "id",
                 "game",
-                "target"
+                "target",
+                "holdsMs"
               ]
             }
           },
@@ -88559,12 +88603,23 @@
                     "linux",
                     "windows"
                   ]
+                },
+                "holdsMs": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
                 "id",
                 "game",
-                "target"
+                "target",
+                "holdsMs"
               ]
             }
           },
@@ -204269,12 +204324,23 @@
                     "linux",
                     "windows"
                   ]
+                },
+                "holdsMs": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
                 "id",
                 "game",
-                "target"
+                "target",
+                "holdsMs"
               ]
             }
           },

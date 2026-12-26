@@ -4832,6 +4832,10 @@
 "playtestAskAgain" = "恢复询问";
 "playtestAskAgainLabel" = "%1$@：测试前恢复询问";
 "playtestAskAlways" = "这个游戏不再询问";
+"playtestAskFrontText" = "HeyGM 会在其他窗口前面打开游戏，真实按下按键并移动鼠标，拍下画面，并检查速度。";
+"playtestAskFrontWorkText" = "游戏关闭之前，请不要碰键盘和鼠标。想停止测试，切换到另一个窗口即可。鼠标总会还给你。";
+"playtestAskLongest" = "最长时间";
+"playtestAskLongestText" = "%1$@ 分钟";
 "playtestAskTitle" = "在这台电脑上测试 %1$@？";
 "playtestAskWhat" = "会发生什么";
 "playtestAskWhatText" = "HeyGM 会在后台打开游戏，按下按键，拍下画面，并检查速度。";

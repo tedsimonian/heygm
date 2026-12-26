@@ -1,3 +1,4 @@
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { PlaytestAnswer, PlaytestView } from "@shared/playtest";
 import { useState } from "react";
@@ -8,7 +9,8 @@ import { usePlaytest } from "./usePlaytest";
  * The person's yes before a game runs on their computer (docs/playtest.md,
  * "Permission"): it shows over everything while a test waits for it. Focus
  * starts on the box or Not now, so Enter alone never agrees, and Escape and
- * Not now both refuse this one test.
+ * Not now both refuse this one test. A test that takes the person's own screen
+ * and keys is asked each time, so it offers no yes for good.
  */
 export function PlaytestAskSheet() {
   const [view, setView] = usePlaytest();
@@ -37,30 +39,45 @@ function PlaytestAsk({
     <div data-playtest-ask={ask.id}>
       <ConsentDialog
         title={m.playtestAskTitle({ game: ask.game.name })}
-        facts={[
-          [m.playtestAskWhat(), m.playtestAskWhatText()],
-          [m.playtestAskWork(), m.playtestAskWorkText()],
-        ]}
+        facts={
+          ask.holdsMs === null
+            ? [
+                [m.playtestAskWhat(), m.playtestAskWhatText()],
+                [m.playtestAskWork(), m.playtestAskWorkText()],
+              ]
+            : [
+                [m.playtestAskWhat(), m.playtestAskFrontText()],
+                [m.playtestAskWork(), m.playtestAskFrontWorkText()],
+                [
+                  m.playtestAskLongest(),
+                  m.playtestAskLongestText({
+                    minutes: formatNumber(Math.ceil(ask.holdsMs / 60_000)),
+                  }),
+                ],
+              ]
+        }
         act={m.playtestAskAct()}
         onAct={() => answer(always ? "always" : "once")}
         onClose={() => answer("no")}
       >
-        <label
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "var(--space-2)",
-            color: "var(--fg-2)",
-            fontSize: "var(--text-sm)",
-          }}
-        >
-          <input
-            type="checkbox"
-            checked={always}
-            onChange={(event) => setAlways(event.target.checked)}
-          />
-          {m.playtestAskAlways()}
-        </label>
+        {ask.holdsMs === null && (
+          <label
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "var(--space-2)",
+              color: "var(--fg-2)",
+              fontSize: "var(--text-sm)",
+            }}
+          >
+            <input
+              type="checkbox"
+              checked={always}
+              onChange={(event) => setAlways(event.target.checked)}
+            />
+            {m.playtestAskAlways()}
+          </label>
+        )}
         {failed && (
           <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: "var(--text-sm)" }}>
             {m.playtestError()}

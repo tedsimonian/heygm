@@ -10,6 +10,7 @@ Nothing is looked for and no game is started before the person says yes.
 Looking for engines is one switch, off at first, in Settings → General → Game tests.
 Playing a game asks at the window each time: Not now, Test, or Test with "Don't ask again for this game".
 A yes for good belongs to the project, so it covers every working copy of it, and Settings takes it back.
+A Windows program is asked about every time, whatever was said before, because it takes the person's own screen, keys and mouse; that question says so, and says the longest it can take.
 The question waits 5 minutes; without an answer the run is `not-tested`.
 What was allowed is kept in `playtest.json` in the app's own data on that computer, and an unreadable file means asking again.
 
@@ -73,14 +74,32 @@ The runner speaks to that screen directly (`src/core/playtest/x11.ts`): it press
 Without Xvfb the run is `not-tested` and Settings says how to get it.
 The runner stops only the game's own process group.
 
+## Windows games
+
+A Windows game plays in a window of its own in front of the person's others, never a hidden one: a game that takes the mouse where nobody sees it leaves the person without one.
+`src/core/playtest/windowsGame.ts` decides when a key may be pressed, and `src/main/host/gameDesktop.ts` only does what it says.
+
+- It starts once the keyboard and mouse have been still for 3 seconds, and is `not-tested` when 2 minutes bring no such moment.
+- It presses real keys, and only while the game's window is in front.
+- Switching to another window lets every key go, frees the mouse and ends the test as `could-not-tell`; a game that closes one window before it opens the next has 3 seconds.
+- A fixed end time, from the plan's own steps and limits, closes the game whatever happens.
+- The mouse is freed and its pointer put back after every test, also one that failed.
+- The game and all it starts belong to a Windows job that ends with the app, so a crash of the app closes them too.
+
+Frames are counted from pictures of the window's part of the screen, about 120 a second.
+Where the computer manages fewer than two looks for each frame the plan wants, a low frame rate is `could-not-tell`.
+
 ## Not covered
 
-Windows programs are `not-tested`; a web build of the same game can be tested on Windows.
+A computer other than Windows or Linux tests only web games.
+On Windows, a key held while the app itself crashes stays down until the person presses it once.
 Android games, controllers, sound, real 3D speed and whether a game is fun are not checked.
 
 ## Tests
 
 `playtests.test.ts`, `judge.test.ts` and `findEngines.test.ts` use stand-ins.
 `playtest.integration.test.ts` plays a small web game and a small Linux game, each good and broken in every way the checks name, and skips a part whose Chrome or Xvfb is not on the computer.
+`windowsGame.test.ts` checks when a key may be pressed, against a stand-in for Windows' desktop.
+`tests/fixtures/playtest/windows/trial.sh` builds a small Windows game and plays it on a real Windows desktop, or under Wine on Linux: good, broken in each way, taking the mouse, and losing the front.
 `tests/e2e/playtest.spec.ts` answers the question from the keyboard in the real app and plays both games in it,
 through the playtester a source build keeps for its journeys (`PLAYTESTS` in `src/main/host/playtestSymbol.ts`).

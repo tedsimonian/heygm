@@ -5523,6 +5523,10 @@
     <string name="playtestAskAgain">Wieder fragen</string>
     <string name="playtestAskAgainLabel">%1$s: vor dem Testen wieder fragen</string>
     <string name="playtestAskAlways">Bei diesem Spiel nicht mehr fragen</string>
+    <string name="playtestAskFrontText">HeyGM öffnet das Spiel vor Ihren anderen Fenstern, drückt echte Tasten und bewegt die Maus. Es macht Bilder und prüft das Tempo.</string>
+    <string name="playtestAskFrontWorkText">Lassen Sie Tastatur und Maus in Ruhe, bis sich das Spiel schließt. Zum Beenden des Tests wechseln Sie zu einem anderen Fenster. Die Maus bekommen Sie immer zurück.</string>
+    <string name="playtestAskLongest">Längste Dauer</string>
+    <string name="playtestAskLongestText">%1$s Min.</string>
     <string name="playtestAskTitle">%1$s auf diesem Computer testen?</string>
     <string name="playtestAskWhat">Was passiert</string>
     <string name="playtestAskWhatText">HeyGM öffnet das Spiel unsichtbar, drückt seine Tasten, macht Bilder und prüft das Tempo.</string>

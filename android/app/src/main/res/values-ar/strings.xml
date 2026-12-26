@@ -6211,6 +6211,10 @@
     <string name="playtestAskAgain">السؤال مجددًا</string>
     <string name="playtestAskAgainLabel">%1$s: السؤال مجددًا قبل الاختبار</string>
     <string name="playtestAskAlways">عدم السؤال مجددًا عن هذه اللعبة</string>
+    <string name="playtestAskFrontText">يفتح HeyGM اللعبة أمام نوافذك الأخرى، ويضغط مفاتيح حقيقية ويحرّك الفأرة. ويلتقط صورًا ويفحص السرعة.</string>
+    <string name="playtestAskFrontWorkText">لا تلمس لوحة المفاتيح أو الفأرة حتى تُغلق اللعبة. لإيقاف الاختبار، انتقل إلى نافذة أخرى. تعود الفأرة إليك دائمًا.</string>
+    <string name="playtestAskLongest">أطول مدة</string>
+    <string name="playtestAskLongestText">%1$s دقيقة</string>
     <string name="playtestAskTitle">هل تريد اختبار %1$s على هذا الكمبيوتر؟</string>
     <string name="playtestAskWhat">ما الذي يحدث</string>
     <string name="playtestAskWhatText">يفتح HeyGM اللعبة بعيدًا عن الأنظار، ويضغط مفاتيحها، ويلتقط صورًا، ويفحص سرعتها.</string>

@@ -890,6 +890,7 @@ async function buildServices(
   const playtests = new Playtests({
     file: paths.playtestFile,
     pages: host.playtestPages,
+    desktop: host.gameDesktop,
     changed: (view) => emit("inf:playtest:changed", view),
   });
   // The crew's restore draws each open merge card's project-files line, which

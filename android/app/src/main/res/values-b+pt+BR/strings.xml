@@ -5695,6 +5695,10 @@
     <string name="playtestAskAgain">Perguntar de novo</string>
     <string name="playtestAskAgainLabel">%1$s: perguntar de novo antes de testar</string>
     <string name="playtestAskAlways">Não perguntar de novo para este jogo</string>
+    <string name="playtestAskFrontText">O HeyGM abre o jogo na frente das suas outras janelas, pressiona teclas de verdade e move o mouse. Ele tira fotos e verifica a velocidade.</string>
+    <string name="playtestAskFrontWorkText">Não mexa no teclado nem no mouse até o jogo fechar. Para parar o teste, mude para outra janela. Você sempre recebe o mouse de volta.</string>
+    <string name="playtestAskLongest">Tempo máximo</string>
+    <string name="playtestAskLongestText">%1$s min</string>
     <string name="playtestAskTitle">Testar %1$s neste computador?</string>
     <string name="playtestAskWhat">O que acontece</string>
     <string name="playtestAskWhatText">O HeyGM abre o jogo fora da tela, pressiona as teclas, tira fotos e verifica a velocidade.</string>

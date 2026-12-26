@@ -6,6 +6,7 @@ import { type EngineHere, type EngineId, engineIdSchema } from "@shared/engines"
 import {
   overallResult,
   type PlaytestAnswer,
+  type PlaytestPlan,
   type PlaytestReport,
   type PlaytestTarget,
   type PlaytestView,
@@ -14,7 +15,7 @@ import {
 } from "@shared/playtest";
 import { z } from "zod";
 import { enginesNotChecked, findEngines, programIn } from "../engines/findEngines";
-import type { HostPlaytestPages } from "../host";
+import type { HostGameDesktop, HostPlaytestPages } from "../host";
 import { hostPlatform } from "../platform";
 import { NotTested, type StartGame } from "./game";
 import { fingerprint, keepRunsOutOfGit, RUNS_FOLDER, sourceOf } from "./gameFiles";
@@ -23,6 +24,7 @@ import { linuxScreenProgram, startLinuxGame } from "./linuxGame";
 import { encodePng } from "./picture";
 import { play } from "./runner";
 import { webGames } from "./webGame";
+import { longestPlay, windowsGames } from "./windowsGame";
 
 /**
  * The playtester (docs/playtest.md): the one owner of whether a game may be
@@ -56,6 +58,7 @@ export type PlaytestRequest = {
 export type PlaytestsOptions = {
   file: string;
   pages?: HostPlaytestPages | undefined;
+  desktop?: HostGameDesktop | undefined;
   changed: (view: PlaytestView) => void;
   /** Stand-ins for tests. */
   start?: Partial<Record<PlaytestTarget, StartGame>>;
@@ -69,6 +72,7 @@ type Ask = {
   id: string;
   game: Game;
   target: PlaytestTarget;
+  holdsMs: number | null;
   settle: (answer: PlaytestAnswer | "unanswered") => void;
 };
 
@@ -97,7 +101,7 @@ export class Playtests {
       mayLook: this.kept.mayLook,
       engines: this.engines,
       linuxScreen: this.linuxScreen,
-      asks: this.asks.map(({ id, game, target }) => ({ id, game, target })),
+      asks: this.asks.map(({ id, game, target, holdsMs }) => ({ id, game, target, holdsMs })),
       games: this.kept.games,
       playing: this.playing,
       runs: this.runs,
@@ -187,7 +191,7 @@ export class Playtests {
     const folder = join(request.gameDir, RUNS_FOLDER, id);
     try {
       const start = this.starter(plan.target);
-      await this.permit(game, plan.target, signal);
+      await this.permit(game, plan, signal);
       await keepRunsOutOfGit(request.gameDir);
       report.source = await sourceOf(request.gameDir);
       const built =
@@ -246,9 +250,11 @@ export class Playtests {
       throw new NotTested("This copy of the app has no page to play a web game in.");
     }
     if (target === "linux" && this.platform === "linux") return startLinuxGame;
-    if (target === "windows" && this.platform === "win32")
+    if (target === "windows" && this.platform === "win32") {
+      if (this.options.desktop) return windowsGames(this.options.desktop);
       // i18n-exempt: the report, served to the crew (docs/playtest.md)
-      throw new NotTested("Testing Windows programs is not built yet. A web build can be tested.");
+      throw new NotTested("This copy of the app cannot play a Windows program.");
+    }
     throw new NotTested(
       // i18n-exempt: the report, served to the crew (docs/playtest.md)
       `A ${target === "linux" ? "Linux" : "Windows"} game is tested on a ${target === "linux" ? "Linux" : "Windows"} computer.`,
@@ -256,9 +262,12 @@ export class Playtests {
   }
 
   /** Waits for the person's yes to playing this game here. */
-  private async permit(game: Game, target: PlaytestTarget, signal: AbortSignal): Promise<void> {
+  private async permit(game: Game, plan: PlaytestPlan, signal: AbortSignal): Promise<void> {
     await this.loaded;
-    if (this.kept.games.some((each) => each.id === game.id)) return;
+    const { target } = plan;
+    // It takes the person's own screen, keys and mouse, so an earlier yes is no yes for now.
+    const holdsMs = target === "windows" ? longestPlay(plan) : null;
+    if (holdsMs === null && this.kept.games.some((each) => each.id === game.id)) return;
     // i18n-exempt: the report, served to the crew (docs/playtest.md)
     if (signal.aborted) throw new NotTested("The test was stopped before it began.");
     const answer = await new Promise<PlaytestAnswer | "unanswered" | "stopped">((resolve) => {
@@ -273,12 +282,19 @@ export class Playtests {
         () => done("unanswered"),
         this.options.answerWaitMs ?? ANSWER_WAIT_MS,
       );
-      const ask: Ask = { id: randomBytes(8).toString("hex"), game, target, settle: done };
+      const ask: Ask = {
+        id: randomBytes(8).toString("hex"),
+        game,
+        target,
+        holdsMs,
+        settle: done,
+      };
       signal.addEventListener("abort", stopped, { once: true });
       this.asks.push(ask);
       this.tell();
     });
-    if (answer === "always") await this.keep({ games: [...this.kept.games, game] });
+    if (answer === "always" && holdsMs === null)
+      await this.keep({ games: [...this.kept.games, game] });
     this.tell();
     // i18n-exempt: the report, served to the crew (docs/playtest.md)
     if (answer === "no") throw new NotTested("The person said no to playing the game here.");

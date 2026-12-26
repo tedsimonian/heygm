@@ -4832,6 +4832,10 @@
 "playtestAskAgain" = "Pytaj ponownie";
 "playtestAskAgainLabel" = "%1$@: pytaj ponownie przed testem";
 "playtestAskAlways" = "Nie pytaj ponownie o tę grę";
+"playtestAskFrontText" = "HeyGM otworzy grę przed innymi oknami, będzie naprawdę naciskać klawisze i poruszać myszą. Zrobi zdjęcia i sprawdzi szybkość.";
+"playtestAskFrontWorkText" = "Nie dotykaj klawiatury ani myszy, dopóki gra się nie zamknie. Aby zatrzymać test, przejdź do innego okna. Zawsze odzyskasz mysz.";
+"playtestAskLongest" = "Najdłuższy czas";
+"playtestAskLongestText" = "%1$@ min";
 "playtestAskTitle" = "Przetestować %1$@ na tym komputerze?";
 "playtestAskWhat" = "Co się stanie";
 "playtestAskWhatText" = "HeyGM otworzy grę w ukryciu, naciśnie jej klawisze, zrobi zdjęcia i sprawdzi szybkość.";
