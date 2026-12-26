@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "merge-asks-when-unsure",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A merge asks you when the app cannot tell whether you allowed it",
+      "body": "When you gave directions about merging and the app cannot tell whether they allow a change, or could not read them, the merge now waits for your click, also in a project that merges on its own. The card says why it asks. Before, the app could merge it.",
+      "noPicture": "The card looks the same; one line on it says why it asks.",
+      "noDocsSite": "No page describes what happens when the app cannot tell.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

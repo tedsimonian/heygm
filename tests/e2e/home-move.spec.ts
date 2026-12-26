@@ -41,7 +41,7 @@ import { pressKey } from "./windowKeys";
  * docs/devices.md, "Moving the first mate"). The home is the built app on
  * a scratch data folder; the computer that runs work is the work mode in
  * this process, joined to it as another Mac, whose data folder's parent is
- * that computer's app's own. The captain turns on Runs your first mate
+ * that computer's app's own. The captain turns on Runs your GM
  * on its row in Settings, Devices, reads the Ready list and presses Move
  * now, by keys. The old home stops and its process ends; the work mode puts
  * the record in place and starts the first mate there, which this journey
@@ -155,7 +155,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
     await openDevices(pro.page);
     await selectDevice(pro.page, joined.grant.deviceId);
     const ask = abilitySwitch(pro.page, joined.grant.deviceId, "runs");
-    // Runs your first mate is off there until the move ends.
+    // Runs your GM is off there until the move ends.
     await expect(ask).toHaveAttribute("aria-checked", "false");
     await pressKey(ask, "Space");
     await expect(ready).toBeVisible();

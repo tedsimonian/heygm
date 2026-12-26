@@ -23,10 +23,10 @@ describe("the hold a moving first mate puts on its connection", () => {
   // connection starts (docs/devices.md, "The stop").
   it("holds a connection attached after the hold from its start, and lets it go on null", () => {
     const devices = new WorkDevices();
-    devices.hold("Your first mate is moving to Mac mini. Try again once it has.");
+    devices.hold("Your GM is moving to Mac mini. Try again once it has.");
     const held: (string | null)[] = [];
     devices.attach(link(held));
-    expect(held).toEqual(["Your first mate is moving to Mac mini. Try again once it has."]);
+    expect(held).toEqual(["Your GM is moving to Mac mini. Try again once it has."]);
     devices.hold(null);
     const later: (string | null)[] = [];
     devices.attach(link(later));

@@ -28,10 +28,10 @@
   "projectsMoveApply": "Provést přesun",
   "projectsMoveAsks": {
     "plural": "count",
-    "one": "Váš první důstojník žádá o přesun tohoto repozitáře. Nic se nepřesune, dokud nekliknete na „Provést přesun“.",
-    "few": "Váš první důstojník žádá o přesun těchto repozitářů. Nic se nepřesune, dokud nekliknete na „Provést přesun“.",
-    "many": "Váš první důstojník žádá o přesun těchto repozitářů. Nic se nepřesune, dokud nekliknete na „Provést přesun“.",
-    "other": "Váš první důstojník žádá o přesun těchto repozitářů. Nic se nepřesune, dokud nekliknete na „Provést přesun“."
+    "one": "Váš GM žádá o přesun tohoto repozitáře. Nic se nepřesune, dokud nekliknete na „Provést přesun“.",
+    "few": "Váš GM žádá o přesun těchto repozitářů. Nic se nepřesune, dokud nekliknete na „Provést přesun“.",
+    "many": "Váš GM žádá o přesun těchto repozitářů. Nic se nepřesune, dokud nekliknete na „Provést přesun“.",
+    "other": "Váš GM žádá o přesun těchto repozitářů. Nic se nepřesune, dokud nekliknete na „Provést přesun“."
   },
   "projectsMoveAutomations": {
     "plural": "count",
@@ -118,7 +118,7 @@
   "projectsPickerSelectShown": "Vybrat všechny zobrazené",
   "projectsPickerSelected": "Vybrané projekty",
   "projectsSetupBatchAdd": "Přidat projekty",
-  "projectsSetupBatchLead": "Váš první důstojník žádá o přidání těchto projektů. U těch, které chcete vynechat, zrušte zaškrtnutí, nebo otevřete řádek a změňte jeho nastavení. Nic se nezmění, dokud nekliknete na „Přidat projekty“.",
+  "projectsSetupBatchLead": "Váš GM žádá o přidání těchto projektů. U těch, které chcete vynechat, zrušte zaškrtnutí, nebo otevřete řádek a změňte jeho nastavení. Nic se nezmění, dokud nekliknete na „Přidat projekty“.",
   "projectsSetupBatchListLegend": "Projekty k přidání",
   "projectsSetupBatchSuggested": "Navrženo",
   "projectsSetupBatchTitle": {
@@ -128,7 +128,7 @@
     "many": "Přidat {count} projektu?",
     "other": "Přidat {count} projektů?"
   },
-  "projectsSetupBatchWork": "Jakmile budou přidány, váš první důstojník zahájí tuto práci: {work}",
+  "projectsSetupBatchWork": "Jakmile budou přidány, váš GM zahájí tuto práci: {work}",
   "projectsSetupDeliveryDirectPr": "Pull requesty",
   "projectsSetupDeliveryLocalOnly": "Lokální sloučení",
   "projectsSetupDeliveryQueuePr": "Hromadné pull requesty",

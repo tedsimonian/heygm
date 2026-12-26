@@ -4,7 +4,7 @@ import { freshHome, subscribed } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * A window whose Can control your first mate goes off shows none of the
+ * A window whose Can control your GM goes off shows none of the
  * first mate's board, only the note saying why (docs/view.md, "A computer
  * that cannot control"). A file a panel showed in the app's viewer is the
  * first mate's too: it closes at the cut and does not come back when control

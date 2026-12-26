@@ -166,11 +166,14 @@ export function gamePages(journey: Journey): Record<string, string> {
           "none added",
         ),
       ],
-      ["Rough game", PLAYED[a.roughGame ?? "not_yet"]],
-      ["Demo", PLAYED[a.demoGame ?? "not_yet"]],
+      ["Core game loop", PLAYED[a.roughGame ?? "not_yet"]],
+      ["Plan for the whole game", a.gamePlan === "yes" ? "ready" : "not ready yet"],
+      ["Round", `${journey.round}; each round builds one finished part, then shows it`],
+      ["This round's part", a.gamePart === "yes" ? "ready to show" : "not ready yet"],
+      ["This round's demo", PLAYED[a.demoGame ?? "not_yet"]],
     ]);
   }
-  if (due("look.md", "demo", a.style))
+  if (due("look.md", "plan", a.style))
     // i18n-exempt: a page the crew reads, written in English
     pages["look.md"] = page(`${line(journey.name)}: look`, [
       ["Style", a.style && STYLE[a.style]],

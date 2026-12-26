@@ -160,6 +160,7 @@ import type {
 import type { PanelMounts } from "./personal/mounts";
 import type { OffPanel, PanelRemoveAnswer } from "./personal/panelRemoval";
 import type { ComputerDirected } from "./placement";
+import type { PlaytestApi } from "./playtest";
 import type { MediatedFetchCall, MediatedFetchResult } from "./plugins/fetch";
 import type { FrameMountAnswer, FrameMountRequest } from "./plugins/frameDocument";
 import type {
@@ -220,6 +221,7 @@ import type {
 import type { SharingAskAnswer, SharingChannel, SharingPreview, SharingView } from "./sharing";
 import type { DeviceSignInEvent, DeviceSignIns } from "./signIns";
 import type { StandbyReady, StandbyViews } from "./standby";
+import type { StoryApi } from "./story/storyApi";
 import type { SummaryPoint, SummaryPointView } from "./summaryPoint";
 import type { TagCheckChange, TagCheckRead, TagCheckView } from "./tagCheck";
 import type { TagSuggestionRequest, TagSuggestionResult } from "./tagSuggestion";
@@ -1325,6 +1327,8 @@ export type FirstmateApi = {
   listings: {
     get: (fresh?: boolean) => Promise<ListingsView>;
   };
+  /** Game tests on the first mate's computer (docs/playtest.md): each answer is the whole view. */
+  playtest: PlaytestApi;
   /** The star on the project, for Settings → Community (docs/release-notes.md "The star ask"). */
   star: {
     get: () => Promise<StarView>;
@@ -1409,6 +1413,7 @@ export type FirstmateApi = {
      */
     enabled: () => Promise<{ enabled: boolean; held: boolean }>;
   };
+  story: StoryApi;
   voice: {
     status: () => Promise<VoiceStatus>;
     ensureModel: () => Promise<{ ok: true }>;

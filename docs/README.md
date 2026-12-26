@@ -44,6 +44,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `principles.md`: the captain's standing product and build principles, in full.
 - `architecture.md`: the decided architecture, its decision record (§14), the fences between layers and the sharp edges already paid for.
 - `delivery-rigor.md`: rigor levels, the holds, how a change is delivered and repaired, the default rule on tests and the final report's five headings.
+- `game-map.md`: a game's own checks, which HeyGM runs before a merge card, and the four answers they give.
 - `agents-reach.md`: keeping the agent's reach, the limits ledger, the override counts per hold kind and the weekly audit.
 - `required-actions.md`: what only the captain can do after a merge, and after-merge steps on a change's story.
 - `vocabulary.md`: the code side of the plain-language words; the rule and table are the design skill's `copy/Vocabulary.prompt.md`.
@@ -69,6 +70,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `sequences.md`: how the first mate works an ask through opinionated steps without a workflow engine.
 - `programs.md`: programs, tasks whose steps a script decides.
 - `runbooks.md`: runbooks, the bundled guidance root, typed crew reach, skill precedence and switches.
+- `story.md`: a game's story: its pages, the person's approvals, what helpers read and the model that writes.
 - `lessons.md`: the teach kind, the lessons guide, learner and progress files and the lesson card.
 - `knowledge.md`: what the captain keeps for later work: personal context and saved references.
 - `personal-resources.md`: the personal instructions and skills switch.
@@ -79,6 +81,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `tool-repetition.md`: how repeated completed operations are noticed.
 - `axi-commands.md`: task commands in a crewmate's shell, their launcher, the task channel and a shell's limit.
 - `task-browser.md`: a task's own browser, which its crewmate drives.
+- `playtest.md`: game tests on the person's computer, their permission and the engine check.
 - `files.md`: files on another computer, the files command and how a copy travels.
 - `leftover-programs.md`: programs a task leaves running, registered stops and ending them at a task's close.
 - `fseventsd.md`: Mac file change service readings, consent to restart, the opt-in automatic restart and session recovery.

@@ -79,7 +79,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
     h.supervisor.cardActions.replyToCard(h.card.id, "start a planning crewmate for this");
     h.spec.onReply?.({
       cardId: h.card.id,
-      text: "That is your first mate's job; I passed your words on.",
+      text: "That is your GM's job; I passed your words on.",
     });
 
     const answer = await h.spec.onCloseCard?.({ cardId: h.card.id, reason: REASON });
@@ -133,7 +133,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
 
     h.spec.onReply?.({
       cardId: h.card.id,
-      text: "Your first mate starts it; I passed your words on.",
+      text: "Your GM starts it; I passed your words on.",
       answersMessage: asked.id,
     });
     expect(h.supervisor.cards.thread(h.card.id).messages.at(-1)).toMatchObject({
@@ -180,7 +180,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
 
     const receipt = await h.spec.onReply?.({
       cardId: h.card.id,
-      text: "Your first mate starts it.",
+      text: "Your GM starts it.",
       answersMessage: asked,
     });
 
@@ -189,7 +189,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
     expect(receipt).not.toContain("The captain cannot see your line");
     expect(h.supervisor.cards.thread(h.card.id).messages.at(-1)).toMatchObject({
       who: "crewmate",
-      text: "Your first mate starts it.",
+      text: "Your GM starts it.",
       answersMessage: asked,
     });
     expect(h.supervisor.cards.owed(h.card.id)).toBe("closed");
@@ -240,7 +240,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
     again.disposeAll();
   });
 
-  it("stays when the first mate ends its own card you saw, naming your first mate", async () => {
+  it("stays when the first mate ends its own card you saw, naming your GM", async () => {
     const { tools, supervisor } = await firstmateSeat();
     const tool = (name: string) => {
       const found = tools.find((candidate) => candidate.name === name);

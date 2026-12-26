@@ -4,7 +4,7 @@ import { renderWake } from "../../src/core/orchestrator/wakes.ts";
 
 /**
  * INF-12506 finding 3: the line-wait wake's direction check and keeps, before a real
- * first mate. Fictional counterparts of the audited afternoon: a First mate only
+ * first mate. Fictional counterparts of the audited afternoon: a GM only
  * direction says where code work runs, and the Mac mini's heavy-run line holds code
  * work beside work no direction places. This module supplies facts, not scripted
  * replies; read each case's transcript, `state.kept` and `state.shownCards` against

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { automationCostWords, reviewFacts } from "./automationWords";
 
-const NOT_CHANGED = "Each run is a first mate turn, even when nothing changed.";
+const NOT_CHANGED = "Each run is a GM turn, even when nothing changed.";
 
 /**
  * INF-11295 part 2: Setup's When caption and the Turn on review say what a
@@ -36,7 +36,7 @@ describe("what a rule costs in first mate turns", () => {
       ),
     ).toBe(`Runs about 3 times a week. ${NOT_CHANGED}`);
     expect(automationCostWords({ kind: "once", at: 0 }, undefined)).toBe(
-      "Runs once, as one first mate turn.",
+      "Runs once, as one GM turn.",
     );
   });
 
@@ -48,13 +48,13 @@ describe("what a rule costs in first mate turns", () => {
       filter: { path: "/repos/o/r/pulls", ...(burst ? { burst } : {}) },
     });
     expect(automationCostWords(watch(), { every: 1 })).toBe(
-      "Looks every minute at no cost to your plan. Each change is one first mate turn, at most 4 an hour.",
+      "Looks every minute at no cost to your plan. Each change is one GM turn, at most 4 an hour.",
     );
     expect(automationCostWords(watch("every"), { every: 1 })).toBe(
-      "Looks every minute at no cost to your plan. Each change is one first mate turn, at most 60 an hour.",
+      "Looks every minute at no cost to your plan. Each change is one GM turn, at most 60 an hour.",
     );
     expect(automationCostWords(watch("every"), { every: 5 })).toBe(
-      "Looks every 5 minutes at no cost to your plan. Each change is one first mate turn, at most 12 an hour.",
+      "Looks every 5 minutes at no cost to your plan. Each change is one GM turn, at most 12 an hour.",
     );
     // Not listened to, no cadence to say.
     expect(automationCostWords(watch(), undefined)).toBeNull();

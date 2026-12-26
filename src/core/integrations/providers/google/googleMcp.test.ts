@@ -84,7 +84,7 @@ describe("Google's MCP servers", () => {
     const id = google.deliver(ARRIVING);
     google.knobs.confirm.add("update_message_labels");
 
-    // The captain's click on the label sends it; Google stops it to ask the person.
+    // The user's click on the label sends it; Google stops it to ask the person.
     const first = await integrations.sendAsk("task-1", await labelAsk(world, id, ["receipts"]));
     expect(first.outcome).toMatchObject({ kind: "refused" });
     const why = first.outcome.kind === "refused" ? first.outcome.why : "";

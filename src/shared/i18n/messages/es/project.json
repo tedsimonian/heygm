@@ -58,7 +58,7 @@
   "projectFilesRuleDelete": "Esta automatización viene de {json} y {md} en el repositorio del proyecto. Para eliminarla, quita esos archivos de su rama predeterminada.",
   "projectFilesRuleRefused": "Esta automatización viene de {json} y {md} en el repositorio del proyecto. Para cambiarla, cambia esos archivos en su rama predeterminada.",
   "projectFilesRunbookPartCrew": "secciones de la tripulación",
-  "projectFilesRunbookPartGuide": "guía del primer oficial",
+  "projectFilesRunbookPartGuide": "guía del GM",
   "projectFilesRunbookPartManifest": "manifiesto",
   "projectFilesRunbookPartOther": "otros archivos",
   "projectFilesRunbookPartSkills": "habilidades",

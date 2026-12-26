@@ -92,7 +92,7 @@ describe("a terminal step's declaration and completion", () => {
       reason: "Say to read the command first",
       operationId: "op-1",
       sameAction: true,
-      by: { actor: "firstmate", label: "your first mate" },
+      by: { actor: "firstmate", label: "your GM" },
       presented: false,
     });
     const after = f.row().delivery?.captainAction?.requirements[0]?.action;

@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "clock-change-no-longer-stops-reminders",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Reminders and messages survive a clock change",
+      "body": "If this computer's clock was ahead for a while and is then set right, repeating reminders and waiting messages now carry on. Before, they stayed silent until the wrong time came around.",
+      "noPicture": "No screen changes.",
+      "noDocsSite": "It restores what the docs already describe; no page says otherwise.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

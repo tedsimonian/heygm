@@ -33,7 +33,7 @@
   "keptRepairBuilderBack": "당신의 말을 전하려고 담당 선원의 대화를 다시 시작했어요.",
   "keptRepairOpenedBuilder": "승인한 변경이 병합을 기다리는 동안 수정이 필요해서 새 선원 대화를 담당 선원이 일하던 단계로 시작했어요.",
   "keptRepairOpenedNormal": "승인한 변경이 병합을 기다리는 동안 수정이 필요해서 새 선원 대화를 보통 단계로 시작했어요.",
-  "keptRestingEnded": "승인한 변경이 병합을 기다리고 있어 선원은 잠시 멈췄어요. 수정이 필요하거나 당신 또는 일등항해사가 말을 걸면 다시 시작해요.",
+  "keptRestingEnded": "승인한 변경이 병합을 기다리고 있어 선원은 잠시 멈췄어요. 수정이 필요하거나 당신 또는 GM이 말을 걸면 다시 시작해요.",
   "keptRestingNewsBaseEnded": "이 변경의 바탕이 되는 변경의 승인이 끝났어요",
   "keptRestingNewsChecks": "검사가 아직 진행 중이에요",
   "keptRestingNewsDependencyClosed": "기다리던 {task}이(가) 닫혔어요",

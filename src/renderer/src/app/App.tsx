@@ -18,6 +18,7 @@ import { PeekSummary } from "../plugins/point/PeekSummary";
 import { Rail } from "../plugins/Rail";
 import { useRailLayout } from "../plugins/railStore";
 import { SettingsScreen } from "../settings/SettingsScreen";
+import { StoryScreen } from "../story/StoryScreen";
 import { CommandSearch } from "./CommandSearch";
 import { ControlOffTakeOver } from "./ControlOffTakeOver";
 import { cardReadyForCommands, cardStage } from "./cardStage";
@@ -37,6 +38,7 @@ import {
   leaveMessageField,
   typingTarget,
 } from "./notTypingKeys";
+import { PlaytestAskSheet } from "./PlaytestAskSheet";
 import { applyTheme } from "./preferences";
 import { projectFocus } from "./projectFocus";
 import { followShellCommands } from "./shellCommands";
@@ -217,7 +219,11 @@ export function App() {
           store.showList();
         } else if (store.recording) {
           store.abandonRecording();
-        } else if (store.view === "settings" || (store.view === "game" && untaken)) {
+        } else if (
+          store.view === "settings" ||
+          // A field on these screens keeps its own Escape, such as closing a list.
+          ((store.view === "game" || store.view === "story") && untaken)
+        ) {
           store.setView("home");
         } else if (!event.defaultPrevented && !event.isComposing && !store.recordingKeys) {
           leaveMessageField();
@@ -231,7 +237,7 @@ export function App() {
   // Landing in settings moves focus to the back control so keyboard users
   // are not stranded in the previous screen's tree.
   useEffect(() => {
-    if (view === "settings") {
+    if (view !== "home") {
       backButtonRef.current?.focus();
     }
   }, [view]);
@@ -296,6 +302,7 @@ export function App() {
       <CommandStoppedNotice />
       {/* Another device waits for a yes at this computer (docs/managed-policy.md). */}
       <LocalYesSheet />
+      <PlaytestAskSheet />
       {/* A card's Share panel, over the whole window (docs/card-links.md). */}
       <SharePanelHost />
       <LinkInputPanelHost />
@@ -328,6 +335,7 @@ export function App() {
           {board && <HomeScreen />}
           {view === "settings" && <SettingsScreen />}
           {view === "game" && !controlOff && <GamePath />}
+          {view === "story" && !controlOff && <StoryScreen />}
         </div>
         {!controlOff && <Rail side="right" panels={rails.right} theme={theme} away={away} />}
       </div>
@@ -345,6 +353,7 @@ export function App() {
       {home && controlOff && <ControlOffTakeOver />}
       <TopBar
         view={view}
+        onStory={() => setView("story")}
         onSettings={() => setView("settings")}
         onBack={() => setView("home")}
         backButtonRef={backButtonRef}

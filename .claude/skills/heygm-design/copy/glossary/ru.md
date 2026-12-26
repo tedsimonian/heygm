@@ -66,7 +66,6 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Can run your first mate, Runs your first mate (a computer's switches) | Может запускать вашего старпома; Запускает вашего старпома | "Запустить" for the capability and the switch; "на нём работает ваш старпом" in a sentence, as the runner's fixed reason says. |
 | Can take work (a computer's switch in Settings → Devices) | Может брать задачи | Quoted «Может брать задачи» mid-sentence; "берёт задачи" for a computer that takes work. |
 | Cancel move (a task's move that waits) | Отменить перенос | The record's button while the move waits. |
-| captain | капитан | The word a ship's crew uses; masculine default, see the register. |
 | card | карточка | |
 | certificate | сертификат | "Сертификат ЦС" for an organization certificate. |
 | Chat (card button) | Чат | Pages name it as the button shows. |
@@ -127,8 +126,6 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | file change service (fseventsd) | служба изменений файлов | |
 | file picker (the computer's own) | окно выбора файлов | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | отпечаток | |
-| first mate | старпом | The Russian navy's everyday word for the captain's first assistant (старший помощник); a common noun, lowercase mid-sentence ("ваш старпом"). |
-| first mate (thread author tag) | Старпом | The short author label in a card's thread. |
 | first-mate guide (a runbook's) | указания для старпома | What a runbook tells the first mate; kept apart from "руководство", the runbook itself. |
 | fold (where an iPhone Duo folds) | сгиб | |
 | folder picker (the computer's own) | окно выбора папки | What Work in a folder on my computer opens. |
@@ -139,6 +136,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Full access | Полный доступ | a Crew actions mode |
 | gate (what work passes before it merges) | контроль | Kept apart from "проверки" and "ревью". |
 | General (Settings section) | Основные | As macOS Russian names its General settings. |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
 | Group Policy (Windows) | групповая политика | Windows' own Russian word. |
 | guest (an anonymous viewer of a shared card) | гость | "Гость 3". |
 | guidance (words held for a crewmate) | сообщение |  |

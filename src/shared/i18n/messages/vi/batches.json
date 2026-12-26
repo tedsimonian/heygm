@@ -226,7 +226,7 @@
   "batchesPanelWhoFixRunningFailed": "Các bước kiểm tra đang chạy lại với bản sửa của {key}, và một số đã thất bại.",
   "batchesPanelWhoFixing": "{key} đã tạo bản sửa. Bản sửa sẽ vào lô này và các kiểm tra sẽ chạy lại.",
   "batchesPanelWhoNoWay": "Cài đặt gộp của dự án từ chối cách gộp này.",
-  "batchesPanelWhoNone": "Chưa có ai đang sửa lô này. Thuyền phó của bạn đã được báo khi lô bị tạm giữ.",
+  "batchesPanelWhoNone": "Chưa có ai đang sửa lô này. GM của bạn đã được báo khi lô bị tạm giữ.",
   "batchesPanelWhoOwn": "{key} đang sửa thay đổi của chính nó. Bạn không cần làm gì.",
   "batchesPanelWhoPassed": "Kiểm tra từng thất bại đã đạt khi chạy lại. Lô sẽ gộp ở lượt kiểm tra tiếp theo của ứng dụng. Bạn không cần làm gì.",
   "batchesPanelWhoPassedRunning": {

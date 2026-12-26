@@ -24,7 +24,10 @@ import type { IntegrationsServiceOptions } from "./serviceTypes";
 export class CallConsent {
   constructor(
     private readonly yeses: IntegrationYeses,
-    private readonly options: Pick<IntegrationsServiceOptions, "store" | "crew" | "readers">,
+    private readonly options: Pick<
+      IntegrationsServiceOptions,
+      "store" | "crew" | "readers" | "onlyAnswers"
+    >,
     private readonly paid: PaidLimit,
   ) {}
 
@@ -51,6 +54,7 @@ export class CallConsent {
           taskId: caller.taskId,
           reader: this.isReader(caller),
           mode: this.mode(caller.taskId),
+          answers: this.options.onlyAnswers?.(caller.taskId) === true,
         }
       : { kind: caller.kind };
   }

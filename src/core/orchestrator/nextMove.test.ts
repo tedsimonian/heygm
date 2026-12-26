@@ -135,7 +135,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     expect(h.card(part.id)).toBeUndefined();
     await h.at(STALL_WAKE_MS + 2 * IDLE_IGNORED_MS);
     expect(h.card(part.id)?.title).toBe(nextMoveCardTitle("Read secrets through the owner"));
-    expect(h.card(part.id)?.body).toContain("Your first mate was told twice and did not answer.");
+    expect(h.card(part.id)?.body).toContain("Your GM was told twice and did not answer.");
     expect(h.card(part.id)?.actions?.map((action) => action.label)).toEqual([
       "Start it",
       "Leave it",

@@ -11,7 +11,7 @@
   "automationDaysWeekends": "週末",
   "automationEventsSkipped": "スキップしたイベント",
   "automationKeptOffer": "自動化はこれから、「{offer}」にカードなしで「{choice}」と答えます - {rule}",
-  "automationLooksFailing": "{since} から新しいイベントの確認がすべて失敗しているため、一等航海士には何も届いていません。確認が成功すると自動的に再開します。",
+  "automationLooksFailing": "{since} から新しいイベントの確認がすべて失敗しているため、GMには何も届いていません。確認が成功すると自動的に再開します。",
   "automationLooksFailingAnswer": "最新の応答: {reason}",
   "automationNotesCarried": "自動化「{rule}」のメモは、このタスクに渡されたあとで変わりました。このタスクが加えた行のうち新しいメモにないものは、この自動化の次のタスクに渡されます",
   "automationPanelActiveCount": {
@@ -39,7 +39,7 @@
     "other": "{count}件のイベント、{date}"
   },
   "automationRunSkippedState": "スキップ",
-  "automationScreenedNote": "一等航海士には送っていません。判断モデルが、これらのイベントはこの自動化の条件に明らかに当てはまらないと判断しました。",
+  "automationScreenedNote": "GMには送っていません。判断モデルが、これらのイベントはこの自動化の条件に明らかに当てはまらないと判断しました。",
   "automationStartedTask": "自動化「{name}」への対応中に開始",
   "automationStartedTaskUnnamed": "自動化への対応中に開始",
   "automationStateCompleted": "完了",
@@ -48,7 +48,7 @@
   "automationStateFailing": "失敗中",
   "automationStatePaused": "一時停止中",
   "automationWaitsFor": "条件",
-  "automationWaitsForNote": "一等航海士はこの条件に当てはまるイベントにだけ対応します。設定でイベントの選別がオンのあいだ、この条件に明らかに当てはまらないイベントは一等航海士に届かず、この自動化の履歴には残ります。",
+  "automationWaitsForNote": "GMはこの条件に当てはまるイベントにだけ対応します。設定でイベントの選別がオンのあいだ、この条件に明らかに当てはまらないイベントはGMに届かず、この自動化の履歴には残ります。",
   "automationWaitsForPlaceholder": "すべてのイベント",
   "automationWhenDaily": "毎日 {times}",
   "automationWhenEventUnknown": "現在接続されていない連携で何かが起きたとき",

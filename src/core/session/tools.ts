@@ -704,6 +704,8 @@ export type CrewmateToolDelegate = {
    * computer that runs work, each call asks the home.
    */
   knowledge?: KnowledgeBinding;
+  /** The project's approved story (docs/story.md), for a crewmate on this computer. */
+  story?: import("../story/storyTool").StoryBinding;
 };
 
 /**

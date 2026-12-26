@@ -52,7 +52,6 @@ A number placeholder sits directly against its counter with no space (「{count}
 | call (one request an integration action sends) | 呼び出し | 「呼び出しを停止」. |
 | Can run your first mate, Runs your first mate (a computer's switches) | 一等航海士を実行できる; 一等航海士を実行している | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | 移動をキャンセル | The record's button while the move waits. |
-| captain | 船長 | The usual word for a ship's captain, used as a form of address (「ようこそ、船長」). |
 | card | カード | Plain loanword. |
 | Careful | 慎重 | Rigor level. |
 | certificate | 証明書 | Only where the person chooses an organization's CA certificate. |
@@ -116,7 +115,6 @@ A number placeholder sits directly against its counter with no space (「{count}
 | file picker (the computer's own) | ファイル選択画面 | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | finding | 知見 | A recorded claim with evidence, as on cards. |
 | fingerprint (a computer's key) | フィンガープリント | 指紋 would read as Touch ID. |
-| first mate | 一等航海士 | The ship's officer term, a common noun; the thread's short author label is 航海士. |
 | fold (where an iPhone Duo folds) | 折り目 | |
 | folder picker | フォルダの選択画面 | The system window for choosing a folder, as the app's own message names it. |
 | font (Settings → Appearance) | フォント | |
@@ -125,6 +123,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | From your projects (Settings → Runbooks group) | プロジェクトから | The group of runbooks a repository keeps in its .heygm/runbooks folder; 「プロジェクトから：{project}」 for one project. |
 | Full access | フルアクセス | a Crew actions mode |
 | gate | 関門 | The checks work passes before it merges; ゲート would read as a physical gate. |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
 | Group Policy (Windows) | グループ ポリシー | Windows's own Japanese name. |
 | guest (an anonymous viewer of a shared card) | ゲスト | 「ゲスト 3」. |
 | guidance (words held for a crewmate) | メッセージ |  |

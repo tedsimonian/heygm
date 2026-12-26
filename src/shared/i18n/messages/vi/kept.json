@@ -33,7 +33,7 @@
   "keptRepairBuilderBack": "Cuộc trò chuyện riêng của thủy thủ đã bắt đầu lại để nhận lời của bạn.",
   "keptRepairOpenedBuilder": "Cần sửa trong lúc thay đổi bạn đã duyệt chờ gộp, nên một cuộc trò chuyện mới với thủy thủ đã bắt đầu ở mức mà thủy thủ của nó từng làm.",
   "keptRepairOpenedNormal": "Cần sửa trong lúc thay đổi bạn đã duyệt chờ gộp, nên một cuộc trò chuyện mới với thủy thủ đã bắt đầu ở mức Thường.",
-  "keptRestingEnded": "Thay đổi bạn đã duyệt đang chờ gộp, nên thủy thủ tạm dừng. Thủy thủ sẽ tiếp tục khi cần sửa, hoặc khi bạn hay thuyền phó nhắn cho họ.",
+  "keptRestingEnded": "Thay đổi bạn đã duyệt đang chờ gộp, nên thủy thủ tạm dừng. Thủy thủ sẽ tiếp tục khi cần sửa, hoặc khi bạn hay GM nhắn cho họ.",
   "keptRestingNewsBaseEnded": "phê duyệt của thay đổi mà nó dựa trên đã kết thúc",
   "keptRestingNewsChecks": "các kiểm tra vẫn đang chạy",
   "keptRestingNewsDependencyClosed": "{task}, việc nó đang chờ, đã đóng",

@@ -24,7 +24,7 @@ describe("interruptedJobNote", () => {
       ),
     ).toEqual({
       type: "firstmate_note",
-      text: 'Your first mate\'s background job "pnpm test" was stopped when the app quit.',
+      text: 'Your GM\'s background job "pnpm test" was stopped when the app quit.',
     });
   });
 

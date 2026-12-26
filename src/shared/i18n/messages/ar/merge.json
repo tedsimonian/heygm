@@ -74,12 +74,13 @@
   "mergeRuleWorkflows": "مسارات سير العمل المطلوبة",
   "mergeSentForReview": "أُرسل {change} للمراجعة؛ وطلب {place} المراجعة من {who}.",
   "mergeSentForReviewUnnamed": "أُرسل {change} للمراجعة على {place}.",
-  "mergeSetByFirstMate": "ضبطه نائب القبطان لهذه المهمة.",
+  "mergeSetByFirstMate": "ضبطه GM لهذه المهمة.",
   "mergeSetInProject": "مضبوط في إعدادات هذا المشروع.",
   "mergeStartHoldChanged": "تغيّر توجيهك {id} أو سُحب بعد بدء هذه المهمة، لذلك يسألك هذا الدمج.",
   "mergeStartHoldRisk": "لا تستوفي تقييمات مخاطر هذا التغيير قاعدة المخاطر في توجيهك {id}، لذلك يسألك هذا الدمج.",
   "mergeStartHoldUnread": "ليس لدى نموذج القرار قراءة واضحة للمخاطر في توجيهك {id}، لذلك يسألك هذا الدمج.",
-  "mergeStartSet": "ضبطه نائب القبطان عند بدء هذه المهمة وفق توجيهك {id}.",
-  "mergeStartSetItem": "ضبطه نائب القبطان عند بدء هذه المهمة وفق البند {item} من توجيهك {id}.",
+  "mergeStartSet": "ضبطه GM عند بدء هذه المهمة وفق توجيهك {id}.",
+  "mergeStartSetItem": "ضبطه GM عند بدء هذه المهمة وفق البند {item} من توجيهك {id}.",
+  "mergeUnsureAsks": "لم يتمكن HeyGM من معرفة ما إذا كنت قد سمحت بهذا الدمج، لذلك يسألك.",
   "mergeWaitsForReview": "ينتظر هذا الدمج إجابتك عن المراجعة:"
 }

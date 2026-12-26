@@ -597,7 +597,7 @@ describe("removing queue marks when an approval stops", () => {
     expect(world.approvals.holdForGuidance(TASK)).toBe(1);
     await world.approvals.queueMarksSettled(TASK);
     expect(removed).toEqual([]);
-    expect(world.approvals.revokeMergeAuthorization(TASK, "the captain withdrew it")).toBe(true);
+    expect(world.approvals.revokeMergeAuthorization(TASK, "the user withdrew it")).toBe(true);
     let settled = false;
     const waiting = world.approvals.queueMarksSettled(TASK).then(() => {
       settled = true;
@@ -713,7 +713,7 @@ it("continues other queue removals after one fails and retains only the unacknow
   seedDelivery(world.tasks, TASK, {
     mergeAuthorization: standingApproval({ queued: [secondary] }),
   });
-  world.approvals.revokeMergeAuthorization(TASK, "the captain withdrew it");
+  world.approvals.revokeMergeAuthorization(TASK, "the user withdrew it");
   await expect(world.approvals.queueMarksSettled(TASK)).rejects.toThrow("first destination");
   expect(visited).toEqual([HEAD, OTHER_HEAD]);
   expect(approvalOf(world)?.queueRemovals?.map((item) => item.head)).toEqual([HEAD]);

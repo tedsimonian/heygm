@@ -333,6 +333,23 @@ describe("Scheduler (R3)", () => {
     expect(store.get(record.id)?.nextFire).toBe(later + 30 * 60_000);
   });
 
+  it("brings a recurring rule back when it ran while the computer's clock was ahead", () => {
+    const { scheduler, store, fired } = setup();
+    const start = Date.now();
+    const record = scheduler.create({ kind: "every", minutes: 30 }, "recurring check", true);
+    const once = scheduler.create({ kind: "once", at: start + 5 * 3_600_000 }, "later", true);
+    scheduler.tick(start + 72 * 3_600_000 - 1);
+    const planned = store.get(record.id)?.nextFire;
+    expect(planned).toBeGreaterThan(start + 72 * 3_600_000);
+    fired.length = 0;
+    // The clock is set right again.
+    scheduler.tick(start + 60_000);
+    expect(store.get(record.id)?.nextFire).toBe(start + 31 * 60_000);
+    scheduler.tick(start + 31 * 60_000);
+    expect(fired).toHaveLength(1);
+    expect(once.nextFire).toBe(start + 5 * 3_600_000);
+  });
+
   it("fires a one-shot once and retires it", () => {
     const { scheduler, store, fired } = setup();
     const at = Date.now() + 60_000;

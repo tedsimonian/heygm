@@ -732,7 +732,7 @@ describe("the core, driven with no Electron in the process", () => {
       });
       expect(shown("fr")).toMatchObject({ title: french.title, labels: french.labels });
       expect(shown("fr").body).toContain(french.asks);
-      expect(shown("fr").body).not.toContain("Your first mate asks");
+      expect(shown("fr").body).not.toContain("Your GM asks");
       expect(core.services.repos.projectOf(kit.id)?.key).toBe("SHK");
 
       const applied = await words.run({

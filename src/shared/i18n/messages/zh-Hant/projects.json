@@ -22,7 +22,7 @@
   "projectsMoveApply": "套用移動",
   "projectsMoveAsks": {
     "plural": "count",
-    "other": "你的大副請求移動下列存放庫。按下「套用移動」之前，不會移動任何內容。"
+    "other": "你的 GM 請求移動下列存放庫。按下「套用移動」之前，不會移動任何內容。"
   },
   "projectsMoveAutomations": {
     "plural": "count",
@@ -82,14 +82,14 @@
   "projectsPickerSelectShown": "全選顯示的專案",
   "projectsPickerSelected": "選定的專案",
   "projectsSetupBatchAdd": "新增專案",
-  "projectsSetupBatchLead": "你的大副請求新增以下專案。取消勾選想略過的專案，或展開任一列修改其設定。按下「新增專案」之前，不會變更任何內容。",
+  "projectsSetupBatchLead": "你的 GM 請求新增以下專案。取消勾選想略過的專案，或展開任一列修改其設定。按下「新增專案」之前，不會變更任何內容。",
   "projectsSetupBatchListLegend": "要新增的專案",
   "projectsSetupBatchSuggested": "建議",
   "projectsSetupBatchTitle": {
     "plural": "count",
     "other": "新增 {count} 個專案？"
   },
-  "projectsSetupBatchWork": "新增完成後，你的大副會開始這項工作：{work}",
+  "projectsSetupBatchWork": "新增完成後，你的 GM 會開始這項工作：{work}",
   "projectsSetupDeliveryDirectPr": "Pull request",
   "projectsSetupDeliveryLocalOnly": "本機合併",
   "projectsSetupDeliveryQueuePr": "批次 pull request",

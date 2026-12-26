@@ -55,7 +55,7 @@ test("exposes the Observe tab in unpackaged settings with the Firstmate row", as
   await expect(frame.locator("[data-observe-root]")).toBeVisible();
   await expect(frame.locator("[data-observe-banner]")).toBeVisible();
   await expect(frame.locator('[data-observe-session="firstmate"]')).toBeVisible();
-  await expect(frame.locator("[data-observe-detail]")).toContainText("First mate");
+  await expect(frame.locator("[data-observe-detail]")).toContainText("GM");
   await expect(frame.locator("[data-observe-transcript-note]")).toContainText(NO_SESSION_YET);
   await page.keyboard.press("Escape");
 });
@@ -89,7 +89,7 @@ test("tells the main session and every crewmate apart, then opens the settled ta
     // rows. S7c retired the supervision session, so this install writes no
     // such transcript and the group does not appear.
     await expect(main).toContainText("Main");
-    await expect(main).toContainText("First mate");
+    await expect(main).toContainText("GM");
     // e2e-typed-words: the role line is typed in observe.frame.js, a frame script served as text that exports nothing to import
     await expect(main).toContainText("The session you talk to");
     await expect(supervision).toHaveCount(0);
@@ -100,7 +100,7 @@ test("tells the main session and every crewmate apart, then opens the settled ta
     // holds the captain's own turn and the spawn.
     const detail = frame.locator("[data-observe-detail]");
     // e2e-typed-words: the role line is typed in observe.frame.js, a frame script served as text that exports nothing to import
-    await expect(detail.locator("[data-observe-role]")).toContainText("The first mate you talk to");
+    await expect(detail.locator("[data-observe-role]")).toContainText("The GM you talk to");
     await expect(detail.locator('[data-observe-turn="user"]').first()).toContainText(
       SPAWN_PROMPT_MARKER,
     );

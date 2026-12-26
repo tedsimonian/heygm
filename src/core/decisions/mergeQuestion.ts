@@ -291,24 +291,24 @@ export function mergeChoice(
 }
 
 /** Why a merge card on a task set at start to merge by itself waits for the person (`startHold`). */
-export type StartHold = "changed" | "unread" | "risk" | "ask";
+export type StartHold = "changed" | "unread" | "risk" | "ask" | "unsure";
 
 /**
  * Whether the merge of a task set at its start to merge by itself under one
- * direction waits for the person (INF-15301, the captain's start-hold choice:
- * "only a named exception or risk rule holds it"). It holds when that
- * direction is no longer current and heard at the revision cited; when its
- * kept reading is missing or unsure; when it is a merge reading the declared
- * ratings do not meet, or an ask reading they meet, compared as `mergeChoice`
- * compares them; or when the merge question answered ask naming it. Any other
- * answer - unsure, none, an abstention or a failed call - leaves the setting
- * to merge, since the setting, not the answer, permits it.
+ * direction waits for the person. It holds when that direction is no longer
+ * current and heard at the revision cited; when its kept reading is missing
+ * or unsure; when it is a merge reading the declared ratings do not meet, or
+ * an ask reading they meet, compared as `mergeChoice` compares them; or when
+ * the merge question's choice is anything but that this direction covers the
+ * whole change. The first mate cited the direction before the change existed,
+ * so unsure, none, another direction's ask, an abstention or a failed call
+ * leaves nothing the person said that permits this merge, and it asks.
  */
 export function startHold(
   cited: { id: string; revision: number },
   current: MergeDirection | undefined,
   kept: RadarReading | undefined,
-  answer: Pick<DecisionAnswer, "outcome" | "value"> | undefined,
+  choice: MergeChoice,
   risk: RiskDeclaration | undefined,
 ): StartHold | undefined {
   if (
@@ -322,8 +322,8 @@ export function startHold(
   if (!kept || kept === "unsure") return "unread";
   if (kept.startsWith("merge-") && !radarMet(kept, risk)) return "risk";
   if (kept.startsWith("ask-") && radarMet(kept, risk)) return "risk";
-  if (answer?.outcome === "answered" && answer.value === `ask:d:${cited.id}`) return "ask";
-  return undefined;
+  if (choice === `ask:d:${cited.id}`) return "ask";
+  return choice === `merge:d:${cited.id}` ? undefined : "unsure";
 }
 
 /**

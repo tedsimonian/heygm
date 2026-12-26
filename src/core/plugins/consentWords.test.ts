@@ -31,7 +31,7 @@ describe("a panel's consent card for the card views", () => {
   it("names your cards, answers, threads and messages to the first mate in English", () => {
     const body = consentFor("en");
     expect(body).toContain(
-      "Your cards and what you chose on them, your answers on cards, the threads under your cards and your messages to the first mate",
+      "Your cards and what you chose on them, your answers on cards, the threads under your cards and your messages to the GM",
     );
   });
 

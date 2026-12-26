@@ -86,6 +86,7 @@ import { startHomeFseventsd } from "./placed/homeFseventsd";
 import { servePlacedToCrew } from "./placed/homePlacedCrew";
 import { startHomePlacedSessions } from "./placed/homePlacedSessions";
 import type { PlacedBrowsers } from "./placed/placedBrowsers";
+import { Playtests } from "./playtest/playtests";
 import { startHomePlugins } from "./plugins/homePlugins";
 import { createMediatedFetch } from "./plugins/mediatedFetch";
 import { actionGateAtHome } from "./policy/actionGateAtHome";
@@ -123,6 +124,7 @@ import { DecisionStore } from "./storage/decisionStore";
 import { usageReads } from "./storage/homeUsage";
 import { readLiveTasksAhead } from "./storage/liveTasksAhead";
 import { startReadsAhead } from "./storage/startReads";
+import { startHomeStory } from "./story/homeStory";
 import { startHomeTailscale } from "./tailscale/homeTailscale";
 import { CrewLiveText } from "./tasks/crewTranscript";
 import { startHomeCrewRecords } from "./tasks/homeCrewRecords";
@@ -740,20 +742,36 @@ async function buildServices(
   });
   const { personal, panelMounts } = homePersonal;
   startTimings.mark("personal-workspace");
-  const { decisions, moveDecisionKeys, programQuestions, classifier } = startHomeQuestions({
-    mergeUseOff: () => ledger.endMergeDecisions(ticker.now()),
+  const { decisions, moveDecisionKeys, programQuestions, classifier, questionModels } =
+    startHomeQuestions({
+      mergeUseOff: () => ledger.endMergeDecisions(ticker.now()),
+      paths,
+      standIns,
+      settings,
+      secrets: integrationKeys,
+      vault,
+      auth,
+      routing: homeRouting,
+      quota,
+      sessionFactories,
+      noteCutOff,
+      recordUsage,
+      broadcastEvent,
+    });
+  const story = startHomeStory({
+    db,
     paths,
-    standIns,
     settings,
-    secrets: integrationKeys,
+    repos,
+    tasks,
     vault,
-    auth,
-    routing: homeRouting,
-    quota,
-    sessionFactories,
-    noteCutOff,
+    baseRuntime: auth.modelRuntime,
+    models: questionModels,
+    nameOf: (model) => slots.labelOf(model) ?? model.id,
+    selectAccount: (taskId, provider) => homeRouting.accounts.selectForSpawn(taskId, provider),
     recordUsage,
-    broadcastEvent,
+    emit,
+    now: ticker.now,
   });
   const { browserData, readBrowsers, browserDisabled } = startHomeBrowsers({
     host,
@@ -886,6 +904,11 @@ async function buildServices(
     catalog: () => quota.latestModels()?.models ?? [],
     recordUsage,
   });
+  const playtests = new Playtests({
+    file: paths.playtestFile,
+    pages: host.playtestPages,
+    changed: (view) => emit("inf:playtest:changed", view),
+  });
   // The crew's restore draws each open merge card's project-files line, which
   // names rules the scheduler keeps, but startHomeAutomation makes the
   // scheduler only once the supervisor exists: until then the line names each
@@ -922,6 +945,7 @@ async function buildServices(
     ...taskReads,
     cardStore,
     knowledge,
+    story,
     inbox,
     router,
     auth,
@@ -1225,6 +1249,7 @@ async function buildServices(
     tasks,
     batches,
     knowledge,
+    story,
     scheduler,
     keptJobs: placed.keptJobs,
     selfSourceDir,
@@ -1560,6 +1585,7 @@ async function buildServices(
     ticker,
     step,
     jobs,
+    stopGameChecks: () => changeDelivery.games.dispose(),
     shellGroups,
     providerViews,
     computerPort,
@@ -1664,6 +1690,7 @@ async function buildServices(
     liveVoice,
     calls,
     images,
+    playtests,
     forgeChanges: forges.changes,
     homeForges: forges,
     forgeAccountToAdd: forges.accountToAdd,
@@ -1689,6 +1716,7 @@ async function buildServices(
     cardLinkInput,
     activity,
     knowledge,
+    story,
     updateChecker,
     adminSteps: new HomeAdminSteps({
       host,

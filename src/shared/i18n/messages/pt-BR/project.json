@@ -58,7 +58,7 @@
   "projectFilesRuleDelete": "Esta automação vem de {json} e {md} no repositório do projeto. Para excluí-la, remova esses arquivos do branch padrão.",
   "projectFilesRuleRefused": "Esta automação vem de {json} e {md} no repositório do projeto. Para alterá-la, altere esses arquivos no branch padrão.",
   "projectFilesRunbookPartCrew": "seções da tripulação",
-  "projectFilesRunbookPartGuide": "guia do imediato",
+  "projectFilesRunbookPartGuide": "guia do GM",
   "projectFilesRunbookPartManifest": "manifesto",
   "projectFilesRunbookPartOther": "outros arquivos",
   "projectFilesRunbookPartSkills": "habilidades",

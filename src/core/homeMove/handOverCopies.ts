@@ -9,6 +9,7 @@ import { packWork, unpackWork } from "../workspace/workMove";
 import { worktreeAdmin } from "../workspace/worktreeLink";
 import type { HandOverJournal } from "./handOverJournal";
 import { carryNamed } from "./handOverObjects";
+import { DATABASE_SIDECARS } from "./record";
 
 /**
  * A task's working copy on a computer's work service, handed to the first
@@ -314,16 +315,25 @@ export async function bringTaskFolders(
   journal: HandOverJournal,
 ): Promise<void> {
   const folders = new Set<string>(TASK_FOLDERS);
+  const landed = new Set<string>();
   await walk(from, async (entry) => {
     if (!folders.has(entry.name.split("/")[0] as string)) return false;
     const at = join(to, ...entry.name.split("/"));
     const there = await kindAt(at);
+    landed.add(entry.name);
     if (there === undefined) {
       journal.rename(join(from, ...entry.name.split("/")), at);
       return false;
     }
     if (entry.kind === "folder" && there === "folder") return true;
     journal.rename(at, join(aside, ...entry.name.split("/")));
+    // A database's log goes aside with it: SQLite finds a log by its name alone, and would write
+    // the old one's steps into the database that lands here. One the service sent stays.
+    for (const suffix of DATABASE_SIDECARS) {
+      const log = `${entry.name}${suffix}`;
+      if (landed.has(log) || (await kindAt(`${at}${suffix}`)) === undefined) continue;
+      journal.rename(`${at}${suffix}`, join(aside, ...log.split("/")));
+    }
     journal.rename(join(from, ...entry.name.split("/")), at);
     return false;
   });

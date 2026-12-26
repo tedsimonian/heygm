@@ -1,6 +1,6 @@
 {
   "crewAPart": "Часть",
-  "crewFirstmateLabel": "Старпом — {state}",
+  "crewFirstmateLabel": "GM — {state}",
   "crewLabelReview": "Ревью: {name}",
   "crewLabels": "Подписи экипажа",
   "crewNextComputers": "Следующие компьютеры",
@@ -16,7 +16,7 @@
   "crewStateWorking": "Работает",
   "crewSummaryAnotherTask": "другой задачи",
   "crewSummaryBlockedBy": "Ждёт",
-  "crewSummaryFirstmate": "Старпом",
+  "crewSummaryFirstmate": "GM",
   "crewSummaryPartOf": "Входит в",
   "crewSummaryParts": "Части",
   "crewSummaryReviewing": "Делает ревью",

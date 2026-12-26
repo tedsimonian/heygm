@@ -177,7 +177,7 @@ describe("a card the captain's reply asks to see later", () => {
       putsOff: { kind: "word" },
     });
     expect(word.drawn()?.ended?.line).toBe(
-      "Put off until your word, by your reply. Your first mate brings it back when you ask.",
+      "Put off until your word, by your reply. Your GM brings it back when you ask.",
     );
   });
 

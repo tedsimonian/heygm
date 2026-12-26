@@ -316,18 +316,18 @@ describe("a refused merge's remaining reasons", () => {
     const german = read("de");
     expect(read("en")).toEqual(
       expect.arrayContaining([
-        "Noted: The captain's kept merge approval ended: the captain interrupted the crewmate.",
-        `Noted: The kept merge approvals of #${PR + 1} ended too: the captain interrupted the crewmate.`,
+        "Noted: The user's kept merge approval ended: the user interrupted the crewmate.",
+        `Noted: The kept merge approvals of #${PR + 1} ended too: the user interrupted the crewmate.`,
       ]),
     );
     expect(german).toContain(
       "Zusammenführen nicht möglich: die Bestätigung zum Zusammenführen ist beendet",
     );
     expect(german).toContain(
-      "Notiert: Die vorgemerkte Bestätigung des Kapitäns zum Zusammenführen ist beendet: der Kapitän hat das Crewmitglied unterbrochen.",
+      "Notiert: Die vorgemerkte Bestätigung des Nutzers zum Zusammenführen ist beendet: der Nutzer hat das Crewmitglied unterbrochen.",
     );
     expect(german).toContain(
-      `Notiert: Die vorgemerkten Bestätigungen zum Zusammenführen von #${PR + 1} sind ebenfalls beendet: der Kapitän hat das Crewmitglied unterbrochen.`,
+      `Notiert: Die vorgemerkten Bestätigungen zum Zusammenführen von #${PR + 1} sind ebenfalls beendet: der Nutzer hat das Crewmitglied unterbrochen.`,
     );
   });
 });

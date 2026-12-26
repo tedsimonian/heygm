@@ -155,7 +155,7 @@ describe("the Ready list's room for a move", () => {
     const { outgoing } = move(old, to, host);
     expect(await outgoing.lookForSpace("mini", "space")).toEqual({
       ok: true,
-      text: "Your first mate is starting a look on Mac mini. Its card will list what can go.",
+      text: "Your GM is starting a look on Mac mini. Its card will list what can go.",
     });
     expect(told).toEqual([
       {
@@ -202,7 +202,7 @@ describe("the Ready list's room for a move", () => {
         "Läuft als Builder hat 50,0 GB frei, und der Umzug braucht etwa 60,0 GB. Gib dort zuerst etwa 10,0 GB frei.",
       );
       expect((await outgoing.lookForSpace("mini", "space")).text).toBe(
-        "Dein erster Offizier beginnt eine Durchsicht auf Läuft als Builder. Seine Karte listet, was weg kann.",
+        "Dein GM beginnt eine Durchsicht auf Läuft als Builder. Seine Karte listet, was weg kann.",
       );
     } finally {
       setCurrentLanguage(SOURCE_LANGUAGE);

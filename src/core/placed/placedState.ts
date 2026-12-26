@@ -86,6 +86,8 @@ export type Placed = {
   kept: number;
   /** The newest turn's end kept. */
   ended: number;
+  /** A place its file could not take, such as on a full disk: tried again before that computer is told of it. */
+  unwritten?: { kept: number; ended: number };
   session: PlacedSession | undefined;
   /** The conversation is being opened on this Mac for an ask that came first. */
   adopting: Promise<void> | undefined;

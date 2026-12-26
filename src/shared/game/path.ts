@@ -3,21 +3,22 @@ import { type AnswerId, type PathAnswers, pathAnswersSchema } from "./answers";
 
 /**
  * The path from a first idea to a released game and after (docs/game-path.md):
- * eight big steps, kept in the game's own folder. The first three have
+ * eight big steps, kept in the game's own folder. Build and Demo are a loop:
+ * each round builds one finished part and shows it. The first five have
  * questions here; the later ones are named so the map can show the whole way.
  */
 export const PATH_STEPS = [
   "idea",
   "prototype",
-  "demo",
   "plan",
   "build",
+  "demo",
   "polish",
   "release",
   "live",
 ] as const;
 export type PathStepId = (typeof PATH_STEPS)[number];
-export const OPEN_STEPS = ["idea", "prototype", "demo"] as const;
+export const OPEN_STEPS = ["idea", "prototype", "plan", "build", "demo"] as const;
 export type OpenStepId = (typeof OPEN_STEPS)[number];
 export const isOpenStep = (step: PathStepId): step is OpenStepId =>
   (OPEN_STEPS as readonly string[]).includes(step);
@@ -48,24 +49,33 @@ export const gamePictureSchema = z.strictObject({
 export type GamePicture = z.infer<typeof gamePictureSchema>;
 export const GAME_PICTURES_MAX = 40;
 
-export const JOURNEY_VERSION = 1;
+/** Version 1 had no rounds, and Demo came before Plan; its steps and answers mean the same. */
+export const JOURNEY_VERSION = 2;
 export const GAME_NAME_MAX = 80;
 export const gameNameSchema = z.string().trim().min(1).max(GAME_NAME_MAX);
 
 /** `game/journey.json`. The first mate's computer alone writes it. */
 export const journeySchema = z.strictObject({
-  version: z.literal(JOURNEY_VERSION),
+  version: z.union([z.literal(1), z.literal(JOURNEY_VERSION)]),
   name: gameNameSchema,
   startedAt: z.string().max(40),
   /** The step the person is on. */
   step: stepIdSchema,
   steps: z.partialRecord(stepIdSchema, stepRecordSchema),
+  /** How many times the person has gone round Build and Demo, this one included. */
+  round: z.number().int().min(1).default(1),
   answers: pathAnswersSchema,
   pictures: z.array(gamePictureSchema).max(GAME_PICTURES_MAX),
   /** Each page as last written, by digest: a page changed by hand since is left alone. */
   pages: z.record(z.string().max(40), z.string().max(80)),
 });
 export type Journey = z.infer<typeof journeySchema>;
+
+/** A saved path at this version, or null for a file that is not one. */
+export function readJourney(raw: unknown): Journey | null {
+  const parsed = journeySchema.safeParse(raw);
+  return parsed.success ? { ...parsed.data, version: JOURNEY_VERSION } : null;
+}
 
 /** A game as a window reads it. */
 export const gameViewSchema = z.object({
@@ -103,6 +113,8 @@ export const pathChangeSchema = z.strictObject({
   step: z
     .strictObject({ id: stepIdSchema, to: z.enum(["active", "passed", "skipped"]) })
     .optional(),
+  /** After a demo: back to Build for the next part. */
+  again: z.literal(true).optional(),
   /** The window left the path: what is written so far goes into the game's history. */
   leave: z.literal(true).optional(),
 });
@@ -133,7 +145,17 @@ const flat = (answers: PathAnswers) =>
   answers.genre === "rpg2d";
 
 /** The smaller steps inside a big one, each a few questions about one thing. */
-export type PathPartId = "you" | "idea" | "mood" | "size" | "engine" | "rough" | "look" | "demo";
+export type PathPartId =
+  | "you"
+  | "idea"
+  | "mood"
+  | "size"
+  | "engine"
+  | "rough"
+  | "look"
+  | "plan"
+  | "build"
+  | "demo";
 type PathPart = { id: PathPartId; questions: readonly QuestionId[] };
 
 /** A step's parts in order, without the questions the answers already settle. */
@@ -173,11 +195,17 @@ export function partsOf(step: OpenStepId, answers: PathAnswers): PathPart[] {
         },
         { id: "rough", questions: ["roughGame"] },
       ];
-    case "demo":
+    case "plan":
       return [
+        // Asked again with its answer: a rough game shows better how much work the whole one is.
+        { id: "size", questions: ["size"] },
         { id: "look", questions: ["style", "palette", "artist"] },
-        { id: "demo", questions: ["demoGame"] },
+        { id: "plan", questions: ["gamePlan"] },
       ];
+    case "build":
+      return [{ id: "build", questions: ["gamePart"] }];
+    case "demo":
+      return [{ id: "demo", questions: ["demoGame"] }];
   }
 }
 
@@ -216,9 +244,9 @@ export function settleAnswers(answers: PathAnswers): PathAnswers {
 /** Which later steps rest on an answer, so changing it asks for another look at them. */
 const RESTS_ON: Partial<Record<AnswerId, readonly PathStepId[]>> = {
   platforms: ["prototype"],
-  genre: ["prototype", "demo"],
+  genre: ["prototype", "plan"],
   features: ["prototype"],
-  look: ["prototype", "demo"],
+  look: ["prototype", "plan"],
 };
 
 export function applyChange(journey: Journey, change: PathChange, now: string): Journey {
@@ -238,7 +266,7 @@ export function applyChange(journey: Journey, change: PathChange, now: string): 
     for (const step of later)
       if (steps[step]?.state === "passed") steps[step] = { ...steps[step], state: "needs-a-look" };
   }
-  let step = journey.step;
+  let { step, round } = journey;
   if (change.step) {
     const { id, to } = change.step;
     if (to === "active") {
@@ -247,7 +275,7 @@ export function applyChange(journey: Journey, change: PathChange, now: string): 
       // Opening a finished step to read it does not undo it.
       if (state === "not-started" || state === "skipped") steps[id] = { state: "active" };
     } else {
-      // After release is a loop: it never ends.
+      // New Game+, the time after release, is a loop: it never ends.
       steps[id] = id === "live" ? { state: "active" } : { state: to, at: now };
       const next = PATH_STEPS[PATH_STEPS.indexOf(id) + 1];
       if (next) {
@@ -256,7 +284,24 @@ export function applyChange(journey: Journey, change: PathChange, now: string): 
       }
     }
   }
-  return { ...journey, ...(change.name ? { name: change.name } : {}), step, steps, answers };
+  if (change.again) {
+    // The next part is not built or shown yet, and what people said may change the plan.
+    delete answers.gamePart;
+    delete answers.demoGame;
+    delete steps.demo;
+    steps.build = { state: "active" };
+    if (steps.plan?.state === "passed") steps.plan = { ...steps.plan, state: "needs-a-look" };
+    step = "build";
+    round += 1;
+  }
+  return {
+    ...journey,
+    ...(change.name ? { name: change.name } : {}),
+    step,
+    steps,
+    round,
+    answers,
+  };
 }
 
 export const stateOf = (journey: Pick<Journey, "steps">, step: PathStepId): StepState =>
@@ -278,6 +323,8 @@ export type StepCheckId =
   | "engineReady"
   | "engineRuns"
   | "roughGame"
+  | "gamePlan"
+  | "gamePart"
   | "demoGame";
 
 export function stepChecks(step: OpenStepId, journey: Pick<Journey, "answers" | "pictures">) {
@@ -309,11 +356,15 @@ export function stepChecks(step: OpenStepId, journey: Pick<Journey, "answers" | 
           : untested("engineRuns"),
         has("roughGame", answers.roughGame === "yes"),
       ];
-    case "demo":
+    case "plan":
       return [
         has("style", answers.style !== undefined),
-        has("demoGame", answers.demoGame === "yes"),
+        has("gamePlan", answers.gamePlan === "yes"),
       ];
+    case "build":
+      return [has("gamePart", answers.gamePart === "yes")];
+    case "demo":
+      return [has("demoGame", answers.demoGame === "yes")];
   }
 }
 
@@ -324,6 +375,7 @@ export function newJourney(name: string, way: PathAnswers["way"], now: string): 
     startedAt: now,
     step: "idea",
     steps: { idea: { state: "active" } },
+    round: 1,
     answers: way ? { way } : {},
     pictures: [],
     pages: {},

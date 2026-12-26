@@ -58,7 +58,6 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | call (one request an integration action sends) | lệnh gọi | "{place} đã dừng lệnh gọi". |
 | Can run your first mate, Runs your first mate (a computer's switches) | Có thể chạy thuyền phó của bạn; Chạy thuyền phó của bạn | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Hủy chuyển | The record's button while the move waits. |
-| captain | thuyền trưởng | The word a ship's crew uses; lowercase mid-sentence ("Chào mừng đến với HeyGM, thuyền trưởng."). |
 | card | thẻ | |
 | Chat (card button) | Trò chuyện | A verb, as buttons are ("nhấn **Trò chuyện**"); pages name it as the button shows. |
 | checksum | mã kiểm tra | "mã kiểm tra SHA-256". |
@@ -120,7 +119,6 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | file chip (an attachment in the message box) | chip tệp | Never "thẻ", which is a card. |
 | file picker (the computer's own) | hộp chọn tệp | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | dấu vân tay | |
-| first mate | thuyền phó | A ship's second-in-command; common noun, lowercase mid-sentence ("thuyền phó của bạn"), "Thuyền phó" as a short label or sentence start. |
 | first-mate guide (a runbook's) | hướng dẫn cho thuyền phó | What a runbook tells the first mate. |
 | fold (where an iPhone Duo folds) | nếp gấp | |
 | folder picker | trình chọn thư mục | The system window for choosing a folder. |
@@ -130,6 +128,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | From your projects (Settings, Runbooks group) | Từ các dự án của bạn | Runbooks a repository keeps in its own `.heygm/runbooks` folder. |
 | Full access | Toàn quyền | a Crew actions mode |
 | gate (the checks work passes before it merges) | cổng kiểm duyệt | Kept apart from "các kiểm tra" (the checks). |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
 | Group Policy (Windows) | Chính sách Nhóm | |
 | guest (an anonymous viewer of a shared card) | khách | "Khách 3". |
 | guidance (words held for a crewmate) | hướng dẫn |  |

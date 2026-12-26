@@ -86,7 +86,7 @@ export function askLoginShellEarly(
 export const RUN_WORDS = {
   started: "HeyGM is running here with no window, started by a command.",
   stopped: "HeyGM stopped.",
-  movedAway: "Your first mate moved to another computer, so this run ends for good.",
+  movedAway: "Your GM moved to another computer, so this run ends for good.",
   /** A reset this run took (docs/reset.md): nothing starts this run again, and the next start wipes the folder. */
   reset: () => m.resetRunEnded(),
   /** Why a run on Windows stopped: a stop asked through its data folder, where no signal can ask one. */
@@ -103,7 +103,7 @@ export const RUN_WORDS = {
     "Open HeyGM with its window once to bring it over, then run this again.",
   ],
   controls: [
-    `HeyGM here controls your first mate on another ${COMPUTER.one}, so there is nothing for a command to run here.`,
+    `HeyGM here controls your GM on another ${COMPUTER.one}, so there is nothing for a command to run here.`,
     "Leave it from HeyGM's window here first, then run this again.",
   ],
   needsDisplay: [
@@ -111,7 +111,7 @@ export const RUN_WORDS = {
     "Install Xvfb with your system's software, then run this again.",
   ],
   restart: [
-    "Your first mate starts again here, so this run ends.",
+    "Your GM starts again here, so this run ends.",
     "Start it again if nothing starts it for you.",
   ],
   updated: ["HeyGM here was updated, so this run ends.", "Start it again to run the new version."],

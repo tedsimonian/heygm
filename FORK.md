@@ -13,8 +13,11 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Contributor agreement.** Removed, because it was an agreement with Infinitary Labs.
 - **Automatic GitHub jobs.** The original jobs moved from `.github/workflows/` to `.github/upstream-workflows/`, where GitHub does not run them. They need the original project's own machines and keys. Move one back when we want it.
 - **Docs website.** `website/` is new and belongs to HeyGM. `docs-site/` is the original one and is not published.
-- **App icon and logo.** Our own: the GM's console (`scripts/render-app-icon.mjs`).
 - **Game craft.** Added a runbook with 19 game skills from gamedev-craft.
+- **Story.** Added a Story screen where people write and approve their game's story, a tool the AI helpers read it with, and a setting for the model that writes (`docs/story.md`). Parts are adapted from Story Boarder.
+- **Game checks.** HeyGM builds, tests and plays a game with a map before it asks the person to accept a version (`docs/game-map.md`).
+- **The GM.** The agent the person talks to is called the GM in every language.
+- **App icon and logo.** Our own: the GM's console (`scripts/render-app-icon.mjs`).
 - **Game art and sound.** Added the asset folder, its checks and license records, the limit for paid jobs, and the import into engines (`docs/game-assets.md`).
 - **Game languages.** Added our own skill, `game-languages`, with a checker for a game's translation files.
 - **Multiplayer and balance.** Added our own skills, `game-multiplayer` with a bad internet tester and `game-balance` with a match results checker.
@@ -23,7 +26,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 ## Not changed yet
 
 - The pictures in `docs-site/` and `resources/readme/`, the picture behind the Mac installer and the phone apps' icons are still the original ones. They must be replaced before any public download.
-- The words "first mate", "crewmate" and "captain".
+- The words "first mate", "crewmate" and "captain" in code, in the developer pages under `docs/` and in what the models are told. A person reads "GM", "crew" and "you".
 - Short code names such as `inf:` and `fm:`, and task numbers such as `INF-1` in comments.
 
 ## Tests that still fail
@@ -32,6 +35,7 @@ Some tests make a file or folder unreadable, then check what the app does. The r
 
 - `src/core/claude/claudeFolderMove.test.ts` and `claudeRollingSession.test.ts`
 - `src/core/crewReportFiles.test.ts` and `overflow.test.ts`
+- `src/core/integrations/savedOutsideData.test.ts`
 - `src/core/homeMove/handOverJournal.test.ts` and `outsideWordsSetAside.test.ts`
 - `src/core/placed/loadLine.test.ts`, `loadLine.stopped.test.ts` and `schedulerSwitches.test.ts`
 - `src/core/runbooks/runbooks.test.ts`
@@ -39,7 +43,13 @@ Some tests make a file or folder unreadable, then check what the app does. The r
 - `src/core/session/stagedPlugins.test.ts`
 - `src/main/linkCommand.test.ts`, `runCommand.test.ts` and `startAtBoot.test.ts`
 
-`src/core/pi/modelRuntime.test.ts` has one test that also fails on the original in our Linux container.
+These fail the same way on the original in our Linux container:
+
+- One test each in `src/core/pi/modelRuntime.test.ts` and `src/core/models/accountStore.test.ts`.
+- `card-block-copy.test.ts`, `card-head-narrow.test.tsx`, `crew-under-rail.test.tsx`, `language-window.test.tsx` and `thread-settings-caret.test.tsx` in `tests/browser/`.
+- `tests/e2e/card-minimize.spec.ts`, which never finishes there.
+
+The quick tests and the `tests/browser/` tests have each run once in full. Of the real-window tests in `tests/e2e/`, 12 of about 600 files have run.
 
 ## How to rename it
 

@@ -6,6 +6,7 @@ import {
   existsSync,
   mkdirSync,
   type PathLike,
+  readdirSync,
   readFileSync,
   rmSync,
   statSync,
@@ -480,12 +481,15 @@ describe("keeping a copy on other computers", () => {
     s.start();
     s.name("one", true);
     await until(() => state("one")?.state === "in-sync", "in sync");
-    chmodSync(join(stagingDir, "log"), 0o500);
+    // The folder this run's copies are in.
+    const [run] = readdirSync(stagingDir);
+    const log = join(stagingDir, run ?? "", "log");
+    chmodSync(log, 0o500);
     try {
       seedTask(at.tasks, { id: "unkept", title: "Unkept", status: "queued" });
       s.flush();
     } finally {
-      chmodSync(join(stagingDir, "log"), 0o700);
+      chmodSync(log, 0o700);
     }
     seedTask(at.tasks, { id: "kept", title: "Kept", status: "queued" });
     s.flush();
@@ -1248,7 +1252,7 @@ describe("taking over from a copy", () => {
     expect(arrived).toEqual([]);
 
     // The home went quiet, but a first mate of its own answers here: taking
-    // over would start a second one (docs/devices.md, "Runs your first mate"
+    // over would start a second one (docs/devices.md, "Runs your GM"
     // is on for exactly one computer).
     homeAnswers = false;
     firstMateHere = true;
@@ -1261,7 +1265,7 @@ describe("taking over from a copy", () => {
       "refused for the first mate here",
     );
     expect(readTakeOverAnswer(one.workDir)?.text).toBe(
-      "A first mate of its own already runs on this computer, so nothing is taken over. Quit HeyGM here first, then take over again.",
+      "A GM of its own already runs on this computer, so nothing is taken over. Quit HeyGM here first, then take over again.",
     );
     expect(arrived).toEqual([]);
 
@@ -1613,7 +1617,7 @@ describe("taking over from a copy", () => {
 });
 
 /**
- * #1970: turning Can run your first mate off while a full copy crossed went
+ * #1970: turning Can run your GM off while a full copy crossed went
  * on sending the record for minutes. The drop crossed at once, ahead of the
  * orders still on their way, so what landed after it filled the emptied
  * folder again, and with another computer named the whole copy was put back

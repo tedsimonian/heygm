@@ -34,6 +34,11 @@ export const BASELINE: Record<string, Record<string, string>> = {
     MAX_GIF_DEMO_FRAMES: "refused in words naming seconds and rate; trim or slow it",
     MIN_DELAY_CS: "refused in words naming the rate; re-encode at 10 or fewer",
   },
+  // Three is a judgment: one or two copies no record knows are leftovers of a task that ended badly,
+  // and several at once mean the record is the wrong or an empty one, whose copies are work to keep.
+  "src/core/orchestrator/crewWatch.ts": {
+    UNKNOWN_COPIES_MIN: "every working copy stays and the feed names them; the person removes the ones they do not need",
+  },
   "src/core/knowledge/access.ts": {
     MAX: "refused in words naming the field's bound; shorten it",
   },

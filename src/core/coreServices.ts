@@ -89,6 +89,7 @@ import type { PlacedSessions } from "./placed/placedSessions";
 import type { PlacedWork } from "./placed/placedWork";
 import type { ShellGroups } from "./placed/shellGroups";
 import type { WorkDevices } from "./placed/workDevices";
+import type { Playtests } from "./playtest/playtests";
 import type { ListingIndex } from "./plugins/listingIndex";
 import type { MediatedFetch } from "./plugins/mediatedFetch";
 import type { SaidPolicies } from "./policy/computerPolicies";
@@ -113,6 +114,7 @@ import type { ActivityStore } from "./storage/activityStore";
 import type { ComputerDictation } from "./storage/computerDictation";
 import type { AppDatabase } from "./storage/db";
 import type { SettingsStore } from "./storage/settingsStore";
+import type { StoryService } from "./story/storyService";
 import type { TailscaleService } from "./tailscale/tailscaleService";
 import type { CrewLiveText } from "./tasks/crewTranscript";
 import type { KeptFilesControl } from "./tasks/homeTaskFiles";
@@ -179,6 +181,8 @@ export type CoreServices = {
   /** The host's one clock and interval (P5); stopped at dispose. */
   ticker: Ticker;
   jobs: JobManager;
+  /** Stops HeyGM's own checks of games, with every program they started. */
+  stopGameChecks: () => void;
   /** Each crewmate shell's process group while its task is open (docs/axi-commands.md, "Never the crew's"). */
   shellGroups: ShellGroups;
   /** Provider rows across every registered backend, for the Subscriptions tab. */
@@ -445,6 +449,8 @@ export type CoreServices = {
   calls: Calls;
   /** The crew's pictures from a Codex plan and the Image generation list (docs/image-generation.md). */
   images: HomeImages;
+  /** Plays a built game and reports what it saw (docs/playtest.md). */
+  playtests: Playtests;
   /** This computer's administrator policy (docs/managed-policy.md). */
   policy: ManagedPolicyOwner;
   /** The yes at this computer before another device controls its first mate (docs/managed-policy.md, "A yes on this computer"). */
@@ -555,6 +561,8 @@ export type CoreServices = {
   activity: ActivityStore;
   /** Knowledge (docs/knowledge.md); present in every home, absent only in a helper or test. */
   knowledge?: KnowledgeService;
+  /** Each project's story (docs/story.md); absent only in a helper or test. */
+  story?: StoryService;
   updateChecker: UpdateChecker;
   adminSteps: HomeAdminSteps;
 };

@@ -380,7 +380,7 @@ describe("app offer cards declare their own declines choice (INF-9313 part 2)", 
           providerId: "openai-codex",
           providerName: "Codex",
           currentProviderName: "Claude",
-          body: "<p>Codex can serve your first mate again.</p>",
+          body: "<p>Codex can serve your GM again.</p>",
         }),
       },
       {

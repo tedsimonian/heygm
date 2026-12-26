@@ -15,6 +15,7 @@ import { knowledgeChannels } from "./channels/knowledge";
 import { modelChannels } from "./channels/models";
 import { ownWindowChannels, ownWindowPushes } from "./channels/ownWindow";
 import { panelChannels } from "./channels/panels";
+import { playtestChannels } from "./channels/playtest";
 import { secretsChannels } from "./channels/secrets";
 import { settingsChannels } from "./channels/settings";
 import {
@@ -24,6 +25,7 @@ import {
   windowStateSchema,
 } from "./channels/shell";
 import { signInChannels } from "./channels/signIns";
+import { storyChannels } from "./channels/story";
 import { talkChannels } from "./channels/talk";
 import { taskChannels } from "./channels/tasks";
 import { upkeepChannels } from "./channels/upkeep";
@@ -56,6 +58,7 @@ import { nearbyMacsViewSchema } from "./nearbyMacs";
 import { lendAskSchema, lentDraftSchema } from "./overlayDraft";
 import { appPanelsSchema } from "./personal/appPanels";
 import { personalSnapshotSchema, personalStoreChangeSchema } from "./personal/manifest";
+import { playtestViewSchema } from "./playtest";
 import { shellPreferencesSchema } from "./preferences";
 import { authNoticeSchema, authPromptSchema } from "./providers";
 import { quotaSnapshotViewSchema } from "./quota";
@@ -144,9 +147,11 @@ type InvokeContract = typeof healthcheckChannels &
   typeof cardChannels &
   typeof signInChannels &
   typeof modelChannels &
+  typeof playtestChannels &
   typeof upkeepChannels &
   typeof callChannels &
   typeof knowledgeChannels &
+  typeof storyChannels &
   typeof taskChannels &
   typeof settingsChannels &
   typeof secretsChannels &
@@ -164,9 +169,11 @@ export const invokeContract: InvokeContract = {
   ...cardChannels,
   ...signInChannels,
   ...modelChannels,
+  ...playtestChannels,
   ...upkeepChannels,
   ...callChannels,
   ...knowledgeChannels,
+  ...storyChannels,
   ...taskChannels,
   ...settingsChannels,
   ...secretsChannels,
@@ -357,6 +364,8 @@ export const signInEndedSchema = z.object({ id: signInReturnIdSchema }).strict()
 /** Push channels (main to renderer). Payloads are validated in the preload. */
 export const pushContract = {
   "inf:secrets:changed": { payload: z.object({}), surface: "core" },
+  /** A project's story changed: a page, a suggestion, or which task read what (docs/story.md). */
+  "inf:story:changed": { payload: z.object({}), surface: "core" },
   "inf:event": { payload: fmEventSchema, surface: "core" },
   // Desktop transport only: the core and paired computers keep individual events.
   "inf:events": { payload: z.array(fmEventSchema), surface: "host" },
@@ -367,6 +376,8 @@ export const pushContract = {
   // frame to each view whose hello lists `card-drafts`, never numbered or
   // kept (docs/connection.md, "Live pushes").
   "inf:cards:draft": { payload: cardDraftSchema, surface: "core" },
+  // The playtester's whole view: a game waiting for a yes, one being played, or an engine found.
+  "inf:playtest:changed": { payload: playtestViewSchema, surface: "core" },
   // The captain clicked a card's notification: the window takes which card
   // (`inf:cards:take-notified`) and brings it to the front (src/main/notifiedCard.ts).
   "inf:cards:notified": { payload: z.object({}), surface: "host" },

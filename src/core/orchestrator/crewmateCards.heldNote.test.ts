@@ -75,7 +75,7 @@ describe("a held story note while another approval stands in the ended one's pla
       if (!given.first) await h.approveLabel();
       expect(h.approval()).toMatchObject({ status: "standing", target: { prNumber: 8 } });
       if (given.change === "the captain withdrawing the other approval")
-        supervisor.settling.approvals.revokeMergeAuthorization(taskId, "the captain withdrew it");
+        supervisor.settling.approvals.revokeMergeAuthorization(taskId, "the user withdrew it");
       else
         changeAfter(h, given.change, () => {
           use = false;
