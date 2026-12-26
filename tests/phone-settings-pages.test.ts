@@ -245,7 +245,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
     expect(tokens.empty).toBeUndefined();
     expect(tokens.daily.bars).toHaveLength(30);
     expect(tokens.where.rows.filter((row) => row.depth === 0).map((row) => row.name)).toEqual([
-      "First mate",
+      "GM",
       "Field notes",
       "Website",
       "Other work",
