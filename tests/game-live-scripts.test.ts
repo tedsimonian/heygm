@@ -126,10 +126,11 @@ describe("the crash grouping script", () => {
         "TypeError",
         "game.js Hero.hit",
       ],
+      // Printed by LÖVE 11.5 itself.
       "1.0.0_linux_love.txt": [
-        "Error: main.lua:12: attempt to index a nil value\nstack traceback:\n\tmain.lua:12: in function 'update'\n",
-        "Error: main.lua:12: attempt to index a nil value",
-        "main.lua update",
+        `Error: level.lua:45: attempt to index field 'gate' (a nil value)\nstack traceback:\n\t[love "boot.lua"]:352: in function '__index'\n\tlevel.lua:45: in function 'key'\n\tmain.lua:30: in function <main.lua:22>\n\t[love "callbacks.lua"]:154: in function <[love "callbacks.lua"]:144>\n\t[C]: in function 'xpcall'\n`,
+        "Error: level.lua:45: attempt to index field 'gate' (a nil value)",
+        "level.lua key",
       ],
     };
     for (const [name, [log, title, at]] of Object.entries(logs)) {

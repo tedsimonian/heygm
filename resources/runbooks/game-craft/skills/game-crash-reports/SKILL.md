@@ -21,7 +21,7 @@ Offer these with your pick. The person sets up any account themselves.
 
 | Way | Good for | Know this |
 |---|---|---|
-| **The game saves a small file and the player sends it** | A first game, a demo, any engine | No account, no server. Fewer reports arrive, because each player must act |
+| **The game saves a small file and the player sends it** | A first game, a demo, any engine | No account, no server. Fewer reports arrive, because each player must act. Copy the report for the player and tell them where to paste it. A store page is public, so say so, or offer the person's own email |
 | **The store or the engine collects** | Android, newer Unity | Google Play shows crashes by itself. Other engines differ: open [engines](references/engines.md) and read only this engine's row |
 | **A crash service**, such as Sentry, BugSplat or Backtrace | Many players, or crashes deep in the engine | Look up today's price and free limit, say them, and ask before anything paid |
 
@@ -35,13 +35,15 @@ Leave out: the player's name, account, email, IP address, exact location, chat, 
 
 A random number made by the game lets you count players instead of reports. It still points at one player, so add it only if it is needed, say so to the player, and let them turn it off.
 
+Name the kind only when the engine gives a real one, such as `NullReferenceException`. Leave the reporter's own calls out of the list. Clean broken letters out of the text before showing it, because some engines crash on them.
+
 Then:
-1. When the game breaks, write the small file and stop. A broken game cannot be trusted to show a menu or send anything.
-2. At the next start, ask: *"The game stopped last time. Send a report to the maker?"* Offer **See what is sent**, **Send** and **Don't send**.
+1. When the game breaks, write the small file. Then stop, or let the engine show its own error screen with one line that says the next start will ask. A broken game cannot be trusted to show a menu or send anything.
+2. At the next start, ask **before the save and the levels load**, or a crash at the start can never be reported. Ask: *"The game stopped last time. Send a report to the maker?"* Offer **See what is sent**, **Send** and **Don't send**.
 3. Send nothing until they say yes. Microsoft's Windows crash system [starts from "no"](https://cs.uwaterloo.ca/~m2nagapp/courses/CS846/1171/papers/glerum_sosp09.pdf) in the same way.
 4. Keep a switch in the settings, and delete reports once they are no longer needed.
 
-Some crashes leave no report, such as running out of memory. So also write a tiny "running" file at the start and delete it on a normal exit. If it is still there at the next start, the last run ended badly. A power cut looks the same, so call it a sign and not proof.
+Some crashes leave no report, such as running out of memory. So also write a tiny "running" file at the start and delete it on a normal exit. If it is still there at the next start, the last run ended badly. A power cut looks the same, so call it a sign and not proof. Leave this out of a browser game: a second open tab looks the same too.
 
 Some stores ask what the game collects. Google Play [counts crash logs](https://support.google.com/googleplay/android-developer/answer/10787469), and also what any added service sends. Remind the person to fill that in truthfully and to have a privacy page. If children may play, collect even less. Give no legal advice: suggest they check their country's rules and ask a professional if unsure.
 
@@ -68,17 +70,21 @@ Say which systems this was tried on. The others are **not tested**.
 
 ## 5. Group, then fix
 
-Put reports in `game/live/inbox/` and add that folder to `.gitignore` first. Raw reports never go into Git.
+Put reports, and players' own messages, in `game/live/inbox/` inside the game's project. Add that folder to `.gitignore` first. They can hold names and addresses, so they never go into Git or into the build. Move any that lie elsewhere.
 
 ```sh
-node scripts/group-crashes.mjs game/live/inbox
+node <this skill's folder>/scripts/group-crashes.mjs game/live/inbox
 ```
 
 It needs Node 20 or newer and nothing else. It reads JSON and JSON-lines files with the fields named at its top, and plain logs from common engines. It joins reports of the same crash, counts players and versions, and lists first what hurts the most players on the newest version. Never count or match reports by reading them yourself.
 
 Why group: at Microsoft, [a few groups held most reports](https://cs.uwaterloo.ca/~m2nagapp/courses/CS846/1171/papers/glerum_sosp09.pdf), so a few fixes helped most people.
 
-Take the first group and look at one example with `--show <id>`. Then:
+**The list counts players. It does not know how bad a crash is.** A crash that stops the game from starting, or loses saves, goes before a bigger group that players can get around. Read what each group stops the player from doing, then choose.
+
+Two groups can have one cause, such as a crash that spoils the save and then a crash at the next start. After a fix, check if the other group is gone too.
+
+Look at one example of the group you chose with `--show <id>`. Then:
 1. Compare the systems. The same crash everywhere is probably in the game's own logic. Only one system or graphics card points to that system, its driver or its export. This is a clue and not proof.
 2. Make it happen again on the same version, place and system. If you cannot, say so, and add one more helpful fact to the next version's report. Do not guess a fix and call it fixed.
 3. Write a check that fails, fix it, and see the check pass.

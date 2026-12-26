@@ -26,6 +26,8 @@ const LARGEST_FILE = 20 * 1024 * 1024;
 /** Calls that tell two crashes apart. More would split one crash by who called it. */
 const TOP_CALLS = 3;
 
+/** Calls inside the engine or language itself, which many different crashes share: LÖVE's own Lua, C and Node. */
+const ENGINE_CALL = /^\s*\[(?:C|love "[^"]*")\]:|\(node:|^\s*at node:/;
 /** A line that only says a call list follows. */
 const LIST_HEADING = /^\s*(?:GDScript )?(?:stack ?trace(?:back)?|traceback|backtrace|callstack)\b/i;
 
@@ -64,7 +66,7 @@ const CALLS = [
   /^\s*([\w.<>`+/$]+:[\w.<>`]+) ?\([^)]*\)(?: \(at (.+?):\d+\))?\s*$/, // Unity
   /^\s*\[\d+\] ([\w.@<>]+) \((res:\/\/.+?):\d+\)\s*$/, // Godot script call list
   /^\s*File "(?<file>.+?)", line \d+, in (?<call>.+?)\s*$/, // Python and Ren'Py
-  /^\s*(?<file>[^\s:"]+\.lua):\d+: in (?:function |method |upvalue |local |field )?(?<call>.+?)\s*$/, // Lua
+  /^\s*(?<file>[^\s:"]+\.lua|\[[^\]]+\]):(?:\d+:)? in (?:function |method |upvalue |local |field )?(?<call>.+?)\s*$/, // Lua
   /^\s*(?:\[\d+\] )?(?:0x[0-9a-f]+ )?([\w.-]+!(?:[\w:~<>, ]+))(?:\(\))?(?: \[(.+?):\d+\])?\s*$/i, // Unreal
   /^\s*(?:gml_\w+?_)([\w]+) \(line \d+\)/, // GameMaker
 ];
@@ -199,7 +201,8 @@ function readReport(raw) {
   const message = clean(raw.message);
   if (raw.unread || (kind === "" && message === "" && stack.length === 0)) return undefined;
   const version = clean(raw.version, 30);
-  const top = stack.slice(0, TOP_CALLS).map(callName);
+  const own = stack.filter((line) => !ENGINE_CALL.test(line));
+  const top = (own.length > 0 ? own : stack).slice(0, TOP_CALLS).map(callName);
   // Two faults in one function are told apart by their kind, or by the message when no kind is given.
   const same = JSON.stringify([kind.toLowerCase() || messageShape(message), ...top]);
   return {

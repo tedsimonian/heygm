@@ -13,7 +13,7 @@ HeyGM never uploads, publishes or posts. It gets the files and words ready, give
 
 | Size | What goes in | How fast |
 |---|---|---|
-| **Urgent fix** | One fix for something in the "now" group of game-player-feedback, and nothing else | As soon as it is checked |
+| **Urgent fix** | Only what is in the "now" group of game-player-feedback, plus a small and safe fix for a crash many players meet | As soon as it is checked |
 | **Patch** | Several fixes and small changes | When enough is ready |
 | **Content update** | New things to do | Planned and told ahead |
 
@@ -31,14 +31,14 @@ Play the packaged build, not the editor:
 - **Update over the old version.** Do not only install fresh, because players do not.
 - **Load old saves**, one from each version ever released, always on a copy. Then play on and save again.
 - See that the fault is gone, and that the things near it still work.
-- Start it on each system it is sold for. Say which were **not tested**.
+- Start it on each system it is sold for. Say which were **not tested**. On a new kind of device, check first that the game can be played at all: a game that knows only a keyboard cannot be played on a phone.
 - For an online game, players on two versions must not quietly end up together. Open game-multiplayer if it is available.
 - Keep the build and its debug files, as game-crash-reports says.
 
 ## 4. Have a way back
 
 Write three lines before it goes out:
-1. **How to go back** on this store. It differs a lot: open [stores](references/stores.md) and read only the stores in use.
+1. **Which version to go back to, and how.** The last one may be the broken one. If that build is lost, fetch it from the store before sending the new one. Stores differ a lot: open [stores](references/stores.md) and read only the stores in use.
 2. **What happens to saves** made in the new version if you go back. If the old version cannot read them, going back loses progress, and only a new fix is safe. Better: make the game copy a save before changing it.
 3. **When to go back**, such as "the game does not start for some players" or "saves are lost". Agree now, while everyone is calm.
 
@@ -62,14 +62,17 @@ Write for a player, in the game's own voice. For each thing, say what is differe
 - Do not say only "Bug fixes and improvements". It tells nobody if their trouble is gone.
 - Do not explain a security hole or a cheat until the fix has reached players.
 
+Write the way back and the store's steps in `game/live/release-<version>.md`.
+
 Keep one file per language in `game/live/notes/<version>/`, named by its language, such as `en-US.md`. Write the main one first. Translate it as a draft with game-languages. Then run:
 
 ```sh
-node scripts/check-notes.mjs --main en-US --stores steam,google-play game/live/notes/1.4.2
+node <this skill's folder>/scripts/check-notes.mjs --main en-US --stores steam,google-play game/live/notes/1.4.2
 ```
 
 It needs Node 20 or newer and nothing else. It checks each store's length limit, missing languages, left-over marks such as TODO, and words only a programmer knows. It cannot tell if the notes are **true**. Read them against the list of changes yourself.
-`--play <file>` also writes them in the form Google Play wants to be pasted.
+`--play game/live/notes/1.4.2-google-play.txt` also writes them in the form Google Play wants to be pasted.
+For the first release on a store, do not list fixes: nobody there met the faults. Say what the game is.
 
 Give the person the finished text and the store's steps. After it is out, update `game/live/fix-list.md` and `game/live/fixed.json`.
 

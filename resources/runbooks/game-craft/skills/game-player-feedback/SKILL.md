@@ -48,7 +48,7 @@ Keep one list, `game/live/fix-list.md`:
 - **Read good reviews too.** In [a study of 6,224 Steam games](https://gamedeveloper.com/business/steam-reviews-study-suggests-bad-design-not-bugs-irks-players-most), 42% of the reviews that named a bug were positive. Players also complained about design far more than bugs: 34% of reviews against 8%.
 - **Look at the hours played**, where the store shows them. Trouble in the first minutes makes people leave. Trouble after 50 hours comes from people who like the game.
 - **Loud is not many.** In one online game, [only 2% of players had ever written on the forum](https://www.gamedeveloper.com/design/design-success-means-knowing-what-to-do-with-feedback). Check with what players do, if the game already records it and players agreed.
-- **Leave out names, accounts and contact details.** Link to the message if you need it again.
+- **Leave out names, accounts and contact details.** Raw messages stay in `game/live/inbox/`, which Git ignores.
 
 Do not invent a number. If nobody counted, write "a few, not counted".
 
@@ -56,7 +56,7 @@ Do not invent a number. If nobody counted, write "a few, not counted".
 
 Put each row in the first group that fits:
 
-1. **Now.** The game does not start, saves are lost, players cannot go on at all, private details leak, players are in danger, or something paid for is missing.
+1. **Now.** The game does not start, even for a few players, saves are lost, players cannot go on at all, private details leak, players are in danger, or something paid for is missing.
 2. **Next update.** A crash or bug that many players meet, or one that came back after a fix.
 3. **Later.** It is annoying, and there is a way around it.
 4. **Maybe or no.** Ideas and wishes. Hold each against the game's pillars. "No" is a fine answer, with a reason.

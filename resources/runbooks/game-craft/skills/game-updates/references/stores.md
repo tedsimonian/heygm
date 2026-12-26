@@ -25,6 +25,7 @@ Read from each store's own pages on 26 December 2026. Stores change their rules,
 - **Notes:** at most [500 characters for each language](https://support.google.com/googleplay/android-developer/answer/9859348), with the language around them, such as `<en-US>`. No advertising, and no asking players to do something.
 - **Go out in steps:** a [staged rollout](https://support.google.com/googleplay/android-developer/answer/6346149) starts with a small share of players. It does not grow by itself. It is not there for the very first release.
 - **Go back:** stop the rollout. New players then [get the version before](https://support.google.com/googleplay/android-developer/answer/16285429), but players who already updated keep the broken one. They need a new, higher version with the fix.
+- **First release:** a personal account made after 13 November 2023 must first run a [closed test with 12 testers for 14 days in a row](https://support.google.com/googleplay/android-developer/answer/14151465). Say this early, because it moves the date.
 - Upload the debug symbols with every version.
 
 ## Microsoft Store
