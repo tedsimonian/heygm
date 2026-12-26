@@ -1,18 +1,18 @@
 ---
-title: The Director and the helpers
+title: The GM and the helpers
 description: You talk to one helper. The others work in the background.
 status: planned
 ---
 
-You talk to **one** helper: the Director. Think of a film set. The director talks with you, and then tells the camera person, the actors and the sound person what to do.
+You talk to **one** helper: the GM. GM is short for Game Master. In a tabletop game, the Game Master listens to the players and runs the whole adventure. Here, the GM listens to you and runs the team that builds your game.
 
 ## What happens when you ask for something
 
 1. You say, *"Make the first jump easier."*
-2. The Director turns that into a small job.
+2. The GM turns that into a small job.
 3. One helper changes the jump.
 4. Another helper plays the level to see if it still works.
-5. The Director shows you the before and after, and asks if you want to keep it.
+5. The GM shows you the before and after, and asks if you want to keep it.
 
 ## The helpers
 

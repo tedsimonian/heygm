@@ -32,7 +32,7 @@ export default defineConfig({
 				},
 				{
 					label: 'Making the game',
-					items: ['make/director', 'make/engines', 'make/art-and-sound', 'make/playtesting', 'make/costs'],
+					items: ['make/gm', 'make/engines', 'make/art-and-sound', 'make/playtesting', 'make/costs'],
 				},
 				{
 					label: 'Releasing the game',
