@@ -40,6 +40,19 @@ function scaleFromCss(file: string, prefix: string): { name: string; px: number 
 }
 
 describe("the token table mirrors the stylesheets", () => {
+  it("says a token that points at a color again for light, which would keep the dark one", () => {
+    const files = ["colors.css", "effects.css"];
+    const all = (selector: string) =>
+      new Map(files.flatMap((file) => [...declarations(file, selector)]));
+    const light = all('[data-theme="light"] {');
+    const kept = [...all(":root {")].filter(
+      ([name, value]) =>
+        !light.has(name) &&
+        [...value.matchAll(/var\((--[a-z0-9-]+)/g)].some(([, color = ""]) => light.has(color)),
+    );
+    expect(kept.map(([name]) => name)).toEqual([]);
+  });
+
   it("carries every literal color token, in both themes", () => {
     const dark = declarations("colors.css", ":root {");
     const light = declarations("colors.css", '[data-theme="light"] {');

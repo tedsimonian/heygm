@@ -48,6 +48,10 @@
   --scale-pop: 0.94; /* @kind other — a popover grows from this size */
 }
 [data-theme="light"] {
+  /* A token that points at a color is said again here, or it keeps the dark color it met on :root. */
+  --button-second-bg: var(--bg-2);
+  --button-second-line: var(--acrylic-border);
+  --glow-accent: 0 0 32px -8px var(--accent-glow);
   --button-shadow: 0 3px 0 #2f2630;
   --shadow-1: 0 2px 0 rgba(47, 38, 48, 0.3);
   --shadow-2: 0 5px 0 rgba(47, 38, 48, 0.85);
