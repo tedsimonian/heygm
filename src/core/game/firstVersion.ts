@@ -38,10 +38,12 @@ export function firstVersionTask(game: { name: string; folder: string }): {
     title: titleOf(game.name),
     intent: {
       // i18n-exempt: served to a crewmate model, not shown to a person
-      goal: `The person can play the first version of their game and wants to play it again. Their answers about it are in ${game.folder}.`,
+      goal: "The person can play the first version of their game and wants to play it again.",
       // i18n-exempt: served to a crewmate model, not shown to a person
       userWords: "Build the first version of my game.",
-      constraints: [{ kind: "free", text: FIRST_VERSION_PAGE }],
+      constraints: [
+        { kind: "free", text: `${FIRST_VERSION_PAGE}\nTheir answers are in ${game.folder}.` },
+      ],
     },
     shape: {
       // i18n-exempt: served to a crewmate model, not shown to a person

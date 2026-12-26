@@ -8,8 +8,9 @@ describe("firstVersionTask", () => {
   it("gives the crewmate the answers' folder and the raced page", () => {
     const { title, intent, shape } = firstVersionTask(game);
     expect(title).toBe("First version of Signal Box");
-    expect(intent.goal).toContain(game.folder);
-    expect(intent.constraints).toEqual([{ kind: "free", text: FIRST_VERSION_PAGE }]);
+    const [page] = intent.constraints ?? [];
+    expect(page?.text).toContain(FIRST_VERSION_PAGE);
+    expect(page?.text).toContain(game.folder);
     expect(shape.skipped_plan_because).toBeTruthy();
   });
 

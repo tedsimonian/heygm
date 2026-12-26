@@ -219,3 +219,30 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
     await relaunched?.close();
   }
 });
+
+test("the first version starts from its button, with nothing to send", async () => {
+  test.setTimeout(120_000);
+  const launched = await launchApp({ withMockProvider: true });
+  try {
+    const { page } = launched;
+    await page.evaluate(async () => {
+      const { repo } = await window.heygm.repos.setup({ kind: "init", name: "moth-post" });
+      await window.heygm.game.start(repo.id, { name: "Moth Post", way: "idea" });
+      await window.heygm.game.change(repo.id, { step: { id: "idea", to: "skipped" } });
+      await window.heygm.game.change(repo.id, {
+        set: { work: "agent", language: "none", engine: { kind: "none" } },
+      });
+    });
+    await page.locator("[data-open-game-path]").click();
+    await page.getByRole("button", { name: /Moth Post/ }).click();
+    await at(page, "prototype/roughGame");
+    await picture(page, "20-first-version-button");
+    await page.locator('[data-game-ask="roughGame"]').click();
+    await expect(
+      page.getByText(m.gameFirstVersionTask({ name: "Moth Post" })).first(),
+    ).toBeVisible();
+    await picture(page, "21-first-version-started");
+  } finally {
+    await launched.close();
+  }
+});
