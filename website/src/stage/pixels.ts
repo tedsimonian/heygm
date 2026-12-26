@@ -172,7 +172,7 @@ export function stepFace(c: Ctx, t: number, step: number, since: number) {
 		rect(c, gold, 39, 47, 18, 6);
 		rect(c, '#e8432f', 43, 50, 10, 5);
 	} else {
-		// After release: it loves the people who play.
+		// New Game+: it loves the people who play.
 		const s = mod(t, 0.9) < 0.18 ? 1 : 0;
 		sprite(c, HEART, 23, 18 - s, 3);
 		sprite(c, HEART, 53, 18 - s, 3);
