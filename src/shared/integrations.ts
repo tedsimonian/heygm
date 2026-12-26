@@ -138,7 +138,7 @@ export const integrationActionViewSchema = z
      * press sets it and no group rule covers it. Absent otherwise.
      */
     destructive: z.literal(true).optional(),
-    /** A call may cost the person money, so every call asks and no rule changes that. Absent otherwise. */
+    /** A call may cost the person money: it asks unless their limit for paid jobs lets it go, and no rule changes that. Absent otherwise. */
     paid: z.literal(true).optional(),
   })
   .strict();

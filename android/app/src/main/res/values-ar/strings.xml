@@ -1355,7 +1355,7 @@
     <string name="cardHeadingWhatChanged">ما الذي تغيّر</string>
     <string name="cardHeadingWhy">السبب</string>
     <string name="cardIntegrationAskAccount">تم تسجيل الدخول باسم %1$s.</string>
-    <string name="cardIntegrationAskPaid">قد يستخدم هذا اعتماداتك في %1$s أو يكلّفك مالًا، لذا يسألك في كل مرة.</string>
+    <string name="cardIntegrationAskPaid">قد يستخدم هذا اعتماداتك في %1$s أو يكلّفك مالًا.</string>
     <string name="cardKnowledgeConceptRef">مفهوم %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">نتيجة %1$s: %2$s</string>
     <string name="cardKnowledgeRetired">مُستبعَد</string>
@@ -9383,7 +9383,7 @@
     <string name="settingsIntegrationsGameTools">أدوات الألعاب</string>
     <string name="settingsIntegrationsGroupAddedLater">ما يُضاف لاحقًا: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">كل إجراء مدمّر يحتفظ بقاعدته؛ اضبطه في سطره الخاص</string>
-    <string name="settingsIntegrationsGroupAllPaid">الإجراءات المدفوعة تسألك دائمًا</string>
+    <string name="settingsIntegrationsGroupAllPaid">يحدد حدّك للمهام المدفوعة متى تسألك الإجراءات المدفوعة</string>
     <string name="settingsIntegrationsGroupChanges">التغييرات</string>
     <plurals name="settingsIntegrationsGroupDestructive">
         <item quantity="zero">لا إجراء مدمّر</item>
@@ -9416,7 +9416,7 @@
     <string name="settingsIntegrationsMcpAdd">خادم MCP</string>
     <string name="settingsIntegrationsMoveProjects">نقلها إلى %1$s والإزالة</string>
     <string name="settingsIntegrationsPaid">يستهلك الاعتمادات</string>
-    <string name="settingsIntegrationsPaidNote">قد يكلّفك هذا مالًا، لذا يسألك دائمًا</string>
+    <string name="settingsIntegrationsPaidNote">قد يكلّفك هذا مالًا، لذا يحدد حدّك للمهام المدفوعة متى يسألك</string>
     <string name="settingsIntegrationsPauseDetail">لا يصل إليه أحد حتى تستأنفه</string>
     <string name="settingsIntegrationsPaused">متوقف مؤقتًا</string>
     <string name="settingsIntegrationsPlace">مسموح دائمًا هنا</string>

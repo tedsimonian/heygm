@@ -10,6 +10,7 @@ import type {
   IntegrationView,
 } from "@shared/integrations";
 import type { McpServerFacts } from "@shared/mcpPolicy";
+import type { PaidJobPart } from "@shared/paidJobs";
 import type { PanelIntegrationUse } from "@shared/personal/contracts";
 import type { IntegrationScope } from "@shared/writeAsk";
 import type { z } from "zod";
@@ -78,10 +79,13 @@ export type IntegrationActionSpec = {
   /**
    * A call may cost the person money, by this app's own list and never the
    * place's word (`src/shared/gameTools.ts`): no rule, group press or
-   * standing yes lets one go, so each call asks (docs/integrations.md,
-   * "Paid actions").
+   * standing yes lets one go. Only the person's limit for paid jobs does,
+   * where `paidJob` can price the call (docs/integrations.md, "Paid
+   * actions").
    */
   paid?: true;
+  /** What a paid call buys, read from its checked input; undefined when no listed price covers it. */
+  paidJob?: (input: unknown) => PaidJobPart | undefined;
   /** It is switched off when its connection is added, until the person turns it on. */
   startsOff?: true;
   /**

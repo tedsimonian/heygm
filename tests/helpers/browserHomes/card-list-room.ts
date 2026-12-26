@@ -1,9 +1,7 @@
-import { join } from "node:path";
 import { CardStore } from "../../../src/core/storage/cardStore";
 import { openDatabase } from "../../../src/core/storage/db";
 import { seedTask } from "../../../src/core/tasks/seedTask";
 import { TaskService } from "../../../src/core/tasks/taskService";
-import { seedProject } from "../../e2e/projectSeed";
 import type { HomeRead } from "../browserFreshHome";
 
 /**
@@ -71,24 +69,11 @@ export default function seed(userDataDir: string, { waiting, aside, firstmate }:
         createdAt: 5_000 + index,
       });
     }
-    // Two projects, so this row's key is the widest one drawn.
-    const [about, beside] = ["LAMP", "MOTH"].map((key) => {
-      seedProject(db, { id: key, key, name: key, path: join(userDataDir, key), setupKind: "init" });
-      return seedTask(tasks, {
-        id: `room-firstmate-${key}`,
-        title: `Work behind the font of ${key}`,
-        status: "idle",
-        repoId: key,
-      });
+    const about = seedTask(tasks, {
+      id: "room-firstmate-task",
+      title: "Work behind the font",
+      status: "idle",
     });
-    if (!about || !beside) throw new Error("The seed made no two tasks");
-    tasks.capture.recordCardRaised(about.id, {
-      cardId: "room-firstmate",
-      kind: "decision",
-      title: firstmate,
-      related: [beside.id],
-    });
-    tasks.graph.link(about.id, beside.id, "related", "firstmate");
     cards.upsert({
       id: "room-firstmate",
       author: "firstmate",

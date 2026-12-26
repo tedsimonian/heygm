@@ -1591,7 +1591,7 @@
   "settingsIntegrationsGameTools": "أدوات الألعاب",
   "settingsIntegrationsGroupAddedLater": "ما يُضاف لاحقًا: {rule}",
   "settingsIntegrationsGroupAllDestructive": "كل إجراء مدمّر يحتفظ بقاعدته؛ اضبطه في سطره الخاص",
-  "settingsIntegrationsGroupAllPaid": "الإجراءات المدفوعة تسألك دائمًا",
+  "settingsIntegrationsGroupAllPaid": "يحدد حدّك للمهام المدفوعة متى تسألك الإجراءات المدفوعة",
   "settingsIntegrationsGroupChanges": "التغييرات",
   "settingsIntegrationsGroupDestructive": {
     "plural": "count",
@@ -1626,7 +1626,7 @@
   "settingsIntegrationsMcpAdd": "خادم MCP",
   "settingsIntegrationsMoveProjects": "نقلها إلى {account} والإزالة",
   "settingsIntegrationsPaid": "يستهلك الاعتمادات",
-  "settingsIntegrationsPaidNote": "قد يكلّفك هذا مالًا، لذا يسألك دائمًا",
+  "settingsIntegrationsPaidNote": "قد يكلّفك هذا مالًا، لذا يحدد حدّك للمهام المدفوعة متى يسألك",
   "settingsIntegrationsPauseDetail": "لا يصل إليه أحد حتى تستأنفه",
   "settingsIntegrationsPaused": "متوقف مؤقتًا",
   "settingsIntegrationsPlace": "مسموح دائمًا هنا",

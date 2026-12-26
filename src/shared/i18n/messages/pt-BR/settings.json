@@ -1486,7 +1486,7 @@
   "settingsIntegrationsGameTools": "Ferramentas de jogos",
   "settingsIntegrationsGroupAddedLater": "Adicionadas depois: {rule}",
   "settingsIntegrationsGroupAllDestructive": "Cada ação destrutiva mantém a própria regra; defina-a na própria linha",
-  "settingsIntegrationsGroupAllPaid": "Ações pagas sempre perguntam a você",
+  "settingsIntegrationsGroupAllPaid": "Seu limite para trabalhos pagos decide quando as ações pagas perguntam a você",
   "settingsIntegrationsGroupChanges": "Alterações",
   "settingsIntegrationsGroupDestructive": {
     "plural": "count",
@@ -1515,7 +1515,7 @@
   "settingsIntegrationsMcpAdd": "Servidor MCP",
   "settingsIntegrationsMoveProjects": "Movê-los para {account} e remover",
   "settingsIntegrationsPaid": "Gasta créditos",
-  "settingsIntegrationsPaidNote": "Isto pode custar dinheiro, então sempre pergunta a você",
+  "settingsIntegrationsPaidNote": "Isto pode custar dinheiro, então seu limite para trabalhos pagos decide quando pergunta a você",
   "settingsIntegrationsPauseDetail": "Ninguém acessa até você retomar",
   "settingsIntegrationsPaused": "pausada",
   "settingsIntegrationsPlace": "Sempre permitida aqui",

@@ -691,6 +691,7 @@ async function buildServices(
     keysReady,
     gateway: githubGateway,
     tasks,
+    paidJobLimit: () => settings.getPaidJobLimit(),
     panelOutside,
     crew: () => supervisor,
     decisions: () => decisions,

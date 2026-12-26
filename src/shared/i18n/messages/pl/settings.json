@@ -1521,7 +1521,7 @@
   "settingsIntegrationsGameTools": "Narzędzia do gier",
   "settingsIntegrationsGroupAddedLater": "Dodane później: {rule}",
   "settingsIntegrationsGroupAllDestructive": "Każde niszczące działanie zachowuje własną regułę; ustaw je w jego własnym wierszu",
-  "settingsIntegrationsGroupAllPaid": "Płatne działania zawsze cię pytają",
+  "settingsIntegrationsGroupAllPaid": "Twój limit płatnych zadań decyduje, kiedy płatne działania cię pytają",
   "settingsIntegrationsGroupChanges": "Zmiany",
   "settingsIntegrationsGroupDestructive": {
     "plural": "count",
@@ -1552,7 +1552,7 @@
   "settingsIntegrationsMcpAdd": "Serwer MCP",
   "settingsIntegrationsMoveProjects": "Przenieś je na konto {account} i usuń",
   "settingsIntegrationsPaid": "Zużywa kredyty",
-  "settingsIntegrationsPaidNote": "To może kosztować, dlatego zawsze cię pyta",
+  "settingsIntegrationsPaidNote": "To może kosztować, dlatego twój limit płatnych zadań decyduje, kiedy cię pyta",
   "settingsIntegrationsPauseDetail": "Nikt z niego nie korzysta, dopóki go nie wznowisz",
   "settingsIntegrationsPaused": "pauza",
   "settingsIntegrationsPlace": "Zawsze dozwolone tutaj",

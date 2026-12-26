@@ -361,7 +361,7 @@
   "cardHeadingWhatChanged": "改了什么",
   "cardHeadingWhy": "原因",
   "cardIntegrationAskAccount": "已作为 {account} 登录。",
-  "cardIntegrationAskPaid": "这可能会使用你的 {place} 点数或花费你的钱，因此每次都会询问。",
+  "cardIntegrationAskPaid": "这可能会使用你的 {place} 点数或花费你的钱。",
   "cardKnowledgeConceptRef": "概念 {id}：{title}",
   "cardKnowledgeFindingRef": "发现 {id}：{title}",
   "cardKnowledgeRetired": "已停用",

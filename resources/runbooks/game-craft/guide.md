@@ -17,6 +17,8 @@ Work out where the game is, then name the skill to open in the helper's brief. N
   - Enemies, bosses, unfair hits, long waits: gamedev-craft-encounters.
   - Drops, rewards, rarity: gamedev-craft-loot.
   - Playing together, reconnects: gamedev-craft-coop.
+  - Going online, netcode, who hosts, lag, cheating, testing with many players: game-multiplayer.
+  - Something is too strong or never picked, win rates, fair matches: game-balance.
   - Sound, music, mix, music credits: gamedev-craft-audio.
   - Character art, walking, sliding feet: gamedev-craft-character-animation.
   - Weak hits, screen shake, low health warning: gamedev-craft-feedback.
@@ -36,6 +38,8 @@ These skills say what makes a game good. Open them the same way, still never mor
 - Voices and recording: game-voice.
 - Memory, long pauses, crashes on small computers: game-memory-and-stutter.
 - A build that feels wrong and nobody knows why: read the game-fun guide yourself first.
+
+If players will meet online, settle how with game-multiplayer before anyone builds movement, fighting or saves. Adding it late can mean rebuilding the game. Never call a game tested online when two copies ran on one computer.
 
 Ask once which languages the game should speak, before the look and the engine are settled, unless `answers.gameLanguages` in `game/journey.json` says. "Not sure yet" is a fine answer. Either way, the first helper that puts words on screen opens game-languages and keeps every word in language files, because adding that late is slow.
 

@@ -1,5 +1,6 @@
 import * as m from "./i18n/messages.generated";
 import { type McpServerFacts, wildcardMatches } from "./mcpPolicy";
+import type { PaidJobKind, PaidJobPart } from "./paidJobs";
 
 /**
  * The game tools Settings → Integrations offers beside the MCP picks
@@ -33,10 +34,24 @@ export type GameTool = {
    * the server says of it: ElevenLabs marks its paid tools read-only. A `*`
    * in a name stands for any characters.
    */
-  paid?: { free: readonly string[] };
+  paid?: {
+    free: readonly string[];
+    /**
+     * What a call of a tool buys, where its input alone says so and a
+     * listed price covers it (`PAID_JOB_PRICES`). A tool not here, or an
+     * input that leaves the amount open, has no known price and always asks.
+     */
+    jobs?: Readonly<Record<string, (input: Record<string, unknown>) => PaidJobPart | undefined>>;
+  };
   /** Tools that start switched off when the server is added. */
   startsOff?: readonly string[];
 };
+
+const elevenLabs = (kind: PaidJobKind, amount: number): PaidJobPart => ({
+  service: "elevenlabs",
+  kind,
+  amount,
+});
 
 // i18n-exempt: product names, what they run and their tools' own names
 export const GAME_TOOLS: readonly GameTool[] = [
@@ -113,6 +128,16 @@ export const GAME_TOOLS: readonly GameTool[] = [
         "search_voice_library",
         "search_voices",
       ],
+      jobs: {
+        text_to_speech: ({ text }) =>
+          typeof text === "string" ? elevenLabs("voice", text.length / 1000) : undefined,
+        // It makes 2 seconds when the call names no length.
+        text_to_sound_effects: ({ duration_seconds: seconds = 2 }) =>
+          typeof seconds === "number" ? elevenLabs("sound", seconds / 60) : undefined,
+        // With no length the service picks one, so the price is open.
+        compose_music: ({ music_length_ms: ms, composition_plan: plan }) =>
+          typeof ms === "number" && !plan ? elevenLabs("music", ms / 60_000) : undefined,
+      },
     },
     startsOff: ["make_outbound_call", "voice_clone"],
   },
@@ -144,6 +169,18 @@ export function gameToolOf(server: McpServerFacts | undefined): GameTool | undef
 /** Whether a call of this tool may cost the person money. */
 export function isPaidTool(tool: GameTool | undefined, name: string): boolean {
   return tool?.paid !== undefined && !named(tool.paid.free, name);
+}
+
+/** What a call of a paid tool buys, or undefined when no listed price covers it. */
+export function paidJobOf(
+  tool: GameTool | undefined,
+  name: string,
+  input: unknown,
+): PaidJobPart | undefined {
+  const jobs = tool?.paid?.jobs;
+  if (!jobs || !Object.hasOwn(jobs, name)) return undefined;
+  if (typeof input !== "object" || input === null || Array.isArray(input)) return undefined;
+  return jobs[name]?.(input as Record<string, unknown>);
 }
 
 /** Whether this tool starts switched off when its server is added. */

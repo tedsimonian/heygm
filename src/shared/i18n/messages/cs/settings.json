@@ -1521,7 +1521,7 @@
   "settingsIntegrationsGameTools": "Herní nástroje",
   "settingsIntegrationsGroupAddedLater": "Přidané později: {rule}",
   "settingsIntegrationsGroupAllDestructive": "Každá destruktivní akce má vlastní pravidlo; nastavte ho na jejím řádku",
-  "settingsIntegrationsGroupAllPaid": "Placené akce se vás vždy zeptají",
+  "settingsIntegrationsGroupAllPaid": "O tom, kdy se vás placené akce zeptají, rozhoduje váš limit pro placené úlohy",
   "settingsIntegrationsGroupChanges": "Změny",
   "settingsIntegrationsGroupDestructive": {
     "plural": "count",
@@ -1552,7 +1552,7 @@
   "settingsIntegrationsMcpAdd": "Server MCP",
   "settingsIntegrationsMoveProjects": "Přesunout je na účet {account} a odebrat",
   "settingsIntegrationsPaid": "Stojí kredity",
-  "settingsIntegrationsPaidNote": "Může vás to stát peníze, proto se vás to vždy zeptá",
+  "settingsIntegrationsPaidNote": "Může vás to stát peníze, proto o tom, kdy se vás to zeptá, rozhoduje váš limit pro placené úlohy",
   "settingsIntegrationsPauseDetail": "Nikdo k němu nemá přístup, dokud ho neobnovíte",
   "settingsIntegrationsPaused": "pozastaveno",
   "settingsIntegrationsPlace": "Zde vždy povoleno",

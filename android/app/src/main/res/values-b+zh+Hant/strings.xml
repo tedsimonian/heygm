@@ -1085,7 +1085,7 @@
     <string name="cardHeadingWhatChanged">變更內容</string>
     <string name="cardHeadingWhy">原因</string>
     <string name="cardIntegrationAskAccount">已作為 %1$s 登入。</string>
-    <string name="cardIntegrationAskPaid">這可能會使用你的 %1$s 點數或花費你的錢，因此每次都會詢問。</string>
+    <string name="cardIntegrationAskPaid">這可能會使用你的 %1$s 點數或花費你的錢。</string>
     <string name="cardKnowledgeConceptRef">概念 %1$s：%2$s</string>
     <string name="cardKnowledgeFindingRef">發現 %1$s：%2$s</string>
     <string name="cardKnowledgeRetired">已停用</string>
@@ -7993,7 +7993,7 @@
     <string name="settingsIntegrationsGameTools">遊戲工具</string>
     <string name="settingsIntegrationsGroupAddedLater">之後新增的：%1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">每個破壞性動作保留各自的規則；請在它自己的那一列設定</string>
-    <string name="settingsIntegrationsGroupAllPaid">付費動作一律詢問你</string>
+    <string name="settingsIntegrationsGroupAllPaid">付費動作何時詢問你，由你的付費工作上限決定</string>
     <string name="settingsIntegrationsGroupChanges">變更</string>
     <plurals name="settingsIntegrationsGroupDestructive">
         <item quantity="other">%1$s 個破壞性動作保留各自的規則</item>
@@ -8016,7 +8016,7 @@
     <string name="settingsIntegrationsMcpAdd">MCP 伺服器</string>
     <string name="settingsIntegrationsMoveProjects">移到 %1$s 並移除</string>
     <string name="settingsIntegrationsPaid">消耗點數</string>
-    <string name="settingsIntegrationsPaidNote">這可能會花費你的錢，因此一律詢問你</string>
+    <string name="settingsIntegrationsPaidNote">這可能會花費你的錢，因此由你的付費工作上限決定何時詢問你</string>
     <string name="settingsIntegrationsPauseDetail">在你繼續之前，誰都無法使用它</string>
     <string name="settingsIntegrationsPaused">已暫停</string>
     <string name="settingsIntegrationsPlace">在這裡一律允許</string>

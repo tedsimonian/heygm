@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-control-section",
+      "reason": "Docs website only: a new title and release line for one part of the home page; app behavior is unchanged."
+    }
+  ]
+}

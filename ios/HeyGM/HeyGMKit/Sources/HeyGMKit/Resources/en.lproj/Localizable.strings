@@ -920,7 +920,7 @@
 "cardHeadingWhatChanged" = "What changed";
 "cardHeadingWhy" = "Why";
 "cardIntegrationAskAccount" = "Signed in as %1$@.";
-"cardIntegrationAskPaid" = "This can use your %1$@ credits or cost you money, so it asks each time.";
+"cardIntegrationAskPaid" = "This can use your %1$@ credits or cost you money.";
 "cardKnowledgeConceptRef" = "Concept %1$@: %2$@";
 "cardKnowledgeFindingRef" = "Finding %1$@: %2$@";
 "cardKnowledgeRetired" = "Retired";
@@ -7156,7 +7156,7 @@
 "settingsIntegrationsGameTools" = "Game tools";
 "settingsIntegrationsGroupAddedLater" = "Added later: %1$@";
 "settingsIntegrationsGroupAllDestructive" = "Each destructive action keeps its own rule; set it on its own line";
-"settingsIntegrationsGroupAllPaid" = "Paid actions always ask you";
+"settingsIntegrationsGroupAllPaid" = "Your limit for paid jobs decides when paid actions ask you";
 "settingsIntegrationsGroupChanges" = "Changes";
 "settingsIntegrationsGroupMixed" = "Mixed: %1$@ of %2$@ allowed";
 "settingsIntegrationsGroupNoneOn" = "Turn an action on to change this group's approval";
@@ -7173,7 +7173,7 @@
 "settingsIntegrationsMcpAdd" = "MCP server";
 "settingsIntegrationsMoveProjects" = "Move them to %1$@ and remove";
 "settingsIntegrationsPaid" = "Costs credits";
-"settingsIntegrationsPaidNote" = "This can cost you money, so it always asks you";
+"settingsIntegrationsPaidNote" = "This can cost you money, so your limit for paid jobs decides when it asks you";
 "settingsIntegrationsPauseDetail" = "Nobody reaches it until you resume it";
 "settingsIntegrationsPaused" = "paused";
 "settingsIntegrationsPlace" = "Always allowed here";

@@ -1247,7 +1247,7 @@
     <string name="cardHeadingWhatChanged">Co się zmieniło</string>
     <string name="cardHeadingWhy">Dlaczego</string>
     <string name="cardIntegrationAskAccount">Zalogowano jako %1$s.</string>
-    <string name="cardIntegrationAskPaid">To może zużyć twoje kredyty %1$s albo kosztować, dlatego pyta za każdym razem.</string>
+    <string name="cardIntegrationAskPaid">To może zużyć twoje kredyty %1$s albo kosztować.</string>
     <string name="cardKnowledgeConceptRef">Pojęcie %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">Ustalenie %1$s: %2$s</string>
     <string name="cardKnowledgeRetired">Wycofane</string>
@@ -8827,7 +8827,7 @@
     <string name="settingsIntegrationsGameTools">Narzędzia do gier</string>
     <string name="settingsIntegrationsGroupAddedLater">Dodane później: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">Każde niszczące działanie zachowuje własną regułę; ustaw je w jego własnym wierszu</string>
-    <string name="settingsIntegrationsGroupAllPaid">Płatne działania zawsze cię pytają</string>
+    <string name="settingsIntegrationsGroupAllPaid">Twój limit płatnych zadań decyduje, kiedy płatne działania cię pytają</string>
     <string name="settingsIntegrationsGroupChanges">Zmiany</string>
     <plurals name="settingsIntegrationsGroupDestructive">
         <item quantity="one">%1$s niszczące zachowuje własną regułę</item>
@@ -8856,7 +8856,7 @@
     <string name="settingsIntegrationsMcpAdd">Serwer MCP</string>
     <string name="settingsIntegrationsMoveProjects">Przenieś je na konto %1$s i usuń</string>
     <string name="settingsIntegrationsPaid">Zużywa kredyty</string>
-    <string name="settingsIntegrationsPaidNote">To może kosztować, dlatego zawsze cię pyta</string>
+    <string name="settingsIntegrationsPaidNote">To może kosztować, dlatego twój limit płatnych zadań decyduje, kiedy cię pyta</string>
     <string name="settingsIntegrationsPauseDetail">Nikt z niego nie korzysta, dopóki go nie wznowisz</string>
     <string name="settingsIntegrationsPaused">pauza</string>
     <string name="settingsIntegrationsPlace">Zawsze dozwolone tutaj</string>

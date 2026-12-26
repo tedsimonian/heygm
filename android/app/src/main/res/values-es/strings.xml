@@ -1193,7 +1193,7 @@
     <string name="cardHeadingWhatChanged">Qué cambió</string>
     <string name="cardHeadingWhy">Por qué</string>
     <string name="cardIntegrationAskAccount">Sesión iniciada como %1$s.</string>
-    <string name="cardIntegrationAskPaid">Esto puede gastar tus créditos de %1$s o costarte dinero, así que pregunta cada vez.</string>
+    <string name="cardIntegrationAskPaid">Esto puede gastar tus créditos de %1$s o costarte dinero.</string>
     <string name="cardKnowledgeConceptRef">Concepto %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">Hallazgo %1$s: %2$s</string>
     <string name="cardKnowledgeRetired">Retirado</string>
@@ -8549,7 +8549,7 @@
     <string name="settingsIntegrationsGameTools">Herramientas para juegos</string>
     <string name="settingsIntegrationsGroupAddedLater">Añadidas después: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">Cada acción destructiva mantiene su propia regla; fíjala en su propia línea</string>
-    <string name="settingsIntegrationsGroupAllPaid">Las acciones de pago siempre te preguntan</string>
+    <string name="settingsIntegrationsGroupAllPaid">Tu límite para trabajos de pago decide cuándo te preguntan las acciones de pago</string>
     <string name="settingsIntegrationsGroupChanges">Cambios</string>
     <plurals name="settingsIntegrationsGroupDestructive">
         <item quantity="one">%1$s destructiva mantiene su propia regla</item>
@@ -8576,7 +8576,7 @@
     <string name="settingsIntegrationsMcpAdd">Servidor MCP</string>
     <string name="settingsIntegrationsMoveProjects">Moverlos a %1$s y quitar</string>
     <string name="settingsIntegrationsPaid">Gasta créditos</string>
-    <string name="settingsIntegrationsPaidNote">Esto puede costarte dinero, así que siempre te pregunta</string>
+    <string name="settingsIntegrationsPaidNote">Esto puede costarte dinero, así que tu límite para trabajos de pago decide cuándo te pregunta</string>
     <string name="settingsIntegrationsPauseDetail">Nadie accede hasta que la reanudes</string>
     <string name="settingsIntegrationsPaused">en pausa</string>
     <string name="settingsIntegrationsPlace">Siempre permitida aquí</string>

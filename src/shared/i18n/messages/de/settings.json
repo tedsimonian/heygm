@@ -1451,7 +1451,7 @@
   "settingsIntegrationsGameTools": "Spieletools",
   "settingsIntegrationsGroupAddedLater": "Später hinzugefügte: {rule}",
   "settingsIntegrationsGroupAllDestructive": "Jede zerstörende Aktion behält ihre eigene Regel; setze sie in ihrer eigenen Zeile",
-  "settingsIntegrationsGroupAllPaid": "Kostenpflichtige Aktionen fragen dich immer",
+  "settingsIntegrationsGroupAllPaid": "Dein Limit für bezahlte Aufträge bestimmt, wann kostenpflichtige Aktionen dich fragen",
   "settingsIntegrationsGroupChanges": "Ändern",
   "settingsIntegrationsGroupDestructive": {
     "plural": "count",
@@ -1478,7 +1478,7 @@
   "settingsIntegrationsMcpAdd": "MCP-Server",
   "settingsIntegrationsMoveProjects": "Zu {account} verschieben und entfernen",
   "settingsIntegrationsPaid": "Kostet Guthaben",
-  "settingsIntegrationsPaidNote": "Das kann dich Geld kosten, daher fragt es dich immer",
+  "settingsIntegrationsPaidNote": "Das kann dich Geld kosten. Dein Limit für bezahlte Aufträge bestimmt, wann es dich fragt",
   "settingsIntegrationsPauseDetail": "Niemand erreicht es, bis du es fortsetzt",
   "settingsIntegrationsPaused": "pausiert",
   "settingsIntegrationsPlace": "Hier immer erlaubt",
