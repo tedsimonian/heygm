@@ -62,5 +62,5 @@ The user's own words pass it, as they pass the other soft holds.
 ## Not covered
 
 - A task on another computer reads as not tested.
-- The map can change in the same version it checks; the review section of Game craft tells a reviewer to read that change first.
+- The map can change in the same version it checks, so read that change first when you review one.
 - Fun, taste and comfort are the person's to judge, never a check's.

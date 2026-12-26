@@ -40,6 +40,12 @@ const WORK_REQUEST: ActionException = [
 // i18n-exempt: an inventory reason the channel parity test reads, never shown
 const CARD_CLICKS: ActionException = ["consent", "Captain card clicks"];
 
+// i18n-exempt: an inventory reason the channel parity test reads, never shown
+const PLAYTEST_CONSENT: ActionException = [
+  "consent",
+  "The person's own yes to looking for engines and running games on their computer (docs/playtest.md)",
+];
+
 /** Operations which are not app settings, with the reason they stay outside the table. */
 // i18n-exempt: coverage reasons, read by the coverage check and its tests, never shown
 export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionException>> = {
@@ -130,6 +136,18 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "Conversation: the captain's Suggest tags press asks the first mate for tags, not an app setting",
   ],
+  "inf:game:start": [
+    "not-a-setting",
+    "The person starts their game's own plan, a file in that project (docs/game-path.md), not an app setting",
+  ],
+  "inf:game:change": [
+    "not-a-setting",
+    "The person's own answers about their game, a file in that project (docs/game-path.md), not an app setting",
+  ],
+  "inf:game:add-picture": [
+    "not-a-setting",
+    "A picture the person picks for their game, a file in that project (docs/game-path.md), not an app setting",
+  ],
   "inf:repos:offer-folder": [
     "consent",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
@@ -149,6 +167,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:cards:reply": ["not-a-setting", "Conversation, not an app setting"],
   // The captain's unsent picks, words and notes on a card, kept for every window until a press or reply sends them.
   "inf:cards:draft": CARD_CLICKS,
+  "inf:playtest:look": PLAYTEST_CONSENT,
+  "inf:playtest:place": PLAYTEST_CONSENT,
+  "inf:playtest:answer": PLAYTEST_CONSENT,
+  "inf:playtest:forget": PLAYTEST_CONSENT,
   // docs/card-links.md: only the person's own Create link or Update link sends any part of a card.
   "inf:card-links:create": [
     "consent",

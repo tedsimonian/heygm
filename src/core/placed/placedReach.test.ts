@@ -326,7 +326,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(lines).toEqual([
       "Mac mini runs work for another GM now. Its work on website stops when you remove it here.",
     ]);
-    expect(feedNamedThere(home, "another first mate", "MacBook Pro")).toBe(
+    expect(feedNamedThere(home, "another GM", "MacBook Pro")).toBe(
       "Mac mini runs work for another GM now. Its work on website stops when you remove it on MacBook Pro.",
     );
   });

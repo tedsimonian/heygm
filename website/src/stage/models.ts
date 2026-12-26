@@ -74,6 +74,20 @@ export function cartridge(label: number, place: number) {
 	return g;
 }
 
+const port = {
+	body: many([block(1.5, 0.16, 0.12, 0.04, [0, 0, 0.2]), block(1.5, 0.16, 0.12, 0.04, [0, 0, -0.2]), ...[-0.7, 0.7].map((x) => block(0.14, 0.24, 0.5, 0.04, [x, 0, 0])), block(1.4, 0.06, 0.4, 0.02, [0, -0.08, 0], 1)]),
+	legs: many([-3, -2, -1, 0, 1, 2, 3].map((i) => block(0.07, 0.1, 0.1, 0.01, [i * 0.18, -0.14, 0.1], 1))),
+	lamps: many([-0.7, 0.7].map((x) => block(0.07, 0.07, 0.04, 0.01, [x, 0, 0.26], 1))),
+};
+
+/** The connector on the board that a cartridge plugs into. Its lamps turn green when it holds one. */
+export function makeConnector() {
+	const group = new THREE.Group();
+	const lamp = new THREE.MeshBasicMaterial({ toneMapped: false });
+	group.add(mesh(port.body, paint.ink), mesh(port.legs, paint.gold), new THREE.Mesh(port.lamps, lamp));
+	return { group, light: (on: boolean) => lamp.color.set(on ? '#5ff0b4' : '#ffbe2e') };
+}
+
 /** The console, 6.4 wide and 3.5 high, facing you. Its cartridge slot is at the top. */
 export function makeConsole() {
 	const group = new THREE.Group();

@@ -102,10 +102,10 @@ describe("keychain naming", () => {
 
   it("reads each account's own folder by the client's suffixed name, one item per folder", () => {
     expect(keychainServiceFor("/tmp/throwaway-home/.claude-heygm-one", env)).toBe(
-      "Claude Code-credentials-afbda96f",
+      "Claude Code-credentials-4096f402",
     );
     expect(keychainServiceFor("/tmp/throwaway-home/.claude-heygm-two", env)).toBe(
-      "Claude Code-credentials-a034874e",
+      "Claude Code-credentials-206e6a0c",
     );
   });
 
@@ -243,10 +243,10 @@ describe("readClaudeStore", () => {
       await readClaudeStore("/tmp/throwaway-home/.claude-heygm-one", { keychain, env }),
     ).toMatchObject({ state: "present", auth: { accessToken: "own-token" } });
     expect(keychain.finds).toEqual([
-      { service: "Claude Code-credentials-afbda96f", account: "kun" },
+      { service: "Claude Code-credentials-4096f402", account: "kun" },
     ]);
     expect(keychain.reads).toEqual([
-      { service: "Claude Code-credentials-afbda96f", account: "kun" },
+      { service: "Claude Code-credentials-4096f402", account: "kun" },
     ]);
   });
 

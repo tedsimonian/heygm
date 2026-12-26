@@ -17330,76 +17330,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Game craft`;
   }
-  function settingsRunbookGameFunDescription() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `يكتشف لماذا لا تكون اللعبة ممتعة أو تبدو غريبة، ويعرض إصلاحات للاختيار.`;
-      case "cs":
-        return `Zjistí, proč hra nebaví nebo působí divně, a ukáže opravy na výběr.`;
-      case "de":
-        return `Findet heraus, warum ein Spiel keinen Spaß macht oder sich falsch anfühlt, und zeigt Lösungen zur Auswahl.`;
-      case "es":
-        return `Averigua por qué un juego no divierte o se siente raro, y muestra arreglos para elegir.`;
-      case "fr":
-        return `Cherche pourquoi un jeu n’est pas amusant ou semble bizarre, et montre des solutions au choix.`;
-      case "ja":
-        return `ゲームが楽しくない、しっくりこない理由を探し、選べる改善案を見せます。`;
-      case "ko":
-        return `게임이 재미없거나 어색한 이유를 찾고, 고를 수 있는 해결책을 보여 줍니다.`;
-      case "pl":
-        return `Sprawdza, dlaczego gra nie bawi albo sprawia złe wrażenie, i pokazuje poprawki do wyboru.`;
-      case "pt-BR":
-        return `Descobre por que um jogo não diverte ou parece estranho, e mostra correções para escolher.`;
-      case "ru":
-        return `Выясняет, почему игра не увлекает или кажется странной, и показывает исправления на выбор.`;
-      case "vi":
-        return `Tìm hiểu vì sao trò chơi không vui hoặc có gì đó không ổn, rồi đưa ra các cách sửa để chọn.`;
-      case "zh-Hans":
-        return `找出游戏不好玩或感觉不对的原因，并展示可供选择的改法。`;
-      case "zh-Hant":
-        return `找出遊戲不好玩或感覺不對的原因，並展示可供選擇的改法。`;
-      case "en-XA":
-        return `[Ƒîñðš öûţ ŵĥý á ĝáɱé îš ñöţ ƒûñ öŕ ƒééļš ŵŕöñĝ, áñð šĥöŵš ƒîẋéš ţö çĥööšé ƒŕöɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Finds out why a game is not fun or feels wrong, and shows fixes to choose from.‬`;
-    }
-    return `Finds out why a game is not fun or feels wrong, and shows fixes to choose from.`;
-  }
-  function settingsRunbookGameFunName() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `عندما لا تبدو اللعبة ممتعة`;
-      case "cs":
-        return `Když hra nesedí`;
-      case "de":
-        return `Wenn sich das Spiel nicht gut anfühlt`;
-      case "es":
-        return `Cuando el juego no convence`;
-      case "fr":
-        return `Quand le jeu sonne faux`;
-      case "ja":
-        return `ゲームに違和感があるとき`;
-      case "ko":
-        return `게임이 어색하게 느껴질 때`;
-      case "pl":
-        return `Gdy z grą jest coś nie tak`;
-      case "pt-BR":
-        return `Quando o jogo não agrada`;
-      case "ru":
-        return `Когда с игрой что-то не так`;
-      case "vi":
-        return `Khi trò chơi thấy chưa ổn`;
-      case "zh-Hans":
-        return `游戏感觉不对时`;
-      case "zh-Hant":
-        return `遊戲感覺不對時`;
-      case "en-XA":
-        return `[Ŵĥéñ ţĥé ĝáɱé ƒééļš öƒƒ ~~~~~~~~]`;
-      case "ar-XB":
-        return `‮When the game feels off‬`;
-    }
-    return `When the game feels off`;
-  }
   function settingsRunbookHeartbeatDescription() {
     switch (currentLanguage()) {
       case "ar":
@@ -30833,10 +30763,6 @@ ${events}` : prompt;
     "game-craft": {
       name: settingsRunbookGameCraftName,
       description: settingsRunbookGameCraftDescription
-    },
-    "game-fun": {
-      name: settingsRunbookGameFunName,
-      description: settingsRunbookGameFunDescription
     },
     "game-assets": {
       name: settingsRunbookGameAssetsName,

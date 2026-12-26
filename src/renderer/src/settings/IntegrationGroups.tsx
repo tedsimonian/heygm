@@ -39,7 +39,7 @@ export type GroupState = {
 /**
  * A group's rule over the actions its press sets that are on: an action
  * turned Off keeps its rule but shows Off, one marked destructive keeps its
- * own rule and a paid one always asks, so none makes the line read Mixed.
+ * own rule and a paid one follows the limit for paid jobs, so none makes the line read Mixed.
  */
 export function groupState(actions: readonly IntegrationActionView[]): GroupState {
   const set = actions.filter((action) => !action.destructive && !action.paid && action.enabled);

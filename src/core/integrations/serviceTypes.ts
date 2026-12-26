@@ -4,6 +4,7 @@ import type { AuditBody } from "@shared/auditEvents";
 import type { Said } from "@shared/i18n/said";
 import type { IntegrationPlacesView, IntegrationsView } from "@shared/integrations";
 import type { McpPolicy } from "@shared/mcpPolicy";
+import type { PaidJobLimit } from "@shared/paidJobs";
 import type { OpenTaskAllowances } from "../yeses/integrationYeses";
 import type { WatchConsent } from "./answerWatch";
 import type { AheadAnswer } from "./askAhead";
@@ -117,6 +118,8 @@ export type IntegrationsServiceOptions = {
    * crewmate's call is checked as under Full access.
    */
   crew?: CrewModeReach;
+  /** The person's limit for paid jobs (`SettingsStore.getPaidJobLimit`); absent, every paid action asks. */
+  paidJobLimit?: () => PaidJobLimit;
   /** Each open task's Allow for this task, for Settings' list (INF-7339 piece 2). */
   openAllowances?: () => readonly OpenTaskAllowances[];
   /** Where heard directions can let a write go, for Settings' list (`IntegrationPlacesView.directions`). */

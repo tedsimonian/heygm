@@ -1,7 +1,0 @@
-{
-  "id": "game-fun",
-  "name": "When the game feels off",
-  "description": "Finds out why a game is not fun or feels wrong, and shows fixes to choose from.",
-  "firstmate": "guide.md",
-  "firstmateWhen": "the person or a tester says a game or a part of it is not fun, odd, boring, too hard, too easy, confusing or does not feel right, before you start any work on it."
-}

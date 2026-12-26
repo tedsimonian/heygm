@@ -160,6 +160,7 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `models.check`, Check for new models | window, run by the shell page | none: chosen by name (models, refresh, new, list, subscription and account find it too) |
 | `devices.try-again`, Try again to reach your computers | window, run by the shell page | none: chosen by name (devices, ssh, reconnect and connect find it too), only where Devices shows |
 | `project-focus.open`, Focus on a project | window, run by the shell page | ⇧⌘P (filter, project and pill find it too) |
+| `game.open`, Make a game | window, run by the shell page | none: chosen by name (game, idea, engine and wizard find it too) |
 | `project-focus.clear`, Show all projects | window, run by the shell page | none: chosen by name (filter, focus, project and clear find it too) |
 | `first-mates.open`, Switch first mate | window, run by the shell page | ⌘I (first mate, computer, switch and other find it too) |
 | `size.larger` | window | ⌘+ and ⌘= (and ⌃+, ⌃=) |

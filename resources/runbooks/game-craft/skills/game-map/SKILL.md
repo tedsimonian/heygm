@@ -1,6 +1,6 @@
 ---
 name: game-map
-description: "Write or change a game's map, .heygm/game-map.json: the commands HeyGM runs to build, test and play the game before a version is offered. Use when a game has no map, when a player can do something new, or when a check fails, is slow or proves nothing."
+description: "Write or change .heygm/game-map.json, the commands HeyGM runs to build, test and play a game before a version is offered. Use to make a map, add a check, or repair one that is slow or proves nothing."
 ---
 
 # Teach HeyGM how to check this game

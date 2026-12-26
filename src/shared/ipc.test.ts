@@ -720,6 +720,11 @@ describe("ipc contract", () => {
       "inf:forges:sign-in-cli",
       "inf:forges:sign-in-key",
       "inf:forges:sign-out",
+      "inf:game:change",
+      "inf:game:engine-here",
+      "inf:game:list",
+      "inf:game:open",
+      "inf:game:start",
       // docs/view.md, Settings on a view: the command owns startup, but Dock stays local.
       "inf:home-login:get",
       "inf:home-login:set",
@@ -778,6 +783,12 @@ describe("ipc contract", () => {
       "inf:models:speed:set",
       // INF-7521's approved plan: a paired window reads back a picture the captain sent.
       "inf:pictures:sent",
+      // Game tests are asked about and set up from any window the person controls (docs/playtest.md).
+      "inf:playtest:answer",
+      "inf:playtest:forget",
+      "inf:playtest:get",
+      "inf:playtest:look",
+      "inf:playtest:place",
       // INF-6295: a phone draws the app's own panels the computer shows.
       "inf:plugins:allow",
       "inf:plugins:app-panel-files",

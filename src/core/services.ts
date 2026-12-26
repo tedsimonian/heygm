@@ -39,6 +39,7 @@ import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
+import { GamePaths } from "./game/gamePaths";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { startHomeNotifier } from "./homeNotifier";
 import { attachHomeProjectGit, homeProjectWorkspace, openHomeProjectGit } from "./homeProjectGit";
@@ -85,6 +86,7 @@ import { startHomeFseventsd } from "./placed/homeFseventsd";
 import { servePlacedToCrew } from "./placed/homePlacedCrew";
 import { startHomePlacedSessions } from "./placed/homePlacedSessions";
 import type { PlacedBrowsers } from "./placed/placedBrowsers";
+import { Playtests } from "./playtest/playtests";
 import { startHomePlugins } from "./plugins/homePlugins";
 import { createMediatedFetch } from "./plugins/mediatedFetch";
 import { actionGateAtHome } from "./policy/actionGateAtHome";
@@ -691,6 +693,7 @@ async function buildServices(
     keysReady,
     gateway: githubGateway,
     tasks,
+    paidJobLimit: () => settings.getPaidJobLimit(),
     panelOutside,
     crew: () => supervisor,
     decisions: () => decisions,
@@ -883,6 +886,11 @@ async function buildServices(
     availableModels: () => routableModels(),
     catalog: () => quota.latestModels()?.models ?? [],
     recordUsage,
+  });
+  const playtests = new Playtests({
+    file: paths.playtestFile,
+    pages: host.playtestPages,
+    changed: (view) => emit("inf:playtest:changed", view),
   });
   // The crew's restore draws each open merge card's project-files line, which
   // names rules the scheduler keeps, but startHomeAutomation makes the
@@ -1629,6 +1637,7 @@ async function buildServices(
     launchWatch,
     runNote,
     repos,
+    gamePaths: new GamePaths({ repos }),
     projectSetups,
     projectContributions,
     projectChanges,
@@ -1662,6 +1671,7 @@ async function buildServices(
     liveVoice,
     calls,
     images,
+    playtests,
     forgeChanges: forges.changes,
     homeForges: forges,
     forgeAccountToAdd: forges.accountToAdd,

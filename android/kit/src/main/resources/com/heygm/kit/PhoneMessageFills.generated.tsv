@@ -2633,6 +2633,268 @@ fseventsdTurnedOff	computer
 fseventsdTurnedOffTitle	computer	
 fseventsdTurningOff		
 fseventsdUnconfirmed		
+gameAndroidNote		
+gameArtistFree		
+gameArtistHelpers		
+gameArtistMe		
+gameArtistTitle		
+gameArtistWhy		
+gameAskHelp		
+gameBack		
+gameChangeAnswers		
+gameCheckDemo		
+gameCheckEngineChosen		
+gameCheckEngineReady		
+gameCheckEngineRuns		
+gameCheckExplained		
+gameCheckHelpLevel		
+gameCheckKind		
+gameCheckPictureOwners		
+gameCheckPitch		
+gameCheckPlatforms		
+gameCheckRough		
+gameCheckStyle		
+gameConsoleNote		
+gameContinue		
+gameCreate		
+gameDemoTitle		
+gameDemoWhy		
+gameDoneMissing		
+gameDoneOk		
+gameDoneTitle		
+gameDoneUntested		
+gameDraftDemo	folder,name	
+gameDraftHelp	folder,name,question	
+gameDraftInstall	engine,name	
+gameDraftPlan	folder,name	
+gameDraftRough	folder,name	
+gameEngineAlso		
+gameEngineChosen		
+gameEngineClose		
+gameEngineNoFit		
+gameEngineNone		
+gameEngineNoneFits		
+gameEngineNoneSub		
+gameEngineOther		
+gameEngineOtherLabel		
+gameEngineOtherSub		
+gameEngineOwnWay		
+gameEnginePick		
+gameEnginePickSub	count	
+gameEngineTitle		
+gameEngineUse	engine	
+gameEngineWhy		
+gameFeatureBigWorld		
+gameFeatureManyUnits		
+gameFeatureMultiplayer		
+gameFeaturePhysics		
+gameFeatureStoryChoices		
+gameFeatureTopGraphics		
+gameFeaturesNone		
+gameFeaturesTitle		
+gameFeaturesWhy		
+gameFeelingCalm		
+gameFeelingCurious		
+gameFeelingMoved		
+gameFeelingPowerful		
+gameFeelingSilly		
+gameFeelingTense		
+gameFeelingsTitle		
+gameFeelingsWhy		
+gameFilesAt	folder	
+gameFolderRefused	path	
+gameGenreAction2d		
+gameGenreAction3d		
+gameGenrePuzzle2d		
+gameGenreRoguelike2d		
+gameGenreRpg2d		
+gameGenreSmall3d		
+gameGenreStory		
+gameGenreStrategy3d		
+gameGenreTitle		
+gameGenreWhy		
+gameGoOn	step	
+gameGoOnAnyway	step	
+gameHoursFew		
+gameHoursMany		
+gameHoursSome		
+gameHoursTitle		
+gameHoursWhy		
+gameIdea1		
+gameIdea2		
+gameIdea3		
+gameIdea4		
+gameIdea5		
+gameIdea6		
+gameIdea7		
+gameIdea8		
+gameIdea9		
+gameIdeasMore		
+gameIdeasShow		
+gameKeepGoing		
+gameLanguageNone		
+gameLanguageTitle		
+gameLanguageWhy		
+gameLevelComfortable		
+gameLevelLittle		
+gameLevelNever		
+gameLevelProfessional		
+gameLevelsAllNew		
+gameLevelsTitle		
+gameLevelsWhy		
+gameLoadFailed		
+gameLook2d		
+gameLook3d		
+gameLookRealistic		
+gameLookTitle		
+gameLookWhy		
+gameMissingNote		
+gameMultiplayerNote		
+gameMyPick		
+gameNameDefault		
+gameNameHint		
+gameNameLabel		
+gameNewTitle		
+gameNewWhy		
+gameNotKept		
+gameNotSure		
+gameNoteConsole		
+gameNoteExperimental	place	
+gameNoteGenre		
+gameNoteGodotWeb		
+gameNoteHeavy		
+gameNoteLook		
+gameNoteNoTarget	place	
+gameNoteUsed		
+gameNoteWrapper	place	
+gameOpenPath		
+gameOpenPathWords		
+gameOwnPages	pages	
+gamePaletteCandy		
+gamePaletteDusk		
+gamePaletteForest		
+gamePaletteInk		
+gamePaletteTitle		
+gamePaletteWhy		
+gamePartEngine		
+gamePartLook		
+gamePartMood		
+gamePartRough		
+gamePartSize		
+gamePartYou		
+gamePathMissing		
+gamePathNewer		
+gamePathUnreadable		
+gamePickMany		
+gamePictureFailed		
+gamePictureGone		
+gamePictureKindRefused		
+gamePictureMine		
+gamePictureOther		
+gamePictureTooLarge		
+gamePicturesAddMine		
+gamePicturesAddOther		
+gamePicturesElsewhere		
+gamePicturesFull		
+gamePicturesTitle		
+gamePicturesWhy		
+gamePitchHint		
+gamePitchTitle		
+gamePitchWhy		
+gamePlanDemo		
+gamePlanTitle		
+gamePlanWhole		
+gamePlanWhy		
+gamePlatformAndroid		
+gamePlatformConsole		
+gamePlatformWeb		
+gamePlatformsTitle		
+gamePlatformsWhy		
+gamePlayedChange		
+gamePlayedNot		
+gamePlayedYes		
+gameProblemNewer		
+gameProblemUnreadable		
+gameProjectGone		
+gamePurposeFun		
+gamePurposeLearn		
+gamePurposeSell		
+gamePurposeShow		
+gamePurposeTitle		
+gamePurposeWhy		
+gameQuestionOf	number,total	
+gameReadyAgain		
+gameReadyBrowser		
+gameReadyFound		
+gameReadyGet		
+gameReadyHave		
+gameReadyLooking		
+gameReadyMissing		
+gameReadyOther		
+gameReadyTeach		
+gameReadyTitle	engine	
+gameReadyUnknown		
+gameReasonEasy		
+gameReasonGenre	thing	
+gameReasonLevels		
+gameReasonSlow		
+gameReasonTargets	places	
+gameRetryHint		
+gameRetryTitle		
+gameRetryWhy		
+gameRoughBuild		
+gameRoughTitle		
+gameRoughWhy		
+gameSaveFailed		
+gameSizeLarge		
+gameSizeMedium		
+gameSizeSmall		
+gameSizeTiny		
+gameSizeTitle		
+gameSizeWhy		
+gameSkillArt		
+gameSkillCode		
+gameSkillDesign		
+gameSkillRelease		
+gameSkip		
+gameSpeaksFirst	language	
+gameSpeaksMore		
+gameSpeaksPick		
+gameSpeaksTitle		
+gameSpeaksWhy		
+gameStartFailed		
+gameStateDone		
+gameStateLook		
+gameStateSkipped		
+gameStepBuild		
+gameStepDemo		
+gameStepIdea		
+gameStepLive		
+gameStepOf	step,total	
+gameStepPlan		
+gameStepPolish		
+gameStepPrototype		
+gameStepRelease		
+gameStyleClay		
+gameStyleDrawn		
+gameStyleLowpoly		
+gameStylePaper		
+gameStylePixel		
+gameStyleRealistic		
+gameStyleShapes		
+gameStyleTitle		
+gameStyleToon		
+gameStyleWhy		
+gameTitle		
+gameWayExisting		
+gameWayHelp		
+gameWayIdea		
+gameWayPicture		
+gameWorkAgent		
+gameWorkCode		
+gameWorkTitle		
+gameWorkVisual		
+gameWorkWhy		
 handoverQuit		
 handoverRunBothFolders	from,to	
 handoverRunBusy	to	
@@ -4736,6 +4998,36 @@ planStepCardUpNow
 planStepClosed		
 planStepCommand		
 planStepYou		
+playtestAllowed		
+playtestAskAct		
+playtestAskAgain		
+playtestAskAgainLabel	game	
+playtestAskAlways		
+playtestAskTitle	game	
+playtestAskWhat		
+playtestAskWhatText		
+playtestAskWork		
+playtestAskWorkText		
+playtestChooseFolder		
+playtestChooseLabel	engine	
+playtestCouldNotTell		
+playtestError		
+playtestFailed		
+playtestGet		
+playtestGetLabel	engine	
+playtestInstalled		
+playtestLatest		
+playtestLook		
+playtestLookAgain		
+playtestLookNote		
+playtestLooking		
+playtestMissing		
+playtestMissingCount	count	
+playtestNotTested		
+playtestPassed		
+playtestScreen		
+playtestScreenNote		
+playtestSection		
 policyAsksFirst		
 policyCareBound		
 policyHelper		
@@ -8338,8 +8630,6 @@ settingsRunbookGameAssetsDescription
 settingsRunbookGameAssetsName		
 settingsRunbookGameCraftDescription		
 settingsRunbookGameCraftName		
-settingsRunbookGameFunDescription		
-settingsRunbookGameFunName		
 settingsRunbookHeartbeatDescription		
 settingsRunbookHeartbeatName		
 settingsRunbookLessonsDescription		

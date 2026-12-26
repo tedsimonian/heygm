@@ -56,7 +56,7 @@ function workComputer(current: unknown, deviceId: unknown): { device: DeviceView
     throw new Error(`${label} controls the first mate and runs no work, so this does not apply.`);
   if (device.removal) throw new Error(`${label} is being removed.`);
   if (runsForAnotherFirstmate(device.ssh))
-    throw new Error(`${label} runs work for another first mate now, so only Remove applies.`);
+    throw new Error(`${label} runs work for another GM now, so only Remove applies.`);
   return { device, label };
 }
 
@@ -257,7 +257,7 @@ export const handoverLines = {
         cardId: "app-keep-home",
         title: "Keep one of your two first mates",
         paragraphs: [
-          `The first mate on ${other.name} answers with this first mate's number too, so acts that cannot be undone wait until you keep one.`,
+          `The GM on ${other.name} answers with this GM's number too, so acts that cannot be undone wait until you keep one.`,
           "Settings → Devices asks which one to keep. The other stops running your GM and keeps a copy.",
         ],
         label: "Open Devices",

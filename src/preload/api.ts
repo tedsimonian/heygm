@@ -252,6 +252,19 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       removeKept: (id) => invoke("inf:automation:kept-remove", id),
       forgetKept: (id) => invoke("inf:automation:kept-forget", id),
     },
+    game: {
+      list: () => invoke("inf:game:list"),
+      open: (repoId) => readableRequest("inf:game:open", () => invoke("inf:game:open", repoId)),
+      start: (repoId, spec) =>
+        readableRequest("inf:game:start", () => invoke("inf:game:start", repoId, spec)),
+      change: (repoId, change) =>
+        readableRequest("inf:game:change", () => invoke("inf:game:change", repoId, change)),
+      addPicture: (repoId, path, mine) =>
+        readableRequest("inf:game:add-picture", () =>
+          invoke("inf:game:add-picture", repoId, path, mine),
+        ),
+      engineHere: (choice) => invoke("inf:game:engine-here", choice),
+    },
     repos: {
       setup: (spec, accounts) =>
         readableRequest("inf:repos:setup", () =>
@@ -828,6 +841,14 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
     },
     listings: {
       get: (fresh = false) => invoke("inf:settings:listings:get", fresh),
+    },
+    playtest: {
+      get: () => invoke("inf:playtest:get"),
+      look: (may) => invoke("inf:playtest:look", may),
+      place: (engine, folder) => invoke("inf:playtest:place", engine, folder),
+      answer: (ask, answer) => invoke("inf:playtest:answer", ask, answer),
+      forget: (game) => invoke("inf:playtest:forget", game),
+      onChanged: (listener) => subscribe("inf:playtest:changed", listener),
     },
     star: {
       get: () => invoke("inf:star:get"),
