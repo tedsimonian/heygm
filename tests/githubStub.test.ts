@@ -659,7 +659,7 @@ describe("a saved story's title through the real GitHub forge and the stand-in",
       if (named)
         at.github.setCheckFiles({
           ".github/workflows/careful-review-check.yml": readFileSync(
-            new URL("../.github/workflows/careful-review-check.yml", import.meta.url),
+            new URL("../.github/upstream-workflows/careful-review-check.yml", import.meta.url),
             "utf8",
           ),
         });
@@ -803,7 +803,7 @@ describe("whether a project's checks read the review record, through the real Gi
     const { github, forge } = await forgeOver({});
     github.setCheckFiles({
       ".github/workflows/careful-review-check.yml": readFileSync(
-        new URL("../.github/workflows/careful-review-check.yml", import.meta.url),
+        new URL("../.github/upstream-workflows/careful-review-check.yml", import.meta.url),
         "utf8",
       ),
     });
