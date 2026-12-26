@@ -101,7 +101,7 @@ Ideas and bug reports are welcome. Anyone can suggest a change, but **nothing me
 1. **Open an issue first.** Tell me what is wrong or what you want to add.
 2. **Wait for a yes.** Send a pull request only after I've marked the issue as accepted.
 3. **Prove it.** A fix needs a test that fails before the change and passes after it. A change to a skill or guide must give better results than before, at a fair token cost.
-4. **AI help is fine.** You just need to understand every line you send. Telling me which AI you used is optional.
+4. **AI help is fine.** You just need to understand and test every line you send. Telling me which AI you used is optional.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) has the full rules.
 
