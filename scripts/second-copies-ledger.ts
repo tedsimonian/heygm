@@ -85,6 +85,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/crewSession.ts": [
       stands("owns", TOOLS_THERE, 10),
       stands("owns", "a conversation's stamp names the build of the computer that serves its tools: this one only for a task that runs here, since a computer that runs work stamps its own", 1),
+      stands("owns", "a small job's whole instructions are a file on the computer that runs the task, and the home writes only its own, so work placed elsewhere is served them whole", 1),
     ],
     "src/core/orchestrator/crewHandover.ts": [
       stands("owns", "a crewmate's session, its folders, files and tools are made on the computer that runs the task, so the home takes the placed way for another computer", 2),

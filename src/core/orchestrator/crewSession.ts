@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import type { ApprovalMode } from "@shared/approvalMode";
 import { HERE } from "@shared/deviceNames";
@@ -563,6 +563,7 @@ function smallJobInstructions(
   if (
     !spec.smallJob ||
     !commands ||
+    spec.machineId !== LOCAL_MACHINE_ID ||
     spec.fenced ||
     spec.appCommandTool ||
     !evidenceDir ||
@@ -570,11 +571,12 @@ function smallJobInstructions(
     !cardBodiesDir
   )
     return undefined;
-  if (spec.machineId !== LOCAL_MACHINE_ID || (spec.approvalMode ?? "full") !== "full")
-    return undefined;
+  if ((spec.approvalMode ?? "full") !== "full") return undefined;
   const rulesFile = join(dirname(evidenceDir), "whole-instructions.md");
-  mkdirSync(dirname(rulesFile), { recursive: true });
-  writeFileSync(rulesFile, whole);
+  // Written long before the first answer could send the crewmate there.
+  void mkdir(dirname(rulesFile), { recursive: true })
+    .then(() => writeFile(rulesFile, whole))
+    .catch((caught) => console.warn("[crew] could not write the whole instructions:", caught));
   return smallJobPrompt({
     opening: crewmateOpening(binding.backend),
     rulesFile,

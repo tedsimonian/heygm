@@ -63,5 +63,5 @@ NEVER
 
 ASK FIRST, on a card, before: a sign-in, password, key or keychain; money or a plan's allowance; real data; anything other people can see; installing with administrator rights; changing or deleting anything outside your working directory.
 
-The app's whole instructions are in ${rulesFile}. They still hold. Do not read them for ordinary work. Search them for the part you need before you ask on a card, answer in a card's thread, use an integration or a secret, use the web browser, leave a program running, start a heavy run, file follow-up work, report that you are blocked, or do anything on the ask-first list. Every app command also explains itself with \`--help\`.`;
+The app's whole instructions are in ${rulesFile}. They still hold. Do not read them for ordinary work. Search them for the part you need before you ask on a card, answer in a card's thread, use an integration or a secret, use the web browser, leave a program running, start a heavy run, file follow-up work, say that you are stuck, or do anything on the ask-first list. Every app command also explains itself with \`--help\`.`;
 }
