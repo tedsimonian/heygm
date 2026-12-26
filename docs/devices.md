@@ -1566,6 +1566,7 @@ A watch thread that fails or ends is opened again at the next look, which finds 
 A full copy's list of files walks the record in turns on the main thread, giving the rest of the home its turn after every 8 ms of work (`WALK_SLICE_MS`), so a computer that runs work never misses the home's answer to its ping while a large record is listed.
 A full copy and every look wait until that first list is whole: it then reads each file before a full copy does, so a change the watch missed after the full copy read a file still differs from the list at the next look.
 The home keeps the changes on its own disk, in `standby-stream/` beside the record and never part of it, until every copy has them, but never more than a full copy's size.
+Each start works in a new folder there and clears what earlier runs left with asynchronous file calls (`clearLeftStaging`), so clearing never holds up the app or takes a new copy.
 What it copies there it marks writable, since Electron on Windows refuses to remove a read-only file, and a folder that will not clear is only logged (`clearStaging`), never a reason not to start.
 
 ### A full copy

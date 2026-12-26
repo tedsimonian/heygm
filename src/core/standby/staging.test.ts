@@ -11,10 +11,10 @@ import {
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { clearStaging, isUnread, stagedCopy } from "./staging";
+import { clearLeftStaging, clearStaging, isUnread, stagedCopy } from "./staging";
 
 /** Electron on Windows refuses to remove a read-only file, which no other system does. */
-function removeAsWindows(dir: string): void {
+async function removeAsWindows(dir: string): Promise<void> {
   for (const name of readdirSync(dir, { recursive: true, encoding: "utf8" })) {
     const facts = statSync(join(dir, name));
     if (facts.isFile() && (facts.mode & 0o200) === 0)
@@ -33,28 +33,45 @@ describe("the stream's folder of temporary copies", () => {
     expect(statSync(join(dir, "copy")).mode & 0o200).toBe(0o200);
   });
 
-  it("clears read-only copies an earlier version left, which kept the app from starting", () => {
+  it("clears read-only copies an earlier version left, which kept the app from starting", async () => {
     const dir = join(scratchDir("heygm-staging-left-"), "standby-stream");
     mkdirSync(join(dir, "now"), { recursive: true });
     writeFileSync(join(dir, "now", "left"), "packed");
     chmodSync(join(dir, "now", "left"), 0o444);
     const lines: string[] = [];
-    clearStaging(dir, (line) => lines.push(line), removeAsWindows);
+    await clearStaging(dir, (line) => lines.push(line), removeAsWindows);
     expect(existsSync(dir)).toBe(false);
     expect(lines).toEqual([]);
   });
 
-  it("logs a folder that stays, and never throws", () => {
+  it("logs a folder that stays, and never throws", async () => {
     const dir = scratchDir("heygm-staging-stays-");
     const lines: string[] = [];
-    clearStaging(
+    await clearStaging(
       dir,
       (line) => lines.push(line),
-      () => {
-        throw new Error("held open");
-      },
+      () => Promise.reject(new Error("held open")),
     );
     expect(lines).toEqual([`could not clear ${dir}: Error: held open`]);
+  });
+
+  it("clears what earlier runs left and never the folder in use, one started meanwhile included", async () => {
+    const parent = scratchDir("heygm-staging-runs-");
+    const lines: string[] = [];
+    const log = (line: string) => lines.push(line);
+    for (const name of ["log", "earlier", "running", "started"])
+      mkdirSync(join(parent, name, "log"), { recursive: true });
+    let current = join(parent, "running");
+    await clearLeftStaging(parent, () => current, log);
+    expect(readdirSync(parent)).toEqual(["running"]);
+    mkdirSync(join(parent, "started", "log"), { recursive: true });
+    // The stream stops and starts again while the listing is read.
+    const clearing = clearLeftStaging(parent, () => current, log);
+    current = join(parent, "started");
+    await clearing;
+    expect(readdirSync(parent)).toEqual(["started"]);
+    await clearLeftStaging(join(parent, "none"), () => current, log);
+    expect(lines).toEqual([]);
   });
 
   it("tells a file that is gone from one that would not read", () => {

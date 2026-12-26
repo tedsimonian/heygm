@@ -142,6 +142,8 @@ export class SnapshotCopyError extends Error {
   }
 }
 
+const discard = (folder: string) => rmSync(folder, { recursive: true, force: true });
+
 /**
  * A folder of its own holding a copy of a database and its log: in the
  * system's temporary folder, or beside the database when that one is missing,
@@ -159,7 +161,7 @@ function snapshotOf(path: string): string {
       return snapshot;
     } catch (error) {
       failed = error;
-      if (snapshot) rmSync(snapshot, { recursive: true, force: true });
+      if (snapshot) discard(snapshot);
     }
   }
   throw new SnapshotCopyError(path, failed);
@@ -182,7 +184,7 @@ export function readDatabaseSnapshot<T>(path: string, read: (db: AppDatabase) =>
     return read(db);
   } finally {
     db?.close();
-    rmSync(snapshot, { recursive: true, force: true });
+    discard(snapshot);
   }
 }
 
