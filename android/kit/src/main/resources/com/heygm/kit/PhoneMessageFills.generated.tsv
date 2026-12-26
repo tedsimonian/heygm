@@ -2641,6 +2641,9 @@ gameArtistTitle
 gameArtistWhy		
 gameAskHelp		
 gameBack		
+gameBuildPart		
+gameBuildTitle		
+gameBuildWhy		
 gameChangeAnswers		
 gameCheckDemo		
 gameCheckEngineChosen		
@@ -2649,8 +2652,10 @@ gameCheckEngineRuns
 gameCheckExplained		
 gameCheckHelpLevel		
 gameCheckKind		
+gameCheckPart		
 gameCheckPictureOwners		
 gameCheckPitch		
+gameCheckPlan		
 gameCheckPlatforms		
 gameCheckRough		
 gameCheckStyle		
@@ -2663,10 +2668,12 @@ gameDoneMissing
 gameDoneOk		
 gameDoneTitle		
 gameDoneUntested		
+gameDraftBuild	folder,name	
 gameDraftDemo	folder,name	
 gameDraftHelp	folder,name,question	
 gameDraftInstall	engine,name	
 gameDraftPlan	folder,name	
+gameDraftPolish	folder,name	
 gameDraftRough	folder,name	
 gameEngineAlso		
 gameEngineChosen		
@@ -2742,12 +2749,14 @@ gameLevelProfessional
 gameLevelsAllNew		
 gameLevelsTitle		
 gameLevelsWhy		
+gameLiveWhy		
 gameLoadFailed		
 gameLook2d		
 gameLook3d		
 gameLookRealistic		
 gameLookTitle		
 gameLookWhy		
+gameLoopWhy		
 gameMissingNote		
 gameMultiplayerNote		
 gameMyPick		
@@ -2756,6 +2765,7 @@ gameNameHint
 gameNameLabel		
 gameNewTitle		
 gameNewWhy		
+gameNextPart		
 gameNotKept		
 gameNotSure		
 gameNoteConsole		
@@ -2813,6 +2823,9 @@ gamePlatformsWhy
 gamePlayedChange		
 gamePlayedNot		
 gamePlayedYes		
+gamePolishAsk		
+gamePolishTitle		
+gamePolishWhy		
 gameProblemNewer		
 gameProblemUnreadable		
 gameProjectGone		
@@ -2845,6 +2858,7 @@ gameRetryWhy
 gameRoughBuild		
 gameRoughTitle		
 gameRoughWhy		
+gameRound	number	
 gameSaveFailed		
 gameSizeLarge		
 gameSizeMedium		
@@ -2869,7 +2883,6 @@ gameStateSkipped
 gameStepBuild		
 gameStepDemo		
 gameStepIdea		
-gameStepLive		
 gameStepOf	step,total	
 gameStepPlan		
 gameStepPolish		
@@ -2890,6 +2903,7 @@ gameWayExisting
 gameWayHelp		
 gameWayIdea		
 gameWayPicture		
+gameWhole	step	
 gameWorkAgent		
 gameWorkCode		
 gameWorkTitle		

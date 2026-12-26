@@ -9,9 +9,9 @@ import {
   type GameView,
   JOURNEY_VERSION,
   type Journey,
-  journeySchema,
   newJourney,
   type PathChange,
+  readJourney,
 } from "@shared/game/path";
 import * as m from "@shared/i18n/messages.generated";
 import type { RepoView } from "@shared/repos";
@@ -172,8 +172,8 @@ export class GamePaths {
     }
     const version = (raw as { version?: unknown } | null)?.version;
     if (typeof version === "number" && version > JOURNEY_VERSION) return { kind: "newer" };
-    const parsed = journeySchema.safeParse(raw);
-    return parsed.success ? { kind: "journey", journey: parsed.data } : { kind: "unreadable" };
+    const journey = readJourney(raw);
+    return journey ? { kind: "journey", journey } : { kind: "unreadable" };
   }
 
   private journeyOf(read: Read): Journey {

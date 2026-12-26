@@ -9,6 +9,7 @@ import {
   PATH_STEPS,
   partsOf,
   questionsOf,
+  readJourney,
   stateOf,
   stepChecks,
   stylesFor,
@@ -37,8 +38,8 @@ describe("the path", () => {
     );
     expect(stateOf(journey, "idea")).toBe("passed");
     expect(journey.steps.prototype).toEqual({ state: "skipped", at: LATER });
-    expect(journey.step).toBe("demo");
-    expect(stateOf(journey, "demo")).toBe("active");
+    expect(journey.step).toBe("plan");
+    expect(stateOf(journey, "plan")).toBe("active");
   });
 
   it("does not undo a finished step the person opens to read", () => {
@@ -53,11 +54,11 @@ describe("the path", () => {
 
   it("asks for another look at a finished step when an answer under it changes", () => {
     const set = { genre: "small3d", look: "3d", style: "clay" } as const;
-    const done = finish(applyChange(fresh(), { set }, NOW), "idea", "prototype", "demo");
+    const done = finish(applyChange(fresh(), { set }, NOW), "idea", "prototype", "plan");
     const same = applyChange(done, { set: { genre: "small3d" } }, LATER);
     expect(stateOf(same, "prototype")).toBe("passed");
     const other = applyChange(done, { set: { genre: "action2d" } }, LATER);
-    expect(stateOf(other, "demo")).toBe("needs-a-look");
+    expect(stateOf(other, "plan")).toBe("needs-a-look");
     expect(stateOf(other, "prototype")).toBe("needs-a-look");
     expect(stateOf(other, "idea")).toBe("passed");
   });
@@ -101,10 +102,10 @@ describe("the path", () => {
     expect(result("roughGame")).toBe("missing");
   });
 
-  it("chooses the look after the rough game, and picking it does not reopen the engine", () => {
+  it("chooses the look after the core game, and picking it does not reopen the engine", () => {
     expect(questionsOf("idea", {})).toContain("look");
     expect(questionsOf("prototype", {}).at(-1)).toBe("roughGame");
-    expect(questionsOf("demo", {})[0]).toBe("style");
+    expect(questionsOf("plan", {}).slice(0, 2)).toEqual(["size", "style"]);
     const proven = finish(fresh(), "idea", "prototype");
     const styled = applyChange(proven, { set: { style: "paper" } }, LATER);
     expect(stateOf(styled, "prototype")).toBe("passed");
@@ -114,6 +115,50 @@ describe("the path", () => {
     const parts = (way: "idea" | "picture") => partsOf("idea", { way }).map((part) => part.id);
     expect(parts("idea")).toEqual(["you", "idea", "mood", "size"]);
     expect(parts("picture")).toEqual(["you", "mood", "idea", "size"]);
+  });
+
+  it("goes round Build and Demo until the whole game is built", () => {
+    const set = { style: "paper", gamePlan: "yes", gamePart: "yes", demoGame: "yes" } as const;
+    const shown = finish(
+      applyChange(fresh(), { set }, NOW),
+      "idea",
+      "prototype",
+      "plan",
+      "build",
+      "demo",
+    );
+    expect(shown.step).toBe("polish");
+    const again = applyChange(shown, { again: true }, LATER);
+    expect(again).toMatchObject({ step: "build", round: 2 });
+    expect(stateOf(again, "build")).toBe("active");
+    expect(stateOf(again, "demo")).toBe("not-started");
+    // What people said may change the plan; the plan itself stays.
+    expect(stateOf(again, "plan")).toBe("needs-a-look");
+    expect(again.answers).toMatchObject({ style: "paper", gamePlan: "yes" });
+    expect(again.answers.gamePart).toBeUndefined();
+    expect(again.answers.demoGame).toBeUndefined();
+    expect(finish(again, "build", "demo").step).toBe("polish");
+  });
+
+  it("opens a game saved when Demo came before Plan, and keeps its answers", () => {
+    const { round: _, ...before } = fresh();
+    const saved = {
+      ...before,
+      version: 1,
+      step: "plan",
+      steps: {
+        idea: { state: "passed", at: NOW },
+        prototype: { state: "passed", at: NOW },
+        demo: { state: "skipped", at: NOW },
+        plan: { state: "active" },
+      },
+      answers: { style: "paper", roughGame: "yes", demoGame: "change" },
+    };
+    const opened = readJourney(saved) as Journey;
+    expect(opened).toMatchObject({ version: 2, round: 1, step: "plan", answers: saved.answers });
+    const next = finish(opened, "plan", "build");
+    expect(next.step).toBe("demo");
+    expect(stateOf(next, "demo")).toBe("skipped");
   });
 
   it("never ends the step after release", () => {
