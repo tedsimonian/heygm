@@ -1398,7 +1398,7 @@ describe("the alpha (roadmap 1.2)", () => {
       const disclosure = (first ?? "").replace(/\s+/g, " ").trim();
       expect(disclosure).toContain("so HeyGM contributors can see");
       expect(disclosure).toMatch(
-        /Feedback is welcome on Discord: https:\/\/discord\.gg\/Wsy2NpnZDu$/,
+        /Feedback is welcome on Discord: https:\/\/heygm\.invalid\/community$/,
       );
     }
     expect(notice).toMatch(/^HeyGM is in alpha: a pre-release build/);

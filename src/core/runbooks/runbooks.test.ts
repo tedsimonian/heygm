@@ -1111,6 +1111,7 @@ describe("runbooks over existing prompt and skill doors", () => {
       "careful-change",
       "programs",
       "game-balance",
+      "game-code",
       "game-languages",
       "game-map",
       "game-multiplayer",

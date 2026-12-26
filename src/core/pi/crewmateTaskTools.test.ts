@@ -213,6 +213,7 @@ const CALLS: Record<string, { params: Record<string, unknown>; callback: string 
     params: { id: "merge-fix", story: undefined },
     callback: "onShowMergeCard",
   },
+  story: { params: { action: "read", pages: ["Mira"] }, callback: "story" },
   check_change: {
     params: {
       diagnosis: {
