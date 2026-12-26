@@ -3244,6 +3244,7 @@
 "mergeStartHoldUnread" = "Model pro rozhodování nemá z vaší zásady %1$@ jasné hodnocení rizik, takže se vás toto sloučení zeptá.";
 "mergeStartSet" = "Nastavil váš první důstojník na začátku podle vaší zásady %1$@.";
 "mergeStartSetItem" = "Nastavil váš první důstojník na začátku podle bodu %2$@ vaší zásady %1$@.";
+"mergeUnsureAsks" = "HeyGM nedokázal určit, zda jste toto sloučení povolili, takže se vás zeptá.";
 "mergeWaitsForReview" = "Toto sloučení čeká na vaše odpovědi k posouzení:";
 "mergedAt" = "Sloučeno v %1$@";
 "mergedChangeNewerOn" = "Sloučeno %1$@ ve službě %2$@, včetně pushe provedeného po schválené verzi";

@@ -3751,6 +3751,7 @@
     <string name="mergeStartHoldUnread">Das Entscheidungsmodell hat keine klare Risikolesart deiner Anweisung %1$s, daher fragt diese Zusammenführung dich.</string>
     <string name="mergeStartSet">Von deinem ersten Offizier beim Start dieser Aufgabe festgelegt, gemäß deiner Anweisung %1$s.</string>
     <string name="mergeStartSetItem">Von deinem ersten Offizier beim Start dieser Aufgabe festgelegt, gemäß Punkt %2$s deiner Anweisung %1$s.</string>
+    <string name="mergeUnsureAsks">HeyGM konnte nicht erkennen, ob du diese Zusammenführung erlaubt hast, daher fragt es dich.</string>
     <string name="mergeWaitsForReview">Das Zusammenführen wartet auf deine Antworten zu diesen Review-Fragen:</string>
     <string name="mergedAt">Um %1$s zusammengeführt</string>
     <string name="mergedChangeNewerOn">%1$s auf %2$s zusammengeführt, mit einem Push nach der freigegebenen Version</string>

@@ -81,5 +81,6 @@
   "mergeStartHoldUnread": "決策模型對你的指示 {id} 沒有明確的風險解讀，因此這次合併需要詢問你。",
   "mergeStartSet": "由你的大副在這項任務開始時依據你的指示 {id} 設定。",
   "mergeStartSetItem": "由你的大副在這項任務開始時依據你的指示 {id} 第 {item} 項設定。",
+  "mergeUnsureAsks": "HeyGM 無法判斷你是否允許了這次合併，因此需要詢問你。",
   "mergeWaitsForReview": "此合併會等你回答審查的問題："
 }

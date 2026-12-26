@@ -3877,6 +3877,7 @@
     <string name="mergeStartHoldUnread">Le modèle de décision n’a pas de lecture claire du risque dans votre directive %1$s : cette fusion vous est donc demandée.</string>
     <string name="mergeStartSet">Défini par votre second au démarrage de cette tâche, selon votre directive %1$s.</string>
     <string name="mergeStartSetItem">Défini par votre second au démarrage de cette tâche, selon le point %2$s de votre directive %1$s.</string>
+    <string name="mergeUnsureAsks">HeyGM n’a pas pu déterminer si vous avez autorisé cette fusion : elle vous est donc demandée.</string>
     <string name="mergeWaitsForReview">Cette fusion attend que vous répondiez à la revue :</string>
     <string name="mergedAt">Fusionnée à %1$s</string>
     <string name="mergedChangeNewerOn">%1$s fusionnée sur %2$s, avec un envoi fait après la version approuvée</string>

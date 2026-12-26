@@ -3375,6 +3375,7 @@ object PhoneMessages {
     fun `mergeStartHoldUnread`(`id`: String): String = PhoneWords.format("mergeStartHoldUnread", listOf(`id`))
     fun `mergeStartSet`(`id`: String): String = PhoneWords.format("mergeStartSet", listOf(`id`))
     fun `mergeStartSetItem`(`id`: String, `item`: String): String = PhoneWords.format("mergeStartSetItem", listOf(`id`, `item`))
+    fun `mergeUnsureAsks`(): String = PhoneWords.format("mergeUnsureAsks", listOf())
     fun `mergeWaitsForReview`(): String = PhoneWords.format("mergeWaitsForReview", listOf())
     fun `mergedAt`(`at`: String): String = PhoneWords.format("mergedAt", listOf(`at`))
     fun `mergedChangeNewerOn`(`change`: String, `place`: String): String = PhoneWords.format("mergedChangeNewerOn", listOf(`change`, `place`))

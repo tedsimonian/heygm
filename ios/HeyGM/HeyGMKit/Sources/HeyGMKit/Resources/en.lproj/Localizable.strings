@@ -3244,6 +3244,7 @@
 "mergeStartHoldUnread" = "The decision model has no clear risk reading of your direction %1$@, so this merge asks you.";
 "mergeStartSet" = "Set by your first mate at the start, from your direction %1$@.";
 "mergeStartSetItem" = "Set by your first mate at the start, from item %2$@ of your direction %1$@.";
+"mergeUnsureAsks" = "HeyGM could not tell whether you allowed this merge, so it asks you.";
 "mergeWaitsForReview" = "This merge waits until you answer the review:";
 "mergedAt" = "Merged at %1$@";
 "mergedChangeNewerOn" = "Merged %1$@ on %2$@, with a push made after the approved version";

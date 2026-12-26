@@ -81,5 +81,6 @@
   "mergeStartHoldUnread": "Model pro rozhodování nemá z vaší zásady {id} jasné hodnocení rizik, takže se vás toto sloučení zeptá.",
   "mergeStartSet": "Nastavil váš první důstojník na začátku podle vaší zásady {id}.",
   "mergeStartSetItem": "Nastavil váš první důstojník na začátku podle bodu {item} vaší zásady {id}.",
+  "mergeUnsureAsks": "HeyGM nedokázal určit, zda jste toto sloučení povolili, takže se vás zeptá.",
   "mergeWaitsForReview": "Toto sloučení čeká na vaše odpovědi k posouzení:"
 }

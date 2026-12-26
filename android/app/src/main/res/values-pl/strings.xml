@@ -4003,6 +4003,7 @@
     <string name="mergeStartHoldUnread">Model decyzji nie ma jasnego odczytu ryzyka z twojej wytycznej %1$s, więc to scalenie pyta ciebie.</string>
     <string name="mergeStartSet">Ustawione przez twojego pierwszego oficera przy starcie tego zadania, zgodnie z twoją wytyczną %1$s.</string>
     <string name="mergeStartSetItem">Ustawione przez twojego pierwszego oficera przy starcie tego zadania, zgodnie z punktem %2$s twojej wytycznej %1$s.</string>
+    <string name="mergeUnsureAsks">HeyGM nie potrafi ustalić, czy to scalenie zostało przez ciebie dozwolone, więc pyta ciebie.</string>
     <string name="mergeWaitsForReview">To scalenie czeka, aż odpowiesz na recenzję:</string>
     <string name="mergedAt">Scalono o %1$s</string>
     <string name="mergedChangeNewerOn">Scalono %1$s w serwisie %2$s, razem z wypchnięciem wykonanym po zatwierdzonej wersji</string>

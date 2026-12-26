@@ -4255,6 +4255,7 @@
     <string name="mergeStartHoldUnread">ليس لدى نموذج القرار قراءة واضحة للمخاطر في توجيهك %1$s، لذلك يسألك هذا الدمج.</string>
     <string name="mergeStartSet">ضبطه نائب القبطان عند بدء هذه المهمة وفق توجيهك %1$s.</string>
     <string name="mergeStartSetItem">ضبطه نائب القبطان عند بدء هذه المهمة وفق البند %2$s من توجيهك %1$s.</string>
+    <string name="mergeUnsureAsks">لم يتمكن HeyGM من معرفة ما إذا كنت قد سمحت بهذا الدمج، لذلك يسألك.</string>
     <string name="mergeWaitsForReview">ينتظر هذا الدمج إجابتك عن المراجعة:</string>
     <string name="mergedAt">دُمج في %1$s</string>
     <string name="mergedChangeNewerOn">دُمج %1$s على %2$s مع دفع أُجري بعد النسخة المعتمدة</string>

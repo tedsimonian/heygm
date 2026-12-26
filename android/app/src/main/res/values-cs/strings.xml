@@ -4003,6 +4003,7 @@
     <string name="mergeStartHoldUnread">Model pro rozhodování nemá z vaší zásady %1$s jasné hodnocení rizik, takže se vás toto sloučení zeptá.</string>
     <string name="mergeStartSet">Nastavil váš první důstojník na začátku podle vaší zásady %1$s.</string>
     <string name="mergeStartSetItem">Nastavil váš první důstojník na začátku podle bodu %2$s vaší zásady %1$s.</string>
+    <string name="mergeUnsureAsks">HeyGM nedokázal určit, zda jste toto sloučení povolili, takže se vás zeptá.</string>
     <string name="mergeWaitsForReview">Toto sloučení čeká na vaše odpovědi k posouzení:</string>
     <string name="mergedAt">Sloučeno v %1$s</string>
     <string name="mergedChangeNewerOn">Sloučeno %1$s ve službě %2$s, včetně pushe provedeného po schválené verzi</string>

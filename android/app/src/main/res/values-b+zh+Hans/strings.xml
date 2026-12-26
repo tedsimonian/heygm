@@ -3625,6 +3625,7 @@
     <string name="mergeStartHoldUnread">决策模型对你的指示 %1$s 没有明确的风险解读，因此此次合并需要询问你。</string>
     <string name="mergeStartSet">由你的大副在此任务开始时依据你的指示 %1$s 设置。</string>
     <string name="mergeStartSetItem">由你的大副在此任务开始时依据你的指示 %1$s 第 %2$s 项设置。</string>
+    <string name="mergeUnsureAsks">HeyGM 无法判断你是否允许了此次合并，因此需要询问你。</string>
     <string name="mergeWaitsForReview">此合并会等你回答审查的问题：</string>
     <string name="mergedAt">已于 %1$s 合并</string>
     <string name="mergedChangeNewerOn">已在 %2$s 上合并 %1$s，其中包含批准版本之后的推送</string>

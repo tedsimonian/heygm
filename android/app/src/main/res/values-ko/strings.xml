@@ -3625,6 +3625,7 @@
     <string name="mergeStartHoldUnread">결정 모델이 지침 %1$s의 위험도 기준을 분명히 읽지 못해 이 병합은 직접 확인을 요청합니다.</string>
     <string name="mergeStartSet">이 작업이 시작될 때 지침 %1$s에 따라 일등항해사가 정했어요.</string>
     <string name="mergeStartSetItem">이 작업이 시작될 때 지침 %1$s의 %2$s번 항목에 따라 일등항해사가 정했어요.</string>
+    <string name="mergeUnsureAsks">HeyGM이 이 병합이 허용되었는지 판단하지 못해 직접 확인을 요청합니다.</string>
     <string name="mergeWaitsForReview">이 병합은 검토에 대한 답을 기다려요:</string>
     <string name="mergedAt">%1$s에 병합됨</string>
     <string name="mergedChangeNewerOn">%2$s에서 %1$s 병합됨, 승인된 버전 이후의 푸시가 포함됨</string>

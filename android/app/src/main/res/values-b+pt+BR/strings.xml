@@ -3877,6 +3877,7 @@
     <string name="mergeStartHoldUnread">O modelo de decisão não tem uma leitura de risco clara da sua diretriz %1$s, então esta mesclagem pergunta a você.</string>
     <string name="mergeStartSet">Definido pelo seu imediato ao iniciar esta tarefa, conforme sua diretriz %1$s.</string>
     <string name="mergeStartSetItem">Definido pelo seu imediato ao iniciar esta tarefa, conforme o item %2$s da sua diretriz %1$s.</string>
+    <string name="mergeUnsureAsks">O HeyGM não conseguiu saber se você permitiu esta mesclagem, então pergunta a você.</string>
     <string name="mergeWaitsForReview">Esta mesclagem espera você responder à revisão:</string>
     <string name="mergedAt">Mesclada às %1$s</string>
     <string name="mergedChangeNewerOn">%1$s mesclada no %2$s, com um envio feito depois da versão aprovada</string>

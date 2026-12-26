@@ -3244,6 +3244,7 @@
 "mergeStartHoldUnread" = "Mô hình quyết định chưa đọc rõ mức rủi ro trong chỉ dẫn %1$@ của bạn, nên lần hợp nhất này hỏi bạn.";
 "mergeStartSet" = "Do thuyền phó của bạn đặt khi tác vụ này bắt đầu, theo chỉ dẫn %1$@ của bạn.";
 "mergeStartSetItem" = "Do thuyền phó của bạn đặt khi tác vụ này bắt đầu, theo mục %2$@ trong chỉ dẫn %1$@ của bạn.";
+"mergeUnsureAsks" = "HeyGM không xác định được bạn đã cho phép lần hợp nhất này hay chưa, nên hỏi bạn.";
 "mergeWaitsForReview" = "Lần gộp này đang chờ bạn trả lời lượt rà soát:";
 "mergedAt" = "Đã gộp lúc %1$@";
 "mergedChangeNewerOn" = "Đã gộp %1$@ trên %2$@, kèm một lần đẩy lên sau phiên bản đã phê duyệt";

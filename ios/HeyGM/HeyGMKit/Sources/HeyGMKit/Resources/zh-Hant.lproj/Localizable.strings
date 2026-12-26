@@ -3244,6 +3244,7 @@
 "mergeStartHoldUnread" = "決策模型對你的指示 %1$@ 沒有明確的風險解讀，因此這次合併需要詢問你。";
 "mergeStartSet" = "由你的大副在這項任務開始時依據你的指示 %1$@ 設定。";
 "mergeStartSetItem" = "由你的大副在這項任務開始時依據你的指示 %1$@ 第 %2$@ 項設定。";
+"mergeUnsureAsks" = "HeyGM 無法判斷你是否允許了這次合併，因此需要詢問你。";
 "mergeWaitsForReview" = "此合併會等你回答審查的問題：";
 "mergedAt" = "已於 %1$@ 合併";
 "mergedChangeNewerOn" = "已在 %2$@ 合併 %1$@，其中包含核准版本之後的推送";

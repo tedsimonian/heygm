@@ -3220,6 +3220,7 @@
   {"said":{"m":"mergeStartHoldUnread","a":{"id":"‹id›"}},"words":"The decision model has no clear risk reading of your direction ‹id›, so this merge asks you."},
   {"said":{"m":"mergeStartSet","a":{"id":"‹id›"}},"words":"Set by your first mate at the start, from your direction ‹id›."},
   {"said":{"m":"mergeStartSetItem","a":{"id":"‹id›","item":"‹item›"}},"words":"Set by your first mate at the start, from item ‹item› of your direction ‹id›."},
+  {"said":{"m":"mergeUnsureAsks"},"words":"HeyGM could not tell whether you allowed this merge, so it asks you."},
   {"said":{"m":"mergeWaitsForReview"},"words":"This merge waits until you answer the review:"},
   {"said":{"m":"mergedAt","a":{"at":"‹at›"}},"words":"Merged at ‹at›"},
   {"said":{"m":"mergedChangeNewerOn","a":{"change":"‹change›","place":"‹place›"}},"words":"Merged ‹change› on ‹place›, with a push made after the approved version"},

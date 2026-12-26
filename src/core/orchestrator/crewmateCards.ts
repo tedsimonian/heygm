@@ -18,7 +18,7 @@ import { currentCheckStatus, failedBatch } from "@shared/checkSnapshot";
 import { CONTRIBUTION_MERGE_REFUSAL } from "@shared/contributions";
 import { forgePlace } from "@shared/forge";
 import { fixedHoldWords, softHoldWords } from "@shared/holds";
-import { saidMark } from "@shared/i18n/said";
+import { saidMark, saidPart } from "@shared/i18n/said";
 import { runWithCarried } from "@shared/liveValidation";
 import { mergeActionsOf } from "@shared/mergeHeld";
 import { isForkReview, type MergeReview } from "@shared/mergeReview";
@@ -61,7 +61,7 @@ import {
   labeledActions,
 } from "../session/tools";
 import { currentChange } from "../storage/changeProjection";
-import type { MergeReceipt } from "../storage/decisionStore";
+import { answerAsks, type MergeReceipt } from "../storage/decisionStore";
 import type { CardRefusal, CompletionOffer, TaskRecord } from "../storage/taskRecords";
 import { keptYeses } from "../tasks/alreadyAllowed";
 import { recordValidation as checkValidationTransition } from "../tasks/liveValidation";
@@ -997,6 +997,8 @@ export class CrewmateCards {
     // captain's click instead.
     const declaredMerge = mergeOf(card.actions);
     let decision: MergeReceipt | undefined;
+    // The merge question was due and has no answer at all, so nothing says the person allowed this.
+    let unanswered = false;
     // A request for the captain's help pauses the browser before the card
     // goes up (docs/task-browser.md, "Asking for help").
     // A revision of the request the captain holds the browser for redraws
@@ -1030,22 +1032,28 @@ export class CrewmateCards {
       // words, never inside it.
       const appMerges =
         !!declaredMerge &&
+        !unanswered &&
         this.appMergesFromCard(
           task.id,
           declaredMerge,
           // A start-set task merges on its setting, never on a grant of the answer's.
           decision?.choice.startsWith("merge:") && !decision.start ? decision.row : undefined,
         );
-      // An unsure answer tells the captain nothing they can act on, so the
-      // card says nothing about it; Activity still records it.
+      // On a task that asks first anyway, an unsure answer tells the captain
+      // nothing they can act on, so the card says nothing about it and
+      // Activity still records it. Where it stops a merge the app would have
+      // made, the card says why it asks.
+      const stopped = unanswered || (decision?.choice === "unsure" && !decision.stoppedBy);
       const reason =
-        !appMerges &&
-        decision &&
-        (decision.start
-          ? decision.start.hold !== undefined
-          : !decision.choice.startsWith("merge:") && decision.choice !== "unsure")
-          ? mergeAnswerWords(decision)
-          : undefined;
+        appMerges || !(decision || unanswered)
+          ? undefined
+          : stopped && !decision?.start?.hold
+            ? this.host.taskAutonomy(task.id)
+              ? saidPart("mergeUnsureAsks")
+              : undefined
+            : decision && (decision.start ? answerAsks(decision) : !decision.choice.startsWith("merge:"))
+              ? mergeAnswerWords(decision)
+              : undefined;
       const withReason = reason
         ? { ...card, body: `<p>${saidMark(reason)}</p>${card.body}` }
         : card;
@@ -1230,6 +1238,11 @@ export class CrewmateCards {
         })
         .then((receipt) => {
           decision = receipt;
+          const policies = this.options.tasks.policiesOf(this.options.tasks.get(task.id));
+          unanswered =
+            !receipt &&
+            (mergeQuestionDecides(policies, owner.enabled()) ||
+              startSetDirection(policies, owner.enabled()) !== undefined);
           return publish(checked, risk);
         });
     };

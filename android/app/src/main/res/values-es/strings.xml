@@ -3877,6 +3877,7 @@
     <string name="mergeStartHoldUnread">El modelo de decisión no tiene una lectura de riesgo clara de tu directriz %1$s, así que esta fusión te pregunta.</string>
     <string name="mergeStartSet">Lo configuró tu primer oficial al empezar esta tarea, según tu directriz %1$s.</string>
     <string name="mergeStartSetItem">Lo configuró tu primer oficial al empezar esta tarea, según el punto %2$s de tu directriz %1$s.</string>
+    <string name="mergeUnsureAsks">HeyGM no pudo saber si permitiste esta fusión, así que te pregunta.</string>
     <string name="mergeWaitsForReview">Esta fusión espera a que respondas a la revisión:</string>
     <string name="mergedAt">Se fusionó a las %1$s</string>
     <string name="mergedChangeNewerOn">Se fusionó %1$s en %2$s, con un envío posterior a la versión aprobada</string>

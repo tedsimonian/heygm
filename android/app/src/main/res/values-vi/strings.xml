@@ -3625,6 +3625,7 @@
     <string name="mergeStartHoldUnread">Mô hình quyết định chưa đọc rõ mức rủi ro trong chỉ dẫn %1$s của bạn, nên lần hợp nhất này hỏi bạn.</string>
     <string name="mergeStartSet">Do thuyền phó của bạn đặt khi tác vụ này bắt đầu, theo chỉ dẫn %1$s của bạn.</string>
     <string name="mergeStartSetItem">Do thuyền phó của bạn đặt khi tác vụ này bắt đầu, theo mục %2$s trong chỉ dẫn %1$s của bạn.</string>
+    <string name="mergeUnsureAsks">HeyGM không xác định được bạn đã cho phép lần hợp nhất này hay chưa, nên hỏi bạn.</string>
     <string name="mergeWaitsForReview">Lần gộp này đang chờ bạn trả lời lượt rà soát:</string>
     <string name="mergedAt">Đã gộp lúc %1$s</string>
     <string name="mergedChangeNewerOn">Đã gộp %1$s trên %2$s, kèm một lần đẩy lên sau phiên bản đã phê duyệt</string>

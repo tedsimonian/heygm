@@ -3244,6 +3244,7 @@
 "mergeStartHoldUnread" = "Das Entscheidungsmodell hat keine klare Risikolesart deiner Anweisung %1$@, daher fragt diese Zusammenführung dich.";
 "mergeStartSet" = "Von deinem ersten Offizier beim Start dieser Aufgabe festgelegt, gemäß deiner Anweisung %1$@.";
 "mergeStartSetItem" = "Von deinem ersten Offizier beim Start dieser Aufgabe festgelegt, gemäß Punkt %2$@ deiner Anweisung %1$@.";
+"mergeUnsureAsks" = "HeyGM konnte nicht erkennen, ob du diese Zusammenführung erlaubt hast, daher fragt es dich.";
 "mergeWaitsForReview" = "Das Zusammenführen wartet auf deine Antworten zu diesen Review-Fragen:";
 "mergedAt" = "Um %1$@ zusammengeführt";
 "mergedChangeNewerOn" = "%1$@ auf %2$@ zusammengeführt, mit einem Push nach der freigegebenen Version";
