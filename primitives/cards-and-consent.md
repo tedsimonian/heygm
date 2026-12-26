@@ -118,7 +118,20 @@ A question that needs a structured answer uses the questions in the body ([decis
 One check decides whether an outside write goes without the captain's click, whichever tool sends it: `cover` in [`src/core/yeses/outsideYeses.ts`](../src/core/yeses/outsideYeses.ts).
 The integrations service asks it for every integration call and the forge gateway for every `github_write`; neither keeps coverage rules of its own.
 It reads the place facts a kind declares and names no kind, and each store it reads keeps its one writer: the action's Settings rule, Always allow here and Allow for this task through [`IntegrationYeses`](../src/core/yeses/integrationYeses.ts), and a yes in words through the Already allowed list (`keptYeses`).
-It answers in order: an unsafe data reader's write waits for the click; a shipping task's write to its own project goes, and so does a run start or rerun there from a task that only answers or does an outside action; the crew's mode on the task's computer decides a crewmate's change or send, so under Ask first it asks once for Only this time and under Automatic review the action gate's reviewer reads it first ([`docs/integrations.md`](../docs/integrations.md), "The crew's mode"); a typed yes goes, though a change from a task that only answers goes on no yes kept for any task, only on its own Allow for this task or a place that asks the captain itself; a yes in words the crewmate names goes where the write would be kept softly, unless the action gate kept it, which passes no write; otherwise it asks.
+It answers in order:
+an unsafe data reader's write waits for the click;
+a shipping task's write to its own project goes,
+and so does a run start or rerun there from a task that only answers or does an outside action;
+the crew's mode on the task's computer decides a crewmate's change or send,
+so under Ask first it asks once for Only this time and under Automatic review the action gate's reviewer reads it first ([`docs/integrations.md`](../docs/integrations.md),
+"The crew's mode");
+a typed yes goes,
+though a change from a task that only answers goes on no yes kept for any task,
+only on its own Allow for this task or a place that asks the captain itself;
+a yes in words the crewmate names goes where the write would be kept softly,
+unless the action gate kept it,
+which passes no write;
+otherwise it asks.
 A write that goes names the one source that let it go, by the audit stream's approval names for an integration call, and `words` for a `github_write` a yes in words sent.
 A `github_write` it keeps asks through the connection that serves its sign-in, when one does (`through`): the integrations service answers it with the same typed yeses and approval card as that connection's `write` (`docs/forge.md`, "A write that asks").
 The other way round,

@@ -102909,108 +102909,108 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function integrationsAskAlwaysHereLine() {
     switch (currentLanguage()) {
       case "ar":
-        return `الشيء نفسه، من أي مهمة، حتى تزيله من الإعدادات`;
+        return `الشيء نفسه، من أي مهمة، حتى تزيله من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير`;
       case "cs":
-        return `Totéž, z jakéhokoli úkolu, dokud to neodeberete v Nastavení`;
+        return `Totéž, z jakéhokoli úkolu, dokud to neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá`;
       case "de":
-        return `Dasselbe, aus jeder Aufgabe, bis du es in den Einstellungen entfernst`;
+        return `Dasselbe, aus jeder Aufgabe, bis du es in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung`;
       case "es":
-        return `Lo mismo, desde cualquier tarea, hasta que lo quites en Ajustes`;
+        return `Lo mismo, desde cualquier tarea, hasta que lo quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio`;
       case "fr":
-        return `La même chose, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages`;
+        return `La même chose, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification`;
       case "ja":
-        return `同じ範囲を、どのタスクからでも、設定で削除するまで`;
+        return `同じ範囲を、どのタスクからでも、設定で削除するまで。回答だけのタスクは、変更の前に引き続き確認します`;
       case "ko":
-        return `같은 범위를, 어느 작업에서든, 설정에서 제거할 때까지`;
+        return `같은 범위를, 어느 작업에서든, 설정에서 제거할 때까지. 답변만 하는 작업은 변경하기 전에 계속 묻습니다`;
       case "pl":
-        return `To samo, z dowolnego zadania, do czasu usunięcia w Ustawieniach`;
+        return `To samo, z dowolnego zadania, do czasu usunięcia w Ustawieniach. Zadanie, które tylko odpowiada, nadal pyta przed każdą zmianą`;
       case "pt-BR":
-        return `O mesmo, de qualquer tarefa, até ser removido em Ajustes`;
+        return `O mesmo, de qualquer tarefa, até ser removido em Ajustes. Uma tarefa que só responde ainda pergunta antes de cada mudança`;
       case "ru":
-        return `То же самое из любой задачи, пока вы не удалите разрешение в Настройках`;
+        return `То же самое из любой задачи, пока вы не удалите разрешение в Настройках. Задача, которая только отвечает, всё равно спрашивает перед изменением`;
       case "vi":
-        return `Tương tự, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt`;
+        return `Tương tự, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt. Tác vụ chỉ trả lời vẫn hỏi trước khi thay đổi`;
       case "zh-Hans":
-        return `同样的范围，来自任何任务，直到在设置中移除`;
+        return `同样的范围，来自任何任务，直到在设置中移除。只负责回答的任务在更改前仍会询问`;
       case "zh-Hant":
-        return `同樣的範圍，來自任何任務，直到在設定中移除`;
+        return `同樣的範圍，來自任何任務，直到在設定中移除。只負責回答的任務在變更前仍會詢問`;
       case "en-XA":
-        return `[Ţĥé šáɱé, ƒŕöɱ áñý ţášķ, ûñţîļ ŕéɱöṽéð îñ Šéţţîñĝš ~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé šáɱé, ƒŕöɱ áñý ţášķ, ûñţîļ ŕéɱöṽéð îñ Šéţţîñĝš. Å ţášķ ţĥáţ öñļý áñšŵéŕš šţîļļ ášķš ƀéƒöŕé á çĥáñĝé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The same, from any task, until removed in Settings‬`;
+        return `‮The same, from any task, until removed in Settings. A task that only answers still asks before a change‬`;
     }
-    return `The same, from any task, until removed in Settings`;
+    return `The same, from any task, until removed in Settings. A task that only answers still asks before a change`;
   }
   function integrationsAskAlwaysLine() {
     switch (currentLanguage()) {
       case "ar":
-        return `كل استخدام لهذا الإجراء، من أي مهمة، حتى تزيله من الإعدادات`;
+        return `كل استخدام لهذا الإجراء، من أي مهمة، حتى تزيله من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير`;
       case "cs":
-        return `Každé použití této akce, z jakéhokoli úkolu, dokud to neodeberete v Nastavení`;
+        return `Každé použití této akce, z jakéhokoli úkolu, dokud to neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá`;
       case "de":
-        return `Jede Nutzung dieser Aktion, aus jeder Aufgabe, bis du es in den Einstellungen entfernst`;
+        return `Jede Nutzung dieser Aktion, aus jeder Aufgabe, bis du es in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung`;
       case "es":
-        return `Cada uso de esta acción, desde cualquier tarea, hasta que lo quites en Ajustes`;
+        return `Cada uso de esta acción, desde cualquier tarea, hasta que lo quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio`;
       case "fr":
-        return `Chaque utilisation de cette action, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages`;
+        return `Chaque utilisation de cette action, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification`;
       case "ja":
-        return `このアクションのすべての使用。どのタスクからでも、設定で削除するまで`;
+        return `このアクションのすべての使用。どのタスクからでも、設定で削除するまで。回答だけのタスクは、変更の前に引き続き確認します`;
       case "ko":
-        return `이 작업의 모든 사용. 어느 작업에서든, 설정에서 제거할 때까지`;
+        return `이 작업의 모든 사용. 어느 작업에서든, 설정에서 제거할 때까지. 답변만 하는 작업은 변경하기 전에 계속 묻습니다`;
       case "pl":
-        return `Każde użycie tego działania, z dowolnego zadania, do czasu usunięcia w Ustawieniach`;
+        return `Każde użycie tego działania, z dowolnego zadania, do czasu usunięcia w Ustawieniach. Zadanie, które tylko odpowiada, nadal pyta przed każdą zmianą`;
       case "pt-BR":
-        return `Todo uso desta ação, de qualquer tarefa, até ser removido em Ajustes`;
+        return `Todo uso desta ação, de qualquer tarefa, até ser removido em Ajustes. Uma tarefa que só responde ainda pergunta antes de cada mudança`;
       case "ru":
-        return `Любое использование этого действия из любой задачи, пока вы не удалите разрешение в Настройках`;
+        return `Любое использование этого действия из любой задачи, пока вы не удалите разрешение в Настройках. Задача, которая только отвечает, всё равно спрашивает перед изменением`;
       case "vi":
-        return `Mọi lần dùng hành động này, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt`;
+        return `Mọi lần dùng hành động này, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt. Tác vụ chỉ trả lời vẫn hỏi trước khi thay đổi`;
       case "zh-Hans":
-        return `此操作的每次使用，来自任何任务，直到在设置中移除`;
+        return `此操作的每次使用，来自任何任务，直到在设置中移除。只负责回答的任务在更改前仍会询问`;
       case "zh-Hant":
-        return `此動作的每次使用，來自任何任務，直到在設定中移除`;
+        return `此動作的每次使用，來自任何任務，直到在設定中移除。只負責回答的任務在變更前仍會詢問`;
       case "en-XA":
-        return `[Éṽéŕý ûšé öƒ ţĥîš áçţîöñ, ƒŕöɱ áñý ţášķ, ûñţîļ ŕéɱöṽéð îñ Šéţţîñĝš ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éṽéŕý ûšé öƒ ţĥîš áçţîöñ, ƒŕöɱ áñý ţášķ, ûñţîļ ŕéɱöṽéð îñ Šéţţîñĝš. Å ţášķ ţĥáţ öñļý áñšŵéŕš šţîļļ ášķš ƀéƒöŕé á çĥáñĝé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Every use of this action, from any task, until removed in Settings‬`;
+        return `‮Every use of this action, from any task, until removed in Settings. A task that only answers still asks before a change‬`;
     }
-    return `Every use of this action, from any task, until removed in Settings`;
+    return `Every use of this action, from any task, until removed in Settings. A task that only answers still asks before a change`;
   }
   function integrationsAskAlwaysPlaceLine(input2) {
     const place = input2.place;
     switch (currentLanguage()) {
       case "ar":
-        return `${place}، من أي مهمة، حتى تزيله من الإعدادات`;
+        return `${place}، من أي مهمة، حتى تزيله من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير`;
       case "cs":
-        return `${place}, z jakéhokoli úkolu, dokud to neodeberete v Nastavení`;
+        return `${place}, z jakéhokoli úkolu, dokud to neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá`;
       case "de":
-        return `${place}, aus jeder Aufgabe, bis du es in den Einstellungen entfernst`;
+        return `${place}, aus jeder Aufgabe, bis du es in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung`;
       case "es":
-        return `${place}, desde cualquier tarea, hasta que lo quites en Ajustes`;
+        return `${place}, desde cualquier tarea, hasta que lo quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio`;
       case "fr":
-        return `${place}, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages`;
+        return `${place}, depuis n’importe quelle tâche, jusqu’à son retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification`;
       case "ja":
-        return `${place}。どのタスクからでも、設定で削除するまで`;
+        return `${place}。どのタスクからでも、設定で削除するまで。回答だけのタスクは、変更の前に引き続き確認します`;
       case "ko":
-        return `${place}. 어느 작업에서든, 설정에서 제거할 때까지`;
+        return `${place}. 어느 작업에서든, 설정에서 제거할 때까지. 답변만 하는 작업은 변경하기 전에 계속 묻습니다`;
       case "pl":
-        return `${place}, z dowolnego zadania, do czasu usunięcia w Ustawieniach`;
+        return `${place}, z dowolnego zadania, do czasu usunięcia w Ustawieniach. Zadanie, które tylko odpowiada, nadal pyta przed każdą zmianą`;
       case "pt-BR":
-        return `${place}, de qualquer tarefa, até ser removido em Ajustes`;
+        return `${place}, de qualquer tarefa, até ser removido em Ajustes. Uma tarefa que só responde ainda pergunta antes de cada mudança`;
       case "ru":
-        return `${place} из любой задачи, пока вы не удалите разрешение в Настройках`;
+        return `${place} из любой задачи, пока вы не удалите разрешение в Настройках. Задача, которая только отвечает, всё равно спрашивает перед изменением`;
       case "vi":
-        return `${place}, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt`;
+        return `${place}, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt. Tác vụ chỉ trả lời vẫn hỏi trước khi thay đổi`;
       case "zh-Hans":
-        return `${place}，来自任何任务，直到在设置中移除`;
+        return `${place}，来自任何任务，直到在设置中移除。只负责回答的任务在更改前仍会询问`;
       case "zh-Hant":
-        return `${place}，來自任何任務，直到在設定中移除`;
+        return `${place}，來自任何任務，直到在設定中移除。只負責回答的任務在變更前仍會詢問`;
       case "en-XA":
-        return `[${place}, ƒŕöɱ áñý ţášķ, ûñţîļ ŕéɱöṽéð îñ Šéţţîñĝš ~~~~~~~~~~~~~~]`;
+        return `[${place}, ƒŕöɱ áñý ţášķ, ûñţîļ ŕéɱöṽéð îñ Šéţţîñĝš. Å ţášķ ţĥáţ öñļý áñšŵéŕš šţîļļ ášķš ƀéƒöŕé á çĥáñĝé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${place}‮, from any task, until removed in Settings‬`;
+        return `${place}‮, from any task, until removed in Settings. A task that only answers still asks before a change‬`;
     }
-    return `${place}, from any task, until removed in Settings`;
+    return `${place}, from any task, until removed in Settings. A task that only answers still asks before a change`;
   }
   function integrationsAskChangeProject() {
     switch (currentLanguage()) {
@@ -103859,37 +103859,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function integrationsAsksAlwaysHereLine() {
     switch (currentLanguage()) {
       case "ar":
-        return `الشيء نفسه، وتعمل الطلبات اللاحقة في هذه الأماكن نفسها من أي مهمة دون سؤال حتى تزيلها من الإعدادات.`;
+        return `الشيء نفسه، وتعمل الطلبات اللاحقة في هذه الأماكن نفسها من أي مهمة دون سؤال حتى تزيلها من الإعدادات. المهمة التي تجيب فقط تسأل دائمًا قبل أي تغيير.`;
       case "cs":
-        return `Totéž a pozdější volání na stejných místech poběží z jakéhokoli úkolu bez ptaní, dokud je neodeberete v Nastavení.`;
+        return `Totéž a pozdější volání na stejných místech poběží z jakéhokoli úkolu bez ptaní, dokud je neodeberete v Nastavení. Úkol, který jen odpovídá, se před změnou pořád zeptá.`;
       case "de":
-        return `Dasselbe, und spätere Aufrufe an genau diesen Orten laufen aus jeder Aufgabe ohne Nachfrage, bis du sie in den Einstellungen entfernst.`;
+        return `Dasselbe, und spätere Aufrufe an genau diesen Orten laufen aus jeder Aufgabe ohne Nachfrage, bis du sie in den Einstellungen entfernst. Eine Aufgabe, die nur antwortet, fragt trotzdem vor jeder Änderung.`;
       case "es":
-        return `Lo mismo, y las llamadas posteriores en estos mismos lugares se ejecutan desde cualquier tarea sin preguntar hasta que las quites en Ajustes.`;
+        return `Lo mismo, y las llamadas posteriores en estos mismos lugares se ejecutan desde cualquier tarea sin preguntar hasta que las quites en Ajustes. Una tarea que solo responde sigue preguntando antes de cada cambio.`;
       case "fr":
-        return `La même chose, et les appels suivants dans ces mêmes endroits s’exécutent depuis n’importe quelle tâche sans demander, jusqu’à leur retrait dans les Réglages.`;
+        return `La même chose, et les appels suivants dans ces mêmes endroits s’exécutent depuis n’importe quelle tâche sans demander, jusqu’à leur retrait dans les Réglages. Une tâche qui ne fait que répondre demande quand même avant chaque modification.`;
       case "ja":
-        return `同じ内容に加え、これらと同じ場所への以降の呼び出しは、設定で削除するまで、どのタスクからでも確認なしで実行されます。`;
+        return `同じ内容に加え、これらと同じ場所への以降の呼び出しは、設定で削除するまで、どのタスクからでも確認なしで実行されます。回答だけのタスクは、変更の前に引き続き確認します。`;
       case "ko":
-        return `같은 내용에 더해, 이 같은 위치에 대한 이후 호출은 설정에서 제거할 때까지 어느 작업에서든 묻지 않고 실행됩니다.`;
+        return `같은 내용에 더해, 이 같은 위치에 대한 이후 호출은 설정에서 제거할 때까지 어느 작업에서든 묻지 않고 실행됩니다. 답변만 하는 작업은 변경하기 전에 계속 묻습니다.`;
       case "pl":
-        return `To samo, a późniejsze wywołania w tych samych miejscach będą wykonywane z dowolnego zadania bez pytania, dopóki nie usuniesz ich w Ustawieniach.`;
+        return `To samo, a późniejsze wywołania w tych samych miejscach będą wykonywane z dowolnego zadania bez pytania, dopóki nie usuniesz ich w Ustawieniach. Zadanie, które tylko odpowiada, nadal pyta przed każdą zmianą.`;
       case "pt-BR":
-        return `O mesmo, e as chamadas seguintes nestes mesmos lugares rodam de qualquer tarefa sem perguntar até você removê-las em Ajustes.`;
+        return `O mesmo, e as chamadas seguintes nestes mesmos lugares rodam de qualquer tarefa sem perguntar até você removê-las em Ajustes. Uma tarefa que só responde ainda pergunta antes de cada mudança.`;
       case "ru":
-        return `То же самое, и последующие вызовы в этих же местах выполняются из любой задачи без вопросов, пока вы не удалите их в Настройках.`;
+        return `То же самое, и последующие вызовы в этих же местах выполняются из любой задачи без вопросов, пока вы не удалите их в Настройках. Задача, которая только отвечает, всё равно спрашивает перед изменением.`;
       case "vi":
-        return `Tương tự, và các lệnh gọi sau đó tại cùng những nơi này sẽ chạy từ bất kỳ tác vụ nào mà không hỏi cho đến khi bạn gỡ bỏ trong Cài đặt.`;
+        return `Tương tự, và các lệnh gọi sau đó tại cùng những nơi này sẽ chạy từ bất kỳ tác vụ nào mà không hỏi cho đến khi bạn gỡ bỏ trong Cài đặt. Tác vụ chỉ trả lời vẫn hỏi trước khi thay đổi.`;
       case "zh-Hans":
-        return `同样如此，之后在这些相同位置的调用会在任何任务中直接运行，不再询问，直到你在设置中移除它们。`;
+        return `同样如此，之后在这些相同位置的调用会在任何任务中直接运行，不再询问，直到你在设置中移除它们。只负责回答的任务在更改前仍会询问。`;
       case "zh-Hant":
-        return `同樣如此，之後在這些相同位置的呼叫會在任何任務中直接執行，不再詢問，直到你在設定中移除它們。`;
+        return `同樣如此，之後在這些相同位置的呼叫會在任何任務中直接執行，不再詢問，直到你在設定中移除它們。只負責回答的任務在變更前仍會詢問。`;
       case "en-XA":
-        return `[Ţĥé šáɱé, áñð ļáţéŕ çáļļš îñ ţĥéšé šáɱé þļáçéš ŕûñ ƒŕöɱ áñý ţášķ ŵîţĥöûţ ášķîñĝ ûñţîļ ýöû ŕéɱöṽé ţĥéɱ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé šáɱé, áñð ļáţéŕ çáļļš îñ ţĥéšé šáɱé þļáçéš ŕûñ ƒŕöɱ áñý ţášķ ŵîţĥöûţ ášķîñĝ ûñţîļ ýöû ŕéɱöṽé ţĥéɱ îñ Šéţţîñĝš. Å ţášķ ţĥáţ öñļý áñšŵéŕš šţîļļ ášķš ƀéƒöŕé á çĥáñĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The same, and later calls in these same places run from any task without asking until you remove them in Settings.‬`;
+        return `‮The same, and later calls in these same places run from any task without asking until you remove them in Settings. A task that only answers still asks before a change.‬`;
     }
-    return `The same, and later calls in these same places run from any task without asking until you remove them in Settings.`;
+    return `The same, and later calls in these same places run from any task without asking until you remove them in Settings. A task that only answers still asks before a change.`;
   }
   function integrationsClientFileNotTaken(input2) {
     const name = input2.name;
