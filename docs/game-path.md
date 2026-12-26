@@ -12,7 +12,9 @@ The GM is the one agent people talk to; code and older text say first mate.
 ## The steps
 
 `PATH_STEPS` in `src/shared/game/path.ts` names eight big steps:
-idea, prototype, demo, plan, build, polish, release and after release (`live`).
+idea, prototype, demo, plan, build, polish, release and New Game+ (`live`).
+New Game+ is the time after release: listen to players, fix and add more.
+The name stays the same in every language, and the screen explains it.
 The first three have questions (`OPEN_STEPS`), in smaller steps that `partsOf` lists and the screen names above each question.
 
 | Step | Smaller steps |
@@ -30,7 +32,7 @@ That screen drafts the ask to build it in the message box, and the path waits at
 A step whose game nobody has enjoyed yet is saved as skipped, never as done.
 
 The step bar shows the other five so the whole way is in sight, and they cannot be opened yet: after the demo, **Plan the whole game with the GM** drafts that ask.
-After release is a loop, so it never shows as done.
+New Game+ is a loop, so it never shows as done.
 
 A step ends with its checks (`stepChecks`).
 A check is done, missing, or not tested: what nobody tried is never called done.

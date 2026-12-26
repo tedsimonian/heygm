@@ -2639,6 +2639,7 @@
 "gameLevelsAllNew" = "전부 처음이에요";
 "gameLevelsTitle" = "전에 무엇을 해 봤나요?";
 "gameLevelsWhy" = "얼마나 설명할지 정해요. 게임의 품질은 똑같아요.";
+"gameLiveWhy" = "출시한 뒤에는 플레이어의 말을 듣고, 고치고, 새로운 것을 더해요. 많은 게임에서 New Game+는 한 번 끝낸 뒤 얻은 것을 그대로 가지고 이어서 하는 거예요.";
 "gameLoadFailed" = "이 게임을 열지 못했어요. 다시 시도하세요.";
 "gameLook2d" = "평면, 2D";
 "gameLook3d" = "단순한 스타일의 3D";
@@ -2766,7 +2767,6 @@
 "gameStepBuild" = "제작";
 "gameStepDemo" = "데모";
 "gameStepIdea" = "아이디어";
-"gameStepLive" = "출시 후";
 "gameStepOf" = "%2$@단계 중 %1$@단계";
 "gameStepPlan" = "계획";
 "gameStepPolish" = "다듬기";

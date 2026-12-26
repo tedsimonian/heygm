@@ -3162,6 +3162,7 @@
     <string name="gameLevelsAllNew">Todo esto es nuevo para mí</string>
     <string name="gameLevelsTitle">¿Qué has hecho antes?</string>
     <string name="gameLevelsWhy">Esto decide cuánto explico. La calidad de tu juego no cambia.</string>
+    <string name="gameLiveWhy">Después del lanzamiento, escuchas a los jugadores, arreglas cosas y añades más. En muchos juegos, New Game+ significa que ya terminaste una vez y sigues con todo lo que ganaste.</string>
     <string name="gameLoadFailed">No he podido abrir este juego. Inténtalo de nuevo.</string>
     <string name="gameLook2d">Plano, 2D</string>
     <string name="gameLook3d">3D con un estilo sencillo</string>
@@ -3289,7 +3290,6 @@
     <string name="gameStepBuild">Construir</string>
     <string name="gameStepDemo">Demo</string>
     <string name="gameStepIdea">Idea</string>
-    <string name="gameStepLive">Después del lanzamiento</string>
     <string name="gameStepOf">Paso %1$s de %2$s</string>
     <string name="gameStepPlan">Plan</string>
     <string name="gameStepPolish">Pulir</string>

@@ -2742,6 +2742,7 @@ gameLevelProfessional
 gameLevelsAllNew		
 gameLevelsTitle		
 gameLevelsWhy		
+gameLiveWhy		
 gameLoadFailed		
 gameLook2d		
 gameLook3d		
@@ -2869,7 +2870,6 @@ gameStateSkipped
 gameStepBuild		
 gameStepDemo		
 gameStepIdea		
-gameStepLive		
 gameStepOf	step,total	
 gameStepPlan		
 gameStepPolish		

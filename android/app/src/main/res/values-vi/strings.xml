@@ -2954,6 +2954,7 @@
     <string name="gameLevelsAllNew">Tất cả đều mới với tôi</string>
     <string name="gameLevelsTitle">Bạn đã từng làm gì?</string>
     <string name="gameLevelsWhy">Điều này quyết định tôi giải thích bao nhiêu. Chất lượng trò chơi vẫn như nhau.</string>
+    <string name="gameLiveWhy">Sau khi phát hành, bạn lắng nghe người chơi, sửa lỗi và thêm cái mới. Trong nhiều trò chơi, New Game+ nghĩa là bạn đã chơi xong một lần và chơi tiếp với mọi thứ đã có được.</string>
     <string name="gameLoadFailed">Tôi không mở được trò chơi này. Vui lòng thử lại.</string>
     <string name="gameLook2d">Phẳng, 2D</string>
     <string name="gameLook3d">3D với phong cách đơn giản</string>
@@ -3081,7 +3082,6 @@
     <string name="gameStepBuild">Xây dựng</string>
     <string name="gameStepDemo">Demo</string>
     <string name="gameStepIdea">Ý tưởng</string>
-    <string name="gameStepLive">Sau khi phát hành</string>
     <string name="gameStepOf">Bước %1$s trên %2$s</string>
     <string name="gameStepPlan">Kế hoạch</string>
     <string name="gameStepPolish">Hoàn thiện</string>

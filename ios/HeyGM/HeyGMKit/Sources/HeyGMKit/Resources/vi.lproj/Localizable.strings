@@ -2639,6 +2639,7 @@
 "gameLevelsAllNew" = "Tất cả đều mới với tôi";
 "gameLevelsTitle" = "Bạn đã từng làm gì?";
 "gameLevelsWhy" = "Điều này quyết định tôi giải thích bao nhiêu. Chất lượng trò chơi vẫn như nhau.";
+"gameLiveWhy" = "Sau khi phát hành, bạn lắng nghe người chơi, sửa lỗi và thêm cái mới. Trong nhiều trò chơi, New Game+ nghĩa là bạn đã chơi xong một lần và chơi tiếp với mọi thứ đã có được.";
 "gameLoadFailed" = "Tôi không mở được trò chơi này. Vui lòng thử lại.";
 "gameLook2d" = "Phẳng, 2D";
 "gameLook3d" = "3D với phong cách đơn giản";
@@ -2766,7 +2767,6 @@
 "gameStepBuild" = "Xây dựng";
 "gameStepDemo" = "Demo";
 "gameStepIdea" = "Ý tưởng";
-"gameStepLive" = "Sau khi phát hành";
 "gameStepOf" = "Bước %1$@ trên %2$@";
 "gameStepPlan" = "Kế hoạch";
 "gameStepPolish" = "Hoàn thiện";

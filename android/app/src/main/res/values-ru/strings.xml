@@ -3266,6 +3266,7 @@
     <string name="gameLevelsAllNew">Для меня всё это ново</string>
     <string name="gameLevelsTitle">Что вы уже делали?</string>
     <string name="gameLevelsWhy">От этого зависит, насколько подробно я объясняю. Качество игры не меняется.</string>
+    <string name="gameLiveWhy">После выхода вы слушаете игроков, исправляете и добавляете новое. Во многих играх New Game+ значит, что игра уже пройдена один раз и можно продолжать со всем, что заработано.</string>
     <string name="gameLoadFailed">Не удалось открыть эту игру. Попробуйте ещё раз.</string>
     <string name="gameLook2d">Плоская, 2D</string>
     <string name="gameLook3d">3D в простом стиле</string>
@@ -3393,7 +3394,6 @@
     <string name="gameStepBuild">Сборка</string>
     <string name="gameStepDemo">Демо</string>
     <string name="gameStepIdea">Идея</string>
-    <string name="gameStepLive">После выхода</string>
     <string name="gameStepOf">Шаг %1$s из %2$s</string>
     <string name="gameStepPlan">План</string>
     <string name="gameStepPolish">Доводка</string>

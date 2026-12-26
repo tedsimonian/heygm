@@ -2639,6 +2639,7 @@
 "gameLevelsAllNew" = "Todo esto es nuevo para mí";
 "gameLevelsTitle" = "¿Qué has hecho antes?";
 "gameLevelsWhy" = "Esto decide cuánto explico. La calidad de tu juego no cambia.";
+"gameLiveWhy" = "Después del lanzamiento, escuchas a los jugadores, arreglas cosas y añades más. En muchos juegos, New Game+ significa que ya terminaste una vez y sigues con todo lo que ganaste.";
 "gameLoadFailed" = "No he podido abrir este juego. Inténtalo de nuevo.";
 "gameLook2d" = "Plano, 2D";
 "gameLook3d" = "3D con un estilo sencillo";
@@ -2766,7 +2767,6 @@
 "gameStepBuild" = "Construir";
 "gameStepDemo" = "Demo";
 "gameStepIdea" = "Idea";
-"gameStepLive" = "Después del lanzamiento";
 "gameStepOf" = "Paso %1$@ de %2$@";
 "gameStepPlan" = "Plan";
 "gameStepPolish" = "Pulir";

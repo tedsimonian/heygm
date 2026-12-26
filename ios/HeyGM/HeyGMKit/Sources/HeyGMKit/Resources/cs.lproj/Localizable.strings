@@ -2639,6 +2639,7 @@
 "gameLevelsAllNew" = "Tohle všechno je pro mě nové";
 "gameLevelsTitle" = "S čím už máte zkušenost?";
 "gameLevelsWhy" = "Podle toho poznám, kolik vysvětlovat. Kvalita hry zůstává stejná.";
+"gameLiveWhy" = "Po vydání nasloucháte hráčům, opravujete a přidáváte další věci. V mnoha hrách New Game+ znamená, že jste hru jednou dohráli a pokračujete se vším, co jste získali.";
 "gameLoadFailed" = "Tuto hru se nepodařilo otevřít. Zkuste to znovu.";
 "gameLook2d" = "Plochá, 2D";
 "gameLook3d" = "3D v jednoduchém stylu";
@@ -2766,7 +2767,6 @@
 "gameStepBuild" = "Stavba";
 "gameStepDemo" = "Demo";
 "gameStepIdea" = "Nápad";
-"gameStepLive" = "Po vydání";
 "gameStepOf" = "Krok %1$@ z %2$@";
 "gameStepPlan" = "Plán";
 "gameStepPolish" = "Ladění";

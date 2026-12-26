@@ -2748,6 +2748,7 @@ public enum PhoneMessages {
     public static func `gameLevelsAllNew`() -> String { PhoneWords.format("gameLevelsAllNew", []) }
     public static func `gameLevelsTitle`() -> String { PhoneWords.format("gameLevelsTitle", []) }
     public static func `gameLevelsWhy`() -> String { PhoneWords.format("gameLevelsWhy", []) }
+    public static func `gameLiveWhy`() -> String { PhoneWords.format("gameLiveWhy", []) }
     public static func `gameLoadFailed`() -> String { PhoneWords.format("gameLoadFailed", []) }
     public static func `gameLook2d`() -> String { PhoneWords.format("gameLook2d", []) }
     public static func `gameLook3d`() -> String { PhoneWords.format("gameLook3d", []) }
@@ -2875,7 +2876,6 @@ public enum PhoneMessages {
     public static func `gameStepBuild`() -> String { PhoneWords.format("gameStepBuild", []) }
     public static func `gameStepDemo`() -> String { PhoneWords.format("gameStepDemo", []) }
     public static func `gameStepIdea`() -> String { PhoneWords.format("gameStepIdea", []) }
-    public static func `gameStepLive`() -> String { PhoneWords.format("gameStepLive", []) }
     public static func `gameStepOf`(`step`: String, `total`: String) -> String { PhoneWords.format("gameStepOf", [`step`, `total`]) }
     public static func `gameStepPlan`() -> String { PhoneWords.format("gameStepPlan", []) }
     public static func `gameStepPolish`() -> String { PhoneWords.format("gameStepPolish", []) }
@@ -13280,6 +13280,7 @@ extension PhoneWords {
         "gameLevelsAllNew": [],
         "gameLevelsTitle": [],
         "gameLevelsWhy": [],
+        "gameLiveWhy": [],
         "gameLoadFailed": [],
         "gameLook2d": [],
         "gameLook3d": [],
@@ -13407,7 +13408,6 @@ extension PhoneWords {
         "gameStepBuild": [],
         "gameStepDemo": [],
         "gameStepIdea": [],
-        "gameStepLive": [],
         "gameStepOf": ["step", "total"],
         "gameStepPlan": [],
         "gameStepPolish": [],

@@ -3474,6 +3474,7 @@
     <string name="gameLevelsAllNew">كل هذا جديد عليّ</string>
     <string name="gameLevelsTitle">ماذا فعلت من قبل؟</string>
     <string name="gameLevelsWhy">يحدد هذا مقدار ما أشرحه. تبقى جودة لعبتك كما هي.</string>
+    <string name="gameLiveWhy">بعد الإصدار تستمع إلى اللاعبين وتصلح وتضيف المزيد. في ألعاب كثيرة تعني New Game+ أنك أنهيت اللعبة مرة وتواصل اللعب بكل ما كسبته.</string>
     <string name="gameLoadFailed">تعذّر فتح هذه اللعبة. حاول مرة أخرى.</string>
     <string name="gameLook2d">مسطحة، ثنائية الأبعاد</string>
     <string name="gameLook3d">ثلاثية الأبعاد بأسلوب بسيط</string>
@@ -3601,7 +3602,6 @@
     <string name="gameStepBuild">البناء</string>
     <string name="gameStepDemo">العرض التجريبي</string>
     <string name="gameStepIdea">الفكرة</string>
-    <string name="gameStepLive">بعد الإصدار</string>
     <string name="gameStepOf">الخطوة %1$s من %2$s</string>
     <string name="gameStepPlan">الخطة</string>
     <string name="gameStepPolish">الصقل</string>

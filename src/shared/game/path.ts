@@ -247,7 +247,7 @@ export function applyChange(journey: Journey, change: PathChange, now: string): 
       // Opening a finished step to read it does not undo it.
       if (state === "not-started" || state === "skipped") steps[id] = { state: "active" };
     } else {
-      // After release is a loop: it never ends.
+      // New Game+, the time after release, is a loop: it never ends.
       steps[id] = id === "live" ? { state: "active" } : { state: to, at: now };
       const next = PATH_STEPS[PATH_STEPS.indexOf(id) + 1];
       if (next) {

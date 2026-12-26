@@ -7,6 +7,8 @@ import * as m from "@shared/i18n/messages.generated";
 type Words<T extends string> = Record<T, () => string>;
 type One<K extends keyof PathAnswers> = Extract<NonNullable<PathAnswers[K]>, string>;
 
+// i18n-exempt: a word players know from games, the same in every language
+const NEW_GAME_PLUS = () => "New Game+";
 export const STEP_WORDS: Words<PathStepId> = {
   idea: m.gameStepIdea,
   prototype: m.gameStepPrototype,
@@ -15,7 +17,7 @@ export const STEP_WORDS: Words<PathStepId> = {
   build: m.gameStepBuild,
   polish: m.gameStepPolish,
   release: m.gameStepRelease,
-  live: m.gameStepLive,
+  live: NEW_GAME_PLUS,
 };
 export const PART_WORDS: Words<PathPartId> = {
   you: m.gamePartYou,

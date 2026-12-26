@@ -142,7 +142,7 @@ function StepBar() {
                 data-state={stateOf(journey, id)}
                 aria-current={id === at ? "step" : undefined}
                 aria-label={said(id)}
-                title={said(id)}
+                title={id === "live" ? `${said(id)}. ${m.gameLiveWhy()}` : said(id)}
                 disabled={!open}
                 onClick={() => openGameStep(id)}
               >
@@ -319,6 +319,10 @@ function PlanReady({ heading }: { heading: HeadingRef }) {
       </h1>
       {journey.answers.pitch && <p className="fm-game-pitch">{journey.answers.pitch}</p>}
       <p className="fm-game-why">{m.gamePlanWhy()}</p>
+      <p className="fm-game-part" data-game-last-step="">
+        <span>{STEP_WORDS.live()}</span>
+        <span>{m.gameLiveWhy()}</span>
+      </p>
       <p className="fm-game-small">{m.gameFilesAt({ folder })}</p>
       {ownPages.length > 0 && (
         <p className="fm-game-small">{m.gameOwnPages({ pages: ownPages.join(", ") })}</p>

@@ -2954,6 +2954,7 @@
     <string name="gameLevelsAllNew">这些对我来说都是新的</string>
     <string name="gameLevelsTitle">你以前做过什么？</string>
     <string name="gameLevelsWhy">这决定我解释多少。游戏的质量不会变。</string>
+    <string name="gameLiveWhy">发布之后，你倾听玩家的意见，修复问题，并加入新内容。在很多游戏里，New Game+ 指通关一次后，带着已获得的一切继续玩。</string>
     <string name="gameLoadFailed">我无法打开这个游戏。请重试。</string>
     <string name="gameLook2d">平面，2D</string>
     <string name="gameLook3d">风格简单的 3D</string>
@@ -3081,7 +3082,6 @@
     <string name="gameStepBuild">制作</string>
     <string name="gameStepDemo">演示版</string>
     <string name="gameStepIdea">想法</string>
-    <string name="gameStepLive">发布之后</string>
     <string name="gameStepOf">第 %1$s 步，共 %2$s 步</string>
     <string name="gameStepPlan">计划</string>
     <string name="gameStepPolish">打磨</string>

@@ -3058,6 +3058,7 @@
     <string name="gameLevelsAllNew">All of this is new to me</string>
     <string name="gameLevelsTitle">What have you done before?</string>
     <string name="gameLevelsWhy">This sets how much I explain. The quality of your game stays the same.</string>
+    <string name="gameLiveWhy">After release, you listen to players, fix things and add more. In many games, New Game+ means you finished once and play on with all you have earned.</string>
     <string name="gameLoadFailed">I could not open this game. Please try again.</string>
     <string name="gameLook2d">Flat, 2D</string>
     <string name="gameLook3d">3D with a simple style</string>
@@ -3185,7 +3186,6 @@
     <string name="gameStepBuild">Build</string>
     <string name="gameStepDemo">Demo</string>
     <string name="gameStepIdea">Idea</string>
-    <string name="gameStepLive">After release</string>
     <string name="gameStepOf">Step %1$s of %2$s</string>
     <string name="gameStepPlan">Plan</string>
     <string name="gameStepPolish">Polish</string>

@@ -145,6 +145,7 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       );
       await page.locator("[data-game-go-on]").click();
       await expect(page.locator('[data-game-ask="plan"]')).toBeVisible();
+      await expect(page.getByText(m.gameLiveWhy())).toBeVisible();
       await picture(page, "11-plan");
     });
     await test.step("the plan is in the game's own project and its history", async () => {

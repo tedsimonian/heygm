@@ -2954,6 +2954,7 @@
     <string name="gameLevelsAllNew">전부 처음이에요</string>
     <string name="gameLevelsTitle">전에 무엇을 해 봤나요?</string>
     <string name="gameLevelsWhy">얼마나 설명할지 정해요. 게임의 품질은 똑같아요.</string>
+    <string name="gameLiveWhy">출시한 뒤에는 플레이어의 말을 듣고, 고치고, 새로운 것을 더해요. 많은 게임에서 New Game+는 한 번 끝낸 뒤 얻은 것을 그대로 가지고 이어서 하는 거예요.</string>
     <string name="gameLoadFailed">이 게임을 열지 못했어요. 다시 시도하세요.</string>
     <string name="gameLook2d">평면, 2D</string>
     <string name="gameLook3d">단순한 스타일의 3D</string>
@@ -3081,7 +3082,6 @@
     <string name="gameStepBuild">제작</string>
     <string name="gameStepDemo">데모</string>
     <string name="gameStepIdea">아이디어</string>
-    <string name="gameStepLive">출시 후</string>
     <string name="gameStepOf">%2$s단계 중 %1$s단계</string>
     <string name="gameStepPlan">계획</string>
     <string name="gameStepPolish">다듬기</string>

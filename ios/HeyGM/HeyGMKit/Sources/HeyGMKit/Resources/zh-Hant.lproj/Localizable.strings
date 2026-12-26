@@ -2639,6 +2639,7 @@
 "gameLevelsAllNew" = "這些對我來說都是新的";
 "gameLevelsTitle" = "你以前做過什麼？";
 "gameLevelsWhy" = "這決定我解釋多少。遊戲的品質不會變。";
+"gameLiveWhy" = "發行之後，你傾聽玩家的意見，修正問題，並加入新內容。在很多遊戲裡，New Game+ 指破關一次後，帶著已獲得的一切繼續玩。";
 "gameLoadFailed" = "我無法開啟這個遊戲。請再試一次。";
 "gameLook2d" = "平面，2D";
 "gameLook3d" = "風格簡單的 3D";
@@ -2766,7 +2767,6 @@
 "gameStepBuild" = "製作";
 "gameStepDemo" = "試玩版";
 "gameStepIdea" = "點子";
-"gameStepLive" = "發行之後";
 "gameStepOf" = "第 %1$@ 步，共 %2$@ 步";
 "gameStepPlan" = "計畫";
 "gameStepPolish" = "打磨";

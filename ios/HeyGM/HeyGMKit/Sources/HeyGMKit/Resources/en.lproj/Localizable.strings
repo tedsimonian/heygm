@@ -2639,6 +2639,7 @@
 "gameLevelsAllNew" = "All of this is new to me";
 "gameLevelsTitle" = "What have you done before?";
 "gameLevelsWhy" = "This sets how much I explain. The quality of your game stays the same.";
+"gameLiveWhy" = "After release, you listen to players, fix things and add more. In many games, New Game+ means you finished once and play on with all you have earned.";
 "gameLoadFailed" = "I could not open this game. Please try again.";
 "gameLook2d" = "Flat, 2D";
 "gameLook3d" = "3D with a simple style";
@@ -2766,7 +2767,6 @@
 "gameStepBuild" = "Build";
 "gameStepDemo" = "Demo";
 "gameStepIdea" = "Idea";
-"gameStepLive" = "After release";
 "gameStepOf" = "Step %1$@ of %2$@";
 "gameStepPlan" = "Plan";
 "gameStepPolish" = "Polish";
