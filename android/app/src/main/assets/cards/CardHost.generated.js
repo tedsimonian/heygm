@@ -101860,37 +101860,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gameAskHelp() {
     switch (currentLanguage()) {
       case "ar":
-        return `سؤال GM`;
+        return `ساعدني على الاختيار`;
       case "cs":
-        return `Zeptat se GM`;
+        return `Pomoct mi vybrat`;
       case "de":
-        return `Den GM fragen`;
+        return `Hilf mir wählen`;
       case "es":
-        return `Preguntar al GM`;
+        return `Ayúdame a elegir`;
       case "fr":
-        return `Demander au GM`;
+        return `M’aider à choisir`;
       case "ja":
-        return `GM に聞く`;
+        return `選ぶのを手伝ってもらう`;
       case "ko":
-        return `GM에게 묻기`;
+        return `고르는 것 도와주세요`;
       case "pl":
-        return `Zapytaj GM`;
+        return `Pomóż mi wybrać`;
       case "pt-BR":
-        return `Perguntar ao GM`;
+        return `Me ajude a escolher`;
       case "ru":
-        return `Спросить GM`;
+        return `Помочь мне выбрать`;
       case "vi":
-        return `Hỏi GM`;
+        return `Giúp tôi chọn`;
       case "zh-Hans":
-        return `问问 GM`;
+        return `帮我选择`;
       case "zh-Hant":
-        return `問問 GM`;
+        return `幫我選擇`;
       case "en-XA":
-        return `[Åšķ ţĥé ĜṀ ~~~~]`;
+        return `[Ĥéļþ ɱé çĥööšé ~~~~~]`;
       case "ar-XB":
-        return `‮Ask the GM‬`;
+        return `‮Help me choose‬`;
     }
-    return `Ask the GM`;
+    return `Help me choose`;
   }
   function gameBack() {
     switch (currentLanguage()) {
