@@ -140,7 +140,8 @@ export function followCrewPointer({
     let id =
       (named && !glyphTarget) || !view
         ? own
-        : (crewHit(view.frame.crew, x, y, view.scale, hoveredRef.current) ?? own);
+        : (crewHit(view.frame.crew, x, y, view.scale, hoveredRef.current ?? dismissedRef.current) ??
+          own);
     if (dismissedRef.current) {
       if (id === dismissedRef.current) id = null;
       else dismissedRef.current = null;

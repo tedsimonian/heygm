@@ -163,11 +163,11 @@ describe("a sign-in that offers more than one way in", () => {
     { id: "browser", label: "Browser login (default)" },
     { id: "device_code", label: "Device code login (headless)" },
   ];
-  /** Each button's words, and whether it is filled with the accent. */
+  /** Each button's words, and whether it is filled as the main button. */
   const buttons = (html: string) =>
     [...html.matchAll(/<button([^>]*)>(.*?)<\/button>/g)].map(([, attributes, inner]) => ({
       words: inner?.replace(/<[^>]*>/g, ""),
-      filled: /background:var\(--accent\)/.test(attributes ?? ""),
+      filled: /background:var\(--button-main\)/.test(attributes ?? ""),
     }));
 
   it("asks how to connect Codex, with the browser as the one filled button", () => {

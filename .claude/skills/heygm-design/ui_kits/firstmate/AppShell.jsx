@@ -44,7 +44,6 @@ function HomeScreen({phase,setPhase,cardIdx,setCardIdx,dismiss}){
   const showCards=phase==="working";
   const [typing,setTyping]=React.useState(false);
   const [text,setText]=React.useState("");
-  const [kick,setKick]=React.useState(0);
   const listening=phase==="recording"||(typing&&text.length>0);
   const card=DEMO_CARDS[cardIdx];
   const timerRef=React.useRef(null);
@@ -84,7 +83,7 @@ function HomeScreen({phase,setPhase,cardIdx,setCardIdx,dismiss}){
     <div ref={promptRef} style={{position:"absolute",left:"50%",bottom:96,transform:"translateX(-50%)",display:"flex",flexDirection:"column",alignItems:"center",gap:10}}>
       <VoiceInput mode={phase==="recording"?"recording":"idle"} width={560} level={0.6}
         value={text} onChange={(e)=>setText(e.target.value)}
-        onFocusChange={setTyping} onKeystroke={()=>setKick(k=>k+1)}
+        onFocusChange={setTyping}
         onAbandon={()=>setPhase(working?"working":"idle")}
         onAccept={()=>setPhase(working?"working":"idle")}
         onSubmit={submit}/>

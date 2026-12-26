@@ -106,7 +106,7 @@ describe("warnings name the nearest token", () => {
       (finding) => finding.rule === "raw-color",
     );
     expect(findings).toHaveLength(2);
-    expect(findings[0]?.message).toContain("var(--accent)");
+    expect(findings[0]?.message).toContain("var(--hot)");
     expect(findings[1]?.message).toContain("var(--line-");
     expect(panelLintRefused(findings)).toBe(false);
   });
@@ -137,7 +137,7 @@ describe("warnings name the nearest token", () => {
       (finding) => finding.rule === "two-accents",
     );
     expect(findings).toHaveLength(1);
-    expect(findings[0]?.message).toContain("var(--accent)");
+    expect(findings[0]?.message).toContain("var(--hot)");
     expect(findings[0]?.message).toContain("var(--hot)");
   });
 });

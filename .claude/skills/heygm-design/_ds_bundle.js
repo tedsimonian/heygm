@@ -1090,7 +1090,6 @@ function VoiceInput({
   onAccept,
   onSubmit,
   onFocusChange,
-  onKeystroke,
   width = 560,
   style
 }) {
@@ -1156,7 +1155,6 @@ function VoiceInput({
         onSubmit();
         return;
       }
-      onKeystroke && onKeystroke();
     },
     placeholder: keybindHint,
     style: {
@@ -1385,7 +1383,6 @@ function HomeScreen({
   const showCards = phase === "working";
   const [typing, setTyping] = React.useState(false);
   const [text, setText] = React.useState("");
-  const [kick, setKick] = React.useState(0);
   const listening = phase === "recording" || typing && text.length > 0;
   const card = DEMO_CARDS[cardIdx];
   const timerRef = React.useRef(null);
@@ -1437,9 +1434,7 @@ function HomeScreen({
     }
   }, /*#__PURE__*/React.createElement(Firstmate, {
     state: listening ? "listening" : working ? "working" : "idle",
-    size: 300,
-    level: phase === "recording" ? 0.6 : 0,
-    kick: kick
+    size: 300
   })), showCards && /*#__PURE__*/React.createElement("div", {
     style: {
       position: "absolute",
@@ -1483,7 +1478,6 @@ function HomeScreen({
     value: text,
     onChange: e => setText(e.target.value),
     onFocusChange: setTyping,
-    onKeystroke: () => setKick(k => k + 1),
     onAbandon: () => setPhase(working ? "working" : "idle"),
     onAccept: () => setPhase(working ? "working" : "idle"),
     onSubmit: submit
