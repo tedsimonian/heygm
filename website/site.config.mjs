@@ -15,6 +15,9 @@ export const base = process.env.PAGES_BASE_PATH ?? '';
 // Leave it empty while there is nothing to download, so no button leads nowhere.
 export const downloads = { windows: '', linux: '' };
 
+// The look of the whole site: one of the folders in src/looks/.
+export const look = process.env.SITE_LOOK ?? 'isles';
+
 // The languages of this site. English lives at the root. README.md says how to add one.
 export const languages = {
 	root: { label: 'English', lang: 'en' },
