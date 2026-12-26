@@ -91,6 +91,11 @@ describe("GamePaths", () => {
     await paths.change("r1", { set: { style: "paper", roughGame: "yes" } });
     expect(read("look.md")).toContain("paper cut-outs");
     expect(read("concept.md")).toContain("- **Core game loop:** played, and people want more");
+    expect(existsSync(join(game, "release.md"))).toBe(false);
+    await paths.change("r1", { set: { comfort: ["captions"], stores: ["itch", "website"] } });
+    expect(read("release.md")).toContain("text on screen for every sound that matters");
+    expect(read("release.md")).toContain("itch.io, their own website");
+    expect(read("release.md")).toContain("never publish, post or send anything for them");
     await paths.change("r1", { clear: ["engine"] });
     expect(read("engine.md")).toContain("- **Engine:** _Not answered yet._");
   });

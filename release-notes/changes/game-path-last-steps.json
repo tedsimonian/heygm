@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "game-path-last-steps",
+      "reason": "The game path has had no release yet, and its own note now covers the last steps too."
+    }
+  ]
+}

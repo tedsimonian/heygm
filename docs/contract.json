@@ -176997,6 +176997,61 @@
                       "change",
                       "not_yet"
                     ]
+                  },
+                  "comfort": {
+                    "maxItems": 4,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "captions",
+                        "buttons",
+                        "text",
+                        "colors"
+                      ]
+                    }
+                  },
+                  "wholeGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "stores": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "itch",
+                        "steam",
+                        "epic",
+                        "googlePlay",
+                        "console",
+                        "website"
+                      ]
+                    }
+                  },
+                  "safe": {
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "crash",
+                        "feedback",
+                        "version"
+                      ]
+                    }
+                  },
+                  "released": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
                   }
                 }
               },
@@ -177503,6 +177558,61 @@
                       "change",
                       "not_yet"
                     ]
+                  },
+                  "comfort": {
+                    "maxItems": 4,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "captions",
+                        "buttons",
+                        "text",
+                        "colors"
+                      ]
+                    }
+                  },
+                  "wholeGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "stores": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "itch",
+                        "steam",
+                        "epic",
+                        "googlePlay",
+                        "console",
+                        "website"
+                      ]
+                    }
+                  },
+                  "safe": {
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "crash",
+                        "feedback",
+                        "version"
+                      ]
+                    }
+                  },
+                  "released": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
                   }
                 }
               },
@@ -177897,6 +178007,61 @@
                       "change",
                       "not_yet"
                     ]
+                  },
+                  "comfort": {
+                    "maxItems": 4,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "captions",
+                        "buttons",
+                        "text",
+                        "colors"
+                      ]
+                    }
+                  },
+                  "wholeGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "stores": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "itch",
+                        "steam",
+                        "epic",
+                        "googlePlay",
+                        "console",
+                        "website"
+                      ]
+                    }
+                  },
+                  "safe": {
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "crash",
+                        "feedback",
+                        "version"
+                      ]
+                    }
+                  },
+                  "released": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "not_yet"
+                    ]
                   }
                 },
                 "additionalProperties": false
@@ -177929,7 +178094,12 @@
                     "roughGame",
                     "gamePlan",
                     "gamePart",
-                    "demoGame"
+                    "demoGame",
+                    "comfort",
+                    "wholeGame",
+                    "stores",
+                    "safe",
+                    "released"
                   ]
                 }
               },
@@ -178377,6 +178547,61 @@
                     "enum": [
                       "yes",
                       "change",
+                      "not_yet"
+                    ]
+                  },
+                  "comfort": {
+                    "maxItems": 4,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "captions",
+                        "buttons",
+                        "text",
+                        "colors"
+                      ]
+                    }
+                  },
+                  "wholeGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "stores": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "itch",
+                        "steam",
+                        "epic",
+                        "googlePlay",
+                        "console",
+                        "website"
+                      ]
+                    }
+                  },
+                  "safe": {
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "crash",
+                        "feedback",
+                        "version"
+                      ]
+                    }
+                  },
+                  "released": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
                       "not_yet"
                     ]
                   }
@@ -178867,6 +179092,61 @@
                     "enum": [
                       "yes",
                       "change",
+                      "not_yet"
+                    ]
+                  },
+                  "comfort": {
+                    "maxItems": 4,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "captions",
+                        "buttons",
+                        "text",
+                        "colors"
+                      ]
+                    }
+                  },
+                  "wholeGame": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "change",
+                      "not_yet"
+                    ]
+                  },
+                  "stores": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "itch",
+                        "steam",
+                        "epic",
+                        "googlePlay",
+                        "console",
+                        "website"
+                      ]
+                    }
+                  },
+                  "safe": {
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "crash",
+                        "feedback",
+                        "version"
+                      ]
+                    }
+                  },
+                  "released": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
                       "not_yet"
                     ]
                   }

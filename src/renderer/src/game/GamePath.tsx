@@ -30,7 +30,7 @@ import {
   step as stepBy,
   useGamePath,
 } from "./gamePathStore";
-import { CHECK_WORDS, PART_WORDS, STEP_WORDS } from "./gameWords";
+import { CHECK_WORDS, LIVE_ASKS, PART_WORDS, STEP_WORDS } from "./gameWords";
 import { Question } from "./Question";
 import "./gamePath.css";
 
@@ -61,7 +61,7 @@ export function GamePath() {
           {!game ? (
             <Games heading={heading} />
           ) : !isOpenStep(place.step) ? (
-            <WholeGame heading={heading} />
+            <AfterRelease heading={heading} />
           ) : place.question === null ? (
             <StepEnd step={place.step} heading={heading} />
           ) : (
@@ -331,38 +331,49 @@ function StepEnd({ step, heading }: { step: OpenStepId; heading: HeadingRef }) {
   );
 }
 
-/** After the last demo: the game so far, and the way on with HeyGM. */
-function WholeGame({ heading }: { heading: HeadingRef }) {
+/** New Game+: the released game, and the work that comes back again and again. */
+function AfterRelease({ heading }: { heading: HeadingRef }) {
   const game = useGamePath((s) => s.game);
+  const busy = useGamePath((s) => s.busy);
   if (!game) return null;
   const { folder, journey, ownPages, kept } = game;
   return (
     <>
       <h1 ref={heading} tabIndex={-1} className="fm-game-title">
-        {m.gamePolishTitle()}
+        {STEP_WORDS.live()}
       </h1>
       {journey.answers.pitch && <p className="fm-game-pitch">{journey.answers.pitch}</p>}
-      <p className="fm-game-why">{m.gamePolishWhy()}</p>
-      <p className="fm-game-part" data-game-last-step="">
-        <span>{STEP_WORDS.live()}</span>
-        <span>{m.gameLiveWhy()}</span>
-      </p>
+      <p className="fm-game-why">{m.gameLiveWhy()}</p>
+      <div className="fm-game-options" data-columns="3">
+        {LIVE_ASKS.map(({ id, button, draft }) => (
+          <button
+            key={id}
+            type="button"
+            className="fm-game-option"
+            data-game-ask={id}
+            onClick={() => askAbout(draft({ name: journey.name, folder }))}
+          >
+            {button()}
+          </button>
+        ))}
+      </div>
       <p className="fm-game-small">{m.gameFilesAt({ folder })}</p>
       {ownPages.length > 0 && (
         <p className="fm-game-small">{m.gameOwnPages({ pages: ownPages.join(", ") })}</p>
       )}
       {!kept && <p className="fm-game-small">{m.gameNotKept()}</p>}
       <div className="fm-game-foot">
-        <Button variant="ghost" size="lg" onClick={() => goTo("demo", null)}>
+        <Button variant="ghost" size="lg" onClick={() => goTo("release", null)}>
           {m.gameBack()}
         </Button>
         <span className="fm-game-grow" />
         <Button
           size="lg"
-          data-game-ask="polish"
-          onClick={() => askAbout(m.gameDraftPolish({ name: journey.name, folder }))}
+          pending={busy}
+          data-game-next-part=""
+          onClick={() => void buildNextPart()}
         >
-          {m.gamePolishAsk()}
+          {m.gameLiveNewPart()}
         </Button>
       </div>
     </>
