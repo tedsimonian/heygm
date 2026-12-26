@@ -596,6 +596,20 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		display: block;
 		height: clamp(8rem, 27svh, 14rem);
 	}
+	/* A step shows its name when its cartridge is in, or when someone reaches it with the keyboard. */
+	.live .map li :is(.name, .what) {
+		transition:
+			opacity 0.3s,
+			translate 0.45s cubic-bezier(0.3, 1.5, 0.6, 1),
+			background-color 0.2s;
+	}
+	.live .map li:not(.in, :focus-within) :is(.name, .what) {
+		opacity: 0;
+		translate: 0 0.75rem;
+	}
+	.live .map li:not(.in, :focus-within) {
+		pointer-events: none;
+	}
 	.live .cell > :global(img) {
 		display: none;
 	}
@@ -728,7 +742,7 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	}
 	@media (min-width: 60.01rem) and (min-height: 40rem) {
 		.live section.map {
-			height: 460vh;
+			height: 560vh;
 			align-content: start;
 			padding-block: 0;
 		}
