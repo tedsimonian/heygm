@@ -190,7 +190,10 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 			<a href={to('about/credits/')}>{t('end.credits')}</a>
 			<a href={`${repoUrl}/blob/main/LICENSE`}>{t('foot.license')}</a>
 		</nav>
-		<p class="by">{t('foot.by')} <span aria-hidden="true">·</span> <a href={to('about/credits/')}>{t('foot.base')}</a></p>
+		<p class="by">
+			<span>{t('foot.by')}<svg viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" /></svg></span>
+			<a href={to('about/credits/')}>{t('foot.base')}</a>
+		</p>
 	</footer>
 </div>
 
@@ -230,6 +233,7 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		width: 100vw;
 		margin-inline: calc(50% - 50vw);
 		margin-top: -1.5rem;
+		margin-bottom: -7.5rem; /* Covers the empty space that the docs layout leaves under a page */
 		--side: max(clamp(1.25rem, 4vw, 3rem), 50vw - 40rem);
 		--space: clamp(4rem, 8vw, 7rem);
 	}
@@ -718,10 +722,20 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		font: 700 calc(1rem * var(--type-scale)) / 1.4 var(--sl-font), system-ui, sans-serif;
 	}
 	.by {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.75rem;
 		width: 100%;
 		max-width: none;
 		margin: 0;
 		font-size: calc(1rem * var(--type-scale));
+	}
+	.by svg {
+		display: inline-block;
+		width: 1.1em;
+		margin-inline-start: 0.5em;
+		vertical-align: -0.1em;
+		fill: #e8432f;
 	}
 	.by a,
 	footer nav a {
