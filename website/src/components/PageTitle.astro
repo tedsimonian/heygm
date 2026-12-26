@@ -1,23 +1,25 @@
 ---
 // The top of a docs page: its chapter, title, short description, status and picture.
 import { Image } from 'astro:assets';
-import { pagePicture } from '../look';
+import { pagePictures } from '../look';
 import Status from './Status.astro';
 
 const { entry, id, sidebar } = Astro.locals.starlightRoute;
 const { title, description, status } = entry.data;
 const chapter = sidebar.find((g) => g.type === 'group' && g.entries.some((e) => e.type === 'link' && e.isCurrent));
 const page = entry.id.replace(/\/index$/, '').replace(/^index$/, '');
-const picture = pagePicture(page || id);
+const { images, shape } = pagePictures(page || id);
 ---
 
-<div class:list={['page-title', picture.shape]}>
+<div class:list={['page-title', shape]}>
 	<div>
 		{chapter && <p class="chapter">{chapter.label}</p>}
 		<h1 id="_top" data-page-title>{title}</h1>
 		{description && <p class="about">{description}</p>}
 	</div>
-	<Image src={picture.image} alt="" widths={picture.shape === 'wide' ? [736, 1310] : [180, 360]} sizes={picture.shape === 'wide' ? '46rem' : '11rem'} loading="eager" />
+	<div class="pictures">
+		{images.map((image, i) => <Image src={image} alt="" widths={[180, 360]} sizes="11rem" loading="eager" style={`--i:${i}`} />)}
+	</div>
 </div>
 {status && <p class="status-line"><Status is={status} /> {Astro.locals.t(`status.${status}.note`)}</p>}
 
@@ -55,14 +57,26 @@ const picture = pagePicture(page || id);
 		height: auto;
 		border-radius: var(--corner);
 	}
+	.wide .pictures {
+		display: flex;
+		gap: 0.6rem;
+	}
 	.wide img {
-		max-height: 17rem;
-		object-fit: cover;
+		flex: 1;
+		min-width: 0;
+		max-width: 11rem;
+	}
+	/* Many cartridges make one row on a computer and two on a phone. */
+	@media (max-width: 40rem) {
+		.wide .pictures {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+		}
 	}
 	/* The picture clicks into its place, like a cartridge. */
 	@media (prefers-reduced-motion: no-preference) {
-		.page-title > :last-child {
-			animation: click 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+		.pictures img {
+			animation: click 0.6s calc(var(--i) * 0.08s) cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
 		}
 		.page-title > div:first-child {
 			animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;

@@ -21,6 +21,12 @@ export default defineConfig({
 	site,
 	base: base || '/',
 	trailingSlash: 'always',
+	// Old addresses of pages that moved
+	redirects: {
+		'/journey/decide/': '/journey/try/',
+		'/journey/prove/': '/journey/make/',
+		'/journey/finish/': '/journey/release/',
+	},
 	integrations: [
 		starlight({
 			title: name,
@@ -47,7 +53,7 @@ export default defineConfig({
 				},
 				{
 					...heading('menu.journey'),
-					items: ['journey', 'journey/decide', 'journey/prove', 'journey/finish', 'journey/levels'],
+					items: ['journey', 'journey/try', 'journey/make', 'journey/release', 'journey/levels'],
 				},
 				{
 					...heading('menu.make'),

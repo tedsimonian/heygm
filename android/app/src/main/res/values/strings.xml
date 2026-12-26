@@ -8696,6 +8696,13 @@
     <string name="settingsOutsideDataDescription">Replaces the %3$s your first mate and crew read with a note, in every saved conversation, on %1$s and on the computers that run your work. It also goes on its own %2$s days after it was read.</string>
     <string name="settingsOutsideDataGoogleContent">Google content</string>
     <string name="settingsOutsideDataXContent">X content</string>
+    <string name="settingsPaidJobLimitAmountLabel">Most a paid job costs before you are asked, in dollars</string>
+    <string name="settingsPaidJobLimitDescription">For services that charge for each picture, sound or voice. You hear the likely cost every time, and are asked first above %1$s or when the price is unknown.</string>
+    <string name="settingsPaidJobLimitDescriptionOff">For services that charge for each picture, sound or voice. You hear the likely cost every time, but are asked first only when the price is unknown.</string>
+    <string name="settingsPaidJobLimitSwitchLabel">Ask before paid art or sound costs more</string>
+    <string name="settingsPaidJobLimitTitle">Ask before paid art or sound costs more than</string>
+    <string name="settingsPaidJobModelsDescription">Also when it costs less than your limit.</string>
+    <string name="settingsPaidJobModelsTitle">Ask before every new 3D model</string>
     <string name="settingsPanelsAppOnlyHides">The app\'s own panels can only be hidden</string>
     <string name="settingsPanelsBottom">Bottom</string>
     <string name="settingsPanelsCollapsed">Collapsed</string>
@@ -8786,6 +8793,7 @@
     <string name="settingsPlaceWordsInbox">inbox, notes, command line, terminal</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, shortcuts, keys</string>
     <string name="settingsPlaceWordsNotifications">notifications, alerts, banners</string>
+    <string name="settingsPlaceWordsPaidJobLimit">art, sound, music, voice, 3D model, price, paid, spending, game</string>
     <string name="settingsPlaceWordsPrivateDetails">privacy, email, IP address, key, screen sharing, streaming, recording, hide</string>
     <string name="settingsPlaceWordsPurge">delete, erase, clean up, disk space</string>
     <string name="settingsPlaceWordsReset">start over, erase, factory</string>
@@ -9228,6 +9236,8 @@
     <string name="settingsRunbookFeedbackName">Feedback</string>
     <string name="settingsRunbookFormalVerificationDescription">Check by machine, across many cases, each rule a change makes that must hold in every case. Experimental.</string>
     <string name="settingsRunbookFormalVerificationName">Formal verification</string>
+    <string name="settingsRunbookGameAssetsDescription">How to find, make, check and credit a game\'s art and sound, and say the price before a paid job.</string>
+    <string name="settingsRunbookGameAssetsName">Game art and sound</string>
     <string name="settingsRunbookGameCraftDescription">How to plan, build, test and polish a game, with a skill for each part of the work.</string>
     <string name="settingsRunbookGameCraftName">Game craft</string>
     <string name="settingsRunbookHeartbeatDescription">When work starts waiting with nothing to bring it up, or after 55 quiet minutes, your first mate looks it over, moves it on or asks you once.</string>

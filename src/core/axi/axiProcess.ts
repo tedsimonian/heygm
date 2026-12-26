@@ -1,8 +1,10 @@
 import { FEEDBACK_COMMAND } from "@shared/feedback";
+import { ASSETS_COMMAND } from "@shared/paidJobs";
 import { HEYGM_COMMAND, INBOX_COMMAND } from "../integrations/commandWords";
 import { type AppToolOp, appToolAxi } from "./appToolCommands";
 import { isAppToolCommand } from "./appToolRegistry";
 import { withAppToolWords } from "./appToolWords";
+import { type AssetsOp, assetsAxi } from "./assetCommands";
 import { browserAxi } from "./browserCommands";
 import { captainAxi, withRenamedNotice } from "./captainCommands";
 import { runTaskAxiCli, type TaskAxiCli } from "./cli";
@@ -82,6 +84,7 @@ type Connection = {
       | FilesOp
       | StopsOp
       | FeedbackOp
+      | AssetsOp
       | AppToolOp,
     input: unknown,
   ) => Promise<never>;
@@ -101,6 +104,7 @@ const TOOLS: Record<
   "heygm-files-axi": filesAxi as never,
   "heygm-stops-axi": stopsAxi as never,
   [FEEDBACK_COMMAND]: feedbackAxi as never,
+  [ASSETS_COMMAND]: assetsAxi as never,
 };
 
 const port = parentPort();

@@ -80,8 +80,8 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 
 	const gm = makeConsole();
 	const cells = [...home.querySelectorAll<HTMLElement>('[data-cell]')];
-	const carts = Array.from({ length: Math.max(cells.length, REST.length) }, (_, i) => cartridge(i, i === cells.length - 1));
-	const helper = cartridge(5);
+	const carts = Array.from({ length: Math.max(cells.length, REST.length) }, (_, i) => cartridge(Number(cells[i]?.dataset.cell ?? i), i));
+	const helper = cartridge(5, 2);
 	const sockets = cells.map(() => new THREE.Mesh(socketShape(), new THREE.MeshBasicMaterial({ transparent: true })));
 	const track = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ transparent: true }));
 	const spark = new THREE.Mesh(new THREE.PlaneGeometry(0.13, 0.13), new THREE.MeshBasicMaterial({ color: '#ffbe2e', toneMapped: false }));
@@ -369,7 +369,8 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 			slow = 0;
 			detail--;
 			if (detail === 0) sun.castShadow = false;
-			w = 0;
+			w = 0; // Makes resize() set the new number of pixels
+			resize();
 		}
 		frame(paused ? 0 : dt);
 	};

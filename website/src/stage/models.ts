@@ -59,18 +59,18 @@ const cart = {
 };
 
 /** A cartridge, 1.5 wide and 1.9 high, facing you. */
-export function cartridge(step: number, last = false) {
+export function cartridge(label: number, place: number) {
 	const g = new THREE.Group();
 	const c = canvas(124, 106);
-	drawLabel(c.getContext('2d')!, last ? LABELS.length - 1 : step % LABELS.length);
+	drawLabel(c.getContext('2d')!, label % LABELS.length);
 	const texture = pixelTexture(c);
 	texture.generateMipmaps = true;
 	texture.minFilter = THREE.LinearMipmapLinearFilter;
 	texture.anisotropy = 4;
-	const label = mesh(cart.label, new THREE.MeshStandardMaterial({ map: texture, roughness: 0.6 }));
-	label.castShadow = false;
-	const shell = last ? paint.yellow : shells[(step + Math.floor(step / 4)) % 4];
-	g.add(mesh(cart.body, shell), mesh(cart.foot, paint.ink), mesh(cart.pins, paint.gold), mesh(cart.paper, paint.cream), label);
+	const front = mesh(cart.label, new THREE.MeshStandardMaterial({ map: texture, roughness: 0.6 }));
+	front.castShadow = false;
+	const shell = shells[(place + Math.floor(place / 4)) % 4];
+	g.add(mesh(cart.body, shell), mesh(cart.foot, paint.ink), mesh(cart.pins, paint.gold), mesh(cart.paper, paint.cream), front);
 	return g;
 }
 

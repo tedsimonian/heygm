@@ -134,6 +134,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `antigravity-client.md`: crewmates, never the first mate, on a Google AI plan through the Antigravity program the person installed: its sign-in, Google's terms, models and allowance.
 - `codex-client.md`: using a saved Codex reset through the Codex CLI the person installed.
 - `web-search.md`: the Web search list, which source a crewmate's search uses, and what each source receives.
+- `game-assets.md`: a game's art and sound: the asset folder, the checks, license rules, the limit for paid jobs and the import into engines.
 - `image-generation.md`: the Image generation list, which crewmate is served `generate_image`, and what one picture sends to OpenAI through a Codex plan or to xAI through a Grok subscription.
 - `account-evaluation.md`: signed-in account evaluations, a developer tool.
 

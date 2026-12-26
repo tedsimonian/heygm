@@ -7569,6 +7569,13 @@
 "settingsOutsideDataDescription" = "Заменяет %3$@, которое прочитали старпом и экипаж, примечанием во всех сохранённых разговорах, которые хранят %1$@ и компьютеры, выполняющие вашу работу. Кроме того, оно удаляется само через %2$@ дн. после прочтения.";
 "settingsOutsideDataGoogleContent" = "содержимое Google";
 "settingsOutsideDataXContent" = "содержимое X";
+"settingsPaidJobLimitAmountLabel" = "Сколько может стоить платная работа без вопроса (в долларах)";
+"settingsPaidJobLimitDescription" = "Для сервисов, которые берут плату за каждое изображение, звук или голос. Вы всегда узнаёте примерную стоимость, а вопрос задаётся заранее, если она выше %1$@ или цена неизвестна.";
+"settingsPaidJobLimitDescriptionOff" = "Для сервисов, которые берут плату за каждое изображение, звук или голос. Вы всегда узнаёте примерную стоимость, но вопрос задаётся заранее, только если цена неизвестна.";
+"settingsPaidJobLimitSwitchLabel" = "Спрашивать, когда платная графика или звук стоит больше";
+"settingsPaidJobLimitTitle" = "Спрашивать, когда платная графика или звук стоит больше";
+"settingsPaidJobModelsDescription" = "Даже если она стоит меньше вашего лимита.";
+"settingsPaidJobModelsTitle" = "Спрашивать перед каждой новой 3D-моделью";
 "settingsPanelsAppOnlyHides" = "Собственные панели приложения можно только скрыть";
 "settingsPanelsBottom" = "Внизу";
 "settingsPanelsCollapsed" = "Свёрнута";
@@ -7639,6 +7646,7 @@
 "settingsPlaceWordsInbox" = "входящие, заметки, командная строка, терминал";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, сочетания, клавиши";
 "settingsPlaceWordsNotifications" = "уведомления, оповещения, баннеры";
+"settingsPlaceWordsPaidJobLimit" = "графика, звук, музыка, голос, 3D-модель, цена, платно, расходы, игра";
 "settingsPlaceWordsPrivateDetails" = "конфиденциальность, почта, IP-адрес, ключ, демонстрация экрана, трансляция, запись, скрыть";
 "settingsPlaceWordsPurge" = "удалить, стереть, очистить, место на диске";
 "settingsPlaceWordsReset" = "начать заново, стереть, заводские";
@@ -8029,6 +8037,8 @@
 "settingsRunbookFeedbackName" = "Отзывы";
 "settingsRunbookFormalVerificationDescription" = "Машинно проверяйте на множестве случаев каждое правило изменения, которое должно выполняться всегда. Экспериментальное.";
 "settingsRunbookFormalVerificationName" = "Формальная верификация";
+"settingsRunbookGameAssetsDescription" = "Как находить, создавать и проверять графику и звук игры, указывать авторов и называть цену перед платной работой.";
+"settingsRunbookGameAssetsName" = "Графика и звук игры";
 "settingsRunbookGameCraftDescription" = "Как спланировать, создать, проверить и отшлифовать игру, с отдельным навыком для каждой части работы.";
 "settingsRunbookGameCraftName" = "Создание игр";
 "settingsRunbookHeartbeatDescription" = "Когда работа начинает ждать и ничто о ней не напомнит или после 55 минут затишья, ваш старпом просматривает её, продвигает дальше или один раз спрашивает вас.";

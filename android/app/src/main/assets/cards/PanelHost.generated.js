@@ -254896,6 +254896,252 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `X content`;
   }
+  function settingsPaidJobLimitAmountLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أقصى تكلفة لعمل مدفوع قبل أن تُسأل، بالدولار`;
+      case "cs":
+        return `Kolik smí placená práce nejvýš stát bez zeptání, v dolarech`;
+      case "de":
+        return `Höchstbetrag für einen bezahlten Auftrag, bevor du gefragt wirst, in Dollar`;
+      case "es":
+        return `Lo máximo que cuesta un trabajo de pago antes de preguntarte, en dólares`;
+      case "fr":
+        return `Coût maximal d’un travail payant avant de vous demander, en dollars`;
+      case "ja":
+        return `確認なしで使える有料作業の上限（ドル）`;
+      case "ko":
+        return `묻지 않고 쓸 수 있는 유료 작업의 최대 금액(달러)`;
+      case "pl":
+        return `Najwyższy koszt płatnego zlecenia, zanim padnie pytanie, w dolarach`;
+      case "pt-BR":
+        return `O máximo que um trabalho pago custa antes de perguntar a você, em dólares`;
+      case "ru":
+        return `Сколько может стоить платная работа без вопроса (в долларах)`;
+      case "vi":
+        return `Chi phí tối đa của một việc trả phí trước khi hỏi bạn, tính bằng đô la`;
+      case "zh-Hans":
+        return `付费制作在询问前最多花费的金额（美元）`;
+      case "zh-Hant":
+        return `付費製作在詢問前最多花費的金額（美元）`;
+      case "en-XA":
+        return `[Ṁöšţ á þáîð ĵöƀ çöšţš ƀéƒöŕé ýöû áŕé ášķéð, îñ ðöļļáŕš ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Most a paid job costs before you are asked, in dollars‬`;
+    }
+    return `Most a paid job costs before you are asked, in dollars`;
+  }
+  function settingsPaidJobLimitDescription(input2) {
+    const limit = input2.limit;
+    switch (currentLanguage()) {
+      case "ar":
+        return `للخدمات التي تحاسب على كل صورة أو صوت أو تعليق صوتي. ستعرف التكلفة المتوقعة في كل مرة، وستُسأل أولًا إذا تجاوزت ${limit} أو كان السعر غير معروف.`;
+      case "cs":
+        return `Pro služby, které účtují každý obrázek, zvuk nebo hlas. Pravděpodobnou cenu se dozvíte vždy a předem se zeptáme nad ${limit} nebo když cena není známá.`;
+      case "de":
+        return `Für Dienste, die jedes Bild, jeden Ton oder jede Stimme berechnen. Du erfährst immer die voraussichtlichen Kosten und wirst über ${limit} oder bei unbekanntem Preis vorher gefragt.`;
+      case "es":
+        return `Para servicios que cobran por cada imagen, sonido o voz. Siempre sabrás el costo probable, y se te preguntará antes si supera ${limit} o si no se conoce el precio.`;
+      case "fr":
+        return `Pour les services qui facturent chaque image, son ou voix. Vous connaissez toujours le coût probable, et on vous demande d’abord au-delà de ${limit} ou si le prix est inconnu.`;
+      case "ja":
+        return `画像、音、声ごとに料金がかかるサービスが対象です。費用の目安は毎回お知らせし、${limit}を超えるときや価格が不明なときは先に確認します。`;
+      case "ko":
+        return `그림, 소리, 목소리마다 요금을 받는 서비스에 적용돼요. 예상 비용은 항상 알려 드리고, ${limit}를 넘거나 가격을 모르면 먼저 물어요.`;
+      case "pl":
+        return `Dotyczy usług, które pobierają opłatę za każdy obraz, dźwięk lub głos. Zawsze poznasz prawdopodobny koszt, a pytanie padnie wcześniej powyżej ${limit} lub gdy cena jest nieznana.`;
+      case "pt-BR":
+        return `Para serviços que cobram por cada imagem, som ou voz. Você sempre fica sabendo o custo provável, e perguntamos antes acima de ${limit} ou quando o preço é desconhecido.`;
+      case "ru":
+        return `Для сервисов, которые берут плату за каждое изображение, звук или голос. Вы всегда узнаёте примерную стоимость, а вопрос задаётся заранее, если она выше ${limit} или цена неизвестна.`;
+      case "vi":
+        return `Dành cho dịch vụ tính tiền theo từng hình ảnh, âm thanh hoặc giọng nói. Bạn luôn được báo chi phí ước tính và được hỏi trước khi vượt ${limit} hoặc khi chưa rõ giá.`;
+      case "zh-Hans":
+        return `适用于按每张图片、每段声音或语音收费的服务。每次都会告诉你大致费用，超过 ${limit} 或价格未知时会先问你。`;
+      case "zh-Hant":
+        return `適用於按每張圖片、每段聲音或語音收費的服務。每次都會告訴你大致費用，超過 ${limit} 或價格不明時會先問過你。`;
+      case "en-XA":
+        return `[Ƒöŕ šéŕṽîçéš ţĥáţ çĥáŕĝé ƒöŕ éáçĥ þîçţûŕé, šöûñð öŕ ṽöîçé. Ýöû ĥéáŕ ţĥé ļîķéļý çöšţ éṽéŕý ţîɱé, áñð áŕé ášķéð ƒîŕšţ áƀöṽé ${limit} öŕ ŵĥéñ ţĥé þŕîçé îš ûñķñöŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮For services that charge for each picture, sound or voice. You hear the likely cost every time, and are asked first above ‬${limit}‮ or when the price is unknown.‬`;
+    }
+    return `For services that charge for each picture, sound or voice. You hear the likely cost every time, and are asked first above ${limit} or when the price is unknown.`;
+  }
+  function settingsPaidJobLimitDescriptionOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للخدمات التي تحاسب على كل صورة أو صوت أو تعليق صوتي. ستعرف التكلفة المتوقعة في كل مرة، لكنك لن تُسأل أولًا إلا إذا كان السعر غير معروف.`;
+      case "cs":
+        return `Pro služby, které účtují každý obrázek, zvuk nebo hlas. Pravděpodobnou cenu se dozvíte vždy, ale předem se zeptáme jen tehdy, když cena není známá.`;
+      case "de":
+        return `Für Dienste, die jedes Bild, jeden Ton oder jede Stimme berechnen. Du erfährst immer die voraussichtlichen Kosten, wirst aber nur bei unbekanntem Preis vorher gefragt.`;
+      case "es":
+        return `Para servicios que cobran por cada imagen, sonido o voz. Siempre sabrás el costo probable, pero solo se te preguntará antes si no se conoce el precio.`;
+      case "fr":
+        return `Pour les services qui facturent chaque image, son ou voix. Vous connaissez toujours le coût probable, mais on ne vous demande d’abord que si le prix est inconnu.`;
+      case "ja":
+        return `画像、音、声ごとに料金がかかるサービスが対象です。費用の目安は毎回お知らせしますが、先に確認するのは価格が不明なときだけです。`;
+      case "ko":
+        return `그림, 소리, 목소리마다 요금을 받는 서비스에 적용돼요. 예상 비용은 항상 알려 드리지만, 가격을 모를 때만 먼저 물어요.`;
+      case "pl":
+        return `Dotyczy usług, które pobierają opłatę za każdy obraz, dźwięk lub głos. Zawsze poznasz prawdopodobny koszt, ale pytanie padnie wcześniej tylko wtedy, gdy cena jest nieznana.`;
+      case "pt-BR":
+        return `Para serviços que cobram por cada imagem, som ou voz. Você sempre fica sabendo o custo provável, mas só perguntamos antes quando o preço é desconhecido.`;
+      case "ru":
+        return `Для сервисов, которые берут плату за каждое изображение, звук или голос. Вы всегда узнаёте примерную стоимость, но вопрос задаётся заранее, только если цена неизвестна.`;
+      case "vi":
+        return `Dành cho dịch vụ tính tiền theo từng hình ảnh, âm thanh hoặc giọng nói. Bạn luôn được báo chi phí ước tính, nhưng chỉ được hỏi trước khi chưa rõ giá.`;
+      case "zh-Hans":
+        return `适用于按每张图片、每段声音或语音收费的服务。每次都会告诉你大致费用，但只有价格未知时才会先问你。`;
+      case "zh-Hant":
+        return `適用於按每張圖片、每段聲音或語音收費的服務。每次都會告訴你大致費用，但只有價格不明時才會先問過你。`;
+      case "en-XA":
+        return `[Ƒöŕ šéŕṽîçéš ţĥáţ çĥáŕĝé ƒöŕ éáçĥ þîçţûŕé, šöûñð öŕ ṽöîçé. Ýöû ĥéáŕ ţĥé ļîķéļý çöšţ éṽéŕý ţîɱé, ƀûţ áŕé ášķéð ƒîŕšţ öñļý ŵĥéñ ţĥé þŕîçé îš ûñķñöŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮For services that charge for each picture, sound or voice. You hear the likely cost every time, but are asked first only when the price is unknown.‬`;
+    }
+    return `For services that charge for each picture, sound or voice. You hear the likely cost every time, but are asked first only when the price is unknown.`;
+  }
+  function settingsPaidJobLimitSwitchLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السؤال قبل زيادة تكلفة الرسوم أو الأصوات المدفوعة`;
+      case "cs":
+        return `Zeptat se, než placená grafika nebo zvuk bude stát víc`;
+      case "de":
+        return `Fragen, bevor bezahlte Grafik oder Ton mehr kostet`;
+      case "es":
+        return `Preguntar antes de que el arte o el sonido de pago cueste más`;
+      case "fr":
+        return `Demander avant que des graphismes ou sons payants coûtent plus`;
+      case "ja":
+        return `有料の画像や音声の費用が増える前に確認`;
+      case "ko":
+        return `유료 그림이나 소리에 더 쓰기 전에 묻기`;
+      case "pl":
+        return `Pytaj, zanim płatna grafika lub dźwięk będzie kosztować więcej`;
+      case "pt-BR":
+        return `Perguntar antes que arte ou som pago custe mais`;
+      case "ru":
+        return `Спрашивать, когда платная графика или звук стоит больше`;
+      case "vi":
+        return `Hỏi trước khi hình ảnh hoặc âm thanh trả phí tốn thêm`;
+      case "zh-Hans":
+        return `付费美术或声音花费更多前先询问`;
+      case "zh-Hant":
+        return `付費美術或聲音花更多錢前先問過你`;
+      case "en-XA":
+        return `[Åšķ ƀéƒöŕé þáîð áŕţ öŕ šöûñð çöšţš ɱöŕé ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask before paid art or sound costs more‬`;
+    }
+    return `Ask before paid art or sound costs more`;
+  }
+  function settingsPaidJobLimitTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السؤال قبل أن تتجاوز تكلفة الرسوم أو الأصوات المدفوعة`;
+      case "cs":
+        return `Zeptat se, než placená grafika nebo zvuk bude stát víc než`;
+      case "de":
+        return `Fragen, bevor bezahlte Grafik oder Ton mehr kostet als`;
+      case "es":
+        return `Preguntar antes de que el arte o el sonido de pago cueste más de`;
+      case "fr":
+        return `Demander avant que des graphismes ou sons payants coûtent plus de`;
+      case "ja":
+        return `有料の画像や音声がこの金額を超える前に確認`;
+      case "ko":
+        return `유료 그림이나 소리가 이 금액을 넘기 전에 묻기`;
+      case "pl":
+        return `Pytaj, zanim płatna grafika lub dźwięk będzie kosztować więcej niż`;
+      case "pt-BR":
+        return `Perguntar antes que arte ou som pago custe mais de`;
+      case "ru":
+        return `Спрашивать, когда платная графика или звук стоит больше`;
+      case "vi":
+        return `Hỏi trước khi hình ảnh hoặc âm thanh trả phí tốn hơn`;
+      case "zh-Hans":
+        return `付费美术或声音超过此金额前先询问`;
+      case "zh-Hant":
+        return `付費美術或聲音超過此金額前先問過你`;
+      case "en-XA":
+        return `[Åšķ ƀéƒöŕé þáîð áŕţ öŕ šöûñð çöšţš ɱöŕé ţĥáñ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask before paid art or sound costs more than‬`;
+    }
+    return `Ask before paid art or sound costs more than`;
+  }
+  function settingsPaidJobModelsDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حتى إذا كانت تكلفته أقل من حدّك.`;
+      case "cs":
+        return `I když stojí méně než váš limit.`;
+      case "de":
+        return `Auch wenn es weniger als dein Limit kostet.`;
+      case "es":
+        return `También cuando cuesta menos que tu límite.`;
+      case "fr":
+        return `Même s’il coûte moins que votre limite.`;
+      case "ja":
+        return `上限より安い場合も確認します。`;
+      case "ko":
+        return `한도보다 적게 들어도 물어요.`;
+      case "pl":
+        return `Także gdy kosztuje mniej niż twój limit.`;
+      case "pt-BR":
+        return `Mesmo quando custa menos que o seu limite.`;
+      case "ru":
+        return `Даже если она стоит меньше вашего лимита.`;
+      case "vi":
+        return `Kể cả khi tốn ít hơn giới hạn của bạn.`;
+      case "zh-Hans":
+        return `即使费用低于你的上限也会询问。`;
+      case "zh-Hant":
+        return `即使費用低於你的上限也會詢問。`;
+      case "en-XA":
+        return `[Åļšö ŵĥéñ îţ çöšţš ļéšš ţĥáñ ýöûŕ ļîɱîţ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Also when it costs less than your limit.‬`;
+    }
+    return `Also when it costs less than your limit.`;
+  }
+  function settingsPaidJobModelsTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السؤال قبل كل نموذج ثلاثي الأبعاد جديد`;
+      case "cs":
+        return `Zeptat se před každým novým 3D modelem`;
+      case "de":
+        return `Vor jedem neuen 3D-Modell fragen`;
+      case "es":
+        return `Preguntar antes de cada modelo 3D nuevo`;
+      case "fr":
+        return `Demander avant chaque nouveau modèle 3D`;
+      case "ja":
+        return `新しい3Dモデルを作る前に毎回確認`;
+      case "ko":
+        return `새 3D 모델을 만들 때마다 먼저 묻기`;
+      case "pl":
+        return `Pytaj przed każdym nowym modelem 3D`;
+      case "pt-BR":
+        return `Perguntar antes de cada novo modelo 3D`;
+      case "ru":
+        return `Спрашивать перед каждой новой 3D-моделью`;
+      case "vi":
+        return `Hỏi trước mỗi mô hình 3D mới`;
+      case "zh-Hans":
+        return `每次制作新的 3D 模型前先询问`;
+      case "zh-Hant":
+        return `每次製作新的 3D 模型前先問過你`;
+      case "en-XA":
+        return `[Åšķ ƀéƒöŕé éṽéŕý ñéŵ 3Ð ɱöðéļ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask before every new 3D model‬`;
+    }
+    return `Ask before every new 3D model`;
+  }
   function settingsPanelsAppOnlyHides() {
     switch (currentLanguage()) {
       case "ar":
@@ -258029,6 +258275,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮notifications, alerts, banners‬`;
     }
     return `notifications, alerts, banners`;
+  }
+  function settingsPlaceWordsPaidJobLimit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رسوم, صوت, موسيقى, تعليق صوتي, نموذج ثلاثي الأبعاد, سعر, مدفوع, إنفاق, لعبة`;
+      case "cs":
+        return `grafika, zvuk, hudba, hlas, 3D model, cena, placené, výdaje, hra`;
+      case "de":
+        return `Grafik, Ton, Musik, Stimme, 3D-Modell, Preis, bezahlt, Ausgaben, Spiel`;
+      case "es":
+        return `arte, sonido, música, voz, modelo 3D, precio, de pago, gasto, juego`;
+      case "fr":
+        return `graphismes, son, musique, voix, modèle 3D, prix, payant, dépenses, jeu`;
+      case "ja":
+        return `アート, 音, 音楽, 声, 3Dモデル, 価格, 有料, 支出, ゲーム`;
+      case "ko":
+        return `그림, 소리, 음악, 목소리, 3D 모델, 가격, 유료, 지출, 게임`;
+      case "pl":
+        return `grafika, dźwięk, muzyka, głos, model 3D, cena, płatne, wydatki, gra`;
+      case "pt-BR":
+        return `arte, som, música, voz, modelo 3D, preço, pago, gastos, jogo`;
+      case "ru":
+        return `графика, звук, музыка, голос, 3D-модель, цена, платно, расходы, игра`;
+      case "vi":
+        return `hình ảnh, âm thanh, nhạc, giọng nói, mô hình 3D, giá, trả phí, chi tiêu, trò chơi`;
+      case "zh-Hans":
+        return `美术, 声音, 音乐, 语音, 3D 模型, 价格, 付费, 花费, 游戏`;
+      case "zh-Hant":
+        return `美術, 聲音, 音樂, 語音, 3D 模型, 價格, 付費, 花費, 遊戲`;
+      case "en-XA":
+        return `[áŕţ, šöûñð, ɱûšîç, ṽöîçé, 3Ð ɱöðéļ, þŕîçé, þáîð, šþéñðîñĝ, ĝáɱé ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮art, sound, music, voice, 3D model, price, paid, spending, game‬`;
+    }
+    return `art, sound, music, voice, 3D model, price, paid, spending, game`;
   }
   function settingsPlaceWordsPrivateDetails() {
     switch (currentLanguage()) {
@@ -273505,6 +273786,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Formal verification‬`;
     }
     return `Formal verification`;
+  }
+  function settingsRunbookGameAssetsDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كيفية العثور على رسوم اللعبة وأصواتها وإنشائها وفحصها ونسبها إلى أصحابها، وذكر السعر قبل أي عمل مدفوع.`;
+      case "cs":
+        return `Jak najít, vytvořit, zkontrolovat a uvést autory grafiky a zvuku hry a říct cenu před placenou prací.`;
+      case "de":
+        return `Wie man Grafik und Ton eines Spiels findet, erstellt, prüft und die Urheber nennt, und den Preis vor einem bezahlten Auftrag nennt.`;
+      case "es":
+        return `Cómo encontrar, crear, revisar y acreditar el arte y el sonido de un juego, y decir el precio antes de un trabajo de pago.`;
+      case "fr":
+        return `Comment trouver, créer, vérifier et créditer les graphismes et les sons d’un jeu, et annoncer le prix avant un travail payant.`;
+      case "ja":
+        return `ゲームのアートとサウンドを探し、作り、確認し、クレジットを付ける方法。有料の作業の前に価格を伝えます。`;
+      case "ko":
+        return `게임의 아트와 사운드를 찾고, 만들고, 확인하고, 출처를 밝히는 방법이에요. 유료 작업 전에 가격을 알려요.`;
+      case "pl":
+        return `Jak znaleźć, stworzyć, sprawdzić i podpisać grafikę i dźwięk gry oraz podać cenę przed płatnym zleceniem.`;
+      case "pt-BR":
+        return `Como encontrar, criar, verificar e creditar a arte e o som de um jogo, e dizer o preço antes de um trabalho pago.`;
+      case "ru":
+        return `Как находить, создавать и проверять графику и звук игры, указывать авторов и называть цену перед платной работой.`;
+      case "vi":
+        return `Cách tìm, tạo, kiểm tra và ghi công hình ảnh, âm thanh của trò chơi, và báo giá trước một việc trả phí.`;
+      case "zh-Hans":
+        return `如何寻找、制作、检查游戏的美术与声音并注明来源，以及在付费制作前说明价格。`;
+      case "zh-Hant":
+        return `如何尋找、製作、檢查遊戲的美術與聲音並註明來源，以及在付費製作前說明價格。`;
+      case "en-XA":
+        return `[Ĥöŵ ţö ƒîñð, ɱáķé, çĥéçķ áñð çŕéðîţ á ĝáɱé'š áŕţ áñð šöûñð, áñð šáý ţĥé þŕîçé ƀéƒöŕé á þáîð ĵöƀ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How to find, make, check and credit a game's art and sound, and say the price before a paid job.‬`;
+    }
+    return `How to find, make, check and credit a game's art and sound, and say the price before a paid job.`;
+  }
+  function settingsRunbookGameAssetsName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رسوم اللعبة وأصواتها`;
+      case "cs":
+        return `Grafika a zvuk hry`;
+      case "de":
+        return `Spielgrafik und Ton`;
+      case "es":
+        return `Arte y sonido del juego`;
+      case "fr":
+        return `Graphismes et sons du jeu`;
+      case "ja":
+        return `ゲームのアートとサウンド`;
+      case "ko":
+        return `게임 아트와 사운드`;
+      case "pl":
+        return `Grafika i dźwięk gry`;
+      case "pt-BR":
+        return `Arte e som do jogo`;
+      case "ru":
+        return `Графика и звук игры`;
+      case "vi":
+        return `Hình ảnh và âm thanh trò chơi`;
+      case "zh-Hans":
+        return `游戏美术与声音`;
+      case "zh-Hant":
+        return `遊戲美術與聲音`;
+      case "en-XA":
+        return `[Ĝáɱé áŕţ áñð šöûñð ~~~~~~]`;
+      case "ar-XB":
+        return `‮Game art and sound‬`;
+    }
+    return `Game art and sound`;
   }
   function settingsRunbookGameCraftDescription() {
     switch (currentLanguage()) {
@@ -354071,6 +354422,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsOutsideDataDescription,
     settingsOutsideDataGoogleContent,
     settingsOutsideDataXContent,
+    settingsPaidJobLimitAmountLabel,
+    settingsPaidJobLimitDescription,
+    settingsPaidJobLimitDescriptionOff,
+    settingsPaidJobLimitSwitchLabel,
+    settingsPaidJobLimitTitle,
+    settingsPaidJobModelsDescription,
+    settingsPaidJobModelsTitle,
     settingsPanelsAppOnlyHides,
     settingsPanelsBottom,
     settingsPanelsCollapsed,
@@ -354146,6 +354504,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPlaceWordsInbox,
     settingsPlaceWordsKeyboardPreset,
     settingsPlaceWordsNotifications,
+    settingsPlaceWordsPaidJobLimit,
     settingsPlaceWordsPrivateDetails,
     settingsPlaceWordsPurge,
     settingsPlaceWordsReset,
@@ -354549,6 +354908,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsRunbookFeedbackName,
     settingsRunbookFormalVerificationDescription,
     settingsRunbookFormalVerificationName,
+    settingsRunbookGameAssetsDescription,
+    settingsRunbookGameAssetsName,
     settingsRunbookGameCraftDescription,
     settingsRunbookGameCraftName,
     settingsRunbookHeartbeatDescription,
@@ -362917,6 +363278,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsOutsideDataDescription": ["computer", "days", "what"],
     "settingsOutsideDataGoogleContent": [],
     "settingsOutsideDataXContent": [],
+    "settingsPaidJobLimitAmountLabel": [],
+    "settingsPaidJobLimitDescription": ["limit"],
+    "settingsPaidJobLimitDescriptionOff": [],
+    "settingsPaidJobLimitSwitchLabel": [],
+    "settingsPaidJobLimitTitle": [],
+    "settingsPaidJobModelsDescription": [],
+    "settingsPaidJobModelsTitle": [],
     "settingsPanelsAppOnlyHides": [],
     "settingsPanelsBottom": [],
     "settingsPanelsCollapsed": [],
@@ -362992,6 +363360,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPlaceWordsInbox": [],
     "settingsPlaceWordsKeyboardPreset": [],
     "settingsPlaceWordsNotifications": [],
+    "settingsPlaceWordsPaidJobLimit": [],
     "settingsPlaceWordsPrivateDetails": [],
     "settingsPlaceWordsPurge": [],
     "settingsPlaceWordsReset": [],
@@ -363395,6 +363764,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsRunbookFeedbackName": [],
     "settingsRunbookFormalVerificationDescription": [],
     "settingsRunbookFormalVerificationName": [],
+    "settingsRunbookGameAssetsDescription": [],
+    "settingsRunbookGameAssetsName": [],
     "settingsRunbookGameCraftDescription": [],
     "settingsRunbookGameCraftName": [],
     "settingsRunbookHeartbeatDescription": [],
