@@ -3310,6 +3310,12 @@
     <string name="gameLookTitle">Она плоская или с глубиной?</string>
     <string name="gameLookWhy">Плоские игры рисовать быстрее. Играм с глубиной нужны модели.</string>
     <string name="gameLoopWhy">После каждого демо при необходимости меняйте план и делайте следующую часть. Идите дальше, когда вся игра собрана.</string>
+    <string name="gameMapAgain">После каждого демо делайте следующую часть.</string>
+    <string name="gameMapHere">Вы здесь</string>
+    <string name="gameMapHide">Скрыть карту</string>
+    <string name="gameMapLater">Будет позже</string>
+    <string name="gameMapShow">Показать карту</string>
+    <string name="gameMapTitle">Путь к вашей игре</string>
     <string name="gameMissingNote">Можно идти дальше. То, чего не хватает, останется отмеченным, и к нему можно вернуться.</string>
     <string name="gameMultiplayerNote">Игру по сети с другими людьми сделать намного труднее. Для первой игры начните с одного игрока или одного экрана.</string>
     <string name="gameMyPick">Мой совет</string>

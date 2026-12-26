@@ -2998,6 +2998,12 @@
     <string name="gameLookTitle">平面ですか、それとも奥行きがありますか？</string>
     <string name="gameLookWhy">平面のゲームは早く描けます。奥行きのあるゲームにはモデルが必要です。</string>
     <string name="gameLoopWhy">デモのたびに、必要なら計画を直して次の部分を作ります。ゲーム全体ができたら先へ進みます。</string>
+    <string name="gameMapAgain">デモのたびに、次の部分を作ります。</string>
+    <string name="gameMapHere">現在地</string>
+    <string name="gameMapHide">マップを隠す</string>
+    <string name="gameMapLater">あとで</string>
+    <string name="gameMapShow">マップを表示</string>
+    <string name="gameMapTitle">ゲーム完成までの道</string>
     <string name="gameMissingNote">このまま進めます。足りないものには印が残るので、あとで戻れます。</string>
     <string name="gameMultiplayerNote">オンラインでほかの人と遊べるようにするのは、ずっと難しくなります。最初のゲームは 1 人用か、1 つの画面で遊ぶ形から始めましょう。</string>
     <string name="gameMyPick">おすすめ</string>

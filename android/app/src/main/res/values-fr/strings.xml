@@ -3206,6 +3206,12 @@
     <string name="gameLookTitle">Est-il plat ou a-t-il de la profondeur ?</string>
     <string name="gameLookWhy">Les jeux plats se dessinent plus vite. Les jeux en profondeur demandent des modèles.</string>
     <string name="gameLoopWhy">Après chaque démo, changez le plan si nécessaire, puis construisez la partie suivante. Continuez quand le jeu entier est construit.</string>
+    <string name="gameMapAgain">Après chaque démo, construisez la partie suivante.</string>
+    <string name="gameMapHere">Vous êtes ici</string>
+    <string name="gameMapHide">Masquer la carte</string>
+    <string name="gameMapLater">Plus tard</string>
+    <string name="gameMapShow">Afficher la carte</string>
+    <string name="gameMapTitle">Le chemin vers votre jeu</string>
     <string name="gameMissingNote">Vous pouvez continuer. Ce qui manque reste signalé pour que vous puissiez y revenir.</string>
     <string name="gameMultiplayerNote">Jouer en ligne avec d’autres est bien plus difficile à construire. Pour un premier jeu, commencez en solo ou sur un seul écran.</string>
     <string name="gameMyPick">Mon choix</string>

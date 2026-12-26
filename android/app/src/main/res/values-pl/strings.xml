@@ -3310,6 +3310,12 @@
     <string name="gameLookTitle">Jest płaska czy ma głębię?</string>
     <string name="gameLookWhy">Płaskie gry rysuje się szybciej. Gry z głębią potrzebują modeli.</string>
     <string name="gameLoopWhy">Po każdym demo zmień plan, jeśli trzeba, i zbuduj następną część. Idź dalej, gdy cała gra jest zbudowana.</string>
+    <string name="gameMapAgain">Po każdym demo zbuduj następną część.</string>
+    <string name="gameMapHere">Jesteś tutaj</string>
+    <string name="gameMapHide">Ukryj mapę</string>
+    <string name="gameMapLater">Będzie później</string>
+    <string name="gameMapShow">Pokaż mapę</string>
+    <string name="gameMapTitle">Droga do twojej gry</string>
     <string name="gameMissingNote">Możesz iść dalej. To, czego brakuje, zostaje oznaczone, żeby dało się do tego wrócić.</string>
     <string name="gameMultiplayerNote">Granie z innymi przez internet jest dużo trudniejsze do zbudowania. Na pierwszą grę wybierz jednego gracza albo jeden ekran.</string>
     <string name="gameMyPick">Moja propozycja</string>

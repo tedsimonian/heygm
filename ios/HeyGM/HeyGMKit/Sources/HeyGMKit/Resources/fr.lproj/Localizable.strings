@@ -2683,6 +2683,12 @@
 "gameLookTitle" = "Est-il plat ou a-t-il de la profondeur ?";
 "gameLookWhy" = "Les jeux plats se dessinent plus vite. Les jeux en profondeur demandent des modèles.";
 "gameLoopWhy" = "Après chaque démo, changez le plan si nécessaire, puis construisez la partie suivante. Continuez quand le jeu entier est construit.";
+"gameMapAgain" = "Après chaque démo, construisez la partie suivante.";
+"gameMapHere" = "Vous êtes ici";
+"gameMapHide" = "Masquer la carte";
+"gameMapLater" = "Plus tard";
+"gameMapShow" = "Afficher la carte";
+"gameMapTitle" = "Le chemin vers votre jeu";
 "gameMissingNote" = "Vous pouvez continuer. Ce qui manque reste signalé pour que vous puissiez y revenir.";
 "gameMultiplayerNote" = "Jouer en ligne avec d’autres est bien plus difficile à construire. Pour un premier jeu, commencez en solo ou sur un seul écran.";
 "gameMyPick" = "Mon choix";

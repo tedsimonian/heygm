@@ -2683,6 +2683,12 @@
 "gameLookTitle" = "平面ですか、それとも奥行きがありますか？";
 "gameLookWhy" = "平面のゲームは早く描けます。奥行きのあるゲームにはモデルが必要です。";
 "gameLoopWhy" = "デモのたびに、必要なら計画を直して次の部分を作ります。ゲーム全体ができたら先へ進みます。";
+"gameMapAgain" = "デモのたびに、次の部分を作ります。";
+"gameMapHere" = "現在地";
+"gameMapHide" = "マップを隠す";
+"gameMapLater" = "あとで";
+"gameMapShow" = "マップを表示";
+"gameMapTitle" = "ゲーム完成までの道";
 "gameMissingNote" = "このまま進めます。足りないものには印が残るので、あとで戻れます。";
 "gameMultiplayerNote" = "オンラインでほかの人と遊べるようにするのは、ずっと難しくなります。最初のゲームは 1 人用か、1 つの画面で遊ぶ形から始めましょう。";
 "gameMyPick" = "おすすめ";

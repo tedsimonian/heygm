@@ -3518,6 +3518,12 @@
     <string name="gameLookTitle">هل هي مسطحة أم لها عمق؟</string>
     <string name="gameLookWhy">الألعاب المسطحة أسرع رسمًا. الألعاب ذات العمق تحتاج إلى نماذج.</string>
     <string name="gameLoopWhy">بعد كل عرض تجريبي غيّر الخطة إن لزم الأمر، ثم ابنِ الجزء التالي. تابع عندما يكتمل بناء اللعبة كلها.</string>
+    <string name="gameMapAgain">بعد كل عرض تجريبي، ابنِ الجزء التالي.</string>
+    <string name="gameMapHere">أنت هنا</string>
+    <string name="gameMapHide">إخفاء الخريطة</string>
+    <string name="gameMapLater">يأتي لاحقًا</string>
+    <string name="gameMapShow">إظهار الخريطة</string>
+    <string name="gameMapTitle">الطريق إلى لعبتك</string>
     <string name="gameMissingNote">يمكنك المتابعة. يبقى الناقص معلَّمًا لتعود إليه لاحقًا.</string>
     <string name="gameMultiplayerNote">اللعب مع الآخرين عبر الإنترنت أصعب بكثير في البناء. في لعبتك الأولى، ابدأ بلاعب واحد أو بشاشة واحدة.</string>
     <string name="gameMyPick">اقتراحي</string>
