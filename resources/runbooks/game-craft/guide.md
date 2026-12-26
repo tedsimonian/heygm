@@ -43,6 +43,7 @@ Work out where the game is, then name the skill to open in the helper's brief. N
   - Weak hits, screen shake, low health warning: gamedev-craft-feedback.
   - Light, glow, colors, HUD size: gamedev-craft-visual-readability.
   - Stutter, frame rate: gamedev-craft-frame-pacing.
+  - Which coding language, or moving a slow part to a faster one: game-code. Pick it yourself and say it in one sentence.
   - Choosing languages, translating, text shown as boxes or cut off: game-languages.
   - Test tools, tester reports, where players quit: gamedev-craft-playtesting.
   - Milestones, asset records, release checks, patch notes: gamedev-craft-shipping.

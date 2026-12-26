@@ -3052,12 +3052,15 @@
     <string name="gamePurposeWhy">Trò chơi cho bạn bè cần ít công sức hơn trò chơi để bán.</string>
     <string name="gameQuestionOf">Câu hỏi %1$s/%2$s</string>
     <string name="gameReadyAgain">Tìm lại</string>
+    <string name="gameReadyAsk">Tôi tìm nó được không? Tôi chỉ xem những nơi thường gặp trên máy tính này và không cài đặt gì.</string>
     <string name="gameReadyBrowser">Không cần cài gì. Nó chạy trong trình duyệt hoặc đi kèm dự án.</string>
     <string name="gameReadyFound">Tôi đã tìm thấy nó trên máy tính này.</string>
     <string name="gameReadyGet">Lấy từ nhà phát triển</string>
     <string name="gameReadyHave">Tôi có rồi</string>
+    <string name="gameReadyLook">Tìm nó</string>
     <string name="gameReadyLooking">Đang tìm...</string>
     <string name="gameReadyMissing">Tôi không thấy nó ở những nơi thường gặp. Có thể nó ở chỗ khác.</string>
+    <string name="gameReadyNeeds">%1$s cần %2$s, nên tôi tìm %2$s.</string>
     <string name="gameReadyOther">Tôi chưa có hướng dẫn cho engine này. Tôi sẽ đọc tài liệu của nó và làm một thử nghiệm nhỏ trước. Kế hoạch câu chuyện, đồ họa và âm thanh của bạn dùng được với mọi engine.</string>
     <string name="gameReadyTeach">Chỉ tôi cách cài</string>
     <string name="gameReadyTitle">%1$s có trên máy tính của bạn không?</string>

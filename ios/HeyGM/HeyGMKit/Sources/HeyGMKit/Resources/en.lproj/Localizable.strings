@@ -2737,12 +2737,15 @@
 "gamePurposeWhy" = "A game for friends needs less work than a game you sell.";
 "gameQuestionOf" = "Question %1$@ of %2$@";
 "gameReadyAgain" = "Look again";
+"gameReadyAsk" = "May I look for it? I look in the usual places on this computer and install nothing.";
 "gameReadyBrowser" = "Nothing to install. It runs in your browser or comes with the project.";
 "gameReadyFound" = "I found it on this computer.";
 "gameReadyGet" = "Get it from its makers";
 "gameReadyHave" = "I have it";
+"gameReadyLook" = "Look for it";
 "gameReadyLooking" = "Looking for it...";
 "gameReadyMissing" = "I did not find it in the usual places. It may be somewhere else.";
+"gameReadyNeeds" = "%1$@ needs %2$@, so I look for %2$@.";
 "gameReadyOther" = "I have no guide for this engine yet. I will read its manual and try a tiny test first. Your story, art and sound plans work with any engine.";
 "gameReadyTeach" = "Show me how to install it";
 "gameReadyTitle" = "Is %1$@ on your computer?";

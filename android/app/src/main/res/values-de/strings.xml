@@ -3156,12 +3156,15 @@
     <string name="gamePurposeWhy">Ein Spiel für Freunde macht weniger Arbeit als eines, das du verkaufst.</string>
     <string name="gameQuestionOf">Frage %1$s von %2$s</string>
     <string name="gameReadyAgain">Noch einmal suchen</string>
+    <string name="gameReadyAsk">Darf ich danach suchen? Ich schaue an den üblichen Orten auf diesem Computer nach und installiere nichts.</string>
     <string name="gameReadyBrowser">Nichts zu installieren. Sie läuft in deinem Browser oder kommt mit dem Projekt.</string>
     <string name="gameReadyFound">Ich habe sie auf diesem Computer gefunden.</string>
     <string name="gameReadyGet">Beim Hersteller holen</string>
     <string name="gameReadyHave">Ich habe sie</string>
+    <string name="gameReadyLook">Danach suchen</string>
     <string name="gameReadyLooking">Ich suche danach …</string>
     <string name="gameReadyMissing">An den üblichen Orten habe ich sie nicht gefunden. Vielleicht liegt sie woanders.</string>
+    <string name="gameReadyNeeds">%1$s braucht %2$s, deshalb suche ich nach %2$s.</string>
     <string name="gameReadyOther">Für diese Engine habe ich noch keine Anleitung. Ich lese zuerst ihr Handbuch und mache einen winzigen Test. Deine Pläne für Geschichte, Grafik und Ton passen zu jeder Engine.</string>
     <string name="gameReadyTeach">Zeig mir, wie ich sie installiere</string>
     <string name="gameReadyTitle">Ist %1$s auf deinem Computer?</string>

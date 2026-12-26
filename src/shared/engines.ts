@@ -30,26 +30,58 @@ export const ENGINES = [
   },
   { id: "renpy", name: "Ren'Py", needs: "program", page: "https://www.renpy.org/latest.html" },
   { id: "twine", name: "Twine", needs: "browser", page: "https://twinery.org" },
-  { id: "phaser", name: "Phaser", needs: "tool", page: "https://nodejs.org/en/download" },
-  { id: "babylonjs", name: "Babylon.js", needs: "tool", page: "https://nodejs.org/en/download" },
-  { id: "playcanvas", name: "PlayCanvas", needs: "tool", page: "https://nodejs.org/en/download" },
+  {
+    id: "phaser",
+    name: "Phaser",
+    needs: "tool",
+    tool: "Node.js",
+    page: "https://nodejs.org/en/download",
+  },
+  {
+    id: "babylonjs",
+    name: "Babylon.js",
+    needs: "tool",
+    tool: "Node.js",
+    page: "https://nodejs.org/en/download",
+  },
+  {
+    id: "playcanvas",
+    name: "PlayCanvas",
+    needs: "tool",
+    tool: "Node.js",
+    page: "https://nodejs.org/en/download",
+  },
   {
     id: "monogame",
     name: "MonoGame",
     needs: "tool",
+    tool: ".NET",
     page: "https://dotnet.microsoft.com/download",
   },
   { id: "love", name: "LÖVE", needs: "program", page: "https://love2d.org" },
-  { id: "bevy", name: "Bevy", needs: "tool", page: "https://www.rust-lang.org/tools/install" },
+  {
+    id: "bevy",
+    name: "Bevy",
+    needs: "tool",
+    tool: "Rust",
+    page: "https://www.rust-lang.org/tools/install",
+  },
 ] as const satisfies readonly {
   id: string;
   name: string;
   needs: "program" | "tool" | "browser";
+  /** The developer tool's own name, for an engine that is a library. */
+  tool?: string;
   page: string;
 }[];
 
 export type EngineId = (typeof ENGINES)[number]["id"];
 export const ENGINE_IDS = ENGINES.map((engine) => engine.id) as [EngineId, ...EngineId[]];
+const listed = (id: string): { name: string; tool?: string } | undefined =>
+  ENGINES.find((engine) => engine.id === id);
+export const isEngineId = (id: string): id is EngineId => listed(id) !== undefined;
+export const engineNameOf = (id: EngineId): string => listed(id)?.name ?? id;
+export const engineToolOf = (id: EngineId): string | undefined => listed(id)?.tool;
 export const engineIdSchema = z.enum(ENGINE_IDS);
 
 /** "not-checked" until the person lets the app look; "browser" needs nothing installed. */

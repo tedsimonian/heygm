@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { ENGINE_IDS, type EngineId, engineNameOf } from "../engines";
 import type { PathAnswers } from "./answers";
-import { ENGINE_IDS, ENGINES, type EngineId } from "./engineFacts";
+import { ENGINE_FACTS } from "./engineFacts";
 import { engineNamed, engineNotes, suggestEngines } from "./engineRules";
 
 const PC = ["windows", "linux"] as const;
@@ -81,7 +82,7 @@ describe("suggestEngines", () => {
     const { top: first, second } = suggestEngines({
       answers: { genre: "small3d", look: "3d", platforms: ["web"], features: ["physics"] },
     });
-    expect([first, second].some((id) => id && ENGINES[id].webNative)).toBe(true);
+    expect([first, second].some((id) => id && ENGINE_FACTS[id].webNative)).toBe(true);
   });
 
   it("says a tiny browser story may need no engine, and still suggests some", () => {
@@ -131,7 +132,7 @@ describe("a console game", () => {
       platforms: ["windows", "console"],
     };
     const { top: first, second } = suggestEngines({ answers });
-    for (const id of [first, second]) expect(id && ENGINES[id].targets.console).toBe(2);
+    for (const id of [first, second]) expect(id && ENGINE_FACTS[id].targets.console).toBe(2);
   });
 
   it("is told when an engine needs outside help for it, and when it cannot be made", () => {
@@ -149,6 +150,7 @@ describe("engineNamed", () => {
     ["godot", "godot"],
     ["LOVE2D", "love"],
     ["Unreal Engine 5", "unreal"],
+    ["Unreal", "unreal"],
     [" renpy ", "renpy"],
     ["Babylon.js", "babylonjs"],
   ])("knows %s", (typed, id) => {
@@ -167,6 +169,6 @@ describe("engineNamed", () => {
   it("reads a typed no", () => expect(engineNamed("no engine")).toEqual({ kind: "none" }));
   it("finds every listed engine by its own name", () => {
     for (const id of ENGINE_IDS)
-      expect(engineNamed(ENGINES[id].name)).toEqual({ kind: "listed", id });
+      expect(engineNamed(engineNameOf(id))).toEqual({ kind: "listed", id });
   });
 });

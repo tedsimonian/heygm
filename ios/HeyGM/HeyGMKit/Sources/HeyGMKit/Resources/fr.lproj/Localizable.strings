@@ -2737,12 +2737,15 @@
 "gamePurposeWhy" = "Un jeu pour des amis demande moins de travail qu’un jeu à vendre.";
 "gameQuestionOf" = "Question %1$@ sur %2$@";
 "gameReadyAgain" = "Chercher à nouveau";
+"gameReadyAsk" = "Puis-je le chercher ? Je regarde aux endroits habituels de cet ordinateur et je n’installe rien.";
 "gameReadyBrowser" = "Rien à installer. Il fonctionne dans votre navigateur ou vient avec le projet.";
 "gameReadyFound" = "Je l’ai trouvé sur cet ordinateur.";
 "gameReadyGet" = "L’obtenir chez ses créateurs";
 "gameReadyHave" = "Je l’ai";
+"gameReadyLook" = "Le chercher";
 "gameReadyLooking" = "Je le cherche…";
 "gameReadyMissing" = "Je ne l’ai pas trouvé aux endroits habituels. Il est peut-être ailleurs.";
+"gameReadyNeeds" = "%1$@ a besoin de %2$@, donc je cherche %2$@.";
 "gameReadyOther" = "Je n’ai pas encore de guide pour ce moteur. Je lirai d’abord son manuel et ferai un tout petit test. Vos plans d’histoire, de graphismes et de son vont avec tous les moteurs.";
 "gameReadyTeach" = "Me montrer comment l’installer";
 "gameReadyTitle" = "%1$@ est-il sur votre ordinateur ?";

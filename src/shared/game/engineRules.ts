@@ -1,11 +1,6 @@
+import { ENGINE_IDS, type EngineId, engineNameOf } from "../engines";
 import type { EngineChoice, PathAnswers } from "./answers";
-import {
-  ENGINE_IDS,
-  ENGINES,
-  type EngineFacts,
-  type EngineId,
-  type EngineTarget,
-} from "./engineFacts";
+import { ENGINE_FACTS, type EngineFacts, type EngineTarget } from "./engineFacts";
 
 /**
  * Which engines suit a game (docs/game-path.md, "The engine step"). Only the
@@ -102,7 +97,7 @@ export function engineScore(facts: EngineFacts, answers: PathAnswers): number {
 
 /** Orders engines nearly tied on the game by what suits the person. */
 function personalFit(id: EngineId, { answers, past = [] }: EngineQuestion): number {
-  const facts = ENGINES[id];
+  const facts = ENGINE_FACTS[id];
   let fit = past.includes(id) ? 2 : 0;
   if (answers.language && facts.langs.includes(answers.language)) fit += 1;
   if (answers.work && answers.work !== "agent") fit += facts.work[answers.work] / 5;
@@ -114,18 +109,18 @@ export const isBeginner = (answers: PathAnswers): boolean =>
   answers.levels?.code === "never" || answers.levels?.code === "little";
 
 const featureTotal = (id: EngineId) =>
-  Object.values(ENGINES[id].features).reduce((sum, v) => sum + v, 0);
+  Object.values(ENGINE_FACTS[id].features).reduce((sum, v) => sum + v, 0);
 
 export function suggestEngines(question: EngineQuestion): EngineSuggestion {
   const { answers } = question;
   const targets = targetsOf(answers);
   const noEngine = noEngineReason(answers);
-  const scored = ENGINE_IDS.filter((id) => misfits(ENGINES[id], answers).length === 0)
-    .map((id) => ({ id, score: engineScore(ENGINES[id], answers) }))
+  const scored = ENGINE_IDS.filter((id) => misfits(ENGINE_FACTS[id], answers).length === 0)
+    .map((id) => ({ id, score: engineScore(ENGINE_FACTS[id], answers) }))
     .sort((a, b) => b.score - a.score || byName(a.id, b.id));
   // An engine whose support for a needed platform is experimental goes below the solid ones.
   const isSolid = (entry: { id: EngineId; score: number }) =>
-    entry.score >= SOLID && !targets.some((target) => ENGINES[entry.id].targets[target] === 1);
+    entry.score >= SOLID && !targets.some((target) => ENGINE_FACTS[entry.id].targets[target] === 1);
   const kept = [...scored.filter(isSolid), ...scored.filter((entry) => !isSolid(entry))];
   const best = kept[0];
   if (!best) return { noEngine, top: null, second: null, also: [], close: false };
@@ -139,11 +134,14 @@ export function suggestEngines(question: EngineQuestion): EngineSuggestion {
         byName(a.id, b.id),
     );
   const top = tied[0] ?? best;
-  const others = kept.filter((entry) => ENGINES[entry.id].family !== ENGINES[top.id].family);
+  const others = kept.filter(
+    (entry) => ENGINE_FACTS[entry.id].family !== ENGINE_FACTS[top.id].family,
+  );
   let second = others[0];
   // For a browser-only game, one of the two is always built for the browser.
-  if (onlyWeb(targets) && !ENGINES[top.id].webNative)
-    second = others.find((entry) => ENGINES[entry.id].webNative && entry.score >= SOLID) ?? second;
+  if (onlyWeb(targets) && !ENGINE_FACTS[top.id].webNative)
+    second =
+      others.find((entry) => ENGINE_FACTS[entry.id].webNative && entry.score >= SOLID) ?? second;
   return {
     noEngine,
     top: top.id,
@@ -157,12 +155,12 @@ export function suggestEngines(question: EngineQuestion): EngineSuggestion {
 }
 
 function byName(a: EngineId, b: EngineId): number {
-  return ENGINES[a].name < ENGINES[b].name ? -1 : 1;
+  return engineNameOf(a) < engineNameOf(b) ? -1 : 1;
 }
 
 /** What to say about an engine for this game, worst first. */
 export function engineNotes(id: EngineId, { answers, past = [] }: EngineQuestion): EngineNote[] {
-  const facts = ENGINES[id];
+  const facts = ENGINE_FACTS[id];
   const notes = misfits(facts, answers);
   const targets = targetsOf(answers);
   for (const target of targets) {
@@ -178,7 +176,7 @@ export function engineNotes(id: EngineId, { answers, past = [] }: EngineQuestion
 
 /** What an engine does well for this game: its best features among those asked for. */
 export function engineStrengths(id: EngineId, answers: PathAnswers) {
-  const facts = ENGINES[id];
+  const facts = ENGINE_FACTS[id];
   const genre = answers.genre && answers.genre !== "not_sure" ? answers.genre : null;
   return {
     genre: genre && facts.genre[genre] >= 4 ? genre : null,
@@ -196,7 +194,7 @@ const keyOf = (name: string) =>
 const ALIASES: Record<string, EngineId> = {
   unity6: "unity",
   unity3d: "unity",
-  unrealengine: "unreal",
+  unreal: "unreal",
   unrealengine5: "unreal",
   ue5: "unreal",
   godotengine: "godot",
@@ -221,10 +219,7 @@ export function engineNamed(name: string): EngineChoice {
   const key = keyOf(name);
   if (NO_ENGINE_NAMES.has(key)) return { kind: "none" };
   const id =
-    ENGINE_IDS.find((candidate) => keyOf(ENGINES[candidate].name) === key) ??
+    ENGINE_IDS.find((candidate) => keyOf(engineNameOf(candidate)) === key) ??
     (Object.hasOwn(ALIASES, key) ? ALIASES[key] : undefined);
   return id ? { kind: "listed", id } : { kind: "other", name: name.trim() };
 }
-
-export const isEngineId = (id: string): id is EngineId =>
-  (ENGINE_IDS as readonly string[]).includes(id);

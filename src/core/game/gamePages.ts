@@ -1,6 +1,5 @@
+import { engineNameOf, isEngineId } from "@shared/engines";
 import type { EngineChoice } from "@shared/game/answers";
-import { ENGINES } from "@shared/game/engineFacts";
-import { isEngineId } from "@shared/game/engineRules";
 import type { Journey, OpenStepId } from "@shared/game/path";
 
 /**
@@ -107,7 +106,7 @@ export function engineName(choice: EngineChoice): string {
   // i18n-exempt: a page the crew reads, written in English
   if (choice.kind === "none") return "no engine, plain code";
   if (choice.kind === "other") return choice.name;
-  return isEngineId(choice.id) ? ENGINES[choice.id].name : choice.id;
+  return isEngineId(choice.id) ? engineNameOf(choice.id) : choice.id;
 }
 
 /** One line, so a person's words never open a heading or a list of their own. */

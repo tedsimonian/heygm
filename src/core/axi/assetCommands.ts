@@ -1,4 +1,4 @@
-import { resolve } from "node:path";
+import { join, resolve } from "node:path";
 import {
   ASSETS_COMMAND,
   PAID_JOB_KINDS,
@@ -15,6 +15,7 @@ import { AxiError } from "axi-sdk-js";
 import type { Finding } from "../gameAssets/checks";
 import { ENGINE_IDS } from "../gameAssets/engines";
 import { LICENSE_IDS } from "../gameAssets/licenses";
+import { drawLineup } from "../gameAssets/lineup";
 import { bringPack, scanPack } from "../gameAssets/packs";
 import {
   ASSET_KIND_NAMES,
@@ -360,6 +361,27 @@ function commands(cwd: string): Record<string, AxiCommand<AssetsConnection>> {
           changed: Object.keys(facts),
           status: record.status,
           ...(record.refusals ? { refusals: record.refusals } : {}),
+        };
+      },
+    },
+    // i18n-exempt: the assets command's answers are read by a crewmate, in English
+    lineup: {
+      usage: "lineup <name> <name> [...]",
+      description:
+        "Draw a set of sprites as plain shapes in one flat color, side by side at play size, into your evidence folder, and name pairs whose shapes nearly match. A sheet shows its first frame. It advises and changes no asset.",
+      run: async (args, connection) => {
+        const names = args.positional;
+        // i18n-exempt: the assets command's answers are read by a crewmate, in English
+        if (names.length < 2) invalid(`Usage: ${ASSETS_COMMAND} lineup <name> <name> [...]`);
+        const done = await inGame(connection, "lineup", cwd, (root, place) =>
+          drawLineup(root, names, join(place.taskFolder, "evidence")),
+        );
+        return {
+          picture: done.picture,
+          rowsLeftToRight: done.rows.map((row) => row.join(", ")),
+          alike: done.alike.length ? listedRows(done.alike) : 0,
+          // i18n-exempt: the assets command's answers are read by a crewmate, in English
+          say: "Look at the sheet yourself: a pair can pass the measure and still look alike.",
         };
       },
     },

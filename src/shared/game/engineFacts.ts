@@ -1,7 +1,9 @@
+import type { EngineId } from "../engines";
 import type { EngineFeature, GameGenre, GameLook } from "./answers";
 
 /**
- * What the engine step knows about each engine it lists, checked on
+ * What the engine step knows about each engine of the app's one list
+ * (`src/shared/engines.ts`), checked on
  * ENGINE_FACTS_AS_OF. Scores run from 0 to 5 and are judgements made from
  * the engines' own pages (docs/game-path.md, "The engine step").
  */
@@ -13,9 +15,6 @@ export type TargetSupport = 0 | 1 | 1.5 | 2;
 export type EngineWork = "agent" | "visual" | "code";
 
 export type EngineFacts = {
-  name: string;
-  /** Where the engine's own maker offers it. */
-  site: string;
   genre: Record<Exclude<GameGenre, "not_sure">, number>;
   look: Record<GameLook, number>;
   targets: Record<EngineTarget, TargetSupport>;
@@ -30,31 +29,8 @@ export type EngineFacts = {
   features: Record<EngineFeature | "level_tools" | "fast_web", number>;
 };
 
-export const ENGINE_IDS = [
-  "godot",
-  "unity",
-  "unreal",
-  "gamemaker",
-  "defold",
-  "gdevelop",
-  "construct",
-  "rpgmaker",
-  "renpy",
-  "twine",
-  "phaser",
-  "babylonjs",
-  "playcanvas",
-  "monogame",
-  "love",
-  "bevy",
-] as const;
-export type EngineId = (typeof ENGINE_IDS)[number];
-
-// i18n-exempt: product names, the same in every language
-export const ENGINES: Record<EngineId, EngineFacts> = {
+export const ENGINE_FACTS: Record<EngineId, EngineFacts> = {
   godot: {
-    name: "Godot",
-    site: "https://godotengine.org/download",
     genre: {
       story: 3,
       action2d: 5,
@@ -86,8 +62,6 @@ export const ENGINES: Record<EngineId, EngineFacts> = {
     },
   },
   unity: {
-    name: "Unity",
-    site: "https://unity.com/download",
     genre: {
       story: 3,
       action2d: 4,
@@ -119,8 +93,6 @@ export const ENGINES: Record<EngineId, EngineFacts> = {
     },
   },
   unreal: {
-    name: "Unreal",
-    site: "https://www.unrealengine.com/download",
     genre: {
       story: 1,
       action2d: 1,
@@ -152,8 +124,6 @@ export const ENGINES: Record<EngineId, EngineFacts> = {
     },
   },
   gamemaker: {
-    name: "GameMaker",
-    site: "https://gamemaker.io/en/download",
     genre: {
       story: 2,
       action2d: 5,
@@ -185,8 +155,6 @@ export const ENGINES: Record<EngineId, EngineFacts> = {
     },
   },
   defold: {
-    name: "Defold",
-    site: "https://defold.com/download/",
     genre: {
       story: 2,
       action2d: 4,
@@ -218,8 +186,6 @@ export const ENGINES: Record<EngineId, EngineFacts> = {
     },
   },
   gdevelop: {
-    name: "GDevelop",
-    site: "https://gdevelop.io/download",
     genre: {
       story: 3,
       action2d: 4,
@@ -251,8 +217,6 @@ export const ENGINES: Record<EngineId, EngineFacts> = {
     },
   },
   construct: {
-    name: "Construct 3",
-    site: "https://editor.construct.net/",
     genre: {
       story: 3,
       action2d: 4,
@@ -284,8 +248,6 @@ export const ENGINES: Record<EngineId, EngineFacts> = {
     },
   },
   rpgmaker: {
-    name: "RPG Maker MZ",
-    site: "https://www.rpgmakerweb.com/products/rpg-maker-mz",
     genre: {
       story: 3,
       action2d: 1,
@@ -317,8 +279,6 @@ export const ENGINES: Record<EngineId, EngineFacts> = {
     },
   },
   renpy: {
-    name: "Ren'Py",
-    site: "https://www.renpy.org/latest.html",
     genre: {
       story: 5,
       action2d: 0,
@@ -350,8 +310,6 @@ export const ENGINES: Record<EngineId, EngineFacts> = {
     },
   },
   twine: {
-    name: "Twine",
-    site: "https://twinery.org/",
     genre: {
       story: 4,
       action2d: 0,
@@ -383,8 +341,6 @@ export const ENGINES: Record<EngineId, EngineFacts> = {
     },
   },
   phaser: {
-    name: "Phaser",
-    site: "https://phaser.io/download",
     genre: {
       story: 2,
       action2d: 4,
@@ -416,8 +372,6 @@ export const ENGINES: Record<EngineId, EngineFacts> = {
     },
   },
   babylonjs: {
-    name: "Babylon.js",
-    site: "https://www.babylonjs.com/",
     genre: {
       story: 1,
       action2d: 1,
@@ -449,8 +403,6 @@ export const ENGINES: Record<EngineId, EngineFacts> = {
     },
   },
   playcanvas: {
-    name: "PlayCanvas",
-    site: "https://playcanvas.com/",
     genre: {
       story: 1,
       action2d: 2,
@@ -482,8 +434,6 @@ export const ENGINES: Record<EngineId, EngineFacts> = {
     },
   },
   monogame: {
-    name: "MonoGame",
-    site: "https://monogame.net/",
     genre: {
       story: 1,
       action2d: 4,
@@ -515,8 +465,6 @@ export const ENGINES: Record<EngineId, EngineFacts> = {
     },
   },
   love: {
-    name: "LÖVE",
-    site: "https://love2d.org/",
     genre: {
       story: 1,
       action2d: 4,
@@ -548,8 +496,6 @@ export const ENGINES: Record<EngineId, EngineFacts> = {
     },
   },
   bevy: {
-    name: "Bevy",
-    site: "https://bevy.org/learn/quick-start/getting-started/",
     genre: {
       story: 0,
       action2d: 3,

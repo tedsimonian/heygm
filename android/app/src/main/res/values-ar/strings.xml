@@ -3572,12 +3572,15 @@
     <string name="gamePurposeWhy">لعبة للأصدقاء تحتاج إلى عمل أقل من لعبة للبيع.</string>
     <string name="gameQuestionOf">السؤال %1$s من %2$s</string>
     <string name="gameReadyAgain">البحث مرة أخرى</string>
+    <string name="gameReadyAsk">هل أبحث عنه؟ أنظر في الأماكن المعتادة على هذا الحاسوب ولا أثبّت شيئًا.</string>
     <string name="gameReadyBrowser">لا شيء لتثبيته. يعمل في متصفحك أو يأتي مع المشروع.</string>
     <string name="gameReadyFound">وجدته على هذا الحاسوب.</string>
     <string name="gameReadyGet">الحصول عليه من صانعيه</string>
     <string name="gameReadyHave">موجود لدي</string>
+    <string name="gameReadyLook">ابحث عنه</string>
     <string name="gameReadyLooking">جارٍ البحث عنه...</string>
     <string name="gameReadyMissing">لم أجده في الأماكن المعتادة. قد يكون في مكان آخر.</string>
+    <string name="gameReadyNeeds">يحتاج %1$s إلى %2$s، لذلك أبحث عن %2$s.</string>
     <string name="gameReadyOther">ليس لدي دليل لهذا المحرك بعد. سأقرأ دليله وأجري اختبارًا صغيرًا أولًا. خطط القصة والرسوم والصوت تصلح مع أي محرك.</string>
     <string name="gameReadyTeach">عرض طريقة تثبيته</string>
     <string name="gameReadyTitle">هل %1$s على حاسوبك؟</string>

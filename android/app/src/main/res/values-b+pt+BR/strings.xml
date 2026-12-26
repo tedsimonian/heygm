@@ -3260,12 +3260,15 @@
     <string name="gamePurposeWhy">Um jogo para amigos dá menos trabalho do que um jogo para vender.</string>
     <string name="gameQuestionOf">Pergunta %1$s de %2$s</string>
     <string name="gameReadyAgain">Procurar de novo</string>
+    <string name="gameReadyAsk">Posso procurar? Olho nos lugares comuns deste computador e não instalo nada.</string>
     <string name="gameReadyBrowser">Nada para instalar. Ele roda no seu navegador ou vem com o projeto.</string>
     <string name="gameReadyFound">Encontrei neste computador.</string>
     <string name="gameReadyGet">Obter com quem o criou</string>
     <string name="gameReadyHave">Eu tenho</string>
+    <string name="gameReadyLook">Procurar</string>
     <string name="gameReadyLooking">Procurando...</string>
     <string name="gameReadyMissing">Não encontrei nos lugares de sempre. Pode estar em outro lugar.</string>
+    <string name="gameReadyNeeds">%1$s precisa de %2$s, então procuro %2$s.</string>
     <string name="gameReadyOther">Ainda não tenho um guia para este motor. Primeiro vou ler o manual dele e fazer um teste bem pequeno. Seus planos de história, arte e som funcionam com qualquer motor.</string>
     <string name="gameReadyTeach">Mostrar como instalar</string>
     <string name="gameReadyTitle">%1$s está no seu computador?</string>

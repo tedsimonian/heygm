@@ -530,7 +530,7 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
     const exactQuote = [
       templates.crewmateLine,
       "",
-      'Thank you, @contributor-184. This fits STRATEGY.md ("The feeling it aims for is calm: confidence that the work is in hand, yet they remain in control of their vision and important decisions.").',
+      'Thank you, @contributor-184. This fits STRATEGY.md ("It owns the path between what the person imagines and a game that runs.").',
       "",
       "<!-- heygm-triage v1 disposition=accepted -->",
     ].join("\n");
