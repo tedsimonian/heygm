@@ -1,3 +1,6 @@
 node_modules/
 dist/
 .astro/
+
+# The app ignores every folder called "release". These are our store pages, so keep them.
+!src/content/docs/release/
