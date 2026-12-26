@@ -101,6 +101,12 @@ test("a person has a page written, uses it, approves it and settles a clash by k
  * - Platform prerequisites: none beyond the hermetic launcher.
  * - Shared resources: none; its own userData and HOME.
  */
+/** Words the second journey puts in the story itself, and what its card must show of them. */
+const DALIA_BODY = "The last lantern keeper.";
+const CONNECTED = "lives in · Saltmere";
+const FIRST_SCENE = "The dark coast · The storm";
+const DUEL_MENDED = "Dalia raised both hands. Dalia’s lamp went out.";
+
 test("a story word shows what it is connected to and where it first appears", async () => {
   const userDataDir = scratchDir("heygm-story-");
   const db = openDatabase(userDataDir);
@@ -111,7 +117,7 @@ test("a story word shows what it is connected to and where it first appears", as
   const harbor = add({ ...emptyContent("place", "Saltmere"), body: "A town in the fog." });
   const dalia = add({
     ...emptyContent("character", "Dalia"),
-    body: "The last lantern keeper.",
+    body: DALIA_BODY,
     links: [{ to: harbor, label: "lives in" }],
   });
   const duel = add({
@@ -143,13 +149,9 @@ test("a story word shows what it is connected to and where it first appears", as
     const name = screen.locator(`[data-story-name="${dalia}"]`);
     await focusOn(name);
     await pressKey(name, "Enter");
-    await expect(card).toContainText("The last lantern keeper.");
-    await expect(card.locator('[data-story-card-part="connected"]')).toContainText(
-      "lives in · Saltmere",
-    );
-    await expect(card.locator('[data-story-card-part="first"]')).toContainText(
-      "The dark coast · The storm",
-    );
+    await expect(card).toContainText(DALIA_BODY);
+    await expect(card.locator('[data-story-card-part="connected"]')).toContainText(CONNECTED);
+    await expect(card.locator('[data-story-card-part="first"]')).toContainText(FIRST_SCENE);
     await expect(card.getByRole("button", { name: "Dalia", exact: true })).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(card).toHaveCount(0);
@@ -161,18 +163,16 @@ test("a story word shows what it is connected to and where it first appears", as
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     };
     await point("Dalia");
-    await expect(card).toContainText("The last lantern keeper.");
+    await expect(card).toContainText(DALIA_BODY);
     await page.mouse.move(2, 2);
     await expect(card).toHaveCount(0);
 
     await point("Daila");
     await card.getByRole("button", { name: m.storyCardFix() }).click();
-    await expect(screen.locator("[data-story-body]")).toHaveValue(
-      "Dalia raised both hands. Dalia’s lamp went out.",
-    );
+    await expect(screen.locator("[data-story-body]")).toHaveValue(DUEL_MENDED);
     await expect
       .poll(() => readSavedData(userDataDir, (held) => new StoryStore(held).page(duel)?.draft.body))
-      .toBe("Dalia raised both hands. Dalia’s lamp went out.");
+      .toBe(DUEL_MENDED);
 
     await point("Dalia’s");
     await card.getByRole("button", { name: "Saltmere", exact: true }).click();
