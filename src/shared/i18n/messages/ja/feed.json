@@ -258,6 +258,7 @@
     "other": "{project}: {count} 件のタスクのタグを確認しました。{missed} 件は回答がなく、未確認のままです。"
   },
   "feedUndelivered": "メッセージ未送達：{why}",
+  "feedUnknownWorkingCopiesKept": "タスクの記録には、このコンピュータにある作業コピーが 1 つも載っていないため、別の記録のものである可能性があります。作業コピーはすべて残し、ブランチも削除していません: {names}",
   "feedUnsafeDataReaderReported": "安全でないデータの読み手が報告しました。その内容は記録にあります。",
   "feedUpdated": "更新：{text}",
   "feedWorkHoursCleared": "{who}{computer} はアプリが自ら送る作業を再びいつでも引き受けます",

@@ -3073,6 +3073,7 @@
         <item quantity="other">%3$s: zkontrolovány štítky u %1$s úkolů; nezkontrolováno kvůli chybějící odpovědi: %2$s.</item>
     </plurals>
     <string name="feedUndelivered">Zpráva nedoručena: %1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">Záznam úkolů nezná žádnou z pracovních kopií na tomto počítači, takže možná není tím, ke kterému patří. Všechny zůstaly zachovány a žádná větev nebyla smazána: %1$s</string>
     <string name="feedUnsafeDataReaderReported">Čtenář nebezpečných dat podal hlášení; jeho znění je v záznamu úkolu.</string>
     <string name="feedUpdated">Aktualizováno: %1$s</string>
     <string name="feedWorkHoursCleared">%2$s%1$s znovu kdykoli přijímá práci, kterou mu aplikace sama posílá</string>

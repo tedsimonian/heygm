@@ -2452,6 +2452,7 @@
 "feedStarted" = "開始";
 "feedStopped" = "停止";
 "feedUndelivered" = "メッセージ未送達：%1$@";
+"feedUnknownWorkingCopiesKept" = "タスクの記録には、このコンピュータにある作業コピーが 1 つも載っていないため、別の記録のものである可能性があります。作業コピーはすべて残し、ブランチも削除していません: %1$@";
 "feedUnsafeDataReaderReported" = "安全でないデータの読み手が報告しました。その内容は記録にあります。";
 "feedUpdated" = "更新：%1$@";
 "feedWorkHoursCleared" = "%2$@%1$@ はアプリが自ら送る作業を再びいつでも引き受けます";

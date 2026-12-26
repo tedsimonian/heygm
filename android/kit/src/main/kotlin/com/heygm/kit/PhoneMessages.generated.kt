@@ -2560,6 +2560,7 @@ object PhoneMessages {
     fun `feedTagCheckFinished`(`count`: Int, `project`: String): String = PhoneWords.format("feedTagCheckFinished", listOf(`count`, `project`), count = `count`)
     fun `feedTagCheckFinishedMissed`(`count`: Int, `missed`: String, `project`: String): String = PhoneWords.format("feedTagCheckFinishedMissed", listOf(`count`, `missed`, `project`), count = `count`)
     fun `feedUndelivered`(`why`: String): String = PhoneWords.format("feedUndelivered", listOf(`why`))
+    fun `feedUnknownWorkingCopiesKept`(`names`: String): String = PhoneWords.format("feedUnknownWorkingCopiesKept", listOf(`names`))
     fun `feedUnsafeDataReaderReported`(): String = PhoneWords.format("feedUnsafeDataReaderReported", listOf())
     fun `feedUpdated`(`text`: String): String = PhoneWords.format("feedUpdated", listOf(`text`))
     fun `feedWorkHoursCleared`(`computer`: String, `who`: String): String = PhoneWords.format("feedWorkHoursCleared", listOf(`computer`, `who`))

@@ -2452,6 +2452,7 @@
 "feedStarted" = "Đã khởi chạy";
 "feedStopped" = "Đã dừng";
 "feedUndelivered" = "Không gửi được tin nhắn: %1$@";
+"feedUnknownWorkingCopiesKept" = "Bản ghi tác vụ không biết bản sao làm việc nào trên máy tính này, nên có thể đây không phải bản ghi của chúng. Tất cả đều được giữ lại và không nhánh nào bị xóa: %1$@";
 "feedUnsafeDataReaderReported" = "Trình đọc dữ liệu không tin cậy đã báo cáo; nội dung nằm trong hồ sơ của nó.";
 "feedUpdated" = "Đã cập nhật: %1$@";
 "feedWorkHoursCleared" = "%2$@%1$@ lại nhận công việc ứng dụng tự gửi cho nó vào bất kỳ lúc nào";

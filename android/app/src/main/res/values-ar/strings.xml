@@ -3279,6 +3279,7 @@
         <item quantity="other">%3$s: فُحصت %1$s مهمة بحثًا عن وسوم؛ و%2$s لم تتلقَّ إجابة وبقيت دون فحص.</item>
     </plurals>
     <string name="feedUndelivered">لم تُسلَّم الرسالة: %1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">لا يعرف سجل المهام أيًا من نسخ العمل على هذا الحاسوب، لذلك قد لا يكون السجل الذي تنتمي إليه. بقيت كلها محفوظة ولم يُحذف أي فرع: %1$s</string>
     <string name="feedUnsafeDataReaderReported">أرسل قارئ البيانات غير الآمنة تقريره؛ كلامه في سجله.</string>
     <string name="feedUpdated">تحديث: %1$s</string>
     <string name="feedWorkHoursCleared">%2$sيأخذ %1$s مجددًا في أي وقت العمل الذي يرسله التطبيق إليه من تلقاء نفسه</string>

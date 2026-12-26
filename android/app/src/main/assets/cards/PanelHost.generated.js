@@ -99037,6 +99037,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Message undelivered: ${why}`;
   }
+  function feedUnknownWorkingCopiesKept(input2) {
+    const names = input2.names;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يعرف سجل المهام أيًا من نسخ العمل على هذا الحاسوب، لذلك قد لا يكون السجل الذي تنتمي إليه. بقيت كلها محفوظة ولم يُحذف أي فرع: ${names}`;
+      case "cs":
+        return `Záznam úkolů nezná žádnou z pracovních kopií na tomto počítači, takže možná není tím, ke kterému patří. Všechny zůstaly zachovány a žádná větev nebyla smazána: ${names}`;
+      case "de":
+        return `Der Aufgabendatensatz kennt keine der Arbeitskopien auf diesem Computer und gehört vielleicht nicht zu ihnen. Alle bleiben erhalten und kein Branch wurde gelöscht: ${names}`;
+      case "es":
+        return `El registro de tareas no conoce ninguna de las copias de trabajo de este ordenador, así que quizá no sea el registro al que pertenecen. Se conservan todas y no se eliminó ninguna rama: ${names}`;
+      case "fr":
+        return `Le registre des tâches ne connaît aucune des copies de travail de cet ordinateur ; ce n’est peut-être pas celui dont elles dépendent. Toutes sont conservées et aucune branche n’a été supprimée : ${names}`;
+      case "ja":
+        return `タスクの記録には、このコンピュータにある作業コピーが 1 つも載っていないため、別の記録のものである可能性があります。作業コピーはすべて残し、ブランチも削除していません: ${names}`;
+      case "ko":
+        return `작업 기록에 이 컴퓨터의 작업 사본이 하나도 없어, 다른 기록에 속한 사본일 수 있습니다. 모두 그대로 두었고 분기도 삭제하지 않았습니다: ${names}`;
+      case "pl":
+        return `Rejestr zadań nie zna żadnej z kopii roboczych na tym komputerze, więc może nie być rejestrem, do którego należą. Wszystkie zostały zachowane i nie usunięto żadnej gałęzi: ${names}`;
+      case "pt-BR":
+        return `O registro de tarefas não conhece nenhuma das cópias de trabalho deste computador, então talvez não seja o registro ao qual elas pertencem. Todas foram mantidas e nenhum branch foi excluído: ${names}`;
+      case "ru":
+        return `В записях задач нет ни одной из рабочих копий на этом компьютере, поэтому, возможно, они относятся к другим записям. Все копии сохранены, и ни одна ветка не удалена: ${names}`;
+      case "vi":
+        return `Bản ghi tác vụ không biết bản sao làm việc nào trên máy tính này, nên có thể đây không phải bản ghi của chúng. Tất cả đều được giữ lại và không nhánh nào bị xóa: ${names}`;
+      case "zh-Hans":
+        return `任务记录里没有这台电脑上的任何一个工作副本，因此它可能不是这些副本所属的记录。所有副本都已保留，也没有删除任何分支：${names}`;
+      case "zh-Hant":
+        return `任務記錄裡沒有這台電腦上的任何一個工作副本，因此它可能不是這些副本所屬的記錄。所有副本都已保留，也沒有刪除任何分支：${names}`;
+      case "en-XA":
+        return `[Ţĥé ţášķ ŕéçöŕð ķñöŵš ñöñé öƒ ţĥé ŵöŕķîñĝ çöþîéš öñ ţĥîš çöɱþûţéŕ, šö îţ ɱáý ñöţ ƀé ţĥé ŕéçöŕð ţĥéý ƀéļöñĝ ţö. Åļļ öƒ ţĥéɱ áŕé ķéþţ áñð ñö ƀŕáñçĥ ŵáš ðéļéţéð: ${names} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The task record knows none of the working copies on this computer, so it may not be the record they belong to. All of them are kept and no branch was deleted: ‬${names}`;
+    }
+    return `The task record knows none of the working copies on this computer, so it may not be the record they belong to. All of them are kept and no branch was deleted: ${names}`;
+  }
   function feedUnsafeDataReaderReported() {
     switch (currentLanguage()) {
       case "ar":
@@ -349972,6 +350008,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedTagCheckFinished,
     feedTagCheckFinishedMissed,
     feedUndelivered,
+    feedUnknownWorkingCopiesKept,
     feedUnsafeDataReaderReported,
     feedUpdated,
     feedWorkHoursCleared,
@@ -358817,6 +358854,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedTagCheckFinished": ["count", "project"],
     "feedTagCheckFinishedMissed": ["count", "missed", "project"],
     "feedUndelivered": ["why"],
+    "feedUnknownWorkingCopiesKept": ["names"],
     "feedUnsafeDataReaderReported": [],
     "feedUpdated": ["text"],
     "feedWorkHoursCleared": ["computer", "who"],

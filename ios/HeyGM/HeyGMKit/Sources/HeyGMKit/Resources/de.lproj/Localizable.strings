@@ -2452,6 +2452,7 @@
 "feedStarted" = "Gestartet";
 "feedStopped" = "Gestoppt";
 "feedUndelivered" = "Nachricht nicht zugestellt: %1$@";
+"feedUnknownWorkingCopiesKept" = "Der Aufgabendatensatz kennt keine der Arbeitskopien auf diesem Computer und gehört vielleicht nicht zu ihnen. Alle bleiben erhalten und kein Branch wurde gelöscht: %1$@";
 "feedUnsafeDataReaderReported" = "Der Leser unsicherer Daten hat berichtet; seine Worte stehen in seinem Protokoll.";
 "feedUpdated" = "Aktualisiert: %1$@";
 "feedWorkHoursCleared" = "%2$@Arbeit, die die App %1$@ von sich aus schickt, geht wieder jederzeit";

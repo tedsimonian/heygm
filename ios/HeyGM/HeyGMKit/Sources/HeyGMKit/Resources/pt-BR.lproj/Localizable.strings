@@ -2452,6 +2452,7 @@
 "feedStarted" = "Iniciada";
 "feedStopped" = "Parada";
 "feedUndelivered" = "Mensagem não entregue: %1$@";
+"feedUnknownWorkingCopiesKept" = "O registro de tarefas não conhece nenhuma das cópias de trabalho deste computador, então talvez não seja o registro ao qual elas pertencem. Todas foram mantidas e nenhum branch foi excluído: %1$@";
 "feedUnsafeDataReaderReported" = "O leitor de dados não seguros relatou; as palavras dele estão no registro.";
 "feedUpdated" = "Atualizada: %1$@";
 "feedWorkHoursCleared" = "%2$@%1$@ volta a aceitar a qualquer hora o trabalho que o app envia para ele por conta própria";

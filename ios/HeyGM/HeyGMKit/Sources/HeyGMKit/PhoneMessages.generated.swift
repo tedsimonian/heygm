@@ -2560,6 +2560,7 @@ public enum PhoneMessages {
     public static func `feedTagCheckFinished`(`count`: Int, `project`: String) -> String { PhoneWords.format("feedTagCheckFinished", [`count`, `project`]) }
     public static func `feedTagCheckFinishedMissed`(`count`: Int, `missed`: String, `project`: String) -> String { PhoneWords.format("feedTagCheckFinishedMissed", [`count`, `missed`, `project`]) }
     public static func `feedUndelivered`(`why`: String) -> String { PhoneWords.format("feedUndelivered", [`why`]) }
+    public static func `feedUnknownWorkingCopiesKept`(`names`: String) -> String { PhoneWords.format("feedUnknownWorkingCopiesKept", [`names`]) }
     public static func `feedUnsafeDataReaderReported`() -> String { PhoneWords.format("feedUnsafeDataReaderReported", []) }
     public static func `feedUpdated`(`text`: String) -> String { PhoneWords.format("feedUpdated", [`text`]) }
     public static func `feedWorkHoursCleared`(`computer`: String, `who`: String) -> String { PhoneWords.format("feedWorkHoursCleared", [`computer`, `who`]) }
@@ -12820,6 +12821,7 @@ extension PhoneWords {
         "feedTagCheckFinished": ["count", "project"],
         "feedTagCheckFinishedMissed": ["count", "missed", "project"],
         "feedUndelivered": ["why"],
+        "feedUnknownWorkingCopiesKept": ["names"],
         "feedUnsafeDataReaderReported": [],
         "feedUpdated": ["text"],
         "feedWorkHoursCleared": ["computer", "who"],

@@ -276,6 +276,7 @@
     "other": "{project}: {count} tarefas verificadas quanto a etiquetas; {missed} ficaram sem resposta e continuam sem verificação."
   },
   "feedUndelivered": "Mensagem não entregue: {why}",
+  "feedUnknownWorkingCopiesKept": "O registro de tarefas não conhece nenhuma das cópias de trabalho deste computador, então talvez não seja o registro ao qual elas pertencem. Todas foram mantidas e nenhum branch foi excluído: {names}",
   "feedUnsafeDataReaderReported": "O leitor de dados não seguros relatou; as palavras dele estão no registro.",
   "feedUpdated": "Atualizada: {text}",
   "feedWorkHoursCleared": "{who}{computer} volta a aceitar a qualquer hora o trabalho que o app envia para ele por conta própria",

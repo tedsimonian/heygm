@@ -2618,6 +2618,7 @@
   {"said":{"m":"feedTagCheckFinishedMissed","a":{"count":2,"missed":"‹missed›","project":"‹project›"}},"words":"‹project›: checked 2 tasks for tags; ‹missed› got no answer and stay unchecked."},
   {"said":{"m":"feedTagCheckFinishedMissed","a":{"count":1234,"missed":"‹missed›","project":"‹project›"}},"words":"‹project›: checked 1,234 tasks for tags; ‹missed› got no answer and stay unchecked."},
   {"said":{"m":"feedUndelivered","a":{"why":"‹why›"}},"words":"Message undelivered: ‹why›"},
+  {"said":{"m":"feedUnknownWorkingCopiesKept","a":{"names":"‹names›"}},"words":"The task record knows none of the working copies on this computer, so it may not be the record they belong to. All of them are kept and no branch was deleted: ‹names›"},
   {"said":{"m":"feedUnsafeDataReaderReported"},"words":"The unsafe data reader reported; its words are on its record."},
   {"said":{"m":"feedUpdated","a":{"text":"‹text›"}},"words":"Updated: ‹text›"},
   {"said":{"m":"feedWorkHoursCleared","a":{"computer":"‹computer›","who":"‹who›"}},"words":"‹who›‹computer› takes work the app sends it on its own at any time again"},

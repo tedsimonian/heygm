@@ -267,6 +267,7 @@
     "other": "{project}: checked {count} tasks for tags; {missed} got no answer and stay unchecked."
   },
   "feedUndelivered": "Message undelivered: {why}",
+  "feedUnknownWorkingCopiesKept": "The task record knows none of the working copies on this computer, so it may not be the record they belong to. All of them are kept and no branch was deleted: {names}",
   "feedUnsafeDataReaderReported": "The unsafe data reader reported; its words are on its record.",
   "feedUpdated": "Updated: {text}",
   "feedWorkHoursCleared": "{who}{computer} takes work the app sends it on its own at any time again",

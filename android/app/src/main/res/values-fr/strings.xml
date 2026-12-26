@@ -2970,6 +2970,7 @@
         <item quantity="other">%3$s : %1$s tâches vérifiées pour les étiquettes ; %2$s sans réponse restent à vérifier.</item>
     </plurals>
     <string name="feedUndelivered">Message non remis : %1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">Le registre des tâches ne connaît aucune des copies de travail de cet ordinateur ; ce n’est peut-être pas celui dont elles dépendent. Toutes sont conservées et aucune branche n’a été supprimée : %1$s</string>
     <string name="feedUnsafeDataReaderReported">Le lecteur de données non sûres a fait son rapport ; ses mots sont sur sa fiche.</string>
     <string name="feedUpdated">Mise à jour : %1$s</string>
     <string name="feedWorkHoursCleared">%2$s%1$s prend de nouveau à toute heure le travail que l’app lui envoie d’elle-même</string>

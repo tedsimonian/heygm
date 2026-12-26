@@ -2452,6 +2452,7 @@
 "feedStarted" = "Uruchomione";
 "feedStopped" = "Zatrzymane";
 "feedUndelivered" = "Wiadomość niedostarczona: %1$@";
+"feedUnknownWorkingCopiesKept" = "Rejestr zadań nie zna żadnej z kopii roboczych na tym komputerze, więc może nie być rejestrem, do którego należą. Wszystkie zostały zachowane i nie usunięto żadnej gałęzi: %1$@";
 "feedUnsafeDataReaderReported" = "Czytnik niebezpiecznych danych złożył raport; jego słowa są w jego dzienniku.";
 "feedUpdated" = "Zaktualizowano: %1$@";
 "feedWorkHoursCleared" = "%2$@%1$@ znów przyjmuje o każdej porze pracę, którą aplikacja sama mu wysyła";

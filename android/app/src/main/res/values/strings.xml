@@ -2867,6 +2867,7 @@
         <item quantity="other">%3$s: checked %1$s tasks for tags; %2$s got no answer and stay unchecked.</item>
     </plurals>
     <string name="feedUndelivered">Message undelivered: %1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">The task record knows none of the working copies on this computer, so it may not be the record they belong to. All of them are kept and no branch was deleted: %1$s</string>
     <string name="feedUnsafeDataReaderReported">The unsafe data reader reported; its words are on its record.</string>
     <string name="feedUpdated">Updated: %1$s</string>
     <string name="feedWorkHoursCleared">%2$s%1$s takes work the app sends it on its own at any time again</string>

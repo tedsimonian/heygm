@@ -3073,6 +3073,7 @@
         <item quantity="other">%3$s: %1$s задачи проверены на метки; не получили ответа и остались непроверенными: %2$s.</item>
     </plurals>
     <string name="feedUndelivered">Сообщение не доставлено: %1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">В записях задач нет ни одной из рабочих копий на этом компьютере, поэтому, возможно, они относятся к другим записям. Все копии сохранены, и ни одна ветка не удалена: %1$s</string>
     <string name="feedUnsafeDataReaderReported">Читатель небезопасных данных отчитался; его слова — в его журнале.</string>
     <string name="feedUpdated">Обновлено: %1$s</string>
     <string name="feedWorkHoursCleared">%2$s%1$s снова берёт в любое время работу, которую приложение само ему отправляет</string>

@@ -2867,6 +2867,7 @@
         <item quantity="other">%3$s: %1$s Aufgaben auf Tags geprüft; %2$s bekamen keine Antwort und bleiben ungeprüft.</item>
     </plurals>
     <string name="feedUndelivered">Nachricht nicht zugestellt: %1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">Der Aufgabendatensatz kennt keine der Arbeitskopien auf diesem Computer und gehört vielleicht nicht zu ihnen. Alle bleiben erhalten und kein Branch wurde gelöscht: %1$s</string>
     <string name="feedUnsafeDataReaderReported">Der Leser unsicherer Daten hat berichtet; seine Worte stehen in seinem Protokoll.</string>
     <string name="feedUpdated">Aktualisiert: %1$s</string>
     <string name="feedWorkHoursCleared">%2$sArbeit, die die App %1$s von sich aus schickt, geht wieder jederzeit</string>

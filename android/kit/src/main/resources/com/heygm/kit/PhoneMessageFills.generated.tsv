@@ -2554,6 +2554,7 @@ feedStopped
 feedTagCheckFinished	count,project	count
 feedTagCheckFinishedMissed	count,missed,project	count
 feedUndelivered	why	
+feedUnknownWorkingCopiesKept	names	
 feedUnsafeDataReaderReported		
 feedUpdated	text	
 feedWorkHoursCleared	computer,who	

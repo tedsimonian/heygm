@@ -2764,6 +2764,7 @@
         <item quantity="other">%3$s：已检查 %1$s 个任务的标签；%2$s 个没有得到回答，仍未检查。</item>
     </plurals>
     <string name="feedUndelivered">消息未送达：%1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">任务记录里没有这台电脑上的任何一个工作副本，因此它可能不是这些副本所属的记录。所有副本都已保留，也没有删除任何分支：%1$s</string>
     <string name="feedUnsafeDataReaderReported">不安全数据读取者已汇报；内容在它的记录里。</string>
     <string name="feedUpdated">已更新：%1$s</string>
     <string name="feedWorkHoursCleared">%2$s%1$s 重新随时接应用自行发给它的工作</string>

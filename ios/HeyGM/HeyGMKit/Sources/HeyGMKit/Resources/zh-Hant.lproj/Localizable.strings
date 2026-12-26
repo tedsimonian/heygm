@@ -2452,6 +2452,7 @@
 "feedStarted" = "已開始";
 "feedStopped" = "已停止";
 "feedUndelivered" = "訊息未送達：%1$@";
+"feedUnknownWorkingCopiesKept" = "任務記錄裡沒有這台電腦上的任何一個工作副本，因此它可能不是這些副本所屬的記錄。所有副本都已保留，也沒有刪除任何分支：%1$@";
 "feedUnsafeDataReaderReported" = "不安全資料讀取者已回報；內容在它的紀錄裡。";
 "feedUpdated" = "已更新：%1$@";
 "feedWorkHoursCleared" = "%2$@%1$@ 重新隨時接應用程式自行傳給它的工作";

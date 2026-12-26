@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "starts-when-temporary-files-get-in-the-way",
+      "kind": "fix",
+      "area": "other",
+      "title": "The app starts again when temporary files get in the way",
+      "body": "A missing or full temporary folder no longer makes the app say your data comes from a newer version. On Windows, read-only temporary copies left from keeping a copy on another computer no longer stop the app from starting.",
+      "noPicture": "No screen changes.",
+      "noDocsSite": "It restores what the docs already describe; no page says otherwise.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

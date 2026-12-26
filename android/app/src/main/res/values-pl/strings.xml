@@ -3073,6 +3073,7 @@
         <item quantity="other">%3$s: sprawdzono %1$s zadania pod kątem etykiet; bez odpowiedzi i nadal niesprawdzone: %2$s.</item>
     </plurals>
     <string name="feedUndelivered">Wiadomość niedostarczona: %1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">Rejestr zadań nie zna żadnej z kopii roboczych na tym komputerze, więc może nie być rejestrem, do którego należą. Wszystkie zostały zachowane i nie usunięto żadnej gałęzi: %1$s</string>
     <string name="feedUnsafeDataReaderReported">Czytnik niebezpiecznych danych złożył raport; jego słowa są w jego dzienniku.</string>
     <string name="feedUpdated">Zaktualizowano: %1$s</string>
     <string name="feedWorkHoursCleared">%2$s%1$s znów przyjmuje o każdej porze pracę, którą aplikacja sama mu wysyła</string>

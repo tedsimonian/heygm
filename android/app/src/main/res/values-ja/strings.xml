@@ -2764,6 +2764,7 @@
         <item quantity="other">%3$s: %1$s 件のタスクのタグを確認しました。%2$s 件は回答がなく、未確認のままです。</item>
     </plurals>
     <string name="feedUndelivered">メッセージ未送達：%1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">タスクの記録には、このコンピュータにある作業コピーが 1 つも載っていないため、別の記録のものである可能性があります。作業コピーはすべて残し、ブランチも削除していません: %1$s</string>
     <string name="feedUnsafeDataReaderReported">安全でないデータの読み手が報告しました。その内容は記録にあります。</string>
     <string name="feedUpdated">更新：%1$s</string>
     <string name="feedWorkHoursCleared">%2$s%1$s はアプリが自ら送る作業を再びいつでも引き受けます</string>

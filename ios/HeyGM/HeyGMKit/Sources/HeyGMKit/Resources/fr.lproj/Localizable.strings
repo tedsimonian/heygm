@@ -2452,6 +2452,7 @@
 "feedStarted" = "Démarrée";
 "feedStopped" = "Arrêtée";
 "feedUndelivered" = "Message non remis : %1$@";
+"feedUnknownWorkingCopiesKept" = "Le registre des tâches ne connaît aucune des copies de travail de cet ordinateur ; ce n’est peut-être pas celui dont elles dépendent. Toutes sont conservées et aucune branche n’a été supprimée : %1$@";
 "feedUnsafeDataReaderReported" = "Le lecteur de données non sûres a fait son rapport ; ses mots sont sur sa fiche.";
 "feedUpdated" = "Mise à jour : %1$@";
 "feedWorkHoursCleared" = "%2$@%1$@ prend de nouveau à toute heure le travail que l’app lui envoie d’elle-même";

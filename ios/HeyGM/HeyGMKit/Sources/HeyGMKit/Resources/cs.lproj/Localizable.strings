@@ -2452,6 +2452,7 @@
 "feedStarted" = "Spuštěno";
 "feedStopped" = "Zastaveno";
 "feedUndelivered" = "Zpráva nedoručena: %1$@";
+"feedUnknownWorkingCopiesKept" = "Záznam úkolů nezná žádnou z pracovních kopií na tomto počítači, takže možná není tím, ke kterému patří. Všechny zůstaly zachovány a žádná větev nebyla smazána: %1$@";
 "feedUnsafeDataReaderReported" = "Čtenář nebezpečných dat podal hlášení; jeho znění je v záznamu úkolu.";
 "feedUpdated" = "Aktualizováno: %1$@";
 "feedWorkHoursCleared" = "%2$@%1$@ znovu kdykoli přijímá práci, kterou mu aplikace sama posílá";

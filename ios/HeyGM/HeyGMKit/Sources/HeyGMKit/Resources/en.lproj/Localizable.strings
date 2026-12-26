@@ -2452,6 +2452,7 @@
 "feedStarted" = "Started";
 "feedStopped" = "Stopped";
 "feedUndelivered" = "Message undelivered: %1$@";
+"feedUnknownWorkingCopiesKept" = "The task record knows none of the working copies on this computer, so it may not be the record they belong to. All of them are kept and no branch was deleted: %1$@";
 "feedUnsafeDataReaderReported" = "The unsafe data reader reported; its words are on its record.";
 "feedUpdated" = "Updated: %1$@";
 "feedWorkHoursCleared" = "%2$@%1$@ takes work the app sends it on its own at any time again";

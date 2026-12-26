@@ -2764,6 +2764,7 @@
         <item quantity="other">%3$s: 작업 %1$s개의 태그를 확인했습니다. %2$s개는 답을 받지 못해 확인되지 않은 채로 남았습니다.</item>
     </plurals>
     <string name="feedUndelivered">메시지 전달 안 됨: %1$s</string>
+    <string name="feedUnknownWorkingCopiesKept">작업 기록에 이 컴퓨터의 작업 사본이 하나도 없어, 다른 기록에 속한 사본일 수 있습니다. 모두 그대로 두었고 분기도 삭제하지 않았습니다: %1$s</string>
     <string name="feedUnsafeDataReaderReported">안전하지 않은 데이터 읽기 작업이 보고했습니다. 그 내용은 기록에 있습니다.</string>
     <string name="feedUpdated">업데이트: %1$s</string>
     <string name="feedWorkHoursCleared">%2$s%1$s이(가) 앱이 알아서 보내는 작업을 다시 언제든 맡아요</string>

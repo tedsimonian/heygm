@@ -1566,6 +1566,7 @@ A watch thread that fails or ends is opened again at the next look, which finds 
 A full copy's list of files walks the record in turns on the main thread, giving the rest of the home its turn after every 8 ms of work (`WALK_SLICE_MS`), so a computer that runs work never misses the home's answer to its ping while a large record is listed.
 A full copy and every look wait until that first list is whole: it then reads each file before a full copy does, so a change the watch missed after the full copy read a file still differs from the list at the next look.
 The home keeps the changes on its own disk, in `standby-stream/` beside the record and never part of it, until every copy has them, but never more than a full copy's size.
+What it copies there it marks writable, since Electron on Windows refuses to remove a read-only file, and a folder that will not clear is only logged (`clearStaging`), never a reason not to start.
 
 ### A full copy
 
@@ -1581,6 +1582,9 @@ so each file's size and SHA-256 are those of the bytes that crossed,
 which the full copy then names;
 a file gone since it was listed crosses empty,
 and the stream's next change of it says it went.
+A file that is there but does not read, such as one another program holds on Windows, never crosses as empty or as gone (`isUnread`, `src/core/standby/staging.ts`):
+the full copy is tried again and leaves out one its list could not read,
+and a change of it is tried again `UNREAD_TRIES` times, then each copy keeps the version it had.
 The computer keeps each file as a blob by its hash only once every file of the order matched its size and hash, and refuses the whole order otherwise.
 A blob that crosses in pieces is checked against its hash once its last piece is written, read in pieces, since Node reads no file over 2 GiB whole.
 A computer from before takes each file as a blob of its own with `inf:standby:piece`, several files on their way at once.

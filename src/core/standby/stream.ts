@@ -49,15 +49,15 @@ import {
   type WalkOptions,
 } from "../homeMove/record";
 import { hostPlatform } from "../platform";
-import { privateCopyApart } from "../storage/privateCopyApart";
 import type { LogFolding } from "../storage/sqliteThread";
-import { type CopyFile, CopySender, CopyStopped } from "./copyPacks";
+import { type CopyFile, CopySender, CopyStopped, FileUnread } from "./copyPacks";
 import { packPages } from "./keeper";
 import { Endings, type Known, knownFile } from "./known";
 import { type PagesChange, type PagesDatabase, StandbyLogs } from "./logs";
 import { LookThread, recordPlaces, type SeenFile } from "./lookThread";
 import { STANDBYS_FILE, type Standbys, standbysSchema } from "./named";
 import { copyPinned, pinRead } from "./pinnedCopy";
+import { clearStaging, isUnread, stagedCopy } from "./staging";
 import { type WatchHeard, type WatchPlace, WatchThread, watchHere } from "./watchThread";
 
 /** What the home's side of keeping copies needs from the core. */
@@ -163,6 +163,9 @@ const PIECE = PLACED_COPY_CHUNK_BYTES;
  * reads only each file's size and time, on the record's own thread.
  */
 const RESCAN_MS = 60_000;
+
+/** How many times a changed file that would not read is tried again before the copy goes on without it. */
+const UNREAD_TRIES = 3;
 /**
  * How long the home first waits before asking a computer that cannot keep a
  * copy yet, or one that refused, again; each failure in a row doubles it, to
@@ -233,6 +236,8 @@ export class StandbyStream {
    * file shares its entry while they agree.
    */
   private readonly known = new Map<string, Known & { mtimeMs: number }>();
+  /** How many times in a row each file that is there would not read (`unreadChange`). */
+  private readonly unread = new Map<string, number>();
   /** The ends of the file contents read or grown most recently, which every copy shares. */
   private readonly endings = new Endings();
   private flushing = false;
@@ -640,7 +645,7 @@ export class StandbyStream {
   private activate(): void {
     if (this.active || this.disposed) return;
     this.active = true;
-    rmSync(this.host.stagingDir, { recursive: true, force: true });
+    clearStaging(this.host.stagingDir, this.host.log);
     mkdirSync(join(this.host.stagingDir, "log"), { recursive: true, mode: 0o700 });
     this.stream = randomUUID();
     this.seq = 0;
@@ -699,7 +704,7 @@ export class StandbyStream {
     this.logs.giveBack();
     this.entries = [];
     this.keptBytes = 0;
-    rmSync(this.host.stagingDir, { recursive: true, force: true });
+    clearStaging(this.host.stagingDir, this.host.log);
   }
 
   private abs(path: string): string {
@@ -1297,7 +1302,8 @@ export class StandbyStream {
       const facts = lstatSync(abs);
       if (!facts.isFile()) throw new Error("not a file");
       size = facts.size;
-    } catch {
+    } catch (error) {
+      if (isUnread(error)) return this.unreadChange(entry.path, error);
       sentNow.set(entry.path, null);
       return { kind: "gone", ...base };
     }
@@ -1336,10 +1342,12 @@ export class StandbyStream {
       let data: Buffer;
       try {
         data = await readFile(abs);
-      } catch {
+      } catch (error) {
+        if (isUnread(error)) return this.unreadChange(entry.path, error);
         sentNow.set(entry.path, null);
         return { kind: "gone", ...base };
       }
+      this.unread.delete(entry.path);
       const known = this.endings.of(data);
       if (before?.sha256 === known.sha256) return null;
       sentNow.set(entry.path, known);
@@ -1350,11 +1358,13 @@ export class StandbyStream {
     mkdirSync(dirname(own), { recursive: true, mode: 0o700 });
     try {
       try {
-        await privateCopyApart(abs, own);
-      } catch {
+        await stagedCopy(abs, own);
+      } catch (error) {
+        if (isUnread(error)) return this.unreadChange(entry.path, error);
         sentNow.set(entry.path, null);
         return { kind: "gone", ...base };
       }
+      this.unread.delete(entry.path);
       const known = await this.endings.ofFile(own);
       if (before?.sha256 === known.sha256) return null;
       sentNow.set(entry.path, known);
@@ -1363,6 +1373,20 @@ export class StandbyStream {
     } finally {
       rmSync(own, { force: true });
     }
+  }
+
+  /**
+   * A file that is there but would not read: never told as gone, which would take a good earlier
+   * copy away. The batch fails and is tried again, and after `UNREAD_TRIES` the copy keeps what it
+   * has of this one file, so one closed file never holds back every other.
+   */
+  private unreadChange(path: string, error: unknown): null {
+    const tries = (this.unread.get(path) ?? 0) + 1;
+    this.unread.set(path, tries);
+    if (tries <= UNREAD_TRIES) throw error;
+    // i18n-exempt: a developer log line.
+    this.host.log(`could not read ${path}, so each copy keeps what it had of it: ${String(error)}`);
+    return null;
   }
 
   /** A whole file's content as a change: inline when it is small, or sent before as a blob. */
@@ -1551,7 +1575,10 @@ export class StandbyStream {
             this.known.set(entry.path, read);
             known = read;
           }
-        } catch {
+        } catch (error) {
+          // i18n-exempt: a developer log line.
+          if (isUnread(error))
+            this.host.log(`a full copy leaves out ${entry.path}, unread: ${String(error)}`);
           continue;
         }
         files.push({
@@ -1603,6 +1630,8 @@ export class StandbyStream {
       } catch (error) {
         // The orders still on their way end before the full copy's folder goes.
         await sender.settle();
+        // Read again at the next try, whose listing leaves out a file that never reads.
+        if (error instanceof FileUnread) this.known.delete(error.path);
         throw error;
       }
       const parts = fullParts(files);

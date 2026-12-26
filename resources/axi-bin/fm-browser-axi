@@ -189,10 +189,22 @@ if [ "$tool" = heygm-load-axi ]; then
 fi
 
 # Each argument travels as its own form field, in order.
+# On Windows a forge path loses its leading slash, which the app reads the same
+# way: Git Bash there would hand curl /repos/... as a path in its own folder.
+paths=
+case $tool:${OSTYPE:-} in heygm-forge-axi:msys* | heygm-forge-axi:cygwin*) paths=1 ;; esac
 count=$#
+before=
 while [ "$count" -gt 0 ]; do
   arg=$1
   shift
+  if [ -n "$paths" ]; then
+    case $before:$arg in
+      --path:/*) arg=${arg#/} ;;
+      *:--path=/*) arg=--path=${arg#--path=/} ;;
+    esac
+    before=$arg
+  fi
   set -- "$@" --data-urlencode "arg=$arg"
   count=$((count - 1))
 done
