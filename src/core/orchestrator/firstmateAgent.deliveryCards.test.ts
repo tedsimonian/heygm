@@ -349,7 +349,7 @@ describe("FirstmateAgent answer delivery", () => {
   // message it answered. A sign-off ends it as read instead.
   describe("the first mate signs off its own card (INF-6317)", () => {
     const decision = {
-      title: "The panels plan is already in heygm-apps",
+      title: "The panels plan is already in heygm",
       body: "<p>Both panels pieces are planned there.</p>",
       answering: true,
       actions: [
@@ -358,7 +358,7 @@ describe("FirstmateAgent answer delivery", () => {
       ],
     };
     const replyUnderDecision = async (f: Fixture, card: Record<string, unknown> = decision) => {
-      await f.agent.converse("for heygm-apps repo'");
+      await f.agent.converse("for heygm repo'");
       const shown = await toolsOf(f.specs).get("emit_card")?.execute("c0", card);
       const cardId = shown?.content[0]?.text?.match(/\((card-fm-[^)]+)\)/)?.[1] ?? "";
       await finish(f, "Shown on a card.");

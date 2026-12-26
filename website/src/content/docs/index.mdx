@@ -2,32 +2,6 @@
 title: Home
 description: An open-source helper that takes you from a first game idea to a released game.
 template: splash
-hero:
-  tagline: Each island is one step. The lighthouse is the day your game comes out.
+# The home page is src/components/Hero.astro, and its words are in src/content/i18n/.
+hero: {}
 ---
-
-import Status from '../../components/Status.astro';
-
-## What is this?
-
-It is a free, open-source app that helps you make a video game with AI. You talk to one helper, called the **Director**. You say what you want in normal words. The Director plans the work, gives it to other AI helpers, and shows you something you can look at or play.
-
-Here is a small example. You type *"a cozy game about a lighthouse keeper"*. The Director asks what the player should feel. Then it helps you pick a look, suggests an engine, and builds a short demo out of plain shapes. You play it and say what is fun and what is not.
-
-## Who is it for?
-
-- **You have never made a game.** You get one question at a time, and every question has a "help me choose" answer.
-- **You are learning.** You also get the reason behind each step.
-- **You make games already.** Bring your own project, engine and rules, and hand over only the parts you want.
-
-## Where are we now?
-
-| Part | State |
-| --- | --- |
-| Running a game and checking it with simple test steps, on Linux and in a web browser | <Status is="testing" /> |
-| Rules that suggest a game engine | <Status is="testing" /> |
-| The app opens on Linux when you build it from its code | <Status is="testing" /> |
-| The Director leading you through the 12 stages | <Status is="planned" /> |
-| Step-by-step store guides | <Status is="planned" /> |
-
-We keep one honest list: [what works today](start/what-works-today/).

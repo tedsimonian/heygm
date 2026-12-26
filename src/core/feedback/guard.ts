@@ -40,7 +40,7 @@ type PatternKind = "email address" | "home-folder path" | "network address" | "k
 // i18n-exempt: lowercase names compared against held identifiers, never shown
 const PUBLIC_WORDS = new Set([
   "heygm",
-  "heygm-apps",
+  "heygm",
   "tedsimonian",
   "github",
   "iphone",

@@ -4,12 +4,18 @@ export const name = 'HeyGM';
 
 export const tagline = 'From first idea to a released game, one step at a time.';
 
-// On GitHub the build reads the owner and repository by itself, so a renamed
-// repository gets the right web address on its next build. The second value is
-// only used when you build on your own computer.
-const repository = process.env.GITHUB_REPOSITORY ?? 'tedsimonian/heygm';
-const [owner, repo] = repository.split('/');
+// GitHub tells the build where the site lives (see .github/workflows/docs.yml), so
+// a new domain or a renamed repository needs no edit here, only a new run.
+// The values after ?? are for building on your own computer.
+export const repoUrl = `https://github.com/${process.env.GITHUB_REPOSITORY ?? 'tedsimonian/heygm'}`;
+export const site = `https://${process.env.PAGES_HOST ?? 'heygm.dev'}`;
+export const base = process.env.PAGES_BASE_PATH ?? '';
 
-export const repoUrl = `https://github.com/${repository}`;
-export const site = `https://${owner.toLowerCase()}.github.io`;
-export const base = `/${repo}`;
+// Put the address of a finished download here and its button appears on the home page.
+// Leave it empty while there is nothing to download, so no button leads nowhere.
+export const downloads = { windows: '', linux: '' };
+
+// The languages of this site. English lives at the root. README.md says how to add one.
+export const languages = {
+	root: { label: 'English', lang: 'en' },
+};

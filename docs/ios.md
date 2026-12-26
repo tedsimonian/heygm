@@ -1684,7 +1684,7 @@ The captain's one-time Apple setup is:
 3. In that app's TestFlight tab, press + beside Internal Testing to create a group, or select one, enable automatic distribution, and add the captain with Invite Testers.
    Accept its TestFlight invitation once the first build is available; that acceptance is not an upload prerequisite.
    A missing eligible tester is managed through App Store Connect → Users and Access, not by this workflow.
-4. On `heygm-apps`, put a team key authorized for the app and Xcode automatic signing in the `ios-release` environment's three `COMPANY_` secrets, not in repository-wide secrets.
+4. On `heygm`, put a team key authorized for the app and Xcode automatic signing in the `ios-release` environment's three `COMPANY_` secrets, not in repository-wide secrets.
    Configure the environment to allow deployments only from the `main` branch, with no tag rule.
    Apple readiness, upload, availability and external testing read their credentials from that environment.
    The private-key secret contains base64 of the downloaded `.p8` file, never a value pasted into a task or a command argument.

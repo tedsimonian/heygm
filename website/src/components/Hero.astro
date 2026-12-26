@@ -1,124 +1,401 @@
 ---
+// The home page. All its words are in src/content/i18n/, one file per language.
 import { Image } from 'astro:assets';
+import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro';
 import islands from '../assets/islands.jpg';
-import { name } from '../../site.config.mjs';
+import jumpAfter from '../assets/jump-after.jpg';
+import jumpBefore from '../assets/jump-before.jpg';
+import sea from '../assets/sea.jpg';
+import { downloads, name, repoUrl } from '../../site.config.mjs';
+import { pageUrl } from '../page-url';
+import Status from './Status.astro';
 
-const { tagline } = Astro.locals.starlightRoute.entry.data.hero!;
-// Where each label sits in the picture, in percent.
+const { locale } = Astro.locals.starlightRoute;
+const t = (key: string) => Astro.locals.t(key, { name });
+const to = (page: string) => pageUrl(locale, page);
+
+const downloadButtons = [
+	{ href: downloads.windows, label: t('home.downloadWindows') },
+	{ href: downloads.linux, label: t('home.downloadLinux') },
+].filter((d) => d.href);
+
+// Where each label sits in the island picture, in percent.
 const stops = [
-	{ label: 'Start', to: 'journey/decide/#1-start', x: 36.3, y: 83.4 },
-	{ label: 'Idea', to: 'journey/decide/#2-idea', x: 53.3, y: 86.2 },
-	{ label: 'Look', to: 'journey/decide/#3-look', x: 70.2, y: 84.2 },
-	{ label: 'Engine', to: 'journey/decide/#4-engine', x: 86.9, y: 81.4 },
-	{ label: 'Demo plan', to: 'journey/prove/#5-demo-plan', x: 89.4, y: 58.4 },
-	{ label: 'First playable', to: 'journey/prove/#6-first-playable', x: 73.4, y: 60.7 },
-	{ label: 'Demo', to: 'journey/prove/#7-demo', x: 56.9, y: 59.9 },
-	{ label: 'Player test', to: 'journey/prove/#8-player-test', x: 40.6, y: 57.7 },
-	{ label: 'Full game plan', to: 'journey/finish/#9-full-game-plan', x: 38.9, y: 37.2 },
-	{ label: 'Build it all', to: 'journey/finish/#10-build-it-all', x: 55.1, y: 38.6 },
-	{ label: 'Finish', to: 'journey/finish/#11-finish', x: 70.9, y: 37.6 },
-	{ label: 'Release', to: 'journey/finish/#12-release', x: 86.9, y: 38.6 },
+	{ page: 'journey/decide/#1-start', x: 36.3, y: 83.4 },
+	{ page: 'journey/decide/#2-idea', x: 53.3, y: 86.2 },
+	{ page: 'journey/decide/#3-look', x: 70.2, y: 84.2 },
+	{ page: 'journey/decide/#4-engine', x: 86.9, y: 81.4 },
+	{ page: 'journey/prove/#5-demo-plan', x: 89.4, y: 58.4 },
+	{ page: 'journey/prove/#6-first-playable', x: 73.4, y: 60.7 },
+	{ page: 'journey/prove/#7-demo', x: 56.9, y: 59.9 },
+	{ page: 'journey/prove/#8-player-test', x: 40.6, y: 57.7 },
+	{ page: 'journey/finish/#9-full-game-plan', x: 38.9, y: 37.2 },
+	{ page: 'journey/finish/#10-build-it-all', x: 55.1, y: 38.6 },
+	{ page: 'journey/finish/#11-finish', x: 70.9, y: 37.6 },
+	{ page: 'journey/finish/#12-release', x: 86.9, y: 38.6 },
 ];
+const promises = [
+	{ key: 'engine', page: 'make/engines/' },
+	{ key: 'cost', page: 'make/costs/' },
+	{ key: 'home', page: 'start/what-it-is/' },
+	{ key: 'release', page: 'release/stores/' },
+];
+const people = ['new', 'learn', 'pro'];
+const progress = [
+	{ key: 'app', is: 'testing' },
+	{ key: 'checks', is: 'testing' },
+	{ key: 'engine', is: 'testing' },
+	{ key: 'gm', is: 'planned' },
+	{ key: 'stores', is: 'planned' },
+] as const;
+const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 ---
 
-<div class="overworld not-content">
-	<Image src={islands} alt="" widths={[800, 1440, 2880]} sizes="100vw" loading="eager" fetchpriority="high" class="sea" />
-	<div class="panel">
-		<h1 id="_top" data-page-title>What game shall we make?</h1>
-		<p>{tagline}</p>
-		<div class="actions">
-			<a class="go" href="start/what-it-is/">Start here</a>
-			<a class="soft" href="start/what-works-today/">See what works today</a>
+<div class="home not-content">
+	<header class="top">
+		<Image src={sea} alt="" widths={[800, 1440, 2160, 2880]} sizes="100vw" loading="eager" fetchpriority="high" class="sea" />
+		<div class="lead">
+			<h1 id="_top" data-page-title>{t('home.title')}</h1>
+			<p>{t('home.text')}</p>
+			<div class="actions" id="download">
+				{downloadButtons.map((d) => <a class="button go" href={d.href}>{d.label}</a>)}
+				<a class:list={['button', downloadButtons.length ? 'soft' : 'go']} href={to('start/what-it-is/')}>{t('home.start')}</a>
+				<a class="button soft" href={repoUrl}>{t('home.github')}</a>
+			</div>
+			{!downloadButtons.length && <p class="not-ready">{t('home.notReady')}</p>}
 		</div>
-		<p class="early">{name} is at an early stage. There is no download yet.</p>
-	</div>
-	<nav aria-label="The 12 stages">
-		<ol>
-			{stops.map((s, i) => (
-				<li style={`--x:${s.x}%;--y:${s.y}%`}>
-					<a href={s.to} class:list={{ first: i === 0 }}><span class="n">{i + 1}</span>{s.label}</a>
+	</header>
+
+	<ul class="facts">
+		{[1, 2, 3].map((n) => <li>{t(`home.fact${n}`)}</li>)}
+	</ul>
+
+	<section class="talk">
+		<div>
+			<h2>{t('talk.title')}</h2>
+			<p>{t('talk.text')}</p>
+			<dl>
+				<div class="you"><dt>{t('talk.you')}</dt><dd>{t('talk.ask')}</dd></div>
+				<div class="gm"><dt>{t('talk.gm')}</dt><dd>{t('talk.answer')}</dd></div>
+			</dl>
+			<a class="more" href={to('make/gm/')}>{t('talk.more')}</a>
+		</div>
+		<div class="shots">
+			<figure>
+				<Image src={jumpBefore} alt="" widths={[600, 1200]} sizes="(max-width: 60rem) 92vw, 40rem" />
+				<figcaption>{t('talk.before')}</figcaption>
+			</figure>
+			<figure>
+				<Image src={jumpAfter} alt="" widths={[600, 1200]} sizes="(max-width: 60rem) 92vw, 40rem" />
+				<figcaption>{t('talk.after')}</figcaption>
+			</figure>
+			<p class="note">{t('talk.note')}</p>
+		</div>
+	</section>
+
+	<section class="map">
+		<div class="words">
+			<h2>{t('map.title')}</h2>
+			<p>{t('map.text')}</p>
+		</div>
+		<nav aria-label={t('map.label')}>
+			<Image src={islands} alt="" widths={[800, 1440, 2880]} sizes="100vw" />
+			<ol>
+				{stops.map((s, i) => (
+					<li style={`--x:${s.x}%;--y:${s.y}%`}>
+						<a href={to(s.page)}><span class="n">{i + 1}</span>{t(`map.${i + 1}`)}</a>
+					</li>
+				))}
+			</ol>
+		</nav>
+	</section>
+
+	<section>
+		<h2>{t('you.title')}</h2>
+		<ul class="promises">
+			{promises.map((p) => (
+				<li>
+					<h3><a href={to(p.page)}>{t(`you.${p.key}.title`)}</a></h3>
+					<p>{t(`you.${p.key}.text`)}</p>
 				</li>
 			))}
-		</ol>
-	</nav>
+		</ul>
+	</section>
+
+	<section class="split">
+		<div>
+			<h2>{t('who.title')}</h2>
+			<a class="more" href={to('journey/levels/')}>{t('who.more')}</a>
+		</div>
+		<dl class="people">
+			{people.map((p) => (
+				<div><dt>{t(`who.${p}.title`)}</dt><dd>{t(`who.${p}.text`)}</dd></div>
+			))}
+		</dl>
+	</section>
+
+	<section class="split">
+		<div>
+			<h2>{t('now.title')}</h2>
+			<p>{t('now.text')}</p>
+			<a class="more" href={to('start/what-works-today/')}>{t('now.more')}</a>
+		</div>
+		<ul class="progress">
+			{progress.map((p) => <li><span>{t(`now.${p.key}`)}</span><Status is={p.is} /></li>)}
+		</ul>
+	</section>
+
+	<section class="split">
+		<h2>{t('ask.title')}</h2>
+		<div class="questions">
+			{questions.map((q) => (
+				<details>
+					<summary>{t(`ask.${q}.q`)}</summary>
+					<p>{t(`ask.${q}.a`)}</p>
+				</details>
+			))}
+		</div>
+	</section>
+
+	<section class="end">
+		<h2>{t('end.title')}</h2>
+		<p>{t('end.text')}</p>
+		<div class="actions">
+			<a class="button go" href={to('start/what-it-is/')}>{t('end.docs')}</a>
+			<a class="button soft" href={repoUrl}>{t('home.github')}</a>
+		</div>
+		<p class="links">
+			<a href={to('start/what-works-today/')}>{t('end.status')}</a>
+			<a href={to('about/help-out/')}>{t('end.help')}</a>
+			<a href={to('about/credits/')}>{t('end.credits')}</a>
+		</p>
+		<div class="md:sl-hidden"><MobileMenuFooter /></div>
+	</section>
 </div>
 
 <style>
-	.overworld {
-		position: relative;
+	.home {
 		width: 100vw;
 		margin-inline: calc(50% - 50vw);
 		margin-top: -1.5rem;
-		color: #fdf3e4;
-		background: #0b2a55;
+		--side: max(1.25rem, 50vw - 36rem);
 	}
-	.sea {
-		display: block;
-		width: 100%;
-		height: auto;
+	h1,
+	h2,
+	h3 {
+		color: var(--sl-color-white);
+		text-wrap: balance;
 	}
-	.panel {
-		box-sizing: border-box;
-		position: absolute;
-		left: 2.5%;
-		top: 6%;
-		width: 26rem;
-		max-width: 29%;
-		padding: 1.75rem;
-		border-radius: 1.75rem;
-		background: #14224a;
-	}
-	h1 {
+	h2 {
 		margin: 0;
-		font: 600 clamp(1.75rem, 2.9vw, 2.9rem) / 1.05 var(--ow-display);
+		font: 600 clamp(2rem, 3.6vw, 3.1rem) / 1.08 var(--ow-display);
 	}
 	p {
-		margin: 0.9rem 0 1.4rem;
-		color: #c2cbe6;
-		font-size: 1.06rem;
-		line-height: 1.45;
+		margin: 1rem 0 0;
+		max-width: 36rem;
+		font-size: 1.15rem;
+		line-height: 1.55;
+		color: var(--sl-color-gray-2);
 	}
-	p.early {
-		margin: 1.2rem 0 0;
-		font-size: 0.94rem;
+
+	/* The first screen */
+	.top {
+		position: relative;
+		display: grid;
+		min-height: min(56rem, calc(100svh - 7rem));
+		background: #2f4a85;
+		overflow: hidden;
+	}
+	.sea {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 78%;
+	}
+	.lead {
+		position: relative;
+		justify-self: center;
+		padding: clamp(2rem, 6svh, 4.5rem) 1.25rem 0;
+		text-align: center;
+	}
+	.lead h1 {
+		margin: 0;
+		color: #fff8ec;
+		font: 700 clamp(2.7rem, 6.4vw, 5.6rem) / 1 var(--ow-display);
+	}
+	.lead p {
+		margin: 1.1rem auto 0;
+		max-width: 40rem;
+		color: #fff8ec;
+		font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+	}
+	.lead p.not-ready {
+		width: fit-content;
+		margin-top: 0.9rem;
+		padding: 0.35rem 1rem;
+		border-radius: 1.2rem;
+		background: #14224a;
+		font-size: 1rem;
 	}
 	.actions {
-		display: grid;
-		gap: 0.6rem;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.75rem;
+		margin-top: 1.6rem;
 	}
-	.actions a {
-		padding: 0.8rem 1.1rem;
-		border-radius: 1rem;
-		font: 500 1.1rem / 1.3 var(--ow-display);
+	.button {
+		padding: 0.8rem 1.6rem;
+		border-radius: 2rem;
+		font: 600 1.15rem / 1.3 var(--ow-display);
 		text-decoration: none;
-		text-align: center;
 	}
 	.go {
 		background: #ffc65c;
 		color: #2a1c08;
 	}
-	.soft {
-		background: #20315f;
-		color: #fdf3e4;
-	}
 	.go:hover {
 		background: #ffd589;
+	}
+	.soft {
+		background: #14224a;
+		color: #fdf3e4;
 	}
 	.soft:hover {
 		background: #2b3f78;
 	}
-	ol {
+	.facts {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.4rem 3rem;
+		margin: 0;
+		padding: 1.1rem 1.25rem;
+		list-style: none;
+		background: #14224a;
+		color: #fdf3e4;
+		font: 500 1.1rem / 1.5 var(--ow-display);
+	}
+
+	/* Sections */
+	section {
+		margin: 0;
+		padding: clamp(4rem, 9vw, 7.5rem) var(--side) 0;
+	}
+	.more {
+		display: inline-block;
+		margin-top: 1.4rem;
+		color: var(--sl-color-text-accent);
+		font: 600 1.15rem / 1.4 var(--ow-display);
+		text-underline-offset: 0.25em;
+	}
+	.talk {
+		display: grid;
+		grid-template-columns: 5fr 6fr;
+		gap: 2.5rem 4rem;
+		align-items: center;
+	}
+	.talk dl {
+		display: grid;
+		gap: 0.75rem;
+		margin: 1.75rem 0 0;
+	}
+	.talk dl div {
+		max-width: 26rem;
+		padding: 0.8rem 1.2rem;
+		border-radius: 1.3rem;
+	}
+	.talk dt {
+		font: 600 0.95rem / 1.4 var(--ow-display);
+	}
+	.talk dd {
+		margin: 0;
+		font-size: 1.1rem;
+		line-height: 1.45;
+	}
+	.you {
+		justify-self: end;
+		border-end-end-radius: 0.3rem;
+		background: #ffc65c;
+		color: #2a1c08;
+	}
+	.gm {
+		justify-self: start;
+		border-end-start-radius: 0.3rem;
+		background: #20315f;
+		color: #fdf3e4;
+	}
+	.shots {
+		display: grid;
+		gap: 1.25rem;
+	}
+	figure {
+		margin: 0;
+	}
+	.shots img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 1.25rem;
+	}
+	figcaption {
+		margin-top: 0.5rem;
+		color: var(--sl-color-white);
+		font: 500 1.05rem / 1.4 var(--ow-display);
+	}
+	.note {
+		margin: 0;
+		font-size: 0.98rem;
+		color: var(--sl-color-gray-3);
+	}
+
+	/* The island map */
+	.map {
+		padding-inline: 0;
+	}
+	.map .words {
+		padding: 0 var(--side) 2.5rem;
+	}
+	.map nav {
+		position: relative;
+	}
+	/* Wide screens: the words sit on the open sea beside the islands. */
+	@media (min-width: 78rem) {
+		.map {
+			position: relative;
+		}
+		.map .words {
+			position: absolute;
+			z-index: 1;
+			left: 3%;
+			bottom: 32%;
+			width: 27%;
+			padding: 0;
+		}
+		.map .words :is(h2, p) {
+			color: #fff8ec;
+		}
+	}
+	.map img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.map ol {
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	li {
+	.map li {
 		position: absolute;
+		width: max-content;
 		left: var(--x);
 		top: var(--y);
 		transform: translate(-50%, -50%);
 	}
-	li a {
+	.map li a {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
@@ -128,15 +405,14 @@ const stops = [
 		color: #fdf3e4;
 		font: 600 1rem / 1.3 var(--ow-display);
 		text-decoration: none;
-		white-space: nowrap;
 	}
-	li a:hover,
-	li a.first {
+	.map li a:hover {
 		background: #ffc65c;
 		color: #2a1c08;
 	}
 	.n {
 		display: grid;
+		flex: none;
 		place-items: center;
 		width: 1.5rem;
 		height: 1.5rem;
@@ -145,39 +421,129 @@ const stops = [
 		color: #fdf3e4;
 		font-size: 0.9rem;
 	}
-	a:focus-visible {
-		outline: 3px solid #fff;
+
+	/* What stays yours, who it is for, where we are, questions */
+	.promises {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2.5rem 4rem;
+		margin: 2.5rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	h3 {
+		margin: 0;
+		font: 600 1.5rem / 1.2 var(--ow-display);
+	}
+	h3 a {
+		color: inherit;
+		text-decoration-color: var(--sl-color-text-accent);
+		text-underline-offset: 0.25em;
+	}
+	h3 + p {
+		margin-top: 0.6rem;
+		font-size: 1.1rem;
+	}
+	.split {
+		display: grid;
+		grid-template-columns: 5fr 7fr;
+		gap: 2rem 4rem;
+	}
+	.people {
+		display: grid;
+		gap: 1.75rem;
+		margin: 0;
+	}
+	.people dt {
+		color: var(--sl-color-white);
+		font: 600 1.35rem / 1.3 var(--ow-display);
+	}
+	.people dd {
+		margin: 0.3rem 0 0;
+		color: var(--sl-color-gray-2);
+		font-size: 1.1rem;
+	}
+	.progress {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.progress li {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.25rem;
+		padding: 0.9rem 0;
+		border-bottom: 1px solid var(--sl-color-gray-5);
+		color: var(--sl-color-gray-1);
+		font-size: 1.1rem;
+		line-height: 1.4;
+	}
+	details {
+		border-bottom: 1px solid var(--sl-color-gray-5);
+	}
+	summary {
+		padding: 1rem 0;
+		color: var(--sl-color-white);
+		font: 600 1.25rem / 1.35 var(--ow-display);
+		cursor: pointer;
+	}
+	details p {
+		margin: 0 0 1.25rem;
+		font-size: 1.1rem;
+	}
+	.end {
+		text-align: center;
+	}
+	.end > p {
+		margin-inline: auto;
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.5rem 2rem;
+	}
+	.links a {
+		color: var(--sl-color-text-accent);
+		text-underline-offset: 0.25em;
+	}
+	a:focus-visible,
+	summary:focus-visible {
+		outline: 3px solid var(--sl-color-text-accent);
 		outline-offset: 3px;
 	}
-	/* Narrow screens: picture on top, then the panel, then the islands as a list. */
-	@media (max-width: 78rem) {
+	.top a:focus-visible,
+	.map li a:focus-visible {
+		outline-color: #fff;
+	}
+
+	/* Narrow screens: one column, and the islands as a list under the picture. */
+	@media (max-width: 60rem) {
+		.talk,
+		.split,
+		.promises {
+			grid-template-columns: 1fr;
+		}
 		.sea {
+			object-position: 66% 100%;
+		}
+		.map img {
 			aspect-ratio: 4 / 3;
 			object-fit: cover;
 			object-position: 78% 50%;
 		}
-		.panel {
-			position: relative;
-			inset: auto;
-			width: auto;
-			max-width: 40rem;
-			margin: -3rem auto 0;
-			border-radius: 1.75rem;
-			padding: 1.5rem 1.25rem;
-		}
-		nav {
-			max-width: 40rem;
-			margin-inline: auto;
-			padding: 1.25rem;
-			box-sizing: border-box;
-		}
-		ol {
+		.map ol {
 			display: grid;
 			grid-template-columns: 1fr 1fr;
 			gap: 0.6rem;
+			max-width: 40rem;
+			margin-inline: auto;
+			padding: 1.25rem;
 		}
-		li {
+		.map li {
 			position: static;
+			width: auto;
 			transform: none;
 		}
 	}
