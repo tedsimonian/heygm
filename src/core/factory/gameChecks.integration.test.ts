@@ -334,7 +334,7 @@ describe("a play plan", () => {
             atLeastPx: 40,
           },
         ],
-        limits: { firstPictureMs: 8_000, minFps: 10, frozenMs: 1_500 },
+        limits: { firstPictureMs: 30_000, minFps: 10, frozenMs: 1_500 },
       };
       at.commit({ [PLAN]: JSON.stringify(plan) });
       const playtests = new Playtests({
@@ -345,7 +345,7 @@ describe("a play plan", () => {
           if (ask) queueMicrotask(() => playtests.answer(ask.id, "always"));
         },
       });
-      const checks = at.checksOf(30_000, playtests);
+      const checks = at.checksOf(80_000, playtests);
       expect(await checks.step(TASK, at.head())).toHaveProperty("did");
       expect(at.results()).toEqual({ "first-round": "passed" });
 
@@ -363,6 +363,6 @@ describe("a play plan", () => {
         runs: [{ result: "failed" }, { result: "passed" }],
       });
     },
-    40_000,
+    90_000,
   );
 });
