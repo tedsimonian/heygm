@@ -1,0 +1,43 @@
+/* The Cartridge: soft plastic greys, pixel letters for titles, and yellow for the main button only. */
+:root {
+	--display: 'Pixelify Sans', 'Onest Variable', system-ui, sans-serif;
+	--display-weight: 600;
+	--title-spacing: 0;
+	font-variant-ligatures: none; /* These letters join "fi" into something that reads as "A". */
+	--sl-font: 'Onest Variable';
+	--type-scale: 1;
+	--corner: 1rem;
+	--corner-small: 0.5rem;
+	--corner-button: 0.7rem;
+
+	--page: #1e1b21;
+	--page-2: #161418;
+	--panel: #2c2830;
+	--box: #3a3540;
+	--line: #45404c;
+	--ink: #f6f0ea;
+	--muted: #c8bfc9;
+	--accent: #ffc83d;
+	--on-accent: #2a212c;
+	--link: #a3c2ff;
+	--done: #7fd8b5;
+	--work: #a3c2ff;
+	--error: #ffb0a3;
+	--idle: #c0b8c8;
+}
+:root[data-theme='light'] {
+	--page: #f3efee;
+	--page-2: #e5dedd;
+	--panel: #fffaf1;
+	--box: #eae1d6;
+	--line: #d6cbc6;
+	--ink: #2a212c;
+	--muted: #5e525f;
+	--accent: #ffc83d;
+	--on-accent: #2a212c;
+	--link: #2557a8;
+	--done: #0f6b4c;
+	--work: #2557a8;
+	--error: #b3261a;
+	--idle: #62586a;
+}
