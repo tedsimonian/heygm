@@ -51,7 +51,7 @@ import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
  * leave out files nothing.
  */
 export function planPartsStrip(
-  { tasks, repos }: Pick<CrewSupervisorOptions, "tasks" | "repos">,
+  { tasks, repos, gameNotebook }: Pick<CrewSupervisorOptions, "tasks" | "repos" | "gameNotebook">,
   planId: string,
   input: { body?: string; planParts?: PlanPart[]; requiredActions?: RequiredAction[] },
   now: ReadonlyMap<string, NowStep> = new Map(),
@@ -275,7 +275,7 @@ export function planPartsStrip(
     }
     tagWait(part, needs, waits);
     const repoId = repoOf(part);
-    if (waitsForRound(part, parts, repoId ? repos.get(repoId) : undefined))
+    if (waitsForRound(part, parts, !!repoId && !!gameNotebook?.isGame(repoId)))
       needs.push(saidPart("planNeedYourYes"));
     const starts = list(
       said("planPartStartsAtApproval"),
@@ -543,7 +543,7 @@ function rowItem(row: ChartRow, track: string): string {
  * written.
  */
 export function planCardBody(
-  options: Pick<CrewSupervisorOptions, "tasks" | "repos">,
+  options: Pick<CrewSupervisorOptions, "tasks" | "repos" | "gameNotebook">,
   planId: string,
   input: {
     body: string;

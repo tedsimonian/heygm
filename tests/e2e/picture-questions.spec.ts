@@ -10,13 +10,15 @@ import { launchApp } from "./launch";
 import { minimumWindowSize, resizeWindow } from "./layout";
 import { PASTE_PICTURE_PNG_BASE64 } from "./prompt";
 import { readSavedData } from "./savedData";
-import { showCard } from "./stack";
+import { clickInBody, showCard } from "./stack";
 
 /**
  * Questions a person answers by looking (docs/card-authoring.md, "Picture
  * options"): a press on an option's drawing picks it, and words typed under
  * the drawings go with it.
  */
+const QUIET = "I like quiet games";
+const WIND = "Only wind, no enemies";
 const TITLE = "How should your mountain race play?";
 const option = (value: string, words: string, mark = "") =>
   `<label><input type="radio" name="q1" value="${value}"${mark}><svg data-drawing viewBox="0 0 160 90"><rect width="160" height="90" fill="#7ab"/><use href="#car" x="60" y="40" width="40" height="40"/></svg>${words}</label>`;
@@ -191,13 +193,13 @@ test("eight questions come one at a time, each with room for the person's own wo
       await picture(page, "q-rest");
       await page.locator("[data-card-page-add]").click();
       await expect(field).toBeFocused();
-      await frame.locator("[data-inf-page]").first().click();
+      await clickInBody(frame.locator("[data-inf-page]").first());
       await onPage(1);
       await expect(field).toHaveCount(0);
     });
 
     await test.step("a pick names the button, which takes it and goes on", async () => {
-      await tile(EIGHT[0][2]).click();
+      await clickInBody(tile(EIGHT[0][2]));
       await expect(use).toHaveText(m.cardPagesUse({ choice: EIGHT[0][2] }));
       await picture(page, "q1-picked");
       await use.click();
@@ -206,7 +208,7 @@ test("eight questions come one at a time, each with room for the person's own wo
     });
 
     await test.step("own words, a very long text and a picture stay with their question", async () => {
-      await words.fill("Only wind, no enemies");
+      await words.fill(WIND);
       await expect(use).toHaveText(m.cardPagesUseMine());
       await page
         .locator("[data-game-box]")
@@ -221,7 +223,7 @@ test("eight questions come one at a time, each with room for the person's own wo
       await words.fill(LONG);
       await expect(use).toBeInViewport();
       await picture(page, "q3-long");
-      await tile(EIGHT[2][3]).click();
+      await clickInBody(tile(EIGHT[2][3]));
       await expect(use).toHaveText(m.cardPagesUseBoth());
       await back.click();
       await onPage(2);
@@ -233,23 +235,23 @@ test("eight questions come one at a time, each with room for the person's own wo
     });
 
     await test.step("help asks the GM about this very question, with the words typed so far", async () => {
-      await words.fill("I like quiet games");
+      await words.fill(QUIET);
       await page.locator("[data-card-page-help]").click();
       await expect(page.getByText(m.cardPagesHelpSent())).toBeVisible();
       await picture(page, "q4-help");
       // The ask stands in the card's thread, and the question stays as it was beside it.
       const asked = page.getByText(m.cardPagesHelpAsk({ question: EIGHT[3][0] })).first();
       await expect(asked).toBeVisible();
-      await expect(asked).toContainText("I like quiet games");
+      await expect(asked).toContainText(QUIET);
       await onPage(4);
-      await expect(words).toHaveValue("I like quiet games");
+      await expect(words).toHaveValue(QUIET);
       await words.fill("");
       // Untouched, the button takes the suggestion.
       await expect(use).toHaveText(m.cardPagesUse({ choice: EIGHT[3][1] }));
     });
 
     await test.step("by keys: a number picks, Enter goes on", async () => {
-      await tile(EIGHT[3][3]).click();
+      await clickInBody(tile(EIGHT[3][3]));
       await page.keyboard.press("2");
       await expect(use).toHaveText(m.cardPagesUse({ choice: EIGHT[3][2] }));
       await page.keyboard.press("Enter");
@@ -265,14 +267,14 @@ test("eight questions come one at a time, each with room for the person's own wo
       await expect(build).toBeVisible();
       const list = frame.locator("[data-inf-page]");
       await expect(list).toHaveCount(8);
-      await expect(list.nth(1)).toContainText("Only wind, no enemies");
+      await expect(list.nth(1)).toContainText(WIND);
       await expect(tile(EIGHT[3][2])).toBeVisible();
       await expect(tile(EIGHT[3][3])).toBeHidden();
       await expect(tile(EIGHT[5][1])).toBeVisible();
       await picture(page, "q-all");
-      await list.nth(5).click();
+      await clickInBody(list.nth(5));
       await onPage(6);
-      await tile(EIGHT[5][3]).click();
+      await clickInBody(tile(EIGHT[5][3]));
       await use.click();
       await onPage(7);
       await use.click();
@@ -288,7 +290,7 @@ test("eight questions come one at a time, each with room for the person's own wo
       await page.evaluate(() => window.heygm.settings.setAppearance({ theme: "light" }));
       await resizeWindow(app, page, await minimumWindowSize(app));
       await picture(page, "q-all-small");
-      await frame.locator("[data-inf-page]").first().click();
+      await clickInBody(frame.locator("[data-inf-page]").first());
       await onPage(1);
       await use.scrollIntoViewIfNeeded();
       await expect(use).toBeInViewport();
@@ -308,7 +310,7 @@ test("eight questions come one at a time, each with room for the person's own wo
       ).sent;
     await expect.poll(sent).not.toBeNull();
     const answers = JSON.stringify(sent());
-    for (const said of [EIGHT[0][2], "Only wind, no enemies", LONG, EIGHT[5][3], "Loud sounds"])
+    for (const said of [EIGHT[0][2], WIND, LONG, EIGHT[5][3], "Loud sounds"])
       expect(answers).toContain(said);
   } finally {
     await launched.close();

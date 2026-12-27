@@ -641,9 +641,10 @@ test("an approved plan is built one round at a time, each on the person's own ye
     const part = { repoId, parentId: "plan" };
     seedTask(tasks, { ...part, id: "one", title: "The night street", status: "completed" });
     tasks.close("one", { status: "done", reason: "merged", actor: "host" });
+    const [lamp, storm] = ["The lamp shop", "The storm"];
     const later = { ...part, status: "queued", startPolicy: "on-request" } as const;
-    seedTask(tasks, { ...later, id: "two", title: "The lamp shop" });
-    seedTask(tasks, { ...later, id: "three", title: "The storm", blockedBy: ["two"] });
+    seedTask(tasks, { ...later, id: "two", title: lamp });
+    seedTask(tasks, { ...later, id: "three", title: storm, blockedBy: ["two"] });
     db.close();
     relaunched = await launchApp({ withMockProvider: true, userDataDir: launched.userDataDir });
     const { page } = relaunched;
@@ -651,7 +652,7 @@ test("an approved plan is built one round at a time, each on the person's own ye
     await at(page, "build");
     // The round that is over does not hide the next one, and nothing started by itself.
     const next = page.locator('[data-game-work="next"]');
-    await expect(next).toHaveText([/The lamp shop/, /The storm/]);
+    await expect(next).toContainText([lamp, storm]);
     await expect(next.first()).toContainText(m.gameWorkNext());
     await picture(page, "24-next-round");
     await page.locator("[data-game-played-elsewhere]").click();

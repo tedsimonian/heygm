@@ -20,8 +20,8 @@ import { APP_GIT_IDENTITY, git } from "../workspace/git";
 import { readPlainFile, replaceFile } from "./gameFiles";
 import { gamePages } from "./gamePages";
 
-export const GAME_FOLDER = "game";
-export const JOURNEY_FILE = "journey.json";
+const GAME_FOLDER = "game";
+const JOURNEY_FILE = "journey.json";
 const JOURNEY_MAX_BYTES = 1024 * 1024;
 const PICTURE_MAX_BYTES = 50 * 1024 * 1024;
 /** What a window can show of a file, by its ending. */
@@ -54,7 +54,7 @@ export class GamePaths {
       now?: () => Date;
       /** Whether there is something of this game to play now (`gamePlay.ts`). */
       playable?: (repo: RepoView) => Promise<boolean>;
-      /** Told after a game's folder is written, so its notebook knows the project is a game. */
+      /** Told after a game's folder is written or found, so its notebook knows the project is a game. */
       written?: (repoId: string) => Promise<void>;
     },
   ) {}
@@ -91,7 +91,10 @@ export class GamePaths {
   start(repoId: string, spec: GameStart): Promise<GameView> {
     return this.inTurn(repoId, async (repo) => {
       const found = await this.read(repo);
-      if (found.kind !== "none") return this.view(repo, this.journeyOf(found));
+      if (found.kind !== "none") {
+        await this.deps.written?.(repo.id);
+        return this.view(repo, this.journeyOf(found));
+      }
       const journey = newJourney(spec, this.now());
       return this.write(repo, journey, true);
     });

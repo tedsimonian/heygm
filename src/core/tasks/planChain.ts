@@ -565,6 +565,8 @@ export type StartPlanDeps = {
   tasks: TaskService;
   repos: Repos;
   events?: Deps["events"];
+  /** Whether a project is a game, whose rounds start one at a time. */
+  isGame?: (repoId: string) => boolean;
   /** Files one part inside start_plan's write, with no feed line or sweep of its own. */
   file(input: PlanPartFiling): TaskRecord;
 };
@@ -708,11 +710,7 @@ export function startPlan(
             ...(part.waits_for
               ? { gate: { kind: "at-time" as const, reason: part.waits_for.why } }
               : {}),
-            startPolicy: waitsForRound(
-              part,
-              resolved.parts,
-              repoId ? deps.repos.get(repoId) : undefined,
-            )
+            startPolicy: waitsForRound(part, resolved.parts, !!repoId && !!deps.isGame?.(repoId))
               ? "on-request"
               : "when-ready",
             shape: {
