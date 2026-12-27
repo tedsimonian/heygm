@@ -105,9 +105,9 @@ One press says less than one typed sentence, so the build knew less. The page th
 | Person | Typed | Pictures and words | Votes | Tokens, typed | Tokens, pictures and words |
 |---|---|---|---|---|---|
 | Tadeusz, racing pigeons | 18, 18 | 18, 18 | pictures twice, small | 52 | 66 |
-| Shopping trolley | 14, 15 | 16, 16 | pictures twice, small | 39 | 61 |
-| Orchard in the frost | 19, 19 | 16, 16 | typed twice, clear | 55 | 73 |
+| Kezia, runaway trolley | 14, 15 | 16, 16 | pictures twice, small | 39 | 61 |
+| Ilse, orchard in the frost | 19, 19 | 16, 16 | typed twice, clear | 55 | 73 |
 
-**Equal games for about a third more tokens.** Pictures and words won four votes of six and 100 points to 103. By the token rules alone that is no win. Pictures stay only by the owner's choice, because he wants beginners to see what they choose.
+**Equal games for about a third more tokens.** Pictures and words won four votes of six and 100 points to 103. By the token rules alone that is no win. Pictures stay only by the owner's choice, who asked that beginners see what they choose.
 
 What this does not show: AI people type fluent answers and lose nothing without pictures, so the gain for a beginner who cannot picture a game is untested. Tokens are thousands above an empty helper's, for asking and building as two helpers; one helper does not read its own card again, which saves about 6 on the picture side.
