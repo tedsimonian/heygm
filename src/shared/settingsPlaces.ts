@@ -315,6 +315,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   { section: "subscriptions", item: "usage-connection", title: m.settingsUsageConnectionTitle },
   { section: "subscriptions", item: "story-writer", title: m.storyWriterTitle },
   { section: "subscriptions", item: "summary-point", title: m.settingsSummaryPointTitle },
+  { section: "runbooks", item: "runbooks-add", title: m.settingsPluginsAdd },
   { section: "runbooks", item: "runbooks-folder", title: m.settingsRunbooksFolder },
   // The HeyGM command's box, which Settings titles so and the served words call the inbox.
   {

@@ -888,6 +888,10 @@ public enum PhoneMessages {
     public static func `cardConsentKeeps`() -> String { PhoneWords.format("cardConsentKeeps", []) }
     public static func `cardConsentKeepsLittle`() -> String { PhoneWords.format("cardConsentKeepsLittle", []) }
     public static func `cardConsentKeepsUpTo`(`size`: String) -> String { PhoneWords.format("cardConsentKeepsUpTo", [`size`]) }
+    public static func `cardConsentLeavesOut`() -> String { PhoneWords.format("cardConsentLeavesOut", []) }
+    public static func `cardConsentLeavesOutFiles`(`list`: String) -> String { PhoneWords.format("cardConsentLeavesOutFiles", [`list`]) }
+    public static func `cardConsentLeavesOutParts`(`list`: String) -> String { PhoneWords.format("cardConsentLeavesOutParts", [`list`]) }
+    public static func `cardConsentLeavesOutSkills`(`list`: String) -> String { PhoneWords.format("cardConsentLeavesOutSkills", [`list`]) }
     public static func `cardConsentListed`(`listing`: String, `version`: String) -> String { PhoneWords.format("cardConsentListed", [`listing`, `version`]) }
     public static func `cardConsentListedGuidance`() -> String { PhoneWords.format("cardConsentListedGuidance", []) }
     public static func `cardConsentMoves`() -> String { PhoneWords.format("cardConsentMoves", []) }
@@ -897,6 +901,8 @@ public enum PhoneMessages {
     public static func `cardConsentNothingOfYours`() -> String { PhoneWords.format("cardConsentNothingOfYours", []) }
     public static func `cardConsentPanelNote`(`here`: String) -> String { PhoneWords.format("cardConsentPanelNote", [`here`]) }
     public static func `cardConsentPanelNoteThrough`(`here`: String) -> String { PhoneWords.format("cardConsentPanelNoteThrough", [`here`]) }
+    public static func `cardConsentPrograms`() -> String { PhoneWords.format("cardConsentPrograms", []) }
+    public static func `cardConsentProgramsNote`() -> String { PhoneWords.format("cardConsentProgramsNote", []) }
     public static func `cardConsentReaches`() -> String { PhoneWords.format("cardConsentReaches", []) }
     public static func `cardConsentReachesAll`() -> String { PhoneWords.format("cardConsentReachesAll", []) }
     public static func `cardConsentReachesNamed`() -> String { PhoneWords.format("cardConsentReachesNamed", []) }
@@ -907,6 +913,13 @@ public enum PhoneMessages {
     public static func `cardConsentRunbookPanels`(`count`: Int, `here`: String) -> String { PhoneWords.format("cardConsentRunbookPanels", [`count`, `here`]) }
     public static func `cardConsentRunbookPanelsThrough`(`count`: Int, `here`: String) -> String { PhoneWords.format("cardConsentRunbookPanelsThrough", [`count`, `here`]) }
     public static func `cardConsentShowsPanels`(`count`: Int) -> String { PhoneWords.format("cardConsentShowsPanels", [`count`]) }
+    public static func `cardConsentSkills`() -> String { PhoneWords.format("cardConsentSkills", []) }
+    public static func `cardConsentSkillsAlready`(`list`: String) -> String { PhoneWords.format("cardConsentSkillsAlready", [`list`]) }
+    public static func `cardConsentTokens`() -> String { PhoneWords.format("cardConsentTokens", []) }
+    public static func `cardConsentTokensHigh`() -> String { PhoneWords.format("cardConsentTokensHigh", []) }
+    public static func `cardConsentTokensValue`(`amount`: String) -> String { PhoneWords.format("cardConsentTokensValue", [`amount`]) }
+    public static func `cardConsentTools`() -> String { PhoneWords.format("cardConsentTools", []) }
+    public static func `cardConsentToolsList`(`list`: String) -> String { PhoneWords.format("cardConsentToolsList", [`list`]) }
     public static func `cardConsentTurnBackOn`() -> String { PhoneWords.format("cardConsentTurnBackOn", []) }
     public static func `cardConsentTurnsOff`() -> String { PhoneWords.format("cardConsentTurnsOff", []) }
     public static func `cardConsentTurnsOffInProject`(`project`: String) -> String { PhoneWords.format("cardConsentTurnsOffInProject", [`project`]) }
@@ -8343,6 +8356,14 @@ public enum PhoneMessages {
     public static func `settingsPlaceWordsStopCommand`() -> String { PhoneWords.format("settingsPlaceWordsStopCommand", []) }
     public static func `settingsPlaceWordsTheme`() -> String { PhoneWords.format("settingsPlaceWordsTheme", []) }
     public static func `settingsPlaceWordsUpdateChannel`() -> String { PhoneWords.format("settingsPlaceWordsUpdateChannel", []) }
+    public static func `settingsPluginsAdd`() -> String { PhoneWords.format("settingsPluginsAdd", []) }
+    public static func `settingsPluginsAddButton`() -> String { PhoneWords.format("settingsPluginsAddButton", []) }
+    public static func `settingsPluginsAddField`() -> String { PhoneWords.format("settingsPluginsAddField", []) }
+    public static func `settingsPluginsAddHelp`() -> String { PhoneWords.format("settingsPluginsAddHelp", []) }
+    public static func `settingsPluginsAsked`() -> String { PhoneWords.format("settingsPluginsAsked", []) }
+    public static func `settingsPluginsNotAdded`(`reason`: String) -> String { PhoneWords.format("settingsPluginsNotAdded", [`reason`]) }
+    public static func `settingsPluginsUnread`() -> String { PhoneWords.format("settingsPluginsUnread", []) }
+    public static func `settingsPluginsUpdated`() -> String { PhoneWords.format("settingsPluginsUpdated", []) }
     public static func `settingsPolicyAddress`() -> String { PhoneWords.format("settingsPolicyAddress", []) }
     public static func `settingsPolicyAddressAnswered`(`when`: String) -> String { PhoneWords.format("settingsPolicyAddressAnswered", [`when`]) }
     public static func `settingsPolicyAddressApplied`() -> String { PhoneWords.format("settingsPolicyAddressApplied", []) }
@@ -11725,6 +11746,10 @@ extension PhoneWords {
         "cardConsentKeeps": [],
         "cardConsentKeepsLittle": [],
         "cardConsentKeepsUpTo": ["size"],
+        "cardConsentLeavesOut": [],
+        "cardConsentLeavesOutFiles": ["list"],
+        "cardConsentLeavesOutParts": ["list"],
+        "cardConsentLeavesOutSkills": ["list"],
         "cardConsentListed": ["listing", "version"],
         "cardConsentListedGuidance": [],
         "cardConsentMoves": [],
@@ -11734,6 +11759,8 @@ extension PhoneWords {
         "cardConsentNothingOfYours": [],
         "cardConsentPanelNote": ["here"],
         "cardConsentPanelNoteThrough": ["here"],
+        "cardConsentPrograms": [],
+        "cardConsentProgramsNote": [],
         "cardConsentReaches": [],
         "cardConsentReachesAll": [],
         "cardConsentReachesNamed": [],
@@ -11744,6 +11771,13 @@ extension PhoneWords {
         "cardConsentRunbookPanels": ["count", "here"],
         "cardConsentRunbookPanelsThrough": ["count", "here"],
         "cardConsentShowsPanels": ["count"],
+        "cardConsentSkills": [],
+        "cardConsentSkillsAlready": ["list"],
+        "cardConsentTokens": [],
+        "cardConsentTokensHigh": [],
+        "cardConsentTokensValue": ["amount"],
+        "cardConsentTools": [],
+        "cardConsentToolsList": ["list"],
         "cardConsentTurnBackOn": [],
         "cardConsentTurnsOff": [],
         "cardConsentTurnsOffInProject": ["project"],
@@ -19180,6 +19214,14 @@ extension PhoneWords {
         "settingsPlaceWordsStopCommand": [],
         "settingsPlaceWordsTheme": [],
         "settingsPlaceWordsUpdateChannel": [],
+        "settingsPluginsAdd": [],
+        "settingsPluginsAddButton": [],
+        "settingsPluginsAddField": [],
+        "settingsPluginsAddHelp": [],
+        "settingsPluginsAsked": [],
+        "settingsPluginsNotAdded": ["reason"],
+        "settingsPluginsUnread": [],
+        "settingsPluginsUpdated": [],
         "settingsPolicyAddress": [],
         "settingsPolicyAddressAnswered": ["when"],
         "settingsPolicyAddressApplied": [],

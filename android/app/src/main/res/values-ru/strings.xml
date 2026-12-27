@@ -1111,6 +1111,10 @@
     <string name="cardConsentKeeps">Хранит</string>
     <string name="cardConsentKeepsLittle">Немного собственных данных</string>
     <string name="cardConsentKeepsUpTo">До %1$s собственных данных</string>
+    <string name="cardConsentLeavesOut">Не берётся</string>
+    <string name="cardConsentLeavesOutFiles">Файлы, тип которых HeyGM не принимает: %1$s</string>
+    <string name="cardConsentLeavesOutParts">Части только для других инструментов: %1$s</string>
+    <string name="cardConsentLeavesOutSkills">Навыки, которые HeyGM не может использовать: %1$s</string>
     <string name="cardConsentListed">В разделе «Сообщество»: %1$s, версия %2$s</string>
     <string name="cardConsentListedGuidance">Ваш GM и экипаж будут следовать этим рекомендациям.</string>
     <string name="cardConsentMoves">Управляет</string>
@@ -1120,6 +1124,8 @@
     <string name="cardConsentNothingOfYours">Ничего вашего</string>
     <string name="cardConsentPanelNote">Она не запускает в приложении собственный код, и данные не покидают %1$s.</string>
     <string name="cardConsentPanelNoteThrough">Она не запускает в приложении собственный код, и данные не покидают %1$s, кроме как через эти интеграции.</string>
+    <string name="cardConsentPrograms">Программы</string>
+    <string name="cardConsentProgramsNote">HeyGM сам не запускает эти программы, но экипаж может запустить их, когда этого требует навык. Добавляйте, только если доверяете автору.</string>
     <string name="cardConsentReaches">Охватывает</string>
     <string name="cardConsentReachesAll">Все проекты и ваше личное рабочее пространство</string>
     <string name="cardConsentReachesNamed">Проекты, которые в ней указаны</string>
@@ -1145,6 +1151,13 @@
         <item quantity="many">Показывает панели</item>
         <item quantity="other">Показывает панели</item>
     </plurals>
+    <string name="cardConsentSkills">Навыки</string>
+    <string name="cardConsentSkillsAlready">Навыки с такими именами у вас уже есть, и используются по-прежнему ваши: %1$s</string>
+    <string name="cardConsentTokens">Токены</string>
+    <string name="cardConsentTokensHigh">Это много. Добавить только нужные навыки дешевле.</string>
+    <string name="cardConsentTokensValue">Около %1$s при каждом запуске члена экипажа, даже если навыки не нужны</string>
+    <string name="cardConsentTools">Внешние инструменты</string>
+    <string name="cardConsentToolsList">%1$s. HeyGM не подключает их сам. Добавьте нужные в разделе «Настройки → Интеграции».</string>
     <string name="cardConsentTurnBackOn">Это можно снова включить.</string>
     <string name="cardConsentTurnsOff">Выключает</string>
     <string name="cardConsentTurnsOffInProject">Только для задач проекта %1$s, пока это руководство включено.</string>
@@ -9771,6 +9784,14 @@
     <string name="settingsPlaceWordsStopCommand">выйти, завершить, выключить, фон</string>
     <string name="settingsPlaceWordsTheme">тёмная, светлая, режим, цвета</string>
     <string name="settingsPlaceWordsUpdateChannel">альфа, стабильная, бета, обновления</string>
+    <string name="settingsPluginsAdd">Добавить навык или плагин</string>
+    <string name="settingsPluginsAddButton">Проверить</string>
+    <string name="settingsPluginsAddField">Веб-адрес или папка</string>
+    <string name="settingsPluginsAddHelp">Вставьте веб-адрес или полный путь к папке на компьютере, где живёт ваш GM. HeyGM проверит её, покажет, что она даёт, и ничего не добавит без вашего согласия.</string>
+    <string name="settingsPluginsAsked">Проверено. Карточка ждёт вашего ответа на главном экране.</string>
+    <string name="settingsPluginsNotAdded">Ничего не добавлено. %1$s</string>
+    <string name="settingsPluginsUnread">Введите веб-адрес, owner/repository на GitHub или полный путь к папке.</string>
+    <string name="settingsPluginsUpdated">Обновлено. Новая версия не просит ничего нового.</string>
     <string name="settingsPolicyAddress">Адрес политики</string>
     <string name="settingsPolicyAddressAnswered">Последний ответ %1$s.</string>
     <string name="settingsPolicyAddressApplied">Применена</string>

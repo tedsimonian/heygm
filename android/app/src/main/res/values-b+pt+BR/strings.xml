@@ -1066,6 +1066,10 @@
     <string name="cardConsentKeeps">Guarda</string>
     <string name="cardConsentKeepsLittle">Alguns dados próprios</string>
     <string name="cardConsentKeepsUpTo">Até %1$s de dados próprios</string>
+    <string name="cardConsentLeavesOut">Fica de fora</string>
+    <string name="cardConsentLeavesOutFiles">Arquivos de um tipo que o HeyGM não aceita: %1$s</string>
+    <string name="cardConsentLeavesOutParts">Partes que só outras ferramentas usam: %1$s</string>
+    <string name="cardConsentLeavesOutSkills">Habilidades que o HeyGM não pode usar: %1$s</string>
     <string name="cardConsentListed">Listado em Comunidade como %1$s, versão %2$s</string>
     <string name="cardConsentListedGuidance">Seu GM e sua tripulação vão seguir as orientações dele.</string>
     <string name="cardConsentMoves">Move</string>
@@ -1075,6 +1079,8 @@
     <string name="cardConsentNothingOfYours">Nada seu</string>
     <string name="cardConsentPanelNote">Ele não executa código próprio no app e não envia nada para fora de %1$s.</string>
     <string name="cardConsentPanelNoteThrough">Ele não executa código próprio no app e não envia nada para fora de %1$s, exceto por essas integrações.</string>
+    <string name="cardConsentPrograms">Programas</string>
+    <string name="cardConsentProgramsNote">O HeyGM não inicia nenhum dos programas sozinho, mas sua tripulação pode executá-los quando uma habilidade pedir. Adicione apenas se confiar em quem o fez.</string>
     <string name="cardConsentReaches">Alcance</string>
     <string name="cardConsentReachesAll">Todos os projetos e seu espaço de trabalho pessoal</string>
     <string name="cardConsentReachesNamed">Os projetos que ele nomeia</string>
@@ -1097,6 +1103,13 @@
         <item quantity="many">Mostra painéis</item>
         <item quantity="other">Mostra painéis</item>
     </plurals>
+    <string name="cardConsentSkills">Habilidades</string>
+    <string name="cardConsentSkillsAlready">Você já tem habilidades com estes nomes, e as suas continuam em uso: %1$s</string>
+    <string name="cardConsentTokens">Tokens</string>
+    <string name="cardConsentTokensHigh">É bastante. Adicionar só as habilidades de que você precisa custa menos.</string>
+    <string name="cardConsentTokensValue">Cerca de %1$s cada vez que um tripulante começa, mesmo sem usar nenhuma habilidade</string>
+    <string name="cardConsentTools">Ferramentas externas</string>
+    <string name="cardConsentToolsList">%1$s. O HeyGM não as conecta sozinho. Adicione as que quiser em Ajustes → Integrações.</string>
     <string name="cardConsentTurnBackOn">Você pode ativá-lo de novo.</string>
     <string name="cardConsentTurnsOff">Desativa</string>
     <string name="cardConsentTurnsOffInProject">Só nas tarefas de %1$s, enquanto este manual estiver ativado.</string>
@@ -9485,6 +9498,14 @@
     <string name="settingsPlaceWordsStopCommand">sair, encerrar, desligar, segundo plano</string>
     <string name="settingsPlaceWordsTheme">escuro, claro, modo, cores</string>
     <string name="settingsPlaceWordsUpdateChannel">alpha, estável, beta, atualizações</string>
+    <string name="settingsPluginsAdd">Adicionar uma habilidade ou um plugin</string>
+    <string name="settingsPluginsAddButton">Verificar</string>
+    <string name="settingsPluginsAddField">Endereço web ou pasta</string>
+    <string name="settingsPluginsAddHelp">Cole um endereço web ou o caminho completo de uma pasta no computador onde seu GM vive. O HeyGM verifica, mostra o que ela traz e não adiciona nada até você dizer sim.</string>
+    <string name="settingsPluginsAsked">Verificado. O cartão espera sua resposta no Início.</string>
+    <string name="settingsPluginsNotAdded">Nada foi adicionado. %1$s</string>
+    <string name="settingsPluginsUnread">Digite um endereço web, owner/repository no GitHub ou o caminho completo de uma pasta.</string>
+    <string name="settingsPluginsUpdated">Atualizado. A nova versão não pede nada novo.</string>
     <string name="settingsPolicyAddress">Endereço da política</string>
     <string name="settingsPolicyAddressAnswered">Última resposta %1$s.</string>
     <string name="settingsPolicyAddressApplied">Aplicada</string>
