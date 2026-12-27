@@ -8,6 +8,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { voiceSettled } from "./dictation";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
+import { PASTE_PICTURE_PNG_BASE64 } from "./prompt";
 import { FRESH, freshAsked, freshChoices, LATER } from "./scenarios/freshChoices";
 import {
   SMALL_CHANGE_CLOSING,
@@ -442,10 +443,8 @@ test("a long idea, spoken words and files all arrive whole", async () => {
     await voiceSettled(page);
     const give = join(launched.userDataDir, "to-attach");
     mkdirSync(give);
-    const png =
-      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYPj/HwADAgH/p+tV7wAAAABJRU5ErkJggg==";
     // e2e-fixture: input -- the files the person attaches to the idea.
-    writeFileSync(join(give, "river.png"), Buffer.from(png, "base64"));
+    writeFileSync(join(give, "river.png"), Buffer.from(PASTE_PICTURE_PNG_BASE64, "base64"));
     // e2e-fixture: input -- the files the person attaches to the idea.
     writeFileSync(join(give, "My notes.txt"), "a page of notes");
     const boxOf = (box: Locator) => page.locator("[data-game-box]").filter({ has: box });
@@ -791,7 +790,8 @@ test("the next game knows what the person picked before, and asks before it reme
       await at(page, "idea/levels");
     };
     const newGame = async (name: string) => {
-      if (await page.locator("[data-game-path]").isVisible()) await page.keyboard.press("Escape");
+      if (!(await page.locator("[data-open-game-path]").isVisible()))
+        await page.keyboard.press("Escape");
       await givenGame(page, name);
       await at(page, "prototype");
       // The path goes on with the game that was open, so the new one is picked from the list.

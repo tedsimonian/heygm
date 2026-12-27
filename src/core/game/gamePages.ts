@@ -147,6 +147,7 @@ export function engineName(choice: EngineChoice): string {
 const line = (words: string | undefined) => words?.replace(/\s+/g, " ").trim();
 
 /** A listed answer with the person's own words, which win where the two differ. */
+// i18n-exempt: pages the crew reads, written in English
 const both = (listed: string | undefined, own: string | undefined) =>
   own === undefined
     ? listed
