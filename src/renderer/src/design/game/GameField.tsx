@@ -1,10 +1,17 @@
-import { type Json, type JsonObject, placeOf, textOf, valueAt } from "@shared/boards/data";
-import type { Field } from "@shared/boards/parts";
+import { type Json, type JsonObject, placeOf, textOf, valueAt } from "@shared/editors/data";
+import type { Field } from "@shared/editors/parts";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useId, useState } from "react";
 import { fieldStyle, Input } from "../core/Input";
 import { Switch } from "../core/Switch";
 import { TextArea } from "../core/TextArea";
+import {
+  AddProperty,
+  firstValue,
+  type PropertyEdits,
+  PropertyMenu,
+  RenameProperty,
+} from "./Properties";
 import { clamp, column, type GameEdit, type PictureReader, row, small, usePicture } from "./parts";
 
 export type GameFieldProps = {
@@ -15,10 +22,24 @@ export type GameFieldProps = {
   readPicture?: PictureReader | undefined;
   /** The name is read out but not drawn, as in a table's cell. */
   bare?: boolean;
+  /** What stands at the end of its name: a switch, a menu. */
+  aside?: React.ReactNode;
+  /** Words an empty text shows as an example. */
+  placeholder?: string;
+  autoFocus?: boolean;
 };
 
 /** One value of a game, in the control its kind asks for. */
-export function GameField({ field, value, onChange, readPicture, bare }: GameFieldProps) {
+export function GameField({
+  field,
+  value,
+  onChange,
+  readPicture,
+  bare,
+  aside,
+  placeholder,
+  autoFocus,
+}: GameFieldProps) {
   const id = useId();
   const { kind = "text", label, options = [] } = field;
   const name = bare ? { "aria-label": label } : { id };
@@ -42,6 +63,8 @@ export function GameField({ field, value, onChange, readPicture, bare }: GameFie
       <Input
         {...name}
         value={textOf(value)}
+        placeholder={placeholder}
+        autoFocus={autoFocus}
         // A code that was a number stays one while it still reads as one.
         onChange={({ target }) =>
           onChange(typeof value === "number" ? asNumber(target.value) : target.value)
@@ -51,14 +74,17 @@ export function GameField({ field, value, onChange, readPicture, bare }: GameFie
   if (bare) return control;
   return (
     <div style={{ ...column("var(--space-1)"), minWidth: 0 }}>
-      {kind === "yesno" ? (
-        <span style={small}>{label}</span>
-      ) : (
-        <label htmlFor={id} style={small}>
-          {label}
-          {field.unit ? ` (${field.unit})` : ""}
-        </label>
-      )}
+      <span style={{ ...row("var(--space-2)"), flexWrap: "nowrap" }}>
+        {kind === "yesno" ? (
+          <span style={{ ...small, flex: 1 }}>{label}</span>
+        ) : (
+          <label htmlFor={id} style={{ ...small, flex: 1 }}>
+            {label}
+            {field.unit ? ` (${field.unit})` : ""}
+          </label>
+        )}
+        {aside}
+      </span>
       {kind === "picture" && (
         <GamePicture path={textOf(value)} label={label} read={readPicture} size={72} />
       )}
@@ -130,7 +156,7 @@ function Tags({ value, onChange, ...name }: Named & Pick<GameFieldProps, "value"
     <Input
       {...name}
       value={typed}
-      placeholder={m.boardTagsHint()}
+      placeholder={m.editorTagsHint()}
       onChange={({ target }) => {
         setTyped(target.value);
         onChange(tagsOf(target.value));
@@ -162,7 +188,7 @@ function Choice({
       }}
       style={fieldStyle(focus, "md", false, undefined)}
     >
-      {/* The game holds a value the board's list does not name: it is shown, never changed by itself. */}
+      {/* The game holds a value the editor's list does not name: it is shown, never changed by itself. */}
       {at < 0 && <option value="-1">{textOf(value)}</option>}
       {options.map((option, n) => (
         <option key={String(option.value)} value={n}>
@@ -216,25 +242,95 @@ export type GameRecordProps = {
   /** The place inside the record, and what is there now. */
   onEdit: GameEdit;
   readPicture?: PictureReader | undefined;
+  /** Lets the person add, rename and remove the properties themselves. */
+  properties?: PropertyEdits | undefined;
 };
 
 /** Every field of one record: one power, one point, one enemy. */
-export function GameRecord({ fields, value, onEdit, readPicture }: GameRecordProps) {
+export function GameRecord({ fields, value, onEdit, readPicture, properties }: GameRecordProps) {
+  const [renaming, setRenaming] = useState<string | null>(null);
   return (
     <div style={column("var(--space-4)")}>
       {fields.map((field) => {
         const at = placeOf(field.key);
-        return (
+        const held = valueAt(value, at);
+        const optional = mayLack(field);
+        const off = optional && held === undefined;
+        const aside = (
+          <>
+            {optional && <UsesProperty field={field} value={held} at={at} onEdit={onEdit} />}
+            {properties && (
+              <PropertyMenu
+                field={field}
+                properties={properties}
+                last={fields.length === 1}
+                onRename={() => setRenaming(field.key)}
+              />
+            )}
+          </>
+        );
+        if (properties && renaming === field.key)
+          return (
+            <RenameProperty
+              key={field.key}
+              field={field}
+              properties={properties}
+              onDone={() => setRenaming(null)}
+            />
+          );
+        return off ? (
+          <div key={field.key} style={{ ...row("var(--space-2)"), flexWrap: "nowrap" }}>
+            <span style={{ ...small, flex: 1 }}>
+              {field.label} · {m.editorPropertyOff()}
+            </span>
+            {aside}
+          </div>
+        ) : (
           <GameField
             key={field.key}
             field={field}
-            value={valueAt(value, at)}
+            value={held}
             onChange={(now) => onEdit(at, now)}
             readPicture={readPicture}
+            aside={aside}
           />
         );
       })}
+      {properties && (
+        <AddProperty
+          properties={properties}
+          taken={[...Object.keys(value), ...fields.map(({ key }) => key)]}
+        />
+      )}
     </div>
+  );
+}
+
+/** A yes or no is its own switch, so it never has a second one. */
+export const mayLack = (field: Field): boolean => field.optional === true && field.kind !== "yesno";
+
+/** Whether this record uses a property that some go without: off, the game finds nothing there. */
+export function UsesProperty({
+  field,
+  of,
+  value,
+  at,
+  onEdit,
+}: {
+  field: Field;
+  /** The record's name, where its own is not beside it. */
+  of?: string;
+  value: Json | undefined;
+  at: string[];
+  onEdit: GameEdit;
+}) {
+  const name = m.editorPropertyUses({ name: field.label });
+  return (
+    <Switch
+      aria-label={of ? `${of}, ${name}` : name}
+      checked={value !== undefined}
+      onChange={(on) => onEdit(at, on ? firstValue(field) : undefined)}
+    />
   );
 }
 

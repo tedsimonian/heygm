@@ -1,4 +1,4 @@
-import type { Json } from "@shared/boards/data";
+import type { Json } from "@shared/editors/data";
 import { formatNumber } from "@shared/i18n/format";
 import { type CSSProperties, useEffect, useState } from "react";
 

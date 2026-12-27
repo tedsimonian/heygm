@@ -1,9 +1,9 @@
-import type { BoardListing, BoardSave, BoardSaved, BoardView } from "../boards/board";
+import type { EditorListing, EditorSave, EditorSaved, EditorView } from "../editors/editor";
 import type { GameWay } from "./answers";
 import type { GameMemory, GameMemoryChange } from "./pastChoices";
 import type { GameListing, GameView, PathChange } from "./path";
 
-/** `window.heygm.game`: the path from an idea to a finished game (docs/game-path.md) and its boards. */
+/** `window.heygm.game`: the path from an idea to a finished game (docs/game-path.md) and its editors. */
 export type GameApi = {
   list: () => Promise<GameListing[]>;
   open: (repoId: string) => Promise<GameView>;
@@ -16,13 +16,11 @@ export type GameApi = {
   firstVersion: (repoId: string) => Promise<{ taskId: string }>;
   /** Copies a picture on this computer into the game; `mine` when it is the person's own work. */
   addPicture: (repoId: string, path: string, mine: boolean) => Promise<GameView>;
-  /** The boards of every game's own systems (docs/game-boards.md). */
-  boards: () => Promise<BoardListing[]>;
-  board: (repoId: string, id: string) => Promise<BoardView>;
+  /** The editors of every game's own systems (docs/game-editors.md). */
+  editors: () => Promise<EditorListing[]>;
+  editor: (repoId: string, id: string) => Promise<EditorView>;
   /** Writes the person's edits into the game's data, all or none. */
-  saveBoard: (change: BoardSave) => Promise<BoardSaved>;
-  /** The person left the board, so the helpers at work hear what changed now. */
-  boardDone: (repoId: string, id: string) => Promise<null>;
+  saveEditor: (change: EditorSave) => Promise<EditorSaved>;
   /** A picture inside the game as a data URL, or null when there is none. */
-  boardPicture: (repoId: string, path: string) => Promise<string | null>;
+  editorPicture: (repoId: string, path: string) => Promise<string | null>;
 };

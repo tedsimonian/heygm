@@ -66,7 +66,6 @@ async function quiesce(services: CoreServices, stopCopies: () => void): Promise<
   stopCopies();
   services.jobs.disposeAll();
   services.stopGameChecks();
-  await services.gameBoards.stop();
   services.ticker.stop();
   services.corrections?.stop();
   services.stopWorkPresentation();

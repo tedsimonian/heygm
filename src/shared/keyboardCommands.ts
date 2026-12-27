@@ -1095,9 +1095,9 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandStoryOpenWords());
     },
   },
-  "boards.open": {
+  "editors.open": {
     get label() {
-      return m.commandBoardsOpen();
+      return m.commandEditorsOpen();
     },
     scope: "window",
     runs: "shell",
@@ -1105,7 +1105,7 @@ export const KEYBOARD_COMMANDS = {
     risk: "navigate",
     keys: [],
     get searchWords() {
-      return searchWords(m.commandBoardsOpenWords());
+      return searchWords(m.commandEditorsOpenWords());
     },
   },
   "settings.open": {

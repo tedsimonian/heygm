@@ -180259,7 +180259,7 @@
         ]
       }
     },
-    "inf:game:boards": {
+    "inf:game:editors": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -180300,7 +180300,7 @@
         }
       }
     },
-    "inf:game:board": {
+    "inf:game:editor": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -180347,9 +180347,6 @@
             "items": {
               "type": "string"
             }
-          },
-          "kept": {
-            "type": "boolean"
           }
         },
         "required": [
@@ -180357,8 +180354,7 @@
           "id",
           "file",
           "data",
-          "problems",
-          "kept"
+          "problems"
         ],
         "$defs": {
           "__schema0": {
@@ -180426,7 +180422,7 @@
         }
       }
     },
-    "inf:game:board-save": {
+    "inf:game:editor-save": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -180582,9 +180578,6 @@
                 "items": {
                   "type": "string"
                 }
-              },
-              "kept": {
-                "type": "boolean"
               }
             },
             "required": [
@@ -180592,8 +180585,7 @@
               "id",
               "file",
               "data",
-              "problems",
-              "kept"
+              "problems"
             ]
           }
         },
@@ -180667,32 +180659,7 @@
         }
       }
     },
-    "inf:game:board-done": {
-      "effect": "change",
-      "reach": "views",
-      "request": {
-        "type": "array",
-        "prefixItems": [
-          {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 64
-          },
-          {
-            "type": "string",
-            "maxLength": 60,
-            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-          }
-        ],
-        "items": false,
-        "minItems": 2,
-        "maxItems": 2
-      },
-      "response": {
-        "type": "null"
-      }
-    },
-    "inf:game:board-picture": {
+    "inf:game:editor-picture": {
       "effect": "read",
       "reach": "views",
       "request": {

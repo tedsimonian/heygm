@@ -1,7 +1,8 @@
-import { type Json, numberOf, placeOf, valueAt } from "@shared/boards/data";
+import { type Json, numberOf, placeOf, valueAt, withValue } from "@shared/editors/data";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { useRef, useState } from "react";
+import { Button } from "../core/Button";
 import { NumberBox } from "./GameField";
 import { clamp, column, frame, type GameEdit, roundStep, row, small, written } from "./parts";
 
@@ -18,6 +19,8 @@ export type LevelCurveProps = {
   round?: boolean;
   onEdit: GameEdit;
 };
+
+const chosenOf = (at: number, count: number) => Math.min(at, count - 1);
 
 const W = 640;
 const H = 260;
@@ -59,10 +62,28 @@ export function LevelCurve({
     const here = ((event.clientY - box.top) / box.height) * H;
     return min + ((H - PAD.bottom - here) / (H - PAD.top - PAD.bottom)) * (top - min);
   };
+  const amount = points[chosenOf(at, points.length)] ?? 0;
   const by = Math.max(round ? 1 : 0.01, roundStep((top - min) / 100));
   const every = Math.ceil(points.length / 12);
-  const chosen = Math.min(at, points.length - 1);
-  if (points.length === 0) return <p style={small}>{m.boardNothingYet()}</p>;
+  const chosen = chosenOf(at, points.length);
+  // A step in a list of records with their own ids is a thing of its own, added elsewhere.
+  const free =
+    Array.isArray(value) && value.every((one) => !(one && typeof one === "object" && "id" in one));
+  const addAfter = () => {
+    if (!Array.isArray(value)) return;
+    const [here, next] = [value[chosen], points[chosen + 1]];
+    if (here === undefined) return;
+    // Halfway to the next one, or the last rise once more.
+    const rise = amount - (points[chosen - 1] ?? min);
+    const middle = next === undefined ? amount + rise : (amount + next) / 2;
+    const now = clamp(round ? Math.round(middle) : Math.round(middle * 100) / 100, min, max);
+    onEdit([], value.toSpliced(chosen + 1, 0, withValue(here, place, now) ?? now));
+    setAt(chosen + 1);
+  };
+  const remove = () => {
+    if (Array.isArray(value)) onEdit([], value.toSpliced(chosen, 1));
+  };
+  if (points.length === 0) return <p style={small}>{m.editorNothingYet()}</p>;
   return (
     <div style={column("var(--space-2)")}>
       <span style={{ fontWeight: 500 }}>{label}</span>
@@ -165,11 +186,32 @@ export function LevelCurve({
             />
           </span>
         </span>
-        <span style={small}>
-          {m.boardAllTogether({ total: written(points.reduce((sum, one) => sum + one, 0)) })}
-        </span>
-        <span style={{ ...small, color: "var(--fg-3)" }}>{m.boardCurveHint()}</span>
+        {free && (
+          <span style={row("var(--space-1)")}>
+            <Button size="sm" variant="ghost" onClick={addAfter}>
+              + {m.editorCurveAdd({ step: nameOf(chosen) })}
+            </Button>
+            <Button size="sm" variant="ghost" disabled={points.length < 2} onClick={remove}>
+              {m.editorRemoveOne({ name: nameOf(chosen) })}
+            </Button>
+          </span>
+        )}
       </div>
+      <p role="status" style={{ ...small, margin: 0 }}>
+        {chosen === 0
+          ? m.editorCurveFirst({ step: nameOf(0), value: written(amount) })
+          : (amount >= (points[chosen - 1] ?? 0) ? m.editorCurveMore : m.editorCurveLess)({
+              step: nameOf(chosen),
+              value: written(amount),
+              change: written(Math.abs(amount - (points[chosen - 1] ?? 0))),
+              before: nameOf(chosen - 1),
+            })}{" "}
+        {m.editorAllTogether({
+          count: formatNumber(points.length),
+          total: written(points.reduce((sum, one) => sum + one, 0)),
+        })}
+      </p>
+      <span style={{ ...small, color: "var(--fg-3)" }}>{m.editorCurveHint()}</span>
     </div>
   );
 }

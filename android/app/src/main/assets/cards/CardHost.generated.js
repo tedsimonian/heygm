@@ -25027,2119 +25027,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${host} could not be reached. Check your network and the address.`;
   }
-  function boardAdd() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إضافة`;
-      case "cs":
-        return `Přidat`;
-      case "de":
-        return `Hinzufügen`;
-      case "es":
-        return `Añadir`;
-      case "fr":
-        return `Ajouter`;
-      case "ja":
-        return `追加`;
-      case "ko":
-        return `추가`;
-      case "pl":
-        return `Dodaj`;
-      case "pt-BR":
-        return `Adicionar`;
-      case "ru":
-        return `Добавить`;
-      case "vi":
-        return `Thêm`;
-      case "zh-Hans":
-        return `添加`;
-      case "zh-Hant":
-        return `新增`;
-      case "en-XA":
-        return `[Åðð ~]`;
-      case "ar-XB":
-        return `‮Add‬`;
-    }
-    return `Add`;
-  }
-  function boardAll() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `الكل`;
-      case "cs":
-        return `Vše`;
-      case "de":
-        return `Alle`;
-      case "es":
-        return `Todo`;
-      case "fr":
-        return `Tout`;
-      case "ja":
-        return `すべて`;
-      case "ko":
-        return `전체`;
-      case "pl":
-        return `Wszystko`;
-      case "pt-BR":
-        return `Tudo`;
-      case "ru":
-        return `Все`;
-      case "vi":
-        return `Tất cả`;
-      case "zh-Hans":
-        return `全部`;
-      case "zh-Hant":
-        return `全部`;
-      case "en-XA":
-        return `[Åļļ ~]`;
-      case "ar-XB":
-        return `‮All‬`;
-    }
-    return `All`;
-  }
-  function boardAllTogether(input2) {
-    const total = input2.total;
-    switch (currentLanguage()) {
-      case "ar":
-        return `المجموع: ${total}`;
-      case "cs":
-        return `Celkem: ${total}`;
-      case "de":
-        return `Zusammen: ${total}`;
-      case "es":
-        return `En total: ${total}`;
-      case "fr":
-        return `Total : ${total}`;
-      case "ja":
-        return `合計：${total}`;
-      case "ko":
-        return `모두 합쳐서: ${total}`;
-      case "pl":
-        return `Razem: ${total}`;
-      case "pt-BR":
-        return `No total: ${total}`;
-      case "ru":
-        return `Всего: ${total}`;
-      case "vi":
-        return `Tổng cộng: ${total}`;
-      case "zh-Hans":
-        return `合计：${total}`;
-      case "zh-Hant":
-        return `合計：${total}`;
-      case "en-XA":
-        return `[Åļļ ţöĝéţĥéŕ: ${total} ~~~~~]`;
-      case "ar-XB":
-        return `‮All together: ‬${total}`;
-    }
-    return `All together: ${total}`;
-  }
-  function boardAskGm() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `اسأل GM عن هذا`;
-      case "cs":
-        return `Zeptat se GM`;
-      case "de":
-        return `Den GM dazu fragen`;
-      case "es":
-        return `Preguntar al GM`;
-      case "fr":
-        return `Demander au GM`;
-      case "ja":
-        return `GM に聞く`;
-      case "ko":
-        return `GM에게 물어보기`;
-      case "pl":
-        return `Zapytaj o to GM`;
-      case "pt-BR":
-        return `Perguntar ao GM`;
-      case "ru":
-        return `Спросить GM об этом`;
-      case "vi":
-        return `Hỏi GM về mục này`;
-      case "zh-Hans":
-        return `向 GM 询问`;
-      case "zh-Hant":
-        return `詢問 GM`;
-      case "en-XA":
-        return `[Åšķ ţĥé ĜṀ áƀöûţ ţĥîš ~~~~~~~]`;
-      case "ar-XB":
-        return `‮Ask the GM about this‬`;
-    }
-    return `Ask the GM about this`;
-  }
-  function boardAskWords(input2) {
-    const board = input2.board;
-    const game = input2.game;
-    switch (currentLanguage()) {
-      case "ar":
-        return `بخصوص اللوحة «${board}» في ${game}: `;
-      case "cs":
-        return `K desce „${board}“ ve hře ${game}: `;
-      case "de":
-        return `Zum Board „${board}“ in ${game}: `;
-      case "es":
-        return `Sobre el tablero «${board}» de ${game}: `;
-      case "fr":
-        return `À propos du tableau « ${board} » de ${game} : `;
-      case "ja":
-        return `${game} のボード「${board}」について：`;
-      case "ko":
-        return `${game}의 “${board}” 보드에 대해: `;
-      case "pl":
-        return `O tablicy „${board}” w grze ${game}: `;
-      case "pt-BR":
-        return `Sobre o quadro “${board}” de ${game}: `;
-      case "ru":
-        return `О доске «${board}» в игре ${game}: `;
-      case "vi":
-        return `Về bảng “${board}” trong ${game}: `;
-      case "zh-Hans":
-        return `关于 ${game} 的面板“${board}”：`;
-      case "zh-Hant":
-        return `關於 ${game} 的面板「${board}」：`;
-      case "en-XA":
-        return `[Åƀöûţ ţĥé ƀöáŕð “${board}” îñ ${game}:  ~~~~~~~~]`;
-      case "ar-XB":
-        return `‮About the board “‬${board}‮” in ‬${game}‮: ‬`;
-    }
-    return `About the board “${board}” in ${game}: `;
-  }
-  function boardChance() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `الاحتمال`;
-      case "cs":
-        return `Šance`;
-      case "de":
-        return `Chance`;
-      case "es":
-        return `Probabilidad`;
-      case "fr":
-        return `Chance`;
-      case "ja":
-        return `確率`;
-      case "ko":
-        return `확률`;
-      case "pl":
-        return `Szansa`;
-      case "pt-BR":
-        return `Chance`;
-      case "ru":
-        return `Шанс`;
-      case "vi":
-        return `Xác suất`;
-      case "zh-Hans":
-        return `概率`;
-      case "zh-Hant":
-        return `機率`;
-      case "en-XA":
-        return `[Çĥáñçé ~~]`;
-      case "ar-XB":
-        return `‮Chance‬`;
-    }
-    return `Chance`;
-  }
-  function boardClose() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إغلاق`;
-      case "cs":
-        return `Zavřít`;
-      case "de":
-        return `Schließen`;
-      case "es":
-        return `Cerrar`;
-      case "fr":
-        return `Fermer`;
-      case "ja":
-        return `閉じる`;
-      case "ko":
-        return `닫기`;
-      case "pl":
-        return `Zamknij`;
-      case "pt-BR":
-        return `Fechar`;
-      case "ru":
-        return `Закрыть`;
-      case "vi":
-        return `Đóng`;
-      case "zh-Hans":
-        return `关闭`;
-      case "zh-Hant":
-        return `關閉`;
-      case "en-XA":
-        return `[Çļöšé ~~]`;
-      case "ar-XB":
-        return `‮Close‬`;
-    }
-    return `Close`;
-  }
-  function boardCopy() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إنشاء نسخة`;
-      case "cs":
-        return `Vytvořit kopii`;
-      case "de":
-        return `Kopie erstellen`;
-      case "es":
-        return `Hacer una copia`;
-      case "fr":
-        return `Dupliquer`;
-      case "ja":
-        return `複製`;
-      case "ko":
-        return `복사본 만들기`;
-      case "pl":
-        return `Zrób kopię`;
-      case "pt-BR":
-        return `Fazer uma cópia`;
-      case "ru":
-        return `Сделать копию`;
-      case "vi":
-        return `Tạo bản sao`;
-      case "zh-Hans":
-        return `复制一份`;
-      case "zh-Hant":
-        return `複製一份`;
-      case "en-XA":
-        return `[Ṁáķé á çöþý ~~~~]`;
-      case "ar-XB":
-        return `‮Make a copy‬`;
-    }
-    return `Make a copy`;
-  }
-  function boardCurveHint() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `اسحب نقطة، أو استخدم مفتاحي الأعلى والأسفل.`;
-      case "cs":
-        return `Přetáhněte bod nebo použijte šipky nahoru a dolů.`;
-      case "de":
-        return `Zieh einen Punkt oder nimm die Pfeiltasten nach oben und unten.`;
-      case "es":
-        return `Arrastra un punto o usa las teclas arriba y abajo.`;
-      case "fr":
-        return `Faites glisser un point, ou utilisez les flèches haut et bas.`;
-      case "ja":
-        return `点をドラッグするか、上下のキーを使います。`;
-      case "ko":
-        return `점을 끌거나 위아래 키를 쓰세요.`;
-      case "pl":
-        return `Przeciągnij punkt albo użyj strzałek w górę i w dół.`;
-      case "pt-BR":
-        return `Arraste um ponto ou use as teclas para cima e para baixo.`;
-      case "ru":
-        return `Перетащите точку или нажимайте стрелки вверх и вниз.`;
-      case "vi":
-        return `Kéo một điểm, hoặc dùng phím lên và xuống.`;
-      case "zh-Hans":
-        return `拖动一个点，或使用上下方向键。`;
-      case "zh-Hant":
-        return `拖曳一個點，或使用上下方向鍵。`;
-      case "en-XA":
-        return `[Ðŕáĝ á þöîñţ, öŕ ûšé ţĥé ûþ áñð ðöŵñ ķéýš. ~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Drag a point, or use the up and down keys.‬`;
-    }
-    return `Drag a point, or use the up and down keys.`;
-  }
-  function boardDataUnreadable(input2) {
-    const path = input2.path;
-    switch (currentLanguage()) {
-      case "ar":
-        return `تعذّرت قراءة ${path}.`;
-      case "cs":
-        return `Soubor ${path} se nepodařilo přečíst.`;
-      case "de":
-        return `${path} konnte nicht gelesen werden.`;
-      case "es":
-        return `No se pudo leer ${path}.`;
-      case "fr":
-        return `${path} n’a pas pu être lu.`;
-      case "ja":
-        return `${path} を読み込めませんでした。`;
-      case "ko":
-        return `${path} 파일을 읽지 못했어요.`;
-      case "pl":
-        return `Nie udało się odczytać ${path}.`;
-      case "pt-BR":
-        return `Não foi possível ler ${path}.`;
-      case "ru":
-        return `Не удалось прочитать ${path}.`;
-      case "vi":
-        return `Không đọc được ${path}.`;
-      case "zh-Hans":
-        return `无法读取 ${path}。`;
-      case "zh-Hant":
-        return `無法讀取 ${path}。`;
-      case "en-XA":
-        return `[${path} çöûļð ñöţ ƀé ŕéáð. ~~~~~~~]`;
-      case "ar-XB":
-        return `${path}‮ could not be read.‬`;
-    }
-    return `${path} could not be read.`;
-  }
-  function boardDropTest(input2) {
-    const count = input2.count;
-    switch (currentLanguage()) {
-      case "ar":
-        return `تجربة ${count} مرة`;
-      case "cs":
-        return `Vyzkoušet ${count} losování`;
-      case "de":
-        return `${count} Drops testen`;
-      case "es":
-        return `Probar ${count} sorteos`;
-      case "fr":
-        return `Tester ${count} tirages`;
-      case "ja":
-        return `${count} 回試す`;
-      case "ko":
-        return `${count}번 뽑아 보기`;
-      case "pl":
-        return `Wypróbuj ${count} losowań`;
-      case "pt-BR":
-        return `Testar ${count} sorteios`;
-      case "ru":
-        return `Проверить ${count} выпадений`;
-      case "vi":
-        return `Thử rơi ${count} lần`;
-      case "zh-Hans":
-        return `试掉落 ${count} 次`;
-      case "zh-Hant":
-        return `試掉落 ${count} 次`;
-      case "en-XA":
-        return `[Ţéšţ ${count} ðŕöþš ~~~~]`;
-      case "ar-XB":
-        return `‮Test ‬${count}‮ drops‬`;
-    }
-    return `Test ${count} drops`;
-  }
-  function boardDropped() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `ظهر`;
-      case "cs":
-        return `Padlo`;
-      case "de":
-        return `Gefallen`;
-      case "es":
-        return `Salió`;
-      case "fr":
-        return `Obtenu`;
-      case "ja":
-        return `出た回数`;
-      case "ko":
-        return `나온 횟수`;
-      case "pl":
-        return `Wypadło`;
-      case "pt-BR":
-        return `Saiu`;
-      case "ru":
-        return `Выпало`;
-      case "vi":
-        return `Đã rơi`;
-      case "zh-Hans":
-        return `掉落次数`;
-      case "zh-Hant":
-        return `掉落次數`;
-      case "en-XA":
-        return `[Ðŕöþþéð ~~~]`;
-      case "ar-XB":
-        return `‮Dropped‬`;
-    }
-    return `Dropped`;
-  }
-  function boardEditRefused() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `هذا التغيير لا يناسب بيانات اللعبة، لذلك لم يُحفظ.`;
-      case "cs":
-        return `Tato změna neodpovídá datům hry, proto se neuložila.`;
-      case "de":
-        return `Diese Änderung passt nicht zu den Daten dieses Spiels und wurde nicht gespeichert.`;
-      case "es":
-        return `Ese cambio no encaja con los datos del juego, así que no se guardó.`;
-      case "fr":
-        return `Cette modification ne correspond pas aux données du jeu, elle n’a donc pas été enregistrée.`;
-      case "ja":
-        return `この変更はゲームのデータに合わないため、保存されませんでした。`;
-      case "ko":
-        return `이 변경은 게임 데이터와 맞지 않아서 저장하지 않았어요.`;
-      case "pl":
-        return `Ta zmiana nie pasuje do danych gry, więc nie została zapisana.`;
-      case "pt-BR":
-        return `Essa mudança não combina com os dados do jogo, então não foi salva.`;
-      case "ru":
-        return `Это изменение не подходит к данным игры, поэтому оно не сохранено.`;
-      case "vi":
-        return `Thay đổi này không khớp với dữ liệu của trò chơi nên chưa được lưu.`;
-      case "zh-Hans":
-        return `这项更改与游戏数据不符，因此没有保存。`;
-      case "zh-Hant":
-        return `這項變更與遊戲資料不符，因此沒有儲存。`;
-      case "en-XA":
-        return `[Ţĥáţ çĥáñĝé ðöéš ñöţ ƒîţ ţĥîš ĝáɱé’š ðáţá, šö îţ ŵáš ñöţ šáṽéð. ~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮That change does not fit this game’s data, so it was not saved.‬`;
-    }
-    return `That change does not fit this game’s data, so it was not saved.`;
-  }
-  function boardFind() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `بحث`;
-      case "cs":
-        return `Hledat`;
-      case "de":
-        return `Suchen`;
-      case "es":
-        return `Buscar`;
-      case "fr":
-        return `Rechercher`;
-      case "ja":
-        return `検索`;
-      case "ko":
-        return `찾기`;
-      case "pl":
-        return `Szukaj`;
-      case "pt-BR":
-        return `Buscar`;
-      case "ru":
-        return `Найти`;
-      case "vi":
-        return `Tìm`;
-      case "zh-Hans":
-        return `查找`;
-      case "zh-Hant":
-        return `尋找`;
-      case "en-XA":
-        return `[Ƒîñð ~~]`;
-      case "ar-XB":
-        return `‮Find‬`;
-    }
-    return `Find`;
-  }
-  function boardFix() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `اطلب من GM إصلاحها`;
-      case "cs":
-        return `Požádat GM o opravu`;
-      case "de":
-        return `Den GM bitten, es zu beheben`;
-      case "es":
-        return `Pedir al GM que lo arregle`;
-      case "fr":
-        return `Demander au GM de corriger`;
-      case "ja":
-        return `GM に直してもらう`;
-      case "ko":
-        return `GM에게 고쳐 달라고 하기`;
-      case "pl":
-        return `Poproś GM o naprawę`;
-      case "pt-BR":
-        return `Pedir ao GM para corrigir`;
-      case "ru":
-        return `Попросить GM исправить`;
-      case "vi":
-        return `Nhờ GM sửa`;
-      case "zh-Hans":
-        return `请 GM 修复`;
-      case "zh-Hant":
-        return `請 GM 修正`;
-      case "en-XA":
-        return `[Åšķ ţĥé ĜṀ ţö ƒîẋ îţ ~~~~~~~]`;
-      case "ar-XB":
-        return `‮Ask the GM to fix it‬`;
-    }
-    return `Ask the GM to fix it`;
-  }
-  function boardFixWords(input2) {
-    const board = input2.board;
-    const game = input2.game;
-    const problems = input2.problems;
-    switch (currentLanguage()) {
-      case "ar":
-        return `أصلح اللوحة «${board}» في ${game}. تقول: ${problems}`;
-      case "cs":
-        return `Oprav desku „${board}“ ve hře ${game}. Píše: ${problems}`;
-      case "de":
-        return `Bitte behebe das Board „${board}“ in ${game}. Dort steht: ${problems}`;
-      case "es":
-        return `Arregla el tablero «${board}» de ${game}. Dice: ${problems}`;
-      case "fr":
-        return `Corrige le tableau « ${board} » de ${game}. Il indique : ${problems}`;
-      case "ja":
-        return `${game} のボード「${board}」を直してください。表示：${problems}`;
-      case "ko":
-        return `${game}의 “${board}” 보드를 고쳐 주세요. 표시된 내용: ${problems}`;
-      case "pl":
-        return `Napraw tablicę „${board}” w grze ${game}. Pokazuje: ${problems}`;
-      case "pt-BR":
-        return `Corrija o quadro “${board}” de ${game}. Ele diz: ${problems}`;
-      case "ru":
-        return `Исправь доску «${board}» в игре ${game}. Там написано: ${problems}`;
-      case "vi":
-        return `Hãy sửa bảng “${board}” trong ${game}. Bảng báo: ${problems}`;
-      case "zh-Hans":
-        return `请修复 ${game} 的面板“${board}”。它显示：${problems}`;
-      case "zh-Hant":
-        return `請修正 ${game} 的面板「${board}」。它顯示：${problems}`;
-      case "en-XA":
-        return `[Þļéášé ƒîẋ ţĥé ƀöáŕð “${board}” îñ ${game}. Îţ šáýš: ${problems} ~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Please fix the board “‬${board}‮” in ‬${game}‮. It says: ‬${problems}`;
-    }
-    return `Please fix the board “${board}” in ${game}. It says: ${problems}`;
-  }
-  function boardGone() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لم تعد هذه اللوحة في اللعبة.`;
-      case "cs":
-        return `Tato deska už ve hře není.`;
-      case "de":
-        return `Dieses Board ist nicht mehr im Spiel.`;
-      case "es":
-        return `Este tablero ya no está en el juego.`;
-      case "fr":
-        return `Ce tableau n’est plus dans le jeu.`;
-      case "ja":
-        return `このボードはもうゲームにありません。`;
-      case "ko":
-        return `이 보드는 이제 게임에 없어요.`;
-      case "pl":
-        return `Tej tablicy nie ma już w grze.`;
-      case "pt-BR":
-        return `Este quadro não está mais no jogo.`;
-      case "ru":
-        return `Этой доски больше нет в игре.`;
-      case "vi":
-        return `Bảng này không còn trong trò chơi.`;
-      case "zh-Hans":
-        return `这个面板已不在游戏中。`;
-      case "zh-Hant":
-        return `這個面板已不在遊戲中。`;
-      case "en-XA":
-        return `[Ţĥîš ƀöáŕð îš ñö ļöñĝéŕ îñ ţĥé ĝáɱé. ~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮This board is no longer in the game.‬`;
-    }
-    return `This board is no longer in the game.`;
-  }
-  function boardLoadFailed() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تعذّر تحميل لوحات اللعبة. حاول مرة أخرى.`;
-      case "cs":
-        return `Herní desky se nepodařilo načíst. Zkuste to znovu.`;
-      case "de":
-        return `Die Spiel-Boards konnten nicht geladen werden. Versuch es noch einmal.`;
-      case "es":
-        return `No se pudieron cargar los tableros. Inténtalo de nuevo.`;
-      case "fr":
-        return `Les tableaux de jeu n’ont pas pu être chargés. Réessayez.`;
-      case "ja":
-        return `ゲームボードを読み込めませんでした。もう一度お試しください。`;
-      case "ko":
-        return `게임 보드를 불러오지 못했어요. 다시 시도해 주세요.`;
-      case "pl":
-        return `Nie udało się wczytać tablic gry. Spróbuj ponownie.`;
-      case "pt-BR":
-        return `Não foi possível carregar os quadros. Tente de novo.`;
-      case "ru":
-        return `Не удалось загрузить доски игры. Попробуйте ещё раз.`;
-      case "vi":
-        return `Không tải được các bảng trò chơi. Hãy thử lại.`;
-      case "zh-Hans":
-        return `无法加载游戏面板。请重试。`;
-      case "zh-Hant":
-        return `無法載入遊戲面板。請再試一次。`;
-      case "en-XA":
-        return `[Ţĥé ĝáɱé ƀöáŕðš çöûļð ñöţ ƀé ļöáðéð. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮The game boards could not be loaded. Try again.‬`;
-    }
-    return `The game boards could not be loaded. Try again.`;
-  }
-  function boardMap() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `الخريطة`;
-      case "cs":
-        return `Mapa`;
-      case "de":
-        return `Karte`;
-      case "es":
-        return `Mapa`;
-      case "fr":
-        return `Carte`;
-      case "ja":
-        return `マップ`;
-      case "ko":
-        return `지도`;
-      case "pl":
-        return `Mapa`;
-      case "pt-BR":
-        return `Mapa`;
-      case "ru":
-        return `Карта`;
-      case "vi":
-        return `Bản đồ`;
-      case "zh-Hans":
-        return `地图`;
-      case "zh-Hant":
-        return `地圖`;
-      case "en-XA":
-        return `[Ṁáþ ~]`;
-      case "ar-XB":
-        return `‮Map‬`;
-    }
-    return `Map`;
-  }
-  function boardMapCell(input2) {
-    const column = input2.column;
-    const row = input2.row;
-    const tile = input2.tile;
-    switch (currentLanguage()) {
-      case "ar":
-        return `الصف ${row}، العمود ${column}: ${tile}`;
-      case "cs":
-        return `Řádek ${row}, sloupec ${column}: ${tile}`;
-      case "de":
-        return `Zeile ${row}, Spalte ${column}: ${tile}`;
-      case "es":
-        return `Fila ${row}, columna ${column}: ${tile}`;
-      case "fr":
-        return `Ligne ${row}, colonne ${column} : ${tile}`;
-      case "ja":
-        return `${row} 行 ${column} 列：${tile}`;
-      case "ko":
-        return `${row}행 ${column}열: ${tile}`;
-      case "pl":
-        return `Wiersz ${row}, kolumna ${column}: ${tile}`;
-      case "pt-BR":
-        return `Linha ${row}, coluna ${column}: ${tile}`;
-      case "ru":
-        return `Строка ${row}, столбец ${column}: ${tile}`;
-      case "vi":
-        return `Hàng ${row}, cột ${column}: ${tile}`;
-      case "zh-Hans":
-        return `第 ${row} 行，第 ${column} 列：${tile}`;
-      case "zh-Hant":
-        return `第 ${row} 列，第 ${column} 欄：${tile}`;
-      case "en-XA":
-        return `[Ŕöŵ ${row}, çöļûɱñ ${column}: ${tile} ~~~~~]`;
-      case "ar-XB":
-        return `‮Row ‬${row}‮, column ‬${column}‮: ‬${tile}`;
-    }
-    return `Row ${row}, column ${column}: ${tile}`;
-  }
-  function boardMapHint() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `اختر مربعًا، ثم اسحب فوق الخريطة للرسم.`;
-      case "cs":
-        return `Vyberte dlaždici a tažením po mapě malujte.`;
-      case "de":
-        return `Wähl ein Feld und zieh dann über die Karte, um zu malen.`;
-      case "es":
-        return `Elige una casilla y arrastra sobre el mapa para pintar.`;
-      case "fr":
-        return `Choisissez une case, puis glissez sur la carte pour peindre.`;
-      case "ja":
-        return `タイルを選び、マップの上をドラッグして塗ります。`;
-      case "ko":
-        return `타일을 고른 다음 지도 위를 끌어서 칠하세요.`;
-      case "pl":
-        return `Wybierz pole i przeciągaj po mapie, żeby malować.`;
-      case "pt-BR":
-        return `Escolha uma peça e arraste sobre o mapa para pintar.`;
-      case "ru":
-        return `Выберите плитку и рисуйте, водя по карте.`;
-      case "vi":
-        return `Chọn một ô, rồi kéo trên bản đồ để vẽ.`;
-      case "zh-Hans":
-        return `选一种格子，再在地图上拖动来绘制。`;
-      case "zh-Hant":
-        return `選一種格子，再在地圖上拖曳來繪製。`;
-      case "en-XA":
-        return `[Þîçķ á ţîļé, ţĥéñ ðŕáĝ öṽéŕ ţĥé ɱáþ ţö þáîñţ. ~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Pick a tile, then drag over the map to paint.‬`;
-    }
-    return `Pick a tile, then drag over the map to paint.`;
-  }
-  function boardMapNarrower() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إزالة عمود`;
-      case "cs":
-        return `Ubrat sloupec`;
-      case "de":
-        return `Spalte entfernen`;
-      case "es":
-        return `Quitar columna`;
-      case "fr":
-        return `Retirer une colonne`;
-      case "ja":
-        return `列を減らす`;
-      case "ko":
-        return `열 빼기`;
-      case "pl":
-        return `Usuń kolumnę`;
-      case "pt-BR":
-        return `Tirar coluna`;
-      case "ru":
-        return `Убрать столбец`;
-      case "vi":
-        return `Bớt cột`;
-      case "zh-Hans":
-        return `减一列`;
-      case "zh-Hant":
-        return `減一欄`;
-      case "en-XA":
-        return `[Ţáķé á çöļûɱñ ~~~~~]`;
-      case "ar-XB":
-        return `‮Take a column‬`;
-    }
-    return `Take a column`;
-  }
-  function boardMapShorter() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إزالة صف`;
-      case "cs":
-        return `Ubrat řádek`;
-      case "de":
-        return `Zeile entfernen`;
-      case "es":
-        return `Quitar fila`;
-      case "fr":
-        return `Retirer une ligne`;
-      case "ja":
-        return `行を減らす`;
-      case "ko":
-        return `행 빼기`;
-      case "pl":
-        return `Usuń wiersz`;
-      case "pt-BR":
-        return `Tirar linha`;
-      case "ru":
-        return `Убрать строку`;
-      case "vi":
-        return `Bớt hàng`;
-      case "zh-Hans":
-        return `减一行`;
-      case "zh-Hant":
-        return `減一列`;
-      case "en-XA":
-        return `[Ţáķé á ŕöŵ ~~~~]`;
-      case "ar-XB":
-        return `‮Take a row‬`;
-    }
-    return `Take a row`;
-  }
-  function boardMapTaller() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إضافة صف`;
-      case "cs":
-        return `Přidat řádek`;
-      case "de":
-        return `Zeile hinzufügen`;
-      case "es":
-        return `Añadir fila`;
-      case "fr":
-        return `Ajouter une ligne`;
-      case "ja":
-        return `行を増やす`;
-      case "ko":
-        return `행 추가`;
-      case "pl":
-        return `Dodaj wiersz`;
-      case "pt-BR":
-        return `Adicionar linha`;
-      case "ru":
-        return `Добавить строку`;
-      case "vi":
-        return `Thêm hàng`;
-      case "zh-Hans":
-        return `加一行`;
-      case "zh-Hant":
-        return `加一列`;
-      case "en-XA":
-        return `[Åðð á ŕöŵ ~~~]`;
-      case "ar-XB":
-        return `‮Add a row‬`;
-    }
-    return `Add a row`;
-  }
-  function boardMapTiles() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `المربعات`;
-      case "cs":
-        return `Dlaždice`;
-      case "de":
-        return `Felder`;
-      case "es":
-        return `Casillas`;
-      case "fr":
-        return `Cases`;
-      case "ja":
-        return `タイル`;
-      case "ko":
-        return `타일`;
-      case "pl":
-        return `Pola`;
-      case "pt-BR":
-        return `Peças`;
-      case "ru":
-        return `Плитки`;
-      case "vi":
-        return `Các ô`;
-      case "zh-Hans":
-        return `格子`;
-      case "zh-Hant":
-        return `格子`;
-      case "en-XA":
-        return `[Ţîļéš ~~]`;
-      case "ar-XB":
-        return `‮Tiles‬`;
-    }
-    return `Tiles`;
-  }
-  function boardMapWider() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إضافة عمود`;
-      case "cs":
-        return `Přidat sloupec`;
-      case "de":
-        return `Spalte hinzufügen`;
-      case "es":
-        return `Añadir columna`;
-      case "fr":
-        return `Ajouter une colonne`;
-      case "ja":
-        return `列を増やす`;
-      case "ko":
-        return `열 추가`;
-      case "pl":
-        return `Dodaj kolumnę`;
-      case "pt-BR":
-        return `Adicionar coluna`;
-      case "ru":
-        return `Добавить столбец`;
-      case "vi":
-        return `Thêm cột`;
-      case "zh-Hans":
-        return `加一列`;
-      case "zh-Hant":
-        return `加一欄`;
-      case "en-XA":
-        return `[Åðð á çöļûɱñ ~~~~]`;
-      case "ar-XB":
-        return `‮Add a column‬`;
-    }
-    return `Add a column`;
-  }
-  function boardMoved() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تغيّرت ملفات اللعبة أثناء عملك، لذلك لم يُحفظ آخر تغيير. هذا ما فيها الآن.`;
-      case "cs":
-        return `Soubory hry se mezitím změnily, takže se vaše poslední změna neuložila. Takhle vypadají teď.`;
-      case "de":
-        return `Die Dateien des Spiels haben sich inzwischen geändert, deshalb wurde deine letzte Änderung nicht gespeichert. So sehen sie jetzt aus.`;
-      case "es":
-        return `Los archivos del juego cambiaron mientras trabajabas, así que tu último cambio no se guardó. Así están ahora.`;
-      case "fr":
-        return `Les fichiers du jeu ont changé pendant votre travail, votre dernière modification n’a donc pas été enregistrée. Voici leur état actuel.`;
-      case "ja":
-        return `作業中にゲームのファイルが変わったため、最後の変更は保存されませんでした。今の内容を表示しています。`;
-      case "ko":
-        return `작업하는 동안 게임 파일이 바뀌어서 마지막 변경을 저장하지 못했어요. 지금 모습은 이래요.`;
-      case "pl":
-        return `Pliki gry zmieniły się w trakcie twojej pracy, więc ostatnia zmiana nie została zapisana. Tak wyglądają teraz.`;
-      case "pt-BR":
-        return `Os arquivos do jogo mudaram enquanto você trabalhava, então sua última mudança não foi salva. É assim que estão agora.`;
-      case "ru":
-        return `Файлы игры изменились, пока вы работали, поэтому последнее изменение не сохранено. Вот что в них сейчас.`;
-      case "vi":
-        return `Các tệp của trò chơi đã thay đổi trong lúc bạn làm, nên thay đổi cuối của bạn chưa được lưu. Đây là nội dung hiện tại.`;
-      case "zh-Hans":
-        return `你操作时游戏文件发生了变化，因此最后一次更改没有保存。现在显示的是最新内容。`;
-      case "zh-Hant":
-        return `你操作時遊戲檔案有了變化，因此最後一次變更沒有儲存。現在顯示的是最新內容。`;
-      case "en-XA":
-        return `[Ţĥé ĝáɱé’š ƒîļéš çĥáñĝéð ŵĥîļé ýöû ŵöŕķéð, šö ýöûŕ ļášţ çĥáñĝé ŵáš ñöţ šáṽéð. Ţĥîš îš ĥöŵ ţĥéý áŕé ñöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮The game’s files changed while you worked, so your last change was not saved. This is how they are now.‬`;
-    }
-    return `The game’s files changed while you worked, so your last change was not saved. This is how they are now.`;
-  }
-  function boardName() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `الاسم`;
-      case "cs":
-        return `Název`;
-      case "de":
-        return `Name`;
-      case "es":
-        return `Nombre`;
-      case "fr":
-        return `Nom`;
-      case "ja":
-        return `名前`;
-      case "ko":
-        return `이름`;
-      case "pl":
-        return `Nazwa`;
-      case "pt-BR":
-        return `Nome`;
-      case "ru":
-        return `Название`;
-      case "vi":
-        return `Tên`;
-      case "zh-Hans":
-        return `名称`;
-      case "zh-Hant":
-        return `名稱`;
-      case "en-XA":
-        return `[Ñáɱé ~~]`;
-      case "ar-XB":
-        return `‮Name‬`;
-    }
-    return `Name`;
-  }
-  function boardNew() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `جديد`;
-      case "cs":
-        return `Nové`;
-      case "de":
-        return `Neu`;
-      case "es":
-        return `Nuevo`;
-      case "fr":
-        return `Nouveau`;
-      case "ja":
-        return `新規`;
-      case "ko":
-        return `새 항목`;
-      case "pl":
-        return `Nowe`;
-      case "pt-BR":
-        return `Novo`;
-      case "ru":
-        return `Новое`;
-      case "vi":
-        return `Mới`;
-      case "zh-Hans":
-        return `新建`;
-      case "zh-Hant":
-        return `新項目`;
-      case "en-XA":
-        return `[Ñéŵ ~]`;
-      case "ar-XB":
-        return `‮New‬`;
-    }
-    return `New`;
-  }
-  function boardNothingFound() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لم يُعثر على شيء.`;
-      case "cs":
-        return `Nic se nenašlo.`;
-      case "de":
-        return `Nichts gefunden.`;
-      case "es":
-        return `No se encontró nada.`;
-      case "fr":
-        return `Rien trouvé.`;
-      case "ja":
-        return `見つかりませんでした。`;
-      case "ko":
-        return `찾은 것이 없어요.`;
-      case "pl":
-        return `Nic nie znaleziono.`;
-      case "pt-BR":
-        return `Nada encontrado.`;
-      case "ru":
-        return `Ничего не найдено.`;
-      case "vi":
-        return `Không tìm thấy gì.`;
-      case "zh-Hans":
-        return `没有找到。`;
-      case "zh-Hant":
-        return `沒有找到。`;
-      case "en-XA":
-        return `[Ñöţĥîñĝ ƒöûñð. ~~~~~]`;
-      case "ar-XB":
-        return `‮Nothing found.‬`;
-    }
-    return `Nothing found.`;
-  }
-  function boardNothingYet() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لا شيء هنا بعد.`;
-      case "cs":
-        return `Zatím tu nic není.`;
-      case "de":
-        return `Hier ist noch nichts.`;
-      case "es":
-        return `Aquí no hay nada todavía.`;
-      case "fr":
-        return `Rien ici pour l’instant.`;
-      case "ja":
-        return `まだ何もありません。`;
-      case "ko":
-        return `아직 아무것도 없어요.`;
-      case "pl":
-        return `Nic tu jeszcze nie ma.`;
-      case "pt-BR":
-        return `Ainda não há nada aqui.`;
-      case "ru":
-        return `Здесь пока ничего нет.`;
-      case "vi":
-        return `Chưa có gì ở đây.`;
-      case "zh-Hans":
-        return `这里还没有内容。`;
-      case "zh-Hant":
-        return `這裡還沒有內容。`;
-      case "en-XA":
-        return `[Ñöţĥîñĝ ĥéŕé ýéţ. ~~~~~~]`;
-      case "ar-XB":
-        return `‮Nothing here yet.‬`;
-    }
-    return `Nothing here yet.`;
-  }
-  function boardProblem() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `هذه اللوحة لا تطابق ملفات اللعبة.`;
-      case "cs":
-        return `Tato deska neodpovídá souborům hry.`;
-      case "de":
-        return `Dieses Board passt nicht zu den Dateien des Spiels.`;
-      case "es":
-        return `Este tablero no coincide con los archivos del juego.`;
-      case "fr":
-        return `Ce tableau ne correspond pas aux fichiers du jeu.`;
-      case "ja":
-        return `このボードはゲームのファイルと合っていません。`;
-      case "ko":
-        return `이 보드가 게임 파일과 맞지 않아요.`;
-      case "pl":
-        return `Ta tablica nie zgadza się z plikami gry.`;
-      case "pt-BR":
-        return `Este quadro não combina com os arquivos do jogo.`;
-      case "ru":
-        return `Эта доска не совпадает с файлами игры.`;
-      case "vi":
-        return `Bảng này không khớp với các tệp của trò chơi.`;
-      case "zh-Hans":
-        return `这个面板与游戏文件不一致。`;
-      case "zh-Hant":
-        return `這個面板與遊戲檔案不一致。`;
-      case "en-XA":
-        return `[Ţĥîš ƀöáŕð ðöéš ñöţ ɱáţçĥ ţĥé ĝáɱé’š ƒîļéš. ~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮This board does not match the game’s files.‬`;
-    }
-    return `This board does not match the game’s files.`;
-  }
-  function boardRedo() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إعادة`;
-      case "cs":
-        return `Znovu`;
-      case "de":
-        return `Wiederholen`;
-      case "es":
-        return `Rehacer`;
-      case "fr":
-        return `Rétablir`;
-      case "ja":
-        return `やり直す`;
-      case "ko":
-        return `다시 실행`;
-      case "pl":
-        return `Ponów`;
-      case "pt-BR":
-        return `Refazer`;
-      case "ru":
-        return `Повторить`;
-      case "vi":
-        return `Làm lại`;
-      case "zh-Hans":
-        return `重做`;
-      case "zh-Hant":
-        return `重做`;
-      case "en-XA":
-        return `[Ŕéðö ~~]`;
-      case "ar-XB":
-        return `‮Redo‬`;
-    }
-    return `Redo`;
-  }
-  function boardRemove() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إزالة`;
-      case "cs":
-        return `Odebrat`;
-      case "de":
-        return `Entfernen`;
-      case "es":
-        return `Quitar`;
-      case "fr":
-        return `Retirer`;
-      case "ja":
-        return `削除`;
-      case "ko":
-        return `삭제`;
-      case "pl":
-        return `Usuń`;
-      case "pt-BR":
-        return `Remover`;
-      case "ru":
-        return `Удалить`;
-      case "vi":
-        return `Xóa`;
-      case "zh-Hans":
-        return `移除`;
-      case "zh-Hant":
-        return `移除`;
-      case "en-XA":
-        return `[Ŕéɱöṽé ~~]`;
-      case "ar-XB":
-        return `‮Remove‬`;
-    }
-    return `Remove`;
-  }
-  function boardRemoveOne(input2) {
-    const name = input2.name;
-    switch (currentLanguage()) {
-      case "ar":
-        return `إزالة ${name}`;
-      case "cs":
-        return `Odebrat ${name}`;
-      case "de":
-        return `${name} entfernen`;
-      case "es":
-        return `Quitar ${name}`;
-      case "fr":
-        return `Retirer ${name}`;
-      case "ja":
-        return `${name} を削除`;
-      case "ko":
-        return `${name} 삭제`;
-      case "pl":
-        return `Usuń ${name}`;
-      case "pt-BR":
-        return `Remover ${name}`;
-      case "ru":
-        return `Удалить ${name}`;
-      case "vi":
-        return `Xóa ${name}`;
-      case "zh-Hans":
-        return `移除 ${name}`;
-      case "zh-Hant":
-        return `移除 ${name}`;
-      case "en-XA":
-        return `[Ŕéɱöṽé ${name} ~~~]`;
-      case "ar-XB":
-        return `‮Remove ‬${name}`;
-    }
-    return `Remove ${name}`;
-  }
-  function boardSaveFailed() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تعذّر حفظ تغييرك. حاول مرة أخرى.`;
-      case "cs":
-        return `Změnu se nepodařilo uložit. Zkuste to znovu.`;
-      case "de":
-        return `Deine Änderung konnte nicht gespeichert werden. Versuch es noch einmal.`;
-      case "es":
-        return `No se pudo guardar tu cambio. Inténtalo de nuevo.`;
-      case "fr":
-        return `Votre modification n’a pas pu être enregistrée. Réessayez.`;
-      case "ja":
-        return `変更を保存できませんでした。もう一度お試しください。`;
-      case "ko":
-        return `변경을 저장하지 못했어요. 다시 시도해 주세요.`;
-      case "pl":
-        return `Nie udało się zapisać zmiany. Spróbuj ponownie.`;
-      case "pt-BR":
-        return `Não foi possível salvar sua mudança. Tente de novo.`;
-      case "ru":
-        return `Не удалось сохранить изменение. Попробуйте ещё раз.`;
-      case "vi":
-        return `Không lưu được thay đổi của bạn. Hãy thử lại.`;
-      case "zh-Hans":
-        return `无法保存你的更改。请重试。`;
-      case "zh-Hant":
-        return `無法儲存你的變更。請再試一次。`;
-      case "en-XA":
-        return `[Ýöûŕ çĥáñĝé çöûļð ñöţ ƀé šáṽéð. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Your change could not be saved. Try again.‬`;
-    }
-    return `Your change could not be saved. Try again.`;
-  }
-  function boardSaved() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `حُفظ في اللعبة`;
-      case "cs":
-        return `Uloženo do hry`;
-      case "de":
-        return `Im Spiel gespeichert`;
-      case "es":
-        return `Guardado en el juego`;
-      case "fr":
-        return `Enregistré dans le jeu`;
-      case "ja":
-        return `ゲームに保存しました`;
-      case "ko":
-        return `게임에 저장했어요`;
-      case "pl":
-        return `Zapisano w grze`;
-      case "pt-BR":
-        return `Salvo no jogo`;
-      case "ru":
-        return `Сохранено в игре`;
-      case "vi":
-        return `Đã lưu vào trò chơi`;
-      case "zh-Hans":
-        return `已保存到游戏`;
-      case "zh-Hant":
-        return `已儲存到遊戲`;
-      case "en-XA":
-        return `[Šáṽéð îñ ţĥé ĝáɱé ~~~~~~]`;
-      case "ar-XB":
-        return `‮Saved in the game‬`;
-    }
-    return `Saved in the game`;
-  }
-  function boardSaving() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `جارٍ الحفظ`;
-      case "cs":
-        return `Ukládá se`;
-      case "de":
-        return `Wird gespeichert`;
-      case "es":
-        return `Guardando`;
-      case "fr":
-        return `Enregistrement`;
-      case "ja":
-        return `保存しています`;
-      case "ko":
-        return `저장하는 중`;
-      case "pl":
-        return `Zapisywanie`;
-      case "pt-BR":
-        return `Salvando`;
-      case "ru":
-        return `Сохранение`;
-      case "vi":
-        return `Đang lưu`;
-      case "zh-Hans":
-        return `正在保存`;
-      case "zh-Hant":
-        return `正在儲存`;
-      case "en-XA":
-        return `[Šáṽîñĝ ~~]`;
-      case "ar-XB":
-        return `‮Saving‬`;
-    }
-    return `Saving`;
-  }
-  function boardTagsHint() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `افصل بينها بفواصل`;
-      case "cs":
-        return `Oddělte čárkami`;
-      case "de":
-        return `Mit Komma trennen`;
-      case "es":
-        return `Sepáralos con comas`;
-      case "fr":
-        return `Séparez par des virgules`;
-      case "ja":
-        return `コンマで区切ります`;
-      case "ko":
-        return `쉼표로 나누세요`;
-      case "pl":
-        return `Oddziel przecinkami`;
-      case "pt-BR":
-        return `Separe com vírgulas`;
-      case "ru":
-        return `Через запятую`;
-      case "vi":
-        return `Cách nhau bằng dấu phẩy`;
-      case "zh-Hans":
-        return `用逗号分隔`;
-      case "zh-Hant":
-        return `用逗號分隔`;
-      case "en-XA":
-        return `[Þûţ á çöɱɱá ƀéţŵééñ ţĥéɱ ~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Put a comma between them‬`;
-    }
-    return `Put a comma between them`;
-  }
-  function boardTreeClear() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `البدء من جديد`;
-      case "cs":
-        return `Začít znovu`;
-      case "de":
-        return `Von vorn beginnen`;
-      case "es":
-        return `Empezar de nuevo`;
-      case "fr":
-        return `Recommencer`;
-      case "ja":
-        return `最初からやり直す`;
-      case "ko":
-        return `처음부터 다시`;
-      case "pl":
-        return `Zacznij od nowa`;
-      case "pt-BR":
-        return `Recomeçar`;
-      case "ru":
-        return `Начать заново`;
-      case "vi":
-        return `Bắt đầu lại`;
-      case "zh-Hans":
-        return `重新开始`;
-      case "zh-Hant":
-        return `重新開始`;
-      case "en-XA":
-        return `[Šţáŕţ öṽéŕ ~~~~]`;
-      case "ar-XB":
-        return `‮Start over‬`;
-    }
-    return `Start over`;
-  }
-  function boardTreeEdit() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تعديل`;
-      case "cs":
-        return `Upravit`;
-      case "de":
-        return `Bearbeiten`;
-      case "es":
-        return `Editar`;
-      case "fr":
-        return `Modifier`;
-      case "ja":
-        return `編集`;
-      case "ko":
-        return `편집`;
-      case "pl":
-        return `Edytuj`;
-      case "pt-BR":
-        return `Editar`;
-      case "ru":
-        return `Изменить`;
-      case "vi":
-        return `Sửa`;
-      case "zh-Hans":
-        return `编辑`;
-      case "zh-Hant":
-        return `編輯`;
-      case "en-XA":
-        return `[Éðîţ ~~]`;
-      case "ar-XB":
-        return `‮Edit‬`;
-    }
-    return `Edit`;
-  }
-  function boardTreeHint() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `انقر نقطة لتعديلها، أو اسحبها لنقلها. تنقلك مفاتيح الأسهم من نقطة إلى أخرى.`;
-      case "cs":
-        return `Kliknutím bod upravíte, tažením ho přesunete. Šipky přecházejí mezi body.`;
-      case "de":
-        return `Klick auf einen Punkt, um ihn zu ändern, oder zieh ihn an eine andere Stelle. Die Pfeiltasten springen von Punkt zu Punkt.`;
-      case "es":
-        return `Haz clic en un punto para cambiarlo o arrástralo para moverlo. Las flechas van de punto en punto.`;
-      case "fr":
-        return `Cliquez sur un point pour le modifier, ou faites-le glisser pour le déplacer. Les flèches passent d’un point à l’autre.`;
-      case "ja":
-        return `点をクリックすると変更、ドラッグすると移動できます。矢印キーで点から点へ進みます。`;
-      case "ko":
-        return `점을 클릭하면 바꿀 수 있고, 끌면 옮길 수 있어요. 화살표 키로 점 사이를 오가요.`;
-      case "pl":
-        return `Kliknij punkt, żeby go zmienić, albo przeciągnij, żeby go przesunąć. Strzałki przechodzą między punktami.`;
-      case "pt-BR":
-        return `Clique em um ponto para mudá-lo ou arraste para movê-lo. As setas vão de ponto em ponto.`;
-      case "ru":
-        return `Нажмите на точку, чтобы изменить её, или перетащите, чтобы сдвинуть. Стрелки переходят от точки к точке.`;
-      case "vi":
-        return `Bấm vào một điểm để sửa, hoặc kéo để di chuyển. Phím mũi tên đi từ điểm này sang điểm khác.`;
-      case "zh-Hans":
-        return `点击一个点来修改，拖动来移动。方向键在各点之间切换。`;
-      case "zh-Hant":
-        return `點一下某個點來修改，拖曳來移動。方向鍵在各點之間切換。`;
-      case "en-XA":
-        return `[Çļîçķ á þöîñţ ţö çĥáñĝé îţ, öŕ ðŕáĝ îţ ţö ɱöṽé îţ. Ţĥé áŕŕöŵ ķéýš ĝö ƒŕöɱ þöîñţ ţö þöîñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Click a point to change it, or drag it to move it. The arrow keys go from point to point.‬`;
-    }
-    return `Click a point to change it, or drag it to move it. The arrow keys go from point to point.`;
-  }
-  function boardTreeJoin() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `ربط أو فصل`;
-      case "cs":
-        return `Spojit nebo rozpojit`;
-      case "de":
-        return `Verbinden oder trennen`;
-      case "es":
-        return `Unir o separar`;
-      case "fr":
-        return `Relier ou séparer`;
-      case "ja":
-        return `つなぐ・切り離す`;
-      case "ko":
-        return `잇거나 끊기`;
-      case "pl":
-        return `Połącz lub rozłącz`;
-      case "pt-BR":
-        return `Ligar ou separar`;
-      case "ru":
-        return `Соединить или разъединить`;
-      case "vi":
-        return `Nối hoặc tách`;
-      case "zh-Hans":
-        return `连接或断开`;
-      case "zh-Hant":
-        return `連接或斷開`;
-      case "en-XA":
-        return `[Ĵöîñ öŕ þáŕţ ~~~~]`;
-      case "ar-XB":
-        return `‮Join or part‬`;
-    }
-    return `Join or part`;
-  }
-  function boardTreeJoinPick() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `اختر الآن النقطة الأخرى.`;
-      case "cs":
-        return `Teď vyberte druhý bod.`;
-      case "de":
-        return `Wähl jetzt den anderen Punkt.`;
-      case "es":
-        return `Ahora elige el otro punto.`;
-      case "fr":
-        return `Choisissez maintenant l’autre point.`;
-      case "ja":
-        return `もう一つの点を選んでください。`;
-      case "ko":
-        return `이제 다른 점을 고르세요.`;
-      case "pl":
-        return `Teraz wybierz drugi punkt.`;
-      case "pt-BR":
-        return `Agora escolha o outro ponto.`;
-      case "ru":
-        return `Теперь выберите другую точку.`;
-      case "vi":
-        return `Bây giờ hãy chọn điểm kia.`;
-      case "zh-Hans":
-        return `现在选另一个点。`;
-      case "zh-Hant":
-        return `現在選另一個點。`;
-      case "en-XA":
-        return `[Ñöŵ þîçķ ţĥé öţĥéŕ þöîñţ. ~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Now pick the other point.‬`;
-    }
-    return `Now pick the other point.`;
-  }
-  function boardTreeMode() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `ما يفعله النقر`;
-      case "cs":
-        return `Co udělá kliknutí`;
-      case "de":
-        return `Was ein Klick tut`;
-      case "es":
-        return `Qué hace el clic`;
-      case "fr":
-        return `Effet d’un clic`;
-      case "ja":
-        return `クリックの働き`;
-      case "ko":
-        return `클릭하면 하는 일`;
-      case "pl":
-        return `Co robi kliknięcie`;
-      case "pt-BR":
-        return `O que o clique faz`;
-      case "ru":
-        return `Что делает нажатие`;
-      case "vi":
-        return `Bấm để làm gì`;
-      case "zh-Hans":
-        return `点击的作用`;
-      case "zh-Hant":
-        return `點擊的作用`;
-      case "en-XA":
-        return `[Ŵĥáţ çļîçķîñĝ ðöéš ~~~~~~]`;
-      case "ar-XB":
-        return `‮What clicking does‬`;
-    }
-    return `What clicking does`;
-  }
-  function boardTreePoints(input2) {
-    const count = input2.count;
-    switch (currentLanguage()) {
-      case "ar":
-        return `النقاط المستخدمة: ${count}`;
-      case "cs":
-        return `Použité body: ${count}`;
-      case "de":
-        return `Benutzte Punkte: ${count}`;
-      case "es":
-        return `Puntos usados: ${count}`;
-      case "fr":
-        return `Points utilisés : ${count}`;
-      case "ja":
-        return `使ったポイント：${count}`;
-      case "ko":
-        return `쓴 포인트: ${count}`;
-      case "pl":
-        return `Użyte punkty: ${count}`;
-      case "pt-BR":
-        return `Pontos usados: ${count}`;
-      case "ru":
-        return `Потрачено очков: ${count}`;
-      case "vi":
-        return `Điểm đã dùng: ${count}`;
-      case "zh-Hans":
-        return `已用点数：${count}`;
-      case "zh-Hant":
-        return `已用點數：${count}`;
-      case "en-XA":
-        return `[Þöîñţš ûšéð: ${count} ~~~~~]`;
-      case "ar-XB":
-        return `‮Points used: ‬${count}`;
-    }
-    return `Points used: ${count}`;
-  }
-  function boardTreeTry() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تجربة تشكيلة`;
-      case "cs":
-        return `Vyzkoušet sestavu`;
-      case "de":
-        return `Build ausprobieren`;
-      case "es":
-        return `Probar una build`;
-      case "fr":
-        return `Essayer un build`;
-      case "ja":
-        return `ビルドを試す`;
-      case "ko":
-        return `빌드 해 보기`;
-      case "pl":
-        return `Wypróbuj build`;
-      case "pt-BR":
-        return `Testar uma build`;
-      case "ru":
-        return `Попробовать сборку`;
-      case "vi":
-        return `Thử một lối xây dựng`;
-      case "zh-Hans":
-        return `试配一套`;
-      case "zh-Hant":
-        return `試配一套`;
-      case "en-XA":
-        return `[Ţŕý á ƀûîļð ~~~~]`;
-      case "ar-XB":
-        return `‮Try a build‬`;
-    }
-    return `Try a build`;
-  }
-  function boardTreeTryHint() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `انقر نقطة لأخذها مع الطريق إليها. لا يغيّر هذا شيئًا في اللعبة.`;
-      case "cs":
-        return `Kliknutím bod vezmete i s cestou k němu. Ve hře se tím nic nezmění.`;
-      case "de":
-        return `Klick auf einen Punkt, um ihn samt Weg dorthin zu nehmen. Im Spiel ändert das nichts.`;
-      case "es":
-        return `Haz clic en un punto para tomarlo junto con el camino. Esto no cambia nada en el juego.`;
-      case "fr":
-        return `Cliquez sur un point pour le prendre, avec le chemin qui y mène. Rien ne change dans le jeu.`;
-      case "ja":
-        return `点をクリックすると、そこまでの道ごと取ります。ゲームは変わりません。`;
-      case "ko":
-        return `점을 클릭하면 거기까지 가는 길과 함께 선택돼요. 게임은 바뀌지 않아요.`;
-      case "pl":
-        return `Kliknij punkt, żeby go wziąć razem z drogą do niego. W grze nic się nie zmieni.`;
-      case "pt-BR":
-        return `Clique em um ponto para pegá-lo junto com o caminho. Isso não muda nada no jogo.`;
-      case "ru":
-        return `Нажмите на точку, чтобы взять её вместе с путём к ней. В игре ничего не изменится.`;
-      case "vi":
-        return `Bấm vào một điểm để lấy nó cùng đường đi tới đó. Việc này không đổi gì trong trò chơi.`;
-      case "zh-Hans":
-        return `点击一个点，会连同通往它的路径一起选中。这不会改变游戏。`;
-      case "zh-Hant":
-        return `點一下某個點，會連同通往它的路徑一起選取。這不會改變遊戲。`;
-      case "en-XA":
-        return `[Çļîçķ á þöîñţ ţö ţáķé îţ, ŵîţĥ ţĥé ŵáý ţö îţ. Ţĥîš çĥáñĝéš ñöţĥîñĝ îñ ţĥé ĝáɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Click a point to take it, with the way to it. This changes nothing in the game.‬`;
-    }
-    return `Click a point to take it, with the way to it. This changes nothing in the game.`;
-  }
-  function boardUndo() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تراجع`;
-      case "cs":
-        return `Zpět`;
-      case "de":
-        return `Rückgängig`;
-      case "es":
-        return `Deshacer`;
-      case "fr":
-        return `Annuler`;
-      case "ja":
-        return `取り消す`;
-      case "ko":
-        return `실행 취소`;
-      case "pl":
-        return `Cofnij`;
-      case "pt-BR":
-        return `Desfazer`;
-      case "ru":
-        return `Отменить`;
-      case "vi":
-        return `Hoàn tác`;
-      case "zh-Hans":
-        return `撤销`;
-      case "zh-Hant":
-        return `復原`;
-      case "en-XA":
-        return `[Ûñðö ~~]`;
-      case "ar-XB":
-        return `‮Undo‬`;
-    }
-    return `Undo`;
-  }
-  function boardUnreadable() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تعذّرت قراءة ملف هذه اللوحة.`;
-      case "cs":
-        return `Soubor této desky se nepodařilo přečíst.`;
-      case "de":
-        return `Die Datei dieses Boards konnte nicht gelesen werden.`;
-      case "es":
-        return `No se pudo leer el archivo de este tablero.`;
-      case "fr":
-        return `Le fichier de ce tableau n’a pas pu être lu.`;
-      case "ja":
-        return `このボードのファイルを読み込めませんでした。`;
-      case "ko":
-        return `이 보드의 파일을 읽지 못했어요.`;
-      case "pl":
-        return `Nie udało się odczytać pliku tej tablicy.`;
-      case "pt-BR":
-        return `Não foi possível ler o arquivo deste quadro.`;
-      case "ru":
-        return `Не удалось прочитать файл этой доски.`;
-      case "vi":
-        return `Không đọc được tệp của bảng này.`;
-      case "zh-Hans":
-        return `无法读取这个面板的文件。`;
-      case "zh-Hant":
-        return `無法讀取這個面板的檔案。`;
-      case "en-XA":
-        return `[Ţĥîš ƀöáŕð’š ƒîļé çöûļð ñöţ ƀé ŕéáð. ~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮This board’s file could not be read.‬`;
-    }
-    return `This board’s file could not be read.`;
-  }
-  function boardWeight() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `الوزن`;
-      case "cs":
-        return `Váha`;
-      case "de":
-        return `Gewicht`;
-      case "es":
-        return `Peso`;
-      case "fr":
-        return `Poids`;
-      case "ja":
-        return `重み`;
-      case "ko":
-        return `가중치`;
-      case "pl":
-        return `Waga`;
-      case "pt-BR":
-        return `Peso`;
-      case "ru":
-        return `Вес`;
-      case "vi":
-        return `Trọng số`;
-      case "zh-Hans":
-        return `权重`;
-      case "zh-Hant":
-        return `權重`;
-      case "en-XA":
-        return `[Ŵéîĝĥţ ~~]`;
-      case "ar-XB":
-        return `‮Weight‬`;
-    }
-    return `Weight`;
-  }
-  function boardZoomAll() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `عرض الكل`;
-      case "cs":
-        return `Zobrazit vše`;
-      case "de":
-        return `Alles zeigen`;
-      case "es":
-        return `Ver todo`;
-      case "fr":
-        return `Tout afficher`;
-      case "ja":
-        return `全体を表示`;
-      case "ko":
-        return `전체 보기`;
-      case "pl":
-        return `Pokaż wszystko`;
-      case "pt-BR":
-        return `Mostrar tudo`;
-      case "ru":
-        return `Показать всё`;
-      case "vi":
-        return `Hiện tất cả`;
-      case "zh-Hans":
-        return `显示全部`;
-      case "zh-Hant":
-        return `顯示全部`;
-      case "en-XA":
-        return `[Šĥöŵ áļļ ~~~]`;
-      case "ar-XB":
-        return `‮Show all‬`;
-    }
-    return `Show all`;
-  }
-  function boardZoomIn() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `أقرب`;
-      case "cs":
-        return `Blíž`;
-      case "de":
-        return `Näher`;
-      case "es":
-        return `Acercar`;
-      case "fr":
-        return `Plus près`;
-      case "ja":
-        return `拡大`;
-      case "ko":
-        return `가까이`;
-      case "pl":
-        return `Bliżej`;
-      case "pt-BR":
-        return `Mais perto`;
-      case "ru":
-        return `Ближе`;
-      case "vi":
-        return `Lại gần`;
-      case "zh-Hans":
-        return `放大`;
-      case "zh-Hant":
-        return `放大`;
-      case "en-XA":
-        return `[Çļöšéŕ ~~]`;
-      case "ar-XB":
-        return `‮Closer‬`;
-    }
-    return `Closer`;
-  }
-  function boardZoomOut() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `أبعد`;
-      case "cs":
-        return `Dál`;
-      case "de":
-        return `Weiter weg`;
-      case "es":
-        return `Alejar`;
-      case "fr":
-        return `Plus loin`;
-      case "ja":
-        return `縮小`;
-      case "ko":
-        return `멀리`;
-      case "pl":
-        return `Dalej`;
-      case "pt-BR":
-        return `Mais longe`;
-      case "ru":
-        return `Дальше`;
-      case "vi":
-        return `Ra xa`;
-      case "zh-Hans":
-        return `缩小`;
-      case "zh-Hant":
-        return `縮小`;
-      case "en-XA":
-        return `[Ƒáŕţĥéŕ ~~~]`;
-      case "ar-XB":
-        return `‮Farther‬`;
-    }
-    return `Farther`;
-  }
-  function boardsAskOne() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `اطلب لوحة من GM`;
-      case "cs":
-        return `Požádat GM o desku`;
-      case "de":
-        return `Den GM um ein Board bitten`;
-      case "es":
-        return `Pedir un tablero al GM`;
-      case "fr":
-        return `Demander un tableau au GM`;
-      case "ja":
-        return `GM にボードを頼む`;
-      case "ko":
-        return `GM에게 보드 부탁하기`;
-      case "pl":
-        return `Poproś GM o tablicę`;
-      case "pt-BR":
-        return `Pedir um quadro ao GM`;
-      case "ru":
-        return `Попросить доску у GM`;
-      case "vi":
-        return `Nhờ GM làm một bảng`;
-      case "zh-Hans":
-        return `请 GM 做一个面板`;
-      case "zh-Hant":
-        return `請 GM 做一個面板`;
-      case "en-XA":
-        return `[Åšķ ţĥé ĜṀ ƒöŕ á ƀöáŕð ~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Ask the GM for a board‬`;
-    }
-    return `Ask the GM for a board`;
-  }
-  function boardsAskWords() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `اصنع لوحة للعبة أرى فيها وأغيّر `;
-      case "cs":
-        return `Udělej herní desku, kde uvidím a změním `;
-      case "de":
-        return `Mach mir ein Spiel-Board, auf dem ich Folgendes sehen und ändern kann: `;
-      case "es":
-        return `Haz un tablero de juego donde pueda ver y cambiar `;
-      case "fr":
-        return `Fais-moi un tableau de jeu où je peux voir et modifier `;
-      case "ja":
-        return `次のものを見て変えられるゲームボードを作ってください：`;
-      case "ko":
-        return `다음을 보고 바꿀 수 있는 게임 보드를 만들어 주세요: `;
-      case "pl":
-        return `Zrób tablicę gry, na której zobaczę i zmienię `;
-      case "pt-BR":
-        return `Faça um quadro de jogo onde eu possa ver e mudar `;
-      case "ru":
-        return `Сделай доску игры, где я смогу видеть и менять `;
-      case "vi":
-        return `Hãy làm một bảng trò chơi để tôi xem và thay đổi `;
-      case "zh-Hans":
-        return `做一个游戏面板，让我可以查看和修改：`;
-      case "zh-Hant":
-        return `做一個遊戲面板，讓我可以查看和修改：`;
-      case "en-XA":
-        return `[Ṁáķé á ĝáɱé ƀöáŕð ŵĥéŕé Î çáñ šéé áñð çĥáñĝé  ~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Make a game board where I can see and change ‬`;
-    }
-    return `Make a game board where I can see and change `;
-  }
-  function boardsEmptyBody() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `اللوحة شاشة لجزء واحد من لعبتك، مثل القدرات أو المتجر أو الترقية إلى مستوى أعلى. تنقر وتسحب وتكتب فيها، فتتغيّر لعبتك معها.`;
-      case "cs":
-        return `Deska je obrazovka pro jednu část hry, třeba schopnosti, obchod nebo postup na další úroveň. Klikáte, táhnete a píšete na ní a hra se mění s ní.`;
-      case "de":
-        return `Ein Board ist ein Bildschirm für einen Teil deines Spiels, etwa seine Kräfte, seinen Laden oder seine Levelaufstiege. Du klickst, ziehst und tippst dort, und dein Spiel ändert sich mit.`;
-      case "es":
-        return `Un tablero es una pantalla para una parte de tu juego, como sus poderes, su tienda o sus subidas de nivel. Haces clic, arrastras y escribes ahí, y tu juego cambia a la vez.`;
-      case "fr":
-        return `Un tableau est un écran pour une partie de votre jeu, comme ses pouvoirs, sa boutique ou ses montées de niveau. Vous y cliquez, glissez et tapez, et votre jeu change avec lui.`;
-      case "ja":
-        return `ボードは、能力、お店、レベルアップなど、ゲームの一部分のための画面です。そこでクリックしたり、ドラッグしたり、入力したりすると、ゲームも一緒に変わります。`;
-      case "ko":
-        return `보드는 능력, 상점, 레벨 업처럼 게임의 한 부분을 위한 화면이에요. 거기서 클릭하고 끌고 입력하면 게임도 함께 바뀌어요.`;
-      case "pl":
-        return `Tablica to ekran jednej części gry, na przykład mocy, sklepu albo awansów na poziomy. Klikasz, przeciągasz i piszesz tam, a gra zmienia się razem z nią.`;
-      case "pt-BR":
-        return `Um quadro é uma tela para uma parte do seu jogo, como os poderes, a loja ou a subida de nível. Você clica, arrasta e digita ali, e o jogo muda junto.`;
-      case "ru":
-        return `Доска — это экран для одной части игры: например, способностей, магазина или повышения уровня. Вы нажимаете, перетаскиваете и печатаете там, а игра меняется вместе с ней.`;
-      case "vi":
-        return `Bảng là một màn hình cho một phần của trò chơi, chẳng hạn các năng lực, cửa hàng hay việc lên cấp. Bạn bấm, kéo và gõ ở đó, và trò chơi thay đổi theo.`;
-      case "zh-Hans":
-        return `面板是专为游戏某一部分准备的画面，比如能力、商店或升级。你在上面点击、拖动和输入，游戏就会跟着改变。`;
-      case "zh-Hant":
-        return `面板是專為遊戲某一部分準備的畫面，例如能力、商店或升級。你在上面點擊、拖曳和輸入，遊戲就會跟著改變。`;
-      case "en-XA":
-        return `[Å ƀöáŕð îš á šçŕééñ ƒöŕ öñé þáŕţ öƒ ýöûŕ ĝáɱé, šûçĥ áš îţš þöŵéŕš, îţš šĥöþ öŕ îţš ļéṽéļ-ûþš. Ýöû çļîçķ, ðŕáĝ áñð ţýþé ţĥéŕé, áñð ýöûŕ ĝáɱé çĥáñĝéš ŵîţĥ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮A board is a screen for one part of your game, such as its powers, its shop or its level-ups. You click, drag and type there, and your game changes with it.‬`;
-    }
-    return `A board is a screen for one part of your game, such as its powers, its shop or its level-ups. You click, drag and type there, and your game changes with it.`;
-  }
-  function boardsEmptyTitle() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لا توجد لوحات بعد`;
-      case "cs":
-        return `Zatím žádné desky`;
-      case "de":
-        return `Noch keine Boards`;
-      case "es":
-        return `Todavía no hay tableros`;
-      case "fr":
-        return `Pas encore de tableau`;
-      case "ja":
-        return `まだボードはありません`;
-      case "ko":
-        return `아직 보드가 없어요`;
-      case "pl":
-        return `Nie ma jeszcze tablic`;
-      case "pt-BR":
-        return `Ainda não há quadros`;
-      case "ru":
-        return `Досок пока нет`;
-      case "vi":
-        return `Chưa có bảng nào`;
-      case "zh-Hans":
-        return `还没有面板`;
-      case "zh-Hant":
-        return `還沒有面板`;
-      case "en-XA":
-        return `[Ñö ƀöáŕðš ýéţ ~~~~~]`;
-      case "ar-XB":
-        return `‮No boards yet‬`;
-    }
-    return `No boards yet`;
-  }
-  function boardsHere() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لوحات اللعبة مفتوحة`;
-      case "cs":
-        return `Herní desky jsou otevřené`;
-      case "de":
-        return `Die Spiel-Boards sind geöffnet`;
-      case "es":
-        return `Los tableros de juego están abiertos`;
-      case "fr":
-        return `Les tableaux de jeu sont ouverts`;
-      case "ja":
-        return `ゲームボードを開いています`;
-      case "ko":
-        return `게임 보드가 열려 있어요`;
-      case "pl":
-        return `Tablice gry są otwarte`;
-      case "pt-BR":
-        return `Os quadros do jogo estão abertos`;
-      case "ru":
-        return `Доски игры открыты`;
-      case "vi":
-        return `Các bảng trò chơi đang mở`;
-      case "zh-Hans":
-        return `游戏面板已打开`;
-      case "zh-Hant":
-        return `遊戲面板已開啟`;
-      case "en-XA":
-        return `[Ţĥé ĝáɱé ƀöáŕðš áŕé öþéñ ~~~~~~~~]`;
-      case "ar-XB":
-        return `‮The game boards are open‬`;
-    }
-    return `The game boards are open`;
-  }
-  function boardsTitle() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لوحات اللعبة`;
-      case "cs":
-        return `Herní desky`;
-      case "de":
-        return `Spiel-Boards`;
-      case "es":
-        return `Tableros de juego`;
-      case "fr":
-        return `Tableaux de jeu`;
-      case "ja":
-        return `ゲームボード`;
-      case "ko":
-        return `게임 보드`;
-      case "pl":
-        return `Tablice gry`;
-      case "pt-BR":
-        return `Quadros do jogo`;
-      case "ru":
-        return `Доски игры`;
-      case "vi":
-        return `Bảng trò chơi`;
-      case "zh-Hans":
-        return `游戏面板`;
-      case "zh-Hant":
-        return `遊戲面板`;
-      case "en-XA":
-        return `[Ĝáɱé ƀöáŕðš ~~~~]`;
-      case "ar-XB":
-        return `‮Game boards‬`;
-    }
-    return `Game boards`;
-  }
   function bootOffRunAgain() {
     switch (currentLanguage()) {
       case "ar":
@@ -58510,76 +56397,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `schedule, scheduled, recurring, stop`;
   }
-  function commandBoardsOpen() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `فتح لوحات اللعبة`;
-      case "cs":
-        return `Otevřít herní desky`;
-      case "de":
-        return `Spiel-Boards öffnen`;
-      case "es":
-        return `Abrir los tableros de juego`;
-      case "fr":
-        return `Ouvrir les tableaux de jeu`;
-      case "ja":
-        return `ゲームボードを開く`;
-      case "ko":
-        return `게임 보드 열기`;
-      case "pl":
-        return `Otwórz tablice gry`;
-      case "pt-BR":
-        return `Abrir os quadros do jogo`;
-      case "ru":
-        return `Открыть доски игры`;
-      case "vi":
-        return `Mở các bảng trò chơi`;
-      case "zh-Hans":
-        return `打开游戏面板`;
-      case "zh-Hant":
-        return `開啟遊戲面板`;
-      case "en-XA":
-        return `[Öþéñ ţĥé ĝáɱé ƀöáŕðš ~~~~~~~]`;
-      case "ar-XB":
-        return `‮Open the game boards‬`;
-    }
-    return `Open the game boards`;
-  }
-  function commandBoardsOpenWords() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `القدرات, شجرة المهارات, العناصر, المستويات, التوازن, الغنائم`;
-      case "cs":
-        return `schopnosti, strom dovedností, předměty, úrovně, vyvážení, kořist`;
-      case "de":
-        return `Kräfte, Fähigkeitenbaum, Gegenstände, Level, Balance, Beute`;
-      case "es":
-        return `poderes, árbol de habilidades, objetos, niveles, equilibrio, botín`;
-      case "fr":
-        return `pouvoirs, arbre de compétences, objets, niveaux, équilibrage, butin`;
-      case "ja":
-        return `能力, スキルツリー, アイテム, レベル, バランス, ドロップ`;
-      case "ko":
-        return `능력, 스킬 트리, 아이템, 레벨, 밸런스, 드롭`;
-      case "pl":
-        return `moce, drzewko umiejętności, przedmioty, poziomy, balans, łupy`;
-      case "pt-BR":
-        return `poderes, árvore de habilidades, itens, níveis, equilíbrio, saque`;
-      case "ru":
-        return `способности, дерево навыков, предметы, уровни, баланс, добыча`;
-      case "vi":
-        return `năng lực, cây kỹ năng, vật phẩm, cấp độ, cân bằng, rơi đồ`;
-      case "zh-Hans":
-        return `能力, 技能树, 物品, 等级, 平衡, 掉落`;
-      case "zh-Hant":
-        return `能力, 技能樹, 物品, 等級, 平衡, 掉落`;
-      case "en-XA":
-        return `[þöŵéŕš, šķîļļ ţŕéé, îţéɱš, ļéṽéļš, ƀáļáñçé, ðŕöþš ~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮powers, skill tree, items, levels, balance, drops‬`;
-    }
-    return `powers, skill tree, items, levels, balance, drops`;
-  }
   function commandBrowserAddress() {
     switch (currentLanguage()) {
       case "ar":
@@ -62009,6 +59826,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮devices, ssh, reconnect, connect, macs‬`;
     }
     return `devices, ssh, reconnect, connect, macs`;
+  }
+  function commandEditorsOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح المحرّرات`;
+      case "cs":
+        return `Otevřít editory`;
+      case "de":
+        return `Editoren öffnen`;
+      case "es":
+        return `Abrir los editores`;
+      case "fr":
+        return `Ouvrir les éditeurs`;
+      case "ja":
+        return `エディターを開く`;
+      case "ko":
+        return `에디터 열기`;
+      case "pl":
+        return `Otwórz edytory`;
+      case "pt-BR":
+        return `Abrir os editores`;
+      case "ru":
+        return `Открыть редакторы`;
+      case "vi":
+        return `Mở các trình chỉnh sửa`;
+      case "zh-Hans":
+        return `打开编辑器`;
+      case "zh-Hant":
+        return `開啟編輯器`;
+      case "en-XA":
+        return `[Öþéñ ţĥé éðîţöŕš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Open the editors‬`;
+    }
+    return `Open the editors`;
+  }
+  function commandEditorsOpenWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القدرات, شجرة المهارات, العناصر, المستويات, التوازن, الغنائم`;
+      case "cs":
+        return `schopnosti, strom dovedností, předměty, úrovně, vyvážení, kořist`;
+      case "de":
+        return `Kräfte, Fähigkeitenbaum, Gegenstände, Level, Balance, Beute`;
+      case "es":
+        return `poderes, árbol de habilidades, objetos, niveles, equilibrio, botín`;
+      case "fr":
+        return `pouvoirs, arbre de compétences, objets, niveaux, équilibrage, butin`;
+      case "ja":
+        return `能力, スキルツリー, アイテム, レベル, バランス, ドロップ`;
+      case "ko":
+        return `능력, 스킬 트리, 아이템, 레벨, 밸런스, 드롭`;
+      case "pl":
+        return `moce, drzewko umiejętności, przedmioty, poziomy, balans, łupy`;
+      case "pt-BR":
+        return `poderes, árvore de habilidades, itens, níveis, equilíbrio, saque`;
+      case "ru":
+        return `способности, дерево навыков, предметы, уровни, баланс, добыча`;
+      case "vi":
+        return `năng lực, cây kỹ năng, vật phẩm, cấp độ, cân bằng, rơi đồ`;
+      case "zh-Hans":
+        return `能力, 技能树, 物品, 等级, 平衡, 掉落`;
+      case "zh-Hant":
+        return `能力, 技能樹, 物品, 等級, 平衡, 掉落`;
+      case "en-XA":
+        return `[þöŵéŕš, šķîļļ ţŕéé, îţéɱš, ļéṽéļš, ƀáļáñçé, ðŕöþš ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮powers, skill tree, items, levels, balance, drops‬`;
+    }
+    return `powers, skill tree, items, levels, balance, drops`;
   }
   function commandFeedbackStart() {
     switch (currentLanguage()) {
@@ -92373,6 +90260,3395 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The host does not support sending this draft for review.‬`;
     }
     return `The host does not support sending this draft for review.`;
+  }
+  function editorAdd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة`;
+      case "cs":
+        return `Přidat`;
+      case "de":
+        return `Hinzufügen`;
+      case "es":
+        return `Añadir`;
+      case "fr":
+        return `Ajouter`;
+      case "ja":
+        return `追加`;
+      case "ko":
+        return `추가`;
+      case "pl":
+        return `Dodaj`;
+      case "pt-BR":
+        return `Adicionar`;
+      case "ru":
+        return `Добавить`;
+      case "vi":
+        return `Thêm`;
+      case "zh-Hans":
+        return `添加`;
+      case "zh-Hant":
+        return `新增`;
+      case "en-XA":
+        return `[Åðð ~]`;
+      case "ar-XB":
+        return `‮Add‬`;
+    }
+    return `Add`;
+  }
+  function editorAll() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الكل`;
+      case "cs":
+        return `Vše`;
+      case "de":
+        return `Alle`;
+      case "es":
+        return `Todo`;
+      case "fr":
+        return `Tout`;
+      case "ja":
+        return `すべて`;
+      case "ko":
+        return `전체`;
+      case "pl":
+        return `Wszystko`;
+      case "pt-BR":
+        return `Tudo`;
+      case "ru":
+        return `Все`;
+      case "vi":
+        return `Tất cả`;
+      case "zh-Hans":
+        return `全部`;
+      case "zh-Hant":
+        return `全部`;
+      case "en-XA":
+        return `[Åļļ ~]`;
+      case "ar-XB":
+        return `‮All‬`;
+    }
+    return `All`;
+  }
+  function editorAllTogether(input2) {
+    const count = input2.count;
+    const total = input2.total;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مجموع الكل (${count}): ${total}.`;
+      case "cs":
+        return `Všech ${count} dohromady: ${total}.`;
+      case "de":
+        return `Alle ${count} zusammen: ${total}.`;
+      case "es":
+        return `Los ${count} juntos: ${total}.`;
+      case "fr":
+        return `Les ${count} ensemble : ${total}.`;
+      case "ja":
+        return `${count} 件の合計：${total}`;
+      case "ko":
+        return `${count}개 모두 합쳐서: ${total}.`;
+      case "pl":
+        return `Wszystkie ${count} razem: ${total}.`;
+      case "pt-BR":
+        return `Todos os ${count} juntos: ${total}.`;
+      case "ru":
+        return `Все ${count} вместе: ${total}.`;
+      case "vi":
+        return `Tổng của ${count} mục: ${total}.`;
+      case "zh-Hans":
+        return `全部 ${count} 项合计：${total}。`;
+      case "zh-Hant":
+        return `全部 ${count} 項合計：${total}。`;
+      case "en-XA":
+        return `[Åļļ ${count} ţöĝéţĥéŕ: ${total}. ~~~~~~]`;
+      case "ar-XB":
+        return `‮All ‬${count}‮ together: ‬${total}‮.‬`;
+    }
+    return `All ${count} together: ${total}.`;
+  }
+  function editorAskGm() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسأل GM عن هذا`;
+      case "cs":
+        return `Zeptat se GM`;
+      case "de":
+        return `Den GM dazu fragen`;
+      case "es":
+        return `Preguntar al GM`;
+      case "fr":
+        return `Demander au GM`;
+      case "ja":
+        return `GM に聞く`;
+      case "ko":
+        return `GM에게 물어보기`;
+      case "pl":
+        return `Zapytaj o to GM`;
+      case "pt-BR":
+        return `Perguntar ao GM`;
+      case "ru":
+        return `Спросить GM об этом`;
+      case "vi":
+        return `Hỏi GM về mục này`;
+      case "zh-Hans":
+        return `向 GM 询问`;
+      case "zh-Hant":
+        return `詢問 GM`;
+      case "en-XA":
+        return `[Åšķ ţĥé ĜṀ áƀöûţ ţĥîš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask the GM about this‬`;
+    }
+    return `Ask the GM about this`;
+  }
+  function editorAskWords(input2) {
+    const editor = input2.editor;
+    const game = input2.game;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بخصوص المحرّر «${editor}» في ${game}: `;
+      case "cs":
+        return `K editoru „${editor}“ ve hře ${game}: `;
+      case "de":
+        return `Zum Editor „${editor}“ in ${game}: `;
+      case "es":
+        return `Sobre el editor «${editor}» de ${game}: `;
+      case "fr":
+        return `À propos de l’éditeur « ${editor} » de ${game} : `;
+      case "ja":
+        return `${game} のエディター「${editor}」について：`;
+      case "ko":
+        return `${game}의 “${editor}” 에디터에 대해: `;
+      case "pl":
+        return `O edytorze „${editor}” w grze ${game}: `;
+      case "pt-BR":
+        return `Sobre o editor “${editor}” de ${game}: `;
+      case "ru":
+        return `О редакторе «${editor}» в игре ${game}: `;
+      case "vi":
+        return `Về trình chỉnh sửa “${editor}” trong ${game}: `;
+      case "zh-Hans":
+        return `关于 ${game} 的编辑器“${editor}”：`;
+      case "zh-Hant":
+        return `關於 ${game} 的編輯器「${editor}」：`;
+      case "en-XA":
+        return `[Åƀöûţ ţĥé éðîţöŕ “${editor}” îñ ${game}:  ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮About the editor “‬${editor}‮” in ‬${game}‮: ‬`;
+    }
+    return `About the editor “${editor}” in ${game}: `;
+  }
+  function editorChance() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فرصة السقوط`;
+      case "cs":
+        return `Šance na drop`;
+      case "de":
+        return `Dropchance`;
+      case "es":
+        return `Probabilidad de drop`;
+      case "fr":
+        return `Taux de drop`;
+      case "ja":
+        return `ドロップ率`;
+      case "ko":
+        return `드롭 확률`;
+      case "pl":
+        return `Szansa na drop`;
+      case "pt-BR":
+        return `Chance de drop`;
+      case "ru":
+        return `Шанс дропа`;
+      case "vi":
+        return `Tỉ lệ rơi`;
+      case "zh-Hans":
+        return `掉落率`;
+      case "zh-Hant":
+        return `掉落率`;
+      case "en-XA":
+        return `[Ðŕöþ çĥáñçé ~~~~]`;
+      case "ar-XB":
+        return `‮Drop chance‬`;
+    }
+    return `Drop chance`;
+  }
+  function editorChancesHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كلما زاد الوزن زاد السقوط. وزن 20 يسقط ضعف وزن 10.`;
+      case "cs":
+        return `Větší váha padá častěji. Váha 20 padá dvakrát častěji než váha 10.`;
+      case "de":
+        return `Ein größeres Gewicht droppt öfter. Gewicht 20 droppt doppelt so oft wie Gewicht 10.`;
+      case "es":
+        return `Un peso mayor cae más a menudo. Un peso de 20 cae el doble de veces que un peso de 10.`;
+      case "fr":
+        return `Un poids plus grand tombe plus souvent. Un poids de 20 tombe deux fois plus souvent qu’un poids de 10.`;
+      case "ja":
+        return `重みが大きいほどよく落ちます。重み 20 は重み 10 の 2 倍落ちます。`;
+      case "ko":
+        return `가중치가 클수록 더 자주 떨어져요. 가중치 20은 가중치 10보다 두 배 자주 떨어져요.`;
+      case "pl":
+        return `Większa waga wypada częściej. Waga 20 wypada dwa razy częściej niż waga 10.`;
+      case "pt-BR":
+        return `Um peso maior cai mais vezes. Um peso 20 cai o dobro de vezes de um peso 10.`;
+      case "ru":
+        return `Чем больше вес, тем чаще падает предмет. Вес 20 падает вдвое чаще, чем вес 10.`;
+      case "vi":
+        return `Trọng số lớn hơn thì rơi thường xuyên hơn. Trọng số 20 rơi nhiều gấp đôi trọng số 10.`;
+      case "zh-Hans":
+        return `权重越大，掉落越频繁。权重 20 的掉落次数是权重 10 的两倍。`;
+      case "zh-Hant":
+        return `權重越大，掉落越頻繁。權重 20 的掉落次數是權重 10 的兩倍。`;
+      case "en-XA":
+        return `[Å ƀîĝĝéŕ ŵéîĝĥţ ðŕöþš ɱöŕé öƒţéñ. Å ŵéîĝĥţ öƒ 20 ðŕöþš ţŵîçé áš öƒţéñ áš á ŵéîĝĥţ öƒ 10. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A bigger weight drops more often. A weight of 20 drops twice as often as a weight of 10.‬`;
+    }
+    return `A bigger weight drops more often. A weight of 20 drops twice as often as a weight of 10.`;
+  }
+  function editorClose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إغلاق`;
+      case "cs":
+        return `Zavřít`;
+      case "de":
+        return `Schließen`;
+      case "es":
+        return `Cerrar`;
+      case "fr":
+        return `Fermer`;
+      case "ja":
+        return `閉じる`;
+      case "ko":
+        return `닫기`;
+      case "pl":
+        return `Zamknij`;
+      case "pt-BR":
+        return `Fechar`;
+      case "ru":
+        return `Закрыть`;
+      case "vi":
+        return `Đóng`;
+      case "zh-Hans":
+        return `关闭`;
+      case "zh-Hant":
+        return `關閉`;
+      case "en-XA":
+        return `[Çļöšé ~~]`;
+      case "ar-XB":
+        return `‮Close‬`;
+    }
+    return `Close`;
+  }
+  function editorCopy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنشاء نسخة`;
+      case "cs":
+        return `Vytvořit kopii`;
+      case "de":
+        return `Kopie erstellen`;
+      case "es":
+        return `Hacer una copia`;
+      case "fr":
+        return `Dupliquer`;
+      case "ja":
+        return `複製`;
+      case "ko":
+        return `복사본 만들기`;
+      case "pl":
+        return `Zrób kopię`;
+      case "pt-BR":
+        return `Fazer uma cópia`;
+      case "ru":
+        return `Сделать копию`;
+      case "vi":
+        return `Tạo bản sao`;
+      case "zh-Hans":
+        return `复制一份`;
+      case "zh-Hant":
+        return `複製一份`;
+      case "en-XA":
+        return `[Ṁáķé á çöþý ~~~~]`;
+      case "ar-XB":
+        return `‮Make a copy‬`;
+    }
+    return `Make a copy`;
+  }
+  function editorCurveAdd(input2) {
+    const step = input2.step;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة خطوة بعد ${step}`;
+      case "cs":
+        return `Přidat krok po: ${step}`;
+      case "de":
+        return `Schritt nach ${step} hinzufügen`;
+      case "es":
+        return `Añadir un paso después de ${step}`;
+      case "fr":
+        return `Ajouter une étape après ${step}`;
+      case "ja":
+        return `${step} の後にステップを追加`;
+      case "ko":
+        return `${step} 다음에 단계 추가`;
+      case "pl":
+        return `Dodaj krok po: ${step}`;
+      case "pt-BR":
+        return `Adicionar uma etapa depois de ${step}`;
+      case "ru":
+        return `Добавить шаг после: ${step}`;
+      case "vi":
+        return `Thêm một bước sau ${step}`;
+      case "zh-Hans":
+        return `在 ${step} 后添加一步`;
+      case "zh-Hant":
+        return `在 ${step} 後新增一步`;
+      case "en-XA":
+        return `[Åðð á šţéþ áƒţéŕ ${step} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Add a step after ‬${step}`;
+    }
+    return `Add a step after ${step}`;
+  }
+  function editorCurveFirst(input2) {
+    const step = input2.step;
+    const value = input2.value;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${step}: ${value}.`;
+      case "cs":
+        return `${step}: ${value}.`;
+      case "de":
+        return `${step} hat ${value}.`;
+      case "es":
+        return `${step} vale ${value}.`;
+      case "fr":
+        return `${step} vaut ${value}.`;
+      case "ja":
+        return `${step} は ${value} です。`;
+      case "ko":
+        return `${step}: ${value}`;
+      case "pl":
+        return `${step}: ${value}.`;
+      case "pt-BR":
+        return `${step} vale ${value}.`;
+      case "ru":
+        return `${step}: ${value}.`;
+      case "vi":
+        return `${step} là ${value}.`;
+      case "zh-Hans":
+        return `${step} 是 ${value}。`;
+      case "zh-Hant":
+        return `${step} 是 ${value}。`;
+      case "en-XA":
+        return `[${step} îš ${value}. ~~]`;
+      case "ar-XB":
+        return `${step}‮ is ‬${value}‮.‬`;
+    }
+    return `${step} is ${value}.`;
+  }
+  function editorCurveHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسحب نقطة، أو استخدم مفتاحي الأعلى والأسفل.`;
+      case "cs":
+        return `Přetáhněte bod nebo použijte šipky nahoru a dolů.`;
+      case "de":
+        return `Zieh einen Punkt oder nimm die Pfeiltasten nach oben und unten.`;
+      case "es":
+        return `Arrastra un punto o usa las teclas arriba y abajo.`;
+      case "fr":
+        return `Faites glisser un point, ou utilisez les flèches haut et bas.`;
+      case "ja":
+        return `点をドラッグするか、上下のキーを使います。`;
+      case "ko":
+        return `점을 끌거나 위아래 키를 쓰세요.`;
+      case "pl":
+        return `Przeciągnij punkt albo użyj strzałek w górę i w dół.`;
+      case "pt-BR":
+        return `Arraste um ponto ou use as teclas para cima e para baixo.`;
+      case "ru":
+        return `Перетащите точку или нажимайте стрелки вверх и вниз.`;
+      case "vi":
+        return `Kéo một điểm, hoặc dùng phím lên và xuống.`;
+      case "zh-Hans":
+        return `拖动一个点，或使用上下方向键。`;
+      case "zh-Hant":
+        return `拖曳一個點，或使用上下方向鍵。`;
+      case "en-XA":
+        return `[Ðŕáĝ á þöîñţ, öŕ ûšé ţĥé ûþ áñð ðöŵñ ķéýš. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Drag a point, or use the up and down keys.‬`;
+    }
+    return `Drag a point, or use the up and down keys.`;
+  }
+  function editorCurveLess(input2) {
+    const before = input2.before;
+    const change = input2.change;
+    const step = input2.step;
+    const value = input2.value;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${step}: ${value}، أقل من ${before} بمقدار ${change}.`;
+      case "cs":
+        return `${step}: ${value}, o ${change} méně než ${before}.`;
+      case "de":
+        return `${step} hat ${value}, das sind ${change} weniger als ${before}.`;
+      case "es":
+        return `${step} vale ${value}, ${change} menos que ${before}.`;
+      case "fr":
+        return `${step} vaut ${value}, soit ${change} de moins que ${before}.`;
+      case "ja":
+        return `${step} は ${value} で、${before} より ${change} 少なくなっています。`;
+      case "ko":
+        return `${step}: ${value}, ${before}보다 ${change} 적어요.`;
+      case "pl":
+        return `${step}: ${value}, czyli o ${change} mniej niż ${before}.`;
+      case "pt-BR":
+        return `${step} vale ${value}, ${change} a menos que ${before}.`;
+      case "ru":
+        return `${step}: ${value}, это на ${change} меньше, чем ${before}.`;
+      case "vi":
+        return `${step} là ${value}, ít hơn ${before} ${change}.`;
+      case "zh-Hans":
+        return `${step} 是 ${value}，比 ${before} 少 ${change}。`;
+      case "zh-Hant":
+        return `${step} 是 ${value}，比 ${before} 少 ${change}。`;
+      case "en-XA":
+        return `[${step} îš ${value}, ŵĥîçĥ îš ${change} ļéšš ţĥáñ ${before}. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `${step}‮ is ‬${value}‮, which is ‬${change}‮ less than ‬${before}‮.‬`;
+    }
+    return `${step} is ${value}, which is ${change} less than ${before}.`;
+  }
+  function editorCurveMore(input2) {
+    const before = input2.before;
+    const change = input2.change;
+    const step = input2.step;
+    const value = input2.value;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${step}: ${value}، أكثر من ${before} بمقدار ${change}.`;
+      case "cs":
+        return `${step}: ${value}, o ${change} více než ${before}.`;
+      case "de":
+        return `${step} hat ${value}, das sind ${change} mehr als ${before}.`;
+      case "es":
+        return `${step} vale ${value}, ${change} más que ${before}.`;
+      case "fr":
+        return `${step} vaut ${value}, soit ${change} de plus que ${before}.`;
+      case "ja":
+        return `${step} は ${value} で、${before} より ${change} 多くなっています。`;
+      case "ko":
+        return `${step}: ${value}, ${before}보다 ${change} 많아요.`;
+      case "pl":
+        return `${step}: ${value}, czyli o ${change} więcej niż ${before}.`;
+      case "pt-BR":
+        return `${step} vale ${value}, ${change} a mais que ${before}.`;
+      case "ru":
+        return `${step}: ${value}, это на ${change} больше, чем ${before}.`;
+      case "vi":
+        return `${step} là ${value}, nhiều hơn ${before} ${change}.`;
+      case "zh-Hans":
+        return `${step} 是 ${value}，比 ${before} 多 ${change}。`;
+      case "zh-Hant":
+        return `${step} 是 ${value}，比 ${before} 多 ${change}。`;
+      case "en-XA":
+        return `[${step} îš ${value}, ŵĥîçĥ îš ${change} ɱöŕé ţĥáñ ${before}. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `${step}‮ is ‬${value}‮, which is ‬${change}‮ more than ‬${before}‮.‬`;
+    }
+    return `${step} is ${value}, which is ${change} more than ${before}.`;
+  }
+  function editorDataUnreadable(input2) {
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة ${path}.`;
+      case "cs":
+        return `Soubor ${path} se nepodařilo přečíst.`;
+      case "de":
+        return `${path} konnte nicht gelesen werden.`;
+      case "es":
+        return `No se pudo leer ${path}.`;
+      case "fr":
+        return `${path} n’a pas pu être lu.`;
+      case "ja":
+        return `${path} を読み込めませんでした。`;
+      case "ko":
+        return `${path} 파일을 읽지 못했어요.`;
+      case "pl":
+        return `Nie udało się odczytać ${path}.`;
+      case "pt-BR":
+        return `Não foi possível ler ${path}.`;
+      case "ru":
+        return `Не удалось прочитать ${path}.`;
+      case "vi":
+        return `Không đọc được ${path}.`;
+      case "zh-Hans":
+        return `无法读取 ${path}。`;
+      case "zh-Hant":
+        return `無法讀取 ${path}。`;
+      case "en-XA":
+        return `[${path} çöûļð ñöţ ƀé ŕéáð. ~~~~~~~]`;
+      case "ar-XB":
+        return `${path}‮ could not be read.‬`;
+    }
+    return `${path} could not be read.`;
+  }
+  function editorDiscard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تجاهل التغييرات`;
+      case "cs":
+        return `Zahodit změny`;
+      case "de":
+        return `Änderungen verwerfen`;
+      case "es":
+        return `Descartar cambios`;
+      case "fr":
+        return `Annuler les modifications`;
+      case "ja":
+        return `変更を破棄`;
+      case "ko":
+        return `변경 취소`;
+      case "pl":
+        return `Odrzuć zmiany`;
+      case "pt-BR":
+        return `Descartar mudanças`;
+      case "ru":
+        return `Отменить изменения`;
+      case "vi":
+        return `Bỏ thay đổi`;
+      case "zh-Hans":
+        return `放弃更改`;
+      case "zh-Hant":
+        return `捨棄變更`;
+      case "en-XA":
+        return `[Ðîšçáŕð çĥáñĝéš ~~~~~]`;
+      case "ar-XB":
+        return `‮Discard changes‬`;
+    }
+    return `Discard changes`;
+  }
+  function editorDropTest(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تجربة ${count} مرة`;
+      case "cs":
+        return `Vyzkoušet ${count} losování`;
+      case "de":
+        return `${count} Drops testen`;
+      case "es":
+        return `Probar ${count} sorteos`;
+      case "fr":
+        return `Tester ${count} tirages`;
+      case "ja":
+        return `${count} 回試す`;
+      case "ko":
+        return `${count}번 뽑아 보기`;
+      case "pl":
+        return `Wypróbuj ${count} losowań`;
+      case "pt-BR":
+        return `Testar ${count} sorteios`;
+      case "ru":
+        return `Проверить ${count} выпадений`;
+      case "vi":
+        return `Thử rơi ${count} lần`;
+      case "zh-Hans":
+        return `试掉落 ${count} 次`;
+      case "zh-Hant":
+        return `試掉落 ${count} 次`;
+      case "en-XA":
+        return `[Ţéšţ ${count} ðŕöþš ~~~~]`;
+      case "ar-XB":
+        return `‮Test ‬${count}‮ drops‬`;
+    }
+    return `Test ${count} drops`;
+  }
+  function editorDropped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ظهر`;
+      case "cs":
+        return `Padlo`;
+      case "de":
+        return `Gefallen`;
+      case "es":
+        return `Salió`;
+      case "fr":
+        return `Obtenu`;
+      case "ja":
+        return `出た回数`;
+      case "ko":
+        return `나온 횟수`;
+      case "pl":
+        return `Wypadło`;
+      case "pt-BR":
+        return `Saiu`;
+      case "ru":
+        return `Выпало`;
+      case "vi":
+        return `Đã rơi`;
+      case "zh-Hans":
+        return `掉落次数`;
+      case "zh-Hant":
+        return `掉落次數`;
+      case "en-XA":
+        return `[Ðŕöþþéð ~~~]`;
+      case "ar-XB":
+        return `‮Dropped‬`;
+    }
+    return `Dropped`;
+  }
+  function editorEditRefused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا التغيير لا يناسب بيانات اللعبة، لذلك لم يُحفظ.`;
+      case "cs":
+        return `Tato změna neodpovídá datům hry, proto se neuložila.`;
+      case "de":
+        return `Diese Änderung passt nicht zu den Daten dieses Spiels und wurde nicht gespeichert.`;
+      case "es":
+        return `Ese cambio no encaja con los datos del juego, así que no se guardó.`;
+      case "fr":
+        return `Cette modification ne correspond pas aux données du jeu, elle n’a donc pas été enregistrée.`;
+      case "ja":
+        return `この変更はゲームのデータに合わないため、保存されませんでした。`;
+      case "ko":
+        return `이 변경은 게임 데이터와 맞지 않아서 저장하지 않았어요.`;
+      case "pl":
+        return `Ta zmiana nie pasuje do danych gry, więc nie została zapisana.`;
+      case "pt-BR":
+        return `Essa mudança não combina com os dados do jogo, então não foi salva.`;
+      case "ru":
+        return `Это изменение не подходит к данным игры, поэтому оно не сохранено.`;
+      case "vi":
+        return `Thay đổi này không khớp với dữ liệu của trò chơi nên chưa được lưu.`;
+      case "zh-Hans":
+        return `这项更改与游戏数据不符，因此没有保存。`;
+      case "zh-Hant":
+        return `這項變更與遊戲資料不符，因此沒有儲存。`;
+      case "en-XA":
+        return `[Ţĥáţ çĥáñĝé ðöéš ñöţ ƒîţ ţĥîš ĝáɱé’š ðáţá, šö îţ ŵáš ñöţ šáṽéð. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That change does not fit this game’s data, so it was not saved.‬`;
+    }
+    return `That change does not fit this game’s data, so it was not saved.`;
+  }
+  function editorFind() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بحث`;
+      case "cs":
+        return `Hledat`;
+      case "de":
+        return `Suchen`;
+      case "es":
+        return `Buscar`;
+      case "fr":
+        return `Rechercher`;
+      case "ja":
+        return `検索`;
+      case "ko":
+        return `찾기`;
+      case "pl":
+        return `Szukaj`;
+      case "pt-BR":
+        return `Buscar`;
+      case "ru":
+        return `Найти`;
+      case "vi":
+        return `Tìm`;
+      case "zh-Hans":
+        return `查找`;
+      case "zh-Hant":
+        return `尋找`;
+      case "en-XA":
+        return `[Ƒîñð ~~]`;
+      case "ar-XB":
+        return `‮Find‬`;
+    }
+    return `Find`;
+  }
+  function editorFix() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اطلب من GM إصلاحها`;
+      case "cs":
+        return `Požádat GM o opravu`;
+      case "de":
+        return `Den GM bitten, es zu beheben`;
+      case "es":
+        return `Pedir al GM que lo arregle`;
+      case "fr":
+        return `Demander au GM de corriger`;
+      case "ja":
+        return `GM に直してもらう`;
+      case "ko":
+        return `GM에게 고쳐 달라고 하기`;
+      case "pl":
+        return `Poproś GM o naprawę`;
+      case "pt-BR":
+        return `Pedir ao GM para corrigir`;
+      case "ru":
+        return `Попросить GM исправить`;
+      case "vi":
+        return `Nhờ GM sửa`;
+      case "zh-Hans":
+        return `请 GM 修复`;
+      case "zh-Hant":
+        return `請 GM 修正`;
+      case "en-XA":
+        return `[Åšķ ţĥé ĜṀ ţö ƒîẋ îţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask the GM to fix it‬`;
+    }
+    return `Ask the GM to fix it`;
+  }
+  function editorFixWords(input2) {
+    const editor = input2.editor;
+    const game = input2.game;
+    const problems = input2.problems;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أصلح المحرّر «${editor}» في ${game}. يقول: ${problems}`;
+      case "cs":
+        return `Oprav editor „${editor}“ ve hře ${game}. Píše: ${problems}`;
+      case "de":
+        return `Bitte behebe den Editor „${editor}“ in ${game}. Dort steht: ${problems}`;
+      case "es":
+        return `Arregla el editor «${editor}» de ${game}. Dice: ${problems}`;
+      case "fr":
+        return `Corrige l’éditeur « ${editor} » de ${game}. Il indique : ${problems}`;
+      case "ja":
+        return `${game} のエディター「${editor}」を直してください。表示：${problems}`;
+      case "ko":
+        return `${game}의 “${editor}” 에디터를 고쳐 주세요. 표시된 내용: ${problems}`;
+      case "pl":
+        return `Napraw edytor „${editor}” w grze ${game}. Pokazuje: ${problems}`;
+      case "pt-BR":
+        return `Corrija o editor “${editor}” de ${game}. Ele diz: ${problems}`;
+      case "ru":
+        return `Исправь редактор «${editor}» в игре ${game}. Там написано: ${problems}`;
+      case "vi":
+        return `Hãy sửa trình chỉnh sửa “${editor}” trong ${game}. Nó báo: ${problems}`;
+      case "zh-Hans":
+        return `请修复 ${game} 的编辑器“${editor}”。它显示：${problems}`;
+      case "zh-Hant":
+        return `請修正 ${game} 的編輯器「${editor}」。它顯示：${problems}`;
+      case "en-XA":
+        return `[Þļéášé ƒîẋ ţĥé éðîţöŕ “${editor}” îñ ${game}. Îţ šáýš: ${problems} ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Please fix the editor “‬${editor}‮” in ‬${game}‮. It says: ‬${problems}`;
+    }
+    return `Please fix the editor “${editor}” in ${game}. It says: ${problems}`;
+  }
+  function editorGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يعد هذا المحرّر في اللعبة.`;
+      case "cs":
+        return `Tento editor už ve hře není.`;
+      case "de":
+        return `Dieser Editor ist nicht mehr im Spiel.`;
+      case "es":
+        return `Este editor ya no está en el juego.`;
+      case "fr":
+        return `Cet éditeur n’est plus dans le jeu.`;
+      case "ja":
+        return `このエディターはもうゲームにありません。`;
+      case "ko":
+        return `이 에디터는 이제 게임에 없어요.`;
+      case "pl":
+        return `Tego edytora nie ma już w grze.`;
+      case "pt-BR":
+        return `Este editor não está mais no jogo.`;
+      case "ru":
+        return `Этого редактора больше нет в игре.`;
+      case "vi":
+        return `Trình chỉnh sửa này không còn trong trò chơi.`;
+      case "zh-Hans":
+        return `这个编辑器已不在游戏中。`;
+      case "zh-Hant":
+        return `這個編輯器已不在遊戲中。`;
+      case "en-XA":
+        return `[Ţĥîš éðîţöŕ îš ñö ļöñĝéŕ îñ ţĥé ĝáɱé. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This editor is no longer in the game.‬`;
+    }
+    return `This editor is no longer in the game.`;
+  }
+  function editorKindChoice() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختيار من قائمة`;
+      case "cs":
+        return `Výběr ze seznamu`;
+      case "de":
+        return `Auswahl aus einer Liste`;
+      case "es":
+        return `Elegir de una lista`;
+      case "fr":
+        return `Choix dans une liste`;
+      case "ja":
+        return `リストから選ぶ`;
+      case "ko":
+        return `목록에서 고르기`;
+      case "pl":
+        return `Wybór z listy`;
+      case "pt-BR":
+        return `Escolha em uma lista`;
+      case "ru":
+        return `Выбор из списка`;
+      case "vi":
+        return `Chọn từ danh sách`;
+      case "zh-Hans":
+        return `从列表中选`;
+      case "zh-Hant":
+        return `從清單中選`;
+      case "en-XA":
+        return `[Þîçķ ƒŕöɱ á ļîšţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Pick from a list‬`;
+    }
+    return `Pick from a list`;
+  }
+  function editorKindNumber() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رقم`;
+      case "cs":
+        return `Číslo`;
+      case "de":
+        return `Zahl`;
+      case "es":
+        return `Número`;
+      case "fr":
+        return `Nombre`;
+      case "ja":
+        return `数値`;
+      case "ko":
+        return `숫자`;
+      case "pl":
+        return `Liczba`;
+      case "pt-BR":
+        return `Número`;
+      case "ru":
+        return `Число`;
+      case "vi":
+        return `Số`;
+      case "zh-Hans":
+        return `数字`;
+      case "zh-Hant":
+        return `數字`;
+      case "en-XA":
+        return `[Ñûɱƀéŕ ~~]`;
+      case "ar-XB":
+        return `‮Number‬`;
+    }
+    return `Number`;
+  }
+  function editorKindText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نص`;
+      case "cs":
+        return `Text`;
+      case "de":
+        return `Text`;
+      case "es":
+        return `Texto`;
+      case "fr":
+        return `Texte`;
+      case "ja":
+        return `テキスト`;
+      case "ko":
+        return `텍스트`;
+      case "pl":
+        return `Tekst`;
+      case "pt-BR":
+        return `Texto`;
+      case "ru":
+        return `Текст`;
+      case "vi":
+        return `Văn bản`;
+      case "zh-Hans":
+        return `文字`;
+      case "zh-Hant":
+        return `文字`;
+      case "en-XA":
+        return `[Ţéẋţ ~~]`;
+      case "ar-XB":
+        return `‮Text‬`;
+    }
+    return `Text`;
+  }
+  function editorKindYesNo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نعم أو لا`;
+      case "cs":
+        return `Ano nebo ne`;
+      case "de":
+        return `Ja oder Nein`;
+      case "es":
+        return `Sí o no`;
+      case "fr":
+        return `Oui ou non`;
+      case "ja":
+        return `はい・いいえ`;
+      case "ko":
+        return `예 또는 아니요`;
+      case "pl":
+        return `Tak lub nie`;
+      case "pt-BR":
+        return `Sim ou não`;
+      case "ru":
+        return `Да или нет`;
+      case "vi":
+        return `Có hoặc không`;
+      case "zh-Hans":
+        return `是或否`;
+      case "zh-Hant":
+        return `是或否`;
+      case "en-XA":
+        return `[Ýéš öŕ ñö ~~~]`;
+      case "ar-XB":
+        return `‮Yes or no‬`;
+    }
+    return `Yes or no`;
+  }
+  function editorLoadFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر تحميل المحرّرات. حاول مرة أخرى.`;
+      case "cs":
+        return `Editory se nepodařilo načíst. Zkuste to znovu.`;
+      case "de":
+        return `Die Editoren konnten nicht geladen werden. Versuch es noch einmal.`;
+      case "es":
+        return `No se pudieron cargar los editores. Inténtalo de nuevo.`;
+      case "fr":
+        return `Les éditeurs n’ont pas pu être chargés. Réessayez.`;
+      case "ja":
+        return `エディターを読み込めませんでした。もう一度お試しください。`;
+      case "ko":
+        return `에디터를 불러오지 못했어요. 다시 시도해 주세요.`;
+      case "pl":
+        return `Nie udało się wczytać edytorów. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `Não foi possível carregar os editores. Tente de novo.`;
+      case "ru":
+        return `Не удалось загрузить редакторы. Попробуйте ещё раз.`;
+      case "vi":
+        return `Không tải được các trình chỉnh sửa. Hãy thử lại.`;
+      case "zh-Hans":
+        return `无法加载编辑器。请重试。`;
+      case "zh-Hant":
+        return `無法載入編輯器。請再試一次。`;
+      case "en-XA":
+        return `[Ţĥé éðîţöŕš çöûļð ñöţ ƀé ļöáðéð. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The editors could not be loaded. Try again.‬`;
+    }
+    return `The editors could not be loaded. Try again.`;
+  }
+  function editorMap() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخريطة`;
+      case "cs":
+        return `Mapa`;
+      case "de":
+        return `Karte`;
+      case "es":
+        return `Mapa`;
+      case "fr":
+        return `Carte`;
+      case "ja":
+        return `マップ`;
+      case "ko":
+        return `지도`;
+      case "pl":
+        return `Mapa`;
+      case "pt-BR":
+        return `Mapa`;
+      case "ru":
+        return `Карта`;
+      case "vi":
+        return `Bản đồ`;
+      case "zh-Hans":
+        return `地图`;
+      case "zh-Hant":
+        return `地圖`;
+      case "en-XA":
+        return `[Ṁáþ ~]`;
+      case "ar-XB":
+        return `‮Map‬`;
+    }
+    return `Map`;
+  }
+  function editorMapCell(input2) {
+    const column = input2.column;
+    const row = input2.row;
+    const tile = input2.tile;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الصف ${row}، العمود ${column}: ${tile}`;
+      case "cs":
+        return `Řádek ${row}, sloupec ${column}: ${tile}`;
+      case "de":
+        return `Zeile ${row}, Spalte ${column}: ${tile}`;
+      case "es":
+        return `Fila ${row}, columna ${column}: ${tile}`;
+      case "fr":
+        return `Ligne ${row}, colonne ${column} : ${tile}`;
+      case "ja":
+        return `${row} 行 ${column} 列：${tile}`;
+      case "ko":
+        return `${row}행 ${column}열: ${tile}`;
+      case "pl":
+        return `Wiersz ${row}, kolumna ${column}: ${tile}`;
+      case "pt-BR":
+        return `Linha ${row}, coluna ${column}: ${tile}`;
+      case "ru":
+        return `Строка ${row}, столбец ${column}: ${tile}`;
+      case "vi":
+        return `Hàng ${row}, cột ${column}: ${tile}`;
+      case "zh-Hans":
+        return `第 ${row} 行，第 ${column} 列：${tile}`;
+      case "zh-Hant":
+        return `第 ${row} 列，第 ${column} 欄：${tile}`;
+      case "en-XA":
+        return `[Ŕöŵ ${row}, çöļûɱñ ${column}: ${tile} ~~~~~]`;
+      case "ar-XB":
+        return `‮Row ‬${row}‮, column ‬${column}‮: ‬${tile}`;
+    }
+    return `Row ${row}, column ${column}: ${tile}`;
+  }
+  function editorMapColumnLeft() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة عمود إلى اليسار`;
+      case "cs":
+        return `Přidat sloupec vlevo`;
+      case "de":
+        return `Spalte links hinzufügen`;
+      case "es":
+        return `Añadir una columna a la izquierda`;
+      case "fr":
+        return `Ajouter une colonne à gauche`;
+      case "ja":
+        return `左に列を追加`;
+      case "ko":
+        return `왼쪽에 열 추가`;
+      case "pl":
+        return `Dodaj kolumnę po lewej`;
+      case "pt-BR":
+        return `Adicionar uma coluna à esquerda`;
+      case "ru":
+        return `Добавить столбец слева`;
+      case "vi":
+        return `Thêm cột bên trái`;
+      case "zh-Hans":
+        return `在左侧添加一列`;
+      case "zh-Hant":
+        return `在左側新增一欄`;
+      case "en-XA":
+        return `[Åðð á çöļûɱñ öñ ţĥé ļéƒţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add a column on the left‬`;
+    }
+    return `Add a column on the left`;
+  }
+  function editorMapColumnRemove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة هذا العمود`;
+      case "cs":
+        return `Odebrat tento sloupec`;
+      case "de":
+        return `Diese Spalte entfernen`;
+      case "es":
+        return `Quitar esta columna`;
+      case "fr":
+        return `Retirer cette colonne`;
+      case "ja":
+        return `この列を削除`;
+      case "ko":
+        return `이 열 삭제`;
+      case "pl":
+        return `Usuń tę kolumnę`;
+      case "pt-BR":
+        return `Remover esta coluna`;
+      case "ru":
+        return `Удалить этот столбец`;
+      case "vi":
+        return `Xóa cột này`;
+      case "zh-Hans":
+        return `移除这一列`;
+      case "zh-Hant":
+        return `移除這一欄`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ţĥîš çöļûɱñ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Remove this column‬`;
+    }
+    return `Remove this column`;
+  }
+  function editorMapColumnRight() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة عمود إلى اليمين`;
+      case "cs":
+        return `Přidat sloupec vpravo`;
+      case "de":
+        return `Spalte rechts hinzufügen`;
+      case "es":
+        return `Añadir una columna a la derecha`;
+      case "fr":
+        return `Ajouter une colonne à droite`;
+      case "ja":
+        return `右に列を追加`;
+      case "ko":
+        return `오른쪽에 열 추가`;
+      case "pl":
+        return `Dodaj kolumnę po prawej`;
+      case "pt-BR":
+        return `Adicionar uma coluna à direita`;
+      case "ru":
+        return `Добавить столбец справа`;
+      case "vi":
+        return `Thêm cột bên phải`;
+      case "zh-Hans":
+        return `在右侧添加一列`;
+      case "zh-Hant":
+        return `在右側新增一欄`;
+      case "en-XA":
+        return `[Åðð á çöļûɱñ öñ ţĥé ŕîĝĥţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add a column on the right‬`;
+    }
+    return `Add a column on the right`;
+  }
+  function editorMapHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر مربعًا، ثم اسحب فوق الخريطة للرسم. أشر إلى صف أو عمود لإضافة واحد أو إزالته، أو انقر الخريطة بالزر الأيمن.`;
+      case "cs":
+        return `Vyberte dlaždici a tažením po mapě malujte. Ukažte na řádek nebo sloupec a přidejte či odeberte ho, nebo na mapu klikněte pravým tlačítkem.`;
+      case "de":
+        return `Wähl ein Feld und zieh dann über die Karte, um zu malen. Zeig auf eine Zeile oder Spalte, um eine hinzuzufügen oder zu entfernen, oder klick mit rechts auf die Karte.`;
+      case "es":
+        return `Elige una casilla y arrastra sobre el mapa para pintar. Señala una fila o columna para añadir o quitar una, o haz clic derecho en el mapa.`;
+      case "fr":
+        return `Choisissez une case, puis glissez sur la carte pour peindre. Pointez une ligne ou une colonne pour en ajouter ou en retirer une, ou faites un clic droit sur la carte.`;
+      case "ja":
+        return `タイルを選び、マップの上をドラッグして塗ります。行や列にカーソルを合わせるか、マップを右クリックすると、追加や削除ができます。`;
+      case "ko":
+        return `타일을 고른 다음 지도 위를 끌어서 칠하세요. 행이나 열을 가리키거나 지도를 오른쪽 클릭하면 추가하거나 삭제할 수 있어요.`;
+      case "pl":
+        return `Wybierz pole i przeciągaj po mapie, żeby malować. Wskaż wiersz lub kolumnę, żeby dodać albo usunąć, lub kliknij mapę prawym przyciskiem.`;
+      case "pt-BR":
+        return `Escolha uma peça e arraste sobre o mapa para pintar. Aponte para uma linha ou coluna para adicionar ou remover uma, ou clique com o botão direito no mapa.`;
+      case "ru":
+        return `Выберите плитку и рисуйте, водя по карте. Наведите на строку или столбец, чтобы добавить или удалить, или нажмите на карту правой кнопкой.`;
+      case "vi":
+        return `Chọn một ô, rồi kéo trên bản đồ để vẽ. Trỏ vào một hàng hoặc cột để thêm hay xóa, hoặc bấm chuột phải vào bản đồ.`;
+      case "zh-Hans":
+        return `选一种格子，再在地图上拖动来绘制。指向某一行或某一列即可添加或移除，也可以右键点击地图。`;
+      case "zh-Hant":
+        return `選一種格子，再在地圖上拖曳來繪製。指向某一列或某一欄即可新增或移除，也可以在地圖上按右鍵。`;
+      case "en-XA":
+        return `[Þîçķ á ţîļé, ţĥéñ ðŕáĝ öṽéŕ ţĥé ɱáþ ţö þáîñţ. Þöîñţ áţ á ŕöŵ öŕ çöļûɱñ ţö áðð öŕ ŕéɱöṽé öñé, öŕ ŕîĝĥţ-çļîçķ ţĥé ɱáþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pick a tile, then drag over the map to paint. Point at a row or column to add or remove one, or right-click the map.‬`;
+    }
+    return `Pick a tile, then drag over the map to paint. Point at a row or column to add or remove one, or right-click the map.`;
+  }
+  function editorMapMenu() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الصفوف والأعمدة`;
+      case "cs":
+        return `Řádky a sloupce`;
+      case "de":
+        return `Zeilen und Spalten`;
+      case "es":
+        return `Filas y columnas`;
+      case "fr":
+        return `Lignes et colonnes`;
+      case "ja":
+        return `行と列`;
+      case "ko":
+        return `행과 열`;
+      case "pl":
+        return `Wiersze i kolumny`;
+      case "pt-BR":
+        return `Linhas e colunas`;
+      case "ru":
+        return `Строки и столбцы`;
+      case "vi":
+        return `Hàng và cột`;
+      case "zh-Hans":
+        return `行和列`;
+      case "zh-Hant":
+        return `列和欄`;
+      case "en-XA":
+        return `[Ŕöŵš áñð çöļûɱñš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Rows and columns‬`;
+    }
+    return `Rows and columns`;
+  }
+  function editorMapRowAbove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة صف في الأعلى`;
+      case "cs":
+        return `Přidat řádek nad`;
+      case "de":
+        return `Zeile darüber hinzufügen`;
+      case "es":
+        return `Añadir una fila encima`;
+      case "fr":
+        return `Ajouter une ligne au-dessus`;
+      case "ja":
+        return `上に行を追加`;
+      case "ko":
+        return `위에 행 추가`;
+      case "pl":
+        return `Dodaj wiersz powyżej`;
+      case "pt-BR":
+        return `Adicionar uma linha acima`;
+      case "ru":
+        return `Добавить строку выше`;
+      case "vi":
+        return `Thêm hàng ở trên`;
+      case "zh-Hans":
+        return `在上方添加一行`;
+      case "zh-Hant":
+        return `在上方新增一列`;
+      case "en-XA":
+        return `[Åðð á ŕöŵ áƀöṽé ~~~~~]`;
+      case "ar-XB":
+        return `‮Add a row above‬`;
+    }
+    return `Add a row above`;
+  }
+  function editorMapRowBelow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة صف في الأسفل`;
+      case "cs":
+        return `Přidat řádek pod`;
+      case "de":
+        return `Zeile darunter hinzufügen`;
+      case "es":
+        return `Añadir una fila debajo`;
+      case "fr":
+        return `Ajouter une ligne en dessous`;
+      case "ja":
+        return `下に行を追加`;
+      case "ko":
+        return `아래에 행 추가`;
+      case "pl":
+        return `Dodaj wiersz poniżej`;
+      case "pt-BR":
+        return `Adicionar uma linha abaixo`;
+      case "ru":
+        return `Добавить строку ниже`;
+      case "vi":
+        return `Thêm hàng ở dưới`;
+      case "zh-Hans":
+        return `在下方添加一行`;
+      case "zh-Hant":
+        return `在下方新增一列`;
+      case "en-XA":
+        return `[Åðð á ŕöŵ ƀéļöŵ ~~~~~]`;
+      case "ar-XB":
+        return `‮Add a row below‬`;
+    }
+    return `Add a row below`;
+  }
+  function editorMapRowRemove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة هذا الصف`;
+      case "cs":
+        return `Odebrat tento řádek`;
+      case "de":
+        return `Diese Zeile entfernen`;
+      case "es":
+        return `Quitar esta fila`;
+      case "fr":
+        return `Retirer cette ligne`;
+      case "ja":
+        return `この行を削除`;
+      case "ko":
+        return `이 행 삭제`;
+      case "pl":
+        return `Usuń ten wiersz`;
+      case "pt-BR":
+        return `Remover esta linha`;
+      case "ru":
+        return `Удалить эту строку`;
+      case "vi":
+        return `Xóa hàng này`;
+      case "zh-Hans":
+        return `移除这一行`;
+      case "zh-Hant":
+        return `移除這一列`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ţĥîš ŕöŵ ~~~~~]`;
+      case "ar-XB":
+        return `‮Remove this row‬`;
+    }
+    return `Remove this row`;
+  }
+  function editorMapTiles() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المربعات`;
+      case "cs":
+        return `Dlaždice`;
+      case "de":
+        return `Felder`;
+      case "es":
+        return `Casillas`;
+      case "fr":
+        return `Cases`;
+      case "ja":
+        return `タイル`;
+      case "ko":
+        return `타일`;
+      case "pl":
+        return `Pola`;
+      case "pt-BR":
+        return `Peças`;
+      case "ru":
+        return `Плитки`;
+      case "vi":
+        return `Các ô`;
+      case "zh-Hans":
+        return `格子`;
+      case "zh-Hant":
+        return `格子`;
+      case "en-XA":
+        return `[Ţîļéš ~~]`;
+      case "ar-XB":
+        return `‮Tiles‬`;
+    }
+    return `Tiles`;
+  }
+  function editorMoved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غيّر GM أو أحد المساعدين الشيء نفسه في اللعبة أثناء عملك. أيهما يبقى؟`;
+      case "cs":
+        return `Váš GM nebo pomocník mezitím ve hře změnil totéž. Co má zůstat?`;
+      case "de":
+        return `Dein GM oder ein Helfer hat dasselbe im Spiel geändert, während du gearbeitet hast. Was soll bleiben?`;
+      case "es":
+        return `Tu GM o un ayudante cambió lo mismo en el juego mientras trabajabas. ¿Cuál se queda?`;
+      case "fr":
+        return `Votre GM ou un assistant a modifié la même chose dans le jeu pendant votre travail. Que faut-il garder ?`;
+      case "ja":
+        return `作業中に GM かヘルパーがゲームの同じ場所を変更しました。どちらを残しますか？`;
+      case "ko":
+        return `작업하는 동안 GM이나 도우미가 게임에서 같은 것을 바꿨어요. 어느 쪽을 남길까요?`;
+      case "pl":
+        return `Twój GM lub pomocnik zmienił w grze to samo w trakcie twojej pracy. Co ma zostać?`;
+      case "pt-BR":
+        return `Seu GM ou um ajudante mudou a mesma coisa no jogo enquanto você trabalhava. Qual deve ficar?`;
+      case "ru":
+        return `Ваш GM или помощник изменил в игре то же самое, пока вы работали. Что оставить?`;
+      case "vi":
+        return `GM hoặc một trợ lý đã đổi cùng chỗ đó trong trò chơi khi bạn đang làm. Giữ bản nào?`;
+      case "zh-Hans":
+        return `你操作时，GM 或助手在游戏里改了同一处。保留哪一个？`;
+      case "zh-Hant":
+        return `你操作時，GM 或助手在遊戲裡改了同一處。要保留哪一個？`;
+      case "en-XA":
+        return `[Ýöûŕ ĜṀ öŕ á ĥéļþéŕ çĥáñĝéð ţĥé šáɱé ţĥîñĝ îñ ţĥé ĝáɱé ŵĥîļé ýöû ŵöŕķéð. Ŵĥîçĥ öñé šĥöûļð šţáý? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your GM or a helper changed the same thing in the game while you worked. Which one should stay?‬`;
+    }
+    return `Your GM or a helper changed the same thing in the game while you worked. Which one should stay?`;
+  }
+  function editorMovedMine() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاحتفاظ بتغييراتي`;
+      case "cs":
+        return `Nechat moje změny`;
+      case "de":
+        return `Meine Änderungen behalten`;
+      case "es":
+        return `Conservar mis cambios`;
+      case "fr":
+        return `Garder mes modifications`;
+      case "ja":
+        return `自分の変更を残す`;
+      case "ko":
+        return `내 변경 유지`;
+      case "pl":
+        return `Zachowaj moje zmiany`;
+      case "pt-BR":
+        return `Manter minhas mudanças`;
+      case "ru":
+        return `Оставить мои изменения`;
+      case "vi":
+        return `Giữ thay đổi của tôi`;
+      case "zh-Hans":
+        return `保留我的更改`;
+      case "zh-Hant":
+        return `保留我的變更`;
+      case "en-XA":
+        return `[Ķééþ ɱý çĥáñĝéš ~~~~~]`;
+      case "ar-XB":
+        return `‮Keep my changes‬`;
+    }
+    return `Keep my changes`;
+  }
+  function editorMovedTheirs() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدام نسخة اللعبة`;
+      case "cs":
+        return `Použít verzi ze hry`;
+      case "de":
+        return `Version des Spiels nehmen`;
+      case "es":
+        return `Usar la versión del juego`;
+      case "fr":
+        return `Prendre la version du jeu`;
+      case "ja":
+        return `ゲームの内容を使う`;
+      case "ko":
+        return `게임 버전 사용`;
+      case "pl":
+        return `Użyj wersji z gry`;
+      case "pt-BR":
+        return `Usar a versão do jogo`;
+      case "ru":
+        return `Взять версию из игры`;
+      case "vi":
+        return `Dùng bản của trò chơi`;
+      case "zh-Hans":
+        return `使用游戏里的版本`;
+      case "zh-Hant":
+        return `使用遊戲裡的版本`;
+      case "en-XA":
+        return `[Ûšé ţĥé ĝáɱé’š ṽéŕšîöñ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Use the game’s version‬`;
+    }
+    return `Use the game’s version`;
+  }
+  function editorName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاسم`;
+      case "cs":
+        return `Název`;
+      case "de":
+        return `Name`;
+      case "es":
+        return `Nombre`;
+      case "fr":
+        return `Nom`;
+      case "ja":
+        return `名前`;
+      case "ko":
+        return `이름`;
+      case "pl":
+        return `Nazwa`;
+      case "pt-BR":
+        return `Nome`;
+      case "ru":
+        return `Название`;
+      case "vi":
+        return `Tên`;
+      case "zh-Hans":
+        return `名称`;
+      case "zh-Hant":
+        return `名稱`;
+      case "en-XA":
+        return `[Ñáɱé ~~]`;
+      case "ar-XB":
+        return `‮Name‬`;
+    }
+    return `Name`;
+  }
+  function editorNew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جديد`;
+      case "cs":
+        return `Nové`;
+      case "de":
+        return `Neu`;
+      case "es":
+        return `Nuevo`;
+      case "fr":
+        return `Nouveau`;
+      case "ja":
+        return `新規`;
+      case "ko":
+        return `새 항목`;
+      case "pl":
+        return `Nowe`;
+      case "pt-BR":
+        return `Novo`;
+      case "ru":
+        return `Новое`;
+      case "vi":
+        return `Mới`;
+      case "zh-Hans":
+        return `新建`;
+      case "zh-Hant":
+        return `新項目`;
+      case "en-XA":
+        return `[Ñéŵ ~]`;
+      case "ar-XB":
+        return `‮New‬`;
+    }
+    return `New`;
+  }
+  function editorNothingFound() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُعثر على شيء.`;
+      case "cs":
+        return `Nic se nenašlo.`;
+      case "de":
+        return `Nichts gefunden.`;
+      case "es":
+        return `No se encontró nada.`;
+      case "fr":
+        return `Rien trouvé.`;
+      case "ja":
+        return `見つかりませんでした。`;
+      case "ko":
+        return `찾은 것이 없어요.`;
+      case "pl":
+        return `Nic nie znaleziono.`;
+      case "pt-BR":
+        return `Nada encontrado.`;
+      case "ru":
+        return `Ничего не найдено.`;
+      case "vi":
+        return `Không tìm thấy gì.`;
+      case "zh-Hans":
+        return `没有找到。`;
+      case "zh-Hant":
+        return `沒有找到。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ƒöûñð. ~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing found.‬`;
+    }
+    return `Nothing found.`;
+  }
+  function editorNothingYet() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء هنا بعد.`;
+      case "cs":
+        return `Zatím tu nic není.`;
+      case "de":
+        return `Hier ist noch nichts.`;
+      case "es":
+        return `Aquí no hay nada todavía.`;
+      case "fr":
+        return `Rien ici pour l’instant.`;
+      case "ja":
+        return `まだ何もありません。`;
+      case "ko":
+        return `아직 아무것도 없어요.`;
+      case "pl":
+        return `Nic tu jeszcze nie ma.`;
+      case "pt-BR":
+        return `Ainda não há nada aqui.`;
+      case "ru":
+        return `Здесь пока ничего нет.`;
+      case "vi":
+        return `Chưa có gì ở đây.`;
+      case "zh-Hans":
+        return `这里还没有内容。`;
+      case "zh-Hant":
+        return `這裡還沒有內容。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ĥéŕé ýéţ. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing here yet.‬`;
+    }
+    return `Nothing here yet.`;
+  }
+  function editorOneIn(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حوالي 1 من كل ${count}`;
+      case "cs":
+        return `asi 1 z ${count}`;
+      case "de":
+        return `etwa 1 von ${count}`;
+      case "es":
+        return `aproximadamente 1 de cada ${count}`;
+      case "fr":
+        return `environ 1 sur ${count}`;
+      case "ja":
+        return `約 ${count} 回に 1 回`;
+      case "ko":
+        return `약 ${count}번에 1번`;
+      case "pl":
+        return `około 1 na ${count}`;
+      case "pt-BR":
+        return `cerca de 1 em ${count}`;
+      case "ru":
+        return `примерно 1 из ${count}`;
+      case "vi":
+        return `khoảng 1 trên ${count}`;
+      case "zh-Hans":
+        return `约 ${count} 次掉 1 次`;
+      case "zh-Hant":
+        return `約 ${count} 次掉 1 次`;
+      case "en-XA":
+        return `[áƀöûţ 1 îñ ${count} ~~~~]`;
+      case "ar-XB":
+        return `‮about 1 in ‬${count}`;
+    }
+    return `about 1 in ${count}`;
+  }
+  function editorProblem() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا المحرّر لا يطابق ملفات اللعبة.`;
+      case "cs":
+        return `Tento editor neodpovídá souborům hry.`;
+      case "de":
+        return `Dieser Editor passt nicht zu den Dateien des Spiels.`;
+      case "es":
+        return `Este editor no coincide con los archivos del juego.`;
+      case "fr":
+        return `Cet éditeur ne correspond pas aux fichiers du jeu.`;
+      case "ja":
+        return `このエディターはゲームのファイルと合っていません。`;
+      case "ko":
+        return `이 에디터가 게임 파일과 맞지 않아요.`;
+      case "pl":
+        return `Ten edytor nie zgadza się z plikami gry.`;
+      case "pt-BR":
+        return `Este editor não combina com os arquivos do jogo.`;
+      case "ru":
+        return `Этот редактор не совпадает с файлами игры.`;
+      case "vi":
+        return `Trình chỉnh sửa này không khớp với các tệp của trò chơi.`;
+      case "zh-Hans":
+        return `这个编辑器与游戏文件不一致。`;
+      case "zh-Hant":
+        return `這個編輯器與遊戲檔案不一致。`;
+      case "en-XA":
+        return `[Ţĥîš éðîţöŕ ðöéš ñöţ ɱáţçĥ ţĥé ĝáɱé’š ƒîļéš. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This editor does not match the game’s files.‬`;
+    }
+    return `This editor does not match the game’s files.`;
+  }
+  function editorPropertyAdd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة خاصية`;
+      case "cs":
+        return `Přidat vlastnost`;
+      case "de":
+        return `Eigenschaft hinzufügen`;
+      case "es":
+        return `Añadir propiedad`;
+      case "fr":
+        return `Ajouter une propriété`;
+      case "ja":
+        return `プロパティを追加`;
+      case "ko":
+        return `속성 추가`;
+      case "pl":
+        return `Dodaj właściwość`;
+      case "pt-BR":
+        return `Adicionar propriedade`;
+      case "ru":
+        return `Добавить свойство`;
+      case "vi":
+        return `Thêm thuộc tính`;
+      case "zh-Hans":
+        return `添加属性`;
+      case "zh-Hant":
+        return `新增屬性`;
+      case "en-XA":
+        return `[Åðð þŕöþéŕţý ~~~~]`;
+      case "ar-XB":
+        return `‮Add property‬`;
+    }
+    return `Add property`;
+  }
+  function editorPropertyAddHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحصل عليها كل العناصر، ويمكنك إيقافها حيث لا تنطبق. لا تستخدمها اللعبة حتى تُبنى فيها: احفظ، ثم اطلب ذلك من GM.`;
+      case "cs":
+        return `Dostanou ji všechny a tam, kde se nehodí, ji můžete vypnout. Hra ji použije, až bude zabudovaná: uložte a pak požádejte GM.`;
+      case "de":
+        return `Alle bekommen sie, und du kannst sie ausschalten, wo sie nicht passt. Das Spiel nutzt sie erst, wenn sie eingebaut ist: speichere und frag dann den GM.`;
+      case "es":
+        return `Todos la reciben, y puedes apagarla donde no se aplique. El juego no la usa hasta que se incorpore: guarda y luego pídeselo al GM.`;
+      case "fr":
+        return `Tous la reçoivent, et vous pouvez la désactiver là où elle ne s’applique pas. Le jeu ne l’utilise pas avant qu’elle y soit intégrée : enregistrez, puis demandez au GM.`;
+      case "ja":
+        return `すべてに追加され、当てはまらないものではオフにできます。ゲームに組み込むまでは使われません。保存してから GM に頼んでください。`;
+      case "ko":
+        return `모두에 추가되고, 맞지 않는 곳에서는 끌 수 있어요. 게임에 만들어 넣어야 쓰여요. 저장한 다음 GM에게 부탁하세요.`;
+      case "pl":
+        return `Dostaną ją wszystkie, a tam, gdzie nie pasuje, możesz ją wyłączyć. Gra użyje jej dopiero po wbudowaniu: zapisz, a potem poproś GM.`;
+      case "pt-BR":
+        return `Todos recebem, e você pode desligar onde não se aplica. O jogo só usa depois que ela for incluída: salve e depois peça ao GM.`;
+      case "ru":
+        return `Его получат все, а там, где оно не нужно, его можно выключить. Игра начнёт его использовать, когда его встроят: сохраните и попросите GM.`;
+      case "vi":
+        return `Mọi mục đều có nó, và bạn có thể tắt ở chỗ không cần. Trò chơi chỉ dùng nó khi đã được đưa vào: hãy lưu rồi nhờ GM.`;
+      case "zh-Hans":
+        return `每一项都会有它，不适用的可以关掉。做进游戏之后才会生效：先保存，再请 GM 来做。`;
+      case "zh-Hant":
+        return `每一項都會有它，不適用的可以關掉。做進遊戲之後才會生效：先儲存，再請 GM 來做。`;
+      case "en-XA":
+        return `[Éṽéŕý öñé ĝéţš îţ, áñð ýöû çáñ šŵîţçĥ îţ öƒƒ ŵĥéŕé îţ ðöéš ñöţ áþþļý. Ţĥé ĝáɱé ðöéš ñöţ ûšé îţ ûñţîļ îţ îš ƀûîļţ îñ: šáṽé, ţĥéñ ášķ ţĥé ĜṀ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Every one gets it, and you can switch it off where it does not apply. The game does not use it until it is built in: save, then ask the GM.‬`;
+    }
+    return `Every one gets it, and you can switch it off where it does not apply. The game does not use it until it is built in: save, then ask the GM.`;
+  }
+  function editorPropertyKind() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النوع`;
+      case "cs":
+        return `Druh`;
+      case "de":
+        return `Art`;
+      case "es":
+        return `Tipo`;
+      case "fr":
+        return `Type`;
+      case "ja":
+        return `種類`;
+      case "ko":
+        return `종류`;
+      case "pl":
+        return `Rodzaj`;
+      case "pt-BR":
+        return `Tipo`;
+      case "ru":
+        return `Тип`;
+      case "vi":
+        return `Loại`;
+      case "zh-Hans":
+        return `类型`;
+      case "zh-Hant":
+        return `類型`;
+      case "en-XA":
+        return `[Ķîñð ~~]`;
+      case "ar-XB":
+        return `‮Kind‬`;
+    }
+    return `Kind`;
+  }
+  function editorPropertyMenu(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `خيارات ${name}`;
+      case "cs":
+        return `Možnosti: ${name}`;
+      case "de":
+        return `Optionen für ${name}`;
+      case "es":
+        return `Opciones de ${name}`;
+      case "fr":
+        return `Options de ${name}`;
+      case "ja":
+        return `${name} のオプション`;
+      case "ko":
+        return `${name} 옵션`;
+      case "pl":
+        return `Opcje: ${name}`;
+      case "pt-BR":
+        return `Opções de ${name}`;
+      case "ru":
+        return `Действия со свойством: ${name}`;
+      case "vi":
+        return `Tùy chọn cho ${name}`;
+      case "zh-Hans":
+        return `${name} 的选项`;
+      case "zh-Hant":
+        return `${name} 的選項`;
+      case "en-XA":
+        return `[Öþţîöñš ƒöŕ ${name} ~~~~]`;
+      case "ar-XB":
+        return `‮Options for ‬${name}`;
+    }
+    return `Options for ${name}`;
+  }
+  function editorPropertyName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسم الخاصية`;
+      case "cs":
+        return `Název vlastnosti`;
+      case "de":
+        return `Name der Eigenschaft`;
+      case "es":
+        return `Nombre de la propiedad`;
+      case "fr":
+        return `Nom de la propriété`;
+      case "ja":
+        return `プロパティ名`;
+      case "ko":
+        return `속성 이름`;
+      case "pl":
+        return `Nazwa właściwości`;
+      case "pt-BR":
+        return `Nome da propriedade`;
+      case "ru":
+        return `Название свойства`;
+      case "vi":
+        return `Tên thuộc tính`;
+      case "zh-Hans":
+        return `属性名称`;
+      case "zh-Hant":
+        return `屬性名稱`;
+      case "en-XA":
+        return `[Þŕöþéŕţý ñáɱé ~~~~~]`;
+      case "ar-XB":
+        return `‮Property name‬`;
+    }
+    return `Property name`;
+  }
+  function editorPropertyNameHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `منطقة التأثير`;
+      case "cs":
+        return `Oblast účinku`;
+      case "de":
+        return `Wirkungsbereich`;
+      case "es":
+        return `Área de efecto`;
+      case "fr":
+        return `Zone d’effet`;
+      case "ja":
+        return `効果範囲`;
+      case "ko":
+        return `효과 범위`;
+      case "pl":
+        return `Obszar działania`;
+      case "pt-BR":
+        return `Área de efeito`;
+      case "ru":
+        return `Область действия`;
+      case "vi":
+        return `Phạm vi ảnh hưởng`;
+      case "zh-Hans":
+        return `作用范围`;
+      case "zh-Hant":
+        return `作用範圍`;
+      case "en-XA":
+        return `[Åŕéá öƒ éƒƒéçţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Area of effect‬`;
+    }
+    return `Area of effect`;
+  }
+  function editorPropertyNeeded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج إليها هذا المحرّر.`;
+      case "cs":
+        return `Tento editor ji potřebuje.`;
+      case "de":
+        return `Dieser Editor braucht sie.`;
+      case "es":
+        return `Este editor la necesita.`;
+      case "fr":
+        return `Cet éditeur en a besoin.`;
+      case "ja":
+        return `このエディターに必要です。`;
+      case "ko":
+        return `이 에디터에 필요해요.`;
+      case "pl":
+        return `Ten edytor jej potrzebuje.`;
+      case "pt-BR":
+        return `Este editor precisa dela.`;
+      case "ru":
+        return `Оно нужно этому редактору.`;
+      case "vi":
+        return `Trình chỉnh sửa này cần nó.`;
+      case "zh-Hans":
+        return `这个编辑器需要它。`;
+      case "zh-Hant":
+        return `這個編輯器需要它。`;
+      case "en-XA":
+        return `[Ţĥîš éðîţöŕ ñééðš îţ. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮This editor needs it.‬`;
+    }
+    return `This editor needs it.`;
+  }
+  function editorPropertyOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير مستخدمة`;
+      case "cs":
+        return `nepoužívá se`;
+      case "de":
+        return `nicht genutzt`;
+      case "es":
+        return `no se usa`;
+      case "fr":
+        return `non utilisée`;
+      case "ja":
+        return `使わない`;
+      case "ko":
+        return `사용 안 함`;
+      case "pl":
+        return `nieużywane`;
+      case "pt-BR":
+        return `não usa`;
+      case "ru":
+        return `не используется`;
+      case "vi":
+        return `không dùng`;
+      case "zh-Hans":
+        return `不使用`;
+      case "zh-Hant":
+        return `不使用`;
+      case "en-XA":
+        return `[ñöţ ûšéð ~~~]`;
+      case "ar-XB":
+        return `‮not used‬`;
+    }
+    return `not used`;
+  }
+  function editorPropertyOptional() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستخدمها الكل`;
+      case "cs":
+        return `Ne všechny ji používají`;
+      case "de":
+        return `Nicht alle nutzen sie`;
+      case "es":
+        return `No todos la usan`;
+      case "fr":
+        return `Tous ne l’utilisent pas`;
+      case "ja":
+        return `使わないものもある`;
+      case "ko":
+        return `모두 쓰는 건 아님`;
+      case "pl":
+        return `Nie wszystkie jej używają`;
+      case "pt-BR":
+        return `Nem todos usam`;
+      case "ru":
+        return `Используют не все`;
+      case "vi":
+        return `Không phải mục nào cũng dùng`;
+      case "zh-Hans":
+        return `不是每一项都用`;
+      case "zh-Hant":
+        return `不是每一項都用`;
+      case "en-XA":
+        return `[Ñöţ éṽéŕý öñé ûšéš îţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Not every one uses it‬`;
+    }
+    return `Not every one uses it`;
+  }
+  function editorPropertyOptions() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاختيارات`;
+      case "cs":
+        return `Možnosti výběru`;
+      case "de":
+        return `Auswahlmöglichkeiten`;
+      case "es":
+        return `Opciones para elegir`;
+      case "fr":
+        return `Choix possibles`;
+      case "ja":
+        return `選択肢`;
+      case "ko":
+        return `선택지`;
+      case "pl":
+        return `Możliwe wybory`;
+      case "pt-BR":
+        return `Opções da lista`;
+      case "ru":
+        return `Варианты выбора`;
+      case "vi":
+        return `Các lựa chọn`;
+      case "zh-Hans":
+        return `可选项`;
+      case "zh-Hant":
+        return `可選項`;
+      case "en-XA":
+        return `[Çĥöîçéš ~~~]`;
+      case "ar-XB":
+        return `‮Choices‬`;
+    }
+    return `Choices`;
+  }
+  function editorPropertyRemove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة من الكل`;
+      case "cs":
+        return `Odebrat ze všech`;
+      case "de":
+        return `Bei allen entfernen`;
+      case "es":
+        return `Quitar de todos`;
+      case "fr":
+        return `Retirer de tous`;
+      case "ja":
+        return `すべてから削除`;
+      case "ko":
+        return `모두에서 삭제`;
+      case "pl":
+        return `Usuń ze wszystkich`;
+      case "pt-BR":
+        return `Remover de todos`;
+      case "ru":
+        return `Удалить у всех`;
+      case "vi":
+        return `Xóa khỏi tất cả`;
+      case "zh-Hans":
+        return `从全部移除`;
+      case "zh-Hant":
+        return `從全部移除`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ƒŕöɱ áļļ ~~~~~]`;
+      case "ar-XB":
+        return `‮Remove from all‬`;
+    }
+    return `Remove from all`;
+  }
+  function editorPropertyRename() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعادة التسمية`;
+      case "cs":
+        return `Přejmenovat`;
+      case "de":
+        return `Umbenennen`;
+      case "es":
+        return `Cambiar nombre`;
+      case "fr":
+        return `Renommer`;
+      case "ja":
+        return `名前を変更`;
+      case "ko":
+        return `이름 바꾸기`;
+      case "pl":
+        return `Zmień nazwę`;
+      case "pt-BR":
+        return `Renomear`;
+      case "ru":
+        return `Переименовать`;
+      case "vi":
+        return `Đổi tên`;
+      case "zh-Hans":
+        return `重命名`;
+      case "zh-Hant":
+        return `重新命名`;
+      case "en-XA":
+        return `[Ŕéñáɱé ~~]`;
+      case "ar-XB":
+        return `‮Rename‬`;
+    }
+    return `Rename`;
+  }
+  function editorPropertyUnit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الوحدة`;
+      case "cs":
+        return `Jednotka`;
+      case "de":
+        return `Einheit`;
+      case "es":
+        return `Unidad`;
+      case "fr":
+        return `Unité`;
+      case "ja":
+        return `単位`;
+      case "ko":
+        return `단위`;
+      case "pl":
+        return `Jednostka`;
+      case "pt-BR":
+        return `Unidade`;
+      case "ru":
+        return `Единица`;
+      case "vi":
+        return `Đơn vị`;
+      case "zh-Hans":
+        return `单位`;
+      case "zh-Hant":
+        return `單位`;
+      case "en-XA":
+        return `[Ûñîţ ~~]`;
+      case "ar-XB":
+        return `‮Unit‬`;
+    }
+    return `Unit`;
+  }
+  function editorPropertyUses(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستخدم ${name}`;
+      case "cs":
+        return `Používá: ${name}`;
+      case "de":
+        return `Nutzt ${name}`;
+      case "es":
+        return `Usa ${name}`;
+      case "fr":
+        return `Utilise ${name}`;
+      case "ja":
+        return `${name} を使う`;
+      case "ko":
+        return `${name} 사용`;
+      case "pl":
+        return `Używa: ${name}`;
+      case "pt-BR":
+        return `Usa ${name}`;
+      case "ru":
+        return `Использует: ${name}`;
+      case "vi":
+        return `Dùng ${name}`;
+      case "zh-Hans":
+        return `使用 ${name}`;
+      case "zh-Hant":
+        return `使用 ${name}`;
+      case "en-XA":
+        return `[Ûšéš ${name} ~~]`;
+      case "ar-XB":
+        return `‮Uses ‬${name}`;
+    }
+    return `Uses ${name}`;
+  }
+  function editorRedo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعادة`;
+      case "cs":
+        return `Znovu`;
+      case "de":
+        return `Wiederholen`;
+      case "es":
+        return `Rehacer`;
+      case "fr":
+        return `Rétablir`;
+      case "ja":
+        return `やり直す`;
+      case "ko":
+        return `다시 실행`;
+      case "pl":
+        return `Ponów`;
+      case "pt-BR":
+        return `Refazer`;
+      case "ru":
+        return `Повторить`;
+      case "vi":
+        return `Làm lại`;
+      case "zh-Hans":
+        return `重做`;
+      case "zh-Hant":
+        return `重做`;
+      case "en-XA":
+        return `[Ŕéðö ~~]`;
+      case "ar-XB":
+        return `‮Redo‬`;
+    }
+    return `Redo`;
+  }
+  function editorRemove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة`;
+      case "cs":
+        return `Odebrat`;
+      case "de":
+        return `Entfernen`;
+      case "es":
+        return `Quitar`;
+      case "fr":
+        return `Retirer`;
+      case "ja":
+        return `削除`;
+      case "ko":
+        return `삭제`;
+      case "pl":
+        return `Usuń`;
+      case "pt-BR":
+        return `Remover`;
+      case "ru":
+        return `Удалить`;
+      case "vi":
+        return `Xóa`;
+      case "zh-Hans":
+        return `移除`;
+      case "zh-Hant":
+        return `移除`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ~~]`;
+      case "ar-XB":
+        return `‮Remove‬`;
+    }
+    return `Remove`;
+  }
+  function editorRemoveOne(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة ${name}`;
+      case "cs":
+        return `Odebrat ${name}`;
+      case "de":
+        return `${name} entfernen`;
+      case "es":
+        return `Quitar ${name}`;
+      case "fr":
+        return `Retirer ${name}`;
+      case "ja":
+        return `${name} を削除`;
+      case "ko":
+        return `${name} 삭제`;
+      case "pl":
+        return `Usuń ${name}`;
+      case "pt-BR":
+        return `Remover ${name}`;
+      case "ru":
+        return `Удалить ${name}`;
+      case "vi":
+        return `Xóa ${name}`;
+      case "zh-Hans":
+        return `移除 ${name}`;
+      case "zh-Hant":
+        return `移除 ${name}`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ${name} ~~~]`;
+      case "ar-XB":
+        return `‮Remove ‬${name}`;
+    }
+    return `Remove ${name}`;
+  }
+  function editorSave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حفظ`;
+      case "cs":
+        return `Uložit`;
+      case "de":
+        return `Speichern`;
+      case "es":
+        return `Guardar`;
+      case "fr":
+        return `Enregistrer`;
+      case "ja":
+        return `保存`;
+      case "ko":
+        return `저장`;
+      case "pl":
+        return `Zapisz`;
+      case "pt-BR":
+        return `Salvar`;
+      case "ru":
+        return `Сохранить`;
+      case "vi":
+        return `Lưu`;
+      case "zh-Hans":
+        return `保存`;
+      case "zh-Hant":
+        return `儲存`;
+      case "en-XA":
+        return `[Šáṽé ~~]`;
+      case "ar-XB":
+        return `‮Save‬`;
+    }
+    return `Save`;
+  }
+  function editorSaveFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر حفظ تغييراتك. حاول مرة أخرى.`;
+      case "cs":
+        return `Změny se nepodařilo uložit. Zkuste to znovu.`;
+      case "de":
+        return `Deine Änderungen konnten nicht gespeichert werden. Versuch es noch einmal.`;
+      case "es":
+        return `No se pudieron guardar tus cambios. Inténtalo de nuevo.`;
+      case "fr":
+        return `Vos modifications n’ont pas pu être enregistrées. Réessayez.`;
+      case "ja":
+        return `変更を保存できませんでした。もう一度お試しください。`;
+      case "ko":
+        return `변경을 저장하지 못했어요. 다시 해 보세요.`;
+      case "pl":
+        return `Nie udało się zapisać zmian. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `Não foi possível salvar suas mudanças. Tente de novo.`;
+      case "ru":
+        return `Не удалось сохранить изменения. Попробуйте ещё раз.`;
+      case "vi":
+        return `Không lưu được thay đổi của bạn. Hãy thử lại.`;
+      case "zh-Hans":
+        return `无法保存你的更改。请重试。`;
+      case "zh-Hant":
+        return `無法儲存你的變更。請再試一次。`;
+      case "en-XA":
+        return `[Ýöûŕ çĥáñĝéš çöûļð ñöţ ƀé šáṽéð. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your changes could not be saved. Try again.‬`;
+    }
+    return `Your changes could not be saved. Try again.`;
+  }
+  function editorSaved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حُفظ في اللعبة`;
+      case "cs":
+        return `Uloženo do hry`;
+      case "de":
+        return `Im Spiel gespeichert`;
+      case "es":
+        return `Guardado en el juego`;
+      case "fr":
+        return `Enregistré dans le jeu`;
+      case "ja":
+        return `ゲームに保存しました`;
+      case "ko":
+        return `게임에 저장했어요`;
+      case "pl":
+        return `Zapisano w grze`;
+      case "pt-BR":
+        return `Salvo no jogo`;
+      case "ru":
+        return `Сохранено в игре`;
+      case "vi":
+        return `Đã lưu vào trò chơi`;
+      case "zh-Hans":
+        return `已保存到游戏`;
+      case "zh-Hant":
+        return `已儲存到遊戲`;
+      case "en-XA":
+        return `[Šáṽéð îñ ţĥé ĝáɱé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved in the game‬`;
+    }
+    return `Saved in the game`;
+  }
+  function editorSaving() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ الحفظ`;
+      case "cs":
+        return `Ukládá se`;
+      case "de":
+        return `Wird gespeichert`;
+      case "es":
+        return `Guardando`;
+      case "fr":
+        return `Enregistrement`;
+      case "ja":
+        return `保存しています`;
+      case "ko":
+        return `저장하는 중`;
+      case "pl":
+        return `Zapisywanie`;
+      case "pt-BR":
+        return `Salvando`;
+      case "ru":
+        return `Сохранение`;
+      case "vi":
+        return `Đang lưu`;
+      case "zh-Hans":
+        return `正在保存`;
+      case "zh-Hant":
+        return `正在儲存`;
+      case "en-XA":
+        return `[Šáṽîñĝ ~~]`;
+      case "ar-XB":
+        return `‮Saving‬`;
+    }
+    return `Saving`;
+  }
+  function editorTagsHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افصل بينها بفواصل`;
+      case "cs":
+        return `Oddělte čárkami`;
+      case "de":
+        return `Mit Komma trennen`;
+      case "es":
+        return `Sepáralos con comas`;
+      case "fr":
+        return `Séparez par des virgules`;
+      case "ja":
+        return `コンマで区切ります`;
+      case "ko":
+        return `쉼표로 나누세요`;
+      case "pl":
+        return `Oddziel przecinkami`;
+      case "pt-BR":
+        return `Separe com vírgulas`;
+      case "ru":
+        return `Через запятую`;
+      case "vi":
+        return `Cách nhau bằng dấu phẩy`;
+      case "zh-Hans":
+        return `用逗号分隔`;
+      case "zh-Hant":
+        return `用逗號分隔`;
+      case "en-XA":
+        return `[Þûţ á çöɱɱá ƀéţŵééñ ţĥéɱ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Put a comma between them‬`;
+    }
+    return `Put a comma between them`;
+  }
+  function editorTreeClear() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعادة ضبط البناء`;
+      case "cs":
+        return `Resetovat build`;
+      case "de":
+        return `Build zurücksetzen`;
+      case "es":
+        return `Reiniciar build`;
+      case "fr":
+        return `Réinitialiser le build`;
+      case "ja":
+        return `ビルドをリセット`;
+      case "ko":
+        return `빌드 초기화`;
+      case "pl":
+        return `Zresetuj build`;
+      case "pt-BR":
+        return `Zerar build`;
+      case "ru":
+        return `Сбросить билд`;
+      case "vi":
+        return `Đặt lại build`;
+      case "zh-Hans":
+        return `重置加点`;
+      case "zh-Hant":
+        return `重設加點`;
+      case "en-XA":
+        return `[Ŕéšéţ ƀûîļð ~~~~]`;
+      case "ar-XB":
+        return `‮Reset build‬`;
+    }
+    return `Reset build`;
+  }
+  function editorTreeDot() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسحب إلى نقطة أخرى لوصلهما`;
+      case "cs":
+        return `Přetáhněte k jinému bodu a spojte je`;
+      case "de":
+        return `Zu einem anderen Punkt ziehen, um beide zu verbinden`;
+      case "es":
+        return `Arrastra hasta otro punto para unirlos`;
+      case "fr":
+        return `Faites glisser vers un autre point pour les relier`;
+      case "ja":
+        return `別の点までドラッグしてつなぐ`;
+      case "ko":
+        return `다른 점으로 끌어서 연결`;
+      case "pl":
+        return `Przeciągnij do innego punktu, żeby je połączyć`;
+      case "pt-BR":
+        return `Arraste até outro ponto para ligá-los`;
+      case "ru":
+        return `Перетащите к другой точке, чтобы соединить`;
+      case "vi":
+        return `Kéo tới một điểm khác để nối`;
+      case "zh-Hans":
+        return `拖到另一个点即可连接`;
+      case "zh-Hant":
+        return `拖到另一個點即可連接`;
+      case "en-XA":
+        return `[Ðŕáĝ ţö áñöţĥéŕ þöîñţ ţö ĵöîñ ţĥéɱ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Drag to another point to join them‬`;
+    }
+    return `Drag to another point to join them`;
+  }
+  function editorTreeEdit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعديل`;
+      case "cs":
+        return `Upravit`;
+      case "de":
+        return `Bearbeiten`;
+      case "es":
+        return `Editar`;
+      case "fr":
+        return `Modifier`;
+      case "ja":
+        return `編集`;
+      case "ko":
+        return `편집`;
+      case "pl":
+        return `Edytuj`;
+      case "pt-BR":
+        return `Editar`;
+      case "ru":
+        return `Изменить`;
+      case "vi":
+        return `Sửa`;
+      case "zh-Hans":
+        return `编辑`;
+      case "zh-Hant":
+        return `編輯`;
+      case "en-XA":
+        return `[Éðîţ ~~]`;
+      case "ar-XB":
+        return `‮Edit‬`;
+    }
+    return `Edit`;
+  }
+  function editorTreeHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انقر نقطة لتعديلها، أو اسحبها لنقلها. اسحب إحدى دوائرها الصغيرة إلى نقطة أخرى لوصلهما.`;
+      case "cs":
+        return `Kliknutím bod upravíte, tažením ho přesunete. Přetáhněte jednu z jeho teček k jinému bodu a spojte je.`;
+      case "de":
+        return `Klick auf einen Punkt, um ihn zu ändern, oder zieh ihn an eine andere Stelle. Zieh einen seiner kleinen Punkte zu einem anderen Punkt, um beide zu verbinden.`;
+      case "es":
+        return `Haz clic en un punto para cambiarlo o arrástralo para moverlo. Arrastra uno de sus puntitos hasta otro punto para unirlos.`;
+      case "fr":
+        return `Cliquez sur un point pour le modifier, ou faites-le glisser pour le déplacer. Tirez l’une de ses pastilles vers un autre point pour les relier.`;
+      case "ja":
+        return `点をクリックすると変更、ドラッグすると移動できます。点のふちにある小さな丸を別の点までドラッグすると、つながります。`;
+      case "ko":
+        return `점을 클릭하면 바꿀 수 있고, 끌면 옮길 수 있어요. 점 가장자리의 작은 동그라미를 다른 점으로 끌면 연결돼요.`;
+      case "pl":
+        return `Kliknij punkt, żeby go zmienić, albo przeciągnij, żeby go przesunąć. Przeciągnij jedną z jego kropek do innego punktu, żeby je połączyć.`;
+      case "pt-BR":
+        return `Clique em um ponto para mudá-lo ou arraste para movê-lo. Arraste uma de suas bolinhas até outro ponto para ligá-los.`;
+      case "ru":
+        return `Нажмите на точку, чтобы изменить её, или перетащите, чтобы сдвинуть. Потяните маленькую точку на её краю к другой точке, чтобы соединить их.`;
+      case "vi":
+        return `Bấm vào một điểm để sửa, hoặc kéo để di chuyển. Kéo một chấm nhỏ của nó tới điểm khác để nối.`;
+      case "zh-Hans":
+        return `点击一个点来修改，拖动来移动。把它边缘的小圆点拖到另一个点，即可连接两点。`;
+      case "zh-Hant":
+        return `點一下某個點來修改，拖曳來移動。把它邊緣的小圓點拖到另一個點，即可連接兩點。`;
+      case "en-XA":
+        return `[Çļîçķ á þöîñţ ţö çĥáñĝé îţ, öŕ ðŕáĝ îţ ţö ɱöṽé îţ. Ðŕáĝ öñé öƒ îţš ðöţš ţö áñöţĥéŕ þöîñţ ţö ĵöîñ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Click a point to change it, or drag it to move it. Drag one of its dots to another point to join them.‬`;
+    }
+    return `Click a point to change it, or drag it to move it. Drag one of its dots to another point to join them.`;
+  }
+  function editorTreeJoinHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسحب دائرة صغيرة من حافتها إلى نقطة أخرى لوصلهما. بلوحة المفاتيح، اضغط J ثم انتقل إلى النقطة الأخرى واضغط Enter.`;
+      case "cs":
+        return `Přetáhněte tečku z okraje k jinému bodu a spojte je. Na klávesnici stiskněte J, přejděte na druhý bod a stiskněte Enter.`;
+      case "de":
+        return `Zieh einen kleinen Punkt vom Rand zu einem anderen Punkt, um beide zu verbinden. Mit der Tastatur: J drücken, zum anderen Punkt gehen und Enter drücken.`;
+      case "es":
+        return `Arrastra un puntito de su borde hasta otro punto para unirlos. Con el teclado, pulsa J, ve al otro punto y pulsa Intro.`;
+      case "fr":
+        return `Tirez une pastille de son bord vers un autre point pour les relier. Au clavier, appuyez sur J, allez sur l’autre point et appuyez sur Entrée.`;
+      case "ja":
+        return `ふちの小さな丸を別の点までドラッグしてつなぎます。キーボードでは J を押し、別の点へ移動して Enter を押します。`;
+      case "ko":
+        return `가장자리의 작은 동그라미를 다른 점으로 끌어서 연결하세요. 키보드로는 J를 누르고 다른 점으로 가서 Enter를 누르세요.`;
+      case "pl":
+        return `Przeciągnij kropkę z krawędzi do innego punktu, żeby je połączyć. Na klawiaturze naciśnij J, przejdź do drugiego punktu i naciśnij Enter.`;
+      case "pt-BR":
+        return `Arraste uma bolinha da borda até outro ponto para ligá-los. No teclado, pressione J, vá até o outro ponto e pressione Enter.`;
+      case "ru":
+        return `Потяните маленькую точку с края к другой точке, чтобы соединить их. С клавиатуры: нажмите J, перейдите к другой точке и нажмите Enter.`;
+      case "vi":
+        return `Kéo một chấm nhỏ ở mép tới điểm khác để nối. Bằng bàn phím: nhấn J, tới điểm kia rồi nhấn Enter.`;
+      case "zh-Hans":
+        return `把边缘的小圆点拖到另一个点来连接。用键盘时，按 J，移到另一个点，再按 Enter。`;
+      case "zh-Hant":
+        return `把邊緣的小圓點拖到另一個點來連接。用鍵盤時，按 J，移到另一個點，再按 Enter。`;
+      case "en-XA":
+        return `[Ðŕáĝ á ðöţ ƒŕöɱ îţš éðĝé ţö áñöţĥéŕ þöîñţ ţö ĵöîñ ţĥéɱ. Ŵîţĥ ţĥé ķéýƀöáŕð, þŕéšš Ĵ, ĝö ţö ţĥé öţĥéŕ þöîñţ áñð þŕéšš Éñţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Drag a dot from its edge to another point to join them. With the keyboard, press J, go to the other point and press Enter.‬`;
+    }
+    return `Drag a dot from its edge to another point to join them. With the keyboard, press J, go to the other point and press Enter.`;
+  }
+  function editorTreeJoinPick() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتقل الآن إلى النقطة الأخرى واضغط Enter. يلغي Esc ذلك.`;
+      case "cs":
+        return `Teď přejděte na druhý bod a stiskněte Enter. Esc zruší.`;
+      case "de":
+        return `Geh jetzt zum anderen Punkt und drück Enter. Esc bricht ab.`;
+      case "es":
+        return `Ahora ve al otro punto y pulsa Intro. Esc cancela.`;
+      case "fr":
+        return `Allez maintenant sur l’autre point et appuyez sur Entrée. Échap annule.`;
+      case "ja":
+        return `別の点へ移動して Enter を押してください。Esc でやめます。`;
+      case "ko":
+        return `이제 다른 점으로 가서 Enter를 누르세요. Esc를 누르면 그만둬요.`;
+      case "pl":
+        return `Teraz przejdź do drugiego punktu i naciśnij Enter. Esc przerywa.`;
+      case "pt-BR":
+        return `Agora vá até o outro ponto e pressione Enter. Esc cancela.`;
+      case "ru":
+        return `Теперь перейдите к другой точке и нажмите Enter. Esc отменяет.`;
+      case "vi":
+        return `Bây giờ hãy tới điểm kia rồi nhấn Enter. Esc để dừng.`;
+      case "zh-Hans":
+        return `现在移到另一个点并按 Enter。按 Esc 取消。`;
+      case "zh-Hant":
+        return `現在移到另一個點並按 Enter。按 Esc 取消。`;
+      case "en-XA":
+        return `[Ñöŵ ĝö ţö ţĥé öţĥéŕ þöîñţ áñð þŕéšš Éñţéŕ. Éšç šţöþš. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Now go to the other point and press Enter. Esc stops.‬`;
+    }
+    return `Now go to the other point and press Enter. Esc stops.`;
+  }
+  function editorTreeJoined() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متصلة بـ`;
+      case "cs":
+        return `Spojeno s`;
+      case "de":
+        return `Verbunden mit`;
+      case "es":
+        return `Unido a`;
+      case "fr":
+        return `Relié à`;
+      case "ja":
+        return `つながっている点`;
+      case "ko":
+        return `연결된 점`;
+      case "pl":
+        return `Połączono z`;
+      case "pt-BR":
+        return `Ligado a`;
+      case "ru":
+        return `Соединена с`;
+      case "vi":
+        return `Nối với`;
+      case "zh-Hans":
+        return `已连接`;
+      case "zh-Hant":
+        return `已連接`;
+      case "en-XA":
+        return `[Ĵöîñéð ţö ~~~]`;
+      case "ar-XB":
+        return `‮Joined to‬`;
+    }
+    return `Joined to`;
+  }
+  function editorTreeMode() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما يفعله النقر`;
+      case "cs":
+        return `Co udělá kliknutí`;
+      case "de":
+        return `Was ein Klick tut`;
+      case "es":
+        return `Qué hace el clic`;
+      case "fr":
+        return `Effet d’un clic`;
+      case "ja":
+        return `クリックの働き`;
+      case "ko":
+        return `클릭하면 하는 일`;
+      case "pl":
+        return `Co robi kliknięcie`;
+      case "pt-BR":
+        return `O que o clique faz`;
+      case "ru":
+        return `Что делает нажатие`;
+      case "vi":
+        return `Bấm để làm gì`;
+      case "zh-Hans":
+        return `点击的作用`;
+      case "zh-Hant":
+        return `點擊的作用`;
+      case "en-XA":
+        return `[Ŵĥáţ çļîçķîñĝ ðöéš ~~~~~~]`;
+      case "ar-XB":
+        return `‮What clicking does‬`;
+    }
+    return `What clicking does`;
+  }
+  function editorTreePart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة هذا الخط`;
+      case "cs":
+        return `Odebrat tuto čáru`;
+      case "de":
+        return `Diese Linie entfernen`;
+      case "es":
+        return `Quitar esta línea`;
+      case "fr":
+        return `Retirer cette ligne`;
+      case "ja":
+        return `この線を削除`;
+      case "ko":
+        return `이 선 삭제`;
+      case "pl":
+        return `Usuń tę linię`;
+      case "pt-BR":
+        return `Remover esta linha de ligação`;
+      case "ru":
+        return `Удалить эту линию`;
+      case "vi":
+        return `Xóa đường này`;
+      case "zh-Hans":
+        return `移除这条线`;
+      case "zh-Hant":
+        return `移除這條線`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ţĥîš ļîñé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Remove this line‬`;
+    }
+    return `Remove this line`;
+  }
+  function editorTreePartFrom(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة الخط إلى ${name}`;
+      case "cs":
+        return `Odebrat čáru k: ${name}`;
+      case "de":
+        return `Linie zu ${name} entfernen`;
+      case "es":
+        return `Quitar la línea a ${name}`;
+      case "fr":
+        return `Retirer la ligne vers ${name}`;
+      case "ja":
+        return `${name} への線を削除`;
+      case "ko":
+        return `${name}(으)로 가는 선 삭제`;
+      case "pl":
+        return `Usuń linię do: ${name}`;
+      case "pt-BR":
+        return `Remover a ligação com ${name}`;
+      case "ru":
+        return `Удалить линию к: ${name}`;
+      case "vi":
+        return `Xóa đường tới ${name}`;
+      case "zh-Hans":
+        return `移除到 ${name} 的线`;
+      case "zh-Hant":
+        return `移除到 ${name} 的線`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ţĥé ļîñé ţö ${name} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Remove the line to ‬${name}`;
+    }
+    return `Remove the line to ${name}`;
+  }
+  function editorTreePoints(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `النقاط المستخدمة: ${count}`;
+      case "cs":
+        return `Použité body: ${count}`;
+      case "de":
+        return `Benutzte Punkte: ${count}`;
+      case "es":
+        return `Puntos usados: ${count}`;
+      case "fr":
+        return `Points utilisés : ${count}`;
+      case "ja":
+        return `使ったポイント：${count}`;
+      case "ko":
+        return `쓴 포인트: ${count}`;
+      case "pl":
+        return `Użyte punkty: ${count}`;
+      case "pt-BR":
+        return `Pontos usados: ${count}`;
+      case "ru":
+        return `Потрачено очков: ${count}`;
+      case "vi":
+        return `Điểm đã dùng: ${count}`;
+      case "zh-Hans":
+        return `已用点数：${count}`;
+      case "zh-Hant":
+        return `已用點數：${count}`;
+      case "en-XA":
+        return `[Þöîñţš ûšéð: ${count} ~~~~~]`;
+      case "ar-XB":
+        return `‮Points used: ‬${count}`;
+    }
+    return `Points used: ${count}`;
+  }
+  function editorTreeTry() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تجربة تشكيلة`;
+      case "cs":
+        return `Vyzkoušet sestavu`;
+      case "de":
+        return `Build ausprobieren`;
+      case "es":
+        return `Probar una build`;
+      case "fr":
+        return `Essayer un build`;
+      case "ja":
+        return `ビルドを試す`;
+      case "ko":
+        return `빌드 해 보기`;
+      case "pl":
+        return `Wypróbuj build`;
+      case "pt-BR":
+        return `Testar uma build`;
+      case "ru":
+        return `Попробовать сборку`;
+      case "vi":
+        return `Thử một lối xây dựng`;
+      case "zh-Hans":
+        return `试配一套`;
+      case "zh-Hant":
+        return `試配一套`;
+      case "en-XA":
+        return `[Ţŕý á ƀûîļð ~~~~]`;
+      case "ar-XB":
+        return `‮Try a build‬`;
+    }
+    return `Try a build`;
+  }
+  function editorTreeTryHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انقر نقطة لفتحها مع الطريق إليها. لا يغيّر هذا شيئًا في اللعبة.`;
+      case "cs":
+        return `Kliknutím bod odemknete i s cestou k němu. Ve hře se tím nic nezmění.`;
+      case "de":
+        return `Klick auf einen Punkt, um ihn samt Weg dorthin freizuschalten. Im Spiel ändert das nichts.`;
+      case "es":
+        return `Haz clic en un punto para desbloquearlo junto con el camino. Esto no cambia nada en el juego.`;
+      case "fr":
+        return `Cliquez sur un point pour le débloquer, avec le chemin qui y mène. Rien ne change dans le jeu.`;
+      case "ja":
+        return `点をクリックすると、そこまでの道ごと解放します。ゲームは変わりません。`;
+      case "ko":
+        return `점을 클릭하면 거기까지 가는 길과 함께 잠금 해제돼요. 게임은 바뀌지 않아요.`;
+      case "pl":
+        return `Kliknij punkt, żeby go odblokować razem z drogą do niego. W grze nic się nie zmieni.`;
+      case "pt-BR":
+        return `Clique em um ponto para desbloqueá-lo junto com o caminho. Isso não muda nada no jogo.`;
+      case "ru":
+        return `Нажмите на точку, чтобы открыть её вместе с путём к ней. В игре ничего не изменится.`;
+      case "vi":
+        return `Bấm vào một điểm để mở khóa nó cùng đường đi tới đó. Việc này không đổi gì trong trò chơi.`;
+      case "zh-Hans":
+        return `点击一个点来解锁它和通往它的路径。这不会改变游戏。`;
+      case "zh-Hant":
+        return `點一下某個點來解鎖它和通往它的路徑。這不會改變遊戲。`;
+      case "en-XA":
+        return `[Çļîçķ á þöîñţ ţö ûñļöçķ îţ, ŵîţĥ ţĥé þáţĥ ţö îţ. Ţĥîš çĥáñĝéš ñöţĥîñĝ îñ ţĥé ĝáɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Click a point to unlock it, with the path to it. This changes nothing in the game.‬`;
+    }
+    return `Click a point to unlock it, with the path to it. This changes nothing in the game.`;
+  }
+  function editorUndo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تراجع`;
+      case "cs":
+        return `Zpět`;
+      case "de":
+        return `Rückgängig`;
+      case "es":
+        return `Deshacer`;
+      case "fr":
+        return `Annuler`;
+      case "ja":
+        return `取り消す`;
+      case "ko":
+        return `실행 취소`;
+      case "pl":
+        return `Cofnij`;
+      case "pt-BR":
+        return `Desfazer`;
+      case "ru":
+        return `Отменить`;
+      case "vi":
+        return `Hoàn tác`;
+      case "zh-Hans":
+        return `撤销`;
+      case "zh-Hant":
+        return `復原`;
+      case "en-XA":
+        return `[Ûñðö ~~]`;
+      case "ar-XB":
+        return `‮Undo‬`;
+    }
+    return `Undo`;
+  }
+  function editorUnreadable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة ملف هذا المحرّر.`;
+      case "cs":
+        return `Soubor tohoto editoru se nepodařilo přečíst.`;
+      case "de":
+        return `Die Datei dieses Editors konnte nicht gelesen werden.`;
+      case "es":
+        return `No se pudo leer el archivo de este editor.`;
+      case "fr":
+        return `Le fichier de cet éditeur n’a pas pu être lu.`;
+      case "ja":
+        return `このエディターのファイルを読み込めませんでした。`;
+      case "ko":
+        return `이 에디터의 파일을 읽지 못했어요.`;
+      case "pl":
+        return `Nie udało się odczytać pliku tego edytora.`;
+      case "pt-BR":
+        return `Não foi possível ler o arquivo deste editor.`;
+      case "ru":
+        return `Не удалось прочитать файл этого редактора.`;
+      case "vi":
+        return `Không đọc được tệp của trình chỉnh sửa này.`;
+      case "zh-Hans":
+        return `无法读取这个编辑器的文件。`;
+      case "zh-Hant":
+        return `無法讀取這個編輯器的檔案。`;
+      case "en-XA":
+        return `[Ţĥîš éðîţöŕ’š ƒîļé çöûļð ñöţ ƀé ŕéáð. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This editor’s file could not be read.‬`;
+    }
+    return `This editor’s file could not be read.`;
+  }
+  function editorUnsaved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُحفظ بعد`;
+      case "cs":
+        return `Zatím neuloženo`;
+      case "de":
+        return `Noch nicht gespeichert`;
+      case "es":
+        return `Sin guardar`;
+      case "fr":
+        return `Pas encore enregistré`;
+      case "ja":
+        return `未保存`;
+      case "ko":
+        return `아직 저장 안 함`;
+      case "pl":
+        return `Jeszcze nie zapisano`;
+      case "pt-BR":
+        return `Ainda não salvo`;
+      case "ru":
+        return `Ещё не сохранено`;
+      case "vi":
+        return `Chưa lưu`;
+      case "zh-Hans":
+        return `尚未保存`;
+      case "zh-Hant":
+        return `尚未儲存`;
+      case "en-XA":
+        return `[Ñöţ šáṽéð ýéţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Not saved yet‬`;
+    }
+    return `Not saved yet`;
+  }
+  function editorWeight() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الوزن`;
+      case "cs":
+        return `Váha`;
+      case "de":
+        return `Gewicht`;
+      case "es":
+        return `Peso`;
+      case "fr":
+        return `Poids`;
+      case "ja":
+        return `重み`;
+      case "ko":
+        return `가중치`;
+      case "pl":
+        return `Waga`;
+      case "pt-BR":
+        return `Peso`;
+      case "ru":
+        return `Вес`;
+      case "vi":
+        return `Trọng số`;
+      case "zh-Hans":
+        return `权重`;
+      case "zh-Hant":
+        return `權重`;
+      case "en-XA":
+        return `[Ŵéîĝĥţ ~~]`;
+      case "ar-XB":
+        return `‮Weight‬`;
+    }
+    return `Weight`;
+  }
+  function editorZoomAll() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملاءمة الشاشة`;
+      case "cs":
+        return `Přizpůsobit obrazovce`;
+      case "de":
+        return `Einpassen`;
+      case "es":
+        return `Ajustar a la pantalla`;
+      case "fr":
+        return `Ajuster à l’écran`;
+      case "ja":
+        return `画面に合わせる`;
+      case "ko":
+        return `화면에 맞추기`;
+      case "pl":
+        return `Dopasuj do ekranu`;
+      case "pt-BR":
+        return `Ajustar à tela`;
+      case "ru":
+        return `По размеру экрана`;
+      case "vi":
+        return `Vừa màn hình`;
+      case "zh-Hans":
+        return `适应屏幕`;
+      case "zh-Hant":
+        return `符合螢幕大小`;
+      case "en-XA":
+        return `[Ƒîţ ţö šçŕééñ ~~~~~]`;
+      case "ar-XB":
+        return `‮Fit to screen‬`;
+    }
+    return `Fit to screen`;
+  }
+  function editorZoomIn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تكبير`;
+      case "cs":
+        return `Přiblížit`;
+      case "de":
+        return `Vergrößern`;
+      case "es":
+        return `Acercar`;
+      case "fr":
+        return `Zoom avant`;
+      case "ja":
+        return `拡大`;
+      case "ko":
+        return `확대`;
+      case "pl":
+        return `Powiększ`;
+      case "pt-BR":
+        return `Aproximar`;
+      case "ru":
+        return `Приблизить`;
+      case "vi":
+        return `Phóng to`;
+      case "zh-Hans":
+        return `放大`;
+      case "zh-Hant":
+        return `放大`;
+      case "en-XA":
+        return `[Žööɱ îñ ~~~]`;
+      case "ar-XB":
+        return `‮Zoom in‬`;
+    }
+    return `Zoom in`;
+  }
+  function editorZoomOut() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصغير`;
+      case "cs":
+        return `Oddálit`;
+      case "de":
+        return `Verkleinern`;
+      case "es":
+        return `Alejar`;
+      case "fr":
+        return `Zoom arrière`;
+      case "ja":
+        return `縮小`;
+      case "ko":
+        return `축소`;
+      case "pl":
+        return `Pomniejsz`;
+      case "pt-BR":
+        return `Afastar`;
+      case "ru":
+        return `Отдалить`;
+      case "vi":
+        return `Thu nhỏ`;
+      case "zh-Hans":
+        return `缩小`;
+      case "zh-Hant":
+        return `縮小`;
+      case "en-XA":
+        return `[Žööɱ öûţ ~~~]`;
+      case "ar-XB":
+        return `‮Zoom out‬`;
+    }
+    return `Zoom out`;
+  }
+  function editorsAskOne() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اطلب محرّرًا من GM`;
+      case "cs":
+        return `Požádat GM o editor`;
+      case "de":
+        return `Den GM um einen Editor bitten`;
+      case "es":
+        return `Pedir un editor al GM`;
+      case "fr":
+        return `Demander un éditeur au GM`;
+      case "ja":
+        return `GM にエディターを頼む`;
+      case "ko":
+        return `GM에게 에디터 부탁하기`;
+      case "pl":
+        return `Poproś GM o edytor`;
+      case "pt-BR":
+        return `Pedir um editor ao GM`;
+      case "ru":
+        return `Попросить редактор у GM`;
+      case "vi":
+        return `Nhờ GM làm một trình chỉnh sửa`;
+      case "zh-Hans":
+        return `请 GM 做一个编辑器`;
+      case "zh-Hant":
+        return `請 GM 做一個編輯器`;
+      case "en-XA":
+        return `[Åšķ ţĥé ĜṀ ƒöŕ áñ éðîţöŕ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask the GM for an editor‬`;
+    }
+    return `Ask the GM for an editor`;
+  }
+  function editorsAskWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اصنع محرّرًا أرى فيه وأغيّر `;
+      case "cs":
+        return `Udělej editor, kde uvidím a změním `;
+      case "de":
+        return `Mach mir einen Editor, in dem ich Folgendes sehen und ändern kann: `;
+      case "es":
+        return `Haz un editor donde pueda ver y cambiar `;
+      case "fr":
+        return `Fais-moi un éditeur où je peux voir et modifier `;
+      case "ja":
+        return `次のものを見て変えられるエディターを作ってください：`;
+      case "ko":
+        return `다음을 보고 바꿀 수 있는 에디터를 만들어 주세요: `;
+      case "pl":
+        return `Zrób edytor, w którym zobaczę i zmienię `;
+      case "pt-BR":
+        return `Faça um editor onde eu possa ver e mudar `;
+      case "ru":
+        return `Сделай редактор, где я смогу видеть и менять `;
+      case "vi":
+        return `Hãy làm một trình chỉnh sửa để tôi xem và thay đổi `;
+      case "zh-Hans":
+        return `做一个编辑器，让我可以查看和修改：`;
+      case "zh-Hant":
+        return `做一個編輯器，讓我可以查看和修改：`;
+      case "en-XA":
+        return `[Ṁáķé áñ éðîţöŕ ŵĥéŕé Î çáñ šéé áñð çĥáñĝé  ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Make an editor where I can see and change ‬`;
+    }
+    return `Make an editor where I can see and change `;
+  }
+  function editorsEmptyBody() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المحرّر شاشة يبنيها GM لجزء واحد من لعبتك، مثل القدرات أو المتجر أو رفع المستوى. تنقر وتسحب وتكتب هناك، وعندما تضغط حفظ تتغيّر لعبتك معه.`;
+      case "cs":
+        return `Editor je obrazovka, kterou GM vytvoří pro jednu část hry, třeba schopnosti, obchod nebo postupy na vyšší úroveň. Klikáte tam, táhnete a píšete, a když stisknete Uložit, hra se změní s ním.`;
+      case "de":
+        return `Ein Editor ist ein Bildschirm, den der GM für einen Teil deines Spiels baut, zum Beispiel für Kräfte, Shop oder Level-ups. Du klickst, ziehst und tippst dort, und wenn du auf Speichern drückst, ändert sich dein Spiel mit.`;
+      case "es":
+        return `Un editor es una pantalla que el GM crea para una parte de tu juego, como sus poderes, su tienda o sus subidas de nivel. Allí haces clic, arrastras y escribes, y cuando pulsas Guardar tu juego cambia también.`;
+      case "fr":
+        return `Un éditeur est un écran que le GM crée pour une partie de votre jeu, comme ses pouvoirs, sa boutique ou ses montées de niveau. Vous y cliquez, glissez et écrivez, et quand vous appuyez sur Enregistrer, votre jeu change avec lui.`;
+      case "ja":
+        return `エディターは、能力、ショップ、レベルアップなど、ゲームの一部分のために GM が作る画面です。クリック、ドラッグ、入力をして、「保存」を押すとゲームも変わります。`;
+      case "ko":
+        return `에디터는 능력, 상점, 레벨 업처럼 게임의 한 부분을 위해 GM이 만드는 화면이에요. 거기서 클릭하고 끌고 입력한 다음 저장을 누르면 게임도 함께 바뀌어요.`;
+      case "pl":
+        return `Edytor to ekran, który GM tworzy dla jednej części gry, na przykład mocy, sklepu albo awansów. Klikasz tam, przeciągasz i piszesz, a gdy naciśniesz Zapisz, gra zmienia się razem z nim.`;
+      case "pt-BR":
+        return `Um editor é uma tela que o GM cria para uma parte do seu jogo, como os poderes, a loja ou as subidas de nível. Você clica, arrasta e digita ali, e quando pressiona Salvar o seu jogo muda junto.`;
+      case "ru":
+        return `Редактор — это экран, который GM создаёт для одной части игры, например для способностей, магазина или повышений уровня. Вы нажимаете, перетаскиваете и пишете, а когда нажмёте «Сохранить», игра меняется вместе с ним.`;
+      case "vi":
+        return `Trình chỉnh sửa là màn hình GM làm cho một phần của trò chơi, như sức mạnh, cửa hàng hay lên cấp. Bạn bấm, kéo và gõ ở đó, và khi bạn nhấn Lưu, trò chơi thay đổi theo.`;
+      case "zh-Hans":
+        return `编辑器是 GM 为游戏某一部分制作的界面，例如能力、商店或升级。你在上面点击、拖动和输入，按下“保存”后，游戏会随之改变。`;
+      case "zh-Hant":
+        return `編輯器是 GM 為遊戲某一部分製作的畫面，例如能力、商店或升級。你在上面點擊、拖曳和輸入，按下「儲存」後，遊戲會隨之改變。`;
+      case "en-XA":
+        return `[Åñ éðîţöŕ îš á šçŕééñ ţĥé ĜṀ ƀûîļðš ƒöŕ öñé þáŕţ öƒ ýöûŕ ĝáɱé, šûçĥ áš îţš þöŵéŕš, îţš šĥöþ öŕ îţš ļéṽéļ-ûþš. Ýöû çļîçķ, ðŕáĝ áñð ţýþé ţĥéŕé, áñð ŵĥéñ ýöû þŕéšš Šáṽé ýöûŕ ĝáɱé çĥáñĝéš ŵîţĥ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮An editor is a screen the GM builds for one part of your game, such as its powers, its shop or its level-ups. You click, drag and type there, and when you press Save your game changes with it.‬`;
+    }
+    return `An editor is a screen the GM builds for one part of your game, such as its powers, its shop or its level-ups. You click, drag and type there, and when you press Save your game changes with it.`;
+  }
+  function editorsEmptyTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد محرّرات بعد`;
+      case "cs":
+        return `Zatím žádné editory`;
+      case "de":
+        return `Noch keine Editoren`;
+      case "es":
+        return `Todavía no hay editores`;
+      case "fr":
+        return `Pas encore d’éditeur`;
+      case "ja":
+        return `まだエディターはありません`;
+      case "ko":
+        return `아직 에디터가 없어요`;
+      case "pl":
+        return `Nie ma jeszcze edytorów`;
+      case "pt-BR":
+        return `Ainda não há editores`;
+      case "ru":
+        return `Редакторов пока нет`;
+      case "vi":
+        return `Chưa có trình chỉnh sửa nào`;
+      case "zh-Hans":
+        return `还没有编辑器`;
+      case "zh-Hant":
+        return `還沒有編輯器`;
+      case "en-XA":
+        return `[Ñö éðîţöŕš ýéţ ~~~~~]`;
+      case "ar-XB":
+        return `‮No editors yet‬`;
+    }
+    return `No editors yet`;
+  }
+  function editorsHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المحرّرات مفتوحة`;
+      case "cs":
+        return `Editory jsou otevřené`;
+      case "de":
+        return `Die Editoren sind geöffnet`;
+      case "es":
+        return `Los editores están abiertos`;
+      case "fr":
+        return `Les éditeurs sont ouverts`;
+      case "ja":
+        return `エディターを開いています`;
+      case "ko":
+        return `에디터가 열려 있어요`;
+      case "pl":
+        return `Edytory są otwarte`;
+      case "pt-BR":
+        return `Os editores estão abertos`;
+      case "ru":
+        return `Редакторы открыты`;
+      case "vi":
+        return `Các trình chỉnh sửa đang mở`;
+      case "zh-Hans":
+        return `编辑器已打开`;
+      case "zh-Hant":
+        return `編輯器已開啟`;
+      case "en-XA":
+        return `[Ţĥé éðîţöŕš áŕé öþéñ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮The editors are open‬`;
+    }
+    return `The editors are open`;
+  }
+  function editorsTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المحرّرات`;
+      case "cs":
+        return `Editory`;
+      case "de":
+        return `Editoren`;
+      case "es":
+        return `Editores`;
+      case "fr":
+        return `Éditeurs`;
+      case "ja":
+        return `エディター`;
+      case "ko":
+        return `에디터`;
+      case "pl":
+        return `Edytory`;
+      case "pt-BR":
+        return `Editores`;
+      case "ru":
+        return `Редакторы`;
+      case "vi":
+        return `Trình chỉnh sửa`;
+      case "zh-Hans":
+        return `编辑器`;
+      case "zh-Hant":
+        return `編輯器`;
+      case "en-XA":
+        return `[Éðîţöŕš ~~~]`;
+      case "ar-XB":
+        return `‮Editors‬`;
+    }
+    return `Editors`;
   }
   function feedAddListingMoved(input2) {
     const title = input2.title;
@@ -371408,66 +372684,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     bedrockSignInStraightToAws,
     bedrockSignInWhere,
     bedrockUnreachable,
-    boardAdd,
-    boardAll,
-    boardAllTogether,
-    boardAskGm,
-    boardAskWords,
-    boardChance,
-    boardClose,
-    boardCopy,
-    boardCurveHint,
-    boardDataUnreadable,
-    boardDropTest,
-    boardDropped,
-    boardEditRefused,
-    boardFind,
-    boardFix,
-    boardFixWords,
-    boardGone,
-    boardLoadFailed,
-    boardMap,
-    boardMapCell,
-    boardMapHint,
-    boardMapNarrower,
-    boardMapShorter,
-    boardMapTaller,
-    boardMapTiles,
-    boardMapWider,
-    boardMoved,
-    boardName,
-    boardNew,
-    boardNothingFound,
-    boardNothingYet,
-    boardProblem,
-    boardRedo,
-    boardRemove,
-    boardRemoveOne,
-    boardSaveFailed,
-    boardSaved,
-    boardSaving,
-    boardTagsHint,
-    boardTreeClear,
-    boardTreeEdit,
-    boardTreeHint,
-    boardTreeJoin,
-    boardTreeJoinPick,
-    boardTreeMode,
-    boardTreePoints,
-    boardTreeTry,
-    boardTreeTryHint,
-    boardUndo,
-    boardUnreadable,
-    boardWeight,
-    boardZoomAll,
-    boardZoomIn,
-    boardZoomOut,
-    boardsAskOne,
-    boardsAskWords,
-    boardsEmptyBody,
-    boardsEmptyTitle,
-    boardsHere,
-    boardsTitle,
     bootOffRunAgain,
     bootOffStopRefusedLinux,
     bootOffStopRefusedMac,
@@ -372216,8 +373432,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandAmbientToggleWords,
     commandAutomationPauseAll,
     commandAutomationPauseAllWords,
-    commandBoardsOpen,
-    commandBoardsOpenWords,
     commandBrowserAddress,
     commandBrowserAddressWords,
     commandBrowserCard,
@@ -372316,6 +373530,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandCrewGroupingProjectWords,
     commandDevicesTryAgain,
     commandDevicesTryAgainWords,
+    commandEditorsOpen,
+    commandEditorsOpenWords,
     commandFeedbackStart,
     commandFeedbackStartWords,
     commandFirstMatesGroup,
@@ -373142,6 +374358,102 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     draftOnlyUnavailable,
     draftOnlyUnknown,
     draftOnlyUnsupported,
+    editorAdd,
+    editorAll,
+    editorAllTogether,
+    editorAskGm,
+    editorAskWords,
+    editorChance,
+    editorChancesHint,
+    editorClose,
+    editorCopy,
+    editorCurveAdd,
+    editorCurveFirst,
+    editorCurveHint,
+    editorCurveLess,
+    editorCurveMore,
+    editorDataUnreadable,
+    editorDiscard,
+    editorDropTest,
+    editorDropped,
+    editorEditRefused,
+    editorFind,
+    editorFix,
+    editorFixWords,
+    editorGone,
+    editorKindChoice,
+    editorKindNumber,
+    editorKindText,
+    editorKindYesNo,
+    editorLoadFailed,
+    editorMap,
+    editorMapCell,
+    editorMapColumnLeft,
+    editorMapColumnRemove,
+    editorMapColumnRight,
+    editorMapHint,
+    editorMapMenu,
+    editorMapRowAbove,
+    editorMapRowBelow,
+    editorMapRowRemove,
+    editorMapTiles,
+    editorMoved,
+    editorMovedMine,
+    editorMovedTheirs,
+    editorName,
+    editorNew,
+    editorNothingFound,
+    editorNothingYet,
+    editorOneIn,
+    editorProblem,
+    editorPropertyAdd,
+    editorPropertyAddHint,
+    editorPropertyKind,
+    editorPropertyMenu,
+    editorPropertyName,
+    editorPropertyNameHint,
+    editorPropertyNeeded,
+    editorPropertyOff,
+    editorPropertyOptional,
+    editorPropertyOptions,
+    editorPropertyRemove,
+    editorPropertyRename,
+    editorPropertyUnit,
+    editorPropertyUses,
+    editorRedo,
+    editorRemove,
+    editorRemoveOne,
+    editorSave,
+    editorSaveFailed,
+    editorSaved,
+    editorSaving,
+    editorTagsHint,
+    editorTreeClear,
+    editorTreeDot,
+    editorTreeEdit,
+    editorTreeHint,
+    editorTreeJoinHint,
+    editorTreeJoinPick,
+    editorTreeJoined,
+    editorTreeMode,
+    editorTreePart,
+    editorTreePartFrom,
+    editorTreePoints,
+    editorTreeTry,
+    editorTreeTryHint,
+    editorUndo,
+    editorUnreadable,
+    editorUnsaved,
+    editorWeight,
+    editorZoomAll,
+    editorZoomIn,
+    editorZoomOut,
+    editorsAskOne,
+    editorsAskWords,
+    editorsEmptyBody,
+    editorsEmptyTitle,
+    editorsHere,
+    editorsTitle,
     feedAddListingMoved,
     feedAddListingUnread,
     feedAddListingWithdrawn,
@@ -380918,66 +382230,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "bedrockSignInStraightToAws": [],
     "bedrockSignInWhere": [],
     "bedrockUnreachable": ["host"],
-    "boardAdd": [],
-    "boardAll": [],
-    "boardAllTogether": ["total"],
-    "boardAskGm": [],
-    "boardAskWords": ["board", "game"],
-    "boardChance": [],
-    "boardClose": [],
-    "boardCopy": [],
-    "boardCurveHint": [],
-    "boardDataUnreadable": ["path"],
-    "boardDropTest": ["count"],
-    "boardDropped": [],
-    "boardEditRefused": [],
-    "boardFind": [],
-    "boardFix": [],
-    "boardFixWords": ["board", "game", "problems"],
-    "boardGone": [],
-    "boardLoadFailed": [],
-    "boardMap": [],
-    "boardMapCell": ["column", "row", "tile"],
-    "boardMapHint": [],
-    "boardMapNarrower": [],
-    "boardMapShorter": [],
-    "boardMapTaller": [],
-    "boardMapTiles": [],
-    "boardMapWider": [],
-    "boardMoved": [],
-    "boardName": [],
-    "boardNew": [],
-    "boardNothingFound": [],
-    "boardNothingYet": [],
-    "boardProblem": [],
-    "boardRedo": [],
-    "boardRemove": [],
-    "boardRemoveOne": ["name"],
-    "boardSaveFailed": [],
-    "boardSaved": [],
-    "boardSaving": [],
-    "boardTagsHint": [],
-    "boardTreeClear": [],
-    "boardTreeEdit": [],
-    "boardTreeHint": [],
-    "boardTreeJoin": [],
-    "boardTreeJoinPick": [],
-    "boardTreeMode": [],
-    "boardTreePoints": ["count"],
-    "boardTreeTry": [],
-    "boardTreeTryHint": [],
-    "boardUndo": [],
-    "boardUnreadable": [],
-    "boardWeight": [],
-    "boardZoomAll": [],
-    "boardZoomIn": [],
-    "boardZoomOut": [],
-    "boardsAskOne": [],
-    "boardsAskWords": [],
-    "boardsEmptyBody": [],
-    "boardsEmptyTitle": [],
-    "boardsHere": [],
-    "boardsTitle": [],
     "bootOffRunAgain": [],
     "bootOffStopRefusedLinux": ["reason", "user"],
     "bootOffStopRefusedMac": ["reason", "user"],
@@ -381726,8 +382978,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandAmbientToggleWords": [],
     "commandAutomationPauseAll": [],
     "commandAutomationPauseAllWords": [],
-    "commandBoardsOpen": [],
-    "commandBoardsOpenWords": [],
     "commandBrowserAddress": [],
     "commandBrowserAddressWords": [],
     "commandBrowserCard": [],
@@ -381826,6 +383076,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandCrewGroupingProjectWords": [],
     "commandDevicesTryAgain": [],
     "commandDevicesTryAgainWords": [],
+    "commandEditorsOpen": [],
+    "commandEditorsOpenWords": [],
     "commandFeedbackStart": [],
     "commandFeedbackStartWords": [],
     "commandFirstMatesGroup": [],
@@ -382652,6 +383904,102 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "draftOnlyUnavailable": [],
     "draftOnlyUnknown": [],
     "draftOnlyUnsupported": [],
+    "editorAdd": [],
+    "editorAll": [],
+    "editorAllTogether": ["count", "total"],
+    "editorAskGm": [],
+    "editorAskWords": ["editor", "game"],
+    "editorChance": [],
+    "editorChancesHint": [],
+    "editorClose": [],
+    "editorCopy": [],
+    "editorCurveAdd": ["step"],
+    "editorCurveFirst": ["step", "value"],
+    "editorCurveHint": [],
+    "editorCurveLess": ["before", "change", "step", "value"],
+    "editorCurveMore": ["before", "change", "step", "value"],
+    "editorDataUnreadable": ["path"],
+    "editorDiscard": [],
+    "editorDropTest": ["count"],
+    "editorDropped": [],
+    "editorEditRefused": [],
+    "editorFind": [],
+    "editorFix": [],
+    "editorFixWords": ["editor", "game", "problems"],
+    "editorGone": [],
+    "editorKindChoice": [],
+    "editorKindNumber": [],
+    "editorKindText": [],
+    "editorKindYesNo": [],
+    "editorLoadFailed": [],
+    "editorMap": [],
+    "editorMapCell": ["column", "row", "tile"],
+    "editorMapColumnLeft": [],
+    "editorMapColumnRemove": [],
+    "editorMapColumnRight": [],
+    "editorMapHint": [],
+    "editorMapMenu": [],
+    "editorMapRowAbove": [],
+    "editorMapRowBelow": [],
+    "editorMapRowRemove": [],
+    "editorMapTiles": [],
+    "editorMoved": [],
+    "editorMovedMine": [],
+    "editorMovedTheirs": [],
+    "editorName": [],
+    "editorNew": [],
+    "editorNothingFound": [],
+    "editorNothingYet": [],
+    "editorOneIn": ["count"],
+    "editorProblem": [],
+    "editorPropertyAdd": [],
+    "editorPropertyAddHint": [],
+    "editorPropertyKind": [],
+    "editorPropertyMenu": ["name"],
+    "editorPropertyName": [],
+    "editorPropertyNameHint": [],
+    "editorPropertyNeeded": [],
+    "editorPropertyOff": [],
+    "editorPropertyOptional": [],
+    "editorPropertyOptions": [],
+    "editorPropertyRemove": [],
+    "editorPropertyRename": [],
+    "editorPropertyUnit": [],
+    "editorPropertyUses": ["name"],
+    "editorRedo": [],
+    "editorRemove": [],
+    "editorRemoveOne": ["name"],
+    "editorSave": [],
+    "editorSaveFailed": [],
+    "editorSaved": [],
+    "editorSaving": [],
+    "editorTagsHint": [],
+    "editorTreeClear": [],
+    "editorTreeDot": [],
+    "editorTreeEdit": [],
+    "editorTreeHint": [],
+    "editorTreeJoinHint": [],
+    "editorTreeJoinPick": [],
+    "editorTreeJoined": [],
+    "editorTreeMode": [],
+    "editorTreePart": [],
+    "editorTreePartFrom": ["name"],
+    "editorTreePoints": ["count"],
+    "editorTreeTry": [],
+    "editorTreeTryHint": [],
+    "editorUndo": [],
+    "editorUnreadable": [],
+    "editorUnsaved": [],
+    "editorWeight": [],
+    "editorZoomAll": [],
+    "editorZoomIn": [],
+    "editorZoomOut": [],
+    "editorsAskOne": [],
+    "editorsAskWords": [],
+    "editorsEmptyBody": [],
+    "editorsEmptyTitle": [],
+    "editorsHere": [],
+    "editorsTitle": [],
     "feedAddListingMoved": ["title"],
     "feedAddListingUnread": ["title"],
     "feedAddListingWithdrawn": ["title"],
@@ -399390,9 +400738,9 @@ ${FRAME_KEYBOARD_SCRIPT}
         return searchWords(commandStoryOpenWords());
       }
     },
-    "boards.open": {
+    "editors.open": {
       get label() {
-        return commandBoardsOpen();
+        return commandEditorsOpen();
       },
       scope: "window",
       runs: "shell",
@@ -399400,7 +400748,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       risk: "navigate",
       keys: [],
       get searchWords() {
-        return searchWords(commandBoardsOpenWords());
+        return searchWords(commandEditorsOpenWords());
       }
     },
     "settings.open": {

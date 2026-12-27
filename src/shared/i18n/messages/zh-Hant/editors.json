@@ -1,0 +1,8 @@
+{
+  "editorsAskOne": "請 GM 做一個編輯器",
+  "editorsAskWords": "做一個編輯器，讓我可以查看和修改：",
+  "editorsEmptyBody": "編輯器是 GM 為遊戲某一部分製作的畫面，例如能力、商店或升級。你在上面點擊、拖曳和輸入，按下「儲存」後，遊戲會隨之改變。",
+  "editorsEmptyTitle": "還沒有編輯器",
+  "editorsHere": "編輯器已開啟",
+  "editorsTitle": "編輯器"
+}

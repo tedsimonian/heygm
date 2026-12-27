@@ -671,66 +671,6 @@ bedrockSignInSettingsNoKey
 bedrockSignInStraightToAws		
 bedrockSignInWhere		
 bedrockUnreachable	host	
-boardAdd		
-boardAll		
-boardAllTogether	total	
-boardAskGm		
-boardAskWords	board,game	
-boardChance		
-boardClose		
-boardCopy		
-boardCurveHint		
-boardDataUnreadable	path	
-boardDropTest	count	
-boardDropped		
-boardEditRefused		
-boardFind		
-boardFix		
-boardFixWords	board,game,problems	
-boardGone		
-boardLoadFailed		
-boardMap		
-boardMapCell	column,row,tile	
-boardMapHint		
-boardMapNarrower		
-boardMapShorter		
-boardMapTaller		
-boardMapTiles		
-boardMapWider		
-boardMoved		
-boardName		
-boardNew		
-boardNothingFound		
-boardNothingYet		
-boardProblem		
-boardRedo		
-boardRemove		
-boardRemoveOne	name	
-boardSaveFailed		
-boardSaved		
-boardSaving		
-boardTagsHint		
-boardTreeClear		
-boardTreeEdit		
-boardTreeHint		
-boardTreeJoin		
-boardTreeJoinPick		
-boardTreeMode		
-boardTreePoints	count	
-boardTreeTry		
-boardTreeTryHint		
-boardUndo		
-boardUnreadable		
-boardWeight		
-boardZoomAll		
-boardZoomIn		
-boardZoomOut		
-boardsAskOne		
-boardsAskWords		
-boardsEmptyBody		
-boardsEmptyTitle		
-boardsHere		
-boardsTitle		
 bootOffRunAgain		
 bootOffStopRefusedLinux	reason,user	
 bootOffStopRefusedMac	reason,user	
@@ -1479,8 +1419,6 @@ commandAmbientToggle
 commandAmbientToggleWords		
 commandAutomationPauseAll		
 commandAutomationPauseAllWords		
-commandBoardsOpen		
-commandBoardsOpenWords		
 commandBrowserAddress		
 commandBrowserAddressWords		
 commandBrowserCard		
@@ -1579,6 +1517,8 @@ commandCrewGroupingProject
 commandCrewGroupingProjectWords		
 commandDevicesTryAgain		
 commandDevicesTryAgainWords		
+commandEditorsOpen		
+commandEditorsOpenWords		
 commandFeedbackStart		
 commandFeedbackStartWords		
 commandFirstMatesGroup		
@@ -2405,6 +2345,102 @@ draftOnlySignIn
 draftOnlyUnavailable		
 draftOnlyUnknown		
 draftOnlyUnsupported		
+editorAdd		
+editorAll		
+editorAllTogether	count,total	
+editorAskGm		
+editorAskWords	editor,game	
+editorChance		
+editorChancesHint		
+editorClose		
+editorCopy		
+editorCurveAdd	step	
+editorCurveFirst	step,value	
+editorCurveHint		
+editorCurveLess	before,change,step,value	
+editorCurveMore	before,change,step,value	
+editorDataUnreadable	path	
+editorDiscard		
+editorDropTest	count	
+editorDropped		
+editorEditRefused		
+editorFind		
+editorFix		
+editorFixWords	editor,game,problems	
+editorGone		
+editorKindChoice		
+editorKindNumber		
+editorKindText		
+editorKindYesNo		
+editorLoadFailed		
+editorMap		
+editorMapCell	column,row,tile	
+editorMapColumnLeft		
+editorMapColumnRemove		
+editorMapColumnRight		
+editorMapHint		
+editorMapMenu		
+editorMapRowAbove		
+editorMapRowBelow		
+editorMapRowRemove		
+editorMapTiles		
+editorMoved		
+editorMovedMine		
+editorMovedTheirs		
+editorName		
+editorNew		
+editorNothingFound		
+editorNothingYet		
+editorOneIn	count	
+editorProblem		
+editorPropertyAdd		
+editorPropertyAddHint		
+editorPropertyKind		
+editorPropertyMenu	name	
+editorPropertyName		
+editorPropertyNameHint		
+editorPropertyNeeded		
+editorPropertyOff		
+editorPropertyOptional		
+editorPropertyOptions		
+editorPropertyRemove		
+editorPropertyRename		
+editorPropertyUnit		
+editorPropertyUses	name	
+editorRedo		
+editorRemove		
+editorRemoveOne	name	
+editorSave		
+editorSaveFailed		
+editorSaved		
+editorSaving		
+editorTagsHint		
+editorTreeClear		
+editorTreeDot		
+editorTreeEdit		
+editorTreeHint		
+editorTreeJoinHint		
+editorTreeJoinPick		
+editorTreeJoined		
+editorTreeMode		
+editorTreePart		
+editorTreePartFrom	name	
+editorTreePoints	count	
+editorTreeTry		
+editorTreeTryHint		
+editorUndo		
+editorUnreadable		
+editorUnsaved		
+editorWeight		
+editorZoomAll		
+editorZoomIn		
+editorZoomOut		
+editorsAskOne		
+editorsAskWords		
+editorsEmptyBody		
+editorsEmptyTitle		
+editorsHere		
+editorsTitle		
 feedAddListingMoved	title	
 feedAddListingUnread	title	
 feedAddListingWithdrawn	title	

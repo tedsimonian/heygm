@@ -114,7 +114,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `keyboard.md`: keyboard commands, the catalog, scopes, the resolver, command search, key hints and a new feature's keys.
 - `card-overlay.md`: the card overlay, a system-wide key on a Mac and on Windows that shows the card stack over a full-screen app or game.
 - `first-launch.md`: the first launch.
-- `game-boards.md`: the screens for a game's own systems, such as its powers or its skill tree: the parts, the edits and who hears of them.
+- `game-editors.md`: the screens for a game's own systems, such as its powers or its skill tree: the parts, the edits and who hears of them.
 - `game-path.md`: the path from an idea to a released game, its questions, the engine step and the files it keeps.
 - `translucent-window.md`: the translucent window and what stays opaque.
 - `fonts.md`: the font choice and how it reaches every view and frame.

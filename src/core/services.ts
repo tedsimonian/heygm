@@ -39,7 +39,7 @@ import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
-import { GameBoards } from "./game/gameBoards";
+import { GameEditors } from "./game/gameEditors";
 import { GameMemories } from "./game/gameMemories";
 import { GameNotebook } from "./game/gameNotebook";
 import { GameNotebookReads } from "./game/gameNotebookReads";
@@ -1675,7 +1675,7 @@ async function buildServices(
     runNote,
     repos,
     gamePaths: new GamePaths({ repos, written: (id) => gameNotebook.look([id]) }),
-    gameBoards: new GameBoards({
+    gameEditors: new GameEditors({
       repos,
       notebook: gameNotebook,
       tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),

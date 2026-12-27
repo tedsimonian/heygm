@@ -11,7 +11,7 @@ import { liveGates } from "../tasks/taskHolds";
 import { CAPTURE_DEVICES } from "@shared/captureDevices";
 import { LOAD_COMMAND, type LoadRun } from "@shared/load";
 import { formatDurationShort } from "@shared/quotaSignals";
-import { type BoardChangedFacts, renderBoardChanged } from "../game/boardWakes";
+import { type EditorChangedFacts, renderEditorChanged } from "../game/editorWakes";
 import {
   type GameNotebookChangedFacts,
   renderGameNotebookChanged,
@@ -44,8 +44,8 @@ export type JobFacts =
   | CrewMemoryFacts
   | GameNotebookChangedFacts
   | CaptureStopFacts
-  /** The person changed the game on one of its boards while its crewmate works. */
-  | BoardChangedFacts
+  /** The person changed the game on one of its editors while its crewmate works. */
+  | EditorChangedFacts
   | {
       /** A background job ran past its bound and no longer counts as the task moving. */
       kind: "job-bound";
@@ -432,7 +432,7 @@ export const JOB_WORDS: KindWords<JobFacts> = {
   "crew-memory": (facts) => renderCrewMemory(facts),
   "game-notebook-changed": (facts) => renderGameNotebookChanged(facts),
   "capture-stopped": (facts) => renderCaptureStop(facts),
-  "board-changed": (facts) => renderBoardChanged(facts),
+  "editor-changed": (facts) => renderEditorChanged(facts),
 };
 
 /** A check-back's steer under a captain gate: what still waits on them, and that this time asks them nothing. */

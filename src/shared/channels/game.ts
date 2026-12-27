@@ -1,11 +1,11 @@
 import { z } from "zod";
 import {
-  boardIdSchema,
-  boardListingSchema,
-  boardSavedSchema,
-  boardSaveSchema,
-  boardViewSchema,
-} from "../boards/board";
+  editorIdSchema,
+  editorListingSchema,
+  editorSavedSchema,
+  editorSaveSchema,
+  editorViewSchema,
+} from "../editors/editor";
 import { GAME_WAYS } from "../game/answers";
 import { gameMemoryChangeSchema, gameMemorySchema } from "../game/pastChoices";
 import { gameListingSchema, gameNameSchema, gameViewSchema, pathChangeSchema } from "../game/path";
@@ -73,36 +73,29 @@ export const gameChannels = {
     request: z.tuple([repoId, z.string().min(1).max(4096), z.boolean()]),
     response: gameViewSchema,
   },
-  // The boards helpers make for a game's own systems (docs/game-boards.md).
-  "inf:game:boards": {
+  // The editors helpers make for a game's own systems (docs/game-editors.md).
+  "inf:game:editors": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
-    response: z.array(boardListingSchema),
+    response: z.array(editorListingSchema),
   },
-  "inf:game:board": {
+  "inf:game:editor": {
     effect: "read",
     surface: "core",
     reach: "views",
-    request: z.tuple([repoId, boardIdSchema]),
-    response: boardViewSchema,
+    request: z.tuple([repoId, editorIdSchema]),
+    response: editorViewSchema,
   },
-  "inf:game:board-save": {
+  "inf:game:editor-save": {
     effect: "change",
     surface: "core",
     reach: "views",
-    request: z.tuple([boardSaveSchema]),
-    response: boardSavedSchema,
+    request: z.tuple([editorSaveSchema]),
+    response: editorSavedSchema,
   },
-  "inf:game:board-done": {
-    effect: "change",
-    surface: "core",
-    reach: "views",
-    request: z.tuple([repoId, boardIdSchema]),
-    response: z.null(),
-  },
-  "inf:game:board-picture": {
+  "inf:game:editor-picture": {
     effect: "read",
     surface: "core",
     reach: "views",

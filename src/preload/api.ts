@@ -268,13 +268,12 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:game:add-picture", () =>
           invoke("inf:game:add-picture", repoId, path, mine),
         ),
-      boards: () => readableRequest("inf:game:boards", () => invoke("inf:game:boards")),
-      board: (repoId, id) =>
-        readableRequest("inf:game:board", () => invoke("inf:game:board", repoId, id)),
-      saveBoard: (change) =>
-        readableRequest("inf:game:board-save", () => invoke("inf:game:board-save", change)),
-      boardDone: (repoId, id) => invoke("inf:game:board-done", repoId, id),
-      boardPicture: (repoId, path) => invoke("inf:game:board-picture", repoId, path),
+      editors: () => readableRequest("inf:game:editors", () => invoke("inf:game:editors")),
+      editor: (repoId, id) =>
+        readableRequest("inf:game:editor", () => invoke("inf:game:editor", repoId, id)),
+      saveEditor: (change) =>
+        readableRequest("inf:game:editor-save", () => invoke("inf:game:editor-save", change)),
+      editorPicture: (repoId, path) => invoke("inf:game:editor-picture", repoId, path),
     },
     repos: {
       setup: (spec, accounts) =>

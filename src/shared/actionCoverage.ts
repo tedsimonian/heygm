@@ -162,13 +162,9 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "A picture the person picks for their game, a file in that project (docs/game-path.md), not an app setting",
   ],
-  "inf:game:board-save": [
+  "inf:game:editor-save": [
     "not-a-setting",
-    "The person's own edits to their game's data, files in that project (docs/game-boards.md), not an app setting",
-  ],
-  "inf:game:board-done": [
-    "not-a-setting",
-    "The person leaves a board, so its changes are kept in that project (docs/game-boards.md), not an app setting",
+    "What the person saves on an editor of their game, files in that project (docs/game-editors.md), not an app setting",
   ],
   "inf:repos:offer-folder": [
     "consent",

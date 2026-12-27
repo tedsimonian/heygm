@@ -229,7 +229,7 @@ export function TopBar({
   const noDrag = { WebkitAppRegion: "no-drag" } as React.CSSProperties;
   const settingsKeys = useCommandKeys("settings.open");
   const storyKeys = useCommandKeys("story.open");
-  const boardsKeys = useCommandKeys("boards.open");
+  const editorsKeys = useCommandKeys("editors.open");
   // A Mac's own buttons sit inset at the left; where the app draws them,
   // they take the right (design skill readme, "Linux desktop conventions").
   const appControls = thisDesktop().windowControls === "app";
@@ -297,8 +297,8 @@ export function TopBar({
               ? m.gameTitle()
               : view === "story"
                 ? m.storyTitle()
-                : view === "boards"
-                  ? m.boardsTitle()
+                : view === "editors"
+                  ? m.editorsTitle()
                   : m.shellTopBarSettings()}
           </span>
         )}
@@ -336,7 +336,7 @@ export function TopBar({
           </IconButton>
         )}
         {view === "home" && (
-          <IconButton label={m.boardsTitle()} onClick={onBoards} style={noDrag} {...boardsKeys}>
+          <IconButton label={m.editorsTitle()} onClick={onBoards} style={noDrag} {...editorsKeys}>
             {Ico.tree}
           </IconButton>
         )}

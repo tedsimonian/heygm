@@ -1,0 +1,8 @@
+{
+  "editorsAskOne": "请 GM 做一个编辑器",
+  "editorsAskWords": "做一个编辑器，让我可以查看和修改：",
+  "editorsEmptyBody": "编辑器是 GM 为游戏某一部分制作的界面，例如能力、商店或升级。你在上面点击、拖动和输入，按下“保存”后，游戏会随之改变。",
+  "editorsEmptyTitle": "还没有编辑器",
+  "editorsHere": "编辑器已打开",
+  "editorsTitle": "编辑器"
+}

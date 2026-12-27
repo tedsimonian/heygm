@@ -1,8 +1,0 @@
-{
-  "boardsAskOne": "请 GM 做一个面板",
-  "boardsAskWords": "做一个游戏面板，让我可以查看和修改：",
-  "boardsEmptyBody": "面板是专为游戏某一部分准备的画面，比如能力、商店或升级。你在上面点击、拖动和输入，游戏就会跟着改变。",
-  "boardsEmptyTitle": "还没有面板",
-  "boardsHere": "游戏面板已打开",
-  "boardsTitle": "游戏面板"
-}

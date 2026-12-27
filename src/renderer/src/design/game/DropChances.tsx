@@ -1,7 +1,21 @@
-import { entriesOf, type Json, numberOf, placeOf, textOf, valueAt } from "@shared/boards/data";
+import {
+  entriesOf,
+  type Json,
+  type JsonObject,
+  numberOf,
+  placeOf,
+  textOf,
+  valueAt,
+  withEntry,
+  withoutEntry,
+  withValue,
+} from "@shared/editors/data";
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { Button } from "../core/Button";
+import { IconButton } from "../core/IconButton";
+import { Input } from "../core/Input";
+import { blankRecord } from "./Collection";
 import { NumberBox } from "./GameField";
 import { clamp, column, type GameEdit, row, small, written } from "./parts";
 
@@ -39,32 +53,42 @@ export function DropChances({ value, name, weight = "weight", onEdit }: DropChan
     }
     setTried(counts);
   };
-  if (things.length === 0) return <p style={small}>{m.boardNothingYet()}</p>;
+  const add = () => {
+    let record: Json = blankRecord(value, name);
+    const typical = things.length > 0 ? Math.round(all / things.length) : 1;
+    record = withValue(record, at, Math.max(1, typical)) ?? record;
+    setTried(null);
+    onEdit([], withEntry(value, record as JsonObject).data);
+  };
   return (
     <div style={{ ...column("var(--space-3)"), alignItems: "flex-start" }}>
+      <p style={{ ...small, margin: 0, maxWidth: "62ch" }}>{m.editorChancesHint()}</p>
+      {things.length === 0 && <p style={small}>{m.editorNothingYet()}</p>}
       <div style={{ width: "100%", overflowX: "auto" }}>
         <table
           style={{
             width: "100%",
-            maxWidth: 560,
+            maxWidth: 680,
+            // The table's edge is the text's edge, whatever stands between its cells.
+            marginInline: "calc(-1 * var(--space-2))",
             borderCollapse: "separate",
-            borderSpacing: "var(--space-3) var(--space-1)",
+            borderSpacing: "var(--space-2) var(--space-2)",
           }}
         >
           <thead>
             <tr style={{ ...small, textAlign: "start" }}>
               <th scope="col" style={{ textAlign: "start", fontWeight: 500 }}>
-                {m.boardName()}
+                {m.editorName()}
               </th>
               <th scope="col" style={{ textAlign: "start", fontWeight: 500 }}>
-                {m.boardWeight()}
+                {m.editorWeight()}
               </th>
-              <th scope="col" colSpan={2} style={{ textAlign: "start", fontWeight: 500 }}>
-                {m.boardChance()}
+              <th scope="col" style={{ textAlign: "start", fontWeight: 500 }}>
+                {m.editorChance()}
               </th>
               {tried && (
                 <th scope="col" style={{ textAlign: "start", fontWeight: 500 }}>
-                  {m.boardDropped()}
+                  {m.editorDropped()}
                 </th>
               )}
             </tr>
@@ -74,12 +98,16 @@ export function DropChances({ value, name, weight = "weight", onEdit }: DropChan
               const share = all > 0 ? (thing.weight / all) * 100 : 0;
               return (
                 <tr key={thing.id}>
-                  <th scope="row" style={{ textAlign: "start", fontWeight: 400 }}>
-                    {thing.called}
+                  <th scope="row" style={{ textAlign: "start", fontWeight: 400, minWidth: 100 }}>
+                    <Input
+                      aria-label={`${thing.called}, ${m.editorName()}`}
+                      value={textOf(valueAt(thing.value, placeOf(name)))}
+                      onChange={({ target }) => onEdit([thing.key, ...placeOf(name)], target.value)}
+                    />
                   </th>
-                  <td style={{ minWidth: 88, maxWidth: 110 }}>
+                  <td style={{ width: 88, minWidth: 80 }}>
                     <NumberBox
-                      aria-label={`${thing.called}, ${m.boardWeight()}`}
+                      aria-label={`${thing.called}, ${m.editorWeight()}`}
                       field={{ min: 0 }}
                       value={thing.weight}
                       onChange={(now) => {
@@ -88,10 +116,21 @@ export function DropChances({ value, name, weight = "weight", onEdit }: DropChan
                       }}
                     />
                   </td>
-                  <td style={{ width: "40%", minWidth: 36 }} aria-hidden="true">
+                  <td style={{ width: "45%", minWidth: 96, ...small }}>
+                    <span
+                      style={{ display: "flex", flexWrap: "wrap", columnGap: "var(--space-2)" }}
+                    >
+                      <span style={{ fontFamily: "var(--font-mono)", color: "var(--fg-1)" }}>
+                        {written(share, share < 1 ? 3 : 1)}%
+                      </span>
+                      {share > 0 &&
+                        share < 100 &&
+                        m.editorOneIn({ count: written(100 / share, share > 20 ? 1 : 0) })}
+                    </span>
                     <div
+                      aria-hidden="true"
                       style={{
-                        height: 8,
+                        height: 6,
                         borderRadius: "var(--radius-pill)",
                         background: "var(--bg-3)",
                       }}
@@ -106,14 +145,23 @@ export function DropChances({ value, name, weight = "weight", onEdit }: DropChan
                       />
                     </div>
                   </td>
-                  <td style={{ fontFamily: "var(--font-mono)" }}>
-                    {written(share, share < 1 ? 3 : 1)}%
-                  </td>
                   {tried && (
                     <td style={{ fontFamily: "var(--font-mono)" }}>
                       {written(tried[thing.id] ?? 0)}
                     </td>
                   )}
+                  <td>
+                    <IconButton
+                      label={m.editorRemoveOne({ name: thing.called })}
+                      size={24}
+                      onClick={() => {
+                        setTried(null);
+                        onEdit([], withoutEntry(value, thing.key));
+                      }}
+                    >
+                      ×
+                    </IconButton>
+                  </td>
                 </tr>
               );
             })}
@@ -121,8 +169,11 @@ export function DropChances({ value, name, weight = "weight", onEdit }: DropChan
         </table>
       </div>
       <div style={row("var(--space-3)")}>
+        <Button size="sm" variant="secondary" onClick={add}>
+          {m.editorAdd()}
+        </Button>
         <Button size="sm" variant="secondary" disabled={all <= 0} onClick={tryDrops}>
-          {m.boardDropTest({ count: written(DROPS) })}
+          {m.editorDropTest({ count: written(DROPS) })}
         </Button>
       </div>
     </div>

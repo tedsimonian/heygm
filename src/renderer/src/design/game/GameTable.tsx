@@ -6,15 +6,16 @@ import {
   valueAt,
   withEntry,
   withoutEntry,
-} from "@shared/boards/data";
-import type { Field } from "@shared/boards/parts";
+} from "@shared/editors/data";
+import type { Field } from "@shared/editors/parts";
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { Button } from "../core/Button";
 import { IconButton } from "../core/IconButton";
 import { blankRecord } from "./Collection";
-import { GameField } from "./GameField";
-import { column, type GameEdit, small, useRing } from "./parts";
+import { GameField, mayLack, UsesProperty } from "./GameField";
+import { AddProperty, type PropertyEdits, PropertyMenu, RenameProperty } from "./Properties";
+import { column, type GameEdit, row, small, useRing } from "./parts";
 
 export type GameTableProps = {
   value: Json | undefined;
@@ -22,12 +23,14 @@ export type GameTableProps = {
   name: string;
   fields: readonly Field[];
   onEdit: GameEdit;
+  properties?: PropertyEdits | undefined;
 };
 
 type Order = { key: string; down: boolean };
 
 /** Many of one kind as a sheet, to compare and edit numbers side by side. */
-export function GameTable({ value, name, fields, onEdit }: GameTableProps) {
+export function GameTable({ value, name, fields, onEdit, properties }: GameTableProps) {
+  const [renaming, setRenaming] = useState<string | null>(null);
   const [order, setOrder] = useState<{ by: Order; ids: string[] } | null>(null);
   const entries = entriesOf(value);
   // The order is taken once, on the press: a row never jumps away from under the typing.
@@ -48,7 +51,7 @@ export function GameTable({ value, name, fields, onEdit }: GameTableProps) {
   };
   const columns: Field[] = fields.some(({ key }) => key === name)
     ? [...fields]
-    : [{ key: name, label: m.boardName(), kind: "text" }, ...fields];
+    : [{ key: name, label: m.editorName(), kind: "text" }, ...fields];
   return (
     <div style={{ ...column("var(--space-3)"), alignItems: "flex-start" }}>
       <div style={{ maxWidth: "100%", overflowX: "auto" }}>
@@ -68,13 +71,31 @@ export function GameTable({ value, name, fields, onEdit }: GameTableProps) {
                   }
                   style={{ textAlign: "start", fontWeight: 500 }}
                 >
-                  <SortButton
-                    mark={order?.by.key === field.key ? (order.by.down ? "↓" : "↑") : ""}
-                    onPress={() => sortBy(field.key)}
-                  >
-                    {field.label}
-                    {field.unit ? ` (${field.unit})` : ""}
-                  </SortButton>
+                  {properties && renaming === field.key ? (
+                    <RenameProperty
+                      field={field}
+                      properties={properties}
+                      onDone={() => setRenaming(null)}
+                    />
+                  ) : (
+                    <span style={{ ...row("0px"), flexWrap: "nowrap" }}>
+                      <SortButton
+                        mark={order?.by.key === field.key ? (order.by.down ? "↓" : "↑") : ""}
+                        onPress={() => sortBy(field.key)}
+                      >
+                        {field.label}
+                        {field.unit ? ` (${field.unit})` : ""}
+                      </SortButton>
+                      {properties && fields.includes(field) && (
+                        <PropertyMenu
+                          field={field}
+                          properties={properties}
+                          last={fields.length === 1}
+                          onRename={() => setRenaming(field.key)}
+                        />
+                      )}
+                    </span>
+                  )}
                 </th>
               ))}
               <td />
@@ -86,6 +107,8 @@ export function GameTable({ value, name, fields, onEdit }: GameTableProps) {
                 {columns.map((field) => {
                   const at = placeOf(field.key);
                   const called = textOf(valueAt(entry.value, placeOf(name))) || entry.id;
+                  const held = valueAt(entry.value, at);
+                  const edit: GameEdit = (to, now) => onEdit([entry.key, ...to], now);
                   return (
                     <td
                       key={field.key}
@@ -93,18 +116,31 @@ export function GameTable({ value, name, fields, onEdit }: GameTableProps) {
                         minWidth: field.kind === "number" ? 92 : field.kind === "yesno" ? 40 : 150,
                       }}
                     >
-                      <GameField
-                        bare
-                        field={{ ...field, label: `${called}, ${field.label}` }}
-                        value={valueAt(entry.value, at)}
-                        onChange={(now) => onEdit([entry.key, ...at], now)}
-                      />
+                      <span style={{ ...row("var(--space-2)"), flexWrap: "nowrap" }}>
+                        {mayLack(field) && (
+                          <UsesProperty
+                            field={field}
+                            of={called}
+                            value={held}
+                            at={at}
+                            onEdit={edit}
+                          />
+                        )}
+                        {!(mayLack(field) && held === undefined) && (
+                          <GameField
+                            bare
+                            field={{ ...field, label: `${called}, ${field.label}` }}
+                            value={held}
+                            onChange={(now) => edit(at, now)}
+                          />
+                        )}
+                      </span>
                     </td>
                   );
                 })}
                 <td>
                   <IconButton
-                    label={m.boardRemoveOne({
+                    label={m.editorRemoveOne({
                       name: textOf(valueAt(entry.value, placeOf(name))) || entry.id,
                     })}
                     size={28}
@@ -118,15 +154,21 @@ export function GameTable({ value, name, fields, onEdit }: GameTableProps) {
             ))}
           </tbody>
         </table>
-        {entries.length === 0 && <p style={small}>{m.boardNothingYet()}</p>}
+        {entries.length === 0 && <p style={small}>{m.editorNothingYet()}</p>}
       </div>
       <Button
         size="sm"
         variant="secondary"
         onClick={() => onEdit([], withEntry(value, blankRecord(value, name)).data)}
       >
-        {m.boardAdd()}
+        {m.editorAdd()}
       </Button>
+      {properties && (
+        <AddProperty
+          properties={properties}
+          taken={[...new Set(entries.flatMap((entry) => Object.keys(entry.value)))]}
+        />
+      )}
     </div>
   );
 }

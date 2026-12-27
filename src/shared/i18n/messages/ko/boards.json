@@ -1,8 +1,0 @@
-{
-  "boardsAskOne": "GM에게 보드 부탁하기",
-  "boardsAskWords": "다음을 보고 바꿀 수 있는 게임 보드를 만들어 주세요: ",
-  "boardsEmptyBody": "보드는 능력, 상점, 레벨 업처럼 게임의 한 부분을 위한 화면이에요. 거기서 클릭하고 끌고 입력하면 게임도 함께 바뀌어요.",
-  "boardsEmptyTitle": "아직 보드가 없어요",
-  "boardsHere": "게임 보드가 열려 있어요",
-  "boardsTitle": "게임 보드"
-}

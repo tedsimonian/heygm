@@ -163,8 +163,8 @@ export type WindowFacts = {
 const awayWords = (s: RefusalState): string =>
   s.view === "story"
     ? m.storyHere()
-    : s.view === "boards"
-      ? m.boardsHere()
+    : s.view === "editors"
+      ? m.editorsHere()
       : m.refuseSettingsIsOpen();
 
 function cardRefusal(s: RefusalState): string | null {
@@ -544,7 +544,7 @@ const REFUSALS: Readonly<
   "cards.sound": (s, facts) =>
     cardRefusal(s) ?? (facts.soundStrip ? null : m.refuseThisCardIsPlayingNoSound()),
   "story.open": (s) => (s.view === "story" ? m.storyHere() : null),
-  "boards.open": (s) => (s.view === "boards" ? m.boardsHere() : null),
+  "editors.open": (s) => (s.view === "editors" ? m.editorsHere() : null),
   "settings.open": (s) => (s.view === "settings" ? m.refuseSettingsIsAlreadyOpen() : null),
   // From anywhere, Settings included: it goes to the Keyboard tab.
   "settings.keyboard": () => null,

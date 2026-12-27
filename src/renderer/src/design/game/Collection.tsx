@@ -7,14 +7,15 @@ import {
   valueAt,
   withEntry,
   withoutEntry,
-} from "@shared/boards/data";
-import type { Field } from "@shared/boards/parts";
+} from "@shared/editors/data";
+import type { Field } from "@shared/editors/parts";
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { Button } from "../core/Button";
 import { GroupedPills } from "../core/GroupedPills";
 import { Input } from "../core/Input";
 import { GamePicture, GameRecord } from "./GameField";
+import type { PropertyEdits } from "./Properties";
 import { column, frame, type GameEdit, type PictureReader, row, small, useRing } from "./parts";
 
 export type CollectionProps = {
@@ -28,12 +29,13 @@ export type CollectionProps = {
   group?: string | undefined;
   onEdit: GameEdit;
   readPicture?: PictureReader | undefined;
+  properties?: PropertyEdits | undefined;
 };
 
 /** A blank record in the shape of the others, so the game can read it. */
 export function blankRecord(value: Json | undefined, name: string): JsonObject {
   const like = entriesOf(value)[0]?.value;
-  if (!like) return { id: "new", [name]: m.boardNew() };
+  if (!like) return { id: "new", [name]: m.editorNew() };
   const empty = (one: Json): Json =>
     typeof one === "number"
       ? 0
@@ -51,7 +53,7 @@ export function blankRecord(value: Json | undefined, name: string): JsonObject {
   return {
     ...(empty(like) as JsonObject),
     ...("id" in like ? { id: "new" } : {}),
-    [name]: m.boardNew(),
+    [name]: m.editorNew(),
   };
 }
 
@@ -64,6 +66,7 @@ export function Collection({
   group,
   onEdit,
   readPicture,
+  properties,
 }: CollectionProps) {
   const [find, setFind] = useState("");
   const [kind, setKind] = useState("");
@@ -92,20 +95,20 @@ export function Collection({
     setKind("");
     setOpenId(next.id);
   };
-  // Three short facts on a card: the numbers and choices a person compares.
+  // Four short facts on a card: the numbers and choices a person compares.
   const facts = fields
     .filter(
       ({ key, kind: of }) => key !== name && key !== group && (of === "number" || of === "choice"),
     )
-    .slice(0, 3);
+    .slice(0, 4);
 
   return (
     <div style={column("var(--space-4)")}>
       <div style={row("var(--space-3)")}>
         <Input
           type="search"
-          aria-label={m.boardFind()}
-          placeholder={m.boardFind()}
+          aria-label={m.editorFind()}
+          placeholder={m.editorFind()}
           value={find}
           onChange={(event) => setFind(event.target.value)}
           style={{ width: 200 }}
@@ -116,7 +119,7 @@ export function Collection({
             htmlName={`collection-${group}`}
             value={kind}
             options={[
-              { value: "", label: m.boardAll() },
+              { value: "", label: m.editorAll() },
               ...kinds
                 .filter(Boolean)
                 .map((one) => ({ value: one, label: groupLabels.get(one) ?? one })),
@@ -125,7 +128,7 @@ export function Collection({
           />
         )}
         <Button size="sm" variant="secondary" onClick={() => add(blankRecord(value, name))}>
-          {m.boardAdd()}
+          {m.editorAdd()}
         </Button>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}>
@@ -184,7 +187,7 @@ export function Collection({
           ))}
           {shown.length === 0 && (
             <li style={small}>
-              {entries.length === 0 ? m.boardNothingYet() : m.boardNothingFound()}
+              {entries.length === 0 ? m.editorNothingYet() : m.editorNothingFound()}
             </li>
           )}
         </ul>
@@ -198,6 +201,11 @@ export function Collection({
               maxWidth: 380,
               padding: "var(--space-5)",
               alignSelf: "start",
+              // It stays beside the cards while the person looks through them.
+              position: "sticky",
+              top: 64,
+              maxHeight: "calc(100vh - 140px)",
+              overflowY: "auto",
             }}
           >
             <GameRecord
@@ -206,10 +214,11 @@ export function Collection({
               value={open.value}
               onEdit={(at, now) => onEdit([open.key, ...at], now)}
               readPicture={readPicture}
+              properties={properties}
             />
             <div style={row("var(--space-2)")}>
               <Button size="sm" variant="secondary" onClick={() => add(open.value)}>
-                {m.boardCopy()}
+                {m.editorCopy()}
               </Button>
               <Button
                 size="sm"
@@ -219,10 +228,10 @@ export function Collection({
                   onEdit([], withoutEntry(value, open.key));
                 }}
               >
-                {m.boardRemove()}
+                {m.editorRemove()}
               </Button>
               <Button size="sm" variant="ghost" onClick={() => setOpenId(null)}>
-                {m.boardClose()}
+                {m.editorClose()}
               </Button>
             </div>
           </section>
