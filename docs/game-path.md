@@ -69,6 +69,7 @@ Changing an answer that a later finished step rests on marks that step as needin
 ## The questions
 
 `questionsOf` lists a step's questions and leaves out the ones the answers already settle: a flat kind of game is not asked whether it is flat.
+Horror, farming, racing, sports, rhythm and idle can be flat or 3D, so they are asked; `engineGenre` then reads each as the scored kind it is built most like, and as no kind while the look is open.
 Every answer is optional and comes from a closed list, except the idea, what happens when the player fails, and the name of an engine the app does not list (`src/shared/game/answers.ts`).
 
 - A mark such as "My pick" shows the choice the app would make, and never makes it.

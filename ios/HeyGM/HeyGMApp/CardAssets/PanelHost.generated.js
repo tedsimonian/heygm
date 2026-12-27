@@ -105622,6 +105622,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Big 3D action or adventure`;
   }
+  function gameGenreFarming() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `زراعة أو حياة هادئة`;
+      case "cs":
+        return `Farmaření nebo pohodový život`;
+      case "de":
+        return `Farm oder gemütliches Leben`;
+      case "es":
+        return `Granja o vida tranquila`;
+      case "fr":
+        return `Ferme ou vie paisible`;
+      case "ja":
+        return `農場・のんびり生活`;
+      case "ko":
+        return `농장 또는 아늑한 생활`;
+      case "pl":
+        return `Farma lub spokojne życie`;
+      case "pt-BR":
+        return `Fazenda ou vida tranquila`;
+      case "ru":
+        return `Ферма или уютная жизнь`;
+      case "vi":
+        return `Nông trại hoặc cuộc sống ấm cúng`;
+      case "zh-Hans":
+        return `农场或温馨生活`;
+      case "zh-Hant":
+        return `農場或溫馨生活`;
+      case "en-XA":
+        return `[Ƒáŕɱîñĝ öŕ çöžý ļîƒé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Farming or cozy life‬`;
+    }
+    return `Farming or cozy life`;
+  }
+  function gameGenreHorror() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رعب`;
+      case "cs":
+        return `Horor`;
+      case "de":
+        return `Horror`;
+      case "es":
+        return `Terror`;
+      case "fr":
+        return `Horreur`;
+      case "ja":
+        return `ホラー`;
+      case "ko":
+        return `공포`;
+      case "pl":
+        return `Horror`;
+      case "pt-BR":
+        return `Terror`;
+      case "ru":
+        return `Хоррор`;
+      case "vi":
+        return `Kinh dị`;
+      case "zh-Hans":
+        return `恐怖`;
+      case "zh-Hant":
+        return `恐怖`;
+      case "en-XA":
+        return `[Ĥöŕŕöŕ ~~]`;
+      case "ar-XB":
+        return `‮Horror‬`;
+    }
+    return `Horror`;
+  }
+  function gameGenreIdle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبة خمول تنمو أثناء غيابك`;
+      case "cs":
+        return `Idle, roste, i když nehraješ`;
+      case "de":
+        return `Idle, wächst auch ohne dich weiter`;
+      case "es":
+        return `Idle, crece mientras no estás`;
+      case "fr":
+        return `Idle, il progresse en votre absence`;
+      case "ja":
+        return `放置ゲーム（離れている間も育つ）`;
+      case "ko":
+        return `방치형, 자리를 비워도 자라요`;
+      case "pl":
+        return `Idle, rośnie, gdy cię nie ma`;
+      case "pt-BR":
+        return `Idle, cresce enquanto você está fora`;
+      case "ru":
+        return `Idle-игра, растёт, пока вас нет`;
+      case "vi":
+        return `Trò chơi nhàn rỗi, lớn lên khi bạn vắng mặt`;
+      case "zh-Hans":
+        return `放置类，离开时也会成长`;
+      case "zh-Hant":
+        return `放置類，離開時也會成長`;
+      case "en-XA":
+        return `[Îðļé, îţ ĝŕöŵš ŵĥîļé ýöû áŕé áŵáý ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Idle, it grows while you are away‬`;
+    }
+    return `Idle, it grows while you are away`;
+  }
   function gameGenrePuzzle2d() {
     switch (currentLanguage()) {
       case "ar":
@@ -105656,6 +105761,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮2D puzzle, cards or strategy‬`;
     }
     return `2D puzzle, cards or strategy`;
+  }
+  function gameGenreRacing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سباقات`;
+      case "cs":
+        return `Závody`;
+      case "de":
+        return `Rennen`;
+      case "es":
+        return `Carreras`;
+      case "fr":
+        return `Course`;
+      case "ja":
+        return `レース`;
+      case "ko":
+        return `레이싱`;
+      case "pl":
+        return `Wyścigi`;
+      case "pt-BR":
+        return `Corrida`;
+      case "ru":
+        return `Гонки`;
+      case "vi":
+        return `Đua xe`;
+      case "zh-Hans":
+        return `赛车`;
+      case "zh-Hant":
+        return `賽車`;
+      case "en-XA":
+        return `[Ŕáçîñĝ ~~]`;
+      case "ar-XB":
+        return `‮Racing‬`;
+    }
+    return `Racing`;
+  }
+  function gameGenreRhythm() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `موسيقى وإيقاع`;
+      case "cs":
+        return `Hudba a rytmus`;
+      case "de":
+        return `Musik und Rhythmus`;
+      case "es":
+        return `Música y ritmo`;
+      case "fr":
+        return `Musique et rythme`;
+      case "ja":
+        return `音楽・リズム`;
+      case "ko":
+        return `음악과 리듬`;
+      case "pl":
+        return `Muzyka i rytm`;
+      case "pt-BR":
+        return `Música e ritmo`;
+      case "ru":
+        return `Музыка и ритм`;
+      case "vi":
+        return `Âm nhạc và nhịp điệu`;
+      case "zh-Hans":
+        return `音乐与节奏`;
+      case "zh-Hant":
+        return `音樂與節奏`;
+      case "en-XA":
+        return `[Ṁûšîç áñð ŕĥýţĥɱ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Music and rhythm‬`;
+    }
+    return `Music and rhythm`;
   }
   function gameGenreRoguelike2d() {
     switch (currentLanguage()) {
@@ -105761,6 +105936,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Small 3D game‬`;
     }
     return `Small 3D game`;
+  }
+  function gameGenreSports() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رياضة`;
+      case "cs":
+        return `Sport`;
+      case "de":
+        return `Sport`;
+      case "es":
+        return `Deportes`;
+      case "fr":
+        return `Sport`;
+      case "ja":
+        return `スポーツ`;
+      case "ko":
+        return `스포츠`;
+      case "pl":
+        return `Sport`;
+      case "pt-BR":
+        return `Esportes`;
+      case "ru":
+        return `Спорт`;
+      case "vi":
+        return `Thể thao`;
+      case "zh-Hans":
+        return `体育`;
+      case "zh-Hant":
+        return `體育`;
+      case "en-XA":
+        return `[Šþöŕţš ~~]`;
+      case "ar-XB":
+        return `‮Sports‬`;
+    }
+    return `Sports`;
   }
   function gameGenreStory() {
     switch (currentLanguage()) {
@@ -111168,37 +111378,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gameRetryWhy() {
     switch (currentLanguage()) {
       case "ar":
-        return `ولماذا سيرغب في المحاولة مرة أخرى؟`;
+        return `ولماذا سيرغب في المحاولة مرة أخرى؟ تخطَّ هذا السؤال إن لم يكن الفشل ممكنًا في لعبتك.`;
       case "cs":
-        return `A proč to bude chtít zkusit znovu?`;
+        return `A proč to bude chtít zkusit znovu? Přeskoč to, pokud ve tvé hře nejde prohrát.`;
       case "de":
-        return `Und warum will man es noch einmal versuchen?`;
+        return `Und warum will man es noch einmal versuchen? Überspring das, wenn man in deinem Spiel nicht scheitern kann.`;
       case "es":
-        return `¿Y por qué apetece volver a intentarlo?`;
+        return `¿Y por qué apetece volver a intentarlo? Sáltalo si en tu juego no se puede perder.`;
       case "fr":
-        return `Et pourquoi voudrait-on réessayer ?`;
+        return `Et pourquoi voudrait-on réessayer ? Passez cette question si on ne peut pas échouer dans votre jeu.`;
       case "ja":
-        return `そして、なぜもう一度やりたくなるのでしょうか？`;
+        return `そして、なぜもう一度やりたくなるのでしょうか？失敗のないゲームなら、この質問は飛ばしてください。`;
       case "ko":
-        return `그리고 왜 다시 해 보고 싶을까요?`;
+        return `그리고 왜 다시 해 보고 싶을까요? 실패가 없는 게임이라면 건너뛰세요.`;
       case "pl":
-        return `I dlaczego zechce spróbować jeszcze raz?`;
+        return `I dlaczego zechce spróbować jeszcze raz? Pomiń to, jeśli w twojej grze nie da się przegrać.`;
       case "pt-BR":
-        return `E por que vai querer tentar de novo?`;
+        return `E por que vai querer tentar de novo? Pule se não dá para perder no seu jogo.`;
       case "ru":
-        return `И почему ему захочется попробовать ещё раз?`;
+        return `И почему ему захочется попробовать ещё раз? Пропустите, если в вашей игре нельзя проиграть.`;
       case "vi":
-        return `Và vì sao họ muốn thử lại?`;
+        return `Và vì sao họ muốn thử lại? Bỏ qua nếu trò chơi của bạn không có thất bại.`;
       case "zh-Hans":
-        return `他们为什么会想再试一次？`;
+        return `他们为什么会想再试一次？如果你的游戏不会失败，可以跳过。`;
       case "zh-Hant":
-        return `他們為什麼會想再試一次？`;
+        return `他們為什麼會想再試一次？如果你的遊戲不會失敗，可以跳過。`;
       case "en-XA":
-        return `[Åñð ŵĥý ŵöûļð ţĥéý ŵáñţ ţö ţŕý áĝáîñ? ~~~~~~~~~~~~~]`;
+        return `[Åñð ŵĥý ŵöûļð ţĥéý ŵáñţ ţö ţŕý áĝáîñ? Šķîþ ţĥîš îƒ ñöƀöðý çáñ ƒáîļ îñ ýöûŕ ĝáɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮And why would they want to try again?‬`;
+        return `‮And why would they want to try again? Skip this if nobody can fail in your game.‬`;
     }
-    return `And why would they want to try again?`;
+    return `And why would they want to try again? Skip this if nobody can fail in your game.`;
   }
   function gameRoughBuild() {
     switch (currentLanguage()) {
@@ -369540,10 +369750,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameFolderRefused,
     gameGenreAction2d,
     gameGenreAction3d,
+    gameGenreFarming,
+    gameGenreHorror,
+    gameGenreIdle,
     gameGenrePuzzle2d,
+    gameGenreRacing,
+    gameGenreRhythm,
     gameGenreRoguelike2d,
     gameGenreRpg2d,
     gameGenreSmall3d,
+    gameGenreSports,
     gameGenreStory,
     gameGenreStrategy3d,
     gameGenreTitle,
@@ -378931,10 +379147,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameFolderRefused": ["path"],
     "gameGenreAction2d": [],
     "gameGenreAction3d": [],
+    "gameGenreFarming": [],
+    "gameGenreHorror": [],
+    "gameGenreIdle": [],
     "gameGenrePuzzle2d": [],
+    "gameGenreRacing": [],
+    "gameGenreRhythm": [],
     "gameGenreRoguelike2d": [],
     "gameGenreRpg2d": [],
     "gameGenreSmall3d": [],
+    "gameGenreSports": [],
     "gameGenreStory": [],
     "gameGenreStrategy3d": [],
     "gameGenreTitle": [],

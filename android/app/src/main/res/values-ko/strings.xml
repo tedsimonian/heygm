@@ -2949,10 +2949,16 @@
     <string name="gameFolderRefused">%1$s은(는) 링크나 파일이라 쓸 수 없어요. 이름을 바꾼 뒤 다시 시도하세요.</string>
     <string name="gameGenreAction2d">2D 액션 또는 점프</string>
     <string name="gameGenreAction3d">큰 3D 액션 또는 모험</string>
+    <string name="gameGenreFarming">농장 또는 아늑한 생활</string>
+    <string name="gameGenreHorror">공포</string>
+    <string name="gameGenreIdle">방치형, 자리를 비워도 자라요</string>
     <string name="gameGenrePuzzle2d">2D 퍼즐, 카드 또는 전략</string>
+    <string name="gameGenreRacing">레이싱</string>
+    <string name="gameGenreRhythm">음악과 리듬</string>
     <string name="gameGenreRoguelike2d">2D 생존 또는 로그라이크</string>
     <string name="gameGenreRpg2d">2D 롤플레잉</string>
     <string name="gameGenreSmall3d">작은 3D 게임</string>
+    <string name="gameGenreSports">스포츠</string>
     <string name="gameGenreStory">이야기</string>
     <string name="gameGenreStrategy3d">3D 전략 또는 건설</string>
     <string name="gameGenreTitle">어떤 종류의 게임인가요?</string>
@@ -3107,7 +3113,7 @@
     <string name="gameReleasedWhy">스토어의 마지막 단계는 직접 하세요. GM은 안내만 하고 대신 출시하지 않아요.</string>
     <string name="gameRetryHint">편지는 날아가지만, 이제 정원의 불빛이 하나 줄었어요.</string>
     <string name="gameRetryTitle">실패하면 어떤 일이 생기나요?</string>
-    <string name="gameRetryWhy">그리고 왜 다시 해 보고 싶을까요?</string>
+    <string name="gameRetryWhy">그리고 왜 다시 해 보고 싶을까요? 실패가 없는 게임이라면 건너뛰세요.</string>
     <string name="gameRoughBuild">GM과 핵심 만들기</string>
     <string name="gameRoughTitle">게임의 핵심이 재미있나요?</string>
     <string name="gameRoughWhy">핵심은 플레이어가 계속 되풀이하는 일이자 게임을 특별하게 만드는 부분이에요. 먼저 그것만 만드세요.</string>

@@ -3261,10 +3261,16 @@
     <string name="gameFolderRefused">Не могу записать в %1$s: это ссылка или файл. Переименуйте и попробуйте ещё раз.</string>
     <string name="gameGenreAction2d">2D-экшен или платформер</string>
     <string name="gameGenreAction3d">Большой 3D-экшен или приключение</string>
+    <string name="gameGenreFarming">Ферма или уютная жизнь</string>
+    <string name="gameGenreHorror">Хоррор</string>
+    <string name="gameGenreIdle">Idle-игра, растёт, пока вас нет</string>
     <string name="gameGenrePuzzle2d">2D-головоломка, карты или стратегия</string>
+    <string name="gameGenreRacing">Гонки</string>
+    <string name="gameGenreRhythm">Музыка и ритм</string>
     <string name="gameGenreRoguelike2d">2D-выживание или роглайк</string>
     <string name="gameGenreRpg2d">2D-ролевая игра</string>
     <string name="gameGenreSmall3d">Небольшая 3D-игра</string>
+    <string name="gameGenreSports">Спорт</string>
     <string name="gameGenreStory">История</string>
     <string name="gameGenreStrategy3d">3D-стратегия или строительство</string>
     <string name="gameGenreTitle">Что это за игра?</string>
@@ -3419,7 +3425,7 @@
     <string name="gameReleasedWhy">Последние шаги в магазине сделайте сами. GM помогает и никогда не публикует за вас.</string>
     <string name="gameRetryHint">Письмо уносит ветром, но в саду теперь на один огонёк меньше.</string>
     <string name="gameRetryTitle">Что происходит, когда игрок проигрывает?</string>
-    <string name="gameRetryWhy">И почему ему захочется попробовать ещё раз?</string>
+    <string name="gameRetryWhy">И почему ему захочется попробовать ещё раз? Пропустите, если в вашей игре нельзя проиграть.</string>
     <string name="gameRoughBuild">Сделать основу с GM</string>
     <string name="gameRoughTitle">Весело ли играть в основу вашей игры?</string>
     <string name="gameRoughWhy">Основа — это то, что игрок делает снова и снова, и то, что отличает вашу игру. Сначала сделайте только её.</string>

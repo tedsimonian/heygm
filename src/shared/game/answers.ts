@@ -16,6 +16,12 @@ export const GENRES = [
   "small3d",
   "action3d",
   "strategy3d",
+  "horror",
+  "farming",
+  "racing",
+  "sports",
+  "rhythm",
+  "idle",
   "not_sure",
 ] as const;
 export const FEELINGS = ["calm", "tense", "powerful", "curious", "silly", "moved"] as const;

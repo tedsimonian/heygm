@@ -33,6 +33,12 @@ const GENRE = {
   small3d: "small 3D game",
   action3d: "big 3D action or adventure",
   strategy3d: "3D strategy or simulation",
+  horror: "horror",
+  farming: "farming or cozy life",
+  racing: "racing",
+  sports: "sports",
+  rhythm: "music and rhythm",
+  idle: "idle, it grows while the player is away",
   not_sure: "not decided yet",
 };
 // i18n-exempt: pages the crew reads, written in English

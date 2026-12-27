@@ -2949,10 +2949,16 @@
     <string name="gameFolderRefused">Tôi không thể ghi vào %1$s vì đó là liên kết hoặc tệp. Hãy đổi tên rồi thử lại.</string>
     <string name="gameGenreAction2d">Hành động hoặc nhảy 2D</string>
     <string name="gameGenreAction3d">Hành động hoặc phiêu lưu 3D lớn</string>
+    <string name="gameGenreFarming">Nông trại hoặc cuộc sống ấm cúng</string>
+    <string name="gameGenreHorror">Kinh dị</string>
+    <string name="gameGenreIdle">Trò chơi nhàn rỗi, lớn lên khi bạn vắng mặt</string>
     <string name="gameGenrePuzzle2d">Giải đố, thẻ bài hoặc chiến thuật 2D</string>
+    <string name="gameGenreRacing">Đua xe</string>
+    <string name="gameGenreRhythm">Âm nhạc và nhịp điệu</string>
     <string name="gameGenreRoguelike2d">Sinh tồn hoặc roguelike 2D</string>
     <string name="gameGenreRpg2d">Nhập vai 2D</string>
     <string name="gameGenreSmall3d">Trò chơi 3D nhỏ</string>
+    <string name="gameGenreSports">Thể thao</string>
     <string name="gameGenreStory">Kể chuyện</string>
     <string name="gameGenreStrategy3d">Chiến thuật hoặc xây dựng 3D</string>
     <string name="gameGenreTitle">Đây là loại trò chơi nào?</string>
@@ -3107,7 +3113,7 @@
     <string name="gameReleasedWhy">Bạn tự làm những bước cuối trong cửa hàng. GM hướng dẫn và không bao giờ phát hành thay bạn.</string>
     <string name="gameRetryHint">Lá thư bay mất, nhưng khu vườn giờ bớt đi một ngọn đèn.</string>
     <string name="gameRetryTitle">Chuyện gì xảy ra khi người chơi thất bại?</string>
-    <string name="gameRetryWhy">Và vì sao họ muốn thử lại?</string>
+    <string name="gameRetryWhy">Và vì sao họ muốn thử lại? Bỏ qua nếu trò chơi của bạn không có thất bại.</string>
     <string name="gameRoughBuild">Làm phần cốt lõi cùng GM</string>
     <string name="gameRoughTitle">Phần cốt lõi của trò chơi có vui không?</string>
     <string name="gameRoughWhy">Cốt lõi là điều người chơi làm đi làm lại, và là điều khiến trò chơi của bạn đặc biệt. Hãy chỉ làm phần đó trước.</string>

@@ -92,6 +92,12 @@ export const GENRE_WORDS: Words<One<"genre">> = {
   small3d: m.gameGenreSmall3d,
   action3d: m.gameGenreAction3d,
   strategy3d: m.gameGenreStrategy3d,
+  horror: m.gameGenreHorror,
+  farming: m.gameGenreFarming,
+  racing: m.gameGenreRacing,
+  sports: m.gameGenreSports,
+  rhythm: m.gameGenreRhythm,
+  idle: m.gameGenreIdle,
   not_sure: m.gameNotSure,
 };
 export const FEELING_WORDS = {
