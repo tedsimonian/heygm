@@ -4,8 +4,6 @@ name: Android games
 # does so changes. It runs a stranger's code, so the rules at the top of
 # checks.yml hold here too: no secret, and a read-only token.
 on:
-  push:
-    branches: [claude/project-thread-ekhaqx]
   pull_request:
     paths:
       - .github/workflows/android-games.yml
@@ -31,10 +29,6 @@ jobs:
     name: Play a small Android game
     runs-on: ubuntu-24.04
     timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        again: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

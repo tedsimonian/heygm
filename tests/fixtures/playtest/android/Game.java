@@ -104,7 +104,7 @@ public class Game extends Activity {
       if (fault.equals("crash") && age > 3) throw new IllegalStateException("the level is gone");
       while (fault.equals("freeze") && age > 3) Thread.yield();
       if (fault.equals("leak")) {
-        ByteBuffer more = ByteBuffer.allocateDirect((int) (passed * 40e6) + 1);
+        ByteBuffer more = ByteBuffer.allocateDirect((int) (passed * 20e6) + 1);
         while (more.hasRemaining()) more.put((byte) 7);
         kept.add(more);
       }

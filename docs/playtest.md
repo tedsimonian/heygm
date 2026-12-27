@@ -139,6 +139,6 @@ Controllers, sound, real 3D speed and whether a game is fun are not checked.
 `windowsGame.test.ts` checks when a key may be pressed, against a stand-in for Windows' desktop.
 `tests/fixtures/playtest/windows/trial.sh` builds a small Windows game and plays it on a real Windows desktop, or under Wine on Linux: good, broken in each way, taking the mouse, and losing the front.
 `androidGame.integration.test.ts` plays a small Android game, good and broken in each way, on a real emulator.
-`.github/workflows/android-games.yml` runs it when the Android part or the runner changes, because the emulator needs a computer with virtualization.
+`.github/workflows/android-games.yml` runs it when the Android part or the runner changes, because the emulator needs a computer with virtualization, and it is not one of the checks a merge waits for.
 `tests/e2e/playtest.spec.ts` answers the question from the keyboard in the real app and plays both games in it,
 through the playtester a source build keeps for its journeys (`PLAYTESTS` in `src/main/host/playtestSymbol.ts`).
