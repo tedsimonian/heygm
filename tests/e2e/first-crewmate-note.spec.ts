@@ -6,7 +6,12 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { scratchDir } from "../helpers/scratchDirs";
-import { chooseWhereFirstMateLives, committedStageGreeting } from "./firstLaunch";
+import {
+  chooseWhereFirstMateLives,
+  committedStageGreeting,
+  firstGame,
+  justTalkFromStart,
+} from "./firstLaunch";
 import { cardBody } from "./frames";
 import { gitIdentityHome } from "./homeFixtures";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -102,7 +107,7 @@ test("a new person's first crewmate shows its note once, in place of the welcome
     const { app, page, mockProvider } = launched;
     if (!mockProvider) throw new Error("The journey needs its stand-in provider.");
     await resizeWindow(app, page, { width: 1280, height: 900 });
-    const input = promptInput(page);
+    const _input = promptInput(page);
 
     await test.step("a key signed in through the gate brings the stage greeting with no welcome card", async () => {
       const gate = page.locator("[data-first-run-gate]");
@@ -113,19 +118,17 @@ test("a new person's first crewmate shows its note once, in place of the welcome
       const aside = gate.locator("[data-connect-aside]");
       await aside.locator("input[type='password']").fill("xai-first-crewmate");
       await aside.getByRole("button", { name: "Submit" }).click();
-      await expect(input).toBeEnabled();
       await committedStageGreeting(page);
-      await expect(page.locator("[data-stage-greeting-title]")).toHaveText(STAGE_GREETING_TITLE);
+      await expect(firstGame(page).getByRole("heading", { level: 1 })).toHaveText(
+        STAGE_GREETING_TITLE,
+      );
       await expectNoCard(page, WELCOME_TITLE);
     });
 
     let noteId = "";
     await test.step("the first ask clears the greeting and the first crewmate's start shows the note", async () => {
-      await page.locator('[data-stage-starter="build"]').click();
-      await expect(input).toHaveValue("Build me ");
-      await input.fill(`${SPAWN_PROMPT_MARKER} ${FIRST_CREWMATE_ASK}`);
-      await input.press("Enter");
-      await expect(page.locator("[data-stage-greeting]")).toHaveCount(0);
+      await justTalkFromStart(page, `${SPAWN_PROMPT_MARKER} ${FIRST_CREWMATE_ASK}`);
+      await expect(firstGame(page)).toHaveCount(0);
       await expect(startedLine(page, await taskKey(page, FIRST_CREWMATE_ASK))).toBeVisible({
         timeout: 30_000,
       });
@@ -245,7 +248,7 @@ test("an existing profile keeps its saved How we work card until the first crewm
     const figure = frame.locator("figure[data-chapter]");
     await expect(figure).toBeVisible({ timeout: 20_000 });
     await expect(cardReply(page).field).toHaveCount(0);
-    await expect(page.locator("[data-stage-greeting]")).toHaveCount(0);
+    await expect(firstGame(page)).toHaveCount(0);
     const record = await page.evaluate(() => window.heygm.app.firstRun());
     expect(record).toMatchObject({
       gateOpen: false,

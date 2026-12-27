@@ -365,6 +365,10 @@
 }
 
 /* The start: one box, two ways */
+/* Home lets clicks through to the mate behind its layer; the start takes them back. */
+.fm-start {
+  pointer-events: auto;
+}
 .fm-start-hello {
   display: grid;
   justify-items: center;
