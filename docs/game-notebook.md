@@ -1,12 +1,12 @@
-# A game's memory
+# A game's notebook
 
 Each game keeps what was decided about it in its own folder, so no helper forgets it and none works from an old version.
 It holds decisions and their reasons, such as "the sword does 14 damage, because fights felt slow", and never what the code or a data file already says.
 
 ## Where it is kept
 
-The memory is `.heygm/memory/` in the project's own folder, one JSON file for each area, and an area is a part of this very game in its own words: `combat`, `saving`.
-`gameMemoryPageSchema` (`src/shared/game/memory.ts`) is the one definition of a page:
+The notebook is `.heygm/notebook/` in the project's own folder, one JSON file for each area, and an area is a part of this very game in its own words: `combat`, `saving`.
+`gameNotebookPageSchema` (`src/shared/game/notebook.ts`) is the one definition of a page:
 
 ```json
 {
@@ -30,13 +30,13 @@ The memory is `.heygm/memory/` in the project's own folder, one JSON file for ea
 `from` says who decided: the person, or a helper while building.
 A `README.md` beside the pages says the folder belongs to HeyGM.
 
-In a project the app made, each change is a commit of that folder alone, so the memory has a history and goes wherever the project is pushed.
+In a project the app made, each change is a commit of that folder alone, so the notebook has a history and goes wherever the project is pushed.
 In a folder the person brought, the files are only written, since that history is theirs.
 
 ## Reading and writing
 
-`GameMemory` (`src/core/game/gameMemory.ts`) is the one writer.
-A crewmate reaches it through the `game_memory` tool, which it holds only when its project is a game: one with a path, a `game/vision.md` or a memory.
+`GameNotebook` (`src/core/game/gameNotebook.ts`) is the one writer.
+A crewmate reaches it through the `game_notebook` tool, which it holds only when its project is a game: one with a path, a `game/vision.md` or a notebook.
 Its brief names the areas there are.
 The tool reads the project's own folder and never the crewmate's working copy, so everyone gets the newest page.
 
@@ -52,7 +52,7 @@ The first mate holds no such tool, which keeps its fixed text short: it reads th
 
 `tellThoseWorkingOn` tells a started task when one of these recorded facts holds, and no other task:
 
-- its crewmate read the page that changed, or a page that covers the changed file (`game_memory_reads`);
+- its crewmate read the page that changed, or a page that covers the changed file (`game_notebook_reads`);
 - its working copy changed a file the page covers.
 
 The one who wrote the change is not told.
@@ -61,7 +61,7 @@ A crewmate that finished and waits for the person hears it too, because its work
 
 ## What it points at
 
-Values stay where the game reads them, so the memory names a data file and never copies it.
+Values stay where the game reads them, so the notebook names a data file and never copies it.
 The story keeps its own pages and approvals (`docs/story.md`), the game map its checks (`docs/game-map.md`) and `game/vision.md` the person's first answers (`docs/game-path.md`).
 
 ## Not covered

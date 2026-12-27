@@ -2,14 +2,14 @@ import { Type } from "typebox";
 import { callWithSignal, crewmateTool, stringEnum } from "../session/tools";
 
 /**
- * The `game_memory` tool (docs/game-memory.md): the one way a crewmate reads
- * and changes what its game's memory says. It always answers from the game's
+ * The `game_notebook` tool (docs/game-notebook.md): the one way a crewmate reads
+ * and changes what its game's notebook says. It always answers from the game's
  * own folder, never from the crewmate's working copy.
  */
 
-export const GAME_MEMORY_TOOL_NAME = "game_memory";
+export const GAME_NOTEBOOK_TOOL_NAME = "game_notebook";
 
-export type GameMemoryInput = {
+export type GameNotebookInput = {
   action: "read" | "write";
   areas?: string[];
   area?: string;
@@ -19,22 +19,22 @@ export type GameMemoryInput = {
   files?: string[];
 };
 
-export type GameMemoryBinding = (input: GameMemoryInput) => Promise<string>;
+export type GameNotebookBinding = (input: GameNotebookInput) => Promise<string>;
 
 /** The brief's one line in a game: its pages by name, or that there are none yet. */
-export function renderBriefGameMemory(areas: readonly string[]): string {
+export function renderBriefGameNotebook(areas: readonly string[]): string {
   // i18n-exempt: a crewmate's brief, served to a model
   const there = areas.length
-    ? `This game's memory has pages on: ${areas.join(", ")}. Before you build, read the ones your work touches with ${GAME_MEMORY_TOOL_NAME}`
-    : `This game's memory is empty so far. ${GAME_MEMORY_TOOL_NAME} writes it`;
+    ? `This game's notebook has pages on: ${areas.join(", ")}. Before you build, read the ones your work touches with ${GAME_NOTEBOOK_TOOL_NAME}`
+    : `This game's notebook is empty so far. ${GAME_NOTEBOOK_TOOL_NAME} writes it`;
   // i18n-exempt: a crewmate's brief, served to a model
-  return `${there}. When the person decides something about how the game works, or you settle something the code cannot show, write it there in one plain sentence. Never edit \`.heygm/memory/\` by hand.`;
+  return `${there}. When the person decides something about how the game works, or you settle something the code cannot show, write it there in one plain sentence. Never edit \`.heygm/notebook/\` by hand.`;
 }
 
 // i18n-exempt: a tool served to a model
-export const GAME_MEMORY_TOOL = crewmateTool({
-  name: GAME_MEMORY_TOOL_NAME,
-  label: "Game memory",
+export const GAME_NOTEBOOK_TOOL = crewmateTool({
+  name: GAME_NOTEBOOK_TOOL_NAME,
+  label: "Game notebook",
   description:
     "What was decided about this game, one page an area (combat, saving), always the newest. read: the pages named, or the list with none named. write: add or replace facts on one page, giving the revision you read (0 for a new page); helpers working on that area are told. Keep decisions and reasons, never what the code or a data file already says.",
   parameters: Type.Object({
@@ -59,9 +59,9 @@ export const GAME_MEMORY_TOOL = crewmateTool({
       }),
     ),
   }),
-  bind: ({ gameMemory }) =>
-    gameMemory &&
+  bind: ({ gameNotebook }) =>
+    gameNotebook &&
     (async (params, signal) => ({
-      text: await callWithSignal(gameMemory, [params as GameMemoryInput], signal),
+      text: await callWithSignal(gameNotebook, [params as GameNotebookInput], signal),
     })),
 });

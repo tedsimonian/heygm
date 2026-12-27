@@ -261,19 +261,19 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
         "Your heavy run 32bfca7f-d888-459c-89b7-fe6e0e183810 on Mac mini has used 8.0 processors on average over the last 5m. You declared 2. That is at least 4 times your ask, so other work there slows. If the run was not meant to spread this far, such as more workers than you planned, stop it with `heygm-load-axi cancel 32bfca7f-d888-459c-89b7-fe6e0e183810` and start it again with a limit of its own. If the work needs this many, leave it running and declare that next time. Say which in your next report. The app stopped nothing.",
     },
   ],
-  "game-memory-changed": [
+  "game-notebook-changed": [
     {
-      name: "a page of the game's memory changes under a helper at work on it",
+      name: "a page of the game's notebook changes under a helper at work on it",
       wake: {
         facts: {
-          kind: "game-memory-changed",
+          kind: "game-notebook-changed",
           area: "combat",
           by: "MOTH-4",
           lines: ["sword-damage: The sword does 14 damage. (was: The sword does 10 damage.)"],
         },
       },
       words:
-        'The game\'s memory changed under "combat", which your work touches (written by MOTH-4):\n- sword-damage: The sword does 14 damage. (was: The sword does 10 damage.)\nThis is the newest word: keep your work in line with it. If nothing you do is affected, carry on.',
+        'The game\'s notebook changed under "combat", which your work touches (written by MOTH-4):\n- sword-damage: The sword does 14 damage. (was: The sword does 10 damage.)\nThis is the newest word: keep your work in line with it. If nothing you do is affected, carry on.',
     },
   ],
   // #480 (INF-11789's plan, part 2): the lab VM's 2,960,756 kB of memory gives a

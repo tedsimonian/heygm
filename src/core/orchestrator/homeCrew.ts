@@ -22,7 +22,7 @@ import { type FeedbackHost, taskFeedback } from "../feedback/feedbackCommand";
 import type { startHomeFiles } from "../files/homeFiles";
 import { projectCommitNames } from "../forge/commitAs";
 import type { HomeForges } from "../forge/homeForges";
-import type { GameMemory } from "../game/gameMemory";
+import type { GameNotebook } from "../game/gameNotebook";
 import type { HostCapabilities } from "../host";
 import type { HomeIntegrations } from "../integrations/homeIntegrations";
 import type { IntegrationsService } from "../integrations/service";
@@ -128,7 +128,7 @@ export function startHomeCrew({
   cardStore,
   knowledge,
   story,
-  gameMemory,
+  gameNotebook,
   inbox,
   router,
   auth,
@@ -212,7 +212,7 @@ export function startHomeCrew({
   cardStore: CardStore;
   knowledge: KnowledgeService;
   story: StoryService;
-  gameMemory: GameMemory;
+  gameNotebook: GameNotebook;
   agentSql: AgentSql;
   inbox: InboxStore;
   router: HomeRouting["router"];
@@ -431,7 +431,7 @@ export function startHomeCrew({
     cardStore,
     knowledge,
     story,
-    gameMemory,
+    gameNotebook,
     agentSql,
     inbox,
     router,

@@ -750,7 +750,7 @@ export class CrewSupervisor {
         this.sessions.deliverHandover(taskId, path, name, sha256),
       knowledgeFor: (taskId) => this.toolHooks.knowledgeFor(taskId),
       approvedStoryPages: (taskId) => this.toolHooks.approvedStoryPages(taskId),
-      gameMemoryAreas: (taskId) => this.toolHooks.gameMemoryAreas(taskId),
+      gameNotebookAreas: (taskId) => this.toolHooks.gameNotebookAreas(taskId),
       backendOf: (taskId) => this.tasks.get(taskId)?.backend,
       wordsOf: (taskId) => this.appToolWordsOf(taskId),
       ruleNotesSection: (taskId) =>

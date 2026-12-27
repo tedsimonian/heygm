@@ -103,13 +103,13 @@ export const REVERSE_COST_LIMITS =
   "DROP TABLE IF EXISTS cost_holds; DROP TABLE IF EXISTS cost_limits;\n";
 /** The task markers table, undone: its one table, which names `tasks`. */
 const REVERSE_TASK_MARKERS = "DROP TABLE IF EXISTS task_markers;\n";
-const REVERSE_GAME_MEMORY = "DROP TABLE IF EXISTS game_memory_reads;\n";
+const REVERSE_GAME_NOTEBOOK = "DROP TABLE IF EXISTS game_notebook_reads;\n";
 /** Reverse a game's story (docs/story.md), which came with one migration. */
 const REVERSE_STORY =
   "DROP TABLE IF EXISTS story_books; DROP TABLE IF EXISTS story_pages; DROP TABLE IF EXISTS story_versions; DROP TABLE IF EXISTS story_suggestions; DROP TABLE IF EXISTS story_uses; DROP TABLE IF EXISTS story_on_purpose;\n";
 /** INF-1296 pieces 3 and 4's records, undone, newest first, after the later tables over them. */
 export const REVERSE_RUNNING_WORK =
-  REVERSE_GAME_MEMORY +
+  REVERSE_GAME_NOTEBOOK +
   REVERSE_STORY +
   REVERSE_TASK_MARKERS +
   REVERSE_COST_LIMITS +

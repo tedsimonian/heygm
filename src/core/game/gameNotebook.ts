@@ -2,20 +2,20 @@ import { promises as fs } from "node:fs";
 import { join } from "node:path";
 import {
   coversFile,
-  GAME_MEMORY_FOLDER,
-  GAME_MEMORY_LIMITS,
+  GAME_NOTEBOOK_FOLDER,
+  GAME_NOTEBOOK_LIMITS,
   type GameFact,
-  type GameMemoryPage,
+  type GameNotebookPage,
   gameAreaSchema,
   gameFactSchema,
-  gameMemoryPageSchema,
-} from "@shared/game/memory";
+  gameNotebookPageSchema,
+} from "@shared/game/notebook";
 import type { RepoView } from "@shared/repos";
 import { APP_GIT_IDENTITY, git } from "../workspace/git";
 import { readPlainFile, replaceFile } from "./gameFiles";
-import type { GameMemoryReads } from "./gameMemoryReads";
-import type { GameMemoryInput } from "./gameMemoryTool";
-import type { GameMemoryChangedFacts } from "./gameMemoryWakes";
+import type { GameNotebookReads } from "./gameNotebookReads";
+import type { GameNotebookInput } from "./gameNotebookTool";
+import type { GameNotebookChangedFacts } from "./gameNotebookWakes";
 
 const PAGE_MAX_BYTES = 256 * 1024;
 
@@ -30,25 +30,25 @@ Every AI helper reads it, so nobody forgets what the game is meant to be.
 - The game itself never needs this folder to run.
 `;
 
-type Page = { area: string; page: GameMemoryPage | null };
+type Page = { area: string; page: GameNotebookPage | null };
 type LiveTask = { id: string; key: string; worktreeDir?: string | null };
 
 /**
- * A game's memory (docs/game-memory.md): the one reader and writer of
- * `.heygm/memory/` in the game's own folder. A change names the revision it
+ * A game's notebook (docs/game-notebook.md): the one reader and writer of
+ * `.heygm/notebook/` in the game's own folder. A change names the revision it
  * was made from, and those at work on that area hear of it.
  */
-export class GameMemory {
+export class GameNotebook {
   private readonly games = new Set<string>();
   private readonly tails = new Map<string, Promise<unknown>>();
 
   constructor(
     private readonly deps: {
       repos: { get(id: string): RepoView | undefined };
-      reads: Pick<GameMemoryReads, "note" | "readers">;
+      reads: Pick<GameNotebookReads, "note" | "readers">;
       /** The started tasks of a project, one waiting on the person included. */
       atWork: (repoId: string) => LiveTask[];
-      tell: (taskId: string, facts: GameMemoryChangedFacts) => void;
+      tell: (taskId: string, facts: GameNotebookChangedFacts) => void;
       now: () => number;
     },
   ) {}
@@ -58,13 +58,13 @@ export class GameMemory {
     return this.games.has(repoId);
   }
 
-  /** Looks whether each project is a game: it has a path, a first version or a memory. */
+  /** Looks whether each project is a game: it has a path, a first version or a notebook. */
   async look(repoIds: readonly string[]): Promise<void> {
     await Promise.all(
       repoIds.map(async (id) => {
         const repo = this.deps.repos.get(id);
         if (repo?.kind !== "project") return;
-        const marks = ["game/journey.json", "game/vision.md", GAME_MEMORY_FOLDER];
+        const marks = ["game/journey.json", "game/vision.md", GAME_NOTEBOOK_FOLDER];
         const there = await Promise.all(marks.map((mark) => isThere(join(repo.path, mark))));
         if (there.some(Boolean)) this.games.add(id);
         else this.games.delete(id);
@@ -72,11 +72,11 @@ export class GameMemory {
     );
   }
 
-  /** The areas a game's memory has pages on. */
+  /** The areas a game's notebook has pages on. */
   async areas(repoId: string): Promise<string[]> {
     const repo = this.deps.repos.get(repoId);
     if (!repo) return [];
-    const names = await fs.readdir(join(repo.path, GAME_MEMORY_FOLDER)).catch(() => []);
+    const names = await fs.readdir(join(repo.path, GAME_NOTEBOOK_FOLDER)).catch(() => []);
     return names
       .filter((name) => name.endsWith(".json"))
       .map((name) => name.slice(0, -".json".length))
@@ -84,8 +84,8 @@ export class GameMemory {
       .sort();
   }
 
-  /** One `game_memory` call, answered in the words the model reads. */
-  answer(reader: { repoId: string; taskId: string }, input: GameMemoryInput): Promise<string> {
+  /** One `game_notebook` call, answered in the words the model reads. */
+  answer(reader: { repoId: string; taskId: string }, input: GameNotebookInput): Promise<string> {
     return input.action === "write" ? this.write(reader, input) : this.read(reader, input);
   }
 
@@ -126,7 +126,7 @@ export class GameMemory {
 
   private async read(
     reader: { repoId: string; taskId: string },
-    input: GameMemoryInput,
+    input: GameNotebookInput,
   ): Promise<string> {
     const repo = this.project(reader.repoId);
     const there = await this.areas(repo.id);
@@ -159,7 +159,7 @@ export class GameMemory {
 
   private write(
     writer: { repoId: string; taskId: string },
-    input: GameMemoryInput,
+    input: GameNotebookInput,
   ): Promise<string> {
     return this.inTurn(writer.repoId, async () => {
       const repo = this.project(writer.repoId);
@@ -177,9 +177,9 @@ export class GameMemory {
         // i18n-exempt: a tool answer served to a model
         return `Nothing written: you did not work from the newest page. ${was ? `Here it is; write again from it.\n\n${pageWords(area.data, was)}` : "There is no page yet; write it with revision 0."}`;
       }
-      if (!was && there.length >= GAME_MEMORY_LIMITS.areas)
+      if (!was && there.length >= GAME_NOTEBOOK_LIMITS.areas)
         // i18n-exempt: a tool answer served to a model
-        return `Nothing written: a game keeps at most ${GAME_MEMORY_LIMITS.areas} pages. Put it on one that is there.`;
+        return `Nothing written: a game keeps at most ${GAME_NOTEBOOK_LIMITS.areas} pages. Put it on one that is there.`;
 
       const task = this.deps.atWork(repo.id).find(({ id }) => id === writer.taskId);
       const facts = new Map((was?.facts ?? []).map((fact) => [fact.id, fact]));
@@ -204,7 +204,7 @@ export class GameMemory {
         });
         if (!fact.success)
           // i18n-exempt: a tool answer served to a model
-          return `Nothing written: each fact needs an id in lowercase words joined by hyphens, and says and why of at most ${GAME_MEMORY_LIMITS.says} characters. Refused: ${given.id}.`;
+          return `Nothing written: each fact needs an id in lowercase words joined by hyphens, and says and why of at most ${GAME_NOTEBOOK_LIMITS.says} characters. Refused: ${given.id}.`;
         facts.set(fact.data.id, fact.data);
         // i18n-exempt: a wake's line, served to a model
         lines.push(`${fact.data.id}: ${fact.data.says}${old ? ` (was: ${old.says})` : ""}`);
@@ -213,7 +213,7 @@ export class GameMemory {
       if (lines.length === 0 && JSON.stringify(files) === JSON.stringify(was?.files ?? []))
         // i18n-exempt: a tool answer served to a model
         return "Nothing to write: the page says that already.";
-      const next = gameMemoryPageSchema.safeParse({
+      const next = gameNotebookPageSchema.safeParse({
         version: 1,
         revision: (was?.revision ?? 0) + 1,
         files,
@@ -221,7 +221,7 @@ export class GameMemory {
       });
       if (!next.success)
         // i18n-exempt: a tool answer served to a model
-        return `Nothing written: a page holds at most ${GAME_MEMORY_LIMITS.facts} facts and names at most ${GAME_MEMORY_LIMITS.files} files. Merge facts that say one thing, or start another area.`;
+        return `Nothing written: a page holds at most ${GAME_NOTEBOOK_LIMITS.facts} facts and names at most ${GAME_NOTEBOOK_LIMITS.files} files. Merge facts that say one thing, or start another area.`;
 
       const folder = await this.folder(repo);
       await replaceFile(
@@ -238,7 +238,7 @@ export class GameMemory {
             exceptTaskId: writer.taskId,
             tell: (taskId) => {
               this.deps.tell(taskId, {
-                kind: "game-memory-changed",
+                kind: "game-notebook-changed",
                 area: area.data,
                 by: task?.key ?? writer.taskId,
                 lines,
@@ -262,11 +262,11 @@ export class GameMemory {
     return Promise.all(
       areas.map(async (area) => {
         const text = await readPlainFile(
-          join(repo.path, GAME_MEMORY_FOLDER, `${area}.json`),
+          join(repo.path, GAME_NOTEBOOK_FOLDER, `${area}.json`),
           PAGE_MAX_BYTES,
         ).catch(() => null);
         try {
-          const page = gameMemoryPageSchema.safeParse(JSON.parse(text ?? ""));
+          const page = gameNotebookPageSchema.safeParse(JSON.parse(text ?? ""));
           return { area, page: page.success ? page.data : null };
         } catch {
           return { area, page: null };
@@ -275,10 +275,10 @@ export class GameMemory {
     );
   }
 
-  /** The memory's folder, made with its note when absent; a link on the way could lead anywhere. */
+  /** The notebook's folder, made with its note when absent; a link on the way could lead anywhere. */
   private async folder(repo: RepoView): Promise<string> {
     let path = repo.path;
-    for (const part of GAME_MEMORY_FOLDER.split("/")) {
+    for (const part of GAME_NOTEBOOK_FOLDER.split("/")) {
       path = join(path, part);
       await fs.mkdir(path).catch((error: NodeJS.ErrnoException) => {
         if (error.code !== "EEXIST") throw error;
@@ -290,23 +290,23 @@ export class GameMemory {
     return path;
   }
 
-  /** Keeps the memory in the history of a project the app made; in a folder the person brought, their history is theirs. */
+  /** Keeps the notebook in the history of a project the app made; in a folder the person brought, their history is theirs. */
   private async keep(repo: RepoView): Promise<void> {
     if (repo.setupKind !== "init") return;
     try {
-      await git(repo.path, ["add", "--", GAME_MEMORY_FOLDER]);
+      await git(repo.path, ["add", "--", GAME_NOTEBOOK_FOLDER]);
       await git(repo.path, [
         ...APP_GIT_IDENTITY,
         "commit",
         "--only",
         "-m",
         // i18n-exempt: a commit's subject, in English like the project's others
-        "docs(game): keep the game's memory",
+        "docs(game): keep the game's notebook",
         "--",
-        GAME_MEMORY_FOLDER,
+        GAME_NOTEBOOK_FOLDER,
       ]);
     } catch (error) {
-      console.warn(`[game] could not commit the memory in ${repo.path}`, error);
+      console.warn(`[game] could not commit the notebook in ${repo.path}`, error);
     }
   }
 
@@ -330,7 +330,7 @@ const isThere = (path: string) =>
     () => false,
   );
 
-function pageWords(area: string, page: GameMemoryPage): string {
+function pageWords(area: string, page: GameNotebookPage): string {
   // i18n-exempt: a tool answer served to a model
   const files = page.files.length ? `\nFiles: ${page.files.join(", ")}` : "";
   // i18n-exempt: a tool answer served to a model

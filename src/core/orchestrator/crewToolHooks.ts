@@ -364,7 +364,7 @@ export class CrewToolHooks {
             ...this.sqlHooks(machine),
             ...this.knowledgeHooks(task, machine),
             ...this.storyHooks(task, machine),
-            ...this.gameMemoryHooks(task, machine),
+            ...this.gameNotebookHooks(task, machine),
             ...this.panelToolHooks(task, personal),
           }),
       ...this.forgeToolHooks(task),
@@ -640,23 +640,26 @@ export class CrewToolHooks {
     return { story: (input) => story.answer({ projectId, taskId: task.id }, input) };
   }
 
-  /** Its game's memory (docs/game-memory.md), for a crewmate on this computer. */
-  private gameMemoryHooks(task: TaskRuntime, machine: string): Pick<CrewmateSpec, "gameMemory"> {
-    const { gameMemory } = this.core.options;
+  /** Its game's notebook (docs/game-notebook.md), for a crewmate on this computer. */
+  private gameNotebookHooks(
+    task: TaskRuntime,
+    machine: string,
+  ): Pick<CrewmateSpec, "gameNotebook"> {
+    const { gameNotebook } = this.core.options;
     const repoId = this.storyProject(task.id, machine);
-    if (!repoId || !gameMemory?.isGame(repoId)) return {};
-    return { gameMemory: (input) => gameMemory.answer({ repoId, taskId: task.id }, input) };
+    if (!repoId || !gameNotebook?.isGame(repoId)) return {};
+    return { gameNotebook: (input) => gameNotebook.answer({ repoId, taskId: task.id }, input) };
   }
 
   /** The areas a task's game remembers; undefined where its crewmate holds no such tool. */
-  async gameMemoryAreas(taskId: string): Promise<string[] | undefined> {
-    const { gameMemory } = this.core.options;
+  async gameNotebookAreas(taskId: string): Promise<string[] | undefined> {
+    const { gameNotebook } = this.core.options;
     const repoId = this.storyProject(taskId, this.core.facts.machineOf(taskId));
-    if (!repoId || !gameMemory) return undefined;
-    const held = gameMemory.isGame(repoId);
+    if (!repoId || !gameNotebook) return undefined;
+    const held = gameNotebook.isGame(repoId);
     // A project that became a game outside the app gives its next crewmate the tool.
-    await gameMemory.look([repoId]);
-    return held ? gameMemory.areas(repoId) : undefined;
+    await gameNotebook.look([repoId]);
+    return held ? gameNotebook.areas(repoId) : undefined;
   }
 
   /** How many approved story pages a task's crewmate can read; none where it holds no story tool. */

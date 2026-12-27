@@ -43,7 +43,7 @@ export class GamePaths {
     private readonly deps: {
       repos: { list(): RepoView[]; get(id: string): RepoView | undefined };
       now?: () => Date;
-      /** Told after a game's folder is written, so its memory knows the project is a game. */
+      /** Told after a game's folder is written, so its notebook knows the project is a game. */
       written?: (repoId: string) => Promise<void>;
     },
   ) {}
