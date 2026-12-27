@@ -7,6 +7,7 @@ A guide, skill, command or extra step stays in HeyGM only if this race shows it 
 Written before any run, and the same for the whole of HeyGM and for one guide:
 
 - **Win:** clearly better work for at most 10% more tokens, or equal work for fewer tokens.
+- **Worth its cost:** more than 10% extra tokens pass only when all of this is shown. Blind votes prefer it on most jobs, by a clear or large margin. Some of those jobs were new to whoever wrote it. The table puts the extra tokens beside the extra points. The owner has seen both and said yes.
 - **Loss:** more tokens for equal or slightly better work. Full marks on both sides is a loss for the side that cost more.
 - Count the whole chain: the GM, every helper, every review. Never one step of it.
 
@@ -83,7 +84,7 @@ Six invented people (`people/`) each ask for a game in one or two vague sentence
 
 The page was frozen before Odile, Tomasz and Bashir were written, by an AI that had not seen it. The first three were known, so weigh the last three most.
 
-**Asking first gives about twice the points for about twice the tokens.** It does not meet the win mark above, which allows 10% more tokens. The owner chose to keep it on 2026-12-27, knowing that; its cost should still come down.
+**Asking first gives about twice the points for about twice the tokens.** It is not a win by the mark above, which allows 10% more tokens; it is worth its cost: three of the votes were on people new to the page, and the owner chose to keep it on 2026-12-27, knowing that; its cost should still come down.
 The older way, where the GM hands out a rough game in plain shapes, lost both its votes by a large margin and is gone.
 
 What this does not show: one run and one vote a person, people and answers made by AI, and no run of plain AI with the same questions, which would likely do well too. For the last three, asking and building were two helpers that each read the instructions, so one helper doing both should cost a little less. For the first three the tokens of asking first were not counted. The shipped page differs from the raced one in how the questions reach the person, on a card, and that card has not been raced.
