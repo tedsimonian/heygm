@@ -132,7 +132,7 @@ for (const size of UI_SIZES) {
       await page.evaluate(() =>
         window.heygm.settings.setLayout({
           collapsedPanels: { activity: false, now: false },
-          hiddenPanels: { activity: false, now: false },
+          hiddenPanels: { activity: false, now: false, automation: false },
           newsAsCards: true,
           placements: {},
         }),
@@ -616,7 +616,7 @@ for (const size of ROOM_SIZES) {
       await page.evaluate(() =>
         window.heygm.settings.setLayout({
           collapsedPanels: { activity: false, now: false },
-          hiddenPanels: { activity: false, now: false },
+          hiddenPanels: { activity: false, now: false, automation: false },
           newsAsCards: true,
           placements: {},
         }),
@@ -732,7 +732,7 @@ for (const size of ROOM_SIZES) {
           (open) =>
             window.heygm.settings.setLayout({
               collapsedPanels: { activity: open !== "activity", now: open !== "now" },
-              hiddenPanels: { activity: false, now: false },
+              hiddenPanels: { activity: false, now: false, automation: false },
               newsAsCards: true,
               placements: {},
             }),
@@ -871,7 +871,7 @@ test("a short window's full right rail settles with Tasks folded beside the main
               notes: true,
               links: true,
             },
-            hiddenPanels: { activity: false, now: false },
+            hiddenPanels: { activity: false, now: false, automation: false },
             newsAsCards: true,
             placements: {},
           }),
@@ -968,7 +968,7 @@ test("the Activity panel stays still while the main message grows in a 1200 × 8
     await page.evaluate(() =>
       window.heygm.settings.setLayout({
         collapsedPanels: { activity: false, usage: true },
-        hiddenPanels: { activity: false, now: false },
+        hiddenPanels: { activity: false, now: false, automation: false },
         newsAsCards: true,
         placements: {},
       }),
@@ -1022,7 +1022,7 @@ test("two tall header stacks leave the right rail's headers on the rail", async 
   // window draws sixteen panels' pages at once, and Tasks would come after the headers here.
   new SettingsStore(db).setLayout({
     collapsedPanels: {},
-    hiddenPanels: { activity: false, now: false },
+    hiddenPanels: { activity: false, now: false, automation: false },
     newsAsCards: true,
     placements: {},
   });
@@ -1041,7 +1041,7 @@ test("two tall header stacks leave the right rail's headers on the rail", async 
       }
       return window.heygm.settings.setLayout({
         collapsedPanels: collapsed,
-        hiddenPanels: { activity: false, now: false },
+        hiddenPanels: { activity: false, now: false, automation: false },
         newsAsCards: true,
         placements: {},
       });
@@ -1091,7 +1091,7 @@ test("a rail with no room for headers above the main message keeps them, without
       for (let i = 1; i <= 4; i += 1) collapsed[`right${i}`] = true;
       return window.heygm.settings.setLayout({
         collapsedPanels: collapsed,
-        hiddenPanels: { activity: false, now: false },
+        hiddenPanels: { activity: false, now: false, automation: false },
         newsAsCards: true,
         placements: {},
       });
@@ -1190,7 +1190,7 @@ test("a rail keeps its body open when the other rail's headers partly gather int
       for (let i = 1; i <= 5; i += 1) collapsed[`lefttop${i}`] = true;
       return window.heygm.settings.setLayout({
         collapsedPanels: collapsed,
-        hiddenPanels: { activity: false, now: false },
+        hiddenPanels: { activity: false, now: false, automation: false },
         newsAsCards: true,
         placements: {},
       });
@@ -1261,7 +1261,7 @@ test("headers only beside the main message leave the other rail's body open", as
       for (let i = 1; i <= 8; i += 1) collapsed[`left${i}`] = true;
       return window.heygm.settings.setLayout({
         collapsedPanels: collapsed,
-        hiddenPanels: { activity: false, now: false },
+        hiddenPanels: { activity: false, now: false, automation: false },
         newsAsCards: true,
         placements: {},
       });
@@ -1310,7 +1310,7 @@ test("a header-only rail keeps the create-panel invitation at its top, in reach"
     await page.evaluate(() =>
       window.heygm.settings.setLayout({
         collapsedPanels: { activity: false, now: true, automation: true },
-        hiddenPanels: { activity: false, now: false },
+        hiddenPanels: { activity: false, now: false, automation: false },
         newsAsCards: true,
         placements: {},
       }),

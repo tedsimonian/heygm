@@ -7025,6 +7025,7 @@ public enum PhoneMessages {
     public static func `settingsAutomationTurnOnLabel`() -> String { PhoneWords.format("settingsAutomationTurnOnLabel", []) }
     public static func `settingsAutomationTurnOnQuestion`() -> String { PhoneWords.format("settingsAutomationTurnOnQuestion", []) }
     public static func `settingsAutomationUnreadable`() -> String { PhoneWords.format("settingsAutomationUnreadable", []) }
+    public static func `settingsAutomationUnsaved`() -> String { PhoneWords.format("settingsAutomationUnsaved", []) }
     public static func `settingsAutomationUpdateForTimes`() -> String { PhoneWords.format("settingsAutomationUpdateForTimes", []) }
     public static func `settingsAutomationUpdateHomeForTimes`() -> String { PhoneWords.format("settingsAutomationUpdateHomeForTimes", []) }
     public static func `settingsAutomationUseOnNote`() -> String { PhoneWords.format("settingsAutomationUseOnNote", []) }
@@ -18234,6 +18235,7 @@ extension PhoneWords {
         "settingsAutomationTurnOnLabel": [],
         "settingsAutomationTurnOnQuestion": [],
         "settingsAutomationUnreadable": [],
+        "settingsAutomationUnsaved": [],
         "settingsAutomationUpdateForTimes": [],
         "settingsAutomationUpdateHomeForTimes": [],
         "settingsAutomationUseOnNote": [],

@@ -85,4 +85,14 @@
   .fm-wrapped-door > span {
     display: none;
   }
+  /* The closed pill keeps its name in the room beside the words; the studio's facts say its counts. */
+  [data-topbar] [data-project-focus="closed"],
+  [data-topbar] [data-project-focus="closed"] .fm-pf-pill {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  [data-topbar] [data-project-focus="closed"] .fm-pf-n {
+    display: none;
+  }
 }

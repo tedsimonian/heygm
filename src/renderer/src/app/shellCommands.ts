@@ -797,7 +797,7 @@ export function openCrewModels(): void {
         "subscriptions",
         accounts.length > 0
           ? '[aria-controls="fm-subs-models-panel"]'
-          : '[data-setting="firstmate-model"] select',
+          : '[data-setting="firstmate-model"] select:enabled',
       ),
     );
 }

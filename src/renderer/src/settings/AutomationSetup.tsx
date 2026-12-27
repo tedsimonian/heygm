@@ -143,8 +143,6 @@ export function AutomationSetup({
   onDeleted: () => void;
 }) {
   const [form, setForm] = useState(() => unsavedOf(rule) ?? initial);
-  // What was typed before leaving is back, so the person can also start clean.
-  const [cameBack] = useState(() => unsavedOf(rule) !== undefined);
   const page = useRef<HTMLFormElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [review, setReview] = useState<Review | null>(null);
@@ -209,7 +207,9 @@ export function AutomationSetup({
 
   // A refused press puts the keyboard on what is missing, once the form takes keys again.
   const [trouble, setTrouble] = useState(0);
-  const lacking = typeof spec === "string" ? "when" : form.prompt.trim() ? null : "prompt";
+  const passed = shown !== null && !shown.refused && shown.dates.length === 0;
+  const lacking =
+    typeof spec === "string" ? "when" : !form.prompt.trim() ? "prompt" : passed ? "time" : null;
   // biome-ignore lint/correctness/useExhaustiveDependencies: only a refusal moves the keyboard
   useEffect(() => {
     if (trouble === 0) return;
@@ -221,7 +221,9 @@ export function AutomationSetup({
         ? promptRef.current
         : lacking === "when"
           ? (when?.[1] ?? when?.[0])
-          : enableRef.current;
+          : lacking === "time"
+            ? when?.[when.length - 1]
+            : enableRef.current;
     if (target) focusWithRing(target);
   }, [trouble]);
 
@@ -269,6 +271,9 @@ export function AutomationSetup({
         request.spec,
         rule ? { rule: rule.id } : undefined,
       );
+      // A time that has passed is changed here; the next page could only refuse it.
+      if (request.spec.kind !== "event" && next.length === 0)
+        throw new Error(m.settingsAutomationPassed());
       setReview({
         save: request,
         spec: request.spec,
@@ -513,7 +518,7 @@ export function AutomationSetup({
                 {m.settingsAutomationSaveDraft()}
               </Button>
             )}
-            {cameBack && changed && (
+            {changed && (
               <Button
                 type="button"
                 variant="ghost"

@@ -58,6 +58,9 @@
   color: var(--fg-3);
   font-size: var(--text-sm);
 }
+.fm-job small[data-unsaved] {
+  color: var(--fg-1);
+}
 .fm-job small[data-bad] {
   color: var(--danger);
 }

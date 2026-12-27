@@ -203,9 +203,16 @@ The page has four parts, each holding its own actions.
   which opens what the rule will do in place;
   it opens by itself for a rule with further times.
   What your GM should do is a box to type in, talk to or add files to (`TextBox`); a file goes in as its place on the computer, since the job runs later.
-  Words not saved yet stay while the window is open, however the person leaves (`automationUnsaved.ts`), and the list's button then says Go on with your new job.
+  Words not saved yet stay while the window is open,
+  however the person leaves (`automationUnsaved.ts`),
+  and the list's button then says Go on with your new job;
+  a saved job left with changes says so under its name.
   A refused press puts the keyboard on what is missing.
-  The foot has Save, lit once something changed, and Discard changes, or a draft's Turn on… and Save draft, with Delete at the far end asking once as Delete for good.
+  The foot has Save,
+  lit once something changed,
+  and Discard changes,
+  or a draft's Turn on… and Save draft (with Discard changes too once something is typed),
+  with Delete at the far end asking once as Delete for good.
 - **History** and **Notes**, each its own tab beside Setup, one Tab stop moved between with the arrow keys.
   Every tab stays drawn while another is shown, so unsaved edits survive a switch; a new automation, not saved yet, has Setup alone.
 

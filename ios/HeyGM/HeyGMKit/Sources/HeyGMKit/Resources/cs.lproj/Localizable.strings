@@ -6768,6 +6768,7 @@
 "settingsAutomationTurnOnLabel" = "Zapnout tuto automatizaci";
 "settingsAutomationTurnOnQuestion" = "Zapnout tento úkol?";
 "settingsAutomationUnreadable" = "Vaše automatizace teď nejde načíst.";
+"settingsAutomationUnsaved" = "Změny nejsou uložené";
 "settingsAutomationUpdateForTimes" = "Tato automatizace běží několikrát denně, což tato verze aplikace neumí zobrazit. Chcete-li ji změnit, aktualizujte aplikaci.";
 "settingsAutomationUpdateHomeForTimes" = "Než automatizaci nastavíte několik časů denně, aktualizujte aplikaci HeyGM na počítači, kde žije váš GM.";
 "settingsAutomationUseOnNote" = "Volba „Použít pro“ jeho integrace v Nastavení → Integrace projekt tohoto pravidla vylučuje, takže pravidlo nečte žádné události, dokud „Použít pro“ projekt neuvede nebo se pravidlo nepřesune do uvedeného projektu.";
