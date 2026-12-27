@@ -3,7 +3,13 @@ import { dirname, join } from "node:path";
 import { ENGINE_IDS } from "@shared/engines";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { enginesNotChecked, findEngine, findEngines, versionInPath } from "./findEngines";
+import {
+  enginesNotChecked,
+  findEngine,
+  findEngines,
+  versionInPath,
+  versionSaid,
+} from "./findEngines";
 
 function program(file: string): string {
   mkdirSync(dirname(file), { recursive: true });
@@ -64,6 +70,42 @@ describe("finding engines", () => {
     expect(
       await findEngine("defold", { ...look, pointed: { defold: join(home, "gone") } }),
     ).toMatchObject({ state: "missing", path: null, pointed: false });
+  });
+
+  it("finds Unreal's editor deep inside the folder it was unpacked into", async () => {
+    const home = scratchDir("engines-");
+    const editor = program(join(home, "Unreal 5.6/Engine/Binaries/Linux/UnrealEditor"));
+    for (const pointed of [home, join(home, "Unreal 5.6")])
+      expect(
+        await findEngine("unreal", {
+          platform: "linux",
+          env: { PATH: "" },
+          home: scratchDir("engines-"),
+          pointed: { unreal: pointed },
+        }),
+      ).toMatchObject({ state: "found", path: editor, pointed: true });
+  });
+
+  it("finds MonoGame's .NET only when it can build, not when it only runs programs", async () => {
+    const bin = scratchDir("engines-");
+    const dotnet = program(join(bin, "dotnet"));
+    const look = { platform: "linux" as const, env: { PATH: bin }, home: bin };
+    expect(await findEngine("monogame", { ...look, version: noVersion })).toMatchObject({
+      state: "missing",
+      path: null,
+    });
+    expect(
+      await findEngine("monogame", { ...look, version: () => Promise.resolve("10.0.101") }),
+    ).toMatchObject({ state: "found", path: dotnet, version: "10.0.101" });
+  });
+
+  it("reads a version from a program's own answer", () => {
+    expect(versionSaid("8.0.404 [/usr/share/dotnet/sdk]\n10.0.101 [/usr/share/dotnet/sdk]\n")).toBe(
+      "10.0.101",
+    );
+    expect(versionSaid("LOVE 11.5 (Mysterious Mysteries)\n")).toBe("11.5");
+    expect(versionSaid("cargo 1.91.0 (ea2d97820 2026-10-10)\n")).toBe("1.91.0");
+    expect(versionSaid("")).toBeNull();
   });
 
   it("does not take a file that cannot run", async () => {

@@ -976,6 +976,10 @@
     <string name="cardConsentKeeps">保存</string>
     <string name="cardConsentKeepsLittle">少量自己的数据</string>
     <string name="cardConsentKeepsUpTo">最多 %1$s 自己的数据</string>
+    <string name="cardConsentLeavesOut">未采用</string>
+    <string name="cardConsentLeavesOutFiles">HeyGM 不接受的文件类型：%1$s</string>
+    <string name="cardConsentLeavesOutParts">只有其他工具会用的部分：%1$s</string>
+    <string name="cardConsentLeavesOutSkills">HeyGM 无法使用的技能：%1$s</string>
     <string name="cardConsentListed">在社区中列为 %1$s，版本 %2$s</string>
     <string name="cardConsentListedGuidance">你的 GM 和船员会遵循它的指导。</string>
     <string name="cardConsentMoves">操作</string>
@@ -985,6 +989,8 @@
     <string name="cardConsentNothingOfYours">不读取你的内容</string>
     <string name="cardConsentPanelNote">它不在应用中运行自己的代码，也不会把任何内容发出%1$s。</string>
     <string name="cardConsentPanelNoteThrough">它不在应用中运行自己的代码，除通过这些集成外，也不会把任何内容发出%1$s。</string>
+    <string name="cardConsentPrograms">程序</string>
+    <string name="cardConsentProgramsNote">HeyGM 不会自行启动其中的程序，但船员可能会在技能要求时运行它们。只有信任作者时才添加。</string>
     <string name="cardConsentReaches">适用范围</string>
     <string name="cardConsentReachesAll">所有项目和你的个人工作区</string>
     <string name="cardConsentReachesNamed">它指定的项目</string>
@@ -1001,6 +1007,13 @@
     <plurals name="cardConsentShowsPanels">
         <item quantity="other">显示面板</item>
     </plurals>
+    <string name="cardConsentSkills">技能</string>
+    <string name="cardConsentSkillsAlready">你已有同名技能，将继续使用你现有的：%1$s</string>
+    <string name="cardConsentTokens">Token</string>
+    <string name="cardConsentTokensHigh">这有点多。只添加你需要的技能会更省。</string>
+    <string name="cardConsentTokensValue">每次船员开始工作约 %1$s，即使没用到任何技能</string>
+    <string name="cardConsentTools">外部工具</string>
+    <string name="cardConsentToolsList">%1$s。HeyGM 不会自行连接它们。请在“设置 → 集成”中添加你想要的。</string>
     <string name="cardConsentTurnBackOn">你可以重新开启它。</string>
     <string name="cardConsentTurnsOff">关闭</string>
     <string name="cardConsentTurnsOffInProject">仅限 %1$s 的任务，且只在此操作手册开启期间。</string>
@@ -3112,6 +3125,7 @@
     <string name="gameReadyMissing">我在常见的位置没有找到它。它可能在别的地方。</string>
     <string name="gameReadyNeeds">%1$s 需要 %2$s，所以我会找 %2$s。</string>
     <string name="gameReadyOther">我还没有这个引擎的指南。我会先读它的手册，再做一个很小的测试。你的剧情、美术和声音计划适用于任何引擎。</string>
+    <string name="gameReadyStuck">我卡住了，帮帮我</string>
     <string name="gameReadyTeach">教我怎么安装</string>
     <string name="gameReadyTitle">你的电脑上有 %1$s 吗？</string>
     <string name="gameReadyUnknown">我不知道这个引擎通常放在哪里。</string>
@@ -5455,6 +5469,8 @@
     <string name="playtestFailed">未通过</string>
     <string name="playtestGet">获取</string>
     <string name="playtestGetLabel">%1$s：获取</string>
+    <string name="playtestHow">如何安装</string>
+    <string name="playtestHowLabel">%1$s：如何安装</string>
     <string name="playtestInstalled">已安装</string>
     <string name="playtestLatest">最近的测试</string>
     <string name="playtestLook">查找游戏引擎</string>
@@ -5468,6 +5484,21 @@
     <string name="playtestScreen">隐藏屏幕（Xvfb）</string>
     <string name="playtestScreenNote">Linux 游戏在隐藏屏幕上测试。请用系统的软件工具安装 Xvfb，然后重新查找。</string>
     <string name="playtestSection">游戏测试</string>
+    <string name="playtestStepAbsent">%1$s 不能在 Linux 上运行。请使用 Windows 电脑，或选择其他引擎。</string>
+    <string name="playtestStepAllow">允许运行下载的文件：右键点击它，打开“属性”，开启作为程序运行。</string>
+    <string name="playtestStepChoose">回到这里，按“%1$s”，选择它所在的文件夹。</string>
+    <string name="playtestStepChooseThere">在那台电脑的 HeyGM 中按“%1$s”，选择它所在的文件夹。</string>
+    <string name="playtestStepCommand">打开终端并输入：%1$s</string>
+    <string name="playtestStepFile">按“%1$s”，获取“%2$s”。</string>
+    <string name="playtestStepFollow">按“%1$s”，按照页面上适合这台电脑的步骤操作。</string>
+    <string name="playtestStepLook">回到这里，按“%1$s”。</string>
+    <string name="playtestStepOpen">打开下载的文件，按照步骤操作。</string>
+    <string name="playtestStepPage">按“%1$s”，获取适合这台电脑的版本。</string>
+    <string name="playtestStepPress">在 %2$s 中选择 %1$s。</string>
+    <string name="playtestStepRestart">完全关闭 HeyGM，然后重新打开。</string>
+    <string name="playtestStepSignIn">打开 %1$s 并登录。</string>
+    <string name="playtestStepUbuntu">在 Ubuntu 上，打开终端并输入：%1$s</string>
+    <string name="playtestStepUnpack">把下载的文件解压到一个你想保留的文件夹。</string>
     <string name="policyAsksFirst">先询问</string>
     <string name="policyCareBound">本地合并使用默认把关；拉取请求仍然要求谨慎把关。</string>
     <string name="policyHelper">请让你的 GM 为此任务更改这些设置。</string>
@@ -8900,6 +8931,14 @@
     <string name="settingsPlaceWordsStopCommand">退出, 结束, 关闭, 后台</string>
     <string name="settingsPlaceWordsTheme">深色, 浅色, 模式, 颜色</string>
     <string name="settingsPlaceWordsUpdateChannel">Alpha, 稳定版, 测试版, 更新</string>
+    <string name="settingsPluginsAdd">添加技能或插件</string>
+    <string name="settingsPluginsAddButton">检查</string>
+    <string name="settingsPluginsAddField">网址或文件夹</string>
+    <string name="settingsPluginsAddHelp">粘贴网址，或 GM 所在电脑上某个文件夹的完整路径。HeyGM 会检查它，告诉你它带来什么，在你同意之前不会添加任何东西。</string>
+    <string name="settingsPluginsAsked">已检查。它的卡片正在主页等你回答。</string>
+    <string name="settingsPluginsNotAdded">没有添加任何东西。%1$s</string>
+    <string name="settingsPluginsUnread">请输入网址、GitHub 上的 owner/repository，或完整的文件夹路径。</string>
+    <string name="settingsPluginsUpdated">已更新。新版本没有提出新的要求。</string>
     <string name="settingsPolicyAddress">策略地址</string>
     <string name="settingsPolicyAddressAnswered">上次应答 %1$s。</string>
     <string name="settingsPolicyAddressApplied">已应用</string>

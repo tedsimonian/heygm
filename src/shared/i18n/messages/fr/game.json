@@ -257,6 +257,7 @@
   "gameReadyMissing": "Je ne l’ai pas trouvé aux endroits habituels. Il est peut-être ailleurs.",
   "gameReadyNeeds": "{engine} a besoin de {tool}, donc je cherche {tool}.",
   "gameReadyOther": "Je n’ai pas encore de guide pour ce moteur. Je lirai d’abord son manuel et ferai un tout petit test. Vos plans d’histoire, de graphismes et de son vont avec tous les moteurs.",
+  "gameReadyStuck": "Je suis bloqué, aide-moi",
   "gameReadyTeach": "Me montrer comment l’installer",
   "gameReadyTitle": "{engine} est-il sur votre ordinateur ?",
   "gameReadyUnknown": "Je ne sais pas où ce moteur se trouve d’habitude.",

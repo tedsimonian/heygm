@@ -1,0 +1,35 @@
+{
+  "name": "Crossing the Sands",
+  "answers": {
+    "way": "idea",
+    "levels": {
+      "design": "never",
+      "code": "never",
+      "art": "never",
+      "release": "never"
+    },
+    "purpose": "fun",
+    "hours": "few",
+    "platforms": [
+      "web"
+    ],
+    "gameLanguages": [
+      "en"
+    ],
+    "pitch": "A game about crossing the tidal sands on foot, where each attempt is different and you begin again when you fail.",
+    "genre": "roguelike_survival2d",
+    "feelings": [
+      "curious",
+      "tense"
+    ],
+    "features": [],
+    "retry": "You begin again from the start, and the next attempt is different.",
+    "size": "tiny",
+    "look": "2d",
+    "work": "agent",
+    "language": "none",
+    "engine": {
+      "kind": "none"
+    }
+  }
+}

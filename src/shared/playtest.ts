@@ -276,6 +276,8 @@ export const playtestViewSchema = z.strictObject({
   /** The person let the app look for engines here. */
   mayLook: z.boolean(),
   engines: z.array(engineHereSchema),
+  /** The computer's system, which says how to install an engine; null where the app has no guide. */
+  system: z.enum(["windows", "linux"]).nullable(),
   /** What a Linux game's hidden screen needs is missing; null where no Linux game is tested. */
   linuxScreen: z.enum(["found", "missing"]).nullable(),
   /** Games waiting for the person's yes, oldest first. */

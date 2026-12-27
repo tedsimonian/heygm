@@ -1021,6 +1021,10 @@
     <string name="cardConsentKeeps">Keeps</string>
     <string name="cardConsentKeepsLittle">A little data of its own</string>
     <string name="cardConsentKeepsUpTo">Up to %1$s of data of its own</string>
+    <string name="cardConsentLeavesOut">Left out</string>
+    <string name="cardConsentLeavesOutFiles">Files of a kind HeyGM does not take: %1$s</string>
+    <string name="cardConsentLeavesOutParts">Parts only other tools use: %1$s</string>
+    <string name="cardConsentLeavesOutSkills">Skills HeyGM cannot use: %1$s</string>
     <string name="cardConsentListed">Listed in Community as %1$s, version %2$s</string>
     <string name="cardConsentListedGuidance">Your GM and crew will follow its guidance.</string>
     <string name="cardConsentMoves">Moves</string>
@@ -1030,6 +1034,8 @@
     <string name="cardConsentNothingOfYours">Nothing of yours</string>
     <string name="cardConsentPanelNote">It runs no code of its own in the app and sends nothing off %1$s.</string>
     <string name="cardConsentPanelNoteThrough">It runs no code of its own in the app and sends nothing off %1$s except through those integrations.</string>
+    <string name="cardConsentPrograms">Programs</string>
+    <string name="cardConsentProgramsNote">HeyGM starts none of its programs by itself, but your crew may run them when a skill says to. Add it only if you trust its maker.</string>
     <string name="cardConsentReaches">Reaches</string>
     <string name="cardConsentReachesAll">Every project and your personal workspace</string>
     <string name="cardConsentReachesNamed">The projects it names</string>
@@ -1049,6 +1055,13 @@
         <item quantity="one">Shows a panel</item>
         <item quantity="other">Shows panels</item>
     </plurals>
+    <string name="cardConsentSkills">Skills</string>
+    <string name="cardConsentSkillsAlready">You already have skills with these names, and yours stay in use: %1$s</string>
+    <string name="cardConsentTokens">Tokens</string>
+    <string name="cardConsentTokensHigh">That is a lot. Adding only the skills you need costs less.</string>
+    <string name="cardConsentTokensValue">About %1$s each time a crewmate starts, even when no skill is used</string>
+    <string name="cardConsentTools">Outside tools</string>
+    <string name="cardConsentToolsList">%1$s. HeyGM does not connect these by itself. Add the ones you want in Settings → Integrations.</string>
     <string name="cardConsentTurnBackOn">You can turn it back on.</string>
     <string name="cardConsentTurnsOff">Turns off</string>
     <string name="cardConsentTurnsOffInProject">Only for the tasks of %1$s, while this is on.</string>
@@ -3216,6 +3229,7 @@
     <string name="gameReadyMissing">I did not find it in the usual places. It may be somewhere else.</string>
     <string name="gameReadyNeeds">%1$s needs %2$s, so I look for %2$s.</string>
     <string name="gameReadyOther">I have no guide for this engine yet. I will read its manual and try a tiny test first. Your story, art and sound plans work with any engine.</string>
+    <string name="gameReadyStuck">I am stuck, help me</string>
     <string name="gameReadyTeach">Show me how to install it</string>
     <string name="gameReadyTitle">Is %1$s on your computer?</string>
     <string name="gameReadyUnknown">I do not know where this engine is usually kept.</string>
@@ -5627,6 +5641,8 @@
     <string name="playtestFailed">Failed</string>
     <string name="playtestGet">Get it</string>
     <string name="playtestGetLabel">%1$s: get it</string>
+    <string name="playtestHow">How to install it</string>
+    <string name="playtestHowLabel">%1$s: how to install it</string>
     <string name="playtestInstalled">Installed</string>
     <string name="playtestLatest">Latest tests</string>
     <string name="playtestLook">Look for game engines</string>
@@ -5640,6 +5656,21 @@
     <string name="playtestScreen">Hidden screen (Xvfb)</string>
     <string name="playtestScreenNote">Linux games are tested on a hidden screen. Install Xvfb with your system\'s software tool, then look again.</string>
     <string name="playtestSection">Game tests</string>
+    <string name="playtestStepAbsent">%1$s does not run on Linux. Use a Windows computer or pick another engine.</string>
+    <string name="playtestStepAllow">Let the downloaded file run: right-click it, open Properties and turn on running it as a program.</string>
+    <string name="playtestStepChoose">Come back here, press “%1$s” and pick the folder it is in.</string>
+    <string name="playtestStepChooseThere">At that computer, press “%1$s” in HeyGM and pick the folder it is in.</string>
+    <string name="playtestStepCommand">Open a terminal and type: %1$s</string>
+    <string name="playtestStepFile">Press “%1$s” and get “%2$s”.</string>
+    <string name="playtestStepFollow">Press “%1$s” and follow the page\'s steps for this computer.</string>
+    <string name="playtestStepLook">Come back here and press “%1$s”.</string>
+    <string name="playtestStepOpen">Open the file you downloaded and follow its steps.</string>
+    <string name="playtestStepPage">Press “%1$s” and get the version for this computer.</string>
+    <string name="playtestStepPress">In %2$s, choose %1$s.</string>
+    <string name="playtestStepRestart">Close HeyGM completely and open it again.</string>
+    <string name="playtestStepSignIn">Open %1$s and sign in.</string>
+    <string name="playtestStepUbuntu">On Ubuntu, open a terminal and type: %1$s</string>
+    <string name="playtestStepUnpack">Unpack the download into a folder you want to keep.</string>
     <string name="policyAsksFirst">Asks first</string>
     <string name="policyCareBound">Local merge uses Default rigor; Careful remains requested for pull requests.</string>
     <string name="policyHelper">Ask your GM to change these for this task.</string>
@@ -9186,6 +9217,14 @@
     <string name="settingsPlaceWordsStopCommand">quit, end, shut down, background</string>
     <string name="settingsPlaceWordsTheme">dark, light, mode, colors</string>
     <string name="settingsPlaceWordsUpdateChannel">alpha, stable, beta, updates</string>
+    <string name="settingsPluginsAdd">Add a skill or plugin</string>
+    <string name="settingsPluginsAddButton">Check it</string>
+    <string name="settingsPluginsAddField">Web address or folder</string>
+    <string name="settingsPluginsAddHelp">Paste a web address, or the full path of a folder on the computer where your GM lives. HeyGM checks it, shows you what it brings, and adds nothing until you say yes.</string>
+    <string name="settingsPluginsAsked">Checked. Its card is waiting for your answer on Home.</string>
+    <string name="settingsPluginsNotAdded">Nothing was added. %1$s</string>
+    <string name="settingsPluginsUnread">Type a web address, owner/repository on GitHub, or a full folder path.</string>
+    <string name="settingsPluginsUpdated">Updated. The new version asks for nothing new.</string>
     <string name="settingsPolicyAddress">Policy address</string>
     <string name="settingsPolicyAddressAnswered">Last answered %1$s.</string>
     <string name="settingsPolicyAddressApplied">Applied</string>

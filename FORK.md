@@ -24,6 +24,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Game art and sound.** Added the asset folder, its checks and license records, the limit for paid jobs, and the import into engines (`docs/game-assets.md`).
 - **Game languages.** Added our own skill, `game-languages`, with a checker for a game's translation files.
 - **Multiplayer and balance.** Added our own skills, `game-multiplayer` with a bad internet tester and `game-balance` with a match results checker.
+- **Plugins from other AI tools.** Settings → Runbooks takes the address of a skill or plugin made for another AI tool, shows what it brings and what it costs in tokens, and adds it after a yes (`docs/runbooks.md`, "Skills and plugins from other tools").
 - **Game tools.** Settings → Integrations has buttons for Unity, Unreal Engine, Godot, Blender, PixelLab, Tripo, ElevenLabs and Meshy. Actions that may cost money ask first, unless a listed price fits the person's limit for paid jobs (`docs/integrations.md`, "Game tools" and "Paid actions").
 
 ## Not changed yet

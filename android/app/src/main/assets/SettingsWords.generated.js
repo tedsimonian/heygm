@@ -24244,6 +24244,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     asks: array(cardSectionAskSchema).max(8).optional()
   });
+  const RUNBOOK_PROGRAMS_MAX = 200;
+  const RUNBOOK_TOOLS_MAX = 20;
+  const runbookToolSchema = strictObject({
+    name: string().regex(/^[a-z][a-z0-9-]{0,63}$/),
+    runs: string().min(1).max(2048).optional()
+  });
   const runbookIdSchema = string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
   function projectRunbookIdSchema() {
     return string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*@[A-Za-z0-9_-]{1,64}$/);
@@ -24265,6 +24271,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crew: union([runbookSectionSchema, array(runbookSectionSchema)]).optional(),
     skills: string().optional(),
     parts: string().optional(),
+    /**
+     * The programs its skills hold, each named so the add card can show it
+     * (docs/runbooks.md, "Programs in a skill"): the app starts none of them.
+     */
+    programs: array(string().min(1)).max(RUNBOOK_PROGRAMS_MAX).optional(),
+    tools: array(runbookToolSchema).max(RUNBOOK_TOOLS_MAX).optional(),
     projects: array(string()).optional(),
     /**
      * Patterns of file names: the crew sections and skills reach only a task
@@ -24386,6 +24398,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     project: projectRunbookViewSchema().optional()
   });
+  discriminatedUnion("state", [
+    strictObject({ state: literal("asked") }),
+    strictObject({ state: literal("updated") }),
+    strictObject({ state: literal("unread") }),
+    strictObject({ state: literal("not-added"), reason: string() })
+  ]);
   record(string(), boolean());
   strictObject({
     name: string().regex(/^[a-zA-Z0-9_-]+$/),

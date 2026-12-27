@@ -882,6 +882,10 @@ cardConsentGuidanceOnly
 cardConsentKeeps		
 cardConsentKeepsLittle		
 cardConsentKeepsUpTo	size	
+cardConsentLeavesOut		
+cardConsentLeavesOutFiles	list	
+cardConsentLeavesOutParts	list	
+cardConsentLeavesOutSkills	list	
 cardConsentListed	listing,version	
 cardConsentListedGuidance		
 cardConsentMoves		
@@ -891,6 +895,8 @@ cardConsentMovesValue
 cardConsentNothingOfYours		
 cardConsentPanelNote	here	
 cardConsentPanelNoteThrough	here	
+cardConsentPrograms		
+cardConsentProgramsNote		
 cardConsentReaches		
 cardConsentReachesAll		
 cardConsentReachesNamed		
@@ -901,6 +907,13 @@ cardConsentReadsNothing
 cardConsentRunbookPanels	count,here	count
 cardConsentRunbookPanelsThrough	count,here	count
 cardConsentShowsPanels	count	count
+cardConsentSkills		
+cardConsentSkillsAlready	list	
+cardConsentTokens		
+cardConsentTokensHigh		
+cardConsentTokensValue	amount	
+cardConsentTools		
+cardConsentToolsList	list	
 cardConsentTurnBackOn		
 cardConsentTurnsOff		
 cardConsentTurnsOffInProject	project	
@@ -2900,6 +2913,7 @@ gameReadyLooking
 gameReadyMissing		
 gameReadyNeeds	engine,tool	
 gameReadyOther		
+gameReadyStuck		
 gameReadyTeach		
 gameReadyTitle	engine	
 gameReadyUnknown		
@@ -5107,6 +5121,8 @@ playtestError
 playtestFailed		
 playtestGet		
 playtestGetLabel	engine	
+playtestHow		
+playtestHowLabel	engine	
 playtestInstalled		
 playtestLatest		
 playtestLook		
@@ -5120,6 +5136,21 @@ playtestPassed
 playtestScreen		
 playtestScreenNote		
 playtestSection		
+playtestStepAbsent	engine	
+playtestStepAllow		
+playtestStepChoose	button	
+playtestStepChooseThere	button	
+playtestStepCommand	command	
+playtestStepFile	button,file	
+playtestStepFollow	button	
+playtestStepLook	button	
+playtestStepOpen		
+playtestStepPage	button	
+playtestStepPress	path,program	
+playtestStepRestart		
+playtestStepSignIn	program	
+playtestStepUbuntu	command	
+playtestStepUnpack		
 policyAsksFirst		
 policyCareBound		
 policyHelper		
@@ -8324,6 +8355,14 @@ settingsPlaceWordsStartAtLogin
 settingsPlaceWordsStopCommand		
 settingsPlaceWordsTheme		
 settingsPlaceWordsUpdateChannel		
+settingsPluginsAdd		
+settingsPluginsAddButton		
+settingsPluginsAddField		
+settingsPluginsAddHelp		
+settingsPluginsAsked		
+settingsPluginsNotAdded	reason	
+settingsPluginsUnread		
+settingsPluginsUpdated		
 settingsPolicyAddress		
 settingsPolicyAddressAnswered	when	
 settingsPolicyAddressApplied		

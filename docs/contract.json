@@ -87374,6 +87374,20 @@
               ]
             }
           },
+          "system": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "windows",
+                  "linux"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "linuxScreen": {
             "anyOf": [
               {
@@ -87551,6 +87565,7 @@
         "required": [
           "mayLook",
           "engines",
+          "system",
           "linuxScreen",
           "asks",
           "games",
@@ -87659,6 +87674,20 @@
               ]
             }
           },
+          "system": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "windows",
+                  "linux"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "linuxScreen": {
             "anyOf": [
               {
@@ -87836,6 +87865,7 @@
         "required": [
           "mayLook",
           "engines",
+          "system",
           "linuxScreen",
           "asks",
           "games",
@@ -87974,6 +88004,20 @@
               ]
             }
           },
+          "system": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "windows",
+                  "linux"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "linuxScreen": {
             "anyOf": [
               {
@@ -88151,6 +88195,7 @@
         "required": [
           "mayLook",
           "engines",
+          "system",
           "linuxScreen",
           "asks",
           "games",
@@ -88269,6 +88314,20 @@
               ]
             }
           },
+          "system": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "windows",
+                  "linux"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "linuxScreen": {
             "anyOf": [
               {
@@ -88446,6 +88505,7 @@
         "required": [
           "mayLook",
           "engines",
+          "system",
           "linuxScreen",
           "asks",
           "games",
@@ -88556,6 +88616,20 @@
               ]
             }
           },
+          "system": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "windows",
+                  "linux"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "linuxScreen": {
             "anyOf": [
               {
@@ -88733,6 +88807,7 @@
         "required": [
           "mayLook",
           "engines",
+          "system",
           "linuxScreen",
           "asks",
           "games",
@@ -153282,6 +153357,78 @@
         }
       }
     },
+    "inf:settings:runbooks:add": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "maxLength": 2048
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "const": "asked"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "const": "updated"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "const": "unread"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "const": "not-added"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "state",
+              "reason"
+            ]
+          }
+        ]
+      }
+    },
     "inf:settings:runbooks:remove": {
       "effect": "change",
       "reach": "views",
@@ -207393,6 +207540,20 @@
               ]
             }
           },
+          "system": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "windows",
+                  "linux"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "linuxScreen": {
             "anyOf": [
               {
@@ -207570,6 +207731,7 @@
         "required": [
           "mayLook",
           "engines",
+          "system",
           "linuxScreen",
           "asks",
           "games",

@@ -976,6 +976,10 @@
     <string name="cardConsentKeeps">보관</string>
     <string name="cardConsentKeepsLittle">자체 데이터 약간</string>
     <string name="cardConsentKeepsUpTo">자체 데이터 최대 %1$s</string>
+    <string name="cardConsentLeavesOut">제외되는 것</string>
+    <string name="cardConsentLeavesOutFiles">HeyGM이 받지 않는 종류의 파일: %1$s</string>
+    <string name="cardConsentLeavesOutParts">다른 도구만 쓰는 부분: %1$s</string>
+    <string name="cardConsentLeavesOutSkills">HeyGM이 쓸 수 없는 스킬: %1$s</string>
     <string name="cardConsentListed">커뮤니티에 %1$s, 버전 %2$s(으)로 등록됨</string>
     <string name="cardConsentListedGuidance">GM과 선원들이 이 안내를 따라요.</string>
     <string name="cardConsentMoves">이동</string>
@@ -985,6 +989,8 @@
     <string name="cardConsentNothingOfYours">내 데이터 없음</string>
     <string name="cardConsentPanelNote">앱에서 자체 코드를 실행하지 않고 %1$s 밖으로 아무것도 보내지 않아요.</string>
     <string name="cardConsentPanelNoteThrough">앱에서 자체 코드를 실행하지 않고, 이 연동을 통하는 경우를 빼면 %1$s 밖으로 아무것도 보내지 않아요.</string>
+    <string name="cardConsentPrograms">프로그램</string>
+    <string name="cardConsentProgramsNote">HeyGM이 프로그램을 스스로 실행하지는 않지만, 스킬이 지시하면 선원이 실행할 수 있어요. 만든 사람을 믿을 때만 추가하세요.</string>
     <string name="cardConsentReaches">적용 범위</string>
     <string name="cardConsentReachesAll">모든 프로젝트와 개인 작업 공간</string>
     <string name="cardConsentReachesNamed">지정한 프로젝트</string>
@@ -1001,6 +1007,13 @@
     <plurals name="cardConsentShowsPanels">
         <item quantity="other">표시하는 패널</item>
     </plurals>
+    <string name="cardConsentSkills">스킬</string>
+    <string name="cardConsentSkillsAlready">같은 이름의 스킬이 이미 있어서 기존 스킬을 계속 써요: %1$s</string>
+    <string name="cardConsentTokens">토큰</string>
+    <string name="cardConsentTokensHigh">많은 편이에요. 필요한 스킬만 추가하면 비용이 줄어요.</string>
+    <string name="cardConsentTokensValue">선원이 시작할 때마다 약 %1$s, 스킬을 쓰지 않아도 들어요</string>
+    <string name="cardConsentTools">외부 도구</string>
+    <string name="cardConsentToolsList">%1$s. HeyGM이 스스로 연결하지 않아요. 원하는 도구를 설정 → 연동에서 추가하세요.</string>
     <string name="cardConsentTurnBackOn">다시 켤 수 있어요.</string>
     <string name="cardConsentTurnsOff">끄는 항목</string>
     <string name="cardConsentTurnsOffInProject">이 런북이 켜져 있는 동안 %1$s의 작업에서만요.</string>
@@ -3112,6 +3125,7 @@
     <string name="gameReadyMissing">보통 있는 곳에서 찾지 못했어요. 다른 곳에 있을 수도 있어요.</string>
     <string name="gameReadyNeeds">%1$s에는 %2$s이(가) 필요해서 %2$s을(를) 찾아요.</string>
     <string name="gameReadyOther">이 엔진의 안내서는 아직 없어요. 먼저 설명서를 읽고 아주 작은 테스트를 해 볼게요. 이야기, 아트, 소리 계획은 어떤 엔진에서도 쓸 수 있어요.</string>
+    <string name="gameReadyStuck">막혔어요, 도와주세요</string>
     <string name="gameReadyTeach">설치 방법 보기</string>
     <string name="gameReadyTitle">%1$s이(가) 컴퓨터에 있나요?</string>
     <string name="gameReadyUnknown">이 엔진이 보통 어디에 있는지 몰라요.</string>
@@ -5455,6 +5469,8 @@
     <string name="playtestFailed">실패</string>
     <string name="playtestGet">받기</string>
     <string name="playtestGetLabel">%1$s: 받기</string>
+    <string name="playtestHow">설치 방법</string>
+    <string name="playtestHowLabel">%1$s: 설치 방법</string>
     <string name="playtestInstalled">설치됨</string>
     <string name="playtestLatest">최근 테스트</string>
     <string name="playtestLook">게임 엔진 찾기</string>
@@ -5468,6 +5484,21 @@
     <string name="playtestScreen">숨은 화면(Xvfb)</string>
     <string name="playtestScreenNote">Linux 게임은 숨은 화면에서 테스트합니다. 시스템의 소프트웨어 도구로 Xvfb를 설치한 뒤 다시 찾으세요.</string>
     <string name="playtestSection">게임 테스트</string>
+    <string name="playtestStepAbsent">%1$s은(는) Linux에서 실행되지 않습니다. Windows 컴퓨터를 쓰거나 다른 엔진을 고르세요.</string>
+    <string name="playtestStepAllow">받은 파일을 실행할 수 있게 하세요. 마우스 오른쪽 버튼으로 클릭하고 속성을 연 뒤 프로그램으로 실행을 켜세요.</string>
+    <string name="playtestStepChoose">여기로 돌아와 “%1$s”을(를) 누르고 엔진이 있는 폴더를 고르세요.</string>
+    <string name="playtestStepChooseThere">그 컴퓨터의 HeyGM에서 “%1$s”을(를) 누르고 엔진이 있는 폴더를 고르세요.</string>
+    <string name="playtestStepCommand">터미널을 열고 입력하세요: %1$s</string>
+    <string name="playtestStepFile">“%1$s”을(를) 누르고 “%2$s”을(를) 받으세요.</string>
+    <string name="playtestStepFollow">“%1$s”을(를) 누르고 페이지의 이 컴퓨터용 단계를 따르세요.</string>
+    <string name="playtestStepLook">여기로 돌아와 “%1$s”을(를) 누르세요.</string>
+    <string name="playtestStepOpen">받은 파일을 열고 단계를 따르세요.</string>
+    <string name="playtestStepPage">“%1$s”을(를) 누르고 이 컴퓨터용 버전을 받으세요.</string>
+    <string name="playtestStepPress">%2$s에서 %1$s을(를) 선택하세요.</string>
+    <string name="playtestStepRestart">HeyGM을 완전히 닫고 다시 여세요.</string>
+    <string name="playtestStepSignIn">%1$s을(를) 열고 로그인하세요.</string>
+    <string name="playtestStepUbuntu">Ubuntu에서는 터미널을 열고 입력하세요: %1$s</string>
+    <string name="playtestStepUnpack">받은 파일을 계속 둘 폴더에 압축 해제하세요.</string>
     <string name="policyAsksFirst">먼저 물어봄</string>
     <string name="policyCareBound">로컬 병합은 주의 수준 기본으로 하고, 끌어오기 요청에는 신중하게를 계속 요청해요.</string>
     <string name="policyHelper">이 작업의 설정을 바꾸려면 GM에게 요청하세요.</string>
@@ -8900,6 +8931,14 @@
     <string name="settingsPlaceWordsStopCommand">종료, 중지, 끄기, 백그라운드</string>
     <string name="settingsPlaceWordsTheme">다크, 라이트, 모드, 색상</string>
     <string name="settingsPlaceWordsUpdateChannel">알파, 안정판, 베타, 업데이트</string>
+    <string name="settingsPluginsAdd">스킬이나 플러그인 추가</string>
+    <string name="settingsPluginsAddButton">확인하기</string>
+    <string name="settingsPluginsAddField">웹 주소 또는 폴더</string>
+    <string name="settingsPluginsAddHelp">웹 주소나 GM이 있는 컴퓨터의 폴더 전체 경로를 붙여 넣으세요. HeyGM이 확인해서 무엇이 들어 있는지 보여 주고, 동의하기 전에는 아무것도 추가하지 않아요.</string>
+    <string name="settingsPluginsAsked">확인했어요. 홈에서 카드가 답을 기다리고 있어요.</string>
+    <string name="settingsPluginsNotAdded">아무것도 추가되지 않았어요. %1$s</string>
+    <string name="settingsPluginsUnread">웹 주소, GitHub의 owner/repository, 또는 폴더 전체 경로를 입력하세요.</string>
+    <string name="settingsPluginsUpdated">업데이트했어요. 새 버전이 새로 요구하는 것은 없어요.</string>
     <string name="settingsPolicyAddress">정책 주소</string>
     <string name="settingsPolicyAddressAnswered">마지막 응답 %1$s.</string>
     <string name="settingsPolicyAddressApplied">적용됨</string>

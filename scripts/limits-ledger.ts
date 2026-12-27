@@ -910,7 +910,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/placed/placedCopies.ts": {
     HAVE_MAX: physical("extra haves drop; the bundle then carries more history"),
   },
-  "src/core/plugins/pluginSource.ts": {
+  "src/core/plugins/pluginCaps.ts": {
     PLUGIN_FILE_CAP: physical("install refused in words naming both caps; ship a smaller panel"),
     PLUGIN_BYTES_CAP: physical("install refused in words naming both caps; ship a smaller panel"),
   },
@@ -1268,6 +1268,14 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
     TURN_IMAGE_MAX_BYTES: physical("refused out loud naming 5 MB; the picture is not added"),
     CARD_OBSERVATION_NOTE_MAX: physical("clipped in the observation; the card's resolution keeps the reason"),
+  },
+  "src/shared/pluginText.ts": {
+    PLUGIN_TEXT_MAX: record("the box says what it takes; put the plugin in a folder with a shorter path"),
+  },
+  // A manifest is read whole with each list of runbooks, and its add card names every program and tool.
+  "src/shared/runbooks.ts": {
+    RUNBOOK_PROGRAMS_MAX: record("the add is refused naming the bound; add one folder of the plugin instead"),
+    RUNBOOK_TOOLS_MAX: record("the card names the first 20; the person adds any other in Settings, Integrations"),
   },
   "src/shared/pictureSets.ts": {
     MESSAGE_PICTURES_MAX_BYTES: physical(

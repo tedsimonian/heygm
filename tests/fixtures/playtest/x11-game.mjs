@@ -41,7 +41,7 @@ socket.on("data", (chunk) => {
   if (setup.length < 8 || setup.length < 8 + setup.readUInt16LE(6) * 4) return;
   base = setup.readUInt32LE(12);
   const screen = 40 + ((setup.readUInt16LE(24) + 3) & ~3) + setup[29] * 8;
-  const [window, gc] = [base + 1, base + 2];
+  const [window, gc, canvas] = [base + 1, base + 2, base + 3];
   request(
     1,
     24,
@@ -56,12 +56,13 @@ socket.on("data", (chunk) => {
   );
   request(8, 0, window);
   request(55, 0, gc, window, 0);
+  request(53, 24, canvas, window, pair(W, H));
   let x = 200;
   let frame = 0;
   const kept = [];
   const fill = (color, left, top, width, height) => {
     request(56, 0, gc, 4, color);
-    request(70, 0, window, gc, pair(left, top), pair(width, height));
+    request(70, 0, canvas, gc, pair(left, top), pair(width, height));
   };
   console.log(`seed ${process.env.HEYGM_SEED}`);
   const timer = setInterval(
@@ -79,6 +80,8 @@ socket.on("data", (chunk) => {
       }
       fill(0x112233, 0, 0, W, H);
       if (fault !== "blank") fill(0x00ff00, x - 20, 250, 40, 20);
+      // Shown in one go, as games do: a picture taken between two draws would miss the square.
+      request(62, 0, canvas, window, gc, 0, 0, pair(W, H));
     },
     fault === "slow" ? 100 : 16,
   );

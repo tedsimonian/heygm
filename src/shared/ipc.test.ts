@@ -893,6 +893,7 @@ describe("ipc contract", () => {
       "inf:settings:project-panels:set",
       "inf:settings:routing:get",
       "inf:settings:routing:set",
+      "inf:settings:runbooks:add",
       "inf:settings:runbooks:apply",
       "inf:settings:runbooks:copy",
       "inf:settings:runbooks:get",

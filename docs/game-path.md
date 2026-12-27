@@ -121,6 +121,9 @@ The scores are judgments, not measurements.
 
 The button on the core game's question starts one crewmate at once (`inf:game:first-version`, `src/core/game/firstVersion.ts`) and opens its task: no draft to send and no GM turn.
 The crewmate first shows one card with eight short questions about this very game, each with a suggestion, and builds only when the person answers.
+It works out the kind of game from the idea and asks what decides that kind, so a racing game is asked how the car takes a corner and a story is asked when a choice comes back.
+Seven of the questions show two or three small pictures drawn from the game's own characters and places, with a box under them for the person's own words (`docs/card-authoring.md`, "Picture options").
+The last is words only: what would annoy them, and what the pictures got wrong.
 It asks because building from the saved answers alone did not reliably beat a plain model, and asking first did (`scripts/bench/race/README.md`).
 The crewmate commits the answers beside the game as `game/vision.md`, a line for each question in the person's own words, because the card and the task are closed to later helpers.
 Every later crewmate reads it first (`crew.md` in the Game craft runbook): what it adds keeps to those lines, and an ask that goes against one changes the line and says so.
