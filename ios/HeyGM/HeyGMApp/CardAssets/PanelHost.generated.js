@@ -407312,7 +407312,6 @@ ${FRAME_KEYBOARD_SCRIPT}
     release: { family: "build", holds: "builds to ship, store page, translations" }
   };
   const WORK_AREA_IDS = Object.keys(WORK_AREAS);
-  _enum(WORK_AREA_IDS);
   const savedWorkAreaSchema = string();
   `On every task of a game, the area of most of its work: ${WORK_AREA_IDS.map((area) => `${area} (${WORK_AREAS[area].holds})`).join(", ")}. It only places the work on the home screen.`;
   const workKindSchema = _enum([
