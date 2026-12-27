@@ -992,7 +992,7 @@
 "cardMoveBackStay" = "Zostań przy dostawcy %1$@";
 "cardMoveBackStayHere" = "Zostań przy obecnym dostawcy";
 "cardMoveBackTitle" = "Przenieść twojego GM z powrotem do dostawcy %1$@?";
-"cardNewChoices" = "Pokaż mi nowe";
+"cardNewChoices" = "Inne propozycje";
 "cardNoteAnnotate" = "Dodaj uwagi";
 "cardNoteCancel" = "Anuluj";
 "cardNoteCommentLabel" = "Skomentuj tę część";
@@ -5469,6 +5469,7 @@
 "recordDeliveryBatched" = "Zbiorczy pull request";
 "recordDeliveryLocalMerge" = "Scalenie lokalne";
 "recordDeliveryPullRequest" = "Pull request";
+"recordDetails" = "Szczegóły";
 "recordDropCancel" = "Anuluj";
 "recordDropReviewStale" = "To zadanie się zmieniło. Przejrzyj je ponownie, zanim je porzucisz.";
 "recordDropTask" = "Porzuć zadanie";
@@ -5914,6 +5915,7 @@
 "recordNoteTaskWorkingCopyRemoved" = "usunięto kopię roboczą";
 "recordNoteTaskYesGiven" = "Twoja zgoda: „%2$@”. Obejmuje: „%1$@”";
 "recordNoteTaskYesTakenBack" = "Wycofano twoją zgodę: „%1$@”";
+"recordNumber" = "Numer";
 "recordOpenKeptEvidence" = "Otwórz zachowane dowody";
 "recordOpenedPullRequest" = "Otwarto pull request %1$@.";
 "recordPartsLast" = "Czeka na ostatnią część";

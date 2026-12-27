@@ -1172,7 +1172,7 @@
     <string name="cardMoveBackStay">%1$s のままにする</string>
     <string name="cardMoveBackStayHere">現在のプロバイダのままにする</string>
     <string name="cardMoveBackTitle">GMを %1$s に戻しますか？</string>
-    <string name="cardNewChoices">別の案を見せて</string>
+    <string name="cardNewChoices">別の選択肢</string>
     <string name="cardNoteAnnotate">注釈を付ける</string>
     <string name="cardNoteCancel">キャンセル</string>
     <string name="cardNoteCommentLabel">この部分へのコメント</string>
@@ -6069,6 +6069,7 @@
     <string name="recordDeliveryBatched">一括プルリクエスト</string>
     <string name="recordDeliveryLocalMerge">ローカルマージ</string>
     <string name="recordDeliveryPullRequest">プルリクエスト</string>
+    <string name="recordDetails">詳細</string>
     <string name="recordDropCancel">キャンセル</string>
     <string name="recordDropReviewStale">このタスクは変更されました。取りやめる前にもう一度確認してください。</string>
     <string name="recordDropTask">タスクを取りやめ</string>
@@ -6565,6 +6566,7 @@
     <string name="recordNoteTaskWorkingCopyRemoved">作業コピーを削除しました</string>
     <string name="recordNoteTaskYesGiven">あなたが許可しました：「%2$s」。対象：「%1$s」</string>
     <string name="recordNoteTaskYesTakenBack">あなたが許可を取り消しました：「%1$s」</string>
+    <string name="recordNumber">番号</string>
     <string name="recordOpenKeptEvidence">保存された証拠を開く</string>
     <string name="recordOpenedPullRequest">プルリクエスト %1$s を開きました。</string>
     <plurals name="recordPartsClosedFold">

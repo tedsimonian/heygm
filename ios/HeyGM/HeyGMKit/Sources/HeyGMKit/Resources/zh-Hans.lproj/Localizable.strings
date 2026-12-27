@@ -992,7 +992,7 @@
 "cardMoveBackStay" = "留在 %1$@";
 "cardMoveBackStayHere" = "留在当前提供方";
 "cardMoveBackTitle" = "把你的 GM 移回 %1$@？";
-"cardNewChoices" = "给我看新的";
+"cardNewChoices" = "其他选择";
 "cardNoteAnnotate" = "批注";
 "cardNoteCancel" = "取消";
 "cardNoteCommentLabel" = "对这个部分的评论";
@@ -5469,6 +5469,7 @@
 "recordDeliveryBatched" = "批量拉取请求";
 "recordDeliveryLocalMerge" = "本地合并";
 "recordDeliveryPullRequest" = "拉取请求";
+"recordDetails" = "详情";
 "recordDropCancel" = "取消";
 "recordDropReviewStale" = "此任务已有变化。放弃前请再审查一次。";
 "recordDropTask" = "放弃任务";
@@ -5914,6 +5915,7 @@
 "recordNoteTaskWorkingCopyRemoved" = "工作副本已移除";
 "recordNoteTaskYesGiven" = "你给出了许可：“%2$@”。它涵盖：“%1$@”";
 "recordNoteTaskYesTakenBack" = "你收回了许可：“%1$@”";
+"recordNumber" = "编号";
 "recordOpenKeptEvidence" = "打开保存的证据";
 "recordOpenedPullRequest" = "已打开拉取请求 %1$@。";
 "recordPartsLast" = "正在等待它的最后一个部分";

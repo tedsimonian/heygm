@@ -1172,7 +1172,7 @@
     <string name="cardMoveBackStay">留在 %1$s</string>
     <string name="cardMoveBackStayHere">留在当前提供方</string>
     <string name="cardMoveBackTitle">把你的 GM 移回 %1$s？</string>
-    <string name="cardNewChoices">给我看新的</string>
+    <string name="cardNewChoices">其他选择</string>
     <string name="cardNoteAnnotate">批注</string>
     <string name="cardNoteCancel">取消</string>
     <string name="cardNoteCommentLabel">对这个部分的评论</string>
@@ -6069,6 +6069,7 @@
     <string name="recordDeliveryBatched">批量拉取请求</string>
     <string name="recordDeliveryLocalMerge">本地合并</string>
     <string name="recordDeliveryPullRequest">拉取请求</string>
+    <string name="recordDetails">详情</string>
     <string name="recordDropCancel">取消</string>
     <string name="recordDropReviewStale">此任务已有变化。放弃前请再审查一次。</string>
     <string name="recordDropTask">放弃任务</string>
@@ -6565,6 +6566,7 @@
     <string name="recordNoteTaskWorkingCopyRemoved">工作副本已移除</string>
     <string name="recordNoteTaskYesGiven">你给出了许可：“%2$s”。它涵盖：“%1$s”</string>
     <string name="recordNoteTaskYesTakenBack">你收回了许可：“%1$s”</string>
+    <string name="recordNumber">编号</string>
     <string name="recordOpenKeptEvidence">打开保存的证据</string>
     <string name="recordOpenedPullRequest">已打开拉取请求 %1$s。</string>
     <plurals name="recordPartsClosedFold">

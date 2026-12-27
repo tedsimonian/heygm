@@ -230,6 +230,7 @@
   "recordDeliveryBatched": "طلب سحب مجمّع",
   "recordDeliveryLocalMerge": "دمج محلي",
   "recordDeliveryPullRequest": "طلب سحب",
+  "recordDetails": "التفاصيل",
   "recordDropCancel": "إلغاء",
   "recordDropReviewStale": "تغيّرت هذه المهمة. راجعها مرة أخرى قبل إسقاطها.",
   "recordDropTask": "إسقاط المهمة",
@@ -828,6 +829,7 @@
   "recordNoteTaskWorkingCopyRemoved": "أُزيلت نسخة العمل",
   "recordNoteTaskYesGiven": "منحتَ موافقتك: «{words}». وهي تشمل: «{covers}»",
   "recordNoteTaskYesTakenBack": "سحبتَ موافقتك: «{words}»",
+  "recordNumber": "الرقم",
   "recordOpenKeptEvidence": "فتح الدليل المحفوظ",
   "recordOpenedPullRequest": "فُتح طلب السحب {change}.",
   "recordPartsClosedFold": {

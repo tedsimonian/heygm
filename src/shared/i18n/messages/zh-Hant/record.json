@@ -195,6 +195,7 @@
   "recordDeliveryBatched": "批次 pull request",
   "recordDeliveryLocalMerge": "本機合併",
   "recordDeliveryPullRequest": "Pull request",
+  "recordDetails": "詳情",
   "recordDropCancel": "取消",
   "recordDropReviewStale": "這項任務已變更。放棄前請再審查一次。",
   "recordDropTask": "放棄任務",
@@ -708,6 +709,7 @@
   "recordNoteTaskWorkingCopyRemoved": "已移除工作副本",
   "recordNoteTaskYesGiven": "你已同意：「{words}」。它涵蓋：「{covers}」",
   "recordNoteTaskYesTakenBack": "你收回了你的同意：「{words}」",
+  "recordNumber": "編號",
   "recordOpenKeptEvidence": "開啟保存的證據",
   "recordOpenedPullRequest": "已開啟 pull request {change}。",
   "recordPartsClosedFold": {

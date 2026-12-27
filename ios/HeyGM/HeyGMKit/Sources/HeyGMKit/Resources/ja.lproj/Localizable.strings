@@ -992,7 +992,7 @@
 "cardMoveBackStay" = "%1$@ のままにする";
 "cardMoveBackStayHere" = "現在のプロバイダのままにする";
 "cardMoveBackTitle" = "GMを %1$@ に戻しますか？";
-"cardNewChoices" = "別の案を見せて";
+"cardNewChoices" = "別の選択肢";
 "cardNoteAnnotate" = "注釈を付ける";
 "cardNoteCancel" = "キャンセル";
 "cardNoteCommentLabel" = "この部分へのコメント";
@@ -5469,6 +5469,7 @@
 "recordDeliveryBatched" = "一括プルリクエスト";
 "recordDeliveryLocalMerge" = "ローカルマージ";
 "recordDeliveryPullRequest" = "プルリクエスト";
+"recordDetails" = "詳細";
 "recordDropCancel" = "キャンセル";
 "recordDropReviewStale" = "このタスクは変更されました。取りやめる前にもう一度確認してください。";
 "recordDropTask" = "タスクを取りやめ";
@@ -5914,6 +5915,7 @@
 "recordNoteTaskWorkingCopyRemoved" = "作業コピーを削除しました";
 "recordNoteTaskYesGiven" = "あなたが許可しました：「%2$@」。対象：「%1$@」";
 "recordNoteTaskYesTakenBack" = "あなたが許可を取り消しました：「%1$@」";
+"recordNumber" = "番号";
 "recordOpenKeptEvidence" = "保存された証拠を開く";
 "recordOpenedPullRequest" = "プルリクエスト %1$@ を開きました。";
 "recordPartsLast" = "最後のパートを待っています";

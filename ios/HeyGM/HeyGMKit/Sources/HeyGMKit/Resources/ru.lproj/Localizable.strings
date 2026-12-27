@@ -992,7 +992,7 @@
 "cardMoveBackStay" = "Оставить провайдера %1$@";
 "cardMoveBackStayHere" = "Оставить текущего провайдера";
 "cardMoveBackTitle" = "Вернуть вашего GM к провайдеру %1$@?";
-"cardNewChoices" = "Покажи другие";
+"cardNewChoices" = "Другие варианты";
 "cardNoteAnnotate" = "Пометить";
 "cardNoteCancel" = "Отменить";
 "cardNoteCommentLabel" = "Комментарий к этой части";
@@ -5469,6 +5469,7 @@
 "recordDeliveryBatched" = "Пакетный пул-реквест";
 "recordDeliveryLocalMerge" = "Слито локально";
 "recordDeliveryPullRequest" = "Пул-реквест";
+"recordDetails" = "Подробности";
 "recordDropCancel" = "Отменить";
 "recordDropReviewStale" = "Эта задача изменилась. Посмотрите её ещё раз, прежде чем снимать.";
 "recordDropTask" = "Снять задачу";
@@ -5914,6 +5915,7 @@
 "recordNoteTaskWorkingCopyRemoved" = "рабочая копия удалена";
 "recordNoteTaskYesGiven" = "Вы дали согласие: «%2$@». Оно распространяется на: «%1$@»";
 "recordNoteTaskYesTakenBack" = "Вы отозвали согласие: «%1$@»";
+"recordNumber" = "Номер";
 "recordOpenKeptEvidence" = "Открыть сохранённые свидетельства";
 "recordOpenedPullRequest" = "Открыт пул-реквест %1$@.";
 "recordPartsLast" = "Ждёт последнюю часть";

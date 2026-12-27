@@ -1290,7 +1290,7 @@
     <string name="cardMoveBackStay">Ficar em %1$s</string>
     <string name="cardMoveBackStayHere">Ficar no provedor atual</string>
     <string name="cardMoveBackTitle">Trazer seu GM de volta para %1$s?</string>
-    <string name="cardNewChoices">Mostre outras</string>
+    <string name="cardNewChoices">Outras opções</string>
     <string name="cardNoteAnnotate">Anotar</string>
     <string name="cardNoteCancel">Cancelar</string>
     <string name="cardNoteCommentLabel">Comentar esta parte</string>
@@ -6467,6 +6467,7 @@
     <string name="recordDeliveryBatched">Solicitação de pull em lote</string>
     <string name="recordDeliveryLocalMerge">Mesclagem local</string>
     <string name="recordDeliveryPullRequest">Solicitação de pull</string>
+    <string name="recordDetails">Detalhes</string>
     <string name="recordDropCancel">Cancelar</string>
     <string name="recordDropReviewStale">Esta tarefa mudou. Revise-a de novo antes de abandoná-la.</string>
     <string name="recordDropTask">Abandonar tarefa</string>
@@ -6997,6 +6998,7 @@
     <string name="recordNoteTaskWorkingCopyRemoved">cópia de trabalho removida</string>
     <string name="recordNoteTaskYesGiven">Você disse sim: “%2$s”. Isso cobre: “%1$s”</string>
     <string name="recordNoteTaskYesTakenBack">Você retirou seu sim: “%1$s”</string>
+    <string name="recordNumber">Número</string>
     <string name="recordOpenKeptEvidence">Abrir a evidência guardada</string>
     <string name="recordOpenedPullRequest">Solicitação de pull %1$s aberta.</string>
     <plurals name="recordPartsClosedFold">

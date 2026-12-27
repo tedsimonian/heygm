@@ -1349,7 +1349,7 @@
     <string name="cardMoveBackStay">Zůstat u poskytovatele %1$s</string>
     <string name="cardMoveBackStayHere">Zůstat u současného poskytovatele</string>
     <string name="cardMoveBackTitle">Přesunout vašeho GM zpět k poskytovateli %1$s?</string>
-    <string name="cardNewChoices">Ukaž mi nové</string>
+    <string name="cardNewChoices">Jiné možnosti</string>
     <string name="cardNoteAnnotate">Připomínkovat</string>
     <string name="cardNoteCancel">Zrušit</string>
     <string name="cardNoteCommentLabel">Komentovat tuto část</string>
@@ -6666,6 +6666,7 @@
     <string name="recordDeliveryBatched">Hromadný pull request</string>
     <string name="recordDeliveryLocalMerge">Lokálně sloučeno</string>
     <string name="recordDeliveryPullRequest">Pull request</string>
+    <string name="recordDetails">Podrobnosti</string>
     <string name="recordDropCancel">Zrušit</string>
     <string name="recordDropReviewStale">Tento úkol se změnil. Než ho vzdáte, projděte si ho znovu.</string>
     <string name="recordDropTask">Vzdát úkol</string>
@@ -7213,6 +7214,7 @@
     <string name="recordNoteTaskWorkingCopyRemoved">pracovní kopie odstraněna</string>
     <string name="recordNoteTaskYesGiven">Váš souhlas: „%2$s“. Pokrývá: „%1$s“</string>
     <string name="recordNoteTaskYesTakenBack">Váš souhlas byl vzat zpět: „%1$s“</string>
+    <string name="recordNumber">Číslo</string>
     <string name="recordOpenKeptEvidence">Otevřít uložené důkazy</string>
     <string name="recordOpenedPullRequest">Otevřen pull request %1$s.</string>
     <plurals name="recordPartsClosedFold">

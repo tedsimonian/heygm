@@ -1349,7 +1349,7 @@
     <string name="cardMoveBackStay">Zostań przy dostawcy %1$s</string>
     <string name="cardMoveBackStayHere">Zostań przy obecnym dostawcy</string>
     <string name="cardMoveBackTitle">Przenieść twojego GM z powrotem do dostawcy %1$s?</string>
-    <string name="cardNewChoices">Pokaż mi nowe</string>
+    <string name="cardNewChoices">Inne propozycje</string>
     <string name="cardNoteAnnotate">Dodaj uwagi</string>
     <string name="cardNoteCancel">Anuluj</string>
     <string name="cardNoteCommentLabel">Skomentuj tę część</string>
@@ -6666,6 +6666,7 @@
     <string name="recordDeliveryBatched">Zbiorczy pull request</string>
     <string name="recordDeliveryLocalMerge">Scalenie lokalne</string>
     <string name="recordDeliveryPullRequest">Pull request</string>
+    <string name="recordDetails">Szczegóły</string>
     <string name="recordDropCancel">Anuluj</string>
     <string name="recordDropReviewStale">To zadanie się zmieniło. Przejrzyj je ponownie, zanim je porzucisz.</string>
     <string name="recordDropTask">Porzuć zadanie</string>
@@ -7213,6 +7214,7 @@
     <string name="recordNoteTaskWorkingCopyRemoved">usunięto kopię roboczą</string>
     <string name="recordNoteTaskYesGiven">Twoja zgoda: „%2$s”. Obejmuje: „%1$s”</string>
     <string name="recordNoteTaskYesTakenBack">Wycofano twoją zgodę: „%1$s”</string>
+    <string name="recordNumber">Numer</string>
     <string name="recordOpenKeptEvidence">Otwórz zachowane dowody</string>
     <string name="recordOpenedPullRequest">Otwarto pull request %1$s.</string>
     <plurals name="recordPartsClosedFold">

@@ -209,6 +209,7 @@
   "recordDeliveryBatched": "Solicitud de incorporación de cambios por lotes",
   "recordDeliveryLocalMerge": "Fusión local",
   "recordDeliveryPullRequest": "Solicitud de incorporación de cambios",
+  "recordDetails": "Detalles",
   "recordDropCancel": "Cancelar",
   "recordDropReviewStale": "Esta tarea cambió. Revísala de nuevo antes de abandonarla.",
   "recordDropTask": "Abandonar tarea",
@@ -756,6 +757,7 @@
   "recordNoteTaskWorkingCopyRemoved": "copia de trabajo eliminada",
   "recordNoteTaskYesGiven": "Diste tu permiso: «{words}». Cubre: «{covers}»",
   "recordNoteTaskYesTakenBack": "Retiraste tu permiso: «{words}»",
+  "recordNumber": "Número",
   "recordOpenKeptEvidence": "Abrir la evidencia guardada",
   "recordOpenedPullRequest": "Solicitud de incorporación de cambios {change} abierta.",
   "recordPartsClosedFold": {

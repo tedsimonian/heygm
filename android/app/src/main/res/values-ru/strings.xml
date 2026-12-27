@@ -1349,7 +1349,7 @@
     <string name="cardMoveBackStay">Оставить провайдера %1$s</string>
     <string name="cardMoveBackStayHere">Оставить текущего провайдера</string>
     <string name="cardMoveBackTitle">Вернуть вашего GM к провайдеру %1$s?</string>
-    <string name="cardNewChoices">Покажи другие</string>
+    <string name="cardNewChoices">Другие варианты</string>
     <string name="cardNoteAnnotate">Пометить</string>
     <string name="cardNoteCancel">Отменить</string>
     <string name="cardNoteCommentLabel">Комментарий к этой части</string>
@@ -6666,6 +6666,7 @@
     <string name="recordDeliveryBatched">Пакетный пул-реквест</string>
     <string name="recordDeliveryLocalMerge">Слито локально</string>
     <string name="recordDeliveryPullRequest">Пул-реквест</string>
+    <string name="recordDetails">Подробности</string>
     <string name="recordDropCancel">Отменить</string>
     <string name="recordDropReviewStale">Эта задача изменилась. Посмотрите её ещё раз, прежде чем снимать.</string>
     <string name="recordDropTask">Снять задачу</string>
@@ -7213,6 +7214,7 @@
     <string name="recordNoteTaskWorkingCopyRemoved">рабочая копия удалена</string>
     <string name="recordNoteTaskYesGiven">Вы дали согласие: «%2$s». Оно распространяется на: «%1$s»</string>
     <string name="recordNoteTaskYesTakenBack">Вы отозвали согласие: «%1$s»</string>
+    <string name="recordNumber">Номер</string>
     <string name="recordOpenKeptEvidence">Открыть сохранённые свидетельства</string>
     <string name="recordOpenedPullRequest">Открыт пул-реквест %1$s.</string>
     <plurals name="recordPartsClosedFold">

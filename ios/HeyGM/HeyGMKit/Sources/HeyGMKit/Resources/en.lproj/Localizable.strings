@@ -992,7 +992,7 @@
 "cardMoveBackStay" = "Stay on %1$@";
 "cardMoveBackStayHere" = "Stay on current provider";
 "cardMoveBackTitle" = "Move your GM back to %1$@?";
-"cardNewChoices" = "Show me new ones";
+"cardNewChoices" = "Other choices";
 "cardNoteAnnotate" = "Annotate";
 "cardNoteCancel" = "Cancel";
 "cardNoteCommentLabel" = "Comment on this part";
@@ -5469,6 +5469,7 @@
 "recordDeliveryBatched" = "Batched pull request";
 "recordDeliveryLocalMerge" = "Local merge";
 "recordDeliveryPullRequest" = "Pull request";
+"recordDetails" = "Details";
 "recordDropCancel" = "Cancel";
 "recordDropReviewStale" = "This task changed. Review it again before dropping it.";
 "recordDropTask" = "Drop task";
@@ -5914,6 +5915,7 @@
 "recordNoteTaskWorkingCopyRemoved" = "working copy removed";
 "recordNoteTaskYesGiven" = "You said yes: \"%2$@\". It covers: \"%1$@\"";
 "recordNoteTaskYesTakenBack" = "You took back your yes: \"%1$@\"";
+"recordNumber" = "Number";
 "recordOpenKeptEvidence" = "Open kept evidence";
 "recordOpenedPullRequest" = "Opened pull request %1$@.";
 "recordPartsLast" = "Waiting for its last part";

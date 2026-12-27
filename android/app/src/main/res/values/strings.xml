@@ -1231,7 +1231,7 @@
     <string name="cardMoveBackStay">Stay on %1$s</string>
     <string name="cardMoveBackStayHere">Stay on current provider</string>
     <string name="cardMoveBackTitle">Move your GM back to %1$s?</string>
-    <string name="cardNewChoices">Show me new ones</string>
+    <string name="cardNewChoices">Other choices</string>
     <string name="cardNoteAnnotate">Annotate</string>
     <string name="cardNoteCancel">Cancel</string>
     <string name="cardNoteCommentLabel">Comment on this part</string>
@@ -6268,6 +6268,7 @@
     <string name="recordDeliveryBatched">Batched pull request</string>
     <string name="recordDeliveryLocalMerge">Local merge</string>
     <string name="recordDeliveryPullRequest">Pull request</string>
+    <string name="recordDetails">Details</string>
     <string name="recordDropCancel">Cancel</string>
     <string name="recordDropReviewStale">This task changed. Review it again before dropping it.</string>
     <string name="recordDropTask">Drop task</string>
@@ -6781,6 +6782,7 @@
     <string name="recordNoteTaskWorkingCopyRemoved">working copy removed</string>
     <string name="recordNoteTaskYesGiven">You said yes: \"%2$s\". It covers: \"%1$s\"</string>
     <string name="recordNoteTaskYesTakenBack">You took back your yes: \"%1$s\"</string>
+    <string name="recordNumber">Number</string>
     <string name="recordOpenKeptEvidence">Open kept evidence</string>
     <string name="recordOpenedPullRequest">Opened pull request %1$s.</string>
     <plurals name="recordPartsClosedFold">

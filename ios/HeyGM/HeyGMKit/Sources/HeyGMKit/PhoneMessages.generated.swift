@@ -5673,6 +5673,7 @@ public enum PhoneMessages {
     public static func `recordDeliveryBatched`() -> String { PhoneWords.format("recordDeliveryBatched", []) }
     public static func `recordDeliveryLocalMerge`() -> String { PhoneWords.format("recordDeliveryLocalMerge", []) }
     public static func `recordDeliveryPullRequest`() -> String { PhoneWords.format("recordDeliveryPullRequest", []) }
+    public static func `recordDetails`() -> String { PhoneWords.format("recordDetails", []) }
     public static func `recordDropCancel`() -> String { PhoneWords.format("recordDropCancel", []) }
     public static func `recordDropReviewStale`() -> String { PhoneWords.format("recordDropReviewStale", []) }
     public static func `recordDropTask`() -> String { PhoneWords.format("recordDropTask", []) }
@@ -6135,6 +6136,7 @@ public enum PhoneMessages {
     public static func `recordNoteTaskWorkingCopyRemoved`() -> String { PhoneWords.format("recordNoteTaskWorkingCopyRemoved", []) }
     public static func `recordNoteTaskYesGiven`(`covers`: String, `words`: String) -> String { PhoneWords.format("recordNoteTaskYesGiven", [`covers`, `words`]) }
     public static func `recordNoteTaskYesTakenBack`(`words`: String) -> String { PhoneWords.format("recordNoteTaskYesTakenBack", [`words`]) }
+    public static func `recordNumber`() -> String { PhoneWords.format("recordNumber", []) }
     public static func `recordOpenKeptEvidence`() -> String { PhoneWords.format("recordOpenKeptEvidence", []) }
     public static func `recordOpenedPullRequest`(`change`: String) -> String { PhoneWords.format("recordOpenedPullRequest", [`change`]) }
     public static func `recordPartsClosedFold`(`count`: Int) -> String { PhoneWords.format("recordPartsClosedFold", [`count`]) }
@@ -16832,6 +16834,7 @@ extension PhoneWords {
         "recordDeliveryBatched": [],
         "recordDeliveryLocalMerge": [],
         "recordDeliveryPullRequest": [],
+        "recordDetails": [],
         "recordDropCancel": [],
         "recordDropReviewStale": [],
         "recordDropTask": [],
@@ -17294,6 +17297,7 @@ extension PhoneWords {
         "recordNoteTaskWorkingCopyRemoved": [],
         "recordNoteTaskYesGiven": ["covers", "words"],
         "recordNoteTaskYesTakenBack": ["words"],
+        "recordNumber": [],
         "recordOpenKeptEvidence": [],
         "recordOpenedPullRequest": ["change"],
         "recordPartsClosedFold": ["count"],

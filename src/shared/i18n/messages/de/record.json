@@ -202,6 +202,7 @@
   "recordDeliveryBatched": "Gebündelter Pull Request",
   "recordDeliveryLocalMerge": "Lokal zusammengeführt",
   "recordDeliveryPullRequest": "Pull Request",
+  "recordDetails": "Details",
   "recordDropCancel": "Abbrechen",
   "recordDropReviewStale": "Diese Aufgabe hat sich geändert. Sieh sie dir noch einmal an, bevor du sie aufgibst.",
   "recordDropTask": "Aufgabe aufgeben",
@@ -732,6 +733,7 @@
   "recordNoteTaskWorkingCopyRemoved": "Arbeitskopie entfernt",
   "recordNoteTaskYesGiven": "Du hast zugestimmt: „{words}“. Das gilt für: „{covers}“",
   "recordNoteTaskYesTakenBack": "Du hast deine Zustimmung zurückgenommen: „{words}“",
+  "recordNumber": "Nummer",
   "recordOpenKeptEvidence": "Aufbewahrten Nachweis öffnen",
   "recordOpenedPullRequest": "Pull Request {change} geöffnet.",
   "recordPartsClosedFold": {

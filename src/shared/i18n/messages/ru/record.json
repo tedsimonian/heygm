@@ -216,6 +216,7 @@
   "recordDeliveryBatched": "Пакетный пул-реквест",
   "recordDeliveryLocalMerge": "Слито локально",
   "recordDeliveryPullRequest": "Пул-реквест",
+  "recordDetails": "Подробности",
   "recordDropCancel": "Отменить",
   "recordDropReviewStale": "Эта задача изменилась. Посмотрите её ещё раз, прежде чем снимать.",
   "recordDropTask": "Снять задачу",
@@ -780,6 +781,7 @@
   "recordNoteTaskWorkingCopyRemoved": "рабочая копия удалена",
   "recordNoteTaskYesGiven": "Вы дали согласие: «{words}». Оно распространяется на: «{covers}»",
   "recordNoteTaskYesTakenBack": "Вы отозвали согласие: «{words}»",
+  "recordNumber": "Номер",
   "recordOpenKeptEvidence": "Открыть сохранённые свидетельства",
   "recordOpenedPullRequest": "Открыт пул-реквест {change}.",
   "recordPartsClosedFold": {

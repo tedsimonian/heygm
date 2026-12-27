@@ -1172,7 +1172,7 @@
     <string name="cardMoveBackStay">留在 %1$s</string>
     <string name="cardMoveBackStayHere">留在目前提供方</string>
     <string name="cardMoveBackTitle">把你的 GM 移回 %1$s？</string>
-    <string name="cardNewChoices">給我看新的</string>
+    <string name="cardNewChoices">其他選擇</string>
     <string name="cardNoteAnnotate">加註</string>
     <string name="cardNoteCancel">取消</string>
     <string name="cardNoteCommentLabel">對這個部分留言</string>
@@ -6069,6 +6069,7 @@
     <string name="recordDeliveryBatched">批次 pull request</string>
     <string name="recordDeliveryLocalMerge">本機合併</string>
     <string name="recordDeliveryPullRequest">Pull request</string>
+    <string name="recordDetails">詳情</string>
     <string name="recordDropCancel">取消</string>
     <string name="recordDropReviewStale">這項任務已變更。放棄前請再審查一次。</string>
     <string name="recordDropTask">放棄任務</string>
@@ -6565,6 +6566,7 @@
     <string name="recordNoteTaskWorkingCopyRemoved">已移除工作副本</string>
     <string name="recordNoteTaskYesGiven">你已同意：「%2$s」。它涵蓋：「%1$s」</string>
     <string name="recordNoteTaskYesTakenBack">你收回了你的同意：「%1$s」</string>
+    <string name="recordNumber">編號</string>
     <string name="recordOpenKeptEvidence">開啟保存的證據</string>
     <string name="recordOpenedPullRequest">已開啟 pull request %1$s。</string>
     <plurals name="recordPartsClosedFold">

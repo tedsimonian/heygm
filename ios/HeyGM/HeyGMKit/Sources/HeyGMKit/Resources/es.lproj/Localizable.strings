@@ -992,7 +992,7 @@
 "cardMoveBackStay" = "Seguir en %1$@";
 "cardMoveBackStayHere" = "Seguir en el proveedor actual";
 "cardMoveBackTitle" = "¿Devolver a tu GM a %1$@?";
-"cardNewChoices" = "Muéstrame otras";
+"cardNewChoices" = "Otras opciones";
 "cardNoteAnnotate" = "Anotar";
 "cardNoteCancel" = "Cancelar";
 "cardNoteCommentLabel" = "Comentar esta parte";
@@ -5469,6 +5469,7 @@
 "recordDeliveryBatched" = "Solicitud de incorporación de cambios por lotes";
 "recordDeliveryLocalMerge" = "Fusión local";
 "recordDeliveryPullRequest" = "Solicitud de incorporación de cambios";
+"recordDetails" = "Detalles";
 "recordDropCancel" = "Cancelar";
 "recordDropReviewStale" = "Esta tarea cambió. Revísala de nuevo antes de abandonarla.";
 "recordDropTask" = "Abandonar tarea";
@@ -5914,6 +5915,7 @@
 "recordNoteTaskWorkingCopyRemoved" = "copia de trabajo eliminada";
 "recordNoteTaskYesGiven" = "Diste tu permiso: «%2$@». Cubre: «%1$@»";
 "recordNoteTaskYesTakenBack" = "Retiraste tu permiso: «%1$@»";
+"recordNumber" = "Número";
 "recordOpenKeptEvidence" = "Abrir la evidencia guardada";
 "recordOpenedPullRequest" = "Solicitud de incorporación de cambios %1$@ abierta.";
 "recordPartsLast" = "Esperando su última parte";

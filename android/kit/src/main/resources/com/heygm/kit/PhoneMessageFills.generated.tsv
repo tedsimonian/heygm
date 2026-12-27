@@ -5667,6 +5667,7 @@ recordDeliveredResult	evidence
 recordDeliveryBatched		
 recordDeliveryLocalMerge		
 recordDeliveryPullRequest		
+recordDetails		
 recordDropCancel		
 recordDropReviewStale		
 recordDropTask		
@@ -6129,6 +6130,7 @@ recordNoteTaskValidationRun
 recordNoteTaskWorkingCopyRemoved		
 recordNoteTaskYesGiven	covers,words	
 recordNoteTaskYesTakenBack	words	
+recordNumber		
 recordOpenKeptEvidence		
 recordOpenedPullRequest	change	
 recordPartsClosedFold	count	count

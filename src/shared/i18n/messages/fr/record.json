@@ -209,6 +209,7 @@
   "recordDeliveryBatched": "Demande de tirage groupée",
   "recordDeliveryLocalMerge": "Fusion locale",
   "recordDeliveryPullRequest": "Demande de tirage",
+  "recordDetails": "Détails",
   "recordDropCancel": "Annuler",
   "recordDropReviewStale": "Cette tâche a changé. Regardez-la de nouveau avant de l’écarter.",
   "recordDropTask": "Écarter la tâche",
@@ -756,6 +757,7 @@
   "recordNoteTaskWorkingCopyRemoved": "copie de travail supprimée",
   "recordNoteTaskYesGiven": "Vous avez donné votre accord : « {words} ». Il couvre : « {covers} »",
   "recordNoteTaskYesTakenBack": "Vous avez retiré votre accord : « {words} »",
+  "recordNumber": "Numéro",
   "recordOpenKeptEvidence": "Ouvrir la preuve conservée",
   "recordOpenedPullRequest": "Demande de tirage {change} ouverte.",
   "recordPartsClosedFold": {

@@ -1467,7 +1467,7 @@
     <string name="cardMoveBackStay">البقاء على %1$s</string>
     <string name="cardMoveBackStayHere">البقاء على المزوّد الحالي</string>
     <string name="cardMoveBackTitle">هل تعيد GM إلى %1$s؟</string>
-    <string name="cardNewChoices">أرني خيارات جديدة</string>
+    <string name="cardNewChoices">خيارات أخرى</string>
     <string name="cardNoteAnnotate">إضافة ملاحظة</string>
     <string name="cardNoteCancel">إلغاء</string>
     <string name="cardNoteCommentLabel">تعليق على هذا الجزء</string>
@@ -7064,6 +7064,7 @@
     <string name="recordDeliveryBatched">طلب سحب مجمّع</string>
     <string name="recordDeliveryLocalMerge">دمج محلي</string>
     <string name="recordDeliveryPullRequest">طلب سحب</string>
+    <string name="recordDetails">التفاصيل</string>
     <string name="recordDropCancel">إلغاء</string>
     <string name="recordDropReviewStale">تغيّرت هذه المهمة. راجعها مرة أخرى قبل إسقاطها.</string>
     <string name="recordDropTask">إسقاط المهمة</string>
@@ -7645,6 +7646,7 @@
     <string name="recordNoteTaskWorkingCopyRemoved">أُزيلت نسخة العمل</string>
     <string name="recordNoteTaskYesGiven">منحتَ موافقتك: «%2$s». وهي تشمل: «%1$s»</string>
     <string name="recordNoteTaskYesTakenBack">سحبتَ موافقتك: «%1$s»</string>
+    <string name="recordNumber">الرقم</string>
     <string name="recordOpenKeptEvidence">فتح الدليل المحفوظ</string>
     <string name="recordOpenedPullRequest">فُتح طلب السحب %1$s.</string>
     <plurals name="recordPartsClosedFold">

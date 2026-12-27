@@ -1172,7 +1172,7 @@
     <string name="cardMoveBackStay">Ở lại trên %1$s</string>
     <string name="cardMoveBackStayHere">Ở lại trên nhà cung cấp hiện tại</string>
     <string name="cardMoveBackTitle">Chuyển GM của bạn trở lại %1$s?</string>
-    <string name="cardNewChoices">Cho tôi xem cái mới</string>
+    <string name="cardNewChoices">Lựa chọn khác</string>
     <string name="cardNoteAnnotate">Ghi chú</string>
     <string name="cardNoteCancel">Hủy</string>
     <string name="cardNoteCommentLabel">Nhận xét về phần này</string>
@@ -6069,6 +6069,7 @@
     <string name="recordDeliveryBatched">Pull request theo lô</string>
     <string name="recordDeliveryLocalMerge">Gộp cục bộ</string>
     <string name="recordDeliveryPullRequest">Pull request</string>
+    <string name="recordDetails">Chi tiết</string>
     <string name="recordDropCancel">Hủy</string>
     <string name="recordDropReviewStale">Tác vụ này đã thay đổi. Hãy xem lại trước khi bỏ qua.</string>
     <string name="recordDropTask">Bỏ qua tác vụ</string>
@@ -6565,6 +6566,7 @@
     <string name="recordNoteTaskWorkingCopyRemoved">đã gỡ bỏ bản sao làm việc</string>
     <string name="recordNoteTaskYesGiven">Bạn đã đồng ý: “%2$s”. Sự đồng ý này áp dụng cho: “%1$s”</string>
     <string name="recordNoteTaskYesTakenBack">Bạn đã rút lại sự đồng ý: “%1$s”</string>
+    <string name="recordNumber">Số</string>
     <string name="recordOpenKeptEvidence">Mở bằng chứng đã lưu</string>
     <string name="recordOpenedPullRequest">Đã mở pull request %1$s.</string>
     <plurals name="recordPartsClosedFold">

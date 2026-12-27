@@ -202,6 +202,7 @@
   "recordDeliveryBatched": "Batched pull request",
   "recordDeliveryLocalMerge": "Local merge",
   "recordDeliveryPullRequest": "Pull request",
+  "recordDetails": "Details",
   "recordDropCancel": "Cancel",
   "recordDropReviewStale": "This task changed. Review it again before dropping it.",
   "recordDropTask": "Drop task",
@@ -732,6 +733,7 @@
   "recordNoteTaskWorkingCopyRemoved": "working copy removed",
   "recordNoteTaskYesGiven": "You said yes: \"{words}\". It covers: \"{covers}\"",
   "recordNoteTaskYesTakenBack": "You took back your yes: \"{words}\"",
+  "recordNumber": "Number",
   "recordOpenKeptEvidence": "Open kept evidence",
   "recordOpenedPullRequest": "Opened pull request {change}.",
   "recordPartsClosedFold": {

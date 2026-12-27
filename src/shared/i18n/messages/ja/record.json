@@ -195,6 +195,7 @@
   "recordDeliveryBatched": "一括プルリクエスト",
   "recordDeliveryLocalMerge": "ローカルマージ",
   "recordDeliveryPullRequest": "プルリクエスト",
+  "recordDetails": "詳細",
   "recordDropCancel": "キャンセル",
   "recordDropReviewStale": "このタスクは変更されました。取りやめる前にもう一度確認してください。",
   "recordDropTask": "タスクを取りやめ",
@@ -708,6 +709,7 @@
   "recordNoteTaskWorkingCopyRemoved": "作業コピーを削除しました",
   "recordNoteTaskYesGiven": "あなたが許可しました：「{words}」。対象：「{covers}」",
   "recordNoteTaskYesTakenBack": "あなたが許可を取り消しました：「{words}」",
+  "recordNumber": "番号",
   "recordOpenKeptEvidence": "保存された証拠を開く",
   "recordOpenedPullRequest": "プルリクエスト {change} を開きました。",
   "recordPartsClosedFold": {

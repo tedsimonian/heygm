@@ -992,7 +992,7 @@
 "cardMoveBackStay" = "留在 %1$@";
 "cardMoveBackStayHere" = "留在目前提供方";
 "cardMoveBackTitle" = "把你的 GM 移回 %1$@？";
-"cardNewChoices" = "給我看新的";
+"cardNewChoices" = "其他選擇";
 "cardNoteAnnotate" = "加註";
 "cardNoteCancel" = "取消";
 "cardNoteCommentLabel" = "對這個部分留言";
@@ -5469,6 +5469,7 @@
 "recordDeliveryBatched" = "批次 pull request";
 "recordDeliveryLocalMerge" = "本機合併";
 "recordDeliveryPullRequest" = "Pull request";
+"recordDetails" = "詳情";
 "recordDropCancel" = "取消";
 "recordDropReviewStale" = "這項任務已變更。放棄前請再審查一次。";
 "recordDropTask" = "放棄任務";
@@ -5914,6 +5915,7 @@
 "recordNoteTaskWorkingCopyRemoved" = "已移除工作副本";
 "recordNoteTaskYesGiven" = "你已同意：「%2$@」。它涵蓋：「%1$@」";
 "recordNoteTaskYesTakenBack" = "你收回了你的同意：「%1$@」";
+"recordNumber" = "編號";
 "recordOpenKeptEvidence" = "開啟保存的證據";
 "recordOpenedPullRequest" = "已開啟 pull request %1$@。";
 "recordPartsLast" = "正在等待它的最後一個部分";

@@ -672,7 +672,9 @@ export function ResponseCard({
               flexShrink: 1,
               minHeight: 0,
               overflowY: footRow ? "visible" : "auto",
-              ...(footRow ? { flex: 1, minWidth: 0 } : { borderTop: "1px solid var(--line-1)" }),
+              ...(footRow
+                ? { flexGrow: 1, flexBasis: 0, minWidth: 0 }
+                : { borderTop: "1px solid var(--line-1)" }),
               // The air between the field and the buttons sits inside this row,
               // which scrolls and so cuts what it does not hold: the field's
               // focus glow needs it on every side.

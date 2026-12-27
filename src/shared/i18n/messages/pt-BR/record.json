@@ -209,6 +209,7 @@
   "recordDeliveryBatched": "Solicitação de pull em lote",
   "recordDeliveryLocalMerge": "Mesclagem local",
   "recordDeliveryPullRequest": "Solicitação de pull",
+  "recordDetails": "Detalhes",
   "recordDropCancel": "Cancelar",
   "recordDropReviewStale": "Esta tarefa mudou. Revise-a de novo antes de abandoná-la.",
   "recordDropTask": "Abandonar tarefa",
@@ -756,6 +757,7 @@
   "recordNoteTaskWorkingCopyRemoved": "cópia de trabalho removida",
   "recordNoteTaskYesGiven": "Você disse sim: “{words}”. Isso cobre: “{covers}”",
   "recordNoteTaskYesTakenBack": "Você retirou seu sim: “{words}”",
+  "recordNumber": "Número",
   "recordOpenKeptEvidence": "Abrir a evidência guardada",
   "recordOpenedPullRequest": "Solicitação de pull {change} aberta.",
   "recordPartsClosedFold": {

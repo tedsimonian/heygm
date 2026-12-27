@@ -992,7 +992,7 @@
 "cardMoveBackStay" = "Ở lại trên %1$@";
 "cardMoveBackStayHere" = "Ở lại trên nhà cung cấp hiện tại";
 "cardMoveBackTitle" = "Chuyển GM của bạn trở lại %1$@?";
-"cardNewChoices" = "Cho tôi xem cái mới";
+"cardNewChoices" = "Lựa chọn khác";
 "cardNoteAnnotate" = "Ghi chú";
 "cardNoteCancel" = "Hủy";
 "cardNoteCommentLabel" = "Nhận xét về phần này";
@@ -5469,6 +5469,7 @@
 "recordDeliveryBatched" = "Pull request theo lô";
 "recordDeliveryLocalMerge" = "Gộp cục bộ";
 "recordDeliveryPullRequest" = "Pull request";
+"recordDetails" = "Chi tiết";
 "recordDropCancel" = "Hủy";
 "recordDropReviewStale" = "Tác vụ này đã thay đổi. Hãy xem lại trước khi bỏ qua.";
 "recordDropTask" = "Bỏ qua tác vụ";
@@ -5914,6 +5915,7 @@
 "recordNoteTaskWorkingCopyRemoved" = "đã gỡ bỏ bản sao làm việc";
 "recordNoteTaskYesGiven" = "Bạn đã đồng ý: “%2$@”. Sự đồng ý này áp dụng cho: “%1$@”";
 "recordNoteTaskYesTakenBack" = "Bạn đã rút lại sự đồng ý: “%1$@”";
+"recordNumber" = "Số";
 "recordOpenKeptEvidence" = "Mở bằng chứng đã lưu";
 "recordOpenedPullRequest" = "Đã mở pull request %1$@.";
 "recordPartsLast" = "Đang chờ phần cuối cùng của nó";

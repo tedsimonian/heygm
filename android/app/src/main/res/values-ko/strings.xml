@@ -1172,7 +1172,7 @@
     <string name="cardMoveBackStay">%1$s에 머물기</string>
     <string name="cardMoveBackStayHere">현재 제공자에 머물기</string>
     <string name="cardMoveBackTitle">GM을 %1$s(으)로 되돌릴까요?</string>
-    <string name="cardNewChoices">새로운 걸 보여줘</string>
+    <string name="cardNewChoices">다른 선택지</string>
     <string name="cardNoteAnnotate">주석 달기</string>
     <string name="cardNoteCancel">취소</string>
     <string name="cardNoteCommentLabel">이 부분에 댓글 달기</string>
@@ -6069,6 +6069,7 @@
     <string name="recordDeliveryBatched">일괄 끌어오기 요청</string>
     <string name="recordDeliveryLocalMerge">로컬 병합</string>
     <string name="recordDeliveryPullRequest">끌어오기 요청</string>
+    <string name="recordDetails">세부 정보</string>
     <string name="recordDropCancel">취소</string>
     <string name="recordDropReviewStale">이 작업이 바뀌었어요. 중단하기 전에 다시 검토하세요.</string>
     <string name="recordDropTask">작업 중단</string>
@@ -6565,6 +6566,7 @@
     <string name="recordNoteTaskWorkingCopyRemoved">작업 사본을 제거했어요</string>
     <string name="recordNoteTaskYesGiven">사용자님이 허용했어요: \"%2$s\". 적용 범위: \"%1$s\"</string>
     <string name="recordNoteTaskYesTakenBack">사용자님이 허용을 거둬들였어요: \"%1$s\"</string>
+    <string name="recordNumber">번호</string>
     <string name="recordOpenKeptEvidence">보관된 증거 열기</string>
     <string name="recordOpenedPullRequest">끌어오기 요청 %1$s을(를) 열었어요.</string>
     <plurals name="recordPartsClosedFold">

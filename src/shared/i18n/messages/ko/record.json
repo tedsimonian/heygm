@@ -195,6 +195,7 @@
   "recordDeliveryBatched": "일괄 끌어오기 요청",
   "recordDeliveryLocalMerge": "로컬 병합",
   "recordDeliveryPullRequest": "끌어오기 요청",
+  "recordDetails": "세부 정보",
   "recordDropCancel": "취소",
   "recordDropReviewStale": "이 작업이 바뀌었어요. 중단하기 전에 다시 검토하세요.",
   "recordDropTask": "작업 중단",
@@ -708,6 +709,7 @@
   "recordNoteTaskWorkingCopyRemoved": "작업 사본을 제거했어요",
   "recordNoteTaskYesGiven": "사용자님이 허용했어요: \"{words}\". 적용 범위: \"{covers}\"",
   "recordNoteTaskYesTakenBack": "사용자님이 허용을 거둬들였어요: \"{words}\"",
+  "recordNumber": "번호",
   "recordOpenKeptEvidence": "보관된 증거 열기",
   "recordOpenedPullRequest": "끌어오기 요청 {change}을(를) 열었어요.",
   "recordPartsClosedFold": {

@@ -195,6 +195,7 @@
   "recordDeliveryBatched": "Pull request theo lô",
   "recordDeliveryLocalMerge": "Gộp cục bộ",
   "recordDeliveryPullRequest": "Pull request",
+  "recordDetails": "Chi tiết",
   "recordDropCancel": "Hủy",
   "recordDropReviewStale": "Tác vụ này đã thay đổi. Hãy xem lại trước khi bỏ qua.",
   "recordDropTask": "Bỏ qua tác vụ",
@@ -708,6 +709,7 @@
   "recordNoteTaskWorkingCopyRemoved": "đã gỡ bỏ bản sao làm việc",
   "recordNoteTaskYesGiven": "Bạn đã đồng ý: “{words}”. Sự đồng ý này áp dụng cho: “{covers}”",
   "recordNoteTaskYesTakenBack": "Bạn đã rút lại sự đồng ý: “{words}”",
+  "recordNumber": "Số",
   "recordOpenKeptEvidence": "Mở bằng chứng đã lưu",
   "recordOpenedPullRequest": "Đã mở pull request {change}.",
   "recordPartsClosedFold": {

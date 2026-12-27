@@ -992,7 +992,7 @@
 "cardMoveBackStay" = "Ficar em %1$@";
 "cardMoveBackStayHere" = "Ficar no provedor atual";
 "cardMoveBackTitle" = "Trazer seu GM de volta para %1$@?";
-"cardNewChoices" = "Mostre outras";
+"cardNewChoices" = "Outras opções";
 "cardNoteAnnotate" = "Anotar";
 "cardNoteCancel" = "Cancelar";
 "cardNoteCommentLabel" = "Comentar esta parte";
@@ -5469,6 +5469,7 @@
 "recordDeliveryBatched" = "Solicitação de pull em lote";
 "recordDeliveryLocalMerge" = "Mesclagem local";
 "recordDeliveryPullRequest" = "Solicitação de pull";
+"recordDetails" = "Detalhes";
 "recordDropCancel" = "Cancelar";
 "recordDropReviewStale" = "Esta tarefa mudou. Revise-a de novo antes de abandoná-la.";
 "recordDropTask" = "Abandonar tarefa";
@@ -5914,6 +5915,7 @@
 "recordNoteTaskWorkingCopyRemoved" = "cópia de trabalho removida";
 "recordNoteTaskYesGiven" = "Você disse sim: “%2$@”. Isso cobre: “%1$@”";
 "recordNoteTaskYesTakenBack" = "Você retirou seu sim: “%1$@”";
+"recordNumber" = "Número";
 "recordOpenKeptEvidence" = "Abrir a evidência guardada";
 "recordOpenedPullRequest" = "Solicitação de pull %1$@ aberta.";
 "recordPartsLast" = "Aguardando a última parte dela";

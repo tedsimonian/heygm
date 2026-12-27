@@ -216,6 +216,7 @@
   "recordDeliveryBatched": "Zbiorczy pull request",
   "recordDeliveryLocalMerge": "Scalenie lokalne",
   "recordDeliveryPullRequest": "Pull request",
+  "recordDetails": "Szczegóły",
   "recordDropCancel": "Anuluj",
   "recordDropReviewStale": "To zadanie się zmieniło. Przejrzyj je ponownie, zanim je porzucisz.",
   "recordDropTask": "Porzuć zadanie",
@@ -780,6 +781,7 @@
   "recordNoteTaskWorkingCopyRemoved": "usunięto kopię roboczą",
   "recordNoteTaskYesGiven": "Twoja zgoda: „{words}”. Obejmuje: „{covers}”",
   "recordNoteTaskYesTakenBack": "Wycofano twoją zgodę: „{words}”",
+  "recordNumber": "Numer",
   "recordOpenKeptEvidence": "Otwórz zachowane dowody",
   "recordOpenedPullRequest": "Otwarto pull request {change}.",
   "recordPartsClosedFold": {

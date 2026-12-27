@@ -1290,7 +1290,7 @@
     <string name="cardMoveBackStay">Rester sur %1$s</string>
     <string name="cardMoveBackStayHere">Rester sur le fournisseur actuel</string>
     <string name="cardMoveBackTitle">Ramener votre GM sur %1$s ?</string>
-    <string name="cardNewChoices">Montre-m’en d’autres</string>
+    <string name="cardNewChoices">D’autres choix</string>
     <string name="cardNoteAnnotate">Annoter</string>
     <string name="cardNoteCancel">Annuler</string>
     <string name="cardNoteCommentLabel">Commentaire sur cette partie</string>
@@ -6467,6 +6467,7 @@
     <string name="recordDeliveryBatched">Demande de tirage groupée</string>
     <string name="recordDeliveryLocalMerge">Fusion locale</string>
     <string name="recordDeliveryPullRequest">Demande de tirage</string>
+    <string name="recordDetails">Détails</string>
     <string name="recordDropCancel">Annuler</string>
     <string name="recordDropReviewStale">Cette tâche a changé. Regardez-la de nouveau avant de l’écarter.</string>
     <string name="recordDropTask">Écarter la tâche</string>
@@ -6997,6 +6998,7 @@
     <string name="recordNoteTaskWorkingCopyRemoved">copie de travail supprimée</string>
     <string name="recordNoteTaskYesGiven">Vous avez donné votre accord : « %2$s ». Il couvre : « %1$s »</string>
     <string name="recordNoteTaskYesTakenBack">Vous avez retiré votre accord : « %1$s »</string>
+    <string name="recordNumber">Numéro</string>
     <string name="recordOpenKeptEvidence">Ouvrir la preuve conservée</string>
     <string name="recordOpenedPullRequest">Demande de tirage %1$s ouverte.</string>
     <plurals name="recordPartsClosedFold">

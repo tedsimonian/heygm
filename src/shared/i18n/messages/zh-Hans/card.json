@@ -444,7 +444,7 @@
   "cardMoveBackStay": "留在 {provider}",
   "cardMoveBackStayHere": "留在当前提供方",
   "cardMoveBackTitle": "把你的 GM 移回 {provider}？",
-  "cardNewChoices": "给我看新的",
+  "cardNewChoices": "其他选择",
   "cardNoteAnnotate": "批注",
   "cardNoteCancel": "取消",
   "cardNoteCommentLabel": "对这个部分的评论",
