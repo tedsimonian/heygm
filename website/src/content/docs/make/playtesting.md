@@ -35,3 +35,5 @@ We have not run it on Windows, on Android, or with Godot, Unity or Unreal games 
 2. Watch. Do not help, even when it hurts.
 3. Write down where they stop, sigh or laugh.
 4. Ask three questions: What did you do? Where did you get stuck? Would you play more?
+
+Then read [Listening to players](../../learn/feedback/) to find out what their answers mean.
