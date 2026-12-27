@@ -1,4 +1,5 @@
 import type { GameDiary, GameShot } from "@shared/game/diary";
+import { countsAsWorking } from "@shared/nowPanel";
 import type { TaskView } from "@shared/tasks";
 import { useEffect, useMemo } from "react";
 import { create } from "zustand";
@@ -48,7 +49,9 @@ export function useShownDiary(tasks: readonly TaskView[]): ShownDiary | null {
   return useMemo(() => {
     const shown = all.flatMap((diary): ShownDiary[] => {
       const task = tasks.find(({ id }) => id === diary.taskId);
-      return task ? [{ ...diary, task, newest: diary.shots.at(-1) ?? null }] : [];
+      const newest = diary.shots.at(-1) ?? null;
+      // Before its first picture a game is only being built while someone works on it.
+      return task && (newest || countsAsWorking(task)) ? [{ ...diary, task, newest }] : [];
     });
     return shown.toSorted((a, b) => (b.newest?.at ?? 0) - (a.newest?.at ?? 0))[0] ?? null;
   }, [all, tasks]);
