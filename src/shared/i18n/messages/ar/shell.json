@@ -286,6 +286,8 @@
   "shellWorkJoinFailed": "لم يصل ذلك إلى GM. حاول مرة أخرى.",
   "shellWorkLater": "لاحقًا",
   "shellWorkLeaveOut": "اتركه خارجها",
+  "shellWorkLeftOut": "تركته خارج اللعبة.",
+  "shellWorkLeftOutWhy": "ما زال محفوظًا، ويمكنك إضافته لاحقًا.",
   "shellWorkLog": "كل ما حدث",
   "shellWorkMore": "عرض {count} أخرى",
   "shellWorkNeedsYou": "بانتظارك",

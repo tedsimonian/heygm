@@ -4,6 +4,7 @@ import { Scheduler } from "../../src/core/orchestrator/scheduler";
 import { ActivityStore } from "../../src/core/storage/activityStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { ScheduleStore } from "../../src/core/storage/scheduleStore";
+import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { ACTIONS } from "../../src/shared/actions";
@@ -112,8 +113,9 @@ for (const size of UI_SIZES) {
             .first()
             .evaluate(
               (node) =>
+                // Its laid-out width: the stage may draw smaller to fit above the start row.
                 (node as HTMLCanvasElement).width -
-                Math.round(node.getBoundingClientRect().width * devicePixelRatio),
+                Math.round((node as HTMLElement).offsetWidth * devicePixelRatio),
             ),
         )
         .toBe(0);
@@ -122,7 +124,7 @@ for (const size of UI_SIZES) {
         .first()
         .evaluate((node) => ({
           actual: (node as HTMLCanvasElement).width,
-          expected: Math.round(node.getBoundingClientRect().width * devicePixelRatio),
+          expected: Math.round((node as HTMLElement).offsetWidth * devicePixelRatio),
         }));
       // Collapsed panel headers take no card room, so only expanded docks
       // have room to give back by folding. They expand before any card is
@@ -671,6 +673,12 @@ async function expectLonePanelClear(page: Page, dock: Dock) {
     expect(intersects(boxes.panel, box), `${dock} is under the ${name}`).toBe(false);
   }
   if (dock !== "activity") return;
+  // With no room for its list over the facts and the start button, the panel is its header,
+  // which says the newest line.
+  if ((await panel.getAttribute("data-side-panel-folded")) !== null) {
+    await expect(panel.locator("> header")).toContainText(/\S/);
+    return;
+  }
   const view = panel.locator("[data-side-panel-body]");
   const newest = newestFeedLine(page);
   await expect
@@ -820,7 +828,10 @@ function layoutChanges(page: Page): Promise<number> {
 /** The right rail's drawn headers that share area with the main message. */
 function headersUnderInput(page: Page): Promise<string[]> {
   return page.evaluate(() => {
-    const input = document.querySelector("[data-prompt-dock]")?.getBoundingClientRect();
+    // The box itself: the start button over it stands in the middle, clear of the rails.
+    const input = document
+      .querySelector("[data-prompt-dock] [data-voice-input-shell]")
+      ?.getBoundingClientRect();
     if (!input) throw new Error("no main message");
     return [...document.querySelectorAll('[data-rail="right"] > [data-side-panel] > header')]
       .filter((header) => {
@@ -950,8 +961,9 @@ test("the Activity panel stays still while the main message grows in a 1200 × 8
     const { page, app } = launched;
     await expect(page.locator('[data-side-panel="usage"]')).toBeAttached({ timeout: 30_000 });
     await chooseSize(page, 150);
-    // 801 pt, not 800: a whole number of CSS px at this Size.
-    await resizeWindow(app, page, { width: 1200, height: 801 });
+    // 801 pt, not 800: a whole number of CSS px at this Size. 78 more hold the start button's
+    // row (52 CSS px), so the list has the room it had in the issue's window.
+    await resizeWindow(app, page, { width: 1200, height: 879 });
     await page.evaluate(() =>
       window.heygm.settings.setLayout({
         collapsedPanels: { activity: false, usage: true },
@@ -1005,6 +1017,14 @@ test("two tall header stacks leave the right rail's headers on the rail", async 
       startPolicy: "on-request",
     });
   }
+  // The lists open from the start, as a profile from before the calm studio keeps them: the
+  // window draws sixteen panels' pages at once, and Tasks would come after the headers here.
+  new SettingsStore(db).setLayout({
+    collapsedPanels: {},
+    hiddenPanels: { activity: false, now: false },
+    newsAsCards: true,
+    placements: {},
+  });
   db.close();
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -1099,9 +1119,9 @@ test("a rail with no room for headers above the main message keeps them, without
     await promptInput(page).fill("line\n".repeat(6));
     await expectEveryHeader();
     await promptInput(page).fill("");
-    for (const height of [1380, 1440, 1380, 750]) {
+    for (const height of [1530, 1590, 1530, 750]) {
       await resizeWindow(app, page, { width: 1350, height });
-      if (height === 1440) await expect(rail).toHaveAttribute("data-rail-lifted", "");
+      if (height === 1590) await expect(rail).toHaveAttribute("data-rail-lifted", "");
       else await expect(rail).toHaveAttribute("data-rail-headers-only", "");
       await expectEveryHeader();
     }

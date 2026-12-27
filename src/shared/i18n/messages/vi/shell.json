@@ -261,6 +261,8 @@
   "shellWorkJoinFailed": "GM của bạn chưa nhận được. Hãy thử lại.",
   "shellWorkLater": "Để sau",
   "shellWorkLeaveOut": "Không thêm",
+  "shellWorkLeftOut": "Bạn đã không thêm việc này.",
+  "shellWorkLeftOutWhy": "Nó vẫn được lưu, bạn có thể thêm sau.",
   "shellWorkLog": "Mọi điều đã xảy ra",
   "shellWorkMore": "Hiện thêm {count}",
   "shellWorkNeedsYou": "Cần bạn",

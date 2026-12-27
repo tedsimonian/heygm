@@ -276,6 +276,8 @@
   "shellWorkJoinFailed": "Это не дошло до вашего GM. Попробуйте ещё раз.",
   "shellWorkLater": "На потом",
   "shellWorkLeaveOut": "Не добавлять",
+  "shellWorkLeftOut": "Вы решили не добавлять.",
+  "shellWorkLeftOutWhy": "Работа сохранена, её можно добавить позже.",
   "shellWorkLog": "Всё, что произошло",
   "shellWorkMore": "Показать ещё {count}",
   "shellWorkNeedsYou": "Ждёт вас",

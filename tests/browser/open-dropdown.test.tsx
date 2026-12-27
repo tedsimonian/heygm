@@ -71,4 +71,29 @@ test("an open dropdown keeps its keys, and Escape closes the list alone", async 
   await userEvent.keyboard("{Tab}");
   await expect.poll(open).toBe(false);
   expect(select.value).toBe("here");
+
+  // Section: the letters after the first go on with the same word; one letter pressed again
+  // goes to the next choice that starts with it, and round again.
+  const other = document.createElement("div");
+  document.body.append(other);
+  createRoot(other).render(
+    <select aria-label="Period" defaultValue="all">
+      <option value="7d">Last 7 days</option>
+      <option value="30d">Last 30 days</option>
+      <option value="all">All time</option>
+    </select>,
+  );
+  await expect.poll(() => other.querySelector("select")).not.toBeNull();
+  const period = other.querySelector("select") as HTMLSelectElement;
+  period.focus();
+  await userEvent.keyboard("all");
+  expect(document.activeElement?.textContent).toBe("All time");
+  await userEvent.keyboard("{Escape}");
+  await expect.poll(() => period.matches(":open")).toBe(false);
+  await userEvent.keyboard("l");
+  expect(document.activeElement?.textContent).toBe("Last 7 days");
+  await userEvent.keyboard("l");
+  expect(document.activeElement?.textContent).toBe("Last 30 days");
+  await userEvent.keyboard("l{Enter}");
+  await expect.poll(() => period.value).toBe("7d");
 });

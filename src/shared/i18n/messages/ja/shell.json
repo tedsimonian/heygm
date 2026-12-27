@@ -261,6 +261,8 @@
   "shellWorkJoinFailed": "GM に届きませんでした。もう一度お試しください。",
   "shellWorkLater": "あとで",
   "shellWorkLeaveOut": "入れない",
+  "shellWorkLeftOut": "入れないことにしました。",
+  "shellWorkLeftOutWhy": "保存されたままなので、後から入れられます。",
   "shellWorkLog": "これまでの出来事",
   "shellWorkMore": "あと{count}件を表示",
   "shellWorkNeedsYou": "あなた待ち",

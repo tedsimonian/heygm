@@ -1062,6 +1062,7 @@ cardMoveBackStay	provider
 cardMoveBackStayHere		
 cardMoveBackTitle	provider	
 cardNewChoices		
+cardNewChoicesConfirm		
 cardNoteAnnotate		
 cardNoteCancel		
 cardNoteCommentLabel		
@@ -2884,6 +2885,15 @@ gameIdea7
 gameIdea8		
 gameIdea9		
 gameIdeaChange		
+gameIdeaName1		
+gameIdeaName2		
+gameIdeaName3		
+gameIdeaName4		
+gameIdeaName5		
+gameIdeaName6		
+gameIdeaName7		
+gameIdeaName8		
+gameIdeaName9		
 gameIdeasMore		
 gameIdeasTitle		
 gameKeepGoing		
@@ -3149,6 +3159,10 @@ gameTooLong
 gameWayExisting		
 gameWayHelp		
 gameWayIdea		
+gameWebFailed		
+gameWebGet		
+gameWebTitle		
+gameWebWhy		
 gameWhereElsewhere		
 gameWherePick		
 gameWhereTitle		
@@ -6835,6 +6849,7 @@ settingsAppearanceWashDescription
 settingsAppearanceWashValue	percent	
 settingsAutomationAddTime		
 settingsAutomationBack		
+settingsAutomationBackToList		
 settingsAutomationBroughtNote	runbook	
 settingsAutomationCancelCleared		
 settingsAutomationCancelEdited		
@@ -6946,6 +6961,7 @@ settingsAutomationMissedRepeatsThere	where
 settingsAutomationMissedTime		
 settingsAutomationMon		
 settingsAutomationMonday		
+settingsAutomationMore		
 settingsAutomationName		
 settingsAutomationNamePlaceholder		
 settingsAutomationNew		
@@ -6978,7 +6994,6 @@ settingsAutomationPauseAll
 settingsAutomationPickDateTime		
 settingsAutomationPickDays		
 settingsAutomationPickEvent		
-settingsAutomationPickOne		
 settingsAutomationPickTime		
 settingsAutomationPreview		
 settingsAutomationPreviewNext	dates	
@@ -9482,10 +9497,14 @@ settingsUsageAdviceTaskTools
 settingsUsageAdviceTool	tool	
 settingsUsageAdviceToolDraft	tool	
 settingsUsageAdviceToolNote		
+settingsUsageAllNumbers		
 settingsUsageAttributionRecorded		
 settingsUsageAttributionRequested		
 settingsUsageAttributionServed		
 settingsUsageBarsPriced		
+settingsUsageByGame		
+settingsUsageByTool		
+settingsUsageByWork		
 settingsUsageCloseDetails		
 settingsUsageConnectionAdd		
 settingsUsageConnectionAddHeader		
@@ -9581,9 +9600,11 @@ settingsUsageDailyChartUsd
 settingsUsageDailyHeading		
 settingsUsageDailyValues		
 settingsUsageDayValue	date,value	
+settingsUsageEachDay		
 settingsUsageEmptyLead		
 settingsUsageEmptyNote		
 settingsUsageEmptyTitle		
+settingsUsageEverythingElse		
 settingsUsageFigureCacheRead		
 settingsUsageFigureCacheWrite		
 settingsUsageFigureInput		
@@ -9623,6 +9644,7 @@ settingsUsageNoActivity
 settingsUsageNoSplit		
 settingsUsageNotAvailable		
 settingsUsageNothingRecorded		
+settingsUsageOneWay		
 settingsUsageOpenModel		
 settingsUsagePeriod30d		
 settingsUsagePeriod7d		
@@ -9679,6 +9701,7 @@ settingsUsageScopeTask
 settingsUsageSeeLess		
 settingsUsageSeeMore		
 settingsUsageShowAs		
+settingsUsageShowBy		
 settingsUsageSkillsList		
 settingsUsageSkillsNone		
 settingsUsageSortHighestCost		
@@ -9726,6 +9749,9 @@ settingsUsageToolsTask	task
 settingsUsageTryAgain		
 settingsUsageUnitTokens		
 settingsUsageUnitUsd		
+settingsUsageWeek		
+settingsUsageWeekAbout		
+settingsUsageWeekBefore	before	
 settingsUsageWhereFirstmate		
 settingsUsageWhereFirstmateNote		
 settingsUsageWhereHeading		
@@ -10339,6 +10365,8 @@ shellWorkJoinAsked
 shellWorkJoinFailed		
 shellWorkLater		
 shellWorkLeaveOut		
+shellWorkLeftOut		
+shellWorkLeftOutWhy		
 shellWorkLog		
 shellWorkMore	count	
 shellWorkNeedsYou		

@@ -261,6 +261,8 @@
   "shellWorkJoinFailed": "GM에게 전달되지 않았습니다. 다시 시도하세요.",
   "shellWorkLater": "나중에",
   "shellWorkLeaveOut": "넣지 않기",
+  "shellWorkLeftOut": "넣지 않기로 했습니다.",
+  "shellWorkLeftOutWhy": "그대로 저장되어 있어 나중에 넣을 수 있습니다.",
   "shellWorkLog": "있었던 모든 일",
   "shellWorkMore": "{count}개 더 보기",
   "shellWorkNeedsYou": "나를 기다림",

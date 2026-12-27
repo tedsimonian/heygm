@@ -447,6 +447,7 @@
   "cardMoveBackStayHere": "留在目前提供方",
   "cardMoveBackTitle": "把你的 GM 移回 {provider}？",
   "cardNewChoices": "其他選擇",
+  "cardNewChoicesConfirm": "這張卡片會關閉。你的 GM 會想出其他選擇，再問你一次。",
   "cardNoteAnnotate": "加註",
   "cardNoteCancel": "取消",
   "cardNoteCommentLabel": "對這個部分留言",

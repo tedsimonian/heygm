@@ -261,6 +261,8 @@
   "shellWorkJoinFailed": "没有送达你的 GM。请再试一次。",
   "shellWorkLater": "稍后",
   "shellWorkLeaveOut": "不加入",
+  "shellWorkLeftOut": "你选择了不加入。",
+  "shellWorkLeftOutWhy": "它仍然保存着，以后可以再加入。",
   "shellWorkLog": "发生过的一切",
   "shellWorkMore": "再显示 {count} 项",
   "shellWorkNeedsYou": "需要你",

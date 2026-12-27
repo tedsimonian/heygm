@@ -689,6 +689,8 @@
   /* The box grows with its words, then scrolls, so the buttons under it stay in sight. */
   max-height: min(40vh, 208px);
   field-sizing: content;
+  /* A long web address or a word with no space wraps inside the box. */
+  overflow-wrap: anywhere;
 }
 .fm-game-box .fm-game-text:is([rows="3"], [rows="4"]) {
   /* A big box says that a long text is welcome. */

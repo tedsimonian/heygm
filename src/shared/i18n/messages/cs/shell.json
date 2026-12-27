@@ -276,6 +276,8 @@
   "shellWorkJoinFailed": "K vašemu GM to nedorazilo. Zkuste to znovu.",
   "shellWorkLater": "Na později",
   "shellWorkLeaveOut": "Nechat být",
+  "shellWorkLeftOut": "Nechali jste to být.",
+  "shellWorkLeftOutWhy": "Pořád je to uložené, takže to můžete přidat později.",
   "shellWorkLog": "Vše, co se stalo",
   "shellWorkMore": "Zobrazit další: {count}",
   "shellWorkNeedsYou": "Čeká na vás",
