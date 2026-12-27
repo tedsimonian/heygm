@@ -4732,7 +4732,7 @@
     <string name="mergeButtonAfterFixing">الدمج بعد إصلاح الأخطاء</string>
     <string name="mergeButtonAnyway">الدمج على أي حال</string>
     <string name="mergeButtonBatch">الدمج في الدفعة التالية</string>
-    <string name="mergeButtonBranch">دمج الفرع</string>
+    <string name="mergeButtonBranch">أضفه إلى اللعبة</string>
     <string name="mergeButtonFailedChecks">الدمج مع الفحوصات الفاشلة</string>
     <string name="mergeButtonNotNow">ليس الآن</string>
     <string name="mergeButtonOnceApproved">الدمج بعد الموافقة</string>
@@ -5313,7 +5313,7 @@
     <string name="panelRetry">إعادة المحاولة</string>
     <string name="panelSaidLineOpen">فتح %1$s</string>
     <string name="panelSettingsAppearance">المظهر</string>
-    <string name="panelSettingsAutomation">الأتمتة</string>
+    <string name="panelSettingsAutomation">المهام التلقائية</string>
     <string name="panelSettingsCommunity">المجتمع</string>
     <string name="panelSettingsDevices">الأجهزة</string>
     <string name="panelSettingsGeneral">عام</string>
@@ -5329,7 +5329,7 @@
     <string name="panelStillWorking">لا يزال العمل على هذا جاريًا</string>
     <string name="panelStoppedLine">توقفت هذه اللوحة عن الرسم.</string>
     <string name="panelTitleActivity">النشاط</string>
-    <string name="panelTitleAutomation">الأتمتة</string>
+    <string name="panelTitleAutomation">المهام التلقائية</string>
     <string name="panelTitleBatches">الدفعات</string>
     <string name="panelTitleKnowledge">المعرفة</string>
     <string name="panelTitleTasks">المهام</string>
@@ -8597,7 +8597,6 @@
         <item quantity="many">يعمل نحو %1$s مرة في الأسبوع. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.</item>
         <item quantity="other">يعمل نحو %1$s مرة في الأسبوع. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.</item>
     </plurals>
-    <string name="settingsAutomationDateAndTime">التاريخ والوقت</string>
     <string name="settingsAutomationDelete">حذف</string>
     <string name="settingsAutomationDeleteForGood">حذف نهائي</string>
     <string name="settingsAutomationDeliveryCancelled">أُلغيت</string>
@@ -8628,6 +8627,7 @@
     <string name="settingsAutomationEventWorkflowRunFinished">ينتهي تشغيل سير عمل</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">ينجح تشغيل سير عمل</string>
     <string name="settingsAutomationEventsPreview">- (ملخص لكل حدث وصل)</string>
+    <string name="settingsAutomationFileNeedsPlace">تعمل المهمة لاحقًا، لذا يجب أن تكون ملفاتها محفوظة على هذا الحاسوب. احفظ الصورة أولًا ثم أضفها.</string>
     <string name="settingsAutomationFilterDiscordChannel">القناة أو السلسلة (معرّفها أو رابط إليها)</string>
     <string name="settingsAutomationFilterDiscordFrom">من (معرّف عضو أو إشارة إليه، فارغ لأي شخص)</string>
     <string name="settingsAutomationFilterDiscordServer">الخادم (معرّفه أو رابط إلى مكان فيه، اتركه فارغًا لكل الخوادم)</string>
@@ -8653,6 +8653,7 @@
     <string name="settingsAutomationFirstMateGets">ما يتلقاه GM</string>
     <string name="settingsAutomationFri">جمعة</string>
     <string name="settingsAutomationFriday">الجمعة</string>
+    <string name="settingsAutomationGoOn">تابع مهمتك الجديدة</string>
     <string name="settingsAutomationHistory">السجل</string>
     <string name="settingsAutomationInsert">إدراج</string>
     <string name="settingsAutomationInsertDetail">إدراج تفصيلة من الجدول</string>
@@ -8726,6 +8727,7 @@
     <string name="settingsAutomationPause">إيقاف مؤقت</string>
     <string name="settingsAutomationPauseAll">إيقاف الكل مؤقتًا</string>
     <string name="settingsAutomationPickDateTime">اختر تاريخًا ووقتًا.</string>
+    <string name="settingsAutomationPickDay">اختر يومًا</string>
     <string name="settingsAutomationPickDays">اختر يومًا واحدًا على الأقل.</string>
     <string name="settingsAutomationPickEvent">اختر ما يحدث.</string>
     <string name="settingsAutomationPickTime">اختر وقتًا من اليوم.</string>
@@ -8787,7 +8789,7 @@
     <string name="settingsAutomationTimeTwice">اذكر كل وقت مرة واحدة فقط.</string>
     <string name="settingsAutomationTimeZone">المنطقة الزمنية</string>
     <string name="settingsAutomationTimesApart">اترك %1$s دقيقة على الأقل بين كل وقت والذي يليه.</string>
-    <string name="settingsAutomationTitle">الأتمتة</string>
+    <string name="settingsAutomationTitle">المهام التلقائية</string>
     <string name="settingsAutomationTue">ثلاثاء</string>
     <string name="settingsAutomationTuesday">الثلاثاء</string>
     <string name="settingsAutomationTurnOn">تشغيل</string>
@@ -10416,6 +10418,7 @@
     <string name="settingsLocalSeatModel">النموذج</string>
     <string name="settingsLocalSeatModelDescription">معرّف النموذج الذي تقدّمه نقطة الاتصال، مثل %1$s.</string>
     <string name="settingsLocalSeatModelLabel">النموذج المحلي</string>
+    <string name="settingsLocalSeatOff">في نسخة التطوير هذه فقط: ينتقل GM وحده إلى نقطة الاتصال أدناه، ويعمل المساعدون كالمعتاد. لا يوجد هذا الخيار في التطبيق النهائي.</string>
     <string name="settingsLocalSeatRun">تشغيل GM على نموذج محلي</string>
     <string name="settingsLocalSeatSaveFailed">تعذّر حفظ إعداد النموذج المحلي. أعِد المحاولة.</string>
     <string name="settingsMenuPaused">متوقف مؤقتًا</string>
@@ -13295,6 +13298,8 @@
     <string name="uiCardTaskRecord">سجل المهمة</string>
     <string name="uiCardViews">طرق العرض</string>
     <string name="uiConsentNotNow">ليس الآن</string>
+    <string name="uiDayMonthAfter">الشهر التالي</string>
+    <string name="uiDayMonthBefore">الشهر السابق</string>
     <string name="uiFileViewerNextPage">الصفحة التالية</string>
     <string name="uiFileViewerNotViewable">هذا الملف ليس ملف PDF أو تسجيلًا أو صورة أو صوتًا يستطيع العارض عرضه. احفظه لتفتحه.</string>
     <string name="uiFileViewerPage">الصفحة %1$s من %2$s</string>

@@ -4102,7 +4102,7 @@
     <string name="mergeButtonAfterFixing">오류를 고친 뒤 병합</string>
     <string name="mergeButtonAnyway">그래도 병합</string>
     <string name="mergeButtonBatch">다음 일괄 끌어오기 요청으로 병합</string>
-    <string name="mergeButtonBranch">분기 병합</string>
+    <string name="mergeButtonBranch">게임에 넣기</string>
     <string name="mergeButtonFailedChecks">실패한 검사가 있어도 병합</string>
     <string name="mergeButtonNotNow">나중에</string>
     <string name="mergeButtonOnceApproved">승인되면 병합</string>
@@ -4603,7 +4603,7 @@
     <string name="panelRetry">다시 시도</string>
     <string name="panelSaidLineOpen">%1$s 열기</string>
     <string name="panelSettingsAppearance">모양</string>
-    <string name="panelSettingsAutomation">자동화</string>
+    <string name="panelSettingsAutomation">자동 작업</string>
     <string name="panelSettingsCommunity">커뮤니티</string>
     <string name="panelSettingsDevices">기기</string>
     <string name="panelSettingsGeneral">일반</string>
@@ -4619,7 +4619,7 @@
     <string name="panelStillWorking">아직 작업 중이에요</string>
     <string name="panelStoppedLine">이 패널이 그리기를 멈췄어요.</string>
     <string name="panelTitleActivity">활동</string>
-    <string name="panelTitleAutomation">자동화</string>
+    <string name="panelTitleAutomation">자동 작업</string>
     <string name="panelTitleBatches">일괄 끌어오기 요청</string>
     <string name="panelTitleKnowledge">지식</string>
     <string name="panelTitleTasks">작업</string>
@@ -7352,7 +7352,6 @@
     <plurals name="settingsAutomationCostWeek">
         <item quantity="other">일주일에 약 %1$s번 실행돼요. 바뀐 게 없어도 실행할 때마다 GM의 차례 한 번이에요.</item>
     </plurals>
-    <string name="settingsAutomationDateAndTime">날짜와 시간</string>
     <string name="settingsAutomationDelete">삭제</string>
     <string name="settingsAutomationDeleteForGood">영구 삭제</string>
     <string name="settingsAutomationDeliveryCancelled">취소됨</string>
@@ -7383,6 +7382,7 @@
     <string name="settingsAutomationEventWorkflowRunFinished">워크플로 실행이 끝남</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">워크플로 실행이 성공함</string>
     <string name="settingsAutomationEventsPreview">- (도착한 각 이벤트의 요약)</string>
+    <string name="settingsAutomationFileNeedsPlace">작업은 나중에 실행되므로 파일이 이 컴퓨터에 저장되어 있어야 합니다. 그림을 먼저 저장한 뒤 추가하세요.</string>
     <string name="settingsAutomationFilterDiscordChannel">채널 또는 스레드(ID 또는 해당 링크)</string>
     <string name="settingsAutomationFilterDiscordFrom">보낸 사람(멤버 ID 또는 멘션, 비우면 누구나)</string>
     <string name="settingsAutomationFilterDiscordServer">서버(ID 또는 서버 안의 링크, 비워 두면 모든 서버)</string>
@@ -7408,6 +7408,7 @@
     <string name="settingsAutomationFirstMateGets">GM이 받는 것</string>
     <string name="settingsAutomationFri">금</string>
     <string name="settingsAutomationFriday">금요일</string>
+    <string name="settingsAutomationGoOn">새 작업 이어서 하기</string>
     <string name="settingsAutomationHistory">기록</string>
     <string name="settingsAutomationInsert">넣기</string>
     <string name="settingsAutomationInsertDetail">일정 정보 넣기</string>
@@ -7481,6 +7482,7 @@
     <string name="settingsAutomationPause">일시 정지</string>
     <string name="settingsAutomationPauseAll">모두 일시 정지</string>
     <string name="settingsAutomationPickDateTime">날짜와 시간을 고르세요.</string>
+    <string name="settingsAutomationPickDay">날짜 선택</string>
     <string name="settingsAutomationPickDays">요일을 하나 이상 고르세요.</string>
     <string name="settingsAutomationPickEvent">어떤 일이 일어날 때인지 고르세요.</string>
     <string name="settingsAutomationPickTime">하루 중 시간을 고르세요.</string>
@@ -7527,7 +7529,7 @@
     <string name="settingsAutomationTimeTwice">같은 시간은 한 번만 넣어 주세요.</string>
     <string name="settingsAutomationTimeZone">시간대</string>
     <string name="settingsAutomationTimesApart">각 시간은 다음 시간과 %1$s분 이상 떨어뜨려 주세요.</string>
-    <string name="settingsAutomationTitle">자동화</string>
+    <string name="settingsAutomationTitle">자동 작업</string>
     <string name="settingsAutomationTue">화</string>
     <string name="settingsAutomationTuesday">화요일</string>
     <string name="settingsAutomationTurnOn">켜기</string>
@@ -9011,6 +9013,7 @@
     <string name="settingsLocalSeatModel">모델</string>
     <string name="settingsLocalSeatModelDescription">엔드포인트가 제공하는 모델 ID예요. 예: %1$s</string>
     <string name="settingsLocalSeatModelLabel">로컬 모델</string>
+    <string name="settingsLocalSeatOff">이 개발용 사본에서만: GM만 아래 엔드포인트로 옮겨 가고 도우미는 평소처럼 작동합니다. 배포된 앱에는 이 설정이 없습니다.</string>
     <string name="settingsLocalSeatRun">GM을 로컬 모델에서 실행</string>
     <string name="settingsLocalSeatSaveFailed">로컬 모델 설정을 저장할 수 없었어요. 다시 시도하세요.</string>
     <string name="settingsMenuPaused">일시 정지됨</string>
@@ -11540,6 +11543,8 @@
     <string name="uiCardTaskRecord">작업 기록</string>
     <string name="uiCardViews">보기</string>
     <string name="uiConsentNotNow">나중에</string>
+    <string name="uiDayMonthAfter">다음 달</string>
+    <string name="uiDayMonthBefore">이전 달</string>
     <string name="uiFileViewerNextPage">다음 페이지</string>
     <string name="uiFileViewerNotViewable">이 파일은 보기에서 보여 줄 수 있는 PDF, 녹화본, 사진, 소리가 아니에요. 저장해서 여세요.</string>
     <string name="uiFileViewerPage">%2$s페이지 중 %1$s페이지</string>

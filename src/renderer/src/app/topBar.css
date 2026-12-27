@@ -69,9 +69,20 @@
   visibility: hidden;
 }
 
-/* A narrow window keeps every word and gives up air. */
+/* A narrow window keeps every word and gives up air, then Wrapped's words, which its mark names. */
 @media (max-width: 1100px) {
   .fm-bar-word {
     padding: 0 9px;
+  }
+}
+@media (max-width: 900px) {
+  [data-topbar] {
+    gap: var(--space-2);
+  }
+  .fm-bar-word {
+    padding: 0 7px;
+  }
+  .fm-wrapped-door > span {
+    display: none;
   }
 }

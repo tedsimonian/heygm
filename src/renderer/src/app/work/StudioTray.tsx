@@ -8,7 +8,7 @@ import { Button, IconButton } from "../../design";
 import { useMinute } from "../../design/core/useMinute";
 import { useShellStore } from "../store";
 import { areaWord } from "./areaWords";
-import { openTray, openWork } from "./studio";
+import { openTray, openWork, type TrayKind } from "./studio";
 import { areasOf, sinceOf } from "./studioCount";
 
 /** The most helpers the Working list names one by one; more are counted by area. */
@@ -116,11 +116,15 @@ export function Tray({
 
 export function StudioTray({
   tray,
+  asks,
+  problems,
   news,
   working,
   resting,
 }: {
-  tray: "finished" | "working";
+  tray: TrayKind;
+  asks: readonly Card[];
+  problems: readonly Card[];
   news: readonly Card[];
   working: readonly TaskView[];
   resting: readonly TaskView[];
@@ -129,7 +133,14 @@ export function StudioTray({
   const focusCard = useShellStore((s) => s.focusCard);
   const minimizeCard = useShellStore((s) => s.minimizeCard);
   const openRecord = useShellStore((s) => s.openRecord);
-  const title = tray === "finished" ? m.shellFinishedTitle() : m.shellWorkWorking();
+  const titles = {
+    need: m.shellWorkNeedsYou,
+    bad: m.shellWorkProblems,
+    finished: m.shellFinishedTitle,
+    working: m.shellWorkWorking,
+  };
+  const title = titles[tray]();
+  const cards = tray === "working" ? null : { need: asks, bad: problems, finished: news }[tray];
   const rows = [...working, ...resting].map((task) => ({ task, area: jobPlaceOf(task) }));
   const rests = new Set(resting.map((task) => task.id));
 
@@ -140,14 +151,14 @@ export function StudioTray({
   return (
     <Tray name={tray} title={title}>
       <div className="fm-tray-rows">
-        {tray === "finished" ? (
-          news.length === 0 ? (
+        {cards ? (
+          cards.length === 0 && tray === "finished" ? (
             <p className="fm-work-soft">{m.shellFinishedEmpty()}</p>
           ) : (
-            news.map((card) => (
+            cards.map((card) => (
               <OpenRow
                 key={card.id}
-                tone="done"
+                tone={tray === "finished" ? "done" : tray}
                 title={card.title}
                 end={feedRelativeAge(card.createdAt, now)}
                 onClick={leave(() => focusCard(card.id))}

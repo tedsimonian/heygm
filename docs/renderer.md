@@ -6,7 +6,7 @@ The crew orbit is `docs/crew-stage.md`.
 ## The studio
 
 Home shows one thing at a time: a question or a problem as a card, else the studio with one line over the message box.
-Nothing stands beside it until the person opens it: Tasks and Activity are hidden panels in a new profile (`QUIET_PANELS`), and `hiddenPanels` holds `false` for one that was opened.
+Nothing stands beside it until the person opens it: Tasks, Activity and Automatic jobs are hidden panels in a new profile (`QUIET_PANELS`), and `hiddenPanels` holds `false` for one that was opened.
 
 ### The top bar
 
@@ -22,8 +22,8 @@ News that was read and put aside, or cleared, leaves Finished; its card stays wi
 A host note with no button, and a host card whose button gets stopped work going, is a problem.
 
 The line over the message box (`app/work/StudioFacts.tsx`) counts them: how many need the person, problems, finished and working, and it draws nothing for a count of zero.
-The first two open the newest such card.
-The others open a tray over the studio, which closes on Escape, its ✕ or a press beside it and gives the keyboard's place back.
+One question or one problem opens its card; several open a tray that lists them, so each is one press away.
+The others open a tray too, always over the studio, which closes on Escape, its ✕ or a press beside it and gives the keyboard's place back.
 A game being built stands last, with its newest picture (`app/work/GameDiary.tsx`; `docs/game-path.md`, "The picture diary").
 `newsAsCards` in the layout brings news forward as cards instead.
 

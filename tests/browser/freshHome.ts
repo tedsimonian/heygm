@@ -105,7 +105,12 @@ function listsOpen(saved: ShellPreferences = DEFAULT_SHELL_PREFERENCES): ShellPr
     ...saved,
     layout: {
       ...saved.layout,
-      hiddenPanels: { activity: false, now: false, ...saved.layout.hiddenPanels },
+      hiddenPanels: {
+        activity: false,
+        now: false,
+        automation: false,
+        ...saved.layout.hiddenPanels,
+      },
       newsAsCards: true,
     },
   };

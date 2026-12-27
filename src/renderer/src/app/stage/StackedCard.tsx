@@ -590,6 +590,7 @@ export function StackedCard({
           const button = (half?: { words: ReactNode; style: CSSProperties }) => (
             <Button
               key={action.id}
+              data-card-press={action.id}
               data-voice-armed={lit ? "" : undefined}
               // Where Go to the card's buttons lands (docs/keyboard.md).
               data-card-action-default={action.default ? "" : undefined}
@@ -764,50 +765,74 @@ export function StackedCard({
     action: CardAction,
     done: () => void,
     { words, yes, variant }: { words: string; yes: string; variant: "primary" | "danger" },
-  ) => (
-    <>
-      <span
-        role="status"
-        data-card-confirm={action.id}
-        style={{
-          fontSize: "var(--text-sm)",
-          color: "var(--fg-2)",
-          marginInlineEnd: "auto",
-          alignSelf: "center",
-        }}
-      >
-        {words}
-      </span>
-      <div style={FOOTER_GROUP_ROW}>
-        <Button key={`cancel-${action.id}`} variant="secondary" autoFocus onClick={done}>
-          {m.recordDropCancel()}
-        </Button>
-        <Button
-          variant={variant}
-          disabled={Boolean(pending)}
-          off={offWords !== null || filesFirst}
-          note={offWords ?? (filesFirst ? pendingReplyWords : undefined)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" && event.repeat) event.preventDefault();
-          }}
-          onClick={(event) => {
-            done();
-            if (pressQueuedNote()) return;
-            void onAction(
-              action.id,
-              "chrome",
-              undefined,
-              collect,
-              card,
-              pressInputOf(event.nativeEvent, event.currentTarget),
-            );
+  ) => {
+    // The choices come back with the keyboard on the one that asked.
+    const cancel = (from: HTMLElement) => {
+      const asked = from.closest("[data-response-card]");
+      done();
+      requestAnimationFrame(() =>
+        asked?.querySelector<HTMLElement>(`[data-card-press="${CSS.escape(action.id)}"]`)?.focus(),
+      );
+    };
+    return (
+      <>
+        <span
+          role="status"
+          data-card-confirm={action.id}
+          style={{
+            fontSize: "var(--text-sm)",
+            color: "var(--fg-2)",
+            marginInlineEnd: "auto",
+            alignSelf: "center",
           }}
         >
-          {yes}
-        </Button>
-      </div>
-    </>
-  );
+          {words}
+        </span>
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: Escape answers the question from either button */}
+        <div
+          style={FOOTER_GROUP_ROW}
+          onKeyDown={(event) => {
+            if (event.key !== "Escape") return;
+            event.preventDefault();
+            event.stopPropagation();
+            cancel(event.currentTarget);
+          }}
+        >
+          <Button
+            key={`cancel-${action.id}`}
+            variant="secondary"
+            autoFocus
+            onClick={(event) => cancel(event.currentTarget)}
+          >
+            {m.recordDropCancel()}
+          </Button>
+          <Button
+            variant={variant}
+            disabled={Boolean(pending)}
+            off={offWords !== null || filesFirst}
+            note={offWords ?? (filesFirst ? pendingReplyWords : undefined)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && event.repeat) event.preventDefault();
+            }}
+            onClick={(event) => {
+              done();
+              if (pressQueuedNote()) return;
+              void onAction(
+                action.id,
+                "chrome",
+                undefined,
+                collect,
+                card,
+                pressInputOf(event.nativeEvent, event.currentTarget),
+              );
+            }}
+          >
+            {yes}
+          </Button>
+        </div>
+      </>
+    );
+  };
   const question = discard
     ? ask(discard, () => askDiscard(null), {
         words: m.cardMergeDiscardConfirm(),

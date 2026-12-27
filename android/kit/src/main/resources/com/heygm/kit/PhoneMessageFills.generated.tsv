@@ -6850,7 +6850,6 @@ settingsAutomationCostDay	count	count
 settingsAutomationCostOnce		
 settingsAutomationCostWatch	count,perHour	count
 settingsAutomationCostWeek	count	count
-settingsAutomationDateAndTime		
 settingsAutomationDelete		
 settingsAutomationDeleteForGood		
 settingsAutomationDeliveryCancelled		
@@ -6881,6 +6880,7 @@ settingsAutomationEventWorkflowRunFailed
 settingsAutomationEventWorkflowRunFinished		
 settingsAutomationEventWorkflowRunSucceeded		
 settingsAutomationEventsPreview		
+settingsAutomationFileNeedsPlace		
 settingsAutomationFilterDiscordChannel		
 settingsAutomationFilterDiscordFrom		
 settingsAutomationFilterDiscordServer		
@@ -6906,6 +6906,7 @@ settingsAutomationFilterXFrom
 settingsAutomationFirstMateGets		
 settingsAutomationFri		
 settingsAutomationFriday		
+settingsAutomationGoOn		
 settingsAutomationHistory		
 settingsAutomationInsert		
 settingsAutomationInsertDetail		
@@ -6979,6 +6980,7 @@ settingsAutomationPastCard	title
 settingsAutomationPause		
 settingsAutomationPauseAll		
 settingsAutomationPickDateTime		
+settingsAutomationPickDay		
 settingsAutomationPickDays		
 settingsAutomationPickEvent		
 settingsAutomationPickTime		
@@ -8445,6 +8447,7 @@ settingsLocalSeatHeading
 settingsLocalSeatModel		
 settingsLocalSeatModelDescription	model	
 settingsLocalSeatModelLabel		
+settingsLocalSeatOff		
 settingsLocalSeatRun		
 settingsLocalSeatSaveFailed		
 settingsMenuPaused		
@@ -10834,6 +10837,8 @@ uiCardStackShowNew
 uiCardTaskRecord		
 uiCardViews		
 uiConsentNotNow		
+uiDayMonthAfter		
+uiDayMonthBefore		
 uiFileViewerNextPage		
 uiFileViewerNotViewable		
 uiFileViewerPage	page,pages	
