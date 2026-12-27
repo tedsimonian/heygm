@@ -2,6 +2,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { useCommandKeys } from "../app/keyHints";
 import { IconButton } from "../design/core/IconButton";
 import { useRestLabelWith } from "../design/core/restLabel";
+import { VISUALLY_HIDDEN } from "../design/core/visuallyHidden";
 
 /** The arrows' stroke, as the card pager draws its own (design skill CardStack). */
 const ARROW = {
@@ -26,11 +27,14 @@ const keepFocus = (event: React.MouseEvent) => event.preventDefault();
  */
 export function QuestionStepper({
   words,
+  answered,
   questions,
   onStep,
 }: {
-  /** The count, as `answersLine` words it; null once every question has its answer. */
-  words: string | null;
+  /** The count, as `answersLine` words it. */
+  words: string;
+  /** Every question has its answer: the count is only heard, and the buttons say what is next. */
+  answered: boolean;
   /** How many questions the frame can step to, not how many answers it collects. */
   questions: number;
   onStep: (step: 1 | -1, unpicked: boolean) => void;
@@ -58,7 +62,11 @@ export function QuestionStepper({
         </IconButton>
       )}
       <span aria-live="polite" style={{ display: "inline-flex" }}>
-        {words !== null && (
+        {answered ? (
+          <span data-card-answers="" style={VISUALLY_HIDDEN}>
+            {words}
+          </span>
+        ) : (
           <button
             {...rest}
             type="button"

@@ -1,4 +1,5 @@
 import * as m from "@shared/i18n/messages.generated";
+import type { UpdateStatus } from "@shared/update";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
@@ -7,16 +8,24 @@ import { openSize, openWindow } from "./window";
 
 /**
  * Phase 7 (docs/architecture.md §17): the update indicator with the cask
- * upgrade command. A run from source offers an update so the indicator can
- * be seen; with no installer marker in the home's own data root and a
+ * upgrade command. A run from source is never behind a release, so the story
+ * makes the offer itself; with no installer marker in the home's own data root and a
  * stable version, the subscription is stable (docs/alpha.md "Update
- * channels"). The fresh home's core answers that offer, its upgrade
+ * channels"). The fresh home's core answers the rest, its upgrade
  * command written by the channel module's `upgradeCommandFor`
  * (src/core/update/updateChannels.ts), which a page cannot load.
  */
 
 test("the update indicator opens with the cask upgrade command", async () => {
-  const bridge = fakeBridge(freshHome());
+  const home = freshHome();
+  const bridge = fakeBridge({
+    ...home,
+    "inf:update:status": {
+      ...(home["inf:update:status"] as UpdateStatus),
+      latestVersion: "99.0.0",
+      updateAvailable: true,
+    },
+  });
   await openSize();
   await openWindow(bridge);
   const indicator = page.getByRole("button", { name: /Update available/ });

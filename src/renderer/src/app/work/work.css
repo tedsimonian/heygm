@@ -149,6 +149,11 @@ body:has([data-game-go-on]) .fm-tray-room {
   flex-wrap: wrap;
   gap: var(--space-2);
 }
+.fm-play-problem {
+  align-self: center;
+  font-size: var(--text-sm);
+  color: var(--danger);
+}
 .fm-work-soft {
   margin: 0 10px;
   color: var(--fg-2);
