@@ -284,9 +284,9 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       diaries: () => invoke("inf:game:diaries"),
       diaryPicture: (taskId, id) => invoke("inf:game:diary-picture", taskId, id),
       onDiaries: (listener) => subscribe("inf:game:diaries-changed", listener),
-      addPicture: (repoId, path, mine) =>
+      addPicture: (repoId, from, mine) =>
         readableRequest("inf:game:add-picture", () =>
-          invoke("inf:game:add-picture", repoId, path, mine),
+          invoke("inf:game:add-picture", repoId, from, mine),
         ),
     },
     repos: {

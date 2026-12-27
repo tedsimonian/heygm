@@ -807,6 +807,11 @@ async function buildServices(
     now: ticker.now,
   });
   const { gamePlay, gameDiaries } = startHomeGames({ host, tasks, repos, emit });
+  const gamePaths = new GamePaths({
+    repos,
+    playable: async (repo) => (await gamePlay.find(repo)) !== null,
+    written: (id) => gameNotebook.look([id]),
+  });
   void gameNotebook.look(repos.list().map(({ id }) => id));
   const { browserData, readBrowsers, browserDisabled } = startHomeBrowsers({
     host,
@@ -977,6 +982,7 @@ async function buildServices(
     knowledge,
     story,
     gameNotebook,
+    gamePlanApproved: (id) => void gamePaths.planApproved(id).catch(() => {}),
     inbox,
     router,
     auth,
@@ -1692,11 +1698,7 @@ async function buildServices(
     launchWatch,
     runNote,
     repos,
-    gamePaths: new GamePaths({
-      repos,
-      playable: async (repo) => (await gamePlay.find(repo)) !== null,
-      written: (id) => gameNotebook.look([id]),
-    }),
+    gamePaths,
     gamePlay,
     gameDiaries,
     freshChoices,

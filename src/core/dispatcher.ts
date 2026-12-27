@@ -600,8 +600,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:game:picture": (repoId, file) => services.gamePaths.picture(repoId, file),
     "inf:game:diaries": () => services.gameDiaries.view(),
     "inf:game:diary-picture": (taskId, id) => services.gameDiaries.picture(taskId, id),
-    "inf:game:add-picture": (repoId, path, mine) =>
-      services.gamePaths.addPicture(repoId, path, mine),
+    "inf:game:add-picture": (repoId, from, mine) =>
+      services.gamePaths.addPicture(repoId, from, mine),
     "inf:batches:list": () => batchesViewOf(services),
     "inf:repos:configure": async (repoId, changes) => {
       if (changes.contributionDestination !== undefined) {

@@ -9,6 +9,7 @@ import {
   gameStartSchema,
   gameViewSchema,
   PATH_STEPS,
+  pastedFileSchema,
   pathChangeSchema,
 } from "../game/path";
 import type { ChannelDeclaration } from "./common";
@@ -148,12 +149,17 @@ export const gameChannels = {
     /** A PNG, base64; null once a newer picture took its place. */
     response: z.base64().nullable(),
   },
-  // The path is on the first mate's own computer, so only its own window asks.
+  // A path is on the first mate's own computer, so only its own window asks. A
+  // pasted screenshot has no path, so it comes whole.
   "inf:game:add-picture": {
     effect: "change",
     surface: "core",
     reach: "home",
-    request: z.tuple([repoId, z.string().min(1).max(4096), z.boolean()]),
+    request: z.tuple([
+      repoId,
+      z.union([z.string().min(1).max(4096), pastedFileSchema]),
+      z.boolean(),
+    ]),
     response: gameViewSchema,
   },
 } as const satisfies Record<string, ChannelDeclaration>;

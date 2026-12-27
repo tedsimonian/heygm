@@ -198,6 +198,15 @@ describe("plainProblem", () => {
         "could not bring it up to date - the work and your project changed the same place",
       ],
       [
+        'Local merge conflict with main in ["README.md"]. Bring the task branch up to date.',
+        "could not bring it up to date - the work and your project changed the same place",
+      ],
+      [
+        // Git's own words stay behind the line, whatever another rule would read in them.
+        "Git did not merge fm/task-1 into main: hook: line 1: godot: command not found",
+        "Git on this computer refused the merge - the task's Activity tab has its reason",
+      ],
+      [
         "main is checked out at /work/video-script; switch that folder to another branch first.",
         "the branch it merges into is open in another folder - switch that folder to another branch first",
       ],
