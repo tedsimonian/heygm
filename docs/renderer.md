@@ -24,6 +24,7 @@ A host note with no button, and a host card whose button gets stopped work going
 The line over the message box (`app/work/StudioFacts.tsx`) counts them: how many need the person, problems, finished and working, and it draws nothing for a count of zero.
 The first two open the newest such card.
 The others open a tray over the studio, which closes on Escape, its ✕ or a press beside it and gives the keyboard's place back.
+A game being built stands last, with its newest picture (`app/work/GameDiary.tsx`; `docs/game-path.md`, "The picture diary").
 `newsAsCards` in the layout brings news forward as cards instead.
 
 ### All work

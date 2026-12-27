@@ -10,7 +10,7 @@ import { useShellStore } from "../store";
 import { type StudioCards, studioCards } from "./studioCount";
 
 /** What is open over the studio, and which area All work shows. */
-type Studio = { tray: "finished" | "working" | null; area: JobPlace | null };
+type Studio = { tray: "finished" | "working" | "game" | null; area: JobPlace | null };
 export const useStudio = create<Studio>()(() => ({ tray: null, area: null }));
 
 export const openTray = (tray: Studio["tray"]): void => useStudio.setState({ tray });

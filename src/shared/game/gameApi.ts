@@ -1,3 +1,4 @@
+import type { GameDiary } from "./diary";
 import type { GameDecision, GameNotebookView } from "./notebook";
 import type { FreshAsk, FreshChoice } from "./ownAnswers";
 import type { GameMemory, GameMemoryChange } from "./pastChoices";
@@ -35,4 +36,9 @@ export type GameApi = {
   picture: (repoId: string, file: string) => Promise<{ type: string; data: string } | null>;
   /** Copies a picture on this computer into the game; `mine` when it is the person's own work. */
   addPicture: (repoId: string, path: string, mine: boolean) => Promise<GameView>;
+  /** The pictures taken while each open job builds a game (docs/game-path.md, "The picture diary"). */
+  diaries: () => Promise<GameDiary[]>;
+  /** One picture of a diary as a base64 PNG; null when it is gone. */
+  diaryPicture: (taskId: string, id: number) => Promise<string | null>;
+  onDiaries: (listener: (diaries: GameDiary[]) => void) => () => void;
 };

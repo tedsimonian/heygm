@@ -2954,6 +2954,15 @@
     <string name="gameDemoSaved">保存しました</string>
     <string name="gameDemoTitle">初めての人はデモを楽しんでいますか？</string>
     <string name="gameDemoWhy">作ったものを、まだ見たことのない人に見せて、遊ぶ様子を観察しましょう。</string>
+    <string name="gameDiaryBack">スタジオに戻る</string>
+    <string name="gameDiaryBuilding">ゲームを作っています</string>
+    <string name="gameDiaryMinute">%1$s 分</string>
+    <string name="gameDiaryMore">ゲームが良くなるたびに画像が増えます。</string>
+    <string name="gameDiaryNow">今すぐ遊ぶ</string>
+    <string name="gameDiaryOlder">これは前の画像です。遊べるのは最新のバージョンです。</string>
+    <string name="gameDiaryPlayNote">ブラウザで開きます。未完成のところがあるかもしれません。</string>
+    <string name="gameDiaryRuns">ゲームが動きました</string>
+    <string name="gameDiaryWait">ゲームが動くとすぐに最初の画像が届きます。そのまま GM と話を続けられます。</string>
     <string name="gameDoneMissing">まだです</string>
     <string name="gameDoneOk">完了</string>
     <string name="gameDoneTitle">今はここまで来ました</string>

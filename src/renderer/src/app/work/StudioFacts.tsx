@@ -1,8 +1,10 @@
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { countsAsWorking } from "@shared/nowPanel";
-import { useRef } from "react";
+import { type ReactNode, useRef } from "react";
 import { useShellStore } from "../store";
+import { DiaryFact, GameDiaryTray } from "./GameDiary";
+import { useShownDiary } from "./gameDiaries";
 import { StudioTray } from "./StudioTray";
 import { openTray, useStudio, useStudioCards, useStudioTasks } from "./studio";
 import "./work.css";
@@ -15,26 +17,27 @@ export function useStudioFacts() {
   const { asks, problems, news } = useStudioCards();
   const tasks = useStudioTasks();
   const working = tasks.filter(countsAsWorking);
-  const any = asks.length + problems.length + news.length + working.length > 0;
-  return { asks, problems, news, working, any };
+  const diary = useShownDiary(tasks);
+  const any = diary !== null || asks.length + problems.length + news.length + working.length > 0;
+  return { asks, problems, news, working, diary, any };
 }
 
 /**
  * The three facts above the message box (docs/renderer.md, "The three
  * facts"): what needs the person, what went wrong, what is finished and what
  * is being worked on. Each is there only while it is true, and opens what it
- * counts.
+ * counts. A game being built stands after them with its newest picture.
  */
 export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts> }) {
   const tray = useStudio((s) => s.tray);
   const opener = useRef<HTMLButtonElement>(null);
   const focusCard = useShellStore((s) => s.focusCard);
-  const { asks, problems, news, working } = facts;
+  const { asks, problems, news, working, diary } = facts;
   const chip = (
-    tone: "need" | "bad" | "done" | "work",
-    words: string,
+    tone: "need" | "bad" | "done" | "work" | "game",
+    words: ReactNode,
     press: () => void,
-    opens?: "finished" | "working",
+    opens?: "finished" | "working" | "game",
   ) => (
     <button
       type="button"
@@ -45,11 +48,11 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
       ref={opens && tray === opens ? opener : undefined}
       onClick={press}
     >
-      <i className="fm-lamp" data-tone={tone} aria-hidden="true" />
+      {tone !== "game" && <i className="fm-lamp" data-tone={tone} aria-hidden="true" />}
       {words}
     </button>
   );
-  const toggle = (which: "finished" | "working") => () =>
+  const toggle = (which: "finished" | "working" | "game") => () =>
     openTray(useStudio.getState().tray === which ? null : which);
   const [ask] = asks;
   const [problem] = problems;
@@ -73,6 +76,7 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
           toggle("working"),
           "working",
         )}
+      {diary && chip("game", <DiaryFact diary={diary} />, toggle("game"), "game")}
     </div>
   );
 }
@@ -80,5 +84,6 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
 /** The list a fact opened, over the studio and under the message box. */
 export function StudioTrays({ facts }: { facts: ReturnType<typeof useStudioFacts> }) {
   const tray = useStudio((s) => s.tray);
+  if (tray === "game") return facts.diary && <GameDiaryTray diary={facts.diary} />;
   return tray ? <StudioTray tray={tray} news={facts.news} working={facts.working} /> : null;
 }

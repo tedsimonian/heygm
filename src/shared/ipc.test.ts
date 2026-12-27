@@ -724,6 +724,8 @@ describe("ipc contract", () => {
       "inf:forges:sign-out",
       "inf:game:change",
       "inf:game:decide",
+      "inf:game:diaries",
+      "inf:game:diary-picture",
       "inf:game:first-version",
       "inf:game:fresh-choices",
       "inf:game:list",

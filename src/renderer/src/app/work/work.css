@@ -60,10 +60,14 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 64px var(--space-4) calc(var(--prompt-floor) + 120px);
+  padding: 64px var(--space-4) calc(var(--prompt-floor) + 164px);
   background: color-mix(in srgb, var(--bg-0) 72%, transparent);
   pointer-events: auto;
   animation: fm-tray-dim var(--dur-fade) linear;
+}
+/* The sheet has the one main button of the screen while it is open. */
+:has(> .fm-tray-room) .fm-go-on {
+  visibility: hidden;
 }
 .fm-tray {
   display: grid;

@@ -567,6 +567,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         ...firstVersionTask({ name: journey.name, folder, genre: journey.answers.genre }),
         repoId,
       });
+      // A game made with an engine has no page to take a picture of.
+      if ((journey.answers.engine ?? { kind: "none" }).kind === "none")
+        services.gameDiaries.expect(taskId, repoId);
       return { taskId };
     },
     "inf:game:small-change": async (repoId, words) => {
@@ -595,6 +598,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.freshChoices.think((await services.gamePaths.open(repoId)).journey, ask),
     "inf:game:look": (path) => lookAtGame(path),
     "inf:game:picture": (repoId, file) => services.gamePaths.picture(repoId, file),
+    "inf:game:diaries": () => services.gameDiaries.view(),
+    "inf:game:diary-picture": (taskId, id) => services.gameDiaries.picture(taskId, id),
     "inf:game:add-picture": (repoId, path, mine) =>
       services.gamePaths.addPicture(repoId, path, mine),
     "inf:batches:list": () => batchesViewOf(services),

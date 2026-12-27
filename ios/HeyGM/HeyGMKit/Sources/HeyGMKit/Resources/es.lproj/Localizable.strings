@@ -2639,6 +2639,15 @@
 "gameDemoSaved" = "Guardado";
 "gameDemoTitle" = "¿Disfruta la gente nueva de tu demo?";
 "gameDemoWhy" = "Enseña lo que has construido a gente que nunca lo ha visto y mira cómo juega.";
+"gameDiaryBack" = "Volver al estudio";
+"gameDiaryBuilding" = "Creando tu juego";
+"gameDiaryMinute" = "Minuto %1$@";
+"gameDiaryMore" = "Llegarán más imágenes a medida que tu juego mejore.";
+"gameDiaryNow" = "Jugar ahora";
+"gameDiaryOlder" = "Es una imagen anterior. Jugarás a la versión más nueva.";
+"gameDiaryPlayNote" = "Se abre en tu navegador. Puede haber cosas sin terminar.";
+"gameDiaryRuns" = "Tu juego funciona";
+"gameDiaryWait" = "La primera imagen llega en cuanto tu juego funcione. Puedes seguir hablando con tu GM.";
 "gameDoneMissing" = "Todavía no";
 "gameDoneOk" = "Hecho";
 "gameDoneTitle" = "Aquí estamos";

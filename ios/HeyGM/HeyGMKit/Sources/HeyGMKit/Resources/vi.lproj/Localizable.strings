@@ -2639,6 +2639,15 @@
 "gameDemoSaved" = "Đã lưu";
 "gameDemoTitle" = "Người chơi mới có thích bản demo không?";
 "gameDemoWhy" = "Cho những người chưa từng thấy trò chơi xem phần bạn đã làm, và quan sát họ chơi.";
+"gameDiaryBack" = "Quay lại studio";
+"gameDiaryBuilding" = "Đang làm trò chơi của bạn";
+"gameDiaryMinute" = "Phút %1$@";
+"gameDiaryMore" = "Sẽ có thêm ảnh khi trò chơi tốt hơn.";
+"gameDiaryNow" = "Chơi ngay";
+"gameDiaryOlder" = "Đây là ảnh cũ hơn. Bạn sẽ chơi phiên bản mới nhất.";
+"gameDiaryPlayNote" = "Trò chơi mở trong trình duyệt. Có thể còn vài thứ chưa xong.";
+"gameDiaryRuns" = "Trò chơi của bạn đã chạy";
+"gameDiaryWait" = "Ảnh đầu tiên sẽ có ngay khi trò chơi chạy được. Bạn vẫn có thể nói chuyện với GM.";
 "gameDoneMissing" = "Chưa có";
 "gameDoneOk" = "Xong";
 "gameDoneTitle" = "Chúng ta đang ở đây";

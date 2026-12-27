@@ -3474,6 +3474,15 @@
     <string name="gameDemoSaved">تم الحفظ</string>
     <string name="gameDemoTitle">هل يستمتع اللاعبون الجدد بالعرض التجريبي؟</string>
     <string name="gameDemoWhy">اعرض ما بنيته على أشخاص لم يروه من قبل، وراقبهم وهم يلعبون.</string>
+    <string name="gameDiaryBack">العودة إلى الاستوديو</string>
+    <string name="gameDiaryBuilding">يجري بناء لعبتك</string>
+    <string name="gameDiaryMinute">الدقيقة %1$s</string>
+    <string name="gameDiaryMore">تأتي صور أخرى كلما تحسنت لعبتك.</string>
+    <string name="gameDiaryNow">العبها الآن</string>
+    <string name="gameDiaryOlder">هذه صورة أقدم. ستلعب أحدث نسخة.</string>
+    <string name="gameDiaryPlayNote">تفتح في متصفحك. قد تكون بعض الأشياء غير مكتملة.</string>
+    <string name="gameDiaryRuns">لعبتك تعمل</string>
+    <string name="gameDiaryWait">تظهر الصورة الأولى حالما تعمل لعبتك. يمكنك متابعة الحديث مع الـ GM.</string>
     <string name="gameDoneMissing">ليس بعد</string>
     <string name="gameDoneOk">تم</string>
     <string name="gameDoneTitle">هنا وصلنا</string>

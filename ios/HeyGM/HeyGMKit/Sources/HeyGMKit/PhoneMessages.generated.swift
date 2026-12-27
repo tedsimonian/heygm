@@ -2748,6 +2748,15 @@ public enum PhoneMessages {
     public static func `gameDemoSaved`() -> String { PhoneWords.format("gameDemoSaved", []) }
     public static func `gameDemoTitle`() -> String { PhoneWords.format("gameDemoTitle", []) }
     public static func `gameDemoWhy`() -> String { PhoneWords.format("gameDemoWhy", []) }
+    public static func `gameDiaryBack`() -> String { PhoneWords.format("gameDiaryBack", []) }
+    public static func `gameDiaryBuilding`() -> String { PhoneWords.format("gameDiaryBuilding", []) }
+    public static func `gameDiaryMinute`(`count`: String) -> String { PhoneWords.format("gameDiaryMinute", [`count`]) }
+    public static func `gameDiaryMore`() -> String { PhoneWords.format("gameDiaryMore", []) }
+    public static func `gameDiaryNow`() -> String { PhoneWords.format("gameDiaryNow", []) }
+    public static func `gameDiaryOlder`() -> String { PhoneWords.format("gameDiaryOlder", []) }
+    public static func `gameDiaryPlayNote`() -> String { PhoneWords.format("gameDiaryPlayNote", []) }
+    public static func `gameDiaryRuns`() -> String { PhoneWords.format("gameDiaryRuns", []) }
+    public static func `gameDiaryWait`() -> String { PhoneWords.format("gameDiaryWait", []) }
     public static func `gameDoneMissing`() -> String { PhoneWords.format("gameDoneMissing", []) }
     public static func `gameDoneOk`() -> String { PhoneWords.format("gameDoneOk", []) }
     public static func `gameDoneTitle`() -> String { PhoneWords.format("gameDoneTitle", []) }
@@ -13861,6 +13870,15 @@ extension PhoneWords {
         "gameDemoSaved": [],
         "gameDemoTitle": [],
         "gameDemoWhy": [],
+        "gameDiaryBack": [],
+        "gameDiaryBuilding": [],
+        "gameDiaryMinute": ["count"],
+        "gameDiaryMore": [],
+        "gameDiaryNow": [],
+        "gameDiaryOlder": [],
+        "gameDiaryPlayNote": [],
+        "gameDiaryRuns": [],
+        "gameDiaryWait": [],
         "gameDoneMissing": [],
         "gameDoneOk": [],
         "gameDoneTitle": [],

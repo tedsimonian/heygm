@@ -2742,6 +2742,15 @@ gameDemoSave
 gameDemoSaved		
 gameDemoTitle		
 gameDemoWhy		
+gameDiaryBack		
+gameDiaryBuilding		
+gameDiaryMinute	count	
+gameDiaryMore		
+gameDiaryNow		
+gameDiaryOlder		
+gameDiaryPlayNote		
+gameDiaryRuns		
+gameDiaryWait		
 gameDoneMissing		
 gameDoneOk		
 gameDoneTitle		

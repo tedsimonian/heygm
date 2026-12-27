@@ -39,23 +39,20 @@ export function OpenRow({
   );
 }
 
-export function StudioTray({
-  tray,
-  news,
-  working,
+/** A sheet over the dimmed studio, under the message box, which `openTray(null)` closes. */
+export function Tray({
+  name,
+  title,
+  close,
+  children,
 }: {
-  tray: "finished" | "working";
-  news: readonly Card[];
-  working: readonly TaskView[];
+  name: string;
+  title: string;
+  /** In place of the X, for a sheet whose way back has words of its own. */
+  close?: ReactNode;
+  children: ReactNode;
 }) {
-  const now = useMinute();
   const box = useRef<HTMLDivElement>(null);
-  const focusCard = useShellStore((s) => s.focusCard);
-  const minimizeCard = useShellStore((s) => s.minimizeCard);
-  const openRecord = useShellStore((s) => s.openRecord);
-  const title = tray === "finished" ? m.shellFinishedTitle() : m.shellWorkWorking();
-  const rows = working.map((task) => ({ task, area: jobPlaceOf(task) }));
-
   // Focus comes in, Escape or a press beside it closes, and focus goes back.
   useEffect(() => {
     const opener = document.activeElement;
@@ -75,78 +72,103 @@ export function StudioTray({
         if (!held || held === document.body || inside?.contains(held)) opener.focus();
     };
   }, []);
-  const leave = (then: () => void) => () => {
-    openTray(null);
-    then();
-  };
   return (
     <div
       className="fm-tray-room"
       onPointerDown={(event) => event.target === event.currentTarget && openTray(null)}
     >
-      <div ref={box} role="dialog" aria-label={title} className="fm-tray" data-studio-tray={tray}>
+      <div ref={box} role="dialog" aria-label={title} className="fm-tray" data-studio-tray={name}>
         <div className="fm-tray-head">
           <h2>{title}</h2>
-          <IconButton label={m.shellVoiceClose()} onClick={() => openTray(null)}>
-            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" fill="none" />
-            </svg>
-          </IconButton>
-        </div>
-        <div className="fm-tray-rows">
-          {tray === "finished" ? (
-            news.length === 0 ? (
-              <p className="fm-work-soft">{m.shellFinishedEmpty()}</p>
-            ) : (
-              news.map((card) => (
-                <OpenRow
-                  key={card.id}
-                  tone="done"
-                  title={card.title}
-                  end={feedRelativeAge(card.createdAt, now)}
-                  onClick={leave(() => focusCard(card.id))}
-                />
-              ))
-            )
-          ) : rows.length > NAMED ? (
-            areasOf(rows).map(({ area, count }) => (
-              <OpenRow
-                key={area}
-                tone="work"
-                title={areaWord(area)}
-                end={String(count)}
-                onClick={() => openWork(area)}
-              />
-            ))
-          ) : (
-            rows.map(({ task, area }) => (
-              <OpenRow
-                key={task.id}
-                tone="work"
-                title={task.title}
-                small={areaWord(area)}
-                end={feedRelativeAge(sinceOf(task), now)}
-                onClick={leave(() => openRecord(task.id))}
-              />
-            ))
+          {close ?? (
+            <IconButton label={m.shellVoiceClose()} onClick={() => openTray(null)}>
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" fill="none" />
+              </svg>
+            </IconButton>
           )}
         </div>
-        <div className="fm-work-acts">
-          <Button variant="secondary" onClick={() => openWork()}>
-            {m.shellWorkOpenAll()}
-          </Button>
-          {tray === "finished" && news.length > 0 && (
-            <Button
-              variant="ghost"
-              onClick={leave(() => {
-                for (const card of news) void minimizeCard(card.id);
-              })}
-            >
-              {m.shellFinishedClear()}
-            </Button>
-          )}
-        </div>
+        {children}
       </div>
     </div>
+  );
+}
+
+export function StudioTray({
+  tray,
+  news,
+  working,
+}: {
+  tray: "finished" | "working";
+  news: readonly Card[];
+  working: readonly TaskView[];
+}) {
+  const now = useMinute();
+  const focusCard = useShellStore((s) => s.focusCard);
+  const minimizeCard = useShellStore((s) => s.minimizeCard);
+  const openRecord = useShellStore((s) => s.openRecord);
+  const title = tray === "finished" ? m.shellFinishedTitle() : m.shellWorkWorking();
+  const rows = working.map((task) => ({ task, area: jobPlaceOf(task) }));
+
+  const leave = (then: () => void) => () => {
+    openTray(null);
+    then();
+  };
+  return (
+    <Tray name={tray} title={title}>
+      <div className="fm-tray-rows">
+        {tray === "finished" ? (
+          news.length === 0 ? (
+            <p className="fm-work-soft">{m.shellFinishedEmpty()}</p>
+          ) : (
+            news.map((card) => (
+              <OpenRow
+                key={card.id}
+                tone="done"
+                title={card.title}
+                end={feedRelativeAge(card.createdAt, now)}
+                onClick={leave(() => focusCard(card.id))}
+              />
+            ))
+          )
+        ) : rows.length > NAMED ? (
+          areasOf(rows).map(({ area, count }) => (
+            <OpenRow
+              key={area}
+              tone="work"
+              title={areaWord(area)}
+              end={String(count)}
+              onClick={() => openWork(area)}
+            />
+          ))
+        ) : (
+          rows.map(({ task, area }) => (
+            <OpenRow
+              key={task.id}
+              tone="work"
+              title={task.title}
+              small={areaWord(area)}
+              end={feedRelativeAge(sinceOf(task), now)}
+              onClick={leave(() => openRecord(task.id))}
+            />
+          ))
+        )}
+      </div>
+      <div className="fm-work-acts">
+        <Button variant="secondary" onClick={() => openWork()}>
+          {m.shellWorkOpenAll()}
+        </Button>
+        {tray === "finished" && news.length > 0 && (
+          <Button
+            variant="ghost"
+            onClick={leave(() => {
+              for (const card of news) void minimizeCard(card.id);
+            })}
+          >
+            {m.shellFinishedClear()}
+          </Button>
+        )}
+      </div>
+    </Tray>
   );
 }

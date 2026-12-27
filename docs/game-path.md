@@ -161,6 +161,26 @@ Once the person has played it, the button goes.
 A game that tells a story (`tellsStory`: a story or role-playing game, or one with story choices) is offered the Story screen here and again before the plan, opened at this game's story.
 It comes before the work because helpers follow only approved story pages (`docs/story.md`).
 
+### The picture diary
+
+A first version takes many minutes, so the studio shows the game while it is built, without a model and without a token.
+`GameDiaries` (`src/core/game/gameDiary.ts`) looks at the files of each open job's own copy every five seconds.
+Once the files of a web game rest, `pictureOf` opens the game in the playtester's hidden page (`docs/playtest.md`, "Web games"), leaves the title screen the way a player tries first, and takes one picture.
+A version that breaks, opens nothing or shows one color gives no picture, so every picture is of a game that runs.
+No helper is told, and the page that starts the first version says nothing about it.
+
+- The line over the message box says **Building your game** from the start of a first version, and shows the newest picture after that.
+  A press opens the pictures over the studio, and nothing opens by itself.
+- **Play it now** stands there from the first picture on and opens the job's own copy in the browser, before the job ends and before anything is merged.
+  A game someone is playing never changes under them, because the browser read it whole when it opened.
+- Tries are at least 30 seconds apart, a picture less than a minute after the last takes its place, the same picture is not kept twice, and a job keeps its first picture and its 11 newest.
+- A game that was there before the job is no news until the job changes it.
+- The pictures live in memory until the job closes or the app does; after a restart the next picture comes at once for a first version, and with the next change for any other job.
+
+Limits: a game made with an engine gets pictures only once a build that a browser opens stands in `dist` or `game`, because starting its program would take the person's own screen.
+A game that loads parts from the internet gets none, because the hidden page reaches only the game's own files.
+A job on another computer gets none.
+
 ## A small change
 
 A person who played the core, the demo or the whole game and wants changes gets a box for one small thing in their own words, and so does the page after release (`SmallChange.tsx`).

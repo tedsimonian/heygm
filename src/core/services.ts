@@ -44,7 +44,7 @@ import { GameMemories } from "./game/gameMemories";
 import { GameNotebook } from "./game/gameNotebook";
 import { GameNotebookReads } from "./game/gameNotebookReads";
 import { GamePaths } from "./game/gamePaths";
-import { GamePlay } from "./game/gamePlay";
+import { startHomeGames } from "./game/homeGames";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { startHomeNotifier } from "./homeNotifier";
 import { attachHomeProjectGit, homeProjectWorkspace, openHomeProjectGit } from "./homeProjectGit";
@@ -806,26 +806,7 @@ async function buildServices(
     tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
     now: ticker.now,
   });
-  const gamePlay = new GamePlay({
-    // A copy someone is still writing in is not ready to play.
-    copies: (repoId) =>
-      tasks
-        .listActive()
-        .filter(
-          (task) =>
-            task.repoId === repoId &&
-            !task.deviceId &&
-            task.activity !== "running" &&
-            task.activity !== "starting",
-        )
-        .sort((a, b) => b.createdAt - a.createdAt)
-        .flatMap((task) => task.worktreeDir ?? []),
-    copyOf: (taskId) => {
-      const task = tasks.listActive().find(({ id }) => id === taskId);
-      return task && !task.deviceId ? (task.worktreeDir ?? null) : null;
-    },
-    openExternal: (url) => host.openExternal(url),
-  });
+  const { gamePlay, gameDiaries } = startHomeGames({ host, tasks, repos, emit });
   void gameNotebook.look(repos.list().map(({ id }) => id));
   const { browserData, readBrowsers, browserDisabled } = startHomeBrowsers({
     host,
@@ -1636,7 +1617,10 @@ async function buildServices(
     ticker,
     step,
     jobs,
-    stopGameChecks: () => changeDelivery.games.dispose(),
+    stopGameChecks: () => {
+      changeDelivery.games.dispose();
+      gameDiaries.dispose();
+    },
     shellGroups,
     providerViews,
     computerPort,
@@ -1714,6 +1698,7 @@ async function buildServices(
       written: (id) => gameNotebook.look([id]),
     }),
     gamePlay,
+    gameDiaries,
     freshChoices,
     gameMemories: new GameMemories(paths.gameMemoryFile),
     gameNotebook,

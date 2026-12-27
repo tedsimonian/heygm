@@ -2954,6 +2954,15 @@
     <string name="gameDemoSaved">已儲存</string>
     <string name="gameDemoTitle">新玩家喜歡你的試玩版嗎？</string>
     <string name="gameDemoWhy">把做好的部分給從沒見過的人看，並觀察他們怎麼玩。</string>
+    <string name="gameDiaryBack">回到工作室</string>
+    <string name="gameDiaryBuilding">正在製作你的遊戲</string>
+    <string name="gameDiaryMinute">第 %1$s 分鐘</string>
+    <string name="gameDiaryMore">遊戲變得更好時，會有更多圖片。</string>
+    <string name="gameDiaryNow">現在就玩</string>
+    <string name="gameDiaryOlder">這是較早的圖片。你玩到的是最新版本。</string>
+    <string name="gameDiaryPlayNote">它會在瀏覽器中開啟。有些地方可能還沒做完。</string>
+    <string name="gameDiaryRuns">你的遊戲能執行了</string>
+    <string name="gameDiaryWait">遊戲一能執行，就會出現第一張圖片。你可以繼續和 GM 聊。</string>
     <string name="gameDoneMissing">還沒有</string>
     <string name="gameDoneOk">完成</string>
     <string name="gameDoneTitle">我們目前在這裡</string>
