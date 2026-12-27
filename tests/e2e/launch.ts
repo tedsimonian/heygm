@@ -10,6 +10,8 @@ import {
 } from "@playwright/test";
 import { CONNECTION_PORT } from "@shared/connection";
 import type { PresetId } from "@shared/keyPresets";
+import Database from "better-sqlite3";
+import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { withoutAwsEnvironment } from "../../src/shared/awsEnvironment";
 import { markActiveToday } from "../helpers/activeMark";
 import { budgetTimer } from "../helpers/budgets";
@@ -321,17 +323,29 @@ export type LaunchOptions = {
   startsOver?: boolean;
 };
 
-/** Opens the lists a new profile keeps closed; a choice the profile already holds stays. */
-async function keepListsOpen(page: Page): Promise<void> {
-  await page.evaluate(async () => {
-    const layout = await window.heygm.settings.getLayout();
-    if (layout.newsAsCards) return;
-    await window.heygm.settings.setLayout({
-      ...layout,
-      hiddenPanels: { activity: false, now: false, ...layout.hiddenPanels },
-      newsAsCards: true,
-    });
-  });
+/**
+ * Opens the lists a new profile keeps closed; a choice the profile already
+ * holds stays. The home's database takes them first, so the window's own save
+ * changes nothing there and leaves no line of work about a panel shown.
+ */
+async function keepListsOpen(page: Page, userDataDir: string): Promise<void> {
+  const layout = await page.evaluate(() => window.heygm.settings.getLayout());
+  if (layout.newsAsCards) return;
+  const open = {
+    ...layout,
+    hiddenPanels: { activity: false, now: false, ...layout.hiddenPanels },
+    newsAsCards: true as const,
+  };
+  const file = join(userDataDir, "firstmate.db");
+  if (existsSync(file)) {
+    const db = new Database(file);
+    try {
+      new SettingsStore(db).setLayout(open);
+    } finally {
+      db.close();
+    }
+  }
+  await page.evaluate((next) => window.heygm.settings.setLayout(next), open);
 }
 
 /** Where the default Claude stub lives in a run's userData (its Keychain record too). */
@@ -765,7 +779,8 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
     const keys = options.keys ?? "legacy";
     if (options.shell !== false && keys !== "new-profile")
       await pickKeyPreset(page, keys, { startsOver: options.startsOver === true });
-    if (options.shell !== false && options.lists !== "new-profile") await keepListsOpen(page);
+    if (options.shell !== false && options.lists !== "new-profile")
+      await keepListsOpen(page, userDataDir);
   } catch (error) {
     diagnostics.threads(watch(app).child.pid, "before closing a launch that failed");
     diagnostics.snapshot();

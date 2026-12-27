@@ -41,7 +41,7 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
   ) => (
     <button
       type="button"
-      className="fm-fact"
+      className="studio-fact"
       data-fact={tone}
       aria-haspopup={opens ? "dialog" : undefined}
       aria-expanded={opens ? tray === opens : undefined}
@@ -58,7 +58,7 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
   const [problem] = problems;
   return (
     // biome-ignore lint/a11y/useSemanticElements: a fieldset is for a form's fields, and these are doors
-    <div className="fm-facts" role="group" aria-label={m.shellFacts()} data-studio-facts="">
+    <div className="studio-facts" role="group" aria-label={m.shellFacts()} data-studio-facts="">
       {ask && chip("need", m.shellFactNeedsYou({ count: asks.length }), () => focusCard(ask.id))}
       {problem &&
         chip("bad", m.shellFactProblem({ count: problems.length }), () => focusCard(problem.id))}

@@ -412,11 +412,12 @@ export function StackedCard({
   });
   // The task the card is about leads its head as the card's door to the
   // task's record (INF-358); a card about no task draws no key. A first mate
-  // card is its own (INF-2714): its head says first mate, after the projects
+  // card is its own (INF-2714): its head says GM, after the projects
   // of the tasks it acts on or names (#311). Every task key in the card's
   // words is a link on every card, its own task's included.
   const firstmate = firstmateOwnCard(card);
-  const meta = cardMetaWords(card.meta);
+  // A question of the GM's opens with "Your GM asks", so its name is not said twice.
+  const meta = firstmate && chrome === "decision" ? "" : cardMetaWords(card.meta);
   const found = useCardTask(card);
   const task = firstmate ? null : found;
   const groups = footerGroups(card.actions);
