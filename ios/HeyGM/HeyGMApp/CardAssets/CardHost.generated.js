@@ -33680,6 +33680,149 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Up to ${size} of data of its own`;
   }
+  function cardConsentLeavesOut() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما يُترك`;
+      case "cs":
+        return `Vynecháno`;
+      case "de":
+        return `Weggelassen`;
+      case "es":
+        return `Se deja fuera`;
+      case "fr":
+        return `Laissé de côté`;
+      case "ja":
+        return `取り込まないもの`;
+      case "ko":
+        return `제외되는 것`;
+      case "pl":
+        return `Pominięte`;
+      case "pt-BR":
+        return `Fica de fora`;
+      case "ru":
+        return `Не берётся`;
+      case "vi":
+        return `Bỏ lại`;
+      case "zh-Hans":
+        return `未采用`;
+      case "zh-Hant":
+        return `未採用`;
+      case "en-XA":
+        return `[Ļéƒţ öûţ ~~~]`;
+      case "ar-XB":
+        return `‮Left out‬`;
+    }
+    return `Left out`;
+  }
+  function cardConsentLeavesOutFiles(input2) {
+    const list = input2.list;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملفات من نوع لا يقبله HeyGM: ${list}`;
+      case "cs":
+        return `Soubory typu, který HeyGM nepřijímá: ${list}`;
+      case "de":
+        return `Dateien einer Art, die HeyGM nicht annimmt: ${list}`;
+      case "es":
+        return `Archivos de un tipo que HeyGM no acepta: ${list}`;
+      case "fr":
+        return `Fichiers d’un type que HeyGM n’accepte pas : ${list}`;
+      case "ja":
+        return `HeyGM が受け付けない種類のファイル: ${list}`;
+      case "ko":
+        return `HeyGM이 받지 않는 종류의 파일: ${list}`;
+      case "pl":
+        return `Pliki typu, którego HeyGM nie przyjmuje: ${list}`;
+      case "pt-BR":
+        return `Arquivos de um tipo que o HeyGM não aceita: ${list}`;
+      case "ru":
+        return `Файлы, тип которых HeyGM не принимает: ${list}`;
+      case "vi":
+        return `Tệp thuộc loại HeyGM không nhận: ${list}`;
+      case "zh-Hans":
+        return `HeyGM 不接受的文件类型：${list}`;
+      case "zh-Hant":
+        return `HeyGM 不接受的檔案類型：${list}`;
+      case "en-XA":
+        return `[Ƒîļéš öƒ á ķîñð ĤéýĜṀ ðöéš ñöţ ţáķé: ${list} ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Files of a kind HeyGM does not take: ‬${list}`;
+    }
+    return `Files of a kind HeyGM does not take: ${list}`;
+  }
+  function cardConsentLeavesOutParts(input2) {
+    const list = input2.list;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجزاء تستخدمها أدوات أخرى فقط: ${list}`;
+      case "cs":
+        return `Části, které používají jen jiné nástroje: ${list}`;
+      case "de":
+        return `Teile, die nur andere Tools nutzen: ${list}`;
+      case "es":
+        return `Partes que solo usan otras herramientas: ${list}`;
+      case "fr":
+        return `Parties utilisées seulement par d’autres outils : ${list}`;
+      case "ja":
+        return `ほかのツール専用の部分: ${list}`;
+      case "ko":
+        return `다른 도구만 쓰는 부분: ${list}`;
+      case "pl":
+        return `Części używane tylko przez inne narzędzia: ${list}`;
+      case "pt-BR":
+        return `Partes que só outras ferramentas usam: ${list}`;
+      case "ru":
+        return `Части только для других инструментов: ${list}`;
+      case "vi":
+        return `Phần chỉ công cụ khác dùng: ${list}`;
+      case "zh-Hans":
+        return `只有其他工具会用的部分：${list}`;
+      case "zh-Hant":
+        return `只有其他工具會用的部分：${list}`;
+      case "en-XA":
+        return `[Þáŕţš öñļý öţĥéŕ ţööļš ûšé: ${list} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Parts only other tools use: ‬${list}`;
+    }
+    return `Parts only other tools use: ${list}`;
+  }
+  function cardConsentLeavesOutSkills(input2) {
+    const list = input2.list;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مهارات لا يستطيع HeyGM استخدامها: ${list}`;
+      case "cs":
+        return `Dovednosti, které HeyGM neumí použít: ${list}`;
+      case "de":
+        return `Skills, die HeyGM nicht nutzen kann: ${list}`;
+      case "es":
+        return `Habilidades que HeyGM no puede usar: ${list}`;
+      case "fr":
+        return `Compétences que HeyGM ne peut pas utiliser : ${list}`;
+      case "ja":
+        return `HeyGM で使えないスキル: ${list}`;
+      case "ko":
+        return `HeyGM이 쓸 수 없는 스킬: ${list}`;
+      case "pl":
+        return `Umiejętności, których HeyGM nie może użyć: ${list}`;
+      case "pt-BR":
+        return `Habilidades que o HeyGM não pode usar: ${list}`;
+      case "ru":
+        return `Навыки, которые HeyGM не может использовать: ${list}`;
+      case "vi":
+        return `Kỹ năng HeyGM không dùng được: ${list}`;
+      case "zh-Hans":
+        return `HeyGM 无法使用的技能：${list}`;
+      case "zh-Hant":
+        return `HeyGM 無法使用的技能：${list}`;
+      case "en-XA":
+        return `[Šķîļļš ĤéýĜṀ çáññöţ ûšé: ${list} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Skills HeyGM cannot use: ‬${list}`;
+    }
+    return `Skills HeyGM cannot use: ${list}`;
+  }
   function cardConsentListed(input2) {
     const listing = input2.listing;
     const version2 = input2.version;
@@ -33998,6 +34141,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮It runs no code of its own in the app and sends nothing off ‬${here}‮ except through those integrations.‬`;
     }
     return `It runs no code of its own in the app and sends nothing off ${here} except through those integrations.`;
+  }
+  function cardConsentPrograms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البرامج`;
+      case "cs":
+        return `Programy`;
+      case "de":
+        return `Programme`;
+      case "es":
+        return `Programas`;
+      case "fr":
+        return `Programmes`;
+      case "ja":
+        return `プログラム`;
+      case "ko":
+        return `프로그램`;
+      case "pl":
+        return `Programy`;
+      case "pt-BR":
+        return `Programas`;
+      case "ru":
+        return `Программы`;
+      case "vi":
+        return `Chương trình`;
+      case "zh-Hans":
+        return `程序`;
+      case "zh-Hant":
+        return `程式`;
+      case "en-XA":
+        return `[Þŕöĝŕáɱš ~~~]`;
+      case "ar-XB":
+        return `‮Programs‬`;
+    }
+    return `Programs`;
+  }
+  function cardConsentProgramsNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يشغّل HeyGM أيًّا من برامجه من تلقاء نفسه، لكن قد يشغّلها طاقمك عندما تطلب مهارة ذلك. لا تضفه إلا إذا كنت تثق بصانعه.`;
+      case "cs":
+        return `HeyGM sám žádný z programů nespouští, ale posádka je může spustit, když to dovednost žádá. Přidejte ho, jen pokud jeho autorovi věříte.`;
+      case "de":
+        return `HeyGM startet keines der Programme von selbst, aber deine Crew kann sie ausführen, wenn ein Skill es vorgibt. Füge es nur hinzu, wenn du dem Ersteller vertraust.`;
+      case "es":
+        return `HeyGM no inicia ninguno de sus programas por su cuenta, pero tu tripulación puede ejecutarlos cuando una habilidad lo indique. Agrégalo solo si confías en quien lo hizo.`;
+      case "fr":
+        return `HeyGM ne lance aucun de ses programmes de lui-même, mais votre équipage peut les exécuter quand une compétence le demande. Ne l’ajoutez que si vous faites confiance à son auteur.`;
+      case "ja":
+        return `HeyGM がプログラムを自動で起動することはありませんが、スキルの指示で乗組員が実行することがあります。作者を信頼できる場合だけ追加してください。`;
+      case "ko":
+        return `HeyGM이 프로그램을 스스로 실행하지는 않지만, 스킬이 지시하면 선원이 실행할 수 있어요. 만든 사람을 믿을 때만 추가하세요.`;
+      case "pl":
+        return `HeyGM nie uruchamia samodzielnie żadnego z tych programów, ale twoja załoga może je uruchomić, gdy umiejętność tak każe. Dodaj tylko, jeśli ufasz autorowi.`;
+      case "pt-BR":
+        return `O HeyGM não inicia nenhum dos programas sozinho, mas sua tripulação pode executá-los quando uma habilidade pedir. Adicione apenas se confiar em quem o fez.`;
+      case "ru":
+        return `HeyGM сам не запускает эти программы, но экипаж может запустить их, когда этого требует навык. Добавляйте, только если доверяете автору.`;
+      case "vi":
+        return `HeyGM không tự chạy chương trình nào trong đó, nhưng thủy thủ đoàn có thể chạy khi một kỹ năng yêu cầu. Chỉ thêm nếu bạn tin người làm ra nó.`;
+      case "zh-Hans":
+        return `HeyGM 不会自行启动其中的程序，但船员可能会在技能要求时运行它们。只有信任作者时才添加。`;
+      case "zh-Hant":
+        return `HeyGM 不會自行啟動其中的程式，但船員可能會在技能要求時執行它們。只有信任作者時才加入。`;
+      case "en-XA":
+        return `[ĤéýĜṀ šţáŕţš ñöñé öƒ îţš þŕöĝŕáɱš ƀý îţšéļƒ, ƀûţ ýöûŕ çŕéŵ ɱáý ŕûñ ţĥéɱ ŵĥéñ á šķîļļ šáýš ţö. Åðð îţ öñļý îƒ ýöû ţŕûšţ îţš ɱáķéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM starts none of its programs by itself, but your crew may run them when a skill says to. Add it only if you trust its maker.‬`;
+    }
+    return `HeyGM starts none of its programs by itself, but your crew may run them when a skill says to. Add it only if you trust its maker.`;
   }
   function cardConsentReaches() {
     switch (currentLanguage()) {
@@ -34643,6 +34856,254 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       default:
         return `Shows panels`;
     }
+  }
+  function cardConsentSkills() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المهارات`;
+      case "cs":
+        return `Dovednosti`;
+      case "de":
+        return `Skills`;
+      case "es":
+        return `Habilidades`;
+      case "fr":
+        return `Compétences`;
+      case "ja":
+        return `スキル`;
+      case "ko":
+        return `스킬`;
+      case "pl":
+        return `Umiejętności`;
+      case "pt-BR":
+        return `Habilidades`;
+      case "ru":
+        return `Навыки`;
+      case "vi":
+        return `Kỹ năng`;
+      case "zh-Hans":
+        return `技能`;
+      case "zh-Hant":
+        return `技能`;
+      case "en-XA":
+        return `[Šķîļļš ~~]`;
+      case "ar-XB":
+        return `‮Skills‬`;
+    }
+    return `Skills`;
+  }
+  function cardConsentSkillsAlready(input2) {
+    const list = input2.list;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لديك بالفعل مهارات بهذه الأسماء، وستظل مهاراتك هي المستخدمة: ${list}`;
+      case "cs":
+        return `Dovednosti s těmito názvy už máte a dál se používají ty vaše: ${list}`;
+      case "de":
+        return `Skills mit diesen Namen hast du schon, und deine bleiben in Gebrauch: ${list}`;
+      case "es":
+        return `Ya tienes habilidades con estos nombres y se siguen usando las tuyas: ${list}`;
+      case "fr":
+        return `Vous avez déjà des compétences portant ces noms, et les vôtres restent utilisées : ${list}`;
+      case "ja":
+        return `同じ名前のスキルがすでにあり、今あるものが引き続き使われます: ${list}`;
+      case "ko":
+        return `같은 이름의 스킬이 이미 있어서 기존 스킬을 계속 써요: ${list}`;
+      case "pl":
+        return `Masz już umiejętności o tych nazwach i nadal używane będą twoje: ${list}`;
+      case "pt-BR":
+        return `Você já tem habilidades com estes nomes, e as suas continuam em uso: ${list}`;
+      case "ru":
+        return `Навыки с такими именами у вас уже есть, и используются по-прежнему ваши: ${list}`;
+      case "vi":
+        return `Bạn đã có kỹ năng trùng những tên này, và kỹ năng của bạn vẫn được dùng: ${list}`;
+      case "zh-Hans":
+        return `你已有同名技能，将继续使用你现有的：${list}`;
+      case "zh-Hant":
+        return `你已有同名技能，將繼續使用你現有的：${list}`;
+      case "en-XA":
+        return `[Ýöû áļŕéáðý ĥáṽé šķîļļš ŵîţĥ ţĥéšé ñáɱéš, áñð ýöûŕš šţáý îñ ûšé: ${list} ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You already have skills with these names, and yours stay in use: ‬${list}`;
+    }
+    return `You already have skills with these names, and yours stay in use: ${list}`;
+  }
+  function cardConsentTokens() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الرموز`;
+      case "cs":
+        return `Tokeny`;
+      case "de":
+        return `Token`;
+      case "es":
+        return `Tokens`;
+      case "fr":
+        return `Tokens`;
+      case "ja":
+        return `トークン`;
+      case "ko":
+        return `토큰`;
+      case "pl":
+        return `Tokeny`;
+      case "pt-BR":
+        return `Tokens`;
+      case "ru":
+        return `Токены`;
+      case "vi":
+        return `Token`;
+      case "zh-Hans":
+        return `Token`;
+      case "zh-Hant":
+        return `Token`;
+      case "en-XA":
+        return `[Ţöķéñš ~~]`;
+      case "ar-XB":
+        return `‮Tokens‬`;
+    }
+    return `Tokens`;
+  }
+  function cardConsentTokensHigh() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا كثير. إضافة المهارات التي تحتاجها فقط تكلّف أقل.`;
+      case "cs":
+        return `To je hodně. Přidat jen potřebné dovednosti stojí méně.`;
+      case "de":
+        return `Das ist viel. Nur die Skills hinzuzufügen, die du brauchst, kostet weniger.`;
+      case "es":
+        return `Es mucho. Agregar solo las habilidades que necesitas cuesta menos.`;
+      case "fr":
+        return `C’est beaucoup. N’ajouter que les compétences utiles coûte moins.`;
+      case "ja":
+        return `これは多めです。必要なスキルだけを追加すると安く済みます。`;
+      case "ko":
+        return `많은 편이에요. 필요한 스킬만 추가하면 비용이 줄어요.`;
+      case "pl":
+        return `To dużo. Dodanie tylko potrzebnych umiejętności kosztuje mniej.`;
+      case "pt-BR":
+        return `É bastante. Adicionar só as habilidades de que você precisa custa menos.`;
+      case "ru":
+        return `Это много. Добавить только нужные навыки дешевле.`;
+      case "vi":
+        return `Như vậy là nhiều. Chỉ thêm kỹ năng bạn cần sẽ tốn ít hơn.`;
+      case "zh-Hans":
+        return `这有点多。只添加你需要的技能会更省。`;
+      case "zh-Hant":
+        return `這有點多。只加入你需要的技能會更省。`;
+      case "en-XA":
+        return `[Ţĥáţ îš á ļöţ. Åððîñĝ öñļý ţĥé šķîļļš ýöû ñééð çöšţš ļéšš. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That is a lot. Adding only the skills you need costs less.‬`;
+    }
+    return `That is a lot. Adding only the skills you need costs less.`;
+  }
+  function cardConsentTokensValue(input2) {
+    const amount = input2.amount;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نحو ${amount} في كل مرة يبدأ فيها أحد أفراد الطاقم، حتى دون استخدام أي مهارة`;
+      case "cs":
+        return `Asi ${amount} při každém startu člena posádky, i když žádnou dovednost nepoužije`;
+      case "de":
+        return `Etwa ${amount} bei jedem Start eines Crewmitglieds, auch wenn kein Skill genutzt wird`;
+      case "es":
+        return `Unos ${amount} cada vez que empieza un tripulante, aunque no use ninguna habilidad`;
+      case "fr":
+        return `Environ ${amount} à chaque démarrage d’un équipier, même sans utiliser de compétence`;
+      case "ja":
+        return `乗組員が作業を始めるたびに約 ${amount}（スキルを使わなくても）`;
+      case "ko":
+        return `선원이 시작할 때마다 약 ${amount}, 스킬을 쓰지 않아도 들어요`;
+      case "pl":
+        return `Około ${amount} przy każdym starcie członka załogi, nawet gdy nie używa żadnej umiejętności`;
+      case "pt-BR":
+        return `Cerca de ${amount} cada vez que um tripulante começa, mesmo sem usar nenhuma habilidade`;
+      case "ru":
+        return `Около ${amount} при каждом запуске члена экипажа, даже если навыки не нужны`;
+      case "vi":
+        return `Khoảng ${amount} mỗi khi một thủy thủ bắt đầu, kể cả khi không dùng kỹ năng nào`;
+      case "zh-Hans":
+        return `每次船员开始工作约 ${amount}，即使没用到任何技能`;
+      case "zh-Hant":
+        return `每次船員開始工作約 ${amount}，即使沒用到任何技能`;
+      case "en-XA":
+        return `[Åƀöûţ ${amount} éáçĥ ţîɱé á çŕéŵɱáţé šţáŕţš, éṽéñ ŵĥéñ ñö šķîļļ îš ûšéð ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮About ‬${amount}‮ each time a crewmate starts, even when no skill is used‬`;
+    }
+    return `About ${amount} each time a crewmate starts, even when no skill is used`;
+  }
+  function cardConsentTools() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدوات خارجية`;
+      case "cs":
+        return `Vnější nástroje`;
+      case "de":
+        return `Externe Tools`;
+      case "es":
+        return `Herramientas externas`;
+      case "fr":
+        return `Outils externes`;
+      case "ja":
+        return `外部ツール`;
+      case "ko":
+        return `외부 도구`;
+      case "pl":
+        return `Narzędzia zewnętrzne`;
+      case "pt-BR":
+        return `Ferramentas externas`;
+      case "ru":
+        return `Внешние инструменты`;
+      case "vi":
+        return `Công cụ bên ngoài`;
+      case "zh-Hans":
+        return `外部工具`;
+      case "zh-Hant":
+        return `外部工具`;
+      case "en-XA":
+        return `[Öûţšîðé ţööļš ~~~~~]`;
+      case "ar-XB":
+        return `‮Outside tools‬`;
+    }
+    return `Outside tools`;
+  }
+  function cardConsentToolsList(input2) {
+    const list = input2.list;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${list}. لا يربط HeyGM هذه الأدوات من تلقاء نفسه. أضف ما تريده منها في الإعدادات → التكاملات.`;
+      case "cs":
+        return `${list}. HeyGM je sám nepřipojuje. Ty, které chcete, přidejte v Nastavení → Integrace.`;
+      case "de":
+        return `${list}. HeyGM verbindet diese nicht von selbst. Füge die gewünschten unter Einstellungen → Integrationen hinzu.`;
+      case "es":
+        return `${list}. HeyGM no las conecta por su cuenta. Agrega las que quieras en Configuración → Integraciones.`;
+      case "fr":
+        return `${list}. HeyGM ne les connecte pas de lui-même. Ajoutez ceux que vous voulez dans Réglages → Intégrations.`;
+      case "ja":
+        return `${list}。HeyGM が自動で接続することはありません。使いたいものを「設定 → 連携」で追加してください。`;
+      case "ko":
+        return `${list}. HeyGM이 스스로 연결하지 않아요. 원하는 도구를 설정 → 연동에서 추가하세요.`;
+      case "pl":
+        return `${list}. HeyGM nie łączy ich samodzielnie. Dodaj te, które chcesz, w Ustawienia → Integracje.`;
+      case "pt-BR":
+        return `${list}. O HeyGM não as conecta sozinho. Adicione as que quiser em Ajustes → Integrações.`;
+      case "ru":
+        return `${list}. HeyGM не подключает их сам. Добавьте нужные в разделе «Настройки → Интеграции».`;
+      case "vi":
+        return `${list}. HeyGM không tự kết nối các công cụ này. Hãy thêm công cụ bạn muốn trong Cài đặt → Tích hợp.`;
+      case "zh-Hans":
+        return `${list}。HeyGM 不会自行连接它们。请在“设置 → 集成”中添加你想要的。`;
+      case "zh-Hant":
+        return `${list}。HeyGM 不會自行連接它們。請在「設定 → 整合」中加入你想要的。`;
+      case "en-XA":
+        return `[${list}. ĤéýĜṀ ðöéš ñöţ çöññéçţ ţĥéšé ƀý îţšéļƒ. Åðð ţĥé öñéš ýöû ŵáñţ îñ Šéţţîñĝš → Îñţéĝŕáţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${list}‮. HeyGM does not connect these by itself. Add the ones you want in Settings → Integrations.‬`;
+    }
+    return `${list}. HeyGM does not connect these by itself. Add the ones you want in Settings → Integrations.`;
   }
   function cardConsentTurnBackOn() {
     switch (currentLanguage()) {
@@ -272181,6 +272642,287 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `alpha, stable, beta, updates`;
   }
+  function settingsPluginsAdd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة مهارة أو إضافة برمجية`;
+      case "cs":
+        return `Přidat dovednost nebo plugin`;
+      case "de":
+        return `Skill oder Plugin hinzufügen`;
+      case "es":
+        return `Agregar una habilidad o un plugin`;
+      case "fr":
+        return `Ajouter une compétence ou un plugin`;
+      case "ja":
+        return `スキルやプラグインを追加`;
+      case "ko":
+        return `스킬이나 플러그인 추가`;
+      case "pl":
+        return `Dodaj umiejętność lub wtyczkę`;
+      case "pt-BR":
+        return `Adicionar uma habilidade ou um plugin`;
+      case "ru":
+        return `Добавить навык или плагин`;
+      case "vi":
+        return `Thêm kỹ năng hoặc plugin`;
+      case "zh-Hans":
+        return `添加技能或插件`;
+      case "zh-Hant":
+        return `加入技能或外掛`;
+      case "en-XA":
+        return `[Åðð á šķîļļ öŕ þļûĝîñ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add a skill or plugin‬`;
+    }
+    return `Add a skill or plugin`;
+  }
+  function settingsPluginsAddButton() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افحصه`;
+      case "cs":
+        return `Zkontrolovat`;
+      case "de":
+        return `Prüfen`;
+      case "es":
+        return `Revisar`;
+      case "fr":
+        return `Vérifier`;
+      case "ja":
+        return `確認する`;
+      case "ko":
+        return `확인하기`;
+      case "pl":
+        return `Sprawdź`;
+      case "pt-BR":
+        return `Verificar`;
+      case "ru":
+        return `Проверить`;
+      case "vi":
+        return `Kiểm tra`;
+      case "zh-Hans":
+        return `检查`;
+      case "zh-Hant":
+        return `檢查`;
+      case "en-XA":
+        return `[Çĥéçķ îţ ~~~]`;
+      case "ar-XB":
+        return `‮Check it‬`;
+    }
+    return `Check it`;
+  }
+  function settingsPluginsAddField() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عنوان ويب أو مجلد`;
+      case "cs":
+        return `Webová adresa nebo složka`;
+      case "de":
+        return `Webadresse oder Ordner`;
+      case "es":
+        return `Dirección web o carpeta`;
+      case "fr":
+        return `Adresse web ou dossier`;
+      case "ja":
+        return `Web アドレスまたはフォルダ`;
+      case "ko":
+        return `웹 주소 또는 폴더`;
+      case "pl":
+        return `Adres internetowy lub folder`;
+      case "pt-BR":
+        return `Endereço web ou pasta`;
+      case "ru":
+        return `Веб-адрес или папка`;
+      case "vi":
+        return `Địa chỉ web hoặc thư mục`;
+      case "zh-Hans":
+        return `网址或文件夹`;
+      case "zh-Hant":
+        return `網址或資料夾`;
+      case "en-XA":
+        return `[Ŵéƀ áððŕéšš öŕ ƒöļðéŕ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Web address or folder‬`;
+    }
+    return `Web address or folder`;
+  }
+  function settingsPluginsAddHelp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الصق عنوان ويب، أو المسار الكامل لمجلد على الحاسوب الذي يعيش عليه GM. يفحصه HeyGM ويعرض لك ما يقدّمه، ولا يضيف شيئًا حتى توافق.`;
+      case "cs":
+        return `Vložte webovou adresu nebo úplnou cestu ke složce na počítači, kde žije váš GM. HeyGM ji zkontroluje, ukáže, co přináší, a nic nepřidá, dokud neřeknete ano.`;
+      case "de":
+        return `Füge eine Webadresse oder den vollständigen Pfad eines Ordners auf dem Computer ein, auf dem dein GM lebt. HeyGM prüft den Inhalt, zeigt dir, was er mitbringt, und fügt nichts hinzu, bevor du zustimmst.`;
+      case "es":
+        return `Pega una dirección web o la ruta completa de una carpeta en la computadora donde vive tu GM. HeyGM la revisa, te muestra lo que trae y no agrega nada hasta que digas que sí.`;
+      case "fr":
+        return `Collez une adresse web ou le chemin complet d’un dossier sur l’ordinateur où vit votre GM. HeyGM le vérifie, vous montre ce qu’il apporte et n’ajoute rien avant votre accord.`;
+      case "ja":
+        return `Web アドレス、または GM がいるコンピューターにあるフォルダの完全なパスを貼り付けてください。HeyGM が確認して内容を示し、あなたが承認するまで何も追加しません。`;
+      case "ko":
+        return `웹 주소나 GM이 있는 컴퓨터의 폴더 전체 경로를 붙여 넣으세요. HeyGM이 확인해서 무엇이 들어 있는지 보여 주고, 동의하기 전에는 아무것도 추가하지 않아요.`;
+      case "pl":
+        return `Wklej adres internetowy albo pełną ścieżkę folderu na komputerze, na którym działa twój GM. HeyGM sprawdzi zawartość, pokaże, co wnosi, i nic nie doda, dopóki się nie zgodzisz.`;
+      case "pt-BR":
+        return `Cole um endereço web ou o caminho completo de uma pasta no computador onde seu GM vive. O HeyGM verifica, mostra o que ela traz e não adiciona nada até você dizer sim.`;
+      case "ru":
+        return `Вставьте веб-адрес или полный путь к папке на компьютере, где живёт ваш GM. HeyGM проверит её, покажет, что она даёт, и ничего не добавит без вашего согласия.`;
+      case "vi":
+        return `Dán địa chỉ web hoặc đường dẫn đầy đủ của một thư mục trên máy tính nơi GM của bạn sống. HeyGM kiểm tra, cho bạn xem nó mang lại gì, và không thêm gì cho đến khi bạn đồng ý.`;
+      case "zh-Hans":
+        return `粘贴网址，或 GM 所在电脑上某个文件夹的完整路径。HeyGM 会检查它，告诉你它带来什么，在你同意之前不会添加任何东西。`;
+      case "zh-Hant":
+        return `貼上網址，或 GM 所在電腦上某個資料夾的完整路徑。HeyGM 會檢查它，告訴你它帶來什麼，在你同意之前不會加入任何東西。`;
+      case "en-XA":
+        return `[Þášţé á ŵéƀ áððŕéšš, öŕ ţĥé ƒûļļ þáţĥ öƒ á ƒöļðéŕ öñ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ĜṀ ļîṽéš. ĤéýĜṀ çĥéçķš îţ, šĥöŵš ýöû ŵĥáţ îţ ƀŕîñĝš, áñð áððš ñöţĥîñĝ ûñţîļ ýöû šáý ýéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Paste a web address, or the full path of a folder on the computer where your GM lives. HeyGM checks it, shows you what it brings, and adds nothing until you say yes.‬`;
+    }
+    return `Paste a web address, or the full path of a folder on the computer where your GM lives. HeyGM checks it, shows you what it brings, and adds nothing until you say yes.`;
+  }
+  function settingsPluginsAsked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم الفحص. بطاقته تنتظر إجابتك في الشاشة الرئيسية.`;
+      case "cs":
+        return `Zkontrolováno. Karta čeká na vaši odpověď na domovské obrazovce.`;
+      case "de":
+        return `Geprüft. Die Karte wartet auf der Startseite auf deine Antwort.`;
+      case "es":
+        return `Revisado. Su tarjeta espera tu respuesta en Inicio.`;
+      case "fr":
+        return `Vérifié. Sa carte attend votre réponse sur l’accueil.`;
+      case "ja":
+        return `確認しました。ホームのカードで回答してください。`;
+      case "ko":
+        return `확인했어요. 홈에서 카드가 답을 기다리고 있어요.`;
+      case "pl":
+        return `Sprawdzone. Karta czeka na twoją odpowiedź na ekranie głównym.`;
+      case "pt-BR":
+        return `Verificado. O cartão espera sua resposta no Início.`;
+      case "ru":
+        return `Проверено. Карточка ждёт вашего ответа на главном экране.`;
+      case "vi":
+        return `Đã kiểm tra. Thẻ đang chờ bạn trả lời ở Trang chủ.`;
+      case "zh-Hans":
+        return `已检查。它的卡片正在主页等你回答。`;
+      case "zh-Hant":
+        return `已檢查。它的卡片正在主頁等你回答。`;
+      case "en-XA":
+        return `[Çĥéçķéð. Îţš çáŕð îš ŵáîţîñĝ ƒöŕ ýöûŕ áñšŵéŕ öñ Ĥöɱé. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Checked. Its card is waiting for your answer on Home.‬`;
+    }
+    return `Checked. Its card is waiting for your answer on Home.`;
+  }
+  function settingsPluginsNotAdded(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُضف شيء. ${reason}`;
+      case "cs":
+        return `Nic se nepřidalo. ${reason}`;
+      case "de":
+        return `Es wurde nichts hinzugefügt. ${reason}`;
+      case "es":
+        return `No se agregó nada. ${reason}`;
+      case "fr":
+        return `Rien n’a été ajouté. ${reason}`;
+      case "ja":
+        return `何も追加されませんでした。${reason}`;
+      case "ko":
+        return `아무것도 추가되지 않았어요. ${reason}`;
+      case "pl":
+        return `Nic nie dodano. ${reason}`;
+      case "pt-BR":
+        return `Nada foi adicionado. ${reason}`;
+      case "ru":
+        return `Ничего не добавлено. ${reason}`;
+      case "vi":
+        return `Chưa thêm gì. ${reason}`;
+      case "zh-Hans":
+        return `没有添加任何东西。${reason}`;
+      case "zh-Hant":
+        return `沒有加入任何東西。${reason}`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ŵáš áððéð. ${reason} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing was added. ‬${reason}`;
+    }
+    return `Nothing was added. ${reason}`;
+  }
+  function settingsPluginsUnread() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتب عنوان ويب، أو owner/repository على GitHub، أو المسار الكامل لمجلد.`;
+      case "cs":
+        return `Zadejte webovou adresu, owner/repository na GitHubu nebo úplnou cestu ke složce.`;
+      case "de":
+        return `Gib eine Webadresse, owner/repository auf GitHub oder einen vollständigen Ordnerpfad ein.`;
+      case "es":
+        return `Escribe una dirección web, owner/repository de GitHub o la ruta completa de una carpeta.`;
+      case "fr":
+        return `Saisissez une adresse web, owner/repository sur GitHub ou le chemin complet d’un dossier.`;
+      case "ja":
+        return `Web アドレス、GitHub の owner/repository、またはフォルダの完全なパスを入力してください。`;
+      case "ko":
+        return `웹 주소, GitHub의 owner/repository, 또는 폴더 전체 경로를 입력하세요.`;
+      case "pl":
+        return `Wpisz adres internetowy, owner/repository z GitHuba albo pełną ścieżkę folderu.`;
+      case "pt-BR":
+        return `Digite um endereço web, owner/repository no GitHub ou o caminho completo de uma pasta.`;
+      case "ru":
+        return `Введите веб-адрес, owner/repository на GitHub или полный путь к папке.`;
+      case "vi":
+        return `Nhập địa chỉ web, owner/repository trên GitHub hoặc đường dẫn thư mục đầy đủ.`;
+      case "zh-Hans":
+        return `请输入网址、GitHub 上的 owner/repository，或完整的文件夹路径。`;
+      case "zh-Hant":
+        return `請輸入網址、GitHub 上的 owner/repository，或完整的資料夾路徑。`;
+      case "en-XA":
+        return `[Ţýþé á ŵéƀ áððŕéšš, öŵñéŕ/ŕéþöšîţöŕý öñ ĜîţĤûƀ, öŕ á ƒûļļ ƒöļðéŕ þáţĥ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Type a web address, owner/repository on GitHub, or a full folder path.‬`;
+    }
+    return `Type a web address, owner/repository on GitHub, or a full folder path.`;
+  }
+  function settingsPluginsUpdated() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم التحديث. لا تطلب النسخة الجديدة شيئًا جديدًا.`;
+      case "cs":
+        return `Aktualizováno. Nová verze nežádá nic nového.`;
+      case "de":
+        return `Aktualisiert. Die neue Version verlangt nichts Neues.`;
+      case "es":
+        return `Actualizado. La versión nueva no pide nada nuevo.`;
+      case "fr":
+        return `Mis à jour. La nouvelle version ne demande rien de nouveau.`;
+      case "ja":
+        return `更新しました。新しいバージョンが新たに求めるものはありません。`;
+      case "ko":
+        return `업데이트했어요. 새 버전이 새로 요구하는 것은 없어요.`;
+      case "pl":
+        return `Zaktualizowano. Nowa wersja nie prosi o nic nowego.`;
+      case "pt-BR":
+        return `Atualizado. A nova versão não pede nada novo.`;
+      case "ru":
+        return `Обновлено. Новая версия не просит ничего нового.`;
+      case "vi":
+        return `Đã cập nhật. Phiên bản mới không yêu cầu gì thêm.`;
+      case "zh-Hans":
+        return `已更新。新版本没有提出新的要求。`;
+      case "zh-Hant":
+        return `已更新。新版本沒有提出新的要求。`;
+      case "en-XA":
+        return `[Ûþðáţéð. Ţĥé ñéŵ ṽéŕšîöñ ášķš ƒöŕ ñöţĥîñĝ ñéŵ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Updated. The new version asks for nothing new.‬`;
+    }
+    return `Updated. The new version asks for nothing new.`;
+  }
   function settingsPolicyAddress() {
     switch (currentLanguage()) {
       case "ar":
@@ -368414,6 +369156,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardConsentKeeps,
     cardConsentKeepsLittle,
     cardConsentKeepsUpTo,
+    cardConsentLeavesOut,
+    cardConsentLeavesOutFiles,
+    cardConsentLeavesOutParts,
+    cardConsentLeavesOutSkills,
     cardConsentListed,
     cardConsentListedGuidance,
     cardConsentMoves,
@@ -368423,6 +369169,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardConsentNothingOfYours,
     cardConsentPanelNote,
     cardConsentPanelNoteThrough,
+    cardConsentPrograms,
+    cardConsentProgramsNote,
     cardConsentReaches,
     cardConsentReachesAll,
     cardConsentReachesNamed,
@@ -368433,6 +369181,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardConsentRunbookPanels,
     cardConsentRunbookPanelsThrough,
     cardConsentShowsPanels,
+    cardConsentSkills,
+    cardConsentSkillsAlready,
+    cardConsentTokens,
+    cardConsentTokensHigh,
+    cardConsentTokensValue,
+    cardConsentTools,
+    cardConsentToolsList,
     cardConsentTurnBackOn,
     cardConsentTurnsOff,
     cardConsentTurnsOffInProject,
@@ -374634,6 +375389,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPlaceWordsStopCommand,
     settingsPlaceWordsTheme,
     settingsPlaceWordsUpdateChannel,
+    settingsPluginsAdd,
+    settingsPluginsAddButton,
+    settingsPluginsAddField,
+    settingsPluginsAddHelp,
+    settingsPluginsAsked,
+    settingsPluginsNotAdded,
+    settingsPluginsUnread,
+    settingsPluginsUpdated,
     settingsPolicyAddress,
     settingsPolicyAddressAnswered,
     settingsPolicyAddressApplied,
@@ -377833,6 +378596,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardConsentKeeps": [],
     "cardConsentKeepsLittle": [],
     "cardConsentKeepsUpTo": ["size"],
+    "cardConsentLeavesOut": [],
+    "cardConsentLeavesOutFiles": ["list"],
+    "cardConsentLeavesOutParts": ["list"],
+    "cardConsentLeavesOutSkills": ["list"],
     "cardConsentListed": ["listing", "version"],
     "cardConsentListedGuidance": [],
     "cardConsentMoves": [],
@@ -377842,6 +378609,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardConsentNothingOfYours": [],
     "cardConsentPanelNote": ["here"],
     "cardConsentPanelNoteThrough": ["here"],
+    "cardConsentPrograms": [],
+    "cardConsentProgramsNote": [],
     "cardConsentReaches": [],
     "cardConsentReachesAll": [],
     "cardConsentReachesNamed": [],
@@ -377852,6 +378621,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardConsentRunbookPanels": ["count", "here"],
     "cardConsentRunbookPanelsThrough": ["count", "here"],
     "cardConsentShowsPanels": ["count"],
+    "cardConsentSkills": [],
+    "cardConsentSkillsAlready": ["list"],
+    "cardConsentTokens": [],
+    "cardConsentTokensHigh": [],
+    "cardConsentTokensValue": ["amount"],
+    "cardConsentTools": [],
+    "cardConsentToolsList": ["list"],
     "cardConsentTurnBackOn": [],
     "cardConsentTurnsOff": [],
     "cardConsentTurnsOffInProject": ["project"],
@@ -384053,6 +384829,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPlaceWordsStopCommand": [],
     "settingsPlaceWordsTheme": [],
     "settingsPlaceWordsUpdateChannel": [],
+    "settingsPluginsAdd": [],
+    "settingsPluginsAddButton": [],
+    "settingsPluginsAddField": [],
+    "settingsPluginsAddHelp": [],
+    "settingsPluginsAsked": [],
+    "settingsPluginsNotAdded": ["reason"],
+    "settingsPluginsUnread": [],
+    "settingsPluginsUpdated": [],
     "settingsPolicyAddress": [],
     "settingsPolicyAddressAnswered": ["when"],
     "settingsPolicyAddressApplied": [],
@@ -408231,6 +409015,12 @@ ${startersHtml()}`;
      */
     asks: array(cardSectionAskSchema).max(8).optional()
   });
+  const RUNBOOK_PROGRAMS_MAX = 200;
+  const RUNBOOK_TOOLS_MAX = 20;
+  const runbookToolSchema = strictObject({
+    name: string().regex(/^[a-z][a-z0-9-]{0,63}$/),
+    runs: string().min(1).max(2048).optional()
+  });
   const runbookIdSchema = string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
   function projectRunbookIdSchema() {
     return string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*@[A-Za-z0-9_-]{1,64}$/);
@@ -408252,6 +409042,12 @@ ${startersHtml()}`;
     crew: union([runbookSectionSchema, array(runbookSectionSchema)]).optional(),
     skills: string().optional(),
     parts: string().optional(),
+    /**
+     * The programs its skills hold, each named so the add card can show it
+     * (docs/runbooks.md, "Programs in a skill"): the app starts none of them.
+     */
+    programs: array(string().min(1)).max(RUNBOOK_PROGRAMS_MAX).optional(),
+    tools: array(runbookToolSchema).max(RUNBOOK_TOOLS_MAX).optional(),
     projects: array(string()).optional(),
     /**
      * Patterns of file names: the crew sections and skills reach only a task
@@ -408373,6 +409169,12 @@ ${startersHtml()}`;
      */
     project: projectRunbookViewSchema().optional()
   });
+  discriminatedUnion("state", [
+    strictObject({ state: literal("asked") }),
+    strictObject({ state: literal("updated") }),
+    strictObject({ state: literal("unread") }),
+    strictObject({ state: literal("not-added"), reason: string() })
+  ]);
   record(string(), boolean());
   strictObject({
     name: string().regex(/^[a-zA-Z0-9_-]+$/),

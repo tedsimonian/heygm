@@ -976,6 +976,10 @@
     <string name="cardConsentKeeps">보관</string>
     <string name="cardConsentKeepsLittle">자체 데이터 약간</string>
     <string name="cardConsentKeepsUpTo">자체 데이터 최대 %1$s</string>
+    <string name="cardConsentLeavesOut">제외되는 것</string>
+    <string name="cardConsentLeavesOutFiles">HeyGM이 받지 않는 종류의 파일: %1$s</string>
+    <string name="cardConsentLeavesOutParts">다른 도구만 쓰는 부분: %1$s</string>
+    <string name="cardConsentLeavesOutSkills">HeyGM이 쓸 수 없는 스킬: %1$s</string>
     <string name="cardConsentListed">커뮤니티에 %1$s, 버전 %2$s(으)로 등록됨</string>
     <string name="cardConsentListedGuidance">GM과 선원들이 이 안내를 따라요.</string>
     <string name="cardConsentMoves">이동</string>
@@ -985,6 +989,8 @@
     <string name="cardConsentNothingOfYours">내 데이터 없음</string>
     <string name="cardConsentPanelNote">앱에서 자체 코드를 실행하지 않고 %1$s 밖으로 아무것도 보내지 않아요.</string>
     <string name="cardConsentPanelNoteThrough">앱에서 자체 코드를 실행하지 않고, 이 연동을 통하는 경우를 빼면 %1$s 밖으로 아무것도 보내지 않아요.</string>
+    <string name="cardConsentPrograms">프로그램</string>
+    <string name="cardConsentProgramsNote">HeyGM이 프로그램을 스스로 실행하지는 않지만, 스킬이 지시하면 선원이 실행할 수 있어요. 만든 사람을 믿을 때만 추가하세요.</string>
     <string name="cardConsentReaches">적용 범위</string>
     <string name="cardConsentReachesAll">모든 프로젝트와 개인 작업 공간</string>
     <string name="cardConsentReachesNamed">지정한 프로젝트</string>
@@ -1001,6 +1007,13 @@
     <plurals name="cardConsentShowsPanels">
         <item quantity="other">표시하는 패널</item>
     </plurals>
+    <string name="cardConsentSkills">스킬</string>
+    <string name="cardConsentSkillsAlready">같은 이름의 스킬이 이미 있어서 기존 스킬을 계속 써요: %1$s</string>
+    <string name="cardConsentTokens">토큰</string>
+    <string name="cardConsentTokensHigh">많은 편이에요. 필요한 스킬만 추가하면 비용이 줄어요.</string>
+    <string name="cardConsentTokensValue">선원이 시작할 때마다 약 %1$s, 스킬을 쓰지 않아도 들어요</string>
+    <string name="cardConsentTools">외부 도구</string>
+    <string name="cardConsentToolsList">%1$s. HeyGM이 스스로 연결하지 않아요. 원하는 도구를 설정 → 연동에서 추가하세요.</string>
     <string name="cardConsentTurnBackOn">다시 켤 수 있어요.</string>
     <string name="cardConsentTurnsOff">끄는 항목</string>
     <string name="cardConsentTurnsOffInProject">이 런북이 켜져 있는 동안 %1$s의 작업에서만요.</string>
@@ -8910,6 +8923,14 @@
     <string name="settingsPlaceWordsStopCommand">종료, 중지, 끄기, 백그라운드</string>
     <string name="settingsPlaceWordsTheme">다크, 라이트, 모드, 색상</string>
     <string name="settingsPlaceWordsUpdateChannel">알파, 안정판, 베타, 업데이트</string>
+    <string name="settingsPluginsAdd">스킬이나 플러그인 추가</string>
+    <string name="settingsPluginsAddButton">확인하기</string>
+    <string name="settingsPluginsAddField">웹 주소 또는 폴더</string>
+    <string name="settingsPluginsAddHelp">웹 주소나 GM이 있는 컴퓨터의 폴더 전체 경로를 붙여 넣으세요. HeyGM이 확인해서 무엇이 들어 있는지 보여 주고, 동의하기 전에는 아무것도 추가하지 않아요.</string>
+    <string name="settingsPluginsAsked">확인했어요. 홈에서 카드가 답을 기다리고 있어요.</string>
+    <string name="settingsPluginsNotAdded">아무것도 추가되지 않았어요. %1$s</string>
+    <string name="settingsPluginsUnread">웹 주소, GitHub의 owner/repository, 또는 폴더 전체 경로를 입력하세요.</string>
+    <string name="settingsPluginsUpdated">업데이트했어요. 새 버전이 새로 요구하는 것은 없어요.</string>
     <string name="settingsPolicyAddress">정책 주소</string>
     <string name="settingsPolicyAddressAnswered">마지막 응답 %1$s.</string>
     <string name="settingsPolicyAddressApplied">적용됨</string>

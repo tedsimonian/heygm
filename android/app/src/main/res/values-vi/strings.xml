@@ -976,6 +976,10 @@
     <string name="cardConsentKeeps">Lưu giữ</string>
     <string name="cardConsentKeepsLittle">Một ít dữ liệu riêng</string>
     <string name="cardConsentKeepsUpTo">Tối đa %1$s dữ liệu riêng</string>
+    <string name="cardConsentLeavesOut">Bỏ lại</string>
+    <string name="cardConsentLeavesOutFiles">Tệp thuộc loại HeyGM không nhận: %1$s</string>
+    <string name="cardConsentLeavesOutParts">Phần chỉ công cụ khác dùng: %1$s</string>
+    <string name="cardConsentLeavesOutSkills">Kỹ năng HeyGM không dùng được: %1$s</string>
     <string name="cardConsentListed">Có trong Cộng đồng với tên %1$s, phiên bản %2$s</string>
     <string name="cardConsentListedGuidance">GM và thủy thủ đoàn của bạn sẽ làm theo hướng dẫn này.</string>
     <string name="cardConsentMoves">Thao tác</string>
@@ -985,6 +989,8 @@
     <string name="cardConsentNothingOfYours">Không lưu gì của bạn</string>
     <string name="cardConsentPanelNote">Bảng không chạy mã riêng trong ứng dụng và không gửi gì ra khỏi %1$s.</string>
     <string name="cardConsentPanelNoteThrough">Bảng không chạy mã riêng trong ứng dụng và không gửi gì ra khỏi %1$s, ngoại trừ qua các tích hợp đó.</string>
+    <string name="cardConsentPrograms">Chương trình</string>
+    <string name="cardConsentProgramsNote">HeyGM không tự chạy chương trình nào trong đó, nhưng thủy thủ đoàn có thể chạy khi một kỹ năng yêu cầu. Chỉ thêm nếu bạn tin người làm ra nó.</string>
     <string name="cardConsentReaches">Phạm vi</string>
     <string name="cardConsentReachesAll">Mọi dự án và không gian làm việc cá nhân của bạn</string>
     <string name="cardConsentReachesNamed">Các dự án được nêu tên</string>
@@ -1001,6 +1007,13 @@
     <plurals name="cardConsentShowsPanels">
         <item quantity="other">Hiển thị bảng</item>
     </plurals>
+    <string name="cardConsentSkills">Kỹ năng</string>
+    <string name="cardConsentSkillsAlready">Bạn đã có kỹ năng trùng những tên này, và kỹ năng của bạn vẫn được dùng: %1$s</string>
+    <string name="cardConsentTokens">Token</string>
+    <string name="cardConsentTokensHigh">Như vậy là nhiều. Chỉ thêm kỹ năng bạn cần sẽ tốn ít hơn.</string>
+    <string name="cardConsentTokensValue">Khoảng %1$s mỗi khi một thủy thủ bắt đầu, kể cả khi không dùng kỹ năng nào</string>
+    <string name="cardConsentTools">Công cụ bên ngoài</string>
+    <string name="cardConsentToolsList">%1$s. HeyGM không tự kết nối các công cụ này. Hãy thêm công cụ bạn muốn trong Cài đặt → Tích hợp.</string>
     <string name="cardConsentTurnBackOn">Bạn có thể bật lại sau.</string>
     <string name="cardConsentTurnsOff">Tắt</string>
     <string name="cardConsentTurnsOffInProject">Chỉ với các tác vụ của %1$s, khi quy trình này đang bật.</string>
@@ -8910,6 +8923,14 @@
     <string name="settingsPlaceWordsStopCommand">thoát, kết thúc, tắt, chạy nền</string>
     <string name="settingsPlaceWordsTheme">tối, sáng, chế độ, màu sắc</string>
     <string name="settingsPlaceWordsUpdateChannel">alpha, ổn định, beta, cập nhật</string>
+    <string name="settingsPluginsAdd">Thêm kỹ năng hoặc plugin</string>
+    <string name="settingsPluginsAddButton">Kiểm tra</string>
+    <string name="settingsPluginsAddField">Địa chỉ web hoặc thư mục</string>
+    <string name="settingsPluginsAddHelp">Dán địa chỉ web hoặc đường dẫn đầy đủ của một thư mục trên máy tính nơi GM của bạn sống. HeyGM kiểm tra, cho bạn xem nó mang lại gì, và không thêm gì cho đến khi bạn đồng ý.</string>
+    <string name="settingsPluginsAsked">Đã kiểm tra. Thẻ đang chờ bạn trả lời ở Trang chủ.</string>
+    <string name="settingsPluginsNotAdded">Chưa thêm gì. %1$s</string>
+    <string name="settingsPluginsUnread">Nhập địa chỉ web, owner/repository trên GitHub hoặc đường dẫn thư mục đầy đủ.</string>
+    <string name="settingsPluginsUpdated">Đã cập nhật. Phiên bản mới không yêu cầu gì thêm.</string>
     <string name="settingsPolicyAddress">Địa chỉ chính sách</string>
     <string name="settingsPolicyAddressAnswered">Trả lời lần cuối %1$s.</string>
     <string name="settingsPolicyAddressApplied">Đã áp dụng</string>

@@ -976,6 +976,10 @@
     <string name="cardConsentKeeps">保存</string>
     <string name="cardConsentKeepsLittle">少量自己的数据</string>
     <string name="cardConsentKeepsUpTo">最多 %1$s 自己的数据</string>
+    <string name="cardConsentLeavesOut">未采用</string>
+    <string name="cardConsentLeavesOutFiles">HeyGM 不接受的文件类型：%1$s</string>
+    <string name="cardConsentLeavesOutParts">只有其他工具会用的部分：%1$s</string>
+    <string name="cardConsentLeavesOutSkills">HeyGM 无法使用的技能：%1$s</string>
     <string name="cardConsentListed">在社区中列为 %1$s，版本 %2$s</string>
     <string name="cardConsentListedGuidance">你的 GM 和船员会遵循它的指导。</string>
     <string name="cardConsentMoves">操作</string>
@@ -985,6 +989,8 @@
     <string name="cardConsentNothingOfYours">不读取你的内容</string>
     <string name="cardConsentPanelNote">它不在应用中运行自己的代码，也不会把任何内容发出%1$s。</string>
     <string name="cardConsentPanelNoteThrough">它不在应用中运行自己的代码，除通过这些集成外，也不会把任何内容发出%1$s。</string>
+    <string name="cardConsentPrograms">程序</string>
+    <string name="cardConsentProgramsNote">HeyGM 不会自行启动其中的程序，但船员可能会在技能要求时运行它们。只有信任作者时才添加。</string>
     <string name="cardConsentReaches">适用范围</string>
     <string name="cardConsentReachesAll">所有项目和你的个人工作区</string>
     <string name="cardConsentReachesNamed">它指定的项目</string>
@@ -1001,6 +1007,13 @@
     <plurals name="cardConsentShowsPanels">
         <item quantity="other">显示面板</item>
     </plurals>
+    <string name="cardConsentSkills">技能</string>
+    <string name="cardConsentSkillsAlready">你已有同名技能，将继续使用你现有的：%1$s</string>
+    <string name="cardConsentTokens">Token</string>
+    <string name="cardConsentTokensHigh">这有点多。只添加你需要的技能会更省。</string>
+    <string name="cardConsentTokensValue">每次船员开始工作约 %1$s，即使没用到任何技能</string>
+    <string name="cardConsentTools">外部工具</string>
+    <string name="cardConsentToolsList">%1$s。HeyGM 不会自行连接它们。请在“设置 → 集成”中添加你想要的。</string>
     <string name="cardConsentTurnBackOn">你可以重新开启它。</string>
     <string name="cardConsentTurnsOff">关闭</string>
     <string name="cardConsentTurnsOffInProject">仅限 %1$s 的任务，且只在此操作手册开启期间。</string>
@@ -8910,6 +8923,14 @@
     <string name="settingsPlaceWordsStopCommand">退出, 结束, 关闭, 后台</string>
     <string name="settingsPlaceWordsTheme">深色, 浅色, 模式, 颜色</string>
     <string name="settingsPlaceWordsUpdateChannel">Alpha, 稳定版, 测试版, 更新</string>
+    <string name="settingsPluginsAdd">添加技能或插件</string>
+    <string name="settingsPluginsAddButton">检查</string>
+    <string name="settingsPluginsAddField">网址或文件夹</string>
+    <string name="settingsPluginsAddHelp">粘贴网址，或 GM 所在电脑上某个文件夹的完整路径。HeyGM 会检查它，告诉你它带来什么，在你同意之前不会添加任何东西。</string>
+    <string name="settingsPluginsAsked">已检查。它的卡片正在主页等你回答。</string>
+    <string name="settingsPluginsNotAdded">没有添加任何东西。%1$s</string>
+    <string name="settingsPluginsUnread">请输入网址、GitHub 上的 owner/repository，或完整的文件夹路径。</string>
+    <string name="settingsPluginsUpdated">已更新。新版本没有提出新的要求。</string>
     <string name="settingsPolicyAddress">策略地址</string>
     <string name="settingsPolicyAddressAnswered">上次应答 %1$s。</string>
     <string name="settingsPolicyAddressApplied">已应用</string>

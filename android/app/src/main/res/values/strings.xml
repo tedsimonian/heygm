@@ -1021,6 +1021,10 @@
     <string name="cardConsentKeeps">Keeps</string>
     <string name="cardConsentKeepsLittle">A little data of its own</string>
     <string name="cardConsentKeepsUpTo">Up to %1$s of data of its own</string>
+    <string name="cardConsentLeavesOut">Left out</string>
+    <string name="cardConsentLeavesOutFiles">Files of a kind HeyGM does not take: %1$s</string>
+    <string name="cardConsentLeavesOutParts">Parts only other tools use: %1$s</string>
+    <string name="cardConsentLeavesOutSkills">Skills HeyGM cannot use: %1$s</string>
     <string name="cardConsentListed">Listed in Community as %1$s, version %2$s</string>
     <string name="cardConsentListedGuidance">Your GM and crew will follow its guidance.</string>
     <string name="cardConsentMoves">Moves</string>
@@ -1030,6 +1034,8 @@
     <string name="cardConsentNothingOfYours">Nothing of yours</string>
     <string name="cardConsentPanelNote">It runs no code of its own in the app and sends nothing off %1$s.</string>
     <string name="cardConsentPanelNoteThrough">It runs no code of its own in the app and sends nothing off %1$s except through those integrations.</string>
+    <string name="cardConsentPrograms">Programs</string>
+    <string name="cardConsentProgramsNote">HeyGM starts none of its programs by itself, but your crew may run them when a skill says to. Add it only if you trust its maker.</string>
     <string name="cardConsentReaches">Reaches</string>
     <string name="cardConsentReachesAll">Every project and your personal workspace</string>
     <string name="cardConsentReachesNamed">The projects it names</string>
@@ -1049,6 +1055,13 @@
         <item quantity="one">Shows a panel</item>
         <item quantity="other">Shows panels</item>
     </plurals>
+    <string name="cardConsentSkills">Skills</string>
+    <string name="cardConsentSkillsAlready">You already have skills with these names, and yours stay in use: %1$s</string>
+    <string name="cardConsentTokens">Tokens</string>
+    <string name="cardConsentTokensHigh">That is a lot. Adding only the skills you need costs less.</string>
+    <string name="cardConsentTokensValue">About %1$s each time a crewmate starts, even when no skill is used</string>
+    <string name="cardConsentTools">Outside tools</string>
+    <string name="cardConsentToolsList">%1$s. HeyGM does not connect these by itself. Add the ones you want in Settings → Integrations.</string>
     <string name="cardConsentTurnBackOn">You can turn it back on.</string>
     <string name="cardConsentTurnsOff">Turns off</string>
     <string name="cardConsentTurnsOffInProject">Only for the tasks of %1$s, while this is on.</string>
@@ -9196,6 +9209,14 @@
     <string name="settingsPlaceWordsStopCommand">quit, end, shut down, background</string>
     <string name="settingsPlaceWordsTheme">dark, light, mode, colors</string>
     <string name="settingsPlaceWordsUpdateChannel">alpha, stable, beta, updates</string>
+    <string name="settingsPluginsAdd">Add a skill or plugin</string>
+    <string name="settingsPluginsAddButton">Check it</string>
+    <string name="settingsPluginsAddField">Web address or folder</string>
+    <string name="settingsPluginsAddHelp">Paste a web address, or the full path of a folder on the computer where your GM lives. HeyGM checks it, shows you what it brings, and adds nothing until you say yes.</string>
+    <string name="settingsPluginsAsked">Checked. Its card is waiting for your answer on Home.</string>
+    <string name="settingsPluginsNotAdded">Nothing was added. %1$s</string>
+    <string name="settingsPluginsUnread">Type a web address, owner/repository on GitHub, or a full folder path.</string>
+    <string name="settingsPluginsUpdated">Updated. The new version asks for nothing new.</string>
     <string name="settingsPolicyAddress">Policy address</string>
     <string name="settingsPolicyAddressAnswered">Last answered %1$s.</string>
     <string name="settingsPolicyAddressApplied">Applied</string>
