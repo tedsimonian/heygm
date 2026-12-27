@@ -483,6 +483,9 @@ test("a long idea, spoken words and files all arrive whole", async () => {
       await expect(chips).toHaveCount(2);
     });
     await test.step("leaving the screen keeps the idea and its files", async () => {
+      // Escape first closes the hint of the button under the mouse.
+      await page.mouse.move(5, 400);
+      await expect(page.getByRole("tooltip")).toHaveCount(0);
       await page.keyboard.press("Escape");
       await expect(page.locator("[data-game-start-screen]")).toBeHidden();
       await openStart(page);

@@ -243,7 +243,7 @@ export const FRAME_BRIDGE_SCRIPT = `${CLASSIC_WEBRTC_GUARD}(function () {
   var documentId = Date.now().toString(36) + Math.random().toString(36).slice(2);
   var capped = new WeakSet();
   var theme = document.documentElement.getAttribute("data-theme") || "dark";
-  var form = { on: false, locked: false, fill: null, filling: false, applying: false, staged: {}, appliers: {}, waiting: {}, unshown: {}, touched: {}, first: new WeakMap(), last: "", steps: undefined, fields: new WeakMap(), counts: new WeakMap(), current: null };
+  var form = { on: false, locked: false, fill: null, filling: false, applying: false, staged: {}, appliers: {}, waiting: {}, unshown: {}, touched: {}, first: new WeakMap(), last: "", steps: undefined, fields: new WeakMap(), counts: new WeakMap(), current: null, page: undefined };
   var KEY_IN_TEXT = new RegExp(${JSON.stringify(`${TASK_KEY_IN_TEXT}|${KNOWLEDGE_ID_IN_TEXT}`)}, "g");
   var UNLINKED = "a, button, summary, input, select, option, textarea, script, style, svg, [role=button], [data-inf-action], [data-inf-draft], [contenteditable]";
   var ADDRESS_IN_TEXT = new RegExp(${JSON.stringify(URL_IN_TEXT)}, "gi");
@@ -512,9 +512,14 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
     } else if (data.type === "form") {
       form.fill = Array.isArray(data.fill) ? data.fill : null;
       form.locked = data.readOnly === true;
+      if (data.page !== undefined) form.page = data.page;
       if (hold) hold.form = true;
       else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startForm);
       else startForm();
+    } else if (data.type === "page") {
+      if (form.page === undefined) return;
+      if (form.on) showPage(data.page, data.focus === true);
+      else form.page = data.page;
     } else if (data.type === "fill") {
       // Another window's change to the draft: applied to the body on screen.
       if (form.on && !form.locked && Array.isArray(data.answers)) fillForm(data.answers, true);
@@ -1079,4 +1084,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-tAOAXGmkqV/FVBmi+5XROZKtXaqSOehQvYe3c8PDujM=";
+export const FRAME_BRIDGE_SHA256 = "sha256-UxQjtl0V4Uekpm2KYM9dv3IQvy9UNJr8AvTvUZFB41Y=";

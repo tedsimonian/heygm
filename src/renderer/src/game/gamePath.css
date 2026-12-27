@@ -656,7 +656,7 @@
   line-height: 24px;
   resize: none;
 }
-.fm-game .fm-game-text:focus-visible {
+.fm-game-box .fm-game-text:focus-visible {
   outline: 0;
   box-shadow: none;
 }
@@ -686,8 +686,8 @@
 .fm-game-box .fm-game-text {
   flex: 1;
   min-width: 0;
-  max-height: 40vh;
-  /* The box grows with its words, then scrolls. */
+  /* The box grows with its words, then scrolls, so the buttons under it stay in sight. */
+  max-height: min(40vh, 208px);
   field-sizing: content;
 }
 .fm-game-box .fm-game-text:is([rows="3"], [rows="4"]) {

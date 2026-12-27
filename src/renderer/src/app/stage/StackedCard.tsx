@@ -67,8 +67,10 @@ import {
   type StepQuestions,
 } from "../../cards/PrototypeBody";
 import { playCardSound, stopCardSound, useCardSound } from "../../cards/playingSound";
+import { QuestionPagesFoot, QuestionPagesHead } from "../../cards/QuestionPages";
 import { QuestionStepper } from "../../cards/QuestionStepper";
 import { QUESTION_EVENT } from "../../cards/questionEvent";
+import { goToPage, pageAt, stepPage, usePage } from "../../cards/questionPages";
 import { noteAsking, sendFromQuestion } from "../../cards/questionSend";
 import { ReviewModelSplit } from "../../cards/ReviewModelSplit";
 import { revisedLine } from "../../cards/revisedLine";
@@ -379,12 +381,23 @@ export function StackedCard({
       ) ?? within?.querySelector<HTMLElement>(`${CARD_BUTTONS} button:enabled`);
     if (button) focusWithRing(button);
   }, [choicesIn]);
+  // A body that asks one question at a time (docs/card-authoring.md): the card's
+  // own buttons wait until the list of answers, and its field until it is asked for or holds words.
+  const page = usePage(card.id);
+  const pages = answers?.pages;
+  const onPages = pages !== undefined && page.at !== "all";
+  const written = useShellStore((s) => Boolean(s.replyDrafts[card.id]?.trim()));
+  const fieldAway = pages !== undefined && !page.field && (onPages || !written);
   const stepQuestions = useCallback(
     async (ask: Parameters<StepQuestions>[0]) => {
       if (!admitted.current) return;
+      if (pages) {
+        stepPage(card.id, pages.length, ask.step, ask.keyboard);
+        return;
+      }
       if ((await questionRef.current?.(ask)) === "end" && ask.keyboard) toButtons();
     },
-    [toButtons],
+    [toButtons, pages, card.id],
   );
   // The window's commands ask through the shown body (`shellCommands.ts`).
   useEffect(() => {
@@ -798,7 +811,10 @@ export function StackedCard({
     </>
   ) : undefined;
   const footer =
-    card.actions.length > 0 || chat || noteDone || notesFirst ? (
+    onPages && !page.field ? undefined : card.actions.length > 0 ||
+      chat ||
+      noteDone ||
+      notesFirst ? (
       <>
         {!confirming && foot?.words && !foot.closes && (
           <span
@@ -933,7 +949,7 @@ export function StackedCard({
           ) : undefined
         }
         actions={choicesIn ? undefined : footer}
-        comment={reply}
+        comment={fieldAway ? undefined : reply}
         commentEnd={lifted}
         aside={
           risk && !showThread
@@ -1019,72 +1035,85 @@ export function StackedCard({
         ) : showThread ? (
           <LiveMessageList card={card} messages={messages} working={threadWorking} />
         ) : (
-          <HtmlCardBody
-            cardId={cardTakesReplies(card) ? card.id : undefined}
-            linkCardId={card.id}
-            {...afterMergeParts(card)}
-            body={body}
-            reveal={bodyEntrance.reveal}
-            onDrawn={() => {
-              bodyEntrance.onDrawn();
-              onDrawn?.();
-            }}
-            onInteraction={onInteraction}
-            admit={() => admitted.current}
-            // A prepared body's page is held until the card is shown.
-            active={active}
-            {...(onHeld ? { onHeld } : {})}
-            {...(onBorn ? { onBorn } : {})}
-            theme={theme}
-            title={card.title}
-            // An effect-bearing action is the host chrome's own button and is
-            // never declared to the body's frame (`bridgeActionIds`): a card
-            // script must not be able to merge its own PR at mount.
-            declaredActionIds={bridgeActionIds(card.actions)}
-            {...openCardGrant(card)}
-            width={size}
-            maximized={maximized}
-            marks={marks}
-            revisionStart={(start) =>
-              split && start > split.at ? start - split.facts.length : start
-            }
-            {...(risk
-              ? { inset: { from: asideRef, until: riskBodyInset(), gap: RISK_CHART_GAP } }
-              : {})}
-            onAction={(actionId, value) => onAction(actionId, "frame", value, undefined, card)}
-            onRefusedLink={noteRefusedLink}
-            onOpenedLink={clearRefusedLink}
-            onPicture={onPicture}
-            onSound={(clip) => playCardSound(card.id, clip)}
-            // A starter's words go to the main message box without sending;
-            // the welcome's folder starter opens
-            // the system's folder picker instead on the first mate's own computer.
-            onDraft={(text, starter) => {
-              const route = welcomeStarter(card.body, starter);
-              const shell = useShellStore.getState();
-              if (mainMessageRefusal(shell) !== null) return;
-              if (route === "folder" && !isView(shell.thisMac)) void addPickedFolder(card.id);
-              else shell.beginDraft(text);
-            }}
-            // The send key from a question sends Chat's reply, where Chat is drawn
-            // (docs/keyboard.md, "Moving between a card's questions"). Read when
-            // the key lands, so a prepared card sends once it is shown.
-            {...(chat && cardTakesReplies(card)
-              ? { onQuestionSend: () => sendFromQuestion(card.id, collect, bodyElement.current) }
-              : {})}
-            onAsking={(asking: boolean) => noteAsking(card.id, asking)}
-            form={{
-              fill: () => useShellStore.getState().cardAnswers[card.id]?.answers,
-              onDocumentChange: forgetStepReading,
-              onAnswers: (reading) => {
-                if (admitted.current) setCardAnswers(card.id, reading);
-                else heldAnswers.current = reading;
-              },
-            }}
-            collectRef={collectRef}
-            questionRef={questionRef}
-            onQuestionEnd={toButtons}
-          />
+          <>
+            {pages && <QuestionPagesHead cardId={card.id} pages={pages.length} />}
+            <HtmlCardBody
+              cardId={cardTakesReplies(card) ? card.id : undefined}
+              linkCardId={card.id}
+              {...afterMergeParts(card)}
+              body={body}
+              reveal={bodyEntrance.reveal}
+              onDrawn={() => {
+                bodyEntrance.onDrawn();
+                onDrawn?.();
+              }}
+              onInteraction={onInteraction}
+              admit={() => admitted.current}
+              // A prepared body's page is held until the card is shown.
+              active={active}
+              {...(onHeld ? { onHeld } : {})}
+              {...(onBorn ? { onBorn } : {})}
+              theme={theme}
+              title={card.title}
+              // An effect-bearing action is the host chrome's own button and is
+              // never declared to the body's frame (`bridgeActionIds`): a card
+              // script must not be able to merge its own PR at mount.
+              declaredActionIds={bridgeActionIds(card.actions)}
+              {...openCardGrant(card)}
+              width={size}
+              maximized={maximized}
+              marks={marks}
+              revisionStart={(start) =>
+                split && start > split.at ? start - split.facts.length : start
+              }
+              {...(risk
+                ? { inset: { from: asideRef, until: riskBodyInset(), gap: RISK_CHART_GAP } }
+                : {})}
+              onAction={(actionId, value) => onAction(actionId, "frame", value, undefined, card)}
+              onRefusedLink={noteRefusedLink}
+              onOpenedLink={clearRefusedLink}
+              onPicture={onPicture}
+              onSound={(clip) => playCardSound(card.id, clip)}
+              // A starter's words go to the main message box without sending;
+              // the welcome's folder starter opens
+              // the system's folder picker instead on the first mate's own computer.
+              onDraft={(text, starter) => {
+                const route = welcomeStarter(card.body, starter);
+                const shell = useShellStore.getState();
+                if (mainMessageRefusal(shell) !== null) return;
+                if (route === "folder" && !isView(shell.thisMac)) void addPickedFolder(card.id);
+                else shell.beginDraft(text);
+              }}
+              // The send key from a question sends Chat's reply, where Chat is drawn
+              // (docs/keyboard.md, "Moving between a card's questions"). Read when
+              // the key lands, so a prepared card sends once it is shown.
+              {...(chat && cardTakesReplies(card)
+                ? { onQuestionSend: () => sendFromQuestion(card.id, collect, bodyElement.current) }
+                : {})}
+              onAsking={(asking: boolean) => noteAsking(card.id, asking)}
+              form={{
+                fill: () => useShellStore.getState().cardAnswers[card.id]?.answers,
+                page: () => pageAt(card.id),
+                onDocumentChange: forgetStepReading,
+                onAnswers: (reading) => {
+                  if (admitted.current) setCardAnswers(card.id, reading);
+                  else heldAnswers.current = reading;
+                },
+              }}
+              collectRef={collectRef}
+              questionRef={questionRef}
+              onQuestionEnd={pages ? () => stepPage(card.id, pages.length, 1, true) : toButtons}
+              onPage={(at) => goToPage(card.id, at, true)}
+            />
+            {pages && (
+              <QuestionPagesFoot
+                cardId={card.id}
+                pages={pages}
+                collect={collect}
+                canAsk={cardTakesReplies(card) && !choicesIn}
+              />
+            )}
+          </>
         )}
       </ResponseCard>
     </>

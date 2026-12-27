@@ -118,9 +118,17 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
   );
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: Escape leaves from any of its controls
     <div
       ref={root}
       className="fm-game fm-start"
+      // The box has the focus, and the shell leaves a field its Escape; the words are kept here.
+      onKeyDown={(event) => {
+        if (focusHandled || event.key !== "Escape" || event.defaultPrevented) return;
+        if (event.nativeEvent.isComposing) return;
+        event.preventDefault();
+        useShellStore.getState().setView("home");
+      }}
       data-game-start-screen={sheet?.kind ?? "home"}
       data-drop={drop.over ? "over" : undefined}
       {...drop.handlers}
