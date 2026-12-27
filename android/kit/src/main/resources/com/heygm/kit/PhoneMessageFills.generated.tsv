@@ -2665,7 +2665,14 @@ fseventsdTurnedOff	computer
 fseventsdTurnedOffTitle	computer	
 fseventsdTurningOff		
 fseventsdUnconfirmed		
+gameAfterPartSub		
+gameAfterTitle		
+gameAfterWhole		
+gameAfterWholeSub		
 gameAndroidNote		
+gameAnother		
+gameAnswersMore	count	
+gameAnswersTitle		
 gameArtistFree		
 gameArtistHelpers		
 gameArtistMe		
@@ -2726,6 +2733,13 @@ gameDecisionsShow
 gameDecisionsTitle		
 gameDecisionsUnreadable		
 gameDecisionsWhy		
+gameDemoCopy		
+gameDemoCopySub		
+gameDemoHint		
+gameDemoPeople		
+gameDemoPrepare		
+gameDemoSave		
+gameDemoSaved		
 gameDemoTitle		
 gameDemoWhy		
 gameDoneMissing		
@@ -2738,27 +2752,38 @@ gameDraftDemo	folder,name
 gameDraftHelp	folder,name,question	
 gameDraftInstall	engine,name	
 gameDraftListen	folder,name	
+gameDraftNotFun	folder,name,words	
 gameDraftPlan	folder,name	
 gameDraftPolish	folder,name	
 gameDraftRelease	folder,name	
 gameDraftSafe	folder,name	
 gameDraftUpdate	folder,name	
 gameEngineAlso		
+gameEngineChoose		
 gameEngineChosen		
 gameEngineClose		
 gameEngineNoFit		
 gameEngineNone		
 gameEngineNoneFits		
 gameEngineNoneSub		
+gameEngineOpen		
 gameEngineOther		
 gameEngineOtherLabel		
 gameEngineOtherSub		
 gameEngineOwnWay		
 gameEnginePick		
 gameEnginePickSub	count	
+gameEngineRow		
 gameEngineTitle		
 gameEngineUse	engine	
 gameEngineWhy		
+gameFarBegun		
+gameFarBegunSub		
+gameFarNearly		
+gameFarNearlySub		
+gameFarPlays		
+gameFarPlaysSub		
+gameFarTitle		
 gameFeatureBigWorld		
 gameFeatureManyUnits		
 gameFeatureMultiplayer		
@@ -2776,9 +2801,34 @@ gameFeelingSilly
 gameFeelingTense		
 gameFeelingsTitle		
 gameFeelingsWhy		
+gameFileFromWeb		
+gameFileNotTaken		
+gameFilesAdded		
 gameFilesAt	folder	
+gameFilesTitle		
+gameFilesTooBig	names	
+gameFilesWhere		
 gameFirstVersionTask	name	
 gameFolderRefused	path	
+gameFoundAdds		
+gameFoundEngine	engine	
+gameFoundNoEngine		
+gameFoundOpen		
+gameFoundOther		
+gameFoundTitle	name	
+gameFreshFailed		
+gameFreshIdeas		
+gameFreshNoModel		
+gameFreshThinking		
+gameFreshTitle		
+gameFunAlmost		
+gameFunFirst		
+gameFunGo		
+gameFunNo		
+gameFunPick		
+gameFunRow		
+gameFunTitle		
+gameFunYes		
 gameGenreAction2d		
 gameGenreAction3d		
 gameGenreFarming		
@@ -2797,6 +2847,7 @@ gameGenreTitle
 gameGenreWhy		
 gameGoOn	step	
 gameGoOnAnyway	step	
+gameGoOnWith	name,step	
 gameHoursFew		
 gameHoursMany		
 gameHoursSome		
@@ -2811,11 +2862,14 @@ gameIdea6
 gameIdea7		
 gameIdea8		
 gameIdea9		
+gameIdeaChange		
 gameIdeasMore		
+gameIdeasTitle		
 gameKeepGoing		
 gameLanguageNone		
 gameLanguageTitle		
 gameLanguageWhy		
+gameLaterAfter	step	
 gameLevelComfortable		
 gameLevelLittle		
 gameLevelNever		
@@ -2823,6 +2877,13 @@ gameLevelProfessional
 gameLevelsAllNew		
 gameLevelsTitle		
 gameLevelsWhy		
+gameLineBuild		
+gameLineDemo		
+gameLineIdea		
+gameLinePlan		
+gameLinePolish		
+gameLinePrototype		
+gameLineRelease		
 gameLiveCrash		
 gameLiveListen		
 gameLiveNewPart		
@@ -2831,6 +2892,8 @@ gameLiveWhy
 gameLoadFailed		
 gameLook2d		
 gameLook3d		
+gameLookAgain		
+gameLookFailed		
 gameLookRealistic		
 gameLookTitle		
 gameLookWhy		
@@ -2852,9 +2915,14 @@ gameMyPick
 gameNameDefault		
 gameNameHint		
 gameNameLabel		
+gameNameSave		
 gameNewTitle		
 gameNewWhy		
 gameNextPart		
+gameNotFunAsk		
+gameNotFunHint		
+gameNotFunLabel		
+gameNotFunNothing		
 gameNotKept		
 gameNotSure		
 gameNoteConsole		
@@ -2866,9 +2934,16 @@ gameNoteLook
 gameNoteNoTarget	place	
 gameNoteUsed		
 gameNoteWrapper	place	
+gameOpenAgain		
+gameOpenNow		
 gameOpenPath		
 gameOpenPathWords		
+gameOwnDescribe		
+gameOwnHint		
+gameOwnLabel		
+gameOwnNew		
 gameOwnPages	pages	
+gameOwnSave		
 gamePaletteCandy		
 gamePaletteDusk		
 gamePaletteForest		
@@ -2876,6 +2951,7 @@ gamePaletteInk
 gamePaletteTitle		
 gamePaletteWhy		
 gamePartEngine		
+gamePartKeep		
 gamePartLook		
 gamePartMood		
 gamePartRough		
@@ -2914,6 +2990,7 @@ gamePlainSafe
 gamePlainSafeWhy		
 gamePlainUnchecked		
 gamePlanDemo		
+gamePlanGo		
 gamePlanTitle		
 gamePlanWhole		
 gamePlanWhy		
@@ -2922,10 +2999,22 @@ gamePlatformConsole
 gamePlatformWeb		
 gamePlatformsTitle		
 gamePlatformsWhy		
+gamePlay		
+gamePlayAgain		
+gamePlayFailed		
+gamePlayNamed	name	
+gamePlayNothing		
+gamePlayOther		
+gamePlayRow		
+gamePlayShort		
 gamePlayedChange		
+gamePlayedElsewhere		
+gamePlayedHere		
 gamePlayedNot		
+gamePlayedSay		
 gamePlayedYes		
 gamePolishAsk		
+gamePolishGo		
 gamePolishTitle		
 gamePolishWhy		
 gameProblemNewer		
@@ -2941,6 +3030,7 @@ gameQuestionOf	number,total
 gameReadyAgain		
 gameReadyAsk		
 gameReadyBrowser		
+gameReadyFirst		
 gameReadyFound		
 gameReadyGet		
 gameReadyHave		
@@ -2959,6 +3049,7 @@ gameReasonLevels
 gameReasonSlow		
 gameReasonTargets	places	
 gameReleasedAsk		
+gameReleasedSay		
 gameReleasedTitle		
 gameReleasedWhy		
 gameRetryHint		
@@ -2968,13 +3059,18 @@ gameRoughBuild
 gameRoughTitle		
 gameRoughWhy		
 gameRound	number	
+gameRoundStart	number	
+gameRounds		
 gameSafeAsk		
 gameSafeCrash		
 gameSafeFeedback		
+gameSafeLeft	count	
 gameSafeTitle		
 gameSafeVersion		
 gameSafeWhy		
+gameSaidWhy		
 gameSaveFailed		
+gameSend		
 gameSizeLarge		
 gameSizeMedium		
 gameSizeSmall		
@@ -2986,6 +3082,7 @@ gameSkillCode
 gameSkillDesign		
 gameSkillRelease		
 gameSkip		
+gameSkipStep		
 gameSmallExample		
 gameSmallHint		
 gameSmallLabel		
@@ -2996,9 +3093,17 @@ gameSpeaksMore
 gameSpeaksPick		
 gameSpeaksTitle		
 gameSpeaksWhy		
+gameStartEmpty		
 gameStartFailed		
+gameStartHint		
+gameStartOne		
+gameStartWhy		
 gameStateDone		
+gameStateHere		
+gameStateLater		
 gameStateLook		
+gameStateOpen		
+gameStateSaid		
 gameStateSkipped		
 gameStepBuild		
 gameStepDemo		
@@ -3024,17 +3129,32 @@ gameStyleShapes
 gameStyleTitle		
 gameStyleToon		
 gameStyleWhy		
+gameSureTalk		
+gameSureTitle		
+gameSureYes		
+gameTellIdea		
 gameTitle		
 gameTooLong		
 gameWayExisting		
 gameWayHelp		
 gameWayIdea		
+gameWhereElsewhere		
+gameWherePick		
+gameWhereTitle		
+gameWhereWeb		
+gameWhereWhy		
 gameWhole	step	
 gameWorkAgent		
+gameWorkAnswer		
 gameWorkCode		
+gameWorkNow		
+gameWorkOpen		
+gameWorkOpenLabel	title	
 gameWorkTitle		
 gameWorkVisual		
 gameWorkWhy		
+gameWorkYou		
+gameYouPublish		
 handoverQuit		
 handoverRunBothFolders	from,to	
 handoverRunBusy	to	

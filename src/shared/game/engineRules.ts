@@ -34,7 +34,7 @@ export type EngineNote =
 
 export type EngineSuggestion = {
   /** Set when a plain web page could carry the game. */
-  noEngine: "story" | "puzzle" | null;
+  noEngine: "story" | "flat" | null;
   top: EngineId | null;
   second: EngineId | null;
   /** Engines that scored almost as well as the first. */
@@ -77,7 +77,8 @@ function noEngineReason(answers: PathAnswers): EngineSuggestion["noEngine"] {
   if (!onlyWeb(targetsOf(answers)) || answers.size !== "tiny" || answers.features?.length)
     return null;
   if (answers.genre === "story") return "story";
-  return answers.genre === "puzzle_strategy2d" && answers.look === "2d" ? "puzzle" : null;
+  // A tiny flat game of any kind is a page with a picture that moves.
+  return answers.look === "2d" ? "flat" : null;
 }
 
 /** Why an engine cannot make this game, or nothing. */
