@@ -28,6 +28,7 @@ import type {
   WorkflowRun,
 } from "../forge";
 import type { StepRunner } from "../freeze/passSteps";
+import type { GameNotebook } from "../game/gameNotebook";
 import type { IntegrationAskTaken, TaskIntegrations } from "../integrations";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
 import type { MessageFile } from "../overflow";
@@ -564,6 +565,8 @@ export type CrewSupervisorOptions = {
   knowledge?: KnowledgeService;
   /** Each project's story (docs/story.md): a crewmate on this computer reads its approved pages. */
   story?: StoryService;
+  /** Each game's notebook (docs/game-notebook.md): a crewmate on this computer reads and writes it. */
+  gameNotebook?: GameNotebook;
   /**
    * The agents' read-only query over the record's views (`sql`,
    * docs/ui-plugins.md, "Agents' queries"). Absent, no crewmate is served it.

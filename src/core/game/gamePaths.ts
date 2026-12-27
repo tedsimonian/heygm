@@ -1,4 +1,4 @@
-import { createHash, randomUUID } from "node:crypto";
+import { createHash } from "node:crypto";
 import { constants, promises as fs } from "node:fs";
 import { basename, extname, join } from "node:path";
 import { type GameWay, picksOf } from "@shared/game/answers";
@@ -16,6 +16,7 @@ import {
 import * as m from "@shared/i18n/messages.generated";
 import type { RepoView } from "@shared/repos";
 import { APP_GIT_IDENTITY, git } from "../workspace/git";
+import { readPlainFile, replaceFile } from "./gameFiles";
 import { gamePages } from "./gamePages";
 
 const FOLDER = "game";
@@ -42,6 +43,8 @@ export class GamePaths {
     private readonly deps: {
       repos: { list(): RepoView[]; get(id: string): RepoView | undefined };
       now?: () => Date;
+      /** Told after a game's folder is written, so its notebook knows the project is a game. */
+      written?: (repoId: string) => Promise<void>;
     },
   ) {}
 
@@ -197,6 +200,7 @@ export class GamePaths {
     const next = { ...journey, pages };
     await replaceFile(join(folder, JOURNEY), `${JSON.stringify(next, null, 2)}\n`);
     if (keep) await this.keep(repo);
+    await this.deps.written?.(repo.id);
     return this.view(repo, next);
   }
 
@@ -242,30 +246,6 @@ export class GamePaths {
 }
 
 const digest = (text: string) => createHash("sha256").update(text).digest("hex");
-
-/** A file's text, null when there is none; a link, a folder or an oversized file throws. */
-async function readPlainFile(path: string, max: number): Promise<string | null> {
-  let at: Awaited<ReturnType<typeof fs.lstat>>;
-  try {
-    at = await fs.lstat(path);
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
-    throw error;
-  }
-  if (!at.isFile() || at.size > max) throw new Error(`${path} is not a file the path wrote`);
-  return fs.readFile(path, "utf8");
-}
-
-async function replaceFile(path: string, text: string): Promise<void> {
-  const beside = `${path}.${randomUUID().slice(0, 8)}.tmp`;
-  try {
-    await fs.writeFile(beside, text, { flag: "wx" });
-    await fs.rename(beside, path);
-  } catch (error) {
-    await fs.rm(beside, { force: true });
-    throw error;
-  }
-}
 
 async function copyUnderFreeName(from: string, folder: string, base: string, kind: string) {
   for (let n = 1; ; n++) {

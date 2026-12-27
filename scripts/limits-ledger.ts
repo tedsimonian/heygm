@@ -1666,6 +1666,16 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   // The game's saved answers and pictures (docs/game-path.md); the answers cross
   // to the window whole on every read.
+  "src/core/game/gameNotebook.ts": {
+    PAGE_MAX_BYTES: physical(
+      "a page over 256 KiB is not read or written over, and the answer says so; a full page the app writes is far smaller, so the person takes out what was added by hand",
+    ),
+  },
+  "src/shared/game/notebook.ts": {
+    GAME_NOTEBOOK_LIMITS: physical(
+      "a write past a size is refused with what passes: merge facts that say one thing, or start another area",
+    ),
+  },
   "src/core/game/gamePaths.ts": {
     JOURNEY_MAX_BYTES: physical(
       "a journey.json over 1 MiB is not read; the answers the screen saves take a few kilobytes, so the person takes out what was added by hand",

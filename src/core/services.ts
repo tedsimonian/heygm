@@ -40,6 +40,8 @@ import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
 import { GameMemories } from "./game/gameMemories";
+import { GameNotebook } from "./game/gameNotebook";
+import { GameNotebookReads } from "./game/gameNotebookReads";
 import { GamePaths } from "./game/gamePaths";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { startHomeNotifier } from "./homeNotifier";
@@ -781,6 +783,15 @@ async function buildServices(
     emit,
     now: ticker.now,
   });
+  const gameNotebook = new GameNotebook({
+    repos,
+    reads: new GameNotebookReads(db),
+    atWork: (repoId) =>
+      tasks.listActive().filter((task) => task.repoId === repoId && task.backlogSince == null),
+    tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
+    now: ticker.now,
+  });
+  void gameNotebook.look(repos.list().map(({ id }) => id));
   const { browserData, readBrowsers, browserDisabled } = startHomeBrowsers({
     host,
     paths,
@@ -949,6 +960,7 @@ async function buildServices(
     cardStore,
     knowledge,
     story,
+    gameNotebook,
     inbox,
     router,
     auth,
@@ -1661,7 +1673,7 @@ async function buildServices(
     launchWatch,
     runNote,
     repos,
-    gamePaths: new GamePaths({ repos }),
+    gamePaths: new GamePaths({ repos, written: (id) => gameNotebook.look([id]) }),
     gameMemories: new GameMemories(paths.gameMemoryFile),
     projectSetups,
     projectContributions,
