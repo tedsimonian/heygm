@@ -1,0 +1,49 @@
+import type { WorkShape } from "@shared/routingPolicy";
+import { describe, expect, it } from "vitest";
+import type { CrewmateProcedureFacts } from "./piResources";
+import { isSmallJob, smallJobPrompt } from "./smallJobPrompt";
+
+const procedure = { delivery: "local-only", rigor: "standard" } as CrewmateProcedureFacts;
+const shape = { kind: "build", skipped_plan_because: "One small fix." } as unknown as WorkShape;
+
+describe("isSmallJob", () => {
+  it("takes a skipped plan that stays on this computer", () => {
+    expect(isSmallJob(shape, procedure)).toBe(true);
+  });
+
+  it.each([
+    ["no reason to skip the plan", { ...shape, skipped_plan_because: " " }, procedure],
+    ["a review", { ...shape, kind: "review" }, procedure],
+    ["an effect outside", { ...shape, side_effect: true }, procedure],
+    ["work that leaves this computer", shape, { ...procedure, delivery: "pull-request" }],
+    ["a Careful change", shape, { ...procedure, rigor: "careful" }],
+    ["no shape", undefined, procedure],
+  ])("leaves the whole instructions for %s", (_, given, facts) => {
+    expect(isSmallJob(given as WorkShape | undefined, facts as CrewmateProcedureFacts)).toBe(false);
+  });
+});
+
+describe("smallJobPrompt", () => {
+  const text = smallJobPrompt({
+    opening: "You are a crewmate.",
+    rulesFile: "/crew/one/whole-instructions.md",
+    evidenceDir: "/crew/one/evidence",
+    tempDir: "/crew/one/temp",
+    cardBodiesDir: "/crew/one/card-bodies",
+    language: "French",
+  });
+
+  it("points at the whole instructions, which still hold", () => {
+    expect(text).toContain("/crew/one/whole-instructions.md. They still hold.");
+    expect(text).toContain("French");
+  });
+
+  it("shows a story that is valid JSON, so a crewmate can copy it", () => {
+    const story = text.split("\n").find((line) => line.startsWith('{"title"'));
+    expect(() => JSON.parse(story ?? "")).not.toThrow();
+  });
+
+  it("stays far under the whole instructions' size", () => {
+    expect(text.length).toBeLessThan(8_000);
+  });
+});

@@ -20,6 +20,7 @@ import { planOf, type TaskPlan } from "@shared/taskPlan";
 import { renderKeptAppToolMentions } from "../axi/appToolWords";
 import { computerBehind, contractChange } from "../connection/contractChanges";
 import { crewmateSessionsDir } from "../paths";
+import { isSmallJob } from "../pi/smallJobPrompt";
 import { NeedsNewConversation, NothingOpenedThere } from "../placed/crewMachines";
 import { parseAccountKey } from "../placed/placedAccounts";
 import { PERSISTENT_REASONING, sameModel } from "../placed/placedSpecs";
@@ -247,7 +248,16 @@ export class CrewSessions {
       Object.assign(briefed, {
         runbookText: crewRunbookText(served),
       });
-      runbookSkills = served.skills;
+      // Anything the person added to a runbook is theirs to have followed, so it keeps the whole text.
+      const smallJob =
+        isSmallJob(this.core.options.tasks.get(task.id)?.shape, briefed.procedure) &&
+        served.served.every(({ source }) => source === "builtin");
+      if (smallJob) Object.assign(briefed, { smallJob: true as const });
+      // A small job lists only the skills its brief names; a list of thirty is read on every request.
+      const brief = JSON.stringify(this.core.options.tasks.get(task.id)?.intent ?? {});
+      runbookSkills = smallJob
+        ? served.skills.filter(({ name }) => brief.includes(name))
+        : served.skills;
       // The host's wakes follow what this conversation was told (docs/forge.md,
       // "Comments on a pull request"); a task never told of one keeps no fact.
       const before = this.core.options.tasks.get(task.id)?.delivery?.servedWakes ?? [];

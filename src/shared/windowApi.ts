@@ -515,6 +515,8 @@ export type FirstmateApi = {
     open: (repoId: string) => Promise<GameView>;
     start: (repoId: string, spec: { name: string; way: GameWay }) => Promise<GameView>;
     change: (repoId: string, change: PathChange) => Promise<GameView>;
+    /** Starts the crewmate that asks its questions and builds the first version. */
+    firstVersion: (repoId: string) => Promise<{ taskId: string }>;
     /** Copies a picture on this computer into the game; `mine` when it is the person's own work. */
     addPicture: (repoId: string, path: string, mine: boolean) => Promise<GameView>;
   };

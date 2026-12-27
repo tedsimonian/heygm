@@ -3013,7 +3013,6 @@
     <string name="gameDraftPlan">Plane mein ganzes Spiel %2$s: eine kurze Liste mit Levels, Figuren und Funktionen und was zuerst wegfallen soll. Lies zuerst die Seiten in %1$s und zeig mir dann den Plan, bevor du baust.</string>
     <string name="gameDraftPolish">Hilf mir beim Feinschliff meines Spiels %2$s: Spiel es ganz durch, liste auf, was nicht stimmt, und behebe zuerst die schlimmsten Probleme. Lies zuerst die Seiten in %1$s und zeig mir dann die Liste, bevor du etwas änderst.</string>
     <string name="gameDraftRelease">Führ mich durch die Veröffentlichung meines Spiels %2$s, einen Store nach dem anderen: was ich vorbereite, welche Knöpfe ich drücke und wie ich prüfe, dass es geklappt hat. Ich veröffentliche selbst. Lies zuerst die Seiten in %1$s.</string>
-    <string name="gameDraftRough">Baue nur den Kern meines Spiels %2$s: das, was man immer wieder tut und was es besonders macht. Halte die Grafik einfach, damit wir herausfinden, ob es Spaß macht. Lies zuerst die Seiten in %1$s und zeig mir dann den Plan, bevor du baust.</string>
     <string name="gameDraftSafe">Mach mein Spiel %2$s bereit für Spieler: ein Absturzbericht, der den Spieler fragt, bevor er etwas sendet, ein klarer Ort für Rückmeldungen und eine sichtbare Versionsnummer, wobei die Dateien jeder Version aufbewahrt werden. Lies zuerst die Seiten in %1$s und zeig mir dann den Plan, bevor du baust.</string>
     <string name="gameDraftUpdate">Hilf mir, ein Update für mein Spiel %2$s zu machen: Prüfe, dass alte Spielstände noch aufgehen, behalte die alte Version als Rückweg und schreib die Patch Notes. Lies zuerst die Seiten in %1$s und zeig mir dann den Plan. Ich veröffentliche selbst.</string>
     <string name="gameEngineAlso">Passt auch sehr gut:</string>
@@ -3050,6 +3049,7 @@
     <string name="gameFeelingsTitle">Wie soll man sich beim Spielen fühlen?</string>
     <string name="gameFeelingsWhy">Wenn zwei Möglichkeiten gleich gut wirken, entscheidet dieses Gefühl.</string>
     <string name="gameFilesAt">Deine Antworten sind in %1$s gespeichert</string>
+    <string name="gameFirstVersionTask">Erste Version von %1$s</string>
     <string name="gameFolderRefused">Ich kann nicht in %1$s schreiben, weil es eine Verknüpfung oder eine Datei ist. Benenn es um und versuch es noch einmal.</string>
     <string name="gameGenreAction2d">2D-Action oder Springen</string>
     <string name="gameGenreAction3d">Große 3D-Action oder Abenteuer</string>

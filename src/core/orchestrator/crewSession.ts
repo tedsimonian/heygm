@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { mkdir, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import type { ApprovalMode } from "@shared/approvalMode";
 import { HERE } from "@shared/deviceNames";
 import { type Said, said, saidLine } from "@shared/i18n/said";
@@ -30,10 +32,12 @@ import {
   type CrewmateComputers,
   type CrewmateLanguage,
   type CrewmateProcedureFacts,
+  crewmateOpening,
   crewmateProcedureFor,
   toolFingerprints,
   toolsFingerprint,
 } from "../pi/piResources";
+import { smallJobPrompt } from "../pi/smallJobPrompt";
 import { captainCompletionHeadings, captainLanguageFact } from "../prompts/captainLanguage";
 import type { SelfSourceFacts } from "../selfSource/resolve";
 import { sourceContext, sourceIdentity } from "../selfSource/resolve";
@@ -192,6 +196,8 @@ export type CrewmateSpec = CrewmateToolDelegate & {
    * prompt, which is the unknown-case fallback.
    */
   procedure?: CrewmateProcedureFacts;
+  /** A small job on this computer (`isSmallJob`): it is served the short instructions. */
+  smallJob?: true;
 };
 
 /** The effort a crewmate asks for when routing named none. */
@@ -546,6 +552,41 @@ export function crewmateSessionSpec(
   );
 }
 
+/** A small job's short instructions, with the whole ones written where they point; nothing for other work. */
+function smallJobInstructions(
+  spec: CrewmateSpec,
+  binding: SessionBinding,
+  commands: boolean,
+  whole: string,
+): string | undefined {
+  const { evidenceDir, tempDir, cardBodiesDir } = spec;
+  if (
+    !spec.smallJob ||
+    !commands ||
+    spec.machineId !== LOCAL_MACHINE_ID ||
+    spec.fenced ||
+    spec.appCommandTool ||
+    !evidenceDir ||
+    !tempDir ||
+    !cardBodiesDir
+  )
+    return undefined;
+  if ((spec.approvalMode ?? "full") !== "full") return undefined;
+  const rulesFile = join(dirname(evidenceDir), "whole-instructions.md");
+  // Written long before the first answer could send the crewmate there.
+  void mkdir(dirname(rulesFile), { recursive: true })
+    .then(() => writeFile(rulesFile, whole))
+    .catch((caught) => console.warn("[crew] could not write the whole instructions:", caught));
+  return smallJobPrompt({
+    opening: crewmateOpening(binding.backend),
+    rulesFile,
+    evidenceDir,
+    tempDir,
+    cardBodiesDir,
+    language: crewmateLanguage().name,
+  });
+}
+
 function servedCrewmateSpec(
   paths: AppPaths,
   spec: CrewmateSpec,
@@ -606,7 +647,7 @@ function servedCrewmateSpec(
         held ? { kind: "tool", name: toolName, files: !spec.fenced } : { kind: "shell" },
       )
     : commandOnlyNote(shellCommands);
-  const instructions =
+  const whole =
     buildCrewmateSystemPrompt(
       binding.backend,
       // An unsafe data reader writes no file, so it is told of no folder to
@@ -658,6 +699,7 @@ function servedCrewmateSpec(
     (spec.machineId === LOCAL_MACHINE_ID
       ? `\n${sourceContext(spec.source, spec.source && sourceIdentity(spec.source))}`
       : "\nThe executing computer supplies its own HeyGM source facts separately. If absent, its source is unknown; never reuse a path from another computer.");
+  const instructions = smallJobInstructions(spec, binding, split !== undefined, whole) ?? whole;
   return {
     ...(spec.source ? { homeSource: sourceIdentity(spec.source) } : {}),
     machine: spec.machineId,

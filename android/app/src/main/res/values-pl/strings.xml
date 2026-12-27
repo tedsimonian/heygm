@@ -3221,7 +3221,6 @@
     <string name="gameDraftPlan">Zaplanuj całą moją grę %2$s: krótka lista poziomów, postaci i funkcji oraz co wyciąć najpierw. Najpierw przeczytaj strony w %1$s, a potem pokaż mi plan, zanim zaczniesz budować.</string>
     <string name="gameDraftPolish">Pomóż mi doszlifować moją grę %2$s: przejdź całą grę, wypisz, co jest nie tak, i najpierw napraw najgorsze problemy. Najpierw przeczytaj strony w %1$s, a potem pokaż mi listę, zanim coś zmienisz.</string>
     <string name="gameDraftRelease">Przeprowadź mnie przez wydanie mojej gry %2$s, sklep po sklepie: co przygotować, które przyciski nacisnąć i jak sprawdzić, że się udało. Publikuję ją ja. Najpierw przeczytaj strony w %1$s.</string>
-    <string name="gameDraftRough">Zbuduj tylko sedno mojej gry %2$s: to, co gracz robi raz za razem i co ją wyróżnia. Grafika niech będzie prosta, żebyśmy sprawdzili, czy gra bawi. Najpierw przeczytaj strony w %1$s, a potem pokaż mi plan, zanim zaczniesz budować.</string>
     <string name="gameDraftSafe">Przygotuj moją grę %2$s na graczy: raport o awarii, który pyta gracza, zanim cokolwiek wyśle, jedno jasne miejsce na opinie i widoczny numer wersji, z zachowaniem plików każdej wersji. Najpierw przeczytaj strony w %1$s, a potem pokaż mi plan, zanim zaczniesz budować.</string>
     <string name="gameDraftUpdate">Pomóż mi zrobić aktualizację mojej gry %2$s: sprawdź, czy stare zapisy się otwierają, zachowaj starą wersję, żeby dało się wrócić, i napisz informacje o zmianach. Najpierw przeczytaj strony w %1$s, a potem pokaż mi plan. Publikuję ją ja.</string>
     <string name="gameEngineAlso">Też bardzo pasuje:</string>
@@ -3258,6 +3257,7 @@
     <string name="gameFeelingsTitle">Co ma czuć gracz?</string>
     <string name="gameFeelingsWhy">Gdy dwie opcje wyglądają tak samo dobrze, decyduje to uczucie.</string>
     <string name="gameFilesAt">Twoje odpowiedzi są zapisane w %1$s</string>
+    <string name="gameFirstVersionTask">Pierwsza wersja gry %1$s</string>
     <string name="gameFolderRefused">Nie mogę zapisać w %1$s, bo to dowiązanie albo plik. Zmień nazwę i spróbuj ponownie.</string>
     <string name="gameGenreAction2d">Akcja lub skakanie 2D</string>
     <string name="gameGenreAction3d">Duża akcja lub przygoda 3D</string>
