@@ -150,6 +150,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "The person's own answers about their game, a file in that project (docs/game-path.md), not an app setting",
   ],
+  "inf:game:remember": [
+    "not-a-setting",
+    "The person's own choices for their next games, kept and forgotten on the path's own screen (docs/game-path.md), not an app setting",
+  ],
   "inf:game:first-version": [
     "not-a-setting",
     "The person asks for their game's first version, which starts a task (docs/game-path.md), not an app setting",

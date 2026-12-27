@@ -375,6 +375,11 @@
   align-items: center;
   gap: var(--space-3);
 }
+.fm-game-memory {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
 .fm-game-check {
   flex: none;
   stroke: var(--fg-3);

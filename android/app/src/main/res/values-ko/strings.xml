@@ -3004,6 +3004,11 @@
     <string name="gameMapLater">나중에</string>
     <string name="gameMapShow">지도 보기</string>
     <string name="gameMapTitle">게임을 완성하는 길</string>
+    <string name="gameMemoryEmpty">아직 없어요. 두 게임에서 같은 답을 고르면 기억할지 물어볼게요.</string>
+    <string name="gameMemoryForgetLabel">이 질문의 내 답 잊기: %1$s</string>
+    <string name="gameMemorySuggest">전에 고른 답 제안하기</string>
+    <string name="gameMemoryTitle">다음 게임을 위해 기억하는 것</string>
+    <string name="gameMemoryUnreadable">게임에 대해 기억한 내용을 읽을 수 없어서 아무것도 바꾸지 않았어요.</string>
     <string name="gameMissingNote">계속 진행해도 돼요. 빠진 것은 표시로 남아 있어서 나중에 돌아올 수 있어요.</string>
     <string name="gameMultiplayerNote">온라인으로 다른 사람과 플레이하는 게임은 만들기 훨씬 어려워요. 첫 게임은 혼자 하거나 한 화면에서 하는 것으로 시작하세요.</string>
     <string name="gameMyPick">추천</string>
@@ -3039,6 +3044,13 @@
     <string name="gamePartRough">게임의 핵심</string>
     <string name="gamePartSize">크기</string>
     <string name="gamePartYou">나에 대해</string>
+    <string name="gamePastForget">잊기</string>
+    <string name="gamePastLast">%2$s에서 고른 답: %1$s</string>
+    <string name="gamePastRemember">기억하기</string>
+    <string name="gamePastRemembered">다음 게임을 위해 기억하고 있어요. 언제든 바꿀 수 있어요.</string>
+    <string name="gamePastTwice">%1$s에서도 이것을 골랐어요. 다음 게임을 위해 기억할까요?</string>
+    <string name="gamePastUse">다시 사용</string>
+    <string name="gamePastUsual">보통 고르는 답: %1$s</string>
     <string name="gamePathMissing">이 프로젝트에는 아직 게임 계획이 없어요.</string>
     <string name="gamePathNewer">이 게임 계획은 더 새로운 HeyGM에서 만들었어요. 열려면 HeyGM을 업데이트하세요.</string>
     <string name="gamePathUnreadable">game/journey.json 파일이 손상돼서 바꾸지 않았어요. 이전 사본을 복원한 뒤 다시 시도하세요.</string>
