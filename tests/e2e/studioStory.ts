@@ -14,7 +14,10 @@ export const STORY = {
   choice: "Ask the ferry to stay",
 } as const;
 
-/** A story in two chapters: one approved scene, two that wait, a hero, a place and a rule. */
+/**
+ * A story in two chapters: one approved scene, two that wait, a hero, a place and a rule.
+ * @journey-area src/renderer/src/story/
+ */
 export function seedStory(userDataDir: string) {
   const db = openDatabase(userDataDir);
   try {

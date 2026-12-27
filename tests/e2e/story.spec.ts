@@ -11,6 +11,8 @@ import { CLASH, storyWriting, WRITTEN_BODY, WRITTEN_NOTE } from "./scenarios/sto
 import { STORY, seedStory } from "./studioStory";
 import { commandSearch, focusOn, pressKey, runFromSearch, typeInto } from "./windowKeys";
 
+const LAST_SCENE = "The lamp goes out";
+
 /**
  * A person writes their game's story and approves it, by keyboard
  * (docs/story.md).
@@ -215,7 +217,7 @@ test("an empty story leads somewhere, and only a page with words can be approved
     await test.step("with no game, one press leads to making one", async () => {
       await runFromSearch(app, page, "story.open");
       await pressKey(screen.locator("[data-story-make-game]"), "Enter");
-      await expect(page.locator('[data-game-path="games"]')).toBeVisible();
+      await expect(page.locator('[data-game-start-screen="home"]')).toBeVisible();
     });
     await page.evaluate(() => window.heygm.repos.setup({ kind: "init", name: "moth-post" }));
     await runFromSearch(app, page, "story.open");
@@ -284,7 +286,7 @@ test("the storyboard opens, orders, approves and adds scenes", async () => {
     await test.step("Find opens a scene by a word of its name", async () => {
       await pressKey(page.getByRole("button", { name: "Find", exact: true }), "Enter");
       await typeInto(commandSearch(page).field, "wet letter");
-      await expect(page.locator("[data-find-story]")).toHaveText(/The wet letter/);
+      await expect(page.locator("[data-find-story]")).toContainText(STORY.first);
       await page.keyboard.press("Enter");
       await expect(shown).toHaveText(STORY.first);
     });
@@ -313,12 +315,12 @@ test("the storyboard opens, orders, approves and adds scenes", async () => {
       await press(m.storyAddSceneLast());
       const title = screen.locator("[data-story-title]");
       await expect(title).toBeFocused();
-      await title.pressSequentially("The lamp goes out");
-      await expect(title).toHaveValue("The lamp goes out");
+      await title.pressSequentially(LAST_SCENE);
+      await expect(title).toHaveValue(LAST_SCENE);
       await press(m.storyBack());
       const last = screen.locator("[data-story-chapter]").last().locator("[data-story-shot]");
       await expect(last).toHaveCount(1);
-      await expect(last).toContainText("The lamp goes out");
+      await expect(last).toContainText(LAST_SCENE);
     });
     await test.step("a page taken out comes back with Undo", async () => {
       await pressKey(shot(ids.first), "Enter");

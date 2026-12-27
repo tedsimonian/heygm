@@ -1,5 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
 import { defaultBranchName, resolveCommit } from "./changeReading";
+import { resolveCommitName, withCommitName } from "./commitName";
 import { git } from "./git";
 
 /**
@@ -68,6 +69,16 @@ async function localMergeTree(
   }
 }
 
+/**
+ * A merge writes a commit, and git refuses to write one with no name. A
+ * computer where nobody saved a name lands under the app's own, for this one
+ * command, so saved settings are never touched.
+ */
+const landingName = async (repoDir: string) => {
+  const { env } = withCommitName(undefined, await resolveCommitName(repoDir));
+  return { env };
+};
+
 type MergeInput = {
   repoDir: string;
   branch: string;
@@ -80,7 +91,7 @@ type MergeInput = {
 export async function mergeInFolder(input: MergeInput): Promise<void> {
   const { repoDir, branch, into, target, head, message } = input;
   try {
-    await git(repoDir, ["merge", "--no-ff", "-m", message, head]);
+    await git(repoDir, ["merge", "--no-ff", "-m", message, head], await landingName(repoDir));
   } catch (caught) {
     // Older Git cannot preflight, and the branch can move after a read.
     // Aborting removes the unmerged entries that distinguish a conflict from a hook refusal.
@@ -91,7 +102,7 @@ export async function mergeInFolder(input: MergeInput): Promise<void> {
     if (files.length) throw new LocalMergeConflict({ into, target, head, files });
     const said = caught instanceof Error ? caught.message : String(caught);
     throw new Error(
-      `Merging ${branch} into ${into} hit a conflict; resolve it manually. ${firstGitError(said)}`,
+      `Merging ${branch} into ${into} did not finish; nothing changed. ${firstGitError(said)}`,
     );
   }
 }
@@ -137,16 +148,11 @@ export async function landBesideFolder(
   }
   input.check();
   const tree = await localMergeTree(repoDir, into, target, head);
-  const commit = await git(repoDir, [
-    "commit-tree",
-    tree,
-    "-p",
-    target,
-    "-p",
-    head,
-    "-m",
-    input.message,
-  ]);
+  const commit = await git(
+    repoDir,
+    ["commit-tree", tree, "-p", target, "-p", head, "-m", input.message],
+    await landingName(repoDir),
+  );
   await git(repoDir, ["update-ref", "-m", reason, ref, commit, target]);
   return { mode: "merge", landed: { sha: commit, from: target } };
 }
