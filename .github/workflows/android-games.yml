@@ -34,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        again: [1, 2, 3, 4]
+        again: [1, 2]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -60,6 +60,13 @@ jobs:
           echo "ANDROID_AVD_HOME=$HOME/.android/avd" >> "$GITHUB_ENV"
           echo no | ANDROID_AVD_HOME="$HOME/.android/avd" "$tools/avdmanager" create avd -n phone -k "$IMAGE" -d "Nexus S"
       - run: tests/fixtures/playtest/android/build.sh "$RUNNER_TEMP/apks" good deaf blank freeze crash leak log
-      - run: HEYGM_ANDROID_APKS="$RUNNER_TEMP/apks" pnpm test src/core/playtest/androidGame.integration.test.ts
+      - run: |
+          PATH="$ANDROID_HOME/platform-tools:$PATH"
+          adb version
+          ADB_TRACE=transport,services,adb adb start-server
+          (while true; do adb -s emulator-5584 shell 'echo "up $(cut -d" " -f1 /proc/uptime) adbd $(pidof adbd)"; logcat -b all -v time -T 1 | grep -E "adbd|init  |lowmem|DEBUG|libc|UsbDevice|tombstone"' >> /tmp/phone.log 2>&1; echo "line lost $(date +%T.%N)" >> /tmp/phone.log; sleep 0.3; done) &
+          HEYGM_ANDROID_APKS="$RUNNER_TEMP/apks" pnpm test src/core/playtest/androidGame.integration.test.ts
       - if: always()
-        run: tail -c 6000 /tmp/adb.*.log
+        run: |
+          grep -v "not found" /tmp/phone.log | grep -B12 -A6 "line lost" | grep -v "avc:" | cut -c1-200 | tail -150
+          echo ======; ls -la /tmp/adb*; grep -iE "offline|kick|remov|unregister|terminat|error|fail|starting|register" /tmp/adb.*.log | cut -c1-220 | tail -80
