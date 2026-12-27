@@ -3342,6 +3342,7 @@
   "settingsUsageWeek": "Los últimos 7 días",
   "settingsUsageWeekAbout": "en los últimos 7 días, más o menos.",
   "settingsUsageWeekBefore": "en los últimos 7 días, más o menos. Los 7 días anteriores: {before}.",
+  "settingsUsageWeekNone": "Nada en los últimos 7 días. Lo que usen tu GM y tus ayudantes aparecerá aquí.",
   "settingsUsageWhereFirstmate": "GM",
   "settingsUsageWhereFirstmateNote": "Tu conversación",
   "settingsUsageWhereHeading": "A dónde fue",

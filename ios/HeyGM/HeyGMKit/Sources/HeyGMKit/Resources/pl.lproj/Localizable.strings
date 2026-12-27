@@ -9424,6 +9424,7 @@
 "settingsUsageWeek" = "Ostatnie 7 dni";
 "settingsUsageWeekAbout" = "w ostatnich 7 dniach, w przybliżeniu.";
 "settingsUsageWeekBefore" = "w ostatnich 7 dniach, w przybliżeniu. 7 dni wcześniej: %1$@.";
+"settingsUsageWeekNone" = "Nic w ostatnich 7 dniach. Tu pojawi się to, co zużyją GM i pomocnicy.";
 "settingsUsageWhereFirstmate" = "GM";
 "settingsUsageWhereFirstmateNote" = "Twoja rozmowa";
 "settingsUsageWhereHeading" = "Na co poszło";

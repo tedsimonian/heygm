@@ -9424,6 +9424,7 @@
 "settingsUsageWeek" = "最近 7 天";
 "settingsUsageWeekAbout" = "最近 7 天的大概用量。";
 "settingsUsageWeekBefore" = "最近 7 天的大概用量。再往前 7 天：%1$@。";
+"settingsUsageWeekNone" = "最近 7 天没有用量。GM 和助手用了多少会显示在这里。";
 "settingsUsageWhereFirstmate" = "GM";
 "settingsUsageWhereFirstmateNote" = "你的对话";
 "settingsUsageWhereHeading" = "用在了哪里";

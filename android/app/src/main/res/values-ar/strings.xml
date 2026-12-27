@@ -11915,6 +11915,7 @@
     <string name="settingsUsageWeek">آخر 7 أيام</string>
     <string name="settingsUsageWeekAbout">تقريبًا في آخر 7 أيام.</string>
     <string name="settingsUsageWeekBefore">تقريبًا في آخر 7 أيام. وفي الأيام السبعة التي قبلها: %1$s.</string>
+    <string name="settingsUsageWeekNone">لا شيء في آخر 7 أيام. ما يستهلكه GM والمساعدون يظهر هنا.</string>
     <string name="settingsUsageWhereFirstmate">GM</string>
     <string name="settingsUsageWhereFirstmateNote">محادثتك</string>
     <string name="settingsUsageWhereHeading">أين ذهب</string>

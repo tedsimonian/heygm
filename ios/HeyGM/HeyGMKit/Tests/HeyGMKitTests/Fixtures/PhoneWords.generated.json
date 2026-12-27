@@ -9013,6 +9013,7 @@
   {"said":{"m":"settingsUsageWeek"},"words":"The last 7 days"},
   {"said":{"m":"settingsUsageWeekAbout"},"words":"in the last 7 days, about."},
   {"said":{"m":"settingsUsageWeekBefore","a":{"before":"‹before›"}},"words":"in the last 7 days, about. The 7 days before: ‹before›."},
+  {"said":{"m":"settingsUsageWeekNone"},"words":"Nothing in the last 7 days. What your GM and helpers use shows up here."},
   {"said":{"m":"settingsUsageWhereFirstmate"},"words":"GM"},
   {"said":{"m":"settingsUsageWhereFirstmateNote"},"words":"Your conversation"},
   {"said":{"m":"settingsUsageWhereHeading"},"words":"Where it went"},
