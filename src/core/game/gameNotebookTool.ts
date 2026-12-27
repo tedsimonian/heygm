@@ -39,7 +39,7 @@ export const GAME_NOTEBOOK_TOOL = crewmateTool({
     "What was decided about this game, one page an area (combat, saving), always the newest. read: the pages named, or the list with none named. write: add or replace facts on one page, giving the revision you read (0 for a new page); helpers working on that area are told. Keep decisions and reasons, never what the code or a data file already says.",
   parameters: Type.Object({
     action: stringEnum(["read", "write"] as const),
-    areas: Type.Optional(Type.Array(Type.String(), { description: "read" })),
+    areas: Type.Optional(Type.Array(Type.String(), { description: "read: the pages to open" })),
     area: Type.Optional(Type.String({ description: "write: lowercase words joined by hyphens" })),
     revision: Type.Optional(Type.Integer({ minimum: 0 })),
     facts: Type.Optional(
