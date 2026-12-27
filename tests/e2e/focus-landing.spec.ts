@@ -13,6 +13,7 @@ import { expandDock } from "./rails";
 import {
   cardReply,
   cardScroller,
+  clickInBody,
   noteDone,
   pager,
   pagerAt,
@@ -272,7 +273,7 @@ test("Legacy: the next card takes the keys; typing and a side panel keep their f
       await expect(shownCard(page, LONG_NOTE)).toBeVisible();
       await expectCardFocused(page);
       // A long note folds to its first lines; unfolded, the card has something to scroll.
-      await cardBody(page, LONG_NOTE).getByText(m.cardReadMore(), { exact: true }).click();
+      await clickInBody(cardBody(page, LONG_NOTE).getByText(m.cardReadMore(), { exact: true }));
       await focusOn(page.locator(SHOWN_ENTRY));
       const scroller = cardScroller(page);
       await expect

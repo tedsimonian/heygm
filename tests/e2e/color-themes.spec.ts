@@ -26,8 +26,8 @@ import { focusOn, pressKey } from "./windowKeys";
 // blue, and Dark's and Light's own (src/renderer/src/design/tokens/colors.css).
 const DRACULA_ACCENT = "#bd93f9";
 const NIGHT_OWL_ACCENT = "#82aaff";
-const DARK_ACCENT = "#7fdcff";
-const LIGHT_ACCENT = "#0e8fd0";
+const DARK_ACCENT = "#7fd8b5";
+const LIGHT_ACCENT = "#0f6b4c";
 const TITLE = "Chart the harbor";
 // The old green terminal's accent and its sky blue change, each light enough on its near-black
 // background that the app keeps it as asked (src/shared/ownColorThemes.test.ts).
