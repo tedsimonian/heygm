@@ -1386,6 +1386,7 @@ export class CrewTurns {
       void offerPlainWork(this.core, task, report).then((noCard) => {
         const record = this.core.options.tasks.get(task.id);
         if (!record || TaskService.isClosed(record)) return;
+        // i18n-exempt: served to the first mate
         const needs = noCard && { needsFirstmate: `The change got no card: ${noCard}` };
         this.sorting.sortReport(task, report, acts, needs ? { ...declared, ...needs } : declared);
       });
