@@ -168,6 +168,8 @@ function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
     "inf:auth:client-setups": [],
     "inf:auth:has-wsl": false,
     "inf:composer:keep": { ok: true },
+    // A merge card asks whether there is something to play: this home has no game to open.
+    "inf:game:playable": false,
     // No call is on in another page of this program (src/main/callShare.ts): none to draw.
     "inf:call:shared": null,
     "inf:call:share": { ok: true },

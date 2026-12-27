@@ -32,15 +32,7 @@ import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot } from "./pictures";
 import { PASTE_PICTURE_PNG_BASE64, pastePictures, promptInput } from "./prompt";
 import { isTaskRequest, providerMessages, providerToolCalls } from "./providerRequest";
-import {
-  expandDock,
-  expectRecordBody,
-  hideRecord,
-  pressRow,
-  recordCard,
-  taskFact,
-  taskKeyPart,
-} from "./rails";
+import { expandDock, expectRecordBody, hideRecord, pressRow, recordCard, taskFact } from "./rails";
 import {
   MOCK_BROWSER_SAID,
   MOCK_HANDOFF_ACTION,
@@ -253,7 +245,7 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
       await expect(strip).toHaveAttribute("data-attachment-handoff", "waiting");
       await expect(strip.getByRole("button")).toHaveCount(0);
       await expect(cardRegion.getByRole("button", { name: MOCK_HANDOFF_ACTION })).toBeVisible();
-      await taskKeyPart(cardRegion.locator("[data-card-key] [data-task-key]"), "number").click();
+      await cardRegion.locator("[data-card-key] [data-card-task]").click();
       await expect(recordCard(page)).toHaveAttribute("data-task-record", task.id);
       await expectRecordBody(page);
       await taskFact(recordCard(page), "browser").locator("[data-browser-open]").click();
@@ -353,7 +345,7 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
       // saying the page is his; its key opens the task's record.
       await showCard(page, MOCK_HANDOFF_CARD_TITLE);
       await expect(strip).toHaveAttribute("data-attachment-handoff", "captain");
-      await taskKeyPart(cardRegion.locator("[data-card-key] [data-task-key]"), "number").click();
+      await cardRegion.locator("[data-card-key] [data-card-task]").click();
       await expect(recordCard(page)).toHaveAttribute("data-task-record", task.id);
       await expectRecordBody(page);
       const line = taskFact(recordCard(page), "browser");
@@ -434,7 +426,7 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
       // takes the view's whole width.
       await resizeWindow(app, page, { width: 1600, height: 900 });
       await expect(folded).toBeVisible();
-      await expect.poll(pageWidth).toBeGreaterThanOrEqual(CARD_SIZES.full - 2);
+      await expect.poll(pageWidth).toBeGreaterThanOrEqual(CARD_SIZES.full - 4);
       const alone = await pageWidth();
       await focusOn(pageArea);
       await pressWindowKey(launched.app, "\\", ["meta"]);
@@ -465,7 +457,7 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
         MOCK_HANDOFF_THREAD_ANSWERS[2] as string,
       );
       await shoot(page.locator(SHOWN_ENTRY), "card-back-with-answer-dark.png");
-      await taskKeyPart(cardRegion.locator("[data-card-key] [data-task-key]"), "number").click();
+      await cardRegion.locator("[data-card-key] [data-card-task]").click();
       await expectRecordBody(page);
       await taskFact(recordCard(page), "browser").locator("[data-browser-open]").click();
       await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain");

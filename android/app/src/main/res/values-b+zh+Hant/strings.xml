@@ -10442,6 +10442,7 @@
     <string name="settingsUsageWeek">最近 7 天</string>
     <string name="settingsUsageWeekAbout">最近 7 天的大概用量。</string>
     <string name="settingsUsageWeekBefore">最近 7 天的大概用量。再往前 7 天：%1$s。</string>
+    <string name="settingsUsageWeekNone">最近 7 天沒有用量。GM 和助手用了多少會顯示在這裡。</string>
     <string name="settingsUsageWhereFirstmate">GM</string>
     <string name="settingsUsageWhereFirstmateNote">你的對話</string>
     <string name="settingsUsageWhereHeading">用在哪裡</string>

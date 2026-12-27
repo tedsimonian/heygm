@@ -11375,6 +11375,7 @@
     <string name="settingsUsageWeek">Posledních 7 dní</string>
     <string name="settingsUsageWeekAbout">za posledních 7 dní, přibližně.</string>
     <string name="settingsUsageWeekBefore">za posledních 7 dní, přibližně. Předchozích 7 dní: %1$s.</string>
+    <string name="settingsUsageWeekNone">Za posledních 7 dní nic. Co spotřebuje GM a pomocníci, uvidíte tady.</string>
     <string name="settingsUsageWhereFirstmate">GM</string>
     <string name="settingsUsageWhereFirstmateNote">Vaše konverzace</string>
     <string name="settingsUsageWhereHeading">Kam šlo využití</string>

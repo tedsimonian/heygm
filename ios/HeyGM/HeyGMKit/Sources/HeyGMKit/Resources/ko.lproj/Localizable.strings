@@ -9508,6 +9508,7 @@
 "settingsUsageWeek" = "지난 7일";
 "settingsUsageWeekAbout" = "지난 7일 동안 대략 쓴 양입니다.";
 "settingsUsageWeekBefore" = "지난 7일 동안 대략 쓴 양입니다. 그 전 7일: %1$@.";
+"settingsUsageWeekNone" = "지난 7일 동안 쓴 양이 없어요. GM과 도우미가 쓴 양이 여기에 나타나요.";
 "settingsUsageWhereFirstmate" = "GM";
 "settingsUsageWhereFirstmateNote" = "사용자님과의 대화";
 "settingsUsageWhereHeading" = "어디에 쓰였는지";

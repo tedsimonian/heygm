@@ -3288,6 +3288,7 @@
   "settingsUsageWeek": "7 ngày qua",
   "settingsUsageWeekAbout": "trong 7 ngày qua, ước chừng.",
   "settingsUsageWeekBefore": "trong 7 ngày qua, ước chừng. 7 ngày trước đó: {before}.",
+  "settingsUsageWeekNone": "Không có gì trong 7 ngày qua. Những gì GM và trợ thủ dùng sẽ hiện ở đây.",
   "settingsUsageWhereFirstmate": "GM",
   "settingsUsageWhereFirstmateNote": "Cuộc trò chuyện của bạn",
   "settingsUsageWhereHeading": "Phân bổ công việc",

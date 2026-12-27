@@ -431,7 +431,7 @@ It shows the week's total beside the seven days before, one bar for each day, wh
 Each breakdown names its three largest rows and gathers the rest as Everything else, so its rows add up to the week.
 By work needs a home that sorts tasks by cost, and by tool needs one counted tool call; each is offered only then.
 A week nothing priced shows tokens, whatever unit is chosen.
-A week with nothing recorded shows no such view.
+A week with nothing recorded says so in one line there.
 The unit switch and Wrapped stay above it, and everything under "The tab" waits behind All the numbers.
 
 ## The tab

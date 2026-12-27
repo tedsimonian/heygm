@@ -3492,6 +3492,7 @@
   "settingsUsageWeek": "Posledních 7 dní",
   "settingsUsageWeekAbout": "za posledních 7 dní, přibližně.",
   "settingsUsageWeekBefore": "za posledních 7 dní, přibližně. Předchozích 7 dní: {before}.",
+  "settingsUsageWeekNone": "Za posledních 7 dní nic. Co spotřebuje GM a pomocníci, uvidíte tady.",
   "settingsUsageWhereFirstmate": "GM",
   "settingsUsageWhereFirstmateNote": "Vaše konverzace",
   "settingsUsageWhereHeading": "Kam šlo využití",

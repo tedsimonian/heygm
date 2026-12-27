@@ -1,6 +1,7 @@
 import { type ElectronApplication, expect, type Page, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import * as m from "../../src/shared/i18n/messages.generated";
 import type { PresetId } from "../../src/shared/keyPresets";
 import { scratchDir } from "../helpers/scratchDirs";
 import { THIS_DESKTOP } from "./desktop";
@@ -13,6 +14,7 @@ import { settingsTab } from "./settingsPlaces";
 import {
   cardReply,
   cardScroller,
+  clickInBody,
   noteDone,
   pager,
   pagerAt,
@@ -268,6 +270,9 @@ test("Legacy: the next card takes the keys; typing and a side panel keep their f
       await expect(pagerAt(page, 2, 4)).toBeVisible();
       await expect(shownCard(page, LONG_NOTE)).toBeVisible();
       await expectCardFocused(page);
+      // A long note folds to its first lines; unfolded, the card has something to scroll.
+      await clickInBody(cardBody(page, LONG_NOTE).getByText(m.cardReadMore(), { exact: true }));
+      await focusOn(page.locator(SHOWN_ENTRY));
       const scroller = cardScroller(page);
       await expect
         .poll(() => scroller.evaluate((el) => el.scrollHeight > el.clientHeight + 40))

@@ -4,7 +4,7 @@ import { basename, join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { hostEnv } from "../../src/core/hostEnv";
 import { PROJECT_ROW_WORDS } from "../../src/renderer/src/settings/projectsWords";
-import { cardMetaWords, FIRSTMATE_CARD_META } from "../../src/shared/cards";
+import * as m from "../../src/shared/i18n/messages.generated";
 import {
   AUTONOMY_SWITCH_NAME,
   AUTONOMY_WORDS,
@@ -104,9 +104,10 @@ test("an ambiguous request yields one clarifying card whose answer reaches First
   // Exactly one concise decision card, from Firstmate itself: its head names
   // the first mate, never the question it filed (INF-2714).
   await expect(shownCard(page, MOCK_WHICH_PROJECT_TITLE)).toBeVisible({ timeout: 30_000 });
-  await expect(cardMeta(page, MOCK_WHICH_PROJECT_TITLE)).toHaveText(
-    cardMetaWords(FIRSTMATE_CARD_META),
+  await expect(shownCard(page, MOCK_WHICH_PROJECT_TITLE).locator("[data-card-asks]")).toHaveText(
+    m.cardAsksYou(),
   );
+  await expect(cardMeta(page, MOCK_WHICH_PROJECT_TITLE)).toHaveCount(0);
 
   const alphaName = repoAlpha.split("/").at(-1) as string;
   const betaName = repoBeta.split("/").at(-1) as string;

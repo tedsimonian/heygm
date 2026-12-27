@@ -3628,6 +3628,7 @@
   "settingsUsageWeek": "آخر 7 أيام",
   "settingsUsageWeekAbout": "تقريبًا في آخر 7 أيام.",
   "settingsUsageWeekBefore": "تقريبًا في آخر 7 أيام. وفي الأيام السبعة التي قبلها: {before}.",
+  "settingsUsageWeekNone": "لا شيء في آخر 7 أيام. ما يستهلكه GM والمساعدون يظهر هنا.",
   "settingsUsageWhereFirstmate": "GM",
   "settingsUsageWhereFirstmateNote": "محادثتك",
   "settingsUsageWhereHeading": "أين ذهب",
