@@ -96,7 +96,7 @@ fs.writeFileSync(${JSON.stringify(calls)},String(++n)); process.stdout.write('jo
     const f = customApiForm(page);
     // A letter opens the list on the choice it starts, and Tab takes it.
     await pressKey(f.authentication, "t");
-    await pressKey(f.authentication, "Tab");
+    await page.keyboard.press("Tab");
     await expect(f.tokenCommand).toBeVisible();
     await focusOn(f.tokenCommand);
     await typeInto(f.tokenCommand, command, { insert: true });

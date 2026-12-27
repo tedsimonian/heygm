@@ -664,6 +664,10 @@ test("a task's record links every other task's key it shows, and its own links o
       const own = taskKeyLinks(recordCard(page)).filter({ hasText: work.ledger.key });
       await expect(own).toHaveCount(1);
       await expect(own.getByRole("link")).toHaveText([projectPartOf(work.ledger.key)]);
+      // The project part stands at full strength and the number is quieter.
+      const weightOf = (part: "project" | "number") =>
+        taskKeyPart(own, part).evaluate((node) => getComputedStyle(node).fontWeight);
+      expect([await weightOf("project"), await weightOf("number")]).toEqual(["500", "400"]);
       await recordCard(page).screenshot({ path: test.info().outputPath("record-key-links.png") });
       await showRecordTab(page, "activity");
       // Another task's line ends in that task's key, and the report's words name the work it continues as.
@@ -797,16 +801,11 @@ test("the key in a card's head opens its task's record, and Hide returns to the 
       await expect(shownCard(page, title)).toBeVisible();
     });
 
-    await test.step("the key is two links: its project part at full strength, its number dim", async () => {
+    await test.step("the key in the title is two links", async () => {
       await expect(projectPart).toHaveText(projectPartOf(work.audit.key));
       await expect(numberPart).toHaveText(
         work.audit.key.slice(projectPartOf(work.audit.key).length),
       );
-      const [project, number] = await Promise.all([
-        projectPart.evaluate((part) => getComputedStyle(part).fontWeight),
-        numberPart.evaluate((part) => getComputedStyle(part).fontWeight),
-      ]);
-      expect([project, number]).toEqual(["500", "400"]);
     });
 
     await test.step("resting on its number part opens the task's summary beside the card", async () => {

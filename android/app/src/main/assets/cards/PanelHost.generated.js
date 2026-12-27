@@ -340143,6 +340143,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} problems`;
     }
   }
+  function shellFactResting(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في استراحة: ${count}`;
+      case "cs":
+        return `Odpočívá: ${count}`;
+      case "de":
+        return `${count} in Pause`;
+      case "es":
+        return `${count} en pausa`;
+      case "fr":
+        return `${count} en pause`;
+      case "ja":
+        return `${count}件が休憩中`;
+      case "ko":
+        return `${count}개 쉬는 중`;
+      case "pl":
+        return `Odpoczywa: ${count}`;
+      case "pt-BR":
+        return `${count} em pausa`;
+      case "ru":
+        return `На паузе: ${count}`;
+      case "vi":
+        return `${count} đang nghỉ`;
+      case "zh-Hans":
+        return `${count} 项休息中`;
+      case "zh-Hant":
+        return `${count} 項休息中`;
+      case "en-XA":
+        return `[${count} ŕéšţîñĝ ~~~]`;
+      case "ar-XB":
+        return `${count}‮ resting‬`;
+    }
+    return `${count} resting`;
+  }
   function shellFactWorking(input2) {
     const count = input2.count;
     switch (currentLanguage()) {
@@ -346097,6 +346133,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Problems‬`;
     }
     return `Problems`;
+  }
+  function shellWorkResting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في استراحة`;
+      case "cs":
+        return `Odpočívá`;
+      case "de":
+        return `Macht Pause`;
+      case "es":
+        return `En pausa`;
+      case "fr":
+        return `En pause`;
+      case "ja":
+        return `休憩中`;
+      case "ko":
+        return `쉬는 중`;
+      case "pl":
+        return `Odpoczywa`;
+      case "pt-BR":
+        return `Em pausa`;
+      case "ru":
+        return `На паузе`;
+      case "vi":
+        return `Đang nghỉ`;
+      case "zh-Hans":
+        return `休息中`;
+      case "zh-Hant":
+        return `休息中`;
+      case "en-XA":
+        return `[Ŕéšţîñĝ ~~~]`;
+      case "ar-XB":
+        return `‮Resting‬`;
+    }
+    return `Resting`;
   }
   function shellWorkShowAllAreas() {
     switch (currentLanguage()) {
@@ -388864,6 +388935,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellFactFinished,
     shellFactNeedsYou,
     shellFactProblem,
+    shellFactResting,
     shellFactWorking,
     shellFacts,
     shellFindDo,
@@ -389025,6 +389097,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellWorkOpen,
     shellWorkOpenAll,
     shellWorkProblems,
+    shellWorkResting,
     shellWorkShowAllAreas,
     shellWorkStepJoined,
     shellWorkStepReviewed,
@@ -398623,6 +398696,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellFactFinished": ["count"],
     "shellFactNeedsYou": ["count"],
     "shellFactProblem": ["count"],
+    "shellFactResting": ["count"],
     "shellFactWorking": ["count"],
     "shellFacts": [],
     "shellFindDo": [],
@@ -398784,6 +398858,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellWorkOpen": [],
     "shellWorkOpenAll": [],
     "shellWorkProblems": [],
+    "shellWorkResting": [],
     "shellWorkShowAllAreas": [],
     "shellWorkStepJoined": [],
     "shellWorkStepReviewed": [],
@@ -422768,6 +422843,15 @@ ${FRAME_KEYBOARD_SCRIPT}
       return keys;
     }
   }
+  function widthMessage(width, maximized, picture) {
+    return {
+      fm: FRAME_BRIDGE_VERSION,
+      type: "width",
+      width,
+      ...maximized ? { maximized } : {},
+      ...picture === void 0 ? {} : { picture }
+    };
+  }
   const FRAME_COLLECT_TIMEOUT_MS = 1e3;
   const FRAME_WATCHDOG_INTERVAL_MS = 1e3;
   const FRAME_WATCHDOG_MISSES = 4;
@@ -422776,15 +422860,6 @@ ${FRAME_KEYBOARD_SCRIPT}
     clearInterval: (handle) => globalThis.clearInterval(handle)
   };
   const V = FRAME_BRIDGE_VERSION;
-  function widthMessage(width, maximized, picture) {
-    return {
-      fm: V,
-      type: "width",
-      width,
-      ...maximized ? { maximized } : {},
-      ...picture === void 0 ? {} : { picture }
-    };
-  }
   const hostUpdates = /* @__PURE__ */ new Set();
   function byteLength(value) {
     const text = JSON.stringify(value) ?? "";
