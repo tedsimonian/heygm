@@ -4,6 +4,10 @@
     {
       "id": "race-worth-its-cost",
       "reason": "It adds a pass mark to the page about racing HeyGM against plain AI, which only people who work on HeyGM read."
+    },
+    {
+      "id": "playtest-fixture-whole-frames",
+      "reason": "The small Linux game that the playtester's own tests play now shows each frame in one go, so a test picture can no longer land between two draws. No app behavior changes."
     }
   ]
 }
