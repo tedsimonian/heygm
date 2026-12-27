@@ -154,6 +154,17 @@ test("a change on an editor is a change in the game, and the crewmate at work he
           (launched.mockProvider?.requestBodies() ?? []).some((b) => b.includes("Moth Post")),
         )
         .toBe(true);
+      // Only one whose working copy touched the powers is told of a change to them.
+      await expect
+        .poll(
+          () =>
+            [...git("worktree", "list", "--porcelain").matchAll(/^worktree (.+)$/gm)].some(
+              ([, copy]) =>
+                readFileSync(join(copy ?? "", "data/powers.json"), "utf8").endsWith("\n\n"),
+            ),
+          { timeout: 20_000 },
+        )
+        .toBe(true);
     });
 
     const save = async () => {
@@ -202,6 +213,7 @@ test("a change on an editor is a change in the game, and the crewmate at work he
         .click();
       await picture(page, "2c-property-off");
       await pressKey(page.locator("body"), "Control+s");
+      await expect(page.getByText(m.editorUnsaved())).toBeHidden();
       await expect.poll(() => read("data/powers.json")[0].areaOfEffect).toBe(5);
       expect(read("data/powers.json")[1]).not.toHaveProperty("areaOfEffect");
       expect(read(".heygm/editors/powers.json").components[0].fields.at(-1)).toEqual({

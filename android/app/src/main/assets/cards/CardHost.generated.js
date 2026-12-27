@@ -90371,11 +90371,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function editorAskGm() {
     switch (currentLanguage()) {
       case "ar":
-        return `اسأل GM عن هذا`;
+        return `اسأل GM`;
       case "cs":
         return `Zeptat se GM`;
       case "de":
-        return `Den GM dazu fragen`;
+        return `GM fragen`;
       case "es":
         return `Preguntar al GM`;
       case "fr":
@@ -90385,23 +90385,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `GM에게 물어보기`;
       case "pl":
-        return `Zapytaj o to GM`;
+        return `Zapytaj GM`;
       case "pt-BR":
         return `Perguntar ao GM`;
       case "ru":
-        return `Спросить GM об этом`;
+        return `Спросить GM`;
       case "vi":
-        return `Hỏi GM về mục này`;
+        return `Hỏi GM`;
       case "zh-Hans":
         return `向 GM 询问`;
       case "zh-Hant":
         return `詢問 GM`;
       case "en-XA":
-        return `[Åšķ ţĥé ĜṀ áƀöûţ ţĥîš ~~~~~~~]`;
+        return `[Åšķ ţĥé ĜṀ ~~~~]`;
       case "ar-XB":
-        return `‮Ask the GM about this‬`;
+        return `‮Ask the GM‬`;
     }
-    return `Ask the GM about this`;
+    return `Ask the GM`;
   }
   function editorAskWords(input2) {
     const editor = input2.editor;

@@ -396,7 +396,9 @@ test("every control of the editors does what it says", async () => {
     await shot("map-end");
     await save();
     await btn(m.editorAskGm()).click();
-    await expect(page.getByText(/About the editor/)).toBeVisible();
+    await expect(page.getByRole("textbox").last()).toContainText(
+      m.editorAskWords({ editor: "Map", game: "all" }).trim(),
+    );
     await shot("ask");
     await page.locator("[data-topbar]").getByRole("button", { name: m.editorsTitle() }).click();
     await launched.app.evaluate(({ BrowserWindow }) =>
