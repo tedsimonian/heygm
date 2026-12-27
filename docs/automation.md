@@ -172,11 +172,18 @@ A rule or hold an earlier build saved on "Work ships in a release" (`tasks/task_
 
 ## The automation's page
 
-Settings → Automation lists the rules on the left, with New automation at the list's foot, and shows the picked rule's page on the right in four parts, each holding its own actions (`AutomationTab.tsx` and its parts beside it).
+Settings → Automation opens on the list of jobs (`AutomationTab.tsx` and its parts beside it).
+Each row is one job: its name and when it runs open its page, and its switch pauses or resumes it at once; a draft's switch opens its page, where Turn on… shows the review first, and a job that ran for good has no switch.
+Add a job sits above the list, a search joins it past six jobs, and Pause all stands under it once there are two.
+A job's page takes the list's place, with Back to automatic jobs above it; leaving puts the keyboard on the job's row, and a new job, once saved, goes back to the list on its own row.
+The page has four parts, each holding its own actions.
 
 - **The header**: the rule's name as the title, then its state with its dot (Failing in red), its schedule, its next run and who set it up, and Pause or Resume, which acts at once.
   One note under it says why a failing rule gets nothing new, that a stopped rule waits for its integration, that a rule comes with a runbook ("Rules a runbook brings"), or that a draft never runs.
-- **Setup**: Name and Project in one row; one When group holding the kind, its time, the time zone, the weekdays, and an event with its filters and Only if, under one caption that says what is missing, else the next three runs, else how often the app looks, and a clock rule's first mate turns under it ("What a rule costs"); the prompt with one button per schedule detail; Preview, which opens what the rule will do in place; and a foot with Save, lit once something changed, and Discard changes, or a draft's Turn on… and Save draft, with Delete at the far end asking once as Delete for good.
+- **Setup**: two questions, When and What should your GM do?, then More options.
+  When holds the kind, its time, the weekdays, and an event with its filters and Only if, under one caption that says what is missing, else the next three runs, else how often the app looks, and a clock rule's GM turns under it ("What a rule costs").
+  More options holds the name, the project, the time zone, further times of day, one button per schedule detail and Preview, which opens what the rule will do in place; it opens by itself for a rule with further times.
+  The foot has Save, lit once something changed, and Discard changes, or a draft's Turn on… and Save draft, with Delete at the far end asking once as Delete for good.
 - **History** and **Notes**, each its own tab beside Setup, one Tab stop moved between with the arrow keys.
   Every tab stays drawn while another is shown, so unsaved edits survive a switch; a new automation, not saved yet, has Setup alone.
 
