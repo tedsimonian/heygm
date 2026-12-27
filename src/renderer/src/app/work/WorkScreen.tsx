@@ -9,6 +9,7 @@ import { flushSync } from "react-dom";
 import { JOB_PLACES, type JobPlace, savedSteps } from "../../character/cartridge/places";
 import { Button } from "../../design";
 import { useMinute } from "../../design/core/useMinute";
+import { PlayWork } from "../../game/PlayWork";
 import { appReadExecutor } from "../../plugins/reads/appExecutor";
 import { runWindowCommand } from "../shellCommands";
 import { useShellStore } from "../store";
@@ -165,6 +166,7 @@ function WorkDetail({ row: { task }, card }: { row: WorkRow; card: string | unde
         <Button variant="secondary" onClick={home(() => openRecord(task.id))}>
           {m.shellWorkOpen()}
         </Button>
+        {task.status === "done" && <PlayWork task={task} />}
       </div>
     </div>
   );

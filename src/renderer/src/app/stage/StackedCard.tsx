@@ -1,3 +1,4 @@
+import { isMergeDecision } from "@shared/cardEffects";
 import { NOTE_DONE_ACTION_ID, wordedNoteDone } from "@shared/cardLeave";
 import { queuedNotesWords } from "@shared/cardNotes";
 import { openCardGrant } from "@shared/cardReads";
@@ -83,10 +84,12 @@ import { useChoiceAttachmentsHome } from "../../cards/useAnnotationHome";
 import { Button, ResponseCard } from "../../design";
 import { RiskChart, riskBodyInset, riskChartBox } from "../../design/cards/RiskChart";
 import { RISK_CHART_GAP } from "../../design/cards/riskRadar";
+import { VISUALLY_HIDDEN } from "../../design/core/visuallyHidden";
 import { focusWithRing } from "../../design/focus";
 import { AdminStep, terminalSource } from "../../devices/AdminStep";
 import { useConnectionNoticeCovers } from "../../devices/RemoteControl";
 import { changesOff, changesOffWords, doneThereWords, isView } from "../../devices/viewWords";
+import { PlayWork } from "../../game/PlayWork";
 import type { CardKindContribution } from "../../plugins/contributions";
 import { settingsPlaceWords } from "../../settings/placeWords";
 import type { CardMount } from "../cardActions";
@@ -120,9 +123,7 @@ function pickedCount(answers: FrameAnswers | undefined): number {
   );
 }
 
-/** Null once every question has its answer: then the buttons say what is next. */
-function footerAnswers(answers: FrameAnswers): string | null {
-  if (answers.of === answers.answered) return null;
+function footerAnswers(answers: FrameAnswers): string {
   return answersLine({
     answered: pickedCount(answers),
     of: answers.of,
@@ -504,26 +505,32 @@ export function StackedCard({
       >
         <QuestionStepper
           words={footerAnswers(answers)}
+          answered={answers.of === answers.answered}
           questions={steps}
           onStep={(step, unpicked) =>
             void stepQuestions({ step, unpicked, wrap: true, restart: false, keyboard: false })
           }
         />
       </span>
-    ) : footerAnswers(answers) === null ? undefined : (
+    ) : (
       <span
         data-card-answers=""
         data-card-footer-queue=""
         aria-live="polite"
-        style={{
-          alignSelf: "center",
-          // The note that a file goes first follows it, at the left.
-          marginInlineEnd: footLine ? undefined : "auto",
-          fontFamily: "var(--font-mono)",
-          fontSize: "var(--text-xs)",
-          color: "var(--fg-3)",
-          whiteSpace: "nowrap",
-        }}
+        style={
+          // Once every question has its answer the count is only heard: the buttons say what is next.
+          answers.of === answers.answered
+            ? VISUALLY_HIDDEN
+            : {
+                alignSelf: "center",
+                // The note that a file goes first follows it, at the left.
+                marginInlineEnd: footLine ? undefined : "auto",
+                fontFamily: "var(--font-mono)",
+                fontSize: "var(--text-xs)",
+                color: "var(--fg-3)",
+                whiteSpace: "nowrap",
+              }
+        }
       >
         {footerAnswers(answers)}
       </span>
@@ -872,6 +879,10 @@ export function StackedCard({
             {carriedLine}
           </span>
         )}
+        {!confirming &&
+          !bare &&
+          task &&
+          (isMergeDecision(card.actions) || task.status === "done") && <PlayWork task={task} />}
         {question ??
           (groups.length > 0 ? groups : [{ key: "choices", actions: [] }])
             .filter((group) => !(lift && group.key === "quiet"))
