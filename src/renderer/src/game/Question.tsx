@@ -24,6 +24,7 @@ import {
   WORK_WAYS,
 } from "@shared/game/answers";
 import { isBeginner } from "@shared/game/engineRules";
+import { freshWords, isFreshQuestion, isOwnAnswer, takesPlace } from "@shared/game/ownAnswers";
 import { pastChoice } from "@shared/game/pastChoices";
 import { type GameView, looksFor, type QuestionId, stylesFor, tellsStory } from "@shared/game/path";
 import * as m from "@shared/i18n/messages.generated";
@@ -33,15 +34,18 @@ import { useShellStore } from "../app/store";
 import { Button } from "../design";
 import { isView } from "../devices/viewWords";
 import { openStory } from "../story/openStory";
+import type { AddedFile } from "./addedFiles";
 import { EngineQuestion } from "./EngineQuestion";
 import { EngineReady } from "./EngineReady";
 import type { HeadingRef } from "./GamePath";
 import {
   addPicture,
-  askAbout,
+  askFresh,
+  askGm,
   attachFiles,
   buildFirstVersion,
   changeGame,
+  freshKey,
   step as stepBy,
   useGamePath,
 } from "./gamePathStore";
@@ -71,6 +75,7 @@ import {
   WORK_WORDS,
 } from "./gameWords";
 import { IdeaBox } from "./IdeaBox";
+import { OwnAnswer } from "./OwnAnswer";
 import { PastChoiceLine } from "./PastChoices";
 import { SmallChange } from "./SmallChange";
 import { PaletteSwatch, StyleSwatch } from "./StyleSwatch";
@@ -112,40 +117,66 @@ function PlainQuestion({
       ? { [question]: answers[question] }
       : (past?.remembered ?? null),
   );
+  const ownId = isOwnAnswer(question) ? question : null;
+  const savedOwn = (ownId && game.journey.own[ownId]) ?? "";
+  const [own, setOwn] = useState(savedOwn);
   const busy = useGamePath((s) => s.busy);
   const talking = useTalking();
   const words = QUESTION_WORDS[question];
-  const save = async () => {
-    if (ready && !(await changeGame({ set: ready }))) return;
-    stepBy(1);
+  // Words typed so far are kept on the way back too.
+  const leave = async (by: 1 | -1) => {
+    const change = {
+      ...(ready ? { set: ready } : {}),
+      ...(ownId && own.trim() !== savedOwn ? { own: { [ownId]: own.trim() || null } } : {}),
+    };
+    if (Object.keys(change).length > 0 && !(await changeGame(change))) return;
+    stepBy(by);
   };
-  const back = async () => {
-    // Words typed so far are kept on the way back too.
-    if (ready && !(await changeGame({ set: ready }))) return;
-    stepBy(-1);
+  const onlyWords = ownId !== null && takesPlace(ownId) && own.trim() !== "";
+  // One question, one answer: a pick ends the words, and words end the pick.
+  const pick = (next: Ready) => {
+    setReady(next);
+    if (next && ownId && takesPlace(ownId)) setOwn("");
   };
-  const answered = question === "pictures" ? game.journey.pictures.length > 0 : ready !== null;
+  const say = (words: string) => {
+    setOwn(words);
+    if (ownId && takesPlace(ownId) && words.trim()) setReady(null);
+  };
+  const value = { ...answers, ...ready };
+  if (onlyWords) delete value[ownId];
+  const answered =
+    question === "pictures"
+      ? game.journey.pictures.length > 0
+      : ready !== null || own.trim() !== "";
+  const right = fits(own, GAME_PITCH_MAX);
   return (
     <form
       onSubmit={(event) => {
         event.preventDefault();
-        if (answered && !talking) void save();
+        if (answered && right && !talking) void leave(1);
       }}
     >
       <QuestionHead title={words.title()} why={words.why()} heading={heading} />
       {past && isPickedAgain(question) && (
-        <PastChoiceLine id={question} past={past} ready={ready} onUse={setReady} />
+        <PastChoiceLine id={question} past={past} ready={ready} onUse={pick} />
       )}
-      <Body question={question} game={game} value={{ ...answers, ...ready }} onReady={setReady} />
+      <Body question={question} game={game} value={value} onReady={pick} />
+      <More
+        question={question}
+        game={game}
+        title={words.title()}
+        own={ownId ? own : (value.retry ?? "")}
+        onOwn={ownId ? say : (text) => pick({ retry: text })}
+      />
       <div className="fm-game-foot">
-        <Button type="button" variant="ghost" size="lg" onClick={() => void back()}>
+        <Button type="button" variant="ghost" size="lg" onClick={() => void leave(-1)}>
           {m.gameBack()}
         </Button>
         <Button
           type="button"
           variant="ghost"
           size="lg"
-          onClick={() => askAbout(helpDraft(game, words.title()))}
+          onClick={() => askGm(helpDraft(game, words.title()))}
         >
           {m.gameAskHelp()}
         </Button>
@@ -164,7 +195,7 @@ function PlainQuestion({
         <Button
           type="submit"
           size="lg"
-          disabled={!answered || talking}
+          disabled={!answered || !right || talking}
           pending={busy}
           data-game-continue=""
         >
@@ -216,7 +247,7 @@ function AskFirst({
         type="button"
         size="lg"
         data-game-ask={question}
-        onClick={() => askAbout(draft({ name: journey.name, folder }))}
+        onClick={() => askGm(draft({ name: journey.name, folder }))}
       >
         {button()}
       </Button>
@@ -263,6 +294,115 @@ function StoryFirst({ game, done }: { game: GameView; done: boolean }) {
     </>
   );
 }
+
+/** What stands under the answers of a question: the new choices, and the person's own words. */
+function More({
+  question,
+  game,
+  title,
+  own,
+  onOwn,
+}: {
+  question: BodyProps["question"];
+  game: GameView;
+  title: string;
+  own: string;
+  onOwn: (words: string) => void;
+}) {
+  const key = freshKey(game, question);
+  const fresh = useGamePath((s) => s.fresh[key]);
+  const thinking = useGamePath((s) => s.thinking);
+  const missed = useGamePath((s) => (s.missed?.key === key ? s.missed.why : null));
+  const listed = LISTED[question];
+  const ask = isFreshQuestion(question)
+    ? () =>
+        void askFresh(question, {
+          asked: title,
+          seen: [
+            ...(listed?.(game.journey.answers) ?? []),
+            ...(fresh ?? []).map((choice) => choice.title),
+          ],
+          words: own.slice(0, GAME_PITCH_MAX),
+        })
+    : undefined;
+  if (!ask && !isOwnAnswer(question)) return null;
+  return (
+    <>
+      <div role="status" aria-live="polite">
+        {thinking === key && <p className="fm-game-small">{m.gameFreshThinking()}</p>}
+        {missed && (
+          <p className="fm-game-error" data-game-missed="">
+            {missed}
+          </p>
+        )}
+      </div>
+      {fresh && (
+        <fieldset
+          className="fm-game-options"
+          data-columns={fresh.some((choice) => choice.picture) ? 4 : 2}
+          data-game-fresh=""
+        >
+          <legend className="fm-game-small">{m.gameFreshTitle()}</legend>
+          {fresh.map((choice, at) => (
+            <Option
+              key={choice.title}
+              type="radio"
+              name={question}
+              id={`fresh-${at + 1}`}
+              checked={own === freshWords(choice)}
+              picture={
+                choice.picture && (
+                  <img
+                    className="fm-game-fresh-picture"
+                    src={`data:image/svg+xml,${encodeURIComponent(choice.picture)}`}
+                    alt=""
+                  />
+                )
+              }
+              onChange={() => onOwn(freshWords(choice))}
+            >
+              <b>{choice.title}</b>
+              <small>{choice.about}</small>
+            </Option>
+          ))}
+        </fieldset>
+      )}
+      {isOwnAnswer(question) ? (
+        <OwnAnswer
+          value={own}
+          max={GAME_PITCH_MAX}
+          onChange={onOwn}
+          onNewOptions={ask}
+          onAttach={attach}
+          busy={thinking === key}
+        />
+      ) : (
+        <div>
+          <Button
+            type="button"
+            variant="secondary"
+            pending={thinking === key}
+            data-own-new=""
+            onClick={ask}
+          >
+            {m.gameFreshIdeas()}
+          </Button>
+        </div>
+      )}
+    </>
+  );
+}
+
+/** What a question lists, in the person's language, so new choices are never those. */
+const LISTED: Partial<Record<QuestionId, (answers: PathAnswers) => string[]>> = {
+  genre: () => GENRES.map((id) => GENRE_WORDS[id]()),
+  feelings: () => FEELINGS.map((id) => FEELING_WORDS[id]()),
+  features: () => FEATURES.map((id) => FEATURE_WORDS[id]()),
+  size: () => SIZES.map((id) => SIZE_WORDS[id]()),
+  look: (answers) => looksFor(answers).map((id) => LOOK_WORDS[id]()),
+  style: (answers) => stylesFor(answers).map((id) => STYLE_WORDS[id]()),
+  palette: () => PALETTES.map((id) => PALETTE_WORDS[id]()),
+};
 
 type BodyProps = {
   question: Exclude<QuestionId, "engine" | "engineReady">;
@@ -802,7 +942,7 @@ function AddedFiles({ game }: { game: GameView }) {
   );
 }
 
-const attach = (paths: string[]) => void attachFiles(paths);
+const attach = (files: AddedFile[]) => void attachFiles(files);
 const written = (text: string) => text.trim() !== "" && fits(text, GAME_PITCH_MAX);
 
 function Retry({
@@ -816,6 +956,12 @@ function Retry({
 }) {
   const id = useId();
   const [text, setText] = useState(value);
+  // A new idea picked below fills the box from outside.
+  const [from, setFrom] = useState(value);
+  if (from !== value) {
+    setFrom(value);
+    if (value) setText(value);
+  }
   return (
     <>
       <label htmlFor={id} className="fm-game-hidden">

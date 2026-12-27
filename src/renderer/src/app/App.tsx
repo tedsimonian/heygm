@@ -8,6 +8,8 @@ import { markShellPainted } from "../design/reveals";
 import { CommandStoppedNotice } from "../devices/CommandStopped";
 import { ViewPill } from "../devices/RemoteControl";
 import { GamePath } from "../game/GamePath";
+import { useFirstStart } from "../game/GoOn";
+import { readGames } from "../game/gamePathStore";
 import { PanelDrafts } from "../personal/PanelDrafts";
 import { closePanelFile, PanelFileViewer } from "../personal/PanelFileViewer";
 import { guardFrameActivation } from "../plugins/frames/frameActivation";
@@ -257,6 +259,12 @@ export function App() {
   );
 
   const home = view === "home";
+  // The start of a first game has its own box, in the message box's place.
+  const start = useFirstStart();
+  const ready = useShellStore((s) => s.firstRun !== null);
+  useEffect(() => {
+    if (ready) void readGames();
+  }, [ready]);
   // A window whose Can control is off shows none of the first mate's
   // board, cached cards included, only the note saying why
   // (docs/view.md, "A computer that cannot control").
@@ -306,7 +314,7 @@ export function App() {
       {/* A card's Share panel, over the whole window (docs/card-links.md). */}
       <SharePanelHost />
       <LinkInputPanelHost />
-      {home && <HomeMate />}
+      {home && start === "no" && <HomeMate />}
       <div
         data-rail-row=""
         style={{
@@ -332,7 +340,7 @@ export function App() {
             pointerEvents: home ? "none" : "auto",
           }}
         >
-          {board && <HomeScreen />}
+          {board && <HomeScreen focusHandled={focusHandled} />}
           {view === "settings" && <SettingsScreen />}
           {view === "game" && !controlOff && <GamePath />}
           {view === "story" && !controlOff && <StoryScreen />}
@@ -341,7 +349,7 @@ export function App() {
       </div>
       {/* The panels crewmates are building, out of sight (docs/personal-panels.md, "Built apart"). */}
       {!controlOff && <PanelDrafts />}
-      {board && <HomePrompt focusHandled={focusHandled} />}
+      {board && start === "no" && <HomePrompt focusHandled={focusHandled} />}
       {board && <PanelRemoveBar />}
       {/* Above the rails, the cards and the input: a Tasks row's summary, or a
           task key's - in Settings too, where its keys rest the same way. */}
