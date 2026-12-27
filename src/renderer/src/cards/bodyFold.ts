@@ -12,6 +12,8 @@ import { ElementType, parseDocument } from "htmlparser2";
 const FOLD_FROM_WORDS = 60;
 /** The first words stop here, unless a heading stops them earlier. */
 const LEAD_WORDS = 60;
+/** A first section shorter than this says too little alone, so the next one stands too. */
+const LEAD_FROM_WORDS = 30;
 /** A picture this near the top belongs to the first look. */
 const LEAD_PICTURE_WITHIN = 5;
 
@@ -68,7 +70,7 @@ function leadParts(parts: readonly Node[]): number {
   let words = 0;
   let end = 0;
   for (const part of parts) {
-    if (words > 0 && (HEADINGS.has(part.name ?? "") || words >= LEAD_WORDS)) break;
+    if (words >= (HEADINGS.has(part.name ?? "") ? LEAD_FROM_WORDS : LEAD_WORDS)) break;
     if (!HEADINGS.has(part.name ?? "")) words += wordsIn(part);
     end += 1;
   }

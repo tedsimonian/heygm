@@ -1003,6 +1003,7 @@ Every mark is ordinary SVG that any body - scripted or not - can carry.
 
 A card on the stage says one thing at a time (`foldLongBody`, `src/renderer/src/cards/bodyFold.ts`).
 Its first words, its first picture and any question stay in sight, and a rest of 60 words or more waits behind one line, Read more.
+A first section under 30 words brings the next one with it, so a merge card with a short Why still shows What changed.
 Only whole parts at the top of the body move, in the order they were written, so nothing is lost or said twice.
 A body with a style sheet of its own lays itself out and is left alone, and a rest that changed since the person last looked opens by itself.
 On a card at full size a table, code, a picture or a drawing behind Read more takes the wide room as one above it does.
