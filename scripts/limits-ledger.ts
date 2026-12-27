@@ -1588,6 +1588,24 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       rests: "consent",
       way: "the captain's approved Cost per task plan; a thinner window reads too few tasks and its count, never 0",
     },
+    USAGE_TOOLS_MAX: physical(
+      "none yet: Tools and skills lists the 100 tools with the most tokens; one project or one task lists fewer",
+    ),
+  },
+  // The numbers of Ways to spend less are put to the owner on the change that adds them; its merge is the yes.
+  "src/shared/usageAdvice.ts": {
+    USAGE_ADVICE_MAX: {
+      rests: "consent",
+      way: "the tab names the three largest; a smaller one shows once a larger one is gone, and every number stays in the tab",
+    },
+    MIN_RECORDS: {
+      rests: "consent",
+      way: "fewer than 20 records name no model, task or chat; the tab still shows every amount",
+    },
+    MIN_CALLS: {
+      rests: "consent",
+      way: "fewer than 20 calls name no tool; Tools and skills still lists each one with its failed calls",
+    },
   },
   "src/shared/sessionOrders.ts": {
     // The count of pictures a computer that runs work takes in one prompt or steer, by its schema.

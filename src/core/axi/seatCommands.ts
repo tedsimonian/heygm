@@ -1,9 +1,11 @@
 import { randomUUID } from "node:crypto";
+import type { ToolSpend } from "@shared/toolSpend";
 import { AxiError } from "axi-sdk-js";
 import { Type } from "typebox";
 import { pageToolAnswers } from "../session/answerPages";
 import { COMMAND_WAIT_MS, isStillRunning } from "../session/stillRunning";
 import { validateToolArgs } from "../session/toolArgs";
+import { answeredSpend, callSpend } from "../session/toolSpend";
 import { type BoundTool, boundTool, type ToolOutput } from "../session/tools";
 import { answerAppToolOp } from "./appToolCalls";
 import {
@@ -71,6 +73,8 @@ export type SeatToolHeard = (event: {
   id: string;
   tool: string;
   isError?: boolean;
+  /** What the ended call put in the conversation (docs/usage.md, "Tools and skills"). */
+  spend?: ToolSpend;
 }) => void;
 
 type Planned =
@@ -303,10 +307,20 @@ async function runCall(
     SEAT_COMMAND_TABLE,
   );
   const refused = answer.refused !== undefined;
-  heard?.({ type: "end", id, tool: tool.name, isError: refused });
+  // The tool's own answer, pictures and record included: the model has no shell to shape it for.
+  const answered = output ?? { text: answer.text ?? "" };
+  heard?.({
+    type: "end",
+    id,
+    tool: tool.name,
+    isError: refused,
+    spend: answeredSpend(callSpend(tool.name, step.params), [
+      answered.text,
+      ...(answered.images ?? []).map(() => ({ type: "image" })),
+    ]),
+  });
   return {
-    // The tool's own answer, pictures and record included: the model has no shell to shape it for.
-    output: output ?? { text: answer.text ?? "" },
+    output: answered,
     ...(refused ? { refusal: refusal ?? new Error(answer.text) } : {}),
   };
 }

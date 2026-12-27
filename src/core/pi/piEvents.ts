@@ -10,7 +10,9 @@ import {
 } from "@shared/events";
 import { isMessageTooBig } from "@shared/plainProblem";
 import { BEDROCK_PROVIDER_ID } from "@shared/providers";
+import type { ToolSpend } from "@shared/toolSpend";
 import type { SessionEvent } from "../session/session";
+import { answeredSpend, callSpend } from "../session/toolSpend";
 import { bedrockCode } from "./bedrock";
 import { customRefusalReason } from "./customApiStream";
 import { reportedCountsOf } from "./usagePresence";
@@ -692,7 +694,29 @@ export function piSessionEvents(
     }
     return { ...combined, requests: each };
   }
-  return (event) => marked(event, translated(event));
+  // Each running call's arguments, sized as it started; its answer is sized as it ends.
+  const spends = new Map<string, ToolSpend>();
+  return (event) =>
+    marked(
+      event,
+      translated(event).map((seat) => sized(event, seat)),
+    );
+  function sized(event: unknown, seat: SessionEvent): SessionEvent {
+    const raw = event as {
+      type?: unknown;
+      args?: unknown;
+      result?: { content?: unknown };
+      parentToolCallId?: unknown;
+    };
+    // A call another call made answers that call, never the conversation.
+    if (raw.parentToolCallId !== undefined) return seat;
+    if (raw.type === "tool_execution_start" && seat.type === "tool_start")
+      spends.set(seat.callId, callSpend(seat.toolName, raw.args));
+    if (raw.type !== "tool_execution_end" || seat.type !== "tool_end") return seat;
+    const started = spends.get(seat.callId);
+    spends.delete(seat.callId);
+    return started ? { ...seat, spend: answeredSpend(started, raw.result?.content) } : seat;
+  }
   function translated(event: unknown): SessionEvent[] {
     const type = (event as { type?: unknown } | null)?.type;
     if (type === "agent_start") running = true;

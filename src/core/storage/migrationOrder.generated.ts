@@ -10,6 +10,7 @@ import { migration as cardAppNoteStep } from "./migration-steps/card-app-note";
 import { migration as pluginListingStep } from "./migration-steps/plugin-listing";
 import { migration as storyStep } from "./migration-steps/story";
 import { migration as gameNotebookStep } from "./migration-steps/game-notebook";
+import { migration as toolDaysStep } from "./migration-steps/tool-days";
 
 export const MIGRATION_STEPS: readonly Migration[] = [
   cardRowEndingsStep,
@@ -22,4 +23,5 @@ export const MIGRATION_STEPS: readonly Migration[] = [
   pluginListingStep,
   storyStep,
   gameNotebookStep,
+  toolDaysStep,
 ];

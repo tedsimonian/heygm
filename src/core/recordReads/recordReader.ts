@@ -5,6 +5,8 @@ import type {
   UsageTaskCostsQuery,
   UsageTasks,
   UsageTasksQuery,
+  UsageTools,
+  UsageToolsQuery,
 } from "@shared/usage";
 import type { UsageWrapped, UsageWrappedQuery } from "@shared/usageWrapped";
 import type { HostChildProcess, HostChildSpawner } from "../host";
@@ -109,6 +111,10 @@ export class RecordReader {
 
   usageTasks(input: { query: UsageTasksQuery; now: number }): Promise<UsageTasks> {
     return this.read({ kind: "usageTasks", input }) as Promise<UsageTasks>;
+  }
+
+  usageTools(input: { query: UsageToolsQuery; now: number }): Promise<UsageTools> {
+    return this.read({ kind: "usageTools", input }) as Promise<UsageTools>;
   }
 
   usageTaskCosts(input: { query: UsageTaskCostsQuery; now: number }): Promise<UsageTaskCosts> {

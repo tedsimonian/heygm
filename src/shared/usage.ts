@@ -303,6 +303,49 @@ export const usageTaskCostsSchema = z.object({
 });
 export type UsageTaskCosts = z.infer<typeof usageTaskCostsSchema>;
 
+/**
+ * Tools and skills (docs/usage.md): the tool calls recorded in a period and
+ * kind of work, over every project, one project or one task.
+ */
+export const usageToolsQuerySchema = z.strictObject({
+  period: usagePeriodSchema,
+  scope: usageScopeSchema,
+  /** One project's task work, by its id. */
+  project: z.string().min(1).optional(),
+  /** One task's own work, by its key. */
+  task: z.string().min(1).optional(),
+});
+export type UsageToolsQuery = z.infer<typeof usageToolsQuerySchema>;
+
+export const usageToolSchema = z.object({
+  /** The tool's name as recorded, or the skill's. */
+  name: z.string(),
+  calls: z.number(),
+  failed: z.number(),
+  /** Estimated tokens its calls and their answers put in the conversations. */
+  tokens: z.number(),
+  /** Its estimated part of its tasks' known cost in USD; null when none was priced. */
+  cost: z.number().nullable(),
+});
+export type UsageTool = z.infer<typeof usageToolSchema>;
+
+export const usageToolsSchema = z.object({
+  query: usageToolsQuerySchema,
+  /** The local date of the first tool call ever recorded, YYYY-MM-DD; null before one. */
+  since: z.string().nullable(),
+  calls: z.number(),
+  /** The most tokens first, at most `USAGE_TOOLS_MAX`. */
+  tools: z.array(usageToolSchema),
+  /** The skills opened, also counted in the tools that opened them. */
+  skills: z.array(usageToolSchema),
+  /** The new tokens (input, output, cache write) of the tasks that made these calls. */
+  newTokens: z.number(),
+});
+export type UsageTools = z.infer<typeof usageToolsSchema>;
+
+/** The most tools, and skills, one read lists. */
+export const USAGE_TOOLS_MAX = 100;
+
 /** The points a period's line draws, and the fewest tasks a point needs. */
 export const COST_POINTS = 150;
 export const COST_MIN_TASKS = 5;
