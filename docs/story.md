@@ -15,15 +15,37 @@ A note is the person's alone: no model and no helper ever reads it.
 
 The outline holds the chapters, their scenes in order, and what the game remembers: numbers, yes-or-no values and one-of-a-list values that conditions read and effects change.
 
+## The screen
+
+The Story screen (`src/renderer/src/story/StoryScreen.tsx`) opens on the storyboard:
+a strip of scenes for each chapter,
+each with its opening words,
+the choice that leads to it,
+and a lamp that says Approved or Waits for you.
+World holds every other page in one short list for each kind, and a row opens in place before its page does.
+One line above both counts what waits for the person's approval.
+
+A page opens to be read, with story names as links and, for a scene, the player's choices or the scene that follows as buttons.
+Under the words are Approve, Edit the words, Help me write and More; More holds the clash check, what the game remembers, where the page is named, what was made with it, and taking it out.
+A page with no words yet opens ready to be written.
+
+Change order puts Earlier and Later on each scene, and at a chapter's edge a scene crosses into the chapter beside it (`movedScene`, `src/renderer/src/story/sceneMoves.ts`).
+Edit chapters opens the outline: chapter names, their scenes, and what the game remembers.
+A new scene goes last in the last chapter.
+Find, in the top bar, opens any page by its name.
+
 ## Story words
 
-Text on a page is searched for the names and other names of the other pages (`findMentions`, `src/shared/story/mentions.ts`), and each one found is underlined where it stands.
+Text on a page is searched for the names and other names of the other pages (`findMentions`,
+`src/shared/story/mentions.ts`),
+and each one found is underlined where it stands,
+as a button while the page is read.
 Pointing at one opens its card: what the page is, its opening words, the first scene that names it, and the pages it is connected to, from both ends.
 Show more adds the whole text, the facts and every page that names it.
 Every name on the card goes to its page, and so does Ctrl+click, or ⌘click, on the word.
 The first scene is the first in the order of the chapters, never in the order pages were made; a secret names the scene that tells it instead (`storyCards`, `src/shared/story/card.ts`).
 A word one or two letters off gets a dotted line, and its card offers to fix the spelling.
-"Story words here", beside the page, lists the same names as buttons that open the cards, so the keyboard reaches each one; Escape closes the card and gives focus back.
+While the page is read, Tab reaches each name and Enter opens its card; Escape closes the card and gives focus back.
 Cards read the drafts, since only the person sees them.
 `NamedTextArea` (`src/renderer/src/story/StoryNames.tsx`) draws the underlines on a clear copy of the words over the field, so typing, selecting and undo stay the field's own.
 
@@ -32,6 +54,7 @@ Cards read the drafts, since only the person sees them.
 A page has a draft and, once approved, numbered versions.
 The window saves the draft as it is typed.
 Only Approve on the Story screen makes a version, and it names the draft's revision, so words the person has not seen are never approved.
+A page that holds only a name has nothing to follow, so Approve waits until it says something.
 Editing an approved page leaves its last version in force until the person approves again.
 No tool, first mate action or model answer can approve; `StoryService.approve` has the window's channel as its one caller.
 The outline has no approval of its own: chapters and values hold no story text, and a helper sees only the scenes in it that are approved.
@@ -52,7 +75,7 @@ Each read by a task is recorded with the page's version.
 When a page is approved again, the Story screen names the tasks made with the older version.
 
 A suggestion changes a page or adds one.
-It waits beside the page, and Use it puts it in the draft, where the person can still change it before approving.
+It waits on the page, and Use it puts it in the draft, where the person can still change it before approving.
 Lists only ever grow by a suggestion, so using one never drops the person's own facts.
 
 ## The writing model
@@ -78,7 +101,7 @@ choices that lead nowhere,
 scenes no path reaches,
 secrets with no scene,
 and conditions or effects that cannot be read or name an unknown value.
-The Story screen lists them beside the page as things to fix, and none of them stops an approval.
+The Story screen lists them under the page's words as things to fix, and none of them stops an approval.
 
 ## Where it is kept
 
