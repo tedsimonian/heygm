@@ -21,6 +21,7 @@ import {
   withAppToolWords,
 } from "../axi/appToolWords";
 import { CONTRIBUTION_DELIVERY_WORDS } from "../forge";
+import { renderBriefGameNotebook } from "../game/gameNotebookTool";
 import { renderBriefKnowledge, renderReferenceImport, savedKnowledge } from "../knowledge/context";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
 import type { MessageFile } from "../overflow";
@@ -173,6 +174,8 @@ export type CrewBriefHost = {
   knowledgeFor(taskId: string): KnowledgeService | undefined;
   /** How many approved story pages its crewmate can read (docs/story.md). */
   approvedStoryPages?(taskId: string): number;
+  /** The areas its game's notebook has pages on; undefined outside a game (docs/game-notebook.md). */
+  gameNotebookAreas?(taskId: string): Promise<string[] | undefined>;
   backendOf(taskId: string): string | undefined;
   /** The notes section of a crewmate an automation's run started (docs/automation.md, "A rule's notes"). */
   ruleNotesSection?(taskId: string): Promise<string | undefined>;
@@ -712,6 +715,8 @@ export class CrewBrief {
     const storyPages = this.host.approvedStoryPages?.(taskId) ?? 0;
     // Only that there is a story, never its words: the crewmate reads the pages its work touches.
     if (storyPages > 0) sections.push([renderBriefStory(storyPages)]);
+    const areas = await this.host.gameNotebookAreas?.(taskId);
+    if (areas) sections.push([renderBriefGameNotebook(areas)]);
     return joinParts([[base], ...sections], "\n\n");
   }
 

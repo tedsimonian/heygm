@@ -39,7 +39,10 @@ const BOARD = {
   ],
 };
 
-function setUp({ setupKind = "init", atWork = ["t1"] } = {}) {
+function setUp({
+  setupKind = "init",
+  working = { "data/powers.json": ["t1"] } as Record<string, string[]>,
+} = {}) {
   const path = scratchDir("game-boards-");
   const put = (file: string, text: string) => {
     mkdirSync(dirname(join(path, file)), { recursive: true });
@@ -55,7 +58,13 @@ function setUp({ setupKind = "init", atWork = ["t1"] } = {}) {
   const told: { taskId: string; facts: BoardChangedFacts }[] = [];
   const boards = new GameBoards({
     repos: { list: () => [repo], get: (id) => (id === repo.id ? repo : undefined) },
-    atWork: () => atWork,
+    notebook: {
+      tellThoseWorkingOn: async ({ files, tell }) => {
+        const ids = [...new Set(files.flatMap((file) => working[file] ?? []))];
+        for (const id of ids) tell(id);
+        return ids;
+      },
+    },
     tell: (taskId, facts) => told.push({ taskId, facts }),
   });
   const damage = (was: number, now: number) =>
@@ -118,8 +127,10 @@ describe("GameBoards", () => {
     expect(read("data/powers.json")).toBe(POWERS);
   });
 
-  it("keeps a rested change in the history and tells each helper at work once", async () => {
-    const { boards, damage, told, path } = setUp({ atWork: ["t1", "t2"] });
+  it("keeps a rested change in the history and tells each helper at work on that file once", async () => {
+    const { boards, damage, told, path } = setUp({
+      working: { "data/powers.json": ["t1", "t2"], "data/story.json": ["t3"] },
+    });
     await damage(10, 12);
     await damage(12, 14);
     expect(told).toEqual([]);

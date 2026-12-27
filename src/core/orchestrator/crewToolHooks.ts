@@ -364,6 +364,7 @@ export class CrewToolHooks {
             ...this.sqlHooks(machine),
             ...this.knowledgeHooks(task, machine),
             ...this.storyHooks(task, machine),
+            ...this.gameNotebookHooks(task, machine),
             ...this.panelToolHooks(task, personal),
           }),
       ...this.forgeToolHooks(task),
@@ -637,6 +638,28 @@ export class CrewToolHooks {
     const projectId = this.storyProject(task.id, machine);
     if (!story || !projectId) return {};
     return { story: (input) => story.answer({ projectId, taskId: task.id }, input) };
+  }
+
+  /** Its game's notebook (docs/game-notebook.md), for a crewmate on this computer. */
+  private gameNotebookHooks(
+    task: TaskRuntime,
+    machine: string,
+  ): Pick<CrewmateSpec, "gameNotebook"> {
+    const { gameNotebook } = this.core.options;
+    const repoId = this.storyProject(task.id, machine);
+    if (!repoId || !gameNotebook?.isGame(repoId)) return {};
+    return { gameNotebook: (input) => gameNotebook.answer({ repoId, taskId: task.id }, input) };
+  }
+
+  /** The areas a task's game remembers; undefined where its crewmate holds no such tool. */
+  async gameNotebookAreas(taskId: string): Promise<string[] | undefined> {
+    const { gameNotebook } = this.core.options;
+    const repoId = this.storyProject(taskId, this.core.facts.machineOf(taskId));
+    if (!repoId || !gameNotebook) return undefined;
+    const held = gameNotebook.isGame(repoId);
+    // A project that became a game outside the app gives its next crewmate the tool.
+    await gameNotebook.look([repoId]);
+    return held ? gameNotebook.areas(repoId) : undefined;
   }
 
   /** How many approved story pages a task's crewmate can read; none where it holds no story tool. */

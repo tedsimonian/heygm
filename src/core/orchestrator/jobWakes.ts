@@ -12,6 +12,10 @@ import { CAPTURE_DEVICES } from "@shared/captureDevices";
 import { LOAD_COMMAND, type LoadRun } from "@shared/load";
 import { formatDurationShort } from "@shared/quotaSignals";
 import { type BoardChangedFacts, renderBoardChanged } from "../game/boardWakes";
+import {
+  type GameNotebookChangedFacts,
+  renderGameNotebookChanged,
+} from "../game/gameNotebookWakes";
 import { JOB_ID } from "../jobs/jobManager";
 import { capWithOverflow } from "../overflow";
 import type { CaptureStopFacts } from "../placed/captureStopNotices";
@@ -38,6 +42,7 @@ export type JobFacts =
    * stopped one of them, on a Linux computer (#480); the app stopped nothing.
    */
   | CrewMemoryFacts
+  | GameNotebookChangedFacts
   | CaptureStopFacts
   /** The person changed the game on one of its boards while its crewmate works. */
   | BoardChangedFacts
@@ -425,6 +430,7 @@ export const JOB_WORDS: KindWords<JobFacts> = {
   "heavy-run-quiet": (facts) => renderQuietRun(facts),
   "heavy-run-over-ask": (facts) => renderOverAsk(facts),
   "crew-memory": (facts) => renderCrewMemory(facts),
+  "game-notebook-changed": (facts) => renderGameNotebookChanged(facts),
   "capture-stopped": (facts) => renderCaptureStop(facts),
   "board-changed": (facts) => renderBoardChanged(facts),
 };

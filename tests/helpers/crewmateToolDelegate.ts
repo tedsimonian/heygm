@@ -133,6 +133,7 @@ export function crewmateToolDelegate(): Required<
       pages: async () => ({ text: answer("browser.pages", "one page")() }),
     },
     story: (input) => answer("story", "story answered")(input),
+    gameNotebook: async (input) => answer("gameNotebook", "notebook answered")(input),
     knowledge: {
       read: (input) => answer("knowledge.read", "knowledge read")(input),
       record: (input) => answer("knowledge.record", "knowledge recorded")(input),

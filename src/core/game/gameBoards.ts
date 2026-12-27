@@ -22,8 +22,9 @@ import type { RepoView } from "@shared/repos";
 import { APP_GIT_IDENTITY, git } from "../workspace/git";
 import type { BoardChangedFacts } from "./boardWakes";
 import { readPlainFile, replaceFile } from "./gameFiles";
+import type { GameNotebook } from "./gameNotebook";
 
-/** How long a board rests before its changes go into the game's history and to the helpers at work. */
+/** How long a board rests before its changes go into the game's history and to the helpers at work on it. */
 export const BOARD_REST_MS = 20_000;
 const PICTURE_MAX_BYTES = 2 * 1024 * 1024;
 const PICTURE_TYPES: Record<string, string> = {
@@ -42,7 +43,7 @@ type Moving = { board: Board; before: BoardData; timer: ReturnType<typeof setTim
  * A game's boards (docs/game-boards.md): the one reader of `.heygm/boards/`
  * for the window, and the one writer of what the person changes there. A
  * change goes into the game's own data file, checked against what the person
- * saw, and once the board rests it is told to the helpers at work.
+ * saw, and once the board rests it is told to the helpers at work on that file.
  */
 export class GameBoards {
   private readonly tails = new Map<string, Promise<unknown>>();
@@ -51,8 +52,8 @@ export class GameBoards {
   constructor(
     private readonly deps: {
       repos: { list(): RepoView[]; get(id: string): RepoView | undefined };
-      /** The tasks whose crewmate is at work on this project right now. */
-      atWork: (repoId: string) => string[];
+      /** Says who works on a file (docs/game-notebook.md, "Who hears of a change"). */
+      notebook: Pick<GameNotebook, "tellThoseWorkingOn">;
       tell: (taskId: string, facts: BoardChangedFacts) => void;
     },
   ) {}
@@ -249,14 +250,18 @@ export class GameBoards {
         .filter(([name]) => !sameValue(held.before[name], data[name]))
         .map(([, path]) => path);
       const commit = await this.keep(repo, held.board.title, files);
-      for (const taskId of this.deps.atWork(repoId))
-        this.deps.tell(taskId, {
-          kind: "board-changed",
-          board: held.board.title,
-          files,
-          lines,
-          commit,
-        });
+      const facts: BoardChangedFacts = {
+        kind: "board-changed",
+        board: held.board.title,
+        files,
+        lines,
+        commit,
+      };
+      await this.deps.notebook.tellThoseWorkingOn({
+        repoId,
+        files,
+        tell: (taskId) => this.deps.tell(taskId, facts),
+      });
     });
   }
 

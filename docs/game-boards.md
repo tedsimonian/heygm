@@ -89,7 +89,8 @@ In a folder the person brought, the files are written and their history is left 
 
 ## Who hears of a change
 
-Every crewmate at work on that project is told once a board rests, with one short line for each change, as `Fire Ball (fire): damage 10 → 14`.
+Once a board rests, the crewmates at work on its changed files are told, and no others, with one short line for each change, as `Fire Ball (fire): damage 10 → 14`.
+The game's notebook says who they are: one who read a notebook page on that file, or whose working copy changed it (`docs/game-notebook.md`, "Who hears of a change").
 A change that was undone is told to nobody.
 The GM is not woken, because a person who tunes numbers for an hour would pay for a turn each time; it reads the game's files when it next needs them.
 **Ask the GM about this** puts the board's name in the message box, for the person to finish and send.
