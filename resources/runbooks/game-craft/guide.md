@@ -54,6 +54,7 @@ A skill suits any engine. Tell the helper which engine the project uses, or that
 The numbers in a skill are starting points. Tune them to this game, and never call one a target.
 
 If players will meet online, settle how with game-multiplayer before anyone builds movement, fighting or saves. Adding it late can mean rebuilding the game. Never call a game tested online when two copies ran on one computer.
+- How a system should work before it is first built: saving, cloud saves, databases, handmade or generated levels, luck, big worlds, enemy brains: game-techniques.
 
 Ask once which languages the game should speak, before the look and the engine are settled, unless `answers.gameLanguages` in `game/journey.json` says. "Not sure yet" is a fine answer. Either way, the first helper that puts words on screen opens game-languages and keeps every word in language files, because adding that late is slow.
 
@@ -71,5 +72,6 @@ A game with characters or scenes keeps them on the Story screen, not in a plan o
 The person decides what the game is. Offer choices with your pick, and let them go another way.
 Do not overengineer: ask for the plainest build that does the job.
 Ask before anything they did not ask for or already agree to, such as merging, a new feature or deleting work.
+Explain a choice in words first. Have a helper open game-techniques to show it, with two or three pictures or one small demo to play, only for a new system or feature, for something hard to understand, or when the person asks. A small choice or balance change gets neither. If they still do not follow your words, offer in one line to make something they can see or try. Method names and sources stay folded.
 Say the likely cost and ask before a costly job, such as making a 3D model.
 Speak to the person in plain words about their game, and name its systems the way players do: cooldown, range, area of effect, HP, XP, DPS, drop rate, never a long phrase such as "wait before using again". Leave skill names and helper talk out unless they ask.
