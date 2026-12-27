@@ -9,6 +9,7 @@ import type { ReasoningCapabilities } from "@shared/modelSlots";
 import { FIRSTMATE_SESSION_ID } from "@shared/observe";
 import { keepsOneAccount } from "@shared/providers";
 import type { Reasoning } from "@shared/reasoning";
+import type { ToolSpend } from "@shared/toolSpend";
 import { hostEnv, withTaskShell } from "../hostEnv";
 import type { ServedInstructions, ServedState } from "../orchestrator/seat";
 import { processRoots } from "../placed/processRoots";
@@ -26,6 +27,7 @@ import type {
 } from "../session/session";
 import { ShellCalls } from "../session/shellCalls";
 import { claimStagingFolder, type StagingFolder } from "../session/stagingFolders";
+import { answeredSpend, callSpend } from "../session/toolSpend";
 import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
 import { asTaskProgram } from "../taskPrograms";
 import { ACP_AUTH_REQUIRED, AcpConnection, AcpError, AcpTimeout, isRecord } from "./acpConnection";
@@ -330,6 +332,8 @@ export class AntigravitySession implements ModelSession {
   private readonly retirement: { promise: Promise<void>; resolve: () => void };
   /** The shell commands the program runs for the agent, for the audit stream alone. */
   private readonly shells: ShellCalls;
+  /** Each running call's arguments, sized as it started (docs/usage.md, "Tools and skills"). */
+  private readonly spends = new Map<string, ToolSpend>();
 
   private constructor(
     private readonly spec: SessionSpec,
@@ -1009,6 +1013,7 @@ export class AntigravitySession implements ModelSession {
           const toolName = toolNameOf(update, this.own);
           this.record.toolCall(callId, toolName, toolArgsOf(update));
           this.noteShell(update);
+          this.spends.set(callId, callSpend(toolName, toolArgsOf(update)));
           this.emit({ type: "tool_start", taskId, callId, toolName });
         }
         if (
@@ -1021,7 +1026,16 @@ export class AntigravitySession implements ModelSession {
           const result = toolResultText(update);
           this.record.toolResult(callId, result, isError);
           this.shells.ended(callId, isError);
-          this.emit({ type: "tool_end", taskId, callId, toolName, isError });
+          const started = this.spends.get(callId);
+          this.spends.delete(callId);
+          this.emit({
+            type: "tool_end",
+            taskId,
+            callId,
+            toolName,
+            isError,
+            ...(started ? { spend: answeredSpend(started, result) } : {}),
+          });
           // The program cut one of the app's tools to fit its budget: the turn
           // stops naming it, never goes on without it (issue #324).
           const cut =

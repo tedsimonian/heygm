@@ -20,6 +20,8 @@ import type {
   UsageTaskCostsQuery,
   UsageTasks,
   UsageTasksQuery,
+  UsageTools,
+  UsageToolsQuery,
 } from "@shared/usage";
 import type {
   UsageConnectionSave,
@@ -245,6 +247,7 @@ export type CoreServices = {
     summary: (query: UsageQuery) => Promise<UsageSummary>;
     tasks: (query: UsageTasksQuery) => Promise<UsageTasks>;
     taskCosts: (query: UsageTaskCostsQuery) => Promise<UsageTaskCosts>;
+    tools: (query: UsageToolsQuery) => Promise<UsageTools>;
     /** Usage's Wrapped numbers for a period (docs/usage.md, "Wrapped"). */
     wrapped: (query: UsageWrappedQuery) => Promise<UsageWrapped>;
     /** Settings → Usage's line naming where usage is reported (docs/usage-report.md). */

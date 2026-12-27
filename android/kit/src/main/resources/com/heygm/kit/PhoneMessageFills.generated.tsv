@@ -9259,6 +9259,26 @@ settingsUpdateChannelCommand
 settingsUpdateChannelFollowsHere		
 settingsUpdateChannelFollowsHome	name	
 settingsUpdateChannelSetThere	name	
+settingsUsageAdviceAsk		
+settingsUsageAdviceChat		
+settingsUsageAdviceChatNote		
+settingsUsageAdviceFailing	tool	
+settingsUsageAdviceFailingDraft	tool	
+settingsUsageAdviceFailingNote	calls,failed	
+settingsUsageAdviceHeading		
+settingsUsageAdviceLegend		
+settingsUsageAdviceModel	model	
+settingsUsageAdviceModelAction		
+settingsUsageAdviceModelNote		
+settingsUsageAdviceNone		
+settingsUsageAdviceShare	percent	
+settingsUsageAdviceTask	task	
+settingsUsageAdviceTaskLimit		
+settingsUsageAdviceTaskNote		
+settingsUsageAdviceTaskTools		
+settingsUsageAdviceTool	tool	
+settingsUsageAdviceToolDraft	tool	
+settingsUsageAdviceToolNote		
 settingsUsageAttributionRecorded		
 settingsUsageAttributionRequested		
 settingsUsageAttributionServed		
@@ -9448,12 +9468,16 @@ settingsUsageReportingUnreachable	host
 settingsUsageReportsClaudeTo	host	
 settingsUsageReportsConnectionTo	host	
 settingsUsageReportsTo	host	
+settingsUsageReread	percent	
 settingsUsageScopeAll		
 settingsUsageScopeFirstmate		
 settingsUsageScopeOther		
 settingsUsageScopeTask		
+settingsUsageSeeLess		
 settingsUsageSeeMore		
 settingsUsageShowAs		
+settingsUsageSkillsList		
+settingsUsageSkillsNone		
 settingsUsageSortHighestCost		
 settingsUsageSortLabel		
 settingsUsageSortNewest		
@@ -9470,11 +9494,32 @@ settingsUsageTaskLeavesOutFewerRecords
 settingsUsageTaskLeavesOutNoSplit		
 settingsUsageTaskNoTokens		
 settingsUsageTaskTokensPartial		
+settingsUsageTaskToolsLabel	task	
 settingsUsageTaskUnpriced		
 settingsUsageTitle		
 settingsUsageToday		
 settingsUsageTodaySoFar		
 settingsUsageTokensRecorded	tokens	
+settingsUsageToolCalls	calls	
+settingsUsageToolCallsFailed	calls,failed	
+settingsUsageToolCommand		
+settingsUsageToolEdit		
+settingsUsageToolHelper		
+settingsUsageToolRead		
+settingsUsageToolSearch		
+settingsUsageToolSkill		
+settingsUsageToolWeb		
+settingsUsageToolWrite		
+settingsUsageToolsAllTasks		
+settingsUsageToolsFailed		
+settingsUsageToolsHeading		
+settingsUsageToolsLead		
+settingsUsageToolsList		
+settingsUsageToolsNone		
+settingsUsageToolsNoneYet		
+settingsUsageToolsProject		
+settingsUsageToolsSince	date	
+settingsUsageToolsTask	task	
 settingsUsageTryAgain		
 settingsUsageUnitTokens		
 settingsUsageUnitUsd		

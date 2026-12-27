@@ -379,6 +379,69 @@
   margin: 0;
 }
 
+/* Ways to spend less: a share, what stands out, and the buttons that act on it. */
+.fm-usage-advice {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fm-usage-advice > li {
+  display: grid;
+  grid-template-columns: 4ch minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) 0;
+  font-size: var(--text-sm);
+}
+
+.fm-usage-advice-share {
+  color: var(--fg-1);
+  text-align: end;
+}
+
+.fm-usage-advice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* Tools and skills: its heading takes focus when a task's tools are asked for. */
+.fm-usage-tools-heading {
+  border-radius: var(--radius-s);
+}
+
+.fm-usage-tools-heading:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.fm-usage-tools-task {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  font-size: var(--text-sm);
+}
+
+.fm-usage-tools-list {
+  min-width: 0;
+  margin-top: var(--space-4);
+}
+
+.fm-usage-tools-list h4 {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--fg-2);
+}
+
+.fm-usage-task-tools {
+  margin-top: var(--space-1);
+  color: var(--fg-2);
+}
+
 /* Recent tasks: a task's name beside its five figures, the total the
    strongest; in a narrow window the figures go under the name, labeled. */
 .fm-usage-recent {
@@ -548,6 +611,15 @@
 }
 
 @container (max-width: 640px) {
+  .fm-usage-advice > li {
+    grid-template-columns: 4ch minmax(0, 1fr);
+  }
+
+  .fm-usage-advice-actions {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+
   .fm-usage-columns {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;

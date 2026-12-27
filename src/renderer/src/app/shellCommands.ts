@@ -775,6 +775,16 @@ function openSettingsAt(
   );
 }
 
+/** Usage's Choose models: the Models board's heading in Settings → Intelligence. */
+export function openCrewModels(): void {
+  openSettingsAt("subscriptions", '[aria-controls="fm-subs-models-panel"]');
+}
+
+/** Usage's Set a cost limit: its switch in Settings → Intelligence. */
+export function openCostLimit(): void {
+  openSettingsAt("subscriptions", '[data-setting="cost-limit"] :is(button, [role="switch"])');
+}
+
 /**
  * A task browser's Manage: Signed-in sites in view, last in Settings ->
  * Secrets, their one place on every window (`secretsTabOf`). Focus rests on

@@ -13,10 +13,12 @@ How it looks and reads is the design skill's `components/usage/UsageTab.prompt.m
 | The read the tab subscribes to | `usage.summary` in the read catalog (`src/shared/reads.ts`) |
 | Its recent tasks | `UsageStore.tasks`, served as `services.usage.tasks` on `inf:usage:tasks`, read as `usage.tasks` |
 | Its cost per task | `UsageStore.taskCosts`, served as `services.usage.taskCosts` on `inf:usage:task-costs`, read as `usage.taskCosts` |
+| Its tools and skills | `tool_days`, written by `recordToolSpend` and read by `toolSpends` (`src/core/storage/toolSpends.ts`), served as `services.usage.tools` on `inf:usage:tools`, read as `usage.tools` |
+| Its ways to spend less | `usageAdvice` (`src/shared/usageAdvice.ts`) |
 | Its Wrapped numbers | `usageWrapped` (`src/core/storage/usageWrapped.ts`), served as `services.usage.wrapped` on `inf:usage:wrapped`, read as `usage.wrapped`; shapes in `src/shared/usageWrapped.ts` |
 | Its shapes and pure math | `src/shared/usage.ts` |
 | What leaves the computer, and in which format | HeyGM's own usage report (`docs/usage-report.md`) |
-| The tab, its words and numbers | `src/renderer/src/settings/UsageTab.tsx`, `UsageCostPerTask.tsx`, `usageWords.ts`, `usage.css` |
+| The tab, its words and numbers | `src/renderer/src/settings/UsageTab.tsx`, `UsageCostPerTask.tsx`, `UsageTools.tsx`, `usageWords.ts`, `usageToolWords.ts`, `usage.css` |
 | The remembered unit | `appearance.usageUnit` (`src/shared/preferences.ts`), written through `setAppearance` |
 | The two commands | `settings.usage` and `usage.unit` (`src/shared/keyboardCommands.ts`, `docs/keyboard.md`) |
 
@@ -276,6 +278,49 @@ It shows whether tasks in a project take more work than before, as complexity or
 - The medians are `costSeries` in `src/shared/usage.ts`, pure math over the read; Values gives each local day's window, today ending now.
 - It sends no alert and changes nothing on the phone's Usage page.
 
+## Tools and skills
+
+`toolSpends(usage, { period, scope, project?, task? }, now)` answers each tool and each opened skill used in a period: its calls, how many failed, and about how many tokens and dollars they came to.
+It counts every AI client the same way, over all work, one project (by its id) or one task (by its key).
+
+- **What is counted.**
+  A finished call's `tool_end` carries `spend` (`src/shared/toolSpend.ts`): the tool, the skill it opened and an estimated size, never its arguments or its answer.
+  The Pi, Claude and Antigravity normalizers and the first mate's own commands make it with `callSpend` and `answeredSpend` (`src/core/session/toolSpend.ts`), and the home adds it to `tool_days`, one row per local day, task, tool and skill.
+  A call another call made is not counted, since its answer never reaches the conversation.
+- **Its tokens are an estimate.**
+  No provider bills or measures a tool call by itself.
+  A call's size is the length of its arguments and its answer at four characters a token, with a flat `PICTURE_TOKENS` for a picture.
+  It is what the call put in the conversation once; reading it again with each later step is in the task's cache reads.
+- **Its dollars are a share.**
+  A tool's estimate is its task's known cost times the call's tokens over the task's new tokens (input, output and cache write).
+  When the estimate passes what the provider counted, the calls' own sum takes its place, so a task's tools never add up past its cost.
+  A task with no known cost gives its tools none.
+- **Skills.**
+  A skill is a call of Claude's `Skill` tool, or a read of a `SKILL.md` or of a file in an AI tool's own `skills` folder, never a game's own `skills` folder.
+  Claude's client answers `Skill` with one short line and sends the skill's text in a message right after, so that call's `tool_end` waits for the next message (`takeSkillEnd`, `claudeEvents.ts`).
+  A skill's tokens are also in the tool that opened it.
+- **From when.**
+  Nothing before this feature was kept, so the section names the day counting began.
+
+The section opens on every project; its Project picker narrows it, and a recent task's Tools and skills button shows that task alone until All tasks.
+Tools that read the same to a person, such as `grep` and `glob`, are one row, and a list shows eight rows before See more.
+
+## Ways to spend less
+
+`usageAdvice` names at most `USAGE_ADVICE_MAX` things that stand out in the numbers the tab already read, the largest share first.
+It is closed rules, never a model, so it spends nothing.
+Each share is how much of the usage the thing touches, never what changing it would save, and with too few records or calls it says nothing.
+
+| It names | When | It offers |
+| --- | --- | --- |
+| A model | 60% of the usage or more | The Models board in Settings → Intelligence |
+| The most expensive task | 25% or more | That task's tools, and the cost limit |
+| The first mate's conversation, with all work shown | 40% or more | Asking several small things in one message |
+| The tool with the most tokens | 20% of the new tokens or more | Ask the GM, which starts a message for the person to send |
+| A tool that often fails | 20 calls or more, a fifth of them failed | The same |
+
+Under the total, once cache reads are half of the tokens or more, a line says what they are: the AI reading the same conversation again.
+
 ## Wrapped
 
 `usageWrapped(usageStore, { period }, { now, names })` answers what the crew did over one period, `year` (from January 1), `30d` or `all`, for a picture a person may post (INF-8916's plan).
@@ -477,6 +522,10 @@ Tab reaches See more under the recent tasks, past their keys; Enter or Space add
 - `src/core/pi/piEvents.test.ts`: the listed-prices estimate and its split, and no cost for a model with no listed prices.
 - `src/core/storage/usageDays.test.ts`: one daily row per day, task and model; records written after a fold, by this writer or straight into the ledger, answer as a full recount does for every period; a changed time zone counts the days again.
 - `src/core/storage/usageStore.test.ts`: one row per served model; the summary reconciles days, models and where it went to one total, names models and places, groups by project and saved kind, counts finished work, filters, and answers an empty ledger; recent tasks in order, ties, limits, the period and each category's reporting; cost per task with its reviews and what sits under them, the week before the period, unpriced and silent tasks.
+- `src/core/session/toolSpend.test.ts`, `src/core/claude/claudeToolSpend.test.ts` and `src/core/pi/piToolSpend.test.ts`: a call's size, the skill it opened, and a skill's text that comes after its answer.
+- `src/core/storage/toolSpends.test.ts`: tools and skills summed, their part of a task's cost, and each filter.
+- `src/shared/usageAdvice.test.ts`: each thing that stands out, the ones too small to name, and three at most.
+- `src/renderer/src/settings/UsageTools.test.tsx`: the names, the rows, the empty and failed states, and the advice with its buttons.
 - `src/core/storage/usageWrapped.test.ts`: across seeded generated homes, in every period, kept plus changed is every decision counted, tasks finished and the estimate are the summary's, the days add up to tasks finished, the models' shares add up to 100 and peak crew counts no more tasks than answered; and a known record's weekday, run, crew time, peak crew and merge, and an empty home with no numbers.
 - `src/shared/usage.test.ts`: the sliding median, its window, too few tasks, the change, tasks left out and the Values days.
 - `src/shared/wrappedPicture.test.ts`:
@@ -519,6 +568,7 @@ Tab reaches See more under the recent tasks, past their keys; Enter or Space add
   all by keys.
   With the window's clock in December, the top bar shows Wrapped 2027, Enter on it opens Wrapped, Escape comes back to it as an icon that stays one after a reload, Usage's header holds the Wrapped button and the milestone strip none, a card's Open Wrapped opens the view, and with the clock in November the door is gone; a home with nothing finished shows no door in December.
   `tests/e2e/usage.ts` holds its hooks and the seeded ledgers.
+  Over a seeded record, Ways to spend less opens a task's tools, Tools and skills narrows to a project, a recent task shows its own, and Ask the GM starts a message, all by keys.
 - `tests/browser/usage-cost-filters.test.tsx`: over the same five seeded weeks, Cost per task's Projects and Kinds menus close on a press outside, on opening the other and on Tab past the last choice, stay open for a choice ticked inside, and paint solid where the see-through window gives the section's boxes 55% fills.
 
 ## Historical context-shortening records

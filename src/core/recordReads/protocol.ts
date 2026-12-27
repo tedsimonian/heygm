@@ -5,6 +5,8 @@ import type {
   UsageTaskCostsQuery,
   UsageTasks,
   UsageTasksQuery,
+  UsageTools,
+  UsageToolsQuery,
 } from "@shared/usage";
 import type { UsageWrapped, UsageWrappedQuery } from "@shared/usageWrapped";
 import type { PlacedWorkAnswer, PlacedWorkRead } from "../routing/placedWork";
@@ -59,6 +61,7 @@ export type RecordRead =
   | { kind: "usageSummary"; input: { query: UsageQuery; now: number } }
   | { kind: "usageTasks"; input: { query: UsageTasksQuery; now: number } }
   | { kind: "usageTaskCosts"; input: { query: UsageTaskCostsQuery; now: number } }
+  | { kind: "usageTools"; input: { query: UsageToolsQuery; now: number } }
   | { kind: "usageWrapped"; input: { query: UsageWrappedQuery; now: number } }
   | { kind: "costLimitRecent"; input: CostLimitRecentInput }
   | { kind: "windowUsage"; input: WindowUsageInput }
@@ -75,6 +78,7 @@ export type RecordAnswer =
   | UsageSummary
   | UsageTasks
   | UsageTaskCosts
+  | UsageTools
   | UsageWrapped
   | RecentFamilies
   | WindowUsage

@@ -162,7 +162,7 @@ const LARGEST_TASKS = 3;
 /** The days each period covers, today included. */
 const PERIOD_DAYS = { "7d": 7, "30d": 30 } as const;
 
-function periodStart(period: UsageQuery["period"], now: number): number | null {
+export function periodStart(period: UsageQuery["period"], now: number): number | null {
   return period === "all" ? null : localDayStart(now, 1 - PERIOD_DAYS[period]);
 }
 
