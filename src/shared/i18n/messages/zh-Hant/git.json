@@ -1,0 +1,15 @@
+{
+  "gitSetupAside": "你可以先做別的事。完成後 HeyGM 會開啟。",
+  "gitSetupClose": "關閉 HeyGM",
+  "gitSetupFailed": "Git 沒有安裝。請再試一次。",
+  "gitSetupFailedDownload": "Git 沒有安裝。請檢查網路，然後再試一次。",
+  "gitSetupInstall": "安裝 Git",
+  "gitSetupNeedsPc": "HeyGM 需要 Git for Windows。請在這台電腦上安裝它，然後重新啟動 HeyGM。",
+  "gitSetupOpens": "HeyGM 現在開啟。",
+  "gitSetupReady": "Git 已就緒",
+  "gitSetupRunning": "正在安裝 Git",
+  "gitSetupTitle": "HeyGM 需要 Git",
+  "gitSetupUnsafe": "下載的檔案不對",
+  "gitSetupUnsafeWhy": "這不是 Git 製作者簽署的檔案，所以 HeyGM 沒有開啟它。請再試一次。",
+  "gitSetupWhy": "Git 會保留遊戲的每個版本，所以你隨時可以退回去。"
+}

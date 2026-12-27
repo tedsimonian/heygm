@@ -8,7 +8,7 @@ import {
   type ClientSetupFailure,
   type ClientSetupState,
   type ClientSetupStep,
-  clientSetupWords,
+  clientSetupNotice,
   type SetupClient,
 } from "@shared/clientSetup";
 import * as m from "@shared/i18n/messages.generated";
@@ -216,7 +216,7 @@ export function clientSetup(services: {
           ? { client, step: "ready" }
           : { client, step: "failed", why: why ?? "install" };
         stands.set(key, { ...ended, startedAt, endedAt: Date.now() });
-        setupNotice(clientSetupWords({ ...ended, running: 0 }));
+        setupNotice(clientSetupNotice({ ...ended, running: 0 }));
         if (tasks.get(id)?.status === "active") finishSetup(tasks, id, ok);
         return ok;
       })().finally(() => running.delete(key));

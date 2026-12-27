@@ -1,9 +1,10 @@
+import { drawFace } from "@shared/gmFace";
 import * as m from "@shared/i18n/messages.generated";
 import type { CanvasBox, Layer } from "../crew/crewCanvas";
 import { picture, ready } from "./art";
 import { clamp01, MIDDLE, see } from "./camera";
 import { drawShell } from "./figures";
-import { dotsOn, drawFace, FILM_STILL } from "./pixels";
+import { dotsOn, FILM_STILL } from "./pixels";
 import { boardAt, JOB_PLACES, type JobPlace, SLOT_BOX } from "./places";
 import type {
   ArrowFrame,

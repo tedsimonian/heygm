@@ -139,7 +139,11 @@ async function painted(root: Element) {
     root
       .getAnimations({ subtree: true })
       .filter(
-        (a) => a.playState === "running" && a.effect?.getComputedTiming().endTime !== Infinity,
+        // A slider's fill is an animation driven by its knob's place (design/controls.css): it never ends.
+        (a) =>
+          a.timeline === doc.timeline &&
+          a.playState === "running" &&
+          a.effect?.getComputedTiming().endTime !== Infinity,
       )
       .map((a) => a.finished.catch(() => undefined)),
   );

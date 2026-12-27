@@ -1,0 +1,98 @@
+/* HeyGM's own update: the word in the top bar and the tray it opens (./UpdateTray.tsx). */
+.fm-update-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-button);
+  white-space: nowrap;
+  color: var(--fg-1);
+  background: var(--bg-2);
+  border: 2px solid var(--line-2);
+  border-radius: var(--radius-m);
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.fm-update-chip:hover {
+  background: var(--bg-3);
+}
+
+.fm-update-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: color-mix(in srgb, var(--bg-0) 72%, transparent);
+  -webkit-app-region: no-drag;
+}
+
+.fm-update-tray {
+  box-sizing: border-box;
+  width: min(560px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: var(--space-5);
+  background: var(--bg-2);
+  border: 2px solid var(--line-2);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-2);
+}
+
+.fm-update-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: var(--text-md);
+  color: var(--fg-2);
+}
+
+.fm-update-body h2 {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-title);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-display);
+  font-variant-ligatures: none;
+  line-height: var(--leading-tight);
+  color: var(--fg-1);
+}
+
+.fm-update-body p {
+  margin: 0;
+}
+
+.fm-update-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.fm-update-details summary {
+  width: fit-content;
+  padding: var(--space-1) 0;
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+
+.fm-update-details summary:hover {
+  color: var(--fg-1);
+}
+
+.fm-update-details > div {
+  font-size: var(--text-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+}

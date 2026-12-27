@@ -106,6 +106,9 @@ function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
   return {
     ...(plain as Answers),
     ...(askedAnswers as Answers),
+    // No client is being installed, and this computer has no WSL (src/core/accounts/clientSetup.ts).
+    "inf:auth:client-setups": [],
+    "inf:auth:has-wsl": false,
     "inf:keyboard:keymap": () => keymap.current(),
     "inf:keyboard:panels": (panels) => keymap.setPanels(panels),
     // A new profile's key reminders (src/main/keyReminders.ts reads its missing file as this).

@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { clientSetupWords } from "@shared/clientSetup";
+import { clientSetupNotice } from "@shared/clientSetup";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import { expect, it } from "vitest";
 import { DeviceSignIns } from "../devices/deviceSignIns";
@@ -213,7 +213,7 @@ it("tells each step of an install and what stopped one that failed", async () =>
       const [state] = setup.states({});
       expect(state).toMatchObject({ client: "claude", ...end });
       expect(setup.states({ deviceId: "studio" })).toEqual([]);
-      expect(notices).toEqual(state ? [clientSetupWords(state)] : []);
+      expect(notices).toEqual(state ? [clientSetupNotice(state)] : []);
     } finally {
       db.close();
     }

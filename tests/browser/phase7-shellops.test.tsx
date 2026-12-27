@@ -1,3 +1,4 @@
+import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
@@ -32,8 +33,10 @@ test("the update indicator opens with the cask upgrade command", async () => {
     "stable",
   );
   await expect.element(page.getByText(upgradeCommand, { exact: true })).toBeVisible();
+  // The release page and another check wait one press deeper.
+  await userEvent.click(page.getByText(m.settingsAutomationDetails(), { exact: true }));
   // INF-3405, the captain's direction B: the offered version links to its release page, and
-  // Check for updates sits beside Copy command.
+  // Check for updates sits under it.
   await expect
     .element(page.getByRole("button", { name: latestVersion as string, exact: true }))
     .toBeVisible();

@@ -18,46 +18,49 @@ import {
 /**
  * Git for Windows on an installed Windows app's first launch
  * (docs/windows.md, "Git for Windows"). Before the window opens the app
- * looks for a suitable Git (`@core/windowsGit`); with none it asks, in a
- * system dialog, to install Git for Windows for this person alone, or to
- * quit. On yes it downloads the pinned release from Git for Windows' own
- * releases, checks its SHA-256 and its publisher's signature before
- * anything runs, installs it with no administrator rights and no question
- * (Git's own window shows the progress), and checks the version the new
- * git answers. Nothing else changes: the person's search path and Git
- * settings stay as they were, and removing HeyGM leaves Git installed.
+ * looks for a suitable Git (`@core/windowsGit`); with none its setup window
+ * (./gitSetupWindow.ts) offers to install Git for Windows for this person
+ * alone, or to close. On yes it downloads the pinned release from Git for
+ * Windows' own releases, checks its SHA-256 and its publisher's signature
+ * before anything runs, installs it with no administrator rights, no
+ * question and no window of its own, and checks the version the new git
+ * answers. Nothing else changes: the person's search path and Git settings
+ * stay as they were, and removing HeyGM leaves Git installed.
  */
 
-export const GIT_SETUP_WORDS = {
-  ask: {
-    message: "HeyGM needs Git for Windows.",
-    detail: `HeyGM keeps each task's work apart with Git, and the crew runs its commands in Git Bash. This PC has neither. HeyGM can download Git for Windows ${GIT_FOR_WINDOWS.version} from its makers, check it, and install it for you alone. It needs no administrator rights.`,
-    buttons: ["Install Git for Windows", "Quit"],
-  },
-  downloading: {
-    message: "Downloading Git for Windows…",
-    detail: `About ${Math.round(GIT_FOR_WINDOWS.bytes / 1_000_000)} MB from Git for Windows' releases. Its installer opens next and shows its own progress.`,
-    buttons: ["Cancel"],
-  },
-  failed: {
-    message: "HeyGM could not install Git for Windows.",
-    buttons: ["Try again", "Quit"],
-  },
-} as const;
+/** What stopped an install, as its window says it; the exact reason goes to the log. */
+export type GitSetupFailure = "download" | "unsafe" | "install";
+
+export type GitSetupProgress = {
+  step: "downloading" | "installing";
+  /** The share of the download that is in, 0 to 1. */
+  share: number;
+};
+
+/** Where the person sees the setup; a run with no window answers `close` to everything. */
+export type GitSetupScreen = {
+  /** Offers the install, or, after a failure, another try. */
+  readonly ask: (failed?: GitSetupFailure) => Promise<"install" | "close">;
+  readonly progress: (now: GitSetupProgress) => void;
+  readonly ready: () => void;
+  /** Aborts once the person closes the window. */
+  readonly closed: AbortSignal;
+};
 
 /** What the setup reaches; the real one is this PC, a test plants its own. */
 export type GitSetupDeps = {
   readonly env: NodeJS.ProcessEnv;
   readonly find: () => Promise<WindowsGit | undefined>;
-  /** Asks in a system dialog; the button's index, or the cancel one when it closes. */
-  readonly ask: (words: {
-    message: string;
-    detail: string;
-    buttons: readonly string[];
-    signal?: AbortSignal;
-  }) => Promise<number>;
+  /** Opens the window; asked for only once Git is missing. */
+  readonly screen: () => GitSetupScreen;
+  readonly log: (reason: string) => void;
   readonly tempDir: string;
-  readonly download: (url: string, to: string, signal: AbortSignal) => Promise<string>;
+  readonly download: (
+    url: string,
+    to: string,
+    signal: AbortSignal,
+    heard: (bytes: number) => void,
+  ) => Promise<string>;
   readonly signature: (file: string) => Promise<InstallerSignature | undefined>;
   readonly install: (file: string) => Promise<number>;
 };
@@ -66,67 +69,80 @@ export type GitSetupResult = { readonly git: WindowsGit } | { readonly quit: tru
 
 /**
  * The Git this start uses: a suitable one already on the PC, or the one
- * the person chose to install. `quit` when they chose to quit.
+ * the person chose to install. `quit` when they chose to close.
  */
 export async function ensureWindowsGit(deps: GitSetupDeps): Promise<GitSetupResult> {
   const found = await deps.find();
   if (found) return { git: found };
-  const { ask } = GIT_SETUP_WORDS;
-  if ((await deps.ask(ask)) !== 0) return { quit: true };
+  const screen = deps.screen();
+  let failed: GitSetupFailure | undefined;
   for (;;) {
-    const outcome = await installOnce(deps);
-    if ("git" in outcome || "quit" in outcome) return outcome;
-    const again = await deps.ask({
-      message: GIT_SETUP_WORDS.failed.message,
-      detail: outcome.failed,
-      buttons: GIT_SETUP_WORDS.failed.buttons,
-    });
-    if (again !== 0) return { quit: true };
+    if ((await screen.ask(failed)) === "close") return { quit: true };
+    const outcome = await installOnce(deps, screen);
+    // Whoever closed the window while it worked wanted HeyGM closed.
+    if (screen.closed.aborted) return { quit: true };
+    if ("git" in outcome) {
+      screen.ready();
+      return outcome;
+    }
+    deps.log(outcome.reason);
+    failed = outcome.failed;
   }
 }
 
 async function installOnce(
   deps: GitSetupDeps,
-): Promise<GitSetupResult | { readonly failed: string }> {
+  screen: GitSetupScreen,
+): Promise<
+  { readonly git: WindowsGit } | { readonly failed: GitSetupFailure; readonly reason: string }
+> {
   const folder = await mkdtemp(join(deps.tempDir, "heygm-git-"));
   try {
     const file = join(folder, GIT_FOR_WINDOWS.file);
-    const stop = new AbortController();
-    const finished = new AbortController();
-    const shown = deps.ask({ ...GIT_SETUP_WORDS.downloading, signal: finished.signal });
-    // Cancel closes the dialog before the download ends: the person stopped it.
-    void shown.then(() => {
-      if (!finished.signal.aborted) stop.abort();
-    });
+    screen.progress({ step: "downloading", share: 0 });
     let sha256: string;
     try {
-      sha256 = await deps.download(GIT_FOR_WINDOWS.url, file, stop.signal);
+      sha256 = await deps.download(GIT_FOR_WINDOWS.url, file, screen.closed, (bytes) =>
+        screen.progress({
+          step: "downloading",
+          share: Math.min(1, bytes / GIT_FOR_WINDOWS.bytes),
+        }),
+      );
     } catch (error) {
-      if (stop.signal.aborted) return { quit: true };
-      return { failed: `The download stopped: ${String(error)}. Check this PC's connection.` };
-    } finally {
-      finished.abort();
+      return { failed: "download", reason: `the download stopped: ${String(error)}` };
     }
+    screen.progress({ step: "installing", share: 1 });
     const refused = refuseDownloadedGit(sha256, await deps.signature(file));
-    if (refused) return { failed: `${refused} Nothing was installed.` };
+    if (refused) return { failed: "unsafe", reason: refused };
+    if (screen.closed.aborted) return { failed: "install", reason: "the window was closed" };
     const code = await deps.install(file);
-    if (code !== 0) return { failed: `Git for Windows' installer ended with code ${code}.` };
+    if (code !== 0) return { failed: "install", reason: `the installer ended with code ${code}` };
     const git = await deps.find();
-    if (!git) return { failed: "Git for Windows installed, but HeyGM cannot find it." };
+    if (!git) return { failed: "install", reason: "Git installed, but no install was found" };
     if (!isOfferedVersion(git.version))
-      return { failed: `The installed Git answered "${git.version}".` };
+      return { failed: "install", reason: `the installed Git answered "${git.version}"` };
     return { git };
   } finally {
     await rm(folder, { recursive: true, force: true });
   }
 }
 
-export async function downloadFile(url: string, to: string, signal: AbortSignal): Promise<string> {
+export async function downloadFile(
+  url: string,
+  to: string,
+  signal: AbortSignal,
+  heard: (bytes: number) => void = () => {},
+): Promise<string> {
   const response = await fetch(url, { signal, redirect: "follow" });
   if (!response.ok || !response.body) throw new Error(`the server answered ${response.status}`);
   const hash = createHash("sha256");
+  let bytes = 0;
   const body = Readable.fromWeb(response.body as import("node:stream/web").ReadableStream);
-  body.on("data", (chunk: Buffer) => hash.update(chunk));
+  body.on("data", (chunk: Buffer) => {
+    hash.update(chunk);
+    bytes += chunk.length;
+    heard(bytes);
+  });
   await pipeline(body, createWriteStream(to), { signal });
   return hash.digest("hex");
 }
@@ -180,15 +196,15 @@ export function readSignature(
 
 /**
  * Runs Git for Windows' installer for this person alone, with its defaults:
- * no question, no restart, and its own progress window.
+ * no question, no restart and no window, since HeyGM's own shows how far it is.
  */
 export function runGitInstaller(env: NodeJS.ProcessEnv): (file: string) => Promise<number> {
   return (file) =>
     new Promise((resolve) => {
       const child = spawn(
         file,
-        ["/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/NOCANCEL", "/SP-", "/CURRENTUSER"],
-        { env, windowsHide: false },
+        ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/NOCANCEL", "/SP-", "/CURRENTUSER"],
+        { env, windowsHide: true },
       );
       child.on("error", () => resolve(-1));
       child.on("close", (code) => resolve(code ?? -1));
@@ -198,12 +214,13 @@ export function runGitInstaller(env: NodeJS.ProcessEnv): (file: string) => Promi
 export function windowsGitDeps(
   env: NodeJS.ProcessEnv,
   tempDir: string,
-  ask: GitSetupDeps["ask"],
+  screen: GitSetupDeps["screen"],
 ): GitSetupDeps {
   return {
     env,
     find: () => findWindowsGit(env),
-    ask,
+    screen,
+    log: (reason) => process.stderr.write(`Git for Windows: ${reason}\n`),
     tempDir,
     download: downloadFile,
     signature: readSignature(env),
