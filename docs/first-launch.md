@@ -42,6 +42,10 @@ An opened choice shows "‹ Where I live" above it, which returns to the three c
 A subscription that is connected and still cannot answer keeps the older heading, "Set up your first mate on this computer", and its remaining-need line, and opens on This computer, where that account shows.
 A computer that controls another's first mate, and a fresh check (below), ask nothing: they show their chips at once.
 The same provider chip row the Intelligence tab has sits under This computer, in catalog order, one group.
+Where Claude Code or the Codex CLI is missing,
+its install button sits beside its chip,
+as in Settings (`docs/subscriptions-tab.md`),
+and a Windows PC with WSL gets a line on why Windows needs its own Claude Code (`docs/claude-client.md`).
 Sign-in happens right there: a chip runs the provider's own flow (Pi's select, a browser bounce or a device code, a pasted key) through the same aside the tab renders, anchored under the row.
 Until the sign-in's first step comes back, the band says "Connecting Claude" with a Cancel under it, and a step that says the provider is opening has Cancel too.
 An add whose first step has not come within a minute (`FIRST_STEP_MS`, `src/renderer/src/accounts/signInFlight.ts`) ends there, in Settings → Intelligence too: the band says the provider did not answer, so its sign-in never started, with Try again, and the home is asked to stop whatever may still run.

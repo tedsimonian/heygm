@@ -53,6 +53,7 @@
     <string name="accountsArrivalReconnecting">Komputer %1$s łączy się ponownie. Logowanie zacznie się, gdy wróci.</string>
     <string name="accountsClaudeAlreadyConnected">To konto Claude jest już połączone. Aby dodać kolejne, zaloguj się na inne konto Claude.</string>
     <string name="accountsClaudeChecking">Sprawdzanie Claude Code...</string>
+    <string name="accountsClaudeInWsl">Masz Claude Code w WSL? HeyGM działa w systemie Windows, więc potrzebuje kopii także tutaj. Twoja kopia w WSL pozostanie bez zmian.</string>
     <string name="accountsClaudeInstallFirst">najpierw zainstaluj Claude Code</string>
     <string name="accountsClaudeLoginCrashed">Claude Code na tym komputerze zatrzymał się z błędem, zanim zdążył się zalogować (%1$s). Zainstaluj ponownie lub zaktualizuj Claude Code na tym komputerze, a potem spróbuj ponownie.</string>
     <string name="accountsClaudeLoginCrashedThere">Claude Code na tamtym komputerze zatrzymał się z błędem, zanim zdążył się zalogować (%1$s). Zainstaluj ponownie lub zaktualizuj Claude Code na tamtym komputerze, a potem spróbuj ponownie.</string>
@@ -456,6 +457,14 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">HeyGM wykorzystało zapisany reset na koncie %1$s, aby czekająca praca mogła ruszyć dalej. Teraz ponownie sprawdza limit.</string>
     <string name="accountsSavedResetUsedChecking">Wykorzystano zapisany reset na koncie %1$s. HeyGM ponownie sprawdza jego limit.</string>
+    <string name="accountsSetupDownloading">Krok 1 z 2: pobieranie instalatora %1$s.</string>
+    <string name="accountsSetupFailed">Nie udało się zainstalować %1$s. Spróbuj ponownie.</string>
+    <string name="accountsSetupFailedDownload">Nie udało się pobrać instalatora %1$s. Sprawdź połączenie z internetem i spróbuj ponownie.</string>
+    <string name="accountsSetupFailedTime">Instalowanie %1$s trwało zbyt długo, więc HeyGM je zatrzymał. Spróbuj ponownie.</string>
+    <string name="accountsSetupInstalling">Krok 2 z 2: instalowanie %1$s. Może to potrwać kilka minut i nie otworzy się żadne inne okno.</string>
+    <string name="accountsSetupReady">Zainstalowano %1$s.</string>
+    <string name="accountsSetupReadyClaude">Zainstalowano %1$s. Naciśnij Claude, aby się zalogować.</string>
+    <string name="accountsSetupWorking">Instalowanie %1$s. Może to potrwać kilka minut.</string>
     <string name="accountsSignInNoAnswer">Dostawca %1$s nie odpowiedział w ciągu minuty, więc jego logowanie w ogóle się nie rozpoczęło. Spróbuj ponownie.</string>
     <string name="accountsStopCommand">Zatrzymaj polecenie</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex nie jest jeszcze zalogowany na konto %1$s, więc przełącznik „Samodzielnie używaj zapisanych resetów” pozostaje wyłączony. Włącz go w wierszu konta w Ustawieniach, aby zalogować Codex.</string>

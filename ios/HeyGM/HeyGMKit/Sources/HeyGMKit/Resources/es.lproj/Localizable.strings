@@ -50,6 +50,7 @@
 "accountsArrivalReconnecting" = "%1$@ se está reconectando. El inicio de sesión empezará cuando vuelva.";
 "accountsClaudeAlreadyConnected" = "Esta cuenta de Claude ya está conectada. Para añadir otra, inicia sesión en una cuenta de Claude distinta.";
 "accountsClaudeChecking" = "Comprobando Claude Code...";
+"accountsClaudeInWsl" = "¿Tienes Claude Code dentro de WSL? HeyGM funciona en Windows, así que también necesita una copia aquí. Tu copia de WSL se queda como está.";
 "accountsClaudeInstallFirst" = "instala Claude Code primero";
 "accountsClaudeLoginCrashed" = "Claude Code se detuvo en esta computadora con un error antes de poder iniciar sesión (%1$@). Reinstala o actualiza Claude Code aquí y vuelve a intentarlo.";
 "accountsClaudeLoginCrashedThere" = "Claude Code se detuvo en esa computadora con un error antes de poder iniciar sesión (%1$@). Reinstala o actualiza Claude Code allí y vuelve a intentarlo.";
@@ -405,6 +406,14 @@
 "accountsSavedResetUnverified" = "HeyGM no pudo confirmar que Codex inició sesión en la misma cuenta de ChatGPT que %1$@, así que no se usó ningún restablecimiento.";
 "accountsSavedResetUsedAutoChecking" = "HeyGM usó un restablecimiento guardado de %1$@ para que el trabajo en espera continúe. Vuelve a consultar la asignación.";
 "accountsSavedResetUsedChecking" = "Se usó un restablecimiento guardado de %1$@. HeyGM vuelve a consultar su asignación.";
+"accountsSetupDownloading" = "Paso 1 de 2: descargando el instalador de %1$@.";
+"accountsSetupFailed" = "%1$@ no se instaló. Inténtalo de nuevo.";
+"accountsSetupFailedDownload" = "No se pudo descargar el instalador de %1$@. Comprueba tu conexión a internet e inténtalo de nuevo.";
+"accountsSetupFailedTime" = "La instalación de %1$@ tardó demasiado y HeyGM la detuvo. Inténtalo de nuevo.";
+"accountsSetupInstalling" = "Paso 2 de 2: instalando %1$@. Puede tardar unos minutos y no se abre ninguna otra ventana.";
+"accountsSetupReady" = "%1$@ está instalado.";
+"accountsSetupReadyClaude" = "%1$@ está instalado. Pulsa Claude para iniciar sesión.";
+"accountsSetupWorking" = "Instalando %1$@. Puede tardar unos minutos.";
 "accountsSignInNoAnswer" = "%1$@ no respondió en un minuto, así que su inicio de sesión no llegó a empezar. Vuelve a intentarlo.";
 "accountsStopCommand" = "Detener el comando";
 "accountsUseSavedResetsSignInFirst" = "Codex todavía no inició sesión en %1$@, así que «Usar restablecimientos guardados por sí solo» sigue desactivado. Actívalo en la fila de la cuenta en Ajustes para iniciar sesión en Codex.";

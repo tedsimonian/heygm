@@ -49,6 +49,7 @@ accountsArrivalAway	computer
 accountsArrivalReconnecting	computer	
 accountsClaudeAlreadyConnected		
 accountsClaudeChecking		
+accountsClaudeInWsl		
 accountsClaudeInstallFirst		
 accountsClaudeLoginCrashed	error	
 accountsClaudeLoginCrashedThere	error	
@@ -412,6 +413,14 @@ accountsSavedResetUsed	account,count	count
 accountsSavedResetUsedAuto	account,count	count
 accountsSavedResetUsedAutoChecking	account	
 accountsSavedResetUsedChecking	account	
+accountsSetupDownloading	client	
+accountsSetupFailed	client	
+accountsSetupFailedDownload	client	
+accountsSetupFailedTime	client	
+accountsSetupInstalling	client	
+accountsSetupReady	client	
+accountsSetupReadyClaude	client	
+accountsSetupWorking	client	
 accountsSignInNoAnswer	name	
 accountsStopCommand		
 accountsUseSavedResetsSignInFirst	account	

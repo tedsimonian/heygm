@@ -53,6 +53,7 @@
     <string name="accountsArrivalReconnecting">%1$s se reconnecte. La connexion commencera à son retour.</string>
     <string name="accountsClaudeAlreadyConnected">Ce compte Claude est déjà connecté. Pour en ajouter un autre, connectez-vous à un autre compte Claude.</string>
     <string name="accountsClaudeChecking">Vérification de Claude Code...</string>
+    <string name="accountsClaudeInWsl">Votre Claude Code est dans WSL ? HeyGM fonctionne sous Windows et a donc aussi besoin d’une copie ici. Votre copie dans WSL reste telle quelle.</string>
     <string name="accountsClaudeInstallFirst">installez d’abord Claude Code</string>
     <string name="accountsClaudeLoginCrashed">Claude Code s’est arrêté sur une erreur sur cet ordinateur avant de pouvoir se connecter (%1$s). Réinstallez ou mettez à jour Claude Code sur cet ordinateur, puis réessayez.</string>
     <string name="accountsClaudeLoginCrashedThere">Claude Code s’est arrêté sur une erreur sur cet autre ordinateur avant de pouvoir se connecter (%1$s). Réinstallez ou mettez à jour Claude Code sur cet ordinateur-là, puis réessayez.</string>
@@ -448,6 +449,14 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">HeyGM a utilisé une réinitialisation enregistrée de %1$s pour que le travail en attente continue. Il revérifie l’allocation.</string>
     <string name="accountsSavedResetUsedChecking">Une réinitialisation enregistrée de %1$s a été utilisée. HeyGM revérifie son allocation.</string>
+    <string name="accountsSetupDownloading">Étape 1 sur 2 : téléchargement du programme d’installation de %1$s.</string>
+    <string name="accountsSetupFailed">%1$s n’a pas été installé. Réessayez.</string>
+    <string name="accountsSetupFailedDownload">Le programme d’installation de %1$s n’a pas pu être téléchargé. Vérifiez votre connexion internet, puis réessayez.</string>
+    <string name="accountsSetupFailedTime">L’installation de %1$s a pris trop de temps, HeyGM l’a donc arrêtée. Réessayez.</string>
+    <string name="accountsSetupInstalling">Étape 2 sur 2 : installation de %1$s. Cela peut prendre quelques minutes, et aucune autre fenêtre ne s’ouvre.</string>
+    <string name="accountsSetupReady">%1$s est installé.</string>
+    <string name="accountsSetupReadyClaude">%1$s est installé. Appuyez sur Claude pour vous connecter.</string>
+    <string name="accountsSetupWorking">Installation de %1$s. Cela peut prendre quelques minutes.</string>
     <string name="accountsSignInNoAnswer">%1$s n’a pas répondu en moins d’une minute, sa connexion n’a donc jamais commencé. Réessayez.</string>
     <string name="accountsStopCommand">Arrêter la commande</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex n’est pas encore connecté à %1$s, donc « Utiliser les réinitialisations enregistrées d’office » reste désactivé. Activez-le sur la ligne du compte dans les réglages pour connecter Codex.</string>

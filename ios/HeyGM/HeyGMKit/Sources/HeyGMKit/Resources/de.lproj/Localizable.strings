@@ -50,6 +50,7 @@
 "accountsArrivalReconnecting" = "%1$@ verbindet sich neu. Die Anmeldung beginnt, sobald es wieder da ist.";
 "accountsClaudeAlreadyConnected" = "Dieses Claude-Konto ist bereits verbunden. Um ein weiteres hinzuzufügen, melde dich bei einem anderen Claude-Konto an.";
 "accountsClaudeChecking" = "Claude Code wird geprüft...";
+"accountsClaudeInWsl" = "Ist dein Claude Code in WSL? HeyGM läuft unter Windows und braucht deshalb auch hier eine Kopie. Deine Kopie in WSL bleibt, wie sie ist.";
 "accountsClaudeInstallFirst" = "zuerst Claude Code installieren";
 "accountsClaudeLoginCrashed" = "Claude Code auf diesem Computer wurde mit einem Fehler beendet, bevor es sich anmelden konnte (%1$@). Installiere Claude Code hier neu oder aktualisiere es und versuch es dann noch einmal.";
 "accountsClaudeLoginCrashedThere" = "Claude Code auf dem anderen Computer wurde mit einem Fehler beendet, bevor es sich anmelden konnte (%1$@). Installiere Claude Code dort neu oder aktualisiere es und versuch es dann noch einmal.";
@@ -405,6 +406,14 @@
 "accountsSavedResetUnverified" = "HeyGM konnte nicht bestätigen, dass Codex beim selben ChatGPT-Konto wie %1$@ angemeldet ist, daher wurde kein Reset eingelöst.";
 "accountsSavedResetUsedAutoChecking" = "HeyGM hat einen gespeicherten Reset von %1$@ eingelöst, damit wartende Arbeit weitergeht. Es prüft das Kontingent erneut.";
 "accountsSavedResetUsedChecking" = "Einen gespeicherten Reset von %1$@ eingelöst. HeyGM prüft sein Kontingent erneut.";
+"accountsSetupDownloading" = "Schritt 1 von 2: Installationsprogramm für %1$@ wird heruntergeladen.";
+"accountsSetupFailed" = "%1$@ wurde nicht installiert. Versuche es noch einmal.";
+"accountsSetupFailedDownload" = "Das Installationsprogramm für %1$@ wurde nicht heruntergeladen. Prüfe deine Internetverbindung und versuche es noch einmal.";
+"accountsSetupFailedTime" = "Die Installation von %1$@ hat zu lange gedauert, deshalb hat HeyGM sie beendet. Versuche es noch einmal.";
+"accountsSetupInstalling" = "Schritt 2 von 2: %1$@ wird installiert. Das kann ein paar Minuten dauern, und es öffnet sich kein weiteres Fenster.";
+"accountsSetupReady" = "%1$@ ist installiert.";
+"accountsSetupReadyClaude" = "%1$@ ist installiert. Klicke auf Claude, um dich anzumelden.";
+"accountsSetupWorking" = "%1$@ wird installiert. Das kann ein paar Minuten dauern.";
 "accountsSignInNoAnswer" = "%1$@ hat nicht innerhalb einer Minute geantwortet, daher hat die Anmeldung nie begonnen. Versuch es noch einmal.";
 "accountsStopCommand" = "Befehl stoppen";
 "accountsUseSavedResetsSignInFirst" = "Codex ist noch nicht bei %1$@ angemeldet, daher bleibt „Gespeicherte Resets selbst einlösen“ aus. Schalte es in den Einstellungen bei der Zeile des Kontos ein, um Codex anzumelden.";

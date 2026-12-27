@@ -221,6 +221,15 @@ In **Add account**, every desktop window offers **Install Claude Code** or **Ins
 A click starts a setup task, an operation that needs no model account, and runs the vendor’s own installer as that computer’s user without asking for administrator rights.
 The installer is fixed by the choice of client; the window sends no command, path or URL.
 The installer gets no input, and `CODEX_NON_INTERACTIVE=1` keeps Codex from asking to start on the terminal that launched HeyGM.
+A line under the chips says each step as it runs, with the time so far: the download, then the install (`clientSetupWords`, `src/shared/clientSetup.ts`).
+It ends saying that the client is installed, or that the download failed, the five-minute limit of a step ran out, or the installer left no client behind.
+The home keeps that state until it restarts (`inf:auth:client-setups`),
+so a page closed and opened again still shows it,
+and with no HeyGM window in front,
+a system notification on the first mate's computer says how it ended,
+where notifications are on.
+A computer that runs work reports no steps, so its line says only that the install runs, then how it ended.
+The welcome page has the same button and line (`docs/first-launch.md`).
 A fresh client check and a new reading of the group follow installation; signing in is a separate choice.
 A first mate that restarts before it hears the result closes the setup task as failed, even for an install on another computer.
 It cannot resume the installer, and a new click checks for the client before running it again.

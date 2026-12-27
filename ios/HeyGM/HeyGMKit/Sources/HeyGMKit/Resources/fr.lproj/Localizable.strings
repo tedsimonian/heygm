@@ -50,6 +50,7 @@
 "accountsArrivalReconnecting" = "%1$@ se reconnecte. La connexion commencera à son retour.";
 "accountsClaudeAlreadyConnected" = "Ce compte Claude est déjà connecté. Pour en ajouter un autre, connectez-vous à un autre compte Claude.";
 "accountsClaudeChecking" = "Vérification de Claude Code...";
+"accountsClaudeInWsl" = "Votre Claude Code est dans WSL ? HeyGM fonctionne sous Windows et a donc aussi besoin d’une copie ici. Votre copie dans WSL reste telle quelle.";
 "accountsClaudeInstallFirst" = "installez d’abord Claude Code";
 "accountsClaudeLoginCrashed" = "Claude Code s’est arrêté sur une erreur sur cet ordinateur avant de pouvoir se connecter (%1$@). Réinstallez ou mettez à jour Claude Code sur cet ordinateur, puis réessayez.";
 "accountsClaudeLoginCrashedThere" = "Claude Code s’est arrêté sur une erreur sur cet autre ordinateur avant de pouvoir se connecter (%1$@). Réinstallez ou mettez à jour Claude Code sur cet ordinateur-là, puis réessayez.";
@@ -405,6 +406,14 @@
 "accountsSavedResetUnverified" = "HeyGM n’a pas pu confirmer que Codex est connecté au même compte ChatGPT que %1$@, donc aucune réinitialisation n’a été utilisée.";
 "accountsSavedResetUsedAutoChecking" = "HeyGM a utilisé une réinitialisation enregistrée de %1$@ pour que le travail en attente continue. Il revérifie l’allocation.";
 "accountsSavedResetUsedChecking" = "Une réinitialisation enregistrée de %1$@ a été utilisée. HeyGM revérifie son allocation.";
+"accountsSetupDownloading" = "Étape 1 sur 2 : téléchargement du programme d’installation de %1$@.";
+"accountsSetupFailed" = "%1$@ n’a pas été installé. Réessayez.";
+"accountsSetupFailedDownload" = "Le programme d’installation de %1$@ n’a pas pu être téléchargé. Vérifiez votre connexion internet, puis réessayez.";
+"accountsSetupFailedTime" = "L’installation de %1$@ a pris trop de temps, HeyGM l’a donc arrêtée. Réessayez.";
+"accountsSetupInstalling" = "Étape 2 sur 2 : installation de %1$@. Cela peut prendre quelques minutes, et aucune autre fenêtre ne s’ouvre.";
+"accountsSetupReady" = "%1$@ est installé.";
+"accountsSetupReadyClaude" = "%1$@ est installé. Appuyez sur Claude pour vous connecter.";
+"accountsSetupWorking" = "Installation de %1$@. Cela peut prendre quelques minutes.";
 "accountsSignInNoAnswer" = "%1$@ n’a pas répondu en moins d’une minute, sa connexion n’a donc jamais commencé. Réessayez.";
 "accountsStopCommand" = "Arrêter la commande";
 "accountsUseSavedResetsSignInFirst" = "Codex n’est pas encore connecté à %1$@, donc « Utiliser les réinitialisations enregistrées d’office » reste désactivé. Activez-le sur la ligne du compte dans les réglages pour connecter Codex.";

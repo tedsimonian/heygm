@@ -50,6 +50,7 @@
 "accountsArrivalReconnecting" = "%1$@ يعيد الاتصال. يبدأ تسجيل الدخول عند عودته.";
 "accountsClaudeAlreadyConnected" = "حساب Claude هذا متصل بالفعل. لإضافة حساب آخر، سجّل الدخول إلى حساب Claude مختلف.";
 "accountsClaudeChecking" = "جارٍ التحقق من Claude Code...";
+"accountsClaudeInWsl" = "هل Claude Code لديك داخل WSL؟ يعمل HeyGM على Windows، لذلك يحتاج إلى نسخة هنا أيضًا. تبقى نسختك في WSL كما هي.";
 "accountsClaudeInstallFirst" = "ثبّت Claude Code أولًا";
 "accountsClaudeLoginCrashed" = "توقّف Claude Code على هذا الحاسوب بسبب خطأ قبل أن يتمكّن من تسجيل الدخول (%1$@). أعِد تثبيت Claude Code أو حدّثه على هذا الحاسوب، ثم حاول مرة أخرى.";
 "accountsClaudeLoginCrashedThere" = "توقّف Claude Code على ذلك الحاسوب بسبب خطأ قبل أن يتمكّن من تسجيل الدخول (%1$@). أعِد تثبيت Claude Code أو حدّثه على ذلك الحاسوب، ثم حاول مرة أخرى.";
@@ -405,6 +406,14 @@
 "accountsSavedResetUnverified" = "تعذّر على HeyGM التأكد من أن Codex سجّل الدخول إلى حساب ChatGPT نفسه الخاص بـ %1$@، لذا لم تُستخدم أي إعادة تعيين.";
 "accountsSavedResetUsedAutoChecking" = "استخدم HeyGM إعادة تعيين محفوظة لـ %1$@ كي يستمر العمل المنتظر. يعيد التحقق من الرصيد.";
 "accountsSavedResetUsedChecking" = "استُخدمت إعادة تعيين محفوظة لـ %1$@. يعيد HeyGM التحقق من رصيده.";
+"accountsSetupDownloading" = "الخطوة 1 من 2: جارٍ تنزيل مثبّت %1$@.";
+"accountsSetupFailed" = "لم يُثبَّت %1$@. حاول مرة أخرى.";
+"accountsSetupFailedDownload" = "تعذّر تنزيل مثبّت %1$@. تحقّق من اتصالك بالإنترنت ثم حاول مرة أخرى.";
+"accountsSetupFailedTime" = "استغرق تثبيت %1$@ وقتًا طويلًا، فأوقفه HeyGM. حاول مرة أخرى.";
+"accountsSetupInstalling" = "الخطوة 2 من 2: جارٍ تثبيت %1$@. قد يستغرق ذلك بضع دقائق، ولن تُفتح نافذة أخرى.";
+"accountsSetupReady" = "تم تثبيت %1$@.";
+"accountsSetupReadyClaude" = "تم تثبيت %1$@. اضغط على Claude لتسجيل الدخول.";
+"accountsSetupWorking" = "جارٍ تثبيت %1$@. قد يستغرق ذلك بضع دقائق.";
 "accountsSignInNoAnswer" = "لم يستجب %1$@ خلال دقيقة، لذا لم يبدأ تسجيل الدخول. حاول مرة أخرى.";
 "accountsStopCommand" = "إيقاف الأمر";
 "accountsUseSavedResetsSignInFirst" = "لم يسجّل Codex الدخول إلى %1$@ بعد، لذا يبقى «استخدام إعادات التعيين المحفوظة تلقائيًا» متوقفًا. شغّله من صف الحساب في الإعدادات ليسجّل Codex الدخول.";

@@ -53,6 +53,7 @@
     <string name="accountsArrivalReconnecting">Počítač %1$s se znovu připojuje. Přihlášení začne, až bude zpět.</string>
     <string name="accountsClaudeAlreadyConnected">Tento účet Claude je už připojen. Chcete-li přidat další, přihlaste se k jinému účtu Claude.</string>
     <string name="accountsClaudeChecking">Ověřuje se Claude Code...</string>
+    <string name="accountsClaudeInWsl">Máte Claude Code ve WSL? HeyGM běží ve Windows, takže potřebuje kopii i tady. Vaše kopie ve WSL zůstane beze změny.</string>
     <string name="accountsClaudeInstallFirst">nejdřív nainstalujte Claude Code</string>
     <string name="accountsClaudeLoginCrashed">Claude Code na tomto počítači skončil s chybou dřív, než se stihl přihlásit (%1$s). Přeinstalujte nebo aktualizujte Claude Code na tomto počítači a zkuste to znovu.</string>
     <string name="accountsClaudeLoginCrashedThere">Claude Code na tamtom počítači skončil s chybou dřív, než se stihl přihlásit (%1$s). Přeinstalujte nebo aktualizujte Claude Code na tamtom počítači a zkuste to znovu.</string>
@@ -456,6 +457,14 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">Aplikace HeyGM uplatnila uložený reset u účtu %1$s, aby čekající práce mohla pokračovat. Teď znovu ověřuje jeho limit.</string>
     <string name="accountsSavedResetUsedChecking">U účtu %1$s byl uplatněn uložený reset. Aplikace HeyGM znovu ověřuje jeho limit.</string>
+    <string name="accountsSetupDownloading">Krok 1 ze 2: stahuje se instalátor %1$s.</string>
+    <string name="accountsSetupFailed">Instalace %1$s se nezdařila. Zkuste to znovu.</string>
+    <string name="accountsSetupFailedDownload">Instalátor %1$s se nepodařilo stáhnout. Zkontrolujte připojení k internetu a zkuste to znovu.</string>
+    <string name="accountsSetupFailedTime">Instalace %1$s trvala příliš dlouho, proto ji HeyGM zastavil. Zkuste to znovu.</string>
+    <string name="accountsSetupInstalling">Krok 2 ze 2: instaluje se %1$s. Může to trvat několik minut a žádné další okno se neotevře.</string>
+    <string name="accountsSetupReady">Nainstalováno: %1$s.</string>
+    <string name="accountsSetupReadyClaude">Nainstalováno: %1$s. Přihlaste se stisknutím Claude.</string>
+    <string name="accountsSetupWorking">Instaluje se %1$s. Může to trvat několik minut.</string>
     <string name="accountsSignInNoAnswer">Poskytovatel %1$s do minuty neodpověděl, a proto se jeho přihlášení vůbec nespustilo. Zkuste to znovu.</string>
     <string name="accountsStopCommand">Zastavit příkaz</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex ještě není přihlášen k účtu %1$s, takže volba „Uplatňovat uložené resety automaticky“ zůstává vypnutá. Zapnutím na řádku účtu v Nastavení Codex přihlásíte.</string>

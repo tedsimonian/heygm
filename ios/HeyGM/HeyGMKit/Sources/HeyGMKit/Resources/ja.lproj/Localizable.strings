@@ -50,6 +50,7 @@
 "accountsArrivalReconnecting" = "%1$@ は再接続中です。戻りしだいサインインを始めます。";
 "accountsClaudeAlreadyConnected" = "この Claude アカウントはすでに接続されています。別のアカウントを追加するには、別の Claude アカウントにサインインしてください。";
 "accountsClaudeChecking" = "Claude Code を確認しています...";
+"accountsClaudeInWsl" = "Claude Code は WSL の中にありますか？HeyGM は Windows で動くため、こちらにも必要です。WSL 側はそのまま残ります。";
 "accountsClaudeInstallFirst" = "先に Claude Code をインストール";
 "accountsClaudeLoginCrashed" = "このコンピューターの Claude Code がサインインする前にエラーで停止しました（%1$@）。このコンピューターで Claude Code を再インストールまたは更新してから、もう一度お試しください。";
 "accountsClaudeLoginCrashedThere" = "そのコンピューターの Claude Code がサインインする前にエラーで停止しました（%1$@）。そのコンピューターで Claude Code を再インストールまたは更新してから、もう一度お試しください。";
@@ -405,6 +406,14 @@
 "accountsSavedResetUnverified" = "Codex が %1$@ と同じ ChatGPT アカウントにサインインしていることを HeyGM が確認できなかったため、リセットは使っていません。";
 "accountsSavedResetUsedAutoChecking" = "待っている作業を続けるため、HeyGM が %1$@ の保存済みのリセットを使いました。利用枠を読み取り直しています。";
 "accountsSavedResetUsedChecking" = "%1$@ の保存済みのリセットを使いました。HeyGM が利用枠を読み取り直しています。";
+"accountsSetupDownloading" = "ステップ 1/2：%1$@ のインストーラーをダウンロードしています。";
+"accountsSetupFailed" = "%1$@ をインストールできませんでした。もう一度お試しください。";
+"accountsSetupFailedDownload" = "%1$@ のインストーラーをダウンロードできませんでした。インターネット接続を確認して、もう一度お試しください。";
+"accountsSetupFailedTime" = "%1$@ のインストールに時間がかかりすぎたため、HeyGM が停止しました。もう一度お試しください。";
+"accountsSetupInstalling" = "ステップ 2/2：%1$@ をインストールしています。数分かかることがあり、別のウィンドウは開きません。";
+"accountsSetupReady" = "%1$@ をインストールしました。";
+"accountsSetupReadyClaude" = "%1$@ をインストールしました。Claude を押してサインインしてください。";
+"accountsSetupWorking" = "%1$@ をインストールしています。数分かかることがあります。";
 "accountsSignInNoAnswer" = "%1$@ が 1 分以内に応答しなかったため、サインインは始まりませんでした。もう一度お試しください。";
 "accountsStopCommand" = "コマンドを停止";
 "accountsUseSavedResetsSignInFirst" = "Codex はまだ %1$@ にサインインしていないため、「保存済みのリセットを自動で使う」はオフのままです。設定でこのアカウントの行からオンにすると、Codex がサインインします。";
