@@ -26,8 +26,6 @@ export const WORK_AREAS = {
 export type WorkArea = keyof typeof WORK_AREAS;
 export const WORK_AREA_IDS = Object.keys(WORK_AREAS) as [WorkArea, ...WorkArea[]];
 
-export const workAreaSchema = z.enum(WORK_AREA_IDS);
-
 /** An area as a record holds it: any word, so a record from a build with other areas still reads. */
 export const savedWorkAreaSchema = z.string();
 
