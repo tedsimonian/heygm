@@ -1669,6 +1669,8 @@
 "correctionOfferUntilMerges" = "Chỉ dẫn áp dụng ngay và được giữ đến khi %1$@ được gộp, lúc đó ứng dụng sẽ ngừng dùng nó.";
 "correctionOfferYourCorrection" = "Chỉnh sửa của bạn";
 "crewAPart" = "Một phần";
+"crewFamilyBuild" = "Phát triển";
+"crewFamilyDesign" = "Thiết kế";
 "crewFirstmateLabel" = "GM - %1$@";
 "crewLabelReview" = "Rà soát: %1$@";
 "crewLabels" = "Nhãn thủy thủ đoàn";
@@ -1677,12 +1679,16 @@
 "crewOrbitLabel" = "Thủy thủ đoàn - %2$@ đang làm, %1$@ đang nghỉ";
 "crewOutOfReach" = "Ngoài tầm với";
 "crewPartsCount" = "%1$@ đã xong, %2$@ đang chạy, %3$@ đang chờ";
+"crewPlaceAnimation" = "Hoạt ảnh";
 "crewPlaceArt" = "Hình ảnh";
 "crewPlaceCode" = "Mã";
+"crewPlaceDesign" = "Thiết kế game";
 "crewPlaceLevels" = "Màn chơi";
+"crewPlaceRelease" = "Phát hành";
 "crewPlaceSound" = "Âm thanh";
 "crewPlaceStory" = "Cốt truyện";
 "crewPlaceTests" = "Kiểm thử";
+"crewPlaceUi" = "Giao diện";
 "crewPreviousComputers" = "Các máy tính trước";
 "crewPreviousProjects" = "Các dự án trước";
 "crewProgramsAndParts" = "Các chương trình và các phần của chúng";

@@ -1669,6 +1669,8 @@
 "correctionOfferUntilMerges" = "Указание действует сразу и сохраняется, пока %1$@ не будет слита; тогда приложение его снимет.";
 "correctionOfferYourCorrection" = "Ваша поправка";
 "crewAPart" = "Часть";
+"crewFamilyBuild" = "Разработка";
+"crewFamilyDesign" = "Дизайн";
 "crewFirstmateLabel" = "GM — %1$@";
 "crewLabelReview" = "Ревью: %1$@";
 "crewLabels" = "Подписи экипажа";
@@ -1677,12 +1679,16 @@
 "crewOrbitLabel" = "Экипаж — работают: %2$@, свободны: %1$@";
 "crewOutOfReach" = "Вне досягаемости";
 "crewPartsCount" = "Завершено: %1$@, выполняется: %2$@, ждёт: %3$@";
+"crewPlaceAnimation" = "Анимация";
 "crewPlaceArt" = "Графика";
 "crewPlaceCode" = "Код";
+"crewPlaceDesign" = "Геймдизайн";
 "crewPlaceLevels" = "Уровни";
+"crewPlaceRelease" = "Релиз";
 "crewPlaceSound" = "Звук";
 "crewPlaceStory" = "Сюжет";
 "crewPlaceTests" = "Тесты";
+"crewPlaceUi" = "Интерфейс";
 "crewPreviousComputers" = "Предыдущие компьютеры";
 "crewPreviousProjects" = "Предыдущие проекты";
 "crewProgramsAndParts" = "Программы и их части";

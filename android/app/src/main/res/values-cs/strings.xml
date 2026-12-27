@@ -2176,6 +2176,8 @@
     <string name="correctionOfferUntilMerges">Platí hned a zůstane uložený, dokud nebude úkol %1$s sloučen; pak ho aplikace vyřadí.</string>
     <string name="correctionOfferYourCorrection">Vaše oprava</string>
     <string name="crewAPart">Část</string>
+    <string name="crewFamilyBuild">Vývoj</string>
+    <string name="crewFamilyDesign">Design</string>
     <string name="crewFirstmateLabel">GM – %1$s</string>
     <string name="crewLabelReview">Posouzení: %1$s</string>
     <string name="crewLabels">Popisky posádky</string>
@@ -2184,12 +2186,16 @@
     <string name="crewOrbitLabel">Posádka – pracuje: %2$s, bez práce: %1$s</string>
     <string name="crewOutOfReach">Mimo dosah</string>
     <string name="crewPartsCount">Dokončeno: %1$s, běží: %2$s, čeká: %3$s</string>
+    <string name="crewPlaceAnimation">Animace</string>
     <string name="crewPlaceArt">Grafika</string>
     <string name="crewPlaceCode">Kód</string>
+    <string name="crewPlaceDesign">Herní design</string>
     <string name="crewPlaceLevels">Úrovně</string>
+    <string name="crewPlaceRelease">Vydání</string>
     <string name="crewPlaceSound">Zvuk</string>
     <string name="crewPlaceStory">Příběh</string>
     <string name="crewPlaceTests">Testy</string>
+    <string name="crewPlaceUi">UI</string>
     <string name="crewPreviousComputers">Předchozí počítače</string>
     <string name="crewPreviousProjects">Předchozí projekty</string>
     <string name="crewProgramsAndParts">Programy a jejich části</string>

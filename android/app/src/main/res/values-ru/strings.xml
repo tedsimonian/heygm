@@ -2176,6 +2176,8 @@
     <string name="correctionOfferUntilMerges">Указание действует сразу и сохраняется, пока %1$s не будет слита; тогда приложение его снимет.</string>
     <string name="correctionOfferYourCorrection">Ваша поправка</string>
     <string name="crewAPart">Часть</string>
+    <string name="crewFamilyBuild">Разработка</string>
+    <string name="crewFamilyDesign">Дизайн</string>
     <string name="crewFirstmateLabel">GM — %1$s</string>
     <string name="crewLabelReview">Ревью: %1$s</string>
     <string name="crewLabels">Подписи экипажа</string>
@@ -2184,12 +2186,16 @@
     <string name="crewOrbitLabel">Экипаж — работают: %2$s, свободны: %1$s</string>
     <string name="crewOutOfReach">Вне досягаемости</string>
     <string name="crewPartsCount">Завершено: %1$s, выполняется: %2$s, ждёт: %3$s</string>
+    <string name="crewPlaceAnimation">Анимация</string>
     <string name="crewPlaceArt">Графика</string>
     <string name="crewPlaceCode">Код</string>
+    <string name="crewPlaceDesign">Геймдизайн</string>
     <string name="crewPlaceLevels">Уровни</string>
+    <string name="crewPlaceRelease">Релиз</string>
     <string name="crewPlaceSound">Звук</string>
     <string name="crewPlaceStory">Сюжет</string>
     <string name="crewPlaceTests">Тесты</string>
+    <string name="crewPlaceUi">Интерфейс</string>
     <string name="crewPreviousComputers">Предыдущие компьютеры</string>
     <string name="crewPreviousProjects">Предыдущие проекты</string>
     <string name="crewProgramsAndParts">Программы и их части</string>

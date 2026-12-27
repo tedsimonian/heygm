@@ -13,6 +13,7 @@ import { CLASSIFIABLE_KINDS, type WorkShapeAsk } from "@shared/routingPolicy";
 import type { TaskPolicyEdits } from "@shared/taskPolicies";
 import { CAPTAIN_GIVES, type CaptainGives } from "@shared/tasks";
 import { SHORT_TITLE_MAX, SHORT_TITLE_WORDS } from "@shared/taskTitle";
+import { WORK_AREA_IDS } from "@shared/workAreas";
 import { type Static, type TSchema, Type } from "typebox";
 import { seatTool } from "../axi/appToolWords";
 import { answerKindRefusal, parseSpawnIntent, type SpawnIntent } from "../orchestrator/intentBrief";
@@ -312,6 +313,9 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       ongoing: Type.Optional(Type.Boolean({ description: "As spawn_crewmate shape.ongoing." })),
       intelligence: Type.Optional(stringEnum(["low", "medium", "high", "premium"])),
       kind: Type.Optional(stringEnum([...CLASSIFIABLE_KINDS, "unclear"])),
+      area: Type.Optional(
+        stringEnum(WORK_AREA_IDS, { description: "As spawn_crewmate's shape.area." }),
+      ),
       basis: Type.Optional(Type.String({ description: "As spawn_crewmate's shape.basis." })),
       placement_requirements: Type.Optional(
         described(
@@ -401,6 +405,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         ...(params.ongoing !== undefined ? { ongoing: params.ongoing } : {}),
         ...(params.intelligence ? { intelligence: params.intelligence } : {}),
         ...(params.kind ? { kind: params.kind } : {}),
+        ...(params.area ? { area: params.area } : {}),
         // Read by presence, as spawn_crewmate's (INF-7712 part 1).
         ...(params.internal_step !== undefined ? { internal_step: params.internal_step } : {}),
         ...(params.doer ? { doer: params.doer } : {}),

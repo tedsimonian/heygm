@@ -33,10 +33,12 @@ const EDGE = 0.55;
 /** The window's usual room: the shape the table keeps as near as it can while it grows. */
 const ROOM_SHAPE = 2.15;
 /** From a copper line to the middle of the nearest box behind it, and in front of it, where cartridges stand up into the way. */
-const BEHIND_LINE = 1.5;
+const BEHIND_LINE = 1.98;
 const BEFORE_LINE = 1.55;
 /** From a box's middle to its area's name. */
 const NAME_BEFORE = 0.92;
+/** From an area's name to its family's, on the near edge of the field they share. */
+const FAMILY_BEFORE = 0.6;
 const MOST_DEEP = 6;
 
 const boxesFor = (count: number) => Math.max(1, Math.ceil(count / SLOTS));
@@ -80,7 +82,7 @@ function depthOf(behind: number, before: number, trays: number) {
   return {
     line,
     back: line + BEHIND_LINE + (behind - 1) * BOX.deep + 1.05,
-    front: -(line + BEFORE_LINE + (before - 1) * BOX.deep + NAME_BEFORE + 0.85),
+    front: -(line + BEFORE_LINE + (before - 1) * BOX.deep + NAME_BEFORE + FAMILY_BEFORE + 0.5),
   };
 }
 
@@ -172,8 +174,8 @@ export function planTable(
       plan.set(
         `family:${family}`,
         away > 0
-          ? [left, right, far + 0.72, line + 0.24]
-          : [left, right, -line - 0.24, -far - NAME_BEFORE - 0.42],
+          ? [left, right, far + 0.72, line + BEHIND_LINE - NAME_BEFORE - FAMILY_BEFORE]
+          : [left, right, -line - 0.24, -far - NAME_BEFORE - FAMILY_BEFORE],
       );
   }
 

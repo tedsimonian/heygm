@@ -1924,6 +1924,8 @@
     <string name="correctionOfferUntilMerges">この指示はすぐに適用され、%1$s がマージされるまで保持されます。マージされると、アプリがこの指示を終了します。</string>
     <string name="correctionOfferYourCorrection">あなたの訂正</string>
     <string name="crewAPart">パート</string>
+    <string name="crewFamilyBuild">開発</string>
+    <string name="crewFamilyDesign">デザイン</string>
     <string name="crewFirstmateLabel">GM - %1$s</string>
     <string name="crewLabelReview">レビュー: %1$s</string>
     <string name="crewLabels">乗組員のラベル</string>
@@ -1932,12 +1934,16 @@
     <string name="crewOrbitLabel">乗組員 - %2$s人が作業中、%1$s人が待機中</string>
     <string name="crewOutOfReach">連絡がつきません</string>
     <string name="crewPartsCount">%1$s件完了、%2$s件実行中、%3$s件待機中</string>
+    <string name="crewPlaceAnimation">アニメーション</string>
     <string name="crewPlaceArt">アート</string>
     <string name="crewPlaceCode">コード</string>
+    <string name="crewPlaceDesign">ゲームデザイン</string>
     <string name="crewPlaceLevels">ステージ</string>
+    <string name="crewPlaceRelease">リリース</string>
     <string name="crewPlaceSound">サウンド</string>
     <string name="crewPlaceStory">ストーリー</string>
     <string name="crewPlaceTests">テスト</string>
+    <string name="crewPlaceUi">UI</string>
     <string name="crewPreviousComputers">前のコンピューター</string>
     <string name="crewPreviousProjects">前のプロジェクト</string>
     <string name="crewProgramsAndParts">プログラムとそのパート</string>

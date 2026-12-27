@@ -1,3 +1,4 @@
+import { WORK_FAMILIES, type WorkFamily } from "@shared/workAreas";
 import type { Layer } from "../crew/crewCanvas";
 import { type PictureName, picture, ready } from "./art";
 import { lean, see, UNIT } from "./camera";
@@ -28,7 +29,7 @@ const COPPER = { rest: "#8d6b45", work: "#f0bd8b" } as const;
 const PRINT = { rest: "#77707a", work: "#c7ada4" } as const;
 
 /** The families' colors, printed soft so the lamps and the cartridges stay the bright things. */
-export const FAMILY: Readonly<Record<string, string>> = {
+export const FAMILY: Readonly<Record<WorkFamily, string>> = {
   design: "#f0a860",
   sound: "#86a9ec",
   art: "#ee9aa8",
@@ -146,10 +147,9 @@ function drawHome(ctx: CanvasRenderingContext2D, frame: TableFrame, lamps: Lamps
   ctx.globalAlpha = 1;
 
   // A family's areas share a faint tint and a printed line round them.
-  for (const [part, sides] of plan) {
-    const color = FAMILY[part.slice("family:".length)];
-    if (!part.startsWith("family:") || !color) continue;
-    const [left = 0, right = 0, far = 0, near = 0] = sides;
+  for (const family of WORK_FAMILIES) {
+    const color = FAMILY[family];
+    const [left = 0, right = 0, far = 0, near = 0] = plan.get(`family:${family}`) ?? [];
     const field = outline(left + 0.06, right - 0.06, far, near, 0.22);
     ctx.fillStyle = color;
     ctx.globalAlpha = lamps === "work" ? 0.1 : 0.06;

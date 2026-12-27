@@ -956,6 +956,7 @@ describe("spawn_crewmate's groups (contract v4.12, primitives P7)", () => {
       "ongoing",
       "intelligence",
       "kind",
+      "area",
       "delivery_ask",
       "basis",
       "premium_ask",

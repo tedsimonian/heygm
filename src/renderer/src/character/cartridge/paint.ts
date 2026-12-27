@@ -1,11 +1,12 @@
 import * as m from "@shared/i18n/messages.generated";
+import { WORK_AREA_IDS, WORK_FAMILIES, type WorkFamily } from "@shared/workAreas";
 import type { CanvasBox, Layer } from "../crew/crewCanvas";
 import { picture, ready } from "./art";
-import { drawTable } from "./board";
+import { drawTable, FAMILY } from "./board";
 import { clamp01, see } from "./camera";
 import { drawShell } from "./figures";
 import { dotsOn, drawFace, FILM_STILL } from "./pixels";
-import { JOB_PLACES, type JobPlace } from "./places";
+import type { JobPlace } from "./places";
 import type {
   ArrowFrame,
   BoardFrame,
@@ -43,6 +44,10 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 export function jobPlaceName(place: JobPlace): string {
   return {
+    design: m.crewPlaceDesign,
+    ui: m.crewPlaceUi,
+    animation: m.crewPlaceAnimation,
+    release: m.crewPlaceRelease,
     art: m.crewPlaceArt,
     story: m.crewPlaceStory,
     levels: m.crewPlaceLevels,
@@ -50,6 +55,16 @@ export function jobPlaceName(place: JobPlace): string {
     code: m.crewPlaceCode,
     tests: m.crewPlaceTests,
   }[place]();
+}
+
+/** The heading over a family's areas; art and sound share their one area's word. */
+function familyName(family: WorkFamily): string {
+  return {
+    design: m.crewFamilyDesign,
+    sound: m.crewPlaceSound,
+    art: m.crewPlaceArt,
+    build: m.crewFamilyBuild,
+  }[family]();
 }
 
 function glow(
@@ -72,14 +87,21 @@ function glow(
   ctx.globalCompositeOperation = "source-over";
 }
 
-function words(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, font: string) {
+function words(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  font: string,
+  { color = WORDS, from = "center" }: { color?: string; from?: "center" | "left" } = {},
+) {
   ctx.font = font;
-  ctx.textAlign = "center";
-  ctx.lineWidth = 4;
+  ctx.textAlign = from;
+  ctx.lineWidth = 5;
   ctx.lineJoin = "round";
   ctx.strokeStyle = MAT_SHADE;
   ctx.strokeText(text, x, y);
-  ctx.fillStyle = WORDS;
+  ctx.fillStyle = color;
   ctx.fillText(text, x, y);
 }
 
@@ -302,7 +324,15 @@ export function paintTable(
     front.fillRect(light.x - 5, light.y - 4, 10, 8);
     front.globalAlpha = 1;
   }
-  for (const place of JOB_PLACES) {
+  for (const family of WORK_FAMILIES) {
+    const [left = 0, , , near = 0] = table.plan.get(`family:${family}`) ?? [];
+    const at = see(left + 0.3, near);
+    words(front, familyName(family), at.x, at.y - table.lift + 5, `700 16px ${fontFamily}`, {
+      color: FAMILY[family],
+      from: "left",
+    });
+  }
+  for (const place of WORK_AREA_IDS) {
     const [x = 0, y = 0] = table.plan.get(`name:${place}`) ?? [];
     const at = see(x, y);
     words(front, jobPlaceName(place), at.x, at.y - table.lift + 6, `650 17px ${fontFamily}`);

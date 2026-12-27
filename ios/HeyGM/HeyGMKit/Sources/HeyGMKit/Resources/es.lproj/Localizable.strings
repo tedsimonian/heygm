@@ -1669,6 +1669,8 @@
 "correctionOfferUntilMerges" = "Se aplica desde ahora y se mantiene hasta que %1$@ se fusione; entonces la app la retira.";
 "correctionOfferYourCorrection" = "Tu corrección";
 "crewAPart" = "Una parte";
+"crewFamilyBuild" = "Desarrollo";
+"crewFamilyDesign" = "Diseño";
 "crewFirstmateLabel" = "GM - %1$@";
 "crewLabelReview" = "Revisión: %1$@";
 "crewLabels" = "Etiquetas de la tripulación";
@@ -1677,12 +1679,16 @@
 "crewOrbitLabel" = "Tripulación - %2$@ trabajando, %1$@ en reposo";
 "crewOutOfReach" = "Fuera de alcance";
 "crewPartsCount" = "terminadas: %1$@, en ejecución: %2$@, en espera: %3$@";
+"crewPlaceAnimation" = "Animación";
 "crewPlaceArt" = "Arte";
 "crewPlaceCode" = "Código";
+"crewPlaceDesign" = "Diseño de juego";
 "crewPlaceLevels" = "Niveles";
+"crewPlaceRelease" = "Lanzamiento";
 "crewPlaceSound" = "Sonido";
 "crewPlaceStory" = "Historia";
 "crewPlaceTests" = "Pruebas";
+"crewPlaceUi" = "Interfaz";
 "crewPreviousComputers" = "Computadoras anteriores";
 "crewPreviousProjects" = "Proyectos anteriores";
 "crewProgramsAndParts" = "Programas y sus partes";

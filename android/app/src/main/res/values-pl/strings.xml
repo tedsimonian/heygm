@@ -2176,6 +2176,8 @@
     <string name="correctionOfferUntilMerges">Obowiązuje od teraz i pozostaje zachowane do scalenia zadania %1$s – wtedy aplikacja je wycofa.</string>
     <string name="correctionOfferYourCorrection">Twoja poprawka</string>
     <string name="crewAPart">Część</string>
+    <string name="crewFamilyBuild">Produkcja</string>
+    <string name="crewFamilyDesign">Projektowanie</string>
     <string name="crewFirstmateLabel">GM – %1$s</string>
     <string name="crewLabelReview">Recenzja: %1$s</string>
     <string name="crewLabels">Podpisy załogi</string>
@@ -2184,12 +2186,16 @@
     <string name="crewOrbitLabel">Załoga – pracujący: %2$s, bezczynni: %1$s</string>
     <string name="crewOutOfReach">Poza zasięgiem</string>
     <string name="crewPartsCount">ukończone: %1$s, działające: %2$s, oczekujące: %3$s</string>
+    <string name="crewPlaceAnimation">Animacja</string>
     <string name="crewPlaceArt">Grafika</string>
     <string name="crewPlaceCode">Kod</string>
+    <string name="crewPlaceDesign">Projekt gry</string>
     <string name="crewPlaceLevels">Poziomy</string>
+    <string name="crewPlaceRelease">Wydanie</string>
     <string name="crewPlaceSound">Dźwięk</string>
     <string name="crewPlaceStory">Fabuła</string>
     <string name="crewPlaceTests">Testy</string>
+    <string name="crewPlaceUi">Interfejs</string>
     <string name="crewPreviousComputers">Poprzednie komputery</string>
     <string name="crewPreviousProjects">Poprzednie projekty</string>
     <string name="crewProgramsAndParts">Programy i ich części</string>

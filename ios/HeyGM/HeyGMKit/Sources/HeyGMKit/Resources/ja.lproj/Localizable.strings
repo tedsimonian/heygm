@@ -1669,6 +1669,8 @@
 "correctionOfferUntilMerges" = "この指示はすぐに適用され、%1$@ がマージされるまで保持されます。マージされると、アプリがこの指示を終了します。";
 "correctionOfferYourCorrection" = "あなたの訂正";
 "crewAPart" = "パート";
+"crewFamilyBuild" = "開発";
+"crewFamilyDesign" = "デザイン";
 "crewFirstmateLabel" = "GM - %1$@";
 "crewLabelReview" = "レビュー: %1$@";
 "crewLabels" = "乗組員のラベル";
@@ -1677,12 +1679,16 @@
 "crewOrbitLabel" = "乗組員 - %2$@人が作業中、%1$@人が待機中";
 "crewOutOfReach" = "連絡がつきません";
 "crewPartsCount" = "%1$@件完了、%2$@件実行中、%3$@件待機中";
+"crewPlaceAnimation" = "アニメーション";
 "crewPlaceArt" = "アート";
 "crewPlaceCode" = "コード";
+"crewPlaceDesign" = "ゲームデザイン";
 "crewPlaceLevels" = "ステージ";
+"crewPlaceRelease" = "リリース";
 "crewPlaceSound" = "サウンド";
 "crewPlaceStory" = "ストーリー";
 "crewPlaceTests" = "テスト";
+"crewPlaceUi" = "UI";
 "crewPreviousComputers" = "前のコンピューター";
 "crewPreviousProjects" = "前のプロジェクト";
 "crewProgramsAndParts" = "プログラムとそのパート";

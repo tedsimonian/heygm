@@ -1,3 +1,4 @@
+import { WORK_AREA_IDS, WORK_AREAS } from "@shared/workAreas";
 import type { CanvasBox } from "../crew/crewCanvas";
 import {
   type CrewGroup,
@@ -20,7 +21,7 @@ import {
   TRAYS,
   trayStand,
 } from "./layout";
-import { CONSOLE, IN_CONSOLE, JOB_PLACES, type JobPlace } from "./places";
+import { CONSOLE, IN_CONSOLE, type JobPlace } from "./places";
 
 // The crew as cartridges on a table. The crew's own model (../crew/roster.ts)
 // says who is out, what each is doing and what reached it; this says where
@@ -102,7 +103,7 @@ export type TableFacts = {
   checks: (taskId: string) => boolean;
 };
 
-const AREAS: readonly Area[] = JOB_PLACES.map((id) => ({ id }));
+const AREAS: readonly Area[] = WORK_AREA_IDS.map((id) => ({ id, family: WORK_AREAS[id].family }));
 
 type Flight = { at: number; ms: number; from: Stand; born: boolean };
 type Cartridge = {

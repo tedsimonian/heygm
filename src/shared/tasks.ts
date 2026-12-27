@@ -28,6 +28,7 @@ import { effectiveTaskPoliciesSchema, taskRunsOnSchema } from "./taskPolicies";
 import { taskTimeSchema } from "./taskTime";
 import { taskWaitSchema } from "./taskWaits";
 import { timelineReadingSchema } from "./timeline";
+import { savedWorkAreaSchema } from "./workAreas";
 import { workPostureSchema } from "./workPosture";
 
 /**
@@ -755,6 +756,11 @@ const taskViewShape = {
    * (docs/task-tags.md). Absent while it carries none, and on an older home.
    */
   tags: z.array(taskTagViewSchema).optional(),
+  /**
+   * The area of a game's work it was filed under (`./workAreas.ts`). Absent
+   * when none was named, and on an older home.
+   */
+  area: savedWorkAreaSchema.optional(),
   createdAt: z.number(),
   updatedAt: z.number(),
   startedAt: z.number().nullable(),

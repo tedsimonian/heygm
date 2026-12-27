@@ -2092,6 +2092,8 @@
     <string name="correctionOfferUntilMerges">Ela vale a partir de agora e fica até %1$s ser mesclada; então o app a encerra.</string>
     <string name="correctionOfferYourCorrection">Sua correção</string>
     <string name="crewAPart">Uma parte</string>
+    <string name="crewFamilyBuild">Desenvolvimento</string>
+    <string name="crewFamilyDesign">Design</string>
     <string name="crewFirstmateLabel">GM - %1$s</string>
     <string name="crewLabelReview">Revisão: %1$s</string>
     <string name="crewLabels">Rótulos da tripulação</string>
@@ -2100,12 +2102,16 @@
     <string name="crewOrbitLabel">Tripulação - %2$s trabalhando, %1$s ociosos</string>
     <string name="crewOutOfReach">Fora de alcance</string>
     <string name="crewPartsCount">%1$s concluídas, %2$s em execução, %3$s aguardando</string>
+    <string name="crewPlaceAnimation">Animação</string>
     <string name="crewPlaceArt">Arte</string>
     <string name="crewPlaceCode">Código</string>
+    <string name="crewPlaceDesign">Design do jogo</string>
     <string name="crewPlaceLevels">Fases</string>
+    <string name="crewPlaceRelease">Lançamento</string>
     <string name="crewPlaceSound">Som</string>
     <string name="crewPlaceStory">História</string>
     <string name="crewPlaceTests">Testes</string>
+    <string name="crewPlaceUi">Interface</string>
     <string name="crewPreviousComputers">Computadores anteriores</string>
     <string name="crewPreviousProjects">Projetos anteriores</string>
     <string name="crewProgramsAndParts">Programas e suas partes</string>

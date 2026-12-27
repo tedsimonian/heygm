@@ -1,24 +1,28 @@
 import type { TaskView } from "@shared/tasks";
+import { type WorkArea, workAreaOf } from "@shared/workAreas";
 import type { Stand } from "./layout";
 
 // The kinds of job that have a place on the table, what says a task's kind,
 // and where the console stands. ./layout.ts says where everything else lies.
 
-/** The kinds of job, in the order their slot boxes stand: the row behind the console, then the row in front. */
-export const JOB_PLACES = ["art", "story", "levels", "sound", "code", "tests"] as const;
-export type JobPlace = (typeof JOB_PLACES)[number];
+/** The kinds of job are the areas of a game's work. */
+export type JobPlace = WorkArea;
 
 /**
  * The kind of job a task is: the first of its tags that names one, by the
- * tag's exact word. A check of another task's work is a test; untagged work is code.
+ * tag's exact word, since a tag is the person's own say. A check of another
+ * task's work is a test. Other work stands at the area the GM filed it under,
+ * and work with none, or with one this build does not know, at Code.
  */
-export function jobPlaceOf(task: Pick<TaskView, "tags" | "reviewOf"> | undefined): JobPlace {
+export function jobPlaceOf(
+  task: Pick<TaskView, "tags" | "reviewOf" | "area"> | undefined,
+): JobPlace {
   for (const tag of task?.tags ?? []) {
-    const name = tag.name.toLowerCase();
-    const place = JOB_PLACES.find((known) => known === name);
+    const place = workAreaOf(tag.name);
     if (place) return place;
   }
-  return task?.reviewOf ? "tests" : "code";
+  if (task?.reviewOf) return "tests";
+  return workAreaOf(task?.area) ?? "code";
 }
 
 /**
