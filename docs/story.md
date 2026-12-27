@@ -42,7 +42,8 @@ Find, in the top bar, opens any page by its name.
 
 ## Tools
 
-"How does your game tell its story?" (`src/renderer/src/story/Ways.tsx`) lists four ways, and each one ticked adds its tab: Scenes, Things to find, Lines and Made-up people.
+"How does your game tell its story?"
+(`src/renderer/src/story/Ways.tsx`) lists four ways, and each one ticked adds its tab: Scenes, Things to find, Lines and Made-up people.
 Change tools opens the same list later.
 A tool put away keeps its words, and ticking it again shows them.
 Until somebody picks, `storyTools` (`src/shared/story/types.ts`) shows the tools that hold something.
@@ -101,7 +102,8 @@ In German, which writes every noun with a capital, only a script's speakers are 
 Under each field, the dotted and dashed words also stand as buttons, so the keyboard reaches them.
 While the page is read, Tab reaches each name and Enter opens its card; Escape closes the card and gives focus back.
 Cards read the drafts, since only the person sees them.
-`NamedTextArea` (`src/renderer/src/story/StoryNames.tsx`) draws the underlines on a clear copy of the words over the field, in every field that holds story text, so typing, selecting and undo stay the field's own.
+`NamedTextArea` (`src/renderer/src/story/StoryNames.tsx`) draws the underlines on a clear copy of the words over the field, so what is typed stays the field's own.
+Every field that holds story text is one.
 
 ## Approving
 

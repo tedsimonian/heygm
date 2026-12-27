@@ -53,6 +53,7 @@ function whenId(words: string, variables: readonly StoryVariable[]): string {
   // The words of a condition's own language can name nothing.
   const free = (id: string) =>
     !variables.some((held) => held.id === id) &&
+    // i18n-exempt: not shown, the words of the condition language
     !["and", "or", "not", "true", "false"].includes(id);
   if (free(base)) return base;
   let n = 2;

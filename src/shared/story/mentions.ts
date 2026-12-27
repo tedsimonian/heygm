@@ -347,6 +347,7 @@ const CAPITALS_ARE_STYLE = 0.6;
  * counting capitals cannot tell that from a short text full of names.
  */
 const GERMAN = new Set(
+  // i18n-exempt: not shown, words to compare with
   "und ist ein eine einen einem einer nicht dem sich auf für mit sie wird wurde sind auch oder das".split(
     " ",
   ),

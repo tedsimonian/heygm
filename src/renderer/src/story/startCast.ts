@@ -38,6 +38,7 @@ export function startCast(): StoryContent {
         home: `{${home.name}}`,
         secret: `{${secret.name}}`,
       }),
+      // i18n-exempt: invented names, which are the same in every language
       names: ["Brin", "Pike", "Ines", "Tam", "Odo", "Sela", "Wren", "Hob", "Marl", "Juna"],
       parts: [home, job, secret],
       rules: [
