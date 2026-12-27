@@ -50,6 +50,7 @@
 "accountsArrivalReconnecting" = "Počítač %1$@ se znovu připojuje. Přihlášení začne, až bude zpět.";
 "accountsClaudeAlreadyConnected" = "Tento účet Claude je už připojen. Chcete-li přidat další, přihlaste se k jinému účtu Claude.";
 "accountsClaudeChecking" = "Ověřuje se Claude Code...";
+"accountsClaudeInWsl" = "Máte Claude Code ve WSL? HeyGM běží ve Windows, takže potřebuje kopii i tady. Vaše kopie ve WSL zůstane beze změny.";
 "accountsClaudeInstallFirst" = "nejdřív nainstalujte Claude Code";
 "accountsClaudeLoginCrashed" = "Claude Code na tomto počítači skončil s chybou dřív, než se stihl přihlásit (%1$@). Přeinstalujte nebo aktualizujte Claude Code na tomto počítači a zkuste to znovu.";
 "accountsClaudeLoginCrashedThere" = "Claude Code na tamtom počítači skončil s chybou dřív, než se stihl přihlásit (%1$@). Přeinstalujte nebo aktualizujte Claude Code na tamtom počítači a zkuste to znovu.";
@@ -405,6 +406,14 @@
 "accountsSavedResetUnverified" = "Aplikace HeyGM nemohla potvrdit, že je Codex přihlášen ke stejnému účtu ChatGPT jako %1$@, takže žádný reset nebyl uplatněn.";
 "accountsSavedResetUsedAutoChecking" = "Aplikace HeyGM uplatnila uložený reset u účtu %1$@, aby čekající práce mohla pokračovat. Teď znovu ověřuje jeho limit.";
 "accountsSavedResetUsedChecking" = "U účtu %1$@ byl uplatněn uložený reset. Aplikace HeyGM znovu ověřuje jeho limit.";
+"accountsSetupDownloading" = "Krok 1 ze 2: stahuje se instalátor %1$@.";
+"accountsSetupFailed" = "Instalace %1$@ se nezdařila. Zkuste to znovu.";
+"accountsSetupFailedDownload" = "Instalátor %1$@ se nepodařilo stáhnout. Zkontrolujte připojení k internetu a zkuste to znovu.";
+"accountsSetupFailedTime" = "Instalace %1$@ trvala příliš dlouho, proto ji HeyGM zastavil. Zkuste to znovu.";
+"accountsSetupInstalling" = "Krok 2 ze 2: instaluje se %1$@. Může to trvat několik minut a žádné další okno se neotevře.";
+"accountsSetupReady" = "Nainstalováno: %1$@.";
+"accountsSetupReadyClaude" = "Nainstalováno: %1$@. Přihlaste se stisknutím Claude.";
+"accountsSetupWorking" = "Instaluje se %1$@. Může to trvat několik minut.";
 "accountsSignInNoAnswer" = "Poskytovatel %1$@ do minuty neodpověděl, a proto se jeho přihlášení vůbec nespustilo. Zkuste to znovu.";
 "accountsStopCommand" = "Zastavit příkaz";
 "accountsUseSavedResetsSignInFirst" = "Codex ještě není přihlášen k účtu %1$@, takže volba „Uplatňovat uložené resety automaticky“ zůstává vypnutá. Zapnutím na řádku účtu v Nastavení Codex přihlásíte.";

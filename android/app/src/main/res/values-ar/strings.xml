@@ -53,6 +53,7 @@
     <string name="accountsArrivalReconnecting">%1$s يعيد الاتصال. يبدأ تسجيل الدخول عند عودته.</string>
     <string name="accountsClaudeAlreadyConnected">حساب Claude هذا متصل بالفعل. لإضافة حساب آخر، سجّل الدخول إلى حساب Claude مختلف.</string>
     <string name="accountsClaudeChecking">جارٍ التحقق من Claude Code...</string>
+    <string name="accountsClaudeInWsl">هل Claude Code لديك داخل WSL؟ يعمل HeyGM على Windows، لذلك يحتاج إلى نسخة هنا أيضًا. تبقى نسختك في WSL كما هي.</string>
     <string name="accountsClaudeInstallFirst">ثبّت Claude Code أولًا</string>
     <string name="accountsClaudeLoginCrashed">توقّف Claude Code على هذا الحاسوب بسبب خطأ قبل أن يتمكّن من تسجيل الدخول (%1$s). أعِد تثبيت Claude Code أو حدّثه على هذا الحاسوب، ثم حاول مرة أخرى.</string>
     <string name="accountsClaudeLoginCrashedThere">توقّف Claude Code على ذلك الحاسوب بسبب خطأ قبل أن يتمكّن من تسجيل الدخول (%1$s). أعِد تثبيت Claude Code أو حدّثه على ذلك الحاسوب، ثم حاول مرة أخرى.</string>
@@ -472,6 +473,14 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">استخدم HeyGM إعادة تعيين محفوظة لـ %1$s كي يستمر العمل المنتظر. يعيد التحقق من الرصيد.</string>
     <string name="accountsSavedResetUsedChecking">استُخدمت إعادة تعيين محفوظة لـ %1$s. يعيد HeyGM التحقق من رصيده.</string>
+    <string name="accountsSetupDownloading">الخطوة 1 من 2: جارٍ تنزيل مثبّت %1$s.</string>
+    <string name="accountsSetupFailed">لم يُثبَّت %1$s. حاول مرة أخرى.</string>
+    <string name="accountsSetupFailedDownload">تعذّر تنزيل مثبّت %1$s. تحقّق من اتصالك بالإنترنت ثم حاول مرة أخرى.</string>
+    <string name="accountsSetupFailedTime">استغرق تثبيت %1$s وقتًا طويلًا، فأوقفه HeyGM. حاول مرة أخرى.</string>
+    <string name="accountsSetupInstalling">الخطوة 2 من 2: جارٍ تثبيت %1$s. قد يستغرق ذلك بضع دقائق، ولن تُفتح نافذة أخرى.</string>
+    <string name="accountsSetupReady">تم تثبيت %1$s.</string>
+    <string name="accountsSetupReadyClaude">تم تثبيت %1$s. اضغط على Claude لتسجيل الدخول.</string>
+    <string name="accountsSetupWorking">جارٍ تثبيت %1$s. قد يستغرق ذلك بضع دقائق.</string>
     <string name="accountsSignInNoAnswer">لم يستجب %1$s خلال دقيقة، لذا لم يبدأ تسجيل الدخول. حاول مرة أخرى.</string>
     <string name="accountsStopCommand">إيقاف الأمر</string>
     <string name="accountsUseSavedResetsSignInFirst">لم يسجّل Codex الدخول إلى %1$s بعد، لذا يبقى «استخدام إعادات التعيين المحفوظة تلقائيًا» متوقفًا. شغّله من صف الحساب في الإعدادات ليسجّل Codex الدخول.</string>

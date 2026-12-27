@@ -53,6 +53,7 @@
     <string name="accountsArrivalReconnecting">%1$s verbindet sich neu. Die Anmeldung beginnt, sobald es wieder da ist.</string>
     <string name="accountsClaudeAlreadyConnected">Dieses Claude-Konto ist bereits verbunden. Um ein weiteres hinzuzufügen, melde dich bei einem anderen Claude-Konto an.</string>
     <string name="accountsClaudeChecking">Claude Code wird geprüft...</string>
+    <string name="accountsClaudeInWsl">Ist dein Claude Code in WSL? HeyGM läuft unter Windows und braucht deshalb auch hier eine Kopie. Deine Kopie in WSL bleibt, wie sie ist.</string>
     <string name="accountsClaudeInstallFirst">zuerst Claude Code installieren</string>
     <string name="accountsClaudeLoginCrashed">Claude Code auf diesem Computer wurde mit einem Fehler beendet, bevor es sich anmelden konnte (%1$s). Installiere Claude Code hier neu oder aktualisiere es und versuch es dann noch einmal.</string>
     <string name="accountsClaudeLoginCrashedThere">Claude Code auf dem anderen Computer wurde mit einem Fehler beendet, bevor es sich anmelden konnte (%1$s). Installiere Claude Code dort neu oder aktualisiere es und versuch es dann noch einmal.</string>
@@ -440,6 +441,14 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">HeyGM hat einen gespeicherten Reset von %1$s eingelöst, damit wartende Arbeit weitergeht. Es prüft das Kontingent erneut.</string>
     <string name="accountsSavedResetUsedChecking">Einen gespeicherten Reset von %1$s eingelöst. HeyGM prüft sein Kontingent erneut.</string>
+    <string name="accountsSetupDownloading">Schritt 1 von 2: Installationsprogramm für %1$s wird heruntergeladen.</string>
+    <string name="accountsSetupFailed">%1$s wurde nicht installiert. Versuche es noch einmal.</string>
+    <string name="accountsSetupFailedDownload">Das Installationsprogramm für %1$s wurde nicht heruntergeladen. Prüfe deine Internetverbindung und versuche es noch einmal.</string>
+    <string name="accountsSetupFailedTime">Die Installation von %1$s hat zu lange gedauert, deshalb hat HeyGM sie beendet. Versuche es noch einmal.</string>
+    <string name="accountsSetupInstalling">Schritt 2 von 2: %1$s wird installiert. Das kann ein paar Minuten dauern, und es öffnet sich kein weiteres Fenster.</string>
+    <string name="accountsSetupReady">%1$s ist installiert.</string>
+    <string name="accountsSetupReadyClaude">%1$s ist installiert. Klicke auf Claude, um dich anzumelden.</string>
+    <string name="accountsSetupWorking">%1$s wird installiert. Das kann ein paar Minuten dauern.</string>
     <string name="accountsSignInNoAnswer">%1$s hat nicht innerhalb einer Minute geantwortet, daher hat die Anmeldung nie begonnen. Versuch es noch einmal.</string>
     <string name="accountsStopCommand">Befehl stoppen</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex ist noch nicht bei %1$s angemeldet, daher bleibt „Gespeicherte Resets selbst einlösen“ aus. Schalte es in den Einstellungen bei der Zeile des Kontos ein, um Codex anzumelden.</string>

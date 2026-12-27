@@ -117,7 +117,10 @@ export function homeComputer(options: HomeComputerOptions): Computer {
     reach: () => "here",
     supports: () => true,
     signIns: {
-      clients: { missing: missingClients, install: installClient },
+      clients: {
+        missing: missingClients,
+        install: (client, report) => installClient(client, undefined, undefined, report),
+      },
       now: () => nowHere(options),
       said,
       // Its own sign-ins are read in place, so asking now is reading them.

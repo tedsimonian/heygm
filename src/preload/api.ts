@@ -976,6 +976,9 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         deviceId
           ? invoke("inf:auth:missing-clients", deviceId)
           : invoke("inf:auth:missing-clients"),
+      hasWsl: () => invoke("inf:auth:has-wsl"),
+      clientSetups: (deviceId) =>
+        deviceId ? invoke("inf:auth:client-setups", deviceId) : invoke("inf:auth:client-setups"),
       installClient: (client, deviceId) =>
         deviceId
           ? invoke("inf:auth:install-client", client, deviceId)

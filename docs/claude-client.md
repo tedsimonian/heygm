@@ -88,6 +88,17 @@ The person's own `~/.claude` still supplies their instructions, skills, plugins 
 
 Each account must be the person's own subscription: Anthropic's terms let a person use their own Claude plan through Claude Code, not share one (`docs/architecture.md` §16.1).
 
+### Claude Code inside WSL
+
+HeyGM on Windows runs only a client installed on Windows, never one inside WSL.
+A client started through `wsl.exe` would meet Windows paths it cannot open: a worktree's `.git` file names a `C:/` path, and the session's folder, transcript and shell are read on the Windows side.
+Under WSL's default network mode it also could not reach the live cost receiver on `127.0.0.1` (`docs/usage.md`).
+So where Claude Code is missing on the first mate's computer and `wsl.exe --list` names a distribution other than Docker's (`src/core/accounts/wsl.ts`),
+a line under the provider chips asks whether the person's copy is in WSL and says why Windows needs one too,
+beside **Install Claude Code**.
+The app never looks inside a distribution, since that would start it, so the line is a question.
+A computer that runs work gets the install button without the line, since nothing there reports WSL.
+
 ### Accounts connected before the update
 
 A Claude account connected before each account kept its own folder has no `claude-folder.json`, so it keeps today's login, the Terminal's `~/.claude`, and works as it did.

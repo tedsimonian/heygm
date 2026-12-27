@@ -8,7 +8,7 @@ import {
   allowanceReaderOffersSchema,
 } from "../allowanceReader";
 import { accountBudgetSchema } from "../budget";
-import { missingClientsSchema, setupClient } from "../clientSetup";
+import { clientSetupStatesSchema, missingClientsSchema, setupClient } from "../clientSetup";
 import {
   customApiAddressSchema,
   customApiConnectInputSchema,
@@ -75,6 +75,20 @@ export const signInChannels = {
     reach: "views",
     request: z.tuple([DEVICE]),
     response: missingClientsSchema,
+  },
+  "inf:auth:has-wsl": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "inf:auth:client-setups": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([DEVICE]),
+    response: clientSetupStatesSchema,
   },
   "inf:auth:install-client": {
     effect: "change",

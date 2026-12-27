@@ -550,6 +550,8 @@ export type CoreServices = {
   checkModels?: (accountId: string) => Promise<ModelCheck>;
   settings: SettingsStore;
   dictation: ComputerDictation;
+  /** Says on this computer how an install ended, while no HeyGM window is in front. */
+  setupNotice: (words: string) => void;
   /** The one writer of the captain's presentation preferences; pushes every write. */
   preferences: ShellPreferencesService;
   /** The two switches (roadmap 1.4): the one writer of `sharing` and the gate on what leaves for us. */

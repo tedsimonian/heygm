@@ -56,7 +56,7 @@ import type {
   WindowState,
 } from "./channels/shell";
 import type { ClaudeCrewMode } from "./claudeCrewMode";
-import type { SetupClient } from "./clientSetup";
+import type { ClientSetupState, SetupClient } from "./clientSetup";
 import type { ConversationPage, ConversationPageRequest } from "./conversation";
 import type { AppCostLimitView, CostLimit } from "./costLimit";
 import type { CrewSpeed } from "./crewSpeed";
@@ -1448,6 +1448,10 @@ export type FirstmateApi = {
   auth: {
     providers: () => Promise<ProviderView[]>;
     missingClients: (deviceId?: string) => Promise<SetupClient[]>;
+    /** Whether the first mate's computer is a Windows PC with a WSL distribution. */
+    hasWsl: () => Promise<boolean>;
+    /** Each install since the home started: where it stands, or how the last one ended. */
+    clientSetups: (deviceId?: string) => Promise<ClientSetupState[]>;
     installClient: (client: SetupClient, deviceId?: string) => Promise<boolean>;
     replyPrompt: (
       promptId: string,

@@ -50,6 +50,7 @@
 "accountsArrivalReconnecting" = "Komputer %1$@ łączy się ponownie. Logowanie zacznie się, gdy wróci.";
 "accountsClaudeAlreadyConnected" = "To konto Claude jest już połączone. Aby dodać kolejne, zaloguj się na inne konto Claude.";
 "accountsClaudeChecking" = "Sprawdzanie Claude Code...";
+"accountsClaudeInWsl" = "Masz Claude Code w WSL? HeyGM działa w systemie Windows, więc potrzebuje kopii także tutaj. Twoja kopia w WSL pozostanie bez zmian.";
 "accountsClaudeInstallFirst" = "najpierw zainstaluj Claude Code";
 "accountsClaudeLoginCrashed" = "Claude Code na tym komputerze zatrzymał się z błędem, zanim zdążył się zalogować (%1$@). Zainstaluj ponownie lub zaktualizuj Claude Code na tym komputerze, a potem spróbuj ponownie.";
 "accountsClaudeLoginCrashedThere" = "Claude Code na tamtym komputerze zatrzymał się z błędem, zanim zdążył się zalogować (%1$@). Zainstaluj ponownie lub zaktualizuj Claude Code na tamtym komputerze, a potem spróbuj ponownie.";
@@ -405,6 +406,14 @@
 "accountsSavedResetUnverified" = "HeyGM nie udało się potwierdzić, że Codex jest zalogowany na to samo konto ChatGPT co %1$@, więc nie wykorzystano żadnego resetu.";
 "accountsSavedResetUsedAutoChecking" = "HeyGM wykorzystało zapisany reset na koncie %1$@, aby czekająca praca mogła ruszyć dalej. Teraz ponownie sprawdza limit.";
 "accountsSavedResetUsedChecking" = "Wykorzystano zapisany reset na koncie %1$@. HeyGM ponownie sprawdza jego limit.";
+"accountsSetupDownloading" = "Krok 1 z 2: pobieranie instalatora %1$@.";
+"accountsSetupFailed" = "Nie udało się zainstalować %1$@. Spróbuj ponownie.";
+"accountsSetupFailedDownload" = "Nie udało się pobrać instalatora %1$@. Sprawdź połączenie z internetem i spróbuj ponownie.";
+"accountsSetupFailedTime" = "Instalowanie %1$@ trwało zbyt długo, więc HeyGM je zatrzymał. Spróbuj ponownie.";
+"accountsSetupInstalling" = "Krok 2 z 2: instalowanie %1$@. Może to potrwać kilka minut i nie otworzy się żadne inne okno.";
+"accountsSetupReady" = "Zainstalowano %1$@.";
+"accountsSetupReadyClaude" = "Zainstalowano %1$@. Naciśnij Claude, aby się zalogować.";
+"accountsSetupWorking" = "Instalowanie %1$@. Może to potrwać kilka minut.";
 "accountsSignInNoAnswer" = "Dostawca %1$@ nie odpowiedział w ciągu minuty, więc jego logowanie w ogóle się nie rozpoczęło. Spróbuj ponownie.";
 "accountsStopCommand" = "Zatrzymaj polecenie";
 "accountsUseSavedResetsSignInFirst" = "Codex nie jest jeszcze zalogowany na konto %1$@, więc przełącznik „Samodzielnie używaj zapisanych resetów” pozostaje wyłączony. Włącz go w wierszu konta w Ustawieniach, aby zalogować Codex.";

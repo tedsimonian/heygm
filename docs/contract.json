@@ -59598,6 +59598,77 @@
         }
       }
     },
+    "inf:auth:has-wsl": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:auth:client-setups": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        ],
+        "items": false,
+        "maxItems": 1
+      },
+      "response": {
+        "maxItems": 2,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "client": {
+              "type": "string",
+              "enum": [
+                "claude",
+                "codex"
+              ]
+            },
+            "step": {
+              "type": "string",
+              "enum": [
+                "working",
+                "downloading",
+                "installing",
+                "ready",
+                "failed"
+              ]
+            },
+            "why": {
+              "type": "string",
+              "enum": [
+                "download",
+                "time",
+                "install"
+              ]
+            },
+            "running": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "client",
+            "step",
+            "running"
+          ]
+        }
+      }
+    },
     "inf:auth:install-client": {
       "effect": "change",
       "reach": "views",

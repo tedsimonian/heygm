@@ -53,6 +53,7 @@
     <string name="accountsArrivalReconnecting">%1$s 正在重新连接。它恢复后会开始登录。</string>
     <string name="accountsClaudeAlreadyConnected">此 Claude 账户已连接。要添加另一个，请登录其他 Claude 账户。</string>
     <string name="accountsClaudeChecking">正在检查 Claude Code...</string>
+    <string name="accountsClaudeInWsl">你的 Claude Code 装在 WSL 里吗？HeyGM 在 Windows 上运行，所以这里也需要安装一份。WSL 里的那份保持不变。</string>
     <string name="accountsClaudeInstallFirst">请先安装 Claude Code</string>
     <string name="accountsClaudeLoginCrashed">这台电脑上的 Claude Code 在登录前因错误停止（%1$s）。请在这台电脑上重新安装或更新 Claude Code，然后再试一次。</string>
     <string name="accountsClaudeLoginCrashedThere">那台电脑上的 Claude Code 在登录前因错误停止（%1$s）。请在那台电脑上重新安装或更新 Claude Code，然后再试一次。</string>
@@ -432,6 +433,14 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">为让等待中的工作继续，HeyGM 使用了 %1$s 的一次已保存的重置。它正在重新检查额度。</string>
     <string name="accountsSavedResetUsedChecking">已使用 %1$s 的一次已保存的重置。HeyGM 正在重新检查它的额度。</string>
+    <string name="accountsSetupDownloading">第 1 步（共 2 步）：正在下载 %1$s 安装程序。</string>
+    <string name="accountsSetupFailed">%1$s 未能安装。请重试。</string>
+    <string name="accountsSetupFailedDownload">%1$s 安装程序未能下载。请检查网络连接，然后重试。</string>
+    <string name="accountsSetupFailedTime">安装 %1$s 用时过长，HeyGM 已停止安装。请重试。</string>
+    <string name="accountsSetupInstalling">第 2 步（共 2 步）：正在安装 %1$s。这可能需要几分钟，不会打开其他窗口。</string>
+    <string name="accountsSetupReady">%1$s 已安装。</string>
+    <string name="accountsSetupReadyClaude">%1$s 已安装。按 Claude 登录。</string>
+    <string name="accountsSetupWorking">正在安装 %1$s。这可能需要几分钟。</string>
     <string name="accountsSignInNoAnswer">%1$s 在一分钟内没有响应，因此登录没有开始。请再试一次。</string>
     <string name="accountsStopCommand">停止命令</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex 尚未登录 %1$s，因此“自动使用已保存的重置”保持关闭。请在设置中该账户那一行打开它，让 Codex 登录。</string>

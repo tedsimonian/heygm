@@ -55,6 +55,7 @@ public enum PhoneMessages {
     public static func `accountsArrivalReconnecting`(`computer`: String) -> String { PhoneWords.format("accountsArrivalReconnecting", [`computer`]) }
     public static func `accountsClaudeAlreadyConnected`() -> String { PhoneWords.format("accountsClaudeAlreadyConnected", []) }
     public static func `accountsClaudeChecking`() -> String { PhoneWords.format("accountsClaudeChecking", []) }
+    public static func `accountsClaudeInWsl`() -> String { PhoneWords.format("accountsClaudeInWsl", []) }
     public static func `accountsClaudeInstallFirst`() -> String { PhoneWords.format("accountsClaudeInstallFirst", []) }
     public static func `accountsClaudeLoginCrashed`(`error`: String) -> String { PhoneWords.format("accountsClaudeLoginCrashed", [`error`]) }
     public static func `accountsClaudeLoginCrashedThere`(`error`: String) -> String { PhoneWords.format("accountsClaudeLoginCrashedThere", [`error`]) }
@@ -418,6 +419,14 @@ public enum PhoneMessages {
     public static func `accountsSavedResetUsedAuto`(`account`: String, `count`: Int) -> String { PhoneWords.format("accountsSavedResetUsedAuto", [`account`, `count`]) }
     public static func `accountsSavedResetUsedAutoChecking`(`account`: String) -> String { PhoneWords.format("accountsSavedResetUsedAutoChecking", [`account`]) }
     public static func `accountsSavedResetUsedChecking`(`account`: String) -> String { PhoneWords.format("accountsSavedResetUsedChecking", [`account`]) }
+    public static func `accountsSetupDownloading`(`client`: String) -> String { PhoneWords.format("accountsSetupDownloading", [`client`]) }
+    public static func `accountsSetupFailed`(`client`: String) -> String { PhoneWords.format("accountsSetupFailed", [`client`]) }
+    public static func `accountsSetupFailedDownload`(`client`: String) -> String { PhoneWords.format("accountsSetupFailedDownload", [`client`]) }
+    public static func `accountsSetupFailedTime`(`client`: String) -> String { PhoneWords.format("accountsSetupFailedTime", [`client`]) }
+    public static func `accountsSetupInstalling`(`client`: String) -> String { PhoneWords.format("accountsSetupInstalling", [`client`]) }
+    public static func `accountsSetupReady`(`client`: String) -> String { PhoneWords.format("accountsSetupReady", [`client`]) }
+    public static func `accountsSetupReadyClaude`(`client`: String) -> String { PhoneWords.format("accountsSetupReadyClaude", [`client`]) }
+    public static func `accountsSetupWorking`(`client`: String) -> String { PhoneWords.format("accountsSetupWorking", [`client`]) }
     public static func `accountsSignInNoAnswer`(`name`: String) -> String { PhoneWords.format("accountsSignInNoAnswer", [`name`]) }
     public static func `accountsStopCommand`() -> String { PhoneWords.format("accountsStopCommand", []) }
     public static func `accountsUseSavedResetsSignInFirst`(`account`: String) -> String { PhoneWords.format("accountsUseSavedResetsSignInFirst", [`account`]) }
@@ -10932,6 +10941,7 @@ extension PhoneWords {
         "accountsArrivalReconnecting": ["computer"],
         "accountsClaudeAlreadyConnected": [],
         "accountsClaudeChecking": [],
+        "accountsClaudeInWsl": [],
         "accountsClaudeInstallFirst": [],
         "accountsClaudeLoginCrashed": ["error"],
         "accountsClaudeLoginCrashedThere": ["error"],
@@ -11295,6 +11305,14 @@ extension PhoneWords {
         "accountsSavedResetUsedAuto": ["account", "count"],
         "accountsSavedResetUsedAutoChecking": ["account"],
         "accountsSavedResetUsedChecking": ["account"],
+        "accountsSetupDownloading": ["client"],
+        "accountsSetupFailed": ["client"],
+        "accountsSetupFailedDownload": ["client"],
+        "accountsSetupFailedTime": ["client"],
+        "accountsSetupInstalling": ["client"],
+        "accountsSetupReady": ["client"],
+        "accountsSetupReadyClaude": ["client"],
+        "accountsSetupWorking": ["client"],
         "accountsSignInNoAnswer": ["name"],
         "accountsStopCommand": [],
         "accountsUseSavedResetsSignInFirst": ["account"],

@@ -559,6 +559,8 @@ describe("ipc contract", () => {
       "inf:app:healthcheck",
       "inf:app:reset-scope",
       "inf:auth:cancel",
+      "inf:auth:client-setups",
+      "inf:auth:has-wsl",
       "inf:auth:install-client",
       "inf:auth:missing-clients",
       "inf:auth:prompt-reply",

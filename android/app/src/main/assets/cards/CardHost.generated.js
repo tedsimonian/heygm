@@ -8310,6 +8310,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Checking Claude Code...`;
   }
+  function accountsClaudeInWsl() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل Claude Code لديك داخل WSL؟ يعمل HeyGM على Windows، لذلك يحتاج إلى نسخة هنا أيضًا. تبقى نسختك في WSL كما هي.`;
+      case "cs":
+        return `Máte Claude Code ve WSL? HeyGM běží ve Windows, takže potřebuje kopii i tady. Vaše kopie ve WSL zůstane beze změny.`;
+      case "de":
+        return `Ist dein Claude Code in WSL? HeyGM läuft unter Windows und braucht deshalb auch hier eine Kopie. Deine Kopie in WSL bleibt, wie sie ist.`;
+      case "es":
+        return `¿Tienes Claude Code dentro de WSL? HeyGM funciona en Windows, así que también necesita una copia aquí. Tu copia de WSL se queda como está.`;
+      case "fr":
+        return `Votre Claude Code est dans WSL ? HeyGM fonctionne sous Windows et a donc aussi besoin d’une copie ici. Votre copie dans WSL reste telle quelle.`;
+      case "ja":
+        return `Claude Code は WSL の中にありますか？HeyGM は Windows で動くため、こちらにも必要です。WSL 側はそのまま残ります。`;
+      case "ko":
+        return `Claude Code가 WSL 안에 있나요? HeyGM은 Windows에서 실행되므로 여기에도 필요합니다. WSL에 있는 것은 그대로 유지됩니다.`;
+      case "pl":
+        return `Masz Claude Code w WSL? HeyGM działa w systemie Windows, więc potrzebuje kopii także tutaj. Twoja kopia w WSL pozostanie bez zmian.`;
+      case "pt-BR":
+        return `Seu Claude Code está dentro do WSL? O HeyGM roda no Windows, então também precisa de uma cópia aqui. Sua cópia no WSL continua como está.`;
+      case "ru":
+        return `Ваш Claude Code установлен в WSL? HeyGM работает в Windows, поэтому копия нужна и здесь. Копия в WSL останется без изменений.`;
+      case "vi":
+        return `Claude Code của bạn nằm trong WSL? HeyGM chạy trên Windows nên cũng cần một bản ở đây. Bản trong WSL vẫn giữ nguyên.`;
+      case "zh-Hans":
+        return `你的 Claude Code 装在 WSL 里吗？HeyGM 在 Windows 上运行，所以这里也需要安装一份。WSL 里的那份保持不变。`;
+      case "zh-Hant":
+        return `你的 Claude Code 裝在 WSL 裡嗎？HeyGM 在 Windows 上執行，所以這裡也需要安裝一份。WSL 裡的那份維持不變。`;
+      case "en-XA":
+        return `[Îš ýöûŕ Çļáûðé Çöðé îñšîðé ŴŠĻ? ĤéýĜṀ ŕûñš öñ Ŵîñðöŵš, šö îţ ñééðš á çöþý ĥéŕé ţöö. Ýöûŕ ŴŠĻ çöþý šţáýš áš îţ îš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Is your Claude Code inside WSL? HeyGM runs on Windows, so it needs a copy here too. Your WSL copy stays as it is.‬`;
+    }
+    return `Is your Claude Code inside WSL? HeyGM runs on Windows, so it needs a copy here too. Your WSL copy stays as it is.`;
+  }
   function accountsClaudeInstallFirst() {
     switch (currentLanguage()) {
       case "ar":
@@ -21928,6 +21963,294 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Used a saved reset on ‬${account}‮. HeyGM is checking its allowance again.‬`;
     }
     return `Used a saved reset on ${account}. HeyGM is checking its allowance again.`;
+  }
+  function accountsSetupDownloading(input2) {
+    const client = input2.client;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطوة 1 من 2: جارٍ تنزيل مثبّت ${client}.`;
+      case "cs":
+        return `Krok 1 ze 2: stahuje se instalátor ${client}.`;
+      case "de":
+        return `Schritt 1 von 2: Installationsprogramm für ${client} wird heruntergeladen.`;
+      case "es":
+        return `Paso 1 de 2: descargando el instalador de ${client}.`;
+      case "fr":
+        return `Étape 1 sur 2 : téléchargement du programme d’installation de ${client}.`;
+      case "ja":
+        return `ステップ 1/2：${client} のインストーラーをダウンロードしています。`;
+      case "ko":
+        return `1/2단계: ${client} 설치 프로그램을 다운로드하는 중입니다.`;
+      case "pl":
+        return `Krok 1 z 2: pobieranie instalatora ${client}.`;
+      case "pt-BR":
+        return `Etapa 1 de 2: baixando o instalador do ${client}.`;
+      case "ru":
+        return `Шаг 1 из 2: скачивается установщик ${client}.`;
+      case "vi":
+        return `Bước 1/2: đang tải trình cài đặt ${client}.`;
+      case "zh-Hans":
+        return `第 1 步（共 2 步）：正在下载 ${client} 安装程序。`;
+      case "zh-Hant":
+        return `第 1 步（共 2 步）：正在下載 ${client} 安裝程式。`;
+      case "en-XA":
+        return `[Šţéþ 1 öƒ 2: ðöŵñļöáðîñĝ ţĥé ${client} îñšţáļļéŕ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Step 1 of 2: downloading the ‬${client}‮ installer.‬`;
+    }
+    return `Step 1 of 2: downloading the ${client} installer.`;
+  }
+  function accountsSetupFailed(input2) {
+    const client = input2.client;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُثبَّت ${client}. حاول مرة أخرى.`;
+      case "cs":
+        return `Instalace ${client} se nezdařila. Zkuste to znovu.`;
+      case "de":
+        return `${client} wurde nicht installiert. Versuche es noch einmal.`;
+      case "es":
+        return `${client} no se instaló. Inténtalo de nuevo.`;
+      case "fr":
+        return `${client} n’a pas été installé. Réessayez.`;
+      case "ja":
+        return `${client} をインストールできませんでした。もう一度お試しください。`;
+      case "ko":
+        return `${client} 설치에 실패했습니다. 다시 시도하세요.`;
+      case "pl":
+        return `Nie udało się zainstalować ${client}. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `${client} não foi instalado. Tente de novo.`;
+      case "ru":
+        return `${client} не установлен. Попробуйте ещё раз.`;
+      case "vi":
+        return `Chưa cài được ${client}. Hãy thử lại.`;
+      case "zh-Hans":
+        return `${client} 未能安装。请重试。`;
+      case "zh-Hant":
+        return `${client} 未能安裝。請再試一次。`;
+      case "en-XA":
+        return `[${client} ðîð ñöţ îñšţáļļ. Ţŕý áĝáîñ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${client}‮ did not install. Try again.‬`;
+    }
+    return `${client} did not install. Try again.`;
+  }
+  function accountsSetupFailedDownload(input2) {
+    const client = input2.client;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر تنزيل مثبّت ${client}. تحقّق من اتصالك بالإنترنت ثم حاول مرة أخرى.`;
+      case "cs":
+        return `Instalátor ${client} se nepodařilo stáhnout. Zkontrolujte připojení k internetu a zkuste to znovu.`;
+      case "de":
+        return `Das Installationsprogramm für ${client} wurde nicht heruntergeladen. Prüfe deine Internetverbindung und versuche es noch einmal.`;
+      case "es":
+        return `No se pudo descargar el instalador de ${client}. Comprueba tu conexión a internet e inténtalo de nuevo.`;
+      case "fr":
+        return `Le programme d’installation de ${client} n’a pas pu être téléchargé. Vérifiez votre connexion internet, puis réessayez.`;
+      case "ja":
+        return `${client} のインストーラーをダウンロードできませんでした。インターネット接続を確認して、もう一度お試しください。`;
+      case "ko":
+        return `${client} 설치 프로그램을 다운로드하지 못했습니다. 인터넷 연결을 확인한 다음 다시 시도하세요.`;
+      case "pl":
+        return `Nie udało się pobrać instalatora ${client}. Sprawdź połączenie z internetem i spróbuj ponownie.`;
+      case "pt-BR":
+        return `O instalador do ${client} não foi baixado. Verifique sua conexão com a internet e tente de novo.`;
+      case "ru":
+        return `Не удалось скачать установщик ${client}. Проверьте подключение к интернету и попробуйте ещё раз.`;
+      case "vi":
+        return `Không tải được trình cài đặt ${client}. Hãy kiểm tra kết nối internet rồi thử lại.`;
+      case "zh-Hans":
+        return `${client} 安装程序未能下载。请检查网络连接，然后重试。`;
+      case "zh-Hant":
+        return `${client} 安裝程式未能下載。請檢查網路連線，然後再試一次。`;
+      case "en-XA":
+        return `[Ţĥé ${client} îñšţáļļéŕ ðîð ñöţ ðöŵñļöáð. Çĥéçķ ýöûŕ îñţéŕñéţ çöññéçţîöñ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The ‬${client}‮ installer did not download. Check your internet connection, then try again.‬`;
+    }
+    return `The ${client} installer did not download. Check your internet connection, then try again.`;
+  }
+  function accountsSetupFailedTime(input2) {
+    const client = input2.client;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استغرق تثبيت ${client} وقتًا طويلًا، فأوقفه HeyGM. حاول مرة أخرى.`;
+      case "cs":
+        return `Instalace ${client} trvala příliš dlouho, proto ji HeyGM zastavil. Zkuste to znovu.`;
+      case "de":
+        return `Die Installation von ${client} hat zu lange gedauert, deshalb hat HeyGM sie beendet. Versuche es noch einmal.`;
+      case "es":
+        return `La instalación de ${client} tardó demasiado y HeyGM la detuvo. Inténtalo de nuevo.`;
+      case "fr":
+        return `L’installation de ${client} a pris trop de temps, HeyGM l’a donc arrêtée. Réessayez.`;
+      case "ja":
+        return `${client} のインストールに時間がかかりすぎたため、HeyGM が停止しました。もう一度お試しください。`;
+      case "ko":
+        return `${client} 설치가 너무 오래 걸려 HeyGM이 중지했습니다. 다시 시도하세요.`;
+      case "pl":
+        return `Instalowanie ${client} trwało zbyt długo, więc HeyGM je zatrzymał. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `A instalação do ${client} demorou demais, então o HeyGM a interrompeu. Tente de novo.`;
+      case "ru":
+        return `Установка ${client} заняла слишком много времени, и HeyGM остановил её. Попробуйте ещё раз.`;
+      case "vi":
+        return `Cài ${client} mất quá nhiều thời gian nên HeyGM đã dừng lại. Hãy thử lại.`;
+      case "zh-Hans":
+        return `安装 ${client} 用时过长，HeyGM 已停止安装。请重试。`;
+      case "zh-Hant":
+        return `安裝 ${client} 花費太久，HeyGM 已停止安裝。請再試一次。`;
+      case "en-XA":
+        return `[Îñšţáļļîñĝ ${client} ţööķ ţöö ļöñĝ, šö ĤéýĜṀ šţöþþéð îţ. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Installing ‬${client}‮ took too long, so HeyGM stopped it. Try again.‬`;
+    }
+    return `Installing ${client} took too long, so HeyGM stopped it. Try again.`;
+  }
+  function accountsSetupInstalling(input2) {
+    const client = input2.client;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطوة 2 من 2: جارٍ تثبيت ${client}. قد يستغرق ذلك بضع دقائق، ولن تُفتح نافذة أخرى.`;
+      case "cs":
+        return `Krok 2 ze 2: instaluje se ${client}. Může to trvat několik minut a žádné další okno se neotevře.`;
+      case "de":
+        return `Schritt 2 von 2: ${client} wird installiert. Das kann ein paar Minuten dauern, und es öffnet sich kein weiteres Fenster.`;
+      case "es":
+        return `Paso 2 de 2: instalando ${client}. Puede tardar unos minutos y no se abre ninguna otra ventana.`;
+      case "fr":
+        return `Étape 2 sur 2 : installation de ${client}. Cela peut prendre quelques minutes, et aucune autre fenêtre ne s’ouvre.`;
+      case "ja":
+        return `ステップ 2/2：${client} をインストールしています。数分かかることがあり、別のウィンドウは開きません。`;
+      case "ko":
+        return `2/2단계: ${client} 설치 중입니다. 몇 분 걸릴 수 있으며 다른 창은 열리지 않습니다.`;
+      case "pl":
+        return `Krok 2 z 2: instalowanie ${client}. Może to potrwać kilka minut i nie otworzy się żadne inne okno.`;
+      case "pt-BR":
+        return `Etapa 2 de 2: instalando ${client}. Isso pode levar alguns minutos, e nenhuma outra janela se abre.`;
+      case "ru":
+        return `Шаг 2 из 2: устанавливается ${client}. Это может занять несколько минут, другое окно не откроется.`;
+      case "vi":
+        return `Bước 2/2: đang cài ${client}. Việc này có thể mất vài phút và không có cửa sổ nào khác mở ra.`;
+      case "zh-Hans":
+        return `第 2 步（共 2 步）：正在安装 ${client}。这可能需要几分钟，不会打开其他窗口。`;
+      case "zh-Hant":
+        return `第 2 步（共 2 步）：正在安裝 ${client}。這可能需要幾分鐘，不會開啟其他視窗。`;
+      case "en-XA":
+        return `[Šţéþ 2 öƒ 2: îñšţáļļîñĝ ${client}. Ţĥîš çáñ ţáķé á ƒéŵ ɱîñûţéš, áñð ñö öţĥéŕ ŵîñðöŵ öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Step 2 of 2: installing ‬${client}‮. This can take a few minutes, and no other window opens.‬`;
+    }
+    return `Step 2 of 2: installing ${client}. This can take a few minutes, and no other window opens.`;
+  }
+  function accountsSetupReady(input2) {
+    const client = input2.client;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم تثبيت ${client}.`;
+      case "cs":
+        return `Nainstalováno: ${client}.`;
+      case "de":
+        return `${client} ist installiert.`;
+      case "es":
+        return `${client} está instalado.`;
+      case "fr":
+        return `${client} est installé.`;
+      case "ja":
+        return `${client} をインストールしました。`;
+      case "ko":
+        return `${client} 설치가 완료되었습니다.`;
+      case "pl":
+        return `Zainstalowano ${client}.`;
+      case "pt-BR":
+        return `${client} está instalado.`;
+      case "ru":
+        return `${client} установлен.`;
+      case "vi":
+        return `Đã cài ${client}.`;
+      case "zh-Hans":
+        return `${client} 已安装。`;
+      case "zh-Hant":
+        return `${client} 已安裝。`;
+      case "en-XA":
+        return `[${client} îš îñšţáļļéð. ~~~~~]`;
+      case "ar-XB":
+        return `${client}‮ is installed.‬`;
+    }
+    return `${client} is installed.`;
+  }
+  function accountsSetupReadyClaude(input2) {
+    const client = input2.client;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم تثبيت ${client}. اضغط على Claude لتسجيل الدخول.`;
+      case "cs":
+        return `Nainstalováno: ${client}. Přihlaste se stisknutím Claude.`;
+      case "de":
+        return `${client} ist installiert. Klicke auf Claude, um dich anzumelden.`;
+      case "es":
+        return `${client} está instalado. Pulsa Claude para iniciar sesión.`;
+      case "fr":
+        return `${client} est installé. Appuyez sur Claude pour vous connecter.`;
+      case "ja":
+        return `${client} をインストールしました。Claude を押してサインインしてください。`;
+      case "ko":
+        return `${client} 설치가 완료되었습니다. Claude를 눌러 로그인하세요.`;
+      case "pl":
+        return `Zainstalowano ${client}. Naciśnij Claude, aby się zalogować.`;
+      case "pt-BR":
+        return `${client} está instalado. Clique em Claude para entrar.`;
+      case "ru":
+        return `${client} установлен. Нажмите Claude, чтобы войти.`;
+      case "vi":
+        return `Đã cài ${client}. Nhấn Claude để đăng nhập.`;
+      case "zh-Hans":
+        return `${client} 已安装。按 Claude 登录。`;
+      case "zh-Hant":
+        return `${client} 已安裝。按 Claude 登入。`;
+      case "en-XA":
+        return `[${client} îš îñšţáļļéð. Þŕéšš Çļáûðé ţö šîĝñ îñ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${client}‮ is installed. Press Claude to sign in.‬`;
+    }
+    return `${client} is installed. Press Claude to sign in.`;
+  }
+  function accountsSetupWorking(input2) {
+    const client = input2.client;
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ تثبيت ${client}. قد يستغرق ذلك بضع دقائق.`;
+      case "cs":
+        return `Instaluje se ${client}. Může to trvat několik minut.`;
+      case "de":
+        return `${client} wird installiert. Das kann ein paar Minuten dauern.`;
+      case "es":
+        return `Instalando ${client}. Puede tardar unos minutos.`;
+      case "fr":
+        return `Installation de ${client}. Cela peut prendre quelques minutes.`;
+      case "ja":
+        return `${client} をインストールしています。数分かかることがあります。`;
+      case "ko":
+        return `${client} 설치 중입니다. 몇 분 걸릴 수 있습니다.`;
+      case "pl":
+        return `Instalowanie ${client}. Może to potrwać kilka minut.`;
+      case "pt-BR":
+        return `Instalando ${client}. Isso pode levar alguns minutos.`;
+      case "ru":
+        return `Устанавливается ${client}. Это может занять несколько минут.`;
+      case "vi":
+        return `Đang cài ${client}. Việc này có thể mất vài phút.`;
+      case "zh-Hans":
+        return `正在安装 ${client}。这可能需要几分钟。`;
+      case "zh-Hant":
+        return `正在安裝 ${client}。這可能需要幾分鐘。`;
+      case "en-XA":
+        return `[Îñšţáļļîñĝ ${client}. Ţĥîš çáñ ţáķé á ƒéŵ ɱîñûţéš. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Installing ‬${client}‮. This can take a few minutes.‬`;
+    }
+    return `Installing ${client}. This can take a few minutes.`;
   }
   function accountsSignInNoAnswer(input2) {
     const name = input2.name;
@@ -369273,6 +369596,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsArrivalReconnecting,
     accountsClaudeAlreadyConnected,
     accountsClaudeChecking,
+    accountsClaudeInWsl,
     accountsClaudeInstallFirst,
     accountsClaudeLoginCrashed,
     accountsClaudeLoginCrashedThere,
@@ -369636,6 +369960,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsSavedResetUsedAuto,
     accountsSavedResetUsedAutoChecking,
     accountsSavedResetUsedChecking,
+    accountsSetupDownloading,
+    accountsSetupFailed,
+    accountsSetupFailedDownload,
+    accountsSetupFailedTime,
+    accountsSetupInstalling,
+    accountsSetupReady,
+    accountsSetupReadyClaude,
+    accountsSetupWorking,
     accountsSignInNoAnswer,
     accountsStopCommand,
     accountsUseSavedResetsSignInFirst,
@@ -378735,6 +379067,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsArrivalReconnecting": ["computer"],
     "accountsClaudeAlreadyConnected": [],
     "accountsClaudeChecking": [],
+    "accountsClaudeInWsl": [],
     "accountsClaudeInstallFirst": [],
     "accountsClaudeLoginCrashed": ["error"],
     "accountsClaudeLoginCrashedThere": ["error"],
@@ -379098,6 +379431,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsSavedResetUsedAuto": ["account", "count"],
     "accountsSavedResetUsedAutoChecking": ["account"],
     "accountsSavedResetUsedChecking": ["account"],
+    "accountsSetupDownloading": ["client"],
+    "accountsSetupFailed": ["client"],
+    "accountsSetupFailedDownload": ["client"],
+    "accountsSetupFailedTime": ["client"],
+    "accountsSetupInstalling": ["client"],
+    "accountsSetupReady": ["client"],
+    "accountsSetupReadyClaude": ["client"],
+    "accountsSetupWorking": ["client"],
     "accountsSignInNoAnswer": ["name"],
     "accountsStopCommand": [],
     "accountsUseSavedResetsSignInFirst": ["account"],
@@ -408171,6 +408512,17 @@ ${startersHtml()}`;
   record(string(), allowanceReaderOfferSchema);
   const setupClient = _enum(["claude", "codex"]);
   array(setupClient).max(2);
+  const clientSetupStep = _enum(["working", "downloading", "installing", "ready", "failed"]);
+  const clientSetupFailure = _enum(["download", "time", "install"]);
+  const clientSetupStateSchema = object({
+    client: setupClient,
+    step: clientSetupStep,
+    /** Set with `failed`. */
+    why: clientSetupFailure.optional(),
+    /** Milliseconds since the click. */
+    running: number().nonnegative()
+  });
+  array(clientSetupStateSchema).max(2);
   const customNetworkModeSchema = _enum(["public", "private", "local"]);
   const customApiAnswerSchema = object({
     address: string().max(64),

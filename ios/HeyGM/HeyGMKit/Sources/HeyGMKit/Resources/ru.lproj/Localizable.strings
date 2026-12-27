@@ -50,6 +50,7 @@
 "accountsArrivalReconnecting" = "Компьютер %1$@ переподключается. Вход начнётся, когда он вернётся.";
 "accountsClaudeAlreadyConnected" = "Этот аккаунт Claude уже подключён. Чтобы добавить ещё один, войдите в другой аккаунт Claude.";
 "accountsClaudeChecking" = "Проверка Claude Code...";
+"accountsClaudeInWsl" = "Ваш Claude Code установлен в WSL? HeyGM работает в Windows, поэтому копия нужна и здесь. Копия в WSL останется без изменений.";
 "accountsClaudeInstallFirst" = "сначала установите Claude Code";
 "accountsClaudeLoginCrashed" = "Claude Code на этом компьютере завершился с ошибкой, не успев выполнить вход (%1$@). Переустановите или обновите Claude Code на этом компьютере, затем попробуйте снова.";
 "accountsClaudeLoginCrashedThere" = "Claude Code на том компьютере завершился с ошибкой, не успев выполнить вход (%1$@). Переустановите или обновите Claude Code на том компьютере, затем попробуйте снова.";
@@ -405,6 +406,14 @@
 "accountsSavedResetUnverified" = "HeyGM не смог подтвердить, что Codex вошёл в тот же аккаунт ChatGPT, что и %1$@, поэтому сброс не использован.";
 "accountsSavedResetUsedAutoChecking" = "HeyGM использовал сохранённый сброс аккаунта %1$@, чтобы ожидающая работа могла продолжиться. Сейчас он снова проверяет лимит.";
 "accountsSavedResetUsedChecking" = "Использован сохранённый сброс аккаунта %1$@. HeyGM снова проверяет его лимит.";
+"accountsSetupDownloading" = "Шаг 1 из 2: скачивается установщик %1$@.";
+"accountsSetupFailed" = "%1$@ не установлен. Попробуйте ещё раз.";
+"accountsSetupFailedDownload" = "Не удалось скачать установщик %1$@. Проверьте подключение к интернету и попробуйте ещё раз.";
+"accountsSetupFailedTime" = "Установка %1$@ заняла слишком много времени, и HeyGM остановил её. Попробуйте ещё раз.";
+"accountsSetupInstalling" = "Шаг 2 из 2: устанавливается %1$@. Это может занять несколько минут, другое окно не откроется.";
+"accountsSetupReady" = "%1$@ установлен.";
+"accountsSetupReadyClaude" = "%1$@ установлен. Нажмите Claude, чтобы войти.";
+"accountsSetupWorking" = "Устанавливается %1$@. Это может занять несколько минут.";
 "accountsSignInNoAnswer" = "%1$@ не ответил за минуту, поэтому вход так и не начался. Попробуйте снова.";
 "accountsStopCommand" = "Остановить команду";
 "accountsUseSavedResetsSignInFirst" = "Codex ещё не вошёл в аккаунт %1$@, поэтому «Использовать сохранённые сбросы автоматически» остаётся выключенным. Включите эту настройку в строке аккаунта в Настройках, чтобы войти в Codex.";

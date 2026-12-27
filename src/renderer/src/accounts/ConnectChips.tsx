@@ -4,7 +4,13 @@ import {
   ANTIGRAVITY_SIGN_IN_WORDS,
   antigravityMissingText,
 } from "@shared/antigravity";
-import type { SetupClient } from "@shared/clientSetup";
+import {
+  type ClientSetupState,
+  clientSetupWords,
+  type SetupClient,
+  setupRuns,
+} from "@shared/clientSetup";
+import { elapsedWords } from "@shared/crewTranscript";
 import * as m from "@shared/i18n/messages.generated";
 import type { AuthPromptView, ProviderView, SignInWarning } from "@shared/providers";
 import {
@@ -16,7 +22,7 @@ import {
   providerSignInNote,
 } from "@shared/providers";
 import type React from "react";
-import { Fragment, useEffect, useId, useState } from "react";
+import { Fragment, useCallback, useEffect, useId, useRef, useState } from "react";
 import { Button, Input } from "../design";
 import { useRestLabel } from "../design/core/restLabel";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
@@ -180,6 +186,11 @@ export type ProviderChipsProps = {
   custom?: { onOpen?: () => void; note?: string };
 };
 
+const SETUP_PROVIDERS: Record<SetupClient, string> = {
+  claude: CLAUDE_PROVIDER_ID,
+  codex: CODEX_PROVIDER_ID,
+};
+
 function installerFor(provider: ProviderView): SetupClient | undefined {
   if (provider.unavailable?.comingSoon) return undefined;
   if (provider.id === CLAUDE_PROVIDER_ID) return "claude";
@@ -201,8 +212,12 @@ export function ProviderChips({
 }: ProviderChipsProps) {
   const [customOpen, setCustomOpen] = useState(false);
   const [missing, setMissing] = useState<SetupClient[]>([]);
-  const [installing, setInstalling] = useState<SetupClient>();
-  const [failed, setFailed] = useState<SetupClient>();
+  // Kept at the home, so an install goes on, and says how it ended, after this page closes.
+  const [setups, setSetups] = useState<ClientSetupState[]>([]);
+  const [unheard, setUnheard] = useState<SetupClient>();
+  const [watched, setWatched] = useState<SetupClient>();
+  const [pressed, setPressed] = useState<SetupClient>();
+  const [wsl, setWsl] = useState(false);
   const deviceId = clientSetup?.deviceId;
   const canInstall = !!clientSetup && !signInOff && providers.some(installerFor);
   useEffect(() => {
@@ -219,17 +234,61 @@ export function ProviderChips({
       live = false;
     };
   }, [canInstall, deviceId]);
+  const claudeMissing =
+    missing.includes("claude") && providers.some((p) => installerFor(p) === "claude");
+  useEffect(() => {
+    // Only the first mate's own computer is asked: a computer that runs work says no such thing.
+    if (!claudeMissing || deviceId !== undefined) return;
+    let live = true;
+    void window.heygm.auth
+      .hasWsl?.()
+      .then((answer) => {
+        if (live) setWsl(answer);
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [claudeMissing, deviceId]);
+  const installing = pressed ?? setups.find(setupRuns)?.client;
+  const readSetups = useCallback(
+    () =>
+      window.heygm.auth
+        .clientSetups?.(deviceId)
+        .then(setSetups)
+        .catch(() => undefined),
+    [deviceId],
+  );
+  const onInstalled = useRef(clientSetup?.onInstalled);
+  onInstalled.current = clientSetup?.onInstalled;
+  useEffect(() => {
+    setSetups([]);
+    if (canInstall) void readSetups();
+  }, [canInstall, readSetups]);
+  useEffect(() => {
+    if (!installing || !canInstall) return;
+    setWatched(installing);
+    const timer = window.setInterval(() => void readSetups(), 1000);
+    return () => {
+      window.clearInterval(timer);
+      // It ended, here or while another window watched: read what is there now.
+      void window.heygm.auth
+        .missingClients?.(deviceId)
+        .then(setMissing)
+        .catch(() => undefined);
+      onInstalled.current?.();
+    };
+  }, [installing, canInstall, deviceId, readSetups]);
   const setup = async (client: SetupClient) => {
-    setInstalling(client);
-    setFailed(undefined);
+    setPressed(client);
+    setUnheard(undefined);
     try {
-      if (!(await window.heygm.auth.installClient(client, deviceId))) setFailed(client);
-      setMissing(await window.heygm.auth.missingClients(deviceId));
-      clientSetup?.onInstalled?.();
+      await window.heygm.auth.installClient(client, deviceId);
     } catch {
-      setFailed(client);
+      setUnheard(client);
     } finally {
-      setInstalling(undefined);
+      await readSetups();
+      setPressed(undefined);
     }
   };
   const home = useFirstMatePlace();
@@ -238,7 +297,28 @@ export function ProviderChips({
   for (const account of accounts) {
     if (!connected.has(account.providerId)) connected.set(account.providerId, account);
   }
+  // A missing client's install button sits beside its chip, or beside the account that needs it.
+  const withInstall = (provider: ProviderView, client: SetupClient, beside: React.ReactNode) => (
+    <Fragment key={provider.id}>
+      {beside}
+      <button
+        type="button"
+        className="fm-connect-chip"
+        data-install-client={client}
+        disabled={!!installing}
+        onClick={() => void setup(client)}
+      >
+        {installing === client
+          ? m.accountsInstalling()
+          : client === "claude"
+            ? m.accountsInstallClaude()
+            : m.accountsInstallCodex()}
+      </button>
+    </Fragment>
+  );
   const chip = (provider: ProviderView) => {
+    const client = installerFor(provider);
+    const setupClient = client && canInstall && missing.includes(client) ? client : undefined;
     const busy = busyProviderId === provider.id;
     const account = connected.get(provider.id);
     // No way in, and the backend said why (a client the person installs,
@@ -256,7 +336,7 @@ export function ProviderChips({
         (account.connected
           ? undefined
           : m.accountsConnectNotSignedInYet({ provider: provider.name, here: home.this }));
-      return (
+      const shown = (
         <ConnectedAccount
           key={provider.id}
           providerId={provider.id}
@@ -269,6 +349,7 @@ export function ProviderChips({
           {note && <span className="fm-connect-chip-note">{note}</span>}
         </ConnectedAccount>
       );
+      return setupClient === "claude" ? withInstall(provider, setupClient, shown) : shown;
     }
     // Each Claude and Antigravity account here, and on a newer work computer,
     // keeps its login in a folder of its own (`docs/claude-client.md`,
@@ -298,8 +379,6 @@ export function ProviderChips({
     // account and the row follows it (docs/quota.md, "A changed login").
     // Neither names the client behind Claude (tests/e2e/phase5-quota.spec.ts).
     const claudeTaken = loginTaken && provider.id === CLAUDE_PROVIDER_ID;
-    const client = installerFor(provider);
-    const setupClient = client && canInstall && missing.includes(client) ? client : undefined;
     const note = setupClient
       ? undefined
       : unavailable && provider.id === CLAUDE_PROVIDER_ID && place === "there"
@@ -353,26 +432,7 @@ export function ProviderChips({
         )}
       </ProviderChip>
     );
-    if (setupClient)
-      return (
-        <Fragment key={provider.id}>
-          {chipElement}
-          <button
-            type="button"
-            className="fm-connect-chip"
-            data-install-client={setupClient}
-            disabled={!!installing}
-            onClick={() => void setup(setupClient)}
-          >
-            {installing === setupClient
-              ? m.accountsInstalling()
-              : setupClient === "claude"
-                ? m.accountsInstallClaude()
-                : m.accountsInstallCodex()}
-          </button>
-          {failed === setupClient && <span role="status">{m.accountsInstallFailed()}</span>}
-        </Fragment>
-      );
+    if (setupClient) return withInstall(provider, setupClient, chipElement);
     const install = unavailable?.link;
     if (!install) return chipElement;
     // Where to install what is missing sits beside the chip, never inside
@@ -435,6 +495,32 @@ export function ProviderChips({
           <span className="fm-connect-label">{m.accountsConnectCrewOnly()}</span>
           {groups.crew.map(chip)}
         </span>
+      )}
+      {setups
+        // A finished install says so until its account is connected. Codex works
+        // without the CLI, so there it also says so to whoever watched it install.
+        .filter(
+          ({ client, step }) =>
+            step !== "ready" ||
+            !connected.has(SETUP_PROVIDERS[client]) ||
+            (client === "codex" && watched === client),
+        )
+        .filter((state) => state.step !== "failed" || missing.includes(state.client))
+        .map((state) => (
+          <p key={state.client} className="fm-connect-setup" data-client-setup={state.step}>
+            <span role="status">{clientSetupWords(state)}</span>
+            {setupRuns(state) && <span aria-hidden="true">{elapsedWords(state.running)}</span>}
+          </p>
+        ))}
+      {unheard && !setups.some((state) => state.client === unheard) && (
+        <p className="fm-connect-setup" data-client-setup="failed">
+          <span role="status">{m.accountsInstallFailed()}</span>
+        </p>
+      )}
+      {claudeMissing && wsl && !setups.some(setupRuns) && (
+        <p className="fm-connect-wsl" data-connect-wsl="">
+          {m.accountsClaudeInWsl()}
+        </p>
       )}
     </div>
   );

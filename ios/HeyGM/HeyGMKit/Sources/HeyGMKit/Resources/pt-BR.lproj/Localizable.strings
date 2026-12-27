@@ -50,6 +50,7 @@
 "accountsArrivalReconnecting" = "%1$@ está se reconectando. O login começa quando ele voltar.";
 "accountsClaudeAlreadyConnected" = "Esta conta do Claude já está conectada. Para adicionar outra, entre em uma conta do Claude diferente.";
 "accountsClaudeChecking" = "Verificando o Claude Code...";
+"accountsClaudeInWsl" = "Seu Claude Code está dentro do WSL? O HeyGM roda no Windows, então também precisa de uma cópia aqui. Sua cópia no WSL continua como está.";
 "accountsClaudeInstallFirst" = "instale o Claude Code primeiro";
 "accountsClaudeLoginCrashed" = "O Claude Code neste computador parou com um erro antes de conseguir fazer login (%1$@). Reinstale ou atualize o Claude Code neste computador e tente de novo.";
 "accountsClaudeLoginCrashedThere" = "O Claude Code naquele computador parou com um erro antes de conseguir fazer login (%1$@). Reinstale ou atualize o Claude Code naquele computador e tente de novo.";
@@ -405,6 +406,14 @@
 "accountsSavedResetUnverified" = "O HeyGM não conseguiu confirmar que o Codex fez login na mesma conta do ChatGPT que %1$@, então nenhuma redefinição foi usada.";
 "accountsSavedResetUsedAutoChecking" = "O HeyGM usou uma redefinição salva de %1$@ para o trabalho em espera continuar. Ele está lendo a franquia de novo.";
 "accountsSavedResetUsedChecking" = "Uma redefinição salva de %1$@ foi usada. O HeyGM está lendo a franquia de novo.";
+"accountsSetupDownloading" = "Etapa 1 de 2: baixando o instalador do %1$@.";
+"accountsSetupFailed" = "%1$@ não foi instalado. Tente de novo.";
+"accountsSetupFailedDownload" = "O instalador do %1$@ não foi baixado. Verifique sua conexão com a internet e tente de novo.";
+"accountsSetupFailedTime" = "A instalação do %1$@ demorou demais, então o HeyGM a interrompeu. Tente de novo.";
+"accountsSetupInstalling" = "Etapa 2 de 2: instalando %1$@. Isso pode levar alguns minutos, e nenhuma outra janela se abre.";
+"accountsSetupReady" = "%1$@ está instalado.";
+"accountsSetupReadyClaude" = "%1$@ está instalado. Clique em Claude para entrar.";
+"accountsSetupWorking" = "Instalando %1$@. Isso pode levar alguns minutos.";
 "accountsSignInNoAnswer" = "%1$@ não respondeu em um minuto, então o login nem começou. Tente de novo.";
 "accountsStopCommand" = "Parar o comando";
 "accountsUseSavedResetsSignInFirst" = "O Codex ainda não fez login em %1$@, então “Usar redefinições salvas por conta própria” continua desligado. Ligue na linha da conta nas configurações para fazer login no Codex.";

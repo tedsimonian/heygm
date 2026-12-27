@@ -53,6 +53,7 @@
     <string name="accountsArrivalReconnecting">%1$s は再接続中です。戻りしだいサインインを始めます。</string>
     <string name="accountsClaudeAlreadyConnected">この Claude アカウントはすでに接続されています。別のアカウントを追加するには、別の Claude アカウントにサインインしてください。</string>
     <string name="accountsClaudeChecking">Claude Code を確認しています...</string>
+    <string name="accountsClaudeInWsl">Claude Code は WSL の中にありますか？HeyGM は Windows で動くため、こちらにも必要です。WSL 側はそのまま残ります。</string>
     <string name="accountsClaudeInstallFirst">先に Claude Code をインストール</string>
     <string name="accountsClaudeLoginCrashed">このコンピューターの Claude Code がサインインする前にエラーで停止しました（%1$s）。このコンピューターで Claude Code を再インストールまたは更新してから、もう一度お試しください。</string>
     <string name="accountsClaudeLoginCrashedThere">そのコンピューターの Claude Code がサインインする前にエラーで停止しました（%1$s）。そのコンピューターで Claude Code を再インストールまたは更新してから、もう一度お試しください。</string>
@@ -432,6 +433,14 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">待っている作業を続けるため、HeyGM が %1$s の保存済みのリセットを使いました。利用枠を読み取り直しています。</string>
     <string name="accountsSavedResetUsedChecking">%1$s の保存済みのリセットを使いました。HeyGM が利用枠を読み取り直しています。</string>
+    <string name="accountsSetupDownloading">ステップ 1/2：%1$s のインストーラーをダウンロードしています。</string>
+    <string name="accountsSetupFailed">%1$s をインストールできませんでした。もう一度お試しください。</string>
+    <string name="accountsSetupFailedDownload">%1$s のインストーラーをダウンロードできませんでした。インターネット接続を確認して、もう一度お試しください。</string>
+    <string name="accountsSetupFailedTime">%1$s のインストールに時間がかかりすぎたため、HeyGM が停止しました。もう一度お試しください。</string>
+    <string name="accountsSetupInstalling">ステップ 2/2：%1$s をインストールしています。数分かかることがあり、別のウィンドウは開きません。</string>
+    <string name="accountsSetupReady">%1$s をインストールしました。</string>
+    <string name="accountsSetupReadyClaude">%1$s をインストールしました。Claude を押してサインインしてください。</string>
+    <string name="accountsSetupWorking">%1$s をインストールしています。数分かかることがあります。</string>
     <string name="accountsSignInNoAnswer">%1$s が 1 分以内に応答しなかったため、サインインは始まりませんでした。もう一度お試しください。</string>
     <string name="accountsStopCommand">コマンドを停止</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex はまだ %1$s にサインインしていないため、「保存済みのリセットを自動で使う」はオフのままです。設定でこのアカウントの行からオンにすると、Codex がサインインします。</string>

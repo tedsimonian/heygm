@@ -53,6 +53,7 @@
     <string name="accountsArrivalReconnecting">%1$s đang kết nối lại. Quá trình đăng nhập sẽ bắt đầu khi máy tính này quay lại.</string>
     <string name="accountsClaudeAlreadyConnected">Tài khoản Claude này đã được kết nối. Để thêm tài khoản khác, hãy đăng nhập vào một tài khoản Claude khác.</string>
     <string name="accountsClaudeChecking">Đang kiểm tra Claude Code...</string>
+    <string name="accountsClaudeInWsl">Claude Code của bạn nằm trong WSL? HeyGM chạy trên Windows nên cũng cần một bản ở đây. Bản trong WSL vẫn giữ nguyên.</string>
     <string name="accountsClaudeInstallFirst">hãy cài đặt Claude Code trước</string>
     <string name="accountsClaudeLoginCrashed">Claude Code trên máy tính này đã dừng do lỗi trước khi kịp đăng nhập (%1$s). Hãy cài đặt lại hoặc cập nhật Claude Code trên máy tính này, rồi thử lại.</string>
     <string name="accountsClaudeLoginCrashedThere">Claude Code trên máy tính đó đã dừng do lỗi trước khi kịp đăng nhập (%1$s). Hãy cài đặt lại hoặc cập nhật Claude Code trên máy tính đó, rồi thử lại.</string>
@@ -432,6 +433,14 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">HeyGM đã dùng một lượt đặt lại đã lưu trên %1$s để công việc đang chờ có thể tiếp tục. Ứng dụng đang kiểm tra lại hạn mức.</string>
     <string name="accountsSavedResetUsedChecking">Đã dùng một lượt đặt lại đã lưu trên %1$s. HeyGM đang kiểm tra lại hạn mức.</string>
+    <string name="accountsSetupDownloading">Bước 1/2: đang tải trình cài đặt %1$s.</string>
+    <string name="accountsSetupFailed">Chưa cài được %1$s. Hãy thử lại.</string>
+    <string name="accountsSetupFailedDownload">Không tải được trình cài đặt %1$s. Hãy kiểm tra kết nối internet rồi thử lại.</string>
+    <string name="accountsSetupFailedTime">Cài %1$s mất quá nhiều thời gian nên HeyGM đã dừng lại. Hãy thử lại.</string>
+    <string name="accountsSetupInstalling">Bước 2/2: đang cài %1$s. Việc này có thể mất vài phút và không có cửa sổ nào khác mở ra.</string>
+    <string name="accountsSetupReady">Đã cài %1$s.</string>
+    <string name="accountsSetupReadyClaude">Đã cài %1$s. Nhấn Claude để đăng nhập.</string>
+    <string name="accountsSetupWorking">Đang cài %1$s. Việc này có thể mất vài phút.</string>
     <string name="accountsSignInNoAnswer">%1$s không phản hồi trong một phút, nên việc đăng nhập chưa bắt đầu. Hãy thử lại.</string>
     <string name="accountsStopCommand">Dừng lệnh</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex chưa đăng nhập vào %1$s, nên Tự động dùng lượt đặt lại đã lưu vẫn tắt. Hãy bật tùy chọn này trên dòng của tài khoản trong Cài đặt để đăng nhập Codex.</string>
