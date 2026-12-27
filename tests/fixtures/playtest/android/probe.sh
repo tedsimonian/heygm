@@ -2,7 +2,7 @@ set -x
 S=emulator-5680; A="adb -s $S"
 emulator -accel-check; emulator -list-avds; emulator -version | head -1
 (emulator -avd phone -port 5680 -no-window -no-audio -no-boot-anim -read-only -no-snapshot-save > emu.log 2>&1; echo "emu exit $?" >> emu.log) &
-date +%s; $A wait-for-device; until [ "$($A shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 1; done; date +%s
+date +%s; timeout 60 $A wait-for-device || { cat emu.log; exit 1; }; until [ "$($A shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 1; done; date +%s
 ps aux | grep -i qemu | head -3 | cut -c1-200
 $A shell settings put secure immersive_mode_confirmations confirmed
 $A install -r -g apks/good.apk; P=dev.heygm.catchdrops
